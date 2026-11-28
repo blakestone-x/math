@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\title{The transcendental ratio limit of the inverse Thue--Morse sequence}
+\author{Blake Stone's mathematics project\\\small Proof developed with OpenAI Codex}
+\date{November 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the reciprocal series in Kimberling's A225132, all coefficients have strictly alternating signs. The successive ratios converge exponentially to a transcendental real number. A rational certificate bounds its magnitude between two consecutive multiples of $10^{-36}$.
+\end{abstract}
+\section{Reading the convolution}
+Let $t_m$ be the parity of the number of ones in the binary expansion of $m$. Kimberling's convolution example and code use the series $D(z)=\sum_{m\ge0}t_{m+1}z^m$, beginning $1+z+z^3+\cdots$. Define $a(n)$ for $n\ge1$ by $D(z)^{-1}=\sum_{n\ge0}a(n+1)z^n$. The index shift matters for both the signs and the limit.
+\begin{theorem}
+There is a unique $\rho\in(0,1)$ satisfying
+\[
+ \prod_{j\ge1}(1-\rho^{2^j})=(1+\rho)^{-2}.
+\]
+For positive constants $C$ and $R$ with $\rho<R<1$,
+\[
+ (-1)^n a(n+1)= C\rho^{-n}+O(R^{-n}).
+\]
+The left side is positive for every $n\ge0$. The limit of $a(n+1)/a(n)$ is $-1/\rho$, which is transcendental and starts $-1.405177106052044382954383665084982310\ldots$.
+\end{theorem}
+\begin{proof}
+The expansion of the binary product gives
+\[
+ F(z)=\prod_{j\ge0}(1-z^{2^j})=\sum_{m\ge0}(-1)^{t_m}z^m,\qquad
+ D(z)=\frac{1/(1-z)-F(z)}{2z}.
+\]
+All products and series below converge locally uniformly on the open unit disk. Write
+\[
+ B(x)=\prod_{j\ge1}(1-x^{2^j})^{-1}
+      =\sum_{j\ge0} b_j x^{2j},\qquad
+ H(x)=\sum_{j\ge2}(b_j/2)x^{2j-1}.
+\]
+Here $b_j$ counts partitions of $j$ into powers of two, so $b_0=b_1=1$, $b_j\ge1$, and $b_2=b_3=2$. Since $F(-x)=(1+x)/B(x)$, rearrangement gives
+\[
+ \frac1{D(-x)}=\frac{2x(1+x)B(x)}{(1+x)^2-B(x)}
+              =\frac{(1+x)B(x)}{1-H(x)}.
+\]
+The numerator has a positive coefficient at every degree and the geometric series in $H$ has nonnegative coefficients and constant term 1. This proves strict sign alternation, including the initial terms.
+
+The function $H$ increases strictly from zero to infinity on $(0,1)$, by the lower bounds on its coefficients. Hence $H(\rho)=1$ has exactly one solution there, equivalent to the asserted product equation. There are no zeros of $1-H$ inside $|z|<\rho$. On the boundary, $H(z)=1$ forces equality in $|H(z)|\le H(\rho)$. Every nonzero summand must have argument zero. In particular $(z/\rho)^3=(z/\rho)^5=1$, so $z=\rho$. The zero is simple since $H'(\rho)>0$. Isolated zeros and compactness now give an $R$ strictly between $\rho$ and 1 with no other zero on or inside $|z|=R$. Subtracting the pole
+\[
+ \frac{C}{1-z/\rho},\qquad C=\frac{(1+\rho)B(\rho)}{\rho H'(\rho)}
+\]
+leaves a function analytic on a neighborhood of that closed disk. Cauchy's estimate gives the asserted coefficient bound and an $O((\rho/R)^n)$ error in the ratio limit.
+
+If $\rho$ were algebraic, $\rho^2$ would be algebraic in $(0,1)$ and Mahler's theorem would make $F(\rho^2)$ transcendental. But $F(\rho^2)=(1+\rho)^{-2}$ would be algebraic. This proves transcendence, also for the nonzero reciprocal.
+\end{proof}
+\section{A rational certificate for the decimal}
+Set $M=1405177106052044382954383665084982310$ and $Q=10^{36}$. The accompanying verifier checks
+\[
+ M/Q< 1/\rho < (M+1)/Q .
+\]
+For each of $x=Q/M$ and $x=Q/(M+1)$, it bounds $F(x^2)$ by multiplying the seven factors with exponents $2,4,\ldots,128$. If their product is $P$ and $y=x^{256}$, the remaining product lies between $1-y/(1-y)$ and 1. This follows by bounding the sum of the omitted powers by a geometric series and using $\prod(1-u_i)\ge1-\sum u_i$. At $Q/M$ even the upper bound gives $(1+x)^2F(x^2)<1$. At $Q/(M+1)$ the lower bound gives a value greater than 1. Both are integer comparisons after clearing positive denominators. The unique root lies strictly between the two test points.
+\section*{Sources}
+Clark Kimberling introduced the sequence and ratio question in 2013, \href{https://oeis.org/A225132}{OEIS A225132}. For the transcendence theorem of K. Mahler (1929) see J.-P. Allouche and J. Shallit, \emph{Automatic Sequences}, Cambridge University Press, 2003, \href{https://doi.org/10.1017/CBO9780511546563}{doi:10.1017/CBO9780511546563}. The root location and coefficient estimates above follow directly from the positive series.
+\end{document}

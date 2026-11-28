@@ -1,0 +1,9 @@
+# Cyclic valleys and endpoint maxima
+
+Václav Kotešovec conjectured that the number $T(n,k)$ of permutations with $k$ cyclic valleys is asymptotic to $n\,2^{n-2k}k^{n-1}$ for fixed $k>0$. The ratio tends to one for every fixed column. If $m=n-1$ and $m/k-\log m\to c$ is finite, the ratio instead tends to $\exp(-2e^{-c})$. When $m/k-\log m\to+\infty$, the fixed-column estimate still holds. [A263789](https://oeis.org/A263789) · [Manuscript](peaks.pdf) · [Editable LaTeX](peaks.tex)
+
+For Hardin's A130651, inserting a new minimum and then cutting the resulting circle at its maximum identifies the endpoint-inclusive count with an interior-peak count. This proves Mathar's identification with A000487, Kotešovec's closed form and Barker's rational generating function. The rational function for the interior count goes back to Désiré André in 1895, and Mitchell Harris recorded the corresponding closed form in 2004. Andrew Howroyd had recorded the cyclic-to-interior identity used for A263789. [Hardin's entry](https://oeis.org/A130651) · [Earlier formulas](https://oeis.org/A000487) · [André's paper](https://doi.org/10.24033/bsmf.519)
+
+The insertion recurrence reproduces all 10,201 published triangle entries through row 200. The verifier also checks Hardin's 20 published terms, the rational function through degree 199, 500 coefficient identities and both peak conventions on all permutations through size nine. Run `python3 -B verify.py`. To compare the original tables directly, pass `b263789.txt b130651.txt` in that order. [Verifier](verify.py) · [Output](verification.txt)
+
+Lean proves the closed forms of the first three columns of the insertion recurrence by simultaneous induction. The combinatorial derivation and growing-column limit are in the paper. [Lean proof](ThreeMaxima.lean) · [Proposed fixed-column statement](OMAStatements/oeis-a263789.lean)

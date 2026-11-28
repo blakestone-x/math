@@ -1,6 +1,17 @@
 # Proof fleet scoreboard
 
-The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
+The seven scoreboard releases contain **60 manuscripts**. The seventh adds four papers and nine pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Merged review for releases one through six](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
+
+## Seventh release
+
+| Problem | Result | Manuscript and verification |
+|---|---|---|
+| Kotešovec's marked permutations, A246073 | The ordinary normalized limit is $2/\sqrt{\pi}$. Every fixed order has an explicit periodic correction. | [Paper](A246073/marked-cycles.pdf) · [234 published values and Lean decimal bounds](A246073/README.md) |
+| Kimberling's inverse Thue–Morse coefficients, A225132 | The successive ratios converge exponentially to a transcendental number with magnitude $1.405177106052044382954383665084982310\ldots$. | [Paper](A225132/ratio.pdf) · [Exact certificate and 1,000 published terms](A225132/README.md) |
+| Cyclic valleys and Hardin's three endpoint maxima, A263789 and A130651 | The fixed-column conjecture holds and has a transition factor $\exp(-2e^{-c})$ at growing columns. Classical peak enumeration gives all three proposed identities for Hardin's sequence. | [Paper](Cyclic-peaks/peaks.pdf) · [Earlier results, 10,201 triangle entries, and Lean recurrence](Cyclic-peaks/README.md) |
+| Erdős 396 | At each width a positive lower density of steps has a positive upper density of successful endpoints. An exact first moment gives the eighteen-factor small-prime budget for every $d\ge7$. The original all-width question at step one remains open. | [Paper](Erdos-396-windows/windows.pdf) · [Event problem, existing submissions and Lean transfer theorem](Erdos-396-windows/README.md) |
+
+Eight auxiliary theorems passed the Lean 4.33.1 kernel and axiom check against mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. The four papers contain the full arguments. Two proposed OEIS statements accompany the proofs. During the Erdős event the Left to Solve desk assigned work on its event problems.
 
 ## Sixth release
 

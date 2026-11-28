@@ -2,6 +2,13 @@
 
 The first two targets from the previous queue that now have complete answers in their stated scope are the ten-cycle line-graph maximum and Krizek's three-prime fixed-point problem. For the Eulerian matrix square we now have a density-one root theorem at every degree and a full certificate through degree 256. Sun's prime-circle existence conjecture has an exact answer for all integer moduli. Queue item 2 now has a complete four-prime exclusion for every exponent and prime base. Queue item 6 is solved over all odd finite fields for every quadratic of degree two. The mixed-quadratic case in characteristic two also has a uniform construction and count. Queue item 3 now has an all-row proof at fixed exponent three. The [scoreboard](SCOREBOARD.md) links each proof and its source.
 
+## Questions opened by release seven
+
+| Problem | Established in this release | Next question |
+|---|---|---|
+| Erdős 396 | Positive upper density of successful endpoints for a positive lower density of step sizes at every width. The precise mean of deficient small primes is known. | For 18 consecutive factors, prove a positive upper density of endpoints passing the large-prime test. Correlations among the shifted factors are the remaining obstacle. [Paper and live step](Erdos-396-windows/README.md) |
+| Marked permutations | The all-orders expansion holds when the number of marked labels grows faster than $\log n$. | Determine when permutations containing a cycle whose length fails to divide $n$ first affect a specified order of the expansion as the marking falls to a constant times $\log n$. [Paper](A246073/README.md) |
+
 ## Next targets
 
 | Priority | Question | First proof attempt | What would resolve this target |

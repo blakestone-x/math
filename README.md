@@ -2,6 +2,8 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+- [The $2/\sqrt{\pi}$ limit for marked permutations](A246073/README.md) · [Kimberling’s transcendental ratio limit](A225132/README.md) · [Cyclic valleys and Hardin's three maxima](Cyclic-peaks/README.md) · [Arithmetic-progression windows for Erdős 396](Erdos-396-windows/README.md)
+
 - [Bala’s companion supercongruences for every integer parameter](Bala-companion-supercongruences/README.md) · [The exact power of two in every cubic Franel row one below a power of two](Franel-dyadic-cubes/README.md)
 
 - [Havermann's fixed points and six greedy digit sequences](Greedy-digit-permutations/README.md) · [Four-prime exclusion for Krizek's fixed points](A245211/four-primes.pdf) · [Circular orderings for singular affine maps](Sun-polynomial-cycles/singular.pdf) · [Square-root digit runs in every base](Square-root-digit-blocks/README.md)

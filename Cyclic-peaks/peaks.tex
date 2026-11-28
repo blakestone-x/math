@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\title{Cyclic valleys, endpoint maxima, and the transition at \(n/\log n\)}
+\author{Blake Stone's mathematics project\\\small Proof developed with OpenAI Codex}
+\date{November 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the cyclic-valley triangle A263789 we prove Kote\v{s}ovec's fixed-column asymptotic. We locate the boundary of its uniform validity and give an explicit limiting correction there. The same coefficient formula proves the closed form, rational generating function and sequence identification listed as conjectural or empirical for Hardin's A130651. The latter specialize classical peak formulas of Andr\'e.
+\end{abstract}
+\section{Three counting conventions}
+For a word permuting $m$ distinct labels, an interior peak is an entry strictly larger than its two neighbors, with neither endpoint eligible. Let $P(m,j)$ count words with $j$ interior peaks and $W_m(u)=\sum_jP(m,j)u^j$. For a cyclic comparison, compare subscripts modulo the word length, and retain the starting slot when counting words. On a circle of at least two distinct labels, valleys and peaks alternate. If the circle has two entries, the two neighbors of an entry coincide.
+
+A cycle on $n$ labels up to rotation has a unique representative with its largest entry last. Delete that entry. Its own peak disappears and the surviving peaks are exactly the interior peaks of the remaining word. Restoring the largest entry and choosing a starting slot proves Howroyd's identity
+\[
+ T(n,k)=nP(n-1,k-1),\qquad n\ge2,\ k\ge1.
+\]
+In contrast, Hardin counts maxima of a length-$m$ word with an endpoint eligible if larger than its sole neighbor. Insert a new minimum between the last and first entries and forget the starting slot. The circle has exactly the original endpoint-inclusive maxima as peaks; cutting after its unique minimum gives the inverse. Cutting the same circle at its maximum proves that the number with $k$ such maxima is $P(m,k-1)$ (also for $m=1$). In particular
+$a(n)=P(n+1,2)/16$ for A130651. This identifies the count in Mathar's observation with A000487, the two-interior-peak count.
+
+\section{An exact coefficient formula}
+Inserting a new largest entry into a word of length $m$ preserves the interior peak count when it is inserted at either end or in either gap beside an existing interior peak. These $2+2j$ positions are distinct. Each other insertion creates one peak. Thus
+\[
+ W_{m+1}=(2+(m-1)u)W_m+2u(1-u)W'_m,\qquad W_1=1.
+\]
+Define the Eulerian polynomial by $A_m(t)=(1-t)^{m+1}\sum_{r\ge1}r^mt^{r-1}$. Differentiating $t\sum r^mt^{r-1}$ gives
+$A_{m+1}=(1+mt)A_m+t(1-t)A_m'$. Substituting $u=4t/(1+t)^2$ in the preceding recurrence gives
+\[
+ A_m(t)=((1+t)/2)^{m-1}\,W_m(4t/(1+t)^2)
+\]
+by induction, starting with $A_1=W_1=1$. Extract $[u^{k-1}]$ by formal residue at zero. Since $du/u=(1-t)\,dt/(t(1+t))$, this yields
+\begin{equation}\label{formula}
+ P(m,k-1)=2^{m-2k+1}\sum_{j=1}^k j^m[t^{k-j}]
+                 (1-t)^{m+2}(1+t)^{2k-2-m}.
+\end{equation}
+This formal identity is valid for all $m,k\ge1$, including cases where the count is zero.
+
+For $k=3$, the three extracted coefficients, in increasing order of $j$, are $2(m-1)^2-3$, $2-2m$, and $1$. Taking $m=n+1$ gives exactly Kote\v{s}ovec's conjectured expression
+\[
+ a(n)=2^{n-8}\bigl(3^{n+1}-n\,2^{n+2}+2n^2-3\bigr),\qquad n\ge0.
+\]
+Summing each term by $\sum y^n=(1-y)^{-1}$ and its first two derivatives gives Barker's proposed ordinary generating function
+\[
+ \sum_{n\ge0}a(n)x^n=
+ \frac{x^4(1-3x)}{(1-2x)^3(1-4x)^2(1-6x)}.
+\]
+The generating function for the corresponding interior-peak sequence is already in Andr\'e's 1895 work, as recorded in A000487. Substitution of the index shift into Mitchell Harris's 2004 formula there also gives the closed form above.
+
+\section{Fixed and growing columns}
+\begin{theorem}
+Write $m=n-1$, $1\le k\le\lfloor n/2\rfloor$, and set
+\[
+ Q_{n,k}=\frac{T(n,k)}{n\,2^{n-2k} k^{n-1}}.
+\]
+Then $Q_{n,k}\to1$ whenever $m/k-\log m\to+\infty$, including every fixed $k$. If $m/k-\log m\to c\in\mathbb R$, then
+\[
+ Q_{n,k}\longrightarrow \exp(-2e^{-c}).
+\]
+\end{theorem}
+\begin{proof}
+Let $h=k-j$, and let $c_h=[t^h](1-t)^{m+2}(1+t)^{-(m+2-2k)}$. The normalized sum in \eqref{formula} has terms $c_h(1-h/k)^m$, $0\le h<k$, with leading term one. Here $m+2-2k\ge1$. Taking absolute values coefficientwise gives
+\[
+ |c_h|\le[t^h](1-t)^{-(2m+4)}
+ =\binom{2m+3+h}{h}\le (4m)^h/h!
+\]
+for $m\ge3$ and $h\le (m-1)/2$. The last inequality follows by bounding each numerator factor by $4m$. Since $(1-h/k)^m\le e^{-mh/k}$, summing over $h\ge1$ bounds $|Q_{n,k}-1|$ by $\exp(4m e^{-m/k})-1$. This proves the first limit.
+
+At the second scaling, $k\sim m/\log m$, so $k/m\to0$ and $m/k^2\to0$. For each fixed $h$, $c_h/m^h\to(-2)^h/h!$. Indeed the coefficient-generating function at $t=z/m$ converges uniformly on each bounded disk to $\exp(-2z)$ by expanding both logarithms. Also $(1-h/k)^m=e^{-mh/k}(1+o(1))$, by the second-order logarithmic estimate. Each summand therefore tends to $(-2e^{-c})^h/h!$. The bound above dominates the absolute value of the $h$th term by $B^h/h!$ for fixed $B$ and all sufficiently large $m$. Extend by zero for $h\ge k$ and sum by dominated convergence. This gives the second limit.
+\end{proof}
+\section*{Sources}
+V. Kote\v{s}ovec's 2015 question and A. Howroyd's 2020 identity are in \href{https://oeis.org/A263789}{A263789}. Hardin's sequence, Kote\v{s}ovec's 2012 formula, Barker's 2014 generating function and Mathar's 2015 identification appear in \href{https://oeis.org/A130651}{A130651}. For earlier results see D. Andr\'e, \href{https://doi.org/10.24033/bsmf.519}{\emph{M\'emoire sur les s\'equences des permutations circulaires}}, Bull. Soc. Math. France 23 (1895), 122--184, and the sources in \href{https://oeis.org/A000487}{A000487} and \href{https://oeis.org/A008303}{A008303}.
+\end{document}
