@@ -1,6 +1,6 @@
 # Proof fleet scoreboard
 
-The eight scoreboard releases contain **64 manuscripts**. The eighth adds four papers and nine pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Merged review for releases one through six](https://github.com/blakestone-x/math/pull/1) · [Review for releases seven and eight](https://github.com/blakestone-x/math/pull/2) · [Research queue](RESEARCH_PLAN.md)
+The eight scoreboard releases contain **65 manuscripts**. The eighth adds five papers and eleven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Merged review for releases one through six](https://github.com/blakestone-x/math/pull/1) · [Review for releases seven and eight](https://github.com/blakestone-x/math/pull/2) · [Research queue](RESEARCH_PLAN.md)
 
 ## Eighth release
 
@@ -9,6 +9,7 @@ The eight scoreboard releases contain **64 manuscripts**. The eighth adds four p
 | Late-growing multiset permutations, A215561 | The row constant is algebraic for every alphabet size. A general fixed-content theorem gives the limiting probability and the distribution of returns to zero. | [Paper](A215561/excursions.pdf) · [All 120 published counts, exact return counts and earlier board work](A215561/README.md) |
 | Up–down–down occurrences, A242819 | One generating function gives all conjectured fixed-column constants. At column $k$ of order $\sqrt n$, the leading prediction acquires an explicit correction factor. | [Paper](A242819/runs.pdf) · [All 2,668 published entries, exhaustive checks and earlier board work](A242819/README.md) |
 | Logarithmic marking, A246073 | The release-seven queue question is solved. At every requested order, a finite optimization gives the sharp uniform threshold for permutations that contain a bad cycle. | [Paper](A246073/marking-window.pdf) · [187 exact occupancy checks](A246073/window-verification.txt) · [Context](A246073/README.md) |
+| Greedy versus golden permutation patterns, A371823/A194832 | The candidate circles first differ at row 14. The golden row has an exact breadth formula at Fibonacci lengths. The greedy two-deletion claim is verified through size 20 and remains open in general. | [Paper](Golden-permutation-patterns/patterns.pdf) · [Lean row-14 certificate and exact search](Golden-permutation-patterns/README.md) |
 | Two-isogeny descent | Six Lean theorems give the squareclass fibers, quartic charts and dual composition on every point. These classical identities supply point-level input for an active Left to Solve BSD subproblem. The required maps on Tate–Shafarevich groups remain open. | [Paper](BSD-two-isogeny/descent.pdf) · [Lean proof, desk contribution and 14,704 point checks](BSD-two-isogeny/README.md) |
 
 ## Seventh release

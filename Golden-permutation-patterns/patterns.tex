@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\title{Deletion patterns in golden-ratio permutations\\and the first departure of the greedy rows}
+\author{Blake Stone's mathematics project\\\small Proof and computation developed with OpenAI Codex}
+\date{November 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute the minimum Manhattan distance in every rotation of a
+golden-ratio permutation of Fibonacci length. It determines exactly how many
+entries can be deleted with all resulting patterns distinct. This candidate
+family was suggested by the published greedy rows of A371822. The two
+circles first differ at length 14: the greedy row contains 8,076 distinct
+nonempty patterns and the best golden rotation contains 7,990. We give a
+local insertion criterion for the remaining two-deletion conjecture A371823.
+\end{abstract}
+
+\section{Exact breadth for a rotation sequence}
+For an irrational $\alpha$, place the labels $1,\ldots,n$ on a circle in
+order of the fractional parts $\{i\alpha\}$. The circular breadth $B(n)$
+is the minimum of $|i-j|$ plus the shorter cyclic distance between the two
+positions, measured in steps. The ordinary breadth after a cut uses linear
+position distance. By Bevan, Homberger and Tenner, Theorem~2.22, a permutation
+is $k$-prolific (all $\binom nk$ deletions of $k$ entries give different
+order patterns) exactly when its ordinary breadth is at least $k+2$.
+Let $F_0=0,F_1=1,F_{r+2}=F_{r+1}+F_r$, and set
+$\alpha=(\sqrt5-1)/2$. Reversing the circular order gives A194832.
+\begin{theorem}
+For $m\ge4$ and $n=F_m$, every cut of the circle has ordinary breadth
+\[
+ B(F_m)=F_{\lfloor m/2\rfloor}+F_{\lceil m/2\rceil}.
+\]
+For $F_m\le n<F_{m+1}$ every cut has breadth at least $B(F_m)$.
+In particular every rotation is $2$-prolific for every $n\ge8$.
+\end{theorem}
+\begin{proof}
+Write $q=F_m$, $p=F_{m-1}$. The convergent satisfies
+$|\alpha-p/q|<1/q^2$. The $q$ phases for labels $1,\ldots,q$ therefore
+have, up to a rotation, the same order as their residues $pi\bmod q$:
+each grid point moves in the same direction by less than one grid spacing.
+The circular distance for a positive label difference $d<q$ is
+$\min_{e\equiv pd\bmod q}|e|$.
+
+For $2\le j\le m-1$, the lattice $\{(d,e):e\equiv pd\bmod q\}$ has basis
+\[
+ v_j=(F_j,(-1)^{j-1}F_{m-j}),\qquad v_{j+1}.
+\]
+The congruence follows from the Fibonacci recurrence starting at $j=1,2$;
+the absolute determinant is
+$F_j F_{m-j-1}+F_{j+1}F_{m-j}=F_m$, the index of the lattice.
+If $F_j\le d<F_{j+1}$, write $(d,e)=u v_j+w v_{j+1}$. If $w=0$ then
+$|e|\ge F_{m-j}$. For $w>0$ the upper bound on $d$ forces $u<0$;
+for $w<0$ positivity of $d$ forces $u>0$. In either case the two
+contributions to $e$ have the same weak sign and $|e|\ge F_{m-j}$.
+The bound is attained at $d=F_j$. Thus the minimum is
+$\min_{2\le j\le m-1}(F_j+F_{m-j})$, attained at a middle index since
+the successive Fibonacci differences are nondecreasing.
+
+To recover the same minimum after any cut, choose an optimal label
+difference $d$ and circular rank displacement $s$ with $d+s=B(q)<q$.
+The $q-d$ admissible initial labels have distinct starting positions.
+The corresponding shortest arcs all have the same signed displacement
+(take either fixed direction in a tie); only $s$ starting positions cross
+a specified cut. Since $q-d>s$, some optimal pair survives the cut.
+Finally $B(n)$ is nondecreasing for any irrational rotation: a pair with
+label difference $<n$ in an $(n+1)$-circle belongs to either the block
+$1,\ldots,n$ or the block $2,\ldots,n+1$. Both give translates of the
+same $n$-circle, and restoring the omitted point cannot shorten either arc.
+The only other pair has label difference $n$ and breadth at least $n+1$,
+whereas adjacent labels in the $n$-circle give $B(n)\le1+\lfloor n/2\rfloor$.
+Now $B(8)=4$.
+\end{proof}
+
+\section{The greedy conjecture and its candidate}
+Scheuerle's A371822 inserts a new largest entry, allows a circular shift
+and maximizes the total number of different ordinary patterns over all
+lengths. A371823 asks whether the chosen row is always $2$-prolific from
+length seven. The published seventh row has ordinary breadth four. For the
+first thirteen published rows, some rotation agrees with A194832.
+At length fourteen the neighbors of $14$ on the published circle are
+$1,9$; on Kimberling's golden circle they are $6,1$. Thus even allowing a
+reversal cannot identify the circles. Direct subset enumeration gives
+8,076 patterns in the printed greedy permutation and at most 7,990 in any
+rotation of the golden permutation. Length fourteen is the first failure
+of the proposed identification. The greedy row itself still has
+$\binom{14}{2}=91$ different two-deletion patterns.
+
+There is a small tie convention in comparing with the printed data: the
+literal lexicographically first maximizing row at size three is $132$, while
+the printed row is $312$. Both have the profile $(1,2,1)$. We compute
+the literal rule separately and compare its profiles to all published
+A371823 entries. Given a subset of positions, append its final entry to
+the pattern of its prefix, recording the rank of the appended value
+among the retained entries. Multiplying the old code by the new length
+and adding this zero-based rank is injective on patterns of that length
+by successive Euclidean division. This enumerates every subset exactly
+once and counts distinct patterns by length. Each insertion position and
+each rotation is tested, with ties broken by lexicographic order.
+All 91 published profile entries agree. At every length $7\le n\le20$ the $\binom n2$ pairs of deletions
+give distinct patterns. A Lean
+certificate checks the 91 distinct patterns of the printed fourteenth
+row and the failure of every golden rotation and reversal there.
+
+\begin{theorem}
+If a circle on $n$ labels has circular breadth at least $k+2$, at least
+$n-k(k+1)$ of its $n$ gaps admit insertion of the new largest label with
+the same breadth lower bound. Every cut of each such extension is
+$k$-prolific.
+\end{theorem}
+\begin{proof}
+Old pairs cannot lose circular distance. For a new value $n+1$ and an
+old value $n+1-d$ only $1\le d\le k$ can violate the bound. The new
+position must then fall within $k+1-d$ steps of that old value, which
+excludes at most $2(k+1-d)$ gaps. Sum over $d$ and apply the breadth
+criterion to any cut.
+\end{proof}
+For two deletions, the next insertion only needs to stay more than two
+steps from the preceding maximum and more than one step from the
+second-largest letter. Proving that the unrestricted pattern-density
+maximizer keeps a sufficient separation at later sizes remains open.
+
+\paragraph{Sources.}
+C.~Kimberling, \href{https://oeis.org/A194832}{A194832};
+T.~Scheuerle, \href{https://oeis.org/A371822}{A371822} and
+\href{https://oeis.org/A371823}{A371823};
+D.~Bevan, C.~Homberger and B.~E.~Tenner,
+\href{https://arxiv.org/abs/1608.06931}{\emph{Prolific permutations and
+permuted packings: downsets containing many large patterns}}.
+The \href{https://github.com/lefttosolve2/open-math-agents/pull/131700}{proposed Left to Solve statement}
+uses the literal insertion and tie rule.
+\end{document}

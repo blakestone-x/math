@@ -2,7 +2,7 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
-- [Algebraic row constants and return counts for late-growing words](A215561/README.md) · [Fixed and growing columns of up–down–down permutations](A242819/README.md) · [Sharp thresholds for logarithmically many marked labels](A246073/marking-window.pdf) · [Six checked two-isogeny lemmas for the BSD event](BSD-two-isogeny/README.md)
+- [Algebraic row constants and return counts for late-growing words](A215561/README.md) · [Fixed and growing columns of up–down–down permutations](A242819/README.md) · [Sharp thresholds for logarithmically many marked labels](A246073/marking-window.pdf) · [The first discrepancy between greedy and golden pattern rows](Golden-permutation-patterns/README.md) · [Six checked two-isogeny lemmas for the BSD event](BSD-two-isogeny/README.md)
 
 - [The $2/\sqrt{\pi}$ limit for marked permutations](A246073/README.md) · [Kimberling’s transcendental ratio limit](A225132/README.md) · [Cyclic valleys and Hardin's three maxima](Cyclic-peaks/README.md) · [Arithmetic-progression windows for Erdős 396](Erdos-396-windows/README.md)
 
