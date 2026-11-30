@@ -1,6 +1,16 @@
 # Proof fleet scoreboard
 
-The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
+The seventh release adds five manuscripts, bringing the scoreboard to **61 manuscripts**. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Previous releases](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
+
+## Seventh release
+
+| Problem | Result | Manuscript and verification |
+|---|---|---|
+| White’s affine sequencings and circular permutation packings | An explicit sequencing for every nonprime finite field answers §8, Question 3. The paper also proves exact window-packing values and bounds the deficit for even orders. | [Manuscript](Circular-window-packings/manuscript.pdf) · [Finite-field checks and Lean certificates](Circular-window-packings/README.md) |
+| Barackouda’s numerator and denominator digit iterations | Every numerator digit stream becomes periodic, with preperiod plus period at most the original denominator. Strictly changing denominators can produce rational limits of any prescribed positive decimal period. There is a finite test for each rational candidate limit. | [Manuscript](Digit-iterations/paper.pdf) · [Prior examples, Lean proofs and checker](Digit-iterations/README.md) |
+| Sun’s Franel polynomials at the next two dyadic offsets | The exponents for which both polynomials at $2^t+2$ and $2^t+3$ are irreducible have lower density at least $1/4$. Every $t=3^h+1$ works. | [Manuscript](A000172/ternary-obstruction.pdf) · [Lean lemmas and verification](A000172/README.md) |
+| Turán’s brick factory problem | After cancelling pairs of reversed rotations, at most five remaining classes on one shore suffice for the Zarankiewicz lower bound. Unbalanced class sizes can force additional crossings. | [Manuscript](Brick-factory-rotations/five-rotation-classes.pdf) · [Exact polyhedral enumeration and four-class Lean inequality](Brick-factory-rotations/README.md) |
+| Krizek’s divisor identity with three distinct odd prime factors including seven | Combining a prior reduction with a complete search over two outer exponents through 256 and a divisibility bound, any counterexample in this class has at least 663 decimal digits. | [Manuscript](A245212/seven/seven.pdf) · [Prior reduction, verifier and Lean lemma](A245212/seven/README.md) |
 
 ## Sixth release
 

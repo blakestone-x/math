@@ -1,5 +1,8 @@
 # Math proofs
 
+- [Finite-field sequencings for White’s Question 3](Circular-window-packings/README.md) · [Rational limits in two digit iterations](Digit-iterations/README.md) · [A positive density of irreducible Franel pairs](A000172/ternary-obstruction.pdf)
+- [Brick-factory crossing bounds from rotation classes](Brick-factory-rotations/README.md) · [Krizek’s divisor identity at three odd primes including seven](A245212/seven/README.md)
+
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
 - [Bala’s companion supercongruences for every integer parameter](Bala-companion-supercongruences/README.md) · [The exact power of two in every cubic Franel row one below a power of two](Franel-dyadic-cubes/README.md)
