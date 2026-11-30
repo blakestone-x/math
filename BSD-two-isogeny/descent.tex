@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\title{A checked coordinate dictionary for descent by a two-isogeny}
+\author{Blake Stone's mathematics project\\\small Formalization developed with OpenAI Codex}
+\date{November 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give explicit preimages for the squareclass test on a two-isogeny,
+including its zero fiber, and recover tangent doubling from the two maps
+on every point. A second calculation identifies the two exceptional classes
+on a binary quartic covering. The accompanying Lean proofs implement these
+classical facts for the local-to-global input of a Left to Solve descent
+problem.
+\end{abstract}
+
+\section{Point maps and fibers}
+Let $K$ be a field of characteristic different from two, and write
+$E_{a,b}:y^2=x(x^2+ax+b)$, with $b(a^2-4b)\ne0$ for the elliptic
+curve interpretation. Write $a'=-2a$, $b'=a^2-4b$. The two-isogeny
+$\phi:E_{a,b}\to E_{a',b'}$ takes infinity and $(0,0)$ to infinity; at
+$x\ne0$ its coordinates are
+\[
+ X=(y/x)^2,\qquad Y=(y/x)(x-b/x).
+\]
+Substitution and the equation of $E_{a,b}$ give
+$Y^2=X(X^2-2aX+b')$.
+\begin{theorem}
+A target point with $X\ne0$ is in the image exactly when $X$ is a square
+in $K$. The target point $(0,0)$ is in the image exactly when $b'$ is a
+square in $K$.
+\end{theorem}
+\begin{proof}
+For the first assertion necessity is the formula for $X$. Write $X=z^2$
+with $z\ne0$. Then $(Y/z)^2=(z^2-a)^2-4b$. Set
+\[
+ x=(z^2-a+Y/z)/2,\qquad y=zx.
+\]
+The quadratic identity $x^2+(a-z^2)x+b=0$ gives $x\ne0$ and puts $(x,y)$
+on the source. Its second image coordinate is
+$z(2x+a-z^2)=Y$, including the case $Y=0$. An affine preimage of $(0,0)$
+has $y=0$ and a nonzero root $x$ of $x^2+ax+b=0$. Equivalently
+$b'=(2x+a)^2$; conversely a square root $z$ of $b'$ gives the nonzero
+root $(z-a)/2$.
+\end{proof}
+
+Apply the same formula to $E_{a',b'}$. The resulting coefficients
+are $(4a,16b)$, so $(U,V)\mapsto(U/4,V/8)$ returns to the original
+model. The composite sends infinity and every $y=0$ point to infinity.
+For $xy\ne0$, put $s=(3x^2+2ax+b)/(2y)$ and $x_D=s^2-a-2x$.
+The composition has coordinates
+\[
+ (Y/X)^2/4=x_D,\qquad (Y/X)(X-b'/X)/8=s(x-x_D)-y.
+\]
+One direct check replaces $b$ by $y^2/x-x^2-ax$ on both sides and
+clears denominators. These are the tangent doubling formulas. The Lean
+proof verifies both rational identities, then handles the exceptional
+points in a separate theorem about the complete point maps.
+
+\section{What the two axes of a quartic represent}
+For $d\in K^\times$ consider the equation
+\[
+ w^2=d u^4+a u^2v^2+(b/d)v^4,\qquad (u,v)\ne(0,0).
+\]
+\begin{theorem}
+This equation has a solution if and only if at least one of the following
+holds: $d$ is a square; $b/d$ is a square; or $E_{a,b}$ contains a point
+with $x=d t^2$ for some $t\ne0$.
+\end{theorem}
+\begin{proof}
+If $v=0$, then $d=(w/u^2)^2$. If $u=0$, then $b/d=(w/v^2)^2$.
+The converse constructions take $(u,v)=(1,0)$ and $(0,1)$ respectively.
+When $uv\ne0$, take $t=u/v$, $x=dt^2$, $y=duw/v^3$ and multiply the
+quartic equation by $d^2u^2/v^6$. Conversely from $(dt^2,y)$ take
+$(u,v,w)=(t,1,y/(dt))$.
+\end{proof}
+
+\paragraph{Scope and sources.}
+These are classical two-isogeny descent formulas; see J.~H. Silverman,
+\emph{The Arithmetic of Elliptic Curves}, 2nd ed., Chapter~X, Section~4,
+especially Proposition~4.9. For the
+\href{https://lefttosolve.com/p/WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R3.H1}{Left to Solve geometric-bridge hypothesis},
+take $a=0$ and $b=-p,4p$ with $p\equiv3\bmod8$. The preceding arguments
+supply the point-level identities for both models over $\mathbb Q$ and each
+completion. The remaining hypothesis asks for induced homomorphisms on
+Tate--Shafarevich groups, and for a cohomological description of their
+kernels under rational changes of model. The universal no-tower problem
+for rational elliptic curves remains open.
+\end{document}

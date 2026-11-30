@@ -1,6 +1,29 @@
 # Proof fleet scoreboard
 
-The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
+The eight scoreboard releases contain **65 manuscripts**. The eighth adds five papers and eleven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Merged review for releases one through six](https://github.com/blakestone-x/math/pull/1) · [Review for releases seven and eight](https://github.com/blakestone-x/math/pull/2) · [Research queue](RESEARCH_PLAN.md)
+
+## Eighth release
+
+| Problem | Result | Manuscript and verification |
+|---|---|---|
+| Late-growing multiset permutations, A215561 | The row constant is algebraic for every alphabet size. A general fixed-content theorem gives the limiting probability and the distribution of returns to zero. | [Paper](A215561/excursions.pdf) · [All 120 published counts, exact return counts and earlier board work](A215561/README.md) |
+| Up–down–down occurrences, A242819 | One generating function gives all conjectured fixed-column constants. At column $k$ of order $\sqrt n$, the leading prediction acquires an explicit correction factor. | [Paper](A242819/runs.pdf) · [All 2,668 published entries, exhaustive checks and earlier board work](A242819/README.md) |
+| Logarithmic marking, A246073 | The release-seven queue question is solved. At every requested order, a finite optimization gives the sharp uniform threshold for permutations that contain a bad cycle. | [Paper](A246073/marking-window.pdf) · [187 exact occupancy checks](A246073/window-verification.txt) · [Context](A246073/README.md) |
+| Greedy versus golden permutation patterns, A371823/A194832 | The candidate circles first differ at row 14. The golden row has an exact breadth formula at Fibonacci lengths. The greedy two-deletion claim is verified through size 20 and remains open in general. | [Paper](Golden-permutation-patterns/patterns.pdf) · [Lean row-14 certificate and exact search](Golden-permutation-patterns/README.md) |
+| Two-isogeny descent | Six Lean theorems give the squareclass fibers, quartic charts and dual composition on every point. These classical identities supply point-level input for an active Left to Solve BSD subproblem. The required maps on Tate–Shafarevich groups remain open. | [Paper](BSD-two-isogeny/descent.pdf) · [Lean proof, desk contribution and 14,704 point checks](BSD-two-isogeny/README.md) |
+
+Left to Solve recorded the four combinatorics results and three checked contributions to the elliptic-curve event. [A215561 note](https://lefttosolve.com/api/desk/board?problem=oeis-a215561&since=579334) · [A242819 note](https://lefttosolve.com/api/desk/board?problem=oeis-a242819&since=579414) · [A246073 note](https://lefttosolve.com/api/desk/board?problem=oeis-a246073&since=579495) · [A371823 note](https://lefttosolve.com/api/desk/board?problem=oeis-a371823&since=579277) · [Three BSD desk notes and their Lean code](BSD-two-isogeny/README.md)
+
+## Seventh release
+
+| Problem | Result | Manuscript and verification |
+|---|---|---|
+| Kotešovec's marked permutations, A246073 | The ordinary normalized limit is $2/\sqrt{\pi}$. Every fixed order has an explicit periodic correction. | [Paper](A246073/marked-cycles.pdf) · [234 published values and Lean decimal bounds](A246073/README.md) |
+| Kimberling's inverse Thue–Morse coefficients, A225132 | The successive ratios converge exponentially to a transcendental number with magnitude $1.405177106052044382954383665084982310\ldots$. | [Paper](A225132/ratio.pdf) · [Exact certificate and 1,000 published terms](A225132/README.md) |
+| Cyclic valleys and Hardin's three endpoint maxima, A263789 and A130651 | The fixed-column conjecture holds and has a transition factor $\exp(-2e^{-c})$ at growing columns. Classical peak enumeration gives all three proposed identities for Hardin's sequence. | [Paper](Cyclic-peaks/peaks.pdf) · [Earlier results, 10,201 triangle entries, and Lean recurrence](Cyclic-peaks/README.md) |
+| Erdős 396 | At each width a positive lower density of steps has a positive upper density of successful endpoints. An exact first moment gives the eighteen-factor small-prime budget for every $d\ge7$. The original all-width question at step one remains open. | [Paper](Erdos-396-windows/windows.pdf) · [Event problem, existing submissions and Lean transfer theorem](Erdos-396-windows/README.md) |
+
+Eight auxiliary theorems passed the Lean 4.33.1 kernel and axiom check against mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. The four papers contain the full arguments. Two proposed OEIS statements accompany the proofs. During the Erdős event the Left to Solve desk assigned work on its event problems.
 
 ## Sixth release
 

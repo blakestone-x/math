@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ud}{\overline{\mathrm d}}
+\newcommand{\ldens}{\underline{\mathrm d}}
+\newcommand{\B}{\mathcal B}
+\title{Central binomial divisibility on arithmetic progressions\\and a prime-by-prime mean for consecutive windows}
+\author{Blake Stone's mathematics project\\\small Proof developed with OpenAI Codex}
+\date{November 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $B(n)=\binom{2n}n$. For every width $w$, a positive lower density of steps $h$ admit a positive upper density of $n$ for which $\prod_{i=0}^{w-1}(n-ih)$ divides $B(n)$. The lower bound for the upper density can be chosen uniformly over those steps. For consecutive windows we also evaluate the limiting mean number of deficient primes $p\le X^{1/d}$ exactly. At width 18 the mean alone proves the small-prime budget in a current reduction of Erd\H{o}s Problem 396 for every $d\ge7$. The existence of unit-step witnesses at every width remains open.
+\end{abstract}
+
+\section{Transferring a finite pattern}
+Let $F$ be a nonempty finite set of nonnegative offsets and $n>\max F$. Put $D_F(n)=\prod_{i\in F}(n-i)$ and $G=\{m\ge1:m\mid B(m)\}$. Write $\ud$ and $\ldens$ for upper and lower natural density.
+\begin{lemma}\label{transfer}
+The conditions $D_F(n)\mid B(n)$ and $n-i\in G$ for all $i\in F$ differ on a set of natural density zero.
+\end{lemma}
+\begin{proof}
+For $p>2\max F$ a prime dividing $D_F(n)$ hits exactly one factor $m=n-i$. The units digit of $m$ in base $p$ is zero. Adding $i$ changes only this digit and $2i<p$. Hence doubling $m$ or $n$ gives the same carries. By Kummer's theorem $v_p B(n)=v_p B(m)$. Also $v_pD_F(n)=v_p m$. Thus the conditions at every such prime agree exactly.
+
+For each of the finitely many other primes $p$, the demand $v_pD_F(n)$ has a uniformly small tail in upper density: the set where it is at least $r|F|$ has upper density at most $|F|p^{-r}$ because some factor is a multiple of $p^r$. For each fixed $A$, the set where $v_pB(n)<A$ has density zero. Indeed, among the first $L$ base-$p$ digits, every digit at least $\lceil p/2\rceil$ supplies a carry in doubling. The digits are independent and uniform in complete residue blocks modulo $p^L$. The resulting binomial probability of fewer than $A$ such digits tends to zero with $L$. Translation gives the same conclusion for $B(n-i)$. Comparing these bounds for fixed $r$ and then letting $r$ grow shows that failure at any of the finitely many primes in either condition has density zero.
+\end{proof}
+
+\begin{theorem}\label{steps}
+For each $w\ge1$ there are $c_w>0$ and a positive integer $M_w$ such that for every $q\ge1$ some $1\le j\le M_w$ satisfies
+\[
+ \ud\left\{n>(w-1)jq:\prod_{i=0}^{w-1}(n-ijq)\mid B(n)\right\}\ge c_w.
+\]
+In particular the set of steps $h$ giving upper density at least $c_w$ has lower density at least $M_w^{-2}$.
+\end{theorem}
+\begin{proof}
+Ford and Konyagin proved that $G$ has a positive natural density $\alpha$. For $w=1$ the conclusion follows directly. For $w\ge2$, choose $M=M_w$ by the finite form of Szemer\'edi's theorem so every subset of $\{0,\ldots,M-1\}$ of size at least $\alpha M/2$ contains a length-$w$ arithmetic progression of positive difference. Fix $q$. Averaging $\sum_{u<M}1_G(x+uq)$ over $1\le x\le X$ gives $\alpha M+o(1)$ as $X\to\infty$. The lower density of $x$ for which that sum is at least $\alpha M/2$ is at least $\alpha/(2-\alpha)\ge\alpha/2$, by bounding all counts by $M$.
+
+For each such $x$, a progression of indices has starting index $a$ and step $j\ge1$, with fewer than or equal to $M^2$ choices of the pair. One pair occurs on a set of upper density at least $\alpha/(2M^2)$. Translate $x$ to its last term $n=x+(a+(w-1)j)q$ and apply Lemma \ref{transfer} with offsets $0,jq,\ldots,(w-1)jq$. This gives $c_w=\alpha/(2M^2)$ independent of $q$. For $q\le H/M$ the chosen $h=jq$ is at most $H$, and any $h$ is produced by at most $M$ choices of $q$. Counting gives the lower-density assertion.
+\end{proof}
+
+\section{The mean number of deficient primes}
+Return to consecutive offsets $F=\{0,\ldots,w-1\}$ and write $D_w=D_F$. An endpoint $w\le n<X$ is deficient at $p$ if $v_pB(n)<v_pD_w(n)$. Define
+\[
+ E_{w,d}(X)=\frac1X\sum_{w\le n<X}
+   \#\{p\text{ prime}:p^d\le X,\ v_pB(n)<v_pD_w(n)\}.
+\]
+\begin{theorem}\label{mean}
+For fixed integers $w,d\ge1$,
+\[
+ \lim_{X\to\infty}E_{w,d}(X)
+ = w\sum_{j=d}^{\infty}2^{1-j}\log(1+1/j)
+ \sim \frac{4w}{d\,2^d}\qquad(d\to\infty).
+\]
+\end{theorem}
+\begin{proof}
+Fix an auxiliary cutoff $B>2w+2$. For primes up to $B$, the contribution tends to zero by the fixed-prime argument in Lemma \ref{transfer}. For a prime $p>B$ at most one offset is hit. Except when $p^2\mid n-i$ for some $i$, deficiency means $p\mid n-i$ and $p\nmid B(n)$. The total difference between the two means is at most $w\sum_{p>B}1/p^2=O(w/B)$, since the positive values of $n-i$ are at most $X$.
+
+Fix an offset $i<w$ and divide the primes into bands $X^{1/(j+1)}<p\le X^{1/j}$ for $j\ge d$. A candidate $n\equiv i\bmod p$ contributes when doubling $(n-i)/p$ in base $p$ has no carries. Put $a_p=(p+1)/2$. With the low digit of $n$ fixed to $i$, exactly $a_p^{j-1}$ residues in a full block modulo $p^j$ avoid carries in the next $j-1$ digits. In a band with
+\[
+ 1/(j+1)+\epsilon\le\log p/\log X\le1/j-\epsilon
+\]
+and fixed $j,\epsilon>0$, the leading digit $\lfloor n/p^j\rfloor$ is $o(p)$ uniformly, so no higher carry is possible when the lower digits are good. Also $p^j=o(X)$ uniformly. Counting full and partial residue blocks therefore gives
+\[
+ \frac{1}{p}\left(\frac{a_p}{p}\right)^{j-1}
+ \left(1+O\!\left(\frac{p^j}{X}\right)\right)
+\]
+as the count divided by $X$, initially including $0\le n<w$. Across all candidate primes $p>B>w$, a fixed offset can gain at most the endpoint $n=i$ per prime, hence the change is $O(\pi(X)/X)=o(1)$.
+
+Throughout the untrimmed band the count including the short initial interval is bounded above by $(2/p)(a_p/p)^{j-1}$ since $p^j\le X$. Mertens' prime reciprocal theorem gives $\sum_{X^u<p\le X^v}1/p\to\log(v/u)$ for fixed $0<u<v$. It bounds the deleted end strips by a quantity tending to zero as $\epsilon\downarrow0$. Thus each fixed band contributes $2^{1-j}\log(1+1/j)$ per offset in the limit. The band reciprocal sum is bounded uniformly in $j,X$: it lies in an interval $(y,y^2]$, where Mertens' bound is uniform for $y\ge2$, and the smaller $y$ case is bounded directly. Since $a_p/p\le2/3$, all band contributions are dominated by a summable geometric sequence. Sum over $j$, multiply by $w$, and let $B$ grow to remove the square error. The final asymptotic follows by writing $j=d+r$ and using $d\log(1+1/(d+r))\to1$ for fixed $r$, bounded by 1.
+\end{proof}
+
+\section{The eighteen-factor budget}
+The fraction of endpoints failing at any prime $p^d\le X$ is at most $E_{18,d}(X)$. Its upper limit is at most $72/(d2^d)<1/(2d)$ for $d\ge8$. For $d=7$, bound the terms at $j=7,8$ using $\log(1+x)\le x-x^2/2+x^3/3$ and the tail using $\log(1+1/j)\le1/9$. This gives the strict upper bound
+\[
+ 18\left[\sum_{j=7}^{8}2^{1-j}\left(\frac1j-\frac1{2j^2}
+ +\frac1{3j^3}\right)+\frac{2^{-7}}9\right]<\frac1{14}.
+\]
+Consequently at most $X/(2d)$ endpoints fail for every sufficiently large $X$, for each $d\ge7$. This supplies an explicit threshold in the small-prime step proposed by \texttt{physbuzz}. For large primes, the positive density of successful unit-step windows required in the companion step is still unknown. A first moment counts failures with multiplicity and does not determine their union.
+\section*{Sources}
+The original unit-step question is \href{https://www.erdosproblems.com/396}{Erd\H{o}s Problem 396}. K. Ford and S. Konyagin, \href{https://arxiv.org/abs/1909.03903}{\emph{Divisibility of the central binomial coefficient}}, prove the density of $G$ and an exponential small-prime estimate for an unshifted integer. Their paper credits the underlying carry characterization to Kummer. For finite density Szemer\'edi see E. Szemer\'edi, \emph{On sets of integers containing no $k$ elements in arithmetic progression}, Acta Arith. 27 (1975), 199--245. Earlier Pomerance comparisons and the unit-step sieve are referenced in the \href{https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos396.erdos_396.R1.H2.R1.H2.R3.lean}{Left to Solve reduction}. Independent Lean submissions by \href{https://github.com/lefttosolve2/open-math-agents/pull/44525}{DPS0340} and \href{https://github.com/lefttosolve2/open-math-agents/pull/45569}{mijuny} address its qualitative small-prime bound. The exact first moment and variable-step statements above have separate conclusions.
+\end{document}

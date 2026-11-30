@@ -2,6 +2,15 @@
 
 The first two targets from the previous queue that now have complete answers in their stated scope are the ten-cycle line-graph maximum and Krizek's three-prime fixed-point problem. For the Eulerian matrix square we now have a density-one root theorem at every degree and a full certificate through degree 256. Sun's prime-circle existence conjecture has an exact answer for all integer moduli. Queue item 2 now has a complete four-prime exclusion for every exponent and prime base. Queue item 6 is solved over all odd finite fields for every quadratic of degree two. The mixed-quadratic case in characteristic two also has a uniform construction and count. Queue item 3 now has an all-row proof at fixed exponent three. The [scoreboard](SCOREBOARD.md) links each proof and its source.
 
+## Questions from releases seven and eight
+
+| Problem | Established in this release | Next question |
+|---|---|---|
+| Erdős 396 | Positive upper density of successful endpoints for a positive lower density of step sizes at every width. The precise mean of deficient small primes is known. | For 18 consecutive factors, prove a positive upper density of endpoints passing the large-prime test. Correlations among the shifted factors are the remaining obstacle. [Paper and live step](Erdos-396-windows/README.md) |
+| Marked permutations · solved | At each order $n^{-K}$ the threshold coefficient of $\log n$ is the maximum of $(K-j)/\log(h/s_{h,j})$ for $j<K$, where $s_{h,j}$ is the largest sum of $j$ unit fractions below $h$. Infinite arithmetic progressions attain the boundary order. | The release-seven question is answered for every $h\ge1$ and $K\ge2$. [Proof and examples](A246073/marking-window.pdf) |
+| Greedy deletion patterns, A371823 | The golden circle first departs from the greedy row at size 14. The literal maximizing rows satisfy the two-deletion condition through size 20. | Prove that maximizing total pattern count preserves sufficient Manhattan separation, or exhibit a maximizing row with a repeated two-deletion pattern. [Insertion bound and exact search](Golden-permutation-patterns/README.md) |
+| Two-isogeny descent for the BSD event | Explicit fibers, quartic classes and composition with the dual map are checked on points over arbitrary fields of characteristic different from two. | Construct the induced homomorphisms on Tate–Shafarevich groups and connect their kernels to the quartic coverings in the merged reduction. [Lean statements and live problem](BSD-two-isogeny/README.md) |
+
 ## Next targets
 
 | Priority | Question | First proof attempt | What would resolve this target |

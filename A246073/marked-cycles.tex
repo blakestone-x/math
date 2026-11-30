@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}{\mathbf{1}}
+\title{Divisor cycles in a permutation with prescribed fixed points of a power}
+\author{Blake Stone's mathematics project\\\small Proof developed with OpenAI Codex}
+\date{November 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kote\v{s}ovec asked for the lower limit of a normalized count of permutations of $2n$ whose $n$th power fixes the first $n$ points. We prove convergence along all integers to $2/\sqrt{\pi}$. The first correction distinguishes even from odd indices. More generally, when a permutation acts on $hn$ points and the number of marked points grows faster than $\log n$, we obtain an expansion to every fixed order. Its coefficients are periodic functions specified by finite Egyptian-fraction equations.
+\end{abstract}
+\section{The expansion}
+Let $h$ be a fixed positive integer, $N=hn$, and mark any fixed $b=b(n)$ of the $N$ labels. Write $P_{h,b}(n)$ for the probability that $\pi^n$ fixes every marked label, for $\pi$ uniform in $S_N$. A cycle fixes its members under this power precisely when its length divides $n$. Call such a cycle good.
+
+Let $D_{h,j}$ consist of tuples $1\le d_1\le\cdots\le d_j$ satisfying $\sum_i1/d_i=h$. For a tuple let $m_d$ be the multiplicity of $d$. Put
+\[
+ C_{h,j}(n)=\sum_{\substack{\boldsymbol d\in D_{h,j}\\ d_i\mid n\ \text{for all }i}}
+ \frac{\prod_i d_i}{\prod_d m_d!}.
+\]
+Each $D_{h,j}$ is finite. After fixing a prefix whose remaining sum is $s>0$, the next denominator is at most the number of remaining slots divided by $s$. Applying this bound successively proves finiteness. Thus every coefficient is bounded and periodic.
+\begin{theorem}\label{main}
+If $b/\log n\to\infty$, then for every fixed integer $K\ge h$,
+\[
+ P_{h,b}(n)=\sum_{j=h}^K\frac{C_{h,j}(n)}{n^j}
+                 +O_{h,K}(n^{-K-1}).
+\]
+The probability of satisfying the marked condition while having a cycle of length not dividing $n$ is $O_{h,A}(n^{-A})$ for every fixed $A$. The starting index for either bound may depend on the marking sequence.
+\end{theorem}
+\begin{lemma}\label{gap}
+For fixed $h,J$ there is $\delta>0$ such that every sum of at most $J$ positive unit fractions strictly below $h$ is at most $h-\delta$.
+\end{lemma}
+\begin{proof}
+If a sequence of such sums approached $h$, pass to a subsequence of constant length and order its denominators. Pass to further subsequences so that each coordinate is constant or tends to infinity. The constant coordinates sum to $h$ in the limit. Every term of the subsequence is then at least $h$, a contradiction.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{main}]
+Fix a truncation $J\ge h$. There are at most $\log^2 n$ cycles except on an event of probability $O_{h,A}(n^{-A})$ for every $A$. Indeed, inserting the largest element gives $\mathbb E[t^{\#\mathrm{cycles}}]=t(t+1)\cdots(t+N-1)/N!$, so $\mathbb E[2^{\#\mathrm{cycles}}]=N+1$.
+
+Call a good cycle large if its length is at least $n/\log^3 n$. The expected number of ordered selections of $J+1$ distinct large cycles is at most
+\[
+ \left(\sum_{\substack{d\mid n\\ d\le\log^3 n}}\frac d n\right)^{J+1}
+ =O_J\bigl(n^{-J-1}\log^{6(J+1)}n\bigr).
+\]
+For prescribed ordered lengths $\ell_1,\ldots,\ell_s$ with total at most $N$, the expectation is exactly $\prod_i1/\ell_i$. To see this, choose ordered disjoint cycles on the labels and permute the remaining labels arbitrarily, then divide by $N!$. Larger totals have expectation zero.
+
+Outside these two exceptional events, the good cycles below the threshold cover at most $n/\log n$ points altogether. If the large cycles do not cover all $N$ points, Lemma \ref{gap} leaves at least $\delta n$ points outside them. Hence at least $\delta n/2$ points lie in bad cycles for large $n$. Conditional on cycle lengths, these points form a uniform subset of their given size. The probability that they miss all the marks is at most $(1-\delta/(2h))^b$, smaller than every fixed inverse power of $n$.
+
+It remains to count cycle types that fill $N$ with at most $J$ good cycles. For large $n$ every cycle in such a type is large, by finiteness of all $D_{h,j}$ with $j\le J$. A type specified by $\boldsymbol d$ has probability $\prod_i(d_i/n)/\prod_d m_d!$, by the same cycle count, now removing the ordering within equal lengths. Fewer than $h$ good cycles cannot fill $N$. This gives the displayed expansion through order $J$ with error $O_{h,J}(n^{-J-1}\log^{6(J+1)}n)$ and bounds all admissible permutations having a bad cycle by that error. Taking $J=K+1$ and absorbing the bounded next coefficient proves the first assertion. Taking $J>A$ proves the second.
+\end{proof}
+\section{The conjectured constant and its corrections}
+Take $h=2$ and $b=n$. The unique two-term partition of 2 is $1+1$. The only three-term one is $1+1/2+1/2$. For four terms the possible sorted denominators are $(2,2,2,2)$, $(1,3,3,3)$, $(1,2,4,4)$ and $(1,2,3,6)$, obtained by the prefix bound above. Therefore
+\begin{align*}
+ P_{2,n}(n)&=\frac{1}{2n^2}+\frac{2\ind_{2\mid n}}{n^3}+\frac{1}{n^4}
+ \left(\tfrac23\ind_{2\mid n}+\tfrac92\ind_{3\mid n}+16\ind_{4\mid n}
+ +36\ind_{6\mid n}\right)+O(n^{-5}).
+\end{align*}
+The OEIS count is $a(n)=(2n)!P_{2,n}(n)$. Multiplication by
+$4n^{5/2}\binom{2n}n/4^n$ converts the probability to Kote\v{s}ovec's normalization. The central-binomial Stirling expansion gives
+\[
+ \frac{a(n)}{(n-1)!^2\,4^{n-1}/\sqrt n}
+ =\frac{2}{\sqrt{\pi}}\left(1+\frac{4\ind_{2\mid n}-1/8}{n}
+ +O(n^{-2})\right).
+\]
+In particular the conjectured lower limit $1.128\ldots$ is the ordinary limit. For general $h$ the leading probability is $1/(h!n^h)$, since $D_{h,h}$ consists of the all-ones tuple.
+\section*{Sources and verification}
+The question and the values tabulated by Alois P. Heinz and V\'aclav Kote\v{s}ovec appear in \href{https://oeis.org/A246073}{OEIS A246073}, with the array in \href{https://oeis.org/A246072}{A246072}. For unrestricted permutation orders, see A. C. Niemeyer and C. E. Praeger, \href{https://arxiv.org/abs/1702.07406}{\emph{On permutations of order dividing a given integer}}, J. Algebraic Combin. 26 (2007), 125--142. They study an exponent at least the degree. The argument above also handles an exponent dividing the degree and a proper subset of marked labels. The accompanying verifier enumerates small permutations, checks the published table, and independently solves the finite unit-fraction equations.
+\end{document}

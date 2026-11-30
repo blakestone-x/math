@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\title{Counting up--down--down occurrences\\from fixed columns to the square-root range}
+\author{Blake Stone's mathematics project\\\small Proof developed with OpenAI Codex}
+\date{November 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For permutations counted by the number of occurrences of an ascent followed by
+a prescribed string of descents, we obtain a bivariate generating function.
+For up--down--down it gives all the column constants conjectured by
+V\'aclav Kote\v{s}ovec, a polynomial approximation with an exponential error
+in each column, and the limiting correction when the column index grows as
+the square root of the permutation length.
+\end{abstract}
+
+\section{Run enumeration}
+For $m\ge2$, let $T_m(n,k)$ count the permutations with $k$ occurrences of
+one ascent followed immediately by $m-1$ descents. Each comparison is between
+consecutive letters. Put $F_m=\sum_{n,k} T_m(n,k)u^k z^n/n!$.
+\begin{theorem}
+\[
+F_m(z,u)=
+\frac{\displaystyle\sum_{j\ge0}(1-u)^j z^{mj}/(mj)!}
+     {\displaystyle\sum_{j\ge0}(1-u)^j
+              \bigl(z^{mj}/(mj)!-z^{mj+1}/(mj+1)!\bigr)} .
+\]
+\end{theorem}
+\begin{proof}
+An occurrence starts immediately before a maximal decreasing run of length
+at least $m$, other than the first run. The first run has weight $1$ at
+every positive length, so its ordinary weight series is $W_0=x/(1-x)$.
+The other runs have series $W=W_0+(u-1)x^m/(1-x)$. To count permutations
+with a given list of maximal runs, force each boundary to be an ascent by
+inclusion--exclusion. When selected boundaries are made descents instead,
+the pieces on either side merge into decreasing blocks. For a given list
+of merged lengths $l_i$ the count is $n!/\prod l_i!$, since one chooses
+the labels in each block and their order is forced. A merged block formed
+from $s$ original runs has sign $(-1)^{s-1}$. Thus the first merged block
+has series $W_0/(1+W)$ and each later one has $W/(1+W)$.
+
+Let $\mathcal T(\sum f_l x^l)=\sum f_l z^l/l!$. Summing over the number of
+merged blocks gives $F_m=1+\mathcal T(W_0/(1+W))/\mathcal T(1/(1+W))$.
+Now $1/(1+W)=(1-x)/(1-(1-u)x^m)$ and
+$(1+W_0)/(1+W)=1/(1-(1-u)x^m)$, as claimed.
+\end{proof}
+
+\section{A simple moving pole}
+Set $m=3$, $T=T_3$, and
+\[
+ A(z)=\sum_{j\ge0}\frac{z^{3j}}{(3j)!},\quad
+ B(z)=\sum_{j\ge0}\frac{z^{3j+1}}{(3j+1)!},\quad
+ D(z,u)=A(\lambda z)-\lambda^{-1}B(\lambda z),\quad
+ \lambda=(1-u)^{1/3}
+\]
+with $\lambda(0)=1$. Put $\rho=2\pi/(3\sqrt3)$. The roots-of-unity filter
+gives $D(z,0)=e^{-z/2}(\cos(\sqrt3 z/2)-\sin(\sqrt3 z/2)/\sqrt3)$.
+Its zeros are $\rho(1+3j)$, $j\in\mathbb Z$. For each fixed $\rho<R<2\rho$,
+the implicit function theorem and Rouch\'e's theorem give a unique simple zero
+$\rho(u)$ in $|z|\le R$ for $|u|$ small. Define analytic functions
+\[
+ C(u)=-\frac{A(\lambda\rho(u))}{\rho(u)D_z(\rho(u),u)},\qquad
+ g(u)=\log\frac{\rho}{\rho(u)},\qquad g(0)=0 .
+\]
+After subtracting $C(u)/(1-z/\rho(u))$, the remainder is analytic on
+$|z|\le R$ and uniformly bounded on its boundary for $|u|\le\epsilon$,
+with $\epsilon>0$ sufficiently small. Consequently,
+\[
+ [z^n]F_3(z,u)=\rho^{-n} C(u)e^{ng(u)}+O(R^{-n}) .
+ \tag{1}
+\]
+At $z=\rho$ we have $D_z(\rho,0)=-e^{-\rho/2}$ and
+$A(\rho)=B(\rho)=(e^\rho+e^{-\rho/2})/3$.
+Also $D_u(z,0)=-(zD_z(z,0)+B(z))/3$. Implicit differentiation gives
+\[
+ c_0=C(0)=\frac{1+e^{\pi/\sqrt3}}{3\rho},\qquad
+ \gamma=g'(0)=\frac{c_0-1}{3}>0 .
+\]
+
+\begin{theorem}
+For each fixed $k\ge0$ there is an explicit polynomial $P_k$ of degree $k$
+with
+\[
+ \frac{T(n,k)}{n!}=\rho^{-n}P_k(n)+O_k(R^{-n}),\qquad
+ P_k(n)=[u^k] C(u)e^{ng(u)} .
+\]
+Its leading coefficient is $c_0\gamma^k/k!$. For $k=k(n)\ge0$ with
+$k/\sqrt n\to t<\infty$,
+\[
+ \frac{T(n,k)}{n!\rho^{-n} c_0(n\gamma)^k/k!}
+ \ \longrightarrow\ \exp\left(\frac{g''(0)t^2}{2\gamma^2}\right).
+\]
+\end{theorem}
+\begin{proof}
+Cauchy's coefficient bound on (1) gives an error $O(\epsilon^{-k}R^{-n})$.
+Since $g(0)=0$, only exponential powers at most $k$ can contribute to $P_k$.
+The term of degree $k$ comes from $(\gamma u)^k$ and $C(0)$.
+
+For the growing column write $\eta=g''(0)/2$ and
+$g(u)=\gamma u+\eta u^2+h(u)$ with $h(u)=O(u^3)$.
+Relative to $[u^k] e^{n\gamma u}$, multiplication by
+$L(u)=\sum l_j u^j$ has absolute contribution bounded by
+$\sum_j |l_j|v^j$, where $v=k/(n\gamma)$; indeed the exact multiplier for
+$u^j$ is $(k)_j/(n\gamma)^j$. This absolute-coefficient norm is
+submultiplicative. The norm of
+$(C(u)/c_0)\exp(nh(u))-1$ is $O(v+nv^3)=o(1)$ for $k=O(\sqrt n)$,
+by analyticity, while the norm of $\exp(n\eta u^2)$ is at most
+$\exp(n|\eta|v^2)=O(1)$. The surviving ratio is
+\[
+ \sum_{j=0}^{\lfloor k/2\rfloor}\frac{\eta^j(k)_{2j}}
+                  {j!\,n^j\gamma^{2j}}
+ \ \longrightarrow\ e^{\eta t^2/\gamma^2}
+\]
+by domination by an exponential series. For $t=0$ the same bound sends
+all positive-$j$ terms to zero. Finally the normalized error in (1) is
+$O((\rho/R)^n\epsilon^{-k}k!/(n\gamma)^k)=o(1)$ throughout this range.
+\end{proof}
+
+The exponent can be evaluated without numerical differentiation. Write
+$f=B/A$ and $w=\lambda\rho(u)$, so $f(w)=\lambda$.
+At $w=\rho$, $f'=1/(\rho c_0)$ and $f''=-3f'+2(f')^2$ by the three
+cyclic derivatives of the filtered exponentials. Differentiating twice in
+$u$ and using $g=\log\rho+\log\lambda-\log w$ gives
+\[
+ g''(0)=\bigl(4c_0+(1-3\rho)c_0^2-3\bigr)/9 .
+\]
+
+\paragraph{Sources.}
+A.~P. Heinz, \href{https://oeis.org/A242819}{OEIS A242819}, gives the array
+and Kote\v{s}ovec's August 2014 fixed-column conjecture. The first eleven
+columns are A177479 and A246246--A246255. An earlier independent submission for
+the fixed-column conjecture is
+\href{https://github.com/lefttosolve2/open-math-agents/pull/118234}{Air-crypto, PR 118234}.
+The run inclusion--exclusion used here belongs to the run-theorem method
+of I.~Gessel; see Y.~Zhuang, \emph{Counting permutations by runs},
+J.\ Combin.\ Theory Ser.\ A 142 (2016), 147--176.
+\end{document}

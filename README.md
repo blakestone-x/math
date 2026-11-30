@@ -2,6 +2,10 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+- [Algebraic row constants and return counts for late-growing words](A215561/README.md) · [Fixed and growing columns of up–down–down permutations](A242819/README.md) · [Sharp thresholds for logarithmically many marked labels](A246073/marking-window.pdf) · [The first discrepancy between greedy and golden pattern rows](Golden-permutation-patterns/README.md) · [Six checked two-isogeny lemmas for the BSD event](BSD-two-isogeny/README.md)
+
+- [The $2/\sqrt{\pi}$ limit for marked permutations](A246073/README.md) · [Kimberling’s transcendental ratio limit](A225132/README.md) · [Cyclic valleys and Hardin's three maxima](Cyclic-peaks/README.md) · [Arithmetic-progression windows for Erdős 396](Erdos-396-windows/README.md)
+
 - [Bala’s companion supercongruences for every integer parameter](Bala-companion-supercongruences/README.md) · [The exact power of two in every cubic Franel row one below a power of two](Franel-dyadic-cubes/README.md)
 
 - [Havermann's fixed points and six greedy digit sequences](Greedy-digit-permutations/README.md) · [Four-prime exclusion for Krizek's fixed points](A245211/four-primes.pdf) · [Circular orderings for singular affine maps](Sun-polynomial-cycles/singular.pdf) · [Square-root digit runs in every base](Square-root-digit-blocks/README.md)
