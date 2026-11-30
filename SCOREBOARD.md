@@ -2,6 +2,16 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## Batch 17 continuation
+
+This continuation adds one finite classification to the separately counted scoreboard releases below.
+
+| Problem | Result | Manuscript and verification |
+|---|---|---|
+| Sun's circular labels for binary affine maps on sixteen vectors | For every binary linear map $L:\mathbb F_2^4\to\mathbb F_2^4$ and constant $t$, a circle whose labels $L(x_i)+t+x_{i+1}$ exhaust the space exists exactly when $L\ne I$. This classifies all 1,048,576 affine functions, with exactly sixteen exceptions. Every genuine quadratic over $\mathbb F_{16}$ therefore works; two additional coordinate certificates complete the quadratic cases over fields of orders 32 and 64, using the earlier mixed-quadratic theorem. | [Proof](Sun-affine16/manuscript.pdf) · [Full finite certificate, Lean proof, independent checks and prior work](Sun-affine16/README.md) |
+
+The statement is one complete finite subclass of the broader problem. It does not classify arbitrary polynomial functions on sixteen elements or settle every binary extension field. The [Batch 17 guide](notes/Math_Proofs_Batch17_README.md) also records the attribution correction to the earlier A291897 package.
+
 ## Sixth release
 
 | Problem | Result | Manuscript and verification |

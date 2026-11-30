@@ -2,6 +2,8 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+- [Sun's circular labels — complete classification of affine maps on F₂⁴](Sun-affine16/README.md) · [Proof manuscript](Sun-affine16/manuscript.pdf) · [Batch 17 guide](notes/Math_Proofs_Batch17_README.md)
+
 - [Bala’s companion supercongruences for every integer parameter](Bala-companion-supercongruences/README.md) · [The exact power of two in every cubic Franel row one below a power of two](Franel-dyadic-cubes/README.md)
 
 - [Havermann's fixed points and six greedy digit sequences](Greedy-digit-permutations/README.md) · [Four-prime exclusion for Krizek's fixed points](A245211/four-primes.pdf) · [Circular orderings for singular affine maps](Sun-polynomial-cycles/singular.pdf) · [Square-root digit runs in every base](Square-root-digit-blocks/README.md)
