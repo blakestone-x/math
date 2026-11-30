@@ -1,0 +1,50 @@
+\section{A finite test for a proposed rational denominator}
+Let $B\ge2$ be an integer base, let $a,b$ be positive integers, and let
+$D_0=b$. At step $n$, append the digit
+$\lfloor B^{n+1}a/D_n\rfloor\bmod B$ in position $n+1$ of the denominator.
+The resulting sequence $D_n$ increases weakly and converges to some
+$D\in[b,b+1]$. Its quotient tends to $a/D$, which is rational exactly when $D$ is rational.
+
+\paragraph{Candidate test.}
+Given a positive reduced fraction $P/Q\in[b,b+1]$, it is decidable whether the process
+has limiting denominator $D=P/Q$. In fact let $N$ be the first nonnegative integer with
+$B^N b>B a Q^2$. For each of the at most two base-$B$ digit expansions of $D$
+with integer prefix $b$, check $N$ initial digits and then at most $P(Q+1)$ further
+digit tests. This is a finite decision for each candidate, including limits approached by an
+infinite string of digits $B-1$.
+
+\paragraph{Proof.}
+Fix an expansion, with digits $e_{n+1}$ and remainder $r_n$ after the first $n$ digits.
+Thus $r_0=D-b$, $0\le r_n\le1$, $r_{n+1}=Br_n-e_{n+1}$, and the prescribed prefix
+has value $D_n^*=D-r_n/B^n$. Write
+$i_n=Qr_n$ and $j_n/P=\{B^n a/D\}$, so $0\le i_n\le Q$ and $0\le j_n<P$ are integers.
+The next generated digit, if all prefixes so far match, is the floor modulo $B$ of
+\[
+ \frac{B j_n}{P}+\frac{B a r_n}{D D_n^*}.
+\]
+Indeed this expression differs from $B^{n+1}a/D_n^*$ by a multiple of $B$.
+Replace the second denominator $D D_n^*$ by $D^2$. The resulting quantity is
+\[
+ Y_n=\frac{B(j_nP+a i_nQ)}{P^2}.
+\]
+The discarded error is nonnegative, and satisfies
+\[
+ 0\le \frac{B a r_n^2}{B^nD^2D_n^*}
+ \le \frac{B a Q^2}{B^nP^2 b}<\frac{1}{P^2}\qquad(n\ge N).
+\]
+Since $P^2Y_n$ is an integer, this error cannot change its floor, including when $Y_n$ is
+itself an integer. Thus past the cutoff the required digit equality is simply
+$e_{n+1}=\lfloor Y_n\rfloor\bmod B$.
+
+For each expansion convention the pair $(i_n,j_n)$ evolves deterministically:
+$i_{n+1}=B i_n-Qe_{n+1}$ and $j_{n+1}=B j_n\bmod P$. For the expansion ending in zeros
+when possible take $e_{n+1}=\min(B-1,\lfloor B i_n/Q\rfloor)$.
+The other convention takes $e_{n+1}=\max(0,\lceil B i_n/Q\rceil-1)$.
+They coincide away from terminating expansions, with the endpoints $D=b,b+1$ also treated
+by these formulas. There are at most $P(Q+1)$ states. Once a state repeats beyond the cutoff,
+all subsequent comparisons repeat. Conversely, matching all digits forces the generated
+denominators to equal these prefixes and hence to converge to $D$. This proves the test.
+
+For any prescribed bound on $Q$ one can therefore list all candidate limits and settle
+whether any of them occurs. Without a denominator bound, enumeration recognizes a rational
+limit if it exists; this argument gives no termination bound for an irrational limit.

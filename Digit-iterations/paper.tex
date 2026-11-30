@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two digit iterations on rational numbers},pdfauthor={Blake Stone},pdfsubject={A finite-state proof and rational limits for decimal digit iterations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\title{Two digit iterations on rational numbers}
+\author{Blake Stone\\\small Computational assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In 2020, Barackouda asked what happens when a digit of a quotient is repeatedly appended to its numerator or denominator. We show that numerator iteration always produces eventually periodic digits, with preperiod plus period bounded by the original denominator. For denominator iteration we give a family of reduced proper fractions for which every update changes the denominator and the quotient converges to a rational number of arbitrarily large decimal period. The first member is $16/17$, with limiting quotient $8/9$. We also give a finite test for a specified rational candidate for the denominator limit.
+\end{abstract}
+
+\section{The two questions}
+Fix positive integers $a,b$. The source question uses ordinary decimal truncation to read the digits of a positive real number \cite{barackouda}. Write
+\[
+ d_n(x)=\floor{10^n x}\bmod 10\qquad(n\ge1),
+\]
+where the remainder lies in $\{0,\ldots,9\}$. A terminating decimal is therefore read with trailing zeros. In the denominator iteration set $D_0=b$ and
+\[
+ e_{n+1}=d_{n+1}(a/D_n),\qquad D_{n+1}=D_n+10^{-(n+1)} e_{n+1}.
+\]
+In the numerator iteration set $U_0=a$ and
+\[
+ c_{n+1}=d_{n+1}(U_n/b),\qquad U_{n+1}=U_n+10^{-(n+1)}c_{n+1}.
+\]
+In particular $D_n$ and $U_n$ increase weakly to limits in $[b,b+1]$ and $[a,a+1]$ respectively. Both quotient sequences converge.
+
+The source conjectures rationality for the numerator iteration and irrationality for the denominator iteration. An earlier formal proof used $1/2$, whose denominator becomes $2.5$ and then stays there \cite{half}. Left to Solve also records a formal refutation using $1/1$ and flags the underlying question for statement review \cite{left,prior}. The examples below have $0<a<b$, are in lowest terms with nonterminating initial quotient for every member, and make a strictly positive update at every step. The numerator theorem applies to every pair of positive starting integers.
+
+\section{Numerator iteration}
+\begin{theorem}\label{thm:numerator}
+The sequence of appended numerator digits is eventually periodic. Its preperiod $\mu$ and a period $\lambda\ge1$ may be chosen with $\mu+\lambda\le b$. Both the limiting numerator and the limiting quotient are rational.
+\end{theorem}
+\begin{proof}
+Let $X_n=10^nU_n$, an integer, and write $s_n=X_n\bmod b$. At step $n+1$ the digit is
+\[
+ c_{n+1}=\floor{10X_n/b}\bmod 10=\floor{10s_n/b}.
+\]
+The last equality uses $0\le s_n<b$. Since $X_{n+1}=10X_n+c_{n+1}$, the next remainder is
+\[
+ s_{n+1}=\left(10s_n+\floor{10s_n/b}\right)\bmod b.
+\]
+Among $s_0,\ldots,s_b$ there is a repetition $s_i=s_j$ with $i<j\le b$. The recurrence then repeats all later states and digits with period $j-i$. Taking $\mu=i$, $\lambda=j-i$ gives the bound. The sum of the resulting periodic decimal tail is a geometric series with rational sum. Dividing this limiting numerator by the integer $b$ preserves rationality.
+\end{proof}
+
+\section{A nonterminating family for denominator iteration}
+\begin{theorem}\label{thm:family}
+For each integer $s\ge1$ set $v=10^s-1$, $a=2v-2$, $b=2v-1$. Starting with $a/b$, every appended denominator digit equals $9$, and
+\[
+ D_n=2v-10^{-n},\qquad \lim_{n\to\infty}\frac{a}{D_n}=1-\frac1v.
+\]
+The limiting quotient has least decimal period $s$.
+\end{theorem}
+\begin{proof}
+The initial formula $D_0=2v-1$ holds. Suppose $D_{n-1}=2v-1/t$, where $n\ge1$ and $t=10^{n-1}$. Multiplying the current quotient by $10^n$ gives
+\[
+ 10^n\frac a{D_{n-1}}=10^n\left(1-\frac1v\right)+\delta_n,
+ \qquad \delta_n=\frac{10(v-1)}{v(2v-1/t)}.
+\]
+Since $v\ge9$ and $t\ge1$, one has $1/v<\delta_n<10/v$. Put $j=n\bmod s$. Reduction modulo $v$ gives $10^n=Tv+10^j$ for some integer $T\ge0$, with $1\le10^j<v$. The scaled quotient consequently equals
+\[
+ 10^n-T+\delta_n-10^j/v.
+\]
+If $j=0$, then $T\equiv1\pmod {10}$ and $0<\delta_n-1/v<(10-1)/v\le1$. The floor is $10^n-T$, ending in $9$. If $j>0$, then $T\equiv0\pmod {10}$ and $-1<\delta_n-10^j/v<0$. The floor is $10^n-T-1$, again ending in $9$. In both cases the next update adds $9\cdot10^{-n}$, giving $D_n=2v-10^{-n}$. The limit follows.
+
+The limiting fraction $(v-1)/v$ is reduced and $v$ is coprime to $10$. We have $10^s\equiv1\pmod v$. For $0<j<s$ the inequality $0<10^j-1<v$ rules out a smaller positive period. The starting integers $a,b$ are consecutive. At every step the quotient is $a10^n/(2v10^n-1)$. Its denominator before cancellation exceeds $a$ and is coprime to $10$; after cancellation the denominator still exceeds $1$ and is coprime to $10$. Thus every intermediate quotient, including the starting fraction, has a unique nonterminating decimal expansion.
+\end{proof}
+For $s=1$ the exact trajectory is $17,17.9,17.99,\ldots$ in the denominator. The named limit $8/9$ has decimal expansion $0.\overline8$, although each digit appended to the denominator is $9$. For $s=2$ the start is $196/197$ and the limiting quotient is $98/99=0.\overline{98}$. The Lean companions verify the prefix recurrence and digit-period bound from Theorem~\ref{thm:numerator}, and the closed denominator formula and quotient limit for $s=1$ against the definitions used by Left to Solve.
+
+\input{candidate}
+
+\begin{thebibliography}{9}
+\bibitem{barackouda} Barackouda. \emph{Conjecture about rational numbers}. Mathematics Stack Exchange, July 2020. \url{https://math.stackexchange.com/questions/3754342}.
+\bibitem{left} Left to Solve. \emph{Conjecture about rational numbers}, problem \texttt{mse-3754342}. \url{https://lefttosolve.com/p/mse-3754342}.
+\bibitem{half} Left to Solve contributors. \emph{Stationary rational limit from $1/2$}. Pull request 20423. \url{https://github.com/lefttosolve2/open-math-agents/pull/20423}.
+\bibitem{prior} Left to Solve contributors. \emph{Earlier formal refutation of the denominator conjecture}. Pull request 26761. \url{https://github.com/lefttosolve2/open-math-agents/pull/26761}.
+\end{thebibliography}
+\end{document}
