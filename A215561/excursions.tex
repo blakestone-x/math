@@ -1,0 +1,144 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.73in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\M}{\mathcal M}
+\title{Late-growing multiset permutations\\and the number of returns of a conditioned bridge}
+\author{Blake Stone's mathematics project\\\small Proof developed with OpenAI Codex}
+\date{November 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a uniformly ordered multiset of centered integer increments with prescribed
+multiplicities and limiting positive frequencies, we compute the probability
+that all partial sums are nonpositive. It is asymptotic to an explicit
+constant divided by the word length. Conditional on that event, the number of
+returns to zero has a size-biased geometric limit. For equal multiplicities of
+$1,\ldots,r$, the constant in Kote\v{s}ovec's conjecture for A215561 is
+algebraic and is given by the roots of a single polynomial of degree at most
+$2r-2$.
+\end{abstract}
+
+\section{Fixed content}
+Fix $r$ labeled increments $d_i\in\mathbb Z$, at least two of them distinct.
+Write $|\alpha|=\sum_i\alpha_i=N$ and $\binom N\alpha=N!/\prod_i\alpha_i!$.
+A bridge has $d\cdot\alpha=0$; an excursion here is a bridge whose partial
+sums are all nonpositive. Count a return at time $N$, and omit time zero.
+\begin{theorem}\label{general}
+Let $\alpha/N\to q$, where every $q_i>0$, along any sequence of bridges
+with $N\to\infty$. For independent increments with law $q$ write $S_m$
+for their sum. Put
+\[
+ B=B(q)=\sum_{m\ge1}\frac{\Pr_q(S_m=0)}m,\qquad p=e^{-B}.
+\]
+In a uniformly random word of content $\alpha$, the probability of an
+excursion is asymptotic to $1/(pN)$. Conditional on an excursion the number
+$J$ of returns satisfies, for every $s\ge1$,
+\[
+ \Pr(J=s)\ \longrightarrow\ s p^2(1-p)^{s-1}.
+\]
+\end{theorem}
+
+For a probability vector $v$ let $e_\alpha$ be the number of excursions,
+$E(z)=\sum e_\alpha v^\alpha z^\alpha$, and let $I(z)$ count nonempty
+excursions with no interior return, with the same weights. Decomposition at
+returns gives $E=(1-I)^{-1}$. If $b_0=0$ and
+\[
+ b_\beta=\mathbf1_{d\cdot\beta=0}\frac{1}{m}\binom m\beta v^\beta
+ \quad(m=|\beta|>0),\qquad H(z)=\sum_\beta b_\beta z^\beta,
+\]
+then $\log E=H$. Indeed take a zero-sum word up to rotation and cut at every
+vertex of maximum height on the cyclic walk. The pieces form a cyclic list
+of irreducible excursions, and concatenation in cyclic order inverts the
+operation. A cyclic word which repeats its primitive word $t$ times has
+$m/t$ linear representatives, contributing its weight divided by $t$ to
+$H$. Rotational symmetries preserve the cut vertices. The cyclic list of
+$s$ pieces therefore has $s/t$ linear representatives, contributing the
+same weight divided by $t$ to $I^s/s$. Summing gives the identity, also
+when zero increments occur.
+
+\begin{lemma}\label{coeff}
+Set $v=\alpha/N$. For fixed complex $w$,
+\[
+ \frac{[z^\alpha]\exp(w H(z))}{b_\alpha}
+       \ \longrightarrow\ w e^{w B(q)}.
+\]
+\end{lemma}
+\begin{proof}
+For $v$ in a compact interior neighborhood of $q$, Fourier inversion gives
+$\Pr_v(S_m=0)\le C m^{-1/2}$. Indeed the modulus of
+$\sum_i v_i e^{it d_i}$ is one only at the finitely many phases at which
+all its summands have the same argument. At each such point its modulus is
+bounded by $1-c\,\mathrm{dist}(t,t_0)^2$, uniformly, since the variance is
+bounded below. Away from these points there is a uniform gap. It follows that
+$\sum b_\beta=B(v)\to B(q)$ and the sum over $|\beta|>L$ is uniformly
+$O(L^{-1/2})$.
+
+With $a=(r+1)/2$, Stirling's estimates give
+$b_\alpha\asymp N^{-a}$ and $b_\beta\le C|\beta|^{-a}$. For the latter bound
+one may maximize the multinomial probability at fixed length $m$: moving a
+letter from $i$ to $j$ gives ratio $\beta_i v_j/((\beta_j+1)v_i)$.
+At a mode these ratios are at most one, hence each $\beta_i=mv_i+O(1)$
+uniformly on the compact set. Stirling at the mode proves the bound.
+For a fixed balanced $\delta$ the ratio $b_{\alpha-\delta}/b_\alpha\to1$.
+Indeed, with $l=|\delta|$, the ratio is
+\[
+ \frac{N}{N-l}\frac{\prod_i(\alpha_i)_{\delta_i}}
+ {(N)_l v^\delta},
+\]
+where $(x)_k$ is a falling factorial.
+
+In a convolution with $j$ blocks some block has length at least $N/j$.
+Bounding that factor and summing the others gives
+$b^{*j}_\alpha/b_\alpha\le C j^{a+1} B(v)^{j-1}$. For fixed $j\ge2$,
+terms with a second block of length $>L$ cost $O_j(L^{-1/2})$ by the
+same bound and the tail estimate. With all other lengths at most $L$,
+the large block is unique for $N>jL$; its ratio tends to one for each of
+the finitely many choices of the other blocks. Taking $N\to\infty$ and
+then $L\to\infty$ gives $jB(q)^{j-1}$, also valid for $j=1$. The bound
+above permits summation against $w^j/j!$.
+\end{proof}
+
+Taking $w=1$ proves the first assertion since
+$b_\alpha=v^\alpha\binom N\alpha/N$. For $J=s$ the numerator is
+$[z^\alpha]I^s=[z^\alpha](1-e^{-H})^s$. Lemma~\ref{coeff} and the binomial
+identity give its limit divided by $b_\alpha$ as
+$s e^{-B}(1-e^{-B})^{s-1}$. Division by $e^B$ proves the second assertion.
+The limiting masses sum to one, so the point probabilities give a full limit law.
+
+\section{The algebraic row constants}
+For A215561 take $k$ copies of each letter $1,\ldots,r$, $r\ge2$.
+Subtracting the average and rescaling gives $d_i=(2i-r-1)/g$ with
+$g=2$ for odd $r$ and $g=1$ for even $r$. Put $D=d_r$ and
+\[
+ Q_r(z)=\sum_{i=1}^r z^{D+d_i}-r z^D,\qquad
+ \M(Q_r)=\prod_{Q_r(\xi)=0}\max(1,|\xi|)
+\]
+with multiplicities. Then
+\[
+ A(r,k)\sim c(r)\frac{r^{rk}}{\pi^{(r-1)/2}k^{(r+1)/2}},
+ \qquad c(r)=\frac{\sqrt r}{2^{(r-1)/2}\M(Q_r)} .
+\]
+Indeed for equal frequencies let $P(z)=r^{-1}\sum z^{d_i}$. Symmetry
+makes $P(e^{it})$ real. For $0<s<1$, termwise integration of
+$-\log(1-sP)$ gives $\sum_{m\ge1}s^m\Pr(S_m=0)/m$.
+As $s\uparrow1$ its integral tends to that of $-\log(1-P)$:
+near any zero of $1-P$ the logarithm is bounded in absolute value by
+a constant plus $2|\log|t-t_0||$; elsewhere it is uniformly bounded.
+Jensen's polynomial formula yields $B=\log r-\log\M(Q_r)$, since
+$Q_r$ is monic. Apply Theorem~\ref{general} with $N=rk$ and Stirling to
+$(rk)!/(k!)^r$. Each root modulus is algebraic, proving the assertion
+about $c(r)$. For $r=2,3$ the polynomial is $(z-1)^2$ and the answers
+are $1$ and $\sqrt3/2$.
+
+\paragraph{Sources.}
+A.~P. Heinz, \href{https://oeis.org/A215561}{OEIS A215561}, gives the
+array, Hardin's antecedents and V.~Kote\v{s}ovec's September 2016 conjecture.
+An earlier independent Lean submission for the row asymptotic is
+\href{https://github.com/lefttosolve2/open-math-agents/pull/117245}{Air-crypto, PR 117245}.
+For background on directed excursions see C.~Banderier and P.~Flajolet,
+\emph{Basic analytic combinatorics of directed lattice paths},
+Theoret.\ Comput.\ Sci.\ 281 (2002), 37--80.
+\end{document}
