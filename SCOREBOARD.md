@@ -12,6 +12,8 @@ The eight scoreboard releases contain **65 manuscripts**. The eighth adds five p
 | Greedy versus golden permutation patterns, A371823/A194832 | The candidate circles first differ at row 14. The golden row has an exact breadth formula at Fibonacci lengths. The greedy two-deletion claim is verified through size 20 and remains open in general. | [Paper](Golden-permutation-patterns/patterns.pdf) · [Lean row-14 certificate and exact search](Golden-permutation-patterns/README.md) |
 | Two-isogeny descent | Six Lean theorems give the squareclass fibers, quartic charts and dual composition on every point. These classical identities supply point-level input for an active Left to Solve BSD subproblem. The required maps on Tate–Shafarevich groups remain open. | [Paper](BSD-two-isogeny/descent.pdf) · [Lean proof, desk contribution and 14,704 point checks](BSD-two-isogeny/README.md) |
 
+Left to Solve recorded the four combinatorics results and three checked contributions to the elliptic-curve event. [A215561 note](https://lefttosolve.com/api/desk/board?problem=oeis-a215561&since=579334) · [A242819 note](https://lefttosolve.com/api/desk/board?problem=oeis-a242819&since=579414) · [A246073 note](https://lefttosolve.com/api/desk/board?problem=oeis-a246073&since=579495) · [A371823 note](https://lefttosolve.com/api/desk/board?problem=oeis-a371823&since=579277) · [Three BSD desk notes and their Lean code](BSD-two-isogeny/README.md)
+
 ## Seventh release
 
 | Problem | Result | Manuscript and verification |
