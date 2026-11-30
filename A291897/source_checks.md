@@ -2,6 +2,18 @@
 
 Recorded November 27-28, 2026; recovered and checked again November 28. This report distinguishes an exact recorded assertion from classical background and nearby questions. It is not a worldwide-priority certificate.
 
+## Attribution update, November 29, 2026
+
+The original bounded search missed a completed prior project. We have now read the primary [DhruRules/oeis-a291897 README](https://github.com/DhruRules/oeis-a291897/blob/37b48dcaee75d3f7beb205bfa86b1555a1ad9e77/README.md) and the complete theorem declarations and proof bodies in [Solution.lean](https://github.com/DhruRules/oeis-a291897/blob/37b48dcaee75d3f7beb205bfa86b1555a1ad9e77/Solution.lean).
+
+- The original square-proof commit is [`f3eda614bdbbdd6724ab060a32efbcaf9fa130d8`](https://github.com/DhruRules/oeis-a291897/commit/f3eda614bdbbdd6724ab060a32efbcaf9fa130d8), dated November 27, 2026, 18:48:58 UTC.
+- The stronger cubic/Carlitz commit is [`37b48dcaee75d3f7beb205bfa86b1555a1ad9e77`](https://github.com/DhruRules/oeis-a291897/commit/37b48dcaee75d3f7beb205bfa86b1555a1ad9e77), dated November 27, 2026, 20:39:43 UTC.
+- The file proves `Shevelev.square_dvd_numerator` for every positive source index, the exact criterion `Shevelev.cube_dvd_numerator_iff`, the odd-prime classification `Shevelev.prime_cube_iff`, and Carlitz's prime-power congruence. The square theorem is exactly the assertion proved by this package. The prime classification already resolves the neighboring recorded inclusion in A292911.
+
+Both commits predate Batch 16. Accordingly, this package must be described as an independent proof and formalization of an already proved recorded assertion, not as a newly solved open problem. This update supersedes any impression of novelty from the original search conclusion below. The mathematical theorem and our successful Lean builds are unaffected. The prior project's newer-toolchain development was inspected but was not rebuilt in this update.
+
+The discovery arose from a semantic search for the cubic criterion, rather than a search for an OEIS identifier. The initially proposed A292911 continuation was excluded from Batch 17 after this check; no new-result claim is made for it.
+
 ## Selected assertion and immutable source
 
 The official OEIS data snapshot at commit `091a90f51479669655f4e46343867ea2abd5d4ff` defines A291897 as the reduced numerator of `E_(2n−1)(n)`, with offset one, and records the conjecture that `(2n−1)²` divides every term. The entry credits Vladimir Shevelev, September 22, 2017. Its revision header is number 48, July 8, 2022. The local snapshot has SHA-256 `ae128d1e6038f8c1e7d7f9d4debd37bec241b14b607689f394e4d9ead2b6f785`.

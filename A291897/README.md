@@ -8,6 +8,8 @@ For every positive integer `n`, this package proves
 
 where `num` is the numerator after reducing the rational number to lowest terms. This is the square-divisibility conjecture recorded in [OEIS A291897](https://oeis.org/A291897), authored by Vladimir Shevelev in 2017. The proof covers every positive index.
 
+**Attribution update, November 29, 2026.** A complete earlier proof by the DhruRules project was located after this package was released. Its November 27 commits prove this square assertion and the stronger neighboring cubic criterion. This package is therefore an independently developed proof of an already proved recorded assertion; it is not a new resolution of an open problem. The proof and its Lean verification remain valid. [Prior proof and exact dates](source_checks.md#attribution-update-november-29-2026).
+
 ## Proof
 
 Let `e_m` be the signed Euler numbers `1,0,-1,0,5,0,-61,...`. The classical centered expansion gives the integer polynomial
@@ -43,6 +45,6 @@ Run `lake build` with Lean 4.19.0. The package pins mathlib to `c44e0c8ee63ca166
 
 ## Sources and attribution
 
-The signed Euler recurrence and centered expansion are classical. The existing admitted statement in `GuillaumeBAUD-coder/open-math-agents` uses the same source representation and credits `@DhruRules`; that source formalization is acknowledged, while its unfinished assertion is proved here without importing that file. Shevelev's linked 2017 paper concerns a different Euler-polynomial denominator question. Carlitz's 1954 paper supplies related classical Euler formulas and congruences.
+The signed Euler recurrence and centered expansion are classical. The existing admitted statement in `GuillaumeBAUD-coder/open-math-agents` uses the same source representation and credits `@DhruRules`. Our original search inspected that statement but missed the completed [DhruRules/oeis-a291897 project](https://github.com/DhruRules/oeis-a291897/tree/37b48dcaee75d3f7beb205bfa86b1555a1ad9e77), which already contained the square theorem and stronger cubic results. Both the source formalization and the earlier completed proof are now explicitly credited. This package does not import their proof file. Shevelev's linked 2017 paper concerns a different Euler-polynomial denominator question. Carlitz's 1954 paper supplies the classical Euler formulas and congruences used in the prior project.
 
 [source_checks.md](source_checks.md) records the bounded prior-work screening and precise scope. It does not establish worldwide priority. The selected OEIS entry and neighboring entry are frozen with immutable URLs and SHA-256 hashes in [sources/manifest.json](sources/manifest.json). A complete human proof is in [manuscript-section.tex](manuscript-section.tex) and the Batch 16 manuscript.
