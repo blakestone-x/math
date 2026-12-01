@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Affine sequencings of finite fields and packings of circular orders}}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\title{Affine sequencings of finite fields and packings of circular orders}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+An explicit construction answering \href{https://arxiv.org/abs/2110.04973}{Tad White, §8, Question 3}, with a partial answer to \href{https://mathoverflow.net/q/490545}{MathOverflow question 490545}, catalogued as \href{https://lefttosolve.com/p/mo-490545}{Left to Solve mo-490545}.
+
+\section*{Problem and results}\label{problem-and-results}
+
+White asks for an explicit sequencing of the affine action over nonprime finite fields. The construction below works for every prime power \(q\ge3\). It gives a linear list of the \(q\) field elements whose affine images collectively contain every ordered triple of distinct elements exactly once as a contiguous block.
+
+A circular order of \(n\) distinct labels is a permutation up to cyclic rotation. The direction matters. A window of length \(k\) is an ordered tuple of \(k\) consecutive labels, including windows that cross the chosen starting point. Let \(f(n,k)\) be the maximum size of a family in which distinct orders share no window of length \(k\).
+
+For \(1\le k\le n\), write \((n)_k=n!/(n-k)!\). Each order uses \(n\) distinct windows out of \((n)_k\), so \(f(n,k)\le(n)_k/n\). This counting bound appears in the original question and is the theorem checked in \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/62478}{upstream PR 62478}. We examine when it can be attained and how much it can overestimate the answer.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setlength{\itemsep}{3pt}
+\item
+  Every prime power \(q\) gives \(f(q+1,3)=q(q-1)\). For four-windows and \(q\ge3\), we obtain \(f(q+1,4)\ge q(q-1)\varphi(q+1)/2\), where \(\varphi\) is Euler's totient. The Mathieu actions give \(f(11,4)=720\), \(f(12,5)=7920\), and \(f(13,6)=95040\). The last two values follow by adjoining a point to White's published linear designs.
+\item
+  For odd \(n\ge5\), \(f(n,n-2)=(n-1)!/2\), and there are exactly two optimal families on a fixed labelled alphabet.
+\item
+  For even \(n\ge4\), with \(N=(n-1)!\),
+  \[
+  \left(\frac12-\frac1n\right)N\ \le\ f(n,n-2)\ \le\ \left(\frac12-\frac1{2(n-1)}\right)N.
+  \]
+  Hence the deficit from the counting bound \(N/2\) has order \(N/n\) along even \(n\). The construction gives, for instance, \(1944\le f(8,6)\le2160\), against the counting bound \(2520\). We also obtain an explicit three-colouring of \(CO_n\) for even \(n\ge6\).
+\end{enumerate}
+
+\section{An explicit affine sequencing for every finite field}\label{an-explicit-affine-sequencing-for-every-finite-field}
+
+Let \(F=\mathbb F_q\) with \(q\ge3\). In \(E=\mathbb F_{q^2}\) choose a primitive element \(\theta\). Write \(T=\theta+\theta^q\) and \(D=\theta^{q+1}\) for its trace and norm in \(F\). Then \(D\ne0\) and \(T\ne0\): if \(T=0\), then \(\theta^q=-\theta\), which puts \(\theta^2\) in \(F\), whereas \(\theta F^\times\) has order \(q+1>2\) in \(E^\times/F^\times\). Define a map of the projective line by
+\[
+s(x)=T-D/x,\qquad s(0)=\infty,\qquad s(\infty)=T .
+\]
+Our linear ordering of \(F\) is
+\[
+s(\infty),\ s^2(\infty),\ \ldots,\ s^q(\infty).
+\]
+
+\textbf{Theorem.} This ordering is a sequencing of \(\mathrm{Aff}(F)\) in White's sense: its \(q-2\) consecutive triples represent all affine orbits on ordered triples of distinct field elements, once each.
+
+\textbf{Proof.} The matrix \(\left(\begin{smallmatrix}T&-D\\1&0\end{smallmatrix}\right)\) represents \(s\) and has irreducible characteristic polynomial \((X-\theta)(X-\theta^q)\) over \(F\). It is therefore conjugate over \(F\) to multiplication by \(\theta\) on \(E\): for either linear transformation, a nonzero vector and its image form a basis with the same companion matrix by Cayley--Hamilton. The lines of \(E\) correspond to \(E^\times/F^\times\), on which multiplication by \(\theta\) acts as a single cycle of length \(q+1\). Our list thus contains each finite element once, ending at \(0=s^{-1}(\infty)\).
+
+Two ordered triples of distinct elements lie in the same affine orbit exactly when they have the same value of \(\rho(x,y,z)=(z-y)/(x-y)\): there is a unique affine map carrying the first two labels of one triple to those of the other, and the ratio determines the third. For successive entries \(x,y=s(x),z=s(y)\) of the finite list, both \(x\) and \(y\) are nonzero. Subtraction in the displayed formula for \(s\) gives
+\[
+\rho(x,y,z)=-\frac D{xy}=-\frac D{Tx-D}.
+\]
+The denominators are nonzero, and this expression is injective in \(x\) since \(DT\ne0\). The \(q-2\) consecutive triples therefore have distinct ratios. Each lies in \(F\setminus\{0,1\}\), which has precisely \(q-2\) elements. All affine orbits are represented. Sharp 2-transitivity now gives exactly one occurrence of each ordered distinct triple among the \(q(q-1)\) affine images. This proves the theorem.
+
+White's Theorem 8 gives an explicit prime-field construction and his §8, Question 3 asks for a family over nonprime fields. This theorem supplies such a family and settles the \(\mathrm{Aff}(\mathbb F_q)\) cases of his Conjecture 9. That conjecture includes other groups and remains broader. The companion Lean files \texttt{AffineRatios.lean} and \texttt{AffineOrbits.lean} prove the ratio identity, its injectivity, the orbit criterion and affine-map uniqueness over an arbitrary field. The Singer cycle argument above is a written proof. As a small example, take \(F=\mathbb F_2[w]/(w^2+w+1)\). With trace normalized to one, \(s(x)=1-w/x\) gives \((1,1+w,w,0)\). The two consecutive ratios are \(w\) and \(1+w\) in some order. The script \texttt{affine\_sequencing.py} checks the construction and every affine image over nine nonprime fields of orders \(4\) through \(64\).
+
+\section{Circular windows from transitive groups}\label{circular-windows-from-transitive-groups}
+
+Suppose a group \(G\) acts sharply \(k\)-transitively on \(n\) labels. This means that any ordered \(k\)-tuple of distinct labels is sent to any other by exactly one element of \(G\). Suppose \(G\) contains an \(n\)-cycle \(s\). Fix a label \(x\) and put \(C=(x,sx,\ldots,s^{n-1}x)\). Use all distinct circular orders \(gC\) for \(g\in G\).
+
+Set \(w=(x,sx,\ldots,s^{k-1}x)\). The windows of \(gC\) are exactly \(gs^iw\) for \(0\le i<n\). If \(gs^iw=hs^jw\), sharp transitivity gives \(gs^i=hs^j\), so \(gC=hC\). Also every ordered \(k\)-tuple is some \(gw\). Thus all \((n)_k\) windows occur exactly once in the family, which has \((n)_k/n\) members.
+
+Take \(G=\mathrm{PGL}_2(q)\) acting on the \(q+1\) lines of \(\mathbb F_q^2\). An ordered triple of lines can be written as \([u],[v],[u+v]\) after scaling representatives of the first two lines. Indeed, the third line has both coordinates nonzero in the basis of the first two. The resulting pair of representatives is unique up to their common scalar. Sending such a normalized basis to the normalized basis for a second triple gives the unique projective transformation carrying one triple to the other. Identify \(\mathbb F_q^2\) with \(\mathbb F_{q^2}\). Multiplication by a primitive element acts on the lines as translation by a generator of \(\mathbb F_{q^2}^{\times}/\mathbb F_q^{\times}\), a cyclic group of order \(q+1\). This provides the required full cycle and proves \(f(q+1,3)=q(q-1)\).
+
+For four-windows, consider the circular orders obtained by reading orbits of \emph{different} full cycles in \(G=\mathrm{PGL}_2(q)\). If two successor maps share a window \((a,b,c,d)\), both send \((a,b,c)\) to \((b,c,d)\). Sharp 3-transitivity forces these maps to be equal. Each distinct full cycle therefore supplies a compatible order.
+
+To count a supply of them, let \(E=\mathbb F_{q^2}\) and let \(H\) be the cyclic subgroup of \(G\) induced by all multiplication maps \(M_a:x\mapsto ax\) for \(a\in E^\times\). We have \(|H|=q+1\). Its normalizer has order \(2(q+1)\). Here are the details. If a projective transformation normalizes \(H\), any linear lift \(A\) conjugates every nonzero multiplication matrix \(M_a\) to another such matrix, because every additional ground-field scalar is itself a multiplication matrix. Conjugation thus induces a ground-field automorphism \(\sigma\) of the matrix algebra \(\{M_a:a\in E\}\cong E\). Evaluating \(AM_xA^{-1}=M_{\sigma(x)}\) at \(A(1)\) gives \(A(x)=A(1)\sigma(x)\). Conversely, every map of this form normalizes \(H\). The two field automorphisms are the identity and Frobenius, and each permits \(q+1\) distinct projective choices of the multiplier. This proves the normalizer count.
+
+Since \(|G|=(q+1)q(q-1)\), there are \(q(q-1)/2\) conjugates of \(H\). Their generator sets are disjoint, since a generator determines its cyclic subgroup. All \(\varphi(q+1)\) generators in each conjugate act as full cycles. This proves the four-window lower bound for every prime power \(q\ge3\).
+
+The natural Mathieu group \(M_{11}\) is 4-transitive on 11 points and has order \(7920=(11)_4\), so its action is sharply 4-transitive. Its standard generators have product of order 11, which must act as an 11-cycle. The same argument gives \(f(11,4)=7920/11=720\). The accompanying Python verifier constructs the 720 orders and tests all 7,920 windows. The Lean 4.33.1 certificate \texttt{Packing11.lean} separately checks the 720 normalized permutation rows and proves that, for each starting label, their four-windows enumerate every required tuple with its exact multiplicity. Group data are recorded in the \href{https://brauer.maths.qmul.ac.uk/Atlas/spor/M11/}{ATLAS group entry} and \href{https://brauer.maths.qmul.ac.uk/Atlas/v3/permrep/M11G1-p11B0}{natural representation}.
+
+\section{Closing a linear permutation design into a circle}\label{closing-a-linear-permutation-design-into-a-circle}
+
+Let a group \(H\) act sharply \(t\)-transitively on \(m\) labels, and suppose that the images under \(H\) of a linear ordering \(L\) cover all ordered \((t+1)\)-tuples of distinct labels exactly once as contiguous windows. Adjoin a label \(\infty\) fixed by \(H\) and use the circular orders \((\infty,hL)\), \(h\in H\). Windows avoiding \(\infty\) are exactly the old linear windows. For a target window containing \(\infty\), its location in the tuple selects a unique starting position in the base circular order. The other \(t\) entries then determine a unique \(h\) by sharp transitivity. Every ordered window is covered exactly once. This gives \(f(m+1,t+1)=(m)_t\).
+
+White's Theorem 3 and Table 3 (rows 11.6 and 12.4) give the requisite linear sequencings for the natural \(M_{11}\) and \(M_{12}\) actions. Consequently
+\[
+f(12,5)=7920,\qquad f(13,6)=95040.
+\]
+For a concrete independent check, the file \texttt{anchored\_mathieu.py} uses the ATLAS actions in zero-based labels. Before appending the new symbol, example base lines for the respective groups are
+\[
+(0,1,2,3,4,5,10,7,9,6,8),\quad (0,1,2,3,4,5,6,8,11,10,9,7).
+\]
+The verifier generates the group images and checks all 95,040 and 1,235,520 cyclic windows, respectively.
+
+\section{Windows of length two less than the full order}\label{windows-of-length-two-less-than-the-full-order}
+
+Two distinct circular orders share an \((n-2)\)-window if and only if one is obtained from the other by swapping two cyclically adjacent labels. In fact, after fixing the common ordered window, the two missing labels occupy its complementary consecutive pair of positions in either order. Conversely, swapping an adjacent pair leaves the complementary window intact. Thus the desired families are precisely independent sets in Woodall's cyclic-order graph \(CO_n\). Woodall proved the odd-order bipartition by permutation parity in Theorem 3(a) of \href{https://www.math.ru.nl/OpenGraphProblems/Wouter/Woodall.pdf}{\emph{Cyclic-order graphs and Zarankiewicz's crossing-number conjecture}}, J. Graph Theory 17 (1993), 657--671. The odd-order packing statement below is a consequence of that theorem. For the graph metric see \href{https://arxiv.org/abs/2502.14398}{Adin, Alon and Roichman, \emph{Circular sorting}}.
+
+For odd \(n\), moving the first entry of a representative to the end is an even permutation of positions. The parity of a representative therefore defines a parity of its circular order. Every adjacent swap flips it. The two parity classes have the same size, since interchanging two fixed labels gives a bijection between them. Both attain the counting bound \((n-1)!/2\).
+
+For completeness these are the only maximum families. Every vertex has degree \(n\) for \(n\ge5\): the \(n\) position swaps yield distinct neighboring orders, since two such swaps cannot differ by a nontrivial rotation (their product moves at most four positions). The graph is connected since even the ordinary adjacent swaps on linear representatives suffice to reorder the labels. If an independent set contains half the vertices, regularity forces all edges to run between it and its complement, by counting the incident edges on each side. A connected bipartite graph has a unique bipartition up to exchange.
+
+Now let \(n=2m\). Delete a fixed label from every order. Each of the \((n-2)!\) residual circular orders has \(n-1\) preimages, one insertion into each gap. Moving the inserted label across the next label makes the preimages into a cycle of odd length \(n-1\). Any independent family uses at most \((n-2)/2\) of these preimages. Multiplication gives the asserted upper bound.
+
+For the lower bound choose \(m\) marked labels. Number the positions in a representative \(w\) by \(0,\dots,n-1\). Let \(S(w)\) be the sum of the positions of the marked labels and let \(e(w)\in\{0,1\}\) be the parity of \(w\), with respect to any fixed numbering of the labels. Define
+\[
+T(w)=S(w)+m e(w)\pmod{2m}.
+\]
+Rotating the positions by one adds \(m\) modulo \(2m\) to \(S\), and flips \(e\). Thus \(T\) is well-defined on circular orders. An adjacent swap flips \(e\), and changes \(S\) by \(0\) or \(\pm1\) modulo \(2m\), including across the boundary. Hence adjacent orders have \(T\)-values differing by one of \(m-1,m,m+1\) modulo \(2m\).
+
+Any interval of \(m-1\) consecutive residues avoids all three forbidden differences. Its preimage is independent. Averaging over the \(2m\) translates of the interval shows that some preimage contains at least \((m-1)N/(2m)\) circular orders. This is the claimed lower bound. Together with the upper bound it gives
+\[
+\frac{N}{2(n-1)}\le \frac N2-f(n,n-2)\le \frac Nn .
+\]
+
+For \(n=8\), enumerate the \(\binom84=70\) placements of the four marks in a linear representative. The numbers with position sum \(0,1,2,3\) modulo 4 are respectively \(18,16,20,16\). Conditional on any placement, swapping two fixed marked labels interchanges even and odd signs, so its two lifts to \(T\) modulo 8 occur equally often. Choose the interval \(\{2,3,4\}\) modulo 8, which omits the residue 1 modulo 4 and covers one lift of every other residue. The resulting fraction is \((70-16)/(2\cdot70)\) of all representatives, and the same fraction of all circular orders by rotation invariance. This gives \(1944\) orders. The deletion bound gives \(2160\).
+
+The residue map also gives the chromatic number of \(CO_n\) for even \(n\). For \(m\ge3\) one can partition the \(2m\) residues into three intervals of lengths \(m-1,m-1,2\). Their inverse images are independent, so three colours suffice. The odd insertion cycle forces at least three. For \(n=4\), the six orders split into three pairs, each consisting of an order and its reverse. The two share no directed two-window, and the insertion triangle again gives the matching lower bound.
+
+The even-order bounds leave a factor of less than two between the two estimates for the deficit. An exact even-order formula and general exact values for the other window lengths remain outside these results. The proofs use classical finite group actions. The Mathieu lift applies White's sequencings, and the odd-order classification uses Woodall's parity theorem. The explicit affine construction answers the specified question from White's 2021 paper; priority against later work has not been established.
+\end{document}

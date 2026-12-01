@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\val}{v_2}
+\title{Outer prime exponents in the rank-three, seven-divisible case of Krizek's divisor conjecture}
+\author{Blake Stone mathematics project\\\small Proof developed with OpenAI Codex}
+\date{November 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Krizek asked when $H(n)+\sigma(n)=2n\tau(n)$, with $H(n)=\sum_{d\mid n}d\tau(d)$. For inputs $64\cdot7^bq^cr^d$ with primes $7<q<r$ and $49\le b\le127$, we exclude every case with $1\le c,d\le256$, with no bound assumed on either prime. Together with a previously published restriction of JaviSoto, this implies that a counterexample with three distinct odd prime factors including seven must have an exponent at least $257$ on a prime larger than seven, with the smaller of these two primes occurring to exponent at least $227$. The exclusion uses exact rational bounds and integer enumeration. For $b=127$ we also show that both larger primes exceed $294{,}911$ and that $(c+1)(d+1)\ge763$ without capping either exponent.
+\end{abstract}
+
+\section{Target and prior results}
+Write $U(n)=n\tau(n)$, $H(n)=\sum_{j\mid n}j\tau(j)$ and $S(n)=\sigma(n)$. Each function is multiplicative. Jaroslav Krizek's 2014 conjecture in OEIS A245212 states that
+\begin{equation}\label{eq} H(n)+S(n)=2U(n)\end{equation}
+holds precisely at powers of two \cite{oeis,site}. JaviSoto proved that an input satisfying \eqref{eq} with exactly three distinct odd prime factors, one of them seven, has the form
+\[
+ n=64\cdot7^b q^c r^d,\qquad 7<q<r,\quad 49\le b\le127,
+\]
+where $q,r$ are prime and $c,d$ are positive \cite{prior}. This result is used only to pass from our theorem on that displayed family to the unrestricted rank-three corollary. An effective finiteness theorem for each fixed odd-prime rank is also due to JaviSoto \cite{finite}.
+
+\begin{theorem}\label{main}
+For $49\le b\le127$, $1\le c,d\le256$ and any primes $7<q<r$, the number $64\cdot7^bq^cr^d$ does not satisfy \eqref{eq}. Hence a solution with three distinct odd prime factors including seven must have $\max(c,d)\ge257$ and $c\ge227$.
+\end{theorem}
+
+\section{Unrestricted necessary conditions}
+For $p$ prime and $e\ge1$ write $s_p(e)=S(p^e)/U(p^e)$ and $h_p(e)=H(p^e)/U(p^e)$. The finite geometric series gives
+\[
+ s_p(e)=\frac{p(1-p^{-e-1})}{(p-1)(e+1)},\qquad h_p(e)=\frac{p-s_p(e)}{p-1}.
+\]
+Set $u=b+1$, $z=7^{-u}$ and $M=64\cdot7^b$. From $H(64)=769$, $S(64)=127$ and $U(64)=448$ we obtain
+\begin{equation}\label{weights}
+ X=\frac{H(M)}{U(M)}=\frac{769}{384}\left(1-\frac{1-z}{6u}\right),\qquad
+ Y=\frac{S(M)}{U(M)}=\frac{127(1-z)}{384u}.
+\end{equation}
+Put $K=(c+1)(d+1)$. Each $h_p(e)>1$ and $s_p(e)>1/(e+1)$, so \eqref{eq} requires $X+Y/K<2$. Equivalently
+\[
+ K\bigl(769(1-z)-6u\bigr)>762(1-z).
+\]
+Consequently $K(769-6u)>762$, since the preceding inequality also gives $(769K-762)(1-z)>6uK>0$.
+With $b=127$ this yields $K\ge763$. Moreover $h_q(c)\ge1+1/(2q)$, by its coefficient of $1/q$. Thus $q>X/(2(2-X))$. At $b=127$ we have $0<2-X=(1-769z)/(2304\cdot128)<1/294912$ and the last bound exceeds $294911.5$.
+
+\section{Bounding the smaller remaining base}
+Write $U=U(M)$, $H=H(M)$, $S=S(M)$ and $G=(2U-H)K-S$. Only $G>0$ is admissible. Let $L=X+Y/K$. At a candidate $q<r$, expansion in the inverse primes gives
+\begin{equation}\label{range}
+ \frac{H c(d+1)+S}{G}< q <\frac{4UK}{G}.
+\end{equation}
+Indeed the normalized left-hand side of \eqref{eq} is $Xh_q(c)h_r(d)+Ys_q(c)s_r(d)$. Its constant term is $L$. Its coefficient of $1/q$ alone is $Xc/(c+1)+Y/K$, and terms involving $1/r$ are strictly positive. This proves the lower bound. Each local $h_q(c)<(1-1/q)^{-1}$ and $s_q(c)<(1-1/q)^{-1}/(c+1)$. Applying the same estimates to $r>q$ gives $2<L(1-1/q)^{-2}$, hence $(2-L)q<4-2/q<4$.
+
+With $q$ fixed, let $w=U(Mq^c)$, $x=H(Mq^c)$ and $y=S(Mq^c)$. Collect the terms in powers of $r$ in \eqref{eq}:
+\begin{equation}\label{tail}
+ g r^d=\sum_{j=0}^{d-1}\bigl((j+1)x+y\bigr)r^j,\qquad
+ g=(d+1)(2w-x)-y.
+\end{equation}
+The right side is positive, so $g>0$. Its leading coefficient is $T=dx+y$. Comparing the leading term below and the full geometric sum above yields $T/r\le g<T/(r-1)$. Thus
+\begin{equation}\label{cand}
+ r=\left\lceil T/g\right\rceil,\qquad r\mid x+y.
+\end{equation}
+Divisibility follows directly from the constant term in \eqref{tail}. The accompanying Lean theorem verifies both inequalities defining the unique integer candidate. The C++ certificate checks the finite enumeration.
+
+\section{The exact finite certificate}
+For any odd prime $p$ and exponent $e$, the valuations satisfy
+\[
+ \val\frac{H(p^e)}{e+1}=\val(e+2)-1,\qquad
+ \val\frac{S(p^e)}{e+1}=\begin{cases}0&e\ \text{even},\\ \val(p+1)-1&e\ \text{odd}.\end{cases}
+\]
+For the first identity expand $p^j=(1+(p-1))^j$ in $H$. Division by $\binom{e+2}{2}$ leaves a constant term of one. The coefficient of $(p-1)^i$ equals $2\binom ei/(i+2)$, by summing $(j+1)\binom ji=(i+1)\binom{j+1}{i+1}$. For $i\ge1$ its contribution has positive valuation, since $\val(i+2)<i+1$ (also at $i=1$). For the second identity, the odd-length sum is odd. For even length $e+1=2^t v$ with odd $v$, factor $p^{e+1}-1$ by repeated squaring starting from $p^v$. Both $(p^v-1)/(p-1)$ and $(p^v+1)/(p+1)$ are odd, and $p^{2^j v}+1$ has valuation one for $j\ge1$. This gives the formula.
+
+After dividing \eqref{eq} by $(b+1)(c+1)(d+1)$, the valuation of its right-hand side is seven. Its two left-hand summands have valuations $h=\val(b+2)+\val(c+2)+\val(d+2)-3$ and $s\ge s_0$, where $s_0=2$ for odd $b$ and zero otherwise. When $c,d$ are both even, $s=s_0$. Hence the checker discards $h<7$ with $h<s_0$, and discards $h\ne s_0$ when $c,d$ are both even.
+
+The remaining steps reproduce the finite proof:
+\begin{enumerate}
+\item For each $b,c,d$ passing the valuation and $G>0$ tests, compute the interval \eqref{range}. A sieve lists every prime $q$ in this interval.
+\item For each modulus $3,5,11,13,17,19,23,31,128,49$, enumerate possible unit residues of $q$ and $r$ in the original equality. If the residue of $q$ has no compatible residue for $r$, discard it. The program verifies that its lower endpoint exceeds $31$ in every retained interval. Both bases are then units for all the stated moduli.
+\item Calculate $g$ and the candidate \eqref{cand}. Discard $g\le0$, $r\le q$, or $r\nmid x+y$. Once $g>0$ and $r\le q$, the entire suffix in $q$ can be skipped: $x/w$ and $y/w$ decrease with $q$, so $T/w$ decreases and $g/w$ increases. Check \eqref{eq} by exact integer arithmetic at every remaining integer $r$. This also tests composite candidates.
+\end{enumerate}
+The run covers $5{,}177{,}344$ ordered exponent patterns. It evaluates $13{,}311{,}376$ candidate larger bases. Exactly $905$ satisfy the constant-term divisibility, and direct substitution rejects all $905$. The full transcript accompanies \texttt{verify.cpp}. To reproduce it, compile with \texttt{c++ -O3 -std=c++17 verify.cpp -lgmpxx -lgmp} and run \texttt{./a.out 256}. An independent Python program uses direct power sums, monotonicity and binary search in $r$, omitting both valuation and modular screens. It reproduces the exclusion for all 63 patterns with $49\le b\le55$ and $1\le c,d\le3$.
+The enumeration proves the bounded-exponent assertion of Theorem~\ref{main}. To remove the restriction on $d$ when $c$ is small, suppose $c\le226$. Write $w,x,y$ as in \eqref{tail}. The local prime-power identities give
+\[
+ (d+1)r^d\bigl(2w(r-1)-rx\bigr)
+   =\bigl(y(r-1)-x\bigr)S(r^d).
+\]
+Since $S(r^d)\equiv1\pmod r$, this implies $r^d\mid y(r-1)-x$. The coefficient is nonzero. Indeed its vanishing would force $2w=ry$, so $r\mid2U(Mq^c)$. The bound $q>X/[2(2-X)]$ is greater than $245$ already at $b=49$ and increases with $b$, since $s_7(b)$ is a decreasing average. Thus $r>245$ divides none of $2,7,q,b+1,c+1$, the only possible factors apart from their divisors in $2U(Mq^c)=896(b+1)(c+1)7^bq^c$.
+
+We have $x<3U(M)(c+1)r^c$ and $y<3U(M)(c+1)r^c$, since $H(M)<2U(M)$, $S(M)\le U(M)$ and each local ratio $p/(p-1)$ at $q$ is less than $3/2$. It follows that
+\[
+ r^d\le |y(r-1)-x|< 3U(M)(c+1) r^{c+1}.
+\]
+For each of the 79 possible $b$, put $R_b=1+\lfloor X/[2(2-X)]\rfloor$. Direct integer powering verifies
+$R_b^{30}\ge 3\cdot448(b+1)7^b\cdot257$ throughout this interval. This is also checked by the supplied program. Since $r\ge R_b$, the displayed inequality gives $d<c+31$, hence $d\le c+30\le256$. The finite exclusion applies to both exponents, proving the asserted unconditional lower bound $c\ge227$. Any remaining input in this branch has at least $663$ decimal digits: the primes satisfy $q\ge251$ and $r\ge257$, so $n\ge64\cdot7^{49}\cdot251^{257}\cdot257>10^{662}$.
+\begin{thebibliography}{9}
+\bibitem{oeis} J. Krizek, OEIS \href{https://oeis.org/A245212}{A245212}, 2014.
+\bibitem{site} Left to Solve, \href{https://lefttosolve.com/p/OeisA245212.conjecture}{catalogue target OeisA245212.conjecture}.
+\bibitem{prior} JaviSoto, \href{https://github.com/JaviSoto/open-math-agents/blob/d703312dc01ebf752278f24392dd6c11b904d673/rank-three-sixty-four-245212.md}{A three-odd-prime counterexample must be divisible by 64}, November 2026.
+\bibitem{finite} JaviSoto, \href{https://github.com/JaviSoto/open-math-agents/blob/3695bba4048baf0e5986be064c755dc312e87f84/fixed-rank-absolute-245212.md}{Effective absolute finiteness at each fixed odd-prime rank}, November 2026.
+\end{thebibliography}
+\end{document}

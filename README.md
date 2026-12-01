@@ -1,5 +1,8 @@
 # Math proofs
 
+- [Finite-field sequencings for White’s Question 3](Circular-window-packings/README.md) · [Rational limits in two digit iterations](Digit-iterations/README.md) · [A positive density of irreducible Franel pairs](A000172/ternary-obstruction.pdf)
+- [Brick-factory crossing bounds from rotation classes](Brick-factory-rotations/README.md) · [Krizek’s divisor identity at three odd primes including seven](A245212/seven/README.md)
+
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
 - [Sun's circular labels — complete classification of affine maps on F₂⁴](Sun-affine16/README.md) · [Proof manuscript](Sun-affine16/manuscript.pdf) · [Batch 17 guide](notes/Math_Proofs_Batch17_README.md)
