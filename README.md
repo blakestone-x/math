@@ -210,3 +210,7 @@
 [Weighted orphan identity, nine power-sum branches, and a formal composition asymptotic (PDF)](notes/Math_Proofs_Batch7.pdf) · [Collection guide](notes/Math_Proofs_Batch7_README.md)
 
 
+
+## License
+
+The proofs, Lean code and manuscripts here are released under the [Apache License 2.0](LICENSE). Problem statements and sequence data quoted from OEIS and other sources stay under their own terms.
