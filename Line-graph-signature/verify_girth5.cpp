@@ -223,6 +223,11 @@ int main(int argc,char** argv) {
   }
   if(n==18&&seed%100==0)cerr<<"completed seeds "<<seed<<endl;
  }
+ if(n==18){
+  assert(total==134684550);
+  assert((tests==array<uint64_t,3>{97590611,37071558,22381}));
+  for(int d=0;d<3;d++)assert(greedy[d]+depth[d]==(2*d>=verifyEvery?tests[d]:0));
+ }
  if(n==16){
   assert(total==16959096);
   assert((tests==array<uint64_t,3>{7503588,9364926,90582}));
