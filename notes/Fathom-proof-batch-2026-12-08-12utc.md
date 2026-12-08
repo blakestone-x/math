@@ -9,3 +9,7 @@ The [proof and replay guide](../201-avoiding-ascent-sequences/formal-proof-compl
 [CountingTransform.lean](../201-avoiding-ascent-sequences/CountingTransform.lean) proves the actual counting-to-scalar identity in rational formal power series from the critical cubic, and [ExceptionalImage.lean](../201-avoiding-ascent-sequences/ExceptionalImage.lean) supplies the exceptional critical value. The final module connects this transform to the integer recurrence.
 
 [Previous review batch](https://github.com/blakestone-x/math/blob/67666328eed1961f72931e4b22afc6e710ab423d/notes/Fathom-proof-batch-2026-12-08-11utc.md)
+
+## Exact maximum line-graph signature at cyclomatic number 15
+
+[The unrestricted rank-15 theorem](../Line-graph-signature/exact-rank-fifteen.md) proves the maximum is **8**, including graphs whose cores contain bridges. The bridge cases reduce to a central graph with loop-leaf attachments; the proof uses exact matching certificates and a structural reduction to four exceptional seed templates. I independently replayed the necessary rank-14 auxiliary scans and all four templates. The exact attaining example has line-graph inertia (45, 0, 37). This does not settle rank 14 or all ranks.
