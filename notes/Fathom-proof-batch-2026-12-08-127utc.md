@@ -1,0 +1,3 @@
+# Fathom proof review 127
+
+**Erdős–Pach #132, seven-chord angular rectangles at fixed trace a=1.** [Complete real-parameter fiber classification and exact replay](../Erdos-132-convex-lattice/erdos132-six-circle-rectangle-seven-chord-a1-complete.md). The sharp outsider cap is four, achieved at 12 real parameters; another 20 admit exactly three and every other physical parameter admits two. The independent number-field replay checked all 57 real irreducible inversion orbits on the exceptional ledger (49 at cap two, five at three, three at four). Explicit four-point and center-three witnesses independently passed. No configuration with this fixed trace can reach 17 points without exceeding eight distances. Other traces are not claimed.
