@@ -1,0 +1,136 @@
+'use strict';
+// A245212 v2=36: exact fixed p=83 continuation, physically omitting (83,89,241).
+// No pilot, p89, lower-p or other nonfixed selector exists.
+const A=37n,t=1n<<A,G=(A-1n)*t+1n,J=t-1n;
+const LIMIT=4999, maxExponent=20000n;
+const argv=process.argv.slice(2),selector=argv[0];
+if(argv.length!==1||selector!=='83-remainder')throw Error('scope is exactly p83-remainder');
+const started=Date.now(),crypto=require('node:crypto');
+const check=(ok,why)=>{if(!ok)throw Error(why);};
+const guard=()=>{check(Date.now()-started<44000,'wall guard');check(process.resourceUsage().maxRSS<=150*1024,'RSS guard');};
+const ceil=(a,b)=>(a+b-1n)/b;
+const min=(a,b)=>a<b?a:b;
+const max=(a,b)=>a>b?a:b;
+const num=z=>{const n=Number(z);check(Number.isSafeInteger(n)&&BigInt(n)===z,'arithmetic count conversion');return n;};
+const bits=x=>{check(x>0n,'positive bit length');return BigInt(x.toString(2).length);};
+let powerMax=0n;
+function pow(x,e){
+ check(e>=0n&&e<maxExponent,'materialized exponent cap');
+ powerMax=max(powerMax,e);
+ return x**e;
+}
+function loc(v,e){
+ check(e>=1n,'local exponent');
+ const vPower=pow(v,e),U=(e+1n)*vPower,S=(v*vPower-1n)/(v-1n);
+ check(e+1n<maxExponent,'inclusive local prime-power cap');
+ powerMax=max(powerMax,e+1n);
+ return [(v*U-S)/(v-1n),S,U];
+}
+const sieve=new Uint8Array(LIMIT+1),primes=[];
+for(let p=2;p<=LIMIT;p++)if(!sieve[p]){
+ primes.push(BigInt(p));for(let k=p*p;k<=LIMIT;k+=p)sieve[k]=1;
+}
+function vertexGaps(V){
+ return [-1,0,1,2].map(i=>{
+  let hn=G,sn=J,d=t;
+  for(let j=0;j<3;j++){
+   const v=V[j];
+   if(i===j){hn*=v;sn=0n;d*=v-1n;}
+   else{hn*=2n*v+1n;sn*=v+1n;d*=2n*v;}
+  }
+  return A*d-hn-sn;
+ });
+}
+const PILOT_Q=89n,PILOT_R=241n;
+function supports(p){
+ check(p===83n,'only p83 remainder');
+ const w=p-1n,B=A*w,delta=p-A;
+ const qm=primes.findIndex(q=>q>p&&delta*q>B);
+ check(qm>=0&&qm+1<primes.length&&vertexGaps([p,primes[qm],primes[qm+1]]).every(z=>z>0n),'conditional vertices');
+ const out=[];let last=0n;
+ for(const q of primes){
+  if(q<=p)continue;
+  const h=G*p*q,Nstar=A*t*w*(q-1n);
+  if(h*q<=Nstar*(q-1n))break;
+  last=q;
+  const D=delta*q-B,N=B*(q-1n);
+  check(h<Nstar&&D>0n&&delta*q<2n*(B+1n)&&B*(2n*q-1n)>=delta*q*q,'strict negative raw and nominal conditions');
+  const d=Nstar-h,R0=(N-1n)/D,Rraw=(Nstar-1n)/d;
+  check(d===t*D-p*q&&Rraw<5000n&&(N+1n)*p*q<t*D&&Rraw===N/D,'strict last floor; no near pair');
+  // Exclude the already proved support before the loop. Neither a synthetic
+  // row nor any r-specific calculation for that support is ever performed.
+  const eligible=primes.filter(r=>r>q&&r<=Rraw&&(q!==PILOT_Q||r!==PILOT_R));
+  for(const r of eligible){
+   const slack=N-D*r;
+   check(r<=R0&&slack>0n&&h*r>Nstar*(r-1n),'raw retained support and strict nominal gap');
+   out.push({V:[p,q,r],D,N,R:R0,slack});
+  }
+ }
+ check(last===131n,'historical exact mixed second-prime cap');
+ return out;
+}
+function axis(v,N,g,odd=false){
+ const m=N/((v-1n)*g);let F=max(1n,m-1n);
+ if(m>=2n){
+  const bracket=N-(v-1n)*g*m;
+  check(bracket>=0n&&(!odd||(bracket&1n)===1n),'axis integer bracket');
+  if(bracket>0n&&(m>=bits(N)||pow(v,m)*bracket>=N))F=m;
+ }
+ return [m,F];
+}
+function prefixTop(V){
+ const [p,,r]=V,w=p-1n,W=V.reduce((x,v)=>x*(v-1n),1n);
+ const D1=t*W*(r-1n),D2=D1*(r-1n),D3=t*W*W;
+ const K1=ceil(160n*D1,w),K2=ceil(80n*D2*K1,w);
+ check(D3*K1*K2>=max(D1,D2*K1),'top constants dominate');
+ for(let a=1n;a<=80n;a++)
+  if(G*a*a>J*(r-1n)&&pow(p,a+1n)>16n*D3*K1*K2*(a+1n)**3n)return a;
+ throw Error('top cut outside uniform v2=36 envelope');
+}
+function pairCut(Q,H,S,Den){
+ const [q,r]=Q,W=(q-1n)*(r-1n),N=H*q*r,D=Den*W,g=N-A*D;
+ check(g>0n,'one-axis necessary condition');
+ const M1=D*(r-1n),M2=D*W,K=ceil(80n*M1,q-1n);
+ check(M2*K>=M1,'pair constants dominate');
+ let b=1n+2n*S*(r-1n)/H;
+ for(const v of Q){
+  const den=g*(v-1n);
+  if(N%den===0n)b=max(b,N/den);
+ }
+ check(b<maxExponent,'symbolic pair starting cap');
+ for(;b+1n<maxExponent;b++)if(pow(q,b+1n)>16n*M2*K*(b+1n))return b;
+ throw Error('pair cap exceeds materialization guard');
+}
+function pickCut(W,N,g,floors,base,den){
+ let best=W.map(()=>base);
+ const width=a=>a.reduce((n,v,i)=>n+max(0n,v-floors[i]),0n);
+ let bestSize=width(best);
+ const accepts=c=>{
+  let left=0n;
+  const prod=c.reduce((s,v,i)=>s*W[i]*(v+1n),1n);
+  for(let i=0;i<c.length;i++)left+=prod/(W[i]*(c[i]+1n));
+  return N*left<=g*prod;
+ };
+ function offer(c){
+  if(width(c)<bestSize){check(accepts(c),'invalid harmonic cut');best=c;bestSize=width(c);}
+ }
+ function shares(weights,anchor=-1){
+  const caps=weights.map((w,i)=>i===anchor?floors[i]:max(1n,ceil(den*N,g*W[i]*w)-1n));
+  offer(caps);
+ }
+ if(W.length===3){
+  for(let i=1n;i<den-1n;i++)for(let j=1n;i+j<den;j++)shares([i,j,den-i-j]);
+ }else{
+  for(let i=1n;i<den;i++)shares([i,den-i]);
+  for(const i of [0,1]){
+   const k=1-i,area=W[i]*(floors[i]+1n),remain=g*area-N;
+   if(remain<=0n)continue;
+   const a=floors.slice();
+   a[k]=max(1n,ceil(N*area,remain*W[k])-1n);
+   offer(a);
+  }
+ }
+ return best;
+}
+
+const frozenRows=[{"V":[83,89,97],"nominal":[1060,266992,251,164172],"gap":"22563627870121723","m":[1,1,1],"F":[1,1,1],"T":46,"caps":[5,5,4],"first":11,"honly":0,"windows":19,"slots":75,"zMax":203,"powerBits":1414,"pairMax":28,"secondMax":22},{"V":[83,89,101],"nominal":[1060,266992,251,159932],"gap":"21980886707429991","m":[2,1,1],"F":[2,1,1],"T":46,"caps":[4,5,6],"first":11,"honly":0,"windows":17,"slots":73,"zMax":203,"powerBits":1414,"pairMax":31,"secondMax":22},{"V":[83,89,103],"nominal":[1060,266992,251,157812],"gap":"21689516126084125","m":[2,1,1],"F":[2,1,1],"T":46,"caps":[6,5,5],"first":12,"honly":1,"windows":20,"slots":77,"zMax":203,"powerBits":1414,"pairMax":30,"secondMax":22},{"V":[83,89,107],"nominal":[1060,266992,251,153572],"gap":"21106774963392393","m":[2,2,1],"F":[2,2,1],"T":46,"caps":[6,6,5],"first":12,"honly":1,"windows":20,"slots":85,"zMax":203,"powerBits":1414,"pairMax":31,"secondMax":22},{"V":[83,89,109],"nominal":[1060,266992,251,151452],"gap":"20815404382046527","m":[2,2,1],"F":[2,2,1],"T":46,"caps":[7,6,5],"first":13,"honly":1,"windows":22,"slots":90,"zMax":203,"powerBits":1414,"pairMax":32,"secondMax":22},{"V":[83,89,113],"nominal":[1060,266992,251,147212],"gap":"20232663219354795","m":[2,2,1],"F":[2,2,1],"T":46,"caps":[7,6,5],"first":13,"honly":0,"windows":22,"slots":108,"zMax":224,"powerBits":1561,"pairMax":32,"secondMax":24},{"V":[83,89,127],"nominal":[1060,266992,251,132372],"gap":"18193069149933733","m":[3,2,2],"F":[3,2,2],"T":46,"caps":[9,8,6],"first":16,"honly":1,"windows":26,"slots":135,"zMax":223,"powerBits":1554,"pairMax":36,"secondMax":23},{"V":[83,89,131],"nominal":[1060,266992,251,128132],"gap":"17610327987242001","m":[3,3,2],"F":[3,3,2],"T":46,"caps":[9,9,6],"first":16,"honly":1,"windows":29,"slots":163,"zMax":270,"powerBits":1952,"pairMax":37,"secondMax":26},{"V":[83,89,137],"nominal":[1060,266992,251,121772],"gap":"16736216243204403","m":[3,3,2],"F":[3,3,2],"T":46,"caps":[10,10,6],"first":18,"honly":0,"windows":31,"slots":177,"zMax":278,"powerBits":2008,"pairMax":39,"secondMax":27},{"V":[83,89,139],"nominal":[1060,266992,251,119652],"gap":"16444845661858537","m":[3,3,2],"F":[3,3,2],"T":46,"caps":[11,10,6],"first":19,"honly":0,"windows":32,"slots":185,"zMax":278,"powerBits":1952,"pairMax":40,"secondMax":27},{"V":[83,89,149],"nominal":[1060,266992,251,109052],"gap":"14987992755129207","m":[4,4,2],"F":[4,4,2],"T":46,"caps":[13,9,9],"first":21,"honly":0,"windows":37,"slots":231,"zMax":301,"powerBits":2336,"pairMax":45,"secondMax":31},{"V":[83,89,151],"nominal":[1060,266992,251,106932],"gap":"14696622173783341","m":[4,4,2],"F":[4,4,2],"T":47,"caps":[13,12,7],"first":22,"honly":0,"windows":36,"slots":238,"zMax":301,"powerBits":2336,"pairMax":45,"secondMax":31},{"V":[83,89,157],"nominal":[1060,266992,251,100572],"gap":"13822510429745743","m":[5,4,2],"F":[5,4,2],"T":47,"caps":[15,14,7],"first":25,"honly":0,"windows":40,"slots":287,"zMax":324,"powerBits":2344,"pairMax":49,"secondMax":31},{"V":[83,89,163],"nominal":[1060,266992,251,94212],"gap":"12948398685708145","m":[5,5,2],"F":[5,5,2],"T":47,"caps":[16,15,8],"first":27,"honly":0,"windows":45,"slots":342,"zMax":357,"powerBits":2848,"pairMax":51,"secondMax":39},{"V":[83,89,167],"nominal":[1060,266992,251,89972],"gap":"12365657523016413","m":[6,5,2],"F":[6,5,2],"T":47,"caps":[14,16,11],"first":28,"honly":0,"windows":47,"slots":382,"zMax":370,"powerBits":2952,"pairMax":52,"secondMax":40},{"V":[83,89,173],"nominal":[1060,266992,251,83612],"gap":"11491545778978815","m":[6,6,3],"F":[6,6,3],"T":47,"caps":[16,18,12],"first":31,"honly":1,"windows":51,"slots":451,"zMax":397,"powerBits":3168,"pairMax":56,"secondMax":43},{"V":[83,89,179],"nominal":[1060,266992,251,77252],"gap":"10617434034941217","m":[7,7,3],"F":[7,7,3],"T":47,"caps":[22,16,13],"first":34,"honly":0,"windows":56,"slots":540,"zMax":414,"powerBits":3288,"pairMax":63,"secondMax":44},{"V":[83,89,181],"nominal":[1060,266992,251,75132],"gap":"10326063453595351","m":[7,7,3],"F":[7,7,3],"T":47,"caps":[18,21,14],"first":36,"honly":1,"windows":57,"slots":567,"zMax":419,"powerBits":3344,"pairMax":62,"secondMax":45},{"V":[83,89,191],"nominal":[1060,266992,251,64532],"gap":"8869210546866021","m":[9,8,4],"F":[9,8,4],"T":47,"caps":[28,21,16],"first":44,"honly":1,"windows":70,"slots":792,"zMax":502,"powerBits":4008,"pairMax":75,"secondMax":54},{"V":[83,89,193],"nominal":[1060,266992,251,62412],"gap":"8577839965520155","m":[10,9,4],"F":[10,9,4],"T":47,"caps":[30,22,17],"first":46,"honly":2,"windows":70,"slots":851,"zMax":535,"powerBits":4272,"pairMax":79,"secondMax":58},{"V":[83,89,197],"nominal":[1060,266992,251,58172],"gap":"7995098802828423","m":[10,10,4],"F":[10,10,4],"T":47,"caps":[32,24,18],"first":50,"honly":1,"windows":76,"slots":989,"zMax":541,"powerBits":4320,"pairMax":83,"secondMax":57},{"V":[83,89,199],"nominal":[1060,266992,251,56052],"gap":"7703728221482557","m":[11,10,4],"F":[11,10,4],"T":47,"caps":[34,25,19],"first":53,"honly":1,"windows":82,"slots":1062,"zMax":562,"powerBits":4488,"pairMax":87,"secondMax":59},{"V":[83,89,211],"nominal":[1060,266992,251,43332],"gap":"5955504733407361","m":[15,14,6],"F":[15,14,6],"T":47,"caps":[37,44,24],"first":70,"honly":1,"windows":110,"slots":1795,"zMax":769,"powerBits":6144,"pairMax":110,"secondMax":83},{"V":[83,89,223],"nominal":[1060,266992,251,30612],"gap":"4207281245332165","m":[23,22,8],"F":[23,22,8],"T":47,"caps":[47,47,47],"first":88,"honly":0,"windows":140,"slots":3457,"zMax":1011,"powerBits":8080,"pairMax":134,"secondMax":107},{"V":[83,89,227],"nominal":[1060,266992,251,26372],"gap":"3624540082640433","m":[27,26,10],"F":[27,26,10],"T":47,"caps":[47,47,47],"first":78,"honly":0,"windows":113,"slots":3721,"zMax":1178,"powerBits":9416,"pairMax":135,"secondMax":124},{"V":[83,89,229],"nominal":[1060,266992,251,24252],"gap":"3333169501294567","m":[30,28,11],"F":[30,28,11],"T":47,"caps":[47,47,47],"first":72,"honly":0,"windows":95,"slots":3527,"zMax":1265,"powerBits":10112,"pairMax":135,"secondMax":133},{"V":[83,89,233],"nominal":[1060,266992,251,20012],"gap":"2750428338602835","m":[37,35,13],"F":[37,35,13],"T":47,"caps":[47,47,47],"first":56,"honly":0,"windows":56,"slots":2262,"zMax":1274,"powerBits":8911,"pairMax":135,"secondMax":116},{"V":[83,89,239],"nominal":[1060,266992,251,13652],"gap":"1876316594565237","m":[56,52,19],"F":[56,52,19],"T":47,"caps":[47,47,47],"first":28,"honly":0,"windows":19,"slots":453,"zMax":1365,"powerBits":9548,"pairMax":136,"secondMax":136},{"V":[83,89,251],"nominal":[1060,266992,251,932],"gap":"128093106490041","m":[873,813,286],"F":[873,813,286],"T":48,"caps":[48,48,48],"first":0,"honly":0,"windows":0,"slots":0,"zMax":0,"powerBits":0,"pairMax":0,"secondMax":0},{"V":[83,97,101],"nominal":[1428,291264,203,147036],"gap":"20208473963522143","m":[2,2,1],"F":[2,2,1],"T":46,"caps":[9,4,5],"first":13,"honly":0,"windows":21,"slots":93,"zMax":202,"powerBits":1407,"pairMax":35,"secondMax":21},{"V":[83,97,103],"nominal":[1428,291264,203,144180],"gap":"19815948312422213","m":[2,2,2],"F":[2,2,2],"T":46,"caps":[7,8,4],"first":13,"honly":0,"windows":22,"slots":103,"zMax":217,"powerBits":1512,"pairMax":35,"secondMax":23},{"V":[83,97,107],"nominal":[1428,291264,203,138468],"gap":"19030897010222353","m":[2,2,2],"F":[2,2,2],"T":46,"caps":[8,6,6],"first":14,"honly":1,"windows":22,"slots":110,"zMax":224,"powerBits":1561,"pairMax":34,"secondMax":24},{"V":[83,97,109],"nominal":[1428,291264,203,135612],"gap":"18638371359122423","m":[2,2,2],"F":[2,2,2],"T":46,"caps":[8,7,6],"first":15,"honly":1,"windows":25,"slots":124,"zMax":224,"powerBits":1561,"pairMax":34,"secondMax":24},{"V":[83,97,113],"nominal":[1428,291264,203,129900],"gap":"17853320056922563","m":[3,2,2],"F":[3,2,2],"T":46,"caps":[9,7,6],"first":15,"honly":0,"windows":26,"slots":140,"zMax":224,"powerBits":1561,"pairMax":36,"secondMax":24},{"V":[83,97,127],"nominal":[1428,291264,203,109908],"gap":"15105640499223053","m":[4,3,2],"F":[4,3,2],"T":46,"caps":[12,10,7],"first":20,"honly":0,"windows":33,"slots":207,"zMax":265,"powerBits":1848,"pairMax":42,"secondMax":28},{"V":[83,97,131],"nominal":[1428,291264,203,104196],"gap":"14320589197023193","m":[4,3,2],"F":[4,3,2],"T":46,"caps":[13,11,8],"first":23,"honly":1,"windows":36,"slots":246,"zMax":301,"powerBits":2176,"pairMax":44,"secondMax":29},{"V":[83,97,137],"nominal":[1428,291264,203,95628],"gap":"13143012243723403","m":[5,4,3],"F":[5,4,3],"T":46,"caps":[15,12,9],"first":24,"honly":1,"windows":43,"slots":297,"zMax":315,"powerBits":2400,"pairMax":48,"secondMax":32},{"V":[83,97,139],"nominal":[1428,291264,203,92772],"gap":"12750486592623473","m":[5,4,3],"F":[5,4,3],"T":46,"caps":[15,13,9],"first":25,"honly":0,"windows":43,"slots":316,"zMax":324,"powerBits":2448,"pairMax":48,"secondMax":32},{"V":[83,97,149],"nominal":[1428,291264,203,78492],"gap":"10787858337123823","m":[6,5,3],"F":[6,5,3],"T":47,"caps":[20,13,14],"first":33,"honly":1,"windows":51,"slots":463,"zMax":383,"powerBits":2776,"pairMax":58,"secondMax":36},{"V":[83,97,151],"nominal":[1428,291264,203,75636],"gap":"10395332686023893","m":[7,6,3],"F":[7,6,3],"T":47,"caps":[16,18,15],"first":33,"honly":1,"windows":56,"slots":496,"zMax":383,"powerBits":2848,"pairMax":57,"secondMax":37},{"V":[83,97,157],"nominal":[1428,291264,203,67068],"gap":"9217755732724103","m":[8,7,4],"F":[8,7,4],"T":47,"caps":[24,16,17],"first":38,"honly":0,"windows":62,"slots":637,"zMax":428,"powerBits":3176,"pairMax":65,"secondMax":41},{"V":[83,97,163],"nominal":[1428,291264,203,58500],"gap":"8040178779424313","m":[9,8,4],"F":[9,8,4],"T":47,"caps":[23,25,19],"first":46,"honly":1,"windows":71,"slots":847,"zMax":479,"powerBits":3824,"pairMax":71,"secondMax":50},{"V":[83,97,167],"nominal":[1428,291264,203,52788],"gap":"7255127477224453","m":[11,9,5],"F":[11,9,5],"T":47,"caps":[26,28,22],"first":51,"honly":1,"windows":80,"slots":1038,"zMax":534,"powerBits":4264,"pairMax":78,"secondMax":56},{"V":[83,97,173],"nominal":[1428,291264,203,44220],"gap":"6077550523924663","m":[13,11,6],"F":[13,11,6],"T":47,"caps":[33,35,26],"first":64,"honly":2,"windows":97,"slots":1481,"zMax":631,"powerBits":4904,"pairMax":92,"secondMax":64},{"V":[83,97,179],"nominal":[1428,291264,203,35652],"gap":"4899973570624873","m":[17,15,8],"F":[17,15,8],"T":47,"caps":[42,45,32],"first":79,"honly":1,"windows":121,"slots":2255,"zMax":794,"powerBits":6344,"pairMax":113,"secondMax":85},{"V":[83,97,181],"nominal":[1428,291264,203,32796],"gap":"4507447919524943","m":[19,16,8],"F":[19,16,8],"T":47,"caps":[46,49,35],"first":87,"honly":0,"windows":136,"slots":2657,"zMax":825,"powerBits":6560,"pairMax":122,"secondMax":85},{"V":[83,97,191],"nominal":[1428,291264,203,18516],"gap":"2544819664025293","m":[36,31,15],"F":[36,31,15],"T":47,"caps":[47,47,47],"first":59,"honly":0,"windows":58,"slots":2272,"zMax":1296,"powerBits":9424,"pairMax":131,"secondMax":120},{"V":[83,97,193],"nominal":[1428,291264,203,15660],"gap":"2152294012925363","m":[43,37,18],"F":[43,37,18],"T":47,"caps":[47,47,47],"first":43,"honly":0,"windows":33,"slots":1196,"zMax":1316,"powerBits":9205,"pairMax":131,"secondMax":131},{"V":[83,97,197],"nominal":[1428,291264,203,9948],"gap":"1367242710725503","m":[69,59,29],"F":[69,59,29],"T":47,"caps":[47,47,47],"first":18,"honly":0,"windows":0,"slots":0,"zMax":0,"powerBits":0,"pairMax":132,"secondMax":0},{"V":[83,97,199],"nominal":[1428,291264,203,7092],"gap":"974717059625573","m":[99,84,41],"F":[99,84,41],"T":47,"caps":[47,47,47],"first":6,"honly":0,"windows":0,"slots":0,"zMax":0,"powerBits":0,"pairMax":132,"secondMax":0},{"V":[83,101,103],"nominal":[1612,303400,188,137364],"gap":"18879164405591257","m":[2,2,2],"F":[2,2,2],"T":46,"caps":[8,6,6],"first":14,"honly":1,"windows":22,"slots":112,"zMax":210,"powerBits":1463,"pairMax":33,"secondMax":22},{"V":[83,101,107],"nominal":[1612,303400,188,130916],"gap":"17992958033637333","m":[3,2,2],"F":[3,2,2],"T":46,"caps":[9,7,6],"first":15,"honly":1,"windows":26,"slots":145,"zMax":238,"powerBits":1659,"pairMax":35,"secondMax":26},{"V":[83,101,109],"nominal":[1612,303400,188,127692],"gap":"17549854847660371","m":[3,2,2],"F":[3,2,2],"T":46,"caps":[9,7,7],"first":16,"honly":1,"windows":28,"slots":150,"zMax":224,"powerBits":1561,"pairMax":35,"secondMax":24},{"V":[83,101,113],"nominal":[1612,303400,188,121244],"gap":"16663648475706447","m":[3,2,2],"F":[3,2,2],"T":46,"caps":[10,8,7],"first":18,"honly":1,"windows":30,"slots":161,"zMax":237,"powerBits":1652,"pairMax":37,"secondMax":25},{"V":[83,101,127],"nominal":[1612,303400,188,98676],"gap":"13561926173867713","m":[4,3,3],"F":[4,3,3],"T":46,"caps":[14,11,9],"first":24,"honly":1,"windows":39,"slots":272,"zMax":279,"powerBits":1946,"pairMax":45,"secondMax":29},{"V":[83,101,131],"nominal":[1612,303400,188,92228],"gap":"12675719801913789","m":[5,4,3],"F":[5,4,3],"T":46,"caps":[15,12,9],"first":24,"honly":0,"windows":41,"slots":306,"zMax":314,"powerBits":2504,"pairMax":47,"secondMax":33},{"V":[83,101,137],"nominal":[1612,303400,188,82556],"gap":"11346410243982903","m":[6,5,3],"F":[6,5,3],"T":46,"caps":[14,15,14],"first":29,"honly":1,"windows":49,"slots":397,"zMax":352,"powerBits":2552,"pairMax":51,"secondMax":33},{"V":[83,101,139],"nominal":[1612,303400,188,79332],"gap":"10903307058005941","m":[6,5,3],"F":[6,5,3],"T":46,"caps":[19,15,11],"first":31,"honly":0,"windows":51,"slots":434,"zMax":360,"powerBits":2832,"pairMax":55,"secondMax":37},{"V":[83,101,149],"nominal":[1612,303400,188,63212],"gap":"8687791128121131","m":[8,7,4],"F":[8,7,4],"T":47,"caps":[20,21,19],"first":41,"honly":1,"windows":67,"slots":696,"zMax":443,"powerBits":3296,"pairMax":63,"secondMax":43},{"V":[83,101,151],"nominal":[1612,303400,188,59988],"gap":"8244687942144169","m":[9,7,5],"F":[9,7,5],"T":47,"caps":[27,22,15],"first":43,"honly":1,"windows":69,"slots":769,"zMax":465,"powerBits":3488,"pairMax":71,"secondMax":44},{"V":[83,101,157],"nominal":[1612,303400,188,50316],"gap":"6915378384213283","m":[11,9,6],"F":[11,9,6],"T":47,"caps":[27,28,24],"first":53,"honly":2,"windows":84,"slots":1092,"zMax":533,"powerBits":4136,"pairMax":78,"secondMax":54},{"V":[83,1
