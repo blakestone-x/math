@@ -44,3 +44,8 @@ The [actual selected small critical values](../201-avoiding-ascent-sequences/Cri
 [The radius-only finite reduction](../Erdos-132-grid/symmetric-radius-only-reduction.md) independently rejected all 3,434 generic low-degree palette-root fibers away from the known knots. For no-five configurations outside the 941 affine exceptions, remaining candidates must come from nonidentical affine radius determinants of degree at most five and coefficient norm at most 614,400. This is a necessary finite search reduction, not a classification of feasible ratios.
 
 [The five isolated cubic fibers](../Erdos-132-grid/symmetric-five-exceptional-cubic-fibers.md) all fail exact modular overcount. This rules out all nonfinite cubic palettes and all four low-color cubic exceptions. The complete remaining full-rank cubic stratum is not resolved.
+
+## Remaining full-rank cubic branches
+
+- [Two independent sums](../Erdos-132-grid/symmetric-cubic-two-sum-fibers.md): exact real geometry rejects every one of the 1,230 originating palette-root fibers, closing this cubic branch.
+- [Three independent sums](../Erdos-132-grid/symmetric-cubic-three-sum-projection.md): the corrected radius-only enumeration gives 44 necessary roots before exclusions, at most 39 after the independently rejected isolated roots. This is not a geometry feasibility claim. Both pipelines replayed independently. Four sums and the remaining three-sum geometry are outside these results.
