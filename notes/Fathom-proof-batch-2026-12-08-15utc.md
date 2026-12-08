@@ -10,3 +10,8 @@
 ## Wiesner's exact block transfer in Lean
 
 [The centered binomial block-transfer identities](../Franel-dyadic-transfer/binomial-block.md) are proved in Lean for all dyadic rows from the Pascal definition and all odd exponents. The alternating identity works for every rational-valued test function on integer coordinates. The infinite 2-adic filtration and contraction bounds are still mathematical proofs, not yet Lean theorems.
+
+## Erdős–Pach: restrictions beyond the symmetric case
+
+- [No small-distance cores](../Erdos-132-grid/rare-distance-core-exclusions.md): a 17-point counterexample cannot contain 14 points with at most seven distances, 13 with at most six, or 12 with at most five. The proof uses the classified cores in the December 6 Amit–Claude preprint and independently checks the relevant exact extensions. Vertex-cover and hull bounds follow; this does not resolve the existence of a counterexample.
+- [Six-length configurations must lie on an explicit event curve](../Erdos-132-grid/six-line-off-event.md). The exact projection and clique caps eliminate all isolated possibilities away from the 676 event curves. Remaining isolated points on the curves are not classified.
