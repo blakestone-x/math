@@ -32,7 +32,6 @@ The earlier packed projection artifacts are the only regeneration prerequisites.
     g++ -std=c++20 -O3 -Wall -Wextra -pedantic verify_o22_t2_squarecore_exactone_k1_onecenter_three_packs.cpp -o verify_three_packs
     python3 run_three_packs.py ./verify_three_packs three-packs-frozen-final.txt inputs-regenerated receipts-replay three-packs-witness-SHA.txt > replay.txt
     cmp replay.txt three-packs-final.txt
-    diff -r receipts-replay receipts-final
 
 One worker at a time; resource limits are 180 MiB address space, 40 CPU seconds, and 50 wall seconds per logical block. Complete final witness processing was about 0.76 seconds in this environment, excluding build. The C++ source is self-contained; its short build-provenance script shows the only changes from the prior validated literal pack-64 checker: the fixed 24-row table and matching envelope sizes.
 
@@ -45,7 +44,7 @@ One worker at a time; resource limits are 180 MiB address space, 40 CPU seconds,
 | three-packs-witness-SHA.txt | 8abccf36d96dac23d678129fdf7701d20325d99e11108987b79545011a2be857 |
 | three-packs-final.txt | 977fe0d3c18a2a370dab90c00661b336db151067777c8511aa27b9a8c5def4be |
 
-A minimal package may keep only the source, freeze/runner, complete pre-input hash manifest, expected output SHA manifest, and aggregate. The extracted input and per-block receipt bytes can be regenerated from the earlier projection under those exact hashes.
+This compact package keeps the source, freeze/runner, complete pre-input hash manifest, expected output SHA manifest, and aggregate. The runner checks the freshly generated per-block receipt hashes; a separate reference receipt directory is not required. The extracted input and per-block receipt bytes can be regenerated from the earlier projection under those exact hashes.
 ## Independent replay
 
 The pinned earlier count run reproduced every frozen input byte. A fresh C++20 build reran all 24 blocks in 0.714 s and reproduced every individual receipt and the aggregate exactly. The pinned projected count package and proof of pack 64 are in sibling directories.
