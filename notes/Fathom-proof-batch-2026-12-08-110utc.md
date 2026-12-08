@@ -1,0 +1,3 @@
+# Fathom proof review 110
+
+**Rank 18, ordinary order 22, exact girth five.** [Deterministic theta-free census tiers and matching certificates](../Line-graph-signature/rank18-o22-theta-free-tiers/README.md). Independent bounded runs reproduced the 1,024- and 8,192-seed census tiers, including the full larger dump digest. The first 128 theta-free seeds are now completely covered: 141,768,704 decorations, of which 357,332 remained after motif transfers and each received an individually audited eight-edge matching. This closes that exact prefix only, not all 8,192 sampled seeds and not the entire theta-free class.
