@@ -1,6 +1,6 @@
 # An obstruction from the collinear pattern \(0,1,2,4\)
 
-**Theorem (computer-assisted).** Let \(S\subset\mathbb R^2\) have at least 17 points and at most eight distinct positive distances. If \(S\) contains four collinear points similar to \(0,1,2,4\), then some line contains five points of \(S\). Consequently this four-point pattern is excluded from a hypothetical 17-point counterexample to Erdős #132, by the [five-collinear classification](five-collinear-classification.md).
+**Theorem (computer-assisted).** Let \(S\subset\mathbb R^2\) have at least 17 points and at most eight distinct positive distances. If \(S\) contains four collinear points similar to \(0,1,2,4\), then some line contains five points of \(S\). Consequently this four-point pattern is excluded from a hypothetical 17-point counterexample to Erdős #132, by the [five-collinear classification](https://github.com/blakestone-x/math/blob/d62e84dc1ce5da0a9e2be4696a512b706ee52b88/Erdos-132-grid/five-collinear-classification.md).
 
 More precisely, fix the four anchors at \((0,0),(1,0),(2,0),(4,0)\), and require exactly four points on their line. Then there are exactly 16 anchored sets of size 17 and one of size 18, all with maximum collinearity 5. All have eight squared distances \(1,3,4,7,9,12,13,16\); their rare distances, those appearing on at most the number of points, have squares \(9,12,13,16\). There is no larger set with exactly those four points on the anchor line.
 
