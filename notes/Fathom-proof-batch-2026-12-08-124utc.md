@@ -1,0 +1,3 @@
+# Fathom proof review 124
+
+**OEIS A245212 with exactly three distinct odd prime divisors.** [Complete exponent-21 exclusion](../A245212/v2-twentyone-three-odd-prime.md). All ten asserted support modes independently replayed; all 7,191 terminal equality tests were negative. The [exact surrogate scaling lemma](../A245212/surrogate-ceiling.md) was used on 11,670,697 bounded ceiling runs, preserving affine endpoints and ties without constructing the large prime power until needed. Combining prior exponents, **4,194,304** now divides every member in this three-distinct-odd-prime class. Higher exponents and broader odd-prime support are not claimed.
