@@ -44,3 +44,7 @@ The [coupled-saddle proof](../Eulerian-matrix-powers/coupled-saddle-gap.md) prov
 
 - [Eulerian cube small roots and fixed-power root counts](../Eulerian-matrix-powers/cubic-small-bulk.md): exact small-edge ranks through a moving order, a second term in the moving-root asymptotic, and a Cauchy count error of $O_r(n/(\log n)^{1/3})$ for every fixed power. The separate exact factorial-weighted-square verifier passed all rows through 192. No full real-rootedness theorem for the cube.
 - [The two small critical values are selected in Lean](https://github.com/blakestone-x/math/blob/f53b19c2c0dbb408690889c69808900f228626c9/201-avoiding-ascent-sequences/CriticalRoots.lean): the true normalized shifts have constant terms −8 and +8 and sum to zero. The last scalar transfer is not yet formalized.
+
+## Cubic degree bound for symmetric Erdős anchors
+
+[The fully replayed bound](https://github.com/blakestone-x/math/blob/043067bb21078d301423e394c3a2834128829782/Erdos-132-grid/symmetric-four-degree3.md) shows that every symmetric four-anchor gap ratio in a 17-or-more-point eight-distance set is algebraic of degree at most **three**. All 943 generic quartic fibers were rejected and the exceptional-radius scans returned no quartic guard. The remaining ratios and the full Erdős–Pach problem are not classified. At the fixed ratio (1:2:1), the [complete anchored count](https://github.com/blakestone-x/math/blob/71e0c320a2f50e4e7eb9c55536bd5afb86c78633/Erdos-132-grid/symmetric-ratio-two-counts.md) is 133, 17, and 1 at sizes 17, 18, and 19, respectively.
