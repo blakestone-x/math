@@ -166,5 +166,155 @@ theorem critical_root (a:Rat) (ha:a^2=1) :
   have hn : (-8:Rat)*a≠0 := by intro e; grind only
   exact family_simple_root criticalNum critLead criticalFam critLeadFam a (-8*a) hn critical_lead (critLeadJet a ha)
 
+
+private theorem two_ne : (2:A)≠0 := by
+  intro h
+  have e := congrArg (fun a:A=>a.cf 0) h
+  dsimp only at e
+  rw [cf20,cf_zero] at e
+  contradiction
+
+private theorem T0 : T.cf 0=1 := by
+  unfold T z r
+  rw [cf_sub,cf10,cf_pow0,cf_X0]
+  grind only
+
+private theorem T_ne : T≠0 := by
+  intro h
+  have e := congrArg (fun a:A=>a.cf 0) h
+  dsimp only at e
+  rw [T0,cf_zero] at e
+  contradiction
+
+private theorem T3_ne : T^3≠0 := by
+  rw [Semiring.pow_succ,Semiring.pow_succ,Semiring.pow_one]
+  exact A202062.CrossInvariant.mul_ne series_cancel (A202062.CrossInvariant.mul_ne series_cancel T_ne T_ne) T_ne
+
+theorem near_square_den (h:A) :
+    T^3*(qHatNum h)^2=T^3*(jHatNum h)^2+16*C*(denominator h)^2 := by
+  have e := near_square_num h
+  unfold denominator at *
+  grind only
+
+private theorem near_square_first_jet (h:A) :
+    T^3*(2*qHatNum h*qPrime h) =
+      T^3*(2*jHatNum h*jPrime h)+16*C*(2*denominator h*denPrime h) := by
+  have qJ := (Jet.scalar (T^3) h).mul ((qJet h).square)
+  have jJ := (Jet.scalar (T^3) h).mul ((jJet h).square)
+  have dJ := (Jet.scalar (16*C) h).mul ((denJet h).square)
+  have e : (fun x=>T^3*(qHatNum x)^2) =
+      (fun x=>T^3*(jHatNum x)^2+16*C*(denominator x)^2) := funext near_square_den
+  rw [e,near_square_den h] at qJ
+  have hh := Jet.unique qJ (jJ.add dJ)
+  grind only
+
+/-- This is the exact differentiated-square replacement for Rouché:
+at either actual lifted critical argument, the counting Q numerator vanishes. -/
+theorem q_zero_at_critical (h:A) (ha:(h.cf 0)^2=1) (hc:criticalNum h=0) : qHatNum h=0 := by
+  have e := near_square_first_jet h
+  have e' := near_square_den h
+  unfold criticalNum at hc
+  let U := qPrime h*denominator h-qHatNum h*denPrime h
+  have hU : U.cf 0= -8 := by
+    unfold U
+    rw [cf_sub,cf_mul0,cf_mul0,qPrime0,denominator_lead,qHatNum_lead,denPrime0]
+    grind only
+  have hU' : U≠0 := by
+    intro hz
+    rw [hz,cf_zero] at hU
+    grind only
+  have eq : (T^3*2*U)*qHatNum h=0 := by
+    unfold U
+    grind only
+  exact series_cancel _ _ (A202062.CrossInvariant.mul_ne series_cancel (A202062.CrossInvariant.mul_ne series_cancel T3_ne two_ne) hU') eq
+
+/-- The two actually selected formal critical arguments, not merely two
+solutions of the residue equation. -/
+theorem actual_critical_pair :
+    ∃ hp hm:A, hp.cf 0=1 ∧ hm.cf 0= -1 ∧
+      criticalNum hp=0 ∧ criticalNum hm=0 ∧ qHatNum hp=0 ∧ qHatNum hm=0 := by
+  have h1 : (1:Rat)^2=1 := by grind only
+  have hm1 : (-1:Rat)^2=1 := by grind only
+  obtain ⟨hp,hp₀,hpc,_⟩ := critical_root 1 h1
+  obtain ⟨hm,hm₀,hmc,_⟩ := critical_root (-1) hm1
+  exact ⟨hp,hm,hp₀,hm₀,hpc,hmc,q_zero_at_critical hp (by rwa [hp₀]) hpc,
+    q_zero_at_critical hm (by rwa [hm₀]) hmc⟩
+
+
+private theorem inv_of_cf0 (a:A) (ha:a.cf 0≠0) : ∃ b:A,a*b=1 := by
+  let inv0 := const (a.cf 0)⁻¹
+  have hi : const (a.cf 0)*inv0=1 := by unfold inv0; rw [←const_mul,Field.mul_inv_cancel ha,const_one]
+  let f (b:A) := inv0*(1-X*(tail a*b))
+  have h (n:Nat) (b c:A) (e:Agree n b c) : Agree (n+1) (f b) (f c) :=
+    agree_mul (agree_refl _ _) (agree_sub (agree_refl _ _) (agree_step_of_mulX (agree_mul (agree_refl _ _) e)))
+  obtain ⟨b,hb,_⟩ := fixed_point f h
+  refine ⟨b,?_⟩
+  have he := Xtail a
+  rw [he]
+  dsimp only [f] at hb
+  clear he ha
+  grind only
+
+private theorem d_nonzero {h:A} (hs:(h.cf 0)^2=1) : denominator h≠0 := by
+  intro e
+  have h0 := congrArg (fun p:A=>p.cf 0) e
+  dsimp only at h0
+  rw [denominator_lead,cf_zero] at h0
+  grind only
+
+private theorem selected_square (h η:A) (h₀:(h.cf 0)^2=1)
+    (hq:qHatNum h=0) (he:denominator h*η=jHatNum h) :
+    T^3*η^2+16*C=0 := by
+  have e := near_square_den h
+  rw [hq,←he] at e
+  have nz : (denominator h)^2≠0 := by
+    rw [Semiring.pow_succ,Semiring.pow_one]
+    exact A202062.CrossInvariant.mul_ne series_cancel (d_nonzero h₀) (d_nonzero h₀)
+  apply series_cancel _ _ nz
+  grind only
+
+/-- The two actual critical values, expressed as the normalized shifts
+η=(J−b)/r. The constants are opposite and the two entire series sum to zero. -/
+theorem selected_small_values :
+    ∃ hp hm ηp ηm:A, hp.cf 0=1 ∧ hm.cf 0= -1 ∧
+      criticalNum hp=0 ∧ criticalNum hm=0 ∧
+      denominator hp*ηp=jHatNum hp ∧ denominator hm*ηm=jHatNum hm ∧
+      ηp.cf 0= -8 ∧ ηm.cf 0=8 ∧ ηp+ηm=0 := by
+  obtain ⟨hp,hm,hp₀,hm₀,hpc,hmc,hpq,hmq⟩ := actual_critical_pair
+  have hs₁ : (hp.cf 0)^2=1 := by rw [hp₀]; grind only
+  have hs₂ : (hm.cf 0)^2=1 := by rw [hm₀]; grind only
+  have hc₁ : (denominator hp).cf 0= -1 := by rw [denominator_lead,hp₀]; grind only
+  have hc₂ : (denominator hm).cf 0=1 := by rw [denominator_lead,hm₀]; grind only
+  obtain ⟨ip,hip⟩ := inv_of_cf0 (denominator hp) (by rw [hc₁]; grind only)
+  obtain ⟨im,him⟩ := inv_of_cf0 (denominator hm) (by rw [hc₂]; grind only)
+  let p := ip*jHatNum hp
+  let m := im*jHatNum hm
+  have hpv : denominator hp*p=jHatNum hp := by dsimp only [p]; rw [←Semiring.mul_assoc,hip,Semiring.one_mul]
+  have hmv : denominator hm*m=jHatNum hm := by dsimp only [m]; rw [←Semiring.mul_assoc,him,Semiring.one_mul]
+  have hp8 : p.cf 0= -8 := by
+    have e := congrArg (fun x:A=>x.cf 0) hpv
+    dsimp only at e
+    rw [cf_mul0,hc₁,jHatNum_lead,hp₀] at e
+    grind only
+  have hm8 : m.cf 0=8 := by
+    have e := congrArg (fun x:A=>x.cf 0) hmv
+    dsimp only at e
+    rw [cf_mul0,hc₂,jHatNum_lead,hm₀] at e
+    grind only
+  have pp := selected_square hp p hs₁ hpq hpv
+  have mm := selected_square hm m hs₂ hmq hmv
+  have he : p^2-m^2=0 := by apply series_cancel _ _ T3_ne; grind only
+  have hne : p-m≠0 := by
+    intro e
+    have ec := congrArg (fun x:A=>x.cf 0) e
+    dsimp only at ec
+    rw [cf_sub,hp8,hm8,cf_zero] at ec
+    grind only
+  have hz : p+m=0 := by apply series_cancel _ _ hne; grind only
+  exact ⟨hp,hm,p,m,hp₀,hm₀,hpc,hmc,hpv,hmv,hp8,hm8,hz⟩
+
+#print axioms selected_small_values
+#print axioms q_zero_at_critical
+#print axioms actual_critical_pair
 #print axioms critical_root
 end A202062.NearCritical
