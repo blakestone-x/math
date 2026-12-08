@@ -1,0 +1,65 @@
+# Two rare distances in the rational Eisenstein metric
+
+**Theorem.** Every finite set of \(n\ge5\) planar points similar to points in \(K=\mathbb Q(\sqrt{-3})\subset\mathbb C\) determines two distinct distances, each attained on at most \(n\) unordered pairs. Combined with the [non-Eisenstein rational-spectrum theorem](rare-distance-rational-unbounded.md), this proves the two-rare-distances conclusion of Erdős–Pach #132 for **every finite planar set with rational ratios of squared distances**, for all \(n\ge5\). It does not address the general, potentially irrational case or growth in the number of rare distances. The size threshold is sharp for this arithmetic class: an equilateral triangle has only one distance, and a unit \(60^\circ\) rhombus has multiplicities five and one.
+
+We use the classical planar diameter facts: the diameter occurs on at most \(n\) unordered pairs, and two diameter segments with disjoint endpoints cross (Hopf–Pannwitz, see the introduction to [Clemen, Dumitrescu, Liu](https://arxiv.org/html/2505.04283v5)). Write \(\Delta\) for the diameter. Suppose it is the only *rare* distance, where rare means multiplicity at most \(n\); all other distances are *frequent*, with multiplicity greater than \(n\). We identify a distance color with its occurrence on pairs. Squared length is the norm \(N(z)=z\bar z\).
+
+Two elementary geometric observations will be used throughout. If four cross distances between two point pairs coincide, the two paired chords are perpendicular with a common midpoint, by the perpendicular-bisector equations. If the chords also have equal length, their endpoints form a square. A square is impossible in \(K\), because after dividing by one nonzero side its perpendicular equal side would give \(i\in K\). Also, if five of the six distances on four distinct points coincide, they are the sides and short diagonal of a \(60^\circ\) rhombus: the two points equidistant from each endpoint of their common short edge are the opposite equilateral apices. The remaining distance is \(\sqrt3\) times the common length.
+
+## 1. The two norm filtrations
+
+For the 3-adic norm filtration, use integral coordinates after clearing denominators in \(N(x+y\sqrt{-3})=x^2+3y^2\). The valuations of the two summands have opposite parity, so the norm divisibility lattices are
+\[
+ L_{2j}=3^j\mathbb Z^2,\qquad L_{2j+1}=3^j\{(x,y):3\mid x\}.
+\]
+Cosets at successive levels form a three-child tree. For the 2-adic norm filtration use the integral basis \(1,\omega=(1+\sqrt{-3})/2\), clearing the same common denominator if necessary. Its norm \(N(x+y\omega)=x^2+xy+y^2\) is odd whenever either coordinate is odd. Thus \(\nu_2(N)/2\) is the depth of the four-child congruence tree modulo successive powers of 2 in \(\mathbb Z[\omega]\).
+
+In either tree a pair has level \(j\) when its endpoints belong to the same parent at level \(j\) and to different children at the next level. A distance color has only one level in each tree. At the deepest occupied level of a tree, occupied child cosets are singletons, and the pair graph at that level is a disjoint union of complete graphs on the corresponding deepest blocks. Counting pairs and merging occupied blocks do not require that successive occupied levels be consecutive integers: an empty level causes no merger of two occupied children.
+
+## 2. The deepest two 3-adic levels
+
+The deepest occupied 3-adic level has complete components of size at most three and at most \(n\) pairs in total. Hence it is monochrome diameter. If a deepest block were a diameter triangle, no further diameter edge could meet its vertices, since all diameter edges occur at that level. A disjoint diameter edge would have to cross all three triangle sides, impossible. Thus the triangle would be the only nonsingleton deepest block. At the penultimate occupied 3-adic level (which exists since \(n\ge5\)), every parent has at most three occupied children. Except possibly the parent containing the triangle, each child is a singleton, so its level graph has at most as many edges as vertices. The exceptional parent has sizes at most \(3+1+1\) with at most seven edges on five vertices; in any case the total level count is at most \(n+2\). This permits only one frequent color at that level, since two would need at least \(2n+2\) pairs. The exceptional parent cannot actually have two singleton children: each of their points would be equidistant from the three noncollinear triangle vertices, and the circumcenter is unique. With at most \(3+1\) vertices the exceptional graph too has at most as many edges as vertices, contradicting frequency. It follows that the deepest diameter edges globally make a matching.
+
+Each penultimate child now has at most two vertices. There are three children at most, so the degree is at most four at this level, and the edge total is at most \(2n\). Again there is exactly one penultimate color, call it \(r\). A parent cannot have two doubled children: their two within-child chords are equal diameter segments, so their four common cross distances would give a square. If all parents had at most as many cross edges as vertices, \(r\) would be rare. The only remaining child-size pattern with more cross edges than vertices is \(2+1+1\). Its five cross lengths are \(r\); its sixth length is \(\Delta\). By the rhombus observation,
+\[
+ \Delta=\sqrt3\,r.
+\]
+
+## 3. The common block partition
+
+At the deepest occupied 2-adic level there are at most \(3n/2\) pairs, by its complete components on at most four vertices. If it is monochrome, its complete components are equidistant and have size at most three, so its color is rare. If two or more colors occur, at least one of them is rare, since two frequent colors would require at least \(2n+2\) pairs. Thus the diameter occurs at the deepest occupied level. The equality \(\Delta^2=3r^2\) puts \(r\) at that same 2-adic level. That level has no other colors, since two frequent colors cannot fit.
+
+Consequently the deepest occupied 2-adic blocks are **the same partition** as the parents at the penultimate occupied 3-adic level: in either partition, two distinct points belong to a common block exactly when their distance is \(r\) or \(\Delta\). Call these the common blocks. They have size at most four. Four-point blocks are \(r\)-side rhombi with one diameter diagonal, since a penultimate 3-adic parent can have at most one doubled child and at most three children, so size four forces \(2+1+1\). Three-point blocks are equilateral of side \(r\), or have lengths \(r,r,\sqrt3r\), since the diameter is a matching. In particular no such triple is collinear or right-angled.
+
+There is a third-deepest occupied 3-adic level. Otherwise all pairs have length \(r\) or \(\Delta\), so that all \(n\ge5\) points would lie in a single common block of size at most four. A parent at this third level merges at most three common blocks as its occupied children. Each child has at most four vertices, so the pair graph at this level has maximum degree eight and at most \(4n\) edges. There are at most three colors there, all frequent.
+
+## 4. Cross-distance restrictions for common blocks
+
+We prove the following two restrictions.
+
+1. Between a four-point common block and any other common block of size at least three there are at least **four** cross colors.
+2. Between a common block of size at least three and any other common block of size at least two there are at least **three** cross colors.
+
+First, a monochromatic \(K_{2,2}\) across any two distinct common blocks is impossible. Its two within-block chords both have lengths in \(\{r,\Delta\}\) and are perpendicular with a common midpoint. Equal chord lengths would give a square. If they are unequal, the common cross squared length is \((r^2+\Delta^2)/4=r^2\), which cannot occur between distinct common blocks.
+
+Next use the deepest 2-adic blocks to divide their cross pairs into two known distinct norm residue classes. If \(k\) is the deepest 2-adic level, two common blocks have representations \(A_0+2^kx_i\) and \(B_0+2^ky_j\), where the \(x_i\) and \(y_j\) are respectively distinct modulo 2 within their blocks. Their cross pairs have a common 2-adic level \(j_0<k\); write \(A_0-B_0=2^{j_0}\delta\) with \(\delta\) a unit modulo 2 and put \(h=k-j_0\). The cross squared norms after division by \(2^{2j_0}\) satisfy
+\[
+ N(\delta+2^h(x_i-y_j))
+ \equiv N(\delta)+2^h\operatorname{Tr}(\bar\delta(x_i-y_j))
+      \pmod{2^{h+1}},
+\]
+by expanding the norm (\(2^{2h}\) is divisible by \(2^{h+1}\)). The trace modulo 2 is a nonzero linear map \(\mathbb Z[\omega]/2\to\mathbb F_2\), since this quotient is the field with four elements, \(\operatorname{Tr}(\omega)=1\), and multiplication by \(\bar\delta\) is invertible. Thus each block is divided by this map into types with at most two points each: a four-point block splits \(2+2\) and a three-point block splits \(2+1\). The two norm residues correspond to pairs of equal types and pairs of opposite types respectively; colors cannot occur in both residues.
+
+For a four-point block and another of size at least three, each of these norm residues contains a \(K_{2,2}\): use the larger (size two) type in the other block, and the appropriate size-two type in the four-point block. With at most three colors, one of the two residues would have only one color. Its \(K_{2,2}\) would be monochromatic, proving restriction 1.
+
+For restriction 2, suppose there are at most two cross colors. Both norm residues are represented, so each is monochromatic. If both blocks have size at least three, the two size-two types yield a monochromatic \(K_{2,2}\). If the second block has size two of the same type, one residue likewise contains a \(K_{2,2}\). It remains to consider a size-two block of opposite types. Choose three vertices of the larger block with types \(2+1\). Denote the pair of the same type by \((\pm a,0)\) after similarity, and the other by \((x,y)\). The two vertices of opposite types in the second block both lie on the perpendicular bisector of the first pair, since each has equal radius from the two vertices of the same type. Write them as \((0,u),(0,v)\), with \(u\ne v\). The two squared radii to the same-type pair are \(a^2+u^2,a^2+v^2\). Their squared radii to \((x,y)\) must be those same two values in reverse order, because that point has the other type. Subtracting the two equations gives \(y=u+v\); substituting in one gives \(x^2=a^2\). The chosen triple then contains a right angle, impossible since all its squared lengths belong to \(\{r^2,3r^2\}\) (up to the applied common scale). This proves restriction 2.
+
+## 5. No colors can occupy the third-deepest 3-adic level
+
+Let \(k\) be its number of colors, known to be from 1 to 3.
+
+* If \(k=3\), no parent can contain a size-four child and another child of size at least three by restriction 1. A parent with no size-four child has all parts at most three and degree at most six, hence at most three edges per vertex. One with a size-four child has the remaining at most two parts of size at most two, degree at most six as well. Thus there are at most \(3n\) pairs, impossible for three frequent colors.
+* If \(k=2\), a parent with a child of size at least three cannot have another child of size at least two, by restriction 2. With its two other parts singletons (or absent) it has at most two edges per vertex (the maximal shape \(4+1+1\) gives nine edges on six vertices; for one size-\(a\) part plus two singletons the count is \(2a+1\le2(a+2)\), and absent singletons only improve the bound). All remaining parents have parts of size at most two and degree at most four. So there are at most \(2n\) pairs, again impossible.
+* Finally suppose \(k=1\), of length \(s\). A parent cannot have two parts of size at least two. Otherwise any chosen pairs from the two parts have lengths in \(\{r,\Delta\}\) and common cross length \(s\). Equal chords would form a square. Unequal chords give \(s^2=(r^2+\Delta^2)/4=r^2\), impossible at a different level. If a unique nonsingleton part has size at least three, at most one other singleton can occur, since its noncollinear triple has a unique circumcenter, and the one-color edges from that triple to any singleton make all three radii equal. Those parents contribute at most as many edges as vertices, as do the parents with only singleton children or with at most \(2+1\) vertices. To make \(s\) frequent, there must therefore be a parent of pattern \(2+1+1\). Its five cross distances are \(s\), so its one within-child chord is \(\sqrt3s\). The latter is either \(r\) or \(\Delta\); it cannot be \(\Delta=\sqrt3r\) since \(s\ne r\). Thus \(s=r/\sqrt3\). But then \(s^2=r^2/3\) has the same 2-adic valuation as \(r^2,\Delta^2\), which places \(s\) at the deepest 2-adic level, contradicting that this level consists only of \(r,\Delta\).
+
+Every possibility is contradicted. The two rare distances must exist.

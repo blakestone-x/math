@@ -1,6 +1,6 @@
 # Two rare distances for every non-Eisenstein rational metric
 
-**Theorem.** Let \(P\) be a finite set of \(n\ge3\) planar points whose squared distances are proportional to rational numbers. If \(P\) is collinear, or if its intrinsic positive squarefree rational Gram determinant class \(D\) differs from 3, then \(P\) has two distinct distances, each attained on at most \(n\) unordered pairs. No bound on \(n\), collinearity assumptions on subsets, or classification of low-distance sets is needed. Thus the only possible counterexamples with a rational squared spectrum are in the metric \(\mathbb Q(\sqrt{-3})\). The [separate 17-point theorem](rare-distance-inert-17.md) excludes that class when \(n=17\) as well, so any 17-point counterexample must have an irrational ratio of squared distances.
+**Theorem.** Let \(P\) be a finite set of \(n\ge3\) planar points whose squared distances are proportional to rational numbers. If \(P\) is collinear, or if its intrinsic positive squarefree rational Gram determinant class \(D\) differs from 3, then \(P\) has two distinct distances, each attained on at most \(n\) unordered pairs. No bound on \(n\), collinearity assumptions on subsets, or classification of low-distance sets is needed. This note leaves only the metric \(\mathbb Q(\sqrt{-3})\); the [separate Eisenstein theorem](rare-distance-eisenstein-unbounded.md) excludes that class as well for every \(n\ge5\). Thus any counterexample at \(n\ge5\) has an irrational ratio of squared distances.
 
 ## Normalization and one standard geometric input
 
