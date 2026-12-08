@@ -53,3 +53,5 @@ The [actual selected small critical values](../201-avoiding-ascent-sequences/Cri
 ## Symmetric four-anchor gap ratios have degree at most two
 
 [The complete cubic exclusion](../Erdos-132-grid/symmetric-four-degree2.md) shows that a symmetric gap ratio in a planar set of at least 17 points and at most eight distances is rational or quadratic. The two last branches now reject all 7,770 three-sum and 2,559 four-sum exact root-and-origin fibers. No classification of the remaining rational or quadratic ratios is claimed, and arbitrary nonsymmetric anchors are outside the theorem.
+
+[Explicit coefficient bounds](../Erdos-132-grid/symmetric-four-coefficient-height.md) bound numerator and denominator of every remaining rational ratio by 1,250 and primitive quadratic endpoint coefficients by 1,808 (middle coefficient by 3,616). These bounds are proved by incidence expansion and verified arithmetic; they do not identify realizable ratios.
