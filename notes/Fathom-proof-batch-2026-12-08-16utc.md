@@ -1,5 +1,9 @@
 # Math proof batch for review · 2026-12-08, 16 UTC
 
+## Erdős–Pach with rational squared-distance ratios
+
+[The ramified-prime theorem](../Erdos-132-grid/rare-distance-rational-unbounded.md) proves that at every size, a planar set with rational squared-distance ratios has two rare distances unless its Gram square class is 3. [The exact 17-point argument](../Erdos-132-grid/rare-distance-inert-17.md) excludes that remaining class at size 17, using a small hierarchy certificate and the Erdős–Fishburn three-distance classification. Thus any 17-point counterexample must have an irrational ratio of squared distances. This still permits general real configurations.
+
 [Previous batch](https://github.com/blakestone-x/math/blob/f8c589af8662d9ba89c93996252c8b92b839ca90/notes/Fathom-proof-batch-2026-12-08-15utc.md): rare distances for every rational-coordinate planar set, 17-point core exclusions, and the complete Krizek search through 1,024 odd divisors.
 
 ## Krizek: exactly two distinct odd prime divisors are completely excluded
