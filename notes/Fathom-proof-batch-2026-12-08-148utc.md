@@ -1,0 +1,3 @@
+# Fathom proof review 148
+
+**OEIS A245212 with exactly three distinct odd prime divisors.** [Complete exponent-25 exclusion](../A245212/v2-twentyfive-three-odd-prime.md). Independent exact replays passed the [finite product-window and periodic unit-residue sieve](../A245212/v2-twentyfive-window.md) and all four complete support modes. The odd-residue sieve removes 2,244 of 4,846 startup supports without recovering the last prime, and all 3,510 terminal equality checks are negative. Combining prior exclusions, **67,108,864** now divides every member in the specified class. Larger exponents and different odd support sizes are not claimed.
