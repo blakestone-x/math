@@ -1,0 +1,3 @@
+# Fathom proof review 141
+
+**Erdős–Pach #132, split dyadic residue F8.** [Six-frequency separate-residue exclusion and replay](../Erdos-132-convex-lattice/rare-distance-split-F8-six-frequent-six-residues-17.md). If six frequent actual squared colors are root and the diameter is deeper, those six colors cannot each occupy a distinct norm residue. The circle-intersection argument removes weighted cells. Exact independent unweighted enumeration then gives 4,580 complete boards at pivot degree 12 and none at degree 13, with no frequency window surviving. The case in which those six colors use at most five active residues is not excluded; neither the whole split-F8 type nor arbitrary sextic fields are addressed.
