@@ -1,0 +1,3 @@
+# Fathom proof review 118
+
+**OEIS A245212 with exactly three distinct odd prime divisors.** [Complete exponent-20 exclusion and replay](../A245212/v2-twenty-three-odd-prime.md). Independent exact replay passed the four ordered-support modes and the separate negative-limit envelope checker. The latter reduces three large negative-limit pairs to 452 prefixes without enumerating the last prime. All 3,796 terminal equality tests were negative. Combining earlier exponents, **2,097,152** now divides every member in the three-distinct-odd-prime class. This does not exclude exponent 21 or address four or more distinct odd primes.
