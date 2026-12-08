@@ -130,3 +130,8 @@ for(let n=21;n<72;n++){
 }
 if(minimum!==5061n)throw Error("bridge margin mismatch");
 console.log("21..71 noncycling exclusion: minimum margin",minimum.toString());
+
+if(138n**3n<=162n**2n*100n||8n*162n**2n>=21n*100n**2n||
+   183n**34n*100n**6n<=21n*41n*138n**40n||183n*41n<=138n*42n)
+ throw Error("tail bound constant");
+console.log("exact arithmetic of the standalone n>=40 bound verified");
