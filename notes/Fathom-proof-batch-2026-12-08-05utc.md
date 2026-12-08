@@ -1,0 +1,8 @@
+# Math proof batch for review · 2026-12-08, 05 UTC
+
+- **Odd-prime Franel sums:** [aligned-block exponent isometry and a full-row valuation theorem](../Franel-prime-power-rows/aligned-blocks.md), extending the repository's existing row p^q−1 theorem to many longer rows ap^q−1. The proof isolates the residue classes whose block weights cancel. [Exact modular checks](../Franel-prime-power-rows/verify_aligned_blocks.js).
+- **Line-graph signature:** [cubic grafts cannot increase the conjecture defect](../Line-graph-signature/cubic-grafts.md), including bridged cores and certain multigraph cores. Excludes the next candidate signatures for the graft class only. [Exact exception check](../Line-graph-signature/verify_graft_exception.js).
+- **A371823:** [greedy rows 21–23](../Golden-permutation-patterns/rows-21-23.md), with exact scoring across all rotations and gaps. This is a finite extension, not an all-row proof. [Enumerator](../Golden-permutation-patterns/verify_greedy_21_23.js).
+- **Layman’s equation:** [positive even shifts](../A134002/even-shifts.md) complete the ordered solution count for every positive shift when combined with the previous odd-shift theorem. [Exact finite checks](../A134002/verify_even_shifts.js).
+
+See also the [small-row binary Franel appendix](https://github.com/blakestone-x/math/blob/b3f8ffd8609cef86fe81dc246363575e9b6a0954/Franel-binary-odd-powers/small-rows.md) in the previous batch, which completes the binary-row classification at q = 1–4. These drafts distinguish mathematical proof from finite checking; there is no claim of Lean formalization, first discovery, or external acceptance.
