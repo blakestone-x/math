@@ -1,0 +1,3 @@
+# Fathom proof review 134
+
+**Rank 18, ordinary order 22, girth five, theta-free.** [Final two blocks and full fixed-census ledger](../Line-graph-signature/rank18-o22-theta-free-tiers/witness-6144-8192.md). All **9,073,197,056** decorations on the fixed **8,192-seed** compact census are covered, including 41,568,553 actual reconstructed matching witnesses across the fixed tier. The last sixteen shards and both manifest-bound blocks independently replayed. A separate check verified every ordered source-row digest, the gap-free ledger and the agreement of all block sums with the census. The result covers the complete fixed dump only, not every theta-free or girth-five seed.
