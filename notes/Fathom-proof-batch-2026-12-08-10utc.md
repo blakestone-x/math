@@ -40,3 +40,5 @@ The [actual selected small critical values](../201-avoiding-ascent-sequences/Cri
 - [Fixed-coordinate (1:2:1) counts](../Erdos-132-grid/symmetric-ratio-two-counts.md): 133, 17, and 1 at sizes 17, 18, and 19.
 
 [The common critical-value cubic coordinate certificate](../201-avoiding-ascent-sequences/CriticalCubic.lean) now passes independent Lean 4.24 kernel checking. It uses a proved-sound bivariate normalizer and `decide`, rather than a trusted external algebra result. The certificate implies a cubic root when the derivative numerator or torsion factor vanishes and the denominator is nonzero. Specializing to all three actual values and transferring the recurrence end to end remain to prove.
+
+[The radius-only finite reduction](../Erdos-132-grid/symmetric-radius-only-reduction.md) independently rejected all 3,434 generic low-degree palette-root fibers away from the known knots. For no-five configurations outside the 941 affine exceptions, remaining candidates must come from nonidentical affine radius determinants of degree at most five and coefficient norm at most 614,400. This is a necessary finite search reduction, not a classification of feasible ratios.
