@@ -1,8 +1,8 @@
-# Rank 18: conditional reduction and the three lowest simple seed orders
+# Rank 18: conditional reduction and the four lowest simple seed orders
 
 This is a reduction of the unrestricted cyclomatic-number-18 line-graph signature problem, **not** a determination of its maximum. It uses the preceding sharp values through rank 17 and the stronger witness inputs: every connected simple bridgeless subcubic unit graph of fictitious rank 16 or 17 has an acyclic matching of size at least seven. Those prerequisites are proved in the [rank-16](rank-sixteen-exact-max.md) and [rank-17](rank-seventeen-exact-max.md) manuscripts in the preceding review line. The finite ordinary-order-10 and order-12 statements below are themselves independent of the earlier signature values.
 
-**Result.** To prove the conjectured upper bound 9 at cyclomatic number 18, it suffices to find an eight-edge acyclic matching after subdividing any \(17-O/2\) distinct edges exactly once in a connected simple bridgeless cubic seed on \(O\in\{16,18,20,22\}\) vertices. The companion port refinement narrows the remaining scope further by cut and local-profile exclusions. The value 9 is already attained.
+**Result.** To prove the conjectured upper bound 9 at cyclomatic number 18, it suffices to find an eight-edge acyclic matching after subdividing any \(17-O/2\) distinct edges exactly once in a connected simple bridgeless cubic seed on \(O\in\{18,20,22\}\) vertices. The companion port refinement narrows the remaining scope further by cut and local-profile exclusions. The value 9 is already attained.
 
 ## Lower bound 9
 
@@ -61,4 +61,4 @@ g++ -O3 -std=c++20 -Wall -Wextra -pedantic verify_rank18_low_orders.cpp -o verif
 ./verify_rank18_low_orders 12
 ```
 
-The separate [ordinary-order-14 check](rank-eighteen-ordinary-fourteen.md) removes the entire next order using the [sharpened port transfers](rank-eighteen-port-refinement.md) and 3,296,780 exact eight-edge witnesses. Consequently the unresolved ordinary orders in this reduction form the candidate set \(16,18,20,22\), with respectively \(9,8,7,6\) marked single links. This does not assert that every graph in those families lacks a witness or is still outside other sufficient conditions.
+The separate [ordinary-order-14 check](rank-eighteen-ordinary-fourteen.md) removes the entire next order using the [sharpened port transfers](rank-eighteen-port-refinement.md) and 3,296,780 exact eight-edge witnesses. The [ordinary-order-16 check](rank-eighteen-ordinary-sixteen.md) removes the next order using 80,505,986 exact eight-edge witnesses. Consequently the unresolved ordinary orders in this reduction form the candidate set \(18,20,22\), with respectively \(8,7,6\) marked single links. This does not assert that every graph in those families lacks a witness or is still outside other sufficient conditions.
