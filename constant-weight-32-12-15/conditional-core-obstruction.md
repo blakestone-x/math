@@ -18,3 +18,5 @@ The exact independent-set recurrence splits on including or excluding a chosen v
 ## Replay
 
 Run `python3 verify_550_core.py` with Node.js installed; no packages or network access are needed. To verify the provenance and the equality witnesses, pass a local directory containing the seven pinned checkpoint files. The replay checks each is a valid 646-code and their intersection is exactly the embedded core. The unrestricted lower and upper bounds are unchanged.
+
+A [stronger two-deletion theorem](two-deletion-core-obstruction.md) gives the same exact optimum while retaining at least 549 core words.
