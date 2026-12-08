@@ -1,0 +1,3 @@
+# Proof batch 167: four equilateral-triangle lengths forced in a split F64 branch
+
+The [exact support check](../Erdos-132-convex-lattice/erdos132-f64-norm-three-four-mono-triangle-hues.md) in the split unramified residue-F64, all-root scalar-F8 branch excludes every support with at most two monochromatic triangle hues by geometry alone (21,804 nodes). If exactly three such hues are allowed, the necessary geometry leaves 378 descriptions in 148,246 nodes but none satisfies either complete #132 distance-frequency window. A hypothetical counterexample in this branch therefore has equilateral triangles at at least four distinct squared lengths. The branch as a whole remains open here.
