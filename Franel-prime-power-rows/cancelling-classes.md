@@ -51,7 +51,7 @@ For example, \(p=5,a=4,e=2\) gives \(A_e=4\) and \(B_e=3\). The two simple roots
 
 ## One root is explicit in the quadratic-character branch
 
-If \(p\equiv1\pmod4\) and \(e=(p-1)/2\), cancellation means \(\sum_j\chi(b_j)=0\) as an ordinary integer: the sum has absolute value \(\le a<p\), and reduces to \(C_e\) modulo \(p\). At the analytic point \(t=-1/2\), the exponent coordinate is zero and \(H_j(0)=1\). The analytic anchor \(B_j^e(B_j^{p-1})^{-1/2}\) is exactly \(\chi(b_j)\), since its square is one and it has that residue. Thus \(t=-1/2\) is an exact root for every \(q\). If \(B_e\ne0\), it is a simple root of (2), because the first factor there equals one at this point.
+If \(p\equiv1\pmod4\) and \(e=(p-1)/2\), cancellation means \(\sum_j\chi(b_j)=0\) as an ordinary integer: the sum has absolute value \(\le a<p\), and reduces to \(C_e\) modulo \(p\). At the analytic point \(t=-1/2\), the exponent coordinate is zero and \(H_j(0)=1\). The analytic anchor \(B_j^e(B_j^{p-1})^{-1/2}\) is exactly \(\chi(b_j)\), since its square is one and it has that residue. Thus \(t=-1/2\) is an exact root for every \(q\). In the exponent coordinate \(r\), the normalized restricted series is therefore divisible by \(r\), giving \(v_p(F)\ge q+1+v_p(r)\) throughout this branch. If \(B_e\ne0\), the explicit root is simple because the first factor of (2) equals one there. The other root lifts in the disjoint disc \(r\equiv a^{-1}\pmod p\). Thus in that case the exact valuation is \(q+1+v_p(r)+v_p(r-\rho_q)\), where \(\rho_q\equiv a^{-1}\pmod p\).
 
 In the example \(p=5,a=4,e=2\), the root \(62\bmod125\) is therefore exactly \(-1/2\); the other root corresponds to one \(\rho_q\in4+5\mathbb Z_5\). Equivalently, for positive \(r\equiv2\bmod4\),
 \[
