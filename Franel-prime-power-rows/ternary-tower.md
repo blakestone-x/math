@@ -40,25 +40,33 @@ For \(s<q\), the coarse term has valuation at least \(2(q-s)+1\) by the polynomi
 
 For \(3\nmid k\), reduction of \(g_r(N/k)\) modulo \(3^{3q}\) leaves only the quadratic term, whose scalar coefficient carries \(3^{2q+1}\). The weighted sum \(\sum_{3\nmid k}k^{-2}f_{k-1}\) is divisible by \(3^{q-1}\): use summation by parts with unit inverse-square prefixes. The full prefix at \(N-1\) has that valuation, and the intermediate prefix at \(k\) with \(v_3(k)=s\) has valuation \(\ge\max(0,s-1)\). The corresponding difference \(f_{k-1}-f_k\) has valuation at least \(\max(0,q-s)\) by the adjacent-binomial relation and integrality, so every product has valuation \(\ge q-1\). This completes the three cases.
 
-## Exact leading ternary defect when \(a=1\)
+## Exact leading ternary defect for every multiplier
 
-In this case set \(C_r=-r(r^2-1)/12\in\mathbb Z_3\). For every \(q\ge1\), we prove the more precise identity
+Put \(\eta=2\in\mathbb F_3\), \(C_r=-r(r^2-1)/12\in\mathbb Z_3\), \(W_j=((-1)^j\binom{a-1}{j})^r\bmod3\), and let \(K_a(j)\) be the raw adjacent expression at base row \(a\). For all \(3\nmid a\), fixed integer \(r\ge1\), and all \(q\ge1\), the step is divisible by \(3^{3q-1}\); its leading digit is independent of \(q\):
 \[
-\frac{A_{3^q}(r)-A_{3^{q-1}}(r)}{3^{3q-1}}\equiv 2C_r\pmod3.
+\frac{A_{a3^q}(r)-A_{a3^{q-1}}(r)}{3^{3q-1}}
+\equiv
+\eta\left[C_r a^2\sum_{j=0}^{a-1}W_j
++\frac{ar}{2}\sum_{j=1}^{a-1}j(j-a)K_a(j)\right]\pmod3 .
 \tag{*}
 \]
-The right side is zero exactly for the three stated residue classes mod 9.
+The raw base expression is well defined modulo 3 because \(a\) is a unit. If \(a\) is even and \(r\) odd, symmetry makes both sides zero: the base weights are antisymmetric and \(K_a(a-j)=-K_a(j)\). In all other cases apply the earlier reflection identity.
 
-Write \(N=3^q\). By Lucas' theorem the signed binomials \(w_j\) in row \(N-1\) are all congruent to 1 modulo 3: each base-three digit \(d\) contributes \(\binom2d\equiv(-1)^d\), and the digit sum has the parity of \(j\). Also
-\(S_2(3^s)\equiv 2\cdot3^{s-1}\pmod{3^s}\) for \(s\ge1\). At the base level this is \(1+1/4\equiv2\pmod3\). The lift from \(s-1\) to \(s\) multiplies the sum by 3 at precision \(3^s\): in the three translates of each unit the linear corrections have an extra factor \(\sum_{j=0}^2 j=3\), and the quadratic correction has \(3^{2s-2}\), hence vanishes. By complete blocks, for \(k=3^s u\) with \(3\nmid u\) we obtain \(S_2(k)/3^{s-1}\equiv2u\pmod3\).
+Put \(P=3^q\). By Lucas' theorem the signed-binomial powers are congruent to \(W_j\) throughout each block of indices \(jP,\ldots,(j+1)P-1\). The low three-adic digits contribute signs \(\binom2d\equiv(-1)^d\), canceled by the sign already in the binomial. We have \(S_2(3^s)\equiv 2\cdot3^{s-1}\pmod{3^s}\) for \(s\ge1\). At the base level this is \(1+1/4\equiv2\pmod3\). The lift from \(s-1\) multiplies the sum by 3 at precision \(3^s\): in the three translates of each unit the linear correction has an extra factor \(\sum_{j=0}^2 j=3\), and the quadratic correction is in \(3^{2s-2}\). Thus for \(k=3^su\) we have \(S_2(k)/3^{s-1}\equiv \eta u\pmod3\) by complete blocks.
 
-At a retained index \(k=3^su<N\), \(1\le s<q\), the product \(R-1\) modulo \(3^{q+2s}\) is just \(-N S_1(k)\), because the quadratic and higher lower bounds are strictly stronger. From \(2S_1(k)\equiv-kS_2(k)\pmod{3^{2s}}\) it follows that
+For retained \(k\) of valuation \(1\le s<q\), the product \(R-1\) modulo \(3^{q+2s}\) is just \(-N S_1(k)\), so its leading residue after removing \(3^{q+2s-1}\) is \(a\eta u^2/2\). The coarse \(K\) has leading residue \(C_r a^2 W_j/u^2\) after removing \(3^{2(q-s)}\), where \(k\) is interior to block \(j\). The retained contribution per such index at precision \(3^{3q-1}\) is therefore \(rC_r a^3\eta W_j/2\). There are \(m=3^{q-1}-1\) such indices per block.
+
+At a retained block boundary \(k=jP\), expand the ratio quadratically:
 \[
-(R-1)/3^{q+2s-1}\equiv u^2\pmod3.
+ R-1\equiv -N S_1(k)-N^2S_2(k)/2
+ \equiv N(k-N)S_2(k)/2\pmod{3^{3q}}.
 \]
-The leading residue of the coarse \(K\) after division by \(3^{2(q-s)}\) is \(C_r/u^2\). The contribution of each retained difference divided by \(3^{3q-1}\) is therefore \(rC_r\) modulo 3. There are \(3^{q-1}-1\) retained indices.
+The squared \(S_1(k)\) part of the second elementary symmetric sum is negligible, and the second congruence uses pairing modulo \(3^{2q}\). The leading residue of \(R-1\) is now \(a j(j-a)\eta/2\). The coarse raw expression is congruent to \(K_a(j)\), since the two weights are the neighboring macroblock values and the rational coefficient \(k/N=j/a\) is unchanged. This gives the second term of (*).
 
-At the unit indices the contribution is \(C_rN^2\sum_{3\nmid k} k^{-2} f_{k-1}\) modulo \(3^{3q}\). Apply the same summation by parts as above, now divide its weighted sum by \(3^{q-1}\), and take residues mod 3. The boundary term is 2 by the refined \(S_2(N)\) formula and \(f_{N-2}\equiv1\). Intermediate unit indices still vanish. For each of the \(3^{q-1}-1\) divisible indices \(k=3^su\) in the sum, the prefix contributes \(2u\) after removing \(3^{s-1}\), and
-\((f_{k-1}-f_k)/3^{q-s}\equiv r/u\), by the adjacent-binomial relation. Thus the unit sum contributes \(C_r[2+2r(3^{q-1}-1)]\). Adding the retained contribution leaves \(2C_r\) mod 3. This proves (*), including \(q=1\) when there are no retained indices.
+At all omitted indices use \(C_rN^2\sum_{3\nmid k} k^{-2} f_{k-1}\) modulo \(3^{3q}\). In the prefix summation by parts, divide the weighted sum by \(3^{q-1}\). The endpoint and the block-boundary terms then sum to
+\(\eta[a W_{a-1}+\sum_{j=1}^{a-1}j(W_{j-1}-W_j)]=\eta\sum_jW_j\).
+Intermediate unit indices vanish. An interior retained index \(k=3^su\) in block \(j\) contributes \((\eta u)(ra W_j/u)=\eta r aW_j\), from its prefix and adjacent difference. Thus the omitted part contributes \(\eta C_r a^2 (1+ram)\sum_jW_j\) after removing \(3^{3q-1}\). Adding the retained interior terms multiplies the first term by \(1+3ram/2\equiv1\pmod3\), proving (*).
 
-[Exact finite replay](verify_ternary_tower.js) computes literal signed binomial rows and verifies the asserted classes and the sharp failure. See also the related [meander tower](https://github.com/rbajaj5/a183068-supercongruence/blob/main/related-results/MeanderAdjacentBinomialTowers.md), which uses an adjacent-binomial cancellation for a different family at \(p=3\).
+For \(a=1\) the boundary sum is empty and \(W_0=1\), leaving \(2C_r=-r(r^2-1)/6\) modulo 3. It vanishes exactly when \(r\equiv-1,0,1\pmod9\), which proves the claimed complete modulus classification and in particular the sharp failure at \(r=2\).
+
+[Exact finite replay](verify_ternary_tower.js) computes literal signed binomial rows and checks 1,650 leading residues, 354 asserted cubic steps, and six sharp-failure levels. See also the related [meander tower](https://github.com/rbajaj5/a183068-supercongruence/blob/main/related-results/MeanderAdjacentBinomialTowers.md), which uses an adjacent-binomial cancellation for a different family at \(p=3\).
