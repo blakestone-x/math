@@ -1,0 +1,3 @@
+# Proof batch 159: matching coverage for twelve seeds after both theta exclusions
+
+The [finite proof and bounded replay](../Line-graph-signature/rank18-o22-theta234-free-tier/witness-12.md) handle all **13,290,816** six-edge decorations on the first twelve disjoint-pentagon seeds that avoid both theta motifs. An independent path check verifies the new motif restriction; the capped census regenerates byte-for-byte. Known local transfers reduce this chunk to **131,546** residual cases, all directly audited with no fallback. This is a different set of twelve seeds from the earlier matching batch and does not cover the other 500 seeds or exhaust the remaining class.
