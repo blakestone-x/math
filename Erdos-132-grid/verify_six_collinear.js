@@ -321,7 +321,23 @@ function rationalBound(g){
     for(let i=start;i<vals.length;i++)f([...A0,vals[i]],i+1)
   }
   f([],0);
-  return best+(u===3?2:0);
+  if(u!==3)return best;
+  // If zero-hit points occur, their common h determines all three extra
+  // squared distances. Any known-hit candidate has a nonempty extra list.
+  must([...m.values()].every(v=>v.ds.length>0));
+  let coexisting=0;
+  for(const extra of vals){
+    const [n,d]=extra.split("/").map(Number);
+    for(const j of [1,9,25]){
+      if(4*n-j*d<0)continue;
+      const E=[1,9,25].map(k=>fr(4*n+(k-j)*d,4*d));
+      if(E.some(e=>s.has(e)))continue;
+      const weight=[...m.values()].reduce((sum,v)=>sum+(v.ds.every(e=>E.includes(e))?v.wt:0),0);
+      coexisting=Math.max(coexisting,weight);
+    }
+  }
+  must(best===12&&coexisting===4);
+  return Math.max(best,6+coexisting+2);
 }
 let hist={
 };
@@ -329,5 +345,14 @@ for(let g of sets.values()){
   let b=rationalBound(g);
   hist[b]=(hist[b]||0)+1;
 }
-must(hist[6]===4&&hist[7]===12&&hist[8]===9&&hist[9]===44&&hist[14]===1);
+must(hist[6]===4&&hist[7]===12&&hist[8]===9&&hist[9]===44&&hist[12]===1);
 console.log('rational ray upper bounds:',hist);
+
+const witness=Array.from({length:6},(_,i)=>[2*i,0]).concat([[3,1],[3,-1],[7,1],[7,-1],[5,3],[5,1]]);
+const dist=new Set();
+for(let i=0;i<witness.length;i++)for(let j=0;j<i;j++){
+  const [x,y]=witness[i], [u,v]=witness[j];
+  dist.add(((x-u)**2+3*(y-v)**2)/4);
+}
+must(witness.length===12&&[...dist].sort((a,b)=>a-b).join()==="1,3,4,7,9,13,16,25");
+console.log('12-point equality witness passed');
