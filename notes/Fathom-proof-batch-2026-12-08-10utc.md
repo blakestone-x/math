@@ -16,3 +16,7 @@ The [formal pole ingredients](../201-avoiding-ascent-sequences/formal-pole-norma
 The [normalized-invariant theorem](../201-avoiding-ascent-sequences/normalized-invariant.md) now proves in Lean that the actual counting expression, after normalization, is constant in the catalytic variable. It also proves the complete denominator-cleared quadratic identity. The remaining Lean gap is the concrete critical-value selection and its link to the scalar recurrence, not the constancy of the counting invariant.
 
 The [decisive-nonedge projection](../Erdos-132-grid/symmetric-four-degree6.md) excludes every admissible ratio of degree seven or higher. [Exact factorization of the remaining sextic guards](../Erdos-132-grid/symmetric-four-degree5.md) sharpens this to **algebraic degree at most five**. Both replays passed independently; the degree-five and lower candidate ratios have not been classified.
+
+## Degree-four Erdős reduction
+
+The [degree-four result](../Erdos-132-grid/symmetric-four-degree4.md) excludes quintic symmetric gap ratios. The [exceptional-radius certificates](../Erdos-132-grid/symmetric-quintic-radius-projection.md) retained 42 quintics; the generic decisive-nonedge check retained 201 other guards of degree at least five. Both independently rerun exact pipelines returned only factors of degree at most three. The remaining degree-at-most-four ratios are not classified, and this does not settle Erdős–Pach #132.
