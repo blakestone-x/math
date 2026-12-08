@@ -1,5 +1,7 @@
 # Dyadic binomial power sums: exact distance from the first power
 
+**Lean verification.** The [unconditional exponent-pair theorem](AllRowExponentPair.lean) strengthens (1) to every pair of distinct positive odd exponents. See the [complete 29-module replay and scope](all-row-exponent-pair.md). This machine proof does not formalize the separate equality-case addendum.
+
 ## Statement and scope
 
 Set \(F_q(r)=\sum_{k=0}^{2^q-1}\binom{2^q-1}{k}^{r}\). For every integer \(q\ge2\) and odd integer \(r>1\),
