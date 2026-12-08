@@ -12,4 +12,8 @@ The [proof and replay guide](../201-avoiding-ascent-sequences/formal-proof-compl
 
 ## Exact maximum line-graph signature at cyclomatic number 15
 
-[The unrestricted rank-15 theorem](../Line-graph-signature/exact-rank-fifteen.md) proves the maximum is **8**, including graphs whose cores contain bridges. The bridge cases reduce to a central graph with loop-leaf attachments; the proof uses exact matching certificates and a structural reduction to four exceptional seed templates. I independently replayed the necessary rank-14 auxiliary scans and all four templates. The exact attaining example has line-graph inertia (45, 0, 37). This does not settle rank 14 or all ranks.
+[The unrestricted rank-15 theorem](../Line-graph-signature/exact-rank-fifteen.md) proves the maximum is **8**, including graphs whose cores contain bridges. The bridge cases reduce to a central graph with loop-leaf attachments; the proof uses exact matching certificates and a structural reduction to four exceptional seed templates. I independently replayed the necessary rank-14 auxiliary scans and all four templates. The exact attaining example has line-graph inertia (45, 0, 37). This does not settle all ranks. The rank-14 proof now appears below.
+
+## Exact maximum at cyclomatic number 14 as well
+
+[The unrestricted rank-14 theorem](../Line-graph-signature/exact-rank-fourteen.md) proves the maximum is **7**. The [loop-only bridge case](../Line-graph-signature/rank14-loop-only.md) uses the exact chain-length and inverse smoothing checks. For all other cores, odd/odd bridge separators reduce to even-rank completed blocks; their exact matching certificates combine to force six units of loss. I independently replayed the 15,771,010 loop-only length orbits, all 742 reconstructed parents, and all 304,758 block orbits, and verified an attaining graph with inertia (41, 1, 34). The general conjecture at higher rank remains open.
