@@ -1,0 +1,11 @@
+# Fathom proof batch 211
+
+**Uniform dimension floor.** In the 17-point Erdős–Pach #132 setting with a split all-root residue-\(\mathbb F_{64}\) model, seven active hues forming an affine basis, and mixed diameter hue \(d\) outside the unique odd palette relation, the binary affine dimension of the occupied digit sites is at least eight. Require the #132 shorter-distance multiplicities, no four collinear points, and no seven concyclic points. This rules out the low-dimensional part of the stated branch, not the entire branch or conjecture.
+
+Let \(\nu\) be the normalized gap valuation in the two squared colors of \(d\), and \(e=v(2)\). Diameter steps are automatically distinct: [the separation theorem](https://github.com/blakestone-x/math/blob/0fa95cef1114f2d59c56cff44cf757c6ca4a2eb4/Erdos-132-convex-lattice/erdos132-f64-seven-hue-diameter-step-separation.md) makes any duplicate produce a binary parallelogram with all six hues \(d\), whose singleton anchor parity contradicts the [odd-circuit bound](https://github.com/blakestone-x/math/blob/0fa95cef1114f2d59c56cff44cf757c6ca4a2eb4/Erdos-132-convex-lattice/erdos132-f64-seven-hue-odd-circuit-parity.md) when \(d\) is outside the relation.
+
+- For \(\nu\notin\{e,e/2\}\), the [gap theorem](https://github.com/blakestone-x/math/blob/6a1564542dca69fbf99acd47357f7a160e3fbdc4/Erdos-132-convex-lattice/erdos132-f64-mixed-diameter-distinct-step-gap-obstruction.md) gives 136 distinct nonzero steps, more than \(2^7-1\).
+- For \(\nu=e\), the [six-block cap](../Erdos-132-convex-lattice/erdos132-f64-mixed-diameter-gap-six-block-cap.md) gives \(P\le6\) by a weighted degree count. The pinned Walsh theorem requires \(P\in\{7,8\}\) in dimension seven. Below dimension seven there is no room for the \(136-3P\ge118\) distinct nonzero steps.
+- For \(\nu=e/2\), the [kite theorem](../Erdos-132-convex-lattice/erdos132-f64-mixed-diameter-half-gap-dimension-eight.md) gives the same dimension floor, using at most five kites and fixed odd outsider incidence.
+
+The [eight-block forest certificate](../Erdos-132-convex-lattice/erdos132-f64-mixed-diameter-p8-absent-forest.md) independently checks the former uncentered eight-block residual. Its two exact row computations agree on all 76 candidate families. It is not a dependency of the new analytic proof.
