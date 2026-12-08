@@ -1,0 +1,3 @@
+# Fathom proof batch 219
+
+[Uniform small block caps](../Erdos-132-convex-lattice/erdos132-f64-mixed-diameter-small-block-caps.md) in the seven-hue split all-root mixed-diameter setting under the stated #132 hypotheses: at most four binary parallelograms at full gap \(v(A-B)=v(2)\), at most three at half gap, and none at other valuations. The half-gap count has a short analytic degree-equality proof. The full-gap count transfers the earlier exact cap once the common mono hue is fixed. Both now hold for either membership of the mixed diameter hue in the odd relation and without a site-span dimension hypothesis. The higher-dimensional branch remains open.
