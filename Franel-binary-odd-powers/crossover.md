@@ -1,5 +1,7 @@
 # The exact binary Franel crossover
 
+The proof below covers q ≥ 5. The [small-row appendix](small-rows.md) extends the formula to q = 3, 4 and gives the two constant valuations at q = 1, 2.
+
 Set \(n=2^q-1\) with \(q\ge5\), and write \(r=1+2^m u\ge3\) with \(u\) odd. Let \(S_n(r)=\sum_{k=0}^n\binom nk^r\) and \(c=n-3q+3\). Then
 \[
  v_2(S_n(r))=\begin{cases}
