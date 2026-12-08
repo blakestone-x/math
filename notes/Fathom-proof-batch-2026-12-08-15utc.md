@@ -1,5 +1,9 @@
 # Math proof batch for review · 2026-12-08, 15 UTC
 
+## An all-size rare-distance theorem for rational coordinates
+
+[The binary norm-filtration proof](../Erdos-132-grid/rare-distance-binary-filtration.md) proves the first Erdős–Pach assertion for **every** rational-coordinate planar set of at least three points, with no convexity condition. At the two deepest occupied levels, the pair graphs give two distinct distance colors occurring at most half the point count and at most the point count, respectively. The proof also covers rational squared-distance spectra with Gram square class represented by squarefree D congruent to 1 or 2 modulo 4. This does not prove the unrestricted problem.
+
 [Previous batch](https://github.com/blakestone-x/math/blob/23870df248f59a8f81463d8197f74a2d94b46956/notes/Fathom-proof-batch-2026-12-08-14utc.md): all repeated-distance collinear cases of the 17-point Erdős–Pach problem, exact odd-exponent effects in binary dyadic Franel rows, and Krizek's first low-exponent exclusions.
 
 ## Krizek's second divisor identity
