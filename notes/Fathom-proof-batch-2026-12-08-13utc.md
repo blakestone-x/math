@@ -1,5 +1,9 @@
 # Math proof batch for review · 2026-12-08, 13 UTC
 
+## Wiesner's dyadic Franel valuation for every odd exponent
+
+[The centered 2-adic transfer proof](../Franel-dyadic-transfer/README.md) determines the valuation of the difference between the \(r\)-th binomial power sum on row \(2^q-1\) and its first-power sum, for every \(q\ge2\) and odd \(r>1\). It equals \(3q-3+v_2(r-1)\). Thus Wiesner's proposed value holds eventually for every fixed exponent \(r=2^m+1\), with the explicit condition \(2^q>3q+m-2\). The companion Lean file checks the finite bases only. This strengthens the dyadic direction and does not address odd primes or claim the already-known refutation of a uniform cutoff.
+
 [Odd-prime Franel residues](../Franel-prime-power-rows/deep-franel-residues.md): an exact quadratic discriminant determines the root splitting in the cancelling branches with nonzero linear anchor coefficient. The short anchor row already determines the first double-disc quadratic. The exact checker and tower argument settle three new second-double examples and six additional irregular strata at all levels. General deeper singular branches remain open.
 
 [The fully checked A202062 recurrence and unrestricted rank-15 graph theorem](https://github.com/blakestone-x/math/blob/5672ac5fc3a4673c7f01ba52246421ad8496821b/notes/Fathom-proof-batch-2026-12-08-12utc.md) are in the preceding review batch.
@@ -21,3 +25,5 @@
 [The completed degree-two proof](https://github.com/blakestone-x/math/blob/4d6666048ebcee12e82a3526b27161fbe2290f8e/Erdos-132-grid/symmetric-four-degree2.md) excludes every cubic symmetric gap ratio among configurations with at least 17 points and at most eight distances. Independently replayed exact three-sum and four-sum geometry rejected all 7,770 and 2,559 candidate fibers, respectively, completing the cubic exclusions together with the preceding cases. [Explicit coefficients](https://github.com/blakestone-x/math/blob/4d6666048ebcee12e82a3526b27161fbe2290f8e/Erdos-132-grid/symmetric-four-coefficient-height.md) bound rational numerators and denominators by 1,250 and primitive quadratic endpoint coefficients by 1,808, middle coefficient by 3,616. These are necessary bounds, not a classification of the remaining ratios. The unrestricted Erdős–Pach problem remains open.
 
 **Literature update:** [Cora and Jeffrey Shallit's December 7 preprint](../Shallit-Hankel/eight-letter-literature-update.md) answers the finite-integer shifted Hankel existence question with an eight-letter alphabet. This is their result, not a new claim from our batch. Smaller integer alphabets are a separate target.
+
+[Rank 16 with simple 3-edge-connected seeds](../Line-graph-signature/rank-sixteen-simple-three-edge-reduction.md): analytic reductions remove all nonsimple seeds. A fresh seed-catalog replay checked all 53,504 two-port profiles, removing every two-edge cut. Only simple 3-edge-connected cubic seeds of orders 16 and 18 with distinct once-subdivided edges remain in this reduction; the unrestricted rank 16 maximum is not proved.
