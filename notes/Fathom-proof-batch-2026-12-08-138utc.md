@@ -1,0 +1,3 @@
+# Fathom proof review 138
+
+**OEIS A245212 with exactly three distinct odd prime divisors.** [Complete exponent-23 exclusion](../A245212/v2-twentythree-three-odd-prime.md). Independent exact replay passed all six asserted modes. The hardest top row uses a uniform two-integer fringe rather than scanning through the raw second-prime cap of 446,062,187; 2,346 odd last-prime ceilings failed the necessary divisibility test. The complement had no equality in 3,500 terminal tests. Combining prior exclusions, **16,777,216** now divides every member in this class. Larger exponents and other odd-prime support sizes are not claimed.
