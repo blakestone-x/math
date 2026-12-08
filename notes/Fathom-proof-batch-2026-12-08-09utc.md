@@ -19,3 +19,9 @@ These are review drafts. The manuscripts distinguish theorems, finite certificat
 The [row-29 circle table](../Golden-permutation-patterns/row-29-circles.md) classifies the three-deletion outcomes at all 28 placements independently of scores. The [infinite shift-defect family](../Golden-permutation-patterns/shift-family.md) extends verified row 28 to arbitrary sizes with circular breadth at least six and exactly two circular three-deletion collisions. The construction is not asserted to be the greedy continuation.
 
 The [targeted row-29 score comparison](../Golden-permutation-patterns/row-29-collision-scores.md) scores all 29 cuts on each high-breadth collision edge. Edge 0 cannot maximize; the best cut on edge 11 gives a global lower bound of 382,856,256. The global winner is not certified by this comparison.
+
+## Final greedy row 29 and exact increasing-run results
+
+[The unique greedy row-29 winner](../Golden-permutation-patterns/row-29.md) scores 382,856,256, over 812 rotation-and-insertion candidates. An admissible remaining-subset bound strictly excludes all 754 candidates outside two fully scored circular edges. The winner has breadth six and retains both circular three-deletion collisions. This is the exact finite greedy step, not an unrestricted maximum among all 29-permutations or an all-size proof.
+
+A [polynomial-time exact scorer](../Golden-permutation-patterns/fixed-runs.md) handles permutations with a fixed number of increasing runs. Within the [class with at most two increasing runs](../Golden-permutation-patterns/two-run-optimum.md), the optimizers and Fibonacci score formula are determined for every size at least four.
