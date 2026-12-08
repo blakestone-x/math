@@ -1,0 +1,3 @@
+# Proof batch 193: a mono diameter indicator can force a binary parallelogram
+
+The [diameter-rank theorem](../Erdos-132-convex-lattice/erdos132-f64-diameter-affine-indicator.md) applies in the split all-root F64 setting when the diameter hue is monochromatic and its indicator extends to a binary-affine function taking value one at zero. The alternating rank bound and diameter-graph structure force two disjoint, single-edge diameter components with the same binary pair sum. This is impossible in the binary-Sidon subbranches. The theorem gives a necessary parallelogram elsewhere and does not eliminate mixed diameter hues or the full residue-F64 case.
