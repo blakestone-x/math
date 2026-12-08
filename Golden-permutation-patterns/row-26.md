@@ -23,7 +23,7 @@ A second encoder instead adds the *rightmost position of the actual child*, usin
 
 The [adjacent-slot reduction](adjacent-slot-flux.md) gives a stronger possible route to the conjecture: each bad slot need only lose to one of its two cyclic neighboring slots in the *same parent rotation*. Let the escape margin of a bad slot be the larger of the two neighboring scores minus its own. A positive minimum across all bad slots and all rotations certifies that none can be globally optimal, even if the optima tie.
 
-The following are exact minima; the unrestricted local statement remains conjectural. Use `node verify_greedy_26.js landscape 22` to replay the table through 22. It can also compute later rows through 26. The parent circle for each earlier row is recovered from row 25 by restricting to the smaller labels: insertion and cyclic rotation preserve the pre-existing cyclic order.
+The following are exact minima; the unrestricted local statement remains conjectural. Use `node verify_greedy_26.js landscape 26` to replay the entire table through 26. The parent circle for each earlier row is recovered from row 25 by restricting to the smaller labels: insertion and cyclic rotation preserve the pre-existing cyclic order.
 
 | Child row | Bad slots | Minimum escape margin |
 |---:|---:|---:|
@@ -39,5 +39,9 @@ The following are exact minima; the unrestricted local statement remains conject
 | 20 | 112 | 21,673 |
 | 21 | 118 | 48,470 |
 | 22 | 124 | 88,915 |
+| 23 | 130 | 244,112 |
+| 24 | 136 | 483,974 |
+| 25 | 142 | 1,033,768 |
+| 26 | 148 | 2,143,777 |
 
-At row 10 the local statement fails although the global conjecture still holds, as the [explicit strict local maximum](adjacent-slot-flux.md) shows. No external validation or novelty priority is claimed.
+At row 10 the local statement fails although the global conjecture still holds, as the [explicit strict local maximum](adjacent-slot-flux.md) shows. At arbitrarily large sizes the local condition fails for some non-greedy parent circles even at circular breadth four; see the [infinite padding family](skew-padding.md). No external validation or novelty priority is claimed.
