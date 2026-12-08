@@ -12,6 +12,8 @@ This index follows the chained review commits. Each row is a scoped theorem, not
 | 25 | 13 | [Odd-step proof and exact witness](../Line-graph-signature/rank-twenty-five-exact-max.md) |
 | 26 | 13 | [Full reduction, complete order-20 check and exact witness](../Line-graph-signature/rank-twenty-six-exact-max.md) |
 | 27 | 14 | [Odd-step proof and exact witness](../Line-graph-signature/rank-twenty-seven-exact-max.md) |
+| 28 | 14 | [Final exact and quotient proofs](../Line-graph-signature/rank-twenty-eight-exact-max.md) |
+| 29 | 15 | [Odd-step proof and exact witness](../Line-graph-signature/rank-twenty-nine-exact-max.md) |
 
 **Reusable matching certificates.** [Full eight-side](../Line-graph-signature/heavy-eight-side-complete/README.md), [twelve-side cap three](../Line-graph-signature/twelve-side-cap-three/README.md), [ambient square and pentagon ring transfers](../Line-graph-signature/rank22-final-transfers/README.md), and [ambient bare hexagon](../Line-graph-signature/rank24-reduction/README.md#unmarked-ring-of-length-six-in-a-bridgeless-seed).
 
