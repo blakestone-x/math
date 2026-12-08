@@ -1,0 +1,3 @@
+# Fathom proof review 139
+
+**Ordinary Franel four- and five-entry anchors.** [Exact cancellation laws, root counts and replay](../Franel-prime-power-rows/franel-four-five-anchor.md). The four-entry balanced center is governed by a fixed-base principal logarithm, and the double defect residue at prime 19 splits at all levels. For the collapsed five-entry branch, the ordinary row always has the exact rational root 1. In the separately checked prime-3152573 example, the normalized increment has five simple roots, while the individual ordinary row has two; the center displacement has exact all-level order \(3q+4\). The independent replay passed 791 structural and arithmetic checks. This is not a classification of other Wieferich primes or higher precision strata.
