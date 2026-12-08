@@ -5,6 +5,7 @@
 - [OrdinarySeries.lean](OrdinarySeries.lean): the concrete formal-series ring, coefficient derivative and cancellation.
 - [CubicRecurrence.lean](CubicRecurrence.lean): verified differentiation of the primitive cubic, use of the earlier fraction-free eliminant, then extraction of the six terms of [Guttmann–Kotěšovec (23)](https://arxiv.org/html/2109.09928#S3).
 - [AlgebraicBranch.lean](AlgebraicBranch.lean): construction, uniqueness, five initial coefficients, and the two-way characterization.
+- [RegularTransform.lean](RegularTransform.lean): constructs the unique zero-constant auxiliary root and proves that its explicit transform equation is equivalent to the recurrence with the five initial values. It uses the unchanged [CubicTransform.lean](CubicTransform.lean) from the preceding batch.
 - [ScalarDifferential.lean](ScalarDifferential.lean) and [CoefficientBridge.lean](CoefficientBridge.lean): unchanged dependencies from the [previous review round](https://github.com/blakestone-x/math/blob/e8a0ef1649dd68880350a6f586d49c705130a614/201-avoiding-ascent-sequences/lean-bridge.md).
 
 Replay with standard Lean 4.24.0 (no Mathlib):
@@ -12,9 +13,9 @@ Replay with standard Lean 4.24.0 (no Mathlib):
 ```sh
 cd 201-avoiding-ascent-sequences
 export LEAN_PATH=.
-for f in CoefficientBridge ScalarDifferential OrdinarySeries CubicRecurrence AlgebraicBranch; do
+for f in CoefficientBridge ScalarDifferential OrdinarySeries CubicRecurrence AlgebraicBranch CubicTransform RegularTransform; do
   lean -j1 -o "$f.olean" "$f.lean" || exit
 done
 ```
 
-The final theorem prints only the usual Lean axioms. This closes the concrete cubic-to-recurrence step, **not** the full enumeration theorem: a Lean proof still has to identify the actual avoidance-counting series with this primitive cubic branch.
+The final theorems print only the usual Lean axioms. This closes the concrete cubic-to-recurrence step, **not** the full enumeration theorem: a Lean proof still has to show that the actual avoidance-counting series satisfies the explicit transform equation `Cubic.M X auxiliaryRoot = targetY a` (or, equivalently, the primitive cubic).
