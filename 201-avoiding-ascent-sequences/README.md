@@ -1,6 +1,11 @@
 # 201-avoiding ascent sequences: proof of the scalar recurrence
 
-**Status: full classical proof of the Guttmann–Kotěšovec recurrence for every length.** Read the [proof manuscript](full-proof.md) and replay the [exact scalar certificate](verify_recurrence.py) with `python verify_recurrence.py` (requires SymPy). The proof is not yet formalized in Lean or externally reviewed. The sequence is [OEIS A202062](https://oeis.org/A202062).
+**Status: the all-length recurrence is proved, with a complete Lean 4.24.0 formalization.** [`actual_counting_recurrence`](CountingRecurrence.lean) proves [Guttmann–Kotěšovec’s equation (23)](https://arxiv.org/html/2109.09928#S3) for the actual number of 201-avoiding ascent sequences at every length ([OEIS A202062](https://oeis.org/A202062)). The formal enumeration is exhaustive and duplicate-free, and `actual_counting_initials` verifies the first five counts: `[1, 1, 2, 5, 15]`.
+
+- [Classical proof manuscript](full-proof.md): a readable derivation of the counting kernel and algebraic branch. The [separate exact certificate](verify_recurrence.py) can be replayed with `python verify_recurrence.py` (requires SymPy).
+- [Lean proof and replay guide](formal-proof-complete.md): rebuild the 37 required modules from source with `bash check_lean.sh` and Lean 4.24.0. The final theorem uses only the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`; the build requires neither mathlib nor SymPy.
+
+The Lean result certifies the recurrence and its initial values, not the paper’s coefficient asymptotics. This is not a claim of external peer review. The [Left to Solve adapter](lts-adapter/README.md) connects the verified result to the site’s exact theorem type.
 
 ## A complete state compression
 

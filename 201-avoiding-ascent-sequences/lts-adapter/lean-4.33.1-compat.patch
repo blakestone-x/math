@@ -1,0 +1,379 @@
+--- a/OrdinarySeries.lean
++++ b/OrdinarySeries.lean
+@@ -124,7 +124,7 @@
+ @[simp] theorem cf_mul0 (a b:S): (a*b).cf 0=a.cf 0*b.cf 0 := rfl
+ @[simp] theorem cf_pow0 (a:S)(j:Nat) : (a^j).cf 0=(a.cf 0)^j := by
+  induction j with
+- | zero => rfl
++ | zero => rw [Semiring.pow_zero, Int.pow_zero]; rfl
+  | succ j ih => rw [Semiring.pow_succ, cf_mul0, ih, Int.pow_succ]
+ 
+ theorem vanish (a b:S)(n:Nat)(h:∀ k, k≤n→b.cf k=0):conv a b n=0 := by
+--- a/CountingTree.lean
++++ b/CountingTree.lean
+@@ -359,11 +359,11 @@
+       · exact ⟨lo,hi,h₁,h₂,h.cons b⟩
+       · have hp : List.Sublist [peak w] w := List.singleton_sublist.mpr (peak_mem (by
+           intro he; simp [he, peak] at h₂))
+-        exact ⟨b,peak w,h₁,h₂,hp.cons₂ b⟩
++        exact ⟨b,peak w,h₁,h₂,hp.cons_cons b⟩
+     · rintro ⟨lo,hi,h₁,h₂,h⟩
+       cases h with
+       | cons _ h => exact Or.inl ⟨lo,hi,h₁,h₂,h⟩
+-      | cons₂ _ h =>
++      | cons_cons _ h =>
+         exact Or.inr ⟨h₁, Nat.lt_of_lt_of_le h₂ (le_peak_of_mem (List.singleton_sublist.mp h))⟩
+ 
+ /-- Reversing the word puts the occurrence's middle, small, large entries in that order. -/
+@@ -377,10 +377,10 @@
+     · rintro ⟨hw, hb⟩ ⟨mid,lo,hi,h₁,h₂,h⟩
+       cases h with
+       | cons _ h => exact hw ⟨mid,lo,hi,h₁,h₂,h⟩
+-      | cons₂ _ h => exact hb ⟨lo,hi,h₁,h₂,h⟩
++      | cons_cons _ h => exact hb ⟨lo,hi,h₁,h₂,h⟩
+     · intro h
+       exact ⟨fun ⟨mid,lo,hi,h₁,h₂,hs⟩ => h ⟨mid,lo,hi,h₁,h₂,hs.cons b⟩,
+-        fun ⟨lo,hi,h₁,h₂,hs⟩ => h ⟨b,lo,hi,h₁,h₂,hs.cons₂ b⟩⟩
++        fun ⟨lo,hi,h₁,h₂,hs⟩ => h ⟨b,lo,hi,h₁,h₂,hs.cons_cons b⟩⟩
+ 
+ private theorem children_nodup (w : Word) : (children w).Nodup := by
+   unfold children List.Nodup
+--- a/CountingKernel.lean
++++ b/CountingKernel.lean
+@@ -280,9 +280,13 @@
+   have hlin : (1-x)*(y-x)*FC n x y =
+     (1-x)*(y-x)*seed n y + (1-x)*(y-x)*FC (n-1) x y +
+     (y-x)*((1-x)*LC n x y + (y-1)*((1-x)*LC (n-1) x y)) +
+-    (1-x)*x*y*(FC (n-1) x y - FC (n-1) x x) := by grind
++    (1-x)*x*y*(FC (n-1) x y - FC (n-1) x x) := by
++      rw [hF, Semiring.left_distrib]
++      rw [show (1-x)*(y-x)*HC n x y = (1-x)*((y-x)*HC n x y) by grind only, hH, hF']
++      grind only
+   rw [hL,hL'] at hlin
+-  grind
++  rw [hlin]
++  grind only
+ 
+ private theorem wt_ones (q : Label) : wt (1 : R) 1 q = 1 := by
+   simp [wt, one_pow']; grind
+--- a/KernelBoundary.lean
++++ b/KernelBoundary.lean
+@@ -50,8 +50,17 @@
+     grind only
+   have hti := Field.mul_inv_cancel ht
+   rw [Field.div_eq_mul_inv]
+-  clear cert h hk
+-  grind
++  clear cert h hk hp hz hx hy hx'
++  apply mul_inj_of_nonzero _ _ _ ht
++  have hleft : (1-z)*((1-(1-z)*x)*B+z*x*y) =
++      z*(1-z)*y*A+z*y*(1-z*y) := by
++    clear hti ht
++    grind only
++  have hright : (1-z)*(z*y*A+z*y*(1-z)⁻¹*(1-z*y)) =
++      z*(1-z)*y*A+z*y*(1-z*y) := by
++    clear he hleft ht
++    grind only
++  exact hleft.trans hright.symm
+ 
+ 
+ def T (z y : R) : R := (1-z)*(1-z+z*y)
+@@ -152,14 +161,15 @@
+   have hd' : z^2*(1-z)*((u-1)^2) = DU := rfl
+   have hc' : NX*DU-NU*DX-y*(x-u)*DX*DU=0 := by
+     have hm := congrArg (fun p : R => (z^2*(1-z))*p) hc
+-    dsimp only at hm
++    try dsimp only at hm
+     rw [Semiring.mul_zero] at hm
+     change z^2*(1-z)*(NX*(u-1)^2-NU*(x-1)^2-y*(x-u)*DX*(u-1)^2)=0 at hm
+     apply Eq.trans _ hm
+     have rearrange (c p q m n a b : R) :
+         m*(c*q)-n*(c*p)-a*b*(c*q) = c*(m*q-n*p-a*b*q) := by grind
+-    conv => lhs; rw [← hd', ← hd]
+-    simpa only [hd] using rearrange (z^2*(1-z)) ((x-1)^2) ((u-1)^2) NX NU (y*(x-u)) DX
++    change NX*(z^2*(1-z)*(u-1)^2)-NU*(z^2*(1-z)*(x-1)^2)-
++      y*(x-u)*DX*(z^2*(1-z)*(u-1)^2) = _
++    exact rearrange (z^2*(1-z)) ((x-1)^2) ((u-1)^2) NX NU (y*(x-u)) DX
+   change x*y-NX/DX=u*y-NU/DU
+   simp only [Field.div_eq_mul_inv]
+   clear hS hU hzD hc hx hu hd hd' hDx hDu hty hz ht hx₁ hu₁ he
+--- a/KernelRoots.lean
++++ b/KernelRoots.lean
+@@ -59,7 +59,7 @@
+         X*k2 (const a+X*v) (const y) = 0 := by
+       apply ext; intro n
+       have he := congrArg (fun p:S => p.cf (n+1)) h
+-      dsimp only at he
++      try dsimp only at he
+       rw [XmulS] at he
+       change _ = (const (0:R)).cf (n+1) at he
+       change _ = (const (0:R)).cf n
+--- a/KernelRootBoundary.lean
++++ b/KernelRootBoundary.lean
+@@ -101,7 +101,8 @@
+     clear hb hk
+     grind only
+   unfold zt
+-  grind only
++  have norm (a b c d:S) (h:a+b-c-d=0) : a+b=c+d := by grind only
++  exact norm _ _ _ _ ht
+ 
+ private theorem one_sub_ne (y:R) (hy:y≠1) (r:S) (h:r.cf 0=y) : 1-r≠0 := by
+   apply coeff_ne_implies 0
+--- a/InvariantPeeling.lean
++++ b/InvariantPeeling.lean
+@@ -37,9 +37,9 @@
+     intro y hy
+     have h := invariance y hy
+     have e := diagonal_first_difference n (fun i=>p i (left y)) (fun i=>p i (right y))
+-      (by intro i hi; dsimp only; rw [ih i hi,ih i hi])
++      (by intro i hi; exact (ih i hi _).trans (ih i hi _).symm)
+     have e₀ := congrArg (fun x:S=>x.cf n) h
+-    dsimp only at e e₀
++    try dsimp only at e e₀
+     simp only [compat,lc,rc,e₀] at e
+     grind only
+ 
+@@ -119,6 +119,7 @@
+       cases p with
+       | nil =>
+         refine ⟨N, by omega, ?_⟩
++        change b ≠ 0 at hp
+         simpa only [horner,id_eq,Semiring.mul_zero,Semiring.add_zero] using hp
+       | cons c p =>
+         by_cases hz : horner id (sample N) (b::c::p)=0
+--- a/BoundaryJetIntegration.lean
++++ b/BoundaryJetIntegration.lean
+@@ -150,6 +150,7 @@
+     | succ n =>
+       have h := (local_const (boundaryPolynomial (n+1)) 0).symm
+       rw [const_zero,show (0:S)+X=X by grind only] at h
++      change horner id 0 (boundaryPolynomial (n+1)) = (evalF (levels n) X X).cf 0
+       simpa only [boundaryPolynomial,diagonalWeights_eval] using h
+   | succ j =>
+     cases j with
+@@ -160,6 +161,7 @@
+       | succ n =>
+         have h := (local_first (boundaryPolynomial (n+1)) 0).symm
+         rw [const_zero,show (0:S)+X=X by grind only] at h
++        change horner id 0 (synthetic 0 (boundaryPolynomial (n+1))) = (evalF (levels n) X X).cf 1
+         simpa only [boundaryPolynomial,diagonalWeights_eval] using h
+     | succ j => trivial
+ 
+@@ -185,7 +187,8 @@
+     have h := lift_horner 1 (boundaryPolynomial (n+1))
+     rw [const_one,boundaryPolynomial,diagonalWeights_eval,horner_ones] at h
+     have e := congrArg (fun p:S=>p.cf 0) h.symm
+-    simpa only [cf_const0] using e
++    change horner id 1 (boundaryPolynomial (n+1)) = ((levels n).length : Rat)
++    simpa only [boundaryPolynomial,cf_const0] using e
+ 
+ private theorem boundary_first_one : boundaryFirst 1=boundaryFirstAtOne := by
+   apply ext; intro n
+--- a/PoleReduction.lean
++++ b/PoleReduction.lean
+@@ -54,7 +54,19 @@
+       (z*(1-z)^2*(x-1)^2*L-reducedD z x V*normalizedH z x B ((1-z)*b))=0 := by
+   rw [hB] at hD
+   rw [factor_normalizedD z x c V hc] at hD
+-  grind only
++  have aux (p q d h l u v t : R) (hd:p*d=q*u) (hh:t*q*h=v) (hl:l=d*h) :
++      q*(p*t*l-u*v)=0 := by
++    calc
++      q*(p*t*l-u*v) = q*(t*h*(p*d)-u*(t*q*h)) := by
++        rw [hl,←hh]
++        grind only
++      _ = 0 := by rw [hd]; grind only
++  have hh : (1-z)*(x^2*(1-(1-z)*x))*H=normalizedH z x B ((1-z)*b) := by
++    rw [← hH]
++    grind only
++  have ans := aux _ _ D H L _ _ (1-z) hD hh hL
++  rw [show z*(1-z)*(x-1)^2*(1-z)=z*(1-z)^2*(x-1)^2 by grind only] at ans
++  exact ans
+ 
+ 
+ /-- Quotient after the exact x=1 double zero. c and e stand for B(1) and B′(1);
+--- a/NearCritical.lean
++++ b/NearCritical.lean
+@@ -182,7 +182,7 @@
+   have h := family_constant_test (fun x=>clearedJr x-explicitJr x) 0
+     (Family.sub clearedJr_family explicitJr_family) (by
+       intro a
+-      dsimp only
++      try dsimp only
+       rw [clearedJr_const]
+       grind only) x
+   grind only
+--- a/PolynomialJets.lean
++++ b/PolynomialJets.lean
+@@ -116,7 +116,7 @@
+     grind only
+   have e3 := series_cancel _ _ (xPow_ne (n+1)) e2
+   have e4 := congrArg (fun s:A=>s.cf n) e3
+-  dsimp only at e4
++  try dsimp only at e4
+   rw [cf_add,cf_sub,xPow_mul_low _ _ _ (by omega),zero_cf] at e4
+   grind only
+ 
+--- a/FamilyHensel.lean
++++ b/FamilyHensel.lean
+@@ -76,7 +76,7 @@
+   rw [hm,←hV,hD] at hM
+   have hh := Jet.unique js hM
+   have hd0 := congrArg (fun x:A=>x.cf 0) hh
+-  dsimp only at hd0
++  try dsimp only at hd0
+   rw [cf_sub,Xmul0] at hd0
+   grind only
+ 
+--- a/CriticalRoots.lean
++++ b/CriticalRoots.lean
+@@ -170,7 +170,7 @@
+ private theorem two_ne : (2:A)≠0 := by
+   intro h
+   have e := congrArg (fun a:A=>a.cf 0) h
+-  dsimp only at e
++  try dsimp only at e
+   rw [cf20,cf_zero] at e
+   contradiction
+ 
+@@ -182,7 +182,7 @@
+ private theorem T_ne : T≠0 := by
+   intro h
+   have e := congrArg (fun a:A=>a.cf 0) h
+-  dsimp only at e
++  try dsimp only at e
+   rw [T0,cf_zero] at e
+   contradiction
+ 
+@@ -258,7 +258,7 @@
+ private theorem d_nonzero {h:A} (hs:(h.cf 0)^2=1) : denominator h≠0 := by
+   intro e
+   have h0 := congrArg (fun p:A=>p.cf 0) e
+-  dsimp only at h0
++  try dsimp only at h0
+   rw [denominator_lead,cf_zero] at h0
+   grind only
+ 
+@@ -293,12 +293,12 @@
+   have hmv : denominator hm*m=jHatNum hm := by dsimp only [m]; rw [←Semiring.mul_assoc,him,Semiring.one_mul]
+   have hp8 : p.cf 0= -8 := by
+     have e := congrArg (fun x:A=>x.cf 0) hpv
+-    dsimp only at e
++    try dsimp only at e
+     rw [cf_mul0,hc₁,jHatNum_lead,hp₀] at e
+     grind only
+   have hm8 : m.cf 0=8 := by
+     have e := congrArg (fun x:A=>x.cf 0) hmv
+-    dsimp only at e
++    try dsimp only at e
+     rw [cf_mul0,hc₂,jHatNum_lead,hm₀] at e
+     grind only
+   have pp := selected_square hp p hs₁ hpq hpv
+@@ -307,7 +307,7 @@
+   have hne : p-m≠0 := by
+     intro e
+     have ec := congrArg (fun x:A=>x.cf 0) e
+-    dsimp only at ec
++    try dsimp only at ec
+     rw [cf_sub,hp8,hm8,cf_zero] at ec
+     grind only
+   have hz : p+m=0 := by apply series_cancel _ _ hne; grind only
+--- a/CriticalImages.lean
++++ b/CriticalImages.lean
+@@ -158,7 +158,7 @@
+ private theorem T_ne : T≠0 := by
+   intro h
+   have e := congrArg (fun p:A=>p.cf 0) h
+-  dsimp only at e
++  try dsimp only at e
+   rw [T0,dcf] at e
+   contradiction
+ private theorem four_ne : (4:A)≠0 := by
+@@ -212,7 +212,7 @@
+   have hn : denominator h≠0 := by
+     intro h'
+     have he := congrArg (fun x:A=>x.cf 0) h'
+-    dsimp only at he
++    try dsimp only at he
+     rw [denominator_lead,dcf] at he
+     grind
+   have r3 : r^3≠0 := by
+@@ -268,7 +268,7 @@
+   have hne : p-m≠0 := by
+     intro h
+     have e := congrArg (fun p:A=>p.cf 0) h
+-    dsimp only at e
++    try dsimp only at e
+     rw [cf_sub,hp8,hm8,dcf] at e
+     grind
+   refine ⟨jSmall p,jSmall m,jSmall0 p,jSmall0 m,?_,
+--- a/ExceptionalImage.lean
++++ b/ExceptionalImage.lean
+@@ -69,7 +69,7 @@
+ 
+ private theorem inverse_lead (a b:A) (h:a*b=1) : a.cf 0*b.cf 0=1 := by
+   have e := congrArg (fun p:A=>p.cf 0) h
+-  dsimp only at e
++  try dsimp only at e
+   rwa [cf_mul0,c1] at e
+ 
+ /-- Given the regular exceptional point, the exact normalized value j_e=t²J_e/4
+--- a/ExceptionalScalar.lean
++++ b/ExceptionalScalar.lean
+@@ -89,7 +89,7 @@
+     grind only
+   rw [hs] at hsum
+   have hm := congrArg (fun u:R=>3*(t z)^2*u) hsum
+-  dsimp only at hm
++  try dsimp only at hm
+   have hJe : 3*(t z)^4*Je=
+       24*z^2*(t z)^3-3*(t z)^2*((t z)^2-z)^2-6*(t z)^3*(t z*b) := by
+     clear h he hb hJ ht hden hs hsum
+--- a/CountingTransform.lean
++++ b/CountingTransform.lean
+@@ -62,7 +62,7 @@
+     critCubic (quarter*A2 z) (quarter*A4 z) (quarter*A6 z) x=0 := by
+   unfold imageCubic at h
+   have e := congrArg (fun p:A=>quarter*p) h
+-  dsimp only at e
++  try dsimp only at e
+   rw [Semiring.mul_zero] at e
+   unfold critCubic
+   have e' : x^3+quarter*A2 z*x^2+quarter*A4 z*x+quarter*A6 z =
+@@ -99,6 +99,9 @@
+ 
+ /-- The exceptional root and the two selected small roots determine the true
+ counting transform over rational formal power series. -/
++private theorem critical_scaled (x e a b:A) (hx:4*(x+e) = -a) (hb:2*x=b) :
++    4*e = -a-2*b := by grind only
++
+ theorem counting_transform_rat :
+     ∃ w:A,w.cf 0=0 ∧ auxiliary X w=0 ∧ Mpaper X w=target X boundaryAtOne := by
+   obtain ⟨x,hx0,hxT,_⟩ := ordinary_exceptional_root
+@@ -119,13 +122,13 @@
+   have hpe : jp-je≠0 := by
+     intro h
+     have e := congrArg (fun x:A=>x.cf 0) h
+-    dsimp only at e
++    try dsimp only at e
+     rw [cf_sub,hp0,he0,zero0] at e
+     grind
+   have hme : jm-je≠0 := by
+     intro h
+     have e := congrArg (fun x:A=>x.cf 0) h
+-    dsimp only at e
++    try dsimp only at e
+     rw [cf_sub,hm0,he0,zero0] at e
+     grind
+   have hiss := cubic_sum z jp jm je hpm hpe hme hp hq heCub
+@@ -141,7 +144,8 @@
+     grind only
+   have hscaled : 4*je= -A2 z-2*t z*scaledB := by
+     change 2*(jp+jm)=t z*scaledB at hs
+-    grind only
++    rw [Semiring.mul_assoc]
++    exact critical_scaled _ _ _ _ hiss hs
+   have hmain : Mpaper z (z*t z*xe)=target z (even boundaryAtOne) := by
+     have hn : 12*(t z)^2*je=3*(t z)^2*(-A2 z-2*t z*scaledB) := by rw [←hscaled]; grind only
+     have hmv : Mpaper z (z*t z*xe)=offset z-12*(t z)^2*je := by
