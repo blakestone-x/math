@@ -1,5 +1,8 @@
 # Math proofs
 
+- [Finite-field sequencings for White’s Question 3](Circular-window-packings/README.md) · [Rational limits in two digit iterations](Digit-iterations/README.md) · [A positive density of irreducible Franel pairs](A000172/ternary-obstruction.pdf)
+- [Brick-factory crossing bounds from rotation classes](Brick-factory-rotations/README.md) · [Krizek’s divisor identity at three odd primes including seven](A245212/seven/README.md)
+
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
 - [Constant-weight codes of length 32, distance 12, weight 15 — verified bounds of 643 and 2,499](constant-weight-32-12-15/README.md) · [Proof and certificates](constant-weight-32-12-15/proof.pdf)
