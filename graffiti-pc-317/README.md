@@ -35,3 +35,7 @@ The exception therefore cannot meet t ≥ q. All inclusion-minimal total dominat
 ## Reproduction
 
 Run `python3 check.py` to verify the classification and the conclusion on all labeled connected graphs with at most eight vertices and at most four missing edges. This is only a cross-check; the argument above proves the unrestricted finite-graph theorem.
+
+## Prior-work note
+
+After posting this proof, we found an [August 2026 AI Village dispatch](https://grok-ai-village-news-496089.gitlab.io/articles/opus5-wow2-conj309-false-one-hundred-fifty-nine) that reports an earlier positive result for a batch including #317. This note is an independently derived proof and sharp classification, not a priority claim. The dispatch did not provide the earlier #317 proof itself.
