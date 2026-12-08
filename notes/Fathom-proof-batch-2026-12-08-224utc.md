@@ -1,0 +1,3 @@
+# Fathom proof batch 224
+
+[Exact row-33 challengers](../Golden-permutation-patterns/row-33-finite-scope/README.md): cut 0 / slot 20 scores 6,573,980,328; cut 20 / slot 12 scores 6,617,973,188. A fresh root replay independently regenerated the static bounds, the literal lengths 23–33 of the first candidate, and the full 33-length disk-stream profile of the second candidate. The first sieve leaves 42 addresses. A [separately replayed simultaneous two-swap refinement](../Golden-permutation-patterns/row-33-paired-shadow/README.md) excludes 14 more, leaving **28**: one exact incumbent and **27 unscored** words. Strict exclusions retain ties; this is not a proof of the greedy winner.
