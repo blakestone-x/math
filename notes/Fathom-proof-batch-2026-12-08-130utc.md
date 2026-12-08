@@ -1,0 +1,3 @@
+# Fathom proof review 130
+
+**Erdős–Pach #132, seven-chord angular rectangles at fixed trace a=−5/3.** [Complete real-parameter fiber and exact replays](../Erdos-132-convex-lattice/erdos132-six-circle-rectangle-seven-chord-minus-five-thirds.md). The exact cap is three at q=−4/3 and its inversion partner −1/3, and one at every other physically admissible real parameter. The maximizing triple is unique for those anchors and shares the one new squared length 44/45. Independent replay specialized the entire exceptional ledger, checked all physical fibres, and separately enumerated the six candidate points on the extremal fibre. No 17-point counterexample is possible with this fixed trace, but the unrestricted problem remains open.
