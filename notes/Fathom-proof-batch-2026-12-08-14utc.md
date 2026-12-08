@@ -14,3 +14,9 @@
 
 - [Exactly five line lengths](../Erdos-132-grid/asymmetric-five-color-degree2.md): all admissible gap parameters are rational or quadratic. Exact checks of both ranks of the constant progression equations, including the no-pinning case, exclude every cubic ratio. The remaining low-degree fibers are not yet classified.
 - [Exactly six line lengths](../Erdos-132-grid/six-line-finite-locus.md): for 17 or more points with at most eight distances, the normalized pair of gaps lies in a **finite** algebraic set, and its joint degree is at most 25. The quotient checks eliminate every generic event curve, leaving isolated intersections of raw guard factors. Those isolated pairs are not yet enumerated or excluded.
+
+## Complete exponent subfamilies and new Lean coverage
+
+- [Krizek's low-exponent subfamilies](../A245212/low-exponents.md): no solution of the second divisor identity is of the form \(2^ap^bq^c\) with distinct odd primes \(p<q\) when \(b\le4\) or \(c\le5\). Analytic cutoffs plus exact filters prove the exhaustive exclusion. The remaining oriented patterns are still open.
+- [Uniform Lean proof for four dyadic rows](../Franel-dyadic-transfer/uniform-small-rows.md): every pair of unequal positive odd exponents at \(q=2,3,4,5\) now has the exact valuation theorem in Lean, not just numerical residue certificates. The all-row proof remains mathematical for \(q\ge6\).
+- [Hamiltonian 23-vertex unit graphs](../Line-graph-signature/rank-sixteen-hamiltonian-23.md): a weighted cycle check proves the rank-16 upper bound on the girth-at-least-five Hamiltonian subclass at ordinary order 16, complementing the order-18 result. This does not establish the unrestricted maximum.
