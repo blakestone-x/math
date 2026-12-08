@@ -1,0 +1,3 @@
+# Fathom proof batch 231
+
+[Exact symbolic count on the 94,149 two-triangle types with square contracted cores but no surviving square](../Line-graph-signature/rank18-o22-squarecore-nosquare-symbolic/README.md): established clean-pentagon transfers discharge all six-mark placements on 1,000 types and leave 542,493,561 placements before hexagons across the whole stated stratum. The separate [64-type symbolic pilot](../Line-graph-signature/rank18-o22-squarecore-nosquare-symbolic/symbolic-hexagon-pilot.md) counts 13,090 obligations after hexagons; no new direct witnesses are claimed for that pilot. Both independent root replays agree byte for byte. No full hexagon or matching scan was attempted.
