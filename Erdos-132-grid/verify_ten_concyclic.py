@@ -21,17 +21,19 @@ def run(m,k,n):
  C=[x.rem(F) for x in raw]
  D=[2*O-C[2*j] for j in range(1,m//2+1)]
  add=8-len(D)
- S=Counter(C[abs(2*j-k)] for j in range(m))
+ # Canonical keys make the comparisons independent of polynomial hashing.
+ key=lambda p:tuple(sorted(p.items()))
+ S=Counter(key(C[abs(2*j-k)]) for j in range(m))
  assert n-2*add>=4
  counts=Counter();hits=Counter();bad=0
  for a,b in combinations(S.keys(),2):
-  Q=b-a;assert Q
+  Q=R.from_dict(dict(b))-R.from_dict(dict(a));assert Q
   Q2=(Q*Q).rem(F)
-  colors={(r*Q2).rem(F) for r in D}
+  colors={key((r*Q2).rem(F)) for r in D}
   for d,e in permutations(D,2):
    P=d-e;P2=(P*P).rem(F);PQ=(P*Q).rem(F)
    R0=P2+Q2
-   levels=[(c,w) for c,w in S.items() if (R0-PQ*c).rem(F) in colors]
+   levels=[(c,w) for c,w in S.items() if key((R0-PQ*R.from_dict(dict(c))).rem(F)) in colors]
    nv=sum(w for c,w in levels)
    counts[nv]+=1
    if nv>=n-2*add:
