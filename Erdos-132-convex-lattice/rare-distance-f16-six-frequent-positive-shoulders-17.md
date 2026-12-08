@@ -4,7 +4,7 @@
 
 The root pair count is \(108\le R\le114\), since there are six root colors of multiplicity at least 18 and the deeper layer contains one frequent color and the diameter, of total multiplicity at least 22. Every row/column uses only the two deeper colors and has population at most five. If \(t=0\) for the minimum root degree then \(R=AB\le16\) from the axis caps, impossible. In the present subcase \(t>0\) and both shoulders are occupied, so normalize one site on each of them with the pivot to \((0,0),(0,1),(1,0)\), as usual.
 
-For at most two active root residues, the [four-cell support theorem](rare-distance-split-root-two-frequent-17.md) gives either a rectangle with \(R\le57\), or a nonrectangle whose outside site is isolated in its row/column, so \(t\le5\). In the nonrectangle \(R=AB+t(17-t)\le4\cdot4+5\cdot12=76\), since the two shoulder populations are at most four. Thus there are at least three active residues.
+For at most two active root residues, the [four-cell support theorem](../Erdos-132-grid/rare-distance-split-root-two-frequent-17.md) gives either a rectangle with \(R\le57\), or a nonrectangle whose outside site is isolated in its row/column, so \(t\le5\). In the nonrectangle \(R=AB+t(17-t)\le4\cdot4+5\cdot12=76\), since the two shoulder populations are at most four. Thus there are at least three active residues.
 
 ## Two necessary weight branches
 

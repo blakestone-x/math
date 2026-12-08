@@ -1,8 +1,8 @@
 # Five root colors cannot include the diameter in the split dyadic quartic case
 
-**Reduction.** In the remaining split residue-\(\mathbb F_{16}\) dyadic case for a hypothetical real-quartic 17-point counterexample to Erdős–Pach #132, the root layer cannot consist of exactly four frequent colors and the diameter. The [earlier result](rare-distance-f16-four-frequent-root-17.md) requires at least five actual root colors. This further proves that at least **five root colors are frequent**: if there are exactly five root colors, the diameter is deeper. It still leaves the cases of five frequent roots or of six or seven total root colors.
+**Reduction.** In the remaining split residue-\(\mathbb F_{16}\) dyadic case for a hypothetical real-quartic 17-point counterexample to Erdős–Pach #132, the root layer cannot consist of exactly four frequent colors and the diameter. The [earlier result](../Erdos-132-grid/rare-distance-f16-four-frequent-root-17.md) requires at least five actual root colors. This further proves that at least **five root colors are frequent**: if there are exactly five root colors, the diameter is deeper. It still leaves the cases of five frequent roots or of six or seven total root colors.
 
-Use [the usual split normalization](rare-distance-split-root-two-colors-17.md) and the global 17-point frequency bounds. Root pairs are precisely those differing in both split digits; one exact squared color cannot mix root and deeper pairs or split across norm residues within the root. Under the palette assumed here, exactly three frequent colors are deeper, so
+Use [the usual split normalization](../Erdos-132-grid/rare-distance-split-root-two-colors-17.md) and the global 17-point frequency bounds. Root pairs are precisely those differing in both split digits; one exact squared color cannot mix root and deeper pairs or split across norm residues within the root. Under the palette assumed here, exactly three frequent colors are deeper, so
 \[
    76=4\cdot18+4\le R\le136-3\cdot18=82
 \]
@@ -40,7 +40,7 @@ The following constraints are universal for the **whole residue graph** in the i
 | Two frequent colors | 8 | \(K_{4,5}\) |
 | Three colors | No extra test | — |
 
-These come respectively from the diameter \(K_{2,2}\), the monochromatic \(K_{2,3}\), and the [diameter and ordinary two-color bipartite bounds](rare-distance-split-root-two-colors-17.md). No new assertion is made about three-color bipartite geometry.
+These come respectively from the diameter \(K_{2,2}\), the monochromatic \(K_{2,3}\), and the [diameter and ordinary two-color bipartite bounds](../Erdos-132-grid/rare-distance-split-root-two-colors-17.md). No new assertion is made about three-color bipartite geometry.
 
 We also use elementary monochromatic tests.
 - Four distinct sites forming a clique of a monochromatic residue would give four equidistant points in the real plane. A triangle of such sites cannot have any doubled site: five equal root edges on four points would force the within-site squared color to be three times the root color, as the two completions of the same equilateral base, but 3 is a dyadic unit while within-site edges are deeper.

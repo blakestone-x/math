@@ -1,6 +1,6 @@
 # Two deep Eisenstein rhombi in distinct split cells need four cross colors
 
-**Lemma.** Work in an independently normalized dyadic split norm, as in [the split-grid theorem](rare-distance-split-root-two-colors-17.md). Suppose two disjoint Euclidean rhombi have sides of length \(r\), one diagonal of length \(r\), and the other of length \(\sqrt3r\). Each rhombus lies in a single digit cell; their cells differ in both coordinates, so all cross pairs are root. Suppose their internal squared lengths \(r^2,3r^2\) belong to the deeper palette. Then the cross pairs determine at least four distinct squared colors. This uses a higher digit of the split norm, not merely its first root norm residue.
+**Lemma.** Work in an independently normalized dyadic split norm, as in [the split-grid theorem](../Erdos-132-grid/rare-distance-split-root-two-colors-17.md). Suppose two disjoint Euclidean rhombi have sides of length \(r\), one diagonal of length \(r\), and the other of length \(\sqrt3r\). Each rhombus lies in a single digit cell; their cells differ in both coordinates, so all cross pairs are root. Suppose their internal squared lengths \(r^2,3r^2\) belong to the deeper palette. Then the cross pairs determine at least four distinct squared colors. This uses a higher digit of the split norm, not merely its first root norm residue.
 
 ## 1. Projection and first cross digit
 

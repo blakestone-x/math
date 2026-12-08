@@ -4,7 +4,7 @@
 
 ## 1. Axis cap, pivot and fine-product shape
 
-Use the [split normalization and core bounds](rare-distance-split-root-two-colors-17.md). The two split coordinates are independently translated and divided by appropriate powers of the local uniformizer so as to be integral and nonconstant modulo that uniformizer. Their difference products equal a common nonzero scalar times the original squared colors. Root pairs are exactly the pairs that differ in both coarse residue digits, and their first product residue is the product of the two coarse differences. Deeper pairs share at least one coarse axis (and have positive product valuation).
+Use the [split normalization and core bounds](../Erdos-132-grid/rare-distance-split-root-two-colors-17.md). The two split coordinates are independently translated and divided by appropriate powers of the local uniformizer so as to be integral and nonconstant modulo that uniformizer. Their difference products equal a common nonzero scalar times the original squared colors. Root pairs are exactly the pairs that differ in both coarse residue digits, and their first product residue is the product of the two coarse differences. Deeper pairs share at least one coarse axis (and have positive product valuation).
 
 In the present palette the root edge count \(R\) satisfies
 \[
