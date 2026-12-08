@@ -172,5 +172,39 @@ theorem zeroCert_sound {R:Type} [CommRing R] (z x:R) (f:Expr) (h:zeroCert f=true
   rw [←correctness z x f]
   exact eval_B_zero z x (normal f) h
 
+
+/-- Signed coefficient table, low x-degree first and low z-degree within a row. -/
+abbrev Data := List (List Int)
+def normalizeData (e:Expr) : Data := normal e
+def dataAdd (p q:Data) : Data := addL p q
+def dataMul (p q:Data) : Data := mulL p q
+def dataSub (p q:Data) : Data := addL p (mulL [[-1]] q)
+def dataEval {R:Type} [CommRing R] (z x:R) (p:Data) : R := evalB z x p
+def dataEq (p q:Data) : Bool := (dataSub p q).all (fun row=>row.all (· == 0))
+
+theorem data_eval_normal {R:Type} [CommRing R] (z x:R) (e:Expr) :
+    dataEval z x (normalizeData e)=e.eval z x := correctness z x e
+
+theorem data_eval_add {R:Type} [CommRing R] (z x:R) (p q:Data) :
+    dataEval z x (dataAdd p q)=dataEval z x p+dataEval z x q := eBA z x p q
+
+theorem data_eval_mul {R:Type} [CommRing R] (z x:R) (p q:Data) :
+    dataEval z x (dataMul p q)=dataEval z x p*dataEval z x q := eBM z x p q
+
+theorem data_eval_sub {R:Type} [CommRing R] (z x:R) (p q:Data) :
+    dataEval z x (dataSub p q)=dataEval z x p-dataEval z x q := by
+  unfold dataSub dataEval
+  rw [eBA,eBM,eB_const]
+  have e₁ := Ring.intCast_ofNat (α:=R) 1
+  have e := Ring.intCast_neg (α:=R) 1
+  grind only
+
+theorem dataEq_sound {R:Type} [CommRing R] (z x:R) (p q:Data) (h:dataEq p q=true) :
+    dataEval z x p=dataEval z x q := by
+  have e : dataEval z x (dataSub p q)=0 := eval_B_zero z x _ h
+  rw [data_eval_sub] at e
+  grind only
+
+#print axioms dataEq_sound
 #print axioms zeroCert_sound
 end A202062.Bivariate
