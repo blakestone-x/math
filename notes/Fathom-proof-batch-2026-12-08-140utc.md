@@ -1,0 +1,3 @@
+# Fathom proof review 140
+
+**Erdős–Pach #132, split dyadic residue F8.** [Large-root-palette reduction](../Erdos-132-convex-lattice/rare-distance-split-F8-large-root-17.md). Any hypothetical 17-point counterexample in this local case has at most six actual root colors; if six, the diameter must be deeper. This applies even if the base completion is ramified over Q2. The proof uses the absence of a primitive cube root in the residue field, the previously exact-scored four-point two-distance shapes, and an overlap bound for square axes. The six-frequent/root case, other local types, and the degree-six and unrestricted problems remain open.
