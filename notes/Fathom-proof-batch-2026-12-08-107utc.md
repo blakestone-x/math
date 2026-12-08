@@ -1,0 +1,3 @@
+# Fathom proof review 107
+
+**Ordinary Franel root drift, fourth normalized digit.** [Proof and independent exact replay](../Franel-prime-power-rows/fourth-franel-drift.md). A weighted-moment cancellation gives the fourth-digit congruence for primes at least 11 under the stated harmonic and anchor hypotheses. For the fixed ordinary a=p−1, e=p−5 branch at both named Wolstenholme primes, every higher displacement and limiting difference has exact valuation 3q+5 for q≥1, with respective leading digits 6860 and 1616544. The bottom step has its distinct earlier law. The bounded replay independently passed all named arithmetic and 667 CRT exponent cross-checks; no all-prime completeness or nonvanishing claim.
