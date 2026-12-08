@@ -1,0 +1,3 @@
+# Fathom proof review 117
+
+**A371823, winner-independent row 31.** [Two-deletion theorem, insertion-edge classification, and executable audit](../Golden-permutation-patterns/row-31-two-deletion/README.md). Every maximizing circle from the pinned row-30 parent has all **465** distinct linear two-deletion patterns at every rotation. Independent replay enumerated all 930 addresses, checked all literal two-deletions, bounded the 178 linear failures and eight extra circular seams, and exactly reproduced the challenger prefix lower bound 1,586,103,883. The largest excluded bound is 1,583,270,197. Edge 23 is uniquely able to preserve both tracked circular three-deletion equalities. This does not determine whether the row-31 winner uses it, or determine the winner itself.
