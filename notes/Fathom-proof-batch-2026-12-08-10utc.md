@@ -20,3 +20,5 @@ The [decisive-nonedge projection](../Erdos-132-grid/symmetric-four-degree6.md) e
 ## Degree-four Erdős reduction
 
 The [degree-four result](../Erdos-132-grid/symmetric-four-degree4.md) excludes quintic symmetric gap ratios. The [exceptional-radius certificates](../Erdos-132-grid/symmetric-quintic-radius-projection.md) retained 42 quintics; the generic decisive-nonedge check retained 201 other guards of degree at least five. Both independently rerun exact pipelines returned only factors of degree at most three. The remaining degree-at-most-four ratios are not classified, and this does not settle Erdős–Pach #132.
+
+The [formal length-square substitution](../201-avoiding-ascent-sequences/LengthSquare.lean) now proves \(z\mapsto r^2\) commutes with polynomial-series evaluation at formal catalytic arguments, explicitly stretching the counting length indices. Independently replayed in Lean 4.24. Specializing the resulting identity to the concrete critical series and selecting its values remain separate steps.
