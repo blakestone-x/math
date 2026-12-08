@@ -49,3 +49,7 @@ The [actual selected small critical values](../201-avoiding-ascent-sequences/Cri
 
 - [Two independent sums](../Erdos-132-grid/symmetric-cubic-two-sum-fibers.md): exact real geometry rejects every one of the 1,230 originating palette-root fibers, closing this cubic branch.
 - [Three independent sums](../Erdos-132-grid/symmetric-cubic-three-sum-projection.md): the corrected radius-only enumeration gives 44 necessary roots before exclusions, at most 39 after the independently rejected isolated roots. This is not a geometry feasibility claim. Both pipelines replayed independently. Four sums and the remaining three-sum geometry are outside these results.
+
+## Symmetric four-anchor gap ratios have degree at most two
+
+[The complete cubic exclusion](../Erdos-132-grid/symmetric-four-degree2.md) shows that a symmetric gap ratio in a planar set of at least 17 points and at most eight distances is rational or quadratic. The two last branches now reject all 7,770 three-sum and 2,559 four-sum exact root-and-origin fibers. No classification of the remaining rational or quadratic ratios is claimed, and arbitrary nonsymmetric anchors are outside the theorem.
