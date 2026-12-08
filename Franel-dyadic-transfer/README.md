@@ -1,6 +1,6 @@
 # Dyadic binomial power sums: exact distance from the first power
 
-**Lean verification.** The [unconditional exponent-pair theorem](AllRowExponentPair.lean) strengthens (1) to every pair of distinct positive odd exponents. See the [complete 29-module replay and scope](all-row-exponent-pair.md). This machine proof does not formalize the separate equality-case addendum.
+**Lean verification.** The [unconditional exponent-pair theorem](AllRowExponentPair.lean) strengthens (1) to every pair of distinct positive odd exponents. See the [complete 29-module replay and scope](all-row-exponent-pair.md). The separate [complete binary equality proof](BinaryEqualityTie.lean) now also formalizes the tie for exponents \(2^m+1\) and provides the [exact piecewise order and replay](binary-equality-tie.md).
 
 ## Statement and scope
 
