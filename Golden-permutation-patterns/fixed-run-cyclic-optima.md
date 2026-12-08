@@ -2,7 +2,7 @@
 
 **Theorem.** Fix an integer \(k\ge3\). For all sufficiently large \(n\), every permutation maximizing the number of distinct nonempty patterns among permutations of length \(n\) with at most \(k\) increasing runs is obtained as follows. Take a cyclic repetition of some ordering of \(1,\ldots,k\), truncate it to length \(n\), and interpret its \(j\)-th letter as the block containing the value \(j\). Output the values in block 1 in increasing order, then block 2, and so on. For \(k=3\), the conclusion holds for every \(n\ge72\).
 
-This reduces the optimization to at most \(k!\) explicit words. It does not assert that all cyclic orders tie, decide their best phase, or apply to permutations with unrestricted numbers of runs. The [exact two-run theorem](https://github.com/blakestone-x/math/blob/a51be32f81f76705ea09768b00d0631257b7f600/Golden-permutation-patterns/two-run-optimum.md) already resolves \(k=2\), including the best phase.
+The companion [three-run classification](three-run-finite.md) resolves all phases and finite exceptions at k=3. For general fixed k this reduces the optimization to at most \(k!\) explicit words. It does not assert that all cyclic orders tie, decide their best phase, or apply to permutations with unrestricted numbers of runs. The [exact two-run theorem](https://github.com/blakestone-x/math/blob/a51be32f81f76705ea09768b00d0631257b7f600/Golden-permutation-patterns/two-run-optimum.md) already resolves \(k=2\), including the best phase.
 
 ## From distinct color words to pattern scores
 
