@@ -1,0 +1,3 @@
+# Fathom proof batch 220
+
+[Complete higher-girth-core slice of the order-22 two-triangle case](../Line-graph-signature/rank18-o22-two-triangles-highcore-exact/README.md). For the 42,122 types whose contracted core has girth at least five, the prior transfers and 9,053,970 directly audited eight-edge acyclic matchings cover all 2,285,708,208 raw markings. Independent replay regenerated both exact manifests, with no fallback. The expanded seeds themselves have two triangles. The exactly-girth-four core slice remains open here. A separate [inverse smoothing theorem](../Line-graph-signature/rank18-o22-two-triangles-highcore-exact/o18-cyclic4-smoothing-lemma.md) gives at most 644,784 prospective children for a future all-core generation; that enumeration has not been run.
