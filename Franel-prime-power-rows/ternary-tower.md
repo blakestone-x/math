@@ -9,7 +9,7 @@ For every \(q\ge1\) put \(N=a3^q\). Then
 \[
 A_N(r)\equiv A_{N/3}(r)\pmod{3^{3q}}
 \]
-whenever **(i)** \(9\mid r\); **(ii)** \(r\) is odd and \(r\equiv1\pmod9\); or **(iii)** \(a=1\) and \(r\equiv-1,0,1\pmod9\). This is an integer-exponent statement, not a ternary analytic continuation result. The unrestricted ternary version is false: at \(a=1,r=2\) the step has valuation exactly \(3q-1\) for every \(q\).
+whenever **(i)** \(9\mid r\); **(ii)** \(r\) is odd and \(r\equiv1\pmod9\); or **(iii)** \(a=1\) and \(r\equiv-1,0,1\pmod9\). This is an integer-exponent statement, not a ternary analytic continuation result. For \(a=1\) there is a complete modulus classification: the step is divisible by \(3^{3q}\) if and only if \(r\equiv -1,0,1\pmod9\); otherwise its valuation is exactly \(3q-1\), at every \(q\).
 
 ## Adjacent terms and unit sums
 
@@ -40,8 +40,25 @@ For \(s<q\), the coarse term has valuation at least \(2(q-s)+1\) by the polynomi
 
 For \(3\nmid k\), reduction of \(g_r(N/k)\) modulo \(3^{3q}\) leaves only the quadratic term, whose scalar coefficient carries \(3^{2q+1}\). The weighted sum \(\sum_{3\nmid k}k^{-2}f_{k-1}\) is divisible by \(3^{q-1}\): use summation by parts with unit inverse-square prefixes. The full prefix at \(N-1\) has that valuation, and the intermediate prefix at \(k\) with \(v_3(k)=s\) has valuation \(\ge\max(0,s-1)\). The corresponding difference \(f_{k-1}-f_k\) has valuation at least \(\max(0,q-s)\) by the adjacent-binomial relation and integrality, so every product has valuation \(\ge q-1\). This completes the three cases.
 
-## Sharp failure without an exponent hypothesis
+## Exact leading ternary defect when \(a=1\)
 
-For \(r=2,a=1\), Vandermonde gives \(A_N=-\binom{2N}{N}/2\) with \(N=3^q\). The binomial ratio from level \(q-1\) is \(\prod_{3\nmid i<N}(1+N/i)\). Its logarithm is \(-N^2 S_2(N)\bmod 3^{3q}\): pair the inverse-first powers as above, and note that the logarithm term of degree three has valuation at least \(3q\) since \(S_3(N)\equiv0\bmod3\). Higher terms already vanish at that precision. Lifting each unit below \(3^{q-1}\) to its three translates shows \(S_2(3^q)\equiv3 S_2(3^{q-1})\bmod 3^q\) for \(q\ge2\): the linear correction has \(\sum_{j=0}^{2}j=3\), and the quadratic correction already vanishes. Since \(S_2(3)\equiv2\bmod3\), the logarithm has valuation exactly \(3q-1\), as does the ratio minus one. The coarse central binomial is a unit by Legendre's formula, proving the failure at every level.
+In this case set \(C_r=-r(r^2-1)/12\in\mathbb Z_3\). For every \(q\ge1\), we prove the more precise identity
+\[
+\frac{A_{3^q}(r)-A_{3^{q-1}}(r)}{3^{3q-1}}\equiv 2C_r\pmod3.
+\tag{*}
+\]
+The right side is zero exactly for the three stated residue classes mod 9.
+
+Write \(N=3^q\). By Lucas' theorem the signed binomials \(w_j\) in row \(N-1\) are all congruent to 1 modulo 3: each base-three digit \(d\) contributes \(\binom2d\equiv(-1)^d\), and the digit sum has the parity of \(j\). Also
+\(S_2(3^s)\equiv 2\cdot3^{s-1}\pmod{3^s}\) for \(s\ge1\). At the base level this is \(1+1/4\equiv2\pmod3\). The lift from \(s-1\) to \(s\) multiplies the sum by 3 at precision \(3^s\): in the three translates of each unit the linear corrections have an extra factor \(\sum_{j=0}^2 j=3\), and the quadratic correction has \(3^{2s-2}\), hence vanishes. By complete blocks, for \(k=3^s u\) with \(3\nmid u\) we obtain \(S_2(k)/3^{s-1}\equiv2u\pmod3\).
+
+At a retained index \(k=3^su<N\), \(1\le s<q\), the product \(R-1\) modulo \(3^{q+2s}\) is just \(-N S_1(k)\), because the quadratic and higher lower bounds are strictly stronger. From \(2S_1(k)\equiv-kS_2(k)\pmod{3^{2s}}\) it follows that
+\[
+(R-1)/3^{q+2s-1}\equiv u^2\pmod3.
+\]
+The leading residue of the coarse \(K\) after division by \(3^{2(q-s)}\) is \(C_r/u^2\). The contribution of each retained difference divided by \(3^{3q-1}\) is therefore \(rC_r\) modulo 3. There are \(3^{q-1}-1\) retained indices.
+
+At the unit indices the contribution is \(C_rN^2\sum_{3\nmid k} k^{-2} f_{k-1}\) modulo \(3^{3q}\). Apply the same summation by parts as above, now divide its weighted sum by \(3^{q-1}\), and take residues mod 3. The boundary term is 2 by the refined \(S_2(N)\) formula and \(f_{N-2}\equiv1\). Intermediate unit indices still vanish. For each of the \(3^{q-1}-1\) divisible indices \(k=3^su\) in the sum, the prefix contributes \(2u\) after removing \(3^{s-1}\), and
+\((f_{k-1}-f_k)/3^{q-s}\equiv r/u\), by the adjacent-binomial relation. Thus the unit sum contributes \(C_r[2+2r(3^{q-1}-1)]\). Adding the retained contribution leaves \(2C_r\) mod 3. This proves (*), including \(q=1\) when there are no retained indices.
 
 [Exact finite replay](verify_ternary_tower.js) computes literal signed binomial rows and verifies the asserted classes and the sharp failure. See also the related [meander tower](https://github.com/rbajaj5/a183068-supercongruence/blob/main/related-results/MeanderAdjacentBinomialTowers.md), which uses an adjacent-binomial cancellation for a different family at \(p=3\).
