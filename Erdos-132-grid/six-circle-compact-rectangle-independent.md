@@ -1,0 +1,5 @@
+# The compact rectangle's two-point bound is attained at actual rank two
+
+Use the [existing sharp rectangle witness](../notes/Fathom-proof-batch-2026-12-08-59utc.md). In complex coordinates put `v=(√3+2i)/√7`, `w=(√6+i)/√7`, `t=vw`, and `u=v/w`. Multiplying its six original anchors by `v` gives `{±1,t,u,±tu}` because the original anchors are `{±v,±conj(v),w,conj(w)}` and `tu=v²`. Rotation preserves the already checked two-point extension.
+
+Now `v²=(-1+4√(-3))/7` and `w²=(5+2√(-6))/7` have rational traces `−2/7` and `10/7`. Neither can be a root of unity, since a rational trace of an algebraic integer in a quadratic field is integral. Suppose `t^m u^n` is torsion. Its square is `(v²)^(m+n)(w²)^(m−n)`. In the biquadratic compositum, use the automorphism fixing `√(-3)` and negating `√(-6)`. It fixes `v²` and inverts `w²`. The quotient of the relation and its conjugate makes `(w²)^(2(m−n))` torsion, so `m=n`. The first relation then forces `m+n=0` because `v²` is nontorsion. This proves multiplicative independence modulo torsion, so the compact-template bound of two is already sharp at actual rank two.

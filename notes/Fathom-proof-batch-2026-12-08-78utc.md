@@ -1,0 +1,5 @@
+# Fathom proof batch 78: sharper six-circle geometry at angular rank two
+
+The [four-plus-two template](../Erdos-132-grid/six-circle-four-two-universal-rank-sharp.md) allows at most one off-circle point when its **universal** angular difference rank is two, even without assuming actual independent step angles. This sharpens batch 68; the two-point unrestricted specializations all have one antipodal pair and lie outside universal rank two. The complete 19-fiber reproduction and ledger comparison both passed.
+
+The [symmetric four-row template](../Erdos-132-grid/six-circle-symmetric-row-geometry.md) allows at most nine off-circle points, enough to exclude it in a 17-point candidate with exactly six on that circle; it is not claimed sharp. Its independent exact replay passed. Separately the earlier [compact rectangle](../Erdos-132-grid/six-circle-compact-rectangle-independent.md) does attain two outsiders with actual independent step angles. None of these template bounds closes unrestricted #132.
