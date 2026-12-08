@@ -105,3 +105,37 @@ assert 6585*36+14000<2**36
 assert 5+36<Q(5,12)*(2**36)
 assert 71+122*2+15*2**2<100*2**2
 print(f'{checks:,} exact divisor-moment and determinant identity replays; bound constants verified.')
+
+# Sharpened absolute cutoff in cutoff-11000.md.
+
+A=11000
+assert A**5 >= 49*2**38*3**14
+assert A**4 >= 1600*44**3*3**8
+assert A**39 > 2**20*3**43
+assert 2**A >= 36*2**38*A**8
+assert 2**A > 2**102*A**36
+assert 2**53 < 2**(6*11-2)
+assert 172**2<2**15 and 32*43*15<2*A
+assert 16+682*(14+2)<A
+assert 701+339*14<A
+assert 9*11<13*13
+from fractions import Fraction as Q
+assert Q((13-2)*(13-4),13+1)>7
+assert 7*(A-7)>4*A and (A-6)*13-A>4*A
+print('Cutoff-11000 arithmetic checks passed.')
+
+# Sharper cutoff constants in cutoff-2800.md.
+A=2800
+assert A**4>2**45
+assert A**3>=3234**2*2**11
+assert (2*A+1)**2<2**25
+assert Q(13)+222*Q(25,2)<A
+assert 2**A>2**132*A**26
+assert 2**33*22**9*2**21*4<A**9
+assert (72*A*A)**2<(A//2)**11
+assert 85*12+532<A
+assert 246+113*12<A
+assert 143+65*12<A
+assert Q((Q(45,4)-1)*(Q(45,4)-3),Q(45,4)+1)>6
+assert 6*(A-7)>4*A and (A-6)*11-A>4*A
+print('Cutoff-2800 exact arithmetic constants verified.')

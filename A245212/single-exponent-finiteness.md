@@ -214,3 +214,5 @@ Test this single integer \(q\) for being an odd prime \(>p\) and verify (11) exa
 
 
 The [exact arithmetic replay](verify_single_exponent_finiteness.py) checks the local divisor formulas, principal and complete freezes, ray equalities, determinant and final-base reduction against direct integer sums, and checks the explicit inequality constants. It does not loop over the final finite output domain.
+
+The [sharpened cutoff](cutoff-2800.md) replaces the coarse bound in the explicit finite domain by \(a+1<2800\).
