@@ -9,7 +9,7 @@ The winner is obtained at zero-based parent cut 0 and insertion slot 8. The runn
 1 2 6 24 120 720 5038 39762 302135 1582560 4911326 9859282 14436305 16626393 15676029 12352368 8218233 4633346 2210384 886821 295919 80727 17550 2925 351 27 1
 ~~~
 
-The winner has both linear and circular breadth 6. Every deletion of exactly one, two, three or four letters produces a distinct pattern for that deletion size. The five-deletion layer falls four short of the unrestricted binomial count. This extends the exact finite verification of [A371823](https://lefttosolve.com/p/oeis-a371823) through 27; it is not a general solution.
+The winner has both linear and circular breadth 6. Every deletion of exactly one, two, three or four letters produces a distinct pattern for that deletion size. The five-deletion layer falls three short of the unrestricted binomial count. This extends the exact finite verification of [A371823](https://lefttosolve.com/p/oeis-a371823) through 27; it is not a general solution.
 
 The best linear-breadth-below-four candidate scores 81,613,697, and the best circular-breadth-below-four candidate scores 89,139,248. There are 154 bad slots of linear breadth below four. Each loses to a cyclic neighboring slot in its fixed parent rotation; the minimum improvement is **4,717,451**, with witness at parent cut 15, slot 1.
 
