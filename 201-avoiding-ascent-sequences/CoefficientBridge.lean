@@ -72,7 +72,7 @@ theorem unique_from_five (f g : Series) (hf : ∀ n, recurrence f n = 0)
     (hg : ∀ n, recurrence g n = 0) (hinit : ∀ k, k < 5 → f k = g k) :
     f = g := by
   funext k
-  induction k using Nat.strongInductionOn with
+  induction k using Nat.strongRecOn with
   | ind k ih =>
     by_cases h : k < 5
     · exact hinit k h
