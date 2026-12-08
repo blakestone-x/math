@@ -59,3 +59,7 @@ The [actual selected small critical values](../201-avoiding-ascent-sequences/Cri
 [Sharper rational and quadratic height bounds](../Erdos-132-grid/symmetric-four-sum-rank-loss.md) supersede the preceding numerical bounds. Every primitive minimal polynomial has constant and linear coefficients bounded by 390 in absolute value, and quadratic coefficient at most 97. The low-degree rank-preserving branches reject all 115,169 exact root-and-origin tests. Outside the explicit affine exceptional set, any no-five-collinear configuration must have a higher full adjusted sum rank than variable-color sum rank. Neither the surviving rank-loss geometry nor the unrestricted problem is settled.
 
 [The rational affine exceptions](../Erdos-132-grid/erdos132-rational-E-review.md) reduce to the known ratios 1 and 2. All seven previously untested rational members of the affine index fail the exact affine-flat replay. Rational ratios outside the index are a separate problem.
+
+## The symmetric four-collinear case is complete
+
+[The complete exact classification](../Erdos-132-grid/symmetric-four-complete.md) proves that the only gap ratios in this case are **1:1:1 and 1:2:1**. The previously open quadratic affine exceptions and all 25 surviving nonlifting-circuit candidates fail sign-exact planar geometry. At size 17, the two realized ratios give four rare distances. Thus no 17-point counterexample to Erdős–Pach #132 contains a symmetric collinear quadruple. Nonsymmetric quadruples and sets with no four collinear are outside this result.
