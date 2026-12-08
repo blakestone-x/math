@@ -34,3 +34,12 @@ Every old tree has a leaf. Removing a chosen old root leaf leaves a nonplane roo
 | 15 | 13 | 983 | \(19:242,\ 20:675,\ 21:66\) |
 
 The [Python checker](verify_loop_completed_trees.py) computes these exact histograms using rational arithmetic. A separate BigInt rational implementation reproduced both histograms. Combined with the \(d\ge7\) dimension bound, the scores are at most 20 and 21, respectively, giving the stated signatures after subtracting \(c-1\).
+
+## Sharpness witnesses
+
+Use the old trees below; for each degree deficit attach a fresh terminal by a bridge and put a 5-cycle through that terminal. Unless specified otherwise, all tree links and terminal bridges have length one.
+
+- Rank 14: old edges \((0,1),(1,2),(1,3),(3,4),(3,5),(5,6),(5,7),(7,8),(7,9),(9,10),(9,11)\). Subdivide each of \((1,3),(3,5),(5,7),(7,9)\) once.
+- Rank 15: old edges \((0,1),(1,2),(2,3),(3,4),(4,5),(4,6),(6,7),(6,8),(8,9),(8,10),(10,11),(10,12)\). Subdivide each of \((0,1),(4,6),(6,8),(8,10)\) and the new bridge at old vertex 2 once.
+
+The [direct verifier](verify_loop_tree_witnesses.js) builds the original simple graphs, constructs their line-graph adjacency matrices, and checks their inertia by exact integer Schur pivots, without using the relaxation or the rooted search. The positive/negative/zero inertias are respectively \((53,46,0)\) and \((57,50,0)\). Both signatures are 7, so the class maximum is exactly 7 at both ranks.
