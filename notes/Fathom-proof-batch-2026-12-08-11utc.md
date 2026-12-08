@@ -12,3 +12,7 @@ The [preceding review batch](https://github.com/blakestone-x/math/blob/495fec7f8
 The [updated 10 UTC batch](https://github.com/blakestone-x/math/blob/c556f04941d40e43ae581a25768d91456a599592/notes/Fathom-proof-batch-2026-12-08-10utc.md) further sharpens the symmetric Erdős degree bound to 12 and verifies the direct A202062 pole normalization steps.
 
 The [complete normalized counting invariant](https://github.com/blakestone-x/math/blob/3fa1dfc9f6e723d566eab217bd884fb40fc89c32/201-avoiding-ascent-sequences/normalized-invariant.md) is now constant in Lean, with the actual denominator-cleared quadratic identity. Critical-value selection and the final scalar link remain open. This supersedes the earlier normalization-only scope in the table.
+
+## Later Eulerian improvement
+
+The [negative-log window proof](../Eulerian-matrix-powers/negative-log-window.md) bounds accumulated pole resonances by an exact coefficient-tilt variance. It proves that **all but O(√n) roots** of the degree-n Eulerian-square row are simple negative real and improves the uniform interval counting discrepancy to O(n/log n). The large-modulus transition gap remains open. The accompanying checker independently passed 18 finite exact variance enclosures.
