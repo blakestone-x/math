@@ -1,5 +1,9 @@
 # Math proof batch for review · 2026-12-08, 16 UTC
 
+## Erdős–Pach: the complete four-collinear classification
+
+[The full proof and exact replay](../Erdos-132-grid/four-collinear-complete.md) exclude the six-distinct anchor case and finish the classification. Every planar set of at least 17 points with at most eight distances and four points on a line is similar to a subset of the 19-point triangular hexagon. There are exactly 22, 4 and 1 similarity classes at sizes 17, 18 and 19. All have the same four rare squared distances. In particular a 17-point counterexample must have at most three points on every line. This does not exclude configurations with no four collinear.
+
 ## Erdős–Pach with rational squared-distance ratios
 
 [The ramified-prime theorem](../Erdos-132-grid/rare-distance-rational-unbounded.md) proves that at every size, a planar set with rational squared-distance ratios has two rare distances unless its Gram square class is 3. [The exact 17-point argument](../Erdos-132-grid/rare-distance-inert-17.md) excludes that remaining class at size 17, using a small hierarchy certificate and the Erdős–Fishburn three-distance classification. Thus any 17-point counterexample must have an irrational ratio of squared distances. This still permits general real configurations.
