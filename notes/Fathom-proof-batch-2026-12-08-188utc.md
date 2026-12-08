@@ -1,0 +1,3 @@
+# Proof batch 188: parity restrictions on binary parallelograms in split F64
+
+For a full-binary-affine-span all-root palette, [seven active hues](../Erdos-132-convex-lattice/erdos132-f64-seven-hue-odd-circuit-parity.md) give an odd circuit that constrains every binary parallelogram's outside parity. A seven-element circuit forbids all such parallelograms under the pinned circle bound; smaller circuits have precisely stated restrictions. For [eight monochromatic hues](../Erdos-132-convex-lattice/erdos132-f64-eight-mono-hues-sidon.md), the pinned circle and line bounds forbid binary parallelograms entirely. All 136 unordered pair sums are then distinct, forcing binary site span at least eight. These are analytic restrictions, not full all-root or sextic closures.
