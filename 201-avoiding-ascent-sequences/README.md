@@ -1,6 +1,6 @@
-# 201-avoiding ascent sequences: exact generating tree
+# 201-avoiding ascent sequences: proof of the scalar recurrence
 
-**Status: partial progress toward a published conjecture.** The generating tree and functional equation below are proved for all lengths. They do not yet prove the algebraic generating function conjectured in [Guttmann and Kotěšovec (2023), §3](https://arxiv.org/abs/2109.09928). The sequence is [OEIS A202062](https://oeis.org/A202062).
+**Status: full classical proof of the Guttmann–Kotěšovec recurrence for every length.** Read the [proof manuscript](full-proof.md) and replay the [exact scalar certificate](verify_recurrence.py) with `python verify_recurrence.py` (requires SymPy). The proof is not yet formalized in Lean or externally reviewed. The sequence is [OEIS A202062](https://oeis.org/A202062).
 
 ## A complete state compression
 
@@ -38,7 +38,7 @@ K(x,y)*F(x,y) = z*y*(1-x)*(y-x)
                 + (t+z*y)*z*x*(y-x)*F(1,y)
                 - z*x*y*(1-x)*F(x,x).
 ```
-The conjectured series is 1+F(1,1). The open step is extracting a certificate that this specialization satisfies the published algebraic equation or coefficient recurrence; deriving a correct counting recurrence with catalytic states does not by itself prove the conjectured scalar recurrence.
+The full generating series is 1+F(1,1). The [proof manuscript](full-proof.md) identifies this specialization with an algebraic branch by using the order-seven kernel group, and proves that branch satisfies the scalar recurrence.
 
 ## Exact checks
 
