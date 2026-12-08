@@ -151,3 +151,7 @@ function centers(P){
 }
 assert.deepEqual(lattices.map(centers),[7,4]);
 console.log({ninePointCircumcenterCaps:lattices.map(centers)});
+
+const octagonBoards=afterNoFive.filter(z=>Math.max(...z.ss,...z.cs)===9).map(z=>[z.x[0],z.x[1],z.x[4],z.x[5]]).sort((a,b)=>a[0]-b[0]);
+assert.deepEqual(octagonBoards,[[3,6,6,2],[7,2,2,6],[8,1,1,7]]);
+console.log({octagonBoards});
