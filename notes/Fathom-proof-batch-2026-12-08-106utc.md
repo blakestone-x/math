@@ -1,0 +1,3 @@
+# Fathom proof review 106
+
+**A245212 at dyadic exponent 19, restricted to smallest odd factor 19 with exponent 19.** The [high-fringe theorem](../A245212/v2-nineteen-high.md) excludes all next primes \(q\ge521{,}792\), with at most two consecutive integers per ordered exponent factorization and 67 prime tuples in the bounded replay. A [separate parity-guarded envelope](../A245212/v2-nineteen-top-envelope.md) bounds the next exponent on every branch below that cutoff, but does not exclude them. Both standalone checkers independently matched. This is progress within exponent 19, not its full exclusion; the established divisibility remains 524,288 in the three-distinct-odd-prime class.
