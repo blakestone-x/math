@@ -16,3 +16,5 @@ The [complete normalized counting invariant](https://github.com/blakestone-x/mat
 ## Later Eulerian improvement
 
 The [negative-log window proof](../Eulerian-matrix-powers/negative-log-window.md) bounds accumulated pole resonances by an exact coefficient-tilt variance. It proves that **all but O(√n) roots** of the degree-n Eulerian-square row are simple negative real and improves the uniform interval counting discrepancy to O(n/log n). The large-modulus transition gap remains open. The accompanying checker independently passed 18 finite exact variance enclosures.
+
+The [two-pole barrier](../Eulerian-matrix-powers/two-pole-barrier.md) gives dominance on the explicit window |u| ≤ 4√n, and proves that an absolute two-pole bound cannot hold once |u| ≥ 10√n for large n. Bridging the remaining large-modulus region requires cancellation among poles or another approximation. The [latest Erdős addendum](https://github.com/blakestone-x/math/blob/df69f42d3c7af0e587281462d86fdcffcad6ff1f/Erdos-132-grid/symmetric-four-degree5.md) restricts all admissible symmetric gap ratios to algebraic degree at most five.
