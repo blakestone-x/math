@@ -11,3 +11,7 @@
 | Constant-weight code | [Three-deletion obstruction](../constant-weight-32-12-15/three-deletion-core-obstruction.md): 646 is the exact conditional optimum retaining at least 548 of the specific 551-word core. | Exact 565,722,720-word ambient enumeration and 2,934,272 compatible subsets in the radius-three search. The unrestricted bound is unchanged. |
 
 These are review drafts. The manuscripts distinguish theorems, finite certificates, and open cases; they do not claim independent refereeing or priority.
+
+## Later permutation addendum
+
+[Exact row 28](../Golden-permutation-patterns/row-28.md) has a unique winner scoring 187,768,870 across all 756 candidates, with linear and circular breadth six. The winner's complete 28-length profile was independently checked; the winner and runner-up parent cuts were also replayed. The [shift-defect theorem](../Golden-permutation-patterns/shift-defect.md) explains the two circular three-deletion collisions in every verified row from 18 through 28 via an adjacent interchange. It restricts the edges which can preserve both in a continuation, but does not predict the greedy maximum or prove the all-size conjecture.
