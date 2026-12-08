@@ -13,3 +13,5 @@
 [Erdős cubic geometry with two independent sums](https://github.com/blakestone-x/math/blob/6208ef2a7fd9cf1d5839ae352714ef031f47320c/Erdos-132-grid/symmetric-cubic-two-sum-fibers.md) now rejects every originating cubic palette. The [three-sum radius list](https://github.com/blakestone-x/math/blob/6208ef2a7fd9cf1d5839ae352714ef031f47320c/Erdos-132-grid/symmetric-cubic-three-sum-projection.md) is still a necessary candidate list, not a feasibility classification.
 
 [Rank 16 at ordinary order 14](../Line-graph-signature/rank-sixteen-ordinary-fourteen.md) now holds at every chain length in the loop-only case. The independent exact replay checked the three smaller-rank catalogs and all 12,325 reconstructed labeled parents. Only loop-only short-chain assignments at ordinary orders 16 and 18 remain outside these proofs.
+
+[Two analytic order-18 cases](../Line-graph-signature/rank-sixteen-ordinary-eighteen-subclasses.md) also have seven-edge acyclic matchings: a unit graph with a doubled bundle of lengths (0,1) or (0,2), or a Hamiltonian unit graph of girth at least five. Other short-chain cases at orders 16 and 18 remain outside these proofs.
