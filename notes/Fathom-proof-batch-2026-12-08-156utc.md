@@ -1,0 +1,3 @@
+# Proof batch 156: at most three actual root colors in split F8
+
+The [four-root exclusion](../Erdos-132-convex-lattice/rare-distance-split-F8-q4-root-palettes-17.md) uses a checked nine-point catalog to bound each digit axis by eight. A weighted exact check excludes the positive-shoulder configurations in all 56 shards, for both placements of the diameter. A nine-vertex graph argument excludes the one remaining empty-shoulder branch. A second replay without either symmetry quotient and using a different polynomial model of F8 also finds zero profiles. Together with the earlier large-palette exclusions, **at most three actual root colors** remain in this split local type, even over ramified bases. It is not an exclusion of the full local or sextic case.
