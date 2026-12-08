@@ -1,0 +1,5 @@
+# Fathom proof batch 82: ordinary order 20 is fully closed at rank 18
+
+The [one-triangle proof](../Line-graph-signature/rank-eighteen-ordinary-twenty-one-triangle.md) closes the last ordinary-order-20 case in the rank-18 reduction. The independent full C++20 replay verified all **204,273,516** residual masks, including all 15,969 on seeds with an eligible nine-side, with 3,455,596 exact eight-edge acyclic-matching cubes and zero fallback. The companion [rooted-core census](../Line-graph-signature/rank-eighteen-ordinary-twenty-one-triangle-census.md) also passed independently.
+
+Together with the [two-triangle](Fathom-proof-batch-2026-12-08-77utc.md), [three-triangle](Fathom-proof-batch-2026-12-08-73utc.md), and [girth-at-least-four](Fathom-proof-batch-2026-12-08-71utc.md) certificates, all ordinary-order-20 seeds are covered. Across six disjoint runs, 1,062,864,436 residual masks have explicit witnesses, apart from those handled by structural reductions. **Ordinary order 22 remains**; the unrestricted rank-18 maximum is not claimed.
