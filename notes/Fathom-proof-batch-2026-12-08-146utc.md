@@ -1,0 +1,3 @@
+# Fathom proof review 146
+
+**Erdős–Pach #132, split dyadic residue F8.** [Six-root closure and exact weighted-board replay](../Erdos-132-convex-lattice/rare-distance-split-F8-six-frequent-fewer-residues-17.md). All twenty independent shards matched the asserted scope. The only 56 weighted profiles surviving the frequency and common-neighbor filters have too many mandatory diameter edges from square sites. Together with the previously verified large-palette and separate-residue branches, a hypothetical 17-point counterexample in this local type can have **at most five actual root colors**. This holds even when the base dyadic completion is ramified; five or fewer root colors, other local types, and the sextic problem remain open.
