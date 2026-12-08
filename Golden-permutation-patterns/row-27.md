@@ -32,7 +32,7 @@ Finally every candidate is identified uniquely by the circular insertion edge an
 
 ## Reproduction
 
-Use [verify_greedy_27.js](verify_greedy_27.js) with Node. The recorded score matrix was computed by the row-26 simultaneous insertion method, using the new parent. The independent circular support scorer replays selected matrix entries from scratch and checks every coefficient of the winning profile. Example commands:
+Use [verify_greedy_27.js](verify_greedy_27.js) with Node. The recorded score matrix was computed by the row-26 simultaneous insertion method, using the new parent. The independent circular support scorer reproduced all 702 matrix entries from scratch and checked every coefficient of the winning profile. Selective modes are also provided. Example commands:
 
 ~~~sh
 node verify_greedy_27.js audit
