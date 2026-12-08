@@ -51,7 +51,7 @@ assert s.cancel(num1*den0 - num0*den1) == 0
 Jscaled = s.cancel(Jx.subs({x: 1+r*h, z:r**2})/r)
 N,D = s.fraction(Jscaled)
 D0 = D.subs(r,0)
-assert D0 != 0
+assert D0.subs(h,1) != 0 and D0.subs(h,-1) != 0
 J0 = s.cancel(N.subs(r,0)/D0)
 assert s.cancel(J0 + 4*(h+1/h)) == 0
 
@@ -63,7 +63,7 @@ Dx = (1-t*x)*B+z*f+t/z
 a = -c
 dxscaled = s.cancel((a*Dx).subs({x:1+r*h,z:r**2})/r)
 DN,DD = s.fraction(dxscaled)
-assert DD.subs(r,0) != 0
+assert DD.subs({r:0,h:1}) != 0 and DD.subs({r:0,h:-1}) != 0
 D0 = s.cancel(DN.subs(r,0)/DD.subs(r,0))
 assert s.cancel(D0+4/h) == 0
 Q0 = s.cancel(J0-2*D0)
