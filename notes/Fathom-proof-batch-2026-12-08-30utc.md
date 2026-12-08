@@ -2,7 +2,7 @@
 
 ## Erdős–Pach #132
 
-**Computer-assisted theorem.** No 17-point configuration with at most eight distinct distances has eight points on one circle. Equivalently, any 17-point counterexample to the conjectured lower bound of nine distances must have at most seven points on each circle. This does not settle the unrestricted 17-point problem.
+**Computer-assisted theorem.** If a 17-point planar configuration has eight points on one circle, then it has two distinct distances each occurring on between 1 and 17 unordered pairs. Equivalently, any 17-point counterexample to the [rare-distance conjecture](https://www.erdosproblems.com/132) must have at most seven points on each circle. This does not settle the unrestricted 17-point problem.
 
 - [Main theorem and universal angular relations](../Erdos-132-grid/eight-universal-relations.md)
 - [Weighted rank-one classification](../Erdos-132-grid/eight-infinite-angular-structure.md)
