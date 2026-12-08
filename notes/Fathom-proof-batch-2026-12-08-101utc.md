@@ -1,0 +1,3 @@
+# Fathom proof review 101
+
+**OEIS A245212, exactly three odd prime factors.** [Proof and exact replay](../A245212/v2-eighteen-p19.md). No member has dyadic exponent exactly 18 and smallest odd prime 19. The residue-scaled branch reduction leaves 21,922 supports; an independently repeated exact replay asserts all five slices, including 9,167,328 negative-branch ceiling runs, 7,299,774 positive mixed pairs and 483 terminal inverse tests, with no equality. This closes only the resonant p=19 class, not the other possible smallest primes at dyadic exponent 18. The established divisibility threshold does not change.
