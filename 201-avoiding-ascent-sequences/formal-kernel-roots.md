@@ -10,7 +10,9 @@ This is the next Lean step for [A202062](README.md), the 201-avoiding ascent-seq
 | [KernelRootBoundary.lean](KernelRootBoundary.lean) | At y ≠ 0,1 the actual generating function satisfies the checked boundary equation at **both** of those formal roots. All cancellations take place in the formal-series ring; no Laurent-series division is used. |
 | [FormalCriticalSelection.lean](FormalCriticalSelection.lean) | Abstract critical-point lemmas: guarded lifting for a scaled derivative of shape 4−4s²+r·rem, and a square-identity implication at a critical point with unit derivative of the squared factor. |
 
-**Remaining gap.** The critical-point lemmas do not yet instantiate the actual rescaled expressions or identify the resulting counting branch with the scalar transform. This adds formal root and boundary stages, not a full formal derivation of the target recurrence from the counts.
+[InvariantPeeling.lean](InvariantPeeling.lean) adds the constant-in-x theorem: any ordinary series with rational polynomial coefficients whose evaluations agree on both formal roots for every rational parameter other than 0 and 1 is independent of x. It proves polynomial separation by synthetic division within Lean; separation is not an extra assumption. A Laurent expression may use this criterion once a fixed shift in z puts it in the required coefficient form.
+
+**Remaining gap.** The specific counting invariant must still be shown to have the required polynomial coefficients after normalization and to agree on both formal roots. The critical-point lemmas do not yet instantiate the actual rescaled expressions or identify the resulting counting branch with the scalar transform. This adds formal root and boundary stages, not a full formal derivation of the target recurrence from the counts.
 
 ## Replay
 
@@ -18,9 +20,9 @@ Use standard-library Lean 4.24.0 from this directory:
 
 ~~~sh
 export LEAN_PATH=.
-for module in CountingTree CountingKernel KernelBoundary GenericSeries FormalSubstitution KernelRoots KernelRootBoundary FormalCriticalSelection; do
+for module in CountingTree CountingKernel KernelBoundary GenericSeries FormalSubstitution KernelRoots KernelRootBoundary FormalCriticalSelection InvariantPeeling; do
   lean -o "$module.olean" "$module.lean" || exit 1
 done
 ~~~
 
-The unchanged CountingTree, CountingKernel, and KernelBoundary modules from the 09 UTC review branch are included to make the replay standalone. All eight modules were compiled independently; the reported theorem audits use only standard axioms, with no sorry.
+The unchanged CountingTree, CountingKernel, and KernelBoundary modules from the 09 UTC review branch are included to make the replay standalone. All nine modules were compiled independently; the reported theorem audits use only standard axioms, with no sorry.
