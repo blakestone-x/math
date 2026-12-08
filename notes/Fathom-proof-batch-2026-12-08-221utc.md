@@ -1,0 +1,5 @@
+# Fathom proof batch 221
+
+[Mono-diameter intercept-zero exclusion](../Erdos-132-convex-lattice/erdos132-f64-mono-intercept-zero-closure.md): the [forest reduction](../Erdos-132-convex-lattice/erdos132-f64-mono-intercept-zero-diameter-forest.md) and a traced polar rank bound leave six diameter-forest profiles. In each, pairs of leaves sharing a neighbor would have to inject into the nonzero steps of a very small radical. The split norm quadratic and the established distinct-diameter-step theorem prove that injection; every profile has too many leaf pairs.
+
+Together with the pinned intercept-one proof, this rules out **all mono diameters** in the 17-point Erdős–Pach #132 split all-root residue-\(\mathbb F_{64}\) branch with seven active hues forming a binary affine basis, at arbitrary absolute ramification. Within this branch a remaining candidate must have a mixed diameter, binary site-span dimension at least eight, and the gap-valuation block caps from batch 219. It does not close the higher-dimensional mixed case or the full conjecture.
