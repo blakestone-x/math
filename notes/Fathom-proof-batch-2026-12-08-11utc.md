@@ -10,3 +10,5 @@
 The [preceding review batch](https://github.com/blakestone-x/math/blob/495fec7f8ccd520b7280df43dfd01b284e1270a0/notes/Fathom-proof-batch-2026-12-08-10utc.md) contains the finite algebraic reduction for symmetric Erdős anchors and the formal kernel-root/invariant groundwork. These are results for review, not claims of independent refereeing or priority.
 
 The [updated 10 UTC batch](https://github.com/blakestone-x/math/blob/c556f04941d40e43ae581a25768d91456a599592/notes/Fathom-proof-batch-2026-12-08-10utc.md) further sharpens the symmetric Erdős degree bound to 12 and verifies the direct A202062 pole normalization steps.
+
+The [complete normalized counting invariant](https://github.com/blakestone-x/math/blob/3fa1dfc9f6e723d566eab217bd884fb40fc89c32/201-avoiding-ascent-sequences/normalized-invariant.md) is now constant in Lean, with the actual denominator-cleared quadratic identity. Critical-value selection and the final scalar link remain open. This supersedes the earlier normalization-only scope in the table.
