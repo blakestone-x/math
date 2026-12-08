@@ -1,5 +1,9 @@
 # Math proof batch for review · 2026-12-08, 14 UTC
 
+## Erdős–Pach: every repeated-distance four-point line is settled
+
+[The exact five-length classification](../Erdos-132-grid/four-five-line-geometry.md) rejects all 214 remaining fibers. Combined with the symmetric proof and the known nonsymmetric four-length case, any 17-point counterexample with four points on a line must have all six pairwise distances among those four distinct. The six-length case has a finite algebraic reduction, not a complete exclusion.
+
 [Prior batch](https://github.com/blakestone-x/math/blob/731172aa34602cd2b1bdffbd0dd1bbe61cc64e0b/notes/Fathom-proof-batch-2026-12-08-13utc.md): the full symmetric Erdős–Pach case, Wiesner's exact binary valuation at the original exponents, and Krizek's effective finite reduction.
 
 [Arbitrary odd exponent differences and the exact tied valuation](../Franel-dyadic-transfer/exponent-isometry.md): on a binary dyadic row, the 2-adic order of the difference of the power sums for two odd exponents is exactly 3q−3 plus the 2-adic order of the exponent difference. At the potentially cancelling order this gives a unique 2-adic root and an exact digit-lifting formula for every odd multiplier, not just the original exponent family. Lean checks the finite bases; the infinite isometry is proved in the manuscript.
@@ -20,3 +24,7 @@
 - [Krizek's low-exponent subfamilies](../A245212/low-exponents.md): no solution of the second divisor identity is of the form \(2^ap^bq^c\) with distinct odd primes \(p<q\) when \(b\le4\) or \(c\le5\). Analytic cutoffs plus exact filters prove the exhaustive exclusion. The remaining oriented patterns are still open.
 - [Uniform Lean proof for four dyadic rows](../Franel-dyadic-transfer/uniform-small-rows.md): every pair of unequal positive odd exponents at \(q=2,3,4,5\) now has the exact valuation theorem in Lean, not just numerical residue certificates. The all-row proof remains mathematical for \(q\ge6\).
 - [Hamiltonian 23-vertex unit graphs](../Line-graph-signature/rank-sixteen-hamiltonian-23.md): a weighted cycle check proves the rank-16 upper bound on the girth-at-least-five Hamiltonian subclass at ordinary order 16, complementing the order-18 result. This does not establish the unrestricted maximum.
+
+[Four-port square reductions](../Line-graph-signature/rank-sixteen-square-ports.md) settle 246 of 255 local subdivision masks in the remaining rank-16 seed class. The nine failures are limitations of this transfer, not counterexamples.
+
+[A ternary translation theorem at even shifts](../Shallit-Hankel/even-shift-translate.md) isolates a precise Pagoda-kernel obstruction for the three-symbol precursor. [Independent recoding checks](../Shallit-Hankel/recoding-obstructions.md) exclude all pair merges of the published four-letter candidate and all but 42 recodings of the eight-letter word into at most three letters. The smaller-alphabet existence question remains open.
