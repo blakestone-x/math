@@ -32,3 +32,9 @@ The [polynomial-series jets](../201-avoiding-ascent-sequences/PolynomialJets.lea
 The [actual selected small critical values](../201-avoiding-ascent-sequences/CriticalRoots.lean) now satisfy the differentiated counting square in Lean, have leading terms −8 and +8 after normalization, and sum to zero exactly. This completes concrete local value selection. The critical-value cubic, exceptional-value selection and algebraic transfer to the scalar recurrence remain to be formalized.
 
 [The exact scalar transform](../201-avoiding-ascent-sequences/ExceptionalScalar.lean) is now proved in Lean from the cleared critical-value sum, the exceptional torsion and value certificate, and the original counting coefficients. This verifies the remaining rational algebra conditional on that sum. Proving the actual three values are roots of the common cubic remains separate.
+
+## Degree-three bound and the first cubic radius reductions
+
+- [The independently replayed degree-three bound](../Erdos-132-grid/symmetric-four-degree3.md) excludes quartic symmetric gap ratios. In addition to the two-sum and seven-color checks, the exact three-sum scan examined 4,290,617 candidate spaces with no quartic guard, and exact geometry rejected all 943 generic quartic fibers. No classification of the remaining ratios is claimed.
+- [Cubic radius projections](../Erdos-132-grid/symmetric-cubic-radius-projections.md) give an explicit necessary candidate index for two scoped branches. Outside the four low-color exceptions, the nonfinite branch has one candidate, while the full-rank, two-sum exceptional-radius branch has 32 retained candidates. The independently replayed list is not evidence of geometric feasibility.
+- [Fixed-coordinate (1:2:1) counts](../Erdos-132-grid/symmetric-ratio-two-counts.md): 133, 17, and 1 at sizes 17, 18, and 19.
