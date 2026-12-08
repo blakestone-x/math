@@ -1,0 +1,3 @@
+# Proof batch 164: two different equilateral-triangle lengths forced in a split F64 branch
+
+In the split unramified residue-F64, all-root scalar-F8 branch of Erdős–Pach #132, the [finite check](../Erdos-132-convex-lattice/erdos132-f64-norm-two-mono-triangle-hues.md) forces monochromatic equilateral triangles at **two distinct actual lengths**. Both Frobenius classes of a putative single triangle hue fail: 187,627 recursive nodes in the exact replay, with no support reaching 17. The earlier Gram-class and ramification consequence still applies. This is an additional constraint, not an exclusion of the entire branch.
