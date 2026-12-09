@@ -1,0 +1,20 @@
+"use strict";
+const ce=(a)=>Math.ceil(5*a/19), mn={2:14,3:13,4:12,5:11};
+function fails(O,D,S,Q,delta,threshold) {
+ const out=[];
+ for(let b=2;b<=D-2;b++)for(let o=mn[b]||6;o<=O-(mn[D-b]||6);o++)
+ for(let s=0;s<=S;s++)for(let q=0;q<=Q;q++){
+  const p=O-o,t=S-s,c=D-b,w=Q-q;
+  if((o-b)%2||(p-c)%2||(o-s)%2||(p-t)%2||s>o||t>p||(q&&s<8)||(w&&t<8)||(3*o-b)/2<o||(3*p-c)/2<p)continue;
+  const a=o+(3*s+b)/2-1+delta*q, z=p+(3*t+c)/2-1+delta*w;
+  if(ce(a)+ce(z)<threshold)out.push([[o,b,s,q,a],[p,c,t,w,z]].sort((x,y)=>x[4]-y[4]).map(x=>x.join(",")).join(" : "));
+ }
+ return [...new Set(out)].sort();
+}
+const result={
+ d1t0: fails(34,4,16,1,-5,15),
+ d3t2: fails(34,6,16,1,-2,16),
+ d3t3OneOrdinaryTree: fails(32,6,16,0,0,16),
+ d3t3TwoOrdinaryTree: fails(31,5,17,0,0,16)
+};
+console.log(JSON.stringify(result,null,2));
