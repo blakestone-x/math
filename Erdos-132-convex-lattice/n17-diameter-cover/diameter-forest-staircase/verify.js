@@ -41,7 +41,7 @@ function run(){
   function rec(w){
    if(w.length===m-1){
     const A=forest(w);
-    if(A.length>17||A.some(a=>a.length>3))return;
+    if(A.length>15||A.some(a=>a.length>3))return;
     const nu=match(A);if(nu<4)return;
     raw.add(w);const r=canonical(w);if(orb.has(r))return;
     orb.add(r);

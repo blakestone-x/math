@@ -2,9 +2,9 @@
 
 ## Scope and result
 
-Let \(X\) be a hypothetical 17-point counterexample to the first question in [Erdős–Pach #132](https://www.erdosproblems.com/132): at most one realized distance has multiplicity at most 17. Normalize the diameter to 1. Assume the diameter graph is a forest, with maximum degree at most three for the numerical ledger below. The [diameter-cover obstruction](../README.md) gives \(\tau\ge4\) and exactly seven common distances, each occurring at least 18 times, besides diameter 1. Hence the number \(m\) of diameter edges lies in \([4,10]\). Let \(E\) be the set of their endpoints. Then \(s=|E|=m+k\), where \(k\) is the number of nontrivial components, and \(s\ge8\) by bipartite matching–cover duality.
+Let \(X\) be a hypothetical 17-point counterexample to the first question in [Erdős–Pach #132](https://www.erdosproblems.com/132): at most one realized distance has multiplicity at most 17. Normalize the diameter to 1. Assume the diameter graph is a forest, with maximum degree at most three for the numerical ledger below. The endpoint spectrum and finite-completion results apply whenever there are at least eight diameter endpoints, independently of the forest or degree assumptions. The [diameter-cover obstruction](../README.md) gives \(\tau\ge4\) and exactly seven common distances, each occurring at least 18 times, besides diameter 1. Hence the number \(m\) of diameter edges lies in \([4,10]\). Let \(E\) be the set of their endpoints. Then \(s=|E|=m+k\), where \(k\) is the number of nontrivial components, and \(s\ge8\) by bipartite matching–cover duality.
 
-Every such configuration has an ordered diameter word, with successive steps advancing the first endpoint, the second endpoint, or both. A finite ledger gives **1,482 necessary word orbits** after the elementary degree, order, and cover filters. A gap in a component is the angularization of a common distance, with all component gaps together summing to strictly less than \(\pi\). The same angularization gives further strict inequalities between same-chain chords and prescribed gaps. Moreover, once the coordinates of \(E\) are fixed, a finite construction recovers a superset of all possible remaining points **without first knowing the seven common lengths**. The word count is not a geometric classification, and this does not exclude the forest branch.
+Every such configuration has an ordered diameter word, with successive steps advancing the first endpoint, the second endpoint, or both. A finite ledger gives **1,352 necessary word orbits** after the elementary degree, order, and cover filters. A gap in a component is the angularization of a common distance, with all component gaps together summing to strictly less than \(\pi\). The same angularization gives further strict inequalities between same-chain chords and prescribed gaps. Moreover, once the coordinates of \(E\) are fixed, a finite construction recovers a superset of all possible remaining points **without first knowing the seven common lengths**. The word count is not a geometric classification, and this does not exclude the forest branch.
 
 ## 1. A projective seam
 
@@ -26,7 +26,11 @@ Changing the seam into the angular interval between two successive component blo
 \]
 where the bar swaps \(L,R\), since the relocated block has its edge directions translated by \(\pi\) and both endpoint roles exchanged. After \(k\) moves this swaps all \(L,R\); after \(2k\) it restores the word. Reversing the word via a reflection is also allowed. The verifier uses the lexicographically least word among these shifts and their reversals.
 
-The verifier traverses the \(3^{m-1}\) strings, rejects endpoint count above 17 or degree above three, and computes maximum matching size by greedy leaf deletion (a maximum matching can be adjusted to contain the leaf's edge, then remove both endpoints). Remove words with maximum matching below four, equivalently cover below four by König's theorem. This gives:
+The verifier traverses the \(3^{m-1}\) strings, rejects endpoint count above 15 (see the next paragraph) or degree above three, and computes maximum matching size by greedy leaf deletion (a maximum matching can be adjusted to contain the leaf's edge, then remove both endpoints). Remove words with maximum matching below four, equivalently cover below four by König's theorem. This gives the table below. The endpoint order cap follows from the convex endpoint spectrum bound, which does not require the diameter graph to be a forest: if \(s=|E|\ge8\), then
+\[
+|d(E)|\ge \lfloor s/2\rfloor+1.
+\]
+Indeed \(E\) is the vertex set of a strictly convex \(s\)-gon. [Erdős–Fishburn, Lemma 2](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Erdos2.pdf) gives at least \(\lfloor s/2\rfloor\) distances; equality at these orders forces a regular polygon, or for even \(s\) a regular \((s+1)\)-gon minus one vertex. Either case puts at least eight points on a circle, contrary to the [eight-cocircular theorem](../eight-circle-reductions.md). As \(X\) determines exactly eight distances, \(s\le15\). Thus the endpoint spectrum bound caps the order in both cyclic and acyclic diameter branches. At \(s=9\) there are at least six endpoint distances: Lemma 2(vi) of the same paper makes a convex nine-gon with five distances a regular decagon minus one vertex or a regular eleven-gon minus two vertices, again impossible by the eight-cocircular theorem.
 
 | \(m\) | Ordered words | Word orbits |
 |---:|---:|---:|
@@ -34,10 +38,10 @@ The verifier traverses the \(3^{m-1}\) strings, rejects endpoint count above 17 
 |5|15|3|
 |6|105|14|
 |7|463|51|
-|8|1,545|145|
-|9|4,542|373|
-|10|12,750|895|
-|Total|19,421|1,482|
+|8|1,544|144|
+|9|4,414|364|
+|10|10,232|775|
+|Total|16,774|1,352|
 
 No realizability assertion is used or made by this verifier. Run `node verify.js` to reproduce the finer split of these counts by component count, matching number, and number of degree-three vertices.
 
@@ -59,24 +63,16 @@ For each component choose a translation and an initial unit vector; then the wor
 
 ## 4. Finite recovery of all isolated vertices over a fixed endpoint geometry
 
-Write \(\Lambda\subset(0,1)\) for the common **squared** lengths already occurring between endpoints in \(E\). Call a common squared length hidden if it is not in \(\Lambda\), and let their number be \(q\). Since all hidden lengths occur at least 18 times and every realizing pair touches \(X\setminus E\),
+The construction in this section does not require acyclicity or a degree bound. Write \(\Lambda\subset(0,1)\) for the common **squared** lengths already occurring between endpoints in \(E\). Call a common squared length hidden if it is not in \(\Lambda\), and let their number be \(q\). Since all hidden lengths occur at least 18 times and every realizing pair touches \(X\setminus E\), the endpoint spectrum bound gives
 \[
-q\le \left\lfloor\frac{136-\binom{s}{2}}{18}\right\rfloor,\qquad q\le4.
+q\le
+\min\left\{7-\lfloor s/2\rfloor,\ \left\lfloor\frac{136-\binom{s}{2}}{18}\right\rfloor\right\}.
 \]
-The latter inequality follows from [Erdős–Fishburn, Theorem 1](https://doi.org/10.1016/0012-365x(95)00153-n): at most seven planar points determine at most three distances. Thus \(E\) has at least four distances, including diameter, and \(|\Lambda|\ge3\). No pair joining an isolated vertex to any endpoint can have length 1.
+In particular \(q\le3\) already at \(s=8\), and the strengthened nine-gon bound gives \(q\le2\) at \(s=9\). A point of \(X\setminus E\) has no diameter distances, so its distances to \(E\) are either known in \(\Lambda\) or hidden.
 
-Construct a pool \(F\) over the fixed \(E\) from:
-* intersections of two circles whose centers are distinct points of \(E\) and whose squared radii lie in \(\Lambda\);
-* intersections of a circle of this kind with a perpendicular bisector of two distinct points of \(E\);
-* circumcenters of triples of \(E\), and point intersections of two distinct nonparallel perpendicular bisectors of pairs of \(E\).
+If \(s=8\), either there are two known radii or at least seven hidden incidences. In the former case use intersections of two circles with distinct centers in \(E\) and squared radii in \(\Lambda\); in the latter case one hidden radius occurs at least three times, so use circumcenters of triples of \(E\). These points form a finite pool independent of the hidden values. For \(s=8\), in particular, four pairwise disjoint diameter edges cannot have only four total endpoint distances. The potentially continuous reflection-axis fallback (four hidden values each used twice and no known value) is unnecessary, as it would require \(q=4\).
 
-These are finite sets. An isolated vertex with two known radii lies in \(F\). One with exactly one known radius lies on the corresponding circle and also a hidden bisector by pigeonhole (\(s-1>q\)). One with no known radii belongs to a circumcenter whenever three of its hidden radii agree. In particular \(F\) suffices when \(s\ge9>2q\). When \(s\ge11\) a different pool can be used, since \(s>2+2q\): from three anchors one can use either three known radii (two subtracted circle equations with an invertible matrix) or three equal hidden radii. At \(s\ge16\) there are fewer than 18 pairs touching the complement, hence no hidden radius at all; a single noncollinear triple gives at most \(7^3\) candidate positions.
-
-The only remaining possibility is \(s=8,q=4\) with zero known radii and each hidden radius realized exactly twice from the point to \(E\). Four disjoint pairs of endpoints then give four bisectors through the point. Unless these bisectors coincide, two are distinct and nonparallel, so the point is already in \(F\). If they do coincide, the common line is a reflection symmetry axis of \(E\).
-
-There is at most one reflection axis in the present application. Every axis of \(E\) passes through its centroid, which is not in \(E\) since the points are extreme. Two distinct axes would give a nonidentity rotation preserving \(E\). Every point orbit then has its full order, so this order divides eight and is even. A power of the rotation is central inversion. For a centrally symmetric diameter-one set \(E\), the greatest centered radius is \(1/2\) (take the diametral upper bound and a most distant antipodal pair). All its diameter endpoints lie at that radius by the equality case of the triangle inequality. Here every point of \(E\) is a diameter endpoint, so \(E\) would place eight points on one circle, excluded by the [eight-cocircular theorem](../eight-circle-reductions.md).
-
-On a single possible axis the exceptional added points have one fixed common value of \(\sum_{v\in E}|P-v|^2\), namely twice the sum of the four hidden squared lengths. The sum is a quadratic in the coordinate along the axis with leading coefficient 8, so any actual completion has at most two exceptional points. At most \(16+15=31\) unordered pairs of \(X\) touch them, whereas all four hidden lengths together require at least 72 pairs. Thus at least one true hidden squared length occurs between distinct points of \(E\cup F\). Compute the finite superset of these lengths by taking all squared distances in \((0,1)\setminus\Lambda\) amongst \(E\cup F\). Each exceptional point has this true hidden radius to some anchor, so is obtained by intersecting the single axis with a circle centered at a point of \(E\) of one of these finite squared radii. Adding those intersections to \(F\) completes the construction. This argument does not numerically specify any hidden radii and does not substitute a sample for the full extension.
+If \(s\ge9\), then \(s>2+2q\), so there are either three known radii or three equal hidden radii. The three selected endpoint anchors are noncollinear. In the known case subtract two of the three circle equations from the third to obtain an invertible linear system for the point; in the hidden case the point is their circumcenter. This again gives a finite construction independent of hidden values. At \(s=14,15\) there are no hidden lengths, so a single fixed noncollinear triple gives at most \(7^3\) positions.
 
 As further exact filters, endpoint multiplicities \(h_j\) of the seven common squared lengths (zero for a hidden label) must satisfy
 \[
@@ -86,4 +82,4 @@ Every complete common multiplicity lies between 18 and \(28-m\), since the diame
 
 ## Scope of the residual
 
-The continuous geometry of the ordered diameter endpoints is still unresolved. Fixing it makes the extension completely finite; the uncolored word ledger and angular relations do not solve its remaining parameter regions. The cited eight-cocircular result is only used to handle the possible second reflection axis in the \(s=8\) completion. The ordered direction argument and angular bounds apply to arbitrary planar diameter forests, regardless of maximum degree.
+The continuous geometry of the ordered diameter endpoints is still unresolved. Fixing it makes the extension completely finite; the uncolored word ledger and angular relations do not solve its remaining parameter regions. The cited eight-cocircular result gives the strict endpoint spectrum bound and simplifies finite completion; these two statements are valid even in the presence of diameter cycles. The ordered direction argument and angular bounds apply to arbitrary planar diameter forests, regardless of maximum degree.
