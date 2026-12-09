@@ -9,4 +9,6 @@ The exact proof packets exclude:
 * [Four order-two cosets](eight-circle-order-two/README.md). The quotient angle differences force a four-term progression, an order-eight antipodal transversal, or one of two one-angle configurations; all permit fewer than nine points off the circle.
 * [Three triangle cosets with one hole](eight-circle-three-triangle/README.md). At most two off-circle points are possible.
 
-Only the case with trivial angle-difference stabilizer remains for eight anchors. The full 17-point problem remains open.
+* In the trivial-stabilizer case, the [critical size-fifteen proof](eight-circle-aperiodic-critical/README.md) excludes |A−A|=15.
+
+Only the case with trivial angle-difference stabilizer and |A−A| equal to sixteen or seventeen remains for eight anchors. The full 17-point problem remains open.
