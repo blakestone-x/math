@@ -27,4 +27,4 @@ Each entry below lists the coefficients in order `1,x,x²,x³`. To reproduce the
 
 Only positive `t` with index 0 omitted survives. The first remaining gap then gives `t=1`, making `P=v_0`, not a new point. The center genuinely works: its distances to the vertices are all 1, and a unit chord on the unit circle would require angular separation π/3, not a multiple of 2π/15. This proves the lemma.
 
-For the earlier two-point obstruction, see the [diameter-cover notes](../README.md).
+For the earlier two-point obstruction, see the [diameter-cover notes](README.md).
