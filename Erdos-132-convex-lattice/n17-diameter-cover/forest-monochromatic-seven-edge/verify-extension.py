@@ -74,7 +74,16 @@ def finite(w,f,labels):
                 for l,m,n in itertools.chain(itertools.product(L,repeat=3),[(0,0,0)] if hidden else []):
                     e=m-l-norm(v)+norm(u); g=n-l-norm(z)+norm(u)
                     q=((D*e-B*g)*inv%p,(A*g-C*e)*inv%p)
-                    if q in Q:continue
+                    if q in Q:
+                        if hidden:
+                            if l and dif(q,u)!=l:
+                                print("AUDIT shifted base recipe",p,a,ids,l,m,n,q)
+                                continue
+                            r,s,t=((LM[j] for j in (l,m,n)) if l else (P(0),P(0),P(0)))
+                            E=s-r-tnorm(tv)+tnorm(tu);G=t-r-tnorm(tz)+tnorm(tu)
+                            vq=(((tD*E-tB*G)*tinv).rem(f),((tA*G-tC*E)*tinv).rem(f))
+                            assert vq==S[Q.index(q)]
+                        continue
                     vals={dif(q,vv) for vv in Q}
                     # The residue of a hidden length can be 0, 4, or an old value.
                     if len(vals-L)>hidden:continue
