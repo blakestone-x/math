@@ -1,0 +1,22 @@
+# Cyclic six-edge-connectivity: the remaining excess-five case
+
+**Theorem.** Under the assumptions of the [direct small-excess theorem](small-excess.md), the matching bound also holds at \(t=0,j=5\). Thus all excess \(j\le5\) is covered, for every exposure count and without a lower-rank hypothesis. This does not remove restrictions for larger excess.
+
+Here \(t\) is the maximum number of exposed ordinaries among maximum matchings, and \(j\) the number of exposed subdivision units in such a matching. Use the [full-component model](README.md): an overfull marked component uses one ordinary–unit pair per ordinary and contributes \(e-v\) exposed units. It need not retain a **connected** spanning unicycle for this purpose: a spanning union of unicycles, one per retained connected component, yields exactly the same maximum matching size and ordinary exposure. Marked tree components and their matching roots stay unchanged.
+
+Let \(L\) be the five ordinary links whose units are omitted in our chosen maximum matching. The residual \(J=K-L\) is connected for any such choice in which every endpoint of any link of \(L\) belongs to a retained marked unicycle's component. Otherwise each proper component of \(J\) would contain an endpoint of a link in \(L\), because \(K\) is connected; that endpoint is connected to a retained cycle. Two cyclic sides could then be separated by at most five ordinary links, a contradiction.
+
+The connected calculation of the [small-excess packet](small-excess.md#connected-residual) applies to this residual: projection ignores omitted units, and the cut-incidence formula needs no bypass assumption once connectedness is known. If there is an obstruction then \(F\equiv1\pmod2\), \(F\ge3\), and
+\[
+ 2F=2j_{\rm cross}+\sum_i(2+2p_i-b_i)
+     \le 10-2p,\qquad F\le p+1.
+\]
+Use an inclusion-minimal maximizing cut set \(X\); a nontrivial maximizing partition of connected \(J\) has all parts odd. These inequalities force \(F=3,p=k=2,|X|=1,j_{\rm cross}=5\), and the two part cuts in \(K\) are both six. Thus the hypothetical cyclic six-cut consists of all five links of \(L\) and one retained link.
+
+Every cyclic six-cut is a matching of ordinary edges. If a vertex on one shore had at least two crossing links, its degree inside that shore would be at most one. Moving it to the opposite shore would preserve a cycle in each shore and decrease the cut size, impossible.
+
+If at least two full marked components have positive excess, choose an ordinary spanning unicycle in each. If an erased edge crosses the hypothetical six-cut, its retained marked component supplies a further crossing link. Distinct full marked components yield distinct further links. The cut would contain at least the five erased links and two retained links, impossible.
+
+If there is only one overfull full marked component \(H\), it has cycle rank six. We choose \(L\) to contain two adjacent links, which precludes the hypothetical six-cut. Here is the needed elementary fact: a connected subcubic graph of cycle rank at least three admits deletion of two adjacent edges leaving every connected component cyclic. Decompose it into its bridge blocks. If a bridgeless block has rank at least two, some vertex has internal degree three. A subcubic bridgeless block cannot have a cut vertex, so deleting two of that vertex's incident block links leaves the block connected. The original graph remains connected, and its rank drops by two, leaving a cycle. Otherwise all cyclic blocks are simple cycles. In the minimal subtree of the bridge-block tree joining the cyclic blocks, if a cyclic block is internal, delete one incident bridge toward a cyclic side and one cycle edge at its endpoint in that block; the cycle becomes a path still attached toward another cyclic side. Both resulting components are cyclic. If every cyclic block is a leaf of that subtree, a singleton branch vertex joins at least three cyclic sides. Delete two of its incident bridges; all three resulting components contain a cycle. These cases prove the fact.
+
+After the two adjacent deletions, retain a spanning unicycle in each remaining cyclic component of \(H\). This leaves exactly \(v(H)\) marked units used, and the full set of five omitted links includes the adjacent pair. All omitted-link endpoints still lie in retained cyclic components, so \(J\) is connected as above. Its obstruction would have to contain the adjacent pair in a cyclic six-cut, which is impossible. This proves the bound for \(t=0,j=5\).
