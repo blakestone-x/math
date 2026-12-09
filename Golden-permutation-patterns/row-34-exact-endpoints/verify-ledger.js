@@ -1,0 +1,12 @@
+const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const raw=fs.readFileSync(process.argv[2]);
+assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'3ed33c0b10ca43a3bc0418da1d42188315ab73b03344b4c2196abf8c4f61c55a');
+const t=raw.toString().trim().split('\n').map(l=>l.trim().split(/\s+/).map(Number));
+assert.equal(t.length,1122);assert.equal(new Set(t.map(([c,s])=>c+'/'+s)).size,1122);
+const corrections={'13/3':13153148869,'13/0':13014986611,'12/33':13014986611};
+const out=t.map(([c,s,e,u])=>{assert(c>=0&&c<33&&s>=0&&s<=33&&e===(c+s)%33);return [c,s,e,Math.min(u,corrections[c+'/'+s]??Infinity)];});
+const old=13166277450, incumbent=13184901083;
+assert.equal(out.filter(a=>a[3]<old).length,686);
+assert.equal(out.filter(a=>a[3]<incumbent).length,718);
+assert.deepEqual(Array.from({length:33},(_,e)=>e).filter(e=>out.filter(a=>a[2]===e).every(a=>a[3]<incumbent)),[12,13,16,17]);
+console.log('new strict exclusions',out.filter(a=>a[3]>=old&&a[3]<incumbent).length,'retained',out.filter(a=>a[3]>=incumbent).length);
