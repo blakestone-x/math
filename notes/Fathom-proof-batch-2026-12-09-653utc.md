@@ -1,0 +1,7 @@
+# Fathom proof batch 653: all four-deficit diameter seven-cycles excluded at seventeen points
+
+* [Complete four-deficit seven-cycle proof](../Erdos-132-convex-lattice/n17-diameter-cover/c7-four-deficits-closure.md): the two final reflected collision checks close all eleven necessary comparisons and all three multiplicity profiles. Every four-deficit heptagon diameter trunk in an eight-distance set has total size at most sixteen. The already proved other cases leave only five or six distinct deficits for a possible diameter seven-cycle in the 17-point residual. [Both remaining angle counts require a deficit larger than π/5](../Erdos-132-convex-lattice/n17-diameter-cover/c7-five-six-deficit-aperture.md).
+* [Symmetric maximum-half pentagon with complete fixed-leaf palette](../Erdos-132-convex-lattice/n17-diameter-cover/c5-symmetric-maximum-fixed-leaf-full-palette-middle/README.md): the minimum-site exclusion and the two-middle-leaf exclusion together rule out the entire first-leaf full-palette sector at seventeen points under the residual assumptions. Initial palettes of at most seven remain.
+* [Coaxial square and translated rectangle](../Erdos-132-convex-lattice/n17-diameter-cover/coaxial-square-rectangle-diameter-matching/README.md): this four-disjoint-diameter subtype determines at least nine endpoint distances.
+
+All exact proof checkers and their deterministic receipts are included. No closure is claimed for the full Erdős–Pach problem. Review only.
