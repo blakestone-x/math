@@ -20,3 +20,7 @@ python3 -B verify.py --power 3 --rows 100
 python3 -B verify.py --power 4 --rows 80
 python3 -B check_edges.py
 ```
+
+## Stability lifts and weighted fibers
+
+The [stability-lift proof and exact verifier](stability-lift/README.md) show that two natural stronger stability lifts hold through row 12 and fail at row 13. This is not a failure of the original square conjecture. Through row 20 the proof also certifies simple negative roots for every nonnegative weight, a continuous family rather than just the ordinary weight-one rows.
