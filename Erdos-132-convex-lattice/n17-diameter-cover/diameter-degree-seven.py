@@ -102,7 +102,7 @@ def exact_norm(n,g,e,a,b):
    replay=dup_mul(replay,f,ZZ)
    if tuple(f) not in bad:allowed=dup_mul(allowed,f,ZZ)
  assert replay==src
- assert allowed[0]%P
+ assert allowed[0]%P and allowed[-1]%P
  return [x%P for x in reversed(allowed)]
 def run(B):
  n=max(B); Dp=sorted(set(y-x for x in B for y in B if x<y))
