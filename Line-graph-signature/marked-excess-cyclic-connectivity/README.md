@@ -45,3 +45,7 @@ Mark any 20 of the 21 links. The full marked graph is connected with v=14 and e=
 
 
 The [direct small-excess argument](small-excess.md) and the [excess-six completion](excess-six.md) cover up to six exposed units, at every even rank in cyclically six-edge-connected hosts, without requiring the connectivity-preserving lift. To reproduce the obstruction check directly, run `python verify-heawood.py | diff -u heawood-replay.txt -`. The script enumerates every cyclic cut of the Heawood incidence graph and each deleted-and-suppressed child, independently of the short Fano-plane proof.
+
+## Direct excess-seven theorem
+
+The [all-exposure excess-seven theorem](excess-seven.md) proves the acyclic-matching bound at every even represented rank through seven exposed subdivision units, without a lower-rank hypothesis. Its case proofs use a marked-link exchange and prescribed boundary ports.

@@ -13,3 +13,7 @@ The [mixed double-reveal exclusion](diameter-degree-four-d6-mixed-double-reveal.
 For equal angular gaps, [the two-old-incidence exclusion](diameter-degree-four-ap4-symmetric-two-old-radius.md) shows that a reflected crossing can reuse at most one old short chord at each endpoint. Combined with the all-novel exclusion, a reflected no-contact crossing at seventeen points must reuse exactly one.
 
 The [complete reflected equal-gap theorem](diameter-degree-four-ap4-symmetric-complete.md) now rules out all reflected AP4 crossings at seventeen points. Reflection pairs the two extreme contacts, so the zero- and double-contact results cover every reflected case. Asymmetric equal-gap crossings remain open.
+
+The [shared-label rigidity lemma](diameter-degree-four-ap4-shared-label-rigidity.md) rules out all-novel double contacts even without reflection. The [shifted-axis proof](diameter-degree-four-ap4-shifted-shared-label.md) strengthens the equal-gap result: every possible equal-gap true crossing at seventeen points shares at most two arc-incidence labels between endpoints.
+
+For six chords with exactly one contact, the [sole far reveal](diameter-degree-four-d6-one-contact-far-reveal.md) and [sole near reveal](diameter-degree-four-d6-one-contact-near-reveal.md) are both excluded when only the noncontact endpoint shows the novel label. Such a sole reveal must be interior. This does not exclude other one-contact or contact-free cases.
