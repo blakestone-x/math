@@ -6,7 +6,7 @@ Let K be simple connected bridgeless cubic on34 ordinary vertices of girth at le
 
 If there are no erased unit links between retained ordinary vertices, an ordinary component of order o and boundary δ with s retained units yields n=(o+s)/2, m_Q=(2o+s−δ)/2, where s≤o and s≡o mod2. Each retained internal subdivision or pendant matched unit at a deleted ordinary endpoint adds one edge before contraction. Write a=4n−m_Q−1=o+(3s+δ)/2−1 for the factor in Shi–Xu 5a/19. A clean suppression lowers a by three before restoration.
 
-For a local (7,12) quotient, the closed star of a degree-four vertex is a forest on five (triangle-free; improves ceiling four). For (9,16), choose the four independent neighbors I of a degree-four vertex. If the complement has an edge pq, I∪{p,q} is a forest because no I vertex can meet both p,q (triangle-free). Otherwise the complement is independent of size five and one more vertex yields a forest. This gives six, improving ceiling five, also after a clean suppression that preserved triangle-freeness and max degree≤4. For (8,12) with four OO and four OU pairs, use the previous literal matched-endpoint lemma in the [rank 30 two-shore argument](../rank30-o28-two-shore/README.md), giving six instead of five. Its only finite ingredient is the already frozen local Wagner check, and replacing the matching within a component of the selected endpoint expansion creates no cross connections.
+For a local (7,12) quotient, the closed star of a degree-four vertex is a forest on five (triangle-free; improves ceiling four). For (9,16), choose the four independent neighbors I of a degree-four vertex. If the complement has an edge pq, I∪{p,q} is a forest because no I vertex can meet both p,q (triangle-free). Otherwise the complement is independent of size five and one more vertex yields a forest. This gives six, improving ceiling five, also after a clean suppression that preserved triangle-freeness and max degree≤4. For (8,12) with a subcubic literal expansion of decorated girth at least seven, use the previous literal matched-endpoint lemma in the [rank 30 two-shore argument](../rank30-o28-two-shore/README.md), giving six instead of five. Its only finite ingredient is the already frozen local Wagner check, and replacing the matching within a component of the selected endpoint expansion creates no cross connections.
 
 ## Perfect matching
 
@@ -24,7 +24,7 @@ For c2 both cyclic, ordinary boundary pairs (2,5),(3,4) and order29 with s total
   ((13,3,1;15),(16,4,14;38));
   ((15,3,15;38),(14,4,0;15));
   ((17,3,11;34),(12,4,4;19)).
-These follow by testing even 2-shore orders 14,16,18 or odd 3-shore orders 13,15,17 with complementary shore order and unit parity. Each low side is (7,12), (9,16), or literal (8,12) with four OO; the local improvement gives at least fifteen. Restore y for sixteen. The restored pair has only one edge to the retained literal expansion, so this restoration works even after the local replacement matching.
+These follow by testing even 2-shore orders 14,16,18 or odd 3-shore orders 13,15,17 with complementary shore order and unit parity. Each low side is (7,12), (9,16), or literal (8,12) with four or five OO; the local improvement gives at least fifteen. Restore y for sixteen. The restored pair has only one edge to the retained literal expansion, so this restoration works even after the local replacement matching.
 
 ### Every OU vertex has at most one OO neighbor
 
