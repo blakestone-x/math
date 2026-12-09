@@ -76,4 +76,4 @@ No generic noncentral off-circle branch survives either. The computation is over
 
 ## Replay
 
-Run erdos132-n17-eight-aperiodic-sixteen-r18.js and erdos132-n17-eight-aperiodic-sixteen-endpoints.js with Node.js 16 or later. Both are package-free; the companion replay text files record the full row counts. This completes the size-sixteen aperiodic case only.
+Run [`r18.js`](r18.js) and [`endpoints.js`](endpoints.js) with Node.js 16 or later. Both are package-free; the companion replay text files record the full row counts. This completes the size-sixteen aperiodic case only.
