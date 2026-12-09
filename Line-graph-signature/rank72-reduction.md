@@ -1,0 +1,7 @@
+# Rank 72: structural reduction
+
+Apply the even-rank [structural reduction](rank56-reduction.md) with the [constructive rank-70 theorem](rank-seventy-exact-max.md). The cubic expansion has 142 vertices. Even/even bridge splits give signature at most 36, and the remaining non-loop-leaf bridge cases use coherent matchings from lower even loop-completed blocks. The loop-only case compresses to a simple connected bridgeless unit graph with \(O+2R=142\). At \(O=0\), take 35 acyclic matching pairs along 70 consecutive vertices of \(C_{71}\). Long chains and nonsimple ordinary seeds use the inherited two-rank reductions to rank 70.
+
+For a simple cubic seed \(R=71-O/2\), so \(R\le3O/2\) gives even \(36\le O\le142\). At \(O=36\) there is only one unmarked link, excluding a sterile triangle. The inherited lower-girth reductions use rank 70, while sterile-triangle absorption lowers ordinary order and preserves represented rank. Induction on ordinary order leaves ordinary girth at least six in each row. The bare-hexagon transfer and [universal marked-cycle transfer](universal-marked-cycle-transfer.md) handle a bare hexagon and positive reached excess where needed.
+
+For \(O\le68\), use the [cactus orientation theorem](rank64-o60/README.md), since \(R-O/2=71-O\ge3\). The intermediate rows are linked by the [exact theorem](rank-seventy-two-exact-max.md). At \(O\ge110\), \(R\le16\), so the [uniform sixteen-mark theorem](sixteen-mark-bound/README.md) applies at \(k=36\). The lifted 35-edge matching gives signature at most \(72-1-35=36\).
