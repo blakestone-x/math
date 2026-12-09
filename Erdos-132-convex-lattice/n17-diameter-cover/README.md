@@ -23,3 +23,5 @@ There are two justified exceptions to allowing all modular degeneracies. First, 
 Run `node check.js`. All 255 lattice rows and all three polygon types are excluded. The script also tests the regular 15-gon as an optional redundant two-point extension check. It uses only small integer arithmetic and tests necessary conditions, so it need not reconstruct any real point sets from finite-field solutions. The cited classification is an input, not replayed by this script.
 
 It follows that any 17-point counterexample has diameter vertex-cover number at least four, and in particular has between four and ten diametral pairs. Cases with larger covers are not decided here. Separately, [Dwij Mehta reports a Lean proof of the asymptotic question](https://github.com/dwijm12/erdos-132) without an explicit finite cutoff; that claimed result is not used in this argument and was not independently replayed here.
+
+Independently, the [eight-circle exclusion](eight-circle-reductions.md) now gives at most seven points on any circle in a 17-point counterexample. Neither restriction by itself settles the 17-point case.
