@@ -1,0 +1,11 @@
+# Rank 60: ordinary orders 68 and 70
+
+Let K be a simple connected bridgeless cubic graph of ordinary girth at least six. Subdividing 25 distinct links at ordinary order 68, or 24 at order 70, gives at least **29** acyclic matching edges.
+
+Use the [constructive rank-58 theorem](../rank-fifty-eight-exact-max.md), giving 28 pairs. The inherited bare-hexagon transfer handles any bare ordinary hexagon. The [universal marked-cycle transfer](../universal-marked-cycle-transfer.md) handles every fully marked ordinary cycle and therefore every positive-reached-excess case. The remaining decorated graph has girth at least seven.
+
+Use the [prior zero-excess ledger](../rank58-o68/README.md) with R=59−O/2. Choose a maximum matching maximizing the number t of exposed ordinary vertices. At zero reached excess the deficiency is d=t, parity R, with d≤floor(R/3). Thus t is 1,3,5,7 at O=68 and 0,2,4,6,8 at O=70. All units are matched, the exposed set S is independent, and K−S has no singleton component by the same augmenting-path argument. Its components have ordinary order o, K-boundary b, and s retained units, totaling O−t,3t,R. The matching-pair quotient has n=(o+s)/2, m=(2o+s−b)/2 and a=4n−m−1. The earlier interpreted scores, proper-shore conditions and integer filters are unchanged. In particular ordinary trees score their full n, the other components use the best of Alon–Mubayi–Thomas, Shi–Xu and appropriate strict literal matching scores, and different components do not interact. The top-level connected t=0 quotient uses b=0; at t=1 the ordinary graph remains connected by bridgeless cubicity.
+
+The only new strict scores used are [105→29 and 106→29](../rank60-o72-o84/README.md#strict-literal-factors-105-and-106). The connected quotient is factor 105 at O68,t1 and O70,t0, and factor 106 at O68,t3 and O70,t2. Factor 107 already gives 29 by raw Shi–Xu. Neither the optional a104 proof nor the optional a96 improvement is required. The prior strict factors through 102 have the same literal expansion hypotheses as in the inherited ledger.
+
+The exact companion verifier examines 47,980,442 integer allocations (tied-cut order retained), with minimum score 29 in each of the nine rows. No ambient graph or marking generation is used. Run `node verify.js | diff -u replay.txt -`.
