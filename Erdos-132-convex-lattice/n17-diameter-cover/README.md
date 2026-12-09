@@ -24,4 +24,4 @@ Run `node check.js`. All 255 lattice rows and all three polygon types are exclud
 
 It follows that any 17-point counterexample has diameter vertex-cover number at least four, and in particular has between four and ten diametral pairs. Cases with larger covers are not decided here. Separately, [Dwij Mehta reports a Lean proof of the asymptotic question](https://github.com/dwijm12/erdos-132) without an explicit finite cutoff; that claimed result is not used in this argument and was not independently replayed here.
 
-Independently, the [eight-circle exclusion](eight-circle-reductions.md) now gives at most seven points on any circle in a 17-point counterexample. The [diameter-degree obstruction](diameter-degree-six.md) rules out a vertex incident to six or more diameters. These restrictions do not settle the 17-point case.
+Independently, the [eight-circle exclusion](eight-circle-reductions.md) now gives at most seven points on any circle in a 17-point counterexample. The [diameter-degree obstruction](diameter-degree-five.md) rules out a vertex incident to five or more diameters. These restrictions do not settle the 17-point case.
