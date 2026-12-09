@@ -1,0 +1,33 @@
+# Affine parity lifts give a ten-letter Hankel alphabet of height 81
+
+The all-order eight-letter construction is due to [Cora and Jeffrey Shallit](https://arxiv.org/html/2612.10148v1). We enlarge the parity-selective lift from [batch 745](Fathom-proof-batch-2026-12-09-745utc.md), using an offset in an off-diagonal Hankel block. This gives the positive alphabet
+\[
+ \{2,53,59,61,66,67,73,74,80,81\}.
+\]
+Every shifted Hankel determinant of the word below is nonzero. In this enlarged family the optimal heights at budgets eight, nine and ten are 227, 221 and 81 respectively. Even with no alphabet-size cap, height 80 is impossible in the family. This does not improve the eight-letter cardinality, and does not assert unrestricted height optimality.
+
+## The all-order lift
+
+Use the preprint's word \(b_t=(\lambda_{t+1}+\lambda_{t+2})/2\) and let \(\epsilon_t=(-1)^t\). Let \(p,q\) be distinct primes congruent to \(3\bmod4\), and take integers \(A,B,C,D\) with \(p\nmid AD,\ q\nmid BC,\ v_p(B)=v_q(D)=1\). Define
+\[
+ d_{2t}=\epsilon_t(A+Bb_t),\qquad d_{2t+1}=\epsilon_t(C+Db_t).
+\]
+Choose any representatives \(a_{2t}\equiv d_{2t}\bmod p^2q\) and \(a_{2t+1}\equiv d_{2t+1}\bmod pq^2\).
+
+First consider a dominant word \(x_{2t}=\epsilon_t a,\ x_{2t+1}=\epsilon_t(w+v b_t)\) with \(a,v\) units at the prime in question. At any even shift, the preprint's parity grouping and sign conjugation give diagonal blocks \(aJ,-aJ\) and off-diagonal block \(vM+wJ\) in even order; suppress the common overall sign. The determinant factors over the quadratic extension using \(vM+(w\pm\omega a)J\), where \(\omega^2=-1\). These factors are units: the nonzero, at-most-linear pencil \(\det(M+zJ)\) from Proposition 4 cannot vanish at \((w\pm\omega a)/v\), which is outside the prime field.
+
+In odd order \(2m+1\) the rectangular block is \(vB_0+wJ\), with \(B_0\) the preprint's rectangular block of the \(b\) word. The same integer factorization through \(\operatorname{diag}(K,I_m)\) and its transpose, with \(K=[\mathbf1\mid vB_0+wJ]\), gives determinant \(\pm a(\det K)^2\). The offset can be removed by column additions in \(K\). If singular modulo the prime, the determinant is divisible by its square. The leading even-order minor gives corank one, and \(\ker K^{\mathsf T}\) gives a kernel vector supported on the larger parity block, namely even row indices. In sign-conjugated coordinates it is orthogonal to \(\mathbf1\). A perturbation proportional to \(\epsilon_t\) on the entries of this block conjugates to a scalar multiple of \(J\), so it vanishes in the kernel quadratic form.
+
+At an even target shift \(s\), use the dominant \(p\)-word \(x_{2t}=\epsilon_t A,\ x_{2t+1}=\epsilon_t(C+Db_t)\) at shift \(s\). On the supported perturbation block, after dividing by \(p\), the perturbation is \(\epsilon_t(B/p)b_t\) modulo \(p\). This is a nonzero scalar times the forward shift of \(x\) on that block, up to an \(\epsilon_t\)-constant term. The constant term vanishes as just shown. At an odd target shift \(s\), use the dominant \(q\)-word \(x_{2t}=-\epsilon_t C,\ x_{2t+1}=\epsilon_t(A+Bb_t)\) at the even shift \(s+1\). On the supported block, \((d_{s+i+j}-x_{s+1+i+j})/q\) is the backward-shift contribution \(\epsilon_t(D/q)b_t\) at \(s+i+j=2t+1\). It is a nonzero scalar times the backward shift of \(x\) up to an \(\epsilon_t\)-constant, again killed by the kernel. The required even-order determinants are units in both cases, including the backward argument at \(s=1\).
+
+In the singular cases the preprint's Lemma 5 gives a nonzero kernel quadratic form for the forward or backward shift. Equivalently the adjugate over the prime field is a nonzero multiple of the outer square of the kernel vector, so the first determinant variation is nonzero after dividing by the prime. Thus each lifted determinant has valuation exactly one in the singular case, and otherwise remains a unit. The use of the two different representative moduli is legitimate because only the kernel block needs precision modulo that prime's square; the other parity needs only precision modulo the prime, as in batch 745. This proves the claim at every order and shift.
+
+For the example, use \(p=3,q=7\), \((A,B,C,D)=(59,57,74,140)\). At even indices use the residues \(2,4,10,53,59,61\bmod63\) with representatives \(2,67,73,53,59,61\), respectively. At odd indices use the least representatives \(66,67,73,74,80,81\bmod147\).
+
+## Exact height bounds
+
+The six classes on the two parities are \(\{\pm A,\pm(A+B),\pm(A-B)\}\) and \(\{\pm C,\pm(C+D),\pm(C-D)\}\). All six types occur in the paperfolding-derived word; direct recursion witnesses them in the checked prefix. Each parity's classes are distinct modulo \(pq\): for an even class the two signs are distinct modulo \(p\) and its three offsets are distinct modulo \(q\); exchange the primes for an odd class. Any common class lies in the intersection of the two possible \(p\)-coordinates on even indices and the two possible \(q\)-coordinates on odd indices, so at most four matches are possible. Each compatible match is independent of the others and has a unique joint residue modulo \(p^2q^2\). At budgets eight and nine at least three matches are required; the matches occur in signed pairs, so any choice of three contains a signed pair. Its two least positive representatives sum to \(p^2q^2\). Outside the unordered prime pair \(\{3,7\}\) this forces height at least 545. For any budget, a signed pair on the larger parity modulus alone forces height at least 182 for those other primes. Swapping the primes exchanges the parity optimizations.
+
+At \(p=3,q=7\) a cap of 80 would put every odd residue in \([67,80]\): its signed partner must also fit. Three of these odd residues are \(C-D,C,C+D\) modulo 147. Consecutive differences between their representatives have absolute value at most 13, so \(D\) has to be congruent to \(7\) or \(-7\bmod147\) (it is divisible by 7 exactly once). The endpoints then differ by \(14\) or \(-14\bmod147\), impossible in an interval of diameter 13.
+
+For eight and nine letters, the [verifier](../verify/hankel-affine-height-751.js) enumerates 126 distinct even sets and 378 distinct odd sets, taking their compatible CRT matches and the shortest needed joint representatives. A second pass independently checks the adjacent height caps by scanning positive integers and counting common letters. The [recorded replay](../verify/hankel-affine-height-751.out) covers all 47,628 pairs and checks 9,900 literal Bareiss determinants, 564 of them divisible by their certifying prime exactly once. The absolute height floor within this family is attained at ten letters, so every larger budget has the same optimum 81.
