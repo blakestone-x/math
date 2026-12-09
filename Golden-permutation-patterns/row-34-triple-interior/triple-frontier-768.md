@@ -1,0 +1,5 @@
+# Seven-address high-budget three-replacement replay
+
+Starting from the 60-address paired replay in [batch 765](README.md), take exactly its seven surviving addresses whose upper scores are below 13,220,000,000. Run the existing exact three-replacement verifier at widths 12, 15, and 18 with a budget of 22,000,000 visits per attempt. It independently tightens all seven. Five are strict exclusions; one of those (cut 24, slot 33) was already counted in batch 765. The four additional excluded addresses are (11,31), (12,31), (14,1), and (20,9). Intersecting bounds and taking the union by address gives **771 of 1,122** strict exclusions and **351** remaining. The exact feasible incumbent is unchanged, and the global maximizer remains open.
+
+Replay: `python3 replay.py /path/to/Golden-permutation-patterns --budget 22000000 --address 11 31 --address 12 31 --address 12 32 --address 13 1 --address 14 1 --address 20 9 --address 24 33`. The [output](triple-frontier-22m.out) lists every bound. Combine with the [paired frontier](pair-frontier.out) by keeping the smaller cap for each address, not by summing ledger totals.
