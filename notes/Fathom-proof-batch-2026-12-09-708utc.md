@@ -1,0 +1,3 @@
+# Fathom proof review batch 708
+
+[All-level irrationality in two odd Franel towers](../Franel-prime-power-rows/odd-quadratic-rational-zeros/README.md). The nonzero root in each of the two quadratic branches from batch 706 is irrational at every depth, rather than only through depth six. The proof uses a central-prime Kummer witness for nonintegral rationals and compares entire central binomial blocks in a complex embedding to eliminate all positive integers at once beyond the two audited bottom levels. The same method and the prior even-character result show that for fixed \(p\ge5\) and even \(a<p\), no character branch has any nonzero rational zero once the depth is sufficiently large. The proof specifies effective cutoffs. No transcendence claim is made.
