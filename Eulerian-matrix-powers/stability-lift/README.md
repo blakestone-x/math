@@ -51,3 +51,5 @@ The [end-regime proof and exact extension](weighted-regimes.md) cover explicit i
 The [sharper bulk theorem](bulk-sqrt.md) bounds the exceptional set by (O(\sqrt n)) in each compact positive weight interval and the Cauchy interval-count error by (O(n/\log n)).
 
 The [root-bridge note](root-bridges.md) gives a continuous alternating-sign ladder on the small-root side and extends the high-edge pairs to a growing range of group ranks. A large-root intermediate band remains open.
+
+The [eventual real-rootedness theorem](eventual-real-rootedness.md) proves that all sufficiently large weighted square rows have only simple real roots, uniformly on every compact positive weight interval. At weight one this settles the eventual statement, not the remaining finite rows below the unquantified cutoff.
