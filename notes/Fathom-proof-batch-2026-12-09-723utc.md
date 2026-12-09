@@ -1,0 +1,3 @@
+# Batch 723: first omitted linear digit of the arbitrary Franel block
+
+The [proof](../Franel-prime-power-rows/odd-exponent-transfer/arbitrary-block-linear-digit.md) gives the first omitted linear Taylor digit at every depth, for every block and every multiplier coprime to the prime. At the prime seven it proves the full blockwise precision cannot be raised, for every such multiplier and block. It does not classify the other coefficients for arbitrary multipliers. The [exact checker](../Franel-prime-power-rows/odd-exponent-transfer/verify-arbitrary-block-linear-digit.js) audits 891 block residues.
