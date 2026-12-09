@@ -6,11 +6,11 @@ For all $c\ge2$ the maximum satisfies $f(c)\le\lfloor2c/3\rfloor$. The acyclic-m
 
 ## Latest exact cases in this review batch
 
-For arbitrary graph order, the sharp maxima are [30 at rank 60](rank-sixty-exact-max.md), [31 at rank 61](rank-sixty-one-exact-max.md), [31 at rank 62](rank-sixty-two-exact-max.md), [32 at rank 63](rank-sixty-three-exact-max.md), [32 at rank 64](rank-sixty-four-exact-max.md), [33 at rank 65](rank-sixty-five-exact-max.md), [33 at rank 66](rank-sixty-six-exact-max.md), [34 at rank 67](rank-sixty-seven-exact-max.md), [34 at rank 68](rank-sixty-eight-exact-max.md), and [35 at rank 69](rank-sixty-nine-exact-max.md). Each proof links the upper bound, exact witness and replay files. These are fixed-rank results, not a proof of the unrestricted conjecture. The [rank-70 witness](rank70-witness/README.md) certifies a lower bound of 35.
+For arbitrary graph order, the sharp maxima are [30 at rank 60](rank-sixty-exact-max.md), [31 at rank 61](rank-sixty-one-exact-max.md), [31 at rank 62](rank-sixty-two-exact-max.md), [32 at rank 63](rank-sixty-three-exact-max.md), [32 at rank 64](rank-sixty-four-exact-max.md), [33 at rank 65](rank-sixty-five-exact-max.md), [33 at rank 66](rank-sixty-six-exact-max.md), [34 at rank 67](rank-sixty-seven-exact-max.md), [34 at rank 68](rank-sixty-eight-exact-max.md), [35 at rank 69](rank-sixty-nine-exact-max.md), [35 at rank 70](rank-seventy-exact-max.md), and [36 at rank 71](rank-seventy-one-exact-max.md). Each proof links the upper bound, exact witness and replay files. These are fixed-rank results, not a proof of the unrestricted conjecture. The [rank-72 witness](rank72-witness/README.md) certifies a lower bound of 36.
 
 ## Arbitrary-order structural work
 
-The [cotree reservation theorem](cotree-reservation/README.md) combines certified local dimer savings without spending extra pairs on the compression edges. It gives an all-even-rank zero-excess class theorem for positive-complete optimal partitions with at most five exposed ordinary vertices, and an exact criterion for pseudoforest compression. It does not close the general conjecture.
+The [cotree reservation theorem](cotree-reservation/README.md) combines certified local dimer savings without spending extra pairs on the compression edges. It gives an all-even-rank zero-excess class theorem for positive-complete optimal partitions with at most five exposed ordinary vertices, and an exact criterion for pseudoforest compression. For cactus compressions, an [exact bipartite matching criterion](cotree-cactus/README.md) computes how many local savings can be kept. These results do not close the general conjecture.
 
 ## Earlier constructions and certificates
 
