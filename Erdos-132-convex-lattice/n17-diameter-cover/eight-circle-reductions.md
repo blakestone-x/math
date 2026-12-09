@@ -1,6 +1,6 @@
 # The remaining eight-circle configurations in the 17-point case
 
-A hypothetical 17-point counterexample to [Erdős–Pach #132](https://www.erdosproblems.com/132) has at most eight points on any circle by the [nine-circle theorem](nine-circle-bound.md). If a circle contains eight points, write A for their angle set, h for the size of the stabilizer H of A−A, and ℓ for the number of occupied H-cosets. At most eight chord lengths imply (|A-A|le17). [Kneser's theorem](https://arxiv.org/abs/1303.3539) gives ((2ℓ-1)hle17), while (ℓhge8). The possibilities are ((h,ℓ)=(1,8),(2,4),(3,3),(4,2),(5,2)), or ((h,1)) with (8le hle17).
+A hypothetical 17-point counterexample to [Erdős–Pach #132](https://www.erdosproblems.com/132) has at most eight points on any circle by the [nine-circle theorem](nine-circle-bound.md). If a circle contains eight points, write A for their angle set, h for the size of the stabilizer H of A−A, and ℓ for the number of occupied H-cosets. At most eight chord lengths imply $|A-A|\le17$. [Kneser's theorem](https://arxiv.org/abs/1303.3539) gives $(2\ell-1)h\le17$, while $\ell h\ge8$. The possibilities are $(h,\ell)=(1,8),(2,4),(3,3),(4,2),(5,2)$, or $(h,1)$ with $8\le h\le17$.
 
 The exact proof packets exclude:
 * [One occupied coset, of order 8 through 17](eight-circle-regular-bound.md). Every allowed regular-polygon configuration has fewer than nine possible points off the circle.
@@ -11,4 +11,6 @@ The exact proof packets exclude:
 
 * In the trivial-stabilizer case, the [critical size-fifteen proof](eight-circle-aperiodic-critical/README.md) excludes |A−A|=15.
 
-Only the case with trivial angle-difference stabilizer and |A−A| equal to sixteen or seventeen remains for eight anchors. The full 17-point problem remains open.
+* The [aperiodic size-sixteen proof](eight-circle-aperiodic-sixteen/README.md) excludes |A−A|=16: the center is the only possible off-circle point.
+
+Only the case with trivial angle-difference stabilizer and |A−A|=17 remains for eight anchors. The [universal quotient reduction](eight-circle-aperiodic-seventeen-rank.md) bounds the remaining configurations by one free angular phase and finite torsion, but does not rule them out. The full 17-point problem remains open.
