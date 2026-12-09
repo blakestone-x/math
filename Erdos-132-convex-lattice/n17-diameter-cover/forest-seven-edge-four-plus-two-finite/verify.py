@@ -130,7 +130,7 @@ for k in [(0,3),(1,4)]:
  Lr=sorted(L0)
  R=[tuple(ev(a) for a in r) for r in Q]
  assert len(set(R))==8
- anchors=0; reject=0; lifts=[]
+ anchors=0; first_guards=0; reject=0; lifts=[]
  Nr=lambda r:(r[0]**2-r[1]**2)%p
  Dr=lambda r,s:Nr((r[0]-s[0],r[1]-s[1]))
  for i,j,h in combinations(range(5),3):
@@ -143,8 +143,14 @@ for k in [(0,3),(1,4)]:
   for l0,l1,l2 in (*product(Lr,repeat=3),(0,0,0)):
    e=l1-l0-Nr(v)+Nr(u);g=l2-l0-Nr(s)+Nr(u)
    X=((d*e-b*g)*di%p,(a*g-c*e)*di%p)
+   if l0 and Dr(X,u)!=l0:
+    # The two subtracted equations do not enforce the first circle.
+    # A nonzero residue certifies a genuine first-radius guard, even
+    # if the residue coordinates happen to be those of an anchor.
+    first_guards+=1;continue
    if X in R:
-    # Injective observed/zero residues identify the symbolic anchor.
+    # For known radii all three circles now match at the sample.
+    # For the equal-radius recipe only equality is required.
     anchors+=1;continue
    if len({Dr(X,r) for r in R}-L0.keys())>=2:
     reject+=1;continue
@@ -154,14 +160,14 @@ for k in [(0,3),(1,4)]:
    contacts=tuple(n for n,q in enumerate(Q) if dist(Y,q)==scale(one,4))
    assert contacts==(0,7)
    lifts.append(Y)
- assert (anchors,reject,len(lifts),len(set(lifts)))==(18,2148,4,1)
- repcounts.append(reject)
+ assert (anchors,first_guards,reject,len(lifts),len(set(lifts)))==((16,2118,32,4,1) if k==(0,3) else (16,2117,33,4,1))
+ repcounts.append((first_guards,reject))
  print('periodic exterior census:',k,'modulus',p,'eta=47, z=2',
-       'palette',Lr,'anchor',anchors,'nonzero guards',reject,
+       'palette',Lr,'anchor',anchors,'first-radius guards',first_guards,'other guards',reject,
        'forced-unit recipes',len(lifts),'distinct unit-contact point',len(set(lifts)))
 # Count guard roots with recipe multiplicity, then divide by six.  Add all
 # zero/palette collisions and all ten determinant norms conservatively.
-caps=[28*16+10*32+(n*13*48)//6 for n in repcounts]
-assert caps==[224160,224160] and degreebound+sum(caps)==5328192
+caps=[28*16+10*32+(a*48+b*13*48)//6 for a,b in repcounts]
+assert caps==[21040,21136] and degreebound+sum(caps)==4922048
 print('periodic finite caps:',caps)
 print('combined N17 normalized phase cap:',degreebound+sum(caps))
