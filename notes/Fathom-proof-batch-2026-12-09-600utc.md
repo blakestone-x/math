@@ -1,0 +1,6 @@
+# Fathom proof batch 600: one more Erdős case and an effective Eulerian edge
+
+- **Erdős–Pach #132.** The [intermediate last-gap exclusion](../Erdos-132-convex-lattice/n17-diameter-cover/diameter-degree-four-five-remaining-chambers.md) rules out the case where the third gap lies strictly between the equal gap and twice that gap. The all-contact proof resolves 139,685 exact interval cells. Among five-chord arcs only a shorter third gap is still possible; five short-arc regimes remain in total, up to reversal, at a degree-four diameter vertex. Lower-degree cases and the full 17-point problem remain open.
+- **Eulerian matrix square.** The [exact finite range](../Eulerian-matrix-powers/stability-lift/exact-window-verifier.md) extends continuously through row **1120**, adding 102,864 strictly negative roots at rows 1025–1120. Separately, an [effective Rouché proof](../Eulerian-matrix-powers/stability-lift/effective-modules.md) shows that for **every** row \(n\ge1024\), exactly twenty roots have modulus greater than \(e^{n/11}\), and those twenty are simple and negative. The remaining quantitative bridge to eventual real-rootedness is not closed, so the all-degree assertion is not made.
+
+Main is unchanged.
