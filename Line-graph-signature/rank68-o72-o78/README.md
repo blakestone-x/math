@@ -1,0 +1,15 @@
+# Rank 68: ordinary orders 72, 74, 76 and 78
+
+Let K be a simple connected bridgeless cubic graph of ordinary girth at least six. At orders 72,74,76,78 subdivide respectively 31,30,29,28 distinct links. The resulting unit graph U admits at least **33** acyclic matching edges, conditional on the [constructive rank-66 theorem](../rank-sixty-six-exact-max.md), which supplies 32 in the lower-rank transfers.
+
+The inherited bare-hexagon transfer applies whenever an ordinary hexagon is bare, and the [universal marked-cycle transfer](../universal-marked-cycle-transfer.md) applies whenever an ordinary cycle is fully marked. The latter includes every positive-reached-excess case. In the remaining zero-excess cases the decorated girth is at least seven.
+
+## Zero-excess ledger
+
+Use the [rank-66 quotient framework and integer ledger](../rank66-o72-o76/README.md#zero-excess-ledger-and-the-small-shore-exclusion) with R=67−O/2. In a maximum matching maximizing ordinary exposure t, zero excess means d=t, of parity R and at most floor(R/3). The exposed set S is independent, every unit is matched and no component of K−S is a singleton. A shore of ordinary order o, K-boundary b and retained units s gives the quotient n=(o+s)/2, m=(2o+s−b)/2, a=4n−m−1. These triples sum to O−t,3t,R. Use the same ordinary bounds and connected simple triangle-free quotient degree/Mantel screens. A tree gives all n pairs; other shores use the best of AMT, Shi–Xu and applicable strict literal matching scores. Compatible witnesses of distinct shores do not interact.
+
+The [new high strict factors 118–121 and minimal a104](../rank68-literal-118-121/README.md#strict-literal-factors-118-through-121), the [eight smaller strict factors](../rank68-literal-small/README.md), and [factor 111](../rank64-literal-111/README.md) furnish the additional rounding guarantees. No strict score at a36, a96, a100 or a107 is assumed. Factor 122 already gives 33 by Shi–Xu.
+
+The only extra shore exclusions are unicyclic orders six and seven when t=3 or t=5. The t3 case is inherited. At t=5 a hexagon or heptagon without an attached vertex has one exit at each rim vertex, and no exposed ordinary can meet two because they are at distance at most three on the rim. The only other possibility is a hexagon with one attached leaf. Its five rim exits use five different exposed ordinaries, exhausting all of S. The leaf's two exterior neighbors are distinct and already see rim vertices. Each such rim vertex must be the antipode of the leaf's anchor, since a shorter rim arc would create an ordinary cycle of length at most five. But the antipode has only one exit, so the leaf case is impossible. In the source, unicyclic means o=b. In particular this excludes the two raw O72,t5 deficits with a factor-96 shore and two narrow factor-11 unicycles; no new a96 strict guarantee is needed.
+
+The exact verifier counts **1,383,111,975** ordered integer allocations in its twenty-one rows, retaining order within tied cuts. Each row gives certified minimum 33. This is an arithmetic ledger, not a host or marking census. Run `node verify.js | diff -u replay.txt -`.
