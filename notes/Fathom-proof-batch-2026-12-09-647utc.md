@@ -1,0 +1,7 @@
+# Fathom proof batch 647: the forest endpoint palette and tighter diameter-cycle restrictions
+
+* [Forest endpoint spectrum](../Erdos-132-convex-lattice/n17-diameter-cover/diameter-forest-seven-endpoint-spectrum/README.md): every 17-point diameter-forest residual already determines seven or eight distances on its diameter endpoints. With the [eight-endpoint classification audit](../Erdos-132-convex-lattice/n17-diameter-cover/diameter-forest-eight-endpoint-spectrum/README.md), it covers all endpoint orders, leaving at most one unknown distance for its isolates. Any strictly convex ten-point subset of the 17-point residual also determines at least seven distances, without an assumption about the diameter graph.
+* [Nine-cycle aperture boundary](../Erdos-132-convex-lattice/n17-diameter-cover/c9-five-deficit-pifive-boundary/README.md): five distinct turn deficits now force a maximum *strictly greater* than π/5, excluding the exact boundary as well as the previously treated smaller angles.
+* [Two reflected seven-cycle collision curves](../Erdos-132-convex-lattice/n17-diameter-cover/c7-four-deficits-2221-reflected-rational-pair.md): the D-short=AD and AD=CC shards allow no point beyond their seven trunk vertices. Six physical projected factors remain in the reflected exactly-four-deficit problem.
+
+All statements are focused reductions or exclusions. They do not prove Erdős–Pach #132. This is a review branch only.
