@@ -6,4 +6,7 @@ The exact proof packets exclude:
 * [One occupied coset, of order 8 through 17](eight-circle-regular-bound.md). Every allowed regular-polygon configuration has fewer than nine possible points off the circle.
 * [Two full square cosets, or eight points in two pentagon cosets](eight-circle-two-cosets/README.md). These allow at most six or one points off the circle, respectively.
 
-The cases with trivial stabilizer, four order-two cosets, and three order-three cosets remain. The full 17-point problem remains open.
+* [Four order-two cosets](eight-circle-order-two/README.md). The quotient angle differences force a four-term progression, an order-eight antipodal transversal, or one of two one-angle configurations; all permit fewer than nine points off the circle.
+* [Three triangle cosets with one hole](eight-circle-three-triangle/README.md). At most two off-circle points are possible.
+
+Only the case with trivial angle-difference stabilizer remains for eight anchors. The full 17-point problem remains open.
