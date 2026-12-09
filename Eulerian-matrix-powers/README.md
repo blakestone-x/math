@@ -24,3 +24,5 @@ python3 -B check_edges.py
 ## Stability lifts and weighted fibers
 
 The [stability-lift proof and exact verifier](stability-lift/README.md) show that two natural stronger stability lifts hold through row 12 and fail at row 13. This is not a failure of the original square conjecture. Through row 20 the proof also certifies simple negative roots for every nonnegative weight, a continuous family rather than just the ordinary weight-one rows.
+
+The [weighted follow-up](stability-lift/weighted-regimes.md) certifies all nonnegative weights through row 24, and explicit small- and large-weight ranges in every degree. The [weighted asymptotics](stability-lift/weighted-asymptotics.md) give fixed edge laws and a uniform bulk estimate. These do not settle all rows at weight one.

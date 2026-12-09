@@ -43,3 +43,7 @@ For λ≥0 let W_{n,λ}(x)=F_n(x,1,λ). It is monic of degree d=n−1, with posi
 Put Q_n=P_n/x and Q_n^*(x)=x^{n-1}Q_n(1/x). By the [existing fixed-rank edge theorem](../edges.tex), the two largest-magnitude zeros of Q_n are asymptotic to −(1±1/√2)2^n, and its smallest-magnitude zero is asymptotic to −(log 2)^{n+1}. Thus the two closest-to-zero roots of Q_n^* are at distance Θ(2^{-n}) from zero and both precede the closest-to-zero root of Q_n there, because (2 log 2)^n tends to infinity. There can be no alternating ordering between the two lists. If a row has any nonreal roots it already fails real interlacing, so this conclusion needs no additional all-root hypothesis.
 
 Run `python3 verify.py | diff -u replay.txt -` using the standard library only. Individual SHA-256 entries digest normalized Bernstein numerator arrays or discriminant coefficient arrays, as labeled by the replay. The checker tests complete parameter intervals, not sample grids.
+
+## Weighted follow-up
+
+The [end-regime proof and exact extension](weighted-regimes.md) cover explicit intervals at small and large weights in every degree and all nonnegative weights through row 24. [Weighted edge and bulk asymptotics](weighted-asymptotics.md) extend the root laws beyond the ordinary weight-one case. The weight-one conjecture in every degree remains open.

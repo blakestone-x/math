@@ -44,3 +44,5 @@ An independent enumeration starting from simple subcubic graphs reproduced the 3
 ```sh
 python3 -B addendum_verify.py --cross-check
 ```
+
+The [linear high-mark band](linear-high-mark-band.md) is complementary to the uniform low-mark range: above its threshold, the two-cut cactus count forces a rank-two transfer at every even rank. No upper bound on ordinary order is needed.
