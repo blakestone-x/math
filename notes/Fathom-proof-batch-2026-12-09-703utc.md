@@ -1,0 +1,3 @@
+# Fathom proof review batch 703
+
+The [exact aperture sign sieve](../Erdos-132-convex-lattice/n17-diameter-cover/forest-seven-edge-three-plus-three-nonlinear-aperture-sign/README.md) excludes 336 more nonlinear first-factor charts from the remaining 1,103 mixed (3,3) charts. A rational change of variables covers the complete physical phase triangle, and a one-sign coefficient certificate in either coordinate excludes each chart without approximate root finding or exterior-lift search. The cold replay regenerated the entire census byte for byte. There are 767 chart rows left under this test; the full 17-point problem remains open.
