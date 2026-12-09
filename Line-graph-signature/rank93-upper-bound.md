@@ -1,0 +1,5 @@
+# Rank 93: constructive upper bound by odd-rank transfer
+
+Apply the [rank-91 odd transfer](rank91-upper-bound.md) with constructive ranks 92 and 91. The cubic expansion has order 184. At a bridge the two shore ranks \(a,b\) have opposite parity and sum to 93. The [rooted separator bound](https://github.com/blakestone-x/math/blob/a51be32f81f76705ea09768b00d0631257b7f600/Line-graph-signature/separator-signatures.md) gives at most \(\lfloor(a+1)/2\rfloor+\lfloor(b+1)/2\rfloor=47\).
+
+The bridgeless unit representative has \(O+2R=184\). For \(O=0\), take 45 pairs along 90 consecutive vertices of \(C_{92}\). For \(R=0\), the [subcubic bound](https://arxiv.org/abs/1710.10076) gives at least 46 pairs. If a subdivision unit can be shortcut without parallels, [constructive rank 92](rank-ninety-two-exact-max.md) gives 45 pairs and undoing the shortcut does not lose one. Otherwise the [protected-bundle transfer](rank39-upper-bound.md#no-single-unit-is-removable) drops two ranks, gains a pair in restoration, and uses 44 pairs from [rank 91](rank91-upper-bound.md). Lifting gives signature at most \(93-1-45=47\).

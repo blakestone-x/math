@@ -1,0 +1,7 @@
+# Rank 92: structural reduction
+
+Apply the even-rank [structural reduction](rank56-reduction.md) with [constructive rank 90](rank-ninety-exact-max.md). The cubic expansion has 182 vertices. Even/even bridge splits give signature at most 46; the non-loop-leaf bridge cases with odd shores use coherent matchings from lower even loop-completed blocks. The residual simple connected bridgeless unit graph has \(O+2R=182\). At \(O=0\), take 45 pairs along 90 consecutive vertices of \(C_{91}\). The long-chain and nonsimple ordinary-seed transfers invoke rank 90 as in the [rank-90 template](rank90-reduction.md).
+
+For a simple cubic seed \(R=91-O/2\) and \(R\le3O/2\), so even \(46\le O\le182\). The inherited rank-two and ordinary-order transfers cover lower girth. The [linear high-mark transfer](linear-high-mark-band.md) covers \(O\le84\): \(R\ge49\) gives \(18R\ge882>10r-45=875\). The original [uniform high-order bound](linear-high-order-bound/README.md) covers \(O\ge124\) since \(R\le29,\ 5R\le145<r+56=148\). The [new quarter band](quarter-band-literal-bound/README.md) already covers \(O\ge116\), since \(R\le33,\ 4R\le132<r+44=136\). Both versions use constructive rank 90 for the transfers.
+
+The [exact theorem's table](rank-ninety-two-exact-max.md) includes independent arithmetic certificates for all intervening ordinary orders up to 122, yielding 45 pairs and signature at most \(92-1-45=46\).

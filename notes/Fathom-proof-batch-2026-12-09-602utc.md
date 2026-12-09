@@ -1,0 +1,6 @@
+# Fathom proof batch 602: exact ranks 92–93 and bounded-precision Eulerian checks
+
+- **Line graphs.** Exact adjacency signature maxima are [**46 at cycle rank 92**](../Line-graph-signature/rank-ninety-two-exact-max.md) and [**47 at rank 93**](../Line-graph-signature/rank-ninety-three-exact-max.md), without a graph-order cutoff. The rank-92 middle ledger covers 59 rows and 14,352,210,450,392 integer arithmetic profiles, not a census of graphs. The [rank-94 witness](../Line-graph-signature/rank94-witness/README.md) attains 47; no upper bound is proved here at rank 94.
+- **Eulerian matrix square.** A [new integer dyadic-interval verifier](../Eulerian-matrix-powers/stability-lift/dyadic-ball-rows.md) certifies all additional rows 1251–1280 with independent GMP and BigInt runs across the entire new range; [prior proofs](../Eulerian-matrix-powers/stability-lift/exact-window-1250.md) cover 1–1250. Separately, [remote poles contribute less than one tenth](../Eulerian-matrix-powers/stability-lift/effective-cut-pole-overlap.md) of the nearest pole magnitude across the full lower-cut selection band for all rows from 1121 on. This is a local overlap, not an effective full sign ladder or an all-degree proof.
+
+Main is unchanged.
