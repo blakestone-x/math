@@ -1,0 +1,9 @@
+# Rank 62: structural reduction
+
+Apply the even-rank [structural reduction](rank56-reduction.md) using the [constructive rank-60 theorem](rank-sixty-exact-max.md). The arbitrary root has a cubic expansion on 122 vertices. Even/even bridge splits give signature at most 31, and the non-loop-leaf alternatives use coherent acyclic matchings from the lower even loop-completed blocks. The loop-only case compresses to a simple connected bridgeless unit graph with \(O+2R=122\). At \(O=0\), the cycle \(C_{61}\) gives 30 pairs along 60 consecutive vertices. Long chains and nonsimple seeds use the inherited two-rank reductions to rank 60.
+
+For a simple cubic seed \(R=61-O/2\); since \(R\le3O/2\), positive \(O\) is even between 32 and 122. At \(O=32\) there are only three unmarked links, so a sterile triangle is impossible. The inherited lower-girth reductions use rank 60, and a sterile-triangle absorption lowers ordinary order while preserving represented rank. We can therefore treat ordinary girth at least six in each row, after the reductions to smaller ordinary orders at the same rank.
+
+For ordinary orders 32 through 58 use the [mixed transfer and cactus pole count](rank60-mixed-transfer.md). If neither the existing marked nor the new unmarked transfer applies, the number \(a\) of vertices all three of whose ordinary links belong to two-edge cuts satisfies \(a\ge61-O\ge3\). The pole bound \(O\ge14(2+\lceil a/2\rceil)+a\ge59\) contradicts \(O\le58\). Both lifts gain one pair over the constructive rank-60 result.
+
+The [universal marked-cycle transfer](universal-marked-cycle-transfer.md) handles positive reached excess in every remaining row. At \(O\ge90\), \(R\le16\) and the [uniform sixteen-mark theorem](sixteen-mark-bound/README.md) applies at \(k=31\). The zero-excess intermediate rows are linked in the [exact theorem](rank-sixty-two-exact-max.md). The lifted 30-edge matching gives signature at most \(62-1-30=31\).

@@ -4,6 +4,12 @@ Let $f(c)$ be the largest possible number of positive minus negative adjacency e
 
 For all $c\ge2$ the maximum satisfies $f(c)\le\lfloor2c/3\rfloor$. The acyclic-matching theorem and exact search give further sharp values above nine independent cycles. The manuscript treats arbitrary graph order, subdivisions and attached trees. [New exact values, general bounds and complete verification](forest-bounds.md)
 
+## Latest exact cases in this review batch
+
+For arbitrary graph order, the sharp maxima are [30 at rank 60](rank-sixty-exact-max.md), [31 at rank 61](rank-sixty-one-exact-max.md), [31 at rank 62](rank-sixty-two-exact-max.md), and [32 at rank 63](rank-sixty-three-exact-max.md). Each proof links the upper bound, exact witness and replay files. These are fixed-rank results, not a proof of the unrestricted conjecture.
+
+## Earlier constructions and certificates
+
 | Cyclomatic number $c$ | Exact $f(c)$ | Order of an attaining example |
 | --- | ---: | ---: |
 | 2 | 1 | 9 |
