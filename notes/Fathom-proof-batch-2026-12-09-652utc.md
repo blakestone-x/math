@@ -1,0 +1,7 @@
+# Fathom proof batch 652: pentagon axial exclusion, heptagon collision checks and diameter matching dimension
+
+* [Fixed axial leaf at the maximum-deficit site of a symmetric pentagon](../Erdos-132-convex-lattice/n17-diameter-cover/c5-symmetric-maximum-fixed-leaf-axial/README.md): excludes the whole open maximum-deficit half with an axial fixed leaf at seventeen points, including the near-degenerate upper strip. No nonaxial or nonsymmetric closure is claimed.
+* [Reflected exactly-four-deficit heptagon](../Erdos-132-convex-lattice/n17-diameter-cover/c7-four-deficits-2221-reflected-a-ad.md): A-short=AD has at most fifteen points. [D-short=AB](../Erdos-132-convex-lattice/n17-diameter-cover/c7-four-deficits-2221-reflected-d-ab.md) and [AB=CC](../Erdos-132-convex-lattice/n17-diameter-cover/c7-four-deficits-2221-reflected-ab-cc.md) admit no additional point. Only C-short=BC and AD=BC remain for the reflected exactly-four-angle branch; five and six angles are outside this result.
+* [Four disjoint diameters](../Erdos-132-convex-lattice/n17-diameter-cover/four-disjoint-diameters-four-parameter/README.md): the allowed endpoint geometries and their finite completions have at most four continuous parameters, down from nine for a generic matching. This bounds the dimension; it does not exclude that stratum.
+
+Review only. Independent exact checker receipts are included; Erdős–Pach #132 remains open.
