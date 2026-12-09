@@ -6,7 +6,7 @@ For all $c\ge2$ the maximum satisfies $f(c)\le\lfloor2c/3\rfloor$. The acyclic-m
 
 ## Latest exact cases in this review batch
 
-For arbitrary graph order, the sharp maxima are [30 at rank 60](rank-sixty-exact-max.md), [31 at rank 61](rank-sixty-one-exact-max.md), [31 at rank 62](rank-sixty-two-exact-max.md), and [32 at rank 63](rank-sixty-three-exact-max.md). Each proof links the upper bound, exact witness and replay files. These are fixed-rank results, not a proof of the unrestricted conjecture.
+For arbitrary graph order, the sharp maxima are [30 at rank 60](rank-sixty-exact-max.md), [31 at rank 61](rank-sixty-one-exact-max.md), [31 at rank 62](rank-sixty-two-exact-max.md), [32 at rank 63](rank-sixty-three-exact-max.md), [32 at rank 64](rank-sixty-four-exact-max.md), and [33 at rank 65](rank-sixty-five-exact-max.md). Each proof links the upper bound, exact witness and replay files. These are fixed-rank results, not a proof of the unrestricted conjecture. The [rank-66 witness](rank66-witness/README.md) certifies a lower bound of 33.
 
 ## Earlier constructions and certificates
 
