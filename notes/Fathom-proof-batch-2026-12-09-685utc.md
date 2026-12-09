@@ -1,0 +1,6 @@
+# Fathom proof review batch 685
+
+- [Noncongruent nonsquare rectangles with a perpendicular pair of diameter directions across their clusters](../Erdos-132-convex-lattice/n17-diameter-cover/nonsquare-rectangles-cross-perpendicular-exclusion/README.md) require at least nine distances already on the eight endpoints. After the previous shared-reflection and congruent exclusions, a remaining two-plus-two midpoint configuration in the 17-point problem must also avoid perpendicular pairs across its two clusters.
+- [Two-label special support, three supports total, and no special-support reuse](../Erdos-132-convex-lattice/n17-diameter-cover/diameter-forest-five-edges-eight-endpoints-two-label-three-support-phase/README.md) in the five-diameter path-plus-two-edges graph: the equal-gap branch permits continuous endpoint families, but only finitely many phases can extend to at least fifteen points with no additional diameter endpoints. The complementary [nonedge-gap branch](../Erdos-132-convex-lattice/n17-diameter-cover/diameter-forest-five-edges-eight-endpoints-two-label-three-support-nonedge/README.md) is excluded already on the eight endpoints. These statements do not cover ordinary reuse of the special support.
+
+All three exact checkers were independently replayed. The full 17-point problem remains open.
