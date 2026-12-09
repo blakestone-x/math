@@ -49,3 +49,5 @@ Run `python3 verify.py | diff -u replay.txt -` using the standard library only. 
 The [end-regime proof and exact extension](weighted-regimes.md) cover explicit intervals at small and large weights in every degree and all nonnegative weights through row 24. [Weighted edge and bulk asymptotics](weighted-asymptotics.md) extend the root laws beyond the ordinary weight-one case. The weight-one conjecture in every degree remains open.
 
 The [sharper bulk theorem](bulk-sqrt.md) bounds the exceptional set by (O(\sqrt n)) in each compact positive weight interval and the Cauchy interval-count error by (O(n/\log n)).
+
+The [root-bridge note](root-bridges.md) gives a continuous alternating-sign ladder on the small-root side and extends the high-edge pairs to a growing range of group ranks. A large-root intermediate band remains open.
