@@ -1,0 +1,6 @@
+# Fathom proof batch 591: ranks 84–85 and contact-free geometry
+
+- The [rank-84 maximum](../Line-graph-signature/rank-eighty-four-exact-max.md) is **42** and the [rank-85 maximum](../Line-graph-signature/rank-eighty-five-exact-max.md) is **43**, without a graph-order cutoff. The two linear marking bands remove ordinary orders at most 76 and at least 112 from the rank-84 ledgers. The remaining middle check has 53 exact rows and 791,276,661,308 ordered arithmetic profiles, not a graph census. The [rank-86 witness](../Line-graph-signature/rank86-witness/README.md) attains 43 but its upper bound is not claimed.
+- In the seventeen-point six-chord residual of Erdős #132, the previous forest theorem requires every true crossing to be contact-free. The [sole-reveal proof](../Erdos-132-convex-lattice/n17-diameter-cover/diameter-degree-four-d6-zero-contact-sole-reveal.md) and [same-anchor proof](../Erdos-132-convex-lattice/n17-diameter-cover/diameter-degree-four-d6-zero-contact-double-same.md) now force **both endpoints to show the novel distance at different anchors**. The different-anchor metric case and lower chord counts remain open.
+
+The rank ledgers and two geometry scripts were replayed independently. Main is unchanged.
