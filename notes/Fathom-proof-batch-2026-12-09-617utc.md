@@ -1,0 +1,5 @@
+# Fathom proof batch 617: equal-gap true crossings require exactly one contact
+
+In the equally spaced degree-four case of the 17-point Erdős–Pach residual, both-contact true crossings are now excluded. With one old nonunit hit at each endpoint, the [28-row exact check](../Erdos-132-convex-lattice/n17-diameter-cover/ap4-two-old/ap4-double-contact-one-one.md) bounds the six remaining supports by eight total points. With one nonunit hit at one endpoint and zero at the other, the [50-row exact check](../Erdos-132-convex-lattice/n17-diameter-cover/ap4-two-old/ap4-double-contact-zero-one.md) rejects every support even before extension. The other old-hit counts are impossible by previously proved restrictions or by counting distinct labels.
+
+Together with the [both-noncontact exclusion](../Erdos-132-convex-lattice/n17-diameter-cover/ap4-two-old/ap4-noncontact-one-one.md), this means any remaining equal-gap true crossing has exactly one endpoint contacting an extreme anchor. That case, the other degree-four regimes, and the full 17-point problem remain open. Both exact replays were independently checked. Main is unchanged.
