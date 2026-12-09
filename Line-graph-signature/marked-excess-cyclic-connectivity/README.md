@@ -49,3 +49,5 @@ The [direct small-excess argument](small-excess.md) and the [excess-six completi
 ## Direct excess-seven theorem
 
 The [all-exposure excess-seven theorem](excess-seven.md) proves the acyclic-matching bound at every even represented rank through seven exposed subdivision units, without a lower-rank hypothesis. Its case proofs use a marked-link exchange and prescribed boundary ports.
+
+At excess eight, the [zero-ordinary-exposure theorem](excess-eight-zero-exposure.md) gives the same rank-independent acyclic-matching bound when no ordinary vertex is left unmatched. It adds a two-fragment exchange and a cut-six repair when one marked link has been erased inside a shore. Positive ordinary exposure at excess eight is not asserted here.
