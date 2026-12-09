@@ -1,0 +1,7 @@
+# Fathom proof review batch 694
+
+**All 80 horizontal first-factor charts are excluded in the finite-core three-plus-three seven-edge branch.** The [exact proof and checker](../Erdos-132-convex-lattice/n17-diameter-cover/forest-seven-edge-three-plus-three-horizontal-exclusion/README.md) reconstruct the horizontal rows before exchanging variables, so this is not inferred by symmetry. Exact factoring leaves one phase; after testing the first-radius equation, there are only five candidate recipes, and the exact lifts allow at most one exterior point with no unit contact. A 17-point configuration needs at least six.
+
+Combined with the independently checked [96 vertical charts](../Erdos-132-convex-lattice/n17-diameter-cover/forest-seven-edge-three-plus-three-vertical-exclusion/README.md), this leaves 1,478 mixed finite-core charts of the original 1,654. The periodic chart was excluded separately. The mixed charts and the full problem remain open.
+
+**The exceptional fixed nonagon chart for exactly five pair types** also [has a stricter scope](../Erdos-132-convex-lattice/n17-diameter-cover/m5-five-type-nonagon-exceptional-zero-cross-radius/README.md): the three zero-cross-displacement cases are excluded, and a surviving geometry needs radius strictly above `0.0596703258127...`, at least seven cross-stratum repeated-label incidences, and at least three intersecting pairs of strata. This is a restriction, not full nonagon exclusion.
