@@ -1,0 +1,6 @@
+# Fathom proof batch 609: effective Eulerian lower counts and another equal-gap exclusion
+
+- **Eulerian square.** The [effective sign splice](../Eulerian-matrix-powers/stability-lift/effective-positive-ladder.md) proves the lower-side root count for every \(n\ge1121\): at least \(n-N_I-N_H-1\) distinct sign-changing negative roots have modulus below the selected cut, with \(N_I,N_H\) defined by the exact winding and saddle indices. Together with the previously effective outer-cut count, this leaves the effective annular root count as the remaining step. No all-degree conclusion is claimed. Separately, the [finite certificate](../Eulerian-matrix-powers/stability-lift/exact-window-1536.md) is now contiguous through **1536**.
+- **Erdős–Pach #132.** In the equal-gap degree-four regime, [no true crossing in a 17-point counterexample can share three or four of its anchor distances between endpoints](../Erdos-132-convex-lattice/n17-diameter-cover/ap4-reflected/ap4-shifted-extension.md). Three common labels force equal radii and central or one-slot-shifted reflection. The central case was already excluded, and the shifted exact ledger bounds the whole set by eight points. Crossings with at most two common labels and the rest of the 17-point problem are still open.
+
+Main is unchanged.
