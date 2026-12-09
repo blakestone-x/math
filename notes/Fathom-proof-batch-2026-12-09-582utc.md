@@ -1,0 +1,6 @@
+# Fathom proof batch 582: reflected equal-gap crossings and line-graph ranks 76–77
+
+- [No reflected equal-gap crossing at seventeen points](../Erdos-132-convex-lattice/n17-diameter-cover/diameter-degree-four-ap4-symmetric-complete.md). The last branch has one old short-chord incidence. All sixteen radial-collision phases fail to admit even an eighth point; when the radial value adds an eighth label, exact interval enclosure and five boundary clustering certificates rule out seventeen. Reflection excludes one contact and the earlier review proof excludes two. This is the whole reflected AP4 class, not the asymmetric class or full Erdős #132.
+- Exact unrestricted-in-order line-graph signature maxima are [38 at cyclomatic rank 76](../Line-graph-signature/rank-seventy-six-exact-max.md) and [39 at rank 77](../Line-graph-signature/rank-seventy-seven-exact-max.md). All intermediate constructive order rows are covered. The new ordinary middle ledger has 58 exact rows covering 60,339,821,263 integer allocations, not a graph census. The five new graph-proof checkers and two new geometry receipts were independently replayed and matched exactly. Rank 78 has [a witness attaining 39](../Line-graph-signature/rank78-witness/README.md), not an upper-bound claim.
+
+Main is not edited.

@@ -1,0 +1,18 @@
+# Rank-76 toolkit: strict factors 87 and 98
+
+For a connected simple triangle-free quotient Q of maximum degree four with a simple subcubic literal expansion of girth at least seven, whose perfect matching contracts to Q, a=4n−m−1 equal to 87 or 98 guarantees respectively **25** or **28** acyclic matching edges. Use the verified [older literal scores and score-aware block cap](../rank74-literal-127-129/README.md) and the [rank-74 square-necklace lemma](../rank74-literal-small/README.md#square-necklace-extremum). No stronger score on a87/a98 is assumed before its own stage.
+
+Use the [prior bridge, cut and peel arithmetic](../rank70-literal-122-125/README.md#split-and-omission-conventions). All bridge splits close with earlier scores; exact calculation leaves only the following cut deficits. Each entry gives the side omitting an x-neighbor, the other side's factor after including x, and the resulting scores. A square gives three and factor 14 gives four by the previous small-side rules. The other omit-side guarantees follow from the finite exact arithmetic: deleting a neighbor of degree d leaves k components with factors totaling A−3+d−k, where k=1 for d≤2 and k≤2 for d=3. Omitting one neighbor leaves at most one attachment to the included side's literal witness.
+
+| Factor | Exceptional cuts (omitted side, included side's new factor; scores) |
+|---:|---|
+| 87 | (11,77; 3+22), (14,74; 4+21), (21,67; 6+19), (25,63; 7+18), (43,45; 12+13) |
+| 98 | (11,88; 3+25), (14,85; 4+24), (25,74; 7+21), (32,67; 9+19) |
+
+## Two reusable subcubic repairs
+
+The score-aware positive-deficit recurrence covers all final orders except n32/r9 and n35/r18 at a87, and n36/r10 and n39/r19 at a98. At the n35/r18 and n39/r19 endpoints the quotients have one and three degree-two vertices, respectively. Use the [one-/three-low singleton cross](../rank74-literal-127-129/README.md#hard-subcubic-endpoints-up-to-three-low-vertices). The connected residuals (33,15) and (37,16) have omission caps nine and ten. The old pairs at the adjacent high vertices are omitted and their chosen literal incidence is matched across, yielding 33−9+1=25 or 37−10+1=28.
+
+At the other two orders, a simple cubic kernel already suffices. If a doubled ring has length at least five, peel one branch pair and apply the enhanced residual cap to at most n−5 vertices and rank r−2: the cases (27,7) and (31,8) cost at most six and seven, respectively. The surviving ring pairs form a tree attaching at most once. If the doubled ring is a four-ring, its exterior is connected by bridgelessness. Its order/rank is (28,7) or (32,8). If any two exterior cycles intersect, a theta branch deletes at least two ranks, giving at most six/seven omissions there. Otherwise the exterior cycles are pairwise disjoint, so they span the cycle space and are exactly seven or eight C4's covering every exterior vertex. Their bridges form a path between the two external ends of the removed square, since any off-path bridge would remain a bridge in the original quotient. Reintroducing the square gives a cyclic necklace of eight or nine squares. Keep three literal pairs per square, add a crossing match on one connector (omitting the two old endpoint pairs but keeping the other three in each incident square), and omit one port of a different connector to break the outer cycle. This is the earlier necklace repair and gives 3·8+1=25 or 3·9+1=28.
+
+Run `node verify.js | diff -u replay.txt -`. The source only tests bounded factor arithmetic, subcubic order/rank caps, and necklace/cross numerical conditions. It is not a graph or marking census.
