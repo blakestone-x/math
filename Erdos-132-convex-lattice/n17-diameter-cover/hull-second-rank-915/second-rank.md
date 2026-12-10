@@ -1,0 +1,8 @@
+# The same degree bound for the second distance among hull vertices
+
+The [middle-neighbor lemma and nine-point argument from batch 912](../nine-hull-path-forest-912/nine-hull-path-forest.md) also proves that each hull vertex O has at most h−7 **hull neighbors at the second-largest distance d**. This is a separate bound on the induced rank-d graph, not a bound on inner neighbors, not a bound on the union of the two ranks, and not needed for the nine-hull diameter result.
+
+Indeed order the k hull neighbors on the radius-d circle by the strict hull wedge. With A,C the two outermost, every nonextreme X satisfies XA,XC≤d and X≠O. The same arc lemma (now at R=d) yields XB<d for each middle neighbor B. For two such neighbors B,B′, strict chord order gives BB′<AB′<AC≤D. Hence AB′≤d and BB′<d. The middle k−2 hull neighbors together with I therefore avoid the largest two lengths, exactly as before.
+
+More generally the set M of all middle hull neighbors of hull centers at *either* of the top two ranks, together with all diameter-isolated hull vertices, has no D/d edge to I, the set of 17−h nonextreme sites. A diameter-isolated hull vertex has every hull vertex in its closed d disk, so strict convexity excludes boundary incidence to I. Thus every top-two-independent subset J of M has |J|≤h−9 by applying nine-core to I∪J. Equivalently, the independence number of the graph on M whose edges have rank D or d is at most h−9. In particular M is empty when h=9, and every pair in M must realize one of the top two ranks when h=10. The ten residual nine-hull degree-two types already have conservative hull d pools of maximum degree two, so the separate hull d bound does not eliminate one of these types by itself.
+
