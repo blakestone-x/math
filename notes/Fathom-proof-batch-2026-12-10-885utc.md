@@ -1,0 +1,5 @@
+# Fathom proof batch 885: a third 9-hull Erdős tree excluded
+
+[Proof, exact checker, and replay](../Erdos-132-convex-lattice/n17-diameter-cover/nine-hull-third-tree-885/nine-hull-third-tree.md). For a putative 17-point counterexample with nine strict hull sites, the complete diameter-edge set cannot be 03,04,05,15,16,17,27,38 in cyclic hull order. This is the third specific nine-hull type excluded, not a full classification of nine-hull counterexamples. The proof uses the pinned nine-point-core theorem.
+
+The [degree-two independence compression](../Erdos-132-convex-lattice/n17-diameter-cover/degree-two-hall-885/hall-compression.md) turns a two-neighbor attachment into an edge, a one-neighbor attachment into a loop, and reduces the independence number to a graph on independent tree components. In the present type this forces all eight nonextreme points onto one strictly convex disk-intersection boundary, in known order. The ranked-distance checker then considers 1,280 third-distance hull subsets, leaving 15 masks and 21 coupled attachment instances. All fail in exact replay. The graph identity was separately checked on 1,016,592 small instances.
