@@ -1,0 +1,19 @@
+Compile GNU C++17 sources at -O3 -march=native. Run ./tau3sym > raw.txt, then python3 tauFilt.py 3 < raw.txt > cover3.txt. Hash sorted output with LC_ALL=C sort cover3.txt | sha256sum.
+Primary optimized enumeration measured 1m49.401s wall, 1m48.741s user (one core). Filtering plus each independent Hall/scalar check is on the order of tens of seconds on that machine. The slower independent traversal in four ranges 0 1, 1 27, 27 256, 256 4096 took approximately 9 min wall under shared load including its full seam pass; all four generated union files, byte-sorted and deduplicated, were equal by cmp to the byte-sorted primary universe.
+range 0 1 pure 1 1 1342 163324 1799849 1884689 2764188 valid-ext-total 138668928 first 27866304 penultimate 6600228 embeddings 10728 classes 920
+range 1 27 pure 1 13 15079 1719493 20100149 25453859 38964396 valid-ext-total 2286417251 first 495849286 penultimate 174960907 embeddings 535536 classes 113023
+range 256 4096 pure 1 136 105743 7884181 56743764 45352842 63858106 valid-ext-total 3168195223 first 691597509 penultimate 204558640 embeddings 504092 classes 113666
+range 27 256 pure 1 37 34873 3246084 31136095 33755184 50095265 valid-ext-total 2710416149 first 591490197 penultimate 195097492 embeddings 567531 classes 121269
+range 0 4096 pure 1 107 39148 2269570 14965828 12459530 14453071 valid-ext-total 774010614 first 168996662 penultimate 55393340 embeddings 320402 classes 132854
+
+Both (after filter): profiles 121914 shapes 262; t 3 profiles 121914 ordered pairs 112260476 one-gap survivors 0.
+All raw classes (primary seam, optional containment replay): profiles 132854 shapes 295; t 3 profiles 132854 ordered pairs 118478660 one-gap survivors 0.
+canonical balanced and scalar-edit-geodesic halfsets: 121914 pair distances independently audited: 819918
+by defect and isolated-row counts: [((3, 0), 3256), ((3, 1), 29690), ((3, 2), 62702), ((3, 3), 24422), ((3, 4), 1790), ((3, 5), 54)]
+
+./t3types census.txt cover3.txt: catalog 517 fingerprint buckets 517 t3 profiles classified 121914. Each lookup also checks row isomorphism. 262 shapes nonempty; among both-Hamming-possible shapes, all 230 occur.
+SHA256 byte-sorted raw.txt: 125a063ad4cbc9e256931cbc73666424636aad6024457c9cc56b50b7d07122de
+SHA256 byte-sorted cover3.txt: bb677bd67ed4fdf1f8e6918bba1ca2e1ca3f1562a84f66f01c030f1707525cf7
+
+Independent complete primitive audit:
+Bit-parallel and scalar edit algorithms agree on 8386560 distinct halfword pairs.
