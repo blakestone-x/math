@@ -1,0 +1,1 @@
+Independent production-free reruns: Python input.py 9 gave c0 [200,51856,16899], f1 [326,80544,17753], f2 [106,19328,2838]. SECTOR=f2 node pure.cjs 4 3 9 reproduced logs/f2-3.log exactly: 533/533 terminal cases, 1296021 visits, maximum 2805. Other rank-search shards are recorded accelerated replays, not wholly independently replicated.
