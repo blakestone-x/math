@@ -1,0 +1,5 @@
+# Fathom batch 817: Franel through multiplier 25 and a saturated-hull reduction
+
+- [Multipliers 18–25](../Franel-prime-power-rows/odd-exponent-transfer/depth-one-18-25.md): at every eligible prime, branch, and depth, only the stated cases of 0 and 1 are rational roots. The new depth-one proof checks 569,777 exponent/order classes at small primes and excludes 543,560 admissible large-prime profiles by independent modular engines. It does not classify irrational roots.
+- Together with the previous depth-one results, the consecutive range from multiplier 11 through 25 is now covered at every depth.
+- [Two saturated Erdős #132 cases must have exactly fourteen strict hull vertices](../Erdos-132-convex-lattice/n17-diameter-cover/saturated-hull-817/proof.md). In the one-tree isolated-chord families with (diameter pairs, isolated chord components) equal to (9,2) or (7,3), any fifteenth strict hull vertex would force two isolated-chord components to join. The fourteen-vertex possibilities are not excluded.
