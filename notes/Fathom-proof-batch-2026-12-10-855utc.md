@@ -1,0 +1,3 @@
+# Fathom proof batch 855 · 2026-12-10 UTC
+
+[Complete edit-distance spectrum on the length-six quaternary Hamming equality code](../edit-codes/length-six-spectrum-855/proof.md). Restoring column order and alphabet choices to Kapralov’s Hamming class yields 159,252,480 realizations up to one global alphabet permutation, or 79,626,240 after simultaneous reversal. There are 1,012 pair-distance histograms. The number of pairs at edit distance five spans every integer from 4 to 35, and exactly 17 arrays attain 35 modulo the stated edit symmetries. An independent metric-clique enumeration recovers the full maximizing list. The unrestricted size-nine length-twelve problem stays open.
