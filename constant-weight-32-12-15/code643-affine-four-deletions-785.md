@@ -1,0 +1,12 @@
+# Four-deletion optimality in the affine hull of the 643-word seed
+
+Let C be the 643-word code of [the repository certificate](code643.txt), with SHA-256 `2965e01080a94d7f5cb8ff6e8409d2397231bc6e6e2a034eb0ba020bb4239522`. Write H for its affine hull over F2. Any constant-weight-15, distance-at-least-12 code contained in H and containing at least 639 members of C has size at most **643**. This is sharp by C itself. This is a different seed from the AppleLamps family and the 646-word list in Brouwer's table. It is not an unrestricted bound or a competing lower bound.
+
+Binary elimination gives affine rank 20. The 2^20 elements of H contain 285,139 vectors of weight 15. For every unused vector x in this layer define B(x) as the set of words in C at distance strictly under 12 from x. At 0, 1, 2, 3, and 4 blockers there are respectively **0, 6, 171, 978, 4,065** candidates. A proposed addition set X must itself have all distances at least 12. The smallest valid deletion set is the union of the B(x); hence a strict improvement in this scope occurs exactly if some mutually compatible X has blocker union of size at most four and strictly smaller than |X|. It suffices to test |X|≤5, since a larger X with at most four blockers would have a five-element subset with the same property.
+
+The first exact search enumerates these subsets in a fixed order. At each node each available candidate has its blocker set reduced by blockers already used. Choosing a candidate removes incompatible suffix candidates and subtracts its remaining blockers from all the others; discard any candidate whose remaining blocker count exceeds the unused budget. The second search constructs a conflict-filtered pair graph on the full candidate pool, then intersects adjacency lists and tests literal sorted blocker unions at each node. A feasible X is a clique in that graph, and the full union test handles cases where every pair passes but the whole X does not. Both searches exhaust all sets of size 1, 2, 3, 4 and 5, with counts **5,220, 22,714, 3,327, 31, 0**, and neither finds a positive gain. Carrying original blocker indices throughout makes the test independent of the particular basis used.
+
+Run `node verify-code643-affine-785.cjs code643.txt`. This verifies the seed checksum and all pair distances, then performs both exact subset enumerations. The proof rules out local gains in this affine hull only, and neither larger deletions nor additions outside H are covered.
+
+
+[Recorded replay](code643-affine-four-deletions-785.out).
