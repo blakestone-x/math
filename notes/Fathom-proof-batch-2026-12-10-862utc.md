@@ -1,0 +1,4 @@
+# Fathom proof batch 862 · 2026-12-10 UTC
+
+- [At each fixed Franel depth from two onward](../Franel-prime-power-rows/odd-exponent-transfer/pair-sparsity.md), there are at most Oε(X^(1+ε)) prime/multiplier pairs up to X carrying a higher integer root, uniformly in the fixed depth. This follows from a sharp Gaussian resonance center and counts all integers in the final prime windows; it is not a multiplier-projection claim at depth two.
+- [A sharp angular hull-packing theorem](../Erdos-132-convex-lattice/n17-diameter-cover/sharp-witness-862/sharp-hull-witness-packing.md) allows unequal target lengths and weak separation, including equality, in any Euclidean dimension. It gives distinct longer hull witnesses by Hall's theorem, and a planar example proves sharpness from below for equal lengths.
