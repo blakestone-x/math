@@ -1,0 +1,4 @@
+# Fathom batch 803: an Erdős #132 case closure and complete multiplier-nine Franel roots
+
+- [Longest-side cuts in Erdős #132](../Erdos-132-convex-lattice/n17-diameter-cover/altman-isolated-chords-803.md): the one-tree, ten-diameter-edge case cannot have two or more components of isolated second-distance chords. Every 17-point counterexample has at most fifteen strict hull vertices. At fifteen hull vertices and ten edges, any isolated chord forces a three-edge path, two more specified second-distance pairs, and a six-point alternating-angle chain. Other cases of the 17-point problem remain open.
+- [Complete multiplier-nine Franel rational-root classification](../Franel-prime-power-rows/odd-exponent-transfer/nine-complete-803.md): all eligible primes, all depths and branches; only 0 and 1, with exact criteria. Two arithmetic engines exhaust 413,530 finite profiles after the analytic reductions. Irrational roots are not classified.
