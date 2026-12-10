@@ -1,0 +1,38 @@
+# The equal-bank case closes the three-component saturated family
+
+Assume the seven-diameter-edge, one-diameter-tree, three-isolated-second-distance-component configuration of the mirror theorem. Its unequal-bank parameters \(a\ne b\) have been excluded. This note rules out \(a=b\) as well, so the entire \((m,c)=(7,3)\) family is impossible. In particular a 17-point counterexample with one seven-edge diameter tree can have **at most two** nonempty isolated second-distance chord components. It does not follow that every seven-edge tree, or the two-component case, is impossible.
+
+## Symmetric geometry and the two extra-collision endpoints
+
+With \(g=2a=2b,\ 0<g\le1\) and \(k=\sqrt{4-g^2}\), the five potential anchor lengths are
+\[
+ 1,\quad t=k/2,\quad C=1-g^2/2,\quad a=g/2,\quad ka=gk/2 .
+\]
+All six anchors lie on the circle with diameter \(X_2Y_2=[(0,0),(1,0)]\), center \((1/2,0)\). The upper endpoints \(X_1,Y_3\) have y-coordinate \(gk/4\) and x-coordinates \(g^2/4,\ 1-g^2/4\); the lower endpoints \(X_3,Y_1\) are their horizontal-axis reflections. If \(g<1\), then \(ka<t\) and therefore \(ka\le C\), implying \(g\le\sqrt{2-\sqrt2}\). For strict inequality all five displayed labels are distinct. The remaining endpoints \(g=1\) and \(g=\sqrt{2-\sqrt2}\) both have \(ka\ge C\).
+
+In either endpoint case each of the four upper-bank vertices lies strictly above the horizontal upper chord, so its distances to **both** lower endpoints exceed the vertical separation \(ka\ge C\). Both lower endpoints are diameter-isolated, hence those distances belong to \(\{t,1\}\). Each of the four ordered radius pairs can determine at most one point above the line of the lower endpoints: subtraction fixes the horizontal coordinate and the upper choice fixes the remaining coordinate. Four distinct upper-bank sites must use all four pairs. The \((t,t)\) and \((1,1)\) sites would both be on the perpendicular bisector of the lower endpoints, on the same side, leaving the nearer one in the triangle of the lower endpoints and the farther site. Both cannot be strict hull vertices. Thus lower-cardinality exceptional endpoints are impossible without assuming the five labels distinct.
+
+## Five old labels and two shared unknowns
+
+It remains to exclude \(0<g<\sqrt{2-\sqrt2}\). The five old labels are ordered \(a<ka<C<t<1\); two extra nondiameter squared lengths \(U\le V\) must both be below \(C^2\), since \(C\) is fourth-largest globally. Eight lengths are required by the five-step Altman rank argument plus \(t,1,D\). In the increasing length list \(L_j\), \(L_2\le ka\), and the ranked-gap bounds give \(C=L_5\le 315L_2\le315ka\le315g\). Since \(C^2\ge1-g^2\), this implies \(g>1/512\). As previously, distinct sites have squared separation at least the least old squared length divided by \(225\). In the domain the least old length \(a=g/2\) is \(>1/1024\), so this lower bound exceeds one grid unit \(2^{-30}\).
+
+The upper and lower programs enclose the same six anchors on closed parameter intervals. Each of the eleven outsiders is safe at all six anchors. A noncenter outsider has at least two old anchor distances: a circle centered away from the common anchor-circle center meets that circle in at most two sites, so the two novel values can occupy at most four of its six slots. Generate all 15 pairs of known-radius circles with all ordered old radii, keeping both intersection sheets, and also generate the center itself. For direction \(e=Q-P\) between centers, \(d_0=|e|^2\), and squared radii \(R,S\), the sites come from
+\[
+ P+\frac{L e\pm\sqrt{4Rd_0-L^2}\,e^\perp}{2d_0},
+ \qquad L=R-S+d_0 .
+\]
+This form avoids subtracting two large nearly equal interval quotients. Every center separation must be nonzero at a legitimate point; undecided denominator or range checks force subdivision. For each generated box, intersect squared anchor distances with the admissible nonzero range. An interval missing every possible old value binds \(U\) or \(V\); branch on both and discard empty or necessarily disordered boxes. The middle anchors cannot see \(1\) from any outsider. Overlapping descriptions are retained, with identical unknown boxes for the same geometric description collapsed only as duplicates.
+
+As in the other strata the four upper-bank points must lie above their chord, within the horizontal interval between the two upper endpoints (support lines \(X_2X_1,Y_2Y_3\)), and have mutual and upper-endpoint distances \(\le C\). The four conceivable sites in the upper bank must form a clique under all these constraints, and the full set of eleven outsiders must also form a clique. Distinct descriptions chosen for distinct points must have a mutual squared distance reaching the certified minimum and meeting an old interval, a compatible shared-unknown interval or, outside the bank, perhaps exceeding 1. A clique rejection is only a necessary-condition test. Sites or intervals are never declared distinct solely through numerical deduplication.
+
+## Lower-parameter rank refinement
+
+On \(1/512\le g\le1/16\), sweep the six possible interleavings of the two sorted old values \(a^2,(ka)^2\) and the two sorted unknowns \(U,V\) among the lowest four squared labels. Tighten intervals along the chain: neighboring true entries \(z_i,z_{i+1}\) satisfy \(z_i\le z_{i+1}\le G_i^2z_i\) for \(G=(3,5,7,9,12,13)\). Forward and backward propagation, iterated any finite number of times, is safe. During the clique search intersect the common unknown boxes with those of each new description and, when a mutual pair cannot use an old value or a diameter, additionally branch on which shared unknown realizes it. This only strengthens necessary tests.
+
+For the interleaving with \(a,ka\) as the first *two* labels the stronger \(L_3\le2L_2\) is valid in this range of \(g\). Otherwise the relation of distance at most \(L_2\) is transitive by the triangle inequality. Each equivalence class is a planar two-distance set with allowed lengths \(a,ka\). A class of six would have a monochromatic equilateral triangle by \(R(3,3)=6\) (among the five neighbors of one vertex at least three have the same color to it; either a matching-color pair or an opposite-color triangle results). A fourth point has equal distances to two of the three triangle vertices. Normalize by \(a\), let \(L\) be the triangle's squared side, \(R\) the two equal squared radii, and \(T\) the other squared radius. The altitude to that pair gives the necessary equation
+\[
+ (T-R)^2-L(T+2R)+L^2=0.
+\]
+Indeed the height of the point over their base is \(\pm\sqrt{R-L/4}\), and that of the remaining triangle vertex is \(\sqrt{3L}/2\). Each of \(L,R,T\) belongs to \(\{1,4-g^2\}\); the code checks the eight polynomial intervals omit zero on every lower parameter cell where it uses the strengthened gap. Thus each class has size at most five, giving at most \(\binom52+\binom52+\binom52+\binom22=31\) pairs within classes for 17 sites. The two non-diameter labels together require at least 36. This proves the stronger gap.
+
+All intervals use the preceding outward dyadic arithmetic (\(2^{-30}\) units, guarded endpoint operations, integer square roots). In the lower range the six rank orders require **3,518** cells; in \([1/16,25/32]\) the unranked upper solver needs **3,105** cells, using \(ka\le C\) to discard cells outside the true target. Both runs leave zero unresolved cells. This rules out the last possible \(a=b\) shapes and completes the stated saturated-case exclusion.
