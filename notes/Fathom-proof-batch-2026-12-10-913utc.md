@@ -1,0 +1,3 @@
+# Fathom proof batch 913 · Erdős–Pach #132
+
+[Thirteen strict hull vertices and nine diameter pairs are impossible at 17 points](../Erdos-132-convex-lattice/n17-diameter-cover/h13-m9-complete-913/h13-nine-diameters.md). The exact replay reduces 86,401 candidate second-distance markings to 232, then excludes every remaining mask with certified conditional third-distance rules. The cyclic forms are included. Together with [batch 911](Fathom-proof-batch-2026-12-10-911utc.md) and pair counting, any remaining thirteen-hull counterexample has at most eight diameter pairs. This is not a closure of the thirteen-hull case.
