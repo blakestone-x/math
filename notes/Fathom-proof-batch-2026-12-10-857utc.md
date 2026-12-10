@@ -1,0 +1,3 @@
+# Fathom proof batch 857 · 2026-12-10 UTC
+
+[Disjoint prime bands from every odd divisor of the multiplier minus one](../Franel-prime-power-rows/odd-exponent-transfer/lucas-bands.md). Each band supplies exact divisibility even for cyclotomic signed phases; comparing their total size to the integer or algebraic-integer parent gives new root obstructions. In particular for any fixed positive quadratic coefficient, some positive-density congruence family of odd multipliers has the complete rational classification from depth two in that prime regime, and no signed higher integer roots at depth one. There is no unrestricted subquadratic or unsigned depth-one conclusion.
