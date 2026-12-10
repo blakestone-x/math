@@ -1,0 +1,3 @@
+# Fathom proof batch 908 · Erdős–Pach #132
+
+[Odd second-distance cycles in the seven-boundary nine-hull case](../Erdos-132-convex-lattice/n17-diameter-cover/nine-hull-odd-d-cycles-908/odd-second-distance-cycles.md). A diameter-free chorded attachment block has precisely one closing second-distance chord, yielding an odd cycle whose hull block dominates the full diameter graph. The convex boundary order gives strict distance-rank chains. At five diameter pairs the sixteen sites outside the exceptional interior point split into two odd cycles, of lengths seven and nine, with at least two additional second-distance edges between their hull banks. This is a structural reduction and does not exclude the seven-boundary case.
