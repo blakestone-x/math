@@ -1,0 +1,5 @@
+# Fathom proof batch 837 · 2026-12-10 UTC
+
+**Closed three interior-insertion subcases of the eight-edge, two-component Erdős–Pach #132 frontier.** A putative counterexample with one eight-edge diameter tree and two nonempty components of isolated second-distance chords is forced onto thirteen or fourteen strict hull sites. In the fourteen-hull case with two singleton chord components, the one other inactive strict hull site cannot lie between any two active sites of the four-vertex bank. Exact cyclic constraints reduce each of these three placements to the pinned corner pattern; unequal widths are ruled out analytically and equal widths by 167 exact interval boxes with none unresolved.
+
+[Structural classification](../Erdos-132-convex-lattice/n17-diameter-cover/eight-two-interior-837/structural.md) · [proof of the three exclusions](../Erdos-132-convex-lattice/n17-diameter-cover/eight-two-interior-837/interior.md) · [exact replay](../Erdos-132-convex-lattice/n17-diameter-cover/eight-two-interior-837/replay.txt). This leaves the thirteen-hull arrangements, the end gaps, and the second-leaf case open. Only a review branch was written.
