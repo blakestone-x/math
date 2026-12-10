@@ -1,0 +1,10 @@
+# Unique optimum in five two-seed crossovers
+
+Let C be Blake's [643-word certificate](https://github.com/blakestone-x/math/blob/d1b23f5a995b0d5bbb632754f9a7c87678ae3e8c/constant-weight-32-12-15/code643.txt). Let D be any one of the five `k2_seed1_646.hex` through `k2_seed5_646.hex` [AppleLamps checkpoints](https://github.com/AppleLamps/codeword-research/tree/755b0e740e0ad8ada5997c80ab3225344c732f9c/results/a32.12.15-646-checkpoints). Then D is the **unique** size-646 compatible subset of C ∪ D, and no bigger compatible subset exists in that two-seed union. This statement does not permit outside words or combine all six pools at once.
+
+Both sets are independent in the distance-below-12 conflict graph, and they are disjoint for these pins. The bipartite cross graph has a matching saturating all 643 left vertices. Direct nonmatching edges from right to left and matching edges from left to right. Every left vertex is reachable along directed paths from the three unmatched right vertices. A nonempty left subset X with exactly |X| neighbors would have all its neighbors matched to X; no unmatched right vertex could belong to that neighborhood. Nor could a path enter this tight set and its neighborhood: an incoming edge to X would start at a neighbor, and an incoming matching edge to its neighborhood would start at X. Therefore no such X exists, proving |N(X)|>|X|. Any compatible subset meeting C in X has size at most 646 + |X| − |N(X)| < 646. The other subsets are contained in D.
+
+The standalone replay uses the Git blob SHA-1 of each external checkpoint, the SHA-256 of the Blake certificate, and checks all within-seed pairs. It independently builds the cross conflicts, computes saturating matchings by augmenting paths, and computes all reachability. Run `node verify-code643-crossover-786.cjs code643.txt k2_seed1_646.hex k2_seed2_646.hex k2_seed3_646.hex k2_seed4_646.hex k2_seed5_646.hex`. Exact cross-edge totals in seed order: 16,302, 16,316, 16,322, 16,320, 16,318; every one has 643 left and 646 right reachable vertices.
+
+
+[Recorded replay](code643-crossover-786.out).
