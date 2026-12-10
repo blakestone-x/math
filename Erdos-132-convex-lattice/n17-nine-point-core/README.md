@@ -1,10 +1,10 @@
 # Nine-point cores for Erdős–Pach #132 at n = 17
 
 **Verified result.** If a hypothetical 17-point counterexample contains a
-nine-point set with at most six distances, its pattern must be one of the two
-flexible patterns of the pinned classification (zero-based indices 124 and
-520). All rigid patterns are excluded. This does not settle n = 17 or the
-unrestricted first question.
+nine-point set with at most six distances, it must have zero-based pattern 124
+of the pinned classification. All rigid patterns and flexible pattern 520
+are excluded. [Flexible-family calculations](flexible.md). This does not
+settle n = 17 or the unrestricted first question.
 
 We consider the [first question of Erdős–Pach #132](https://www.erdosproblems.com/132).
 A counterexample on 17 points is known to have eight distances, exactly one of
