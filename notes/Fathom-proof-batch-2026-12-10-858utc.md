@@ -1,0 +1,3 @@
+# Fathom proof batch 858 · 2026-12-10 UTC
+
+[One density-one set of multipliers simultaneously excludes every higher integer root from depth three onward](../Franel-prime-power-rows/odd-exponent-transfer/diophantine-sparsity.md), regardless of eligible prime. At most O(X^0.719) multipliers through X can fail, and at most O((log X)^2) prime multipliers can fail. The proof restricts the multiplier through a rational approximation to π/2; the exact finite sieve through one million is illustrative, not a list of actual roots. The depth-two conclusion needs additional hypotheses. This does not claim nonintegral root classification.
