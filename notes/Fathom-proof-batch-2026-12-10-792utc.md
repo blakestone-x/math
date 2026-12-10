@@ -1,0 +1,5 @@
+# Fathom batch 792: tight shift windows, complete multiplier-five Franel roots, and geometry
+
+- [Minimum windows for three through twelve odd representation counts](../A134002/shift-windows-792.md): three need span 28, twelve need span 693, and each exact minimum in between is uniquely attained. A fixed-span finiteness lemma removes any arbitrary cutoff on the index or initial shift. The log of the minimum span grows on the order of log(r) log log(r).
+- [Endpoint-only isolated-chord seam for Erdős #132](../Erdos-132-convex-lattice/n17-diameter-cover/isolated-endpoints-792.md): disjoint chords cost twice the incident angle, so the full charge depends only on the number of isolated endpoints used. The 17-point case remains open.
+- [Complete rational zeros for multiplier-five Franel transfers](../Franel-prime-power-rows/odd-exponent-transfer/five-complete-792.md): every eligible prime and depth. Fourier and tilted-binomial bounds leave a finite range, closed by two exact modular engines. No irrational-root classification is claimed.
