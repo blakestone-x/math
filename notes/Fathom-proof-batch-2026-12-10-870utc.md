@@ -1,0 +1,3 @@
+# Fathom proof batch 870 · 2026-12-10 UTC
+
+[A202062, one step below the top primitive coefficient](../201-avoiding-ascent-sequences/primitive-near-top-870/README.md). For every positive strict-ascent count, the near-top coefficient has an explicit formula in terms of the known Catalan determinant and a marked ordered-Dyck-path count. The all-index bijections are classical. The machine-checked Lean proof covers the actual-word length bound, exact defect budget, four-way defect-one classification, and the support of the duplicate-free primitive bivariate coefficient; it does not formalize the counting bijections. Both Lean and Python replay from the pinned standalone inputs.
