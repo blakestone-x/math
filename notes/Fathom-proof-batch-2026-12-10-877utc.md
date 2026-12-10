@@ -1,0 +1,3 @@
+# Fathom proof batch 877 · 2026-12-10 UTC
+
+[Two exact diameter trees are impossible at nine hull vertices and eight diameter pairs](../Erdos-132-convex-lattice/n17-diameter-cover/nine-hull-two-trees-877/nine-hull-two-trees.md), using the pinned nine-point-core theorem. All hull-centered second-distance disks must be supported by nonextreme sites. In these two trees any nonextreme site with two second-distance neighbors can only use consecutive hull vertices; the full second-distance multiplicities are bounded by 17 and 16 rather than the necessary 18. The theorem covers the two displayed trees, not the entire nine-hull case.
