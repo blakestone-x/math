@@ -1,0 +1,14 @@
+# A third-distance triangle with two longer neighbors per corner
+
+Let a finite planar set have diameter D and next lengths d>t. Suppose nonvertices X_1,X_2,X_3 form an equilateral t triangle, each has at most two d neighbors, and t/d≥√3/2. By the [sharp projection-packing lemma](../sharp-witness-862/sharp-hull-witness-packing.md), each corner has exactly two d-neighboring hull vertices; pick distinct witnesses there, one projection-maximizer toward each other corner. Thus *all* its d neighbors appear among the witnesses. The following conclusions are independent of whether any nonvertex lies on a side of the outer hull.
+
+If a hull vertex P is a common d neighbor of X_i,X_j, its projection along the unit vector from X_i to X_j, measured from X_i, is exactly t/2 by the equal-radius bisector identity. It cannot witness X_i toward X_j, whose attained projection has to be ≥t. Therefore it witnesses X_i toward the third corner X_k; by symmetry it witnesses X_j toward X_k as well. In particular the two d circles about X_i,X_j permit exactly one such candidate: on the perpendicular bisector of X_iX_j, at height g=√(d²−t²/4) on the X_k side. Indeed the projection toward X_k is t/4±√3 g/2, so the opposite sign cannot qualify. A single hull vertex cannot be at d to all three triangle vertices: their unique circumcenter has radius t/√3, not d. Consequently common neighbors of different pairs, when present, are distinct.
+
+The three possible common-neighbor positions form a concentric equilateral triangle of circumradius g−t/(2√3) and hence side L=√3 g−t/2. One has L>d: after moving t/2 to the other side and squaring the difference of squares is 2d²−dt−t²=(d−t)(2d+t)>0. Thus whenever two different corner pairs each have a common d neighbor, those two hull sources are at the diameter D. In particular,
+ 
+    3d² = D² + Dt + t²,
+    (D²−t²)/(D²−d²) = 3(D+t)/(2D+t) < 2.
+
+In a diameter forest, not all three pairs can have a common d neighbor, for the three outer positions would form a triangle of diameter edges. Of the six witnessed d incidences, at most two are duplications, so there are at least four distinct hull d neighbors. When exactly two corner pairs share, the exact displayed metric identity is mandatory. This provides a rank-and-incidence test, not merely a count of angular sectors.
+
+As a further optional comparison, a [complete three-rung ladder](../five-tree-ladder-836/five-tree-ladder.md) with ordered separated endpoint banks, unit diagonals, successive mixed legs d and outer mixed legs t has (D²−t²)/(D²−d²)=4cos²(θ/2)>2 by its open-semicircle span 2θ<π. Therefore such a ladder cannot coexist with a third-distance triangle as above having two different shared pairs of d neighbors, even without a full five-edge window or an induced matching of four. Neither this last comparison nor the claim about a forest is needed for the source-coordinate identity.
