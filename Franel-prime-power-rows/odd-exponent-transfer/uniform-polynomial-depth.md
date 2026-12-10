@@ -54,3 +54,13 @@ In each listed window 802 verifies that an interior prime \(\ell\) is absent fro
 Indeed, each left endpoint \(x\ge(a-1)P/2\ge P\), and the relative interval width is at least \(1/a\). At our depths \(x\ge89693\) and \(\log x\ge q\log p>a^{1/3}\), since \(p>4{,}205{,}000,\ q\ge2a^2+4\). [Dusart, Prop. 5.4](https://doi.org/10.1007/s11139-016-9839-4) supplies a prime in \((x,x(1+1/\log^3 x)]\); its upper bound is **strictly below** the open window's end. This supplies both windows whenever both are needed. More generally this denominator argument alone works at any depth with \(p^q\ge89693,\ q\log p>a^{1/3}\) and \(a>4{,}205{,}000\). Together with the integer argument and the cited exact tests at 0 and 1, this proves the theorem.
 
 [Six finite integer comparisons](verify-uniform-polynomial-depth.cjs) / [recorded output](uniform-polynomial-depth.out). All unbounded estimates above are analytic.
+
+## Explicit width version, including depth two at sufficiently large primes
+
+There is also a direct bound with no prime in its right-hand side. For every \(a\ge2,\ p>a,\ q\ge2\), the same complete rational classification holds whenever
+\[
+                    U=p^{q-1}\ge U_0=(a+2)^{2a^2+3}.
+\]
+In particular at depth two one may take \(p\ge(a+2)^{2a^2+3}\). This is not a proposed practical or sharp prime bound.
+
+For odd \(a\) in the only possible higher-integral branch, the height comparison actually proves \(H^m<(n+2)^{2n^2}\): for \(n\ge15\) replace \(p\) in that comparison by \(n+2\ge17\), with no primality required, and the six finite checks already use \(n+2\). Consequently \(a\lambda>1/T\), \(T=(a+2)^{2a^2}\). At \(U_0\), \(U_0/T=(a+2)^3>9+(a^2+2)\log(a+2)>9+\tfrac12\log(aU_0/m)\). The first strict inequality follows from \(\log(a+2)<(a+2)/2\) and \(a+2\ge5\). For larger real \(U\), \(U/T-\tfrac12\log(aU/m)\) is increasing because \(U>T/2\). This contradicts (1) throughout the claimed width range. The even-multiplier and unsigned branches are excluded by 805 without this height comparison. The noninteger argument above works for \(a>4{,}205{,}000\) because \(\log P>\log U\ge(2a^2+3)\log(a+2)>a^{1/3}\) and \(P>89693\); 802 covers smaller \(a\). The exact zero and one tests are unchanged.
