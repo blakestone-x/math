@@ -1,10 +1,11 @@
 # Nine-point cores for Erdős–Pach #132 at n = 17
 
-**Verified result.** If a hypothetical 17-point counterexample contains a
-nine-point set with at most six distances, it must have zero-based pattern 124
-of the pinned classification. All rigid patterns and flexible pattern 520
-are excluded. [Flexible-family calculations](flexible.md). This does not
-settle n = 17 or the unrestricted first question.
+**Theorem.** Every nine-point subset of a hypothetical 17-point
+counterexample determines at least seven distances. Equivalently, the
+union of any two of its eight distance graphs has vertex-cover number at
+least nine. Both rigid and flexible patterns are excluded.
+This narrows the 17-point case but does not settle it or the unrestricted
+first question.
 
 We consider the [first question of Erdős–Pach #132](https://www.erdosproblems.com/132).
 A counterexample on 17 points is known to have eight distances, exactly one of
@@ -89,3 +90,13 @@ embeddings. The base-field search completed 1,186 placements, all with
 eight distances and four rare distances. Only pattern 97 had surviving
 quadratic candidate formulas (117 before deduplication across
 embeddings); the mixed-field search found no additional placements.
+
+
+## Flexible patterns
+
+[The flexible-family proof and checker](flexible.md) exclude both
+remaining patterns by a generic rational-function search and finite
+specialization. This covers 1,318 admissible exceptional embeddings,
+counted with their defining parameter factors, in addition to the 811
+rigid embeddings above. No unreviewed novelty or complete resolution of
+Erdős–Pach #132 is claimed.

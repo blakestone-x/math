@@ -104,6 +104,9 @@ def verify(f):
 
 if __name__=='__main__':
     import sys,json
+    if "--sieve" in sys.argv:
+        from sieve9 import candidate_points
+        fd.candidate_points=candidate_points
     t=monotonic()
     i=int(sys.argv[1])
     p=ff.load_L9()[i]
