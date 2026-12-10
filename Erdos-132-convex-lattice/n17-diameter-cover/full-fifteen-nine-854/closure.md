@@ -1,0 +1,5 @@
+# Fifteen strict hull vertices and nine diameter pairs are impossible
+
+For a hypothetical seventeen-point Erdős #132 counterexample with fifteen strict convex-hull vertices and exactly nine diameter pairs, the [local forest bridge](local-forest.md) permits all possible diameter forests. The [full rank-three census](nine-rank-three.md) imposes the next two ranks and retains ten complete marked cases. The [fourth-rank proof](nine-rank-four.md) checks the fifty compatible oriented order types of those ten cases: in each type at most sixteen pairs can have the fourth-largest distance, below the required eighteen. Thus the full fifteen-hull nine-diameter case is excluded, irrespective of degree, connectedness, or isolated second-distance components. Other hull sizes and diameter multiplicities remain separate.
+
+Replay the three Node scripts in the order local forest, rank three, rank four. Each transcript is attached; the rank-three checker enumerates from scratch and the rank-four checker reproduces the finite residual cases.
