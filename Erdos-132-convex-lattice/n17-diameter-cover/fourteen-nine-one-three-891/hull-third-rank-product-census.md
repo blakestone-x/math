@@ -1,0 +1,17 @@
+# Hull third-distance census after the common-product sieve
+
+Continue the 17-site eight-distance counterexample model with fourteen hull vertices, nine diameter edges, a diameter forest, and three nonextreme points. This packet separately counts the possible HULL d/t markings; it uses no nine-point-core classification, no fourth-distinct global multiplicity pruning, and no t-neighbor, orientation or occupancy hypotheses about exterior sites. Earlier entering d census restrictions involving the number of nonextreme sites remain in force.
+
+For each complete hull d=second-distance mark, generate the necessary candidate, mandatory and mutually incompatible hull t=third-distance chords using the [prior rank-three longest-side cap restrictions](https://github.com/blakestone-x/math/blob/1875a458168a3e0e289900d5583ea3b193d755be/Erdos-132-convex-lattice/n17-diameter-cover/full-fifteen-nine-854/nine-rank-three.md), crossed-diagonal comparisons and equal-diagonal two-cap exclusions (from the [14-hull five-component companion](https://github.com/blakestone-x/math/blob/7cc92f45953dd80c5e9c88a35afce0936ddb2cd6/Erdos-132-convex-lattice/n17-diameter-cover/fourteen-nine-five-861/h14-nine-five-components.md), preceding multiear and rank-three cap arguments). Use the common-trapezoid-product involution and ten top-four Kalmanson sum chambers from the [preceding packet](../fourteen-nine-products-887/common-trapezoid-product-sieve.md). In each chamber start a candidate t slot at rank interval [1,6], a mandatory one at [6,6], and noncandidates at [1,5]; ranks d and D stay 7 and 8. Alternate the sum sieve and all currently forced trapezoid product tests; whenever t is forced on some slots, eliminate incompatible t occurrences, repeating to stability. A contradiction rejects only that chamber. When stable, branch on ALL subsets of the still optional slots, retaining the existing pair-conflict restrictions. Take the union of masks across chambers for each (forest,d marking), counting each resulting t mask only once for that marking. No lower bound on hull t frequency is used.
+
+For each full t mask, reapply the sum/product rank fixed point in every partially compatible chamber with ALL remaining lower slots bounded above by 5; retain the mask if any one chamber survives. As in the preceding product packet, an infinitesimal perturbation is used only to choose a strict sum chamber. Product rank reversals refer to identities among original lengths; all true configurations retain their original rank labels throughout both filters.
+
+|Nontrivial D components k|Input d marks|d marks with a partial t box|partial box/chamber incidences|union t masks tested|t masks after full propagation|forest types left|d marks left|
+|--:|--:|--:|--:|--:|--:|--:|--:|
+|1|7,568|190|252|84,509|168|18|124|
+|2|24,370|507|643|403,048|354|47|250|
+|3|12,876|353|433|547,592|981|34|75|
+|4|1,232|1|1|32|0|0|0|
+|5|24|7|14|106,496|248|6|7|
+
+Thus at most 1,751 complete hull (D,d,t) markings remain across all component counts, without claiming any is geometrically realizable. K4 already has a simpler zero proof that does not even use the inherited t restrictions. These counts deliberately do not use the other established exclusions of complete component branches. The standalone verifier can run all rows via `node verify-h14-hull-t-products.cjs`, or one k, e.g. `node verify-h14-hull-t-products.cjs 3`. Integer bitmask arithmetic only.
