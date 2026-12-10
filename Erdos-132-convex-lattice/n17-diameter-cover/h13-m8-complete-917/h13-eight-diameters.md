@@ -1,0 +1,23 @@
+# Eight diameter edges are impossible in the thirteen-hull 17-point case
+
+**Theorem.** A hypothetical 17-point counterexample to Erdős–Pach #132 with exactly thirteen strict extreme vertices cannot have eight diameter pairs. Combined with the separate exclusions for [m=4](../h13-m4-complete-916/h13-four-diameters.md), [m=9](../h13-m9-complete-913/h13-nine-diameters.md) and [m=10](../h13-m10-complete-911/h13-ten-diameters.md), the no-three-cover theorem, and the total pair bound, only **five, six or seven** diameter pairs remain possible in the thirteen-hull slice at this stage. This is an exhaustive exclusion for m=8, not evidence for the existence of any remaining case.
+
+Use the same geometric hypotheses as the thirteen-hull companions: [eight distance ranks and no three-vertex diameter cover](https://github.com/blakestone-x/math/blob/1fb9376dd79394b7e9b0d27d148b9aa0322c22b3/Erdos-132-convex-lattice/n17-diameter-cover/README.md), and [at most eight cocircular points](https://github.com/blakestone-x/math/blob/b403d27c386b9fe33a8d787e85f968f0d684aae2/Erdos-132-convex-lattice/n17-diameter-cover/nine-circle-bound.md). No global forest, subcubic or nine-point-core condition is required. The thirteen-hull setup has four nonextreme sites. A diameter has cyclic step at least four; a step-four chord forces its two complementary span-eight extensions to be diameters. The corresponding isolated-isolated second-distance minimum step is five. The complete diameter and [multiear second-distance rules](https://github.com/blakestone-x/math/blob/7cc92f45953dd80c5e9c88a35afce0936ddb2cd6/Erdos-132-convex-lattice/n17-diameter-cover/fourteen-nine-five-861/h14-nine-multiear.md) are regenerated at thirteen points on the hull and eight diameter edges. All cover-admissible types are checked to have at most two possible d-neighbors per nonextreme site; duplicate-double/common-center refinements are used only under their required induced-matching condition. No previously solved shape is skipped.
+
+### Grouped second-distance and conditional third-distance search
+
+For each cover-admissible diameter orbit U, form every complete second-distance marking allowed by the cap and conflict tests and the requirement of at least 18 pairs at d. Search in every one of the ten strict chambers of the top-four distance-rank sums. Shared d bits in a group fix their chords at rank 7; bits present in no marking cap their chords at rank 6. Alternate with the [convex crossed-sum, shared-product and Ptolemy propagation](https://github.com/blakestone-x/math/blob/df84aae8b998858c3edc0cf66709b405c3bf9d08/notes/Fathom-proof-batch-2026-12-10-892utc.md). Equal-diagonal/equal-opposite-leg quadrilaterals force circles; three shared hull sites identify two such circles, whereas two common sites do not. Reject nine points forced on one circle. Discard inconsistent d masks, then partition surviving groups on both values of an undecided d bit.
+
+Once only a single d marking remains, generate the possible, mandatory and conflicting hull rank-6 edges by the cap/crossing and two-tip rules from the thirteen-hull nine-diameter proof. Cap all noncandidates at rank 5. Fix mandatory sixes; whenever more edges are forced to six, cap every conflict neighbor at five and reject conflicting forced sixes. Repeat with interval propagation and the circle check. Branch over all integer ranks of a remaining nonsingleton edge. A budget hit or a full nonconflicting assignment leaves that d marking unproved. No such marking remained in any orbit. This conditional third-rank pass does not use a census of possible positions for the four nonextremes.
+
+|Type|Raw orbits (labels)|After cover|Complete d masks|Group visits|Individual marking/chamber roots after t constraints|Shorter-rank visits|Maximum at one root|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Forest, 1 nontrivial component|1,285 (32,981)|929|56,837|103,840|14,751|545,372|1,879|
+|Forest, 2 nontrivial components|2,588 (66,963)|2,322|145,888|251,400|29,248|1,423,590|899|
+|Forest, 3 nontrivial components|1,591 (40,820)|1,556|67,771|128,596|10,255|631,935|1,111|
+|Forest, 4 nontrivial components|312 (7,995)|312|6,711|21,942|2,003|177,619|601|
+|Forest, 5 nontrivial components|17 (364)|17|150|728|164|19,322|599|
+|Cyclic|103 (2,678)|60|199|474|0|0|0|
+|Total|5,896 (151,801)|5,196|277,556|506,980|56,421|2,797,838|1,879|
+
+The cyclic entries are explicit even though the diameter graph is a forest in the separate global analysis. The largest search used 1,879 of its allowed 2,048 visits, so the cutoff never binds. Run `node verify-h13-m8.cjs` for all orbits; supply one of `f1`, `f2`, `f3`, `f4`, `f5`, `c0` for a disjoint shard. All operations are integer/binary rank comparisons, not numerical geometry.
