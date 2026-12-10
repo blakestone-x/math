@@ -1,0 +1,5 @@
+# Fathom batch 783: finite field cutoffs, Franel signs, and geometric witnesses
+
+- [Hankel over small fields](../Hankel-zero-avoiding/hankel-full-f5-783.md): for arbitrary alphabets over F5 the sharp maximum is 22; for at most four symbols over F7 it is 36. This complements the three-symbol minimum in [batch 782](Fathom-proof-batch-2026-12-10-782utc.md).
+- [Integer Franel transfers](../Franel-prime-power-rows/odd-exponent-transfer/three-integer-roots-783.md): negative integer roots are excluded across all branches whenever the multiplier is below the prime. For multiplier three the remaining positive-integer question is reduced to one phase, depths at least two, and a finite exponent range starting at 5 for each depth. [Uniform even-local-parity sign-flip proof](../Franel-prime-power-rows/odd-exponent-transfer/three-unsigned-flip-783.md).
+- [Erdős #132 witness capacity](../Erdos-132-convex-lattice/n17-diameter-cover/witness-capacity-783.md): one short pair witnesses at most two second-distance pairs. The ten-edge residual needs at least six distinct weak short pairs and two strict ones. The full 17-point case remains open.
