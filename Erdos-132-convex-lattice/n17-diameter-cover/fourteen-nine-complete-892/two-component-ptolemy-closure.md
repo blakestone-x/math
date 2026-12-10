@@ -1,0 +1,35 @@
+# Ptolemy product bounds and the two-component fourteen-hull case
+
+Assume the 17-point, eight-distance counterexample model with h=14 extreme vertices and m=9 diameters. Within a diameter forest, k=2 nontrivial components are impossible. No nine-point-core classification, independence-number condition, or third-/fourth-rank joint exterior fit is used. The following sharpening also leaves just 393 possible (forest, hull d) markings when summed over k=1,...,5.
+
+Write the eight positive increasing distances as λ_1,...,λ_8 and D>d>t for ranks 8,7,6. A previously established complete multiear d census, the rank-three hull cap/crossing tests, and our preceding top-four sum-chamber/common-trapezoid-product fixed point give 354 possible complete hull (D,d,t) marks for k=2. They are regenerated, not taken on trust from a residual file. For each chamber the original length vector supplies all product facts, even if one uses an arbitrarily close perturbation solely to select a strict sum chamber preserving all of the original strictly positive crossed-diagonal sum differences. Only the discrete rank witness must pass both relaxations.
+
+## Sharper product comparisons
+
+For each currently forced equal-diagonal b/equal-opposite-leg a trapezoid the remaining two bases have product P(b,a)=λ_b²−λ_a²>0, by the preceding product-identity proof. Here b,a denote **ranks**. If b≥b′ and a≤a′ with a strict in at least one comparison, P(b,a)>P(b′,a′). Every original base pair in the former group and every base pair in the latter must satisfy this strict product order. Also P(b,a)<λ_b². Even groups represented by just one trapezoid are eligible here.
+
+For any four distinct sites, without requiring a prescribed order of the four, Ptolemy's inequality gives |AB||CD|≤|AC||BD|+|AD||BC|. It follows directly from (z_A−z_B)(z_C−z_D)=(z_A−z_C)(z_B−z_D)−(z_A−z_D)(z_B−z_C) in the complex plane and the triangle inequality. In particular, take **any two disjoint chords** of the same forced rank b; their product is λ_b². If both connector ranks in one of the two right-side products are bounded above by a, their product is at most λ_a², so P(b,a) is at most the product of the other connector pair. This bound is strict if either original connector is known to have rank below a. Use both complementary pairs in this argument. No cyclicity assumption beyond the actual Euclidean setting is needed for Ptolemy.
+
+Given a required strict product comparison (r,s)>(u,v), reject pairs whose sorted factors are coordinatewise at most those of the other pair. For a weak inequality allow equality of the sorted pair as well. Test a proposed factor on the larger side together with its partner's upper rank against both smaller factors at their lower ranks, and dually test factors on the smaller side against upper larger ranks. Tighten endpoints and alternate with the preceding convex sum and 255-support product-involution tests until stable. These comparisons are necessary only: if the true distances satisfy the product requirement, upper and lower monotonic extrema cannot incorrectly violate it. We do not assume that ordered actual length sums and ordered actual length products share a chamber.
+
+Across all component counts k, before fixing a t layer, this leaves d-mark/chamber/forest counts (125,158,25), (193,251,68), (68,83,45), (0,0,0), (7,14,6); total 393 d marks. An independent implementation using direct rank enumeration instead of precomputed extremum tables gave all fifteen counts identically. The 816 fourteen-subsets of regular polygons of orders 14,...,17 survive both tested genuine prefix configurations (1,632 total), including exact length ties on chamber boundaries.
+
+## Terminal k=2 proof
+
+The preceding pure-hull t census had 403,048 mask candidates and 354 masks after common-product fixing. The strengthened test retains exactly:
+|forest index|d mark index|t-mask bits as integer|hull d count|hull t count|
+|--:|--:|--:|--:|--:|
+|549|85|2015|13|10|
+|558|85|2045|13|10|
+|643|24|1902|12|8|
+|685|2|3836|12|9|
+
+The clean seven-edge diameter-window lemma allows at most one safe outsider, whereas at least three exist here (the nonextreme sites cannot participate in any diameter). The three qualifying paths in the first, second and fourth rows respectively are (0,7,1,8,2,9,3,10), (3,10,2,9,1,8,0,7), (1,8,2,10,3,11,5,12). The checker checks the consecutive diameters, all five three-edge d displacements, absence of d at even steps, and separated banks, rather than assuming that any seven-edge path is sufficient.
+
+For the third row, the 12 hull d edges force all three nonextreme sites to have two hull d-neighbors (at least 18 d edges total, no mutual nonextreme d edges, upper degree two). No two of the sites can share the same double. The complete *generous* single-site capacity enumeration gives the following (d-neighbor bitmask, greatest candidate t-neighbor count): (4097,1),(3,0),(12,1),(40,1),(192,0),(640,1),(1536,2),(3072,1),(6144,1). This uses only the fourteen-ray weak angular signatures, hull deletion-ear rule and crossed-side comparison with existing D,d pairs from the 14-hull multiear/one-site verifier. It does not test hull t interactions and hence overcounts. Only one double can contribute two spokes; all others contribute at most one. Therefore even allowing all three mutual edges to be t, the total is at most 8+4+3=15, strictly short of the required 18. This finishes k=2.
+
+## Scope and sources
+
+A local exclusion of all 210 labeled *cyclic* nine-diameter masks on h=14 is [pinned here](https://github.com/blakestone-x/math/blob/56ec38676bccae7591e7decf0c08b69b2eacf32b/Erdos-132-convex-lattice/n17-diameter-cover/fourteen-nine-local-forest-872/h14-cyclic-local.md). After that bridge the complete geometric census of m=9,h=14 has 1≤k≤5. Combine the present k=2 exclusion with the independent-of-nine-core k=1,3 companion, the preceding k=4 product proof (indeed no d mark now), and the [geometry-only k=5 proof](https://github.com/blakestone-x/math/blob/7cc92f45953dd80c5e9c88a35afce0936ddb2cd6/Erdos-132-convex-lattice/n17-diameter-cover/fourteen-nine-five-861/h14-nine-five-components.md). Thus **the whole h=14,m=9 configuration is excluded**, not all possible h,m and not the full 17-point conjecture. The [sharpened clean-seven window](https://github.com/blakestone-x/math/blob/f5e1ae3eff68958347baddf4d8ecbbb4cc0b6dae/Erdos-132-convex-lattice/n17-diameter-cover/external-seven-845/at-most-one-safe-outsider.md) and [multiear source](https://github.com/blakestone-x/math/blob/7cc92f45953dd80c5e9c88a35afce0936ddb2cd6/Erdos-132-convex-lattice/n17-diameter-cover/fourteen-nine-five-861/h14-nine-multiear.md) supply the entering lemmas.
+
+Replay the standalone Node verifier without arguments for k=2, with `--d` for all five partial d ledgers or with `--positive` for genuine geometries. No lower rank signature or ninth-point core is used.
