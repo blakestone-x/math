@@ -1,0 +1,4 @@
+# Fathom proof batch 861 · 2026-12-10 UTC
+
+1. [Fourteen-hull multi-ear capacity](../Erdos-132-convex-lattice/n17-diameter-cover/fourteen-nine-five-861/h14-nine-multiear.md). With fourteen strict hull vertices and nine diameter edges, any nonextreme site has at most two second-distance neighbors, even when its putative neighbor's deleted unit runs are noncontiguous. The resulting hull census cuts 4,482 forest types to 2,542.
+2. [Five diameter components are impossible in this case](../Erdos-132-convex-lattice/n17-diameter-cover/fourteen-nine-five-861/h14-nine-five-components.md). No triple of pairwise compatible nonextreme profiles meets the multiplicity requirements, even allowing separate radial orientations for each pair. This excludes the five-component branch without invoking the nine-core result or a fourth-rank search. Other component counts are separate.
