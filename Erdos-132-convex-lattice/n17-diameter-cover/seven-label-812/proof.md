@@ -1,0 +1,38 @@
+# Multiplicity prevents widely separated length scales
+
+Let a planar 17-point set have at most one distance occurring at most seventeen times. In the ten-diameter-edge case the diameter is rare, so each non-diameter length occurs at least eighteen times. Write its successive positive distances as \(L_1<L_2<\cdots\). If \(g(k)\) is the largest cardinality of a planar at-most-\(k\)-distance set and \(L_{k+1}>g(k)L_k\), a connected component of the graph of pairs at distance at most \(L_k\) has at most \(g(k)\) vertices. Otherwise grow a connected set of exactly \(g(k)+1\) vertices; its diameter is at most \(g(k)L_k\) by paths along its first spanning tree, so every pair uses one of the first \(k\) distances. This contradicts the definition of \(g(k)\).
+
+Thus if \(17=qg(k)+r,\ 0\le r<g(k)\), under this gap hypothesis the number of pairs on the first \(k\) lengths is at most \(q\binom{g(k)}2+\binom r2\), by concentrating the component sizes subject to their cap. Each of the first \(k\) non-diameter lengths requires at least 18 pairs. Taking \(g(1),\ldots,g(6)=3,5,7,9,12,13\) yields respective pair-count ceilings \(16,31,45,64,76,84\), all strictly below \(18k\). Hence \(L_{k+1}\le g(k)L_k\) whenever these labels exist and all first \(k\) are non-diametral. For the small-distance maxima see [Erdős and Fishburn, Theorem 1](https://doi.org/10.1016/0012-365X(95)00153-n) and the six-distance maximum reviewed and independently recovered in [Amit and Claude, §10](https://hexagonmath.org/pdf/2610.00534v3). The inequalities themselves do not use the classification of 16-point seven-distance sets.
+
+In particular consider the fifteen-hull, ten-diameter-edge, single-tree, isolated-path case, on the stratum where its six-star chain realizes **seven distinct nondiametral lengths**. This already gives the entire nondiametral palette, irrespective of the seven-distance classification. Normalize the second distance to 1, order the supplementary turns \(u\ge v>0\) by reversing the chain if necessary, and put \(p=u+v,\ a=2\sin(u/2),b=2\sin(v/2),\lambda=2\cos(p/2)\). (Here \(a,b\) are two-step chord lengths, not circle radii.) The side lengths of the two- and four-step displacements are \(a,b,\lambda a,\lambda b\); write \(t,f\) for the three- and five-step lengths. With the [cap facet](angle-facet.md) \(p<2\pi/9\) on this stratum one has
+\[
+ 1-t^2=\lambda ab,\qquad 1-f^2=(\lambda^2-1)(1-t^2).
+\]
+These follow by expanding the successive edge vectors \(1,-z,zw,-z^2w,z^2w^2\), where \(z=e^{iu},w=e^{iv}\); the checker verifies the second identity in the Laurent ring and the first follows from \(2\cos(p/2)ab=8\cos(p/2)\sin(u/2)\sin(v/2)\). Consequently \(t>f>1/2\), since \(ab\le4\sin^2(p/4)<4(\pi/18)^2<1/8\) and \(\lambda<2\). Thus \(L_5\ge f>1/2\), whereas \(L_4\le\lambda a<2a\). From \(L_5\le9 L_4\) it follows that \(a>1/36\); similarly \(L_3\ge\min(a,f)>1/36,\ L_2\le\lambda b<2b\) and \(L_3\le5 L_2\) imply \(b>1/360\). This compactifies the formerly singular angle range:
+\[
+ x=\tan(u/2)>1/72,\quad y=\tan(v/2)>1/720,\qquad
+ x+y < \tan(p/2)<3/8 .
+\]
+For the last rational bound use \(\pi/9<22/63\), \(\sin s<s\) and \(\cos s>1-s^2/2\). Cases with coincident chain labels are not included in this particular compactness statement.
+
+## Exhausting the compact seven-label angular domain
+
+**Conclusion.** There is no configuration in this fifteen-hull, ten-diameter-edge, one-tree, isolated-second-distance-path case whose six-star chain realizes all seven distinct nondiametral lengths. Coinciding chain labels leave room for outside lengths and are **not** excluded by this computation.
+
+The compactness bound above and \(u\ge v\) put \((x,y)\) in \(x\ge y,\ x>1/72,\ y>1/720,\ x+y<3/8\). We cover a slightly larger closed box region using \(x\ge1/128,\ y\ge1/1024\). Divide \([0,3/8]^2\) into squares of side \(1/32\); include all squares whose column index is at least their row index. Drop only boxes necessarily outside the domain or already proven impossible. Every remaining unproved box is split into four equal closed squares. Grid lines are included on both adjacent boxes.
+
+The middle four of the six anchored sites are diameter-isolated. The outer two are the ends of the contiguous active star interval, each with at most two diameter neighbors (one or three steps into the interval). Consequently at least seven of the other eleven sites have all six of their anchor distances in the seven known nondiametral lengths. These seven must also have all mutual distances either in this palette or greater than 1 (we relax the latter to any number above 1, not necessarily a common diameter).
+
+For each rectangle the checker encloses \(z=e^{iu},w=e^{iv}\) by \((1-x^2,2x)/(1+x^2)\) and likewise using \(y\). In a translated and reflected frame, \(P_0=1,P_1=0,P_2=z\), and the remaining steps from \(P_2\) are \(-zw,z^2w,-z^2w^2\). From these six Cartesian boxes, enclose the seven squared palette entries \(1,\ |P_0-P_2|^2,\ |P_1-P_3|^2,\ |P_0-P_3|^2,\ |P_0-P_4|^2,\ |P_1-P_5|^2,\ |P_0-P_5|^2\). A label interval strictly above 1 is impossible; a side or five-step value strictly above the three-step label and unable to equal 1 is likewise impossible. Sorting the lower and upper endpoint lists separately encloses the ordered squared lengths, so any definite failure of a multiscale inequality discards the box. The seventh listed shape label is not *assumed* to have rank seven; only the sorted bounds are used.
+
+For each ordered label triple \(A,B,C\) (repetition allowed), form a Cartesian site box
+\[
+ T=(1+B-A)/2,\qquad S=((1+B-C)/2-T\Re z)/\Im z .
+\]
+Indeed \(A,B,C\) are squared distances to \(1,0,z\). The denominator is strictly positive after the domain clipping. Discard the triple only if \(T^2+S^2\) cannot equal \(B\), or a squared distance to one of \(P_3,P_4,P_5\) intersects no palette interval. At fixed angles three noncollinear anchors fix the site uniquely. Thus seven different safe outsiders require seven different surviving ordered triples, even when their enclosing site boxes overlap.
+
+Join two surviving triples whenever the squared mutual distance of their site boxes can intersect a palette interval or can exceed 1, and its supremum is at least the smallest possible palette length squared. This is a supergraph of the possible adjacencies in any particular realization; pairs can pass even if interval feasibility is attained at different angular settings. If it has no clique of size seven, the rectangle is impossible. If more than 80 triples remain, simply mark the rectangle undecided and subdivide (never discard it for that reason). The recursive clique search includes all choices in increasing index order and prunes only when too few vertices remain to reach seven.
+
+All arithmetic bounds are outward dyadic with denominator \(2^{21}\). Signed sums and products of scaled integer endpoints are checked to remain in the binary64 exact integer range. Dividing by the power-of-two scale is exact before directed floor/ceiling; for reciprocal bounds the checker verifies its integer-quotient inequalities by exact integer multiplications. The special square rule uses zero as a lower bound precisely when the interval crosses zero. No elementary transcendental function is evaluated. Closed-interval overlaps and the upper bound for a possibly large pair are treated conservatively. The run checks 94,526 boxes over 12 initial columns with **zero unresolved**. The deepest boxes still marked undecided are at level 7; none at level 8 remains undecided. The stated depth limit of 11 was not reached.
+
+[Compactness check](verify_compact.py) · [Full-box checker](verify_six_boxes.cjs) · [Exact box replay](boxes-replay.txt).
