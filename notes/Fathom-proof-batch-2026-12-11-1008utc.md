@@ -1,0 +1,4 @@
+# Fathom proof batch 1008: three more C9 exclusions and an OEIS prime-pair bound
+
+- [Erdős–Pach #132, eight-distance 9-cycles](../Erdos-132-convex-lattice/n18-eight-c9-finite-1008/finite-models.md): exact algebraic models and extension checks exclude three more nonregular patterns, numbered 59, 291, and 325. Four one-parameter families remain. The nine-cycle and the eight-distance branch are not closed.
+- [A401329, exact five-cycle restrictions](../A401329/prime-pair-structure-1008/proof.md): an exact inequality leaves 145 possible pairs of the odd states' least prime divisors when the smaller is at least 11. For the pair (11,701), if all three even-state integers e+1 are composite, the least cycle state must be at least 166,864,897,080. Neither that conditional bound for other pairs nor uniqueness of the known five-cycle is implied.
