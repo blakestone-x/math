@@ -1,0 +1,11 @@
+# At hull fifteen, exactly five diameter pairs force exactly nine endpoints
+
+**Theorem.** If a nineteen-point counterexample to [Erdős–Pach #132](https://www.erdosproblems.com/latex/132) has fifteen strict hull vertices and exactly five diameter pairs, the five pairs have exactly nine distinct endpoints. They form one two-edge path and three isolated edges.
+
+[Batch 1109](../n19-h15-m5-eight-complete-1109/theorem.md) rules out five through eight endpoints. This packet excludes all 73 types with ten endpoints, necessarily five disjoint pairs. A five-edge graph on nine active vertices has degree sum ten, so exactly one vertex has degree two, and all others have degree one. The 509 nine-endpoint types remain outside this proof.
+
+A 19-point counterexample has nine distinct distances and its second-largest distance d occurs at least twenty times. For a diameter matching at hull fifteen, set k=4 and let a count pairs of cyclically adjacent active vertices. The [unique-partner ear argument](../n19-h14-m4-complete-1109/theorem.md) applies verbatim: a d-neighbor site off the strict hull lies in the open ear at the unique diameter partner, two spokes require consecutive partners, and a partner adjacency can serve at most one two-spoke site. The only arc-length input there is a minimum cyclic diameter step of four; here the necessary census requires at least five. At most k+min(k,a) d-pairs involve a nonextreme site. Use the smaller of this and the [signed-ear bound](../n19-nine-h14-h15-m3-refined-contact2-1088/theorem.md) to set the minimum number of hull d-pairs.
+
+Independent JavaScript and Python counts cover 6,863,456 necessary masks. Grouped propagation used 1,438,072 visits and produced 34,002 residual rows, deduplicating to 24,111 terminal masks. There are 496 exact d-cycle exclusions after deleting a diameter cover, contradicting the [twelve-site cap](../diameter-c9-global-sharp-1064/theorem.md). Each of the remaining 23,615 masks closes in all ten rank chambers, with 1,370,746 visits and no retries or cutoffs.
+
+Run `python3 audit.py . --recount` for the independent census and receipt audit, or `python3 verify-stream.py` for the exact replay in this directory, optionally with `--indices` to select cases. The receipt columns are type, masks, grouped visits, rows, terminals, C9, first inputs, first visits, retry inputs, retry visits.
