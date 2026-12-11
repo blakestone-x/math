@@ -1,0 +1,21 @@
+# Eighteen points, eight distances, and thirteen strict hull vertices are impossible
+
+**Theorem.** A hypothetical eighteen-point Erdős–Pach #132 counterexample with exactly eight distances cannot have thirteen strict hull vertices. No seventeen-point diameter forest or no-cocircularity result is assumed.
+
+The [eighteen-point cover theorem](../n18-diameter-cover/eight-distances-cover4-994/theorem.md) forces at least five diameter edges, and Hopf–Pannwitz bounds their number by thirteen because all diameter endpoints are strict hull vertices. The seven smaller lengths each occur at least nineteen times. On the thirteen-vertex hull use the same size-generic cap, incidence/crossing, ear/wedge, ordered-product, trapezoid and SSS rules as in the [independently replayed fifteen-hull proof](../n18-h15-eight-complete-996/theorem.md), now with 78 chord variables. For each diameter graph the conservative ear/wedge bound C applies to each of the five nonextremes, so at least 19−5C second-distance edges lie on the hull; no nonextreme–nonextreme pair has that length. All forests and cyclic diagrams satisfying the necessary conditions are considered. Circle pruning remains switched off.
+
+The independent Python census checks each orbit against the JavaScript generator. Both pure JavaScript and native first-pass engines produce exactly the same ledgers for all nine diameter counts. In total there are **9,401 admissible diameter types, 1,723,003 full markings, and 1,060,548 grouped visits**. All 125 residual rows exhaust their ten rank chambers without a cutoff, using 12,444 retry visits. There are 179 distinct-within-row fully assigned words. The word checker identifies every convex equal-diagonal quadrilateral with an equal opposite-side pair as an isosceles trapezoid; it repeatedly merges the resulting circles when they share three distinct hull sites. Every word forces all thirteen sites onto one circle. Circle information is not a premise of the rank search.
+
+## Exact saturation
+
+Normalize this circle to unit radius and write $S$ for its set of angles in $\mathbb R/\mathbb Z$. Eight distances give $|S-S|\le17$. By [Kneser's addition theorem](https://doi.org/10.1007/BF01174162), for the stabilizer $H$ of $S-S$ we have $|S-S|\ge2|S+H|-|H|\ge26-|H|$. Thus $|H|\ge9$. As $S-S$ contains zero and is a union of $H$-cosets, it equals $H$. The thirteen sites lie in a regular polygon of order 13 to 17.
+
+The checker enumerates all 114 dihedral omission orbits (respectively 1, 1, 7, 21 and 84). The chosen sites collectively use every polygon chord length. For orders 13–15, this allows one new length. Among five anchors, three candidate distances must be old, or three equal to the sole new length; in the latter case the point is the circumcenter. For orders 16 and 17 all eight lengths are used already, so all distances to three fixed anchors must be old.
+
+Use the algebraic circular coordinates $(w^k,w^{-k})$, with squared distance the product of the coordinate differences. Subtracting the anchor distance equations gives a two-by-two linear system. The checker verifies invertible determinants modulo the displayed prime, using a primitive root of the same order, and keeps zero, the old squared lengths, and the unit radius distinct. For each triple of assigned old lengths it solves the reduction of the system and checks the extension's palette. Actual points with that triple have algebraic coordinates given by the same linear solution, so reducing cannot lose them. If a candidate maps to a polygon vertex, its three assigned old distances must agree with those of that vertex by injectivity of zero and the old lengths, and uniqueness of the linear solution identifies it with the vertex itself. A reduction at the center cannot come from an old assignment, since the unit radius is not old. Thus only omitted vertices and, when one new length is allowed, the center can be added. This yields fewer than eighteen sites for every order.
+
+The result closes the thirteen-hull case for eight distances, not the remaining smaller hulls.
+
+## Replay
+
+Run `python3 verify.py` for the complete pure search, all exact retries, independent input census and saturation. Add `--accelerated` for the optional C++17 path. No floating-point geometric decisions enter the certificate.
