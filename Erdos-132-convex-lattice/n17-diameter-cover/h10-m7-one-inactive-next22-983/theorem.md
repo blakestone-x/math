@@ -1,0 +1,19 @@
+# Twenty-two more seven-diameter types excluded with one inactive ten-hull vertex
+
+**Theorem.** A hypothetical 17-point Erdős–Pach #132 counterexample with ten strict hull vertices, seven diameter pairs, and exactly one diameter-inactive hull vertex cannot have any of the following diameter types in the canonical batch-972 census:
+
+`4,7,22,23,31,35,36,38,39,43,45,47,49,50,64,70,74,75,80,81,82,83`.
+
+These are exactly the 22 types having 163 initial necessary hull second-distance markings. The coupled filter admits 2,886 markings. Each has two chambers for the relative top-three distance gaps. All 5,772 exact chambers complete. Twenty-one types have no terminal distance-rank words; type83 produces nine occurrences of five distinct words, all excluded by full Gram coefficient rank. This is disjoint from the 41 types excluded in batch980, leaving 21 of the 84 one-inactive types. No statement about the all-active case or full problem follows.
+
+## Proof and provenance
+
+Use the [one-inactive active-cycle footprint and marking rules](https://github.com/blakestone-x/math/blob/5425fcba5fb57d8e3f2cba9fb30ab62b9b562872/Erdos-132-convex-lattice/n17-diameter-cover/h10-one-inactive-adjacency-972/theorem.md) and [four-cycle and mandatory-sponsorship filter](https://github.com/blakestone-x/math/blob/57f431f70196cc97cdbaf97e5bf0b79f0510d2fc/Erdos-132-convex-lattice/n17-diameter-cover/h10-one-tree-c4-973/theorem.md), just as in batch980. The latter argument requires one inactive hull vertex, not eight diameter edges. In particular, **no eight-diameter-only upper bound on hull second-distance markings is imposed** here.
+
+The checker reads the pinned 84-shape diameter census and independently regenerates the initial necessary hull markings for the selected22. Write H for the nine active hull sites and A for the inactive site. A mask W fails if two hull vertices share two W-neighbors. Let B denote eligible adjacent pairs in the active cyclic order, as derived by the profile-cap rules. Retain only doubles in B with no common W-neighbor; call them C. The mandatory active sites are H minus the W-neighbors of A. An admissible inner-support allocation needs some k-subset F of C, where max(0,11−|W|)≤k≤min(7,|C|), for which at most 7−k mandatory sites are outside the union of F. Exhausting these choices is a necessary-condition filter, not an assumption about exact realization.
+
+The surviving masks are fed to the unchanged exact rank engine from batch980. Diameter pairs have rank8, W pairs rank7, and all others rank1 through6. Both top-three chambers are exhausted. The engine applies strict convex-hull inequalities, equal-distance trapezoid/product consistency, and circle constraints, branching over every remaining integer rank. The ledger records exact visits, leaves, and completion for every chamber. Type83 alone produces leaves. For each of its five distinct rank words, the mixed 3-by-3 minors of the anchored Gram matrix span all120 homogeneous cubic monomials in the eight squared-length variables modulo1009. Thus they also span over the rationals; their common real zeros force every squared-length cube to vanish, contradicting positive distances. `gram-pivot.cpp` reconstructs the minors and confirms rank120 for every word; `gram.log` records exact pivot receipts. No numerical optimization or unfinished search is used in this exclusion.
+
+## Replay
+
+`python3 verify.py --accelerated` compiles the C++17 exact hot-loop addon and checks every recorded chamber. `python3 verify.py` uses the pure JavaScript implementation. Files `rank.cjs`, `fast-rank.cjs`, and `allfast.cpp` are unchanged from batch980. A pure/native byte-for-byte comparison was additionally run on the first type4 mask, with chamber visit counts19,966 and1. `ledger.json` records the masks and both exact chamber receipts. `one-masks-7.json` and `pairs-input.py` pin the census and generator.
