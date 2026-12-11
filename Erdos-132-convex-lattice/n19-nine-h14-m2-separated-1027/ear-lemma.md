@@ -1,0 +1,9 @@
+# Separated diameter endpoints: the fresh off-hull bound
+
+Let a nineteen-point exactly-nine-distance counterexample have fourteen strict hull vertices, and suppose its complete diameter graph consists of two disjoint edges whose four endpoints are pairwise nonadjacent in hull cyclic order. Let d be the second-largest length. Every diameter-inactive site's closed radius-d disk contains the entire configuration, so by strict convexity every nonextreme site lies strictly inside that disk. Consequently a nonextreme Q's d-neighbors must be diameter endpoints; two nonextremes cannot form a d-pair.
+
+Each diameter endpoint A has a unique diameter partner B. All hull sites other than B have distance at most d from A. If |Q−A|=d and Q belonged to the convex hull after removing B, then Q, being distinct from every retained hull vertex, would be a nontrivial convex combination of at least two of them. Strict convexity of the radius-d disk centered at A would imply |Q−A|<d, a contradiction. Thus Q lies in the open ear at B, the part of the hull outside the convex hull with B omitted. This ear is contained in the triangle formed by B and its two hull neighbors.
+
+If B and C are nonadjacent hull vertices, the ear triangle at C uses no B. It is therefore contained in the convex hull after removing B, disjoint from the open ear at B. Hence Q cannot lie in ears at two different nonadjacent vertices. All four possible partners here are pairwise nonadjacent, and they are distinct because the diameter graph is a matching. Thus Q has at most one d-neighbor.
+
+There are five nonextreme points, so at most five d-pairs are off the hull. Every nondiameter distance in a nineteen-point counterexample has multiplicity at least20. Therefore at least15 hull pairs have distance d. This bound is proved for the present fourteen-hull sector and is not inherited numerically from a different hull size.
