@@ -1,0 +1,18 @@
+# Adjacent-endpoint span-five diameter matchings at hull thirteen
+
+**Theorem.** In a nineteen-point, exactly-nine-distance Erdős–Pach counterexample with thirteen strict hull vertices and precisely two disjoint diameter pairs, the four types with adjacent active endpoints and minimum shorter cyclic diameter span five are impossible. The representatives are {05,16}, {05,17}, {05,18}, and {05,19}.
+
+The adjacency graph of the four active hull sites is two disjoint edges for the first type and one edge for the other three. The [contact-sensitive ear bound](https://github.com/blakestone-x/math/blob/05a056483bd0f6004f0f8872ec1eb38518605ae0/Erdos-132-convex-lattice/n19-nine-h13-m2-contact4-1073/theorem.md) applies to these same adjacency patterns. Specifically, each off-hull second-distance contact lies in the ear of its active endpoint's unique diameter partner. Only consecutive partners have overlapping ears; their ear triangles lie on the same open side of the line through the other two active endpoints. Thus each adjacent pair of partners can support at most one double contact, and no triple contact is possible. With six nonextreme sites there are at most 6+a off-hull second-distance pairs, where a is the number of adjacent active pairs. The hull must therefore have at least 14-a second-distance pairs.
+
+| Type | Raw masks | Grouped visits | Residual rows | Distinct terminals | Analytical exclusions | Rank inputs |
+|---|---:|---:|---:|---:|---:|---:|
+| 05,16 | 21,168 | 43,238 | 677 | 327 | 58 | 269 |
+| 05,17 | 19,220 | 53,088 | 1,336 | 617 | 51 | 566 |
+| 05,18 | 23,338 | 54,888 | 2,331 | 863 | 25 | 838 |
+| 05,19 | 20,199 | 23,108 | 81 | 40 | 0 | 40 |
+
+The separate Python and JavaScript full-mask censuses agree. Two independent exact cycle searches select the same 134 complete terminal markings. Each has a cover of the two diameter pairs using two vertices outside a nine-cycle of second-distance pairs. Deleting the cover leaves seventeen sites with at most eight distances and a diameter nine-cycle, contradicting the [sharp cap of twelve](https://github.com/blakestone-x/math/blob/3964d5b2dd0adeb7a8bb91e1107ccb3f34959417/Erdos-132-convex-lattice/diameter-c9-global-sharp-1064/theorem.md).
+
+The remaining 1,713 masks receive exact rank search in all ten chambers. The audited circumcenter reject-only engine at a fixed 2,000 visits per chamber closes all but 24 masks. Those 24 fully close in all chambers at 20,000 visits per chamber with fixed-point circumcenter propagation and the lowest-lower-endpoint variable tie-break. If three sites in a certified circle are all at the same fixed distance from a fourth point, that point is its unique circumcenter. The distance rank to any other member of the circle is thereby forced, or contradicts the domain. This only propagates required incidences; it introduces no numerical or unproved inference. The altered tie-break changes only enumeration order. The verifier confirms the exact source edits and repeats both rank traversal orders.
+
+Run `python3 verify.py` with Python 3 and Node.js. It regenerates all raw masks, their grouped outcomes, the full analytic ledger hash and rank inputs, and requires zero final opens in either traversal order. The four separated span-five types were already excluded in [batch 1069](https://github.com/blakestone-x/math/blob/8ddf67a7b3d7b6716ef326e52954ecbddb1c68c5/Erdos-132-convex-lattice/n19-nine-h13-m2-separated-step5-1069/theorem.md). Consequently the full minimum-span-five matching family is excluded. The minimum-span-six adjacency cases and the full nineteen-point problem are outside this theorem.
