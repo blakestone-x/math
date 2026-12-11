@@ -1,0 +1,9 @@
+# Fourteen hull vertices, five diameter pairs: seven active sites are impossible
+
+**Theorem.** A 19-point counterexample to [Erdős–Pach #132](https://www.erdosproblems.com/latex/132) with fourteen strict hull vertices and exactly five diameter pairs has at least eight distinct diameter endpoints.
+
+[Batch 1111](../n19-h14-m5-low-complete-1111/theorem.md) excludes at most six active sites, and [batch 1113](../n19-h14-m5-seven-high-complete-1113/theorem.md) excludes the 541 seven-active types of degree at least three. This packet excludes the other 738 seven-active types, all with maximum degree two: 284 with paths of orders (2,5) and 454 with paths of orders (3,4).
+
+Python and independent JavaScript agree on 7,170,213 baseline masks. Grouped propagation uses 6,882,024 visits and leaves 710,887 rows, deduplicated within each type to 353,109 terminal masks. Exact C9 certificates dispose of 951 masks. All ten chambers close on the remaining 352,158 masks, with 35,719,433 first-search visits plus 304,044 retry visits over 82 retried inputs. No final cutoff remains. The replay also incorporates the necessary regular-pentagon perimeter test from [batch 1113](../odd-core-filter-1113/theorem.md).
+
+The common hypotheses are the [signed-ear contact cap](../n19-nine-h14-h15-m3-refined-contact2-1088/theorem.md), the [nonextreme degree-two bound](../second-distance-local-degree2-1030/README.md), and the [exact disjoint C9 obstruction](../diameter-c9-global-sharp-1064/theorem.md). Run `python3 audit.py . --recount` to check the complete independent diameter census, baseline mask counts, and paired receipts. Run `python3 verify-pentagon.py` for exact grouped and final rank search; use `--indices` with comma-separated type indices to replay a shard. The receipt columns are type, baseline masks, grouped visits, rows, terminals, exact C9 exclusions, first inputs, first visits, retry inputs and retry visits. This is not a closure of the full 19-point case.

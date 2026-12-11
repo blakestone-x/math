@@ -1,0 +1,11 @@
+# Fourteen hull vertices, five diameter pairs on eight sites: three paths
+
+**Theorem.** In a 19-point counterexample to [Erdős–Pach #132](https://www.erdosproblems.com/latex/132) with fourteen strict hull vertices, exactly five diameter pairs and exactly eight distinct diameter endpoints, the diameter graph is a disjoint union of three paths. Its orders are 2+2+4 or 2+3+3.
+
+The degree sum is ten, so with eight active vertices degree greater than three is impossible. This packet excludes all 220 degree-three types. A planar diameter graph has no even cycle and every diameter edge touches an odd diameter cycle if there is one (disjoint edges would have to cross the odd cycle an odd number of times). Thus a cyclic diameter graph has at most as many active vertices as edges: each edge off the cycle can introduce at most one new vertex. The graph here is a forest. After excluding degree three, it has three nontrivial path components, with the claimed sizes. The 1,152 degree-two types are not excluded here.
+
+Python and independent JavaScript agree on 3,725,757 baseline masks. The simultaneous spoke cap rejects 1,683,198 before grouping. Grouped propagation uses 1,370,316 visits and leaves 134,899 rows, deduplicated within each type to 63,723 terminal masks. Exact C9 certificates exclude 12. All ten chambers close on 63,711 remaining masks in 5,848,636 first-search visits with no retries.
+
+The prefilter is the [simultaneous spoke cap](../d-spoke-cap-1115/theorem.md). Run `python3 filter-receipt.py analytic.txt` to check the per-type before/after accounting.
+
+The common hypotheses are the [signed-ear contact cap](../n19-nine-h14-h15-m3-refined-contact2-1088/theorem.md), the [nonextreme degree-two bound](../second-distance-local-degree2-1030/README.md), and the [exact disjoint C9 obstruction](../diameter-c9-global-sharp-1064/theorem.md). Run `python3 audit.py . --recount` to check the complete independent diameter census, baseline mask counts, and paired receipts. Run `python3 verify-filtered.py` for exact grouped and final rank search; use `--indices` with comma-separated type indices to replay a shard. The receipt columns are type, baseline masks, grouped visits, rows, terminals, exact C9 exclusions, first inputs, first visits, retry inputs and retry visits. This is not a closure of the full 19-point case.
