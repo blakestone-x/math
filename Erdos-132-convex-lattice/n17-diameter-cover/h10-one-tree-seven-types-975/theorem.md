@@ -1,0 +1,7 @@
+# Seven more eight-diameter single-tree types excluded at ten hull vertices
+
+**Theorem.** Under the 17-point Erdős–Pach #132 reduction, the eight-diameter one-tree types of zero-based indices 0, 2, 6, 7, 12, 14 and 58 in batch 972's Python census are impossible. These are seven separate types, not the entire one-tree branch.
+
+Apply the [active-cycle footprint and exact hull marking rules](https://github.com/blakestone-x/math/blob/5425fcba5fb57d8e3f2cba9fb30ab62b9b562872/Erdos-132-convex-lattice/n17-diameter-cover/h10-one-inactive-adjacency-972/theorem.md), then the [coupled four-cycle and mandatory-sponsor test](https://github.com/blakestone-x/math/blob/57f431f70196cc97cdbaf97e5bf0b79f0510d2fc/Erdos-132-convex-lattice/n17-diameter-cover/h10-one-tree-c4-973/theorem.md). These seven types each have 29 hull masks before the latter test and precisely eight afterward; filter.py regenerates their full mask lists and requires exact set equality. Every one of the 56 inputs is given separately to the same geometric rank engine as in batch 967, with only the input table replaced. Both top-rank gap chambers exhaust: 112 complete chambers, 97,801 visited nodes, zero full words. No node cap or search failure is interpreted as an exclusion.
+
+Run python3 verify.py for exact filter regeneration, per-mask rank replay and aggregate comparison. Combined with the 18 types excluded in 972 and three in 973, this excludes 28 of 91 initially admissible types, leaving 63 from this census.
