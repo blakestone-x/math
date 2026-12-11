@@ -1,0 +1,4 @@
+# Fathom proof batch 1001: a stricter Erdős #132 lens and sharp Hanna periods
+
+- [Erdős–Pach #132: the 18-point, nine-distance lens](../Erdos-132-convex-lattice/n18-nine-strict-lens-1001/theorem.md). The diameter is strictly less than √3 times the second-largest distance. Equality would force two nine-site arcs whose midpoints introduce a forbidden extra distance. A separate exposed-vertex observation strengthens the necessary hull second-distance count from h to h+1. This is a global restriction within the nine-distance case, not a proof of the full 18-point theorem.
+- [Hanna: exact period in the family parameter](../A396800/sharp-parameter-period-1001/proof.md). For every modulus, the least uniform shift in the parameter is classified exactly. This is distinct from the index-period bounds in batch 1000, which are not claimed minimal. In particular the least uniform parameter shift modulo 3^r is precisely 3^r.
