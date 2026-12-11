@@ -1,0 +1,7 @@
+# Eleven hull vertices and seven diameters: 32 more one-tree orbits excluded
+
+A hypothetical 17-point Erdős–Pach #132 counterexample with eleven strict hull vertices and seven diameter pairs cannot have a connected diameter tree in shard 4 of eight, with the canonical orbit ordering of [batch 977](https://github.com/blakestone-x/math/blob/d0d56558c71c9d4188b964715e212e1f8dad085c/Erdos-132-convex-lattice/n17-diameter-cover/h11-m7-first250-977/theorem.md). Shards count the raw orbit index, before the no-three-cover filter. The statement uses the 17-point six-spoke and strict hull rank conditions from that batch.
+
+The independent regenerated denominator is 32 admissible dihedral tree orbits and 14,172 marked hull second-distance inputs. Of 5,807 terminal inputs, 5,685 close directly in 19,137,415 visits. All 122 exact follow-up rank searches exhausted their ten chambers, with zero complete hull rank words. They took 4,744,028 additional visits and at most 35,068 in one chamber. The checker compares the order of every marking against the exact stored handoff and all final flags, not just total counts.
+
+This is disjoint from batch 980. Together, the respective sector tallies are 110 of 250 one-tree orbits, 303 of 420 two-tree orbits and all 163 three-/four-tree orbits, for 576 of 833. It does not exclude the remaining one- or two-tree orbits. Replay with python3 verify-all.py, optionally --accelerated.
