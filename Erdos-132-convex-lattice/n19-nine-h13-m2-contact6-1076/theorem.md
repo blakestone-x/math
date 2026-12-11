@@ -1,0 +1,20 @@
+# The two remaining hull-thirteen diameter matchings
+
+**Theorem.** A nineteen-point, exactly-nine-distance counterexample to the two-rare-distances assertion cannot have thirteen extreme vertices and exactly two diameter pairs. Together with the [unique-diameter theorem](https://github.com/blakestone-x/math/blob/1c9340858527c3d15c9c8a2d1de58de63e747f33/Erdos-132-convex-lattice/n19-nine-h13-m1-complete-1048/theorem.md), any counterexample under these hypotheses would need at least three diameter pairs. Neither the entire hull-thirteen case nor the full nineteen-point case is resolved.
+
+## Exact scope
+
+Use cyclic labels 0 through 12. The necessary diameter-cap and crossing rules give 31 orbits for two diameter pairs. The [ten separated matchings](https://github.com/blakestone-x/math/blob/2bef085ae3bcd99c176e2fa6e8dc2c2934e2531e/Erdos-132-convex-lattice/n19-nine-h13-m2-step6-c9cover-1072/theorem.md), [nine shared-endpoint types and six span-four contact matchings](https://github.com/blakestone-x/math/blob/05a056483bd0f6004f0f8872ec1eb38518605ae0/notes/Fathom-proof-batch-2026-12-11-1073utc.md), and [four span-five contact matchings](https://github.com/blakestone-x/math/blob/603b2f3687198d9972ff80937115860d3d00de31/Erdos-132-convex-lattice/n19-nine-h13-m2-contact5-1074/theorem.md) are already excluded. The two remaining types have shorter span six in both diameter pairs and are represented by {06,17} and {06,18}.
+
+The former has two disjoint edges of active-vertex adjacency, the latter one. As in the earlier explicit ear argument, every off-hull second-distance contact is with an active endpoint and lies in its unique diameter partner's ear. Only consecutive partners have overlapping ears, and the two ears are entirely on one open side of the line through their two centers. Equal-radius circles can meet in at most one point on that side. No triple contact is possible for these adjacency patterns. Therefore at most six plus the number of active-vertex adjacencies second-distance pairs involve nonextreme sites. The required full hull-mask thresholds are twelve and thirteen respectively.
+
+| Diameter pairs | Raw masks | Grouped visits | Rows | Distinct terminal masks | Exact cycle covers | Rank inputs |
+|---|---:|---:|---:|---:|---:|---:|
+| 06,17 | 29,686 | 105,682 | 15,459 | 4,628 | 473 | 4,155 |
+| 06,18 | 22,754 | 88,038 | 12,962 | 3,786 | 339 | 3,447 |
+
+Independent Python and JavaScript generators agree. Two separate cycle searches (star enumeration and adjacency DFS) identify exactly 812 full marked masks with a two-site diameter cover outside a cycle of nine second-distance edges. Deleting the cover from the whole set leaves seventeen sites with at most eight distances and a diameter nine-cycle, contradicting the [global twelve-site cap](https://github.com/blakestone-x/math/blob/3964d5b2dd0adeb7a8bb91e1107ccb3f34959417/Erdos-132-convex-lattice/diameter-c9-global-sharp-1064/theorem.md).
+
+All other terminals are handled by the exact rank solver. Start with the audited reject-only circumcenter rule and 2,000 visits per chamber. Whenever an input has an open chamber, restart its ten chambers with fixed-point circumcenter propagation and the lower-endpoint tie-break, at 20,000 visits per chamber. The fixed-point rule narrows intervals only when the corresponding distance to a certified circle is forced by its unique circumcenter. The tie-break changes only the order of enumerating variables. The wrapper verifies the exact source edits, and no limit exit or complete noncontradictory word is counted as an exclusion.
+
+Run `python3 verify.py` with Python 3 and Node. The default run regenerates the census and checks every terminal in forward rank-value order. The saved `verified-forward.txt` records the completed forward search with the raw inputs independently cross-matched to fresh regenerated masks. Use `--reverse` for the other traversal order, or `--analytic-only` for just the grouped census and analytic partition. The two new types plus the 29 immutable prior orbit closures complete exactly the claimed two-diameter scope.
