@@ -1,6 +1,6 @@
 # A396804: the corrected modulo-three six-cycle
 
-**Attribution correction (December 11, 2026).** Lien-Hung Su's [*Congruence Structures and Diagonal Inversion in Formal Generating Functions*](https://doi.org/10.5281/zenodo.23564835), November 18, 2026, already proves the corrected A396804 modulo-three cycle (Theorem 8.2 and Corollary 8.3) and the full modulo-five formula and exclusion (Theorem 8.5). The proofs in this packet are independent alternative derivations, not first solutions. Su's general-prime theorem covers classes 0, 1 and 2; the full-residue finite Hurwitz algebra and period bound for arbitrary primes and composition counts are not stated there. No claim of historical priority is made for that broader theorem.
+**Attribution correction (December 11, 2026).** Lien-Hung Su's [*Congruence Structures and Diagonal Inversion in Formal Generating Functions*](https://doi.org/10.5281/zenodo.23564835), October 23, 2026, already proves the corrected A396804 modulo-three cycle (Theorem 8.2 and Corollary 8.3) and the full modulo-five formula and exclusion (Theorem 8.5). The proofs in this packet are independent alternative derivations, not first solutions. Su's general-prime theorem covers classes 0, 1 and 2; the full-residue finite Hurwitz algebra and period bound for arbitrary primes and composition counts are not stated there. No claim of historical priority is made for that broader theorem.
 
 ## Result and scope
 Let F_d be the unique integral exponential generating series satisfying
