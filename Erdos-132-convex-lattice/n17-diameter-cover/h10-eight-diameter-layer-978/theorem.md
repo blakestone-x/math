@@ -1,0 +1,27 @@
+# Ten hull vertices and eight diameters: a hull-pair cap, layer reduction, and nine whole tree types
+
+**Theorem.** A hypothetical 17-point Erdős–Pach #132 counterexample with ten strict hull vertices and exactly eight diameter pairs has at most eight second-distance pairs entirely on its hull. It has at least ten pairs linking a hull site to a nonextreme site, at least five supported nonextreme sites, and at least three nonextreme sites with two contacts each. There are at most three convex layers. This is not the full eight-diameter exclusion.
+
+## Exact proof of the cap
+
+The [ten-hull upper-diameter result](https://github.com/blakestone-x/math/blob/5425fcba5fb57d8e3f2cba9fb30ab62b9b562872/notes/Fathom-proof-batch-2026-12-11-972utc.md) leaves just the exactly-one-inactive eight-diameter trees and gives a Python census of 91 canonical types. The active-cycle footprint cutoff in that census produces 7,875 admissible hull second-distance markings. The [second-distance four-cycle exclusion](https://github.com/blakestone-x/math/blob/fathom/proof-batch-2026-12-10-958utc/notes/Fathom-proof-batch-2026-12-10-958utc.md), or the stronger [diameter ratio bound](https://github.com/blakestone-x/math/blob/aafbd1abf5daef4755f291343561c15479f19af9/notes/Fathom-proof-batch-2026-12-10-959utc.md), removes hull markings containing a four-cycle: four distinct equal-side vertices would have a diagonal of length at least sqrt(2) times the side. The remaining counts by marking cardinality are as follows.
+
+| Hull d pairs | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| Markings | 2,184 | 2,835 | 1,918 | 752 | 165 | 20 | 1 |
+
+The independent JavaScript marking census agrees with the Python count for each type, and crosscheck.py additionally matches the individual 21 high-mark inputs between implementations. Both exact gap chambers reject every one of the 21 input masks with at least nine marks: 42 completed searches, 26,604 visits, zero words. The unique ten-mark row also closes using only diagonal sums and oriented side-side-side propagation, without product, trapezoid or circle-union refinements. These use the same previously pinned hull-rank necessities as in [batch 977](https://github.com/blakestone-x/math/blob/d0d56558c71c9d4188b964715e212e1f8dad085c/Erdos-132-convex-lattice/n17-diameter-cover/h10-one-tree-next22-977/theorem.md); no unknown geometry is assumed or numerical optimizer used.
+
+## Consequences for interior sites
+
+At least 18 pairs have the second-largest distance d. No pair of nonextreme sites can realize d: the radius-d disk centered at either such site contains all points (the center has no diameter), and a boundary point of that disk among the sites is strictly exposed by its tangent. Thus at least ten d-pairs link hull and nonextremes. A nonextreme has at most two such neighbors by the [ten-hull cap](https://github.com/blakestone-x/math/blob/f40ba816a04adce4b0526d9e91b67490c83987f6/Erdos-132-convex-lattice/n17-diameter-cover/h10-spoke-cap-965/theorem.md). At least five sites must be supported. Since there are seven sites, at least three must carry double contacts. If exactly five are supported, all five are doubles and exactly eight d-pairs are on the hull.
+
+A hull site supporting a nonextreme at d has all nonextremes in its radius-d disk, because no nonextreme can be a diameter endpoint. The tangent at the supported site strictly exposes it within the nonextreme set. Hence at least five of the seven nonextremes are vertices of the second convex layer. After removing that layer only zero, one or two sites remain, so the configuration has at most three layers.
+
+For a separate reusable bound, adapt [Mehta's farther-point layer observation](https://github.com/dwijm12/erdos-132/blob/main/part-2/lean/README.md#the-proof). If p and q are on layers i and j starting at one, there are at least i+j−2 distinct distances strictly longer than |pq|. Move p to a farther vertex of the previous layer while holding q fixed, and repeat i−1 times; next hold the new p fixed and move q to earlier layers j−1 times. Strict convexity of the squared norm gives a strict increase at each move, since a site in a later layer is a convex combination of at least two distinct vertices of the previous hull. The resulting increasing sequence proves the bound. It uses no asymptotic assumption and does not require the two endpoints to be on distinct layers.
+
+## Nine further whole tree types
+
+The batch-972 zero-based tree indices 17, 24, 30, 46, 72, 76 and 80 are separately excluded. Each had nine original masks; the [coupled four-cycle and sponsorship filter](https://github.com/blakestone-x/math/blob/57f431f70196cc97cdbaf97e5bf0b79f0510d2fc/Erdos-132-convex-lattice/n17-diameter-cover/h10-one-tree-c4-973/theorem.md) leaves eight for type 17 and nine for each other type. All 62 surviving masks are reproduced individually. Both complete rank chambers reject each, for 124 completed chambers, 246,605 visits and zero words. Two further types, 1 and 10, have 30 and 37 surviving masks after the coupled filter. All 67 remain within the new eight-mark cutoff; their 134 chambers close with zero words in 65,480 visits. These nine types are disjoint from the 50 previously excluded; 32 of the original 91 remain in this branch. The hull-cap result above does not count additional whole types.
+
+Replay the general cap by running node upper.cjs, the independent 21-input match by python3 crosscheck.py, and the nine whole types by python3 verify.py.
