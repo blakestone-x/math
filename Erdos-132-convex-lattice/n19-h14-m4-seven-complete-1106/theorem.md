@@ -1,0 +1,13 @@
+# At fourteen hull vertices, four diameter pairs must be disjoint
+
+**Theorem.** If a nineteen-point counterexample to [Erdős–Pach #132](https://www.erdosproblems.com/latex/132) has fourteen strict hull vertices and exactly four diameter pairs, then no two diameter pairs share an endpoint.
+
+The complete necessary dihedral census has 932 four-edge types. There are 88 on five active endpoints, 386 on six, 364 on seven and 94 on eight, with none smaller. The five- and six-endpoint types were excluded in [1094](../n19-h14-m3-complete-and-m4-1094/theorem.md) and [1100](../n19-h14-m4-six-endpoints-complete-1100/theorem.md). The present packet excludes all 364 seven-endpoint types. A graph with four edges and eight active vertices consists of four vertex-disjoint edges, which proves the restriction. This leaves the matching sector and the full nineteen-point case outside the claim.
+
+## Mask and terminal proof
+
+A nineteen-point counterexample has exactly nine positive distances, and its second-largest distance occurs at least twenty times. The [two-neighbor bound](../second-distance-local-degree2-1030/README.md) at each of the five nonextreme sites caps the number of off-hull pairs at ten. Taking the minimum of this and the [signed-ear triangle-or-cap bound](../n19-nine-h14-h15-m3-refined-contact2-1088/theorem.md) for each graph gives the required minimum hull multiplicity.
+
+Independent Python and JavaScript canonical censuses agree on the complete universe and on the full-mark counts for the selected types. Exact grouped propagation covers 11,339,793 necessary masks in chunks of at most 20,000. There were 7,295,574 grouped visits and 432,590 residual chamber rows, deduplicating by graph to 221,390 terminal masks. For 771 the paired exact C9 searches certify a nine-cycle outside a cover of at most four vertices. This leaves at least fifteen sites after deleting the cover, impossible by the [twelve-site cap](../diameter-c9-global-sharp-1064/theorem.md). The other 220,619 masks close all 2,206,190 necessary terminal chambers. Initial searches used 21,166,881 visits; the three masks that hit an initial limit were rechecked in 9,357 additional visits, with no final cutoff.
+
+Run `python3 scope.py` for the full census and receipt partition. Run `python3 verify.py` for the exact replay, or `python3 verify-finish.py --indices IDS` to replay a chosen subset with bounded batches of temporary terminal inputs and the saved, independently checked census. Two stopped raw-only rows are retained, never accepted without their completed replay. The scope check verifies that every required ID is accepted exactly once.
