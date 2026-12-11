@@ -1,0 +1,9 @@
+# At hull fourteen, five diameter pairs on seven endpoints have maximum degree two
+
+**Theorem.** A nineteen-point counterexample to [Erdős–Pach #132](https://www.erdosproblems.com/latex/132) with fourteen strict hull vertices, five diameter pairs and exactly seven diameter-active sites must have diameter maximum degree two.
+
+[Batch 1111](../n19-h14-m5-low-complete-1111/theorem.md) excludes fewer than seven active endpoints here. Of the 1,279 seven-endpoint types in the complete 3,486-type five-edge census, 541 contain a degree-three-or-higher vertex. We exclude all 541. The other 738 have maximum degree two, since the degree sum ten on seven endpoints forces a degree of at least two. Those types and higher endpoint counts are outside the theorem.
+
+In a counterexample, d, the second-largest of the nine distances, occurs at least twenty times. Its off-hull pairs are capped by ten from the [degree-two bound](../second-distance-local-degree2-1030/README.md) on the five nonextreme sites, and by the [signed-ear bound](../n19-nine-h14-h15-m3-refined-contact2-1088/theorem.md). Use the smaller cap. The exact mask count 5,287,500 agrees between independent JavaScript and Python. Grouped propagation uses 4,157,216 visits and leaves 427,384 rows, or 199,597 distinct terminal masks after within-type deduplication. None requires a nine-cycle or pentagon witness. All ten rank chambers close for every terminal, with 21,505,703 initial visits and 243,924 more on 50 retried inputs. No final cutoff remains.
+
+Run `python3 audit.py . --recount` for the full scope and mask recount and `python3 verify-pentagon.py` for the streamed exact replay. The pentagon code is inherited, but there is no five-cycle in these seven-endpoint five-edge types. Receipt columns are documented in the [final hull-fifteen five-diameter packet](../n19-h15-m5-complete-1113/theorem.md).

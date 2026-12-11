@@ -1,0 +1,44 @@
+"""Check proof-packet census and each complete per-type receipt."""
+import csv,json,subprocess,sys
+from pathlib import Path
+from collections import Counter
+p=Path(sys.argv[1]).resolve()
+sys.path.insert(0,str(p))
+from generate import n,solve,edge
+from contact import cap
+assert n==15
+m=5
+R=solve(m)
+def canon(U):
+ return min(tuple(sorted(edge(a+s*x,a+s*y) for x,y in U)) for a in range(n) for s in (-1,1))
+part=Counter(); expected={}
+for i,U in enumerate(R):
+ active=set(sum(U,()))
+ a=len(active)
+ d=max(sum(x in e for e in U) for x in active)
+ part[a]+=1
+ if a==9:
+  adjacent=sum((x+1)%n in active for x in active)
+  expected[i]=min(cap(U)[0],8)
+assert dict(part)==({5:88,6:386,7:364,8:94} if n==14 else {5:1,6:105,7:664,8:1064,9:509,10:73})
+assert len(expected)==509
+j=p/'independent.cjs'
+independent=json.loads(subprocess.check_output(['node',str(j),'--types',str(m)],text=True))
+assert len(independent)==len(R) and {canon(U) for U in R}=={canon(U) for U in independent}
+data=json.loads((p/'masks.json').read_text())
+if '--recount' in sys.argv:
+ assert json.loads(subprocess.check_output(['node',str(j),str(m)],text=True))==data
+C={canon(r['U']):(r['count'],r['off']) for r in data}
+assert len(data)==len(C)==len(expected) and set(C)=={canon(R[i]) for i in expected}
+total=Counter(); seen=set()
+with (p/'receipts.csv').open(newline='') as f:
+ for row in csv.reader(f):
+  i,raw,g,rows,term,cy,first,v1,retry,v2=map(int,row)
+  assert i in expected and i not in seen
+  seen.add(i)
+  assert C[canon(R[i])]==(raw,expected[i])
+  assert first+cy==term and retry<=first and term<=rows
+  total.update(dict(raw=raw,group=g,rows=rows,terminal=term,C9=cy,first=first,visits=v1,retries=retry,retry_visits=v2))
+assert seen==expected.keys()
+assert total['raw']==sum(v[0] for v in C.values())
+print('PASS',n,m,len(seen),sorted(part.items()),dict(total))
