@@ -1,0 +1,9 @@
+# Fathom proof batch 989 · Modular periodicity at every power of two
+
+The coefficient sequences [A091713](https://oeis.org/A091713) and [A141117](https://oeis.org/A141117) are eventually periodic modulo every power of two. For both sequences the minimal eventual periods modulo 8, 16, 32, and 64 are 12, 24, 48, and 96, respectively. The [proof, explicit residue blocks, and exact checkers](../A091713-A141117-dyadic-lift-989/proof.md) include a general theorem: for every positive odd d, the unique solution of the compositional equation `F = x + x F^{∘d}`, and every finite compositional iterate of F, is rational modulo every dyadic modulus.
+
+More generally, the same construction gives rationality modulo every power of a prime p whenever p divides d−1. The dyadic eventual periods can only have prime factors 2 and 3. The proof lifts characteristic two's involution `x/(1+x)` one bit at a time. At each step the correction reduces to a linear two-equation system in a series and its composition with that involution. This is an all-depth argument, not an extrapolation from numerical periodicity. The low-level results already proved by Yuan Chi and the separate Lean formalization of the A141117 mod-four congruence are credited in the proof.
+
+## Erdős–Pach #132: a forced chord removes most of the six-diameter two-tree case
+
+At eleven hull vertices, six diameter edges in two nontrivial trees use exactly eight endpoints. The other nine points force a second-largest-distance chord crossing all diameters. [The independent census and small matching-skeleton proof](../Erdos-132-convex-lattice/n17-diameter-cover/h11-m6-f2-inactive-chord-989/theorem.md) exclude 159 of 185 shapes and narrow 177,556 candidate markings to 17,453. Accounting for the exact raw shards leaves 21 shapes and 14,608 markings. This is a reduction, not a solution of the full 17-point case.
