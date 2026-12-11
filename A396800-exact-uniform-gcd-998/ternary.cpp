@@ -1,0 +1,4 @@
+#include <vector>
+#include <iostream>
+using namespace std;
+int main(int argc,char**argv){int d=stoi(argv[1]),N=stoi(argv[2]),M=d;vector<vector<int>>C(N+1,vector<int>(N+1));for(int n=0;n<=N;n++){C[n][0]=C[n][n]=1;for(int k=1;k<n;k++)C[n][k]=(C[n-1][k-1]+C[n-1][k])%M;}vector<vector<vector<int>>>B(d-1,vector<vector<int>>(N+1,vector<int>(N+1)));for(auto &b:B)b[0][0]=1;vector<vector<int>>G(d,vector<int>(N+1));vector<int>E(N+1);E[0]=1;for(int n=1;n<=N;n++){G[0][n]=n*E[n-1]%M;for(int l=0;l<d-1;l++){auto &b=B[l];auto &g=G[l];b[n][1]=g[n];b[n][n]=1;for(int k=2;k<n;k++){long long v=0;for(int j=1;j<=n-k+1;j++)v+=C[n-1][j-1]*g[j]*b[n-j][k-1];b[n][k]=v%M;}long long v=0;for(int k=1;k<=n;k++)v+=G[0][k]*b[n][k];G[l+1][n]=v%M;}long long v=0;for(int k=1;k<=n;k++)v+=C[n-1][k-1]*G[d-1][k]*E[n-k];E[n]=v%M;if((G[0][n]-n)%M){cout<<"FAIL "<<d<<" "<<n<<" "<<G[0][n]<<endl;return 0;}}cout<<"NOFAIL "<<d<<" "<<N<<endl;}
