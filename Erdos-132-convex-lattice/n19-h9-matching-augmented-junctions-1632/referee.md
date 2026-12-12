@@ -1,0 +1,7 @@
+# Independent internal audit
+
+Pass for the incidence refinement as stated. Independently pinned the six-center diameter matching first, then generated all compatible extensions and hull mark cliques, and screened them by the two local exclusion patterns. The full sequence of 883→282→162 and 22,896→5,613→4,217, the support totals and all exception categories match. Run python3 -I -B independent.py and compare replay.txt.
+
+For the geometric transfer, the added active noncenter belongs to K and has no diameter to a center. It has low distance to any nonvertex in the comparison (it is a noncenter), and at most unit distance to every other chosen effective hull junction (these are inactive). Adding just one is essential. The same unit-pair sector argument uses genuine spokes into the other inactive or noncenter disk, so the unique optional unit pair remains opposite. The large-gap witness case of 1623 has K within the center hexagon and cannot contain any hull addition, preserving its original hypotheses. No old chart can use two active additions. At the later descriptive incidence stage, pairs of actual hull junctions are counted with both marks and diameters, and no low-distance geometry is applied to two additions.
+
+The lower bound on spokes comes from richness and forces t≤e+j−10; the table separately bounds this expression. Thus full support for one center mark is a theorem in this scope, not an additional modeling assumption. This is internal audit, not external peer review.
