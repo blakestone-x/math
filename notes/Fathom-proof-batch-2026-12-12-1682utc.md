@@ -1,0 +1,5 @@
+# Batch 1682: rare distances at cube-root scale
+
+For every set of \(n\) distinct planar points, the number of distances occurring on at most \(n\) unordered pairs is \(\Omega(n^{1/3}/(\log n)^5)\). In the low-rarity regime, the proof also controls the multiplicities of the largest distinct distances. This improves the exponent \(7/24\) in batch 1676. It does not give a numerical finite cutoff or settle the 19-point case.
+
+The [theorem and proof](../Erdos-132-convex-lattice/rare-distance-cube-root-growth-1682/theorem.md) include the dependency trail. The [technical appendix](../Erdos-132-convex-lattice/rare-distance-cube-root-growth-1682/pinning.md) and [ellipse argument](../Erdos-132-convex-lattice/rare-distance-cube-root-growth-1682/ellipses.md) are part of the proof. An independent adversarial reread and both cold computational replays passed; the [second audit](../Erdos-132-convex-lattice/rare-distance-cube-root-growth-1682/second-audit.md) records independent proof checks and their scope. This is internal mathematical review, not formal verification or external peer review.
