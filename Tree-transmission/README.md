@@ -20,6 +20,20 @@ For $k=1$ the path shares its maximum with precisely the other trees having a ch
 
 **Hitting time theorem.** For the simple random walk, sum the larger of the two directional expected hitting times over unordered vertex pairs. For every $n\ge4$, the unique maximizer among nonpaths is the tripod with arms $1,1,n-3$. Its deficit against the path is $2n^2-13n+25$. The [one-page proof](hitting-time.pdf) uses the path comparison for total transmission irregularity and a separate Wiener index estimate.
 
+## Merging two pendant paths
+
+[Proof](merging.pdf) · [Editable source](merging.tex) · [Check](check-merge.py) · [Output](merge-checks.txt)
+
+[Palacios and Petojević](https://doi.org/10.3390/math14142525) treat a leaf and a path of length $b$ when $n\ge2b+2$. Their concluding remarks propose replacing any two pendant paths at a common vertex with one of their combined length. We obtain a quantitative bound with no length restriction. For lengths $a,b\ge1$, write $p=n-a-b-1$ for the number of vertices outside the two arms and their junction. After the replacement,
+
+$$
+HT(T')-HT(T)\ge W(T')-W(T)=pab ,
+$$
+
+where $W$ sums distances over unordered pairs. Thus the hitting time index strictly increases if the junction has any other neighbor. The proof separates the transmission changes into a nonnegative shift and transfers between symmetric positions on the path. It yields another proof of the path maximum by eliminating one leaf per step.
+
+Run `python3 check-merge.py` to compare the predicted gain with directed hitting times. The checks cover every rooted attachment with up to seven outside vertices and all positive pairs of lengths giving total order at most twelve, allowing duplicate tree shapes, plus ten larger examples. The proof is independent of those checks.
+
 ## Attribution and method
 
 [Tamura, Palacios and Petojević, arXiv:2612.03860v1](https://arxiv.org/abs/2612.03860v1), pp. 16–18 and 24, state Conjecture 7.2 for all the $D_k$ and show how it implies Conjecture 7.1 and the path bound for hitting times. They prove $k=1,2$ and check through order 15. The [trureturing dossier](https://www.trureturing.org/research/tamura-palacios-petojevic-conjecture-7-2/) already registers the path inequality as proved. It describes a threshold argument based on comparing charges per vertex on branches. We have not replayed that formalization. We claim no priority for either path conjecture or the implied path optimum for hitting times.

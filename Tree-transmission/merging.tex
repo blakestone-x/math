@@ -1,0 +1,141 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Merging two pendant paths increases hitting time},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Graph theory}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+\begin{document}
+\sect{A local operation on trees}{Merging two pendant paths increases hitting time}
+
+Let the $n$-vertex tree $T$ have a vertex $v$ incident with two pendant paths of lengths
+$1\le a\le b$ in edges. Their interior vertices have degree two and their
+tips are leaves. Replace them by one pendant path of length $a+b$ at $v$
+to obtain $T'$. Write $N=a+b$, $p=n-N-1$ and $G=pab$.
+
+\boxtext{\textbf{Theorem.} For the hitting time index $HT$ and the Wiener index $W$,
+\[
+ HT(T')-HT(T)\ \ge\ W(T')-W(T)=G.
+\]
+In particular $HT$ strictly increases whenever $v$ has a third neighbor.
+If $p=0$ both trees are paths.}
+
+\href{https://doi.org/10.3390/math14142525}{Palacios and Petojevi\'c (2026)},
+Proposition 1, treat $a=1$ under $n\ge2b+2$. Their concluding remarks
+propose the general operation. We prove the increase without a length
+restriction. It also gives a direct proof that the path uniquely maximizes
+$HT$ among trees. Indeed, root any nonpath at a leaf and choose a deepest
+vertex of degree at least three. Merging two child arms reduces the number
+of leaves by one, so iteration ends at a path.
+
+\sub{How the transmissions change}
+Assume $p\ge1$. Write $t$ for the transmission vector (the sums of distances
+from individual vertices), $W$ for the sum over unordered pairs and
+$A(t)=\sum_{i<j}|t_i-t_j|$. We use
+\[
+ HT(T)=(n-1)W(T)+A(t),\qquad W(T)=\tfrac12\sum_i t_i
+\]
+as in \href{https://arxiv.org/abs/2612.03860}{Tamura, Palacios and Petojevi\'c},
+Propositions 3.2 and 7.1 and Theorem 4.1. Here $HT$ sums the larger
+directional mean hitting time over unordered pairs for simple random walk.
+
+Index the path vertices by $0,\ldots,N$. The other $p$ vertices form a set
+$R$, attached through $v$ at position $a$ before and position $0$ after
+merging. This indexing matches the paths in their natural order, so $v$
+need not retain its index. Write $r_x=d(x,v)$ for $x\in R$ and
+$S=\sum_{x\in R}r_x$. Put $P_j=P_0-j(N-j)$, the transmission at $j$ on
+the bare path, where $P_0=N(N+1)/2$. Then
+\[
+ t_j=P_j+S+p|j-a|,\qquad t'_j=P_j+S+pj,\qquad
+ t'_x=t_x+P_0-P_a=t_x+ab .
+\]
+In particular the path entries gain $p(P_0-P_a)=G$ in total and those
+on $R$ gain another $G$. This proves the assertion for $W$.
+
+\lead{Averaging the gains}
+Introduce an intermediate vector $U=t+\delta$ by
+\[
+ \delta_j=p\min(j,N-j,a)\quad(0\le j\le N),\qquad
+ \delta_x=ab\quad(x\in R).
+\]
+For $0\le j<a$ the pair $(U_j,U_{N-j})$ is already in increasing order,
+allowing equality. To obtain $t'$ subtract $p(a-j)$ from the first entry
+and add it to the second. All other entries are unchanged.
+\newpage
+\sect{Proof continued}{Bounding the loss in absolute differences}
+
+Each pair transfer preserves the sum and increases its internal absolute
+difference by $2p(a-j)$. The sum of absolute differences to any third
+entry cannot decrease, by convexity of absolute value. Hence
+\[
+ A(t')-A(U)\ge 2p\sum_{j=0}^{a-1}(a-j)=p a(a+1)=G(a+1)/b. \tag{1}
+\]
+
+\sub{A bound from the sizes of the shifts}
+The shifts $\delta$ also have sum $G$ on each of the two groups. Each is
+nonnegative, at most $G/b$ on the path and $G/p$ off it. The triangle
+inequality yields
+\[
+ A(U)-A(t)\ge-\sum_{i<j}|\delta_i-\delta_j|
+ =-2(n-1)G+2\sum_{i<j}\min(\delta_i,\delta_j). \tag{2}
+\]
+For the path entries alone,
+$\sum_{i,j}\min(\delta_i,\delta_j)\ge(b/G)\sum_{i,j}\delta_i\delta_j=bG$.
+Removing the diagonal and halving gives at least $(b-1)G/2$. The same
+calculation gives $(p-1)G/2$ on $R$. For pairs between the groups,
+$\min(\delta_i,\delta_j)\ge\min(p,b)\delta_i\delta_j/G$, giving at least
+$\min(p,b)G$. Combining these bounds with (1), (2) and the Wiener gain gives
+\[
+ \frac{HT(T')-HT(T)}G
+ \ge 2\min(p,b)-a-2+\frac{a+1}{b}. \tag{3}
+\]
+For $p\ge b$ the right side is least at $a=b$ and hence at least
+$b-1+1/b\ge1$.
+
+\sub{The extra contribution when $p<b$}
+Consider $x\in R$ and $1\le j\le a$. Put $X=t_x-t_j$ and
+$g=\delta_x-\delta_j=ab-pj\ge0$. The slack for this pair in the
+triangle inequality (2) is
+\[
+ |X+g|-|X|+g=2\min(g,\max(0,U_x-U_j)).
+\]
+By $d(x,y)\ge r_y-r_x$ on $R$ we have
+\[
+ U_x=P_0+(N+1)r_x+\sum_{y\in R}d(x,y)\ge P_0+S,\qquad
+ U_j=P_j+S+pa .
+\]
+Thus $U_x-U_j\ge j(N-j)-pa$. This lower bound is also at most $g$,
+since $j(N-j)\le ab$ for $1\le j\le a\le N/2$. Even if some of these
+bounds are negative we may add to the right side of (3) the quantity
+\[
+ \frac{2p}{G}\sum_{j=1}^a \big(j(N-j)-pa\big)
+ =a+1+\frac{(a+1)(a-1)}{3b}-\frac{2pa}{b}.
+\]
+The resulting bound simplifies to
+\[
+ 1+2(p-1)(1-a/b)+\frac{(a-1)(a-2)}{3b}\ge1
+\]
+because $a$ is a positive integer. This proves the remaining case.
+\hfill$\square$
+\end{document}
