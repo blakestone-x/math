@@ -1,0 +1,3 @@
+# Independent internal audit
+
+The original draft used the wrong direction of rotation at the third contact and is not part of this proof. Verified the new contact sign, the twelve-site convex perimeter bound, and the integer-rounding direction for the added squared minimum bound (pi/12)^2. Independently rechecked all 72 labels, arm coordinates, corner choices and contact signs. A cold optimized undefined-behavior sanitizer replay matched all 77,631 terminal boxes, with none open. A separate exhaustive test of the 216 nearby depth-13 boxes covering the rejected sign-only residual also closed after adding the independent perimeter bound.
