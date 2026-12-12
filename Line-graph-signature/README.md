@@ -1,6 +1,8 @@
-# The signature of line graphs at small cyclomatic number
+# The signature of line graphs at fixed cyclomatic number
 
 Let $f(c)$ be the largest possible number of positive minus negative adjacency eigenvalues of the line graph $L(G)$, where $G$ ranges over all finite connected simple graphs with $|E(G)|-|V(G)|+1=c$.
+
+**12 December 2026 · Candidate for every rank.** The [new argument](all-ranks/README.md) replaces the rank-by-rank search by induction on a bridgeless graph with degrees two and three. [Proof draft](all-ranks/proof.pdf) · [Editable source](all-ranks/proof.tex). Independent review remains open. The earlier fixed-rank results below stand separately.
 
 For all $c\ge2$ the maximum satisfies $f(c)\le\lfloor2c/3\rfloor$. The acyclic-matching theorem and exact search give further sharp values above nine independent cycles. The manuscript treats arbitrary graph order, subdivisions and attached trees. [New exact values, general bounds and complete verification](forest-bounds.md)
 

@@ -1,0 +1,216 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,tikz,fancyhdr}
+\usepackage[margin=.91in,top=.94in,bottom=.92in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\definecolor{orange}{HTML}{AE451B}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Big Math Research | Sharp signatures of line graphs at fixed cycle rank},pdfauthor={Research draft for Blake Stone}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Spectral graph theory}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Research draft for Blake Stone\enspace /\enspace Pending independent review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\sg}{\operatorname{sig}}
+\newcommand{\ac}{\nu_{\mathrm{ac}}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\repo}[2]{\href{https://github.com/blakestone-x/math/blob/main/Line-graph-signature/#1}{#2}}
+\raggedbottom
+\begin{document}
+{\color{sea}\small\textsc{Research checkpoint 01\enspace /\enspace Proposed proof}}\par
+{\fontsize{25}{29}\selectfont\color{ink}\bfseries Sharp signatures of line graphs\\ at fixed cycle rank\par}
+\vspace{4pt}
+For a finite connected simple graph $G$, write $c(G)=|E(G)|-|V(G)|+1$. Its line graph $L(G)$ has one vertex per edge of $G$, with adjacency for incident edges. Write $s(G)=\sg A(L(G))$, where signature counts positive eigenvalues minus negative eigenvalues, including multiplicities and ignoring zeros.
+\boxtext{\lead{Proposed theorem} For every such $G$, $2s(G)\le c(G)+1$. Consequently
+\[
+  \max_{c(G)=c} s(G)=\fl{\frac{c+1}{2}}\qquad(c\ge 0).
+\]
+This is Conjecture 5.4 of Andrea Paone and Marco Paone [1].}
+\sub{How the argument avoids a rank cutoff}
+Earlier work in the project [3] reduces the upper bound to finding enough disjoint edges whose endpoints induce a forest. Subdivision creates the difficulty. A degree-two vertex contributes twice as much to the required bound as a degree-three vertex. The usual order bound for subcubic graphs [2] alone can fall short when there are many subdivisions.
+
+The key is to choose a smallest side of a two-edge cut in a cubic graph. Inside that side, no edge belongs to a two-edge cut. A subdivision on its boundary permits a local replacement that gains one matched edge on restoration. Without such a subdivision, remove the whole side and use [2] on the vertices left after reserving three of them. These two operations avoid a separate search at each cycle rank.
+\sub{The matching claim}
+A matching is \emph{acyclic} if its endpoints induce a forest, including every edge between selected endpoints. Write $\ac(U)$ for its maximum size. For a simple connected bridgeless graph $U$ with all degrees two or three, let $O$ count the degree-three vertices and $R$ the degree-two vertices. Set
+\[
+ q=O/2+R,\qquad h(q)=\fl{(q-1)/2}.
+\]
+\lead{Theorem A} $\ac(U)\ge h(q)$. Equivalently this is $\ac(U)\ge\lfloor |V(U)|-(|E(U)|+1)/2\rfloor$. Pages 2--5 give the proof. Pages 6--8 transfer it to line graphs using the project's spectral and separator arguments, reproduced here. Page 9 records checks and sources.
+
+\lead{A concrete consequence} At cycle rank 90 the proposed upper bound is 45. The project's 405-vertex example attains 45, as independently recalculated here. If the proof holds, this determines the exact value and resolves the same question at every larger rank.
+
+\lead{Status} This is an AI-assisted proof candidate. The mathematical argument uses no computational cutoff. The finite tests are separate, and independent review, formal verification and a full priority check remain outstanding.
+\newpage
+\sect{01\enspace /\enspace Theorem A}{Reduce the paths and parallel edges}
+Use induction in lexicographic order on $(q,O)$. A vertex is \emph{selected} when it is an endpoint of the current matching. Undoing a reduction must preserve the forest on all selected vertices. Decreasing $q$ by $d$ requires a gain of at most $\lceil d/2\rceil$ pairs, and for $d=2$ the required gain is exactly one.
+
+If $O=0$, select $2h(q)$ consecutive vertices on the cycle and pair them along the path. For $R=0$, Theorem 2 of F\"urst and Rautenbach [2] gives $O/4$ pairs except for $K_{3,3}$, where one edge suffices. We use the full version on page 5.
+\sub{Paths}
+Suppress all degree-two vertices to obtain a connected bridgeless cubic multigraph $K$. There is no loop, since its third incidence would be a bridge. Call the vertices of $K$ ordinary. Call each degree-two vertex of $U$ a unit. Label each edge by its number of units.
+
+Whenever a path $a,u,v,b$ with consecutive units $u,v$ can be replaced by $ab$ without creating a parallel edge, do so. This reduces $q$ by two. If $ab$ was matched, restore $au,vb$. Otherwise add $uv$. If both ends are selected, the induced edge becomes a path. With at most one end selected, the new part has at most one attachment. The reduction preserves bridgelessness by replacing paths on cycles. A path with at least three units always permits this operation, since the third unit has precisely its two path neighbors. Thus labels are at most two, and a label two requires a parallel link of label zero.
+\sub{Parallel edges}
+Three parallel links exhaust $K$. Up to order, their labels are $(0,1,1),(0,1,2),(0,2,2)$ or $(1,1,1)$. One pair suffices except for $(0,2,2)$, where the two pairs of consecutive units work. Otherwise a double bundle between $x,y$ has labels $(0,1),(0,2)$ or $(1,1)$. Write $a,b$ for the immediate outside neighbors at $x,y$. They are distinct, since a common unit would give a triple bundle and a common ordinary neighbor would force a bridge. The exterior is connected, since a component with just one attachment would give a bridge. Replacing the bundle and spokes by a path between $a,b$ preserves bridgelessness by the same cycle argument.
+\par
+\lead{Labels $(0,2)$ or $(1,1)$} Replace the bundle and its spokes by $a,z,b$ with one fresh unit. This drops $q$ by two. For $(0,2)$ write the long path $x,u,v,y$. Always use $uv$. If $az$ was matched, replace it by $ax$, omitting $y$, and reflect for $bz$. If $z$ was omitted, omit $x,y$. For $(1,1)$ call the units $u,v$. With $az$ matched, use $ax,yu$ and omit $v$. This replaces the selected connection by $a,x,u,y,b$ if $b$ was selected, or a pendant path otherwise. Reflect for $bz$. With $z$ omitted use only $xu$ locally. In each case one pair is gained.
+\newpage
+\sect{02\enspace /\enspace Theorem A}{Remove triangles and simplify markings}
+\lead{Labels $(0,1)$} The bundle is a triangle $x,w,y$ with unit $w$. If $a,b$ are nonadjacent replace the triangle and spokes by $ab$, dropping $q$ by two. Replace a matched $ab$ by $ax,yb$ with $w$ omitted. Otherwise add $xw$ with $y$ omitted. These operations subdivide a selected edge or add a pair with at most one attachment.
+
+If $ab$ exists, either both $a,b$ have degree two and the whole graph needs only one pair, or both have degree three. A single further edge would be a bridge. In the latter case denote the remaining neighbors by $d,e$. If $d=e$, this common vertex must have degree two, the entire graph has six vertices and one pair suffices. Otherwise replace $a,b,x,w,y$ and their incident edges by the path $d,z,e$, with $z$ fresh. The exterior is connected by bridgelessness, and $q$ drops by two. Replace a matched $dz$ by $da,xw$, omitting $b,y$. The new selected path attaches only at $d$. Reflect for $ez$. If $z$ was omitted, add $xw$ and omit $a,b,y$. This completes the parallel cases.
+\sub{Remove marks away from two-edge cuts}
+The remaining $K$ is simple. Call each once-subdivided edge \emph{marked}. If a marked edge $e$ belongs to no two-edge cut of $K$, delete its unit and incident edges. This gives a subdivision of $K-e$, connected and bridgeless because a bridge of $K-e$ would form a cut with $e$. The two ordinary ends become units, so $(O,R)$ becomes $(O-2,R+1)$. This preserves $q$ and reduces $O$. The child is induced, so its matching lifts unchanged.
+
+No two edges of a two-edge cut in a bridgeless cubic graph meet. Indeed, removing any vertex leaves a connected graph, since every component would need at least two of its three incidences. Deleting two edges there thus keeps the graph connected. A triangle meets a cut in zero or two edges, so any triangle of $K$ is now unmarked internally.
+\sub{Remove a bare triangle}
+Let $a,b,c$ be the triangle and $d,e,f$ their immediate exterior neighbors in $U$. At least two of $d,e,f$ differ, unless $U=K_4$, already settled. Relabel so $e\ne f$. Replace the triangle by a center $r$ joined to $e,f$ and to $d$ via a new unit $z$. This is simple and bridgeless by contraction and subdivision. Again $q$ stays fixed and $O$ drops by two.
+
+Map a selected $z$ back to $a$. Map a selected $r$ to $b$ if it was paired with $e$, to $c$ if paired with $f$, and to $b$ if paired with $z$. Omit the other triangle vertices. The matched edges lift, and every adjacency on lifted selected vertices maps to an existing child adjacency. Thus no cycle appears, even if $d$ coincides with $e$ or $f$.
+\newpage
+\sect{03\enspace /\enspace Theorem A}{A subdivision on the cut}
+We are left with a simple triangle-free cubic $K$ carrying at least one mark. Every mark lies in a two-edge cut. Choose a nonempty proper vertex set $B$ of \emph{minimum cardinality} with $|\delta_K(B)|=2$. Both sides are connected, since each component of either side needs at least two edges out. Call the ends in $B$ of its two crossing edges the ports. They are distinct.
+
+\lead{No internal edge of $B$ lies in a two-edge cut} First $K[B]$ is bridgeless. An internal bridge would separate a smaller set incident with at most one of the two exterior links and with that bridge, contradicting bridgelessness of $K$ or minimality of $B$. Suppose an internal edge $e$ belongs to a cut with $f$. If $f$ is also internal, some component separated from the connected exterior is a proper subset of $B$ with boundary two, impossible. If $f$ is external or crossing, $K[B]-e$ stays connected. Contracting this connected side shows that deleting $f$ alone would disconnect $K$, again impossible. In particular all internal edges are unmarked.
+\sub{Case I. A crossing edge is marked}
+Write that link in $U$ as $a,u,x$ with $x\in B$. Let $b,y$ be the two internal neighbors of $x$ and let $c,d$ denote the other immediate neighbors of $y$ in $U$. The four boundary vertices $a,b,c,d$ are distinct. Simplicity and triangle-freeness rule out a shared ordinary neighbor, and any unit at $c$ or $d$ belongs to a different link. Erase $xy$ and replace $a,u,x,b$ by $ab$ and $c,y,d$ by $cd$.
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=.73cm,thick,every node/.style={font=\small}]
+\draw[ink] (0,1)--(3.6,1) (0,0)--(3.6,0);
+\draw[orange,very thick] (2.4,1)--(2.4,0);
+\foreach \x/\y/\t/\pos in {0/1/a/above,2.4/1/x/above,3.6/1/b/above,0/0/c/below,2.4/0/y/below,3.6/0/d/below}
+  \fill[ink] (\x,\y) circle (2.2pt) node[\pos] {$\t$};
+\draw[sea,fill=white,very thick] (1.2,1) circle (2.8pt) node[above=1pt] {$u$};
+\draw[->,dim] (4.25,.5)--(5.65,.5);
+\draw[sea,very thick] (6.3,1)--(9.9,1) (6.3,0)--(9.9,0);
+\foreach \x/\y/\t/\pos in {6.3/1/a/above,9.9/1/b/above,6.3/0/c/below,9.9/0/d/below}
+  \fill[ink] (\x,\y) circle (2.2pt) node[\pos] {$\t$};
+\end{tikzpicture}
+\end{center}
+Neither shortcut duplicates an edge. For ordinary endpoints that would give a triangle in $K$, and a unit endpoint on a different link has only its prescribed two neighbors. The child is a suppression of paths in a subdivision of $K-xy$, hence connected and bridgeless by the claim. It loses two ordinary vertices and one unit, so $q$ drops by two.
+
+\lead{Restore the top path first} Keep $y$ absent and $cd$ in place. If $ab$ is matched, replace it by $au,xb$. Otherwise add $ux$. This gains one pair and keeps a forest by the path argument on page 2. In particular $x$ is selected.
+
+\lead{Restore the bottom path} If $cd$ is unmatched, simply omit $y$, losing at most an induced edge. If $cd$ is matched, first erase the edge $cd$ in the current forest. Its ends are now in distinct components. Keep one end outside the component of $x$ and discard the other. Match the retained end to $y$. The only other selected neighbor of $y$ is $x$, so this joins separate components. The gain of one pair survives.
+\boxtext{\lead{Why the order matters} The top restoration may connect $x$ to one end of $cd$. Deciding which end to keep after that restoration guarantees the new attachment joins two different trees.}
+\newpage
+\sect{04\enspace /\enspace Theorem A}{A cut with no subdivisions}
+\sub{Case II. Both crossing edges are unmarked}
+Write the two edges as $ap,bp'$ with $p,p'\in B$ and $a,b$ outside. All vertices in $B$ are ordinary. Put $N=|B|$. The internal degree sum $3N-2$ is even. In fact $N\ge6$, since order two is impossible by simplicity and a four-vertex graph with five edges has a triangle.
+
+Replace $B$ and its two crossing edges by $a,z,b$ with a fresh unit $z$. The neighbors $a,b$ differ, the exterior is connected, and the new path preserves cycles through the old side. Thus the child is simple, connected and bridgeless. Its parameter is $q'=q-N/2+1$, so the needed gain satisfies
+\[
+ h(q)-h(q')\le \left\lceil\frac{N/2-1}{2}\right\rceil=\fl{N/4}.
+\]
+If the child matches $z$, label the ports so that it matches $az$. In the parent replace $az$ by $ap$ and omit $p'$. Choose an internal neighbor $s$ of $p$ different from $p'$ and omit $s$. If $z$ was not matched, omit all three vertices $p,p',s$. In either case it suffices to find $\lfloor N/4\rfloor$ acyclic pairs in
+\[
+ H=K[B\setminus\{p,p',s\}].
+\]
+Indeed $p$, if selected, has at most one neighbor left in $H$, and there is only one possible edge from the selected part of $B$ to the exterior. Neither connection can close a cycle.
+\sub{Why the three reserved vertices suffice}
+For a graph $H$ let $\kappa_H(J)$ count its components isomorphic to $J$. Theorem 2 of F\"urst and Rautenbach [2] gives for any simple subcubic graph without isolated vertices
+\[
+ 4\ac(H)\ge |V(H)|-\kappa_H(K_{2,3})-\kappa_H(K_4^+)-2\kappa_H(K_{3,3}),
+\]
+where $K_4^+$ subdivides one edge of $K_4$ once. Here every surviving vertex originally had three neighbors in $B$. An isolated vertex would have been adjacent to all of $p,p',s$, making a triangle with $ps$. The graph $K_4^+$ contains a triangle, and a cubic component $K_{3,3}$ could not have any edge to the rest of $K$.
+
+\lead{Choice of $s$} If a $K_{2,3}$ component $D$ occurs, its three edges to the deleted set must go one each to $p,p',s$. Indeed, adjoining a vertex incident to at least two of them would give a proper subset of $B$ with boundary at most $3+3-4=2$, impossible by bridgelessness and minimality. In particular $p$ has a second internal neighbor $t$ in $D$. Choose $t$ in place of $s$.
+
+Now every possible $K_{2,3}$ component must contain $s$, the only remaining neighbor of $p$ inside the new graph. But $D-t$ is a connected four-cycle attached to $s$ by exactly one edge and to nothing else. That edge is a bridge, impossible in a $K_{2,3}$ component. This eliminates the exception. Thus $\ac(H)\ge\lceil(N-3)/4\rceil=\lfloor N/4\rfloor$ for the chosen deletion. The induction proves Theorem A.\hfill$\square$
+
+\boxtext{\lead{An example where the switch matters} Take $K_{2,3}$ with parts $\{l,r\}$ and $\{u,v,w\}$. Add $ps,p's,pu,p'v,sw$ on three new vertices $p,p',s$. With $p,p'$ as ports, discarding $s$ allows at most one pair in an acyclic matching. Discarding $u$ instead allows the two pairs $sw,vl$. The audit joins two copies at corresponding ports.}
+\newpage
+\sect{05\enspace /\enspace Spectral reduction}{From the root graph to a quadratic form}
+Write $M(G)=D(G)+A(G)-2I$. For the unsigned incidence matrix $B$, the products $BB^{\mathsf T}$ and $B^{\mathsf T}B$ are respectively $D+A$ and $2I+A(L(G))$. Their nonzero spectra coincide. Each additional zero of either product becomes negative after subtracting $2I$, so
+\[
+  s(G)=1-c(G)+\sg M(G).
+\]
+We use two consequences of interlacing. Restricting a real symmetric form to a subspace of codimension $j$ changes its signature by at most $j$. Increasing the form in positive semidefinite order cannot decrease signature.
+\sub{Trees and the core}
+For a rooted tree $T$ attached by one edge to its parent, let $r$ be the root and $C_T=M(T)+e_re_r^{\mathsf T}$. Put $l_T=-\sg C_T$ and $t_T=1-(C_T^{-1})_{rr}$. Elimination contributes $-l_T$ to signature and adds $t_T$ to the parent's diagonal, including the degree change. With children indexed by $i$, the root pivot and recurrences are
+\[
+  a=-1+\sum_i t_i,\qquad l_T=\sum_i l_i-\operatorname{sgn}(a),\qquad t_T=1-1/a.
+\]
+All pivots are nonzero. Starting with $a=-1$ at a leaf, each pivot is odd over odd and each $t_i$ has even numerator and odd denominator.
+
+Inductively $l_T\ge0$, with $t_T=0$ if $l_T=0$, and $t_T=2$ or $t_T<1$ if $l_T=1$. Indeed with $\sum l_i=0$ one gets $(l_T,t_T)=(1,2)$. Otherwise $l_T\ge0$. Equality requires one child of loss one with correction greater than one, necessarily two, giving $a=1$. Loss one in this latter regime requires $\sum l_i=2$ and $a>0$, giving $t_T<1$. For a standalone tree, subtract $e_re_r^{\mathsf T}$ from $C_T$. If $l_T=0$ the inverse root entry is one, so this subtraction creates a zero eigenvalue by the determinant lemma and decreases signature. Thus $\sg M(T)\le-1$ in every case and $s(T)\le0$.
+
+For $c\ge1$, strip pendant trees to reach the connected 2-core $H$. At a given core vertex total loss zero gives zero correction. Loss one is dominated by a single leaf of correction two. Loss at least two pays for any possible signature increase from a rank-one change. Hence for some $P\subseteq V(H)$,
+\[
+  \sg M(G)\le \sg\big(M(H)+2\operatorname{diag}(\mathbf1_P)\big)-|P|.
+\]
+Here $P$ records the core vertices receiving a single leaf. We call these sites paid because the elimination subtracts one per chosen vertex from the score. The core has the same cycle rank as the original graph.
+
+For $c=1$ the core is a cycle. Restrict paid coordinates in $P$ to zero, spending at most $|P|$ by interlacing. The remaining paths have signature zero by bipartiteness. For $P=\varnothing$ deleting one cycle vertex gives the upper bound one.
+\newpage
+\sect{06\enspace /\enspace Spectral reduction}{One unit of loss per matched edge}
+Suppose $c\ge2$. The core has branches because $\sum_{v\in H}(d_H(v)-2)=2c-2$. Retain the core vertices of degree at least three (branches) and the paid vertices $P$. A segment between retained vertices with internal degree-two unpaid vertices gives either a term $2\epsilon xy$ for odd length or an equation $x=\epsilon y$ for even length, with $\epsilon=\pm1$. Indeed eliminating two consecutive interior variables $v,w$ in $2xv+2vw+2wy$ gives $-2xy$ and signature zero. A last single interior variable couples to a signed sum of the ends. A nonzero coupling splits off a hyperbolic plane, restricting the rest to the kernel of this sum. Indeed, use the sum as one coordinate and absorb its other products by shifting the last interior variable. A zero coupling is harmless. This works successively, including coincident ends.
+
+\lead{Remove paid internal sites} On each branch-to-branch path, identify consecutive variables joined by equations up to sign. Charges $+2$ at sites identified with a branch move to that branch, retaining cost one apiece. If every segment was an equation, retain the resulting end relation. Otherwise the free internal groups have sizes $k_i\ge1$, diagonals $2k_i$, and signed unit off-diagonals along a path. This tridiagonal block is positive definite by switching signs to $-1$ and using the sum of squared differences with zero boundary values.
+
+If some $k_i\ge2$, eliminating this block gains one positive direction per group against total cost $\sum k_i$ and subtracts a positive semidefinite form. Dropping that correction and charging one for a deleted link is an upper bound. If all $k_i=1$, eliminate one at a time. Each positive pivot of two pays its cost. The correction $-(x\pm y)^2/2$ is dominated by $\mp2xy$, since the difference is $(x\mp y)^2/2$. This replacement before the next elimination preserves an upper bound. A direct signed edge needs no change.
+
+For each branch charge pin that coordinate to zero and remove the charge. For a deleted link pin one end and restore any signed term. Each pin costs at most one by interlacing. Split each degree-$d$ branch into a cubic tree of $d-2$ vertices with $d$ external incidences, imposing equality on its tree edges. The unit diagonals sum to $d-2$. We now have a connected cubic multigraph $C$ of order $J=2c-2$, with unit diagonals, signed terms, equations and pins. Its form $F$ on the solution space $W$ bounds $\sg M(G)$ from above.
+
+\lead{Matching obstruction} Suppose $m$ disjoint edges induce a forest on their ends in $C$ (loops and double edges count as cycles). On each matched edge take $x=-\epsilon y$ opposite its term or equation, setting all other coordinates to zero. This gives a space $V$ of dimension $m$. On $W\cap V$, each pair contributes zero from its diagonals and its own edge. Contract these pairs in the forest. Remaining equations identify variables up to sign or set them to zero. Contracting them and removing zeros leaves a forest with only cross terms. Its form has signature zero by changing signs on one bipartition class. Since the codimension in $W$ is at most $J-m$, we obtain $s(G)\le c-1-m$.
+\newpage
+\sect{07\enspace /\enspace Completing the proof}{Bridges, blocks and equality}
+Induct on $c$. The cases $c=0,1$ were treated on page 6, and $c=2,3$ follow on page 7 with $m=0$. Let $c\ge4$ and take the cubic expansion $C$ constructed there.
+\sub{A separator that respects the rounding}
+For a bridge joining connected roots $G_1,G_2$, let $b_i$ be the larger signature $s$ of $G_i$ and of $G_i$ with one leaf at the join vertex. Then $s(G)\le b_1+b_2$. Indeed the bridge adds one zero-diagonal coordinate to the direct sum of the two line-graph adjacency matrices. If it couples to the kernel, the gain is zero by a hyperbolic plane. Otherwise the gain is the sign of the scalar Schur complement, the sum of the two one-leaf Schur complements. A positive sum makes at least one leaf gain one.
+
+This also covers a one-vertex sum. Split the shared vertex into its two copies and join them by a fresh path of length four. The elimination on page 7 imposes equality of the copies and adds zero signature. If the original sides give degrees $d_1,d_2$ at their roots, the end diagonals sum to $(d_1-1)+(d_2-1)$, the original diagonal. The cycle rank is unchanged. Apply the bridge bound to the new graph.
+
+A bridge of $C$ has positive shore ranks $a,b$ summing to $c$, since a shore of order $n$ has rank $(n+1)/2$. Undoing branch splits gives either a bridge path or a one-vertex sum of the same ranks. Only the split tree containing a cut tree edge can meet both sides. Restoring subdivisions and pendant trees preserves ranks. If either rank is even, induction gives $s(G)\le\lfloor(a+1)/2\rfloor+\lfloor(b+1)/2\rfloor=\lfloor(c+1)/2\rfloor$.
+\sub{The remaining blocks}
+Remove all bridges of $C$. For a block $B$ let $p$ be its internal cycle rank and $t$ the number of incident bridges. Write $r=p+t$. If there are bridges, every outward branch has odd rank. Thus $c$ is even and $c=p+\sum_{i=1}^t a_i\equiv p+t\pmod2$ for outward ranks $a_i$. A singleton with a loop has $r=2$ and needs zero pairs. A singleton without a loop has $r=3$ and is excluded. A block with two vertices and a double edge has $r=3$ as well. A triple edge would be the whole graph of rank two.
+
+In each other block, degree-two vertices are bridge ports. Contract every double pair to one vertex, dropping its two internal edges. No port touches a double, since the other end would otherwise have a sole bridge out or be a second port. The resulting graph $U$ is simple and bridgeless. Indeed, two exits to the same vertex force its third edge to be a bridge, unless it is a port and $r=3$. Two exits to another double pair exhaust the block with $r=3$. A bridge in $U$ would lift to one inside $B$. For $j$ contracted pairs, $O=|V(B)|-t-2j$ and $R=t+j$. Hence $q=(|V(B)|+t)/2=r-1$ by degree sum. Each matched edge lifts using its actual endpoints, at most one per contracted pair. The induced subgraph upstairs is a subgraph of the selected forest.
+
+With no bridges we obtain $m\ge\lfloor(c-2)/2\rfloor$. Otherwise the block tree has $k$ nodes and the union stays acyclic, giving
+\[
+ m\ge\sum_B(r-2)/2=(c+2(k-1)-2k)/2=(c-2)/2.
+\] Page 7 now gives the required upper bound. Theorem 5.3 of [1] attains it at all positive ranks, and a single edge does so at zero.\hfill$\square$
+\newpage
+\sect{08\enspace /\enspace Research record}{Checks, provenance and next test}
+\sub{What was checked}
+\lead{Independent matching search} The C++17 program \textit{census.cpp} generates cycles and adds paths with distinct old ends and fresh interiors, including chords, subject to the degree bound. This covers the class by open ear decomposition. In this degree range a connected bridgeless graph has no cut vertex. Alternatively, begin with any cycle. A remaining component must attach at two distinct vertices, giving the next path. Once all vertices are present, add missing chords.
+
+An exhaustive refinement and individualization search deduplicates the graphs using complete adjacency encodings. The test looks directly for an induced forest on $2h(q)$ vertices with a perfect matching. It peels leaves to check acyclicity and then peels forced matched pairs separately. It repeats for $h(q)+1$ to identify equality. No cut reduction is used in this computation.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Order & Graphs & Equality in Theorem A & Violations\\
+\midrule
+3--13 & 16,660 & 920 & 0\\
+14 & 43,418 & 1,328 & 0\\
+15 & 165,993 & 1,963 & 0\\
+16 & 666,854 & 5,214 & 0\\
+\midrule
+\textbf{Total} & \textbf{892,925} & \textbf{9,425} & \textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Local tests} \textit{boundary.py} checks 61 feasible configurations of selected ports, exterior connectivity partitions and matched shortcuts on page 4. It conservatively retains connections among surviving ports when one is dropped. \textit{exception.py} checks the page 5 example for either choice of matched port, including minimality of the eight-vertex side.
+
+\lead{Spectral tests} \textit{witness.py} independently recomputes the line-graph inertia of the alternating polygon examples at ranks 1--100 using rational congruences on $M(G)$. At rank 90 the counts are 269 positive, one zero and 224 negative. These are lower witnesses.
+\sub{Sources and handoff}
+{\small
+[1] A. Paone and M. Paone, \href{https://aletheia-technologies.it/research/line-graph-signature-beyond-the-2-core/reader/}{\emph{Line-Graph Signature Beyond the 2-Core}}, v1.3 (2026), Theorem 5.3 and Conjectures 5.4, 6.1 and 6.2. The latter two follow from the proposed theorem since attaching trees preserves cycle rank.
+
+[2] M. F\"urst and D. Rautenbach, \href{https://arxiv.org/pdf/1710.10076}{\emph{A lower bound on the acyclic matching number of subcubic graphs}}, Discrete Mathematics 341 (2018), 2353--2358, Theorem 2.
+
+[3] B. Stone's math repository, \repo{README.md}{project overview}, \repo{forest-bounds.tex}{matching obstruction}, \repo{separator-signatures.md}{separators}, \repo{rank38-reduction/README.md}{block method}, \repo{rank60-mixed-transfer.md}{local transfer}, \repo{rank-eighty-nine-exact-max.md}{rank 89} and \repo{rank90-witness/README.md}{rank 90 example}. Pages 4--5 are the main proposed extension of that work.
+}
+\par\lead{Next test} Independently reconstruct Theorem A, especially the two restorations on page 4 and the exceptional component on page 5. Then audit the spectral transfer before external circulation. No priority claim is made.
+\end{document}

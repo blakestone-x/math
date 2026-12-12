@@ -2,6 +2,10 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## Big Math Research · 12 December 2026
+
+- [All-rank line-graph signature bound](Line-graph-signature/all-ranks/README.md) — **proof candidate, pending review**. The proposed matching theorem was separately tested on 892,925 graphs up to order 16. [Manuscript](Line-graph-signature/all-ranks/proof.pdf) · [Source](Line-graph-signature/all-ranks/proof.tex) · [Checks](Line-graph-signature/all-ranks/census.txt). Kept separate from the historical release counts.
+
 ## Batch 17 continuation
 
 This continuation adds one finite classification to the separately counted scoreboard releases below.
