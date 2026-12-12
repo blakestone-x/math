@@ -1,0 +1,9 @@
+# Fifteen hull vertices with eight diameter pairs require at least nine endpoints
+
+**Theorem.** In the 19-point case of [Erdős–Pach #132](https://www.erdosproblems.com/latex/132), a counterexample with fifteen strict hull vertices and exactly eight diameter pairs has at least nine diameter endpoints. Its diameter graph is consequently a forest.
+
+A diameter graph in strictly convex cyclic order is a simple convex thrackle. The [antipodal-cut formula](../antipodal-cut-census-1128/theorem.md) forces at least as many endpoints as edges. As in the [seven-pair cycle reduction](../n19-h15-m7-seven-endpoints-1133/theorem.md), any cycle has odd length and all other edges must meet it, since an edge with no shared endpoints cannot cross every edge of an odd cycle. Thus if a cycle exists there are at most as many active sites as edges. At equality the graph is a single odd cycle with pendant edges. The eight-endpoint diameter census has 64 types, of which 28 have a five-cycle and 36 a seven-cycle.
+
+The [signed-ear contact cap](../n19-nine-h14-h15-m3-refined-contact2-1088/theorem.md) and [nonextreme degree-two bound](../second-distance-local-degree2-1030/README.md) give 1,072 baseline masks, independently reproduced in JavaScript. The [simultaneous spoke cap](../d-spoke-cap-1115/theorem.md) cuts three. Grouped rank propagation uses 1,282 visits and leaves 351 rows, deduplicated per type to 143 terminal masks. All ten chambers close for every mask in 14,393 exact terminal visits, without C9 exclusions, retries or cutoffs.
+
+Run `python3 audit.py . --recount` for the independent baseline and receipts; `python3 filter-receipt.py analytic.txt` for cap accounting; `python3 verify-filtered.py` for complete replay. The higher-endpoint cases with eight pairs and the full 19-point case remain open.
