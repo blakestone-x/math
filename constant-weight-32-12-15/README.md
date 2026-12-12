@@ -1,5 +1,7 @@
 # Explicit bounds for A(32,12,15)
 
+**12 December 2026 · Follow-up.** [Brouwer’s table](https://aeb.win.tue.nl/codes/Andw.html) now lists a lower bound of 646 at weight 15. The local 643-word construction below remains independently reproducible. The [neighboring weights](../constant-weight-32-12-neighbors/README.md) have new upper-bound certificates at 14 and 16.
+
 **643 ≤ A(32,12,15) ≤ 2,499.** The exact value remains open. Here A(32,12,15) is the largest number of 15-element subsets of a 32-element set such that two distinct subsets share at most nine elements.
 
 The three-page proof gives the full construction and the upper-bound certificate. The lower bound comes from 643 distinct length-32 words, each of weight 15. Counting differing bits across all 206,403 unordered pairs gives minimum distance 12. For the upper bound, suppose 2,500 words exist. Five nonnegative statistics, obtained by marking random coordinates, must then have a nonnegative weighted average. Its value at each of the ten allowed pair overlaps is strictly negative. The largest of the ten is −91,770,437/105,183, at overlap six. Every larger family would also contain 2,500 words. [Read the proof (PDF)](proof.pdf)

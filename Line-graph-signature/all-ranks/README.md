@@ -1,5 +1,7 @@
 # Big Math Research | 2026-12-12 | Checkpoint 01
 
+**12 December 2026 · Follow-up.** A [second AI-assisted review](../phase-extension/README.md) examines the matching induction. The [companion note](../phase-extension/PHASES.md) extends the spectral argument to unit phases conditional on Theorem A and constructs nonsingular equality cases at every rank. External review remains pending.
+
 [Read the proposed proof](proof.pdf) · [LaTeX](proof.tex) · [Matching census](census.txt) · [Boundary checks](boundary.txt) · [Exceptional case](exception.txt) · [Lower witnesses](witness.txt)
 
 The manuscript is a candidate proof of Andrea and Marco Paone's line-graph signature conjecture (5.4). This draft has received no independent review or formal proof check. No priority claim is made. The project already had exact values through rank 89 and a construction at 90. The main extension here is the minimum-side argument for an acyclic matching at arbitrary order, on pages 4 and 5.

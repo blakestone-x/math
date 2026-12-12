@@ -1,5 +1,7 @@
 # Real zeros of powers of the Eulerian triangle
 
+**12 December 2026 · Follow-up.** The [closed-disk proof candidate](../eulerian-expansion/README.md) gives a count and simplicity for all roots of modulus at most one in every degree and at each positive weight. The exterior remains the main open region.
+
 Mao and Wang conjectured that the row polynomials of the ordinary Eulerian matrix square have only real nonpositive roots. For every fixed positive power, the manuscripts determine the asymptotic proportion and the locations of the largest roots. At the ordinary square they also give the locations of the smallest nonzero roots. Full real-rootedness in arbitrary degree remains open. [Original conjecture](https://arxiv.org/abs/2607.01572v1) · [Companion proof for the Delannoy clause](../Delannoy-square/README.md)
 
 | Scope | Result |

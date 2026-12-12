@@ -2,6 +2,18 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [Research results and exact checks](notes/Big-Math-Research-2026-12-12-03.md)
+
+- **Krizek’s divisor identity** · [Proposed classification through three distinct primes](A245212-three-primes/README.md) · [Ten-page proof](A245212-three-primes/proof.pdf) · [Finiteness at each fixed number of distinct primes above one](A245212-two-primes/fixed-support-size.md)
+- **Binary codes** · [Two upper bounds with integer certificates](constant-weight-32-12-neighbors/README.md) for length 32 and distance 12. At weights 14 and 16 the proposed bounds are 2,132 and 2,643.
+- **Franel sums** · [One stable bit per binary row](Franel-row-limits/proof.pdf) · [Even exponents](Franel-even-differences/README.md) · [Quadratic law at every odd prime](Franel-prime-limits/README.md)
+- **Polynomial zeros** · [Sun’s two offsets at the same exponents](A000172/offsets/README.md) · [Every degree and positive weight inside the closed disk for Eulerian squares](eulerian-expansion/README.md)
+- **Graph spectra** · [Incidence phases and nonsingular extremizers](Line-graph-signature/phase-extension/PHASES.md) · [Review of the matching proof](Line-graph-signature/phase-extension/README.md)
+
+These proof proposals await independent review.
+
+### Earlier results
+
 - [Generalized Franel numbers — proposed exact binary cutoff and odd-exponent difference law](Franel-dyadic-differences/README.md) · [Five-page manuscript](Franel-dyadic-differences/proof.pdf) · [Base certificate and tests](Franel-dyadic-differences/verification.txt)
 
 - [Paone–Paone 5.4 — proposed proof at every cycle rank](Line-graph-signature/all-ranks/README.md) · [Nine-page manuscript](Line-graph-signature/all-ranks/proof.pdf) · [Reproducible matching census through 16 vertices](Line-graph-signature/all-ranks/census.txt). Independent review is pending.

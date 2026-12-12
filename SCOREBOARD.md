@@ -4,6 +4,19 @@ The six scoreboard releases contain **56 manuscripts**. The sixth adds two paper
 
 ## Big Math Research · 12 December 2026
 
+[Checkpoint 03 and verification record](notes/Big-Math-Research-2026-12-12-03.md) · All entries below are proof proposals under review. Historical releases keep their original counts.
+
+| Area | New scope | Proof and checks |
+|---|---|---|
+| Krizek A245212 | All integers with at most three distinct prime factors, no exponent cap. Effective finiteness for each fixed number above one. | [Manuscript](A245212-three-primes/proof.pdf) · [Odd cases](A245212-three-primes/README.md) · [Even cases](A245212-two-primes/README.md) |
+| Constant-weight codes | At length 32 and distance 12, upper bounds 2,132 at weight 14 and 2,643 at weight 16 | [Proof](constant-weight-32-12-neighbors/README.md) · [Integer checks](constant-weight-32-12-neighbors/verification.txt) |
+| Generalized Franel sums | Exact convergence at 2 and a quadratic description at odd primes | [Binary manuscript](Franel-row-limits/proof.pdf) · [Even powers](Franel-even-differences/README.md) · [Odd primes](Franel-prime-limits/README.md) |
+| Sun’s irreducibility problem | Both offsets at a common set of exponents of lower density above 46.8% | [Proof and bounds](A000172/offsets/README.md) |
+| Weighted Eulerian squares | Simple real nonpositive roots throughout the closed unit disk, all positive weights and degrees | [Proof and exact tests](eulerian-expansion/README.md) |
+| Line-graph signatures | Unit incidence phases conditional on the forest matching theorem, plus nonsingular equality constructions for all ranks | [Extension](Line-graph-signature/phase-extension/PHASES.md) · [Audit](Line-graph-signature/phase-extension/README.md) |
+
+### First two checkpoints
+
 - [Binary Franel sums](Franel-dyadic-differences/README.md) — **proof candidate, pending review**. A coefficientwise congruence would give the exact cutoff for every fixed exponent in Wiesner’s question and a difference theorem for all positive odd exponents. [Manuscript](Franel-dyadic-differences/proof.pdf) · [Verifier](Franel-dyadic-differences/verify.py).
 - [All-rank line-graph signature bound](Line-graph-signature/all-ranks/README.md) — **proof candidate, pending review**. The proposed matching theorem was separately tested on 892,925 graphs up to order 16. [Manuscript](Line-graph-signature/all-ranks/proof.pdf) · [Source](Line-graph-signature/all-ranks/proof.tex) · [Checks](Line-graph-signature/all-ranks/census.txt). Kept separate from the historical release counts.
 

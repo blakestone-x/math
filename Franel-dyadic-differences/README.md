@@ -1,5 +1,7 @@
 # A two-adic difference law for generalized Franel numbers
 
+**12 December 2026 · Follow-up.** The [follow-up paper](../Franel-row-limits/proof.pdf) compares normalized differences across rows. See also the [even-power theorem](../Franel-even-differences/README.md) and a [second audit of the original odd-power proof](../Franel-even-differences/odd-audit.md).
+
 **12 December 2026 · Proof candidate for independent review.** [Manuscript](proof.pdf) · [Editable source](proof.tex) · [Exact certificate and direct tests](verify.py) · [Test output](verification.txt)
 
 [Fabius Wiesner’s question](https://mathoverflow.net/q/496222) concerns how many factors of two divide sums of powers of binomial coefficients. The original fixed cutoff fails. The proposed result gives the exact replacement for every exponent in the question, including the single exceptional exponent in each row. It also compares arbitrary positive odd powers.

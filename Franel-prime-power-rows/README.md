@@ -1,5 +1,7 @@
 # Exact valuations on binomial rows one below a prime power
 
+**12 December 2026 · Follow-up.** A [two-row theorem](../Franel-prime-limits/README.md) proposes an exact valuation and an analytic quadratic description for signed sums at all odd primes. For ordinary sums at two, see the [binary row limits](../Franel-row-limits/README.md).
+
 **Update · 12 December 2026.** A [new proof candidate](../Franel-dyadic-differences/README.md) gives a proposed exact answer to the remaining binary question below, including all fifth-power rows. [Manuscript](../Franel-dyadic-differences/proof.pdf) · [Tests](../Franel-dyadic-differences/verification.txt). Independent review is pending. This page records the earlier scope.
 
 Let $F_n(r)=\sum_{k=0}^n\binom nk^r$. Fabius Wiesner asked for the valuations of these power sums on rows $p^q-1$. The odd-prime formula holds for every exponent and row in the question. The proposed fixed binary cutoff fails already at $q=5$, $m=19$. [Original question](https://mathoverflow.net/q/496222) · [Proof manuscript](manuscript.pdf) · [LaTeX](manuscript.tex)
