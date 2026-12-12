@@ -1,0 +1,13 @@
+# Independent proof and replay notes
+
+The slots in the contiguous-minor integral come from Cauchy coefficients of $Q^{k+i-j}$ and, in the unordered case, of $exp w$ for the factorial reciprocal. The exponent shift in the factorial integral is opposite to the shift in the $Q$ integral. The two Vandermondes in Andréief's identity therefore yield one negative squared difference per pair, divided by the product of two $W$'s. The local linear phase is imaginary; those signs cancel in the Gaussian limit. The smallest power remaining in a $Q$ angle is $k-r+1$.
+
+At the $x\to1$ edge the exponential gap alone does not control the growing rescaling factor $L$. Parseval after a fixed convolution power gives the needed $O(t)$ integral, since $2m\alpha>1$. At the $x\to0$ edge $L^2\asymp n-k$, so the second distance to the boundary, not just $k$, must diverge. The two fixed-edge proofs handle offsets outside support literally by zeros. The gamma multiplier and factorial Vandermonde preserve the orientation of the Toeplitz minors.
+
+[Fallat, Johnson and Sokal, Lemma 2.4](https://arxiv.org/pdf/1612.02210) applies to positive contiguous minors of all orders up to the desired order in each finite restriction. The squared-distance regularization makes the otherwise zero diagonal products strictly dominant outside the support before taking the nonnegative limit.
+
+`python3 independent.py` uses a labeled-block recurrence and a cross-check with the ordered-block convolution. It reproduces the literal ten-node row in [Riedel's manuscript](https://pnp.mathematik.uni-stuttgart.de/iadm/Riedel/papers/ncp-comp2.pdf), then computes both sets of minors using direct fraction-free integer elimination. Early exceptions are reported rather than discarded. Finite tests do not prove any eventual threshold or nonnegativity of unsampled minors.
+
+Eventuality matters even in the application: at $n=3,k=2,r=3$ the minor is $-3$ for the unordered row $(5,3,1)$ and $-144$ for the ordered row $(5,6,6)$. The theorem does not assert that these or other exceptional small rows are $PF_3$.
+
+For the companion estimates, differentiating the product logarithm gives the correction $B=A(1/2-\log 2)-1$. The saddle identity on the vertical contour through $s=\sqrt{uA/n}$ is exact. The central cubic and linear terms are odd, so the first surviving integrated error is $O(n^{-1/2}\log^2 n)$. The selected complex disc remains fixed, validating derivatives of the relative error. An independent real saddle check gives $t=k/n+(k/n)^2(1+\log(k/n)-B/A)+o(1/n)$ at $k\asymp\sqrt n$. At the mode scale, differentiation of the Gaussian prefactor cancels the $1/(2k)$ digamma correction, and the adjacent-ratio midpoint shift gives the stated mean-minus-one-quarter center.
