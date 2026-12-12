@@ -1,0 +1,13 @@
+# Independent internal audit of the all-cut insertion law
+
+Pass for the exact revised proof and stated density-one scope. The theorem is about distinct pattern types after standardization, not masks weighted by occurrence multiplicity, and takes limits only on the common set of parent rows.
+
+The exceptional sets for mε and fixed breadth thresholds are density zero; prefixes between the chosen increasing cutoffs involve only the finitely many bad sets already in force. Close top labels at a row would have made a short birth in a bounded earlier interval, proving the third density-one property without assuming eventual global spacing.
+
+For different occurrences, the original and matching label of any moved point are between differing prefix counts. Along the intervening run of gaps the counts cannot agree because the two selected positions have the same pattern index. Any selected value between them must also move, or its comparison with this point changes. The fixed gap-neighborhood bound therefore gives an exponentially small count of possible low-occupancy masks, while ambiguities outside the neighborhood are paid by the summable dyadic estimate. This verifies total gap/type ambiguity o(2^m); it does not bound the number of masks in exceptional nonunique fibers.
+
+Two positional ranks determine both a rotated pattern and its marked extension, including cuts at the original seam or at the insertion address. Dyadic rank tails and concentration count these records, not all masks in the fibers. The separate bit-toggle argument on uniquely occurring types gives approximate uniformity on any fixed bit set.
+
+The simple-block witness is larger than every selected old label and therefore actually substitutes for the new maximum. Restriction to top labels and adjacent position bands loses only three fair-mask tails. Other top labels cannot occupy the same bounded position band on the stated density-one set, so the omission count for a qualifying witness adds the two coordinate counts, subtracting one. For the lower sandwich, any old realization of a marked pattern yields a blocked old mask when its maximum is erased; adding one marked pattern per unblocked old type gives the correct inequality, irrespective of other fiber sizes. The legal rotation-loss term is nonnegative.
+
+The supplied cold replay matched exactly. Independently enumerated 17,768 cut/slot addresses and 1,198,712 masks using literal rank standardization and a separate substitute test. Run python3 -I -B law-independent.py. Neither finite check alone establishes the density claims. No external peer review or priority claim.
