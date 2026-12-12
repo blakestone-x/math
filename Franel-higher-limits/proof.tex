@@ -1,0 +1,245 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Higher-order limits for binary Franel rows},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Number theory}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\Z}{\mathbb Z_2}
+\newcommand{\R}{\mathcal R}
+\newcommand{\val}{v_2}
+\newcommand{\alt}{\varepsilon}
+\newcommand{\repo}[2]{\href{https://github.com/blakestone-x/math/tree/main/#1}{#2}}
+\raggedbottom
+\newcommand{\Q}{\mathbb Q_2}
+\newcommand{\ord}{v}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\diff}{\mathcal D}
+\newcommand{\dd}{\mathcal B}
+\newcommand{\st}{\mathcal S}
+\begin{document}
+{\color{sea}\small\textsc{Proposed theorem\enspace /\enspace Binary rows}}\par
+{\fontsize{24}{28}\selectfont\color{ink}\bfseries Higher-order limits for\\binary Franel rows\par}
+\vspace{4pt}
+For $N=2^q$ set $F_q(r)=\sum_{k=0}^{N-1}\binom{N-1}{k}^r$. Fix distinct nonnegative integers $r,t$ of the same parity. Write $r=e+2z,\ t=e+2w$, with $e\in\{0,1\}$. Define
+\[
+ U_q=\frac{F_q(r)-F_q(t)}{2^{h(q)}(r-t)},\qquad
+ h(q)=\begin{cases}3q-3 & e=1,\\q+1 & e=0.\end{cases}
+\]
+We use $v=v_2$ with $v(0)=+\infty$. In the statements below $L,A,B$ depend on the pair.
+
+\boxtext{\lead{Theorem} There is an asymptotic expansion in $N$ to every fixed order. In particular,
+\[
+ U_q=L+AN+BN^2+R_q,\qquad v(L)=0,\quad v(A)=-1.
+\]
+For odd exponents, $v(B)=-5$ and $v(R_q)\ge3q-12$ for $q\ge7$. In fact
+\[
+ \boxed{\ v(U_{q+2}-3U_{q+1}+2U_q)=2q-4\qquad(q\ge5).\ }
+\]
+For even exponents $v(R_q)\ge3q-3$ for $q\ge2$, and $B\equiv z+w\bmod 4$. There is a single isometric involution $\phi$ on $\Z$ for this parity such that $v(B)=v(w-\phi(z))$.}
+
+All expansion coefficients are restricted two-adic series in $z,w$ over $\Q$. The estimates hold uniformly, even for arbitrarily close exponents. For odd pairs one gains two bits per step after eliminating the linear term. In detail,
+\[
+ \lim_{q\to\infty}\frac{U_q-L-AN}{N^2}
+ =\lim_{q\to\infty}\frac{U_{q+2}-3U_{q+1}+2U_q}{6N^2}=B .
+\]
+The second expression needs no advance knowledge of $L$ or $A$. For odd pairs and $q\ge5$,
+\[
+ v(2U_q-U_{q+1}-L)=2q-4,\qquad v(U_q-L-AN)=2q-5 .
+\]
+Indeed, set $Y_q=U_{q+2}-3U_{q+1}+2U_q$. Consecutive values of $2U_q-U_{q+1}$ differ by $-Y_q$. Consecutive slopes $(U_{q+1}-U_q)/N$ differ by $Y_q/(2N)$, so their errors from $A$ have order $q-5$. Multiply by $N$ and sum forward. In each sum the first term has uniquely lowest order.
+
+\sub{Context and method}
+\href{https://mathoverflow.net/questions/496222}{Fabius Wiesner's question} concerns one exponent at a time. This extends the project's \repo{Franel-row-limits}{first-order limit}, \repo{Franel-even-differences}{even differences} and \repo{Franel-dyadic-differences}{odd differences}. We give an independent proof of the binary rates, including $v(U_q-U_p)=p-1$ for $q>p\ge5$. The main device is a modified finite difference. Its correction terms cancel the low powers of $N$ before we divide by $N^j$ in the $j$th moment. This prevents a loss of precision at every doubling.
+\newpage
+\sect{01\enspace /\enspace Signed sums}{Finite differences adapted to the weights}
+Let $\R=\Q\langle z\rangle$ be the ring of power series whose coefficients in $\Q$ tend two-adically to zero. Write $v$ for the infimum of coefficient orders, also with extra variables. For an odd integer $u$ use $u^r=u^e(u^2)^z$, expanding by the binomial theorem. These are integral series since $8\mid u^2-1$ and $v(i!)\le i-1$ for $i\ge1$. Identities may be checked at nonnegative integral $z$, since a nonzero series cannot have zeros accumulating at zero, by dominance of its lowest term there. Put
+\[
+ u_q(k)=(-1)^k\binom{N-1}k=\prod_{i=1}^k(1-N/i),\quad
+ W_q(k)=u_q(k)^r,\quad S_q(P)=\sum_{k=0}^{N-1}W_q(k)P(k).
+\]
+For $d_b=(-1)^b\binom rb$ we have $v(d_b)\ge-(b-1)/2$ for $b\ge1$. At least $\lfloor b/2\rfloor$ factors in the numerator are even coefficientwise. In particular, $(1-y)^r=\sum d_b y^b$ for every even two-adic $y$, by convergence and the integer specializations.
+
+\lead{Modified moments} For $j\ge1$ set
+\[
+ Q_{N,j}(X)=\sum_{b=0}^j d_b N^b(X+1)^{j-b}-X^j,\qquad
+ D_{q,j}=N^{-j}S_q(Q_{N,j}).
+\]
+Shifting the first sum one step and using $W_q(k)=W_q(k-1)(1-N/k)^r$ gives
+\[
+ D_{q,j}=W_q(N-1)\sum_{b=0}^j d_b
+ -\sum_{k=1}^{N-1}W_q(k-1)\sum_{\ell\ge1}d_{j+\ell}(N/k)^\ell .
+\]
+Every $N/k$ in this range is even. Thus
+\begin{equation}
+ v(D_{q,j})\ge-(j-1)/2,\quad
+ ND_{q,1}=(1-rN)S_q(1),\quad D_{q,1}=0\ \text{if }e=1.
+\end{equation}
+The last equality follows by reflection about $(N-1)/2$.
+
+\lead{Recovering a test} Call $P=\sum p_iX^i$ admissible if $v(p_i)\ge c+\delta i$ for some real $c$ and $\delta>0$. Choose $f=\sum_{j\ge1} f_jX^j$ such that $f(X+1)-f(X)=P(X)$. For $P=X^i$, expansion in falling factorials shows that $f$ has degree $i+1$ and coefficient orders at least $-\lfloor\log_2(i+1)\rfloor$. Indeed a falling factorial of degree $k$ sums to the next one divided by $k+1$. Thus $f$ exists and is admissible by linearity and convergence. Set
+$L_bP=\sum_{j\ge b} f_j(X+1)^{j-b}$ for $b\ge1$. The defining equation for $D$ yields
+\begin{equation}
+ S_q(P)=\sum_{j\ge1} f_j N^j D_{q,j}
+ -\sum_{b\ge1}d_b N^b S_q(L_b P).
+\end{equation}
+Each $L_b$ preserves admissibility and does not raise polynomial degree. All sums converge by the bounds above.
+\newpage
+\sect{02\enspace /\enspace Doubling}{An exact recurrence with a small increment}
+Let $s=q-1,\ M=N/2$, and $T(X)=(2X+1)^{-1}$. For $q\ge2$ write
+\[
+ C(X)=\prod_{i=0}^{X-1}(1-NT(i))^r
+ =\exp\left(-r\sum_{a\ge1}\frac{N^a}{a}H_a(X)\right)
+ =\sum_{h\ge0} c_h X^h,\qquad H_a(X)=\sum_{i=0}^{X-1}T(i)^a .
+\]
+The finite expressions specify values at nonnegative integers. The series $H_a$ is the zero-constant antidifference of $T^a$ from page 2. For a series $P$ put $\nu(P)=\inf_i(v(p_i)-i/2)$. The geometric expansion gives $v([X^i]T^a)\ge i$, so $H_a$ is integral and $\nu(H_a)\ge-1$, using
+$i-\lfloor\log_2(i+1)\rfloor-(i+1)/2\ge-1$. Also $H_1(-X)=H_1(X)$, since $T(-1-X)=-T(X)$ and the reflected sum solves the same difference equation with zero constant.
+
+\lead{Bounds} The coefficient of $N^a$ in the logarithm has $\nu\ge-a$. Thus for $\ell\ge1$, $\nu([N^\ell]C)\ge1-2\ell$ by the exponential series. In the ordinary coefficient norm the logarithm at $N=2^q$ has order at least $q$, so the exponential converges also when $q=2$. As $H_1$ is even in $X$,
+\[
+ c_0=1,\qquad v(c_h)\ge q-1+h/2\quad(h\ge1),\qquad v(c_1)\ge 2q-5/2.
+\]
+Separate the even and odd factors of $u_q$. Then $W_q(2k+i)=W_s(k)C(k+i)$ for $i=0,1$. In particular for every restricted $P$,
+\[
+ v(S_q(P))\ge q-1+v(P),\qquad v(S_q(1))\ge q .
+\]
+Indeed $C-1$ has ordinary order at least $q$. For integral $P$, the remaining test $P(2X)+P(2X+1)$ is constant modulo two. The two estimates follow together by induction, starting with the weights $1,(-1)^e$.
+
+\lead{The recurrence} For $j\ge1$,
+\begin{align}
+ D_{q,j}-D_{s,j}
+ &=\sum_{h\ge1} c_h M^hD_{s,j+h}\notag\\
+ &\quad-\sum_{h\ge1}c_h\sum_{\ell=1}^h d_{j+\ell}M^\ell S_s((X+1)^{h-\ell})\notag\\
+ &\quad-S_s\left(C\sum_{\ell\ge1}d_{j+\ell}N^\ell T^\ell\right).
+\end{align}
+In the split, the contributions at $2X+1$ cancel except for the tail of $(1-NT)^r$, giving the last line since $C(X+1)=C(X)(1-NT)^r$. At $2X,2X+2$ the term $c_h$ gives $c_h M^h$ times the modified moment of index $j+h$, except the polynomial was truncated at $b=j$. Subtracting $b=j+1,\ldots,j+h$ gives the middle line.
+\newpage
+\sect{03\enspace /\enspace Limits}{The moments settle before the rows do}
+For odd exponents and $P$ with $\nu(P)\ge c$, (2) implies the stronger estimate
+\begin{equation}
+ v(S_q(P))\ge 2q+c-2 \qquad(q\ge2).
+\end{equation}
+Indeed all $f_j$ and $L_bP$ have ordinary order at least $c-1/2$ by the bound on antidifferences. In the first sum $j\ge2$ by (1), while the second sum gains at least $q$ from $d_bN^b$ and $q-1$ from summation.
+
+\lead{Limits of the moments} For odd exponents and $q\ge3$, the three lines of (3) all have order at least $3q-4-j/2$. In the first line use the sharper bound on $c_1$ and bound the terms $h\ge2$ by
+$q-1+h/2+h(q-1)-(j+h-1)/2$.
+In the second line one has the lower bound
+\[
+ q-1+h/2-(j+\ell-1)/2+\ell(q-1)+q-2 .
+\]
+In the third line use (4) with $\nu(C)\ge0$, $\nu(T)\ge0$ and $c=q-j/2$. Summing subsequent increments proves existence of $D_j=\lim_q D_{q,j}$ and
+\begin{equation}
+ v(D_j-D_{q,j})\ge 3q-1-j/2 \qquad (e=1,\ q\ge2).
+\end{equation}
+
+For even exponents every $D_{q,j}$ also converges since the third line has order at least $2q-2-j/2$. For $j=1$ there is extra cancellation. Reflection now gives
+\[
+ 2S_s(T)= S_s\left(T-\frac{T}{1-2MT}\right),\qquad
+ v(S_s(T))\ge2s-1 .
+\]
+In the third line of (3), the term $-d_2 NS_s(T)$ has order at least $3q-3$. The remaining test has ordinary order at least $2q-1$ by $v(C-1)\ge q$ and the bound on $d_{1+\ell}$. Thus the increment has order at least $3q-4$, using integrality of orders in the other two lines. This proves
+\begin{equation}
+ v(D_1-D_{q,1})\ge3q-1 \qquad(e=0,\ q\ge1).
+\end{equation}
+
+\sub{Expansions to arbitrary finite order}
+Here $O(N^a)$ means order at least $a q-K$ with $K$ independent of $q$. Both $D_{q,j}$ for fixed $j$ and $S_q(P)$ for fixed admissible $P$ admit expansions to every fixed order. Start with their limits and $O(N)$ errors. Suppose they are known through degree $k-1$ with $O(N^k)$ errors. Every term on the right of (3) carries at least one power of $N$, so substitution gives the increment through degree $k$. A term $\alpha N^i$, $i\ge1$, contributes $-\alpha N^i2^i/(1-2^i)$ to $D_{q,j}-D_j$ by summing future increments. Substitution in (2) gives $S_q(P)$ to the same precision.
+\newpage
+\sect{04\enspace /\enspace The even case}{An involution detects extra cancellation}
+\lead{Justification of truncation} In (3) the first sum can be cut at $h=k$ and all powers $M^\ell,N^\ell$ at $\ell=k$ with $O(N^{k+1})$ error by (1) and the bounds on $d_b,c_h$. In the middle sum one must \emph{keep} arbitrarily large $h$ at fixed $\ell$. First expand $C$ in $N$ through degree $k$, then collect the $h\ge\ell$ terms into the fixed admissible tests
+\[
+ \sum_{h\ge\ell} ([N^a]c_h)(X+1)^{h-\ell}.
+\]
+These are admissible because $v([N^a]c_h)\ge1-2a+h/2$ for $a\ge1$. The discarded tail in $a$ is $O(N^{k+1})$ uniformly in the coefficient norm for $q\ge3$. The same argument handles the last line. In (2) both indices truncate directly by (1) and the uniform lower bounds on $v(L_bP)$. This completes the induction without assuming convergence of the expansion as its degree grows.
+
+\lead{Even coefficients} Set $D(z)=D_1$ in the even case. Equation (6) and the row $N=4$ give
+\[
+ D(z)\equiv D_{2,1}=(1-4r)(1+9^z)/2\equiv1+4z\pmod8 .
+\]
+The equality here uses (1), and the congruence uses $r=2z$. Define $\diff f=(f(z)-f(w))/(z-w)$. This operation preserves any common coefficientwise order bound, by the polynomial formula for a difference of powers. By (1) and (6),
+\[
+ U_q=\diff\left(\frac{S_q(1)}{4N}\right)
+ =\diff\left(\frac{D(z)}4(1+2zN+4z^2N^2)\right)+R_q,
+ \quad v(R_q)\ge 3q-3.
+\]
+Consequently $L$ and $2A$ are units, and $B=\diff(z^2D(z))\equiv z+w\bmod4$. This gives the first difference rate for $q\ge2$. The initial values $U_1=0$ and $U_2$ odd include the step from $q=1$.
+
+\lead{Zero set} Write $B(z,w)=z+w+4J(z,w)$ with $J$ integral restricted. For each $z\in\Z$, the map $w\mapsto-z-4J(z,w)$ is a strict contraction because such series are $1$-Lipschitz. Its unique fixed point $\phi(z)$ satisfies $B(z,\phi(z))=0$. Symmetry and uniqueness give $\phi^2=\mathrm{id}$. For $w,w'$ the difference $B(z,w)-B(z,w')$ equals $(w-w')$ times a unit. Hence $v(B(z,w))=v(w-\phi(z))$. The same argument in the first variable gives the isometry of $\phi$, by setting $w=\phi(z')$.
+
+This gives the exact order of the second coefficient even when $z+w$ is highly divisible by two. It leaves open whether $\phi$ exchanges any distinct nonnegative integers.
+\newpage
+\sect{05\enspace /\enspace The odd case}{An explicit bound for the cubic remainder}
+For odd exponents the ordinary sum is obtained by alternating the signed weights. With $m=q-1$, $M=2^m$, the split gives the normalized function
+\[
+ G_q(z)=\frac{4 F_q(r)}{N^3}
+ =M^{-2}S_m(P),\qquad
+ P=C(X)\frac{1-(1-NT(X))^r}{N}
+   =\sum_{\ell\ge0}N^\ell P_\ell(X).
+\]
+Thus $U_q=\diff G_q$. The bounds on $C,d_b$ give $\nu(P_\ell)\ge-2\ell$, with $\nu(P_0)\ge0$. The previous induction gives the all-orders expansion by truncating $P$ to sufficiently high degree and applying (4). We now prove that after degree two the error in $G_q$ has order at least $3m-9$ for $m\ge6$.
+
+\lead{Accumulated loss} Start with $P_\ell$ and iterate (2). Taking a total of $a$ antidifferences, interspersed with the truncations and translations in $L_b$, costs at most $E_a$ in ordinary order beyond the initial loss $2\ell$, where
+\[
+ E_a=\max_{i\ge0}\big(a\lfloor\log_2(i+1)\rfloor-i/2\big),\qquad
+ (E_1,E_2,E_3,E_4)=(1,5,11,17)/2.
+\]
+Indeed each $L_b$ applied to a degree $i$ polynomial leaves degree at most $i$. The maximum is attained among $i=2^n-1$, where consecutive candidate values differ by $a-2^{n-1}$.
+
+\lead{Four substitutions} After $h=0,1,2,3$ choices of the second sum in (2), taking the first sum gives a term with $b_1,\ldots,b_h\ge1,\ j\ge2$ and $d=j+\sum b_i$. Its factors include $N^\ell M^d$, the $h$ signed factors $-d_{b_i}$, one final antidifference coefficient and $D_{m,j}$. Before division by $M^2$ its order is at least
+\begin{equation}
+ (d+\ell)m-\ell-E_{h+1}-(d-h-1)/2 .
+\end{equation}
+If $d+\ell\ge5$ this is at least $5m-9$. To see it, minimize first at $d+\ell=5$, then at $d=h+2$ for each $h$. The four losses there are $4,5,7,9$. For branches still using the second sum at $h=4$, put $d=\sum b_i\ge4$. The bound $v(S_m(R))\ge m-1+v(R)$ gives
+\[
+ (d+\ell+1)m-\ell-E_4-(d-4)/2-1 \ \ge\ 5m-9.5 .
+\]
+Orders are integers, so this also suffices. In the remaining terms $d+\ell\le4$ replace $D_{m,j}$ by $D_j$. Equation (5) increases the lower bound (7) for the replacement error by $3m-3/2$, again sufficient. The retained terms have degrees two through four in $M$. Division by $M^2$ gives the claimed bound $3m-9=3q-12$.
+\newpage
+\sect{06\enspace /\enspace Certificate}{Extracting the two leading changes}
+For odd exponents put $V_q=U_{q+1}-U_q$ and $Y_q=U_{q+2}-3U_{q+1}+2U_q$. Page 6 gives
+\[
+ V_q=AN+3BN^2+O_q,\qquad Y_q=6BN^2+O'_q,\qquad
+ v(O_q),v(O'_q)\ge3q-12\quad(q\ge7).
+\]
+We certify $v(V_q)=q-1$ and $v(Y_q)=2q-4$ at $5\le q\le9$. At $q=9$ the error order is at least 15, whereas $v(Y_9)=14$. Thus $v(B)=14-18-1=-5$. The first identity now forces $v(A)=-1$. For $q\ge9$ the same strict inequalities prove both rates. Adding first differences proves $v(U_q-U_p)=p-1$ for $q>p\ge5$, since the first summand has uniquely smallest order.
+
+\lead{Finite data} For $b_k=\binom{2^q-1}k$ define
+\[
+ g_{q,i}=\frac{\sum_k b_k(b_k^2-1)^i}{2^{3q-2} i!}\qquad(i\ge1).
+\]
+Then $G_q(z)-G_q(0)=\sum_{i\ge1}g_{q,i}(z)_{\underline i}$, using the falling factorial $(z)_{\underline i}=\prod_{j=0}^{i-1}(z-j)$. For $4\le q\le11$ the terms $i\ge23$ have order at least $2i+1-(3q-2)\ge16$. For each linear combination of rows take the corresponding combination of $g_{q,i}$. The entries below show the orders before divided differences.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{$V_q$}&\multicolumn{2}{c}{$Y_q$}\\
+$q$ & $i=1$ & minimum $2\le i\le22$ & $i=1$ & minimum $2\le i\le22$\\
+\midrule
+5&4&6&6&7\\
+6&5&7&8&9\\
+7&6&8&10&11\\
+8&7&9&12&13\\
+9&8&10&14&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $\diff z=1$ and every $\diff(z)_{\underline i}$ is integral, these strict minima prove the assertions for every pair. Also $(g_{q,1},\ldots,g_{q,22})\equiv(1,6,0,\ldots,0)\bmod8$ at $q=4,5$. Thus $U_q\equiv1+6(z+w-1)\equiv3(r+t-1)\bmod8$ at those rows and by the first difference rate at all later rows. This proves the unit assertion for $L$ and recovers the odd one-row law.\hfill$\square$
+
+\sub{Verification and scope}
+Run \emph{python3 check.py} and \emph{python3 recurrence.py} and compare with \emph{checks.txt}. Reduction modulo $2^{96}$ before rational division leaves at least 46 bits of precision. A separate modular test includes exponent gaps of $2^{100}$. The second script tests (3) against direct sums modulo $2^{13}$. The unbounded statements rely on the proof. Independent review is pending and no priority claim is made.
+\end{document}
