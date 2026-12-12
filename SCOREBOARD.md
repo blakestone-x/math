@@ -17,6 +17,12 @@ The six scoreboard releases contain **56 manuscripts**. The sixth adds two paper
 
 All entries here are proof proposals for review. The published counts for the six historical releases remain unchanged.
 
+## [Sharper heat-correction endpoint · 12 December 2026](notes/Heat-correction-degree5-2026-12-12.md)
+
+| Question | Result and scope | Verification or remaining gap |
+|---|---|---|
+| [How sharp is the next stochastic-transport correction?](transport-correction/degree5/README.md) | Conditional enclosure $-2.581853<c_*<-2.445$, improving the upper endpoint from $-2.4249$ | [Exact rational certificate](transport-correction/degree5/certify_degree5.py), [fresh audit](transport-correction/degree5/degree5-fresh-audit.md) and [second objection review](transport-correction/degree5/degree5-objection-review.md). The companion existence and limit passage remain inherited dependencies |
+
 ## [Dimension equality interval · 12 December 2026](notes/Dimension-equality-interval-2026-12-12.md)
 
 | Question | Result and scope | Verification or remaining gap |

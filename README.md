@@ -13,6 +13,10 @@
 
 These are AI-assisted proof proposals awaiting external review. [Results, prior claims and remaining questions](notes/Big-Math-Research-2026-12-12-06.md)
 
+### 12 December 2026 · [A sharper heat-transport correction endpoint](notes/Heat-correction-degree5-2026-12-12.md)
+
+A degree-five profile envelope improves the proposed conditional correction interval to $-2.581853<c_*<-2.445$. The [standard-library rational certificate](transport-correction/degree5/certify_degree5.py), [fresh adversarial reconstruction](transport-correction/degree5/degree5-fresh-audit.md) and [second objection review](transport-correction/degree5/degree5-objection-review.md) independently check the new explicit trial. The inherited limiting-reduction argument remains the principal dependency; external review is pending.
+
 ### 12 December 2026 · [A wider interval with no dimensional advantage](notes/Dimension-equality-interval-2026-12-12.md)
 
 The stochastic transport optimum is identical in every dimension whenever $|B^2/2-72|\le1/160$. This enlarges the previously certified equality half-width by a factor of 3.125. The [exact rational transfer](stochastic-wall-transport/dimension/equality/extended_interval.py) and [fresh audit](stochastic-wall-transport/dimension/equality/extended-audit.md) reuse the published quadratic-form certificate at $B=12$.

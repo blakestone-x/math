@@ -2,7 +2,7 @@
 
 **12 December 2026 · AI-generated proof supplement for independent review**
 
-[Original model](../stochastic-wall-transport/paper/Heat-Transport.pdf) · [Limit proof](../transport-extensions/asymptotics/limit.md) · [Optimal weight proof](weight.md) · [Review and next steps](../notes/Heat-correction-2026-12-12.md)
+[Original model](../stochastic-wall-transport/paper/Heat-Transport.pdf) · [Limit proof](../transport-extensions/asymptotics/limit.md) · [Degree-five update](degree5/README.md) · [Optimal weight proof](weight.md) · [Review and next steps](../notes/Heat-correction-2026-12-12.md)
 
 ## Statement
 
@@ -15,12 +15,24 @@ $$
 satisfies
 
 $$
- \boxed{-2.581853<c_*<-2.4249.}
+ \boxed{-2.581853<c_*<-2.445.}
 $$
 
-The earlier enclosure was $(-2.629965,-2.2595)$. The new interval is about 43% of the old width. A simpler certificate, using only standard Python, gives $-2.58187<c_*<-2.4246$. The endpoints bound a limit. Substitution into the asymptotic formula at a specified finite budget requires a separate remainder estimate.
+The preceding enclosure was $(-2.581853,-2.4249)$; an earlier one was $(-2.629965,-2.2595)$. The new upper endpoint comes from the degree-five construction below. The endpoints bound a limit. Substitution into the asymptotic formula at a specified finite budget requires a separate remainder estimate.
 
 The improvement uses both sides of the optimization. We change the weight in a two-wall inequality and prove the best possible lower estimate within a specified class. On the construction side we discard the first seven harmonics of a consecutive family, change each profile, adjust the energy at the center and retune the relation between the frequency cutoff and molecular floor. The gradient cost in this problem is distinct from the fixed-shape setting of [Flandoli, Lange and Nobili](https://arxiv.org/abs/2611.41078).
+
+## Degree-five upper update
+
+For every integer $k\ge5$, the new construction uses a reflected pair
+$2kz^2(1-z)^2P(z)e^{-kz}$ with
+$P(z)=1+11z/4-16z^2+136z^3-321z^4+330z^5$, plus a central profile
+$2\sqrt6\,z^2(1-z)^2$ and molecular scale $9/(16n)$. The
+[full derivation](degree5/README.md), [exact rational checker](degree5/certify_degree5.py),
+[fresh adversarial reconstruction](degree5/degree5-fresh-audit.md) and
+[second objection review](degree5/degree5-objection-review.md) support
+$c_*<-2.445$. This remains conditional on the companion existence and
+inner--outer limiting argument.
 
 ## Lower estimate and a failed stronger inequality
 
@@ -45,7 +57,7 @@ $$
 
 The integrand is convex as a product of nonnegative increasing convex functions on this interval. A 512-cell midpoint sum rounded down by integer square roots suffices for the simple bound. The [optimal choice](weight.md) adds a short non-affine transition and improves the bound slightly. More importantly it proves a limitation. In that class no choice can make the lower estimate exceed $-2.581852$. Closing the rest of the gap will require other information, for example the nonnegative terms discarded in the square identity.
 
-## Upper estimate from a modified family
+## Earlier upper estimate from a modified family
 
 Recall $P(T)=\inf(E/8+R_T)$ with $q=\sum_i w_i^2$, $E=\sum_i E_{k_i}(w_i)$ and $R_T=\int_0^1(q+e^{-T})^{-1}dz$. The companion argument identifies $c_*=\lim(P(T)-4T)/8-3\log 2$. Put $\lambda=9/16$, $T=\log(n/\lambda)$. For every integer $8\le k\le n$ use two copies, one reflected, of
 
