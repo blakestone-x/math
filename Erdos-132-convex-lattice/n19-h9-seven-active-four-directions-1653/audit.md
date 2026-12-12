@@ -1,0 +1,3 @@
+# Independent internal audit
+
+Matched the frozen theorem. Checked four-direction packing modulo pi, the existence of three disjoint diameters in the four path partitions, the endpoint estimates, and why an external diameter line meeting both pivot rays lies outside the corresponding smaller projective sector. Independently verified the shared occupied-flank equality, mixed-minimum injectivity and ten-edge path count. Nine prescribed vertices would require eight eligible positions. With six hull marks the contact budget and prior two-vacancy theorem now force full support. Neither the surviving six-mark configurations nor the seven-mark branch are excluded.
