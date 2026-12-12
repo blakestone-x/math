@@ -1,0 +1,254 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Greedy Sidon sequences of variable order},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Number theory}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+\newcommand{\g}{\gamma}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\sect{Greedy sequences \enspace / \enspace Results}{The fifth positive term of the greedy $B_h$-set}
+A set is $B_h$ if distinct multisets of $h$ of its elements have distinct sums. Start at $\g_0=0$
+and take each $\g_k=\g_k(h)$ to be the least integer larger than $\g_{k-1}$ that
+preserves this property. For example, at $h=2$ the sequence starts $0,1,3,7,12,20$.
+
+\boxtext{\textbf{Theorem 1.} O'Bryant's Conjecture 4.1 [O] holds for every $h\ge1$.
+Write $r=h\bmod 6$ in $\{0,\ldots,5\}$. The fifth positive term satisfies
+\[
+6\g_5(h)=2h^4+A_r h^3+B_r h^2+C_r h+D_r
+\]
+except at $h=4$, where $\g_5(4)=153$. The coefficients are as follows.
+\begin{center}
+\begin{tabular}{c@{\quad}rrrrrr}
+\toprule
+$r$&0&1&2&3&4&5\\\midrule
+$A_r$&5&5&4&7&6&6\\
+$B_r$&8&7&10&5&6&6\\
+$C_r$&7&7&6&9&8&8\\
+$D_r$&6&9&4&3&8&6\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Theorem 2.} For each fixed $k\ge1$, $\g_k(h)$ is eventually a quasipolynomial
+in $h$. Each constituent has degree $k-1$.}
+
+\sub{How the two proofs work}
+The first proof is computer-assisted. In the coordinates given by the four
+previous positive terms, eleven rewritings certify that every smaller candidate
+creates a collision of two sums. To handle all $h$ at once we use linear inequalities
+in four integer variables, one of them $\lfloor h/6\rfloor$. A second, exhaustive
+list rules out every possible collision at the proposed term.
+
+The second proof needs no computation or formula for $\g_5$. The number of
+uncancelled copies of a new term in a collision can be bounded independently of
+$h$. This allows an induction using parametric Presburger arithmetic.
+
+\sub{Scope of the questions}
+These conclusions address Nathanson [N, Problem 16] and the eventual version
+specified in [O, \S7]. The quantifier matters. A quasipolynomial on all positive
+arguments is determined by its tail, by comparing polynomials on a common period.
+At $h=4$ the tail formula gives $172$, so such an identity from $h=1$ fails already
+for $k=5$. Theorem 2 makes no uniform assertion about thresholds as $k$ varies.
+We also exclude rational convex polytopes for both Ehrhart counts asked about
+in [O, \S7].
+
+\sub{An example at the threshold}
+At $h=6$ the four previous terms are $1,7,43,154$. The formula gives $668$.
+The last excluded integer illustrates the type of certificate used below.
+\[
+ 667+5\cdot7=4\cdot154+2\cdot43.
+\]
+Both sides use exactly six terms. At $668$ all such equalities are impossible.
+
+\newpage
+\sect{01 \enspace / \enspace Coordinates}{When does a candidate cause a collision?}
+\lead{Signed representations}Suppose $a_0=0<a_1<\cdots<a_s$ form a $B_h$-set
+and $x>a_s$. As in [O, \S3], adjoining $x$ fails exactly when there exist integers
+$m\ge1$ and $d_1,\ldots,d_s$ with
+\begin{equation}
+ m x=\sum_{j=1}^s d_j a_j,\qquad
+ \sum_j (d_j)_+\le h,\qquad \sum_j (-d_j)_+\le h-m .
+\end{equation}
+Here $y_+=\max(y,0)$. Cancel common copies of $x$ from two equal sums.
+If no copies remained, padding by zeros would contradict the old $B_h$ property.
+Conversely, separate the two signs in (1) and pad by zeros.
+
+\lead{Coordinates for the fifth term}For $h=1,\ldots,5$ enumerating all
+multisets gives $5,20,71,153,366$, respectively. Henceforth put $h=6n+r$,
+$n\ge1$, and set
+\[
+ b=h+1,\quad u=hb+1,\quad t=\lfloor b/2\rfloor,\quad
+ z=\begin{cases}-t&h\text{ odd},\\t+1&h\text{ even},\end{cases}
+ \qquad v=tu+tb+z .
+\]
+The four positive terms already known [NO] are $1,b,u,v$. Indeed,
+$2v=(h+1)^3$ for odd $h$ and $2v=(h+1)(h^2+h+2)$ for even $h$.
+We have $0<tb+z<u$, so $tu<v<(t+1)u$.
+
+Let $X$ denote the value in Theorem 1. Expansion gives $X=Lv+Ku+Jb+I$ where
+\begin{center}
+\begin{tabular}{c@{\quad}rrrrrr}
+\toprule
+$r$&0&1&2&3&4&5\\\midrule
+$L-4n$ &0&0&1&2&3&3\\
+$K-n$  &0&1&1&0&0&1\\
+$J-n$  &0&0&0&1&1&1\\
+$I$    &$n+1$&$5n+2$&$n+1$&$5n+3$&$n+2$&$5n+5$\\\bottomrule
+\end{tabular}
+\end{center}
+These are the successive quotient digits since $I<b$, $Jb+I<u$ and $K<t$.
+Also $h/2<L\le h-2$.
+
+\lead{All signed rewritings}Write $x=\ell v+ku+jb+i$ by successive division,
+so $0\le k\le t$ and $0\le i,j\le h$. Every signed representation of $x$ in
+$(1,b,u,v)$ has, for some integers $a,d,c$, coefficient vector
+\begin{equation}
+ D=(i+ab+d+cz,\quad j-a+dh+ct,\quad k-d+ct,\quad \ell-c).
+\end{equation}
+The identity follows by substitution. Conversely, the fourth coefficient determines
+$c$, the third determines $d$, and the second determines $a$. The weight of the
+first coordinate is $1$, so its coefficient is then forced.
+
+If $D_4\ge0$, criterion (1) with $m=1$ says precisely that $D_4\le h$ and
+\begin{equation}
+ 1-h\le \sum_{p\in S} D_p\le h-D_4
+ \qquad(\emptyset\ne S\subseteq\{1,2,3\}).
+\end{equation}
+The maximum and minimum over all subsets, including the empty one, pick out the
+positive sum and the negative sum.
+
+\newpage
+\sect{02 \enspace / \enspace Verification}{Eleven rewritings cover all smaller candidates}
+\lead{Lower bound}Take $v<x<X$. Either $\ell\le L-1$, or $\ell=L$ and
+$(k,j,i)<(K,J,I)$ in lexicographic order. For each $r$ consider four domains with
+$n\ge1$, $0\le i,j\le h$ and $0\le k\le t$ throughout.
+\[
+\begin{array}{cl}
+\ell=L-1 & \text{all such digits},\\
+\ell=L & k<K,\\
+\ell=L & k=K,\ j<J,\\
+\ell=L & k=K,\ j=J,\ i<I .
+\end{array}
+\]
+For $e=r\bmod2$ the following triples $(a,d,c)$ suffice on these domains.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$c$ & Pairs $(a,d)$\\\midrule
+$0$  & $\{0,-1\}\times\{0,-1\}$\\
+$-1$ & $(-e,0),\ (-e-1,0),\ (-e,-1)$\\
+$-2$ & $\{-2e,1-2e\}\times\{0,1\}$\\\bottomrule
+\end{tabular}
+\end{center}
+For each point at least one listed triple satisfies $0\le D_4\le h$ and (3).
+We detail the exact check below. Since $c\le0$, decreasing $\ell$ from $L-1$ to
+any nonnegative value only relaxes the upper bounds and keeps $D_4\ge0$.
+Thus every $x$ under consideration gives a collision with one copy of $x$.
+
+\lead{Upper bound}Since $2X>hv$, only $m=1$ is possible in (1).
+Write $D$ as in (2) at the digits of $X$. Each signed subsum of the representation
+with weights at most $w$ has absolute value at most $hw$. Comparing successively
+the fourth, third and second digits gives
+\[
+\begin{aligned}
+ |c|v &\le hu+(Ku+Jb+I)<3v,\\
+ |d|u &\le hb+(Jb+I)+|c|(tb+z)<4u,\\
+ |a|b &\le h+I+|d|+|c||z|<4b.
+\end{aligned}
+\]
+Here $v>hu/2$ and $2h+3+2(t+1)<4b$ for $h\ge6$.
+Thus $|a|,|d|\le3$ and $|c|\le2$. In particular $D_4=L-c\ge0$.
+All $245$ triples fail the conditions on every residue class.
+
+\lead{Exact check}The companion \texttt{checker.py} computes in integers. It removes
+the eleven regions successively from the four domains. Outside a region, split
+according to the first failed inequality, replacing $f\le0$ by $1-f\le0$ there.
+Keep a cell unchanged if its intersection with the region is proved empty.
+All four lists end empty. The peak counts over the six residues are $29,8,3,4$.
+The same emptiness test handles each of the $6\cdot245$ target checks.
+
+To certify emptiness, eliminate one variable at a time. Keep rows with zero
+coefficient and pair each positive coefficient with each negative one, adding
+positive multiples to cancel the variable. In a row $a\cdot y+c\le0$ with
+$g=\gcd(a)>0$, divide $a$ by $g$ and replace $c$ by $\lceil c/g\rceil$.
+These operations preserve every projected integer solution. Discard a cell only
+on obtaining a positive constant $\le0$. This proves Theorem 1.\hfill$\square$
+
+\lead{Second implementation}The file \texttt{audit.py} expresses the two questions
+in linear integer arithmetic using Z3. It checks the sums of the positive and negative
+parts directly and lets $\ell$ vary over its full range. All twelve searches for a
+violation return unsatisfiable.
+
+\newpage
+\sect{03 \enspace / \enspace All fixed indices}{Eventual quasipolynomials and Ehrhart counts}
+\lead{Proof of Theorem 2}Fix $k\ge2$. With $k+1$ elements including zero and
+largest element $x$, distinct $h$-term sums must fit into $[0,hx]$, whence
+\[
+ hx+1\ge\binom{h+k}{k},\qquad x\ge h^{k-1}/k! .
+\]
+The second inequality follows by expanding the product in the binomial coefficient.
+On the other hand $h\g_{j-1}+1$ is always admissible by (1). Consequently
+$\g_j\le1+h+\cdots+h^{j-1}\le2h^{j-1}$ for $h\ge2$.
+For any candidate $x\ge h^{k-1}/k!$ at step $k$, (1) would imply
+\[
+ m x\le h\g_{k-1}\le2h^{k-1},\qquad m\le2k! .
+\]
+This bound permits a finite disjunction over \emph{constants} $m$. It removes the
+product of two unknowns $m x$ from the decision problem.
+
+Induct from $\g_1=1$. Restrict $h$ to a residue class of a common eventual period
+of the preceding terms, writing $h=Mq+s$. For large $q$ each previous term is a
+polynomial in $q$ with rational coefficients. Consider integers $x>\g_{k-1}$
+with $k!x\ge h^{k-1}$ for which none of the $2k!$ alternatives in (1) holds.
+This is a parametric Presburger family with parameter $q$. Clear fixed denominators
+and split by the signs of the $d_j$ to obtain only linear constraints on integer
+variables with polynomial coefficients in $q$. Its minimum is $\g_k(h)$.
+Bogart, Goodrick and Woods [BGW, Corollary 1.16, Property 3a] with objective $-x$
+gives an eventual quasipolynomial on this progression. Combining finitely many
+progressions proves the assertion. The growth bounds force degree $k-1$
+on every class.\hfill$\square$
+
+\sub{A restriction on geometric interpretations}
+No rational convex polytope has Ehrhart count eventually equal to $\g_4$ or
+$\g_5$. In either case its Ehrhart quasipolynomial $E$ would agree identically with
+the tail formula and its dimension would be the degree. For $\g_5$, the residue
+$3$ polynomial gives $E(-3)=-1$, contradicting Ehrhart--Macdonald reciprocity
+[BR] in dimension four.
+
+For $\g_4$ the relative boundary count in dimension three is
+$E(h)+E(-h)$, equal to $3h^2+1$ at odd $h$ and $2h^2+2$ at even $h$.
+For each nonempty proper face $F$ meeting the lattice in some odd dilate, choose
+one such odd scale $s_F$. Take a common odd multiple $m$ of these finitely many
+scales and fix an integer point $y_F\in mF$ by scaling. For odd $h$, each boundary
+lattice point lies in the relative interior of a unique $hF$. Adding $y_F$ sends it
+into the relative interior of $(h+m)F$, injectively even across faces. This contradicts
+$3h^2+1>2(h+m)^2+2$ for large odd $h$.
+
+{\footnotesize
+\textbf{[N]} M. Nathanson, \emph{Extremal problems and the combinatorics of sumsets}, \arxiv{2310.18277}.\\
+\textbf{[NO]} M. Nathanson and K. O'Bryant, \emph{The fourth positive element in the greedy $B_h$-set}, \arxiv{2311.14021}.\\
+\textbf{[O]} K. O'Bryant, \emph{Bounds for Greedy $B_h$-sets}, \arxiv{2312.10910v3}, pp.~6, 12.\\
+\textbf{[BGW]} T. Bogart, J. Goodrick and K. Woods, \emph{Parametric Presburger Arithmetic}, \arxiv{1608.08520}.\\
+\textbf{[BR]} M. Beck and S. Robins, \emph{Computing the Continuous Discretely}, \S4.3.}
+\end{document}
