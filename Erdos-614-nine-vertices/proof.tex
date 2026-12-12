@@ -1,0 +1,272 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,xcolor,hyperref}
+\usepackage[margin=.93in]{geometry}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black,linkcolor=black,citecolor=black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vv}{\mathbf 1}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\title{The sharp leading constant for nine-vertex windows\\ in Erd\H{o}s Problem 614}
+\author{Blake Stone's mathematics project\\ \small Developed with OpenAI Codex}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $g(n)$ be the largest number of edges in an $n$-vertex graph containing no nine-vertex subgraph of minimum degree at least two. We give a proof that $g(n)\sim(n/2)^{4/3}$ and $g(n)\le(n/2)^{4/3}+O(n)$. Generalized quadrangles show the order of the upper error is best possible. The proof bounds the number of six-cycles via the forbidden theta with lengths $2,4,4$, and tests unique three-edge paths against the forbidden nine-cycle. For the smaller forbidden family $K_{2,7},\Theta_{2,4,4},C_9$ the same leading constant holds. We also prove a stability bound and show that asymptotically extremal graphs of minimum degree $\Omega(n^{1/3})$ are eventually bipartite.
+\end{abstract}
+
+\section{Statement and context}
+
+All graphs are finite, simple and undirected. Call a graph \emph{admissible} if it has no subgraph on exactly nine vertices with minimum degree at least two. Extra edges on those vertices can only increase their degrees, so the same restriction holds for induced subgraphs. In the notation of Erd\H{o}s Problem 614 \cite{problem}, every nine vertices must include a vertex of degree at least seven in their induced graph. Complementation therefore gives
+\[
+ f(n,7)=\binom n2-g(n),\qquad
+ g(n)=\max\{e(G): |V(G)|=n,\ G\text{ admissible}\}.
+\]
+This is the finite-family reduction of Ma and Tang \cite{ma}. Put $a=2^{-4/3}$ and $D(G)=\max\{a n^{4/3}-e(G),0\}$.
+
+\begin{theorem}\label{main}
+The following statements hold.
+\begin{enumerate}
+\item $g(n)\sim a n^{4/3}$ and $g(n)\le a n^{4/3}+O(n)$. Along an infinite sequence, $g(n)\ge a n^{4/3}+(1/3+o(1))n$.
+\item Every admissible $G$ can be made bipartite by deleting $O(n+D(G))$ edges.
+\item For each fixed $c>0$, there are $\ep>0$ and $n_0$ such that an admissible $G$ on $n\ge n_0$ vertices with $e(G)\ge(a-\ep)n^{4/3}$ and $\delta(G)\ge c n^{1/3}$ is bipartite.
+\end{enumerate}
+\end{theorem}
+
+The order $\Theta(n^{4/3})$ for this window size is recorded in \cite{day,shmalo}. Shmalo's abstract also gives sharp constants for $k=3,5$. For $k=7$ the lower bound is the classical generalized quadrangle construction. Keevash, Sudakov and Verstra\"{e}te \cite{ksv} established related results for graphs excluding all short even cycles and a longer odd cycle. Here both four- and six-cycles are allowed. We use a three-path count, then a bipartite expansion argument in the spirit of \cite{ksv}. Neither a bound for general theta Tur\'an numbers nor a sparse regularity lemma is needed.
+
+\section{Short cycles and repeated paths}
+
+Write $d_v$ for a degree, $\Delta$ for maximum degree and $S=\sum_v d_v^2$, always in the graph under discussion. A path has distinct vertices and its length counts edges. In an admissible graph every two distinct vertices have at most six common neighbors, since $K_{2,7}$ is forbidden. Another forbidden graph is $\Theta_{2,4,4}$, consisting of three internally disjoint paths of lengths $2,4,4$ between two distinct vertices. Their union has $2+1+3+3=9$ vertices.
+
+\begin{lemma}\label{six}
+In any admissible graph the number of six-cycles is $O(S)$. For a specified vertex $s$ the number through $s$ is
+\[
+ O\left(d_s^2+\sum_{u\in N(s)}d_u\right).
+\]
+\end{lemma}
+\begin{proof}
+Call a pair \emph{heavy} if more than 100 paths of length three join it. For fixed endpoints, at most twelve such paths can use a specified internal vertex, by the codegree bound and the two possible positions.
+
+A six-cycle has at most one heavy pair of opposite vertices. Otherwise label it cyclically $v_0,\ldots,v_5$ with heavy pairs $v_0v_3,v_1v_4$, where the notation denotes pairs, not edges. Choose a three-edge path from $v_0$ to $v_3$ with its interior outside the cycle. Next choose one from $v_1$ to $v_4$ avoiding the cycle and the first path in its interior. At most $8\cdot12$ choices are excluded at either step. Append $v_3v_4$ to the first path and prepend $v_0v_1$ to the second. Together with $v_0v_5v_4$ these form a forbidden $\Theta_{2,4,4}$.
+
+Mark both ends of the heavy opposite pair on each six-cycle, or both ends of any opposite pair if none is heavy. For a fixed two-edge path $xuy$ consider the cycles using that path with $u$ marked. Their complementary paths $x b c d y$ have pairwise intersecting interiors, again by $\Theta_{2,4,4}$. If there is one, fix its three interior vertices. Every complementary path contains one of those vertices in one of three positions. Fixing $b$ leaves at most 100 choices since $b,y$ are an unmarked opposite pair. Fixing $d$ works the same way. Fixing $c$ leaves at most $6^2$ choices by codegrees. Thus each centered two-edge path accounts for $O(1)$ cycles.
+
+Summing gives the global estimate. For the local estimate, the closed cycle neighborhoods of the two marked vertices cover the cycle. Hence if $s$ lies on the cycle, one of its two marked paths contains $s$ as center or endpoint. Counting these paths gives the claimed bound.
+\end{proof}
+
+\begin{lemma}\label{clean}
+After deleting $O(n)$ edges from any admissible graph, the graph is triangle-free and in every subgraph each vertex $v$ lies on $O(d_v)$ four-cycles.
+\end{lemma}
+\begin{proof}
+Three vertex-disjoint triangles are forbidden. Isolate the vertices in a maximal packing of disjoint triangles, deleting at most $6n$ edges. In the result call $v$ rich if it lies on six four-cycles pairwise disjoint outside $v$. No vertex $x$ has two rich neighbors $v,w$. Indeed one can take a four-cycle through $v$ avoiding $x,w$, then one through $w$ avoiding $x$ and the whole first cycle. The two cycles joined by $vxw$ use nine vertices and have minimum degree two. Thus the sum of the rich vertices' degrees is at most $n$. Isolate them.
+
+In any remaining subgraph a maximal family of such cycles at $v$ has size at most five, so at most fifteen other vertices meet all four-cycles through $v$. For each such vertex $w$ there are at most $\binom62$ cycles with $w$ opposite $v$. For cycles containing the edge $vw$, choose the other neighbor of $v$ on the cycle, then a common neighbor of that vertex and $w$. There are at most $6d_v$ choices. This proves the assertion, trivially also for $d_v=0$.
+\end{proof}
+
+Count oriented three-edge paths. Write $P$ for their number and $R$ for the number having an alternative path of length three with the same ordered endpoints. Each path is counted at most once in $R$. Write $R_s$ for those starting at $s$.
+\begin{lemma}\label{rep}
+In every subgraph after Lemma~\ref{clean},
+\[
+ R=O(S),\qquad R_s\le C d_s\Delta
+\]
+for an absolute constant $C\ge1$.
+\end{lemma}
+\begin{proof}
+Paths with an internally disjoint alternative give a six-cycle, so Lemma~\ref{six} applies with at most twelve orientations and starting positions per cycle. Otherwise the paths share their first or last edge. Indeed if an internal vertex occurs in different positions, a triangle results. A shared first edge leaves a four-cycle through its second endpoint. A shared last edge leaves a four-cycle through its first endpoint. Globally either count is $O(\sum_v d_v\cdot d_v)$ by Lemma~\ref{clean}. For start $s$, a shared first edge gives $O(\sum_{u\in N(s)} d_u)$ choices. A shared last edge gives $O(d_s)$ cycles through $s$, each with at most $\Delta$ choices of final edge up to orientation. These bounds imply the claim.
+\end{proof}
+
+\section{Trimming and the upper bound}
+
+\begin{lemma}\label{trim}
+Fix $0<b<a$. For all sufficiently large $n$, every admissible graph $G$ has a subgraph $H$ on $N\le n$ vertices such that
+\[
+ e(G)\le e(H)+b n^{1/3}(n-N)+O(n).
+\]
+Either $H$ is empty or it satisfies Lemma~\ref{rep}, has no triangles, and
+$\delta(H)\ge b n^{1/3}$ and $\Delta(H)=O(n^{1/3})$. Constants may depend on $b$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{clean}, then repeatedly delete vertices of current degree below $t=b n^{1/3}$. In the surviving graph each oriented two-edge path extends in at least $t-1$ ways, as triangles are absent. Assuming a nonempty graph, we obtain
+\[
+ (t-1)S/2\le(t-1)\sum_v d_v(d_v-1)\le P\le n^2+O(S).
+\]
+The last inequality counts unique paths by their endpoints and uses Lemma~\ref{rep} for the others. Hence $S=O(n^{5/3})$. Delete all vertices of degree greater than $t^2/(8C)$, using the constant of Lemma~\ref{rep}. These deletions cost at most $8CS/t^2=O(n)$ edges. Repeat the low-degree deletion with the same $t$. All low-degree deletions together cost at most $t(n-N)$.
+
+If the final graph is nonempty, take $s$ of maximum degree $\Delta$. The paths starting there satisfy
+\[
+ \Delta(t-1)^2\le n+R_s\le n+C\Delta^2\le n+\Delta t^2/8.
+\]
+Since $(t-1)^2\ge t^2/4$ for large $n$, this gives $\Delta\le8n/t^2$.
+\end{proof}
+
+In a nonempty $H$ as above let $d=2e(H)/N$. The number of oriented walks of length three is at least $Nd^3$. Indeed it equals $\sum_{uv}d_u d_v$ over oriented edges. The average logarithm of the summands is $2\sum_v d_v\log d_v/(Nd)\ge2\log d$ by convexity, and the arithmetic mean dominates the geometric mean. At most $2S$ walks immediately reverse an edge and triangles are absent. Thus, by Lemma~\ref{rep}, the graph $B$ on $V(H)$ joining endpoints with a unique three-edge path satisfies
+\begin{equation}\label{B}
+ 2e(B)=P-R\ge Nd^3-O(N\Delta^2).
+\end{equation}
+
+For any $s$ the number of triangles of $B$ through $s$ is $O(\Delta^5)$. Indeed their three paths in $H$ would form a nine-cycle unless two paths meet beyond their prescribed common endpoint. One of that pair has $s$ as endpoint and can be chosen in at most $\Delta^3$ ways. The second has a prescribed starting endpoint and must use one of the other three vertices of the first path at one of its three remaining positions. This gives $O(\Delta^2)$ choices. The third path is unique.
+
+Take a maximum-degree vertex of $B$, put $X$ equal to its neighborhood and $Y=V(H)\setminus X$. We have $e_B(X)=O(\Delta^5)$ and
+\begin{equation}\label{cut}
+ e(B)=e_B(X)+\sum_{y\in Y}d_B(y)-e_B(Y)
+ \le e_B(X)+|X||Y|-e_B(Y).
+\end{equation}
+Counting the first path by its other endpoint in $B$ instead of its three steps gives the sharper uniform bound $e_B(X)=O(N\Delta^2)$. Equations \eqref{B} and \eqref{cut} give
+\[
+ d^3\le N/2+O(\Delta^2)\le N/2+O(n^{2/3}).
+\]
+For a bound uniform in $N$ note that if $d>(N/2)^{1/3}$, then
+$d^3-N/2\ge(d-(N/2)^{1/3})d^2$ and $d\ge b n^{1/3}$. Consequently
+\[
+ e(H)\le a N^{4/3}+O(N).
+\]
+This remains true if $H$ is empty. Since $n^{4/3}-N^{4/3}\ge(n-N)n^{1/3}$, Lemma~\ref{trim} yields
+\begin{equation}\label{upper}
+ e(G)\le a n^{4/3}-(a-b)(n-N)n^{1/3}+O(n).
+\end{equation}
+
+\section{Matching construction}
+
+For a prime $q$ take the incidence graph of the symplectic generalized quadrangle over $\FF_q$. In a four-dimensional space with a nondegenerate alternating form, use all one-dimensional subspaces as points and all totally isotropic two-dimensional subspaces as lines. Each line has $q+1$ points, and the lines through a point $P$ correspond to the $q+1$ one-dimensional subspaces of $P^\perp/P$. Thus there are
+$M=q^3+q^2+q+1$ vertices in each part and $M(q+1)$ edges. Two points span at most one line, so there is no four-cycle. A six-cycle would give three pairwise orthogonal points spanning a totally isotropic space of dimension three, impossible since $W\subseteq W^\perp$ implies $\dim W\le2$. If the three points were collinear, the three lines of the cycle would coincide.
+
+This bipartite graph of girth at least eight is admissible. A nine-vertex subgraph of minimum degree two must contain a cycle, necessarily of length eight. The last vertex would have two neighbors on this cycle, giving a cycle of length at most six via the shorter arc. For $n=2M$ we have
+\[
+ M(q+1)-M^{4/3}=M(2/3+O(1/q))=n/3+O(n^{2/3}),
+\]
+by $M^{1/3}=q+1/3+O(1/q)$. For arbitrary large $n$, choose the largest prime for which $2M\le n$, then add isolated vertices. The prime number theorem gives $q\sim(n/2)^{1/3}$. This proves part 1 of Theorem~\ref{main}.
+
+\section{Quantitative stability}
+
+Put $L=n+D(G)$ and fix $b=a/4$. By \eqref{upper} and Lemma~\ref{trim},
+\begin{equation}\label{retained}
+ n-N=O(L/n^{1/3}),\qquad e(G)-e(H)=O(L),\qquad
+ e(H)\ge a n^{4/3}-O(L).
+\end{equation}
+If $e(H)<a n^{4/3}/2$ then $L=\Omega(n^{4/3})$ and deleting every edge suffices. Otherwise $N=\Theta(n)$ by the maximum degree bound. Since $Nd^3=8e(H)^3/N^2$ and $8a^3=1/2$, we have
+\[
+ Nd^3\ge n^2/2-O(n^{2/3}L).
+\]
+For example replace $N$ in the denominator by $n$ and use the tangent inequality for the cube at $a n^{4/3}$. By \eqref{B}, $e(B)\ge n^2/4-O(n^{2/3}L)$. For the cut $X,Y$ in \eqref{cut},
+\[
+ e_B(X)+e_B(Y)\le n^2/4-e(B)+2e_B(X)=O(n^{2/3}L).
+\]
+Color the vertices of $H$ according to this cut. The number of oriented three-edge walks in $H$ whose ends have the same color is $O(n^{2/3}L)$. Indeed the unique paths are bounded by twice the internal edge count in $B$, and all remaining walks are counted by $R+2S=O(n^{5/3})$.
+
+Now recolor each vertex simultaneously by the majority of the original colors of its neighbors, breaking ties arbitrarily. If $uv$ has the same new color at both ends, at least $d_ud_v/4$ walks $xuvy$ have the same original color at their ends. This follows by taking the two majority sets independently. Each such edge accounts for $\Omega(n^{2/3})$ walks by the minimum degree of $H$, and the middle edge specifies which edge is charged. Thus deleting $O(L)$ edges makes $H$ bipartite. Together with \eqref{retained} this proves part 2.
+
+\section{Exact bipartiteness with a minimum degree hypothesis}
+
+Suppose part 3 fails for some $c>0$. There is then a sequence of nonbipartite admissible graphs $G$, with $n\to\infty$, $\delta(G)\ge c n^{1/3}$ and $e(G)=(a+o(1))n^{4/3}$ by part 1. Let $J$ consist of the edges of a maximum cut $A_0,A_1$ of $G$. Part 2 gives $e(J)=(a+o(1))n^{4/3}$, and
+$\delta(J)\ge c n^{1/3}/2$ by considering a move of a single vertex.
+
+\begin{lemma}\label{mix}
+The two sides of $J$ have size $n/2+o(n)$. For $U\subseteq A_0$ and $V\subseteq A_1$, uniformly over the subsets,
+\[
+ e_J(U,V)=\frac{|U||V|}{|A_0||A_1|}e(J)+o(n^{4/3}).
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{trim} and \eqref{retained} to $J$ itself, giving a bipartite subgraph $H'$ with $n-o(n)$ surviving vertices, $e(H')=(a+o(1))n^{4/3}$ and maximum degree $O(n^{1/3})$. Restore all removed vertices as isolates for matrix notation. By \eqref{B} on the surviving graph, at least $n^2/2-o(n^2)$ ordered pairs have a unique three-edge path. All these pairs cross the cut, so $2|A_0||A_1|\ge n^2/2-o(n^2)$, proving balance.
+
+Let $T$ be the adjacency matrix of $H'$ with isolates and let $K$ be the adjacency matrix of the complete bipartite graph on $A_0,A_1$. The preceding count, the bound on repeated paths, and the $O(n^{5/3})$ walks reversing an edge give
+\[
+ \sum_{i,j}|(T^3-K)_{ij}|=o(n^2).
+\]
+Each row has absolute sum $O(n)$ since $\Delta(H')^3=O(n)$. For any vector $z$ of entries bounded by one with zero sum on each side, $Kz=0$, whence
+\[
+ \|T^3z\|_2^2\le \|T^3z\|_\infty\|T^3z\|_1=o(n^3).
+\]
+By H\"older's inequality in an orthonormal eigenbasis of $T$,
+\[
+ \|Tz\|_2\le\|T^3z\|_2^{1/3}\|z\|_2^{2/3}=o(n^{5/6}).
+\]
+Decompose each indicator $\vv_U,\vv_V$ into its side average times the indicator of its side and a zero-sum remainder. Cauchy--Schwarz bounds each term containing a remainder in $\vv_U^{\mathsf T}T\vv_V$ by $o(n^{4/3})$, using symmetry. This proves the estimate in $H'$ and hence in $J$ by the number of removed edges.
+\end{proof}
+
+We give a uniform expansion argument that works even at vertices removed by trimming. It uses the local bound of Lemma~\ref{six} in a selected subgraph, where degrees at the last level need not be controlled.
+
+\begin{lemma}\label{expand}
+Let $s$ be a vertex of an admissible bipartite graph and let $W_1,W_2,W_3$ be pairwise disjoint vertex sets avoiding $s$. Suppose $s$ has at least $t$ neighbors in $W_1$, and every vertex of $W_i$ has at least $t$ neighbors in $W_{i+1}$ for $i=1,2$. For all sufficiently large integers $t$, at least $t^3/72$ vertices of $W_3$ are reachable from $s$ by paths using the three sets in order.
+\end{lemma}
+\begin{proof}
+Choose $t$ neighbors of $s$ and then $t$ second neighbors for each of these. A second neighbor is chosen at most six times by the codegree bound with $s$. Assign each chosen second neighbor to just one first neighbor that chose it. At least $t^2/6$ distinct second vertices remain. Choose $t$ third neighbors for each. Retain just the selected edges, keeping a single parent for every second vertex. There are at least $t^3/6$ selected paths. For any endpoint, at most six paths use any one first vertex, by its codegree with the endpoint. Two paths to the same endpoint via different first vertices have distinct second vertices and form a six-cycle through $s$. In the retained graph $d_s=t$ and $d_u\le t+1$ for $u\in N(s)$, so Lemma~\ref{six} bounds these pairs by $O(t^2)$. Discard all paths in such pairs. At least $t^3/12$ paths remain for large $t$, at most six per endpoint.
+\end{proof}
+
+There must be an edge $xy$ of $G$ inside one side, say $A_0$. Partition $V(G)\setminus\{x,y\}$ into seven classes
+$W_1,W_2,W_3,W'_1,W'_2,W'_3,Z$ so that every vertex has at least $t=\lfloor c n^{1/3}/40\rfloor$ neighbors in $J$ in each class and $|Z\cap A_0|\ge n/20$. This is possible by independent uniform assignment. Each neighbor count has mean at least $(c n^{1/3}/2-2)/7$, so the probability of any failure is $O(n\exp(-\Omega(n^{1/3})))$ by the binomial Chernoff bound and a union bound, also using balance for the size condition.
+
+Lemma~\ref{expand} from $x$ through the unprimed classes and from $y$ through the primed classes gives sets $U\subseteq W_3\cap A_1$ and $V\subseteq W'_3\cap A_1$ each of size $\Omega(n)$. By Lemma~\ref{mix}, only $o(n)$ vertices of $A_0$ can have no neighbor in $U$, and likewise for $V$. Choose $z\in Z\cap A_0$ with neighbors in both. The two three-edge paths, the two edges via $z$, and $xy$ give a nine-cycle. The disjoint classes guarantee distinct vertices. This contradiction proves part 3 of Theorem~\ref{main}.
+
+\begin{corollary}
+For some $\ep_0>0$, every admissible $G$ with $e(G)\ge(a-\ep_0)n^{4/3}$ can be made bipartite by deleting $O(n^{2/3}+D(G)n^{-1/3})$ vertices incident in total to $O(n+D(G))$ edges.
+\end{corollary}
+\begin{proof}
+Delete only vertices of current degree below $b n^{1/3}$, $b=a/4$, until none remain. Write $N$ for the remaining order. Apply part 1 to this induced subgraph. As in \eqref{upper}, $(a-b)(n-N)n^{1/3}\le D(G)+O(n)$. Its edge count is at least $a n^{4/3}-O(n+D(G))$ and its minimum degree at least $b N^{1/3}$. Choose $\ep_0$ sufficiently small to have $N\ge n/2$ and meet part 3 with $c=b$ for large $n$. Bounded $n$ can be absorbed in the implicit constants.
+\end{proof}
+
+\section{Extension to a family of three forbidden graphs}\label{three}
+
+The preceding argument for nine-vertex windows used a restriction on two disjoint four-cycles to get a linear error term. For the leading constant we can drop that restriction, and we need no triangle restriction either. Liu and Yang \cite{liu} proved the order upper bound $O(n^{4/3})$ for $\Theta_{2,4,4}$ alone. With bounded codegrees and one forbidden odd cycle we get the following asymptotic.
+
+\begin{theorem}\label{threefamily}
+For every fixed integer $t\ge2$, let $\mathcal F_t=\{K_{2,t},\Theta_{2,4,4},C_9\}$. Then
+\[
+ \operatorname{ex}(n,\mathcal F_t)\sim(n/2)^{4/3},\qquad
+ \operatorname{ex}(n,\mathcal F_t)\le(n/2)^{4/3}+O_t(n^{7/6}).
+\]
+\end{theorem}
+\begin{proof}
+Write $p=t-1$. In an $\mathcal F_t$-free graph codegrees are at most $p$, and Lemma~\ref{six} holds with constants depending on $t$. Indeed use threshold $20p$ for heavy pairs. Each forbidden internal vertex costs at most $2p$ three-edge paths, and the rest of that lemma uses only the codegree bound and the excluded theta. We first show that in a subgraph of minimum degree at least $b n^{1/3}$, for fixed $0<b<a$, the maximum degree is $O_{t,b}(n^{1/3})$.
+
+Fix a vertex $s$ of degree $d_s$. Partition the other vertices into three classes $W_1,W_2,W_3$ with at least $d_s/6$ neighbors of $s$ in $W_1$ and at least $r=\lfloor b n^{1/3}/8\rfloor$ neighbors of every vertex in every class. This holds with positive probability by independent random assignment and the binomial Chernoff bound, for large $n$. Choose
+\[
+ h=\min\{\lfloor d_s/6\rfloor,\lfloor\eta r^2\rfloor\}
+\]
+first neighbors in $W_1$, where $\eta>0$ is a small constant depending only on $t$. As in Lemma~\ref{expand}, select $r$ second neighbors per first neighbor in $W_2$, assign each distinct second vertex to one parent, and take $r$ third neighbors in $W_3$ per second vertex. This gives at least $hr^2/p$ selected paths. Pairs reaching the same endpoint via different first vertices give six-cycles through $s$ in the selected subgraph. Their number is at most $C_t(h^2+h(r+1))$ by Lemma~\ref{six}. Choose $\eta$ small enough and then $n$ large enough that twice this last expression is at most $hr^2/(2p)$. After discarding those pairs, at most $p$ paths per endpoint remain by codegrees. Hence $n\ge hr^2/(2p^2)$, so $h=O_{t,b}(n^{1/3})$. Since $\eta r^2$ has order $n^{2/3}$, we get the asserted bound on $d_s$.
+
+Next work in any such subgraph, with $N$ vertices and maximum degree $\Delta$. Let $q(v)$ count the four-cycles through $v$ and $m_{vu}$ those through the edge $vu$. Then
+\begin{equation}\label{squares}
+ \sum_{u\in N(v)}m_{vu}^2=O_t(d_v\Delta+q(v)).
+\end{equation}
+Indeed two cycles sharing only the edge $vu$ and its endpoints yield a six-cycle through $v$ when that edge is removed. The cycle determines the shared edge as the chord from $v$ to its opposite vertex and the original two cycles as the chord and the two arcs. If the cycles share another vertex, fix the first cycle and specify which of the other two vertices occurs in the second and in which position. The remaining choice costs at most $p$ by codegrees. Summing these latter choices, including equal cycles, costs $O_t(\sum_{u\in N(v)}m_{vu})=O_t(q(v))$. Lemma~\ref{six} proves \eqref{squares}. Cauchy--Schwarz now gives
+\[
+ 4q(v)^2\le d_v\sum_{u\in N(v)}m_{vu}^2,
+ \qquad q(v)=O_t(d_v\sqrt\Delta).
+\]
+
+For repeated paths, disjoint interiors still cost $O_t(S)$ by the six-cycle bound. A shared first or last edge costs $O(\sum_v d_v q(v))=O_t(S\sqrt\Delta)$ as in Lemma~\ref{rep}. If an internal vertex occurs in two different positions, the original path has its first or last three vertices forming a triangle. There are $O_t(S)$ such paths, since each vertex $v$ lies on at most $p d_v/2$ triangles and at most $d_v$ edges can extend a triangle at $v$. Triangle walks that return to their first vertex also number $O_t(S)$. Thus \eqref{B} becomes
+\[
+ 2e(B)\ge Nd^3-O_t(N\Delta^{5/2}).
+\]
+The unique-path triangle estimate and \eqref{cut} are unchanged because $C_9$ is still excluded. Therefore $d^3\le N/2+O_t(\Delta^{5/2})$, giving $d\le(N/2)^{1/3}+O_{t,b}(n^{1/6})$ by the same cube comparison as before.
+
+To apply this argument to an arbitrary $\mathcal F_t$-free graph, take $b=a/4$ and repeatedly delete vertices below degree $b n^{1/3}$. With $N$ surviving vertices we get at most
+\[
+ aN^{4/3}+O_t(n^{7/6})+b n^{1/3}(n-N)\le a n^{4/3}+O_t(n^{7/6})
+\]
+edges originally, including the case of an empty remainder. The lower construction avoids $C_4,C_6$ and every odd cycle, so also avoids $\mathcal F_t$.
+\end{proof}
+
+\section{Scope and checks}
+Only the nine-vertex window is settled here to leading order. The argument leaves the exact value even at generalized quadrangle orders open. A natural next goal is to bound the upper error by $(1/3+o(1))n$. The proof above treats every repeated three-edge path as a loss. Four-cycles and six-cycles are allowed, so merely applying the unique-path bound for graphs of girth at least eight would skip the main obstruction. The companion program checks small examples independently of the estimates. No experimental assertion enters the proof.
+
+\begin{thebibliography}{9}
+\bibitem{problem} T. F. Bloom, \href{https://www.erdosproblems.com/614}{Erd\H{o}s Problem 614}, citing Faudree, Rousseau and Schelp (1997).
+\bibitem{ma} Ma and Q. Tang, \href{https://github.com/QuanyuTang/erdos-614-turan-reduction}{Erd\H{o}s Problem 614: a Tur\'an-type reformulation}, 2026.
+\bibitem{day} Erd\H{o}s Problem a Day, \href{https://erdosproblemaday.com/day/614-induced-min-degree-turan}{Problem 614, Rounds 2--3}, 2026.
+\bibitem{shmalo} Y. Shmalo, \emph{Erd\H{o}s Problem 614 for fixed $k$: orders of growth, the case $k=5$, and small values}, 10 December 2026. \href{https://doi.org/10.5281/zenodo.25072443}{Preprint}, \href{https://aixiv.online/abs/2612.03601}{indexed abstract}.
+\bibitem{ksv} P. Keevash, B. Sudakov and J. Verstra\"{e}te, On a conjecture of Erd\H{o}s and Simonovits: even cycles, \emph{Combinatorica} 33 (2013), 699--732. \href{https://arxiv.org/abs/1107.4715}{arXiv:1107.4715}.
+\bibitem{liu} X.-C. Liu and X. Yang, \href{https://doi.org/10.1137/21M1408439}{On the Tur\'an number of generalized theta graphs}, \emph{SIAM Journal on Discrete Mathematics} (2023).
+\end{thebibliography}
+\end{document}
