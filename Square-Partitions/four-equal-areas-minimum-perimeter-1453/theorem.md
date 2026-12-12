@@ -6,7 +6,7 @@
 
 Equivalently, the minimum of the sum of their planar perimeters is
 
-    4 + 2√2 + 2√(1 + π/3 − √3) = 7.9511857695630010317… .
+    4 + 2√2 + 2√(1 + π/3 − √3) = 7.9511857695630010318… .
 
 Regions need not be connected and no smoothness, equilibrium or symmetry assumption is imposed. The sum-of-perimeters normalization follows by extending each indicator by zero outside the square: along the square walls the traces sum to one, while internal interfaces are counted twice. Infinite-perimeter cases are immediate. The result concerns the minimum value; the proof does not claim uniqueness over all measurable partitions.
 
