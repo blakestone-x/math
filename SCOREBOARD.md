@@ -2,6 +2,12 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## [Dimension equality interval · 12 December 2026](notes/Dimension-equality-interval-2026-12-12.md)
+
+| Question | Result and scope | Verification or remaining gap |
+|---|---|---|
+| [When does dimensional advantage vanish?](stochastic-wall-transport/dimension/equality/README.md) | Same optimum in every dimension for $|B^2/2-72|\le1/160$, 3.125 times the earlier half-width | [Exact rational transfer](stochastic-wall-transport/dimension/equality/extended_interval.py) and [fresh reconstruction](stochastic-wall-transport/dimension/equality/extended-audit.md). Maximal equality component remains open |
+
 ## [Big Math Research · 12 December 2026 · Checkpoint 05](notes/Big-Math-Research-2026-12-12-05.md)
 
 | Question | Result and scope | Verification or remaining gap |

@@ -1,16 +1,16 @@
 # A dimension advantage can vanish and return
 
-[Three-page proof](Return.pdf) · [Editable source](Return.tex) · [Parent paper](../Dimension.pdf) · [Prior literature](../prior-art.md)
+[Three-page proof](Return.pdf) · [Editable source](Return.tex) · [Extended interval](extended-interval.md) · [Exact transfer](extended_interval.py) · [Fresh audit](extended-audit.md) · [Parent paper](../Dimension.pdf) · [Prior literature](../prior-art.md)
 
 **Internally checked, pending external mathematical review.** Keep the slab height one, all horizontal periods $2\pi$ and the total gradient budget $B^2$ fixed across dimensions. An additional horizontal direction expands the set of available squared frequencies. Its advantage can disappear over an interval and then reappear at a larger budget.
 
 | Budget | Dimension 3 | Dimension 4 |
 |---|---:|---:|
 | $B=8$ | $\le 1.359067$ | $\ge 1.359298$ |
-| $\lvert B^2/2-72\rvert\le 1/500$ | Same optimum in all dimensions | Same optimum in all dimensions |
+| $\lvert B^2/2-72\rvert\le 1/160$ | Same optimum in all dimensions | Same optimum in all dimensions |
 | $B=16$ | $\le 2.002346$ | $\ge 2.002379$ |
 
-This makes the set of budgets where dimension four strictly improves on three disconnected. At 12 the common flux lies in $[1.670126548991,1.670126549186]$. The exact boundaries of the interval of equality remain open.
+This makes the set of budgets where dimension four strictly improves on three disconnected. At 12 the common flux lies in $[1.670126548991,1.670126549186]$. The exact boundaries of the interval of equality remain open. The extended transfer enlarges the certified half-width in $b=B^2/2$ by a factor of 3.125.
 
 ## Reproduce
 

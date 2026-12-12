@@ -2,6 +2,10 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [A wider interval with no dimensional advantage](notes/Dimension-equality-interval-2026-12-12.md)
+
+The stochastic transport optimum is identical in every dimension whenever $|B^2/2-72|\le1/160$. This enlarges the previously certified equality half-width by a factor of 3.125. The [exact rational transfer](stochastic-wall-transport/dimension/equality/extended_interval.py) and [fresh audit](stochastic-wall-transport/dimension/equality/extended-audit.md) reuse the published quadratic-form certificate at $B=12$.
+
 ### 12 December 2026 · [A compulsory configuration for Erdős #616](notes/Big-Math-Research-2026-12-12-05.md)
 
 **At rank 31, six points suffice on at most 198 vertices.** The [computer-assisted reduction](Erdos-616-rank-31/README.md) rules out ten of twelve overlap types. In the remaining cases [type $(3,4)$ must occur](Erdos-616-rank-31/forced-34.md). A [three-way count](Erdos-616-rank-31/exteriors.md) raises the minimum size of a counterexample from 181 to 199 vertices. The unrestricted value remains six or seven. A [second implementation](Erdos-616/verification/README.md) reproduces the exact rank 21 and 26 results and rejects three damaged certificates.
