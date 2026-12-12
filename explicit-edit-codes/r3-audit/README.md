@@ -22,7 +22,7 @@ These checks are conditional on the documented field algebra, canonical root sel
 
 ### 3. Exact-moment obstruction for a broad checksum class
 
-`systematic-obstructions/Exact-moments.md` proves a restricted impossibility theorem. For any fixed moment order, it constructs more pairwise-confusable systematic payloads than the available extra colours while tying:
+`systematic-obstructions/Exact-moments.md` proves a restricted impossibility theorem. Its alternating-product moment pair is due to Grigorescu, Sudan and Zhu (2020); the note now cites that prior work explicitly. The proposed extension constructs more pairwise-confusable systematic payloads than the available extra colours while tying:
 
 - every exact raw-bit positional moment through that order;
 - every unweighted binary substring count through a chosen length; and

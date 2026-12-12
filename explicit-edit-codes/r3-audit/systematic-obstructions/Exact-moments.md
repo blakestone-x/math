@@ -2,6 +2,8 @@
 
 Proof proposal for independent review, 12 December 2026. This note gives a restricted impossibility result for systematic binary encoding. It makes no lower-bound claim for general systematic codes. The key example is that moving an inserted $10$ across $011100$ leaves both the first and the second integer position sums unchanged. A family of longer examples preserves any fixed number of exact moments.
 
+**Prior-art correction.** Grigorescu, Sudan and Zhu, *Limitations of Mean-Based Algorithms for Trace Reconstruction at Small Distance* (2020), Section 5 and Theorem 9, already use the alternating-background factor $\prod_j(1-X^{3^j})$ and the pair-level construction $a10e,ae01$ to match deletion-trace moments; see https://arxiv.org/abs/2011.13737. The alternating product, Prouhet moment identity and pair-level confusable example are therefore not new here. The additional claim under review is the simultaneous $Q$-state common-output family with short-window spectra, arbitrary bounded-degree prime-field checks, extra colours and explicit window uniqueness.
+
 ## Statement
 
 Fix a prime $p$, an integer $d\ge1$, and a binary payload length $n$. Consider an encoder that transmits the payload $x$ unchanged followed by a tag. Allow its tag to be any deterministic function of the following data.
