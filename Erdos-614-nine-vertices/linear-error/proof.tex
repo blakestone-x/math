@@ -1,0 +1,186 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={A linear error bound for nine-vertex windows},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Extremal graph theory}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\Ph}{\Phi}
+\begin{document}
+\sect{Erd\H{o}s 614 \enspace / \enspace Nine-vertex windows}{A linear error bound from six-cycle counts}
+
+Call a finite simple graph \emph{admissible} if no set of exactly nine vertices induces a graph with minimum degree at least two. It makes no difference whether extra edges are allowed. Write $g(n)$ for the maximum size of an admissible graph on $n$ vertices. Complementation gives $g(n)=\binom n2-f(n,7)$ in \href{https://www.erdosproblems.com/614}{Erd\H{o}s Problem 614}.
+
+\boxtext{\textbf{Proposed theorem.} Let $\rho(n)$ be the real root of $x^3+x+2=n/2$. For all sufficiently large $n$,
+\[
+ g(n)<\Ph(n):=\frac n2\big(1+\rho(n)\big).
+\]
+Writing $D=(n/2)^{1/3}$, this yields
+\[
+ g(n)\le D^4+D^3-\frac{D^2}3-\frac{2D}3+O(1).
+\]
+In particular, the upper coefficient of the linear term is at most $1/2$.}
+
+The expansion follows by substitution of $D-1/(3D)-2/(3D^2)$ into the cubic. The residual is $O(D^{-1})$, so the error in the root is $O(D^{-3})$.
+
+\sub{How much remains open?}
+The \href{https://github.com/blakestone-x/math/tree/main/Erdos-614-nine-vertices}{earlier nine-vertex manuscript} (denoted by [A]) gives $g(n)=D^4+o(D^4)$ and $g(n)\le D^4+O(n)$. Its generalized quadrangles have $D^4+n/3+O(n^{2/3})$ edges along an infinite sequence. Hence
+\[
+ \frac13\le\limsup_{n\to\infty}\frac{g(n)-D^4}{n}\le\frac12 .
+\]
+This argument does not settle the coefficient or the exact extremal problem.
+
+\sub{Outline and dependencies}
+For bipartite graphs free of four-cycles we partition the six-cycles by the pairs joined by three or more paths of length three. Each part consumes a definite number of two-edge paths. Counting those paths gives the leading part of the bound. A degree estimate then sharpens the bound. At equality an incidence matrix forces a divisibility contradiction. Finally we absorb four-cycles by showing that any such cycle forces many pairs to have no path of length three.
+
+Only the reduction at the end uses [A]. In particular it uses the bipartiteness theorem under a minimum degree condition. Both manuscripts are proof proposals. The order of growth for $k=7$ is in \href{https://github.com/yspennstate/erdos614/blob/a122a23fdf0e7046beb768b16292589263094e1e/erdos614.tex}{Y.~Shmalo's preprint, v1, Section 3}. The sharp bipartite estimates there for $C_6$-free graphs do not cover the six-cycles allowed here.
+
+\newpage
+\sect{01 \enspace / \enspace Local structure}{The loss from repeated three-edge paths}
+
+Throughout the next four sections the graph is bipartite and contains neither a four-cycle nor $\Theta_{2,4,4}$, three internally disjoint paths of lengths $2,4,4$ with common endpoints. This theta has nine vertices of minimum degree two. Paths have distinct vertices. A \emph{wedge} is an unoriented path of length two.
+
+\lead{One wedge} Fix a wedge $xuy$. Each six-cycle containing it gives a complementary four-edge path $x b c a y$. Any two of these paths meet internally, since the theta is absent. A shared middle vertex $c$ forces the same path, since any two distinct vertices have at most one common neighbor. Sharing $b$ with the other's $a$ would give a second common neighbor of $x,y$. Parity excludes other changes of position. Consequently any two distinct paths share the first or the last edge. If there are two or more paths, all share a common such edge. Indeed, if two agree at the first edge they differ at the last, so any third must agree at the first.
+
+\lead{One opposite pair} For any pair of endpoints with $m\ge 3$ three-edge paths between them, the paths have disjoint interiors by bipartiteness and the absence of four-cycles. Call the family of these paths a \emph{book}, its endpoints the \emph{anchors} and its $\binom m2$ six-cycles its cycles. Each of the $2m$ wedges internal to the three-edge paths is in $m-1$ of these cycles. The preceding paragraph shows that every cycle at such a wedge belongs to the same book, since it has to contain the same three-edge path.
+
+No cycle can lie in two books. Indeed any two different opposite pairs can be labeled $v_0,v_3$ and $v_1,v_4$ in cyclic order $v_0,\ldots,v_5$. The wedge $v_1v_2v_3$ would then have two different extensions to three-edge paths each used on at least two cycles. This contradicts the unique common extension at a repeated wedge. Thus every wedge belonging to two or more cycles is internal to exactly one book, and every other wedge on a cycle is used just once.
+
+\lead{Accounting} Let $W=\sum_v\binom{d_v}2$. Let $\loss$ count the number of unoriented three-edge paths in excess of one per covered endpoint pair. A book has $2\binom m2$ once-used wedges centered at its anchors, besides its $2m$ internal wedges. Its anchor pair costs $m-1$ excess paths, and the two other opposite pairs on each cycle cost one each. A pair of multiplicity two determines its sole cycle. All counts are therefore disjoint. Label each wedge $w$ as follows.
+\[
+\begin{array}{lrrr}
+ \toprule
+ \text{Part}& \text{Wedges}&\text{Excess paths}&m_w\\
+ \midrule
+ \text{Book of size }m&m(m+1)&m^2-1&m\\
+ \text{Cycle outside the books}&6&3&2\\
+ \text{Wedge on no cycle}&1&0&1\\
+ \bottomrule
+\end{array}
+\]
+In particular, $\loss=W-S$, where $S=\sum_w1/m_w$.
+
+\newpage
+\sect{02 \enspace / \enspace Global count}{A cubic bound with a variance term}
+
+Write $N$ for the graph order, $d$ for its mean degree, $\sigma^2=N^{-1}\sum_v(d_v-d)^2$ and $U$ for the number of ordered pairs in opposite parts joined by neither an edge nor a three-edge path. Assume $d\to\infty$, minimum degree at least four and maximum degree at most $Kd$ for a fixed $K$. Put $q=d-1$.
+
+\boxtext{\textbf{Bipartite bound.} Under these hypotheses and those of Section 1, for all sufficiently large $d$ we have $N/2>q^3+q+2+U/(2N)$.}
+
+\lead{Endpoint count} Write $P$ for the number of oriented three-edge paths. The middle edge shows $P=\sum_{uv}(d_u-1)(d_v-1)$, with both orientations included. Since three-edge paths never have adjacent endpoints,
+\[
+ \frac{N^2}{2}\ \ge\ Nd+P-2\loss+U=Nd+P-2W+2S+U.
+\]
+The right side counts exactly the ordered pairs in opposite parts. By shifting both factors,
+\[
+ P-2W=\sum_{uv}(d_u-3/2)(d_v-3/2)-Nd/4.
+\]
+For $h(x)=x\log(x-3/2)$, one has $h''(x)=(x-3)/(x-3/2)^2\ge 1/(4Kd)$ on $[4,Kd]$. Thus the average logarithm of the positive products in this last sum satisfies
+\[
+ \frac{2}{Nd}\sum_v h(d_v)
+ \ge 2\log(d-3/2)+\frac{\sigma^2}{4Kd^2}.
+\]
+The arithmetic mean dominates the geometric mean. Using $e^t\ge1+t$ gives $P-2W\ge Nd(d-1)(d-2)+cNd\sigma^2$ for some $c=c(K)>0$. We obtain
+\begin{equation}\label{basic}
+ \frac N2\ge q^3+1+c d\sigma^2+\frac{2S}N+\frac UN .
+\end{equation}
+
+\lead{A preliminary estimate for $S$} At either anchor $v$ of a book, $m\le d_v$. Since $m(m+1)\le4\binom m2$ for $m\ge3$, for every real $r\ge2$ we have
+\begin{equation}\label{excess}
+ \sum_w(m_w-r)_+\le4\sum_v \binom{d_v}2 (d_v-r)_+ ,
+ \qquad t_+=\max(t,0).
+\end{equation}
+Indeed one anchor's wedges per book already suffice. By the tangent bound for $1/x$ at $x=d$ and Cauchy--Schwarz,
+\[
+ \frac{2S}{N}\ge \frac{2W}{Nd}-\frac{2}{Nd^2}\sum_w(m_w-d)_+
+ \ge d-1-C\sigma .
+\]
+
+\newpage
+\sect{03 \enspace / \enspace Degrees}{When many paths share a pair of endpoints}
+
+Suppose the bipartite bound fails along a sequence. The last two estimates imply
+\[
+ c d\sigma^2+U/(2N)\le 1+C\sigma .
+\]
+Hence $\sigma^2=O(1/d)$, $U=O(N)$ and $N/2=q^3+O(d)$ by \eqref{basic} and the assumed failure. Let $r$ be the nearest integer to $d$. Integer degrees imply
+\[
+ |d-r|\le 2\sigma^2,\qquad \sum_v |d_v-r|=O(N\sigma^2).
+\]
+Indeed if $\alpha=d-\lfloor d\rfloor$, averaging $(d_v-\lfloor d\rfloor)(d_v-\lfloor d\rfloor-1)\ge0$ gives $\sigma^2\ge\alpha(1-\alpha)$. The second claim follows from $|d_v-r|\le(d_v-r)^2$. Equating degree sums on the two sides shows that their sizes differ by $O(N\sigma^2/r)=O(d)$. Thus each has size $(r-1)^3+O(d)$.
+
+\lead{Full books} Call $x$ full if its degree is $r$ and it anchors a book of size $r$. This book uses every wedge centered at $x$. As those wedges occur just once, all six-cycles through $x$ are in this book. Consequently only the other anchor is reached more than once by a three-edge path from $x$, and the excess is $r-1$. There are at most $(r-1)^3+O(d)$ three-edge paths from $x$.
+
+Let $a_v=|d_v-r|$. Counting first and second steps gives the lower bound
+\[
+ \sum_{y\sim x}\ \sum_{\substack{z\sim y\\z\ne x}}(d_z-1)
+ \ge r(r-1)^2-(r-1)\sum_{y\sim x}a_y-
+ \sum_{y\sim x}\ \sum_{\substack{z\sim y\\z\ne x}}a_z .
+\]
+Each full $x$ therefore needs a combined error of $\Omega(d^2)$. Summing the errors over all vertices costs $O(d^2\sum_v a_v)$ since $\Delta\le Kd$. It follows that only $O(N\sigma^2)$ vertices are full.
+
+\lead{Improved estimate} Books with size $m\ge r$ have anchors of degree greater than $r$ or full anchors. At a fixed anchor their wedges are disjoint, and their total number of wedges is at most four times the number there. Thus $O(Nd^2\sigma^2)$ wedges have $m_w\ge r$. Equation \eqref{excess} also gives $\sum_w(m_w-r)_+=O(Nd^2\sigma^2)$. Taking the tangent at $r-1$ now gives
+\[
+ \frac{2S}{N}\ge\frac{2W}{N(r-1)}-O(\sigma^2)\ge d-O(\sigma^2).
+\]
+By \eqref{basic}, $N/2\ge q^3+q+2+(cd-O(1))\sigma^2+U/N$. The assumed failure forces $\sigma^2=U=0$ and $N/2=q^3+q+2$. No wedge has $m_w\ge r$ and $2S/N=d$, so all wedges have $m_w=q$.
+
+\newpage
+\sect{04 \enspace / \enspace Equality}{The incidence matrix at equality}
+
+Write $M=N/2=q^3+q+2$. The graph is $(q+1)$-regular. Each book uses $q(q+1)$ wedges, so there are $M$ books. Each vertex anchors at most one, since $2\binom q2>\binom{q+1}2$ for $q>3$. Thus each anchors one. At each vertex $v$, one edge $vf(v)$ is omitted from its own book. The $q$ wedges centered at $v$ using this edge are precisely its internal wedges in other books.
+
+\lead{The omitted edges form a matching} Put $w=f(v)$. The $q$ internal wedges give $q$ different three-edge paths in books through $vw$, one per wedge. At most one has $w$ as an anchor, because $w$ anchors just one book with disjoint path interiors. If $f(w)\ne v$, every other path uses the same internal wedge $vwf(w)$, which belongs to just one such three-edge path. This is impossible. Hence $f(w)=v$.
+
+Index the two parts by matching partners. The incidence matrix is $I+A$. Write $P$ for the permutation matrix taking each left vertex $x$ to the right anchor $p(x)$ of its book, with $P_{x,p(x)}=1$. A book path from $x$ uses no matching edge at its ends and must use the matching edge in the middle. Thus its paths have index sequences $x,y,y,p(x)$ for all $A_{xy}=1$. This gives $A=P A\T$ by row sums. Hence $A,A\T,P$ commute and $A$ is normal.
+
+Put $F=A\T A-qI$. Its off-diagonal entries indicate pairs $y,z$ with a common predecessor $x$, unique by the absence of four-cycles. They count the two other opposite pairs, in the two orders $y,z$ and $z,y$, on each book cycle. The three-edge path matrix is therefore $J-(I+A)+(q-1)P+F$, with $J$ all ones, since $U=0$. Subtracting immediate reversals from the walk matrix gives the same matrix as $(I+A)(I+A)\T(I+A)-(2q+1)(I+A)$. Expanding with $A^2=P(qI+F)$ gives
+\begin{equation}\label{mat}
+ (I+P)(I+F)+(2-q)A+A\T+FA=J .
+\end{equation}
+
+Subtract $P$ times the transpose of \eqref{mat} to get $A\T=PA$, hence $A(I-P^2)=0$. Multiplying \eqref{mat} by $I-P^2$ gives $(1-q)(I+P)(I-P^2)=0$. The permutation matrix is diagonalizable, so $P^2=I$. It has no fixed points because anchors are nonadjacent. On the $-1$ eigenspace of $P$, $A\T=-A$ and \eqref{mat} gives $(A\T A-(2q-1)I)A=0$. Hence $A\T A$ has only eigenvalues $0,2q-1$ there. Its trace on this space is
+\[
+ \tfrac12\operatorname{tr}((I-P)A\T A)=qM/2
+\]
+since $\operatorname{tr}A^2=0$ (reciprocal entries would form a square with the matching). Thus $2q-1$ divides $M$ and hence $8M\equiv21\pmod{2q-1}$, impossible for $q>11$. This proves the bipartite bound.
+
+\newpage
+\sect{05 \enspace / \enspace Reduction}{Why four-cycles cannot improve the bound}
+
+Suppose $e(G)\ge\Ph(n)$ along an unbounded sequence of admissible graphs. Write $a=2^{-4/3}$, $b=a/4$. Delete vertices of current degree below $b n^{1/3}$ until none remain. By [A, Theorem~1] applied to the remaining $N$ vertices,
+\[
+ a n^{4/3}\le e(G)\le a N^{4/3}+O(n)+bn^{1/3}(n-N),
+\]
+since $\Ph(n)\ge a n^{4/3}$ for large $n$. Hence $n-N=O(n^{2/3})$. As $\Ph'(x)\sim(4a/3)x^{1/3}$, the remainder $H$ has $e(H)\ge\Ph(N)$. It is bipartite by [A, Theorem~1(3)], and $\Delta(H)=O(N^{1/3})$ by the maximum degree argument at the start of [A, Section~7] with $t=7$.
+
+\lead{Missing endpoints} The parts of $H$ have size $N/2+o(N)$ and all but $o(N^2)$ ordered pairs across them have a three-edge path. Indeed [A, Section~3] trims $H$ to a subgraph on $N-o(N)$ vertices with $(a+o(1))N^{4/3}$ edges, as in the mixing lemma of [A, Section~6]. Its unique three-edge paths number at least $N^2/2-o(N^2)$ by the estimate for $2e(B)$ there. All of these pairs still have paths in $H$. Let $B$ be the $o(N)$ vertices missing at least $N/10$ opposite endpoints for paths of length three in $H$.
+
+\lead{Every square has an edge within $B$} Otherwise some opposite vertices $x,y$ of a square lie outside $B$. There are $\Omega(N)$ common endpoints of paths of length three from them. Discard endpoints for which a chosen path meets the square again. This costs $O(\Delta^2)$ with $\Delta=\Delta(H)$. A common first step also costs $O(\Delta^2)$ since codegrees are at most six. A common second step with distinct first steps gives a four-edge path from $x$ to $y$ avoiding the square internally. All such four-edge paths intersect internally by $\Theta_{2,4,4}$. Fix one of them if any exist. Meeting one of its three internal vertices leaves $O(\Delta)$ choices by the codegree bound (fixing the middle leaves at most $36$). This costs another $O(\Delta^2)$ endpoints. A surviving pair of paths gives a six-edge path between $x,y$ disjoint from the square internally, a forbidden nine-vertex graph.
+
+\lead{Absorption} Delete all edges within $B$ and then successively vertices of degree below four. The first step costs $O(|B|^{4/3})$ by [A, Theorem~1]. If $s$ vertices are lost, $bn^{1/3}s\le O(|B|^{4/3})+6s$ by summing their original degrees. For $B=\varnothing$ the bipartite bound immediately contradicts $e(H)\ge\Ph(N)$. Otherwise $s=o(|B|)$ and the remaining $M=N-s$ vertices have $U=\Omega(N|B|)$, even after discounting adjacent pairs. Their average degree $d$ satisfies $d\ge1+\rho(M)-o(N^{-2/3}|B|)$, since the cost is $o(N^{1/3}|B|)$. Thus $d=\Theta(N^{1/3})$, and $(d-1)^3+(d-1)+2\ge M/2-o(|B|)$. This contradicts the bipartite bound with $U/(2M)=\Omega(|B|)$, proving the theorem. \hfill$\square$
+\end{document}
+
