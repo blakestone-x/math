@@ -9,6 +9,12 @@
 - At $B=14,8,4$ respectively [single-frequency examples](gaps/README.md) show a gain from dimension 2 to 3, 3 to 4 and 4 to 5. Once there are four horizontal coordinates, the four-square theorem leaves no more squared lengths to add.
 - The larger examples below sharpen the [previous common bounds](../../transport-extensions/finite/README.md). Overlap leaves open whether moving from 3 to 4 helps at these two budgets.
 
+## When the gain disappears
+
+[Three-page supplement](equality/Return.pdf) · [Proof and independent checks](equality/README.md)
+
+Four dimensions beat three at budgets 8 and 16. Every dimension has the same optimum throughout $11.9999\le B\le12.0001$. The [supplement](equality/Return.tex) certifies an interval of exact equality by bounding the error in the optimal temperature gradient. The strict-advantage set is disconnected.
+
 ## Reproduction
 
 Use Python 3.10 or later with assertions enabled. All proof checks use only the standard library. Run these commands from this directory. The two checks in each subdirectory use its own data. The SHA file covers the manuscript, all proof inputs, scripts and expected logs.
@@ -98,6 +104,12 @@ are rounded down at precision \(10^{-24}\). Write \(w=p+r\) with p the cubic end
 Restore the length factor. In code each of these three coefficients is multiplied by \(10^{24}P/d^3\) and floored, valid because each Gram matrix is positive semidefinite. The omitted multiplier is common and positive. Shared nodal coordinates are value and physical derivative divided by \(ZN\), so derivative columns and rows get a factor d.
 
 Start with clamped left data and eliminate successive two-coordinate nodes by Schur complement. Every eliminated pivot block must be positive definite. Floor each independent entry of the outgoing symmetric matrix, subtracting one extra unit from each diagonal. The resulting matrix is a lower bound in quadratic form order by diagonal dominance of the error. If the outgoing matrix is positive semidefinite and all remaining original mass coefficients are nonnegative, one can stop. Otherwise at the midpoint it suffices that both diagonal entries are nonnegative. Adding the reflected half cancels the mixed term because the derivative reverses sign. This proves the inequality for arbitrary clamped profiles without a symmetry assumption.
+
+## When the gain disappears
+
+[Three-page supplement](equality/Return.pdf) · [Proof and independent checks](equality/README.md)
+
+Four dimensions beat three at budgets 8 and 16. Every dimension has the same optimum throughout $11.9999\le B\le12.0001$. The [supplement](equality/Return.tex) certifies an interval of exact equality by bounding the error in the optimal temperature gradient. The strict-advantage set is disconnected.
 
 ## Reproduction and cross-check
 

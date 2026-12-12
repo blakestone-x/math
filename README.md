@@ -26,6 +26,10 @@ These are proof proposals with editable sources and checks. [Claims, prior work 
 
 [Main proof](explicit-edit-codes/Explicit-Edit-Codes.pdf) · [Faster algorithm](explicit-edit-codes/Matching-Local-Changes.pdf) · [Growing spans](explicit-edit-codes/Growing-Edit-Length.pdf) · [Prior work and verification](notes/Explicit-Edit-Codes-2026-12-12.md)
 
+### 12 December 2026 · [A dimension advantage can disappear and return](notes/Return-2026-12-12.md)
+
+Four dimensions transport strictly more heat than three at budgets 8 and 16 in this periodic model. [All dimensions tie near 12](stochastic-wall-transport/dimension/equality/Return.pdf). The proof transfers [certified spectral inequalities](stochastic-wall-transport/dimension/equality/README.md) to the exact optimum. External review is pending.
+
 ### 12 December 2026 · [When does an extra dimension help heat flow?](notes/Dimension-2026-12-12.md)
 
 The [dimension paper](stochastic-wall-transport/dimension/Dimension.pdf) gives equal optimal flux in two and three dimensions through $B=\sqrt{10}$ and a strict advantage in three dimensions at $B=13.29$. [Exact checks](stochastic-wall-transport/dimension/README.md) also show gains up to dimension five. The fixed periodic geometry matters. External review is pending.

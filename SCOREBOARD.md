@@ -39,6 +39,10 @@ The ten investigations include the covering extensions reported below. They do n
 
 [Prior work and verification](notes/Explicit-Edit-Codes-2026-12-12.md) · [Project index](explicit-edit-codes/README.md). En Gad already gave the fixed-parameter explicit leading coefficient. These extensions await external review. Optimal redundancy and systematic encoding remain open here.
 
+## [A disconnected set of budgets · 12 December 2026](notes/Return-2026-12-12.md)
+
+Under a fixed gradient budget the fourth dimension helps at 8 and 16. The proposed theorem proves exact equality in all dimensions when $|B^2/2-72|\le 1/500$. [Three-page proof](stochastic-wall-transport/dimension/equality/Return.pdf) · [Independent checks](stochastic-wall-transport/dimension/equality/README.md). The full set of transition points remains open.
+
 ## [Dimension dependence of stochastic heat flux · 12 December 2026](notes/Dimension-2026-12-12.md)
 
 | Question | Proposed result | Verification |
