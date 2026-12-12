@@ -1,0 +1,89 @@
+\input{layout}
+\newcommand{\runningtitle}{EDIT CODES\quad / \quad Short reversible seeds}
+\hypersetup{pdftitle={Short reversible seeds for edit-code witnesses}}
+\begin{document}
+\papertitle{Short reversible seeds for edit-code witnesses}
+\noindent\textbf{Abstract.} We give a binary linear hash family that converts an inexpensive description of an independent tuple annihilated by the hash into a one-bit saving on the seed. We prove the statement independently of the edit-code application. Applied to the private closure construction of 12 December, it shortens the seed from order $\log^4 n$ to order $\log^2 n/\log\log n$ for fixed alphabet, edit count and edit span. This reduces the amount of auxiliary data carried through the code. It preserves the proposed leading redundancy. Practical block lengths remain an open issue.
+
+\section{An interface for recovering a failed seed}
+Let $p,r,R_*$ be positive integers. A test on a payload $x$ uses a binary linear map $H:\F_2^p\to\F_2^r$. On failure it produces $R$ linearly independent vectors $f_i\in\ker H$, $1\le R\le R_*$. Every failure must satisfy $rR\ge2$. Assume the test also computes a description. The payload and this description of $rR-2$ bits suffice to recover the ordered vectors and $R$, with its length readable before any following data are needed. Fix all tie breaking. The descriptions may depend on $H$.
+
+\begin{theorem}\label{th:seed}
+Put $B=rR_*$, $l=\lceil\log_2 B\rceil$, $d=\lceil\log_2 p\rceil$ and let $a$ be the least power of two at least $B+l+d$. There is a family of maps with $2a$ seed bits such that, for every fixed payload $x$, its failed seeds inject into $2a-1$ bits. In addition to running the test and its witness decoder, evaluation, compression and inversion take time polynomial in $p+B$. The guarantee holds even if a test chooses the witness adaptively.
+\end{theorem}
+
+\begin{proof}
+Work in $F=\mathbb F_{2^a}$ with a public ordered binary basis. Fix independent $u_1,\ldots,u_r$ from it and a nonzero binary linear functional $L$ on $F$. Interpret $f\in\F_2^p$ as a coefficient list for $P_f(X)$ of degree less than $p$. For seed $(\alpha,\beta)\in F^2$ set
+\[
+ H_j(f)=L(\beta u_j P_f(\alpha)),\qquad 1\le j\le r .
+\]
+This is linear on binary inputs. Put $D=rR$. Use a fixed order for the $D$ polynomials $Q_{ij}=u_jP_{f_i}$. They are independent over $\F_2$. Indeed the coefficient vectors $f_i$ have a nonzero binary minor of order $R$ and remain independent over $F$. Each coefficient combination of the $u_j$ must therefore vanish, forcing every binary scalar to be zero.
+
+The seed satisfies $D$ homogeneous binary equations in $\beta$, with coefficients $Q_{ij}(\alpha)$ under the pairing $(b,c)\mapsto L(bc)$. This pairing is nondegenerate because multiplication by a nonzero scalar permutes $F$. Write the witness description and a branch bit. This costs $D-1$ bits. If the equations are independent, store $\alpha$ and the $a-D$ free coordinates of $\beta$ in deterministic row echelon form. This gives exactly $2a-1$ bits.
+
+Otherwise let the first dependent equation follow $s$ independent ones, $0\le s<D$. Write $s$ in $l$ bits and its combination of the preceding equations in $s$ bits. Adding those polynomials to the dependent polynomial gives a nonzero polynomial $Q$ with $Q(\alpha)=0$. Nondegeneracy justifies this implication even though the equations are binary. Write the index of $\alpha$ in the ordered list of distinct roots of $Q$ in $F$, using $d$ bits. Finally write the $a-s$ free coordinates of $\beta$ in the first $s$ equations. The cost is
+\[
+ (D-1)+l+s+d+(a-s)=a+D+l+d-1\le 2a-1.
+\]
+Pad on the right with zeros. The independent initial equations pay for the combination bits. There is no need to describe the full nullspace.
+
+The decoder recovers the witness before it needs the seed, parses the branch, recovers $\alpha$ directly or by root selection, and solves for $\beta$. Reject zero relation polynomials, invalid lengths, inconsistent ranks and out-of-range root indices, and check by recompression if image membership is required.
+
+All field procedures can be made deterministic. Start at $\F_2$ with a trace-one element $c=1$. Adjoin $\theta$ with $\theta^2+\theta=c$. Trace one excludes roots in the previous field, and $c\theta$ has absolute trace one by taking the relative trace. Repeating constructs $F$ with polynomial cost in $a$. To list roots take $\gcd(Q,X^{2^a}-X)$ by modular squaring. This removes multiplicities and all roots outside $F$. For each binary basis element $v$, split each remaining factor by the gcd with
+\[
+ \operatorname{Tr}(vX)=\sum_{i=0}^{a-1}(vX)^{2^i}
+\]
+computed modulo it, retaining the complementary factor too. The trace pairing separates distinct roots since the trace is nonzero and the basis spans. All nonconstant factors are linear after $a$ rounds. Sorting at most $p-1$ roots by binary coordinates gives the promised index in time polynomial in $p+a$ without enumerating $F$.
+\end{proof}
+
+For comparison, a binary family in which at most a fraction $2^{-rR}$ of the seeds annihilate each fixed independent $R$-tuple needs at least $rR$ bits when $p\ge r+R$. Pick any seed and an independent tuple in its kernel. That event has probability at least the reciprocal of the family size for uniform seeds. This observation concerns a stronger collision specification and gives no lower bound on edit-code redundancy.
+
+\section{Adaptive affine tests}
+
+The seed generator is closely related to Alon, Goldreich, H{\aa}stad and Peralta, \href{https://www.csc.kth.se/~johanh/almostindep.pdf}{\emph{Simple constructions of almost $k$-wise independent random variables}}, Section~5, Construction~3. In the one-row case, changing the coordinates of $\beta$ converts their inner product into our pairing. We use powers beginning at exponent zero. The question here is how to invert a short description of the failed seed efficiently. Small bias alone is a statement about counting and does not supply this inverse.
+
+\begin{corollary}
+Fix $m,B,c$ with $m\ge1$, $1\le c<B$. Put $l=\lceil\log_2 B\rceil$, $d=\lceil\log_2 m\rceil$, and take $a$ as the least power of two at least $B+l+d$. Generate the $m$-bit word $Y_i=L(\beta\alpha^i)$, $0\le i<m$. Suppose each failure on a fixed payload supplies a front-readable description of length $D-c-1$ bits, where $c+1\le D\le B$. From the description and payload alone one can recover $D$ and a consistent system of $D$ independent binary affine constraints satisfied by $Y$, including the right-hand sides. Then there is an injection of the failed seeds into $2a-c$ bits with polynomial overhead in $m+B$. Both the choice of constraints and their number may depend on the seed.
+\end{corollary}
+
+\begin{proof}
+Use the coefficient rows of the affine system as the $f_i$ of the one-row construction with $u_1=1$. After fixing $\alpha$ we have a system in $\beta$ with the same right-hand sides. At the first dependence use only the coefficient rows to form the nonzero relation polynomial. The right-hand sides are already known when the decoder solves for the omitted pivots. If the evaluated rank is full the length is
+$(D-c-1)+1+a+(a-D)=2a-c$.
+Otherwise the length before padding is $D-c+l+s+d+a-s\le 2a-c$. This proves the assertion.
+\end{proof}
+
+In particular, an adaptive test that exposes $D$ independent constraints need not specify a fixed event before the seed is sampled. If all the other information needed to recover those constraints is available under the stated budget, the proportion of failed seeds is at most $2^{-c}$. This conclusion requires the description to include the choice among all possible systems.
+
+\section{Changing the parameters of the private construction}
+The application relies on the companion manuscript \emph{Explicit edit codes by reversible compression of failed hash seeds}, especially Sections 3--6 and Appendix A. Its notation is local to that manuscript. Take fixed $q,t\ge2$ and $b\ge1$, and $h=\lceil\log_2 n\rceil$. Use
+\[
+ K=\left\lceil h/\lceil\log_2 h\rceil\right\rceil,\qquad R_*=1+6tK
+\]
+for $h\ge2$. Keep the earlier field width $w$ computed with the old cap $1+6th$ and retain the earlier $r$. Only the stopping threshold, actual cap, projection height and dependent lengths change. In particular $w=\Theta(\log h)$ and $r=(2t-1)h+O_{q,t,b}(\log h)$.
+
+The dependence and large-block arguments use $K$ only as a block cap. The extra component of a certificate costs $h$ bits only for $R>K$, when $h\le R\lceil\log_2 h\rceil\le Rw$. Including the type bit, the earlier bound for the regular description is therefore at most
+\[
+ 1+(2t-1)Rh+(4+90t)Rw\le rR-2.
+\]
+The irregular description fits with the same slack by the earlier field count. The enlarged irregular test in the faster companion has its own larger coefficient in $r$, also leaving this slack. Shorten the old padding by one bit. The Vandermonde map $A_0$ still preserves independence on the union of witness supports, now of size at most $4t(L+b)R_*$. Apply Theorem~\ref{th:seed} to the resulting $p$-bit vectors and use $H A_0$ on the original coordinates. The color system continues to use the original gram coordinates. Separation uses only linearity and agreement of seeds.
+
+The projection length $p$ is polynomial in $h$. Thus $S=2a=\Theta(h^2/\log h)$. Recompute every tag and payload length with this $S$. For the shrinking buffer of the main manuscript the inversion argument is unchanged since the replacement still loses exactly one bit. This gives the same redundancy $(2t-1)\log_q n+O_{q,t,b}(\log\log n)$ conditional on the companion's witness and framing lemmas. For the fixed payload implementation the earlier terminal separator could require more than $S$ bits. We replace it next.
+
+\section{Terminal separation in a logarithmic number of bits}
+Let $\mathcal U$ be a multiset of at most $U_*$ binary vectors of length $p_1$. For example, in the companion manuscript \emph{Matching local changes}, the vectors are projections of sums of $t$ atoms. Every nonzero competitor is a difference of two such vectors. In Appendix A of the main paper one may instead include zero and the streamed competitor list, counting competitors against zero alone to preserve the streaming space bound.
+
+Use a binary field of order $Q=2^e\ge hp_1$ with $e$ the least power of two at least $\lceil\log_2(hp_1)\rceil$. A nonzero difference polynomial vanishes at at most $p_1-1$ points. Thus for some evaluation point at most a fraction $1/h$ of the still tied distinct pairs survive. Find a minimizer by enumerating the field. Group by the current signature followed by the proposed evaluation and sum the binomial pair counts within groups. Identical vectors add the same constant to each score. This includes occurrence multiplicities and needs no list of pairs.
+
+After $J=\lceil\log_h(U_*^2+1)\rceil$ evaluations no distinct pair is tied. Store the points and the corresponding evaluations of the payload projection. A nonzero competitor cannot vanish on all these points. The cost is $2eJ=O(h)$ bits since $U_*$ is polynomial in $n$ and $p_1$ is polynomial in $h$. Each pass costs $|\mathcal U|$ times a polylogarithmic factor in $n$, and the number of passes is polylogarithmic. This handles an all-zero original seed and repeated atoms. The fixed reservoir thus has enough space even if every trial fails. Use a fixed iteration count, bounded parsing and re-encoding on inversion as in the companion manuscripts.
+
+\section{Reproduction and limits}
+
+\paragraph{Exhaustive small fields.} At $p=4$, $r=R=2$, $a=8$, we tested all 65,536 field pairs with four possible witnesses. The 17,712 qualifying witness--seed triples all decoded from distinct 15-bit strings. The trace splitter agreed with exhaustive searches on all 25 tested polynomials. A separate implementation verified 13,492 and 8,448 failed seeds in two adaptive tests, including variable witness lengths. The two versions use different tests of failure. In two additional inhomogeneous examples with $c=2$ we recovered all 8,192 failed seeds in each from 14 bits.
+
+\paragraph{Intersection with the closure test.} The file \texttt{edits/closure/join.py} uses nine finite catalogues with rules arising from actual substitutions. At the old threshold $K=h$ the two witness ranks were 3 and 15. The closure test supplied the ordered rows through serialized bubble descriptions. The inverse reconstructed all 27 deliberately rejected seeds and their rows. For each rank, we tested full rank of the evaluated equations as well as first dependencies after zero and 1,024 equations. Nine additional trials succeeded without compression. We rejected truncation, a zero rank field and corrupted padding for each of the 27 records. Repeating the experiment on the same words with Section~3's smaller thresholds gave ranks 3 and 5 and identical pass counts. Independent scalar elimination checked the old thresholds only.
+
+A power basis $1,z,\ldots,z^{a-1}$ and the dual coordinates $L(\beta z^j)$ allow these tests to use large fields without a large table. Take $u_{j+1}=z^j$, $0\le j<r=1024$. The three test points are $0,1,z^r$. At the last point all products have degree below $a$ since $rp\le a$. At the first two points root indices require checking just $0$ and $1$ in the chosen order. This specialization tests the actual algebra on these inputs only. The general root procedure is tested separately in the small field.
+
+\paragraph{Limitations.} The catalogue projection uses pivot coordinates valid on the fixture span. The experiment does not implement the uniform sparse projection, the entire irregular test, or transmission of a fully protected tag. The edit application remains conditional on the companion proof. The reduction concerns seed length, which is partly paid for with message bits. It gives no comparable reduction in transmitted redundancy. No practical speed improvement, general lower bound or priority claim follows from these tests.
+
+\end{document}
