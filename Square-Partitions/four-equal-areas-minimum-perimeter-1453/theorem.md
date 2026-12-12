@@ -19,6 +19,7 @@ Regions need not be connected and no smoothness, equilibrium or symmetry assumpt
 
 ## Prior work used
 
+- [OEIS A307235, Zhao Hui Du (2019)](https://github.com/oeis/oeisdata/blob/main/seq/A307/A307235.seq) records the exact candidate cut length and describes minimality under cut assumptions. The constant and candidate are prior work. The contribution here is the global lower bound for arbitrary finite-perimeter partitions.
 - [Cox and Flikkema (2010)](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v17i1r45) computed numerical candidates for confined equal-area partitions. This note addresses the square with four chambers, not the whole-plane cluster or sphere problem.
 - [Brezis and Bruckstein (2021)](https://www.numdam.org/item/10.5802/crmath.243.pdf) give the sharp relative isoperimetric profile of the square.
 - [Braides, Conti, and Garroni (2017)](https://arxiv.org/abs/2105.14530) give the polyhedral density theorem used in step 4.
