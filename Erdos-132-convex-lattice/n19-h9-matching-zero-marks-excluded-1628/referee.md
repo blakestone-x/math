@@ -1,0 +1,7 @@
+# Independent internal audit
+
+Pass for the zero-center-mark class of the induced six-center matching. The case split from 1624 is exhaustive. In both residual diagrams X is the AB junction, with two occupied I-junctions at RA and QR; X may be diameter-active in row I only with partner outside the center set. Thus no noncontact center distance at X is a diameter. The extension does not require a single or any other occupied junction.
+
+In row I reverse-distance symmetry gives parallel trapezoid bases; using the diagonal equation before the unit equation gives the product even if the two base lengths tie. The two modes cover both orders of the opposing base lengths. In row II the four unit rays occur in the indicated strict order, and the reflected symmetry exchanges a and b; monotonicity of the two diameter formulas gives t≤s. The trigonometric inversion uses the positive cosine on the stated interval and both chart directions are checked. The junction and contact-direction turns have opposite clockwise interpretations because radii to centers are negatives of the outgoing normals.
+
+Each appended extension length is below the second length except the specified four unit contacts, and a rank test only rejects a certified palette contradiction. Cold sanitizer builds matched all 1,853,690 terminal primary boxes and no open row. This closes k=0 only; positive center-mark types and the nineteen-point case are separate.
