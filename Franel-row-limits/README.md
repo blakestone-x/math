@@ -1,5 +1,7 @@
 # One more stable bit at each binary Franel row
 
+**12 December 2026.** A [higher-order expansion](../Franel-higher-limits/README.md) gives $v_2(2U_q-U_{q+1}-L)=2q-4$ for odd pairs and $q\ge5$, with expansions to arbitrary fixed order for both parities.
+
 *Blake Stone math project · 12 December 2026 · AI-assisted proof draft awaiting independent review*
 
 [Five-page manuscript](proof.pdf) · [TeX source](proof.tex) · [Exact checks](verify.py) · [Recorded output](verification.txt)

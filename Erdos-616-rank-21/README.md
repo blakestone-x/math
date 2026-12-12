@@ -63,4 +63,4 @@ The tables store every labeled permutation. For the five-edge patterns the 25 pa
 
 Page 1 verifies the lower examples directly. All 21-subsets of 25 points show why six edges cannot suffice. The core construction on 13 points with nine core points and twelve private points per edge shows why 59 vertices cannot suffice.
 
-This result concerns rank 21. It leaves the asymptotic coefficient and the general extremal function unresolved. Rank 26 is a natural next test of the method. No proof assistant has verified the argument, and no priority claim is made.
+This result concerns rank 21. It leaves the asymptotic coefficient and the general extremal function unresolved. See the [table through rank 30](../Erdos-616/README.md). The [rank 26 follow-up](../Erdos-616-rank-26/README.md) obtains $t(26)=5$ by refining simultaneous avoidance requests. Its [minimum-pair lemma](../Erdos-616-rank-26/geometry.md) works across a range of ranks. No proof assistant has verified the argument, and no priority claim is made.

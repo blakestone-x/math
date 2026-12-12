@@ -4,6 +4,25 @@ The six scoreboard releases contain **56 manuscripts**. The sixth adds two paper
 
 ## Big Math Research · 12 December 2026
 
+### [Checkpoint 04 and detailed verification record](notes/Big-Math-Research-2026-12-12-04.md)
+
+The exact ranks in the first row rely on certificate replays. Other rows distinguish proof arguments from finite tests. External review is pending.
+
+| Problem | Proposed result | Proof and checks |
+|---|---|---|
+| Erdős 616, arbitrary families | $t(21)=4$, $t(26)=5$. Local witnesses on seven edges and respectively 60 and 75 vertices. | [Ranks through 30](Erdos-616/README.md) · [21](Erdos-616-rank-21/README.md) · [26](Erdos-616-rank-26/README.md) · [Verifier tests](Erdos-616-rank-26/audit/README.md) |
+| Erdős 616, projective flats | All fields and vector dimensions from three, including the three omitted binary cases. | [Proof](Erdos-616-binary-flats/proof.pdf) · [Sharp cutoff](Erdos-616-binary-flats/cutoff/README.md) |
+| Erdős 614, $k=7$ | Sharp leading constant, linear upper error, bipartite stability | [Manuscript](Erdos-614-nine-vertices/proof.pdf) · [Checks](Erdos-614-nine-vertices/README.md) |
+| Erdős 709 and 711 | $O(n^{1/3})$ multiplier for arbitrary divisors, $O(n^{4/3})$ length for the initial segment | [Proof](Erdos-709-711-progressions/proof.pdf) · [Partial matchings](Erdos-709-711-progressions/fixed-length/README.md) |
+| Sun | Binary affine classification for every $d\ge4$ | [Proof and certificates](Sun-binary-quadratics/README.md) |
+| A265385 and A265387 | Infinitely many ratio limits for both recurrences and all positive seeds | [Proof](A265387/accumulation/README.md) · [Effective estimates](A265387/accumulation/effective.md) |
+| Constant-weight codes | 36 upper bounds improving the cited table | [Bounds](constant-weight-extensions/README.md) · [Two counts](constant-weight-extensions/verification.txt) |
+| A245212 | Four-prime counterexamples require a multiple of 1024 coprime to three | [Proof](A245212-small-dyadic/README.md) · [Checks](A245212-small-dyadic/verification.txt) |
+| Franel sums | All orders for both parities, exact second valuation for odd pairs | [Proof](Franel-higher-limits/proof.pdf) · [Tests](Franel-higher-limits/README.md) |
+| Shallit Problem 43 | Solved by Cora and Jeffrey Shallit. Explicit prime-square bounds for their seven-letter example. | [Attribution and proof](Shallit-Hankel/extensions/README.md) |
+
+### Checkpoint 03
+
 [Checkpoint 03 and verification record](notes/Big-Math-Research-2026-12-12-03.md) · All entries below are proof proposals under review. Historical releases keep their original counts.
 
 | Area | New scope | Proof and checks |

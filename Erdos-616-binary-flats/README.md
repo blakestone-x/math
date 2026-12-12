@@ -34,4 +34,6 @@ python3 -B five/verify.py | diff -u five/verification.txt -
 
 The [packing check](check_packing.py) uses integer and rational arithmetic for the [probability inequalities](packing-checks.txt). The [ternary check](check_ternary.py) verifies [finite counts](ternary-checks.txt). The [binary enumeration](five/verify.py) checks [every subfamily of five explicit examples](five/verification.txt). The general arguments require mathematical review. There is no proof-assistant verification here.
 
-For a further question, can one explicitly construct a packing in ten binary dimensions with the stated avoidance property? The unrestricted hypergraph problem is separate. See the [rank 21 certificate](../Erdos-616-rank-21/README.md).
+The [dimension-eight refinement](cutoff/README.md) gives the transition from three to two at cutoff 98. At cutoff 97 the [nine-edge example is minimal](cutoff/minimum.md) even with unrestricted ambient dimension.
+
+For a further question, can one explicitly construct a packing in ten binary dimensions with the stated avoidance property? The unrestricted hypergraph problem is separate. See the [rank 21 certificate](../Erdos-616-rank-21/README.md) and [rank 26 certificate](../Erdos-616-rank-26/README.md).

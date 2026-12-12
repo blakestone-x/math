@@ -1,5 +1,7 @@
 # Seventy ratio bands in two Gray-code Fibonacci recurrences
 
+**12 December 2026.** Both recurrences now have a [proof of infinitely many ratio limits](accumulation/README.md) for every positive seed pair. It gives uniform separation in long blocks and an [effective fixed-lag estimate](accumulation/effective.md).
+
 The [arbitrary-seed continuation](universal.md) proves mean growth 2 for every positive pair of seeds, classifies the eventual five-step sign patterns, and proves at least 141 accumulation points of each original ratio sequence. The [all-residue proof](phase_paths.pdf) raises the bound to **280** and shows oscillation on every residue class modulo 140. [Manuscript](universal.pdf) · [Lean growth theorem](UniversalGrowth.lean) · [Lean limits](UniversalLimits.lean)
 
 Research note for Blake Stone, developed with OpenAI Codex.

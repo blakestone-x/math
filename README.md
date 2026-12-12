@@ -2,6 +2,17 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [Local transversals, distinct multiples and graph bounds](notes/Big-Math-Research-2026-12-12-04.md)
+
+**Erdős #616.** Two computer-assisted proof proposals give $t(21)=4$ and $t(26)=5$ for arbitrary uniform families. Together with the earlier bounds this gives the [table through rank 30](Erdos-616/README.md). Both results have replayable certificates. [Rank 21](Erdos-616-rank-21/README.md) · [Rank 26](Erdos-616-rank-26/README.md) · [Verifier tests](Erdos-616-rank-26/audit/README.md)
+
+- **Projective #616.** The [finite-field classification](Erdos-616-binary-flats/proof.pdf) gives sharp values 3, 15 and 31 for the three missing binary dimensions. [Constructions and checks](Erdos-616-binary-flats/README.md)
+- **Erdős #614.** The [nine-vertex proof](Erdos-614-nine-vertices/README.md) gives $\binom n2-f(n,7)\sim(n/2)^{4/3}$ and a stability theorem.
+- **Erdős #709 and #711.** [Distinct multiples](Erdos-709-711-progressions/README.md) gives upper bounds $O(n^{1/3})$ and $O(n^{4/3})$. [Fixed-length partial matchings](Erdos-709-711-progressions/fixed-length/README.md)
+- **Further results.** [Binary affine circles in all dimensions from four](Sun-binary-quadratics/README.md) · [Infinite Gray–Fibonacci ratio limits](A265387/accumulation/README.md) · [36 code bounds](constant-weight-extensions/README.md) · [Krizek through exponent nine](A245212-small-dyadic/README.md) · [Higher Franel limits](Franel-higher-limits/README.md) · [Seven-letter Hankel bounds and attribution](Shallit-Hankel/extensions/README.md)
+
+These drafts await external review. The unrestricted Erdős problems remain open in general.
+
 ### 12 December 2026 · [Research results and exact checks](notes/Big-Math-Research-2026-12-12-03.md)
 
 - **Krizek’s divisor identity** · [Proposed classification through three distinct primes](A245212-three-primes/README.md) · [Three-prime proof](A245212-three-primes/proof.pdf) · [Four-prime exclusions](A245212-four-primes/README.md) · [Bounds on the smallest odd prime in the remaining case](A245212-four-primes/smallest-odd-prime.md) · [Finiteness at each fixed number of distinct primes above one](A245212-two-primes/fixed-support-size.md)

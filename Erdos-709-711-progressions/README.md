@@ -8,6 +8,8 @@
 
 In the notation of [Erdős problem 709](https://www.erdosproblems.com/709), this gives $f(n)\ll n^{1/3}$. Taking $a_i=i$ gives a worst-case interval length $O(n^{4/3})$ for [problem 711](https://www.erdosproblems.com/711). The open-interval convention changes the length by at most one. These are upper bounds. The correct order of growth and the proposed $n^{1+o(1)}$ upper bound in problem 711 remain unresolved by the argument.
 
+For a fixed multiplier, see the [partial matching formulas](fixed-length/README.md) and the reduction to arithmetic progression projections for clustered moduli.
+
 ## Background and strategy
 
 Erdős and Surányi gave $f(n)\ll n^{1/2}$ in 1959. Erdős restated the question in [Some of my forgotten problems in number theory](https://doi.org/10.46298/hrj.1992.125), §1. For the initial segment $1,\ldots,n$, Chen and Korsky's [Improved Bounds for Distinct Multiples in Intervals](https://arxiv.org/abs/2607.26450), version 2, gives the upper bound $n^{4/3}\exp(O(\log n/\log\log n))$. Their Lemma 2.1 introduced the progression path count used in Section 4 below. The [research record for problem 709](https://erdosproblems.ai/wiki/problems/integer_sequences/E0709) reports an unchecked September 2026 claim of $n^{1/3+o(1)}$ for arbitrary divisor sets. This proof does not assume that claim.

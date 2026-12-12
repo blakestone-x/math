@@ -24,8 +24,7 @@ a_0X+a_1X^2+a_2X^4+a_3X^8+c.
 The sole exceptions are `X+c`. In particular, **every genuine quadratic
 `aX²+bX+c`, with `a ≠ 0`, works over F₁₆**, including the pure quadratics.
 This is a complete finite subclass of Sun's recorded circular-label
-problem. The broader problem over every binary extension remains outside
-the present result.
+problem. The [12 December extension](../Sun-binary-quadratics/README.md) proves the same classification for every binary dimension at least four and determines the pure quadratic case over all binary fields.
 
 ## Proof and data
 

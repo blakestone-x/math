@@ -18,7 +18,7 @@ Let $V=\mathbb F_2^n$ and let $\mathcal F$ be a nonempty family of distinct five
 
 In dimension seven, every admissible family with no common point has at most 19 edges. There are exactly two such families of size 19 up to linear equivalence.
 
-**Cutoff refinement.** Allowing arbitrary ambient dimension, the maximum remains three at every integer cutoff from 90 through 109 and drops to one at 110. Dimension nine suffices throughout the first interval. Dimension eight already suffices through 97, but at cutoffs 106 through 109 its maximum is two.
+**Cutoff refinement.** Allowing arbitrary ambient dimension, the maximum remains three at every integer cutoff from 90 through 109 and drops to one at 110. Dimension nine suffices throughout the first interval. The [dimension-eight refinement](../cutoff/README.md) gives three from 90 through 97 and two from 98 through 109. At cutoff 97 [nine edges are necessary](../cutoff/minimum.md) in every ambient dimension.
 
 ## 1. Why three points always suffice
 

@@ -1,5 +1,7 @@
 # A density-one theorem for Krizek’s second divisor moment
 
+**12 December 2026.** The [four-prime follow-up](../A245212-small-dyadic/README.md) forces any counterexample with at most four prime divisors to be divisible by 1024 and coprime to three.
+
 **12 December 2026 · Follow-up.** The new [three-prime proof candidate](../A245212-three-primes/README.md) handles every integer with at most three distinct prime factors and unrestricted exponents. [Combined manuscript](../A245212-three-primes/proof.pdf) · [General finiteness theorem](../A245212-two-primes/fixed-support-size.md). The [four-prime supplement](../A245212-four-primes/README.md) leaves only multiples of four coprime to three among integers with exactly four distinct prime divisors, with [further restrictions on the smallest odd prime](../A245212-four-primes/smallest-odd-prime.md). The 256-divisor cutoff below belongs to the earlier paper.
 
 Along each prime-power progression $mp^e$ with $p\nmid m$, at most one exponent works, except for the pure powers of two. Finite algorithms list every counterexample with prime factors in a prescribed finite set, with a prescribed odd exponent pattern, or of the form $mp^e$ at fixed cofactor $m$. The conjecture holds for every odd part with exactly two distinct prime factors and at most 256 divisors, for arbitrary primes and dyadic exponent. [Prime-power progressions and finite classifications](prime-rays.md)

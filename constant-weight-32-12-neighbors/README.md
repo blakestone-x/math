@@ -1,5 +1,7 @@
 # Two upper bounds for binary constant-weight codes of length 32
 
+**12 December 2026.** The [extension to 36 parameters](../constant-weight-extensions/README.md) includes the upper bound 564 at length 32, distance 12 and weight 11. It supplies integer certificates and a separate verification method.
+
 *Blake Stone math project · 12 December 2026 · AI-assisted proof draft awaiting independent review*
 
 **Theorem.** A family of 14-subsets of a 32-set in which distinct members meet in at most 8 points has size at most **2,132**. A family of 16-subsets in which distinct members meet in at most 10 points has size at most **2,643**.

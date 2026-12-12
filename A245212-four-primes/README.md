@@ -14,7 +14,7 @@ $$
 
 A [further argument](smallest-odd-prime.md) restricts the smallest odd prime to $ab/(b+1)<p\le3a-1$. In particular, $a=2$ forces $p=5$.
 
-This leaves the displayed family and the general problem with more prime divisors unresolved. The [classifications for up to three distinct primes](../A245212-three-primes/README.md) include the powers of two, with $1=2^0$.
+The [small-exponent follow-up](../A245212-small-dyadic/README.md) now excludes $2\le a\le9$ without bounds on the odd primes or their exponents. This leaves $a\ge10$ and the general problem with more prime divisors unresolved. The [classifications for up to three distinct primes](../A245212-three-primes/README.md) include the powers of two, with $1=2^0$.
 
 | Exactly four distinct primes | Proof | Reproducible checks |
 |---|---|---|

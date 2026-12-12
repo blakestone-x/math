@@ -4,6 +4,7 @@ In a circular ordering, each residue $x$ receives the label $P(x)+\sigma(x)$, wh
 
 | Question | Result | Manuscript |
 |---|---|---|
+| Which binary affine maps work in dimension $d\ge4$? | Exactly $Lx+c$ with $L\ne I$. For $a\ne0$, pure quadratics $aX^2+c$ over $\mathbb F_{2^d}$ work exactly for $d=2$ or $d\ge4$. | [General proof and certificates](../Sun-binary-quadratics/README.md) |
 | Can every prime field of order $p>3$ be ordered for $P=X^2$? | Yes. More generally, the orders on the integers modulo $n\ge 2$ exist exactly when $\gcd(n,6)=1$. | [Proof](square-circle.pdf) · [LaTeX](square-circle.tex) |
 | Which odd fields admit an ordering for a quadratic of degree two? | Every such quadratic works over every odd field of order greater than three, including proper extensions in characteristic three. All fail over the field of order three. | [Odd-field proof](odd-fields.pdf) · [LaTeX](odd-fields.tex) |
 | Which mixed quadratics work in characteristic two? | For $q=2^d$ and $ab\ne0$, every $aX^2+bX+c$ has at least $2^{2^{d-1}-1}$ directed orders up to rotation. More generally, every affine map with singular linear part on any finite vector space has at least $(k!)^{q/k}/k$ orders, where $k$ is the kernel size and $q$ the size of the space. | [Proof and counting argument](singular.pdf) · [LaTeX](singular.tex) |
