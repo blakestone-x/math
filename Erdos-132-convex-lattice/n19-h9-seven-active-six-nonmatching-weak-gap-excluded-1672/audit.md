@@ -1,0 +1,3 @@
+# Independent internal audit
+
+Matched the five frozen artifacts. A separate increasing bipartite path generator recovered all 74 initial profiles, all ten profiles after virtual insertion, and all 280 final ledger labels. Checked the 212 inherited tests, including each situation in which the virtual center cannot be used as a genuine spoke center. For the reciprocal chart, only two of the other three contacts are needed; the chord-side signs, partner choices, prefix preservation and minimum cap check. The lift chart correctly includes both signs and the actual junction placement. A cold optimized UBSan replay matched both receipts, 171,732 and 78,226 terminal boxes, zero open. The result excludes the weak-gap subcase only.
