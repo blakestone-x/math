@@ -1,0 +1,385 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Real roots of the squared Eulerian triangle},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Polynomial zeros}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\begin{document}
+\sect{Ordinary matrix multiplication}{Real roots of the squared Eulerian triangle}
+For $1\le k\le n$, write $A(n,k)$ for the number of permutations of $n$ letters with $k-1$ descents and $E_n(x)=\sum_k A(n,k)x^k$. Take $A(0,0)=1$ and zeros outside these ranges.
+\boxtext{\textbf{Theorem.} For each $n\ge1$ the polynomial
+\[
+ P_n(x)=\sum_{k=1}^n A(n,k) E_k(x)
+\]
+has one simple root at zero and $n-1$ distinct negative roots.}
+
+This is the Eulerian clause of Mao and Wang's square conjecture [1], with simplicity. Row zero is constant. We offer an alternative proof for review. Xie [2] already claims this result. We use the pole method of [2--4] and the idea in [2] of following discrete transitions in two coordinates. We give our own estimates including a gamma mixture for the pole bound, a direct summable error bound for the coupled terms, and a count at a freely chosen cut. The count avoids a difficulty with one of the transition claims in [2], documented in Appendix B. No priority claim is intended.
+
+\sub{Plan}
+For $n\ge400$ we exhibit $n$ ordered signs, indexed $1$ to $n$, at $x=-e^v$ with $v$ increasing. Up to $v=2.5\sqrt n$ we can read signs at integer multiples of a continuous phase. From $v=2\sqrt n$ to infinity we use two discrete coordinates. Their sum $d$ decreases one unit at a time as $v$ increases, giving sign $(-1)^{n-d}$. The overlap allows a cut where the phase estimate supplies exactly the preceding labels needed. An integer certificate handles all smaller rows.
+
+\section{Pole representation}
+Put $N=n+1$, $s_v=1+e^v$, $z_j=-v+j\pi i$, and
+\[
+ C(t)=\sum_{a=0}^{n-1}(n-a)!A(n,a+1)t^a
+     =n!\prod_{h=1}^{n-1}(1+t/\alpha_h),\qquad \alpha_h>0 .
+\]
+For completeness, $B_n(z)=\sum k! A(n,k)z^k$ satisfies $B_1=z$ and
+$B_{n+1}=z S_n B_n$, where $S_n f=(n+1)f+(1+(n-1)z)f'-z^2 f''$. This follows from the Eulerian recurrence. The algebraic symbol
+\[
+ S_n[(z+w)^n]=(z+w)^{n-1}\left((n+1)(z+w)+n+n(n-1)\frac{zw}{z+w}\right)
+\]
+is nonzero in two upper half-planes, since $zw/(z+w)$ also lies there. The finite-degree stability criterion [5] and induction give real roots, all nonpositive by positivity. Eulerian symmetry gives $C(t)=t^n B_n(1/t)$.
+
+The standard partial fractions give
+\begin{equation}\label{eq:poles}
+ P_n(-e^v)=2s_v^N\Re\sum_{j\ge1\ \mathrm{odd}}z_j^{-N}C(z_j/s_v).
+\end{equation}
+Indeed $E_k(e^{-p})/(1-e^{-p})^{k+1}=k!\sum_{m\in\mathbb Z}(p+2\pi i m)^{-k-1}$ follows from the partial fractions of $1/(4\sinh^2(p/2))$ by $k-1$ differentiations and continuation. All sums in \eqref{eq:poles} converge absolutely. Set
+\[
+ \Phi(v)=N\arg z_1-\sum_h\arg(\alpha_h s_v+z_1)
+\]
+using arguments in $(0,\pi)$. This is continuous, tends to zero at $-\infty$, and is the negative argument of the first summand. We prove
+\begin{equation}\label{eq:phase}
+ \Phi(v)=k\pi,\quad k\in\mathbb Z_{>0},\quad v\le 2.5\sqrt n
+ \quad\Longrightarrow\quad \sgn P_n(-e^v)=(-1)^k .
+\end{equation}
+For $v\le0$ this is the sign lemma of [4], recalled in the appendix. We give the positive-$v$ estimates next.
+
+\section{A variance estimate for the reversed factorial weights}
+Suppose $n\ge400$, $0\le v\le2.5\sqrt n$. Set
+\[
+ \rho=\sqrt{v^2+\pi^2},\quad t=\rho/s_v,\quad L=\log(.4n/t).
+\]
+Then $t\le\pi/2$ by logarithmic differentiation, $L>4.62$, and $L>v+1.15$ since $.4n/\rho>3.19$. Give $I=a$ probability proportional to $(n-a)!A(n,a+1)t^a$. Its mean and variance satisfy
+\begin{equation}\label{eq:mv}
+ \mu\le 1.07 n/L+1,\qquad V\le \max(1.44n/L^2,.72).
+\end{equation}
+
+\sub{A conditional distribution}
+Given $I=a$, let $Y$ have gamma density $e^{-y}y^{n-a}/(n-a)!$ on the positive axis. Then $\Cov(I,Y)=-V$. Given $Y=y$, the probabilities of $I=a$ are proportional to $A(n,a+1)(t/y)^a$. Write $m(y),W(y)$ for the conditional mean and variance. Differentiation gives $m'(y)=-W(y)/y$.
+
+We bound $\Pr(Y<.4n)\le 3e^{-.07n}=:\delta$. First, successive ratios of $A(n,a+1)$ are at most $((a+2)/(a+1))^n$. Indeed the sequence is log-concave by the usual Eulerian real-rootedness (also obtained by Rolle's theorem from the Eulerian recurrence). Convolution with the coefficients of $(1-x)^{-N}$ gives $(a+1)^n$, and each preceding ratio in the convolution is at least the current ratio. Hence for $n/4\le a\le n/3$ the probability ratio for $I=a+1$ versus $I=a$ is at most $e^4\pi/(2\cdot 2n/3)<.33$. Ratios decrease by real-rootedness of $C$, giving $\Pr(I>n/3)\le .33^{n/12-1}/.67$. For $a\le n/3$, Markov's inequality applied to $e^{-2Y/3}$ gives the bound $e^{(4/15)n}(5/3)^{-2n/3}<e^{-.07n}$.
+
+When $y\ge .4n$, write $l=\log(y/t)\ge L$ and let $J$ have probabilities proportional to $j^n e^{-lj}$, $j\ge1$. The generating function
+$\sum A(n,a+1)q^a=(1-q)^N\sum_{j\ge1}j^n q^{j-1}$ with $q=e^{-l}$ shows by logarithmic derivatives that
+\[
+ m(y)\le\E J-1,\qquad W(y)\le\Var J.
+\]
+We claim
+\[
+ m(y)\le 1.06 n/L+.9,\qquad W(y)\le B:=\max(1.21N/L^2,.70).
+\]
+
+If $l\le2\sqrt N$, apply the partial fractions above to $F(l)=\sum j^n e^{-lj}=n!\sum_{b\in\mathbb Z}(l+2\pi i b)^{-N}$. Apply $(\partial_l+N/l)^2$ with the shift $N/l$ held constant at the evaluation point. Each pole contributes to the centered second moment about $N/l$, after scaling by $l^2/N$ and dividing by the zero-frequency term of $F$, at most
+\[
+ (1+w)^{-N/2}\frac{1+Nw}{1+w},\qquad w=(2\pi b/l)^2 .
+\]
+For $b\ge1$ this is bounded by $(1+\pi^2 b^2)(1+\pi^2 b^2/400)^{-200}$, since $(1+Nw)(1+w)^{-N/2}$ decreases for $w\ge\pi^2/N$ and $(1+c/N)^N$ increases with $N$. The sum of these bounds is below $.084$, or below $.008$ without the numerator factors. For instance, at $b=1$ use $.00764$ for the power and $10.87$ for its multiplier. For $b\ge2$ the power is at most $10^{-8}(2/b)^{32}$ by the logarithmic derivative in $b$. Thus $\E(J-N/l)^2\le (1+.168)(1-.016)^{-1}N/l^2<1.21N/l^2$. This also bounds the shift of the mean by $1.1\sqrt N/l$.
+
+If $l>2\sqrt N$, let $k$ be a mode, so $k\le n/l+1\le\sqrt n/2+1$. The two neighbor ratios relative to this mode have product at most $\exp(-n/k^2)<.037$, with a missing left neighbor assigned ratio zero. Their sum $D$ is at most $1.037$. Each further step costs a factor at most $\exp(-n/(k+1)^2)<.063$ by decreasing successive ratios. Hence
+\[
+ \E(J-k)^2\le\frac{D}{1+D}\frac{1+.063}{(1-.063)^3}<.70 .
+\]
+The bounds for $m(y)$ are $(N+1.1\sqrt N)/L-1$ and $n/L+\sqrt{.70}$ respectively, proving the claim.
+
+\sub{Removing the conditioning}
+For an independent copy $Y'$ use the identity for variance as half the mean squared difference. If $Y,Y'\ge .4n$, then
+\[
+ (m(Y)-m(Y'))^2\le -\frac{B}{.4n}(m(Y)-m(Y'))(Y-Y').
+\]
+The right side stays nonnegative everywhere, and the exceptional contribution to the left after averaging and halving is at most $\delta n^2$. Since $\Cov(m(Y),Y)=-V$, the total variance formula yields
+\[
+ V\le B+2\delta n^2+\frac{B}{.4n}V .
+\]
+With $L>4.62$ this gives \eqref{eq:mv} by considering the two choices for $B$. The mean follows immediately from the conditional bound and $n\delta<.1$.
+
+\section{Dominance of the nearest poles}
+Let $Q_j$ denote the modulus of the $j$th summand of \eqref{eq:poles} divided by that of the first, $j=3,5,\dots$. Put
+\[
+ \epsilon=\pi^2/\rho^2,\quad A=(j^2-1)\epsilon,\quad
+ u_h=\alpha_h/t,\quad p_h=1/(1+u_h),\quad D_h=1+u_h^2-2u_h v/\rho .
+\]
+The factorization of $C$ gives $\mu=\sum p_h$, $V=\sum p_h(1-p_h)$ and
+\[
+ Q_j^2=(1+A)^{-2}\prod_h\frac{1+A/D_h}{1+A}.
+\]
+Set $a=\min(A,1)$. We have
+\begin{equation}\label{eq:log}
+ Q_j\le (1+A)^{-1}\exp\left(\frac{-(n-1-\mu)\log(1+a)+KV}{2}\right),
+\end{equation}
+\[
+ K=\begin{cases}
+  4.5\log(j^2),& A<1,\\
+  \max(7.4,4.5(\log(1/\epsilon)+.47)),& A\ge1.
+ \end{cases}
+\]
+To see this, omit subscripts. The log of the individual squared ratio is bounded by
+$-(1-p)\log(1+a)+Kp(1-p)$. For $D\ge1$ one may decrease $A$ to $a$. If $u<1/2$ use $\log(1+a/D)\le\log(1+a)$, if $1/2\le u\le2$ use $p(1-p)\ge2/9$, and for $u>2$ use $1/D\le1/(u-1)^2\le4.5p(1-p)$.
+For $D<1$ we have $u<2$. If $u<1/2$, the log ratio is at most $-2\log(1-u)\le 2.78u$. Adding $(1-p)\log 2$ and dividing by $p(1-p)$ costs less than $7.4$. For $1/2\le u<2$ use $D\ge\epsilon$. When $A<1$, $\log(1+A/D)\le\log(j^2)$ suffices. Otherwise bound the log ratio by $\log(1/\epsilon)$ and use $(1-p)\log2<.47$. This proves \eqref{eq:log}.
+
+For $A\ge1$ and $0\le v\le4$, we have $K=7.4$, $\mu/n<.24$, $V/n\le1.44/4.62^2$, so the exponent is below $-.01 n$. For $4\le v\le10$, $L>7.4$ at $v=4$ and increases, and $K<14$. For $10\le v\le20$ use $L>11.15$, $K<19$. For $v\ge20$ use $L>v$, $K\le9\log v$ and $V/n\le 4.5/v^2$. In each of these last three ranges the exponent is below $-.05n$. Since
+$\sum_{j\ge3\ \mathrm{odd}}(1+A)^{-1}\le (\pi^2/8-1)\rho^2/\pi^2$, the total for $A\ge1$ is below $.03$ (use $\rho^2\le16+\pi^2$ in the first range).
+
+For $A<1$ necessarily $v>8$. Convexity of $\log(1-\epsilon+\epsilon e^{2w})$ in $w$ gives $Q_j\le j^{-b}$ with
+\[
+ b=\frac{(n-1-\mu)\log(1+8\epsilon)}{2\log3}-4.5V .
+\]
+For $8<v\le25$ the first term exceeds $18n/v^2$ by $\log(1+8\epsilon)\ge8\epsilon\log 2$ and $\mu/n<.12$. For $v\ge25$ the first term exceeds $31n/v^2$ by $\log(1+8\epsilon)>.94\cdot8\epsilon$, $\mu/n<.044$. Using $n/v^2\ge.64$ and $n/v^2\ge.16$ respectively and \eqref{eq:mv} gives $b>1.7$. Consequently this part of the sum is at most $3^{-1.7}+3^{-.7}/1.4<.50$. Thus $\sum Q_j<1$, proving \eqref{eq:phase}.
+
+\section{Two discrete coordinates in the exterior}
+For $v\ge2\sqrt n$ reverse the polynomial. By symmetry
+\[
+ (-e^v)^{-n}P_n(-e^v)=\sum_{a=0}^{n-1}\sum_{b=0}^{n-a-1}
+ (-1)^{a+b}A(n,a+1)A(n-a,b+1)e^{-v(a+b)} .
+\]
+Define
+\[
+ U(a,b)=(a+1)^n(b+1)^{n-a}e^{-v(a+b)}\quad (a,b\ge0).
+\]
+Replacing the displayed sum by $\sum_{a,b\ge0}(-1)^{a+b}U(a,b)$ incurs absolute error at most
+\begin{equation}\label{eq:shift}
+ 2(n+1)e^{-v}\sum_{a,b\ge0}U(a,b).
+\end{equation}
+Indeed for $m\ge1$, $0\le k^m-A(m,k)\le(m+1)(k-1)^m$ for all $k\ge1$, by the convolution used in Section 2 (each nonconstant coefficient of $(1-x)^{-m-1}$ is at most $m+1$ times its predecessor). Replace the first factor alone in the comparison of pure and Eulerian products, keeping the second factor at its pure power, including for $a\ge n$ where the first Eulerian factor vanishes. Its error is bounded by $(n+1)e^{-v}U(a-1,b)/(b+1)$ for $a\ge1$. For $a<n$ replacing the remaining second factor costs at most $(n+1)e^{-v}U(a,b-1)$ for $b\ge1$. All series converge absolutely by dropping $(b+1)^{-a}$. This shift estimate keeps the error small even at very close transitions.
+
+\sub{Choice of successive reference terms}
+Begin with $(r,s)=(0,0)$ at arbitrarily large $v$ and move toward smaller $v$. At a given state write $p=r+1$, $q=s+1$, $m=n-r$. The thresholds for the two successor terms are
+\[
+ R(r,s)=n\log(1+1/p)-\log q,\qquad
+ S(r,s)=m\log(1+1/q).
+\]
+At $v=\max(R,S)$ increase the corresponding coordinate by one, choosing $s$ in a tie. Stop before following a transition below $2\sqrt n$. This defines a sequence of intervals, each carrying the label $d=r+s$. We use only local comparisons.
+
+\begin{itemize}
+\item A transition at or above $2\sqrt n$ leaves the increased coordinate below $\sqrt n/2$, since $\log(1+1/k)<1/k$. Thus $p,q\le \sqrt n/2+1$ and $m\ge .975n$.
+\item A transition decreases the other threshold by $h=\log(1+1/q)$ and decreases its own threshold by at least $3.2$. Indeed the latter drop for an $r$ step is $-n\log(1-1/(p+1)^2)$, and for an $s$ step it is $-m\log(1-1/(q+1)^2)$. Both are at least $.975n/(\sqrt n/2+1)^2>3.2$. In particular transitions decrease strictly and successive transitions of the same type, even with others between, are separated by at least $3.2$.
+\item On entering a state, both backward thresholds (when defined) are at least the entry value of $v$. To verify this, maintain
+$R(r-1,s)\ge S(r-1,s)$ if $r>0$ and $S(r,s-1)\ge R(r,s-1)$ if $s>0$. The inequality for the coordinate just increased holds by choice. The other persists since the own-coordinate drop at the offset state is at least $3.2$ and the cross drop is at most $\log 2$. After, for example, an $r$ step from $(r,s)$, the backward $s$ threshold $S(r+1,s-1)$ is at least $R(r,s)$ by subtracting $\log((s+1)/s)$ from the old second inequality. The $s$ step works with the roles exchanged.
+\end{itemize}
+
+Intervals of width at least $1.5$ are called wide. A narrower interval between two transitions must have different transition types, and each adjoining full interval has width at least $3.2-1.5=1.7$, by considering three consecutive transitions.
+
+\sub{Where to join the two arguments}
+There is a cut $v_c\in[2\sqrt n+1,2\sqrt n+4.2]$ at distance at least $.75$ from all transition values. Indeed for each type the intervals of radius $.75$ about the transitions cover at most $1.5$ in every interval of length $3.2$. This last estimate follows by clipping two successive intervals at the ends, since the distance between centers is at least $3.2$. The two covered lengths sum to at most $3<3.2$. At the cut we use the state containing $v_c$, of label $d_c$. Its incoming and outgoing comparisons are separated from equality by at least $.75$ in $v$. For the outgoing comparison below $2\sqrt n$ the distance follows from the lower endpoint of the window.
+
+\section{Quantitative bounds for the interaction}
+At a reference $(r,s)$ set
+\[
+ X_i=\left(1+\frac{i}{p}\right)^n e^{-i(v+\log q)},\qquad
+ Y_j=\left(1+\frac{j}{q}\right)^m e^{-jv},\qquad
+ F=\sum_i(-1)^i X_i,\qquad G=\sum_j(-1)^jY_j .
+\]
+Here the indices are integers $i\ge-r$, $j\ge-s$. Set $x=X_1$, $y=Y_1$, $b=X_{-1}$, $c=Y_{-1}$, taking absent terms as zero. The signed pure sum divided by $(-1)^{r+s}U(r,s)$ is
+\begin{equation}\label{eq:couple}
+ FG+\sum_{i,j}(-1)^{i+j}X_i Y_j\left[\left(1+\frac{j}{q}\right)^{-i}-1\right].
+\end{equation}
+We will use two sets of bounds. For a wide interval use its own state. For a narrow interval use the state immediately \emph{before} the two transitions bounding it. In the second case $p,q\le\sqrt n/2$, because both coordinates are about to increase at or above $2\sqrt n$.
+
+Here $D$ bounds the first ratio of successive outward ratios on the positive side, and $E$ bounds every such ratio on the negative side. The table follows from $1-z\le e^{-z}$.
+\[
+\begin{array}{c|cccc}
+ & xb\le & yc\le & D\ (\text{positive side}) &E\ (\text{negative side})\\ \hline
+ \text{wide}& .037&.041&.068&.021\\
+ \text{narrow}&.019&.021&.041&.021
+\end{array}
+\]
+More precisely $xb\le e^{-n/p^2}$, $yc\le e^{-m/q^2}$. The first drop from $X_1/X_0$ to $X_2/X_1$ is a factor at most $e^{-n/(p+1)^2}\le D$, with all later ratios also bounded by $Dx$. Likewise $Y_{j+1}/Y_j\le Dy$ for $j\ge1$. On the negative side every successive drop is at most $E$, so $X_{-h}\le b^h E^{h(h-1)/2}$ and similarly for $Y_{-h}$. These bounds ensure convergence of the geometric estimates below for the stated tests.
+
+Let $T_{++},T_{--},T_{+-},T_{-+}$ be the four sums of absolute values of the interaction terms in \eqref{eq:couple}, according to the two index signs. The axes contribute zero. We will use
+\begin{align}
+ T_{++}&\le\frac{xy}{q+1}(1-Dx)^{-2}(1-Dy)^{-2},&
+ T_{--}&\le\frac{bc}{q}(1-Eb)^{-2}(1-Ec)^{-2},\label{eq:same}\\
+ T_{+-}&\le\frac{xc}{q-1}(1-2Dx)^{-2}(1-4Ec)^{-2},&
+ T_{-+}&\le\frac{by}{q}(1-4Eb)^{-2}(1-2Dy)^{-2}.\label{eq:mixed}
+\end{align}
+For $q=1$ set $T_{+-}=0$. In all four estimates the first term of the geometric majorant equals the absolute interaction for the two unit steps.
+
+For positive $i,j$ use $1-(1+j/q)^{-i}\le ij/(q+1)$, and for two negative indices use $1-(1-|j|/q)^{|i|}\le |ij|/q$. Summation gives \eqref{eq:same}. For $i\ge1$ and $j=-h$, $1\le h<q$, put $R=q/(q-h)\le2^h$. The factor $R^i-1$ is at most $ih R^{i-1}/(q-h)$. We claim
+\[
+ X_i R^{i-1}\le x(2Dx)^{i-1}2^{h(h-1)/2}.
+\]
+In fact the positive ratio drops at offsets $2,\ldots,h$ each cost at most $1/2$, since $p+h\le p+q-1\le\sqrt n+1$ and $.975n/(\sqrt n+1)^2>\log2$. Hence for each $a\ge1$,
+\[
+ X_{a+1}/X_a\le Dx\,2^{-\min(a-1,h-1)}.
+\]
+After multiplying by $2^h$, the extra exponents beyond one sum to at most $\sum_{a\ge1}\max(h-a,0)=h(h-1)/2$. This proves the claim. Now $(q-1)/(q-h)\le 2^{h-1}$ and $2^{h(h-1)/2}Y_{-h}\le c(2Ec)^{h-1}$. Multiplying and summing $ih$ against the geometric bounds gives the first mixed estimate. For $i=-h$, $j\ge1$ use
+\[
+ (1+j/q)^h-1\le (hj/q)2^{(h-1)j}=(hj/q)2^{h-1}(2^{h-1})^{j-1}
+\]
+and the same claim for $Y_j$ with $h<p$. This proves \eqref{eq:mixed}.
+
+\section{Signs in the exterior}
+\sub{Wide intervals}
+Take a test value at distance at least $.75$ from both transitions, for example the midpoint, using $v_c$ instead on its own interval. The initial state may simply use the limiting sign at infinity. In all other states $q\ge2$ since the first tie is resolved by an $s$ step. The threshold comparisons give $x,y,b,c\le e^{-.75}<.473$. The product bounds imply
+\[
+ x+b\le .473+.037/.473<.552,\qquad y+c\le .473+.041/.473<.560 .
+\]
+The alternating tails decrease, so $FG\ge(1-x-b)(1-y-c)>.197$.
+By \eqref{eq:same} the adverse contributions are at most $.53(xy+bc)$ since $(1-.068\cdot.473)^{-4}/3<.53$ and $(1-.021\cdot.473)^{-4}/2<.53$. In the mixed terms the unit steps have favorable sign. Subtract their exact magnitudes from \eqref{eq:mixed} to bound the adverse remainder by $.25(xc+by)$, using
+\[
+ (1-.136\cdot.473)^{-2}(1-.084\cdot.473)^{-2}-1<.25 .
+\]
+Thus the signed normalized sum in \eqref{eq:couple} is greater than $.197-.53\cdot.552\cdot.560>.03$.
+
+\sub{Narrow intervals}
+Write $R,S$ for the two thresholds at the state just before the bounding transitions. Then the entry value is $\max(R,S)$ and the exit value is $\min(R,S)-\log(1+1/q)$. Hence $|R-S|<1.5$. Put $v_0=(R+S)/2$. For $|v-v_0|\le .15$ we have $x=e^{R-v}$, $y=e^{S-v}$, and
+\[
+ .406<x,y<2.46,\quad .74<xy<1.35,\quad x+y\le 2e^{.15}\cosh(.75)<3.01,\qquad b,c<.052 .
+\]
+There is a point of this range at which
+\begin{equation}\label{eq:balance}
+ F/(1+x)+G/(1+y)=0.
+\end{equation}
+Indeed replacing $F,G$ by $1-x,1-y$ gives $2(1-xy)/(1+x+y+xy)$. At $v_0+.15$ this is greater than $.10$, and the adverse error is at most $b/(1+x)+c/(1+y)<.075$. At $v_0-.15$ the expression is below $-.12$, and its adverse error is at most
+$ .041(x^2/(1+x)+y^2/(1+y))<.11$. These are alternating-series bounds. Continuity gives \eqref{eq:balance}, so $FG\le0$.
+
+At this point the $(1,1)$ interaction is $-xy/(q+1)$. Divide the remaining absolute errors by $xy/(q+1)$. From \eqref{eq:same} the positive-positive remainder is at most
+$(1-.041\cdot3.01)^{-2}-1<.303$ and the negative-negative part at most $2(.052)^2(1-.021\cdot.052)^{-4}/.74<.008$. Both geometric multipliers in \eqref{eq:mixed} are bounded by
+\[
+ (1-.082\cdot2.46)^{-2}(1-.084\cdot.052)^{-2}<1.60 .
+\]
+Consequently the negative-positive error is at most $1.60\cdot 2\cdot .019/.406^2<.37$. For $q\ge6$ the positive-negative error is at most $1.60\cdot 1.4\cdot .021/.406^2<.286$. For $2\le q\le5$ we use $yc\le e^{-390/25}<.000001$ and $(q+1)/(q-1)\le3$, giving an even smaller bound. For $q=1$ it vanishes. The sum of these errors is below $.97$. Thus \eqref{eq:couple} is below $-.03xy/(q+1)$, as required for label $d=r+s+1$.
+
+\sub{Transferring the signs}
+At every test the unsigned pure sum divided by $U(r,s)$ is less than $100$. Indeed each unsigned one-variable sum is less than $5$ by the geometric bounds, and the four terms \eqref{eq:same}--\eqref{eq:mixed} together are less than $20$. By \eqref{eq:shift} the normalized error is bounded by $200(n+1)e^{-2\sqrt n}<.001/(\sqrt n+2)$, preserving both sign tests. For a narrow interval the chosen point is at most $.15$ outside it. Every neighboring wide test has margin at least $.75$, so the order of all tests is strict. We apply this only down to the wide cut interval. All narrow tests used lie above $v_c$, hence in particular above $2\sqrt n$. We have proved signs $(-1)^{n-d}$ for every $d=d_c,d_c-1,\ldots,0$ at increasing $v$ from $v_c$ onward.
+
+\section{The phase at the cut}
+Now $v=v_c$, and $(r,s)$ is the cut state. This is past the first transition in the descending construction, since $n\log 2>2\sqrt n+4.2$. Thus $q\ge2$. The $S$ comparisons imply
+\begin{equation}\label{eq:cut}
+ m\log(1+1/q)+.75\le v\le m\log(q/(q-1))-.75 .
+\end{equation}
+In particular, using $\log(1+1/q)\ge1/(q+.5)$ by convexity of the reciprocal, and $\rho-v<.13$,
+\[
+ \frac{m+1}{v}<q+.5,\qquad
+ \frac{q\rho}{m}<q\log(q/(q-1))\le2\log2<1.39 .
+\]
+
+We claim that the $r$th monomial dominates $C$ on the circle of radius $t=\rho/s_v$. Let $W_a=(n-a)!A(n,a+1)t^a$. Comparing with $X_i$,
+\[
+ \frac{W_{r+1}}{W_r}\le1.4x,\qquad \frac{W_{r-1}}{W_r}\le1.26b.
+\]
+Here and below absent terms count as zero. For the first bound use the convolution ratio from Section 2 and $q\rho/m<1.39$. For the second use $(m+1)/(q\rho)<1.25$ and
+\[
+ 1-10^{-10}<1-(n+1)e^{-n/p}\le A(n,p)/p^n\le1 ,
+\]
+by the estimate in Section 4 and $p\le\sqrt n/2+1$. The additional reciprocal factor $1+e^{-v}$ in the comparison is less than $1+10^{-15}$. At the next step to the right the ratio is at most $1.39(m/(m-1))Dx<.05$ by the same convolution bound. At the next step to the left it is at most $1.27Eb<.05$ by the same power estimate with $p-1$ and $m+2$. All further ratios are no larger by log-concavity. The two immediate neighbor ratios are at most $.67$ and have product below $.066$, so the sum of all other terms relative to $W_r$ is at most
+\[
+ (.67+.066/.67)/.95<1 .
+\]
+This proves the claim.
+
+As the point on this circle moves from $t$ to $z_1/s_v$ through the upper half-plane, the continuous argument of $C$ differs from $r\arg z_1$ at the endpoint by less than $\pi/2$, by dominant-term comparison. The sum of the factor arguments in $\Phi$ is this same continuous argument. Hence
+\[
+ \frac{\Phi(v_c)}{\pi}>
+ (m+1)\left(1-\frac{\arctan(\pi/v_c)}{\pi}\right)-\frac12
+ >m+1-(q+.5)-.5=n-d_c-1 .
+\]
+By continuity starting from zero at $-\infty$, the phase reaches $k\pi$ for $k=1,\ldots,n-d_c-1$ in that order at points below $v_c$. No monotonicity is needed. The sign test \eqref{eq:phase} and the exterior tests therefore give $n$ ordered alternating signs. The leading limiting sign at infinity can always be taken at a finite point. This proves the existence of $n-1$ distinct negative roots. The coefficient of $x$ is positive, so together with zero these roots exhaust the degree.
+
+\section{Exact finite verification}
+The accompanying \texttt{certify.cpp} computes $A$ by the Eulerian recurrence and $A^2$ by integer multiplication. For each $1\le n\le400$ it checks that the constant coefficient vanishes, the coefficient of $x$ is positive, and the leading coefficient is one. For $P_n(x)/x$ it then counts changes of sign at $x=-m2^e$ as the magnitude increases, omitting any zero evaluations. Successive octaves are disjoint half-open intervals. Within each octave the integer mantissas strictly increase at fixed exponent. Horner evaluation clears a power of two at each step when $e<0$, so the signs are exact. The two endpoint signs follow from the constant and leading coefficients. In each row the count reaches $n-1$, the full degree after division. The recorded total is $79,800$ distinct negative roots counted row by row. This finite part and the analytic argument cover every degree.\hfill$\square$
+
+A second implementation, \texttt{echeck.cpp}, uses finite differences
+$A(n,k)=\sum_{j=0}^{k-1}(-1)^j\binom{n+1}j(k-j)^n$.
+It scales coefficients by $1024$ and evaluates $P_n(x)/x$ and its degree-$(n-1)$ reversal at dyadic $-1\le x<0$. Flooring the product at each Horner step incurs total absolute error below $n$, since $|x|\le1$. It retains only signs at rounded magnitudes above $n$. It takes the reciprocal grid in reverse order and multiplies its signs by $(-1)^{n-1}$. This reproduces the same total by a different calculation.
+
+\appendix
+\section{The sign inside the unit circle and at its boundary}
+We include the argument from [4] to make the proof self-contained apart from standard inputs. At $v=0$ each factor after the initial inverse square in the pole ratio has modulus at most one, so the relative tail is at most $\sum_{j\ge3\ \mathrm{odd}}j^{-2}<1$. Let $u=-v>0$, $a=\pi/u$, $q_h=u/(u+\alpha_h s_v)$, $m=2+\sum(1-q_h)$ and $t=a\sqrt m$. Up to a common positive factor the summands in \eqref{eq:poles} are $R(ja)$, where
+\[
+ R(y)=(1+iy)^{-2}\prod_h\frac{1+iq_h y}{1+iy}=|R(y)|e^{-i\phi(y)}.
+\]
+For $w(r)=2+\sum_h\mathbf1_{[q_h,1]}(r)$ on $[0,1]$,
+\[
+ \phi(y)=\int_0^1\frac{y w(r)}{1+r^2y^2}\,dr,\qquad
+ \log|R(y)|=-\int_0^1\frac{r y^2 w(r)}{1+r^2y^2}\,dr.
+\]
+At a test point $\phi(a)=\Phi(v)=k\pi\le ma$. For $j\ge1$,
+\[
+ 0\le j\phi(a)-\phi(ja)\le m(ja)^3,\qquad |R(ja)|\ge e^{-m(ja)^2}.
+\]
+Put $r=(1+a^2)/(1+j^2a^2)$ and $c=(m-2)/(2(1+a^2))$. Each factor in the product contributes the squared modulus ratio $1-(1-r)(1-q_h^2)/(1+q_h^2a^2)$. Hence
+\[
+ \frac{|R(ja)|}{|R(a)|}\le r e^{-c(1-r)}
+ \le\frac{1}{1+B(j^2-1)},\qquad B=\frac{a^2(1+c)}{1+a^2}.
+\]
+For $t\ge .75$ we have $B\ge1/4$. This follows directly for $a\ge1/\sqrt3$. For $a\le .2$ use $B\ge t^2/(2(1+a^2)^2)$, and in between use $B\ge\pi a/(2(1+a^2)^2)$, increasing there. Since $\sum_{j\ge3\ \mathrm{odd}}(j^2-1)^{-1}=1/4$, the relative tail is strictly below one.
+
+For smaller $t$ compare directly with $R(0)$ to obtain
+\[
+ |R(ja)|\le f_m(jt),\qquad
+ f_m(z)=\frac{1}{1+z^2/m}\exp\!\left(-\frac{(m-2)z^2}{2(m+z^2)}\right).
+\]
+This decreases in $z>0$ and is nonincreasing in $m\ge2$ by differentiation.
+When $.25\le t<.75$ we have $m\ge\pi^2/t^2>17$. Through $jt\le1.85$ the phase error is at most $1.85^3/\sqrt{17}<\pi/2$. Thus these terms have strictly positive real parts after multiplication by $(-1)^k$, with the first at least $e^{-t^2}$. The absolute tail is at most
+\[
+ f_{17}(1.85)+(2t)^{-1}\int_{1.85}^{\infty}f_{17}(z)\,dz<.24+.27/(2t).
+\]
+This is at most $.78$ for $t\le .45$ and $.54$ for $t\ge .45$, both below the requisite lower bounds. If $t<.25$, then $m>100$, so through $jt\le2.4$ the phase error is below $2.4^3/10<\pi/2$. There are at least $(1-t)/(2t)$ odd indices with $jt\le1$, each contributing at least $e^{-1}\cos(.1)>.35$ after orientation. Beyond $2.4$ the absolute tail is below $.07+.06/(2t)<.35(1-t)/(2t)$.
+
+The integral bounds follow by left rectangles using the table below and a bound $f_m(H)(m+H^2)/H$ for the integral beyond the last endpoint $H$. Each entry follows from $e^z\ge\sum_{j=0}^{40}z^j/j!$ for $z\ge0$.
+\begin{center}\small
+\begin{tabular}{rll}
+\toprule
+$m$& Endpoints & Upper bounds at the endpoints\\
+\midrule
+17 & $1.85,2.25,2.75,3.5,4.5,6,9$ & $.237,.138,.069,.0252,.0078,.002,.00036$\\
+100 & $2.4,3,4,5,8$ & $.066,.0161,.00101,.000045,.000001$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{An obstruction to an earlier transition claim}
+For the specific version [2], Lemma 8.1(2) on page 17 calls for a geometric test point with logarithm in
+\[
+ \left[\sqrt{.85 n\log n},\sqrt{.95 n\log n}\right]
+\]
+for every $n\ge300$. In the notation of Proposition 2.1 there, these points are $\tau_j=\sqrt{c_{j-1}/c_{j+1}}$ for $2\le j\le n-1$, where $c_j=[x^j]P_n(x)$.
+
+At $n=331$ this interval contains \emph{no} such logarithm. It lies strictly inside $(40.2,42.75)$ since $5.80<\log331<5.81$. Exact multiplication gives
+\[
+ c_{j-1}<e^{80.4}c_{j+1}\quad(2\le j\le317),\qquad
+ c_{j-1}>e^{85.5}c_{j+1}\quad(318\le j\le330).
+\]
+The checker \texttt{seam.py} bounds each exponential at argument $z$ from below by its degree-300 Taylor polynomial and from above by adding the first omitted term divided by $1-z/302$. This counterexample concerns the transition claim. The conclusion on the roots of the row itself holds, as both finite checks confirm. Sections 4--7 choose a cut by avoiding two sets of separated values and use a single exterior construction from there to infinity.
+
+\sub{Sources}
+\begingroup\small
+[1] J. Mao and L. Wang, \href{https://arxiv.org/abs/2607.01572v1}{\emph{The Narayana transformation}}, 2026, concluding problems, Eulerian clause of Conjecture 4.1.
+
+[2] Q. Xie, \href{https://aixiv.online/pdf/2612.03519v2}{\emph{Real-rootedness of squares and powers of the Delannoy and Eulerian triangles}}, aiXiv:2612.03519v2, 11 December 2026, Part II. See also \href{https://doi.org/10.5281/zenodo.24630779}{Zenodo 24630779}, 28 November 2026.
+
+[3] Blake Stone math project, \href{https://github.com/blakestone-x/math/tree/main/Eulerian-matrix-powers}{\emph{Real zeros of powers of the Eulerian triangle}}, especially the \href{https://github.com/blakestone-x/math/blob/main/Eulerian-matrix-powers/stability-lift/eventual-real-rootedness.md}{eventual theorem}.
+
+[4] Blake Stone math project, \href{https://github.com/blakestone-x/math/tree/main/eulerian-expansion}{\emph{All zeros in the closed unit disk of a weighted Eulerian square}}, Section 3.
+
+[5] J. Borcea and P. Br\"and\'en, \href{https://doi.org/10.4007/annals.2009.170.465}{\emph{P\'olya--Schur master theorems for circular domains and their boundaries}}, Annals of Mathematics 170 (2009), 465--492, Theorem 4.
+\endgroup
+\end{document}
