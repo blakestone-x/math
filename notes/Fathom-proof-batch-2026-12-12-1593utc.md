@@ -1,0 +1,5 @@
+# Batch 1593: Exact least-perimeter thirds of every rectangle
+
+For a 1-by-H rectangle with H at least one, the minimum internal interface length for three equal-area parts is min(2, 2H/3 + π/6 + √3/4). The only minimizers below H₀ = 3 − π/4 − 3√3/8 are the curved Y cuts; above H₀ they are parallel strips, and exactly both types occur at H₀. Arbitrary measurable and disconnected competitors are included. The proof gives quadratic stability, sharp in exponent, and a wider prescribed-area lower bound with its precise equality conditions. A fresh independent mathematical referee reconstructed the geometry, topology, calibration, and limiting arguments and replayed the exact endpoint checks. The cited prior art covers the square candidate and several ingredients; no discovery-priority or external peer-review claim is made.
+
+[Proof, extremizers and exact replay](../Square-Partitions/three-equal-areas-all-rectangles-1593/theorem.md) · [Prior art and scope](../Square-Partitions/three-equal-areas-all-rectangles-1593/prior-art.md).
