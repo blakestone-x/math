@@ -1,0 +1,5 @@
+# Batch 1277: Separate maximal and partial cuts in the smooth cyclic model
+
+[Theorem](Math-Physics/gross-smooth-maximal-partial-1277/theorem.md) · [Separate boundary identity](Math-Physics/gross-smooth-maximal-partial-1277/boundary.md) · [Exact replay](Math-Physics/gross-smooth-maximal-partial-1277/replay.txt)
+
+For the literal cyclic short-chord deformation with a smooth endpoint-vanishing form factor, all weighted maximal-cut positivity tests in the stated one-transfer family hold exactly when all endpoint derivatives vanish. Those cuts are blind to the remaining smooth deformations even at general fixed transfers. One five-point partial residue detects them, including odd deformations invisible in the four-point form factor. Its exact complex growth gives a conditional rigidity theorem without analyticity. A separate six-to-five boundary identity is sufficient under an explicitly stronger hypothesis. No physical-unitarity or Regge assumption is inferred. Independent primary-convention and proof audit, and exact symbolic replay, passed.
