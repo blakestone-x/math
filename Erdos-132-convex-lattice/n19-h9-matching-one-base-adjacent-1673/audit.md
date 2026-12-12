@@ -1,0 +1,3 @@
+# Independent internal audit
+
+Matched all frozen artifact hashes and cold-replayed both the exact census and GCC undefined-behavior-sanitized interval code. An independent enumeration in all 12 dihedral center orders recovered 194 qualifying opposite-mark labels and the nine remaining opposite labels, with 685 others. Checked the transferred chart and near-packing cap, including the existence of a noncenter without a center diameter partner, signed contact alternatives and slot resets. The full replay closed 268,458 leaves. Neither the nine opposite-mark survivors nor the 685 other labels are addressed.
