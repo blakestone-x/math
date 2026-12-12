@@ -25,3 +25,5 @@ Regions need not be connected and no smoothness, equilibrium or symmetry assumpt
 - [Braides, Conti, and Garroni (2017)](https://arxiv.org/abs/2105.14530) give the polyhedral density theorem used in step 4.
 
 This is an analytic proof, not a numerical search. No priority claim is made.
+
+See also the [companion provenance note](../three-equal-areas-minimum-perimeter-1468/prior-art.md) for the pre-OEIS D447 and Baumann sources for the double-Y formula.

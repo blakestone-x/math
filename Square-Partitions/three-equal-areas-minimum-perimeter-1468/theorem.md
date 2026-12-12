@@ -95,3 +95,5 @@ strictly if 0<δ<1/40. This proves the finite-network bound.
 The [exact-area density bridge](../four-equal-areas-minimum-perimeter-1453/density.md) applies verbatim with three positive target areas of 1/3: the finite-label polyhedral density theorem, donor-to-recipient area repairs, local vertex resolutions and spanning-tree corrections require no special number of labels. Thus the bound passes to every finite-perimeter partition; infinite perimeter is immediate. The sum of planar perimeters includes four units of external wall by the boundary trace formula.
 
 The numerical inequalities are checked using rational enclosures by `python3 check.py`; compare `replay.txt`. No numerical minimization is part of the proof.
+
+See also the [companion provenance note](prior-art.md) for the earlier D447 and Baumann sources for this candidate and its exact cut length.
