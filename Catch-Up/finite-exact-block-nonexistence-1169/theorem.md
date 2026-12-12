@@ -1,0 +1,11 @@
+# A finite obstruction to pure exact-block proofs in Catch-Up
+
+In the [Catch-Up game](https://lefttosolve.com/p/CatchUp.value_of_even_mul_succ_self_div_two), open with 1 and let the reply be b. A state (S,d) lists the counters still available and the deficit of the player to move. Immediately after the reply the state is ({2,…,N} minus {b}, b−1).
+
+**Finite theorem.** For every 8 ≤ N ≤ 31 and 2 ≤ b ≤ N−6, this state has no pure exact-block proof, even with unlimited size and sharing. These are exactly 300 positions. This is a proof-system limitation, not a game outcome: the position with N=11 and b=5 has true minimax value zero.
+
+The proof system is exactly that of [batch 1160](../superpolynomial-exact-block-dag-1160/theorem.md), based on Cowgill's exact-sum residual rule. At positive d, try every nonempty exact block X ⊆ S summing to d. It works precisely when every w ∈ S outside X with w>max X has a proof at (S minus (X ∪ {w}),w). The empty conjunction is true, but a state with no exact block cannot be a leaf. Every edge decreases |S|. By induction this computes proof existence precisely; permitting sharing gives no extra provable states. The JavaScript enumerator visits exact blocks in strictly decreasing counter order and handles every required child. Its bitmask has at most 30 bits and the integer memo key is exact throughout the stated range.
+
+For actual play, let V(S,d) be from the moving player's perspective: +1 for a win, 0 for a draw, −1 for a loss. At empty S, V=0 if d=0 and −1 otherwise. For x<d the same player still moves at deficit d−x, while x≥d transfers the turn at deficit x−d and flips the sign. Maximize these exact continuations over x. The shortcut when sum(S) ≤ d is equivalent to the recurrence: all counters must be taken before a tie or a loss. JavaScript checks ten small positions independently by literal subsets and moves; the Python checker separately verifies the N=11, b=5 example.
+
+Run `node tree.cjs`, `python3 verify-all.py` for an independent partition-first census, and `python3 negative-control.py`. The primary certificate is the exhaustive computation, not a theorem beyond N=31. In particular the optimal-draw conjecture is not resolved.
