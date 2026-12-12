@@ -47,7 +47,7 @@ From this directory run Python 3.10 or newer with assertions enabled. The symbol
 ```sh
 python3 -B verify.py
 python3 -B exhaustive.py
-python3 -B intersection_check.py ../r2/Moonshot-Research/edits/closure
+python3 -B intersection_check.py
 ```
 
-The first two commands are self-contained apart from their runtimes. The last accepts a path to the R2 closure source directory containing test_closure.py, extract.py and witness_codec.py. It imports those files only for fixtures, analysis and bubble serialization. If the directory was relocated, supply that path. The outputs are recorded in formal.log, exhaustive.log and intersection.log. The source and transcript checksums are in SHA256SUMS.txt.
+The first two commands are self-contained apart from their runtimes. The last uses the included `fixtures/` directory containing unchanged copies of R2's `test_closure.py`, `extract.py` and `witness_codec.py`; an alternate directory can be supplied as its first argument. It imports those files only for fixtures, analysis and bubble serialization. The outputs are recorded in formal.log, exhaustive.log and intersection.log. The source and transcript checksums are in SHA256SUMS.txt.
