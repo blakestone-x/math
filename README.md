@@ -2,6 +2,10 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [A narrower interval for the heat transport constant](notes/Heat-correction-2026-12-12.md)
+
+[Optimized wall weights and new trial profiles](transport-correction/README.md) reduce the proposed interval for $c_*$ to $(-2.581853,-2.4249)$, conditional on the earlier limit proof. The supplement includes a counterexample to an exploratory inequality, an optimality proof within the stated weight class and three numerical certificates.
+
 ### 12 December 2026 · [Ten follow-up investigations](notes/Resolution-and-testing-2026-12-12.md)
 
 [Heat transport](transport-extensions/README.md) now includes a proposed limit for the bounded term, a classification of optimal noise channels, and finite-budget enclosures with relative gaps below 0.11%. [Gaussian testing](gaussian-bh-43/README.md) gives a computer-assisted 43-test example of Benjamini–Hochberg failure at an extremely small nominal level. The checkpoint distinguishes open questions from internally checked results.

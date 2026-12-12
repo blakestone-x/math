@@ -2,6 +2,10 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## [Heat transport correction · 12 December 2026](notes/Heat-correction-2026-12-12.md)
+
+The [new enclosure](transport-correction/README.md) gives $-2.581853<c_*<-2.4249$ under the companion limit argument. It supersedes the earlier endpoints. Two directed rational calculations and an interval calculation accompany the proof. The [weight optimization](transport-correction/weight.md) also identifies a limit of this lower-bound method.
+
 ## [Resolution limits and Gaussian testing · 12 December 2026](notes/Resolution-and-testing-2026-12-12.md)
 
 | Problem | Proposed result | Evidence |
