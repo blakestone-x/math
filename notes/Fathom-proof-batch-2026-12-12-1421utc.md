@@ -1,0 +1,7 @@
+# Batch 1421: Nine hull vertices require at least five second-length hull pairs
+
+[Combined theorem](../Erdos-132-convex-lattice/n19-h9-six-full-centers-strict-stars-excluded-1421/threshold.md) · [Strict-gap proof](../Erdos-132-convex-lattice/n19-h9-six-full-centers-strict-stars-excluded-1421/theorem.md) · [Checker](../Erdos-132-convex-lattice/n19-h9-six-full-centers-strict-stars-excluded-1421/verify.cpp) · [Replay](../Erdos-132-convex-lattice/n19-h9-six-full-centers-strict-stars-excluded-1421/replay.txt)
+
+**Combined consequence.** In a nineteen-point exactly-nine-distance counterexample with nine strict hull vertices, at least five hull pairs must be at the second-longest distance. The [bound of four](../Erdos-132-convex-lattice/n19-h9-at-least-four-second-pairs-1379/theorem.md) was established earlier. At exactly four, [1417](../Erdos-132-convex-lattice/n19-h9-four-second-pairs-six-centers-necessary-1417/theorem.md) combines the exclusions at seven, eight and nine centers to force precisely six centers, sixteen spokes and full support. [1420](../Erdos-132-convex-lattice/n19-h9-four-second-pairs-six-center-matching-excluded-1420/theorem.md) excludes the nonstrict-gap alternative. The new strict-gap proof excludes the remaining two stars in eight angular families, with 1,159,553 exact terminal boxes and none unresolved.
+
+The new strict-gap result itself requires no exact count of hull marks. Independent mathematical audit and cold replay passed. Cases with five or more hull pairs at the second length and the full 19-point case remain open.
