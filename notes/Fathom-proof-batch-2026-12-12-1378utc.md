@@ -1,0 +1,5 @@
+# Batch 1378: An unmarked three-edge matching at the seven-center nine-hull frontier
+
+[Proof](../Erdos-132-convex-lattice/n19-h9-three-second-pair-seven-center-matching-reduction-1378/theorem.md) · [Exact checker](../Erdos-132-convex-lattice/n19-h9-three-second-pair-seven-center-matching-reduction-1378/verify.py) · [Replay](../Erdos-132-convex-lattice/n19-h9-three-second-pair-seven-center-matching-reduction-1378/replay.txt) · [Strict-cone exclusion](../n19-h9-three-second-pair-seven-center-strict-cone-excluded-1377/theorem.md)
+
+For nine hull vertices, three second-distance hull pairs, seventeen spokes and seven supporting centers in the 19-point exactly-nine-distance case, the 1,864 necessary labeled configurations reduce to 252 after local wing and full-pair tests. On six of the supporting centers the diameter graph is the same three-edge matching, and the twelve other distances among them are all strictly below the second distance. Independent enumeration and proof-transfer audit passed. These labels are not certified realizable; the occupancy remains open.
