@@ -2,6 +2,15 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [A monotonicity disproof and four exact answers](notes/Big-Math-Research-2026-12-12-07.md)
+
+**Four complete answers in their stated scope.** The seventh greedy (B_h) term [decreases from 245 to 246](Greedy-Bh/seventh/README.md), disproving the published monotonicity question. [A387094](A387094/README.md) contains every positive integer. The [second](Tree-transmission/irregularity/README.md) and [third](Tree-transmission/third/README.md) total-transmission extremizers are classified. A proposed proof resolves [Li–Li–Yang–Zhang Conjecture 5.1](Narayana-immanants/README.md) for type B Narayana Hankel immanants.
+
+- [Erdős #614 at (k=13)](Erdos-614-fifteen-vertices/README.md) has sharp leading asymptotic ((n/2)^{6/5}) with linear error.
+- Every [fixed-cut fiber](Shankar-lattice-words/log-concavity/cuts/README.md) in Shankar's descent model is ultra-log-concave. Conjecture 9.3 after summing the fibers remains open.
+
+Separate Astra/xhigh agents adversarially reviewed the new proofs and reproduced the exact checks. External human review and priority confirmation remain pending.
+
 ### 12 December 2026 · [Every limiting derangement proportion](notes/Derangement-limits-and-graph-theorems-2026-12-12.md)
 
 **Which fractions of permutations can have no fixed points in the limit?** Every real number from zero to one, even with one algebraic exponential growth rate shared by all the constructed classes. The [proof](Derangement-limits/proof.pdf) answers the achievability question after Vatter's Question 4.3. [Construction, rational examples and checks](Derangement-limits/README.md)

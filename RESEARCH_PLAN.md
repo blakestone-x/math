@@ -6,6 +6,12 @@ The first two targets from the previous queue that now have complete answers in 
 
 [The latest manuscripts](notes/Derangement-limits-and-graph-theorems-2026-12-12.md) give the full interval for Vatter's attainable-values question. The separate characterization of convergence remains open here. A more focused next question asks whether a proper finitely based class with a rational generating function can have a transcendental derangement limit. For graph facets the new [series-parallel argument](Series-parallel-facets/README.md) gives the exact maxima for networks without a $K_4$ minor. The general upper bound would need a way to handle blocks outside that class.
 
+## Checkpoint 07 · verified next targets
+
+The [seventh greedy term](Greedy-Bh/seventh/README.md) gives a complete negative answer to monotonicity and a proposed full decrease classification. Continue at index eight without assuming that two copies of a candidate suffice. The [tree ranking](Tree-transmission/third/README.md) now reaches third place. The next exact target is fourth place, comparing a second outward leaf move with the end fork.
+
+[A387094](A387094/README.md) and [Li–Li–Yang–Zhang Conjecture 5.1](Narayana-immanants/README.md) have internally reviewed complete proof proposals. Priority searches and external expert review are now more valuable than another internal rewrite. For Erdős #614 at (k=13), determine the optimal coefficient of the linear error. For Shankar 9.3, the fixed-cut theorem is insufficient because an adjacent-fiber closure inequality fails at (k=8). Seek a direct coupling or a Lorentzian refinement of the sum.
+
 ## Complete questions · 12 December 2026
 
 [Checkpoint 06](notes/Big-Math-Research-2026-12-12-06.md) gives proposed resolutions of Nathanson 15–16, Shankar 9.1, 9.2, 9.4 and 9.5, and four permutation questions. Start from the [sixth-term digits](Greedy-Bh/sixth/digits.txt) to test strict increase of the seventh term as the order changes. Verify multiplicity bounds anew. At three letters the main remaining precise conjecture is Shankar 9.3 on descent log-concavity for the $321$-avoiding class. The negative moment certificate addresses another statistic.

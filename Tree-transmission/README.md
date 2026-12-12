@@ -4,6 +4,10 @@
 
 [Transmission proof](proof.pdf) · [Editable source](proof.tex) · [Hitting time theorem](hitting-time.pdf) · [Editable source](hitting-time.tex) · [Exact computations](verification.txt)
 
+## Exact total-irregularity rankings
+
+The [second-place classification](irregularity/README.md) determines the largest value below the path for every (n\ge9). The [third-place classification](third/README.md) determines the next distinct value for every (n\ge15) and proves a simultaneous tail comparison from (n=16). Both include editable proofs, independent branch recurrences and complete small-order censuses.
+
 ## Two sharp second maxima
 
 The transmission of a vertex is the sum of its distances to all vertices. Let $D_k(T)$ be the sum of the $k$ largest transmissions minus the sum of the $k$ smallest, counting ties with multiplicity. For an $n$-vertex tree, put $m=\lfloor n/2\rfloor$, $c=\lfloor k^2/4\rfloor$, $d=\lfloor(n-k)^2/4\rfloor$ and $u=\lfloor k/2\rfloor$.

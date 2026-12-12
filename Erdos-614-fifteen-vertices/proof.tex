@@ -1,0 +1,162 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[margin=.95in,headheight=16pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{sea}{HTML}{00635D}
+\definecolor{ink}{HTML}{132F44}
+\definecolor{pale}{HTML}{E9F4F2}
+\hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={The sharp leading constant for fifteen-vertex windows},pdfauthor={Blake Stone math project with OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Extremal graph theory}\enspace / \enspace Erd\H{o}s 614}
+\fancyhead[R]{\color{ink}\small 12 December 2026}
+\fancyfoot[L]{\small\color{ink}Blake Stone math project\enspace /\enspace AI-assisted proof proposal}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[2]{\par{\color{sea}\small\textsc{#1}}\par{\color{ink}\LARGE\bfseries #2\par}}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\large\bfseries #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\raggedbottom
+\begin{document}
+\head{The case $k=13$}{The sharp leading constant for fifteen-vertex windows}
+In \href{https://www.erdosproblems.com/614}{Erd\H{o}s Problem 614}, $f(n,k)$ is the minimum size of an $n$-vertex graph in which every $k+2$ vertices induce maximum degree at least $k$. Put
+\[
+ g(n)=\binom n2-f(n,13).
+\]
+In the complement a degree of at least $13$ on fifteen vertices becomes a degree of at most one. Thus $g(n)$ is the largest number of edges in an \emph{admissible} graph on $n$ vertices, meaning a graph containing no subgraph on exactly fifteen vertices of minimum degree at least two. Extra edges among the fifteen vertices do not affect the obstruction. We use finite simple undirected graphs.
+
+\boxtext{\textbf{Theorem.} As $n\to\infty$,
+\[
+ g(n)\sim(n/2)^{6/5},\qquad g(n)\le (n/2)^{6/5}+O(n).
+\]
+Along an infinite sequence, $g(n)\ge(n/2)^{6/5}+(2/5+o(1))n$. In particular the order of the uniform upper error cannot be reduced.}
+
+\sub{Why count paths of length five?}
+The incidence graph of a generalized hexagon supplies the lower bound. In that graph, different paths of length five cannot join the same ordered pair. An admissible graph may have repeated paths even after eliminating all cycles shorter than six. We show that the loss from these repetitions still costs only a linear term in the edge estimate.
+
+First we arrange for a bounded set at each vertex to meet every six- or eight-cycle through that vertex. When two suitably chosen five-edge paths have the same ends, they must form a ten-cycle. Every short arc on such a cycle has bounded multiplicity among the arcs under consideration. Among the five opposite pairs on the cycle, no two consecutive pairs can have high multiplicity. Odd parity then supplies two consecutive pairs of low multiplicity. This gives a count by four-edge paths.
+
+Finally, we split high-degree vertices and count walks by the convexity of $x\log x$. The increase in the number of potential endpoints is paid for by the large degrees of the full blocks. We check forbidden configurations in the original graph throughout. Triangles in a graph of path endpoints would usually produce a forbidden fifteen-cycle, which gives the factor $1/2$ in the count of ordered endpoints.
+
+\sub{Prior work and scope}
+Ma and Tang gave the finite-family reduction \cite{mt}. Shmalo \cite{sh} proved the order $\Theta(n^{6/5})$ at $k=13$ and gave the construction used here. The earlier project manuscript for $k=7$ \cite{nine} uses an endpoint graph for three-edge paths. The argument below is self-contained apart from the classical construction and the prime number theorem. The optimal linear coefficient and exact values remain open here.
+
+\newpage
+\head{01 \enspace / \enspace Preparation}{Removing short cycles and marking vertices}
+
+\lead{Short cycles} We can delete $O(n)$ edges from any admissible graph so that the remaining graph $G$ has girth at least six and every vertex $v$ has a set
+\[
+ S_v\subseteq V(G)\setminus\{v\},\qquad |S_v|\le 102,
+\]
+meeting every six- or eight-cycle through $v$. Here and below constants are absolute.
+
+To prove this, first fix $j\in\{3,4,5,6\}$. Call a vertex rich for $j$ if twenty $j$-cycles through it are pairwise disjoint outside that vertex. There is no simple path of length $t=16-2j$ between distinct rich vertices. Otherwise take a cycle at the first endpoint missing the rest of the path and then one at the other endpoint missing both the rest of the path and the first cycle. At either choice fewer than twenty vertices need to be avoided. The union has $t+1+2(j-1)=15$ vertices and minimum degree two.
+
+Only $O(n)$ edges have a rich endpoint. Indeed, form a bipartite graph with the rich vertices on one side, a copy of all vertices on the other, and the original adjacencies between the sides. More than $2nt$ edges would leave a nonempty subgraph of minimum degree at least $t+1$ by successively deleting degrees at most $t$. Start on the rich side and extend a path for $t$ steps, avoiding all previously used original labels. Each label excludes at most one neighbor at any step. As $t$ is even, projection gives the forbidden path between rich vertices.
+
+Remove all edges incident with any of these rich vertices, for all four $j$. At each remaining nonisolated $v$, a maximal family of $j$-cycles disjoint outside $v$ gives at most $19(j-1)$ other vertices meeting every $j$-cycle at $v$. For $j\le5$ such a meeting vertex occurs at distance one or two from $v$ along the cycle. For each meeting vertex $w$, remove $vw$ if present and all edges from $v$ to common neighbors of $v,w$. There are at most twelve common neighbors, since $K_{2,13}$ is forbidden. These $O(n)$ deletions destroy all cycles shorter than six.
+
+Use the set just obtained for $j=6$ as the first part of $S_v$. If an eight-cycle through $v$ exists, add its other seven vertices. Two eight-cycles meeting only at $v$ would already give a forbidden fifteen-vertex subgraph. This proves the claim since $19\cdot5+7=102$.
+
+\sub{Selected paths}
+Call an ordered five-edge path in $G$ selected if for every two different vertices $u,v$ on it, $u\notin S_v$. Both orders of the pair are tested. Two distinct selected paths with the same ordered ends form a ten-cycle. Indeed, their symmetric difference in edges is nonempty and even at every vertex. It has at most ten edges, so by the girth bound its decomposition into cycles consists of just one cycle, of even length. This cycle contains a vertex $w$ common to both paths, for instance the first point of divergence. Every vertex of the cycle is on a path containing $w$ and so avoids $S_w$. Lengths six and eight are impossible. Length ten uses all ten edges, as claimed.
+
+\newpage
+\head{02 \enspace / \enspace Collisions}{Counting ten-cycles by four-edge arcs}
+
+Let $\G$ consist of the ten-cycles formed by two selected paths with the same ends. For $1\le i\le5$ let $\A_i$ be the set of all directed arcs of length $i$ on these cycles, including both orientations. Count each distinct path once, however many cycles contain it. Multiplicities below always count paths in these sets.
+
+\lead{Short arcs} Each arc $P\in\A_i$ with $i\le4$ contains a vertex $w$ such that $S_w$ misses all of $P$. To see this, choose a witnessing division of its cycle into two selected paths. If $P$ lies on one of them, take any of its vertices. Otherwise take their common endpoint where $P$ crosses between the two paths.
+
+There is an absolute $C$ such that each ordered pair of vertices supports at most $C$ members of any one $\A_i$ with $1\le i\le4$. For $i=1,2$ the bound is one by simplicity and girth. Proceed by induction. Fix an arc $P$ for the given endpoints and its vertex $w$ above. Any other arc $Q$ with these endpoints either meets the interior of $P$ internally or forms with $P$ a cycle of length $2i\in\{6,8\}$. In the second case $Q$ meets $S_w$ internally. Thus one of at most $i-1+102$ vertices occurs in one of $i-1$ internal positions of $Q$. Both pieces left by specifying it are shorter arcs in our sets, so their numbers are bounded by induction. This proves the bound even for arcs crossing between the two selected paths.
+
+\lead{Opposite pairs} A pair is heavy if it supports more than $100C^2$ arcs of length five in a given direction, equivalently in either direction. Specifying an interior vertex of a five-arc costs at most $4C^2$ choices by cutting there. A heavy pair therefore admits a five-arc avoiding any prescribed set of up to twenty vertices internally.
+
+Label a cycle in $\G$ by $v_0,\ldots,v_9$ in cyclic order. The opposite pairs $(v_0,v_5)$ and $(v_1,v_6)$ cannot both be heavy. Take a fresh five-arc for the first pair avoiding the cycle internally, then one for the second avoiding both the cycle and the first arc internally. Append $v_5v_6$ to the first and prepend $v_0v_1$ to the second. Together with $v_0v_9v_8v_7v_6$ they form three internally disjoint paths of lengths $4,6,6$, a forbidden fifteen-vertex graph.
+
+\lead{Charging the cycle} The five opposite pairs are cyclically ordered by their first indices modulo five. Since no two consecutive pairs are heavy, some two consecutive pairs are both light. Rotate labels to make these $(v_0,v_5)$ and $(v_1,v_6)$. Charge to $v_1\cdots v_5$.
+
+For a fixed charged arc, any two complementary six-edge paths must meet internally, again by the forbidden lengths $4,6,6$. Fix one such complement. Each complement contains one of its five internal vertices. Specifying that vertex and its position leaves either two arcs of lengths at most four, or an edge and a five-arc for one of the two light pairs. In either case there are $O(1)$ choices. Hence each directed four-arc receives only $O(1)$ charges.
+
+\newpage
+\head{03 \enspace / \enspace Degrees}{Counting after splitting vertices}
+
+Write $d=2e(G)/n$. We can assume $d\ge1$. Split the edges incident to each vertex into blocks of $L=\lceil4d\rceil$ and one remaining smaller block if needed. Use one copy of the vertex per block, retaining a single copy of an isolate. Each original edge joins the copies specified at its two ends. The resulting graph $H$ has order $N=n+R$, maximum degree at most $L$, and
+\[
+ 0\le R\le nd/L\le n/4.
+\]
+There are at least $R$ full blocks because a vertex split into $a$ copies gives at least $a-1$ full blocks. Each copy has at most one neighbor with any specified original label. We impose no admissibility hypothesis on $H$.
+
+\sub{A lower bound for walks}
+Let $D_x$ denote degrees in $H$, and let $W$ count ordered walks of length five there. Start a simple random walk with probabilities $D_x/(nd)$, which are stationary. Each walk $x_0\cdots x_5$ occurs with probability $(nd\,D_{x_1}D_{x_2}D_{x_3}D_{x_4})^{-1}$. Taking the expectation of the reciprocal probability and applying Jensen's inequality gives
+\[
+ W\ge nd\,\exp\left(\frac4{nd}\sum_{x\in V(H)}D_x\log D_x\right).
+\]
+The tangent to $z\log z$ at $d$ is $(1+\log d)z-d$, with $0\log0=0$. At $z\ge4d$ the excess above this tangent is at least $d(4\log4-3)>2d$. Consequently
+\[
+ \sum_x D_x\log D_x\ge nd\log d-dR+2dR,\qquad
+ W\ge nd^5 e^{4R/n}\ge nd^5(N/n)^2.
+\]
+This last factor compensates for the added endpoints.
+
+\sub{Passing to a graph of endpoints}
+Discard walks whose original labels repeat or whose projections violate selection. At most $O(NL^4)$ walks are discarded. Indeed, specify two positions and an orientation so that the later label must equal the earlier one or belong to its marked set. Reverse the walk for a condition in the other direction. At the later step there are at most $103$ choices instead of $L$, by the distinct neighbor labels.
+
+For each ordered pair of copies keep just one of the remaining walks if any, choosing consistently under reversal. This loses $O(NL^4)$ more walks. In fact any two distinct walks for such a pair project to distinct selected paths, since every original edge has just one lift. Their ten-cycle in $G$ lifts to a cycle of $H$ since the two walks have identical endpoints in $H$. Its charged arc lifts to a four-edge path in $H$, of which there are at most $NL^4$. The charge bound in Section~02 is in $G$, and each original cycle has at most one lift. Each lifted ten-cycle accounts for at most twenty ordered pairs of competing walks, by choosing a starting vertex and a direction. This bounds the loss.
+
+\newpage
+\head{04 \enspace / \enspace Endpoints}{The factor of two and the construction}
+
+Let $B$ be the simple graph on $V(H)$ with one edge for each unordered pair retained on the preceding page. Each edge is realized by a chosen path of length five in $H$, with distinct original labels. We have
+\[
+ 2e(B)\ \ge\ nd^5(N/n)^2-O(NL^4).
+\]
+\lead{Triangles} For any vertex $s$, at most $O(NL^4)$ triangles of $B$ contain $s$. Indeed, concatenate the three realizing paths around a triangle. Their projections would form a forbidden fifteen-cycle if there were no identifications beyond the prescribed joins. Hence two paths meet in an original label beyond their common endpoint. At least one of those two paths has $s$ as an endpoint. Choose this first path by its other endpoint in $B$ in at most $N$ ways, and specify which end it shares with the second path. Start the second path there. It must encounter one of the other five original labels of the first path in one of its five subsequent positions. At that step there is at most one choice, so there are at most $25L^4$ choices in all. The third edge of $B$ is determined. This count also handles intersections at copies of the same original vertex.
+
+Take $s$ of maximum degree in $B$ and $X=N_B(s)$. The edges of $B[X]$ correspond to the triangles at $s$. It follows that
+\[
+ e(B)\le e(B[X])+\sum_{y\notin X}d_B(y)
+ \le O(NL^4)+(N-|X|)|X|
+ \le N^2/4+O(NL^4).
+\]
+Combining the two estimates, using $L\le5d$ and $N\ge n$, gives $d^5\le n/2+O(d^4)$. If $d>(n/2)^{1/5}$, the difference of fifth powers is at least $d^4(d-(n/2)^{1/5})$. Thus $e(G)\le(n/2)^{6/5}+O(n)$. Restoring the deleted edges proves the upper bound.
+
+\sub{The matching leading term}
+For each prime $q$, Benson's Theorem~2 \cite{ben} gives a $(q+1)$-regular bipartite graph of girth twelve on $n_q=2M$ vertices, $M=1+q+\cdots+q^5$. It is admissible. A subgraph on fifteen vertices of minimum degree two would contain a cycle of length twelve or fourteen. Its remaining at most three vertices induce a forest. A path through one tree component joins two points of the cycle by at most four edges, since each leaf has a neighbor on the cycle and an isolated vertex has two. If the points coincide this already gives a short cycle. Otherwise the shorter cycle arc closes a cycle of length at most $4+7<12$.
+
+The edge count satisfies $M(q+1)-M^{6/5}=M(4/5+O(1/q))$ by expanding $M^{1/5}$. This gives the stated linear excess. For arbitrary large $n$, take the largest prime $q$ with $n_q\le n$ and add isolates. The prime number theorem gives $n_q\sim n$, completing the proof. \hfill$\square$
+
+\newpage
+\head{05 \enspace / \enspace Context}{What the count establishes}
+The result gives
+\[
+ \frac25\le\limsup_{n\to\infty}
+ \frac{\binom n2-f(n,13)-(n/2)^{6/5}}{n}<\infty .
+\]
+The lower construction gives no uniform lower error of order $n$ by the prime density argument alone. The proof does not determine the best limsup coefficient. It also does not give the value of $f(n,13)$ even at the orders $n_q$.
+
+\sub{Checks on the argument}
+\lead{Why restrict the arc sets?} The induction on arc length uses the fact that each shorter piece of an alternative is itself on a ten-cycle with a selected division. A claim bounding all four-edge paths in the ambient graph with the same endpoints would not follow from that induction.
+
+\lead{Why count after splitting?} A split cycle can project to repeated vertices. Only cycles formed by the two retained candidates for a single pair are counted using the ten-cycle estimate. In this situation the projection has already been proved simple. For a triangle of the endpoint graph, we count every possible additional equality of original labels, including those at different copies.
+
+\lead{Why five opposite pairs?} The charging argument uses an odd cycle of pair positions. With an even number of positions an alternating choice of heavy and light pairs would evade the argument. In particular this proof does not resolve the leading constant for the different ten-vertex restriction at $k=8$.
+
+The companion \texttt{check.py} tests the finite configurations and small examples. No computational assumption enters the proof. This manuscript is a proposal for independent review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{ep} T.~F.~Bloom, \href{https://www.erdosproblems.com/614}{Erd\H{o}s Problem 614}, citing Faudree, Rousseau and Schelp (1997).
+\bibitem{mt} Ma and Q.~Tang, \href{https://github.com/QuanyuTang/erdos-614-turan-reduction}{Erd\H{o}s Problem 614, a Tur\'an-type reformulation}. See also the \href{https://www.erdosproblems.com/forum/thread/614}{discussion thread}.
+\bibitem{sh} Y.~Shmalo, \emph{Erd\H{o}s Problem 614 for fixed $k$, orders of growth, the case $k=5$, and small values}, \href{https://doi.org/10.5281/zenodo.25072443}{preprint}, December 2026. See the \href{https://github.com/yspennstate/erdos614/blob/a122a23fdf0e7046beb768b16292589263094e1e/erdos614.tex}{v1 source}, in particular the theorem on orders of growth.
+\bibitem{nine} Blake Stone math project, \href{https://github.com/blakestone-x/math/tree/main/Erdos-614-nine-vertices}{The sharp leading constant for nine-vertex windows in Erd\H{o}s Problem 614}, proof proposal, 12 December 2026.
+\bibitem{ben} C.~T. Benson, \href{https://doi.org/10.4153/CJM-1966-109-8}{Minimal regular graphs of girths eight and twelve}, \emph{Canadian Journal of Mathematics} \textbf{18} (1966), 1091--1094, Theorem~2.
+\end{thebibliography}
+\endgroup
+\end{document}
