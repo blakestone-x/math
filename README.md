@@ -2,6 +2,17 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [The fifth and sixth greedy Sidon terms](notes/Big-Math-Research-2026-12-12-06.md)
+
+**Nathanson's Problems 15 and 16.** We give an [uncountable perturbation for all orders at once](Sidon-perturbations/proof.pdf), prove [O'Bryant's fifth-term formula](Greedy-Bh/proof.pdf), and determine the [sixth term](Greedy-Bh/sixth/proof.pdf) for every positive order $h$. Its 30 quintic formulas work from $h=11$. The [collision at ten](Greedy-Bh/sixth/threshold.md) rules out any quasipolynomial valid from $h=5$. Every fixed index is eventually quasipolynomial. [Standard-library verification](Greedy-Bh/sixth/README.md)
+
+- [Three-row lattice words](Shankar-lattice-words/README.md) · Proofs of Shankar 9.1 and 9.2, three paths for 9.4 and an explicit negative square ruling out 9.5.
+- [Tree transmissions](Tree-transmission/README.md) · Exact gaps below the path, the unique runner-up for the hitting time index and a [gain bound for merging pendant paths](Tree-transmission/merging.pdf).
+- [Eulerian matrix square](Eulerian-matrix-powers/all-degrees/README.md) · Alternative proof in every degree and an exact obstruction to a step in a prior argument at $n=331$.
+- [A242704](A242704/README.md) · Every positive integer occurs. The successor of $2^m$ is the $(m+1)$st prime. [Three more permutation proofs](Greedy-common-factors/README.md)
+
+These are AI-assisted proof proposals awaiting external review. [Results, prior claims and remaining questions](notes/Big-Math-Research-2026-12-12-06.md)
+
 ### 12 December 2026 · [A wider interval with no dimensional advantage](notes/Dimension-equality-interval-2026-12-12.md)
 
 The stochastic transport optimum is identical in every dimension whenever $|B^2/2-72|\le1/160$. This enlarges the previously certified equality half-width by a factor of 3.125. The [exact rational transfer](stochastic-wall-transport/dimension/equality/extended_interval.py) and [fresh audit](stochastic-wall-transport/dimension/equality/extended-audit.md) reuse the published quadratic-form certificate at $B=12$.

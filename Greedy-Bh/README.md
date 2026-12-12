@@ -1,8 +1,12 @@
-# The fifth positive term of every greedy $B_h$-set
+# The fifth and sixth positive terms of greedy $B_h$-sets
+
+**[Sixth-term theorem](sixth/README.md).** The [formula](sixth/proof.pdf) has 30 quintic pieces, least period 30 and sharp threshold 11. It answers the remaining threshold question in Nathanson 16. The [one-class disproof](sixth/threshold.md) can be verified separately from the two full formulas.
+
+## Fifth term and all fixed indices
 
 [Four-page proof](proof.pdf) · [LaTeX](proof.tex) · [Exact checker](checker.py) · [Second implementation](audit.py)
 
-**12 December 2026. AI-assisted proof proposal for external review.** We propose a complete proof of [Kevin O'Bryant's Conjecture 4.1](https://arxiv.org/pdf/2312.10910v3#page=6), including the exception at $h=4$. We also prove the eventual quasipolynomial assertion for every fixed index in [§7](https://arxiv.org/pdf/2312.10910v3#page=12).
+**12 December 2026. AI-assisted proof proposal for external review.** We propose a complete proof of [Kevin O'Bryant's Conjecture 4.1](https://arxiv.org/pdf/2312.10910v3#page=6), including the exception at $h=4$. The [published version](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i2p39/pdf/#page=6) numbers this Conjecture 9. We also prove the eventual quasipolynomial assertion for every fixed index in [§7](https://arxiv.org/pdf/2312.10910v3#page=12).
 
 A $B_h$-set has different sums for different multisets of $h$ members. Begin with zero and at each step adjoin the least larger integer preserving this property. Write $\gamma_k(h)$ for the $k$th positive term.
 
@@ -19,7 +23,7 @@ A $B_h$-set has different sums for different multisets of $h$ members. Begin wit
 | 4 | 6 | 6 | 8 | 8 |
 | 5 | 6 | 6 | 8 | 6 |
 
-- **All fixed indices.** For each $k\ge1$, there is a period such that on each residue class $\gamma_k(h)$ eventually agrees with a polynomial of degree exactly $k-1$. An identity on every positive argument already fails at $k=5$ since the tail polynomial would give $172$ at $h=4$. Nathanson's Problem 16 asks about $h\ge5$. The eventual theorem alone leaves open a literal threshold of five at all indices. The exception at four falls outside that range.
+- **All fixed indices.** For each $k\ge1$, there is a period such that on each residue class $\gamma_k(h)$ eventually agrees with a polynomial of degree exactly $k-1$. An identity on every positive argument already fails at $k=5$ since the tail polynomial would give $172$ at $h=4$. Nathanson's Problem 16 asks about $h\ge5$. The exception at four falls outside that range. The [sixth term at ten](sixth/threshold.md) rules out a threshold of five.
 - **Ehrhart interpretation.** Neither $\gamma_4$ nor $\gamma_5$ agrees even eventually with the lattice-point count of the positive integer dilates of a rational convex polytope. This addresses the standard polytope interpretation of [O'Bryant's §7 question](https://arxiv.org/pdf/2312.10910v3#page=12). More general regions are outside the claim.
 
 ## Argument and prior work
@@ -43,4 +47,4 @@ The main checker enumerates $h=1,\ldots,5$ directly, verifies the polynomial ide
 
 A separate implementation reconstructs the digits by interpolation and checks all twelve formulas in Z3. It uses positive and negative parts directly and includes every leading digit. The mathematical reduction and the carry lists are shared. This is an implementation cross-check. No formal proof-assistant verification or priority is claimed.
 
-**Next question.** Can the same coordinates give the constituents and the first valid argument on each class for [the sixth positive term](https://oeis.org/A369819)?
+**Next question.** Can the strict increase exhibited by the [sixth term](sixth/README.md) be proved for the seventh, or for every fixed index greater than one?

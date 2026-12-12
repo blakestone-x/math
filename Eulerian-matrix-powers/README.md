@@ -1,8 +1,10 @@
 # Real zeros of powers of the Eulerian triangle
 
-**12 December 2026 · Follow-up.** The [closed-disk proof candidate](../eulerian-expansion/README.md) gives a count and simplicity for all roots of modulus at most one in every degree and at each positive weight. The exterior remains the main open region.
+**Ordinary square, every degree.** [New proof manuscript](all-degrees/proof.pdf) · [Checks, sources and review status](all-degrees/README.md). The manuscript proves simplicity and negativity of all nonzero roots. It supplies an alternative to an earlier claim by Xie, with an exact test at degree 331 of a step in that version. The remaining exterior problem concerns varying weights.
 
-Mao and Wang conjectured that the row polynomials of the ordinary Eulerian matrix square have only real nonpositive roots. For every fixed positive power, the manuscripts determine the asymptotic proportion and the locations of the largest roots. At the ordinary square they also give the locations of the smallest nonzero roots. Full real-rootedness in arbitrary degree remains open. [Original conjecture](https://arxiv.org/abs/2607.01572v1) · [Companion proof for the Delannoy clause](../Delannoy-square/README.md)
+**12 December 2026 · Follow-up.** The [closed-disk proof candidate](../eulerian-expansion/README.md) gives a count and simplicity for all roots of modulus at most one in every degree and at each positive weight. The exterior for arbitrary positive weights remains open here.
+
+Mao and Wang conjectured that the row polynomials of the ordinary Eulerian matrix square have only real nonpositive roots. For every fixed positive power, the manuscripts determine the asymptotic proportion and the locations of the largest roots. At the ordinary square they also give the locations of the smallest nonzero roots. For higher powers, see the scope of the partial results below. [Original conjecture](https://arxiv.org/abs/2607.01572v1) · [Companion proof for the Delannoy clause](../Delannoy-square/README.md)
 
 | Scope | Result |
 |---|---|
@@ -31,4 +33,4 @@ The [weighted follow-up](stability-lift/weighted-regimes.md) certifies all nonne
 
 The [square-root exceptional-set bound](stability-lift/bulk-sqrt.md) gives all but (O(\sqrt n)) simple negative roots uniformly on compact positive weight intervals, with (O(n/\log n)) uniform error for the Cauchy count. This includes weight one but is not an all-roots theorem.
 
-The [eventual real-rootedness theorem](stability-lift/eventual-real-rootedness.md) proves that all sufficiently large weighted square rows have only simple real roots, uniformly on every compact positive weight interval. At weight one this settles the eventual statement, not the remaining finite rows below the unquantified cutoff.
+The [eventual real-rootedness theorem](stability-lift/eventual-real-rootedness.md) proves that all sufficiently large weighted square rows have only simple real roots, uniformly on every compact positive weight interval. At weight one the [all-degree proof](all-degrees/README.md) supplies the needed explicit cutoff and finite certificates.
