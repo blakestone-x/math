@@ -8,6 +8,8 @@
 
 It follows that $t(26)=5$ for [Erdős problem 616](https://erdosproblems.ai/problems/616). Every family satisfying the local condition at this rank admits a five-point transversal. The core construction of [Erdős, Hajnal and Tuza](https://doi.org/10.1016/0097-3165(91)90074-Q) needs all five. Page 1 checks this and both sharpness examples directly.
 
+[Table through rank 30](../Erdos-616/README.md) · [Independent tests of intersection keys and trace splitting](audit/README.md)
+
 ## Why a finite calculation suffices
 
 The [rank 21 proof](../Erdos-616-rank-21/README.md) propagates exclusions between ordered four-edge families with empty intersection. Call these quartets. At rank 26 the starting list has 1,459 labeled quartets in 116 permutation classes and 741,396 possible traces of a fifth edge, summed over one representative per class. Checking five-point avoidance against sixth edges removes 44 classes. Stopping there would leave 835 labeled quartets.
