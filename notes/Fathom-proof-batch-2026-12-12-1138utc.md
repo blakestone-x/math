@@ -1,0 +1,5 @@
+# Fathom proof batch 1138: a pointwise replacement for the Pythagorean-triangle asymptotic
+
+For [OEIS A400884](../A400884/pointwise-fluctuation-law-1138/theorem.md), Cloitre's proposed coefficient of n log n is now proved pointwise, with an o(n log n) remainder. The original O(n) remainder was already refuted by xor2k, and the averaged coefficient was already proved by siddsg7; those are not claimed here.
+
+At scale n the error has a symmetric natural-density limiting law after centering, with positive finite variance, convergence of all fixed absolute moments and support unbounded in both directions. In fact the signed excursions reach at least the stated constants at scale n log log n along subsequences. This is not an asymptotic upper bound at that scale. The independent audit checks the middle-scale differencing and the Fourier-spacing estimate, and evaluates one boundary constant explicitly. The exact replay matches 1,000 canonical entries and verifies the finite decompositions and moments.
