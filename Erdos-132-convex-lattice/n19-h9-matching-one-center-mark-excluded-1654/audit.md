@@ -1,0 +1,3 @@
+# Independent internal audit
+
+Matched all four frozen hashes. Independently decoded the entire 1644 ledger and removed the 12 seven-mark rows covered by 1647 and the 17 five-actual rows covered by 1649. The remaining rows are precisely the eight and two chart labels. The referee checked the reflected assignments, coordinate signs, length constraints, interval guards, and rank comparisons. A clean GCC -O3 build with undefined-behavior sanitizer and recovery disabled reproduced the full receipt byte for byte: 9,080,221 and 1,138,876 primary terminal boxes, with zero open. The result closes exactly the one-center-mark induced matching stratum.
