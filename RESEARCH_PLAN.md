@@ -4,9 +4,9 @@ The first two targets from the previous queue that now have complete answers in 
 
 ## Complete questions · 12 December 2026
 
-[Checkpoint 06](notes/Big-Math-Research-2026-12-12-06.md) gives proposed resolutions of Nathanson 15–16, Shankar 9.1, 9.2, 9.4 and 9.5, and four permutation questions. Start from the [sixth-term digits](Greedy-Bh/sixth/digits.txt) to test strict increase of the seventh term as the order changes. Verify multiplicity bounds anew. At three letters the main remaining precise conjecture is Shankar 9.3 on descent log-concavity for the $321$-avoiding class. The negative moment certificate addresses another statistic.
+[Checkpoint 07](notes/Big-Math-Research-2026-12-12-07.md) gives a negative answer to greedy monotonicity using a direct calculation at orders 245 and 246. The exact seventh-term proposal classifies every decrease. Next, use the [digit increments](Greedy-Bh/seventh/formula/digits.txt) to classify the leading constants at index eight. Justify the multiplicity bound before pruning any collision. The finite seventh-term disproof is a good target for a small formal checker.
 
-The Eulerian square now has an all-degree proof draft at weight one. Check the transition estimates before extending to other weights. The tree path comparison has prior work. The [second maxima](Tree-transmission/README.md) leave the exact second-largest total transmission irregularity open here.
+[Checkpoint 06](notes/Big-Math-Research-2026-12-12-06.md) contains the fifth- and sixth-term theorems and four permutation questions. See the [attribution correction](Shankar-lattice-words/README.md) on four lattice-word results. The [normalized inequality](Shankar-lattice-words/log-concavity/README.md) still needs an effective cutoff or an argument for every row. The [tree runner-up](Tree-transmission/irregularity/README.md) now has an exact proof draft. For the Eulerian square, check the transition estimates before extending to other weights.
 
 ## Edit-code follow-up · 12 December 2026
 

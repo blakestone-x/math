@@ -2,6 +2,12 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [The seventh greedy Sidon term decreases](notes/Big-Math-Research-2026-12-12-07.md)
+
+**The first drop is from 14,981,306,408,989 at order 245 to 14,962,890,868,513 at order 246.** This gives a proposed negative answer to Nathanson and O’Bryant’s strict monotonicity question. The [five-page proof](Greedy-Bh/seventh/proof.pdf) classifies every drop at index seven. Their natural density is one sixth. The [two-row computation](Greedy-Bh/seventh/independent.md) checks the disproof directly from the definition. [Reproduce the full result](Greedy-Bh/seventh/README.md) · [Evaluate any order](Greedy-Bh/seventh/formula/evaluate.py)
+
+Other proof proposals address the [tree runner-up](Tree-transmission/irregularity/README.md), [cyclic groups](Greedy-Bh/cyclic/README.md) and [normalized descent counts](Shankar-lattice-words/log-concavity/README.md). [Checkpoint 07](notes/Big-Math-Research-2026-12-12-07.md) records the correction to earlier Shankar attribution and the outstanding review work.
+
 ### 12 December 2026 · [A sharper certified dimensional departure](notes/Dimension-onset-132879-2026-12-12.md)
 
 A corrected standalone exact certificate proves $N_2(13.2879)<N_3(13.2879)$, narrowing the first-departure bracket to $[\sqrt{10},13.2879)$. A fresh adversarial review caught a cell-coordinate defect in the first private verifier before publication. The [final verifier](stochastic-wall-transport/dimension/onset-132879/verify.py), [two corrected reviews](stochastic-wall-transport/dimension/onset-132879/final-objection-synthesis.md) and byte-reproduced integer witnesses support the revised result. External review is pending.
@@ -14,7 +20,7 @@ At gradient budget $B=100$ in a stochastic slab model, the [proposed theorem](st
 
 **Nathanson's Problems 15 and 16.** We give an [uncountable perturbation for all orders at once](Sidon-perturbations/proof.pdf), prove [O'Bryant's fifth-term formula](Greedy-Bh/proof.pdf), and determine the [sixth term](Greedy-Bh/sixth/proof.pdf) for every positive order $h$. Its 30 quintic formulas work from $h=11$. The [collision at ten](Greedy-Bh/sixth/threshold.md) rules out any quasipolynomial valid from $h=5$. Every fixed index is eventually quasipolynomial. [Standard-library verification](Greedy-Bh/sixth/README.md)
 
-- [Three-row lattice words](Shankar-lattice-words/README.md) · Proofs of Shankar 9.1 and 9.2, three paths for 9.4 and an explicit negative square ruling out 9.5.
+- [Three-row lattice words](Shankar-lattice-words/README.md) · Additional proofs for Shankar 9.1, 9.2, 9.4 and 9.5. Earlier work credited in the project note.
 - [Tree transmissions](Tree-transmission/README.md) · Exact gaps below the path, the unique runner-up for the hitting time index and a [gain bound for merging pendant paths](Tree-transmission/merging.pdf).
 - [Eulerian matrix square](Eulerian-matrix-powers/all-degrees/README.md) · Alternative proof in every degree and an exact obstruction to a step in a prior argument at $n=331$.
 - [A242704](A242704/README.md) · Every positive integer occurs. The successor of $2^m$ is the $(m+1)$st prime. [Three more permutation proofs](Greedy-common-factors/README.md)

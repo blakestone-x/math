@@ -42,6 +42,8 @@ A collision gives $mx=\sum d_i\gamma_i$ where the positive coefficients use at m
 
 ## Four answers about lattice words
 
+**Attribution correction, 12 December 2026.** [Bhattacharjee, §9](https://www.preprints.org/manuscript/202611.3101/v1) reports earlier results on all four questions. [Trureturing](https://www.trureturing.org/knowledge/node/ff5ea1a05b46a0b17b128836ec5e6674de2be2c9e143db87025e36ebd24f4e90/) gives a separate degree-ten certificate for the negative Stieltjes answer. We withdraw any implication of priority for Shankar 9.1, 9.2, 9.4 and 9.5.
+
 [Shankar, §§7–9](https://arxiv.org/abs/2608.30002) studies words with $k$ copies of each of three letters, with prefix counts in decreasing weak order. The two enumeration formulas are his. We use the numbering in the text with the conjectures in §9.
 
 - **9.1** holds in every degree. The [descent polynomial](../Shankar-lattice-words/real-roots.pdf) of the $231$-avoiding class has $k$ simple negative roots for $k\ge3$. A ballot convolution gives a quadratic differential operator. At the comparison roots its sign simplifies, giving interlacing for $k\ge12$. A rational sign table covers the remaining nontrivial degrees.
@@ -68,4 +70,6 @@ Among nonpath trees on $n\ge4$ vertices the [unique hitting time maximizer](../T
 
 These are AI-assisted mathematical manuscripts and computer-assisted proofs for external scrutiny. Separate implementations and internal adversarial reviews do not establish priority, peer acceptance or formal verification. The older path and Eulerian claims above are credited explicitly. This checkpoint makes no claim to resolve a numbered Erdős problem.
 
-**Next full question.** Does $\gamma_k(h+1)>\gamma_k(h)$ hold for all $h\ge1$ at every fixed $k\ge2$? Index one is constant. Start with $k=7$ by carrying in the new six-term basis. Check whether two copies of a candidate must be allowed before reusing the single-copy argument. The eventual quasipolynomial theorem by itself gives no comparison between consecutive residue classes.
+**Update.** [Checkpoint 07](Big-Math-Research-2026-12-12-07.md) gives a counterexample at index seven.
+
+**Next full question at the time of this checkpoint.** Does $\gamma_k(h+1)>\gamma_k(h)$ hold for all $h\ge1$ at every fixed $k\ge2$? Index one is constant. Start with $k=7$ by carrying in the new six-term basis. Check whether two copies of a candidate must be allowed before reusing the single-copy argument. The eventual quasipolynomial theorem by itself gives no comparison between consecutive residue classes.

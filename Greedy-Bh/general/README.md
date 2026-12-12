@@ -16,7 +16,7 @@ $$
 \end{cases}
 $$
 
-Each of the five classes in $S$ leads to a smaller value at the next order for all sufficiently large orders. The drop is asymptotic to $(2/1125)h^6$. Thus the lower density of strict decreases is at least $1/6$. The period of the leading coefficient is exactly 30. This constrains any eventual quasipolynomial period, which could be larger. The result leaves the sign between consecutive orders of the same leading coefficient undetermined.
+Each of the five classes in $S$ leads to a smaller value at the next order for all sufficiently large orders. The drop is asymptotic to $(2/1125)h^6$. Thus the lower density of strict decreases is at least $1/6$. The period of the leading coefficient is exactly 30. The separate [exact formula](../seventh/README.md) gives least period 300 and classifies the remaining steps. That result uses a different covering computation.
 
 ## Why the leading coefficient changes
 

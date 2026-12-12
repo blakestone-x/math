@@ -7,6 +7,8 @@
 
 ## Four answers
 
+**Attribution correction, 12 December 2026.** [Bhattacharjee, §9](https://www.preprints.org/manuscript/202611.3101/v1) reports earlier results on all four questions. [Trureturing](https://www.trureturing.org/knowledge/node/ff5ea1a05b46a0b17b128836ec5e6674de2be2c9e143db87025e36ebd24f4e90/) gives a separate degree-ten certificate for the negative Stieltjes answer. We withdraw any implication of priority for Shankar 9.1, 9.2, 9.4 and 9.5.
+
 The source is Umesh Shankar, [*Avoiding patterns with three distinct letters in Canon permutations*](https://arxiv.org/abs/2608.30002), using the numbering of the text with conjectures in §9. Consider words with $k$ copies of each of $1,2,3$ and with prefix counts weakly decreasing in letter order. Write $Q_k$ for the count avoiding $321$ as a subsequence and $B_k$ for the count in which all ones precede all threes. Take $Q_0=B_0=1$.
 
 | Claim | Answer | Argument |
@@ -62,4 +64,4 @@ To rebuild the paper, run `pdflatex proof.tex` twice in a TeX Live installation 
 
 ## Scope and follow-up
 
-The formulas for the two sequences are prior work. A literature search using the author, title, conjecture numbers, rectangular-poset formulation and numerical terms found no earlier resolution of these four questions. Priority, formal verification and independent human review are unconfirmed. One next question is whether the descent counts in the $321$-avoiding class are log-concave for every $k$ (Shankar 9.3). Neither the univariate asymptotic nor the negative Hankel forms decide this.
+The [new work on 9.3](log-concavity/README.md) studies log-concavity after binomial normalization. It covers every sufficiently large row and explicit finite ranges. The all-row question remains open here. The manuscripts in this project await independent review.

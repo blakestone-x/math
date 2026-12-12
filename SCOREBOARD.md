@@ -2,6 +2,18 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## [Seventh-term decreases · 12 December 2026 · Checkpoint 07](notes/Big-Math-Research-2026-12-12-07.md)
+
+| Question | Proposed answer | Verification and scope |
+|---|---|---|
+| [Greedy Sidon monotonicity](Greedy-Bh/seventh/README.md) | False. Column seven drops by 18,415,540,476 from 245 to 246. | Two direct calculations through order 246 and a separate solver replay for the critical pair. |
+| [Entire seventh column](Greedy-Bh/seventh/formula/arithmetic.md) | Least period 300 from 92. No ties. Drops have density $1/6$. | 300 infinite progressions, exact integer coverage and admissibility checks using the fifth- and sixth-term formulas. [Lattice explanation](Greedy-Bh/general/README.md) |
+| [Cyclic Sidon sets and bases](Greedy-Bh/cyclic/README.md) | Same optimal leading constants under simultaneous generator conditions. | Analytic proof with quantitative error. Unrestricted Sidon leading term reported earlier. |
+| [Total transmission irregularity](Tree-transmission/irregularity/README.md) | Central tripod maximizes over nonpaths from nine vertices. Ties in this range only at 10 and 14. | 956 gaps checked twice, analytic proof from order 64. Project follow-up. |
+| [Shankar 9.3](Shankar-lattice-words/log-concavity/README.md) | Partial. Ultra-log-concavity eventually, at the first 34 interior positions and through row 164. | No explicit global cutoff. [Earlier answers to 9.1, 9.2, 9.4 and 9.5](Shankar-lattice-words/README.md) credited. |
+
+These manuscripts await independent review. The entries do not change the historical release counts.
+
 ## [Sharper first dimensional departure · 12 December 2026](notes/Dimension-onset-132879-2026-12-12.md)
 
 | Question | Result and scope | Verification or remaining gap |
@@ -25,8 +37,8 @@ These are internally checked proof proposals. The finite and asymptotic argument
 | [Nathanson 15](Sidon-perturbations/README.md) | Yes, algebraically independent choices meet all positive tolerances simultaneously. | Characteristic zero, nontrivial absolute value. Borel rule in complete separable fields. |
 | [Nathanson 16 and O'Bryant 9](Greedy-Bh/README.md) | Fifth positive term for every $h$. Eventual quasipolynomiality of degree $k-1$ for every fixed $k\ge1$. | Exact integer elimination and a Z3 audit for the formula. The general proof uses parametric Presburger arithmetic. |
 | [Sixth term, A369819](Greedy-Bh/sixth/README.md) | Quintics with least period 30 and sharp threshold 11. Strict increase. [No period works from five](Greedy-Bh/sixth/threshold.md). | Two solvers and a standard-library replay, plus an independent check of the proposed term. |
-| [Shankar 9.1 and 9.4](Shankar-lattice-words/real-roots.pdf) | Real-rooted for all $k$. Three compatible Dyck paths for the other class. | Sign certificate below degree 12 and a general sign argument above. Explicit inverse for the paths. |
-| [Shankar 9.2 and 9.5](Shankar-lattice-words/proof.pdf) | $Q(z)$ transcendental. $B$ is Stieltjes, $Q$ fails even the Hamburger condition. | Exact negative square, beta mixture and asymptotic $Q_k\sim2\cdot8^k/(\pi k)$. |
+| Prior work · [Shankar 9.1 and 9.4](Shankar-lattice-words/real-roots.pdf) | Real-rooted for all $k$. Three compatible Dyck paths for the other class. | Sign certificate below degree 12 and a general sign argument above. Explicit inverse for the paths. |
+| Prior work · [Shankar 9.2 and 9.5](Shankar-lattice-words/proof.pdf) | $Q(z)$ transcendental. $B$ is Stieltjes, $Q$ fails even the Hamburger condition. | Exact negative square, beta mixture and asymptotic $Q_k\sim2\cdot8^k/(\pi k)$. |
 | [Trees](Tree-transmission/README.md) | Sharp nonpath transmission gaps. Unique runner-up for the hitting time index. Every nontrivial pendant-path merge increases it. | Two recurrences through order 51, then analytic proof. Prior path comparison credited. |
 | [Eulerian clause of Mao–Wang 4.1](Eulerian-matrix-powers/all-degrees/README.md) | Every positive-degree row has one simple zero at zero and $n-1$ distinct negative roots. | Earlier claim by Xie. Two checks through 400, analytic proof from 400. |
 | [A242704](A242704/README.md) and [A245281, A369293, A369294](Greedy-common-factors/README.md) | Four affirmative permutation proofs, with a prime successor theorem and extensions to other bases and finite fields. | Independent prefix reproduction for the prime theorem. The permutation proofs themselves are analytic or combinatorial. |

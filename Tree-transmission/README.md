@@ -62,4 +62,4 @@ python3 identities.py
 
 Compile each manuscript twice with pdfLaTeX to resolve references.
 
-**Next question.** What is the exact second maximum of total transmission irregularity itself? The path bound and the separate second maximum for hitting times do not determine it.
+**Follow-up.** The [second-largest total transmission irregularity](irregularity/README.md) is now determined in a separate proof proposal. It also gives a simultaneous bound for every nonnegative weighted sum of the tail differences.

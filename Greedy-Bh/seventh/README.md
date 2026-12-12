@@ -17,7 +17,7 @@
 
 ## Check just the counterexample
 
-Run from this directory with a C++17 compiler. The [direct generator](prefix.cpp) takes no numerical input. It starts with 0 and 1 and computes all remaining terms in each row.
+Run `bash replay.sh --pair` from this directory with a C++17 compiler, or use the commands below. The [replay script](replay.sh) with no arguments checks the finite prefix, all progressions and the calculator. The earlier formula proofs and the optional Z3 audit have their own replay instructions. The [direct generator](prefix.cpp) takes no numerical input. It starts with 0 and 1 and computes all remaining terms in each row.
 
 ~~~sh
 g++ -O3 -std=c++17 prefix.cpp -o /tmp/sidon-prefix
