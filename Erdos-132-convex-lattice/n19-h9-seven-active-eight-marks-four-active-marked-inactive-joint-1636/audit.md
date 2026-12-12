@@ -1,0 +1,2 @@
+# Independent internal audit
+The frozen hashes matched. The referee independently rederived the shared-vertex trapezoids, signs of δ and η, angular cutoff, width and rank clips, nested subdivision, and double support coverage. Cold optimized C++20 and scan replays on modes 10–11 matched the committed receipt, with no open leaves. The related seven-endpoint transfer applies independently of the hull size.
