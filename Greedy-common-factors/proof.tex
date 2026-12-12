@@ -1,0 +1,187 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Greedy permutations with a common factor},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Number theory}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+\begin{document}
+\sect{Greedy permutations \enspace /\enspace OEIS A245281}{A common factor and a common digit}
+
+Michel Lagneau's \href{https://oeis.org/A245281}{A245281} starts at $2$.
+Each next term is the least unused positive integer sharing both a decimal
+digit and a factor greater than one with the previous term.
+Robert Israel asked in 2014 whether it visits every integer at least two.
+We prove that it does, with a bound on the waiting time.
+
+Fix a base $b\ge2$ and block length $r\ge1$. Put $D=\max(2,b^{r-1})$.
+Use the same rule on the integers at least $D$, starting at $D$,
+with a digit replaced by a contiguous block of $r$ digits in the usual
+base-$b$ representation. The process always continues. Appending enough
+zeros to the current term gives an unused legal choice.
+
+\boxtext{\textbf{Theorem 1.} The sequence permutes the integers $v\ge D$.
+Each $v$ appears by position $(8b^{3r+2}v^2)^3+1$.
+In particular, $b=10$ and $r=1$ answer Israel's question.}
+
+\sub{1. If a value is missing, even terms are scarce}
+Fix $v\ge D$ absent from a prefix of length $n$. Let $q$ be a prime factor
+of $v$ and let $U$ be its first $r$ digits. In this prefix, at most $v$ terms
+are divisible by $q$ and contain $U$. After any such term except the last
+term of the prefix, $v$ is available, so the chosen successor is below $v$.
+All these successors are distinct.
+
+For every possible leading block $V$ of length $r$, consider all numbers
+beginning with the concatenation $UV$ and ending with exactly $s$ more
+digits, where $s$ is least with $b^s\ge2v(v+1)$. They form an interval of
+$b^s$ consecutive integers, containing at least $v+1$ multiples of $2q$.
+At least one of these multiples is absent from the prefix. It is below
+\[
+ b^{2r+s}\le 2b^{2r+1}v(v+1)\le B,\qquad B=3b^{2r+1}v^2 .
+\]
+It is available after every even term beginning with $V$. Thus every
+even term in the prefix, except possibly its last term, has a successor
+below $B$. Since all these successors are distinct, there are at most $B$
+even terms in total.
+
+\sub{2. Bounding each transition}
+For consecutive terms $x,y$ in this prefix, let $p$ be the smallest prime
+factor of $x$. We claim
+\[
+ y\le Cp,\qquad C=8b^{3r+2}v^2 . \tag{1}
+\]
+Put $h=\lfloor\log_b y\rfloor$. If $h<r$, this is immediate.
+Otherwise all $h$-digit numbers starting with the leading block of $x$
+are below $y$. The interval contains at least
+$\lfloor b^{h-r}/(2p)\rfloor$ multiples of $2p$. Each is legal after $x$
+apart from prior use, so all have occurred. Thus $b^{h-r}<2p(B+1)$.
+Now $y<b^{h+1}<2pb^{r+1}(B+1)\le Cp$.
+
+\newpage
+\sect{Growth and permutation \enspace /\enspace OEIS A245281}{Why prime predecessors cause no gap}
+Let $R$ be the largest term of the same prefix.
+If $R$ is one of its first two terms, then $R\le CD\le C^3$
+by (1). Otherwise take consecutive terms $x,y,R$. If $y$ is composite,
+its smallest prime factor is at most $\sqrt{y}$. Consequently
+\[
+ R\le C\sqrt y\le C\sqrt R,\qquad R\le C^2 .
+\]
+If $y$ is prime, it divides $x$ by the common-factor rule.
+As $x\ne y$, the smallest prime factor of $x$ is at most $x/y$.
+Equation (1) on the two transitions gives
+\[
+ y\le Cx/y,\qquad R\le Cy,
+ \qquad R^2\le C^3 x\le C^3 R .
+\]
+Thus $R\le C^3$ in every case. The distinct positive terms of the prefix
+give $n\le R$. The prefix of length $C^3+1$ must contain $v$.\hfill$\square$
+
+\sub{3. Two permutation questions using polynomial factors}
+R\'emy Sigrist asked the following questions in 2024.
+Encode the integer $\sum_i c_i2^i$ by the polynomial $\sum_i c_iX^i$
+over $\mathbb F_2$. This gives the polynomial gcd convention of
+\href{https://oeis.org/A091255}{A091255}. A common factor now means
+a nonconstant polynomial dividing both polynomials.
+
+\begin{itemize}
+\item \href{https://oeis.org/A369293}{A369293} starts with $1,2$.
+Thereafter each term is the least unused positive integer sharing a
+polynomial factor with its predecessor.
+\item \href{https://oeis.org/A369294}{A369294} starts with $1,2,3$.
+The next term must share a polynomial factor with the term two places
+back and be coprime to the preceding term. Take the least unused positive
+integer with those properties.
+\end{itemize}
+
+\boxtext{\textbf{Theorem 2.} Both sequences permute the positive integers.
+More generally, use all monic polynomials over any finite field,
+ordered by nondecreasing degree with arbitrary tie-breaking. Begin
+the first rule with $1,A$ and the second with $1,A,B$, where $A,B$
+are nonconstant monic polynomials and $\gcd(A,B)=1$.
+Each rule lists all monic polynomials exactly once.}
+
+\lead{Prior work}
+The ordinary integer precedents are Lagarias, Rains and Sloane,
+\href{https://arxiv.org/abs/math/0204011}{\emph{The EKG Sequence}},
+and Applegate, Havermann, Selcoe, Shevelev, Sloane and Zumkeller,
+\href{https://arxiv.org/abs/1501.01669}{\emph{The Yellowstone Permutation}}.
+Our proof adapts the latter paper's Theorem 1, especially its replacement
+of a new prime by a large power of a fixed prime.
+Strict comparison of degrees makes the argument independent of the
+order within each degree.
+
+\newpage
+\sect{Polynomial divisibility \enspace /\enspace OEIS A369293 and A369294}{A single argument for both rules}
+
+Work over the given finite field and write $F_i$ for the terms.
+Call the term with which a factor must be shared the \emph{required term}.
+It is $F_{n-1}$ for the first rule and $F_{n-2}$ for the second when
+choosing $F_n$. For the second rule, call $F_{n-1}$ the \emph{excluded term}.
+It is coprime to the required term by the seed condition and the rule.
+
+\sub{4. Irreducibles divide infinitely many terms}
+Choose a monic irreducible $P$ dividing the required term.
+Multiply $P$ by an irreducible not previously present as a factor.
+Their product is unused and obeys the constraints. Such fresh irreducibles
+always exist, since any irreducible factor of one plus the product of a
+finite nonempty list of monic irreducibles is outside that list.
+The process is infinite. As each bounded degree permits only finitely
+many polynomials, $\deg F_n\to\infty$.
+
+Infinitely many distinct irreducibles must occur as factors.
+Otherwise fix $Q$ outside the finite set of occurring factors. At every
+step after the seed, $PQ$ as above would be available with uniformly
+bounded degree. This contradicts $\deg F_n\to\infty$.
+
+Suppose a given monic irreducible $H$ divides only finitely many terms.
+Choose $e\ge1$ so that $H^e$ divides none. Among the occurring factors,
+take $Q$ of degree greater than $e\deg H$ whose first occurrence
+is sufficiently late that the selection is beyond the seed and, for the
+second rule, the excluded term has no factor $H$.
+
+Write $F_n=GQ$ at that first occurrence. Since $Q$ was absent from
+the required term, $G$ still shares a factor with it. For the second
+rule $G$ is also coprime to the excluded term. Thus $GH^e$ satisfies
+all conditions, is unused and has strictly smaller degree than $GQ$.
+This contradicts greediness. Every monic irreducible therefore divides
+infinitely many terms.
+
+\sub{5. From factors to all values}
+For either rule every irreducible $H$ occurs as a term. If missing, it
+would be available whenever the required term is divisible by $H$.
+The excluded term, if present, is then coprime to $H$.
+Only finitely many distinct choices precede $H$, a contradiction.
+
+Suppose a nonconstant $K$ is omitted. Infinitely many terms share a
+factor with $K$, by applying Section 4 to any irreducible divisor of $K$.
+This already contradicts the first rule. For the second rule there are
+also infinitely many terms coprime to $K$, since all irreducibles occur.
+Hence infinitely often $F_i$ shares a factor with $K$ and $F_{i+1}$
+is coprime to $K$. At each such transition $K$ is available for
+$F_{i+2}$, another contradiction. The unit $1$ is in the seed.
+
+For the binary encoding, increasing integer order respects degree,
+and the polynomials for $2,3$ are $X,X+1$. This gives both stated
+permutations.\hfill$\square$
+\end{document}
