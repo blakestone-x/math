@@ -1,0 +1,496 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={The exact transmission gap below the path},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Graph theory}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\sq}[1]{\sigma(#1)}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gap}{\Gamma}
+\begin{document}
+\sect{01 / Result and provenance}{The exact transmission gap below the path}
+
+The transmission $t(v)$ of a vertex of a tree $T$ is the sum of its distances to
+all vertices. Write $t_1\le\cdots\le t_n$ with multiplicity and set
+\[
+ D_k(T)=\sum_{i=1}^k (t_{n+1-i}-t_i),\quad
+ m=\floor{n/2},\qquad 1\le k\le m.
+\]
+Let $\sq{x}=\floor{x^2/4}$, $c=\sq{k}$, $d=\sq{n-k}$, $u=\floor{k/2}$,
+and let $\eps=1$ if $n,k$ have the same parity and $0$ otherwise.
+
+\boxtext{\textbf{Theorem.}
+For every $n\ge7$ and $2\le k\le m$,
+\[
+ D_k(P_n)=(n-k)c+kd,\qquad
+ \max_{T\not\cong P_n}D_k(T)=D_k(P_n)-\min\{n-6,\ c+\eps u\}.
+\]
+The maximum on the right is over $n$-vertex trees. In particular, each one
+of these indices singles out the path. For large $n$ the two terms arise
+from attaching one leaf near the end or at the center of a path.}
+
+\sub{The question and the earlier answer}
+Tamura, Palacios and Petojevi\'c \cite{TPP} ask in Conjecture 7.2 whether
+$D_k(P_n)$ is an upper bound. They establish $k=1,2$, including uniqueness
+at $k=2$, and check through order 15. Their Theorem 6.2 and Proposition 7.1
+explain why the inequalities imply path maximality and uniqueness for both
+the hitting-time asymmetry index (Conjecture 7.1) and the hitting time index
+on trees.
+
+The trureturing project \cite{TT} already reports a proof of Conjecture 7.2.
+Its dossier describes a clipped charge at a centroid and a comparison of
+charges per vertex along arms. We use the same centering and threshold idea.
+Our argument assigns three possible labels, removes branches of nonpositive
+total label, and computes the loss from a fork. The contribution proposed
+here is the sharp second maximum. We do not claim priority for the path
+comparison or its consequences, or certification by the earlier Lean work.
+
+\sub{Scope and proof status}
+For $k=1$ there is an elementary description of ties on page 2. At $k\ge2$
+the only smaller orders to consider are $4,5,6$. For $k=2$ their nonpath
+gaps are $2,1,2$, respectively, and at $(6,3)$ the gap is zero.
+The two nonpath ties there have three arms of lengths $1,1,3$ and $1,2,2$.
+The other nonpaths of order six are the star, the tree with two adjacent
+degree-three vertices and the tree with arms $1,1,1,2$.
+
+Pages 2--3 prove the comparison for all orders. Pages 4--7 prove the sharp
+gap for $n\ge52$. Page 8 gives the exact finite recurrence used through
+$n=51$ and the references. This is a computer-assisted proof proposal
+for independent review.
+
+
+\newpage
+\sect{02 / A signed optimization}{Each edge contributes a single product}
+
+Choose a vertex minimizing transmission. Across an edge directed away
+from it, let $s$ be the order of the component beyond the edge. Moving
+along it decreases $s$ distances by one and increases $n-s$ distances by one.
+Thus transmission increases by $n-2s$. At the chosen root all child
+components have order at most $m$, and this remains true farther out.
+Conversely any such root minimizes transmission. Write $h(v)$ for the
+transmission minus its minimum.
+
+\lead{Labels}
+Assign labels $w(v)\in\{-1,0,1\}$ with $k$ of each nonzero sign.
+The maximum of $\sum_v w(v)h(v)$ is $D_k(T)$, by sorting.
+We may choose a maximizing assignment with the root negative.
+Charge a vertex of label $-,0,+$ a fixed cost $0,c,c+d$, respectively.
+The resulting deficit is
+\[
+ Q=\sum_v \bigl(\mathrm{cost}(w(v))-w(v)h(v)\bigr)
+    =(n-k)c+kd-\sum_v w(v)h(v).
+\]
+The smallest possible individual charge without label quotas is
+$g(h)=\min\{h,c,c+d-h\}$.
+
+\lead{Branches}
+A branch of size $s\le m$ is a rooted tree with an incoming edge from
+a base of height zero. Use the same increments $n-2j$ for each edge with
+$j$ vertices below it, including the incoming edge. The ambient $n,k$
+stay fixed under deletions. Allow arbitrary labels and use $Q$ also for
+the sum of charges in a branch. If an edge has $j$ vertices of total label
+$p$ below it, its contribution to $\sum wh$ is
+\[
+                         (n-2j)p. \tag{1}
+\]
+This follows by summing increments over descendants. At a centroid with
+negative label the full deficit is the sum of the branch deficits.
+
+\lead{The path}
+A chain of length $s$ has successive heights $H_s(i)=i(n-2s+i-1)$
+for $1\le i\le s$. In particular the $m$-chain has heights $i^2$ for
+odd $n$, and $i(i-1)$ for even $n$. For even $n$ the $(m-1)$-chain has
+the same list with its initial zero removed. The path has two such lists,
+with an extra central zero when $n$ is odd.
+
+For $k=1$ the largest height is at most
+$\sum_{j=1}^{m}(n-2j)=\sigma(n-1)$, since component sizes along
+a route decrease strictly. Equality requires every
+size $1,\ldots,\floor{(n-1)/2}$ on that route. For $n\ge3$ there is
+equality exactly when some centroid has a chain branch of that length.
+Indeed, any initial zero increment can be removed by starting at the next
+centroid. Consecutive sizes differing by one leave no side branches.
+There is only one tree at $n=2$.
+
+\lead{Two deletion rules}
+If a branch has total label $p\le0$, its deficit dominates the sum for
+its child branches reset to base zero, by (1) and the nonnegative cost
+of the removed root. If instead $p>0$, take any proper descendant branch
+of total label $q\le0$ with every strict ancestor of positive subtree
+total. Removing it, with its $x$ vertices, gives
+\[
+     Q\ \ge\ Q_{\rm removed}+Q_{\rm remaining}+2x. \tag{2}
+\]
+Indeed each strict ancestor edge of old size $j$ and total $p'>0$
+gains $2xp'-(n-2j+2x)q\ge2x$ in (1). There is at least one such edge.
+
+\newpage
+\sect{03 / Merging and extending chains}{The comparison at all orders}
+
+For a chain of length $s$ with $a$ positives and $b$ negatives, sorting
+puts negatives first and positives last. Its maximum signed height is
+\[
+ F(s,a,b)=a s(n-s-1)-\sum_{i=0}^{a-1} i(n-1-i)
+              -\sum_{i=1}^b i(n-2s+i-1).
+\]
+This uses $H_s(s-i)=s(n-s-1)-i(n-1-i)$. Set
+$C(s,a,b)=d a+c(s-b)-F(s,a,b)$, its least deficit.
+
+\lead{Merge identity}
+Consider two child chains of sizes $x=2b+p+r$, $y=2e+q+t$,
+with negative counts $b,e$, totals $p,q\ge1$ and neutral
+counts $r,t$. Put $\ell=n-2(x+y)-2\ge0$. Replacing them by one sorted
+chain improves the signed height by at least
+\begin{align*}
+ E&= F(x+y,b+p+e+q,b+e)-F(x,b+p,b)-F(y,e+q,e)\\
+ &= \ell(2be+2bq+2ep+bt+er+pq+pt+qr)\\
+ &\quad+2be(b+e+r+t+2)+2bq(b+r+1)+2ep(e+t+1)\\
+ &\quad+bt(b+t+2)+er(e+r+2)+pt(t+1)+qr(r+1).
+ \tag{3}
+\end{align*}
+The identity follows by expanding the two elementary sums in $F$.
+The parent sees the same size and total label. Thus if all
+proper descendant subtrees have positive total, one can work upwards,
+merging child chains and sorting their parent into the chain at each step.
+This never increases the deficit. Child sizes sum to at most $m-1$.
+
+\lead{Completing a chain}
+For equal counts, $F(s,a,a)=a(s-a)(n-s)$, and expansion gives
+\[
+ C(s,a,a)=(s-a)\sq{k-2a}+a\sq{n-k-2s+2a}. \tag{4}
+\]
+This uses $\sq{z-2j}=\sq{z}-jz+j^2$. For $p=a-b>0$ and $s<m$,
+prepending one negative label decreases $C$ by
+$(p-1)(n-2s-2)\ge0$. Stop at equal counts or size $m$.
+For an $m$-chain the choice $a=b=u$ attains $g$ at every vertex.
+The first $u$ heights are at most $c$, the last $u$ at least $d$,
+and the intervening heights are in $[c,d]$, by the two lists on page 2.
+Formula (4) gives zero. Hence all $m$-chain deficits are nonnegative.
+
+\lead{Conclusion}
+Induct on branch size. For nonpositive total use the first deletion rule.
+For positive total, if a proper nonpositive subtree occurs choose one
+nearest the root and apply (2). Otherwise merge and complete the chain.
+This proves $Q\ge0$ for every branch. On the path the two lists above
+therefore have total $g$-charge zero. The $k$ lowest entries are at most
+$c$, the $k$ highest at least $d$, with all others in $[c,d]$, as the
+same formulas show (ties may be assigned either way). Thus
+$D_k(P_n)=(n-k)c+kd$.
+
+
+\newpage
+\sect{04 / Estimates for short branches}{How much deficit can a small branch save?}
+
+For the remainder of the analytic gap proof let $n\ge52$, $2\le k\le m$, and
+\[
+               \gap=\min(n-6,c+\eps u).
+\]
+In particular $\gap\le2c$, since $u\ge1$ and $c\ge u^2$.
+All estimates below allow arbitrary labels on an individual branch.
+
+\lead{A bound at every size}
+Every branch of size $s$ satisfies
+\[
+              Q\ge \min(sc,n-2s-4). \tag{5}
+\]
+Induct on size. If total label $p<0$, the incoming edge alone adds at
+least $n-2s$ to the deficit beyond the child deficits, which are
+nonnegative. For $p\ge0$, if there is a proper nonpositive subtree,
+choose one nearest the root and detach it. The proof of (2) still gives
+a nonnegative gain even if the root has total zero. Adding the two
+inductive bounds suffices. In fact if $n-2s-4>0$, each of the
+two smaller branches has a bound at least the minimum of its own size
+times $c$ and $n-2s-4$.
+
+Otherwise merge to a chain. The result is immediate for $s=m$.
+If $p\ge2$, a single extension saves at least $n-2s-2$. If $p=0,1$,
+reach equal counts at $v=s+p$. With no positives the chain was all
+neutral. With $a\ge1$ positives, (4) and $\sigma(z)\ge z-1$ on integers
+give $C(v,a,a)\ge n-2v-2\ge n-2s-4$, since both coefficients in (4)
+are positive. This proves (5).
+
+\lead{Small branches}
+For $1\le s\le(n-1)/3$, the deficit is at least $\gap$ except possibly
+for a single neutral vertex, whose deficit is $c$.
+At size one the other deficits are $n-2$ and $c+d-(n-2)$, both sufficient
+since $d\ge\sq{m}\ge2n$ for $n\ge52$.
+
+Induct on $s$. For a nonpositive total delete the root. Either a child
+already costs $\gap$ or all children are neutral singletons. In the
+latter case two children suffice. With just one such child, the root
+must be neutral or negative and contributes at least $\min(c,n-2s)$
+with $s=2$. For positive total, deletion by (2) also suffices, since the
+two pieces each cost at least $\min(c,\gap)$.
+
+It remains to handle a chain after merging, with total $p>0$. If $p\ge3$,
+two extensions save at least $3(n-2s-2)-2\ge n-6$. For $p=1,2$, extend
+to equal counts at $v=s+p\le(n-1)/3+2$. Put $X=k-2a$,
+$Y=n-k-2v+2a$, so $X+Y=n-2v$. Then
+\[
+       C(v,a,a)\ge a(\sq X+\sq Y)
+               \ge a\bigl((n-2v)^2/8-1\bigr). \tag{6}
+\]
+Here $v-a\ge a\ge1$. The expression in parentheses is at least
+$((n-10)/3)^2/8-1$, which exceeds $15$ and $(n-6)/3$ for $n\ge52$.
+This handles $a\ge3$ or $k\le7$. If $a\le2$, $k\ge8$, then
+$\sq X\ge4$. For $v\ge n/4+2$, $4(v-a)\ge n$ suffices.
+Otherwise (6) gives at least $(n/2-4)^2/8-1\ge n-6$.
+
+
+\newpage
+\sect{05 / The loss at a fork}{Only one extra leaf can remain}
+
+\lead{Positive splits}
+Suppose all proper descendant subtrees of a branch have positive total.
+If the branch is not a chain, then $Q\ge n-6$. To see this, choose a
+merge (3), and put $z=x+y$. Its coefficient of $\ell$ is at least
+$z-1$, since $pq\ge p+q-1$ and $p,q\ge1$.
+For $\ell\ge2$ this gives the assertion, as
+\[
+ \ell(z-1)-(n-6)=(\ell-2)(z-2)\ge0.
+\]
+Every later merge and sort is nonworsening and the final chain has
+nonnegative deficit.
+
+When $\ell<2$ we necessarily have $z=m-1$. This is the last merge,
+at the root of an $m$-vertex branch. Let $A$ be the number of positives
+in the two merged chains, and put $Z=m-1-A=b+r+e+t$.
+From (3), using $2bq(b+r+1)+qr(r+1)\ge (b+r)(b+r+1)$
+and the analogous inequality with $e,t$, we obtain
+\[
+ E\ge (b+r)(b+r+1)+(e+t)(e+t+1)\ge Z^2/2+Z .
+\]
+If $A\le\lceil m/2\rceil+2$, then $Z\ge\floor{m/2}-3$ and
+$Z^2/2+Z\ge2m-5\ge n-6$ for $m\ge26$.
+
+Otherwise sort also the root into the final $m$-chain.
+With $M=\floor{m/2}$, its positive suffix covers positions
+$M-2,M-1,M$. At position $j$ the excess charge of a positive over
+$g(H_m(j))$ is at least $d-H_m(j)\ge M^2-j^2$. These three excesses
+add to at least $6M-5\ge n-6$. The sum of the pointwise minima on this
+chain is zero, proving the claim also in this case.
+
+\lead{Shape of a branch with $Q<\gap$}
+It is either a chain, or a chain with one additional neutral leaf.
+In the latter case $Q\ge c$.
+We prove this by induction. When the total is nonpositive, delete the
+root. With at most one child this gives the assertion by induction.
+With two or more children, all except possibly the largest have size at
+most $(n-1)/3$. Hence all except possibly one must be neutral singletons.
+There can be only one such singleton, since $2c\ge\gap$, and the other
+child must be a chain by induction.
+
+If the total is positive, a nonchain must have a proper nonpositive
+subtree by the positive split estimate. Detach the nearest one,
+of size $x$. By (2) and (5) its removal saves at least
+$\min(xc+2x,n-4)$. Thus $x=1$, and the removed vertex is neutral
+by the small branch estimate. The remainder has deficit less than
+$\gap-c\le c$ and so is a chain. This proves the shape assertion.
+
+\lead{Global shape}
+Choose optimal labels and a negative centroid. If the total deficit is
+below $\gap$, at most two branches can have size above $(n-1)/3$.
+All others are neutral singletons. Since each branch has size at most
+$m$, there are at least two branches, and we can afford only one extra
+leaf. Thus a nonpath below the proposed gap must consist of two chains
+from the centroid and one extra neutral leaf attached to their union.
+
+
+\newpage
+\sect{06 / The last possible exception}{Moving a neutral leaf along the arm}
+
+Let the two chains have lengths $r,t$, and attach the extra neutral leaf
+at distance $i$ from the centroid on the $r$-chain, allowing $i=0$.
+Then $r+t=n-2$, $t\le m$, and $r\le m-1$. When $i=0$ simply choose
+the shorter chain first. If $n,k$ have different parities, the extra
+leaf already forces deficit at least $c\ge\gap$ by the shape estimates,
+ending the proof. Assume therefore that they have the same parity.
+
+Let the first arm carry $a$ positives and $b$ negatives. The second has
+$k-a$ and $k-1-b$, since the centroid is negative. On either arm the
+heights are nondecreasing, so sort the labels on each separately.
+Relative to attaching at the centroid, the $j$th height on the first arm
+drops by $2\min(i,j)$, by (1). The other arm is unchanged.
+Thus the deficit is at least
+\[
+ c+C(r,a,b)+C(t,k-a,k-1-b)-z(z+1),\qquad z=\max(0,b-a).
+ \tag{7}
+\]
+Indeed the change from the two chain terms is twice the sum, over
+$1\le h\le i$, of the label total on the suffix beginning at $h$.
+While deleting negatives that total rises by one per step from $a-b$,
+and it stays nonnegative after those negatives. Its negative terms can
+therefore sum to no less than $-z(z+1)/2$.
+
+\lead{Completing the estimate}
+Put $A=a-u$, $B=b-u$ and $v=m-u$. The following are the two chain
+terms in (7) added together, with $u$ subtracted. They follow by
+substituting the elementary sums on page 3.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$n$ & $(r,t)$ & $C(r,a,b)+C(t,k-a,k-1-b)-u$\\
+\midrule
+$2m$ & $(m-1,m-1)$ & $2vA^2+(2u+1)B(B+1)$\\[3pt]
+$2m$ & $(m-2,m)$ & $2vA^2+2A+(B+1)((2u+1)B+4u)$\\[3pt]
+$2m+1$ & $(m-1,m)$ & $2vA(A-1)+A+(2u+1)B(B+1)+B^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In each line the $A$-terms are at least $2A(A-1)$ for integer $A$,
+since $v\ge3$. The $B$-terms are at least $2B_+(B_++1)$, where
+$B_+=\max(B,0)$. In the middle line both factors have the same
+weak sign at every negative integer $B$. Finally,
+\[
+        2A(A-1)+2B_+(B_++1)\ge z(z+1).
+\]
+If $B_+-A\ge0$, subtract $(B_+-A)(B_+-A+1)$ from the left to get
+$(A+B_+)^2+B_+-A\ge0$. Otherwise $z=0$. This proves that (7)
+is at least $c+u$, contradicting $Q<\gap$. The nonpath lower bound on
+the deficit follows.
+
+
+\newpage
+\sect{07 / Attainment}{Two ways to fall just below the path}
+
+Continue to assume $n\ge52$. A tripod is the tree formed by identifying
+an endpoint of each of three otherwise disjoint paths, with lengths
+measured in edges. We give explicit quota-respecting labelings. Since
+$D_k$ maximizes the signed height over labelings, attaining the required
+signed height suffices.
+
+\sub{A leaf near the end}
+If $n-6\le c+\eps u$, then $k\ge4$. Start with the $n$-vertex path
+and a centroid. Detach an endpoint and reattach it to the vertex two
+edges from its old position. The result is the tripod
+\[
+                            (1,1,n-3).
+\]
+Only the heights of the last two vertices on that arm change, since
+the component sizes up to their attachment vertex stay
+fixed. Both were positive in an optimal path labeling, since the four
+vertices nearest the two ends have the four largest transmissions.
+The total of their two heights drops by
+\[
+ \underbrace{2(n-4)+(n-2)}_{\text{old increments}}
+         -\underbrace{2(n-2)}_{\text{new increments}}=n-6.
+\]
+Keeping the same labels realizes the claimed deficit.
+
+\sub{A leaf at the center}
+If $c+\eps u\le n-6$, then $k\le m-2$, since
+$\sq{m-1}>n-6$ for $m\ge26$. Use the tripod
+\[
+                      (1,m-1,n-m-1).
+\]
+Give its junction a negative label and the singleton leaf a neutral
+label. Put $r=m-1$, $t=n-m-1$. As before, put $a,b$ positive and
+negative labels on the first long arm and $k-a,k-1-b$ on the second,
+sorting on each arm. The following counts fit because $k\le m-2$.
+The last column is the sum of the two chain deficits from page 3.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$n$ & $k$ & $a$ & $b$ & $C(r,a,b)+C(t,k-a,k-1-b)$\\
+\midrule
+$2m$ & $2u$ & $u$ & $u$ & $u$\\
+$2m$ & $2u+1$ & $u$ & $u$ & $0$\\
+$2m+1$ & $2u$ & $u$ & $u-1$ & $0$\\
+$2m+1$ & $2u+1$ & $u$ & $u$ & $u$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Adding the neutral leaf's cost gives exactly $c+\eps u$.
+This proves sharpness in both regimes. No uniqueness assertion for
+the runner-up trees is needed. In particular, an extremizer for one
+index need not be extremal for another.
+
+
+\newpage
+\sect{08 / Finite part and sources}{An exact recurrence for every smaller order}
+
+For each fixed $4\le n\le51$ the supplied \texttt{check.cpp} computes
+the maxima for all $k$ together, using (1) without charge thresholds or
+structural pruning. Keep only counts of signs at most $m$ each, as
+larger counts cannot enter a feasible final assignment. The state for
+a rooted branch or a forest of branches stores
+\[
+  (s,a,b,L),\qquad L=\min(3,\text{number of terminal vertices}).
+\]
+The value is the greatest sum in (1) over edges of these branches,
+including their incoming edges. Terminal vertices have no children.
+The empty forest has counts and value zero.
+
+\lead{Step one}
+Form every branch of size $s\le m$ by adjoining a new parent to a
+forest of size $s-1$. Try each parent label, updating $a,b$ accordingly.
+Replace $L$ by $\max(1,L)$ and add $(n-2s)(a-b)$ using the updated
+counts. Keep the maximum for each state.
+
+\lead{Step two}
+Form every forest of size $s\le n-1$ by combining one branch of size
+$1\le j\le\min(m,s)$ with a forest of size $s-j$. Add the values and
+counts, capping $L$ at three. Run these two steps in increasing $s$,
+skipping step one above $m$.
+
+\lead{Final root}
+Attach a centroid with any label to a size $n-1$ forest. Retain equal
+updated sign counts $k$. The centroid has at least two children because
+$n-1>m$. Consequently $L=2$ means a path and $L=3$ means a nonpath.
+Every tree has such a centroid. Conversely all reconstructed trees have
+the required component sizes. Deleting the root or choosing one branch
+of a forest reverses the respective step, so induction proves coverage.
+Duplicate decompositions have no effect on maxima. The stored counts
+suffice because every later increment depends only on these counts and
+the new label or component sizes.
+
+All signed values have absolute value below $n^3$ by (1), within the
+range of the 32-bit signed integers used. The program checks both
+maxima and prints the deficits against the path in increasing $k$.
+The complete output is in \texttt{verification.txt}. This computation
+is used only through order 51.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{TPP}
+S.~Tamura, J.~L. Palacios and A.~Petojevi\'c,
+\emph{The Hitting Time Asymmetry Index of Graphs},
+\href{https://arxiv.org/abs/2612.03860v1}{arXiv:2612.03860v1},
+2 December 2026. See pp.\ 16--18 and 24.
+
+\bibitem{TT}
+trureturing,
+\href{https://www.trureturing.org/research/tamura-palacios-petojevic-conjecture-7-2/}{\emph{Tamura--Palacios--Petojevi\'c Conjecture 7.2}},
+release \texttt{db92dee74403}, consulted 12 December 2026.
+The dossier records \texttt{PathTransmission.tamura\_path\_maximum}
+and reports unfinished audits. We have not rerun that proof.
+\end{thebibliography}
+\endgroup
+\end{document}
+
