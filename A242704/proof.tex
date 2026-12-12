@@ -1,0 +1,246 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Digit sums, greedy multiples and the primes},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Number theory}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+\begin{document}
+\sect{Greedy sequences \enspace /\enspace OEIS A242704}{Digit sums, greedy multiples and the primes}
+
+Write $s_b(x)$ for the sum of the base-$b$ digits of a positive integer $x$.
+Start at $a_1=1$. After $a_i$, choose the least unused positive multiple
+of $s_b(a_i)$. This gives the lexicographically earliest infinite sequence
+with the required divisibilities and distinct positive terms. Indeed,
+every finite stage has infinitely many available multiples.
+
+\boxtext{\textbf{Theorem 1.} In every base $b\ge2$, the terms from the first multiple
+of $b-1$ onward are a permutation of the positive multiples of $b-1$.
+In particular, the binary sequence visits every positive integer once.}
+
+\boxtext{\textbf{Theorem 2.} In base two, the powers of two occur in increasing order.
+For every $m\ge0$, the term immediately following $2^m$ is $p_{m+1}$,
+where $p_1=2$, $p_2=3$, and so on.}
+
+The binary permutation question appears in Paul Tek's
+\href{https://oeis.org/A242704}{A242704} (2014). Michael De Vlieger's comment of
+3 February 2026 suggests that primes follow the powers of two.
+The index in that comment needs a shift with one-based primes. For example,
+$2^1$ is followed by $3=p_2$. The rows in other bases are due to
+M.~F. Hasler and Ali Sada, \href{https://oeis.org/A380488}{A380488}
+and \href{https://oeis.org/A380489}{A380489} (2025).
+
+\sub{1. A pair of complementary blocks}
+Put $c=b-1$. For $1\le u\le b^L$,
+\[
+ u(b^L-1)=(u-1)b^L+(b^L-u),\qquad s_b\big(u(b^L-1)\big)=cL. \tag{1}
+\]
+The last $L$ digits complement the preceding $L$ digits, padding with zeros.
+
+Take $L=b^r$ for arbitrarily large $r$. Let $a_i$ be the first term at
+least $b^{2L}$. It exists by distinctness. The preceding digit sum
+$d=s_b(a_{i-1})$ is at most $2cL<b^L$ for all large $r$.
+The smaller multiple $d(b^L-1)$ must have appeared earlier. By (1) it
+has digit sum $cL$. At the very next step, $cL$ is either already used
+or is selected. Thus the sequence contains $c b^r$ for every sufficiently
+large $r$.
+
+Each such term has digit sum $c$. If a positive multiple $z$ of $c$
+were omitted, the successors of infinitely many of these terms would be
+distinct positive integers below $z$. This is impossible. Finally, since
+$s_b(x)\equiv x\pmod c$, every term after a multiple of $c$ is itself
+a multiple of $c$. This proves Theorem 1.\hfill$\square$
+
+\lead{First multiple}
+The first multiple of $c$ occurs by position $c(2c-1)$.
+Until this event, each term $x$ is below $2c^2$, starting with $1$.
+Indeed such an $x$ has at most three digits, the coefficient of $b^2$
+being at most one. Its digit sum is at most $2c$ since the case $(1,c,c)$
+gives $2b^2-1$. As $c\nmid x$, its digit sum is at most $2c-1$.
+The next term is at most $c\,s_b(x)$ since that multiple is unused.
+This proves the bound by induction and distinctness, including the case $c=1$.
+
+\newpage
+\sect{Theorem 2 \enspace /\enspace Quantitative estimates}{Before the next power of two}
+
+From here on $b=2$. Write $w=s_2$ and $T_m$ for the index of $2^m$,
+which exists by Theorem 1. For each $m\ge19$, define
+\[
+ L=\min\{2^r: r\in\mathbb Z_{\ge0},\ 2^r\ge m\},
+ \qquad N=2L+5.
+\]
+In particular $L\ge32$ and $N\le4m+1$, since $L/2<m$.
+
+\sub{2. The terms up to position $T_m$ are below $2^N$}
+Let $i$ be the first index with $a_i\ge 2^N$, and put $d=w(a_{i-1})\le N$.
+By greediness the following multiples of $d$ all appear before position $i$:
+\[
+ 2^h u(2^L-1),\qquad 0\le h\le5,\quad
+ 1\le u<2^L,\quad u/d\text{ a positive odd integer}.
+\]
+Indeed, each is strictly less than $2^{2L+5}$. They are distinct since
+the power of two dividing each exactly has exponent $h+v_2(d)$.
+By (1), every one has weight $L$. Their number is at least
+\[
+ 6\left(\frac{2^{L-1}}{2L+5}-1\right)>\frac{2^L}{L}\ge\frac{2^m}{L}.
+\]
+For the first estimate, the positive odd integers below $2^L/d$
+number at least $2^{L-1}/d-1$. For the strict inequality, subtract $2^L/L$
+to obtain $(2^L/L)(L-5)/(2L+5)-6>0$.
+
+If $2^m$ had not appeared before $i$, all those weight-$L$ terms
+would have distinct successors divisible by $L$ and at most $2^m$,
+as $L$ divides $2^m$. There are only $2^m/L$ such values.
+Thus $T_m<i$ and every term through $T_m$ has weight at most $N$.
+
+In particular $w(a_{T_m-1})$ divides $2^m$ and is at most $N<2^{m-1}$.
+It divides $2^{m-1}$ as well. Hence $T_{m-1}<T_m$ by greediness.
+
+\sub{3. Two prime estimates}
+Write $\pi(x)$ for the number of primes at most $x$. We first prove
+$\pi(N)\le m$, so $p_{m+1}>N$. Trial division gives
+\[
+\begin{array}{c|rrrr}
+ L&32&64&128&256\\
+ N&69&133&261&517\\
+ \pi(N)&19&32&55&97
+\end{array}
+\]
+Use $m\ge19$ and $m>L/2$. For $L\ge512$, count the integers through $N$
+coprime to $210=2\cdot3\cdot5\cdot7$ by inclusion-exclusion. Replacing
+floors by real quotients costs at most eight in an upper bound, since
+eight terms have negative signs. Adding back the four primes gives
+\[
+ \pi(N)\le 4+8+\frac{48N}{210}<L/2<m.
+\]
+
+\newpage
+\sect{Theorem 2 \enspace /\enspace Completion}{Which integers are still missing?}
+
+The second estimate is $p_{m+1}\le m^2/4$ for $m\ge64$.
+Set $M=2\lfloor m^2/8\rfloor$. The central binomial coefficient satisfies
+\[
+ \frac{2^M}{M+1}\le\binom{M}{M/2}\le M^{\pi(M)}.
+\]
+The lower bound uses the largest entry of the row. For the upper bound,
+the exponent of a prime $p$ is a sum of
+$\lfloor M/p^j\rfloor-2\lfloor (M/2)/p^j\rfloor$ over $j\ge1$.
+Each summand is at most one and vanishes for $p^j>M$.
+As $\log_2 m\le3m/32$ for $m\ge64$,
+\[
+ m\log_2 M+\log_2(M+1)\le 2(m+1)\log_2 m
+ \le 3m(m+1)/16 < m^2/4-2 < M .
+\]
+Hence $\pi(M)>m$, as required.
+
+\sub{4. Exhausting the composites}
+Let $m\ge19$, $2^j=w(a_{T_m-1})\le N$, and $r=m-j$.
+All positive multiples of $2^j$ below $2^m$ have already appeared
+by position $T_m-1$. Among them are $\binom{r}{q}$ numbers of
+weight $q$ for every $1\le q\le r$, by choosing the occupied bit positions.
+
+For $2\le q\le\sqrt{p_{m+1}}$ we claim
+\[
+  q\le r-2,\qquad q\binom rq\ge r(r-1)>p_{m+1}. \tag{2}
+\]
+For $19\le m\le32$, $r\ge13$ and $p_{m+1}\le p_{33}=137$.
+For $33\le m\le63$, $r\ge26$ and $p_{m+1}\le p_{64}=311$.
+For $m\ge64$, $j\le\log_2(4m+1)\le m/4$, so $r\ge3m/4$
+and $\sqrt{p_{m+1}}\le m/2$. In each case use
+$\binom rq\ge\binom r2$ for $2\le q\le r-2$.
+
+Suppose a composite $z<p_{m+1}$ is still missing at $T_m$.
+Choose its least prime factor $q\le\sqrt{p_{m+1}}$. The successors of
+the $\binom rq$ terms above must be distinct multiples of $q$ below $z$.
+By (2) this exceeds their available number. Thus no such composite is missing.
+
+\sub{5. Identification of the next prime}
+The finite check on the next page proves the order of the powers and the
+successor formula through $m=18$. Section 2 proves the order thereafter.
+Induct on $m\ge19$. All primes $p_1,\ldots,p_m$ have appeared as
+successors of smaller powers of two. Were $p_{m+1}$ already present,
+its predecessor's weight would be $1$ or $p_{m+1}$. The latter exceeds
+$N$. The former would make that predecessor a smaller power of two,
+whose successor is already accounted for. Consequently the least
+unused positive integer at $T_m$ is $p_{m+1}$. Since $w(2^m)=1$,
+this is exactly $a_{T_m+1}$.\hfill$\square$
+
+\newpage
+\sect{Exact verification \enspace /\enspace Theorem 2}{The nineteen initial exponents}
+The table covers all exponents below the range of Section 2. It is a finite
+part of the prime-successor proof. The permutation argument in Section 1
+requires no computation.
+
+\begin{center}
+\begin{tabular}{r r r r}
+\toprule
+$m$ & Position $T_m$ & $a_{T_m+1}$ & $\max_{i\le T_m}a_i$ \\
+\midrule
+0 & 1 & 2 & 1 \\
+1 & 2 & 3 & 2 \\
+2 & 4 & 5 & 4 \\
+3 & 7 & 7 & 8 \\
+4 & 14 & 11 & 16 \\
+5 & 25 & 13 & 32 \\
+6 & 43 & 17 & 64 \\
+7 & 85 & 19 & 128 \\
+8 & 176 & 23 & 270 \\
+9 & 343 & 29 & 540 \\
+10 & 660 & 31 & 1068 \\
+11 & 1233 & 37 & 2082 \\
+12 & 2405 & 41 & 4096 \\
+13 & 4723 & 43 & 8192 \\
+14 & 9259 & 47 & 16416 \\
+15 & 17926 & 53 & 32958 \\
+16 & 34921 & 59 & 65960 \\
+17 & 68450 & 61 & 132290 \\
+18 & 135452 & 67 & 265520 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Reproducing the finite part}
+Use a set $S$ of terms and a pointer $v_d$ for each requested divisor $d$.
+The pointer records the last term selected in response to that divisor.
+The following pseudocode includes the initial term by setting $d=1$.
+\begin{verbatim}
+S = empty set, d = 1, all v[d] = 0
+for i = 1,...,135453:
+    x = v[d] + d
+    while x belongs to S:
+        x = x + d
+    add x to S
+    v[d] = x
+    a[i] = x
+    d = number of ones in the binary expansion of x
+\end{verbatim}
+Whenever $v_d$ is updated, all positive multiples of $d$ through $v_d$
+belong to $S$. They remain there, so the loop skips no available candidate.
+The powers in the table are all powers encountered in this prefix.
+
+Run \texttt{python3 -B verify.py} with Python 3.10 or later. The program
+compares the first 2,000 steps with a scan from the first multiple,
+checks the entire table and its prime indices by trial division, and
+prints a digest of the prefix. See \texttt{verification.txt} for the output.
+\end{document}
