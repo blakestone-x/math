@@ -1,6 +1,6 @@
 # Fathom proof batch 1600
 
-[Theorem and reproduction instructions](../erdos-132/n19-h9-matching-five-center-marks-excluded-1600/theorem.md).
+[Theorem and reproduction instructions](../Erdos-132-convex-lattice/n19-h9-matching-five-center-marks-excluded-1600/theorem.md).
 
 In the nineteen-point exactly-nine-distance counterexample setting of Erdős–Pach #132, with nine strict hull vertices and six spoke centers inducing three disjoint diameter edges, exactly five unit-distance pairs between centers are impossible. The result is independent of the number of spokes and does not exclude all induced matchings or settle the nineteen-point case.
 
