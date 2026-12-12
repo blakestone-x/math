@@ -1,0 +1,11 @@
+# Independent internal audit
+
+The two-family estimate and the reciprocal blow-up coefficient pass. Independently reconstructed the following proof steps, without assuming the two-family statement in batch 1593.
+
+1. The strict finite-network guards remain valid on the actual area interval, including the strip side. Using the total deficit η gives both L≤M_Y+η and L≤2+η. Substituting only max(0,L−M_Y) for the trunk-length guard would not be valid above the transition. The small-deficit provisional estimate rules out the long transverse span and the off-center junction; then the field cap is inactive and the exact identity loses no part of the rival's gap.
+2. The side-angle primitives have their stated field derivatives. The junction-height correction uses the antiderivative (θ−sinθ cosθ)/2, even for backtracking. Integrated tangent error gives a uniform correspondence with the model paths. The swept-area estimate is by two triangles per corresponding segment pair; the internal paths count twice, the wall pieces sweep no area, and exact-area approximation carries the result to measurable partitions.
+3. The explicit bounds have slack. For instance, the upper bound on the arm/trunk lengths in the excluded-junction case is below .458 at η=.001; the squared-norm gradient bound in the matched case gives slope errors below 8√(L−M_Y). The .001 cutoff is used only for the local proof; outside it c(2H)^2<.001 over the stated H interval.
+4. The side overlap above 2a is the integral I by Fubini. The assignment of the top label to the top strip is optimal because a>4I. Thus every representative of the rival orbit has distance D=2a+6I from the actual family. The rival tests the lower bound exactly. Weighted Cauchy–Schwarz gives the upper bound with a bounded remainder, using a deficit at least g+c t² for distance t to the rival.
+5. Independently obtained C≈.956611477490518, H₀≈1.565082783764223, D(H₀)≈1.094179949949602 and (3/2)D(H₀)^2≈1.795844644307569. Cold exact guard and enclosure replay matched. The comparison to Deng–Li–Liu's three-dimensional two-family result is an analogy, not a claim of priority.
+
+This is internal proof review, not external peer review or proof-assistant verification.
