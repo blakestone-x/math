@@ -1,5 +1,7 @@
 # Infinitely many ratio limits in both Gray–Fibonacci recurrences
 
+**Stronger result for bit-length normalization, 12 December 2026.** The [four-page proof](gray-limits.pdf) gives continuum many limits on every arithmetic progression for normalized terms and all finite differences. The cardinality question for consecutive ratios remains open. [TeX](gray-limits.tex) · [Interpolation](interpolation.md) · [Linear combinations and an obstruction](filters.md)
+
 **Research checkpoint · 12 December 2026 · Blake Stone with OpenAI Codex**
 
 For the integer Gray transform $G(m)=m\mathbin{\mathrm{XOR}}\lfloor m/2\rfloor$, consider

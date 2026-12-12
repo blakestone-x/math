@@ -2,6 +2,16 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [A compulsory configuration for Erdős #616](notes/Big-Math-Research-2026-12-12-05.md)
+
+**At rank 31, six points suffice on at most 198 vertices.** The [computer-assisted reduction](Erdos-616-rank-31/README.md) rules out ten of twelve overlap types. In the remaining cases [type $(3,4)$ must occur](Erdos-616-rank-31/forced-34.md). A [three-way count](Erdos-616-rank-31/exteriors.md) raises the minimum size of a counterexample from 181 to 199 vertices. The unrestricted value remains six or seven. A [second implementation](Erdos-616/verification/README.md) reproduces the exact rank 21 and 26 results and rejects three damaged certificates.
+
+- [Erdős #614](Erdos-614-nine-vertices/linear-error/proof.pdf) narrows the linear correction at $k=7$ to a limsup coefficient between $1/3$ and $1/2$. [Erdős #711](Erdos-709-711-progressions/log-saving/proof.pdf) gains a factor of $(\log n)^{1/3}$ for matching every integer through $n$.
+- [Projective packings](Erdos-616-binary-flats/packing-cutoffs/README.md) have sharp local cutoffs in four dimensions. [Binary affine circles](Sun-binary-quadratics/affine-counts.pdf) have log counts of order $Q\log Q$ for every nonidentity linear part.
+- [Gray–Fibonacci sequences](A265387/accumulation/gray-limits.pdf) have continuum many bit-normalized limits in every arithmetic progression, including after finite differencing.
+
+These are proof proposals with editable sources and checks. [Claims, prior work and remaining gaps](notes/Big-Math-Research-2026-12-12-05.md)
+
 ### 12 December 2026 · [A narrower interval for the heat transport constant](notes/Heat-correction-2026-12-12.md)
 
 [Optimized wall weights and new trial profiles](transport-correction/README.md) reduce the proposed interval for $c_*$ to $(-2.581853,-2.4249)$, conditional on the earlier limit proof. The supplement includes a counterexample to an exploratory inequality, an optimality proof within the stated weight class and three numerical certificates.

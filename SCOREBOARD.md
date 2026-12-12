@@ -2,6 +2,19 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## [Big Math Research · 12 December 2026 · Checkpoint 05](notes/Big-Math-Research-2026-12-12-05.md)
+
+| Question | Result and scope | Verification or remaining gap |
+|---|---|---|
+| [Erdős #616 through rank 30](Erdos-616/README.md) | $t(21)=4$ and $t(26)=5$ from checkpoint 04 | [Second implementation and three negative tests](Erdos-616/verification/README.md) |
+| [Rank 31](Erdos-616-rank-31/README.md) | [At least 199 vertices](Erdos-616-rank-31/exteriors.md) and [mandatory type $(3,4)$](Erdos-616-rank-31/forced-34.md) | [Full replay](Erdos-616-rank-31/final-results.txt) and [2,784 projected systems](Erdos-616-rank-31/catalog.md). Value still 6 or 7 |
+| [Projective #616](Erdos-616-binary-flats/packing-cutoffs/README.md) | Sharp cutoffs for two classes of subspace packings | [Probabilistic attainment through 1,693 and 3,557](Erdos-616-binary-flats/packing-cutoffs/capped.md) |
+| [#614 at $k=7$](Erdos-614-nine-vertices/linear-error/README.md) | Cubic upper bound for the complement | Limsup linear coefficient in $[1/3,1/2]$ |
+| [#709](Erdos-709-711-progressions/README.md) | Power savings for [clusters](Erdos-709-711-progressions/clusters/README.md) and [residue classes](Erdos-709-711-progressions/residues/README.md) | General exponent $1/3$ unchanged |
+| [#711](Erdos-709-711-progressions/log-saving/README.md) | $O(n^{4/3}/(\log(2n))^{1/3})$ for all integers through $n$ | Near-linear target remains |
+| [Binary affine cycles](Sun-binary-quadratics/affine-counts.pdf) | Uniform order $Q\log Q$ for log counts when $L\ne I$ | [TeX](Sun-binary-quadratics/affine-counts.tex) and [table tests](Sun-binary-quadratics/counting.py) |
+| [Gray–Fibonacci limits](A265387/accumulation/gray-limits.pdf) | Continuum cardinality on every progression after bit-length normalization | [TeX](A265387/accumulation/gray-limits.tex). Consecutive ratio cardinality open |
+
 ## [Heat transport correction · 12 December 2026](notes/Heat-correction-2026-12-12.md)
 
 The [new enclosure](transport-correction/README.md) gives $-2.581853<c_*<-2.4249$ under the companion limit argument. It supersedes the earlier endpoints. Two directed rational calculations and an interval calculation accompany the proof. The [weight optimization](transport-correction/weight.md) also identifies a limit of this lower-bound method.

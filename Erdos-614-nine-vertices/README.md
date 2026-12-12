@@ -1,5 +1,7 @@
 # The sharp leading constant for nine-vertex windows in Erdős Problem 614
 
+**Further result, 12 December 2026.** The [linear error manuscript](linear-error/README.md) puts the limsup of the error divided by $n$ between $1/3$ and $1/2$. Its [four-graph supplement](linear-error/four-graphs.md) proves the same upper bound for a smaller forbidden family.
+
 **12 December 2026 · Blake Stone with OpenAI Codex · Proposed proof**
 
 [Erdős Problem 614](https://www.erdosproblems.com/614) asks for the fewest edges $f(n,k)$ such that every $k+2$ vertices induce a subgraph containing a vertex of degree at least $k$. We treat $k=7$. Our proposed asymptotic is
@@ -35,6 +37,6 @@ Run `python3 -B check.py` with Python 3.9 or later and ordinary assertions enabl
 
 ## Context and limits
 
-[Ma and Tang](https://github.com/QuanyuTang/erdos-614-turan-reduction) give the finite-family Turán reduction. The order of growth for $k=7$ appears in [Erdős Problem a Day](https://erdosproblemaday.com/day/614-induced-min-degree-turan) and in [Shmalo's December 2026 abstract](https://aixiv.online/abs/2612.03601), which also reports constants for $k=3,5$. We could verify the indexed abstract, but the [full preprint](https://doi.org/10.5281/zenodo.25072443) was inaccessible during this check. We make no priority claim. [Keevash, Sudakov and Verstraëte](https://arxiv.org/abs/1107.4715) give relevant stability and exact theorems when all short even cycles are excluded. [Liu and Yang](https://doi.org/10.1137/21M1408439) give an order bound for generalized theta graphs.
+[Ma and Tang](https://github.com/QuanyuTang/erdos-614-turan-reduction) give the finite-family Turán reduction. The order of growth for $k=7$ appears in [Erdős Problem a Day](https://erdosproblemaday.com/day/614-induced-min-degree-turan) and in [Shmalo's December 2026 abstract](https://aixiv.online/abs/2612.03601), which also reports constants for $k=3,5$. A follow-up check of [Shmalo’s v1 source, Section 3](https://github.com/yspennstate/erdos614/blob/a122a23fdf0e7046beb768b16292589263094e1e/erdos614.tex) confirms the order for $k=7$ there. See also the [archive](https://doi.org/10.5281/zenodo.25072443). We make no priority claim. [Keevash, Sudakov and Verstraëte](https://arxiv.org/abs/1107.4715) give relevant stability and exact theorems when all short even cycles are excluded. [Liu and Yang](https://doi.org/10.1137/21M1408439) give an order bound for generalized theta graphs.
 
 The exact value of $f(n,7)$ and the general problem remain open in this work. A sharper next target is whether the upper error is at most $(1/3+o(1))n$.

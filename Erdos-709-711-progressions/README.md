@@ -1,5 +1,7 @@
 # Distinct multiples for arbitrary divisor sets
 
+**Further results, 12 December 2026.** For the first $n$ integers the [weighted prime splitting argument](log-saving/README.md) improves the bound to $O(n^{4/3}/(\log(2n))^{1/3})$. For general moduli we beat exponent $1/3$ under either [size clustering](clusters/README.md) or [a common reduced residue condition](residues/README.md). The unrestricted exponent in this paper remains $1/3$.
+
 *Blake Stone math project · 12 December 2026 · AI-assisted proof proposal awaiting independent review*
 
 [Manuscript](proof.pdf) · [LaTeX source](proof.tex) · [Finite checks](check.py) · [Recorded output](verification.txt)

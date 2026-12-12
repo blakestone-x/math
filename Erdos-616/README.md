@@ -1,5 +1,7 @@
 # Local transversals through rank 30
 
+**Further results, 12 December 2026.** A [second C++ implementation](verification/README.md) reproduces both certificates by direct cell projection and rejects three corrupted inputs. The [rank 31 proof](../Erdos-616-rank-31/README.md) excludes ten of twelve companion types. [Every component requires type $(3,4)$](../Erdos-616-rank-31/forced-34.md), and [a counterexample needs at least 199 vertices](../Erdos-616-rank-31/exteriors.md). The table still stops at 30.
+
 12 December 2026 · Synthesis of earlier bounds and two computer-assisted proof proposals
 
 For [Erdős problem 616](https://erdosproblems.ai/problems/616), write $t(r)$ for the largest transversal number of an $r$-uniform family in which every nonempty subfamily with union of size at most $3r-3$ has a common vertex. A transversal meets every edge. We take $r\ge3$.

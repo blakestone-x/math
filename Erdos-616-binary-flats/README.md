@@ -1,5 +1,7 @@
 # Local transversals of projective flats over finite fields
 
+**Further results, 12 December 2026.** [Sharp binary packing cutoffs](packing-cutoffs/README.md) for dimensions 7 through 10 and a [four-member incidence restriction](packing-cutoffs/capped.md) extend the ranges where the projective maxima are attained. In dimensions 9 and 10, the value 31 persists through cutoffs 1,693 and 3,557. The exact transition for unrestricted projective families is still unknown.
+
 12 December 2026 · Blake Stone math project · AI-assisted proof for review
 
 [Ten-page manuscript](proof.pdf) · [Editable TeX](proof.tex) · [Binary dimension five](five/README.md) · [Subspace packing lemma](packing.md) · [Ternary dimension five](ternary.md)

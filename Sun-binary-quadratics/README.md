@@ -1,5 +1,7 @@
 # Circular labels for every binary affine map in dimension at least four
 
+**Counting extension, 12 December 2026.** With $Q=2^d$, the logarithm of the number of valid directed circles up to rotation has order $Q\log Q$ uniformly for $L\ne I$. [Combined manuscript](affine-counts.pdf) · [TeX](affine-counts.tex) · [Finite estimate](counting.md) · [Invertible case](growth.md) · [Singular case](singular-growth.md)
+
 December 12, 2026 · Proposed proof with exact finite certificates
 
 Let $V=\mathbb F_2^d$. For a function $f:V\to V$, call a circular ordering of $V$ valid when all labels $f(x_i)+x_{i+1}$ are distinct, including the closing edge. Equivalently its successor $S$ is one cycle and $f+S$ is a permutation.
