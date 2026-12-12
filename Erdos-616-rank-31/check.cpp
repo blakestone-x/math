@@ -530,4 +530,5 @@ int main(){
  for(int j=4;j<=6;j++)for(int i=7-j;i<=j;i++)if(live.count(code(transform(tight(i,j)),perm4[0])))cout<<" ("<<i<<","<<j<<")";
  cout<<endl;
  char c;require(!(cin>>c) && cin.eof());
+ return 0;
 }

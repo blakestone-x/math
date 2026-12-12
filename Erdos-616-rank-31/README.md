@@ -4,9 +4,11 @@
 
 [Exchange lemma](argument.md) · [Verifier](check.cpp) · [Certificate](proof.events.gz) · [Replay output](verification.txt) · [The uniform $(4,4)$ case](projections.md)
 
-**Proposed theorem.** Let $\mathcal F$ consist of 31-element sets. Suppose every nonempty subfamily of at most seven members spanning at most 90 vertices has a common vertex. If $\mathcal F$ needs at least seven vertices to meet all its members, then its union has at least **191 vertices**. For each pair of minimum intersection, only two of the twelve initial companion types remain possible, $(3,4)$ and $(4,4)$ up to order.
+**Stronger results from the additional tests.** [At least 199 vertices are necessary](exteriors.md), or 200 if a $(4,4)$ quartet occurs. [Type $(3,4)$ must occur](forced-34.md) in every nonempty component of the minimum-intersection graph defined there. Ruling out this single type would suffice. The [projection census](catalog.md) narrows the next search to 2,784 one-sided classes. [Extra verifier](pivots.cpp) · [Full replay](final-results.txt)
 
-Thus six vertices suffice on at most 190 vertices. For [Erdős problem 616](https://erdosproblems.ai/problems/616) the general question remains $6\le t(31)\le7$. The [earlier bounds](../Erdos-616/README.md) follow the approach of [Erdős, Hajnal and Tuza](https://doi.org/10.1016/0097-3165(91)90074-Q). No example requiring seven points is known here.
+**First reduction.** Let $\mathcal F$ consist of 31-element sets. Suppose every nonempty subfamily of at most seven members spanning at most 90 vertices has a common vertex. If $\mathcal F$ needs at least seven vertices to meet all its members, then its union has at least **191 vertices**. For each pair of minimum intersection, only two of the twelve initial companion types remain possible, $(3,4)$ and $(4,4)$ up to order.
+
+Together the reductions show that six vertices suffice on at most 198 vertices. For [Erdős problem 616](https://erdosproblems.ai/problems/616) the general question remains $6\le t(31)\le7$. The [earlier bounds](../Erdos-616/README.md) follow the approach of [Erdős, Hajnal and Tuza](https://doi.org/10.1016/0097-3165(91)90074-Q). No example requiring seven points is known here.
 
 ## The reduction
 
