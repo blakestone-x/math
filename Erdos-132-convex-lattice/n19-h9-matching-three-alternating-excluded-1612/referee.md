@@ -1,0 +1,7 @@
+# Independent internal audit
+
+Pass for the alternating three-mark class only. An independent fixed-center enumeration pins the three opposite diameter pairs and either alternating triangle, then extends the remaining marks as compatible cliques. It reproduces the complete marks/inactive-double ledger; run python3 -I -B independent-masks.py.
+
+The matching directions alone give D≤2/√3. The common equilateral frame and its two cyclic rotations give the three odd vertices, with the sign of the displacement fixed by the convex order. Checked the derivative of the side-square function and the strict difference for 15 versus the longest side (in the potentially negative-coefficient case its lower bound is strictly above p). Distinct positive absolute offsets give two distinct rank anchors each; an offset equal to zero contributes one. The rank test only charges a new interval distinct from every anchor, so it remains valid when anchor intervals overlap. The parameter modes retain both residual orders and signs on every equality stratum.
+
+The budget from the graph ledger forces three effective junctions and a separated actual single. The program takes every triple of eligible effective candidates, permits unit pairs between possible inactive doubles, and tests the single on every short arc. Outward intervals and closed subdivisions cover limiting cases. A separate cold build with assertions and undefined-behavior sanitizer reproduced all 48 modes (666,472 terminal primary boxes and 1,836,011 chord visits). This is internal verification only.
