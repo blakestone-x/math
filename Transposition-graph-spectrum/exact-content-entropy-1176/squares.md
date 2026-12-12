@@ -6,6 +6,15 @@ This is the all-one-cycle sector of [A217605](https://oeis.org/A217605):
 each fixed label contributes its square. The count is not the unrestricted
 number of partitions into distinct squares.
 
+**Prior work.** [Bateman, Hildebrand and Purdy (1994), Theorem 1 and
+(3.1)](https://matwbn.icm.edu.pl/ksiazki/aa/aa67/aa6745.pdf) already
+established the leading threshold \(2\sqrt2 f^{3/2}\) for the largest
+missed excess, with a sharper oscillatory correction, and used an
+equivalent holes-and-additions description. See also
+[OEIS A129210](https://oeis.org/A129210). The purpose here is the
+logarithmic **number of representations at individual weights**,
+not priority for the location of the last exception.
+
 **Theorem.** If \(f\to\infty\), \(\Delta/f^{3/2}\to\infty\) and
 \(\Delta/f^3\to0\), then at exact integer weights
 \[
