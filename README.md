@@ -4,7 +4,7 @@
 
 ### 12 December 2026 · [Research results and exact checks](notes/Big-Math-Research-2026-12-12-03.md)
 
-- **Krizek’s divisor identity** · [Proposed classification through three distinct primes](A245212-three-primes/README.md) · [Ten-page proof](A245212-three-primes/proof.pdf) · [Finiteness at each fixed number of distinct primes above one](A245212-two-primes/fixed-support-size.md)
+- **Krizek’s divisor identity** · [Proposed classification through three distinct primes](A245212-three-primes/README.md) · [Three-prime proof](A245212-three-primes/proof.pdf) · [Four-prime exclusions](A245212-four-primes/README.md) · [Bounds on the smallest odd prime in the remaining case](A245212-four-primes/smallest-odd-prime.md) · [Finiteness at each fixed number of distinct primes above one](A245212-two-primes/fixed-support-size.md)
 - **Binary codes** · [Two upper bounds with integer certificates](constant-weight-32-12-neighbors/README.md) for length 32 and distance 12. At weights 14 and 16 the proposed bounds are 2,132 and 2,643.
 - **Franel sums** · [One stable bit per binary row](Franel-row-limits/proof.pdf) · [Even exponents](Franel-even-differences/README.md) · [Quadratic law at every odd prime](Franel-prime-limits/README.md)
 - **Polynomial zeros** · [Sun’s two offsets at the same exponents](A000172/offsets/README.md) · [Every degree and positive weight inside the closed disk for Eulerian squares](eulerian-expansion/README.md)

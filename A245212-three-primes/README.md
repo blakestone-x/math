@@ -94,6 +94,6 @@ $$
 
 The checker loops through all six orders, allowing overlap. The difference is nonzero for each of the 28,858 ordered pairs of exponents considered. The resulting 6,975 direct tests use the defining divisor sums and yield [no equality](crosscheck.txt).
 
-## Next case
+## Follow-up
 
-A next case is $2^a3^b5^c r^d$ with $a,b,c,d$ positive and $r>5$ prime. The product test no longer bounds $r$ there. A useful first step would be a uniform bound on the final prime when the three smaller exponents vary.
+The [four-prime supplement](../A245212-four-primes/README.md) covers the previously suggested family involving 2, 3 and 5. Among integers with four distinct prime divisors, only multiples of four coprime to three remain. A [separate argument](../A245212-four-primes/smallest-odd-prime.md) bounds their smallest odd prime in terms of the exponent of two.

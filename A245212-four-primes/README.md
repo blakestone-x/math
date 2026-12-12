@@ -12,6 +12,8 @@ $$
 2^a p^b q^c r^d,\qquad a\ge2,\quad b,c,d\ge1,\quad 5\le p<q<r.
 $$
 
+A [further argument](smallest-odd-prime.md) restricts the smallest odd prime to $ab/(b+1)<p\le3a-1$. In particular, $a=2$ forces $p=5$.
+
 This leaves the displayed family and the general problem with more prime divisors unresolved. The [classifications for up to three distinct primes](../A245212-three-primes/README.md) include the powers of two, with $1=2^0$.
 
 | Exactly four distinct primes | Proof | Reproducible checks |

@@ -8,7 +8,7 @@ The six scoreboard releases contain **56 manuscripts**. The sixth adds two paper
 
 | Area | New scope | Proof and checks |
 |---|---|---|
-| Krizek A245212 | All integers with at most three distinct prime factors, no exponent cap. Effective finiteness for each fixed number above one. | [Manuscript](A245212-three-primes/proof.pdf) · [Odd cases](A245212-three-primes/README.md) · [Even cases](A245212-two-primes/README.md) |
+| Krizek A245212 | All integers with at most three distinct prime factors, no exponent cap. With four, only multiples of four coprime to three remain. For these $a/2<p\le 3a-1$ with $a$ the exponent of two and $p$ the smallest odd prime. | [Three-prime proof](A245212-three-primes/proof.pdf) · [Four-prime proof](A245212-four-primes/proof.pdf) · [Prime bounds](A245212-four-primes/smallest-odd-prime.md) · [Effective finiteness](A245212-two-primes/fixed-support-size.md) |
 | Constant-weight codes | At length 32 and distance 12, upper bounds 2,132 at weight 14 and 2,643 at weight 16 | [Proof](constant-weight-32-12-neighbors/README.md) · [Integer checks](constant-weight-32-12-neighbors/verification.txt) |
 | Generalized Franel sums | Exact convergence at 2 and a quadratic description at odd primes | [Binary manuscript](Franel-row-limits/proof.pdf) · [Even powers](Franel-even-differences/README.md) · [Odd primes](Franel-prime-limits/README.md) |
 | Sun’s irreducibility problem | Both offsets at a common set of exponents of lower density above 46.8% | [Proof and bounds](A000172/offsets/README.md) |

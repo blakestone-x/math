@@ -4,7 +4,7 @@
 
 **Theorem.** If the odd part of a positive integer $n$ has at most two distinct prime factors, then $\mathrm{A245212}(n)=\sigma(n)$ if and only if $n$ is a power of two. All exponents and prime bases are unrestricted.
 
-[Jaroslav Krizek’s conjecture](https://oeis.org/A245212) asks for this equivalence for all $n$. The [earlier argument](../A245212/prime-rays.md) covered two odd primes under a bound of 256 divisors of the odd part. Here we remove that bound. The proof is computer-assisted. Its main step bounds the three prime powers in any putative counterexample by $2^{700}$. The [exact enumeration](verify.cpp) then gives zero equalities. The case of three or more odd primes remains outside the theorem.
+[Jaroslav Krizek’s conjecture](https://oeis.org/A245212) asks for this equivalence for all $n$. The [earlier argument](../A245212/prime-rays.md) covered two odd primes under a bound of 256 divisors of the odd part. Here we remove that bound. The proof is computer-assisted. Its main step bounds the three prime powers in any putative counterexample by $2^{700}$. The [exact enumeration](verify.cpp) then gives zero equalities. For more odd primes, see the [three-prime classification](../A245212-three-primes/README.md) and the [four-prime supplement](../A245212-four-primes/README.md).
 
 The [companion theorem](fixed-support-size.md) gives an effective finite search for any fixed number of distinct prime factors greater than one. Its bounds grow too quickly for the general search to be practical.
 
