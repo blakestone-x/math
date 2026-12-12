@@ -1,0 +1,7 @@
+# Independent internal audit
+
+Pass for the exactly-nine-distance nineteen-point case with nine strict hull vertices, seven diameter endpoints and eight hull marks. The separate clique-based census regenerated the 234 candidate masks with four diameters and five active marks, checked the two inactive degrees, and independently confirmed the required opposite support placement and the active chart counts 39,39,78,78. Run python3 -I -B independent.py.
+
+In mode 2 the oriented rays 01,03,04 are consecutive in the stated direction inside the angle at 0. The law of cosines gives cos∠104>0 from |04|=D>1=|14|, hence α, α+β/2, α+β lie in the increasing sine range. Subtracting the two cosine laws with |03|=|04| gives the strict angular bound, with |34|≥x/64 by the seven-valued low palette. Its sign agrees with det(03,01)>0 in the stated clockwise labels. The mode-3 rotation is counterclockwise from ray 04 to 03, not the opposite sign. Normalization by the second length allows the full diameter to be at most two; nonvertex support denominators must include possible diameter pairs, while inactive-support denominators are low. The occupied inactive double and two actual nonvertex doubles are guaranteed in the tested labels. The orientation, side-wrap, palette and full-placement rejection are all necessary conditions.
+
+An independent C++20 build with assertions and undefined-behavior sanitizer reproduced the full frozen receipts. This is internal mathematical and exact computational review, not formalization or external peer review.
