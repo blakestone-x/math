@@ -1,0 +1,184 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Counting valid circular orders for binary affine maps},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Research notes}\enspace /\enspace Combinatorics}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+
+\newcommand{\src}[2]{\href{https://github.com/blakestone-x/math/blob/main/#1}{#2}}
+\begin{document}
+\newcommand{\aff}[2]{\src{Sun-binary-quadratics/#1}{#2}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\im}{\operatorname{im}}
+\sect{Circular labels over binary vector spaces}{Counting valid circles for binary affine maps}
+
+Let $Q=2^d$ and let $L$ be a linear map on $\F_2^d$. A directed circular order up to rotation is encoded by its successor $S$, a permutation consisting of a single cycle. Write $C(L)$ for the number of such $S$ with $x\mapsto Lx+S(x)$ bijective. Adding any constant to the labels leaves the count unchanged. For $L=I$ a zero label would force a fixed point, so we always exclude the identity.
+
+\boxtext{\lead{Theorem}Uniformly over all $L\ne I$, as $d\to\infty$,
+\[
+ (1/32-o(1))Q\log Q\ \le\ \log C(L)\ \le\ \log((Q-1)!).
+\]
+For singular $L$ the lower coefficient can be replaced by $1/5$. For every $d\ge10$ the explicit bound $C(L)\ge 2^{9Q/32-d+3}$ holds. The latter also holds for pure quadratics $ax^2+c$ over $\F_Q$ whenever $a\ne0$ and $d\ge5$.}
+
+These estimates determine the order of the logarithm. The leading constant is open here. The original finite-field conjecture of \href{https://oeis.org/A229827}{Sun} includes nonlinear maps and fails already at order eight. We use the earlier \aff{README.md}{binary existence theorem}, which supplies a valid cycle for every nonidentity binary linear map in dimensions at least four, and its four-bit table. The \src{Sun-polynomial-cycles/singular.tex}{singular-affine theorem} supplies a cycle for a singular map in every positive dimension.
+
+\sub{Complete permutations}
+A permutation $F$ is complete if $F+I$ is bijective. Its inverse is complete too, since $(F+I)F^{-1}=I+F^{-1}$. Write $P(m)$ for the number of complete permutations on a binary space of size $m$. By \href{https://doi.org/10.1016/j.aim.2022.108423}{Eberhard, Manners and Mrazović}, \emph{An asymptotic for the Hall--Paige conjecture}, Adv. Math. 404 (2022), 108423, we have
+\[
+ P(m)=(e^{-1/2}+o(1))m\frac{(m!)^2}{m^m},
+ \qquad \log P(m)=m\log m-2m+O(\log m). \tag{1}
+\]
+Indeed these groups are abelian with noncyclic Sylow 2-subgroups when $m\ge4$.
+
+A finite estimate useful below is $P(m)\ge8^{m/4}$ for $m\ge16$. Identify the space additively with $\F_{m/4}\oplus\F_4$. Fix $\lambda\in\F_{m/4}\setminus\{0,1\}$. Choose
+\[
+ F(x,y)=(\lambda x,\mu_x y+t_x),\qquad
+ \mu_x\in\F_4\setminus\{0,1\},\quad t_x\in\F_4.
+\]
+Both $F$ and $F+I$ can be inverted by solving first for $x$ and then for $y$. Each $x$ admits eight independent choices.
+
+\newpage
+\sect{1\quad Two constructions}{Direct sums and a four-bit decoder}
+
+\lead{Direct sums}Suppose $L=U\oplus B$ on $E\oplus W$, with a valid order $e_i$ for $U$, $N=|E|\ge4$, $B$ invertible, $m=|W|\ge16$. Using complete permutations $F_i$ on $W$, set
+\[
+ S(e_i,y)=(e_{i+1},F_i By)
+\]
+with indices modulo $N$. Labels determine $i$, then $y$, by completeness. The return on $W$ is a product of $N$ independently selectable complete factors followed by $M=B^N$. In fact, moving all copies of $B$ to the right conjugates each $F_i$ by a fixed power of $B$, preserving completeness. These choices determine distinct successors.
+
+Choose a primitive multiplier $T$ on $\F_m$ with $TM\ne I$ by choosing a generator or its inverse. By the binary existence theorem, there is a cycle $R$ with $R+TM$ bijective. Then $R(TM)^{-1}$ and $T$ are two complete factors giving the desired return $R$ when followed by $M$. Pad the remaining places by arbitrary pairs $F,F^{-1}$. A full-cycle return gives a single cycle on the product. Thus
+\[
+ C(U\oplus B)\ge P(m)^{(N-2)/2}. \tag{2}
+\]
+
+\sub{One large companion block}
+Let $J_r$ shift an $r$-bit word by one place toward the higher positions, discarding the top bit. A companion matrix is this shift plus feedback from its top bit according to its polynomial. Suppose an invertible $L$ has a companion block of dimension $d-k$, $0\le k\le3$, $d\ge5$. Put the last $4-k$ bits of this block and all $k$ other bits in a four-bit word $v$, leaving $r=d-4$ bits $u$. In these coordinates
+\[
+ L(u,v)=(Au+f(v)a,\ Wv+\beta(u)e_0+f(v)w). \tag{3}
+\]
+Here $A=J_r$, $f$ reads the top companion bit, $\beta$ reads the last low bit, $e_0$ is the first high coordinate, and $a\ne0$ since the polynomial has constant term one. The map $W$ shifts the high companion bits and acts by the complementary block on the rest. The same form holds for a companion of size $j\ge5$ plus any $b$ identity bits, placing these extra bits in $u$. In that case $A=J_{j-4}\oplus I_b$.
+
+The earlier \aff{decoders.txt}{table} provides a linear functional $h$ with $h(e_0)=h(w)=0$ and a list $T_i$ on four bits. Its first two permutations are special and the remaining $n-2$ are identical, where $n=2^r$. The product $T_{n-1}\cdots T_0$ is a sixteen-cycle. Each $D_i=T_i+W$ is bijective with $h(D_i(v))=f(v)$.
+
+For any valid cycle $K$ for $A$, put $u_i=K^i(0)$. Then $(u_i,v)\mapsto(u_{i+1},T_i(v))$ gives a single cycle. Decode $f(v)$ from the high label, recover $u_i$ using $K+A$ on the low label, and then invert $D_i$. In particular $C(L)\ge C(A)$.
+
+\newpage
+\sect{2\quad A finite estimate}{Varying the low cycle and translating the fibers}
+
+For $A=J_r$, choose the bits of $K$ by
+\[
+ K(u)_j=u_j+\eta_j(u_0,\ldots,u_{j-1}),\qquad 0\le j<r,
+\]
+where each truth table $\eta_j$ contains an odd number of ones. The period doubles with each new bit, since that bit flips an odd number of times in one tour of the preceding coordinates. Thus $K$ is a single cycle. The map $H=K+J_r$ is triangular with diagonal ones, hence bijective. The number of choices of $K$ is $2^{\sum_j(2^j-1)}=2^{n-1-r}$.
+
+Choose four-bit shifts $s_i$, indexed modulo $n$. Conjugating the successor of Section 1 by the fiber translations gives
+\[
+ S(u_i,v)=(u_{i+1},s_{i+1}+T_i(v+s_i)).
+\]
+Its high label is $D_i(v+s_i)+Ws_i+s_{i+1}+\beta(u_i)e_0+f(v)w$. Applying $h$ gives $f(v)+c_i$ with
+\[
+ c_i=f(s_i)+h(Ws_i+s_{i+1}).
+\]
+Adding the decoded bit times $a$ to the low label gives $H(u_i)+c_i a$. Pair the indices by $H(u_j)=H(u_i)+a$ and require $c_i=c_j$ on each pair. The new low values are then preserved or exchanged within each pair. Thus we recover $i$, then $f(v)$, and then $v$ using $D_i$. There are at most $n/2$ linear equations on $4n$ bits, giving at least $2^{7n/2}$ choices.
+
+\lead{Distinctness}In each of the thirteen table rows, at least one of the first two permutations $T_i$ has no nonzero $z$ for which $T_i(v+z)+T_i(v)$ is constant. This is a sixteen-input check for every $z$ in \aff{counting.py}{the verifier}. Two shift lists yielding the same successor would give just such a constant with $z=s_i+s_i'$. Thus $s_i=s'_i$, and equality propagates around the low cycle. Different $K$ already differ on the low successor. We conclude that
+\[
+ \log_2 C(L)\ge n-1-r+7n/2=9Q/32-d+3.
+\]
+
+\sub{Coverage for the finite estimate}
+For $d\ge10$ the \aff{README.md}{block-size argument} in the existence proof covers every invertible nonidentity type by the large companion construction or a direct sum with $N,m\ge16$. In the latter case (2) and the explicit bound for $P(m)$ give at least $3m(N-2)/8\ge9Q/32$ bits. Squaring is cyclic rotation in a normal basis, with one companion block, and scaling the vertices by $a^{-1}$ transports its circles to $ax^2+c$.
+
+For singular $L$ with kernel size $z\ge2$, the earlier singular-affine theorem gives $C(L)\ge(z!)^{Q/z}/z$. Using $z!\ge2^{z/2}$ gives at least $Q/2-d$ bits, sufficient here.
+
+\newpage
+\sect{3\quad A linear construction}{Turning a shift into a nilpotent return}
+
+\boxtext{\lead{Lemma}Let $B=J_s\oplus D$, where $s\ge3$ and $D$ is any invertible operator, possibly on a zero-dimensional space. There exists a complete linear permutation $F$ such that $BF$ is nilpotent.}
+
+Write the shift chain as $e_0,\ldots,e_{s-1}$, with $J_s e_i=e_{i+1}$ before the last position. Order a basis of $H=\im B$ starting with $e_1,\ldots,e_{s-1}$ and appending companion bases for $D$. We construct $R$ on $H$ sending the first vector to zero and each other vector to its predecessor plus a combination of vectors strictly before that predecessor. This makes $R$ nilpotent on $H$ with rank $\dim H-1$. We arrange that $(B+R)H$ has codimension at most one in $H$.
+
+\sub{Adding the companion blocks}
+On the initial chain use the plain predecessor map. The columns of $B+R$ on $e_1,\ldots,e_{s-2}$ are independent because their highest positions are $e_2,\ldots,e_{s-1}$. Append one companion block $g_1,\ldots,g_a$ at a time. Initially send each $g_i$ to its predecessor in the entire list. Modulo preceding blocks the first $a-1$ new columns of $B+R$ are independent by the same highest-position argument. A one-dimensional block has a nonzero column modulo earlier blocks since its polynomial is $X+1$.
+
+Only one case needs adjustment. Suppose the earlier image has codimension one and adjoining all $a$ columns would give codimension two. Then $a\ge2$, and the last new column lies in the span of the earlier image and the first $a-1$ new columns. Add to $Rg_a$ any vector in the earlier blocks outside the earlier image. By independence modulo those blocks this vector is also outside the enlarged span. The adjustment restores codimension one and preserves the predecessor condition.
+
+\sub{Lifting through the original operator}
+Choose $R e_0=x\in H$ outside $RH$, requiring also $x+e_1\notin(B+R)H$ if the latter is proper. If the hyperplanes differ, their two defining linear functionals are independent. If they coincide, the requirements agree since $e_1\in RH$. Thus $R$ is nilpotent on the whole space and $R,B+R$ both have image $H$. Also $\ker R=\langle e_1\rangle$ differs from $\ker B=\langle e_{s-1}\rangle$.
+
+Choose a linear lift $BF=R$. The kernels of $R$ and $B+R$ are distinct lines, since any common vector would lie in $\ker R\cap\ker B=0$. At the generator of the first line, $F$ takes a value in $\ker B$. At the generator of the second, $F+I$ takes a value in $\ker B$. Add a linear map into $\ker B$ to make both values nonzero. These are independent prescriptions. Both $F$ and $F+I$ are then invertible, proving the lemma.
+
+\newpage
+\sect{4\quad An injection}{Joining cycles without losing any choices}
+
+Let $L=L_W\oplus L_E$ on $W\oplus E$. Suppose $L_W$ has a valid successor $S_W$, allowing the unique one-point cycle when $W=0$. Put $Y=\im L_E$, take a complement $K$ to $Y$ in $E$, and write $B=L_E|_Y$. Suppose $|K|\ge2$ and some complete permutation $F_0$ on $Y$ makes $BF_0$ linear nilpotent. We prove
+\[
+ C(L)\ge P(|Y|)^{|W|(|K|-1)}. \tag{4}
+\]
+
+For each $w\in W$ and each nonzero $c\in K$ choose a complete permutation $F_{w,c}$ on $Y$ independently. Set $F_{w,0}=F_0$. For the inputs $(w,x)$ with $L_E x=y$ assign the following outputs bijectively in any order:
+\[
+ (S_W(w),c+F_{w,c}(y)),\qquad c\in K.
+\]
+There are $|K|=|\ker L_E|$ such outputs. Both outputs and labels run through the space by completeness and the direct decomposition $E=K\oplus Y$.
+
+Identify inputs with common $(w,y)$. In this directed graph the edges with $c=0$ go to $(S_W(w),BF_0(y))$. Every vertex therefore reaches the single cycle on $W\times\{0\}$, so the graph is connected after directions are forgotten. If the original successor has multiple cycles, two must visit a common projected vertex. Exchange successors there, merging the cycles while preserving output lists and labels. The projected graph is unchanged. The final cycle still determines every choice by the $K$ coordinates of the outputs, proving (4).
+
+\sub{The invertible asymptotic}
+For $A=J_{s+1}\oplus I_b$ with $s\ge3$, the restriction to its image is $J_s\oplus I_b$. Apply the lemma and (4) with trivial $W$. Since $A$ has a one-dimensional kernel, we obtain $C(A)\ge P(2^{s+b})$. Hence in both versions of (3), when the low shift has at least four bits,
+\[
+ C(L)\ge P(Q/32).
+\]
+
+Now take $d\ge14$ and let $j\ge2$ be the largest companion dimension. If $j>d/2$ and the complement has at most three bits or is the identity, the preceding bound applies. If $j>d/2$ and the complement is larger and nonidentity, take that complement as the base $E$ of (2). If $4\le j\le d/2$, take the largest block as the base. If $j=2$ or $3$, start with the largest block and add whole blocks just until the base reaches four bits. It then has at most six bits.
+
+In every split case $N\ge16$, $m\ge Q^{1/2}$ and the base is nonidentity. Equations (1)--(2) give $\log C(L)\ge(3/16-o(1))Q\log Q$. For the large companion cases $P(Q/32)$ gives the asserted coefficient $1/32$.
+
+\newpage
+\sect{5\quad Singular operators}{Counting by kernel dimension}
+
+Decompose a singular operator into nilpotent Jordan blocks and an invertible summand. Let $k=\dim\ker L$, the number of nilpotent blocks. For $k\ge d/5$ the bound from Section 2 involving $(2^k)!$ gives $\log C(L)\ge Q k\log 2-O(Q)$. Suppose now $k<d/5$.
+
+\sub{At least one block of length four or more}
+Take $E$ to consist of all $l\ge1$ such blocks and the invertible summand. Let $W$ contain the remaining nilpotent blocks. It has a valid cycle by the singular-affine theorem or is zero. On $Y=\im L_E$ the restriction consists of the same invertible summand with shortened chains, all of length at least three. Apply the lemma to one chain together with the invertible summand and separately to every remaining chain. The direct sum gives the required $F_0$.
+
+Here $|K|=2^l$ and $\dim Y\ge d-3(k-l)-l>2d/5$. Equation (4) gives
+\[
+ \log C(L)\ge (1-2^{-l})Q(\log|Y|-O(1)),
+\]
+as required.
+
+\sub{Only short nilpotent blocks}
+Let $W$ be the nilpotent part, $E$ the invertible part with operator $D$, and put $n=|W|$, $m=|E|$. Then $\log m>(2/5)\log Q$. For $n\ge4$ use $W$ as the base of (2), obtaining
+\[
+ \log C(L)\ge (1/2-1/n)Q(\log m-O(1)).
+\]
+If $n\ge d$, the coefficient tends uniformly to $1/2$. If $4\le n<d$, it is at least $1/4$ and $\log m=\log Q-O(\log d)$. Both ranges suffice.
+
+For $n=2$ the operator is zero on the single nilpotent bit. Identify inputs by their $E$-coordinate $y$ and use the outputs $(0,F_0(Dy))$ and $(1,F_1(Dy))$ in either order, with both $F_i$ complete on $E$. If $D\ne I$, fix $F_0=SD^{-1}$ using a valid cycle $S$ for $D$. The projected zero-bit edges form a cycle and $F_1$ is free. If $D=I$, take $F_0$ a primitive multiplier. This gives one cycle on nonzero elements and fixes zero. Every $F_1$ with $F_1(0)\ne0$ connects the components. By translating outputs, a fraction $1-1/m$ of the maps qualify. The swaps of Section 4 give at least $(1-1/m)P(m)$ circles in either case. This proves the theorem.
+
+\sub{Verification}
+{\small The \aff{check.py}{original verifier} certifies the four-bit table. The \aff{counting.py}{additional checks} verify the derivative condition and test the constructions. The \aff{singular-growth.py}{lift diagnostics} examine 437 examples of the linear lemma, including 99 column adjustments. These finite examples are separate from the uniform proof.\par}
+\end{document}
