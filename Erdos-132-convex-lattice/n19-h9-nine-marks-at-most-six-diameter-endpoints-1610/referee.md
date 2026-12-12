@@ -1,0 +1,9 @@
+# Independent internal audit
+
+Pass for this scoped seven-endpoint exclusion. The exact 26-row union from batch 1607 was joined independently to the placement ledger. Each explicit row was then checked for clockwise or counterclockwise active order, the renumbered diameter and mark words, the two marked support edges and opposite insertion gap, the appropriate crossed diameters, and the number of marked legs. Reproduce the join with python3 -I -B check-placement.py next to the batch 1607 sibling folders.
+
+The two full trapezoids give p=xz=yw by subtracting squared unit legs from squared diameter diagonals. In modes 0 and 1 the active origin is vertex 0 and the opposite base displacement points in the chart's indicated direction. In mode 2 the common axis 26 has length D, not one, and the projection to 01 for vertex 4 gives h=p/|01|². The triangle inequality with lengths D and one gives |01|≥D−1, justifying h≤384. The ordered support circles use a right-side intersection but an occupied insertion is on the left of the insertion side; these signs apply also for indices crossing zero. A full-base width comparison is imposed only for full trapezoids. A box is rejected only after exhausting every eligible placement.
+
+The candidate pairs of inactive vertices are distinct and both have only low distances to any nonvertex. When seven pairwise disjoint low intervals are certified the completion test covers both signs and every ordered radius choice. A surviving position box is counted as containing at most one site only after verifying its diameter is below the minimum low distance. This proof does not need a five-anchor argument or a center-count assumption.
+
+The exact frozen C++ and enumeration receipts matched an independent cold build with assertions and the undefined-behavior sanitizer, including all 7+7+12 placements and all 54 completion calls. Internal audit is not external peer review or formal verification.
