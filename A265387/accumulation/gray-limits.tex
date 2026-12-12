@@ -1,0 +1,138 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Continuum many limits for normalized Gray-Fibonacci sequences},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Research notes}\enspace /\enspace Integer sequences}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+
+\newcommand{\src}[2]{\href{https://github.com/blakestone-x/math/blob/main/#1}{#2}}
+\begin{document}
+\newcommand{\gray}[2]{\src{A265387/accumulation/#1}{#2}}
+\sect{Gray--Fibonacci recurrences}{Continuum many limits after normalization by bit length}
+
+For $G(m)=m\mathbin{\mathrm{XOR}}\lfloor m/2\rfloor$, consider Sykora's recurrences
+\[
+ a_{i+2}=G(a_i+a_{i+1}),\qquad b_{i+2}=G(b_i)+G(b_{i+1}).
+\]
+With initial values $1,1$ they give \href{https://oeis.org/A265385}{OEIS A265385} and \href{https://oeis.org/A265387}{A265387}. Allow any two positive integer seeds in either sequence. The Gray transform is a bijection preserving bit length, so we can couple the two sequences by $a_i=G(b_i)$ for every $i$. Write $\ell_i$ for the common bit length and put $U_i=2^{-\ell_i}a_i$, $V_i=2^{-\ell_i}b_i$.
+
+\boxtext{\lead{Theorem}For either $W=U$ or $W=V$, every arithmetic progression of indices with positive step gives continuum many accumulation points of $W_i$. This conclusion also holds for every finite difference of $W_i$, in every positive order and with arbitrary positive integer steps.}
+
+A stronger frequency statement holds. Fix the progression step $h$ and any $\varepsilon>0$. There are $\eta>0$ and integers $N,L$ such that among any $L$ or more consecutive samples from that progression starting at index at least $N$, fewer than an $\varepsilon$ fraction fall in any one interval of radius $\eta$. The constants are uniform in the seeds and the residue class.
+
+\sub{Which linear combinations work?}
+For integers $a'_j,b'_j$, at least one nonzero, let
+\[
+ Z_i=\sum_{j=0}^{k}(a'_j V_{i+j}+b'_j U_{i+j}).
+\]
+Both conclusions hold for $Z$ if, for each $\sigma\in\{1,2\}$, the following combined list of integers has a unique smallest entry, ignoring zero coefficients and counting ties separately:
+\[
+ \nu_2(a'_j)-\sigma j,\qquad \nu_2(b'_j)-1-\sigma j. \tag{1}
+\]
+Here $\nu_2$ is the exponent of two in a nonzero rational number. One may clear denominators for rational coefficients. For either single coordinate an odd final coefficient suffices. In particular every finite difference has final coefficient one. The criterion also covers $U_i-V_i$.
+
+\sub{A consequence for ratios}
+For $x=a$ or $b$ and $t\ge1$, the same frequency conclusion holds for $x_{i+t}/x_i$ near a \emph{fixed} positive rational $r$ with $\nu_2(r)\notin\{-t,0\}$. The earlier \gray{README.md}{ratio proof} shows infinitely many accumulation points for consecutive ratios. Their cardinality remains open here. The last page explains why even an entire finite window of ratios need not determine the normalized values.
+
+\newpage
+\sect{1\quad Prefixes}{Why a pair of long prefixes cannot repeat}
+
+We give the ingredients of the earlier \gray{effective.md}{prefix obstruction} to make the constants explicit. From time three, lengths are at least two and increase by zero or one at each step. For $i\ge3$ put $D=2^{\ell_{i+1}-2}$ and $(u,v)=(\lfloor a_i/D\rfloor,\lfloor a_{i+1}/D\rfloor)$. The sum prefix is $z=u+v+c$ for a carry $c\in\{0,1\}$. With $e=1$ for $z\ge4$ and zero otherwise, the next pair is $(\lfloor v/2^e\rfloor,\lfloor G(z)/2^e\rfloor)$, since discarding low digits commutes with $G$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Pair & $(1,2)$ & $(1,3)$ & $(2,2)$ & $(2,3)$ & $(3,2)$ & $(3,3)$\\\midrule
+$c=0$ & $(2,2)$ & $(1,3)$ & $(1,3)$ & $(1,3)$ & $(1,3)$ & $(1,2)$\\
+$c=1$ & $(1,3)$ & $(1,3)$ & $(1,3)$ & $(1,2)$ & $(1,2)$ & $(1,2)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The absorbing pair $(1,3)$ is reached by time six. Thus $\ell_i\ge i-4$ for $i\ge6$. From $i=7$ the initial bits of $V_i,U_i$ are $10,11$, the length increases by one per step, and
+\[
+ 4V_{i+2}=U_i+2U_{i+1}. \tag{2}
+\]
+At depths $m\le\ell_i$, let $F_i(m),E_i(m)$ be the integers formed by the first $m$ digits of $V_i,U_i$ respectively. Then $E_i=G(F_i)$ and the carries $4F_{i+2}-E_i-2E_{i+1}$ lie in $[-4,3]$, by bounding the discarded fractions in (2).
+
+\lead{Prefix obstruction}For $p\ge1$, $S\ge 2+16^p$ and $n\ge S+6$, the pair of depth-$S$ input prefixes at $n,n+1$ cannot agree with the pair at $n+p,n+p+1$.
+
+Suppose otherwise. Read the $p$ rows cyclically at every depth through $S$. Even across the join the carries stay in $[-4,3]$. The list of the $p$ carries and the $p$ current input bits has at most $16^p$ states. Two depths between $2$ and $S$ have equal states. Repeat the intervening digit columns forever. Indeed each new carry is twice the old one plus the contribution of the new digits, and the preceding input bits suffice to compute the Gray digits. Thus all carries remain bounded. Dividing by $2^m$ and taking limits yields (2) for a time-periodic array of eventually periodic binary words.
+
+For any such nonzero input word of value $V$, its Gray value $U$ satisfies $\nu_2(U)=\nu_2(V)-1$. Extend the word leftwards by zeros, and its periodic tail to a doubly infinite periodic word. Let $j$ be the last position of disagreement, possibly nonpositive. In $2^j V$, the integer prefix ends in the input bit at $j$, and the periodic remainder has odd denominator and numerator parity equal to the periodic bit at $j$. Thus $\nu_2(V)=-j$. The last disagreement shifts to $j+1$ under Gray coding. Now minimize $q=\nu_2(U_i)$ around the time period. At this index the right side of (2) has valuation $q$ and the left has valuation at least $q+3$, a contradiction.
+
+\newpage
+\sect{2\quad Interpolation}{The last digit of a difference}
+
+Compare two finite arrays of input prefixes at the same depth $S$. Suppose their carries from (2) agree throughout and that their final input bits agree row by row. Write $\Delta$ for differences. Then
+\[
+ 4\Delta F_{i+2}=\Delta E_i+2\Delta E_{i+1}.
+\]
+Call a row zero if $\Delta F_i=0$, equivalently $\Delta E_i=0$. In every other row let $d_i=\nu_2(\Delta F_i)$. The final differing input bit is followed one place later by the final differing Gray bit. This place is inside the prefix since the last input bits agree. Hence $\nu_2(\Delta E_i)=d_i-1$.
+
+\sub{Two possible slopes}
+For two adjacent nonzero rows put $s_i=d_{i+1}-d_i$. When $s_i\ne-1$, the two summands in the difference equation have unequal valuations. The next row is nonzero with
+\[
+ s_{i+1}=\begin{cases}-2,&s_i\le-2,\\-3-s_i,&s_i\ge0.\end{cases} \tag{3}
+\]
+Assume the arrays differ. Two neighboring zero rows would force equality throughout, in both time directions. A zero row forces the next two rows, if present, to be nonzero with slope $-2$, which then persists. Thus there is at most one zero row. All preceding slopes must be $-1$, since (3) would otherwise preclude the zero.
+
+Without a zero row the slopes are initially $-1$ until the first different slope, if any. From there (3) forces slope $-2$ after at most two exceptional consecutive edges. For $p\ge k+2$, at least one of the windows $[0,k]$ and $[p,p+k]$ therefore contains only nonzero rows with
+\[
+ d_{i+j}=d_i-\sigma j\qquad(0\le j\le k)
+\]
+for $\sigma=1$ or $2$. For $k=0$ only a nonzero row is needed.
+
+\sub{How many arrays can realize two visits?}
+Write $B=\sum_j(|a'_j|+|b'_j|)$. At a visit of $Z_i$ to an interval of radius $2^{-S-2}$ about $y$, the integer $P_i=\sum_j(a'_j F_{i+j}+b'_j E_{i+j})$ lies within $B+1$ of $2^S y$. Consider two visits $p\ge k+2$ steps apart. Record the two integers $P_i$, the final input bits of all $p+k+1$ rows, and the $p+k-1$ internal carries.
+
+Equal records imply equal arrays. Otherwise, in the window of constant slope, the valuations of the nonzero summands of $\Delta P_i$ are exactly the entries of (1) plus $d_i$. The unique smallest valuation precludes $\Delta P_i=0$. The number of arrays is therefore at most
+\[
+ D_p=2^{p+k+1}8^{p+k-1}(2B+3)^2. \tag{4}
+\]
+
+\newpage
+\sect{3\quad Frequencies}{Uniform separation from concentration}
+
+Fix $h\ge1$, $0<\varepsilon\le1$. Take $g>4(k+2)/\varepsilon$ integral and $M\ge g$ large enough that
+\[
+ (k+2)\lceil M/g\rceil+\sum_{1\le j<g,\ jh\ge k+2}D_{jh}<\varepsilon M/2.
+\]
+Put $S=2+16^{Mh}$, $N=S+6$, $L=1+\lceil2M/\varepsilon\rceil$, and $\eta=2^{-S-2}$. In a block of $M$ samples $h$ steps apart starting at $n\ge N$, no pair of consecutive depth-$S$ input prefixes repeats by Section 1. Thus each array counted in (4) occurs at most once. The length bound ensures enough digits for every seed pair.
+
+Group the samples in consecutive groups of $g$ with a possible shorter final group. Pair each group's first visit with every visit in that group at least $k+2$ time steps later. There are at most $k+2$ unpaired visits per group, including the first. The displayed estimate bounds all visits, uniformly in the center. Partitioning a block of at least $L$ samples into blocks of $M$ with a short remainder gives the claimed $\varepsilon$ bound.
+
+If the compact accumulation set were countable, take an open interval about its $j$th point with frequency bound $2^{-j-1}$ for $j\ge1$. A finite subcover contains all sufficiently late values by compactness, contradicting the sum of these frequency bounds. An uncountable compact subset of the line contains a Cantor set, giving the asserted cardinality.
+
+For ratios write $r/2^t=A/D$. The combination $DW_{i+t}-AW_i$ qualifies by (1), since $\nu_2(A/D)\notin\{-t,-2t\}$. Its absolute value equals $2^{-t}D W_i|x_{i+t}/x_i-r|$ for $i\ge7$. Use the frequency bound at zero and $W_i\le1$.
+
+\sub{An obstruction for ratio windows}
+Begin a finite segment with $V_0=V_1=5/8$. Use terminating expansions, the full fractional Gray rule to obtain $U_i$, and (2) to continue. All values are dyadic, with $1/2\le V_i<3/4$ and $3/4\le U_i<1$. Let $m$ bound the last nonzero digit in every input and Gray word in the segment. For $b>m+1$ multiply every value by
+\[
+ \lambda=1+\sum_{a\ge1}\epsilon_a2^{-ab},\qquad \epsilon_a\in\{0,1\}.
+\]
+The separated digit copies do not interact under the Gray rule, which uses adjacent bits. Thus continuum many proportional segments satisfy all internal equations with identical ratios. For finitely supported choices, pick $q$ past all final scaled digits. Integer seeds $2^q\lambda V_0,2^{q+1}\lambda V_1$ in the second recurrence realize the entire segment with lengths $q+i$. The spacing depends on the horizon. This gives no such copies in a fixed seed's limit set.
+
+{\small\color{dim}\gray{interpolation.md}{Endpoint interpolation}\enspace /\enspace \gray{filters.md}{General proof and examples}\enspace /\enspace \gray{filters.py}{Exact diagnostics}\enspace /\enspace \gray{filters.txt}{Recorded checks}}
+\end{document}
