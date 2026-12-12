@@ -1,0 +1,5 @@
+# Batch 1398: The strict cone is excluded for all seven-center cases at sixteen spokes
+
+[Two-inactive proof](../Erdos-132-convex-lattice/n19-h9-sixteen-spoke-seven-center-two-inactive-strict-cone-1398/theorem.md) · [Checker](../Erdos-132-convex-lattice/n19-h9-sixteen-spoke-seven-center-two-inactive-strict-cone-1398/verify.py) · [Replay](../Erdos-132-convex-lattice/n19-h9-sixteen-spoke-seven-center-two-inactive-strict-cone-1398/replay.txt)
+
+The exactly-nine-distance 19-point row with nine hull vertices, sixteen spokes, seven centers, and full interior support now forces D²−1≤m²+√3m irrespective of the number of hull marks or diameter-inactive hull vertices. The new two-inactive proof combines with the [all-active proof](../Erdos-132-convex-lattice/n19-h9-sixteen-spoke-seven-center-full-support-strict-cone-excluded-1388/theorem.md) and the [one-inactive companion](../Erdos-132-convex-lattice/n19-h9-sixteen-spoke-seven-center-one-inactive-strict-cone-1397/theorem.md). The audited replay checked 144 graphs, 441 graph-gap pairs, 22 one-insertion assignments and 18 two-insertion assignments. The surviving weak-cone geometry is not excluded.
