@@ -1,0 +1,3 @@
+# Proof batch 172: no two-color proper threshold in the nonsplit F8 norm
+
+The [two-color threshold exclusion](../Erdos-132-convex-lattice/rare-distance-nonsplit-F8-two-old-colors-17.md) applies to an unramified nonsplit quadratic metric extension at a dyadic base place with residue F8. At least three deep rhombi force one root norm residue to carry at least 72 cross pairs. Exact occupation counts exclude all three possible group types; a second finite-field presentation reproduces the counts. Combined with the preceding threshold result, either every distance is at a single level or the only deeper color is the diameter. Those two cases and the overall nonsplit type remain open here.

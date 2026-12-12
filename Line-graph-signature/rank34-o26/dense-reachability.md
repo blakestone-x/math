@@ -1,0 +1,25 @@
+# Rank 34, ordinary order 26: disconnected dense reached graphs cannot occur
+
+**Theorem.** Let K be a simple cubic graph of ordinary girth at least six. Subdivide 20 distinct links once to form U. For a maximum matching of U, maximize the number t of exposed ordinary vertices, and let s be the number of exposed subdividing units. Let H be the ordinary graph on all ordinary neighbors of marked units reached from the exposed units by alternating exploration. If s=3 or s=4, then H is connected. In particular at rank 34 and ordinary order 26 the supposedly separate disconnected reached-graph scopes (d,t)=(4,0),(6,2),(4,1),(6,3) are empty; here d=s+t. This concerns the reached graph before erasing any links, not a quotient or a retained graph after a rematching.
+
+## Every reached component has positive excess
+
+Explore from all exposed units by unmatched edges unit→ordinary and matched edges ordinary→its mate when that mate is a unit. Reaching an exposed ordinary would allow augmentation. Reaching an OO-matched ordinary would allow a same-size switch exposing its ordinary mate, contrary to the choice of maximum t. Thus every reached ordinary matches to a reached unit. Conversely every reached matched unit is reached via its ordinary mate. Any matched neighbor of an already reached unit was visited immediately before that unit, and its other neighbors are available forward moves, so the reached ordinaries are exactly the ordinary endpoints A of the set E of reached units.
+
+Write H for the subgraph on A of ordinary links represented by E. Each H component contains at least one initially exposed unit, because the exploration path to each link lies in its component. The matching gives a bijection between ordinary vertices of that component and its reached matched units, so its edge count minus its order is the number of exposed units in it. In particular every component has positive excess, and the sum of excesses is s. Each reached unit can itself be exposed by flipping a shortest exploration path ending there, while all A vertices remain matched into E. Therefore H has minimum degree at least two: a degree-one ordinary vertex could not remain matched into E after its sole reached unit was exposed. Thus H is subcubic of ordinary girth at least six, with only degree-two and degree-three vertices.
+
+## Small positive-excess components
+
+A connected subcubic graph with positive excess contains a theta or two disjoint cycles joined by a path. Indeed there are distinct cycles; if they are disjoint, join them by a shortest path, and if they intersect then in maximum degree three a path of one off the other with distinct meeting endpoints gives a theta. Two cycles cannot meet only at a single vertex using disjoint incident directions in maximum degree three. A girth-six theta has at least nine edges since its three cycles count each edge twice, so has at least eight vertices. Two disjoint cycles use at least twelve vertices. Thus every reached component has order at least eight.
+
+Moreover neither order 8 nor order 9 supports excess at least two. For a connected graph of girth at least six on h vertices with k degree-two vertices and the others degree three, the [standard depth-two edge-centered bound](https://github.com/blakestone-x/math/blob/25632cad9f650d40e07bdbeb8de1480fd63780f8/Line-graph-signature/rank22-final-transfers/README.md#ordinary-girth-at-least-six-a-short-shore-is-impossible) gives
+$$
+h\ge 10+\frac{12h-24k}{3h-k}.
+$$
+For completeness, neighborhoods from either side of each oriented central edge consist of distinct nonbacktracking path endpoints out to depth two: a collision would make a cycle of length at most five. Their averaged size is $2+[\sum_v d(v)(d(v)-1)+2\sum_{uv}(d(u)-1)(d(v)-1)]/m$, where m=(3h−k)/2. The edge-product sum is 4m−4k+e22, with e22 the number of degree-two/degree-two edges, so dropping e22 gives the bound. Its right side decreases with k at fixed h. Excess at least two implies k≤h−4. At h=8 it gives a bound at least 10, and at h=9 a bound at least 104/11>9. Both are impossible. The same formula at h=10, k≤4 excludes excess at least three there, giving a lower order of eleven for an excess-three component.
+
+## Conclusion
+
+The entire reached graph uses v=|A|=|E|−s≤20−s ordinary vertices. For s=3 or 4 this is at most 17. A disconnected H would therefore have exactly two components, each of order at least eight and at most nine. Each then has excess exactly one, so their combined excess is two, contrary to s=3 or 4. In particular, two disjoint order-eight theta(3,3,3) components contain only 18 reached marked links and have total excess two, not four.
+
+This is a structural exclusion of the split reached graph; it does not by itself construct an acyclic matching in the connected cases. More generally, using the same component minima, a disconnected reached graph with excess three requires at least 21 reached marked links (at least 8+10 vertices and surplus three), and with excess four at least 23 (at least 8+11 vertices or 10+10, or at least 24 vertices for three components).

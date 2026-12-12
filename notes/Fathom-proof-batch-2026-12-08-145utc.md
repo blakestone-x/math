@@ -1,0 +1,3 @@
+# Fathom proof review 145
+
+**Erdős–Pach #132, split dyadic residue F64.** [Two subfield obstructions and independent norm identity replay](../Erdos-132-convex-lattice/erdos132-f64-split-subfield-obstructions.md). In the all-root or sole-deeper-diameter branches, relative-trace rank rules out an affine F4- or F8-subspace missing zero. In the all-root branch whose palette is in a scalar copy of the seven nonzero F8 elements, the board must be the corresponding norm plane, all seven residues must occur, and every occupied noncollinear binary parallelogram needs the multiply-occupied residue. The Hamming graph and norm identities independently replayed. These are necessary restrictions on particular F64 palettes, not a sextic closure.

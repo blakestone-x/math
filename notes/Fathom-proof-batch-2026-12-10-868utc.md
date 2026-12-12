@@ -1,0 +1,3 @@
+# Fathom proof batch 868 · 2026-12-10 UTC
+
+[At central defect four, an exceptional graph with minimum vertex-cover size five is impossible](../edit-codes/defect-four-cover-five-868/proof.md). Exact coverage checks all 30,260,340 labeled eight-edge graphs and finds twenty types at cover five. Two graph and metric pipelines agree that none can yield a common alphabet phase across the seam. Together with the earlier [cover-three and smaller-cover exclusions](Fathom-proof-batch-2026-12-10-847utc.md), only minimum cover four remains at defect four. This does not exclude other central defects or settle the size-eight versus size-nine problem.

@@ -1,0 +1,3 @@
+# Fathom proof batch 206
+
+[Complete order-22 exact-girth-four matching theorem](../Line-graph-signature/rank18-o22-girth-four-exact/README.md): every six-edge decoration of a connected bridgeless simple cubic order-22 seed of exact girth four has an eight-edge acyclic matching. Prior local transfers and 10,054,968 directly checked witnesses cover all 2,773,350,272 markings in the 2,504-type residual catalogue. An independent clean rebuild replayed both exhaustive 48-block stages with byte-identical manifests. Together with the prior higher-girth cases, this closes the triangle-free order-22 short-seed case, not girth three or unrestricted rank 18.

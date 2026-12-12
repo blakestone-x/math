@@ -1,0 +1,11 @@
+# Ten hull vertices cannot have six diameters in a 17-point counterexample
+
+**Theorem.** Under the established 17-point Erdős–Pach #132 reductions, no hypothetical counterexample with ten strict hull vertices has exactly six diametral pairs. Consequently at ten hull vertices the remaining diameter multiplicities are five and seven. This does not exclude the ten-hull case or solve the full problem.
+
+[Batch 971](https://github.com/blakestone-x/math/blob/0671c216e34a9b8595af1e79cfb55249c0a384d1/notes/Fathom-proof-batch-2026-12-11-971utc.md) leaves at most one diameter-inactive hull vertex, and [batch 983](https://github.com/blakestone-x/math/blob/ba176129b63abf21707e177a0835ecf4cdf83e7a/Erdos-132-convex-lattice/n17-diameter-cover/h10-m6-one-inactive-complete-983/theorem.md) closes the one-inactive six-diameter case entirely. Thus only the all-active case remains. By the 17-point forest reduction six edges on ten active sites have exactly four nontrivial tree components.
+
+Use the [ten-hull marking rules and high-rank necessary conditions](https://github.com/blakestone-x/math/blob/5425fcba5fb57d8e3f2cba9fb30ab62b9b562872/Erdos-132-convex-lattice/n17-diameter-cover/h10-upper-diameters-972/theorem.md), including at least four second-rank hull pairs from the seven nonextremes having at most two d contacts each. Without an eight-diameter-specific upper bound, the independent Python and JavaScript censuses both give five dihedral forests and 1,034 admissible hull markings. Four disjoint shards exhaust 924 terminal inputs, of which 922 close directly in 9,162,189 visits. Both remaining inputs exhaust the ten gap chambers in a larger exact replay (46,084 visits total, max 9,200). There are ten rank-leaf occurrences, representing exactly two distinct full words.
+
+For each word, the mixed cubic minors of the doubled planar Gram matrix have modular coefficient rank 120 at prime 1009, hence rational coefficient rank 120. Planarity would force all degree-three monomials to vanish, impossible for positive squared ranks. This excludes both words and completes all-active six diameters; no search cap counted as an exclusion.
+
+Run python3 verify.py for pure Node replay or python3 verify.py --accelerated for its C++17 native hot loops. The verifier matches the independent denominator, raw shards, both exact retries and the modular certificates.

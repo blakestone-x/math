@@ -1,0 +1,3 @@
+# Proof batch 157: no full line for the doubled hue in one split F64 branch
+
+In the split unramified residue-F64, all-root scalar-F8 palette branch of Erdős–Pach #132, [no Hamming line of the doubled hue can be full](../Erdos-132-convex-lattice/erdos132-f64-norm-no-full-line-obstruction.md). A full line would force squared-distance ratio 3 and at most one point on every other parallel line. The occupied quotient cells then force a forbidden monochromatic parallelogram. Each direction contributes at most 16 edges of the doubled hue. The finite-field replay passed 90 parallel-pair and 144 diagonal-lift checks. This sharpens the earlier four-full-line result, but supports with no full line and other sextic types are not addressed.

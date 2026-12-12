@@ -1,0 +1,15 @@
+# Strict consecutive distance ratios in the 17-point Erdős–Pach frequency regime
+
+Let a plane set of 17 points determine exactly eight distances \(0<d_1<\cdots<d_8\), each of the seven nondiameter levels occurring at least 18 times. Then
+\[
+ d_{j+1}<2d_j\qquad (1\le j\le7).
+\]
+In particular \(d_1>d_8/128\). The weaker nonstrict inequalities suffice for the exact interval verifiers.
+
+Suppose \(d_{j+1}\ge2d_j\) and write \(d=d_j\). Join two points in the short graph when their distance is at most \(d\). If \(A,Y,C\) is an induced two-edge path, the endpoint distance is at least \(d_{j+1}\ge2d\), and at most \(2d\) by the triangle inequality. Equality forces the three points to be equally spaced and collinear. Now \(Y\) has exactly the two short neighbors \(A,C\): for any other short neighbor \(W\) of \(Y\), if \(W\) were not short to \(A\), equality in \(WA\le WY+YA\le2d\) would force \(W=C\). Likewise \(W\) must be short to \(C\). A point within \(d\) of both endpoints \(A,C\) at separation \(2d\) is their unique midpoint \(Y\), impossible for a distinct \(W\).
+
+Inductively any short edge extending the chain at an endpoint is the unique equally spaced collinear continuation. Indeed if \(A\) is an endpoint and \(Y\) its chain neighbor that already has two neighbors, then any other short neighbor \(W\) of \(A\) is not short to \(Y\), and the induced path \(W,A,Y\) forces that continuation and again degree two at the middle. This continues until both ends stop; the equally spaced line cannot wrap around. Every noncomplete connected component contains an induced two-edge path, by taking the first three points of a shortest path between nonadjacent points. Consequently every component is either a clique or an equally spaced collinear path (including the singleton and single-edge harmless cases).
+
+For \(j\le4\), clique sizes are at most \(2j+1\) by the planar distance bounds, and a path has average degree at most two. Thus the total short edge count is at most \(17j<18j\), impossible. For \(j=5,6\), use clique caps 12 and 13. A path no longer than its respective cap has at most the corresponding clique's pair count. A longer path can be bounded by two artificial bins, one at the cap and the other holding the remaining vertices, since the first bin alone gives more than 16 pairs. Maximizing the sum of within-bin pairs over all allowed sizes therefore gives respectively \(12+5\) and \(13+4\), with counts \(76<90\) and \(84<108\). For \(j=7\), a proper component partition supports at most \(\binom{16}{2}=120<126\) short pairs; a spanning clique would omit the existing diameter and a spanning path has only 16 edges. In every case the required \(18j\) short pairs contradict the graph structure.
+
+The clique size bounds are the elementary one-distance bound and the primary results of [Erdős–Fishburn, Theorem 1](https://doi.org/10.1016/0012-365X(95)00153-N) and [Wei, Theorem 19](https://doi.org/10.37236/2917); their monotone list for one through six distances is \(3,5,7,9,12,13\).

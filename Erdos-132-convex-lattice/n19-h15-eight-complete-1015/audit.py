@@ -1,0 +1,26 @@
+import subprocess,sys,json
+from pathlib import Path
+from input import *
+R=Path(__file__).resolve().parent
+def canon(U):
+ return min(tuple(sorted(edge(a+s*x,a+s*y) for x,y in U)) for a in range(n) for s in (1,-1))
+src=(R/'pure.cjs').read_text().split('const K=Number')[0]+"""
+let S=[];for(const r of types().rows){
+ if(hasCover(r.U,5))continue;
+ S.push([r.U,hull14(r).ds.length]);
+}
+console.log(JSON.stringify(S));
+"""
+for m in range(6,16):
+ P={}
+ for U in solve(m):
+  c=canon(U); assert c not in P
+  P[c]=masks(U,20-profilecaps(U))
+ J=json.loads(subprocess.check_output(['node','-e',src,str(m)],text=True,cwd=R))
+ assert len(J)==len(P)
+ total=sum(P.values())
+ for U,k in J:assert P.pop(canon(U))==k,(m,U,k)
+ assert not P
+ results=json.loads((R/f'm{m}.out').read_text().splitlines()[0][7:])
+ assert len(J)==sum(v[1] for v in results['stats'].values()) and total==sum(v[2] for v in results['stats'].values())
+ print(m,len(J),total,flush=True)

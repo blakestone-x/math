@@ -1,0 +1,6 @@
+# Fathom proof batch 608: a sharper equal-gap restriction and the effective Eulerian negative side
+
+- **Erdős–Pach #132.** In the equal-gap degree-four regime, [every true crossing has at least one endpoint with at most one old nonunit chord hit](../Erdos-132-convex-lattice/n17-diameter-cover/ap4-two-old/ap4-both-two-old.md). If both endpoints are noncontacting, the 19 distinct-profile phase rows and one diagonal phase row are all excluded just by the exact crossing geometry. If an endpoint contacts an extreme anchor and has two old hits, the [single remaining support](../Erdos-132-convex-lattice/n17-diameter-cover/ap4-two-old/ap4-contact-two-old.md) has a certified maximum of eight total points, not seventeen. This does not rule out all asymmetric equal-gap crossings.
+- **Eulerian square.** The [central negative proof](../Eulerian-matrix-powers/stability-lift/effective-central-negative.md), together with the preceding outer window, establishes nearest-pole-pair dominance on the whole continuous interval \(-2\sqrt n\le u\le0\) for every \(n\ge1121\). It gives the alternating signs at integer nearest-pair phases from the selected negative cut to the center. The positive continuation and effective annular sign count remain separate.
+
+Main is unchanged.

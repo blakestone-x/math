@@ -1,0 +1,3 @@
+# Proof batch 189: square–hexagon two-edge intersections at order 22
+
+The [portable transfer](../Line-graph-signature/rank18-o22-square-hexagon-two-edge/README.md) handles every square and hexagon with at least two shared edges in the reduced simple order-22 girth-four rank-18 class. In the only remaining two-edge motif, the clean and absorbed variants have 12 and 3 viable masks. Their fixed replacements pass all 5,566 exact boundary dominance checks, each gaining a matching edge after a rank-two drop. Consequently a surviving square fixes four independent ports and eight distinct arm vertices. The one-edge overlap and unrestricted girth-four case are not addressed here.

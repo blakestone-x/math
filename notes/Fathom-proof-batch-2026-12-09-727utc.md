@@ -1,0 +1,3 @@
+# Batch 727: complete narrow-aperture obstruction for three or more gaps
+
+The [proof and exact census](../Erdos-132-convex-lattice/n17-diameter-cover/forest-seven-edge-narrow-cross-intervals/README.md) add cross chords across any switched interval. This closes every previously surviving pattern with three to six gaps when the total span is at most about 48.59°. The prior two-gap exclusion applies independently, leaving only monochromatic supports unless the additional no-eight-cocircular assumption applies. Under that assumption every connected seven-edge support must span more than 48.59° (the precise cutoff is in the proof). This is conditional on the stated diameter-forest hypotheses and not a solution of #132.

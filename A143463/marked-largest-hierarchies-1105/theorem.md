@@ -1,0 +1,34 @@
+# A143463: what the largest hierarchies contain
+
+This extends the size-only maximum theorem in [batch 1104](https://github.com/blakestone-x/math/blob/890471fdece9e8d9fedb83bb4795df4f6e94024f/A143463/largest-hierarchy-1104/theorem.md) for [Wieder's labelled hierarchy model](https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A143/A143463.seq). Let h=√(Cn), with C from batch 1103. The core mark of a hierarchy is the vector c=(c₂,c₃,…) of counts of its nonsingleton levels of each size, including the all-zero mark for hierarchies consisting solely of singleton levels. Let ν be the probability on finite core vectors whose coordinates are independent geometric variables on {0,1,…} with ratios 1/j!, j≥2:
+ν(c)=C^(−1)∏_(j≥2)(j!)^(−c_j).
+Almost surely only finitely many coordinates are positive because ∑1/j!<∞.
+
+**Theorem.** For any finite partition of the possible core marks, the counts of hierarchies whose scaled size (h/n)|H|−log h lies in disjoint intervals bounded below and whose mark belongs to the indicated category converge to the corresponding counts of a marked Poisson process with intensity e^(−x) dx times ν. This holds jointly with the Gaussian hierarchy-count limit; the process is independent of that limit. Thus for each fixed number of top-ranked hierarchies, their mark vectors converge jointly to independent copies of ν, independently of their scaled limiting sizes. In particular the largest hierarchy has probability tending to q=1/C≈0.395338567 of containing no nonsingleton level.
+
+There is a simultaneous bulk statistic. Let B_n be the total number of entirely singleton-level hierarchies. Then
+((K_n−h)/√(h/2), (B_n−qK_n)/√(h q(1−q)))
+converges to two independent standard normals, independent of the marked extreme process. For a finite partition the analogous centered mark-frequency vector has multinomial covariance, with the same independence.
+
+## Conditional core distribution
+
+Use the positive split of batch 1104 and put the k hierarchies in uniformly random order. A nonzero core c has D=∑j c_j, while the zero core has D=1 (reserve the first singleton). Under iid core marks with law ν, D has an exponential moment because the generating function U=P−1+z is analytic on a disk of radius bigger than one, and U(1)=C. Let S=∑D_i. The actual conditional core law given k is the iid law tilted by
+w(S)=binom(n−S+k−1,k−1)/binom(n+k−1,k−1),
+with w=0 if S>n. Conditional on the marks, the trailing singleton lengths X_i form a uniform weak composition of n−S into k slots.
+
+The full joint core law is within O(k^(3/2)/n) in total variation of the iid law, uniformly for k/h in any fixed compact subset of (0,∞). To see this, extend w to real arguments s≤n/2 by the product ∏_(j=1)^(k−1)(1−s/(n+j)); on [0,n/2], |w′(s)|≤2k/n. For S₀=k E D on this interval, E|S−S₀|=O(√k) by finite variance. The event S>n/2 has exponentially small probability by the fixed exponential moment and k=O(√n), and both w(S), w(S₀) are in [0,1]. Hence E|w(S)−w(S₀)|=O(k^(3/2)/n), and the same bound holds for E|w−Ew|. The denominator E w is uniformly bounded away from zero: w(S₀) is bounded below by a positive constant using kS₀/n=O(1), and E w differs by o(1). The total-variation claim follows. Thus for k=h+O(√h), category proportions converge in probability to ν, S=O_p(k), max D_i=O_p(log n), and the centered category counts obey the conditional multinomial CLT uniformly in k in this window. For a partition this may be singular because proportions sum to one.
+
+## Marked extremes and independence
+
+For a fixed ordered tuple of r distinct slots, the probability that each X_i exceeds its assigned threshold L_i is exactly
+binom(n−S−∑(L_i+1)+k−1,k−1)/binom(n−S+k−1,k−1).
+Take L_i=floor((n/h)(log h+x_i)), with x_i in a fixed finite threshold list. On S≤Ak and |k−h|≤M√h (fixed A,M), the log of this probability is −r log h−∑x_i+o(1), uniformly. This is the same product expansion as in 1104: the total shift is O((n/h)log h), quadratic log error O(log²n/√n), and replacing k/h by one costs o(1) even after multiplying by log h. Subtract the upper-end exceedance by inclusion–exclusion for bounded intervals.
+
+For disjoint interval/category cells, compute mixed falling-factorial moments by choosing distinct ordered slots. If the marks have proportions matching ν up to o(1), their eligible tuples number k^r times the product of the appropriate category probabilities plus o(k^r), even for overlapping categories of disjoint size intervals (repeated slots cost O(k^(r−1))). A category of ν-mass zero gives an o(k^r) count. Each tuple contributes the preceding h^(−r) asymptotic multiplied by the product of the interval integrals of e^(−x). The mixed factorial moments therefore converge to those of independent Poisson variables, uniformly on these typical mark vectors and central k. These moments imply convergence in law: tightness and uniform integrability follow from bounded moments of all higher fixed orders; the product-Poisson law is moment-determinate. This argument is for disjoint cells in the product, whether or not their separate interval or mark projections overlap.
+
+Adding the core lengths changes every scaled size by at most (h/n)max D_i=o_p(1). A fixed boundary strip has uniformly small limiting expected occupancy as its width goes down to zero, so the same cell laws hold for entire hierarchy sizes. The uniform conditional limiting law for cells depends on neither k nor the typical mark vector. Multiplying bounded test functions of the hierarchy count and bulk mark counts by the conditional cell expectation, then removing atypical vectors and using the batch 1103 Gaussian and conditional multinomial limits, gives the stated joint independence. This can first be done for the X_i extremes before the negligible perturbation. The top finite ranks follow by truncating below a fixed cutoff and then letting it tend to −∞. Marks in a finite set approximate all possible marks: include the complement in a binary partition and use its Poisson count above the cutoff, whose probability of being positive is at most e^(−x) times its ν-mass. Limiting extreme sizes have no ties, so deterministic tie-breaking in the finite model does not affect this conclusion.
+
+
+## Verification and lineage
+
+Run `python3 verify.py` for a literal weak-composition enumeration and an independent mixed falling-factorial moment calculation. The test includes disjoint interval cells with overlapping mark categories and disjoint mark categories with overlapping intervals, in addition to unbounded intervals. Finite checks are not inputs to the theorem. [Pyke's spacings survey](https://doi.org/10.1111/j.2517-6161.1965.tb00602.x) gives classical background; the result here is the marked and bulk law for the exact hierarchy core model, not a novelty claim for Poisson extremes in general.

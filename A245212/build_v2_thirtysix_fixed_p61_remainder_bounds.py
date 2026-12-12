@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Read only authenticated frozen p61 arithmetic blocks and emit one remainder selector."""
+import hashlib
+import json
+import sys
+from pathlib import Path
+BLOCK_SHA=["48644455aa4235b9dc8abf565857c13d71bdacb53c180303c1c6cf35e26f614d","516314e5e5e3bb41f4a986c2c2207c1068829f25b75efc2ca5c23a6fe234b83c","a8bd9446ef7cab33be11bc38c6eb8a1d970acd7294c9197a5d894683b87eff1a","5044a1bdd8253224b839db89b0c0a885c643278a450ae4887e2339bb0cae08de","3113cf8dba9b95a4be9b4b6c58334abdb2f376297009ec46d301a660ebae97ae","de81558b72720eed8fa86e8b08408c65a240f6aaad9a9d343e432a1152a92441","d931c05978e8afc3c6e4c1b8f3160c7565bfa12231b7fe0244c4e6597791f81e","50ec5fec2ae10e4702082c26710d078c16b3236aaa2873270ed23ee6ae3b3b3a","b6e723bf7c69f43d5d57e19a727c60db87f30c6d94572742052ed203a8c4971c","8e1f95a47c0547427b25fbc817a9d9da696394d235b81dd7e9b215b39f080e06","12a0b6b3b4c94ab39a81c0830fbc10a78770e67248e8d1d11d5353a60f4ef833","72e0396a2291cbd855622afe9f5b849b6a9a935784815f58e721a5f457db2593","6e35802f324a777dd7bca8cabc4223d8e5f06e94a00429989404bdea8f1d5004"]
+META=[[0,80,80,19776,18267,"409ac6f87a7de001e7fec28278724ae025f745ac08a8d1a2080533688e22751a"],[80,128,48,54902,11272,"1e58e169aea4817e3dd34ed8ce8ce85b828038ad0745fe893281dbc4ba01692d"],[128,149,21,52649,5046,"c927733cf8d02f298a158f1bb4cce791612a78998b71114af426124b9d3b8ed0"],[149,163,14,51038,3361,"b43f4be2c82f9b236a9b1d47dc988cdb9469cbbd078f90c5d2f86b9f82a9bc71"],[163,175,12,52955,2880,"c0de303b84e7e14248ec5ebb1e0f68e58ca147561f7f83df4725aecec88f411f"],[175,186,11,52272,2640,"d76686105573a1e0e06f79fd3717c305289f720000a47e9ea478c99b408dff4b"],[186,197,11,53044,2621,"fb3435bf90667f32f18cf2b07b6c823906ca4a855731914c7c6de80f9929423a"],[197,210,13,54177,3094,"0bd3fec1c51f4d086ad32cc220aee2bbae65d20c20bbcab65ded042774c07358"],[210,226,16,54742,3840,"43282d986b7a8812283ee8b288cc204221fffbf18b97517e2b5b15d1f4c50d3a"],[226,306,80,29190,18594,"316849f2326dd992b70d41ea2577c8e56625f40021217c8d75cbbebc9d2b4bef"],[306,368,62,54362,14492,"1fb4276e2efd6237ca2788f4ff102ac1ca4298f2ece54de007103ec49a706b9f"],[368,384,16,54503,3832,"e2d963124de3a0590b6b260ed6d5015fbdb3e132ab7b3f5a4d3b3af9403e5ecf"],[384,396,12,54505,2864,"8d8a8c46a51d2df3cdffdbd4330daff3e865d59dad027c5aebc2d9efc5f96d6c"],[396,466,69,54980,15977,"4a3fada7098517015bee7c34eb893b3934f866e97cc860148e6d3e5842770401"],[466,513,47,52490,10979,"c8e8a0bbd0e6cf819bc04b17b1eb92aecdc74d34af5bfa1f13b983637fbd81fa"],[513,527,14,53507,3332,"3c6a2c984bb4f3667aa502f4f87fde6f68d71f6d91f88ad8d4ef898f612af60b"],[527,543,16,54484,3809,"1589718f8282563a7c13b5436d8df42745dab3c40e6fb9880d015d213d8d10ba"],[543,623,80,48877,18455,"52ccab5ce426debc58d340cde67dfd7e30c34fe7bd15f85f008299b13081c8f8"],[623,637,14,54579,3325,"608ba5fd23135950e9fd2f376ae07fb974dd72cda9637d3ae045af4ca8d3e626"],[637,710,73,52361,16868,"5e1c6574ea5559c44b2830af1585e604570920d4d4cddc197be33319a4dc6731"],[710,764,54,54575,12487,"9d96b3150b82e1be421716398ac3bc46f72607802e4e6c0a0146f97835ca3811"],[764,786,22,53497,5176,"e377ad479ea97b2dd4053c9d666e1d4aa2ea959648215f2e8a18cc63ae9e8150"],[786,839,53,54899,12267,"d3af369a54a6759c31fa670095077d9b283d1d631e5d830c99f3550b5db86a0b"],[839,885,46,51724,10663,"9a57603203634fdb5b7af06e460afc06fd56cfb29105b7205f939437f3905476"],[885,929,44,54792,10257,"09e321ca849ffbbdacc68d8ecc8f02555fcfe451ccd556ca7e9199046646201c"],[929,966,37,52516,8642,"40030cb07f4e2069573d351e5edb402ad9dda6084e3029d17548876e2295d7f7"],[966,982,16,35160,3779,"3e3a9a51dd08656fbcf224b5c2b077157b4bc803944d9aabdbdd0fff56a73b78"]]
+def sha(b): return hashlib.sha256(b).hexdigest()
+def ck(x,m):
+    if not x: raise SystemExit(m)
+def main():
+    ck(len(sys.argv)==3 and sys.argv[1] in [str(i) for i in range(1,28)],
+       'usage: bounds.py 1..27 DIRECTORY_OF_FROZEN_BLOCK61_FILES')
+    j=int(sys.argv[1]);base=Path(sys.argv[2])
+    lo,hi,count,slots,size,expected=META[j-1];out=[]
+    for i in range(lo//80+1,(hi-1)//80+2):
+        b=(base/f'block61-{i}.ndjson').read_bytes()
+        ck(sha(b)==BLOCK_SHA[i-1],'original arithmetic block checksum')
+        a=json.loads(b)
+        ck(a['selector']=='61' and a['block']==i and a['item']['lo']==80*(i-1),'original block layout')
+        for k,r in enumerate(a['rows'],a['item']['lo']):
+            if k==416:
+                ck(r['V']==[61,101,1013],'omitted original support')
+                continue
+            if lo<=k<hi: out.append(r)
+    ck(len(out)==count and sum(x['slots'] for x in out)==slots,'selector quota')
+    data=''.join(json.dumps(x,separators=(',',':'))+'\n' for x in out).encode()
+    ck(len(data)==size and sha(data)==expected,'authoritative selector checksum')
+    sys.stdout.buffer.write(data)
+if __name__=='__main__':
+    main()

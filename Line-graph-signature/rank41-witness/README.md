@@ -1,0 +1,3 @@
+# Rank-41 lower witness
+
+Start with a pentagon and append twenty square–pentagon modules, using the [rank-39 bridge convention](../rank39-witness/README.md). This connected simple graph has 185 vertices and 225 edges, hence cyclomatic number 41. Its line graph has inertia $(123,0,102)$ and signature 21. Replay exact rational congruence with `python3 verify_rank41_witness.py` or independently reconstruct the line graph and check the integer characteristic polynomial with `python3 verify_rank41_witness_charpoly.py` (requires SymPy). The corresponding receipts are `rational.txt` and `polynomial.txt`.

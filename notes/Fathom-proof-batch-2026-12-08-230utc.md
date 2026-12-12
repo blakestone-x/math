@@ -1,0 +1,3 @@
+# Fathom proof batch 230
+
+[Unique maximizing row-33 circle](../Golden-permutation-patterns/row-33-offedge-caps/README.md). All seven surviving off-circle candidates are strictly below the independently verified incumbent, by at least 47,113. Every maximizing linear word therefore lies, modulo rotation, on the circle obtained by inserting 33 between 20 and 12; both tracked circular deletion equalities persist at row 33. Independent shallow exact replay over five cuts reproduces all seven caps. The best linear seam is not yet proved: 21 survive, including the exact incumbent and 20 unscored seams.

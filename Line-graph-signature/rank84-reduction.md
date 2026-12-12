@@ -1,0 +1,7 @@
+# Rank 84: structural reduction
+
+Use the even-rank [structural reduction](rank56-reduction.md) with the [constructive rank-82 theorem](rank-eighty-two-exact-max.md). The cubic expansion has 166 vertices. Even/even bridge splits give signature at most 42, and the other non-loop-leaf bridge cases use coherent matchings from lower even loop-completed blocks. The loop-only case reduces to a simple connected bridgeless unit graph with \(O+2R=166\). For \(O=0\), take 41 acyclic pairs along 82 consecutive vertices of \(C_{83}\). Long chains and nonsimple ordinary seeds use the inherited rank-82 reductions.
+
+A simple cubic seed has \(R=83-O/2\), so \(R\le3O/2\) gives even \(42\le O\le166\). The established lower-girth transfers either invoke rank 82 or absorb a sterile triangle at fixed represented rank and smaller ordinary order; the induction leaves ordinary girth at least six. The inherited rank-two transfers also handle bare hexagons and positive reached excess where needed.
+
+For \(O\le76\), \(R\ge45\) and \(18R\ge810>10r-45=795\); the [high-mark transfer band](linear-high-mark-band.md) applies. For \(O\ge112\), \(R\le27\) and \(5R\le135<r+56=140\); the [linear high-order bound](linear-high-order-bound/README.md) applies. Both use the constructive rank-82 input. The [exact theorem's table](rank-eighty-four-exact-max.md) covers the remaining orders. Thus 41 acyclic pairs give signature at most \(84-1-41=42\).

@@ -1,0 +1,6 @@
+# Fathom proof batch 585: Eulerian stability barrier and two more geometry exclusions
+
+- [Eulerian matrix square: two stability obstructions and weighted rows](../Eulerian-matrix-powers/stability-lift/README.md). Two stronger stability formulations hold through row 12, then both fail at row 13. The explicit tilted degree-12 section has ten real roots by exact Sturm count and one nonreal conjugate pair. This is **not** a counterexample to the original conjecture. The same certificate gives simple negative roots for every nonnegative weighted specialization in rows through 20, a whole parameter ray.
+- For Erdős #132, [same-anchor two-sided reveals](../Erdos-132-convex-lattice/n17-diameter-cover/diameter-degree-four-d6-one-contact-double-same.md) are excluded in the seventeen-point six-chord one-contact residual. The [near-slot exclusion](../Erdos-132-convex-lattice/n17-diameter-cover/diameter-degree-four-d6-one-contact-double-distinct-p-near.md) rules out the seven-point support whenever the noncontact endpoint reveals at its near extreme. Therefore a one-contact crossing still under consideration must reveal at different anchors, with the noncontact incidence at an interior or far anchor. The other slots and zero-contact branches remain open.
+
+The three exact replays reproduced the checked receipts. Main was not changed.

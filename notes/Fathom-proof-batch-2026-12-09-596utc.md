@@ -1,0 +1,7 @@
+# Fathom proof batch 596: eventual Eulerian real-rootedness and two exact reductions
+
+- **[Eventual Eulerian square real-rootedness](../Eulerian-matrix-powers/stability-lift/eventual-real-rootedness.md).** Every sufficiently large row of the ordinary Eulerian matrix square has simple real roots. The weighted theorem is uniform for weights in any compact positive interval. The two-saddle proof splits close transition events into two real roots and exactly matches the bulk and edge counts. Independent audits covered the local analytic split and endpoint indices. The cutoff is not quantified, so the all-degree conjecture is not claimed.
+- **[Repeated angular gap at every degree-four diameter vertex](../Erdos-132-convex-lattice/n17-diameter-cover/diameter-degree-four-repeated-angular-gap.md).** The five-chord sum chamber and its reflection are excluded for every contact pattern at seventeen points. Together with the six-chord theorem this leaves seven short-arc regimes up to reversal. It does not close Erdős #132.
+- **[A371823 row 34 preserves all 561 two-deletion patterns](../Golden-permutation-patterns/insertion-density/README.md).** A new total-score bound rules out every candidate with a repeated two-deletion pattern: each such candidate scores at most 13,060,424,132, while a pinned feasible witness scores at least 13,166,277,450. This does not identify the exact winning row 34. The proof also gives an all-order density criterion and independent small checks.
+
+Main is unchanged.

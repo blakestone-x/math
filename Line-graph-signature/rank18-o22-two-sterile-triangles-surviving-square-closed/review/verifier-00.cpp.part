@@ -1,0 +1,695 @@
+#ifdef NDEBUG
+#error "certificate verification must have assertions enabled"
+#endif
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cassert>
+#include <chrono>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <map>
+#include <numeric>
+#include <sstream>
+#include <string>
+#include <utility>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+using B=uint64_t;
+using E=pair<int,int>;
+constexpr B bit(int i){return B(1)<<i;}
+int take(B& b){int v=countr_zero(b);b&=b-1;return v;}
+constexpr int n=18,N=22,cores=5646,perCore=126;
+constexpr uint64_t pairCap=uint64_t(cores)*perCore,autoNodeCap=10'000'000,autOneCap=20'000;
+const auto started=chrono::steady_clock::now();
+uint64_t autNodes=0,autTotal=0,maxAuto=0,maxNodes=0;
+void deadline(){
+ if(chrono::steady_clock::now()-started>=chrono::seconds(40)){cerr<<"time cap; incomplete\n";exit(2);}
+}
+template<int V> using Adj=array<B,V>;
+template<int V> Adj<V> adjacency(const vector<E>& edges){
+ Adj<V> A{};
+ for(auto [x,y]:edges){
+  assert(0<=x&&x<y&&y<V&&!(A[x]&bit(y)));
+  A[x]|=bit(y);A[y]|=bit(x);
+ }
+ for(B a:A)assert(popcount(a)==3);
+ return A;
+}
+
+template<int V> int cutClass(const vector<E>& edges,B triangles=0){
+ auto A=adjacency<V>(edges);
+ const auto toggle=[&](int k){auto [u,v]=edges[k];A[u]^=bit(v);A[v]^=bit(u);};
+ const auto reach=[&](){
+  B seen=1,q=1;
+  while(q){B z=A[take(q)]&~seen;q|=z;seen|=z;}
+  return seen;
+ };
+ assert(reach()==bit(V)-1);
+ for(int i=0;i<int(edges.size());i++){
+  toggle(i);
+  if(reach()!=bit(V)-1)return 1;
+  toggle(i);
+ }
+ for(int i=0;i<int(edges.size());i++){
+  toggle(i);
+  for(int j=i+1;j<int(edges.size());j++){
+   toggle(j);
+   if(reach()!=bit(V)-1)return 2;
+   toggle(j);
+  }
+  toggle(i);
+ }
+ for(int i=0;i<int(edges.size());i++){
+  toggle(i);
+  for(int j=i+1;j<int(edges.size());j++){
+   toggle(j);
+   for(int k=j+1;k<int(edges.size());k++){
+    toggle(k);B side=reach();toggle(k);
+    int nn=popcount(side);
+    if(nn>1&&nn<V-1){
+     if(triangles&&min(nn,V-nn)==3){
+      if(nn>V/2)side^=bit(V)-1;
+      if((side&triangles)==side)continue;
+     }
+     return 3;
+    }
+   }
+   toggle(j);
+  }
+  toggle(i);
+ }
+ return 4;
+}
+template<int V> vector<B> trianglesOf(const Adj<V>& A){
+ vector<B> ts;
+ for(int a=0;a<V;a++)for(B bs=A[a]&~(bit(a+1)-1);bs;){
+  const int b=take(bs);
+  for(B cs=A[a]&A[b]&~(bit(b+1)-1);cs;)
+   ts.push_back(bit(a)|bit(b)|bit(take(cs)));
+ }
+ sort(ts.begin(),ts.end());return ts;
+}
+struct Expanded{vector<E> edges;uint64_t eligible;};
+Expanded expand(const vector<E>& E0,B t,bool literalCut){
+ const auto A=adjacency<n>(E0);
+ array<array<int,n>,n> port{};
+ for(auto& a:port)a.fill(-1);
+ array<int,N> retract{};
+ iota(retract.begin(),retract.end(),0);
+ vector<B> expectedTriangles;
+ vector<E> E1;
+ int z=n;
+ for(B q=t;q;){
+  const int i=take(q);
+  array<int,3> a{i,z,z+1};
+  retract[z]=retract[z+1]=i;z+=2;
+  expectedTriangles.push_back(bit(a[0])|bit(a[1])|bit(a[2]));
+  for(int j=0;j<3;j++)for(int k=j+1;k<3;k++)E1.emplace_back(a[j],a[k]);
+  B nbr=A[i];for(int v:a){assert(nbr);const int x=take(nbr);assert(0<=x&&x<n);port[i][x]=v;}
+  assert(!nbr);
+ }
+ assert(z==N&&expectedTriangles.size()==2);
+ for(auto [u,v]:E0){
+  int x=(t&bit(u))?port[u][v]:u,y=(t&bit(v))?port[v][u]:v;
+  assert(x>=0&&y>=0&&x!=y);
+  E1.emplace_back(min(x,y),max(x,y));
+ }
+ sort(E1.begin(),E1.end());
+ assert(E1.size()==33);
+ const auto Eadj=adjacency<N>(E1);
+ sort(expectedTriangles.begin(),expectedTriangles.end());
+ assert(trianglesOf<N>(Eadj)==expectedTriangles);
+ // Independent literal contraction and markability audit from the
+ // validated expanded triangles, not from the construction map.
+ vector<B> literal;
+ for(int a=0;a<N;a++)for(int b=a+1;b<N;b++)if(Eadj[a]&bit(b))
+  for(int c=b+1;c<N;c++)if((Eadj[a]&bit(c))&&(Eadj[b]&bit(c)))literal.push_back(bit(a)|bit(b)|bit(c));
+ assert(literal.size()==2);
+ array<int,N> map{};
+ iota(map.begin(),map.end(),0);
+ B sterile=0;
+ for(B tri:literal){
+  assert(!(sterile&tri));sterile|=tri;
+  const int center=countr_zero(tri);
+  for(B q=tri;q;)map[take(q)]=center;
+ }
+ assert(map==retract);
+ vector<E> back;
+ uint64_t eligible=0;
+ for(int j=0;j<33;j++){
+  const auto[u,v]=E1[j];
+  if(map[u]==map[v])continue;
+  assert(!(sterile&bit(u))||!(sterile&bit(v)));
+  if(!(sterile&(bit(u)|bit(v))))eligible|=uint64_t(1)<<j;
+  back.emplace_back(min(map[u],map[v]),max(map[u],map[v]));
+ }
+ sort(back.begin(),back.end());assert(back==E0&&popcount(eligible)==21);
+ if(literalCut)assert(cutClass<N>(E1,sterile)==4);
+ return {E1,eligible};
+}
+
+
+
+
+template<int V> vector<B> squareSets(const Adj<V>& A){
+ vector<B> out;
+ for(int i=0;i<V;i++)for(int j=i+1;j<V;j++){
+  for(B a=A[i]&A[j];a;){
+   const int k=take(a);
+   for(B b=a;b;){
+    const int l=take(b);
+    // The vertices i,j are the lexicographically smaller opposite pair.
+    if(i<k)out.push_back(bit(i)|bit(j)|bit(k)|bit(l));
+   }
+  }
+ }
+ sort(out.begin(),out.end());
+ assert(adjacent_find(out.begin(),out.end())==out.end());
+ return out;
+}
+
+using Perm=array<int,n>;
+vector<Perm> automorphisms(const Adj<n>& A){
+ // Distance shell counts are invariant under every automorphism.
+ array<array<int,n>,n> color{};
+ for(int u=0;u<n;u++){
+  B q=bit(u),visited=q;
+  for(int j=0;q;j++){
+   color[u][j]=popcount(q);
+   B p=0;for(B x=q;x;)p|=A[take(x)];
+   q=p&~visited;visited|=q;
+  }
+  assert(visited==bit(n)-1);
+ }
+ vector<Perm> all;
+ Perm image{};image.fill(-1);
+ uint64_t local=0;
+ auto rec=[&](auto&& self,B domain,B range)->void{
+  if(++autNodes>autoNodeCap||++local>autOneCap){cerr<<"automorphism cap; incomplete\n";exit(2);}
+  if(domain==0){
+   for(int u=0;u<n;u++)for(int v=0;v<n;v++)
+    assert(bool(A[u]&bit(v))==bool(A[image[u]]&bit(image[v])));
+   all.push_back(image);return;
+  }
+  int chosen=-1;B accept=0;
+  for(B d=domain;d;){
+   const int u=take(d);
+   B good=0;
+   for(B r=range;r;){
+    const int v=take(r);
+    if(color[u]!=color[v])continue;
+    bool ok=true;
+    for(B q=(bit(n)-1)^domain;q;){
+     const int w=take(q);
+     if(bool(A[u]&bit(w))!=bool(A[v]&bit(image[w]))){ok=false;break;}
+    }
+    if(ok)good|=bit(v);
+   }
+   if(!good)return;
+   if(chosen<0||popcount(good)<popcount(accept)){chosen=u;accept=good;}
+  }
+  for(B r=accept;r;){
+   const int v=take(r);image[chosen]=v;
+   self(self,domain^bit(chosen),range^bit(v));
+  }
+  image[chosen]=-1;
+ };
+ rec(rec,bit(n)-1,bit(n)-1);
+ sort(all.begin(),all.end());
+ assert(!all.empty()&&adjacent_find(all.begin(),all.end())==all.end());
+ for(int i=0;i<n;i++)assert(all.front()[i]==i);
+ autTotal+=all.size();maxAuto=max<uint64_t>(maxAuto,all.size());maxNodes=max(maxNodes,local);
+ return all;
+}
+
+
+namespace W {
+using B=uint64_t;
+using E=pair<int,int>;
+constexpr B bit(int x){return B(1)<<x;}
+int take(B& x){int i=countr_zero(x);x&=x-1;return i;}
+constexpr int N=22,M=33,K=6;
+constexpr B vertices=bit(N)-1,links=bit(M)-1;
+constexpr int fixedWeightMasks=54264;
+constexpr uint64_t dpCap=4'000'000;
+const auto start=chrono::steady_clock::now();
+uint64_t calls=0;
+array<array<int,K+1>,M+1> choose{};
+array<B,M> conflict{};
+array<bool,4096> hexRule{},hexOldExtend{};
+unordered_map<B,uint64_t> memo;
+using Graph=array<B,N>;
+struct Ring{vector<int> in,out;bool chordless=false,clean=false;};
+void deadline(){if(chrono::steady_clock::now()-start>=chrono::seconds(40)){cerr<<"wall cap; incomplete"<<endl;exit(2);}}
+void addConflict(int a,int b){
+ assert(0<=a&&a<M&&0<=b&&b<M&&a!=b);
+ conflict[a]|=bit(b);conflict[b]|=bit(a);
+}
+uint64_t count(B q,int k){
+ if(!k)return 1;
+ if(popcount(q)<k)return 0;
+ if(++calls>dpCap){cerr<<"exact counting cap; incomplete"<<endl;exit(2);}
+ if(calls%8192==1)deadline();
+ const B key=(q<<3)|k;
+ if(auto i=memo.find(key);i!=memo.end())return i->second;
+ int piv=-1,largest=0;
+ for(B z=q;z;){
+  int v=take(z),d=popcount(conflict[v]&q);
+  if(d>largest){piv=v;largest=d;}
+ }
+ if(!largest)return choose[popcount(q)][k];
+ q^=bit(piv);
+ const uint64_t skip=count(q,k),keep=count(q&~conflict[piv],k-1);
+ const uint64_t a=skip+keep;
+ memo.emplace(key,a);
+ return a;
+}
+void init(){
+ choose[0][0]=1;
+ for(int i=1;i<=M;i++){
+  choose[i][0]=1;
+  for(int j=1;j<=K;j++)choose[i][j]=choose[i-1][j-1]+choose[i-1][j];
+ }
+ assert(choose[21][K]==fixedWeightMasks);
+ for(int q:{3,9,65,7,11,67,69,70,73,76,81,82,97,193,194,321,324,577}){
+  for(int a=0;a<6;a++)for(int d:{-1,1}){
+   int L=0;
+   for(int i=0;i<6;i++){
+    int v=(a+d*i+6)%6;
+    int e=d==1?v:(v+5)%6;
+    if(q&1<<i)L|=1<<e;
+    if(q&1<<(i+6))L|=1<<(v+6);
+   }
+   hexRule[L]=true;
+  }
+ }
+ assert(std::count(hexRule.begin(),hexRule.end(),true)==171);
+ for(int i=0;i<4096;i++){
+  const int inside=i&63,spoke=i>>6;
+  if(popcount(B(inside))>=4)continue;
+  for(int ss=spoke;;ss=(ss-1)&spoke){
+   if(hexRule[inside|(ss<<6)]){hexOldExtend[i]=true;break;}
+   if(!ss)break;
+  }
+ }
+}
+vector<Ring> rings(const Graph& A,const array<array<int,N>,N>& I,int L){
+ vector<Ring> out;
+ array<int,N> P{};
+ auto go=[&](auto&&self,int root,int u,int d,B seen)->void{
+  if(d==L){
+   if(!(A[u]&bit(root))||P[1]>=u)return;
+   Ring r;
+   r.chordless=true;
+   B outside=0;
+   for(int i=0;i<L;i++){
+    int a=P[i],b=P[(i+1)%L],c=P[(i+L-1)%L];
+    r.in.push_back(I[a][b]);
+    B s=A[a]&~(bit(b)|bit(c));
+    assert(popcount(s)==1);
+    int v=countr_zero(s);
+    if(s&seen)r.chordless=false;
+    if(!(outside&s))outside|=s;
+    r.out.push_back(I[a][v]);
+   }
+   if(r.chordless&&popcount(outside)==L){
+    B left=vertices^seen,reach=bit(countr_zero(left)),q=reach;
+    while(q){B n=A[take(q)]&left&~reach;reach|=n;q|=n;}
+    r.clean=reach==left;
+   }
+   out.push_back(r);return;
+  }
+  for(B z=A[u]&~(seen|(bit(root)-1));z;){
+   const int v=take(z);P[d]=v;self(self,root,v,d+1,seen|bit(v));
+  }
+ };
+ for(int root=0;root<N;root++){P[0]=root;go(go,root,root,1,bit(root));}
+ return out;
+}
+
+constexpr int n=N,m=M,marks=K;
+constexpr uint64_t exactBudget=2'000'000,rawAuditCap=2ULL*fixedWeightMasks;
+int seedId=-1;
+bool firstUnion=false;
+uint64_t unionAudits=0;
+uint64_t greedySuccess=0,greedyTries=0,fallback=0,exactSuccess=0,exactNodes=0,greedySteps=0,audited=0;
+uint64_t digest=0xcbf29ce484222325ULL;
+void fold(uint64_t val){for(int i=0;i<8;i++){digest^=val&255;digest*=0x100000001b3ULL;val>>=8;}}
+struct Link { int a,b,seed; B nodes; };
+struct Forest { B used=0; array<B,8> part{};int k=0; };
+vector<Link> L;
+B adj[n+marks];
+bool extend(const Forest& before,Forest& after,const Link& e) {
+ if(before.used&e.nodes)return false;
+ const B a=adj[e.a]&before.used,b=adj[e.b]&before.used;
+ after.used=before.used|e.nodes;
+ after.k=0;
+ B merged=e.nodes;
+ for(int k=0;k<before.k;k++) {
+  B p=before.part[k],v=p&a,w=p&b;
+  if(v&&w)return false;
+  B z=v|w;
+  if(z&(z-1))return false;
+  if(z)merged|=p;
+  else after.part[after.k++]=p;
+ }
+ after.part[after.k++]=merged;
+ return true;
+}
+
+using W=uint64_t;
+bool exact(int start,int need,const Forest& F,W previous,W& answer){
+ if(exactNodes==exactBudget){cerr<<"exact-search node budget reached"<<endl;exit(2);}
+ ++exactNodes;
+ if(!need){answer=previous;return true;}
+ if(start+need>int(L.size()))return false;
+ for(int j=start;j+need<=int(L.size());j++){
+  Forest G;
+  if(extend(F,G,L[j])&&exact(j+1,need-1,G,previous|bit(j),answer))return true;
+ }
+ return false;
+}
+void audit(const vector<E>& K,B mark,W chosen){
+ assert(popcount(chosen)==8);
+ array<B,n+marks> reconstructed{};
+ auto join=[&](int a,int b){reconstructed[a]|=bit(b);reconstructed[b]|=bit(a);};
+ for(int j=0;j<m;j++){
+  auto [a,b]=K[j];
+  if(mark&bit(j)){
+   const int u=n+popcount(mark&(bit(j)-1));
+   join(a,u);join(u,b);
+  }else join(a,b);
+ }
+ B used=0;
+ for(B a=chosen;a;){
+  const auto l=L.at(take(a));
+  assert(l.a!=l.b&&l.nodes==(bit(l.a)|bit(l.b)));
+  assert(reconstructed[l.a]&bit(l.b));
+  assert(!(used&l.nodes));used|=l.nodes;
+ }
+ assert(popcount(used)==16);
+ int twiceEdges=0,components=0;
+ for(B p=used;p;)twiceEdges+=popcount(reconstructed[take(p)]&used);
+ B unseen=used;
+ while(unseen){
+  ++components;
+  B to=bit(take(unseen));
+  while(to){B reach=reconstructed[take(to)]&unseen;to|=reach;unseen^=reach;}
+ }
+ assert(twiceEdges==2*(16-components));
+
+ // Independent selected-graph audit on the first witness at each seed
+ // and at dispersed fixed indices: rebuild a literal edge list, then
+ // reject any repeated union in the induced graph on chosen endpoints.
+ if(firstUnion||audited%4093==0){
+  vector<E> literal;
+  int unit=n;
+  for(int j=0;j<m;j++){
+   const auto [u,v]=K[j];
+   if(mark&bit(j)){literal.emplace_back(u,unit);literal.emplace_back(v,unit++);}
+   else literal.emplace_back(u,v);
+  }
+  assert(unit==n+marks&&int(literal.size())==m+marks);
+  array<int,n+marks> parent{};
+  iota(parent.begin(),parent.end(),0);
+  auto find=[&](int v){while(parent[v]!=v)v=parent[v];return v;};
+  for(auto[u,v]:literal)if((used&bit(u))&&(used&bit(v))){
+   const int x=find(u),y=find(v);assert(x!=y);parent[x]=y;
+  }
+  ++unionAudits;firstUnion=false;
+ }
+ fold(mark);fold(chosen);
+ ++audited;
+}
+uint32_t rnd(uint32_t& s){s^=s<<13;s^=s>>17;s^=s<<5;return s;}
+bool witness(const vector<E>& K,B mark){
+ L.clear();fill(begin(adj),end(adj),0);
+ auto add=[&](int a,int b,int e){
+  L.push_back({a,b,e,bit(a)|bit(b)});
+  adj[a]|=bit(b);adj[b]|=bit(a);
+ };
+ int u=n;
+ for(int i=0;i<m;i++){
+  auto [a,b]=K[i];
+  if(mark&bit(i)){add(a,u,i);add(u++,b,i);}
+  else add(a,b,i);
+ }
+ assert(u==n+marks&&L.size()==m+marks);
+ int perm[40];iota(perm,perm+L.size(),0);
+ auto direct=[&](int i){return L[i].a<n&&L[i].b<n;};
+ auto directFirst=[&](){
+  stable_sort(perm,perm+L.size(),[&](int a,int b){return direct(a)>direct(b);});
+ };
+ directFirst();
+ uint32_t salt=0xf81af2b7u^uint32_t(mark)^uint32_t(mark>>32)*0x9e3779b9u;
+ if(!salt)salt=1;
+ for(int r=0;r<16;r++){
+  ++greedyTries;
+  W chosen=0;
+  Forest F;
+  int h=0;
+  for(int j=0;j<int(L.size());j++){
+   ++greedySteps;
+   int z=perm[j];
+   Forest G;
+   if(!extend(F,G,L[z]))continue;
+   F=G;chosen|=bit(z);
+   if(++h==8){
+    ++greedySuccess;audit(K,mark,chosen);return true;
+   }
+  }
+  for(int i=int(L.size())-1;i>0;i--)swap(perm[i],perm[rnd(salt)%(i+1)]);
+  if(r%4<=1)directFirst();
+ }
+ ++fallback;
+ W chosen=0;
+ if(!exact(0,8,Forest{},0,chosen))return false;
+ ++exactSuccess;audit(K,mark,chosen);return true;
+}
+
+
+int hexDischarge(B marks,const vector<Ring>& H){
+ bool pure=false;
+ for(const auto& h:H)if(h.clean){
+  int q=0;
+  for(int i=0;i<6;i++){
+   if(marks&bit(h.in[i]))q|=1<<i;
+   if(marks&bit(h.out[i]))q|=1<<(i+6);
+  }
+  if(hexOldExtend[q])return 1;
+  if(popcount(B(q&63))>=4)pure=true;
+ }
+ return pure?2:0;
+}
+struct Tot {uint64_t square=0,penta=0,admitted=0,oldHex=0,pureHex=0;};
+void addTotals(Tot& a,const Tot& b){
+ a.square+=b.square;a.penta+=b.penta;a.admitted+=b.admitted;
+ a.oldHex+=b.oldHex;a.pureHex+=b.pureHex;
+}
+
+// Independent motif oracle: delete the least numbered edge of each
+// cycle, then enumerate only length-(l-1) paths between its endpoints
+// using edges of larger index. Restore the deleted closing edge.
+vector<Ring> literalRings(const vector<E>& edges,int length){
+ array<vector<pair<int,int>>,N> neighbors;
+ for(int i=0;i<M;i++){
+  auto [u,v]=edges[i];
+  neighbors[u].push_back({v,i});
+  neighbors[v].push_back({u,i});
+ }
+ vector<Ring> result;
+ for(int first=0;first<M;first++){
+  const auto [u,v]=edges[first];
+  vector<int> path{u},pathEdges;
+  auto go=[&](auto&&self,int cur,int remain)->void{
+   if(!remain){
+    if(cur!=v)return;
+    Ring out;out.in=pathEdges;out.in.push_back(first);out.chordless=true;
+    array<bool,N> external{};
+    bool distinct=true;
+    for(int p=0;p<length;p++){
+     const int x=path[p],a=path[(p+1)%length],b=path[(p+length-1)%length];
+     for(auto[y,id]:neighbors[x])if(y!=a&&y!=b){
+      out.out.push_back(id);
+      if(find(path.begin(),path.end(),y)!=path.end())out.chordless=false;
+      if(external[y])distinct=false;
+      external[y]=true;
+     }
+    }
+    assert(out.in.size()==size_t(length)&&out.out.size()==size_t(length));
+    if(out.chordless&&distinct){
+     array<bool,N> seen{};
+     for(int x:path)seen[x]=true;
+     int root=0;while(seen[root])++root;
+     vector<int> queue{root};seen[root]=true;
+     for(size_t i=0;i<queue.size();i++)for(auto[y,j]:neighbors[queue[i]])if(!seen[y]){
+      seen[y]=true;queue.push_back(y);
+     }
+     out.clean=int(queue.size())==N-length;
+    }
+    result.push_back(out);return;
+   }
+   if(cur==v)return;
+   for(auto[next,id]:neighbors[cur])if(id>first&&find(path.begin(),path.end(),next)==path.end()){
+    path.push_back(next);pathEdges.push_back(id);
+    self(self,next,remain-1);path.pop_back();pathEdges.pop_back();
+   }
+  };
+  go(go,u,length-1);
+ }
+ return result;
+}
+void compareRings(const vector<Ring>& a,const vector<Ring>& b){
+ auto signatures=[](const vector<Ring>& V){
+  vector<tuple<B,B,bool,bool>> r;
+  for(const auto& c:V){
+   B inside=0,outside=0;for(int x:c.in)inside|=bit(x);for(int x:c.out)outside|=bit(x);
+   r.emplace_back(inside,outside,c.chordless,c.clean);
+  }
+  sort(r.begin(),r.end());
+  return r;
+ };
+ assert(signatures(a)==signatures(b));
+}
+B edgeset(const vector<int>& E0){B b=0;for(int e:E0)b|=bit(e);return b;}
+uint64_t literalAudits=0;
+bool conflictAccepts(B mark,B allowed,const array<B,M>& graph){
+ if(mark&~allowed)return false;
+ for(B x=mark;x;)if(graph[take(x)]&mark)return false;
+ return true;
+}
+Tot literalMaskAudit(B available,B allowed,const array<B,M>& squareConflict,
+                     const vector<Ring>& S,const vector<Ring>& P,const vector<Ring>& H){
+
+ vector<B> squareInside,squarePairs,pentaInside,pentaPairs;
+ for(const auto& q:S){
+  assert(q.clean);
+  squareInside.push_back(edgeset(q.in));
+  squarePairs.push_back(bit(q.out[0])|bit(q.out[2]));
+  squarePairs.push_back(bit(q.out[1])|bit(q.out[3]));
+ }
+ for(const auto& q:P)if(q.clean){
+  pentaInside.push_back(edgeset(q.in));
+  for(int i=0;i<5;i++)for(int j:{0,1,3})pentaPairs.push_back(bit(q.in[i])|bit(q.out[(i+j)%5]));
+ }
+ vector<int> rules;
+ for(int q=0;q<4096;q++)if(hexRule[q])rules.push_back(q);
+ assert(rules.size()==171);
+ Tot R;
+
+ vector<int> positions;for(B t=available;t;)positions.push_back(take(t));
+ assert(positions.size()==21);
+ B bits=63;
+ while(bits<bit(21)){
+  B mark=0;for(B a=bits;a;)mark|=bit(positions[take(a)]);
+
+  if(++literalAudits>rawAuditCap){cerr<<"literal audit cap; incomplete"<<endl;exit(2);}
+  if(literalAudits%65536==1)deadline();
+  bool valid=true;
+  for(B b:squareInside)if(mark&b){valid=false;break;}
+  if(valid)for(B b:squarePairs)if((mark&b)==b){valid=false;break;}
+  assert(valid==conflictAccepts(mark,allowed,squareConflict));
+  if(valid){
+   ++R.square;
+   for(B b:pentaInside)if(popcount(mark&b)>1){valid=false;break;}
+   if(valid)for(B b:pentaPairs)if((mark&b)==b){valid=false;break;}
+   assert(valid==conflictAccepts(mark,allowed,conflict));
+   if(valid){
+    ++R.penta;
+    bool old=false,pure=false;
+    for(const auto& h:H)if(h.clean){
+     int q=0;
+     for(int i=0;i<6;i++){
+      if(mark&bit(h.in[i]))q|=1<<i;
+      if(mark&bit(h.out[i]))q|=1<<(i+6);
+     }
+     if(popcount(B(q&63))>=4)pure=true;
+     // Direct subset membership instead of the accelerated 4096-entry table.
+     for(int rule:rules)if((q&63)==(rule&63)&&(q&rule)==rule){old=true;break;}
+     if(old)break;
+    }
+    const int b=old?1:(pure?2:0);
+    assert(b==hexDischarge(mark,H));
+    if(old)++R.oldHex;else if(pure)++R.pureHex;else ++R.admitted;
+   }
+  }
+  const B low=bits&(-bits),ripple=bits+low;
+  bits=ripple|(((bits^ripple)>>2)/low);
+ }
+ return R;
+}
+
+
+void reconcile(const Tot&a,const Tot&b){
+ assert(a.square==b.square&&a.penta==b.penta&&a.oldHex==b.oldHex&&a.pureHex==b.pureHex&&a.admitted==b.admitted);
+}
+
+}
+constexpr uint64_t NONE=0xcbf29ce484222325ULL;
+void fold(uint64_t& d,uint64_t x){for(int i=0;i<8;i++){d^=x&255;d*=0x100000001b3ULL;x>>=8;}}
+struct Budget {
+ int j,a,b,rows,active,pe,old,pure,activeDirect,direct,maxDirect,maxPost,coreRecords,cleanTypes,cleanIncidences;
+ uint64_t preFold,rowFold,verdictFold;
+};
+constexpr array<Budget,504> exactBlocks{{
+ {1544,106758,106827,69,69,170591,154788,3475,65,12328,1307,9724,2,67,165,0xbbf9a81928d680d6ULL,0xe149f882ce8c9e28ULL,0x8bc5cc3e784155faULL},
+ {1545,106827,106896,69,64,99925,95501,1879,54,2545,207,9724,3,59,136,0x413c0221d54bd3c2ULL,0xafe240bc8cbabe0ULL,0xc0c7a2c53c0d3289ULL},
+ {1546,106896,106965,69,68,192688,157929,7422,65,27337,9724,9724,6,56,98,0x3369a022dc746710ULL,0x56e42b042fa4b2d8ULL,0xa2421ffe8e0ce78ULL},
+ {1547,106965,107034,69,68,78759,63841,3606,66,11312,937,3894,4,60,97,0xf83f860f8c99c62dULL,0x3c0ef5359ce6e34dULL,0x69aff60f9bf17480ULL},
+ {1548,107034,107104,70,70,324975,309972,3963,67,11040,3172,9724,4,70,221,0x13ebf1694621ce6ULL,0x15c076c787f8721eULL,0x1a47a40655a2eb17ULL},
+ {1549,107104,107173,69,69,377099,359096,3712,68,14291,1569,9724,4,65,209,0xeed5fbfb6e183d47ULL,0x545b9f35018bbd87ULL,0xded76e12221c829eULL},
+ {1550,107173,107242,69,69,92317,79288,4027,68,9002,867,9724,4,62,110,0xffd552747d23fe60ULL,0x1300d61cd9c432adULL,0x5c35b1e82a042c5fULL},
+ {1551,107242,107311,69,67,102086,80015,4299,64,17772,3172,9724,3,56,97,0xe74ba48e6255e8f8ULL,0xe89483cb10befe59ULL,0xb395878114a8695dULL},
+ {1552,107311,107380,69,68,326706,286548,6062,68,34096,9724,9724,3,56,140,0x1972d35524a8fad4ULL,0xf13880232e55d9b8ULL,0x59f9257de9e0a8eULL},
+ {1553,107380,107449,69,64,105074,85797,4293,58,14984,3172,9724,3,55,107,0xaf372957cd56a986ULL,0x3b9a32e5a4785247ULL,0x1113d6c890195951ULL},
+ {1554,107449,107518,69,68,178950,158923,3196,63,16831,3804,9724,3,66,201,0x7100e0adfb31a73eULL,0x8c99308494537146ULL,0x698aac9b8a228d69ULL},
+ {1555,107518,107588,70,70,142313,120354,3548,69,18411,3804,9724,2,61,132,0x46908281ae294820ULL,0x21475aa229190482ULL,0xc3b84ec8522c1d44ULL},
+ {1556,107588,107657,69,68,121566,93723,3230,67,24613,3804,9724,3,58,112,0xd3be4bf3aad2c291ULL,0x311f5a737e82379eULL,0x21a9b732049237b9ULL},
+ {1557,107657,107726,69,66,89682,64759,5883,63,19040,3804,9724,3,53,83,0x75c62a2f87cbee08ULL,0xbe93ee6ea2cc0e3dULL,0x493988476f22951bULL},
+ {1558,107726,107795,69,67,89097,74039,3628,63,11430,3144,9724,3,58,98,0x7aa6f0c47ccd3dd8ULL,0xd146580dd97bfbdfULL,0xeda98166a371d07eULL},
+ {1559,107795,107864,69,69,301910,281951,4855,68,15104,1487,9724,5,60,162,0x29228c31fb6ef4dbULL,0xb4ac072ff1cdf83fULL,0x6ebbdc1e3ac08df3ULL},
+ {1560,107864,107933,69,65,58890,46848,3085,62,8957,1243,3894,4,53,96,0x78b7f4c3e31b8d06ULL,0x24ac5c86f7ef338dULL,0xd67f7b6152f2c9d5ULL},
+ {1561,107933,108002,69,66,58011,40770,2793,61,14448,3804,3804,4,47,84,0x40d89b32a5a533adULL,0x1548c7ad5758524fULL,0x2d67c1f9b150fb66ULL},
+ {1562,108002,108072,70,68,103105,76182,5711,66,21212,3894,9724,4,49,78,0xb0eaf72e620c1910ULL,0xb9a254d293a5d84bULL,0xeb61d45a67a59f88ULL},
+ {1563,108072,108141,69,69,245023,230359,2525,69,12139,1307,9724,4,69,216,0xf7becd5fee6e8a06ULL,0x9af06ea6b950af10ULL,0x4baad6b7ba91cd0cULL},
+ {1564,108141,108210,69,68,154904,131746,7611,66,15547,2161,9724,4,58,109,0x12bc74765ce13892ULL,0xa430a019a9477792ULL,0x5cb116a823ca0113ULL},
+ {1565,108210,108279,69,66,186940,156600,4250,65,26090,3804,9724,3,48,106,0x5aa6d38482965e80ULL,0x7dd51dff0fba6620ULL,0x12b46c4473aad21eULL},
+ {1566,108279,108348,69,68,105726,90308,4982,68,10436,1323,9724,5,56,102,0xe8339b4d1e68ee2dULL,0x9c0ab5ce80749e0dULL,0x6e1b4b781326f79aULL},
+ {1567,108348,108417,69,69,132095,106984,7420,65,17691,1707,9724,3,63,113,0xb418f2f80fe1e3abULL,0xe8633afaa043c5d9ULL,0xb32fe7a88b3e278bULL},
+ {1568,108417,108487,70,68,109322,96652,1619,62,11051,3894,9724,3,63,170,0x25d37a93c74d3f32ULL,0xbe140bac55f22ae5ULL,0xa18a732bf2479a9eULL},
+ {1569,108487,108556,69,69,133650,88392,6966,66,38292,3144,9724,3,45,76,0x537fdb88559c1c45ULL,0xf75511cf0fa6da87ULL,0x1d246d09e9159e78ULL},
+ {1570,108556,108625,69,66,112153,82832,2812,63,26509,3804,9724,2,53,105,0x59e5a1862ecd1cb6ULL,0x6beac1e6bd532996ULL,0xe12a85481c179cb2ULL},
+ {1571,108625,108694,69,67,88401,68520,3934,65,15947,1707,9724,3,50,84,0x929b724338ac9dccULL,0xd576476212d7964aULL,0x8a3d93049a4f8d74ULL},
+ {1572,108694,108763,69,69,141108,132986,1625,62,6497,1307,9724,2,69,199,0xb519fd4c99268e09ULL,0x7d8242db827a9a97ULL,0x1be3666a4c56a66bULL},
+ {1573,108763,108832,69,69,116636,101532,3393,63,11711,1644,9724,4,64,130,0x57c0df1535f4758eULL,0xa7d8cae2a49d4fa4ULL,0xb9eb29379dc1d1aeULL},
+ {1574,108832,108901,69,67,182795,150029,5485,65,27281,3172,9724,5,60,115,0x32980dc46a4ff2e3ULL,0xef1e89cf3a7e992fULL,0x9f49867032c08a2eULL},
+ {1575,108901,108971,70,69,102120,75475,4592,67,22053,3172,9724,4,52,81,0x224c6dcfcd20859eULL,0x7f23d4603a0ce1d3ULL,0x87f5389689a8299eULL},
+ {1576,108971,109040,69,69,267250,241202,5562,66,20486,2471,9724,4,61,136,0xb54405208ac05092ULL,0xc3febc7740122b5eULL,0x3f8c960d1f44dd5eULL},
+ {1577,109040,109109,69,65,36604,29039,1459,52,6106,1092,9724,3,53,98,0x557ee52f8de0916bULL,0x9a367f4e3fa2a7bbULL,0x12f2cfc77156c70eULL},
+ {1578,109109,109178,69,65,95806,72333,2655,65,20818,3144,9724,4,37,65,0xb8ba2939d38b8926ULL,0xe74cc20c3ef1c14aULL,0xeafa265035634efbULL},
+ {1579,109178,109247,69,69,122910,96020,5447,66,21443,3816,9724,4,56,85,0xc0455b5c396fa1a2ULL,0x7aecbd1d17b1e525ULL,0x9b29de5be0c9f200ULL},
+ {1580,109247,109316,69,69,151831,131285,3974,65,16572,1594,9724,4,55,92,0x18eec1d5a33c16b0ULL,0xdeb41f0cf4145bfeULL,0x25b5dbd747410f22ULL},
+ {1581,109316,109385,69,67,130131,89143,4308,67,36680,9724,9724,3,36,52,0xc31bdc7a39d73292ULL,0xf8560f1cde10850ULL,0x9bdd987c77de505aULL},
+ {1582,109385,109455,70,63,121022,104284,3866,60,12872,3144,9724,3,43,89,0xbfd3b6a58fbb80b1ULL,0x1f0dc9764e36c98aULL,0x477198ed65f96020ULL},
+ {1583,109455,109524,69,69,171741,139860,4071,67,27810,3804,9724,3,51,95,0x870b7c67a83142ceULL,0x7034ec28d676f6a7ULL,0xe028b08f88fd50a4ULL},
+ {1584,109524,109593,69,68,103435,92431,2874,62,8130,1243,9724,3,61,105,0xcf8ca0d04ef7804fULL,0x84cff6ccff66c4efULL,0x47472c93d223339fULL},
+ {1585,109593,109662,69,69,293102,269837,5909,65,17356,2584,9724,3,65,143,0xbac414a0a670151aULL,0xec7c63ff417d005fULL,0x7b5d1f5b43cc11f4ULL},
+ {1586,109662,109731,69,67,189959,155435,5597,67,28927,9724,9724,3,48,84,0x898cfbb051d2c3c3ULL,0x3d832900268c171dULL,0xc4120d536b878592ULL},
+ {1587,109731,109800,69,69,195619,169994,6154,65,19471,1821,9724,3,59,125,0xc56dd73d87fcf89ULL,0x1d973dd08a5e35aULL,0x6624aa1af25f25e1ULL},
+ {1588,109800,109869,69,61,141161,135743,1037,56,4381,937,9724,3,59,171,0x1ea038717090a1aeULL,0x608ca21212a475a4ULL,0xb0a013d7ab5798c9ULL},
+ {1589,109869,109939,70,67,206508,166503,8577,66,31428,3172,9724,4,59,99,0xbc2833125b362a70ULL,0x4cbd7750a84d628bULL,0xb4a7c0d6c9f2256aULL},
+ {1590,109939,110008,69,69,173293,141360,5258,65,26675,3804,9724,3,60,108,0x9295e606c04d30d7ULL,0xedc77d236b7e8722ULL,0x78d44d9787e8712eULL},
+ {1591,110008,110077,69,69,142263,106907,6222,66,29134,3144,9724,4,55,86,0xae7516e4d3501117ULL,0x836af85dfdfda4f4ULL,0x1720f113e43af01dULL},
+ {1592,110077,110146,69,68,184470,166563,3452,65,14455,818,9724,2,51,111,0x83261d3fd2b5c747ULL,0x34bdd0c9b3d1ca7dULL,0x82b3e79e552e2485ULL},
+ {1593,110146,110215,69,62,120639,98002,3654,58,18983,2161,9724,3,44,80,0x938313ee1688987bULL,0x3fca08a0ce9b0f9fULL,0x4da32bea08cd3f4eULL},
+ {1594,110215,110284,69,69,500664,482168,4940,69,13556,2161,9724,3,68,245,0xdf9b9d106d243aULL,0x729f92bb18018032ULL,0x4a4df4fb701d3cecULL},
+ {1595,110284,110353,69,69,141090,100945,4182,67,35963,3804,9724,5,49,89,0x548783ef2e58dcacULL,0x6f5a53f04fd8d78aULL,0x802e50fc8b63bdaaULL},
+ {1596,110353,110423,70,70,124503,95858,3646,69,24999,3894,9724,3,53,117,0xd765d0bf8e49d03ULL,0x5781b3dc6a4ed58ULL,0x7c56b1bd5568963fULL},
+ {1597,110423,110492,69,68,136183,124977,3500,63,7706,705,9724,3,67,167,0xefc5bf3d9a952e1cULL,0x804d3b96dfca747fULL,0x1471a0de1225cff8ULL},
+ {1598,110492,110561,69,68,107615,85443,5011,64,17161,3144,9724,3,61,101,0x66103464ded8b8cbULL,0xff1d06d28a9dd2f9ULL,0xe8d0ccb027c1b755ULL},
+ {1599,110561,110630,69,69,183386,143184,5164,68,35038,3804,9724,2,60,123,0xb9f86954f8fdb303ULL,0xd1e4f4424ba498ffULL,0xa89d126522802cd8ULL},
+ {1600,110630,110699,69,69,150908,130715,5426,65,14767,3144,9724,3,64,121,0xc20a31c7c6f2ebbaULL,0x2ab1cb3aa6022e55ULL,0xfcc7e512f1fffd4bULL},
+ {1601,110699,110768,69,67,95008,71721,5141,64,18146,3804,9724,2,55,87,0xb1038bd22b7fb256ULL,0xa25e43acb1d7a245ULL,0x2b92470bedab8cdbULL},

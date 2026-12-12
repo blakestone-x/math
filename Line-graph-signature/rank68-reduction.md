@@ -1,0 +1,7 @@
+# Rank 68: structural reduction
+
+Apply the even-rank [structural reduction](rank56-reduction.md) with the [constructive rank-66 theorem](rank-sixty-six-exact-max.md). The cubic expansion has 134 vertices. Even/even bridge splits give signature at most 34, and the remaining non-loop-leaf bridge cases use coherent matchings from lower even loop-completed blocks. The loop-only case compresses to a simple connected bridgeless unit graph with \(O+2R=134\). At \(O=0\), take 33 acyclic matching pairs along 66 consecutive vertices of \(C_{67}\). Long chains and nonsimple ordinary seeds use the inherited two-rank reductions to rank 66.
+
+For a simple cubic seed \(R=67-O/2\), so \(R\le3O/2\) gives even \(34\le O\le134\). At \(O=34\) there is only one unmarked link, excluding a sterile triangle. The inherited lower-girth reductions use rank 66, while sterile-triangle absorption lowers ordinary order and preserves represented rank. Induction on ordinary order leaves ordinary girth at least six in each row. The bare-hexagon transfer and [universal marked-cycle transfer](universal-marked-cycle-transfer.md) handle a bare hexagon and positive reached excess where needed.
+
+For \(O\le64\), use the [cactus orientation theorem](rank64-o60/README.md), since \(R-O/2=67-O\ge3\). The intermediate rows are linked by the [exact theorem](rank-sixty-eight-exact-max.md). At \(O\ge102\), \(R\le16\), so the [uniform sixteen-mark theorem](sixteen-mark-bound/README.md) applies at \(k=34\). The lifted 33-edge matching gives signature at most \(68-1-33=34\).

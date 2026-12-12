@@ -1,0 +1,26 @@
+# Rank 72 ordinary order 70: the widened unit budget
+
+**Theorem.** Let K be a simple connected bridgeless cubic graph on 70 vertices of ordinary girth at least six. Subdivide 36 distinct links once, forming U of cycle rank 72. Then U has an acyclic matching of at least 35 pairs. The ordinary proof below is portable to even R≤36, giving R/2+17 pairs when the named lower-rank constructive transfers are available.
+
+The proof extends the [rank-70 ordinary cotree proof](https://github.com/blakestone-x/math/blob/c39fbceb73cb68140acbaa117a9207f35d652af8/Line-graph-signature/rank70-o70/README.md). The local transfer input is now [constructive rank 70](https://github.com/blakestone-x/math/blob/c39fbceb73cb68140acbaa117a9207f35d652af8/Line-graph-signature/rank-seventy-exact-max.md), which gives 34 pairs. Invoke the same bare-hexagon, fully marked cycle and adjacent-mark transfers; their hypotheses and one-pair lifts are unchanged. In particular they handle nonzero reached excess. In the surviving case the decorated girth is at least seven, and a marked link outside every ordinary two-cut meets no other mark.
+
+## Ordinary cases
+
+Use the maximum matching with maximum exposed ordinary set S from the rank-70 proof. At zero reached excess, every subdivision vertex is matched, and d=t=|S|. Here t≤12: in a nonempty Tutte–Berge barrier, any odd component has ambient cut of size at least two, and a size-two odd component must contain a subdivision vertex (an odd all-cubic component has an odd cut). Thus for the barrier B with q odd components, 3q−R≤3|B|. The empty barrier gives deficiency zero in this connected even-order graph. Together with parity this leaves t=0,2,4,6,8,10,12.
+
+For each t, the maximum matching starts with h=(70+R−t)/2 pairs. The allowed projected feedback budget remains (36−t)/2. All ordinary inequalities refer just to K−S, t, the 70 ordinaries and the inherited transfer exclusions, not to R. Thus the perfect-matching repair, the seven direct one-unit repairs, and the three one-macro-link repairs **when the link is matched as an ordinary–ordinary pair** apply exactly as in rank 70. The revised checker replays all rank-70 cases and adds t=12; its raw profile count is zero, so there is no new macro geometry to handle. In particular the deeper dimers in the ordinary repairs retain their allocation-independent guarantees.
+
+## Three one-unit repairs with no crossing ordinary pair
+
+The remaining profiles are three 12/4 parts and one 30/2 part with one macro link, and four 12/4 parts and one 16/2 part with no macro link or four 12/4 parts and one 16/4 part with one link. A slash separates ordinary order and ordinary cut. The sum of the ordinary half-rounded caps misses the desired budget by one. If the unique macro link is not an ordinary–ordinary matching pair, every matching pair belongs to one part; assign any retained unit on the macro link to the part of its matching partner. The assigned counts s sum to R. Each part's s is even because its ordinary order is even and its matched ordinary vertices not paired with units are paired internally with one another.
+
+For a part of type o/b with s assigned units the literal endpoint graph has a connected simple triangle-free quotient with `n=(o+s)/2`, `m=(2o+s-b)/2`, and `a=4n-m-1`.
+The formulas include an assigned unit on a cut link, which is pendant in this part before contracting its match. All other unassigned boundary incidences are omitted. Triangle-freeness and simplicity follow from the decorated-girth-at-least-seven convention as in the rank-70 proof. Local literal acyclic matchings combine safely: there is at most one original cross edge between the retained parts.
+
+* If some 12/4 part has s≤6, its preceding literal bounds lose only two pairs rather than its ordinary cap three.
+* Otherwise all the small parts have s≥8. The 30/2 part then has s≤36−3 × 8=12. The values through ten already lose at most seven rather than eight. At s=12 the quotient has (n,m,a)=(21,35,48). The published [strict literal factor 48](https://github.com/blakestone-x/math/blob/c39fbceb73cb68140acbaa117a9207f35d652af8/Line-graph-signature/rank54-o54-o56/README.md#two-small-strict-potentials) yields 14 acyclic pairs, again losing seven. This invokes the literal endpoint theorem, not a claim about arbitrary abstract quotient induced forests.
+* In either 16-part case s≤36−4 × 8=4. Values through two already lose at most three rather than four. At s=4 the 16/2 quotient has (10,17,22) and the 16/4 quotient has (10,16,23). The [inherited literal factor 22](https://github.com/blakestone-x/math/blob/c39fbceb73cb68140acbaa117a9207f35d652af8/Line-graph-signature/rank70-o70/README.md#three-budget-repairs-one-macro-link-at-most) and raw [Shi–Xu](https://doi.org/10.1002/jgt.22104), respectively, give seven acyclic pairs: ⌈5 × 23/19⌉=7 in the raw case. The loss is three in both cases.
+
+The saved pair pays for the only deficit in each profile. Thus h−(36−t)/2=R/2+17=35 for R=36.
+
+Run `node verify.js` and compare to `replay.txt`. There is no ambient seed or marking census. The ordinary raw/retained/repaired counts are (191/186/4), (358/326/4), (170/170/2), (10/10/0), (0/0/0), (0/0/0) for t=2,4,6,8,10,12. The new exact arithmetic endpoints are also recorded.

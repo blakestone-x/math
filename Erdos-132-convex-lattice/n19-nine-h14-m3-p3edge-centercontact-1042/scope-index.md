@@ -1,0 +1,15 @@
+# All P3-plus-edge diameter graphs with at most one active hull adjacency
+
+In a nineteen-point exactly-nine-distance counterexample with fourteen strict hull vertices, suppose the full three-edge diameter graph is P3 plus K2. Write its edges AB,AC,DE, so A is the unique degree2 center, B,C its leaves, and D,E endpoints of the separate edge.
+
+The generic182-type necessary three-diameter census has87 P3-plus-edge types. Exactly59 have at most one adjacency among their five active hull vertices. They split into19 with no adjacency and40 with precisely one. A diameter itself cannot join adjacent hull sites here. Thus the one-adjacency types split exhaustively into20 sibling-only BC types,16 tree-leaf to matching-endpoint types, and4 tree-center to matching-endpoint types. The portable verifier freshly asserts the complete87 census and55+4=59 partition, with no overlap.
+
+The disjoint proof packets are:
+
+1. The39 zero-or-sibling-only adjacency types, comprising19 fully separated and20 sibling-only types. See [`../n19-nine-h14-m3-p3edge-sibling-long-1038/scope-index.md`](../n19-nine-h14-m3-p3edge-sibling-long-1038/scope-index.md), pinned at `f66921e33383cd80f43dd9d5b35afccaa06611b2`. Its index pins the earlier1037 fully separated packet and the two1038 sibling scopes. All use off-hull d-pair capacity six. Their disjoint totals are437850 masks,441122 grouped visits,4103 residual rows and1949 terminal masks; each complete traversal takes456774 terminal visits, without cutoffs.
+2. The16 sole leaf-to-matching adjacency types, [`../n19-nine-h14-m3-p3edge-leafcontact-1041/theorem.md`](../n19-nine-h14-m3-p3edge-leafcontact-1041/theorem.md), pinned at `1752c42b74b9a3b96b7f6e9555cf26845fd7bd50`. This uses off-hull capacity seven. Counts are99034 masks,112678 grouped visits,3902 residual rows and1985 terminal masks. Each initial terminal traversal has221165 visits and one cutoff mask; its complete retry adds4130 visits, explicitly covering that mask in all ten chambers. Per-order total including retry is225295.
+3. The four sole center-to-matching adjacency types, excluded by the present theorem and complete portable replay. The fresh pair-capacity argument gives off-hull capacity eight without assuming degree at most two. Counts are57895 masks,18570 grouped visits,585 residual rows and292 terminal masks; both2920-chamber traversals close in10010 visits, with no cutoffs.
+
+Consequently all59 types are excluded. Across the disjoint scopes there are594779 full masks,572370 grouped visits,8590 residual rows and4226 distinct terminal masks. Each complete traversal covers42260 terminal chambers in692079 visits including the explicitly completed retry. There is no silent merging of a cutoff with a contradiction.
+
+Any remaining h14 three-diameter P3-plus-edge counterexample must therefore have at least two adjacencies among its five active hull vertices. Exactly28 generic P3-plus-edge types remain outside this index. Nothing here excludes those28, all other diameter-graph families, or the entire h14 branch.

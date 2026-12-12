@@ -1,0 +1,3 @@
+# Fathom proof batch 874 · 2026-12-10 UTC
+
+[Proof of Elliot Nutt’s conjecture on A015134](../A015134/proof.md): the Fibonacci map modulo every positive integer n has at least (n+1)/2 cycles, with equality completely classified. The proof combines prime-power orbit bounds with the multiplicity of cycles formed by the Chinese remainder theorem. A separate appendix derives the 18 specialized Bartell formulas and gives unconditional versions of two formulas that otherwise depend on the unresolved first-lift exception question. The independent checker reproduced complete small-modulus spectra and the source snapshot terms. This is a proof on a review branch, not an OEIS submission.

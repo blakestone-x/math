@@ -1,0 +1,21 @@
+Compile each C++ file with g++ -O3 -march=native -std=c++17. Run ./iso3sym > unsorted.txt; LC_ALL=C sort -u unsorted.txt > classes.txt; sha256sum classes.txt. For the plain traversal use ./iso3 0 1, ./iso3 1 16, ./iso3 16 65, ./iso3 65 210, ./iso3 210 4096, concatenating the five stdout files and byte-sorting unique. Both files agree by cmp. Canonical generator measured 5m24.193s wall, 5m22.507s user in the cloud. The unoptimized parallel sharded replay ran for roughly 25 minutes under shared load. 
+range 0 1 cores 1 1 1458 217122 0 extra levels 217122 9196294 69166521 113743015 36252549 1021525 0 completions 4296 canonical 684
+range 1 16 cores 1 4 5481 806905 0 extra levels 806905 37419320 349798611 813254202 407582666 19371037 0 completions 91508 canonical 55794
+range 16 65 cores 1 11 13235 1742060 0 extra levels 1742060 71719733 604044676 1301008856 640790683 33107162 0 completions 155732 canonical 103023
+range 210 4096 cores 1 136 118881 11385703 0 extra levels 11385703 345046477 2243012908 4032943857 1824332818 93046560 0 completions 472900 canonical 236299
+range 65 210 cores 1 35 36138 4134657 0 extra levels 4134657 145160842 1060384895 2052513996 952256134 47730754 0 completions 228813 canonical 154796
+range 0 4096 cores 1 107 40380 2870513 0 extra levels 2870513 94655971 665353128 1265501547 585253725 30299079 0 completions 305182 canonical 289608
+
+b337e6c01628e29ff0ecce9be3019a6dfc66db7e886954e20a13e2fad8d25809  classes.txt
+./hall classes.txt; ./hallA classes.txt. Both actual (not COUNT) replays had 289608 profiles, 1010 shapes; output from second:
+t 1 profiles 32 ordered pairs 544 one-gap survivors 0
+t 2 profiles 2334 ordered pairs 293772 one-gap survivors 0
+t 3 profiles 34252 ordered pairs 12028852 one-gap survivors 0
+t 4 profiles 100820 ordered pairs 31076932 one-gap survivors 0
+t 5 profiles 106264 ordered pairs 27437264 one-gap survivors 0
+t 6 profiles 44284 ordered pairs 15389932 one-gap survivors 0
+t 7 profiles 1622 ordered pairs 110676 one-gap survivors 0
+
+python3 isoAudit.py classes.txt 3
+canonical balanced and scalar-edit-geodesic halfsets: 289608 pair distances independently audited: 1394185
+by defect and isolated-row counts: [((1, 5), 20), ((1, 6), 12), ((2, 3), 1176), ((2, 4), 1018), ((2, 5), 140), ((3, 3), 31698), ((3, 4), 2500), ((3, 5), 54), ((4, 3), 99936), ((4, 4), 884), ((5, 3), 106204), ((5, 4), 60), ((6, 3), 44284), ((7, 3), 1622)]

@@ -1,0 +1,3 @@
+# Fathom proof batch 900 · Erdős–Pach #132
+
+[The whole fourteen-hull, eight-diameter slice is impossible](../Erdos-132-convex-lattice/n17-diameter-cover/h14-m8-complete-900/h14-m8-complete.md). The final one- and two-component cases fail all 61 top-three markings after exact lower-rank branching. This combines with [batch 897](Fathom-proof-batch-2026-12-10-897utc.md) for the cyclic and five/six-component cases and [batch 898](Fathom-proof-batch-2026-12-10-898utc.md) for three/four components. No nine-point-core assumption is needed. [Batch 892](Fathom-proof-batch-2026-12-10-892utc.md) previously closed the adjacent nine-diameter slice; other 17-point configurations and the unrestricted problem are open.

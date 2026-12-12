@@ -1,0 +1,23 @@
+# Nine-distance certificates for the finite (4,2) charts at 17 points
+
+**Result.** Of the 2,307 finite first-factor chart rows in the seven-edge (4,2) support class of Erdős–Pach #132, 1,603 are excluded; 704 remain unresolved by this test. The previous 719 whole-aperture or piecewise first-factor exclusions are included, giving 884 additional exclusions. Counts are marked-word/first-factor rows, not realizable phases. The two periodic charts were already excluded separately and do not enter this count. No claim is made on the full seventeen-point problem.
+
+## Original charts and rational phase covering
+
+Rebuild the 105 original marked-word orbits as in the [finite reduction](../forest-seven-edge-four-plus-two-finite/README.md). The eight anchors give squared-distance Laurent polynomials. Multiplication by the same nonzero z⁴w² preserves equality, producing the list of cleared labels. A nonzero irreducible rational factor f of a difference of two of the fixed first nine labels is necessary at any phase with at most eight distances. Removing already forbidden factors, rows with forced zero or extra unit on the core, and rows with at most eight distinct normal forms leaves exactly 2,307 finite first-factor charts.
+
+For α,β>0 with β<π/3, 2α+β<π/2, and α≠β, write x=tan(α/2), y=tan(β/2). Then x<√2−1<5/12, y<1/√3<578/1000, and y<(1−2x−x²)/(1+2x−x²). Over a rational interval (L/D,H/D) put x=(L+Hu)/(D(1+u)), u>0. Let X=L+Hu and T=D(1+u). Two parametrizations give supersets of the physical region there:
+1. constant cap y=578v/(1000(1+v));
+2. curved cap y=(B/A)v/(1+v), where A=T²+2TX−X², B=T²−2TX−X².
+
+Both use v>0. At physical x each cap exceeds y and thus gives a positive v. Using the curved cap at x>√2−1 can add unphysical points but removes no physical point. In either case substitute z=(1+ix)/(1−ix) and w=(1+iy)/(1−iy). Their numerators and denominators in the checker are genuine Gaussian-integer bivariate polynomials; all phase denominators are nonzero. For each factor f clear the corresponding denominators to its bidegree. If the real or imaginary part of the result is nonzero with coefficients of just one weak sign, f cannot vanish for positive parameters. That test on the whole interval (0,5/12) with either cap already excludes some charts.
+
+For the remaining certificates we split the x domain into (0,2/15) under the constant cap and (13/100,5/12) under the curved cap. These open intervals overlap. Separately on each subregion we subdivide each positive parameter axis five times, alternating axes, obtaining 1,024 overlapping leaf cells. At each node cover a positive variable U by U=51t/(100+49t) and U=(49+100t)/51 for t>0. Their ranges (0,51/49) and (49/51,∞) cover all positive U including both interior cut endpoints. For each polynomial cleared above split it to each child and apply the same sign test. Multiplying a polynomial of U-degree d through by the child denominator to power d, a term U^j contributes coefficients 51^j binom(d−j,i−j)100^(d−i)49^(i−j) in degrees j≤i≤d for the low child, and 51^(d−j)binom(j,i)49^(j−i)100^i for 0≤i≤j in the high child. These exact integer convolutions follow immediately from the binomial theorem. Each factor's retained leaf mask is an upper bound on its possible zero cells; the positive phase restrictions also permit us to assign empty zero masks to z, w, z±1, w±1 and z−w.
+
+## Certifying at least nine core distances
+
+For each word and each pair of different formal squared-distance polynomials, exactly factor their difference over Q. Its potential zero cells lie in the union of the masks of its factors. Outside that union the two values are rigorously unequal. In each leaf create a graph on the formal labels, connecting values known unequal throughout the physical part of the leaf. A nine-clique certifies nine distinct distances, precluding any solution in that leaf. The recursion checks a vertex together with its later neighbors, then without it, until nine vertices have been selected or too few remain. All sign and factor operations are exact. In particular, no comparison of floating-point angle or distance values is used.
+
+A finite chart is excluded if one of the whole-aperture sign tests succeeds, or if in both of the covering subregions its first-factor mask is disjoint from the leaves lacking a nine-clique. Indeed a genuine phase would supply a leaf in one of those subregions containing a zero of f and eight or fewer distinct anchor distances, a contradiction. If neither test excludes a chart, its existence has not been proved. No exterior-point assumption beyond the ambient eight-distance requirement is used here.
+
+Run python verify.py with SymPy 1.14. The checker requires no other files.

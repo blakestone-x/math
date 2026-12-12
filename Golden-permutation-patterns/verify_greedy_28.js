@@ -1,0 +1,201 @@
+"use strict";
+// Simultaneous exact gap scorer; dense patterns by cardinality and largest selected label.
+// All subset masks and their transitions are integers; m<=28.
+const pc16=new Uint8Array(65536);for(let i=1;i<65536;i++)pc16[i]=1+pc16[i&(i-1)];
+const pop=x=>pc16[x&65535]+pc16[x>>>16];
+const bitpos=x=>31-Math.clz32(x);
+const next=s=>{const lo=s&-s,y=s+lo;return y|(((y^s)>>>2)>>>bitpos(lo));};
+function score(p) {
+ const m=p.length,N=1<<m,all=(1<<(m+1))-1,slot=new Int32Array(m),left=new Int32Array(m);
+ let pre=0;
+ for(let j=0;j<m;j++){const v=p[j]-1;slot[v]=j;left[v]=pre;pre|=1<<v;}
+ const b=m>>1,L=new Int32Array(1<<b),H=new Int32Array(1<<(m-b));
+ for(let i=1;i<L.length;i++)L[i]=L[i&(i-1)]|1<<slot[bitpos(i&-i)];
+ for(let i=1;i<H.length;i++)H[i]=H[i&(i-1)]|1<<slot[b+bitpos(i&-i)];
+ const out=Array.from({length:m+1},()=>new Array(m+1));
+ const OC=0x80000000;
+ let nc=1,ids=new Uint32Array(1),binom=1;
+ for(let k=0;k<=m;k++){
+   const w=k+1,first=(1<<k)-1;
+   let tr=new Uint32Array(nc*w),children=0,j=0;
+   const count=binom*(m-k)/(k+1);
+   let nextIds=new Uint32Array(count);
+   if(!k){
+     if(m){tr[0]=1;children=1;}
+   }else{
+     // Fixed top v: the k-subsets of [0,v) are the initial segment of the
+     // previous layer. Their IDs and the complete new layer stream in order.
+     for(let v=k;v<m;v++){
+       const end=1<<v,mask=left[v];let a=0;
+       for(let s=first;s<end;s=next(s)){
+         const t=ids[a++]*w+pop(s&mask);
+         let hit=tr[t];if(!hit)tr[t]=hit=++children;
+         nextIds[j++]=hit-1;
+       }
+     }
+   }
+   if(j!==count&&k)throw Error("layer subset count");
+   for(let t=0;t<tr.length;t++)if(tr[t])tr[t]=OC;
+   let i=0;
+   for(let s=first;s<N;s=k?next(s):N){
+     let h=L[s&(L.length-1)]|H[s>>>b],j0=0,a=ids[i++]*w;
+     while(h){const bit=h&-h,j=bitpos(bit),t=a++;
+       if(tr[t]!==OC)tr[t]|=((2<<j)-(1<<j0));
+       j0=j+1;h^=bit;
+     }
+     if(tr[a]!==OC)tr[a]|=all^((1<<j0)-1);
+   }
+   if(i!==binom)throw Error("layer read count");
+   const planes=new Int32Array(32);
+   for(let t=0;t<tr.length;t++){
+      let mask=tr[t];if(!mask||mask===OC)continue;
+      let i=0;while(mask){const h=planes[i];planes[i++]=h^mask;mask=h&mask;}
+   }
+   for(let g=0;g<=m;g++){let hits=0;for(let i=0;i<32;i++)if(planes[i]&(1<<g))hits+=2**i;out[g][k]=children+hits;}
+   nc=children;ids=nextIds;binom=count;const large=tr.length>2**24;
+   tr=null;nextIds=null;
+   if(global.gc&&large)global.gc();
+ }
+ return out;
+}
+function breadth(q,cyc=false){let b=Infinity,n=q.length;for(let j=1;j<n;j++)for(let i=0;i<j;i++)b=Math.min(b,Math.abs(q[j]-q[i])+(cyc?Math.min(j-i,n-j+i):j-i));return b;}
+function literal(p){const a=Array.from({length:p.length},()=>new Set());for(let s=1;s<2**p.length;s++){let w=p.filter((x,j)=>s&(1<<j)),o=w.slice().sort((x,y)=>x-y);a[w.length-1].add(w.map(x=>o.indexOf(x)).join());}return a.map(v=>v.size);}
+function audit(){let checks=0;function perm(p,rem){if(rem.length){for(const v of rem)perm([...p,v],rem.filter(x=>x!==v));return;}let a=score(p);for(let j=0;j<=p.length;j++){let q=[...p.slice(0,j),p.length+1,...p.slice(j)],v=literal(q);if(String(a[j])!==String(v))throw Error("test "+q);checks++;}}for(let m=1;m<=5;m++)perm([],Array.from({length:m},(_,i)=>i+1));console.log('literal profiles',checks);}
+const p=[5,18,10,23,2,15,7,20,12,25,4,17,9,22,14,1,6,19,11,24,16,3,8,21,13];
+function one(p,c){const u=p.slice(c).concat(p.slice(0,c)),res=score(u);return res.map((h,g)=>{const q=u.slice(0,g).concat(p.length+1,u.slice(g));return {c,g,s:h.reduce((a,b)=>a+b,0),h,q,b:breadth(q),bc:breadth(q,true)}})}
+// Independent single-row profile: extend by rightmost position, not by largest value.
+// Enumerate each key seen, then rank its position in a packed bitset.
+function direct(q){
+ const n=q.length,N=2**n,ids=new Uint32Array(N),lt=q.map((v,i)=>q.slice(0,i).reduce((s,x,j)=>s|(x<v?1<<j:0),0)),profile=[];
+ let prior=1;
+ function next(s){let bit=s&-s,y=s+bit;return y|(((y^s)>>>2)/bit);}
+ for(let k=1;k<=n;k++){
+  const nkeys=k*prior,words=new Uint32Array(Math.ceil(nkeys/32)),prefix=new Uint32Array(words.length),first=2**k-1;
+  for(let s=first;s<N;s=next(s)){
+   const j=31-Math.clz32(s),a=s^(1<<j),t=k*ids[a]+pop(a&lt[j]);
+   words[t>>>5]|=1<<(t&31);
+  }
+  let count=0;for(let j=0;j<words.length;j++){prefix[j]=count;count+=pop(words[j]);}
+  for(let s=first;s<N;s=next(s)){
+   const j=31-Math.clz32(s),a=s^(1<<j),t=k*ids[a]+pop(a&lt[j]),w=t>>>5;
+   ids[s]=prefix[w]+pop(words[w]&(2**(t&31)-1));
+  }
+  profile.push(count);prior=count;
+ }
+ return profile;
+}
+function local(p,c){let list=one(p,c),n=list.length,bad=0,best=Infinity,witness;for(let j=0;j<n;j++)if(list[j].b<4){bad++;const d=Math.max(list[(j+n-1)%n].s,list[(j+1)%n].s)-list[j].s;if(d<best){best=d;witness=j;}}return {n,c,bad,margin:best,gap:witness};}
+
+
+
+const parent=[12,25,4,17,9,22,14,1,27,6,19,11,24,16,3,8,21,13,26,5,18,10,23,2,15,7,20];
+function detail(list){
+ let bad=0,margin=Infinity,gap;let n=list.length;
+ for(let g=0;g<n;g++)if(list[g].b<4){bad++;const d=Math.max(list[(g+n-1)%n].s,list[(g+1)%n].s)-list[g].s;if(d<margin){margin=d;gap=g;}}
+ return {bad,margin,gap,bscore:Math.max(...list.filter(r=>r.b<4).map(r=>r.s)),cbscore:Math.max(...list.filter(r=>r.bc<4).map(r=>r.s))};
+}
+function cut(c){
+ const t=Date.now(),a=one(parent,c);
+ if(String(a.map(x=>x.s))!==String(scoreTable[c]))throw Error("matrix mismatch at cut "+c);
+ console.log(JSON.stringify({c,time:(Date.now()-t)/1000,ss:a.map(x=>x.s),tops:a.slice().sort((x,y)=>y.s-x.s).slice(0,2),local:detail(a)}));
+ if(global.gc)global.gc();
+}
+
+
+// Independent single-word scorer. It grows patterns by their rightmost
+// POSITION (not by maximum VALUE), then exact-ranks observed keys in a bitset.
+function directDense(q){
+ const n=q.length,lt=new Int32Array(n),h=[];
+ for(let j=0;j<n;j++)for(let i=0;i<j;i++)if(q[i]<q[j])lt[j]|=1<<i;
+ let prior=1,countMasks=1,ids=new Uint32Array(1);
+ for(let k=1;k<=n;k++){
+  const keys=k*prior,bins=Math.ceil(keys/32),words=new Uint32Array(bins);
+  const first=(1<<(k-1))-1;
+  for(let j=k-1;j<n;j++){
+   let a=0,end=1<<j,mask=lt[j];
+   for(let s=first;s<end;s=first?next(s):end){
+    const t=k*ids[a++]+pop(s&mask);
+    words[t>>>5]|=1<<(t&31);
+   }
+  }
+  const pre=new Uint32Array(bins);let count=0;
+  for(let j=0;j<bins;j++){pre[j]=count;count+=pop(words[j]);}
+  countMasks=countMasks*(n-k+1)/k;
+  const forward=new Uint32Array(countMasks);
+  let i=0;
+  for(let j=k-1;j<n;j++){
+   let a=0,end=1<<j,mask=lt[j];
+   for(let s=first;s<end;s=first?next(s):end){
+    const t=k*ids[a++]+pop(s&mask),w=t>>>5;
+    forward[i++]=pre[w]+pop(words[w]&((1<<(t&31))-1));
+   }
+  }
+  if(i!==countMasks)throw Error("direct dense cardinality");
+  ids=forward;prior=count;h.push(count);
+ }
+ return h;
+}
+
+const winner={"c":4,"g":21,"s":187768870,"h":[1,2,6,24,120,720,5040,40178,325434,1929347,6848213,15488717,25126749,31760570,32765918,28276971,20677834,12888285,6853479,3099144,1183012,376670,98278,20475,3276,378,28,1],"q":[9,22,14,1,27,6,19,11,24,16,3,8,21,13,26,5,18,10,23,2,15,28,7,20,12,25,4,17],"b":6,"bc":6};
+const runner={"c":12,"g":13,"s":187414167,"h":[1,2,6,24,120,720,5040,40133,322735,1901663,6771839,15392407,25049777,31715457,32745604,28269953,20676026,12887958,6853442,3099142,1183012,376670,98278,20475,3276,378,28,1],"q":[24,16,3,8,21,13,26,5,18,10,23,2,15,28,7,20,12,25,4,17,9,22,14,1,27,6,19,11],"b":6,"bc":6};
+const scoreTable=[
+ [178968983,174820687,175396415,181318532,184014957,182076477,176526663,163450364,140115063,140352394,164958510,177064679,180210708,182110706,183753066,185661901,183324530,178556133,166270472,166094687,178591675,184214650,185052093,185323497,187051259,187256895,185734819,183852081],
+ [170545182,171252547,177143279,180412485,179111539,173837559,160920668,137958695,138199103,162452036,174445000,177440928,179334298,181000598,182932713,180756668,176174290,163807164,163629449,175989570,181637705,182671838,182990542,184741008,186241469,185580676,184330402,181286306],
+ [180591790,181141537,182143056,179395603,173980644,160755232,137703701,138018326,162138304,174063594,177132054,179090554,180771816,182657561,180437288,175945778,163577583,163369339,175634562,181046523,182074520,182417335,183869074,184498847,182813584,179768128,171558954,170394024],
+ [180308959,181299267,179270576,173873338,160737959,137918345,138225890,162485384,174499840,177576984,179551501,181237786,183178966,180935678,176354651,163952805,163743137,176006629,181557138,182555982,182891899,184640502,185329060,184294266,181170241,173040950,171915890,176550078],
+ [180972306,179221078,174538073,162427900,139403661,139720167,164267269,176510489,179709027,181772158,183411677,185345682,183043971,178377328,165873512,165656115,178138496,183682337,184744129,185147713,186930795,187768870,186838044,184320795,176577000,175627848,180473119,181384450],
+ [176166930,171698151,160459618,137810827,138106931,162889535,174997147,178162906,180214431,181857620,183843943,181444632,176729798,164333168,164093526,176716714,182240427,183213547,183610597,185395144,186252300,185558593,183101907,176022153,175081518,180655621,181948846,181029104],
+ [169800645,158599771,136140469,136726840,161202261,173650287,176723151,178806444,180520270,182542794,180156413,175431100,163076763,162867125,175402840,181035043,181946147,182239749,184023559,184961114,184324646,182068667,174973586,174622444,180128623,181873158,180574995,179065553],
+ [153468174,131874921,132433869,156294314,168931199,172225084,174219824,175800066,177860037,175621578,171080707,158720510,158533309,170910513,176488531,177481253,177708581,179444911,180236174,179771606,177698388,170828658,170524052,176044395,178982196,178567453,177558027,175009377],
+ [132152101,132709231,157099263,169686886,172941974,174920683,176495183,178658427,176410147,171811856,159299294,159116045,171487317,177221117,178264565,178513452,180256407,181056547,180606013,178525513,171599918,171305811,177067765,180087873,179708787,178693738,176118563,176217718],
+ [176432019,177644854,179440673,177396468,177413111,178072506,179700642,177042895,172331900,159756316,159582999,171952140,177647371,178785823,179136375,180811489,181649877,181072712,178916160,171879983,171417564,176572155,178264127,175310434,168971062,154979012,132930959,132580703],
+ [176795301,178670208,177546874,177614056,178349926,180285519,177761789,173098475,160707827,160510556,172928360,178581455,179646984,179978921,181728912,182587949,181891586,179704521,172763380,172280148,177522995,179228471,176656536,170296341,156454717,134434945,134080431,156821475],
+ [180198349,179505041,180415245,182485946,184418650,181870364,177210472,164783420,164596582,177208467,182807750,183910075,184337116,186134566,187074356,186391535,184009077,177050205,176577736,181855210,183632306,181095354,175012592,161243198,138454339,138137208,161737002,172362460],
+ [177782695,178825304,181842248,183819448,181911986,177409798,165175951,164972558,177596894,183169528,184189012,184636318,186432948,187414167,186829165,184516906,177465125,176944386,182208733,184009600,181558172,175531045,162119492,139121587,138794701,163224895,174350456,178188841],
+ [181620274,182486476,183303325,180754427,176505535,164093955,164041092,176610497,182063033,183165239,183604046,185355132,186259479,185808303,183628254,176596672,176009366,181253280,182960732,180685264,174869787,161464209,138324868,138512864,162433640,172887632,174410886,175261808],
+ [178274886,179146093,176892774,173253524,161568988,161507157,173948836,179386352,180645125,181062590,182715131,183423448,183106236,181052388,174159585,173554036,178749256,180260434,178195117,172572330,159383348,136447710,136663518,160331310,171735211,174148015,175410916,176224898],
+ [180063755,179431548,175747265,164026014,163999880,176823222,182492077,183660226,184039667,185829376,186609790,186238278,184184676,177169429,176573954,181689133,183360852,181311677,175582968,162151147,138959241,139182335,163262549,175156525,177692385,179011957,179953445,181076677],
+ [176044021,172569926,161937732,161930025,175410491,181084472,182401019,182839369,184622085,185372449,184829918,182680495,175752096,175164189,180386958,182121201,179973396,174278164,161084822,138042294,138266174,162524010,174339697,177281253,178627576,179904911,182381721,180689657],
+ [172062294,161725667,162443886,175813236,182219950,183489256,184185809,186020628,187011130,186347945,184020187,176963356,176441492,181716137,183543868,181307699,175474515,162286778,139090813,139327918,163788407,175859221,178841047,180799576,182523273,184944618,183148867,181956345],
+ [158781731,159555169,172775024,179809485,181696724,182419935,184247252,185394684,184711599,182372380,175109524,174618748,179965901,181889898,179706813,174013539,160801754,137810882,138054673,162317328,174379243,177485921,179459066,181784879,184217184,183364402,182795060,180671908],
+ [180177230,182038199,183804590,183034595,183050585,184323562,185198108,184294802,181906207,174684234,174191121,179512059,181354827,179255277,173589719,160365096,137373205,137632396,161718996,173572031,176532851,178399170,179969025,181061606,177858761,172526399,159187087,158164465],
+ [181080391,182911053,182994943,183107734,184990030,186044606,185273107,182937469,175818920,175356656,180657933,182593017,180368114,174608500,161317560,138256799,138503517,162636428,174681481,177741851,179661253,181229983,182796988,180263623,174784107,161429347,160455485,171019509],
+ [182240175,182757972,183752670,185613450,187316705,186638766,184449299,177510592,177052603,182328522,184199806,181958834,176194848,162871472,139591670,139829633,164213009,176210187,179372065,181366377,183011894,184603216,182115932,177183236,164133867,163304312,174218871,178307245],
+ [179818021,180926255,182757492,185105037,185202066,183204565,176514036,176070687,181268175,183128455,180849740,175126541,161928488,138784048,139000219,163455762,175352583,178398679,180364450,182029665,183608882,181377184,176495488,164070790,163251621,174853482,179316677,179916940],
+ [180185818,180933682,183152359,182906949,181426766,174698156,174355524,179492197,181231510,179156481,173545727,160410536,137413819,137633503,161854897,173728103,176811534,178675193,180150606,181653327,179595138,175082440,162690827,162419806,173786326,178206249,177913652,177151253],
+ [180412173,182598905,183058769,181604980,174922905,174595727,179848901,181655516,179600818,173978024,160779613,137798289,138016243,162212038,174173449,177254668,179090804,180554020,182216788,180185706,175665565,163246163,163010915,174879185,179432323,179182697,178427797,179391926],
+ [182378818,183092809,182457901,176981468,176695876,182053286,184115942,182008159,176272508,163038183,139741880,139965694,164490642,176643470,179810615,181676833,183162977,184964135,182757032,178111957,165739888,165527011,177661585,182997300,183176058,182756818,183811357,182867745],
+ [180794933,180297023,175734309,175499863,181467548,183576724,181625024,175943396,162801636,139549035,139775577,164316128,176415920,179536297,181415786,182939325,184843101,182488374,177821766,165541855,165343409,177769141,183178663,183989789,183621044,185308249,184741488,183090953]
+];
+function summarize(){
+ const cs=[];
+ let bad=0,lb=-Infinity,cb=-Infinity,margin=Infinity;
+ for(let c=0;c<27;c++)for(let g=0;g<=27;g++){
+  const p=parent.slice(c).concat(parent.slice(0,c)),q=p.slice(0,g).concat(28,p.slice(g));
+  const s=scoreTable[c][g],b=breadth(q),circ=breadth(q,true);
+  cs.push({c,g,s});
+  if(b<4){bad++;lb=Math.max(lb,s);margin=Math.min(margin,Math.max(scoreTable[c][(g+27)%28],scoreTable[c][(g+1)%28])-s);}
+  if(circ<4)cb=Math.max(cb,s);
+ }
+ cs.sort((a,b)=>b.s-a.s);
+ if(cs.length!==756||cs[0].c!==winner.c||cs[0].g!==winner.g||cs[0].s!==winner.s||
+     cs[1].c!==runner.c||cs[1].g!==runner.g||cs[1].s!==runner.s||
+     bad!==160||lb!==166270472||cb!==180671908||margin!==10336627||
+     breadth(winner.q)!==6||breadth(winner.q,true)!==6)throw Error("row summary mismatch");
+ console.log({first:cs[0],second:cs[1],bad,lb,cb,margin});
+}
+function auditWinner(){
+ const h=directDense(winner.q);
+ if(String(h)!==String(winner.h))throw Error("independent winning profile mismatch");
+ console.log("independent winning profile",h.join(","));
+}
+if(require.main===module){
+ const [mode="winner",...args]=process.argv.slice(2);
+ if(mode==="audit")audit();
+ else if(mode==="winner"){audit();auditWinner();summarize();}
+ else if(mode==="cut"){for(const c of args.map(Number)){if(!Number.isInteger(c)||c<0||c>=27)throw Error("cut out of range");cut(c);}}
+ else if(mode==="full"){for(let c=0;c<27;c++)cut(c);summarize();}
+ else if(mode==="shard"){const [s,n]=args.map(Number);if(!Number.isInteger(s)||!Number.isInteger(n)||s<0||s>=n||n>27)throw Error("invalid shard");for(let c=s;c<27;c+=n)cut(c);}
+ else if(mode==="summary")summarize();
+ else throw Error("mode: audit, winner, cut, full, shard or summary");
+}

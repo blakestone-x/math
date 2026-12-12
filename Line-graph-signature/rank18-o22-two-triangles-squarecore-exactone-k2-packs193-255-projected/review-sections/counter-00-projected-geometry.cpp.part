@@ -1,0 +1,268 @@
+#ifdef NDEBUG
+#error "count certificate needs assertions enabled"
+#endif
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cassert>
+#include <chrono>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <map>
+#include <optional>
+#include <set>
+#include <sstream>
+#include <string>
+#include <utility>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+using B=uint64_t;
+using E=pair<int,int>;
+constexpr B bit(int i){return B(1)<<i;}
+int take(B& b){int v=countr_zero(b);b&=b-1;return v;}
+constexpr int n=18,cores=5646;
+constexpr uint64_t autoNodeCap=10'000'000,autOneCap=20'000;
+const auto started=chrono::steady_clock::now();
+uint64_t autNodes=0,autTotal=0,maxAuto=0,maxNodes=0;
+void deadline(){
+ if(chrono::steady_clock::now()-started>=chrono::seconds(40)){cerr<<"time cap; incomplete\n";exit(2);}
+}
+template<int V> using Adj=array<B,V>;
+template<int V> Adj<V> adjacency(const vector<E>& edges){
+ Adj<V> A{};
+ for(auto [x,y]:edges){
+  assert(0<=x&&x<y&&y<V&&!(A[x]&bit(y)));
+  A[x]|=bit(y);A[y]|=bit(x);
+ }
+ for(B a:A)assert(popcount(a)==3);
+ return A;
+}
+
+template<int V> int cutClass(const vector<E>& edges,B triangles=0){
+ auto A=adjacency<V>(edges);
+ const auto toggle=[&](int k){auto [u,v]=edges[k];A[u]^=bit(v);A[v]^=bit(u);};
+ const auto reach=[&](){
+  B seen=1,q=1;
+  while(q){B z=A[take(q)]&~seen;q|=z;seen|=z;}
+  return seen;
+ };
+ assert(reach()==bit(V)-1);
+ for(int i=0;i<int(edges.size());i++){
+  toggle(i);
+  if(reach()!=bit(V)-1)return 1;
+  toggle(i);
+ }
+ for(int i=0;i<int(edges.size());i++){
+  toggle(i);
+  for(int j=i+1;j<int(edges.size());j++){
+   toggle(j);
+   if(reach()!=bit(V)-1)return 2;
+   toggle(j);
+  }
+  toggle(i);
+ }
+ for(int i=0;i<int(edges.size());i++){
+  toggle(i);
+  for(int j=i+1;j<int(edges.size());j++){
+   toggle(j);
+   for(int k=j+1;k<int(edges.size());k++){
+    toggle(k);B side=reach();toggle(k);
+    int nn=popcount(side);
+    if(nn>1&&nn<V-1){
+     if(triangles&&min(nn,V-nn)==3){
+      if(nn>V/2)side^=bit(V)-1;
+      if((side&triangles)==side)continue;
+     }
+     return 3;
+    }
+   }
+   toggle(j);
+  }
+  toggle(i);
+ }
+ return 4;
+}
+template<int V> vector<B> trianglesOf(const Adj<V>& A){
+ vector<B> ts;
+ for(int a=0;a<V;a++)for(B bs=A[a]&~(bit(a+1)-1);bs;){
+  const int b=take(bs);
+  for(B cs=A[a]&A[b]&~(bit(b+1)-1);cs;)
+   ts.push_back(bit(a)|bit(b)|bit(take(cs)));
+ }
+ sort(ts.begin(),ts.end());return ts;
+}
+using Perm=array<int,n>;
+vector<Perm> automorphisms(const Adj<n>& A){
+ // Distance shell counts are invariant under every automorphism.
+ array<array<int,n>,n> color{};
+ for(int u=0;u<n;u++){
+  B q=bit(u),visited=q;
+  for(int j=0;q;j++){
+   color[u][j]=popcount(q);
+   B p=0;for(B x=q;x;)p|=A[take(x)];
+   q=p&~visited;visited|=q;
+  }
+  assert(visited==bit(n)-1);
+ }
+ vector<Perm> all;
+ Perm image{};image.fill(-1);
+ uint64_t local=0;
+ auto rec=[&](auto&& self,B domain,B range)->void{
+  if(++autNodes>autoNodeCap||++local>autOneCap){cerr<<"automorphism cap; incomplete\n";exit(2);}
+  if(domain==0){
+   for(int u=0;u<n;u++)for(int v=0;v<n;v++)
+    assert(bool(A[u]&bit(v))==bool(A[image[u]]&bit(image[v])));
+   all.push_back(image);return;
+  }
+  int chosen=-1;B accept=0;
+  for(B d=domain;d;){
+   const int u=take(d);
+   B good=0;
+   for(B r=range;r;){
+    const int v=take(r);
+    if(color[u]!=color[v])continue;
+    bool ok=true;
+    for(B q=(bit(n)-1)^domain;q;){
+     const int w=take(q);
+     if(bool(A[u]&bit(w))!=bool(A[v]&bit(image[w]))){ok=false;break;}
+    }
+    if(ok)good|=bit(v);
+   }
+   if(!good)return;
+   if(chosen<0||popcount(good)<popcount(accept)){chosen=u;accept=good;}
+  }
+  for(B r=accept;r;){
+   const int v=take(r);image[chosen]=v;
+   self(self,domain^bit(chosen),range^bit(v));
+  }
+  image[chosen]=-1;
+ };
+ rec(rec,bit(n)-1,bit(n)-1);
+ sort(all.begin(),all.end());
+ assert(!all.empty()&&adjacent_find(all.begin(),all.end())==all.end());
+ for(int i=0;i<n;i++)assert(all.front()[i]==i);
+ autTotal+=all.size();maxAuto=max<uint64_t>(maxAuto,all.size());maxNodes=max(maxNodes,local);
+ return all;
+}
+
+array<array<uint64_t,7>,28> choose{};
+constexpr uint64_t callsCap=1'000'000, localCap=100'000, memoCap=100'000;
+constexpr uint64_t choices6=54'264;
+uint64_t calls=0,localCalls=0,maxCalls=0;
+void init(){
+ choose[0][0]=1;
+ for(int i=1;i<=27;i++){
+  choose[i][0]=1;
+  for(int j=1;j<=6;j++)choose[i][j]=choose[i-1][j-1]+choose[i-1][j];
+ }
+ assert(choose[21][6]==choices6);
+}
+
+struct Cycle{ B vertices,duplicate; vector<int> inside,spokes; };
+struct Core{
+ vector<E> edges;
+ Adj<n> A;
+ array<array<int,n>,n> ix;
+ vector<Cycle> q,p,h;
+ explicit Core(const vector<E>& es):edges(es),A(adjacency<n>(es)){
+  for(auto& x:ix)x.fill(-1);
+  for(int i=0;i<27;i++){auto [u,v]=es[i];ix[u][v]=ix[v][u]=i;}
+  q=cycles(4);p=cycles(5);h=cycles(6);
+ }
+ vector<Cycle> cycles(int length)const{
+  vector<Cycle> out;
+  array<int,6> path{};
+  auto go=[&](auto&&self,int r,int u,B used,int d)->void{
+   if(d==length){
+    if(!(A[u]&bit(r))||path[1]>u)return;
+    Cycle o{used,0,{},{}};
+    B neighbors=0;
+    for(int i=0;i<length;i++){
+     const int x=path[i],y=path[(i+1)%length],z=path[(i+length-1)%length];
+     const B outside=A[x]&~(bit(y)|bit(z));
+     assert(popcount(outside)==1);
+     if(outside&used)return;
+     const int w=countr_zero(outside);
+     if(outside&neighbors)o.duplicate|=outside;
+     neighbors|=outside;
+     assert(ix[x][y]>=0&&ix[x][w]>=0);
+    o.inside.push_back(ix[x][y]);o.spokes.push_back(ix[x][w]);
+    }
+    const B left=(bit(n)-1)^used;
+    B reached=left&(-left),queue=reached;
+    while(queue){B add=A[take(queue)]&left&~reached;reached|=add;queue|=add;}
+    assert(reached==left);
+    out.push_back(o);return;
+   }
+   for(B q=A[u]&~(used|(bit(r)-1));q;){
+    int v=take(q);path[d]=v;self(self,r,v,used|bit(v),d+1);
+   }
+  };
+  for(int r=0;r<n;r++){path[0]=r;go(go,r,r,bit(r),1);}
+  return out;
+ }
+};
+
+array<B,27> conflict{};
+unordered_map<B,uint64_t> cache;
+uint64_t cacheHits=0,maxMemo=0;
+uint64_t solve(B q,int k){
+ if(++calls>callsCap||++localCalls>localCap){cerr<<"square-pentagon DP call cap; incomplete\n";exit(2);}
+ if(calls%65536==1)deadline();
+ if(!k)return 1;
+ if(popcount(q)<k)return 0;
+ const B key=(q<<3)|k;
+ if(auto it=cache.find(key);it!=cache.end()){++cacheHits;return it->second;}
+ int e=-1,largest=0;
+ for(B a=q;a;){
+  const int f=take(a),degree=popcount(conflict[f]&q);
+  if(degree>largest){e=f;largest=degree;}
+ }
+ if(e<0)return choose[popcount(q)][k];
+ q^=bit(e);
+ const auto no=solve(q,k),yes=solve(q&~conflict[e],k-1);
+ if(cache.size()>=memoCap){cerr<<"square-pentagon DP memo cap; incomplete\n";exit(2);}
+ cache.emplace(key,no+yes);
+ return no+yes;
+}
+void fold(uint64_t& d,uint64_t x){for(int i=0;i<8;i++){d^=x&255;d*=0x100000001b3ULL;x>>=8;}}
+constexpr uint64_t NONE=0xcbf29ce484222325ULL;
+uint64_t visits=0,globalVerdict=NONE,manifestDigest=NONE,preDigest=NONE;
+array<bool,4096> chart{},oldAccept{};
+void initHex(){
+ for(int p:{3,9,65,7,11,67,69,70,73,76,81,82,97,193,194,321,324,577})
+  for(int a=0;a<6;a++)for(int d:{-1,1}){
+   int key=0;
+   for(int j=0;j<6;j++){
+    const int v=(a+d*j+6)%6,e=d==1?v:(v+5)%6;
+    if(p&1<<j)key|=1<<e;
+    if(p&1<<(j+6))key|=1<<(v+6);
+   }
+   chart[key]=true;
+  }
+ assert(count(chart.begin(),chart.end(),true)==171);
+ for(int z=0;z<4096;z++){
+  const int inside=z&63,outside=z>>6;
+  if(popcount(B(inside))>=4)continue;
+  for(int p=outside;;p=(p-1)&outside){
+   if(chart[inside|(p<<6)]){oldAccept[z]=true;break;}
+   if(!p)break;
+  }
+ }
+}
+int verdict(B chosen,const vector<const Cycle*>& H){
+ bool pure=false;
+ for(const auto h:H){
+  int m=0;
+  for(int j=0;j<6;j++){
+   if(chosen&bit(h->inside[j]))m|=1<<j;
+   if(chosen&bit(h->spokes[j]))m|=1<<(j+6);
+  }
+  if(oldAccept[m])return 1;
+  pure|=popcount(B(m&63))>=4;
+ }
+ return pure?2:0;
+}
+

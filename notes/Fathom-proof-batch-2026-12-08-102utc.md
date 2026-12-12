@@ -1,0 +1,3 @@
+# Fathom proof review 102
+
+**Erdős–Pach #132, five frequent roots with deeper diameter.** [Proof and exact replay](../Erdos-132-convex-lattice/rare-distance-f16-q5-empty-shoulders-17.md). Neither shoulder at a minimum-root-degree pivot can be empty. The ten-outsider case is analytic. The eleven-outsider case first restricts to outside boards of axis cap five. The runnable checker independently matched 70 weighted boards, just two attaining weighted matching size eight, and zero multisite digit realizations across 135 oriented boards. This removes the empty-shoulder subcase only. It does not eliminate two positive shoulders, six or seven root colors, or all counterexamples.

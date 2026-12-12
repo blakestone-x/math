@@ -1,0 +1,3 @@
+# Fathom proof batch 1107 · 2026-12-11 UTC
+
+**[A264945: balanced proper arrays in both rectangular limits](../A264945/rectangular-asymptotics-1107/theorem.md).** This gives the leading term and explicit first correction for every fixed height and every fixed width. The fixed-width argument also applies to repeated copies of any fixed simple graph. For the three-row sequence A264946, Dawson Metzger-Fleetwood's leading asymptotic is credited; the new term gives the relative correction `−14/(9k)`. The proposed recurrence is not claimed proved. Independent exact contractions and literal row checks accompany the proofs.

@@ -1,0 +1,5 @@
+# Fathom proof batch 835 · 2026-12-10 UTC
+
+**Signed Franel powers two and three cannot vanish in a subquadratic large-prime region, including depth one.** An upper-window auxiliary prime divides the signed child numerator exactly once, in the whole cyclotomic integer ring. The first residue is a nonzero rational scalar obtained from the first derivative of an odd-row binomial sum; at the cube, [Dixon summation](https://dlmf.nist.gov/16.4.E4) gives the derivative.
+
+The analytic result excludes signed $m=2,3$ uniformly for every odd multiplier satisfying $p\ge a^{17/13+\epsilon}$ at sufficiently large $p$, at all depths. It does not assume real interior phases, give a numerical starting prime, or address every higher exponent. A separate exact product criterion applies at finite parameters. [Proof and scope](../Franel-prime-power-rows/odd-exponent-transfer/edge-derivatives.md) · [checker](../Franel-prime-power-rows/odd-exponent-transfer/verify-edge-derivatives.cjs) · [matched replay](../Franel-prime-power-rows/odd-exponent-transfer/edge-derivatives.out). Only a review branch was written.

@@ -1,0 +1,9 @@
+# Seven active endpoints at hull fifteen force maximum diameter degree two
+
+**Theorem.** Suppose a nineteen-point counterexample to [Erdős–Pach #132](https://www.erdosproblems.com/latex/132) has fifteen strict extreme vertices, exactly five diameter pairs, and exactly seven endpoints of those pairs. Its diameter graph has maximum degree two.
+
+The complete five-edge hull census was established in [1099](../n19-h15-m5-low-active-1099/theorem.md). That batch ruled out all 106 types on at most six endpoints. Here, the independent Python and JavaScript type enumerators agree again on all 2,416 necessary types. Of the 664 on seven endpoints, 413 have maximum degree two, 243 have maximum degree three, and eight have maximum degree four. All 251 with higher degree are independently replayed here. The 413 degree-two types and all higher endpoint counts are outside the exclusion.
+
+A nineteen-point counterexample has nine positive distances, with at least twenty pairs at the second-largest distance. The [two-neighbor bound](../second-distance-local-degree2-1030/README.md) and [signed-ear bound](../n19-nine-h14-h15-m3-refined-contact2-1088/theorem.md) give a whole-hull requirement of at least 20 minus the smaller of eight and the signed-ear cap. Exact Python generation and a separate JavaScript count agree on 3,871,668 compatible full masks. The grouped proof processes bounded chunks of at most 20,000, with 785,560 group visits leaving 6,556 residual rows and 3,882 distinct terminal masks. No cycle certificate is used in this packet. All 38,820 terminal rank chambers close in 192,304 visits, without retry or final cutoff.
+
+Run `python3 scope.py` for the independent complete census and receipt checks; run `python3 verify.py` for the full proof. The exact receipts cover the 231 types below 45,000 masks and the other 20 types separately. The general and full nineteen-point cases remain open.

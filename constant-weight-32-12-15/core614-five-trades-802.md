@@ -1,0 +1,15 @@
+# Five core omissions still do not give a 647-word code
+
+Use the length-32, weight-15, distance-12 codes and shared 614-word AppleLamps checkpoint core \(K\) of [batches 800](core614-two-trades-800.md) and [801](core614-four-trades-801.md). The underlying checkpoints are credited and pinned there.
+
+**Theorem (exact computer-assisted certificate).** A code containing at least 609 words of \(K\) has size at most 646. Exactly **62,245,676** size-646 codes attain that bound in this scope, including **27,255,788** with exactly five actual omissions. This does not bound unrestricted codes or give a larger construction.
+
+Both the [bank/XOR scan](verify-core-five-bank-802.cpp) and the [recursive tuple/intersection scan](verify-core-five-tuple-802.cpp) visit all \(565{,}722{,}720\) possible words independently. They agree on every candidate and its blocker list through five blockers. The counts by exact positive blocker number through five, including the zero-blocker count first, are \(64,43,386,1386,3382,7368\).
+
+The [exact trade checker](verify-core-five-trades-802.cpp) applies the same induction and residual partition as batch 801. If fewer omissions cannot give 647, every actual omitted core word of a code of size at least 646 must block some selected noncore word: otherwise put that core word back. Thus it suffices to generate only unions of blocker sets, and for \(r\) omissions check only unions unlocking at least \(r\) fresh positive-blocker words. The zero-blocker graph contributes at most 32.
+
+To generate the unions, store every blocker mask of size \(j<5\) in posting lists keyed by all its proper subsets, and insert all blocker masks of sizes \(1,\ldots,5\) as union seeds. To grow a union of size \(d<5\) by a mask of size \(j<5\) and stay within size five, the two masks must share at least \(\max(0,d+j-5)\) indices. Enumerating that size of subset of the current union retrieves every extending mask from a posting list. Explicit union calculation and set deduplication remove any repeated work or nongrowing merges. A five-element mask cannot grow a smaller set to an unseen union of size at most five, since that union would have to equal the five-element mask itself.
+
+The checker branches over every independent subset of the freshly unlocked positive-blocker words and solves each induced zero-blocker graph via exact sizes and counts. It independently cross-checks the size of each queried residual graph with bipartite matching. There are \(9{,}839{,}750\) five-element unions, \(2{,}364{,}509\) passing the candidate-count test, and \(7{,}964\) tying omission sets. No tested set hits 647. The previous omission counts agree exactly with batch 801.
+
+To replay, use the pinned data and `EMIT_CORE=core.hex` as in batch 800. Compile the C++20 scanners and checker with optimization and assertions enabled. Run each scanner on core.hex, sort their output using LC_ALL=C, and compare. Run the trades checker with core.hex and the bank scan output as its arguments. See the [recorded output](core-five-trades-802.out) for hashes and exact counts.

@@ -1,0 +1,3 @@
+# Batch 774: outer-block rational roots and the remaining cubic transition
+
+For each multiplier 4, 5, 7, and 8 at the prime three, the [outer-block proof](../Franel-prime-power-rows/odd-exponent-transfer/three-outer-rational-774.md) shows that zero is the only rational root at every depth. The sole additional base-field root at depth one is irrational, and from depth two onward no additional base-field roots occur. The [two-probe rule](../Franel-prime-power-rows/odd-exponent-transfer/three-deferred-rule-774.md) classifies every separable deeper reduction in the four previously deferred residue classes without claiming those probe values are uniformly known.

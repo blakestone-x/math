@@ -1,0 +1,5 @@
+# Fathom batch 781: geometry, Franel and a larger greedy frontier
+
+- [Erdős #132 palette bounds](../Erdos-132-convex-lattice/n17-diameter-cover/third-distance-781.md): nine- or ten-edge connected supports force a joint inequality for the largest, second-largest, third-largest, and smallest distance. [Double-normal witnesses](../Erdos-132-convex-lattice/n17-diameter-cover/double-normal-witness-781.md) give an independent top-pair constraint. The 17-point case remains open.
+- [First two Franel multipliers](../Franel-prime-power-rows/odd-exponent-transfer/first-two-even-rational-781.md): classify every rational zero in both exponent parities at all odd primes and depths. On the newly proved even branches, multiplier one has just the root 1 from depth two onward and none at depth one; multiplier two has no rational roots.
+- [Greedy row 34](../Golden-permutation-patterns/row-34-shannon-781/README.md): exact Shannon splitting advances the strict exclusion count from 771 to 819 of 1,122. The 303 survivors include the incumbent; the winner remains open.

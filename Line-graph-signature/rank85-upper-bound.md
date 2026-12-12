@@ -1,0 +1,5 @@
+# Rank 85: constructive upper bound by odd-rank transfer
+
+Apply the [rank-83 odd transfer](rank83-upper-bound.md) with constructive ranks 84 and 83. The cubic expansion has order 168. A bridge gives shore ranks \(a,b\) of opposite parity summing to 85, so the [rooted separator bound](https://github.com/blakestone-x/math/blob/a51be32f81f76705ea09768b00d0631257b7f600/Line-graph-signature/separator-signatures.md) gives at most \(\lfloor(a+1)/2\rfloor+\lfloor(b+1)/2\rfloor=43\).
+
+The bridgeless unit representative has \(O+2R=168\). At \(O=0\), take 41 pairs along 82 consecutive vertices of \(C_{84}\); at \(R=0\) the [subcubic vertex bound](https://arxiv.org/abs/1710.10076) gives at least 42 pairs. A subdivision unit removable without parallel edges yields a simple bridgeless child with 41 pairs by the [constructive rank-84 theorem](rank-eighty-four-exact-max.md); undoing the shortcut never loses a pair. Otherwise a [protected-bundle transfer](rank39-upper-bound.md#no-single-unit-is-removable) drops two ranks and adds a pair on restoration, using 40 pairs from [rank 83](rank83-upper-bound.md). The lifted 41 pairs give signature at most \(85-1-41=43\).

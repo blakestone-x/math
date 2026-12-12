@@ -1,0 +1,5 @@
+# Independent audits of the ten-hull reduction
+
+The original proof is in the sibling packet `n18-eight-h10-forest-and-reduction-1012`. This audit rebuilds the four positive-gap certificates using the 5×5 Cayley–Menger determinant rather than the source 3×3 Gram expansion. It checks the last word's symmetries and seven distinct ranks and spot-checks the saturation at three rational radii. These numerical-parameter samples are **exact arithmetic spot checks**, not the proof for arbitrary radii: the original symbolic calculation establishes the radius-uniform cap.
+
+Execute `python3 audit.py` (SymPy required) to reproduce the CM and sample checks; optionally pass the path to the sibling packet. The separately run pure JavaScript replays reproduced all 209 terminal records of batch 1012. The first two lines of `pure-retries.txt` come from the combined verifier (diameter edge counts five and six); the rest were executed in disjoint diameter-edge-count slices comparing every complete JSON record, including no-cutoff flags. To rerun all slices together, use `python3 verify.py --pure-retries` in the original packet.

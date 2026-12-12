@@ -1,0 +1,19 @@
+# A coefficient permutation counterexample for A322859
+
+M. Farrokhi D. G. (2018) defines a(n) as the count of permutations p of 1,...,n having distinct 2p(i)−i. The [OEIS entry](https://oeis.org/A322859) conjectures irreducibility of the polynomial with coefficients a(1),...,a(n) in that order; it further suggests the same for every permutation of these coefficients, except for two specified permutations at n=7. We **refute the latter strengthening**. The natural-order irreducibility question is not settled. Earlier [Left to Solve PR #37750](https://github.com/lefttosolve2/open-math-agents/pull/37750) discusses the asymptotic and recurrence conjectures and expressly does not establish anything about irreducibility.
+
+**Certificate.** Take n=12 and permute the coefficient indices, in ascending order of exponent, to
+  (12,5,2,8,4,11,3,7,10,9,1,6)
+in one-line notation, or (1 12 6 11)(2 5 4 8 7 3)(9 10) in disjoint cycles. The resulting ascending coefficient vector is
+  (40738880,52,2,9064,14,4250180,4,1396,500000,62420,1,256).
+This polynomial equals (x+2) times the polynomial with ascending coefficients
+  (20369440,−10184694,5092348,−2541642,1270828,1489676,−744836,373116,63442,−511,256).
+Multiplying is a complete integer-arithmetic proof. Reversing all coefficients yields a second degree-eleven example with root −1/2.
+
+**Exact scope of the census.** Across all n! coefficient permutations for each 2≤n≤12, rational linear factors occur only for n=2 (trivial degree one) or n=7 or n=12. For each of the latter two values there is exactly one ordering with root −2 and exactly one with root −1/2; these orderings are reversals. At n=7 the ordering for −2 is (7,2,5,6,4,1,3) in one-line notation, i.e. the cycle (1 7 3 5 4 6); its reversal has cycle (1 3 4 6 2). This matches both exceptions written in the OEIS, without interpreting cycles as truncated one-line permutations. No census of factors of higher degree is asserted.
+
+**Proof of census validity.** Every coefficient is positive, so a rational root is negative, say −p/q in lowest terms. The rational-root theorem gives p dividing the constant term and q dividing the leading coefficient. Exactly one available coefficient is odd; thus upon homogeneous evaluation at odd p and odd q the sum is odd, impossible. Since coprime p and q cannot both be even, one is even. Reversing the coefficient vector interchanges p,q, so enumerate only even p and odd q chosen from divisors of the available entries, discarding noncoprime pairs.
+
+For a candidate coefficient list (b_0,...,b_{n−1}), set c_0=0, c_{i+1}=−q(c_i+b_i)/p. Equivalently c_i is the value of the consumed prefix polynomial divided by (−p/q)^i. If an ordering completes to a zero, then the relation c_i+b_i+(−p/q)b_{i+1}+...=0, after multiplying by a power of q, forces p dividing c_i+b_i whenever c_i is integral. Thus the carry stays integral along every actual solution. Conversely a fully consumed ordering with c_n=0 has exactly the claimed root. The attached search recursively tries every permissible unused coefficient, requiring each carry to be integral. The final coefficient is accepted iff it cancels the carry. A branch with no remaining candidate leading coefficient divisible by q is impossible and discarded. These are only necessary-condition prunings; hence no witness is missed. The coefficients are pairwise distinct, so one ordering is counted once. The n=12 run checks 2,606 reduced candidates in this orientation; across all branches it visits 19,360,496 prefix nodes. These counts are optional audit benchmarks, not needed for the explicit disproof.
+
+To regenerate the rational-factor table, run `node rational_root_census.js`. To check the coefficient data independently from the permutation definition and evaluate the explicit counterexample by Horner's rule, compile and run `count_and_check.cpp` (C++17). The latter reports the twelve positive-index counts followed by `P(-2)=0`.

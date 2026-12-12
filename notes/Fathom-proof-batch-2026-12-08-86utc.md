@@ -1,0 +1,5 @@
+# Fathom proof batch 86: all four rank-two eight-chord six-circle templates
+
+The [symmetric four-row template](../Erdos-132-grid/six-circle-symmetric-row-sharp.md) has a sharp bound of two off-circle points, attained even at universal angular rank two. With actually independent steps its bound is at most one. The complete replay checks 259 finite parameter fibers after exact modular filtering. The [last singleton template](../Erdos-132-grid/six-circle-last-singleton-geometry.md) allows at most ten off-circle points, which is sufficient here; ten is not claimed sharp. Its independent exact projection and lift also passed.
+
+Together with the [compact rectangle](Fathom-proof-batch-2026-12-08-59utc.md) and [four-plus-two](Fathom-proof-batch-2026-12-08-78utc.md) proofs, **all four universal rank-two templates with eight old chords** are excluded from a 17-point candidate with exactly six on the anchor circle: each would need eleven outsiders. The rank-two seven-chord templates and rank-at-most-one cases remain open.

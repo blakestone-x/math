@@ -1,0 +1,6 @@
+# Fathom proof batch 605: two interfaces for the graph-signature induction
+
+- [Decorated-girth-seven extension](../Line-graph-signature/high-girth-marking-transfer/decorated-girth-seven-corollary.md): at even represented rank, any once-subdivided simple bridgeless cubic core with decorated girth at least seven now meets the matching target conditional on the previous even-rank constructive assertion. The underlying ordinary core may contain squares or pentagons. The direct proof using its canonical cactus is accompanied by an [independent charge proof](../Line-graph-signature/high-girth-marking-transfer/triangle-free-decorated-girth-seven.md).
+- [Odd preceding-rank construction](../Line-graph-signature/uniform-even-structural-odd-no-gain.md): the odd unit-graph assertion needed by six rank-one diamond profiles follows from the preceding even unit-graph assertion, without a separate odd-rank induction. A locked one-unit triangle can be replaced by a fresh one-unit exterior path and its witness lifted without loss.
+
+These results clarify two interfaces of an unrestricted induction. They do not assert that all low-girth and arbitrary-root reductions have been assembled. Main is unchanged.

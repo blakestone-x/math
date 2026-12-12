@@ -1,6 +1,6 @@
 # Proof of the recurrence for 201-avoiding ascent sequences
 
-Let $u_n$ count ascent sequences of length $n$ avoiding the pattern 201, including the empty sequence. We prove equation (23) of [Guttmann and Kotěšovec, §3](https://arxiv.org/html/2109.09928#S3), for every length. The argument is a classical proof plus an exact polynomial certificate for the final scalar recurrence; it is not a Lean formalization.
+Let $u_n$ count ascent sequences of length $n$ avoiding the pattern 201, including the empty sequence. We prove equation (23) of [Guttmann and Kotěšovec, §3](https://arxiv.org/html/2109.09928#S3), for every length. This manuscript gives the classical argument and an exact polynomial certificate for the final scalar recurrence. See the [separate Lean formalization](formal-proof-complete.md) for the machine-checked theorem.
 
 ## 1. Counting kernel and an invariant of the diagonal boundary
 

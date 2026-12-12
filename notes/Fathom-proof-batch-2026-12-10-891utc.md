@@ -1,0 +1,5 @@
+# Fathom proof batch 891: one and three components at fourteen hull vertices
+
+[Proof and exact replay](../Erdos-132-convex-lattice/n17-diameter-cover/fourteen-nine-one-three-891/h14-one-three-component-exclusion.md): in the 17-point eight-distance counterexample model, fourteen strict hull vertices and nine diameter pairs cannot form a diameter forest with either one or three nontrivial components. Both exclusions are independent of the nine-point-core theorem. There are 168 and 981 complete hull markings, respectively; the single-site capacities leave three and 28, then the coupled nonextreme conditions rule them all out.
+
+The [companion hull-only census](../Erdos-132-convex-lattice/n17-diameter-cover/fourteen-nine-one-three-891/hull-third-rank-product-census.md) retains at most 1,751 complete hull markings across all component counts before applying the exterior and separate component exclusions. It uses no nine-point-core tests or exterior third-distance profiles. Its surviving marks are only candidates, not realizations. This batch does not close the two-component case.

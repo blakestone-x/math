@@ -1,0 +1,249 @@
+}};
+struct Row {
+ uint64_t idx=0,ord=0,gid=0,T=0,q=0,sq=0,pe=0,old=0,pure=0,direct=0,digest=0;
+};
+vector<Row> readManifest(const string& path,const Budget& b){
+ ifstream in(path);assert(in);
+ vector<Row> out;
+ uint64_t pe=0,old=0,pure=0,direct=0,active=0,ad=0;
+ for(string line;getline(in,line);)if(line.rfind("row ",0)==0){
+  Row r;string w;
+  istringstream s(line);
+  s>>w>>r.idx>>r.ord>>r.gid>>r.T>>r.sq>>r.pe>>r.old>>r.pure>>r.direct>>hex>>r.digest>>dec;
+  assert(s&&w=="row"&&r.idx<270896&&r.ord<622497&&r.gid<5646&&popcount(r.T)==2&&r.T<bit(18));
+  r.q=1;
+  assert(r.pe<=r.sq&&r.sq==11011&&r.pe<=uint64_t(b.maxPost)&&r.pe==r.old+r.pure+r.direct&&r.direct<=uint64_t(b.maxDirect));
+  string suffix; assert(!(s>>suffix));
+  assert(out.size()<uint64_t(b.rows));
+  assert(out.empty()||(out.back().idx<r.idx&&out.back().ord<r.ord&&out.back().gid<=r.gid));
+  out.push_back(r);
+  pe+=r.pe;old+=r.old;pure+=r.pure;direct+=r.direct;active+=r.pe!=0;ad+=r.direct!=0;
+ }
+ assert(int(out.size())==b.rows&&pe==uint64_t(b.pe)&&old==uint64_t(b.old)&&pure==uint64_t(b.pure)&&direct==uint64_t(b.direct));
+ assert(active==uint64_t(b.active)&&ad==uint64_t(b.activeDirect));
+ return out;
+}
+void checkPre(const string& path,const vector<Row>& rows,const Budget& b){
+ ifstream in(path);assert(in);
+ uint64_t preFold=NONE;
+ for(const auto& r:rows){
+  string line;assert(getline(in,line));
+  istringstream q(line);
+  string tag;
+  uint64_t idx,ord,gid,T,Q,k,sq,pe;
+  q>>tag>>idx>>ord>>gid>>T>>Q>>k>>sq>>pe;
+  assert(q&&tag=="row"&&idx==r.idx&&ord==r.ord&&gid==r.gid&&T==r.T&&Q==1&&k==1&&sq==r.sq&&pe==r.pe);
+  assert(!(q>>tag));
+  for(uint64_t z:{idx,ord,gid,T,Q,k,sq,pe})fold(preFold,z);
+ }
+ string line;assert(!getline(in,line));
+ assert(preFold==b.preFold);
+}
+map<int,vector<E>> loadCores(const string& p,const Budget& b){
+ ifstream in(p);assert(in);
+ map<int,vector<E>> C;
+ for(string line;getline(in,line);){
+  istringstream row(line);string w;int id=-1;
+  row>>w;assert(w=="g4");row>>w;assert(w=="core");row>>id;assert(id>=0&&id<5646&&(C.empty()||id>C.rbegin()->first)&&int(C.size())<b.coreRecords);
+  row>>w;assert(w==":");
+  vector<E> es;
+  for(string x;row>>x;){
+   const size_t sep=x.find('-');assert(sep!=string::npos);
+   es.emplace_back(stoi(x.substr(0,sep)),stoi(x.substr(sep+1)));
+  }
+  assert(es.size()==27&&is_sorted(es.begin(),es.end()));
+  assert(C.emplace(id,es).second);
+ }
+ assert(C.size()==uint64_t(b.coreRecords));return C;
+}
+bool literalGate(B mark,const vector<W::Ring>&S,const vector<W::Ring>&P){
+ for(const auto& s:S){
+  if(mark&W::edgeset(s.in))return false;
+  for(int j:{0,1})if((mark&bit(s.out[j]))&&(mark&bit(s.out[j+2])))return false;
+ }
+ for(const auto& p:P)if(p.clean){
+  if(popcount(mark&W::edgeset(p.in))>=2)return false;
+  for(int j=0;j<5;j++)if(mark&bit(p.in[j]))
+   for(int off:{0,1,3})if(mark&bit(p.out[(j+off)%5]))return false;
+ }
+ return true;
+}
+
+int main(int argc,char**argv){
+ assert(argc==5);
+ const int j=stoi(argv[1]);
+ const auto it=find_if(exactBlocks.begin(),exactBlocks.end(),[&](Budget x){return x.j==j;});
+ assert(it!=exactBlocks.end());const Budget b=*it;
+ assert(b.a==j*116216/1024&&b.b==(j+1)*116216/1024);
+ assert(b.rows>0&&b.rows<=b.b-b.a&&b.b-b.a<=114&&b.active<=114&&b.pe<=496219&&b.direct<=38863&&b.maxDirect<=11011&&b.coreRecords<=17);
+ const auto rows=readManifest(argv[4],b);
+ checkPre(argv[3],rows,b);
+ const auto C=loadCores(argv[2],b);
+ W::init();
+ uint64_t blockVerdict=NONE,rowsDigest=NONE,visited=0,litTypes=0,expanded=0,adActive=0,oldCount=0,pureCount=0,directCount=0,postSquare=0,zeroRows=0;
+ uint64_t literalGateAudits=0,rebuilds=0,maxDirect=0,cleanTypes=0,cleanIncidences=0;
+ int cachedCores=0;
+ int lastCore=-1;
+ vector<Perm> perms;
+ for(const auto& r:rows){
+  deadline();
+  for(auto z:{r.idx,r.ord,r.gid,r.T,r.sq,r.pe,r.old,r.pure,r.direct,r.digest})fold(rowsDigest,z);
+  postSquare+=r.sq;
+  W::fold(r.idx);
+  const auto& old=C.at(r.gid);
+  const auto A=adjacency<n>(old);
+  const int u=countr_zero(r.T),v=countr_zero(r.T^bit(u));
+  assert(u<v&&v<n&&!(A[u]&bit(v)));
+  if(lastCore!=int(r.gid)){
+   lastCore=r.gid;++cachedCores;assert(trianglesOf<n>(A).empty()&&cutClass<n>(old)==4);
+   perms=automorphisms(A);
+  }
+  for(const auto& p:perms)assert((pair{min(p[u],p[v]),max(p[u],p[v])}>=pair{u,v}));
+  const auto oldSquares=squareSets<n>(A);
+  vector<B> surv;
+  for(B q:oldSquares)if(!(q&r.T))surv.push_back(q);
+  assert(surv.size()==1);
+  B hits=0,out=0;
+  for(B b=surv[0];b;){
+   const int x=take(b);const B nbr=A[x]&~surv[0];
+   assert(popcount(nbr)==1&&!(nbr&out));out|=nbr;
+   if(nbr&r.T)hits|=bit(x);
+  }
+  assert(popcount(hits)==1&&popcount(out&r.T)==1);
+  const B near=out&r.T,far=r.T^near;
+  assert(far&&A[countr_zero(far)]!=(out^near));
+  const bool literal=r.pe&&litTypes<2&&expanded==litTypes*uint64_t(b.active)/2;
+  if(++rebuilds>uint64_t(b.rows)){cerr<<"rebuild cap; incomplete\n";exit(2);}
+  if(r.pe){
+   if(expanded>=uint64_t(b.active)){cerr<<"active-type cap; incomplete\n";exit(2);}
+   ++expanded;
+  }else{assert(r.digest==NONE);++zeroRows;}
+  const auto X=expand(old,r.T,literal);
+  const auto s=W::literalRings(X.edges,4),p=W::literalRings(X.edges,5),h=W::literalRings(X.edges,6);
+  assert(s.size()==1&&s[0].clean&&s[0].chordless);
+  B interiors=0,square=0;
+  for(int x:s[0].in){
+   assert(!(interiors&bit(x)));interiors|=bit(x);
+   const auto[u,v]=X.edges.at(x);square|=bit(u)|bit(v);
+  }
+  assert(square==surv[0]&&popcount(interiors)==4&&popcount(square)==4);
+  array<B,22> actualAdj{};
+  for(auto[x,y]:X.edges){actualAdj[x]|=bit(y);actualAdj[y]|=bit(x);}
+  array<int,22> project{};
+  iota(project.begin(),project.end(),0);
+  B tri=0,centers=0;
+  for(int x=0;x<22;x++)for(int y=x+1;y<22;y++)if(actualAdj[x]&bit(y)){
+   for(int z=y+1;z<22;z++)if((actualAdj[x]&bit(z))&&(actualAdj[y]&bit(z))){
+    const B a=bit(x)|bit(y)|bit(z);
+    assert(!(tri&a));tri|=a;centers|=bit(x);project[y]=project[z]=x;
+   }
+  }
+  assert(popcount(tri)==6&&centers==r.T&&!(square&tri));
+  int centerSpokes=0;
+  for(int i=0;i<4;i++){
+   const int e=s[0].out[i];const auto[x,y]=X.edges.at(e);
+   const bool a=bool(square&bit(x)),b=bool(square&bit(y));
+   assert(a!=b);
+   const int exterior=a?y:x;
+   const bool hits=r.T&bit(project[exterior]);
+   assert(hits==!(X.eligible&bit(e)));
+   if(hits)centerSpokes|=1<<i;
+  }
+  assert(popcount(B(centerSpokes))==1);
+  if(r.pe){
+   const auto count=std::count_if(h.begin(),h.end(),[](const auto& q){return q.clean;});
+   cleanTypes+=count!=0;cleanIncidences+=count;
+  }
+  array<int,33> coreIndex{};coreIndex.fill(-1);
+  B copied=0;
+  for(int i=0;i<27;i++){
+   const auto[a,z]=old[i];if(r.T&(bit(a)|bit(z)))continue;
+   const auto x=lower_bound(X.edges.begin(),X.edges.end(),old[i]);
+   assert(x!=X.edges.end()&&*x==old[i]);
+   coreIndex[x-X.edges.begin()]=i;copied|=bit(x-X.edges.begin());
+  }
+  assert(copied==X.eligible);
+  B allowed=X.eligible;
+  W::conflict.fill(0);
+  for(const auto& q:s){
+   assert(q.clean&&q.chordless);
+   for(int a:q.in)allowed&=~bit(a);
+   for(int a:{0,1})W::addConflict(q.out[a],q.out[a+2]);
+  }
+  assert(popcount(allowed)==17);
+  int twice=0;
+  for(B v=allowed;v;){
+   const int y=take(v),d=popcount(W::conflict[y]&allowed);
+   assert(d<=1);twice+=d;
+  }
+  assert(twice==2);
+  const auto squareConflict=W::conflict;
+  W::memo.clear();const auto sq=W::count(allowed,6);
+  for(const auto& q:p)if(q.clean){
+   assert(q.chordless);
+   for(int a=0;a<5;a++){
+    for(int z=a+1;z<5;z++)W::addConflict(q.in[a],q.in[z]);
+    for(int off:{0,1,3})W::addConflict(q.in[a],q.out[(a+off)%5]);
+   }
+  }
+  W::memo.clear();const auto pe=W::count(allowed,6);
+  assert(sq==r.sq&&pe==r.pe);
+  uint64_t oldSeen=0,pureSeen=0,direct=0,local=0,verdict=NONE;
+  W::seedId=r.idx;W::firstUnion=true;
+  const auto go=[&](auto&&self,B q,B mark,int need)->void{
+   if(!need){
+    if(visited>=uint64_t(b.pe)||local>=r.pe){cerr<<"post-pentagon cap; incomplete\n";exit(2);}
+    ++visited;++local;
+    assert(literalGate(mark,s,p));++literalGateAudits;
+    const int by=W::hexDischarge(mark,h);
+    assert(!(mark&interiors));
+    B coreMask=0;
+    for(B z=mark;z;){
+     const int a=coreIndex.at(take(z));assert(a>=0);coreMask|=bit(a);
+    }
+    assert(popcount(coreMask)==6);
+    fold(verdict,coreMask);fold(verdict,by);
+    for(auto a:{r.idx,coreMask,uint64_t(by)})fold(blockVerdict,a);
+    oldSeen+=by==1;pureSeen+=by==2;direct+=by==0;
+    if(oldSeen>r.old||pureSeen>r.pure||direct>r.direct){cerr<<"per-type verdict cap; incomplete\n";exit(2);}
+    if(by==0){
+     if(W::audited>=uint64_t(b.direct)){cerr<<"direct block cap; incomplete\n";exit(2);}
+     if(!W::witness(X.edges,mark)){cerr<<"NO8 type "<<r.idx<<" expanded mask "<<mark<<" core mask "<<coreMask<<'\n';exit(1);}
+    }
+    return;
+   }
+   while(popcount(q)>=need){const int i=take(q);self(self,q&~W::conflict[i],mark|bit(i),need-1);}
+  };
+  go(go,allowed,0,6);
+  assert(local==r.pe&&oldSeen==r.old&&pureSeen==r.pure&&direct==r.direct&&verdict==r.digest);
+  if(literal){
+   W::Graph x{};
+   array<array<int,22>,22> I{};
+   for(int i=0;i<33;i++){
+    auto[a,z]=X.edges[i];x[a]|=bit(z);x[z]|=bit(a);I[a][z]=I[z][a]=i;
+   }
+   const auto s2=W::rings(x,I,4),p2=W::rings(x,I,5),h2=W::rings(x,I,6);
+   W::compareRings(s,s2);W::compareRings(p,p2);W::compareRings(h,h2);
+   const W::Tot target{r.sq,r.pe,r.direct,r.old,r.pure};
+   W::reconcile(target,W::literalMaskAudit(X.eligible,allowed,squareConflict,s2,p2,h2));
+   cout<<"literal type "<<r.idx<<" active index "<<expanded-1<<" raw 54264\n";
+   ++litTypes;
+  }
+  oldCount+=oldSeen;pureCount+=pureSeen;directCount+=direct;adActive+=direct!=0;maxDirect=max(maxDirect,direct);
+ }
+ assert(expanded==uint64_t(b.active)&&visited==uint64_t(b.pe)&&literalGateAudits==visited);
+ assert(oldCount==uint64_t(b.old)&&pureCount==uint64_t(b.pure)&&directCount==uint64_t(b.direct)&&adActive==uint64_t(b.activeDirect));
+ assert(litTypes==2&&W::literalAudits==108528&&W::audited==uint64_t(b.direct)&&zeroRows+expanded==rows.size());
+ assert(rebuilds==uint64_t(b.rows)&&cachedCores==b.coreRecords);
+ assert(maxDirect==uint64_t(b.maxDirect)&&cleanTypes==uint64_t(b.cleanTypes)&&cleanIncidences==uint64_t(b.cleanIncidences));
+ assert(rowsDigest==b.rowFold&&blockVerdict==b.verdictFold);
+ assert(W::unionAudits>=uint64_t(b.activeDirect)&&W::exactSuccess==W::fallback&&W::greedySuccess+W::exactSuccess==W::audited);
+ cout<<"block "<<j<<" ordinals "<<b.a<<' '<<b.b<<" rows "<<rows.size()<<" zero rows "<<zeroRows<<" active expansions "<<expanded<<" all rebuilds "<<rebuilds<<" cores "<<cachedCores<<'\n';
+ cout<<"post-square "<<postSquare<<" post-pentagon "<<visited<<" literal geometric masks "<<literalGateAudits
+     <<" old-hex "<<oldCount<<" pure-hex "<<pureCount<<" direct "<<directCount<<" direct active "<<adActive<<" max-direct "<<maxDirect<<'\n';
+ cout<<"witnessed "<<W::audited<<" DSU "<<W::unionAudits<<" greedy trials "<<W::greedyTries
+     <<" greedy steps "<<W::greedySteps<<" fallback "<<W::fallback<<" exact nodes "<<W::exactNodes
+     <<" witness digest "<<hex<<W::digest<<dec<<'\n';
+ cout<<"active clean-hex types "<<cleanTypes<<" clean-hex incidences "<<cleanIncidences<<'\n';
+ cout<<"literal raw "<<W::literalAudits<<" DP calls "<<W::calls<<" row digest "<<hex<<rowsDigest<<" verdict digest "<<blockVerdict<<dec<<'\n';
+}

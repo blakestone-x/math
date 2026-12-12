@@ -1,0 +1,5 @@
+# Fathom proof batch 68: odd-degree fields and a sharp six-circle bound
+
+The [ramification and parity theorem](../Erdos-132-grid/rare-distance-ramification-parity-17.md) excludes 17-point Erdős–Pach #132 counterexamples over every real squared-distance ratio field of odd degree, including the previously unresolved inert cubic case. It also excludes any field with a negative-norm unit and any metric extension ramified at a finite place. The proof uses Hilbert reciprocity and a four-record exact slice of the pinned planar-distance catalog. The unrestricted problem remains open.
+
+Separately, the [four-plus-two six-anchor theorem](../Erdos-132-grid/six-circle-four-two-geometry.md) bounds the number of off-circle points by two in this eight-chord template. The [refined scope](../Erdos-132-grid/six-circle-four-two-rank-scope.md) gives a sharp bound of one when the two angular steps are multiplicatively independent modulo torsion. The independent exact replays checked the 19 finite parameter fibers and both explicit witnesses.

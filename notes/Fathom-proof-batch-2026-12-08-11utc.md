@@ -1,0 +1,50 @@
+# Math proof batch for review · 2026-12-08, 11 UTC
+
+| Track | Verified progress | Scope |
+| --- | --- | --- |
+| Distinct permutation patterns | [Eventual cyclic optimizers](../Golden-permutation-patterns/fixed-run-cyclic-optima.md) for every fixed number of increasing runs. The [complete three-run optimizer classification](../Golden-permutation-patterns/three-run-finite.md), including [the six-phase comparison](../Golden-permutation-patterns/three-run-phases.md), determines the winning phases for all sizes, with a finite table below size 12. | The proof compares exact distinct-color-word losses with the subword cost of missing canonical descents. It is a restricted optimization theorem, not a claim about unrestricted permutation patterns. |
+| Eulerian matrix square | [Moving small roots](../Eulerian-matrix-powers/moving-small-edge.md) reach and overlap the two-pole region on the small-modulus side; the global Cauchy counting error is improved. [Moving large roots](../Eulerian-matrix-powers/moving-large-edge.md) gives exact ranks, simplicity, and asymptotics uniformly through a growing large-modulus edge. | [All roots are simple and nonpositive for sufficiently large rows](../Eulerian-matrix-powers/eventual-all-real.md). The proof here does not cover every degree. The independent exact verifier checks 33 finite dyadic disk certificates at four degrees beyond 256. |
+| Line-graph signature | [Double-pair obstruction](../Line-graph-signature/double-pair-obstruction.md) settles the conjectured upper bounds at ranks 14 and 15 for bridgeless cubic expansions with at most four vertices outside double pairs. [The six-vertex extension](../Line-graph-signature/double-pair-six-vertex-extension.md) extends both rank bounds to at most six ordinary vertices. | Independently replayed both C++ and JavaScript over 18,059,854 equation-subset cases, and all 291,928,140 additional six-vertex equation-subset cases, with no unresolved class in scope. The unrestricted ranks remain open; the [ten-vertex extension](../Line-graph-signature/ten-ordinary-vertices.md) is available below. |
+| A202062 | [Verified formal pole ingredients](https://github.com/blakestone-x/math/blob/dd58ea18a064ad1347eb75fbb7ae3ca1623a2072/201-avoiding-ascent-sequences/formal-pole-normalization.md) on the prior branch: the direct zero-boundary coefficients, moving-factor cancellation, and local kernel swap in Lean, plus exact rational pole checks in SymPy. | Joining these ingredients into the actual formal normalization and the final scalar-branch proof remains open. |
+
+The [preceding review batch](https://github.com/blakestone-x/math/blob/495fec7f8ccd520b7280df43dfd01b284e1270a0/notes/Fathom-proof-batch-2026-12-08-10utc.md) contains the finite algebraic reduction for symmetric Erdős anchors and the formal kernel-root/invariant groundwork. These are results for review, not claims of independent refereeing or priority.
+
+The [updated 10 UTC batch](https://github.com/blakestone-x/math/blob/c556f04941d40e43ae581a25768d91456a599592/notes/Fathom-proof-batch-2026-12-08-10utc.md) further sharpens the symmetric Erdős degree bound to 12 and verifies the direct A202062 pole normalization steps.
+
+The [complete normalized counting invariant](https://github.com/blakestone-x/math/blob/3fa1dfc9f6e723d566eab217bd884fb40fc89c32/201-avoiding-ascent-sequences/normalized-invariant.md) is now constant in Lean, with the actual denominator-cleared quadratic identity. Critical-value selection and the final scalar link remain open. This supersedes the earlier normalization-only scope in the table.
+
+## Later Eulerian improvement
+
+The [negative-log window proof](../Eulerian-matrix-powers/negative-log-window.md) bounds accumulated pole resonances by an exact coefficient-tilt variance. It proves that **all but O(√n) roots** of the degree-n Eulerian-square row are simple negative real and improves the uniform interval counting discrepancy to O(n/log n). The large-modulus transition gap is closed by the coupled saddle proof below. The accompanying checker independently passed 18 finite exact variance enclosures.
+
+The [two-pole barrier](../Eulerian-matrix-powers/two-pole-barrier.md) gives dominance on the explicit window |u| ≤ 4√n, and proves that an absolute two-pole bound cannot hold once |u| ≥ 10√n for large n. Bridging the remaining large-modulus region requires cancellation among poles or another approximation. The [latest Erdős addendum](https://github.com/blakestone-x/math/blob/df69f42d3c7af0e587281462d86fdcffcad6ff1f/Erdos-132-grid/symmetric-four-degree5.md) restricts all admissible symmetric gap ratios to algebraic degree at most five.
+
+The [coupled-saddle proof](../Eulerian-matrix-powers/coupled-saddle-gap.md) proves that for sufficiently large rows every root of modulus at least exp(4√n) is simple and negative. The key is the sign of the first interaction term at a near collision of two approximate roots. This closes the outer transition gap and is used in the eventual all-roots proof.
+
+## Latest proofs
+
+- [Eventual real-rootedness](../Eulerian-matrix-powers/eventual-all-real.md) matches the two exact edge counts to integer labels of the phase and accounts for all roots for sufficiently large rows. [Qihang Xie’s earlier preprint](https://aixiv.online/abs/2611.03322) claims all degrees; that claim has not been independently verified here.
+- [Symmetric Erdős anchor ratios have degree at most four](https://github.com/blakestone-x/math/blob/251649ee4ce3ae4ec308fb09bd1717d82d8aa32c/Erdos-132-grid/symmetric-four-degree4.md). Independently replayed both exact certificate pipelines. The admissible quartic and smaller ratios have not been classified.
+
+- The [exact GMP sign verifier](../Eulerian-matrix-powers/verify_square_gmp.cpp) independently certifies every complete row through degree 1024, with 523,776 negative roots in total. The floating-point filter cannot certify a sign change; every counted alternation is checked with integers. Run with range arguments `1 256`, `257 512`, `513 768`, and `769 1024` (build command in source). These finite checks do not bridge the qualitative proof's unspecified threshold.
+
+- [Eight ordinary vertices](../Line-graph-signature/eight-ordinary-vertices.md): the rank-14 and rank-15 signature bounds now hold for all bridgeless cubic expansions with at most eight ordinary vertices. At eight, both exact replays checked 354,866,178 masks across all sixteen seeds, with no unresolved case. The unrestricted ranks remain open.
+- The [Lean length-square substitution](https://github.com/blakestone-x/math/blob/6d7fe328d3c65f5a67b34db6782e6e6b8c4e855c/201-avoiding-ascent-sequences/LengthSquare.lean) commutes with formal catalytic evaluation. This is a concrete prerequisite for selecting the critical values, not the final scalar Lean result.
+
+## Additional extensions
+
+- [Eulerian powers: the large-modulus region](../Eulerian-matrix-powers/all-powers-exterior.md). For every fixed power, all roots with modulus at least exp(4√n) are eventually simple and negative. At multiway saddle collisions, a backward heat operator separates the local limiting roots. This is an exterior result for powers above the square, not full real-rootedness.
+- [Ten ordinary vertices](../Line-graph-signature/ten-ordinary-vertices.md). The rank-14 upper 7 and rank-15 upper 8 signature bounds now hold for bridgeless cubic expansions with at most ten ordinary vertices. The independently replayed rank-14 scan checked 461,828,295 masks across 66 seeds; rank 15 follows by monotone insertion.
+- [The rescaled counting identity and formal derivatives](https://github.com/blakestone-x/math/blob/32a6c8fbceea01f270d00a4e59f3154b56d86e82/notes/Fathom-proof-batch-2026-12-08-10utc.md) are checked in Lean 4.24. The critical branch and recurrence transfer are not yet formalized.
+
+## Bridgeless cores and four-run permutations
+
+- [All bridgeless cores](../Line-graph-signature/bridgeless-ranks-14-15.md): the rank-14 upper bound of 7 and rank-15 upper bound of 8 now hold for every graph whose 2-core is bridgeless, with arbitrary subdivisions and pendant trees. An ordinary edge outside every two-edge cut permits smaller-rank reduction, closing the intermediate cases without larger seed scans. Cores that contain bridges remain outside this theorem.
+- [Eventual four-run optimizer phases](../Golden-permutation-patterns/four-run-phases.md): the winning phase sets by size modulo four are {4321}, {2413,3241}, {3241}, {1324,3241}. The exact algebraic replay checks positive asymptotic gaps, with exact symmetry ties. This is eventual and limited to at most four increasing runs; it allows exceptions at finite sizes.
+
+- [Eulerian cube small roots and fixed-power root counts](../Eulerian-matrix-powers/cubic-small-bulk.md): exact small-edge ranks through a moving order, a second term in the moving-root asymptotic, and a Cauchy count error of $O_r(n/(\log n)^{1/3})$ for every fixed power. The separate exact factorial-weighted-square verifier passed all rows through 192. No full real-rootedness theorem for the cube.
+- [The two small critical values are selected in Lean](https://github.com/blakestone-x/math/blob/f53b19c2c0dbb408690889c69808900f228626c9/201-avoiding-ascent-sequences/CriticalRoots.lean): the true normalized shifts have constant terms −8 and +8 and sum to zero. The last scalar transfer is not yet formalized.
+
+## Cubic degree bound for symmetric Erdős anchors
+
+[The fully replayed bound](https://github.com/blakestone-x/math/blob/043067bb21078d301423e394c3a2834128829782/Erdos-132-grid/symmetric-four-degree3.md) shows that every symmetric four-anchor gap ratio in a 17-or-more-point eight-distance set is algebraic of degree at most **three**. All 943 generic quartic fibers were rejected and the exceptional-radius scans returned no quartic guard. The remaining ratios and the full Erdős–Pach problem are not classified. At the fixed ratio (1:2:1), the [complete anchored count](https://github.com/blakestone-x/math/blob/71e0c320a2f50e4e7eb9c55536bd5afb86c78633/Erdos-132-grid/symmetric-ratio-two-counts.md) is 133, 17, and 1 at sizes 17, 18, and 19, respectively.

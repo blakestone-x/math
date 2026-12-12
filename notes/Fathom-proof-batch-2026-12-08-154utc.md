@@ -1,0 +1,3 @@
+# Proof batch 154: at most four actual root colors in the split F8 case
+
+A [heptagon argument gives an axis cap of six](../Erdos-132-convex-lattice/rare-distance-split-F8-q5-heptagon-axes-17.md) when exactly five actual colors occur at the root of a split residue-F8 place. The [exact weighted check](../Erdos-132-convex-lattice/rare-distance-split-F8-q5-positive-shoulders-17.md) then eliminates both diameter placements with positive shoulders: all 50 shards replayed with zero profiles. The preceding deeper-diameter empty-shoulder result and the exclusion of six or more colors give **at most four actual root colors** in this local type, including ramified bases. This is not an exclusion of every split F8 counterexample, nor a sextic or global Erdős–Pach #132 closure.

@@ -1,0 +1,17 @@
+# No diameter five-cycle in a 17-point Erdős–Pach counterexample
+
+**Theorem.** Let \(S\) be a planar set of 17 distinct points. If at most one of its distances occurs on at most 17 unordered pairs, the diameter graph has no five-cycle.
+
+The [17-point reduction](README.md) gives exactly eight distance levels, seven nondiameters occurring at least 18 times each, diameter vertex-cover number at least four, and maximum diameter degree at most three by the [degree-four exclusion](degree-four-closure.md) and degree-five obstruction. Normalize diameter to one. The [shape theorem](c5-nonregular-shape-and-finite-support.md) leaves a regular pentagon, a symmetric nonregular trunk, or five distinct turn deficits. The [regular pentagon result](c5-regular-three-leaf-mates.md) already excludes the first case.
+
+## The symmetric nonregular trunk
+
+The reflection-fixed vertex has either the greatest or least turn deficit. The [complete maximum-deficit half](c5-symmetric-maximum-at-most-six-support/README.md#replay-and-scope) was already excluded. In the minimum-deficit half, a fixed-site leaf is impossible in both [axial](c5-symmetric-minimum-fixed-leaf-axial/README.md) and [nonaxial](c5-symmetric-minimum-fixed-leaf-nonaxial/README.md) positions. Without this leaf, the cover bound forces a leaf at each maximum-deficit site and at least one at a middle site.
+
+The two maximum-site leaves cannot form an [axial pair](c5-symmetric-minimum-maximum-site-axial-pair/README.md) or a [mixed pair](c5-symmetric-minimum-maximum-site-mixed-pair/README.md). If both are nonaxial, [neither can have an old spoke label](c5-symmetric-minimum-any-maximum-old-spoke/README.md). Each spoke-gap pair consists of two angles summing to the same maximum deficit. Therefore if the pairs share a value, they are equal as unordered pairs. This leaves [complementary positions](c5-symmetric-minimum-complementary-no-old-spokes/README.md) or true mirrors, excluded by the [constant-gap](c5-symmetric-minimum-mirror-constant-gap/README.md) and [other no-old mirror](c5-symmetric-minimum-mirror-no-old-spokes/README.md) results. The only remaining possibility, [disjoint pairs of entirely new spoke labels](c5-symmetric-minimum-disjoint-no-old-spokes/README.md), is also excluded.
+
+## Five distinct turn deficits
+
+The [three-leaf witness reduction](c5-nonregular-shape-and-finite-support.md) gives three consecutive star hosts with leaves. Each leaf splits the host angle into the two angles for its distances to the host's adjacent trunk vertices. Putting the multiplicities of the at most two novel split labels in two columns, the three-row matrix has rank zero, one or two. Rank zero is the [old-only case](c5-five-deficit-old-only-splits/README.md). If rank is one and both columns are nonzero, the nonzero rows are necessarily \((1,1)\) because a split has only two addends. Distinct host angles allow at most one such row; this is the [mixed rank-one case](c5-five-deficit-mixed-rank-one/README.md). The remaining rank-one [single-column case](c5-five-deficit-single-rank-one-exclusion/README.md) and the [rank-two case](c5-five-deficit-rank-two-exclusion/README.md) are also excluded.
+
+This exhausts diameter five-cycles in the stated 17-point residual. It does not settle Erdős–Pach #132: [diameter seven-cycles](c7-complete-17-point-exclusion.md) were already excluded, but diameter nine-cycles and acyclic diameter graphs still remain.

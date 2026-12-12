@@ -1,0 +1,47 @@
+# Rank 50, ordinary orders 34 and 36: zero marked excess
+
+**Scope.** Let K be a simple connected bridgeless cubic graph of girth at least six, with ordinary order O=34 or 36. Subdivide once R=49−O/2 distinct links to obtain U. We prove that U has at least 24 acyclic matching edges when every ordinary has at most two marked incident links, and, for O=36, a maximum matching leaves no subdivision unit exposed. The ordinary order 34 proof actually needs no assumption on the locations of exposed vertices. If an ordinary has all three links marked, the [portable marked-branch transfer](../two-cut-poles-and-marked-branch-transfer.md) applies: no all-cut ordinary can occur at O<44, so an erasable incident link exists. That transfer uses the established [constructive rank-48 theorem](../rank-forty-eight-exact-max.md). The [universal cycle transfer](../universal-marked-cycle-transfer.md) handles all positive reached excess, so the rows below complete both ordinary orders.
+
+## A common cotree calculation
+
+For any ordinary induced graph J=K−S with n ordinaries and m links, possibly disconnected, let X be an edge set of J maximizing
+`F=k+p−|X|`,
+where k is the number of components of J−X and p the number of those of odd cycle rank. By the [Nebeský deficiency formula](https://dml.cz/handle/10338.dmlcz/101776) separately on every component, and [Kotzig's cotree pairing lemma](https://arxiv.org/pdf/2309.11606#page=11), J has a feedback vertex set of size at most
+`(m−n+F)/2.`
+Indeed the total cycle rank is m−n+c(J) and the total cotree deficiency is F−c(J). Pair the even portion of each cotree into adjacent links, with one singleton per odd cotree component, and cover every cotree link by the common vertex of its pair or one endpoint of its singleton. This yields the displayed bound. Also F≡m−n modulo two, since p≡m−|X|−n+k.
+
+Take an inclusion-minimal maximizing X. It contains only cross-part links, since restoring an erased internal link raises −|X| by one and decreases p by at most one. All parts of a nontrivially partitioned component have odd rank and at most one link between any two parts. Indeed, restoring the k₀ links between two adjacent parts changes F by k₀−1 plus the change in p. If one part is even, this is nonnegative (at k₀=1 parity contribution is zero, at k₀≥2 it is at least −1). If both are odd and k₀≥2, it is again nonnegative (parity contribution −1 at k₀=2, at least −2 otherwise).
+
+Let δ_i be the K-boundary of each part and b=δ_K(S). Then
+`2F=b+B,  B=Σ_i (2+2[part i odd]−δ_i).`
+This holds since Σ δ_i=2|X|+b. Only odd parts with δ_i=2 or 3 give positive contributions, +2 or +1 respectively. Their orders are at least 14 or 15. In fact connected cyclic K-shores of boundary 2,3,4,5 have minimum order 14,13,12,11 respectively, and an odd-rank part has order congruent to δ_i modulo four. A nonpositive cyclic part giving zero is either even with boundary two (at least 16 ordinaires), or odd with boundary four (at least 12). A tree part of order o has boundary o+2 and contributes −o.
+
+For the size estimates, in a simple girth-six subcubic graph H of order h, size e and degree defect δ=3h−2e, the edge-rooted neighborhoods to distance two have average size at least 14−10δ/e. They have no repeated vertices by girth. A vertex of degree d and defect a=3−d causes 3a loss for each incident root edge and a loss for at most 2d other root edges, hence total loss at most 5ad≤10a. Thus (14−h)e≤10δ. Applying e=(3h−δ)/2, h≥6 and h≡δ modulo two proves the listed shore minima. The same estimate with δ=h−2(r−1) gives minimum orders 10,12,14 for connected cyclic subcubic graphs of respective ranks 3,5,7 (negative δ is impossible).
+
+An ordinary feedback set W of J can be projected to any matching of U with exposed ordinary set S and no exposed subdivision vertex, losing at most |W| pairs. The retained endpoints lie in a subdivision of the forest J−W with possible pendant or isolated units, and hence induce a forest. Whenever a chosen ordinary–ordinary pair has both endpoints in W, those two choices lose only one pair.
+
+## Ordinary order 34, R=32
+
+The marked graph on all ordinary vertices has maximum degree two and |V|−|E|=2. It therefore comprises cycles and two paths, allowing an isolated vertex as a path of length zero. Orient each cycle cyclically and each path away from a chosen root, and match every non-root ordinary to the unit on its incoming marked link. This gives 32 ordinary–unit pairs.
+
+Choose roots one from each path and nonadjacent in K if possible. If it is impossible, every vertex of either path is adjacent to every vertex of the other, and neither path can contain an edge (that edge would make a triangle with a vertex in the other path). The sole such configuration therefore consists of two singleton roots forming an unmarked ordinary–ordinary edge.
+
+For nonadjacent roots, J has n=32,m=45,b=6. Thus F is odd, and at most two positive terms in B fit, so F≤5. Equality F=5 requires B=4, exactly two odd boundary-two shores. They consume at least 28 vertices; at most four additional ordinaires remain, so any other part is a tree contributing negatively. Therefore there are just two parts, and F≤4, a contradiction. So F≤3, and the cotree bound gives at most eight deletions. At least 32−8=24 pairs survive.
+
+For adjacent singleton roots forming a dimer D, first include D as the 33rd pair. The graph J=K−V(D) has n=32,m=46,b=4. Now F is even and at most four. If F≤2, omitting D and a feedback set of at most eight of J leaves at least 24 pairs. Equality F=4 forces the same two odd boundary-two parts and no others. Since F=4 uses no erased cross links, these are the two actual components of J, of orders 14 and 18 (both congruent to 2 modulo 4).
+
+Each boundary-two component has minimum degree two: trimming a leaf would create an ordinary cut of size one. A bridge inside it would separate two cyclic sides (a tree side is impossible by minimum internal degree two of the original component), each with ordinary boundary at most three, hence each of order at least 13, impossible. Thus it is bridgeless and subcubic, so removing a vertex of degree two keeps it connected. Each component has two distinct boundary owners (otherwise a single owner has internal degree one). Prescribe the deletion of one such owner in each component. The remaining connected graphs have rank six on 13 vertices and rank eight on 17 vertices, respectively. Each admits feedback cost half its rank: a nontrivial inclusion-minimal cotree obstruction must split it into at most two odd cyclic parts, joined by exactly one link, so the odd ranks sum to six or eight. The possible splits 1+5 and 3+3, and 1+7 and 3+5, respectively, require more vertices by the rank lower bounds above and the six-vertex cycle minimum. Thus the two prescribed owners give cost 1+3 and 1+4 overall. Keep D: after the deletions each remaining shore has at most one ordinary link to D, and there are no direct links between the shores, so D cannot create a cycle. At most nine pairs are lost from 33, giving 24.
+
+## Ordinary order 36, R=31
+
+The marked graph now consists of five paths and any number of cycles. Orienting paths and cycles as above gives 31 pairs, so a maximum matching has deficiency at most five. Its deficiency is odd since |V(U)|=67. By hypothesis the exposed ordinary set S has size t=d∈{1,3,5}, and it is independent in K: an unmarked link between exposed ordinaries would augment the matching, and a marked one would have a subdivision unit exposed as well.
+
+**t=1.** Here J has n=35,m=51,b=3. There are at most two positive terms in B, so F is even and at most three, hence F≤2. At most (16+2)/2=9 pairs are lost from 33.
+
+**t=3.** Here J has n=33,m=45,b=9. At most two positive terms fit, so F is even and at most six. Suppose F=6, giving B=3. If the two positive cuts are two and three, they use ≥14+15=29 vertices, so any other part would be a tree with negative contribution. Without another part F≤4. If the two positive cuts are both two, other parts again can only be trees (at most five remaining ordinaires), and B=3 requires just one extra vertex. This gives at most three parts, two odd and one even, so F≤5. No other positive-cut types can give B=3. Hence F≤4 and at most (12+4)/2=8 pairs are lost from 32.
+
+**t=5.** All 31 matching edges are ordinary–unit, so S has exactly one root in each marked path: every marked unit is matched, and all ordinaries of any marked cycle are matched within that cycle. There cannot be an unmarked link between two different marked paths, since orienting those paths with its endpoints as roots, and using it as a dimer, would augment the maximum size 31. Every retained ordinary in a marked path has at most one S-neighbor (its own root); a marked-cycle ordinary has at most one because only its one unmarked link can meet S. Therefore J has minimum degree two. Every part in a componentwise inclusion-minimal maximizing partition is cyclic: parts of a split component are odd, and each unsplit component already has minimum degree two.
+
+Here n=31,m=39,b=15, so F is even and at most eight (at most two positive terms). Equality F=8 gives B=1, hence at least one positive part, consuming at least 14 vertices. At most three cyclic parts fit, since 14+3·6>31. Then F≤6, contradicting equality. Thus F≤6 and at most (8+6)/2=7 pairs are lost from 31.
+
+All three deficiencies leave at least 24 pairs.

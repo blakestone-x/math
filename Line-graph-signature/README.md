@@ -4,6 +4,16 @@ Let $f(c)$ be the largest possible number of positive minus negative adjacency e
 
 For all $c\ge2$ the maximum satisfies $f(c)\le\lfloor2c/3\rfloor$. The acyclic-matching theorem and exact search give further sharp values above nine independent cycles. The manuscript treats arbitrary graph order, subdivisions and attached trees. [New exact values, general bounds and complete verification](forest-bounds.md)
 
+## Latest exact cases in this review batch
+
+For arbitrary graph order, the sharp maxima are [30 at rank 60](rank-sixty-exact-max.md), [31 at rank 61](rank-sixty-one-exact-max.md), [31 at rank 62](rank-sixty-two-exact-max.md), [32 at rank 63](rank-sixty-three-exact-max.md), [32 at rank 64](rank-sixty-four-exact-max.md), [33 at rank 65](rank-sixty-five-exact-max.md), [33 at rank 66](rank-sixty-six-exact-max.md), [34 at rank 67](rank-sixty-seven-exact-max.md), [34 at rank 68](rank-sixty-eight-exact-max.md), [35 at rank 69](rank-sixty-nine-exact-max.md), [35 at rank 70](rank-seventy-exact-max.md), [36 at rank 71](rank-seventy-one-exact-max.md), [36 at rank 72](rank-seventy-two-exact-max.md), [37 at rank 73](rank-seventy-three-exact-max.md), [37 at rank 74](rank-seventy-four-exact-max.md), [38 at rank 75](rank-seventy-five-exact-max.md), [38 at rank 76](rank-seventy-six-exact-max.md), [39 at rank 77](rank-seventy-seven-exact-max.md), [39 at rank 78](rank-seventy-eight-exact-max.md), [40 at rank 79](rank-seventy-nine-exact-max.md), [40 at rank 80](rank-eighty-exact-max.md), [41 at rank 81](rank-eighty-one-exact-max.md), [41 at rank 82](rank-eighty-two-exact-max.md), [42 at rank 83](rank-eighty-three-exact-max.md), [42 at rank 84](rank-eighty-four-exact-max.md), [43 at rank 85](rank-eighty-five-exact-max.md), [43 at rank 86](rank-eighty-six-exact-max.md), [44 at rank 87](rank-eighty-seven-exact-max.md), [44 at rank 88](rank-eighty-eight-exact-max.md), and [45 at rank 89](rank-eighty-nine-exact-max.md). Each proof links the upper bound, exact witness and replay files. These are fixed-rank results, not a proof of the unrestricted conjecture. The [rank-90 witness](rank90-witness/README.md) certifies a lower bound of 45.
+
+## Arbitrary-order structural work
+
+The [cotree reservation theorem](cotree-reservation/README.md) combines certified local dimer savings without spending extra pairs on the compression edges. It gives an all-even-rank zero-excess class theorem for positive-complete optimal partitions with at most five exposed ordinary vertices, and an exact criterion for pseudoforest compression. For cactus compressions, an [exact bipartite matching criterion](cotree-cactus/README.md) computes how many local savings can be kept. The [cyclic-connectivity theorem](cotree-cyclic-connectivity/README.md) proves the zero-excess bound at every even rank for cyclically six-edge-connected cubic cores, with additional cyclic-four and cyclic-five classes. The [marked-excess work](marked-excess-cyclic-connectivity/README.md) gives an exact connectivity-loss obstruction and [direct positive-excess classes](marked-excess-cyclic-connectivity/small-excess.md), including [all excess counts through eight](marked-excess-cyclic-connectivity/excess-eight.md) in cyclically six-edge-connected hosts. The [marked-component reconfiguration theorem](cotree-cyclic5-pseudoforest-reconfiguration.md) covers cyclically five-edge-connected zero-excess hosts with at most eight marked unicyclic components, including all marked forests. A [uniform quotient matching bound](linear-high-order-bound/README.md) replaces the fixed high-order mark cutoff by sufficient linear-in-rank bands. The [portable necklace repair](portable-literal-necklace-improvement.md) handles literal subcubic quotients with a direct connector. These results do not close the general conjecture.
+
+## Earlier constructions and certificates
+
 | Cyclomatic number $c$ | Exact $f(c)$ | Order of an attaining example |
 | --- | ---: | ---: |
 | 2 | 1 | 9 |
@@ -34,3 +44,5 @@ An independent enumeration starting from simple subcubic graphs reproduced the 3
 ```sh
 python3 -B addendum_verify.py --cross-check
 ```
+
+The [linear high-mark band](linear-high-mark-band.md) is complementary to the uniform low-mark range: above its threshold, the two-cut cactus count forces a rank-two transfer at every even rank. No upper bound on ordinary order is needed.

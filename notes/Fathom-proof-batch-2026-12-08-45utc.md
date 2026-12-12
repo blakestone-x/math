@@ -1,0 +1,5 @@
+# Fathom proof batch 45: A245212 at dyadic exponent ten
+
+The [complete exact proof](../A245212/v2-ten-three-odd-prime.md) excludes 1024·p^b q^c r^d from [A245212](https://oeis.org/A245212) for distinct odd primes p<q<r and positive b,c,d. Combined with the a=0…9 exclusions, any solution with **exactly three distinct odd prime factors** must be divisible by **2048**. This does not exclude a≥11 or solutions with four or more odd prime factors.
+
+The [general resonant theorem](../A245212/resonant-linear-bound.md) now bounds the smaller exponent by 175p/log₂(p) whenever p=a+1≥5, replacing the earlier exponential bound in that family. At a=10, the analytic and adaptive bounds remove the high b rows for smallest prime 11. The independent exact replays cover the residual and the nonresonant complement: 106,054,310 mixed exponent pairs, 468 mixed and 617 fixed support terminal equality tests, and no equalities. The five middle-shard outputs were also compared against the finalized census assertions and their aggregate.

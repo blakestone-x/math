@@ -1,0 +1,3 @@
+# Fathom proof review 109
+
+**Erdős–Pach #132, restricted split dyadic quartic case.** [Six-root-with-diameter exclusion](../Erdos-132-convex-lattice/rare-distance-f16-six-root-with-diameter-17.md). The two deeper squared distances must have equal dyadic valuation. Every nonsingleton digit cell must therefore be isolated in both axes. The exact 64-mask four-point ratio lemma and the normalized finite-field scan independently replayed; across the four residue-palette sizes no weighted profile survived. The root layer must now contain **at least six frequent colors**. Six frequent roots with deeper diameter and all seven-actual-root possibilities are not settled here.

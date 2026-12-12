@@ -1,0 +1,3 @@
+# Proof batch 174: portable theta(1,4,5) exclusion
+
+The [seven-port local theorem](../Line-graph-signature/rank18-o22-theta145-transfer/README.md) excludes a theta with path lengths 1, 4, and 5 from the remaining rank-18 order-22 exact-girth-five class under the prescribed cut and prior motif restrictions. All 104 feasible inside markings are covered: 50 by earlier hexagon rules, 11 by the four-through-six addendum, and 43 by directly audited fixed replacements. The standalone replay passed, including all four disconnected-forest replacements and all nine reflected cases. This is a portable exclusion, not a census or a closure of the unrestricted class.

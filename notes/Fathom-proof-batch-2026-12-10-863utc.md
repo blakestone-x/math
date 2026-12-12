@@ -1,0 +1,3 @@
+# Fathom proof batch 863 · 2026-12-10 UTC
+
+[No higher integer Franel root occurs through multiplier one million at any depth three or higher](../Franel-prime-power-rows/odd-exponent-transfer/million-higher-depth.md), at any eligible prime. A Diophantine filter and 192-bit exact spectral bounds leave four parity-compatible profiles and 169 prime rows, all excluded by two modular Lucas evaluators. Combined with the earlier negative and noninteger exclusions, this gives the complete rational-root classification (only the standard 0 and 1 tests) through one million multipliers at those depths. There is no depth-one or depth-two classification implied here.

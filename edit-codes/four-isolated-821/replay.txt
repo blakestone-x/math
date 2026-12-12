@@ -1,0 +1,26 @@
+Compile with g++ -O3 -std=c++17. For example:
+  g++ -O3 -std=c++17 generate-four-isolated-halves.cpp -o iso4
+  g++ -O3 -std=c++17 verify-four-isolated-seams.cpp -o hall
+  g++ -O3 -std=c++17 audit-four-isolated-seams.cpp -o hallA
+  ./iso4 | LC_ALL=C sort -u > iso4all.txt
+  ./hall iso4all.txt
+  ./hallA iso4all.txt
+  python3 audit-four-isolated-halves.py iso4all.txt 4
+
+Run ./iso4 with ranges 0 1, 1 30, 30 100, 100 4096, concatenate stdout and LC_ALL=C sort -u > iso4all.txt. No options also suffices; the DFS ordinals in the profile need not match the sharded transcript, and the manifest should be byte-sorted before hashing.
+range 0 1 cores 1 1 1458 217122 3596844 extra levels 3596844 8520451 3523557 476086 13640 0 completions 96 canonical 16
+range 1 30 cores 1 14 17447 2377381 40339704 extra levels 40339704 131222742 82657633 17648720 863352 0 completions 6351 canonical 3037
+range 100 4096 cores 1 148 130465 12631339 135902025 extra levels 135902025 294194792 155143983 31048891 1567371 0 completions 11707 canonical 4118
+range 30 100 cores 1 24 25823 3060605 43091332 extra levels 43091332 112158988 62467707 12609418 609573 0 completions 3881 canonical 2145
+
+SHA256 a84d26843db4835823dc59dd1e266ce0fbde6217758e16911fee45ddf8c1b2d5  iso4all.txt
+Both ./hall and ./hallA iso4all.txt:
+profiles 4688 shapes 48
+t 1 profiles 32 ordered pairs 544 one-gap survivors 0
+t 2 profiles 1158 ordered pairs 108120 one-gap survivors 0
+t 3 profiles 2554 ordered pairs 245404 one-gap survivors 0
+t 4 profiles 884 ordered pairs 46828 one-gap survivors 0
+t 5 profiles 60 ordered pairs 1000 one-gap survivors 0
+python3 audit-four-isolated-halves.py iso4all.txt 4
+canonical balanced and scalar-edit-geodesic halfsets: 4688 pair distances independently audited: 100463
+by defect and isolated-row counts: [((1, 5), 20), ((1, 6), 12), ((2, 4), 1018), ((2, 5), 140), ((3, 4), 2500), ((3, 5), 54), ((4, 4), 884), ((5, 4), 60)]

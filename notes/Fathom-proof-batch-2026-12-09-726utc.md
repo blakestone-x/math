@@ -1,0 +1,3 @@
+# Batch 726: full first Franel digit for prime-divisible multipliers
+
+The [proof](../Franel-prime-power-rows/odd-exponent-transfer/prime-divisible-multiplier-digit.md) determines the full leading coefficient polynomial for every aligned block when the multiplier is divisible by the prime. It is linear. This yields sharpness in every such block at three, an extra digit in every such block at seven, and a two-residue or no-residue cancellation test at the other non-Wolstenholme primes. The [independent integer checker](../Franel-prime-power-rows/odd-exponent-transfer/verify-prime-divisible-multiplier-digit.js) tests 918 block derivatives and 2,754 literal odd-power evaluations.

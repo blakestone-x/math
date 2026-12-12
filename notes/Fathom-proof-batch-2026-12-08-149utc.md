@@ -1,0 +1,3 @@
+# Fathom proof review 149
+
+**Erdős–Pach #132, split dyadic residue F8.** [Five-frequent empty-shoulder exclusion and exact replay](../Erdos-132-convex-lattice/rare-distance-split-F8-q5-empty-shoulders-17.md). With five actual frequent colors at root and deeper diameter, a minimum-root-degree pivot must have both shoulders occupied. At degree 10 the seven-point inside heptagon cannot have ten outsiders in the same five root colors: the four cosine levels have exact affine triple rigidity. At degree 11 the independent rook and digit replay finds 704 final multisite descriptions, all violating a monochromatic K2,3; the single-site branch follows from the exact weighted matching caps. The two-positive-shoulder case, root diameter and broader sextic case remain open.

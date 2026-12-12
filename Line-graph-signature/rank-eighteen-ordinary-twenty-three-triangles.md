@@ -1,0 +1,23 @@
+# Rank 18: closing the ordinary-order-20 three-triangle lane
+
+**Scoped result.** Every remaining simple short seed at ordinary order 20 with exactly three triangles gives a seven-mark unit graph with an eight-edge acyclic matching. Earlier triangle and cut comparisons cover the cases excluded before this scan. Together with the order-20 girth-at-least-four certificates, only the one- and two-triangle lanes remain at ordinary order 20. The present check does not cover either of those two lanes and makes no assertion at ordinary order 22.
+
+## From the contraction census to the certified marked domain
+
+As proved in the [companion no-matching census](rank-eighteen-ordinary-twenty-three-triangle-census.md), residual triangles are disjoint, nonadjacent and undecorated; four triangles would exclude 24 of the 30 seed links, leaving too few links for seven marks. When there are three triangles, contract them to an independent triangle-transversal of a simple cubic root of order 14. The 20,864 exact automorphism orbits of triples correspond bijectively to the expanded seed isotypes. The checker expands each triple at distinct ports and independently counts exactly three triangles in the expanded graph. Only the 12 edges away from the triangles can be marked, giving at most 16,524,288 raw masks before further cut and profile rules.
+
+The [published rank-18 cut and square comparisons](https://github.com/blakestone-x/math/blob/d194dd022ef1e2227f48a66c3baed85a93db559f/Line-graph-signature/rank-eighteen-port-refinement.md) handle all one- and two-edge cut exclusions at this order and all 5- and 7-ordinary sides of a three-edge cut. The three-ordinary sides are exactly triangle sides, and their undecorated configuration is **not** discarded by this step. If a 9-ordinary side of a three-edge cut exists, a genuinely residual mark mask has at least five internal marks there by the prior cap-four theorem. This condition is imposed for every such 9-side, without using the later triangle-free nine-side result (which would not apply to an arbitrary triangle seed).
+
+A square is chordless because a chord would make two overlapping triangles, impossible in these expanded seeds. A square with repeated exterior endpoint gives an already excluded five-side cut; each remaining square has connected exterior because a component needs at least three of the four spokes. Thus apply all square internal and opposite-spoke exclusions. For a pentagon, check that the pentagon is induced and its exterior endpoints are distinct; skip a failed check rather than using a transfer. A connected exterior then follows from 3-edge-connectivity and five total spokes. Apply the [verified pentagon pair exclusions](https://github.com/blakestone-x/math/blob/d194dd022ef1e2227f48a66c3baed85a93db559f/Line-graph-signature/rank-eighteen-ordinary-twenty-girth-five.md) only at such pentagons. The covers establish the bound on cases excluded by these filters. Any remaining case is represented by one expanded isotype and its admitted mark mask.
+
+## Exact cube check and output
+
+Use the audited ordinary-order-18 and ordinary-order-20 witness cube mechanism. A matching template fixes its unit identities marked and its matched direct edges unmarked. A fresh independent test on the universal graph of all potential adjacencies of the 16 endpoints verifies a forest, so the template proves every compatible mask in the cube. The solver initializes an exact bitset of permissible fixed-weight masks, cross-checks the initial number by an independent set count with the nine-side quotas, and subtracts each cube by exact high/low-bit enumeration. The number actually removed must equal the initialized number; a cube is never credited for any mask merely from its theoretical volume. A complete exact fallback is available if greedy template generation fails.
+
+```sh
+g++ -O3 -std=c++20 -Wall -Wextra -pedantic verify_o20_three_triangle_cubes.cpp -o verify_o20_three_triangle_cubes
+./verify_o20_three_triangle_cubes 16
+./verify_o20_three_triangle_cubes
+```
+
+The pilot stride 16 sampled 1,304 expanded types, skipped 912 known-cut cases, and verified all 44,331 admitted masks on 236 active seeds with 2,667 cubes and zero fallback. The full default replay scans all 20,864 expanded types, skipping 14,561 by already covered cuts and leaving 3,882 active seeds after the mask filters. It covers all 721,567 admitted masks with 43,054 independently audited cubes, 344,432 trial constructions, 1,406,176 word visits, and no exact fallback. The authoring run took 2.42 CPU seconds. Assertions are required and record both full and pilot outputs.

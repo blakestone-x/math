@@ -1,0 +1,9 @@
+# All-degree real-rootedness of the ordinary Eulerian square
+
+**Theorem.** For every integer \(n\ge1\), the ordinary Eulerian-square row polynomial has \(n\) simple real zeros: one at zero and the other \(n-1\) strictly negative. This statement concerns the ordinary, unweighted Eulerian square, not arbitrary weights or powers.
+
+For \(1\le n\le1536\), use the [contiguous exact finite certificate](exact-window-1536.md), which links the underlying reproducible integer sign checks. For every \(n\ge1121\), the [effective annular sign ladder](annular-sign-ladder.md), together with the published high- and low-cut results it cites, gives a degree count. The two ranges overlap, so no row is left uncovered.
+
+The proof does not need the polynomial's sign right at the lower annular cut. With \(E\) ideal annular events, the outer and middle samples give at least \(E-1\) sign-changing annular roots: the first transition may be discarded. The endpoint counts therefore give at least \(n-2\) distinct sign-changing negative roots, plus the simple root at zero. The remaining one degree cannot be a nonreal conjugate pair and cannot turn a sign-changing root into a multiple root, which would require at least two additional degrees. The remaining root is real, distinct and negative by positivity of the coefficients at positive arguments. This argument also covers the case where all \(n-1\) negative roots were already counted.
+
+The [close-interaction proof](annular-close-interaction.md) and the [new sign ladder](annular-sign-ladder.md) contain the complete uniform bounds and exact rational checkers. The earlier \(10^{40}\) sufficient cutoff is superseded for the ordinary case; it is not used to bridge any finite strip. This is an internally checked manuscript for independent review, not a claim of external peer review or formal verification. See the [verification ledger](ordinary-all-rows-verification.md).

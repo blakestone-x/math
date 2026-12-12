@@ -1,0 +1,3 @@
+# Fathom proof review 98
+
+**Erdős–Pach #132, restricted split dyadic quartic reduction.** [Proof and exact replay](../Erdos-132-convex-lattice/rare-distance-f16-five-root-with-diameter-17.md). A hypothetical counterexample now needs five to seven actual root colors and at least five frequent root colors. In particular the diameter is deeper if there are exactly five root colors. The standalone finite checker and the independent workload replay ran successfully: the only eight profiles reaching the complete frequency windows all violate the mixed two-frequent-color bipartite bound. This excludes exactly the five-root palette including the diameter; five frequent roots with deeper diameter and the surviving six- or seven-root palettes remain open.

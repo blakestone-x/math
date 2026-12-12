@@ -1,0 +1,5 @@
+# Fathom batch 810: equal-turn closure, edit-code half defects, and Franel depth parity
+
+- [Both regular equal-turn templates are impossible](../Erdos-132-convex-lattice/n17-diameter-cover/regular-templates-810/proof.md). A strict longest-side convex-cap argument rules out the heptagon and the nonagon. The nonagon also has an [independent exact interval replay](../Erdos-132-convex-lattice/n17-diameter-cover/regular-templates-810/nonagon-interval-audit.md). With batch 809 this closes all equal turns in the scoped fifteen-hull isolated-path case; unequal turns and the full 17-point conjecture are not settled.
+- [The half-agreement defect of any nine-word code at (12,10) is at least two](../edit-codes/half-defect-810/proof.md). This rules out the no-defect and single-defect cases without assuming any reversal or alphabet symmetry. All 32 single-defect half classes and 13,056 ordered gluing phases are exact. The unrestricted size remains 8 or 9.
+- [Franel parity corollary](../Franel-prime-power-rows/odd-exponent-transfer/odd-depth-ceiling-810.md): the integer-root cutoff strengthens to πa/6 at odd depths q≥3 and, for primes 1 mod 4, at all depths q≥2.

@@ -1,0 +1,11 @@
+# Fixed-phase modular anchor aliases: audit of monochromatic seven-edge packet
+
+The proof's sentence “if a known-radius recipe collapses to an anchor residue, its three assigned true distances match that anchor” needs one qualification. Subtracting the circle equations imposes two differences only, so three assigned radii that differ from the anchor's true radii by a common *nonzero* residue can have the same linear solution. This occurs in the six-label phase of the monochromatic packet.
+
+The original **fixed-phase** rejection of all residue-anchor candidates is nevertheless valid. For a recipe with three specified radii, first consider the case in which the reduced linear solution fails the first original squared-radius equation. Any physically valid point would satisfy it, so this recipe cannot produce one. Otherwise both differences and the first equation ensure all three assigned residues are actual radii of that anchor. Pairwise distinct observed and zero label residues identify the three underlying algebraic values; uniqueness of the exact linear system then makes the candidate the anchor. An equal-radius (circumcenter) recipe requires only equality, so any residue-anchor coincidence already has the analogous identity proof without an extra first-radius equation.
+
+For full-palette supports there is also a shorter argument: an exterior point with only known nonunit distances cannot reduce to an anchor, because then its distance to that anchor reduces to zero and the known nonunit palette is injective disjoint from zero.
+
+The attached `verify-extension.py` is the original fixed-phase checker with these extra explicit tests in the hidden-palette branch. It logs each offending shifted base recipe, verifies the surviving base identity branch symbolically in the exact quotient, and leaves all counts and the maximum four candidate external points unchanged. There are exactly 26 shifted base recipes in the single hidden-palette support. The combined replay with the original `verify-phases.js` exits zero.
+
+This audit is specific to a fixed algebraic phase. For a continuous parameter chart, a first-radius failure used only at one sample gives a *nonzero guard polynomial*; it cannot generically justify saying the recipe itself is an anchor or removing its exceptional roots from a quantitative finite bound.

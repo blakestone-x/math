@@ -1,0 +1,5 @@
+# Fathom batch 798: eventual rational-root classification for arbitrary multipliers
+
+- [General eventual Franel classification](../Franel-prime-power-rows/odd-exponent-transfer/general-eventual-rational-798.md): for every fixed multiplier and eligible prime, 0 and 1 are the only possible rational roots at sufficiently large depths, with exact tests. The new positive-integer exclusion holds uniformly over eligible primes once the parent width is large. The proof rules out exponential resonance in the signed odd-multiplier case.
+- [Complete rational roots for multiplier eight](../Franel-prime-power-rows/odd-exponent-transfer/eight-complete-798.md): every depth, including the small widths not covered by an eventual theorem. No irrational-root classification is claimed.
+- [Midpoint defect and equality rigidity in Erdős #132](../Erdos-132-convex-lattice/n17-diameter-cover/isolated-midpoint-defect-798.md): strengthens the seam where the minimum-distance charge is active, and forces a regular polygon of isolated endpoints at projective equality. The full 17-point case remains open.

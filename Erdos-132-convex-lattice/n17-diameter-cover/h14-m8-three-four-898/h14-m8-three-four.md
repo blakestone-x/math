@@ -1,0 +1,18 @@
+# The three- and four-component fourteen-hull, eight-diameter cases
+
+**Claim.** In a putative 17-point Erdős–Pach #132 counterexample with exactly 14 strict hull vertices and exactly eight diameter pairs, neither three nor four nontrivial diameter components are possible. Combined with the [previous five/six-component and cyclic exclusions](../h14-m8-high-components-897/h14-m8-high-components.md), under these hypotheses only a one- or two-component diameter forest remains. This does not claim a solution of the whole question.
+
+Use the eight-distance reduction, writing the top three distances as 1, d and t. Each non-diameter distance has at least 18 pairs. Use the [multi-ear capacity tests](https://github.com/blakestone-x/math/blob/7cc92f45953dd80c5e9c88a35afce0936ddb2cd6/Erdos-132-convex-lattice/n17-diameter-cover/fourteen-nine-five-861/h14-nine-multiear.md) and the [convex rank and Ptolemy sieve](https://github.com/blakestone-x/math/blob/df84aae8b998858c3edc0cf66709b405c3bf9d08/notes/Fathom-proof-batch-2026-12-10-892utc.md). The entering hypotheses, eight-edge diameter enumeration, d-neighborhood geometry and dihedral conventions are the same as the companion high-component proof. No nine-point-core condition or global all-17 forest theorem is used here. This verifier regenerates the **three and four** component cases from scratch.
+
+| Nontrivial components | Forest types | Hull d marks after incidence and cap tests | d marks surviving some chamber | Complete hull (1,d,t) markings |
+|---|---:|---:|---:|---:|
+| 3 | 1,556 | 59,480 | 269 | 0 |
+| 4 | 691 | 15,548 | 303 | 14 |
+
+For clarity, for each inspected type the independent multiear sign test checks that a nonextreme point has at most two d neighbors. A diameter-induced matching of size two is checked in every such type, validating the distinct-double and common-center filters. The 14 cyclic masks are a single orbit and retain no d marking (checked independently; not among either forest count).
+
+The final test for four components uses only hull distances. For each of the 14 top-three markings and each of the 10 strict chambers for pair sums on the four highest distance ranks, start with its fixed rank-8,7,6 edges and intervals [1,5] elsewhere. If needed, perturb the true length vector to choose a chamber preserving all strict crossed-sum inequalities; exact trapezoid/product relations use the original vector. Propagate the necessary crossed-sum bounds, shared trapezoid product/involution constraints, and Ptolemy order bounds to a fixed point, exactly as in the pinned source. If a rank interval empties, reject. Otherwise branch on a nonsingleton chord interval, assigning **each** integer rank in the interval; retain the same chamber and propagate afresh. Children partition all completions at the parent. A full surviving assignment, or reaching the budget of 100 visits per marking and chamber, explicitly returns *unproved*. Neither occurred. By induction every accepted rejection therefore rules out the original geometric realization.
+
+All 140 marking/chamber pairs failed. Of these, 56 required a visit after the preliminary crossed-sum screen, with 516 search nodes in total, at most 35 in any one marking/chamber pair. The analytical filters from the earlier sieve are unchanged; the gain comes from exact case splits on the shorter unknown distances. No floating-point coordinates, assumed interior third-distance bound, or new cyclicity theorem are involved.
+
+Run `node verify-h14-m8-three-four.cjs` for both slices, or append `3` or `4` for one. The checker asserts the exhaustive ledger and rejects an incomplete search. Its finite result concerns every realization satisfying the stated hypotheses.

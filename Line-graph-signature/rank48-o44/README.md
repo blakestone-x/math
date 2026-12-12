@@ -1,0 +1,3 @@
+# Rank 48: ordinary order 44
+
+Every subdivision of 25 distinct links in a simple connected bridgeless cubic graph on 44 ordinaries of girth at least six has a 23-edge acyclic matching. The bare- and fully marked-hexagon transfers use the [constructive rank-46 theorem](../rank-forty-six-exact-max.md). In the remaining reached normalization, positive excess is handled completely by the [marked-branch transfer and two-pole repair](../marked-branch-transfer.md). At excess zero, the matching deficiency equals the exposed ordinary count and is odd at most seven. Use the [one-exposed-ordinary proof](d1t1.md) or the [three remaining zero-excess rows](zero.md), according to that count.

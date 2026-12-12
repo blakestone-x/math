@@ -1,0 +1,4 @@
+# Fathom proof batch 1094 · 2026-12-11 UTC
+
+- **[Erdős–Pach #132: a 19-point counterexample with 14 hull vertices needs at least four diameter pairs](../Erdos-132-convex-lattice/n19-h14-m3-complete-and-m4-1094/theorem.md).** The final 45 matching types complete the 182-type three-diameter classification. The packet also checks 88 four-diameter, five-endpoint types at hull 14 and 31 star-plus-edge types at hull 15. The full 19-point problem remains open.
+- **[A356459: exact residue coding and the critical size of the fluctuation support](../A356459/residue-cdf-gauge-1094/theorem.md).** The limiting error determines every integer residue, with an exact mixed-radix CDF. A uniform logarithmic small-ball law gives infinite Hausdorff gauge measure at and below the critical coefficient one, and zero above it. This extends batch 1091 rather than claiming another OEIS conjecture.

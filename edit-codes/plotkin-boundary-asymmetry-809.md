@@ -1,0 +1,25 @@
+# Natural-symmetry obstruction for a nine-word quaternary (12,10) edit code
+
+**Theorem.** No nine-word quaternary length-12 code with minimum unit-cost Levenshtein distance ten is stabilized by a nonidentity global alphabet permutation, by reversal, or by reversal followed by a global permutation. Consequently, any such code has 48 distinct images under global relabeling and optional reversal. This is a necessary condition: it does not decide whether an asymmetric example exists.
+
+**Why the enumeration is enough.** The agreement argument in the [previous rigidity analysis](plotkin-boundary-rigidity-806.md) makes every pair Hamming- and edit-equidistant at ten. Each column has one fiber of size three and three of size two, and every word lies in the triple four times. A pure symbol symmetry would preserve these four coordinates of each word, exceeding its permitted two agreements with another word, hence must be identity. A symmetry involving reversal consequently squares to identity. It is $g=\sigma R$ where $\sigma^2=1$; the three alphabet-involution conjugacy classes are the identity, one transposition, and two disjoint transpositions. On the nine codewords it fixes an odd number, namely 1, 3, 5, 7, or 9.
+
+Write $T(u)=\sigma R(u)$ for a length-six half-word. Fixed words are exactly $uT(u)$. An exchanged pair has form $xT(y),yT(x)$ for unique unordered $\{x,y\}$, and $x,y$ agree in exactly one position. Test its internal edit distance before retaining it as an orbit vertex. Two orbit vertices are compatible exactly when their representatives $a,b$ satisfy $d_H(a,b)=d_H(a,g(b))=d_E(a,b)=d_E(a,g(b))=10$. The remaining two cross choices are automatic by the isometry. Likewise a fixed word and an orbit need be tested only against one representative, in both metrics. Join fixed words to one another using the same two distance tests.
+
+Thus the entire question reduces to cliques with $s$ exchange vertices and $9-2s$ fixed vertices, for $s=0,1,2,3,4$. Nine fixed words would project to nine length-six words of edit distance five, impossible by the known value $E_4(6,5)=8$ ([Houghten's quaternary edit table](https://cosc.brocku.ca/~shoughten/quaternaryedit.html)). For $s\ge1$, the smallest exchange vertex in the index order may be required to be least under the centralizer of $\sigma$: choose the least image of the whole code under that group. Precompute neighbor lists for these single-vertex representatives and obtain the other lists by permuting indices. This is symmetry reduction under the conjugation-preserving group, not an assumption about the code itself possessing more symmetries.
+
+Enumerate increasing orbit cliques by starting at such a representative. At each one-, two-, or three-orbit prefix intersect the fixed-neighbor lists, then look for a compatible fixed clique of size seven, five, or three respectively. When a fourth orbit is found, test the remaining fixed-word intersection for one vertex. An empty intersection at any depth prunes the branch, since all these odd-size codes contain a fixed word. Each genuine code gives one of the enumerated branches, and every branch that passes all distance tests gives a genuine code.
+
+The full unified verifier uses two six-row blocks of the scalar edit-distance recurrence. For a given previous DP column, encode each block’s six vertical differences in base three; a column update is determined by this state, the six equality flags for the next letter, and the incoming change in the top boundary. The table computes the resulting six differences and the change at the bottom. This method is independent of the Myers bit-vector matcher used in the complementary fixed-first and one-fixed checks.
+
+Compile as `g++ -O3 -std=c++17 -fopenmp folded-all.cpp -o folded-all`, then run `OMP_NUM_THREADS=2 ./folded-all 0` and similarly for 1 and 2; omit `-fopenmp` for the serial version. All counters are traversal counts under the stated symmetry restriction, not numbers of inequivalent codes; the search stops at the first winning clique if one exists.
+
+| Involution | Exchange vertices | Exchange representatives | Directed compatible orbit neighbors across representative lists |
+|---|---:|---:|---:|
+| Identity | 449,700 | 18,750 | 10,900,774 |
+| Single transposition | 483,944 | 121,013 | 74,503,729 |
+| Double transposition | 523,284 | 65,425 | 42,264,557 |
+
+At the one-fixed/four-exchange-orbit end, the final four-clique tests considered 21, 52, and 14 cases in the three classes, respectively, after retaining a fixed neighbor for the first three orbits. None had a common fixed word for all four. The joint orbit-first search separately tested for fixed cliques at every earlier depth and finished without finding a code. Every fixed count is thus excluded. The transcript below is the unified verifier's own output; its traversal counts need not match a fixed-first implementation.
+
+[Unified checker](folded-all.cpp) · [Unified replay](folded-all-809.out) · [One-fixed verifier](plotkin-boundary-one-fixed-809.md) · [Three-fixed verifier](plotkin-boundary-three-fixed-809.md).

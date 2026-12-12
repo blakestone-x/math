@@ -1,0 +1,3 @@
+# Proof batch 179: binary span restrictions in the split all-root F64 case
+
+The [binary-span theorem](../Erdos-132-convex-lattice/erdos132-f64-all-root-binary-span-bounds.md) forces translated site span dimension at least six and product-palette affine dimension at least five. The exact five-dimensional map replay leaves only conjugation on the trace-zero hyperplane, hence the previously excluded scalar F8 palette. The analytic trace-pairing argument then forces any proper palette affine span to be a linear hyperplane and makes the site span maximal totally singular. This reduces only the split all-root case; no general F64 or sextic exclusion is claimed.

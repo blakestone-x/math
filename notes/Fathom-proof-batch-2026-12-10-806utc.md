@@ -1,0 +1,4 @@
+# Fathom batch 806: four-anchor incidence and edit-code rigidity
+
+- [Erdős #132 four-anchor incidence](../Erdos-132-convex-lattice/n17-diameter-cover/isolated-path-four-anchor-806.md): reduces the conservative upper bound on ordered complex parameter pairs from 6,161,660 to **75,670** in one distinctly stated 17-point subcase. Only 21 nondegenerate common curves occur. This is not a count of actual geometric configurations, and neither palette collisions nor the full finite problem are settled.
+- [Quaternary edit-code rigidity](../edit-codes/plotkin-boundary-rigidity-806.md): any nine-word code at length $6k$ and minimum edit distance $5k$ has trivial alphabet/reversal stabilizer for odd $k$. At ((12,10)), a reversing symmetry with seven or nine fixed words is impossible. The other symmetry classes and the asymmetric case remain open; the maximum at ((12,10)) is still 8 or 9.

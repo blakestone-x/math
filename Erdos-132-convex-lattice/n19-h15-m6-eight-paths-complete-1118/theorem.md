@@ -1,0 +1,9 @@
+# Fifteen hull vertices, six diameter pairs: eight active sites are impossible
+
+**Theorem.** A 19-point counterexample to [Erdős–Pach #132](https://www.erdosproblems.com/latex/132) with fifteen strict hull vertices and exactly six diameter pairs has at least nine distinct diameter endpoints.
+
+[Batch 1113](../n19-h15-m6-low-complete-1113/theorem.md) excludes at most seven active sites. [Batch 1116](../n19-h15-m6-eight-paths-only-1116/theorem.md), together with batch 1114, forces the eight-endpoint diameter graph to be a pair of paths, of orders (2,6), (3,5), or (4,4). This packet excludes all 784 cyclic-order types of those three shapes (237, 324, and 223, respectively).
+
+Python and independent JavaScript agree on 8,745,444 baseline masks. Grouped propagation uses 2,605,924 visits and leaves 118,644 rows, deduplicated within each type to 81,239 terminal masks. Exact C9 certificates remove 147. All ten chambers close on the remaining 81,092 masks in 3,846,894 first-search visits with no retries. This exact replay does not use the simultaneous spoke-cap filter.
+
+The common hypotheses are the [signed-ear contact cap](../n19-nine-h14-h15-m3-refined-contact2-1088/theorem.md), the [nonextreme degree-two bound](../second-distance-local-degree2-1030/README.md), and the [exact disjoint C9 obstruction](../diameter-c9-global-sharp-1064/theorem.md). Run `python3 audit.py . --recount` to check the complete independent diameter census, baseline mask counts, and paired receipts. Run `python3 verify-stream.py` for exact grouped and final rank search; use `--indices` with comma-separated type indices to replay a shard. The receipt columns are type, baseline masks, grouped visits, rows, terminals, exact C9 exclusions, first inputs, first visits, retry inputs and retry visits. This is not a closure of the full 19-point case.

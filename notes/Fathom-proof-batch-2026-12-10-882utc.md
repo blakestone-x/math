@@ -1,0 +1,5 @@
+# Fathom proof batch 882: a nested constant-term family
+
+[Proof and replay](../OEIS/A220119-nested-constant-terms/README.md): for every fixed t ≥ 0 and every n ≥ 0, the two-index binomial sum B_t(n) defined by Lien-Hung Su is the constant term of a power of an explicit (t+4)-variable Laurent polynomial. For t≥2 this extends Su's two proven specializations, and the same construction gives Lucas congruences and all-prime Dwork congruences.
+
+The two named constant-term conjectures in [A376461](https://oeis.org/A376461) and [A220119](https://oeis.org/A220119) were proposed by Frédéric Chapoton and already proved by [Su](https://doi.org/10.5281/zenodo.23980342). The new result is the arbitrary-t lifting by nested extraction and its congruence consequences, not a claim to either individual first proof. The proof reuses Su's Whipple kernel and the Mellit–Vlasenko Newton-polytope theorem, which are cited in the manuscript. The exact replay independently matches direct multivariate coefficients and small Lucas and Dwork congruences.

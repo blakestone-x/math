@@ -1,0 +1,3 @@
+# Fathom proof review batch 702
+
+The [tight-degree theorem](../Line-graph-signature/tight-degree-bound-matching/README.md) characterizes equality in the cubic incidence bound whenever the number of bare links is \(3k-1\). At equality the matched endpoints form one tree with independent complement, and the exact test reduces to \(\binom Ok\) colored forest problems. Five bare links give an exact two-value classification; both values occur on arbitrarily large cores. An independent endpoint-set replay agrees on 7,128 small markings and an additional ten-original equality fixture. No scalar signature change or outside priority claim.

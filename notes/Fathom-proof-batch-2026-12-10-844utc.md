@@ -1,0 +1,5 @@
+# Fathom proof batch 844 · 2026-12-10 UTC
+
+**A conductor-free simultaneous-cancellation theorem for two signed binomial widths.** For odd $T>a\ge3$, integer exponent $m\ge2$ and arbitrary symmetric roots of unity, the width-one and width-$T$ signed binomial-power moments cannot both vanish once $T$ is sufficiently large uniformly. Thus only finitely many triples $(a,T,m)$ can admit such cancellation. The statement permits composite widths and arbitrary phase conductor and does not rely on a prime product or $p$-adic transfer.
+
+The proof uses a Galois embedding to bound the last nonzero phase discrepancy, then Gaussian and Poisson limits. It gives neither an explicit terminal width nor a zero-free result for the finite remainder, and does not exclude equality of two nonzero normalized moments. [Proof](../Franel-prime-power-rows/odd-exponent-transfer/conductor-free-bisection.md) · [exact regression](../Franel-prime-power-rows/odd-exponent-transfer/verify-conductor-free-bisection.cjs) · [matched replay](../Franel-prime-power-rows/odd-exponent-transfer/conductor-free-bisection.out). Only a review branch was written.

@@ -1,0 +1,4 @@
+#include <bits/stdc++.h>
+using namespace std;using U=uint64_t;int id[9][9],ne;vector<array<unsigned char,36>>G;unordered_set<U> done;vector<U> reps;int E[36];
+void scan(int n,int lo,U m){if(n==ne){if(done.count(m))return;reps.push_back(m);for(auto&a:G){U z=0;for(int i=0;i<ne;i++)z|=1ull<<a[E[i]];done.insert(z);}return;}for(int i=lo;i<=36-ne+n;i++){E[n]=i;scan(n+1,i+1,m|1ull<<i);}}
+int main(int ac,char**av){ne=atoi(av[1]);for(int i=0,k=0;i<9;i++)for(int j=i+1;j<9;j++)id[i][j]=id[j][i]=k++;array<int,9>p={0,1,2,3,4,5,6,7,8};do{array<unsigned char,36>a;for(int i=0;i<9;i++)for(int j=i+1;j<9;j++)a[id[i][j]]=id[p[i]][p[j]];G.push_back(a);}while(next_permutation(p.begin(),p.end()));scan(0,0,0);for(U m:reps)printf("%llu\n",(unsigned long long)m);fprintf(stderr,"edge count %d labeled %zu unlabeled %zu\n",ne,done.size(),reps.size());}

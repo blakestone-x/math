@@ -1,0 +1,7 @@
+# Rank 53: upper bound by the odd-rank transfer
+
+For every finite connected simple graph G of cyclomatic number 53, its line-graph adjacency signature is at most 27. Use the [rank-51 odd transfer](rank51-upper-bound.md) with the constructive inputs at ranks 52 and 51.
+
+The arbitrary-root cubic expansion has order 104. A bridge splits it into positive opposite-parity ranks \(a,b\) with \(a+b=53\). The [rooted separator bound](https://github.com/blakestone-x/math/blob/a51be32f81f76705ea09768b00d0631257b7f600/Line-graph-signature/separator-signatures.md), also after contracting splitting trees, gives \(s(L(G))\le\lfloor(a+1)/2\rfloor+\lfloor(b+1)/2\rfloor=27\) by established bounds through rank 52.
+
+The bridge-free unit representative is simple and bridgeless, with \(O+2R=104\). A 25-edge acyclic matching gives \(s(L(G))\le53-1-25=27\) after lifting. If O is zero, take 25 pairs along 50 vertices of \(C_{52}\). If R is zero, the [subcubic vertex bound](https://arxiv.org/abs/1710.10076) gives at least 26. Otherwise shortcut a unit whose neighbors are nonadjacent if there is one. The [constructive rank-52 theorem](rank-fifty-two-exact-max.md) gives 25 in the child, preserved in restoration. If no such unit exists, apply the [protected-bundle triangle replacements](rank39-upper-bound.md#no-single-unit-is-removable) as in the rank-51 proof. Their rank drop is two, and one match is gained in restoration, so the [rank-51 constructive count](rank51-upper-bound.md) of 24 gives 25.

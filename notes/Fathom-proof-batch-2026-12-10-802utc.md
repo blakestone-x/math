@@ -1,0 +1,5 @@
+# Fathom batch 802: effective Franel range, strict witnesses and five coding omissions
+
+- [All-depth Franel exclusion up to multiplier 4,205,000](../Franel-prime-power-rows/odd-exponent-transfer/odd-prime-windows-802.md): no noninteger rational roots in any branch. The quantitative prime windows also cover every multiplier at depth at least two for sufficiently large primes. Integer roots are a separate question. [Exact denominator-two character test and 78,571-profile replay](../Franel-prime-power-rows/odd-exponent-transfer/quadratic-character-802.md).
+- [Thirteen strict witnesses in the ten-edge, three-chord Erdős #132 case](../Erdos-132-convex-lattice/n17-diameter-cover/strict-witnesses-three-chords-802.md): at least seven distinct short pairs and a stronger staircase aperture. The 17-point problem remains open.
+- [Exact five-omission coding bound](../constant-weight-32-12-15/core614-five-trades-802.md): no 647-word code retaining 609 words of the checkpoint core; 62,245,676 size-646 codes in that scope.

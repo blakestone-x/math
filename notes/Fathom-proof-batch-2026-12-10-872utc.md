@@ -1,0 +1,3 @@
+# Fathom proof batch 872 · 2026-12-10 UTC
+
+[A direct local proof that the fourteen-hull nine-diameter graph is a forest](../Erdos-132-convex-lattice/n17-diameter-cover/fourteen-nine-local-forest-872/h14-cyclic-local.md). Among 210 combinatorially admissible cyclic labeled diameter patterns, just one cyclic orbit and its hull second-distance marking pass the capacity screen. A forced third-distance chord and the strict diagonal-sum inequality rule it out. This removes any need to import the general diameter-forest proof for this hull/multiplicity case; it does not itself exclude the admissible forests or prove the broader conjecture.

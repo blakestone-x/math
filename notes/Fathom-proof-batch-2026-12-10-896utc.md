@@ -1,0 +1,3 @@
+# Fathom proof batch 896 · Erdős–Pach #132
+
+[The nine-hull boundary alternative](../Erdos-132-convex-lattice/n17-diameter-cover/nine-hull-boundary-896/boundary-alternative.md). In every hypothetical 17-point counterexample with nine strict hull vertices, at least seven of the eight nonextreme points lie on the boundary of the common second-distance disk intersection. If the diameter graph has degree three, all eight lie on that boundary. With one interior exception, just four pairs of attachment block sizes remain; the exceptional site cannot realize the third distance with another nonextreme point. The standalone certificate checks all 6,574 subsets, not just maximal attachment graphs. This reduces, but does not close, the full nine-hull case.

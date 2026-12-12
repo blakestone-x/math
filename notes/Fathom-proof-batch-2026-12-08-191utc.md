@@ -1,0 +1,3 @@
+# Proof batch 191: a seven-hue binary parallelogram must split an opposite pair
+
+The [rectangle exclusion](../Erdos-132-convex-lattice/erdos132-f64-seven-hue-rectangle-splitting.md) uses the seven-hue full binary affine span and the pinned no-four-collinear bound. If every opposite pair matched in actual length, the four anchors would be a real rectangle, and all 13 outsiders would have zero hue parity. The possible outsider locations are two midlines and at most four other points, allowing at most ten. Hence some opposite pair with the doubled hue must split its two actual colors. This deduction does not require the no-seven-concyclic bound and does not close the mixed-hue or all-root case.

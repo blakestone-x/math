@@ -1,0 +1,3 @@
+# Proof batch 187: the split all-root F64 palette must have full binary affine span
+
+The [mixed trace-hyperplane exclusion](../Erdos-132-convex-lattice/erdos132-f64-all-root-trace-hyperplane-mixed-exclusion.md) handles exactly seven active hues with one doubled. An exact bound on fixed-step pair multiplicities reduces the necessary product graphs to 44,982 full-subfield-span palettes in trace-Lagrangian forms; all have at most 16 sites. The replay independently reproduced all exact counters. Combined with the earlier eight-mono and at-least-seven-hue results, every remaining split unramified, all-root F64 candidate has full binary affine span. Full-span cases and configurations with deeper distances remain open.

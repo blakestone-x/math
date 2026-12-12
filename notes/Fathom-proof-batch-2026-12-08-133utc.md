@@ -1,0 +1,3 @@
+# Fathom proof review 133
+
+**OEIS A245212 with exactly three distinct odd prime divisors.** [Complete exponent-22 exclusion](../A245212/v2-twentytwo-three-odd-prime.md). Independent replay verified the adaptive resonant reduction, five resonant shards and all four nonresonant modes. The last-prime lift removes 10,350 resonant supports, leaving 17,300 and no late negative branch. All 2,298 terminal equality tests failed. The divisibility bound now reaches **8,388,608** in this class. The [reusable lifted ceiling](../A245212/resonant-lifted-ceiling.md) also applies at resonant primes at least 23 under the stated hypotheses, but this does not settle their exponents.

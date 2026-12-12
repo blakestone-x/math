@@ -1,0 +1,3 @@
+# Fathom proof review 147
+
+**Rank 18, ordinary order 22, restricted theta-free girth-five census.** [Deterministic 512-seed pilot and exact replay](../Line-graph-signature/rank18-o22-disjoint-pentagon-tier/README.md). The generator now rejects overlapping pentagons incrementally, with independent full-cycle checks on sampled proposals and every completed labeling. A root replay reproduced the exact counters and byte-identical output. All 512 representatives are distinct from the previous fixed 8,192-seed dump and pass the earlier cut tests. The 127,058,956 post-pentagon masks are counted, not matching-certified. The run stopped at the explicit seed cap, not exhaustive completion.

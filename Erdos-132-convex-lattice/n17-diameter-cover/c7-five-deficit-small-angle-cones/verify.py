@@ -1,0 +1,287 @@
+"""Five-deficit diameter C7 interval certificate with triangle cones."""
+RES = [["0001243","2:H433X0"],["0001342","3:H43X20"],["0001432","3:H43X20"],["0001432","3:H43XX0"],["0010234","3:H43X20"],["0010243","3:H43X20"],["0010243","4:H4X320"],["0010243","5:HX4320"],["0012341","5:HX3221"],["0012341","5:HX4332"],["0012343","4:H4XX32"],["0012343","5:HX4432"],["0012431","5:HX4321"],["0020134","5:HX4331"],["0021234","3:H433X1"],["0021243","3:H433X0"],["0021243","3:H433X1"],["0021342","5:HX4321"],["0021432","5:HX3221"],["0021432","5:HX4332"],["0031243","5:HX4321"],["0032143","5:HX3221"],["0032143","5:HX4332"],["0041234","5:HX3221"],["0041234","5:HX4332"],["0042134","5:HX4321"],["0101234","2:H33X1"],["0101234","2:H43X1"],["0101243","2:H33X0"],["0101243","2:H33X1"],["0101243","2:H43X1"],["0101342","2:H43X1"],["0101342","3:H3X20"],["0101342","3:H4X20"],["0101432","3:H3X20"],["0101432","3:H3XX0"],["0101432","3:H4X20"],["0101432","3:H4XX0"],["0102343","4:H4X32"],["0102343","5:HX432"],["0111243","2:H343X0"],["0111342","2:H443X0"],["0111342","2:H443X1"],["0111342","5:HX4321"],["0113432","4:H44X32"],["0113432","5:HXX432"],["0120134","3:H433X1"],["0120134","3:H4X3X0"],["0120134","3:H4X3X1"],["0120134","4:H43X31"],["0120134","4:H4XX31"],["0120134","5:HX3431"],["0120134","5:HX4431"],["0120143","3:H433X0"],["0120143","3:H433X1"],["0120234","3:H433X1"],["0120243","3:H433X0"],["0120243","3:H433X1"],["0120343","4:H4XX2"],["0120343","5:HX442"],["0121034","3:H3X30"],["0121034","3:H3X31"],["0121034","3:H3X40"],["0121034","3:H3X41"],["0121034","3:H3XX0"],["0121034","3:H3XX1"],["0121034","4:H4X31"],["0121034","4:H4X41"],["0121034","4:H4XX1"],["0121034","4:HX331"],["0121034","4:HX341"],["0121034","4:HX3X1"],["0121034","5:HX431"],["0121034","5:HX441"],["0121034","5:HX4X1"],["0121134","5:H3X431"],["0121134","5:H4X431"],["0121134","5:HXX431"],["0121234","2:H442X"],["0121234","3:H33X1"],["0121234","3:H34X1"],["0121234","3:H43X1"],["0121234","3:H44X1"],["0121243","2:H442X"],["0121243","3:H33X0"],["0121243","3:H33X1"],["0121243","3:H34X0"],["0121243","3:H34X1"],["0121243","3:H43X1"],["0121243","3:H44X1"],["0121341","3:H43X1"],["0121341","3:H43X2"],["0121341","4:H4X32"],["0121343","4:H44X2"],["0121343","5:HXX42"],["0121344","4:H44X31"],["0121344","4:HX4X30"],["0121344","4:HX4X31"],["0121344","5:H4X431"],["0121344","5:HXX431"],["0122234","5:HXX432"],["0122341","5:HX3432"],["0122341","5:HX4432"],["0122343","5:HXX432"],["0123104","2:H343X"],["0123104","2:H443X"],["0123234","5:HXX32"],["0123234","5:HXX43"],["0123431","4:H4X32"],["0123431","5:HX432"],["0123434","5:HXX32"],["0123434","5:HXX43"],["0123441","5:HX4432"],["0123443","5:HXX432"],["0124103","2:H443X"],["0124243","5:HXX43"],["0124343","5:HXX43"],["0131024","2:H433X"],["0131234","5:HXX432"],["0132134","5:H4X432"],["0132134","5:HXX432"],["0132234","5:HXX432"],["0132234","5:HXXX32"],["0132324","5:HXX32"],["0132341","5:HX443"],["0132344","5:HXX432"],["0132424","5:HXX32"],["0134102","3:H43X0"],["0134102","3:H43X1"],["0134102","5:HX321"],["0134202","3:H43X0"],["0134202","3:H43X1"],["0134202","5:HX321"],["0141023","4:H4X32"],["0141023","4:H4X33"],["0141023","5:HX432"],["0141023","5:HX433"],["0143202","3:H3XX0"],["0143202","3:H4XX0"],["0143222","5:HX3432"],["0143222","5:HX4432"],["0143232","5:HX443"],["0211342","3:HH43X0"],["0211342","3:HH43X1"],["0211343","4:H4H4X2"],["0211443","4:H4H4X30"],["0211443","4:H4H4X31"],["0212342","3:H43X1"],["0212342","3:H43X2"],["0212343","5:HXX32"],["0212443","4:H44X30"],["0212443","4:H44X31"],["0231134","4:HXH432"],["0231134","5:HXH432"],["0231134","5:HXX432"],["0231144","4:H4H4XX1"],["0231144","4:H4H4XX2"],["0231144","5:HXHX442"],["0231344","5:HXX432"],["0232144","5:HXX442"],["0242123","4:H44X3"],["0243134","5:HXX43"],["0321343","4:HH4X3"],["0321443","4:HH44X2"],["0321443","5:HHX432"],["0321443","5:HHXX32"],["0341243","5:HHX43"]]
+
+INPUT_HASH="174f692c8a401c9c7da0921d0f04077cb2f4c75e2a610baadbb8c993bc0c6f0c"
+from functools import lru_cache
+from fractions import Fraction as Q
+from math import factorial
+from collections import Counter
+import subprocess,json,hashlib
+import math
+D=15*(1<<24); T=1<<52; U=D//3; ONE=(T,T)
+def fl(x):return x.numerator//x.denominator
+def ce(x):return -fl(-x)
+# Fix exact pi bracket by Machin and alternating sums. Use 32 and 16 terms.
+def atan(u,n):
+    s=sum(((-1)**k)*u**(2*k+1)/(2*k+1) for k in range(n))
+    return s,s+u**(2*n+1)/(2*n+1)
+a,b=atan(Q(1,5),32);c,d=atan(Q(1,239),16)
+P0=16*a-4*d; P1=16*b-4*c
+P=fl(T*P0); PP=ce(T*P1)
+assert PP-P<=2 and P<4*T
+@lru_cache(maxsize=250000)
+def trig(k,q):
+    # q=0 cosine, q=1 sine. Horner coefficients exact scaled by T.
+    assert 0<=k<=D
+    xlo=P*k//D; xhi=(PP*k+D-1)//D
+    # Interleaved power recurrence; sum through exponent <= 41.
+    lo=hi=0; zlo=zhi=T
+    for m in range(42):
+        if m%2==q:
+            fact=FF[m]; tl=zlo//fact; th=(zhi+fact-1)//fact
+            if (m//2)%2==0:lo+=tl;hi+=th
+            else:lo-=th;hi-=tl
+        zlo=zlo*xlo//T;zhi=(zhi*xhi+T-1)//T
+    return lo-1,hi+1
+FF=[factorial(m) for m in range(42)]
+assert Q(4**42,factorial(42))<Q(1,T)
+def sides(k):
+    a,b=trig(k,0);return 2*(T-b),2*(T-a)
+def three(a,b):
+    x,y=trig(a,0);z,w=trig(b,0);c,d=trig(a+b,0)
+    return 3*T-2*(y+w-c),3*T-2*(x+z-d)
+def closure(w,L,H):
+    for i in range(7):
+        x0=x1=T;y0=y1=0; m=[0]*5
+        for j in range(1,7):
+            m[w[(i+j-1)%7]]+=1
+            r0=max(sum(k*a for k,a in zip(m,L)),D-sum((v-k)*b for v,k,b in zip(W,m,H)))
+            r1=min(sum(k*b for k,b in zip(m,H)),D-sum((v-k)*a for v,k,a in zip(W,m,L)))
+            if r0>r1:return False
+            c=trig(r1,0)[0]; d=trig(r0,0)[1]
+            s0=trig(r0,1); s1=trig(r1,1)
+            a=min(s0[0],s1[0]);b=T if 2*r0<=D<=2*r1 else max(s0[1],s1[1])
+            if j&1: x0-=d;x1-=c;y0+=a;y1+=b
+            else:x0+=c;x1+=d;y0-=b;y1-=a
+        if not (x0<=0<=x1 and y0<=0<=y1):return False
+    return True
+
+def vF(y,z):
+    a=math.pi*y/D;b=math.pi*z/D
+    return 3-2*math.cos(a)-2*math.cos(b)+2*math.cos(a+b)
+def vs(y):return 2-2*math.cos(math.pi*y/D)
+def ic(x):return math.acos(min(1,max(-1,x)))*D/math.pi
+def ift(y):return ic(1-y/2)
+def iv(b,t,diag):
+    if diag:return ic((1+math.sqrt(max(0,vs(t))))/2)
+    s=math.sin(math.pi*b/(2*D))
+    if s==0:return 0
+    return math.asin(max(-1,min(1,(1+4*s*s-vs(t))/(4*s))))*D/math.pi-b/2
+
+def triangle_cone(w,Rel,W):
+    cuts=[k for k in range(1,5) if sum(W[k:])==3]
+    if not cuts:return None
+    k,=cuts
+    eps=[int(i>=k) for i in range(5)]+[None,None]
+    for a,b,t in Rel:
+        val=1-eps[a]*eps[b]
+        if eps[t] is not None and eps[t]!=val:return None
+        eps[t]=val
+    cr=[0]*7;ci=[0]*7;u=v=s=0; hist=[]
+    for j in range(7):
+        sig=1 if j%2==0 else -1
+        r=sig*[2,1,-1,-2,-1,1][s];i=sig*[0,-1,-1,0,1,1][s]
+        u+=r;v+=i
+        for a in hist:cr[a]+=i;ci[a]-=r
+        hist.append(w[j]);s+=eps[w[j]]
+    if (u,v)!=(0,0):return None
+    E=[list(W)+[0,0],cr,ci]
+    for a,b,t in Rel:
+        r=[0]*7
+        r[a]+=eps[a]-int(bool(eps[a] or eps[b]))
+        r[b]+=eps[b]-int(bool(eps[a] or eps[b]))
+        r[t]-=eps[t]
+        # For both high sin(2pi/3)/sin(pi/3)=1, as for one high.
+        if any(r):E.append(r)
+    m=len(E); Z=[[Q(x) for x in r]+[Q(i==j) for j in range(m)] for i,r in enumerate(E)]
+    row=0
+    for c in range(7):
+        v=next((i for i in range(row,m) if Z[i][c]),None)
+        if v is None:continue
+        Z[row],Z[v]=Z[v],Z[row]
+        d=Z[row][c]; Z[row]=[x/d for x in Z[row]]
+        for i in range(m):
+            if i!=row and Z[i][c]:
+                q=Z[i][c];Z[i]=[x-q*y for x,y in zip(Z[i],Z[row])]
+        row+=1
+    ws=[]
+    for j in (k-1,k):
+        unit=[Q(i==j) for i in range(7)]
+        v=next((r for r in Z if r[:7]==unit),None)
+        if v is None:return None
+        assert [sum(c*r[i] for c,r in zip(v[7:],E)) for i in range(7)]==unit
+        ws.append(sum(abs(z) for z in v[7:]))
+    return k, max(ws)
+
+
+def other_cones(w,Rel,W):
+    from itertools import combinations_with_replacement
+    results=[]
+    for m in (5,6):
+      u,v=(1,1) if m==5 else (0,3)
+      class K:
+        def __init__(self,a=0,b=0): self.a=Q(a); self.b=Q(b)
+        def __bool__(self): return bool(self.a or self.b)
+        def __eq__(self,z): return (self.a,self.b)==(z.a,z.b)
+        def __add__(self,z): return K(self.a+z.a,self.b+z.b)
+        def __neg__(self): return K(-self.a,-self.b)
+        def __sub__(self,z): return self+-z
+        def __mul__(self,z):
+            a,b,c,d=self.a,self.b,z.a,z.b
+            return K(a*c+v*b*d,a*d+b*c+u*b*d)
+        def __truediv__(self,z):
+            a,b=z.a,z.b
+            n=a*a+u*a*b-v*b*b
+            return self*K((a+u*b)/n,-b/n)
+        def mag(self):return abs(self.a)+2*abs(self.b)
+      zz=K();ob=K(1)
+      if m==5:
+        cs=[K(2),K(0,1),K(-1,1),K(1,-1),K(0,-1),K(-2),K(0,-1),K(1,-1),K(-1,1),K(0,1)]
+        sn=[zz,ob,K(0,1),K(0,1),ob,zz,-ob,K(0,-1),K(0,-1),-ob]
+      else:
+        cs=[K(2),K(0,1),ob,zz,-ob,K(0,-1),K(-2),K(0,-1),-ob,zz,ob,K(0,1)]
+        sn=[cs[(3-i)%12] for i in range(12)]
+      for oldeps in combinations_with_replacement(range(m//3+1),5):
+        if sum(i*j for i,j in zip(oldeps,W))!=m:continue
+        if m==6 and 1 not in oldeps:continue # collapsed triangle treated separately
+        eps=list(oldeps)+[None,None]
+        for a,b,t in Rel:
+            i,j=eps[a],eps[b]
+            if m==5: s=1 if i==j==1 else 2
+            else:s=2 if i==0 else 0 if i==j==2 else 3 if i==j==1 else 1
+            if eps[t] is not None and eps[t]!=s:break
+            eps[t]=s
+        else:
+          cr=[zz]*7;ci=[zz]*7;A=B=zz;h=0; hist=[]
+          for j in range(7):
+            r,i=cs[h%(2*m)],-sn[h%(2*m)]
+            if j%2:r=-r;i=-i
+            A=A+r;B=B+i
+            for a in hist:cr[a]=cr[a]+i;ci[a]=ci[a]-r
+            hist.append(w[j]);h+=eps[w[j]]
+          if A or B:continue
+          E=[[K(x) for x in list(W)+[0,0]],cr,ci]
+          for a,b,t in Rel:
+            if m==6 and eps[t]==3:continue # mid-mid novel value not a standard angle
+            r=[zz]*7
+            r[a]=r[a]+sn[eps[a]]-sn[eps[a]+eps[b]]
+            r[b]=r[b]+sn[eps[b]]-sn[eps[a]+eps[b]]
+            r[t]=r[t]-(ob if m==5 and eps[t]==2 else sn[eps[t]])
+            if any(r):E.append(r)
+          R=len(E); Z=[r+[K(int(i==j)) for j in range(R)] for i,r in enumerate(E)]
+          k=0
+          for j in range(7):
+            a=next((a for a in range(k,R) if Z[a][j]),None)
+            if a is None:continue
+            Z[k],Z[a]=Z[a],Z[k]
+            g=Z[k][j]; Z[k]=[z/g for z in Z[k]]
+            for a in range(R):
+                if a!=k and Z[a][j]:
+                    g=Z[a][j];Z[a]=[x-g*y for x,y in zip(Z[a],Z[k])]
+            k+=1
+          ex=[]
+          for j,s in enumerate(oldeps):
+            if s==0 and j<4 and oldeps[j+1]==0:continue
+            if m==6 and s==2 and j>0 and oldeps[j-1]==2:continue
+            if 0<j<4 and oldeps[j-1]==s==oldeps[j+1]:continue
+            ex.append(j)
+          norms=[]
+          for j in ex:
+            target=[K(int(i==j)) for i in range(7)]
+            r=next((r for r in Z if r[:7]==target),None)
+            if r is None:break
+            assert [sum((c*z[i] for c,z in zip(r[7:],E)),zz) for i in range(7)]==target
+            norms.append(sum(c.mag() for c in r[7:]))
+          else:results.append((m,oldeps,max(norms)))
+    return results
+
+def row(w, sig, budget=1000, depth=28):
+    global W
+    W=[w.count(i) for i in range(5)]
+    gap,letters=sig.split(':')
+    E=sorted({tuple(sorted((w[i],w[(i+1)%7]))) for i in range(7)})
+    lev=[0,1,2,3,4,6] # H=6, X=5. Unit no coordinate.
+    if gap!='none':lev.insert(int(gap),5)
+    Rel=[(a,b,int(t) if t.isdigit() else 5 if t=='X' else 6) for (a,b),t in zip(E,letters)]
+    selfeq=[a for a,b,c in Rel if a==b==c]
+    corner=("".join(map(str,w)),sig)
+    if corner==("0123444","5:HXX432"):return 0,0,None,None
+    tc=triangle_cone(w,Rel,W)
+    oc=other_cones(w,Rel,W)
+    todo=[([0]*7,[U]*7,0)]
+    c=0; dep=0
+    def process(L,H):
+        L[4]=max(L[4],D//5)
+        for k in selfeq:
+            L[k]=max(L[k],D//5);H[k]=min(H[k],D//5)
+        for rp in range(7):
+            old=(tuple(L),tuple(H))
+            for i,j in zip(lev,lev[1:]):L[j]=max(L[j],L[i])
+            for i,j in reversed(list(zip(lev,lev[1:]))):H[i]=min(H[i],H[j])
+            sl=sum(wt*l for wt,l in zip(W,L));sh=sum(wt*h for wt,h in zip(W,H))
+            if sl>D or sh<D:return False
+            for j,wt in enumerate(W):
+                lj,hj=L[j],H[j]
+                L[j]=max(lj,hj+(D-sh)//wt)
+                H[j]=min(hj,lj-((sl-D)//wt))
+            if any(l>h for l,h in zip(L,H)):return False
+            for i,j,t in Rel:
+                flo,fhi=three(H[i],H[j])[0],three(L[i],L[j])[1]
+                slo,shi=sides(L[t])[0],sides(H[t])[1]
+                if fhi<slo or shi<flo:return False
+                # Revise the target from the two known extreme chord values.
+                def cut(k,upper,q,F):
+                    x=math.ceil(q)+8 if upper else math.floor(q)-8
+                    if L[k]<x<H[k] and F(x):
+                        if upper:H[k]=x
+                        else:L[k]=x
+                cut(t,True,ift(vF(L[i],L[j])),lambda x:sides(x)[0]>fhi)
+                cut(t,False,ift(vF(H[i],H[j])),lambda x:sides(x)[1]<flo)
+                for a,b in [(i,j),(j,i)][:1 if i==j else 2]:
+                    slo,shi=sides(L[t])[0],sides(H[t])[1]
+                    cut(a,True,iv(L[b],L[t],a==b),lambda x:three(x,x if a==b else L[b])[1]<slo)
+                    cut(a,False,iv(H[b],H[t],a==b),lambda x:three(x,x if a==b else H[b])[0]>shi)
+            if (tuple(L),tuple(H))==old:break
+        # Two local homogeneous obstructions in radians. If p/pi<=1/2000,
+        # pi<22/7 gives p<1/500 as well as p<1/40.
+        if corner==("0231134","none:H4H432") and 2000*(U-L[3])<=D:return False
+        if corner==("0312444","5:HXHX43") and 200*(U-L[4])<=D:return False
+        if tc is not None:
+            k,C=tc
+            g=max(H[k-1],U-L[k])
+            if 54*C*22*g<7*D:return False
+        for m,eps,C in oc:
+            g=max(max(abs(m*l-a*D),abs(m*h-a*D)) for l,h,a in zip(L,H,eps))
+            if 54*C*22*g<7*D*m:return False
+        return closure(w,L,H)
+    while todo:
+        L,H,d=todo.pop();c+=1;dep=max(dep,d)
+        if not process(L,H):continue
+        if d>=depth or c>=budget:return c,dep,L,H
+        j=max(range(5),key=lambda j:H[j]-L[j]); m=(L[j]+H[j])//2
+        if not L[j]<m<H[j]:return c,dep,L,H
+        LH=H.copy();LH[j]=m;HL=L.copy();HL[j]=m
+        todo.extend(((L.copy(),LH,d+1),(HL,H.copy(),d+1)))
+    return c,dep,None,None
+
+
+def main():
+    source=json.dumps(RES,separators=(",",":")).encode()
+    assert len(RES)==167 and hashlib.sha256(source).hexdigest()==INPUT_HASH
+    F=0; good=[]
+    for w,sig in RES:
+        r,p,l,h=row([int(i) for i in w],sig,550,28)
+        F+=r
+        if l is not None:good.append([w,sig])
+    assert len(good)==98 and len({x[0] for x in good})==40
+    gaps=sorted(Counter(s.split(":")[0] for w,s in good).items())
+    assert gaps==[("2",7),("3",32),("4",23),("5",36)]
+    raw=json.dumps(good,separators=(",",":")).encode()
+    print("input residual digest:",hashlib.sha256(source).hexdigest())
+    print("profiles / eliminated / remaining:",len(RES),len(RES)-len(good),len(good))
+    print("remaining words:",len({w for w,s in good}))
+    print("exact additional work boxes:",F)
+    print("remaining by optional gap:",gaps)
+    print("remaining profile digest:",hashlib.sha256(raw).hexdigest())
+    if "--profiles" in __import__("sys").argv:print(raw.decode())
+main()

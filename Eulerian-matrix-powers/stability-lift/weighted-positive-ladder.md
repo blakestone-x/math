@@ -1,0 +1,19 @@
+# The positive-side Eulerian pole ladder is uniform for weights [2/3,3/2]
+
+For \(P_{n,\lambda}(X)=\sum_k A(n,k)\lambda^{n-k}E_k(X)\), \(n\ge1121,\ 2/3\le\lambda\le3/2\), the positive-log-coordinate part of the [effective ordinary lower-pole sign ladder](https://github.com/blakestone-x/math/blob/710b0737ce224f76c6bf49a20960ca435f858075/Eulerian-matrix-powers/stability-lift/effective-positive-ladder.md) transfers to this full weight interval. Here \(u=-\log(-X)\) for \(X<0\); "positive side" means \(u\ge0\), not positive polynomial roots. This does not prove negative-\(u\) nearest-pole dominance, nor the weighted lower count by itself.
+
+Let \(s=1+e^{-u}\), write the negative zeros of the factorial Eulerian polynomial as \(-\alpha_i\), and take \(\beta_i=s\alpha_i/\lambda,\ T=\lambda u/s\). The weighted pole identity follows from the Eulerian partial fractions just as in the ordinary case, with factorial argument \(\lambda(u+iy)/s\); its normalized products are identical expressions in \(\beta_i\). The tilt mean \(\eta(T)\le(n-1)/2\) when \(T\le n/e\) is a fact about the factorial Eulerian polynomial (not a weight-specific result).
+
+For \(0\le u\le(4/3)\sqrt n\), put \(w=\sqrt{u^2+\pi^2}\). The only load change in the central positive pair estimate is \(\tau=\lambda w/s\). Since \(\lambda\le3/2\), \(\pi<22/7\) and \(e<3\), the simple inequality \( (9/4)[(16/9)n+(22/7)^2]<n^2/9\) gives \(\tau<n/e\) for \(n\ge1121\). All remaining modulus estimates in the ordinary proof apply unchanged, giving nearest-pair dominance there, and the sign at integral nearest-pair phase samples.
+
+On \(u\ge\sqrt n\), \(K(u)=(n+1-\eta(T))/u\) is positive and strictly decreasing, with each integer level \(K(u)=j\) at a unique sample on the entire positive half-line. At such a sample set \(r_i=u/(u+\beta_i)\), append two zeros, and \(D_2=\sum_i(1-r_i^2)\). The ordinary proof of the sign \((-1)^j\) works verbatim when \(D_2\ge n/3\). Indeed it uses just this bound, \(u\le n+1\), and the pole representation in \(r_i\). This includes all samples with \(T\le n/e\). It also includes the case \(T>n/e,\ j\ge2\) since then \(u>(2/3)n/e>2n/9\), so \(D_2\ge ju>4n/9\).
+
+It remains to cover a sample with \(j=1,\ T>n/e,\ D_2<n/3\). Still \(D_2\ge ju>2n/9\), \(u\le n+1\), and now \(t=\pi\sqrt{D_2}/u\le (22/7)\sqrt{n+1}/(2n/9)<.43\) for \(n\ge1121\). Use the small-\(t\) estimate in the ordinary discrete Gaussian moment calculation: the ratio of its sixth-moment numerator to its Gaussian denominator is bounded by \((56+120t)e^2< (56+120\cdot.43)(15/2)=807\), using \(e^2<15/2\). The relative phase-error cost is therefore at most \(807/(8D_2)<1/2\). The same denominator \(S_0\) is at least \(e^{-t^2/2}> e^{-1/10}\). The discarded Gaussian and adverse far real parts have relative cost bounded by
+\[
+ \frac{u\,e^{-(D_2-2)/20}}{S_0}
+ < (n+1)e^{-n/90+1/5}<1/100
+ \quad(n\ge1121).
+\]
+The last upper bound decreases on the range, and at \(1121\) follows, e.g., from \(1121/90-1/5>12\) and the elementary Taylor lower bound \(e^{12}>112200\) (use terms through degree 16). Thus the available near mass has strict surplus, and the weighted pole sum at this sample also has sign \((-1)^j\).
+
+Finally the ordinary \(K\)-to-nearest-phase splice on \([\sqrt n,(4/3)\sqrt n]\) uses precisely the central bound \(\tau<n/e\), and the same derivative and phase difference \(0\le K(u)+\Theta(u)/\pi<1/5\). The derivative \(\beta_i'(u)=-e^{-u}\beta_i/(1+e^{-u})\) is unchanged by constant \(\lambda\), so phase monotonicity on the full real \(u\)-axis is unchanged. Thus from any valid weighted negative-side ladder with the ordinary lower-cut integer \(M\), this positive module supplies the rest of the alternating signs down to label 1. The absent ingredients are the weighted negative-side modulus bounds in the claimed range and the exact weighted lower-cut index.

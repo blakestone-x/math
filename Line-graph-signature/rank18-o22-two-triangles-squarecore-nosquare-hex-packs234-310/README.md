@@ -1,0 +1,28 @@
+# Rank 18: projected no-surviving-square counts for packs 234–310
+
+## Exact result
+
+Within the square-core two-sterile-triangle order-22 family with zero surviving squares, this run classifies post-pentagon six-link decorations only for adaptive packs 234–310 and blocks [1144,1519), original IDs [71389,94149). The original scope is 22,760 types, 22,445 active, and 135,375,778 masks. Excluded 17 legacy rows (74,505 masks) are restored only as read-only counts. The new projected scope is **22,743 types, 22,428 active, and 135,301,273 masks**; the exact verdicts are **127,132,398 old + 1,381,265 pure + 6,787,610 direct** across 21,948 direct-active types. The original scope including legacy counts has 127,202,984 old, 1,382,193 pure and 6,790,601 direct.
+
+The prior 17 excluded rows contribute 70,586 old, 928 pure and 2,991 direct. Exactly IDs 87096 and 90584 were previously witnessed, with 238 and 558 direct witnesses respectively. Hence 2,195 direct cases from the other 15 count-only rows remain separate; the new 6,787,610 direct cases are obligations and not yet witnessed. There were no actual expansions or matching checks here and no fabricated legacy fold.
+
+## Verification and mathematical scope
+
+Use the [exact contracted cubic catalogue](https://github.com/blakestone-x/math/blob/35adaa40e5aa2ac35be60bf428a4fccbf01a1bb9/Line-graph-signature/rank18-o18-smoothing-child-catalogue/README.md) and [exact two-triangle expansion census](https://github.com/blakestone-x/math/blob/a24572277c162173cbec95242e89b853136585ea/Line-graph-signature/rank18-o22-two-triangles-squarecore/README.md). The projected-geometry argument and exact enumeration are documented in the [packs 78–154 projection proof](../rank18-o22-two-triangles-squarecore-nosquare-hex-packs78-154/README.md). Briefly, an actual clean pentagon or hexagon cannot traverse a sterile triangle: a one-edge transit repeats its third corner as exterior neighbor, while two edges leave a chord. The resulting core ring avoids both centers, stays induced, has connected exterior, and exterior neighbor repetitions are allowed only when expanded centers split those incidences. An actual square through a sterile triangle would contract to a shorter cycle or parallel pair in the simple triangle-free core, so all actual squares are precisely the center-avoiding core squares. The worker rechecks absence of any such square, both independent center identities and minimum orbit representatives, eligibility of exactly 21 links, and clean-pentagon count/conflicts using fixed-weight DP. It then enumerates each admitted 6-set once and evaluates its projected verdict (old, else pure, else direct). The portable gates are [clean pentagon](https://github.com/blakestone-x/math/blob/d194dd022ef1e2227f48a66c3baed85a93db559f/Line-graph-signature/rank-eighteen-ordinary-twenty-girth-five.md), [triangle-containing application](https://github.com/blakestone-x/math/blob/5fbe2060b603bb134f81fededa85c1a4c88d68c6/Line-graph-signature/rank18-o22-three-triangles/README.md), [old hex](https://github.com/blakestone-x/math/blob/8291a3e922185af782d1886590d5c1e2bcae8bde/Line-graph-signature/rank18-o22-six-port-hexagons/README.md), and [pure-four](https://github.com/blakestone-x/math/blob/e8fcc415330941def4f5f5997b7dba217f0ba84a/Line-graph-signature/rank18-o22-pure-hex-ge4/README.md).
+
+Freezer independently matches the authentic prior 64 symbolic and six actual legacy records keyed to immutable original rows, then rederives and SHA-checks the 17 omissions exactly (4157735c8883de99faffa5bebe07f26933c59795d735c4d9ac28213e8766025f). The C++ input row archive omits all 17, and the worker independently bans these IDs. The runner reinstates only the original authenticated row bytes in memory to verify original block and pack hashes, and checks the exact newly computed concatenated row SHA 7ce452774e1d20a4119b71ab462e2a95cd58d48d412a0a9417676f50a277c403. All 452 scientific receipts (375 blocks, 77 packs) and their table, exact per-row verdict counts and block verdict folds are frozen. Pack maxima: 384 rows/380 active/2,198,467 masks/29 archived cores; logical maxima: 96 rows/96 active/399,989 masks/12 cores; at most 54,264 masks/type. For potential new witness scope, maxima are 67,624 direct/block (1512), 15,617 direct/type (block 1387). Sequential worker, 180 MiB virtual, 40 CPU seconds, 50 wall seconds per pack. Replay took 6.315s.
+
+## Replay
+
+Regenerate the pinned catalogue inputs, `ROWS` and `PLAN`, following the [four-pack projection](../rank18-o22-two-triangles-squarecore-nosquare-packed-hex4/README.md). Use the same `CORES`, `LEGACY_SYMBOLIC`, and `LEGACY_WITNESS` input variables.
+
+```sh
+cat receipts-SHA.txt.part01 receipts-SHA.txt.part02 > receipts-SHA.txt
+python3 freeze_nosquare_packs234_310.py "$CORES" "$ROWS" "$PLAN" "$LEGACY_SYMBOLIC" "$LEGACY_WITNESS" packs234-310-legacy.txt fresh-inputs > preflight.txt
+g++ -std=c++20 -O3 -Wall -Wextra -pedantic -I fresh-inputs count_o22_t2_squarecore_nosquare_packs234_310.cpp -o count
+python3 run_nosquare_packs234_310.py ./count preflight.txt fresh-inputs fresh-counts receipts-SHA.txt > aggregate.txt
+echo 'fc6b3cb4ea723b7ebca0aa15d1751796246cc2edb5e68c6b322fd8a8c6b84ce1  aggregate.txt' | sha256sum -c -
+grep -E '^(pack |total-new |legacy read-only |authorized scope |no-square packs )' aggregate.txt | diff - pack-summaries.txt
+```
+
+The pinned preflight SHA-256 is `2a5e6287c6aec84b6c23c22e367a335d6770001d2182ea11bb16ce1b8fa69e9a` and receipt list SHA-256 is `049ba35a7bc0afd66882f3c4d3de0d679dc4adc434f63a12f75c1079ace0d500`. Independent re-extraction, rebuild and replay reproduced all 452 exact receipts byte-for-byte.

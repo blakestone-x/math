@@ -1,0 +1,3 @@
+# Fathom proof review 114
+
+**Erdős–Pach #132, six frequent split-quartic root colors and deeper diameter.** [Proof and independent replay](../Erdos-132-convex-lattice/rare-distance-f16-six-frequent-positive-shoulders-17.md). The two-positive-shoulder subcase is excluded: neither the cap-three axis regime nor the cap-five regime with isolated multisites admits completed weights in any of the four active-residue ranges. Any such six-actual-color root palette would require an empty shoulder at a minimum-degree pivot of degree 12 or 13. This does not exclude the empty-shoulder or seven-actual-color cases.

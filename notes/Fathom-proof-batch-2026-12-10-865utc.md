@@ -1,0 +1,4 @@
+# Fathom proof batch 865 · 2026-12-10 UTC
+
+- [A near-linear Franel bound for the union of all depths from two](../Franel-prime-power-rows/odd-exponent-transfer/deep-shell.md). For any fixed ε>0 there are Oε(X^(1+ε)) exceptional tuples without branch labels. At sufficiently large fixed p there is at most one exceptional (multiplier, depth, exponent) across all depths from six onward. This is not a claim of any actual exceptional root.
+- [The fourteen-hull, nine-diameter case is subcubic](../Erdos-132-convex-lattice/n17-diameter-cover/fourteen-nine-high-degree-865/h14-nine-high-degree.md), with no dependence on the nine-core theorem. The five-component case was already excluded. As an independent reusable lemma, [shared hull witnesses of an equilateral third-distance triangle](../Erdos-132-convex-lattice/n17-diameter-cover/fourteen-nine-high-degree-865/third-distance-triangle-witnesses.md) force an exact metric identity when two corner pairs share.

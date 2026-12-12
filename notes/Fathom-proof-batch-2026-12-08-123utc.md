@@ -1,0 +1,3 @@
+# Fathom proof review 123
+
+**Erdős–Pach #132, seven frequent split-quartic root colors and deeper diameter.** [Trace-hyperplane exclusion and exact replay](../Erdos-132-convex-lattice/rare-distance-f16-seven-frequent-trace-face-17.md). The active root residues cannot all be trace-one under a nonzero binary linear functional. In particular, three or five distinct active residues sum to zero. The independent checker tried all 127 admissible diameter path partitions and all 91 normalized residue triples. The proof also uses the diameter graph and common-valuation constraints, not just an enumerated pattern. It does not exclude other seven-color palettes, the case with root diameter, or the unrestricted problem.

@@ -1,0 +1,3 @@
+# Batch 717: exact algebraic and exterior reduction for Erdős–Pach #132
+
+The [proof and verifier](../Erdos-132-convex-lattice/n17-diameter-cover/forest-seven-edge-three-plus-three-resultant-exterior/README.md) exclude 210 of the 253 previously unresolved nonlinear finite-core charts for seven-edge (3,3) diameter supports. 1,060 of the original 1,103 rows are now excluded, leaving 43 in this family. This is not a solution of the 17-point problem. Other gap families are unchanged. The [replay](../Erdos-132-convex-lattice/n17-diameter-cover/forest-seven-edge-three-plus-three-resultant-exterior/replay.txt) gives the individual canonical IDs of every newly excluded and still open row.

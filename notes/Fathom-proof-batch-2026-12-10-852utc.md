@@ -1,0 +1,3 @@
+# Fathom proof batch 852 · 2026-12-10 UTC
+
+[At every depth two or higher, at most one candidate higher integer exponent](../Franel-prime-power-rows/odd-exponent-transfer/depth-two-one-exponent.md), fixing the multiplier, prime, and depth but allowing all branches. The proof narrows a real statistic to an interval shorter than its change from one eligible integer to the next. Combined with prior results this allows at most two distinct depth/exponent pairs over the full range (q\ge2), with different exponents if both occur. No existence claim or all-depth absence claim is made. Exact numerical comparisons that support the estimates and the 477 block checks can be replayed with the bundled Node certificate.

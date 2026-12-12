@@ -1,0 +1,13 @@
+# Twenty-six contact five-endpoint configurations with an off-hull bound of nine
+
+**Theorem.** Suppose nineteen distinct planar points have thirteen strict extreme vertices, exactly nine distances, at least twenty instances of the second-largest distance, and exactly three diameter pairs using five distinct endpoints. Among the diameter cyclic types with consecutive active endpoints, the twenty-six whose signed-ear pair capacity sum is three are impossible.
+
+The signed-ear capacity is defined and proved sound in [batch 1078](../../notes/Fathom-proof-batch-2026-12-11-1078utc.md). It uses the strict cap base side and necessary signatures at each hull chord; for each pair of active centers the possible signs relative to their joining line bound common off-hull neighbors of equal radius. Counting each pair at most its side capacity bounds off-hull second-distance multiplicity by six plus the sum of pair capacities. Both the independent Python sign-set and JavaScript bit-signature implementations find exactly 26 of the 95 five-active-endpoint types with cyclic adjacency have that sum equal to three. The condition is computed from cyclic order, not inferred from examples. Each of those types thus requires a full hull marking with at least eleven second-distance pairs.
+
+The replay starts with independent diameter orbits and exact raw hull-mask counts, follows the exhaustive grouped propagation in ten strict top-four chambers, and deduplicates residual marks. A surviving second-distance nine-cycle after deleting a diameter cover gives a contradiction with the sharp cap of twelve sites for an at-most-eight-distance set with a diameter nine-cycle. The checker agrees by both cyclic-star and DFS scans. The other masks are all run through the fixed-point circumcenter engine. Whenever the first 2,000-visit per-chamber pass encounters a cutoff, restart that mask for all chambers at 100,000 visits per chamber; a cutoff is never reported as an exclusion.
+
+Run `python3 verify.py` using Python 3 and Node, or add `--analytic-only` for the census and analytic cover checks without the rank computation. Use `--reverse` for an alternate rank-value traversal. This result does not exclude the other adjacent five-active-endpoint types or settle the full nineteen-point case.
+
+
+
+The completed forward replay covers 326,946 full masks, 375,014 grouped visits and 26,322 residual rows. The 11,040 distinct terminal masks split into 38 cycle-cover witnesses and 11,002 rank inputs. The initial rank pass takes 1,562,610 visits; 1 masks are retried, with 3,335 visits in total and zero final cutoffs.

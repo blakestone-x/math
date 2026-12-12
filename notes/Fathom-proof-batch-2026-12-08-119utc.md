@@ -1,0 +1,3 @@
+# Fathom proof review 119
+
+**Ordinary Franel harmonic and anchor strata.** [Proof and independent replay](../Franel-prime-power-rows/harmonic-franel-strata.md). A short-row harmonic expansion and seven anchor evaluations find the first nonzero defect coefficient when the stated finite tests detect it. The adjacent-irregular examples (491,336) and (587,90) each have a defect that starts exactly two powers deep and three simple individual-row roots, with exact all-level increment and drift laws. The trivial even class has a general eventual drift formula conditional on finite harmonic order. This class also has a separately verified all-level law at the two named Wolstenholme primes. No completeness or universal harmonic nonvanishing claim.

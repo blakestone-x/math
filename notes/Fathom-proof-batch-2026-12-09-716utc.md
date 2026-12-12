@@ -1,0 +1,3 @@
+# Batch 716: the complete first omitted Franel digit
+
+The [proof](../Franel-prime-power-rows/odd-exponent-transfer/first-omitted-digit.md) identifies the whole first omitted coefficient polynomial for the multiplier-one odd Franel tower at every depth and every prime at least five. Its three exponent classes account for all first-digit cancellations at non-Wolstenholme primes. At Wolstenholme primes the entire multiplier-one interpolant gains at least one digit, not just the previously studied congruence class of odd exponents. See the [exact checker](../Franel-prime-power-rows/odd-exponent-transfer/verify-first-omitted-digit.py) for the finite audit.

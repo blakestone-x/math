@@ -1,0 +1,3 @@
+# Proof batch 182: an all-monochromatic split F64 palette cannot lie in a binary hyperplane
+
+The [trace-hyperplane exclusion](../Erdos-132-convex-lattice/erdos132-f64-all-root-trace-hyperplane-mono-exclusion.md) treats a hypothetical 17-point Erdős–Pach #132 all-root configuration with eight active monochromatic hues in split unramified residue F64. A difference-multiplicity bound and exhaustive alternating-form check rule out a proper binary affine span. The two exact finite-field presentations independently agree on both projection-rank histograms. The doubled-hue case and full-binary-span branch are not excluded.

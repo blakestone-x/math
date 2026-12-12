@@ -1,0 +1,5 @@
+# Fathom batch 801: a finite Franel classification problem, a geometry gap, and the coding frontier
+
+- [Effective finite search for every fixed Franel multiplier](../Franel-prime-power-rows/odd-exponent-transfer/bertrand-franel-801.md): no nonintegral rational roots in any even branch; explicit bounds on numerator and denominator for every branch reduce the remaining possibilities to finite exact tests. The remaining finite profiles are not claimed resolved in general.
+- [A uniform gap in the Erdős #132 diameter-tree residual](../Erdos-132-convex-lattice/n17-diameter-cover/isolated-aperture-gap-801.md): the two- and three-component thresholds on the third-to-second-distance ratio improve to approximately 0.73455 and 0.93128. The full 17-point problem remains open.
+- [Exact four-omission bound for the 614-word coding core](../constant-weight-32-12-15/core614-four-trades-801.md): no code retaining 610 of the core words reaches 647, and 34,989,888 in that scope attain 646. Two complete ambient scans agree. No global upper bound is claimed.

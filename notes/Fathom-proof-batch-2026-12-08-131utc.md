@@ -1,0 +1,3 @@
+# Fathom proof review 131
+
+**Erdős–Pach #132, seven frequent split-quartic roots with deeper diameter.** [Nonmatching diameter exclusion and exact replay](../Erdos-132-convex-lattice/rare-distance-f16-seven-frequent-nonmatching-17.md). The deeper diameter graph must be a matching. The triangle branch would need 13 mutually root-compatible outside sites; across all surviving residue-palette sizes the exact maximum is ten. In the path branch, the finite weighted-support relaxation yielded 2, 2,011 and 244,713 complete boards for the three palette sizes, but no complete frequency allocation. Both computations independently matched. The diameter matching and the separate root-diameter case are not excluded.

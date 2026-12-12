@@ -1,0 +1,3 @@
+# Fathom proof review 105
+
+**Erdős–Pach #132, restricted split dyadic quartic case.** [Five-color exclusion and exact replay](../Erdos-132-convex-lattice/rare-distance-f16-five-frequent-root-17.md). The final five-actual-color palette (all frequent, diameter deeper) is ruled out. The two-shoulder scan independently reproduced 76 complete weighted assignments only in the four-residue case; 40 met the pivot minimum and none met all frequency windows. Combined with previous reviews, a hypothetical counterexample now needs **six or seven actual root colors**, of which **at least five** are frequent. Nothing here requires six frequent colors or closes the full problem.

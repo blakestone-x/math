@@ -1,0 +1,5 @@
+# Fathom proof batch 214
+
+[Uniform dimension floor](../Erdos-132-convex-lattice/erdos132-f64-mixed-diameter-uniform-dimension-eight.md): every mixed-diameter, seven-affinely-spanning-hue, split all-root residue-\(\mathbb F_{64}\) candidate for Erdős–Pach #132 has binary affine direction dimension at least eight. This now includes either odd-circuit membership, all gap valuations and ramification, and repeated diameter steps. It uses the stated shorter-distance frequency, no-four-collinear, and no-seven-concyclic premises.
+
+[The one-split theorem](../Erdos-132-convex-lattice/erdos132-f64-mixed-diameter-one-split-full-gap.md) eliminates the real isosceles trapezoids and excessive-gap nonrectangular parallelograms by bounding the number of outsiders; hence only full-gap central blocks and half-gap kites require further analysis. [The half-gap theorem](../Erdos-132-convex-lattice/erdos132-f64-mixed-diameter-half-gap-all-hues.md) handles the exceptional triangle-plus-leaf geometry. The concluding full-gap incidence and Walsh argument rules out the remaining dimension-seven possibilities. No unrestricted #132 or dimension-eight-and-higher exclusion is claimed.

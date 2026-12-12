@@ -1,0 +1,5 @@
+# Fathom proof batch 832 · 2026-12-10 UTC
+
+**An isolated second-distance chord is impossible on a 15-vertex hull with a connected diameter graph**, without assuming the diameter count is ten. In any putative 17-point counterexample to Erdős–Pach #132 with these hypotheses, the active hull sites form one star-order interval; the isolated chord propagates through the entire inactive interval. A nine-site cap forces seven nondiameter lengths, hence at most ten diameter pairs and at least four consecutive inactive hull sites. Four such sites and their flanks give exactly the fixed six-anchor geometry and at least seven safe outsiders required by the already verified batches 809–815.
+
+[Transfer proof and dependencies](../Erdos-132-convex-lattice/n17-diameter-cover/connected-isolated-transfer-832/proof.md) · [cyclic replay](../Erdos-132-convex-lattice/n17-diameter-cover/connected-isolated-transfer-832/verify.py). This does not exclude disconnected diameter graphs, smaller hulls, or the general no-isolated-chord case. Only a review branch was written.

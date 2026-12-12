@@ -1,0 +1,7 @@
+# Fathom proof batch 601: a linear graph-signature improvement and effective Eulerian progress
+
+- **Rank-independent graph bound.** The [quarter-band theorem](../Line-graph-signature/quarter-band-literal-bound/README.md) raises the asymptotic fraction of marked links covered by the high-order argument from 1/5 to **1/4 of the cycle rank** in the zero-excess or predecessor-transfer setting. For decorated girth at least seven with no predecessor-rank assumption and arbitrary markings, it improves the sufficient fraction from 3/20 to **3/16**. The new literal bound is \(\lceil4(a+1)/15\rceil\), with exactly the familiar singleton and square exceptions. Neither band is a global solution of the Paone–Paone conjecture.
+- **Eulerian matrix square.** All rows through **1250** now have exact certificates for a simple zero at the origin and simple negative roots elsewhere; [rows 1121–1250](../Eulerian-matrix-powers/stability-lift/exact-window-1250.md) add 153,985 negative roots. Separately, [an explicit lower-annulus winding and phase count](../Eulerian-matrix-powers/stability-lift/effective-lower-cut.md) holds for all \(n\ge1121\). Effective full sign ladders and effective annular production remain separate, so the all-degree assertion is not made.
+- The [preceding batch](Fathom-proof-batch-2026-12-09-600utc.md) contains the intermediate Erdős–Pach #132 exclusion and the effective Eulerian high-edge theorem.
+
+Main is unchanged.

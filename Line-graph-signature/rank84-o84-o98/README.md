@@ -1,0 +1,15 @@
+# Rank 84: ordinary orders 84 through 98
+
+Let K be a simple connected bridgeless cubic graph of girth at least six and even ordinary order O in the range 84–98. Subdivide any R = 83 − O/2 distinct edges once. The resulting unit graph has at least **41** acyclic matching edges, using the [constructive rank-82 theorem](../rank-eighty-two-exact-max.md) for the inherited two-rank transfers.
+
+The bare-hexagon transfer handles any ordinary hexagon with no subdivisions. The [universal marked-cycle transfer](../universal-marked-cycle-transfer.md) handles any ordinary cycle with every link marked, and hence all positive reached excess. It remains to consider zero excess at decorated girth at least seven.
+
+## Exact zero-excess ledger
+
+Use the [rank-82 shore framework](../rank82-o82-o96/README.md#exact-zero-excess-ledger). Choose a maximum matching with the greatest ordinary exposure t. At zero excess its deficiency is t, with t congruent to R modulo two and t≤floor(R/3). The exposed set S of ordinaries is independent, all units are matched, and K−S has no singleton component. Each ordinary component contributes (o,b,s), its order, K-boundary size and retained-unit count, of total O−t, 3t and R respectively. Its matching quotient has n=(o+s)/2, m=(2o+s−b)/2 and factor a=4n−m−1. Trees contribute all their pairs. Other shores take the best of AMT, the [uniform literal bound](../linear-high-order-bound/README.md) ceil(5(a+1)/19) except for singleton and square, and the applicable scored literal improvements. Different shores have no retained cross-links.
+
+The recurrence retains the inherited necessary parity, connectedness, degree, ordinary cut/order, Mantel and t≤5 small-shore restrictions. It considers boundary sizes b in nondecreasing order while counting distinct ordered choices among tied b. At t≥2 the component-count cap follows from b≥2 and Σb=3t; at t≤1 use the connected convention. For speed the verifier indexes its precomputed (o,b,s) choices first by b, then by o; each remaining s runs only through its allowed parity and interval. If the residual boundary budget after the current shore is zero, the current shore must exactly exhaust both remaining order and unit budgets, so there is a direct terminal lookup. These are equivalent traversals of the same profiles, not extra screens.
+
+The [new factor-145 through factor-151 scores](../rank84-literal-145-151/README.md) give 41, and the uniform literal theorem covers factors at least 152. The smaller new scores 79→23, 90→26, 101→29 and 112→32 repair the limiting O84 profiles at t=13,11,9,7, respectively, where the other components are unicyclic factor-11 shores contributing three each. The [previous order-sensitive factor-25 repair](../rank78-literal-134-139/README.md#factor-25-at-order-at-least-10) still applies only when n≥10.
+
+All **53** rows have minimum exactly 41 among **791,276,661,308** ordered arithmetic allocations. Run `node verify.js | diff -u replay.txt -`; `node verify.js 84` restricts to a single ordinary order. The checker enumerates no ambient graph or full marking.

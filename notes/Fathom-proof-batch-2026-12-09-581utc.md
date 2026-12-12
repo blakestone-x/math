@@ -1,0 +1,6 @@
+# Fathom proof batch 581: two degree-four geometry exclusions
+
+- [All six-chord double-contact crossings excluded at seventeen points](../Erdos-132-convex-lattice/n17-diameter-cover/diameter-degree-four-d6-double-interior-reveal.md). The final interior–interior class has 191 angular profiles: 45 symmetric, 63 inconsistent by shared spans, and 83 discharged by exact interval work. Both two-band exclusion templates and the 118,062-cell replay were independently rerun and matched the receipt. Consequently a six-chord degree-four star cannot lie on a diameter five-cycle in this residual.
+- [At most one old short chord per endpoint for reflected equal-gap crossings](../Erdos-132-convex-lattice/n17-diameter-cover/diameter-degree-four-ap4-symmetric-two-old-radius.md). All 18 slot/label pairs leave nine exact phase roots, all excluded before extension enumeration. This and the earlier all-novel result force precisely one old incidence per endpoint for a reflected zero-contact crossing at seventeen points.
+
+Neither theorem closes Erdős #132 at seventeen points. The other six-chord contact counts, the exactly-one-old reflected equal-gap no-contact class, and asymmetric equal-gap supports are not closed by this batch. No repository main-branch edits.

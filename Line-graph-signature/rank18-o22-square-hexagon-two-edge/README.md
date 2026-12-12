@@ -1,0 +1,49 @@
+# Rank 18: square–hexagon overlaps with two common edges
+
+**Theorem.** Let \(K\) be a connected simple cubic seed of ordinary order 22 and girth four, with no cut of size below three, no nontrivial three-edge cut, pairwise vertex-disjoint squares, and no pentagon meeting a square. Suppose a square and a hexagon have at least two common edges. Then subdividing any six distinct links once yields an eight-edge matching whose endpoints induce a forest. This leaves the one-common-edge case \(\Theta(1,3,5)\) separate.
+
+The cut reductions and [square marking rule](https://github.com/blakestone-x/math/blob/d194dd022ef1e2227f48a66c3baed85a93db559f/Line-graph-signature/rank-eighteen-port-refinement.md) are available by the preceding rank-18 results; the order-22 complements are the [two-port theorem](https://github.com/blakestone-x/math/blob/3384d2bb8d9709de12e59bcf42f1485c1cc1975a/Line-graph-signature/rank-eighteen-ordinary-twenty-two-two-edge-cuts.md), [9+13 theorem](https://github.com/blakestone-x/math/blob/28e9052aac15dbdf4adaca1059eb225b74b89266/Line-graph-signature/rank-eighteen-ordinary-twenty-two-thirteen-side.md), and [11+11 theorem](https://github.com/blakestone-x/math/blob/28e9052aac15dbdf4adaca1059eb225b74b89266/Line-graph-signature/rank-eighteen-ordinary-twenty-two-eleven-side.md). The pinned [intersecting-squares](https://github.com/blakestone-x/math/blob/3be2ced24b9bcb5acc4db1db20c7bdda735fc174/Line-graph-signature/rank18-o22-square-motifs/intersecting-squares.md) and [square–pentagon](https://github.com/blakestone-x/math/blob/3be2ced24b9bcb5acc4db1db20c7bdda735fc174/Line-graph-signature/rank18-o22-square-motifs/square-pentagon.md) transfers give the intersection hypotheses.
+
+## Overlap classification
+
+In a cubic seed, any shared vertex of a square and hexagon belongs to a shared edge. The common-edge graph consists of paths and contains all shared vertices. If there are \(e\ge 2\) shared edges, the symmetric difference has degree 0 or 2 at each vertex, is nonempty, and has \(10-2e\le6\) edges. It is a single cycle by girth four, and \(e\le3\). If its shared-edge paths are disconnected, at least one shared edge is a singleton path. Its endpoints have degree two in the symmetric difference, so that edge chords the latter cycle. If \(e=3\) this chords a square and makes a triangle. If \(e=2\) it chords a hexagon; the shorter chord arc has length at most three. Length at most two gives a forbidden shorter cycle, and length three gives a square distinct from the original square because it has just one, not both, of the two shared edges. This new square meets the original, also forbidden. Thus the common edges form just one path. Length three gives \(\Theta(1,3,3)\) and hence two distinct intersecting squares. Length two gives \(\Theta(2,2,4)\), handled below. For comparison, with only one common edge the union is \(\Theta(1,3,5)\) and is not covered by this note.
+
+## Exact ports and all 15 mark cases
+
+Label the \(\Theta(2,2,4)\) paths \(u-a-v\), \(u-b-v\), and \(u-c-d-e-v\). The seven ordinary vertices support eight edges, usual cycle rank two, and five spokes at \(a,b,c,d,e\). Any extra edge drops the cut of the seven-vertex set from five to at most three, so the module is induced.
+
+If an outside vertex meets two spokes at one of \(a,b\), one of the following occurs. The vertices \(a,b\) have distance two. Either one is within distance two of \(c,e\), and within distance three of \(d\). Adding a shared neighbor therefore gives a second square or a pentagon meeting the installed square, both excluded. Within \(c,d,e\), consecutive positions cannot share an outside neighbor by triangle-freeness. The only possible repeat is consequently a single outside vertex \(w\) meeting \(c\) and \(e\) (there can be at most one because each vertex has just one spoke). This produces the disjoint square \(c,d,e,w,c\). Absorb \(w\) in this case. Now the eight-vertex set has ten internal edges and four spokes at \(a,b,w,d\). A further repeated outside endpoint would give a boundary of size at most \(4+3-4=3\) on nine vertices, forbidden. Hence the ordinary exterior endpoints are distinct in both cases.
+
+The ordinary exterior is connected: each component would need at least three incident spokes, and there are only five or four. For any marked exterior spoke, put its subdivision unit in the exterior part and take that unit as the module boundary port. This changes neither the actual graph nor any mark, keeps ports distinct, and leaves a connected exterior.
+
+Use the edge bit order \(ua,av,ub,bv,uc,cd,de,ev\), followed in the absorbed module by \(cw,ew\). The first four bits are the installed square, so they are all unmarked by the earlier rule. Links \(uc,ev\), bits 4 and 7, are opposite exterior spokes of that square, so they cannot both be marked. In the clean case these are the only restrictions on bits 4 through 7, leaving 12 masks. In the absorbed case bits 5, 6 and the two absorbed links also belong to the second square and are unmarked, leaving three masks. The ordinary ports are \(a,b,c,d,e\) for clean and \(a,b,w,d\) for absorbed, in exactly the orders used to label ports 0 onward.
+
+## Replacement and exact audit
+
+For a clean module with \(s\) marked internal links, use a connected five-leaf cubic tree with three fresh cubic interior vertices and \(s\) subdivision units. For an absorbed module, use a connected four-leaf cubic tree with two fresh cubic interior vertices and \(s+1\) units. The fixed distribution of units is in the verifier; it is not searched at replay. Both are simple, since all port vertices are distinct and every edge involves a fresh vertex. Every new tree edge separates two nonempty sets of ports, so it is bypassed through the connected exterior. For an old exterior edge, any previous bypass which went through the original module can go through the replacement connected tree.
+
+The clean replacement drops vertex count by four and usual cycle rank by two. The absorbed replacement drops vertex count by five and usual cycle rank by three. Because the connected old and new modules share the same set of ports, the drop in the full cycle rank is just the local drop. In both cases the fictitious rank \(|V|-\beta+2\) drops from 18 to 16. The [rank-16 unit theorem](https://github.com/blakestone-x/math/blob/d194dd022ef1e2227f48a66c3baed85a93db559f/Line-graph-signature/rank-sixteen-exact-max.md) supplies a seven-edge acyclic matching after replacement.
+
+For each externally matched port set, the verifier checks every replacement profile state against an old-module state with at least one more edge, a subset of the locally matched ports, and no new connections of selected port pairs. A profile state is computed by enumerating local endpoint subsets, testing exact perfect matchability on the subset, and adding each allowed set of externally matched ports, then rebuilding the entire selected-induced local graph with union-find. For gluing, two induced forests joined at their common selected ports form a forest exactly when the incidence multigraph of their components (one edge per common selected port) does. Restoring the old local state only removes incidences or splits component vertices of this multigraph: a disappearing locally matched port can split an exterior component but cannot remove an exterior matching edge. This preserves acyclicity and gives at least eight edges.
+
+All 15 exact marking fixtures and their 5,566 replacement-state dominance inequalities pass. No seed generation is used.
+
+~~~sh
+g++ -O3 -std=c++20 -Wall -Wextra -pedantic verify_square_hexagon_two_edge_transfer.cpp -o verify_square_hexagon_two_edge_transfer
+(ulimit -v 100000; ulimit -t 5; timeout 10 ./verify_square_hexagon_two_edge_transfer)
+~~~
+
+~~~text
+repeated 0 masks 12 old states 14020 dominance audits 5225 min gain 1 rank drop 2
+repeated 1 masks 3 old states 766 dominance audits 341 min gain 1 rank drop 2
+~~~
+
+Source SHA-256: **cb45f7837c0d7701ed7b2155917a81bc5383600b92f2f03d87c793a72db3d15d**. Replay SHA-256: **3958d9ad21f43189820284a90050aaee04949ac3ee5de1a7d0b0602429b61b3b**.
+
+## Structural consequence for every surviving square
+
+Fix a square \(v_0v_1v_2v_3v_0\) in the remaining seed. Its outside ports \(p_i\) are distinct (a repeat would give an intersecting square, a triangle, or a nontrivial three-cut by absorption). An exterior link \(p_i p_j\) would give an intersecting square for adjacent indices or an intersecting pentagon for opposite indices. Hence the four ports are independent. No two ports share a neighbor in the ordinary exterior. For adjacent indices this would give an intersecting pentagon via the length-two path between ports; for opposite indices that same path, combined with the spokes, gives the four-edge path complementary to the two length-two square arcs, precisely the just-excluded \(\Theta(2,2,4)\).
+
+Thus the four square vertices, four ports, and eight distinct further exterior neighbors occupy 16 distinct vertices, leaving exactly six unassigned ordinary vertices. Each further neighbor belongs to one port's two-element group (arm pair). No edges lie inside a group, because of a triangle through its port. A new square formed among the ports and arms alone need not meet the original square; no matching-block condition is asserted. For an additional degree constraint, write \(a\) for the number of edges between arms and \(b\) for the number between the six remaining vertices, \(b=a+1\). This follows from their ordinary degree sums \(16=2a+c\), \(18=2b+c\), where \(c\) is the number of edges between arms and remaining vertices. The six-vertex cut has even size \(c\ge4\), so \(a\le6\).
+
+This closes only the stated two-common-edge class under the earlier reductions, not the one-common-edge class, the full girth-four lane, or triangles.

@@ -1,0 +1,7 @@
+# Fathom proof review batch 691: corrected four-plus-two finiteness proof
+
+The [four-plus-two support proof and exact checker](../Erdos-132-convex-lattice/n17-diameter-cover/forest-seven-edge-four-plus-two-finite/README.md) now check the original first radius in each known-radius recipe before calling a coinciding residue point an anchor identity. The two subtracted radius equations alone can also produce an anchor residue when all three prescribed radii have the same nonzero offset. That happens twice in each of the two periodic charts. Those four recipes are not discarded: each has a nonzero first-radius guard, so it contributes to the root-count bound.
+
+The corrected replay gives 16 actual anchor identities in each periodic chart, with first-radius guard and other-guard counts of `2118 + 32` and `2117 + 33`. There are still four forced-unit recipes in each chart, all reproducing one symbolic point with unit anchor contact. Including all guards, palette collisions, and exceptional determinants gives upper bounds 21,040 and 21,136 for the two periodic charts. The 2,307 genuinely finite core charts retain their earlier bound, so the **corrected total cap is 4,922,048 normalized phase pairs**. The finiteness conclusion stands; the finite cases are not exhausted.
+
+This corrects the original batch 681 proof on this branch. The other result in batch 681 and the periodic three-plus-three exclusion in batch 690 are unchanged. The original review ref and main were not edited.

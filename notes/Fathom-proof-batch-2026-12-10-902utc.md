@@ -1,0 +1,3 @@
+# Fathom proof batch 902 · Erdős–Pach #132
+
+[The fourteen-hull, ten-diameter slice is impossible](../Erdos-132-convex-lattice/n17-diameter-cover/h14-m10-complete-902/h14-m10.md). The exact hull search excludes all 11,393 candidate second-distance markings; a second route independently enumerates and excludes 110 complete top-three markings. Both routes include the cyclic masks and need no nine-point-core theorem. With [batch 900](Fathom-proof-batch-2026-12-10-900utc.md) and [batch 892](Fathom-proof-batch-2026-12-10-892utc.md), any hypothetical 17-point counterexample with fourteen hull vertices has at most seven diameter pairs. The cases with fewer pairs are not settled here.

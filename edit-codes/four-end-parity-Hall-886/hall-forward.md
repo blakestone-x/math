@@ -1,0 +1,11 @@
+# Exact Hall criterion for appending a prescribed partition column
+
+Let d be unit-cost Levenshtein distance. Suppose x₁,…,x_M are equal-length words on alphabet Σ with d(xᵢ,xⱼ)=Hamming(xᵢ,xⱼ) for every pair (prefixes may coincide). For a proposed partition ℬ of the rows into nonempty new-symbol classes and any B∈ℬ, define
+    L(B)=Σ minus {a: some i∈B, j∉B have d(xᵢa,xⱼ)<d(xᵢ,xⱼ)}.
+Then the next column can be labeled to keep all pairs edit-geodesic exactly when the family (L(B)) has a system of distinct representatives. Its valid labelings are precisely those distinct representatives. Hall's condition, |⋃B∈S L(B)|≥|S| for every S⊆ℬ, is therefore necessary and sufficient. No restriction to four letters or to balanced columns is needed.
+
+Proof. For two previous words x,y put h=d(x,y). Appending letters a,b gives
+    d(xa,yb)=min{h+[a≠b], 1+d(xa,y), 1+d(x,yb)}.
+Each of the last two unincremented distances is at least h−1 by the triangle inequality. If a=b this proves d(xa,ya)=h. If a≠b, the new target h+1 is attained exactly when d(xa,y)≥h and d(x,yb)≥h. Applying this in both orientations to every pair in different fibers gives precisely the displayed lists. Assigning distinct letters to distinct fibers expresses exactly the prescribed partition. Thus a matching is both necessary and sufficient, and Hall's theorem gives the set-union criterion.
+
+The native implementations intersect 24-bit permutation masks rather than selecting an arbitrary phase for each pair. The bit-parallel version evaluates the forbidden one-letter extensions from Myers' last-column update; the scalar implementation instead runs the Wagner–Fischer recurrence for the previous pair and for each of the four candidate appended letters. A missing lower cost is never inferred from a heuristic. Independent scalar checks compare both sides on 17,140 binary and 58,059 ternary ordered one-step extensions, and verify all 64,636 literal assignments across 3,152 randomly generated prescribed partitions (deterministic seed). The proof, not the finite tests, gives the general theorem.

@@ -1,0 +1,25 @@
+# All remaining separated diameter matchings excluded at hull thirteen
+
+**Theorem.** No nineteen-point planar set with precisely nine positive distances, thirteen extreme vertices, at least twenty second-largest-distance pairs, and precisely two diameter pairs with four pairwise nonadjacent endpoints has minimum shorter cyclic diameter span six. Together with the previously closed minimum-span-four and minimum-span-five cases, this excludes all ten separated matchings in this scope. Adjacent active endpoints and other diameter counts are not excluded by this theorem.
+
+The three dihedral representatives are {06,28}, {06,29}, and {06,39}. The [minimum-span-five proof](https://github.com/blakestone-x/math/blob/8ddf67a7b3d7b6716ef326e52954ecbddb1c68c5/Erdos-132-convex-lattice/n19-nine-h13-m2-separated-step5-1069/theorem.md) gives the unchanged ear argument: each of the six nonextreme sites can make at most one second-distance pair, since it must lie in the open ear of the unique diameter partner, and the four possible ears are pairwise disjoint. There are no nonextreme–nonextreme pairs at the second distance. At least fourteen pairs at that distance must therefore be on the hull.
+
+| Diameter edges | Raw exact masks | Grouped visits | Grouped residual rows | Distinct residual masks | C9 exclusions |
+|---|---:|---:|---:|---:|---:|
+| 06,28 | 19,268 | 59,336 | 5,860 | 2,053 | 328 |
+| 06,29 | 24,359 | 49,566 | 2,827 | 938 | 188 |
+| 06,39 | 30,176 | 63,216 | 3,966 | 1,359 | 237 |
+
+For each marked mask the verifier finds a two-site cover of the two diameter edges and a simple nine-cycle made entirely of second-distance pairs outside that cover. Delete the cover from the whole planar set. Both D-edges disappear, and the cycle preserves the second-largest length as the new diameter. Thus the remaining seventeen points have at most eight positive distances and a diameter nine-cycle. This contradicts the [sharp twelve-point bound](https://github.com/blakestone-x/math/blob/3964d5b2dd0adeb7a8bb91e1107ccb3f34959417/Erdos-132-convex-lattice/diameter-c9-global-sharp-1064/theorem.md), which applies to sets with nonextreme points. The exclusion of each marking is independent of any terminal rank-search closure or cutoff.
+
+Run `python3 verify.py --full` with Python 3 and Node.js. Plain `python3 verify.py` replays the analytic partition without replaying terminal searches. The script independently checks the Python and JavaScript raw census, reconstructs the grouped residual from the all-mask input, and tests two distinct nine-cycle searches for agreement: inspecting every nine-site cyclic star and traversing the explicit adjacency graph. All 753 ledger entries contain the two removed vertices, nine-cycle and full original marked edges, paired to immutable per-type generator indices. Normal mode prints the SHA-256 of the full deterministic ledger; `--print-ledger` prints the canonical JSON as well. No large generated inputs need to be bundled.
+
+The generator and grouped engine are unchanged from the preceding hull-thirteen packet; the separate JavaScript enumerator changes only final orbit filtering and the expected number of selected orbits.
+
+## Exact closure of all other terminals
+
+The three types total 4,350 distinct terminal masks. For all 3,597 masks not excluded by a nine-cycle, the checker exhausts all chambers using the inherited interval, strict quadrilateral-sum, ordered-anchor SSS and circle conditions, with the [reject-only circumcenter rule](https://github.com/blakestone-x/math/blob/dd1d05009dd4080cac636ee5a236a19bf025227a/Erdos-132-convex-lattice/n19-nine-h12-m2-star-u25-1066/theorem.md). The search limit of 2,000 visits per chamber leaves 14, 18, and 16 masks unresolved in the three types.
+
+The verifier restarts all ten chambers for every one of those 48 masks, this time with the fixed-point circumcenter rule. Three equal fixed radii from a fourth site to members of a certified circle identify that site as the unique circumcenter. Its distance to every other member therefore has the same rank. Wherever permitted, each corresponding domain is narrowed to that rank; where not permitted, the state is contradicted. Propagation repeats after each such narrowing until fixed. These are necessary equalities, not assumptions about realizability. The verifier checks this is the precise source change. The cap of 20,000 visits per chamber leaves no final cutoff in either rank-value order. A cutoff or a complete noncontradictory word would be returned as unresolved.
+
+All three span-six orbits now close. The prior [three span-four orbits](https://github.com/blakestone-x/math/blob/45471cb817f308aaff4b9c7a430ba0e8c677c3a8/Erdos-132-convex-lattice/n19-nine-h13-m2-separated-step4-1055/theorem.md) and [four span-five orbits](https://github.com/blakestone-x/math/blob/8ddf67a7b3d7b6716ef326e52954ecbddb1c68c5/Erdos-132-convex-lattice/n19-nine-h13-m2-separated-step5-1069/theorem.md) exhaust the other separated cases. The full thirteen-hull case and the full nineteen-point problem remain open.

@@ -1,0 +1,37 @@
+# No regular heptagon diameter core at seventeen points
+
+**Proposition.** Let a planar point set have at most eight distinct distances and contain a regular heptagon whose diameter equals the diameter of the whole set. Then the set has at most fifteen points. In particular a regular heptagon cannot be the diameter trunk of a seventeen-point Erdős–Pach counterexample. This is not an exclusion of arbitrary seven-vertex diameter cycles.
+
+Normalize the heptagon's circumradius to one, its center to \(O=0\), and its vertices to \(A_i=e^{2\pi i i/7}\) for \(i=0,\ldots,6\). Its three old squared chord labels are \(L_j=|A_0-A_j|^2\) for \(j=1,2,3\), and its squared diameter is \(D=L_3=2+2\cos(\pi/7)\). Every point beyond the seven anchors has radius \(r<1\). Indeed, an anchor is within angle \(\pi/7\) of the opposite ray of the point, so its squared distance is at least \(1+r^2+2r\cos(\pi/7)\). For \(r>1\) this exceeds \(D\). At \(r=1\), the bound can be attained only if the opposite ray is a midpoint of adjacent anchors; for a regular odd heptagon those directions mean the point itself is an anchor.
+
+Throughout, a noncenter point is *axial* if it lies on one of the fourteen rays with arguments \(k\pi/7\). Equal distances to two anchors place the point on their perpendicular bisector, which is one of these axes. Thus an off-axis point has seven distinct anchor distances. At an axial point of positive radius \(r\), the seven anchor distances have four distinct values, of the form
+\[
+ 1+r^2-2r c_j,\qquad j=0,1,2,3,
+\]
+where \(c_0>c_1>c_2>c_3\) range over one of two cosine lists. The even-ray list is \(C_+=(1,\cos(2\pi/7),\cos(4\pi/7),\cos(6\pi/7))\), and the odd-ray list is its reversed negative \(C_-\).
+
+## 1. Off-axis witness: total at most thirteen
+
+At most five squared labels in the whole set are novel (outside the three anchor labels). An off-axis witness \(W\) has seven distinct anchor distances, so at least two of them are old, at distinct anchors with different labels. A dihedral motion takes the two selected centers to \(A_0,A_j,\ j\in\{1,2,3\}\). The checker takes every pair of distinct old radii and both two-circle intersections. It discards known anchor collisions by the exact circular label and side of the chord, and certifies the radius and diameter failures by intervals. Four witness descriptions survive, each with eight disjoint known label groups from the support. Thus the palette is complete in each description.
+
+For a point besides the anchors and \(W\), choose its labels at the three fixed noncollinear anchors \(A_0,A_1,A_2\). Subtracting the first squared equation from the other two determines the point uniquely. Test all \(8^3\) proposed assignments and use the resulting interval point boxes to test the radius, diameter, and distances to all seven anchors and \(W\) against the complete palette. The upper counts by witness are \(0,0,5,5\) more points. This gives at most \(7+1+5=13\).
+
+## 2. All noncenter points axial, but some witness has an old hit: total at most twelve
+
+Orient the old-hit witness \(W\) to one of the two representative rays. A known anchor distance \(L\) on a cosine class \(c_j\) prescribes the quadratic \(r=c_j\pm\sqrt{L-1+c_j^2}\). The checker retains seven witness descriptions, each determining exactly six known squared labels. Other noncenter points are axial and have four distinct anchor values. Since at most two labels can remain unknown, at least one (in fact at least two) of these four is known. Thus one may generate their possible radius boxes on each of the fourteen rays from every known label and cosine class, again by the axial quadratic. Test the center separately.
+
+The witness radius and all exact squared labels needed for the candidate removal are expressed in a quadratic algebra over \(\mathbb Q[c]/(8c^3-4c^2-4c+1)\), \(c=\cos(\pi/7)\). For an algebraic value \(a+bz\), \(z^2=H\), first check its norm \(a^2-Hb^2\). If the norm vanishes, either both coefficients give exact zero, or the sign-specific equality is determined by enclosing \(a\pm bz\) and excluding zero in the other sign. The checker asserts that this test resolves every invoked comparison. A reconstructed radius box is discarded as a reference coincidence only when the reference solves its known-radius equation exactly and the sign matches: radius one for an anchor, radius zero for the center already counted separately, or the witness radius on the same ray. This is important for avoiding spurious zero labels.
+
+For each remaining possible radius box, test the distances to all eight references. Distances in disjoint interval groups require distinct exact labels, so discard a box requiring over eight groups. Merge the intervals from the surviving candidates and the fixed known labels. Choose the two remaining palette slots from these group intervals with repetition, retaining the original six known slots; this covers unknown labels used against any reference, even if two exact levels lie in the same interval. If fewer than two further labels are used against the references, pad the unused slots.
+
+For each such proposed palette, count possible points separately on each ray. Its smallest and largest anchor values determine its radius by their difference \(2r(c_{\max}-c_{\min})\). For every ordered label pair, enclose this radius and keep it only if it is compatible with a generated box on that ray and all eight reference distances. Merge overlapping radius intervals on the same ray. Every resulting cluster has width strictly below the square root of the smallest palette lower bound, as asserted by the checker. Therefore no cluster can contain two distinct points of the same set, regardless of repeated slots or duplicated constructions. The center is one additional option if its distances fit. Each of the seven witness descriptions allows at most four further points, so the size bound is \(7+1+4=12\).
+
+## 3. All noncenter points axial and no old hits: total at most fifteen
+
+Each noncenter axial point has four novel anchor labels drawn from at most five novel values, so any two such profiles share at least three. For three selected values in their common sorted order, the ratio of consecutive gaps is the ratio of the corresponding consecutive gaps in the selected, descending cosine triple. The four triples from \(C_+\) and the four from \(C_-\) have eight pairwise distinct such ratios; the checker certifies disjoint exact enclosing intervals. Hence two points sharing a triple must have the same ray type and the same three cosine positions. Equality of the gap between the first two shared labels then forces their radii equal. So every noncenter extra belongs to one seven-point radial orbit, and the center adds at most one. The bound is \(7+7+1=15\).
+
+## Exact replay
+
+The checker uses the largest real root of \(8c^3-4c^2-4c+1=0\), identified by the Chebyshev identity for \(\cos(\pi/7)\) and the rational bracket \(9/10<c<91/100\). It bisects with integer arithmetic and computes all geometry in outward \(2^{-180}\)-grid intervals. The one quadratic equality check for the axial witness uses the exact cubic residue field and signed radical just described. No numerical tolerance is interpreted as an equality.
+
+Run `python diameter-regular-seven.py | diff -u diameter-regular-seven-replay.txt -` with Python 3 and SymPy 1.14. The final branch totals are 13, 12, and 15. This proves the proposition, not the general seventeen-point conjecture.

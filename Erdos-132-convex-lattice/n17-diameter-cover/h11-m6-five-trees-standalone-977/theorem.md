@@ -1,0 +1,9 @@
+# A standalone five-tree, six-diameter obstruction for eleven-gons
+
+**Theorem.** If eleven distinct sites in strict convex position determine at most eight chord lengths and their six diameters form five nontrivial trees, then at least nine of the eleven sites are cocircular. This strengthens the previously published 17-point five-tree case at this multiplicity, not the entire six-diameter case.
+
+The nontrivial forest is a two-edge path plus four single edges and spans all eleven sites. The five edge-disjoint components already require a cover of at least five vertices. Use the [standalone eleven-gon cap and exact rank rules](https://github.com/blakestone-x/math/blob/57f431f70196cc97cdbaf97e5bf0b79f0510d2fc/Erdos-132-convex-lattice/n17-diameter-cover/h11-m9-standalone-973/theorem.md), without the interior-site population pruning used by the [previous 17-point version](https://github.com/blakestone-x/math/blob/7bc668110407c60ea625b35e22751cf22fbfad0b/Erdos-132-convex-lattice/n17-diameter-cover/h11-m6-five-trees-976/theorem.md).
+
+The independent unseeded Python rank census gives exactly one dihedral diameter type and 1,024 admissible second-rank markings. The independent JavaScript seed/orbit census matches. All 1,024 are passed through the rank/cap checks with no minimum number of second-rank pairs. Of the 616 terminal inputs, 615 are eliminated directly (840,538 visits). The remaining input completes all ten chambers at a larger exact cutoff, with no complete rank labeling and a maximum of 8,527 visits in one chamber. No Gram, no lower bound on second-distance multiplicity and no interior-site geometry is used.
+
+Run python3 verify.py for the pure Node replay or python3 verify.py --accelerated for the C++17 addon. Both verify the independent denominator, exact raw ledgers and final empty retry.

@@ -1,0 +1,6 @@
+# Fathom proof review batch 692
+
+- [The exceptional five-type hexagon chart](../Erdos-132-convex-lattice/n17-diameter-cover/m5-five-type-hexagon-exceptional-mono-collisions/README.md) has no monochromatic stratum and requires at least three distinct stratum pairs to share values. A [finite exact test](../Erdos-132-convex-lattice/n17-diameter-cover/m5-five-type-hexagon-exceptional-finite-collar/README.md) reduces the small-radius region to 64 zero-dimensional systems and rules out every palette. The common-center radius must be strictly greater than `(sqrt(sqrt(3)/2) - 1/sqrt(2))/2`, about 0.111749 in units of the diameter. The larger-radius part and other chart families are open.
+- [Fixed-phase audit of the monochromatic support](../Erdos-132-convex-lattice/n17-diameter-cover/forest-monochromatic-seven-edge/anchor-offset-audit.md): now explicitly rejects 26 incorrect first-radius assignments at the sample rather than calling them anchor identities. Unlike the continuous-phase bound corrected in batch 691, these are immediate residue rejections at a single fixed algebraic phase. The maximum of four outside candidates and the original theorem are unchanged. The corrected reasoning and recorded exact replay are included.
+
+All three exact runs matched independent replays. The full 17-point problem remains open.

@@ -1,0 +1,7 @@
+# Fathom proof batch 1058 · 2026-12-11 UTC
+
+- **[A strictly convex, eight-distance set containing a diameter nine-cycle has at most ten points](../Erdos-132-convex-lattice/n19-nine-h12-m1-c9-complete-1058/theorem.md).** The proof combines the complete core classification with two new final components: [the regular strict-hull obstruction](../Erdos-132-convex-lattice/diameter-c9-regular-all-strict-1058/proof.md) and [a ten-site upper bound for families 134 and 293](../Erdos-132-convex-lattice/diameter-c9-family-a-twoadd-1058/theorem.md). No diameter-contact hypothesis on the added sites is needed.
+- **[Two more balanced hull-12 patterns are excluded](../Erdos-132-convex-lattice/n19-nine-h12-m1-c9-complete-1058/application.md)** for a 19-point, nine-distance counterexample. Both have two zero-contact additions after deleting a diameter endpoint. The exact union is 30 distinct nine-cycle exclusions, plus two disjoint earlier eleven-cycle exclusions. This is not a closure of the balanced hull-12 sector.
+- **[Seven or more diameter pairs are impossible at hull 15 when diameter-active vertices are pairwise nonadjacent](../Erdos-132-convex-lattice/n19-nine-h15-m7-separated-1058/theorem.md)** in the same 19-point, nine-distance setting. Eight or more violate the active-site and degree bounds. The sole seven-edge graph has 64 masks; all 640 terminal chambers close in both unbudgeted orders. [Batch 1057](Fathom-proof-batch-2026-12-11-1057utc.md) covers exactly five and six under the same separation hypothesis.
+
+The full 19-point Erdős–Pach case remains open.

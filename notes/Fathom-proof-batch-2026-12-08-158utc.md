@@ -1,0 +1,3 @@
+# Proof batch 158: the split F8 three-root frontier
+
+When exactly three actual root colors occur in the split residue-F8 branch of Erdős–Pach #132, the [classification-assisted weighted reduction](../Erdos-132-convex-lattice/rare-distance-split-F8-q3-weighted-frontier-17.md) forces them all into one residue. There are just **nine necessary weight profiles up to exchanging the two shoulders** (16 oriented descriptions); the root graph is the indicated complete bipartite component and possibly a second one. All 42 finite checks replayed, and a separate integer count of the resulting one-residue boards gives the same nine. The real geometric feasibility of these profiles is open here, as are the fewer-color cases.

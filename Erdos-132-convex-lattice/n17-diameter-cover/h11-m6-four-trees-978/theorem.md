@@ -1,0 +1,9 @@
+# Eleven hull vertices, six diameters: the four-tree sector is excluded
+
+**Theorem.** A hypothetical seventeen-point Erdős–Pach #132 counterexample with eleven strict hull vertices cannot have six diameter edges in four nontrivial tree components. This is a seventeen-point sector exclusion, not a standalone polygon theorem.
+
+A six-edge forest with four nontrivial components has ten active diameter vertices, so precisely one hull vertex is inactive. Use the same no-three-cover, eight-rank, no-nine-cocircular, six-spoke and hull-rank rules as in the [six-diameter five-tree proof](https://github.com/blakestone-x/math/blob/7bc668110407c60ea625b35e22751cf22fbfad0b/Erdos-132-convex-lattice/n17-diameter-cover/h11-m6-five-trees-976/theorem.md). The unseeded Python forest and mask census gives 27 dihedral classes, 29,696 markings before the six-mark lower bound, and 11,950 afterward. The independent JavaScript orbit census gives the same denominator.
+
+The two disjoint search shards have 5,912 and 6,038 markings, with 2,358 and 2,323 terminal inputs respectively. All 4,681 terminal inputs close directly; total visits 7,990,736, largest chamber 6,630, no retries or full rank labels. Run python3 verify.py for the pure search, or python3 verify.py --accelerated for the compiled C++17 hot routines. Both rerun the independent denominator and compare all ledgers exactly.
+
+The 17-point diameter-forest theorem leaves only two or three trees at eleven hull sites and six diameters: six edges can support at most eleven vertices, and one tree on six edges supports only seven vertices, whereas a no-three-cover forest has a matching of at least four edges and thus at least eight active vertices. The prior five-tree case was closed in 976; this proof closes the four-tree case. The remaining two- and three-tree cases are not settled.

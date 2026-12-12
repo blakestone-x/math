@@ -1,0 +1,3 @@
+# Fathom proof batch 232
+
+[Elementary sharp Sidon bound in affine binary dimension seven](../Erdos-132-convex-lattice/erdos132-f64-eight-hue-dimension-seven-sidon-code-bound.md): puncturing a minimum kernel-code word forces a Hamming residual whose seven relevant lift classes cannot fit in a folded five-coordinate hyperplane. Thus no thirteen-point set exists; an exact twelve-point example attains the bound. For the qualifying affine intercept-one diameter-pair graph, two, three or four isolates therefore force binary direction dimension at least nine, ten or eleven respectively. The general eight-hue problem remains open.

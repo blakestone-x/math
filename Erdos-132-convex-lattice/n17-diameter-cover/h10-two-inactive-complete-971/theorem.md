@@ -1,0 +1,19 @@
+# Ten hull vertices: at most one vertex can miss the diameter
+
+**Theorem.** A hypothetical 17-point counterexample to Erdős–Pach #132 with ten strict hull vertices has at least nine diameter endpoints and at least five diameter pairs. This excludes the entire exactly-two-inactive sector; ten-hull cases with nine or ten diameter endpoints are not resolved here.
+
+The [no-three-cover lemma](https://github.com/blakestone-x/math/blob/1fb9376dd79394b7e9b0d27d148b9aa0322c22b3/Erdos-132-convex-lattice/n17-diameter-cover/README.md) forces at least four pairwise disjoint diameters, by the matching-cover equality of diameter forests. Here the [17-point forest theorem](https://github.com/blakestone-x/math/blob/b403d27c386b9fe33a8d787e85f968f0d684aae2/Erdos-132-convex-lattice/n17-diameter-cover/n17-diameter-forest-only.md) supplies bipartiteness. It follows that at least eight hull vertices are diameter endpoints. Four edges cannot support nine vertices, so after excluding the eight-endpoint sector the multiplicity bound follows.
+
+For eight diameter endpoints, the [two-inactive lens](https://github.com/blakestone-x/math/blob/c86b2ee2a452917d4992d30e4d94fe966be576ad/Erdos-132-convex-lattice/n17-diameter-cover/h10-two-inactive-lens-966/theorem.md) normalizes the inactive vertices to 0 and 5. The four matched diameters are 16, 27, 38, 49; optional links give 27 labeled choices and ten types up to symmetry. Three types with seven diameters were excluded in [967](https://github.com/blakestone-x/math/blob/3339fa16980bc36683bf273d335958dd08c8bd79/notes/Fathom-proof-batch-2026-12-10-967utc.md) and the four six-diameter types in 967 and [969](https://github.com/blakestone-x/math/blob/19bd0a4fb216b8ed8e83f2d319c77711512e590d/notes/Fathom-proof-batch-2026-12-10-969utc.md). We close the remaining three types below.
+
+The support generator uses the exact marking and sponsorship conditions of [967](https://github.com/blakestone-x/math/blob/3339fa16980bc36683bf273d335958dd08c8bd79/Erdos-132-convex-lattice/n17-diameter-cover/h10-two-inactive-m7-967/theorem.md): the half-lens, convex diagonal comparisons, per-site cap of two, allowable distinct adjacent double footprints, and nine-core independent-set tests. It does not use the optional second-distance four-cycle sieve. Every hull vertex incident to a diameter must be sponsored by a nonextreme point, and every nonextreme contact has size at most two. The checker constructs the hull marks and their complete dihedral orbits, then searches both exact top-rank chambers for each representative. A node limit never certifies an exclusion.
+
+| Forest type | Diameter pairs | Hull d masks | Orbit representatives | Search nodes | Complete words (distinct) |
+|---|---:|---:|---:|---:|---:|
+| 0 | 4 | 430 | 119 | 975,993 | 12 |
+| 1 | 5 | 208 | 208 | 2,106,754 | 0 |
+| 2 | 5 | 208 | 108 | 1,125,084 | 0 |
+
+For eleven words, the rank-2 Gram condition excludes planarity by an exact positive cubic in the squared-length gaps or a full spanning family of cubic minors. The [last word](octagon-proof.md) gives a regular octagon of active vertices. The actual supporting strip makes each candidate double strictly too short, yet seven nonextreme sites cannot sponsor eight active vertices without a double.
+
+To replay from this directory: run python3 verify.py for the support census and ledger checks, or python3 verify.py --rank to also reproduce all search nodes and words in Node. Compile gram-pivot.cpp with c++ -std=c++17 -O3 gram-pivot.cpp -o gram-pivot, run python3 gram-sign.py word-certificates.json ./gram-pivot with SymPy, and run python3 octagon.py. In the Gram spanning case the invertible modular minor gives full rank over the rationals; in every sign case the rows are independently reconstructed over the integers and exact rational signs checked.

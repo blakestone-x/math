@@ -1,0 +1,3 @@
+# Fathom proof review 144
+
+**Rank 18, ordinary order 22, theta-free girth five after cut reductions.** [Shared-pentagon transfer and exact replay](../Line-graph-signature/rank18-o22-theta-pentagon-pair/README.md). Any unresolved seed has pairwise vertex-disjoint pentagons, hence at most four. The result includes the unmarked shared pair via a disconnected 2+4-port forest replacement, with an exact proof that its bridges are bypassed. The six- and five-port replays independently audited all 69 patterns. Every one of the already fixed 8,192 seeds has an intersecting pair; that is a sample incidence fact, not a statement about unlisted seeds or the whole girth-five class.

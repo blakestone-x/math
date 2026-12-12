@@ -1,0 +1,7 @@
+# Rank 80: structural reduction
+
+Use the even-rank [structural reduction](rank56-reduction.md) with constructive [rank 78](rank-seventy-eight-exact-max.md). The cubic expansion has 158 vertices. Even/even bridge splits give signature at most 40; the other non-loop-leaf splits use coherent matchings of lower even loop-completed blocks. The loop-only case reduces to a simple connected bridgeless unit graph with \(O+2R=158\). For \(O=0\) take 39 pairs along 78 consecutive vertices of \(C_{79}\). Long chains and nonsimple ordinary seeds use the inherited rank-78 transfers.
+
+A simple cubic seed has \(R=79-O/2\), with even \(40\le O\le158\) from \(R\le3O/2\). At \(O=40\) there is only one unmarked link. Usual lower-girth reductions use the rank-78 input; sterile triangles absorb at fixed represented rank and smaller ordinary order. Induction on ordinary order leaves girth at least six. Bare hexagons and positive reached marked excess use the rank-two-smaller reductions in the [linear high-order theorem](linear-high-order-bound/README.md).
+
+For \(O\le70\), use the analytic [cactus orientation](rank64-o60/README.md), since \(R-O/2=79-O\ge9\). For \(O\ge104\), \(R\le27\), and \(5R\le135<80+56\); the [uniform linear high-order theorem](linear-high-order-bound/README.md) applies with the constructive rank-78 input. The [exact theorem's table](rank-eighty-exact-max.md) covers the intermediate orders. The resulting 39 acyclic pairs give signature at most \(80-1-39=40\).

@@ -1,0 +1,3 @@
+# Fathom proof batch 924 · Cloitre’s A218851 paper
+
+[Exact one-gap laws](../A218851/cloitre-gap-laws-924/README.md) prove Conjecture 1 in Cloitre’s 2012 paper. At the critical parameter the positive pair counts are asymptotic to an explicit constant times \(X/(\log X)^{3/2}\), refuting the log-square law in Conjecture 3. [The companion](../A218851/cloitre-gap-laws-924/resonance.md) classifies all positive bounded multi-gap patterns across the paper’s parameter family: only successive gaps \((2,2)\) at one resonant parameter recur infinitely often as a triple. It credits the prior refutation of critical Conjecture 2. These are analytic results about an explicit odd-integer sequence, not actual primes and not Lean claims.

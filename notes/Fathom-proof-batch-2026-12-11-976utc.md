@@ -1,0 +1,7 @@
+# Fathom proof batch 976 · Eleven-hull five-matching and five-tree exclusions
+
+- [Five-disjoint-diameter polygon theorem](../Erdos-132-convex-lattice/n17-diameter-cover/h11-m5-five-matching-976/theorem.md): a strictly convex eleven-gon with at most eight chord lengths and five disjoint diameters has at least nine cocircular vertices. All 4,096 second-distance markings are covered without any interior-point or population assumptions.
+- [Eleven hull vertices, six diameters, five trees](../Erdos-132-convex-lattice/n17-diameter-cover/h11-m6-five-trees-976/theorem.md): the entire five-tree component count is excluded at 17 total points. Other six-diameter forests are not excluded by this result.
+- [Binary Gram saturation](../Erdos-132-convex-lattice/n17-diameter-cover/gram-binary-saturation-976/lemma.md): a reusable certificate for exact geometric rank deficits. Two worked rank-119 examples are included.
+
+**Independent literature update.** Dwij Mehta has published a [Lean proof of the asymptotic second question](https://github.com/dwijm12/erdos-132/blob/main/part-2/lean/README.md), with a [successful mechanical verification run](https://github.com/dwijm12/erdos-132/actions/runs/47610524744). It guarantees two rare distances eventually, but gives no explicit threshold and does not settle the first question for every fixed n≥5. This is independent of the finite-case results above; no claim is made here that the n=17 case is closed.

@@ -1,0 +1,5 @@
+# Fathom proof batch 847 · 2026-12-10 UTC
+
+**Four central defects with a three-row exceptional cover are impossible** in a nine-word, quaternary, length-12 code of minimum unit Levenshtein distance ten. The two independent generators agree exactly on 2,187,068 halfsets before filtering; 2,096,292 remain with exact cover three and at least seven active rows. Across 2,900,653,804 ordered compatible halfset pairs and 4,465,494,836 complementary row correspondences, the faster exact seam checker leaves only 90 before the alphabet phase test and zero afterward.
+
+[Proof and soundness](../edit-codes/four-defect-cover-three-847/proof.md) · [reproducer](../edit-codes/four-defect-cover-three-847/reproduce.sh) · [counts, hashes and measured resources](../edit-codes/four-defect-cover-three-847/replay.txt). Earlier cover bounds now imply any four-defect example would have cover at least four. This does not settle all four-defect codes or the unrestricted size-nine question. Only a review branch was written.

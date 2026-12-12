@@ -1,0 +1,28 @@
+# Congruent nonsquare diameter-midpoint rectangles do not admit a ninth point
+
+**Theorem.** Let a planar set determine at most eight distances and have exactly four disjoint diameter edges. Suppose the edges have two distinct midpoint centers each shared by two edges, and that the two endpoint rectangles are congruent nonsquares. Then the set consists of its eight diameter endpoints. In particular no 17-point residual has this midpoint pattern and aspect ratio, regardless of the relative rotation or center displacement.
+
+The [shared reflection direction case](../two-plus-two-congruent-shared-reflection/README.md) has a shorter metric proof, with two eight-point similarity types. The present packet proves the nonshared case. It uses the exact 8,450-clause finite phase reduction, repeated in the standalone `verify.py`. It requires Python 3 and SymPy. The result needs **no** lower bound on the number of observed endpoint labels for hypothetical 17-point sets.
+
+## 1. Complete angular clauses and projection
+
+Normalize diameter to 2. Write the centered endpoint lists as \((1,a,-1,-a)\) and \((b,ba,-b,-ba)\) in complex unit directions. Use rational tangent-half-angle parameters \(u,v\) for \(a,b\) respectively. The negative displacement is pinned by a noncollinear mixed triple from the 16 distinct centered cross vectors. Congruence-preserving relabelings and a possible interchange of the clusters reduce the triples to 26 orbits, of which two are structurally excluded. Substitution gives one common positive denominator for the 16 cross squares and the two old nondiameter squares. The use of at most seven nondiameter labels forces a collision among eight distinct forms, and then another collision among eight representatives modulo the first irreducible factor. The representatives are grouped by exact **irreducible factor divisibility of pair differences**, not multivariate remainder keys. Every admissible angle pair therefore satisfies some pair of distinct irreducible bivariate polynomials \(f,g\).
+
+For each such clause project with the nonzero resultant \(\operatorname{Res}_u(f,g)\), then factor it over \(\mathbb Q[v]\). Retain each factor \(h\) with an eligible real root, excluding the angular walls for parallel or shared-axis directions. The raw projection has 29,681 factor incidences, of which 10,353 are eligible.
+
+## 2. Modular sieve and exact quotient fields
+
+The prime sieve is a necessary test only. For an eligible \(h\), choose a prime and one of its residue roots \(v_0\) at which its primitive leading coefficient is a unit. Require also that at least one of the two primitive integer equations retains its leading degree in \(u\). For any characteristic-zero solution over this factor, choose the local ring at that residue point of \(\mathbb Z_{(p)}[v]\). The retained leading coefficient is a unit, so the equation makes \(u\) integral over the local ring. By lying over, there is a place in the field containing both coordinates where they reduce, with \(v\) reducing to \(v_0\). In that residue field \(u\) satisfies both equations. Apply one **common** unit normalization to all squared-radius numerators, so every exact equality is preserved in the reduction. If the gcd of the two reduced equations is constant, or if each irreducible factor of the gcd has more than seven distinct radius classes, the angle clause cannot be physical. The sieve rejects 5,975 incidences; all 4,378 others go to characteristic-zero arithmetic.
+
+For each irreducible \(h\), use exactly the field \(K=\mathbb Q[v]/(h)\). Coefficient arrays in the implementation are reduced against that explicit monic modulus. In \(K[u]\), take the squarefree union of the gcds of the retained angular clauses. Remove factors forcing singular chart denominators or other forbidden equalities. Then split each candidate factor by its gcd with every pair of radius differences until each such equality is either universal on that factor or absent from all its roots. At this point exact **univariate** remainders count the label classes on the factor.
+
+In the 24 active charts the total degree in \(u\) is 656 before guards, 265 after guards, and 248 after the at-most-seven-label test. Each of the 248 remaining pieces is linear in \(u\). Thus the metric test works directly in the same projected field \(K\) with no unsolved algebraic extension.
+
+## 3. Exact metric and no ninth point
+
+For each linear piece, solve for \(u\), isolate each real embedding of the corresponding \(v\), and test the 16 strict cross bounds by exact rational interval refinement, treating field zero exactly. This leaves 22 strict metric occurrences (chart/fiber/embedding incidences, not a count of distinct similarity classes). All occur at the two projected factors
+\[
+ v^8-\tfrac{72}{5}v^6+\tfrac{106}{5}v^4-\tfrac{64}{5}v^2+\tfrac95,
+ \qquad v^8-\tfrac{64}{9}v^6+\tfrac{106}{9}v^4-8v^2+\tfrac59 .
+\]
+Each occurrence exhibits all seven nondiameter squared labels on the eight endpoints. An additional point is isolated in the diameter graph, so all its squared distances to the endpoints must come from those seven known levels and cannot include the diameter. At a fixed three noncollinear endpoints of one rectangle, assign each of the 343 ordered radius triples. Two subtracted circle equations uniquely determine the candidate point; recheck the original first circle and the allowed labels at all eight endpoints. Exact field arithmetic finds **zero candidates in every one of the 22 occurrences**. No nonlinear or unresolved fibers remain. Combining the shared-direction packet gives the theorem.

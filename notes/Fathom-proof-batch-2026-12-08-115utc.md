@@ -1,0 +1,3 @@
+# Fathom proof review 115
+
+**Ordinary 5-adic Franel branches.** [Complete eight-branch classification and replay](../Franel-prime-power-rows/five-ordinary-franel-branches.md). For all four short anchors and both even exponent classes, the proof gives the zeros of the normalized increments and separately the zeros, valuations, and exact root drift of individual corrected ordinary rows. In the two singular cases, the extra bottom zero is 500 modulo 625, while the higher positive double residue of the other branch has no zero. The independent finite replay passed 96 polynomial/no-root checks, 27 exact witnesses, and 26 direct root-displacement checks. The all-level result additionally uses the earlier coefficientwise transfer theorem, not extrapolation from those checks.

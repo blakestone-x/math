@@ -20,3 +20,13 @@ python3 -B verify.py --power 3 --rows 100
 python3 -B verify.py --power 4 --rows 80
 python3 -B check_edges.py
 ```
+
+## Stability lifts and weighted fibers
+
+The [stability-lift proof and exact verifier](stability-lift/README.md) show that two natural stronger stability lifts hold through row 12 and fail at row 13. This is not a failure of the original square conjecture. Through row 20 the proof also certifies simple negative roots for every nonnegative weight, a continuous family rather than just the ordinary weight-one rows.
+
+The [weighted follow-up](stability-lift/weighted-regimes.md) certifies all nonnegative weights through row 24, and explicit small- and large-weight ranges in every degree. The [weighted asymptotics](stability-lift/weighted-asymptotics.md) give fixed edge laws and a uniform bulk estimate. These do not settle all rows at weight one.
+
+The [square-root exceptional-set bound](stability-lift/bulk-sqrt.md) gives all but (O(\sqrt n)) simple negative roots uniformly on compact positive weight intervals, with (O(n/\log n)) uniform error for the Cauchy count. This includes weight one but is not an all-roots theorem.
+
+The [eventual real-rootedness theorem](stability-lift/eventual-real-rootedness.md) proves that all sufficiently large weighted square rows have only simple real roots, uniformly on every compact positive weight interval. At weight one this settles the eventual statement, not the remaining finite rows below the unquantified cutoff.

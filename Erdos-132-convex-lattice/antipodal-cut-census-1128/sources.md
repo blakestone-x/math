@@ -1,0 +1,3 @@
+# Prior matching technique
+
+[Fabila-Monroy and Wood, Section 3 of the 2011 preprint](https://arxiv.org/pdf/1105.4931), explicitly uses uniqueness of a matching thrackle on a prescribed convex point set in the combinatorial proof of Lemma 2, and uses free involutions of the circle in the preceding proof. [Fabila-Monroy, Jonsson, Valtr and Wood](https://arxiv.org/abs/1804.01057) use the established structure of maximal convex thrackles in the later exact disjointness-graph result. Neither maximal structure nor uniqueness of the crossing perfect matching is asserted here as new. The packet supplies a concrete cut criterion, labeled count, and independent census checks for the review branches; no exhaustive priority claim is made.

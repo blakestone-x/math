@@ -1,0 +1,36 @@
+# The three seven-formal-label words of a three-deficit seven-cycle
+
+**Proposition.** If a planar set has at most eight distances and maximum diameter degree at most three, a seven-cycle diameter trunk with exactly three distinct turn deficits and word \(\mathrm{AAAABCB},\mathrm{AABACAB},\mathrm{ABABACC}\) can occur only at size at most fourteen. In particular these three words are excluded in the seventeen-point Erdős–Pach problem.
+
+Use the [word classification](c7-three-deficit-word-reduction.md) and previously certified irreducibility of the six closure quadratics \(H(u,v)\) over \(\mathbb Q(u)\) from the [finite-locus proof](c7-three-deficit-finite-extension.md). The other three words are excluded in [the eight-formal-label packet](c7-three-deficit-eight-label-exclusion.md). Here the three remaining words each have precisely seven distinct formal nonzero labels: unit, three skip-two lengths, and three skip-three lengths corresponding to their three unordered adjacent deficit pairs. All actual palette collisions are included as a separate projection, before presuming that a physical support has seven known labels.
+
+## A noncontact witness and its two constructions
+
+All off-trunk diameter edges are leaves at trunk vertices by the odd-trunk lemma. Subcubicity permits at most one leaf at each of the seven vertices. If the set has more than fourteen points, there must therefore be a noncontact extra point: all its anchor distances are strictly below diameter. Suppose first that the seven old labels are distinct, leaving at most one novel distance in the complete set.
+
+* If a novel distance is achieved at three or more anchors, the point is one of the circumcenters of the 35 anchor triples. Use Cramer numerators from the equality of its three anchor distances. For each other anchor its squared distance must either be an old label or equal the circumradius squared. These alternatives, applied even if the candidate circumradius is old, safely overinclude.
+* Otherwise at most two anchor distances are novel, so at least five are old, necessarily among the six nonunit old labels. Any five anchors contain a triple from \(\{012,013,023,123,456\}\): if there are three hits in the first four use one of the first four triples, otherwise every anchor in the second block is hit. Use the \(5\cdot6^3=1080\) assignments on these triples and recover a point from its squared-distance differences. Test the absolute equation at its first assigned anchor. Among the four other anchors at least two are old, with labels in the same six-element list. For each pair designated old, require both old-hit constraints, and require either a third old hit or equality of the last two squared distances. These conditions are necessary even if all four are old: in that event one of the additional old-hit alternatives applies.
+
+As in the eight-label packet, all equations are exact Laurent conditions in the normalized \((z,\bar z)\) coordinates. Use \(\mathbb Q(u)[v]/(H)\) reduction and clear through Cramer numerators. Its only potentially vanishing symbolic denominators derive from \(u\) and the leading or constant coefficient of \(H\). For these three words those coefficients are, respectively, \(u^4,1\); \(u^3(u+1),u+1\); and \(u^4(u^2+1),u^2+1\). All are nonzero on the open physical sectors, because \(u=-1\) or \(u=i\) is on a zero-deficit boundary and \(-i\) outside the relevant arc. Cramer determinants are nonzero in true supports by strict convexity of the diameter endpoints, but no such denominator is introduced in the symbolic stage.
+
+## Phase projections and fixed-support bounds
+
+For a symbolic equality \(f=0\) reduced as \(a(u)+b(u)v\), project to the rational numerator of \(A a^2-Bab+Cb^2\) when \(H=A v^2+B v+C\). Retain only the common factors with the reciprocal polynomial, as \(u\) lies on the unit circle. A nonzero equality condition has nonzero projection by irreducibility. Gcd and lcm implement intersections and unions of necessary phase sets. A symbolic zero corresponds to a vacuous phase constraint. In the exact script every admissible construction after the full conjunction gives a nonzero final phase projection. Conditions at different \(v\)-branches are intentionally allowed to coalesce in the univariate projection; this only makes the finite candidate list larger.
+
+Combine all collision, circumcenter and normal noncontact root sets. Substitute the appropriate half-angle tangent for \(u\), isolate every real root in the overinclusive rational sectors, and solve for \(v\)'s tangent using the real quadratic equation from \(H\), with outward dyadic intervals. Exclude strict angle-sector or diameter failures. In each remaining row use \(\mathbb Q(t)\) from the irreducible rational tangent factor, and factor the tangent-\(y\) quadratic there. Keep each factor that could correspond to the isolated \(y\)-branch. This gives exact coordinates and excludes exact zero-deficit and equal-deficit cases. No angular branch is discarded by floating-point approximation.
+
+There are only six- and seven-old-label supports after those checks. To cap **all** possible extras at these fixed phases, including leaves, try all known-hit assignments at all 35 anchor triples, and all 35 circumcenters. With at most two novel labels, an extra with fewer than three old hits has at least five unknown hits. At least three therefore coincide, so it was included as a circumcenter. Each point's absolute equations and distances to all seven anchors are tested by outward intervals and exact field arithmetic. Interval pruning rejects a candidate for novel overflow only upon exhibiting too many pairwise disjoint intervals, each disjoint from every old interval. Exact equivalence then removes existing anchors and duplicate points. Counting all individually admitted points without requiring pairwise feasibility among extras gives an upper bound.
+
+## Exact outcomes
+
+The three-word certificates give:
+
+| Word | Collision tangent rows | Center tangent rows | Normal tangent rows | Physical six-label supports | Physical seven-label supports | Largest extra-point cap |
+|---|---:|---:|---:|---:|---:|---:|
+| `AAAABCB` | 9 | 17 | 17 | 3 | 16 | 7 |
+| `AABACAB` | 15 | 26 | 26 | 2 | 12 | 4 |
+| `ABABACC` | 14 | 32 | 12 | 3 | 16 | 5 |
+
+The normal projection products have degrees 106, 118 and 88 in the original unit-circle variable. The first three columns count exact overinclusive tangent-root records in the larger rational windows, prior to removal of boundary, incompatible sector, or regular/equal-deficit branches. The two support columns count the remaining exact quadratic-field branches after those exclusions. The maxima bound all extra points individually, so every support containing a noncontact extra has size at most fourteen. Supports with only diameter leaves at the anchors also have size at most fourteen by subcubicity. Accordingly all six word templates are closed at seventeen points, and any surviving subcubic seven-cycle diameter trunk there must have at least four different turn deficits.
+
+**Replay.** `python c7-three-deficit-seven-label-exclusion.py | diff -u c7-three-deficit-seven-label-exclusion-replay.txt -` with Python 3 and SymPy 1.14. Any subset of the three words can be supplied as positional arguments.

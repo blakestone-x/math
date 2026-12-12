@@ -1,0 +1,10 @@
+# Fathom proof batch 1016: the 19-point eight-distance branch is closed
+
+A nineteen-point counterexample to Erdős–Pach #132 would have **exactly nine distances**. This is not a proof for nineteen points: the nine-distance branch remains open.
+
+- [Twelve-hull eight-distance proof](../Erdos-132-convex-lattice/n19-h12-eight-complete-1016/theorem.md): the cover-six theorem forces the six opposite hull chords to form a diameter matching in both the forest and cyclic branches. Fresh nineteen-point enumeration exhausts 45 diameter types and 16,213 marked hull graphs. The entire cyclic sector has no full rank word. All 171 terminal forest words force a common circle, whose population-independent saturation gives at most seventeen sites. Together with the other hull exclusions, this closes the eight-distance branch.
+- [Nine-distance diameter degree](../Erdos-132-convex-lattice/n19-nine-degree9-1016/theorem.md): a diameter-degree-nine core in any at-most-nine-distance planar set admits at most twelve points. At nineteen points the nine-distance branch therefore has maximum diameter degree at most eight.
+- [Seventeen cocircular sites](../Erdos-132-convex-lattice/n19-nine-circle17-1016/theorem.md): a nineteen-point set with at most nine distances and seventeen cocircular points must be a regular nineteen-gon or a regular eighteen-gon with its center. Neither is a counterexample.
+- [Seventeen hull sites with one or two diameters](../Erdos-132-convex-lattice/n19-h17-nine-lowD-1016/theorem.md): a fresh full marking census, independently reproduced for all nine diameter types, rules out both diameter counts. The noncircular seventeen-hull case with three or more diameter pairs is not settled.
+
+The [nineteen-point reductions in batch 1014](Fathom-proof-batch-2026-12-11-1014utc.md) use Amit–Claude's seven-distance maximum to exclude seven or fewer distances. Counting pairs excludes ten or more: the nine smaller lengths would require at least 180 pairs, but nineteen sites give only 171.

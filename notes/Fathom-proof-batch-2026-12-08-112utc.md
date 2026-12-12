@@ -1,0 +1,3 @@
+# Fathom proof review 112
+
+**Erdős–Pach #132, seven-chord angular rectangle.** [Finite reduction and exact symbolic replay](../Erdos-132-convex-lattice/erdos132-six-circle-rectangle-seven-chord-reduction.md). A 3×2 angular rectangle with seven old chord lengths admits at most two outsiders except on an explicit finite ledger of 24,674 coprime intersections of joint degree at most 81. The shared-eighth-color graph replay independently matched the full histogram of 112 generic curves. This reduces any nonregular 17-point counterexample containing this core to the finite exception ledger. The individual algebraic angular exceptions are not closed here.

@@ -1,0 +1,9 @@
+# At hull fifteen, six diameter pairs require at least eight endpoints
+
+**Theorem.** If a counterexample to the 19-point case of [Erdős–Pach #132](https://www.erdosproblems.com/latex/132) has fifteen strict convex-hull vertices and exactly six diameter pairs, those pairs involve at least eight distinct endpoints.
+
+The complete necessary six-edge census has 6,983 types. For six through twelve endpoints its counts are 1, 303, 1,851, 2,926, 1,578, 305 and 19, respectively. This packet excludes all 304 types on at most seven endpoints. [The companion result](../n19-h15-m5-complete-1113/theorem.md) rules out at most five diameter pairs, but does not rule out the remaining six-edge patterns or larger diameter counts.
+
+The second-largest distance d occurs on at least twenty pairs in a nineteen-point counterexample. Use the smaller of the [signed-ear bound](../n19-nine-h14-h15-m3-refined-contact2-1088/theorem.md) and eight, from the [degree-two constraint](../second-distance-local-degree2-1030/README.md) at the four nonextreme sites, to cap its off-hull occurrences. The 304 graph types have 755,966 necessary marks, counted by independent JavaScript and Python. Grouped propagation used 293,080 visits and left 20,251 rows, or 12,646 distinct terminal masks. In 74 a second-distance C9 survives deleting a diameter cover of size at most six, leaving at least thirteen points against the [twelve-point cap](../diameter-c9-global-sharp-1064/theorem.md). All 12,572 other masks close all ten rank chambers (846,840 first visits plus 9,675 visits for three retried inputs). No final cutoff.
+
+Run `python3 audit.py . --recount` to verify census and receipts, and `python3 verify-stream.py` for the exact replay. Receipt columns match the [companion](../n19-h15-m5-complete-1113/theorem.md) packet.

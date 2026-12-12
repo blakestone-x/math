@@ -1,0 +1,3 @@
+# Proof batch 150: twelve disjoint-pentagon seeds verified
+
+The [proof and bounded replay](../Line-graph-signature/rank18-o22-disjoint-pentagon-tier/witness-12.md) cover every six-edge decoration on the first twelve disjoint-pentagon seeds: **13,290,816 decorations**. Existing local transfers cover the filtered cases; an unchanged independent witness checker directly audits all **108,095** remaining cases. The full replay passed, including byte-for-byte regeneration of both data inputs from checked-in sources. No matching result is claimed for the other 500 rows of the census prefix or for unlisted graphs.

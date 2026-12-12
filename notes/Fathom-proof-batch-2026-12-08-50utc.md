@@ -1,0 +1,5 @@
+# Fathom proof batch 50: all real ratio fields with a dyadic residue-F₂ place
+
+The [17-point theorem](../Erdos-132-grid/rare-distance-all-residue-F2-17.md) applies to **any real squared-distance-ratio field admitting a dyadic local embedding with residue field F₂**, with no degree or Gram-class restriction. In particular, it covers every real cubic number field except those in which 2 is unramified and inert. This is a sufficient condition, not a claim those cubic exceptions can give counterexamples.
+
+The new split Gaussian case removes the last possible centered-octagon core. The [catalog checker](../Erdos-132-grid/verify_centered_octagon_catalog_17.js) independently verifies its labeled geometry at both conjugates; the [weighted checker](../Erdos-132-grid/verify_eisenstein_split_F4_grid_17.js) checks the three exact residual boards. In the only board compatible with two centered octagons, both would have the same eight vertices and different centers, impossible. The pinned catalog completeness theorem is an external input. This does not settle unrestricted [Erdős–Pach #132](https://www.erdosproblems.com/132).

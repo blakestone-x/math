@@ -1,0 +1,3 @@
+# Proof batch 162: only the three-color frontier remains in split F8
+
+The [one- and two-root exclusions](../Erdos-132-convex-lattice/rare-distance-split-F8-q1-q2-17.md) leave **exactly three actual root colors** as the only possible palette size in the split residue-F8 type, even over ramified bases. In the final two-color case, a forced 3×3 square grid needs eight deeper outsiders; the exact bisector and circle check finds only four eligible positions. Together with [batch 158](Fathom-proof-batch-2026-12-08-158utc.md) this leaves nine necessary canonical weighted profiles, all with one residue. Those profiles have not been eliminated, so neither this local case as a whole nor the general conjecture is closed.
