@@ -1,0 +1,233 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16354C}
+\definecolor{teal}{HTML}{006C70}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Dimension dependence of optimal stochastic heat transport}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} STOCHASTIC TRANSPORT}
+\fancyhead[R]{\small\sffamily\color{ink} Independent research draft \enspace / \enspace 12 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal} For mathematical review \enspace / \enspace v1}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\usepackage{mathtools}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\noindent{\sffamily\bfseries\color{teal} MATHEMATICAL PHYSICS \quad / \quad COMPUTER-ASSISTED PROOF}\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink} When does an extra dimension increase stochastic heat transport?\par}
+\medskip
+\noindent{\small AI-generated research manuscript. Internal checks only. No external peer review.}
+\medskip
+
+\noindent\textbf{Abstract.}
+Fix a periodic cell and a total gradient budget for incompressible stirring. In a covariance design problem the dimension determines which squared horizontal frequencies are possible. We prove that two and three dimensions yield exactly the same maximum for a positive interval of budgets, then exhibit a strict gap at four particular budgets. Each increase of dimension through five can help and no subsequent increase can help. We give two spectral tests for the small-budget comparison and rational primal and dual certificates for the finite-budget examples.
+
+\section{A discrete choice of wavelengths}
+On $(\mathbb R/2\pi\mathbb Z)^{d-1}\times(0,1)$ choose finitely many smooth, real divergence-free fields $u_j$ vanishing on the plates, with $\sum_j\int|\nabla u_j|^2\le B^2$. Horizontal integrals are averages. Set
+\[
+ A=I+\tfrac12\sum_j u_j\otimes u_j,\qquad
+ \nabla\cdot(A\nabla T)=0,\qquad T(\cdot,0)=1,\quad T(\cdot,1)=0.
+\]
+Let $N_d(B)$ be the supremum of the resulting vertical flux $\int\nabla T\cdot A\nabla T$ and $b=B^2/2$. Dimension includes height. This is the steady mean conductivity motivated by \href{https://arxiv.org/abs/2611.41078}{Flandoli, Lange and Nobili}. The optimization and its two-dimensional extension are defined directly here. The question concerns a prescribed covariance model. Enlarging the periods or allowing arbitrary real wavelengths changes the problem.
+
+\paragraph{Reduction to profiles.}
+For each nonzero horizontal wavevector $\xi\in\mathbb Z^{d-1}$ write $t=|\xi|^2$. For a clamped profile $f\in H^2_0(0,1)$ write
+\[
+ E_t(f)=\int_0^1\big(t^{-1}(f'')^2+2(f')^2+tf^2\big)\,dz,\qquad
+ \lambda_t=\inf_{f\ne0} E_t(f)/\|f\|_2^2 .
+\]
+Let $K_d$ be the closed convex hull in $C[0,1]$ of all $f^2$ of energy at most one for an allowed $t$. Then
+\[
+ N_d(B)^{-1}=\min_{q\in K_d}\int_0^1(1+bq)^{-1}\,dz . \tag{1}
+\]
+Indeed, use real orthonormal horizontal Fourier coefficients $w_i$ of all vertical velocities. The mean mode vanishes. Each coefficient is clamped because incompressibility forces a horizontal component of magnitude $|w_i'|/\sqrt{t_i}$ in quadrature. Thus $\sum E_{t_i}(w_i)\le B^2$ and the sum of their squares divided by $B^2$ lies in $K_d$, with slack assigned to zero. Vertical Dirichlet trials have conductivity $1+\sum_i w_i^2/2$ after averaging. Minimizing over those trials bounds the flux above by its harmonic mean.
+
+Conversely, for a profile $w$ take vertical components $w\cos(\xi\cdot x)$ and $w\sin(\xi\cdot x)$ and corresponding horizontal components $-w'\xi\sin(\xi\cdot x)/t$ and $w'\xi\cos(\xi\cdot x)/t$. The cost is $E_t(w)$ and the mixed vertical terms cancel. The vertical trial then solves the equation. Taking $w=B\sqrt{\alpha}f$ for each weight $\alpha$ realizes any finite smooth mixture. Smooth approximation and renormalization handle clamped profiles. Uniform control of $\|f'\|_2$ gives compactness of $K_d$ by equicontinuity. This proves (1), following the \href{https://github.com/blakestone-x/math/blob/854e8a1ac296a74d4d478afd3bf1027ab7976f9a/stochastic-wall-transport/paper/Heat-Transport.pdf}{companion paper, Section 2}.
+
+Consequently $N_d$ is continuous in $B$ and nondecreasing in $d$. Allowed $t$ are the positive integers representable by $d-1$ squares, zeros permitted. Lagrange's four-square theorem gives $N_5=N_6=\cdots$ at every budget. Strictness before dimension five requires more than inclusion of the frequency sets.
+
+\section{A common optimum at small budget}
+\begin{theorem}
+For $0<B\le1/20$ every optimal list has just one squared horizontal radius $t$ carrying vertical velocity. Its vertical profiles span a one-dimensional space. The selection holds up to the larger bounds shown below for the lower dimensions.
+\[
+\begin{array}{c|c|c|c|c}
+ d & t & B_{\max} & U & V\\\hline
+ 2,3 &25&1/6&69.027&69.132\\
+ 4&22&1/8&68.8163&68.8802\\
+ \ge5&23&1/20&68.8069&68.8162
+\end{array}
+\]
+Consequently $N_2=N_3<N_4<N_5=N_6=\cdots$ for $0<B\le1/20$, and equality from dimension five onward holds at every budget.
+\end{theorem}
+
+\paragraph{Exact spectral separation.}
+The table gives $\lambda_t<U$ at the specified winner and $\lambda_i>V$ for every other allowed squared radius $i$. Here is an independently reproducible verification by signed rational sums. At a trial value $0<L<70$, expand $f=\sum_{n\ge1}a_n\sqrt2\sin(n\pi z)$. By Parseval the difference $E_t(f)-L\|f\|_2^2$ has diagonal entries
+\[
+ D_n(x)=(n^2x+t)^2/t-L,\qquad x=\pi^2.
+\]
+The $H^2$ condition is $\sum n^4a_n^2<\infty$, and the two derivative traces are equivalent to $\sum_{n\text{ odd}} na_n=\sum_{n\text{ even}} na_n=0$. These sums converge absolutely. For $n\ge2$, $D_n\ge4n^2\pi^2-L>0$. Even indices can be discarded. If $D_1\ge0$ the difference is positive definite on the clamped space. Otherwise its sign test is
+\[
+ J=1+D_1\sum_{n\ge3,\ n\text{ odd}}n^2/D_n .
+\]
+Indeed $a_1=-\sum_{n\ge3,\ n\text{ odd}}n a_n$, and weighted Cauchy--Schwarz is sharp for $a_n=n/D_n$ on the odd tail. This sequence has finite $H^2$ norm. Hence $J<0$ implies $\lambda_t<L$, and $J>0$ implies $\lambda_t>L$ by compactness of the energy ball in $L^2$.
+
+For $t\ge70$ use $\lambda_t\ge t$. For smaller $t$ the accompanying \texttt{check\_small.py} tests the winner at $U$ and all competitors at $V$. In dimensions two and three it excludes $21,22,23,24$, none a sum of at most two squares by enumeration. In dimension four it excludes $23$ by residues modulo eight. The winners are realized by $5^2$, $3^2+3^2+2^2$, and $3^2+3^2+2^2+1^2$. Testing a superset of competitors suffices.
+
+For clarity, the script bounds $x$ between $p=9.869604401$ and $q=9.869604402$ by Machin's formula and alternating series. It sums odd indices through $N=255$ with outward rounding to multiples of $10^{-15}$. For $m=N+2$ the uncomputed odd tail lies in
+\[
+ \frac{1}{2(N+1)}
+ \left[\frac{t}{q^2}\frac{1-m^{-2}}{(1+t/(m^2q))^2},\ \frac{t}{p^2}\right].
+\]
+Indeed compare each summand with $1/(n^2-1)$, whose odd tail telescopes. Use $D_n\ge n^4p^2/t$ since $2n^2p>L$, and $D_n\le(n^2q+t)^2/t$. The script checks strict signs with exact rational arithmetic.
+
+\paragraph{Stability at positive budget.}
+Minimize on the winning radius alone, with normalized optimizer $q_*$, and put $w=(1+bq_*)^{-2}$. For $k=\sqrt t$ a clamped profile extends by zero to $H^2(\mathbb R)$. On this line $f$ is the convolution of $kf-f''/k$ with $e^{-k|z|}/2$ by the elementary Green function identity. Consequently
+\[
+ \|f\|_\infty^2\le E_t(f)/(4k),\qquad
+ (1+b/(4k))^{-2}\le w\le1 .
+\]
+The first estimate passes to the normalized convex hull as a bound on $q_*$. The maximum of $\int wf^2$ under unit energy at the winner is strictly greater than $1/[U(1+b/(4k))^2]$, whereas on every other radius it is strictly below $1/V$. The script checks $U(1+B_{\max}^2/(8k))^2<V$ using lower bounds $5,4.69,4.79$ for $k$.
+
+The restricted first variation says $q_*$ maximizes $\int wq$ on its restricted convex hull. The strict spectral margin therefore gives global optimality by convexity and rules out any positive weight at other radii. The maximizing eigenspace at the winner is simple. Otherwise some nonzero member would be orthogonal to $\sin(\pi z)$, giving $E_t(f)\ge16\pi^2\|f\|_2^2$ and contradicting the lower bound $1/V$ for the winning quotient.
+
+In detail, at an optimal list both comparisons leading to (1) must be equalities. Every positive atom in its normalized Fourier mixture must maximize the weighted linear functional since the average does, and there is no slack. The winning unit energy ball has compact image under squaring. Hence its unique maximizing square also spans the entire exposed face in the closed convex hull, by uniform separation off any neighborhood of that square. Thus $q_*=f^2$ for a winning eigenfunction. Its fourth-order equation with coefficient $(1+bf^2)^{-2}$ gives smoothness by bootstrapping, so the pair above attains the optimum. In dimensions two and three the restricted problem is identical. At each of the next two dimension increases the winning radius changes. Equality would make an optimizer from the smaller space optimal in the larger one, contradicting the support restriction. This proves Theorem~1.
+
+\paragraph{A second check via a clamped plate.}
+The linear quotient is classical. Separation of variables for a compressed plate with clamped long edges gives the same equation (A.~W. Leissa, \emph{Buckling of Laminated Composite Plates and Shell Panels}, AFWAL-TR-85-3069, 1985, \href{https://shellbuckling.com/papers/1985leissa.pdf}{Section 3.1}). For comparison, \href{https://arxiv.org/abs/1309.5542}{Hassanzadeh, Chini and Doering, Section 4.2} optimize a related wavelength for a deterministic stress-free transport problem. Our use of the spectrum concerns the nonlinear minimum (1) and the lattice constraint.
+
+Set $x=\sqrt{t\lambda}-t$. In the clamped equation $(D^2-t)^2 f=t\lambda f$, an even solution about the midpoint is a combination of $\cos(\mu(z-1/2))$ and $\cosh(\nu(z-1/2))$ with $\mu=\sqrt{x}$, $\nu=\sqrt{x+2t}$. The determinant condition is
+\[
+ \mu\sin(\mu/2)\cosh(\nu/2)+\nu\sinh(\nu/2)\cos(\mu/2)=0.
+\]
+On $\pi<\mu<2\pi$, division by the two cosine factors gives a strictly increasing sum $\mu\tan(\mu/2)+\nu\tanh(\nu/2)$, from $-\infty$ to a positive value. The first derivative contribution has the sign of $\mu+\sin\mu$. This eigenvalue is the first. Any two-dimensional subspace contains a vector orthogonal to $\sin(\pi z)$, of quotient at least $(4\pi^2+t)^2/t$, above our root.
+
+For every $1\le t\le69$, \texttt{trig.py} proposes endpoints in $10<x<36$ and checks opposite determinant signs by integer arithmetic. Each cosine and each frequency times sine, circular or hyperbolic, uses terms $0$ through $31$ with absolute error at most twice the first omitted term. Indeed the squared half-arguments are below $44$, so subsequent term ratios are below $1/2$. Applying $(x+t)^2/t$ to the bracket reproduces the separations independently.
+
+\section{Extending the common branch}
+\begin{theorem}
+No squared radius $t\le20$ can carry vertical velocity at an optimum in any dimension, at any positive budget. For $0<B\le\sqrt{10}$, the sole active squared radius in dimensions two and three is $25$. Thus $N_2(B)=N_3(B)$ on this interval.
+\end{theorem}
+\paragraph{Two rational estimates.}
+For every clamped $f$ of unit $L^2$ norm,
+\[
+ R=\|f''\|_2^2>500,\qquad E_{160}(f)>185.7.
+\]
+Here is a short joint certificate. In the orthonormal sine basis let $a_n$ be the coefficients. By the two derivative traces, $a_1=-\sum_{n\ge3,\ n\text{ odd}}na_n$. Set $p=9.8696<\pi^2$, $D_n=p^2n^4+Apn^2-C$ for $(A,C)=(0,500)$ or $(320,4112)$. In each case $D_1<0<D_2$. Direct rational arithmetic gives
+\[
+ -D_1\left(\sum_{n=3,5,\ldots,15}\frac{n^2}{D_n}+
+ \frac1{32(p^2-500/17^4)}\right)<0.999.
+\]
+For $n\ge17$ one has $Apn^2-C\ge-500$ in both cases, so the summand is bounded by $(p^2-500/17^4)^{-1}/(n^2-1)$, whose odd tail telescopes. Cauchy--Schwarz gives $\sum D_na_n^2>0$. Parseval proves both estimates. The accompanying \texttt{check\_onset.py} verifies the two rational inequalities.
+
+For $t<25$,
+\[
+ E_t(f)-E_{25}(f)=(25-t)\left(R/(25t)-1\right).
+\]
+Thus $t\le20$ costs strictly more for every profile than using $25$, which is always available. This excludes these radii independently of the weight in any first-variation test. In particular $20$ cannot cause a first strict departure between dimensions two and three.
+
+\paragraph{Weighted comparison.}
+The only remaining two-square radii are $25$ and integers $t\ge26$, since $21,22,23,24$ are not sums of two squares. Minimize on $25$ alone and denote the normalized optimal variance by $q$. Strict convexity and reflection symmetry imply $q(1-z)=q(z)$. By the zero-extension Green function bound from the single-radius analysis, $q\le1/20$. Indeed $f$ is the convolution of $5f-f''/5$ with $e^{-5|z|}/2$ and the squared norms of these factors are $E_{25}(f)$ and $1/20$. For $B^2\le10$ the first-variation weight $w=(1+B^2 q/2)^{-2}$ obeys
+\[
+ 16/25\le w\le1.
+\]
+It suffices to exclude any radius $t\ge26$ whose minimum weighted quotient $E_t(f)/\int wf^2$ is no larger than that at $25$.
+
+Write $\lambda=\min E_{25}(f)$ over unit profiles and $\phi$ for a unit first eigenfunction. The trial $z^2(1-z)^2$ gives $\lambda\le69.16$. A competing weighted minimizer $f$ may be taken of unit norm and definite reflection parity by compactness and symmetry. It obeys
+\[
+ E_t(f)\le \lambda\frac{\int wf^2}{\int w\phi^2}\le69.16\cdot25/16<109,
+ \qquad E_t(f)\le E_{25}(f).
+\]
+The second inequality uses the same $f$ as a test at $25$, hence $R\ge25t$. Consequently $t\le76$, since $E_t\ge t+25+2\pi^2$. Both $f$ and $\phi$ must be symmetric, since antisymmetric functions have only even sine indices and $E_t\ge16\pi^2$ there. On the symmetric subspace the second eigenvalue at $25$ is at least $(9\pi^2+25)^2/25$ by min--max on functions orthogonal to $\sin(\pi z)$. Thus for $s=(1-\langle f,\phi\rangle^2)^{1/2}$,
+\[
+ E_{25}(f)\ge\lambda+440s^2.
+\]
+For real unit profiles one has $\tfrac12\int|f^2-\phi^2|\le s$ by factoring the difference of squares and using Cauchy--Schwarz. Competition therefore implies
+\[
+ E_t(f)-\lambda\le\lambda\frac{\sup w-\inf w}{\inf w}s\le69.16\cdot(9/16)s<39s
+\]
+when $s>0$, and gives a nonpositive upper bound when $s=0$.
+
+Take $\beta=1/2$ for $26\le t\le43$ and $\beta=1/5$ for $44\le t\le76$. In either case $t^{-1}-\beta/25-(1-\beta)/160\ge0$. Subtract $\beta E_{25}+(1-\beta)E_{160}$ from $E_t$ and apply $R\ge25t$ to that nonnegative curvature coefficient. This gives
+\[
+ E_t(f)-\lambda\ge440\beta s^2+
+ (1-\beta)\left[(1-25/160)t+25.7+25-69.16\right].
+\]
+The right side is at least $220s^2+1.73$ in the first range and $88s^2+14$ in the second. Both exceed $39s$ for every real $s$. This contradiction proves the theorem by the first-variation criterion.\hfill$\square$
+\section{Strict inequalities at finite budgets}
+\begin{theorem}[Computer-assisted comparison]
+In each row, $N_d(B)\le U<L\le N_{d+1}(B)$. The last column gives the squared frequencies of the larger-dimensional trial where only one or two are needed.
+\[
+\begin{array}{rrrrl}
+\toprule
+d & B & U & L & t\\
+\midrule
+2&13.29&1.7757819388&1.7757819405&25,26\\
+2&14&1.834571&1.834683&26\\
+2&100&11.050275&11.056287&\text{multiple}\\
+2&1000&271.663534&271.720966&\text{multiple}\\
+3&8&1.359067&1.359298&24\\
+4&4&1.107090&1.107099&23\\
+\bottomrule
+\end{array}
+\]
+The first departure $\beta_*=\inf\{B>0:N_3(B)>N_2(B)\}$ satisfies
+$\sqrt{10}\le\beta_*<13.29$, with equality of the two optima at $\beta_*$.
+\end{theorem}
+The last assertion follows from Theorem~2 and continuity, since strict separation persists in a neighborhood. No assumption of monotone separation is needed. There is no claim that all three adjacent inequalities are strict at a common budget.
+
+\paragraph{Primal certificate.}
+We describe the finite proof and its integer implementation. The method refines an \href{https://github.com/blakestone-x/math/blob/4668a0337051f0dc1f555beee1e22d65051df8c0/transport-extensions/finite/proof.md}{earlier Hermite bound} by retaining the actual frequency sets in small dimension. Data for $B=13.29$ are in \texttt{onset/}, those for $14,8,4$ in \texttt{gaps/}, and the remaining data in the manuscript directory. For each lower bound, interpolate the given values and slopes on the half domain with cubic Hermite polynomials $f_i$, reflect evenly and check clamped endpoints and zero midpoint slopes. Use the explicit integer vectors in each witness. At $13.29$ these are $(5,0)$ and $(5,1)$. The three single-frequency examples use $(1,5)$, $(4,2,2)$ and $(1,2,3,3)$. None of their squared lengths is available one dimension lower.
+
+Round the sum $\sum_i E_{t_i}(f_i)$ upwards to $\bar E$ using exact polynomial integrals. By (1), $F=1+b\sum_i f_i^2/\bar E$ gives a lower bound $(\int 1/F)^{-1}$. On each subcell let $m,v$ be its mean and variance and $\ell$ the smallest degree-six Bernstein coefficient. The code checks $\ell>0$. Since the Bernstein basis is a positive partition of unity,
+\[
+ \frac1F=\frac1m-\frac{F-m}{m^2}+\frac{(F-m)^2}{Fm^2}
+ \quad\Longrightarrow\quad
+ \operatorname{mean}(1/F)\le\frac1m+\frac{v}{\ell m^2}.
+\]
+Round upwards, weight by cell lengths and invert. The witness need not solve any optimality equation.
+
+\paragraph{Dual certificate.}
+For any positive step function $g$ satisfying $\int g^2 f^2\le E_t(f)$ for all clamped profiles and admissible squared radii in the smaller dimension, (1) and Cauchy--Schwarz imply
+\[
+ N_d(B)\le \frac{\int g^2+b}{(\int g)^2}.
+\]
+Choose symmetric $g$ by rounded scaled reciprocal cell means of a trial conductivity. These trials can use arbitrary frequencies. The \texttt{all} files are used solely for dual tests. Above $\max g^2$ the mass term suffices. Below it test every admissible $t$, individually or by the following interval test. To cover $a\le t\le c$ check at each endpoint the form
+\[
+ \int_0^1 \big[(f'')^2+2t(f')^2+(\gamma t^2-tg^2)f^2\big]\ge0,
+ \qquad\gamma=\frac{4ac}{(a+c)^2}.
+\]
+Linear interpolation is enough since
+$t^2-\gamma((a+c)t-ac)=(t-2ac/(a+c))^2$.
+Split failed blocks recursively. At a singleton $\gamma=1$.
+
+On each cell of length $h$, change to unit coordinates and remove $h^{-3}$. Lower the slope and mass coefficients to $2A,C$ by rounding $\min(1,th^2)$ and $\min(1,(\gamma t^2-tg^2)h^4)$ downwards for $A,C$. Write $f=p+r$ with $p$ the cubic interpolant of both endpoint jets. Then $\int p''r''=0$ by integration by parts and $\|r''\|^2\ge\pi^4\|r\|^2$ by two Poincar\'e inequalities. The cross term is $2\langle Cp-2Ap'',r\rangle$. Check $H=81+\min(C,0)>0$. Completing the square in $r$ gives a lower bound on the cell form of
+\[
+ (1-8A^2/H)\|p''\|^2+2A\|p'\|^2+(C-2C^2/H)\|p\|^2 .
+\]
+Restore the length factor. Floor the three coefficients after common positive scaling. Each Gram matrix is positive semidefinite, so these changes give lower bounds.
+
+Eliminate consecutive value and slope pairs from the clamped end by Schur complements. Require positive definite eliminated pivots. Flooring each independent outgoing entry and subtracting one extra unit per diagonal gives a lower matrix by diagonal dominance of the error. A positive semidefinite outgoing block suffices if the remaining original mass terms are nonnegative. Otherwise continue to the midpoint, where both remaining diagonals must be nonnegative. Adding the reflected half cancels the mixed term because the slope reverses. This proves the form inequality also for nonsymmetric profiles.
+
+\paragraph{Finite checks and reproducibility.}
+The exact checks in \texttt{onset/check.py}, \texttt{gaps/gaps.py} and \texttt{verify.py} give the displayed outward-rounded endpoints with no failed singleton tests. They cover respectively 22 radii, then 23, 80 and 83 squared frequencies, then all integer radii up to 304 and 13,291. The latter two computations also cover all positive integer squared radii through 92,821 and 176,692,967 for the common upper bounds below. The analytic tail test covers everything beyond each cutoff. This completes the computer-assisted proof.\hfill$\square$
+
+\[
+\begin{array}{rcc}
+\toprule
+d& N_d(100) & N_d(1000)\\
+\midrule
+2 &[11.050186,11.050275]&[271.652915,271.663534]\\
+3 &[11.056287,11.056965]&[271.720966,271.758971]\\
+\ge4 &[11.056369,11.056965]&[271.726982,271.758971]\\
+\bottomrule
+\end{array}
+\]
+Independent implementations use Bernstein products or exact quadrature for the primal estimates, scalar pivots for the dual checks and alternative coverings of the frequency range. The $13.29$ recheck even uses a different step function, giving $N_2\le1.775781930664$ and $N_3\ge1.775781940576$. File formats, rounding scales, exact transcripts and reproduction commands are in the accompanying README files. All checks are internal and use ordinary integer arithmetic, without a formal proof assistant.
+
+\paragraph{What remains open.}
+The upper bound on $\beta_*$ comes from a design using $t=26$. Proving the first crossing would require excluding all earlier improvements, including other radii. At the larger budgets the enclosures overlap for dimensions three and four. A small strict gap under these periodicity constraints says little about the utility of changing the geometry of a physical device.
+\end{document}

@@ -39,6 +39,15 @@ The ten investigations include the covering extensions reported below. They do n
 
 [Prior work and verification](notes/Explicit-Edit-Codes-2026-12-12.md) · [Project index](explicit-edit-codes/README.md). En Gad already gave the fixed-parameter explicit leading coefficient. These extensions await external review. Optimal redundancy and systematic encoding remain open here.
 
+## [Dimension dependence of stochastic heat flux · 12 December 2026](notes/Dimension-2026-12-12.md)
+
+| Question | Proposed result | Verification |
+|---|---|---|
+| First strict gain from 2D to 3D | Infimum in $[\sqrt{10},13.29)$ | [Paper](stochastic-wall-transport/dimension/Dimension.pdf) · [Two implementations](stochastic-wall-transport/dimension/onset/independent.md) |
+| Can higher dimensions help? | Gains from 3 to 4 at budget 8 and 4 to 5 at budget 4. Equality from 5 onward for every budget. | [Separate exact checks](stochastic-wall-transport/dimension/gaps/gap_crosscheck.md) |
+
+Internal computer-assisted proofs for fixed horizontal periods. The exact first transition remains open.
+
 ## [Stochastic heat and weighted covering extensions · 12 December 2026](notes/Stochastic-heat-2026-12-12.md)
 
 | Problem | Proposed result | Review material |

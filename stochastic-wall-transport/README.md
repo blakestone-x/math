@@ -29,6 +29,7 @@ The same proof gives a formula for arbitrary bulk amplitude. Fixed decay exponen
 | Maximum flux, resolution limit and number of scales | [Main paper](paper/Heat-Transport.pdf) · [Source](paper/Heat-Transport.tex) · [Experiments](heat/heat-notes.md) |
 | Convergence of the next bounded term | [Supplement](paper/Splicing.pdf) · [Source](paper/Splicing.tex) · [Symbolic integrals](paper/check_splicing.py) |
 | Classification of exact optimizers and independent drivers | [Paper](../transport-extensions/rank/Noise-Rank.pdf) · [Source](../transport-extensions/rank/Noise-Rank.tex) |
+| When an extra dimension increases optimal flux | [Dimension theorem](dimension/Dimension.pdf) · [Proof and integer checks](dimension/README.md) |
 | Quantitative enclosures at two finite budgets | [Proof and reproduction](../transport-extensions/finite/README.md) · [Verifier](../transport-extensions/finite/check.py) · [Second elimination](../transport-extensions/finite/audit_dual.py) |
 
 The [passive model](https://arxiv.org/pdf/2611.41078) gives an effective conductivity $I+\frac12\sum_j u_j\otimes u_j$. A vertical trial temperature lowers the general fixed-shape upper exponent in Corollary 1.1 from $2/3$ to $1/2$ under its derivative summability, including nonzero mixed covariance.
