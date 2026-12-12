@@ -1,0 +1,2 @@
+# Independent internal audit
+The four frozen artifact hashes matched. A separate split enumeration recovered the 12 marked and 260 low inactive-pair labels and every mode. The referee rederived the common-diameter coordinates, signs, four width orders, rank clips, interval resets, circle signs, and two-distinct-double coverage. A cold optimized C++20 replay on modes 6–9 matched the committed receipt, with no open leaves.
