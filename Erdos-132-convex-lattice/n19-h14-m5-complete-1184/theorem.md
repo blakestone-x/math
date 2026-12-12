@@ -1,0 +1,9 @@
+# Five diameter pairs are impossible at hull fourteen
+
+**Theorem.** Every set of nineteen distinct planar points with fourteen strict convex-hull vertices and at most five diameter pairs determines two distinct positive distances, each occurring on at most nineteen pairs. In particular a 19-point counterexample to [Erdős–Pach #132](https://www.erdosproblems.com/latex/132) with fourteen hull vertices requires at least six diameter pairs.
+
+[Batch 1109](../n19-h14-m4-complete-1109/theorem.md) excludes at most four diameter pairs. For five pairs, [batch 1133](../n19-h14-m5-eight-paths-complete-1133/theorem.md) excludes at most eight active endpoints and [batch 1166](../n19-h14-m5-ten-matching-complete-1166/theorem.md) excludes ten. Exactly nine endpoints therefore remain, comprising one two-edge path and three single edges. The necessary diameter constraints give 445 dihedral types of that form. We exclude all 445.
+
+The [inherited geometric filters](../n19-h14-m5-eight-paths-complete-1133/theorem.md) give 15,019,191 raw masks. Simultaneous spoke caps remove 4,384,076 masks. Grouped propagation takes 10,147,410 visits and leaves 1,238,065 rows, representing 677,567 distinct terminal masks within types. Of these, 377 have a certified disjoint nine-cycle. All ten chambers close for the other 677,190 masks, with 74,688,550 first-pass visits and 284,534 visits across 52 retried masks. No cutoff remains.
+
+Run `python3 audit.py . --recount` for a fresh independent census, `python3 filter-receipt.py analytic.txt` for cap accounting, and `python3 verify-filtered.py` for full exact replay. Use comma-separated type IDs with `--indices` to shard the replay. Incomplete old group-only traces were discarded, not counted as closures. Cases with at least six diameter pairs, and the unrestricted 19-point case, remain open.
