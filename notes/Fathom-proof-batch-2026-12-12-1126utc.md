@@ -1,0 +1,7 @@
+# Fathom proof batch 1126: packed matrices across the whole shape range
+
+The [main theorem](../A261781-A120733/packed-matrix-uniform-1126/theorem.md) gives a relative asymptotic for the fraction of nonnegative-integer matrices with no empty rows, conditional on having no empty columns. Orienting the smaller dimension as rows, it is uniform over all shapes, even where full coverage is exponentially rare. The theorem also gives a uniform equivalent for OEIS A261781 with a free column count: the usual coupon-collector limit survives, but the single-unit-per-row boundary has a nontrivial factor of $1/\sqrt{2}$. The [explicit saddle formulas](../A261781-A120733/packed-matrix-uniform-1126/saddles.md) include both fixed dimensions and bounded deficits.
+
+The [marked companion](../A261781-A120733/packed-matrix-uniform-1126/joint.md) gives the joint row and column counts to relative order 1/n. Their covariance tends to **+1/8** for general nonnegative entries and **−1/8** for binary entries. Both pairs nevertheless have an independent bivariate Gaussian limit after normalization. Prior unmarked asymptotics and the existing fixed-column recurrence and leading terms are credited; these are uniform and marked extensions, not a new claim on the earlier Left to Solve proof.
+
+The two replays cross-check canonical OEIS values, literal matrices, independent exact formulas, and numerical diagnostics in the moving ranges.
