@@ -1,0 +1,2 @@
+# Independent internal audit
+The dependency check confirms that batch 1324 assumes exactly seven diameter endpoints without a hull-size restriction. Both endpoints of the necessary inactive second-length pair are farthest sites from one another and are therefore strict hull vertices. Batches 1610 and 1629 have the stated hull-mark hypotheses and the internally audited interval packets exhaust all marked-pair labels. This validates the at-most-seven bound, not the exclusion of seven or fewer marks.
