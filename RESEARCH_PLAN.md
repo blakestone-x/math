@@ -2,6 +2,10 @@
 
 The first two targets from the previous queue that now have complete answers in their stated scope are the ten-cycle line-graph maximum and Krizek's three-prime fixed-point problem. The ordinary Eulerian matrix square now has an [all-degree proof proposal](Eulerian-matrix-powers/all-degrees/README.md). Sun's prime-circle existence conjecture has an exact answer for all integer moduli. Queue item 2 now has a complete four-prime exclusion for every exponent and prime base. Queue item 6 is solved over all odd finite fields for every quadratic of degree two. The mixed-quadratic case in characteristic two also has a uniform construction and count. Queue item 3 now has an all-row proof at fixed exponent three. The [general binary proof](Sun-binary-quadratics/README.md) settles the remaining pure quadratics. The [scoreboard](SCOREBOARD.md) links each proof and its source.
 
+## Derangement limits and extremal graphs · 12 December 2026
+
+[The latest manuscripts](notes/Derangement-limits-and-graph-theorems-2026-12-12.md) give the full interval for Vatter's attainable-values question. The separate characterization of convergence remains open here. A more focused next question asks whether a proper finitely based class with a rational generating function can have a transcendental derangement limit. For graph facets the new [series-parallel argument](Series-parallel-facets/README.md) gives the exact maxima for networks without a $K_4$ minor. The general upper bound would need a way to handle blocks outside that class.
+
 ## Complete questions · 12 December 2026
 
 [Checkpoint 06](notes/Big-Math-Research-2026-12-12-06.md) gives proposed resolutions of Nathanson 15–16, Shankar 9.1, 9.2, 9.4 and 9.5, and four permutation questions. Start from the [sixth-term digits](Greedy-Bh/sixth/digits.txt) to test strict increase of the seventh term as the order changes. Verify multiplicity bounds anew. At three letters the main remaining precise conjecture is Shankar 9.3 on descent log-concavity for the $321$-avoiding class. The negative moment certificate addresses another statistic.

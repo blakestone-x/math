@@ -2,6 +2,20 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## [Attainable limits and graph theorems · 12 December 2026](notes/Derangement-limits-and-graph-theorems-2026-12-12.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Vatter, after 4.3](Derangement-limits/proof.pdf) | All of $[0,1]$ at one algebraic growth rate. | [Construction](Derangement-limits/README.md) allows infinite bases. Rational limits also admit finite bases. |
+| [Graffiti.pc 302](graffiti-pc-302/proof.pdf) | False. Unbounded gap, sharp supremum ratio two. | [22-vertex example](graffiti-pc-302/README.md) with exact total domination. |
+| [Graffiti.pc 412d](graffiti-pc-412d/proof.pdf) | True, including disconnected bipartite graphs without isolates. | [Matching and forest proof](graffiti-pc-412d/README.md), 53,509 labeled cases. |
+| [Graffiti.pc 304 and 305](graffiti-pc-304-305/proof.pdf) | True on the nonempty domain. All floor exceptions in 305 classified. | [Complete-graph convention](graffiti-pc-304-305/README.md). Ji Qa has a prior candidate for 304. |
+| [A360409](Bicyclic-minimum/proof.pdf) | Exact minimum at $n+1$ edges. | [All equality cases](Bicyclic-minimum/README.md), direct enumeration through order nine. |
+| [Series-parallel graphs](Series-parallel-facets/proof.pdf) | Exact facet maxima and equality cases. | [No $K_4$ minor](Series-parallel-facets/README.md), 320 types through order seven. |
+| [A386381 and A402435](A402435/proof.pdf) | Least period $2^{\max(2,h)}$ modulo $2^h$ for the scaled subsequence. | [Section 5](A402435/README.md) extends prior valuation work. |
+
+All entries in this section are AI-assisted proof proposals pending external review.
+
 ## [Sharper first dimensional departure · 12 December 2026](notes/Dimension-onset-132879-2026-12-12.md)
 
 | Question | Result and scope | Verification or remaining gap |

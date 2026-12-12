@@ -2,6 +2,16 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [Every limiting derangement proportion](notes/Derangement-limits-and-graph-theorems-2026-12-12.md)
+
+**Which fractions of permutations can have no fixed points in the limit?** Every real number from zero to one, even with one algebraic exponential growth rate shared by all the constructed classes. The [proof](Derangement-limits/proof.pdf) answers the achievability question after Vatter's Question 4.3. [Construction, rational examples and checks](Derangement-limits/README.md)
+
+- **Total domination.** [Graffiti.pc 302 fails by an unbounded amount](graffiti-pc-302/README.md). [412d holds for bipartite graphs without isolates](graffiti-pc-412d/README.md). [304 and 305](graffiti-pc-304-305/README.md) hold whenever the complement contains an edge.
+- **Symmetric edge polytopes.** [Unique bicyclic minimum](Bicyclic-minimum/README.md) and [exact series-parallel maxima](Series-parallel-facets/README.md) with every equality case.
+- **Kurkov's diagonal.** [Exact least periods](A402435/README.md) for scaled even terms modulo every power of two, extending the known valuation result.
+
+[Seven AI-assisted manuscripts, primary sources, prior claims and verification](notes/Derangement-limits-and-graph-theorems-2026-12-12.md) · External review pending.
+
 ### 12 December 2026 · [A sharper certified dimensional departure](notes/Dimension-onset-132879-2026-12-12.md)
 
 A corrected standalone exact certificate proves $N_2(13.2879)<N_3(13.2879)$, narrowing the first-departure bracket to $[\sqrt{10},13.2879)$. A fresh adversarial review caught a cell-coordinate defect in the first private verifier before publication. The [final verifier](stochastic-wall-transport/dimension/onset-132879/verify.py), [two corrected reviews](stochastic-wall-transport/dimension/onset-132879/final-objection-synthesis.md) and byte-reproduced integer witnesses support the revised result. External review is pending.
