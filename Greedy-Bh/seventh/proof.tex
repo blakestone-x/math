@@ -1,0 +1,289 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Where the seventh greedy Sidon term decreases},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Number theory}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+
+\newcommand{\g}{\gamma}
+\begin{document}
+\sect{Greedy $B_h$-sets \enspace / \enspace A negative answer}{Where the seventh greedy Sidon term decreases}
+Start with zero. Repeatedly append the least larger integer for which distinct
+multisets of $h$ elements still have different sums. Repetitions are allowed.
+Write $\g_k(h)$ for the $k$th \emph{positive} term. Nathanson and O'Bryant
+[NO, p.~3] ask whether $\g_k(h)<\g_k(h+1)$ for every $k\ge2$ and $h\ge1$.
+O'Bryant [O, \S7] repeats the question. We give a counterexample and determine
+every decrease at index seven.
+
+\boxtext{\textbf{Theorem.} Put $S=\{1,5,11,15,21\}$. There is a strict decrease
+$\g_7(h)>\g_7(h+1)$ exactly when
+\[
+ h\ge245,\qquad h\bmod 30\in S,\qquad h\notin\{255,275\}.
+\]
+All other steps are strictly increasing. The first decrease has size
+$18\,415\,540\,476$. The decreases have natural density $1/6$.}
+
+\begin{center}
+\begin{tabular}{r@{\qquad}r@{\qquad}r}
+\toprule
+Order $h$ & Sixth positive term & Seventh positive term \\
+\midrule
+244&155\,847\,705\,527&14\,245\,232\,861\,549\\
+245&158\,536\,544\,509&\textbf{14\,981\,306\,408\,989}\\
+246&161\,919\,506\,030&\textbf{14\,962\,890\,868\,513}\\
+247&165\,809\,035\,608&15\,320\,543\,666\,591\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{The formula behind the reversal}
+For $h\ge92$ the answer is a degree-six quasipolynomial of least period 300.
+For $r=h\bmod300$, read row $r$ of the accompanying
+\href{https://github.com/blakestone-x/math/blob/main/Greedy-Bh/seventh/formula/polynomials.txt}{coefficient table}.
+Its seven entries after $r$ are $c_6,\ldots,c_0$, with
+\[
+ 27000\g_7(h)=\sum_{j=0}^6 c_jh^j,\qquad
+ c_6=\begin{cases}1840& h\bmod30\in S,\\1792&\text{otherwise}.\end{cases}
+\]
+For smaller orders use column eight of
+\href{https://github.com/blakestone-x/math/blob/main/Greedy-Bh/seventh/terms.txt}{the direct table},
+which starts with the order. Two different leading terms occur. Along the
+decreases the fraction lost tends to $1-1792/1840=3/115$.
+
+\sub{How to review the result}
+Page 2 proves the finite counterexample using only the definition. It stands
+independently of any formula for earlier terms. Pages 3--5 use the preceding
+fifth- and sixth-term results [G5, G6] to establish the full theorem, including
+the sharp threshold and both exceptions. The calculations use exact integer
+arithmetic. This is an AI-assisted, computer-assisted proof proposal
+for independent scrutiny.
+\newpage
+\sect{01 \enspace / \enspace Finite proof}{Checking the first decrease from scratch}
+Suppose $0,w_1,\ldots,w_s$ have been selected, $1=w_1<\cdots<w_s$.
+For an integer vector $D$ put $P(D)=\sum_i\max(D_i,0)$ and $N(D)=P(-D)$.
+A candidate $x>w_s$ fails exactly when
+\begin{equation}
+ m x=D\cdot w,\qquad 1\le m\le h,\qquad P(D)\le h,\quad N(D)\le h-m .
+ \label{eq:collision}
+\end{equation}
+Indeed, after canceling common copies of $x$ from two equal sums, the
+multiplicities cannot agree by the old $B_h$ property. Separate signs to
+go back, padding both sides with zeros. This is the collision criterion
+of [O, \S3]. It makes $hw_s+1$ an admissible upper bound.
+
+\sub{Verifying a proposed row}
+At each proposed next term $y$, try all $m$ with $my\le hw_s$. Starting
+with residual $my$ and budgets $A=h,B=h-m$, choose each coefficient $d$
+from $-B$ to $A$, from the largest weight down. Subtract $dw_i$ from the
+residual and charge its positive and negative parts to the two budgets.
+At level $i$ a residual outside $[-Bw_i,Aw_i]$ is impossible. At $i=1$
+this interval test is exact. The program \texttt{verify.cpp} finds no
+representation at any proposed term.
+
+It remains to exclude every $w_s<x<y$. Expand both integers by successive
+Euclidean division in decreasing weights. At the first different digit the
+one for $x$ is smaller. This gives at most $s$ boxes of integer digits, using
+$1$ as the lower bound on the top digit and
+$0\le d_i\le\lfloor(w_{i+1}-1)/w_i\rfloor$ below it. Extra digit strings
+are harmless. For any box $L\le d\le U$, it suffices to exhibit $m$ and
+a vector $v$ with
+\[
+ v\cdot w=0,\qquad P(mU+v)\le h,\qquad N(mL+v)\le h-m .
+\]
+Then $D=md+v$ certifies every point by monotonicity of the two costs.
+Expand each higher weight in the smaller ones and subtract that weight
+to get a relation. Try linear combinations with multipliers from $-9$ to
+$9$. Every retained relation is checked by dot product. A box unresolved by
+one relation is bisected into integer boxes, or discarded if its minimum
+already reaches $y$. An unresolved singleton below $y$ fails the check.
+No completeness assumption on the multipliers enters this argument.
+
+\sub{Reproduction}
+The checker certifies all $246$ rows of \texttt{terms.txt} with $9\,687\,215$
+box visits and compares successive values. Independently, \texttt{prefix.cpp}
+generates the same rows with no proposed terms as inputs. It searches for a
+signed representation at the lower corner that extends to the upper corner,
+trying all possible multiplicities on singletons. Run it with \texttt{--pair}
+to check just the two decisive orders. The separate balanced-digit audit in
+\texttt{audit/} encodes both rows as 24 linear integer problems.
+\newpage
+\sect{02 \enspace / \enspace Infinite progressions}{The proposed term in six weights}
+Now let $h=H+300n$ with $247\le H\le546$ and $n$ a nonnegative integer.
+Write $w=(1,b,u,v,X,Y)$ for the first six positive terms. With
+$t=\lfloor (h+1)/2\rfloor$ and $z=-t$ for odd $h$, $z=t+1$ for even $h$,
+the preceding formulas [NO, G5, G6] are
+\[
+ b=h+1,\quad u=hb+1,\quad v=tu+tb+z,\quad
+ X=Lv+Ku+Jb+I,\quad Y=QX+Rv+Su+Tb+U .
+\]
+Here, for $h=6a+s$ with $0\le s<6$, the coefficients of $X$ are given by
+\begin{center}
+\begin{tabular}{c@{\quad}rrrrrr}
+\toprule
+$s$&0&1&2&3&4&5\\\midrule
+$L-4a$ &0&0&1&2&3&3\\
+$K-a$ &0&1&1&0&0&1\\
+$J-a$ &0&0&0&1&1&1\\
+$I$ &$a+1$&$5a+2$&$a+1$&$5a+3$&$a+2$&$5a+5$\\\bottomrule
+\end{tabular}
+\end{center}
+For the coefficients of $Y$ use the
+\href{https://github.com/blakestone-x/math/blob/main/Greedy-Bh/sixth/digits.txt}{sixth-term table}
+at $H'=22+((h-22)\bmod30)$. Add $(h-H')/30$ times the five slopes
+to the five initial coefficients in that row.
+
+\sub{Six digits with five possible slope vectors}
+Our candidate $Z=qY+rX+\ell v+ku+jb+i$ uses the row $H$ in the
+\href{https://github.com/blakestone-x/math/blob/main/Greedy-Bh/seventh/formula/digits.txt}{seventh-term table}.
+Add $n$ times the last six entries to the first six entries after $H$.
+For example, the row for $247$ gives
+\[
+ (q,r,\ell,k,j,i)=(92,52,123,20,96,23)+n(112,66,152,22,116,26).
+\]
+The five slope vectors appearing in the table are
+\begin{align*}
+ &(112,66,152,22,116,106), &&(112,66,152,22,116,26),\\
+ &(112,66,152,106,22,116), &&(112,66,152,106,116,26),\\
+ &(115,80,175,105,5,0). &&
+\end{align*}
+The last occurs on the five classes in $S$ modulo 30. Since
+$Y=(8/45)h^5+O(h^4)$, the slopes of $q$ explain the two leading coefficients.
+
+\lead{Digit checks}On each progression, each weight is a polynomial in $n$,
+of degree zero through five in order. The candidate has degree at most six.
+In \texttt{formula/arithmetic.py} we check the digits are nonnegative and each
+lower subtotal is strictly smaller than the next weight, so the digits are
+canonical. We also check $Z>Y$ and $2Z<hY<3Z$. Each polynomial positivity
+check uses nonnegative coefficients in the basis $\binom n j$ with positive
+constant, obtained by forward differences at zero.
+
+\newpage
+\sect{03 \enspace / \enspace Minimality}{Excluding every smaller candidate}
+For $Y<x<Z$, divide successively as before. The top digit $q'$ is at least one.
+The five lower digits $d$ in increasing weight order lie between zero and
+$(h,h,t,L,Q)$ by the displayed expansions and the lower-term bounds from
+[G5, G6]. Partition by the first digit smaller than the corresponding digit
+of $Z$, fixing earlier digits. Each part is a box with affine integer endpoints.
+
+\lead{Relations}The following columns have dot product zero with $w$.
+\[
+ \begin{pmatrix}
+ b&1&z&I&U\\
+ -1&h&t&J&T\\
+ 0&-1&t&K&S\\
+ 0&0&-1&L&R\\
+ 0&0&0&-1&Q\\
+ 0&0&0&0&-1
+ \end{pmatrix}
+\]
+Take $m=1,2$. Multiply the columns by integers in the respective ranges
+$[-8,8]$, $[-7,6]$, $[-6,4]$, $[-4,3]$, $[-4,m]$ and add. Denote the result by
+$(v_0+nv_1,-f)$. The top coefficient $mq'-f$ is nonnegative.
+For the entire range $q'<q$ we may therefore test just $q'=q-1$.
+In the other boxes $q'=q$. To forbid $x$ it suffices that some choice gives
+\begin{equation}
+ P(md+v_0+nv_1)\le h-mq'+f,\qquad N(md+v_0+nv_1)\le h-m.
+\end{equation}
+
+\sub{A finite check uniform in the unbounded parameter}
+The program \texttt{formula/cover.cpp} first tries the two extreme corners,
+as on page 2, testing constant and slope separately. This suffices because
+$P(a+nb)\le P(a)+nP(b)$ and likewise for $N$. It may drop translations
+at any point. If none certifies the box outright, split a digit at an integer
+affine cut into the ranges through the cut and from the cut plus one.
+After the slopes of corresponding endpoints differ by at most five, use
+the following test on the remaining translations.
+
+A missed point must violate at least one signed subset inequality per
+translation. Indeed, $P$ and $N$ are maxima of positive and negated subset
+sums. The maximizing subset may include all terms known nonnegative
+throughout the box and omit the nonpositive ones in the chosen sign.
+Both budgets are nonnegative. Enumerate each possible violating subset,
+raising the right side by one for strict integer violation. Omit an inequality
+if the extreme corner cannot reach it for any $n\ge0$.
+
+Choose one violation per translation, pruning as soon as the current system
+is contradictory. Write rows as $a\cdot d\le b+cn$. Eliminate a digit by
+pairing every lower bound with every upper bound using positive integer
+multipliers. For a common divisor $g>0$ of the left coefficients, divide those
+coefficients by $g$ and replace the right side by
+$\lfloor b/g\rfloor+n\lceil c/g\rceil$. This is valid since the new left
+side is integral. A row $0\le b+cn$ with $b<0,c\le0$ proves impossibility.
+All branches close. The recorded run visits $24\,475\,428$ boxes, sending
+$1\,022\,341$ to the subset test. This proves minimality subject to admissibility.
+\newpage
+\sect{04 \enspace / \enspace Admissibility}{Why the proposed term survives}
+At $Z$ the only possible multiplicities are $m=1,2$ by page 3. We exclude
+them without restricting the list of allowed relations. For a representation
+of $mZ$, every subset of the signed coefficients must sum to a number in
+$[m-h,h]$, and these inequalities suffice by taking the positive and negative
+parts. Maintain all such inequalities among the coefficients already chosen.
+
+\lead{Finite recursion}Take coefficients in decreasing weight order.
+With current residual $R_0$, weight $g$ of degree $j\ge1$ and next smaller
+weight $g'$ of degree $j-1$, the next coefficient $D$ must satisfy
+\[
+ |R_0-Dg|\le hg'.
+\]
+The residual has degree at most $j+1$. Choose $s$ canceling degree $j+1$
+in $R_0-sng$. The program verifies integrality of $s$ at every step.
+At each particular $n$ the integer $c=D-sn$ is bounded below and above by
+\[
+ \frac{R_0-sng-hg'}{g}\quad\text{and}\quad
+ \frac{R_0-sng+hg'}{g}.
+\]
+In the binomial basis all coefficients of $g$ through degree $j$ are
+positive. Each ratio is a weighted average of the corresponding coefficient
+ratios. Take the ceiling of the smallest lower ratio and the floor of the
+largest upper ratio. For each integer $c$ in that range, intersect the allowed
+integer interval for $n$ with all new subset bounds, which are affine.
+Then subtract $(c+sn)g$ and continue. At weight one the remaining coefficient
+is forced. No interval survives the $37\,560$ and $23\,705$ branch choices
+for $m=1$ and $2$ respectively. The test permits a different $c$ for each $n$.
+
+One copy really can miss an obstruction. On $h=247+300n$ the same check
+finds no one-copy representation for $Z-1$, whereas
+\[
+ 2(Z-1)=w\cdot\big((27,-40,-60,34,-27,185)+n(32,-48,-76,44,-28,224)\big).
+\]
+The two costs are $246+300n$ and $127+152n$, both within their budgets.
+
+\sub{Period and sign}
+Seven evaluations determine each polynomial exactly. The $h^5$ coefficient
+has no nonzero shift modulo 300 preserving all rows. Any other eventual
+period would induce such a shift unless divisible by 300, by polynomial
+identity on common progressions. The last exception is $h=91$, where the
+formula gives $40\,367\,109\,492$ against $40\,331\,906\,156$. The same
+identity argument precludes an earlier threshold. Direct comparison through
+$546\to547$ and positive binomial-basis tests on the predicted signed
+differences at $h=H+300+300n$ give exactly the stated decreases.\hfill$\square$
+
+{\footnotesize
+\textbf{[NO]} M. Nathanson and K. O'Bryant,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL27/OBryant2/obryant4.pdf}{\emph{The fourth positive element in the greedy $B_h$-set}}, J. Integer Seq. 27 (2024), 24.7.3.\\
+\textbf{[O]} K. O'Bryant, \href{https://doi.org/10.37236/12977}{\emph{Bounds for Greedy $B_h$-Sets}}, Electron. J. Combin. 32(2), P2.39 (2025).\\
+\textbf{[G5, G6]} Blake Stone math project,
+\href{https://github.com/blakestone-x/math/tree/main/Greedy-Bh}{fifth- and sixth-term manuscripts and verification programs}.}
+\end{document}

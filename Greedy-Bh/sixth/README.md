@@ -18,7 +18,7 @@ $$
 6,\ 30,\ 124,\ 368,\ 926,\ 2214,\ 4181,\ 8043,\ 13818,\ 23614.
 $$
 
-The least eventual period is $30$. The exceptions to the formula among positive integers are exactly $1,3,4,5,7,9,10$. The sixth term increases strictly with $h$ at every step. The general monotonicity question in [O'Bryant's §7](https://arxiv.org/pdf/2312.10910#page=12) remains outside this result.
+The least eventual period is $30$. The exceptions to the formula among positive integers are exactly $1,3,4,5,7,9,10$. The sixth term increases strictly with $h$ at every step. The [seventh term](../seventh/README.md) answers [O'Bryant's §7](https://arxiv.org/pdf/2312.10910#page=12) negatively. Its first decrease occurs at $245\to246$.
 
 The nonnegative coefficients O'Bryant noted in the lower-index formulas do not persist. At $h\equiv27\bmod30$ the numerator is $16h^5+53h^4-17h^3-57h^2-9h-18$.
 

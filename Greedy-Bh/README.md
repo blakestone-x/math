@@ -1,4 +1,6 @@
-# The fifth and sixth positive terms of greedy $B_h$-sets
+# The fifth, sixth and seventh positive terms of greedy $B_h$-sets
+
+**[The seventh term decreases](seventh/README.md).** The answer to the monotonicity question is negative. The first drop in column seven is $245\to246$. The [full formula](seventh/proof.pdf) has least period 300 and gives every decrease. The [two-row computation](seventh/independent.md) stands independently of earlier formulas. [Geometric explanation](general/README.md) · [Cyclic Sidon sets with generating differences](cyclic/README.md)
 
 **[Sixth-term theorem](sixth/README.md).** The [formula](sixth/proof.pdf) has 30 quintic pieces, least period 30 and sharp threshold 11. It answers the remaining threshold question in Nathanson 16. The [one-class disproof](sixth/threshold.md) can be verified separately from the two full formulas.
 
@@ -47,4 +49,4 @@ The main checker enumerates $h=1,\ldots,5$ directly, verifies the polynomial ide
 
 A separate implementation reconstructs the digits by interpolation and checks all twelve formulas in Z3. It uses positive and negative parts directly and includes every leading digit. The mathematical reduction and the carry lists are shared. This is an implementation cross-check. No formal proof-assistant verification or priority is claimed.
 
-**Next question.** Can the strict increase exhibited by the [sixth term](sixth/README.md) be proved for the seventh, or for every fixed index greater than one?
+**Next question.** Determine the leading coefficients of the eighth term. Use the [seventh-term digits](seventh/formula/digits.txt) and bound the multiplicities of a possible collision afresh.
