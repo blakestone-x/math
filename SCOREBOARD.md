@@ -2,6 +2,15 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## [Wall transport and binary coverings · 12 December 2026](notes/Wall-transport-and-coverings-2026-12-12.md)
+
+| Problem | Proposed result | Evidence |
+|---|---|---|
+| [Stochastic transport](stochastic-wall-transport/README.md) | Sharp leading constant, second term and bandwidth transition | Analytic proof draft, integer enclosures for the boundary variational constant |
+| [Twofold coverings](twofold-cube-coverings/README.md) | General improvement for even lengths from 10 and 17 finite bounds | Analytic proof draft and independent integer calculations |
+
+These entries are separate from the six historical releases.
+
 ## Big Math Research · 12 December 2026
 
 ### [Checkpoint 04 and detailed verification record](notes/Big-Math-Research-2026-12-12-04.md)

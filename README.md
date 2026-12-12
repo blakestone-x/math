@@ -2,6 +2,10 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [Heat transport and binary coverings](notes/Wall-transport-and-coverings-2026-12-12.md)
+
+[Stochastic stirring](stochastic-wall-transport/README.md) gives a proposed sharp flux law with leading coefficient $1/256$ and a correction involving $\log\log B$. [Binary twofold coverings](twofold-cube-coverings/README.md) gives a uniform improvement over Yang’s general lower bound for even lengths from 10 and two exact calculations for lengths 8 to 40. Both are drafts for independent review.
+
 ### 12 December 2026 · [Local transversals, distinct multiples and graph bounds](notes/Big-Math-Research-2026-12-12-04.md)
 
 **Erdős #616.** Two computer-assisted proof proposals give $t(21)=4$ and $t(26)=5$ for arbitrary uniform families. Together with the earlier bounds this gives the [table through rank 30](Erdos-616/README.md). Both results have replayable certificates. [Rank 21](Erdos-616-rank-21/README.md) · [Rank 26](Erdos-616-rank-26/README.md) · [Verifier tests](Erdos-616-rank-26/audit/README.md)

@@ -1,0 +1,430 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16354C}
+\definecolor{teal}{HTML}{006C70}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Sharp heat transport under a covariance gradient budget}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} STOCHASTIC TRANSPORT}
+\fancyhead[R]{\small\sffamily\color{ink} Independent research draft \enspace / \enspace 12 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal} For mathematical review \enspace / \enspace v1}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Nu}{\mathrm{Nu}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[1]{\left\langle #1\right\rangle}
+\newcommand{\ess}{\mathcal E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eff}{\mathcal N}
+\begin{document}
+\noindent{\sffamily\bfseries\color{teal} MATHEMATICAL PHYSICS \quad / \quad VARIATIONAL ANALYSIS}\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink} Sharp heat transport under a covariance gradient budget\par}
+\smallskip
+\noindent{\large Optimal flux, horizontal resolution and the number of active scales}\par
+\medskip
+\noindent{\small AI-generated research manuscript. Internal checks only. No external peer review.}
+\medskip
+
+\noindent\textbf{Abstract.}
+Consider the steady mean equation of white-in-time transport noise in a periodic slab with isothermal plates. We optimize the vertical heat flux over incompressible no-slip spatial modes whose total squared gradient has horizontal-area-normalized integral at most $B^2$. The optimum $\eff(B)$ satisfies
+\[
+ \frac{B}{16\sqrt{\eff(B)}}=\log B-\tfrac12\log\log B+O(1).
+\]
+The proof pairs a sharp weighted inequality at both plates with quadrature pairs of incompressible modes. We derive the full leading crossover under a maximum horizontal wavenumber $K$. Its characteristic scale is $K=B^2/(\log B)^3$. A different constraint, the number of distinct horizontal wavenumber magnitudes, admits a sharp two-term count at the accuracy of the displayed law. We give a description by finitely many active eigenspaces at each fixed budget and a rational enclosure for the constant in the resolution-limited regime.
+
+\section{Question and scope}
+On $\Omega=(\R/2\pi\mathbb Z)^{d-1}\times(0,1)$, $d\ge2$, denote height by $z$, horizontal averaging by $\ip{\cdot}$ and area-normalized integration by $\int_\Omega=\int_0^1\ip{\cdot}\dd z$. Consider a finite family of real smooth vector fields $u_j$ that vanish on both plates, with $\nabla\cdot u_j=0$. Put
+\begin{equation}\label{model}
+ A=I+\tfrac12\sum_j u_j\otimes u_j,\quad
+ \nabla\cdot(A\nabla T)=0,\quad T|_{z=0}=1,\quad T|_{z=1}=0,\quad
+ \Nu=-\ip{e_z\cdot A\nabla T}.
+\end{equation}
+The last expression is constant in height. Define $\eff(B)$ as the supremum of $\Nu$ subject to
+\begin{equation}\label{budget}
+ \sum_j\int_\Omega |\nabla u_j|^2\le B^2 .
+\end{equation}
+All logarithms are natural. Molecular diffusivity, slab height and temperature difference are one. In the white-in-time interpretation the $u_j$ multiply independent standard Brownian drivers. The cost is a spatial covariance gradient budget. Instantaneous white noise has no finite kinetic enstrophy.
+
+Flandoli, Lange and Nobili \cite{fln} derive the parabolic mean equation with precisely this diffusivity and the long-time flux for their passive-scalar setting in $d\ge3$. Subtraction of the steady solution and the energy estimate give exponential $L^2$ convergence by Poincar\'e's inequality. The volume-averaged flux converges in time average by the finite integrated gradient dissipation of the difference. We work directly with \eqref{model}, which also defines a deterministic design problem for $d=2$. The number of modes and their shapes can depend on $B$.
+
+\paragraph{What changes from earlier work.}
+The trace cost and fixed-shape hypothesis of \cite[Definition 1.1 and (1.13)]{fln} differ from \eqref{budget}. Section~\ref{reduction} gives a direct improvement for their fixed-shape case, including mixed covariances. The main optimization is a separate question motivated by that work. Fourth-power normal diffusivity near smooth walls is older \cite{lt}. Multiscale designs also occur in deterministic advection \cite{td,dt,kumar}. Those equations retain an advective term. The stochastic Stokes-coupled model of \cite{fln2} imposes different restrictions on possible covariances. No conclusion here gives a scaling law for a physical turbulent fluid or for buoyancy-driven convection.
+
+\begin{thm}[Optimal transport]\label{main}
+Set $b=B^2/2$, $L=\log b$, $D=L-\log L$ for large $B$. The optimum is attained by a finite smooth family at every $B>0$. As $B\to\infty$,
+\begin{equation}\label{rate}
+ b/\eff(B)=32D^2+O(L),\qquad
+ \eff(B)=\frac{B^2}{256\log^2 B}
+ \left(1+\frac{\log\log B}{\log B}+O\left(\frac1{\log B}\right)\right).
+\end{equation}
+\end{thm}
+The factor $256$ includes two plates and the factor $1/2$ in \eqref{model}. The proof also distinguishes between the largest required frequency (Theorem~\ref{cut}) and how many different frequency magnitudes must be used (Theorem~\ref{count}). A logarithm arises in the energy cost of maintaining nearly linear normal variance in the distance to a wall. A second logarithm arises in the resistance of that profile.
+
+\section{Reduction to one-dimensional profiles}\label{reduction}
+Let $W(z)=\sum_j\ip{(u_j\cdot e_z)^2}$, $R=1/\Nu$. Integration by parts gives $\Nu=\int_\Omega\nabla T\cdot A\nabla T$. Substituting $T+v$ with zero-trace $v$ adds only the nonnegative quadratic term in $\nabla v$. Thus restricting the Dirichlet minimum to functions of height, then minimizing over their negative derivative $h$ of integral one, gives
+\begin{equation}\label{R}
+ \Nu\le\min_{\int h=1}\int_0^1(1+W/2)h^2\dd z
+ =\left(\int_0^1\frac{\dd z}{1+W/2}\right)^{-1}.
+\end{equation}
+Equality holds if $Ae_z=(1+W/2)e_z$ pointwise, since the minimizing height profile solves the equation. The homogeneous flux formula is already present in \cite{fln}. The trial bound holds even with mixed entries and horizontal variation.
+
+\paragraph{Fixed-shape consequence.}
+For $u_j=\mathrm{Pe}\,v_j$ with fixed shapes, smoothness, no slip and incompressibility imply $v_{j,z}=\partial_z v_{j,z}=0$ at the plates, where $v_{j,z}$ denotes the vertical component. Hence $W\le C\,\mathrm{Pe}^2 r^4$, $r=\min(z,1-z)$, also for summably bounded squared $C^2$ norms. Integrating \eqref{R} over $0<z<\mathrm{Pe}^{-1/2}$ gives $\Nu=O(\mathrm{Pe}^{1/2})$ for $\mathrm{Pe}\ge1$, with no mixed-covariance restriction. This improves the general exponent $2/3$ in \cite[Corollary 1.1]{fln} under its regularity assumptions. A pair as below with $w$ proportional to $\mathrm{Pe}\,z^2(1-z)^2$, $k=1$, has resistance comparable to $\mathrm{Pe}^{-1/2}$ by scaling $r$ by $\mathrm{Pe}^{-1/2}$. This recovers sharp order. The constant need not be uniform in the shape.
+
+\paragraph{Fourier cost.}
+Use a real horizontally orthonormal Fourier basis. The zero horizontal frequency of the vertical velocity vanishes by divergence and the boundary conditions. Each vertical coefficient $w$ at a wavevector of length $k>0$ forces a longitudinal coefficient of magnitude $|w'|/k$ in quadrature. The vertical coefficient is clamped, $w=w'=0$ at both endpoints. With $i$ indexing fields and real Fourier coefficients, Parseval implies
+\begin{equation}\label{E}
+ W=\sum_i w_i^2,\quad \sum_i E_{k_i}(w_i)\le B^2,\qquad
+ E_k(w)=\int_0^1 e_k(w)\dd z,\quad e_k(w)=k^{-2}w''^2+2w'^2+k^2w^2.
+\end{equation}
+Tangential components orthogonal to the horizontal wavevector can only increase the cost. Conversely, given a profile $w$ and a horizontal lattice vector $\xi$ of length $k$, put $s=\xi\cdot x$, $e=\xi/k$. Take two separate fields
+\[
+ (-e\,w'\sin(s)/k,\ w\cos(s)),\qquad
+ (e\,w'\cos(s)/k,\ w\sin(s)).
+\]
+Their combined cost is exactly $E_k(w)$, their normal variance is $w^2$, and their mixed covariance vanishes. Thus every finite smooth list realizes equality in \eqref{R}. Repeated frequencies are permitted. Orthogonal changes of the field list preserve covariance and cost and can diagonalize its $L^2$ Gram matrix.
+
+\subsection{Existence and a dual formulation}
+Normalize $q=W/B^2$ and let $C$ be the closed convex hull in $C[0,1]$ of all $w^2$ with $w\in H^2_0(0,1)$, $E_k(w)\le1$, over positive lattice radii $k$. Here $H^2_0$ imposes both clamped traces. The generator set is compact by weak compactness and compact embedding for bounded radii, and by $\|w\|_\infty^2\le2\|w\|_2\|w'\|_2\le\sqrt2/k$ for radii escaping to infinity. Its closed convex hull is compact by finite nets. Each point is a probability barycenter of generators by weak compactness of probability measures on that compact set. Equation \eqref{E} puts every normalized design in $C$ by allocating weights $E_k(w_i)/B^2$ and any leftover weight to zero.
+
+The functional $\int(1+bq)^{-1}$ has a unique minimizer $q_*$ on $C$ by strict convexity. Put $S=(\int(1+bq_*)^{-1})^{-1}$, $h_*=S/(1+bq_*)$ and
+\[
+ \Lambda(h)=\max_{k,E_k(w)\le1}\int_0^1 h^2w^2\dd z.
+\]
+First variation gives $\int h_*^2q_*=\Lambda(h_*)>0$. Every representing probability measure is supported on maximizers. Only finitely many $k$ qualify since $\int h_*^2 w^2\le \|h_*\|_\infty^2/k^2$. Each maximizer has unit energy and satisfies the clamped equation
+\[
+ (\partial_z^2-k^2)^2w=\frac{k^2}{\Lambda(h_*)}h_*^2w.
+\]
+For each radius this linear ODE has a finite-dimensional solution space. Their squares lie in the span of finitely many products of basis functions. Finite-dimensional convexity therefore gives a finite representation of $q_*$, and the ODE with $h_*=S/(1+bq_*)$ bootstraps all its profiles to smoothness. The pairs above attain $S$. The saddle inequalities at $(q_*,h_*)$ give the exact dual
+\[
+ \eff(B)=\min_{h\in L^2,\ \int h=1}\left(\|h\|_2^2+b\Lambda(h)\right).
+\]
+In particular a solution of the restricted problem on a finite radius set is globally optimal if the omitted radii all have Rayleigh quotients at most its multiplier. Only radii up to $S/\sqrt{\Lambda}$ need checking, using the restricted values.
+
+\section{A sharp two-wall estimate and a matching construction}
+\begin{lem}\label{hardy}
+For a clamped profile and $\eta(r)=(1-2r)^2$,
+\[
+ 8\int_0^1\eta(r)^2 w^2/r^2\dd z\le E_k(w).
+\]
+\end{lem}
+\begin{proof}
+On the half-line, the expansion of Whitehead and Doering \cite[Appendix, following (A7)]{wd} at $\nu=2$ yields
+\begin{equation}\label{wd}
+ \int_0^\infty \left[(f''-f)^2-8 f^2/t^2\right]\dd t
+   =\int_0^\infty t^4\left|(\partial_t^2-1)(f/t^2)\right|^2\dd t .
+\end{equation}
+Indeed expand the right side as the square of $f''-4f'/t+(6/t^2-1)f$ and integrate by parts, first for smooth functions compactly supported inside the half-line. The inequality extends to $H^2_0$ by density. Equality forces $(f/t^2)''=f/t^2$ on every interior compact interval by the same approximation. Finite energy leaves only multiples of $t^2e^{-t}$, which give equality by integration.
+
+On each half slab use distance $r$ from its plate. The product $\eta w$ is clamped at both ends of that half and extends by zero. Apply \eqref{wd} after dilation $t=kr$. To avoid using the budget twice, expand the localized energy on the half $I$:
+\begin{align*}
+ E_{k,I}(\eta w)-\int_I\eta^2 e_k(w)
+ &=k^{-2}\int_I(2\eta'^2-4\eta\eta'')w'^2
+   +\int_I(k^{-2}\eta\eta^{(4)}-2\eta\eta'')w^2\\
+ &=-16\int_I\eta w^2\le0 .
+\end{align*}
+Here integrations are in $r$ and the endpoint terms vanish by the two clamped products, using $w=w'=0$ at the plate and $\eta=\eta'=0$ at the midpoint. Summing proves the lemma.
+\end{proof}
+
+Let $H=1/8$, $M=b/L=e^D$. Using $q=W/B^2$ and \eqref{R}, Cauchy--Schwarz on $J_0=\{r\ge1/M\}$ gives
+\begin{equation}\label{cs}
+ bR\ge\int_{J_0}\frac{\dd z}{q+1/b}
+ \ge\frac{(\int_{J_0}\eta/r)^2}{\int_{J_0}(\eta/r)^2(q+1/b)}
+ \ge \frac{(2D+O(1))^2}{H+2/L}=32D^2+O(L).
+\end{equation}
+The final error denotes a one-sided estimate with a bounded multiple of $L$ subtracted.
+
+\paragraph{Construction with consecutive frequencies.}
+For each integer $1\le k\le n$ use the profile
+\[
+ w_k(z)=kz^2(1-z)^2e^{-kz}=k^{-1}(1-z)^2 F(kz),\quad F(t)=t^2e^{-t},
+\]
+and a separate reflected profile, each with its own pair. Before scaling, the total energy $E_n^{\rm tot}$ is $4\log n+O(1)$, since $\int_0^\infty (F''-F)^2=2$ and $E_k(w_k)=2/k+O(k^{-2})$ by dilation and exponential decay. Multiply all profiles by $B/\sqrt{E_n^{\rm tot}}$. On the lower half the unscaled lower-wall variance is $(1-z)^4z\,P_n(z)$, where
+\[
+ P_n(z)=z\sum_{k=1}^n(kz)^2e^{-2kz}.
+\]
+For $1/(2n)\le z\le1/2$, $P_n$ is bounded below by an absolute positive constant. For $z\le1/4$ retain the terms with $kz\in[1/4,1/2]$, and for larger $z$ retain the first term. The mesh error is bounded by $z$ times total variation, and the exponential tail gives
+\[
+ |P_n(z)-1/4|\le C\big[z+(1+(nz)^2)e^{-2nz}\big].
+\]
+The error integrates to $O(1)$ against $\dd z/z$ on this interval. The same is true of the error in $[(1-z)^4P_n(z)]^{-1}$ relative to $4$. Discarding the other plate's contribution on each half bounds the resistance on $r\ge1/(2n)$ by
+\begin{equation}\label{outer}
+ \frac{4E_n^{\rm tot}}{B^2}\big[4\log n+O(1)\big]
+ =\frac{64\log^2 n+O(1+\log n)}{B^2}.
+\end{equation}
+The remaining resistance is at most $1/n$ by molecular diffusion alone. Choosing $n=\lfloor M\rfloor$ and combining with \eqref{cs} proves Theorem~\ref{main}.
+
+\section{A cutoff in horizontal resolution}
+Write $\eff_K(B)$ for the same optimum with every horizontal Fourier radius at most the integer $K\ge1$. Vertical variation is unrestricted. Define
+\begin{equation}\label{const}
+ h_0(y)=\frac1{1+y^2/2},\qquad
+ J=\inf\left\{\int_0^\infty h_0(f(t))\dd t:
+ f(0)=f'(0)=0,\quad \int_0^\infty f''(t)^2\dd t\le1\right\}.
+\end{equation}
+Here $f\in H^2_{\rm loc}([0,\infty))$, with no integrability restriction on $f$ itself.
+\begin{thm}[Resolution crossover]\label{cut}
+Let $X=(\log B)^2/B^2$ and $\delta=(BK)^{-2/3}$. Uniformly in integers $K\ge1$ as $B\to\infty$,
+\begin{equation}\label{cutrate}
+ \frac1{\eff_K(B)}=\min_{0<\alpha<1}
+ \left(\frac{256X}{1-\alpha}+\frac{2^{4/3}J\delta}{\alpha^{1/3}}\right)
+ +o(X+\delta).
+\end{equation}
+In particular for $p=K(\log B)^3/B^2\to0$ the optimum is asymptotic to $(BK)^{2/3}/(2^{4/3}J)$. For $p\to\infty$ it is asymptotic to $\eff(B)$.
+\end{thm}
+The first regime includes fixed $K$ and shapes that change with $B$ in the vertical direction. When $p$ has a finite positive limit the minimizer is unique by strict convexity. In the limiting optimization it assigns a fraction $\alpha$ of the cost to the two thin wall strips. Since $\delta/X=p^{-2/3}$ it suffices to prove the three cases along sequences on which $p$ has a limit in $[0,\infty]$. Any failure of uniformity would persist along such a subsequence.
+
+\subsection{The scalar boundary problem}
+Write $Gg(t)=\int_0^t(t-s)g(s)\dd s$. Replacing $g=f''$ by $|g|$ increases $|Gg|$ weakly. Thus nonnegative curvatures suffice. Cauchy--Schwarz gives $f^2\le t^3/3$, so $J>0$, and a nonzero compactly supported nonnegative curvature gives a linear tail and finite objective. Let $J_T$ be the infimum on $[0,T]$ with no terminal conditions. Then $J_T\uparrow J$. To see this, take near minimizers for $T\to\infty$ and extend the curvatures by zero. A weak limit along a subsequence in the unit ball of $L^2$ gives pointwise convergence of double primitives. Integrate on each fixed interval and let its length increase. This gives $J\le\lim J_T$ and attainment of $J$.
+
+The minimizing nonnegative curvature is unique. For two curvatures $g_1,g_2$, take $m=((g_1^2+g_2^2)/2)^{1/2}$. The triangle inequality gives $(Gm)^2\ge((Gg_1)^2+(Gg_2)^2)/2$. Strict convexity and monotone decrease of $x\mapsto(1+x/2)^{-1}$ give strict improvement for distinct nonnegative minimizers. Smooth compactly supported nonnegative curvatures with norm at most one approximate the infimum. Indeed take strong $L^2$ approximants. A fixed finite interval carries uniformly positive curvature integral for all sufficiently good approximants. This gives a common positive linear lower bound on their primitives for large $t$, so dominated convergence applies.
+
+\subsection{Separating the two costs}
+Write $\ell=\log B$. Suppose $p$ is bounded. Set $a=\delta\sqrt\ell$ and $c=\delta\ell^2$. Both tend to zero. Let $\alpha_iB^2$ be the actual cost in strip $r<a$ at plate $i$, $\alpha=\alpha_1+\alpha_2$. Write $w$ for the vector of unnormalized coefficients in \eqref{E} in the inward coordinate $s$ at this plate. The vector triangle inequality gives
+\[
+ \sqrt W=\|w(s)\|\le F_i(s)=\int_0^s(s-y)\|w''(y)\|\dd y,\qquad
+ \int_0^a |F_i''|^2\le K^2\alpha_i B^2.
+\]
+For fixed $\epsilon>0$ dilate by $\lambda_i=\delta(\alpha_i+\epsilon)^{-1/3}$. The squared curvature norm of $F_i(\lambda_i t)$ is at most one on its dilated interval. The contribution from both strips to the integral in \eqref{R} is therefore at least
+\begin{equation}\label{inner}
+ \sum_i \lambda_i J_{a/\lambda_i}
+ \ge 2^{4/3}\delta\, J_{\sqrt\ell\,\epsilon^{1/3}}(\alpha+2\epsilon)^{-1/3}.
+\end{equation}
+For $p\to0$ take $\alpha\le1$, then send $\epsilon$ down to zero after taking the limit.
+
+For $p\to p_0\in(0,\infty)$ we must charge the rest of the budget only once. Let $\theta=\psi(\log(r/a)/\log(c/a))$ using a smooth $\psi$ between zero and one, zero on $(-\infty,0]$, one on $[1,\infty)$. Then $|\theta'|\lesssim 1/(r\log(c/a))$ and $|\theta''|\lesssim 1/(r^2\log(c/a))$. Integration by parts on each half gives
+\[
+ \|w/r\|_2\le2\|w'\|_2,\qquad
+ \|w'/r\|_2\le2\|w''\|_2,\qquad
+ \|w/r^2\|_2\le\tfrac23\|w'/r\|_2 .
+\]
+For instance integrate $w^2 r^{-m}$ using the primitive $-r^{1-m}/(m-1)$ for $m=2,4$, discard the nonpositive midpoint term and apply Cauchy--Schwarz. Apply these bounds coefficient by coefficient to the product rule in the direct sum of the triples $(kw,\sqrt2 w',w''/k)$. Terms differentiating the cutoff have total norm $O(B/\log(c/a))=o(B)$, and the other terms have norm at most $B\sqrt{1-\alpha}$. Hence
+\[
+ \sum_i E_{k_i}(\theta w_i)\le B^2(1-\alpha+o(1)).
+\]
+These are scalar test profiles for Lemma~\ref{hardy}. On $r>c$ they agree with the original coefficients. The Cauchy bound on that region is consequently
+\[
+ \int_{r>c}\frac{\dd z}{1+W/2}\ \ge\
+ \frac{[2\log(1/c)+O(1)]^2}{2/c+B^2(1-\alpha+o(1))/16}
+ =\frac{(256+o(1))X}{1-\alpha+o(1)},
+\]
+using $\log(1/c)\sim2\ell$ and $cB^2\to\infty$, and taking positive error majorants in the denominator. Add \eqref{inner}, extract a limit of $\alpha$ and then send $\epsilon\downarrow0$. Endpoints give divergence relative to $X$ and interior values give the claimed lower bound. For $p\to\infty$, \eqref{cs} suffices.
+
+\subsection{A matching design}
+Fix $0<\alpha<1$ and bounded $p$. Choose $f$ with smooth compactly supported nonnegative curvature in \eqref{const} and objective at most $J+\epsilon$. Set $\lambda=\delta(2/\alpha)^{1/3}$. At each plate take an independent pair at radius $K$ with profile
+\[
+ w(s)=f(s/\lambda)\chi(Ks),
+\]
+where $\chi$ is smooth, one up to $1/2$ and zero from $1$ onward. The profiles may overlap. Since $K\lambda=(2p/\alpha)^{1/3}/\ell\to0$, the curvature of the undisturbed primitive is supported where $\chi=1$. The slope is $O_f(1/\lambda)$, the value is $O_f(1/(K\lambda))$ on the support, and the additional second derivative on the transition is $O_f(K/\lambda)$. Each pair thus costs at most
+\[
+ K^{-2}\lambda^{-3}+O_f(1/(K\lambda^2))
+ =\tfrac12\alpha B^2[1+O_f(K\lambda)].
+\]
+Scale the two pairs down by a factor tending to one if necessary. Since $h_0(vy)\le v^{-2}h_0(y)$ for $0<v\le1$, the total resistance on $r\le1/(2K)$ is at most $2\lambda(J+\epsilon+o(1))$.
+
+Use \eqref{outer} with $n=K$ and the remaining budget $(1-\alpha)B^2$. The resistance on the rest is at most $(256+o(1))X/(1-\alpha)$ since $\log K\le2\ell+O(1)$ for bounded $p$. Adding independent pairs only increases the vertical variance in the exact resistance formula. Send $\epsilon$ to zero and minimize for a finite positive limit of $p$. For $p\to0$ take $\alpha$ up to one after the limit. For $p\to\infty$ compare by monotonicity with $K'=\lfloor A_0 B^2/\ell^3\rfloor$ for each fixed $A_0>0$, then send $A_0$ to infinity. This proves Theorem~\ref{cut}.
+
+\subsection{An integer certificate for the scalar constant}\label{cert}
+The supplied witness and two integer checkers give
+\begin{equation}\label{Jbounds}
+ 2.335736 \ \le J\le\ 2.336675 .
+\end{equation}
+Here is the certificate logic. On $[0,T]$ choose positive step curvature $g$ of norm at most one, let $f=Gg$ and extend it linearly after $T$. The upper bound is $\int_0^T h_0(f)+2/(f(T)f'(T))$, by integrating $2/f^2$ on the tail. For any admissible curvature $u$,
+\[
+ (Gu(t))^2\le f(t)\int_0^t(t-s)u(s)^2/g(s)\dd s.
+\]
+The tangent line of $(1+x/2)^{-1}$ at $x=f(t)^2$, followed by this estimate and Tonelli's theorem, gives
+\begin{equation}\label{Jlower}
+ J\ge \int_0^T\frac{1+f^2}{(1+f^2/2)^2}\dd t
+ -\mathop{\mathrm{ess\,sup}}_{0<s<T}
+ \frac1{g(s)}\int_s^T\frac{(t-s)f(t)}{2(1+f(t)^2/2)^2}\dd t .
+\end{equation}
+We drop the nonnegative tail for this direction. The mesh splits $[0,1]$ and every $[2^i,2^{i+1}]$, $0\le i<16$, into $4096$ equal cells each. With widths $h_i/4096$ and file integers $y_i$, set $g_i=y_i/S$ where
+\[
+ S=\max\left(10^{20},1+\left\lfloor \sqrt{\sum_i h_i y_i^2/4096}\right\rfloor\right).
+\]
+The checkers integrate the primitive exactly at cell endpoints. Use left endpoints for the upper integral and right endpoints for the decreasing intercept in \eqref{Jlower}. For the penalty on each $t$-cell use the right numerator and left denominator, retaining $t-s$ for exact integration. The resulting upper envelope is maximal at the left of each $s$-cell because its divisor is constant there. Round all sums outward in integer units of $10^{-36}$. A second implementation uses global first moments and repeats at $10^{-48}$. The search that proposed the witness can use floating point without entering the verification argument.
+
+\section{How many horizontal scales are necessary?}
+Count only distinct positive lengths of horizontal wavevectors with a nonzero vertical coefficient. Call this number $N$ (possibly infinite). One real field may contain many such lengths. The following result concerns this count, independently of how many random drivers are used.
+
+\begin{thm}[Frequency count]\label{count}
+With $b,L,D$ from Theorem~\ref{main}, any design satisfying $bR\le32D^2+C_0 L$ for a fixed $C_0$ has
+\begin{equation}\label{N}
+ N\ge\frac{L}{2\pi^2}\big(\log L+5\log\log L-O_{C_0}(1)\big).
+\end{equation}
+There are designs with $bR\le32D^2+O(L)$ and the reverse bound with $+O(1)$ inside the parentheses. The upper count is for designs at this tolerance. It need not bound the number of active radii of exact maximizers.
+\end{thm}
+
+\subsection{Near equality forces a convolution approximation}
+In this section scale the coefficients in \eqref{E} by $1/B$, so $q=\sum_i w_i^2$ and $\sum_i E_{k_i}(w_i)\le1$. Write $E$ for the $k=1$ energy on the half-line, and $P(f)=\int_0^\infty f^2/t^2$. The map $f\mapsto f/t$ from the clamped energy space into $L^2$ is compact. Near zero use $|f(t)|^2\le t^3\|f''\|_2^2/3$, at infinity use $t^{-2}\to0$, and on intervening compact intervals use Sobolev compactness. By \eqref{wd}, $P\le HE$ with $H=1/8$ and equality precisely along $u(t)=t^2e^{-t}/\sqrt2$, $E(u)=1$. Compactness and simplicity give a spectral gap
+\begin{equation}\label{gap}
+ HE(f)-P(f)\ge c E(f-\gamma u),\qquad
+ \gamma=\ip{f,u}_E,
+\end{equation}
+where the inner product is the polarization of $E$. Indeed a unit maximizing sequence orthogonal to $u$ would have a weak limit with $P=H$ and energy at most one, contradicting simplicity.
+
+At each wall, use its coordinate $r\in[0,1/2]$. Extend $\eta w_i$ by zero and set $f_{i,\pm}(t)=\sqrt{k_i}\,(\eta w_i)(t/k_i)$ in that coordinate. The calculation of Lemma~\ref{hardy} gives
+\[
+ \sum_{i,\pm} E(f_{i,\pm})\le1,\qquad
+ \sum_{i,\pm}P(f_{i,\pm})=\int_0^1\eta^2 q/r^2\dd z.
+\]
+Let $I=[\log 2,D]$, $x=-\log r$, $p(x)=\eta(e^{-x})$, and $a_\pm(x)=e^x(q_\pm(e^{-x})+1/b)$ where $\pm$ denotes the two wall coordinates. Then $\sum_\pm\int_I 1/a_\pm\le bR$. Since $\int_I p=D+O(1)$, Cauchy--Schwarz gives
+\begin{equation}\label{stab}
+ H-O(L^{-1})\le \frac{4(\int_I p)^2}{bR}
+ \le\sum_\pm\int_I p^2a_\pm
+ \le \sum_{i,\pm}P(f_{i,\pm})+2/L\le H+2/L .
+\end{equation}
+Consequently the total projected error $\sum E(f_{i,\pm}-\gamma_{i,\pm}u)$, the mass of the $P$ densities outside $I$, and $1-\sum\gamma_{i,\pm}^2$ are all $O(1/L)$.
+
+For $m=H/(2D)$, expand the square to get
+\[
+ \sum_\pm\int_I\frac{(pa_\pm-m)^2}{a_\pm}
+ \le H+2/L-4m\int_I p+m^2 bR=O(1/L).
+\]
+Multiplying by $p\sqrt{a_\pm}$ in Cauchy--Schwarz shows that $p^2a_\pm$ differs in $L^1(I)$ from $mp$ by $O(L^{-1/2})$. Replacing $mp$ by $H/(2|I|)$ costs $O(1/L)$ since $\int_I(1-p)=O(1)$. Removing the molecular term costs at most $2/L$ in total. Finally
+\[
+ \sum_{i,\pm}\int_0^\infty |f_{i,\pm}^2-\gamma_{i,\pm}^2u^2|\,t^{-2}\dd t
+ \lesssim\left(\sum E(f_{i,\pm}-\gamma_{i,\pm}u)\right)^{1/2}
+\]
+by factoring the difference of squares and applying Cauchy--Schwarz and $P\le HE$.
+
+Under $t=k_i e^{-x}$ the normalized density $u^2\dd t/(Ht^2)$ becomes a translate of the probability density
+\[
+ \mathcal K(s)=4e^{-3s}\exp(-2e^{-s}).
+\]
+Define $\mu=\sum_{i,\pm}\gamma_{i,\pm}^2\delta_{\log k_i}$ and let $U=\ind_I/|I|$ denote both the uniform density and its measure. The preceding bounds give $\|\mathcal K*\mu-U\|_1=O(L^{-1/2})$. Since $\mathcal K$ has finite first absolute moment, translating the interval shows $\|\mathcal K*U-U\|_1=O(1/L)$. In particular
+\begin{equation}\label{conv}
+ \|\mathcal K*(\mu-U)\|_1=O(L^{-1/2}).
+\end{equation}
+This is also a structural statement. The normalized gradient energy distribution under $\log k/L$ converges weakly to the uniform law on $[0,1]$ for these designs. Indeed at each radius the projected mass does not exceed the original normalized cost, the total difference tends to zero, and convolution by $\mathcal K$ changes a bounded Lipschitz test of the rescaled variable by $O(1/L)$. The possible zero-mode cost tends to zero.
+
+\subsection{A frequency-localized rank test}
+Use $\widehat g(\xi)=\int e^{-i\xi s}g(s)\dd s$. Substitution gives $\widehat{\mathcal K}(\xi)=2^{-1-i\xi}\Gamma(3+i\xi)$, nonvanishing on $\R$. Write $\lambda=\mu-U$, $\Delta=2\pi/|I|$ and $T=n\Delta\ge4$ for an integer $n$. If $N$ is finite, let $\Pi$ project in $\mathbb C^{n+1}$ onto the orthogonal complement of the span of
+$v(\log k_i)$, where $v(s)=(e^{ij\Delta s})_{0\le j\le n}$. The test
+\[
+ Q(s)=v(s)^*\Pi v(s)/(n+1)
+\]
+lies between zero and one and vanishes on the support of $\mu$. Its $U$ average is $\operatorname{rank}(\Pi)/(n+1)$ by orthogonality. We claim
+\begin{equation}\label{rank}
+ 1-\frac N{n+1}\le\left|\int Q\dd\lambda\right|
+ \le C\,\|\mathcal K*\lambda\|_1 e^{\pi T/2}T^{-7/2}.
+\end{equation}
+
+Choose a smooth partition of unity $\sum_{j\in\mathbb Z}\beta(\xi-j)=1$ with $\beta$ supported on $[-1,1]$, obtained by dividing a bump positive on $(-1,1)$ by its periodization. Put
+$\widehat A_j(\xi)=\beta(-\xi-j)/\widehat{\mathcal K}(\xi)$. Then
+\[
+ \|A_j\|_1\lesssim e^{\pi |j|/2}(1+|j|)^{-5/2}.
+\]
+For detail, multiply $1/\widehat{\mathcal K}(\xi)$ by $e^{i\xi\log(1+|j|)}$, a translation after inversion. On complex disks of radius $1/2$ centered in the band, Stirling's formula on a fixed vertical strip bounds the reciprocal Gamma factor at $\xi=x+iy$ by $C e^{\pi|j|/2}(1+|j|)^{-5/2+y}$. The modulation cancels the $y$ power. Bounded bands follow by compactness. Cauchy's derivative estimates, then multiplication by the bump, give the same bound with exponent $-5/2$ for two real derivatives on the band. Integrating by parts twice gives the stated $L^1$ bound.
+
+In the expansion of $Q$, the entry with row $r$ and column $s$ tests the transform at $-(s-r)\Delta$. For band $j>1$ only entries with $(s-r)\Delta\ge j-1$ can contribute. Retain the entire rectangle with $r\le n-(j-1)/\Delta$ and $s\ge(j-1)/\Delta$. For $j<-1$ use its transpose with $|j|$, and for $|j|\le1$ keep the whole matrix. Call the resulting polynomial $Q_j$. Since $\Pi$ is a contraction, the norms of the restricted row and column vectors give
+$\|Q_j\|_\infty\lesssim (T+2-|j|)/T$ for $|j|\le T+1$. The full rectangle is important for this bound. At the frequencies tested by $Q$ the partition of unity gives exactly
+\[
+ \int Q\dd\lambda=\sum_{|j|\le T+1}\int_{\R}Q_j(s)\,(A_j*\mathcal K*\lambda)(s)\dd s .
+\]
+The sum of $\|Q_j\|_\infty\|A_j\|_1$ is $O(e^{\pi T/2}T^{-7/2})$. Above $T/2$ in absolute value use the factor $O(T^{-5/2})$ and sum a geometric tail times a linear factor. Below $T/2$ the exponential is smaller. This proves \eqref{rank}.
+
+Take $n=\lfloor |I|(\log L+5\log\log L)/(2\pi^2)\rfloor$. Equations \eqref{conv} and \eqref{rank} give $1-N/(n+1)\le O(1/T)$, which proves the lower half of \eqref{N} since $|I|=L-O(\log L)$.
+
+\subsection{Logarithmically spaced radii attain the count}
+Put
+\[
+ a=\frac{2\pi^2}{\log L+5\log\log L},\qquad
+ r_j=e^{ja},\quad k_j=\operatorname{round}(r_j),\qquad 0\le j\le\lfloor D/a\rfloor .
+\]
+For each wall take $w_k(z)=(1-z)^2 k^{-1/2}u(kz)$ in that wall's coordinate. Give each square in $q$ weight $a/Z$, with $Z=2a\sum_j E_{k_j}(w_{k_j})$. Dilation gives $E_k(w_k)=1+O(1/k)$, so $Z=2D+O(1)$. Use quadrature pairs scaled by $B\sqrt{a/Z}$ per node. Merging multiplicity $m$ within a wall gives amplitude $B\sqrt{ma/Z}$.
+
+For $1/M\le z\le1/2$ the contribution of that wall to $q$ is $Hz(1-z)^4 P(z)/Z$, where
+\[
+ g(t)=4t^3e^{-2t},\qquad P(z)=a\sum_j g(k_jz).
+\]
+This is bounded below in the sense $P(z)\ge c>0$, by keeping $r_jz\in[1/2,1]$, an available log interval of length $\log2$. Rounded arguments remain in $[1/4,3/2]$. We have uniformly
+\begin{equation}\label{rho}
+ P(z)=1+\rho(\log z)+O(z+e^{-c Mz}),\qquad \|\rho\|_\infty=O(L^{-1/2}),
+\end{equation}
+where $\rho$ has period $a$ and mean zero. Indeed the infinite unrounded grid is the periodization of the reflected density $\mathcal K$ multiplied by $a$. Its constant coefficient is one. The sum of the absolute values of the remaining Fourier coefficients is at most
+$2\sum_{m\ge1}|\widehat{\mathcal K}(2\pi m/a)|=O(a^{-5/2}e^{-\pi^2/a})=O(L^{-1/2})$
+by Stirling's formula. The negative nodes cost $O(z^3)$ by geometric summation. Nodes with $ja>D$ cost $O(e^{-cMz})$ by grouping $ja-D$ into unit intervals. Rounding changes a term by at most $Cz(r_jz)^2e^{-r_jz/2}$ before weighting, by the mean value theorem. Summing with weight $a$ costs $O(z)$, grouping $\log(r_jz)$ into unit intervals. These estimates use $a\to0$.
+
+By the positive lower bound on $P$, the reciprocal of $(1-z)^4P$ is $1-\rho+O(\rho^2+z+e^{-cMz})$. The linear oscillation integrates to $O(a\|\rho\|_\infty)$ against $\dd z/z$ by periodic cancellation. The integrated remainder is $O(1)$. The two half slabs and the molecular strips therefore give
+\[
+ bR\le2b/M+(2Z/H)(D+O(1))=32D^2+O(L).
+\]
+There are at most $1+\lfloor D/a\rfloor$ radii, proving Theorem~\ref{count}.
+
+\paragraph{A quantitative tradeoff.}
+For $\alpha=2\pi^2 N/L\to\infty$, let $V_N$ be the infimum of $bR/(32D^2)$ with at most $N$ radii. The same proof gives absolute $c,C>0$ such that
+\begin{equation}\label{trade}
+ 1+c\alpha^5e^{-\alpha}-C/L\le V_N\le1+C\alpha^5e^{-\alpha}+C/L.
+\end{equation}
+Indeed for excess $\epsilon=(bR/(32D^2)-1)_+$ tending to zero, the losses $O(1/L)$ in \eqref{stab} and the square estimate become $O(\epsilon+1/L)$. Thus \eqref{conv} has error $O(\sqrt{\epsilon+1/L})$. For $\alpha\le2\log L$ take $n=N+\lceil |I|\rceil$, so $T=\alpha/\pi+2\pi+o(1)$ and $1-N/(n+1)\gtrsim1/T$. Equation \eqref{rank} yields $\epsilon+1/L\gtrsim T^5 e^{-\pi T}\gtrsim\alpha^5 e^{-\alpha}$. Combine with \eqref{cs} to allow negative excess. Larger $\alpha$ needs only \eqref{cs}. For the upper bound choose $a=D/(N-1)$ with exactly $N$ nominal nodes. The squared oscillation is $O(a^{-5}e^{-2\pi^2/a})=O(\alpha^5e^{-\alpha})$ since $2\pi^2/a\ge\alpha-O(1/L)$. The reciprocal calculation gives \eqref{trade}. In particular the infimum tends to one, justifying restriction to small excess for the lower bound.
+
+\clearpage
+\section{Finite designs and reproducibility}
+The preceding limits do not predict a winner between individual designs at finite $B$. We evaluated \eqref{R} at equality for declared paired profiles. This is deterministic quadrature of the mean equation. All designs in a row use the same total cost.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$B$ & Single & Consecutive & Log grid & Reweighted & Radii\\
+\midrule
+$10^2$ & 7.518 & 7.761 & 3.225 & 8.727 & 2\\
+$10^3$ & 44.74 & 201.9 & 103.9 & 233.8 & 4\\
+$10^5$ & 748.1 & $5.079\,10^5$ & $3.686\,10^5$ & $5.540\,10^5$ & 9\\
+$10^6$ & 2739 & $3.241\,10^7$ & $2.451\,10^7$ & $3.493\,10^7$ & 12\\
+$10^7$ & 9779 & $2.242\,10^9$ & $1.860\,10^9$ & $2.358\,10^9$ & 14\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The entries are computed values of $\Nu$. Single selects the best one mirrored polynomial-envelope radius among $1,\ldots,128$. Consecutive uses \eqref{outer}'s profiles with $n=\lfloor0.008707\lfloor B^2/\log B\rfloor\rfloor$ (at least one), a prefactor chosen from a numerical cutoff study. The log grid is the construction of Theorem~\ref{count}. It loses to this consecutive baseline in every displayed row. The last column counts radii in each sparse design.
+
+For the reweighted design we take the same number of distinct radii as the log grid but space them geometrically from $5$ through $\max(6,\lfloor B^2/(100\log B)\rfloor)$, rounding to integers. On this fixed list minimize the quadrature approximation of the convex resistance over nonnegative shares summing to one. Use 16-point Gauss rules per unit interval of $-\log(2r)$, and constrained sequential quadratic programming initialized with equal shares. Independent adaptive quadrature in $z$ with energies recomputed using $\int(w''/k-kw)^2$ agreed to relative error below $2\cdot10^{-12}$ in these rows. A second comparison at $10^4,10^8,10^9$ after fixing this prescription gave ratios $1.134,1.046,1.041$ to a fresh scalar cutoff search with $n=\max(1,\lfloor e^x\lfloor B^2/\log B\rfloor\rfloor)$ for $-10\le x\le1$. These comparisons are restricted to the stated families. Radius choices and weights both change. No global numerical optimality or physical performance is inferred.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.97\linewidth]{scales.pdf}
+\caption{Computed profiles for $B=10^6$. Teal shows the reweighted design and dashed orange the single radius $22$. Pale curves show individual contributions with molecular conductivity included. The right panel accumulates each design's own resistance from the midplane toward one plate. Its normalization hides the difference in total resistance.}
+\end{figure}
+
+\paragraph{How to check the evidence.}
+The accompanying source archive contains the integer witness, two checkers and the numerical scripts. The consecutive sums use a finite geometric series and its derivatives, with direct summation at small cutoffs and a separate high-precision check. The sparse calculations use log distance and direct dyadic integration. For example, at $B=10^{150}$, the polynomial log grid uses 552 distinct radii, giving $3.34231\cdot10^{292}$ against $3.36140\cdot10^{292}$ for the tuned consecutive design. Extremely large budgets are mathematical stress tests. Agreement between integrations is a diagnostic with no certified error enclosure. Only \eqref{Jbounds} uses integer enclosures.
+
+\section{Limits and further tests}
+The most delicate proof steps are sharing the wall cost in Lemma~\ref{hardy}, excluding duplicate charges in \eqref{cutrate}, and retaining the full projector rectangles in \eqref{rank}. Each admits an independent check without the simulation code. The value of the bounded term in $B/(16\sqrt{\eff(B)})$ is unresolved, including whether a limit exists after subtracting the first two terms. A useful next test is a validated finite-budget dual bound from the clamped eigenproblems, with explicit error control on the spectral truncation. A further problem is to replace instantaneous decorrelation by a specified nonzero correlation time. Then the closed mean equation needs justification or replacement. These results give a reference case for such work.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{fln} F. Flandoli, T. Lange and C. Nobili.
+\emph{Wall-to-wall heat transport by stochastic velocity fields}.
+\href{https://arxiv.org/abs/2611.41078}{arXiv:2611.41078v1} (2026), especially (1.7)--(1.16) and Lemma 3.3.
+\bibitem{fln2} F. Flandoli, T. Lange and C. Nobili.
+\emph{Covariance structures and transport regimes in stochastic convection}.
+\href{https://arxiv.org/abs/2611.41098}{arXiv:2611.41098} (2026).
+\bibitem{lt} V. V. Lebedev and K. S. Turitsyn.
+\emph{Passive scalar evolution in peripheral regions}.
+\href{https://doi.org/10.1103/PhysRevE.69.036301}{Phys. Rev. E 69, 036301} (2004).
+\bibitem{td} I. Tobasco and C. R. Doering.
+\emph{Optimal wall-to-wall transport by incompressible flows}.
+\href{https://doi.org/10.1103/PhysRevLett.118.264502}{Phys. Rev. Lett. 118, 264502} (2017).
+\bibitem{dt} C. R. Doering and I. Tobasco.
+\emph{On the optimal design of wall-to-wall heat transport}.
+\href{https://arxiv.org/abs/1712.08945}{arXiv:1712.08945}.
+\bibitem{kumar} A. Kumar.
+\emph{Three dimensional branching pipe flows for optimal scalar transport between walls}.
+\href{https://arxiv.org/abs/2205.03367}{arXiv:2205.03367}.
+\bibitem{wd} J. P. Whitehead and C. R. Doering.
+\emph{Internal heating driven convection at infinite Prandtl number}.
+\href{https://doi.org/10.1063/1.3637032}{J. Math. Phys. 52, 093101} (2011).
+\href{https://arxiv.org/pdf/1104.2792}{Appendix, Eq. (A7) and the following expansion}.
+\end{thebibliography}
+\end{document}

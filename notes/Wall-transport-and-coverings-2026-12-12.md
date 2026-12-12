@@ -1,0 +1,9 @@
+# Wall transport and binary coverings · 12 December 2026
+
+[Transport project](../stochastic-wall-transport/README.md) · [Coverings project](../twofold-cube-coverings/README.md) · [Scoreboard](../SCOREBOARD.md)
+
+The [transport manuscript](../stochastic-wall-transport/paper/Heat-Transport.pdf) proposes the leading constant 1/256 for the optimized mean heat flux divided by $B^2/\log^2 B$, the logarithmic correction, a resolution crossover and a count of distinct active horizontal frequencies. A vertical trial profile eliminates mixed covariance from the upper estimate. Phase-shifted pairs attain the reduced formula. The proof uses a weighted inequality localized to two half slabs. The [computation notes](../stochastic-wall-transport/heat/heat-notes.md) record both the weak moderate-budget performance of the raw sparse construction and the improvement when recomputing positions and weights. Deterministic quadrature is a check of the formulas. It cannot establish the asymptotic result.
+
+For twofold covering, the [first manuscript](../twofold-cube-coverings/Coverings.pdf) excludes six candidate sizes. The [extension](../twofold-cube-coverings/extensions/proof.md) uses parity of individual excesses, an antipodal spectral polynomial and an integer allocation bound. Two exact calculations agree on 17 even lengths, including ten new lengths 22 to 40. The analytic tangent estimate also gives a strict improvement over Yang's general bound for all even lengths from 10. The special length-eight result matches 61. The next question there is whether a 61-word covering actually exists. In transport the next questions include certified finite budgets and the value of the bounded term.
+
+The manuscripts and supplements contain sources. These are internally checked mathematical proposals. No world-record, peer-review or formal-verification claim is made.
