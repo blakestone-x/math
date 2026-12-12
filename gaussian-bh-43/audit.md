@@ -1,0 +1,15 @@
+# Independent referee check, 2026-12-12
+
+I found no material gap in proof.md or direct.md. Rerunning prove.py and moderate.py reproduced certificate.txt and moderate.txt byte for byte. The positive-definite cases give strict lower bounds 1.00018613 and 1.00000351 for FDR/q respectively. At u=28 the latter means an absolute excess above 5.7e-178, with no direct implication for conventional levels.
+
+- Ordinary step-up BH uses j q/43, including the alternative in the denominator. By nesting, exactly j tests pass at the largest successful index. Forcing a constant alternative changes its pass status only. Zero rejections have FDP zero.
+- Sign symmetry holds for each constant baseline. The independent-residual replacement preserves the unconditional null law for finite u, and the exponential tilt preserves the auxiliary integral. Neither replacement applies to the switching branch.
+- If R=r, a failed alternative at r+1 prevents a switch at any smaller index and the proxy vanishes. For r>=2 the proxy magnitude is at most r/2 since 0<=N1<=N2<=r. Conditioning on one residual yields Gaussian shifts decreasing in that residual even for singular covariance. Iterating on the marginal gives the required joint-pass upper bound.
+- The finite quantile uses erfc inverse of q j/43. The weight includes both signs, while the switch carries one half. Discarding opposite passes in the correction costs at most E by conditional symmetry and the range of an FDP difference. The omitted opposite-alternative region has the stated exponential bound. The complex Gaussian norm, panel radii, truncation degrees, and positive-weight quadrature constants agree with the scripts.
+- independent.py checks the numerics without using either certificate's recursion. At each descending j the count is thinned with probability p_j/p_(j+1), conditional on the previous count and survival. The surviving counts have no further constraints on their values within the previous interval. Absorb mass at j-h, multiplying by (j-h)/j. A single 240-node rule for baselines and adaptive integration for gains agree within 2e-13 with the original pre-error values. This is a floating-point diagnostic.
+
+## Literature
+
+[Wentao Meng, Hexagon 2612.00070v1](https://hexagonmath.org/pdf/2612.00070v1), Theorem 1, §4.2 and Table B.4, gives a certified 44-test instance and a heuristic one-factor half-window value 0.999972 for 43. Conditional on the alternative, the present residuals are negatively correlated, outside that conditional-i.i.d. architecture. The new example improves the unrestricted-level upper bound by one and does not prove minimality.
+
+[Edgar Dobriban, PNAS](https://pmc.ncbi.nlm.nih.gov/articles/PMC13663779/) reports an 85-test finite certificate at 0.0001 with two nonnulls in addition to the asymptotic results. [Related asymptotic work](https://arxiv.org/abs/2607.14812) concerns increasing dimension. Web searches for smaller finite two-sided Gaussian BH counterexamples, including arXiv and Hexagon, located no prior example at 43 or below. Search coverage cannot establish priority.

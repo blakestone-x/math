@@ -2,6 +2,10 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [Ten follow-up investigations](notes/Resolution-and-testing-2026-12-12.md)
+
+[Heat transport](transport-extensions/README.md) now includes a proposed limit for the bounded term, a classification of optimal noise channels, and finite-budget enclosures with relative gaps below 0.11%. [Gaussian testing](gaussian-bh-43/README.md) gives a computer-assisted 43-test example of Benjamini–Hochberg failure at an extremely small nominal level. The checkpoint distinguishes open questions from internally checked results.
+
 ### 12 December 2026 · [Explicit edit codes with a uniform redundancy bound](explicit-edit-codes/README.md)
 
 **Proof proposal, external review pending.** En Gad already established deterministic codes with leading coefficient $2t-1$. We propose a coefficient for the $\log_q\log_q n$ term that depends only on $t$, addressing his §10 question about alphabet size. A separate variant gives a proposed $\widetilde O(n^t)$ word-RAM bound for fixed alphabet and edit span.

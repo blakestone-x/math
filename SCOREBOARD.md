@@ -2,6 +2,16 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## [Resolution limits and Gaussian testing · 12 December 2026](notes/Resolution-and-testing-2026-12-12.md)
+
+| Problem | Proposed result | Evidence |
+|---|---|---|
+| [Stochastic transport](transport-extensions/README.md) | Existence of the bounded correction, strip rank, sparse scaling, Hessian law | Two analytic manuscripts with internal audits and rational enclosures |
+| [Finite budgets](transport-extensions/finite/README.md) | Two-sided gaps below 0.11% at 100 and 1,000 | Four integer calculations |
+| [Two-sided Gaussian BH](gaussian-bh-43/README.md) | 43 tests suffice for failure with one nonnull at unrestricted level | Positive-definite construction, Arb enclosures and numerical cross-checks |
+
+The ten investigations include the covering extensions reported below. They do not change the counts for the six historical releases.
+
 ## Explicit edit codes · 12 December 2026
 
 | Question | Proposed result | Evidence |

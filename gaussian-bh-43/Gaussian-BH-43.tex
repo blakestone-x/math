@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\setlength{\emergencystretch}{2em}
+\title{Failure of two-sided Gaussian Benjamini--Hochberg control with 43 tests}
+\author{AI-generated research draft for independent review}
+\date{12 December 2026}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a positive-definite Gaussian model with 42 true nulls and one alternative. At the nominal level $q=2\bar\Phi(28)$ the false discovery rate exceeds $1.0000035q$. A second certificate at a smaller level yields a larger relative excess. The construction exploits residuals that are negatively correlated after conditioning on the nonnull statistic, although every unconditional pairwise correlation is positive. Both bounds use explicit tail estimates and certified one-dimensional quadrature. Only the number of tests is small. The levels are far below those used in applications.
+\end{abstract}
+\paragraph{Question.} With $K$ marginals $Z_i\sim N(\mu_i,1)$ and arbitrary joint Gaussian covariance, let $p_i=2\bar\Phi(|Z_i|)$ where $\bar\Phi=1-\Phi$ is the standard normal survival function. Benjamini--Hochberg (BH) takes the largest $j$ with $p_{(j)}\le qj/K$, rejecting all $p_i\le qj/K$. It rejects none if no such $j$ exists. The false discovery proportion (FDP) is the fraction of rejections with $\mu_i=0$, set to zero for an empty rejection set. Its expectation is the false discovery rate (FDR).
+\par Dobriban established failure of universal control \cite{dob}. For unrestricted $q$, Meng reports a 44-test example \cite{meng}. We ask how few tests suffice. We give two finite constructions at $K=43$ without asserting minimality. The proof splits the FDP into two constant-status baselines and a signed switching correction. Only the correction needs the joint law with the nonnull statistic.
+\section{A 43-test example by isolating the single-null contribution}\label{a-43-test-example-by-isolating-the-single-null-contribution}
+
+For either covariance below, ordinary BH at level \(q=2\bar\Phi(10^6)\) on the two-sided Gaussian p-values \(2\bar\Phi(|Z_i|)\) has \(\mathrm{FDR}/q>1.00018\). This is a computer-assisted bound. The example is an upper bound on the smallest possible dimension with one alternative and unrestricted level. It says nothing directly about 5\% FDR.
+
+Let \(n=42,K=43,s=5.288,a=-6.2,u=10^6\), and choose \(d=1\) or \(d=0.99\). Put \(D=s^2(1-d/n), \rho=\sqrt{1-D/u^2}\). Take independent \(Y\sim N(0,1)\) and \(W\sim N(0,s^2(I-d\mathbf1\mathbf1^T/n))\). Set \[
+ Z_i=\rho Y+W_i/u\quad(1\le i\le n),\qquad Z_K=Y+2u+a/u .
+\] All variances are one. The correlations are \(1-s^2/u^2\) among nulls and \(\rho\) against the alternative. The residual covariance has eigenvalue \((1-d)s^2\) along constants and \(s^2\) on their orthogonal complement. Thus the first choice gives regular-simplex residuals with correlation \(-1/41\), and the second gives a strictly positive-definite joint law by the invertible triangular construction.
+
+\subsection{An auxiliary integral}\label{an-auxiliary-integral}
+
+Write \(L_j=\log(K/j)\). For each real \(v\), give null i a pass at BH index j when \[
+ v+W_i-D/2\ge L_j.
+\] Use two branches equally weighted. On the plus branch the alternative passes every index. On the minus branch it passes when \(v\le a-L_j\). For each branch choose the largest index at which at least that many tests pass, or zero if none. The FDP is zero at zero, otherwise the number of passing nulls at the selected index divided by the index. Let M be the integral of the expected branch average against \(e^{-v}dv\) over the whole real line. Finiteness follows from the union bound on a null passing at K and the integral formula below. We compare directly with finite u, avoiding a limit exchange.
+
+\subsubsection{Baselines}\label{baselines}
+
+First replace the minus alternative by one that never passes. For the two constant-status branches, labeled \(h=0,1\), the corresponding integrals are unchanged upon replacing W by independent \(N(0,s^2)\) entries and D by \(s^2\). Indeed, add a common independent Gaussian G of variance \(s^2-D\) to W. The new entries are independent. In the integral this shifts v to \(v+G-(s^2-D)/2\), with exponential weight multiplier of expectation one. Nonnegative integrands allow Tonelli. The actual switching branch does not enjoy this invariance.
+
+With independent entries let \(p_j=\Phi((v-s^2/2-L_j)/s)\). For \(n-t\) fresh nulls let \(B_t\) be the probability that no r from 1 to \(n-t\) has at least r passes at index \(t+h+r\). Then \[
+ B_n=1,\qquad B_t=1-\sum_{r=1}^{n-t}\binom{n-t}r p_{t+h+r}^r B_{t+r}.
+\] In the complementary event split by the largest successful r. Exactly r nulls pass there, since further passes would imply a later success. For a specified set of r passes, absence of a later success is precisely the remaining-sample event in \(B_{t+r}\), which also excludes extra passes at the selected threshold. Independence proves the recursion. The expected FDP for h=0 is \(1-B_0\), and for h=1 it is \[
+ \sum_{t=1}^n\binom nt p_{t+1}^t B_t\, t/(t+1).
+\]
+
+For a lower bound keep only \([-32,14]\) in each baseline. Use 23-node Gauss--Legendre on each interval of radius 1 with odd center c.~The expected FDP extends to complex z as a convolution of a fixed measurable payoff in {[}0,1{]} with the joint independent normal density of mean \(z-s^2/2\) per entry. On compact z sets a real integrable Gaussian envelope exists, giving analyticity. Taking absolute values of the Gaussian factors at complex z bounds the weighted integrand on \(|z-c|=5\) by \[
+ M_c=\exp(-c+5+25n/(2s^2)).
+\] By Cauchy's estimate, dropping Taylor terms of degree 46 and higher costs at most \(M_c 5^{-46}/(1-1/5)\) uniformly on the real panel. The rule integrates the remaining polynomial exactly, with positive weights summing to 2. Hence the integrated error is bounded by four times this quantity per panel. Summed error per baseline is below \(2.50\cdot10^{-8}\). The two quadrature values exceed 0.97436337814 and 0.97534646830.
+
+\subsubsection{Switch correction}\label{switch-correction}
+
+Return to the actual residual covariance. Let \(N_j\) count null passes and \(R=\max(\{r\ge1:N_{r+1}\ge r\}\cup\{0\})\), restricting to \(r\le n\). Let \(\Delta\) be the minus FDP minus its never-pass baseline. For \(v>a\) it is zero. For \(R\le1\) it equals \[
+ S=\mathbf1_{v\le a-L_2}(N_2/2-N_1).
+\] Indeed no index above two can succeed, and two nulls cannot pass at two. If the alternative passes at two, a single passing null there gives FDP one-half, while the baseline FDP is \(N_1\). Otherwise the alternative cannot affect the FDP. For \(R=r\ge2\), \(N_2\le r\) by maximality and nesting, so \(|S|\le r/2\), while \(\Delta\ge-1\).
+
+Put \[
+ F_j(v)=\Phi((v-D/2-L_j)/\sqrt D),\qquad
+ I_j(b)=\int_{-\infty}^b e^{-v}F_j(v)dv
+ =\frac jK\Phi((b+D/2-L_j)/\sqrt D)-e^{-b}F_j(b).
+\] The formula follows by integration by parts. The weighted contribution of S, including branch probability, is \(n[I_2(b)/2-I_1(b)]/2\) for \(b=a-L_2\).
+
+For fixed r, the probability that any specified r nulls pass at \(r+1\) is at most \(F_{r+1}^r\). To see this, condition on the first coordinate. Each remaining conditional mean is nonincreasing in that coordinate by nonpositive covariance, with a fixed joint residual law even in the singular case. Their joint pass probability is nonincreasing and has nonpositive covariance with the increasing first-pass indicator (use an independent copy). Iterate on the remaining marginal.
+
+For \(v\le a\), translating a normal upper-tail integral to the right by \((a-v)/\sqrt D\) bounds \[
+ F_j(v)\le F_j(a)\exp((v-a)(D/2+L_j-a)/D).
+\] Consequently the cost of replacing \(\Delta\) by S is at most \[
+ \frac{e^{-a}}2\sum_{r=2}^n(1+r/2)\binom nr
+ \frac{F_{r+1}(a)^r}{r(D/2+L_{r+1}-a)/D-1}.
+\] All denominators are positive. This costs less than 0.00004409. The gain from S exceeds 0.02538741 in both cases. With the baseline average, the script verifies \(M>1.000198\).
+
+\subsection{Explicit finite-level transfer}\label{explicit-finite-level-transfer}
+
+Condition on \(Y=\pm(u+v/u)\) for \(-70\le v\le30\), discarding the remaining nonnegative contribution. After normalizing by q, the density per sign is \[
+ \frac12\frac{\phi(u)}{u\bar\Phi(u)}e^{-v-v^2/(2u^2)}
+ \ge \tfrac12(1-2450/u^2)e^{-v}.
+\] Discarded auxiliary-integral tails cost at most \(nI_K(-70)+e^{-30}\).
+
+Let \(u+t_j/u\) be the exact two-sided critical magnitude at index j. The normal hazard at \(x>0\) lies between x and \(x+1/x\) by integration by parts in the Gaussian tail. Integrating it from u to \(u+t_j/u\) gives \(0\le t_j\le L_j<4\) and \(L_j-t_j\le (t_j^2/2+t_j)/u^2\le12/u^2\).
+
+Reflect W on the negative branch, preserving its law. The null score in the direction of Y, centered at u and multiplied by u, is \(\rho v+W_i+u^2(\rho-1)\). Its discrepancy from \(v+W_i-D/2\), including the critical-value discrepancy, is bounded by \[
+ \delta=(70\cdot28+28^2/2+12)/u^2 < 3000/u^2
+\] using \(1-\rho=D/[u^2(1+\rho)]\). A changed pass thus requires v within \(3000/u^2\) of \(L_j+D/2-W_i\). Integration of this interval against \(e^{-v}\) and expectation cost at most \(3(3000/u^2)j/K\), since \(2\sinh x\le3x\) here. Sum over all nulls and indices using \(\sum_j j/K=22\). Opposite-direction null passes require \(W_i\le-u^2\), with probability at most \(e^{-u^2/2}\) since \(D<u^2\). Their total weighted cost is below \(ne^{70-500}\).
+
+The alternative always passes on the plus branch, and on the minus branch is positive and passes for \(v\le a-t_j\). Its total mismatch cost is at most \(3(12/u^2)e^{-a} K\sum_{j=1}^K1/j\), using the same interval bound and ignoring the half factor. The harmonic sum is below 5. If no comparison changes, FDP is identical. Otherwise the loss is at most one. Subtract all costs from the lower bound on M and multiply by \(1-2450/u^2\). This gives lower bounds 1.00018909 for the simplex and 1.00018613 for its positive-definite perturbation.
+
+\subsection{Reproduction and context}\label{reproduction-and-context}
+
+Run \texttt{python\ prove.py} with python-flint 0.9.0 installed and assertions enabled. The script uses Arb ball arithmetic at 220 bits, including Legendre nodes and weights. The recorded output is in \texttt{certificate.txt}. No complex-contour evaluation or stochastic sampling enters this certificate.
+
+\href{https://arxiv.org/abs/2607.12208}{Dobriban} proves failure at 1\% for sufficiently many tests. \href{https://hexagonmath.org/pdf/2612.00070v1}{Meng, Hexagon v1}, Theorem 1 and Section 4, reports K=44 for unrestricted level and studies a one-factor half-window bound. The 43-test construction changes conditional dependence given the alternative. It does not contradict an upper bound requiring conditional independence. I found no earlier matching 43-test result in the searches performed, but the literature check cannot establish priority. The effects at practical levels and the smallest possible dimension remain unresolved here.
+
+\section{Direct finite certificate at a larger nominal level}\label{direct-finite-certificate-at-a-larger-nominal-level}
+
+Use the model and notation of Section~1 with \(s=5.26,a=-6.26,u=28\) and the same choices \(d=1,0.99\). Here \(q=2\bar\Phi(28)\approx1.62477389393\times10^{-172}\). Both laws have FDR exceeding \(1.0000035q\). The level is still exceedingly small. The proof uses the baseline recursion and the single-null argument of Section~1, but no approximation of Gaussian quantiles or density weights.
+
+Define \(t_j=u[\sqrt2\,\mathrm{erfc}^{-1}(qj/K)-u]\), so \(u+t_j/u\) is the exact critical magnitude. For a common standard normal factor T use \(|T|=u+v/u\) with \(v\ge-u^2\). Its q-normalized density is \[
+ w(v)=C e^{-v-v^2/(2u^2)},\qquad C=\phi(u)/(u\bar\Phi(u)).
+\] Let \(\rho_V=\sqrt{1-V/u^2}\). For a standard normal null of form \(\rho_V T+W_i/u\) with independent-of-T residual of variance V, a pass in the direction of T has conditional probability \[
+ F_j(v,V)=\bar\Phi\left(\frac{t_j+V/(1+\rho_V)-\rho_V v}{\sqrt V}\right).
+\] Across all indices, a pass opposite to T for any null has q-normalized probability at most \(E=n\exp(-u^4/(2s^2))/q\) when \(V\le s^2\), since the reflected residual must be at most \(-u^2\).
+
+\subsection{Exact decomposition}\label{exact-decomposition}
+
+Let \(B_1,B_0\) be the two FDPs obtained by forcing the alternative always and never to pass. Let A denote the actual FDP. On \(Y>0\) the alternative always passes. By joint sign symmetry of the centered statistics, each baseline has identical conditional mean on the two signs of Y. Consequently \[
+ \mathbb EA/q=(\mathbb EB_0+\mathbb EB_1)/(2q)
+ +\mathbb E[\mathbf1_{Y<0}(A-B_0)]/q .
+\] The unconditional null covariance is equicorrelated with off-diagonal \(1-s^2/u^2\), so for the first term alone we may use a fresh standard T and independent residuals of variance \(s^2\). Apply the baseline recursion of Section~1 with \(p_j=F_j(v,s^2)\) and integrate the average against w on \([-32,14]\), subtracting E for opposite passes. Restricting that integral is valid by nonnegativity.
+
+For the second term use \(T=Y\), \(V=D\) and the actual dependent residuals, reflected for the negative sign. Disregarding opposite null passes costs at most another E, since the difference of two FDPs changes by at most two and the sign probability is one-half. On this branch the alternative statistic equals \(u+(a-v)/u\). Its pass occurs for \(v\le a-t_j\) or \(v\ge 2u^2+a+t_j\). The whole latter region costs at most \(Ce^{-(2u^2+a)}/2\) by bounding the signed correction from below by -1. On the remaining region the alternative only has its first pass condition.
+
+For \(v<-42\) a loss requires a passing null at K. For \(-42\le v\le a\), apply the single-null argument of Section~1 with \(t_j\) replacing \(L_j\). The gain is \[
+ \int_{-42}^{a-t_2} w(v)\frac n2[F_2(v,D)/2-F_1(v,D)]\,dv.
+\] When the largest possible null count R equals \(r\ge2\), the error against this proxy is zero unless \(v\le a-t_{r+1}\). Indeed, if the alternative fails at \(r+1\), it fails at all smaller indices, no larger index can succeed even with an always-passing alternative, and the proxy is zero. For other v bound the error as before by \(1+r/2\).
+
+For each required j,b put \[
+ m_j(b)=\rho_D(t_j+D/(1+\rho_D)-\rho_D b)/D,\qquad
+ J(j,b,r)=C e^{-b}F_j(b,D)^r/(rm_j(b)-1).
+\] The script checks denominator positivity. As in Section~1 the Gaussian tail translation inequality yields \(F_j(v,D)\le F_j(b,D)e^{m_j(b)(v-b)}\) for \(v\le b\). Thus J bounds the integral of \(wF_j^r\) up to b. By the same negative-covariance argument, the left-tail and proxy losses combined are at most \[
+ \frac n2 J(K,-42,1)+\frac12\sum_{r=2}^n(1+r/2)\binom nr J(r+1,a-t_{r+1},r).
+\]
+
+\subsection{Quadrature}\label{quadrature}
+
+Use 26-node Gauss--Legendre on each of 23 equal baseline panels and 18 equal gain panels. On a circle of radius 5 about a panel center c the weighted integrands have absolute value bounded by \[
+ C H \exp[-c+5+25/(2u^2)+25n/(2\cdot27)],
+\] where H is 1 for the baseline and n for the gain. The weight gives the first three exponent terms. The complex Gaussian density argument in Section~1 gives the last, since the mean slope is at most one and each residual variance exceeds 27. For the gain each marginal CDF uses just one normal and its coefficients have absolute sum below n.~Multiplying the displayed bound by \(4h(h/5)^{52}/(1-h/5)\) bounds the quadrature error on a panel of half-width h by Taylor truncation and exactness through degree 51.
+
+Run \texttt{python\ moderate.py} with python-flint 0.9.0. The full ball enclosures are recorded in moderate.txt. The final lower bounds exceed 1.0000066 in the simplex case and 1.0000035 in the positive-definite case. For sources and scope see Section~1.
+
+\section{What needs independent validation}
+The exact correction conditions on the sign of the common factor. Replacing the residuals by independent variables in that term would invalidate the construction. Our independent numerical check descends through the thresholds by binomial thinning instead of the largest-crossing recursion. It agrees with the integrals before error deductions within $2\cdot10^{-13}$. This comparison is diagnostic. The proof relies on the error bounds in Sections 1 and 2 and the Arb computations. To reproduce them, see the \href{https://github.com/blakestone-x/math/tree/main/gaussian-bh-43}{source directory}. Neither program has been formally verified.
+\begin{thebibliography}{2}
+\bibitem{dob} E. Dobriban. \emph{The Benjamini--Hochberg Procedure Can Fail to Control the FDR for Correlated Two-Sided Gaussian Tests}. \href{https://arxiv.org/abs/2607.12208}{arXiv:2607.12208}, 2026.
+\bibitem{meng} W. Meng. \emph{Finite-Dimensional Counterexamples to FDR Control of the Benjamini--Hochberg Procedure under Two-Sided Gaussian Dependence}. \href{https://hexagonmath.org/pdf/2612.00070v1}{Hexagon 2612.00070v1}, 2026.
+\end{thebibliography}
+\end{document}
