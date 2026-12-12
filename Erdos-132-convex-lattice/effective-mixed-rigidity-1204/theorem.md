@@ -103,7 +103,7 @@ e_d\le a_d+2x_d+b_d+8J\epsilon n .
 $$
 Subtract $v_d\ge x_d$ and average over the at least $J-K$ rich lengths. The mean of $b_d$ is at most $\alpha n/12$. The mean of $a_d$ is at most $\alpha n/6$ by §1, because
 $$
-J-K-6L(C_0 I^2J^{2/3}+1/2)=(K+3)W^2-K-3L>0.
+J-K-6L(C_0 I^2J^{2/3}+1/2)=L(K+3)W^2-K-3L>0.
 $$
 Since $8J\epsilon=\alpha/8$, we obtain
 $$

@@ -34,7 +34,7 @@ Here are the exact inputs needed at this step. As shown in [batch 1199, §§2–
 
 By averaging over the rich members of the $J$ largest distances, some rich $d$ has at most $\alpha n/6$ pairs internal to $B_I$. Indeed,
 $$
-(J-K)-6L(C_0 I^2 J^{2/3}+1/2)=(K+3)W^2-K-3L>0
+(J-K)-6L(C_0 I^2 J^{2/3}+1/2)=L(K+3)W^2-K-3L>0
 $$
 since $W\ge L\ge30$. The distance $d$ may depend on $t$.
 
