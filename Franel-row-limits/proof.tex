@@ -1,0 +1,169 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Exact two-adic convergence across Franel rows},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Number theory}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\Z}{\mathbb Z_2}
+\newcommand{\R}{\mathcal R}
+\newcommand{\val}{v_2}
+\newcommand{\alt}{\varepsilon}
+\newcommand{\repo}[2]{\href{https://github.com/blakestone-x/math/tree/main/#1}{#2}}
+\raggedbottom
+\begin{document}
+{\color{sea}\small\textsc{Research checkpoint 03\enspace /\enspace Proposed theorem}}\par
+{\fontsize{24}{28}\selectfont\color{ink}\bfseries Exact two-adic convergence\\ across Franel rows\par}
+\vspace{4pt}
+Let $F_q(r)=\sum_{k=0}^{2^q-1}\binom{2^q-1}{k}^r$. For distinct nonnegative integers $r,t$ of the same parity define
+\[
+ U_q(r,t)=\frac{F_q(r)-F_q(t)}{2^{h(q)}(r-t)},\qquad
+ h(q)=\begin{cases}3q-3& r,t\text{ odd},\\ q+1 & r,t\text{ even}.\end{cases}
+\]
+The normalization depends on parity. The speed at which these numbers approach their limits agrees in the two cases.
+\boxtext{\lead{Theorem} For every $q>p\ge5$,
+\[
+  \val\big(U_q(r,t)-U_p(r,t)\big)=p-1.
+\]
+Consequently the units $U_p$ converge to a unit $U_\infty$ with $\val(U_\infty-U_p)=p-1$. In the even case the difference formula already holds for $q>p\ge1$.}
+\sub{What this says}
+For a fixed pair of exponents, the low $p-1$ bits of the normalized difference at row $2^p-1$ agree with the limit and the next bit differs. At $p=10$ one knows exactly nine bits. This remains true for exponents differing by arbitrarily large powers of two.
+
+The companion \repo{Franel-even-differences}{even-power argument} uses elementary block sums. Here we prove the odd case by sharpening the moment method of \repo{Franel-dyadic-differences}{the earlier difference theorem}. The motivation is \href{https://mathoverflow.net/q/496222}{Wiesner's question} about one power at a time. Our conclusion compares changes across both the exponent and the row. We give all moment estimates needed below and an exact initial certificate on page 5.
+
+\sub{Proof plan for odd powers}
+Put $r=1+2z$ and $n_q=2^q-1$. Define the series
+\[
+ C_q(z)=\frac{F_q(1+2z)-F_q(1)}{2z\,2^{3q-3}}.
+\]
+We will prove that $C_q-C_{q-1}\equiv 2^{q-2}\pmod{2^{q-1}}$ coefficientwise for $q\ge6$. This stronger form is essential because the exponent difference may be very small two-adically. The leading term comes from cancellation between the first and third moments.
+\newpage
+\sect{01\enspace /\enspace Setup}{A more precise doubling identity}
+Write $\R=\Z\langle z\rangle$ for restricted power series, whose coefficients are two-adic integers tending to zero. All congruences are coefficientwise, also in $\R\langle X\rangle$. For an odd integer $u$, put $u^r=u(u^2)^z$, expanded by the binomial theorem. This agrees with ordinary powers at nonnegative integral $z$. With $u_q(k)=(-1)^k\binom{n_q}k$, define
+\[
+ L_q(P)=\sum_{k=0}^{n_q}u_q(k)P(k),\qquad
+ d_q(P)=2^{3-2q}\sum_{k=0}^{n_q}\frac{u_q(k)^r-u_q(k)}{2z}P(k).
+\]
+Antisymmetry gives $d_q(1)=0$, $d_q(X^2)=n_qd_q(X)$ and
+$d_q(X^4)=2n_qd_q(X^3)-n_q^3d_q(X)$. On restricted series $L_q$ takes values in $n_q!\R$, by the alternating finite-difference formula on each monomial.
+
+Let $T(X)=(1+2X)^{-1}$ and $H(j)=\sum_{i<j,\ i\ge0}T(i)$. For integer $j\ge0$ put $A_q(j)=\prod_{i=0}^{j-1}(1-2^qT(i))$. For $q\ge6$ we have the restricted-series estimates
+\[
+ H\equiv3X^2-2X^4\pmod8,\qquad A_q^r\equiv1-2^q rH\pmod{2^{2q-1}},
+ \qquad (A_q^r-A_q)/(2z)\in2^q\R\langle X\rangle .
+\]
+Indeed the power sum interpolating $\sum_{i=0}^{j-1} i^b$ has coefficient orders at least $-\lfloor\log_2(b+1)\rfloor$, since a falling factorial of degree $k$ sums to the next one divided by $k+1$. Expand $T$ as a geometric series. This removes $b\ge5$ modulo eight. For $b=4$, the sum $(6X^5-15X^4+10X^3-X)/30$ multiplied by $16$ also vanishes modulo eight. Only $b=0,1,2,3$ remain. Their sum is $X-X(X-1)+\tfrac23 X(X-1)(2X-1)-2X^2(X-1)^2$. The identical bound interpolates sums of $T^a$ integrally for all positive integers $a$. Thus $\log A_q=-\sum_{a\ge1}(2^{qa}/a)\sum_{i<X}T(i)^a$ has first term $-2^qH$ and remaining terms divisible by $2^{2q-1}$. Exponentiation proves both assertions using $\val(j!)\le j-1$.
+
+\lead{Doubling} Let $s=q-1$ and put
+\[
+ BP=P(2X)+P(2X+1),\qquad
+ KP=H(X)P(2X)+H(X+1)P(2X+1).
+\]
+Then, provided $d_s$ is integral on restricted series,
+\begin{equation}
+ d_q(P)=\tfrac14d_s(BP)+E_q(P),\qquad
+ E_q(P)\equiv -2^{q-2} r\,d_s(KP)\pmod{2^{q+1}}.
+\end{equation}
+Split the product $u_q(k)=\prod_{j=1}^k(1-2^q/j)$. The entries at $2j,2j+1$ are $u_s(j)A_q(j),u_s(j)A_q(j+1)$. The split gives $d_s$ of the two weighted tests divided by four. Subtracting the exponent-one terms adds $2^{3-2q}L_s$ on a multiple of $2^q$, of order at least $2^s-(2q-3)\ge q+1$. The discarded exponential error has order $2q-3\ge q+1$.
+\newpage
+\sect{02\enspace /\enspace Precision}{Controlling the moving moments}
+For $s\ge5$ write $a_j=d_s(X^j)$. We use the bounds
+\[
+ d_s(\R\langle X\rangle)\subseteq\R,\;
+ a_1\equiv2\pmod{16},\quad a_2\equiv-2\pmod{16},\quad
+ a_3\equiv1\pmod4,\quad a_4\equiv0\pmod4 .
+\]
+The base is on page 5. For a monomial of positive degree, $BP$ has even linear coefficient and all higher coefficients divisible by four. Hence (1) preserves integrality. Its main terms for $X$ and $X^3$ are $a_1$ and $(6a_1+12a_2+16a_3)/4$, respectively. As $q\ge6$, (1) preserves the stated residues for these two. The other two follow by antisymmetry. Passing from polynomials to restricted series uses continuity of the finite sum.
+
+\lead{Sharper error terms} Modulo two, $KP$ reduces to $X^2P(0)+(X+1)^2P(1)$, so $E_q(P)\equiv0\pmod{2^{q-1}}$. For $P=X$ we have $KX=(4X+1)H+1$ by $H(X+1)=H(X)+T(X)$. Its moment is $3a_2+4a_3-2a_4\equiv-2\pmod8$. For $P=X^3$, $KX^3\equiv (2X+1)H+1\pmod4$, whose moment is zero modulo four. Thus
+\[
+ E_q(X)\equiv2^{q-1}r\pmod{2^{q+1}},\qquad E_q(X^3)\equiv0\pmod{2^q}.
+\]
+
+\lead{Successive rows} Set $e_q=d_q-d_{q-1}$ and write $e_{q,j}=e_q(X^j)$. For $q\ge6$ we obtain
+\begin{align}
+ e_q(\R\langle X\rangle)&\subseteq2^{q-3}\R, & e_{q,4}&\in 2^{q-2}\R,\notag\\
+ e_{q,1}/2^{q-1}&\equiv r\pmod4, &
+ e_{q,2}/2^{q-1}&\equiv1\pmod2,\qquad
+ e_{q,3}/2^{q-3}\equiv3r\pmod4.\tag{2}
+\end{align}
+The first moment is immediate from $E_q(X)$. The second follows from $n_q-n_{q-1}=2^{q-1}$ and evenness of $a_1$. The starting estimates on all degrees and degree three at $q=6$ are on page 5. For $q\ge7$, subtract the two recurrences (1). The constant term vanishes. For the linear term one loses at most one bit, the quadratic term is integral after division by four, and degrees three and up gain at least one bit. With the error bounds these prove the first inclusion. The fourth moment bound follows from the identity on page 2.
+
+For the cubic term, after dividing by $2^{q-3}$ the errors vanish modulo four. The three terms from $BP$ give $3r+2+2\equiv3r\pmod4$, using the preceding row of (2). This closes the induction.
+\newpage
+\sect{03\enspace /\enspace Cancellation}{The first changing bit}
+Apply the alternating test $\alt(k)=(-1)^k$ directly to the signed row. By definition $d_q(\alt)=2^q C_q$. The split on page 2 gives
+\[
+ 4C_q\equiv d_s\left(\frac{A_q(X)^r-A_q(X+1)^r}{2^q}\right)
+       \pmod{2^{q+2}} .
+\]
+Indeed the finite-difference error after this division has order at least $2^s-(3q-5)\ge q+2$ for $q\ge6$. The consecutive-product rule $A_q(X+1)=A_q(X)(1-2^q T)$ holds for the interpolated series because it holds at every nonnegative integer, a set with a limit point at zero. Hence the test inside $d_s$ equals
+\[
+ rT-2^q\left(r^2HT+\binom r2 T^2\right)\pmod{2^{q+2}}.
+\]
+To check precision, the terms of binomial index $i\ge3$ after division have order at least $(q-1)(i-1)\ge q+2$. The remaining product errors have order at least $2q-1$. In this series $\binom r2=rz$ is integral.
+
+Both $d_s(T^2)$ and $d_s(HT)$ vanish modulo four. For the first use $T^2\equiv1$ and for the second use $HT\equiv-X^2+2X^3+2X^4\pmod4$ and page 3. This proves
+\begin{equation}
+ 4C_q\equiv r\,d_{q-1}(T)\pmod{2^{q+2}} .\tag{3}
+\end{equation}
+
+Take $q\ge7$ so both rows admit (3). With $s=q-1$, equation (2) gives
+\[
+ e_s(T)\equiv -2e_{s,1}+4e_{s,2}-8e_{s,3}\pmod{2^{s+2}} .
+\]
+The fourth term gains four bits on top of $s-2$, and all later terms gain at least five on top of $s-3$. Dividing the displayed congruence by $2^s$ gives
+\[
+ e_s(T)/2^s\equiv-r+2-3r\equiv2\pmod4.
+\]
+Thus $4(C_q-C_{q-1})\equiv2^q\pmod{2^{q+1}}$. Page 5 verifies the same result for $q=6$ and $C_5\equiv1\pmod2$ coefficientwise.
+
+Now $U_q(r,t)$ for $r=1+2z,\ t=1+2w$ is the divided difference of $zC_q(z)$ at $z,w$. Divided differences preserve integral coefficientwise divisibility by the difference-of-powers formula. Thus $U_q-U_{q-1}\equiv2^{q-2}\pmod{2^{q-1}}$. On summing, the first increment is the unique one of smallest valuation, even for the infinite sum. This proves the odd case.\hfill$\square$
+\newpage
+\sect{04\enspace /\enspace Reproduction}{The initial certificate}
+Use $b_k=\binom{2^q-1}k$ and $P_i(z)=\prod_{j=1}^{i-1}(z-j)$. Equation
+\[
+ \frac{u_q(k)^r-u_q(k)}{2z}=\sum_{i\ge1}
+  \frac{(-1)^k b_k(b_k^2-1)^i}{2i!}P_i(z)
+\]
+follows by expanding $(b_k^2)^z$. Each summand has order at least $2i$, since $8\mid b_k^2-1$ and $\val(i!)\le i-1$. Multiply by $k^j$ and sum, dividing by $2^{2q-3}$ to get $d_q(X^j)$. Alternatively multiply by $(-1)^k$ and divide the sum by $2^{3q-3}$ to get $C_q$.
+
+In the table, brackets $[i]$ mean the specific summand multiplying $P_i$ after these operations. The minima are over $0\le j\le63$. Set $a_j=d_5(X^j)$ and $b'_j=e_{6,j}$. The last column is $(C_6-C_5)[i]/16$ modulo two. All residues in the other three residue columns are modulo $16,4,4$, respectively.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$i$ & $\min_j\val(a_j[i])$ & $a_1[i]$ & $a_3[i]$ & $\min_j\val(b'_j[i])$ & $b'_3[i]/8$ & last\\
+\midrule
+1&0&2&1&3&1&1\\
+2&3&0&0&4&2&0\\
+3&4&0&0&7&0&0\\
+4&6&0&0&8&0&0\\
+5&8&0&0&10&0&0\\
+6&12&0&0&12&0&0\\
+7&13&0&0&15&0&0\\
+8&14&0&0&18&0&0\\
+9&16&0&0&18&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the same computation $C_5[i]$ is odd at $i=1$ and even at the other eight indices. For $i\ge10$ the raw order is at least 20, enough even after dividing by $2^{15}$ for $C_6$. All higher $j$ follow by taking monomial remainders modulo the monic polynomial $\prod_{k=0}^{63}(X-k)$, since both rows use nodes in this range. In particular $e_{6,3}/8\equiv1+2(z-1)\equiv3r\pmod4$.
+
+\sub{Scope and checks}
+The supplied \emph{verify.py} uses exact integer sums and rational arithmetic for this certificate. Its separate direct test compares 9,450 normalized differences at rows $5\le p<q\le14$, including pairs with exponent gap $2^{72}$. These tests are finite evidence. The limiting statement relies on the induction. This research draft has no formal proof-assistant certification or priority claim.
+\end{document}
