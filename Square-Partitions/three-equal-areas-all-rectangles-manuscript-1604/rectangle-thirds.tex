@@ -1,0 +1,618 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr}
+\usepackage[margin=.94in,top=.91in,bottom=.94in,headheight=16pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{dim}{HTML}{425F6F}
+\definecolor{pale}{HTML}{D6EEE9}
+\definecolor{sky}{HTML}{DBE7F7}
+\definecolor{sand}{HTML}{F9E6C6}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,
+ pdftitle={The Y-strip transition for equal thirds of a rectangle},
+ pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Geometric optimization}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\half}{\tfrac12}
+\newcommand{\st}{\ast}
+\newcommand{\lead}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\sqr}[1]{\sqrt{\pi #1}}
+\newcommand{\diff}{\mathbin{\triangle}}
+\newcommand{\repo}{\href{https://github.com/blakestone-x/math/tree/3b78d06c6e90e544271ad7602ea8b1f74fefddbc/Square-Partitions/three-equal-areas-all-rectangles-1593}{repository proof and arithmetic}}
+\begin{document}
+\color{ink}
+{\fontsize{23}{27}\selectfont\bfseries The Y--strip transition for equal thirds\\[2pt]of a rectangle\par}
+\vspace{5pt}
+\lead{Abstract.} We determine the shortest cuts dividing a rectangle into
+three equal areas. With the shorter side normalized to one, a pair of
+circular arcs meeting a straight trunk is optimal up to aspect ratio
+$3-\pi/4-3\sqrt3/8$. Beyond it, two parallel crosscuts are optimal.
+Both types, and no others, minimize at the transition. We allow
+disconnected measurable regions, obtain a prescribed-area extension,
+and prove sharp quadratic stability for each fixed set of data.
+
+\sect{The transition}
+Let $R=(0,1)\times(0,H)$ with $H\ge1$. For a measurable partition
+$E=(E_1,E_2,E_3)$ modulo null sets, write
+\[
+  L(E)=\tfrac12\sum_{i=1}^3 P(E_i;R),\qquad
+  C=\frac{\pi}{6}+\frac{\sqrt3}{4},\qquad
+  a_0=1-\frac C2,\qquad H_0=3a_0 .
+\]
+Here $P$ is relative perimeter; each internal interface is counted once.
+Define $Y(a)$ by the trunk from $(1/2,0)$ to $(1/2,h)$,
+$h=2a-\pi/6+\sqrt3/4$, with left arm
+\[
+ v=h+\sqrt{1-u^2}-\sqrt3/2\quad(0\le u\le1/2)
+\]
+and its reflection in the vertical midline. The two terminal areas are $a$.
+
+\begin{theorem}[Equal thirds]\label{thm:equal}
+If $|E_i|=H/3$, then $\min L=\min\{2,\,2H/3+C\}$. Up to rectangle
+isometries and relabeling, the only minimizer is $Y(H/3)$ for $H<H_0$,
+and the three equal horizontal strips for $H>H_0$. At $H=H_0$ exactly
+these two types minimize.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round]
+\pgfmathsetmacro{\crit}{3-pi/4-3*sqrt(3)/8}
+\pgfmathsetmacro{\junctionY}{2*\crit/3-pi/6+sqrt(3)/4}
+\begin{scope}[x=2.42cm,y=2.42cm]
+\fill[pale] (0,0) rectangle (1,\crit);
+\fill[sky] (0,0)--(.5,0)--(.5,\junctionY) arc(60:90:1)--cycle;
+\fill[sand] (1,0)--(.5,0)--(.5,\junctionY) arc(120:90:1)--cycle;
+\draw[ink,line width=.8pt] (0,0) rectangle (1,\crit);
+\draw[sea,line width=1.2pt] (.5,0)--(.5,\junctionY) arc(60:90:1);
+\draw[sea,line width=1.2pt] (.5,\junctionY) arc(120:90:1);
+\fill[sea] (.5,\junctionY) circle[radius=1.6pt];
+\node at (.25,.49) {$\frac13$};
+\node at (.75,.49) {$\frac13$};
+\node at (.50,1.31) {$\frac13$};
+\node[below=3pt] at (.5,0) {Y};
+\end{scope}
+\begin{scope}[shift={(3.17cm,0cm)},x=2.42cm,y=2.42cm]
+\fill[sky] (0,0) rectangle (1,{\crit/3});
+\fill[sand] (0,{\crit/3}) rectangle (1,{2*\crit/3});
+\fill[pale] (0,{2*\crit/3}) rectangle (1,\crit);
+\draw[ink,line width=.8pt] (0,0) rectangle (1,\crit);
+\foreach \j in {1,2} {\draw[sea,line width=1.2pt] (0,{\j*\crit/3})--(1,{\j*\crit/3});}
+\foreach \j in {1,3,5} {\node at (.50,{\j*\crit/6}) {$\frac13$};}
+\node[below=3pt] at (.5,0) {Strips};
+\end{scope}
+\begin{scope}[shift={(7.33cm,.33cm)},x=5.8cm,y=3.9cm]
+\pgfmathsetmacro{\p}{\crit-1}
+\pgfmathsetmacro{\lo}{2/3+pi/6+sqrt(3)/4-1.5}
+\draw[dim,->] (0,0)--(0,.90) node[above] {$L$};
+\draw[dim,->] (0,0)--(1.08,0) node[right] {$H$};
+\draw[dim,densely dashed] (0,.5)--(\p,.5)--(1,{\lo+2/3});
+\draw[dim,dotted] (\p,0)--(\p,.5);
+\draw[sea,line width=1.6pt] (0,\lo)--(\p,.5)--(1,.5);
+\fill[sea] (\p,.5) circle[radius=1.75pt];
+\node[left=2pt] at (0,.5) {$2$};
+\node[below=2pt] at (0,0) {$1$};
+\node[below=2pt] at (1,0) {$2$};
+\node[below=2pt] at (\p,0) {$H_0$};
+\node[sea] at (.19,.34) {Y};
+\node[sea] at (.82,.41) {Strips};
+\node[dim] at (.49,.715) {$2H/3+C$};
+\end{scope}
+\end{tikzpicture}
+
+\parbox{.97\linewidth}{\small\textbf{Figure 1.} Both partitions at
+$H_0=1.565082783764\ldots$; fractions indicate shares of the total area.
+The solid graph is the minimum. Dashed lines continue the two candidate
+lengths.}
+\end{center}
+
+The proof compares arbitrary networks to these configurations.
+It does not assume a minimizing network is connected, stationary, or
+symmetric. The argument and its precise range are given below.
+
+\newpage
+\sect{Prescribed areas}
+Let the positive prescribed areas $A_i$ sum to $H$. Put
+\[
+ m=\min_i A_i,\qquad a=\min\{m,a_0\},\qquad M=2a+C .
+\]
+Use the following list $\mathcal F$, with all isometric images and all
+label assignments respecting the areas:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item if $m\ge a_0$, three strips in any order, divided by unit crosscuts;
+\item if two areas equal $a$, the configuration $Y(a)$.
+\end{itemize}
+\begin{theorem}[Bound, rigidity and stability]\label{thm:general}
+Suppose $m\ge1/\pi$. Then $L(E)\ge M$, with equality precisely for
+$E\in\mathcal F$ modulo null sets. If the list is nonempty, there is
+a finite constant $B$ depending only on the fixed data such that
+\begin{equation}\label{eq:stability}
+   d(E)^2\le B(L(E)-M),\qquad
+   d(E)=\min_{F\in\mathcal F}\sum_i |E_i\diff F_i|.
+\end{equation}
+No exponent smaller than two suffices.
+\end{theorem}
+
+This determines the minimum if the two smallest areas coincide or if
+all three are at least $a_0$. If the list is empty the bound is strict;
+we do not compute the minimum in that case. No uniform constant
+across a change of minimizing type is asserted.
+
+\lead{Attainment.} For $Y(a)$ the highest ordinate is $2a+1-C<H$ since
+$H\ge3a$ and $a>1-C$; also $h>0$. Each terminal area is
+$h/2+\pi/12-\sqrt3/8=a$. The two unit-radius arms have total length
+$\pi/3$, so $L=h+\pi/3=M$. Strips cost two. Since $H/3\ge1/3>1/\pi$,
+Theorem~\ref{thm:equal} follows from Theorem~\ref{thm:general}.
+For shorter side $b$, scale areas by $b^2$ and lengths by $b$ when
+returning from these normalized formulas.
+
+\lead{Antecedents.} El-Khechen's experimental study
+\cite[Figures 44--45]{ElKhechen} gives a square candidate of length
+$1.623278$ and a straight-cut value $2.0000$ for $1\times2$.
+Lafond \cite[Figure 7]{Lafond} calculates the square Y and distinguishes
+it from a proof of optimality. Du \cite{OEIS} records its constant.
+The threshold follows immediately by comparing two candidate lengths;
+the issue is a lower bound over all partitions. This AI-assisted draft for mathematical review makes no priority claim.
+
+A single free-perimeter enclosure in a rectangle \cite{Altshuler},
+three chambers in a disk \cite{Canete}, and double bubbles on flat tori,
+cylinders and infinite strips \cite{Corneli} involve different constraints.
+The lens in \S\ref{sec:cross} is related to planar lens geometry
+\cite{Alama}; we prove the required bounded-face estimate directly.
+
+\lead{Proof strategy.} Crossing paths either certify strips or force an
+extra length cost. In the remaining case we bound the area outside three
+principal faces, merge the small pieces, and reduce to a single Y.
+A field adapted to the junction controls both its displacement and the
+shapes of all three arms. This extends the square arguments in
+\cite{Square}; the proof here is self-contained apart from standard
+isoperimetry and the polyhedral density theorem in the appendix.
+
+\newpage
+\sect{Crossing paths and a lens estimate}\label{sec:cross}
+First take a finite embedded polygonal interface network. Allow bends,
+interior triple junctions, distinct degree-one tips on open walls, no
+other wall contacts, and simple closed components. Across every edge
+the two labels differ. A label may occupy many open faces.
+Appendix~\ref{sec:density} removes the finite-network restriction.
+
+A face \emph{meets} a wall if it is incident to an open interval of that
+wall. A face meeting opposite walls \emph{crosses}; so does its label.
+Such a face contains a simple polygonal crossing path except for its
+wall endpoints. Crossing paths of distinct faces cannot join perpendicular
+wall pairs. For paths joining the same walls the endpoint orders agree
+on both walls. Both facts follow by separation along a crosscut.
+
+Write $P$ for relative perimeter in $R$. An uncrossed face of area $v$
+costs at least $\sqrt{\pi v}$ by reflection in at most two adjacent
+walls and planar isoperimetry. The bounds with just one or no wall
+are $\sqrt{2\pi v}$ and $2\sqrt{\pi v}$, respectively. Perimeters add
+over faces of one label. In particular, an uncrossed label of area $v$
+costs at least $\sqrt{\pi v}$.
+
+For any union $D$ of faces merge across all internal edges. Then
+\begin{equation}\label{eq:profile}
+ P(D)\ge\min\{1,\sqrt{\pi|D|},\sqrt{\pi|R\setminus D|}\}.
+\end{equation}
+Indeed, if either color has no crossing, sum its uncrossed bounds.
+If both cross they do so in the same direction, and almost every
+perpendicular slice meets both. Projection gives cost at least one.
+The two-color graph has no triple junctions after merging. In particular,
+a crossing face whose complement has area at least $1/\pi$ costs at
+least one, by the two alternatives just considered.
+
+If all labels cross, projection gives $L\ge2W$, with $W\ge1$ the
+distance between the crossed walls. The following estimate is needed
+when precisely one label fails to cross.
+\begin{lemma}\label{lem:lens}
+If exactly two labels cross and the third has area $v$, then
+\[
+ L\ge W+\kappa\sqrt v,\qquad
+ \kappa=2\sqrt{\pi/3-\sqrt3/4}.
+\]
+\end{lemma}
+\begin{proof}
+Rotate axes if needed. Take a path of each crossing label from $x=0$
+to $x=W$. Each face of the third lies in the middle band between
+the paths or outside it. Exterior faces cost at least $\sqrt{\pi\cdot
+\mathrm{area}}$ each, on distinct edges. For a middle face $F$ let
+$w(F)$ be the length of its horizontal projection. The band costs at least
+\[
+ W+\sum_F (P(F)-w(F)).
+\]
+Indeed count the boundaries of these faces first. At every generic $x$
+outside their projections, consecutive intersections with the two
+different paths enclose an interval in the band requiring a cut between
+the two crossing labels. These cuts project onto length at least
+$W-\sum_F w(F)$. The paths themselves are not charged.
+
+\newpage
+For a middle face of area $b$ and width $w$, orient and translate the
+horizontal coordinate so its projection has endpoints $0,w$, with
+its only possible free wall at 0. It cannot meet the top or bottom,
+by the two enclosing paths. With $\lambda w=\sqrt3/2$ and outer
+unit normal $\nu$, integrate
+\[
+ 1\ge\lambda x\nu_x+\sqrt{1-\lambda^2 x^2}\,|\nu_y|
+\]
+on the charged boundary. Divergence gives $\lambda b$ from the first
+term, since the horizontal field vanishes on the possible free wall.
+Every generic slice in the projection has at least two charged
+endpoints. Thus
+\begin{align*}
+ P(F)-w&\ge\lambda b+2\int_0^w\!\sqrt{1-\lambda^2x^2}\dd x-w\\
+ &=\frac{\sqrt3\,b}{2w}+\left(\frac{2\pi}{3\sqrt3}-\frac12\right)w
+ \ge\kappa\sqrt b .
+\end{align*}
+Sum over faces and use $\sqrt\pi>\kappa$. No paths were assumed monotone.
+\end{proof}
+
+\sect{Repairing disconnected labels}\label{sec:repair}
+For the lower bound and the small-deficit argument set
+$\eps=\max(0,L-M)\le .001$. All numerical comparisons below are
+certified in Appendix~\ref{sec:guards}. Defer any three-crossing case
+to \S\ref{sec:strips}; Lemma~\ref{lem:lens} excludes exactly two crossings
+since $1+\kappa\sqrt a>M+.001$.
+
+Put $s=\sqrt{\pi a}$. Charge a baseline $s$ to each uncrossed label
+and one to the crossing label, if any. Since at least two labels are
+uncrossed and $s\ge1$, the total excess available is at most
+\[
+ B_0+2\eps,\qquad B_0=2M-1-2s<.45 .
+\]
+The crossing label has just one crossing face, for each such face
+costs at least one by the dichotomy proving \eqref{eq:profile}. Keep
+it as the \emph{core}; its remaining faces, called satellites, cost
+at least $\sqrt{\pi d}$ if their total area is $d$.
+
+For an uncrossed label keep a largest face as core. Its area exceeds
+$a/2$: otherwise $\sqrt v\ge v/\sqrt{a/2}$ for each face, making the
+label cost at least $\sqrt2\,s$, impossible since
+$B_0+2\eps<(\sqrt2-1)s$. Its total satellite area $d$ is less than
+$a/2$ by the same cost test applied separately to the core and satellites.
+The excess over $s$ is at least
+\[
+ f_a(d)=\sqrt{\pi(a-d)}+\sqrt{\pi d}-s .
+\]
+This increasing concave function on $[0,a/2]$ vanishes at zero and
+is bounded by $\sqrt{\pi d}$. Take $D=.05$ for $a\le .4$ and $D=.11$
+for $a>.4$. Then $D<a/2$ and $f_a(D)>B_0+2\eps$. If the total satellite
+area $\delta$ were at least $D$, trim the individual totals to sum to $D$.
+The excess bounds still hold at the trimmed arguments, including for
+the crossing label. Concavity forces their sum to be at least $f_a(D)$,
+a contradiction. Hence $\delta<D$.
+
+\newpage
+\lead{Merging.} Group the satellites by edge adjacency, irrespective of
+label. Assign each connected group to a core with greatest shared edge
+length. Some core is adjacent since generic polygonal paths crossing
+edges and avoiding vertices connect the face adjacency graph. The
+three resulting chambers are connected, with no new edges. A merged
+junction disappears, remains trivalent or becomes a bend. At least a
+third of the interior boundary of the satellite union is erased. By
+\eqref{eq:profile}, since $\delta<.11$ and $H\ge1$, the repaired
+length $L'$ satisfies
+\begin{equation}\label{eq:repair}
+     L'\le L-r,\qquad r=\sqrt{\pi\delta}/3 .
+\end{equation}
+Each chamber has area at least $a-\delta$, and the sum of the positive
+area losses of the three labels is at most $\delta$.
+
+\lead{Topology after repair.} Put $t=\sqrt{\pi(a-\delta)}$ and
+$p=\min(1,t)$. Each chamber costs at least $p$, an uncrossed one at
+least $t$. Again defer three crossings. Exactly two crossings would give
+$L\ge 1+\kappa\sqrt{a-\delta}+r>M+.001$, impossible.
+
+An off-wall chamber gives $2L'\ge2t+2p$, also excluded. Thus no cycle
+of internal interfaces exists: it would enclose an off-wall chamber.
+By Euler's formula after adjoining the rectangle boundary, each
+nonempty tree with $k$ tips adds $k-1$ faces. These contributions sum
+to two. Two simple cuts would each isolate a different end chamber,
+at least one uncrossed, so $L'\ge t+p$, impossible. The network is
+therefore a Y. If its three tips are not on distinct walls, two
+consecutive tips bound a cornerless wall interval. That chamber meets
+just one wall, and at least one other chamber is uncrossed. This gives
+$2L'\ge(1+\sqrt2)t+p$, also impossible. The Y has tips on distinct walls.
+
+\sect{A field adapted to the junction}\label{sec:fields}
+Orient the Y with tips on the left, right and bottom walls. The width
+$W$ is now $1$ or $H$. Rescale both axes by $1/W$. Orient the three
+arms $U,V,T$ from the left, right and bottom walls to the junction
+$(x,y)$, with $x\le1/2$ after reflection. Write $A,B$ for the
+\emph{unscaled} left and right terminal areas. In scaled lengths, the
+terminal chambers are uncrossed, so $\ell_U+\ell_T,\ell_V+\ell_T
+\ge t/W$. Hence
+\begin{equation}\label{eq:arms}
+ (\ell_U+\ell_V)/2\le(L'-t)/W\le .87,\qquad
+ \ell_T\le L'/W-1\le1+\eps .
+\end{equation}
+Set
+\[
+ d_0=\tfrac12-x,\qquad k=\min\{2d_0,1/(2+2\eps)\},\qquad
+ \alpha=1+k,\quad\beta=1-k,\quad\gamma=2k .
+\]
+For running coordinates $(u,v)$, use $w=1-u$ on the right arm.
+Take these unit tangent fields (the right one in $(w,v)$ coordinates):
+\[
+ F_U=(\sqrt{1-\alpha^2u^2},-\alpha u),\quad
+ F_V=(\sqrt{1-\beta^2w^2},-\beta w),\quad
+ F_T=(-\gamma v,\sqrt{1-\gamma^2v^2}) .
+\]
+
+\newpage
+They exist along the \emph{entire} arms. Indeed $\beta\le1$,
+$\gamma\ell_T\le1$ and $\ell_U\ge2u_{\max}-x$, $\ell_V\ge1-x$.
+By \eqref{eq:arms},
+$\alpha u_{\max}\le(1+2d_0)(.87-d_0)<.94$.
+
+\lead{The exact identity.} For $0\le\mu z\le1$ with $z,\mu\ge0$ set
+\[
+ G_\mu(z)=\int_0^z \sqrt{1-\mu^2 q^2}\dd q,\qquad
+ g(z)=\int_0^1\sqrt{1-z^2 q^2}\dd q\quad(0\le z\le1).
+\]
+Let $S$ be the sum of the three nonnegative errors
+$\int(1-\tau\cdot F)\dd s$, with $\tau$ the oriented unit tangent on
+each arm. Green's formula gives
+\[
+ A/W^2=\int_U v\dd u-\int_T v\dd u,\qquad
+ B/W^2=\int_V v\dd w-\int_T v\dd w.
+\]
+Integrating by parts, the field integrals on the three arms are
+\begin{align*}
+ &G_\alpha(x)+\alpha A/W^2-\alpha\int_T u\dd v,\\
+ &G_\beta(1-x)+\beta B/W^2-\beta\int_T (1-u)\dd v,\\
+ &G_\gamma(y)-\gamma xy+\gamma\int_T u\dd v .
+\end{align*}
+Since $\gamma=\alpha-\beta$, the trunk integrals cancel except for
+$-\beta y$. Thus
+\begin{equation}\label{eq:id}
+ \frac{L'}W=\frac{\alpha A+\beta B}{W^2}+C+Q+J+S,\quad
+ \begin{aligned}
+ Q&=G_\alpha(x)+G_\beta(1-x)-C,\\
+ J&=G_\gamma(y)-(1-2kd_0)y.
+ \end{aligned}
+\end{equation}
+
+\lead{Side and trunk errors.} We have $G_\mu(z)=z\,g(\mu z)$, with $g$
+decreasing and $g(1/2)=C$. Replace $k$ in $Q$ by
+$k^*=\min(2d_0,1/2)$, calling the result $Q^*$. For this choice, both
+products $\alpha x,\beta(1-x)$ are at most $1/2$. If $d_0\le1/4$,
+they equal $1/2-2d_0^2$; otherwise $x\le1/4$, $\alpha=3/2$ and
+$\beta=1/2$. Thus $Q^*\ge0$. Since $|k-k^*|\le\eps/2$ and
+$|g'|\le1$ up to $.501$ by differentiation, $|Q-Q^*|\le\eps/2$.
+
+Concavity of $z\mapsto g(\sqrt z)$ on $[0,1]$ yields
+$g(u)\ge1-(1-\pi/4)u^2$. Using $k\le2d_0$ and $y\le1+\eps$ gives
+\[
+ J\ge 2kd_0y\,[1-4(1-\pi/4)(1+\eps)^2]\ge0.
+\]
+For the original terminal areas $A_i,A_j$, the area-loss bound after
+\eqref{eq:repair} gives
+\[
+ \alpha A+\beta B\ge2a+\tfrac12(A_i+A_j-2a)-\tfrac32\delta .
+\]
+
+\newpage
+\lead{Conclusion of the lower bound.} Combining with
+\eqref{eq:id} and \eqref{eq:repair} yields
+\begin{equation}\label{eq:master}
+ \begin{aligned}
+ L-M\ge{}&(W-1)(C-2a/W)+\frac{A_i+A_j-2a}{2W}\\
+ &+r-\frac{3\delta}{2W}+W(Q^*+J+S)-W\eps/2 .
+ \end{aligned}
+\end{equation}
+Every grouped term before the last is nonnegative: if $W=H$ then
+$2a/W\le2/3<C$, and
+\[
+ r-3\delta/(2W)\ge(\sqrt\pi/3-1.5\sqrt{.11})\sqrt\delta>.09\sqrt\delta
+ \quad(\delta>0).
+\]
+Thus $L<M$ is impossible since it would give $\eps=0$. In the
+three-crossing cases deferred above, $L\ge L'\ge2$ directly.
+This proves the finite lower bound.
+
+\sect{Near equality with three crossings}\label{sec:strips}
+Fix the prescribed data throughout the stability proof and let
+$\eps=L-M$ tend to zero. Work with the original or repaired network
+having three crossing labels; set $\delta=r=0$ if there was no repair.
+Its length is at least $2W$ where $W$ is the crossing span. The finite
+choices $W\in\{1,H\}$ and $M\le2$ force $W=1$, $M=2$ for sufficiently
+small deficit. Then $r\le\eps$, so $\delta=O(\eps^2)$.
+
+Use three horizontal crossing paths. Almost every vertical slice has
+at least two cuts. If it has exactly two, the labels occur in the fixed
+bottom-to-top order of the paths. Indeed the lowest path separates the
+bottom from the middle path, and the middle path separates the lowest
+from the highest. Following a vertical line down from the upper path
+thus meets the other two in order as a subsequence, even for paths that
+backtrack.
+
+Write $N(x)$ for the slice cut count and $X,Y$ for total absolute
+horizontal and vertical variations over all interfaces of this network.
+Projection and the triangle inequality give
+\[
+ 2\le X=\int_0^1N(x)\dd x,\qquad X^2+Y^2\le(2+\eps)^2 .
+\]
+The exceptional abscissas with more than two cuts have measure at most
+$\eps$, and $Y=O(\sqrt\eps)$. The length $f_i(x)$ of label $i$ on
+a vertical slice has essential oscillation at most $Y$: a change
+between two generic slices can occur only at ordinates in the vertical
+projection of an interface. Its mean differs from $A_i$ by at most
+$\delta$. On each good slice both separating heights therefore differ
+from the prescribed strip heights by $O(\sqrt\eps)$. Bad slices cost
+at most $2H\eps$ in integrated summed symmetric difference. Undoing
+repair adds at most $2\delta$. This proves $d(E)=O(\sqrt\eps)$.
+
+\newpage
+\sect{Near equality for a Y}
+For a sequence in \S\ref{sec:fields} with $\eps\to0$,
+\eqref{eq:master} forces $W=1$ and $A_i=A_j=a$ eventually:
+all other choices incur fixed positive deficits. Also
+$\delta=O(\eps^2)$ and $Q^*+J+S=O(\eps)$. On each arm,
+\begin{equation}\label{eq:tau}
+ \int|\tau-F|^2\dd s=2\int(1-\tau\cdot F)\dd s=O(\eps),\qquad
+ \int|\tau-F|\dd s=O(\sqrt\eps)
+\end{equation}
+by bounded length.
+
+\lead{Centering.} Only $x=0,1/2$ give $Q^*=0$, by strict decrease of
+$g$ and the product bounds in \S\ref{sec:fields}. If $x$ tended to zero
+along a subsequence, $k$ would tend to $1/2$, so the bound on $J$
+would force $y\to0$. The left field has horizontal component uniformly
+positive by $\alpha u<.94$. Thus \eqref{eq:tau} forces the left length
+to vanish. On the trunk the field's vertical component is nonnegative.
+Integrating \eqref{eq:tau} from any point to the junction bounds its
+ordinate by $y+O(\sqrt\eps)$. The entire trunk would then have
+vertical field component tending uniformly to one, and hence vanishing
+length too. This contradicts $A\to a>0$.
+
+Consequently $x\to1/2$, and eventually $k=k^*=2d_0$. Differentiating
+gives $-g'(u)\ge u/3\ge1/8$ on $[3/8,1/2]$, whence
+\[
+ Q^*=g(1/2-2d_0^2)-g(1/2)\ge d_0^2/4 .
+\]
+Thus $x=1/2+O(\sqrt\eps)$, $\alpha,\beta=1+O(\sqrt\eps)$, and
+$\gamma=O(\sqrt\eps)$.
+
+\lead{Recovering the arms.} By \eqref{eq:tau} the trunk has horizontal
+variation $O(\sqrt\eps)$ and its vertical displacement equals arclength
+up to $O(\sqrt\eps)$ uniformly. For either side arm use local horizontal
+coordinate $u$ from its wall, with $\mu=\alpha$ or $\beta$.
+Here $\mu u$ stays uniformly below one: on the right use
+$w_{\max}\le .87+d_0$ as in \S\ref{sec:fields}. Along the exact field,
+the arclength derivatives of
+\[
+ \arcsin(\mu u)/\mu,\qquad v-\sqrt{1-\mu^2u^2}/\mu
+\]
+are 1 and 0. Their gradients stay bounded. Therefore, for arclength
+$\rho$ measured from the wall, \eqref{eq:tau} gives uniformly
+\[
+ \arcsin(\mu u)/\mu=\rho+O(\sqrt\eps),\qquad
+ v=y+\sqrt{1-u^2}-\sqrt3/2+O(\sqrt\eps).
+\]
+Both lengths are $\pi/6+O(\sqrt\eps)$. In the formula for $A$ the
+trunk integral is $O(\sqrt\eps)$. Integrate the main term of $v$
+on $U$ by its antiderivative even when $u$ backtracks; bounded total
+variation controls the error. We get
+\[
+ a+O(\delta)=A=y/2+\pi/12-\sqrt3/8+O(\sqrt\eps),
+\]
+so $y=h+O(\sqrt\eps)$.
+
+\newpage
+\lead{From curves to areas.} These estimates put the three arms with
+normalized arclength parametrizations uniformly $O(\sqrt\eps)$ from
+the reference Y, including the wall tips. Close each face curve along
+its wall interval, matching corners and interpolating on each wall.
+Outside an $O(\sqrt\eps)$ neighborhood of the reference curve, linear
+interpolation of paired parametrizations preserves winding number
+and hence membership. The neighborhood has area $O(\sqrt\eps)$:
+cover each fixed arc by $O(1/\sqrt\eps)$ disks of radius
+$O(\sqrt\eps)$. Undoing repair adds at most $2\delta$. This yields
+$d(E)=O(\sqrt\eps)$, also at zero deficit by using arbitrarily small
+upper bounds.
+
+\lead{Sharpness.} Replace an isolated length-$b$ subsegment of a trunk
+or strip interface by transverse displacement $\eta\sin(2\pi u/b)$.
+For small $\eta$ the zero integral preserves both areas. The summed
+symmetric difference is $4b|\eta|/\pi$, and length increases by at most
+$\pi^2\eta^2/b$. All other distinct labeled configurations have fixed
+positive distance. This proves the claim about the exponent.
+
+\appendix
+\sect{Exact-area approximation}\label{sec:density}
+For finite-perimeter partitions, Braides, Conti and Garroni
+\cite[Theorem 2.1 and Corollaries 2.4--2.5]{BCG} give polyhedral
+approximants converging in measure in each label and in relative
+interface length on the bounded Lipschitz rectangle. Here are the
+exact-area and vertex corrections, following \cite{Square}.
+
+Transfer surplus mass to deficit labels in disjoint axis-aligned
+squares reserved around distinct interior density points of each
+original donor, one square per ordered pair. The approximating donor
+mass is continuous in side length, zero at zero and eventually positive
+in each sufficiently small fixed square. Since required transfers tend
+to zero, the side lengths can tend to zero. Recolor only donor material;
+old interfaces inside can only persist or disappear. Added length is
+bounded by the square boundaries.
+
+Reserve disjoint clean straight segments on a spanning tree of the
+label adjacency graph. Away from them, in arbitrarily small disjoint
+neighborhoods replace each high interior vertex by a polygonal
+trivalent tree preserving sector order. For instance use a triangulated
+polygon's dual tree with boundary leaves, joining them to the stubs in
+a collar. Separate wall tips onto open sides in cyclic order, using
+the two incident sides at a corner. Remove equal-label edges. For each
+fixed approximant the resulting area and length changes can be made
+arbitrarily small. Correct the final area errors along the reserved
+segments by signed triangular bumps whose areas are the subtree sums
+of the errors. Choose the neighborhoods small enough for all bumps
+to fit with added lengths tending to zero. Lower semicontinuity gives
+convergence of lengths, and the areas are exact.
+
+The finite estimates now pass to the limit: distance to a finite
+family is continuous in measure, and for larger deficits $d\le2H$.
+If the list is empty, neither near-equality case admits a sequence
+of deficit tending to zero. Infinite perimeter is immediate.
+
+\lead{Alternative convention.} The sum of the three full planar perimeters is $2L+2(1+H)$.
+For the zero extensions, lower semicontinuity along the finite
+approximants gives the upper bound. Conversely, summing the indicator
+derivatives gives $D\mathbf1_R$; the triangle inequality on $\partial R$
+supplies the extra $2(1+H)$ in addition to the interior $2L$.
+
+\newpage
+\sect{Checking the numerical inequalities}\label{sec:guards}
+On $1/\pi\le a\le .4$ take $D=.05$; on $.4\le a\le a_0$ take $D=.11$.
+In both ranges let $0\le\delta\le D$. The table certifies the comparisons
+in \S\S\ref{sec:repair}--\ref{sec:fields}. All entries in the right
+column are strict lower bounds valid throughout both rectangles.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Expression & Lower bound\\
+\midrule
+$.45-B_0$ & $.010$\\
+$(\sqrt2-1)s-B_0$ & $.090$\\
+$f_a(D)-B_0$ & $.005$\\
+$a/2-D$ & $.089$\\
+$1+\kappa\sqrt{a-\delta}+r-M$ & $.130$\\
+$p+t+r-M$ & $.280$\\
+$(1+\sqrt2)t+p+2r-2M$ & $.090$\\
+$.87-(M-t)$ & $.007$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every expression is concave in $(a,\delta)$ on its rectangle. Indeed
+the square roots are of nonnegative affine functions, taking the minimum
+with a constant preserves concavity, and
+$f_a(D)-B_0=\sqrt{\pi(a-D)}+\sqrt{\pi D}+s+1-2M$.
+It suffices to evaluate the eight corners. For example, enclose $\pi$
+by the alternating series in $16\arctan(1/5)-4\arctan(1/239)$,
+using 20 terms and the next omitted term, and enclose square roots
+by integer squaring on the $10^{-24}$ grid. The \repo{} include the rational calculation and replay. The inequalities
+are scalar; no search over networks or numerical minimization is used.
+
+{\small
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+\end{document}
