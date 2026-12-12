@@ -1,0 +1,9 @@
+# Fifteen hull vertices and seven diameters require at least nine endpoints
+
+**Theorem.** A 19-point counterexample to [Erdős–Pach #132](https://www.erdosproblems.com/latex/132) with fifteen strict hull vertices and exactly seven diameter pairs must have at least nine distinct diameter endpoints. In particular its diameter graph cannot be a tree: it is a forest with at least two nontrivial components.
+
+[Batch 1133](../n19-h15-m7-seven-endpoints-1133/theorem.md) excludes at most seven endpoints and proves that the diameter graph is a forest. With eight active vertices and seven edges it would be a tree. This packet excludes all 879 such types in the complete 15,636-orbit candidate census. The maximum-degree classes 2, 3, 4 and 5 account for 137, 604, 131 and 7 types, respectively.
+
+The [signed-ear contact cap](../n19-nine-h14-h15-m3-refined-contact2-1088/theorem.md) and [nonextreme degree-two bound](../second-distance-local-degree2-1030/README.md) give required hull marks for the second-largest distance, which must occur on at least twenty pairs. The independent baseline contains 846,311 masks, of which the [simultaneous spoke cap](../d-spoke-cap-1115/theorem.md) removes 64,414. Grouped rank propagation uses 371,714 visits and leaves 35,178 rows, or 21,948 distinct terminal masks within individual types. The [exact disjoint C9 obstruction](../diameter-c9-global-sharp-1064/theorem.md) excludes 40. Exact terminal search closes the ten chambers for the other 21,908 masks after 1,254,515 initial visits and 2,663 visits for one retried input, with no final cutoff.
+
+Run `python3 audit.py . --recount` for the separate candidate census, baseline counters and paired receipts; `python3 filter-receipt.py analytic.txt` for cap accounting; and `python3 verify-filtered.py` for exact replay. Shards may be selected with `--indices` followed by comma-separated type IDs. Nine or more endpoints, the full 19-point case and the general question remain open.
