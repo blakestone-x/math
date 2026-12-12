@@ -15,7 +15,7 @@ if not __debug__:
     raise SystemExit("Assertions must be enabled")
 sys.dont_write_bytecode = True
 base = Path(__file__).resolve().parent
-closure = (Path(sys.argv[1]) if len(sys.argv)>1 else base.parent/'r2'/'Moonshot-Research'/'edits'/'closure')
+closure = Path(sys.argv[1]) if len(sys.argv)>1 else base/'fixtures'
 sys.path.insert(0,str(closure))
 from test_closure import dependence, large
 from extract import analyse
