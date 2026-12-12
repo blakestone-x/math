@@ -2,6 +2,10 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [When extra dimensions stop improving heat flux](notes/Heat-spectrum-2026-12-12.md)
+
+At gradient budget $B=100$ in a stochastic slab model, the [proposed theorem](stochastic-wall-transport/sharp/paper/Heat-Transport.pdf) gives $S_2<S_3<S_4=S_5=\cdots$. The [certificates](stochastic-wall-transport/sharp/README.md) identify every required frequency. The four-dimensional optimum beats the three-dimensional one throughout $9950\le B^2\le10050$. Two exact implementations agree. External review is pending.
+
 ### 12 December 2026 · [The fifth and sixth greedy Sidon terms](notes/Big-Math-Research-2026-12-12-06.md)
 
 **Nathanson's Problems 15 and 16.** We give an [uncountable perturbation for all orders at once](Sidon-perturbations/proof.pdf), prove [O'Bryant's fifth-term formula](Greedy-Bh/proof.pdf), and determine the [sixth term](Greedy-Bh/sixth/proof.pdf) for every positive order $h$. Its 30 quintic formulas work from $h=11$. The [collision at ten](Greedy-Bh/sixth/threshold.md) rules out any quasipolynomial valid from $h=5$. Every fixed index is eventually quasipolynomial. [Standard-library verification](Greedy-Bh/sixth/README.md)

@@ -1,0 +1,180 @@
+\subsection{An exact test at a finite budget}
+\begin{thm}[Computer-assisted]\label{finiteproof}
+In dimension two at $B=100$,
+\[
+ 11.0501864080701 < \eff(100) < 11.0501864080704 .
+\]
+Every optimum uses exactly the radii $6,22,50,51$. Its minimum number of
+independent real drivers is eight.
+\end{thm}
+
+\begin{proof}
+Here $b=5000$. The five integer witnesses and arithmetic verifier in
+\texttt{certificate/} are part of the proof. We describe the reduction to
+the tests, including the treatment of arbitrary vertical frequencies.
+On each half use a reflected mesh of 15 cells, with degree $p=12$.
+The primary witness gives clamped, continuously differentiable piecewise
+polynomials $v_k$ and a piecewise polynomial $H$. Let
+\[
+ D=1+b\sum v_k^2/\sum E_k(v_k),\quad I=\int H>0,\quad J_H=\int H^2 .
+\]
+Use the primal and dual tests
+\[
+ L_0=\left(\int[2H-DH^2+(1-DH)^2]\right)^{-1}
+ \le \eff(100)\le U_0=(J_H+b\lambda)/I^2 .
+\]
+The left inequality follows from $D^{-1}=2H-DH^2+(1-DH)^2/D$,
+$D\ge1$ and smooth approximation. The right requires
+$\int H^2w^2\le\lambda E_k(w)$ on every clamped profile at each allowed $k$.
+
+Here is a sufficient finite test. On a cell of width $s$, use $t\in[0,1]$,
+$T=k^2s^2$, $a=k^2s^4/\lambda$ and $M\ge\sup H^2$.
+Write $P_j$ for projection onto polynomials of degree at most $j$.
+Set $v''=P_{p-2} w''$ matching the two initial data, with derivatives in $t$.
+Then $r=w-v$ is clamped on the cell by orthogonality of $r''$ to $1,t$,
+and $r'\perp\mathcal P_{p-3}$, $r\perp\mathcal P_{p-4}$ by integration by parts.
+For $g\perp\mathcal P_{j-1}$ the shifted Legendre eigenvalue equation gives
+$j(j+1)\|g\|^2\le\int t(1-t)|g'|^2\le\|g'\|^2/4$.
+This follows first for polynomials by orthogonal expansion and then by
+$H^1$ density after removing the low projection. Applying it twice gives
+$\|r\|^2\le c\|r''\|^2$ with
+$c=1/[16(p-3)^2((p-3)^2-1)]$, using $j=p-3,p-4$ respectively
+for $r,r'$ (the latter choice is conservative).
+
+If $aMc<1$, the cell contribution to
+$k^2(E_k(w)-\int H^2w^2/\lambda)$ is at least
+\[
+ s^{-3}\left[
+ \|v''\|^2+2T\|P_{p-3}v'\|^2+T^2\|P_{p-4}v\|^2
+ -a\|Hv\|^2-\frac{a^2c}{1-aMc}\|(1-P_{p-4})(H^2v)\|^2
+ \right].
+\]
+Indeed retain the projected positive terms, split the second derivative
+norm, and complete the square in $\|r''\|$ after bounding the cross term
+by $2a\sqrt c\|r''\|\|(1-P_{p-4})(H^2v)\|$.
+The local polynomials agree in value and physical derivative at shared
+nodes. The checker integrates all Gram matrices exactly and tests the
+assembled lower form by Schur complements with positive pivots. At each
+rounding step it floors entries in a fixed unit and subtracts the matrix
+dimension in those units from each diagonal, dominating the spectral
+error by the largest absolute row sum. Reflection cancels the final
+value--slope cross term. Both diagonal entries are positive.
+The witness specification and pivot order are given in the accompanying
+verification guide.
+
+Put $A_0=\{6,22,50,51\}$. For $k=1,\dots,305$ the test passes with
+$\lambda$ on $A_0$ and $\lambda_-=(1-2\cdot10^{-5})\lambda$ elsewhere.
+For $k>305$ the coefficient bound on $\|H\|_\infty$ gives
+$\|H\|_\infty^2/k^2<\lambda_-$. The checker verifies the stated endpoints
+and $g=U_0-L_0<2.2\cdot10^{-13}$. For $h=H/I$,
+$\|h-h_*\|^2\le g$ by convexity of $\Lambda$ and the quadratic term of
+the dual, testing the segment from the minimizer to $h$.
+As $\|h\|<3$, $\sqrt g<5\cdot10^{-7}$, the exact checks give
+\[
+ (1+10^{-5})\lambda_-/I^2+100001g/8
+ < (L_0-J_H/I^2-7\cdot5\cdot10^{-7})/b\le\Lambda(h_*).
+\]
+The left side bounds the quotient for $h_*$ at each omitted radius by
+Young's inequality, since $E_k(w)\le1$ implies
+$w(z)^2\le z(1-z)\|w'\|^2\le1/8$. Thus all such radii are excluded.
+For each of the four possible deletions from $A_0$, in the order listed,
+separate dual witnesses on the remaining set give upper bounds
+$6.492$, $10.746$, $11.050119$ and $11.050186401$. Each is below $L_0$,
+so all four radii occur.
+
+Theorem~\ref{thm:frames} now gives the driver count. Here the more
+delicate pole argument has a direct substitute. The ten unordered sums
+of two radii with repetition are distinct. In \eqref{eq:frameidentity}
+the largest sum with nonzero coefficient would have leading multiplier
+$(k+l)(1-c)/2-2K_0<0$ at nonzero $m$. Thus the leading growing terms
+alone force every coefficient to vanish. The real orthogonality argument
+then gives eight drivers, attained by the four quadrature pairs.
+\end{proof}
+\subsection{When does an additional dimension help?}
+The same budget gives an exact dimensional comparison. The next theorem
+uses squared horizontal radii $m=k^2$ to keep the numbers integral.
+\begin{thm}[Computer-assisted]\label{higher}
+Write $S_d=\eff(100)$ in dimension $d$. Then $S_2<S_3<S_4$, and
+$S_d=S_4$ for every $d\ge4$. More precisely, the bounds are strict and
+the last column gives the complete set used by every optimum.
+\begin{center}
+\small
+\begin{tabular}{@{}crrl@{}}
+\toprule
+$d$ & Lower & Upper & Squared radii\\
+\midrule
+$3$ & $11.05628760266521301$ & $11.05628760266521302$ & $32,433,2458,2465$\\
+$\ge4$ & $11.05637611378641977$ & $11.05637611378641978$ & $32,33,441,2466,2467$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In dimension three the minimum driver count is eight.
+\end{thm}
+\begin{proof}
+For $d=3$ the allowed $m$ are sums of two squares. For $d\ge4$ use
+the relaxation allowing every positive integer $m$. The arguments of
+Section~\ref{reduction} apply unchanged to this scalar relaxation since
+the radius set remains locally finite. The supplied verifier
+\texttt{check\_high.py} tests both problems with degree 14 and 22 cells on
+the half-interval for the main witnesses. Degree 12 and 15 cells suffice for
+the nine deletion witnesses. We detail the changes to the preceding proof.
+
+The complete form $m(E_{\sqrt m}(w)-\int H^2w^2/\lambda)$ is quadratic
+in $m$, with leading coefficient $\int w^2$. On an interval $[u,v]$
+the chord error is $(m-u)(v-m)\int w^2$. Thus it suffices to test both
+endpoints with the mass coefficient $m^2$ reduced by $(v-u)^2/4$.
+We require $v-u\le 2u$ so projection of the remaining mass term is valid.
+Recursively subdivide the sorted admissible indices excluding the indicated
+candidates. Test singletons if necessary. The elementary tail cutoff above,
+in squared radii, is at most $93402$ across these checks.
+
+In the notation of Theorem~\ref{finiteproof}, replace $5\cdot10^{-7}$ by
+$\tau$ and write $\lambda_-=(1-\delta)\lambda$. Averaging integrals of
+$(w^2)'$ from both ends gives $\|w\|_\infty^2\le \|w\|_2\|w'\|_2
+\le 1/(2\sqrt{2m})$ for unit energy. For each band choose a bound $C_w$
+on $\|w\|_\infty^2$ and test the inequalities
+\[
+ 0\le g<\tau^2,\qquad
+ (1+\delta/2)\lambda_-/I^2+(1+2/\delta)C_wg
+ < (L_0-J_H/I^2-7\tau)/5000 .
+\]
+The parameters are
+\begin{center}
+\small
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$d$& $\tau$ & $m$ & $\delta$ & $C_w$\\
+\midrule
+$3$ & $2\cdot10^{-9}$ & $1$--$1599$ & $10^{-7}$ & $1/8$\\
+ & & $\ge1600$ & $1.5\cdot10^{-8}$ & $1/100$\\
+$\ge4$ & $6.4\cdot10^{-10}$ & $1$--$399$ & $2\cdot10^{-8}$ & $1/8$\\
+ & & $400$--$1599$ & $10^{-8}$ & $1/50$\\
+ & & $\ge1600$ & $4.5\cdot10^{-9}$ & $1/100$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The upper bounds after deleting each candidate in table order are
+\begin{align*}
+d=3 &: \quad 6.800,\ 10.704,\ 11.056287533,\ 11.056287453,\\
+d\ge4 &: \quad 11.056369,\ 11.056251,\ 10.718,\ 11.056376112,\ 11.056376113 .
+\end{align*}
+All are below the corresponding primal bounds. Thus the indicated
+radii are necessary and sufficient in the two scalar problems.
+
+The first set is realized by the vectors $(4,4)$, $(12,17)$, $(33,37)$ and $(8,49)$.
+For the second set use $(0,4,4)$, $(1,4,4)$, $(0,0,21)$, $(0,21,45)$ and $(1,21,45)$.
+Every optimization on the second set can therefore be realized already in
+four dimensions by quadrature pairs. This proves equality for all $d\ge4$,
+independently of the width of the brackets. The planar sumset test of
+Section~\ref{sec:frames}, reproduced by \texttt{planar.py}, gives the
+driver assertion in dimension three.
+\end{proof}
+
+The alternative implementation \texttt{replay.py} verifies all three brackets
+and the necessity of every listed radius from the same input files. It uses
+monomial bubbles in the dual form, nearest rounding with a diagonal reserve,
+a different elimination order, and interval subdivision by arithmetic midpoint.
+Its primal check integrates $(v_k''/k-kv_k)^2$ and checks the clamped joins.
+The mathematical reduction and the polynomial witnesses are shared.
+These checks alone do not locate a transition budget.
+

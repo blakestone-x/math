@@ -2,6 +2,16 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## [Stochastic heat transport · 12 December 2026](notes/Heat-spectrum-2026-12-12.md)
+
+| Question | Proposed result | Evidence and scope |
+|---|---|---|
+| Does dimension four improve on three at $B=100$? | Strict gain of about $0.0000885111$, then exact equality in higher dimensions | [Manuscript, Theorems 9–11](stochastic-wall-transport/sharp/paper/Heat-Transport.pdf) · [Integer witnesses and second implementation](stochastic-wall-transport/sharp/certificate/README.md) |
+| Which scales are required? | Four radii in dimensions two and three, five in all higher dimensions at this budget. Exactly eight drivers in dimensions two and three | [Support table and intervals](stochastic-wall-transport/sharp/README.md) · [Eigenfunction argument](stochastic-wall-transport/sharp/paper/Shells.tex) |
+| How do a frequency ceiling and a count limit interact? | A joint threshold for attaining the intermediate correction coefficient | [Analytic argument](stochastic-wall-transport/sharp/paper/joint.tex) · [Cutoff-dependent limit](stochastic-wall-transport/sharp/paper/frontier.tex) |
+
+These are internally checked proof proposals. The finite and asymptotic arguments have separate verification requirements.
+
 ## [Big Math Research · 12 December 2026 · Checkpoint 06](notes/Big-Math-Research-2026-12-12-06.md)
 
 | Question | Answer in the manuscript | Verification and scope |

@@ -2,6 +2,8 @@
 
 **Updated proof proposals for independent review · 12 December 2026.** These are AI-generated mathematical arguments with internal adversarial checks. External review and priority assessment are pending.
 
+**Update at $B=100$.** The [integrated paper and exact checks](sharp/README.md) resolve the earlier overlapping three- and four-dimensional bounds. They give $S_2<S_3<S_4=S_5=\cdots$ at this budget, identify each active radius and show that three and four dimensions need different spectra. [Interval comparisons and review record](../notes/Heat-spectrum-2026-12-12.md)
+
 The Nusselt number $\mathrm{Nu}$ measures heat flow between plates relative to conduction alone. We ask how large it can get when the statistics of stirring can be chosen, subject to restrictions. Two ways of limiting the stirring give different answers. The most direct comparison with an existing theorem is in the first paper.
 
 ## Prescribed temperature fluctuations driving Stokes flow
