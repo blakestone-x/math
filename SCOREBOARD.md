@@ -22,6 +22,16 @@ The ten investigations include the covering extensions reported below. They do n
 
 [Prior work and verification](notes/Explicit-Edit-Codes-2026-12-12.md) · [Project index](explicit-edit-codes/README.md). En Gad already gave the fixed-parameter explicit leading coefficient. These extensions await external review. Optimal redundancy and systematic encoding remain open here.
 
+## [Stochastic heat and weighted covering extensions · 12 December 2026](notes/Stochastic-heat-2026-12-12.md)
+
+| Problem | Proposed result | Review material |
+|---|---|---|
+| Stokes-driven convection | Maximum excess flux of order $\min\{(\mathrm{Ra}\eta)^2,\sqrt{\mathrm{Ra}\eta}\}$ in the boundary-layer class | [Manuscript](stochastic-wall-transport/stokes/Stokes.pdf) · [Kernel check](stochastic-wall-transport/stokes/check.py) |
+| Spatial gradient budget | Quantitative convergence of the bounded term by a two-way comparison | [Convergence](stochastic-wall-transport/paper/Splicing.pdf) · [Revised main paper](stochastic-wall-transport/paper/Heat-Transport.pdf) |
+| Multiple coverings | Twofold gain coefficients 4 and $16/3$ above the parity formula in units of $2^n/n^3$ | [Weighted proof](twofold-cube-coverings/weighted/Weighted.pdf) · [54 exact checks](twofold-cube-coverings/weighted/audit.md) |
+
+External review is pending. The historical release counts above are unchanged.
+
 ## [Wall transport and binary coverings · 12 December 2026](notes/Wall-transport-and-coverings-2026-12-12.md)
 
 | Problem | Proposed result | Evidence |

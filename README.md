@@ -12,6 +12,10 @@
 
 [Main proof](explicit-edit-codes/Explicit-Edit-Codes.pdf) · [Faster algorithm](explicit-edit-codes/Matching-Local-Changes.pdf) · [Growing spans](explicit-edit-codes/Growing-Edit-Length.pdf) · [Prior work and verification](notes/Explicit-Edit-Codes-2026-12-12.md)
 
+### 12 December 2026 · [Stochastic convection and weighted coverings](notes/Stochastic-heat-2026-12-12.md)
+
+[Stokes-driven transport](stochastic-wall-transport/stokes/Stokes.pdf) gives matching upper and lower orders for two covariance classes. A [two-way comparison](stochastic-wall-transport/paper/Splicing.pdf) gives a convergence rate for the gradient-budget problem. A [weighted covering inequality](twofold-cube-coverings/weighted/Weighted.pdf) improves 14 of 17 earlier twofold bounds through length 40. External review is pending.
+
 ### 12 December 2026 · [Heat transport and binary coverings](notes/Wall-transport-and-coverings-2026-12-12.md)
 
 [Stochastic stirring](stochastic-wall-transport/README.md) gives a proposed sharp flux law with leading coefficient $1/256$ and a correction involving $\log\log B$. [Binary twofold coverings](twofold-cube-coverings/README.md) gives a uniform improvement over Yang’s general lower bound for even lengths from 10 and two exact calculations for lengths 8 to 40. Both are drafts for independent review.
