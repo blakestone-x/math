@@ -1,0 +1,194 @@
+#include <algorithm>
+#include <cmath>
+#include <cassert>
+#include <cstdio>
+#include <cstdint>
+#include <array>
+using namespace std;
+// All interval endpoint integers are in units of 2^(-34).
+using L=int64_t;using LL=__int128;
+constexpr L S=1LL<<34;
+L bound(LL v){assert(v>-(LL(1)<<61)&&v<(LL(1)<<61));return L(v);}
+L floorp(LL v){return bound(v>>34);}
+L ceilp(LL v){return bound(-((-v)>>34));}
+struct I {
+ L l,r;
+ I(int n=0):l(S*n),r(S*n){}
+ I(L x,L y):l(x),r(y){assert(x<=y);}
+};
+I operator+(I x,I y){return {bound(x.l+y.l),bound(x.r+y.r)};}
+I operator-(I x,I y){return {bound(x.l-y.r),bound(x.r-y.l)};}
+I operator-(I x){return {-x.r,-x.l};}
+I operator*(I x,I y){
+ LL a=LL(x.l)*y.l,b=LL(x.r)*y.l,c=LL(x.l)*y.r,d=LL(x.r)*y.r;
+ return {floorp(min({a,b,c,d})),ceilp(max({a,b,c,d}))};
+}
+I operator/(I x,I y){assert(y.l>0);return x*I(bound(LL(S)*S/y.r),bound(1+LL(S)*S/y.l));}
+I sq(I x){I y=x*x;return {max(L(0),y.l),y.r};}
+L root(L x){
+ if(x<=0)return 0;
+ LL a=LL(x)*S;L v=sqrt(double(a));
+ assert(v>0&&v<(LL(1)<<58));
+ while(LL(v)*v>a)v--;
+ while(LL(v+1)*(v+1)<=a)v++;
+ return v;
+}
+I rt(I x){return {root(x.l),root(x.r)+1};}
+struct V{I x,y;};
+V operator*(V a,I b){return {a.x*b,a.y*b};}
+V operator+(V a,V b){return {a.x+b.x,a.y+b.y};}
+V operator-(V a,V b){return {a.x-b.x,a.y-b.y};}
+I norm(V a){return sq(a.x)+sq(a.y);}
+V rot(V a){return {-a.y,a.x};}
+
+using Box=array<I,4>;
+
+int mode;
+int cap;
+bool clip(I &x,L lo=0,L hi=S){
+ x.l=max(x.l,lo);x.r=min(x.r,hi);return x.l<=x.r;
+}
+int ranktest(I m2,I *lows,int n){
+ L upper=m2.r;
+ for(int i=0;i<n;i++)upper=min(upper,lows[i].r);
+
+ for(int r=1;r<=6;r++){
+   L next=min(4*upper,S);
+   for(int i=0;i<n;i++)if(lows[i].l>upper)next=min(next,lows[i].r);
+   upper=next;
+ }
+ if(4*upper<S)return 2;
+ for(int i=0;i<n;i++)if(lows[i].l>upper)return 2;
+ return 0;
+}
+
+
+const char *data0[][3]={
+ {"040515262738","03141625283748","081278"},
+ {"040515262738","03141625283748","085678"},
+ {"040515262738","03141625283748","122334"},
+ {"040515262738","03141625283748","233456"},
+ {"0405162738","03061517262837","011234"},
+ {"0405162738","03061517262837","012334"},
+ {"0405162738","03151726283748","010812"},
+ {"0405162738","03151726283748","010878"},
+ {"0405162738","03151726283748","085667"},
+ {"0405162738","03151726283748","085678"},
+};
+int row;
+int level[16][16];
+void init(int t){
+ for(auto&r:level)for(auto&x:r)x=0;
+ for(int k=0;k<3;k++){
+   const char*c=data0[t][k];
+   for(int j=0;c[2*j];j++){
+    int a=c[2*j]-'0',b=c[2*j+1]-'0';
+    if(k<2)level[a][b]=level[b][a]=2-k;
+    else for(int v:{a,b})level[v][9+j]=level[9+j][v]=1;
+   }
+ }
+}
+int test(Box box){
+ auto [r,s,t,u]=box;
+ I p=sq(r);if(3*p.l>S)return 0;
+ I D2=1+p,D=rt(D2),m2(S/16384,S/10);m2.l=max(m2.l,sq(p/(rt(D2-I(1)/4)+rt(I(3)/4))).l);if(m2.r<m2.l)return 0;
+ V v[14];bool have[14]={};I low[100];int n=0;
+ auto push=[&](int i,V P){
+  assert(!have[i]);
+  
+  for(int j=0;j<14;j++)if(have[j]){
+    I g=norm(P-v[j]);
+    if(!level[i][j]){if(!clip(g,m2.l,S))return false;low[n++]=g;}
+    else if(level[i][j]==1){if(!clip(g,S,S))return false;}
+    else if(!clip(g,D2.l,D2.r))return false;
+    if(i<9&&j<9)for(int k=j+1;k<9;k++)if(have[k]){
+      V a=v[k]-v[j],b=P-v[j];
+      I det=a.x*b.y-a.y*b.x;
+      if((j<i&&i<k)?det.l>=0:det.r<=0)return false;
+    }
+  }
+  v[i]=P;have[i]=true;return true;
+ };
+ auto build=[&](int i,int A,int B){
+  if(i<9){if((i-A+9)%9<(B-A+9)%9)swap(A,B);}
+  else if((B-A+9)%9>4)swap(A,B);
+  assert(have[A]&&have[B]&&level[i][A]&&level[i][B]);
+  V L=v[B]-v[A];I l2=norm(L);
+  if(!level[A][B]){if(!clip(l2,m2.l,S))return false;}
+  else l2=level[A][B]==2?D2:I(1);
+  I l=rt(l2);V e=L*(I(1)/l);if(!clip(e.x,-S,S)||!clip(e.y,-S,S))return false;
+  I h=(l2+(level[i][A]-level[i][B])*p)/(2*l);
+  if(level[i][A]==level[i][B])h=l/2;
+  I u=(level[i][A]==2?D2:I(1))-sq(h);if(u.r<0)return false;
+  return push(i,v[A]+e*h+rot(e)*rt(u));
+ };
+
+ I z[3]={s,t,u},x[3],y[3],c[3],d[3];V E[3];
+ for(int i=0;i<(mode==12?2:3);i++){
+  I f=rt(p+sq(z[i]));x[i]=f+z[i];y[i]=f-z[i];
+  if(!clip(x[i],S/128,S)||!clip(y[i],S/128,S))return 0;
+  if(z[i].l>=0)y[i]=p/x[i];else if(z[i].r<=0)x[i]=p/y[i];
+  if(!clip(x[i],S/128,S)||!clip(y[i],S/128,S))return 0;
+  low[n++]=sq(x[i]);low[n++]=sq(y[i]);c[i]=rt(1-sq(z[i]))/D;d[i]=f/D;
+ }
+ if(ranktest(m2,low,n))return 0;
+ int A=mode==13?1:2,B=mode==14?7:6;
+ if(!push(A,{0,0})||!push(B,{0,D}))return 0;
+ E[0]={c[0],-d[0]};
+ if(!push(A-1,E[0]*(-x[0]))||!push(B-1,v[B]+E[0]*y[0]))return 0;
+ if(mode==12){
+   if(!push(7,V{-2*u*rt(1-sq(u)),1-2*sq(u)}*D))return 0;
+   E[1]={c[1],d[1]};
+   E[1]=E[1]*(1-2*sq(u))+rot(E[1])*(2*u*rt(1-sq(u)));
+   if(!push(3,E[1]*x[1])||!push(8,v[7]-E[1]*y[1]))return 0;
+   if(ranktest(m2,low,n))return 0;
+   if(!build(4,1,8)||!build(0,4,5))return 0;
+ }else{
+   E[1]={c[1],d[1]};
+   if(!push(A+1,E[1]*x[1])||!push(B+1,v[B]-E[1]*y[1]))return 0;
+   V K={1-2*sq(d[1]),2*c[1]*d[1]};E[2]=K*c[2]+rot(K)*d[2];
+   if(!push(A+2,v[A+1]+E[2]*x[2])||!push((B+2)%9,v[B+1]-E[2]*y[2]))return 0;
+   if(ranktest(m2,low,n))return 0;
+   if(mode==13){
+    V U=v[8]-v[0],F=v[5]-v[0];I q=norm(v[5]-v[8])+I(3)/256*(F.x*U.y-F.y*U.x);if(q.l>=S)return 0;
+   }
+   if(mode==14&&!build(5,0,1))return 0;
+ }
+ for(int j=0;j<3;j++){
+  int a=data0[row][2][2*j]-'0',b=data0[row][2][2*j+1]-'0';
+  if(!have[a]||!have[b])continue;
+  if(a==0&&b==8)swap(a,b);
+  if(mode==14&&a!=8)continue;
+  int i=a-A+1,k=a-B+1;
+  if(0<=i&&i<(mode==12?2:3)){
+   if(!push(9+j,(v[a]+v[b])*(I(1)/2)+rot(E[i])*rt(1-sq(x[i])/4)))return 0;
+  }else if(mode==12&&(a==7||a==5)){
+   if(!push(9+j,(v[a]+v[b])*(I(1)/2)-rot(E[(a-5)/2])*rt(1-sq(y[(a-5)/2])/4)))return 0;
+  }else if(mode!=12&&0<=k&&k<3){
+   if(!push(9+j,(v[a]+v[b])*(I(1)/2)-rot(E[k])*rt(1-sq(y[k])/4)))return 0;
+  }else if(!build(9+j,a,b))return 0;
+  if(ranktest(m2,low,n))return 0;
+ }
+ return 1;
+}
+long long ct[2];
+void go(Box box,int depth){
+ if(!test(box)){ct[0]++;return;}
+ if(depth>=cap){ct[1]++;return;}
+ int dim=4;
+ for(int i=0;i<(1<<dim);i++){
+  Box c=box;
+  for(int j=0;j<dim;j++){
+   L mid=(box[j].l+box[j].r)/2;
+   if(i>>j&1)c[j].l=mid;else c[j].r=mid;
+  }go(c,depth+1);
+ }
+}
+
+int main(){
+ cap=14;I q(-S/2,S/2);
+ for(row=0;row<=6;row++){
+  mode=row<4?12:row<6?13:14;init(row);ct[0]=ct[1]=0;go({I(S/128,578*S/1000),q,q,mode==12?I(0,S/2):q},0);
+  printf("mode %d closed %lld open %lld\n",row,ct[0],ct[1]);fflush(stdout);assert(!ct[1]);
+ }
+}
