@@ -1,0 +1,3 @@
+# Independent internal audit
+
+Matched all three frozen hashes and cold-replayed the exact ledger. Independently enumerated 4,095 diameter-edge subsets using a separate recursive matching and reachability procedure; the ten graph lines and counts agree: 17,905 path failures and 740 turn failures, with no survivors. Checked that the 1491 transfer needs rays only to the supported and inactive sites and the other unsupported site; the relevant unit disks still contain these targets. Independently checked the strict cone, gap and 17/7 turn inequalities. This excludes two unsupported sites only in the stated seven-center branch.
