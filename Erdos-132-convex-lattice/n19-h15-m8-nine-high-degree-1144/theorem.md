@@ -1,0 +1,9 @@
+# Eight diameter pairs on nine endpoints force a subcubic tree at hull fifteen
+
+**Theorem.** If a 19-point counterexample to [Erdős–Pach #132](https://www.erdosproblems.com/latex/132) has fifteen strict hull vertices, exactly eight diameter pairs, and exactly nine diameter endpoints, its diameter graph on those endpoints is a tree of maximum degree at most three.
+
+[Batch 1140](../n19-h15-m8-eight-endpoints-1140/theorem.md) forces a diameter forest and at least nine endpoints. With eight edges on nine vertices, a forest is a tree. In the nine-endpoint slice the geometric diameter prerequisites leave 2,210 dihedral types. This packet excludes all 495 types of maximum degree at least four: 460 of degree four, 34 of degree five and one of degree six. The 229 path types and 1,486 degree-three types are outside this packet.
+
+The [signed-ear contact cap](../n19-nine-h14-h15-m3-refined-contact2-1088/theorem.md) and [nonextreme degree-two bound](../second-distance-local-degree2-1030/README.md) determine the necessary number of marked hull pairs because the second-largest distance occurs at least twenty times in a counterexample. The independent baseline counts 27,154 masks, including eleven diameter types with zero masks. The [simultaneous spoke cap](../d-spoke-cap-1115/theorem.md) removes 5,756 masks. Grouped rank propagation takes 10,458 visits and leaves 104 residual rows, deduplicated within each type to 82 terminal masks. All ten rank chambers for these masks close in 2,524 visits, with no retries or cutoffs.
+
+Run `python3 audit.py . --recount` for the independent census, raw mask counts and row checks, `python3 filter-receipt.py analytic.txt` for cap accounting, and `python3 verify-filtered.py` for the exact proof replay. Use `--indices` with a comma-separated list of type IDs for a shard. No closure of the other nine-endpoint types, larger endpoint counts or full 19-point case is asserted.
