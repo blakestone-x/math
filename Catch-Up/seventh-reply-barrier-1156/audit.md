@@ -1,0 +1,7 @@
+# Independent scope and proof audit
+
+The [prior exact-block interface](https://github.com/bocowgill-collaborations/catch-up-research/blob/main/CatchUp/ExactSumResiduals.lean) is credited. This packet concerns only trees using that rule as defined in the theorem, with every larger residual witness required and no other allowed terminal rule. It does not infer the game's outcome or preclude other proof methods.
+
+The 76-state finite response table was independently replayed, including coverage of every short block-complement sum and all 195 no-two transitions. The no-two state with j=2 is impossible because the small counter 2 is absent; for j≥3 its chosen witness c=j−1 is active. Recentring at the old witness puts the final two removed offsets at 0 and 1 and discards all earlier holes.
+
+For intermediate j, the child starts at old offset j−3>T and ends at W−j−4. Thus every small block counter is below it, its only two missing offsets are 2 and 3, and the new deficit offset is 2. For a long move, T+floor(W/4)<j follows uniformly from T≤16 and W≥256; that entire child window is above the block maximum and its only absent offset is 6. All three retained widths are at least floor(W/4). Iteration from W≥256·4^q ensures q+1 required edges, including equality. The linear bound counts actual distinct child positions: siblings remove different witnesses, and sibling families down the chosen spine have strictly decreasing support size. It therefore survives sharing positions in a DAG.
