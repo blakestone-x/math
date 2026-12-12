@@ -1,0 +1,501 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Krizek’s divisor identity with four distinct primes},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Number theory}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\Z}{\mathbb Z_2}
+\newcommand{\R}{\mathcal R}
+\newcommand{\val}{v_2}
+\newcommand{\alt}{\varepsilon}
+\newcommand{\repo}[2]{\href{https://github.com/blakestone-x/math/tree/main/#1}{#2}}
+\raggedbottom
+
+\usepackage{longtable,array,calc}
+\renewcommand{\ttdefault}{pcr}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\newcommand{\parthead}[2]{\clearpage\sect{Part #1}{#2}}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=5000\clubpenalty=5000
+
+\begin{document}
+{\color{sea}\small\textsc{OEIS A245212\enspace /\enspace Four-prime supplement}}\par
+{\fontsize{24}{28}\selectfont\color{ink}\bfseries Krizek's divisor identity with\\ four distinct prime factors\par}
+\vspace{6pt}
+Let $U(n)=n\tau(n)$ and $H(n)=\sum_{v\mid n}v\tau(v)$, where $\tau$ counts divisors and $\sigma$ sums them. \href{https://oeis.org/A245212}{Krizek's conjecture} states that $2U(n)-H(n)=\sigma(n)$ precisely at the powers of two. We continue the \href{https://github.com/blakestone-x/math/blob/main/A245212-three-primes/proof.pdf}{three-prime manuscript}, using its noncancellation lemma in Part I and its intermediate equality argument in Part III.
+\boxtext{\lead{Proposed theorem} Let $n$ be a positive integer with at most four distinct prime factors. If $4\nmid n$ or $3\mid n$, then
+\[
+  H(n)+\sigma(n)=2U(n)\quad\Longleftrightarrow\quad n=2^a\quad(a\ge0).
+\]
+All the prime bases and their multiplicities are unrestricted within this class.}
+
+\sub{The four cases}
+The earlier manuscript covers up to three distinct primes. With exactly four distinct prime factors we exclude equality in the following cases.
+
+\lead{I. A single factor of two, with no factor three} Only the triple $5,7,11$ can pass the first product test. A lower bound on all three exponents contradicts a rational upper bound on the smallest odd power. This case requires no computational search.
+
+\lead{II. Odd integers with largest prime at most 256} Of the possible prime sets, 223 survive a product test. Two modular enumerations in opposite orders give zero equalities.
+
+\lead{III. Odd integers with largest prime above 256} The three smallest primes must be $3,5,p$ with $p=7,11,13$. A size bound reduces the verification to 4,809,249 final integer tests.
+
+\lead{IV. Multiples of six} Two larger primes vary freely. The proof first excludes an intermediate rational equality, then performs 24,714,453 final tests.
+
+\sub{Remaining family}
+A four-prime counterexample must be $2^a p^b q^c r^d$ with $a\ge2$, $5\le p<q<r$ primes and $b,c,d\ge1$. The general conjecture remains open. The \href{https://github.com/blakestone-x/math/tree/main/A245212-four-primes}{source files and recorded computations} accompany this draft. All four arguments await external review.
+\clearpage
+\fontsize{10.45}{12.15}\selectfont
+\setlength{\parskip}{2.5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\parthead{I}{One factor of two and no factor three}
+
+Suppose \(n=2p^bq^cr^d\) with \(5\le p<q<r\) primes and \(b,c,d\ge1\). Put \(H(n)=\sum_{v\mid n}v\tau(v)\) and \(U(n)=n\tau(n)\). At each prime power \(i^e\) write
+
+\[
+s_i=\frac{\sigma(i^e)}{U(i^e)},\qquad h_i=\frac{H(i^e)}{U(i^e)}=\frac{i-s_i}{i-1}.
+\]
+
+We have \(h_2=5/4\) and \(s_2=3/4\). The equation is
+
+\[
+\frac54 h_p h_q h_r+\frac34 s_p s_q s_r=2.
+\]
+
+View the left side as a separately affine function on the three-dimensional unit cube. Each actual \(s_i\) is strictly between zero and one. At the all-ones corner the value is two. At any other corner it is at most
+
+\[
+A=\frac54\frac{p}{p-1}\frac{q}{q-1}\frac{r}{r-1},
+\]
+
+and some corners are strictly below two. Thus \(A>2\) is necessary. The triple \((5,7,13)\) gives \(2275/1152<2\) and dominates every triple other than \((5,7,11)\). The latter gives \(A=385/192\).
+
+Fix any one actual \(s_i\), keeping the other two variables free. Their all-ones corner now has value \((5/4)h_i+(3/4)s_i<2\) because \(i\ge5\) and \(s_i<1\). The other three corners give at most \(A(1-s_i/i)\). Consequently equality requires
+
+\[
+\frac{1}{i(e+1)}<\frac{s_i}{i}<1-\frac{2}{A}=\frac1{385}.
+\]
+
+Here the first inequality uses \(\sigma(i^e)>i^e\). Since \(i\le11\) this implies \(e+1>35\), hence \textbf{all three odd exponents are at least 35}.
+
+\sub{A contradictory upper bound on the smallest power}
+
+Keep the pair at two exact. Start with all three odd pairs truncated, meaning \(s_i^0=i/((i-1)(e+1))\) and \(h_i^0=(i-s_i^0)/(i-1)\). Restore the exact pairs in order of increasing prime power. The \href{https://github.com/blakestone-x/math/blob/main/A245212-two-primes/README.md}{noncancellation lemma} implies that no stage before the last can satisfy the equation if the exact equation holds.
+
+With \(T=2(b+1)(c+1)(d+1)\) and \(V\) the product of restored odd powers, a common denominator at each stage divides \(2T(4\cdot6\cdot10)^2 V\). For the next power \(v\), each coordinate differs from its exact value by at most \(2/v\) and is at most two. Thus the nonzero discrepancy has absolute value at most \(128/v\) by telescoping the two products. It follows that \(v\le KV\) with
+
+\[
+K=128\cdot2T(4\cdot6\cdot10)^2<2^{25}(x+1)^3,
+\qquad x=\log_2\max(5^b,7^c,11^d).
+\]
+
+The successive bounds on the three powers are \(K,K^2,K^4\). Hence \(2^x<[2^{25}(x+1)^3]^4\). This fails at \(x=260\) and the ratio of the two sides increases thereafter. So \(x<260\), giving \(K<2^{50}\). But the smallest odd prime power is at least \(5^{35}>2^{50}\). This contradiction completes the case.
+
+The computer-assisted parts rely on the same noncancellation lemma, so reviewing that lemma is a priority. Independent re-execution of finite programs supports the tabulated counts. Formal certification and external review remain outstanding.
+
+\parthead{II}{Odd integers with largest prime at most 256}
+\sub{1. Which primes matter?}
+
+Write \(H(n)=\sum_{d\mid n} d\tau(d)\) and \(U(n)=n\tau(n)\). We must exclude \(H(n)+\sigma(n)=2U(n)\). For each prime power \(p^e\) put
+
+\[
+s_p=\frac{\sigma(p^e)}{U(p^e)},\qquad
+h_p=\frac{H(p^e)}{U(p^e)}=\frac{p-s_p}{p-1}.
+\]
+
+The equation is \(\prod h_p+\prod s_p=2\) by multiplicativity. At any positive finite exponent \(0<s_p<1\). As in the \href{https://github.com/blakestone-x/math/blob/main/A245212-three-primes/README.md}{three-prime proof}, separate affinity on the unit cube forces \(\prod p/(p-1)>2\). Indeed all corners other than the all-ones corner give products over nonempty subsets, and the singleton products are strictly below two.
+
+The smallest prime must be \(3\), as the product for \(5,7,11,13\) is below two. The next prime is at most \(7\) since \((3/2)(11/10)^3<2\). The third is at most \(31\) since \((15/8)(32/31)^2<2\). The checker lists every eligible increasing set \(3,j,k,l\) by trial division and the inequality
+
+\[
+3jkl>4(j-1)(k-1)(l-1).
+\]
+
+It finds 223 sets with \(l\le256\). If \(l>256\) the same test forces the first three primes to be \(3,5,k\) with \(k\in\{7,11,13\}\). Indeed \((3/2)(7/6)(11/10)(257/256)<2\) and \((15/8)(17/16)(257/256)<2\). The \href{https://github.com/blakestone-x/math/blob/main/A245212-four-primes/odd-large/README.md}{large-prime proof} handles that range.
+
+\sub{2. A finite exponent bound}
+
+Suppose equality holds. Sort the four prime powers increasingly. Initially replace each \(s_p\) by \(s_p^0=p/((p-1)(e+1))\) and set \(h_p^0=(p-s_p^0)/(p-1)\). Restore the exact pairs in sorted order. By the geometric truncation lemma the sum of products at every stage before the last differs from two. Let \(v\) be the next power to restore, \(V\) the product of already restored powers, \(T=\prod(e+1)\) and \(B=\prod(p-1)^2\).
+
+The current discrepancy has absolute value at least \(1/(TBV)\). A common denominator divides \(TBV\) by the displayed local formulas. Each coordinate is at most two and changes by at most \(2/v\) on restoring all remaining powers, since \(s_p^0-s_p=1/((e+1)(p-1)p^e)\). Telescoping both products bounds the discrepancy by \(128/v\). Consequently \(v\le KV\) for \(K=128TB\). The four successive upper bounds are \(K,K^2,K^4,K^8\).
+
+If \(W\) is the largest power and \(x=\log_2 W\), then \(128B\le128(2\cdot6\cdot30\cdot255)^2<2^{40}\). Thus
+
+\[
+2^x\le [2^{40}(x+1)^4]^8 .
+\]
+
+This fails at \(700\) by integer comparison and the ratio of the left to the right side increases for \(x\ge700\). Hence every power is strictly less than \(2^{700}\).
+
+\newpage\sub{3. Testing the exponents by divisibility}
+
+At each prime \(p\) choose \(t_p\) maximal with \(p^{t_p}<2^{30}\). Test directly the tuples in which all four exponents are below threshold. Otherwise select the first prime in increasing order for which \(e\ge t_p\). Enumerate the other three exponents over their full allowed ranges, requiring the earlier ones to be below threshold.
+
+Let \(m\) be the product of the other three prime powers, \(H=H(m)\), \(S=\sigma(m)\), \(U=U(m)\). Rearranging the original equation gives
+
+\[
+[H-(p-1)S]\sigma(p^e)=[pH-2(p-1)U](e+1)p^e.
+\]
+
+Since \(\sigma(p^e)\equiv1\pmod p\), a necessary condition is \(p^{t_p}\mid H-(p-1)S\). The modular test uses products of two residues at most \(2^{30}-1\) at a time, with the intermediate reduction shown in the code. Adding the squared modulus before subtraction prevents unsigned underflow, and the total stays below \(2^{61}\).
+
+Only 74 triples survive. Let \(u=[pH-2(p-1)U]/[H-(p-1)S]\). An equality requires \(u=s_p>0\). The checker stops if both numerator and denominator vanish. Otherwise a zero denominator or nonpositive target excludes the tuple. As in the odd triple argument,
+
+\[
+e=\left\lfloor\frac{p}{(p-1)u}\right\rfloor-1
+\]
+
+because \(p/((p-1)s_p)=e+1+(e+1)/(p^{e+1}-1)\). Only 19 recovered exponents lie in range, and each fails the original integer identity.
+
+A second mode reverses the order, sets the threshold using \(2^{20}\) and omits the floor formula completely. It checks every remaining exponent \(e\) from \(t_p\) through the valuation of \(H-(p-1)S\) within the proved range. It stops on a zero difference. Both modes share the size bound and local divisor sums.
+
+\sub{4. Reproduction}
+
+\href{https://github.com/blakestone-x/math/blob/main/A245212-four-primes/odd-small/verify.cpp}{Source} · \href{https://github.com/blakestone-x/math/blob/main/A245212-four-primes/odd-small/verification.txt}{Primary run} · \href{https://github.com/blakestone-x/math/blob/main/A245212-four-primes/odd-small/alternate.txt}{Alternate run}
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Stage & Increasing order & Decreasing order \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Prime sets & 223 & 223 \\
+Direct tests below every threshold & 980,849 & 116,820 \\
+Other-exponent triples & 1,574,441,430 & 5,907,503,295 \\
+Passed divisibility & 74 & 146,469 \\
+Last exponents tested & 19 & 148,079 \\
+Equalities & 0 & 0 \\
+\end{longtable}
+
+Run these commands with GMP and its C++ bindings. Remove \texttt{-fopenmp} for serial execution.
+
+\begingroup\small\begin{verbatim}
+c++ -O3 -std=c++17 -fopenmp verify.cpp -lgmpxx -lgmp -o /tmp/odd-four
+/tmp/odd-four
+c++ -O3 -std=c++17 -fopenmp -DALTERNATE verify.cpp -lgmpxx -lgmp -o /tmp/odd-alt
+/tmp/odd-alt
+\end{verbatim}
+\endgroup
+
+\parthead{III}{Odd integers with largest prime above 256}
+\sub{1. The three smaller primes}
+
+Write \(U(n)=n\tau(n)\) and \(H(n)=\sum_{v\mid n}v\tau(v)\). At each prime power \(r^e\Vert n\), set
+
+\[
+s_r=\frac{\sigma(r^e)}{U(r^e)}
+=\frac{1+r^{-1}+\cdots+r^{-e}}{e+1},\qquad
+h_r=\frac{H(r^e)}{U(r^e)}=\frac{r-s_r}{r-1}.
+\]
+
+The equation in question is \(H(n)+\sigma(n)=2U(n)\), or equivalently
+
+\[
+\prod_{r\mid n}h_r+\prod_{r\mid n}s_r=2, \tag{1}
+\]
+
+with products over primes. The left side is affine separately in the \(s_r\). At the corners of the unit cube it takes the value \(2\) at the all-ones corner and \(\prod_{r\in I} r/(r-1)\) at a corner with nonempty set \(I\) of zero coordinates. Since all actual coordinates are interior and singleton corners are strictly below two, equality requires \(\prod_{r\mid n} r/(r-1)>2\).
+
+Write \(q\) for the largest prime. If either \(3\) or \(5\) is absent, the product is at most \((3/2)(7/6)(11/10)(257/256)<2\). If the third prime is at least \(17\), it is at most \((3/2)(5/4)(17/16)(257/256)=65535/32768<2\). Hence
+
+\[
+n=3^a5^b p^c q^d,\qquad p\in\{7,11,13\},\qquad q\ge257
+\]
+
+with all four exponents positive.
+
+\sub{2. Five successive approximations}
+
+Use the local pairs from the \href{https://github.com/blakestone-x/math/blob/main/A245212-two-primes/fixed-support-size.md}{fixed-number-of-primes proof}. An \textbf{initial} pair has \(h_r=1\) and \(s_r=1/(e+1)\). A \textbf{truncated} pair has \(s_r=r/((r-1)(e+1))\) and \(h_r=(r-s_r)/(r-1)\). The exact pair is as in Section 1.
+
+Sort the five entries \(3^a,5^b,p^c,q,q^d\) in increasing order, with the base \(q\) before its power in a tie. Begin with the first three primes truncated and \(q\) initial. At the base entry \(q\) set its pair to truncated. At each prime-power entry set its pair to exact.
+
+\textbf{Claim.} If (1) holds, every stage before the final one has nonzero discrepancy.
+
+Indeed, if an earlier stage satisfies (1), take the first such stage. Section 2 of the \href{https://github.com/blakestone-x/math/blob/main/A245212-two-primes/fixed-support-size.md}{fixed-number-of-primes proof} applies to this stage. That argument depends only on which pairs are exact, truncated or initial and on equality of both the current and final expressions. It proves that some prime must still be initial and exactly one prime \(i\) is truncated, with
+
+\[
+i-1>\prod_{r\ne i} h_r/s_r .
+\]
+
+In this application the initial prime must be \(q\), with ratio \(d+1\ge2\). At every odd prime the exact ratio is strictly above \(e+1-1/(r-1)\ge3/2\). Therefore \(i-1>2(3/2)^2\), forcing \(i=p\). Since \(p-1\le12\) and the exact ratio also exceeds \(e\), the two exact exponents \(a,b\) are each at most three.
+
+But then \(h_3<4/3\), \(h_5<6/5\) by evaluation at exponent three and monotonicity, and \(s_3s_5\le(2/3)(3/5)=2/5\) by evaluation at exponent one. At the truncated prime \(p\), \(h_p<7/6\) and \(s_p\le7/12\). With the initial pair at \(q\), the current left side of (1) is strictly below
+
+\[
+(4/3)(6/5)(7/6)+(2/5)(7/24)=119/60<2.
+\]
+
+This contradiction proves the claim.
+
+\newpage\sub{3. Bounding the prime powers}
+
+Let \(T=(a+1)(b+1)(c+1)(d+1)\) and \(K=128T\cdot 2^2 4^2(p-1)^2\). Assign weight two to the base entry \(q\) and weight one to the other four entries. Before reaching the next entry \(v\), let \(V\) be the product of the already reached entries raised to their weights. We have
+
+\[
+v\le K V. \tag{2}
+\]
+
+To see this, remove a factor \(1/(e+1)\) from each local pair. The resulting denominators divide \(1\) initially, \((r-1)^2\) when truncated and \(r^e\) when exact. Thus the current discrepancy has a common denominator of size at most \(T\cdot 2^2 4^2(p-1)^2 V\), using \((q-1)^2<q^2\) once \(q\) is reached. The discrepancy is nonzero by Section 2. Each normalized coordinate is at most two and differs from the exact value by at most \(2/v\). For truncated pairs the errors are \(r^{-e}/((e+1)(r-1))\) in \(s_r\) and this quantity divided by \(r-1\) in \(h_r\). For the initial pair at \(q\) the bound follows by summing a geometric series. Telescoping the two products of four factors bounds the discrepancy by \(128/v\), giving (2).
+
+The exponent of \(K\) in the bound starts at one and is multiplied by \(1+j\) after reaching an entry of weight \(j\). The last entry is a prime power, so the largest entry \(W\) satisfies \(W\le K^{24}\). For \(\ell=\log_2 W\),
+
+\[
+2^\ell\le [2^{21}(\ell+1)^4]^{24},
+\]
+
+since \(K<2^{21}T\) and each exponent is at most \(\ell\). At \(\ell=1600\) the reverse strict inequality holds by integer comparison. The ratio \(2^\ell/(\ell+1)^{96}\) increases thereafter by logarithmic differentiation. Hence
+
+\[
+W<2^{1600},\qquad K<2^{21}\cdot1601^4<2^{64}. \tag{3}
+\]
+
+\sub{4. Reducing the finite search}
+
+For \(m=3^a5^b p^c\) abbreviate \(H=H(m)\), \(S=\sigma(m)\), \(U=U(m)\) and \(G=2U-H\). Since \(1<h_q<q/(q-1)\) and \(s_q<q/(2(q-1))\), a solution requires
+
+\[
+H<2U,\qquad 514H+257S>1024U. \tag{4}
+\]
+
+At fixed \(a,b,p\), divide these inequalities by \(U\). Both tests are affine in the strictly decreasing variable \(s_p\). The program uses binary search in \(c\) for each test and keeps the intersection of the two intervals.
+
+Write \(D=d+1\), \(g=DG-S\), and \(L=dH+S\). Expanding the exact equation in \(1/q\) gives
+
+\[
+g=\sum_{j=1}^d\frac{(D-j)H+S}{q^j},\qquad
+0<L/q\le g<L/(q-1).
+\]
+
+Thus \(q=\lceil L/g\rceil\), and \(D\ge w=\max(2,1+\lfloor S/G\rfloor)\). Since \((DH+S)/(DG-S)\) decreases with \(D\) on this range,
+
+\[
+q\le Q=1+\left\lfloor\frac{wH+S}{wG-S}\right\rfloor.
+\]
+
+\newpage We use (2) once more to shorten the interval for \(d\). Put \(u\) equal to the binary length of \(Q\), so \(2^8<q<2^u\). Order the binary lengths of \(3^a,5^b,p^c\) from smallest to largest. Before processing each length \(s\), let \(R\) be \(64+2u\) plus the sum of the preceding lengths.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(s>R\), the entry \(q^d\) must precede this fixed power. Otherwise (2) and (3) would bound the power strictly below \(2^R\). Ties in binary length cause no issue since a preceding length equal to \(s\) already gives \(R>s\).
+\item
+  In that case (2) bounds \(q^d<2^R\), so \(8d<R\). Applying (2) to the fixed power gives \(s\le R+du\). The code therefore retains only \(\lceil(s-R)/u\rceil\le d\le\lfloor R/8\rfloor\).
+\item
+  After processing all three lengths, \(d\le\lfloor R/8\rfloor\) always holds with the final \(R\), by (2) at \(q^d\).
+\end{itemize}
+
+The search also imposes \(257^d<2^{1600}\). At an odd prime \(r\), \(H(r^e)\) is odd exactly for \(e\equiv0,1\pmod4\), while \(\sigma(r^e)\) is odd exactly for even \(e\). We require matching parity of the two products. The code then computes the unique candidate \(q\) and tests every odd candidate above \(256\) with \(q^d<2^{1600}\), including composites. The last equality is checked by clearing \((q-1)^2\) in the two local sums. All calculations are integral.
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+\(p\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Triples after (4)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Tuples after size tests
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Odd candidates \(q>256\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Exact tests
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Equalities
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+7 & 261,038 & 90,707 & 34,045 & 34,045 & 0 \\
+11 & 1,247,374 & 1,484,354 & 608,300 & 608,300 & 0 \\
+13 & 5,286,984 & 9,902,203 & 4,166,963 & 4,166,904 & 0 \\
+\textbf{Total} & \textbf{6,795,396} & \textbf{11,477,264} & \textbf{4,809,308} & \textbf{4,809,249} & \textbf{0} \\
+\end{longtable}
+
+This completes the proof. Reproduce the \href{https://github.com/blakestone-x/math/blob/main/A245212-four-primes/odd-large/verification.txt}{recorded run} using C++17 and GMP with its C++ bindings. OpenMP is optional.
+
+\begingroup\small\begin{verbatim}
+c++ -O3 -std=c++17 -fopenmp verify.cpp -lgmpxx -lgmp -o /tmp/krizek-large-odd
+OMP_NUM_THREADS=6 /tmp/krizek-large-odd
+\end{verbatim}
+\endgroup
+
+\parthead{IV}{Multiples of six}
+Suppose $n=2^a3^b p^c q^d$ with positive exponents and primes $5\le p<q$. We will exclude equality for all such $n$.
+\sub{1. Bounding the smaller unknown prime}
+
+Let \(U(n)=n\tau(n)\) and \(H(n)=\sum_{v\mid n}v\tau(v)\). The equation to exclude is \(H(n)+\sigma(n)=2U(n)\). Write
+
+\[
+h_r=H(r^e)/U(r^e),\qquad s_r=\sigma(r^e)/U(r^e)
+\]
+
+at each prime power \(r^e\Vert n\). Then \(s_r=(1+r^{-1}+\cdots+r^{-e})/(e+1)\) decreases strictly with \(e\), and \(h_r=(r-s_r)/(r-1)\) increases strictly. Multiplicativity gives
+
+\[
+\prod_r h_r+\prod_r s_r=2. \tag{1}
+\]
+
+Set \(m=2^a3^b\), and abbreviate \(H=H(m)\), \(S=\sigma(m)\), \(U=U(m)\), \(G=2U-H\). Necessarily \(G>0\) since every \(h_r>1\). Comparing the factors at \((a,b)=(6,1)\) and \((2,8)\) gives
+
+\[
+a\le5,\qquad b\le7\text{ if }a\ge2,
+\]
+
+because \(h_2 h_3>2\) at both pairs.
+
+Suppose first that \(a=1\). In the left side of (1), replacing \(s_3\) by zero and \(h_3\) by \(3/2\) strictly increases the value. The increase is
+
+\[
+s_3(h_2h_p h_q/2-s_2s_p s_q)>0,
+\]
+
+since \(h_2=5/4\) and \(s_2s_p s_q\le(3/4)(3/5)(4/7)\). Consequently \(2<(15/8)(p/(p-1))^2\), so \(p\le31\).
+
+Put \(C=c+1\), \(D=d+1\) throughout. For \(a\ge2\) we obtain a different bound on \(p\). The last two primes contribute factors \(h_p h_q>1\) and \(s_p s_q>1/(CD)\), so \(CD>S/G\). Let
+
+\[
+w=\max(4,1+\lfloor S/G\rfloor).
+\]
+
+Then \(CD\ge w\) and \(H+S/w<2U\). Since both \(h_r\) and \((e+1)s_r\) are bounded by \(r/(r-1)\),
+
+\[
+2U\le (H+S/w)\left(\frac{p}{p-1}\right)^2.
+\]
+
+Subtracting \(H+S/w\) and using \(2+1/(p-1)\le9/4\) gives the convenient bound
+
+\[
+p\le 1+\frac{5Uw}{wG-S}. \tag{2}
+\]
+
+For \(2\le a\le5\), \(1\le b\le7\), \(G>0\), the largest floor of (2) is \(9967\). The \href{https://github.com/blakestone-x/math/blob/main/A245212-four-primes/six/verify.cpp}{verifier} computes these bounds and aborts if any exceeds \(10000\).
+
+\newpage\sub{2. Excluding an intermediate equality}
+
+We adapt the \href{https://github.com/blakestone-x/math/blob/main/A245212-two-primes/README.md}{geometric truncation lemma} and the \href{https://github.com/blakestone-x/math/blob/main/A245212-two-primes/fixed-support-size.md}{argument for an initial prime}. At \(r^e\), the \textbf{truncated} pair replaces the exact normalized pair by
+
+\[
+s_r^0=\frac{r}{(r-1)(e+1)},\qquad
+h_r^0=\frac{r-s_r^0}{r-1}.
+\]
+
+An \textbf{initial} pair is \((h_r,s_r)=(1,1/(e+1))\). Keep the pair at \(2\) exact. Sort the four entries
+
+\[
+3^b,\quad p^c,\quad q,\quad q^d
+\]
+
+in increasing order, with the base \(q\) preceding its power in a tie. The pairs at \(3,p\) start truncated and become exact when the corresponding entries are reached. The pair at \(q\) starts initial, becomes truncated at the base entry, then exact at the power entry.
+
+We claim that no stage before the last can satisfy (1) if the exact equation holds. Once the base \(q\) has been reached, this is precisely the geometric truncation lemma. Before then, restoring \(q\) from its initial pair strictly increases both products. If neither \(3\) nor \(p\) is truncated, the claim follows immediately. Otherwise equality at the intermediate stage would require the restoration of the truncated pairs alone to \textbf{decrease} the sum.
+
+Here is the sign check. Write \(\lambda_r=h_r/s_r\) at the current stage. At a truncated prime \(i\), restoring the pair changes \(s_i\) by \(-i^{-e_i}/((e_i+1)(i-1))\) and \(h_i\) by the opposite amount divided by \(i-1\). Thus a negative first-order contribution requires \(\prod_{r\ne i}\lambda_r<i-1\). Both cross terms when restoring two primes are positive. The prime \(3\) cannot contribute negatively since \(\lambda_2\ge5/3\), \(\lambda_q=D\ge2\) and \(\lambda_p\ge1\). Thus \(p\) must be truncated with
+
+\[
+\lambda_2\lambda_3 D<p-1=P . \tag{3}
+\]
+
+If \(3\) is also truncated, the unnormalized equation obtained by multiplying (1) by \((a+1)(b+1)CD\) has left side with numerator divisible by \(p\) and denominator coprime to \(p\). Indeed the truncated factors at \(p\) supply the numerator factor, and the only prime divisors of the denominators divide \(2P\). Hence \(p\mid C\), because (3) implies \(a+1,b+1,D<p\) using \(\lambda_2\ge a\), \(\lambda_3\ge b\). Divide the total change by the current product of the \(s_r\). The contribution from \(3\) is
+
+\[
+(\lambda_2\lambda_p D/2-1)3^{-(b+1)}>3^{-(b+1)}
+\]
+
+since \(\lambda_p=C-1/P\ge p-1/P\). The contribution from \(p\) exceeds \(-p^{-C}\), and both cross terms are positive. As \(b+1<p\le C\), the sum increases, a contradiction.
+
+It remains to consider \(3\) exact and \(p\) truncated. Substitution into (1) gives
+
+\[
+C=\frac{p(PS-DH)}{DP(2UP-pH)}. \tag{4}
+\]
+
+By (3), \(PS-DH>0\), so \(2UP-pH\) must also be positive. For each admissible \(a,b,p\) with this positive denominator factor we test every integer \(D\ge2\) satisfying \(DH<PS\). The search is finite \textbf{before} any size bound on the powers is used. For \(a\ge2\), we already have \(b\le7\). For \(a=1\), condition (3) gives \(2b<P\le30\), so \(b<15\). The program runs this test inside the later, wider loop over \(b\). None of the \(355{,}267\) fractions (4) is an integer at least two. This proves the claim.
+
+\sub{3. A uniform size bound}
+
+Let \(B=b+1\), \(t=a+1\), \(T=tBCD\), and \(K=128T\,2^a\,4P^2\). Give the base entry \(q\) weight two and the other entries weight one. At a stage with next entry \(v\), let \(V\) denote the product of the already reached entries raised to their weights.
+
+\newpage The absolute discrepancy in (1) at the current stage is at least \(1/(T\,2^a\,4P^2 V)\) by Section 2. To see the denominator bound, remove the local factor \(1/(e+1)\) from each pair. The remaining denominators divide \(1\) initially, \((r-1)^2\) when truncated and \(r^e\) when exact. In particular the factor \((q-1)^2\) can be bounded in size by \(q^2\) after reaching \(q\).
+
+All normalized coordinates are at most two, and each differs from its exact value by at most \(2/v\). This follows from the displayed tail errors in Section 2 and the geometric series at an initial prime. Telescoping the two products of four factors gives a total discrepancy of at most \(128/v\). Hence \(v\le K V\).
+
+The successive exponents of \(K\) in this bound start at one and are multiplied by \(1+j\) after reaching an entry of weight \(j\). Since \(q\) precedes \(q^d\), the final bound is \(K^{12}\). Write \(W=\max(3^b,p^c,q^d)\) and \(\ell=\log_2 W\). Then \(B,C,D\le\ell+1\). Using \(a\le5\) and \(P<10000\) yields
+
+\[
+2^\ell\le K^{12}\le [2^{44}(\ell+1)^3]^{12}.
+\]
+
+At \(\ell=900\) the reverse strict inequality holds by integer comparison, and \(2^\ell/(\ell+1)^{36}\) increases thereafter. Thus
+
+\[
+\max(3^b,p^c,q^d)<2^{900}. \tag{5}
+\]
+
+\sub{4. Exact enumeration}
+
+The program enumerates \(a,b,p\) under Section 1 and (5), then \(c,d\ge1\) subject to \(p^c<2^{900}\) and \((p+2)^d<2^{900}\). For each \(c\), put
+
+\[
+A=H(m)H(p^c),\qquad J=S\sigma(p^c),\qquad M=2U C p^c .
+\]
+
+Once \(A\ge M\) the current and all larger \(c\) are impossible by monotonicity of \(h_p\). The parity test uses that \(H(r^e)\) at an odd prime is odd precisely for \(e\equiv0,1\pmod4\), while \(\sigma(r^e)\) is odd precisely for even \(e\). The products at \(2\) are odd, so the two odd-part products must have matching parity.
+
+For the remaining tuples put \(g=D(M-A)-J\). Expanding (1) in powers of \(1/q\) gives \(g=\sum_{i=1}^d ((D-i)A+J)/q^i\). Thus \(g>0\) and
+
+\[
+\frac{dA+J}{q}\le g<\frac{dA+J}{q-1},\qquad
+q=\left\lceil\frac{dA+J}{g}\right\rceil.
+\]
+
+The program keeps all odd candidates exceeding \(p\), including composites. It rejects \(q^d\ge2^{900}\), first using \(d\lfloor\log_2q\rfloor\) as a lower bound on the binary logarithm. The final equality is checked after clearing \((q-1)^2\) in the formulas for \(H(q^d)\) and \(\sigma(q^d)\).
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Stage & Count \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Triples \((a,b,p)\) & 7,112 \\
+Intermediate fractions tested & 355,267 \\
+Integral values \(C\ge2\) in (4) & 0 \\
+Tuples \((a,b,p,c,d)\) & 130,245,309 \\
+Odd candidates \(q>p\) & 33,029,085 \\
+Exact tests with \(q^d<2^{900}\) & 24,714,453 \\
+Equalities & \textbf{0} \\
+\end{longtable}
+
+This completes the proof. To reproduce the \href{https://github.com/blakestone-x/math/blob/main/A245212-four-primes/six/verification.txt}{recorded output}, use C++17 and GMP with its C++ bindings. OpenMP is optional.
+
+\begingroup\small\begin{verbatim}
+c++ -O3 -std=c++17 -fopenmp verify.cpp -lgmpxx -lgmp -o /tmp/krizek-six
+OMP_NUM_THREADS=6 /tmp/krizek-six
+\end{verbatim}
+\endgroup
+
+\end{document}
