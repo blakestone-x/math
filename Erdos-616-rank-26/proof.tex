@@ -1,0 +1,170 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,courier,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={A transversal of size five at rank 26},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Extremal combinatorics}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\Z}{\mathbb Z_2}
+\newcommand{\R}{\mathcal R}
+\newcommand{\val}{v_2}
+\newcommand{\alt}{\varepsilon}
+\newcommand{\repo}[2]{\href{https://github.com/blakestone-x/math/tree/main/#1}{#2}}
+\raggedbottom
+\newcommand{\TT}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+{\color{sea}\small\textsc{Erd\H{o}s problem 616\enspace /\enspace Computer-assisted proof proposal}}\par
+{\fontsize{24}{28}\selectfont\color{ink}\bfseries A transversal of size five at rank 26\par}
+\vspace{4pt}
+A transversal is a set of vertices meeting every edge of a hypergraph. Its minimum possible size is denoted by $\tau$. Let $t(r)$ be the largest $\tau$ among $r$-uniform families in which every nonempty subfamily spanning at most $3r-3$ vertices has a common vertex.
+
+\boxtext{\lead{Proposed theorem} $t(26)=5$. In fact, every family of $26$-sets with $\tau\ge6$ has a nonempty subfamily of at most seven members whose intersection is empty and whose union has size at most 75. Both constants are best possible separately.}
+
+This is a fixed-rank answer to \href{https://erdosproblems.ai/problems/616}{Erd\H{o}s problem 616}. It concerns arbitrary set systems, without a bound on the number of edges or vertices. The general problem remains open. We adapt the \repo{Erdos-616-rank-21}{rank 21 argument} in two ways. A minimum pair forces a particular kind of quartet. A recursive test then eliminates the last four configurations by refining five-vertex avoidance requests.
+
+\sub{Examples attaining all three bounds}
+Use the core construction of \href{https://doi.org/10.1016/0097-3165(91)90074-Q}{Erd\H{o}s, Hajnal and Tuza (1991)}. To every $b$-subset of a $k$-point core, add $26-b$ private vertices, disjoint across edges. Each private vertex in a transversal can be replaced by a core vertex in its edge. A set on the core hits all $b$-subsets precisely when its complement has size less than $b$, so $\tau=k-b+1$.
+
+\lead{Five points} Take $k=13$, $b=9$. The three omitted sets cover at most twelve points in total, so every three edges meet. Four distinct edges span at least $4\cdot17+9=77$ points. This proves $t(26)\ge5$.
+
+\lead{The cutoff 75} Take $k=16$, $b=11$, so $\tau=6$. Again every three edges meet. For four edges with empty intersection the four omitted five-sets cover the core. They can have at most one common point, since two would give a union of size at most $20-6=14$. Thus the original edges span at least $15+4\cdot15=75$ points. Equality occurs for the omitted sets
+\[
+ \{0,1,2,3,4\},\quad\{0,5,6,7,8\},\quad\{0,9,10,11,12\},\quad\{0,13,14,15,1\}.
+\]
+At least five distinct edges already have 75 private points.
+
+\lead{Seven edges} All 26-subsets of a 31-point set have covering number six. Any six of these sets meet, since their complements cover at most 30 points.
+
+{\small\color{dim}This computer-assisted proof requires the accompanying certificate and verifier. It has not been checked in a proof assistant. External mathematical review is pending.}
+\newpage
+\sect{01\enspace /\enspace Reduction}{Why nine types suffice}
+Suppose $\tau\ge6$ but every subfamily of at most seven edges on at most 75 points meets. For a list of $s$ edges write $\rho$ for $26s$ minus the size of the union. Adding an edge increases $\rho$ by the number of points it shares with the previous union. Repetitions of labels are harmless since the union and intersection are unchanged. Thus
+\begin{equation}
+ \rho\le26s-76\quad\text{for every list with empty intersection and }1\le s\le7.
+\end{equation}
+Every two edges meet. If three had empty intersection, their three pair intersections would be disjoint and nonempty, so their span would have size at most $78-3=75$. Hence every triple meets. A pair intersection is therefore a transversal and has size at least six.
+
+\lead{An empty quartet} Every five points can be avoided by some edge. Cover one edge by six five-sets and avoid each separately. Thus the smallest size $k$ of an empty-intersection family lies in $[4,7]$. Likewise two edges meeting in $p$ points give $k\le2+\lceil p/5\rceil$, so $p\ge5k-14$. In a minimum family each point has multiplicity $d\le k-1$. Summing pair sizes gives
+\[
+ \binom k2(5k-14)\le\sum\binom d2\le (k-1)\rho/2 .
+\]
+The lower bound $k(5k-14)$ exceeds $26k-76$ for $k\ge5$, by $5(k-4)^2-4$. Thus $k=4$.
+
+\lead{The forced form} In an empty-intersection quartet the same count gives four times the minimum pair size at most $\rho\le28$. Choose a minimum pair $A,B$ with $P=A\cap B$ of size $6+p$, $p\le1$. Choose disjoint $(1+p)$-subsets $J_1,J_2$ of $P$ and edges $C_i$ missing $P\setminus J_i$. Their traces on $P$ are nonempty and disjoint. Each $C_i$ meets $A\cup B$ in at least $2(6+p)-(1+p)=11+p$ points. Thus
+\[
+ 28\ge\rho(A,B,C_1,C_2)\ge6+p+2(11+p)=28+3p .
+\]
+Equality forces $p=0$. Both added edges meet each anchor in six points, and their parts outside $A\cup B$ are disjoint. Their intersection therefore splits between $A\setminus B$ and $B\setminus A$ into parts of sizes $i,j$. After swapping anchors we have $1\le i\le j\le5$ and $i+j\ge6$. These give exactly nine possibilities.
+
+Use bits $1,2,4,8$ in order for the four edges. A cell has mask equal to the sum of the bits of the edges containing its points. Subtracting higher intersections gives the sizes below.
+\begin{center}
+\begin{tabular}{@{}c c c c c c c c c c c@{}}
+\toprule
+Mask & 1 & 2 & 4,8 & 3 & 5,9 & 6,10 & 7,11 & 12,15 & 13 & 14\\
+Size & $10+i$ & $10+j$ & 15 & 4 & $5-i$ & $5-j$ & 1 & 0 & $i$ & $j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\sect{02\enspace /\enspace Necessary conditions}{A larger list for intermediate steps}
+The starting quartet is special. Other quartets arising later can have any shape. We first describe tests applying to all of them. A quartet below is called empty when its intersection is empty.
+
+\lead{Small triples} Consider any triple whose common intersection has size $t\le5$. Write $a\le b\le c$ for its pair intersection sizes. Its repetition count is $a+b+c-t$. Avoid the common part by a fourth edge. It adds at least nine repetitions since it meets each of the three in at least six vertices and no vertex belongs to all three overlaps. Alternatively, avoid five vertices of the smallest pair intersection including the $t$ common vertices. This adds at least $12-(a-5)$ repetitions from that pair alone. Using (1) in each case gives
+\begin{equation}
+ a+b+c\le19+t,\qquad b+c\le11+t.
+\end{equation}
+In an empty quartet, the triple intersection of any three has at most five vertices. Indeed these contribute $2t$ repetitions off the fourth edge, and on that edge the sum of its three pair overlaps contributes at least 18 repetitions. Thus $2t+18\le28$.
+
+\lead{Live quartets} Enumerate every ordered empty quartet with nonnegative integral cell sizes, edge sizes 26, pair overlaps at least six, triple overlaps in $[1,5]$ satisfying (2), and $\rho\le28$. The program chooses triple intersections first whenever needed to bound a pair, whose size is at least the sum of its two disjoint incident triple cells. Excess over that sum counts the pair cell. Each triple cell contributes twice its size to $\rho$. Singletons follow by subtraction.
+
+There are 1,459 labeled quartets, or 116 up to permutation. Call the remaining entries live as we exclude impossible shapes. A triple of size $t\le5$ must be a face of a live quartet, since some edge avoids all $t$ points. To test this we compare $t$ and the three sorted pair sizes. Edge sizes and these four numbers determine the triple up to isomorphism.
+
+\lead{Fifth edges} Relative to any live quartet, keep traces of edges missing at least one complete triple cell. The trace lists how many points are taken in each cell, with the remaining count outside the union. Require that new pairs meet in at least six points, every small triple be a live face and every new empty quartet be live. An earlier five-edge exclusion under any permutation also rules out a trace. There are initially 741,396 traces summed over one representative per quartet class.
+
+The program stores excluded five-edge types by all 25 pair, triple and quadruple intersection sizes. The single sizes are fixed and the fivefold intersection is zero. Subtraction determines every cell. Hashing is only an index. Equality compares the entire key.
+\newpage
+\sect{03\enspace /\enspace Certificate}{Propagating exclusions between quartets}
+The file \texttt{proof.events.gz} records two kinds of events. The verifier checks each using only exclusions from preceding events. Every event starts with the fourteen proper nonempty cell counts of a live ordered quartet, in numerical mask order.
+
+\lead{Event E} A proposed fifth edge $E$ is given by its fourteen counts $e_I$ with $e_0$ inferred. The event then specifies five distinct vertices by their cell masks, including bit 16 for membership in $E$. Repetition of a mask means choosing different vertices. All choices lie in cells of multiplicity two or three in the original quartet. They include a whole triple cell.
+
+Write $u_I,v_I$ for the selected counts inside and outside $E$ in a cell of size $c_I$. We check $u_I\le e_I$, $v_I\le c_I-e_I$ and $\sum_I(u_I+v_I)=5$. These conditions allow us to select the points in any realization. If the five edges occur, there must be an edge $F$ avoiding the selected points. It misses the selected triple cell, so its trace $f$ is on the candidate list. The two extra edges can coincide with earlier edges.
+
+For each candidate $F$, let $h_I$ count the points in both $E$ and $F$ in cell $I$. The exact range for every nonempty cell is
+\begin{equation}
+ \max(0,f_I-c_I+e_I+v_I)\le h_I\le\min(f_I,e_I-u_I).
+\end{equation}
+Indeed there are $e_I-u_I$ places in $E$ and $c_I-e_I-v_I$ places outside it. In cell zero, outside the entire quartet, allow every value from zero to $\min(e_0,f_0)$ since the ground set is unrestricted.
+
+Enumerate all assignments from these ranges. Summing over cells gives all intersections involving both $E,F$. Check the pair minimum, all small triples, all empty quartets and all earlier five-edge exclusions. If no assignment passes, the requested $F$ cannot exist. The event then excludes the proposed five-edge configuration and all its relabelings.
+
+\lead{Event Q} Specify five vertices of the quartet by their masks, again including one entire triple cell. If no surviving fifth-edge trace can avoid them, remove the quartet under every permutation and update the live faces. This test can succeed even if many other fifth-edge traces still exist.
+
+\sub{Why the first phase is insufficient}
+The verifier accepts 44,231 events E and 44 events Q. There are still 835 labeled quartets, including four of the nine required types. The remaining step must establish a contradiction even for a trace that can answer each individual avoidance request when considered in isolation.
+\newpage
+\sect{04\enspace /\enspace Recursive test}{Keeping several requests consistent}
+Start with a remaining quartet and all its live traces. A request is a list of cell counts for five distinct points to be avoided, together with a list of possible traces for an edge avoiding them. Initially enumerate the same kinds of five-sets as in event Q. Filter the traces by the space left in each cell after reserving the five points.
+
+\boxtext{\lead{Invariant} For any realization of the current labeled edges and any choice of points with the requested counts, every edge avoiding those points has a trace in the request's list. The list may include extra traces.}
+
+Take one request and try each of its possible traces as the next edge $E$. Each choice splits every old cell $I$ into two cells, one outside $E$ and one inside it. The size of the inside part is $e_I$. In the exterior cell the inside part has size $e_0$ and we continue to allow arbitrarily many points outside.
+
+\lead{Refining a request} For every retained request, including the one just used, try all legal splits of its five points between the new cells. Each split can be realized in every realization of the enlarged edge list. The points serve as a fresh test of avoidance and need not be the particular ones used to choose $E$. For each split, start from all traces $f$ in the old list. Split their counts by (3) using precisely the inside and outside counts of the new request. Check the intersection tests of page 4 on every sublist containing both $E$ and the proposed answering edge $F$. Tests involving only $F$ and old labels were applied earlier. This proves the invariant by induction.
+
+If any refined list is empty, the choice of $E$ is impossible. Otherwise repeat on the refined lists. If all choices for a single request are impossible, its parent configuration cannot occur. At a depth limit an unresolved branch is allowed to survive. A request may be ignored entirely, for instance when an old edge already avoids its points or when more than 60 refined traces succeed. A shortened list is never used for a contradiction.
+
+\sub{Search parameters}
+At each node stably sort requests by increasing list length, keeping at most $w$ requests. At the root try only the request indicated on the next page. At deeper nodes try up to the first eight retained requests. When the number of assigned labels reaches $h-1$, the test still checks that the newly formed lists are nonempty but branches no further. Thus at most $h$ labels are examined. None of these choices affects soundness.
+
+The seven-edge condition in the theorem is used only to force the initial quartet and in the local tests on at most four edges. Even when nine labels are examined we use only these consequences and the assumption that every five points can be avoided.
+\newpage
+\sect{05\enspace /\enspace Verification}{What the certificate proves}
+Phase one tests 219,245,477 assignments in (3) and records 4,643,220 labeled five-edge exclusions after permutations. Among the nine types on page 2, exactly those with $j=5$ have been eliminated. Phase two removes the others in the following order. Each exclusion is available to subsequent rows under every permutation.
+
+\begin{center}
+\begin{tabular}{@{}crcrrr@{}}
+\toprule
+$(i,j)$ & Live traces & Requested masks & Options & $w$ & $h$\\
+\midrule
+$(2,4)$ &1,561& $6,7,11,13,13$ &9&30&8\\
+$(4,4)$ &893& $7,13,13,13,13$ &1&30&8\\
+$(3,4)$ &1,923& $7,11,13,13,13$ &13&30&8\\
+$(3,3)$ &2,428& $5,7,13,13,13$ &11&25&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, in the last row ask for an edge avoiding a point in cell 5, the unique point of cell 7 and the whole of cell 13. Each of the eleven candidate traces leads to a contradiction after refining requests. Across all four rows the verifier enters 4, 34, 56, 91 and 25 nodes with four through eight assigned labels, respectively.
+
+The final test checks the absence of every permutation of each of the nine required types. It is immaterial that other quartet types remain. Page 2 guarantees a quartet of the prescribed form, giving the contradiction. The constructions on page 1 complete the proof, subject to the finite verification.\hfill$\square$
+
+\sub{Reproduction}
+Download the \repo{Erdos-616-rank-26}{rank 26 files}. A C++17 compiler and gzip suffice. The verifier constructs the initial census, checks each event in order and performs the last four searches itself.
+\begin{verbatim}
+c++ -O3 -std=c++17 replay.cpp -o replay
+gzip -dc proof.events.gz > proof.events
+./replay < proof.events > observed.txt
+cmp observed.txt replay.txt
+\end{verbatim}
+The \href{https://github.com/blakestone-x/math/blob/main/Erdos-616-rank-26/geometry.md}{companion argument} develops the minimum-pair method for $r=5x+1+\delta$ with $0\le 2\delta<x$. For $\delta=0$ a family satisfying the seven-edge test with $\tau\ge x+1$ would need at least $3x^2+12x+1$ points.
+
+\lead{Scope} The \href{https://doi.org/10.1016/0097-3165(91)90074-Q}{1991 bounds} and the \href{https://api.scinet.pub/f/e18b081e-6e0d-4664-a08e-3f2013f0897a}{analysis of their small ranks} motivate the calculation. We make no priority claim. Rank 31 is a natural next problem. A purely combinatorial way to exclude the balanced case $i=j=3$ would be particularly useful for larger ranks.
+\end{document}
