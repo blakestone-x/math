@@ -2,6 +2,12 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## [Sharper first dimensional departure · 12 December 2026](notes/Dimension-onset-132879-2026-12-12.md)
+
+| Question | Result and scope | Verification or remaining gap |
+|---|---|---|
+| [How early is $N_3>N_2$ certified?](stochastic-wall-transport/dimension/onset-132879/README.md) | $N_2(13.2879)\le1.775608697777<1.775608697882\le N_3(13.2879)$; first departure lies in $[\sqrt{10},13.2879)$ | [Corrected standalone verifier](stochastic-wall-transport/dimension/onset-132879/verify.py), [fresh adversarial audit](stochastic-wall-transport/dimension/onset-132879/132879-adversarial-audit.md) and [second objection review](stochastic-wall-transport/dimension/onset-132879/132879-objection-review.md). Exact transition remains open |
+
 ## [Stochastic heat transport · 12 December 2026](notes/Heat-spectrum-2026-12-12.md)
 
 | Question | Proposed result | Evidence and scope |

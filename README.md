@@ -2,6 +2,10 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [A sharper certified dimensional departure](notes/Dimension-onset-132879-2026-12-12.md)
+
+A corrected standalone exact certificate proves $N_2(13.2879)<N_3(13.2879)$, narrowing the first-departure bracket to $[\sqrt{10},13.2879)$. A fresh adversarial review caught a cell-coordinate defect in the first private verifier before publication. The [final verifier](stochastic-wall-transport/dimension/onset-132879/verify.py), [two corrected reviews](stochastic-wall-transport/dimension/onset-132879/final-objection-synthesis.md) and byte-reproduced integer witnesses support the revised result. External review is pending.
+
 ### 12 December 2026 · [When extra dimensions stop improving heat flux](notes/Heat-spectrum-2026-12-12.md)
 
 At gradient budget $B=100$ in a stochastic slab model, the [proposed theorem](stochastic-wall-transport/sharp/paper/Heat-Transport.pdf) gives $S_2<S_3<S_4=S_5=\cdots$. The [certificates](stochastic-wall-transport/sharp/README.md) identify every required frequency. The four-dimensional optimum beats the three-dimensional one throughout $9950\le B^2\le10050$. Two exact implementations agree. External review is pending.

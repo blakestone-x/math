@@ -5,9 +5,21 @@
 **Proposed computer-assisted theorem, 12 December 2026.** With fixed horizontal periods $2\pi$, adding a horizontal direction can make new wavelengths available. For a height-one slab and a fixed total gradient cost $B^2$, write $N_d$ for maximum vertical heat flux in total dimension $d$. The [underlying model](../paper/Heat-Transport.pdf) optimizes the covariance of prescribed stirring.
 
 - For $0<B\le 1/20$ the hierarchy is $N_2=N_3<N_4<N_5=N_6=\dots$. The active squared frequencies are 25 in dimensions 2 and 3, 22 in dimension 4 and 23 thereafter.
-- The equality $N_2=N_3$ holds at least through $\sqrt{10}$. At $B=13.29$ an [independent exact computation](onset/independent.md) puts the difference above or equal to $9.912\times10^{-9}$. Hence the infimum of budgets with a strict gap is in $[\sqrt{10},13.29)$. Its exact location and the behavior at every higher budget are open.
+- The equality $N_2=N_3$ holds at least through $\sqrt{10}$. At $B=13.2879$ a [standalone exact certificate](onset-132879/README.md) proves $N_2<N_3$. Hence the infimum of budgets with a strict gap is in $[\sqrt{10},13.2879)$. Its exact location and the behavior at every higher budget are open.
 - At $B=14,8,4$ respectively [single-frequency examples](gaps/README.md) show a gain from dimension 2 to 3, 3 to 4 and 4 to 5. Once there are four horizontal coordinates, the four-square theorem leaves no more squared lengths to add.
 - The larger examples below sharpen the [previous common bounds](../../transport-extensions/finite/README.md). Overlap leaves open whether moving from 3 to 4 helps at these two budgets.
+
+## Sharper first strict endpoint
+
+[Standalone certificate](onset-132879/README.md) · [Fresh adversarial audit](onset-132879/132879-adversarial-audit.md) · [Second objection review](onset-132879/132879-objection-review.md)
+
+The exact bounds
+$N_2(13.2879)\le1.775608697777<1.775608697882\le N_3(13.2879)$
+improve the earlier strict witness at 13.29. The first private verifier had a
+cell-coordinate gluing defect. The published verifier applies the required
+common-slope congruence, includes structural input assertions and passes two
+independent corrected replays. This narrows only the certified bracket; it
+does not locate the transition.
 
 ## When the gain disappears
 
