@@ -2,6 +2,10 @@
 
 The first two targets from the previous queue that now have complete answers in their stated scope are the ten-cycle line-graph maximum and Krizek's three-prime fixed-point problem. For the Eulerian matrix square we now have a density-one root theorem at every degree and a full certificate through degree 256. Sun's prime-circle existence conjecture has an exact answer for all integer moduli. Queue item 2 now has a complete four-prime exclusion for every exponent and prime base. Queue item 6 is solved over all odd finite fields for every quadratic of degree two. The mixed-quadratic case in characteristic two also has a uniform construction and count. Queue item 3 now has an all-row proof at fixed exponent three. The [general binary proof](Sun-binary-quadratics/README.md) settles the remaining pure quadratics. The [scoreboard](SCOREBOARD.md) links each proof and its source.
 
+## Edit-code follow-up · 12 December 2026
+
+[Proofs and review record](explicit-edit-codes/README.md). Audit the activation certificate and the two alphabet thresholds first. Implement the full finite decoder with independently generated test cases. The strongest open targets are systematic encoding at coefficient $2t-1$ and a leading coefficient below three for two binary deletions. En Gad's November preprint already gives the fixed-parameter explicit coefficient.
+
 ## Priority for the next run
 
 **Erdős 616 at rank 31.** Independently audit the [rank 26 recursion](Erdos-616-rank-26/README.md), especially how a new edge splits an avoidance request. Then test $t(31)=6$. The [minimum-pair argument](Erdos-616-rank-26/geometry.md) forces $1\le i\le j\le6$ and $i+j\ge7$. Attack these twelve types directly. For every pair meeting in $6+t$ points, $1\le t\le6$, each prescribed $t$-subset must be the trace of an edge meeting both parents in seven points. Generate these demands early and use all label permutations. A rank-31 example needing seven points or a certificate excluding all twelve types would decide this case.

@@ -1,0 +1,170 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=21pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163951}
+\definecolor{sea}{HTML}{00665F}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={A sharper bound for growing edit length}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Explicit edit codes}\fancyhead[R]{\small\color{ink}Uniform alphabet and edit bounds}
+\fancyfoot[L]{\footnotesize\color{sea}RESEARCH PREPRINT \quad / \quad 12 DECEMBER 2026}\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lgm}{\log_2}
+\newcommand{\len}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\bfseries\color{sea} RESEARCH SUPPLEMENT \quad / \quad PREPRINT FOR INDEPENDENT REVIEW}\par
+\vspace{11pt}
+{\color{ink}\noindent\LARGE\bfseries A sharper bound for growing edit length\par}
+\vspace{7pt}
+\noindent{\footnotesize 12 December 2026 \quad $\cdot$ \quad Blake Stone project, developed with OpenAI Codex \quad $\cdot$ \quad External review pending}\par
+\vspace{5pt}
+\noindent{\color{sea}\rule{\linewidth}{.8pt}}
+
+\section*{Result}
+En Gad \cite[Theorem~1.1]{engad} gives explicit codes for each fixed alphabet and edit span. His Section~10 asks whether the constant in the lower-order term can be chosen independently of the alphabet. We obtain the following bound using the definitions, local geometry, separation test and reversible seed compression of the companion manuscript on reversible compression of failed hash seeds. One edit replaces a contiguous string of length at most $b$ by a different string of length at most $b$. Either string may be empty.
+
+\begin{theorem}\label{thm:uniform}
+Fix an integer $t\ge2$. For all sufficiently large $n$ depending only on $t$, simultaneously for integers $q\ge2$ and $b\ge1$ with $q^b\le n$, there are length-$n$ codes over $q$ symbols correcting any $t$ edits, with redundancy in symbols at most
+\[
+ (2t-1)\log_q n + 2tb + O_t(1+\log_q\log_q n).
+\]
+Given $n,q,b$, deterministic setup, encoding and unique decoding take $n^{O_t(1)}$ bit operations. No factorization of $q$ is required.
+\end{theorem}
+
+\begin{corollary}
+For fixed $t,b$ there is a constant $C_{t,b}$ independent of $q$ giving redundancy at most $(2t-1)\log_q n+C_{t,b}\log_q\log_q n$ for every fixed $q$ and all sufficiently large $n$.
+\end{corollary}
+\begin{proof}
+Once $n\ge q^{\max(q,b)}$, we have $q^b\le n$ and $\log_q\log_q n\ge1$. The constant in Theorem~\ref{thm:uniform} and the term $2tb$ can then both be absorbed. This corollary allows a threshold depending on $q$.
+\end{proof}
+
+\section{Uniform bounds for the inner construction}
+Set $\lambda=\log_q n$, $h=\ceil{\lgm n}$, $k=2\ceil{\lambda}+b+2$, $L=3(k+b+1)$, $m=L-1$ and $R_*=1+6th$. The assumption $b\le\lambda$ gives $k>b$, $k\le3\lambda+4$, $L\le27\lambda$ and
+\[
+ q^L\le n^{27},\qquad q^{2m+b}\le n^{55}.
+\]
+Thus the companion manuscript's full catalogue of local edits and all tuples of $2t$ such edits can be enumerated in $n^{O_t(1)}$ time. The disjointness and overlap arguments use only the displayed geometry and uniqueness of length-$k$ words. The signed-prefix indexing of good length-$N$ payloads still works for $N\le n$, since $n^2q^{-k}/2\le 1/(2q^2)$ and child enumeration needs at most $q\le n$ trials. Its counts have $O(n\log n)$ bits.
+
+\newpage
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\parskip}{1.1pt}
+\section{The cost of one bubble}
+
+Use short scalar fields of $w_0=\left\lceil\log_2\big(64(L+2tb+2tR_*+t+2)^2\big)\right\rceil$ bits, and store exactly one padded $b$-letter field of \(b_0=\lceil b\log_2 q\rceil\) bits per bubble. The four header fields now give the lengths of $A,B,U,V$. The $b$-letter field is decoded at the first recovery of the bubble. For a root, the negative path is read from $x$, so one stores only $V$. For a transfer whose recipient is the negative path, one also stores only $V$. $U$ becomes known as soon as the negative path is recovered. For a transfer to the positive path $AVB$, the known $k$ letters include at least one letter outside $V$ since $k>b$.
+
+\begin{itemize}
+\item If the letters outside $V$ are all on one flank, let $j$ be the overlap with $V$. Extend the known subsegment of that flank to $k$ letters using $j$ extra ones. This is possible since each flank has length at least $k$. Store those $j$ letters and the \(|V|-j\) unknown letters of $V$, a total of \(|V|\le b\). The offset of the extension and its left length cost scalar fields. The order of unknown $V$ letters, then left and right extensions, is fixed.
+\item If the letters outside $V$ lie on both flanks, the segment already contains $V$ in its entirety, including when $V$ is empty. Store $U$. After substitution, the known negative segment has length \(k+|U|-|V|\). If shorter than $k$, send \(|V|-|U|\) additional flank letters to extend to $k$. If at least $k$ long, take its first $k$ letters. This costs \(\max(|U|,|V|)\le b\) letters.
+\end{itemize}
+
+For irregular records use one such field per edit for the new letters. Use scalar fields for both lengths. Set
+\[
+ r=(2t-1)h+2t b_0+512(t+1)w_0.
+\]
+Root positions and absolute edit positions still take $h$ bits each. With \(R'\) independent vectors, the new literal fields cost at most \(2tR'b_0\) bits. The previous estimate covers the remaining scalar fields and root positions, so the description still fits in \(rR'-1\) bits. This gives the same one-bit compression for a failed matrix. The width $w_0$ is $O_t(\lgm(h+1))$, and $b_0\le h$. Since $h+1\le3\lambda\lgm q$ and $\lgm q\le q$,
+\[
+ \log_q(h+1)\le\log_q\lambda+3,\qquad
+ \frac r{\lgm q}=(2t-1)\lambda+2tb+O_t(1+\log_q\lambda).
+\]
+Use seed length $S=raW$ with $a=\ceil{L\lgm q}$ and $W=4t(L+b)R_*$. Here $a=O(h)$, $W=O_t(h^2)$, $r=O_t(h)$ and $S=O_t(h^4)$. The Vandermonde field has size $2^a\le2n^{27}$. Find a binary defining polynomial by trial division.
+
+\section{Short auxiliary colors for the body}
+
+Use a payload $x$ of length $N$, a seed word $y$ of length \(M=\lceil(S+1)/\log_2 q\rceil\), and an appended table word of length $B$ to be specified. The seed word encodes the existing mode bit and $S$ matrix bits by base conversion. By signed-prefix indexing and the shrinking buffer, the body \(u=(x,y)\) carries \(N+S/\log_2 q-O(1)\) message symbols. Terminal mode requires the specified fixed payload $x$. For an ordinary body require the payload to be good and the test to accept. Put \(\ell(u)\) equal to the $r$-bit label and color bit in ordinary mode, and the all-zero string of the same length in terminal mode. At each fixed $y$ the label and color bit together separate distinct valid payloads $x$ within distance $2t$.
+
+\newpage
+\section{Parameters and edit scripts}
+
+Compute the proper distance-$2t$ color $F(y)$ of the $M$-symbol seed word by the polynomial evaluation construction in the main manuscript, including the evaluation point. Then $f(u)=(F(y),\ell(u))$ separates different valid bodies at distance at most $2t$. Indeed, projection to $y$ yields distance at most $2t$ there, so equality of $F$ forces identical seed words. Projection to $x$ and fixed-$y$ separation finish the proof. Validity is checked by the mode, payload and seed test.
+
+In the remainder of this note, $R$ is a new length parameter, independent of the earlier count of rules in a certificate. Write \(D_0=2tb\). Choose
+\[
+ R=\left\lceil (r+1)/\log_2 q\right\rceil+100(t+1)\left\lceil\log_q(h+1)\right\rceil+10.
+\]
+Set \(J=20R\), \(B=J+R\) and \(N=n-M-B\). Then \(R\ge D_0\), and \(M=O_t(h^4)\). In particular $R=O_t(\lambda)$ because $\lambda\ge1$. Thus $q^R=n^{O_t(1)}$, $N=n-O_t(h^4)$, and $N+2tb<n$ since $B>2tb$. The label range has size $2^{r+1}\le q^R/16$.
+
+For this auxiliary fingerprint let
+\[
+ V_M=(2t+1)\big[(M+2tb+1)(b+1)2q^b\big]^{2t}.
+\]
+This bounds the number of same-length neighbors under at most $2t$ edits, by listing the successive current positions, removed lengths and inserted words. Use a binary field of size the least power of two at least $q+1+M V_M$. As $D_0=2tb$ and $b\le h$, this size is at most $O_t(q^{D_0}(h+1)^{10t+4})$. The definition of $R$ gives
+\[
+ q^R\ge n^{2t-1}q^{D_0}(h+1)^{100(t+1)}.
+\]
+Consequently the field size is at most $q^R$ for sufficiently large $n$ depending only on $t$. The fingerprint pair has at most $q^{2R}$ values, so the full range of colors $f$ has size at most $q^{3R}$.
+
+A script is a list of at most $2t$ replacements from length $n$ back to length $n$. For counting, prescribe current positions, lengths and inserted words, allowing identity replacements. Retain scripts whose specified steps fit the current lengths. Say a script is special if any start is at least \(N-(2t+1)b\). There are at most
+\[
+ (2t+1)2t(M+B+(4t+1)b+1)(n+2tb+1)^{2t-1}
+                 [(b+1)2q^b]^{2t}
+\]
+special scripts. One start is constrained to the last \(M+B+(4t+1)b+1\) positions and the other starts are free. This is $O_t(n^{2t-1}q^{D_0}(h+1)^{2t+4})\le q^R/16$ for all sufficiently large $n$ depending only on $t$. A nonspecial script cannot change $y$ or the appended table word, since even after any previous moves their starting positions remain at least \(N-2tb\). The final length is $n$.
+
+Fix a special script $s$ and a body $u$. Applied to \(uX\) with \(X\in\Sigma^B\), its new body \(u'\) depends only on $u$ and the first \(D_0\) letters $P$ of $X$. Its new last $B$ letters equal \(G_{s,v}(X)\) where $v$ consists of the last \(D_0\) letters of $u$. Both assertions follow because every surviving letter moves by at most \(D_0\) places, and insertions are specified literally. Each $G$ has fibers of size at most \(q^{D_0}\). Indeed, let $d$ be the number of original $X$ letters deleted or replaced. If a surviving $X$ letter lies in the final body, no surviving original body letter can lie in the final tail, by preservation of order. Therefore at least \(B-D_0\) tail letters are original $X$ letters, since at most \(D_0\) inserted letters survive. Otherwise every surviving $X$ letter remains in the tail, and \(d\le D_0\) again gives the claimed bound. Their original indices are determined by the script. Include the identity map $G$ as a separate scenario for detecting exact duplicate table words.
+
+\newpage
+\section{One binary field for the table}
+
+For every color $f$ in the full range of possible fingerprint and label fields, and $i\in[Q]$ with $Q=q^J$, form a key $(f,i)$. There are at most $q^{J+3R}$ keys. Take the least power of two $U\ge4q^{B+J+3R}$. Use distinct points of $\mathbb F_U$ for the keys and evaluate a polynomial of degree at most three with four independent uniform coefficients. Any four distinct key evaluations are independent and uniform by interpolation.
+
+Identify the field elements with integers from $0$ to $U-1$ by their binary coordinates. If an evaluation is at least $q^B\floor{U/q^B}$ mark its key invalid. Otherwise use its remainder modulo $q^B$, in exactly $B$ base-$q$ digits, as the table word $X_{f,i}$. Each specific word occurs with probability at most $q^{-B}$. The probability of any invalid key is at most $q^{J+3R}q^B/U\le1/4$. In the estimates below we count events only when both keys are valid. We do not condition on all keys being valid.
+
+For every ordered color pair $f,g$, script and $v$ as above (also allowing the identity map), and every \(P\in\Sigma^{D_0}\), count the ordered index pairs $i,j$ with distinct valid keys such that
+\[
+ X_{f,i}\text{ starts with }P,\qquad X_{g,j}=G(X_{f,i}).
+\]
+Require every count to be at most \(2 q^{J-R-D_0}\). There are at most \(q^{10R}\) requirements for large $n$ by the preceding bounds.
+
+For a fixed requirement, let \(\rho=q^{-B-D_0}\). Its count $Z$ is a sum of at most \(Q^2\) indicators each with mean at most \(\rho\), so \(E Z\le Q^2\rho=q^{J-R-D_0}\). Events with disjoint keys are independent. For two pairs sharing both keys the joint probability is at most \(\rho\). When they share just one key, condition on both field evaluations of the first event. The remaining evaluation is still uniform and must yield a fixed word or one of its at most $q^{D_0}$ preimages. The joint probability is at most \(\rho q^{D_0-B}\). Therefore
+\[
+ \operatorname{Var}(Z)\le 2Q^2\rho+4Q^3\rho q^{D_0-B}.
+\]
+Chebyshev bounds the violation probability by
+\[
+ 2q^{R+D_0-J}+4q^{2D_0-J}.
+\]
+Since $D_0\le R$ and $J=20R$, summing over at most $q^{10R}$ requirements gives at most $6q^{-8R}$. Even after adding $1/4$ for invalid keys, the total is below one. Thus a table exists satisfying every requirement with all keys valid.
+
+Search over the four coefficients in a fixed order and verify all requirements by scanning the pairs of indices. Here $U<8q^{B+J+3R}$, and both the field size and total number of pairs tested are $n^{O_t(1)}$. This gives deterministic polynomial time without enumerating all possible bodies or seed words.
+
+\newpage
+\section{Admissible indices and inversion}
+
+Fix a valid body $u$ and its color $f$. Discard an index $i$ if either of the following holds.
+
+\begin{enumerate}
+\item Its table word is duplicated at a distinct key \((g,j)\) with the same $F$ component of $g$ as that of $f$, for any possible second label. By summing identity-map bounds over $P$ and at most \(q^R/16\) labels, this removes at most \(Q/8\) indices.
+\item Some special script takes \(u X_{f,i}\) to \(u' X_{g,j}\) with valid body \(u'\), \(g=f(u')\), and distinct key \((g,j)\). For each script and prefix $P$, the body \(u'\), hence $g$ when valid, is fixed. Summing over $P$ removes at most \(2q^{J-R}\) indices for that script. Summing the bound over special scripts removes at most \(Q/8\) indices.
+\end{enumerate}
+
+Both tests take polynomial time by direct enumeration. At least $3Q/4$ indices remain, enough for $q^{J-1}$ ranks. Choose among admissible indices in increasing order, using a further \(J-1\) message symbols as the zero-based rank. The appended word determines its index uniquely given $u$ by the first discard test.
+
+Suppose two outputs are at distance at most $2t$. If a script between them is nonspecial the seed words and table words are the same. Their $F$ components agree, so the first discard test gives equal keys. If a joining script is special, the second discard test gives equal keys. In either case the bodies are at distance at most $2t$ by projection, and their colors $f$ coincide, so the bodies are identical. This proves separation. The original inverse recovers the initial message portion from the body. The final table word gives the index and hence its rank, recovering the extra symbols. Decode by the usual polynomial enumeration of edit predecessors and membership verification.
+
+Since the body construction carries at least \(N+S/\log_2 q-O(1)\) message symbols, the total redundancy is at most
+\[
+ n-(N+S/\log_2 q+J-O(1))=R+O(1)
+ =(2t-1)\log_q n+2tb+O_t(1+\log_q\log_q n).
+\]
+All thresholds above depend only on $t$. The ceilings of logarithms are computed by comparisons of integer powers. The buffer uses $O(n\log n)$ bits and shrinks by one bit per failure. Enumeration of edit predecessors is polynomial since $q^b\le n$. Together with the field and table bounds this proves Theorem~\ref{thm:uniform}.
+
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{engad} E. En Gad. \emph{Explicit codes correcting $t$ edits with redundancy coefficient $2t-1$}. November 2026 preprint, Theorem 1.1 and Section 10. \href{https://github.com/eengad/deletion-codes-lean}{Author's project}.
+\end{thebibliography}
+\endgroup
+\end{document}

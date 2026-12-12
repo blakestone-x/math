@@ -1,0 +1,112 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=21pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163951}
+\definecolor{sea}{HTML}{00665F}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Faster encoding and decoding by matching local changes}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Explicit edit codes}\fancyhead[R]{\small\color{ink}Matching local changes}
+\fancyfoot[L]{\footnotesize\color{sea}RESEARCH PREPRINT \quad / \quad 12 DECEMBER 2026}\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lgm}{\log_2}
+\newcommand{\len}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\bfseries\color{sea} INFORMATION THEORY \quad / \quad SUPPLEMENT FOR INDEPENDENT REVIEW}\par
+\vspace{11pt}
+{\color{ink}\noindent\LARGE\bfseries Faster encoding and decoding by matching\\[3pt] short lists of local changes\par}
+\vspace{7pt}
+\noindent{\footnotesize 12 December 2026 \quad $\cdot$ \quad Blake Stone project, developed with OpenAI Codex \quad $\cdot$ \quad External review pending}\par
+\vspace{5pt}
+\noindent{\color{sea}\rule{\linewidth}{.8pt}}
+\begin{abstract}
+We propose a faster variant of Appendix A of \emph{Explicit edit codes by reversible compression of failed hash seeds}. The central issue is to avoid enumerating pairs in large buckets, even on adversarial choices of the seed. Locality gives an enlarged set of irregular changes usable as compression witnesses. Inclusion--exclusion filters compatible changes in the regular case. A grouping argument removes the quadratic pair cost in the terminal branch.
+\end{abstract}
+\begin{theorem}
+Fix $q,t\ge2$ and $b\ge1$. For all sufficiently large $n$, there is a uniform deterministic length-$n$ code over $q$ symbols correcting $t$ substring replacements of span at most $b$, with redundancy at most $(2t-1)\log_q n+O_{q,t,b}(\log\log n)$ and worst-case encoding and unique decoding time and space $\widetilde O_{q,t,b}(n^t)$ on a word RAM.
+\end{theorem}
+\paragraph{Conventions.}
+This proof uses the main manuscript, including its bibliography, definitions, Appendix A and fixed payload with a $2S$-bit reservoir. We suppress powers of $\log n$ and use words of $O(\log n)$ bits. Choose the word constant large enough for all addresses and counts through $U_*^2$ defined below. Use multiword arithmetic for long ranks. Fix lexicographic tie breaking and balanced dictionaries throughout. Keep the original $w$ and increase the coefficient of $w$ in $r$ to $4096(t+1)^2$. Recompute all dependent lengths. Keep the broad blocks defined by shared $k$-words, the original vertex-disjointness test within a rule and immediate rejection at the first dependence among distinct reductions or block size above $h$. All changes preserve the one-bit saving per failed seed.
+
+\section{An enlarged irregular test}
+Fix a good payload $x$ of length $N$. We use addition modulo two. For a single step $y=PUQ\to y'=PVQ$ beginning at $p'=|P|$, put $a'=\max(0,p'-m)$ and $c'=\max(0,|Q|-m)$, where $m=L-1$. Write $T$ for deleting $a'$ letters at the left and $c'$ at the right, with saturation. Then
+\[
+ \bar v(y)+\bar v(y')=\bar v(Ty)+\bar v(Ty').
+\]
+Every omitted window lies entirely inside the unchanged prefix or suffix and cancels with its counterpart. When $y$ results from at most $2t$ steps on $x$, the trimming lemma gives $d_b(Tx,Ty)\le 2t$. Moreover $Ty$ has length at most $2m+b$, and $Tx$ has length at most $2m+b+2tb$. The latter starts at $a'$ for large $n$ since $p'\le N+2tb$ and $m>2tb$.
+
+For each $0\le p'\le N+2tb$, enumerate every substring of $x$ starting at $a'$ of length at most $2m+b+2tb$ and apply to it every record of at most $2t$ steps. Apply one further step at local position $p'-a'$ if legal. Call its binary gram difference an \emph{atom at $p'$}. Include a distinguished zero atom for padding. This enumeration costs only polylogarithmic time per $p'$, including projection by $A_0$ or its initial rows $A_1$. It covers the actual difference of each individual step. Each atom has support at most $2(L+b)$. An anchor $p'$ takes $h$ bits. The initial length, record length, local positions, removed lengths and literal words use at most $10(t+1)$ short fields per atom, with room for padding indicators. All local positions fit since $b$ is fixed.
+
+Test all sums of the following three forms, with repetitions allowed.
+\begin{enumerate}
+\item At most $2t-1$ arbitrarily anchored atoms.
+\item $2t$ atoms with one anchor within $D$ of $0$ or $N$.
+\item $2t$ atoms with two anchors at distance at most $D$.
+\end{enumerate}
+These forms cover every irregular record by telescoping. The endpoint and paired anchors cost only a signed displacement beyond the $2t-1$ free anchors. Reordering summands is harmless. Reject when some sum $f$ has $A_0 f\ne0$ and $B_0 A_0 f=0$. A real distinct equal-length neighbor has nonzero difference by goodness, detected by $A_0$ because the total support is at most $4t(L+b)$. A spurious sum still gives a valid rank-one failure certificate. Its shape, all records and anchors, type and rank fit in $(2t-1)h+100(t+1)^2 w\le r-1$ bits. Recovery needs only $x$ and those bits. Thus inverse compression is unchanged apart from reading this format.
+
+For each shape regard a close pair as one list item with only one free anchor, and an endpoint item as having no free anchor. Split the slots into two lists of choices with at most $t$ free anchors each. Generate partial sums in $\widetilde O(n^t)$ time and group one side by $B_0 A_0$ value. Keep representatives of at most two distinct $A_0$ values per group. On the other side a matching group with a different $A_0$ value is necessary and sufficient for rejection. The two representatives suffice even when a group is very large.
+
+\section{Reporting compatible rules}
+Use the queue and the index of $k$-words in Appendix A to discover every enabled oriented bubble. As there, before termination only $\widetilde O(n)$ grams are inserted, every gram bucket has polylogarithmic size and only $\widetilde O(n)$ oriented bubbles are discovered. Deduplicate bubbles by their ordered pair of path words, choosing one valid header. Complete a gram's entire batch before inserting any grams that were queued while processing that batch.
+
+For each new bubble enumerate all internally vertex-disjoint unordered $t$-tuples consisting of it and $t-1$ earlier bubbles. Give each tuple the hash $H$ of the sum of its reductions. Query all previous tuples of equal hash that are vertex-disjoint from the incoming tuple. Process the resulting surviving rules, stopping immediately at rejection, then insert the incoming tuple. Any enabled surviving rule has a partition into two such tuples. Whichever tuple was processed second found the first. Every reported rule is enabled and has zero hash. Repeated reductions have equal support and require no new insertion. This includes tuples generated during the same batch.
+
+\paragraph{Excluding invalid mates.}
+For a fixed incoming tuple the set $F$ of discovered bubble identities sharing any vertex with it has polylogarithmic size. Indeed a shared $m$-vertex on the negative path of another bubble supplies a $k$-word of that path. If on its positive path, the flanks inside the vertex have at most two pieces totaling at least $m-b\ge2k$. One piece supplies such a $k$-word on its negative path too. There are only $O_t(L)$ possible $k$-words on the incoming paths. For each one a designated covering window on the negative path has only polylogarithmically many choices, as do the other two designated windows by their overlaps. Lengths, positions and headers add only a polylogarithmic factor. Maintain a vertex-to-bubble index to obtain $F$, including the incoming identities themselves.
+
+Index prior tuples within each hash by a binary trie of their insertion numbers. Use fixed $O(\log n)$ depth, for instance by bounding the count by the $t$th power of the size bound on the entire polynomial catalogue. At each visited node store counts $C(J)$ of tuples containing a specified subset $J$ of bubble identities, storing all $2^t$ subsets of each inserted tuple. Missing entries are zero. In this subtree the number of valid mates is exactly
+\[
+ \sum_{J\subseteq F,\ |J|\le t} (-1)^{|J|} C(J).
+\]
+This follows by summing $(1-1)^{|T\cap F|}$ over stored tuples $T$, with value one for empty intersection. Each node test has polylogarithmic cost. Descend only into positive subtrees, checking child counts as needed. Up to any early stop, visited nodes lie on paths to reported leaves or are immediate children of such paths, apart from the root. Thus even a truncated depth-first search costs polylogarithmic time per report plus one initial test.
+
+\paragraph{Bounding the outputs.}
+Every matched support contains the incoming tuple. Distinct supports already retained for it consequently lie in one broad block. Before stopping there are at most $h$ of them, plus at most one offending support. In a given support the $2t$ disjoint connected components determine the two directed paths of each bubble up to their designation as positive or negative. Indeed the unique source has two outgoing edges, and the paths are simple and internally disjoint until the sink. Hence at most $2^{2t}$ mates can realize that support for the fixed incoming tuple. The total cost over all $\widetilde O(n^t)$ queries is $\widetilde O(n^t)$.
+
+\paragraph{Local linear algebra.}
+Distinct broad blocks have disjoint gram coordinates. A dictionary from $k$-words to retained blocks identifies only $O_t(L)$ touched blocks per incoming rule, each of size at most $h$. Test dependence on these blocks first, then test the merged size, as in the failure lemma. Sparse elimination on their polylogarithmically many coordinates, block updates and certificate extraction fit in polylogarithmic time per new reduction with indexed occurrences in $x$. Even a single final linear scan for suppliers is affordable on rejection. At acceptance, solving each block in inherited coordinate order and setting unused coordinates to zero gives the global lexicographically first solution because the coordinates are disjoint. Store nonzero entries in a dictionary.
+
+\section{Terminal separation without expanding pairs}
+Use all $t$-tuples of atoms, including repetitions and zero padding, projected by $A_1$. Let their multiset of vectors be $\mathcal U$. Its size is $\widetilde O(n^t)$ and admits the public upper bound $U_*=(n\,2^{10(t+1)w})^t$. Every distinct length-$N$ neighbor at distance at most $2t$ gives a nonzero difference $u+v$ with $u,v\in\mathcal U$. This follows from telescoping, goodness and the support bound for $A_1$. Allow all nonzero pair differences as competitors. Use $\ceil{\lgm(U_*^2+1)}=O(\log n)$ rows in the terminal branch, which still occupy $O(\log^3 n)<S$ bits with their value.
+
+Construct the rows as in Appendix A by halving the surviving multiset. Let $P$ be the rows already completed and $w'$ the prefix of the current row before coordinate $j$. To count pairs killed by $P$ whose last differing coordinate is $j$, group each tuple $u$ by $(Pu,u_{>j})$. Within each group let $c_{ef}$ count tuples with $u_j=e$ and $w'\cdot u_{<j}=f$. The counts of unordered eligible pairs with prefix parity zero and one are respectively
+\[
+ c_{00}c_{10}+c_{01}c_{11},\qquad
+ c_{00}c_{11}+c_{01}c_{10}.
+\]
+The differing bits orient the pair uniquely. Sum over groups and choose the current bit to make the larger class nonzero, breaking ties deterministically. Later bits do not affect this group of pairs. Each row eliminates at least half the remaining nonzero differences. Grouping takes $\widetilde O(n^t)$ total time over a polylogarithmic number of passes. No pair list is needed.
+
+\section{Indexing and streaming the received list}
+For a prefix of length $\ell$ and a repetition event at starts $i<j$, every target position $j+s$, $0\le s<k$, must equal the earlier letter at $i+s$. If any assigned target disagrees, the event contributes zero. Otherwise its count is $q^{N-\ell-d}$ with $d$ the number of unassigned targets. This follows by filling positions left to right, including for overlapping windows. Maintain a histogram of consistent events by $d$. On assigning the next letter, only events with $j\le\ell<j+k$ change state. There are at most $Nk$ of them. For each possible next letter update the corresponding counts and evaluate the signed capacity using at most $k+1$ precomputed powers, omitting zero bins. Each prefix costs $\widetilde O(n)$ including long-integer arithmetic. All rank operations and the powers table fit in $\widetilde O(n^2)$ time and space.
+
+In the decoder reject received lengths outside the permitted range. First stream the predecessor list to find a valid protected tag. All valid tags on the list agree by trimming. Each of $O(n^t)$ records specifies a candidate by a bounded number of ordered disjoint intervals of the received string and short literals. Its tag has polylogarithmic length and can be extracted and checked in polylogarithmic time.
+
+For the selected tag precompute prefix sums of projected gram labels on the received word. A candidate payload uses those sums on wholly retained intervals and direct evaluation on the $O_t(L+b)$ remaining windows. Check goodness by preprocessing the received string's equal $k$-window pairs $(i,j)$ with $i<j$ in a two-dimensional prefix-sum table, with sorted occurrence lists for each word. Each pair of retained start intervals, including an interval with itself, needs one rectangular sum query. Compare boundary windows to one another directly and against retained starts by searches in the occurrence lists. These operations take polylogarithmic time per candidate after $\widetilde O(n^2)$ preprocessing.
+
+In ordinary mode materialize a single good candidate with the prescribed label and tag. Compute its closure and color vector without the irregular test. The true payload, when present, passed the enlarged test, which excludes every genuine irregular collision. Thus the shared-closure argument of Appendix A applies. Precompute prefix sums for this color and repeat the scan to isolate the payload. In terminal mode use the transmitted rows and label directly. Take the first record passing all filters. Under the channel promise all passing records give the same word. Invert the rank and reservoir once and compare the re-encoding with the materialized word from this legal record. Check field ranges before use. Bound the reservoir inversion by $S$ steps and reject on an invalid field or inverse certificate, absence of a required candidate, premature rejection in the temporary closure or failed verification. Since $t\ge2$, the quadratic preprocessing, polylogarithmically many seed trials and all list passes fit the theorem's bounds. \hfill$\square$
+
+\section{Uniformity in the alphabet}
+\begin{corollary}
+Fix $t\ge2$ and $A>0$. For all sufficiently large $n$ depending only on $t,A$, simultaneously for $q\ge2$, $b\ge1$ with $q^b\le(\lgm n)^A$, the same algorithm has $\widetilde O_{t,A}(n^t)$ time and space, with redundancy at most $(2t-1)\log_q n+O_{t,A}(\log_q\log_q n)$.
+\end{corollary}
+\begin{proof}
+Put $\lambda=\lgm q$, $z=\lgm h$. Then $b\lambda\le Az$, $L=\Theta_{t,A}(h/\lambda)$ and $m>2tb$ eventually. The main manuscript's $w$ and fingerprint field degree $e$ are $O_{t,A}(z)$, including the change in $r$ and the fixed reservoir. Indeed $S=O_{t,A}(h^4)$, $M=O_{t,A}(h^4)$ and $g=O_{t,A}(z)$. We have $S=\Theta_{t,A}(h^4/\lambda)$ and $p_1=O_{t,A}(h^2/\lambda)$ so the terminal rows still fit. The same suffix estimate gives $j=O_{t,A}(z/\lambda)$ and $q^j$ polylogarithmic. Every factor $q^{O_t(b)}$ in the header, atom, tag and local record searches is also polylogarithmic. All intermediate atom positions are at most $2m+b+4tb$, within a short field. The predecessor count is at most $(t+1)[(n+2tb+1)(b+1)2q^b]^t=\widetilde O_{t,A}(n^t)$. The extra $q$ child trials and the $O(n^2\lambda)$-bit powers table fit the stated time and space. In particular no enumeration of all $q^L$ grams is used. Finally $\lgm\lambda\le z/2$ for sufficiently large $n$, giving $z/\lambda=O(\log_q\log_q n)$ and the desired redundancy.
+\end{proof}
+
+\paragraph{Comparison.}
+E. En Gad's \href{https://github.com/eengad/deletion-codes-lean/blob/00ed87c61525c2de65b45c4d84466d63cc16f83e/paper/explicit_codes_2t_minus_1.pdf}{November 2026 preprint}, Theorem 1.1, already gives polynomial time for fixed $t,b,q$. Section 8.10 estimates bit costs for that construction. Our bound is on a word RAM. It neither lower-bounds the cost of another algorithm nor measures a practical speedup.
+
+\paragraph{Status.}
+This variant has larger data structures and substantial hidden constants. The accompanying finite checks exercise local projections, tuple filtering, row counts and predecessor filtering. They do not implement the entire construction at its theoretical block lengths.
+\end{document}

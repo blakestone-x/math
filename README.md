@@ -2,6 +2,12 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [Explicit edit codes with a uniform redundancy bound](explicit-edit-codes/README.md)
+
+**Proof proposal, external review pending.** En Gad already established deterministic codes with leading coefficient $2t-1$. We propose a coefficient for the $\log_q\log_q n$ term that depends only on $t$, addressing his §10 question about alphabet size. A separate variant gives a proposed $\widetilde O(n^t)$ word-RAM bound for fixed alphabet and edit span.
+
+[Main proof](explicit-edit-codes/Explicit-Edit-Codes.pdf) · [Faster algorithm](explicit-edit-codes/Matching-Local-Changes.pdf) · [Growing spans](explicit-edit-codes/Growing-Edit-Length.pdf) · [Prior work and verification](notes/Explicit-Edit-Codes-2026-12-12.md)
+
 ### 12 December 2026 · [Heat transport and binary coverings](notes/Wall-transport-and-coverings-2026-12-12.md)
 
 [Stochastic stirring](stochastic-wall-transport/README.md) gives a proposed sharp flux law with leading coefficient $1/256$ and a correction involving $\log\log B$. [Binary twofold coverings](twofold-cube-coverings/README.md) gives a uniform improvement over Yang’s general lower bound for even lengths from 10 and two exact calculations for lengths 8 to 40. Both are drafts for independent review.

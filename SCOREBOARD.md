@@ -2,6 +2,16 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## Explicit edit codes · 12 December 2026
+
+| Question | Proposed result | Evidence |
+|---|---|---|
+| Can the lower-order coefficient be independent of the alphabet? | For fixed $q,t\ge 2$ and $b\ge 1$, redundancy at most $(2t-1)\log_q n+(1040t+1033)\log_q\log_q n$ for sufficiently large $n$ depending on $q,t,b$. | [Corollary 2](explicit-edit-codes/Explicit-Edit-Codes.pdf) · [Source](explicit-edit-codes/Explicit-Edit-Codes.tex) |
+| Can encoding and decoding use smaller polynomial exponents? | Proposed $\widetilde O(n^t)$ time and space on a word RAM for fixed $q,t,b$. | [Algorithm](explicit-edit-codes/Matching-Local-Changes.pdf) · [Finite checks](explicit-edit-codes/tests) |
+| What if $q$ and $b$ grow? | For $q^b\le n$, additive $2tb+O_t(1+\log_q\log_q n)$ over the leading term. | [Separate construction](explicit-edit-codes/Growing-Edit-Length.pdf) |
+
+[Prior work and verification](notes/Explicit-Edit-Codes-2026-12-12.md) · [Project index](explicit-edit-codes/README.md). En Gad already gave the fixed-parameter explicit leading coefficient. These extensions await external review. Optimal redundancy and systematic encoding remain open here.
+
 ## [Wall transport and binary coverings · 12 December 2026](notes/Wall-transport-and-coverings-2026-12-12.md)
 
 | Problem | Proposed result | Evidence |

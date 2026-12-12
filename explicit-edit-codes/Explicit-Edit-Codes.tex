@@ -1,0 +1,347 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=21pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163951}
+\definecolor{sea}{HTML}{00665F}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Explicit edit codes by reversible compression of failed hash seeds}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Explicit edit codes}\fancyhead[R]{\small\color{ink}Reversible compression of hash seeds}
+\fancyfoot[L]{\footnotesize\color{sea}RESEARCH PREPRINT \quad / \quad 12 DECEMBER 2026}\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lgm}{\log_2}
+\newcommand{\len}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\bfseries\color{sea} INFORMATION THEORY \quad / \quad PREPRINT FOR INDEPENDENT REVIEW}\par
+\vspace{11pt}
+{\color{ink}\noindent\LARGE\bfseries Explicit edit codes by reversible compression\\[3pt] of failed hash seeds\par}
+\vspace{7pt}
+\noindent{\footnotesize 12 December 2026 \quad $\cdot$ \quad Blake Stone project, developed with OpenAI Codex \quad $\cdot$ \quad External review pending}\par
+\vspace{5pt}
+\noindent{\color{sea}\rule{\linewidth}{.8pt}}
+\begin{abstract}
+En Gad gave deterministic polynomial-time edit codes with leading redundancy coefficient $2t-1$ over any fixed alphabet. We propose a construction with a second-order coefficient independent of the alphabet size, addressing the third question of his explicit-code preprint. For fixed $t\ge2$ we also allow the alphabet size $q$ and edit span $b$ to grow with $n$, subject to $q^b\le n^C$ for any fixed $C>0$. The redundancy is at most $(2t-1)\log_q n+O_t(b+\log_q(1+\log_q n))$ symbols. A closure on substring supports gives one separating bit. An inconsistent system provides independent vectors that allow the encoder to compress a failed hash seed. The seed carries message bits. Every retry reduces the buffer length, yielding a deterministic worst-case bound. For fixed $q,t,b$ the appendix gives $\widetilde O(n^{2t})$ time. The constants remain large.
+\end{abstract}
+\section{Problem and result}
+Let $\Sigma$ be an ordered alphabet of size $q\ge2$, identified with the integers $0,\ldots,q-1$. In one $b$-edit we replace a contiguous word $U$ by a different word $V$ with $0\le |U|,|V|\le b$. Either word may be empty. Let $d_b$ be the shortest-path metric on all finite words for these operations. The redundancy of an injection $\Sigma^k\to\Sigma^n$ is $n-k$ symbols. A code of minimum distance greater than $2t$ corrects any $t$ edits, including overlapping edits.
+
+\begin{theorem}\label{thm:main}
+Fix an integer $t\ge2$ and a constant $C>0$. For all $n\ge n_0(t,C)$ and all integers $q\ge2$, $b\ge1$ with $q^b\le n^C$, there are uniform deterministic encoding and unique decoding algorithms for a length-$n$ code of minimum $d_b$-distance greater than $2t$, with redundancy at most
+\begin{equation}\label{eq:goal}
+ (2t-1)\log_q n+O_t\big(b+\log_q(1+\log_q n)\big).
+\end{equation}
+Both algorithms take $(nq^b)^{O_t(1)}$ bit operations, including setup. They take $n,q,b$ as parameters. They use no advice or common randomness.
+\end{theorem}
+
+\begin{corollary}\label{cor:coef}
+For every fixed $q,t\ge2$ and $b\ge1$, for all sufficiently large $n$ the redundancy is at most
+\[
+ (2t-1)\log_q n+(1040t+1033)\log_q\log_q n.
+\]
+The displayed coefficient depends only on $t$. The threshold in this corollary can depend on $q,t,b$.
+\end{corollary}
+
+For $q=2,t=2,b=1$, this gives $3\lgm n+O(\log\log n)$ bits for unique correction. It also covers deletion-only errors. For fixed $q$ and $b=\Theta(\log n)$ the remainder in \eqref{eq:goal} can itself be of order $\log n$. The deletion sphere-packing lower bound has coefficient $t$ \cite{en}. The gap to that bound remains open in this work.
+
+\paragraph{Context.}
+En Gad \cite[Theorems 1.1 and 1.2]{en} obtained the fixed-$b$ bound by selecting a random label and a side of each bipartite component of a conflict graph. Section 8 of that paper asks how to color and encode efficiently. Bui, Wang, Hagiwara and Vu \cite[\S5]{bui} pose the matching explicit problem, including the binary two-deletion case. Their seed recycling construction attains coefficient $2t$ for binary mixed synchronization errors. Gabrys, Singhvi and Yaakobi \cite{gab} attain $2t\lgm n+O_t(1)$ bits in the binary mixed-edit model. Xie and Chen \cite{xie} obtain coefficient $2t$ over every fixed alphabet and ask for the explicit bound, ideally with systematic encoding. These comparisons concern the cited versions of recent preprints. They do not certify priority.
+
+\paragraph{Prior explicit solution.}
+En Gad's subsequent paper \cite[Theorem 1.1]{exp} already establishes the explicit fixed-parameter coefficient $2t-1$. Its repository includes a Lean formalization of that theorem. Our result is an alternative argument. That paper uses a ternary linear space, conditional expectations to fix the hash and compression of rejected words. Here we close sets of grams, use binary parity and compress a matrix while keeping the conditioning payload recoverable. Both approaches exploit overlapping local changes. Section~10 of \cite{exp} asks about reducing the algorithmic cost and obtaining a second-order constant independent of $q$. Corollary~\ref{cor:coef} concerns the latter question. No formal verification is claimed for our results.
+
+\paragraph{Proof outline.}
+The starting point is the local geometry and witness counting of \cite[\S\S2--5]{en}. The first change is to close a set of grams, without exploring paths through exponentially many words. This may introduce additional constraints. We prove a certificate lemma for those constraints directly. The second change is to implement the counting argument as an invertible encoder for the unsuccessful seeds. An outer loop permanently shortens the data by one bit per failure. This uses the idea of storing data in a seed \cite{bui} and is related to sequence replacement \cite{seq}. A terminal branch gives a worst-case bound even on a trajectory with no successful seed.
+
+\section{Local geometry of an edit}
+All ordering choices below use fixed lexicographic tie breaking, including labels for letters and coordinates. Use zero-based positions and half-open substrings. Set
+\[
+ h=\ceil{\lgm n},\qquad k=2\ceil{\log_q n}+b+2,\qquad
+ L=3(k+b+1),\qquad m=L-1.
+\]
+Write $\lambda=\lgm q$ and $T=h+b\lambda$. Symbols use $\ceil{\lambda}$ bits. Then $L\lambda\le 6h+21b\lambda$ and $T=O_C(h)$. A payload $x$ of length $N=n-O_{t,C}(\log^4 n)$ is \emph{good} if its length-$k$ substrings are distinct. Let $v(x)$ be the integer vector counting all its length-$L$ substrings, called grams. A bar denotes reduction modulo two. A gram is a directed edge between its length-$m$ prefix and suffix in the de Bruijn graph. For a good word the occupied edges form a simple directed path, so $v(x)$ is Boolean. Its parity distinguishes it from every other word of the same length. Indeed, parity equality forces all $N-L+1$ distinct edges to occur at least once in the other word, exhausting its edge count and determining the path.
+
+\paragraph{Catalogue.}
+Following \cite[Definition 2.5]{en}, a bubble consists of the negative and positive local words
+\[
+ P=AUB,\qquad P'=AVB,\qquad
+ m-k-b\le |A|,|B|\le m,\quad U\ne V,\quad |U|,|V|\le b.
+\]
+Require lengths in $[L,2m+b]$ and simple directed paths that start and end at the same two vertices and meet only at those vertices. Its vector is $v(P')-v(P)$. A rule is a sum of $2t$ bubbles with pairwise vertex-disjoint supports. Its entries are $0,\pm1$, its reduction is nonzero and its bubbles are precisely the connected components of its undirected edge support. Keep both orientations. The catalogue is enumerable in polynomial time since $q^{2m+b}=2^{O(T)}$ and $t$ is fixed.
+
+A record specifies the current start, length removed and replacement word at each of at most $2t$ steps. It is \emph{regular} if it has exactly $2t$ steps, all starts are in $[D,N-D]$ with $D=8(L+tb)$, and any two starts differ by at least $D$. All other records are irregular. These are conditions on a record, with no restriction on the channel.
+
+\begin{lemma}[Local decomposition, after {\cite[Lemmas 2.3--2.7]{en}}]\label{lem:geometry}
+If $x$ is good and a regular record takes $x$ to a length-$N$ word $y$, then $v(y)-v(x)$ is a rule.
+\end{lemma}
+\begin{proof}
+In words each obtained from $x$ by at most one edit, two identical length-$m$ windows have a common original letter at the same offset with the same source position. Indeed, disregard the new letters in both windows and split at any skipped source intervals. The two edits leave at most three aligned intervals totaling at least $m-2b\ge3k$ letters. One contains $k$ consecutive original letters in both words, forcing equality of their source positions. In particular, the length-$m$ vertices within either word are distinct.
+
+For one interior edit at position $p$ write $u=|U|$, $\delta=|V|-u$, and let $\ell,s$ be the lengths of the longest common prefix and suffix before and after the edit. Put $c=N-s$. Then $0\le \ell-p<k+b$ and $0\le p+u-c<k+b$. For $\delta\ne0$, the inequality $\ell-p\ge k+b$ would match original $k$-blocks at distinct starts $p+b$ and $p+b-\delta$. Reversing the words handles the suffix. For a length-preserving change there is a disagreement inside the replacement. The common regions may overlap. Set $\alpha=\ell-p$, $\beta=p+u-c$. The two local paths below have respectively $m+u-\alpha-\beta$ and $m+|V|-\alpha-\beta$ edges. Both counts are at least $m-2(k+b-1)=k+b+4$, even in the overlap case. Thus the subword from $\ell-m$ to $c+m$ (exclusive) and its edited counterpart ending at $c+\delta+m$ have the required flanks and lengths. The margins ensure that these intervals exist. Their initial and final $m$-vertices agree in the two words. An equal pair of vertices in these intervals shares a source letter as above. If that letter is before the edit the starts align without shift, and any start after $\ell-m$ would include the first disagreement at $\ell$. If it is after the edit the starts align with shift $\delta$, and any start before $c$ would include the last disagreement at $c-1$ in the original and $c+\delta-1$ in the image. This proves the bubble property, including insertions and deletions.
+
+In a regular record, mark each newly written block or empty junction. Each prior mark has length at most $b$ and shifts by at most $2tb$ positions. The separation condition keeps subsequent edits away from every mark. Inductively each edit acts on untouched letters or a fresh gap. In source coordinates the starts are at least $D-4tb$ apart, and each local interval extends at most $m+b$ on either side. The intervals are disjoint and have the required boundary margins. A shared vertex would give a shared original letter in disjoint intervals, impossible. Identical initial and final vertices preserve the exterior walks, so the local differences add.
+\end{proof}
+
+\section{Closing supports and computing a color}
+For now take any binary linear map $H:\F^{q^L}\to\F^r$. Give $x$ the label $H\bar v(x)$. Reject if any irregular record takes it to a distinct length-$N$ word with that label. For a rule $g$, let $N_-(g)$ be the set of its negative edges. Start at $S_0=\supp v(x)$ and repeatedly apply
+\begin{equation}\label{eq:closure}
+ H\bar g=0,\quad N_-(g)\subseteq S
+ \quad\Longrightarrow\quad S\gets S\cup\supp(g).
+\end{equation}
+Take the least fixed point $C_x$. Let $T_x$ consist of \emph{all} rules passing both tests there, including those which never enlarge the support. Solve in the original gram coordinates
+\begin{equation}\label{eq:color}
+ z\cdot \bar g=1 \quad (g\in T_x).
+\end{equation}
+Reject on inconsistency. Otherwise take the lexicographically first solution $z_x$ and send the extra bit $\gamma_x=z_x\cdot\bar v(x)$. The closure need not be realized by any one word. It has at most $q^L$ strict enlargements. Computing it, enumerating irregular records and solving the system all take polynomial time.
+
+\begin{lemma}\label{lem:sep}
+Distinct accepted good words at distance at most $2t$ have different pairs $(H\bar v(x),\gamma_x)$ for the same $H$.
+\end{lemma}
+\begin{proof}
+For an equal-label pair $x,y$ a joining record must be regular. By Lemma~\ref{lem:geometry}, $g=v(y)-v(x)$ is enabled at $S_0$. Thus $\supp v(y)\subseteq C_x$, and minimality gives $C_y\subseteq C_x$. The reverse rule gives equality. Hence $T_x=T_y$ and $z_x=z_y$. Equation~\eqref{eq:color} gives $\gamma_x+\gamma_y=1$ in $\F$.
+\end{proof}
+
+\section{A failure certificate for the enlarged system}
+The odd-walk argument of \cite[Lemma 4.6]{en} concerns actual words. Equation~\eqref{eq:closure} can enable rules that no such walk visits. Here we use activation order in place of a walk. We describe the certificate explicitly, since a bound on the number of certificates alone would not give an efficient encoding.
+
+A bubble with negative word $P$ has designated windows of length $L$ at offsets $0,\lfloor d/2\rfloor,d$, where $d=|P|-L$. A sequence of rules is \emph{generated on the designated windows} if each such window occurs in $x$ or on either path of some earlier rule. For a set $F$ of rules, let $c(F)$ count the connected components of the undirected union of all support edges, without cancellation. Separately, form a graph whose vertices are rules, adjacent when their supports share a de Bruijn vertex. Call its connected components blocks. Distinct blocks have vertex-disjoint supports. Adding a rule adjacent to a previous rule increases $c$ by at most $2t-1$. In particular one block of $R$ rules has $c\le (2t-1)R+1$.
+
+\begin{lemma}\label{lem:wit}
+Put $K=h$ and $R_*=1+6tK$. Inconsistency of \eqref{eq:color} gives, in polynomial time, a sequence $F$ of $R$ rules generated on the designated windows, with independent binary reductions killed by $H$, such that
+\begin{equation}\label{eq:components}
+ 2\le R\le R_*,\qquad c(F)\le(2t-1)R+\mathbf 1_{\{R>K\}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Read the rules used for strict enlargements in order, followed by all other enabled rules at the fixed point. Retain independent reductions and skip duplicates. Stop on the first new reduction dependent on those retained, or the first addition making a block larger than $K$. Until then each retained rule has all its negative edges in $x$ or earlier retained supports. A skipped duplicate has the same unsigned support since entries are $0,\pm1$. If neither stop occurs, the distinct rows are independent, so the system is consistent.
+
+\emph{Dependence.} Write the new reduction as the sum of a subset $I$ of retained reductions, $|I|\ge2$. Its support is contained in their union. In the relation each support component contains at least two bubble occurrences, counting the new rule as well. A lone bubble would leave uncancelled edges. Consequently
+\[
+ c(I)\le t(|I|+1)\le (2t-1)|I|,
+\]
+using $t\ge2$. Every retained block meeting $I$ contributes a nonzero sum by independence. The blocks have disjoint vertex sets, so each contributing block contains a whole bubble of the new rule. There are at most $2t$ such blocks. Retain their union in the original order. This keeps all necessary suppliers, since a shared edge implies adjacency. Grow the union from $I$ by adding adjacent rules, each increasing $c$ by at most $2t-1$. This proves \eqref{eq:components} with $R\le 2tK$.
+
+\emph{Large block.} Let $g$ be the last added rule. For every designated negative window of $g$ absent from $x$, choose one earlier supplying block and keep that entire block. There are at most $6t$ chosen blocks, all adjacent to $g$. If these and $g$ total at most $K$ rules, add further whole blocks adjacent to $g$ until their total first exceeds $K$. The stopping condition guarantees enough blocks. The resulting connected set has size at most $\max(1+6tK,2K)=R_*$. Earlier rules keep all suppliers, and $g$ keeps suppliers for its designated windows. The one-block bound proves \eqref{eq:components}.
+\end{proof}
+
+\subsection{Encoding the certificate}
+The following deliberately generous field sizes fix every length without asymptotic advice. Define
+\begin{align}
+ w&=\ceil{\lgm\!\left( 64(q+1)^{b+1}(L+2tb+2tR_*+t+2)^2\right)},\nonumber\\
+ r&=(2t-1)h+512(t+1)w .\label{eq:r}
+\end{align}
+A short field has $w$ bits. It can name a numbered bubble occurrence among at most $2tR_*$, a side, a local offset, a signed displacement of magnitude at most $D$, or an entire word of length at most $b$, including its length. In particular $w=O_t(b\lambda+\lgm h)$ since $\lgm T=O(b\lambda+\lgm h)$.
+
+\begin{lemma}\label{lem:encode}
+Given a failed test on a good $x$, one can compute a description of $R$ independent vectors $f_1,\ldots,f_R$ killed by $H$, recoverable from $x$ and the description without $H$. Here $1\le R\le R_*$, the padded description occupies $rR-1$ bits and the union of supports has size at most $4t(L+b)R$. Encoding and reconstruction take polynomial time.
+\end{lemma}
+\begin{proof}
+Use a type bit and a short field for $R$. In the irregular case take $R=1$ and $f_1=\bar v(y)+\bar v(x)$, nonzero by the parity observation in Section 2. Specify the joining record by its step count, removed lengths, inserted words and at most $2t-1$ absolute positions of $h$ bits. Here $N+2tb<n$ for the tag lengths used below. If there are $2t$ steps, express the omitted position by its signed displacement from $0$, $N$ or a named other start. Irregularity makes this possible. Fewer than $10(t+1)$ short fields beyond the absolute positions suffice. Each edit affects at most $L+b$ windows on either side, since all windows internal to its unchanged prefix or suffix cancel. This proves the support bound.
+
+For an inconsistent system use Lemma~\ref{lem:wit}, with $f_i$ the retained rule reductions in certificate order. Each bubble path has at most $L+b-1$ edges. It remains to specify all $\nu=2tR$ bubbles. En Gad \cite[Lemma 5.1]{en} gives the three-window reconstruction, including roots, recursive transfers and lookups independent of the hash. We show it works with the weaker designated-window condition, specify its bit budget and use it to encode a failed matrix. Number the bubbles by rule and then within each rule. Use four fields per bubble for $|A|,|B|,U,V$. Record $c=c(F)$ in a field. In each support component choose a bubble of earliest rule index. Its designated windows must all occur in $x$, since any earlier supplier would be in that same component. Successive windows overlap in at least $k$ letters because
+\[
+ \ceil{(L+b-2)/2}<L-k.
+\]
+They therefore occur in $x$ at the prescribed relative offsets by $k$-uniqueness. Their union gives the entire negative path. Store each root bubble's index and one $h$-bit position. Its header gives the positive path.
+
+Recover the remaining bubbles using the following two instructions.
+\begin{enumerate}
+\item \emph{Transfer.} Copy a known $k$-letter segment to a specified offset on a new path. A shared vertex with a recovered bubble supplies such a segment. If the target path is positive, remove from this segment the letters in $V$. This leaves a contiguous segment in $AB$ of length at least $k-b>0$. Extend it in $AB$ to length $k$ using at most $b$ recorded letters. If the extension straddles the join, insert $U$ and keep the first $k$ letters. Otherwise translate its offset on the appropriate flank. This gives a known $k$-segment on the negative path. The instruction specifies the sending and receiving indices, sides and offsets, the left extension length and the added letters in left-to-right order (left extension first, then right).
+\item \emph{Window fill.} Every length-$k$ segment on the negative path is covered by a designated window. Given a known segment in such a window, either find its unique occurrence in $x$ and read the window at the prescribed relative offset, or copy the window from a named earlier supplier at a named side and offset. The instruction specifies the receiving index, window, source type, segment offset or supplier data. Once a window is full, an adjacent designated window has at least $k$ known letters. Once all are full, derive the positive path from the header.
+\end{enumerate}
+If a supplier is unknown, transfer the segment already known inside the unfinished window to the supplier and recover it first. This is a legal transfer from a partially determined path. Recursive calls strictly decrease the rule index, so no call revisits a bubble in progress. Completed bubbles are reused. After a call returns, the supplier window is known and the postponed fill can be issued. Whenever a component remains unfinished outside recursion, connectivity supplies an adjacency from a completed bubble to an unknown one. The encoder knows the actual paths and records instructions in execution order. The decoder only executes the recorded instructions. The encoder chooses suppliers and adjacencies by deterministic scans on the extracted list. Gaussian elimination and block tracking produce that list directly, avoiding an exhaustive search over all tuples of $R$ catalogue rules.
+
+Each nonroot needs at most one transfer and three fills. Use $4\nu$ instruction slots, each with ten short fields including a type, allowing a no-operation type. Including root indices, headers and the common fields, the cost is at most
+\[
+ 1+ch+(3+45\nu)w\le rR-1 .
+\]
+Indeed, if \eqref{eq:components} incurs the extra $h$ bits then $R>h$. In both cases use zero padding to the specified length. Its type and $R$ are readable first. Invalid instructions can be rejected within the same polynomial bound.
+\end{proof}
+
+\section{Reversible compression of a failed seed}
+Let $d_0=q^L$ and define
+\[
+ a=\ceil{\lgm d_0},\qquad W=4t(L+b)R_*,\qquad p=aW,\qquad S=rp .
+\]
+Index the grams by distinct $u\in\mathbb F_{2^a}$. Form the binary $p\times d_0$ matrix $A_0$ whose column for $u$ is the expansion in a fixed binary basis of $(1,u,\ldots,u^{W-1})$. Any $j\le W$ columns are independent over the binary field by the square Vandermonde minor in the first $j$ field coordinates. In particular the map is injective on any coordinate subspace of support size at most $W$. These fields have size polynomial in $n$. One may construct a defining polynomial by testing successive monic binary polynomials for factors through half their degree.
+
+Interpret an arbitrary $S$-bit string as a binary $r\times p$ matrix $B_0$ in row order. In the test use
+\[
+ H=B_0A_0.
+\]
+The projection $A_0$ is used only in the label and survival test. In particular \eqref{eq:color} still uses the original coordinates.
+
+\begin{lemma}\label{lem:compress}
+For each good $x$ there is an efficiently computable injection $J_x$ from the failed $S$-bit seeds into the $(S-1)$-bit strings, with an efficient inverse on its image.
+\end{lemma}
+\begin{proof}
+Take the description in Lemma~\ref{lem:encode}. The vectors $A_0 f_i$ are independent because the support bound is on their original \emph{union}. Every row of $B_0$ satisfies the $R$ independent equations of orthogonality to these vectors. Put the equations into reduced row echelon form with a fixed column order. Store the description, followed by the original free entries of each row in order. The length is
+\[
+ \underbrace{rR-1}_{\text{description}}+
+ \underbrace{r(p-R)}_{\text{free entries}}=S-1.
+\]
+The description determines all equations from $x$ and hence the pivot columns. The remaining bits give all free entries and recover every pivot entry uniquely. Use a deterministic choice of witness throughout. On arbitrary strings verify the type, lengths, rank and all offsets before use, reject ill-formed instructions, and verify by recompression.
+\end{proof}
+
+Here $a,r=O_t(T)$ and $W=O_t(T^2)$, so $S=O_t(T^4)$. Enumeration of $2^S$ matrices would exceed the claimed complexity. The next section uses exactly the one bit saved by Lemma~\ref{lem:compress} to eliminate that search.
+
+\section{From a shrinking buffer to a fixed-length code}
+We give the framing details because the seed and the data used to reconstruct a failure can both change during encoding.
+
+\subsection{Indexing good payloads}
+We need a polynomial-time injection of $q^{N-1}$ ranks into good length-$N$ words. Use signed prefix counts, as in the indexing approach of \cite{gab}. For a prefix $u$ let
+\[
+ C(u)=q^{N-|u|}-\sum_{0\le i<j\le N-k}
+ \#\{x\in\Sigma^N:x\text{ extends }u,\ x[i:i+k]=x[j:j+k]\}.
+\]
+Each count is computed by joining positions $i+\ell,j+\ell$ for $0\le\ell<k$. Conflicting prescribed letters in a component give zero. Otherwise the count is $q$ raised to the number of components without a prescribed letter, including isolated positions. The edges have one fixed positive displacement and form disjoint chains. Each event at the empty prefix therefore has count $q^{N-k}$ even when the two windows overlap. It follows that $C(\varnothing)\ge q^N(1-n^2q^{-k}/2)\ge q^{N-1}$.
+
+The signed counts add over children. Thus the sum of the positive parts of the child counts is at least the positive part of the parent count. Descend from a zero-based rank below $q^{N-1}$ by placing consecutive child intervals of lengths $\max(0,C(ua))$ in alphabet order, subtracting skipped lengths. Every reached leaf has positive count, hence is good and has count one. Adding the skipped lengths recovers the rank. Verify image membership by re-encoding, since extra child capacity can occur. There are polynomially many operations on integers of $O(N\log q+\log n)$ bits.
+
+\subsection{A protected tag}
+Trimming one letter from the left of both endpoints of any edit, with the empty word fixed, does not increase $d_b$. If the edit follows a nonempty prefix, shorten the prefix. If both replaced words at the beginning are nonempty, shorten both. For an initial insertion of $V$ before $aw$, the trimmed pair is $w,V[1:]aw$, obtained by one insertion of length $|V|$. Insertion into the empty word is immediate and deletion follows by symmetry. Reversal gives trimming on the right. Apply this operation along an entire edit path. Consequently, any common fixed interval of equal-length endpoints has distance at most that of the endpoints, including when an edit crosses a boundary.
+
+We protect a raw tag of
+\[
+ M=\ceil{\log_q(2^{S+r+2})}
+\]
+symbols. For any length $j$ the number of words of the same length within distance $2t$ of a given word, including itself, is at most
+\[
+ B(j)=(2t+1)\big[(j+2tb+1)(b+1)2q^b\big]^{2t},
+\]
+by recording successive edits. Take $e=\ceil{\lgm(q+1+MB(M))}$. Represent the symbols as distinct elements of $\mathbb F_{2^e}$ and the raw tag $u$ as the coefficient list of a polynomial $P_u$ of degree less than $M$. Choose the first field point $\alpha$ at which $P_u$ differs from all the polynomials of its distinct same-length neighbors within $2t$ edits. Each neighbor forbids fewer than $M$ points, so such a point exists. The pair $(\alpha,P_u(\alpha))$ uses $2e$ bits.
+
+Take the least $j\ge1$ with $q^j\ge 2^{2e} B(j)$. Greedily take length-$j$ words in lexicographic order deleting their distance-$2t$ neighborhoods until we have a code for these pairs. This works by the bound on $B(j)$. Since $\log_q B(j)=O_t(b+\log(j+2)+\log(b+1))$, we have
+\[
+ e=O_t(b\lambda+\lgm h),\qquad j=O_t(b+\log_q h).
+\]
+To see this, $M=O_t(T^4)$ gives the estimate on $e$ directly. For $j_0=\ceil{A(b+\log_q h)}$ and $A\ge 2$ we have $\lgm B(j_0)=O_t(b\lambda+\lgm h+\lgm A)$. Taking $A=A(t)$ large makes $j_0\lambda\ge 2e+\lgm B(j_0)$, as required. The only greedy search is over $q^j$ short suffixes, polynomial in $n$. Field search and neighbor enumeration are polynomial as well. Append the protected pair to the raw tag. If two such tags are within $2t$, their short suffixes agree by trimming. Their raw tags are also within $2t$ and share the separating pair, so are identical.
+
+\subsection{The encoder}
+Now set $N=n-M-j$. The lengths depend on $n,q,t,b$ alone. For $n\ge n_0(t,C)$, $N>L$ since $M+j=O_t(T^4)$. Also $M>2tb$ since $r\ge512(t+1)w$ and $w\ge(b+1)\lambda$. Hence $N+2tb<n$. Define
+\[
+ d=\floor{\lgm(q^{N-1})}-1,\qquad m_0=S+d,\qquad
+ k_{\rm msg}=\floor{\log_q(2^{m_0})}.
+\]
+Take the rank of the $k_{\rm msg}$-symbol input as an exactly $m_0$-bit buffer, including leading zeros. For any binary string $u$ of length at most $d$, let $X(u)$ be the good word indexed by the integer whose binary expansion is $1u$. The leading one determines $|u|$ on inversion. The index is below $2^{d+1}\le q^{N-1}$.
+
+\begin{enumerate}
+\item If the buffer has exactly $S$ bits, output a fixed constant payload and a protected raw tag carrying the terminal flag, the entire buffer in the seed field, and zeros elsewhere. Stop.
+\item Otherwise write the buffer as $\sigma u$, where $\sigma$ has exactly $S$ bits. Compute $x=X(u)$ and test $\sigma$ on $x$ as in Section 3.
+\item On success output $x$ and a protected raw tag containing the ordinary flag, $\sigma$, the $r$-bit label and the color. Use the fixed base-$q$ representation in $M$ symbols. Stop.
+\item On failure replace the buffer by $J_x(\sigma)u$ and return to step 1.
+\end{enumerate}
+
+Each failure decreases length by one. After at most $d$ failures the terminal case applies. In particular, even a sequence of exclusively failed seeds gives a valid encoding.
+
+\begin{lemma}\label{lem:undo}
+Every output determines the input in polynomial time.
+\end{lemma}
+\begin{proof}
+A terminal output gives the final $S$-bit buffer directly. For an ordinary output invert the good payload index, strip its leading one and prepend the seed from the tag. In either case, while the current length is less than $m_0$, write the current buffer as $a u$ with exactly $S-1$ bits in $a$. This cut is one bit earlier than the forward seed cut. The tail $u$ is precisely the one used at the preceding failure. Recompute $X(u)$ and replace $a$ by $J_{X(u)}^{-1}(a)$. This inverts one step and increases length by one. Stop at $m_0$ and invert the original rank conversion. Enforce all bounds and re-encode when testing membership.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If two outputs have distance at most $2t$, their protected tags and their payloads separately have distance at most $2t$ by trimming. The tags are identical. In terminal mode the payload is fixed. In ordinary mode the seed, label and color agree, so Lemma~\ref{lem:sep} forces equality of payloads. Lemma~\ref{lem:undo} gives equality of messages. To decode, reject lengths outside $[n-tb,n+tb]$, then enumerate all length-$n$ predecessors within $t$ edits of the received word by reversing allowed edits, and test membership as above. At most one distinct candidate can succeed. This is polynomial even for $b\le C\lgm n$, since $q^{O_t(b)}$ is polynomial in $n$.
+
+Finally $k_{\rm msg}\ge N+S/\lgm q-O(1)$. Hence
+\[
+ n-k_{\rm msg}\le M+j-S/\lgm q+O(1)
+ \le r/\lgm q+j+O(1).
+\]
+All base-conversion losses here are absolute constants, since $\lambda\ge1$. Equation~\eqref{eq:r} gives
+\[
+ \frac r\lambda=(2t-1)\log_q n+O_t(b+\log_q h).
+\]
+Since $h\le\lambda(1+\log_q n)$ and $(\lgm\lambda)/\lambda\le1$, the same estimates for $j$ yield \eqref{eq:goal}. The additive one is absorbed by $b\ge1$.
+
+For uniformity, every field search, catalogue, linear system and edit list above has size $2^{O_t(T)}$. Each record has polynomial bit length in $nq^b$. The good-word search uses at most $q$ child counts at each position, and both the number of retries and the lengths of the ranks are bounded by $O(n\lambda)$. Each decoder membership check calls the encoder only after reconstructing one tentative message. All rounded logarithms used in the construction can be determined by integer comparisons. These bounds give $(nq^b)^{O_t(1)}$ bit time. The only length threshold needed for the construction is to make the payload sufficiently longer than the polylogarithmic fields and local margins, uniformly possible because $T\le(1+C)h$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:coef}]
+Fix $q,t,b$ and let $n$ tend to infinity, so $q^b\le n$ eventually. Keep track of the coefficient before absorbing constants. Write $z=\lgm h$. From the literal formulas,
+\[
+ w=2z+O_{q,t,b}(1),\qquad \lgm M\le4z+O_{q,t,b}(1),\qquad
+ e\le4(2t+1)z+O_{q,t,b}(1).
+\]
+We already have $j=O_{q,t,b}(z)$. Minimality of $j$ gives $j\lambda\le 2e+\lgm B(j)+\lambda$, also true at $j=1$. Here $\lgm B(j)=O_{q,t,b}(\lgm(z+2))$. Consequently
+\[
+ n-k_{\rm msg}\le(2t-1)\log_q n+
+ \big(1024(t+1)+8(2t+1)\big)\frac z\lambda+
+ O_{q,t,b}(\lgm(z+2)).
+\]
+Now $z/\lambda=\log_q\log_q n+O_q(1)$, and the error divided by $\log_q\log_q n$ tends to zero for each fixed $q,t,b$. The coefficient is $1040t+1032$ before adding one to absorb the error. This last absorption is pointwise in the fixed parameters. For varying alphabets use Theorem~\ref{thm:main} directly.
+\end{proof}
+
+\section{Scope and verification}
+The saving is in asymptotic redundancy. The raw matrix has polylogarithmic length and carries data. The proof gives no small crossover length, low latency or competitive implementation. In particular, enumeration of the entire local catalogue, although polynomial, is very expensive. The encoder changes the payload and is not systematic. For scale, at $q=t=2$, $b=1$ and $n=2^{64}$, the literal choices in Sections 2--6 give $r=50{,}880$ and $j=535$, or $51{,}419$ redundant bits including framing. This parameter calculation illustrates the size of our conservative constants. The appendix analyzes a different implementation.
+
+For independent verification the main checks are (i) that support closure may enable unrealizable rules but still gives the generation order in Lemma~\ref{lem:wit}, (ii) that the instructions in Lemma~\ref{lem:encode} reconstruct the vectors before the matrix is known, and (iii) that the inverse cuts at $S-1$ and obtains the right conditioning payload. The accompanying code exercises these mechanisms on finite instances. The argument for all lengths is mathematical and has not been checked in a proof assistant. Further questions include reducing the coefficient below $2t-1$, bounding the lower-order term more sharply, and finding a practical encoder.
+
+\begin{thebibliography}{9}\small
+\bibitem{en} E. En Gad. \emph{Polynomially larger deletion codes by linear hashing of substring counts}. \arx{2609.19493v2}, 2026.
+\bibitem{exp} E. En Gad. \emph{Explicit codes correcting $t$ edits with redundancy coefficient $2t-1$}. November 2026. \href{https://github.com/eengad/deletion-codes-lean/blob/00ed87c61525c2de65b45c4d84466d63cc16f83e/paper/explicit_codes_2t_minus_1.pdf}{Preprint} and \href{https://github.com/eengad/deletion-codes-lean}{formalization}.
+\bibitem{bui} Q. D. Bui, S. Wang, M. Hagiwara and V. K. Vu. \emph{Seed Recycling: Explicit Codes for Mixed Synchronization Errors Matching the Leading Term of the Gilbert--Varshamov Bound}. \arx{2610.15631v2}, 2026.
+\bibitem{gab} R. Gabrys, S. Singhvi and E. Yaakobi. \emph{Making Every Edit Count: Efficient Binary Edit Correction at the Gilbert--Varshamov Bound}. \arx{2611.04023v1}, 2026.
+\bibitem{xie} H. Xie and Z. Chen. \emph{Explicit Edit Codes via Multicoloring}. \arx{2611.16835v1}, 2026.
+\bibitem{seq} T. T. Nguyen, K. Cai and K. A. Schouhamer Immink. \emph{Efficient Design of Subblock Energy-Constrained Codes and Sliding Window-Constrained Codes}. \arx{2009.09558}, 2020.
+\end{thebibliography}
+\clearpage\appendix
+\section{A faster variant for fixed edit span}\label{sec:fast}
+Write $\widetilde O$ for a bound suppressing powers of $\log n$.
+Here $q,t,b$ are fixed, and a word RAM uses $O(\log n)$-bit words.
+
+\begin{corollary}\label{cor:fast}
+The redundancy in Theorem~\ref{thm:main} for fixed $b$ is attainable with deterministic worst-case encoding and decoding time $\widetilde O_{q,t,b}(n^{2t})$ and space $\widetilde O_{q,t,b}(n^2)$. A sequential simulation by scanning the work space at each access takes $\widetilde O_{q,t,b}(n^{2t+2})$ time.
+\end{corollary}
+
+\begin{proof}
+We modify both the failure test and the use of the buffer.
+
+\paragraph{Earlier rejection.}
+Keep the original catalogue, in particular the disjointness condition within a rule. Only for grouping and recovering bubble occurrences, declare two occurrences adjacent if a word on either path of one shares any $k$-letter substring with a word on either path of the other. Let $\widehat c$ count components of this graph on occurrences. Use this adjacency also to group whole rules into blocks. The new adjacency includes every shared vertex, so $\widehat c(F)\le c(F)$. Distinct blocks have disjoint sets of $k$-words.
+
+Read enabled rules in any deterministic activation order, adding their supports. Skip repeated binary reductions, which have equal support. Reject a seed at the first dependence among distinct reductions or the first block of more than $h$ retained rules. Keep the irregular test. On acceptance use the same color as in \eqref{eq:color}. Lemma~\ref{lem:wit} still gives a certificate on either early rejection, with $\widehat c$ replacing $c$. Indeed, in the dependence case $\widehat c(I)\le c(I)\le(2t-1)|I|$, the touched blocks still have disjoint vertex sets, and each added adjacent rule increases $\widehat c$ by at most $2t-1$. In the large-block case keep the at most $6t$ blocks supplying designated windows of the last rule, adding adjacent blocks if needed exactly as before. The bound $R_*=1+6th$ is unchanged. In Lemma~\ref{lem:encode}, the earliest bubble in each new component still has all designated windows in $x$. Transfer needs just the shared $k$ letters and the same offset fields. Thus Lemma~\ref{lem:compress} applies also to these rejections.
+
+\paragraph{Lazy field operations.}
+Round the extension degree $a$ up to a power of two and update $p,S$ accordingly. Starting in the binary field with $c=1$, given $c$ of absolute trace one adjoin $\theta$ satisfying $\theta^2+\theta=c$. This polynomial is irreducible since $z^2+z$ always has trace zero. The element $c\theta$ in the doubled field again has absolute trace one by transitivity, since the relative trace of $\theta$ is one. This constructs the field in time polynomial in $a$ by elementary recursive arithmetic. Evaluate columns of $A_0$ on demand from the alphabet indices of grams. Each takes polylogarithmic time.
+
+\paragraph{One closure test.}
+Process a queue of grams, initially those of $x$, inserting each into a dictionary once. Each newly retained rule puts all its other grams into the queue. Before rejection, every block has at most $h$ rules and contains a bubble whose negative path lies in $x$, by taking an earliest rule in that block. Distinct blocks use distinct $k$-words of $x$, so there are at most $N$ blocks. Thus only $\widetilde O(n)$ rules are retained and $\widetilde O(n)$ grams queued, including a possible final rejection. Index inserted grams by all their $k$-words and offsets using balanced trees. A given $k$-word occurs in at most $L$ original grams by goodness. All extra grams containing it come from one block, hence each bucket has polylogarithmic size.
+
+On inserting a gram, find all newly enabled oriented bubbles, meaning all negative grams are present. Try every allowed negative length and every offset of the new gram in that word. Add to this offset the three designated positions and sort the resulting at most four offsets. Adjacent windows overlap by at least $k$ letters. Starting at the inserted gram, extend in both directions through these offsets using the index, checking full overlaps. There are at most three extensions, each with polylogarithmically many choices. They cover the whole negative word. Check membership of \emph{every} negative gram. Try all headers and test the catalogue conditions directly. This takes polylogarithmic time per inserted gram for bubble discovery, prior to combining bubbles into rules. It finds a bubble even when its last missing gram is outside the designated windows.
+
+Deduplicate by ordered pairs of local words. For each new bubble try every choice of $2t-1$ earlier bubbles. Test vertex disjointness and survival, and use a dictionary of sorted supports to skip repeated surviving reductions. Finish the current batch before inserting the pending grams. A skipped support is already present or queued. Every enabled rule is considered upon its last bubble, so queue exhaustion gives the least fixed point. There are $\widetilde O(n)$ bubbles and $\widetilde O(n^{2t})$ trials, each polylogarithmic except when a new surviving reduction appears. These latter events occur only $\widetilde O(n)$ times. Incremental binary elimination on the active gram coordinates with representations in the retained basis takes $\widetilde O(n^3)$ total time and $\widetilde O(n^2)$ space. Block membership may even be rebuilt by pairwise comparison at each such event. Compute the lexicographically first solution on the sorted active coordinates by pivoting from last to first and setting free variables to zero. Inactive coordinates are zero.
+
+Stream the records of at most $2t$ edits. Represent intermediate words by a bounded number of intervals of $x$ and short literal strings. Only $O(L+b)$ windows change on each side of an edit, so their projected difference can be accumulated in polylogarithmic time per record. For equal-length endpoints the $A_0$-projection is zero exactly for equality with $x$, by the support bound and goodness. Apply $B_0$ to the projected difference to detect equal labels. This implements the irregular test within the same time bound.
+
+\paragraph{Fixed payload.}
+Reserve $2S$ buffer bits, $g=\ceil{\lgm(2S+1)}$ length bits and the previous $r+2$ bits for the label, flag and color. Recompute $M,j,N$ for this raw tag length by the same protection procedure. Start with $2S+\floor{\lgm(q^{N-1})}$ message bits, using the same rank conversion for a $q$-ary message. The first $2S$ bits form a reservoir. The remaining bits give a fixed rank for the good payload $x$. Precompute all powers of $q$ through $q^N$ in $O(n^2)$ bits. The signed prefix counts and their inversion cost $\widetilde O(n^4)$ time, since there are $O(n^3)$ pair and prefix queries and each uses at most $\widetilde O(n)$ time for components and integer arithmetic.
+
+While the reservoir is longer than $S$, test its first $S$ bits on this fixed $x$. On rejection replace just those bits by $J_x$ of the seed. At most $S$ trials occur. On acceptance send the entire remaining reservoir, padded to $2S$ bits, its length, and the ordinary label, flag and color. In either mode the decoder inverts the replacements until the reservoir again has $2S$ bits. It requires length $S$ in terminal mode and a length in $(S,2S]$ in ordinary mode.
+
+\paragraph{Terminal mode.}
+At length $S$ retain the payload $x$ and send the surviving reservoir. Use the other $S$ slots to distinguish $x$ from all distinct length-$N$ neighbors at distance at most $2t$. Let $A_1$ consist of the first $p_1=4at(L+b)$ rows of $A_0$. List the nonzero vectors
+\[
+ u=A_1(\bar v(y)+\bar v(x))
+\]
+by streaming all records above, now including regular records. These vectors cover every distinct neighbor $y$ by the Vandermonde and parity properties. Their number including repetitions is at most $B(N)$.
+
+Choose $d_1=\ceil{\lgm(B(N)+1)}$ binary rows of width $p_1$, successively. For each row consider the vectors killed by all previous rows. Group them by last nonzero coordinate. Choose the row bits from left to right. At coordinate $i$, the two choices give opposite parities on each vector of group $i$, independently of all future bits. Choose a bit making the dot product one for at least half of that group. Each row thus halves the remaining count or better. No vector survives all $d_1$ rows. Compute each bit by a fresh streaming pass, testing survival against the rows already chosen. The matrix $J$ of these rows and the value $JA_1\bar v(x)$ need $d_1(p_1+1)=O(\log^3 n)<S$ bits. Send them in the free slots. The protected terminal tag now isolates the payload. Because the buffer carries $2S$ initial data bits, the net redundancy is again $r/\lgm q+O(\log\log n)$.
+
+\paragraph{One closure suffices in decoding.}
+Reject input lengths outside $[n-tb,n+tb]$. Stream all length-$n$ predecessors within $t$ edits of the received word. Materializing each word and checking its format, protected tag, goodness and hash takes $\widetilde O(n)$ time, or $\widetilde O(n^{t+1})$ overall. Postpone signed-rank inversion until a single candidate is isolated. The valid tags coincide by trimming. In terminal mode the genuine payload is isolated. In ordinary mode take any good candidate with the right label. Compute its closure and color vector, \emph{omitting} the irregular rejection test on this temporary candidate. On a genuine transmission all such candidates have the same closure. Indeed, each is within $2t$ edits of the true payload by trimming, and acceptance of the true payload excludes every irregular equal-label difference from it. The rule and reverse rule give equality of closures as in Lemma~\ref{lem:sep}. The final distinct reductions are independent and the final blocks have size at most $h$ for the true payload. These properties depend only on the reductions, since a bubble's $k$-words are exactly the $k$-words in its support grams. They pass in any activation order.
+
+Stream the list again using this one shared color vector to isolate the true payload. Reconstruct the message and verify by one re-encoding and a radius check. Bound all inverse loops by $S$ even off the promised channel. The seed trials and the terminal bit choices use polylogarithmically many passes. All large record lists are streamed, and the only quadratic arrays are for prefix counts, block comparisons and elimination. Since $2t\ge4$, all steps fit the stated bounds.
+\end{proof}
+
+\end{document}
