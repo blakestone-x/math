@@ -1,0 +1,143 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={A logarithmic saving for distinct multiples},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Number theory}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+\begin{document}
+{\color{sea}\small\textsc{Erd\H os problem 711\enspace /\enspace Proposed upper bound}}\par
+{\fontsize{22}{27}\selectfont\color{ink}\bfseries A logarithmic saving for distinct multiples\par}
+\boxtext{\lead{Theorem} Let \(F(n)\) be the least \(N\) such that any \(N\) consecutive integers contain distinct \(x_1,\ldots,x_n\) with \(d\mid x_d\) for every \(1\le d\le n\). Then
+\[
+ F(n)\ll n^{4/3}(\log(2n))^{-1/3}.
+\]}
+The interval in \href{https://www.erdosproblems.com/711}{Erd\H os problem 711} is open, so for integral endpoints its length is one more than the number of available integers. This difference does not affect the bound. The proposed \(n^{1+o(1)}\) bound in the first question remains open here. Van Doorn \href{https://doi.org/10.5281/zenodo.18154085}{[1]} proved the second assertion about the gap from the interval starting at \(n\).
+
+\sub{1. Background and reduction}
+Chen and Korsky \href{https://arxiv.org/abs/2607.26450v2}{[2, Theorems 1.1 and 1.2]} prove an upper bound \(n^{4/3}\exp(O(\log n/\log\log n))\) for all integers and the bound displayed above for the primes alone. Our earlier \href{https://github.com/blakestone-x/math/tree/main/Erdos-709-711-progressions}{argument for arbitrary moduli [3]} gives \(F(n)\ll n^{4/3}\). We use their midpoint count and change the weights in the prime splitting from [3].
+
+The key observation is that choosing the branch with higher valuation at a prime \(p\) forces a factor \(p\) into every surviving modulus. We give this choice extra weight \(p^{1/4}\). When the moduli are at most \(n\), a count of integers with prescribed small-prime part pays for all these weights while retaining a factor \(\log n\) in the count.
+
+Set \(R=n/\log(2n)\). We work with \(n\) sufficiently large throughout. For \(1\le H\le n\) integral and \(L\ge n^{3/10}\) integral, take a family \(\mathcal D\) of \(m\ge1\) distinct integers in \((H/2,H]\). In any interval \(I\) of \(LH\) consecutive integers write \(B=\{x\in I:d\mid x\text{ for some }d\in\mathcal D\}\). We will prove the local bound
+\[
+ \frac{|B|}{m}\gg
+ \min\left\{\frac{L}{R^{1/3}},\,\frac{L^{3/2}}{R^{1/2}}\right\}. \tag{1}
+\]
+All implied constants are absolute. Take \(L=\lceil C R^{1/3}\rceil\) with \(C\) sufficiently large. For \(H_j=\lfloor n/2^j\rfloor\ge1\) the ranges \((H_j/2,H_j]\) partition the integers from \(1\) to \(n\), since \(\lfloor H_j/2\rfloor=H_{j+1}\). Assign each range its own disjoint interval of \(LH_j\) consecutive integers. Their total length is at most \(2Ln\).
+
+By (1), every subfamily within one range has at least as many available multiples in its assigned interval as members. Hall's theorem supplies a matching in each range. Combining these matchings proves the theorem. The finitely many smaller \(n\) can be covered by increasing the constant, since \(F(n)\le n^2\) by greedy selection.
+
+\clearpage
+\sect{Prime valuations}{2. Choosing a branch}
+Begin with \((D,V)=(\mathcal D,B)\). For a prime \(p\le2L\) put
+\[
+ h=\min_{d\in D}\nu_p(d),\qquad
+ D_+=\{d\in D:p^{h+1}\mid d\},\qquad \theta=|D_+|/|D|.
+\]
+If some prime has \(\theta\ge p^{-9/8}/16\), split on any such prime, using the high child \((D_+,V_+)\), where \(V_+=V\cap p^{h+1}\mathbb Z\), and the low child \((D\setminus D_+,V\setminus V_+)\). Otherwise stop. Both divisor families shrink strictly. Each low choice at \(p\) fixes the valuation there, so it occurs at most once on a path.
+
+Let \(A\) be the product of primes chosen high so far, with repetitions. Each high choice increases the minimum valuation at its prime by at least one. Thus \(A\mid d\) for every current \(d\), and \(A\le n\). Let \(\rho\) be the product of \(1-2/p\) over low choices at primes \(p\ge P_0=2^{56}\). Initially \(A=\rho=1\).
+
+Write \(w_p=(1-2/p)^2\) for \(p\ge P_0\) and \(w_p=1\) otherwise. At each split,
+\[
+ Z=\theta p^{1/4}+(1-\theta)w_p\ge1.
+\]
+Indeed for \(p\ge P_0\) the gain \(\theta(p^{1/4}-1)\) is at least \((p^{1/8}-p^{-1/8})/(16p)>4/p\), covering \(1-w_p\). For smaller primes there is no loss.
+
+Choose a random path, taking the high and low branches with probabilities \(\theta p^{1/4}/Z\) and \((1-\theta)w_p/Z\). The conditional expectation at the next node of
+\[
+ Y=\frac{|V|}{|D|\,\rho^2 A^{1/4}}
+\]
+is \(Y/Z\) at the present node, because the two integer sets partition \(V\). The tree is finite, so \(\mathbb E Y_{\rm end}\le |B|/m\).
+
+Set \(W=(\log L)^{48}\). For a split at \(p>W\), writing \(q_+,q_-\) for its two probabilities gives
+\[
+ \frac{q_-}{p}\le \frac{q_+}{p\theta p^{1/4}}
+ \le 16p^{-1/8}q_+ \le 16 W^{-1/8}q_+ .
+\]
+The number of high choices is at most \(\log_2 n\) on every path since \(A\le n\). Summing the conditional inequalities, the expected sum of \(1/p\) over low choices at \(p>W\) is \(O(W^{-1/8}\log n)=O((\log L)^{-5})\). By Markov's inequality we can fix a terminal node \((D,V)\) with \(s=|D|\), \(b=|V|\) satisfying both
+\[
+ \frac{b}{s\,\rho^2 A^{1/4}}\le 3\frac{|B|}{m},
+ \qquad \sum_{p>W,\,{\rm low}}\frac1p\le(\log L)^{-4}. \tag{2}
+\]
+Indeed the two failure probabilities are at most \(1/3\) and \(O(1/\log L)\).
+
+\clearpage
+\sect{The terminal family}{3. Controlling moduli and multiples}
+Delete from \(D\) the moduli exceeding the minimum valuation at any \(p\le2L\). The stopping criterion deletes at most \((s/16)\sum_{j\ge2}j^{-9/8}\le s/2\). Write \(D'\) for the remainder.
+
+\lead{Uniqueness} Every nonzero \(z\) with \(|z|<LH\) has at most one divisor in \(D'\). For such a divisor \(d\), the positive integer \(|z|/d\) is below \(2L\). Its prime exponents are fixed by \(z\) and the common valuations in \(D'\) up to \(2L\). Thus the quotient determines \(d\) uniquely.
+
+\lead{Size} We claim
+\[
+ s A^{3/4}\ll R. \tag{3}
+\]
+Let \(a\) be the common part of each \(d\in D'\) supported on primes at most \(2L\), including their full powers. Then \(A\mid a\). Each \(d/a\le n/a\) is either 1 or a product of at most three primes \(>2L\), counting repetitions, since \(L\ge n^{3/10}\).
+
+For \(j=1,2,3\), count such products by fixing the first \(j-1\) primes with product \(r\) and counting the final prime. If \(n/(ar)>2L\), Chebyshev's bound gives \(O(n/(ar\log n))\) choices. Otherwise there are none. Also \(\sum_{2L<p\le n}1/p=O(1)\) by the same bound, summing over dyadic ranges, each contributing \(O(1/\log n)\). Consequently \(s\le2|D'|\ll1+n/(a\log n)\). Multiplying by \(A^{3/4}\) proves (3) since \(n^{3/4}\ll R\).
+
+\lead{Sieved indices} Choose \(L\) consecutive multiples \(dj\) of each \(d\in D'\) in \(I\), with \(j\) ranging over \(J_d\). Call \(j\) good if it is divisible by no prime chosen low. Then \(dj\in V\), by the high and low requirements on the path. Each \(J_d\) has \(\gg\rho L\) good indices. For every good \(j\) there are \(\gg\rho L\) nonzero \(k\) with \(j+k,j+2k\) good in \(J_d\).
+
+To see both assertions, sieve the interval for \(j\), or take \(1\le|k|\le\lfloor(L-1)/4\rfloor\) with sign toward the farther endpoint from \(j\). At each low prime \(p\) exclude \(a_p\le2\) residues, at most one at 2 since the second count starts from a good \(j\). For the low primes up to \(W\), the density product is \(\gg\rho\), absorbing the finitely many \(p<P_0\) in the constant. Moreover \(\rho\gg(1+\log W)^{-10}\) by (2), \(-\log(1-2/p)\le3/p\) for \(p\ge P_0\), and
+\[
+ \sum_{p\le W}p^{-1}\le e\log\zeta(1+1/\log W)\le e\log(1+\log W).
+\]
+Truncate inclusion-exclusion at the largest odd \(u\le\sqrt{\log L}\), giving a lower bound. By the Chinese remainder theorem each term has rounding error at most the product of its \(a_p\)'s. The total is at most \((1+2W)^{u+1}=L^{o(1)}\). The omitted density tail is bounded by \(\sum_{i>u}(2\sum_{p\le W}1/p)^i/i!=o((\log L)^{-10})\), by the preceding estimate and Stirling's formula. Finally the larger low primes remove \(O(L/p)\) indices each, including rounding since \(p\le2L\). Their total cost is \(O(L(\log L)^{-4})=o(\rho L)\) by (2).
+
+\clearpage
+\sect{Expansion}{4. Counting paths}
+For \(d\in D'\) put \(P_d=\{dj:j\in J_d\text{ good}\}\subseteq V\). Write \(r(u)\) for the number of these sets containing \(u\). By Section 3, \(\sum_{u\in V}r(u)\gg s\rho L\).
+
+Count the tuples \((d,u,e,x,w)\) with \(d,e\in D'\), \(u\in P_d\cap P_e\), \(x,w\in P_e\), \(w\ne u\) and \(u+w=2x\). Allow \(d=e\). For each choice of \(d,u,e\) the second sieve assertion supplies \(\gg\rho L\) choices of \(x,w\). Thus the number \(T\) of tuples satisfies
+\[
+ T\gg \rho L\sum_{u\in V}r(u)^2\gg\frac{s^2(\rho L)^3}{b}. \tag{4}
+\]
+Conversely, \((d,x,w)\) determines \(u=2x-w\) and \(e\), since \(e\) divides the nonzero short difference \(w-x\). The relation \(d\mid u\) gives \(w\equiv2x\bmod d\). Write \(m_d(c)\) for the size of the residue class \(c\) in \(V\). As in [2, Lemma 2.1],
+\[
+ T\le\sum_{d\in D'}\sum_{c\bmod d}m_d(c)m_d(2c)
+ \le\sqrt2\sum_{d\in D'}\sum_{c\bmod d}m_d(c)^2
+ \le\sqrt2(sb+b^2). \tag{5}
+\]
+The middle step uses Cauchy--Schwarz and the fiber bound two for doubling modulo \(d\). The squared sum counts pairs with difference divisible by \(d\). Equal elements contribute at most \(sb\), and every unequal pair occurs for at most one \(d\) by Section 3.
+
+If \(b\ge s\), (4)--(5) give \(b\gg s^{2/3}\rho L\). Hence (2)--(3) yield
+\[
+ \frac{|B|}{m}\gg\frac{L}{\rho(sA^{3/4})^{1/3}}\gg\frac{L}{R^{1/3}}.
+\]
+If \(b<s\), they give \(b\gg s^{1/2}(\rho L)^{3/2}\), hence
+\[
+ \frac{|B|}{m}\gg\frac{L^{3/2}}{\rho^{1/2}(sA^{1/2})^{1/2}}
+ \gg\frac{L^{3/2}}{R^{1/2}}.
+\]
+This proves (1) and the theorem. \(\square\)
+
+\sub{Scope and sources}
+The gain in (3) uses the numerical bound \(d\le n\). This argument alone gives no improvement to the exponent \(1/3\) for \href{https://www.erdosproblems.com/709}{problem 709} when the largest modulus is unrestricted.
+
+\small
+[1] W. van Doorn, \href{https://doi.org/10.5281/zenodo.18154085}{On the length of an interval that contains distinct multiples of the first \(n\) positive integers}, Integers 26 (2026), A7, Theorem 1.\par
+[2] K. Chen and S. Korsky, \href{https://arxiv.org/abs/2607.26450v2}{Improved bounds for distinct multiples in intervals}, arXiv:2607.26450v2 (2026), Lemma 2.1 and Theorems 1.1--1.3.\par
+[3] Blake Stone math project, \href{https://github.com/blakestone-x/math/tree/main/Erdos-709-711-progressions}{Distinct multiples for arbitrary divisor sets} (12 December 2026), AI-assisted research draft.
+\end{document}
