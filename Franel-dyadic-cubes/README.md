@@ -1,5 +1,7 @@
 # The exact power of two in cubic Franel sums
 
+**Update · 12 December 2026.** A [new proof candidate](../Franel-dyadic-differences/README.md) gives a proposed exact answer to the remaining binary question below, including all fifth-power rows. [Manuscript](../Franel-dyadic-differences/proof.pdf) · [Tests](../Franel-dyadic-differences/verification.txt). Independent review is pending. This page records the earlier scope.
+
 For every $q\ge4$, exactly $3q-2$ powers of two divide the cubic Franel number $f_{2^q-1}$, where $f_n=\sum_{k=0}^n\binom nk^3$. Thus the first fixed exponent in Fabius Wiesner's question holds on every proposed row, including $q=4$. The actual valuations at $q=1,2,3$ are $1,3,9$. The previous paper checked $4\le q\le22$ and refuted the original cutoff when all exponents vary. [Original question](https://mathoverflow.net/q/496222) · [Previous paper](../Franel-prime-power-rows/README.md) · [New manuscript](cubes.pdf) · [Editable LaTeX](cubes.tex)
 
 | Scope | Result |

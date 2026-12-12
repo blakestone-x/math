@@ -2,6 +2,8 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+- [Generalized Franel numbers — proposed exact binary cutoff and odd-exponent difference law](Franel-dyadic-differences/README.md) · [Five-page manuscript](Franel-dyadic-differences/proof.pdf) · [Base certificate and tests](Franel-dyadic-differences/verification.txt)
+
 - [Paone–Paone 5.4 — proposed proof at every cycle rank](Line-graph-signature/all-ranks/README.md) · [Nine-page manuscript](Line-graph-signature/all-ranks/proof.pdf) · [Reproducible matching census through 16 vertices](Line-graph-signature/all-ranks/census.txt). Independent review is pending.
 
 - [Constant-weight codes of length 32, distance 12, weight 15 — verified bounds of 643 and 2,499](constant-weight-32-12-15/README.md) · [Proof and certificates](constant-weight-32-12-15/proof.pdf)

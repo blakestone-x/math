@@ -4,6 +4,7 @@ The six scoreboard releases contain **56 manuscripts**. The sixth adds two paper
 
 ## Big Math Research · 12 December 2026
 
+- [Binary Franel sums](Franel-dyadic-differences/README.md) — **proof candidate, pending review**. A coefficientwise congruence would give the exact cutoff for every fixed exponent in Wiesner’s question and a difference theorem for all positive odd exponents. [Manuscript](Franel-dyadic-differences/proof.pdf) · [Verifier](Franel-dyadic-differences/verify.py).
 - [All-rank line-graph signature bound](Line-graph-signature/all-ranks/README.md) — **proof candidate, pending review**. The proposed matching theorem was separately tested on 892,925 graphs up to order 16. [Manuscript](Line-graph-signature/all-ranks/proof.pdf) · [Source](Line-graph-signature/all-ranks/proof.tex) · [Checks](Line-graph-signature/all-ranks/census.txt). Kept separate from the historical release counts.
 
 ## Batch 17 continuation
