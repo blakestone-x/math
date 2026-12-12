@@ -1,0 +1,7 @@
+# Independent internal audit
+
+Pass for the stated exactly-eight-mark seven-endpoint sector. A separate complete clique census and a direct join against the 1627 receipt recover exactly the remaining four three-active-mark labels. The independent join validates the high edges in the outer reciprocal configuration and each mode's ordered placements. Run python3 -I -B independent.py with sibling proof folders present, or pass the two receipt paths explicitly.
+
+Modes 0 and 2 use a base vector oriented from the earlier base endpoint toward the later named endpoint; this equals the direction of the opposite base traversed in reverse boundary order. The ratio p/q therefore has the stated positive sign. In mode 3 the unit side 06 and diameter 16 give the projection (a-b)/2, with the sign of the orthogonal component determined by the oriented triple. The fourth-axis children share only the original outer length prefix; their newly computed distances overwrite the extension entries. An undecided child never rejects an outer box.
+
+The cold sanitizer build reproduced all four exact modes with the frozen ledger and no open rows. The hypotheses are exact-nine distances, nineteen points, nine strict hull vertices, seven diameter endpoints and exactly eight hull marks. The proof excludes three active marks in this scope, not the 272 four-active-mark candidates, any whole hull sector, or the whole conjecture.
