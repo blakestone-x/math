@@ -1,0 +1,109 @@
+"""Exactly seven diameter endpoints on a strict nonagon; nine or more marks."""
+from itertools import combinations
+from collections import Counter
+import sys
+
+H=range(9)
+edges=list(combinations(H,2))
+D9=[tuple((k+s*i)%9 for i in H) for k in H for s in (1,-1)]
+
+def show(E):return ''.join(str(i)+str(j) for i,j in sorted(E))
+def perm(E,v):
+    return tuple(sorted(tuple(sorted((v[i],v[j]))) for i,j in E))
+
+def diagonal(e,f,G,need):
+    if set(e)&set(f):return True
+    a,b,c,d=sorted(e+f)
+    diag={(a,c),(b,d)}
+    return e in diag or len(diag&G)>=need
+
+def graphs(G,tail):
+    A={i for e in G for i in e}
+    if len(A)==7 and tuple(sorted(G))==min(perm(G,v) for v in D9):
+        yield G,A
+    for k,e in enumerate(tail):
+        after=[f for f in tail[k+1:] if diagonal(e,f,set(),1)]
+        yield from graphs(G|{e},after)
+
+def marks(G):
+    cand=[e for e in edges if e not in G and all(diagonal(e,f,G,2) for f in G)]
+    auto=[v for v in D9 if perm(G,v)==tuple(sorted(G))]
+    for n in range(9,len(cand)+1):
+        for U in combinations(cand,n):
+            if not all(diagonal(e,f,G,1) for e,f in combinations(U,2)):continue
+            if U==min(perm(U,v) for v in auto):yield set(U)
+
+def decode(s,v):
+    return {tuple(sorted([v[int(i)],v[int(j)]])) for i,j in zip(s[::2],s[1::2])}
+
+def classify(G,A,M):
+    U={e for e in M if set(e)<=A}; T=set(H)-A
+    if len(U)>=6:return 'prior',()
+    assert len(M)==9
+    assert (tuple(sorted(T)) in M)==(len(U)==4)
+    k=lambda i,j:tuple(sorted((i,j)))
+    n=lambda i: {sum(f)-i for f in M if i in f}
+    data=[]
+    for t in sorted(T):
+        b,p=sorted(n(t)&A)
+        j=sorted(A); f=j[(sum(i<t for i in j)-1)%7]; q=j[sum(i<t for i in j)%7]
+        if j[(j.index(b)+1)%7]!=p:b,p=p,b
+        assert j[(j.index(b)+1)%7]==p
+        assert (t-b)%9>(p-b)%9
+        assert len({b,p,f,q})==4
+        assert k(b,f) in G and k(p,q) in G
+        c=int(k(b,q) in M)+int(k(p,f) in M)
+        data.append((c,b,p,f,q,t))
+    if data[0][1:3]==data[1][3:5] and data[0][0]==2:
+        assert data[1][1:3]==data[0][3:5] and data[1][0]==2
+        return 'opposed',data
+    choices=[]
+    for c,b,p,f,q,t in data:
+        if c!=2:continue
+        assert k(b,p) not in G|M and k(f,q) not in G|M
+        start=[b,p,f,q,t]
+        steps=[]
+        for _ in range(4):
+            pool=[]
+            for v in sorted(set(H)-set(start)):
+                hit=[j for j in start if k(v,j) in M|G]
+                if len(hit)>=2:pool.append((v,*hit[:2]))
+            if not pool:break
+            steps.append(min(pool))
+            start.append(min(pool)[0])
+        if len(steps)==4:choices.append((start[:5],steps))
+    if not choices:
+        if max(row[0] for row in data)<2:
+            assert data[0][1:3]==data[1][3:5] and data[1][1:3]==data[0][3:5]
+            assert data[0][0]==data[1][0]
+            return 'no-full'+str(data[0][0]),data
+        assert len(G)==4
+        return 'four',data
+    return 'solve',min(choices)
+
+active=[
+ ('0304141526','05131625'),
+ ('03041526','05141625'),
+ ('03041526','02051436')]
+modes=[]
+for G,A in graphs(set(),edges):
+ for M in marks(G):
+  kind,_=classify(G,A,M)
+  if kind!='no-full0':continue
+  if len(G)==6:
+   print('six diameters, not tested:',show(G),show(M))
+   continue
+  order=sorted(A)+sorted(set(H)-A)
+  g=perm(G,[order.index(i) for i in H])
+  m=perm(M,[order.index(i) for i in H])
+  mode=active.index((show(g),show([e for e in m if max(e)<7])))
+  if mode==2:
+   assert order==[0,1,3,4,5,6,8,2,7]
+   extra={(5,7),(6,7),(1,8),(2,8),(7,8)}
+  else:
+   assert order==[0,1,2,4,5,6,7,3,8]
+   extra={(0,7),(6,7),(2,8),(3,8),(7,8)}
+  assert set(e for e in m if max(e)>=7)==extra
+  print(mode,show(G),show(M))
+  modes.append(mode)
+assert sorted(modes)==[0,1,2]
