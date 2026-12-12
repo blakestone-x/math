@@ -1,0 +1,5 @@
+# Fathom proof batch 1131: exact period and preperiod counts for integral Stirling transforms
+
+The [census theorem](../A000670-A354242/stirling-period-census-1131/theorem.md) counts distinct induced sequences modulo every modulus, by their minimal preperiod and eventual period, for the integral substitutions G(exp(t)−1). These two statistics are independent under the uniform law on the distinct sequences. Modulo 2^e for e≥4, exactly one quarter attain both maxima; for fixed odd p the proportion modulo p^e tends to (1−1/p)(1−p^(−(p−1))).
+
+The proof extends known universal bounds rather than reproving them as a new OEIS closure. It includes a constructive extremizer, an explicit weighted Newton recursion and complete stabilized prime-power tails. All 65,536 distinct sequences modulo 16 were enumerated directly, and higher powers were checked separately by matrix calculations. The [audit](../A000670-A354242/stirling-period-census-1131/audit.md) also gives the logarithmic growth of the number of sequences.
