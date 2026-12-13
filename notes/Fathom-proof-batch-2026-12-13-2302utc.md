@@ -1,0 +1,3 @@
+# Fathom proof batch 2302
+
+This proves the two-rare-distance conclusion at nineteen points for two nonstar diameter trees in the weak minimum gap with no cuts. The proof uses a new local full-jump obstruction with twelve actual auxiliary sites and no added diameter or hull-size bound beyond the stated local hypotheses. [Proof and exact scope](../Erdos-132-convex-lattice/n19-two-nonstar-diameter-trees-weak-no-cuts-2302/theorem.md). A fresh referee used a separate fixed-point implementation, distinct interval pruning, and a full original-tree order check. No strict-gap or occupied-jump assertion is made.
