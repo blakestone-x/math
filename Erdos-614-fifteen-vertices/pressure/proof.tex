@@ -1,0 +1,248 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[margin=.95in,headheight=16pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{sea}{HTML}{00635D}
+\definecolor{ink}{HTML}{132F44}
+\definecolor{pale}{HTML}{E9F4F2}
+\hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Twelve-cycle failures and ten-cycles in dense subgraphs},pdfauthor={Blake Stone math project with OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Extremal graph theory}\enspace / \enspace Erd\H{o}s 614}
+\fancyhead[R]{\color{ink}\small 13 December 2026}
+\fancyfoot[L]{\small\color{ink}Blake Stone math project\enspace /\enspace AI-assisted proof proposal}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[2]{\par{\color{sea}\small\textsc{#1}}\par{\color{ink}\LARGE\bfseries #2\par}}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\large\bfseries #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\raggedbottom
+\newcommand{\dd}{\mathrm{d}}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\loss}{\mathcal L}
+\newcommand{\U}{\mathcal U}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\nb}{\mathsf P}
+\newcommand{\fr}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\cross}{J_{\times}}
+
+\begin{document}
+\head{Erd\H{o}s 614 \enspace / \enspace Fifteen vertices}{Twelve-cycle failures and ten-cycles in dense subgraphs}
+
+For \href{https://www.erdosproblems.com/forum/thread/614}{Erd\H{o}s Problem 614} at $k=13$, every fifteen vertices must induce maximum degree at least thirteen \cite{frs}. On that set complementary degrees sum to fourteen. Thus $g(n)=\binom n2-f(n,13)$ maximizes the edges in a simple graph on $n$ vertices with no fifteen-vertex subgraph of minimum degree at least two. Call such a graph admissible.
+
+Take an admissible graph of girth at least seven with mean degree $d\ge(n/2)^{1/5}$. In the split graph $H$ of Section 01, let $P_4$ count ordered four-edge paths and $C_2$ count clean ten-cycles with two heavy opposite pairs. Write
+\[
+ B=nd^4,\qquad q=1-4C_2/P_4 .
+\]
+A twelve-cycle passes the test of \cite{twelve} if every four-edge arc is good, as defined on the next page. It then meets twelve distinct type-two ten-cycles, and each of its five-edge segments is unique between its endpoints. Let $\eta$ be the fraction failing the test.
+
+\boxtext{\textbf{Theorem 1.} Uniformly as $n\to\infty$,
+\[
+ \eta\ \ge\ \frac{141}{25}d^{-1/3}-O(d^{-4/9}).
+\]
+The witness is a nongood arc. The theorem does not require two of the neighboring ten-cycles to coincide.}
+
+\sub{What near equality would force}
+Let $L\subseteq H$ be any subgraph retaining a fraction $s$ of the edges. Let $C_2(L\mid H)$ count the type-two cycles of $H$ with all edges in $L$. Multiplicities are measured in $H$ throughout.
+
+\boxtext{\textbf{Theorem 2.} If $q=o(1)$, then uniformly over $L$,
+\[
+ \frac{4 C_2(L\mid H)}{B}\ \ge\ \left(1-\sqrt{1-s^3}\right)^4-o(1).
+\]
+For any $q$, if $L$ contains no ten-cycle, then $s^3\le q+\sqrt{2q}+O(d^{-1/2})$.}
+
+Section 06 gives a finite obstruction outside this regime. Every finite bipartite core of girth at least twelve admits an extension with exactly the same twelve-cycles, all passing the test. The extension can change both order and degrees substantially.
+
+The bound in Theorem 1 tends to zero. A fixed positive lower fraction would improve the upper linear coefficient in $g(n)$. Its limsup interval remains $[2/5,11/20]$. These are AI-assisted proof proposals.
+
+\newpage
+\head{01 \enspace / \enspace Setup}{Arcs, branches and orientations}
+
+Split each original vertex into copies with incident edges partitioned into blocks of $\lceil4d\rceil$ and at most one smaller nonempty block. Keep one copy of each isolate. Each edge lifts once. Write $D_x$ for the degrees in $H$, $N$ for its order and $A_H$ for its adjacency matrix. From \cite[Sections 02--06]{lin} and \cite[Sections 01--03]{twelve},
+\begin{align*}
+ d&=(n/2)^{1/5}+O(1),\quad N=n+O(n/d),\quad \sum_x(D_x-d)^2=O(nd),\\
+ P_4&=B+O(B/\sqrt d),\qquad 24\,\#C_{12}(H)=Bd^3+O(Bd^3/\sqrt d).
+\end{align*}
+
+\lead{Vocabulary} Paths are simple. A four-edge path, called an arc, is clean if on no eight-cycle. A longer path or cycle is clean if all its arcs are. A branch is a clean five-edge path. A heavy pair has at least three branches. Let $C_j$ count clean ten-cycles with $j$ heavy opposite pairs and $J$ the other, nonclean ten-cycles, with $J=O(nd^3)$. For each ordered heavy pair, called a chart here, use its $m$ branches in that direction. Let $S=\sum m$.
+
+Two branches with the same ordered ends have disjoint interiors if distinct. Two six-edge complements of one arc must agree in the first or last edge. These assertions are proved on original labels in \cite[Section 03]{lin}. Consecutive positions modulo five cannot both be heavy on a clean ten-cycle, so $j\le2$. Mark the four arcs obtained by trimming an end edge of either half at each heavy position. The remaining arcs are free. Every heavy branch trim determines its extension uniquely, even given the trim up to reversal, by \cite[Section 01]{arc}. Every free arc is on just one clean ten-cycle. Call it good if this cycle has type two and it lies on no nonclean ten-cycle.
+
+\lead{Orientation} In each chart join two branches when their cycle is clean of type two. Write $i,o$ for in- and outdegrees, directing
+\[
+ A=(x,a,b,c,p,y)\ \longrightarrow\ A'=(x,u,v,w,z,y)
+ \quad\text{when the second heavy pair is }\{b,w\}.
+\]
+The other choice $\{v,c\}$ reverses the arrow. Reversing both branches reverses the arrow. The ordered free arc $(u,x,a,b,c)$ recovers this arrow. A type-two cycle contributes four arrows, bijectively giving its two free arcs in both directions. Let $E$ count arrows, $f$ the missing pairs in a chart and $F=\sum f$. By \cite[Section 01]{arc},
+\begin{align}
+ E&=4C_2,\qquad F\le2C_1+10J,\qquad \sum m^2=2(E+F)+S,\nonumber\\
+ Q&=P_4-E=qP_4\ \ge\ 12C_1+2S-20J .\label{def}
+\end{align}
+In particular $q\ge0$ by the arc injection. Also $\sum_{A\succ T} o(A)\le D_x$ for any three-edge prefix $T=(x,a,b,c)$, since the preceding vertex $u$ distinguishes the arcs.
+
+\newpage
+\head{02 \enspace / \enspace Large scores}{Keeping the branches with many outgoing arrows}
+
+Choose uniformly a twelve-cycle, a direction and a starting point. The probability that its first arc is nongood is $q+O(d^{-1/2})$. Indeed $E+O(J)$ ordered arcs are good and the uniform completion estimate of \cite[Section 03]{twelve} gives, for every family $\A$ of ordered arcs,
+\begin{equation}
+ \Pr(\text{first arc in }\A)=|\A|/P_4+O(d^{-1/2}).\label{uniform}
+\end{equation}
+Consequently $q-O(d^{-1/2})\le\eta\le12q+O(d^{-1/2})$. Put $t=(d+d^{2/3})^{1/3}$. For Theorem 1 we may assume $\eta\le6/t$, so
+\[
+ S+F=O(B/t),\quad E=B+O(B/t),\qquad \sum m^2=2B+O(B/t).
+\]
+We will need the leading constant even after discarding branches with $o<t^{1/3}$.
+
+\lead{Score inputs} Set $X=i/t$, $Y=o/t$, $\rho=100/47$, $\beta=7/17$ and define
+\[
+ G(x,y)=x\min(1,\sqrt y)-\min(1,x),\qquad
+ V=\sum_{A\text{ in the chart}}\frac{G(X,Y)+G(Y,X)}2.
+\]
+By \cite[Sections 03--06]{clip}, $\sum V\le S/(2t)+O(B/t^2)=O(B/t^2)$. For a complete chart with $a=m/t\in[1/2,100]$ that proof gives $V\ge\beta m(a-\rho)-O(a^2)$. Completing $f$ missing edges can increase $V$ by at most $f/t+a\sqrt{mf/t}$. We keep this cost before its final simplification there. Summed over this range it is
+\[
+ O(F/t+\sqrt{SF/t})=O(B/t^{3/2}).
+\]
+For $a<1/2$ the trivial bound $V\ge-\binom m2/t\ge\beta m(a-\rho)$ suffices.
+
+\lead{Large charts} If $a>100$, at most $2t+1+\sqrt{2f}$ vertices have $Y<1$, by counting edges within this set. The same holds for $X$. Using $G(X,Y)\ge X-1-a\mathbf1_{\{Y<1\}}$ in both directions gives
+\[
+ V\ge \frac{\binom m2-f}{t}-m-a(2t+1+\sqrt{2f})
+ \ge \beta m(a-\rho)-f/t-a\sqrt{2f}
+\]
+for large $t$, since $(1/2-\beta)100>5$. The last square-root costs sum to $O(\sqrt{BF}/t)=O(B/t^{3/2})$. Thus the missing edges cost $o(B/t)$ here, even though $F$ itself need not be $o(B/t)$.
+
+\newpage
+\head{03 \enspace / \enspace Twelve positions}{A packing of directed marks}
+
+For charts with $m<t^{2/3}$, use $V\ge-m^2/(2t)$ in the global upper bound on $\sum V$. The negative contribution costs at most $S/(2t^{1/3})$ and $\sum_{m<t^{2/3}}m^2\le t^{2/3}S$. Section 02 now gives
+\[
+ \beta\left(2B/t-\rho\sum_{m\ge t^{2/3}}m\right)\le O(B/t^{4/3}).
+\]
+There are $O(S/t^{2/3})=O(B/t^{5/3})$ remaining charts. In each at most $2t^{1/3}+1+\sqrt{2f}$ branches have $o<t^{1/3}$. Cauchy--Schwarz bounds the total removed by $O(B/t^{4/3})$.
+
+\lead{Directed marks} Take the first four edges of each remaining branch with $o\ge t^{1/3}$ in its given direction. This family $\mathcal M$ has
+\[
+ |\mathcal M|\ge (2/\rho)B/t-O(B/t^{4/3}).
+\]
+Trim uniqueness gives no repeats, no overlap with its reverse family and no good arcs in either. On the random directed twelve-cycle use $+$ for membership in $\mathcal M$ and $-$ for the reverse. A marked position forces failure.
+
+\lead{Nearby positions} Except on an event of probability $O(t^{-4/3})$, two marks separated by one, two or three forward steps can occur only in order $+,-$. First bound pairs where the second mark is $+$. Fix the first arc in $O(B/t)$ ways and extend through seven steps. Of the three additional steps the one completing the second arc has $O(d/t^{1/3})$ choices by the prefix bound in Section 01. The other two have $O(d^2)$ choices together.
+
+Allow one closing five-path per seven-path. The entire excess costs $O(Bd^3/\sqrt d)$ by \cite[Section 03]{twelve}. Indeed for the matrix $R$ of five-path counts minus the indicator of branch existence, $R\ge0$ and the bound there is $\sum_{x,z} A_H^7(x,z)R(z,x)=O(nd^{13/2})$. Divide by $24\,\#C_{12}(H)$. Reversing direction handles a first mark $-$, and a bounded union suffices.
+
+\lead{Spacing} Among the cyclic gaps between $r\ge2$ marks, a gap of at most three cannot be followed by another such gap because their shared mark would need both signs. Thus $12\ge 5r/2$ and $r\le4$ off the exceptional event. By \eqref{uniform},
+\[
+ 4\eta+O(t^{-4/3})\ \ge\ \mathbb E r
+ =24|\mathcal M|/P_4+O(d^{-1/2})\ \ge\ \frac{48}{\rho t}-O(t^{-4/3}).
+\]
+Since $12/\rho=141/25$, this proves Theorem 1.
+
+\newpage
+\head{04 \enspace / \enspace A subgraph test}{Two prefixes force an entire branch}
+
+Fix $L\subseteq H$ retaining an edge fraction $s$. Include isolated copies to give it $N$ vertices. In each ordered chart let $k$ count branches whose first three edges lie in $L$, and let $l$ count those wholly in $L$. Let $G_L$ be the number of arrows with the tail among the $k$ branches.
+
+\lead{A uniform input} The ordered three-edge paths in $L$ number at least $s^3nd^3-O(nd^2)$. Indeed the number of three-step walks is at least $N(snd/N)^3$, by the stationary walk and Jensen argument in \cite[Section 06]{lin} applied to $L$, with two internal vertices. The zero-edge case is immediate. There are $O(nd^2)$ walks with reversals by the degree bound.
+
+Prepend an edge of $H$ to any such path starting at $x$ in $D_x-1$ ways, using girth. Replacing this count by $d$ costs at most
+\[
+ O(d^3)\sum_x (1+|D_x-d|)=O(B/\sqrt d).
+\]
+Of the resulting ordered arcs, at most $Q$ are outside the free-arc injection in Section 01. The last three edges of every arc in that injection give the prefix of the tail. Hence
+\begin{equation}
+ G_L\ge s^3 B-Q-O(B/\sqrt d).\label{ret}
+\end{equation}
+
+\sub{An involution of arrows}
+Given the arrow $A\to A'$ of Section 01, pass to the second heavy pair and use the arrow
+\[
+ (b,a,x,u,v,w)\ \longrightarrow\ (b,c,p,y,z,w).
+\]
+Its second heavy pair is $\{x,y\}$, so the same operation returns $A\to A'$. When both original prefixes survive, the new tail survives in full. It uses two edges from the first prefix and three from the second. No condition on either original suffix is needed.
+
+At least $\sum\binom{k}{2}-F$ arrows have both prefixes surviving. By reversal, the outgoing sum on fully surviving branches equals the incoming sum on them. Their sum together is at most $\sum l(m-1)$. Also within any chart at most $\binom m2-\binom{m-k}2$ arrows start in the prefix set. We conclude
+\begin{align}
+ \sum\binom{k}{2}-F &\le \tfrac12\sum l(m-1),\label{pass}\\
+ G_L&\le \sum \left(mk-\tfrac12 k^2\right),\qquad
+ 4C_2(L\mid H)\ \ge\ \sum\binom l2-F.\label{end}
+\end{align}
+For the last inequality, every arrow between two fully surviving branches has its whole cycle in $L$. Every such cycle supplies its four arrows.
+
+\newpage
+\head{05 \enspace / \enspace Consequences}{A bound for every edge density}
+
+Suppose first that $q=o(1)$. Write $2T=\sum m^2$, so $T=B+o(B)$ and $S+F=o(B)$ by \eqref{def}. Define
+\[
+ X=\frac{\sum mk}{2T},\qquad Y=\frac{\sum ml}{2T},\qquad 0\le Y\le X\le1.
+\]
+Cauchy--Schwarz gives $\sum k^2\ge2TX^2$ and $\sum l^2\ge2TY^2$. Equations \eqref{ret}--\eqref{end} now give, successively,
+\[
+ s^3\le 2X-X^2+o(1),\qquad X^2\le Y+o(1),\qquad
+ Y^2\le 4C_2(L\mid H)/B+o(1).
+\]
+All errors are independent of the choice of $L$. Inverting the first bound on $[0,1]$ by uniform continuity gives the first assertion of Theorem 2.
+
+\lead{Few ten-cycles} Allow arbitrary $q$ and write $Z$ for the number of ten-cycles in $L$, including nonclean ones. Put $M=\sum m^2\le2P_4+40J$ by \eqref{def}. Every pair of fully surviving branches gives a ten-cycle, counted in at most ten ordered charts. Thus $\sum l(l-1)\le20Z$. Bounding $(l-1)_+^2$ by $l(l-1)$ gives
+\begin{align*}
+ \sum l(m-1)&\le S+\sqrt{20MZ},\\
+ \sum k^2&\le 2F+2S+\sqrt{20MZ}\ \le\ Q+40J+\sqrt{20MZ}.
+\end{align*}
+The second line uses \eqref{pass} and $\sum k\le S$. Since $G_L\le\sqrt{M\sum k^2}$, using $J=O(B/d)$, $Z=O(B)$ by the arc count in \cite[Section 01]{arc}, and \eqref{ret} gives
+\[
+ s^3\ \le\ q+\sqrt{2q+4\sqrt{10Z/P_4}}+O(d^{-1/2}).
+\]
+This finishes Theorem 2 on setting $Z=0$. In particular a ten-cycle-free subgraph has edge fraction $O(q^{1/6}+d^{-1/6})$.
+
+\boxtext{\textbf{A sufficient condition for a linear saving.} If every split graph under consideration has a subgraph of edge fraction at least a fixed $s_0>0$ with $o(nd^4)$ ten-cycles, then
+\[
+ \limsup_{n\to\infty}\frac{g(n)-(n/2)^{6/5}}n
+ \ \le\ \frac{11}{20}-\frac{1+s_0^3-\sqrt{1+2s_0^3}}{12}.
+\]}
+
+Indeed $q\ge 1+s_0^3-\sqrt{1+2s_0^3}-o(1)$ by inversion. Substitute $4C_2=(1-q)P_4$ in the linear implication of \cite[Section 09]{arc}, which includes the reduction to girth seven. The same inversion lower bounds $\eta$ up to $o(1)$ by \eqref{uniform}. The required uniform extraction remains open here.
+
+\newpage
+\head{06 \enspace / \enspace A finite construction}{Preserving a prescribed family of twelve-cycles}
+
+\boxtext{\textbf{Theorem 3.} Let $K$ be any finite bipartite graph of girth at least twelve, and $m\ge3$ an integer. It is an induced subgraph of a finite admissible bipartite graph of girth at least ten in which every ten-cycle is of type two, every heavy multiplicity is $m$, every four-edge path of $K$ is good, and the twelve-cycles are exactly those of $K$.}
+
+\lead{The template has no twelve-cycle} Take a finite template $F_m$ from the finite graph theorem of \cite[Sections 02--06]{arc}. We use its proof, in particular the local injective lift of connected subgraphs on at most $4m+6$ vertices into a tree of charts. Here a chart means two poles with $m$ disjoint-interior five-edge paths, now taken without orientation. The tree starts with one chart and attaches each next chart along a ten-cycle. That cycle previously had one heavy pair. The new poles are at a position two apart modulo five from it. The attachment adds $m-2$ five-paths with fresh interiors. The earlier proof gives girth ten and these statements about heavy positions at each finite step.
+
+One chart has no twelve-cycle. A first twelve-cycle in the tree must use just one fresh path, since using two closes a ten-cycle. Thus the old graph has a seven-path between the new poles. It must meet both old five-paths internally, or it would already give a twelve-cycle with one of them. Every internal meeting with a five-path forces prefix or suffix agreement, since the two lengths total twelve and girth is ten. Hence the seven-path follows one old half for $a\ge1$ edges and the other at its end for $b\ge1$ edges. The intervening path has interior off the cycle, taking maximal such segments.
+
+It closes cycles of lengths $12-2a$ and $12-2b$ with the two old arcs, forcing $a=b=1$. The middle five-path now supplies a third branch at a position adjacent to the new pole position. This differs from the unique old heavy position, a contradiction. Thus no twelve-cycle exists in the tree, and the injective lift excludes one in $F_m$.
+
+\lead{Gluing} For each unoriented arc of $K$ take a fresh copy of $F_m$, identifying a free arc of that copy with the given arc. Choose the bipartition consistently. Each identified path is induced by girth. No new edge joins two old vertices. A simple cycle using edges off the shared path on both sides needs a detour on each side between distinct vertices of that path. Each detour has length at least six by girth. Thus no new mixed cycle of length less than twelve occurs. At length twelve the two detours must each join the ends of the shared arc. But that would put the arc on an old ten-cycle.
+
+\newpage
+\head{07 \enspace / \enspace Scope}{Which information the construction preserves}
+
+By induction all prior ten-cycles are contained in earlier copies. Such a copy meets $K$ in just its own arc, so none contains the new arc. This excludes the proposed mixed twelve-cycle. Consequently every ten-cycle belongs to one copy and every twelve-cycle belongs to $K$.
+
+A five-path on a ten-cycle has as many other branches at its ends as ten-cycles through it, by girth ten. Distinct copies share at most three edges, so multiplicities on these cycles do not change. Every heavy pair is seen on a cycle. Likewise two ten-cycles sharing a four-edge path belong to one copy. In particular their complementary six-paths share a first or last edge when oriented alike. The bipartite girth-ten criterion of \cite[Section 09]{twelve} now gives admissibility. Every core arc is free on its designated cycle and is good. This proves Theorem 3, including the vacuous case of a core without four-edge paths.
+
+\lead{What this rules out} One may take an entire generalized hexagon incidence graph as $K$ \cite{ben}. The construction preserves all overlaps of its twelve-cycles and their completion counts at each core arc. Different unoriented core arcs even have distinct designated neighbors. Thus no restriction based solely on the geometry of those cycles and the demanded existence and distinctness of their type-two neighbors can yield a failure fraction for these cores.
+
+\lead{Size cost} With $k$ unoriented core arcs the extension has $|V(K)|+k(|V(F_m)|-5)$ vertices and $|E(K)|+k(|E(F_m)|-4)$ edges. At fixed $m$ the mean degree stays bounded along regular cores of growing degree. Theorem 3 therefore supplies no example at the density of Theorems 1 and 2. No infinite graph or limiting quotient is used as a finite witness.
+
+\lead{Next question} Does the finite order $n\sim2d^5$ force a subgraph retaining a fixed positive edge fraction with $o(nd^4)$ ten-cycles? Section 05 quantifies the resulting improvement. No such extraction or claim of priority is made here.
+
+\begingroup\footnotesize\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{frs} R. Faudree, C. Rousseau and R. Schelp, \emph{Problems in graph theory from Memphis}, in \emph{The Mathematics of Paul Erd\H{o}s II}, pp.\ 7--26. See the \href{https://mathweb.ucsd.edu/~erdosproblems/erdos/newproblems/SparseInducedSubgraphs.html}{UCSD archive} and \href{https://www.erdosproblems.com/forum/thread/614}{Problem 614}.
+\bibitem{lin} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/0b75f9369cc8531149a7b925a4ff241bd64ee208/Erdos-614-fifteen-vertices/linear-error/proof.tex}{The linear correction for fifteen-vertex windows}, Sections 02--06.
+\bibitem{clip} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/a8fc0d2beaa279e537f4b2d7a5397c5acebe0a6c/Erdos-614-fifteen-vertices/clipped-scores/proof.tex}{Clipping tournament scores at paired prefixes}, Sections 02--07.
+\bibitem{arc} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/969d2ac827ff4fbfc3f144afca7caa620df391bc/Erdos-614-fifteen-vertices/arc-frontier/proof.tex}{A sharp arc bound for fifteen-vertex windows}, Sections 01--06 and 09.
+\bibitem{twelve} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/0fbdab876129d9a1d684cb19725d36f08a074689/Erdos-614-fifteen-vertices/twelve-cycles/proof.tex}{Twelve-cycle completions and global endpoints}, Sections 01--04 and 09.
+\bibitem{ben} C. T. Benson, \href{https://doi.org/10.4153/CJM-1966-109-8}{Minimal regular graphs of girths eight and twelve}, \emph{Canad. J. Math.} \textbf{18} (1966), 1091--1094, Theorem 2.
+\end{thebibliography}
+\endgroup
+\end{document}

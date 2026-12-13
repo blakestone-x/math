@@ -1,0 +1,421 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,fancyhdr,xcolor,booktabs}
+\usepackage[margin=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Cutoff exchanges in A369303}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace OEIS A369303}
+\fancyhead[R]{\color{ink}\small 13 December 2026}
+\fancyfoot[L]{\color{ink}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\head}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{4pt}}
+\newcommand{\lead}{\operatorname{lead}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\prevproof}{\href{https://github.com/blakestone-x/math/blob/main/A369303/symbolic/proof.tex}{symbolic queue proof}}
+\raggedbottom
+\begin{document}
+\head{Two competing pair requests in A369303}
+Scott R. Shannon's \href{https://oeis.org/A369303}{A369303} starts at
+$1,2$. Each later output is the least unused positive integer containing
+the decimal representation of
+\[
+               10(a(n-2)\bmod 10)+\lead(a(n-1)).
+\]
+Here $\lead$ means the first digit. With current leading digit $d$, call
+the final digit of the older output the selector. Selector $r>0$
+requests the word $rd$, and zero requests the single digit $d$.
+
+\sub{Theorem. The first exchanges and a longer continuation}
+Use the eight exact restarts from the project's
+\href{https://github.com/blakestone-x/math/blob/main/A369303/groups/proof.tex}{grouped-request proof},
+page seven. Count time from each restart, with its next step numbered
+one. For each of the two exceptional selectors keep the last answer to
+that selector. Their order first reverses at the times in the table
+on page two. In all eight cases the new larger answer matches
+\emph{both} requests.
+
+In trial eight, use offsets from $E$ as defined on page two.
+Request 57 first passes 87 on step
+\[
+                     80{,}628{,}540{,}788.
+\]
+The answer has offset $88{,}738{,}379{,}557$, while the last answer to
+87 has offset $88{,}738{,}379{,}530$. In total there are
+\textbf{76,656 exchanges} before any of the eight other selectors
+first takes a 57 or 87 match after this restart. That first contact
+occurs on step $580{,}269{,}415{,}916$ and answers request 67.
+
+\sub{Method and status}
+The proof uses decimal prefix counts and a lag-two recurrence on three
+ordered lists. At each exchange we repartition the lists, preserving
+the used set exactly. After contact, two different ways to group lists
+give further long jumps. The final state on the last page uses a
+single cutoff above a completely occupied interval.
+
+This is a finite computation with a mathematical certificate, conditional
+on the earlier restarts. The \prevproof{} relates the eight trials to the
+eventual leading-8 bit. \textbf{The value of that bit remains open.}
+These are AI-assisted proof proposals for review.
+
+\newpage
+\head{Initial data and first exchanges}
+Put $B_q=q10^{31}$ and $d=q-1$ if $q>1$, or $d=9$ if $q=1$.
+The earlier proof gives an integer $E$ for each trial. For clarity,
+if $F_d$ is the 16-digit marker there, take
+\[
+ X=B_q-10^{28}+(F_d+1)10^{12},
+ \qquad E=(\lfloor X/10^{14}\rfloor+1)10^{14}.
+\]
+In trial eight $F_7=7677471727375787$.
+Earlier unused values below $E$ lack $d$ and stay inaccessible while
+the latest output leads with $d$. At restart the two outputs are
+$E-2,E-1$. The only occupied values at least $E$ are the first $K$
+matches of $8d$ there.
+
+Write $x$ for the offset of $E+x$, $0\le x<10^{14}$.
+The common prefix guarantees leading digit $d$ and every possible
+request ending in $d$ except $8d,sd$, where $s=7$ in the first
+six trials and $5$ in the other two. The virtual tests use the padded 14-digit offset. Below $10^{13}$
+its initial zero prevents a match across the join, even though the
+trial-eight prefix ends in 8. All final occupied sets lie below this
+limit, hence so do all earlier choices. At each choice all smaller
+contenders agree with the virtual tests.
+\begin{center}
+\small
+\begin{tabular}{crrrr}
+\toprule
+$q$ & $K$ & Step & Previous $8d$ & New $sd$\\
+\midrule
+1 &388599514&59660409754&72899204637&72899204679\\
+2 &620095980&80136951885&88194702122&88194702171\\
+3 &595784767&76350447677&84162829665&84162829672\\
+4 &571628724&76251360341&83976259664&83976259673\\
+5 &559684162&76996637793&84960234402&84960234474\\
+6 &556941207&77740563864&85953410747&85953410750\\
+7 &556699505&80562273724&88638675256&88638675356\\
+8 &556697791&80628540788&88738379530&88738379557\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Meaning of a cutoff}
+The last two columns give offsets of actual answers. At restart the
+last $8d$ answer is the $K$th match. The $sd$ answer is still below
+$E$, so use $-1$ until its first answer in the grid.
+
+For computation we use three separate list cutoffs for occupancy.
+These need not be the actual last answers. In trial seven, for instance,
+the old leading cutoff itself matches both pairs. The disjoint list
+for the old leader after repartition ends one place earlier. Confusing
+the two cutoffs would change the reported exchange.
+
+\newpage
+\head{Repartition at an exchange}
+Within a phase write $r$ for the leading selector and $s$ for the other.
+Here $r,s,d$ are distinct nonzero digits. In increasing order of offset
+define three lists, called tapes.
+\[
+ \begin{array}{ll}
+ A&\text{all matches of }rd,\\
+ B&\text{all matches of }sd\text{ that miss }rd,\\
+ C&\text{all remaining positions.}
+ \end{array}
+\]
+Write $A(x),B(x),C(x)$ for their lengths strictly below $x$.
+At time $t$ the occupied set consists of prefixes of respective lengths
+$a,b,c$, with $a+b+c=K+t$. Denote their last positions by
+$u,v,w$, using $-1$ for an empty prefix. At phase start $u\ge v,w$.
+
+\sub{Ordinary continuation}
+Until an event, $r$ takes the next $A$, $s$ takes the next $B$
+and each ordinary selector takes the next $C$.
+Indeed $r$ sees exactly tape $A$. If the next $B$ lies below $u$,
+all shared matches through it are already taken.
+An ordinary selector sees every position, hence chooses the least
+of the three next entries. A choice from $A$ or $B$ by an ordinary
+selector is a contact. A choice by $s$ above $u$ is an exchange.
+
+At an exchange all $B$ entries through $u$ have appeared.
+Every used exceptional match lies at or below $u$ by the order
+of the two exceptional list cutoffs. Ordinary choices on $C$ cannot
+change this fact. The new answer $z$
+is the first $sd$ match above $u$, including shared matches.
+Swap the two labels. The new leading list ends at $z$, the other
+exceptional list contains exactly its positions through $u$, and the
+third list stays the same. This proves preservation of all identities.
+
+\sub{Common stretches}
+If the union of both match sets is exhausted through $u$ and both
+pairs match each of the next several positions, each exceptional
+selector takes the next such position while ordinary choices remain
+below $u$. Each change of selector in this exceptional subsequence
+reverses the order. The code replays these stretches directly through
+the first contact, checking the ordinary answers individually.
+
+\newpage
+\head{A bound on the first possible event}
+Let $N_i$ count occupied positions ending in $i$ on the three prefixes,
+and let $p_i$ count the two pending selectors equal to $i$. Within a
+phase the following are constant up to the step before its event:
+\[
+             I=a+p_r-N_r,\qquad J=b+p_s-N_s.
+\]
+Each selection of a tape consumes its pending selector, and each
+answer supplies a new selector. Put $k=I-J$. In each aligned ten the
+positions ending in $r$ and $s$ belong to the same tape, since neither
+can complete a pair ending in $d$. Each tape prefix therefore contributes
+at most one to $|N_r-N_s|$, and
+\[
+                           |a-b-k|\le 5.                     \tag{1}
+\]
+
+\sub{Three prefix tests}
+For the following search let $u,v,w$ be the cuts at its start.
+Write $S(x)$ for the count of endings $s$ in $[0,x)$ and $S_A(i)$
+for the count on the first $i$ entries of $A$. Use the scores
+\[
+ P=A-B,\quad Q=B-S,\quad R(x)=Q(x)+S_A(A(x)).
+\]
+Take the least $x$ satisfying any of the following, or the grid length
+if none exists:
+\[
+\begin{array}{rll}
+ x>u & P(x)\ge k-5,\\
+ x>u & Q(x)\ge J-2,\\
+ \max(v,w)<x\le u & R(x)\ge J+S_A(a_{\rm start})-2.
+\end{array}                                                   \tag{2}
+\]
+Just before the next event, the $B$ rank is at least $B(x)$, provided
+the next entries of all tapes still exist.
+
+At an exchange take $y$ to be the next $B$ position, possibly above
+the actual new answer. Then $B(y)=b$ and $A(y)\ge a$, with ranks
+taken just before exchange. This proves the first test by (1).
+At a contact let $y$ be the actual answer. All smaller positions are
+used. Every earlier $C$ selection took the ordinary least remaining
+offset, so all positions through $w$ are occupied and $y>w$. We have $b=B(y)$: if $y$ is on $B$ this follows by order,
+and if it is on $A$ the current $B$ cutoff is below the current
+$A$ cutoff, hence below $y$. Thus $N_s\ge S(y)$ and
+$b=J+N_s-p_s$. If $y\le u$, count in addition the already used
+$A$ positions above $y$. This gives precisely the last two tests.
+Monotonicity of $B$ proves the assertion.
+
+\newpage
+\head{Certifying a long jump}
+\sub{A safe time bound}
+Put $b_*=B(x)$ from (2). If the current $b$ is smaller, consider
+the first time with $b=b_*$. There is no event before we get there.
+Let $S_B,S_C$ count endings in $s$ on the respective tape prefixes.
+At that time, by (1) and $p_s\ge0$,
+\[
+ S_C(c)\ge b_*-J-S_A(b_*+k+5)-S_B(b_*).
+\]
+Find the least nonnegative $c_*$ satisfying this by binary search.
+A strict lower bound for that time is
+\[
+                     T=2b_*+k-5+c_*-K-1.
+\]
+This also gives safety if the target rank is never reached.
+The program checks $T+K$ is smaller than the length of each tape
+before using a jump. Thus tape exhaustion cannot interfere with the
+argument through $T$. If $b_*$ is already reached or $T$ too small,
+use direct steps, repeating (2) as needed.
+
+\sub{The lag of two}
+Suppose the phase continues normally through $j+2$. Both selectors
+pending at $j$ are used by then, so
+\[
+ a_{j+2}=I+N_r(a_j,b_j,c_j),\qquad
+ b_{j+2}=J+N_s(a_j,b_j,c_j),\qquad c_j=K+j-a_j-b_j.            \tag{3}
+\]
+At any desired time $t\le T$ start 64 steps earlier with the trivial
+intervals for $a,b$ from the phase start, each increasing by at most
+one per step. Given current intervals, get a containing interval for
+$c$ by subtraction, keeping at least its initial count. The functions
+$N_i$ are nondecreasing in all three arguments. Evaluate (3) at lower
+and upper corners of the box. Iterate 32 times.
+
+Use the answer only if both final intervals are singletons. Recover
+the states at $t-2,t-1,t$ this way. The changed coordinate at each of
+the last two steps specifies the tape, and its new rank recovers the
+answer itself. One may try a slightly earlier $t$ if necessary. Every
+jump in the transcript passes the singleton checks. No uniform bound
+on convergence for arbitrary data is assumed.
+
+\newpage
+\head{When ordinary selectors catch up}
+At the first contact of trial eight the orientation is $r=8,s=5$.
+Immediately before it the ranks and the last two offsets are
+\[
+\begin{aligned}
+ (a,b,c)&=(60115150800,56415845530,464295117376),\\
+ (\text{older},\text{newer})&=(626437599876,569999999999).
+\end{aligned}
+\]
+The next selector 6 takes offset $575466070200$ from $B$.
+Every position from this answer up to $580000000000$ exclusive
+contains 57. The next unconsumed $C$ is precisely that upper limit.
+We can group all selectors other than 8 while this supply lasts.
+
+\sub{A general test for such a batch}
+At a contact taking $B$, let $h$ be the first unused $C$ position.
+Put $b_*=B(h)$, $c=C(h)$. Until the $B$ prefix has length $b_*$,
+try to assign $r$ to $A$ and all other selectors to $B$.
+This rule is valid if all $A$ through $h-1$ are already used.
+Otherwise we verify
+\[
+        D(y)=A(y)-\#\{0\le z<y:z\bmod10=r\}<I-2
+                \quad(u_{\rm start}<y<h).                    \tag{4}
+\]
+Indeed suppose the next unused $A$ position $y$ comes before the
+next $B$ while $b<b_*$. Every earlier position is used and
+$a=A(y)$. As long as the proposed assignment has held,
+$I=a+p_r-N_r$. Thus $D(y)\ge I-2$, a contradiction.
+The next $B$ therefore precedes both other tapes, and is the
+correct answer for $s$ as well as for an ordinary selector.
+
+\sub{Time of exhaustion}
+With $c$ frozen, write $p_r(a,b)=I+N_r(a,b,c)-a$. At $b=b_*$
+take the least $a_*\ge a_{\rm start}$ with $p_r(a_*,b_*)\le2$,
+using monotonicity in $a$. Jump no later than $a_*+b_*+c-K-1$.
+Apply (3) just to $a$, taking $b=K+j-c-a$ and intersecting its bounds
+with $[b_{\rm start},b_*]$. Finish directly. The program verifies that
+all positions below $h$ are used and only $A$ extends beyond.
+The first such batch ends at step $584805404053$.
+
+\newpage
+\head{Jumping through shared matches}
+There is a second way to group. Suppose after an exchange every
+exceptional match through $u$ has appeared, with no later occupied
+offset and $w\le u$. Assume the positions $(u,h]$ all match both pairs.
+Both exceptional selectors can now use $A$, while the ordinary ones
+continue on $C$. We need to exclude the possibility of $C$ catching
+up first.
+
+Let $a_*=a_{\rm start}+h-u$, $U=C(u+1)$ and keep $b$ frozen.
+Write $L_i(n)$ for the count of endings in $\{r,s\}$ among the first
+$n$ positions of tape $i$. During the proposed grouping
+\[
+ p_r+p_s=F+L_A(a)+L_C(c)-a,\qquad
+ F=I+J-b+L_B(b).
+\]
+This follows by adding the two initial balance equations and tracking
+the combined selector count from then on. Define
+$V=a_*-F-L_A(a_*)$. The test for the jump is
+\[
+                             L_C(U)>V+2.
+\]
+The pending count would exceed two at $c=U$ for any $a\le a_*$,
+since $L_A(a)-a$ is nonincreasing. Hence ordinary choices still take
+earlier entries through the last shared selection.
+
+\sub{A two-list reduction}
+At $a=a_*$ the rank $c$ is at least the first $c_*$ with
+$L_C(c_*)\ge V$. Jump no later than $a_*+b+c_*-K-1$.
+The lag equation is
+\[
+              a_{j+2}=F+L_A(a_j)+L_C(K+j-b-a_j).
+\]
+The same interval test applies, with $a$ between its initial value
+and $a_*$, and $c$ between its initial value and $U$. Finish directly
+to learn which selector took $h$. Make it the leader and repartition
+all exceptional matches through $h$.
+
+After the first contact we use this jump for common runs longer than
+$10^5$. Two such runs occur. The longer starts at offset
+$8705702738290$ and ends at $8705799999999$. The grouped evaluation
+accounts for $478365442$ outputs including three final direct steps.
+The number of exchanges inside these two runs is not asserted.
+
+\newpage
+\head{Decimal arithmetic and diagnostics}
+For each grid prefix remember whether each pair has appeared, and
+the previous digit. On appending digit $i$ each hit persists, and a
+new hit can occur for $i=d$ with the corresponding previous digit.
+Thus a complete block with $j$ free digits is a concatenation of ten
+blocks with $j-1$ free digits. On each tape store length and the counts
+ending in $r,s$. These counts add. To obtain rank at a limit, sum full
+children before the branch containing the limit. Selection of the
+position of a given tape rank descends by subtracting full child counts.
+
+\sub{All extrema, including after hits}
+For each of $P,Q,R,D$ from (2) and (4), summarize its increments
+by the total and maximum prefix, suffix and subinterval sums. Empty
+intervals are allowed. For consecutive summaries $(z,p,s,h)$ and
+$(z',p',s',h')$ use
+\[
+ (z+z',\ \max(p,z+p'),\ \max(s',s+z'),\
+                         \max(h,h',s+p')).
+\]
+Every interval meeting both pieces splits at the join. The code
+builds all four statistics from unit leaves even after one or both
+pairs have matched. To search for the first large prefix, subtract
+each preceding child's total from the threshold. Bypass a child if
+its maximum prefix falls short. A leaf at $x$ tests the prefix
+strictly before $x$. Only prefix maxima are needed in these searches.
+
+\sub{Tests against direct enumeration}
+The separate program \texttt{check.py} compares 12,096 score tuples
+on aligned hundreds for all 504 ordered triples of distinct nonzero
+digits. It checks 4,248 rank and selection results. A literal
+simulation using decimal strings, separate match lists and a set of
+occupied positions tests 72 complete occupied sets, including 33
+exchange cases and 14 contacts. The other cases stop at 20,000 steps.
+It checks 444 event bounds and 575 endpoints isolated by (3).
+
+These tests are diagnostics. The large computations use the certified
+bounds and exact integer operations in \texttt{trial.py},
+\texttt{engine.py}, \texttt{drain.py} and \texttt{common.py}.
+
+\newpage
+\head{The final restart and what remains}
+In the eighth computation the number of exchanges before the first
+contact is the sum of 237 individual exchanges and 76,419 inside
+directly replayed common stretches. No event can be hidden inside
+a jump from (2). There are 225 such jumps before first contact.
+That part of the computation checks 479,571 choices individually,
+including the contact itself.
+
+From the contact onward there are 91 batches from page six. The
+batch endpoints and two common jumps are listed in
+\texttt{trials.txt}. In particular batch 57 ends with all offsets below
+$5800000000000$ used, plus $7539513228$ hits of 87 through offset
+$5871433073720$. In batch 91 the roles are reversed.
+
+\sub{A single extra cutoff again}
+After exactly
+\[
+                     8{,}801{,}254{,}211{,}200
+\]
+new answers from the eighth restart, put $H=8{,}800{,}000{,}000{,}000$
+and $Z=8{,}820{,}834{,}573{,}389$. The last two answers are
+$E+H-2,E+H-1$. The occupied offsets from $E$ onward are exactly
+\[
+ [0,H)\ \cup\ \{x:H\le x\le Z,\ x\text{ contains }57\}.
+\]
+The second set has $1{,}810{,}908{,}991$ members. Subtracting the
+initial $556{,}697{,}791$ occupied offsets gives the stated time.
+All earlier inaccessible holes are unchanged.
+Including the first seven trials through their first exchanges gives
+$9{,}328{,}952{,}856{,}238$ additional greedy outputs in total.
+
+\sub{Limitations}
+The scope ends inside the first region with two exceptional pairs.
+The earlier
+\href{https://github.com/blakestone-x/math/blob/main/A369303/stabilization/proof.tex}{stabilization argument}
+makes the eventual leading-8 bit one exactly when the final trial
+leaves no earlier holes at its prescribed stop. These initial
+segments do not reach that test. Neither a polynomial bound for
+the whole computation nor external verification is claimed.
+
+The next question is whether repeated batches can be evaluated
+together by a forced reset, with special attention to the first
+ordinary contact at which (4) fails. A continuation must incorporate
+the actual prefix digit at the join once it can complete a pair.
+\end{document}

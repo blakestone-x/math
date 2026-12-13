@@ -1,0 +1,575 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={The tenth greedy term at every order},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Number theory}
+\fancyhead[R]{\color{dim}\small 13 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+
+\newcommand{\g}{\gamma}
+\begin{document}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\Sset}{\{1,5,11,15,21\}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ten}{\gamma_{10}}
+\newcommand{\oneS}{\{0,4,10,14,20\}}
+\newcommand{\tr}{\mathsf T}
+\sect{Greedy $B_h$-sets \enspace / \enspace Finite classification}{The tenth greedy term at every order}
+Start with zero and append the least larger integer preserving uniqueness
+of sums of $h$ members up to reordering, with repetition allowed. Denote
+the $j$th positive term by $\gamma_j(h)$. For $W=\gamma_9(h)$ call
+$W<x<\ten(h)$ a skip. Its cost is the least number of uncancelled
+copies of $x$ in a collision.
+
+\boxtext{\textbf{Theorem.} Exactly two skips over all orders require more
+than two copies. Both require three. They are
+\[
+ (h,x)=(5,21506),\qquad (21,3048576791).
+\]
+For every $h\ge1$ the tenth term equals the quasipolynomial continuation
+$F(h)$ of [T], with the 7\,397 substitutions in \texttt{exceptions.txt}.
+The corrected formula $A(h)$ on page 2 gives the exact value from
+$h=2654$. This threshold is sharp for $A$.}
+
+\sub{Four different cutoffs}
+\begin{center}
+\begin{tabular}{rl}
+\toprule
+First permanent order & Property\\
+\midrule
+$2654$ & $A(h)=\ten(h)$ using actual preceding relations\\
+$8024$ & $F(h)\le\ten(h)$\\
+$11\,395$ & The eventual sign rule holds for the step at $h$\\
+$23\,324$ & $F(h)=\ten(h)$ as proved in [T]\\
+\bottomrule
+\end{tabular}
+\end{center}
+At order $2653$, the corrected formula predicts
+$18251522204459726075749983573$, below the actual
+$18251546309734693400355480924$. The formula $A$ reuses earlier
+greedy answers. The least possible onset of a quasipolynomial
+remains $23\,324$, and its least period remains $324\,000$ [T].
+
+\sub{Scope and dependencies}
+This paper treats exactly the $23\,152$ orders $172\le h\le23\,323$.
+We use the earlier terms through index nine [N], the first 171 answers
+and gap classification [P], and the uniform theorem from $23\,324$
+onward [T]. Thus each unbounded claim uses a separate infinite
+argument. The proof here determines every value and every sign.
+It does not distinguish cost one from cost two at every order.
+
+\lead{Status}AI-assisted, computer-assisted proof proposal. Formal
+verification, external specialist review and priority checks remain open.
+
+\newpage
+\sect{01 \enspace / \enspace A corrected formula}{Use the actual preceding relations}
+Write $w=(\gamma_1,\ldots,\gamma_9)$, $W=w_9$ and
+$P(v)=\sum_i\max(v_i,0)$, $N(v)=P(-v)$. For $x>W$ a collision
+using $m$ copies exists precisely when
+\[
+ mx=w\cdot v,\qquad P(v)\le h,\qquad N(v)\le h-m,
+ \qquad v\in\Z^9,\quad 1\le m\le h.\tag{1}
+\]
+Indeed the old set has unique sums. Cancel common terms, separate
+the two signs and pad each side with zeros [O]. Necessarily $mx\le hW$.
+
+\sub{Relation matrix}
+Take the $9\times8$ matrix of [T], with column $i$ expressing the
+next weight using the first $i$ and subtracting weight $i+1$.
+\texttt{inputs.py} in [P] supplies the actual weights and repairs
+every column that fails the zero-sum test. For clarity, if $C$ is
+the slope of that model's matrix, start a repair with $t=w_{i+1}$.
+For $k=i,i-1,\ldots,1$, put
+\[
+ B_{ki}=\left\lfloor\frac{t-h C_{k-1,i}w_{k-1}}{w_k}
+             +\frac12\right\rfloor,\qquad t\gets t-B_{ki}w_k,
+\]
+using zero for the correction at $k=1$. Keep $B_{i+1,i}=-1$ and
+zeros above weight $i+1$. Since $w_1=1$, the remainder vanishes.
+The checker tests $wB=0$ explicitly. The last row is $(0,\ldots,0,-1)$.
+
+\sub{Contacts and the formula}
+Use [T, pp.~2--3] for the model, its nine contact triples $(z,s,u)$,
+the matrix $M$ of rows $u$, and $R=DM^{-1}$ with positive final row
+$g$. Here $D$ is 12 or 30. Only $w,B$ change. Put
+\[
+ b_u=h+1-\one_{s=-1}-u\cdot Bz,\qquad t=(-g\cdot b)\bmod D.
+\]
+Choose $a^*\in\N^9$ with $g\cdot a^*=t$ minimizing $Ra^*$
+lexicographically from the last coordinate upward, as in [T].
+\boxtext{\textbf{Corrected formula.} Set
+$\displaystyle A(h)=w\cdot R(b+a^*)/D$.
+The function \texttt{prediction} implements this rule for $h\ge172$
+and checks the integral slack identities at every finite order.}
+
+From $23\,324$ the old relations already hold [N], so $A=F$ by
+construction. At smaller orders we prove or test the value directly.
+
+\newpage
+\sect{02 \enspace / \enspace A finite lower bound}{A shortest path on at most 30 vertices}
+
+For $3300\le h\le23\,323$, the proposed answer is $A(h)$. We need
+a lower bound valid for all integral representations, including ones
+outside the canonical digit intervals. This argument dispenses with
+a large-$h$ weight separation estimate.
+
+\sub{Residue certificate}
+Let $c=wR$ as a row vector. The program checks that every $c_i>0$,
+that $MR=DI$ and that some $g_i=1$. On the residues modulo $D$,
+draw an edge from $k$ to $k+g_i$ of length $c_i$ for each $i$.
+Compute a potential $f$ by shortest paths from zero. All vertices
+are reachable. The checker verifies both potential conditions.
+\[
+ f(0)=0,\qquad f(k+g_i)\le f(k)+c_i\quad\text{for every }k,i .
+\]
+For any $y\in\Z^9$ with $My\ge b$, the vector $a=My-b$ is a
+nonnegative integer vector. Since $Dy_9=g\cdot(b+a)$,
+\[
+               g\cdot a\equiv t\pmod D .
+\]
+Following $a_i$ edges of type $i$ in any order gives
+$f(t)\le c\cdot a$. Consequently
+\[
+ w\cdot y=\frac{c\cdot b+c\cdot a}{D}
+ \ge \left\lfloor\frac{c\cdot b+f(t)}{D}\right\rfloor
+ \ge A(h).\tag{2}
+\]
+The last inequality is a numerical check on each individual order
+in \texttt{build.py}. It allows integer carries of either sign. The
+bound holds regardless of how the trial value was located.
+
+\sub{Why translation matters}
+For $x=w\cdot d$ we may replace $d$ by $y=d+B\delta$, since
+$wB=0$. In a contact row of sign $s$ the linear form $u\cdot(y+Bz)$
+is the corresponding cost whenever the prescribed weak signs hold.
+If the other cost fits and no one-copy collision occurs, then this
+cost exceeds its budget by at least one. This forces $u\cdot y\ge b_u$.
+
+A box in the proof may therefore be closed by establishing all
+nine constraints for the same $\delta$. Equation (2) then excludes
+every survivor below $A(h)$. Using different translations in the
+nine rows would not justify this step.
+
+\lead{Scope}No use of (2) is made below 3300. For $2654\le h<3300$
+the corrected formula follows by comparison with the independently
+generated finite answers.
+
+\newpage
+\sect{03 \enspace / \enspace A common search}{Simultaneous real boxes for finite orders}
+
+Let $Y>W$ be a trial upper endpoint for a row. At a fixed target
+$Y=A(h)$ we prove admissibility and cover every earlier candidate.
+Otherwise $Y$ is a provisional cap. We must find an admissible point
+strictly below it. Write $Q=\lfloor(Y-1)/W\rfloor$.
+
+By successive Euclidean division each $W<x<Y$ has the form
+$x=qW+\sum_{i\le8}d_iw_i$ with
+\[
+ 1\le q\le Q,\quad 0\le d_i\le H_i=\lfloor(w_{i+1}-1)/w_i\rfloor,
+ \quad 0\le\sum_{i\le8}d_iw_i<W.
+\]
+The box of possible digits may include extraneous points. A trial
+rule consists of $m=1$ or 2 and $z\in\Z^8$ with $z_8\le m$.
+In (1) use $v=m(d_1,\ldots,d_8,q)+Bz$. The top entry $mq-z_8$
+is nonnegative, increasing with $q$. For the first eight entries
+we can conservatively use budgets
+\[
+               p_h=h-mQ+z_8,\qquad n_h=h-m .
+\]
+The trial list is a heuristic triangular enumeration in a model
+matrix. Discarding rules at any time can only leave more work.
+
+\sub{Scaling and worst corners}
+Set $G=60\,000$, $X_i=Gd_i/h$. Start the real box at zero with
+upper limits $\max_h\lceil GH_i/h\rceil$ over the batch.
+Write $r_h$ for the first eight entries of $Bz$, and put
+\[
+ l_i=\min_h\lfloor G r_{hi}/h\rfloor,\qquad
+ u_i=\max_h\lceil G r_{hi}/h\rceil .
+\]
+The implementation may also include $200G$ in the minimum and
+$-200G$ in the maximum, which only enlarges the enclosure.
+For $a\le X\le b'$ write
+\[
+ x'=ma+l,\quad y'=mb'+u,\quad P_*=P(y'),\quad N_*=N(x').
+\]
+With $p_0=\min_h\lfloor Gp_h/h\rfloor$ and
+$n_0=\min_h\lfloor Gn_h/h\rfloor$, also bounded above by $G$,
+the tests $P_*\le p_0$ and $N_*\le n_0$ imply (1) on the box.
+
+\lead{Improvement}The eight independent maxima can be attained at
+eight different orders. The following refinement retains information
+about their sums and substantially reduces the individual search.
+
+\newpage
+\sect{04 \enspace / \enspace Joint cost bounds}{Keep the signed coordinates together}
+
+At the upper corner let $I=\{i:mb'_i+l_i\ge0\}$. On these
+coordinates the positive part is linear at that corner in every row.
+At the lower corner put $J=\{i:ma_i+u_i\le0\}$. Define
+\begin{align*}
+ p_1&=\sum_{i\in I}u_i+
+  \min_h\left\lfloor\frac Gh\left(p_h-\sum_{i\in I}r_{hi}\right)\right\rfloor,\\
+ n_1&=-\sum_{i\in J}l_i+
+  \min_h\left\lfloor\frac Gh\left(n_h+\sum_{i\in J}r_{hi}\right)\right\rfloor .
+\end{align*}
+The minima may be further decreased to $320G$ if larger, which
+only weakens the certificate. For each $h$, writing $R_h=Gr_h/h$,
+\begin{align*}
+ P(mb'+R_h)-Gp_h/h
+ &\le P_*-\sum_{i\in I}u_i-G(p_h-\sum_{i\in I}r_{hi})/h\\
+ &\le P_*-p_1 .
+\end{align*}
+Likewise $N(ma+R_h)-Gn_h/h\le N_*-n_1$. This argument requires
+the signs only at the relevant corner. It remains valid if we use
+$p_0$ or $n_0$ separately in place of the improved budget.
+The checker caches these bounds by trial rule and subset.
+
+\sub{One cost fits, the other nearly fits}
+Use the selected bounds $p,n$. If $P_*\le p$ and $N_*\le n$,
+the whole box is covered. Suppose $P_*\le p$ and $t=N_*-n>0$.
+
+\lead{Tightened bound}If $-ma_i-u_i>t$, the negative contribution
+of coordinate $i$ at the lower corner exceeds $t$ in every row.
+Raising $X_i$ by at least $t/m$ saves at least $t$ there. Raising
+other coordinates cannot increase the negative cost. Hence every
+survivor satisfies $X_i<a_i+t/m$.
+
+\lead{Original bound}When $n=n_0$, it suffices to test $-ma_i-l_i>t$.
+Indeed use the same argument on the common upper envelope
+$N(mX+l)$. This distinction is essential because the tightened
+sum need not come from that envelope.
+
+In either case we may lower $b'_i$ to $a_i+\lceil t/m\rceil$ if
+smaller. For $N_*\le n$ and $t=P_*-p>0$, use $mb'_i+l_i>t$,
+or $mb'_i+u_i>t$ if $p=p_0$, and raise $a_i$ to
+$b'_i-\lceil t/m\rceil$ if larger. These are outward roundings
+for real coordinates. For example $9/4<5/2$ would be lost by
+rounding the latter upper limit down.
+
+\newpage
+\sect{05 \enspace / \enspace Leaves of the common search}{What remains after a shared cut}
+
+For each box the program scans a list of trial rules, closing the
+box immediately on a verified collision. Otherwise the cuts of
+page 5 leave a smaller box containing every survivor. Removing
+a rule from the list for descendants supplies no evidence against a
+point. Every child must independently close or pass to the next stage.
+
+\sub{The translated systems}
+For the fixed targets we also try the nine contact inequalities of
+page 3. One translation is $\delta=0$. With $f_i$ the standard
+unit vectors of $\Z^8$, the second choices are the ones of [T].
+\[
+\begin{array}{c|ccccc}
+ \text{model}&0&2&3&13&1\\ \hline
+ \delta&-f_1&f_1-f_3&-f_1&f_2-f_3&\text{none}
+\end{array}
+\]
+For each contact $(z,s,u)$ try the one-copy rule $z+\delta$.
+The top entry is $q-z_8\ge0$. Test the prescribed weak signs by
+the lower and upper endpoints of all eight scaled coordinates.
+Also require the inactive cost to fit everywhere by the original
+budget. For $s=-1$ a second sufficient test is
+\[
+                 -\sum_{i\le8:\,u_i=-1}(mb'_i+u'_i)>G ,
+\]
+where $m=1$ and $u'$ denotes the upper shift enclosure of this rule.
+The associated linear form already exceeds $h$, so this test needs
+no sign or inactive-cost assumption. If either test works for every
+contact with the same translation, (2) closes the box.
+
+\sub{Subdivision and return to the integer lattice}
+Otherwise split a longest side at the floor of its midpoint, retaining
+the cutting plane in both children. Upon reaching the target width in \texttt{coverage.txt},
+or when the trial list is empty, retain the unresolved box. For
+each order separately the following intervals contain the integer digits.
+\[
+ \left\lceil\frac{h a_i}{G}\right\rceil\le d_i\le
+ \min\left(H_i,\left\lfloor\frac{h b'_i}{G}\right\rfloor\right).
+\]
+Empty intervals disappear. All other boxes enter the integer
+recursion, including points shared by adjacent real boxes. This is
+an exhaustive transfer since each integer representation determines
+a real point $X=Gd/h$.
+
+\lead{Finite cover}A batch may contain many distinct earlier
+exceptions. No interpolation between the tested orders is used.
+
+\newpage
+\sect{06 \enspace / \enspace Exact integer stage}{Follow a decreasing upper endpoint}
+
+Maintain an upper endpoint $Y'$ initially equal to $Y$. Every part
+of the search is required to account only for candidates below its
+current endpoint. If the endpoint falls, discarded candidates remain
+irrelevant. A node with integer lower and upper corners $a,b'$ and
+top bound $q_0$ represents all $1\le q\le q_0$ with remainder
+$0\le t=\sum_{i\le8}d_iw_i<W$ and $W<qW+t<Y'$.
+
+\sub{Integer cuts}
+Apply the same rules with the exact unscaled shifts and remaining
+positive budget $h-mq_0+z_8$. In a cut with positive excess $t'$,
+the permitted distance from the extreme is now
+$\lfloor(t'-1)/m\rfloor$, since $m$ times the distance is an integer
+strictly less than $t'$. A longest interval splits at its lower
+midpoint, with the next integer starting the second child.
+
+Periodically reduce $q_0$ to at most $\lfloor(Y'-1-t_a)/W\rfloor$
+where $t_a=\sum_{i\le8}a_iw_i$, or discard the box if $t_a\ge W$
+or $t_a+W\ge Y'$. In mode 2 an alternative test writes
+$Y'-1=Q'W+t'$ with $0\le t'<W$. If $a_8>\lfloor t'/w_8\rfloor$,
+then $q\le Q'-1$. Otherwise $Q'$ is a safe bound.
+
+\sub{Singletons and rare skips}
+At a singleton remainder, descend through all still eligible $q$.
+In mode 0 every such point must be covered directly by a rule.
+In the two generation modes find the least $m$ in (1) by trying
+$1\le m\le\lfloor hW/x\rfloor$ in order. If no such $m$ exists,
+lower $Y'$ to $x$. If $m>2$, record $x$ and continue. Duplicates
+and points above the final endpoint are removed.
+
+For $m\le2$ a successful vector gives another zero-sum shift
+$v-m(d,q)$. If its top entry is at least $-m$, the same rule covers
+all smaller positive $q$ at this remainder, and may be reused on
+other boxes. Otherwise simply continue with the next $q$. Thus
+an unrecorded skip always has a one- or two-copy collision.
+
+\boxtext{The checker requires a strict improvement over each provisional
+cap and an admissible final value. No recorded point remains below
+any of the $23\,152$ final values. This proves minimality and excludes
+all further three-copy skips in the finite interval.}
+
+\newpage
+\sect{07 \enspace / \enspace Verification}{Exhaustive point tests and arithmetic safety}
+
+To test a point, start with residual $s=mx$, budgets $p=h,n=h-m$,
+and weight index $i=9$. Reject a branch if
+$s\notin[-nw_i,pw_i]$. At $i=1$ the residual itself is the required
+coefficient. Otherwise try all integers satisfying
+\[
+ -n\le k\le p,\qquad
+ s-pw_{i-1}\le kw_i\le s+nw_{i-1}.
+\]
+Replace $s$ by $s-kw_i$, charge $\max(k,0)$ and $\max(-k,0)$
+to the two budgets, and descend. The interval is necessary for
+the smaller weights to absorb the residual. The C++ code uses
+truncating division padded by one on each side. The independent
+Python check [P] also charges the tested coefficient when bounding
+the smaller weights and verifies the witness by substitution.
+
+\sub{Fixed-width bounds}
+The input check gives $h\le23\,323$, $W<10^{33}$ and
+$10w_i<w_{i+1}$. The preceding weights sum to less than $W/9$.
+Hence a relation test with entries bounded by $2h$, or a weighted
+digit sum with entries at most $h$, fits signed 128 bits.
+The point recursion, including the final unsuccessful test of the
+loop bound, uses at most $2hW<4.67\cdot10^{37}$ in absolute value.
+For initial input checks the decimal strings have at most 37 digits.
+
+Trial shifts have $|z_i|\le20$ and $|B_{ij}|\le2h$, so the first eight
+entries of $Bz$ have magnitude at most $320h$. After scaling, each
+is bounded by $320G$. The sums over eight entries, budget differences
+and cut arithmetic fit signed 32 bits. Scaled division uses 64-bit
+products. In the reverse transfer $hG+G-1<1.4\cdot10^9$.
+Bisection depth is checked explicitly.
+
+\sub{Optional packed execution}
+Only orders at most 3299 use the AVX2 version. Each shift coordinate
+is checked to have magnitude at most $20\,000$ before packing.
+The digit contributions add at most 6598 in absolute value, and
+the cut distances are packed only below $20\,000$. Thus signed
+16-bit coordinate arithmetic is exact. Pairs of costs and totals
+use signed 32-bit lanes. The scalar version performs the same tests.
+
+\lead{Tampering}The boundary transcript rejects four damaged inputs
+and tests both types of cuts on 81\,897 explicit members of 6000
+small boxes. These extra tests supplement the proof of the rules.
+
+\newpage
+\sect{08 \enspace / \enspace Consequences}{Decreases and the last exceptions}
+
+Let $D(h)$ be the following predicate from [T]. It holds if
+$h\bmod30\in\{0,4,10,14,20\}$ or if $h\bmod36\,000$ belongs to
+\[
+\begin{array}{rrrrrrrr}
+2394&2694&2844&5394&5694&8394&11394&24144\\
+27144&29844&30144&32694&32844&33144&35694&35844.
+\end{array}
+\]
+For every positive order,
+\[
+ \ten(h)>\ten(h+1)
+ \quad\Longleftrightarrow\quad
+ D(h)\ \text{differs from}\ (h\in E),
+\]
+where $E$ consists of the 683 orders in \texttt{flips.txt}. All
+other steps are strict increases. Through the step at $23\,323$ there
+are 4\,483 decreases, with 636 additions to the rule and
+47 deletions. The finite comparison includes the first
+tail value, so it covers the join exactly. The least eventual sign
+period $36\,000$ and decrease density $188/1125$ come from [T].
+
+\sub{Sharpness}
+At the last exceptional step, $11\,394\to11\,395$, the rule predicts
+a decrease. The actual values in order are
+\begin{align*}
+ &9175680083564993775682775370688837,\\
+ &9180088994251285571213163190149292.
+\end{align*}
+The continuation last exceeds the minimum at order $8023$.
+\begin{align*}
+ F(8023)&=390253043138157210401974658546261,\\
+ \ten(8023)&=390153607453705302622274902118022.
+\end{align*}
+
+At $h=2653$ the corrected prediction $A$ has the one-copy witness
+\[
+              (713,144,-233,-1610,-344,158,349,-464,921).
+\]
+At $h=23\,323$ the actual value is
+$5784412670474051315433200900788297335$.
+The continuation is smaller and forbidden [T]. These boundary
+examples, the comparisons in \texttt{checks.py} and the uniform
+theorem [T] prove all four cutoffs on page 1.
+
+\lead{A failed shortcut}At $h=1065$, $A$ and $F$
+both equal $4801957620812393303177160$. This value is admissible
+but exceeds the true minimum $4786840351422835538246948$.
+The independent signed check finds 58 such overestimates
+for $A$ from order 172 through $23\,323$.
+
+\newpage
+\sect{09 \enspace / \enspace Two small certificates}{Why three copies are necessary}
+
+For the two exceptional skips from [P] the exact costs can be
+checked independently of the large search. The old weights are
+\begin{align*}
+ w(5)&=(1,6,31,108,366,926,2286,5733,12905),\\
+ w(21)&=(1,22,463,5324,76031,794873,6768979,57151662,472608812).
+\end{align*}
+The respective tenth terms $27316$ and $3049442371$ place the
+following points strictly inside the gaps. For $x=21506$ at $h=5$
+and $x=3048576791$ at $h=21$, take respectively
+\[
+ v=(-1,-1,0,0,0,0,0,0,5),\qquad
+ v'=(-2,0,-1,0,-5,0,-3,-5,20).
+\]
+Each vector gives $w\cdot v=3x$ with its own weights. The two
+pairs of costs $(P,N)$ are $(5,2)$ and $(20,16)$. Thus (1) holds
+with $m=3$.
+
+\sub{Eliminating one and two copies}
+For each $m=1,2$ set $S_9=\{(mx,h,h-m)\}$. A state $(s,p,n)$
+asks whether $s$ is a signed sum of weights $1$ through $i$ with
+budgets $p,n$. For $i=9,\ldots,2$, form $S_{i-1}$ as follows.
+From each state in $S_i$ and each integer $-n\le k\le p$, insert
+\[
+  (t,a,b)=(s-kw_i,\ p-\max(k,0),\ n-\max(-k,0))
+\]
+if $-bw_{i-1}\le t\le aw_{i-1}$. This necessary condition keeps
+every possible solution. At $i=1$ it is sufficient since $w_1=1$.
+Repeated triples are counted once.
+
+\begin{center}
+\begin{tabular}{rr|rrrrrrrrr}
+\toprule
+$h$&$m$&$|S_9|$&$|S_8|$&$|S_7|$&$|S_6|$&$|S_5|$&$|S_4|$&$|S_3|$&$|S_2|$&$|S_1|$\\
+\midrule
+5&1&1&4&10&17&25&23&17&6&0\\
+5&2&1&2&3&4&4&2&0&0&0\\
+21&1&1&4&14&30&38&41&39&19&0\\
+21&2&1&4&8&14&15&10&6&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\boxtext{The last column vanishes in all four cases. Neither point
+admits a collision with one or two copies, so each has cost exactly
+three. The standalone program \texttt{traces.py} reproduces this
+table and checks both witnesses.}
+
+The small calculation proves the two costs. Exhaustiveness of the
+list also uses [P] for the other skips up to order 171, the preceding
+finite proof through order $23\,323$ and the uniform theorem [T].
+
+\newpage
+\sect{10 \enspace / \enspace Reproducibility}{What the checker certifies}
+
+The following counts come from \texttt{coverage.txt}. Modes 1 and
+2 use the two different integer upper bounds on page 7. Mode 0
+uses the weighted bound of page 3.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Mode & Orders & Real boxes & Integer boxes & Point tests\\
+\midrule
+0 & 20\,024 & 140\,471\,638 & 1\,529\,259\,214 & 0\\
+1 & 1\,829 & 112\,914\,777 & 2\,409\,517\,214 & 288\,435\\
+2 & 1\,299 & 30\,195\,751 & 3\,657\,151\,523 & 1\,202\,152\\
+\bottomrule
+\end{tabular}
+\end{center}
+The point column counts visits to the direct singleton search.
+Every accepted value has an additional independent admissibility
+check. The finite proof includes 235\,658 shared leaves closed by
+contacts. Neither rule lists nor heuristic caps need be optimal.
+The full verification compares the generated values, the absence
+of any surviving rare skip, and the counts and SHA-256 digests for
+each batch. The hashes check reproducibility. The mathematical
+proof uses the coverage and exclusion tests.
+
+\sub{Running the proof}
+From this directory in the repository use Python 3.10 or newer
+and a C++17 compiler with signed 128-bit integers. Run
+\texttt{python3 -B replay.py -{}-jobs 4} for the proof, or add
+\texttt{-{}-cache /tmp/g10-cache} for restartable batches. Use
+\texttt{-{}-quick} for the point and boundary audit and
+\texttt{-{}-batch 46 -{}-scalar} for the portable check of order 199.
+The preceding results have their own replays.
+
+\sub{Sources and next question}
+{\small
+\textbf{[NO]} M. B. Nathanson and K. O'Bryant,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL27/OBryant2/obryant4.pdf}{The fourth positive element in the greedy $B_h$-set},
+J. Integer Seq. 27 (2024), Article 24.7.3, pp.~2--3.
+They give the fourth term and raise the monotonicity question.\\
+\textbf{[O]} K. O'Bryant,
+\href{https://doi.org/10.37236/12977}{Bounds for Greedy $B_h$-Sets},
+Electron. J. Combin. 32(2) (2025), P2.39.
+See also the \href{https://arxiv.org/pdf/2312.10910}{preprint},
+equations (4)--(5) and Lemma 3.1.\\
+\textbf{[N], [P], [T]} Blake Stone math project,
+\href{https://github.com/blakestone-x/math/tree/e274ec0c4d6497fe8458cd1d166a98af4e7794f6/Greedy-Bh}{prior greedy $B_h$ proof proposals}.
+Under \texttt{Greedy-Bh}, [N] comprises \texttt{ninth} and
+\texttt{ninth/finite} for actual earlier terms. [P] is \texttt{tenth}
+for the first 171 orders, including both three-copy examples.
+[T] is \texttt{tenth/tail}, especially pp.~2--4 for the contact
+systems and pp.~6--9 for the infinite classification.}
+
+\lead{Next question}Which finite orders require two copies somewhere
+in the gap? On the eventual tail [T] the maximum is one on
+$\Sset\bmod30$ and two elsewhere.
+\end{document}

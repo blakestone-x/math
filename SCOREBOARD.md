@@ -1,5 +1,16 @@
 # Proof fleet scoreboard
 
+## [Complete tenth term, nine sharp obstructions and arbitrary filter degrees · 13 December 2026](notes/Big-Math-Research-2026-12-13-15.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Greedy \(B_h\) tenth term](Greedy-Bh/tenth/finite/README.md) | Exact for every positive order. Exactly two three-copy skips, at \((5,21506)\) and \((21,3048576791)\); none need four. | 66 batches, 7.6B integer boxes, all 23,152 missing orders and two hostile reviews. A second full uncached run remains desirable. |
+| [Restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/obstructions/README.md) | Nine further sharp stages. The next exponent is the finite \((6,3)\) obstruction, not the \(O_{11}\) limit. | 60,492 complete comparisons, 117,712 positive Newton coefficients and two alternate interval audits. |
+| [Polynomial-filter recurrence degree](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/README.md) | Exact optimal pair \((70-\deg D,603+10f-\kappa-\delta)\) for every filter. | Explicit maximal minors/gcd defect, 17,022 linear exceptions, Fourier/resultant audit and 84 residual checks. |
+| [Tree-tie height](Tree-transmission/ties/arithmetic/effective/windows/count/height/README.md) | \(K\le2^{1500}H^{53}\), or exponent 30 on rational-line sections. | All 88 shifts and independent modular interpolation. Partial: no uniform covering height or last-order bound. |
+| [A369303 exchanges](A369303/exchange/README.md) | Eight first exchanges and 91 eighth-trial batches; 9,328,952,856,238 outputs. | Exact finite continuation with independent C++ replay. Leading-8 bit remains unknown. |
+| [Erdős #614, \(k=13\)](Erdos-614-fifteen-vertices/pressure/README.md) | Nongood fraction \(\ge(141/25)d^{-1/3}-O(d^{-4/9})\) and hereditary ten-cycle pressure. | Partial theorem. No fixed positive fraction; coefficient interval unchanged. |
+
 ## [Tenth-term tail, deeper exponents, filtered recurrences and finite tie count · 13 December 2026](notes/Big-Math-Research-2026-12-13-14.md)
 
 | Question | Answer in the draft | Verification and scope |

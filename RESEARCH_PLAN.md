@@ -1,5 +1,13 @@
 # Open problems and next proof attempts
 
+## Checkpoint 15 · strongest unfinished leads
+
+The [tenth greedy term](Greedy-Bh/tenth/finite/README.md) is now complete at every order. Determine exactly which finite orders have maximum skip cost one versus two, and formally verify the complete table. For the [Shankar hierarchy](Shankar-lattice-words/log-concavity/obstructions/README.md), identify the next sharp exponent after the nine checkpoint-15 obstructions.
+
+The [arbitrary-filter formula](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/README.md) decides every exact input. Describe the quadratic and higher defect loci geometrically, especially over \(\mathbb Q\). For [tree ties](Tree-transmission/ties/arithmetic/effective/windows/count/height/README.md), obtain a bounded-height covering relation for every tie or otherwise derive an explicit last-order bound.
+
+Continue the [A369303 exchange algorithm](A369303/exchange/README.md) to the boundary stops that decide whether the earlier holes survive. For [Erdős #614](Erdos-614-fifteen-vertices/pressure/README.md), upgrade the \(d^{-1/3}\) nongood-arc fraction to a fixed positive constant, or find a different source of linear saving.
+
 ## Checkpoint 14 · strongest unfinished leads
 
 The [tenth-term tail](Greedy-Bh/tenth/tail/README.md) is exact from 23,324. Classify the 23,152 orders from 172 through 23,323 and decide whether any contains a further three-copy skip. For the [Shankar hierarchy](Shankar-lattice-words/log-concavity/deeper/README.md), determine whether the next sharp exponent is the \(O_{11}\) edge limit.

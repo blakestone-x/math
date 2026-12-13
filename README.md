@@ -1,5 +1,15 @@
 # Math proofs
 
+### 13 December 2026 · [The complete tenth greedy term, nine sharp obstructions and all filter degrees](notes/Big-Math-Research-2026-12-13-15.md)
+
+**Three complete theorem-level results in their stated scope.** The [tenth greedy \(B_h\) term](Greedy-Bh/tenth/finite/README.md) is determined for every positive order; exactly two skipped values require three collision copies, at orders 5 and 21. The [Shankar hierarchy](Shankar-lattice-words/log-concavity/obstructions/README.md) has nine further sharp stages, beginning with a finite obstruction that refutes the proposed \(O_{11}\) value. [Every polynomial filter](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/README.md) of the five-cell derangement series has an explicit minimum span-degree pair.
+
+- [Tree ties](Tree-transmission/ties/arithmetic/effective/windows/count/height/README.md): the effective second-stage height exponent improves from 356 to 53, and to 30 on rational-line sections; the last order remains unknown.
+- [A369303](A369303/exchange/README.md): exact exchange tracking advances the eight leading-8 trials by 9,328,952,856,238 additional outputs. The eventual bit remains unknown.
+- [Erdős #614](Erdos-614-fifteen-vertices/pressure/README.md): nongood twelve-cycle arcs have fraction at least \((141/25)d^{-1/3}-O(d^{-4/9})\), with a hereditary ten-cycle pressure theorem. The linear interval remains \([2/5,11/20]\).
+
+Seven Astra/xhigh adversarial reviews passed, including two independent reconstructions of the complete tenth-term classification. External specialist review, formal verification and priority confirmation remain pending.
+
 ### 13 December 2026 · [Exact tenth-term tail, eight sharp exponents and compact recurrence filters](notes/Big-Math-Research-2026-12-13-14.md)
 
 **Four complete theorem-level results in their stated scope.** The [tenth greedy \(B_h\) term](Greedy-Bh/tenth/tail/README.md) has sharp eventual onset 23,324, least period 324,000 and exact decrease density \(188/1125\). The [restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/deeper/README.md) has eight further sharp exponents. [Polynomial filters of the derangement series](Derangement-limits/transcendental/d-finite/equation/profile/compact/README.md) have an exact minimum-span classification and a \(27\times28\) evaluator. [Tree-transmission ties](Tree-transmission/ties/arithmetic/effective/windows/count/README.md) number fewer than \(2\cdot10^{37}\) globally.

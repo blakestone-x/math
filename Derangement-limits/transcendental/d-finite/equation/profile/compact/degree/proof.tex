@@ -1,0 +1,414 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,fancyhdr,xcolor,booktabs}
+\usepackage[margin=.95in,headheight=16pt,headsep=16pt,footskip=28pt]{geometry}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={The degree of every shortest filtered recurrence}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace / \enspace Permutation patterns}
+\fancyhead[R]{\color{ink}\small 13 December 2026}
+\fancyfoot[L]{\color{ink}\small AI-assisted proof proposal\enspace / \enspace External review pending}
+\fancyfoot[R]{\color{sea}\thepage}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\head}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{4pt}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\repo}[2]{\href{https://github.com/blakestone-x/math/blob/main/Derangement-limits/transcendental/d-finite/equation/#1}{#2}}
+\newcommand{\file}[1]{\repo{profile/compact/degree/#1}{\texttt{#1}}}
+\newcommand{\compact}{\repo{profile/compact/proof.pdf}{filter theorem}}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\begin{document}
+
+\head{The degree of every shortest filtered recurrence}
+In the five-cell class, positions and values split into three consecutive
+intervals each, possibly empty. For some such cuts the permutation has
+the indicated monotone cells and no entries in the blank cells. Write
+\[
+ \begin{array}{c|c|c}
+ &\nearrow&\\\hline
+ \searrow&\searrow&\searrow\\\hline
+ &\nearrow&
+ \end{array}
+ \qquad y=D_0(z)=\sum_{N\ge0}d_N z^N,
+ \qquad d_N=\#\{\text{derangements of size }N\text{ in the class}\}.
+\]
+For $0\ne H\in\C[z]$ put $a_N=[z^N]Hy$. A recurrence is an eventual
+identity $\sum_{i=0}^s p_i(N)a_{N-i}=0$ with $p_i\in\C[N]$ and
+$p_0p_s\ne0$. We minimize the span $s$, then the degree $\max_i\deg p_i$.
+For $H=1$ the \repo{profile/proof.pdf}{original result} is $(70,603)$.
+
+\sub{1. A formula for every filter}
+The \compact{} gives a degree-43 polynomial $R$ and an operator
+$q(t,z)=\sum_{j=0}^{27}q_j(t)z^j$ of $t$-degree 603, specified on the next page.
+Write
+\[
+ H=z^uDK,\quad D=\gcd(H,R),\quad K(0)\ne0,\quad f=\deg K,
+ \quad A=[t^{603}]q,\quad
+ \kappa=\sum_{\alpha}\ord_\alpha K\,\ord_\alpha A.
+\]
+Form $P_i=z^i q(t-i,z)$ for $0\le i\le f$. Reduce these rows modulo $K$
+in $z$, taking coefficients in powers $0,\ldots,f-1$. Denote the
+$(f+1)\times f$ array by $M$. Put
+\[
+ W=\sum_{i=0}^f(-1)^i P_i\det M_{\widehat i},\qquad
+ \delta=\deg\gcd_t\{[z^j]W:0\le j\le27+f\}-593f.
+\]
+The hat deletes row $i$. An empty determinant is 1.
+
+\textbf{Theorem.} The exact minimum pair is
+\[
+ \boxed{\quad (s,m)=\bigl(70-\deg D,\ 603+10f-\kappa-\delta\bigr).\quad} \tag{1}
+\]
+Here $\delta\ge0$. For generic $K$ of any fixed degree, $\kappa=\delta=0$.
+The formula uses finite determinants and one univariate content calculation.
+It allows arbitrary multiplicities and requires no search for recurrences.
+
+For $K=z-\alpha$, $\alpha\ne0$, exactly \textbf{17,022} distinct complex values
+have $\delta=1$. They are algebraic, none is rational, and none is a root of
+$AR$. All other nonzero values give $\delta=0$. In particular the degree is 613 for
+an ordinary nonexceptional root and 609 at $\alpha=-1$. Here $K$ is the
+factor left \emph{after} the gcd. Thus $H=z+1$ gives $(69,603)$ whereas
+$H=R(z)(z+1)$ gives $(27,609)$.
+
+\newpage
+\head{Why one determinant suffices}
+\sub{2. The inherited operator}
+Use the backward shift $La_N=a_{N-1}$ and identify sequences that agree
+eventually. In lag polynomials $\sum p_j(t)z^j$, $t$ represents $N$, and
+$z$ represents $L$. The product rule is $Lt=(t-1)L$. Multiplication
+\emph{on the right} by a constant-coefficient lag polynomial is ordinary
+polynomial multiplication in $z$.
+
+We use the following earlier results. The \repo{proof.pdf}{rational system}
+specifies $R$ as the primitive denominator of its rational coordinate,
+$R(0)=16$, $[z^{43}]R=288$. Its full list is in
+\repo{profile/compact/blocks.py}{\texttt{blocks.py}}. Sections 2--5 of the
+\compact{} give the following data, with
+\repo{profile/compact/expand.py}{\texttt{expand.py}} fixing the scalar of $q$.
+\begin{itemize}\setlength\itemsep{1pt}
+\item $Q=\sum q_j(N)L^j$ kills $e=R(L)d$ eventually. Each $q_j$ has
+degree 603 and they have polynomial gcd 1. The minimum span for $Hy$ is
+$70-\deg D$.
+\item For $\alpha\ne0$ let $m_\alpha=\ord_\alpha A$. If $j\ge0$, then
+\[
+ b_{\alpha,j}(t)=\sum_{\ell=0}^{27}\alpha^\ell q_\ell(t)(t-\ell)^j
+ \quad\text{has degree }603+j-m_\alpha. \tag{2}
+\]
+Indeed this is precisely the earlier indicial test on
+$\alpha^{-N}N^j$. Away from $A=0$ the leading coefficient is $A(\alpha)$.
+At its roots the first $m_\alpha$ coefficients vanish and the next
+coefficient is a nonzero scalar times a polynomial positive at every
+nonnegative integer.
+\end{itemize}
+
+\sub{3. Constructing the shortest relation}
+The $P_i$ represent $L^iQ$. Cofactor expansion gives $W\bmod K=0$.
+Set $T=R/D$. Drop $z^u$ by translating $N$. Then
+\[
+                    (W/K)\,T\cdot (DK)=W\,R
+\]
+in the operator ring, since all factors to the right of $W/K$ have
+constant coefficients. The right side kills $d$. Once $W\ne0$, the left
+factor $(W/K)T$ gives a recurrence of order at most $27+\deg T$, the known
+minimum span. Both endpoints must occur. Restore the shift by replacing $N$ by $N-u$.
+
+Its polynomial gcd in $t$ equals that of $W$, up to a scalar. Multiplication
+by any fixed nonzero lag polynomial preserves this gcd, as is seen by
+removing all powers of $t-\tau$ and then specializing at $\tau$. It also
+preserves $t$-degree. After removing the gcd the relation is primitive.
+Any two shortest relations are proportional over $\C(t)$, since cancelling
+their last lag would otherwise give a smaller span. By primitivity all
+polynomial relations of this span are polynomial multiples. Thus the
+minimum degree is exactly $\deg_t W$ minus the gcd degree.
+
+\newpage
+\head{The raw degree and the common factor}
+\sub{4. The effect of repeated roots}
+We prove that both extreme coefficients of $W$ have degree
+$603(f+1)-\kappa$, the maximum. In the remainder array use, for each root
+$\alpha$ of $K$ of multiplicity $k$, the $k$ functionals
+\[
+ h\longmapsto [(t-z\,d/dz)^j h]_{z=\alpha},\quad 0\le j<k.
+\]
+This change from remainder coefficients has constant nonzero determinant.
+The ordinary jets are invertible by polynomial division, and the new jets
+are triangular with diagonal $(-\alpha)^j$. The entries in row $i$ become
+$\alpha^i b_{\alpha,j}(t-i)$.
+
+Write $d_j=603+j-m_\alpha$, with leading coefficient $c_j\ne0$ in (2).
+After taking $t^{d_j}$ out of that column, the coefficient of $t^{-r}$
+is $\alpha^i$ times a polynomial in $i$ of degree at most $r$, with
+coefficient of $i^r$ equal to $(-1)^r c_j\binom{d_j}{r}$. In a nonzero
+determinant the $k$ powers of $i$ used at this root must be distinct.
+Their sum is at least $\binom{k}{2}$. At equality the coefficient matrix
+on powers $0,\ldots,k-1$ is invertible by the Vandermonde determinant in
+the distinct $d_j$. Across all roots the columns $\alpha^i i^r$ are
+independent on $i=0,\ldots,f-1$ by the same jet argument on monomials.
+Translation to $1,\ldots,f$ is invertible as well.
+
+Consequently the two consecutive-row minors have degree
+$\sum_{\alpha}\bigl(\sum_{j<k}d_j-\binom{k}{2}\bigr)=603f-\kappa$,
+and no minor has larger degree. Only $P_0$ contributes at $z^0$ and
+only $P_f$ at $z^{27+f}$. This proves the degree assertion and (1).
+For $f=0$ this argument uses the empty-minor convention.
+
+\sub{5. Adjacent rows}
+Here are new exact identities checked by \file{linear.py}. With
+\[
+ \begin{aligned}
+ \lambda(t)&=(2t-9)(t-2)\prod_{i=0}^7(t-i),\\
+ \mu(t)&=384(2t-135)(2t-137)^2(2t-139)\prod_{i=65}^{70}(t-i),
+ \end{aligned}
+\]
+we have $q_0(t)=G(t)\lambda(t)$, $q_{27}(t-1)=G(t)\mu(t)$ for a polynomial
+$G$ of degree 593. Write $h(t,z)=q(t-1,z)$. Then
+\[
+ q_0(t-1)q(t,z)-q_1(t)z h(t,z)\equiv0\pmod{G(t)},\qquad
+ \gcd(G(t),q_0(t-1))=1.
+\]
+Thus $q-bzh$ is divisible by $G$, where $b=q_1(t)/q_0(t-1)\bmod G$.
+
+\newpage
+\head{Separating the two sources of cancellation}
+\sub{6. Removing exactly $593f$ degrees}
+Take all maximal minors of the $(f+1)$ rows $P_i$ in the full lag
+coefficient space. Their gcd is, up to a scalar,
+\[
+             \Delta_f(t)=\prod_{i=0}^{f-1}G(t-i).
+\]
+Indeed replace the rows simultaneously by
+\[
+ U_i=\frac{P_i-b(t-i)P_{i+1}}{G(t-i)}\quad(i<f),\qquad U_f=P_f.
+\]
+They are polynomial by Section 5. Each maximal minor is divided by
+$\Delta_f$. For the reverse bound, use induction starting at the primitive
+$q$. Minors including the first lag have gcd $q_0(t)\Delta_{f-1}(t-1)$ by
+expansion down that column. Those including the last lag have gcd
+$q_{27}(t-f)\Delta_{f-1}(t)$. Their gcd is $\Delta_f$, since
+$\lambda(t)$ and $\mu(t-f+1)$ have disjoint roots for $f\ge1$.
+
+In particular the $U_i(\tau,z)$ are independent at \emph{every} finite $\tau$.
+Replacing the rows in the determinant for $W$ by $U_i$ gives $W/\Delta_f$,
+proving $\delta\ge0$. Also $\delta$ is the gcd degree of the maximal minors
+of $(U_i\bmod K)$. Indeed their signed values are the coefficients of the
+combination of $U_i$ giving $W/\Delta_f$. Removing their gcd leaves a
+combination that cannot vanish identically in $z$ at any finite $\tau$.
+Thus $\delta>0$ exactly when this remainder array drops rank somewhere.
+
+\sub{7. The generic case}
+Take $f\ge1$ distinct roots algebraically independent over $\overline\Q$.
+They avoid $A$. Suppose a rank drop occurs at $t=\tau$. If $\tau$ is algebraic,
+evaluating the independent $U_i(\tau,z)$ at the $f$ independent roots gives
+rank $f$. Indeed some evaluation minor is a nonzero polynomial, by choosing
+points successively to impose independent conditions.
+
+Otherwise choose $f-1$ of the roots jointly algebraically independent with
+$\tau$, by extending $\{\tau\}$ to a transcendence basis from the given set.
+At such parameters the $P_i$ span the same space as the $U_i$. Imposing
+divisibility by the monic polynomial $F$ of these $f-1$ roots leaves a
+two-dimensional kernel. After division by $F$ its two generators have no
+common root. To see both claims, specialize $F=z^{f-1}$ with $t$ indeterminate.
+The first $f-1$ rows give invertible triangular remainders, and the two
+quotients are $q(t-f+1,z)$ and $zq(t-f,z)$. They are coprime by the test
+at arguments 100 and 99 in \file{linear.py}. The latter has full degree 28,
+so the degree-28 homogeneous resultant is nonzero. The same pivot minor
+and resultant stay nonzero for independent parameters. Thus the remaining
+root imposes one more condition, a contradiction.
+
+\newpage
+\head{Which linear factors cost one degree less?}
+The generic assertion holds on a nonempty Zariski open set. Indeed take
+$K$ monic. Its remainders are polynomial in its coefficients. On $K(0)\ne0$,
+$\gcd(K,A)=1$ the endpoints of $W/\Delta_f$ have fixed full degree.
+Coprimality of the coefficient family is open there. For instance, reduce
+all coefficients modulo the newest one. The ideal they generate in this
+finite quotient is the full space exactly when their multiples by the
+basis monomials have full rank. The independent-root argument proves
+nonemptiness.
+
+\sub{8. A single exceptional polynomial}
+Let $K=z-\alpha$, $\alpha\ne0$, and $V=(q-bzh)/G$. By Section 6,
+\[
+                 \delta=\deg\gcd_t\bigl(h(t,\alpha),V(t,\alpha)\bigr). \tag{3}
+\]
+Define the following polynomials over $\Q$, taking $G_*$ monic proportional
+to $G$, and taking the factors $g$ primitive integral with positive leading
+coefficient.
+\[
+ \begin{aligned}
+ J(z)&=\Res_t(q,h), & B(z)&=\Res_t(G_*,h),\\
+ C(z)&=\prod_{g^m\parallel A}g(z)^{m(m+1)},&
+ E(z)&=\frac{J(z)}{z^{29}B(z)C(z)} .
+ \end{aligned} \tag{4}
+\]
+The product runs over distinct irreducible factors over $\Q$. The 15 simple,
+four double and one quadruple roots of $A$ give $\deg C=74$.
+We show $E$ is a polynomial of degree at most 17,022.
+
+First $B$ has degree at most $26\cdot593=15{,}418$. At a root $\tau$ of $G$,
+$h(\tau,z)$ has degree at most 26 by the identity for $q_{27}$.
+The modular checks below give equality and $\gcd(B,zA)=1$.
+For $r=\deg_t V$ the product formula at the roots of $h$ gives
+\[
+            J=\text{const}\cdot B\, A^{603-593-r}\Res_t(h,V). \tag{5}
+\]
+Indeed $q=GV$ modulo $h$, and the leading coefficient of $h$ is $A$.
+The scalar is nonzero. Thus $B\mid J$, even if the exponent of $A$ is
+negative. Away from $A=0$, the order of $J/B$ at $\alpha$ is positive
+exactly when (3) is positive, and is at least (3). For this last assertion
+make $h$ monic locally by dividing by its leading unit. The determinant of
+multiplication by $V$ modulo $h$ gives the resultant up to a unit. Its nullity
+on specialization is the gcd degree by polynomial division, so the determinant
+vanishes to at least this order by constant row operations.
+
+\newpage
+\head{Accounting for all forced resultant factors}
+\sub{9. At zero and infinity in the lag variable}
+Use the Sylvester determinant for $J$, with rows $t^jq,t^jh$ for
+$0\le j<603$. Its initial degree bound in $z$ is $2\cdot603\cdot27=32{,}562$.
+At either endpoint write $v=z$ or $1/z$, replacing $q,h$ in the latter case
+by $v^{27}q(t,1/v),v^{27}h(t,1/v)$. Evaluation in $t$ at distinct constants
+$s$ gives independent columns after a constant change of basis. Each column
+contributes to the order at least the smaller of the two evaluation orders.
+Here are the computed orders for $q$, with those for $h$ obtained by shifting.
+\[
+\begin{array}{lll}
+\toprule
+\text{endpoint}&s&\text{orders of }q\\
+\midrule
+0&0,1,\ldots,7&1,2,\ldots,8\\
+\infty&64,65,\ldots,69&6,5,\ldots,1\\
+\infty&66.5,67.5,68.5&3,2,1\\
+\bottomrule
+\end{array}
+\]
+At zero use $s=1,\ldots,7$, giving 28. At infinity use $65,\ldots,69$
+and $67.5,68.5$, giving 18. Each bound gains one. At zero, $s=2$, replace
+evaluation by $F\mapsto F(s)+c\,\partial_t F(s)$,
+$c=-h(s)/\partial_t h(s)=O(v^2)$. The denominator is a unit, and
+$\partial_t q(s)=O(v)$ by the double root of $\lambda$. All entries now
+vanish to order at least three, including the differentiated $t^j$ terms.
+At infinity, $s=68.5$, reverse the roles of $q,h$ in this argument.
+Here $c=O(v)$ and $\partial_t h(s)=O(v)$ by the double root of $\mu$,
+giving order two. The simple-root assertions follow from Section 5 and
+$G(1)G(69.5)\ne0$ (or direct evaluation).
+These changes preserve independence at $v=0$. Hence $z^{29}\mid J$
+and $\deg J\le32{,}543$.
+
+\sub{10. The roots of the leading coefficient}
+For $m=\ord_\alpha A>0$, write $v=z-\alpha$, $x=1/t$. In the reversed
+Sylvester determinant take the polynomials $F=x^{603}h(1/x,z)$ and
+$U=x^{603}(q-h)(1/x,z)$. The orders of their $x^i$ coefficients in $v$ are
+at least $m-i$ and $m+1-i$, respectively. Indeed \file{linear.py} checks
+$g^{m-j}\mid[t^{603-j}]q$ for $j<m$ at each $g^m\parallel A$, and
+translation followed by subtraction lowers the $t$-degree.
+
+Divide column $x^i$ by $v^{(2m+1-i)_+}$, and multiply rows $x^jF,x^jU$
+by $v^{(m+1-j)_+},v^{(m-j)_+}$, where $a_+=\max(0,a)$. The bounds just given
+make all entries regular. The net power divided out is
+$(2m+1)(m+1)-(m+1)^2=m(m+1)$. This proves $C\mid J$.
+
+\newpage
+\head{A certificate for all 17,022 exceptions}
+The last divisibility is strict at $\alpha$ if $q(t,\alpha)$ and $h(t,\alpha)$
+have a common finite root. In columns $i\ge2m+1$, rows multiplied by positive
+powers of $v$ specialize to zero. Every other row, before the column scaling,
+has at $v=0$ no term in degrees $i<2m+1$. Thus its high columns alone vanish
+on evaluation at the reciprocal of that common root. For the root $t=0$,
+use the last column instead, since all unscaled rows then have zero
+coefficient at $x^{1205}$. This gives a nonzero null vector supported on
+the high columns.
+
+\sub{11. Exact modular tests}
+The factors in (4) now give the bound
+\[
+             \deg E\le32{,}543-15{,}418-29-74=17{,}022.
+\]
+At $p=1{,}000{,}000{,}009$, \file{linear.py} verifies all of the following.
+\begin{itemize}\setlength\itemsep{1pt}
+\item $G,A,R,C$ retain their degrees. The modular gcd tests of Section 5
+and the nonvanishing tests of Section 9 apply. The integer congruence
+of Section 5 and the evaluation orders of Section 9 are checked over $\Q$.
+\item $J,B$ are interpolated at 32,563 and 15,419 consecutive integers
+starting at 10. At each node both $t$-degrees 603 survive. Monicity allows
+$h$ to be reduced modulo $G_*$ in computing $B$. The degrees are
+32,543 and 15,418, and $\gcd(B,zA)=1$.
+\item Exact division in (4) gives degree 17,022. We check
+$\gcd(E,zARB)=1$, $\gcd(E,E')=1$ and $\gcd(E,z^p-z)=1$.
+The transcript \file{linear.txt} gives the digest of the monic reduction.
+\end{itemize}
+These tests lift. Indeed $G_*$ is integral at $p$ and the degree bounds
+ensure exact interpolation of the reduced resultants. The denominator in
+(4) has unit leading coefficient, so long division is integral at $p$.
+The quotient retains full degree and all certified coprimalities follow
+in characteristic zero. A rational root would have denominator prime to
+$p$ by the unit leading coefficient and would reduce to a root modulo $p$.
+
+At roots of $A$, $J$ has exactly the forced order by coprimality.
+Section 10 excludes any common finite root of $q,h$, hence (3) vanishes.
+Elsewhere for $\alpha\ne0$, (5) and squarefreeness give $\delta=1$ at
+each root of $E$ and zero otherwise. This proves the linear classification.
+For any rational filter with $f=1$ the residual root is rational, so the
+only correction to 613 is its multiplicity in $A$.
+
+\newpage
+\head{Using and checking the formula}
+\sub{12. Degree certificates for rational filters}
+Clear constant denominators before using \file{degree.py}. The multiplicity
+pairing can be computed without factoring. Repeatedly take the squarefree
+support $A/\gcd(A,A')$ and replace $A$ by $\gcd(A,A')$. For each support,
+strip its gcd with $K$ repeatedly from a fresh copy of $K$, adding all the
+degrees removed. Each root contributes the product of the two multiplicities.
+
+The remainder map can use the same scale $\operatorname{lc}(K)^{28}$ on
+each row, since the largest power reduced is $f+27$. Fraction-free
+elimination gives the required determinants. A gcd of just the two endpoint
+coefficients bounds the full gcd degree above. If the degrees survive
+modulo $p$, a modular gcd degree of $593f$ proves equality by Section 6.
+The same argument applies when including further coefficients. Inconclusive
+reductions fall back to integer polynomial arithmetic.
+
+For larger filters the program first interpolates the endpoint coefficients
+of $W/\Delta_f$ modulo $p$, using the monic normalization of $G$. It
+evaluates determinants at $604+10f-\kappa$ consecutive indices avoiding
+the factors of $\Delta_f$, checking degree $603+10f-\kappa$ at both ends.
+Coprimality of these two polynomials certifies $\delta=0$. The coefficient
+bound and exact division follow from Sections 4--6. This shortcut suffices
+even for the damaged degree-43 filters below.
+\[
+\begin{array}{lrrrrr}
+\toprule
+ H &\deg D& f&\kappa&s&m\\
+\midrule
+ R&43&0&0&27&603\\
+ R(z)(z+1)^3&43&3&12&27&621\\
+ R^2&43&43&22&27&1011\\
+ z^{43}R(1/z)&18&25&0&52&853\\
+ R-288z^{43}&0&42&0&70&1023\\
+ R+1&0&43&0&70&1033\\
+\bottomrule
+\end{array}
+\]
+
+\sub{Independent checks and limits}
+The \file{verify.py} tests use finite field extensions for all 20 distinct
+symbol roots. For 28 filters the code also evaluates the determinant by
+rational division and numerical index substitution, independently of
+polynomial elimination. All 84 residuals at $N=150,512,1024$ vanish against
+the \repo{compare.py}{moment expansion}. Altering, reversing or truncating a
+filter, shifting the index or changing a lag coefficient gives a nonzero
+residual in the specified tests. See \file{verify.txt}. These checks test
+implementation separately from the unbounded argument.
+
+Equation (1) concerns eventual recurrences. It makes no claim on first
+valid indices or forward solvability for arbitrary filters. Beyond residual
+degree one the determinant and gcd decide each filter. A natural next
+question is to describe the exceptional locus for quadratic $K$ and decide
+whether it contains a rational polynomial.
+\end{document}
