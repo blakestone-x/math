@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\N}{\mathcal N}
+
+\title{A Certified Interval of Strict Dimension Separation\\
+for Stochastic Wall-to-Wall Transport}
+\author{Private research draft}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the periodic covariance model of stochastic incompressible wall-to-wall
+transport, an existing exact certificate proves a strict separation between
+the three- and four-dimensional optima at budget $B=1000$.  We show that the
+same fixed certificates establish a uniform strict separation on a nontrivial
+closed interval.  The proof uses an exact endpoint enclosure: the planar dual
+objective is increasing in $B$, while one physical four-dimensional trial
+scaled to the lower endpoint remains feasible at every larger budget.  No
+optimizer continuation or support persistence is assumed.
+\end{abstract}
+
+\section{Statement}
+
+On the height-one slab with $2\pi$-periodic horizontal variables, let
+$\N_d(B)$ denote the optimal vertical heat flux in total dimension $d$, for
+mean conductivity
+\[
+I+\frac12\sum_j u_j\otimes u_j
+\]
+and normalized total gradient energy at most $B^2$.  Set
+\[
+B_-:=\frac{1999993}{2000}=999.9965,
+\qquad
+B_+:=\frac{2000007}{2000}=1000.0035.
+\]
+
+\begin{theorem}\label{thm:interval}
+For every real $B\in[B_-,B_+]$,
+\[
+\N_4(B)-\N_3(B)>\frac{47}{500000}=0.000094.
+\]
+In particular, $\N_3(B)<\N_4(B)$ throughout the closed interval.
+\end{theorem}
+
+\section{Fixed-certificate endpoint argument}
+
+The reviewed nine-shell planar certificate supplies a feasible dual weight,
+with exact quantities $I>0$, $J$, and $\lambda>0$.  Its local quadratic-form
+inequalities and its cover of all squared planar radii are independent of the
+budget.  At budget $B$ its objective is
+\begin{equation}\label{eq:dual}
+U_3(B)=\frac{J+(B^2/2)\lambda}{I^2}.
+\end{equation}
+Consequently $U_3$ is increasing for $B>0$, and
+\begin{equation}\label{eq:upper}
+\N_3(B)\le U_3(B)\le U_3(B_+)
+<\frac{135862713}{500000}.
+\end{equation}
+
+For the lower bound, let $E$ be the energy of the fixed physical
+four-dimensional trial shape, and let $\overline E\ge E$ be the exact
+panelwise upward-rounded energy used by the checker.  Scale every velocity
+amplitude by $B_-/\sqrt{\overline E}$.  The scaled trial has energy
+\[
+\frac{B_-^2}{\overline E}E\le B_-^2,
+\]
+and the factor $1/2$ in the covariance gives the scalar conductivity
+coefficient $B_-^2/(2\overline E)$.  Exact Bernstein positivity and a
+reciprocal-resistance inequality yield
+\begin{equation}\label{eq:lower}
+\frac{3396569}{12500}<L_4(B_-)\le \N_4(B_-).
+\end{equation}
+The admissible sets are nested in $B$, so the same trial remains feasible for
+every $B\ge B_-$ and $L_4(B_-)\le\N_4(B)$.
+
+Combining \eqref{eq:upper} and \eqref{eq:lower} gives
+\[
+\N_4(B)-\N_3(B)
+>\frac{3396569}{12500}-\frac{135862713}{500000}
+=\frac{47}{500000},
+\]
+which proves Theorem~\ref{thm:interval}.
+
+\section{Exact computational certificate}
+
+\begin{proposition}\label{prop:computation}
+The file \texttt{certify\_interval.py}, using the content-hashed public
+\texttt{b1000-sharp} inputs, verifies all strict rational comparisons in
+\eqref{eq:upper}--\eqref{eq:lower}.  Its full mode replays the
+$B$-independent planar spectral cover through cutoff $176711340$, making
+$1845$ exact form calls over $644$ certified blocks and directly checking all
+represented unresolved leaves.
+\end{proposition}
+
+The checker uses Python integers and \texttt{Fraction} objects for every proof
+decision.  The exact lower-endpoint fraction is very large; the transcript
+records a reproducible hash of its canonical reduced numerator and denominator
+as well as the compact strict rational chain used in the theorem.  Decimal
+output is diagnostic only.
+
+\section{Scope and limitations}
+
+The nine planar radii select a dual certificate; they are not asserted to be
+the support of an optimizer.  Likewise, the seven four-dimensional radii
+specify one physical trial and are not claimed to be necessary.  The result
+does not prove uniqueness, minimum stochastic rank, differentiability in
+$B$, or persistence of any optimizer support.  It is an internally checked
+computer-assisted theorem, not a proof-assistant formalization, and remains
+subject to external specialist review.
+
+\section*{Reproduction}
+
+With the interval directory beside the reviewed \texttt{b1000-sharp}
+directory, run
+\begin{verbatim}
+python3 -B certify_interval.py --source /path/to/b1000-sharp
+sha256sum -c SHA256SUMS
+\end{verbatim}
+The expected exact output is recorded in \texttt{transcript.txt}.
+
+\end{document}
