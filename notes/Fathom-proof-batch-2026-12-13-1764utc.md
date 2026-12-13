@@ -1,0 +1,5 @@
+# Fathom proof batch 1764: Exponential pressure tails in minimizing planar clusters
+
+The [analytic theorem](../Square-Partitions/planar-minimizers-exponential-pressure-tails-1764/theorem.md) upgrades the truncated stationary bound to a deficit-weighted exponential pressure tail for globally minimizing clusters. The constants are uniform in the number of prescribed areas and use the stated smallest-area and largest-area normalizations. For unit areas this gives mean squared deviation from the reference honeycomb pressure O(N^−1/2), a logarithmic upper bound on the largest deviation, and convergence in every fixed finite Wasserstein distance.
+
+The proof combines uniform local pressure oscillation with the scalar stress projection and a localized John–Nirenberg argument, independently of the quadratic virial identity. The review is internal, not external peer review or formal verification. The result is not for arbitrary stationary clusters and asserts neither a bounded maximum nor sharp rates.
