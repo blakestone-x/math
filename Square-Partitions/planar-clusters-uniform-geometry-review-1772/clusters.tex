@@ -1,0 +1,1320 @@
+\documentclass[12pt,letterpaper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr}
+\usepackage[margin=.93in,top=.90in,bottom=.91in,headheight=16pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162D40}
+\definecolor{sea}{HTML}{00685E}
+\definecolor{slate}{HTML}{405F71}
+\definecolor{aqua}{HTML}{D4EFE7}
+\definecolor{ice}{HTML}{E8F0F8}
+\definecolor{sand}{HTML}{F8E7C6}
+\definecolor{brick}{HTML}{9D462B}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,
+ pdftitle={Uniform regularity, connected chambers and pressure in planar clusters},
+ pdfauthor={Blake Stone math project, AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\rh}{Planar clusters}
+\newcommand{\topic}[1]{\renewcommand{\rh}{#1}}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace/\enspace\textsc{Geometric analysis}}
+\fancyhead[R]{\color{slate}\small\rh}
+\fancyfoot[L]{\color{slate}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{3.5pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\half}{\tfrac12}
+\newcommand{\st}{\ast}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\AAir}{\mathcal A}
+\newcommand{\one}{\mathbf1}
+\newcommand{\BL}{\mathrm{BL}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\diff}{\mathbin{\triangle}}
+\newcommand{\lead}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\titleline}[1]{{\large\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\figtext}[2]{{\small\color{slate}\textbf{Figure #1.}\enspace #2\par}}
+\newcommand{\notebox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par\medskip}
+\newcommand{\refnote}[2]{\href{https://github.com/blakestone-x/math/blob/#1/Square-Partitions/#2}{\textsc{proof}}}
+\newcommand{\metric}[2]{\href{https://github.com/blakestone-x/math/blob/19f1461113a7c9d2c51657bc2281f0de33cab41b/Square-Partitions/planar-honeycomb-metric-stability-1736/#1}{#2}}
+\newcommand{\stationary}[2]{\href{https://github.com/blakestone-x/math/blob/8cc3b914bf52037748e07c639dacdee8e70d79b3/Square-Partitions/planar-honeycomb-pressure-concentration-1746/#1}{#2}}
+\newcommand{\uniform}[2]{\href{https://github.com/blakestone-x/math/blob/b95884665502b1a708742e3d0824dfa3b01fd230/Square-Partitions/planar-cluster-uniform-regularity-1757/#1}{#2}}
+\newcommand{\curv}[2]{\href{https://github.com/blakestone-x/math/blob/08e6049a2949c0df06b5e65855fa54f7d1e4f844/Square-Partitions/planar-honeycomb-sharp-curvature-energy-1759/#1}{#2}}
+\newcommand{\tails}[2]{\href{https://github.com/blakestone-x/math/blob/8f0fe299aea2d852cfc3f4b214178c1317574bf1/Square-Partitions/planar-minimizers-exponential-pressure-tails-1764/#1}{#2}}
+\newcommand{\theot}[2]{\par\smallskip\textcolor{sea}{\textbf{Theorem #1}}\quad\textbf{#2.}\enspace}
+\newcommand{\lemt}[2]{\par\smallskip\textcolor{sea}{\textbf{Lemma #1}}\quad\textbf{#2.}\enspace}
+\begin{document}
+\color{ink}
+
+\topic{13 December 2026}
+\pdfbookmark[1]{Overview}{overview}
+{\fontsize{24}{28}\selectfont\bfseries Uniform regularity, connected chambers\\[2pt]and pressure in planar clusters\par}
+\vspace{7pt}
+
+\lead{Abstract.} In a least-perimeter planar cluster of $N$ prescribed unit areas,
+at most $C\sqrt N$ chambers fail to be simply connected with six sides. The
+total squared curvature integrated over the interfaces is of order $\sqrt N$.
+For pressures $p_i$ with exterior pressure zero, $p_*=12^{1/4}/2$ and
+$q_i=|p_i-p_*|$, we obtain
+\[
+ \sum_{i=1}^N \big(e^{c q_i}-1-cq_i\big)
+       \le C\big(\PP-12^{1/4}N\big).
+\]
+Here $\PP$ counts each interface once. In particular the mean square
+pressure deviation is $O(N^{-1/2})$. The proof combines two estimates with
+different hypotheses: a metric excess bound that permits arbitrarily small
+components, and uniform regularity for minimizers with every prescribed
+area at least one. For the latter we repair all area constraints at once
+and use a signed second variation to exclude small faces.
+
+\medskip
+\begin{minipage}[c]{.44\linewidth}
+\centering
+\begin{tikzpicture}[scale=.373,line join=round]
+\foreach \q in {-3,...,3}{
+ \foreach \r in {-3,...,3}{
+  \pgfmathtruncatemacro{\k}{max(abs(\q),abs(\r),abs(\q+\r))}
+  \ifnum\k<4
+   \pgfmathsetmacro{\cx}{1.5*\q}
+   \pgfmathsetmacro{\cy}{sqrt(3)*(\r+\q/2)}
+   \ifnum\k=3 \def\col{sand}\else \def\col{aqua}\fi
+   \begin{scope}[shift={(\cx,\cy)}]
+    \draw[fill=\col,draw=ink,line width=.48pt] (0:1)
+         \foreach \ang in {60,120,...,300}{--(\ang:1)}--cycle;
+   \end{scope}
+  \fi
+ }}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.53\linewidth}
+\figtext{1}{A comparison cluster, not an asserted minimizer. A patch of
+$m$ complete rings has $1+3m(m+1)$ cells and $6(2m+1)$ exposed sides.
+The outer ring is shaded gold.}
+\smallskip
+Each regular unit hexagon has side $\rho/3$,
+where $\rho=12^{1/4}$. Half the outside perimeter is exactly the excess
+$\PP-\rho N$. In the illustrated case $m=3$, one has $N=37$
+and excess $7\rho$.
+\end{minipage}
+
+\medskip
+\lead{The distinction that matters.}
+One chamber is one prescribed label, not necessarily one piece. Near
+equality in a perimeter inequality can control the \emph{total length}
+of secondary components without controlling their number. An independent
+lower bound on the size of every component turns the length estimate into
+a count. Neither step presupposes that the chambers are connected.
+
+\notebox{\textbf{Scope.} This is a review manuscript of five linked research
+notes, not a report of external peer review or formal verification. The
+full connectedness conjecture remains open here. The estimates do not
+select a single orientation for the honeycomb or a unique macroscopic shape.}
+
+\newpage
+
+\topic{Results and dependencies}
+\sect{What is uniform, and over which clusters?}\label{sec:results}
+
+A finite cluster consists of pairwise essentially disjoint finite-perimeter
+sets $E_1,\ldots,E_N\subset\R^2$ of positive finite areas $A_i$. Its exterior
+$E_0$ is the complement of their union. We write
+\[
+ M=\sum_{i=1}^N A_i,\qquad \PP=\half\sum_{i=0}^N P(E_i),\qquad
+ \rho=12^{1/4},\qquad p_*=\rho/2.
+\]
+Area sums omit the exterior. A minimizer means a \emph{global} minimum
+of $\PP$ at the exact areas, not lower constraints on them. In a regular
+network a face is a component of the open complement of the interface
+graph. Use regular open representatives and write $\mu$ for length on
+the graph. The exterior label may include bounded faces.
+
+\theot{A}{Regularity independent of the number of labels}
+Suppose the cluster minimizes $\PP$ and every $A_i\ge1$. There are
+absolute constants $c,C,r_0>0$, independent also of $\max A_i$, such that
+for $0<r\le r_0$,
+\[
+ \mu(B_r(x))\le Cr\quad(x\in\R^2),\qquad
+ |f\cap B_r(x)|\ge cr^2,\quad \mu(B_r(x))\ge cr\quad(x\in\partial f)
+\]
+for each face $f$. Every bounded face has area and perimeter at least $c$,
+and $P(E_i)\le C A_i$ for $i\ge1$. Each arc between junctions has length at
+least $c$ and absolute curvature at most $C$. For the disk regard the circle
+as one arc. In general measure lengths in units of $\sqrt{\min_i A_i}$.
+
+\theot{B}{Unit-area minimizers}
+Let $A_i=1$ for each prescribed label, and put $D=\PP-\rho N$. At most
+$C\sqrt N$ labels fail to be simply connected with six sides. In total there
+are at most $C\sqrt N$ components beyond one largest component per
+prescribed label. With $\ell_e$ and $\kappa_e$ the length and signed curvature
+of each open edge, one has
+\[
+ c\sqrt N\ \le\ \sum_e\ell_e\kappa_e^2\ \le\ C D\ \le\ C'\sqrt N .
+\]
+Signs are immaterial in the energy. With pressures normalized as in
+\S\ref{sec:pressure}, the exponential estimate in the abstract holds.
+It controls absolute pressure deviations, whereas integrated curvature
+uses \emph{jumps} across individual interfaces.
+
+\lead{Why the comparison has this order.} Place unit regular hexagons in
+successive rows of length $\lceil\sqrt N\rceil$ in axial lattice coordinates,
+allowing a shorter last row. Only $O(\sqrt N)$ cells have missing neighbors.
+Half of the outside perimeter is the excess over $\rho N$, proving the
+upper estimate on $D$ for every $N$. The boundary lower estimate will
+follow from signed turning, without an assumption on pressure sign.
+
+\newpage
+
+\topic{Context and proof map}
+\titleline{The open problem and the scope of the advance}
+
+Hales's theorem \cite{Hales} identifies the regular hexagonal tiling as the
+benchmark. A finite cluster pays additionally for its exterior. In passing
+from perimeter to topology, the challenge is that a label may have many
+small components. The examples and estimates of Heppes and Morgan
+\cite{HM} and the discussion by Del Nin \cite[Chapter~3]{DelNin}
+give context for the finite-size problem.
+
+Caroccia, DeMason and Maggi \cite[Theorem~1.2]{CDM} obtain quantitative
+almost-honeycomb structure under hypotheses (C1)--(C5). In particular
+(C5) requires area at least $1/100$ for each cell with two through six sides.
+Their Remark~1.4 singles out the consequence for unit-area minimizers:
+$N-O(\sqrt N)$ connected chambers if the required area lower bound can
+be obtained. Theorem~A gives an \emph{unspecified} positive cutoff, not
+that numerical value. We combine it with a different estimate on the
+original labels to obtain the count in Theorem~B. We do not assert all
+the conclusions of \cite{CDM} with their constants.
+
+\medskip
+\lead{Reading the proofs.} The two geometric arguments can be read
+independently. The reference links below point to fixed revisions of the
+five technical notes. Each row names the portion needed here.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{.108\linewidth}p{.365\linewidth}p{.462\linewidth}@{}}
+\toprule
+\textbf{Note} & \textbf{Hypotheses} & \textbf{Role in this manuscript}\\
+\midrule
+\metric{theorem.md}{1736} & Arbitrary partition, $A_i\le1$ &
+Metric excess, small-face deletion and the \metric{curve.md}{marked-curve appendix}.\\
+\uniform{theorem.md}{1757} & Global minimizer, $A_i\ge1$ &
+Repair of all areas, face size, edge length and local pressure differences.\\
+\curv{theorem.md}{1759} & Unit areas, global minimizer &
+Normal-line discrepancy and a \curv{sharpness.md}{boundary lower bound}.\\
+\stationary{theorem.md}{1746} & Stationary, $A_i\le1$ &
+Truncated pressure fluctuations, including the non-minimizing obstruction.\\
+\tails{theorem.md}{1764} & Global minimizer, $A_i>0$ &
+Bounded mean oscillation and an exponential tail with an excess prefactor.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Which parts are imported?} The precise marked-curve estimate in
+\S\ref{sec:metric} is used with its linked proof; we explain its compactness
+and local estimates. The finite-perimeter approximation and scalar weak
+endpoint estimate are also referenced explicitly. We give the area repair,
+second variation and uniform-scale argument here, since a hidden dependence
+on $N$ there would change all the counting conclusions.
+
+\newpage
+
+\topic{Metric excess}
+\sect{A perimeter budget on the original labels}\label{sec:metric}
+
+For a finite-perimeter set $E$ let $V_E$ be the boundary measure recording
+the unoriented normal line:
+\[
+ \int \phi\,dV_E
+  =\int_{\partial^* E}\phi(x,\nu_E\otimes\nu_E)\,d\HH^1(x).
+\]
+Use the bounded-Lipschitz norm testing against functions bounded by one
+and $1$-Lipschitz in $|x-y|+\|Q-R\|_{\mathrm F}$, with the Frobenius matrix
+norm. Let $H$ range over unit regular hexagons, with arbitrary positions
+and orientations. Set
+\[
+ d(E)=\inf_H \big\{|E\diff H|+\|V_E-V_H\|_{\BL}\big\},
+ \qquad \Psi(u)=\min(u,u^2)\quad(u\ge0).
+\]
+
+\theot{C}{Metric excess}
+If $0<A_i\le1$ and $D=\PP-\rho M$, without any minimizing hypothesis,
+\begin{equation}\label{eq:metrics}
+ P(E_0)+\sum_{i\ge1}\sqrt{A_i}\,
+  \big[1-A_i+\Psi(d(A_i^{-1/2}E_i))\big]\le C D .
+\end{equation}
+The same holds for countably many labels with finite total area and
+perimeter. In any decomposition into positive pieces with additive
+perimeters, the sum of all perimeters other than those of one largest
+piece per original label is at most $CD$.
+
+\lead{Local input.}
+Mark $k\ge2$ points in order on a positively oriented rectifiable Jordan
+curve of length $L$ enclosing a disk $F$ of area $B$. Close each arc $e$
+by its reverse chord and call the resulting signed area $x_e$. With
+$\lambda=.0505$, $a_0=2\pi/\sqrt3$ and $\gamma=1-\rho/(2\sqrt\pi)>0$, put
+\[
+ T_F=\sum_e\max(-1/2,\min(1/2,x_e)),\qquad
+ g_F=L+\rho T_F+\lambda(k-6)-2\rho\min(1,B).
+\]
+By the \metric{curve.md}{marked-curve lemma, (A1)--(A3)}, there is a
+fixed $\eta\in(0,1/2)$ such that if $B\ge(1-\eta)a_0/k^2$ for $k<128$
+(no condition for $k\ge128$), then
+\[
+ g_F\ge c|k-6|,\qquad \gamma L\le g_F+2\rho+6\lambda .
+\]
+For $k=6$ and $g_F$ sufficiently small, $.9<B<1.1$, $L<4$, and the six
+ordered constant-speed arcs $r_j$ on $[0,1]$ match the sides $h_j$ of a
+unit regular hexagon, also at constant speed:
+\begin{equation}\label{eq:matching}
+ |B-1|+\sum_j\left(\|r_j-h_j\|_\infty^2+
+ \int_0^1|r_j'-h_j'|^2\right)\le C g_F .
+\end{equation}
+Each arc then has length in $(.4,.8)$; the sum of length excesses over
+the chords is at most $C g_F$. These derivative bounds will matter again
+for the pressure estimate.
+
+\newpage
+
+\topic{Local inequality and deletion}
+\titleline{Why a slightly relaxed area threshold is enough}
+
+For a closed path of length $l$, signed area has absolute value at most
+$l^2/(4\pi)$ by periodic Wirtinger and Cauchy--Schwarz. Doubling a single
+arc by reflection across its chord gives $|x_e|\le l_e^2/(2\pi)$; after
+truncation the bound is $l_e/(2\sqrt\pi)$. This gives the estimate for
+$\gamma L$ and $g_F\ge .01k$ when $k\ge128$.
+
+For bounded $k$, Hales \cite[\S4, Theorem~4]{Hales} applies above
+$a_0/k^2$. Here is the compactness idea for the relaxation. Bound $g_F$
+above, translate the first mark to zero, and take uniform limits on the
+individual constant-speed arcs. Signed excesses converge but lengths can
+drop. Replace each limiting arc by a shortest arc with the same endpoints
+and signed excess. It is a segment for zero excess, otherwise a circular
+arc, possibly a full circle for coincident endpoints. Indeed, with chord
+length $d>0$ choose the angle $0<\theta<2\pi$ by
+\[
+ |x_e|/d^2=(\theta-\sin\theta)/(8\sin^2(\theta/2)).
+\]
+Appending the complementary circular arc to any competitor proves the
+comparison by signed isoperimetry. The replacement is piecewise simple,
+with repeated marks allowed. At the original threshold, a limiting
+nonpositive gap thus forces a unit regular hexagon by Hales, with exactly
+six straight sides and no loss of length. For $k\ne6$ this gives a strict
+gap; for $k=6$ it excludes a thin strip just below $a_0/36<1$.
+
+Near equality the chord polygon has perimeter $p$ and area $B-T_F$.
+The local polygon calculation in \metric{curve.md}{Appendix C of 1736}
+gives $p-2\rho\sqrt{B-T_F}\ge cZ$, with $Z$ the squared normalized vertex
+error after translation, rotation and scaling. Write $z=L-p$. A transverse
+Wirtinger estimate on the arcs gives
+\[
+ z\ge \frac{\pi^2 T_F^2}{2\sum l_e^3}\ge1.5 T_F^2 .
+\]
+At $B=1$, the term $2\rho(\sqrt{B-T_F}-\min(1,B))+\rho T_F$ is at least
+$-.6 T_F^2$ for $|T_F|<.1$; moving $B$ from one gains $c|B-1|$.
+Consequently $g_F\ge .6z+cZ+c|B-1|$. For a constant-speed arc with
+displacement $v_e$, $\int_0^1|r_e'-v_e|^2=l_e^2-|v_e|^2$. This gives
+\eqref{eq:matching} with the vertex estimate. The position and derivative
+bounds imply $d(F)\le C\sqrt{g_F}$ by winding number outside the boundary
+tube and direct matching of normal lines.
+
+\lead{What the slack buys.}
+A deletion at the exact Hales threshold can save only the nominal price
+of the area lost. The factor $1-\eta$ creates a strict surplus that pays for
+the actual length removed. This is essential when there are many labels
+or arbitrarily small pieces.
+
+\newpage
+
+\topic{Graph bookkeeping}
+\titleline{Deleting small faces without losing track of labels}
+
+First work on a finite compact embedded network, trivalent apart from
+bends, permitting isolated loops and nested components. Give each
+physical face a distinct identity. For a bounded face $f$ write $v_f$ for
+its actual area, $B_f$ for the area inside its outer boundary with holes
+filled, $L_f$ for that outer length and $k_f$ for its junction count.
+Take one connected graph component $K$ in isolation. Its bounded faces
+correspond to the physical faces that have their outer boundary on $K$.
+The boundary walks are simple since there are no bridges and at each
+trivalent vertex the sectors are distinct faces. Every inner boundary
+lies on the outside of a nested component.
+
+Let $Z=\sum_f\min(1,v_f)$ over \emph{all} bounded faces, including bounded
+exterior pieces. Initially $Z_0\ge M$. When a face fails the area test
+above, merge it into the neighbor across its longest outer arc, deleting
+all common seams and suppressing bends. Retain the recipient's identity;
+do not automatically merge faces of the same original color. The saved
+length for $k_f\ge2$ is at least
+\[
+ \frac{L_f}{k_f}\ge\frac{2\sqrt{\pi B_f}}{k_f}
+ \ge\frac{\rho}{\sqrt{1-\eta}} B_f
+ \ge\frac{\rho}{\sqrt{1-\eta}} v_f .
+\]
+For an isolated loop delete it if $B_f<1/2$; the same last estimate holds.
+A deletion loses at most $v_f$ from $Z$. Write $S$ for total length
+removed, $R$ for the sum of deleted areas counting repetitions, and
+$\PP',Z'$ for final values. Then
+\[
+ \rho R\le\sqrt{1-\eta}\,S,\qquad Z'-M+R\ge Z_0-M\ge0.
+\]
+The sum of deleted outer perimeters is at most $127S$. This says nothing
+yet about their holes.
+
+For a surviving component $K$ with junctions let $p_K,k_\infty$ be its
+outside length and junction count. Euler gives
+$\sum_{f\text{ in }K}(6-k_f)=6+k_\infty$ on bounded walks. The truncated
+excesses cancel, with the outside walk keeping its face to the left. Hence
+\[
+ 2\,\mathrm{length}(K)-2\rho\sum_{f\text{ in }K}\min(1,B_f)
+ \ge\sum_{f\text{ in }K}g_f+\gamma p_K+6\lambda .
+\]
+For a surviving isolated loop the left side is at least $2\gamma p_K$ and
+its filled area is at least $1/2$. Since $B_f\ge v_f$, the decomposition
+\[
+ D=(\PP'-\rho Z')+(S-\rho R)+\rho(Z'-M+R)
+\]
+has nonnegative summands and gives
+\begin{equation}\label{eq:budget}
+ S+R+(Z_0-M)+\sum_{f:k_f\ge2}g_f+\sum_K(1+p_K)\le C D .
+\end{equation}
+
+\newpage
+
+\topic{Returning to the original partition}
+\titleline{Which sides belong to which chamber?}
+
+For a physical identity $f$ compare its original boundary measure $V_f^0$
+with its final one $V_f^1$, zero if erased. Include the unbounded identity.
+Then $\sum_f\|V_f^0-V_f^1\|_{\TV}\le CD$. Indeed deleted sides cost $2S$.
+Charge retained sides whose identity changed on an outer boundary to the
+deleted outer perimeters. A retained side changed along a hole was then on
+the outside of its graph component. It remains outside its final component:
+an exterior path avoiding the old graph component avoids its surviving
+subgraph. Such lengths cost at most a fixed multiple of $\sum p_K$.
+Only initial and final assignments matter, not how often a side changed.
+
+Select bounded terminal disks with six sides and $g_f$ below a fixed small
+threshold, whose surviving original face (the core) had area $>1/2$ and
+a prescribed label. All other bounded faces have number and summed
+perimeter at most $CD$. Indeed \eqref{eq:budget} pays for nontypical
+degrees and gaps, loops, and faces with holes; each inner boundary occurs
+on a component's outside. A good disk with a core of area at most $1/2$
+must have gained at least $.4$, charged to $R$. Larger exterior cores cost
+$2(Z_0-M)$ in number. The perimeter bound follows from the local length
+estimate and the outside lengths.
+
+Selected disks $F_i$ correspond to distinct labels since $A_i\le1$.
+All original faces except selected cores have total perimeter at most
+$CD$ by the boundary comparison. For prescribed pieces this also pays
+their area by isoperimetry. The selected cores gained at most $R$ in total.
+Using \eqref{eq:matching} gives
+\begin{equation}\label{eq:transfer}
+ P(E_0)+\sum_{\mathrm{unselected}}P(E_i)
+ +\sum_{\mathrm{selected}}\big(\|V_{E_i}-V_{F_i}\|_{\TV}
+       +|E_i\diff F_i|+1-A_i\big)\le CD .
+\end{equation}
+For selected labels, $d(A_i^{-1/2}E_i)$ is at most $C$ times $\sqrt{g_{F_i}}$
+plus $C$ times the corresponding errors in \eqref{eq:transfer}. The scale
+is bounded by $\sqrt2$; resize the enlarged hexagon about its own center.
+Since $\Psi$ is $2$-Lipschitz and $\Psi(u)\le u^2$, this proves their part
+of \eqref{eq:metrics}. Otherwise use $d(A_i^{-1/2}E_i)\le 2+2\rho+
+P(E_i)/\sqrt{A_i}$ and $\Psi(u)\le u$.
+
+\lead{Passage to finite perimeter.}
+We use the \metric{theorem.md}{density argument of 1736, \S6}, based on
+\cite[Theorem~2.1, Corollary~2.4]{BCG}: polygonal trivalent approximations
+converge in measure by label, in each perimeter and in the normal-line
+metric, with the area cap retained. A final dilation enforces the cap after
+truncation and junction resolution. For countably many labels merge
+the tail into the exterior first. To get the secondary perimeter estimate,
+apply \eqref{eq:metrics} to the split list. Every nonlargest piece has area
+$A\le1/2$ and $P(F)\le\sqrt A(2\rho+d(A^{-1/2}F))$ by the constant test.
+This proves Theorem~C.
+
+\newpage
+
+\topic{Uniform area repair}
+\sect{Repairing many areas with one field}\label{sec:regular}
+
+We now prove Theorem~A, independently of Theorem~C. Suppose $A_i\ge1$
+and the cluster minimizes perimeter. The case $N=1$ is immediate. By
+classical planar regularity \cite{Morgan,PT}, the graph is compact, finite,
+with straight or circular edges meeting in triples at $120^\circ$. Real
+constant pressures $p_i$ have $p_0=0$. On an edge oriented with $i$
+on the left and $j$ on the right, if $n$ is the right normal and $\tau$
+the unit tangent, then $\tau'=-\kappa n$ with $\kappa=p_i-p_j$. For
+$T=\tau\otimes\tau\,\mu$ and $p=\sum_i p_i\one_{E_i}$, integration along
+edges and endpoint balance give
+\begin{equation}\label{eq:stationary}
+ \int DX:dT=\int p\,\dv X .
+\end{equation}
+The graph is connected by sliding an innermost component through the
+surrounding label until first contact; overlap would save length, otherwise
+the contact would violate regularity \cite[Remark~1.1]{CDM}. No bridge is
+possible since opposite labels differ. Thus each bounded face is a Jordan
+disk; no single label is assumed connected.
+
+\lead{A provisional scale.} Suppose, with $0<s<1/4$ and fixed $H\ge1$,
+\begin{equation}\label{eq:scale}
+ \mu(B_s(x))\le Hs\quad\text{for all }x,\qquad P(E_i)\le H A_i/s
+ \quad(i\ge1).
+\end{equation}
+We shall improve $s$ to $\sqrt s$ with the \emph{same} $H$. The starting
+scale may depend on the cluster. Constants $C_H$ only depend on $H$ and
+a fixed smooth nonnegative radial kernel $\zeta$ supported in the unit disk
+with integral one. Set $L=\log(e/s)$, $b=s/(16H)$, $\zeta_b(x)=b^{-2}\zeta(x/b)$.
+For $z\in\R^N$ define
+\[
+ f_z=\sum_{i=1}^N z_i\one_{E_i}/A_i,\qquad
+ Y_z=\nabla\Phi*(\zeta_b*f_z),\qquad \Phi(x)=\frac{\log|x|}{2\pi}.
+\]
+Both $\|f_z\|_1$ and $\|f_z\|_\infty$ are at most $\|z\|_1$.
+Since $\dv Y_z=\zeta_b*f_z$, the volume derivative
+$(Bz)_i=\int_{E_i}\dv Y_z$ has
+\[
+ \|B-I\|_{\ell^1\to\ell^1}\le
+ \max_i bP(E_i)/A_i\le1/16,\qquad \|B^{-1}\|_{\ell^1\to\ell^1}\le2 .
+\]
+Indeed the column error is bounded by the $L^1$ translation estimate
+for that indicator, divided by its area. Unlike a separate local repair
+near each chosen interface, this inverse does not deteriorate as the
+number of constraints grows. For the standard volume-fixing approach
+see \cite[Theorem~5.1]{NPT}.
+
+\newpage
+
+\topic{A compensated second-order term}
+\titleline{The pressure need not be bounded in advance}
+
+\lemt{1}{Repair estimates}
+For $Y=Y_z$ under \eqref{eq:scale},
+\begin{equation}\label{eq:repair}
+\begin{aligned}
+ \|Y\|_\infty+\|DY\|_2&\le C\|z\|_1,&
+ \|DY\|_\infty&\le C_H L\|z\|_1,\\
+ \int|DY|^2d\mu&\le (C_H/s)\|z\|_1^2,&
+ \left|\int p\det DY\right|&\le (C_H L/s)\|z\|_1^2 .
+\end{aligned}
+\end{equation}
+The last assertion concerns the signed integral. Bounding the integrand
+in absolute value first would lose the compensation.
+
+\lead{Proof.}
+Normalize $\|z\|_1=1$. The distribution $K=D^2\Phi$ is $\half I\delta_0$
+plus the spherical principal value of
+\[
+ K(x)=\frac{I|x|^2-2x\otimes x}{2\pi |x|^4}\qquad(x\ne0).
+\]
+This follows by integration by parts outside a small circle. By radial
+averaging off $B_b$ and scaling inside, $|K*\zeta_b|\le C(b+|x|)^{-2}$;
+the analogous gradient bound has exponent $-1$. Splitting at radius one
+gives the sup estimates. It also gives $\|Y\|_4\le C$, $\|DY\|_{4/3}\le C_H L$
+by Young's inequality: the near kernels have $L^1$ norms $O(1),O_H(L)$
+respectively, and the far kernels are in the indicated target spaces.
+
+By Plancherel $W=K*f_z$ satisfies $\|W\|_2\le1$, since the multiplier
+is $\xi\otimes\xi/|\xi|^2$. Use $DY=\zeta_b*W$ and
+$|\zeta_b*W|^2\le\zeta_b*|W|^2$ with $\|\zeta_b*\mu\|_\infty\le Cb^{-2}Hs$.
+For $D^2Y$ use $|D\zeta_b|$ of mass $O(1/b)$ and height $O(b^{-3})$.
+Uniformly for all translations $h$ this gives
+\[
+ \int |DY(x+h)|^2d\mu(x)\le C_H/s,\qquad
+ \int |D^2Y(x+h)|^2d\mu(x)\le C_H/s^3 .
+\]
+Let $g=\det DY$. In \eqref{eq:stationary} set $X=\nabla\Phi*g$, cutting off
+outside the compact cluster. This is legitimate since $g$ is smooth and
+decays as $O(|x|^{-4})$ for each fixed graph. Thus
+$\int p g=\int (K*g):dT$. The last two bounds control the translated
+$L^1(d\mu)$ norms of $g,Dg$ by $C_H/s,C_H/s^2$ respectively. Subtract $g(x)$
+in the principal value integral over $|y|<s$. The $L^1(d\mu)$ cost of
+$g(x-y)-g(x)$ is at most $C_H|y|/s^2$, giving $C_H/s$ after integration
+against $C|y|^{-2}dy$. The point mass costs the same.
+
+\newpage
+
+\topic{Exact comparison after a change of labels}
+\titleline{Removing the dependence on the diameter}
+
+For $s\le|y|\le2$ the absolute kernel integral costs $C_H L/s$ using the
+translated bound for $g$. To dispose of the far field, use
+\[
+ g=\dv V,\qquad V=(Y_1\partial_2Y_2,-Y_1\partial_1Y_2),\qquad
+ \|V\|_1\le \|Y\|_4\|DY\|_{4/3}\le C_H L .
+\]
+Choose a smooth cutoff $\eta$, zero at radii below one, one beyond two.
+Move the derivative onto $\eta K$; its derivative is bounded by
+$C(1+|x|)^{-3}$. Its integral against every translate of $\mu$ is at most
+$C_H/s$ by covering a disk of radius $R\ge1$ with $O((R/s)^2)$ balls of
+radius $s$ and summing dyadically. The far contribution is at most
+$C_H L/s$. This proves Lemma~1.\hfill$\square$
+
+\medskip
+\lead{Exact area repair.}
+Reassign labels on a bounded set of total changed area $u$, giving
+$\widetilde E$, and assume $uL\le c_H$ for $c_H$ small. Seek
+$F=\id+Y_z$ with $|F(\widetilde E_i)|=A_i$. The exact two-dimensional
+Jacobian identity gives the equations
+\[
+ 0=d+Bz+U(z),\qquad d_i=|\widetilde E_i|-A_i,
+ \quad
+ U_i(z)=\int(\one_{\widetilde E_i}-\one_{E_i})\dv Y_z
+                     +\int_{\widetilde E_i}\det DY_z .
+\]
+Then $\|d\|_1\le2u$ and $\|U(z)\|_1\le C_H(uL\|z\|_1+\|z\|_1^2)$ by
+Lemma~1 and disjointness. The continuous map $-B^{-1}(d+U(z))$ maps
+$\|z\|_1\le8u$ into itself. Brouwer gives a solution. Throughout the ball
+$\|DY_z\|_\infty\le1/4$ by decreasing $c_H$; thus $F$ is bi-Lipschitz onto
+the plane by contraction for the inverse, with $1/2\le J_F=\det DF\le2$.
+
+\lead{The pressure sign.}
+Put $\widetilde p=\sum_i p_i\one_{\widetilde E_i}$ using the \emph{old}
+constants. Since $\int\widetilde p J_F=\int p$, exactly
+\[
+ \int p\,\dv Y_z=\int(p-\widetilde p)J_F-\int p\,\det DY_z .
+\]
+The original graph deforms at cost at most $\int DY_z:dT+C\int|DY_z|^2d\mu$.
+By \eqref{eq:stationary} and Lemma~1, this is at most the first integral on
+the right plus $C_H(L/s)u^2$. If the relabeling removed seam length $d_-$
+and added $d_+$, comparing the two graphs \emph{after} deformation gives
+\begin{equation}\label{eq:cost}
+ \boxed{\half d_-\le 2d_+ +\int(p-\widetilde p)J_F+C_H(L/s)u^2 .}
+\end{equation}
+In particular, filling with a maximum-pressure label has no positive
+first-order cost. This remains true for arbitrarily large multipliers.
+
+\newpage
+
+\topic{Excluding small faces}
+\sect{A signed variation at a triple junction}\label{sec:faces}
+
+\lemt{2}{An improved perimeter scale}
+Under \eqref{eq:scale}, given any fixed $A>0$, if $s$ is small enough
+in terms of $H,A$, no bounded face has perimeter $\ell\le A\sqrt s$.
+This includes bounded components of the exterior.
+
+\lead{Proof.} Suppose such a face $f$ has label $i$, area
+$u\le\ell^2/(4\pi)$ and $k$ sides. Orient it counterclockwise with
+outward normal $n$. Each corner contributes $\pi/3$ to total turning,
+so $\sum_e\kappa_e\ell_e=(6-k)\pi/3$. Reassign the whole face to
+a neighbor $j$. No new seam appears. If the shared length is $d_{ij}$,
+\eqref{eq:cost} gives
+\[
+ \half d_{ij}\le (p_i-p_j)u'+C_H(L/s)u^2,\qquad u/2\le u'\le 2u .
+\]
+Thus \emph{every} signed curvature on this face is at least $-C_H(L/s)u$,
+even on the shortest edges. The sum of the negative turns in absolute
+value is at most $C_H(L/s)u\ell=o(1)$. This excludes $k\ge7$. If $k=6$,
+a longest edge has length at least $\ell/6$. The repair error is $o(\ell)$,
+so this edge has curvature at least $c\ell/u$ and positive turn bounded
+below by a fixed positive number. Total turning excludes this case too.
+
+\medskip
+\begin{minipage}[c]{.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.06,line join=round,line cap=round,font=\small]
+\fill[aqua] (0,0)--(60:1.85) arc(60:180:1.85)--cycle;
+\draw[ink,line width=1.1pt,->] (-1.9,0)--(-.7,0);
+\draw[ink,line width=1.1pt] (-.7,0)--(0,0)--(60:1.9);
+\draw[ink,line width=1.1pt,->] (60:.65)--(60:1.25);
+\draw[slate,line width=.6pt] (0,0)--(-60:1.6);
+\draw[sea,->,line width=1.2pt] (0,0)--(0,-1) node[below] {$n_-$};
+\draw[sea,->,line width=1.2pt] (0,0)--(-30:1) node[right] {$n_+$};
+\draw[brick,->,line width=1.5pt] (0,0)--(-60:1.1547) node[right] {$V$};
+\fill[ink](0,0)circle(1.4pt);
+\node at (-.75,.85) {$f$};
+\node[above,ink] at (-1.28,0) {$\tau_-$};
+\node[right,ink] at (.72,1.27) {$\tau_+$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.55\linewidth}
+\figtext{2}{The displacement has outward normal speed one on both
+sides of $f$ and zero on the third edge. With the incoming tangent
+horizontal, $V=(1/\sqrt3,-1)$. Its tangential components are $1/\sqrt3$
+on arrival and $-1/\sqrt3$ on departure. Their signs determine the
+endpoint term in the second variation.}
+\end{minipage}
+
+\medskip
+For $k\le5$ we need a second variation. For a Lipschitz velocity $X$,
+smooth on each closed arc, the second derivative of perimeter minus
+the pressure-weighted areas along $\id+tX$ is
+\begin{equation}\label{eq:Q}
+ Q(X)=\int |X'-(X'\cdot\tau)\tau|^2d\mu-2\int p\det DX .
+\end{equation}
+Here prime denotes arclength derivative. If the first area derivatives
+vanish, $Q(X)\ge0$. Indeed add $Y_{z(t)}$ by the implicit function
+theorem with area derivative matrix $B$. The maps are bi-Lipschitz for
+small parameters, areas polynomial and lengths twice differentiable.
+Then $z'(0)=0$; the correction at second order cancels by stationarity.
+
+\newpage
+
+\topic{The volume-corrected instability}
+\titleline{A negative direction that survives volume correction}
+
+Take $V$ as in Figure~2 at each vertex of $f$, zero at other vertices.
+Give the sides of $f$ normal speed one, all other edges normal speed zero,
+and interpolate the tangential components linearly in arclength in the
+moving frame. This also works if a third edge joins two vertices of $f$.
+The result is Lipschitz on the graph by the distinct junction directions
+and compactness; extend each coordinate by the Lipschitz extension
+formula. Its extension constant need not be uniform. On the graph,
+\[
+ \|V\|_\infty\le C,\qquad \int|V'|d\mu\le Ck,\qquad
+ \sum_{e\ \mathrm{supporting}\ V}|\kappa_e|\ell_e\le4\pi k ,
+\]
+since $V$ is supported on at most $2k$ arcs there, each of total absolute
+curvature at most $2\pi$.
+
+Write $V=u_n n+w\tau$ on an oriented edge. By the signed area formula
+on the deformed faces $2\int p\det DV=\sum_e\kappa_e\int_e V\times V'$,
+where $\times$ is the planar determinant. With $n'=\kappa\tau$, the integrand
+of \eqref{eq:Q} on that edge is
+\[
+ \begin{aligned}
+ (u_n'-\kappa w)^2-\kappa\{u_n(w'+\kappa u_n)-w(u_n'-\kappa w)\}
+   &=(u_n')^2-\kappa^2u_n^2-\kappa(u_n w)' .
+ \end{aligned}
+\]
+Off $f$ this vanishes. Each side of $f$ gives the endpoint term
+$-2\kappa_e/\sqrt3$. Cauchy--Schwarz with the total turning for $k\le5$,
+and the individual pressure floors from the first comparison, give
+\[
+ Q(V)=-\sum_{e\subset\partial f}\kappa_e^2\ell_e
+  -\frac{2}{\sqrt3}\sum_{e\subset\partial f}\kappa_e
+ \le-\frac{\pi^2}{9\ell}+C_H(L/s)\ell^2 .
+\]
+
+\lead{Restoring all areas.}
+The vector of first area derivatives has $\ell^1$ norm at most $2\ell$
+by the normal speeds. Take $Y=Y_z$ with $Bz$ its negative, so
+$\|z\|_1\le4\ell$. Lemma~1 gives $|Q(Y)|\le C_H(L/s)\ell^2$.
+The mixed length term is bounded by $2\|DY\|_\infty\int|V'|d\mu\le C_HL\ell$.
+The mixed determinant is $\cof(DY):DV$. Each row of this cofactor
+matrix is divergence free, so integration by parts on each face bounds
+the pressure-weighted integral by
+\[
+ \sum_{e\ \mathrm{supporting}\ V}|\kappa_e|\int_e |V|\,|DY|\,ds
+ \le C_H L\ell .
+\]
+This uses no control of the extension's derivative away from the graph.
+Combining,
+\[
+ 0\le Q(V+Y)\le-\pi^2/(9\ell)+C_H\big((L/s)\ell^2+L\ell\big).
+\]
+Multiplication by $\ell$ gives a contradiction as $s\downarrow0$ when
+$\ell\le A\sqrt s$. This proves Lemma~2.\hfill$\square$
+
+\newpage
+
+\topic{Improving the spatial scale}
+\sect{From an arbitrary initial scale to a uniform one}\label{sec:scale}
+
+Set $R=\sqrt s$. Recolor $B_t(x)$ with a label of highest pressure, including
+the exterior among the choices. This is allowed even if the label was not
+present in the ball. For $t\le4R$ we change at most $\pi t^2$ of area and
+the repair applies. All seams in the open ball disappear, with at most
+$2\pi t$ added on its circle. The pressure term in \eqref{eq:cost} is nonpositive.
+Therefore, first at transverse radii and then by approximation,
+\begin{equation}\label{eq:clear}
+ \mu(B_t(x))\le8\pi t+C_H(L/s)t^4\le Kt
+ \qquad(0<t\le4R),\qquad K=30,
+\end{equation}
+since $L(4R)^3/s\to0$. In particular $K$ is independent of $H$.
+
+\lead{An acyclic neighborhood.}
+By Lemma~2 with $A=5K$, no cycle lies inside a disk of radius $3R$:
+a simple cycle encloses a bounded face whose perimeter would be at most
+$4KR$. Thus inside a generic circle of radius at most $3R$ the graph is a
+forest with trivalent interior vertices and all leaves on the circle.
+With $m$ crossings the forest has at most $2m$ cut edges.
+
+\lead{Density of a specified face.}
+For $x\in\partial f$ let $v=|f\cap B_R(x)|$, including the possibility
+that $f$ is the unbounded face. Coarea on $[R/2,R]$ bounds the integral
+of the number of crossings by $KR$ and the integral of circle length
+inside $f$ by $v$. Take a transverse cut of radius $r$ in this interval
+with at most $8K$ crossings and $\HH^1(f\cap\partial B_r)\le8v/R$.
+The boundary through $x$ must reach the circle since there is no cycle,
+so has length at least $R/2$ in the disk. Some cut edge on this boundary
+has length $\ell\ge\beta R$ with $\beta=1/(32K)$. The pressure jump
+across it is at most $2\pi/\ell$ by embeddedness.
+
+Recolor $f\cap B_r$ to the opposite label of that edge. The circle costs
+at most $8v/R$, and the pressure term at most $4\pi v/(\beta R)$.
+By \eqref{eq:cost},
+\[
+ \tfrac12\beta R\le(16+4\pi/\beta)v/R+C_H(L/s)v^2 .
+\]
+The last term is at most $v/R$ for small $s$, since $v\le\pi R^2$.
+Thus $v\ge b_0R^2$, where $b_0=\beta/(2(17+4\pi/\beta))$.
+
+\lead{Iteration.}
+A maximal disjoint family of radius-$R$ balls centered on $\partial E_i$
+contains at most $A_i/(b_0 R^2)$ members. Their doubles cover $\partial E_i$.
+Thus $P(E_i)\le(2K/b_0)A_i/R$. Fix $H\ge\max(10,K,2K/b_0)$, then
+$s_*>0$ small enough for all steps whenever $s\le s_*$. We have proved
+\eqref{eq:scale} at $\sqrt s$ with the same $H$.
+
+\newpage
+
+\topic{Curvature and edge lengths}
+\titleline{Getting started and controlling the pressure difference}
+
+For a fixed finite graph, \eqref{eq:scale} holds at all sufficiently small
+scales. Locally it has at most three branches, each a graph of slope at
+most one over a line of its own. Compactness and projection give length
+at most $6\sqrt2\,s$ in each sufficiently small ball, and the individual
+perimeters are finite. For any $r\le s_*$ start at $s=r^{2^m}$ with $m$
+large for this graph and iterate $m$ times. This proves the asserted
+length and face-density bounds at $r$. Taking $r=s_*$ gives the area
+and perimeter bounds in Theorem~A.
+
+Fix a small absolute $r_*>0$ such that balls of radii at most $4r_*$
+have these estimates and contain no cycles. Cut at a generic radius in
+$[3r_*,4r_*]$ with boundedly many crossings by coarea. The resulting
+forest has at most $M_0$ vertices, leaves and edges in total, uniformly.
+Among $t\in[r_*,2r_*]$ omit the ranges of distance from the center of
+all cut edges of length $<r_*/(4M_0)$, at cost at most $r_*/4$.
+Choose a transverse remaining cut with boundedly many crossings.
+Every edge crossing there has absolute curvature at most $8\pi M_0/r_*$.
+Every label present on an open piece of $B_{r_*}(x)$ occurs on an interval
+of the circle, for otherwise a face would be confined inside it. Reading
+the pressure changes around the circle proves
+\begin{equation}\label{eq:osc}
+ \max_{i,j\ \mathrm{present\ in}\ B_{r_*}(x)} |p_i-p_j|\le C_* .
+\end{equation}
+This bounds every curvature, but not pressures at distant points.
+
+\medskip
+\begin{center}
+\begin{tikzpicture}[scale=1.04,font=\small,line join=round,line cap=round]
+\foreach \x in {0,5.2}{
+\begin{scope}[xshift=\x cm]
+ \draw[slate!65,thin] (0,0) circle (1.42);
+ \foreach \a in {57,123,237,303}{\fill[ink] (\a:1.42) circle(1.6pt);}
+\end{scope}}
+\draw[sea,line width=1.05pt](123:1.42)--(-.17,0)--(237:1.42)
+ (57:1.42)--(.17,0)--(303:1.42);
+\draw[brick,line width=1.5pt](-.17,0)--(.17,0);
+\fill[ink](-.17,0)circle(1.6pt) (.17,0)circle(1.6pt);
+\draw[slate,->] (1.9,0)--(3.3,0);
+\begin{scope}[xshift=5.2cm]
+\draw[sea,line width=1.05pt](123:1.42)--(0,.27)--(57:1.42)
+ (237:1.42)--(0,0)--(303:1.42);
+\draw[brick,line width=1.5pt](0,.27)--(0,0);
+\fill[ink] (0,.27)circle(1.6pt) (0,0)circle(1.6pt);
+\end{scope}
+\node[slate] at (0,-1.73){Short central edge};
+\node[slate] at (5.2,-1.73){Shorter connecting tree};
+\end{tikzpicture}
+\end{center}
+\figtext{3}{Schematic surgery. Four or more long branches exit a disk,
+but their junctions lie close to its center. Connecting two nearby exits
+to a point on the angle bisector saves a fixed fraction of the radius.
+The competitor is not required to have triple angles.}
+
+\newpage
+
+\topic{Tree comparison}
+\titleline{Why an arbitrarily short edge is impossible}
+
+Take $\delta<1/(1000M_0)$ and a fixed small $R\le r_*/2$, where $M_0\ge4$
+is as above. Suppose an edge shorter than $\delta^{2M_0+4}R$ ends at $x$.
+Its endpoints are distinct since a loop would require a bridge.
+There are at most $M_0$ original vertices in $B_{2R}(x)$. Among the
+$M_0+1$ disjoint closed annuli of outer radii $\delta^{2j}R$,
+$0\le j\le M_0$, and inner radius $\delta$ times each outer radius,
+one has no vertex. Write its outer radius as $u$ and make a generic
+cut at $r\in[u/2,u]$.
+
+The tree containing the short edge has at least two interior vertices,
+thus $m\ge4$ leaves. Its vertices other than leaves are within $2\delta r$
+of $x$. Since $m$ is two more than the number of interior vertices, it
+is no greater than the leaf count of the containing tree at the earlier
+large cut, hence $m\le M_0$. The terminal segments alone cost at least
+$m(1-2\delta)r$.
+
+A star joining the leaves to $x$ costs $mr$. Some pair of rays makes an
+angle at most $\pi/2$. Move their meeting point a distance $r/10$ along
+the bisector and include the segment back to $x$. The pair and connection
+now cost at most
+\[
+ r\big(2\sqrt{1.01-\sqrt2/10}+.1\big)<1.97r .
+\]
+Thus the replacement saves more than $.02r$. Keep the other trees
+even if the replacement crosses them.
+
+\lead{Checking the boundary labels.}
+Two open boundary intervals that require different labels are separated
+by a pair of leaves of some original tree. To see this, insert the disjoint
+trees successively. Each splits a Jordan region into sectors between
+successive leaves: draw a leaf-to-leaf path first, then attach paths to
+the remaining leaves. At the first separation of the two intervals a
+leaf-to-leaf path separates them. Its endpoints separate them also in
+the circular order on the original disk. A connected replacement of that
+tree still contains a simple path between those two leaves, so the Jordan
+theorem preserves the separation. Label the new regions to match the
+boundary, assigning any old local label on enclosed regions. This
+argument charges at most the combined length of the retained and new
+trees, including in case of overlaps.
+
+\lead{Repair at fixed scale.}
+Use \eqref{eq:repair} at $s=r_*$, not at the tiny radius $r$. Changed area
+is $O(r^2)$, so the original graph deforms at cost $O(r^2)$ by
+\eqref{eq:osc} and the exact pressure identity, with $\|DF-I\|_\infty=O(r^2)$.
+The length difference on the replaced tree, of size $O(r)$ before repair,
+changes by at most $O(r^3)$. All other pieces cost at most their length in
+the deformed old graph. For small fixed $R$ the savings contradict
+minimality. This proves the lower edge bound and finishes Theorem~A.
+
+\newpage
+
+\topic{Connected chambers and curvature}
+\sect{Counting chambers and measuring curvature}
+
+Assume unit areas and global minimality. By Theorem~C the total length
+of secondary components is at most $CD$. Their perimeters are additive
+because two components of the same label cannot share an edge. Theorem~A
+gives a uniform positive perimeter per face, hence at most $CD$ extra
+components. Each chamber has bounded perimeter and every edge has
+length at least $\ell_*>0$, so the number of sides per chamber is bounded.
+
+The proof of \eqref{eq:budget} applies to the original piecewise circular
+network. Deleted length is at most $CD$, so at most $CD$ original edges
+are deleted: only whole arcs are removed or concatenated at existing
+junctions. Their endpoints and sides are incident to at most $CD$ original
+faces. Other bounded faces keep their sides and junctions, and remain
+distinct. At most $CD$ bounded terminal faces are outside the selected
+six-sided list. Thus at most $CD$ original bounded faces fail to have six
+sides. Together with the extra-component estimate this proves the stated
+count of simply connected six-sided chambers.
+
+\lead{Curvature upper bound.}
+For a unit regular hexagon $H$ take the bounded-Lipschitz test
+$f_H(x,Q)=\min(1,\dist_{\mathrm F}(Q,\mathcal Q_H))$, where $\mathcal Q_H$
+contains its three normal-line projectors. This vanishes on $V_H$.
+Along a curved edge of length $\ell$, the lifted normal angle traverses
+an interval of length $T=\ell|\kappa|\le2\pi$ at constant speed.
+Hexagon normal lines lift to a lattice of step $\pi/3$. At most eight
+lattice points meet the interval extended at both ends by $T/64$.
+Outside their $T/64$ neighborhoods, on at least three quarters of the
+interval, the projector distance is $\sqrt2\sin\theta\ge cT$ with $\theta$
+the nearest angular distance. Therefore $\int_e f_H\,ds\ge c\ell^2|\kappa|$,
+including the flat limit. Taking the infimum over $H$ gives
+\[
+ B_i=\sum_{e\subset\partial E_i}\ell_e|\kappa_e|
+ \le C d(E_i)/\ell_*,\qquad
+ \sum_{e\subset\partial E_i}\ell_e\kappa_e^2\le B_i^2/\ell_* .
+\]
+Theorem~A also bounds $B_i$, so $B_i^2\le C\Psi(d(E_i))$. Summing and
+using \eqref{eq:metrics} proves both $\sum_i B_i^2\le CD$ and the energy
+upper bound.
+
+\lead{Sharpness.}
+For $N\ge2$, orient the outer boundary with filled interior to the left.
+Every exterior sector is $120^\circ$, giving an interior corner of
+$240^\circ$ and a turning jump of $-\pi/3$. If its length and edge count are
+$L_\infty,k_\infty$, then $k_\infty\ge cL_\infty$ by the chamber perimeter
+bound and $L_\infty\ge2\sqrt{\pi N}$ by isoperimetry. Hence
+\[
+ \sum_{\rm outer}\ell_e\kappa_e^2\ge
+ (2\pi+k_\infty\pi/3)^2/L_\infty\ge c\sqrt N.
+\]
+The disk has energy $2\pi^{3/2}$. This lower bound uses only exterior arcs.
+
+\newpage
+
+\topic{Pressure from stress}
+\sect{What stationarity alone implies}\label{sec:pressure}
+
+For a finite-perimeter partition define the interface stress as the matrix
+measure
+\[
+ T=\half\sum_{i=0}^N (I-\nu_i\otimes\nu_i)\,
+                   \HH^1\!\llcorner\partial^*E_i .
+\]
+Call it stationary if there are constants $p_i$ with $p_0=0$ such that
+\eqref{eq:stationary} holds for all smooth compactly supported $X$.
+They are unique: the difference of two integrable pressure fields has
+zero distributional gradient. Cutting off $X(x)=x$ on growing disks gives
+$2\sum_i A_i p_i=\PP$. This classical formula \cite{Vaz} controls a signed
+sum. It cannot by itself give a distributional estimate.
+
+\theot{D}{Stationary pressure concentration}
+If $0<A_i\le1$ and $q_i=|p_i-p_*|$ with $D=\PP-\rho M$, then
+\begin{equation}\label{eq:weak}
+ \sum_i A_i\min(1,q_i^2)+\sup_{t\ge1}t\sum_{q_i>t}A_i\le C D .
+\end{equation}
+This includes countably many labels if
+$\sum_i(A_i+P(E_i)+A_i|p_i|)<\infty$ and stationarity holds.
+There is no assumed sign of the pressures.
+
+\lead{Scalar projection.}
+Use the second-order Riesz operator on matrix fields
+\[
+ \widehat{\RR U}(\xi)=\sum_{j,k}\frac{\xi_j\xi_k}{|\xi|^2}\widehat U_{jk}(\xi),
+ \qquad \xi\ne0 .
+\]
+Its $L^2$ norm is at most one, $\RR(fI)=f$, and it is weak type $(1,1)$:
+$\sup_{t>0} t|\{|\RR U|>t\}|\le C\|U\|_1$ for $U\in L^1\cap L^2$.
+See the \stationary{analysis.md}{analytic appendix of 1746} for the
+dyadic decomposition proof. Its kernel is the Hessian $K$ of \S\ref{sec:regular}.
+The smoothed stationarity equation yields
+$p*\zeta_\eps=\RR(T*\zeta_\eps)$: take the divergence once more and
+compare Fourier transforms away from zero, where both sides are $L^2$.
+
+\lead{The geometric difficulty.}
+Approximate by a finite polygonal network as in Theorem~C. The new
+network need not be stationary. We first bound $\RR(T_{\rm poly}*\zeta_\eps)$
+purely geometrically at every small $\eps$. Write $D'$ for its excess.
+Use the selected disks $F_i$ and the estimates
+\eqref{eq:matching}, \eqref{eq:budget}, \eqref{eq:transfer}. Decrease the
+fixed gap threshold so that $B(c_F,1/4)\subset F$ for the center $c_F$ of
+the matching unit hexagon, by winding number. The number and summed
+perimeter of additionally discarded disks are $O(D')$. Let $U$ be the
+union of the remaining selected disks.
+
+\newpage
+
+\topic{A divergence-free correction}
+\titleline{The Airy potential of a near-hexagonal patch}
+
+Write $\Lambda$ for the closed union of terminal edges incident to at least
+one selected disk, and $T_\Lambda$ for their tangential stress. The omitted
+original length is at most $CD'$ by the deletion and unselected-face bounds.
+A unit ball sees boundedly many selected disks: their diameters are at most
+two, their areas exceed $.9$, and interiors are disjoint.
+
+Set $\delta=1/32$, let $J$ be a quarter turn and put
+\[
+ \phi=\sum_F \phi_F\one_F,\qquad
+ \phi_F(x)=-\frac{\rho}{4}|x-c_F|^2,\qquad
+ \AAir\phi=J D^2\phi J^{\mathsf T}.
+\]
+The rotated Hessian is divergence free even as a distribution, so
+$\RR((\AAir\phi)*\zeta_\delta)=0$. We claim
+\begin{equation}\label{eq:airy}
+ (T_\Lambda-p_*\one_U I-\AAir\phi)*\zeta_\delta=A+B,\qquad
+ \|A\|_2^2+\|B\|_1\le C D'.
+\end{equation}
+
+\begin{minipage}[c]{.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.17,font=\small,line join=round]
+\foreach \sg/\cl/\name in {-1/aqua/F,1/ice/G}{
+ \begin{scope}[shift={({\sg*.8660254},0)}]
+ \draw[ink,fill=\cl,line width=.65pt](30:1)
+ \foreach \a in {90,150,...,330}{--(\a:1)}--cycle;
+ \fill[ink](0,0)circle(1.4pt);
+ \node[below=2pt]at(0,0){$c_{\name}$};
+ \end{scope}}
+\draw[slate,dashed](-.8660254,0)--(.8660254,0);
+\draw[brick,line width=1.5pt](0,-.5)--(0,.5);
+\draw[sea,line width=1.1pt,->](0,.19)--(.5,.19) node[right] {$n$};
+\node[slate] at (-.44,.17){$a_H$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.54\linewidth}
+\figtext{4}{The exact straight model. For adjacent unit regular hexagons
+$c_G-c_F=2a_H n$, where the inradius is $a_H=\sqrt3\,\rho/6$.
+The identity $\rho a_H=1$ gives the tangential stress of a seam of unit
+tension. The trace of $\phi$ agrees on that seam.}
+\end{minipage}
+
+\medskip
+Before rotation the interior Hessian is $-p_*I$. On an edge between
+selected disks $F,G$, with $n$ outward from $F$, the singular terms are
+\[
+ p_*(c_G-c_F)\otimes n\,ds_e
+ -D\big((\phi_F-\phi_G)n\,ds_e\big).
+\]
+This follows by differentiating the two indicators; keeping the distributional
+derivative retains the endpoint effects. The actual endpoints match the
+two reference sides in reverse order to within $C h_e$,
+$h_e=\sqrt{g_F}+\sqrt{g_G}$. Thus $c_G-c_F=2a_Hn_0+O(h_e)$
+for the first reference normal $n_0$, $\int_e|n-n_0|\le C h_e$ by
+\eqref{eq:matching}, and $\sup_e|\phi_F-\phi_G|\le C h_e$ by approximate
+equidistance. After smoothing, these residuals cost $C h_e$ per edge
+in $L^2$. Bounded overlap gives total squared norm $O(D')$. Edges with
+only one selected neighbor have total length $O(D')$ and bounded
+coefficients, so cost $O(D')$ in $L^1$ after fixed-scale smoothing.
+This proves \eqref{eq:airy}.
+
+\newpage
+
+\topic{High frequencies and exceptional labels}
+\titleline{Separate a good part of the edges before changing scale}
+
+There is a subset $\Sigma\subset\Lambda$ with
+\[
+ \HH^1(\Lambda\setminus\Sigma)\le CD',\qquad
+ \HH^1(\Sigma\cap B_r(x))\le Cr\quad(0<r\le1).
+\]
+On each edge of length $l$ project along its oriented chord of length $d$.
+For the projection $u$ in arclength, $\int(1-u')=l-d$. Delete points with
+$u'<1/2$ and retain only singly covered levels. The first cost is at most
+$2(l-d)$. If $n_\pm$ count crossings of a level, then $n_+-n_-$ is zero
+or one, and $n_++n_-\le3n_-$ on multiply covered levels. The second cost
+on the remaining part is at most $6\int n_-\le6(l-d)$ by change of variables.
+Each retained arc meets a ball of radius $r$ in length at most $4r$.
+Now use the local packing bound and the summed length-excess estimate.
+
+Let $T_s$ denote stress on $\Sigma$. Both $T_{\rm poly}-T_s$ and
+$T_\Lambda-T_s$ have total variation $O(D')$. For $0<\eps<\delta$,
+\eqref{eq:airy} and the projection estimates imply
+\begin{equation}\label{eq:freq}
+ \begin{aligned}
+ \RR(T_{\rm poly}*\zeta_\eps)
+ &=p_*\one_U*\zeta_\delta+a+b+h_\eps,\\
+ \|a\|_2^2+\sup_{t>0}t|\{|b|>t\}|&\le CD',\qquad
+ h_\eps=\RR(T_s*(\zeta_\eps-\zeta_\delta)).
+ \end{aligned}
+\end{equation}
+Here $a=\RR A$ and the $L^1$ errors, including the two stress differences
+at their respective smoothing scales, go into $b$ after projection.
+By radial averaging of $K$ off zero the difference kernel vanishes beyond
+$\delta$ and has size at most $C|x|^{-2}$. Summing dyadic annuli from
+distance $d=\dist(x,\Lambda)>0$ gives $|h_\eps(x)|\le C/d$; it is zero
+when $d>\delta$.
+
+\lead{Sampling and the tube estimate.}
+Test a selected label if it occupies at least half the disk $B(c_F,1/8)$.
+There the reference term equals $p_*$ and $h_\eps=0$. By \eqref{eq:transfer},
+all untested prescribed labels, including unselected ones, have summed
+original perimeter and area $O(D')$. Their union $X$ also satisfies
+\[
+ |X\cap\{\dist(\cdot,\Lambda)<u\}|\le CuD'\qquad(0<u\le2\delta).
+\]
+Indeed a physical face with outer length $l<u$ costs at most $l^2/(4\pi)$
+in area. Otherwise cover its outer curve by $O(l/u)$ balls of radius $2u$.
+Only holes enclosing a retained edge or its endpoint need a tube estimate.
+Each such hole contains the terminal graph component of that edge and
+thus a selected disk of area at least $.9$: an exterior path avoiding the
+old component still avoids its surviving subgraph. These hole lengths
+exceed $u$, so the same covering works. Sum over untested faces.
+
+\newpage
+
+\topic{What can fail without minimality}
+\titleline{Passing from polygonal stress to the original pressure}
+
+Choose approximants with deficits $D_j\to D$, stresses $T_j\to T$ in
+bounded-Lipschitz norm and $p^{(j)}=\sum p_i\one_{E_{i,j}}\to p$ in
+$L^1$, retaining the original constants. For countably many labels, first
+merge the tail into the exterior; only interfaces of total length at most
+the tail perimeter disappear, and the pressure error tends to zero by
+the integrability assumption. Then approximate each finite list sufficiently
+accurately. In all cases each fixed label converges in measure.
+
+For fixed $\eps>0$ the convolutions $T_j*\zeta_\eps$ converge in $L^2$
+by uniform convergence and bounded $L^1$ norms. Choose $\eps_j\downarrow0$
+slowly enough that
+\[
+ \|p*\zeta_{\eps_j}-\RR(T_j*\zeta_{\eps_j})\|_2\longrightarrow0,
+ \qquad \|p^{(j)}-p*\zeta_{\eps_j}\|_1\longrightarrow0.
+\]
+Use \eqref{eq:freq} with its left side replaced by $p^{(j)}$, absorbing the
+first error into $a$ and the second into $b$ at cost $o(1)$ in their
+respective bounds. In particular
+\[
+ \int\min(1,|a+b|^2)\le
+ 2\|a\|_2^2+4\int_0^1t|\{|b|>t\}|\,dt\le CD_j+o(1).
+\]
+For each tested label $|a+b|=q_i$ on a subset of fixed positive area.
+These subsets are disjoint. Since label areas are at most one, this gives
+the corresponding weighted truncated estimate. For untested labels use
+their total area.
+
+For $t\ge2$, the same test and the distribution bounds control the number
+of tested labels with $q_i>t$ by $(CD_j+o(1))/t$. On untested labels with
+$q_i>t$, at least one of $|a|,|b|,|h_{\eps_j}|$ exceeds $t/6$, since the reference
+term differs from $p_*$ by at most $p_*<1$. The first two level sets have
+area at most $(CD_j+o(1))/t$. The last, intersected with $X$, costs $CD_j/t$
+by the tube estimate with radius of order $\min(\delta,C/t)$. Pass to the
+limit for each fixed $t$ by Fatou. The truncated part handles $1\le t\le2$.
+This proves Theorem~D.
+
+\notebox{\textbf{A stationary obstruction.} Take a bounded minimizer of
+$N-1$ unit areas and add one distant label made of $N$ separated disks of
+radius $(\pi N)^{-1/2}$. This is stationary since the new components all
+have pressure $\sqrt{\pi N}$ and share exterior pressure zero. The excess
+remains $O(\sqrt N)$, but $\liminf N^{-1}\sum_i q_i^2\ge\pi$. The example
+is not minimizing: consolidate the new disks into one disk to save length.}
+
+\newpage
+
+\topic{Exponential concentration}
+\sect{Pressure tails for true minimizers}\label{sec:tails}
+
+Let $a=\min_i A_i$, $b=\max_i A_i$ and $D_b=\sqrt b\,\PP-\rho M$ for
+arbitrary positive prescribed areas. Use either reference
+$r_i=p_*/\sqrt b$ or $r_i=p_*/\sqrt{A_i}$. Put
+\[
+ g=\sqrt a\sum_i(p_i-r_i)\one_{E_i},\qquad q_i=\sqrt a\,|p_i-r_i|.
+\]
+We prove
+\begin{equation}\label{eq:exp}
+ \sum_i A_i(e^{c q_i}-1-cq_i)\le C D_b
+\end{equation}
+with absolute constants independent of the area ratio. The bound need
+not be small for widely differing areas.
+
+\lead{Uniform mean oscillation.}
+Scale positions by $a^{-1/2}$, so all areas are at least one and pressures
+become $\sqrt a\,p_i$. The subtracted reference in these units is bounded
+by $p_*$. Denoting the rescaled pressure and stress temporarily by $p,T$,
+fix a sufficiently small absolute radius $\delta$. Then
+\[
+ \|T*\zeta_\delta\|_\infty\le C,\qquad
+ \|p-p*\zeta_\delta\|_\infty\le C .
+\]
+The first bound is by Theorem~A, the second by \eqref{eq:osc} for all
+labels present in a disk, including the exterior. For a single disk both
+bounds hold directly. The $L^\infty$ input $U=T*\zeta_\delta$ gives
+$p*\zeta_\delta=\RR U$ of bounded mean oscillation. In detail, on a square
+$Q$ of side $l$ and center $x_Q$, the transform of $U\one_{4Q}$ has average
+absolute value on $Q$ at most $4\|U\|_\infty$ by the $L^2$ bound. The
+remaining transform differs throughout $Q$ from its value at $x_Q$ by
+at most $C\|U\|_\infty\int_{|y-x_Q|\ge2l}l|y-x_Q|^{-3}dy\le C'\|U\|_\infty$.
+Deviation from the actual mean costs at most twice the deviation from
+a chosen constant. Return to the original coordinates, since mean
+oscillation is invariant under dilation. We obtain an absolute $B\ge1$ with
+\[
+ \sup_Q\frac{1}{|Q|}\int_Q|g-g_Q|\le B,\qquad g_Q=\frac1{|Q|}\int_Q g .
+\]
+
+\lead{Control at unit height.}
+Scale instead by $b^{-1/2}$ and multiply \eqref{eq:weak} by $b$ to get
+\[
+ \sum_i A_i\min(1,b|p_i-p_*/\sqrt b|^2)\le CD_b.
+\]
+This implies
+$\int\min(1,|g|^2)\le C D_b$ for the common reference since $a\le b$.
+For the chamber-specific one the shift is at most $p_*(1-A_i/b)$ on $E_i$.
+Use \eqref{eq:metrics} at the same scale:
+$\sum_i A_i(1-A_i/b)^2\le\sum_i\sqrt{bA_i}(1-A_i/b)\le CD_b$.
+Thus the truncated bound holds in both cases.
+
+\newpage
+
+\topic{Rates and remaining questions}
+\titleline{An exponential tail with the correct prefactor}
+
+For any square $Q$, take maximal proper dyadic descendants $R$ on
+which the average of $|g-g_Q|$ exceeds $2B$. They have total area at most
+$|Q|/2$ and $|g_R-g_Q|\le8B$ by their parents. Outside these squares
+$|g-g_Q|\le2B$ almost everywhere by differentiation. Iterating about the
+new means, after $k$ stages the exceptional area is at most $2^{-k}|Q|$,
+and elsewhere $|g-g_Q|\le 8kB+2B$. This is the dyadic
+John--Nirenberg argument \cite{JN}; it gives
+\[
+ |\{x\in Q:|g-g_Q|>t\}|\le C e^{-c_1 t/B}|Q|.
+\]
+Now let $S=\{|g|>1\}$; its area is at most $CD_b$. Cover it up to a null
+set by maximal dyadic squares in the plane where $S$ occupies more than
+$1/8$ of the area. Their total area is at most $8|S|$, and $S$ occupies at
+most half of each by the parent test. Integrating the mean oscillation
+on $Q\setminus S$ therefore gives $|g_Q|\le1+2B$. Summation yields
+\[
+ \sum_{q_i>t} A_i=|\{|g|>t\}|\le C e^{-c_2t} D_b\qquad(t\ge1).
+\]
+For $0<c<c_2$ integrate this bound above one against the derivative of
+$e^{ct}-1-ct$, including its value at one times $|S|$. Below one use the
+truncated quadratic estimate. This proves \eqref{eq:exp}.
+
+For unit areas it follows that
+\[
+ \frac1N\sum_i q_i^r\le C_r N^{-1/2}\quad(r\ge2),
+ \qquad \max_i q_i\le C\log(2+N).
+\]
+In particular the empirical distribution converges to the point mass
+at $p_*$ in every fixed finite Wasserstein distance $W_r$: the rates are
+$O(N^{-1/4})$ for $1\le r\le2$ and $O_r(N^{-1/(2r)})$ for $r\ge2$.
+This completes Theorem~B.
+
+\medskip
+\lead{What remains open in this argument.}
+The count does not make the last $O(\sqrt N)$ potentially exceptional
+chambers connected. An absolute bound on local pressure differences does
+not bound all pressures relative to the exterior; the logarithmic maximum
+may not be optimal. Signed dilation gives $\sum_i(p_i-p_*)=D/2$, hence
+$\sum_i q_i^2\ge D^2/(4N)$ by Cauchy--Schwarz. This only forces constant
+order for the sum, leaving a gap to its $O(\sqrt N)$ upper bound.
+The sharp curvature order does not close that gap, since pressure
+jumps on the outside see exterior pressure zero. A shared lattice
+orientation, a precise surface-energy coefficient and a limiting outer
+shape would also require more than the individual hexagon comparisons.
+
+\newpage
+
+\topic{References and supporting material}
+\pdfbookmark[1]{References}{references}
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+
+\medskip
+\titleline{Technical notes and reproducibility}
+\small\setlength{\parskip}{2pt}
+The following links pin the technical record to exact revisions. Hales's
+curve theorem, the local repair comparison and the pressure projection
+are the main places where the numerical or sign conventions matter.
+
+\smallskip
+\textbf{1736.}\quad
+\metric{theorem.md}{Metric excess, density, and tracking of retained sides};
+\metric{curve.md}{marked curves and the six-mode quadratic form};
+\metric{check.py}{rational arithmetic checks}.
+
+\textbf{1746.}\quad
+\stationary{theorem.md}{Stationarity, pressure sampling and exceptional labels};
+\stationary{analysis.md}{scalar projection, weak endpoint and radial localization}.
+
+\textbf{1757.}\quad
+\uniform{theorem.md}{Uniform estimates and count};
+\uniform{repair.md}{simultaneous volume repair};
+\uniform{stability.md}{signed second variation};
+\uniform{edges.md}{tree replacement and local pressure differences}.
+
+\textbf{1759.}\quad
+\curv{theorem.md}{Curvature upper estimate};
+\curv{sharpness.md}{exterior turning and matching lower bound}.
+
+\textbf{1764.}\quad
+\tails{theorem.md}{Exponential concentration for arbitrary prescribed areas}.
+
+\medskip
+\textcolor{slate}{The manuscript combines these arguments for mathematical
+review. It makes no priority claim. All bounds in the text are analytic;
+no diagram or finite numerical experiment is used as a proof.}
+\end{document}
