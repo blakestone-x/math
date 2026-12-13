@@ -1,0 +1,5 @@
+# Batch 1686: seven diameter endpoints force six matched centers
+
+The [new proof](../Erdos-132-convex-lattice/n19-h9-seven-active-few-centers-excluded-1686/theorem.md) excludes at most four spoke centers when an exactly-nine-distance 19-point counterexample has nine hull vertices and seven diameter endpoints. It is a geometric counting argument, not a computational exclusion. Independent review checked the insertion of inactive disks, the strict gap, the local contact obstruction and the minimum-pair budget.
+
+Every center is a diameter endpoint. Combined with [batch 1685](../Erdos-132-convex-lattice/n19-h9-seven-active-five-centers-1685/theorem.md) (five centers), [batch 1666](../notes/Fathom-proof-batch-2026-12-12-1666utc.md) (seven centers), and [batches 1672 and 1674](../notes/Fathom-proof-batch-2026-12-12-1674utc.md) (the six-center cases), exactly six centers with an induced diameter matching are now necessary in this stratum. The induced matching and other hull/endpoint strata are not resolved here.
