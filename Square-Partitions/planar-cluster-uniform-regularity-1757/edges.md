@@ -1,0 +1,31 @@
+# A pressure oscillation bound and a lower edge length
+
+This appendix uses only the uniform scale obtained in [the main proof, §4](theorem.md) and the repair estimate (R7). It is not needed for the bootstrap itself. Use the normalization $M_i\ge1$; all constants in the appendix are universal. We take $N\ge2$. For $N=1$ the cluster is a disk.
+
+## 1. Pressure differences
+
+Fix $r_*>0$ small enough that the local length bound in §4 holds in all balls of radii at most $4r_*$, none of them contains a cycle, and (R2) is available at $s=r_*$. Given $x$, cut at a generic radius in $[3r_*,4r_*]$ having a bounded number of crossings by coarea. The resulting forest has at most a universal number $M$ of vertices, leaves and edges in total: for a tree with trivalent interior vertices and $m$ leaves this number is $(m-2)+m+(2m-3)$. Enlarge $M$ to at least four.
+
+There is a generic radius $t\in[r_*,2r_*]$ with a bounded number of crossings and with all edges crossing there of length at least $r_*/(4M)$. Indeed, for each of the at most $M$ arcs of the cut forest shorter than this, omit its range of distances from $x$, costing total length at most $r_*/4$ in the radius interval. Use coarea on what remains. Every original interface crossing the chosen circle thus has curvature of magnitude at most $8\pi M/r_*$ by embeddedness. Every label occurring on an open piece of $B_{r_*}(x)$ occurs on an interval of this circle. Otherwise a face meeting the ball would be confined to the closed disk, giving a cycle there. For the crossing assertion take paths in that open face and use transversality of the generic cut. Reading label changes around the circle, with $|p_i-p_j|=|\kappa|$ at each change, proves
+$$
+\max_{i,j\ {\rm present\ in}\ B_{r_*}(x)} |p_i-p_j|\le C_* . \tag{E1}
+$$
+In particular the signed curvature of every arc is bounded in magnitude. This is a difference bound, not a bound on all pressures relative to the exterior at once.
+
+## 2. Replacing one tree
+
+We record a planar fact for a finite forest in a disk, all leaves on the boundary, meeting it transversely and otherwise in the open disk. Suppose the complement is labeled consistently with prescribed intervals on the boundary circle. Replace one of the trees by a finite connected polygonal network inside the disk joining the same leaves, without other contacts with the circle. The other trees may stay in place even if the new network crosses them. The new complement can be labeled consistently with the original boundary intervals, using only labels already present in the disk.
+
+Indeed, if two points on open boundary intervals belong to different old regions, some old tree has two leaves separating those points in circular order. One way to see this is to insert the old trees successively. Before each insertion the regions are Jordan domains; inserting a tree splits one such domain into the sectors between consecutive leaves. This follows by first drawing a simple leaf-to-leaf path and then attaching branches ending at the other leaves, each new path cutting a Jordan domain in two. At the first step separating the two points there is therefore a simple leaf-to-leaf path between their sectors, separating the points. The path is also a crosscut of the original disk, proving the circular-order assertion. A connected replacement still contains a simple path between those two leaves. The same separation therefore holds in the new graph by the Jordan theorem, including when the path meets other trees. Thus none of its regions can touch open boundary intervals requiring different labels. Assign the required labels, with any old local label on enclosed regions. Intersections or collinear overlaps create no expense beyond the sum of the retained and new lengths. Everything is a finite arrangement of straight and circular pieces.
+
+## 3. A short edge would give a cheaper tree
+
+Fix $\delta>0$ with $\delta<1/(1000M)$. Choose $R\le r_*/2$ sufficiently small, fixed below. Suppose an edge of length $<\delta^{2M+4}R$ has endpoint $x$. The endpoints are distinct, as an edge loop would require a bridge at a trivalent vertex. There are at most $M$ vertices in $B_{2R}(x)$ by §1. Among the $M+1$ disjoint closed annuli with outer radii $\delta^{2j}R$, $0\le j\le M$, and inner radius $\delta$ times the outer radius, one has no vertex. Write its outer radius as $u$. Take a generic cut at $r\in[u/2,u]$. The tree containing the short edge has at least two interior vertices and thus $m\ge4$ leaves. All its interior vertices are within $2\delta r$ of $x$, so the $m$ terminal segments alone cost at least $m(1-2\delta)r$. Here $m\le M$ since the number of its interior vertices is no greater than that of the containing tree in the larger forest of §1, and for each tree the number of leaves is two more than the number of interior vertices.
+
+Join the $m$ leaves to $x$ by radii. Some two make angle at most $\pi/2$. For this pair move their common meeting point a distance $r/10$ along the interior bisector and include the segment joining the new point to $x$. The cost of the pair and connecting segment is at most
+$$
+r\big(2\sqrt{1.01-\sqrt2/10}+.1\big)<1.97r,
+$$
+by the cosine law. Thus the replacement has length at most $(m-.03)r$ and saves more than $.02r$ in comparison with the original tree. Apply §2 and retain the other trees. The partition is unchanged outside the disk; only old local labels are needed inside.
+
+Apply exact repair at $s=r_*$ to the whole new partition, changing area $a\le\pi r^2$. By (R6) and (E1), the deformed **old** graph costs at most its original length plus $C r^2$, with constant independent of the cut. Also $\|DF-I\|_\infty\le C r^2$, where $F$ is the repair map. The retained other trees need no comparison: in the deformed new graph they cost at most their length in the deformed old graph. The removed tree and the replacement each have length $O(r)$ before deformation by the upper length bound and $m\le M$. Their length difference therefore still saves at least $.02r-Cr^3$ after deformation. These estimates use the actual near-identity bound, not the coarser factors $1/2$ and $2$ in (R7). Choosing $R$ small enough to allow the repair and make $Cr^2+Cr^3<.02r$ contradicts minimality. The lower edge bound follows.
