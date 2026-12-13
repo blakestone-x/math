@@ -1,0 +1,3 @@
+# Fathom proof batch 1740: rare-distance growth beyond exponent nine twentieths
+
+The [theorem](../Erdos-132-convex-lattice/rare-distance-nine-twentieths-growth-1740/theorem.md) proves that the minimum rare-distance count divided by n^0.4501 tends to infinity, improving the previous published lower bound. In particular it guarantees Ω(n^(9/20)) without a logarithmic denominator. It uses the exact audited shell theorem 1738 and a separate incidence comparison on a dyadic shape/record layer. This does not answer the full finite assertion or the nineteen-point case, and is not an external review or priority claim.
