@@ -1,5 +1,13 @@
 # Open problems and next proof attempts
 
+## Checkpoint 17 · strongest unfinished leads
+
+The [cost-two density](Greedy-Bh/tenth/cost/density/README.md) is exact from a conservative threshold. Determine the first permanent order of its quasipolynomial. For the [Shankar hierarchy](Shankar-lattice-words/log-concavity/accumulation/README.md), prove or refute the next candidate at \((19,4)\) after the stage \(\omega+1\).
+
+For the [rational defect locus](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/README.md), decide whether a separable rational quadratic coprime to the leading symbol can have positive defect above height 32,768. For [tree ties](Tree-transmission/ties/arithmetic/effective/windows/count/height/derivative/gaps/README.md), force one relation of height at most \(K^{1/31}\) at every tie beyond the census, or find another absolute last-order mechanism.
+
+For [A369303](A369303/clearance/README.md), evaluate the protected-hole count at the actual late-scale singleton-8 event or exclude the remaining shared-band requests. For [Erdős #614](Erdos-614-fifteen-vertices/occupancy/README.md), convert the average occupancy gap into a fixed positive nongood fraction or another linear saving.
+
 ## Checkpoint 16 · strongest unfinished leads
 
 The [tenth-gap cost](Greedy-Bh/tenth/cost/README.md) is completely classified. Determine the asymptotic fraction of skips attaining cost two in each of the 25 eventual two-copy classes, and formally verify the inherited minimality layer. For the [Shankar hierarchy](Shankar-lattice-words/log-concavity/six-stages/README.md), prove or refute the next candidate at ((10,3)).

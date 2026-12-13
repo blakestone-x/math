@@ -1,0 +1,299 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,fancyhdr,xcolor,booktabs}
+\usepackage[margin=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={When inherited holes must act in A369303}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace OEIS A369303}
+\fancyhead[R]{\color{ink}\small 13 December 2026}
+\fancyfoot[L]{\color{ink}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\head}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{4pt}}
+\newcommand{\lead}{\operatorname{lead}}
+\newcommand{\prior}[2]{\href{https://github.com/blakestone-x/math/blob/main/A369303/#1/proof.tex}{#2}}
+\newcommand{\sym}{\prior{symbolic}{symbolic proof}}
+\newcommand{\1}{\mathbf1}
+\raggedbottom
+\begin{document}
+\head{When inherited holes must act in A369303}
+Scott R. Shannon's \href{https://oeis.org/A369303}{A369303} begins with $1,2$.
+Choose the least unused positive integer whose decimal word contains
+the decimal expansion of
+\[
+                 10(a(n-2)\bmod 10)+\lead(a(n-1)).
+\]
+Here $\lead$ is the first digit. Thus a zero ending two steps back gives
+a single-digit request. Other requests are adjacent pairs.
+
+The project has reduced the eventual fixed-point density in blocks
+$[8T,9T)$ to one bit $e$. Use $T=10^{29}$ in the exact trial of the
+\prior{boundary}{boundary proof}, or any sufficiently large true scale
+$T=10^k$. Take $B=8T$, and distinguish three events in order.
+\begin{enumerate}
+\item The \emph{crossing} is the first output at least $B$.
+\item The \emph{test} is the first request for the single digit 8
+from the crossing onward whose answer is at least $7T$.
+\item The \emph{stop} is the first output equal to $B$.
+\end{enumerate}
+The test can coincide with the stop. The earlier proof guarantees that
+all values in the following set $A$ are unused at the crossing.
+Put $L=95{,}045{,}658{,}763{,}195{,}997{,}638{,}984$ and let
+\[
+ A=\{x\in[B-L,B):x\text{ contains no pair }r7,\ 1\le r\le9\},
+ \qquad X=\{x\in A:x\text{ lacks }8\}.
+\]
+
+\sub{Theorem 1. A necessary advance before the test}
+If every member of $X$ appears by the stop, the following lower bounds
+hold for the numbers of distinct members used \emph{strictly before}
+the test.
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+Set & At the crossing, unused & Before the test, used\\
+\midrule
+$A$ & $10{,}866{,}939{,}237{,}259{,}914{,}118{,}047$
+& $9{,}924{,}336{,}348{,}768{,}124{,}518{,}781$\\
+$X$ & $762{,}499{,}536{,}049{,}318{,}910{,}019$
+& $731{,}727{,}551{,}258{,}172{,}315{,}670$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second threshold exceeds $95.96\%$ of $X$. Failure of either
+bound leaves a specific kind of survivor, a member of $X$ in the
+last hundred, and forces $e=0$. The actual test has yet to be
+evaluated. This is an AI-assisted proof proposal for review.
+
+\newpage
+\head{A bound after the last inherited output}
+Call an output below $7T$ during the transition \emph{inherited}.
+By the \prior{boundary}{boundary proof}, each such value comes from
+a hole preserved at the previous stop $7T$. It lacks 7. The output
+that first crosses $B$ uses a pair ending in 7. Up to and including
+the stop all answers are below $9T$. The stop itself requires the
+singleton 8, so the test exists.
+
+At the test every inherited value containing 8 has appeared, by
+minimality. The test output leads with 7 or 8. Every later request
+up to the stop ends in 7 or 8 by induction, since neither can take a
+remaining inherited value. Hence no inherited output occurs from the
+test on. The same conclusion holds from any earlier output at least
+$7T$ at which all inherited values containing 8 have been used.
+
+\sub{Counting predecessors}
+Write $W_w=[B-w,B)$, with $w=10,100$ or $1000$. From the test
+through the stop let $x$ count the members of $X\cap W_w$ that occur.
+Just before the test let $y$ count unused members of $W_w$ containing 8
+and $z$ count unused members ending in zero. We claim
+\[
+                        x\le y+z+2.                         \tag{1}
+\]
+Every counted answer must use the singleton 7. Its immediate predecessor
+must lead with 7, and the answer two steps earlier must end in zero.
+The test itself contains 8 and cannot be counted.
+
+Allow the first two counted answers for free. The first exhausted
+all smaller values leading with 7. For every subsequent counted answer
+after the second, both preceding outputs came at or after the first.
+The immediate predecessor belongs to $W_w$. If it contains 8, charge
+it to $y$. Otherwise the output two steps earlier leads with 7, since
+it supplied the last digit of the request for that predecessor.
+It lies in $W_w$ and ends in zero. Charge it to $z$.
+
+Within each class the charged positions are distinct and all answers
+are distinct. A value contributing to both inventories is allowed
+once in each. This proves (1) without prescribing the order of the
+intervening answers. In particular any excess of unused targets over
+$y+z+2$ just before the test gives a lower bound on survivors.
+
+\newpage
+\head{Two suffix lengths force earlier requests}
+Assume now that all targets in $X\cap W_{100}$ appear by the stop.
+All are unused at the crossing. If a request $7,9,79$ or $99$ takes
+any member of $W_{100}$ from the crossing up to but excluding the
+test, then every earlier member of $A$ outside $W_{100}$ has appeared.
+Indeed the shared initial digits $799\ldots$ supply all four words.
+This is already sufficient for Theorem 1. Below we exclude this case.
+
+\sub{The last ten}
+There are eight targets in $W_{10}$, with final digits
+$0,1,2,3,4,5,6,9$. Only one position contains 8 and one ends in zero.
+By (1) at least four targets appeared before the test.
+The remaining possible requests for them are $t$ or $9t$ with
+$t\in\{1,\ldots,6\}$. They can take just the position ending in $t$.
+Thus at least four distinct digits $t$ occur.
+
+Let $D$ contain every such low digit for which $t$ or $9t$ took
+a value in $W_{100}$ between the crossing and the test, excluding the
+test. Every earlier member of $A$ outside $W_{100}$ containing $9t$
+for $t\in D$ has appeared. If $|D|\ge5$, use any five of them.
+If a singleton $t$ occurs in this definition, all earlier members
+containing $t$ have appeared as well. The only case still requiring
+analysis has $|D|=4$ and no such singleton.
+
+\sub{The last hundred}
+The four requests $9t$ then all reached the last ten.
+Consequently every position of $W_{100}$ containing one of those
+four pairs has appeared. In the final ten each such match is the
+corresponding answer itself. Deleting these positions gives
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Population & Targets & With 8 & Ending in 0\\
+\midrule
+Full last hundred & 65 & 19 & 10\\
+After the four deletions of pair classes & 29 & 15 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+By (1), at least $29-15-6-2=6$ of those remaining 29 targets
+appeared before the test. These require six distinct two-digit suffix
+requests $rt$ with $r\in\{1,\ldots,6\}\setminus D$ and
+$t\in\{1,\ldots,6,9\}$. A first free digit 7 would follow 9.
+At most two requests end in 9, so at least four of the twelve
+low-digit pairs occur. Each exhausts all its earlier matches.
+
+\newpage
+\head{Computing the forced part of the band}
+Write $A'=A\setminus W_{100}$ and $X'=X\setminus W_{100}$.
+For a digit set $D$ use the pair list $P_D=\{9t:t\in D\}$.
+The preceding proof forces every member of each of $A',X'$ matching
+at least one word of a list from the table, or forces both whole sets.
+For the third row just three of the four forced low-digit pairs suffice.
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+List & Minimum in $A'$ & Minimum in $X'$\\
+\midrule
+Five digits in $D$ &9924336348768124518781 &731727551258172315670\\
+Four plus a singleton &10710662019708865691379 &757652288187111912444\\
+Four plus three pairs &10116142147323887964961 &738270873734772139673\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first column always includes $P_D$. The numbers of lists are
+$6$, $15\cdot6=90$ and $15\binom{12}{3}=3300$. We allow the
+singleton to be any of the six low digits. Both minima in the first
+row occur for $D=\{1,2,3,4,5\}$. No attainability by the greedy
+history is asserted.
+
+\sub{Exact arithmetic}
+Write $B-j$ with its last 23 digits padded. The common prefix ends
+in 9 and supplies none of the listed words. Its join to the first
+free digit matters. For $A'$ enumerate suffixes in the closed range
+\[
+             [10^{23}-L,\ 10^{23}-101].
+\]
+The function \texttt{band} starts with previous digit 9 and both ends
+tight. For each admissible next digit it updates the tight comparisons,
+rejecting forbidden digits and pairs. The forbidden pairs always
+include $r7$, $1\le r\le9$. At the last place count one completion.
+The second component ignores extensions by 8.
+Subtract the count additionally avoiding the list from the initial
+count. This gives the exact union size including all overlaps.
+
+The separate \texttt{check.py} reads the digits of $j-1$ from the units
+place upward. Complementing each digit gives the padded word for $B-j$.
+It keeps unrestricted counts and counts below the current low part
+of the offset limit for each preceding digit. Subtracting the limits
+100 and $L$ in the appropriate order checks all 6,792 values.
+These finite calculations prove the table and finish Theorem 1.
+
+\newpage
+\head{How often inheritance must reach the tail}
+\sub{Theorem 2. A separate local requirement}
+From crossing through stop count the inherited outputs immediately
+followed by a member of $W_{1000}$. Let $G$ be their number and
+$G_0$ the subcount ending in zero. If all targets in $X\cap W_{1000}$
+are used by the stop, then
+\[
+                     G+G_0\ge155,\qquad G\ge78.              \tag{2}
+\]
+
+\textbf{Proof.} There are 528 targets in the last thousand, all
+initially unused. Each target taken immediately after an inherited
+output can be charged to $G$. All other targets use the singleton 7.
+Allow the first two such singleton answers for free. As on page two,
+the first exhausted smaller values leading with 7. At every subsequent
+one after the second, the preceding answer lies in $W_{1000}$.
+At most 271 such predecessors contain 8.
+
+If the predecessor lacks 8, look two positions back. This output
+ends in zero and cannot lead with 8. If inherited, charge it to $G_0$,
+since it is followed by the predecessor in $W_{1000}$. Otherwise it
+leads with 7 and is one of at most 100 positions ending in zero
+there. The separate charges are injective in their own classes.
+Thus $528\le G+G_0+2+271+100$, as required. The two counts of
+inherited outputs can overlap.
+
+\sub{What an exact continuation can check}
+At any step from the crossing onward with output at least $7T$ and
+no unused inherited value containing 8, (1) applies to the remaining
+targets, starting with the next step. If the current answer was itself
+a target, count it as already used. The proof again discards the first
+two future targets. When a current answer contains 8, as at the test,
+one can also apply Theorem 1 to the preceding state provided the
+current step is the stated test.
+
+The \prior{windows}{cutoff representation} retains exact identities.
+For each request, all its matches through its greatest answer are used.
+Restricted to the initially untouched band $A$, the union of these
+prefixes describes precisely the members consumed since the crossing.
+Thus either the individual last-hundred test or the larger numerical
+thresholds can certify a survivor without continuing to $B$.
+
+\newpage
+\head{Why the scale assumptions matter}
+\sub{Attempts to falsify the test}
+A tempting extension would apply the singleton-8 test at every
+decimal scale. The exact sequence from $1,2$ gives a counterexample.
+In the table the middle index records the first singleton 8 with
+answer at least $7T$ from the crossing on, even at a scale where it
+fails to cut off inheritance. The last column counts later outputs
+below $7T$ through the stop.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$B$ & Crossing index & Test index & Stop index & Later below $7T$\\
+\midrule
+8000 &2065&8252&8740&39\\
+80000&69185&78853&83460&362\\
+800000&731300&787664&825000&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $B=8000$ the first crossing answers 11. The transition reaches
+10711. All eight targets in the last ten are open at the crossing,
+six remain just before the test, and all six disappear by the stop.
+The two-leading-digit restriction used on page two fails.
+At $B=800000$ the maximum during the transition is 895617, all
+528 last-thousand targets are open at the crossing and 456 remain
+at the stop. These are finite diagnostics from \texttt{replay.py}.
+
+\sub{Sources and limits}
+The definition comes from
+\href{https://github.com/oeis/oeisdata/blob/main/seq/A369/A369303.seq}{Shannon's OEIS entry}.
+The \prior{density}{density proof} and \prior{stabilization}{stabilization proof}
+identify the bit. The \prior{recurrence}{recurrence proof} explains
+why allowing an arbitrary earlier history can give misleading
+clearances. The \prior{exchange}{exchange proof} follows actual
+ordered matches up to a previous restart. The
+\prior{boundary}{boundary proof}, especially pages ten through twelve,
+supplies the precise trial used here, its range, the inaccessible
+earlier holes and the specified set $A$.
+
+The two theorems give necessary conditions. We have neither counted
+the actual low-digit requests reaching the last hundred in that
+trial nor evaluated its test. A bound on total inherited holes alone
+is too large for (2). The next question is whether even four distinct
+digits $t$ can send a request $t$ or $9t$ to the last ten before
+the test, or a request common to the entire band can reach the last
+hundred by then. Ruling out both would give $e=0$.
+\end{document}

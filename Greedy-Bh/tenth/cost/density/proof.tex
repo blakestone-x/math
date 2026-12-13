@@ -1,0 +1,621 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.91in,top=.94in,bottom=.92in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152D42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Counting two-copy skips in the tenth greedy gap},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Number theory}
+\fancyhead[R]{\color{dim}\small 13 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\cost}{C_{10}}
+\newcommand{\repo}{https://github.com/blakestone-x/math/tree/main/Greedy-Bh}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\ct}{N_2}
+\newcommand{\maxnorm}[1]{\|#1\|_\infty}
+\newcommand{\orb}{\mathcal P}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\dotp}{\mathbin{\cdot}}
+\newcommand{\Res}{\mathcal R}
+\begin{document}
+\sect{Greedy $B_h$-sets \enspace / \enspace Collision counts}{How often does the tenth gap need two copies?}
+
+Start with zero. At order $h$ append the least larger integer preserving
+uniqueness of sums of $h$ members up to permutation, allowing repetition.
+Write $w_i=\gamma_i(h)$ for the $i$th positive term, $W=w_9$ and $Y=w_{10}$.
+A \emph{skip} is an integer $W<x<Y$. Its cost is the fewest copies of $x$
+left in a collision after cancelling common summands. Write $\ct(h)$ for
+the number of skips of cost exactly two and $D(h)=Y-W-1$.
+
+\boxtext{\textbf{Theorem.} Let $\sg=\{1,5,11,15,21\}$ modulo 30.
+For $h\ge10^{30}$, $\ct(h)=0$ on $\sg$. In every one of the other 25 classes,
+\[
+\begin{aligned}
+\ct(h)&=V h^9+O(h^8),\\
+\frac{\ct(h)}{D(h)}&=\rho+O(1/h),
+\qquad \rho=4.70926987649\ldots\times10^{-20}.
+\end{aligned}
+\]
+The exact count is a degree-nine quasipolynomial of least eventual
+period $298\,378\,080\,000$. Each sequence $\ct(30n+r)$, $r\notin\sg$,
+has least eventual quasipolynomial period $9\,945\,936\,000$ in $n$.}
+
+\sub{The exact constants}
+\begingroup\small
+\[
+\begin{aligned}
+ V&=\frac{379419642840052466110916467576270914409}
+ {2845001222685180086703680913408000000000000000000000000000000},\\[3pt]
+ \rho&=\frac{379419642840052466110916467576270914409}
+ {8056867684185347281884830321025157693440000000000000000000}.
+\end{aligned}
+\]
+\endgroup
+Thus on each of the 25 classes about one skip in $2.12\times10^{19}$
+needs two copies in the limit. The earlier frequency $5/6$ [C] counts
+\emph{orders} with a two-copy skip. Here the denominator counts
+\emph{skips at one order}.
+
+\sub{Why the answer is the same on 25 classes}
+A permutation involving the signed coefficient of zero identifies
+the four limiting relation lattices. In these coordinates the skips of
+cost two are the lattice points of a single nine-dimensional polytope
+and a truncated top layer. We give the exact count on page 5.
+One fixed shift then supplies a two-copy collision across the entire region.
+
+\lead{Status}AI-assisted, computer-assisted proof proposal for review.
+We use the prior greedy formulas through index nine [N]. We reprove the
+needed tenth-term minimality in the stated range. The large threshold
+is a sufficient bound. External review, formal verification and priority
+review remain open.
+
+\newpage
+\sect{01 \enspace / \enspace Coordinates}{Putting the coefficient of zero to work}
+Let $P(v)=\sum_i\max(0,v_i)$, $N(v)=P(-v)$, and $w=(w_1,\ldots,w_9)$.
+The old set is a $B_h$-set, so in a collision the two multiplicities of
+$x$ differ. After cancellation, $m\ge1$ copies remain on one side.
+Separating signs, or padding both sides with zeros, gives the exact
+criterion [O]
+\[
+ w\dotp v=mx,\quad v\in\Z^9,\qquad P(v)\le h,\quad N(v)\le h-m. \tag{1}
+\]
+In particular $mx\le hW$. Adjoin $v_0=m-\sum_{i=1}^9 v_i$.
+The positive sum on all ten entries is $\max(P(v),m+N(v))$.
+Thus any permutation of the ten entries preserves the budget test,
+including permutations moving zero.
+
+\sub{The common relation matrix}
+The old relation matrix $B_0(h)$ has eight columns. Column $i$
+expresses $w_{i+1}$ in weights $1$ through $i$, then subtracts
+$w_{i+1}$. We take the first seven columns and ninth-term digits
+from [N], as assembled in [T]. Integral elimination downwards using
+the $-1$ entries and $w_1=1$ shows $\ker_{\Z} w=B_0\Z^8$.
+
+Use $\pi_m$ to permute the augmented coefficients, retaining the nine
+nonzero-weight positions. Only indices $0,1,2,3$ move. The indicated
+three old indices fill new slots $1,2,3$ and the remaining one fills
+slot zero. For each row set $B=\pi_0(B_0)U$ with $U$ unimodular.
+\begin{center}\small
+\begin{tabular}{rllrr}
+\toprule
+Model & Orders modulo 30 & Indices & Step of $B$ & Scale $G$\\
+\midrule
+0 & $0,4,10,12,16,22,28$ & $1,2,3$ & 3000 & 288000\\
+2 & $2,6,8,14,18,20,24,26$ & $3,1,2$ & 3000 & 288000\\
+3 & $3,7,9,17,19,23,27,29$ & $0,2,3$ & 3000 & 288000\\
+13 & $13,25$ & $3,2,0$ & 3000 & 288000\\
+1 & $1,5,11,15,21$ & $1,2,3$ &10800 &1296000\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each group of equal scale write $B=hA/G+E_h$. Use $A$ equal
+to eight times the difference of $B_0$ at model 0 over a step of
+$36\,000$, or at model 1 over $162\,000$ on $\sg$.
+For each model, solve for $U$ by matching the first eight rows of
+the linear parts. The program checks integrality, determinant $\pm1$,
+the full match and the unchanged bottom row $(0,\ldots,0,-1)$ of $B$.
+
+For $x=w\dotp d$ put $y=\pi_1(d)$ and
+$X(y)=w\dotp\pi_1^{-1}(y)$. Then all transformed vectors for (1) are
+$my+Bz$, $z\in\Z^8$, since $\pi_m(md)=m\pi_1(d)$.
+In particular $y$ and $y+Bz$ give the same $X$. Counting such vectors
+will require an injectivity argument.
+
+\newpage
+\sect{02 \enspace / \enspace The upper endpoint}{Nine contacts determine the top two digits}
+From here on $h\ge10^{30}$. In the following table put $T=e_9$.
+\begin{center}\small
+\begin{tabular}{rl}
+\toprule
+$G$ & $e/8$\\
+\midrule
+288000 & $(75,23805,9607,2420,8462,10975,10540,4959,12719)$\\
+1296000 & $(140577,73871,43134,8059,15893,39659,21260,31759,47611)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Input bounds}The matrices $B_0,B$ are affine on the stated
+progressions by [N]. At all $4300$ representatives, \texttt{verify.py}
+checks the respective constant errors have sum of absolute entries
+at most $200$. Both slope matrices have entries of magnitude at most 1,
+identical diagonals at least $3/10$, upper triangular first eight rows
+and zero last row. The inverse of the top square of $A/G$ has maximum
+absolute row sum at most 10. Inductively $w_{i+1}/w_i>h/4$, and
+\[
+ \left|w_{i+1}/w_i-h A_{ii}/G\right|<240.
+\]
+Indeed the diagonal costs at most 200 in error and at most seven
+earlier terms each contribute at most $(h+200)4/h$.
+
+\sub{Primary contacts}
+Enumerate all $z\in\Z^8$ with $P(me+Az),N(me+Az)\le G$.
+Subtract $mT$ from the first budget, then descend from $i=8$ to 1.
+For the current entry $a$ and remaining budgets $p,n$ try every integer
+$k$ satisfying $-n\le a+k A_{ii}\le p$. Charge this final entry and
+continue. At $m=2,3$ the lists are empty. At $m=1$ there are nine
+shifts, all with $z_8\le1$. Each $e+Az$ has one cost $G$, the other
+below $G-4000$, and all entries have magnitude above 500.
+
+Let $u$ be the linear form for the active cost, with $+1$ on the
+positive entries for $P$, or $-1$ on the negative entries for $N$,
+and zero elsewhere. Thus $u_9=1$ or 0 respectively. With rows $u$
+form $M$, and put
+\[
+ b_u=h+u_9-u\dotp Bz,\qquad d_0=|\det M|,\quad R=d_0 M^{-1},\quad
+ g=R_{9,*}.
+\]
+The checks give $d_0=12$ off $\sg$ and $30$ on $\sg$, $|R_{ij}|\le26$
+and $\min g_i=1$. We have $M\Z^9=\{b'\in\Z^9:g\dotp b'\equiv0
+\pmod{d_0}\}$, by inclusion and equality of indices.
+
+\lead{Top digits}Set $t=(-g\dotp b)\bmod d_0$, $0\le t<d_0$. In the
+nonempty finite set
+\[
+ \mathcal D=\{R(b+a)/d_0:a\in\NN^9,\quad g\dotp a=t\}
+\]
+let $Q=(g\dotp b+t)/d_0$ be the common ninth entry and $r_*$ the
+least eighth entry. An integer $y$ with $My\ge b$ has $y_9\ge Q$,
+with equality exactly for $y\in\mathcal D$.
+
+\newpage
+\sect{03 \enspace / \enspace The upper endpoint}{An admissible point and every earlier candidate}
+Put $Y_*=\min_{y\in\mathcal D}X(y)$.
+Since $u\dotp(e+Az)=G$, we have
+$|b_u-hu\dotp e/G|\le801$ by $\maxnorm z\le4$.
+The inverse bound and $\|a\|_1\le29$ give
+\[
+              \maxnorm{y-he/G}<10^6\quad(y\in\mathcal D).
+\]
+The eighth entry is strictly between $0$ and $hA_{88}/G$ by a
+fixed positive proportion of $h$. All original entries are bounded
+by $12h$. Hence $QW<X(y)<(Q+1)W$ by the weight ratios, and in
+particular $Y_*>hW/4$.
+
+\sub{No collision at the proposed value}
+For any $y\in\mathcal D$ only $m\le3$ can occur. If $v=my+Bz$ meets
+(1), $Z=\maxnorm z$ satisfies
+$Z\le10(4+200Z/h)$ by the first eight rows, so $Z\le41$.
+Thus $(G/h)v$ differs from $me+Az$ by less than 1 in sum norm.
+Both limiting costs are integers. A possible shift must appear on
+the preceding lists. For a primary contact the corresponding cost
+of $y+Bz$ is at least $u\dotp(y+Bz)\ge h+u_9$, exceeding its budget.
+This proves admissibility.
+
+\sub{Normalizing an earlier integer}
+For $W<x<Y_*$ perform Euclidean division in decreasing weights.
+Then $x=w\dotp d$, $1\le d_9=q\le Q$, and $0\le d_i\le hA_{ii}/G+240$
+for $i\le8$. In $y=\pi_1(d)$ adjust the first three coordinates using
+columns $3,2,1$ of $B$, leaving $q$ fixed. More precisely reduce those
+coordinates into $[0,hA_{ii}/G)$ with the corresponding columns of
+$hA/G$, then apply the same integer coefficients to $B$.
+The first three slope columns have diagonals $1,1,1/2$ and the
+first two are unit vectors. Initial entries are bounded by $12h$,
+so all coefficients have magnitude at most 100.
+
+After clipping the first eight scaled coordinates $Gy_i/h$ to
+$[0,A_{ii}]$, call them $x'_i$. The clipping correction in each
+coordinate is at most $21000G/h$, including the change of coordinate
+four. In the cover on page 6 a trial shift has $\maxnorm z\le12$.
+Its first eight scaled entries differ from $x'+(Az)_{1:8}$ by
+at most $24000G/h$ each. Its last, $(q-z_8)G/h$, lies between
+$-12G/h$ and $T+(10^6+12)G/h$.
+
+\lead{Margins}These bounds permit a reserve of two units at scale $G$,
+including the $h-1$ negative budget. In a box within 500 of the first
+eight entries of $e$, all primary signs hold and the inactive cost fits
+by the strict $4000$ margin and integrality at the limit. The top
+entry $q-z_8$ is nonnegative. An escape from one copy must satisfy
+$My\ge b$, impossible since $q\le Q$ and $x<Y_*$.
+
+\newpage
+\sect{04 \enspace / \enspace The exact count}{Thirteen inequalities and a truncated layer}
+On $\sg$ the cover on page 6 proves that all earlier integers have
+a one-copy collision. For the remaining classes use $G=288000$.
+For each row below, $I$ lists the nonzero positions of $u$ and
+the displayed sign is their common value. The column $c$ is
+$G-u\dotp Az$. Use the actual right side $b'_u=h+u_9-u\dotp Bz$
+at finite $h$.
+\begin{center}\small
+\begin{tabular}{r@{\quad}lrr}
+\toprule
+ & $z$ & Signed support $I$ & $c$\\
+\midrule
+1&$(-1,0,1,-1,1,0,1,-2)$&$-1468$&$-337728$\\
+2&$(-1,0,1,-1,0,1,1,-2)$&$+134679$&$510528$\\
+3&$(0,1,0,0,0,0,0,-1)$&$+1249$&$398880$\\
+4&$(-1,0,1,0,0,0,0,-1)$&$-125678$&$-421152$\\
+5&$(-1,1,0,-1,0,1,0,-1)$&$+2569$&$213504$\\
+6&$(-1,0,1,-1,0,1,0,-1)$&$+13569$&$526560$\\
+7&$(0,1,0,1,0,-1,-1,0)$&$-4567$&$-124800$\\
+8&$(0,1,-1,1,0,0,-1,0)$&$+14589$&$459840$\\
+9&$(-1,1,0,0,-1,1,-1,0)$&$-12357$&$-449280$\\
+10&$(0,1,-1,0,0,-1,0,0)$&$-3456$&$-193920$\\
+11&$(0,0,-1,1,0,-1,0,0)$&$-2356$&$-207360$\\
+12&$(-1,0,0,-1,0,0,0,0)$&$+356789$&$336000$\\
+13&$(0,1,-2,0,0,0,0,0)$&$+2456789$&$288000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $J$ be the matrix of the thirteen rows $u$. Define the bulk $P_9$
+and top layer $P_8$, in their respective ambient dimensions, by
+\[
+\begin{aligned}
+ P_9(h)&=\{y\in\mathbb R^9:Jy\ge b',\ y_9\le Q-1\},\\
+ P_8(h)&=\{v\in\mathbb R^8:J(v,Q)\ge b',\ v_8\le r_*\}.
+\end{aligned}
+\]
+\boxtext{\textbf{Exact formula.} For $h\notin\sg$ in the stated range,
+\[
+ \ct(h)=|P_9(h)\cap\Z^9|+|P_8(h)\cap\Z^8|.
+\]
+Each point gives the skip $X(y)$, using $y=(v,Q)$ on the second layer.}
+
+\sub{The proof in three steps}
+The cover forces every earlier one-copy escape into $Jy\ge b'$.
+Pages 7--8 bound this set with the cap $y_9\le Q$, prove the precise
+cut at $Q$ and verify that each remaining point has cost two.
+This also establishes $Y=Y_*$ in all classes. Pages 9--10 evaluate
+the count and its least period.
+
+\newpage
+\sect{05 \enspace / \enspace Necessity}{A cover for every earlier integer}
+The scaled coordinates $x'$ on page 4 lie in
+$\prod_{i=1}^8[0,A_{ii}]$. A trial shift adds $v=(Az)_{1:8}$.
+We generate shifts by descending triangularly, trying $|z_i|\le12$
+and subtracting only the minimum possible contribution on the initial
+coordinate interval. For this cover we may drop any trial. A failure
+to find a collision gives no conclusion on its own.
+
+\sub{Real boxes}
+For a box $a\le x'\le b$ put
+\[
+ p=T+P(b+v),\qquad n=N(a+v),\qquad C=G-2.
+\]
+The bounds on page 4 give a one-copy collision throughout when both
+$p,n\le C$. If $p\le C<n$, let $t=n-C$. Whenever $-a_i-v_i\ge t$,
+increasing $x'_i$ by $t$ from its lower endpoint alone saves at least
+$t$ in the upper bound on the negative cost. Retain only
+$x'_i\le a_i+t$. If $n\le C<p$ use $t=p-C$ and retain
+$x'_i\ge b_i-t$ wherever $b_i+v_i\ge t$.
+Dropping a rule for descendants cannot close them.
+
+\sub{The two other ways to close a box}
+\lead{Primary}The whole box lies within 500 of the first eight entries
+of $e$ in maximum norm. The last paragraph of page 4 applies.
+
+\lead{Secondary}Only off $\sg$, check each row on page 5. The shift
+$z$ has $z_8\le0$. On the lower eight coordinates test that the signs
+prescribed by $u$ hold throughout with margin 2. For $u_9=1$ this
+means positive on the support, negative elsewhere, and require
+$n\le C$. For $u_9=0$ reverse the signs and require $p\le C$.
+In either case a one-copy escape has $u\dotp y\ge b'_u$. A negative
+row also passes directly if $-\sum_{i\in I}(b_i+v_i)>G+2$, since then
+the linear form already exceeds the negative budget. All thirteen
+tests must pass in the same coordinates. Restricting where the code
+tries this test only costs extra subdivisions.
+
+Otherwise split a longest interval at its lower integer midpoint.
+Both children retain the dividing plane. If width reaches one or
+all rules are dropped, the checker demands a final whole-box collision
+or aborts. The deterministic transcript is as follows.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Scale & Trial shifts & Real boxes & Primary leaves & Secondary leaves\\
+\midrule
+288000 &4116&5992791&2019&50726\\
+1296000&4309&4645997&6672&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the real subdivision accounts for all earlier integers,
+including those on cutting planes. It uses only one-copy tests.
+
+\newpage
+\sect{06 \enspace / \enspace Polytope geometry}{Controlling every face under the perturbation}
+Define the two limiting polytopes in the units of page 5,
+\[
+ L_9=\{v:Jv\ge c,\ v_9\le T\},\qquad
+ L_8=\{v:J(v,T)\ge c,\ v_8\le e_8\}.
+\]
+We will also use $P_9^+$, obtained from $P_9$ by relaxing $Q-1$ to $Q$.
+Write $M_n v\ge c_n$ for $L_n$, keeping the cap last. Thus $c_9=(c,-T)$
+and $c_8$ has first entries $c_u-u_9 T$ and last entry $-e_8$.
+
+\sub{Exact vertex enumeration}
+The first $n$ rows have rank $n$. A positive dependence of the fourteen
+rows in dimension nine has coefficients
+\[
+ (28,20,13,13,21,16,14,13,21,17,13,15,13,111).
+\]
+In dimension eight the first thirteen coefficients alone give a
+positive dependence of the first thirteen rows. These identities
+force zero recession cone. For every $n$-row subset $I$ with
+$K=(M_n)_I$ invertible, keep $v=K^{-1}(c_n)_I$ just when
+$M_nv\ge c_n$. This procedure finds all vertices by the active-rank
+criterion. Each has exactly $n$ tight inequalities, and each row is
+strict at some vertex. Thus their average is an interior point.
+Both polytopes are simple. Here are the coordinate extrema of $L_9$.
+\begin{center}\small
+\begin{tabular}{rrr@{\qquad}rrr@{\qquad}rrr}
+\toprule
+$i$&min&max&$i$&min&max&$i$&min&max\\
+\midrule
+1&248488&251988&4&$77424/5$&19092&7&16426&$167068/7$\\
+2&28056&32532&5&49790&$287608/5$&8&$174056/5$&42736\\
+3&91132&95608&6&26078&31668&9&$302272/3$&101752\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Why the same bases work for all large orders}
+Write $M_n y\ge b_n(h)$ for the actual bulk or layer. Each entry of
+$b_n(h)-hc_n/G$ has magnitude below $10^7$, using the bounds for
+$Q,r_*$ on page 4 and $\maxnorm z\le2$ on page 5.
+The same holds for $P_9^+$. For any basis $K$, $|\det K|\le n!$
+and $\maxnorm{K^{-1}}\le n!$ in maximum absolute row sum by cofactors.
+A candidate vertex moves by less than $10^{13}$ per coordinate
+relative to $hv/G$. Every nonzero limiting slack has magnitude at
+least $1/n!$, so scaling by $h/G$ dominates the entire slack error
+of less than $10^{14}$. Every infeasible basis remains infeasible by
+a negative slack, and every feasible one remains feasible by simplicity.
+
+Consequently the three actual polytopes are full dimensional and
+have the indicated bases. Each point of $P_9^+$ lies within
+$10^{13}$ per coordinate of $(h/G)L_9$ by convex combination.
+The enumeration gives 100 vertices for $L_9$ and 122 for $L_8$.
+
+\newpage
+\sect{07 \enspace / \enspace Sufficiency}{A bijection with skips of cost two}
+It remains to work off $\sg$. Take any integer $y\in P_9^+$. The
+extrema on page 7 give $h/3<y_9\le Q$ and $0<y_i<h$. The eighth entry
+stays below $h A_{88}/G$ by a positive proportion of $h$.
+Thus $y_9W<X(y)<(y_9+1)W$ as on page 4.
+
+\sub{Checking every one-copy shift}
+As for the target, an actual collision would have $\maxnorm z\le41$.
+For some $v\in L_9$, the scaled vector $(G/h)(y+Bz)$ would differ
+from $v+Az$ in sum norm by less than 1. Enclose $L_9$ by its
+outward-rounded integer extrema $a,b$. The following exact enumeration
+retains every possible shift. Start at $p=G-a_9,n=G$. At row $i$
+descending from eight to one, let $l$ be the shift so far in this row.
+Try every $k$ with
+\[
+      -n-b_i\le l+k A_{ii}\le p-a_i.
+\]
+Subtract $\max(0,a_i+l+kA_{ii})$ from $p$ and
+$\max(0,-b_i-l-kA_{ii})$ from $n$. These are lower bounds on
+the contributions. The full lower sums are integers, so an excess
+of even one rules out the perturbed vector.
+
+Fourteen shifts survive the bounds. Thirteen are the rows on page 5,
+excluded by $u\dotp(y+Bz)\ge h+u_9$. At the remaining shift
+$z=(-1,0,0,-1,0,0,1,-1)$ the minimum over all vertices of
+\[
+       (-1,-1,-1,-1,-1,0,0,-1,0)\dotp(v+Az)-G
+\]
+equals $3988$. This linear bound excludes the whole polytope.
+
+\lead{Two copies suffice}For $z=(-1,1,-1,0,0,0,0,-1)$ the maxima
+of $P(2v+Az)$ and $N(2v+Az)$ over the vertices are $244314$ and
+$1263728/5$. Both lie more than $30000$ below $G$. Convexity and the
+perturbation bounds give (1) with $m=2$ everywhere, including its
+negative budget $h-2$.
+
+\sub{Counting exactly once}
+Two points with the same $X$ differ by $Bz$. Their first eight
+coordinates differ by less than $h/20$ each by page 7. Thus
+$Z\le10(1/20+200Z/h)$ forces $z=0$.
+At $y_9=Q$, comparison with $\mathcal D$ first uses digit eight.
+If $y_8=r_*$, the seventh digit is below every seventh digit in
+$\mathcal D$ by more than $0.1h$. Hence equality at digit eight
+belongs to the skip side. In the unequal case one unit of digit
+eight dominates the digit-seven difference, which is less than
+$0.24h$ by pages 3 and 7, while $w_8/w_7>h/4$. Lower terms
+contribute $O(w_7)$, bounded by $120w_7$ by geometric summation.
+This proves the precise split in the formula and finishes minimality.
+
+\newpage
+\sect{08 \enspace / \enspace Exact counting}{Summing the vertex cones}
+Here $n=9$ or $8$, $M=M_n$, $b=b_n(h)$. We detail the computation
+since a direct list of the eventual polynomials would be very large.
+At a vertex with basis $K=M_I$ write $d=|\det K|$, $D=d K^{-1}$,
+$\beta=b_I$. Choose $w'=(1,a,\ldots,a^{n-1})$ with $a=2$ or 3 for
+$n=9$ or 8 respectively, and $\ell=w'D$. The program verifies that
+no entry of $\ell$ vanishes.
+
+\sub{Integral points in a cone}
+The tangent cone is $Ky\ge\beta$. Its integer points correspond to
+$s=Ky-\beta\in\NN^n$ with $Ds\equiv-D\beta\pmod d$ entrywise.
+For column $D_i$ let $o_i$ be its additive order modulo $d$.
+Reduce each $s_i$ into $[0,o_i)$ and sum the geometric series for
+the remaining multiples. Brion's formula [B] gives the count as the
+sum over the bases of the constant Laurent coefficient in $t$ of
+\[
+ \frac{\exp(t\ell\beta)
+       \displaystyle\sum_{\substack{0\le s_i<o_i\\Ds\equiv-D\beta\ (d)}}
+                        \exp(t\ell s)}
+      {\displaystyle\prod_{i=1}^n(1-\exp(t o_i\ell_i))}.\tag{2}
+\]
+Indeed first substitute the same one-parameter character
+$y\mapsto\exp(tw'y)$ in each generating function. Rescaling $t$
+by the local $d$ in each summand gives (2) without changing any
+constant coefficient.
+
+\lead{Implementation}For each residue vector $Ds\bmod d$ accumulate
+the sums of $(\ell s)^k$ through degree $n$. Add one coordinate
+at a time, updating these sums by the binomial theorem. The image
+of $D$ modulo $d$ has size $d$ because the kernel on $\Z^n$ is
+$K\Z^n$. Thus the computation tracks only $d\le33$ residues.
+After clearing the order-$n$ pole use the coefficients of
+$u/(\exp u-1)$ through degree $n$.
+
+\sub{Where the period comes from}
+Along progressions of step $36000$ the primary right side increases by
+$Me/8$ with $M$ here the primary contact matrix. Hence the minimum
+slack total $t$ on page 3 is unchanged and $Q,r_*$ increase by
+$e_9/8,e_8/8$. The new right sides $b_n$ therefore increase by
+$c_n/8$. At a vertex $v$ of $L_n$ this moves the apex by $v/8$.
+Clearing all these denominators makes the numerator residue in (2)
+constant, leaving a polynomial of degree at most $n$.
+
+The least common multiples of the denominators of $v/8$ are
+$8288280$ and $360360$ in dimensions nine and eight. The latter
+divides the former. Thus $P_0=36000\cdot8288280=298378080000$
+is an eventual period, including the zero classes.
+
+\newpage
+\sect{09 \enspace / \enspace Volume and sharpness}{Why the period cannot shrink}
+\sub{Two volume calculations}
+The residue sum in (2) contains $\prod o_i/d$ terms. Its leading
+contribution to the coefficient of $h^n$, summed over the bases, is
+\[
+     \sum_I\frac{(-1)^n d^{n-1} (w'v)^n}
+       {n!\,G^n\prod_i\ell_i}.
+\]
+This equals $\Vol(L_n)/G^n$ by the ordinary lattice Riemann sum,
+since after division by $h$ the vertices differ from their limits
+by $O(1/h)$ and the boundaries have measure zero.
+An independent triangulation chooses the first vertex in each face
+and cones it over all facets missing that vertex. Simplicity implies
+that each nonempty intersection of a face with a defining facet
+missing the chosen vertex is a facet of that face. Recursing gives
+$3292$ and $5981$ simplices respectively. Their exact absolute
+determinants divided by $n!G^n$ give the identical numbers.
+
+Only the bulk contributes to degree nine. Its coefficient is $V$
+on page 1. The weight ratios and $Q=hT/G+O(1)$ give
+\[
+ D(h)=\frac{T}{G}\prod_{i=1}^8\frac{A_{ii}}{G}\ h^9+O(h^8)
+     =\frac{1075251541}{379687500000}\ h^9+O(h^8)
+ \quad(h\notin\sg),
+\]
+giving $\rho$. The positive density coexists with a very small volume.
+
+\sub{A polynomial identity test}
+Let $f_s(x)$ be the constituent of residue $s$ modulo $P_0$. Compute
+(2) with $b_n(s)$ from the affine continuation of the formulas.
+Keep the residue fixed and replace $\beta$ in the first exponential
+alone by $\beta+(x-s)(c_n)_I/G$. This gives $f_s(x)$ at any $x$.
+For $s=0$, $f_0(0)=-62997277$ is a formal value. The differences are
+\begin{center}
+\begin{tabular}{c|ccccccc}
+$p$ & 2&3&5&7&11&13&23\\
+\midrule
+$f_{P_0/p}(0)-f_0(0)$ & $5/4$ & $32/81$ & $468/625$ & $18176/2401$ &
+$6/121$ & $-1/13$ & $8/23$
+\end{tabular}
+\end{center}
+If another period worked eventually, common refinement and equality
+at infinitely many orders would force its translation to preserve the
+polynomial table. The least period divides $P_0$. Every proper divisor
+divides $P_0/p$ for some listed prime, contrary to the table.
+
+For each $r\notin\sg$ and each prime, \texttt{periodic.py} finds
+$x\in\{r,r+30,r+60\}$ with $f_{x+P_0/p}(x)\ne f_x(x)$.
+The 175 strict checks exclude every proper divisor of $P_0/30$ for
+the progression in $n$, proving all the asserted least periods.
+\hfill$\square$
+
+\newpage
+\sect{10 \enspace / \enspace Verification}{Replaying the proof and testing its limits}
+Run \texttt{python3 -B replay.py} here with the earlier project files
+present. It compiles \texttt{cover.cpp} in a temporary directory.
+The other computations use only Python 3.10 or later and its standard
+library. Use \texttt{python3 -B count.py ORDER} at any certified order.
+\begin{center}\small
+\begin{tabular}{llp{3.45in}}
+\toprule
+Program & Transcript & What it verifies\\
+\midrule
+\texttt{cover.cpp}&\texttt{coverage.txt}&Both real subdivisions, including all contacts and the final cuts.\\
+\texttt{verify.py}&\texttt{geometry.txt}&Old slopes, permutations, contacts, vertices, sign margins, two independent volume sums and denominator bounds.\\
+\texttt{periodic.py}&\texttt{periodic.txt}&Every period obstruction using \texttt{count.py}.\\
+\texttt{audit.py}&\texttt{audit.txt}&Additional direct signed tests and a second choice of characters in the cone formula.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The cover has $G\le1296000$, $|A_{ij}|\le G$, trial coordinates
+$|z_i|\le12$ and endpoints between 0 and $G$. A shift entry has
+magnitude at most $96G$. The sums of eight shifted coordinates and a
+top charge fit signed 32-bit integers. The coarser bound $800G$
+also covers every cut and midpoint calculation. Counters are 64-bit.
+A failed leaf or recursion guard aborts the checker.
+
+\sub{Scope and stress tests}
+The supplementary audit recomputes $Y_*$ by minimizing on all
+minimum-top slacks at thirty consecutive orders starting at
+$10^{30}+20$. It agrees with [T]. Direct recursion over signed
+coefficients excludes collisions at all thirty proposed terms and
+confirms cost two on fifty interior skips. Replacing bases 2 and 3
+by 5 and 7 in (2) gives the same four sample counts.
+
+A single witness from [T] does not bound the population. Two
+entries of the last row of the scaled inverse at that secondary
+witness vanish, so its nine inequalities alone leave unbounded
+directions under the top cap. Thirteen inequalities suffice.
+Counting the entire top layer would also overcount, since $e_8=39672$
+lies strictly between the eighth-coordinate extrema attained on
+$v_9=T$.
+\textbf{Next question.} Determine the first permanent order of this
+quasipolynomial, including any cancellations before the geometric
+description stabilizes.
+
+\sub{Sources and dependencies}
+{\small
+\textbf{[O]} K. O'Bryant,
+\href{https://arxiv.org/pdf/2312.10910v3\#page=5}{Bounds for Greedy $B_h$-sets},
+Lemma 3.1 of the preprint.
+\textbf{[B]} M. Beck, C. Haase and F. Sottile,
+\href{https://franksottile.github.io/research/pdf/brion.pdf}{Formulas of Brion, Lawrence, and Varchenko on rational generating functions for cones},
+Brion's formula and its proof in section 2.
+
+\textbf{Blake Stone math project.}
+[N] \href{\repo/ninth}{Ninth-term formulas}, including their earlier dependencies.
+[T] \href{\repo/tenth/tail}{Uniform tenth-term theorem}, for the relation
+construction, trial directions and the earlier method of real covers.
+[C] \href{\repo/tenth/cost}{All maximum costs}, for the comparison on page 1.
+The present independent tenth-step proof assumes the earlier weights
+in [N]. It does not reverify their minimality.}
+\end{document}

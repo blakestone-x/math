@@ -1,0 +1,670 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={The first accumulation of sharp descent exponents},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Enumerative combinatorics}
+\fancyhead[R]{\color{dim}\small 13 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+\newcommand{\shankar}{\href{https://arxiv.org/html/2608.30002v2}{Shankar}}
+\newcommand{\ee}{\mathrm{e}}
+
+\newcommand{\ct}{\operatorname{CT}}
+\newcommand{\sch}{\href{https://research.luminaryoddities.org/all-research?edition=1\&paper=upper-edge-log-concavity-for-descents-in-three-letter-ballot-words}{Schubr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\old}{\href{https://github.com/blakestone-x/math/blob/7af6e305b0d6a90be98c52f366cc082f97c020fb/Shankar-lattice-words/log-concavity/six-stages/proof.pdf}{[S]}}
+\newcommand{\Ob}{\mathcal O}
+\newcommand{\Ev}{\mathcal E}
+\newcommand{\ltau}{\ell}
+\begin{document}
+\sect{Three-letter lattice words}{The first accumulation of sharp descent exponents}
+
+Let $Q_j=Q_{k,j}$ count words with $k\ge1$ copies of each of $1,2,3$,
+prefix counts $\#1\ge\#2\ge\#3$, no $321$ subsequence and $j$ adjacent
+strict descents. Set $D=\lfloor3k/2\rfloor-1$. We seek the largest
+$\eta$ for weak log-concavity of $Q_j/\binom Dj^\eta$ at retained
+positions $1\le j<D$. Omissions affect comparisons only.
+
+Write $\Ob_m$ for all odd-row comparisons with $j=D-m$. As in the
+last question of \old, omit $\Ob_1,\dots,\Ob_{17}$ and
+\[
+\begin{gathered}
+ (2,1),(4,2),(6,2),(4,3),(6,3),(8,9),(8,3),(4,1),\\
+ (10,11),(10,12),(12,14),(12,13).
+\end{gathered}
+\]
+\boxtext{\lead{Proposed theorem}The next sharp exponent is
+\[
+       \log_{16/11}\frac{2363320996}{1149644725}
+            =1.923211822261425\ldots,
+\]
+with equality only at $(10,3)$. The next two obstructions after this
+one are $(14,17)$ and the limit along $\Ob_{18}$, in that order.}
+
+\sub{What happens if one continues?}
+Remove each unique equality or the indicated limiting band cumulatively.
+Page 2 specifies \emph{every} finite stage. From rank $27{,}104$ on,
+the unique equalities run consecutively through
+\[
+        (k,j)=(2n,3n-4),\qquad n=26638,26639,\ldots.
+\]
+The sharp exponents increase strictly to their first accumulation value
+\[
+       \ltau_6=\log_{4/3}\frac{230151292}{131823465}
+                =1.937114948126060\ldots .
+\]
+After removing the union of all finite-stage obstructions, the sharp
+exponent jumps to
+\[
+       \log_{35/26}\frac{3779767188659}{2125168589844}
+                =1.937118017389784\ldots ,
+\]
+with equality only at $(12,4)$. Removing that comparison as well gives
+strictness at $31/16=1.9375$.
+
+This is a computer-assisted proof proposal. It uses the combinatorial and
+probabilistic lemmas in the
+\href{https://github.com/blakestone-x/math/tree/main/Shankar-lattice-words/log-concavity/six-stages}{checkpoint 16 six-stage paper} \old.
+The new estimates in Sections 7--9 and the exact edge calculations
+are given here.
+
+\newpage
+\sect{1 \quad Statement continued}{How to read every stage}
+Put $r=3k-2j-2$, so $D-j=\lfloor r/2\rfloor$. Write
+\[
+ R_{k,j}=\frac{Q_j^2}{Q_{j-1}Q_{j+1}},\quad
+ B_{k,j}=\frac{(j+1)(D-j+1)}{j(D-j)},\quad
+ e_{k,j}=\frac{\log R_{k,j}}{\log B_{k,j}} .
+\]
+A comparison holds precisely for $\eta\le e_{k,j}$. Call a pair
+$(k,j)$ a singleton when it is to be removed individually.
+For fixed $r$ write $\ltau_r$ for the limit of $e_{k,j}$ along the
+offset as $k\to\infty$ with matching parity, evaluated on page 3.
+
+\lead{Ordering rule}Sort the entries below by increasing value.
+No two entries tie. A singleton has value $e_{k,j}$ and a band has
+value $\ltau_r$. The value at rank $i\ge1$ is the sharp exponent
+after the first $i-1$ entries have been removed.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Entry type & Comparisons or bands & Entries\\
+\midrule
+Singletons & $(2n,3n-4)$ for each $n\ge7$ & infinite\\
+Singletons & $(2n,3n-5)$ for each $7\le n\le460$ &454\\
+Singletons & $(10,3),(12,15),(8,2),(14,15),(8,4),(16,18)$ &6\\
+Singletons & $(10,4),(14,18),(12,3),(18,21),(16,17),(20,24)$ &6\\
+Odd bands & $\Ob_{18},\Ob_{19},\Ob_{20},\Ob_{21},\Ob_{22}$ & 5\\
+Even band & $\Ev_4^*=\{(2n,3n-5)\mid n\ge461\}$ &1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each singleton is the unique equality. At a band every retained
+comparison is strict. A minimizing sequence must eventually stay in
+that band with $k\to\infty$, and every such sequence minimizes.
+
+\lead{Finding a rank}The accompanying \texttt{schedule.tsv} lists only
+the 472 entries outside the first line, including their full ranks.
+For an unlisted rank $i$, let $b$ count listed ranks below $i$. The
+singleton is on the first line with $n=6+i-b$.
+Band ranks in the order $\Ob_{18},\ldots,\Ob_{22},\Ev_4^*$ are
+$3,7,17,38,1527,546$ respectively.
+
+\lead{After infinitely many removals}All the entries in the table have
+values below $\ltau_6$. The extra singleton $(12,4)$ on page 1 is
+above that limit and enters only after the entire table. We call this
+the stage at $\omega$. The union removes all entries on both even
+offsets for $k\ge14$, including every term of the increasing sequence
+approaching $\ltau_6$.
+
+\newpage
+\sect{2 \quad Exact preliminaries}{The polynomial columns and their limits}
+\lead{Inherited facts}
+We use Appendices A--D of \old. The support is exactly $0\le j\le D$.
+For fixed $j$, extending by zero above the support, $Q_j$ is a polynomial
+of degree at most $2j+1$ for $k\ge1$. At fixed $r\ge0$ and $k\ge r+4$
+of the correct parity, $Q_j$ is polynomial in $k$ of degree at most $r$.
+Its leading coefficient is
+\[
+ c_r=2^{-r}\sum_{a+b+f+e+c+g=r+2}
+      \frac{(c-a)_+(b-e)_+}{a!\,b!\,f!\,e!\,c!\,g!},
+\]
+with nonnegative summation indices and $u_+=\max(0,u)$. The sum is
+positive by taking $c=b=1$, $f=r$, and the others zero.
+For $m=\lfloor r/2\rfloor\ge1$ this proves
+\[
+ \theta_r=\frac{c_r^2}{c_{r-2}c_{r+2}},\qquad
+ \beta_r=\frac{m+1}m,\qquad
+ \ltau_r=\log_{\beta_r}\theta_r
+\]
+since the two neighbors use $r+2,r-2$, and $B_{k,j}=\beta_r(j+1)/j$.
+The checker sums first over groups $(a,c),(b,e),(f,g)$ and also
+computes the order-$r$ step-two difference $2^r r!c_r$ independently.
+
+\begin{center}
+\begin{tabular}{@{}rlrl@{}}
+\toprule
+$r$ & $\ltau_r$ truncated & $r$ & $\ltau_r$ truncated \\
+\midrule
+37&1.924358375139&39&1.927990027447\\
+41&1.931288921503&43&1.934298788025\\
+45&1.937056016984&8&1.936324492986\\
+6&1.937114948126&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Rows}
+Use the exact prefix recursion and packing proof of \old, Appendix D,
+with the same \texttt{rows.cpp}. Reuse the full rows through 285 and
+upper data through 586, then extend the latter through 622 with
+truncation parameter 210 and block width 1024 bits. The safety test
+bounds each coefficient by $623\binom{1866}{211}<2^{1023}$. Compare
+the two original files on their overlap and the entire original upper
+file against the extension. Use both SHA-256 checks and exact entries.
+
+Row ten has $(Q_2,Q_3,Q_4)=(9837,145842,1051825)$, giving the first
+ratio on page 1. Row twelve has
+$(Q_3,Q_4,Q_5)=(561396,6448057,41640579)$, giving the last.
+The direct word recursion in \texttt{checks.py} verifies every row through 30.
+
+\newpage
+\sect{3 \quad Finite and polynomial coverage}{A stronger polynomial majorant}
+Write $A=31/16$. Reserve the two even offsets $6,8$ for $k\ge14$.
+For $r\in\{37,39,41,43,45\}$ use
+\[
+ (a,b,\theta)=(j,j+1,\theta_r),\qquad
+ e=\begin{cases}387/200&r<45,\\ A&r=45.\end{cases}
+\]
+Then $e>\ltau_r$. For every other test use
+$(a,b,\theta,e)=(j(D-j),(j+1)(D-j+1),1,A)$.
+After initial omissions we prove
+\[
+                 R_{k,j}>\theta(b/a)^e
+\]
+outside the reservations and the thirteen singletons in the two short
+lines of page 2 and at $\omega$. This implies strictness at each
+adjusted limit $\ltau_r$.
+
+\lead{Majorant}
+Put $u=(b-a)/b$, $q=2-e$. For $0<u,q<1$ all Taylor
+coefficients of $(1-u)^q$ beyond the constant are negative. For
+$m\ge2$ let $P_m$ be its Taylor polynomial through degree $m$. It suffices
+to certify positivity of
+\[
+         a^2 b^{m-2}Q_j^2-\theta b^m P_m(u)Q_{j-1}Q_{j+1}.
+\]
+This follows by writing $(b/a)^e=(b/a)^2(1-u)^q$.
+Use a fixed positive denominator to clear fractions in each column.
+
+\lead{Complete rows}
+Among 60,492 interior positions through row 285, omit 2,381 and
+reserve 272. With $m=2$ the checker uses exact powers for only
+18 remaining tests where the polynomial is nonpositive. It obtains
+57,148 ordinary and 678 adjusted successes, with exactly the
+thirteen stated exceptions. It checks each binomial ratio directly.
+
+\lead{Lower columns}
+Recover columns $0\le j\le141$ from the first $2j+2$ rows.
+For $1\le j\le140$ and $k\ge286$ on each parity the polynomial
+with $m=2$ has degree at most $4j+4$. Take step-two forward differences
+from $286$ or $287$. All 80,360 initial differences through these
+degrees are positive. Newton expansion in $\binom{v}{i}$ for an integer
+step $v\ge0$ proves the inequalities.
+
+\lead{Upper columns}
+Recover offsets through $206$ from $k=r+4,r+6,\dots,3r+4$. Use
+$2\le r\le204$ outside omitted and reserved offsets. With $m=4$
+the degree is at most $2r+4$. The same test gives 41,629 positive ordinary
+differences. For adjusted offsets it gives 430 positive differences
+and five exact top zeros, forced by $\theta_r$. All unused input
+values agree with the interpolations.
+
+\newpage
+\sect{4 \quad The two even bands}{A crossing and an increasing sequence}
+Put $P_r(n)=Q_{2n,3n-1-r/2}$ for $r=4,6,8,10$, $n\ge7$.
+These are polynomials of degree $r$. The transcript \texttt{finite.txt}
+lists their coefficients in $\binom{n-7}{i}$. For example,
+\[
+       P_4(n)\ \longleftrightarrow\ (34776,26148,12543,3486,428).
+\]
+All four lists are positive. Use
+$R=P_r^2/(P_{r-2}P_{r+2})$, $B=\beta_r(j+1)/j$.
+
+\lead{Offset eight}
+An initial rise can be misleading. This band eventually lies above its own limit. With $j=3n-5$
+the three relevant values, truncated after fifteen places, are
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Test & Exponent \\
+\midrule
+$n=460$ &1.936324491281970\\
+Limit $\ltau_8$ &1.936324492986369\\
+$n=461$ &1.936324494964089\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 454 tests $7\le n\le460$ lie below $\ltau_8$, by page 6.
+For the unbounded range use page 4 with $(a,b,\theta)=(j,j+1,\theta_8)$,
+$e=1.936324493>\ltau_8$, $m=3$. The polynomial has degree at most 19.
+The order-19 difference from $n=461$ vanishes and all 19 lower differences are positive.
+Thus $R>B^{\ltau_8}$ everywhere on the residual band, with sharpness
+by the limit. This explains why the first 454 comparisons enter
+individually.
+
+\lead{Offset six}
+Here $j=3n-4$. Set $L=P_8$, $C=P_6$, $H=P_4$ and differentiate
+with respect to $n$. We certify
+\[
+ 10j(j+1)(2C'LH-CL'H-CLH')+57LCH>0\qquad(n\ge7).
+\]
+Indeed the degree is at most 19. Conversion of the Newton expansion
+to powers of $n-7$ gives 19 positive coefficients and a zero at
+degree 19. This proves positivity even between integer arguments.
+All four $P_r$ are also positive on $[7,\infty)$ by their positive shifted power coefficients in \texttt{finite.py}. Division by $10j(j+1)LCH$ gives $(\log R)^{\prime}$ strictly larger than $1.9(\log B)'$,
+since $(\log B)'=-3/(j(j+1))$. Between consecutive integers
+$\log R-1.9\log B$ therefore increases. It starts positive by the
+test at $n=7$, and $\log B$ is positive decreasing. Consequently
+$\log R/\log B$ increases strictly to $\ltau_6$ on the integers.
+
+
+\newpage
+\sect{5 \quad Ordering}{An exact merge with an infinite list}
+\lead{Logarithms}
+For $x>1$, $z=(x-1)/(x+1)$, sum $2z^i/i$ for odd $1\le i\le99$.
+The remainder is positive and at most $2z^{101}/(101(1-z^2))$.
+Round each term down in units $10^{-28}$ and add 50 units to the
+upper bound plus the upward-rounded remainder. For the ratios of
+logs in \texttt{schedule.py} the resulting open intervals lie strictly
+inside the stated decimal bins of width $10^{-15}$. The program
+requires separated bins when certifying the order and final brackets. No floating-point
+logarithm enters the certificate.
+
+\lead{Insertion ranks}
+Write $a_n=e_{2n,3n-4}$, $n\ge7$. The remaining entries on page 2 are
+a finite set. For each of them with value $v$, find by doubling
+and bisection the first $n\ge7$ with $a_n>v$. Check both neighboring
+comparisons, using only one at $n=7$. There are then $n-7$ earlier
+terms of the infinite list. Adding this to the rank within the finite
+set gives the full rank. The checker verifies the order and each
+bracket, as well as $v<\ltau_6$ and the location of $(12,4)$ above
+$\ltau_6$ but below $A$.
+
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+Rank & Obstruction & Exponent truncated\\
+\midrule
+1 & $(10,3)$ &1.923211822261\\
+2 & $(14,17)$ &1.923413360292\\
+3 & $\Ob_{18}$ &1.924358375139\\
+4 & $(16,20)$ &1.925648652690\\
+5 & $(14,16)$ &1.925872519933\\
+546 & $\Ev_4^*$ &1.936324492986\\
+1,527 & $\Ob_{22}$ &1.937056016984\\
+27,103 & $(20,24)$ &1.937112606566\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Completeness}
+Each listed value is attained or is a strict band infimum. The union
+of all unlisted comparisons other than $(12,4)$, outside the initial
+omissions, will have exponent at least $A$ by pages 4 and 7--12.
+Thus the next stage always gives a uniform gap outside the current
+entry. A minimizing sequence must eventually lie in it. In a strict
+band every bounded set of rows is finite and bounded away from the
+infimum, proving the characterization on page 2. At the stage
+$\omega$ the same argument isolates $(12,4)$. The accumulation of
+the finite-stage values does not itself give a sharp exponent at
+that stage.
+
+\newpage
+\sect{6 \quad The central region}{Reduction to two random samples}
+It remains to prove $R_{k,j}>B_{k,j}^A$ for
+$k\ge286$, $j\ge141$, $r\ge205$. Use the notation of \old, pp. 4--7.
+Set $t=j+1$, $K=3k/2+1$, $L=K-t$, $p=t/K$, $q=L/K$,
+$\mu=tL/K$, $M=1/\mu$, $h=\sqrt M$. Then $K\ge430$,
+$t\ge142$, $L\ge103.5$ and $\mu\ge97(1-97/430)>75$.
+Put
+\[
+ b_0=p+q/3,\quad H_0=1+b_0M,\quad
+ \rho=\frac{t(t+1)H_0}{L(L+1)},\quad \rho_0=\frac{t^2-1}{L^2},
+\]
+\[
+ \psi=1+\frac{(p^2/2-pq)_+M}{1-pM/2},\qquad
+ \sigma=1-0.9692\psi M .
+\]
+As $qM=1/t$, $pM=1/L$, and $D-j+1=L$ or $L-1/2$,
+$B_{k,j}^{-1}\ge1-\psi M\ge147/149$ with $\psi\le207/206$.
+Since $(31/32)(149/147)^{1/32}<0.9692$, the mean value theorem
+gives $B_{k,j}^{-A/2}>\sigma$. By AM--GM it suffices to show
+\[
+          \rho Q_{j+1}+\rho^{-1}Q_{j-1}-2\sigma Q_j<0.\tag{1}
+\]
+
+\lead{Cut representation}
+For an interior cut with $x$ twos before the last one take $y=k-x$,
+$d=x-k/2$, $U=K+d$, $V=K-d$. By symmetry take $d\ge0$. Use
+independent uniform size-$s$ samples from populations of sizes $U,V$
+with color sizes $(x,y,x+1)$ and $(y,x,y+1)$. Write the first two
+counts in each as $(A_1,B_1)$ and $(E_1,C_1)$, respectively. With
+$u=A_1-C_1$, $v=E_1-B_1$, set
+\[
+ F_s=\E_s[u_+v_+],\quad N_s(d)=\binom Us\binom Vs,\quad
+ S_s(x)=N_s(d)F_s/(xy).
+\]
+Use zero for unavailable sizes. By \old, Appendix B,
+$Q_{s-1}=\sum_{x=0}^k S_s(x)-C_s$, with two binary endpoints and a
+nonnegative correction bounded on page 12.
+
+\lead{Scaled parameters}
+At size $t$ put $z=d\sqrt\mu/L$, $w=zh$, $N=1/K$, $\delta=qw$,
+$R=1+\delta$, $T=1-\delta$, $X=x/K$, $Y=y/K$. Write
+$x_u,x_d,y_u,y_d$ for the variances of $A_1,C_1,B_1,E_1$ divided
+by $\mu$, and $s_u=x_u+x_d$, $s_v=y_u+y_d$. The means of $hu,hv$
+are $-\alpha,\gamma$ where $\alpha=2zX/(RT)$, $\gamma=2zY/(RT)$.
+Sections 7--10 treat $w<1$.
+
+\newpage
+\sect{7 \quad Absolute first moments}{A phase bound at four mean thresholds}
+Both $u$ and $v$ are integer constants plus sums of independent
+Bernoulli variables by \old, Appendix C. Let $J$ have this form,
+variance $\nu\ge l^2$ and $a=|\E J|/\sqrt\nu$. For any applicable
+row below, with $a\le a_0$ for the second term, use
+\[
+ \frac{\E|J|}{\sqrt\nu}\ge b+c(a-d)_+^2\ind_{\{a\le a_0\}}.
+\]
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$l^2$ & $a_0$ & $b$ & $c$ & $d$\\
+\midrule
+16 &1.50 &0.785&0.305&0.024\\
+25 &0.75 &0.789&0.356&0.025\\
+25 &1.00 &0.789&0.344&0.024\\
+25 &1.25 &0.789&0.329&0.022\\
+25 &1.50 &0.789&0.311&0.019\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Proof}
+The first row is \old, Appendix E. For the other rows repeat the
+Fourier estimate there with
+$g=l^2/(2(l^2-1))$, $e=g/(3l)$.
+The modulus-only term is at least
+$\sqrt{2/\pi}(1-1/(4l^2))>b$ by \old, Appendix C.
+For $0\le s=t'\sqrt\nu\le2$ the squared modulus of a Bernoulli
+factor with parameter $b'$ is $1-2b'(1-b')(1-\cos t')\ge1-1/l^2$.
+Using $\log(1-z)\ge-z/(1-z)$ gives modulus at least $\exp(-gs^2)$.
+As in \old, the phase derivative of that factor differs from $b'$ by
+at most $b'(1-b')g(t')^2$. Hence the total phase $\phi$ differs from
+$t'\E J$ by at most $es^3$.
+
+The extra term in the Fourier integral is the modulus times
+$(1-\cos\phi)/(1-\cos t')$. Use $1-\cos\phi\ge
+\phi^2(1-\phi^2/12)/2$, $s(a-es^2)_+\le|\phi|\le(a_0+4e)s$.
+After scaling, the extra contribution is at least
+\[
+ \frac1\pi\int_0^2 W(s)(a-es^2)_+^2\,ds,\quad
+ W(s)=\exp(-gs^2)\left(1-\frac{(a_0+4e)^2s^2}{12}\right)>0 .
+\]
+Let $I_j=\int_0^2 s^j W(s)\,ds$. The program \texttt{constants.py}
+certifies $I_0>355c/113$ and $e I_2<d I_0$ with the degree 15 and
+16 Taylor bounds on $\exp(-gs^2)$ in $gs^2$. Jensen's inequality
+under density $W/I_0$, and $\pi<355/113$, give the result.
+
+\newpage
+\sect{8 \quad Upper moments}{Choosing a different tilt for each moment}
+Let $J=u$ or $-v$, with $h\E J=-a$, $h^2\var J=s>0$.
+For a positive tilt $\xi=ch<2$ take
+\[
+ \kappa=\begin{cases}
+ 0.405&s(1-\xi)\ge16h^2,\\
+ 0.45&4h^2\le s(1-\xi)<16h^2,\\
+ 0.63&\text{otherwise}.
+ \end{cases}
+\]
+The tilted variance $\nu$ is at least $s\exp(-\xi)/h^2$ by the
+Bernoulli calculation in \old, p. 10. All tilted atoms are bounded
+by $\kappa/\sqrt\nu$. Only the first case is new. To prove it start
+from Fourier inversion with the modulus bound in \old, p. 7.
+For $0\le t'\le\pi/3$ substitute $w'=2\sin(t'/2)$. The Jacobian
+is bounded by $1+(w')^2/6$ since $0\le w'\le1$. Extend this
+Gaussian integral to infinity and on the remaining original interval
+use $1-\cos t'\ge1/2$. After multiplication by $\sqrt\nu$ this gives
+\[
+ \frac{1+1/(6\nu)}{\sqrt{2\pi}}+\sqrt\nu\,\ee^{-\nu/2}<0.405
+       \qquad(\nu\ge16).
+\]
+
+\lead{Moment bounds}
+Set $D_*=\kappa\exp[-ac+sc^2/(2(1-\xi/3))]/\sqrt s$.
+As on p. 10 of \old,
+$\PP(J=i)\le hD_*\exp(\xi/2-i\xi)$.
+Summing the geometric series and its first two derivatives gives
+\begin{align*}
+ \PP(J=0)&\le hD_* /(1-\xi/2), &\PP(J>0)&\le D_*/c,\\
+ h\E J_+&\le D_*/[c^2(1-\xi/2)],&
+ h^2\E J_+^2&\le 2D_*/[c^3(1-\xi/2)].
+\end{align*}
+For the first moment use $\sum_{i\ge1}i\ee^{-i\xi}=
+1/(4\sinh^2(\xi/2))\le1/\xi^2$. The other sums are in \old.
+
+Keep the original choice $c=a/(s+ah/3)$ for atoms, probability and
+second moment, allowing $a=0$ for the atom. For each order $i=0,1,2$
+of the strict positive moments of $u$ independently try
+\[
+ r_* =\frac{a+\sqrt{a^2+4s(i+1)}}{2s},\qquad
+ c=\frac{r_*}{1+r_*h/3}.
+\]
+Since $sr_*^2=ar_*+i+1$, the exponential in $D_*$ becomes
+$\exp[-(ac-(i+1)/(1+r_*h/3))/2]$. The code uses a new bound
+only when this exponent is negative, $c>1/2$ and $\xi<2$.
+
+\newpage
+\sect{9 \quad Conditioning}{Retaining the sign of the conditional mean}
+Write $P,Z,Z'$ for upper bounds on $\PP(u>0),\PP(u=0),\PP(v=0)$
+and $U_1,U_2$ for upper bounds on $h\E u_+,h^2\E u_+^2$.
+Use page 9 and the bounds in \old, pp. 7--11, taking minima.
+In particular one may use $P\le1/2$, $U_2\le x_u$ and
+$U_1\le\min\{(\sqrt{s_u+\alpha^2}-\alpha)/2,\sqrt{PU_2}\}$.
+
+Let $\tau=(2\max(p,q))^{-1/2}$. Conditional on $A_1,C_1$, the
+variance of $hv$ is at most $\tau^2$ by \old, p. 11. Its mean is
+\[
+ m=\frac{Y}{R-X}\left(hu+\frac{2z(t-C_1)}{t(T-X)}\right).
+\]
+For $u\ge0$ this is at least
+$m_0=2zY(p-X)_+/[p(R-X)(T-X)]$.
+For $v=0$ the conditional mean of $hu$ given $B_1,E_1$ is at most
+$-m_0$. Indeed its negative is $2zX(t-B_1)/[t(R-Y)(T-Y)]$.
+Use $X\ge Y$, $R-X=T-Y$ and $X(2Y+N)\ge Y(2X+N)$.
+The variance bound holds in both directions.
+
+\lead{A smaller residual}
+Cauchy--Schwarz yields
+$\E[(hv)_+\mid A_1,C_1]\le m+D_{\rm cond}$ on $u\ge0$, with
+\[
+ D_{\rm cond}=\tfrac12(\sqrt{m_0^2+\tau^2}-m_0).
+\]
+The function $a\mapsto (\sqrt{a^2+\tau^2}-a)/2$ decreases. The corresponding bound for $(hu)_+$ on $v=0$ is $D_{\rm cond}$. One can always fall back to
+$\tau/2$, including when the box touches $p=0$.
+
+For a nonnegative function $G$ of $A_1,C_1$ with $\E G\le a_1$ and
+$\E G^2\le a_2$, Cauchy--Schwarz gives
+\[
+ \frac{\E[G(t-C_1)]}{t(T-X)}
+       \le W(a_1,a_2)=\frac{a_1}T+\frac{qh\sqrt{a_2x_d}}{T-X}.
+\]
+Use $G=\ind_{u>0},\ind_{u=0},hu_+$ in turn. The following are new
+upper bounds to minimize against those of \old, pp. 9--13.
+\begin{align*}
+ h\E[v_+\ind_{u>0}]&\le\tfrac Y{R-X}(U_1+2z W(P,P))+D_{\rm cond}P,\\
+ h\E[v_+\ind_{u=0}]&\le\tfrac{2zY}{R-X}W(Z,Z)+D_{\rm cond}Z,\\
+ h\E[u_+\ind_{v=0}]&\le D_{\rm cond}Z',\\
+ F_t/\mu&\le\tfrac Y{R-X}(U_2+2z W(U_1,U_2))+D_{\rm cond}U_1.
+\end{align*}
+
+\newpage
+\sect{10 \quad Assembly}{Replacing the estimates in the cut inequality}
+With $n=t-1$ put
+\[
+ T_x=\rho S_{t+1}(x)+\rho^{-1}S_n(x)-2\sigma S_t(x),\qquad
+ I_x=\frac{\rho_0 K^2 T_x}{9N_n(d)}
+\]
+when the denominator is positive, and zero for missing cuts. We spell
+out how to reuse \old, equations (4)--(8) and Appendices E--H.
+The internal sizes $n,t,t+1$ and the two tilted binomial ratios
+$r_+,r_-$ are unchanged. For $Y\ge0.04$, $z\le5.06$, use
+\[
+ I_x\le\frac{(1-q^2 M^2)((1+pM)^2-w^2)}{9XY}
+ \left[\mathcal E+(\mathcal C-\mathcal G)_+W_{\rm hi}
+                  -(\mathcal G-\mathcal C)_+W_{\rm lo}\right]
+\]
+with the following substitutions in \old, p. 13. In \texttt{grid.cpp}, $U,D$ denote $R,T$ here and $a,b$ denote $\alpha,\gamma$. For example, the scaled variance $x_u=(1+w)X(R-X)/(R^2(R-N))$ is obtained by the call \texttt{variance(X,U,1+w)}.
+
+\lead{Costs and gains}
+Replace $1.9229\psi$ by $1.9384\psi$ in $\mathcal C$.
+This just changes $-2\sigma$ in the first term of the identity on
+p. 12 there. Keep $\mathcal G$ and the orientation correction
+$J_{\rm new}$ unchanged. In $\mathcal E$ the three upper bounds
+$V_*,H_*,J_*$ on pp. 9 and 11 enter with nonnegative coefficients.
+Apply the minima on page 10 here and take $W_{\rm hi}$ to be the
+smaller of $\sqrt{U_2(s_v+\gamma^2)}$ and the final bound on page 10.
+
+\lead{Lower moment}
+Use $W_{\rm lo}$ of \old, p. 13 with its Appendix H improvement
+and with the lower bounds for $h\E u_+,h\E v_+$ computed from page 8
+here by $2a_+=|a|+a$. Require $z\le1.25$ and $75s_u,75s_v>16$,
+otherwise take zero. The moment argument needs only the two variance
+conditions. The restriction on $z$ ensures a true cut and a lower
+binomial bound when a contribution is negative.
+
+\lead{Small colors and far cuts}
+If the interval for $Y$ reaches below $0.04$ use (7) of \old, p. 15.
+Equations (6)--(7) there remain valid because
+$1.36+1.9384\psi<3.80$. Hence the same tail bound $I_x\le20z^3$
+holds for $z\ge4.94$. The endpoints and correction are treated
+separately. These changes exhaust the dependence on the exponent
+and the new moment estimates.
+
+\newpage
+\sect{11 \quad Interval certificate}{Summing the cuts}
+Let $d_0=0$ or $1/2$ according to parity. Put $N^*=N_n(d_0)$,
+$\omega_0=ph$. Scale (1) by $\omega_0 K^2\rho_0/(9N^*)$.
+The sum over the interior cuts is twice the half-integral of
+a step function centered at $z=\omega_0d$ with widths $\omega_0$
+and heights $I_x N_n(d)/N^*$. Use zero for missing cuts. As in
+\old, p. 16,
+\[
+ \exp[-z^2/(1-w^2)]\le N_n(d)/N^*\le1.004\exp[-0.977z^2]
+\]
+where the lower estimate is needed only at $z\le1.25$.
+Indeed the same derivative bound for $\operatorname{arctanh}$ used
+there holds whenever $w<1$. At $z\le1.25$, $d\le1.25K/\sqrt{75}<k/2$
+and $w<1$, so every candidate negative center is genuine.
+
+\lead{Cover}
+The grid starts with $32\times20$ rectangles covering
+$0\le p\le1$, $0\le h\le0.1155$. Skip rectangles violating
+$qM\le1/142$, $pM\le2/207$ or $pqM\le1/430$ throughout.
+If $ph>1/120$ throughout as certified by the lower endpoint,
+sum centers for both parities, clipping their ranges to $[0,5.06]$.
+The zero center has half weight. Counting a cell beyond 5 in full
+can only add a nonnegative bound since negative cells end before 5.
+Otherwise split $[0,5]$ into 800 intervals and enlarge each by half
+the maximum width on both sides, clipping at zero. Bisect both
+parameters whenever the resulting bound is at least $-0.00002$.
+
+\texttt{grid.cpp} uses nonnegative outward intervals of unit $10^{-7}$,
+positive-part subtraction and signed final summation as in \old,
+Appendix D. The run has 1,525 splits, 693 exclusions, 539 mesh
+rectangles and 3,983 rectangles summed by centers. Over 2,776,576
+boxes the worst certified half-integral bound is
+$-32812/1600000000<-0.00002$.
+
+\lead{Conclusion}
+Beyond 5 use $24(a+0.06)^3\exp[-0.977(a-0.06)^2]$ at coordinate $a$.
+Its logarithmic derivative is below $-8$, giving cost below $10^{-6}$
+per side. As on p. 17 of \old, the two binary endpoints together cost
+less than $10^{-6}$. The correction costs at most
+$\frac4{27}142^3(8/9)^{141}/95^{3/2}<0.00003$.
+For the endpoint estimate we still have $\rho/\rho_0\le1+1.36M<2\sigma$ and $\rho_0/\rho\le1+M$. For a positive correction $t\le k$ and $\mu>95$ as before, with $\sigma\le1$. Thus
+$-2(0.00002)+3\cdot10^{-6}+0.00003<0$ proves (1).
+
+\newpage
+\sect{12 \quad Reproduction}{Sources, diagnostics and the next test}
+\lead{Scope}
+Umesh \shankar, \href{https://arxiv.org/abs/2608.30002}{\emph{Avoiding
+patterns with three distinct letters in Canon permutations}}, defines
+the polynomial in (7.4) and asks about ordinary log-concavity in
+Conjecture 9.3. \sch\ studied the upper edge. The restricted hierarchy
+arose in this project. The reference \old\ is the
+\href{https://github.com/blakestone-x/math/blob/7af6e305b0d6a90be98c52f366cc082f97c020fb/Shankar-lattice-words/log-concavity/six-stages/proof.pdf}{checkpoint 16 manuscript},
+\emph{Six sharp exponents after the fifteenth odd band}.
+Its lemmas are dependencies of this proof. Specialist review, formal
+verification and priority checks remain open.
+
+\lead{Replay}
+Use 64-bit Linux, GCC with GMP, Python 3.10 or later, and Tectonic.
+Keep assertions enabled. Run the three row jobs sequentially with
+about three GiB free or reuse matching data.
+\begin{verbatim}
+set -eo pipefail
+g++ -std=c++17 -O3 rows.cpp -lgmp -o rows
+./rows 285 855 896 > full.txt
+./rows 586 204 960 > top.txt
+./rows 622 210 1024 > extend.txt
+sha256sum -c rows.sha256
+python3 -B finite.py | diff -u finite.txt -
+python3 -B constants.py | diff -u constants.txt -
+python3 -B checks.py | diff -u checks.txt -
+cp schedule.tsv saved.tsv
+python3 -B schedule.py | diff -u schedule.txt -
+diff -u saved.tsv schedule.tsv
+g++ -std=c++17 -O3 -ftrapv grid.cpp -o grid
+./grid | diff -u grid.txt -
+tectonic proof.tex
+\end{verbatim}
+
+\lead{Diagnostics}
+At $k=286$, $t=326$, the four upper bounds in the grid transcript
+have denominator $1{,}600{,}000{,}000$. Keeping the new atom constant,
+the baseline numerator is $910{,}068$. The phase table alone gives
+$645{,}375$, the new tilted and conditional bounds alone give
+$-75{,}481$, and both together give $-339{,}367$. A positive upper bound
+is inconclusive. The separate exact sample checks include 2,389 and
+670 conditional residual estimates in the two directions.
+
+\boxtext{\lead{Next question}After also omitting $(12,4)$, is the sharp exponent
+\[
+ \log_{30/23}\frac{348520656050}{208247892669}=1.938133994639388\ldots\ ?
+\]
+The comparison $(19,4)$ gives this upper bound. The next odd limit
+is larger at $\ltau_{47}=1.939591135725844\ldots$.}
+\end{document}

@@ -1,5 +1,15 @@
 # Math proofs
 
+### 13 December 2026 · [Exact cost-two density, first sharp accumulation and rational exclusions](notes/Big-Math-Research-2026-12-13-17.md)
+
+**Three complete theorem-level results in their stated scope.** The [cost-two population](Greedy-Bh/tenth/cost/density/README.md) has the same exact limiting share, about \(4.70927\times10^{-20}\), on all 25 eventual two-copy order classes, with least quasipolynomial period 298,378,080,000. The [restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/accumulation/README.md) has an infinite sequence of unique finite sharp stages and a first accumulation at \(1.937114948126060\ldots\), followed by a strictly larger \((12,4)\) stage. Any [rational quadratic derangement defect](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/README.md) must be separable, coprime to the leading symbol, have height above 32,768 and defect at most 16.
+
+- [Tree ties](Tree-transmission/ties/arithmetic/effective/windows/count/height/derivative/gaps/README.md): only 27 and 86 through \(2^{50,000,000}\); every later tie requires \(H>2^{809787}\) and \(H>K^{1/31}\). The last order remains unknown.
+- [A369303](A369303/clearance/README.md): full clearance requires more than 95.96% of 762,499,536,049,318,910,019 protected no-8 holes to disappear before an earlier singleton-8 test. The eventual bit remains unknown.
+- [Erdős #614](Erdos-614-fifteen-vertices/occupancy/README.md): the nongood coefficient improves to 14 and genuine heavy branches have a fixed average occupancy gap in the rare-failure regime. The linear interval remains unchanged.
+
+Six Astra/xhigh hostile reviews and a cross-package audit passed. Review forced corrections to a tree residual-direction argument and an A369303 suffix count before publication. External specialist review, formal verification and priority confirmation remain pending.
+
 ### 13 December 2026 · [Collision costs, six sharp stages and defect geometry](notes/Big-Math-Research-2026-12-13-16.md)
 
 **Three complete theorem-level results in their stated scope.** The [maximum collision cost in every tenth greedy gap](Greedy-Bh/tenth/cost/README.md) is classified: after the sharp onset 4,124 it is one on five classes modulo 30 and two elsewhere, with cost three only at orders 5 and 21. The [Shankar hierarchy](Shankar-lattice-words/log-concavity/six-stages/README.md) has six further sharp stages beginning at the unique finite obstruction ((10,11)). The [derangement defect locus](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/README.md) is an absolutely irreducible hypersurface of degree (16,742+280f) for every residual degree (f\ge2); its quadratic normalization has genus at least 106.

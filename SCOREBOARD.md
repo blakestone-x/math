@@ -1,5 +1,16 @@
 # Proof fleet scoreboard
 
+## [Exact cost-two density, first sharp accumulation and rational exclusions · 13 December 2026](notes/Big-Math-Research-2026-12-13-17.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Tenth-gap cost-two population](Greedy-Bh/tenth/cost/density/README.md) | Common limiting share \(4.70926987649\times10^{-20}\) on all 25 nonzero classes; least period 298,378,080,000. | Exact 9D volumes, 10.64M cover boxes, 175 period obstructions and alternate triangulations. Proved from \(10^{30}\); sharp onset open. |
+| [Restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/accumulation/README.md) | Every finite rank, an infinite equality family, first accumulation \(1.937114948126060\ldots\), then unique \((12,4)\). | 60,492 finite positions, 472-rank table, 122,419 positive differences, 2.78M submitted boxes and two independent covers. |
+| [Rational quadratic defects](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/README.md) | Every exception is separable, symbol-coprime, height \(>32768\), with \(1\le\delta\le16\). | 159,890 projective classes, 3.21B CRT lifts, 3,739 finalists and reversed-prime reconstruction. Existence above the box open. |
+| [Tree-tie score gaps](Tree-transmission/ties/arithmetic/effective/windows/count/height/derivative/gaps/README.md) | Only 27 and 86 through \(2^{50,000,000}\); later ties require \(H>2^{809787}\) and \(H>K^{1/31}\). | 5.23B coefficient pairs, full replay and independent checks of all 88 shifts. No global covering relation. |
+| [A369303 clearance](A369303/clearance/README.md) | More than 95.96% of protected no-8 holes must clear before the earlier singleton-8 test. | 6,792 reverse comparisons and corrected suffix accounting. Necessary condition only; bit open. |
+| [Erdős #614, \(k=13\)](Erdos-614-fifteen-vertices/occupancy/README.md) | Nongood fraction \(\ge14d^{-1/3}-O(d^{-2/5})\) and an average occupancy gap. | 202,002 score samples and 59,808 orientations. Bound vanishes; linear interval unchanged. |
+
 ## [Collision costs, six sharp stages and defect geometry · 13 December 2026](notes/Big-Math-Research-2026-12-13-16.md)
 
 | Question | Answer in the draft | Verification and scope |
