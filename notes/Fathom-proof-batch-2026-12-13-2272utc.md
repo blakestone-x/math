@@ -1,0 +1,3 @@
+# Fathom proof batch 2272
+
+The intermediate-minimum rarity theorem extends from three diameter components to configurations with a matching of at least three retained diameters and diameter at most six-fifths of the second distance. The proof handles the exceptional retained six-vertex path separately and improves the normal-arc nonnesting argument. [Full criteria and proof](../Erdos-132-convex-lattice/retained-three-matching-intermediate-minimum-rarity-2272/theorem.md). An independent reconstruction and exact rational diagnostics checked the geometric and accounting steps. The original, unpruned matching is not an interchangeable hypothesis, and this does not close unrestricted rarity.
