@@ -2,6 +2,17 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## [Eventual formulas, exact classifications and density failure · 12 December 2026](notes/Big-Math-Research-2026-12-12-09.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Greedy $B_h$ eighth term](Greedy-Bh/eighth/tail/README.md) | Degree-seven quasipolynomial from $h=15{,}000$, least period 600; decrease density $61/300$. | 600 formulas, 3,344,251 coverage boxes and an independent carry search. Sharp onset remains open. |
+| [First tree outside solved families](Tree-transmission/outside/README.md) | For every $n\ge21$, uniquely the centered double-leaf path; all smaller orders tabulated. | Two recurrences, 32,508-tree census, 109,234 placement checks; proof corrected during review. |
+| [A369303 fixed-point density](A369303/density/README.md) | Does not exist; oscillation at least $8/81$. | Leading digits 1–7 sparse; exact leading-8 alternative. Independent transition-state audit. |
+| [Finite-basis rational permutation class](Derangement-limits/transcendental/README.md) | Transcendental derangement limit $243/400+3\arcsin(1/3)/(200\pi)$. | Exactly 92 basis patterns; rational full counting series; independent census through length 13. |
+| [Erdős #614, $k=13$](Erdos-614-fifteen-vertices/incidence-saving/README.md) | Adds $-(2^{1/15}/10)n^{14/15}+O(n^{13/15})$ below the $11n/20$ line. | Partial theorem. Linear coefficient interval remains $[2/5,11/20]$. |
+| [Shankar 9.3](Shankar-lattice-words/log-concavity/paired-marks/README.md) | Strict normalized log-concavity for all $k\ge41\cdot10^{18}$. | Partial theorem. Explicit finite gap remains. |
+
 ## [Eighth-term reversal, fourth place and fixed points · 12 December 2026](notes/Big-Math-Research-2026-12-12-08.md)
 
 | Question | Answer in the draft | Verification and scope |

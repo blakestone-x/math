@@ -1,0 +1,204 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[margin=.95in,headheight=16pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{sea}{HTML}{00635D}
+\definecolor{ink}{HTML}{132F44}
+\definecolor{pale}{HTML}{E9F4F2}
+\hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={A sublinear saving for fifteen-vertex windows},pdfauthor={Blake Stone math project with OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Extremal graph theory}\enspace / \enspace Erd\H{o}s 614}
+\fancyhead[R]{\color{ink}\small 12 December 2026}
+\fancyfoot[L]{\small\color{ink}Blake Stone math project\enspace /\enspace AI-assisted proof proposal}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[2]{\par{\color{sea}\small\textsc{#1}}\par{\color{ink}\LARGE\bfseries #2\par}}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\large\bfseries #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\raggedbottom
+\newcommand{\dd}{\mathrm{d}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\ex}{\mathcal E}
+\head{Erd\H{o}s 614 \enspace / \enspace The case $k=13$}{A sublinear saving for fifteen-vertex windows}
+Write $g(n)=\binom n2-f(n,13)$ for the complementary extremal number in \href{https://www.erdosproblems.com/614}{Erd\H{o}s Problem 614}. An \emph{admissible} graph has no subgraph on exactly fifteen vertices of minimum degree at least two. We consider finite simple graphs. By complementation on fifteen vertices, $g(n)$ is the maximum number of edges of an admissible graph of order $n$ \cite{mt}.
+
+\boxtext{\textbf{Proposed theorem.} As $n\to\infty$,
+\[
+ g(n)\le (n/2)^{6/5}+\frac{11}{20}n
+          -\frac{2^{1/15}}{10}n^{14/15}+O(n^{13/15}).
+\]
+This improves the upper estimate in \cite{linear} by a term larger than that estimate's $O(n^{4/5})$ remainder. The interval for the limsup linear coefficient remains $[2/5,11/20]$.}
+
+\sub{Why the old bound loses something}
+The previous estimate charges repeated five-edge paths to four-edge arcs of ten-cycles. The worst ratio occurs when two opposite pairs on a cycle each have many distinct five-edge paths joining their vertices. The two multiplicities can be arbitrarily large on a single cycle.
+
+Here we count how the cycles fit together. For each ordered pair with many paths, make those paths the vertices of an oriented graph. A cycle with a second such pair picks a direction between two paths. Unless many edges are absent, the sum of the smaller of the two directed degrees at each vertex is quadratic in the number of paths.
+
+Regroup these degrees by the first three steps of a path. Four-edge arcs limit the total outdegree in each group. The indegrees count incidences in a bipartite graph, where a quadrilateral would force a forbidden fifteen-vertex subgraph. The two bounds together replace a quadratic count by a linear one with multiplier of order $d^{1/3}$ for mean degree $d$. This yields a saving of order $d^{-1/3}$ in the bound for the mean degree.
+
+\sub{Dependencies}
+This is a continuation of the AI-assisted proof proposal \cite{linear}. We use its short-cycle reduction, splitting, endpoint estimate and walk bounds. We specify the inputs on the next page and give the new counting argument in full. Shmalo \cite{sh} gives the order of growth at $k=13$. Benson \cite{ben} supplies the lower construction. No priority claim or formal verification is intended.
+
+\newpage
+\head{01 \enspace / \enspace Inputs}{Split graphs and clean paths}
+Let $G$ be an admissible graph of girth at least seven on $n$ vertices, of mean degree $d\ge D=(n/2)^{1/5}$. We use the following setup from \cite{linear}, Sections 02--06. Split each vertex into copies with blocks of $L=\lceil4d\rceil$ incident edges and at most one smaller nonempty block, keeping one copy for an isolate. Each edge lifts exactly once. Write $H$ for the split graph, $N$ for its order and $D_x$ for the degree of a copy $x$. Forbidden subgraphs are tested on the original labels in $G$.
+
+\lead{Paths} A path is simple. A four-edge path is \emph{clean} if it lies on no eight-cycle of $H$. A five-edge path or ten-cycle is clean if all its four-edge arcs are clean. For a pair of copies write $m$ for its number of clean five-edge paths, called \emph{branches}. A pair is \emph{heavy} if $m\ge3$.
+\begin{itemize}\setlength\itemsep{2pt}
+\item Distinct branches of a pair have disjoint projected interiors and form a ten-cycle. Every ten-cycle projects to a simple cycle. A clean ten-cycle has at most two heavy opposite pairs, never consecutive among the five cyclic positions.
+\item For any fixed four-edge path on a ten-cycle, any two complementary six-edge paths oriented alike agree at their first or last edge. Indeed an internal label in common forces equal prefixes or suffixes by girth, since one of the two sums of lengths is at most six. Otherwise the projected paths of lengths $4,6,6$ have disjoint interiors and give a forbidden fifteen-set.
+\item A clean four-edge path is unique among four-edge paths with the same ends. The number $J$ of ten-cycles failing cleanliness is $O(nd^3)$.
+\end{itemize}
+
+\lead{Walk estimates} Write $P_4$ for the number of ordered four-edge paths, $\loss=\sum_{\{x,y\}}\max(m(x,y)-1,0)$ for the unoriented excess, $W$ for the number of ordered five-step walks, and $M_4=\sum_x D_x^4$. The earlier estimates give
+\begin{align*}
+ nd^5(N/n)^2 &\le W\le N^2/2+2\loss+4M_4+O(nd^3),\\
+ P_4 &\le M_4\le nd^4+O(nd^3),\qquad
+ \sum_x(D_x-d)^2=O(nd),\qquad d=D+O(1).
+\end{align*}
+The upper walk estimate counts covered ordered pairs, excess, reversals and discarded paths. The earlier, weaker bound $2\loss\le 3P_4/2+O(nd^3)$ suffices for the variance and moment estimates. Its proof is independent of the incidence argument below. Likewise the induced edge estimate used to count covered pairs comes from the preliminary bound in Section 04 of \cite{linear}.
+
+\newpage
+\head{02 \enspace / \enspace Weights}{Each heavy branch costs a fixed amount}
+Let $C_h$ count clean ten-cycles having exactly $h$ heavy opposite pairs, $h=0,1,2$. Write
+\[
+ S=2\sum_{\{x,y\}\ {\rm heavy}}m(x,y).
+\]
+This counts all oriented branches of heavy pairs. We shall use
+\begin{align}
+ \loss&\le5C_0+4C_1+3C_2+S/2+5J, \label{loss}\\
+ \tfrac34P_4-\loss &\ge10C_0+5C_1+S-15J. \label{slack}
+\end{align}
+
+\lead{Charging the excess} As in \cite{linear}, a pair with $m\ge2$ contributes $2/m$ to each cycle made from two of its branches. This totals $m-1$. At most $5J$ comes from cycles failing cleanliness. A clean cycle has weight $\ell=5-h+\sum_{i\ {\rm heavy}}2/m_i$, where $m_i$ are the opposite multiplicities. All contributions from heavy pairs together are at most $S/2$, proving \eqref{loss}.
+
+\lead{Charging the arcs} Give each unoriented four-edge arc one unit to share equally among the clean cycles containing it. If at least two such cycles contain the arc, their six-edge complements have a common end edge. Indeed any two agree at one end, and agreement at both would force the same middle four-edge path by cleanliness. Thus two differing at one end force all to agree at the other. Appending this common edge to the arc gives a fixed branch, whose pair is heavy. At most $m_i-1$ cycles occur for this pair.
+
+Each heavy pair on a clean cycle can account for just four arcs, obtained by deleting one end edge from one of its two branches on the cycle. These lists are disjoint since heavy positions cannot be consecutive. In particular any arc outside the lists belongs to \emph{only one clean ten-cycle}. Thus the cycle receives at least
+\[
+ b=10-4h+\sum_{i\ {\rm heavy}}\frac4{m_i-1}.
+\]
+Since $\tfrac32 b-\ell\ge10-5h+\sum_{i\ {\rm heavy}}4/(m_i-1)$, sum this inequality using at most $P_4/2$ units. Over all cycles made from two branches of a heavy pair the last charge totals $4\binom m2/(m-1)=2m$. At most $10J$ of this sum is lost on cycles failing cleanliness, since there are at most five opposite pairs, each charged at most two. Together with the possible $5J$ in the excess this proves \eqref{slack}.
+
+\newpage
+\head{03 \enspace / \enspace Oriented graphs}{A direction from the second heavy pair}
+Fix an ordered heavy pair $(x,y)$. Form a graph on its $m$ branches, joining two if their union is clean and has two heavy opposite pairs. Write the branches as
+\[
+ A=(x,a,b,c,p,y),\qquad A'=(x,u,v,w,z,y).
+\]
+The second heavy pair must be either $\{b,w\}$ or $\{v,c\}$, since consecutive heavy positions are excluded. Orient the edge from $A$ to $A'$ in the first case and from $A'$ to $A$ in the second. In words, the tail branch supplies the vertex two steps from $x$ in the second heavy pair.
+
+Let $o(A),i(A)$ be the outdegree and indegree at $A$. Sum over all ordered heavy pairs, counting each oriented branch once, and put
+\[
+ Z=\sum_A\min(o(A),i(A)).
+\]
+Each cycle counted by $C_2$ gives four oriented graph edges, one for each ordering of either heavy pair. Each missing edge is either from a cycle counted by $C_1$ or from one of the $J$ exceptions. Hence the total number of missing edges is at most $2C_1+10J$.
+
+\lead{A partial tournament} In one such graph with $f$ missing edges, partition the vertices according to which of the indegree or outdegree is smaller, breaking ties arbitrarily. Suppose the two classes have sizes $r$ and $m-r$. Every edge within a class contributes one to the sum of smaller degrees. Thus
+\[
+ \sum_{A:x\to y}\min(o(A),i(A))
+ \ \ge\ \binom r2+\binom{m-r}2-f
+ \ \ge\ m^2/4-m/2-f .
+\]
+Twice this lower bound plus $m/2+2f$ equals or exceeds $\binom m2$ when using the class-size bound, with equality for the quadratic bound. Summing gives
+\[
+ 4C_2\le2Z+S/2+4C_1+20J.
+\]
+
+\boxtext{The resulting estimate for the excess, by \eqref{loss}, is
+\begin{equation}
+ \loss\le5C_0+7C_1+\tfrac32 Z+\tfrac78 S+20J. \label{global}
+\end{equation}
+The remaining task is an upper bound on $Z$.}
+
+\newpage
+\head{04 \enspace / \enspace Incidences}{Two bounds at a three-edge prefix}
+Fix the ordered three-edge path $T=(x,a,b,c)$ and let $K(T)$ count oriented heavy branches beginning with $T$. Write $\bar T=(c,b,a,x)$. We group $Z$ by these prefixes.
+
+\lead{Outdegrees} In the notation of Section 03 an outgoing edge at $A$ has heavy pairs $\{x,y\}$ and $\{b,w\}$. The arc $(u,x,a,b,c)$ is outside both lists of four arcs in Section 02. Indeed its two extensions on the cycle give the opposite pairs $\{v,c\}$ and $\{u,p\}$. Hence it belongs to just one clean ten-cycle. The arc with this orientation and the cycle determine both $A$ and $A'$, so
+\[
+ \sum_{A\ {\rm starting\ with}\ T}o(A)\le D_x.
+\]
+
+\lead{Indegrees} For an incoming edge at $A$ the second heavy pair is $\{v,c\}$. Associate an incidence between $A=(x,a,b,c,p,y)$ and $B=(c,b,a,x,u,v)$, a heavy branch beginning with $\bar T$. These give a simple bipartite graph on the $K(T)$ and $K(\bar T)$ branches. Indeed $A,B$ determine the remaining three steps $(v,w,z,y)$ by girth. Distinct branches on either side have distinct last vertices, since branches with the same endpoints cannot share interior labels.
+
+\lead{No quadrilateral} Suppose $A_1,A_2$ have a common neighbor $B$. Write $p_j,y_j$ for the last two vertices of $A_j$ and $(v,w_j,z_j,y_j)$ for the three steps from the incidence. Then
+\[
+ (v,w_j,z_j,y_j,p_j,c),\qquad j=1,2,
+\]
+are distinct clean branches of $(v,c)$, since $y_1\ne y_2$. Their projected interiors are disjoint. In particular they form a ten-cycle with a fixed four-edge arc $(y_1,p_1,c,p_2,y_2)$ and complement
+\[
+ (y_1,z_1,w_1,v,w_2,z_2,y_2).
+\]
+The new cycle need not be clean.
+
+A different common neighbor changes $v$. For each $j$, the clean branch $(x,u,v,w_j,z_j,y_j)$ of $(x,y_j)$ therefore changes. By disjointness of projected interiors its edge at $y_j$ changes. This gives two complements of the fixed four-edge arc differing at \emph{both} ends, impossible by Section 01. This proof uses original labels for the forbidden configuration and requires no assertion that $H$ is admissible.
+
+\newpage
+\head{05 \enspace / \enspace Summation}{Bounding the smaller directed degrees}
+Write $a_0=K(T), b_0=K(\bar T)$, $s_T=(a_0+b_0)/2$ and let $e_T$ be the number of incidences from Section 04. Since any two left vertices have at most one common neighbor, the right degrees $r_j$ satisfy
+\[
+ \sum_j r_j(r_j-1)\le a_0(a_0-1).
+\]
+Cauchy--Schwarz gives $e_T^2\le b_0(a_0^2+e_T)$, whence $e_T\le a_0\sqrt{b_0}+b_0$. Averaging this with its transpose gives $e_T\le s_T^{3/2}+s_T$, by $\sqrt{a_0 b_0}\le s_T$ and concavity of the square root. This includes empty sides. Therefore the contribution of $T$ to $Z$ satisfies
+\[
+ Z_T\le\min(D_x,e_T)\le\min(D_x,s_T^{3/2}+s_T).
+\]
+
+\lead{Degree exceptions} If $D_x\le d+d^{2/3}$, use $\min(t,s^{3/2})\le t^{1/3}s$ for $s,t\ge0$ to get $Z_T\le(d^{1/3}+2)s_T$. The variance estimate in Section 01 bounds the number of exceptional $x$ by $O(nd^{-1/3})$. At each such $x$ there are at most $L^3$ prefixes, each with $Z_T\le L$, for a total $O(nd^{11/3})$. As $\sum_T s_T=S$ by reversal of prefixes, we have
+\[
+ Z\le (d^{1/3}+2)S+O(nd^{11/3}).
+\]
+There is no assumption of uniform branch counts over prefixes.
+
+\lead{Recovering the saving} Set $A_d=\tfrac32d^{1/3}+\tfrac{31}8$. Substituting into \eqref{global} and using \eqref{slack} gives
+\begin{align*}
+ \loss &\le5C_0+7C_1+A_d S+O(nd^{11/3})\\
+       &\le A_d(\tfrac34P_4-\loss+15J)+O(nd^{11/3}).
+\end{align*}
+Since $J=O(nd^3)$, dividing by $A_d+1$ makes the total error $O(nd^{10/3})$. In particular
+\boxtext{\[
+ 2\loss\le\left(\frac32-\frac1{d^{1/3}+13/4}\right) P_4+O(nd^{10/3}).
+\]}
+The denominator follows from $A_d+1=\tfrac32(d^{1/3}+13/4)$. The division here is essential to make the degree exceptions smaller than the saving.
+
+\newpage
+\head{06 \enspace / \enspace Conclusion}{From path counts to the extremal number}
+The multiplier of $P_4$ is positive. Using $P_4\le M_4$ and the walk bounds of Section 01 gives
+\[
+ nd^5(N/n)^2
+ \le N^2/2+\left(\tfrac{11}2-d^{-1/3}\right)nd^4+O(nd^{10/3}).
+\]
+Divide by $n(N/n)^2$, using $N\ge n$ on the positive correction. Since $d=D+O(1)$ and $D^5=n/2$, we get
+\begin{align*}
+ d^5&\le n/2+\tfrac{11}2 d^4-d^{11/3}+O(d^{10/3}),\\
+ d&\le D+\tfrac{11}{10}-\tfrac15D^{-1/3}+O(D^{-2/3}).
+\end{align*}
+The second line follows by expanding the fifth power about $D$. Multiplication by $n/2$ proves the proposed estimate at girth at least seven. For $d<D$ it holds directly.
+
+\lead{General graphs} Start with $m$ vertices and repeatedly delete a vertex of current degree below $2^{-6/5}m^{1/5}$. Say $n$ vertices remain. If $n>0$, Section 01 of \cite{linear} applies to this graph with minimum degree at least $2^{-6/5}n^{1/5}$. It deletes $O(n^{4/5})$ edges to give girth at least seven. This cost is below the new remainder, and constants may absorb bounded $n$. Put $F(t)=(t/2)^{6/5}$ and $R(t)=11t/20-2^{1/15}t^{14/15}/10$. Then
+\[
+ F(m)-F(n)\ge2^{-6/5}m^{1/5}(m-n),\qquad R(n)\le R(m)
+\]
+for integers $0\le n\le m$, the second by monotonicity for $t\ge1$ and $R(1)>0$. Adding both deletion costs gives $F(m)+R(m)+O(m^{13/15})$, also valid when $n=0$. \hfill$\square$
+
+\lead{Limit} For $M=1+q+\cdots+q^5$ with $q$ prime, Benson's girth-twelve graph \cite{ben} gives $g(2M)\ge M(q+1)$ as in Section 07 of \cite{linear}. The linear lower coefficient is $2/5$. To improve the upper coefficient by this method, can one prove $Z=O(S)+o(nd^4)$ by exploiting the compatibility between the incidence graphs at different prefixes?
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}
+\bibitem{linear} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/0b75f9369cc8531149a7b925a4ff241bd64ee208/Erdos-614-fifteen-vertices/linear-error/proof.tex}{The linear correction for fifteen-vertex windows}, 12 December 2026, AI-assisted proof proposal.
+\bibitem{mt} Ma and Q. Tang, \href{https://github.com/QuanyuTang/erdos-614-turan-reduction/blob/0172ee80066af1a822f4f1cb59324348fce63bd3/erdos614_note.pdf}{Erd\H{o}s Problem 614}, Lemma 4.2 and Theorem 4.5.
+\bibitem{sh} Y. Shmalo, \href{https://github.com/yspennstate/erdos614/blob/a122a23fdf0e7046beb768b16292589263094e1e/erdos614.tex}{Erd\H{o}s Problem 614 for fixed $k$}, v1, Section 3.
+\bibitem{ben} C. T. Benson, \href{https://doi.org/10.4153/CJM-1966-109-8}{Minimal regular graphs of girths eight and twelve}, \emph{Canad. J. Math.} \textbf{18} (1966), 1091--1094, Theorem 2.
+\end{thebibliography}
+\endgroup
+\end{document}

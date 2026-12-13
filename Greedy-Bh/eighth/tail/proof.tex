@@ -1,0 +1,339 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={The eventual eighth greedy Sidon term},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Number theory}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+
+\newcommand{\g}{\gamma}
+\begin{document}
+\newcommand{\Z}{\mathbb Z}
+\sect{Greedy $B_h$-sets \enspace / \enspace An eventual formula}{The eighth greedy term decreases on 61 classes}
+Start with zero. Repeatedly append the least larger integer preserving uniqueness
+of all sums of $h$ members up to reordering, allowing repetitions. Write $\g_j(h)$
+for the $j$th positive term. Nathanson and O'Bryant [NO, p.~3] ask about
+strict increase with $h$ for $j\ge2$. Earlier work in this project gives a
+counterexample at index seven and the first decrease at index eight,
+$94\to95$. Here we determine the eventual behavior at index eight.
+
+\boxtext{\textbf{Theorem.} For every integer $h\ge15\,000$, the eighth term
+decreases from order $h$ to order $h+1$ precisely when
+\[
+ \begin{aligned}
+ h\bmod30&\in\{0,4,10,14,20\}\\
+ \text{or}\qquad h\bmod300&\in\{23,58,73,88,103,109,173,208,223,238,253\}.
+ \end{aligned}
+\]
+Every other step increases strictly. The sign pattern has least eventual period
+$300$ and the decreases have natural density $61/300$.}
+
+\sub{The value has twice the period}
+The accompanying file \texttt{polynomials.txt} specifies a degree-seven
+quasipolynomial of least period $600$. Each row $r,c_7,\ldots,c_0$ gives
+\[
+ 4\,050\,000\,\g_8(h)=\sum_{j=0}^7 c_jh^j\qquad
+ (h\ge15\,000,\ h\equiv r\pmod{600}).
+\]
+For $S=\{1,5,11,15,21\}$ modulo $30$ the leading term is
+\[
+ \g_8(h)=\begin{cases}
+ (1219/50625)h^7+O(h^6),& h\bmod30\in S,\\
+ (728/28125)h^7+O(h^6),& h\bmod30\notin S .
+ \end{cases}
+\]
+Entering $S$ loses $(457/253125)h^7+O(h^6)$. On the other eleven
+decreasing classes modulo $300$ the loss has degree six.
+The leading coefficient alone misses those decreases.
+
+\sub{How many copies suffice?}
+For each $h\ge15\,000$, every integer skipped between $\g_7$ and $\g_8$
+has a collision involving at most two uncancelled copies. Some skipped
+integer at each such order requires two. This is proved along with the
+formula.
+
+\lead{Status}This computer-assisted proof proposal uses the earlier
+fifth-, sixth- and seventh-term formulas [G] and awaits independent review.
+The cutoff is sufficient. We do not determine the last exception or
+classify the full interval $96\le h<15\,000$.
+
+\newpage
+\sect{01 \enspace / \enspace Relations}{Six carries and five matrices}
+Put $w=(\g_1,\ldots,\g_7)$ and $W=w_7$. For $x>W$, let $d$ be its integer
+digits by descending Euclidean division, so $x=w\cdot d$ and $q=d_7\ge1$.
+For vectors $v$ put $P(v)=\sum_i\max(0,v_i)$ and $N(v)=P(-v)$.
+
+\lead{Criterion}Write $B=B(h)$ for the seven-by-six integer matrix whose
+column $i$ expands $w_{i+1}$ in $w_1,\ldots,w_i$ and subtracts $w_{i+1}$.
+Its columns generate the integer kernel of $w$ by eliminating from $w_7$
+down to $w_2$, as $w_1=1$. A collision occurs exactly when
+\[
+ D=md+Bz,\qquad P(D)\le h,\qquad N(D)\le h-m,\qquad
+ 1\le m\le h,\quad z\in\Z^6 . \tag{1}
+\]
+Indeed, cancel equal terms in two distinct sums. The numbers of copies of $x$
+must differ by the old $B_h$ property. Move the $m$ remaining copies to one
+side, obtaining $mx=w\cdot D$. Separate the signs and pad by zeros for the
+converse [O, Lemma 4]. Necessarily $mx\le hW$.
+
+\sub{The matrices used in the check}
+The first three expansions have lower digits $(h+1)$, $(1,h)$ and $(z_0,t,t)$,
+where $t=\lfloor(h+1)/2\rfloor$ and $z_0=-t$ at odd orders, $t+1$ at even
+orders. For $w_5$ use the four digits on page 3 of [G, seventh].
+For $w_6,w_7$ use the respective \texttt{digits.txt} files [G], reversing
+their order to start at the unit digit. These data are affine on each
+progression $h=r+600n$. The notation $B(r)$ continues the digits affinely
+back to $0\le r<600$ regardless of small-order exceptions.
+Put $A=B(r+600)-B(r)$. Its final row is zero. There are five matrices.
+
+\begin{center}\small
+\begin{tabular}{rll}
+\toprule
+Model & $h$ modulo 30 & Proposed digit increment $e$\\
+\midrule
+0 & $0,4,10,12,16,22,28$ & $(278,502,122,200,80,86,234)$\\
+3 & $3,7,9,17,19,23,27,29$ & $(298,502,122,200,80,86,234)$\\
+2 & $2,6,8,14,18,20,24,26$ & $(502,122,278,200,80,86,234)$\\
+13 & $13,25$ & $(298,502,278,200,80,86,234)$\\
+1 & $1,5,11,15,21$ & $(211,221,282,244,265,142,212)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Boundary conditions}For each model we select pairs $(m,z)$ with
+$m=1,2$ and $P(me+Az),N(me+Az)\le600$. To list them, descend along the
+positive diagonal of $A$ through the six lower coordinates, charging the top
+cost $me_7$ first. Each listed vector has no zero coordinate and exactly one
+cost equal to $600$. Call that cost active. For a positive active cost let $u$
+be the indicator of the positive coordinates. For a negative active cost use
+minus the indicator of the negative coordinates. Thus $u\cdot(me+Az)=600$.
+The list supplies sufficient tests. Its completeness is unnecessary.
+
+\newpage
+\sect{02 \enspace / \enspace The discrete step}{An integer minimum at the boundary}
+Suppose that the coefficient vector of each listed pair has the prescribed
+signs and its inactive cost fits. We allow a zero top coefficient, counted
+as nonnegative. Avoidance of all these collisions then requires
+\[
+ u\cdot d\ \ge\ b_u(h)=
+ \left\lceil\frac{h+1-m\,{\bf1}_{\{u\text{ negative row}\}}-u\cdot B(h)z}{m}
+ \right\rceil . \tag{2}
+\]
+This uses integrality to add one. The rows of (2) form a matrix $M$, with
+right hand side $b(h)$. Since $u\cdot(me+Az)=600$, we have
+$b(r+600n)=b(r)+nMe$ exactly.
+
+\lead{Definition of the candidate}Minimize $(d_7,d_6,\ldots,d_1)$
+lexicographically over \emph{all} integer vectors satisfying (2).
+Translation by $ne$ shows that the minimum has the form
+$d^*(h)=a(r)+ne$. We give the finite calculation of $a(r)$ below.
+The result is in \texttt{digits.txt}. Page 4 proves that every smaller
+candidate collides. Page 5 checks that $d^*$ really is canonical and its
+value is admissible.
+
+\sub{A finite enumeration of slacks}
+Order the rows as in \texttt{models.txt}, generated by increasing $m$ and
+then lexicographically increasing $(z_6,\ldots,z_1)$. At $r$ write
+$v=b(r)+s=Md$ with $s\ge0$ integral. The first seven rows of $M$ are
+invertible. The program \texttt{derive.py} verifies the following identities
+by exact matrix multiplication.
+
+\lead{Models 0, 3, 2 and 13}There are eight rows and
+\[
+ 2q=v_1+v_3+v_8=v_2+v_4+v_6+v_7 .
+\]
+Increasing $s_5$ by one adds $(0,0,0,0,-1,1,0)$ to $d$, leaving
+$v_8$ fixed. Therefore the minimum has $s_5=0$. Start $q$ at the ceiling
+of half the larger sum with $v=b(r)$. For fixed $q$ enumerate the two
+nonnegative compositions of the residual sums in all possible ways.
+
+\lead{Model 1}There are seven rows and
+\[
+ 5q=v_2+v_3+v_4+v_5+3v_6+2v_7 .
+\]
+Increasing $s_1$ by two adds $(-1,-1,0,0,1,0,0)$ to $d$. Thus take
+$s_1=0,1$ and enumerate all weighted compositions of the residual, starting
+at the ceiling of the displayed lower bound divided by five.
+
+In each case solve for $d$, rejecting fractional entries. The least feasible
+$q$ is the starting value on 596 classes and one larger on four.
+Among the feasible vectors at that $q$ take the first in the specified
+order. Altogether the calculation tests $215\,748$ slack vectors.
+
+\newpage
+\sect{03 \enspace / \enspace Coverage}{Why every smaller integer collides}
+For $W<x<w\cdot d^*$, the canonical digits of $x$ are lexicographically
+smaller from the top down. Indeed division is monotone until the first
+disagreement. Thus $1\le q\le q^*=d^*_7$. Also $0\le d_i\le B_{ii}$
+for $i\le6$, since $w_{i+1}<(B_{ii}+1)w_i$ by the checks on page 5.
+
+\lead{Scaling}Fix $K=15\,000$, $F=32$, $T=e_7$. Write
+$E=600B(h)-hA$, $Q=600q^*-hT$. These errors are constant on each
+residue modulo $600$. In a model let $[v]$ denote the interval hull of
+zero and all its values over that model's residues. Then $(K/h)v\in[v]$.
+Use the six real variables $X_i=600F d_i/h$. Initially
+\[
+ 0\le X_i\le FA_{ii}+\left\lceil F\max[E_{ii}]/K\right\rceil .
+\]
+For a box $L\le X\le U$ and a shift $(m,z)$ with $z_6\le m$, the first
+six entries of $D$ in (1), scaled by $600FK/h$, lie in the intervals
+\[
+ [l_i,u_i]=mK[L_i,U_i]+FK(Az)_i+F[(Ez)_i].
+\]
+The last coefficient $mq-z_6$ is nonnegative with scaled value at most
+$F(KmT+\max[mQ-600z_6])$. Consequently sufficient remaining budgets
+for the scaled lower coefficients are
+\[
+ p=600FK-F(KmT+\max[mQ-600z_6]),\qquad n=600FK-600Fm .
+\]
+
+\lead{Dichotomy}The program \texttt{cover.cpp} bisects a longest side at
+an integer midpoint into closed boxes, requiring one of two outcomes.
+First, a shift with $m\in\{1,2\}$ may satisfy $P(u)\le p$ and $N(l)\le n$.
+This proves a collision throughout the box. The search may omit shifts.
+Second, for \emph{every} pair from page 2, all lower intervals may have
+the prescribed strict signs with the inactive budget satisfied at its
+worst corner. In this case a survivor must satisfy (2), impossible by the
+minimality on page 3. No unresolved box is accepted.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Model & Trial shifts & Boxes & Collision leaves & Leaves using (2)\\
+\midrule
+0 & 2046 & 811909 & 387543 & 18412\\
+3 & 2121 & 748373 & 370322 & 3865\\
+2 & 2027 & 717413 & 349194 & 9513\\
+13 & 2058 & 700727 & 348921 & 1443\\
+1 & 2411 & 365829 & 180099 & 2816\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small The input bounds are $|z_i|\le100$, $|E_{ij}|,|Q|\le30\,000$,
+$|A_{ij}|\le600$. With six coordinates all scaled sums are below $10^{13}$
+in magnitude, within signed 64-bit arithmetic.}
+
+\newpage
+\sect{04 \enspace / \enspace Exclusion}{Why the proposed value survives}
+Write $h=H+600j$, $15\,000\le H\le15\,599$, $j\ge0$. All expressions for
+$w_i$ have degree $i-1$ in $j$. All digits are affine. The program
+\texttt{admissible.py} checks positivity of polynomials of degree at most
+seven via the coefficients in the basis $\binom jk$, obtained by forward
+differences at zero. A positive constant and nonnegative remaining
+coefficients suffice. It checks
+\[
+ w_i<w_{i+1}<(B_{ii}+1)w_i,\qquad
+ 0\le d_i^*\le h,\qquad \sum_{l\le i}d_l^*w_l<w_{i+1}\quad(i<7),
+\]
+with the digit bounds also checked at $i=7$. This proves canonicity.
+The tests $q^*>1$ and $3q^*>h$ ensure that the proposed term exceeds $W$
+and that only $m=1,2$ can collide.
+
+\sub{Bounding a carry before the coefficient is final}
+Let $A_0,E_0$ be the first six rows of $A,E$. We use the maximum norm
+and its induced matrix norm. If $d$ has entries in $[0,h]$ and (1) holds
+for $m\le2$, then $Bz=D-md$ has norm at most $3h$. Hence
+\[
+ \|z\|\le\|A_0^{-1}\|(1800+\|E_0\|\,\|z\|/H).
+\]
+By rational back substitution the right side at $\|z\|=100$ is strictly
+less than $100$ on all 600 progressions. Its slope is therefore below one,
+and $\|z\|<100$ follows.
+
+Choose carries from $z_6$ down to $z_1$. When choosing $z_i=k$, coordinate
+$i$ has so far value $x+yj$ and diagonal $a+bj$, with $a,b>0$. After
+adding $k(a+bj)$ it can still change by $-z_{i-1}$ for $i>1$. Allow
+the entire interval $[-h-100,h+100]$ for this provisional coefficient.
+Thus the search includes every possible $k$ by trying
+\[
+ -\max\left(\left\lfloor\frac{H+100+x}{a}\right\rfloor,
+             \left\lfloor\frac{600+y}{b}\right\rfloor\right)
+ \ \le k\le\
+ \max\left(\left\lfloor\frac{H+100-x}{a}\right\rfloor,
+             \left\lfloor\frac{600-y}{b}\right\rfloor\right).
+\]
+Each ratio of affine functions is between the constant and slope ratios.
+
+\lead{Final coordinates}After choosing $z_i$, coordinate $i+1$ is final.
+At $i=1$ the unit coefficient is final too. Intersect the integral interval
+of possible $j$ with $m-h\le\sum_{l\in I} D_l\le h$ for all subsets $I$
+of final coordinates. These affine tests are necessary and together at the
+end sufficient, by taking the positive and negative parts. No interval
+survives the $252\,548$ choices for one copy or the $100\,880$ for two.
+This completes the proof of the formula in digit form.
+
+\newpage
+\sect{05 \enspace / \enspace Consequences}{Periods, differences and necessary multiplicity}
+\lead{Period}On $h=r+600n$, the value $w\cdot(a(r)+ne)$ has degree
+at most seven. Eight evaluations determine it by interpolation, even at
+arguments where the polynomial is only an affine continuation of the
+digit construction. The program \texttt{derive.py} obtains the table on
+page 1 and checks the least cyclic periods of its coefficient columns,
+from degree seven down to zero. They are
+\[
+ 30,\quad300,\quad300,\quad600,\quad600,\quad600,\quad600,\quad600 .
+\]
+Any eventual period $p$ of the quasipolynomial must preserve the
+constituent polynomials under shift by $p$ modulo $600$. Indeed on
+orders $r+600pn$ and $r+p+600pn$ the same constituent modulo $p$
+must agree identically with both polynomials by infinitely many equalities.
+This proves minimality.
+
+\lead{Differences}On the progressions of page 5 take the polynomial
+$\g_8(h)-\g_8(h+1)$, negated outside the proposed decreasing classes.
+The forward differences through order seven at $j=0$ are nonnegative
+with strictly positive constant. Among the 600 classes the differences
+have degree seven on 100 decreases and 100 increases, degree six on
+22 decreases and 378 increases. Testing the cyclic shifts of the 600
+signs gives least period $300$, hence density $122/600=61/300$.
+
+\sub{Two copies really are necessary}
+Let $y=w\cdot\lfloor hv/600\rfloor$ with componentwise floors and
+\begin{center}\small
+\begin{tabular}{rl}
+\toprule
+Model & $v$ in increasing weight order\\
+\midrule
+0 & $(487,88,34,89,227,142,232)$\\
+3 & $(501,88,34,89,227,142,232)$\\
+2 & $(388,334,187,89,227,142,232)$\\
+13 & $(201,388,187,89,227,142,232)$\\
+1 & $(206,216,298,238,260,138,210)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All these digits are in $[0,h]$ and affine on each progression.
+The same polynomial checks give $W<y<w\cdot d^*$. The exclusion
+algorithm finds no one-copy representation after $206\,520$ carry
+choices. Page 4 then supplies a two-copy collision.\hfill$\square$
+
+{\footnotesize
+\textbf{[NO]} M. Nathanson and K. O'Bryant,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL27/OBryant2/obryant4.pdf}{The fourth positive element in the greedy $B_h$-set},
+J. Integer Seq. 27 (2024), 24.7.3, pp.~2--3.\\
+\textbf{[O]} K. O'Bryant, \href{https://doi.org/10.37236/12977}{Bounds for Greedy $B_h$-Sets}, Electron. J. Combin. 32(2) (2025), P2.39.\\
+\textbf{[G]} Blake Stone math project,
+\href{https://github.com/blakestone-x/math/tree/0b75f9369cc8531149a7b925a4ff241bd64ee208/Greedy-Bh}{Greedy $B_h$-sets}, fifth through eighth manuscripts and programs.
+Reproduce the present computation with \texttt{bash replay.sh} in the tail directory.}
+\end{document}

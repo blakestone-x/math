@@ -1,5 +1,7 @@
 # Infinitely many fixed points in Shannon’s A369303
 
+**[The natural density does not exist](density/README.md).** If $A(N)$ counts fixed indices, then $\liminf A(N)/N\le1/36$, $\limsup A(N)/N\ge1/9$, and the oscillation is at least $8/81$. The proof classifies all sufficiently large decimal blocks up to a leading-8 alternative.
+
 **12 December 2026 · AI-assisted proof proposal for external review**
 
 [Four-page proof](proof.pdf) · [Editable LaTeX](proof.tex) · [Independent generators and checks](verify.py) · [Expected output](verification.txt)

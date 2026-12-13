@@ -6,6 +6,14 @@ The first two targets from the previous queue that now have complete answers in 
 
 [The latest manuscripts](notes/Derangement-limits-and-graph-theorems-2026-12-12.md) give the full interval for Vatter's attainable-values question. The separate characterization of convergence remains open here. A more focused next question asks whether a proper finitely based class with a rational generating function can have a transcendental derangement limit. For graph facets the new [series-parallel argument](Series-parallel-facets/README.md) gives the exact maxima for networks without a $K_4$ minor. The general upper bound would need a way to handle blocks outside that class.
 
+## Checkpoint 09 · strongest unfinished leads
+
+The [eventual eighth-term theorem](Greedy-Bh/eighth/tail/README.md) classifies every step from $h=15{,}000$ and gives least periods 600 and 300. Determine the last exceptional order. The [outside-tree theorem](Tree-transmission/outside/README.md) identifies the centered double-leaf path for every $n\ge21$; classify all its later ties with unit-arm tripods.
+
+[A369303](A369303/density/README.md) has no natural fixed-point density. Decide whether its leading-8 blocks are eventually sparse, eventually dense or switch infinitely often. The [transcendental-limit class](Derangement-limits/transcendental/README.md) answers the finite-basis rational-series refinement; decide whether its derangement series is D-finite.
+
+For Erdős #614 at $k=13$, use shared paths across different prefixes to seek a fixed improvement of the $11/20$ coefficient. For Shankar 9.3, replace the maximum paired-mark error by an averaged inequality to close the explicit finite gap.
+
 ## Checkpoint 08 · strongest unfinished leads
 
 The [eighth greedy term](Greedy-Bh/eighth/README.md) now has its first decrease at $94\to95$; classify all later decreases or determine its eventual quasipolynomial. The [fourth-place tree theorem](Tree-transmission/fourth/README.md) settles the next distinct total-irregularity value for every $n\ge15$ and gives the fork rank. Its sharp next target is the exact first tree outside the path and unit-arm tripod families.

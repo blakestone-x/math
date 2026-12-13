@@ -1,5 +1,7 @@
 # The fifth and sixth positive terms of greedy $B_h$-sets
 
+**[Eventual eighth-term theorem](eighth/tail/README.md).** From $h=15{,}000$, $\gamma_8(h)$ is a degree-seven quasipolynomial of least period 600. Its step signs have least period 300 and decreases have density $61/300$. The corrected package includes all 600 formulas, exact gap coverage and an independent carry audit.
+
 **[Eighth-term first decrease](eighth/README.md).** Exact generation gives $\gamma_8(94)=1{,}784{,}452{,}381{,}502>1{,}783{,}862{,}477{,}264=\gamma_8(95)$, the first nonincrease among all 658 comparisons for indices two through eight and orders through 95. The package includes two exact generators, 68 necessary two-copy obstruction certificates and a separate hostile audit.
 
 **[Seventh-term monotonicity disproof](seventh/README.md).** The first decrease occurs at $245\to246$; the manuscript classifies every later decrease.

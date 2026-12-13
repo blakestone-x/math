@@ -1,0 +1,239 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,fancyhdr,xcolor,booktabs}
+\usepackage[margin=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={No natural density for the fixed points of A369303}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace OEIS A369303}
+\fancyhead[R]{\color{ink}\small 12 December 2026}
+\fancyfoot[L]{\color{ink}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{4pt}}
+\newcommand{\lead}{\operatorname{lead}}
+\raggedbottom
+\begin{document}
+\titleline{The fixed points of A369303 have no natural density}
+Start with $a(1)=1$, $a(2)=2$. At each subsequent step $n$, request the
+decimal expansion of
+\[
+       10(a(n-2)\bmod 10)+\lead(a(n-1)),
+\]
+where $\lead$ means the first decimal digit. Take the least unused positive
+integer containing this word consecutively. An initial zero disappears,
+so $210,120$ request $1$, giving $a(10)=10$. This is Scott R. Shannon's
+\href{https://oeis.org/A369303}{A369303}, with the
+\href{https://oeis.org/A367360}{comma transform} of two terms.
+Each request has infinitely many candidates.
+
+\sub{Theorem 1. Oscillation}
+Let $A(N)=\#\{1\le n\le N:a(n)=n\}$, with
+$\ell=\liminf A(N)/N$ and $u=\limsup A(N)/N$. Then
+\[
+ \boxed{\quad \frac1{81}\le\ell\le\frac1{36},\qquad
+ \frac19\le u\le\frac29,\qquad u-\ell\ge\frac8{81}.\quad}
+\]
+The conclusions hold for any fixed finite list of $s\ge2$ distinct positive
+initial values followed by the same rule.
+
+Put $T=10^k$ and $\lambda=(9+\sqrt{117})/2<10$. In each sufficiently
+large decade $[T,10T)$, the set of fixed indices differs from one of
+\[
+                       [9T,10T),\qquad [8T,10T)
+\]
+in only $O(\lambda^k)$ integers in symmetric difference. In particular,
+almost no index beginning in $1$ through $7$ is fixed. Almost every
+index beginning in $9$ is fixed. Page four gives the possible limit
+intervals and specifies what remains unknown about the digit $8$.
+
+\sub{Sources and contribution}
+\href{https://github.com/oeis/oeisdata/blob/main/seq/A369/A369303.seq}{Shannon's entry}
+gives the initial fixed points and suggests infinitude.
+\href{https://github.com/lefttosolve2/open-math-agents/issues/91639}{Olivier Roland and Codex}
+proved the permutation property using digit avoidance and leading blocks.
+Their \href{https://github.com/lefttosolve2/open-math-agents/pull/94648}{Lean contribution}
+also checks the finite list through $7052$.
+\href{https://github.com/blakestone-x/math/blob/main/A369303/proof.tex}{Checkpoint 08}
+proved infinitude, the sharp order $\Theta(\lambda^k)$ of the leading-$9$
+exceptions, and lower bounds on both densities.
+
+We reproduce the needed record estimates. The new obstruction involves
+five numbers immediately below $T$. It keeps $T-1$ unused almost to $8T$,
+even when many smaller gaps have closed. The resulting oscillation
+and the two possible shapes of a decade are proof proposals pending
+external review. The argument uses no simulation.
+
+\newpage
+\titleline{A time when every smaller integer has appeared}
+Call an integer universal if it contains all nine possible single-digit
+requests and all $81$ two-digit requests, whose digits are both nonzero.
+For words of length $m$ including initial zeros, let $f_m$ count those
+avoiding $dd$ and $g_m$ those avoiding $rd$ for $r\ne d$, with both
+digits nonzero. Then
+\[
+ f_0=g_0=1,\qquad f_1=g_1=10,\qquad
+ f_m=9(f_{m-1}+f_{m-2}),\quad g_m=10g_{m-1}-g_{m-2}
+ \quad(m\ge2).
+\]
+For $f$, an avoiding word ends in a digit other than $d$ or in such a
+digit followed by $d$. For $g$, appending a digit to an avoiding word
+fails exactly on the extensions formed by appending $rd$ to an avoiding
+word two digits shorter. The new $r$ cannot complete $rd$.
+
+Both counts are $O(\lambda^m)$ by the characteristic roots.
+Indeed $\lambda^2-10\lambda+1=10-\lambda>0$ and $\lambda>5$.
+Padding with initial zeros creates no request. Thus the number of
+nonuniversal integers below $100T$ is at most
+\[
+         F=9f_{k+2}+72g_{k+2}+9^{k+3},
+\]
+where the last term counts omissions of a single digit with multiplicity.
+
+\sub{Records and missing integers}
+Write $R_n=\max_{i\le n}a(i)$. A hole is a missing positive integer
+below $R_n$. There are $R_n-n$ holes after step $n$. Put
+\[
+ M=R_s-s+F,\qquad W=12(2M+1).
+\]
+Take $k\ge4$ large enough that $s<T/10$ and $W+M+12<T/1000$.
+For $s\le n<10T$ we have $n\le R_n\le n+M$. Indeed $R_s\le s+M$,
+and the first $n+M<100T$ integers contain at least $n$ universal ones.
+
+Every new hole created when the maximum rises is nonuniversal by
+minimality. No value is skipped twice. Including initial holes, at most
+$M$ holes are ever created in this range. A step after the seed is
+\emph{regular} if $a(n)=R_{n-1}+1$. At most $2M$ steps are irregular,
+since each such step creates holes or fills one.
+
+\sub{Clearing a digit}
+Every interval of $W$ steps in this range after the seed contains $12$
+consecutive regular steps, by partition into $2M+1$ groups of $12$.
+If their outputs have common leading digit $d$, one of the first ten
+ends in zero. Two steps later the request is $d$. The resulting regular
+record certifies that every smaller number containing $d$ has appeared.
+
+For $U=T/10$ or $T$, apply this argument in
+$[(d+0.95)U,(d+0.96)U)$ for each $1\le d\le9$. The size conditions
+ensure that regular outputs lie in $[dU,(d+1)U)$. After the runs for
+$1$ through $8$, every missing integer below $9U$ contains $9$.
+Indeed any such integer starting with $d<9$ must exceed $(d+0.95)U$,
+so its second digit is $9$. This excludes shorter lengths as well.
+For $U=T/10$, the subsequent single-$9$ record therefore has no holes,
+and lies between $0.995T$ and $0.997T$. Call its index $t$. All values
+through $t=R_t$ have appeared and $t<T-12$.
+
+\newpage
+\titleline{Five values below a power of ten}
+Through step $8T-1-M$ every output after $t$ is either
+\emph{old}, meaning in $(t,T)$, or in $[T,8T)$. The old values all
+start with $99$. The others begin with $1$ through $7$. As $a(t)$ starts
+with $9$, the last digit of every request after $t$ in this range is
+in $\{1,\ldots,7,9\}$. The first digit of a two-digit request can
+still be $8$.
+
+\sub{Claim. The value $T-1$ is still unused at step $8T-1-M$}
+The five values below were all unused at step $t$. Their initial string
+of nines may be lengthened without changing any admissible request.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+Value & Example at $T=10^6$ & All possible requests matching it\\
+\midrule
+$T-12$ & $999988$ & $9,99$\\
+$T-11$ & $999989$ & $9,89,99$\\
+$T-10$ & $999990$ & $9,99$\\
+$T-2$  & $999998$ & $9,99$\\
+$T-1$  & $999999$ & $9,99$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A request $9$ or $99$ taking an old value exhausts every smaller old
+value. Hence if $a(n)=T-1$ in the indicated range, then
+$T-12,T-10,T-2,T-1$ occur in that order. Other outputs between them
+have not yet been ruled out.
+
+\textbf{Step $n-1$.} It must lead with $9$ to request $T-1$ at $n$.
+It must therefore be $T-2$, since that value exhausted all smaller old
+values and $T-1$ had yet to appear.
+
+\textbf{Step $n-2$.} It leads with $9$ by the request for $T-2$,
+and ends in $0$ or $9$ by the request for $T-1$. It is at least $T-10$,
+since $T-10$ appeared by this step and exhausted smaller old values.
+Only $T-10$ is possible, with $T-1$ still unused.
+
+\textbf{Step $n-3$.} It leads with $9$ by the request for $T-10$
+and ends in $0$ or $9$ by that for $T-2$. The analogous cutoff is now
+$T-12$. The only remaining option is $T-11$.
+
+\textbf{Step $n-4$.} Even the extra possibility $89$ for $T-11$
+requires an output leading with $9$ at step $n-4$. It must end in $0$
+or $9$ by the request for $T-10$. But $T-12$ appeared by this step,
+so the only candidates are $T-11,T-10,T-1$, all already assigned to
+later steps. This proves the claim.
+
+\sub{Sparse leading digits}
+For $T\le n\le 8T-1-M$, we have $R_n\ge n>T-1$. Thus the missing
+$T-1$ forces $R_n>n$, excluding every regular step from the fixed set.
+There are at most $2M$ irregular steps and $M$ further positions before
+$8T$. In total at most $3M$ indices in $[T,8T)$ are fixed.
+
+\newpage
+\titleline{The possible density intervals}
+For $d=8,9$, in the first $W$ steps of $[dT,(d+1)T)$ choose a regular
+single-$d$ record as on page two. Every hole then lacks $d$. For $d=9$
+there are no holes, by the clearing argument with $U=T$.
+
+If there is a hole, it persists up to step $(d+1)T-1-M$. Indeed, after
+the record, every request ends in $d$ and every output continues to
+lead with $d$, by induction. No earlier hole can be chosen and the
+record stays below $(d+1)T$. Thus no regular step in this remainder is
+fixed. If there are no holes, every subsequent hole until this cutoff
+contains $d$. On any subsequent regular run with holes the hole set is
+constant and the run has length at most $11$ by the single-digit rule.
+Regular runs without holes are fixed throughout. In either case at most
+$W+M+2M+11(2M+1)$ positions deviate from the corresponding empty or
+full block. This proves the two shapes asserted on page one.
+
+\sub{Theorem 2. Reduction to one binary sequence}
+Let $\epsilon_k$ equal $1$ if the chosen leading-$8$ record has no holes
+and $0$ otherwise, assigning arbitrary bits at finitely many initial
+scales. Write $c_k=9-\epsilon_k$ and $p_k=A(T-1)/T$.
+Uniformly for integers $T\le N<10T$, with $x_+=\max(x,0)$,
+\[
+ A(N)=Tp_k+(N+1-c_kT)_++O(\lambda^k),\qquad
+ p_{k+1}=\frac{p_k+1+\epsilon_k}{10}+O((\lambda/10)^k).
+\]
+Summing the decade counts gives
+$Tp_k=\sum_{j<k}(1+\epsilon_j)10^j+O(\lambda^k)$.
+Thus $1/9-o(1)\le p_k\le2/9+o(1)$.
+As a function of $x=(N+1)/T$, the approximating ratio
+$(p_k+(x-c_k)_+)/x$ decreases to $p_k/c_k$ and then increases.
+Replacing $N+1$ by $N$ in the denominator costs $O(1/T)$.
+The two endpoint ratios equal $p_k,p_{k+1}$ up to $o(1)$. Consequently
+\[
+       \ell=\liminf_k p_k/c_k,\qquad u=\limsup_k p_k .
+\]
+Every number in $[\ell,u]$ is a subsequential limit. Indeed successive
+ratios differ by at most $1/(N+1)$, so crossings of any interior level
+approach that level. This also proves the separate endpoint bounds.
+
+If the bits are eventually constant $e$, the geometric sum gives
+$p_k\to(1+e)/9$. The limit interval is $[1/81,1/9]$ for $e=0$ and
+$[1/36,2/9]$ for $e=1$, of widths $8/81$ and $7/36$ respectively.
+
+Otherwise take infinitely many $0,1$ transitions at $k-1,k$, passing to
+a subsequence with $p_k\to z$. Then $\ell\le z/8$ and
+$u\ge\max(10z-1,(z+2)/10)$ from the two adjacent decades. Hence
+\[
+ u-\ell\ge\max\{79z/8-1,\ 1/5-z/40\}\ge13/66,
+\]
+since the two lines meet at $z=4/33$. This finishes Theorem 1.
+Which alternative occurs for Shannon's seeds remains open. Once
+leading $8$ is possible, the requests $8$ and $98$ invalidate the
+five-value table.
+\end{document}

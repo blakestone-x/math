@@ -4,7 +4,13 @@
 
 [Six-page manuscript](proof.pdf) · [Editable LaTeX](proof.tex) · [Checks](check.py) · [Expected output](verification.txt) · [Earlier nine-vertex case](../Erdos-614-nine-vertices/README.md)
 
-**[Sharper linear error](linear-error/README.md).** The follow-up proves
+**[Sublinear incidence saving](incidence-saving/README.md).** The latest follow-up proves
+\[
+g(n)\le(n/2)^{6/5}+\frac{11}{20}n-\frac{2^{1/15}}{10}n^{14/15}+O(n^{13/15}).
+\]
+The limsup linear coefficient remains in $[2/5,11/20]$.
+
+**[Sharper linear error](linear-error/README.md).** The earlier follow-up proves
 \[
 g(n)\le (n/2)^{6/5}+\frac{11}{20}n+O(n^{4/5}),
 \]

@@ -1,5 +1,11 @@
 # Every real number in the unit interval is a limiting derangement proportion
 
+**[A finitely based rational class with a transcendental limit](transcendental/README.md).** A proper class with 92 six-letter basis elements and a rational ordinary generating function has derangement limit
+\[
+\frac{243}{400}+\frac{3\arcsin(1/3)}{200\pi}.
+\]
+Both the limit and its derangement generating function are transcendental. This answers the project's finite-basis rational-series refinement; Vatter's general convergence classification remains open.
+
 **Research manuscript · 12 December 2026 · proposed proof for review**
 
 ## Statement and scope

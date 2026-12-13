@@ -1,0 +1,404 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,fancyhdr,xcolor}
+\usepackage[margin=.92in,headheight=16pt,headsep=16pt,footskip=28pt]{geometry}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={A transcendental derangement limit in a rational permutation class}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace / \enspace Permutation patterns}
+\fancyhead[R]{\color{ink}\small 12 December 2026}
+\fancyfoot[L]{\color{ink}\small AI-assisted proof proposal\enspace / \enspace External review pending}
+\fancyfoot[R]{\color{sea}\thepage}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\head}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{4pt}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\raggedbottom
+\begin{document}
+\head{A transcendental derangement limit\\in a rational permutation class}
+Which proportions of permutations without fixed points can occur in the limit?
+Vatter asks this just after Question 4.3 in \cite{vatter}. We impose two extra
+conditions. The class must have a finite basis of forbidden patterns and a rational
+ordinary generating function. Even under both conditions the limit can be
+transcendental.
+
+\sub{1. The class and the result}
+Cut positions and values of a permutation into three consecutive intervals each,
+allowing empty intervals. Reading values upwards, the five allowed cells have
+these prescribed directions, with all four corner cells empty.
+\[
+ \begin{array}{c|c|c}
+ &T\nearrow&\\\hline
+ L\searrow&C\searrow&R\searrow\\\hline
+ &B\nearrow&
+ \end{array}
+\]
+Let $\X$ be the permutations admitting such cuts. In each cell the entries
+increase or decrease as indicated when positions increase. Taking a subsequence
+and replacing values by ranks preserves the conditions, so this is a permutation
+class. It is infinite since it contains all increasing permutations.
+
+\textbf{Theorem.} For a uniformly random member of $\X_n$, let $F_n$ count fixed
+points. Set $q=1/4+\arcsin(1/3)/(2\pi)$.
+For $0\le s\le1$ the limiting probability generating polynomial is
+\[
+ \lim_{n\to\infty}\E s^{F_n}
+ =\left(1+\frac{s-1}4\right)
+  \left(1+\frac{s-1}5+q\frac{(s-1)^2}{25}\right).
+\]
+In particular
+\[
+ \boxed{\displaystyle
+ \lim_{n\to\infty}\Prb(F_n=0)
+ =\frac{243}{400}+\frac{3\arcsin(1/3)}{200\pi}
+ =0.6091226017\ldots .}
+\]
+This number and the ordinary generating function of the derangements in $\X$
+are transcendental over $\mathbb Q$ and $\mathbb Q(z)$ respectively.
+The ordinary generating function of $\X$ is rational and
+$|\X_n|\sim16\cdot4^n/27$. The basis consists of 92 patterns of length six.
+
+The limit proof in Sections 2--5 needs no computer calculation. Sections 6--7
+give finite-state proofs of rationality and finite basis, with executable exact
+certificates for the specific fraction and the complete list of exclusions.
+\newpage
+\head{Counting griddings and locating the two signs}
+\sub{2. Two words and a bivariate limit}
+Initially count each choice of cuts separately, calling it a gridding. Write
+$l,r,c,b,t$ for the five cell sizes. In the middle row record the cells from
+highest value to lowest as a word $H$ on $L,R,C$. In the middle column record
+the cells from left to right as a word $V$ on $B,T,C$. Both use $c$ copies of
+$C$, matched in order. This specifies the gridding uniquely since the other
+cells are monotone. Conversely every such pair works. Given the sizes the words
+are independent uniform rearrangements of their multisets.
+
+Put $X=l-b$ and $Y=r-t$. Gaps between successive $C$'s, including both end gaps,
+are arbitrary pairs of binary words. Weight the letters by size $z$ and the
+pair of differences by $\exp(uX+vY)$. Summing over $c\ge0$ gives
+\[
+ G(z,u,v)=\frac{1}{(1-z(e^u+e^v))(1-z(e^{-u}+e^{-v}))-z}.
+\]
+Thus the number of griddings is $(4^{n+1}-1)/3$. This already proves that
+$\X$ is proper, since this bound is eventually smaller than $n!$.
+
+At zero marks the two poles are $1/4$ and $1$. In a neighborhood of zero they
+remain simple, separated and analytic. Write $\rho$ for the nearer pole.
+Partial fractions give $[z^n]G=A(u,v)\rho^{-n}(1+O(\eta^n))$ uniformly there,
+with $A$ analytic, $A(0,0)=4/3$ and $\eta<1$. The denominator to second order is
+\[
+ 1-5z+4z^2-z(u^2+v^2)+z^2(u-v)^2.
+\]
+Its $z$ derivative at the smaller unmarked root is $-3$, hence
+\[
+ -\log(4\rho)=\tfrac14(u^2+v^2)+\tfrac16uv+O((|u|+|v|)^3).
+\]
+Substitute $iu/\sqrt n,iv/\sqrt n$ and normalize by the unmarked count.
+The characteristic functions show that $(X,Y)/\sqrt n$ tends to a centered
+normal vector with both variances $1/2$ and correlation $1/3$. Consequently
+each positive sign has limiting probability $1/2$ and both occur with
+probability tending to $q$. Indeed projecting a rotationally symmetric
+standard normal onto unit vectors at angle $\arccos(1/3)$ leaves a common
+positive sector of angle $\pi-\arccos(1/3)$.
+
+Marking each letter separately in the same denominator replaces the two sums
+by $e^{u_L}+e^{u_R}$ and $e^{u_B}+e^{u_T}$ and the final $z$ by $ze^{u_C}$.
+Implicit differentiation gives gradient $(1/6,1/6,1/6,1/6,1/3)$ for
+$-\log\rho$ in that order at zero. All five counts differ from these fractions of
+$n$ by at most $n^{3/4}$ except with probability $O(e^{-\delta\sqrt n})$
+for some $\delta>0$. Apply the exponential Markov bound with marks
+$\pm\epsilon n^{-1/4}$ for small fixed $\epsilon$, using the bounded quadratic
+Taylor remainder.
+\newpage
+\head{From griddings to permutations}
+\sub{3. The canonical cuts}
+Call the lexicographically largest $(l,r,b,t)$ canonical. There is exactly
+one such gridding per permutation. We show that up to probability $o(1)$
+canonicity depends only on short end segments of the two words.
+
+With exponentially small error in $\sqrt n$, all five cells are large, the
+last point $P$ of $L$ has the value 1 somewhere to its right, and later
+than $P$ there are two decreasing points above $P$ followed by a point
+higher than both. For the last condition take the first two $C$ points and
+a subsequent $T$. It suffices that the top half of $H$ includes two $C$'s
+and the bottom half an $L$, and the first half of $V$ includes two $C$'s
+and the last half a $T$. Uniform sampling without replacement gives
+exponentially small failure for these tests at the typical sizes in
+Section 2. Require also the rotated conditions, obtained by reversing
+positions and complementing values.
+
+These witnesses force every other gridding to have left size at least $l$.
+If $P$ leaves $L$, it cannot be in $B$ because 1 occurs later and $B$ is
+an increasing bottom interval. It cannot be in $R$ because larger values
+follow it. If in $T$, both higher decreasing points must be in $T$, impossible.
+If in $C$, neither higher point can be in $B$ or $C$, and neither can be
+in $R$ since a still higher value follows. Again both would be in $T$.
+Rotation gives the analogous inequality on the right. At most $(n+1)^4$
+griddings describe a permutation. Even after this multiplicative loss the
+exceptional probability tends to zero. Thus with probability $1-o(1)$
+\emph{all} griddings of the sampled permutation have the witnesses and
+large cells, and their $l,r$ agree by the inequalities in both directions.
+
+At fixed $l,r$, a bottom cut can increase by at most one since two newly
+absorbed $C$ points would decrease. An increase is possible exactly when
+the last letter of $H$ is $C$ and the last letter of $V$ restricted to $B,C$
+is $C$. Indeed the lowest middle-row value must move to $B$ after all its
+current points. Changing $t$ at the same time cannot relax either requirement.
+Likewise $t$ can increase exactly when $H$ starts in $C$ and the first
+letter of $V$ restricted to $T,C$ is $C$. Write $E$ for neither increase
+being possible. This proves that the canonical event differs from $E$ with
+probability $o(1)$.
+
+Let $m=\lfloor n^{1/8}\rfloor$. Given typical sizes the first and last $m$
+letters of both words couple to independent draws with probabilities
+$1/4,1/4,1/2$ for the respective two arms and $C$. The total error is
+$O(m(n^{-1/4}+m/n))=o(1)$ by summing the differences of conditional
+probabilities. The restrictions in the tests are determined there with
+probability tending to one. Each increase has probability tending to
+$(1/2)(2/3)=1/3$. Thus $\Prb(E)\to4/9$ uniformly at typical sizes, and the
+canonical count is asymptotic to $(4/9)(4/3)4^n$.
+\newpage
+\head{Exact targets for fixed points}
+\sub{4. The three hitting probabilities}
+In a typical gridding neither $B$ nor $T$ can fix a point. The $j$th smallest
+value in $B$ has position at least $l+j$, and the analogous reversed inequality
+holds for $T$. Each decreasing cell fixes at most one point.
+
+Let $P_j$ be the position of the $j$th $L$ from the bottom of $H$, and $Q_j$
+that of the $j$th $R$ from the top. Let $A_j,D_j$ be the positions of the
+$j$th $C$ in $H,V$ read in their original orders. All positions begin at 1.
+The fixed-point tests are respectively
+\[
+ \begin{array}{c|c|c|c}
+ \text{cell}&\text{position}&\text{value}&\text{target}\\ \hline
+ L&l+1-j&b+P_j&j+P_j=X+1\\
+ R&n-r+j&n-t+1-Q_j&j+Q_j=Y+1\\
+ C&l+D_j&n-t+1-A_j&A_j+D_j=n-t+1-l .
+ \end{array}
+\]
+All three left sides in the target column are strictly increasing.
+Discard the event that either $|X|$ or $|Y|$ is below $n^{1/3}$ or above
+$n^{3/5}$. Section 2 shows this costs $o(1)$. A negative sign makes the
+corresponding arm hit impossible.
+
+\textbf{Independent local model.} For independent letters let $G_p$ denote
+the positive waiting time to a specified letter of probability $p$.
+Its generating function is $p z/(1-(1-p)z)$. In an arm the target process
+has independent increments $1+G_{1/4}$, and at the center they are the sum
+of two independent $G_{1/2}$'s. If $f$ is the increment generating function,
+the chance of ever hitting distance $d$ is $[z^d](1-f)^{-1}$, by summing
+over numbers of steps starting with zero. The two series are
+\[
+ U_{\rm arm}(z)=\frac{4-3z}{4-3z-z^2},\qquad
+ U_{\rm center}(z)=\frac{(2-z)^2}{4(1-z)}.
+\]
+The hitting probabilities tend to $1/5$ and $1/4$. The latter is exactly
+$1/4$ for every $d\ge2$.
+
+\textbf{Why the local model applies.} Given typical sizes, with probability
+$1-o(1)$ every prefix count in either word differs from its proportional
+mean by at most $n^{3/4}$ and every gap for each letter is below
+$g=\lceil(\log n)^2\rceil$. The first bound follows by the hypergeometric
+Hoeffding inequality and a union bound, the second by bounding the chance
+of missing the letter for $g$ draws by $(1-p)^g$ at its actual proportion
+$p$. The same count bounds hold at the opposite ends by subtraction.
+These are high-probability estimates, never additional conditioning on
+unseen letters.
+\newpage
+\head{Separating the local tests}
+Expose the initial and final $m$ letters of both words as in Section 3.
+This decides $E$ up to $o(1)$ error. To test each positive arm, continue
+reading $H$ from its corresponding end until the first completed occurrence
+with target-process value at least the target minus $m$. At the initially
+exposed end the process is at most $2m$, strictly below this threshold.
+On the high-probability estimates the remaining distance is between
+$m-2g-2$ and $m$, since each step advances by at most $g+1$.
+We cannot have passed the target earlier. The next $m$ letters suffice to
+decide the hit, even if no new occurrence arrives, since any later
+occurrence would overshoot. These inspections fit within
+$h=\lfloor n^{2/3}\rfloor$ letters of either end. Perform them successively,
+then fill out the first and last $h$ letters of both words.
+
+For the center, continue reading the prefixes of $H$ and $V$ through the
+$2h$th $C$ in each. These positions are $o(n)$ by the prefix estimates.
+Continue in paired steps through successive $C$'s until $A_j+D_j$ first
+reaches the central target minus $m$. This occurs for
+$j=n/6+O(n^{3/4})$, with both locations $n/3+O(n^{3/4})$, because each
+position is $2j+O(n^{3/4})$ and the target is $2n/3+O(n^{3/4})$.
+In particular these readings are well separated from the exposed suffixes.
+Again the remaining distance is between $m-2g-2$ and $m$ and the next
+$m$ letters of each word suffice.
+
+At each stopping history the unexposed middles are uniform given their
+remaining counts, independently between words. Indeed each history fixes
+only the revealed letters and all completions give the same history.
+For histories satisfying the stated bounds on what has been seen, each
+remaining pool has linear size and each letter proportion differs from its
+limiting probability by $O(n^{-1/4})$. Throughout the next $m$ draws this
+changes by only $O(m/n)$. Thus these draws can be coupled to the independent
+local model with error $o(1)$ as in Section 3. Histories failing the bounds
+cost $o(1)$ unconditionally and may be aborted. This proves the conditional
+local estimates even when prior hits and the cut tests are recorded.
+
+\sub{5. The limit and its arithmetic}
+For fixed typical counts in the retained sign ranges, successive conditioning
+therefore gives, uniformly for $0\le s\le1$,
+\[
+ \E[{\bf1}_E s^{F_n}\mid l,r,c,b,t]
+ =\frac49\left(1+\frac{s-1}4\right)
+ \prod_{Z=X,Y}\left(1+{\bf1}_{Z>0}\frac{s-1}5\right)+o(1).
+\]
+Here the expectation is over griddings. Replace $E$ by canonicity after
+averaging, at cost $o(1)$, then divide by the limiting canonical proportion
+$4/9$. The two marginal signs contribute $1/2$ each and their intersection
+contributes $q$. This proves the polynomial in Section 1 for ordinary
+permutations.
+\newpage
+\head{Arithmetic and exact enumeration}
+Write $a=\arcsin(1/3)/\pi$ and $w=e^{i\pi a}=(2\sqrt2+i)/3$.
+If $a$ were rational then $w$ would be a root of unity and
+$(w-w^{-1})/i=2/3$ would be an algebraic integer. If $a$ were algebraic
+irrational, Gelfond--Schneider \cite{niven} applied to the value
+$\exp(a\,i\pi)$ of $(-1)^a$ would make $w$ transcendental. Thus $a$ and
+the displayed derangement limit $\lambda$ are transcendental.
+
+Let $D(z)$ count derangements in $\X$. Since
+$([z^n]D)/4^n\to16\lambda/27$, Abel averaging gives
+$(1-4z)D(z)\to16\lambda/27$ as $z\uparrow1/4$.
+If $D$ were algebraic, so would be $(1-4z)D$. Clear denominators in a
+polynomial relation and divide out all common factors $1-4z$ from its
+coefficients. At $1/4$ this would give a nonzero rational polynomial
+annihilating $16\lambda/27$, a contradiction.
+
+\sub{6. A rational generating function for ordinary permutations}
+Use a single word in the language
+\[
+ (L|R)^*(B|T)^*\big(C(L|R)^*(B|T)^*\big)^*.
+\]
+It encodes each pair $(H,V)$ once by writing the horizontal gap then the
+vertical gap between successive $C$'s. In word order sort stably by column
+to get positions. Sort by row to get increasing values, preserving word
+order in $B,T$ and reversing it in the middle row. Hence two letters in
+word order determine the two strict comparisons of their points, regardless
+of intervening letters. These sorting rules make sense even on arbitrary
+words with the gaps unsorted.
+
+To recognize canonical words, guess an alternative cell for every point.
+For any pair the alternative must preserve the column order for distinct
+columns and the row order for distinct rows. Within one cell it must give
+the prescribed monotonicity. These tests are sufficient since ordered
+columns and rows are intervals with cuts given by their counts.
+
+A mask $M$ starts as all 25 pairs (input letter, alternative cell). Upon
+choosing an allowed pair, intersect $M$ with the set of all later pairs
+passing the two-point test against this one. By induction $M$ contains
+exactly the future pairs consistent with every past point. Also record
+the sign of the most significant changed membership among $L,R,B,T$ in
+that priority order, or zero if none. A gain in a cell and a loss there
+cannot both occur on a consistent history since its two sets are nested
+initial or terminal intervals of positions or values. Thus the first
+priority with changed membership gives the true sign of the lexicographic
+size comparison.
+\newpage
+\head{Finite certificates}
+Keep the set of all possible (mask, signed priority) pairs, beginning with
+the full mask and score zero. A bit enforcing the gap order and a rejecting
+sink complete the deterministic automaton. Accept a valid word if no
+alternative improves the priority. The number of accepted words is therefore
+exactly $|\X_n|$. Let $M$ now denote the matrix counting letters taking each
+state to each successor, $v$ the acceptance vector, and $e$ the initial row.
+The series $e(I-zM)^{-1}v$ is rational by construction.
+
+The executable certificate \texttt{check.py} obtains 2,622 reachable states,
+214 accepting, and verifies the fraction $N(z)/Q(z)$ where
+\begin{align*}
+ Q(z)&=(1-z)^3(1-2z)(1-3z)(1-4z)(1-3z+z^2)(1-4z+2z^2),\\
+ N(z)&=1-18z+138z^2-589z^3+1539z^4-2544z^5+2620z^6\\
+ &\quad -1509z^7+234z^8+274z^9-176z^{10}+32z^{11}.
+\end{align*}
+Specifically $\sum_{j=0}^{10}Q_j M^{14-j}v=0$ in every coordinate.
+Multiplication by powers of $M$ proves all later coefficients vanish in
+the product by $Q$. The first 14 coefficients are checked at the initial
+state against $N$, including its two trailing zeros.
+
+\sub{7. Proving the basis is complete}
+Every minimal exclusion becomes griddable upon deletion of its rightmost
+point, the star. Encode a gridding of the remainder as before and mark
+every letter by whether its value exceeds the star. The bits must respect
+all pairwise value comparisons across different bits. This is sufficient
+since the star then has the unique rank one above the number of lower values.
+
+For each of five possible cells of the star, maintain all feasible masks
+from Section 6, ignoring priority. A transition must also pass the pair
+test with the star, which is rightmost and has the marked comparison.
+A subset mask can be discarded whenever a superset is present for the
+same star cell, since its every continuation is available from the
+superset. A tuple of five empty families is rejection. This test also
+works on noncanonical, unsorted gaps and on subsequences retaining their
+bits, so it tests the result of deleting any encoded point.
+
+Each family represents the downward closure of its masks under inclusion.
+A step can only shrink that closure. If a step leaves the whole state
+unchanged then deleting that letter preserves eventual rejection and
+the original permutation cannot be a minimal exclusion. A minimal word
+therefore follows only strictly decreasing states in a finite partial
+order. This alone proves finite basis.
+\newpage
+\head{Exhaustion, cross-checks and context}
+The verifier finds 681 reachable marked states over all ten symbols,
+ignoring bit consistency and gap order for this upper bound. The longest
+strict path has 16 steps. The computation uses height zero for a state
+with no strict successor and otherwise one plus the maximum successor
+height, skipping self-loops. Hence every basis element has length at most
+17 including the star.
+
+For the exact search, branch on all allowed letters and bits, enforcing
+pairwise bit consistency and the gap order, skipping self-loops. Stop at
+the first rejection since an extension of a rejected prefix contains a
+proper excluded pattern. For each rejection, delete each letter in turn,
+rerunning the unrestricted mask test. Deleting the star always succeeds by
+the source encoding. Keep a permutation precisely if all deletions succeed,
+and deduplicate decoded permutations. The search in \texttt{check.py}
+recovers the 92 six-letter patterns in \texttt{basis.txt} and no others.
+The two state invariants and strict descent justify exhaustion independently
+of any assumed length cutoff.
+
+\textbf{Independent finite check.} The C++ program \texttt{avoid.cpp}
+enumerates every permutation through length eight and tries every quadruple
+of cuts, checking the fixed-point equations for nonempty horizontal arms
+and the one-step vertical tests for large enough cells. It also generates
+all avoiders of the stated 92 patterns through length 13 without using the
+automata. To append a new last rank to an avoider of length at least six,
+check the standardized extensions after deleting each of the first six
+old positions. Every new forbidden occurrence uses the final entry and
+only five old positions, so at least one such deletion preserves it. This
+gives an exact recursion for the possible ranks. At length 13 the counts
+are 27,741,772 in total and 14,199,502 derangements. The finite ratios
+converge slowly enough that extrapolation would be unreliable.
+
+\textbf{Context.} Albert et al.\ \cite{grid} give general language methods
+for geometric grid classes. Alshammari and Bevan \cite{corner} study
+one-corner monotone grids including these X shapes. Their work supplies
+the enumerative context. The distinctive issue here is the effect of
+correlated count fluctuations on fixed points after removing the bias from
+multiple griddings. The convergence characterization in Vatter's Question
+4.3 remains separate. We leave open whether $D(z)$ is D-finite.
+
+\begingroup\small
+\begin{thebibliography}{4}
+\bibitem{vatter} V. Vatter, \href{https://doi.org/10.46298/dmtcs.17543}{An assortment
+of problems in permutation patterns}, DMTCS 28 (2026), p.~18, after Question 4.3.
+\bibitem{grid} M. H. Albert, M. D. Atkinson, M. Bouvel, N. Ru\v{s}kuc and V. Vatter,
+\href{https://arxiv.org/abs/1108.6319}{Geometric grid classes of permutations},
+Trans.\ AMS 365 (2013), 5859--5881.
+\bibitem{corner} N. Alshammari and D. Bevan,
+\href{https://dmtcs.episciences.org/articles/15958/download}{On the asymptotic
+enumeration and limit shapes of monotone grid classes of permutations},
+DMTCS (2025), Section 4.
+\bibitem{niven} I. Niven, \href{https://doi.org/10.5948/9781614440116.011}{Irrational
+Numbers}, Chapter X, Theorem 10.1.
+\end{thebibliography}
+\endgroup
+\end{document}

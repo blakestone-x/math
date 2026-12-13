@@ -2,6 +2,15 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [Four complete answers and two quantitative advances](notes/Big-Math-Research-2026-12-12-09.md)
+
+**Four complete answers in their stated scope.** The [eventual eighth greedy term](Greedy-Bh/eighth/tail/README.md) has least quasipolynomial period 600 and decreases with density $61/300$. The [first tree outside the path and unit-arm tripods](Tree-transmission/outside/README.md) is exactly classified for every order. [A369303](A369303/density/README.md) has no natural fixed-point density. A [proper finitely based permutation class](Derangement-limits/transcendental/README.md) with a rational counting series has a transcendental derangement limit.
+
+- [Erdős #614 at $k=13$](Erdos-614-fifteen-vertices/incidence-saving/README.md) gains an explicit negative $n^{14/15}$ term below the $11n/20$ linear bound.
+- [Shankar 9.3](Shankar-lattice-words/log-concavity/paired-marks/README.md) now holds in every row $k\ge41\cdot10^{18}$, reducing the prior sufficient cutoff by more than 100 orders of magnitude.
+
+Six separate Astra/xhigh referee packages reproduced the checks. The referees found and forced corrections to a greedy carry bound and a tree local-move identity before publication. External specialist review, formal verification and priority confirmation remain pending.
+
 ### 12 December 2026 · [A strict fourth-dimensional gain at budget 1000](notes/Dimension-B1000-2026-12-12.md)
 
 An exact computer-assisted certificate proves $N_3(1000)<N_4(1000)$ in the periodic stochastic wall-transport model. The [standalone package](stochastic-wall-transport/dimension/b1000-gap/README.md) gives $N_3(1000)\le271.7267244291325\ldots<271.7269824199117\ldots\le N_4(1000)$, checks every planar lattice shell through an exact tail cutoff and includes three independent replays. The result is internally reviewed; external specialist review is pending.
