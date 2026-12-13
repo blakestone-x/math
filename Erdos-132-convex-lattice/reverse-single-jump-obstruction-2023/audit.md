@@ -1,0 +1,9 @@
+# Independent analytic audit: reverse equal-leg obstruction
+
+**Verdict: PASS** on exact theorem SHA-256 1acf935b5c7f4daf64a0a5965ba4566cc11eed0a7ab6a0ff6a52849db13c74f8.
+
+I reconstructed the disjoint crossing and the two sign cases directly. PH and WU are diameter pairs of the four-point set: all four other distances are bounded by d<1. The unit half-lens argument or the strict convex crossing argument places the four endpoints in order P,W,H,U up to reflection. The equations for H and U on the same side of PW give their shared height h>0 and horizontal coordinates g and x−g; hence xy=1−d² and y=2g−x>0. Thus x and y are both positive, including in the symmetric case x=y.
+
+Direct subtraction gives D²−WP′²=xy+2xr, D²−HT²=xy+2ys. If TP′>d then WP′²+HT²−TP′²−WH²<0 is exactly twice the dot product of the displacements P′−H and T−W. Therefore AB>rs>0. For positive A,B expansion of D² against the original unit lengths implies p>2gr and p>2gs; against p≤2xr,2ys this makes both x,y strictly greater than their average g. For negative A,B intersection requires 0<T_y<P′_y<h: a common interior height is strictly positive since U_y=h,T_y>0, and strictly below h since P_y=0,P′_y<h. It is therefore below P′_y and above T_y. Now |P′_y−T_y| is strictly less than both |P′_y−W_y| and |H_y−T_y|, and P′_x−T_x lies between H_x−T_x and P′_x−W_x. Taking the larger of the endpoint horizontal magnitudes proves the strict distance contradiction even with equality WP′=HT=d.
+
+In the application WH itself is at most d by the sole-unit and no-diameter premises (as are WP′, HT, PW, UH). If WH=d the lemma gives TP′≤d, contrary to TP′=1. The geometric hypotheses do not require a pure matching beyond the two disjoint diameter edges, or an order/angle bound; the conclusion for PU<d is not claimed. No code or external classification is needed. This is internal nonauthor review, not peer review or a priority assessment.
