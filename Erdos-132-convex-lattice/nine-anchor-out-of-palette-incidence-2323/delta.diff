@@ -1,0 +1,22 @@
+--- 2305/turns.cpp
++++ 2323/turns.cpp
+@@ -118,6 +118,10 @@
+  if(k<6||lows[0].l<=0)return true;
+  if(k==6){ if(depth0<13)return true;
+   lows[6]=1;lows[7]=top2;
++  // Distinct positions are separated by gap/(4D) by nine-anchor rigidity.
++  L gap=S;
++  for(int r=0;r<7;r++)gap=min(gap,lows[r+1].l-lows[r].r);
++  I gap2=sq(I(max(L(0),gap),max(L(0),gap)));
+   int n=0,loose=1; V cells[8]; // loose=1 only if a circumcenter cannot be enclosed.
+   V A[]={X,Y,*Z};
+   for(int i=0;i<3;i++){
+@@ -141,7 +145,7 @@
+      for(int i=0;i<n;i++){
+       auto join=[](I a,I b){return I(min(a.l,b.l),max(a.r,b.r));};
+       V m{join(cells[i].x,W.x),join(cells[i].y,W.y)};
+-      if(sq(I(0,m.x.r-m.x.l))+sq(I(0,m.y.r-m.y.l))<I(S/16384,S/16384)){cells[i]=m;return;}
++      if(16*top2*(sq(I(0,m.x.r-m.x.l))+sq(I(0,m.y.r-m.y.l)))<gap2){cells[i]=m;return;}
+      }
+      cells[n++]=W;
+     }
