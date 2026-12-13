@@ -1,5 +1,9 @@
 # Math proofs
 
+### 13 December 2026 · [Hermite continuation, reciprocal sewing correction and final total-twelve rank role](notes/Heat-proof-audits-2026-12-13.md)
+
+**Two theorem-level results in their exact scopes and one proof correction.** The universal Hermite-complementarity theorem now supplies the continuum step behind the coefficient-two heat certificate, including singular wall cells and negative-mass branches. The final enumerated total-support-12 rank-six five-shell role is impossible, so every total-support-12 role has been excluded; larger support patterns remain open. A private (L^1)-only reciprocal-sewing lemma is false, but the public correction-limit conclusion survives conditionally through the stronger simultaneous (L^\infty+L^1) run-8 construction. The heat enclosure remains (-2.529060670<c_*<-2.445), conditional on the repaired existence and physical-identification chain. All reviews are internal; external specialist review, formal verification and priority confirmation remain pending.
+
 ### 13 December 2026 · [Sharp onset, 41 stages and a unique local quadratic](notes/Big-Math-Research-2026-12-13-18.md)
 
 **Three complete theorem-level results in their stated scope.** The [cost-two quasipolynomial](Greedy-Bh/tenth/cost/density/onset/README.md) has sharp permanent onset 53,324; at 53,323 its actual count exceeds the eventual value by 1,077. The [restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/beyond-omega/README.md) has 41 consecutive stages beyond its first accumulation, beginning with the unique equality (19,4), and is strict at 1.946 afterward. Every [admissible monic quadratic over Q_173](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/parameters/README.md) has defect at most two, with one unique local defect-two lift; if rational, its height exceeds 10^6000.

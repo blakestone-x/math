@@ -1,5 +1,12 @@
 # Six-driver Fourier-support obstruction
 
+## Completion of the enumerated total-support-12 cases
+
+The [final-role obstruction](total-twelve-final/README.md) eliminates the remaining rank-six support pattern with shell multiplicities (1,1,2,4,4) on shells (32,2466,33,441,2467). A fixed (2+2+2) coefficient-space splitting and a Laurent-polynomial determinant reduce the problem to (d^2+a^2=1) for scalar carriers on distinct positive shells 1 and 409, which is impossible. A fresh referee and hostile reconstruction replayed every collision and shell shift.
+
+Together with the earlier frozen partition replays, every enumerated total-support-12 role is excluded in rank six. This does **not** prove a global seven-driver lower bound: larger support totals remain unless a support-minimality reduction is proved.
+
+
 ## Status
 
 **Internally reviewed proof proposal, 12 December 2026.** Two clean exact

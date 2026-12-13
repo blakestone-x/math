@@ -1,5 +1,7 @@
 # Existence of the finite correction by inserting a frequency interval
 
+> **Proof correction, 13 December 2026.** A later private simplification using only (L^1) denominator error is false; a narrow-well counterexample is given in the [reciprocal-sewing audit](sewing-audit-2026-12-13/README.md). The limit conclusion here survives conditionally only with the stronger run-8 H1--H5 statement, which uses simultaneous (L^\infty) and (L^1) tail control. The finite bridge/rounding/quadrature construction supplies both controls uniformly in insertion length. The inherited reference floor, local trace theorem and analytic one-sided tails remain separate dependencies.
+
 This argument uses the normalization, Fourier equivalence, half-slab localization and half-line gap proved in Heat-Transport.tex, Sections 2, 3 and 5.1. All infima below may use finite clamped Sobolev lists since smooth approximation at fixed parameters gives the same value. The horizontal lattice can be that of any fixed dimension in the paper.
 
 For a list before energy normalization write $q=\sum_i w_i^2, E=\sum_i E_{k_i}(w_i)$, and set

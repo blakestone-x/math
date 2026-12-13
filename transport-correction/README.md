@@ -2,7 +2,7 @@
 
 **12 December 2026 · AI-generated proof supplement for independent review**
 
-[Original model](../stochastic-wall-transport/paper/Heat-Transport.pdf) · [Limit proof](../transport-extensions/asymptotics/limit.md) · [Degree-five update](degree5/README.md) · [Optimal weight proof](weight.md) · [Review and next steps](../notes/Heat-correction-2026-12-12.md) · [Unit compact-interior theorem](unit-interior-gap/README.md) · [Three-halves improvement](three-halves-interior-gap/README.md) · [Coefficient-two improvement](two-interior-gap/README.md)
+[Original model](../stochastic-wall-transport/paper/Heat-Transport.pdf) · [Limit proof](../transport-extensions/asymptotics/limit.md) · [Degree-five update](degree5/README.md) · [Optimal weight proof](weight.md) · [Review and next steps](../notes/Heat-correction-2026-12-12.md) · [Unit compact-interior theorem](unit-interior-gap/README.md) · [Three-halves improvement](three-halves-interior-gap/README.md) · [Coefficient-two improvement](two-interior-gap/README.md) · [Universal Hermite continuation](hermite-complementarity/README.md)
 
 ## Statement
 
@@ -26,7 +26,10 @@ The improvement uses both sides of the optimization. We change the weight in a t
 
 The stronger [directed continuum certificate](two-interior-gap/README.md) proves
 
-$\nR_k(w)\ge2\int_{1/3}^{2/3}w^2\,dz\n\qquad(k\ge1\text{ real}).\n$
+$
+R_k(w)\ge2\int_{1/3}^{2/3}w^2\,dz
+\qquad(k\ge1\text{ real}).
+$
 
 A strict projected low branch, 24-cell continuum bridge and exact high
 multiplier argument cover every real frequency. The primary 300-digit
@@ -36,6 +39,8 @@ hostile audit separately checked the worst cells with outward arithmetic.
 Conditional on correction-limit existence and physical identification, two
 independent 65,536-band calculations give $c_*>-2.529060670$. External review
 and formal verification remain pending.
+
+The formerly inherited universal Hermite-complementarity step is now proved in a [standalone continuum theorem](hermite-complementarity/README.md). A fresh referee independently checked the negative-mass, singular-wall, zero-trace, density and fixed-space Loewner branches against the production matrices. The application still separately imports its exact wall-cell identification, potential envelopes, endpoint matrix certificates and transport normalization.
 
 ## Three-halves compact-interior lower update
 
