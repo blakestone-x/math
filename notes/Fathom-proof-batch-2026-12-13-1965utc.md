@@ -1,0 +1,3 @@
+# Proof batch 1965: Two disjoint diameters with fully marked cut boundaries
+
+The [theorem](../Erdos-132-convex-lattice/two-disjoint-diameters-fully-marked-cuts-1965/theorem.md) excludes configurations with at least 19 sites, exactly two disjoint diameter edges, and a fully marked unit-cut staircase without doubly occupied junctions. It combines a flank ledger with local short-arc exclusions. The [independent internal audit](../Erdos-132-convex-lattice/two-disjoint-diameters-fully-marked-cuts-1965/audit.md) covers the exact theorem and replay. Two unsupported one-staircase alternatives remain; this is not the general two-diameter case or the conjecture.
