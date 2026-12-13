@@ -2,7 +2,7 @@
 
 **12 December 2026 · AI-generated proof supplement for independent review**
 
-[Original model](../stochastic-wall-transport/paper/Heat-Transport.pdf) · [Limit proof](../transport-extensions/asymptotics/limit.md) · [Degree-five update](degree5/README.md) · [Optimal weight proof](weight.md) · [Review and next steps](../notes/Heat-correction-2026-12-12.md)
+[Original model](../stochastic-wall-transport/paper/Heat-Transport.pdf) · [Limit proof](../transport-extensions/asymptotics/limit.md) · [Degree-five update](degree5/README.md) · [Optimal weight proof](weight.md) · [Review and next steps](../notes/Heat-correction-2026-12-12.md) · [Unit compact-interior theorem](unit-interior-gap/README.md)
 
 ## Statement
 
@@ -15,12 +15,31 @@ $$
 satisfies
 
 $$
- \boxed{-2.581853<c_*<-2.445.}
+ \boxed{-2.552682487<c_*<-2.445.}
 $$
 
 The preceding enclosure was $(-2.581853,-2.4249)$; an earlier one was $(-2.629965,-2.2595)$. The new upper endpoint comes from the degree-five construction below. The endpoints bound a limit. Substitution into the asymptotic formula at a specified finite budget requires a separate remainder estimate.
 
 The improvement uses both sides of the optimization. We change the weight in a two-wall inequality and prove the best possible lower estimate within a specified class. On the construction side we discard the first seven harmonics of a consecutive family, change each profile, adjust the energy at the center and retune the relation between the frequency cutoff and molecular floor. The gradient cost in this problem is distinct from the fixed-shape setting of [Flandoli, Lange and Nobili](https://arxiv.org/abs/2611.41078).
+
+## Unit compact-interior lower update
+
+For the residual form associated with the frozen optimal weight, the
+[new continuum certificate](unit-interior-gap/README.md) proves
+
+$
+R_k(w)\ge\int_{1/3}^{2/3}w^2\,dz
+\qquad(k\ge1\text{ real}).
+$
+
+The proof combines a strict projected low branch, a thirteen-cell directed
+Hermite-complementarity bridge and an exact high-frequency multiplier
+argument. Two independent implementations replay all 26 endpoint matrices,
+and a separate hostile audit checks the continuum transfer and both range
+junctions. Inserting this theorem into the inherited 512-band correction
+chain gives $c_*>-2.552682487$. The theorem itself remains conditional on its
+listed analytic inputs; the endpoint also imports the complete insertion and
+limit passage. No external review or formalization has occurred.
 
 ## Degree-five upper update
 
@@ -55,7 +74,7 @@ $$
  \int_0^{1/2-r_0}\frac{\sqrt{A+Dy^2}}{1/4-y^2}\,dy\right].
 $$
 
-The integrand is convex as a product of nonnegative increasing convex functions on this interval. A 512-cell midpoint sum rounded down by integer square roots suffices for the simple bound. The [optimal choice](weight.md) adds a short non-affine transition and improves the bound slightly. More importantly it proves a limitation. In that class no choice can make the lower estimate exceed $-2.581852$. Closing the rest of the gap will require other information, for example the nonnegative terms discarded in the square identity.
+The integrand is convex as a product of nonnegative increasing convex functions on this interval. A 512-cell midpoint sum rounded down by integer square roots suffices for the simple bound. The [optimal choice](weight.md) adds a short non-affine transition and improves the bound slightly. More importantly it proves a limitation. In that class no choice can make the lower estimate exceed $-2.581852$. The unit compact-interior theorem above supplies additional information from those discarded nonnegative terms.
 
 ## Earlier upper estimate from a modified family
 
