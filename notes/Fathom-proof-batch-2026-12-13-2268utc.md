@@ -1,0 +1,3 @@
+# Fathom proof batch 2268
+
+This excludes the 19-point cut configurations whose entire nonisolated diameter graph is a six-vertex path with a single extra leaf attached at an internal vertex. The proof separates central and terminal splits, and checks a new actual length or an edge-count contradiction. [Proof and scope](../Erdos-132-convex-lattice/n19-six-vertex-diameter-path-with-leaf-cuts-2268/theorem.md). Independent audit checked all immutable mathematical inputs and tested both central and terminal coordinate cases. No claim is made for the P5 plus disjoint edge topology or unrestricted order 19.
