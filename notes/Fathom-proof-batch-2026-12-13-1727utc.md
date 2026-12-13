@@ -1,0 +1,3 @@
+# Fathom proof batch 1727: the sharp six-region cylinder transition
+
+The [theorem](../Square-Partitions/six-region-cylinder-sharp-phase-1727/theorem.md) classifies every perimeter minimizer on a width-one free-wall cylinder with six prescribed areas each at least 0.574. The exact minimum is the smaller of 6 and 3 plus √3 times the height divided by two. Below height 6/√3 the minimizing family is the straight alternating staircase described in §5; above it only transverse strips minimize, and at the tie both minimize. The sharp area guarantee for strips is 1/√3. This is neither a square result nor a claim for arbitrary label counts. The theorem and both independent diagnostics remain unchanged from their audited form.
