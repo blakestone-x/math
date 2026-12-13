@@ -7,7 +7,7 @@
 - For $0<B\le 1/20$ the hierarchy is $N_2=N_3<N_4<N_5=N_6=\dots$. The active squared frequencies are 25 in dimensions 2 and 3, 22 in dimension 4 and 23 thereafter.
 - The equality $N_2=N_3$ holds at least through $\sqrt{10}$. At $B=13.2879$ a [standalone exact certificate](onset-132879/README.md) proves $N_2<N_3$. Hence the infimum of budgets with a strict gap is in $[\sqrt{10},13.2879)$. Its exact location and the behavior at every higher budget are open.
 - At $B=14,8,4$ respectively [single-frequency examples](gaps/README.md) show a gain from dimension 2 to 3, 3 to 4 and 4 to 5. Once there are four horizontal coordinates, the four-square theorem leaves no more squared lengths to add.
-- The larger examples below sharpen the [previous common bounds](../../transport-extensions/finite/README.md). Overlap leaves open whether moving from 3 to 4 helps at these two budgets.
+- The larger examples below sharpen the [previous common bounds](../../transport-extensions/finite/README.md). At $B=1000$, a [standalone exact certificate](b1000-gap/README.md) now proves $N_3<N_4$; the older common dual bound alone did not resolve this comparison.
 
 ## Sharper first strict endpoint
 
@@ -40,6 +40,7 @@ python3 trig.py
 python3 check_onset.py
 (cd onset && python3 check.py && python3 independent.py)
 (cd gaps && python3 gaps.py && python3 gap_crosscheck.py)
+(cd b1000-gap && sha256sum -c SHA256SUMS && python3 -B certify.py && python3 -B audits/independent_planar.py && python3 -B audits/independent_primal.py && python3 -B audits/adversarial_reconstruction.py)
 python3 verify.py
 python3 bernstein.py
 python3 dual_cells.py
@@ -53,6 +54,7 @@ python3 strip_check.py
 | Exclusion and continuation | [Two rational inequalities](onset.txt) | Theorem 2 of the paper includes the analytic reductions |
 | Strict at 13.29 | [Primary](onset/checked.txt) | [Different trial and scalar pivots](onset/results.txt) |
 | Three adjacent gains | [Primary](gaps/verified.txt) | [Separate verifier](gaps/gap_crosscheck.md) and [output](gaps/gap_crosscheck.txt) |
+| Strict $N_3(1000)<N_4(1000)$ | [Exact comparison](b1000-gap/certificate.txt) | [Three independent replays](b1000-gap/audits/transcript.txt) |
 | Large-budget lower bounds | [Primary](verified.txt) | [Bernstein check](bernstein.md) and [output](bernstein.txt) |
 | Large-budget upper bounds | [Primary](verified.txt) | [Step functions](dual_cells.md) and [outputs](dual_cells.txt), [scalar elimination](strip_check.md) and [outputs](strip_check.txt) |
 
@@ -71,7 +73,7 @@ Let d include the vertical direction. With periods \(2\pi\), the unrestricted su
 |3|1000|271.720966|271.758971|
 |≥4|1000|271.726982|271.758971|
 
-In particular the optimum in three dimensions is strictly larger than in two dimensions at both budgets. These enclosures do not resolve strict improvement from three to four.
+In particular the optimum in three dimensions is strictly larger than in two dimensions at both budgets. The separate $B=1000$ certificate improves the three-dimensional upper bound to $271.7267244291325\ldots$, below the four-dimensional lower bound $271.7269824199117\ldots$.
 
 Run `python verify.py` here with assertions enabled. This reads the eight JSON witnesses and uses standard-library integer and rational arithmetic. Output in verified.txt gives the endpoints in millionths, then the cutoff, number of form tests including subdivision attempts, and unresolved failures. Floating arithmetic in the failure diagnostic never decides an inequality. The correctness of the argument and implementation still requires human review.
 

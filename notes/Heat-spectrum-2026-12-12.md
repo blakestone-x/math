@@ -6,7 +6,7 @@
 
 ## The finite question
 
-The [earlier dimension paper](../stochastic-wall-transport/dimension/README.md) put the maximum heat flux for three dimensions at $B=100$ between 11.056287 and 11.056965. The corresponding lower bound in four dimensions was 11.056369. The overlap left the strict comparison open. Does a third horizontal coordinate help at this cost? Would a fourth help again?
+The [earlier dimension paper](../stochastic-wall-transport/dimension/README.md) put the maximum heat flux for three dimensions at $B=100$ between 11.056287 and 11.056965. The corresponding lower bound in four dimensions was 11.056369. The overlap left the strict comparison open. The integrated finite proof resolved it at $B=100$; a later [standalone exact certificate](../stochastic-wall-transport/dimension/b1000-gap/README.md) now also proves that a fourth dimension helps at $B=1000$.
 
 For the gradient-constrained model the proposed answer at this budget is
 
@@ -42,6 +42,6 @@ For the reserve problem, an independent parity and signed spectral calculation r
 
 ## Next experiments and proof obligations
 
-1. Apply the finite method to the unresolved gain from three to four at $B=1000$. Locate candidate shells by floating optimization. Require a continuum dual and all deletion checks before claiming the support.
+1. Sharpen the new $B=1000$ separation and determine the optimizer support. The exact certificate proves only $N_3<N_4$; it does not prove uniqueness, support minimality or deletion claims.
 2. Determine whether the five certified radii at $B=100$ admit a frame in fewer than ten real coordinates. Orthogonality between functions need not imply orthogonality between their coefficient spaces. Test lattice sum collisions before imposing that stronger condition.
 3. At the endpoint $s=O(1)$, determine whether matching the unrestricted constant to $o(L)$ in $b/S$ forces $2\pi^2N/L-\log L-5\log\log L\to+\infty$. The present intermediate proof requires diverging $s$. A possible route is a localized replacement of the middle of the logarithmic strip, with an $o(1)$ error on both ramps. This is an open step.

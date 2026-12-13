@@ -2,6 +2,10 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [A strict fourth-dimensional gain at budget 1000](notes/Dimension-B1000-2026-12-12.md)
+
+An exact computer-assisted certificate proves $N_3(1000)<N_4(1000)$ in the periodic stochastic wall-transport model. The [standalone package](stochastic-wall-transport/dimension/b1000-gap/README.md) gives $N_3(1000)\le271.7267244291325\ldots<271.7269824199117\ldots\le N_4(1000)$, checks every planar lattice shell through an exact tail cutoff and includes three independent replays. The result is internally reviewed; external specialist review is pending.
+
 ### 12 December 2026 · [A monotonicity disproof and four exact answers](notes/Big-Math-Research-2026-12-12-07.md)
 
 **Four complete answers in their stated scope.** The seventh greedy (B_h) term [decreases from 245 to 246](Greedy-Bh/seventh/README.md), disproving the published monotonicity question. [A387094](A387094/README.md) contains every positive integer. The [second](Tree-transmission/irregularity/README.md) and [third](Tree-transmission/third/README.md) total-transmission extremizers are classified. A proposed proof resolves [Li–Li–Yang–Zhang Conjecture 5.1](Narayana-immanants/README.md) for type B Narayana Hankel immanants.

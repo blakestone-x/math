@@ -37,6 +37,7 @@ All entries in this section are AI-assisted proof proposals pending external rev
 
 | Question | Proposed result | Evidence and scope |
 |---|---|---|
+| Does dimension four improve on three at $B=1000$? | Yes: $N_3\le271.7267244291325\ldots<271.7269824199117\ldots\le N_4$ | [Standalone exact certificate](stochastic-wall-transport/dimension/b1000-gap/README.md) · all planar shells through $176{,}710{,}557$ · three independent exact replays |
 | Does dimension four improve on three at $B=100$? | Strict gain of about $0.0000885111$, then exact equality in higher dimensions | [Manuscript, Theorems 9–11](stochastic-wall-transport/sharp/paper/Heat-Transport.pdf) · [Integer witnesses and second implementation](stochastic-wall-transport/sharp/certificate/README.md) |
 | Which scales are required? | Four radii in dimensions two and three, five in all higher dimensions at this budget. Exactly eight drivers in dimensions two and three | [Support table and intervals](stochastic-wall-transport/sharp/README.md) · [Eigenfunction argument](stochastic-wall-transport/sharp/paper/Shells.tex) |
 | How do a frequency ceiling and a count limit interact? | A joint threshold for attaining the intermediate correction coefficient | [Analytic argument](stochastic-wall-transport/sharp/paper/joint.tex) · [Cutoff-dependent limit](stochastic-wall-transport/sharp/paper/frontier.tex) |
