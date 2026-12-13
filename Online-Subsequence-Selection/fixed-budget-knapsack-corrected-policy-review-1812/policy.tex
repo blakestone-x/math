@@ -1,0 +1,464 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[top=.95in,bottom=1in,left=1.05in,right=1.05in,headheight=15pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,tikz,booktabs}
+\definecolor{ink}{HTML}{182A36}
+\definecolor{teal}{HTML}{006561}
+\definecolor{pale}{HTML}{E6F4F0}
+\definecolor{slate}{HTML}{435F73}
+\definecolor{warm}{HTML}{A84A2D}
+\usepackage[colorlinks=true,allcolors=teal,bookmarksnumbered=true,
+ pdfauthor={Research draft},pdftitle={Correcting a moving cutoff in stochastic knapsack}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{slate}\sffamily\footnotesize STOCHASTIC KNAPSACK\enspace/\enspace FIXED CAPACITY}
+\fancyhead[R]{\color{slate}\sffamily\footnotesize ONLINE POLICY}
+\fancyfoot[L]{\color{slate}\sffamily\footnotesize Research draft\quad/\quad 13 December 2026}
+\fancyfoot[R]{\color{teal}\sffamily\small\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{firstpage}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.3em}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{teal}\sffamily #1}{#1}}}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\color{teal}\sffamily\bfseries #1}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\LA}{\mathcal L}
+\newcommand{\capH}{\mathcal B}
+\newcommand{\baseproof}[2]{\href{https://github.com/blakestone-x/math/blob/ad09b65294d557aa9681069308d357af08d70e7e/Online-Subsequence-Selection/fixed-budget-knapsack-cdf-energy-criterion-1786/#1}{#2}}
+\newcommand{\mainproof}[2]{\href{https://github.com/blakestone-x/math/blob/6b54720a11bee9769b08d1033cf8beb5a80a73ad/Online-Subsequence-Selection/fixed-budget-knapsack-bounded-control-correction-1800/#1}{#2}}
+\newcommand{\exampleproof}[1]{\href{https://github.com/blakestone-x/math/blob/8b9ddefb2628ac2ecd43e1bd8cd50c159eb74a2d/Online-Subsequence-Selection/fixed-budget-knapsack-typical-law-counterexamples-1780/theorem.md}{#1}}
+\newtheoremstyle{colored}{7pt}{7pt}{\itshape}{}{\color{teal}\bfseries\sffamily}{.}{.4em}{}
+\theoremstyle{colored}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\color{ink}\thispagestyle{firstpage}
+\pdfbookmark[0]{Overview}{overview}
+\noindent{\color{teal}\sffamily\small\bfseries PROBABILITY\enspace/\enspace ONLINE DECISIONS}\hfill
+{\color{slate}\sffamily\small RESEARCH DRAFT}\par
+\vspace{5pt}{\color{teal}\hrule height .85pt}\vspace{14pt}
+{\noindent\fontsize{22}{26}\selectfont\bfseries Correcting a moving cutoff\\in stochastic knapsack\par}
+\vspace{4pt}
+{\noindent\color{teal}\sffamily\large A bounded-loss online policy at fixed capacity\par}
+\vspace{8pt}
+{\noindent\color{slate}\sffamily\small Prepared for Blake Stone\quad/\quad AI-assisted manuscript\quad/\quad Not externally refereed\par}
+\vspace{13pt}
+\noindent\textbf{\color{teal}Abstract.}
+A common knapsack policy recalculates a threshold so that the expected spending rate matches the remaining budget per period. For irregular size densities the policy can lose logarithmically many acceptances to the optimal online rule. We give a corrected threshold whose expected loss to that optimum stays bounded when the density near zero is merely comparable to a power. We allow bounded observed rewards under a weighted version of the condition. A scalar Gaussian control problem gives both the correction and a bounded-error formula for the gap between the two original policies. The main estimate bounds the slope of its value function independently of the control range. We prove the result directly for the discrete problem, without assuming a diffusion limit.
+
+\sect{Which gap matters?}
+
+A seller with one unit of capacity faces $n$ independent, identically distributed offers. With equal rewards, the seller wants to accept as many offers as possible. A rule that sees all offers in advance can sort them by size. An online rule must decide immediately. A third possibility is \emph{fluid reoptimization}: with $k$ offers remaining and capacity $x$, use a threshold $y$ solving
+\[
+                     \E[W1_{\{W\le y\}}]=x/k
+\]
+for size $W$, and accept below the threshold if feasible. The two online rules have the same information. How much reward is lost by using the simpler one?
+
+Arlotto and Xie~\cite[\S9, (41)]{AX} pose a bounded-gap question for a large class of size distributions. At fixed capacity the load $1/n$ tends to zero, so a result uniform on compact \emph{interior} load sets, such as~\cite[Theorem 4.1]{CCWZ}, does not settle this case. The distinction matters: a \exampleproof{continuous staircase density} comparable to $t$ near zero produces an online gap of order $\log n$ along a subsequence. We use this example only for motivation.
+
+Here we change the decision rule. The correction uses the size law near the initial fluid threshold and a Gaussian average over a range of scales. The remaining loss is bounded relative to the best \emph{online} policy, not relative to the clairvoyant seller.
+
+\sect{Model, policy and theorem}
+
+Each period is empty or reveals reward $0<R\le M<\infty$ and size $W>0$ from a fixed known joint law. Acceptance earns $R$ and subtracts $W$ from capacity. The total accepted size cannot exceed one on any realized path. An online policy may use all observations to date and independent randomization. A different fixed positive initial capacity is covered by rescaling sizes.
+
+Write $T=W/R$, taking empty periods to contribute zero to all integrals, and put
+\[
+ F(y)=\E[R1_{\{T\le y\}}],\qquad m(y)=\E[W1_{\{T\le y\}}]=\int_0^y r\,dF(r).
+\]
+Assume $F$ is absolutely continuous near zero and for all sufficiently small positive $y$,
+\begin{equation}
+ c y^{d-1}\le f(y)=F'(y)\le C y^{d-1}\quad\text{a.e.},\qquad
+ \E[W^2 1_{\{T\le y\}}]\ge c\,y m(y),\qquad d>0.
+ \label{eq:law}
+\end{equation}
+All constants denoted by $c,C$ are positive and may change from line to line. They may depend on the law but not on the horizon. The last bound is automatic if rewards are bounded below away from zero on offers, by restricting to $y/2\le T\le y$. No joint density is required.
+
+With $k$ periods left including the current one and budget $x$, denote the optimal expected reward by $V(k,x)$ and the reoptimized one by $D(k,x)$. Reoptimization accepts when
+\[
+                       W\le x,\qquad T\le m^{-1}(x/k).
+\]
+At zero budget take nothing. Only small positive loads need the inverse; otherwise use any fixed feasible continuation. This choice affects boundedly many final periods.
+
+\lead{Initial data.} For sufficiently large $n$ define
+\begin{equation}
+ q=1/n,\quad s=m^{-1}(q),\quad a=q/s,\quad
+ \sigma^2=\frac{\E[W^2 1_{\{T\le s\}}]}{qs},\quad t_*=\log(1/s).
+ \label{eq:anchor}
+\end{equation}
+Thus $s\asymp n^{-1/(d+1)}$, $a\asymp s^d$ and $\sigma^2\asymp1$: the upper second-moment bound follows from $W\le Ms$ when $T\le s$. The functions below depend on this initial anchor even as the remaining budget changes.
+
+\lead{Profiles.} For $|v|\le1/4$ put $\phi(v)=1-s/m^{-1}(q(1+v))$, and extend $\phi$ linearly with slope one beyond the two endpoints. Define, for $t\ge0$,
+\[
+ g(v)=\int_0^v\phi(w)\,dw,\qquad G_t(z)=e^t g(e^{-t/2}z),\qquad
+ P_r b(z)=\E b(e^{-r/2}z+\sigma\sqrt{1-e^{-r}}\,Z),
+\]
+where $Z$ is standard normal. The operators $P_r$ form a semigroup. Primes denote spatial derivatives. Compute the linear profile $A$ and nonlinear correction $S$ by
+\begin{align}
+ A_t&=P_t g+\int_0^t P_r G_{t-r}\,dr, \label{eq:A}\\
+ S_t&=\int_0^t P_r\big[\capH_{t-r}(\cdot,S_{t-r}')\big]\,dr, \label{eq:S}\\
+ \capH_t(z,p)&=\sup_{w\in\R}\{(A_t'(z)-p)w-G_t(z+w)+G_t(z)\}.\label{eq:H}
+\end{align}
+Equation~\eqref{eq:S} has a unique continuous solution with continuous spatial derivative, both bounded on each finite time strip. We prove this below.
+
+\lead{Corrected policy.} At each period set
+\[
+ L=ka,\qquad z=(x/s-L)/\sqrt L,\qquad t=\log L .
+\]
+While $L\ge2$ and $|z|\le L^{1/3}$, compute $p=A_t'(z)-S_t'(z)$ before seeing the current offer. Accept it precisely when
+\begin{equation}
+                      W\le x,\qquad T\le\frac{s}{1-p/\sqrt L}.
+ \label{eq:cut}
+\end{equation}
+Upon first leaving the indicated range, or if the denominator is nonpositive, switch permanently to reoptimization. The test $W\le x$ is never waived.
+
+\begin{theorem}\label{thm:main}
+Let $H_n=nF(s)$. Under~\eqref{eq:law},
+\begin{align}
+ H_n-D(n,1)&=A_{t_*}(0)+O(1),\label{eq:Dvalue}\\
+ H_n-V(n,1)&=A_{t_*}(0)-S_{t_*}(0)+O(1).\label{eq:Vvalue}
+\end{align}
+In particular the reoptimization gap equals $S_{t_*}(0)+O(1)$. The corrected policy has expected reward $U_n$ with $0\le V(n,1)-U_n=O(1)$.
+
+More generally, the slope $p$ in~\eqref{eq:cut} may be replaced by a pre-offer estimate $\widehat p$ with $|\widehat p-p|\le e_{\lfloor t\rfloor}$, where the sequence $e_j\ge0$ is bounded. Use the same fallback for the estimated denominator. Then
+\begin{equation}
+             0\le V(n,1)-U_n\le C\left(1+\sum_{j=0}^{\lfloor t_*\rfloor}e_j^2\right).
+ \label{eq:errors}
+\end{equation}
+The constant may also depend on the bound on the errors.
+\end{theorem}
+
+Thus square-summable slope errors per unit of log scale preserve the bounded loss. The theorem characterizes the correction by a scalar integral equation. It makes no claim about the complexity of a numerical solver.
+
+\begin{center}
+\begin{tikzpicture}[x=.7cm,y=1.35cm,font=\small]
+\fill[pale] plot[domain=1:19,samples=100] (\x,{2^(-\x/6)}) --
+ plot[domain=19:1,samples=100] (\x,{-(2^(-\x/6))}) -- cycle;
+\draw[teal,thick] plot[domain=1:19,samples=100] (\x,{2^(-\x/6)});
+\draw[teal,thick] plot[domain=1:19,samples=100] (\x,{-(2^(-\x/6))});
+\draw[slate,->] (1,-.93)--(1,1.18) node[above] {$x/(kq)-1$};
+\draw[slate,->] (1,0)--(20,0) node[right] {$L$};
+\foreach \u/\lab in {1/2,6/64,12/4096,18/262144}{
+ \draw[slate] (\u,-.06)--(\u,.06);
+ \node[anchor=north,slate,font=\footnotesize] at (\u,-1.0){$\lab$};
+}
+\draw[warm,<-] (10.5,.32)--(12.5,.86) node[right,font=\footnotesize]{$L^{-1/6}$};
+\end{tikzpicture}
+\par\smallskip
+\begin{minipage}{.93\linewidth}\small\color{slate}
+The correction is active only inside the shaded band and only until the first exit. The horizontal scale is logarithmic; time runs from right to left as the horizon decreases.
+\end{minipage}
+\end{center}
+
+
+\sect{A deterministic bound and an exact decision identity}
+
+For small $u>0$ put $y=m^{-1}(u)$, $h(u)=F(y)$, $h(0)=0$, and $H(k,x)=kh(x/k)$. By~\eqref{eq:law} and the local bi-Lipschitz change of variables by $m$ on positive arguments,
+\begin{equation}
+ h(u)\asymp u^\alpha,\quad \alpha=\frac d{d+1},\quad
+ h'(u)=1/y,\quad -h''(u)=\frac1{y^3f(y)}\asymp u^{\alpha-2}\quad\text{a.e.}
+ \label{eq:curvature}
+\end{equation}
+Indeed the integral of $1/m^{-1}$ gives $h$ by substitution; $h'$ is locally absolutely continuous on the positive range. Charging a price $1/y$ per unit used gives the deterministic upper bound
+\[
+ V(k,x)\le x/y+k\E(R-W/y)_+=H(k,x),\qquad y=m^{-1}(x/k).
+\]
+This also holds for offline decisions.
+
+\begin{lemma}\label{lem:rough}
+For $0<x\le1$ and small $u=x/k$,
+\[
+                     0\le H(k,x)-D(k,x)\lesssim 1+\log^+(k u^\alpha).
+\]
+\end{lemma}
+\begin{proof}
+At remaining horizon $i$ and current load $v>0$, let $Y$ be the size used, zero on rejection. The next load is $v'=(iv-Y)/(i-1)$. The one-step decrease in expected fluid value, less the reward, is the immediate net reward lost at price $1/m^{-1}(v)$ by infeasibility, plus
+\[
+                 (i-1)\E\{h(v)+h'(v)(v'-v)-h(v')\}.
+\]
+The first term vanishes unless $iv<Mm^{-1}(v)$, and then it is at most $h(v)=O(1/i)$ by~\eqref{eq:curvature}. The braces are $O(v^{\alpha-2}(v'-v)^2)$ for $0\le v'\le2v$, by curvature above $v/2$ and size below. Since $\E Y^2\le M m^{-1}(v)v\lesssim v^{2-\alpha}$, the entire step costs $O(1/i)$. At $v=0$ it costs nothing.
+
+Stop with $i_*=\lceil u^{-\alpha}\rceil$ periods left, or at once if $k\le i_*$. All earlier loads are small since $v\le1/i$. The conditional mean increase of load is $(v-\E Y)/(i-1)$, zero unless clipping occurs. In that case $v\lesssim i^{-1/\alpha}$. The sum of the bounds $Ci^{-1/\alpha}/(i-1)$ down to the stopping index is $O(u)$. Jensen applied to $v^\alpha$ now bounds the remaining expected fluid value by $O(1)$, also immediate from the dual if stopping initially. Summing the step bounds completes the proof.
+\end{proof}
+
+\lead{Anchor price.} Work instead at the fixed price $1/s$ of~\eqref{eq:anchor}. Write
+\[
+ \HH(k,x)=x/s+k\E[R(1-T/s)_+].
+\]
+For either policy, the difference of this bound and its expected continuation reward is a nonnegative regret. For an acceptance indicator $I$ let
+\begin{equation}
+ J=R[(1-T/s)_+-(1-T/s)I],\quad Y=(W/s)I,\quad
+ L'=L-a,\quad z'=\frac{\sqrt L z+a-Y}{\sqrt{L-a}}.
+ \label{eq:state}
+\end{equation}
+Subtracting the static bounds shows that regret equals the expectation of $J$ plus next regret. For the optimal rule minimize pointwise over feasible decisions at the offer. These recursions follow by finite induction, including for randomized adaptive policies by conditioning on the past.
+
+The function $G_t$ satisfies $G_t(0)=G_t'(0)=0$ and $0<c_0\le G_t''\le C_0$ a.e., uniformly in $t,s$. Indeed the derivative of $m^{-1}(q(1+v))$ in $v$ is comparable to $s$ on $[-1/4,1/4]$, by~\eqref{eq:law}. The extension and dilation preserve the two slope bounds, enlarged to include one. Write
+\[
+ G_t^*(p)=\sup_w(pw-G_t(w)),\qquad
+ \CC_t(z,p)=G_t(z)+G_t^*(p)-zp .
+\]
+The derivative of $G_t^*$ is the inverse of $G_t'$, hence $1/c_0$-Lipschitz.
+
+For a small fixed $\varepsilon>0$ and large $L$, suppose $|z|\le2\varepsilon\sqrt L$. Then
+\begin{equation}
+ \HH(k,x)-H(k,x)=G_t(z),\qquad
+ \E Y/a=1+z/\sqrt L,\quad k\E J=G_t(z)\quad\text{under reoptimization}.
+ \label{eq:exact}
+\end{equation}
+For the first identity match value and spatial derivative at fixed $L$: the load is $q(1+z/\sqrt L)$, so the derivative of the difference is $\sqrt L\,\phi(z/\sqrt L)$. The fluid cutoff is feasible since $x/s\asymp L$ and qualifying sizes are $O(s)$. It spends the prescribed mean, which gives the other identities by substitution.
+
+When $|p|/\sqrt L$ is sufficiently small, minimization in the one-step expression gives
+\begin{equation}
+       \inf_I \big\{k\E J+p\sqrt L(1-\E Y/a)\big\}=-G_t^*(p).
+ \label{eq:price}
+\end{equation}
+The coefficient of $I$ changes sign at the cutoff~\eqref{eq:cut}. With $w=(G_t^*)'(p)$ this is the fluid cutoff at normalized state $w$ and is feasible at the original state. Apply~\eqref{eq:exact} at $w$ to obtain $G_t(w)-pw$. Using the minimizer for a different slope $\tilde p$ in the same range costs at most
+\begin{equation}
+               \frac{(p-\tilde p)^2}{2c_0} ,
+ \label{eq:tangent}
+\end{equation}
+by the tangent error for $G_t^*$. This quadratic cost is the source of the error norm in~\eqref{eq:errors}.
+
+\sect{The scalar Gaussian problem}
+
+Here the variable $t$ is a duration, not a size or a calendar period. Define the running reward
+\[
+ r_t(z,w)=A_t'(z)w-G_t(z+w)+G_t(z).
+\]
+The identity $\capH_t(z,p)=\CC_t(z,A_t'(z)-p)$ follows by translation in~\eqref{eq:H}.
+
+\begin{lemma}\label{lem:slope}
+Equation~\eqref{eq:S} has the asserted unique solution. Uniformly in $s,t$,
+\[
+ 0\le S_t\le Ct,\qquad
+ \|S_t'\|_\infty+\|S_t''\|_\infty+[S_t'']_{1/2}\le C .
+\]
+The last seminorm uses the denominator $|z-y|^{1/2}$. The supremum in~\eqref{eq:H} at the solution can be restricted to a fixed compact interval.
+\end{lemma}
+
+\lead{Regularity of the linear profile.}
+Omitting the Gaussian displacement in $P_rG_{t-r}$ gives $e^{-r}G_t$, with error $O(1)$ and derivative error $O(e^{-r/2})$ by centering and bounded curvature. The terminal $P_tg$ supplies the missing weight $e^{-t}$. Thus
+\begin{equation}
+ |A_t-G_t|\lesssim1+t,\qquad |A_t'-G_t'|\lesssim1,\qquad
+ \Lip(A_t')\lesssim1. \label{eq:Areg}
+\end{equation}
+The last estimate integrates the factor $e^{-r}$ in second derivatives. For $t\ge1$, $A_t''$ is uniformly Lipschitz: differentiating the kernel on the bounded weak second derivative costs $O(e^{-3r/2}/\sqrt{1-e^{-r}})$ in the integrand for the third derivative. Consequently
+\begin{equation}
+ \begin{split}
+ & r_t(z,0)=0,\quad r_t(z,w)\le C-cw^2,\qquad |r_t(z,w)|\le C(|w|+w^2),\\
+ & |r_t(z,w)-r_t(y,w)|\le C |w|\,|z-y|.
+ \end{split}\label{eq:reward}
+\end{equation}
+
+\lead{Impose a temporary cap.}
+Restrict the supremum to $|w|\le K$ with $K$ fixed, and denote the solution by $U$. Write $b_t(z)=\sup_{|w|\le K}\{r_t(z,w)-U_t'(z)w\}$. On a finite strip $[0,T_0]\times\R$ the capped right side of~\eqref{eq:S} is a contraction for large $\lambda$ in the norm
+\[
+                \sup_{t\le T_0}e^{-\lambda t}(\|U_t\|_\infty+\|U_t'\|_\infty).
+\]
+Indeed the capped Hamiltonian is $K$-Lipschitz in the slope, and $\partial_z P_r$ has operator norm at most $Ce^{-r/2}/\sqrt{1-e^{-r}}$ on bounded functions. Integrating these bounds against $e^{-\lambda r}$ gives a factor tending to zero. Gaussian differentiation and dominated convergence give continuity of both output and spatial derivative. The space of continuous functions with continuous spatial derivative and finite displayed norm is complete. Thus solutions exist and agree on overlaps.
+
+We record smoothing details to control the discrete error later. On a finite strip $b$ is bounded. At distance $h\le1$ the change in $\partial_zP_r b_{t-r}$ is bounded by $C\min(r^{-1/2},h/r)$ for $r\le1$ using one and two Gaussian derivatives, and by $C h e^{-r}$ for $r>1$. Hence $U_t'$ is $1/2$-Hölder, since the integrated bound is $O(h(1+|\log h|))$. By~\eqref{eq:reward}, $b_t$ is then $1/2$-Hölder. In differentiating $P_r b$ subtract $b$ at the Gaussian center: for an $\alpha$-Hölder input and $j\ge1$ derivatives the bound is $C r^{(\alpha-j)/2}$ on $0<r\le1$, by Gaussian scaling. For $\alpha=1/2,j=2$ it is integrable, giving bounded continuous $U''$. Now $b$ is Lipschitz in space. With $\alpha=1$ and $j=2,3$ the preceding minimum bound applies to differences of the second derivatives, giving $[U_t'']_{1/2}\le C$. Large $r$ costs are integrable by exponential decay of the derivative factors. Constants so far can depend on $K$ and $\sup_{t\le T_0}\|U_t'\|_\infty$ but not separately on $T_0$.
+
+The semigroup identity and its time consequence are
+\begin{align}
+ U_t&=P_\delta U_{t-\delta}+\int_0^\delta P_r b_{t-r}\,dr,\label{eq:semi}\\
+ |U_t'(z)-U_{t-\delta}'(z)|&\lesssim\sqrt\delta+(1+|z|)\delta
+                       \qquad(0<\delta\le\min(1,t)).
+ \label{eq:time}
+\end{align}
+Differentiate~\eqref{eq:semi}, use the Lipschitz derivative in the first term and integrate the one-derivative estimate for the rest. The same time modulus holds for $A'$ by~\eqref{eq:A} and $|G_t'|\lesssim |z|$, for $G'$ by dilation, and hence for $b$ by integrating $G_t'$ over intervals of length at most $K$.
+
+
+\lead{Finite Gaussian controls.}
+With $i$ steps left, choose $|w|\le K$, earn $\delta r_{i\delta}(z,w)$, then use a fresh standard normal $Z$ to update
+\begin{equation}
+           z\ \mapsto\ e^{-\delta/2}z-2(1-e^{-\delta/2})w
+                       +\sigma\sqrt{1-e^{-\delta}}\,Z .
+ \label{eq:mesh}
+\end{equation}
+The previous normals may be used in subsequent decisions. Write $U_i^\delta$ for the optimal expected sum with terminal zero. The Bellman maximand is continuous in the action and state, by finite induction and bounded rewards at fixed cap. The least maximizing control is Borel: testing whether it is at most a given number amounts to comparing the maxima on the truncated and full intervals.
+
+For $i\delta=t$ fixed and $i\to\infty$, $U_i^\delta(z)\to U_t(z)$. To see this, the integral in~\eqref{eq:semi} equals $\delta b_t(z)+O(\delta^{3/2}(1+|z|))$ by~\eqref{eq:time}. Shifting the Gaussian in its first term as in~\eqref{eq:mesh} changes that term by $-\delta wU_t'(z)$ with the same error: use bounded second derivative, the time modulus and $2(1-e^{-\delta/2})=\delta+O(\delta^2)$. Maximizing yields the finite recursion with that error, uniformly over earlier durations at most $t$. Along any controls the expected absolute state is at most $|z|+2K+C$, since the control displacement is bounded by $2K$ and the linear Gaussian sum has variance at most $\sigma^2$. Sum the errors along optimal and test-maximizing controls to get convergence.
+
+\lead{The cap-independent slope bound.}
+Fix $0<\delta\le1$ and a maximal finite step count $N$. Let
+\[
+                           B=\max_{i\le N}\Lip(U_i^\delta).
+\]
+This is finite: copy controls from a given starting point using the same normals, simulating the reference trajectory if necessary. After $l$ steps the state difference is $e^{-l\delta/2}$ times the initial one, and~\eqref{eq:reward} applies. The following bounds do not depend on $K,\delta,N$.
+
+For $i\le N$ and an optimal policy from any state, put $E_j=\delta\sum_{l=0}^{j-1}\E w_l^2$, $j\le i$. Compare each prefix to using zero for $j$ steps, then continuing optimally. Coupling as in~\eqref{eq:mesh}, the terminal displacement of that prefix costs at most its expected magnitude times $B$. Hence
+\begin{equation}
+ E_j\le C j\delta+CB\delta\sum_{l<j}e^{-(j-1-l)\delta/2}\E |w_l|.
+ \label{eq:prefix}
+\end{equation}
+At $j=i$ there is no continuation, so $E_i\le Ci\delta$. In general Cauchy--Schwarz in~\eqref{eq:prefix} gives $E_j\le C(j\delta+B^2)$ since $\delta/(1-e^{-\delta})\le2$.
+
+Choose a large constant $T_1\ge8$ and let $m=2\lfloor T_1/(2\delta)\rfloor$. If $i<m$ use $E_i\le CT_1$. Otherwise average~\eqref{eq:prefix} over $m/2<j\le m$. The left side dominates $E_{m/2}$, and each fixed $l$ has total exponential weight times $\delta$ bounded by a constant. Consequently
+\[
+ E_{m/2}\le CT_1+\frac{CB}{m}\sum_{l<m}\E|w_l|
+ \le CT_1+CB\sqrt{E_m/(m\delta)}
+ \le CT_1+CB+CB^2/\sqrt{T_1}.
+\]
+The averaging is essential here: it makes the coefficient of $B^2$ small.
+
+Copy the controls between initial states for $h=m/2$ steps when $i\ge m$, and for $h=i$ steps otherwise. Continue optimally. Dividing the change of expected reward in the copied part by the initial distance costs at most $C\delta\sum_{l<h}e^{-l\delta/2}\E|w_l|\le C\sqrt{E_h}$. The continuation costs at most $Be^{-m\delta/4}$ when present. Reversing the initial states and taking the supremum gives
+\[
+              B\le C\sqrt{T_1}+C\sqrt B+CB T_1^{-1/4}+Be^{-T_1/8}.
+\]
+Fix $T_1$ large enough to absorb the last two terms. Thus $B$ is uniformly bounded.
+
+The finite-step values lie between zero and $Ci\delta$ by~\eqref{eq:reward}. Passing to the limit proves $0\le U_t\le Ct$ and a uniform bound on $\|U_t'\|_\infty$ for every cap. For bounded slopes an unrestricted maximizer in~\eqref{eq:H} is bounded by~\eqref{eq:reward} and the zero competitor. Thus a sufficiently large fixed cap solves~\eqref{eq:S}; conversely any solution in the stated class solves a sufficiently large capped problem on each finite strip. This proves uniqueness. With the fixed cap the smoothing constants are now uniform, proving Lemma~\ref{lem:slope}.\hfill$\square$
+
+\sect{From the Gaussian equation to discrete decisions}
+
+Use $f_t=A_t-S_t$ as a trial regret for optimization and $f_t=A_t$ for reoptimization. In formulas covering both, take $S=0$ in the second case, but use its zero time increment, not~\eqref{eq:S}. Write $B_z=1+|z|$, $\gamma=\min(d,1/4)$, $\tau=-\log(1-1/k)$ and $p_0=f_{t-\tau}'(z)$. In $|z|\le\varepsilon\sqrt L$ with $L$ sufficiently large,
+\[
+ a\lesssim L^{-d},\qquad k\tau=1+O(1/k),\qquad B_z\sqrt{\tau}\lesssim1
+\]
+because $L\le1/s$. A scaled residual is
+\begin{equation}
+              k\,\E[J+f_{t-\tau}(z')-f_t(z)] .
+ \label{eq:res}
+\end{equation}
+A nonnegative residual for every action gives a lower bound on regret by induction; a nonpositive one for a given policy gives an upper bound.
+
+\lead{Localization.}
+First restrict decisions to those with $|z'|\le2\varepsilon\sqrt{L'}$. Rejection is always available. The trials have spatial slopes bounded by $CB_z$ and bounded, uniformly $2\gamma$-Hölder second derivative for $t\ge1$. For $T/s>2$ acceptance costs $R(T/s-1)$ more than rejection and cannot be minimizing: the successor slope in units of $x/s$ is at most $1/4$ in the doubled band. For $T/s\le2$ both actions are feasible and remain there, with trial difference at most $C R (T/s) B_z/\sqrt L$. Thus a minimizing decision agrees with $1_{\{T\le s\}}$ except possibly on $|T/s-1|\le C B_z/\sqrt L$. This localization holds also for reoptimization, for~\eqref{eq:cut} even with bounded slope errors, and for the minimizer of~\eqref{eq:price} at slopes of order $B_z$. The constants may depend on the slope error bound.
+
+\lead{One-step moments.}
+The changed strip has reward-weighted mass $O(a B_z/\sqrt L)$ by~\eqref{eq:law}. For all localized decisions, $Y$ from~\eqref{eq:state} satisfies
+\[
+  \E Y=O(a),\qquad \E Y^2/a=\sigma^2+O(B_z/\sqrt L),\qquad \E Y^{2+2\gamma}=O(a).
+\]
+With $\Delta=z'-z=((1-1/k)^{-1/2}-1)z+(a-Y)/\sqrt{L-a}$, this gives
+\begin{equation}
+ \begin{split}
+ k\E\Delta&=z/2+\sqrt L(1-\E Y/a)+O((B_z+\sqrt L)/k),\\
+ k\E\Delta^2&=\sigma^2+O(B_z/\sqrt L+a),\qquad
+ k\E|\Delta|^{2+2\gamma}\lesssim L^{-\gamma}.
+ \end{split}\label{eq:mom}
+\end{equation}
+For the second moment the cross and deterministic terms cost $O(B_z a/\sqrt L+B_z^2/k)$ and $\E(a-Y)^2=\E Y^2+O(a^2)$. The pointwise jump is $O(L^{-1/2})$, giving the final bound.
+
+For the Gaussian move of duration $\tau$, the scaled mean and second moment of the increment are $-z/2+O(B_z/k)$ and $\sigma^2+O(B_z^2/k)$; the scaled absolute $(2+2\gamma)$-moment is $O(k^{-\gamma})$. Taylor expansion and~\eqref{eq:mom} therefore give
+\begin{equation}
+ k[\E f_{t-\tau}(z')-P_\tau f_{t-\tau}(z)]
+ =p_0[z+\sqrt L(1-\E Y/a)]+O(L^{-\gamma}B_z^{2+2\gamma}).
+ \label{eq:gaussdiff}
+\end{equation}
+
+\lead{Cancellation.}
+In~\eqref{eq:A} the short time integral gives
+\[
+             k[A_t-P_\tau A_{t-\tau}](z)=G_t(z)+O(B_z^2/k)
+\]
+by Gaussian centering: $P_rG_{t-r}(z)=e^{-r}G_t(z)+O(r)$. For optimization the corresponding term from~\eqref{eq:S} is
+\[
+             k[S_t-P_\tau S_{t-\tau}](z)=\CC_t(z,p_0)+O(k^{-1/2}).
+\]
+Indeed the integrand has the time modulus~\eqref{eq:time} and bounded spatial Lipschitz constant. The slope may be shifted from $f_t'(z)$ to $p_0$ by the same estimate: both differ from $G_t'(z)$ by $O(1)$, and $(G_t^*)'(G_t'(z))=z$.
+
+Let $\mathcal E=L^{-\gamma}B_z^{2+2\gamma}$. In the optimization case~\eqref{eq:gaussdiff} and these time terms reduce~\eqref{eq:res} to
+\begin{equation}
+ k\E J+p_0\sqrt L(1-\E Y/a)+G_t^*(p_0)+O(\mathcal E).
+ \label{eq:mainres}
+\end{equation}
+The first three terms have minimum zero by~\eqref{eq:price}. For reoptimization, use~\eqref{eq:exact} directly in~\eqref{eq:gaussdiff} and subtract the time term for $A$ alone. Its residual is $O(\mathcal E)$.
+
+
+\sect{Signed estimates and accumulation of errors}
+
+To make the discrete comparison uniform, perturb each trial to
+\begin{equation}
+           f_t(z)+\eta K L^{-\gamma}(P(z)-C_3),\qquad
+           P(z)=(1+z^2)^{1+\gamma},\qquad \eta\in\{-1,1\}.
+ \label{eq:barrier}
+\end{equation}
+Here $K$ is a new large constant, unrelated to the temporary control cap. Choose $C_3,K$ first, then $\varepsilon$ small and $L$ large, so $K(B_z/\sqrt L)^{2\gamma}$ is sufficiently small even in the doubled band. Since $P'=O(B_z^{1+2\gamma})$ and $P''=O(B_z^{2\gamma})$, the slope and curvature bounds used for localization hold with constants independent of $K$.
+
+\lead{Effect of the perturbation.}
+In optimization put $p_1=p_0+\eta K L^{-\gamma}P'(z)$ and $b_0=z/2-(G_t^*)'(p_0)$. In reoptimization put $b_0=-z/2$. For the localized decisions in optimization, or the prescribed reoptimized action for the linear trial, the perturbed residual is
+\begin{equation}
+ \begin{aligned}
+ &D_1+\eta K L^{-\gamma}
+       \left[\gamma(P-C_3)+b_0P'+\sigma^2P''/2\right]\\
+ &\quad +O(\mathcal E)+o(1)K\mathcal E
+       +O(K^2 L^{-2\gamma}B_z^{2+4\gamma}),\\
+ D_1&=\begin{cases}
+ k\E J+p_1\sqrt L(1-\E Y/a)+G_t^*(p_1),&\text{optimization},\\
+ 0,&\text{reoptimization}.
+ \end{cases}
+ \end{aligned}\label{eq:perturb}
+\end{equation}
+To verify the expansion, apply~\eqref{eq:mom} to the perturbation. The slope change in the action gives $p_1$; the scale factor $(1-1/k)^{-\gamma}$ contributes $\gamma(P-C_3)$ after multiplication by $k$. The drift and variance terms are $zP'/2$ and $\sigma^2P''/2$. Expansion of $G_t^*$ in~\eqref{eq:mainres} subtracts $(G_t^*)'(p_0)P'$ in the bracket and costs the last displayed error by the Lipschitz gradient. For reoptimization the slope coefficient in the action is already $-z$.
+
+For clarity, $P'''$ is bounded and $k\E|\Delta|^3=O(L^{-1/2})$. The first two moment errors in the bracket divided by $B_z^{2+2\gamma}$ are
+\[
+       O\left(\frac{B_z+\sqrt L}{k B_z}+\frac{B_z/\sqrt L+a}{B_z^2}\right).
+\]
+Replacing $P(z')$ by $P(z)$ in the scale term costs $O(B_z^{1+2\gamma}/\sqrt L)$. The scale Taylor error divided by $B_z^{2+2\gamma}$ is $O_{C_3}(1/k)$. These errors give the uniform $o(1)$ in~\eqref{eq:perturb}.
+
+In both applications $b_0=-z/2+O(1)$ by~\eqref{eq:Areg} and Lemma~\ref{lem:slope}. The bracket without $-\gamma C_3$ is $-|z|^{2+2\gamma}+O(B_z^{1+2\gamma})$. Fix $C_3$ so the bracket is at most $-c_3 B_z^{2+2\gamma}$ everywhere.
+
+\lead{Choosing signs and allowing slope error.}
+For $\eta=-1$, $D_1\ge0$ by~\eqref{eq:price}. It suffices to apply~\eqref{eq:perturb} at a restricted minimizer, since it is localized. For $\eta=1$ in the optimization comparison, use the corrected policy in its active band. For large $L$ its denominator is positive, and~\eqref{eq:tangent} bounds $D_1$ by
+\[
+          C\left(e_{\lfloor t\rfloor}^2+k^{-1}
+                       +K^2 L^{-2\gamma} B_z^{2+4\gamma}\right)
+\]
+since $|f_t'(z)-p_0|\lesssim1/\sqrt k$ by~\eqref{eq:time}. In particular any pre-offer error satisfying the stated bound is allowed.
+
+Choose $K$ large enough to absorb the first error of~\eqref{eq:perturb} and the $k^{-1}$ error. The last error relative to $K\mathcal E$ is $O(K(B_z/\sqrt L)^{2\gamma})$; take $\varepsilon$ small and then $L$ large to absorb this and the $o(1)$ error. The negative perturbation now gives nonnegative minimum residual. The positive one gives nonpositive residual under the specified policy after adding to this upper trial the allowance
+\begin{equation}
+                       C_4\sum_{\substack{i\le k\\ia\ge2}}
+                       \frac{e_{\lfloor\log(ia)\rfloor}^2}{i}.
+ \label{eq:allowance}
+\end{equation}
+Its scaled one-step difference is $-C_4 e_{\lfloor t\rfloor}^2$. The harmonic sum over each log-scale block is uniformly bounded. In reoptimization the respective signs hold without any allowance.
+
+\lead{Exits and the initial state.}
+We only need comparison in the active band $|z|\le L^{1/3}$, contained in $|z|\le\varepsilon\sqrt L$ for large $L$. On
+\[
+                       L^{1/3}<|z|\le 2\varepsilon\sqrt L
+\]
+the true regrets of the optimal rule and of the fallback differ from $G_t(z)$ by at most $C(1+t)$ by~\eqref{eq:exact} and Lemma~\ref{lem:rough}, since $k(x/k)^\alpha\asymp L$. Both unperturbed trials satisfy this bound by~\eqref{eq:Areg} and Lemma~\ref{lem:slope}. The absolute perturbation there is at least a constant times $K L^{(2-\gamma)/3}$, so it dominates.
+
+The prescribed acceptance and rejection successors from the active band remain within the doubled band. An acceptance leaving it in the optimal lower comparison must have $Y\ge\varepsilon L/2$ by~\eqref{eq:state} for large $L$. This costs at least $\varepsilon L/2-M$ immediately, and continuation regret is nonnegative. By contrast the rejection loss plus successor lower trial is at most $O(1+L^{2/3}+t)+O_K(1)$ by~\eqref{eq:Areg}, $S\ge0$, and the lower perturbation sign. Thus the outside action cannot reduce the comparison bound.
+
+Fix $L_0$ large enough for all estimates. On $L_0\le L\le2L_0$ in the doubled band every actual regret lies between zero and $\HH(k,x)=O(L)$ and the trials before allowance are bounded. Add a fixed positive constant to upper trials and subtract it from lower trials. The comparisons then hold in this starting range. Induction in $k$ gives them for $L>2L_0$, using the signed residuals in the active band and permanent fallback at exits. The lower trial controls the optimal regret from below and the upper trial controls the corrected rule's regret from above, uniformly over histories. The two linear trials bound the reoptimized regret.
+
+At the initial state $z=0$, $L=1/s$, $t=t_*$ and $\HH(n,1)=H_n$. The perturbations are bounded there. Taking zero slope errors gives~\eqref{eq:Dvalue}--\eqref{eq:Vvalue} and the exact-feedback guarantee. With errors,~\eqref{eq:allowance} bounds the additional loss as in~\eqref{eq:errors}. This proves Theorem~\ref{thm:main}.\hfill$\square$
+
+\sect{Scope and reproducibility}
+
+The result is for a fixed known law and a single resource. The reward may depend on the size; in that case the density in~\eqref{eq:law} concerns the \emph{reward-weighted ratio}, not the marginal size. Jiang and Zhang~\cite{JZ} treat more general allocation models with stochastic consumption. Arlotto, Kuo and Xie~\cite[\S4]{AKX} study distributional comparisons under quantitative regularity. Neither such a regularity condition nor convergence of the local profile is assumed here. The Gaussian model is a device for constructing test functions. The proof never substitutes a continuous control for a discrete decision without bounding its one-step error.
+
+\lead{Review record.} This self-contained text combines the \mainproof{theorem.md}{corrected-policy proof} and the necessary estimates of the \baseproof{theorem.md}{earlier CDF comparison}. The numerical materials are separate. In each pinned revision run \texttt{python3 -IB verify.py} and compare the resulting output with \texttt{replay.txt}. The proofs also received independent internal review.
+\begin{center}
+\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Result & Verifier & Output & Repository record\\
+\midrule
+Correction & \mainproof{verify.py}{Script} & \mainproof{replay.txt}{Replay} & \href{https://github.com/blakestone-x/math/blob/6b54720a11bee9769b08d1033cf8beb5a80a73ad/notes/Fathom-proof-batch-2026-12-13-1800utc.md}{Batch 1800}\\
+CDF comparison & \baseproof{verify.py}{Script} & \baseproof{replay.txt}{Replay} & \href{https://github.com/blakestone-x/math/blob/ad09b65294d557aa9681069308d357af08d70e7e/notes/Fathom-proof-batch-2026-12-13-1786utc.md}{Batch 1786}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent The diagnostics cover finite price and decision identities, Gaussian polynomial moments, and prefix comparisons in finite-noise models. They do not prove the asymptotics or certify an implementation of the full feedback. This is an internal research manuscript, not a claim of priority, formal verification or external peer review.
+\begingroup\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}
+
