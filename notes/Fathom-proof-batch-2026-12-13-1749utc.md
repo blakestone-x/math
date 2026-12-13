@@ -1,0 +1,3 @@
+# Fathom proof batch 1749: the scalar cost of no recall
+
+The [theorem](../Online-Subsequence-Selection/quickest-scalar-recall-mixture-and-gap-1749/theorem.md) gives an exact negative-binomial mixture for the recall stopping time and its second-order asymptotics. Under the stronger smooth assumptions for sequential choices, it identifies the first two terms of the online-minus-recall mean and proves a common Gaussian fluctuation when both see the same stream. The optional-atom recall statement does not relax the assumptions of the online comparison. The proof includes exact diagnostics and independent review.
