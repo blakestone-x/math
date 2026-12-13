@@ -1,0 +1,3 @@
+# Fathom proof batch 2312
+
+This proves the strict-gap cut case at nineteen points with at least nine original diameter endpoints, at least three nontrivial diameter components, and at least one nonstar tree. [Proof and exact scope](../Erdos-132-convex-lattice/n19-three-or-more-diameter-trees-nonstar-strict-with-cuts-2312/theorem.md). Independent audit reconstructed the original and retained counts until two possible residual partitions remained, then verified the four-direction bound in each and the impossibility of its minimum path containing the cut. No weak-gap or all-star assertion is made.
