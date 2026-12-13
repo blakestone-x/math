@@ -2,6 +2,14 @@
 
 The first two targets from the previous queue that now have complete answers in their stated scope are the ten-cycle line-graph maximum and Krizek's three-prime fixed-point problem. The ordinary Eulerian matrix square now has an [all-degree proof proposal](Eulerian-matrix-powers/all-degrees/README.md). Sun's prime-circle existence conjecture has an exact answer for all integer moduli. Queue item 2 now has a complete four-prime exclusion for every exponent and prime base. Queue item 6 is solved over all odd finite fields for every quadratic of degree two. The mixed-quadratic case in characteristic two also has a uniform construction and count. Queue item 3 now has an all-row proof at fixed exponent three. The [general binary proof](Sun-binary-quadratics/README.md) settles the remaining pure quadratics. The [scoreboard](SCOREBOARD.md) links each proof and its source.
 
+## Checkpoint 11 · strongest unfinished leads
+
+The [normalized Shankar theorem](Shankar-lattice-words/log-concavity/normalized/README.md) proves the stronger all-row inequality. Determine the largest exponent $\eta$ for which $Q_j/\binom Dj^\eta$ is weakly log-concave; the row $k=3$ gives an explicit upper bound.
+
+The [ninth greedy term](Greedy-Bh/ninth/README.md) has sharp eventual onset and a first decrease. Classify orders 113 through 23,322. For the [quadratic fixed-point series](Derangement-limits/transcendental/d-finite/quadratic/README.md), extract a compact differential equation for $D_0$.
+
+The [tree arithmetic theorem](Tree-transmission/ties/arithmetic/README.md) proves finiteness but ineffectively; make the Subspace-Theorem height bound effective enough to decide whether 27 and 86 are the full list. The [A369303 transition theorem](A369303/recurrence/README.md) reduces the bit to eight giant finite trials; find a compressed exact evaluation. For [Erdős #614](Erdos-614-fifteen-vertices/reverse-capacity/README.md), exploit the common-middle-edge condition missing from the abstract obstruction to improve the $11/20$ linear coefficient.
+
 ## Derangement limits and extremal graphs · 12 December 2026
 
 [The latest manuscripts](notes/Derangement-limits-and-graph-theorems-2026-12-12.md) give the full interval for Vatter's attainable-values question. The separate characterization of convergence remains open here. A more focused next question asks whether a proper finitely based class with a rational generating function can have a transcendental derangement limit. For graph facets the new [series-parallel argument](Series-parallel-facets/README.md) gives the exact maxima for networks without a $K_4$ minor. The general upper bound would need a way to handle blocks outside that class.

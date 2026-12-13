@@ -1,0 +1,21 @@
+# Review of finiteness and the sharp gap exponent
+
+13 December 2026 · Internal mathematical review
+
+**Pass for Theorems 1 and 2.** I found no outstanding correction. Proposition 3 is a separate finite assertion. My independent exact replay covers orders through $2^{8192}$. The larger $2^{32768}$ range depends on the authors' full parity-sieve transcript.
+
+## The analytic argument
+
+I checked the rounded-score equation with both possible orders of the old path vertices. In the odd case the discarded half-lattice terms total $Y/2+3y_+/2-1$, and in the even case they total $2Y+2i$. These give the stated correction after restoring the origin and subtracting $i(i-1)$. The shift toward the end of the path does not create an additional asymptotic regime. With $k/n\to1/2$, division by $n^2$ forces the integer $b=n/2-k$ to tend to 3. At $b=3$ the surviving $-16n^{3/2}/3$ rules out an $O(\sqrt n)$ difference. If $k=o(n)$ but $k/\sqrt n\to\infty$, division by $nk^2$ gives $-2$. In the remaining regime $n-2k^2=O(\sqrt n)$ first gives $k\asymp\sqrt n$.
+
+The first two cancellations in the expansion give $c=O(1)$ and $L=O(1/k)$. In $3c+12U-16P$, the linear coefficient cancels because $3\alpha+5+12\sqrt3-16\sqrt2=0$. The expression $5k-6k^2$ is integral even for half-integer $k$. Thus $h,e,d$ can be fixed before choosing forms. Inverting gives $U=4P/3+(h-3\beta)/12-L/4$ with the indicated signs.
+
+[Evertse, Theorem 7.1, p. 138](https://pub.math.leidenuniv.nl/~evertsejh/dio19-7.pdf) gives precisely the maximum-norm inequality used, with fixed constants, algebraic coefficients and rational exceptional subspaces. Zero factors are permitted. The coefficient matrix of $k,P,L,1$ on $X$ has diagonal $1/2,1/2,-2,1$, so its determinant is $-1/2$. In the symmetric square each diagonal occurs five times. The correction to $kL$ uses only the six quadratic products of $P,L,1$. The determinant remains $-1/32$. The ten products of the integer coordinates have height $\|X\|_\infty^2\asymp k^2$. The exponents of the other nine factors sum to zero, and the corrected factor is $O(k^{-\eta})$ with $\eta=\min(1,2\varepsilon)$, or $\eta=1$ for ties. The first theorem application uses exponent $\eta/2$.
+
+A nonzero rational equation on those ten coordinates dehomogenizes to a nonzero polynomial. Its leading quadratic part vanishes at $(1,\sqrt2,\sqrt3)$, so the cross terms vanish by independence of the four biquadratic basis elements. The only possible leading part is $A(p^2-2k^2)+B(u^2-3k^2)$. The coefficient $2\sqrt2 A+(8/3)\sqrt3 B$ in the next order cannot vanish for a nonzero rational pair. Thus a single fixed relation yields a fixed algebraic $\lambda$ with $P-\lambda=O(1/k)$. Translation using the last coordinate leaves determinant $-1/2$. The second product is $O(k^{-1})$ at height comparable to $k$, giving exponent 1. Every rational affine relation is impossible by independence of $1,\sqrt2,\sqrt3$ and the constant coordinate.
+
+For sharpness, the half-open interval $(2/q,3/q]$ has length exactly one grid spacing. A complete residue block hits it after translation by $\gamma_e$, and the approximation error is strictly below $2/q$. Hence $0<f(k)-n<10/q<20/k$ in either parity. This yields infinitely many admissible orders with $|D|=O(\sqrt n)$. The lower bound holds for every fixed constant and every positive exponent loss. Together they give the claimed logarithmic lower limit and ineffective finiteness, leaving the complete list of ties open.
+
+## Finite checks
+
+I checked the signs in $Wa+qB_e=qE-gi$, the inclusive floor bounds, the determinant inverse, the one-sided integer truncation filter and the recovery $n=((2i+e)^2+4j+e)/2$. The author’s symbolic and small-census checker reproduced its recorded output exactly. A sanitizer build of the new sieve with LAST set to 2048 matched the first two parity lines, with no ties. I also rebuilt the earlier, independent unimodular sieve in Tree-transmission/ties/audit.cpp with power 4096 and decimal precision 2500. It reproduced 260,609 direct path-distance comparisons with ties $(27,4)$ and $(86,7)$ only. It then visited 355,054 lattice points, retained 56,868 cases and found 17,608 positive differences and zero equalities. Its filters differ from the new parity sieve. Neither finite calculation enters the two analytic theorems.

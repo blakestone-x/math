@@ -1,5 +1,7 @@
 # Unit-arm ties with the centered double-leaf tree
 
+**[Arithmetic finiteness and sharp gap](arithmetic/README.md).** Only finitely many ties exist, and the smallest nonzero gap has sharp exponent $1/2$ in each parity. An exact sieve finds only 27 and 86 through $2^{32768}$; effectivity of the last tie remains open.
+
 12 December 2026 · AI-assisted proof proposal for independent review
 
 [Eight-page manuscript](proof.pdf) · [Editable source](proof.tex) · [Outside maximum](../outside/README.md) · [Tree project](../README.md)

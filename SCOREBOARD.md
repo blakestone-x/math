@@ -2,6 +2,17 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## [Normalized rows, quadratic series, ninth-term structure and finite ties · 12 December 2026](notes/Big-Math-Research-2026-12-12-11.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Shankar normalized log-concavity](Shankar-lattice-words/log-concavity/normalized/README.md) | $Q_j/\binom Dj$ is strictly log-concave for every row. | 1.8 million interval boxes, exact finite/edge certificates and an independent reconstruction. |
+| [Derangement fixed-$k$ series](Derangement-limits/transcendental/d-finite/quadratic/README.md) | Every $D_k$, $k\ge4$, is explicitly quadratic and irrational; minimal differential order and diagonal dimension are two. | Exact symbolic elimination, 91 reference values and independent word enumeration. $D_0$ compact equation remains open. |
+| [Greedy $B_h$ ninth term](Greedy-Bh/ninth/README.md) | Sharp eventual onset 23,324; least period 54,000; first decrease $111\to112$; decrease density $1/6$. | Uniform coverage, full 112-row replay and independent residue/sign audit. Orders 113–23,322 remain unclassified. |
+| [Centered-tree ties](Tree-transmission/ties/arithmetic/README.md) | Finitely many ties; sharp nonzero gap exponent $1/2$ in both parities. | Two Subspace-Theorem applications; exact sieve finds only 27 and 86 through $2^{32768}$. Last tie is ineffective. |
+| [A369303 leading-8 blocks](A369303/recurrence/README.md) | Eight finite trials below $10^{49}$ outputs each; eventual recurrence orders 35 and 36. | The eventual bit remains unknown; independent DP/carry audit passed. |
+| [Erdős #614, $k=13$](Erdos-614-fifteen-vertices/reverse-capacity/README.md) | Negative $n^{14/15}$ multiplier improved to $4/\rho=1.71145279759\ldots$. | Partial theorem. Linear coefficient interval remains $[2/5,11/20]$; paired-incidence obstruction classified. |
+
 ## [All orders, all rows and a rational diagonal · 12 December 2026](notes/Big-Math-Research-2026-12-12-10.md)
 
 | Question | Answer in the draft | Verification and scope |

@@ -1,5 +1,7 @@
 # The fifth and sixth positive terms of greedy $B_h$-sets
 
+**[Ninth term](ninth/README.md).** Its degree-eight quasipolynomial begins sharply at $h=23{,}324$, has least period $54{,}000$, and decreases in five residue classes modulo 30. The first decrease is $111\to112$. Orders 113 through 23,322 remain to classify.
+
 **[Complete eighth-term theorem](eighth/cutoff/README.md).** The all-orders package gives every value and every decrease. The eventual formula is admissible from 146, its signs begin at 3,209, and its values begin at 4,124; all three cutoffs are sharp. The sixteen decrease progressions are explicit.
 
 **[Eventual eighth-term theorem](eighth/tail/README.md).** From $h=15{,}000$, $\gamma_8(h)$ is a degree-seven quasipolynomial of least period 600. Its step signs have least period 300 and decreases have density $61/300$. The corrected package includes all 600 formulas, exact gap coverage and an independent carry audit.

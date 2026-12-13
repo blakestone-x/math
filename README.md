@@ -2,6 +2,15 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [Normalized log-concavity, quadratic derangements, ninth-term structure and finite tree ties](notes/Big-Math-Research-2026-12-12-11.md)
+
+**Four complete theorem-level results in their stated scope.** The normalized Shankar rows are strictly log-concave at every multiplicity. Every fixed-$k$ series $D_k$ for $k\ge4$ in the five-cell permutation class is explicitly quadratic and irrational. The ninth greedy term has sharp eventual onset $23{,}324$, least period $54{,}000$ and first decrease $111\to112$. The centered-tree/unit-arm-tripod tie set is finite, with sharp gap exponent $1/2$.
+
+- [A369303](A369303/recurrence/README.md): the leading-8 decision is reduced from a scale near $10^{5000}$ to eight finite trials below $10^{49}$ outputs each, and the exact counts satisfy an eventual order-36 recurrence. The bit remains unknown.
+- [Erdős #614 at $k=13$](Erdos-614-fifteen-vertices/reverse-capacity/README.md): reverse-prefix capacity improves the negative $n^{14/15}$ multiplier to $4/\rho=1.71145279759\ldots$; the linear interval remains $[2/5,11/20]$.
+
+Six separate Astra/xhigh referee packages found no blocking mathematical error and independently rebuilt the principal computations. External specialist review, formal verification and priority confirmation remain pending.
+
 ### 12 December 2026 · [Three complete answers and three sharp advances](notes/Big-Math-Research-2026-12-12-10.md)
 
 **Three complete answers in their stated scope.** The [eighth greedy term](Greedy-Bh/eighth/cutoff/README.md) is now determined at every order, with the last formula exception at $h=4{,}123$ and every decrease classified. A proposed proof gives a positive answer to [Shankar Conjecture 9.3](Shankar-lattice-words/log-concavity/complete/README.md) for every row. The [transcendental derangement series](Derangement-limits/transcendental/d-finite/README.md) is D-finite and is minimally a three-variable rational diagonal.

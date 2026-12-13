@@ -1,5 +1,7 @@
 # An explicit cutoff for ultra-log-concavity of three-letter descent counts
 
+**[Normalized all-row theorem](normalized/README.md).** The stronger sequence $Q_j/\binom Dj$ is strictly log-concave for every multiplicity and every interior index. Independent interval, swap-state and finite-row audits passed.
+
 12 December 2026 · AI-assisted proof proposal for independent review
 
 [Fourteen-page manuscript](proof.pdf) · [Editable source](proof.tex) · [Other lattice-word results](../README.md) · [Fixed-cut theorem](cuts/README.md)

@@ -1,0 +1,480 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={The eventual ninth greedy Sidon term},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Number theory}
+\fancyhead[R]{\color{dim}\small 13 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+
+\newcommand{\g}{\gamma}
+\begin{document}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\Sset}{\{1,5,11,15,21\}}
+\sect{Greedy $B_h$-sets \enspace / \enspace Exact onset}{The ninth greedy term has period 54,000}
+
+For a positive integer $h$, begin with zero and append the least larger
+integer preserving uniqueness of sums of $h$ members up to reordering.
+Repetitions are allowed. Write $\g_j(h)$ for the $j$th positive term.
+Nathanson and O'Bryant [NO] ask whether $\g_j(h)<\g_j(h+1)$ holds
+at every $j\ge2$. Earlier project calculations [G] give counterexamples
+at indices seven and eight. Here we determine the first decrease and
+the exact eventual law at index nine.
+
+\boxtext{\textbf{Theorem.} Put $K=23\,324$ and $S=\Sset$ modulo $30$.
+The degree-eight quasipolynomial $F$ on pages 2--3 gives
+$\g_9(h)$ for every $h\ge K$. Its least period is $54\,000$ and no
+quasipolynomial of any period can begin earlier. For $h\ge K$,
+\[
+  \g_9(h)>\g_9(h+1)\quad\Longleftrightarrow\quad h\bmod30\in S.
+\]
+All other steps in this range increase strictly. The sign pattern has least
+eventual period $30$. The density of decreases is $1/6$.}
+
+\sub{The leading coefficient decides every eventual decrease}
+Writing $\g_9(h)=c(h)h^8+O(h^7)$, we obtain
+\[
+ c(h)=\begin{cases}
+ 5\,025\,937/546\,750\,000,&h\bmod30\in S,\\
+ 84\,539/10\,546\,875,&h\bmod30\notin S.
+ \end{cases}
+\]
+The loss on $S$ is asymptotic to $(16\,085\,881/13\,668\,750\,000)h^8$.
+When the leading coefficients agree, the change has degree seven
+and is positive.
+
+\lead{Multiplicity}For $h\ge K$ every skipped integer between $\g_8(h)$
+and $\g_9(h)$ can be ruled out by a collision with at most two uncancelled
+copies of the candidate. One copy suffices throughout the gap precisely
+on $S$. In testing $F$ itself we must allow up to three copies.
+
+\sub{The first drop occurs much earlier}
+A separate computation from the definition gives
+\[
+ \g_9(111)=218\,551\,529\,924\,845
+   >218\,279\,646\,001\,937=\g_9(112).
+\]
+Every earlier step in this column increases strictly. The drop is
+$271\,883\,922\,908$.
+
+\lead{Scope}This computer-assisted proof proposal uses the previous term
+formulas [G] for the infinite theorem. The finite proof on page 8 is
+independent of them. The values for $113\le h< K$ are not classified here.
+External review and formal verification remain pending.
+
+\newpage
+\sect{01 \enspace / \enspace Coordinates}{Five matrices and eight inequalities}
+
+Write $w=(\g_1,\ldots,\g_8)$, $W=\g_8$, and put $P(v)=\sum_i\max(0,v_i)$,
+$N(v)=P(-v)$. A candidate $x>W$ is forbidden exactly when
+\[
+ mx=w\cdot v,\qquad P(v)\le h,\qquad N(v)\le h-m,
+ \qquad v\in\Z^8,\quad 1\le m\le h. \tag{1}
+\]
+Cancel all common terms of two equal sums. The multiplicities of $x$
+differ by the old $B_h$ property. Conversely separate the signs and pad
+with zeros [O]. In particular $mx\le hW$.
+
+\lead{Relations}Use the $8\times7$ matrix $B$ whose column $i$ expands
+$w_{i+1}$ in the first $i$ weights and subtracts $w_{i+1}$.
+The first six columns come from [G, eighth/tail, p.~2] with a zero
+appended. The seventh consists of that paper's seven digits followed by
+$-1$. For $h\ge4124$ all expansions are valid by [G, eighth/cutoff].
+Elimination from the highest weight down shows that $B$ generates the
+integral kernel of $w$, since $w_1=1$. Thus if $x=w\cdot d$ we must
+test $v=md+Bz$ with $z\in\Z^7$.
+
+The entries are affine on each class modulo 600. Continue them to all
+integer arguments when evaluating the formulas below. Write
+$A=B(h+600)-B(h)$. Its lower-weight seven rows form an upper triangular
+matrix with positive diagonal. Its eighth row is zero. There are five
+choices of $A$. Set $D=18$ for model 1 and $D=5$ otherwise. Put $L=600D$.
+
+\begin{center}\small
+\begin{tabular}{rll}
+\toprule
+Model & $h$ modulo 30 & Digit increment $e$ for a step of $L$\\
+\midrule
+0 & $0,4,10,12,16,22,28$ & $(1322,2798,1357,35,1133,733,472,929)$\\
+3 & $3,7,9,17,19,23,27,29$ & $(221,2798,1357,35,1133,733,472,929)$\\
+2 & $2,6,8,14,18,20,24,26$ & $(2798,1357,1322,35,1133,733,472,929)$\\
+13 & $13,25$ & $(221,2798,1322,35,1133,733,472,929)$\\
+1 & $1,5,11,15,21$ & $(4696,9818,1930,3486,2193,1576,1981,4123)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Contact rows}
+For each model take the pairs $(m,z)$ for which $m\in\{1,2\}$ and
+$P(a),N(a)\le L$ for $a=me+DAz$. Order by $m$ then lexicographically
+by $(z_7,\ldots,z_1)$. The program \texttt{ninth.py} enumerates these
+by triangular descent, charging the top entry $me_8$ first. There are
+eight pairs, all with $z_7\le m$ and no zero entry of $a$. Model 1 uses
+only $m=1$. The other four each use two pairs with $m=2$.
+
+Exactly one cost equals $L$. Call it active and set $u_i=1$ on positive
+entries for active $P$, or $u_i=-1$ on negative entries for active $N$,
+and zero elsewhere. Thus $u\cdot a=L$. If $v=md+Bz$ has these signs
+(zeros allowed) and its inactive budget fits, avoiding the collision forces
+\[
+ u\cdot d\ge b_u(h)=
+ \left\lceil\frac{h+1-m\mathbf1_{\{N\ \mathrm{active}\}}-u\cdot B(h)z}{m}
+ \right\rceil . \tag{2}
+\]
+Indeed the active cost must exceed its budget by at least one.
+
+\newpage
+\sect{02 \enspace / \enspace Formula}{Minimizing over the integer lattice}
+Let $M$ have the eight rows $u$ of (2) in the specified order. Define
+$d^*(h)$ to be the least integer solution of $Md\ge b(h)$ in lexicographic
+order read from $d_8$ down to $d_1$. We give the finite computation of this
+minimum and then prove that the value
+\[
+                         F(h)=w(h)\cdot d^*(h) \tag{3}
+\]
+is the ninth term for $h\ge K$. For continuation below $4124$, use the
+polynomial constituents of all the old weights in (3).
+
+\lead{Translation}Since $u\cdot(me+DAz)=L$,
+\[
+ b(h+L)=b(h)+Me,\qquad d^*(r+Ln)=d^*(r)+ne .
+\]
+Translation preserves both feasibility and the ordering. Only $0\le r<L$
+in the corresponding model need be checked. Of the 600 old residue classes,
+500 split into five and 100 split into eighteen. This leaves $4300$
+progressions, all dividing the common period $54\,000$.
+
+\sub{The last row controls the search}
+By rational elimination and exact multiplication the program checks that
+$R=DM^{-1}$ is integral, with last row
+\[
+ g=\begin{cases}
+ (6,3,1,5,3,2,7,4),&\text{model 1},\\
+ (0,1,1,1,1,2,1,1),&\text{other models}.
+ \end{cases}
+\]
+For any integer solution write $Md=b+s$ with $s\in\N^8$. Then
+\[
+ Dd_8=g\cdot b+g\cdot s,\qquad
+ g\cdot s\ge t=(-g\cdot b)\bmod D,\quad 0\le t<D.
+\]
+If $g_1=0$, the first column of $R$ is divisible by $D$ and is positive
+lexicographically from the bottom. Decreasing $s_1$ by one whenever it
+is positive then gives a smaller integral solution with the same $d_8$.
+Hence we can impose $s_1=0$ in these four models.
+
+\lead{Explicit rule}Enumerate $s\ge0$ integral with $g\cdot s=t$ and
+the stated restriction. Choose the one minimizing $Rs$ from the last
+entry upwards. The search is finite and includes a vector supported on
+a unit-weight coordinate. Set
+\[
+                  d^*(r)=R(b(r)+s)/D . \tag{4}
+\]
+For each of the 4300 progressions the program verifies integrality and
+$Md^*(r)=b(r)+s$. So the lower bound on $d_8$ is attained, with the least
+possible remaining digits. This proves existence and (4).
+
+\sub{Canonicity}
+For $h\ge K$ the checker \texttt{arithmetic.py} proves $0\le d^*_i\le h$,
+$d_8^*>1$, $4d_8^*>h$, and for $1\le i\le7$,
+\[
+ w_{i+1}<(B_{ii}+1)w_i,\qquad \sum_{k\le i}d_k^*w_k<w_{i+1}.
+\]
+Each strict integer margin has degree at most eight in the progression
+index. Its value at the first order at least $K$ is positive with all
+forward differences there nonnegative, sufficient by the binomial basis.
+This verifies descending Euclidean division and limits (1) at $F$ to $m\le3$.
+
+\newpage
+\sect{03 \enspace / \enspace Minimality}{Covering every smaller integer}
+
+For $W<x<F(h)$ the canonical digits of $x$ are lexicographically earlier
+than $d^*$ by descending division. In particular $1\le q=d_8\le d_8^*$.
+Also $0\le d_i\le B_{ii}$ for $i\le7$. For all shifts considered in the
+cover, $z_7\le m$, so the top coefficient $mq-z_7$ is nonnegative.
+It suffices to find a collision, or to force all of (2) for any survivor,
+contradicting page 3. The program \texttt{cover.cpp} uses only $m=1$ on
+model 1, and $m=1,2$ elsewhere.
+
+\lead{Scaling}Put $J=256$, $C=600JK$, $\lambda=K/h$.
+Write $A_0,B_0$ for the first seven rows, and put
+\[
+ E=600B_0-hA_0,\qquad Q=Ld_8^*-he_8.
+\]
+The former depends only on $h\bmod600$. For $Q$ use the maximum $Q_r$ over
+the lifts of $r=h\bmod600$ modulo $L$. Set $X_i=600Jd_i/h$ for $1\le i\le7$.
+The initial box in a model has lower corner zero and upper coordinates
+$JA_{ii}+\lceil J\max(0,\max_r E_{ii})/K\rceil$.
+
+On a box $l\le X\le u$, the seven lower coefficients of $v$ scaled by
+$C/h$ lie in the intervals
+\[
+ mK[l_i,u_i]+JK(A_0z)_i+J\lambda(Ez)_i . \tag{5}
+\]
+The scaled top coefficient is at most
+\[
+ T(\lambda)=\frac{J}{D}
+       \big(Kme_8+\lambda(mQ_r-600Dz_7)\big). \tag{6}
+\]
+Use lower-coordinate budgets $p=C-\lceil T(\lambda)\rceil$,
+$n=C-600Jm$. The latter is at most the scaled negative budget. For a joint
+test over all residues of a model, take the interval hull of each error
+term and zero in (5), and the maximum error or zero in (6).
+
+\sub{Three checks on a box}
+Let $a,b$ be the lower and upper corners from (5).
+\begin{enumerate}
+\setlength\itemsep{3pt}
+\item If one shift has $P(b)\le p$ and $N(a)\le n$, it gives a collision
+throughout. The ordinary shift search is heuristic. Discarding a shift
+can never certify a box.
+\item Otherwise for each contact, check that every coordinate keeps its
+prescribed weak sign and the inactive budget fits at the worst corner.
+The top sign is already known. This forces (2) for any survivor.
+\item A negative active row can also pass directly if
+$-\sum_{i:u_i=-1} b_i>C$. This implies $u\cdot v>h$ even if actual
+signs differ from the prescribed ones, so (2) still holds.
+\end{enumerate}
+The second and third reasons can be mixed across the eight rows.
+Without the third test, signs near zero can make a box needlessly hard.
+
+\newpage
+\sect{04 \enspace / \enspace Sharp coverage}{Keeping the error terms together}
+
+A joint interval bound allows errors from different residues and different
+orders to act together. At $K=23\,324$ this loses too much in model 13.
+The following refinement keeps all the terms in a contact at a common
+parameter value.
+
+\sub{Interpolation in the reciprocal order}
+For a fixed base residue $r$ the error matrix $E$ is fixed. Use the same
+upper bound $Q_r$ throughout. Treat $\lambda$ as real on $[0,1]$.
+For an interval $[a,b]$ in this parameter, evaluate the contact tests of
+page 4 at its two ends. Use either
+\begin{enumerate}
+\setlength\itemsep{2pt}
+\item the same contact giving a collision at both ends, or
+\item for every row, the same reason at both ends for forcing (2),
+either signs with inactive budget or the direct negative-row test.
+\end{enumerate}
+This proves the box for every intermediate $\lambda$. Indeed the
+interval endpoints in (5) and the bound (6) are affine. The worst costs
+$P$ and $N$ are convex functions of the parameter. The positive-cost
+test at an endpoint implies $P+T\le C$ there, with the unrounded affine
+bound $T$. This last inequality extends by convexity. Signs and the direct
+row test are linear. Allowing a different collision at each end without
+a common reason between them would not suffice.
+
+\lead{Execution}After a failed joint test in model 13, the program
+can test each of its 40 base residues by this method. It first tries
+$[0,1]$ and, as needed, all sixteen intervals
+$[i/16,(i+1)/16]$. The reasons may differ between residues or intervals.
+It starts these two levels of refinement only at maximum side lengths
+$256$ and $16$ respectively. All unproved boxes are bisected on a longest
+side into closed boxes meeting at an integer midpoint. The program aborts
+if this cannot be done. No such abort occurs.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Model & Ordinary shifts & Boxes & Ordinary leaves & Contact leaves\\
+\midrule
+0 & 10,209 & 6,364,087 & 3,012,274 & 169,770\\
+3 & 10,363 & 4,744,953 & 2,292,190 & 80,287\\
+2 & 10,214 & 5,854,435 & 2,787,542 & 139,676\\
+13 & 10,364 & 5,978,821 & 1,672,226 & 1,317,185\\
+1 & 1,203 & 14,387,565 & 7,173,841 & 19,942\\
+\midrule
+Total && 37,329,861 & 16,938,073 & 1,726,860\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Contact leaves include boxes settled by a direct collision from the
+contact list. Each tree has twice its leaf count minus one nodes.
+The computation uses signed 64-bit integers. With $|z_i|\le100$,
+$|A_{ij}|\le600$, $|E_{ij}|\le30\,000$, $|Q_r|\le500\,000$ and $D\le18$,
+the scaled sums have magnitude below $10^{14}$. Equation (6) is rounded
+by integer division after checking its numerator is nonnegative.
+This proves the required coverage.
+
+\newpage
+\sect{05 \enspace / \enspace Exclusion}{The last collision at the formula}
+
+To test all $h\ge H=4124$, put $L=600D$, $r=h\bmod L$ and
+\[
+ t_r=Ld^*(r)-re,\qquad U_r=LB(r)-rDA.
+\]
+Then $Ld^*(h)=he+t_r$ and $LB(h)=hDA+U_r$.
+Put $a=\max_r\sum_{ij}|(U_r)_{ij}|$, $b=\max_r\|t_r\|_1$ per model,
+and $R_0=\|A_0^{-1}\|_\infty$ (induced matrix norm). At the first
+order on every ray, and by the corresponding slopes,
+$0\le d_i^*\le h$, $d_8^*>1$, $4d_8^*>h$. Thus it suffices to test
+$m\le M_0=3$.
+
+\lead{All possible carries}If (1) holds at $F$, then
+$\|Bz\|_\infty\le(M_0+1)h$. The first seven rows give
+\[
+ \|z\|_\infty\le R_0\left(600(M_0+1)+
+           \frac{a}{DH}\|z\|_\infty\right),\qquad
+ Z=\left\lfloor\frac{600R_0(M_0+1)}{1-R_0a/(DH)}\right\rfloor .
+\]
+Exact back substitution checks positive denominators. Hence
+$\|z\|_\infty\le Z\le31$. Write $Lv=hV+Y$ where
+$V=me+DAz$ and $Y=mt_r+U_rz$. Both costs of $V$ are at most
+\[
+                      L+\lfloor(mb+Za)/H\rfloor,
+\]
+since each can change by at most $\|Y\|_1$ on adding $Y$ to $hV$.
+Enumerate all such $V$ by descending the triangular $A_0$.
+If the current coordinate before its diagonal contribution is $x$,
+try exactly the integers $k$ with $-n\le x+kDA_{ii}\le p$,
+where $p,n$ are the remaining slope budgets. That coordinate is now final.
+
+\lead{Each shift on each ray}Choose $s\in\{1,-1\}$ maximizing
+$\sum_{i\in I}sV_i$ with $I=\{i:sV_i>0\}$. Put
+$g=\sum_{i\in I}sV_i-L$ and $c=\sum_{i\in I}sY_i+Lm\mathbf1_{s=-1}$.
+If $gh+c>0$ then this subset alone exceeds its budget. The program
+\texttt{exclude.py} verifies $g\ge0$ and checks every point in the remaining
+finite interval by the exact two costs, requiring $g>0$ whenever the
+initial test fails.
+
+There are $3985$ distinct orders from $4124$ with collisions at $F$.
+The last is $23\,323$, where $m=1$ and
+\[
+ \begin{aligned}
+ F(23\,323)&=702\,112\,360\,398\,852\,937\,470\,246\,542\,703\,218,\\
+ v&=(-4108,8757,6777,-3780,568,-6333,-5421,7220).
+ \end{aligned}
+\]
+No collision remains from $K$ onward. Together with coverage this proves
+(3). A quasipolynomial of period $p$ starting earlier would agree with
+$F$ on the whole progression $23\,323+54\,000pn$ by polynomial identity
+from infinitely many large $n$. At $n=0$ this is impossible.
+
+\newpage
+\sect{06 \enspace / \enspace Arithmetic}{Periods, step signs and multiplicity}
+
+\lead{Least period}For each of the 4300 rays, \texttt{arithmetic.py}
+multiplies the eight earlier constituents by the affine digits
+$(e_i h+(t_r)_i)/L$. All coefficients become integral after scaling by
+$218\,700\,000\,000=54\,000\cdot4\,050\,000$. Lifting to the common
+period, the least cyclic shift preserving the degree-eight coefficient
+is 30. For each lower degree it is $54\,000$. A period $p$ valid eventually
+must preserve every coefficient under shift by $p$, by comparing the two
+infinite progressions $r+54\,000pn$ and $r+p+54\,000pn$ to the same
+constituent modulo $p$. This proves minimality.
+
+\lead{Step signs}For each constituent subtract the next one evaluated
+at $h+1$, changing the sign to make the leading coefficient positive.
+Every Horner partial evaluation at $K$ is strictly positive. Induction
+on Horner steps thus gives strict positivity for all real $h\ge K$.
+Among the $54\,000$ steps there are $9000$ decreases of degree eight,
+$9000$ increases of degree eight and $36\,000$ increases of degree seven.
+The least cyclic period of the signs is 30 with the five decreasing
+residues in the theorem.
+
+\sub{A skipped integer requiring two copies}
+In the four models outside $S$ put $d_i'=\lfloor hf_i/6000\rfloor$, using
+\begin{center}\small
+\begin{tabular}{rl}
+\toprule
+Model & $f$, in increasing weight order\\
+\midrule
+0 & $(2580,5622,2742,40,2322,1462,1002,1848)$\\
+3 & $(382,5622,2742,40,2322,1462,1002,1848)$\\
+2 & $(5622,2742,2580,40,2322,1462,1002,1848)$\\
+13 & $(382,5622,2580,40,2322,1462,1002,1848)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On these rays with step $6000$ the top increment of $d^*$ is $1858$.
+At the first order at least $K$, $1<d'_8<d^*_8$, and these inequalities
+persist. The lower digits are canonical by the same forward difference
+test as on page 3. Thus $W<w\cdot d'<F$. Repeat page 6 with $H=K$,
+$D=10$, $L=6000$, $M_0=1$, $d'$ and $f$ in place of $d^*$ and $e$.
+No one-copy collision survives. Coverage supplies a two-copy collision.
+In model 1, coverage itself uses just one copy.
+
+\lead{Independent point checks}On the first order at least $K$ of every
+ray, \texttt{points.py} recomputes the weights from the older polynomial
+tables and tests (1) by direct descent, with no carry matrices in the
+collision test. It checks 4300 targets, 8600 nearby smaller candidates
+and 2500 two-copy witnesses. These tests supplement the infinite proof.
+
+\newpage
+\sect{07 \enspace / \enspace Finite theorem}{How to verify the first decrease}
+
+The table \texttt{terms.txt} gives all nine positive terms for $1\le h\le112$.
+The program \texttt{direct.cpp}, adapted from [G, eighth], checks each row
+from zero and one. It needs no prior term formula.
+
+\lead{Offsets}Suppose $w_1=1,\ldots,w_k$ are verified. For proposed next
+term $b$, cover $[w_k+1,b-1]$ by boxes
+$x+\sum_{i\le k}[0,a_i]w_i$ of integer offsets. To partition $[x,x+L']$
+using weight $w_j$, write $L'=n w_j+r$. Take offsets $0,\ldots,n-1$
+with full remaining interval $[0,w_j-1]$ and offset $n$ with $[0,r]$.
+Recurse on the remainder until weight one.
+
+For a box and multiplicity $m$ find a representation of $mx$ with
+coefficients $d_i$ satisfying
+\[
+ \sum_i\max(0,d_i+ma_i)\le h,\qquad
+ \sum_i\max(0,-d_i)\le h-m .
+\]
+Adding $m$ times each offset proves a collision everywhere. With remaining
+budgets $p,n$ and residuals $y,z$ at the lower and upper corners after
+higher coordinates are fixed, try at weight $w_j$, $j>1$,
+\[
+ -n\le d_j\le p-ma_j,\qquad
+ z-ma_j w_j-p w_{j-1}\le d_j w_j\le y+n w_{j-1}.
+\]
+Indeed the remaining lower weights contribute at most $pw_{j-1}$ and
+at least $-nw_{j-1}$. Debit the two extreme costs and recurse. At one the
+residuals are forced. If no witness is found with $m\le2$, bisect a longest
+side. At singletons and the proposed $b$ test all $m$ with $mx\le hw_k$
+(using $x=b$ at the target). The bounds include every possibility there.
+The run checks $180\,971\,211$ boxes, using at most two copies for every
+rejection. The first drop is the one on page 1.
+
+\lead{Separate reconstruction}The program \texttt{balanced.cpp} generates
+the ninth column using nearest-integer quotients. It tests a box by adding
+a single zero-valued vector to its multiplied digits and checking worst
+corners. All unresolved points are tested by signed recursion. The
+accompanying README gives the bounds. All 112 results agree.
+
+\sub{Sources and scope}
+{\small
+\textbf{[NO]} M. Nathanson and K. O'Bryant,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL27/OBryant2/obryant4.pdf}{The fourth positive element in the greedy $B_h$-set},
+J. Integer Seq. 27 (2024), 24.7.3, pp.~2--3.\\
+\textbf{[O]} K. O'Bryant, \href{https://doi.org/10.37236/12977}{Bounds for Greedy $B_h$-Sets},
+Electron. J. Combin. 32(2) (2025), P2.39, Lemma 4 and \S7.\\
+\textbf{[G]} Blake Stone math project,
+\href{https://github.com/blakestone-x/math/tree/5272466c6c101a50e9b380f69bfb5a692427ec16/Greedy-Bh}{Greedy $B_h$-sets},
+fifth through eighth manuscripts and exact checkers. Here the box search
+and the signed test extend that project's earlier methods. The ninth
+term requires a new system of eight inequalities and a separate uniform
+coverage and exclusion check.}
+\end{document}

@@ -1,0 +1,439 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,fancyhdr,xcolor,booktabs}
+\usepackage[margin=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={A finite decision bound and exact recurrences for A369303}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace OEIS A369303}
+\fancyhead[R]{\color{ink}\small 13 December 2026}
+\fancyfoot[L]{\color{ink}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\head}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{4pt}}
+\newcommand{\lead}{\operatorname{lead}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\HH}{\mathcal H}
+\raggedbottom
+\begin{document}
+\head{A recurrence for the fixed counts of A369303}
+Scott R. Shannon's \href{https://oeis.org/A369303}{A369303} starts with
+$1,2$. Allow any fixed finite list of at least two distinct positive seeds.
+At each subsequent step request the decimal expansion of
+\[
+           10(a(n-2)\bmod 10)+\lead(a(n-1))
+\]
+and take the least unused positive integer containing that word consecutively.
+Here $\lead$ means the first decimal digit. The
+\href{https://oeis.org/A367360}{comma transform} drops an initial zero.
+
+For $T=10^k$, $1\le d\le9$, put
+$F_d(k)=\#\{dT\le n<(d+1)T:a(n)=n\}$. Earlier work in this project
+gives a seed-independent eventual shape. There are bits $b_d$ such that
+$b_1=\cdots=b_7=0$, $b_9=1$ and
+\[
+ D_d(k)=|F_d(k)-b_d10^k|=O(\lambda^k),\qquad
+ \lambda=(9+\sqrt{117})/2.
+\]
+The unknown $b_8$ distinguishes a sparse block from a dense block.
+
+\sub{Theorem 1. A smaller decision bound}
+One can determine $b_8$ by eight trials at the single scale $10^{52}$,
+each taking fewer than $10^{49}$ greedy outputs. The trials recover
+the exact stabilized sets of unused earlier integers, written as offsets.
+The previous prescription used a window of $10^{5000}$. The new bound
+is still impractical. \textbf{The value of $b_8$ remains open here.}
+
+\sub{Theorem 2. A common exact recurrence}
+Let $E$ be forward shift in $k$. Define the degree-35 polynomial
+\[
+ P(X)=(X-1)\prod_{s=1}^{8}(X^2-10X+s)
+                 \prod_{s=1}^{9}(X^2-9X+s-10).
+\]
+For each fixed seed list and every $d$, eventually
+\[
+     \boxed{\quad P(E)D_d=0,\qquad (E-10)P(E)F_d=0.\quad}
+\]
+The same eventual counts hold for every fixed seed list. In particular
+\[
+ D_d(k)=C_d\lambda^k+O(\mu^k),\qquad \mu=(10+\sqrt{96})/2<\lambda,
+\]
+where $C_d\in\mathbb Q(\sqrt{117})$ is nonnegative and is positive
+whenever $b_d=1$. We give annihilators, without asserting minimality.
+
+The first argument tracks ten request thresholds and the bias in the
+last digits of their answers. The second reduces every interior
+decision to a bounded interval and counts the adjacent decimal
+prefixes seen from that interval.
+
+\newpage
+\head{How often can a request occur?}
+Fix a starting cutoff $R$. Initially all positive values through $R$
+have appeared except at most $A$ omissions, and none above $R$ has
+appeared. Consider the steps before the first output beyond the
+current block, where all integers immediately above $R$ up to the
+block's end lead with $d$. The previous two outputs can be arbitrary.
+Older omissions known to be inaccessible throughout may be ignored.
+
+Call the ten requests ending in $d$ types $r=0,\ldots,9$, with type
+zero meaning the singleton $d$. At most $A+1$ steps request another
+ending, since each except possibly the first needs an old output
+$\le R$ immediately before it.
+
+For each type $r$, let $L_r(t)$ be its greatest answer above $R$ through
+step $t$, or $R$ by default. Let $U_t$ be the set of outputs above $R$
+through step $t$ and put
+\[
+ V_t=\{x>R:\ x\le L_r(t)\text{ and }x\text{ matches }r
+                   \text{ for some }r\}.
+\]
+Minimality gives $V_t\subseteq U_t$, and $|U_t\setminus V_t|\le A+1$.
+
+\sub{A conditional digit bound}
+For $u<t$, partition $(R,\max_r L_r(t)]$ at the twenty old and new
+thresholds into at most twenty integer intervals. On each, membership
+in $V_t\setminus V_u$ means avoiding a fixed set $K$ of types and
+hitting a fixed superset $S$. Split each interval into aligned strings
+of $10^{18}$ values with a common prefix and all 18-digit suffixes,
+discarding a total of at most $40\cdot10^{18}$ values at the ends.
+
+In each full string, among the accepted integers, the nine last digits
+other than $d$ occur equally often, and the fraction ending in $d$ is at
+most $3/20$ if the set is nonempty. For the exact check, a pair set of
+size $s$ consists of requests $rd$ with $r$ in a subset of $\{1,\ldots,9\}$.
+Put $\delta=1$ if this subset contains $d$, and zero otherwise.
+Count avoiding continuations $a$ and the subcount $b$ ending in that
+subset. Each digit changes the counts by
+\[
+            (a,b)\longmapsto(10a-b,\ sa-\delta b).             \tag{1}
+\]
+Start at $(1,\1\{\text{last prefix digit is in the subset}\})$.
+If the prefix hits $K$ or $0\in K$, accept nothing. Otherwise the count
+$N_m$ is avoidance of $K$ alone if the prefix already hits $S$ or
+$0\in S$. In the remaining case subtract avoidance of $S$.
+
+Each last digit other than $d$ gives $N_{17}$ choices. Renaming the
+nonzero types puts the two pair sets at $[1,k']\subseteq[1,s]$.
+For $0\le k'\le s\le9$, all nine choices of the renamed $d$, all ten
+last prefix digits, and both subtraction choices, \texttt{verify.py}
+checks $20(N_{18}-9N_{17})\le3N_{18}$ by (1). These are 9,900 cases.
+
+\newpage
+\head{Ten thresholds bound the missing values}
+For a set $I\subseteq\{1,\ldots,9\}$ of size $i$, let
+\[
+ \rho_I=\begin{cases}
+ i/9 & d\notin I,\\
+ 1-17(10-i)/180 & d\in I .
+ \end{cases}
+\]
+Over any $l=t-u$ consecutive steps, the number with selector
+$a(n-2)\bmod10$ in $I$ is at most
+\[
+                \rho_I l+40\cdot10^{18}+3A+4.                \tag{2}
+\]
+Indeed the preceding digit bound gives at most this fraction of each
+full accepted string. The set $V_t\setminus V_u$ has size at most
+$l+A+1$, allowing for $U_u\setminus V_u$. At most $A+1$ additional
+new answers above $R$ can be outside $V_t$, at most $A$ answers are
+old, and shifting back two steps costs at most two.
+
+Write $M_t=\max(\{R\}\cup U_t)$. On any initial segment including
+step zero choose $t$ maximizing $M_t-R-t$ and put $M=M_t$.
+Sort the ten thresholds in decreasing order $L_1^*,\ldots,L_{10}^*$,
+breaking ties arbitrarily. Put $D_i^*=M-L_i^*$. Then
+$D_1^*\le100(A+1)$. Indeed, if $M>L_1^*$, its request has another
+ending. Each complete group of 100 consecutive
+values in $(L_1^*,M)$ contains a match for that request. All such
+matches had to be taken by earlier steps with other endings.
+There are at most $A$ such steps before the selection of $M$,
+so $D_1^*-1<100(A+1)$.
+
+\sub{A bound up to the singleton threshold}
+While the top $i$ types $I$ exclude zero, let $p$ be the fraction of
+$j$-digit words containing some pair of $I$, computed from (1) with
+initial state $(1,0)$. All such matches in $(L_{i+1}^*,L_i^*]$ were
+used, giving at least $p(D_{i+1}^*-D_i^*-10^j)$ outputs by complete
+groups of $10^j$ successive suffixes.
+
+Every answer above $L_{i+1}^*$ belongs to the last $D_{i+1}^*$ steps
+or fewer, since $M_v\le M-(t-v)$ for $0\le v\le t$. It used a top
+type or one of the $A+1$ exceptional requests. Hence (2) gives, for
+any $p>\rho_I$,
+\[
+ D_{i+1}^*\le
+ \frac{p(D_i^*+10^j)+40\cdot10^{18}+4A+5}{p-\rho_I}.        \tag{3}
+\]
+Stop upon including type zero. Its threshold has exhausted every value
+from $R+1$ through that threshold. Thus $M-R-t$ is at most the final
+distance bound, and at every step the total number of holes through
+the running cutoff is at most this bound plus $A$.
+
+\newpage
+\head{Exact constants and a common record}
+Starting from $100(A+1)$, at each rank take the floor in (3), minimizing
+over $1\le j\le49$ with $p>\rho_I$. Use the larger bound for the two
+possibilities $d\in I$ and $d\notin I$, omitting the latter at $i=9$.
+All updates increase the bound, so this also covers an earlier stop.
+The two final bounds, including the extra $A$, are as follows.
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+$A$ & Hole bound & An admissible list of $j$ for $d\in I$\\
+\midrule
+$0$ & $H=5\cdot10^{30}$ & $20,21,21,22,22,23,24,26,28$\\
+$5\cdot10^{31}$ & $J=5\cdot10^{39}$ & $32,32,33,33,33,34,34,35,37$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact intermediate upper bounds and both lists are recorded in
+\texttt{verification.txt}. The two finite certificates are the bias
+calculation and these rational inequalities.
+
+\sub{Freezing earlier holes}
+At a boundary $B=qT$ start just before the first output at least $B$,
+with $R=B-1$ and at most $A=5\cdot10^{31}$ omissions.
+Use $d=q$. In the next $N=10^{34}$ steps every answer lies below
+$B+100N$, since each request has at least $N$ candidates in
+$[B,B+100N)$ and none was used at initialization. Take $T>100N$.
+By (2), selectors equal to zero occur at least
+\[
+             17N/180-40\cdot10^{18}-3A-4>2A+1
+\]
+times. Thus one such step has previous and current outputs both at
+least $B$. Its single-$q$ request exhausts all earlier $q$-containing
+holes. Subsequent outputs lead with $q$ until the next boundary, so
+the other earlier holes are frozen. In fact the first such answer is
+$B$ itself, whose only matching request is $q$.
+
+\sub{Forcing a clean record}
+Let $r_1,\ldots,r_8$ list the nonzero digits other than $d$ in increasing
+order. The 17-digit integer $P_d$ spelled
+$r_1ddr_2dr_3d\cdots r_8d$ contains every pair $rd$.
+In an aligned interval of length $10^{17}W$, $W$ a power of ten,
+use the subinterval with offsets $[P_dW,(P_d+1)W)$.
+Suppose every request ends in $d$ during entry and traversal.
+Each step here takes the next value or fills an earlier hole.
+With at most $h$ accessible holes at entry and $W>11(h+1)$, some
+twelve consecutive outputs are consecutive records. A zero ending
+forces a singleton two steps later, clearing all accessible holes.
+All remaining records through the subinterval's last value are
+consecutive. Call this last record \emph{clean}.
+
+\newpage
+\head{The new prescribed trials}
+A clean record has its predecessor immediately before it and no holes
+containing the block digit. Frozen earlier holes can now be ignored in
+the same block. Put
+\[
+       Q=10^{49},\qquad W=10^{32},\qquad B=qT .
+\]
+Take $k$ sufficiently large, in particular $k\ge64$.
+The \href{https://github.com/blakestone-x/math/blob/main/A369303/density/proof.tex}{earlier density argument}
+supplies a record with no holes between $0.995T$ and $0.997T$.
+Indeed twelve consecutive regular steps late in each preceding
+leading block force its singleton. All surviving omissions after the
+first eight blocks then contain 9 and the next singleton clears them.
+This gives a start for $q=1$.
+
+Before each boundary let $d=q-1$ if $q>1$, and $d=9$ otherwise.
+From the earlier cleared record, page four with $A=0$ bounds accessible
+holes by $H$. Thus in $[B-Q,B)$ we have the clean record
+\[
+                  Z=B-Q+(P_d+1)W-1 .
+\]
+At the first exit the preceding maximum is at least $B-100$, since
+any 100 consecutive values contain a match. The number of newly omitted
+values below $B$ is at most $H+100$. Even at the ninth transition
+$9(H+100)<5\cdot10^{31}$, justifying page four's larger value of $A$.
+
+After crossing, earlier holes freeze within $N$ steps. To obtain a clean
+record for the next induction take the page-four subinterval in
+$[B,B+10^{58})$ with $W'=10^{41}$ and digit $q$.
+It starts at offset at least $10^{57}>100N$, hence after freezing and
+before any exit to the next block. Its width exceeds $11(J+1)$.
+This supplies the required cleared record. At $q=9$ every earlier
+hole contains 9, so none survives.
+
+\sub{Algorithm}
+Use $T_*=10^{52}$ instead of $T$. Start with no earlier holes.
+For $q=1,\ldots,8$ initialize at the indicated $Z$ with last outputs
+$Z-1,Z$, all values through $Z$ used except the previously retained
+holes, and nothing used above $Z$. Run the original rule until output
+$qT_*$. Retain all unused values below $qT_*$. Each trial takes
+at most $B-1-Z+N<10^{49}$ steps at its own scale.
+
+Indeed every earlier omission has form $pT-u$, $1\le p\le q$,
+$1\le u\le Q$. Its word consists of $p-1$ if $p>1$, then at least
+three nines, then the 49 padded digits of $Q-u$. On the right, $qT+v$
+for $0\le v<100N$ has $q$, then repeated zeros and the padded suffix.
+The substitution $T\mapsto T_*$ preserves order, leading and final
+digits, and every request. Every smaller unused contender is paired.
+Thus minimality matches the trials step by step. The retained set at
+$q=8$ is empty exactly when $b_8=1$, proving Theorem 1.
+
+\newpage
+\head{Fixed indices depend on two adjacent prefixes}
+Write $h_d$ for the stabilized number of earlier holes after entering
+the block starting at $dT$. A record with no accessible holes leaves
+exactly $h_d$ earlier omissions. The earlier density proof identifies
+$b_d=\1\{h_d=0\}$. In particular $h_9=0$.
+
+Put $G=10^{60}$ and $x=n+h_d$. We first treat the interior
+\[
+                      dT+G\le x<(d+1)T-G .
+\]
+Initialize a trial at $Y=x-2Q$ with last outputs $Y-1,Y$, all values
+through $Y$ used, and none used above. Then
+\[
+       a(n)=\text{the trial output after }2Q\text{ steps}.
+\]
+Indeed $(Y,x]$ contains an aligned interval of length $Q$.
+The true and trial runs have a common clean record $z$ there by page
+four, since the true run has already cleared the right-hand subinterval
+on page five. Each run reaches $z$ with last outputs $z-1,z$.
+At that time the true index is $z-h_d$, and the trial has taken $z-Y$
+steps. The only difference below $z$ consists of inaccessible earlier
+holes. The trial cannot leave this block through step $2Q$, since
+until exit its maximum is at most $x+H$, and an exit cannot skip
+100 consecutive candidates. The remaining $x-z$ steps therefore agree.
+
+\sub{Boundary contributions are constant}
+For the excluded indices the distance from either boundary is at most
+$2G$. For fixed offsets in this range, the outputs themselves agree
+under the scale substitution of page five for all sufficiently large
+$k$. Here one compares two true histories. Use a common clean record
+in $[B-4G,B-3G)$, found inside an aligned interval of length $Q$
+there. Its index is its value minus the common number of frozen earlier
+holes. Up to index $B+2G$, fewer than $7G$ further steps suffice.
+Each request has $7G$ candidates in the next $700G$ values above the
+starting record, so all needed offsets have absolute value below
+$10^{63}$. For $k\ge66$ the same repeated-digit comparison works with
+63 padded digits. At an upper boundary $10T$ use the next power of ten
+and $q=1$. Equality with the index is preserved, including when an older
+hole is selected. The number of deviations contributed by the excluded
+indices is therefore eventually constant.
+
+\sub{Local information}
+Write $x=PG+v$, $0\le v<G$. For $v\le2Q$ only the adjacent prefixes
+$P-1,P$ can occur in $[Y-1,x+H]$. Otherwise only $P,P+1$ can occur.
+For each prefix it suffices to know its last digit and which pairs
+$rd$ occur internally. The suffix and the join determine all remaining
+types, and the selector uses only a final digit. These data decide
+whether the trial returns $x-h_d$.
+
+\newpage
+\head{Counting the carries}
+Fix $v$. The interior prefixes $P$ run from $dT/G+1$ to
+$(d+1)T/G-2$. The adjacent pairs just described range over all
+consecutive prefixes of length $\ell=k+1-60$ leading with $d$,
+except one pair at an end. Its labels are eventually constant
+by repeated nines or zeros, so its correction is constant.
+
+Write a general adjacent pair as
+\[
+                      A\,c\,9^t,\qquad A\,(c+1)\,0^t
+\]
+in word notation, $0\le c\le8$, $t\ge0$, with a common nonempty
+prefix $A$ leading with $d$. The required data depend on $v,c$,
+$\min(t,2)$, the last digit of $A$, and the set of pairs $rd$ missing
+from $A$. If none is missing, every value in the local trial matches
+every type. It outputs $x$, giving a fixed index precisely if $h_d=0$.
+Hence in this case the contribution to $D_d(k)$ is zero.
+
+\sub{Seventeen matrices}
+For a fixed final digit of $A$, any function of the missing set that
+vanishes on the empty set is a linear combination of indicators
+that all pairs from a given nonempty subset are missing.
+This is ordinary inclusion-exclusion on subsets.
+For each such subset of size $s$, with $\delta$ indicating inclusion
+of $dd$, (1) gives characteristic polynomial
+\[
+                  X^2-(10-\delta)X+s-10\delta .
+\]
+Indeed start at $(1,\delta)$ for the first digit $d$. To count length
+$m\ge2$ ending in $e$, apply (1) another $m-2$ times and take
+$a-\1\{e=d\}b$. We have $1\le s\le8+\delta$.
+
+For $t=0,1$ these counts are evaluated at a fixed shift of $\ell$.
+For $t\ge2$ they are summed over $1\le m\le\ell-3$.
+Taking one forward difference removes the partial sum, as well as
+the constant boundary and endpoint corrections. The product $P$
+on page one therefore annihilates the eventual sequence for each
+suffix, and hence their finite sum including the constant corrections.
+The relation for $F_d$ follows by its definition.
+
+\sub{Dominant term}
+The roots are simple and distinct. Within each family the larger
+root decreases with $s$, and the smaller root has modulus below one.
+The two families cannot share a root, since subtraction would make it
+an integer and all quadratics here have nonsquare discriminant.
+The largest two roots are $\lambda,\mu$, in that order. The coefficient
+of $\lambda^k$ lies in $\mathbb Q(\sqrt{117})$ by the two-state formula
+and finite geometric sums. Nonnegativity follows from $D_d(k)\ge0$.
+
+\newpage
+\head{Sharpness and the obstruction at 8}
+If $b_d=1$ then $d=8$ or 9. Take indices with decimal word
+\[
+                        d\,0\,w\,0\,u ,
+\]
+where $u$ is the two-digit representation of $d+2$ and $w$ is any
+word of length $k-4$ avoiding $dd$. Each index avoids $dd$.
+If the two immediately preceding indices are fixed, they force $dd$
+as the current request, ruling out another fixed point.
+These triples are disjoint, since the endpoints have the same last
+two digits. By (1), the number of choices of $w$ is
+$\Theta(\lambda^k)$, so $C_d>0$. This finishes Theorem 2.
+
+\sub{Why the previous five-value obstruction does not extend}
+The earlier obstruction below $T$ works while no new output can lead
+with 8. Once such outputs are allowed, even exact greedy choices can
+clear the last holes in suitable artificial states. Here are two
+examples for each $k\ge5$. Write $X=8T+890$. Use a seed consisting of
+all positives below $X$ except the indicated holes, ordered to end in
+the given two terms.
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Omitted values & Last two seed terms & Next requests\\
+\midrule
+$T-12,T-10,T-2,T-1$ & $8T+870,\ T-20$ & $9,9,89,8,9$\\
+$T-2,T-1$ & $T-22,\ T-11$ & $89,98,9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first continuation is $T-12,T-10,X,T-2,T-1$. The second is
+$X,T-2,T-1$. In both cases $X$ is the least unused value containing
+89 when it is selected. The seeds depend on $T$. Neither example says
+that such a state occurs at large scales for a single fixed seed list.
+Both show why an argument confined to these last values and allowing
+arbitrary earlier usage above $T$ needs an additional invariant.
+
+\sub{Scope and sources}
+The rule is from
+\href{https://github.com/oeis/oeisdata/blob/main/seq/A369/A369303.seq}{Shannon's entry}.
+\href{https://github.com/lefttosolve2/open-math-agents/issues/91639}{Olivier Roland and Codex}
+used digit avoidance and leading blocks in their permutation argument.
+The project's
+\href{https://github.com/blakestone-x/math/blob/main/A369303/proof.tex}{first fixed-point proof}
+gave the sharp leading-9 order. The
+\href{https://github.com/blakestone-x/math/blob/main/A369303/density/proof.tex}{density proof}
+supplies the initial cleared record, the obstruction for $d\le7$ and
+the interpretation of the earlier holes. The
+\href{https://github.com/blakestone-x/math/blob/main/A369303/stabilization/proof.tex}{stabilization proof}
+developed common offsets and the previous finite prescription.
+
+The exact checks in \texttt{verify.py} support the stated inequalities.
+The short trials in \texttt{trial.py} give no evaluation of $b_8$.
+Can a full analysis of the request thresholds through the last few
+crossings force one surviving omission or certify that all disappear?
+The proof is proposed for external review and has no formal verification.
+\end{document}

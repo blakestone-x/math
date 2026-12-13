@@ -1,5 +1,7 @@
 # Fifteen-vertex windows in Erdős Problem 614
 
+**[Reverse-prefix capacity improvement](reverse-capacity/README.md).** The negative $n^{14/15}$ multiplier improves to $4/\rho=1.71145279759\ldots$. A paired-tournament obstruction shows why the present incidence relaxation alone cannot change the order of the saving. The linear interval remains $[2/5,11/20]$.
+
 **12 December 2026 · Blake Stone math project with OpenAI Codex · Proof proposal for review**
 
 [Six-page manuscript](proof.pdf) · [Editable LaTeX](proof.tex) · [Checks](check.py) · [Expected output](verification.txt) · [Earlier nine-vertex case](../Erdos-614-nine-vertices/README.md)

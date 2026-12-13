@@ -1,5 +1,7 @@
 # Three variables suffice for the derangement diagonal
 
+**[Quadratic fixed-$k$ classification](quadratic/README.md).** For every $k\ge4$, $D_k$ is explicitly algebraic of exact degree two, irrational, of minimal homogeneous differential order two and of minimal rational-diagonal dimension two. A compact equation for $D_0$ remains open.
+
 **12 December 2026 · AI-assisted proof proposal · External review and priority confirmation pending**
 
 [Five-page proof](proof.pdf) · [Editable source](proof.tex) · [Transition tables](automata.txt) · [Exact verifier](check.py) · [Adversarial tests](adversarial.py)
