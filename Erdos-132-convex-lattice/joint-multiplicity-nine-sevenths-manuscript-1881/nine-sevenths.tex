@@ -1,0 +1,376 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[top=.94in,bottom=1.00in,left=1.09in,right=1.09in,headheight=15pt,headsep=17pt,footskip=31pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,booktabs,array,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{172B39}
+\definecolor{accent}{HTML}{075B64}
+\definecolor{pale}{HTML}{E6F1F1}
+\definecolor{quiet}{HTML}{496472}
+\definecolor{warm}{HTML}{A54724}
+\usepackage[colorlinks=true,allcolors=accent,bookmarksnumbered=true,pdfauthor={Research draft},pdftitle={The shortest and second-largest distances: a sharp 9/7 limit}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{quiet}\sffamily\footnotesize TWO DISTANCE RANKS\enspace/\enspace RESEARCH DRAFT}
+\fancyhead[R]{\color{quiet}\sffamily\footnotesize DISCRETE GEOMETRY\enspace/\enspace A SHARP 9/7 LIMIT}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Research draft\quad/\quad 13 December 2026}
+\fancyfoot[R]{\color{accent}\sffamily\small\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{firstpage}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{7pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{accent}\sffamily #1}{#1}}}
+\newcommand{\headword}[1]{\par\smallskip\noindent{\color{accent}\sffamily\bfseries #1}\enspace}
+\newcommand{\repo}[3]{\href{https://github.com/blakestone-x/math/blob/#1/Erdos-132-convex-lattice/#2}{#3}}
+\newcommand{\boldname}[1]{\textsf{\bfseries\color{accent}#1}}
+\newtheoremstyle{research}{8pt}{5pt}{\normalfont}{}{\sffamily\bfseries\color{accent}}{.}{.5em}{}
+\theoremstyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\proofname}{\sffamily\bfseries\color{accent}Proof}
+\newcommand{\refline}[1]{\par\smallskip\noindent{\footnotesize\color{quiet}\sffamily #1}\par}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=9000
+\linespread{1.065}
+\raggedbottom
+
+\begin{document}
+
+\color{ink}
+\thispagestyle{firstpage}
+\noindent{\color{accent}\sffamily\small\bfseries DISCRETE GEOMETRY\enspace/\enspace PLANAR POINT SETS}\hfill
+{\color{quiet}\sffamily\small RESEARCH DRAFT}\par
+\vspace{5pt}
+{\color{accent}\hrule height 0.85pt}
+\vspace{15pt}
+{\noindent\fontsize{24}{28}\selectfont\bfseries
+The shortest and second-largest\\distances: a sharp $9/7$ limit\par}
+\vspace{10pt}
+\noindent{\small\color{quiet}\sffamily Prepared for Blake Stone\quad/\quad AI-assisted research draft\quad/\quad Not externally refereed}\par
+\vspace{14pt}
+\begingroup\small
+\noindent\boldname{Abstract.}\enspace
+How often can the shortest and second-largest distances both occur among $n$ points in the plane? We show that the smaller of their multiplicities can reach $9n/7-O(\sqrt n)$, and no configuration can improve its leading coefficient. The upper bound relates the shortest edges near the boundary to the deficit in the number of second-largest edges. Two staggered regular polygons and a triangular lattice patch give the matching lower bound.
+\par\endgroup
+
+\sect{Two prescribed ranks}
+For a set $X\subset\mathbb R^2$ of $n$ distinct points, let $M=M(X)$ count unordered pairs at the shortest positive distance and $N=N(X)$ those at the second-largest \emph{distinct} distance. Take $n$ large enough that these ranks exist and differ. Define
+\[
+             T(n)=\sup_{|X|=n}\min\{M(X),N(X)\}.
+\]
+Clemen, Dumitrescu and Liu~\cite[Proposition~1.5 and Problem~1.6]{CDL} obtained the lower coefficient $9/8$ and asked for $\limsup T(n)/n$.
+
+\begin{theorem}\label{th:main}
+Uniformly over planar sets of $n$ points,
+\begin{equation}\label{eq:joint}
+                     4N+3M\le 9n+O(\sqrt n).
+\end{equation}
+For every $n\ge10{,}000$ there is a configuration with
+\[
+                 \min\{M,N\}\ge \frac{9n}{7}-\frac37\sqrt{\frac{12n}{7}}-18 .
+\]
+In particular $T(n)=9n/7+O(\sqrt n)$ and the ordinary limit of $T(n)/n$ is $9/7$.
+\end{theorem}
+
+\headword{Why these weights?}
+The two rings in Section~\ref{sec:lower}, with $s$ sites each, give $3s$ second-largest pairs and $2s$ shortest pairs. Each remaining site can add nearly three shortest pairs on average. Thus $N=3s$ and $M=3n-4s+O(\sqrt n)$ in the construction. Taking $4N+3M$ cancels $s$. We prove the resulting bound for arbitrary sets; then $7\min\{M,N\}\le4N+3M$ gives the theorem.
+
+\headword{Scope.}
+Erd\H os and Pach~\cite{EP} ask whether every $n$-point planar set with $n>4$ determines two distances that each occur at most $n$ times. Our result shows how often \emph{these particular ranks} can occur together. It neither settles the general question nor gives an exact finite-order extremum.
+
+\clearpage
+\sect{Even rings and a triangular patch}\label{sec:lower}
+We adapt the two rings and central lattice of Clemen, Dumitrescu and Liu~\cite[\S2.3]{CDL}, who credit Vesztergombi~\cite{V87,V96}. With an even ring size, the closest pairs run \emph{between} the rings. This gives two shortest pairs per inner vertex instead of counting consecutive inner vertices. The lattice must use the shorter mesh.
+
+\headword{The two rings.}
+For even $s\ge6$ put
+\[
+ \theta=\pi/s,\qquad c=\cos\theta,\qquad
+ R=\frac{1}{2c},\qquad r=\sqrt{1-\tfrac14\tan^2\theta}-\tfrac12.
+\]
+Place the outer vertices at radius $R$ and angles $2j\theta$, the inner vertices at radius $r$ and angles $(2j+1)\theta$, $0\le j<s$. Since $c^2\ge3/4$, we have $.45<r<1/2<R\le1/\sqrt3$. The diameter $2R$ joins opposite outer vertices. The next outer length $2Rc=1$ occurs $s$ times. Inner distances are below one. The largest mixed angle is $\pi-\theta$, attained twice per inner vertex; its squared length is $R^2+r^2+2Rrc=R^2+r^2+r=1$. Thus $N=3s$.
+
+The smallest mixed angle $\theta$ also occurs twice per inner vertex. Its distance $m$ satisfies
+\[
+ m^2=1-2r=\frac{1-c^2}{2c^2(r+3/2)}
+       <\tfrac23(1-c^2)<4r^2(1-c^2).
+\]
+The last quantity is the squared inner side, smaller than the squared outer side. Hence the rings have exactly $2s$ pairs at the minimum $m$.
+
+\headword{Filling the centre.}
+Write $J=\sqrt{12n/7}$, choose $s$ nearest even to $(3n-J)/7$, and let $q=n-2s$. For $n\ge10{,}000$, $s>n/3$, $q\ge1$ and
+\[
+ q\le n/7+2J/7+2,\qquad 12q\le J^2+24J/7+24\le (J+4)^2.
+\]
+Use the triangular lattice with basis $m(1,0),m(1/2,\sqrt3/2)$. Fill the largest complete hexagon of radius $k$ about zero with at most $q$ sites, then append sites of the next shell in order, starting at a corner, to reach $q$.
+
+The norm squared in mesh units is $i^2+ij+j^2$. Its six unit steps are $\pm(1,0)$, $\pm(0,1)$ and $\pm(1,-1)$. Shell $h\ge1$, given by $\max(|i|,|j|,|i+j|)=h$, contributes $6h$ edges along it and $12h-6$ back to the previous shell: each corner has one predecessor there and every other site two. The complete hexagon has $Q=1+3k(k+1)$ sites and $3Q-6k-3$ edges. In the partial shell we lose at most six corner contacts and one initial predecessor from a count of three per added site. The patch gives at least $3q-6k-10\ge3q-\sqrt{12q}-10$ contacts.
+
+Its radius is at most $(k+1)m\le(\sqrt n+1)\pi/s<1/10$. Distances to either ring lie between $.35$ and $.68$, and internal distances are below $.2$. Thus the two ranks are preserved. Rounding $s$ by at most one gives
+\[
+ N=3s\ge9n/7-3J/7-3,\qquad
+ M\ge3n-4s-\sqrt{12q}-10\ge9n/7-3J/7-18.
+\]
+\clearpage
+\sect{The price of a shortest edge}\label{sec:price}
+For the upper bound, normalize the second-largest distance to one. Write $D>1$ for the diameter, $m$ for the minimum and $p=D^2-1$. Partition the sites into
+\[
+\begin{array}{ll}
+ A & \text{endpoints of diameters},\\
+ B & \text{other sites incident to a unit pair},\\
+ U & \text{all remaining sites}.
+\end{array}
+\]
+Write $H=A\cup B$, $a=|A|$, $b=|B|$, $h=a+b$. Every site outside $A$ is within one of every site. Each of $A,B$ separately is in strictly convex position: the tangent to the disk about a diameter mate exposes an $A$ site, and the tangent to a unit disk about a unit neighbor exposes a $B$ site among all sites outside $A$.
+
+The two longest ranks and their counts are unchanged on $H$. Thus Vesztergombi's inequality~\cite{V87}, also stated in~\cite[\S2.2]{CDL}, gives $N\le3h/2$. Set
+\[
+                 F=3h-2N\ge0.
+\]
+We aim to charge at most three shortest edges per site of $U$ and one per site of $H$, allowing a further $2F/3$ in total and a boundary error. In other words we prove
+\begin{equation}\label{eq:budget}
+                  M\le 3n-2h+\tfrac23 F+O(\sqrt n).
+\end{equation}
+The term in $h$ then cancels, giving~\eqref{eq:joint}. Figure~\ref{fig:idea} shows the two counts we will combine.
+
+\phantomsection\refstepcounter{figure}\label{fig:idea}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,>=Latex]
+ \draw[quiet!30] (0,-1.66)--(0,1.79);
+ \begin{scope}[shift={(-3.75,0)}]
+  \node[font=\small\sffamily\bfseries,text=accent] at (0,1.83) {A. A cut across two gaps};
+  \draw[quiet!45] (0,0) ellipse (2.19 and 1.25);
+  \coordinate (i) at ({2.19*cos(131)},{1.25*sin(131)});
+  \coordinate (j) at ({2.19*cos(225)},{1.25*sin(225)});
+  \coordinate (v) at ({2.19*cos(307)},{1.25*sin(307)});
+  \coordinate (w) at ({2.19*cos(38)},{1.25*sin(38)});
+  \coordinate (X) at (-2.19,0);\coordinate (Y) at (2.19,0);
+  \draw[quiet,line width=.87pt] (i)--(v) (j)--(w);
+  \draw[warm,line width=1.0pt,densely dashed] (i)--(w) (j)--(v);
+  \draw[accent,line width=1.65pt] (X)--(Y);
+  \foreach \p in {i,j,v,w}{\fill[ink] (\p) circle(1.65pt);}
+  \foreach \p in {X,Y}{\fill[accent] (\p) circle(2pt);}
+  \node[above left] at (i) {$i$};\node[below left] at (j) {$i+1$};
+  \node[below right] at (v) {$v$};\node[above right] at (w) {$v+1$};
+  \node[left,text=accent] at (X) {$X$}; \node[right,text=accent] at (Y) {$Y$};
+  \node[text=warm,font=\scriptsize\sffamily] at (0,1.24) {forbidden};
+ \end{scope}
+ \begin{scope}[shift={(3.50,-0.15)}]
+  \node[font=\small\sffamily\bfseries,text=accent] at (0,1.98) {B. The outgoing wedge};
+  \coordinate (O) at (0,0);
+  \fill[accent!20] (O)--(90:1.41) arc (90:116:1.41)--cycle;
+  \draw[quiet!55] (O) circle(1.41);
+  \draw[quiet,line width=.75pt] (0,-1.48)--(0,1.49);
+  \draw[warm,densely dashed,line width=.9pt] (116:1.62)--(-64:1.57);
+  \draw[->,quiet,thick] (O)--(2.16,0) node[right] {$u$};
+  \draw[->,warm,thick] (O)--(26:2.15) node[right] {$g$};
+  \draw[accent,->,line width=1.15pt] (O)--(104:1.41);
+  \draw[quiet] (.76,0) arc(0:26:.76);
+  \node[quiet] at (13:1.02) {$\gamma$};
+  \draw[accent,thin] (-.28,1.13)--(-1.23,1.19)--(-1.45,1.19);
+  \node[anchor=east,text=accent,font=\scriptsize\sffamily] at (-1.43,1.19) {allowed};
+  \fill[ink] (O) circle(1.7pt);
+  \node[below left] at (O) {$x$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+\noindent\begin{minipage}{\linewidth}\footnotesize
+\boldname{Figure 1.} \textbf{A.} Schematic cyclic order. The cut $XY$ crosses both gray diameters. Neither dashed pair can be a unit pair: it would miss $XY$. \textbf{B.} At a site $x$ with normal $u$, the nonpositive cosine constraint leaves the left half-plane. Increasing projection along $g$ selects the side of the dashed line containing $g$. The intersection is the narrow shaded sector. Tilt enlarged for visibility.
+\end{minipage}
+
+\headword{Separated layers.}
+If $m<D-1$, comparison with a diameter mate excludes any shortest pair from $A$ to its complement. By Brass's bound~\cite[p.~10]{Pach}, see also~\cite[\S5.7]{BMP}, among $k$ points with $v$ hull vertices the minimum occurs at most $3k-2v+4$ times. The layers have respectively $a$ and at least $b$ hull vertices. Apply the bound separately, counting zero if a layer does not realize $m$; collinear or tiny sets satisfy it directly. This gives $M\le3n-2h+8$. See also Davis~\cite{Davis} for the separation observation in the rare-distance setting.
+\clearpage
+\sect{Where the deficit comes from}\label{sec:leaf}
+Henceforth $m\ge D-1$, so $D\le1+m\le2$. Disjoint open disks of radius $m/2$ around the sites fit in a disk of radius $D+m/2$. Thus $m\sqrt n\le2D+m\le5$, and $p\le3m$. We may take $n$ sufficiently large, in particular $D<\sqrt2$.
+
+Call a site of $A$ a \emph{leaf} if it has just one diameter mate. For $P\in A$ let $k_P$ count the leaves with mate $P$. Call $X\in B$ a \emph{single} if it has exactly one unit neighbor and that neighbor belongs to $A$. Put
+\[
+              L=\sum_{P\in A}\max(0,k_P-1),\qquad
+              S=\#\{\text{singles}\}.
+\]
+\begin{lemma}\label{lem:deficit}
+If $a\ge3$ and $1<D<\sqrt2$, then $2L+S\le F$.
+\end{lemma}
+
+\noindent We prove this on $H$ alone. No long pair is removed by discarding $U$. We call a vertex strict when it is an extreme point of the convex hull, not a point interior to one of its sides. First we limit the unit pairs in $A$ by following the diameters in cyclic order. Then we count the remaining pairs by their endpoints in $B$.
+
+\headword{Two contact restrictions.}
+A site $X\in B$ has at most two unit neighbors in $A$. Otherwise three such neighbors lie on an arc of width $<\pi/2$ about $X$: their pairwise angles are $<\pi/2$ since $D<\sqrt2$, and one can unwrap about any of them. Let $T$ be a diameter mate of the middle neighbor. That neighbor is farthest from $T$ among the three, so the ray opposite $XT$ is closest in angle to its ray from $X$. It lies between the adjacent angular bisectors, allowing ties. All three directions therefore make acute angles with this opposite ray. All three distances to $T$ exceed one and must equal $D$. This is impossible since two circles with distinct centers $T,X$ intersect at most twice.
+
+Call a unit pair $XY$ within $B$ a \emph{cut}. Its two endpoints are strict hull vertices of $H$: each is exposed by the other's unit disk. Place them at $(\pm1/2,0)$. All sites lie in the common lens. For any two others $V,W$ in the same closed half of it, say $y_V\ge y_W\ge0$,
+\[
+ |V-W|^2\le(x_V-x_W)^2+y_V^2
+       <\max\{|V-X|^2,|V-Y|^2\}\le1,
+\]
+since $-1/2<x_W<1/2$. Reflect for the other half. Thus every unit pair or diameter disjoint from a cut crosses it strictly.
+
+\headword{The diameter list.}
+Label $A$ cyclically modulo $a$. List lexicographically all oriented diameters $(i,j)$ with $i<j<i+a$, including simultaneous translates by $a$. Both coordinates are nondecreasing: a decrease in the second would give nested disjoint diameters. This is impossible since in a strictly convex quadrilateral the sum of the diagonals exceeds that of either pair of opposite sides, by the triangle inequality at the crossing.
+
+Every integer occurs in both coordinates. Steps are therefore $(1,0),(0,1)$ or $(1,1)$. Entries with a fixed first or second coordinate form a single interval, called a row or column respectively. Reversal $(i,j)\mapsto(j,i+a)$ preserves order and exchanges the roles of rows and columns.
+\clearpage
+\headword{Which rows can produce a unit pair?}
+For a unit pair $(i,j)$ in $A$, row $i$ and column $j$ are disjoint. If the column comes first, reversal exchanges these two intervals with the appropriate shift. Thus we may assume the row comes first. Let $(i,v)$ end that row and $(w,j)$ start the column. Any intervening diameter $(k,t)$ has $i<k<t<j$. The diagonal sum exceeds $D+1$, forcing both $(i,t)$ and $(k,j)$ to be diameters. Monotonicity and the two extremal choices imply $t=v$ and $k=w$. Thus there is at most one intervening entry. The row exit is either $(1,1)$ or $(1,0)$ followed immediately by $(0,1)$. In both cases $j=v+1$. Each unit pair is charged to a different one of the $a$ row exits modulo $a$.
+
+The diameter neighbors of a fixed pivot $P$ occur consecutively. Each intermediate neighbor is a leaf, since the preceding and following rows meet the same column. The leaves in that list are consecutive too. Each successive pair of leaves forbids the first leaf's exit: the step is $(1,0)$, not followed by $(0,1)$. These are $L$ distinct forbidden exits, including across the cyclic seam.
+
+Consider a strict hull vertex $Z$ outside $A$ in the gap from $i$ to $i+1$. Write $(i,v)$ to $(i+1,w)$ for the row exit, $w=v$ or $v+1$. Give intermediate hull vertices fractional labels. Unwrapping after $Z$, every strict hull vertex at unit distance from $Z$ lies in $[v,w]$. An earlier endpoint would nest the unit chord inside the diameter $(i,v)$; a later one would enclose $(i+1,w)$. Either forces two diameter diagonals, impossible at $Z$.
+
+Hence a cut joins two gaps carried by a $(1,1)$ step, those after $i$ and $v$. By reversal, different gap pairs are disjoint as lists of gaps. Let $q$ count pairs containing cuts. Each bars both candidate unit pairs $(i,v+1),(i+1,v)$, since they miss the cut or degenerate to loops (Figure~\ref{fig:idea}A). These exits are separate from the leaf losses. Thus the number of unit pairs within $A$ is at most $a-L-2q$.
+
+\headword{Counting the cut endpoints.}
+Let $E$ count sites meeting cuts. In a gap pair with $r_1,r_2$ such sites on its two sides, the cuts form weakly increasing pairs in the two forward orders: any two disjoint cuts cross. There are at most $r_1+r_2-1$ of them: at each step at least one coordinate increases. At most four more unit pairs join these sites to $A$. Indeed only the two bounding vertices of the opposite gap are possible. Only the first cut endpoint on one side can reach the first opposite bounding vertex, since otherwise this unit chord misses a cut at an earlier endpoint. Likewise only the last can reach the last. This works even when the gaps share a bounding vertex. In total at most $E+3q$ unit pairs meet cut endpoints.
+
+\headword{The remaining doubles.}
+The other $B$ sites are singles or have exactly two contacts in $A$. For their number of doubles $V=b-E-S$ we claim $V\le a-2q$. If $q=0$ and $b\ge2$, the intersection of the unit disks centered at $A$ has interior by taking the midpoint of two $B$ sites. Each circle contributes at most one nontrivial arc, since each other disk clips it to an arc of width $<\pi$, possibly empty or a point. Intersections of these short arcs are connected. A double is a transverse transition between arcs with exactly two tight constraints. There are at most $a$ transitions. For $b<2$ this case is immediate.
+\clearpage
+If $q>0$, take one cut per gap pair. These chords have distinct ends and cross pairwise. Starting at any one end, their ends occur in some order followed by their mates in that same order. They divide $A$ into $2q$ nonempty blocks, since all the occupied gaps differ. Any two blocks are separated by a chosen chord: traverse the shorter route of at most $q$ ends, crossing no chord twice. The two supports of a double therefore lie in one block, since both are opposite the double across every chosen cut.
+
+A block of $k$ centers supports at most $k-1$ doubles. Place one chosen cut horizontally as above, with the block above it. These doubles lie below it. Each lies at a tie for the maximum of the lower circle functions
+\[
+             f_i(x)=y_i-\sqrt{1-(x-x_i)^2},\qquad -1/2<x<1/2
+\]
+of its block, since it lies in all the disks and is below the centers of its two tight disks. All $x_i$ lie strictly in this interval. For $x_i<x_j$, the difference $f_i-f_j$ is strictly increasing by differentiation. Equal abscissas do not tie. Thus the maximum changes only from larger to smaller abscissas. There are at most $k-1$ ties and just one point per tie. Summing proves the claim.
+
+Combining the counts gives
+\[
+       N\le a-L-2q+E+3q+S+2V=h-L+q+V .
+\]
+Now $V+2q\le\min(a,b-S)$ since $E\ge2q$. In particular $2(V+q)\le h-S$. Substituting gives $3h-2N\ge2L+S$, proving Lemma~\ref{lem:deficit}.\hfill$\square$
+
+\sect{Localizing the long directions}\label{sec:tile}
+We now return to the whole point set. At each $x\in H$ keep \emph{all} unit normals $u=(x-P)/\ell$ from partners $P$ at either long length $\ell\in\{1,D\}$. Every site $T$ satisfies
+\begin{equation}\label{eq:normal}
+     2\ell\, u\cdot(T-x)\le D^2-\ell^2-|T-x|^2\le p.
+\end{equation}
+Let $R=\sqrt n/100$, $W=Rm\le .05$. Tile the plane by half-open squares of side $W$. Shortest directions at a site are separated by at least $\pi/3$, so $M\le3n$. Under a random translation, a shortest edge is cut with probability at most $\sqrt2/R$ by summing the horizontal and vertical contributions. Choose a translation discarding $O(n/R)=O(\sqrt n)$ such edges. All retained edges lie within tiles.
+
+\headword{Most tiles have almost parallel normals.}
+For any two normals in a tile the distance between their unit vectors is at most $D+\sqrt2 W+2(D-1)<2\sin(\pi/5)$ for large $n$, by comparing their partners and sites. All normals in the tile therefore lie on an arc of width at most $2\pi/5$. Indeed unwrap within $\pm 2\pi/5$ of any one; the resulting spread is less than $\pi$, so the pairwise bound holds for its extremes. Fix $\beta=.01$ radians. A tile is bad if the shortest covering arc has width greater than $\beta$; a tile with no normals is good.
+\clearpage
+Choose in advance a finite circular net of mesh $<\beta/4$ and a site maximizing projection in each net direction. In a bad tile let $u,v$ be extreme normals at $x,y$, making angle $\theta\in(\beta,2\pi/5]$. Choose a net direction $\nu$ in the middle third of this arc. It is a positive combination of $u,v$ with coefficient ratio bounded above and below by absolute constants: the coefficients are sines of the complementary subangles divided by $\sin\theta$. If $Z$ is its chosen maximizer, put $z=Z-x$. From~\eqref{eq:normal},
+\[
+      \nu\cdot z\ge0,\qquad u\cdot z\le p/2,\qquad
+      v\cdot z\le p/2+\sqrt2W.
+\]
+As $p\le3m$ and $R\ge1$, both signed projections are $O(W)$ in absolute value. The determinant has magnitude $\ge\sin\beta$, so $|z|=O(W)$. Thus only a bounded number of tiles can be bad, since each must meet one of a bounded number of disks of radius $O(W)$.
+
+Each tile contains $O(R)$ sites of $H$. Indeed in each of the two convex layers the subset has perimeter at most $\pi\sqrt2 W$ and sides at least $m$. The perimeter bound follows by integrating the sum of absolute projections of the sides over angles from zero to $\pi$: the sum is twice the width and its integral twice the perimeter. Subsets of size below three are immediate. So bad tiles contain only $O(\sqrt n)$ sites of $H$. No such bound is needed on $U$.
+
+\headword{Orienting shortest edges.}
+In each tile orient retained edges by increasing projection along a generic direction $g$. An open semicircle contains at most three directions separated by $\pi/3$. Thus charge at most three outgoing edges per $U$ site everywhere and $O(\sqrt n)$ in total for the $H$ sites in bad tiles.
+
+In each good tile having normals choose $g$ just beyond the upper end of their arc. Suppose the positive angle from a normal $u$ to $g$ is $\gamma$, and some outgoing directions have cosine at most $\sin\alpha$ with respect to $u$. If $0\le\alpha<\gamma$ and $\alpha+\gamma<\pi/3$, at most one such edge is outgoing. Indeed the cosine test leaves just
+\[
+       [\pi/2-\alpha,\ \pi/2+\gamma)
+\]
+in the outgoing semicircle $(\gamma-\pi/2,\gamma+\pi/2)$, as in Figure~\ref{fig:idea}B for $\alpha=0$.
+
+If $p<m/2$, tilt by an angle between $.30$ and $.31$ beyond the upper end, so $.30<\gamma\le.32$. Equation~\eqref{eq:normal} along a shortest edge bounds the cosine by $1/4$. Take $\alpha=\arcsin(1/4)<.26$. Each long site has at most one outgoing edge, proving~\eqref{eq:budget} in this case.
+
+Otherwise $p\ge m/2$. Tilt between $.01$ and $.02$, so $0<\gamma\le.03$. A site of $B$ has at most one outgoing edge to $B\cup U$: use its unit partner $P$ and $|T-P|\le1$ for these targets, giving the cosine test with $\alpha=0$. For $i\in A$, any diameter mate $P$ and a shortest neighbor $T\notin A$,
+\[
+     \frac{i-P}{D}\cdot\frac{T-i}{m}\le-\frac{p+m^2}{2Dm}\le-\frac{1}{4D}.
+\]
+Changing the direction by at most $.03$ changes the scalar product by at most $.03<1/(4D)$, preserving this strict negative sign. Hence every such edge points toward $A$.
+\clearpage
+\sect{Paying for the remaining contacts}\label{sec:final}
+The edges still to count are the retained shortest edges inside $A$ and between $A$ and $B$ in good tiles. Let $C$ denote their number, counted without orientation. We have
+\[
+           M\le3(n-h)+b+C+O(\sqrt n).
+\]
+It is enough to show $C\le a+2F/3$ up to an absolute constant. For $a\le2$ use at most six edges per site in $A$. For $b\le1$ use the cosine test with $\alpha=0$ at the $A$ sites for edges inside $A$, and add at most six for the possible single $B$ site. Assume $a\ge3$ and $b\ge2$.
+
+\headword{Common partners.}
+For two sites at distance at most $2m$ in one good tile, any two of their long partners have distance at most $2m+\beta+2(D-1)<1/8$ for large $n$. This follows from the common arc of normals.
+
+If such sites $i,j$ are in $A$, they have identical sets of diameter mates. Otherwise let $P$ be an exclusive mate of $i$ (after swapping the sites if needed), and $Q$ any mate of $j$. Then
+\[
+  2(i-j)\cdot(Q-P)
+     =|i-P|^2-|j-P|^2+|j-Q|^2-|i-Q|^2\ge p,
+\]
+forcing $|P-Q|\ge p/(4m)\ge1/8$. Moreover two different sites cannot share two diameter mates: the two intersections of circles of radius $D$ with centers at distance at most $D$ would have separation at least $\sqrt3D$. Thus $i,j$ are leaves at one pivot.
+
+If $i\in A$ and $X\in B$ give an edge counted by $C$, then every unit neighbor $Q$ of $X$ is a diameter mate of $i$. Otherwise use any diameter mate $P$ of $i$ and substitute $X$ for $j$ in the identity. Its right hand side is at least $D^2-1+1-1=p$, again impossible. In particular if $X$ occurs on two such edges, their two $A$ ends lie in this same tile within $2m$, hence are leaves at one pivot. The partner sets in these conclusions are global, not truncated to the tile.
+
+\headword{Vertices that are not leaves.}
+If $i\in A$ is not a leaf, no edge of $C$ inside $A$ meets $i$. Let $d$ count its remaining mixed edges. Their directions lie in a strict semicircle toward any diameter mate, so $d\le3$.
+
+Suppose one mixed neighbor $X$ has two unit neighbors $P,Q$. Both are diameter mates of $i$. For the distinct normals $u=(i-P)/D$, $v=(i-Q)/D$,
+\[
+             \frac{i-X}{m}\cdot u
+             =\frac{i-X}{m}\cdot v
+             =\frac{p+m^2}{2Dm}>0 .
+\]
+Thus $(i-X)/m$ bisects the short angle between the normals, of width at most $\beta$. For a second mixed neighbor $Y$, $|Y-P|\le1$ implies $(i-Y)\cdot u/m$ is at least this same value. The directions to $X$ and $Y$ would differ by at most $\beta<\pi/3$, impossible.
+
+Consequently if $d\ge2$, all $d$ neighbors are singles. None is used at any other vertex of $A$ in $C$, by the common-partner rule. Charge at most one edge to $i$ and, when $d\ge2$, the excess $d-1\le2d/3$ to these singles.
+\clearpage
+
+\headword{Leaves at a common pivot.}
+Fix a diameter mate $P$ with $k\ge1$ leaves. Let $s'$ count distinct $B$ sites used on their mixed edges in $C$. Each is a single at $P$, so no such site occurs at another pivot or in the preceding count. The leaves lie on a circle of radius $D$ at $P$ in an arc of width at most $\pi/3$, since all pairwise distances are at most $D$. Each leaf has at most one later leaf at distance $m$ on this arc. There are therefore at most $k-1$ edges between the leaves.
+
+The mixed edges join points on the concentric circles of radii $D$ and one. Their unsigned angular offset $\varphi$ satisfies
+\[
+        2D(1-\cos\varphi)=m^2-(D-1)^2 .
+\]
+For a fixed vertex, at most two points on the other circle have this angular offset, so each mixed degree is at most two. Also $\varphi\to0$ uniformly, so we may lift the leaf arc, extended by $\varphi$ at each end, to an interval of width less than $\pi$ containing all the used unit sites. If $\varphi>0$, each step along a mixed edge changes angle by $\pm\varphi$. A reversal returns to the previous vertex on the same circle. A simple cycle would therefore have to move monotonically around the lifted interval, which is impossible. For $\varphi=0$ the graph is a matching. This forest has at most
+\[
+                    \min(2k,2s',k+s'-1)
+\]
+edges, including when $s'=0$. After charging one per leaf, the total excess in this group is at most
+\[
+               \min(2k,2s',k+s'-1)-1
+                  \le \tfrac43(k-1)+\tfrac23s'.
+\]
+For $s'\le k-1$ use $2s'$, for $s'=k$ use $k+s'-1$, and for $s'\ge k+1$ use $2k$.
+
+\headword{Summing.}
+Each single is used at most once in this accounting, even when it occurs on two mixed edges. Summing over the pivots and nonleaves, then using Lemma~\ref{lem:deficit}, yields
+\[
+          C\le a+\tfrac43 L+\tfrac23 S\le a+\tfrac23 F.
+\]
+This proves~\eqref{eq:budget}. Substitution of $F=3h-2N$ now gives
+\[
+       3M\le9n-6h+2(3h-2N)+O(\sqrt n)=9n-4N+O(\sqrt n).
+\]
+Together with the construction this completes the proof of Theorem~\ref{th:main}.\hfill$\square$
+
+\headword{What the error allows.}
+The upper estimate loses edges across tile boundaries and at exceptional tiles. The lower estimate loses contacts along the boundary of the lattice patch. Even the matching leading coefficients do not determine the optimal order or sign of the error in $T(n)-9n/7$.
+\clearpage
+\sect{Sources and verification}
+This draft combines the two arguments below. The proofs here contain the repository-specific steps in full. The cited classical inputs are the upper bounds of Vesztergombi for the second-largest distance and Brass for the shortest distance with given hull size.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{.21\linewidth}p{.74\linewidth}@{}}
+\toprule
+\boldname{Part} & \boldname{Source text at a fixed revision}\\
+\midrule
+Section~\ref{sec:lower} & \repo{c74b291a60b9cd3e90e020938a0fe57f2635b8a3}{simultaneous-shortest-second-longest-nine-sevenths-1863/theorem.md}{Even rings and finite patch} (\texttt{c74b291a}). The additional third-rank calculation there is not needed here.\\[5pt]
+Section~\ref{sec:leaf} & \repo{beb10345e2bea3f4c099ffd5d5621a1a2ea37be8}{joint-shortest-second-longest-multiplicities-1872/leaf-charge.md}{The repeated-leaf deficit} (\texttt{beb10345}). Here $S,E,V$ count singles, cut endpoints and remaining doubles.\\[5pt]
+Sections~\ref{sec:price}, \ref{sec:tile}, \ref{sec:final} & \repo{beb10345e2bea3f4c099ffd5d5621a1a2ea37be8}{joint-shortest-second-longest-multiplicities-1872/theorem.md}{The weighted upper bound} (\texttt{beb10345}). All cases of the diameter gap are included.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\headword{Reproducibility.}
+The companion scripts check the lower construction's algebra and partial lattice shells, and test the upper argument's cyclic orders and leaf counts. A separate check uses step words instead of constructing crossing graphs and also tests the angular forest. These finite checks are diagnostics, not assumptions in the proofs. See the source ledger for commands, scope and file hashes.
+
+\headword{Review status.}
+The component arguments have undergone internal AI-assisted review. This is neither external peer review nor formal verification. No claim of priority is made.
+
+\begingroup\small
+\bibliographystyle{unsrt}
+\bibliography{nine-sevenths}
+\endgroup
+\end{document}
