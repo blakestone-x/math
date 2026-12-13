@@ -1,0 +1,3 @@
+# Fathom proof batch 2261
+
+An exact optimum for second-largest-distance multiplicity with a fixed strict diameter polygon and a prescribed number of extra sites, allowing the actual second length to vary. The finite monotone gap thresholds include singleton blocks and simultaneous events (including the tied hexagon). [Proof and scope](../Erdos-132-convex-lattice/fixed-diameter-polygon-variable-second-rank-optimum-2261/theorem.md). Independent audit matched the cold replay and tested 267 singleton-block configurations and the tied radical thresholds. This is an optimization theorem for the fixed-polygon model, not a rarity theorem or a resolution of the unrestricted Erdős–Pach problem.

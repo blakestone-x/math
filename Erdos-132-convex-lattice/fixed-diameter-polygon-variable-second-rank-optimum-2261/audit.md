@@ -1,0 +1,23 @@
+# Independent nonauthor review of 2261
+
+**PASS.** The optimization concerns the second length at fixed diameter and exact diameter endpoint set, not the unrestricted rank problem. I reviewed the new variable-length arguments independently, using 2255 as the supplied public fixed-length input.
+
+Digests of the reviewed files (SHA-256):
+- theorem.md cd3970eaaf6f917e21630bbb5b84e5e1cb9303f2ac30e3bc4722a20f2baceefd
+- verify.py e6d3edf649fada0a8bef6dfbea8578fd6e4cc69582e091d776f75285c49ad07c
+- replay.txt cb8e686c6a713f93ad8bbd4dbb78bbc9fb6f5718bf3d8ff3129dfa3fc2b0ec59
+- alphabetical file-content concatenation ab922f22c2f8933e30c2b31ac6cd2aac0ed3c47b206907b584d35510864537fc.
+
+## Splits and event signs
+
+Consecutive diameter mates have no other vertex in between: any such nonmate is inside the radial segment to the D-arc, so cannot be antipodal to either bracketing mate. Its disjoint diameter could not cross both bracketing spokes. For a starting cut, intervals of allowable second cuts on the linear order intersect pairwise except exactly at a vertex with both an incoming and outgoing edge. Two such vertices yield disjoint noncrossing diameters, hence the failed cuts are disjointly counted. A mate list of degree b blocks exactly b−1 cuts. This yields 2(a−E_D) eligible starting cuts. Partner uniqueness uses every old site having a mate. The segment has one split directly.
+
+For a split the extreme first-first and last-last diameter chords are forced, also for singleton blocks. The near-D perturbations preserve the respective opposite distances D, shorten the other tight distances to first order, and have squared separation D²(5−4cos θ). For P=(0,0), U=(D,0) a nontrivial facing V has positive x and positive y. The upward ray at P is thus strictly exterior to VP; the reflected downward displacement at U has the analogous sign by x_Q<D and y_Q<0. If V=U or Q=P the side is horizontal and the strict half-plane follows from the other block's side of that line. When both are singletons use opposite segment sides. Moving both slightly toward the centroid preserves all strict signs and puts both in the interior of K_D.
+
+For s>D/2 the positive radical selects the unique inward corner on the circle pair of each side whenever that corner qualifies. The cap maximum argument of 2255 therefore certifies the intended **specific split** near D. Relative closedness and openness then give the designated corners throughout the interval, including L when L>R; 2255 excludes hidden third constraints everywhere in this continuation. For a qualifying pair the two outward extensions by Δ remain in the enlarged body by triangle inequality, and remain in the designated caps by strict opposite signed distances to each side line. Thus the maximum distance there rises by at least 2Δ, proving the monotonic increment of F by at least Δ once nonnegative, not requiring monotonicity on the negative region. Continuity plus K_R singleton handles the open lower limit when needed.
+
+## Optimization and fixtures
+
+With f=0 only an actual original second distance works. For positive f, the boundary s=R is only possible for one point with R≥L. At all interior candidates the number of matched opposite pairs and ties equals the split counts, with T invariant; the fixed-length attainment theorem applies even when not every qualifying pair is used. Other lengths have zero active contribution and no ties, so are dominated by the regime strictly below D and above every threshold and L. The segment formula and equilateral triangle endpoint check. The regular line schedule's separated corner expression yields 3s²−2s cos θ−1=0 at equality; its positive root exceeds cos θ and is strictly below one. Thus prescribed equal/ordered perturbations keep the events interior.
+
+Original diagnostics matched replay.txt byte-for-byte. Independent integer-scaled sign tests in independent.py compare two nested quadratic radicals without interval rounding, isolating the rational hexagon's earlier paired and later single crossings. Reflection, not merely overlapping isolations, guarantees the identical event times. At f=4 the early tie has value 10, while L and the later tie give 9, and ordinary feasible values give 8. For a singleton block with two unit diameter spokes of opening α in (0,π/3), taking h=sin(α/2), c=cos(α/2) gives corner separation 2c sqrt(s²−1/4)−h on s≥1/(2c) and event 1/(sqrt(3)c−h). A further 267 rational half-angle choices test that event against both lower boundaries and D. These computations are diagnostic only.
