@@ -1,6 +1,6 @@
 # How many dimensions and frequencies help at a fixed budget?
 
-[33-page manuscript](paper/Heat-Transport.pdf) · [Editable source](paper/Heat-Transport.tex) · [Exact verification guide](certificate/README.md) · [Endpoint radius-count supplement](endpoint-count/README.md) · [Dated research record](../../notes/Heat-spectrum-2026-12-12.md)
+[33-page manuscript](paper/Heat-Transport.pdf) · [Editable source](paper/Heat-Transport.tex) · [Exact verification guide](certificate/README.md) · [Endpoint radius-count supplement](endpoint-count/README.md) · [Prescribed-accuracy shell complexity](shell-complexity/README.md) · [Dated research record](../../notes/Heat-spectrum-2026-12-12.md)
 
 **Research draft for independent review, 12 December 2026.** The mathematics and the internal reviews are AI-generated. The argument has not undergone external peer review or proof-assistant verification.
 
@@ -14,7 +14,7 @@ At $B=100$, Theorems 9 and 10 give strict bounds for the optimum $S_d$ and the c
 |---|---:|---:|---|---|
 | 2 | 11.0501864080701 | 11.0501864080704 | 36, 484, 2500, 2601 | 8 |
 | 3 | 11.05628760266521301 | 11.05628760266521302 | 32, 433, 2458, 2465 | 8 |
-| 4 and above | 11.05637611378641977 | 11.05637611378641978 | 32, 33, 441, 2466, 2467 | Between 6 and 10 |
+| 4 and above | 11.05637611378641977 | 11.05637611378641978 | 32, 33, 441, 2466, 2467 | Between 8 and 10 |
 
 **The plateau starting at dimension four is exact.** Relax the allowable squared radii to all positive integers. At this budget the only five active values in the relaxation are the squared lengths of $(0,4,4)$, $(1,4,4)$, $(0,0,21)$, $(0,21,45)$ and $(1,21,45)$. All fit in three horizontal coordinates. Their realizability proves equality, independently of the printed decimal precision. The [earlier enclosures](../dimension/README.md) left the gain from three to four open at this budget. The same question at $B=1000$ is separate.
 
@@ -33,7 +33,7 @@ The proof also keeps all supports and the exact plateau for $|B^2/10000-1|\le10^
 2. **Continuum bounds.** The proof checks the energy outside the polynomial approximation space and at all omitted frequencies. The lower witness need only be clamped and piecewise smooth, by approximation. The nonlinear optimum is trapped between this trial and a dual upper bound. A spectral gap excludes other radii, then a separate upper bound after each deletion proves necessity.
 3. **Dimension and driver counts.** Recheck the torus eigenfunction argument in [Shells.tex](paper/Shells.tex) and the six sumset tests in [planar.py](certificate/planar.py). A count of radii alone does not in general determine the number of drivers.
 4. **Stability.** Check [interval.tex](paper/interval.tex) against the two interval programs. The second one recomputes norms by Legendre orthogonality and uses rounded published endpoints for the comparison. Both rely on the original gap bounds.
-5. **High budgets.** Theorems 5–7 give the intermediate loss from a frequency ceiling, a simultaneous bound on the number of radii, and the limiting correction as a function of that ceiling. The [endpoint supplement](endpoint-count/README.md) closes the previously unresolved (s=O(1)) count criterion. The hard steps are localization at two walls, errors in cutting and inserting strips, and the rank estimate for a finite Fourier projection. The [separate correction analysis](../../transport-correction/README.md) has stronger numerical bounds on the unrestricted constant. The [earlier numerical trials](../heat/heat-notes.md) illustrate restricted families only.
+5. **High budgets.** Theorems 5–7 give the intermediate loss from a frequency ceiling, a simultaneous bound on the number of radii, and the limiting correction as a function of that ceiling. The [endpoint supplement](endpoint-count/README.md) closes the previously unresolved (s=O(1)) count criterion. The [shell-complexity supplement](shell-complexity/README.md) proves matching order bounds through fixed polynomial relative accuracy, an exact \(\Omega(\log^2B)\) radius obstruction and the leading-ratio threshold. The hard steps are localization at two walls, errors in cutting and inserting strips, and the rank estimates. The [separate correction analysis](../../transport-correction/README.md) has stronger numerical bounds on the unrestricted constant. The [earlier numerical trials](../heat/heat-notes.md) illustrate restricted families only.
 
 ## Replay
 

@@ -1,5 +1,14 @@
 # Math proofs
 
+### 13 December 2026 · [Prescribed-accuracy shell complexity for stochastic heat transport](notes/Shell-complexity-2026-12-13.md)
+
+**Two-sided asymptotic theorem in the periodic lattice model.** If \(n(B,\delta)\) is the least number of distinct horizontal radii needed for relative flux loss at most \(\delta\), then
+\[
+c\log B\min\{\log B,\log(1/\delta)\}
+\le n(B,\delta)\le C\log B\log(1/\delta).
+\]
+Exact optimizers require \(\Omega(\log^2B)\) radii, and asymptotically optimal shell budgets are exactly those with \(N(B)/\log B\to\infty\). A positive-Hankel rank obstruction and analytic Carathéodory compression were independently reconstructed and hostilely reviewed; all review remains internal.
+
 ### 13 December 2026 · [Seven real coordinates are necessary for the certified five-shell frame](notes/Seven-driver-lower-2026-12-13.md)
 
 **Unrestricted driver-rank theorem in its exact scope.** Every pointwise orthonormal real eigenframe on the five squared frequencies \(32,33,441,2466,2467\) of \(\mathbb T^3\) requires at least seven real coordinates. The proof has no Fourier-support-size bound and closes the larger-support gap left by the total-support enumerations. Its cofactor-completion theorem, exact lattice replay, independent reconstruction and hostile review are public. Seven-driver existence is not proved; ten suffice. Applying the result to heat transport inherits the certified \(B=100\) optimizer-to-eigenframe reduction. All review is internal; external specialist review, formal verification and priority confirmation remain pending.
