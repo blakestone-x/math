@@ -1,0 +1,1 @@
+The independent audit refers to the diagnostic `gap.py` as `independent-gap.py` in this packet. Run `python3 -IB independent-gap.py | diff -u independent-gap.txt -`. The author diagnostics are `python3 -IB verify.py | diff -u replay.txt -`. The exact mathematical prerequisites are linked in §2 of the theorem.
