@@ -1,0 +1,5 @@
+# Proof batch 1993: Every exact regular polygon of diameter endpoints
+
+The [strict even theorem](../Erdos-132-convex-lattice/regular-even-diameter-slot-closure-1993/theorem.md) resolves the formerly bounded regular-even class by an analytic slot ledger, without searching over geometric realizations. If the second-largest distance is rich, the third ranks at most n−1; extra disconnected components in a cut jump further lower the bound. The [regular-polygon corollary](../Erdos-132-convex-lattice/regular-even-diameter-slot-closure-1993/closure.md) combines the remaining scales and odd cases and supplies a square transfer. It proves two rare distances for every n≥5 where the exact diameter endpoint set is a regular polygon, without conditions on how the other sites are arranged.
+
+The [strict-case audit](../Erdos-132-convex-lattice/regular-even-diameter-slot-closure-1993/audit.md) and [scope and square audit](../Erdos-132-convex-lattice/regular-even-diameter-slot-closure-1993/closure-audit.md) are separate. The all-regular corollary does not assert third-rank rarity for odd polygons or solve the general conjecture.
