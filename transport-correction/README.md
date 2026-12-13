@@ -2,7 +2,7 @@
 
 **12 December 2026 · AI-generated proof supplement for independent review**
 
-[Original model](../stochastic-wall-transport/paper/Heat-Transport.pdf) · [Limit proof](../transport-extensions/asymptotics/limit.md) · [Degree-five update](degree5/README.md) · [Optimal weight proof](weight.md) · [Review and next steps](../notes/Heat-correction-2026-12-12.md) · [Unit compact-interior theorem](unit-interior-gap/README.md) · [Three-halves improvement](three-halves-interior-gap/README.md)
+[Original model](../stochastic-wall-transport/paper/Heat-Transport.pdf) · [Limit proof](../transport-extensions/asymptotics/limit.md) · [Degree-five update](degree5/README.md) · [Optimal weight proof](weight.md) · [Review and next steps](../notes/Heat-correction-2026-12-12.md) · [Unit compact-interior theorem](unit-interior-gap/README.md) · [Three-halves improvement](three-halves-interior-gap/README.md) · [Coefficient-two improvement](two-interior-gap/README.md)
 
 ## Statement
 
@@ -15,12 +15,27 @@ $$
 satisfies
 
 $$
- \boxed{-2.540391220<c_*<-2.445.}
+ \boxed{-2.529060670<c_*<-2.445.}
 $$
 
 The preceding enclosure was $(-2.581853,-2.4249)$; an earlier one was $(-2.629965,-2.2595)$. The new upper endpoint comes from the degree-five construction below. The endpoints bound a limit. Substitution into the asymptotic formula at a specified finite budget requires a separate remainder estimate.
 
 The improvement uses both sides of the optimization. We change the weight in a two-wall inequality and prove the best possible lower estimate within a specified class. On the construction side we discard the first seven harmonics of a consecutive family, change each profile, adjust the energy at the center and retune the relation between the frequency cutoff and molecular floor. The gradient cost in this problem is distinct from the fixed-shape setting of [Flandoli, Lange and Nobili](https://arxiv.org/abs/2611.41078).
+
+## Coefficient-two compact-interior lower update
+
+The stronger [directed continuum certificate](two-interior-gap/README.md) proves
+
+$\nR_k(w)\ge2\int_{1/3}^{2/3}w^2\,dz\n\qquad(k\ge1\text{ real}).\n$
+
+A strict projected low branch, 24-cell continuum bridge and exact high
+multiplier argument cover every real frequency. The primary 300-digit
+directed recurrence passes all 48 endpoint matrices; a structurally
+independent explicit-Schur implementation replayed every endpoint and a
+hostile audit separately checked the worst cells with outward arithmetic.
+Conditional on correction-limit existence and physical identification, two
+independent 65,536-band calculations give $c_*>-2.529060670$. External review
+and formal verification remain pending.
 
 ## Three-halves compact-interior lower update
 
