@@ -1,0 +1,7 @@
+# Two rare distances whenever at most four sites are diameter endpoints
+
+**Corollary.** For n≥5 distinct planar points, suppose at most four points are incident to a diameter pair. Then some distance different from the diameter also occurs on at most n unordered pairs.
+
+The diameter graph on its endpoints has no isolated vertex. If it has at most two edges, use the [unique](../unique-diameter-two-rare-distances-1930/theorem.md) or [two-diameter theorem](../two-diameters-shared-vertex-1986/closure.md). If it contains a triangle, apply [the triangle theorem](../equilateral-diameter-triangle-classification-1985/theorem.md). Otherwise the only connected three-edge graphs on four endpoints are a path or a star. A cycle with four vertices is impossible, since both of its disjoint edge pairings would have to cross, whereas on four strict hull vertices only the diagonal pairing crosses. Any additional edge beyond a three-edge tree would create a triangle or such a four-cycle. The path is resolved by [the new theorem](theorem.md). For the three-leaf star a rich second-largest distance cannot give a unit cut by [the component ledger, §3](../unit-cut-diameter-component-ledger-1960/theorem.md). Use [the four-endpoint no-cut bound](../no-unit-cut-third-rank-1937/theorem.md) for n≥19 and [its finite bridge](../no-unit-cut-third-rank-1937/finite.md) below 19.
+
+The small-order imports are as specified in the linked proofs. This leaves configurations with five or more diameter endpoints and does not resolve the general conjecture.
