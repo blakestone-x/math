@@ -1,0 +1,3 @@
+# Proof batch 1981: Separated doubly missing jumps
+
+The [theorem](../Erdos-132-convex-lattice/separated-double-missing-jumps-1981/theorem.md) gives a third-largest rare distance for a pure diameter matching of at least four edges with no unit cut, when every jump is full or has both legs missing and the doubly missing jumps are separated. This includes alternating full and empty jumps. The [analytic audit](../Erdos-132-convex-lattice/separated-double-missing-jumps-1981/audit.md) and [fresh independent check](../Erdos-132-convex-lattice/separated-double-missing-jumps-1981/fresh-referee.md) apply only to the corrected final version, not the two earlier rejected drafts. The local budget diagnostics supplement the proof.

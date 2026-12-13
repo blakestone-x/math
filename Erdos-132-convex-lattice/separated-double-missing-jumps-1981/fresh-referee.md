@@ -1,0 +1,35 @@
+# Independent review of the separated-empty-jump proof, V3 §§4–6
+
+**Internal analytic PASS on theorem SHA-256**
+`7a459a754cf20f06c7370e18375b550e0cffd9976361b594d6d6ddd765d9f82c`.
+I use §§1–3 as inputs; no finding here approves another version. I read the corresponding local statements in 1899, 1926, 1932, 1963 and 1972. This is internal review, not external peer review or a formal proof.
+
+### Mark accounting
+
+The middle-target test is strict even at angular width $\pi/2$: if $W\ne Y$ is at least as far from an intermediate target as from both extremes, the direction opposite $W-Y$ lies between the two internal bisectors, both strictly inside that arc. Its scalar product with either extreme vector is positive. Expanding the squared distances gives both distances $>d$. Hence two different interior pins cannot use the same middle target at $d$.
+
+For active $U$ in the middle, the test at $T$ forces both extremes unit from $T$. They cannot both be active since that would give three active contacts. The other selected arc must be empty: a unit support of $U$ off the active polygon would force a distance $>d$ to the boundary extreme despite the no-cut condition. For a middle point of $C_T$, the test at $T$ is conditional: it applies only if $U$ is not an extreme. Then three points would lie on two distinct circles. Thus $U$ is an extreme and at a marked shared junction the same argument forces $V$ as the other. This is consistent with the active case and does not apply the unit test across the diameter.
+
+A full jump's remote junction is strictly short by the one-leg comparison, and so is the radial step by the strict convexity of the containing $d$-disk. Consequently only the nearest selected position toward the empty jump can be tight on that arc, simultaneously for all interior pins. With this position and the mate fixed, the two possible pins are more than one apart by $4d^2-1>1$, so at most one is feasible. A boundary mark and an active mark cannot both consume that arc at the same pin since each requires the other as extreme.
+
+In a reciprocal interior pair the diameter crossings and strict half-lens test confine the edge to a pair of opposite empty gaps and kill both active legs at $d$. The two support groups for the special pairs are on opposite sides of the reciprocal line, so the two sites of any candidate special lie on the same side; a junction supported on both sides cannot occur. The reciprocal endpoints are each other's only interior neighbor at $d$. All targets at the first pin belong to the opposite closed gap: a disjoint noncrossed diameter gives diagonal sum at most $d+1<d+D$. A second reciprocal pair in this same gap must follow the first in both lists, or precede it in both. In the former case its second end precedes the first pin's later extreme by the extreme's unit support at the terminal vertex (or that extreme is already the terminal vertex of the opposite gap). Thus the edge to that extreme cannot cross the second reciprocal pair, impossible. The other order is reversed. This uses no condition on additional empty jumps. Subtracting once per interior edge pays all interior marks except one per reciprocal edge.
+
+### Geometric savings
+
+An exposed boundary mark toward $X_0$ lies outside $UV$, not $P'U$: from the radial step only a side incident to $U$ can be crossed, and the sign of the tilt selects $UV$. The ray to the marked site at $U$ is beyond $UV$ and hence beyond $UP$, whereas all rays to $C_U$ are strictly on the other side of $UP$. The equal radii $UP=UW=1$ give $XP<XW$ for every selected opposite site. The two-circle test for $XQ<d$ requires $UQ=d$ and is valid even with the opposite arc empty.
+
+For $WV=d$ the auxiliary polygon with $X$ inserted has $W$ on the inner side of $UX$ by angular order. The witnesses $T,Q$ for $XV$ satisfy the exterior-comparison inequalities of 1963; so does the original pair of mates for $UV$. A failure of either inner-side assertion would imply respectively $WV<XV\le d$ or $UW<UV<1$. Thus $WX$ is strictly inside the acute angle from $WU$ to $WV$, and the short-angle scan at unit scale applies to $X$ by its enclosing $d$-disk. This rejects $WV=d$. If in addition $XW=WP'=d$, the inward-bisector calculation gives $\delta\ge r(\sqrt3-r)>p/\sqrt3$ with $r=TW\in[D-1,1]$, by testing the two endpoints. This rejects a full receipt.
+
+At a marked $X_0$, the $d$-center lies inward of $UV$ since the short arc bulges outward, and $Z_0$ lies farther inward on that same line. Thus $X_0Z_0>d$. For the equal-leg trapezoid, squaring $A_1-H=d-B_1$ via $A_1^2-H^2=(\delta-p)/2+y^2/4$ and $(d-B_1)(d+B_1)=y^2/4$ gives exactly $\delta-p=y^2(H-B_1)/(d+B_1)$. As $H^2-B_1^2=x(2y-x)/4$, one has $p-\delta<xy/4=(p+\delta)/4$, hence $\delta>3p/5>p/\sqrt3$. The marked-junction prohibition on receipts for two tight legs follows.
+
+### Local ledger
+
+When a receipt and a boundary mark coexist, an ordinary adjacency can only use opposite singles and must include the marked single by nearest-position uniqueness. Its partner loses both flanks. With two marked singles both lose both flanks. With a marked junction and a marked single, the other junction is absent, the single loses both flanks and the nearest-position comparison excludes adjacency. These pay the ordinary account including any assigned receipt. A single active mark leaves no opposite population and no receipt.
+
+A special with both junctions selected excludes marks there and any ordinary adjacency, leaving a spare. If only $X_0$ is selected, each participating end has both arcs populated and no adjacency. For $b=2$, if $X_0$ is marked there is no receipt; otherwise the participating marked singles still lose both flanks. This leaves the required spare separately for each special.
+
+The delicate $b=1$ case only needs one spare when there are two specials. With $X_0$ unmarked, use the end corresponding to the one tight leg: for $TV=d$ this is $T,U$, where a marked $U$-single loses the remote $P'$ flank by opposite occupancy and the $V$ flank by the two-circle test at $T$; for $UQ=d$ use $Q,V$. No such two-circle saving is assumed at the other end. With $X_0$ marked use the uncharged end instead: its marked single loses the remote flank by opposite occupancy and the other by the scan past $X_0$ independently of where $X_0$ is charged. This distinction is necessary.
+
+With neither junction selected a special only needs a spare for $b=2$. A single populated arc with a mark has no receipt and loses its near flank by the two-circle test at its closest position, leaving at most one ordinary charge and at least one single. With both populated, all marked singles lose both flanks and the presence of a receipt removes adjacency by §3; either way the spare holds. The empty jumps have disjoint endpoint budgets even across the cyclic seam, while full receipts are assigned only once. Finally $a+s+2e+2t\le n-1$ is exactly $j\ge t+2e+1$.
+
+The accompanying arithmetic check enumerates local flags after the geometric exclusions, including both choices of payer on the single-leg boundary. It does not replace the argument.
