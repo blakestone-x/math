@@ -1,0 +1,393 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,fancyhdr,xcolor,booktabs}
+\usepackage[margin=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={An exact jump for one exceptional request in A369303}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace OEIS A369303}
+\fancyhead[R]{\color{ink}\small 13 December 2026}
+\fancyfoot[L]{\color{ink}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\head}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{4pt}}
+\newcommand{\lead}{\operatorname{lead}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\prevproof}{\href{https://github.com/blakestone-x/math/blob/main/A369303/symbolic/proof.tex}{symbolic queue proof}}
+\raggedbottom
+\begin{document}
+\head{An exact jump for one exceptional request}
+Scott R. Shannon's \href{https://oeis.org/A369303}{A369303} starts with
+$1,2$. Each new term is the least unused positive integer containing the
+decimal word of
+\[
+               10(a(n-2)\bmod 10)+\lead(a(n-1)),
+\]
+where $\lead$ gives the first digit. When the most recent term leads
+with $d$, call the last digit of the older term the \emph{selector}.
+A selector $r>0$ requests the pair $rd$ in word notation. Zero requests $d$.
+
+\sub{Theorem 1. Nine requests can share a queue}
+Start with two previous outputs, the latest leading with $d$. Below
+$X$ every positive integer containing $d$ has appeared. From $X$
+onward nothing has appeared. In $[X,E)$ suppose every number leads
+with $d$ and matches every request ending in $d$ except possibly
+$rd$, for one fixed $1\le r\le9$ with $r\ne d$.
+
+One can compute the exact state after any prescribed number of new
+outputs within this interval, or detect that it has been left. This
+takes $O(k^2)$ integer operations on $O(k)$-digit numbers, with $k$
+bounding the decimal input lengths. It uses at most $70{,}143$ individual
+greedy choices per endpoint. A binary search gives the longest valid
+prefix in $O(k^3)$ operations.
+
+The resulting state specifies the last two outputs and \emph{every}
+used position from $X$ onward. The nine grouped requests can have
+different eligibilities immediately after $E-1$.
+
+\sub{Theorem 2. The first separation in eight trials}
+For each of the eight trial starts in the project's \prevproof, the method
+evaluates the continuation until every position of the first such
+interval has appeared. Some outputs already belong to the next
+interval, where two pairs can be missing. Page seven gives their exact
+identities by a cutoff and a word test. Together the calculations
+cover $115{,}004{,}406{,}131{,}650$ greedy outputs.
+
+\textbf{The eventual leading-8 bit is open.} The eight calculations
+cover initial segments of the decision trials. They leave the later
+parts, including the changes of leading digit, unevaluated.
+
+\newpage
+\head{Two ordered lists and a moving bound}
+For analysis, extend the rule on all $x\ge X$ by keeping the leading
+digit fixed at $d$ and letting every selector except $r$ take the first
+unused number. Call such a selector ordinary. The exceptional selector
+takes the first unused $rd$ match. This virtual rule agrees with the
+true rule until it first leaves $[X,E)$.
+
+List the matches and the misses separately, each in increasing order.
+Call these lists tapes $1$ and $0$. Each choice takes the first unused
+entry of its tape. Let $m_t$ be the number taken from tape 1 in the
+first $t$ choices. Tape 0 has supplied $t-m_t$. Let $L(i),U(j)$
+count entries ending in $r$ within the first $i,j$ places on the
+respective tapes.
+
+\sub{The lag of two}
+Write $e_t,f_t$ for the indicators that the penultimate and last
+outputs end in $r$. Put $A=e_0+f_0$ and let $c_t$ be $A$ plus
+the number of ordinary choices taking a match through time $t$.
+These choices will be called contacts. Counting the exceptional
+selectors used so far gives
+\[
+ e_t+f_t=c_t-F_t(m_t),\qquad
+ F_t(m)=m-L(m)-U(t-m).                                      \tag{1}
+\]
+Indeed $m_t-(c_t-A)$ counts those selectors. All final digits so
+far, including the initial two, supply selectors with the last two
+still pending.
+
+Let $h_t$ be the number of matches in $[X,X+t)$. Then $m_t\ge h_t$.
+To see this, each exceptional choice increases $m_t$ by one. At
+equality, the used set is exactly $[X,X+t)$, so an ordinary choice
+takes $X+t$. With strict inequality, an ordinary choice takes a miss
+below $X+t$. These facts give the inequality by induction, and only
+equality permits contact.
+
+\sub{The score}
+The score $D_t=F_t(h_t)$ counts matches in $[X,X+t)$ and subtracts
+all numbers there ending in $r$. Its running bound is $M_t=\max(A,D_0,\ldots,D_t)$. Then
+\[
+                      M_t\le c_t\le M_t+2.                   \tag{2}
+\]
+The map $F_t$ is nondecreasing. Thus $c_t\ge D_t$ by (1), and
+$c_t$ never decreases. Just before contact $e_t=0$ and $m_t=h_t$,
+so $c_t=D_t+f_t\le D_t+1$. At contact $c$ increases by one.
+This proves the upper bound. In particular $D_t+1<M_t$ rules out
+contact on the next step.
+
+\newpage
+\head{How the two parities lose their initial ambiguity}
+On any interval without contacts $c_t=c$ is constant. Both pending
+selectors count toward $m$ in the next two steps according to (1).
+Thus, whenever both steps stay in this interval,
+\[
+       m_{t+2}=m_t+c-F_t(m_t)
+              =c+L(m_t)+U(t-m_t).                           \tag{3}
+\]
+We can reconstruct $m$ at its right end using just the last 24
+steps and the value of $c$.
+
+\sub{A spacing fact}
+Mark entries ending in $r$ by ones, all others by zeros.
+In a ten aligned at a multiple of ten, either every number matches or only the number
+ending in $d$ can match. As $r\ne d$, the ones on tape 1 have
+successive distances at least ten. On tape 0 every contributing
+full ten supplies a one. Consecutive ones have distances nine or ten.
+Indeed the optional missing $d$ is always on the same side of $r$.
+Truncation at $X$ preserves these statements and every ten consecutive
+entries of tape 0 include a one.
+
+\sub{Lemma. All feasible counts merge in twelve turns of (3)}
+At a given $t$, take all $0\le m\le t$ with $p=c-F_t(m)\in[0,2]$.
+These integers form an interval. Under (3), $m$ increases by $p$ and
+$n=t-m$ increases by $2-p$. The new $p$ counts the ones on the
+two pieces just traversed, so feasibility persists.
+
+Compare adjacent candidates $m,m+1$, and let $a$ be bit $m+1$ of
+tape 1 and $b$ bit $n$ of tape 0. The signed difference between their
+next match counts is $a-b$. Equal bits give agreement forever.
+For the other cases, let $p$ refer to the lower candidate.
+\begin{itemize}
+\item If $(a,b)=(0,1)$, the upper candidate has increment $p-2$,
+so $p=2$. The paths cross. For the new lower candidate both indices
+$m,n$ rise by one. The next $b$ is zero.
+\item If $(a,b)=(1,0)$, both have increment $p$. For $p=0$, the
+lower $n$ advances by two. Within five such turns a one is traversed
+on tape 0, giving agreement on the next turn or changing $p$ to one.
+For $p=2$, the next bits are both zero. For $p=1$, the next $a$ is
+zero. If the next $b$ is one the paths cross on that turn, then both
+bits are zero by spacing.
+\end{itemize}
+This uses fewer than twelve turns even with an initial crossing.
+Transitivity over the feasible interval proves the lemma.
+
+\newpage
+\head{Finding the last forced reset}
+Over a contact-free segment of at least 26 steps, reconstruct
+$m_{t-2},m_{t-1},m_t$ at the end. For each, start 24 steps earlier
+with any feasible count found by binary search in (1) and use (3).
+The true count was feasible. The two successive differences specify
+the tapes used for the last two choices. Their ranks on those tapes
+recover the actual values. On shorter segments use individual choices.
+
+\sub{An aligned ten that fixes the state}
+Write $x=M_j-D_j\ge0$ just before processing the score positions
+of an aligned ten beginning at $X+j$. Suppose the entire ten matches
+and $x\le4$. Then $c_j\le D_j+6$ while $D_{j+8}\ge D_j+7$.
+There is a contact in those first eight steps. Immediately before it
+$m=h$, and from that step to the end of the ten every choice takes
+the next consecutive value. Thus at $t=j+10$,
+\[
+  m_t=h_t,\quad (a_{\rm prev},a_{\rm last})=(X+t-2,X+t-1),
+  \quad c_t=D_t+e_t+f_t.                                    \tag{4}
+\]
+Call this a forced reset. Its test uses only the score word.
+
+\sub{A decimal tree}
+For each aligned block of $10^j$ positions, $j\ge1$, keep its score
+sum $z$, maximum prefix sum $P$ including the empty prefix, and
+largest nonnegative incoming $x$ allowing a forced reset, denoted
+by $G$ or $-1$ if there is none. The output deficit is
+$x'=\max(x,P)-z$. An aligned ten has $G=4$ if fully matched, $-1$
+otherwise. For consecutive children with summaries
+$(z,P,G),(w,Q,H)$ the combined sum and maximum are
+$z+w,\max(P,z+Q)$. Start the combined threshold at $G$ and include
+$z+H$ in its maximum if $H\ge0$ and $z+H\ge P$.
+Indeed the second child admits a reset precisely when
+$\max(x,P)-z\le H$.
+
+Only three prefix states are required. A hit persists. Otherwise the
+last prefix digit is $r$ or is different. Appending $d$ after $r$
+gives a hit. The code sums the ten actual one-digit contributions
+even after a hit, keeping the exact prefix maximum. On larger blocks
+it combines the summaries of all ten children. A partial ten can
+always be processed position by position.
+
+\newpage
+\head{Uniformly few tens need inspection}
+Find the last forced reset by computing incoming deficits and descending
+in the last child that admits one. Begin at (4), or at the original
+state if none exists. In the remaining interval, a node with
+$x>P+1$ has no contact by (2), since even its largest score measured
+from the initial level is too small. Otherwise descend to its children,
+marking an aligned ten for direct inspection when reached. At a ten
+the test uses all prefixes, possibly including an unnecessary endpoint.
+
+\sub{A finite certificate}
+Let $V(j,s,x)$ count marked tens in a complete aligned block of length
+$10^j$ and prefix state $s$, assuming $x>G$. The function is
+nonincreasing in $x$. Indeed all successive deficits are nondecreasing
+in the incoming deficit. To compute $V$, return zero if $x>P+1$,
+one for an unpruned ten, and otherwise sum over the ten children with
+their respective incoming deficits.
+
+For all 72 choices of $(d,r)$ and the three states,
+\texttt{verify.py} checks $V(j,s,G+1)\le10$ for $1\le j\le12$.
+Among these 2,592 cases, ten marked tens occur in eight cases.
+At $j=12$ it also gives
+\[
+ \min z=5583302099,\qquad \max(P-z)=3800559343,
+ \qquad \max(P-G)=10.
+\]
+In particular every aligned $10^{12}$-block has
+$z\ge5\cdot10^9$, $P-z\le4\cdot10^9$, $G\ge P-10$.
+
+\sub{An arbitrary interval}
+After the last reset, divide into complete $10^{12}$-blocks and up
+to two edge pieces. If a complete block has $x\le P+1$, its outgoing
+deficit is at most $4\cdot10^9+1$. A following complete block would
+admit a forced reset, since its $G\ge5\cdot10^9-10$. Hence only
+the last complete block can contribute marked tens.
+
+The two edges together use at most $18$ aligned blocks at each
+length $10^j$ for $1\le j\le11$, plus at most 18 individual
+positions. This also covers an interval contained in one
+$10^{12}$-block, by taking maximal aligned subblocks. A ten marked
+by the recursion satisfies its own local test independently of
+the grouping of ancestors. A pruned ancestor cannot contain such a
+ten, by the same prefix inequality. Therefore the total is at most
+$10(1+18\cdot11)=1990$ marked tens, at every length.
+
+\newpage
+\head{Cost and recovery of individual requests}
+Group the gaps between inspected tens and individual edge positions
+into contact-free segments. There are at most $1990+18+1=2009$ gaps.
+Using (3) on those of length at least 26 bounds the total number of
+individual greedy updates at an endpoint by
+\[
+                  10\cdot1990+18+25\cdot2009=70143.
+\]
+This bound is intentionally loose.
+
+\sub{Rank and selection}
+The hit count in a $10^j$-block is $z+10^{j-1}$. Its hit count
+ending in $r$ equals the hit count on the $j-1$ free digits before
+that final digit, since $r$ cannot complete $rd$. At $j=1$ use
+the prefix state directly. Complementation gives the miss statistics.
+Prefix counts and selection of a specified rank now descend a
+decimal tree with these counts, in $O(k)$ operations. Padding with
+initial zeros creates no hit.
+
+The virtual tapes have sufficient entries within $O(k)$ digits.
+At least one in each hundred positions is a hit. For misses, all
+words on $\{0,1\}$ avoid $rd$ since $r,d$ are different and nonzero.
+Taking $O(k)$ digits therefore suffices even when counting from zero
+and then subtracting the prefix preceding $X$.
+
+An interval decomposes into $O(k)$ aligned blocks by taking maximal
+ones, with at most 18 per length. After precomputing the
+three summaries per level, locating the last reset and decomposing
+the remaining interval takes at most $O(k^2)$ operations. Inspection
+below the top blocks needs only paths to marked tens and their
+siblings. Each reconstruction by (3) costs $O(k^2)$ for binary
+search and rank queries. The number of reconstructions is bounded
+independently of $k$. This proves the endpoint cost. The complexity
+statement concerns integer operations. The supplied reference program
+uses ordinary Python recursion and decimal conversion limits.
+
+\sub{Splitting the group}
+For $t\le E-X$ the virtual computation stays in the interval through $t$
+if and only if $m_t\le h_{E-X}$.
+The misses cannot run out earlier since $t-m_t\le t-h_t$.
+The predicate is monotone, so binary search finds the last valid time.
+The first $m_t$ matches and first $t-m_t$ misses are used. Every value
+up to the last consumed miss is used, since an ordinary request selected
+it. Thus that miss serves as a common cutoff for ordinary requests,
+and the last consumed match as the separate $rd$ cutoff. Use $X-1$
+for an empty tape. On the fresh region these cutoffs preserve eligibility
+of every hole after separation. Earlier frozen holes remain unchanged.
+
+\newpage
+\head{Exact restart states in all eight trials}
+Use the clean markers from page ten of the \prevproof.
+Put $B=q10^{31}$, $d=q-1$ for $q>1$ and $d=9$ for $q=1$.
+For the listed $F_d$, define
+\[
+ X=B-10^{28}+(F_d+1)10^{12},\qquad
+ E=(\lfloor X/10^{14}\rfloor+1)10^{14},\qquad W=E-X.
+\]
+The preceding outputs are $X-2,X-1$. Earlier frozen holes lack $d$.
+In $[X,E)$ all pairs except $8d$ are guaranteed by the prefix.
+In $[E,E+10^{14})$ the prefix leaves $8d$ and $sd$ unguaranteed,
+with $s=7$ for $q\le6$ and $s=5$ otherwise.
+
+\begin{center}
+\small
+\begin{tabular}{crrrrr}
+\toprule
+$q$ & $F_d$ & $W/10^{12}$ & $J$ & $K$ & $C$\\
+\midrule
+1 &1969492939597989&10&3508544200&388599514&4989589803\\
+2 &1611412131517181&18&5598643415&620095980&7960958151\\
+3 &2622421232527282&17&5380073453&595784767&7740708211\\
+4 &3633431323537383&16&5161503491&571628724&7383767553\\
+5 &4644541424347484&15&5053444212&559684162&7209064084\\
+6 &5655451525357585&14&5028728410&556941207&7178742855\\
+7 &6766461626365686&13&5026547734&556699505&7175795861\\
+8 &7677471727375787&12&5026532213&556697791&7175768875\\
+\bottomrule
+\end{tabular}
+\end{center}
+After $W-J$ outputs, $J$ values remain in $[X,E)$, all misses.
+The next request is $8d$ and takes $E+80+d$. While any of the $J$
+values remain, \emph{every} other selector takes the first remaining
+one, even $s$. Thus the virtual computation still agrees while the
+exceptional selector alone proceeds into the new region.
+
+In \texttt{splits.py} a second binary search finds the first time the
+number of misses taken reaches $W-h_W$. The search uses virtual
+endpoints and verifies at its result that the last match is below
+$E+10^{14}$. Monotonicity of the match ranks justifies every actual
+step through that result.
+
+\sub{How to restart}
+The time is $W+K$, the last two outputs are $E-2,E-1$, and all of
+$[X,E)$ has appeared. The only used values at least $E$ are exactly
+the $K$ integers in $[E,E+C]$ containing $8d$. Retain the earlier
+frozen holes. For instance at $q=8$ the true computation has a
+separate $87$ cutoff at $E+7175768875$ and no earlier obstruction
+to $57$ in this new interval. Simply merging $57$ with $87$ here
+would discard candidate identities.
+
+\newpage
+\head{Checks, boundaries and the next question}
+The original rule is from
+\href{https://github.com/oeis/oeisdata/blob/main/seq/A369/A369303.seq}{Shannon's source entry}.
+The \href{https://github.com/blakestone-x/math/blob/main/A369303/stabilization/proof.tex}{stabilization argument}
+identifies a seed-independent eventual leading-8 bit. In blocks of
+indices $[8\cdot10^k,9\cdot10^k)$ the fraction fixed tends to that bit.
+The \prevproof\ supplies the eight clean starts, their transfer to
+sufficiently late histories, and the equivalence between emptiness at
+the final stop and a bit of one. The present computation of the eight
+initial segments needs no knowledge of the earlier frozen holes beyond
+their inaccessibility to requests ending in $d$.
+
+\sub{What is verified}
+The proof of the uniform bound uses the finite arithmetic in
+\texttt{verify.py}. The separate diagnostics in \texttt{check.py}
+enumerate the allowed binary tape fragments for a pair of adjacent
+counts and compare 12,245 feasible paths. They also evaluate 216
+four-digit blocks literally, including fully matched blocks, testing
+the reset threshold and number of inspected tens against direct
+prefix sums.
+
+A separate search using literal decimal strings and a set of used
+values compares 4,032 endpoint states, including 871 after a reset
+and 1,257 using a parity jump. It also compares 864 complete used
+sets and 288 first exits. These are implementation tests. The eight
+long computations use the theorem and exact integer arithmetic.
+Their reproducible transcript is \texttt{splits.txt}.
+
+\sub{Where the method stops}
+The switch lower bound in the \prevproof\ still applies to partitions
+with a fixed order of all separate last-answer cutoffs. Here the
+common cutoff certifies occupancy. It need not equal the last answer
+to each constituent request.
+
+At the restart on page seven, some unused numbers match $sd$ but
+miss $8d$. A request for $sd$ can bypass other unused numbers.
+The argument for two ordered tapes then fails. Moreover, positions
+matching both pairs can be taken by either exceptional selector.
+The count in (1) for one pair alone does not tell us which happened.
+
+The next question is to advance from the eight explicit states until
+the exceptional requests first exchange their order, retaining the
+intersection of the two sets of matches. Even at $q=8$ the covered
+segment is a very small part of the trial. Neither a conclusion about
+the bit nor a lower bound on the complexity of the full decision follows.
+These results are proof proposals for review without formal verification.
+\end{document}

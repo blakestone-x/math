@@ -1,5 +1,13 @@
 # Open problems and next proof attempts
 
+## Checkpoint 14 · strongest unfinished leads
+
+The [tenth-term tail](Greedy-Bh/tenth/tail/README.md) is exact from 23,324. Classify the 23,152 orders from 172 through 23,323 and decide whether any contains a further three-copy skip. For the [Shankar hierarchy](Shankar-lattice-words/log-concavity/deeper/README.md), determine whether the next sharp exponent is the \(O_{11}\) edge limit.
+
+The [filtered derangement theorem](Derangement-limits/transcendental/d-finite/equation/profile/compact/README.md) determines minimum span for every polynomial filter. Determine the minimum coefficient degree at that span when \(H\nmid R\). The [tree-tie count](Tree-transmission/ties/arithmetic/effective/windows/count/README.md) is finite but enormous; derive an explicit last-order bound or eliminate all remaining candidates.
+
+For [A369303](A369303/groups/README.md), track the first cutoff exchange between requests 57 and 87 while retaining candidates eligible for both. For [Erdős #614](Erdos-614-fifteen-vertices/twelve-cycles/README.md), prove a positive fraction of twelve-cycles violates the distinct-neighbor pattern; any fixed \(\varepsilon>0\) improves the \(11/20\) coefficient by \(\varepsilon/144\).
+
 ## Checkpoint 13 · strongest unfinished leads
 
 The [optimal recurrence frontier](Derangement-limits/transcendental/d-finite/equation/profile/README.md) is complete. Compress or accelerate evaluation of its primitive span-70, degree-603 recurrence without losing optimality. The [tenth greedy gap](Greedy-Bh/tenth/README.md) has sharp universal collision multiplicity three; decide whether any order above 21 needs three copies, then derive the exact tenth-term quasipolynomial.

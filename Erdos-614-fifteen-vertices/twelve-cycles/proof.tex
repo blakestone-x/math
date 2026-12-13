@@ -1,0 +1,333 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[margin=.95in,headheight=16pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{sea}{HTML}{00635D}
+\definecolor{ink}{HTML}{132F44}
+\definecolor{pale}{HTML}{E9F4F2}
+\hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Twelve-cycle completions and global endpoints},pdfauthor={Blake Stone math project with OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Extremal graph theory}\enspace / \enspace Erd\H{o}s 614}
+\fancyhead[R]{\color{ink}\small 13 December 2026}
+\fancyfoot[L]{\small\color{ink}Blake Stone math project\enspace /\enspace AI-assisted proof proposal}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[2]{\par{\color{sea}\small\textsc{#1}}\par{\color{ink}\LARGE\bfseries #2\par}}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\large\bfseries #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\raggedbottom
+\newcommand{\dd}{\mathrm{d}}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\loss}{\mathcal L}
+\newcommand{\U}{\mathcal U}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\nb}{\mathsf P}
+\newcommand{\fr}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\cross}{J_{\times}}
+\begin{document}
+\head{Erd\H{o}s 614 \enspace / \enspace Fifteen vertices}{Twelve-cycle completions and global endpoints}
+
+In \href{https://www.erdosproblems.com/614}{Erd\H{o}s Problem 614}, $f(n,13)$ minimizes the edges on $n$ vertices when every fifteen vertices induce maximum degree at least thirteen \cite{frs}. On such a set complementary degrees sum to fourteen. Thus $g(n)=\binom n2-f(n,13)$ maximizes the edges of an \emph{admissible} graph, one with no fifteen-vertex subgraph of minimum degree at least two \cite{mt}. Graphs are simple and undirected.
+
+\sub{A finite counting theorem}
+Take an admissible graph of girth at least seven, of order $n$ and mean degree $d\ge(n/2)^{1/5}$. Work in its split graph $H$ defined on the next page. For each ordered four-edge path $a$, let $t(a)$ count simple twelve-cycles containing it. Each cycle gives one continuation in the prescribed direction.
+
+\boxtext{\textbf{Theorem 1.} Uniformly as $n\to\infty$,
+\[
+ \sum_a |t(a)-d^3|=O(nd^{13/2}),\qquad
+ \# C_{12}(H)=nd^7/24+O(nd^{13/2}).
+\]
+If the type-two ten-cycle count $C_2$ approaches its upper limit $nd^4/4$ in ratio, almost every twelve-cycle meets twelve distinct type-two ten-cycles on its twelve four-edge arcs. Every five-edge arc of such a twelve-cycle is unique between its ends.}
+
+\sub{How far endpoint consistency can go}
+A pair is heavy if it has at least three five-edge paths, using the cleanliness convention of Section 01. A type-two ten-cycle has exactly two heavy opposite pairs.
+
+\boxtext{\textbf{Theorem 2.} There are connected countably infinite $d$-regular admissible bipartite graphs of girth ten, transitive on each side, with $d\to\infty$. At \emph{every} vertex $x$,
+\[
+ \frac{\#\{\text{type-two ten-cycles through }x\}}{10d(d-1)^3}\longrightarrow\frac14 .
+\]
+The neighbor maps are global bijections between the sides. Yet every radius-six ball has at least $(1-o(1))d^6$ vertices, and every finite subgraph has mean degree at most $d^{7/8}$.}
+
+The normalization averages to $C_2/P_4$ in finite regular graphs with $P_4$ ordered four-edge paths. Theorem 2 obstructs arguments valid also for these infinite graphs. Theorem 1 gives a way to distinguish the finite regime. The limsup linear interval $[2/5,11/20]$ in \cite{lin,clip} remains open. This is an AI-assisted proof proposal.
+
+\newpage
+\head{01 \enspace / \enspace Finite graphs}{The endpoint matrix}
+
+Split each original vertex into copies, partitioning its incident edges into blocks of $L=\lceil4d\rceil$ and at most one smaller nonempty block. Keep a copy of each isolate. Each edge lifts once. In the resulting graph $H$ write $N$ for its order, $D_x$ for degrees and $A$ for adjacency. Check forbidden subgraphs on the original labels. A four-edge path is clean if on no eight-cycle in $H$. For a longer path or ten-cycle require every four-edge subpath to be clean. Count only clean five-edge paths, called branches, in testing heaviness. Let $C_j$ count clean ten-cycles with $j$ heavy opposite pairs.
+
+\lead{Inputs} Sections 02--06 of \cite{lin} give
+\[
+ d=(n/2)^{1/5}+O(1),\quad N=n+O(n/d),\quad
+ \sum_x(D_x-d)^2=O(nd).
+\]
+They give $O(nd^2)$ eight-cycles, $O(nd^3)$ nonclean ordered five-edge paths, $O(nd^3)$ nonclean ten-cycles and $O(d)$ five-edge paths between any two copies. The total number of ten-cycles is $O(nd^4)$ by the arc count there or \cite{arc}, Section 01. These estimates precede the present argument.
+
+Let $\nb_j(x,y)$ count ordered simple paths of length $j$ from $x$ to $y$, and $P_j$ be its entry sum. For $1\le j\le 7$, the entry sum of $A^j$ is $nd^j+O(nd^{j-1/2})$. Indeed the difference of successive totals after multiplying the earlier by $d$ is bounded by $L^{j-1}\sum_x|D_x-d|=O(nd^{j-1/2})$. For $j\le6$ a walk without immediate reversals is simple by girth. So $P_j$ has this same estimate by allowing $O(nd^{j-1})$ reversals.
+
+\lead{Approximate incidence} Let $B$ be the zero-one adjacency matrix of pairs covered by branches. With $\|\cdot\|_1$ the entrywise sum of absolute values and $\|\cdot\|_{\rm F}$ the Frobenius norm,
+\[
+ \|\nb_5-B\|_1=O(nd^4),\qquad \fr{\nb_5-B}^2=O(nd^4).
+\]
+Indeed distinct branches at fixed ends have disjoint interiors. A shared internal vertex would force agreement at an end by girth, and the remaining clean four-edge path is unique. Ordered pairs of distinct branches thus cost at most twenty per ten-cycle. These control both norms of the clean excess, using $(m-1)^2\le m(m-1)$ for $m\ge1$. The nonclean entries sum to $O(nd^3)$ and are $O(d)$ each.
+
+In particular $\fr{\nb_5}^2=O(nd^5)$, and the graph of $B$ has
+\[
+ e(B)=\tfrac12 nd^5+O(nd^{9/2})=N^2/4+O(N^2/\sqrt d).
+\]
+For the next step we need the sharper error $O(N^2/d)$ in this last display. The lower bound on five-step walks in \cite{lin}, Section 06, is $nd^5(N/n)^2\ge N^2/2$. Subtract reversals and the above excess. The matching upper bound follows from Section 05 there.
+
+\newpage
+\head{02 \enspace / \enspace Two directions}{The lower bound on the twelfth moment}
+Choose a realizing branch for each edge of $B$. A triangle gives three projected paths forming a forbidden fifteen-cycle unless two of them intersect beyond their prescribed join. The paths project simply by girth and the unique lift of each edge. The three corner labels are distinct since each two are joined by a projected path. There are $O(nd^9)$ exceptional pairs of paths. Choose the first in $O(nd^5)$ ways and the second from their prescribed join with one specified step landing at one of the first path's labels. That step has at most one choice and each other step at most $L$. This pair determines the triangle. Hence its triangle count $T$ is $O(N^3/d)$.
+
+If $b_x$ are degrees in $B$, summing $b_x+b_y$ over its edges and bounding each union of neighborhoods by $N$ gives
+\[
+ \sum b_x^2\le Ne(B)+3T,\qquad
+ \sum (b_x-N/2)^2=O(N^3/d).
+\]
+Some vertex has degree $N/2+O(N/\sqrt d)$ and lies on $O(N^2/d)$ triangles by averaging the two nonnegative normalized costs. Its neighborhood $U$ spans $O(N^2/d)$ edges. The sum of degrees there is $N^2/4+O(N^2/\sqrt d)$ by Cauchy--Schwarz. Thus $B$ differs from the complete bipartite adjacency matrix $\cross$ across $U$ in $O(N^2/\sqrt d)$ entries.
+
+\lead{Two test vectors} We have $\|A^5-\cross\|_1=O(N^2/\sqrt d)$ by the reversal and excess bounds. Let $u$ be the normalized constant vector and $v$ the normalized vector obtained by subtracting the mean from $\mathbf1_U$. Both have entries $O(1/\sqrt N)$. Their quadratic forms on $\cross$ are $2|U|(N-|U|)/N$ and its negative. Thus
+\[
+ u^{\mathsf T}A^5u=d^5+O(d^{9/2}),\qquad
+ v^{\mathsf T}A^5v=-d^5+O(d^{9/2}).
+\]
+For a unit vector $z$, convexity of $|s|^{12/5}$ in the spectral decomposition gives $\|A^6 z\|_2^2\ge |z^{\mathsf T} A^5 z|^{12/5}$. Orthogonality now yields
+\[
+ \fr{A^6}^2\ge 2d^{12}-O(d^{23/2})=nd^7-O(nd^{13/2}).
+\]
+
+\lead{Removing reversals} Entrywise,
+\[
+ 0\le A^6-\nb_6\le O(1)(L\nb_4+L^2\nb_2+L^3 I)
+\]
+by erasing immediate reversals until none remain and reversing the operation in boundedly many position patterns. Here $\fr{\nb_4}^2=O(nd^4)$ by the eight-cycle bound since distinct four-edge paths at fixed ends have disjoint interiors. Also $\fr{\nb_2}^2=O(nd^2)$. Hence $\fr{A^6-\nb_6}=O(\sqrt n\,d^3)$. Since $\nb_6\le\nb_5 A$ entrywise and $\|A\|_{\rm op}\le L$, both sixth-step norms are $O(\sqrt n\,d^{7/2})$.
+
+\newpage
+\head{03 \enspace / \enspace Twelve-cycles}{Uniformity over all sets of arcs}
+
+The norm comparison proves $\fr{\nb_6}^2\ge nd^7-O(nd^{13/2})$. Two six-edge paths at the same ordered ends with an internal vertex in common agree at their first or last edge. Indeed either the two prefixes or the two suffixes there have total length at most six. The number of pairs agreeing at one of these edges is at most $2L\fr{\nb_5}^2=O(nd^6)$, including equal paths. The remaining pairs count simple twelve-cycles, each twenty-four times. Therefore
+\begin{equation}
+ \sum_a t(a)=24\,\# C_{12}(H)\ge nd^7-O(nd^{13/2}). \label{low}
+\end{equation}
+
+\lead{One-sided control} For $a=(x,\ldots,y)$ follow its continuation three more steps to $z$. Put $R=\nb_5-B\ge0$. The final five steps back to $x$ give at most $1+R(z,x)$ choices. Hence
+\[
+ t(a)\le (A^3\mathbf1)_y+\sum_z A^3(y,z) R(z,x).
+\]
+Summed over all ordered arcs, the second term is at most
+\[
+ \sum_{x,z} A^7(x,z)R(z,x)
+ \ \le\ \fr{A^7}\fr R
+ \ =\ O(nd^{13/2}),
+\]
+using $\fr{A^7}\le L\fr{A^6}$ and Section 01. This pairing of a seven-step walk with the five-step excess keeps the estimate uniform even on irregular sets of arcs.
+
+For the first term use
+\[
+ (A^3-d^3 I)\mathbf1=(A^2+dA+d^2 I)(D-d\mathbf1),
+\]
+where $D$ is the degree vector. Its entrywise absolute sum is $O(nd^{5/2})$ by the variance bound and maximum column sum. Each $y$ ends at most $L^4$ arcs. We obtain
+\[
+ \sum_a(t(a)-d^3)_+=O(nd^{13/2}).
+\]
+Since $d^3P_4=nd^7+O(nd^{13/2})$, inequality \eqref{low} bounds the negative part as well. This proves the counting assertions of Theorem 1.
+
+\boxtext{For every family $\mathcal A$ of ordered four-edge paths, even one selected using all the ten-cycles in $H$,
+\[
+ \sum_{a\in\mathcal A} t(a)=d^3|\mathcal A|+O(nd^{13/2}).
+\]
+The error is absolute on this scale. It need not be small relative to the main term for a sparse family.}
+
+\newpage
+\head{04 \enspace / \enspace A finite test}{Twelve distinct neighboring ten-cycles}
+On a clean ten-cycle mark the four four-edge paths obtained from the two halves at each heavy position by trimming an end edge. Call unmarked arcs \emph{free}. By \cite{lin,arc}, two consecutive positions cannot both be heavy, and each free arc lies on only one clean ten-cycle. In brief, two six-edge complements of one four-edge arc must agree at an end, else their projections with the arc give a forbidden fifteen-set. Two clean complements then force a heavy extension there. Third branches at consecutive heavy positions would instead give two complements disagreeing at both ends.
+
+A type-two cycle has exactly two free arcs, opposite one another. Indeed number its vertices modulo ten with heavy positions $0,2$ modulo five. The free arcs start at $4,9$ going forward. Call an ordered arc \emph{good} if free on a type-two cycle and on no nonclean ten-cycle. There are $4C_2+O(nd^3)$ good arcs, allowing both directions.
+
+\lead{When all twelve arcs are good} Each five-edge segment of the twelve-cycle is unique in $H$ between its ends, even among paths of uncertain cleanliness. Its two four-edge arcs are clean, so a different five-edge path cannot share an end edge. It must therefore have disjoint interior and give a ten-cycle. This cycle would be clean by goodness, and both consecutive arcs would have to be free on it, impossible.
+
+No two of the twelve arcs can use the same ten-cycle. Otherwise they are opposite there and use all ten vertices. The two connectors on the twelve-cycle have lengths $1,3$ or $2,2$. One edge between the arcs would have to coincide with an edge of the ten-cycle by girth, producing a shared five-edge path, already excluded. In the $2,2$ case the connectors must both join opposite vertices on the ten-cycle, since the other possible endpoint pairing is adjacent. The connectors and the two unused ten-cycle edges then form a six-cycle. This is impossible in $H$.
+
+\lead{Quantitative consequence} Let $\eta$ be the fraction of twelve-cycles failing at least one of the properties just proved, including having a nongood arc. Counting all nongood arcs with multiplicity on twelve-cycles, and using both directions of any witness, gives
+\[
+ \eta\le \frac{d^3(P_4-4C_2)+O(nd^{13/2})}{2\,\# C_{12}(H)}
+ \le 12\left(1-\frac{4C_2}{nd^4}\right)+O(d^{-1/2}).
+\]
+In particular the almost-everywhere conclusion follows. If one could force $\eta\ge\epsilon-o(1)$ for a fixed $\epsilon>0$ in all split graphs under consideration, then $C_2\le(1/4-\epsilon/48)nd^4+o(nd^4)$. Section 09 of \cite{arc} would lower the linear upper coefficient from $11/20$ to $11/20-\epsilon/144$. We do not establish such an $\epsilon$.
+
+\newpage
+\head{05 \enspace / \enspace Infinite graphs}{Selecting the labeled copies}
+We now prove Theorem 2. Fix $m\ge3$ and take a finite bipartite graph $F$ from the finite graph theorem of \cite{arc}. We use only these properties. It is admissible of girth ten, all its ten-cycles have type two, all heavy multiplicities are $m$, and, writing $c$ for its number of ten-cycles and $k$ for its number of \emph{unoriented} four-edge paths on them,
+\[
+ c>0,\qquad k=(2+8/(m-1))c .
+\]
+Write $r=|E(F)|$. Constants in the construction may depend on $F$. First let $d$ tend to infinity at fixed $F$.
+
+A copy consists of a choice of positive side in $F$ and an injection of its edges into $[d-2]$. A four-edge path has an address consisting of its starting side and ordered labels, up to reversing the list. The starting side is unchanged by reversal. We claim that for $K=(4096r)^2$ we can select copies with the following three properties.
+\begin{enumerate}\setlength\itemsep{2pt}
+\item Their covered four-edge addresses are disjoint and exhaust a $1-o(1)$ fraction of all injective addresses.
+\item For any $s\le K$ distinct selected copies, with label sets $Q_i$,
+\[
+ rs-\left|\bigcup_{i=1}^s Q_i\right|\le4(s-1).
+\]
+\item For $0\le j\le4$, at most $O(d^{4-j}\log^2 d)$ selected copies contain any specified $j$ distinct labels.
+\end{enumerate}
+
+\lead{Random thinning} Use the injective addresses as vertices of a $k$-uniform hypergraph, with an edge of covered addresses for each copy. Distinct covered paths in one copy have distinct addresses, since a path's edges determine it up to reversal. There are $(d-2)_4$ vertices, using falling factorials. Each has degree $\Theta(d^{r-4})$, exactly regular by side exchange and permutations. Two distinct addresses have codegree $O(d^{r-5})$ since they must use at least five labels when co-occurring. These counts allow repeated hyperedges at this stage.
+
+Keep copies independently with probability $p=d^{4-r}\log^2 d$. With probability tending to one all degrees are $(1+o(1))$ times their common expectation $\Theta(\log^2 d)$ by binomial concentration, for example using relative error $(\log d)^{-1/4}$. Every codegree is at most ten with high probability, since its mean is $O(\log^2 d/d)$ and a union bound over $O(d^8)$ pairs applies to the eleventh factorial moment. Property 3 follows by the same concentration bound, using the $O(d^{r-j})$ initial copies for any specified set.
+
+\newpage
+\head{06 \enspace / \enspace The presentation}{Sparse overlaps and consistent endpoints}
+
+Repeated hyperedges can be suppressed without affecting near-regularity. Every edge on a ten-cycle is in a covered path. Consequently a hyperedge determines at least ten distinct labels. The number of pairs of distinct copies with identical hyperedge is $O(d^{2r-10})$, and their expected surviving count is $O(d^{-2}\log^4 d)=o(1)$.
+
+For $2\le s\le K$, an ordered list of distinct copies violating property 2 uses at most $rs-4(s-1)-1$ labels. The number of equality patterns depends only on $F,s$. Thus the expected number of surviving bad lists is
+\[
+ O\left(d^{rs-4(s-1)-1}p^s\right)=O(d^3\log^{2s} d).
+\]
+Since $K$ is fixed, with high probability only $o(d^4)$ copies are in any bad list. Apply Pippenger's matching theorem \cite[Theorem 1.1]{ay} to the thinned hypergraph \emph{before} removing bad copies. Its matching covers all but $o(d^4)$ addresses. Discard from the matching all copies in bad lists. This loses $o(d^4)$ further addresses and proves the claim.
+
+\sub{From labels to a graph}
+Use generators $a_1,\ldots,a_d$. Read label $i$ as $a_i$ from positive to negative and $a_i^{-1}$ in the opposite direction. Let $\Gamma$ be the group with as relators all simple cycle words from each selected copy. Every closed walk in a copy is trivial in $\Gamma$, by decomposing into simple cycles and reversals.
+
+On $\Gamma\times\{+,-\}$ join $(h,+)$ to $(h a_i,-)$ by an edge of label $i$ for each $i$. Retain the connected component $X$ containing $(1,+)$. Each label gives a bijection between the two sides. The unused last two generators map freely to a free group of rank two by killing all others, so alternating these labels gives infinitely many vertices. The subgroup of left translations preserving $X$ acts freely and transitively on each side. Indeed translation taking one vertex to another of the same sign preserves their component.
+
+At this point distinct labels might still lead to the same neighbor. Also, imposing all cycle relations could create unintended short cycles. We next exclude both defects, using the signs in the definition. We never assume that an entire labeled copy embeds in $X$.
+
+\newpage
+\head{07 \enspace / \enspace Dual diagrams}{A reduction with simple cycle words}
+
+For a nonempty word $w$ trivial in $\Gamma$ take a connected spherical map with one distinguished vertex reading $w$ and all ordinary vertices reading simple cycle words of selected copies, allowing both directions and any cyclic start. Read words in the same cyclic sense at each vertex. The two ends of each edge carry mutually inverse letters. Loops and parallel edges in this map are allowed.
+
+\lead{Existence} This is the planar dual form of the van Kampen lemma. To see it directly, first take the exterior word to be a product of conjugates of defining relators or their inverses freely equal to $w$. Around the distinguished vertex draw a separate sector for each factor $u v u^{-1}$. Join the letters of $v$ to an ordinary vertex reading $v^{-1}$, and pair the letters of the two copies of $u$ in nested loops around it. Inserting two adjacent inverse letters is adding a small loop. To delete two adjacent inverse letters, smooth their two edges together near the distinguished vertex, or remove their loop if already paired. Discard components missing the distinguished vertex. This permits free changes of the exterior word. For a nonempty freely trivial word one may simply pair inverse letters by a noncrossing matching.
+
+\lead{Reduction} Choose such a map minimizing the sum of ordinary degrees. No ordinary loop occurs, since a simple cycle uses distinct labels. Two adjacent ordinary vertices cannot come from the same selected copy. If they do, contract their joining edge in the planar map. The merged cyclic word is a closed walk in that copy. Indeed the two deleted letters specify the same original edge traversed oppositely, by the injective labeling and the signs.
+
+Split this closed walk into simple cycles and two-step reversals by successively taking a shortest nonempty interval returning to a repeated vertex. A cyclically consecutive interval and its complement give a planar splitting of the merged vertex inside a small disk, with no new edge. Both words are closed walks in the copy. Smooth each two-step reversal, joining its two incident edges or deleting a component consisting of a loop. Omit empty vertices and any disconnected material away from the distinguished vertex. These operations preserve the exterior word and decrease the sum of ordinary degrees by at least two, a contradiction.
+
+\lead{A local bound} In any set of $t\le K$ ordinary vertices, list their distinct copies in order of nonincreasing occurrence counts $q_1,\ldots,q_s$. Let $h_i$ count labels of copy $i$ used in earlier copies. Then $\sum_{i\le j}h_i\le4(j-1)$ by property 2. Charge each internal edge to the later copy at its endpoint. Each label is used at most once at any vertex. Thus the internal edge count is at most
+\[
+ \sum_i q_i h_i\le 4\sum_{i=2}^s q_i=4(t-q_1)
+\]
+by summation by parts. Distinct adjacent vertices from different copies share at most four labels. In particular their edge multiplicity is at most four.
+
+\newpage
+\head{08 \enspace / \enspace Planarity}{Excluding all extra short words}
+
+Let $t$ now count all ordinary vertices. Let $I_0$ count edges joining ordinary vertices and $b$ edges from them to the distinguished vertex, where $b\le |w|$. Delete the distinguished vertex, and for separator purposes ignore parallel edges. In each piece of size $s>K$, remove a separator of at most $3\sqrt{s}$ vertices leaving two parts of size at most $2s/3$ with no edge between them \cite{lt}. Recurse on those parts. The total number removed is at most $17t/\sqrt K$. To see this, charge $3/\sqrt s$ to each vertex of the piece. Along the nested pieces containing a fixed vertex the charges sum to at most
+\[
+ \frac{3}{(1-\sqrt{2/3})\sqrt K}<\frac{17}{\sqrt K}.
+\]
+With this choice at most $t/128$ edges in the multigraph meet removed vertices, since the ordinary degree bound is $r$. The remaining pieces each have at most four times as many edges as vertices by Section 07. Thus
+\begin{equation}
+ I_0\le4t+t/128,\qquad b\ge10t-2I_0\ge127t/64. \label{sep}
+\end{equation}
+
+\lead{Short words} Suppose $w$ is cyclically reduced and $0<|w|\le12$. Inequality \eqref{sep} first gives $t\le6$. If $t=0$, the loops at the distinguished vertex give a noncrossing inverse pairing, impossible. For $t\ge1$ the local bound gives $b\ge 2t+8$, so $t\le2$.
+
+For $t=1$ any loop at the distinguished vertex has an ordinary-vertex-free side, forcing adjacent inverse letters by an innermost loop. Thus all edges are parallel between the two vertices. Their orders are opposite, so $w$ itself is a simple cycle word from a copy.
+
+For $t=2$, equality is required. Both ordinary words have length ten, there are four edges between them, and no loop at the distinguished vertex. Those four edges are consecutive at each ordinary vertex, since all edges to the distinguished vertex are drawn into one face of the graph formed by the four parallel edges. They identify a covered four-edge address in both copies. The signs force the same starting side on reading one path in reverse. This contradicts property 1 and the reduction of Section 07.
+
+\boxtext{Every nonempty cyclically reduced trivial word of length at most twelve is a simple cycle word of one selected copy. In particular length two is impossible, so the graph $X$ is simple and $d$-regular.}
+
+\newpage
+\head{09 \enspace / \enspace The graph}{Realizing the exact ten-cycle data}
+
+Every simple cycle of $X$ reads a cyclically reduced trivial word. Hence $X$ has girth at least ten. Every selected ten-cycle word starting at any vertex of the proper sign gives a simple ten-cycle, since its nonbacktracking closed walk cannot repeat a vertex by girth. The preceding classification shows there are no additional ten-cycles.
+
+\lead{Multiplicities} Fix a directed four-edge path of $X$ on a ten-cycle. Its signed address determines one selected copy by the matching, and within that copy the path is unique by injective labeling. The list of ten-cycles through this path is exactly the list through the corresponding path of the copy, read with this fixed start. Different continuations use different words. The same holds for a five-edge path on a ten-cycle by specifying its fifth edge. At girth ten distinct five-edge paths with the same ends have disjoint interiors. Thus the number of such paths is one plus the number of ten-cycles through any one of them. This proves equality of all multiplicities on these cycles with the template multiplicities. In particular every ten-cycle is of type two.
+
+\lead{Fifteen vertices} For each four-edge path on a ten-cycle, any two complementary six-edge paths agree in the first or last edge when oriented alike. This holds in the template by admissibility and girth, and transfers by the path lists. Here is the converse needed for $X$. A fifteen-vertex subgraph of minimum degree two has a shortest cycle of length $j=10,12$ or $14$. The remaining vertices form a nonempty forest. Each tree component of size $s$ gives a path between cycle attachments of length at most $s+1$, via two leaves or two neighbors of a singleton. Coincident attachments contradict girth. For $j\ge12$ this gives a shorter cycle since $16-j+j/2<j$. For $j=10$ every component needs at least four vertices. The one tree of order five must be a path, since otherwise two leaves are at distance two, giving a cycle of length at most nine. Its end attachments give a six-edge path. The shorter arc between them has even length by bipartiteness, at least four and at most five. It has length four, giving two complements disagreeing at both ends. This contradiction proves admissibility.
+
+\lead{Counting} With $M$ selected copies, $Mk=(1-o(1))(d-2)_4$. At every given vertex of either sign there are exactly $5Mc$ ten-cycles. Each template cycle has five positions of this sign, and the address and chosen first edge distinguish all readings after identifying the two directions. Therefore
+\[
+ \frac{5Mc}{10d(d-1)^3}=(1-o(1))\frac{c}{2k}
+ =\frac{1-o(1)}{4+16/(m-1)}.
+\]
+First fixing $m$ and then choosing $d$ sufficiently large for successive $m$ gives the desired limit. At either sign the number of oriented excess branches starting at a vertex is $M(3+4/m)c$ by the same path lists and \cite{arc}, Section 06. Its ratio to $d(d-1)^3$ tends to $3/2$.
+
+\newpage
+\head{10 \enspace / \enspace Size}{Radius six and the cost of a diagram}
+
+\lead{A distinction at radius six} At a fixed vertex the number of twelve-cycles is $O_F(d^4)$, since by Section 08 all come from the $M=O(d^4)$ selected copies. There are $d(d-1)^5$ six-edge paths starting there. Two different ones ending together either form a twelve-cycle or agree at an end edge. In the latter case deleting this edge gives two halves of a ten-cycle. Agreement at the last edge gives $O_F(d^5)$ pairs by choosing a ten-cycle through the start and a final step. Agreement at the first gives the same bound by choosing a first step and a ten-cycle at its endpoint. The number of distinct terminals is consequently at least $d(d-1)^5-O_F(d^5)$. We take $d$ large enough along the diagonal that this is $(1-o(1))d^6$. No graph of order $O(d^5)$ can copy even one such radius-six ball.
+
+\sub{Uniform bounds for finite subgraphs}
+We prove a stronger obstruction to extracting a finite graph by taking subsets of $X$. For a fixed length $\ell\ge1$ count all closed walks at one vertex by their words. These need not be reduced. For each such word take a minimal dual map as in Section 07. By \eqref{sep}, with $t$ ordinary vertices and $b$ edges to the distinguished vertex, $t\le64b/127$. The remaining $\ell-b$ incidences there form loops with at most $(2d)^{(\ell-b)/2}$ label and sign choices.
+
+There are at most $C_F^\ell$ underlying rooted planar maps for a constant $C_F$. Indeed the total edge count is at most $(\ell+rt)/2=O_F(\ell)$. For completeness, choose a spanning tree rooted at the distinguished vertex, with a starting corner. An ordered tree is encoded by a parenthesis contour. Around a small disk neighborhood of this tree distribute the remaining half-edges in its corners by a weak composition, with one corner for an isolated root. The remaining edges form a noncrossing pairing in the complementary disk, again encoded by parentheses. Each choice costs at most exponentially many possibilities in the edge count, including the marked start of $w$. This recovers the cyclic orders and the pairings, which suffice here.
+
+\lead{Ordering the ordinary vertices} For any order let $j_v$ be the number of edges from $v$ to earlier ordinary vertices, counting parallel edges. On reaching $v$ the labels on those edges have been determined. They must be distinct since the word at $v$ is a simple cycle in an injectively labeled copy. Property 3, using four specified labels if $j_v\ge4$, bounds the number of possible copies and cyclic readings by
+\[
+ O_F(\log^2 d)\ d^{(4-j_v)_+}.
+\]
+This is an upper bound even when some previously chosen labels are inconsistent. Once a word at every ordinary vertex is chosen, all nonloop letters at the distinguished vertex are forced.
+
+\newpage
+\head{11 \enspace / \enspace Exposure}{A saving for every finite subgraph}
+
+In a uniform random order let $s$ be the number of edges from a fixed ordinary vertex to other ordinary vertices. Write their positive multiplicities as $p_i\le4$, summing to $s$. The expected exponent at the vertex is the expectation of
+\[
+ \left(4-\sum_i p_i Z_i\right)_+ ,
+\]
+where $Z_i$ records whether that neighbor precedes the vertex. These indicators are exchangeable. The expectation is symmetric and convex in the multiplicities on $[0,4]$ with fixed sum. It is bounded above by taking as many fours as possible and at most one nonzero remainder, since these are the extreme points up to permutation. For $s=4q+a$, $0\le a<4$, the bound is
+\[
+ \frac{4}{q+1}-\frac{a}{(q+1)(q+2)}.
+\]
+Indeed the cost is zero if any full neighbor precedes the vertex. The probability of none is $1/(q+1)$, and that of only the remainder preceding is $1/((q+1)(q+2))$ when present.
+
+This piecewise linear bound is decreasing and convex as a function of $s$. Its values at zero and ten are $4$ and $7/6$. Thus by the chord on $[0,10]$ and monotonicity thereafter, a vertex with $b_v$ edges to the distinguished vertex costs at most $7/6+17b_v/60$, since $s+b_v\ge10$. Some order therefore satisfies
+\[
+ \sum_v(4-j_v)_+\le\frac76t+\frac{17}{60}b
+ \le\left(\frac76\frac{64}{127}+\frac{17}{60}\right)b
+ <\frac78 b \quad (b>0).
+\]
+For $b=0$ the sum is zero. Let $\gamma$ be the coefficient in parentheses, so $1/2<\gamma<7/8$. Taking one such order per map, Section 10 gives at most
+\[
+ (C'_F\log^2 d)^\ell\, d^{\gamma b+(\ell-b)/2}
+ \le d^{7\ell/8}
+\]
+closed walks of length $\ell$ in total at each vertex, for $d$ sufficiently large at fixed $F$. Here the first expression uses the worst $b$ in the map count, and $t\le\ell$ absorbs the label-choice factors. The choice of $d$ is uniform in $\ell$.
+
+For a finite subgraph on $p$ vertices of adjacency matrix $A_0$ and mean degree $a$, the largest eigenvalue is at least $a$ by the constant vector. For every positive integer $j$,
+\[
+ a^{2j}\le\operatorname{tr}(A_0^{2j})\le p\,d^{7(2j)/8}.
+\]
+Taking roots and sending $j$ to infinity proves Theorem 2. In particular every nonempty finite set has at least $d-d^{7/8}$ boundary edges per vertex. The graphs are nonamenable.
+
+\newpage
+\head{12 \enspace / \enspace Scope}{What the construction rules out}
+
+\lead{Rooted averaging} Choose the root uniformly from one representative of each sign in $X$. This distribution satisfies the mass-transport identity. Indeed write the two representatives as $o_i$ and the translation subgroup of Section 06 as $\Lambda$. For any nonnegative invariant function $f$ of an ordered pair of vertices,
+\[
+ \sum_{i,j}\sum_{h\in\Lambda} f(o_i,h o_j)
+ =\sum_{i,j}\sum_{h\in\Lambda} f(h^{-1}o_i,o_j).
+\]
+Freeness and transitivity on each side make these sums twice the expected totals sent and received. Thus the obstruction persists for arguments using such averaging alongside all genuine path incidences in this class of graphs. In particular there is no fixed saving on $1/4$ valid for \emph{all} unimodular regular admissible bipartite graphs of girth ten as the degree grows.
+
+\lead{Finite limitations} This does not exclude a proof using finiteness, the order of the graph, or the distribution of its twelve-cycles. Taking finite subsets loses most of the degree. Nonamenability by itself would not exclude finite quotients or approximation in distribution by finite graphs. No such approximation is asserted. The radius-six bound does exclude an exact match of that ball at order $O(d^5)$.
+
+\lead{Prior work and next question} The finite templates and the address packing idea are from \cite{arc}. That packing alone has no neighbor maps. We add sparse overlap constraints, prove the short-word classification after imposing relations, and count arbitrary closed walks. Separately, the finite estimates extend the ten-cycle and five-step analysis in \cite{lin,clip}. Can the twelve distinct type-two neighbors in Section 04 coexist around a $1-o(1)$ fraction of the $nd^7/24$ twelve-cycles at finite order? A negative answer in the quantitative form there would improve the linear interval. We claim no priority or formal verification.
+
+\begingroup\footnotesize\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{frs} R. Faudree, C. Rousseau and R. Schelp, \emph{Problems in graph theory from Memphis}, in \emph{The Mathematics of Paul Erd\H{o}s II}, pp.\ 7--26. Statement also in the \href{https://mathweb.ucsd.edu/~erdosproblems/erdos/newproblems/SparseInducedSubgraphs.html}{UCSD problem archive} and \href{https://www.erdosproblems.com/614}{T. Bloom's listing}.
+\bibitem{mt} Ma and Q. Tang, \href{https://github.com/QuanyuTang/erdos-614-turan-reduction/blob/0172ee80066af1a822f4f1cb59324348fce63bd3/erdos614_note.pdf}{Erd\H{o}s Problem 614}, Lemma 4.2 and Theorem 4.5.
+\bibitem{lin} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/0b75f9369cc8531149a7b925a4ff241bd64ee208/Erdos-614-fifteen-vertices/linear-error/proof.tex}{The linear correction for fifteen-vertex windows}, Sections 02--06.
+\bibitem{clip} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/a8fc0d2beaa279e537f4b2d7a5397c5acebe0a6c/Erdos-614-fifteen-vertices/clipped-scores/proof.tex}{Clipping tournament scores at paired prefixes}.
+\bibitem{arc} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/969d2ac827ff4fbfc3f144afca7caa620df391bc/Erdos-614-fifteen-vertices/arc-frontier/proof.tex}{A sharp arc bound for fifteen-vertex windows}, Sections 01--09.
+\bibitem{ay} N. Alon and R. Yuster, \href{https://web.math.princeton.edu/~nalon/PDFS/ayhyper2.pdf}{On a hypergraph matching problem}, Theorem 1.1 (Pippenger).
+\bibitem{lt} R. Lipton and R. Tarjan, \href{https://doi.org/10.1137/0136016}{A separator theorem for planar graphs}, \emph{SIAM J. Appl. Math.} \textbf{36} (1979), 177--189.
+\end{thebibliography}
+\endgroup
+\end{document}

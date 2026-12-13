@@ -1,0 +1,565 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={The tenth greedy term has period 324,000},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Number theory}
+\fancyhead[R]{\color{dim}\small 13 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+
+\newcommand{\g}{\gamma}
+\begin{document}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\Sset}{\{1,5,11,15,21\}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ten}{\gamma_{10}}
+\newcommand{\oneS}{\{0,4,10,14,20\}}
+\newcommand{\tr}{\mathsf T}
+\sect{Greedy $B_h$-sets \enspace / \enspace An exact eventual formula}{The tenth greedy term has period 324,000}
+
+Start at zero. For a positive integer $h$, repeatedly append the smallest
+larger integer preserving uniqueness of sums of $h$ members up to order.
+Repetition is allowed. Write $\g_j(h)$ for the $j$th positive term.
+We compute the tenth column from its first possible quasipolynomial
+onset and determine every subsequent decrease.
+
+\boxtext{\textbf{Theorem.} Put $K=23\,324$ and $S=\Sset$ modulo 30.
+For every $h\ge K$ the formula on pages 2--3 gives $\ten(h)$.
+It is a degree-nine quasipolynomial of least period $324\,000$.
+No quasipolynomial of any period agrees with the column from an earlier
+order onwards. The leading coefficient equals
+\[
+  \begin{cases}
+  239\,289\,886\,507/88\,573\,500\,000\,000, & h\bmod30\in S,\\
+  1\,075\,251\,541/379\,687\,500\,000, & h\bmod30\notin S.
+  \end{cases}
+\]}
+
+\sub{Sixteen additional classes of decreases}
+For $h\ge K$, the step from $h$ to $h+1$ decreases precisely when
+$h\bmod30\in\oneS$ or $h$ lies in one of these additional classes
+modulo $36\,000$:
+\[
+\begin{array}{rrrrrrrr}
+2394&2694&2844&5394&5694&8394&11394&24144\\
+27144&29844&30144&32694&32844&33144&35694&35844 .
+\end{array}
+\]
+All other steps increase. The least eventual sign period is $36\,000$,
+and the natural density of decreases is $6016/36\,000=188/1125$.
+In the sixteen additional classes the leading coefficients tie.
+
+\sub{How many copies are necessary?}
+A skip is an integer $\g_9(h)<x<\ten(h)$. Its cost is the least positive
+number of copies of $x$ left in a collision after cancellation. For
+$h\ge K$, the maximum cost over the gap is one on $S$ and two elsewhere.
+
+The earlier tenth-term result [G] proves an all-order upper bound of
+three and finds skips requiring three at $h=5,21$ only through order 171.
+Any further such example must now lie in $172\le h\le23\,323$.
+The formula makes no assertion about the values in that interval.
+
+\lead{Status}AI-assisted, computer-assisted proof proposal. We use the
+project's earlier weights through index nine. The new certificates use
+integer arithmetic and rational elimination. Formal verification,
+external specialist review and priority review remain pending.
+
+\newpage
+\sect{01 \enspace / \enspace Coordinates}{Nine weights and five relation matrices}
+
+Use $w=(\g_1,\ldots,\g_9)$, $W=w_9$ and $P(v)=\sum_i\max(v_i,0)$,
+$N(v)=P(-v)$. A candidate $x>W$ is forbidden precisely when
+\[
+ mx=w\cdot v,\qquad P(v)\le h,\quad N(v)\le h-m,
+ \qquad 1\le m\le h,\quad v\in\Z^9 . \tag{1}
+\]
+The old set is a $B_h$-set, so any collision uses unequal numbers of
+copies of $x$. Cancel common terms, or conversely separate the signs
+and pad with zeros [O]. In particular $mx\le hW$.
+
+\lead{Inputs from [G]}For $h\ge K$ take the $9\times8$ matrix $B(h)$
+whose first seven columns are the ninth-term paper's relations with
+a zero appended. The last column consists of that paper's eight
+digits followed by $-1$. Column $i$ therefore expresses $w_{i+1}$
+in the first $i$ weights and subtracts $w_{i+1}$.
+It follows by integral elimination from the top weight down that
+$B$ generates the kernel of $w$, since $w_1=1$. For $x=w\cdot d$,
+all vectors in (1) have the form $md+Bz$, $z\in\Z^8$.
+
+Continue the old formulas to every integer argument when constructing
+polynomials. The columns of $B$ are affine on progressions of step $T$
+in the following table. Set $A=B(h+L)-B(h)$, $C=A/L$.
+The matrix $A$ is constant in each model. Its first eight rows are
+upper triangular, its ninth row zero.
+
+\begin{center}\small
+\begin{tabular}{rllrrr}
+\toprule
+Model $j$ & $h$ modulo 30 & $T$ & $L$ & $D$ & Classes mod $L$\\
+\midrule
+0  & $0,4,10,12,16,22,28$ & 3000 & 36000 & 12 & 8400\\
+2  & $2,6,8,14,18,20,24,26$ & 3000 & 36000 & 12 & 9600\\
+3  & $3,7,9,17,19,23,27,29$ & 3000 & 36000 & 12 & 9600\\
+13 & $13,25$ & 3000 & 36000 & 12 & 2400\\
+1  & $1,5,11,15,21$ & 10800 & 162000 & 30 & 27000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{The new digit increments}
+For a step of $L$ the vector $e$ has nine entries, in increasing
+order of the weights. It is the only new table needed for the formula.
+\begin{center}\small
+\begin{tabular}{rl}
+\toprule
+$j$ & $e$\\
+\midrule
+0 & $(75,23805,9607,2420,8462,10975,10540,4959,12719)$\\
+2 & $(23805,9607,75,2420,8462,10975,10540,4959,12719)$\\
+3 & $(24438,23805,9607,2420,8462,10975,10540,4959,12719)$\\
+13 & $(24438,23805,75,2420,8462,10975,10540,4959,12719)$\\
+1 & $(140577,73871,43134,8059,15893,39659,21260,31759,47611)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proof checks these directions directly. No assumption about how
+the candidates were located enters the verification.
+
+\newpage
+\sect{02 \enspace / \enspace Formula}{Nine inequalities determine the digits}
+
+For each model enumerate every $z\in\Z^8$ with $P(v),N(v)\le L$
+for $v=e+Az$. Descend from row 8 to row 1 after charging the top
+entry $e_9$. At row $i$, with current vector $v$ and remaining
+budgets $p,n$, try every integer $k$ with $-n\le v_i+kA_{ii}\le p$.
+Add $k$ times column $i$ and charge the updated entry $i$.
+Triangularity makes this entry final. Order the results
+lexicographically by $(z_8,\ldots,z_1)$.
+
+\lead{Contacts}The check in \texttt{tenth.py} gives nine vectors in
+each model. Each has $z_8\le1$, no zero entry of $v$ and exactly
+one cost equal to $L$. Call it active. Take $s=1$ for active $P$
+and $s=-1$ for active $N$. Define $u_i=s$ if $sv_i>0$ and zero
+otherwise. The row $u$ satisfies $u\cdot v=L$.
+
+Let $M$ have the nine rows $u$. For each row prescribe
+\[
+ b_u(h)=h+1-\one_{s=-1}-u\cdot B(h)z .\tag{2}
+\]
+Suppose $w\cdot d$ avoids the collision from $d+Bz$, the prescribed
+weak signs hold and the inactive cost fits. Then $u\cdot d\ge b_u(h)$,
+since the active cost exceeds its budget by at least one.
+
+\sub{The explicit calculation}
+Set $R=DM^{-1}$. Exact elimination and multiplication verify that $R$
+is integral with entries bounded by 26 in absolute value and last row
+\[
+ g=\begin{cases}
+ (1,5,8,5,3,8,12,10,9),&j=1,\\
+ (4,2,5,1,3,2,2,3,2),&j\ne1.
+ \end{cases}
+\]
+Put $t=(-g\cdot b)\bmod D$ in $[0,D-1]$. Among all $a\in\N^9$ with
+$g\cdot a=t$, choose $a^*$ minimizing $Ra$ lexicographically from
+the last coordinate up. There are finitely many choices since $g>0$,
+and some $g_i=1$ ensures existence.
+\boxtext{\textbf{Formula.} For $h\ge K$ the tenth term equals
+\[
+             F(h)=w\cdot d^*(h),\qquad d^*(h)=R(b(h)+a^*)/D . \tag{3}
+\]}
+By $u\cdot(e+Az)=L$, one has $b(h+L)=b(h)+Me$. Thus $t,a^*$ are
+unchanged and $d^*(h+L)=d^*(h)+e$. The program checks integrality
+and $Md^*=b+a^*$ for every one of the $57\,000$ classes at its
+representative $0\le r<L$. This proves feasibility throughout.
+
+\newpage
+\sect{03 \enspace / \enspace A weighted minimum}{Why a change of digits does no harm}
+
+\lead{Size estimates}Write $B=hC+E_0$. On all 4300 classes modulo
+their respective $T$, \texttt{exclusion.py} verifies
+\[
+ \sum_{i,k}|(E_0)_{ik}|\le200,\qquad
+ |C_{ik}|\le1,\qquad C_{ii}\ge3/10\quad(i\le8).
+\]
+The error is constant on each class. Inductively
+$w_{i+1}/w_i>h/4$ for $h\ge K$. Indeed the diagonal contributes
+at least $3h/10-200$ and the at most seven previous entries each
+cost at most $(h+200)4/h$ in the ratio. Consequently
+$\sum_{i<k}w_i/w_k<1/5000$ for $k\ge2$.
+
+The program checks $0\le d_i^*\le h$, $5d_8^*\le h$, $4d_9^*>h$
+at the first $h\ge K$ on each class and the corresponding weak
+inequalities for the increments. The first eight digits contribute
+less than $W$, since their sum weighted by $w$ is at most
+$(h/5+h/5000)w_8$. In particular
+\[
+                    hW/4<F<(d_9^*+1)W .\tag{4}
+\]
+
+\sub{Minimizing the actual value}
+For every integer $y$ with $My\ge b$, put $a=My-b$. Then
+$g\cdot a\equiv t\pmod D$ since $Dy_9=g\cdot(b+a)$.
+If $v=g\cdot a>t$, then $v\ge t+D$ and
+\[
+ \frac{D}{W}w\cdot(y-d^*)\ \ge\ v-t-\frac{26}{5000}(v+t)>0 .
+\]
+Indeed $\|a\|_1\le v$, $\|a^*\|_1\le t$ and $t<D$.
+If $v=t$ and $a\ne a^*$, then the last nonzero entry of
+$R(a-a^*)$ is positive by the choice on page 3. Every entry has
+absolute value at most $52t\le1508$. The weight ratio bound again
+gives $w\cdot y>F$. We have proved
+\[
+                      My\ge b,\quad y\in\Z^9
+                      \quad\Longrightarrow\quad w\cdot y\ge F .\tag{5}
+\]
+
+\sub{A second system near a wrapped digit}
+For a candidate $x=w\cdot d<F$, it suffices to force all inequalities
+for $y=d+B\delta$ using a common $\delta$, since $w\cdot y=x$.
+The cover uses $\delta=0$ and, for $j\ne1$, one more choice.
+With $f_i$ the $i$th unit vector in $\Z^8$, this is
+$-f_1$ for $j=0,3$, $f_1-f_3$ for $j=2$, and $f_2-f_3$ for $j=13$.
+The alternate system handles digits close to their upper bounds.
+The vector $y$ need not be canonical. This is why (5) compares values
+directly.
+
+\newpage
+\sect{04 \enspace / \enspace Minimality}{Scaling every order into a common box}
+
+For $W<x<F$ use descending Euclidean division to write $x=w\cdot d$,
+with $q=d_9$ and $1\le q\le d_9^*$ by (4). For $i\le8$,
+\[
+              0\le d_i\le\left\lfloor\frac{w_{i+1}-1}{w_i}\right\rfloor
+                 \le B_{ii}.
+\]
+The last inequality for $i\le7$ is the preceding ninth-term diagonal
+bound [G]. For $i=8$ it follows from the canonical eighth-weight
+remainder in the ninth term.
+
+Fix a model, set $G=5L$ and use real variables $X_i=Gd_i/h$, $i\le8$.
+For a class $r$ modulo $T$ put
+\[
+  E_r=LB(r)-rA,\qquad
+  Q=\max\big(0,\max_{r'\bmod L}(Ld^*_9(r')-r'e_9)\big),
+\]
+where only classes in this model enter the maxima. Write
+$U(a)=\max(0,\lceil 5a/K\rceil)$. The scaled initial box starts at zero
+and ends in coordinate $i$ at $5A_{ii}+\max_r U((E_r)_{ii})$.
+
+\sub{Enclosing a rule}
+For a trial multiplicity $m$ and shift $z$ the first eight entries of
+$G(md+Bz)/h$ are $mX+5Az+5E_rz/h$, restricted to their lower
+coordinates. A safe coordinatewise enclosure for the shift is
+\[
+ l_i=5(Az)_i-\max_r U(-(E_rz)_i),\qquad
+ u_i=5(Az)_i+\max_r U((E_rz)_i).
+\]
+Use the following lower bounds for the remaining scaled budgets,
+after charging $mq-z_8$:
+\[
+ p=G-5me_9-U(mQ-Lz_8),\qquad n=G-U(L\max(m,z_8)).
+\]
+Indeed $mq-z_8\le mhe_9/L +mQ/L-z_8$. The nonnegative amount
+subtracted from $G$ in the positive budget bounds the scaled positive
+part. For the negative budget, $m+\max(0,z_8-mq)\le\max(m,z_8)$.
+
+\sub{A trial list, not an exclusion argument}
+The program \texttt{cover.cpp} tries $m=1$ in model 1, and $m=1,2$
+elsewhere. To generate shifts with $|z_i|\le10$ it uses triangular
+descent on $5A$, allowing the $i$th variable to range over
+$[0,5A_{ii}]$, with budgets $G-5me_9,G$. This heuristic may miss
+shifts. The proof accepts a box only by a validated collision or by
+forcing all nine inequalities of a single translated system.
+
+\newpage
+\sect{05 \enspace / \enspace Minimality}{Closing all five covers}
+
+On a box $a\le X\le b$, set $x'=ma+l$ and $y'=mb+u$.
+If $P(y')\le p$ and $N(x')\le n$, (1) holds on the entire box.
+If just the first inequality holds, let $t'=N(x')-n>0$.
+Where $-x'_i>t'$, every survivor satisfies
+$X_i<a_i+t'/m$. Indeed increasing this coordinate by $t'/m$
+saves at least $t'$ from the negative cost bound. Thus we may
+reduce $b_i$ to $a_i+\lceil t'/m\rceil$ if smaller. If just the
+second inequality holds, use $t'=P(y')-p$ and increase $a_i$
+to $b_i-\lceil t'/m\rceil$ where $y'_i>t'$ and the new bound
+is larger. These are outward roundings for real boxes.
+
+\lead{Contact test}For each of the nine rows on page 3 use the
+shift $z+\delta$ at $m=1$. Its top entry $q-z_8$ is nonnegative.
+On the current box use the enclosure for this shift and require
+one of the following for each row.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item The prescribed weak signs hold throughout, and the inactive
+budget fits at the worst corner. A surviving candidate must satisfy
+(2) at $y=d+B\delta$.
+\item For active $N$, the sum of $-y'_i$ over indices with row
+coefficient $-1$ exceeds $G$. That fixed linear form already exceeds
+the scaled budget even without assuming the signs.
+\end{enumerate}
+One common $\delta$ must work for all nine rows. Then (5) contradicts
+$x<F$. In particular, no collision with more than the tested number
+of copies is needed to rule out an earlier value.
+
+\sub{Exhaustive subdivision}
+After the cuts, bisect a longest side at an integer midpoint with
+both real children containing the cutting plane. Discarding shifts
+cannot certify a child. If the maximum width reaches one or the
+trial list empties, a final test must succeed or the checker aborts.
+The transcript gives the following counts.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Model & Classes mod $T$ & Trial shifts & Real boxes & Contact leaves\\
+\midrule
+0 & 700 & 31872 & 5122565 & 11581\\
+2 & 800 & 31881 & 5135847 & 12383\\
+3 & 800 & 31948 & 5600691 & 4482\\
+13 & 200 & 31952 & 8135625 & 159274\\
+1 & 1800 & 4309 & 4670063 & 4257\\
+\midrule
+Total & 4300 & 131962 & 28664791 & 191977\\
+\bottomrule
+\end{tabular}
+\end{center}
+All boxes pass. Thus every earlier candidate has a collision with
+one copy on $S$ and at most two elsewhere.
+
+\newpage
+\sect{06 \enspace / \enspace Admissibility}{Excluding every shift at the proposed term}
+
+By (4), it suffices to exclude (1) at $F$ for $m=1,2,3$.
+Here is the full procedure in \texttt{exclusion.py}, also used for
+the auxiliary points on page 8. Write $d$ for the tested digit
+vector. Along each progression of step $L$ it has increment $e$.
+For its first order $h_0\ge K$, compute
+\[
+ b'=Ld(h_0)-h_0 e,\qquad E'=LB(h_0)-h_0 A.
+\]
+These expressions are constant along the progression. The code
+verifies the following bounds, with $C_0$ the first eight rows of $C$
+and inverse norm the maximum absolute row sum:
+\[
+ 0\le d_i\le h,\qquad
+ \|b'\|_1\le250L,\qquad \sum_{i,k}|E'_{ik}|\le200L,
+ \qquad \|C_0^{-1}\|_\infty\le10 .
+\]
+
+\lead{First bound on the carries}If $v=md+Bz$ is a collision, then
+$\|v\|_\infty\le h$. The lower eight entries give
+\[
+ \|z\|_\infty\le10\left(4+200\|z\|_\infty/h\right)<45
+\]
+where the last bound follows by rearranging at $h\ge K$.
+For any valid bound $Z$ on this norm, both costs of $a=me+Az$
+are at most
+\[
+             L+\left\lfloor (250m+200Z)L/K\right\rfloor .\tag{6}
+\]
+Indeed $Lv=ha+mb'+E'z$ and either cost changes by at most the
+sum norm of the error. Starting at $Z=45$, enumerate the full set
+satisfying (6) by the descent on page 3, replacing $e$ by $me$ and
+the budget by (6). Decrease $Z$ to the largest observed norm if
+smaller, using zero for an empty set, and repeat for three passes
+in total. Every possible collision remains on the list.
+
+\sub{Exact exclusion over a progression}
+For each final $a$ choose $s=1$ or $-1$ maximizing
+$c=\sum_i\max(0,sa_i)$ and take $I=\{i:sa_i>0\}$. For every
+progression check $c\ge L$ and
+\[
+ (c-L)h_0+s\sum_{i\in I}(mb'+E'z)_i+Lm\one_{s=-1}>0 . \tag{7}
+\]
+The expression stays positive as $h$ increases on the progression.
+It is a lower bound for $L$ times the excess over the budget of
+the selected cost, independent of any sign changes. The final list
+sizes for $m=1,2,3$ are $(12,1,0)$ in each model outside $S$ and
+$(13,2,0)$ on $S$. All pass (7), proving admissibility.
+
+\newpage
+\sect{07 \enspace / \enspace Sharp multiplicity}{Why one copy fails outside the five classes}
+
+For $j\ne1$ construct a point strictly between $W$ and $F$ surviving
+every one-copy test. Use an auxiliary step $L'=27\,000$ divisible by
+$T=3000$, relation increment $A'=L'C$ and a new direction $e'$.
+Its last six entries are $(1650,5026,2634,1925,3599,9446)$.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Model & $e'_1$ & $e'_2$ & $e'_3$ & Classes mod $L'$\\
+\midrule
+0 & 23389 & 2910 & 8870 & 6300\\
+2 & 2910 & 8870 & 23389 & 7200\\
+3 & 21551 & 2910 & 8870 & 7200\\
+13 & 21551 & 2910 & 23389 & 1800\\
+\bottomrule
+\end{tabular}
+\end{center}
+The matrix $A'$ is integral. Enumerate $z$ with both costs of
+$e'+A'z$ at most $L'$. For each of the nine results use the larger
+cost, preferring $P$ in a tie, to define $s,u$ as on page 3.
+The program verifies $u\cdot(e'+A'z)=L'$ and constructs the matrix
+$M'$ of rows $u$. The matrix $18(M')^{-1}$ is checked by
+multiplication.
+
+\sub{A convenient witness}
+In these rows put
+\[
+   b'_u=h+1-\one_{s=-1}-u\cdot B(h)z+\max(0,\textstyle\sum_i u_i).
+\]
+With $f_i$ now denoting unit vectors in $\Z^9$, set
+\[
+             d'=\lfloor (M')^{-1} b'\rfloor-30 f_8+55 f_9 .
+\]
+The floor acts coordinatewise. The choice is a convenient interior
+point. Since $b'(h+L')=b'(h)+M'e'$, the digit vector has increment
+$e'$. We test the actual digits by (6)--(7) with $m=1$ and the
+auxiliary data, including the error and norm checks. There are
+13 final shifts in each model. They all pass.
+
+\lead{Location}The program checks the digit bounds $0\le d'_i\le h$
+and $4d'_9>h$. Across the distinct step sizes it bounds
+$d_9^*-he_9/L$ from below and $d'_9-he'_9/L'$ from above by their
+respective complete tables of intercepts. Since $e_9/L>e'_9/L'$,
+the comparison at $K$ proves $d_9^*-d'_9>5$ throughout.
+The lower eight entries of $d'$ contribute less than $5W$ by
+geometric summation using $w_{i+1}/w_i>h/4$. Therefore
+$W<w\cdot d'<F$. It needs two copies by page 6.
+On $S$ the gap is nonempty by (4) and one copy always suffices.
+
+\newpage
+\sect{08 \enspace / \enspace Arithmetic}{The least periods and the first valid order}
+
+\lead{Building the polynomials}Use the common step
+$P_0=\operatorname{lcm}(36\,000,162\,000)=324\,000$.
+On each class, start with $w_1=1$ and expand the relations $B$
+successively. Each multiplication uses affine factors
+$b_i+(h-r)a_i/L$ from the corresponding column at $r$ and its
+increment. Apply the same rule to (3). The program
+\texttt{arithmetic.py} scales the coefficients of $w_i$ by
+$P_0^{i-1}$ and of $F$ by $P_0^9$, so all operations are integral.
+It compares the expansion with the digit formula at the first
+$h\ge K$ of every class.
+
+\lead{Period checks}A table of length $P_0$ has least cyclic period
+dividing $P_0$. Starting at $P_0$, remove a factor $2,3,5$ as often as
+translation by the proposed divisor preserves all entries. This
+gives period 30 in degree nine and $324\,000$ for every other
+coefficient. The polynomial table is intrinsic. If another eventual
+description has period $p$, compare on the common refinement modulo
+$\operatorname{lcm}(p,P_0)$. Agreement infinitely often forces
+polynomial identity, so translation by $p$ preserves the present table.
+This proves least eventual period $P_0$.
+
+\sub{Every sign from the onset}
+Expand $F(h)-F(h+1)$ on all $P_0$ classes. Multiply by the sign of
+the leading coefficient and evaluate the descending coefficients
+by Horner's rule at $K$. Every intermediate value is strictly
+positive, so induction gives the same sign throughout $h\ge K$.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Degree of difference & Negative (increase) & Positive (decrease)\\
+\midrule
+9 & 54000 & 54000\\
+8 & 215856 & 144\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reducing the resulting sign table gives exactly the period and
+residues on page 1.
+
+\sub{Sharpness of the onset}
+At $h=23\,323$, use polynomial continuations for all older weights in
+(3). With the \emph{actual} nine weights $w$ from [G], one has
+\[
+\begin{aligned}
+ F(23\,323)&=5783611574953046269192228454607931578\\
+ &=w\cdot(-5038,-5717,-3213,-6366,337,2367,8798,2193,8236).
+\end{aligned}
+\]
+This gives (1) with $m=1$. By the common-refinement argument any
+earlier quasipolynomial must predict this same forbidden value.
+Thus the onset is sharp.\hfill$\square$
+
+\newpage
+\sect{09 \enspace / \enspace Reproducibility}{Checks, dependencies and open work}
+
+Run \texttt{python3 -B replay.py --jobs 4} here with the earlier project
+files present. The four modes also run separately using
+\texttt{--part} and one of the names below. All deterministic outputs
+are compared to stored text. The calculations require Python 3.10
+or later and a C++17 compiler.
+\begin{center}\small
+\begin{tabular}{llp{3.5in}}
+\toprule
+Mode & Transcript & Scope\\
+\midrule
+boundary & \texttt{boundary.txt} & Independent signed recursion on the two
+old three-copy examples, the old prefix targets and the onset window.\\
+arithmetic & \texttt{arithmetic.txt} & All polynomial coefficients and adjacent
+comparisons.\\
+exclusion & \texttt{exclusion.txt} & All $57\,000$ target classes and $22\,500$
+one-copy witness classes.\\
+cover & \texttt{coverage.txt} & The simultaneous minimality proof. Input
+from \texttt{emit.py}, checker in \texttt{cover.cpp}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Arithmetic safety}The Python programs use arbitrary precision.
+In the box checker $G\le810\,000$, $|z_i|\le10$, $|A_{ik}|\le L$
+and $\sum_{ik}|(E_r)_{ik}|\le200L$. Each unscaled error product
+coordinate is at most $2000L\le324\,000\,000$ in absolute value.
+Ceiling numerators use signed 64-bit arithmetic. The scaled shift
+coordinates have absolute value below $81G$, since the additional
+error is at most $\lceil2000G/K\rceil$. Each box coordinate is
+at most $2G$, so the sums of eight costs and top charges fit
+signed 32-bit arithmetic. All unresolved final boxes fail closed.
+
+\lead{What remains}The continuation already fails with one copy at
+the last pre-onset order. This leaves the actual tenth term and the
+three-copy question on $172\le h\le23\,323$. One approach is to
+reuse the surviving real boxes across finite batches, treating the
+earlier ninth-term exceptions separately. Directly identifying the
+two-copy survivor with the next term would fail at orders 5 and 21.
+
+\sub{Sources}
+{\small
+\textbf{[NO]} M. B. Nathanson and K. O'Bryant,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL27/OBryant2/obryant4.pdf}{The fourth positive element in the greedy $B_h$-set},
+J. Integer Seq. 27 (2024), Article 24.7.3, pp.~2--3. This paper
+gives the fourth term and raises higher-index growth and monotonicity.\\
+\textbf{[O]} K. O'Bryant,
+\href{https://doi.org/10.37236/12977}{Bounds for Greedy $B_h$-Sets},
+Electron. J. Combin. 32(2) (2025), P2.39, Lemma 4, equation (2).\\
+\textbf{[G]} Blake Stone math project,
+\href{https://github.com/blakestone-x/math/tree/9f8583100b2c6b633714b8f50851efe49e68fe36/Greedy-Bh}{Greedy $B_h$-sets},
+prior proof proposals. See \texttt{ninth/proof.tex}, pp.~2--5,
+\texttt{ninth/finite} for the actual ninth term at order $23\,323$,
+and \texttt{tenth/proof.tex} for the first 171 orders and all-order
+three-copy bound. This work adapts their methods and uses their
+earlier terms. Their proofs have separate replay programs.}
+\end{document}

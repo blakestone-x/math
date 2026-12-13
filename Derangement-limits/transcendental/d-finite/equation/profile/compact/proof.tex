@@ -1,0 +1,329 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,fancyhdr,xcolor,booktabs}
+\usepackage[margin=.95in,headheight=16pt,headsep=16pt,footskip=28pt]{geometry}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,
+pdftitle={Polynomial filters for five-cell derangements}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace / \enspace Permutation patterns}
+\fancyhead[R]{\color{ink}\small 13 December 2026}
+\fancyfoot[L]{\color{ink}\small AI-assisted proof proposal\enspace / \enspace External review pending}
+\fancyfoot[R]{\color{sea}\thepage}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\head}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{4pt}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\rvec}{\boldsymbol r}
+\newcommand{\uvec}{\boldsymbol u}
+\newcommand{\wvec}{\boldsymbol w}
+\newcommand{\repo}[2]{\href{https://github.com/blakestone-x/math/blob/main/Derangement-limits/transcendental/d-finite/equation/#1}{#2}}
+\newcommand{\file}[1]{\repo{profile/compact/#1}{\texttt{#1}}}
+\newcommand{\profile}{\repo{profile/proof.pdf}{recurrence profile}}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\begin{document}
+
+\head{Polynomial filters for five-cell derangements}
+Split positions and values into three consecutive intervals each, allowing empty
+intervals. Count permutations admitting the grid below, with the indicated
+monotonicity within each cell and no points in blank cells. Let $d_N$ count
+those with no fixed points.
+\[
+ \begin{array}{c|c|c}
+ &\nearrow&\\\hline
+ \searrow&\searrow&\searrow\\\hline
+ &\nearrow&
+ \end{array}
+ \qquad
+ y=D_0(z)=\sum_{N\ge0}d_N z^N,
+ \qquad (L d)_N=d_{N-1}.
+\]
+Use zero at negative indices. A recurrence is an eventual identity
+$\sum_{j=0}^s p_j(N)d_{N-j}=0$ with $p_j\in\C[N]$, not all zero.
+Translation allows the first lag to be zero. The span is the difference
+between the extreme lags. The degree is $\max_j\deg p_j$.
+
+\sub{1. The theorem}
+The \profile{} proves that $d$ has minimum span \textbf{70} and at this
+span minimum degree \textbf{603}. We exhibit an exact factorization of
+this optimal recurrence into a constant filter of degree 43 and an operator
+of span 27. It also determines the effect of every polynomial filter.
+
+Let $R$ be the primitive integer denominator, with positive leading
+coefficient, of the rational coordinate in the
+\repo{proof.pdf}{eleven-function decomposition} of $y$. Thus $R(0)=16$,
+$[z^{43}]R=288$. The 44 coefficients are listed in \file{blocks.py}.
+
+\textbf{Theorem.} For every $0\ne H\in\C[z]$, the minimum span of the
+coefficient sequence of $Hy$ is
+\[
+ \boxed{\quad 70-\deg\gcd(H,R).\quad} \tag{1}
+\]
+The greatest constant-coefficient right factor common to all recurrences
+for $d$, up to scalars, is $R(L)$. If $H\mid R$, write $h=\deg H$.
+A recurrence for $H(L)d$ of span at most $s$ and degree at most $m$ exists
+exactly when
+\[
+ s+h\ge70,\qquad m\ge10,\qquad (s+h-69)(m-9)>593. \tag{2}
+\]
+In particular $e=R(L)d$ has minimum span 27 and at that span minimum degree
+603. No polynomial filter gives a smaller span. Recovering the original
+counts takes 43 more previous values.
+
+Exact rational linear algebra proves the factorization. To extend (1)
+beyond divisors of $R$, we show that the operator on $e$ kills no
+nonzero exponential-polynomial sequence.
+
+\newpage
+\head{Eliminating the rational coordinate}
+\sub{2. A relation on the filtered sequence}
+Use $\theta=z\,d/dz$ and the blocks of the earlier system in the
+coordinates of \repo{profile/span70.py}{\texttt{span70.py}}. In a block,
+write $\theta\F=A\F$ and $y_{\rm block}=\rvec\F$. The rational block has
+$\F=1$ and $R\rvec$ polynomial of degree 43. For each of the other six
+blocks put $E_t\uvec=\theta\uvec+\uvec A-t\uvec$. Seek a common nonzero
+$q(t,z)=\sum_{a=0}^{27}q_a(t)z^a$ over $\Q(t)$ such that
+\[
+ E_t\uvec+ q(t,z)R\rvec=0 \tag{3}
+\]
+with a separate rational row $\uvec$ in each block.
+
+Indeed, clear denominators in $t$ across all blocks. Evaluating a row
+$\sum t^j u_j$ by $\sum\theta^j(u_j\F)$ kills $E_t$ by cancellation.
+Hence $\sum_a q_a(\theta)z^a Ry$ then consists only of the rational
+block's polynomial output, of degree at most 70. Taking coefficients gives
+an eventual recurrence on $e$. Dividing a polynomial in $N$ out of an
+eventual identity is valid since it has only finitely many roots.
+
+\sub{A finite ansatz}
+Take $u_i=w_i/H_i$ with $\deg w_i\le m_i$. Here $H_i=1$ except for
+$H_0=z$ in the cubic and all $H_i=4z+5$ in the period block, locally
+numbering from zero. In the period block temporarily restrict
+$\wvec=(4z+5)b+c(5,4,0,0)$, with $\deg b_i<m_i$ and $c$ scalar.
+The table gives the exact ranks used by \file{blocks.py}.
+\[
+\begin{array}{lrrrrr}
+\toprule
+\text{Block}&(m_i)&\#w\ \text{free}&\#w\ \text{restricted}&\text{rank}&\text{excess}\\
+\midrule
+\text{Radical 0}&71&72&72&73&1\\
+\text{Radical 1}&71&72&72&76&4\\
+\text{Radical 2}&71&72&72&76&4\\
+\text{Radical 3}&71&72&72&75&3\\
+\text{Cubic}&72,71&145&145&153&8\\
+\text{Periods}&73,73,72,72&294&291&298&7\\
+\bottomrule
+\end{array}
+\]
+Multiply coordinate $j$ by $H_j$. The connection becomes
+$A_{ij}H_j/H_i-\delta_{ij}\theta(H_i)/H_i$ and the input becomes
+$Rr_jH_j$. Clear the joint denominator in each block and stack every
+coefficient in $z$. For a block $[U_0+tU_1\mid V]$ the rank column
+is the \emph{integer matrix rank over $\Q$} of $[U_0\mid U_1\mid V]$
+with the stated restriction. It bounds the rank over $\Q(t)$ above.
+The excesses total 27. The stacked rank is at most the sum of these
+bounds, or 751. The 724 restricted auxiliary coefficients and 28 shared
+coefficients of $q$ give 752 unknowns. Thus a nontrivial solution exists.
+The next page proves its $q$ is nonzero.
+
+\newpage
+\head{From triangular elimination to 28 polynomials}
+\sub{3. Signed minors without a large dense solve}
+Now allow unrestricted $\wvec$, retaining the solution just proved.
+Take rows $(k,j)$ of degree $k\le m_j$ in coordinate $j$. Ordered by $k$,
+with coordinate order $(1,0)$ in the cubic and $(0,2,3,1)$ in the periods,
+their auxiliary columns give lower triangular blocks $B_i(t)$.
+The script checks every position above the diagonal is zero and each
+diagonal entry $a+bt$ has $b\ne0$ and root below 74. Thus the auxiliary
+columns are independent, and $q$ in (3) must be nonzero.
+
+Append the 27 rows specified by \texttt{EXTRA} in \file{blocks.py}.
+Their system, with auxiliary columns first, has the form
+\[
+ \begin{pmatrix}B&V\\ C&W\end{pmatrix},\qquad
+ B=\operatorname{diag}(B_1,\ldots,B_6),\quad
+ S=W-CB^{-1}V\ \text{ of size }27\times28.
+\]
+The $B_i$ have sizes $72,72,72,72,145,294$. For $0\le a\le27$ set
+\[
+ f_a(t)=(-1)^a\det(B)\det S_{\widehat a}.
+\]
+By block elimination these are signed polynomial minors of degree at most
+727, the number of auxiliary columns. The hat deletes column $a$.
+At all 728 integers $-20,-21,\ldots,-747$, the script checks invertibility
+of $B$ and $S_{\widehat 0}$. It computes $f_0$ by determinants and the
+remaining ratios by solving $S_{\widehat 0}x=-S_0$, where $S_0$ denotes
+column zero. Thus these minors give the unique direction for $q$ over
+$\Q(t)$, since the full system already has a solution.
+
+In each block with $r$ extra rows, back substitution gives the residual
+rows scaled by $\det B_i$. This is integral by the adjugate identity.
+To recover $f_0$ divide the resulting determinant by
+$\prod_i(\det B_i)^{r_i-1}$, restoring any row contents removed.
+
+\sub{Exact expansion}
+Newton interpolation determines each minor uniquely. The
+\file{expand.py} calculation gives degree 678 in all 28 entries. Their
+integer polynomial gcd $g$ has degree 75. The quotients $q_a=f_a/g$
+are all of degree 603 and have gcd one. The script verifies the products
+and the gcd. Its \file{expand.txt} transcript gives the expansion digest.
+
+The corresponding operator is $Q=\sum q_a(N)L^a$. Thus $P=Q R(L)$
+is an eventual recurrence on $d$ of span 70, primitive also in $N$
+since a common root in $N$ would force $q(N,z)R(z)$ and hence $q(N,z)$
+to vanish as polynomials in $z$. The earlier profile
+proves optimality and validity for every $N\ge71$.
+
+\newpage
+\head{The common factor and the degree frontier}
+\sub{4. Why the filter is universal}
+Work over $\C(N)$ on sequences identified when eventually equal. Rational
+coefficients have no poles sufficiently far out. The lag rule is
+$L a(N)=a(N-1)L$. For an operator written with coefficients on the left,
+the highest lag is called its order here. Orders add under multiplication,
+since the highest-lag coefficients multiply with a translation.
+
+Every eventual recurrence $A$ on $d$ has the form $BP$. In fact, successively
+subtract rational multiples of $L^jP$ to remove the highest lags of $A$.
+A nonzero remainder would give, after clearing denominators on the left,
+a polynomial-coefficient recurrence of span less than 70. This contradicts
+the \profile. Consequently $R(L)$ divides every recurrence on the right.
+
+For right division by a constant polynomial the lag variable behaves
+commutatively. In particular the quotient of a polynomial-coefficient
+recurrence by $R(L)$ again has polynomial coefficients. One can perform
+ordinary polynomial division in $L$ because the leading coefficient of
+$R$ is a nonzero constant. The calculation in \file{expand.py} gives
+\[
+ \gcd_z\bigl([t^{603}]q(t,z),[t^0]q(t,z)\bigr)=1
+ \quad\text{up to a constant}.
+\]
+This exact test over $\Q$ holds over $\C$ by B\'ezout's identity.
+No larger common constant polynomial can divide $P$. This proves
+maximality, including for rational-function coefficients in $N$.
+
+\sub{Every divisor of the filter}
+Let $H\mid R$ have degree $h$. Multiplication on the right by $H(L)$
+is a bijection from polynomial recurrences for $H(L)d$ to those for $d$.
+The reverse direction uses the universal divisor just proved.
+Each span increases by exactly $h$ since $H(0)\ne0$, and the coefficient
+degree is unchanged because the highest-degree lag polynomial is
+multiplied by $H$. Applying the earlier frontier gives (2).
+
+For arbitrary $H$, put $D=\gcd(H,R)$ and $k=\deg D$. The operator
+$Q(R/D)(L)$ annihilates $D(L)d$ and has order $70-k$ with nonzero highest
+coefficient. Thus the $\C(N)$-span of all nonnegative lags of $D(L)d$
+has dimension at most $70-k$. The first $70-k$ lags suffice by solving
+for the next one successively. Every lag of $H(L)d$ belongs to this
+space. The first $71-k$ nonnegative lags are
+therefore dependent. Clearing denominators proves the upper bound in (1).
+
+For the reverse inequality, a filter with additional roots could in
+principle remove other solutions of $Q$. The following calculation
+excludes exactly this possibility.
+
+\newpage
+\head{Why no polynomial filter does better}
+\sub{5. Exponential-polynomial sequences}
+We show that $Q$ is injective on finite sums of $\lambda^N p(N)$ with
+$\lambda\ne0$ and $p$ polynomial. Distinct exponential bases are independent
+over polynomial coefficients. Indeed $(L-\lambda^{-1})$ lowers degree for
+base $\lambda$ and preserves degree at other bases, so powers of these
+operators can isolate any one term.
+
+Put $A_i(z)=[t^{603-i}]q(t,z)$ and $\delta=z\,d/dz$. Acting on
+$\lambda^N N^v$ and dividing by $\lambda^N$, the coefficient of
+$N^{603+v-j}$ is $M_j(v,\lambda^{-1})$ where
+\[
+ M_j(v,z)=\sum_{a=0}^j {v\choose a}(-\delta)^a A_{j-a}(z).
+\]
+This is the binomial expansion of the delayed powers. Away from roots
+of $A_0$, the top coefficient is nonzero. The table gives all factors
+$u$ of $A_0$ with multiplicity $m$, up to a common scalar.
+Modulo $u$, $M_j=0$ for $j<m$ and $m! M_m=c(z)J(v)$ with $\gcd(c,u)=1$.
+\[
+\small
+\begin{array}{lcl}
+\toprule
+u(z)&m&J(v)\\
+\midrule
+z^2-3z+1&1&2v+3\\
+4z^2+3z+1&1&v+1\\
+z^2+z+1&1&2v+1\\
+z^3+z^2+3z-1&1&2v+1\\
+3z^6+14z^4-10z^3+3z^2+2z-1&1&2v+1\\
+4z-1&2&(2v+3)(v+2)\\
+z-1&2&(v+2)(2v+7)\\
+4z^2-z-1&2&(2v+1)(2v+3)\\
+z+1&4&(2v+3)(2v+5)(3v+5)(3v+7)\\
+\bottomrule
+\end{array}
+\]
+The function \texttt{symbol} in \file{expand.py} checks the product,
+squarefreeness of $\prod u$, every indicated remainder and each gcd.
+All $J(v)$ are positive for integers $v\ge0$. Hence at a root of $u$
+the leading term from a polynomial of degree $v$ survives at degree
+$603+v-m$. Lower powers cannot cancel it. This proves injectivity.
+
+\sub{Completing (1)}
+Remove an initial power of $z$ from $H$ by translating indices. Write
+$f=\deg H$ after removal. The kernel of $H(L)$ has dimension $f$ over
+$\C$, with basis $\alpha^{-N}N^j$ for each root $\alpha$ and $0\le j$
+below its multiplicity. These solutions are independent as above. Any
+$f+1$ solutions on tails are dependent by starting far enough out and
+recording $f$ consecutive values. The intersection with the kernel of
+$R(L)$ is the kernel of $D(L)$ by B\'ezout. Thus $P=Q R(L)$ maps this
+space to dimension $f-k$ by injectivity of $Q$.
+
+\newpage
+\head{Forward computation at the optimal span}
+If $A$ annihilates $H(L)d$ and has span $s$, translate so its order is $s$.
+By Section 4, $A H(L)=B P$ with $B$ of order $s+f-70$. Thus $B$ kills
+the $f-k$ independent images just found. A nonzero rational recurrence
+of order $b$ kills at most $b$ independent tails, by the same consecutive
+values argument after removing an initial lag and avoiding the finitely
+many poles and zeros of its newest coefficient. Hence
+$s+f-70\ge f-k$. This proves (1).
+
+\sub{6. Using the recurrence}
+For $N\ge71$, the \repo{profile/forward.md}{forward-solvability theorem}
+gives $16 q_0(N)\ne0$, as $P$ is the primitive optimal recurrence.
+The updates in \file{evaluate.py} are
+\[
+ e_N=-\frac{\sum_{a=1}^{27}q_a(N)e_{N-a}}{q_0(N)},\qquad
+ d_N=\frac{e_N-\sum_{j=1}^{43}R_j d_{N-j}}{16}.
+\]
+Initialize $e_{44},\ldots,e_{70}$ from $d_1,\ldots,d_{70}$ and keep
+$d_{28},\ldots,d_{70}$. These are 70 sequence values in total. The
+earlier differential method uses fewer seeds. The present optimization
+concerns shift span and degree.
+
+For $N\ge74$ every triangular pivot is nonzero and $g(74+t)$ has strictly
+positive coefficients, as verified by \file{expand.py}. Thus $f_0(N)\ne0$
+and the direct solve is valid. At $71,72,73$ we store the primitive integer
+vectors for $q_a(N)$ in \file{early.txt} and check them against the full
+expansion. The raw gcd vanishes at 71 and 72. Triangular pivots can still
+vanish at 73.
+
+\sub{Starting index and checks}
+The \repo{profile/forward.md}{earlier addendum} gives nonzero output of $P$
+at exactly $8,\ldots,70$. Since $Qe=Pd$, the filtered span-27 recurrence
+fails at every step from 27 through 70. Every polynomial relation on $e$
+of order at most 27 is a polynomial multiple of $Q$ by Section 4 and its
+primitivity. Covering every $N\ge27$ therefore costs exactly 44 additional
+degrees, giving 647. Such multiples give only zero equations at those
+44 indices.
+
+The independent \repo{compare.py}{moment expansion} agrees with all 954
+forward steps through $N=1024$, as checked by \file{verify.py}.
+The original evaluator agrees on every coefficient at four indices.
+One local comparison at $N=100$ took 1.496 seconds with the original
+solve, 0.041 seconds with triangular elimination and 0.0043 seconds with
+the expansion loaded. See \file{timing.txt} for setup times. These are
+finite tests and machine-dependent timings. For filters not dividing $R$,
+the optimal degree at the minimum span remains to be determined.
+\end{document}

@@ -1,5 +1,14 @@
 # Math proofs
 
+### 13 December 2026 · [Exact tenth-term tail, eight sharp exponents and compact recurrence filters](notes/Big-Math-Research-2026-12-13-14.md)
+
+**Four complete theorem-level results in their stated scope.** The [tenth greedy \(B_h\) term](Greedy-Bh/tenth/tail/README.md) has sharp eventual onset 23,324, least period 324,000 and exact decrease density \(188/1125\). The [restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/deeper/README.md) has eight further sharp exponents. [Polynomial filters of the derangement series](Derangement-limits/transcendental/d-finite/equation/profile/compact/README.md) have an exact minimum-span classification and a \(27\times28\) evaluator. [Tree-transmission ties](Tree-transmission/ties/arithmetic/effective/windows/count/README.md) number fewer than \(2\cdot10^{37}\) globally.
+
+- [A369303](A369303/groups/README.md): an exact grouped-request algorithm advances the eight leading-8 trials by 115,004,406,131,650 genuine outputs while preserving hole identities. The eventual bit remains unknown.
+- [Erdős #614](Erdos-614-fifteen-vertices/twelve-cycles/README.md): the split graphs contain \(nd^7/24+O(nd^{13/2})\) twelve-cycles; a positive distinct-neighbor failure fraction would improve the upper linear coefficient. No positive fraction is yet proved.
+
+Seven hostile Astra/xhigh reviews, including two independent greedy reconstructions, found no blocking error. External specialist review, formal verification and priority confirmation remain pending.
+
 ### 12 December 2026 · [Shortest derangement recurrence, three-copy tenth gaps and five sharp exponents](notes/Big-Math-Research-2026-12-12-13.md)
 
 **Three complete theorem-level answers in their stated scope.** The [five-cell derangement series](Derangement-limits/transcendental/d-finite/equation/profile/README.md) has minimum polynomial-recurrence span 70 and an exact span-degree frontier. Every skipped integer before the [tenth greedy \(B_h\) term](Greedy-Bh/tenth/README.md) needs at most three uncancelled copies, and three are necessary. The [restricted Shankar problem](Shankar-lattice-words/log-concavity/restricted/README.md) has five successive sharp normalized exponents.

@@ -1,5 +1,16 @@
 # Proof fleet scoreboard
 
+## [Tenth-term tail, deeper exponents, filtered recurrences and finite tie count · 13 December 2026](notes/Big-Math-Research-2026-12-13-14.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Greedy \(B_h\) tenth term](Greedy-Bh/tenth/tail/README.md) | Exact from sharp onset 23,324; least period 324,000; sign period 36,000; decrease density \(188/1125\). | 57,000 target rays, 22,500 witness rays, 28.7M boxes and two hostile reconstructions. Orders 172–23,323 remain open. |
+| [Restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/deeper/README.md) | Eight further sharp exponents; strict \(15/8\) after their cumulative omissions. | 60,492 finite comparisons, 117,921 positive Newton coefficients and independent 1.92M-box audit. |
+| [Polynomial-filtered derangement series](Derangement-limits/transcendental/d-finite/equation/profile/compact/README.md) | Minimum span is \(70-\deg\gcd(H,R)\); no filter beats 27. | Exact divisor/rank proof, \(27\times28\) evaluator and all 954 updates through 1024. Original \(D_0\) still has minimum span 70. |
+| [Centered-tree ties](Tree-transmission/ties/arithmetic/effective/windows/count/README.md) | At most 12 per shift/window, 24 per projected line and fewer than \(2\cdot10^{37}\) pairs globally. | Exact resultants/determinants, all 88 shifts and full prior census replay. Last order remains unknown. |
+| [A369303 grouped requests](A369303/groups/README.md) | 115,004,406,131,650 outputs evaluated with every hole identity retained. | Partial theorem and exact restart states. Leading-8 bit remains unknown. |
+| [Erdős #614, \(k=13\)](Erdos-614-fifteen-vertices/twelve-cycles/README.md) | \(C_{12}=nd^7/24+O(nd^{13/2})\); conditional coefficient gain \(\varepsilon/144\). | Partial theorem. No positive \(\varepsilon\) proved; interval remains \([2/5,11/20]\). |
+
 ## [Shortest recurrence, tenth-gap multiplicity and five sharp exponents · 12 December 2026](notes/Big-Math-Research-2026-12-12-13.md)
 
 | Question | Answer in the draft | Verification and scope |
