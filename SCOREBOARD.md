@@ -2,6 +2,17 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## [Every ninth term, sharp exponents and an order-11 equation · 12 December 2026](notes/Big-Math-Research-2026-12-12-12.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Greedy $B_h$ ninth term](Greedy-Bh/ninth/finite/README.md) | Every value and decrease; five rays plus 433 extra orders; sign onset 19,709; collision multiplicity at most two. | Corrected 80-batch coverage over 23,211 orders and two independent reviews. Referee-found rounding defect fixed before publication. |
+| [Shankar normalized exponent](Shankar-lattice-words/log-concavity/sharp/README.md) | Sharp global exponent $\log_3(64/15)$; after one equality, sharp exponent $\log_2(9245/3288)$. | Exact finite/edge certificates, thinning coupling, 4.62M-box proof and independent 4.85M-box enclosure. |
+| [Derangement equation for $D_0$](Derangement-limits/transcendental/d-finite/equation/README.md) | Minimal homogeneous differential order 11; an order-11 equation over $\mathbb Q(z)$. | Exact elimination, obstruction minors, direct counts through 50 and series through 1,024. Some recurrence has span at most 145. |
+| [Centered-tree ties](Tree-transmission/ties/arithmetic/effective/README.md) | On a quadratic relation of height $H$, $K\le2^{3300}H^{356}$. | Effective second stage; all 88 cases exact. First Schmidt step and global list remain open. |
+| [A369303 leading-8 windows](A369303/windows/README.md) | Trials below $10^{30}$ outputs; direct clean starts need above $10^{24}$. | Partial theorem and compression counterexample. Eventual bit remains unknown. |
+| [Erdős #614, $k=13$](Erdos-614-fifteen-vertices/clipped-scores/README.md) | Negative $n^{14/15}$ multiplier improved to $47/25$. | Partial theorem plus a common-middle-edge colored-triangle inequality. Linear interval remains $[2/5,11/20]$. |
+
 ## [Normalized rows, quadratic series, ninth-term structure and finite ties · 12 December 2026](notes/Big-Math-Research-2026-12-12-11.md)
 
 | Question | Answer in the draft | Verification and scope |

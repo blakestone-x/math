@@ -1,0 +1,333 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Every decrease of the ninth greedy Sidon term},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Number theory}
+\fancyhead[R]{\color{dim}\small 13 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+
+\newcommand{\g}{\gamma}
+\begin{document}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\Sset}{\{1,5,11,15,21\}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\gap}{\mathcal G}
+\sect{Greedy $B_h$-sets \enspace / \enspace Finite classification}{Every decrease of the ninth greedy term}
+
+For each positive integer $h$, start at zero and repeatedly append the least larger
+integer preserving uniqueness of sums of $h$ members up to permutation.
+Repetitions are allowed. Let $\g_j(h)$ be the $j$th positive term.
+Nathanson and O'Bryant [NO] ask, in particular, about growth in $h$.
+The earlier ninth-term paper [N] finds the first decrease and proves a
+uniform eventual law. This supplement treats $113\le h\le23\,322$ and independently rechecks the last exception at $h=23\,323$.
+
+\boxtext{\textbf{Theorem 1.} Write $S=\Sset$ modulo 30. Let $F$ be
+the degree-eight quasipolynomial in [N]. Then $\g_9(h)=F(h)$ except at the
+$7\,284$ orders in \texttt{exceptions.txt}, which gives the correct values there.
+The step from $h$ to $h+1$ decreases strictly exactly for
+\[
+  h\in\bigl(\{111,131,135,151,155\}+30\N\bigr)\cup E,
+\]
+where $E$ consists of the $433$ orders in \texttt{additional.txt}. All other
+steps increase strictly. The least $H$ from which the decrease criterion
+is simply $h\bmod30\in S$ is $19\,709$.}
+
+The extra orders lie outside $S$. The first is 127. At the last, $h=19\,708$, the
+continued formula predicts an increase of $19497878032022102804395933736$.
+In fact the left endpoint exceeds the prediction by $29912109113974356073580333318$.
+The right endpoint agrees with $F$. Hence the actual step is a decrease of $10414231081952253269184399582$.
+\begin{center}\small
+\begin{tabular}{rrr}
+\toprule
+$h$ & $\g_9(h)$ & Step to $h+1$\\
+\midrule
+111 & 218551529924845 & Decrease\\
+112 & 218279646001937 & Increase\\
+$19\,708$ & 182553362777511053866224040293027 & Decrease\\
+$19\,709$ & 182542948546429101612954855893445 & Increase\\
+$23\,323$ & 702209592521304758986104727797236 & Increase\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{The sign stabilizes before the value formula}
+Of $23\,323$ steps checked, $4\,300$ decrease and $19\,023$ increase. There are
+$21$ missing decreases on $S$ before the five progressions start. From
+$h=23\,324$ onward [N] proves the sign law and the value formula, with
+least periods 30 and $54\,000$ respectively. Thus the last extra decrease
+proves the sharp sign threshold independently of the sharp value threshold.
+
+\lead{Scope}This is a computer-assisted proof proposal. The finite
+certificates below depend on earlier term calculations. The unbounded
+conclusions also depend on [N]. External review and formal verification
+remain pending.
+
+\newpage
+\sect{01 \enspace / \enspace Collision criterion}{How many copies does rejection require?}
+
+Write $w=(\g_1,\ldots,\g_8)$, $W=w_8$, $P(v)=\sum_i\pos{v_i}$ and
+$N(v)=P(-v)$, with $\pos{t}=\max(t,0)$. A candidate $x>W$ is forbidden
+exactly when some $v\in\Z^8$ and $1\le m\le h$ satisfy
+\[
+ mx=w\cdot v,\qquad P(v)\le h,\qquad N(v)\le h-m.\tag{1}
+\]
+Indeed, cancel the common summands of two equal sums. The old $B_h$
+property forces different multiplicities of $x$. Conversely separate
+the two signs and pad with zeros [O]. Call $m$ the copy count.
+
+For the open gap $\gap_h=(W,\g_9(h))\cap\Z$, let $C(h)$ be the maximum
+over $x\in\gap_h$ of the least $m$ in (1). Put $C(1)=0$ for the empty gap.
+
+\boxtext{\textbf{Theorem 2.} At $h\ge2$ start with $C(h)=1$ on $S$ and 2
+elsewhere. Change 1 to 2 at $11,21,31,35,41,91$. Change 2 to 1 at the
+following $83$ orders.\par\smallskip
+{\small
+$2,3,4,6,7,14,17,18,22,23,24,26,27,30,37,42,49,54,55,60,70,$\\
+$86,87,88,90,96,99,100,102,108,110,112,113,115,124,129,133,136,$\\
+$143,144,146,148,149,150,152,153,156,159,160,163,166,167,175,177,$\\
+$178,184,187,189,192,197,202,204,207,208,212,214,217,219,222,223,$\\
+$226,232,237,238,243,249,267,270,280,297,327,333,358.$}\par\smallskip
+The residue law for $C$ starts sharply at 359. Among decreasing steps,
+exactly the 433 extra orders in $E$ have $C(h)=2$.}
+
+\sub{A two-copy obstruction already occurs at eight}
+At $h=8$, the old weights are $(1,9,73,333,1822,8043,28296,102042)$.
+For $x=336859<338447=\g_9(8)$,
+\[
+ 2x=w\cdot(0,0,1,-2,-2,-1,-1,7).
+\]
+Here the positive sum is 8 and the negative magnitude is 6. For a
+small independent check set $A_0=\{0\}$ and
+$A_{i+1}=\bigcup_{a\in\{0,w_1,\ldots,w_8\}}(a+A_i)$. Direct enumeration gives
+$|A_7|=6435$, $|A_8|=12870$ and
+\[
+ A_8\cap(x+A_7)=\varnothing,\qquad A_8\cap(2x+A_6)=\{714367\}.
+\]
+The signed recursion on page 5 also rules out $m=1$. This is the first order where
+$C(h)=2$. In contrast, testing an accepted candidate must allow
+every $m\le\lfloor hW/x\rfloor$, which reaches three.
+
+\lead{Proof structure}Page 3 proves the covering step. Page 4 gives
+its finite implementation. Page 5 checks the complementary lower bounds,
+including the accepted points and minimal copy counts.
+
+\newpage
+\sect{02 \enspace / \enspace Proof of coverage}{A single tight budget shrinks every digit}
+
+Fix a proposed answer $X>W$. Every $W<x<X$ has a representation
+\[
+ x=qW+\sum_{i=1}^7d_iw_i,\quad 1\le q\le Q=\left\lfloor\frac{X-1}W\right\rfloor,
+ \quad 0\le d_i\le\left\lfloor\frac{w_{i+1}-1}{w_i}\right\rfloor .
+\]
+Take successive quotients from the top down. The remaining integer is
+always below the weight just used. We allow the entire enclosing box,
+so no assertion of uniqueness is needed.
+
+\lead{Dropping the top digit}Use a shift $(v,-z)\in\Z^7\times\Z$ with
+$w\cdot(v,-z)=0$ and $z\le m$. Then $(md+v,mq-z)$ represents $mx$.
+Since $mq-z\ge0$, the two sufficient tests on lower digits are
+\[
+   P(md+v)\le p=h-mQ+z,\qquad N(md+v)\le n=h-m. \tag{2}
+\]
+A pass proves (1) simultaneously for every $1\le q\le Q$. A smaller
+$Q$ is permissible after restricting $d$ to a box with bottom $a$,
+using $Q\le\lfloor(X-1-\sum a_iw_i)/W\rfloor$ for the relevant $q$.
+Discard the box if the right side is below one.
+
+\sub{Contraction lemma}
+Suppose $a\le d\le b$ and $l\le v\le u$ componentwise. Put
+\[
+ A=\sum_i\pos{mb_i+u_i},\qquad B=\sum_i\pos{-ma_i-l_i}.
+\]
+If $A\le p$ and $B\le n$, discard the box. If only $B\le n$, put
+$t=A-p>0$. Every survivor must satisfy
+\[
+ m(b_i-d_i)<t\qquad\text{whenever }mb_i+u_i\ge t.\tag{3}
+\]
+Indeed the $i$th positive contribution falls from its upper estimate
+by at least $\min(\pos{mb_i+u_i},m(b_i-d_i))$. A fall of $t$ proves
+both tests. If only $A\le p$, interchange the two signs, replacing $t$
+by $B-n$, $mb_i+u_i$ by $-ma_i-l_i$, and $b_i-d_i$ by $d_i-a_i$.
+
+\lead{Rounding}For integral coordinates (3) permits replacing $a_i$
+by $\max(a_i,b_i-\lfloor(t-1)/m\rfloor)$. For scaled real coordinates with
+integral box endpoints use $\lceil t/m\rceil$ instead. Indeed
+$b_i-d_i<t/m$ implies $d_i>b_i-\lceil t/m\rceil$. Rounding the allowed
+distance down here could lose a point. For example, $9/4<5/2$ but
+$9/4>\lfloor5/2\rfloor$. The code uses
+the stricter premise $mb_i+u_i>t$ for the real case. Each coordinate
+test alone is necessary for survival, so all cuts may be applied together.
+
+\lead{Example}Suppose $m=2$, $A=p+5$ and $B\le n$. If the upper
+contributions in three coordinates are $4,5,9$, the last two coordinates
+must each lie within two integer steps of their upper endpoint. The
+first coordinate alone cannot supply the required fall of five. This
+test can remove large regions even when no single shift covers the
+whole box.
+
+\newpage
+\sect{03 \enspace / \enspace Certificate}{Eighty batches of exact inequalities}
+
+For $113\le h\le23\,323$, take the seven lower weights and the eighth
+term including its exceptions from [G]. The program \texttt{orders.py}
+uses the seven relations of [N], replacing the last expansion of $W$
+by ordinary quotients if it fails. Write their lower seven entries as
+columns of $B$. The checked identities are
+\[
+ (w_1,\ldots,w_7)B=(0,0,0,0,0,0,W).
+\]
+Thus for $c\in\Z^7$ take $v=Bc$ and $z=c_7$. We use only $c_7\le m$.
+The program's choice of shifts, using the five slopes from [N], need
+not be complete. Dropping a shift can only leave extra work.
+
+\sub{A shared cover before individual checks}
+Group by slope and size, isolating 30 orders whose eighth expansion
+deviates far from the predicted digits. For $G=38\,400$ scale all lower
+coordinates, shift entries and budgets in (2) by $G/h$. For each shift
+use the minimum of the rounded-down budgets, the coordinatewise minimum
+of the rounded-down shifts and maximum of the rounded-up shifts.
+Enclose every scaled digit box by rounding upper endpoints up.
+Page 3 now applies to the whole group. After contraction split a longest
+side at the integer midpoint, retaining that plane in both children.
+
+At a preset width pass the residual boxes $[a,b]$ to each order. Intersect
+$[\lceil ha/G\rceil,\lfloor hb/G\rfloor]$ with the actual digit bounds.
+Apply page 3 in integers and bisect remaining longest sides into disjoint
+integer intervals. At fixed lower digits, consider each remaining $q$
+from the top down until a shift covers it and all smaller $q$, or check
+individual points by (1). Verification permits only $m=1$ on $S$ and
+$m\le2$ elsewhere. No individual point needed the fallback in this run.
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Model & Orders & Shared boxes & Individual boxes\\
+\midrule
+0 &$5\,416$&$1\,065\,904$&$326\,447\,041$\\
+3 &$6\,190$&$3\,963\,589$&$240\,741\,169$\\
+2 &$6\,189$&$1\,127\,914$&$381\,077\,769$\\
+13 &$1\,548$&$899\,663$&$55\,544\,021$\\
+1 ($S$) &$3\,868$&$3\,724\,022$&$571\,473\,637$\\
+\midrule
+Total &$23\,211$&$10\,781\,092$&$1\,575\,283\,637$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Termination}Along each branch a split strictly decreases an integer
+width. Each discarded point has a verified collision or is outside
+the required range. This proves the claimed upper bounds on the gap.
+
+\newpage
+\sect{04 \enspace / \enspace Independent tests}{Exclusion and optimal copy counts}
+
+At weight $a=w_i$ with next lower weight $b=w_{i-1}$, residual $t$
+and remaining positive and negative budgets $p,n$, a coefficient $k$
+must lie in $[-n,p]$ and satisfy
+\[
+ -(n-\pos{-k})b\le t-ka\le(p-\pos{k})b.
+\]
+Equivalently $k$ lies between the maximum of $(t-pb)/a,(t-pb)/(a-b)$
+and the minimum of $(t+nb)/a,(t+nb)/(a-b)$, intersected with
+$[-n,p]$. Recurse for each such integer, subtracting its two costs.
+At $w_1=1$ the coefficient is forced. The Python test uses these exact
+bounds. The C++ programs use the wider interval from $-nb\le t-ka\le pb$
+with outward rounding. Both procedures are exhaustive.
+
+\sub{Checking the two sides of the minimum}
+\lead{Acceptance}At each $h\le23\,323$, \texttt{check.py} starts with
+$t=mX$, $p=h$, $n=h-m$. It excludes every $m\le\lfloor hW/X\rfloor$.
+There are $19\,319$ orders where this quotient is three. Together with
+page 4 and the first 112 rows of [N] this proves all finite values.
+
+\lead{Two copies necessary}For each of $19\,358$ orders the same test
+exhibits the need for two copies. It checks $W<x<X$, failure at $m=1$
+and success at $m=2$. For $3\,395$ orders use \texttt{witnesses.txt}.
+For the rest use the vector $U$ of the appropriate model in [N,
+\texttt{exclude.py}], giving $x=\sum w_i\lfloor hU_i/6000\rfloor$.
+
+\lead{One copy sufficient}Page 4 covers $3\,868$ orders using only one
+copy. For the remaining 96 and the empty gap, \texttt{one.cpp} uses the
+same contraction with $m=1$ and direct shifts $v'$ checked by
+$w\cdot v'=0$, $v'_8\ge-1$. The search for shifts only aids pruning.
+The program handles unresolved lower singletons by testing every
+relevant $q$ with the signed recursion. No miss occurred in $9\,976\,077$
+boxes and $381\,959$ point tests. This completes the finite copy proof.
+
+\lead{Adjoining the tail}The earlier uniform theorem [N] gives $F$,
+the sign rule and $C=1$ on $S$, $C=2$ elsewhere, for $h\ge23\,324$.
+Comparing consecutive finite values and the boundary step and checking
+the finite copy tables proves Theorems 1 and 2.
+
+\newpage
+\sect{05 \enspace / \enspace Verification record}{When admissibility determines the term}
+
+\boxtext{\textbf{Corollary.} For $h\ge342$, $F(h)$ is admissible
+if and only if $F(h)=\g_9(h)$. For $h\ge1014$, $F(h)\le\g_9(h)$.
+Both lower limits are sharp.}
+
+Use the polynomial continuation of all earlier data in evaluating $F$.
+For admissibility, use the actual eight old terms. Of the $7\,284$
+value exceptions, $7\,188$ have $\g_9>F$ and 96 have $\g_9<F$. The
+last of the latter is 1013, with deficit $142735646262933066$.
+In the former case $F$ is forbidden if $F>W$ and is not a candidate
+otherwise. At the 96 larger predictions the signed test finds exactly
+25 admissible values. The last is
+\[
+ F(341)=1695835909737541947>1695824362263239492=\g_9(341).
+\]
+The complete list is in \texttt{audit.txt}. The corollary follows with [N].
+
+\sub{Implementation and failed shortcuts}
+Run \texttt{python3 -B replay.py -{}-jobs 5} in the supplement directory.
+The program compares the outputs with \texttt{coverage.txt},
+\texttt{one.txt} and \texttt{audit.txt}. The older proofs have separate
+replays. All tests use integers. In \texttt{verify.cpp}, $|c_i|\le20$
+and relation entries are bounded by $h+1$. Scaled shifts are below
+$6\cdot10^6$ in magnitude, with products formed in 64 bits before
+division. Seven-coordinate sums fit signed 32 bits. For the supplied
+weights $W<10^{30}$ and $h<24\,000$, so the signed dot products, budgets
+times weights and recursive residuals fit signed 128 bits.
+
+A trial cap ten eighth terms above the digit prediction failed at 257.
+Optional generation uses $\lfloor0.34h\rfloor W$ as the starting estimate
+for isolated small rows, trying successively larger caps until it has
+an admissible point below one. Verification checks the table directly.
+The next question is whether rejecting a skipped tenth-term candidate
+ever requires three copies.
+
+\sub{Sources}
+{\small
+\textbf{[NO]} M. Nathanson and K. O'Bryant,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL27/OBryant2/obryant4.pdf}{The fourth positive element in the greedy $B_h$-set},
+J. Integer Seq. 27 (2024), 24.7.3, pp.~2--3.\\
+\textbf{[O]} K. O'Bryant, \href{https://doi.org/10.37236/12977}{Bounds for Greedy $B_h$-Sets},
+Electron. J. Combin. 32(2) (2025), P2.39, Lemma 4.\\
+\textbf{[G]} Blake Stone math project,
+\href{https://github.com/blakestone-x/math/tree/5a2265a1cda08f019fb394219bf983ffdb1117e8/Greedy-Bh/eighth/cutoff}{All-order eighth term},
+including the earlier batch search.\\
+\textbf{[N]} Same project,
+\href{https://github.com/blakestone-x/math/tree/5a2265a1cda08f019fb394219bf983ffdb1117e8/Greedy-Bh/ninth}{The ninth greedy term has period 54,000},
+pp.~1--8 and accompanying exact programs.}
+\end{document}

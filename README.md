@@ -2,6 +2,16 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [Every ninth term, sharp Shankar exponent and an order-11 derangement equation](notes/Big-Math-Research-2026-12-12-12.md)
+
+**Three complete answers.** The [ninth greedy term](Greedy-Bh/ninth/finite/README.md) is determined at every order, with every decrease classified. The [sharp normalized Shankar exponent](Shankar-lattice-words/log-concavity/sharp/README.md) is exactly $\log_3(64/15)$. The [derangement series $D_0$](Derangement-limits/transcendental/d-finite/equation/README.md) has minimal homogeneous differential order 11.
+
+- [Tree ties](Tree-transmission/ties/arithmetic/effective/README.md): the second ineffective step is replaced by $K\le2^{3300}H^{356}$ on every quadratic relation; the first step remains ineffective.
+- [A369303](A369303/windows/README.md): trials shrink below $10^{30}$ outputs, while genuine clean starts require more than $10^{24}$; the leading-8 bit remains unknown.
+- [Erdős #614](Erdos-614-fifteen-vertices/clipped-scores/README.md): the negative $n^{14/15}$ multiplier improves to $47/25=1.88$, and a common-middle-edge colored-triangle constraint is proved.
+
+A hostile referee caught an inward-rounding defect in the first greedy finite proof. The corrected outward-ceiling code was rerun over all 23,211 orders and independently reviewed twice before publication. External specialist review, formal verification and priority confirmation remain pending.
+
 ### 12 December 2026 · [Normalized log-concavity, quadratic derangements, ninth-term structure and finite tree ties](notes/Big-Math-Research-2026-12-12-11.md)
 
 **Four complete theorem-level results in their stated scope.** The normalized Shankar rows are strictly log-concave at every multiplicity. Every fixed-$k$ series $D_k$ for $k\ge4$ in the five-cell permutation class is explicitly quadratic and irrational. The ninth greedy term has sharp eventual onset $23{,}324$, least period $54{,}000$ and first decrease $111\to112$. The centered-tree/unit-arm-tripod tie set is finite, with sharp gap exponent $1/2$.

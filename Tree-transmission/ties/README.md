@@ -1,5 +1,7 @@
 # Unit-arm ties with the centered double-leaf tree
 
+**[Effective bounds on quadratic relations](arithmetic/effective/README.md).** A tie on a degree-two relation of height $H$ has $K\le2^{3300}H^{356}$. This settles every relation of height at most $2^{36}$; the first covering step remains ineffective.
+
 **[Arithmetic finiteness and sharp gap](arithmetic/README.md).** Only finitely many ties exist, and the smallest nonzero gap has sharp exponent $1/2$ in each parity. An exact sieve finds only 27 and 86 through $2^{32768}$; effectivity of the last tie remains open.
 
 12 December 2026 · AI-assisted proof proposal for independent review

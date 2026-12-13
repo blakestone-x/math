@@ -1,0 +1,315 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[margin=.95in,headheight=16pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{sea}{HTML}{00635D}
+\definecolor{ink}{HTML}{132F44}
+\definecolor{pale}{HTML}{E9F4F2}
+\hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Clipping tournament scores at paired prefixes},pdfauthor={Blake Stone math project with OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Extremal graph theory}\enspace / \enspace Erd\H{o}s 614}
+\fancyhead[R]{\color{ink}\small 13 December 2026}
+\fancyfoot[L]{\small\color{ink}Blake Stone math project\enspace /\enspace AI-assisted proof proposal}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[2]{\par{\color{sea}\small\textsc{#1}}\par{\color{ink}\LARGE\bfseries #2\par}}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\large\bfseries #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\raggedbottom
+\newcommand{\dd}{\mathrm{d}}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\loss}{\mathcal L}
+\newcommand{\U}{\mathcal U}
+\newcommand{\ds}{\displaystyle}
+\begin{document}
+\head{Erd\H{o}s 614 \enspace / \enspace Fifteen vertices}{Clipping tournament scores at paired prefixes}
+
+For \href{https://www.erdosproblems.com/614}{Erd\H{o}s Problem 614}, $f(n,k)$ minimizes the number of edges of a graph on $n$ vertices in which every $k+2$ vertices induce maximum degree at least $k$. Put $g(n)=\binom n2-f(n,13)$. On fifteen vertices complementary degrees sum to fourteen, so $g(n)$ maximizes the number of edges in an \emph{admissible} graph, one having no subgraph on exactly fifteen vertices with minimum degree at least two \cite{mt}. Graphs here are finite, simple and undirected.
+
+\boxtext{\textbf{Proposed theorem.} As $n\to\infty$,
+\[
+ g(n)\le(n/2)^{6/5}+\frac{11}{20}n
+       -\frac{47}{25}\,\frac{2^{1/15}}{10}\,n^{14/15}+O(n^{13/15}).
+\]
+The multiplier $47/25=1.88$ improves $1.71145279\ldots$ in \cite{rev}. The limsup linear coefficient is still between $2/5$ and $11/20$.}
+
+\sub{What the count uses}
+Two five-edge paths with the same endpoints can give a ten-cycle with many alternative paths at two opposite pairs. The earlier manuscripts encode those cycles by edges of partially filled tournaments. Each five-edge path in the count has an indegree $i$ and an outdegree $o$.
+
+The same paths occur in a second grouping, by three-edge prefixes. For a prefix $T$ the indegrees are realized in a bipartite graph between the paths beginning with $T$ and those beginning with the reversed prefix. Either side sees the other through a graph without quadrilaterals.
+
+\lead{New step} Restrict the opposite side to paths with high indegree. Its cost in the pair count is just the size of this subset after taking a square root. The remaining incidences can be paid for individually. If $X=i/t,\ Y=o/t$ for a scale $t$ near the cube root of the mean degree, the new quantity to bound from above is
+\[
+ X\min(1,\sqrt Y)-\min(1,X).
+\]
+Reversing a whole five-edge path exchanges $X,Y$. Averaging its two contributions gives a symmetric function with a simple concave lower bound on each line $X+Y=a$. A rational estimate for its integral leads to the multiplier above.
+
+\lead{Scope} This is an AI-assisted proof proposal based on \cite{lin,inc,pp,rev}. Section 08 gives an additional compatibility condition for actual paths. The numerical improvement uses only the incidence graphs and the two reversals. No priority or formal verification is claimed.
+\newpage
+\head{01 \enspace / \enspace Inputs}{From walks to ten-cycles}
+Let $G$ be admissible of girth at least seven on $n$ vertices, with mean degree $d\ge D=(n/2)^{1/5}$. As in \cite{lin}, split each vertex into copies with blocks of $L=\lceil4d\rceil$ incident edges and at most one smaller block, keeping one copy of each isolate. Denote the resulting graph by $H$, its order by $N$ and its degrees by $D_v$. Every original edge has one lift. Check forbidden subgraphs on original labels.
+
+A path is simple. A four-edge path in $H$ is \emph{clean} if it lies on no eight-cycle. A five-edge path or ten-cycle is clean when all its four-edge arcs are clean. Clean five-edge paths joining a pair of copies are its \emph{branches}. The pair is \emph{heavy} if the number $m$ of branches is at least three. Write
+\[
+ \loss=\sum_{\{x,y\}}(m-1)_+,\qquad
+ S=\sum_{(x,y)\ \text{heavy}}m,
+\]
+so $\loss$ counts unoriented excess and $S$ counts oriented heavy branches. Here $u_+=\max(u,0)$. Let $P_j$ count ordered $j$-edge paths, $W$ ordered five-step walks and $M_4=\sum_v D_v^4$.
+
+\lead{Earlier estimates} We use Sections 02--06 of \cite{lin}. The number $J$ of ten-cycles failing cleanliness is $O(nd^3)$, and
+\begin{align*}
+ d&=D+O(1),\quad N-n=O(n/d),\quad \sum_v(D_v-d)^2=O(nd),\\
+ P_4&\le M_4\le nd^4+O(nd^3),\\
+ nd^5(N/n)^2&\le W\le N^2/2+2\loss+4M_4+O(nd^3).
+\end{align*}
+The preliminary order estimate there uses the older bound $2\loss\le3P_4/2+O(nd^3)$ and an independent lower bound for walks. It gives the induced edge estimate used for the endpoint count. The variance follows before any new saving.
+
+\lead{Path facts} Distinct branches at fixed ends are internally disjoint in projection and give a ten-cycle. Any two six-edge complements of a fixed four-edge arc agree at their first or last edge when oriented alike. Indeed a common interior label forces agreement by comparing prefixes or suffixes of combined length at most six. Otherwise the projected paths of lengths $4,6,6$ give fifteen vertices of minimum degree two. Ten-cycles project simply by girth and unique lifts.
+
+Two consecutive opposite pairs on a clean ten-cycle cannot both be heavy. Third branches at those pairs would give two complements to their intervening four-edge arc disagreeing at both ends. Thus at most two of the five pairs are heavy. Write $C_j$ for the number of clean cycles with $j$ heavy pairs.
+
+\newpage
+\head{02 \enspace / \enspace Incidences}{The two groupings of a branch}
+We recall the counting arguments of \cite{inc,pp}. Let $B=nd^4$ and put $\Delta=3B/4-\loss+Cnd^3$ for a sufficiently large fixed $C$. Then
+\begin{equation}
+ \loss\le5C_0+4C_1+3C_2+S/2+5J,\qquad
+ \Delta\ge10C_0+5C_1+S. \label{sl}
+\end{equation}
+Indeed, assigning $2/m$ to each cycle made of two branches of a pair gives its excess $m-1$. The heavy contributions total at most $S/2$. A clean cycle with $j$ heavy pairs gets $\ell=5-j+\sum_i 2/m_i$ with sums over heavy positions.
+
+Share one unit per unoriented four-edge arc among its clean cycles. A repeated arc has a common end edge on all complements by Section 01 and uniqueness of a clean four-edge path at fixed ends. Extending by that edge gives a heavy branch. There are at most $m_i-1$ cycles through the arc. Each heavy position supplies four candidate arcs by trimming its halves, with disjoint lists. Thus a cycle receives at least $b=10-4j+\sum_i4/(m_i-1)$ units. Now $3b/2-\ell\ge10-5j+\sum_i4/(m_i-1)$. The last sum totals $S$ before omitting dirty cycles. The omissions cost at most $10J$ here and $5J$ in excess. Use $P_4/2$ available units to obtain \eqref{sl}.
+
+\lead{Orientations} In each ordered heavy pair $(x,y)$ form an oriented graph on the branches. Join two when their ten-cycle is clean of type two. Write them as
+\[
+ A=(x,a,b,c,p,y),\qquad A'=(x,u,v,w,z,y).
+\]
+Direct $A\to A'$ when the second heavy pair is $\{b,w\}$, and $A'\to A$ when it is $\{v,c\}$. Write $i,o$ for in- and outdegrees. Total edges $E$ and missing edges $F$ satisfy
+\[
+ E=4C_2,\qquad F\le2C_1+10J.
+\]
+Each type-two cycle gives one edge for each ordering at each heavy pair. A type-one cycle supplies two missing edges, a dirty cycle at most ten.
+
+\lead{Prefixes} For an ordered three-edge path $T=(x,a,b,c)$ let $K_T$ count oriented heavy branches $A\succ T$ starting with $T$. Write $\bar T$ for its reversal. Then
+\begin{equation}
+ \sum_{A\succ T}o(A)\le D_x,\qquad
+ \sum_{A\succ T}i(A)(i(A)-1)\le K_{\bar T}(K_{\bar T}-1). \label{two}
+\end{equation}
+An outgoing edge uses the arc $(u,x,a,b,c)$ whose two extensions have light pairs $\{v,c\},\{u,p\}$. It belongs to only one clean cycle and recovers the ordered branches. This proves the first bound and $E\le P_4$.
+
+\newpage
+\head{03 \enspace / \enspace Subsets}{Restricting the opposite side}
+For an incoming edge $A'\to A$ join $A$ to $B'=(c,b,a,x,u,v)\succ\bar T$. At $(c,v)$ the edge goes from $(c,p,y,z,w,v)$ to $B'$, so reversing the prefix gives the very same incidence with roles exchanged. Each side has degrees $i$. The missing three steps from $v$ to $y$ are unique by girth.
+
+If two left branches have a common right neighbor, the distinct branches $(c,p_j,y_j,z_j,w_j,v)$, $j=1,2$, give a ten-cycle through $(y_1,p_1,c,p_2,y_2)$. A second common neighbor changes $v$, hence changes both branches $(x,u,v,w_j,z_j,y_j)$ and thus both $z_j$ by disjointness. This contradicts the complement property, even if the assembled cycles are dirty. The incidence graph is simple and quadrilateral-free.
+
+For any subset $R$ on the right, let $i_R(A)$ count neighbors in $R$. Counting ordered pairs of distinct neighbors gives the strengthening of \eqref{two}
+\[
+ \sum_{A\succ T} (i_R(A)-1)_+^2
+ \le\sum_{A\succ T}i_R(A)(i_R(A)-1)\le |R|(|R|-1).
+\]
+Set $t=(d+d^{2/3})^{1/3}$, $X=i/t,\ Y=o/t$ on each branch. Take $R=\{B'\succ\bar T:X(B')>1\}$ and assume $D_x\le t^3$. Since $\sum_{A\succ T}Y\le t^2$, Cauchy--Schwarz gives
+\[
+ \sum_{A\succ T}\frac{i_R(A)}t\min(1,\sqrt Y)
+ \le |R|+\frac1t\sum_{A\succ T}\sqrt Y.
+\]
+The other incidences contribute at most $\sum_{B'\notin R,\ B'\succ\bar T} X(B')$. Thus
+\[
+ \sum_{A\succ T} X\min(1,\sqrt Y)
+ \le\sum_{B'\succ\bar T}\min(1,X(B'))+\frac1t\sum_{A\succ T}\sqrt Y.
+\]
+
+\lead{Summing} The variance gives $O(nd^{-1/3})$ exceptional starts with $D_x>t^3$. At each such $x$ the total \emph{incoming} count over all its prefixes equals its total outgoing count, at most $L^4$ by \eqref{two}. Thus restoring their left sides costs $O(B/t^2)$. Enlarge the nonnegative right sides to all prefixes before reversing. Since $\sum\sqrt Y/t\le\sqrt{SE/t^3}\le S/(2t)+E/(2t^2)$, we obtain
+\begin{equation}
+ \sum_A G(X,Y)\le S/(2t)+O(B/t^2),\qquad
+ G(x,y)=x\min(1,\sqrt y)-\min(1,x). \label{clip}
+\end{equation}
+
+\newpage
+\head{04 \enspace / \enspace Reversal}{A symmetric concave minorant}
+Reversing a branch exchanges its two scores, since the second heavy pair now uses the other branch's vertex at distance two. Thus in \eqref{clip} we may replace $G(x,y)$ by
+\[
+ \Phi(x,y)=\tfrac12\big(G(x,y)+G(y,x)\big).
+\]
+For a complete tournament $x+y=a=(m-1)/t$. We construct a symmetric concave function $H_a(x)\le \Phi(x,a-x)$, with $H_0(0)=0$. Specify just $0\le x\le y=a-x$ and use reflection.
+
+\lead{Small sums} If $0<a\le7/5$, take
+\[
+ H_a(x)=\tfrac12(y\sqrt x+x\sqrt y-a).
+\]
+Each product is concave along this line by differentiation. This is equality when $y\le1$. When $y\ge1$ we have $x\le1$ and $2\Phi=y\sqrt x-1$. The difference $2\Phi-2H_a$ is $(\sqrt y-1)(1+\sqrt y-x)\ge0$.
+
+\lead{Larger sums} For $a>7/5$ set
+\[
+ c=\begin{cases}\sqrt{a-1},&a\le2,\\a-1,&a\ge2.\end{cases}
+\]
+On $[0,a/2]$ take $H_a=(y\sqrt x-1)/2$ up to its first meeting with $(c-1)/2$, and then take that constant. The meeting is at $x=z^2$, where
+\[
+\begin{array}{c|c|c}
+ a & c & z\\ \hline
+ (7/5,3/2]&\sqrt{a-1}&c\\
+ {}[3/2,2]&\sqrt{a-1}&(\sqrt{c^2+4}-c)/2\\
+ {}[2,3]&a-1&(\sqrt{4a-3}-1)/2\\
+ {}[3,\infty)&a-1&1
+\end{array}
+\]
+Indeed $z^3-az+c$ factors as $(z-c)(z^2+cz-1)$ below two and $(z-1)(z^2+z+1-a)$ above. The first positive root is on the rising part, including the maximum. Thus the reflection is concave.
+
+For $a\le2$ the meeting occurs by $x=a-1$. For $x\le a-1$ we have $2\Phi=y\sqrt x-1$, which is concave and equals $c-1$ at $x=a-1$. From there to the midpoint $\Phi$ is the small-sum expression and is nondecreasing by symmetry and concavity. For $a\ge2$ the analogous join is at $x=1$, followed by the constant $(a-2)/2$. This proves the claimed order everywhere.
+
+\newpage
+\head{05 \enspace / \enspace Constants}{A rational line below the averages}
+Put $\beta=7/17$, $\rho=100/47$. We claim
+\begin{equation}
+ h(a):=\frac1a\int_0^a H_a(x)\,\dd x\ \ge\ \beta(a-\rho)\qquad(a>0). \label{line}
+\end{equation}
+For $a\le7/5$ the average is $(4/15)a^{3/2}-a/2$. Its difference from the line decreases, and is positive at $7/5$ even with $\sqrt{7/5}$ replaced by $7/6$.
+
+For larger $a$ integrate up to $z^2$ and reflect. The difference times $a$ is
+\[
+ D(a,c,z)=a(c-1)/2-cz^2+\tfrac23az^3-\tfrac25z^5-\beta a(a-\rho).
+\]
+At $a=3+u\ge3$ this equals $3u^2/34+173u/2397+179/7990$.
+
+\lead{Three finite intervals} The following certificate verifies the signs using rational arithmetic. In the first three rows of Section 04's table substitute, respectively,
+\[
+ (a,c)=(1+z^2,z),\qquad
+ (1+(z^{-1}-z)^2,z^{-1}-z),\qquad
+ (1+z+z^2,z+z^2).
+\]
+Take $P(z)=23970D(a,c,z)$, multiplying additionally by $z^4$ in the second row to clear denominators. Its degrees are $5,9,5$. Use the respective enclosing intervals $[l,r]$ below. The last column gives the floors of the coefficients in ascending order of
+\[
+ (1+u)^{\deg P}P\big((l+ru)/(1+u)\big).
+\]
+\begin{center}
+\small
+\begin{tabular}{c|l}
+$[l,r]$ & Coefficient floors\\ \hline
+$[.60,.75]$& $2555,12635,24735,23963,11486,2180$\\
+$[.618,.71]$& $6,769,5771,19415,37590,45661,35604,17400,4874,599$\\
+$[.61,1]$& $42,317,525,431,660,537$
+\end{tabular}
+\end{center}
+These entries follow by expanding each monomial $z^j$ as $(l+ru)^j(1+u)^{\deg P-j}$ after clearing the common denominator. The intervals contain the required ranges by the root formulas, in particular $.618<(\sqrt5-1)/2$. Positivity for $u\ge0$ and of the leading coefficient covers both endpoints as well. This proves \eqref{line}.
+
+The choice of rational line is convenient for a short certificate. We make no optimality claim. For example, the constant portion of the minorant is a genuine loss for some scores.
+
+\newpage
+\head{06 \enspace / \enspace Partial tournaments}{A uniform bound for missing edges}
+In one ordered-pair graph let $f$ count missing edges and $V=\sum \Phi(X,Y)$. We show, with $a=m/t$ and $t$ sufficiently large, that
+\begin{equation}
+ V\ge \beta m(a-\rho)-\beta f-O(a^2). \label{local}
+\end{equation}
+
+\lead{Complete orientations} A concave function of indegree has minimum total in a transitive tournament. For a strictly concave function an edge from indegree $u$ to indegree $v\le u$ could be reversed to spread the scores to $u+1,v-1$ and decrease the sum. Hence in a minimum all edges point to higher scores, giving $0,\ldots,m-1$. Subtract a small positive multiple of the squared argument and pass to the limit for weak concavity.
+
+For $1/2\le a\le100$ put $b=(m-1)/t$. Thus a completion has sum at least
+\[
+ \sum_{j=0}^{m-1}H_b(j/t)\ \ge\ t b h(b)-O(1)
+ \ \ge\ \beta m(a-\rho)-O(a^2).
+\]
+The mesh error is at most the total variation plus one endpoint value in absolute value, bounded uniformly by concavity and the formulas on this range. Apply \eqref{line} and use $tb=m-1$ to get the last estimate.
+
+\lead{Cost of completion} At a branch let $j,k$ count the added incoming and outgoing edges. Each list sums to $f$. The increase in $G$ is at most $j/t+a\sqrt{k/t}$, since the clipped square root changes by at most $\sqrt{k/t}$ and the subtracted term is nondecreasing. The reversed estimate exchanges $j,k$. Thus for $1/2\le a\le100$ the total increase is at most
+\[
+ f/t+a\sqrt{mf/t}\le\beta f+O(a^3)=\beta f+O(a^2).
+\]
+Here $1/t\le\beta/2$ and we applied a square. For $a<1/2$, $V\ge-\sum X\ge-ma/2\ge\beta m(a-\rho)$ directly.
+
+\lead{Large multiplicities} For $a>100$ there are at most $2t+1+\sqrt{2f}$ branches with $Y<1$. Their number $h$ satisfies $\binom h2-f\le ht$ by counting internal edges. The same holds for $X<1$. Using $G(X,Y)\ge X-1-a\mathbf1_{\{Y<1\}}$ and its reverse gives
+\[
+ V\ge\frac{\binom m2-f}t-m-a(2t+1+\sqrt{2f})
+ \ge ma/2-5m-\beta f-O(a^2).
+\]
+Since $(1/2-\beta)100>5$, this proves \eqref{local}. Treating this range separately avoids a nonuniform cubic error.
+
+\newpage
+\head{07 \enspace / \enspace Summation}{The new correction}
+The edge count of one graph is bounded by $m^2/2$. Rearranging \eqref{local} therefore gives
+\[
+ \binom m2-f\le \frac{\rho}{2}tm+\frac{t}{2\beta}V+\frac t2 f+O(m^2/t).
+\]
+Sum over all ordered heavy pairs. By \eqref{sl} and Section 02, $S,C_1=O(B)$, $E\le P_4$, $F\le2C_1+10J$, and $\sum m^2=2(E+F)+S=O(B)$. Branch reversal and \eqref{clip} bound the sum of the $V$'s. Since $J=O(B/t^3)$,
+\[
+ E\le(\rho t/2+O(1))S+t C_1+O(B/t).
+\]
+Insert $C_2=E/4$ in \eqref{sl}. It follows that
+\begin{align*}
+ \loss &\le 5C_0+(4+3t/4)C_1+(3\rho t/8+O(1))S+O(B/t)\\
+ &\le (3\rho t/8+O(1))\Delta+O(B/t),
+\end{align*}
+since $15\rho/8>3/4$. Substitute $\Delta=3B/4-\loss+Cnd^3$ and divide by $1+3\rho t/8+O(1)$. We obtain
+\[
+ 2\loss\le\left(\tfrac32-\frac4{\rho t}\right)B+O(B/t^2).
+\]
+In particular the error $O(B/t)$ in the edge bound is divided by a factor of order $t$. Also $4/\rho=47/25$ and $1/t=d^{-1/3}+O(d^{-2/3})$.
+
+\lead{Walk count} Apply Section 01, using $N\ge n$ on the overall positive correction after division by $n(N/n)^2$. We get
+\[
+ d^5\le n/2+\tfrac{11}2d^4-\tfrac{47}{25}d^{11/3}+O(d^{10/3}).
+\]
+Since $d=D+O(1)$, expanding at $D=(n/2)^{1/5}$ gives
+\[
+ d\le D+\tfrac{11}{10}-\tfrac{47}{125}D^{-1/3}+O(D^{-2/3}).
+\]
+Multiply by $n/2$ to obtain the claimed estimate for girth at least seven. If $d<D$ the conclusion holds directly for large $n$.
+
+\lead{Arbitrary admissible graphs} From a graph on $m$ vertices delete vertices of current degree below $2^{-6/5}m^{1/5}$ until none remain below this threshold. If $n>0$ survive, Section 01 of \cite{lin} deletes $O(n^{4/5})$ edges to give girth at least seven. Writing $A(u)=(u/2)^{6/5}$ gives $A(m)-A(n)\ge2^{-6/5}m^{1/5}(m-n)$. Also $11u/20-(47/250)2^{1/15}u^{14/15}$ increases on nonnegative integers by its value at one and differentiation thereafter. Both costs fit the theorem, including $n=0$ and bounded $n$.\hfill$\square$
+
+\newpage
+\head{08 \enspace / \enspace Compatibility}{Tournaments seen from a common center}
+Here is a further necessary condition on real paths. For each copy $c$ form a directed graph $D(c)$ on vertices at distance two from $c$ in $H$. For every oriented heavy branch
+\[
+ A=(x,a,b,c,p,y)
+\]
+put the edge $y\to a$ of color $x$ in $D(c)$. The reverse branch places the edge $x\to p$ of color $y$ in $D(b)$. Thus the graphs are coupled across the actual middle edge $bc$.
+
+\lead{Unique edge and color} The path $y,p,c,b,a$ is determined by $y,c,a$ by girth. Extending it by $x$ on the $a$ side gives at least two complements of length six with this common end edge and distinct first edges at $y$, using other branches of $(x,y)$. Every complement must then use $ax$ by the complement property. This rules out a second color and a reverse edge on the same pair, the latter because two complements would differ at $a$. Thus $D(c)$ is an oriented simple graph, with $\sum_c e(D(c))=S$.
+
+\lead{Embedding} For each ordered heavy pair $(c,v)$ write its branches as $(c,p_j,y_j,z_j,w_j,v)$. Their vertices $y_j$ are distinct. Each tournament edge $j\to k$ forces $y_j\to y_k$ of color $z_k$ in $D(c)$, since $(y_j,z_k)$ is heavy and $(z_k,y_k,p_k,c,p_j,y_j)$ is a branch by cleanliness. In particular all edges into the same embedded vertex have the same color within this tournament.
+
+\lead{A triangle inequality} Let $N_c(a,x)$ be the in-neighbors of $a$ in color $x$. These are exactly the terminal vertices at the prefix $T=(x,a,b,c)$, and the prefix is unique when the set is nonempty. Let $U$ count transitive triangles in all ordered-pair graphs. If $f_{cv}$ counts missing edges among $m_{cv}$ branches, then
+\begin{equation}
+ \sum_{c,a,x}e\big(D(c)[N_c(a,x)]\big)
+ \ \ge\ U\ \ge\ \sum_A\binom{i(A)}2-\sum_{(c,v)} (m_{cv}-2) f_{cv}. \label{tri}
+\end{equation}
+Here $(c,v)$ ranges over ordered heavy pairs. In its graph, take two predecessors of one branch $B'=(c,b,a,x,u,v)$. Their labels $y_1,y_2$ are members of $N_c(a,x)$ by the embedding. If adjacent, they form a transitive triangle with this unique sink and contribute an edge on the left. These contributions are distinct for fixed $c,a,x$ because a repeated pair of terminal labels would give the same two branches at $T$ with two common neighbors $B'$ at $\bar T$, forbidden by Section 03. A missing edge can exclude at most $m_{cv}-2$ possible heads. This proves \eqref{tri}.
+
+\newpage
+\head{09 \enspace / \enspace Limits}{Where the linear question remains}
+\lead{A distinction} The subset estimate of Section 03 only needs the two degree lists of a paired incidence graph together with the quadrilateral exclusion. It does not require the embeddings of Section 08. The paired-tournament example of \cite{rev} has unbounded $C_2/S$ and a loss multiplier $3/2-\Theta(d_0^{-1/3})$ for its abstract budget. Thus the information used for the numerical gain here still admits that order of saving. In that example a fixed prefix fails to fix the last label of the reverse branch's prefix, namely $b$ in Section 08. It supplies no graph lower bound.
+
+\lead{A failed shortcut} The clipped score itself cannot simply be averaged on a transitive tournament as if it were concave. For example, when $a=2$, the symmetric score has value zero at $x=1$ but is strictly positive at $x=3/4,5/4$ since $5\sqrt3/8>1$. This violates midpoint concavity. Even after symmetrizing, the flat part of Section 04 is needed for this proof.
+
+\lead{Next question} Can the coupled graphs $D(c)$ force
+\[
+ C_2=O(S+C_1)+o(nd^4)?
+\]
+Bounding the left side of \eqref{tri} by $\sum_{c,a,x}\binom{|N_c(a,x)|}2$ simply loses its adjacency information and returns to a prefix pair count. A stronger argument would have to exploit the required edges and colors. By \eqref{sl} a positive answer to the displayed question would improve the linear coefficient.
+
+\lead{Lower construction} Shmalo \cite{sh} gives the order $n^{6/5}$. Benson \cite{ben} gives bipartite graphs of degree $q+1$, girth twelve and order $2M$ with $M=1+q+\cdots+q^5$ for primes $q$. In a forbidden fifteen-set a cycle has length twelve or fourteen. A remaining tree component gives a path of length at most four between attachments via two leaves or two neighbors of a singleton. It closes a cycle with at most seven more edges. Thus the graph is admissible. Since $M^{1/5}=q+1/5+O(1/q)$,
+\[
+ \frac25\le \limsup_{n\to\infty}\frac{g(n)-(n/2)^{6/5}}n\le\frac{11}{20}.
+\]
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}
+\bibitem{rev} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/5a2265a1cda08f019fb394219bf983ffdb1117e8/Erdos-614-fifteen-vertices/reverse-capacity/proof.tex}{Using the capacity of the reversed prefix}, 13 December 2026.
+\bibitem{lin} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/0b75f9369cc8531149a7b925a4ff241bd64ee208/Erdos-614-fifteen-vertices/linear-error/proof.tex}{The linear correction for fifteen-vertex windows}, 12 December 2026.
+\bibitem{inc} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/f501a744680efd5113e7ffe0d66624b040ba7435/Erdos-614-fifteen-vertices/incidence-saving/proof.tex}{A sublinear saving for fifteen-vertex windows}, 12 December 2026.
+\bibitem{pp} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/5272466c6c101a50e9b380f69bfb5a692427ec16/Erdos-614-fifteen-vertices/prefix-pairs/proof.tex}{Pairing incidences at a common prefix}, 12 December 2026.
+\bibitem{mt} Ma and Q. Tang, \href{https://github.com/QuanyuTang/erdos-614-turan-reduction/blob/0172ee80066af1a822f4f1cb59324348fce63bd3/erdos614_note.pdf}{Erd\H{o}s Problem 614}, Lemma 4.2 and Theorem 4.5.
+\bibitem{sh} Y. Shmalo, \href{https://github.com/yspennstate/erdos614/blob/a122a23fdf0e7046beb768b16292589263094e1e/erdos614.tex}{Erd\H{o}s Problem 614 for fixed $k$}, v1, Section 3.
+\bibitem{ben} C. T. Benson, \href{https://doi.org/10.4153/CJM-1966-109-8}{Minimal regular graphs of girths eight and twelve}, \emph{Canad. J. Math.} \textbf{18} (1966), 1091--1094, Theorem 2.
+\end{thebibliography}
+\endgroup
+\end{document}
+
+

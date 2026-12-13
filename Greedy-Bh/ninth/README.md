@@ -1,5 +1,7 @@
 # The ninth greedy Sidon term has least period 54,000
 
+**[Finite completion](finite/README.md).** Every remaining order is now determined. All decreases are the five eventual rays plus 433 explicit finite orders, and the eventual sign rule starts sharply at 19,709. Review found and corrected an inward-rounding error before publication.
+
 [Eight-page proof](proof.pdf) · [LaTeX](proof.tex) · [Calculator](ninth.py) · [Initial rows](terms.txt) · [Replay](replay.sh)
 
 **13 December 2026 · AI-assisted, computer-assisted proof proposal for external review**

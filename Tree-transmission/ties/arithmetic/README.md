@@ -1,5 +1,7 @@
 # Finitely many ties and a sharp gap exponent
 
+**[Effective second stage](effective/README.md).** On any nonzero quadratic relation of coefficient height $H$, a tie obeys $K\le2^{3300}H^{356}$. The first Subspace-Theorem covering step remains ineffective.
+
 13 December 2026 · AI-assisted proof proposal for independent review
 
 [Six-page manuscript](proof.pdf) · [Editable source](proof.tex) · [Earlier tie analysis](../README.md) · [Tree project](../../README.md)

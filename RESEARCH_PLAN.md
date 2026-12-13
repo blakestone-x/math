@@ -2,6 +2,14 @@
 
 The first two targets from the previous queue that now have complete answers in their stated scope are the ten-cycle line-graph maximum and Krizek's three-prime fixed-point problem. The ordinary Eulerian matrix square now has an [all-degree proof proposal](Eulerian-matrix-powers/all-degrees/README.md). Sun's prime-circle existence conjecture has an exact answer for all integer moduli. Queue item 2 now has a complete four-prime exclusion for every exponent and prime base. Queue item 6 is solved over all odd finite fields for every quadratic of degree two. The mixed-quadratic case in characteristic two also has a uniform construction and count. Queue item 3 now has an all-row proof at fixed exponent three. The [general binary proof](Sun-binary-quadratics/README.md) settles the remaining pure quadratics. The [scoreboard](SCOREBOARD.md) links each proof and its source.
 
+## Checkpoint 12 · strongest unfinished leads
+
+The [ninth term](Greedy-Bh/ninth/finite/README.md) is complete. Attack index ten: decide whether three uncancelled copies are ever necessary in a skipped gap. The [sharp Shankar exponents](Shankar-lattice-words/log-concavity/sharp/README.md) leave the restricted problem after removing the entire odd penultimate column; test whether $\log_4 9$ is sharp.
+
+The [minimal order-11 equation](Derangement-limits/transcendental/d-finite/equation/README.md) yields a recurrence of span 725, while a dimension argument gives existence at span 145. Determine the minimum span constructively. For [tree ties](Tree-transmission/ties/arithmetic/effective/README.md), make the first Schmidt step effective or force a quadratic relation of height at most $K^{1/450}$.
+
+The [A369303 windows](A369303/windows/README.md) still cannot be executed directly; find a symbolic state retaining hole identity rather than anonymous residue histograms. For [Erdős #614](Erdos-614-fifteen-vertices/clipped-scores/README.md), use the new colored-triangle inequality at the shared middle edge to improve the $11/20$ linear coefficient.
+
 ## Checkpoint 11 · strongest unfinished leads
 
 The [normalized Shankar theorem](Shankar-lattice-words/log-concavity/normalized/README.md) proves the stronger all-row inequality. Determine the largest exponent $\eta$ for which $Q_j/\binom Dj^\eta$ is weakly log-concave; the row $k=3$ gives an explicit upper bound.

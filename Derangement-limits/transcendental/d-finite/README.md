@@ -1,5 +1,7 @@
 # Three variables suffice for the derangement diagonal
 
+**[Minimal equation for $D_0$](equation/README.md).** The derangement series has minimal homogeneous differential order 11. The explicit operator has shift span 725; a separate dimension argument proves existence of a polynomial recurrence with span at most 145.
+
 **[Quadratic fixed-$k$ classification](quadratic/README.md).** For every $k\ge4$, $D_k$ is explicitly algebraic of exact degree two, irrational, of minimal homogeneous differential order two and of minimal rational-diagonal dimension two. A compact equation for $D_0$ remains open.
 
 **12 December 2026 · AI-assisted proof proposal · External review and priority confirmation pending**

@@ -1,5 +1,7 @@
 # An explicit cutoff for ultra-log-concavity of three-letter descent counts
 
+**[Sharp exponent theorem](sharp/README.md).** The largest $\eta$ for which $Q_j/\binom Dj^\eta$ is weakly log-concave in every row is $\log_3(64/15)$. Omitting the unique equality gives the sharp exponent $\log_2(9245/3288)$.
+
 **[Normalized all-row theorem](normalized/README.md).** The stronger sequence $Q_j/\binom Dj$ is strictly log-concave for every multiplicity and every interior index. Independent interval, swap-state and finite-row audits passed.
 
 12 December 2026 · AI-assisted proof proposal for independent review

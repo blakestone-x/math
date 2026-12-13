@@ -1,5 +1,7 @@
 # Fifteen-vertex windows in Erdős Problem 614
 
+**[Clipped-score improvement](clipped-scores/README.md).** Pairing branch scores with their reversals improves the negative $n^{14/15}$ multiplier to $47/25=1.88$. A necessary colored-triangle inequality now couples the two prefix systems at their actual middle edge. The linear interval remains $[2/5,11/20]$.
+
 **[Reverse-prefix capacity improvement](reverse-capacity/README.md).** The negative $n^{14/15}$ multiplier improves to $4/\rho=1.71145279759\ldots$. A paired-tournament obstruction shows why the present incidence relaxation alone cannot change the order of the saving. The linear interval remains $[2/5,11/20]$.
 
 **12 December 2026 · Blake Stone math project with OpenAI Codex · Proof proposal for review**
