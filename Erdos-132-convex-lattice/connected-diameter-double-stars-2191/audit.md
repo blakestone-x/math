@@ -1,0 +1,11 @@
+# 2191 independent review: PASS
+
+Reviewed theorem.md SHA256 9f335b18dcad4daf8a5cda57ffead488478f6a4167328d6f9200b9f5abfd2771. This review addresses the analytic case, conditional use of the 1937 finite bridge for orders 5–18, and transfer of 1960 and 1994 at the stated pinned revision; it does not reverify prior finite classifications. No scope blocker found.
+
+The two-fan coordinates follow by crossing and give the strict monotonicity of F in each argument. In the fan junction bound the last square comparison reduces to (H−a)²<p²/x², true since H+a>x; equality in the isolate maximum requires z=0,y=a since the leaf lies strictly below the fan chord. The active matrix has at most two subunit top neighbors of the unique unit corner, at most one if k=1. Both forced junctions in the j=4 no-cut case are actual by the four-disk count (each missing one would add one surplus); the full K diameter argument applies, since each core center has a core diameter mate. The no-cut totals are ≤18, including k=1,i=1.
+
+In the cut case the 1960 identity gives g=k=1, both junctions, no missing marks or unsupported sites. The only active unit is LR, and the cut gaps are PR and QT, neither incident to the removed leaf. At fixed S₀ the extreme sine product minimizes F, giving sin(2S₀−A)≤D/2 when S₀>A. Differentiation gives the strict comparison in §3; the cosine ratio at α/2≤A is ≥(H₀−tan(S₀)/2)/D and 4D sin²(τ/2)/(H+a)≤1/[D(H₀+a₀)]. The subtractions have the same positive factors after w is replaced, so PR<LJ. As a diagnostic only, 164,118 floating samples of the LR=1 angular branch on a D,b,α grid gave PR<LJ<1.
+
+Deleting L loses exactly one unit and at most one d. In 1994 §§1–4,6 the applicable counts need no n′≥19 hypothesis: for n′=18 there is still a cut, the retained marks and supports are unchanged except PR absent, and i=0. Both lists nonsingleton give c−1 plus the four-row bound 4+S₁+j, since PR is strictly below d and no row is missing. Singleton lists cost at most 16. The uses of the number 19 in the cut conclusions of 1994 concern i=1 only. Thus the restored d multiplicity is ≤n−1 in the branching case. The finite bridge requires at least two diameters and, at 17,18, deletion of two sites covering the diameter graph; these pivots qualify exactly.
+
+Independent internal mathematical review, not external peer review or formal verification.
