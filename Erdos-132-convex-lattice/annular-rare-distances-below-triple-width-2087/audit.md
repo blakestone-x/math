@@ -1,0 +1,9 @@
+# Independent internal audit: annular width below three
+
+2026-12-13. The independent rectangle-audit worker returned final PASS on the three frozen proof and reproduction files (SHA-line digest `0a2434e72c235a4f204cd676e0dad897c01dfa67c206c4aea978402b810984dc`). The director independently reconstructed the main estimates and reproduced the exact rational-check output in an isolated directory.
+
+Each side has at most three targets in the broad bin. At the two-label stage, more than twice the number of points in arrows forces two successive arrows, whose forward projections imply the required margin below the diameter for both labels. At the one-label stage the explicit diameter margin is sufficient. Sibling replacement preserves the arrow direction and remains within the wider distance range; a new label violates the preceding bin bound. Equality of predecessor and successor sets follows by applying the same argument in reverse.
+
+The forward-sector estimates use the predecessor to obtain a strict margin for all lengths being compared. The chosen angular crossing levels and their overshoots fit within the sectors, with enough separation that each allowable line segment can contain at most one tested point. The distance arrays between large classes have the required strict signed mixed differences. The path count charges the sole possible positive term to its terminal term; at the one-label stage a class of three is terminal by uniqueness of its circumcenter. The population argument preserves all thresholds, includes a possible center as the one nonpositive-radius site, and obtains a witnessed length below the specified fraction of the diameter.
+
+This is a theorem for the stated annular family and explicit population threshold, not arbitrary planar point sets, and not external peer review or formal verification.
