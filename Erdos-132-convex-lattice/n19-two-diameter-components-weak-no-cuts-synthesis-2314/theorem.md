@@ -1,0 +1,12 @@
+# The weak-gap two-component case without cuts at nineteen points
+
+**Theorem.** Let nineteen distinct planar points have exactly two nontrivial connected components in the diameter graph. Normalize the second-largest distinct distance to one, write D for the diameter and m for the minimum distance, and suppose m ≥ w, where w = √(D² − 1/4) − √3/2.
+Assume no pair of diameter isolates attains distance one. Then two distinct realized distances each occur on at most nineteen unordered pairs.
+
+This is a synthesis of published cases. The minimum-gap equality is included; there is no hull-size or active-count requirement. The theorem does not concern cuts, the strict gap, or more than two nontrivial components.
+
+**Proof.** Suppose there were fewer than two rare realized distances, where rare means attained on at most nineteen pairs. By [2199](../only-low-deficit-diameter-forests-2199/theorem.md), the diameter graph is a forest, the top three distinct lengths D>1>d exist, and 1−d²<D²−1. Because the forest diameter is rare, the unit length has multiplicity at least twenty. The two nontrivial components are trees. Isolated vertices remain in all distance counts.
+
+If neither tree is a star, apply [2302](../n19-two-nonstar-diameter-trees-weak-no-cuts-2302/theorem.md). This uses the two original nonstar components, not an assumption of two bare paths after geometric pruning, and includes m=w. If both trees are stars (including a single edge as a one-leaf star), apply [2215](../two-diameter-stars-all-jumps-2215/theorem.md). This includes unequal star sizes.
+
+It remains that one tree is a star and the other is not. A nonstar tree has graph diameter at least three. For graph diameter at least four apply [2296](../n19-weak-no-cut-path-and-star-residual-rarity-2296/theorem.md) under the weak gap and no-cut assumptions. For graph diameter exactly three, the nonstar tree is a double star: the middle edge of a three-edge longest path has all other vertices within one edge on their own side, because a longer branch and an opposite terminal leaf would give four edges. Each center has at least one pendant. With exactly two pendants the component is a bare four-vertex path, and [2244, part 3](../at-most-five-diameter-endpoints-rarity-2244/theorem.md) applies. If there are at least three pendants, apply [2228](../two-components-double-star-star-no-cuts-2228/theorem.md). Its cut, low-deficit, and rich-unit hypotheses all hold, and its other star may have a single edge. In each case there are at least two rare realized distances, a contradiction. □
