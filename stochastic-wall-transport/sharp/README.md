@@ -1,6 +1,6 @@
 # How many dimensions and frequencies help at a fixed budget?
 
-[33-page manuscript](paper/Heat-Transport.pdf) · [Editable source](paper/Heat-Transport.tex) · [Exact verification guide](certificate/README.md) · [Dated research record](../../notes/Heat-spectrum-2026-12-12.md)
+[33-page manuscript](paper/Heat-Transport.pdf) · [Editable source](paper/Heat-Transport.tex) · [Exact verification guide](certificate/README.md) · [Endpoint radius-count supplement](endpoint-count/README.md) · [Dated research record](../../notes/Heat-spectrum-2026-12-12.md)
 
 **Research draft for independent review, 12 December 2026.** The mathematics and the internal reviews are AI-generated. The argument has not undergone external peer review or proof-assistant verification.
 
@@ -33,7 +33,7 @@ The proof also keeps all supports and the exact plateau for $|B^2/10000-1|\le10^
 2. **Continuum bounds.** The proof checks the energy outside the polynomial approximation space and at all omitted frequencies. The lower witness need only be clamped and piecewise smooth, by approximation. The nonlinear optimum is trapped between this trial and a dual upper bound. A spectral gap excludes other radii, then a separate upper bound after each deletion proves necessity.
 3. **Dimension and driver counts.** Recheck the torus eigenfunction argument in [Shells.tex](paper/Shells.tex) and the six sumset tests in [planar.py](certificate/planar.py). A count of radii alone does not in general determine the number of drivers.
 4. **Stability.** Check [interval.tex](paper/interval.tex) against the two interval programs. The second one recomputes norms by Legendre orthogonality and uses rounded published endpoints for the comparison. Both rely on the original gap bounds.
-5. **High budgets.** Theorems 5–7 give the intermediate loss from a frequency ceiling, a simultaneous bound on the number of radii, and the limiting correction as a function of that ceiling. The hard steps are localization at two walls, errors in cutting and inserting strips, and the rank estimate for a finite Fourier projection. The [separate endpoint analysis](../../transport-correction/README.md) has stronger numerical bounds on the unrestricted constant. The [earlier numerical trials](../heat/heat-notes.md) illustrate restricted families only.
+5. **High budgets.** Theorems 5–7 give the intermediate loss from a frequency ceiling, a simultaneous bound on the number of radii, and the limiting correction as a function of that ceiling. The [endpoint supplement](endpoint-count/README.md) closes the previously unresolved (s=O(1)) count criterion. The hard steps are localization at two walls, errors in cutting and inserting strips, and the rank estimate for a finite Fourier projection. The [separate correction analysis](../../transport-correction/README.md) has stronger numerical bounds on the unrestricted constant. The [earlier numerical trials](../heat/heat-notes.md) illustrate restricted families only.
 
 ## Replay
 

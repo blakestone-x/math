@@ -31,6 +31,7 @@ Let $b=B^2/2$, $L=\log b$, $D=L-\log L$, $M=b/L$ and impose a maximum horizontal
 1. The accuracy $b/S_K=32D^2+O(L)$ requires and is attained by $\liminf K/M>0$. For $s=\sqrt{M/K}\to\infty$ and $s=o(L)$ the extra term is $[128(J/48)^{3/4}+o(1)]sL$, with $2.335736\le J\le2.336675$.
 2. Under the same assumptions on $s$, set $Y=\log(L/s)$ and $Z=2\pi^2 N/L-Y-5\log Y$, with at most $N$ distinct radii. Reaching the order $O(sL)$ requires and suffices that $Z$ stay bounded below. To match the coefficient it must tend to positive infinity, which also suffices.
 3. The limiting correction depends on the scaled ceiling $K e^{-t}$ with $\sqrt{32}\,t e^t=b$. The proof gives a sufficient saturation point and a small-ceiling law. Earlier parallel work already treated [uncapped convergence and rank](Resolution-and-testing-2026-12-12.md) and [the convergence rate](Stochastic-heat-2026-12-12.md). The [separate degree-five enclosure](Heat-correction-degree5-2026-12-12.md) is tighter than the self-contained enclosure in this version. The exact constant and the first saturation point remain unknown here.
+4. A later [endpoint supplement](Endpoint-count-2026-12-12.md) closes the $s=O(1)$ radius-count question: matching the unrestricted resistance to $o(L)$ is equivalent to $2\pi^2N/L-\log L-5\log\log L\to+\infty$. Its proof and two fresh reviews are separate from the finite-budget certificates.
 
 ## Verification and failed paths
 
@@ -44,4 +45,4 @@ For the reserve problem, an independent parity and signed spectral calculation r
 
 1. Sharpen the new $B=1000$ separation and determine the optimizer support. The exact certificate proves only $N_3<N_4$; it does not prove uniqueness, support minimality or deletion claims.
 2. Determine whether the five certified radii at $B=100$ admit a frame in fewer than ten real coordinates. Orthogonality between functions need not imply orthogonality between their coefficient spaces. Test lattice sum collisions before imposing that stronger condition.
-3. At the endpoint $s=O(1)$, determine whether matching the unrestricted constant to $o(L)$ in $b/S$ forces $2\pi^2N/L-\log L-5\log\log L\to+\infty$. The present intermediate proof requires diverging $s$. A possible route is a localized replacement of the middle of the logarithmic strip, with an $o(1)$ error on both ramps. This is an open step.
+3. Independently formalize the endpoint count supplement, especially the inherited strip-gap-to-convolution implication and the full projector-rectangle estimate. The internally reviewed proof now resolves the earlier $s=O(1)$ gap, but it has not received external review.

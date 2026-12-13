@@ -1,0 +1,811 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{assumption}[theorem]{Inherited result}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\R}{\mathcal R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Astar}{\mathsf A}
+\newcommand{\eps}{\varepsilon}
+
+\title{Endpoint scale count for stochastic wall transport\\
+\large An internally reviewed theorem supplement with an explicit dependency ledger}
+\author{}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\linewidth}{
+\textbf{Status.} This internally derived supplement has passed the two fresh
+independent reviews specified in Section~\ref{sec:review}, including a final
+recheck after their objections were repaired.  It has not received external
+peer review or proof-assistant verification.  It is not a claim about the
+number of stochastic drivers or about finite-budget optimizer support.}}
+\end{center}
+
+\section{Statement and exact normalization}
+
+Fix the horizontal periodic geometry and one of its admissible lattice-radius
+sets.  A scalar list is a finite collection
+\(v=((k_i,v_i))_i\), where every \(k_i>0\) is admissible and
+\(v_i\in H^2_0(0,1)\).  Put
+\[
+ q_v(z)=\sum_i v_i(z)^2,\qquad
+ \E(v)=\sum_i E_{k_i}(v_i),
+\]
+\[
+ E_k(w)=\int_0^1\left(k^{-2}(w'')^2+2(w')^2+k^2w^2\right)\dd z.
+ \tag{1}
+\]
+The number of distinct positive values among the \(k_i\) is denoted by
+\(\#\operatorname{rad}(v)\).  Repetition of a radius, and use of that radius
+at both walls, count only once.
+
+Let \(b=B^2/2\), \(L=\log b\), and let \(R_N(b)\) be the infimum of
+\[
+ \int_0^1\frac{\dd z}{1+bq_w(z)}
+ \tag{2}
+\]
+over lists \(w\) with \(\E(w)\le1\) and
+\(\#\operatorname{rad}(w)\le N\).  Let \(R_\infty\) denote the unrestricted
+infimum.  Thus \(R_N\ge R_\infty\).
+
+\begin{theorem}[Endpoint count criterion]\label{thm:main}
+Let \(N=N(b)\) be integer-valued and let \(b\to\infty\).  Then
+\[
+ bR_N(b)=bR_\infty(b)+o(L)
+ \tag{3}
+\]
+if and only if
+\[
+ Z_L:=\frac{2\pi^2N}{L}-\log L-5\log\log L
+ \longrightarrow+\infty.
+ \tag{4}
+\]
+\end{theorem}
+
+The proof uses the penalty normalization.  Set
+\[
+ \Astar=\sqrt{32},
+ \qquad \Astar T e^T=b,
+ \qquad p=\Astar T,
+ \qquad \eps=e^{-T}=\frac pb.
+ \tag{5}
+\]
+For a list \(v\), define
+\[
+ \Pcal_T(v)=\E(v)+R_1(v),\qquad
+ R_s(v)=\int_0^1\frac{\dd z}{\eps+s q_v(z)},
+ \qquad
+ F(T)=\inf_v\Pcal_T(v).
+ \tag{6}
+\]
+If \(v=\sqrt p\,w\), then
+\[
+ \E(v)=p\E(w),\qquad
+ b\int_0^1\frac{\dd z}{1+bq_w}=pR_1(v).
+ \tag{7}
+\]
+These identities fix every factor used below.
+
+\section{Inherited results}\label{sec:dependencies}
+
+For auditability, every result used without a full proof in this supplement
+is stated here.  The labels D1--D7 are referenced in the proof and in the
+review checklist.
+
+\begin{assumption}[D1: scalar reduction and realization]\label{dep:reduction}
+The physical covariance optimization equals the scalar optimization
+(1)--(2).  Parseval gives the upper reduction for arbitrary mixed covariance,
+and sine--cosine quadrature pairs realize every finite scalar list without
+changing its cost or vertical variance.
+\end{assumption}
+
+\begin{assumption}[D2: limiting penalty correction]\label{dep:correction}
+There is a finite constant \(C\) such that
+\[
+ F(T)=2\Astar T+C+O(T^{-1})=2p+C+O(T^{-1}).
+ \tag{8}
+\]
+The corresponding unrestricted physical optimum satisfies
+\[
+ bR_\infty(b)=p^2+pC+O(1).
+ \tag{9}
+\]
+The error constants are uniform along the sequence under consideration.
+\end{assumption}
+
+\begin{assumption}[D3: matched-strip insertion and deletion]\label{dep:strip}
+Fix \(T_0\) and a finite list within \(o_{T_0}(1)\) of \(F(T_0)\).
+For \(T>T_0\), a quadratic partition in logarithmic wall distance separates
+an outer piece, a middle strip, and a dilated inner piece.  A matched middle
+strip of effective logarithmic length \(\Delta\) has penalty
+\[
+ 2\Astar\Delta+O(T_0^{-1}),
+ \tag{10}
+\]
+uniformly in \(T\).  Conversely every middle strip has penalty at least
+\(2\Astar\Delta-o_{T_0}(1)\).  Dilation, integer-radius rounding, and the
+outer floor used in this comparison have total error \(O(T_0^{-1})+o_T(1)\).
+\end{assumption}
+
+\begin{assumption}[D4: endpoint stability]\label{dep:stability}
+Suppose \(\Pcal_T(v)\le F(T)+o(1)\) and \(\E(v)=O(T)\).
+Here \(v\) is already in the penalty normalization of (6).  With the standard
+wall taper \(\eta\), define without any further amplitude normalization
+\[
+ f_{i,\pm}(t)=\sqrt{k_i}\,(\eta v_i)(t/k_i).
+\]
+After dilation to the half-line, decompose
+\[
+ f_{i,\pm}=\gamma_{i,\pm}u+g_{i,\pm},
+ \qquad u(t)=t^2e^{-t}/\sqrt2.
+ \tag{11}
+\]
+Then
+\[
+ \sup_y\sum_{\substack{i,\pm\\ \log k_i\in[y,y+1]}}
+ \gamma_{i,\pm}^2\le C,
+ \qquad
+ \sum_{i,\pm}E(g_{i,\pm})=O(1).
+ \tag{12}
+\]
+If a localized strip saturates the Hardy and scalar AM--GM lower bounds up to
+\(o(1)\), these estimates imply
+\[
+ \|\mathcal K*(\mu-U)\|_{L^1}=o(L^{-1/2}),
+ \qquad
+ \mathcal K(x)=4e^{-3x}e^{-2e^{-x}},
+ \tag{13}
+\]
+where \(U\) is the uniform probability law on the effective strip and
+\(\mu\) is the normalized projected radius measure.
+\end{assumption}
+
+\begin{assumption}[D5: Poisson estimate for the logarithmic grid]
+\label{dep:poisson}
+For \(g(t)=4t^3e^{-2t}\), step \(h\downarrow0\), nominal nodes
+\(r_j=e^{y_0+jh}\), and integer radii \(k_j=\operatorname{round}(r_j)\),
+the finite extended grid
+\[
+ P(r)=h\sum_jg(k_jr)
+ \tag{14}
+\]
+has, away from its two endpoint bands,
+\[
+ P(e^{-x})=1+\rho_h(x)+e_h(x),
+ \tag{15}
+\]
+where \(\rho_h\) is \(h\)-periodic, has mean zero, and
+\[
+ \|\rho_h\|_\infty\le Ch^{-5/2}e^{-\pi^2/h}.
+ \tag{16}
+\]
+Extending the nominal nodes a fixed logarithmic distance \(W\) beyond both
+ramps makes
+\[
+ \int(|e_h|+e_h^2)\dd x\le Ce^{-cW}+Ce^{-cT_0}+o_T(1).
+ \tag{17}
+\]
+The rounded grid also has \(P\ge c>0\) on the core.  Repeated rounded nodes
+may be merged by adding squared amplitudes.
+\end{assumption}
+
+\begin{assumption}[D6: projector-rank inequality]\label{dep:rank}
+Let \(I\) be an interval, \(U\) its uniform probability law,
+\(\lambda=\mu-U\), and suppose that \(\mu\) has at most \(N\) atoms.  Put
+\(\Delta=2\pi/|I|\), choose an integer \(n\), and set
+\(\Theta=n\Delta\ge4\).  Then
+\[
+ 1-\frac{N}{n+1}
+ \le C\|\mathcal K*\lambda\|_1
+ e^{\pi\Theta/2}\Theta^{-7/2}.
+ \tag{18}
+\]
+The proof retains the full projector rectangles at every Fourier band.
+\end{assumption}
+
+\begin{assumption}[D7: positivity and compact spectral gap]
+\label{dep:gap}
+For the half-line energy \(E\) and
+\(P(f)=\int_0^\infty f(t)^2t^{-2}\dd t\),
+\[
+ P(f)\le\frac18E(f),
+ \tag{19}
+\]
+with one-dimensional equality space spanned by \(u\) in (11), and
+\[
+ \frac18E(f)-P(f)\ge cE(f-\langle f,u\rangle_Eu).
+ \tag{20}
+\]
+\end{assumption}
+
+Dependencies D1--D7 are the complete inherited list.  Elementary Hardy
+inequalities, the IMS identity, the grid endpoint bounds, count accounting,
+and energy rescaling are proved below.
+
+\subsection*{Source map for the inherited results}
+
+The source names below are repository-relative and identify the exact proof
+layer that must be frozen for review.
+\begin{description}
+\item[D1]\mbox{}\\
+\path{stochastic-wall-transport/sharp/paper/Heat-Transport.tex},
+the section on reduction to one-dimensional profiles, especially the vertical
+Dirichlet trial, Fourier cost, quadrature-pair realization, and dual
+formulation.
+\item[D2]\mbox{}\\
+\path{stochastic-wall-transport/sharp/paper/frontier.tex},
+the limiting-correction theorem and equations \texttt{surface} and
+\texttt{budgetcorrection}.
+\item[D3] The localization, matched-strip, dilation, outer-floor, insertion,
+and deletion subsections of \texttt{frontier.tex}.  The integer-frequency
+rounding paragraph is part of this dependency.
+\item[D4] The subsection on near equality and convolution approximation in
+the D1 source, together with
+the local-mass and compactness estimates in \texttt{intermediate.tex} and the
+strengthened difference-of-squares argument in \texttt{joint.tex}.
+\item[D5] \texttt{Heat-Transport.tex}, the subsection on logarithmically
+spaced radii, especially equation \texttt{rho} and its rounding and tail
+estimates.
+\item[D6] \texttt{Heat-Transport.tex}, the frequency-localized rank-test
+subsection, especially equation \texttt{rank} and the full projector
+rectangles.
+\item[D7] \texttt{Heat-Transport.tex}, equations \texttt{wd} and
+\texttt{gap}, including compactness and simplicity of the half-line
+ground state.
+\end{description}
+
+\section{A localized IMS estimate}
+
+\begin{lemma}[Localized IMS]\label{lem:ims}
+Let \(v\) satisfy the hypotheses of D4, let \(A=T^{2/5}\), and let
+\(h_0,h_1,h_2\) be the outer, middle, and inner sine--cosine multipliers
+whose two transition ramps have logarithmic width \(A\) and
+\(\sum_jh_j^2=1\).  Then
+\[
+ \left|\sum_{j=0}^2\E(h_jv)-\E(v)\right|
+ \le C(A^{-1}+A^{-2})=o(1).
+ \tag{21}
+\]
+\end{lemma}
+
+\begin{proof}
+On a ramp use inward wall coordinate \(r\) and \(x=-\log r\).  Direct
+differentiation gives
+\begin{equation}
+\begin{aligned}
+ E_k(hw)-E_k(w,h^2w)
+ =\int\big[&k^{-2}\{(2h'w'+h''w)^2-2(h')^2w''w\}\\
+            &+2(h')^2w^2\big]\dd r .
+\end{aligned}
+\tag{22}
+\end{equation}
+Here primes are physical \(r\)-derivatives.  Since
+\(|h_x|\le C/A\), \(|h_{xx}|\le C/A^2\),
+\[
+ |h'|\le\frac C{Ar},\qquad |h''|\le\frac C{Ar^2}.
+\]
+Using \(2|w''w|/r^2\le(w'')^2+w^2/r^4\), we obtain
+\[
+ |E_k(hw)-E_k(w,h^2w)|
+ \le\frac C{A^2}\|w\|_{\mathcal Q_k(\mathcal R)}^2,      \tag{23}
+\]
+where \(\mathcal R\) is the union of the ramps and
+\[
+ \|w\|_{\mathcal Q_k(\mathcal R)}^2
+ =\int_{\mathcal R}\left[
+ k^{-2}\left((w'')^2+\frac{(w')^2}{r^2}+\frac{w^2}{r^4}\right)
+ +\frac{w^2}{r^2}\right]\dd r.                          \tag{24}
+\]
+This is a positive quadratic majorant.
+
+The standard wall taper is \(\eta(r)=(1-2r)^2\).  The ramps lie in
+\(r\le e^{-A}\), so \(\eta\ge1/2\) and
+\((r\partial_r)^j\eta^{-1}=O(r)\), \(j=1,2\).  From
+\(\sqrt{k}\eta w(t/k)=\gamma u(t)+g(t)\), write
+\[
+ w^{\rm pr}(r)=\frac{\gamma u(kr)}{\sqrt{k}\eta(r)},
+ \qquad
+ w^{\rm rem}(r)=\frac{g(kr)}{\sqrt{k}\eta(r)}.
+ \tag{25}
+\]
+The factors \(\eta^{-1}\) change the sum of (24) by at most
+\(O(Te^{-A})=o(1)\).
+
+For the projected part without \(\eta^{-1}\), changing variables \(t=kr\)
+expresses the four terms in (24) as
+\[
+ \gamma^2\Phi(\log(kr))\frac{\dd r}{r},
+ \tag{26}
+\]
+where \(\Phi\) can be chosen as a fixed positive sum of
+\[
+ t(u'')^2,\qquad (u')^2/t,\qquad u^2/t^3,\qquad u^2/t.
+\]
+It is integrable, is \(O(e^s)\) as \(s\to-\infty\), and decays
+exponentially as \(s\to+\infty\).  The unit-band bound (12) gives
+\[
+ \sum_{i,\pm}\|w^{\rm pr}_{i,\pm}\|_{\mathcal Q_{k_i}(\mathcal R)}^2
+ \le CA.                                                  \tag{27}
+\]
+
+For the remainders, the half-line Hardy inequalities
+\[
+ \int\frac{(g')^2}{t^2}\le4\int(g'')^2,\qquad
+ \int\frac{g^2}{t^4}\le\frac49\int\frac{(g')^2}{t^2},
+ \qquad
+ \int\frac{g^2}{t^2}\le4\int(g')^2
+ \tag{28}
+\]
+and (12) give
+\[
+ \sum_{i,\pm}\|w^{\rm rem}_{i,\pm}\|_{\mathcal Q_{k_i}(\mathcal R)}^2
+ \le C.                                                   \tag{29}
+\]
+Positivity of (24) controls the projected--remainder cross terms by
+Cauchy--Schwarz.  Finally,
+\(\sum_jE_k(w,h_j^2w)=E_k(w,w)\), including the derivative terms because
+\(\sum_jh_j^2=1\).  Summing (23) over the three multipliers and both walls
+proves (21).
+\end{proof}
+
+\section{Necessity}
+
+Assume (3).  For a physical list \(w\) within \(o(L)/b\) of \(R_N\), put
+\(v=\sqrt p\,w\).  Thus, coefficient by coefficient,
+\[
+ v_i=\sqrt p\,w_i,\qquad q_v=pq_w,\qquad
+ \E(v)=p\E(w).
+\]
+All \(f_{i,\pm}\), \(\gamma_{i,\pm}\), \(g_{i,\pm}\), and projected measures
+below are formed from this \(v\); there is no additional hatted or normalized
+list.  By (7), (9), and \(p\asymp L\),
+\[
+ \Pcal_T(v)
+ \le p+\frac{bR_N}{p}
+ =2p+C+o(1)=F(T)+o(1).                                  \tag{30}
+\]
+Thus D4 and Lemma~\ref{lem:ims} apply.
+
+Let \(\beta\) be the middle multiplier and
+\(\Delta=\int\beta^2\dd x=T-O(A)\).  Write
+\((h_0,h_1,h_2)=(h_0,\beta,h_2)\).  For any three unmultiplied lists with
+variances \(q_0,q_1,q_2\), Jensen's inequality gives pointwise
+\[
+ \frac1{\eps+\sum_{j=0}^2h_j^2q_j}
+ \le\sum_{j=0}^2\frac{h_j^2}{\eps+q_j},
+ \qquad \sum_{j=0}^2h_j^2=1.                            \tag{J}
+\]
+Indeed the denominator on the left is
+\(\sum_jh_j^2(\eps+q_j)\), and \(x\mapsto x^{-1}\) is convex.
+
+Let \(m\) be the matched middle list supplied by D3, and let
+\(\operatorname{repl}(v,m)\) be the combined list consisting of the retained
+outer piece of \(v\), the middle piece \(\beta m\), and the transported inner
+piece of \(v\).  The IMS estimate (21), the dilation estimate in D3, and (J)
+give the precise functional comparison
+\begin{equation}
+\begin{aligned}
+ \Pcal_T(\operatorname{repl}(v,m))
+ &\le \Pcal_T(v)-J_\beta(v)+J_\beta(m)+o(1),\\
+ J_\beta(a)
+ &:=\E(\beta a)+\int_0^1\frac{\beta^2}{\eps+q_a}\dd z.
+\end{aligned}
+\tag{R}
+\end{equation}
+The \(o(1)\) includes only the outer/inner IMS and transported-dilation
+errors; no part of either middle functional is absorbed into it.
+
+Now \(F(T)\le\Pcal_T(\operatorname{repl}(v,m))\), while
+\(\Pcal_T(v)=F(T)+o(1)\).  Therefore (R) gives
+\[
+ J_\beta(v)\le J_\beta(m)+o(1)
+ \le2\Astar\Delta+o(1).
+\]
+D3's deletion lower bound gives the reverse inequality.  Hence
+\[
+ J_\beta(v):=\E(\beta v)+
+ \int_0^1\frac{\beta^2}{\eps+q_v}\dd z
+ =2\Astar\Delta+o(1).                                   \tag{31}
+\]
+Every term discarded in the half-line lower bound is nonnegative.  Hence
+(31) makes both the Hardy gap and the scalar AM--GM square on the middle
+strip \(o(1)\).  D4 and D7 then give
+\[
+ \|\mathcal K*(\mu-U)\|_1=o(L^{-1/2}).                  \tag{32}
+\]
+Replacing the \(\beta^2\)-weighted interval by its uniform core costs
+\(O(A/L)=O(L^{-3/5})=o(L^{-1/2})\).
+
+Fix an arbitrary real \(c\), set
+\[
+ \Lambda_L=\log L+5\log\log L,\qquad
+ n=\left\lfloor\frac{|I|}{2\pi^2}(\Lambda_L+c)\right\rfloor,
+\tag{33}
+\]
+and use D6.  Since
+\[
+ \Theta=\frac{2\pi n}{|I|}
+ =\frac{\Lambda_L+c}{\pi}+o(1),
+\]
+the right side of (18), by (32), is
+\[
+ o(L^{-1/2})e^{(\Lambda_L+c)/2}
+ (\Lambda_L+c)^{-7/2}
+ =o_c((\log L)^{-1}).                                   \tag{34}
+\]
+If \(Z_L\le c-\delta\) along a subsequence for some \(\delta>0\), then
+\(|I|=L-O(A+\log L)\) and (33) give
+\[
+ 1-\frac{N}{n+1}\ge\frac{c_\delta}{\log L}
+\]
+for all large \(L\), contradicting (34).  Thus \(Z_L\ge c-o(1)\) for every
+fixed \(c\), and therefore \(Z_L\to+\infty\).
+
+\section{The logarithmic grid and its endpoint estimates}
+
+Assume \(Z_L\to+\infty\).  Choose
+\[
+ c_L\to\infty,\qquad
+ c_L\le\min\{Z_L/2,\log L\},\qquad
+ h=\frac{2\pi^2}{\Lambda_L+c_L}.                         \tag{35}
+\]
+Fix \(T_0\), put \(W=T_0/20\), and choose the quadratic partition so that
+the grid multiplier is one on
+\[
+ T_0+2W\le x\le T-2W.
+\]
+Put the entire outer transition ramp in
+\(T_0+W\le x\le T_0+2W\), and the entire inner transition ramp in
+\(T-2W\le x\le T-W\).  Thus, in physical wall distance,
+\[
+ \begin{array}{lll}
+ \text{inner ramp:}&0<r\le e^{2W}\eps,\\
+ \text{genuine grid core:}&e^{2W}\eps\le r\le e^{-(T_0+2W)},\\
+ \text{outer ramp:}&r\ge e^{-(T_0+2W)}.
+ \end{array}                                             \tag{G}
+\]
+Take the same nominal radii at both walls,
+\[
+ y_j=T_0-W+jh,\qquad
+ T_0-W\le y_j\le T+W,\qquad
+ k_j=\operatorname{round}(e^{y_j}).                     \tag{36}
+\]
+Repeated integer radii are merged.  For
+\[
+ \psi_k(r)=k^{-1/2}u(kr)
+\]
+give each nominal node squared coefficient \(\sqrt8\,h\).  Before the
+endpoint multiplier, one wall has
+\[
+ q_{\rm grid}(r)=\sqrt8\,h\sum_j\psi_{k_j}(r)^2
+ =\frac r{\sqrt8}P(r),
+ \qquad P(r)=h\sum_jg(k_jr).                             \tag{37}
+\]
+
+By D5,
+\[
+ P(e^{-x})=1+\rho_h(x)+e_h(x),\qquad P\ge c_0>0
+\tag{38}
+\]
+on the core.  If \(\chi\) has total variation bounded in terms of \(T_0\),
+the mean-zero periodic term satisfies
+\[
+ \left|\int\chi\rho_h\dd x\right|
+ \le C_{T_0}h\|\rho_h\|_\infty,                         \tag{39}
+\]
+because a primitive of \(\rho_h\) has norm at most
+\(h\|\rho_h\|_\infty\).
+
+The ground-state identity gives one-wall energy density \(\sqrt8P\dd x\).
+Ignoring the molecular term, which lowers resistance, the resistance density
+is \(\sqrt8P^{-1}\dd x\).  Their excess over the matched value is exactly
+\[
+ \sqrt8\frac{(P-1)^2}{P}\dd x.                          \tag{40}
+\]
+Moreover,
+\[
+ T\|\rho_h\|_\infty^2
+ \le CLh^{-5}e^{-2\pi^2/h}
+ \le Ce^{-c_L}=o(1).                                    \tag{41}
+\]
+Equations (17), (38)--(41), and D3 produce a list \(v=v_{T,T_0}\) with
+\[
+ F(T)\le\Pcal_T(v)\le F(T)+\eta(T_0)+o_T(1),
+ \qquad \eta(T_0)\to0.                                  \tag{42}
+\]
+
+\begin{lemma}[Uniform energy discrepancy]\label{lem:energy}
+The list in (42) satisfies
+\[
+ \E(v)=p+\delta,\qquad |\delta|\le C_{T_0}.
+ \tag{43}
+\]
+\end{lemma}
+
+\begin{proof}
+For the two wall grids, the ground-state identity and (39) give
+\[
+ \E_{\rm strip}=\Astar(T-T_0)+O_{T_0}(1).
+\]
+The endpoint IMS terms, the retained outer piece, the dilated inner piece,
+and integer rounding in D3 have total energy \(O_{T_0}(1)\), uniformly in
+\(T\).  Since \(p=\Astar T\), (43) follows.
+\end{proof}
+
+\begin{lemma}[Uniform molecular denominator]\label{lem:molecular}
+For the list in (42),
+\[
+ J(v):=\eps\int_0^1\frac{\dd z}{(\eps+q_v)^2}
+ \le C_{T_0}.                                           \tag{44}
+\]
+\end{lemma}
+
+\begin{proof}
+Use the explicit geometry (G), and set
+\[
+ C_1=e^{2W},\qquad r_0=e^{-(T_0+2W)}.
+\]
+On each half-slab,
+\[
+\begin{array}{ll}
+0<r<C_1\eps, & q_v\ge0,\\
+C_1\eps\le r\le r_0, & q_v\ge c_1r,\\
+r\ge r_0, & q_v\ge c_2\eps^{1/2},
+\end{array}                                              \tag{45}
+\]
+where \(c_1,c_2>0\) depend only on \(T_0\).  The first region contains the
+entire inner transition ramp, so it uses only the molecular denominator.
+The middle region is the genuine grid core: its multiplier is exactly one,
+and the middle line follows by retaining the nominal nodes with
+\(-1\le y_j+\log r\le0\): there are \(\asymp h^{-1}\) such nodes, each
+weighted by \(h\), and \(g\) is bounded below on the corresponding compact
+interval.  No property of the fixed base list is used here.  The third
+region contains the entire outer transition ramp.  Add there the
+frequency-one profile
+\[
+ c_{T_0}\eps^{1/4}z^2(1-z)^2.
+\]
+Its energy is \(O_{T_0}(\eps^{1/2})\), while its square is bounded below by
+a multiple of \(\eps^{1/2}\) for \(r\ge r_0\).  Thus common zeros of the
+fixed base profiles are irrelevant in every region.
+
+Splitting (44) according to (45) gives
+\[
+\begin{aligned}
+J(v)
+&\le2\eps\int_0^{C_1\eps}\frac{\dd r}{\eps^2}
+ +2\eps\int_{C_1\eps}^{r_0}\frac{\dd r}{(\eps+c_1r)^2}
+ +\frac{\eps}{c_2^2\eps}\\
+&\le2C_1+\frac2{c_1}+\frac1{c_2^2}.
+\end{aligned}
+\]
+\end{proof}
+
+\section{Exact energy-rescaling cancellation}
+
+\begin{lemma}[Budget restoration]\label{lem:rescale}
+Suppose \(p\to\infty\), \(\eps=p/b\), and
+\[
+ \E(v)=p+\delta,\quad |\delta|\le K,\qquad
+ \E(v)+R_1(v)=2p+C+\xi,\quad |\xi|\le K,\qquad J(v)\le K.
+ \tag{46}
+\]
+Put \(s=p/(p+\delta)\).  Then
+\[
+ pR_s(v)=p^2+p(C+\xi)+\delta(C+\xi-J(v))+O_K(1).
+ \tag{47}
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(R=R_1(v)\).  Differentiation gives
+\[
+ R'_1=-(R-J),\qquad
+ R''_t=2\int\frac{q_v^2}{(\eps+tq_v)^3}\dd z.           \tag{48}
+\]
+For \(1/2\le t\le3/2\),
+\[
+ \frac{2q^2}{(\eps+tq)^3}\le\frac{16}{\eps+q},
+\]
+so \(R''_t\le16R=O(p)\).  Since \(s-1=-\delta/(p+\delta)\),
+\[
+ R_s=R+\frac{\delta}{p+\delta}(R-J)+O_K(p^{-1}).        \tag{49}
+\]
+Set \(D=C+\xi\), so \(R=p+D-\delta\).  Exact algebra gives
+\begin{equation}
+\begin{aligned}
+p\left[R+\frac{\delta}{p+\delta}(R-J)\right]
+&=p^2+pD+\delta(D-J)\\
+&\quad-\frac{\delta^2(D-J+2p)}{p+\delta}.
+\end{aligned}
+\tag{50}
+\end{equation}
+The last term and \(p\) times the remainder in (49) are \(O_K(1)\).
+\end{proof}
+
+\section{Exact count accounting and sufficiency}
+
+Let \(M_0(T_0)\) be the number of additional distinct radii in the retained
+outer piece, dilated inner piece, and outer floor.  The nominal grid in (36)
+has at most
+\[
+ 1+\frac{T-T_0+2W}{h}
+\]
+nodes, and merging rounded duplicates can only decrease the count.  Thus
+\[
+ N_{\rm con}\le
+ M_0(T_0)+1+\frac{T-T_0+2W}{h}.                         \tag{51}
+\]
+Since \(\Astar Te^T=b\),
+\[
+ T=L-\log L-\log\Astar+o(1).                            \tag{52}
+\]
+Multiplying (51) by \(2\pi^2/L\), and using (35), gives the explicit estimate
+\begin{equation}
+\begin{aligned}
+\frac{2\pi^2N_{\rm con}}L
+&\le
+\frac{T-T_0+2W}{L}(\Lambda_L+c_L)
++O_{T_0}(L^{-1})\\
+&=\Lambda_L+c_L+o_{T_0}(1).
+\end{aligned}
+\tag{53}
+\end{equation}
+The same radii are used at both walls, so no factor two occurs.  Since
+\(c_L\le Z_L/2\), (53) is strictly below
+\(\Lambda_L+Z_L=2\pi^2N/L\) for all large \(L\).
+
+From (8), (42), and Lemmas~\ref{lem:energy}--\ref{lem:molecular},
+\[
+ |\xi|\le\eta(T_0)+o_T(1)+O(T^{-1}).
+\]
+Scale the list by \(\sqrt{s}\), so its energy is exactly \(p\), and then
+divide amplitudes by \(\sqrt p\).  By (7) and Lemma~\ref{lem:rescale},
+\[
+ bR_N\le p^2+pC+p\eta(T_0)+o_{T_0}(L)+O_{T_0}(1).
+\tag{54}
+\]
+Comparing with (9) yields
+\[
+ 0\le bR_N-bR_\infty
+ \le p\eta(T_0)+o_{T_0}(L)+O_{T_0}(1).                 \tag{55}
+\]
+Choose \(T_0=T_0(L)\to\infty\) diagonally so slowly that
+\[
+ \eta(T_0)\to0,\qquad
+ C_{T_0}^2=o(L),\qquad
+ T_0\Lambda_L=o(L),\qquad M_0(T_0)=o(L).
+\tag{56}
+\]
+The available margin \(Z_L-c_L\to\infty\) makes (53) valid for the same
+diagonal.  Equation (55) is then \(o(L)\), proving sufficiency and completing
+Theorem~\ref{thm:main}.
+
+\section{Proof-dependency checklist for two fresh reviewers}
+\label{sec:review}
+
+The reviews should be independent: Reviewer A should reconstruct the analytic
+necessity chain without using Reviewer B's notes; Reviewer B should
+reconstruct the constructive sufficiency and budget restoration.
+
+\subsection*{Reviewer A: necessity and localization}
+
+\begin{enumerate}
+\item \textbf{D1 normalization.} Re-derive (1), (2), and (7), including the
+factor \(b=B^2/2\), wall reflection, and the convention that \(d\) includes
+the vertical direction.
+\item \textbf{D2 conversion.} Starting from the limiting correction theorem,
+derive both (8) and (9) with the same \(C\); check that
+\(\Astar=\sqrt{32}\) and \(p=\Astar T\).
+\item \textbf{Near minimizer.} Verify every inequality in (30), especially
+that \(o(L)/p=o(1)\).
+\item \textbf{IMS identity.} Differentiate (22) independently.  Confirm the
+physical derivatives \(h_r=-h_x/r\) and
+\(h_{rr}=(h_{xx}+h_x)/r^2\).
+\item \textbf{Positive majorant.} Check (23)--(24) term by term.  Confirm
+that it controls projected--remainder cross terms without any post-cutoff
+orthogonality assumption.
+\item \textbf{Wall taper.} Verify the division by
+\(\eta=(1-2r)^2\), including the \(O(Te^{-A})\) error and the fact that both
+ramps lie in \(r\le e^{-A}\).
+\item \textbf{Kernel bound.} Recompute the four kernels in (26), their
+behavior at \(0\) and \(\infty\), and the deduction of (27) from the
+unit-band mass bound.
+\item \textbf{Remainders.} Prove all three Hardy inequalities in (28) with
+the correct clamped traces and derive (29).
+\item \textbf{Replacement.} Re-derive the pointwise Jensen inequality (J)
+and the exact competitor inequality (R), including the signs of both middle
+functionals.  Then audit D3 to derive (31) and check that every discarded
+Hardy and AM--GM term is nonnegative.
+\item \textbf{Convolution rate.} Reconstruct D4 and D7 from the strip gaps,
+including the normalization by an interval of length \(\asymp L\), to obtain
+the strict little-\(o\) rate in (32).
+\item \textbf{Rank arithmetic.} Reprove D6 or inspect its full-rectangle
+Fourier decomposition.  Verify (33)--(34) and the contradiction when
+\(Z_L\le c-\delta\).
+\end{enumerate}
+
+\subsection*{Reviewer B: construction, endpoints, and rescaling}
+
+\begin{enumerate}
+\item \textbf{Grid normalization.} Starting from \(u(t)=t^2e^{-t}/\sqrt2\),
+verify (37), the squared coefficient \(\sqrt8h\), and the two-wall energy
+coefficient \(\Astar\).
+\item \textbf{Poisson estimate.} Reconstruct D5, including the exponent
+\(-\pi^2/h\), the power \(h^{-5/2}\), finite-grid truncation, integer
+rounding, and merging repeated radii.
+\item \textbf{Endpoint lower bound.} Prove \(P\ge c_0\) by counting
+\(\asymp h^{-1}\) nodes in a fixed logarithmic window; do not use a single
+node, whose contribution is only \(O(h)\).
+\item \textbf{First-order cancellation.} Prove (39) by a periodic primitive
+and bounded variation.  Verify the exact quadratic identity (40).
+\item \textbf{Critical exponent.} Substitute (35) into (41) and check the
+cancellation of \(L(\log L)^5\).
+\item \textbf{Penalty approximation.} Audit every endpoint, IMS, dilation,
+and outer-floor contribution in (42).  Confirm that its error is
+\(\eta(T_0)+o_T(1)\), uniformly in the long strip.
+\item \textbf{Energy discrepancy.} Reconstruct Lemma~\ref{lem:energy};
+specifically rule out an \(O(T\|\rho_h\|_\infty)\) first-order error.
+\item \textbf{Molecular denominator.} Verify the ramp placement (G): the
+entire inner ramp must lie in the molecular region, the bound \(q\ge c r\)
+must be used only where the grid multiplier is one, and the entire outer
+ramp must lie where the added floor is positive.  Check the outer profile's
+cost and every integral in (44), without assuming that the fixed base has no
+common zeros.
+\item \textbf{Taylor bound.} Re-derive (48)--(50), including the uniform
+bound \(R''_t\le16R\).  Confirm exact cancellation of the two \(p\delta\)
+terms and the direction of the final physical resistance bound.
+\item \textbf{Node count.} Check (51)--(53), including \(T=L-\log L-
+\log\Astar+o(1)\), the lack of a wall factor two, duplicate merging, and the
+finite base radii.
+\item \textbf{Diagonal choice.} Construct an explicit subsequence-wise
+diagonal satisfying (56), including the finite base count \(M_0(T_0)\), and
+retaining the count margin.
+\end{enumerate}
+
+\subsection*{Joint sign-off}
+
+Both reviewers should separately answer:
+\begin{enumerate}
+\item Does any step use finite numerical evidence to infer an asymptotic
+statement?
+\item Is any constant called uniform while depending on \(T\), \(L\), the
+number of profiles, or the largest radius?
+\item Are the scalar radius count and the number of real stochastic drivers
+kept distinct?
+\item Does the result depend on D2's limiting-correction theorem, and is that
+dependency stated rather than silently reproved?
+\item Is the final claim exactly (3)--(4), with no claim about finite-budget
+support or the smallest possible driver dimension?
+\end{enumerate}
+
+\section{Review record and current claim boundary}
+
+The theorem is internally derived from D1--D7 and the new estimates proved
+here.  Two fresh reviewers independently completed the preceding checklists.
+The first review found that an earlier draft had left the Jensen replacement
+implicit and had extended the lower bound \(q\gtrsim r\) across a transition
+ramp where a fixed base list could have common zeros.  The final source now
+displays the exact Jensen competitor and separates the molecular region, the
+true grid core, and the outer floor.  The second review reconstructed the IMS
+identity and the inherited D4+D7+D6 chain, including the strict
+little-\(o\) convolution rate.  Both reviewers then rechecked the patched
+source and reported no remaining contradiction; their reports and the
+checksum manifest accompany this supplement.
+
+The result remains an internally reviewed mathematical proposal.  It has not
+received external peer review or proof-assistant formalization.  Its claim is
+exactly Theorem~\ref{thm:main}: it does not determine finite-budget optimizer
+support or the smallest possible real driver dimension.
+
+\end{document}
