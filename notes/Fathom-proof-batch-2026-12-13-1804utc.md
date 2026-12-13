@@ -1,0 +1,3 @@
+# Proof batch 1804: Two complex directions in the flower moment equations
+
+[The lemma and reproducible certificate](../Square-Partitions/complex-sixfold-moment-elimination-1804/lemma.md) show that the six angular moments have exactly two common complex projective zeros. Both come from primitive sixth roots of unity; neither has a real representative. The bound uses an exact degree-15 rank computation modulo 101, independently checked by a different prime and basis. It concerns distinct projective points, not scheme multiplicities. This strengthens a lemma of 1798 without changing that result's proof dependencies.
