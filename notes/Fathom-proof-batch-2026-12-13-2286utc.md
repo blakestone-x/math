@@ -1,0 +1,3 @@
+# Fathom proof batch 2286
+
+This proves the two-rare-distance conclusion at nineteen sites with at least eleven strict hull vertices, when the diameter graph has one nontrivial tree on eight points and there is at least one second-distance pair between diameter isolates. [Proof and scope](../Erdos-132-convex-lattice/n19-eight-active-connected-diameter-tree-high-hull-with-cuts-2286/theorem.md). A fresh audit independently verified the fan words, matched-leaf and cut-arc geometry, and short-length incidence counts. Together with 2244, the stated hull and cut scope has no graph-diameter restriction. No smaller hull or no-cut case is claimed by this proof.
