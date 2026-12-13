@@ -1,0 +1,984 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[top=.95in,bottom=1in,left=1.05in,right=1.05in,headheight=15pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,tikz,booktabs}
+\definecolor{ink}{HTML}{182A36}
+\definecolor{accent}{HTML}{075D60}
+\definecolor{pale}{HTML}{E9F4F0}
+\definecolor{quiet}{HTML}{456073}
+\definecolor{warm}{HTML}{A44423}
+\definecolor{light}{HTML}{F9ECE4}
+\usepackage[colorlinks=true,allcolors=accent,bookmarksnumbered=true,pdfauthor={Research draft},pdftitle={When reoptimization is close to optimal in a fixed-budget knapsack}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\parthead}{INTRODUCTION}
+\fancyhead[L]{\color{quiet}\sffamily\footnotesize FIXED-BUDGET KNAPSACK}
+\fancyhead[R]{\color{quiet}\sffamily\footnotesize \parthead}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Research draft\quad/\quad 13 December 2026}
+\fancyfoot[R]{\color{accent}\sffamily\small\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{firstpage}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{7pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{accent}\sffamily #1}{#1}}}
+\newcommand{\headword}[1]{\par\smallskip\noindent{\color{accent}\sffamily\bfseries #1}\enspace}
+\newcommand{\regular}[2]{\href{https://github.com/blakestone-x/math/blob/67b946e367d990eb3e4ad7edbc4bce047acf1213/Online-Subsequence-Selection/fixed-budget-knapsack-logarithmic-boundary-1774/#1}{#2}}
+\newcommand{\steps}[2]{\href{https://github.com/blakestone-x/math/blob/8b9ddefb2628ac2ecd43e1bd8cd50c159eb74a2d/Online-Subsequence-Selection/fixed-budget-knapsack-typical-law-counterexamples-1780/#1}{#2}}
+\newcommand{\parttitle}[4]{%
+\clearpage\setcounter{section}{0}\renewcommand{\theHsection}{#1.\arabic{section}}%
+\renewcommand{\parthead}{#1\enspace/\enspace #2}\phantomsection\pdfbookmark[0]{Part #1: #3}{part-#1}%
+{\noindent\color{accent}\bfseries\sffamily PART #1}\par\vspace{5pt}%
+{\noindent\fontsize{20}{24}\selectfont\bfseries #3\par}\vspace{7pt}%
+{\noindent\color{quiet}\small #4\par}\smallskip}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=9000
+\raggedbottom
+\begin{document}
+\color{ink}
+\thispagestyle{firstpage}
+\pdfbookmark[0]{Overview}{overview}
+\noindent{\color{accent}\sffamily\small\bfseries PROBABILITY\enspace/\enspace ONLINE DECISIONS}\hfill
+{\color{quiet}\sffamily\small RESEARCH DRAFT}\par
+\vspace{5pt}
+{\color{accent}\hrule height .85pt}
+\vspace{14pt}
+{\noindent\fontsize{22}{26}\selectfont\bfseries
+When reoptimization is close to optimal\\in a fixed-budget knapsack\par}
+\vspace{6pt}
+{\noindent\color{accent}\sffamily\large Two bounded gaps and a family of counterexamples\par}
+\vspace{8pt}
+{\noindent\color{quiet}\sffamily\small Prepared for Blake Stone\quad/\quad AI-assisted manuscript\quad/\quad Not externally refereed\par}
+\vspace{15pt}
+\noindent The next item has a known size. Should we accept it, or save the remaining capacity for future offers? One simple policy recomputes a cutoff at each step so that, on average, accepting below it would exhaust the remaining budget. Arlotto and Xie~\cite{AX} ask when the cost of replacing an optimal online policy by this rule stays bounded as the number of offers grows.
+\par\medskip
+\noindent\textbf{\color{accent}The answer depends on the density near the moving cutoff.} For unit rewards and sufficiently regular sizes, the online policies share a logarithmic loss relative to a deterministic upper bound. The offline selector loses only a bounded amount. Without that regularity, even a continuous density nondecreasing near zero can make the gap \emph{between the two online policies} grow logarithmically along a subsequence.
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[pale] (0,0) rectangle (7.45,2.05);
+\fill[light] (7.72,0) rectangle (15.17,2.05);
+\node[anchor=west,accent,font=\sffamily\small\bfseries] at (.22,1.72){I\;\; REGULAR BOUNDARY};
+\node[anchor=west,ink,font=\large] at (.22,1.02){$V-D=O(1)$};
+\node[anchor=west,quiet,font=\small] at (.22,.42){Under the hypotheses of Part I.};
+\node[anchor=west,warm,font=\sffamily\small\bfseries] at (7.94,1.72){II\;\; THIN TRANSITIONS};
+\node[anchor=west,ink,font=\large] at (7.94,1.02){$V-D\sim c\log n,\quad c>1/504$};
+\node[anchor=west,quiet,font=\small] at (7.94,.42){At the horizons of Example A.};
+\end{tikzpicture}
+\end{center}
+\noindent Here $V$ and $D$ denote expected rewards, not realized counts on a common path. The fixed capacity is essential: an interior-load expansion cannot be applied unchanged when the available capacity per period tends to zero. The second example in Part II shows that even a density asymptotic to a pure power may yield a growing gap.
+\par\medskip
+\noindent\textbf{\color{accent}\sffamily Reading guide.}\enspace
+The two arguments are self-contained, with independent section and equation numbering. Part I proves the regular expansion and a separate offline bound for the entire 2020 typical class. Part II limits the scope of any universal version of the online conjecture. It does not disprove a claim about an unspecified large class of laws.
+\par\medskip
+\noindent{\small\color{quiet}The source proofs, exact diagnostics and internal mathematical reviews are linked on the last page. This is a review manuscript, not a notice of publication, formal verification or external peer review.}
+
+
+\parttitle{I}{REGULAR BOUNDARY}{Two bounded gaps and the effective logarithm}{In a one-resource stochastic knapsack with fixed capacity and many offers, the consumption per period tends to zero. We prove a common expansion, with bounded remainders, for the optimal online policy and dynamic fluid reoptimization. The logarithm is of the effective scale (capacity divided by the current fluid cutoff), not of the horizon. We also derive the expected loss of the clairvoyant fractional solution and an additional half-unit rounding term for equal rewards. The online proof uses a correction smoothed at successive scales of relative load. The results address both conjectures in \S{}9 of Arlotto and Xie (2020) for an explicit class. A separate bound for the offline conjecture covers their entire 2020 typical class. We do not presume a meaning of ``most'' among continuous laws.}
+
+\sect{Model and statements}
+
+There are $n$ iid opportunities of a fixed known law, each either empty or an offer with observed reward $0<R\le M<\infty$ and size $W>0$; both coordinates can be random and dependent. Empty offers give zero contributions throughout. At budget $x$ acceptance is irrevocable and requires $W\le x$; an online rule uses only the history up to and including the offer and independent randomization. Write $V(n,x)$ for the supremal expected online reward, $D(n,x)$ for the reoptimized rule below, $P(n,x)$ for the expected offline maximum and $P_f(n,x)$ for its fractional relaxation, with clairvoyance in the last two cases. Fix $0<b<\infty$ and consider $0<x\le b$.
+
+For an offer let $T=W/R$. Define
+\[
+ F(t)=\mathbb E[R\,1_{T\le t}],\quad
+ m(t)=\mathbb E[W\,1_{T\le t}]=\int_0^t r\,dF(r),
+ \qquad Q(t)=\mathbb E[W^2\,1_{T\le t}].
+\]
+Assume that near zero $F$ has continuous positive density $f$ on a punctured interval. No regularity elsewhere is required. For $u=x/n$ small set
+\[
+ y=m^{-1}(u),\quad h(u)=F(y),\quad H(n,x)=nh(u),\quad
+ z=x/y,\quad a(y)=\frac{Q(y)-m(y)^2}{2y^3f(y)}.                         \tag{1}
+\]
+With $k$ periods left \textbf{including the current period}, and remaining budget $x$, the reoptimized rule accepts exactly when $W\le x$ and $T\le y(x/k)$, where $y(u)=m^{-1}(u)$ in the indicated small-load range. Outside that range use any fixed feasible continuation; with $x\le b$ this concerns only boundedly many final periods. At zero budget no reward can be earned.
+
+For unit rewards with arrival probability $p>0$ and conditional size cdf $F_0$, our $F=pF_0$. Then $H(n,x)=npF_0(\epsilon_{np}(x))$ and the rule is exactly the threshold $\min\{x,\epsilon_{kp}(x)\}$ of Arlotto--Xie (18) when their continuation convention is used. Other constant rewards follow by multiplying unit rewards and all values by the same constant.
+
+\headword{Boundary regularity.}Suppose that, near zero,
+\[
+ 0<c\le \frac{t f(t)}{F(t)}\le C<\infty,                                           \tag{2}
+\]
+and that for small $t,r>0$ with $|\log(r/t)|\le1$,
+\[
+ |\log f(r)-\log f(t)|\le \omega(|\log(r/t)|)+\omega(t),\qquad
+ \int_0^1\omega(v)\,\frac{dv}{v}<\infty,                                           \tag{3}
+\]
+where $\omega$ is nonnegative, nondecreasing and continuous, with $\omega(0)=0$. Logarithms are natural. The second term in (3) permits fine-scale oscillation with sufficiently small amplitude. These are hypotheses on the \textbf{reward-weighted ratio law}, not a joint smoothness hypothesis.
+
+\headword{Theorem A (online).}Under (2)--(3), for $n\to\infty$ uniformly over $0<x\le b$,
+\[
+ V(n,x)=H(n,x)-a(y)\log^+ z+O(1),\qquad
+ D(n,x)=H(n,x)-a(y)\log^+ z+O(1).                                       \tag{4}
+\]
+In particular the optimality gap is bounded independently of the horizon.
+
+\headword{Theorem B (offline).}Under (2)--(3), along every such sequence with $z\to\infty$,
+\[
+ P_f(n,x)=H(n,x)-a(y)+o(1).
+ \quad\text{For unit rewards,}\quad
+ P(n,x)=H(n,x)-a(y)-\tfrac12+o(1).                                       \tag{5}
+\]
+In general $0\le P_f-P\le M$. Even without (2)--(3), for unit rewards under Arlotto--Xie's 2020 Definition 1,
+\[
+                       0\le H(n,x)-P(n,x)=O(1).                         \tag{6}
+\]
+This last bound is uniform for $0<x\le b$, with no need for $z\to\infty$.
+
+\headword{Examples.}For fixed $x>0$ and unit rewards the assumptions (2)--(3) imply both actual prophet-to-online regrets are $\Theta(\log n)$: $a$ stays bounded above and away from zero and $\log z\asymp\log n$, as seen below. In particular if $f(t)=\lambda d t^{d-1}(1+O(t^\alpha))$ near zero, with $\lambda,d,\alpha>0$, both online values equal
+\[
+ H(n,x)-\frac{\log n}{2(d+1)(d+2)}+O(1),
+ \qquad P(n,x)=H(n,x)-\frac{d+3}{2(d+2)}+o(1).                        \tag{7}
+\]
+Indeed $m(y)\sim\lambda d y^{d+1}/(d+1)$, $Q(y)\sim\lambda d y^{d+2}/(d+2)$, with relative errors $O(y^\alpha)$, so $a(y)=1/(2(d+2))+O(y^{\min(d,\alpha)})$. Formula (7) retains the \textbf{exact} fluid term, whose own subleading corrections need not be bounded. For the three densities $1,2w,2(1-w)$ on $(0,1)$ in Arlotto--Xie \S{}7, the log coefficients are $1/12,1/24,1/12$ and the offline deficits tend to $2/3,5/8,2/3$. The uniform offline constant is already in Gnedin (2020).
+
+Conditions (2)--(3) also allow $t^{d-1}$ times a power of $\log(1/t)$, or times any positive smooth periodic function of $\log t$ near zero. Their log densities have bounded slopes in $\log t$; integrating over $[t/2,t]$ gives one side of (2), and a geometric sum over dyadic intervals, with at most polynomial factors in their index, gives the other. No limiting power index is required. In the heterogeneous model the logarithmic term need not have a coefficient bounded away from zero. No triangular array of offer laws is asserted.
+
+\sect{Fluid calculus and scale estimates}
+
+The deterministic dual bound for any policy, even fractional and clairvoyant, is
+\[
+ x/y+n\mathbb E[(R-W/y)_+]=H(n,x).
+\]
+One has $h(0)=0$, $h'(u)=1/y$ and $h''(u)=-1/(y^3 f(y))$. Write $\rho(u)=u/y$ and $B(y)=y^2 f(y)/m(y)$. By integrating (2), $t^C\le F(ty)/F(y)\le t^c$ for $0<t\le1$. Therefore
+\[
+ m(y)\asymp y F(y),\qquad \rho(u)\asymp h(u),\qquad
+ B(y)\asymp 1,\qquad 0\le a(y)\lesssim1.                              \tag{8}
+\]
+Indeed the first lower bound follows from $[y/2,y]$, and $Q(y)\le M y m(y)$. For unit rewards $Q(y)\gtrsim y m(y)$ by that same interval and $m(y)^2=o(y m(y))$. The power bounds also give the claimed logarithmic scale at fixed $x$. Constants throughout are uniform in the indicated states, but may depend on the law and $b$.
+
+Use coordinates
+\[
+ s=\log u,\quad \ell=\log z=\log n+L(s),\qquad L(s)=\log\rho(e^s).
+\]
+Both $\log y$ and $L$ are Lipschitz in $s$, since their derivatives are $1/B$ and $1-1/B$ respectively. Set $A(s)=a(y(e^s))$. For nearby $s,s+v$, the increments of $A,L'$ and $\log(-h''(e^s))$ are bounded by
+\[
+                      C_1[\omega_1(|v|)+\omega_1(y)].                   \tag{9}
+\]
+Here and below we may enlarge the modulus by fixed dilations, constant multiples, and a linear term, all preserving the Dini integral. This follows from (3), (8) and $|Q(y')-Q(y)|\le M\max(y',y)|m(y')-m(y)|$. We use $\omega$ for a common enlarged modulus. For larger $|v|\le1$, boundedness of $A$ suffices for its estimate in (9). Extend $A$ constantly beyond its small-load range; only arguments at sufficiently small loads will matter.
+
+\sect{The correction at successive resolutions}
+
+Let $\kappa$ be a smooth probability density supported on $[-1,1]$, and write $A_r$ for the convolution of $A$ with this kernel scaled to width $e^{-r/2}$. Define for $\ell>0$
+\[
+ J(s,\ell)=\int_0^\ell A_r(s)\,dr,\quad
+ \eta(\ell)= e^{-\ell/4}+
+          \int_0^\ell e^{-(\ell-r)/4}\omega(e^{-r/4})\,dr,\quad
+ I(\ell)=\int_0^\ell\eta(r)\,dr.
+\]
+For $\ell\le0$ take $J=I=0$. The envelope $\eta$ is integrable by the Dini condition and Fubini; it controls both $e^{-\ell/4}$ and $\omega(e^{-\ell/4})$ up to constants for $\ell\ge1$ (use the last unit interval). Consequently $|\eta'|\lesssim\eta$, $\eta(\ell)\to0$ and $\eta$ is comparable at bounded shifts.
+
+For large $\ell$, $y=x/z\le b e^{-\ell}$, and the following estimates hold even at bounded perturbations of the coordinates:
+\[
+\begin{split}
+ J&=A(s)\ell+O(1),\qquad J_\ell=A(s)+O(\eta(\ell)),\\
+ |J_s|+|J_{s\ell}|&\lesssim \sqrt z\,\eta(\ell),\quad
+ |J_{ss}|\lesssim z\eta(\ell),\quad |J_{\ell\ell}|\lesssim\eta(\ell).
+\end{split}                                                             \tag{10}
+\]
+In fact $A_r-A$ is bounded by a constant times $\omega(e^{-r/2})+\omega(y)$. For the $j$-th $s$ derivative of $A_r$ ($j=1,2$) the same bound applies times $e^{jr/2}$, by differentiating the kernel after subtracting the point value using zero kernel-derivative integral. For $\partial_r A_r$ the multiplier is bounded by a constant instead. Integrating the first bound uses $\ell\omega(y)=O(1)$, from monotonicity and the Dini integral. For the $s$ derivatives, split at $\ell/2$ and divide by $e^{j\ell/2}$: the first half costs $O(e^{-j\ell/4})$ and the second $O(\omega(e^{-\ell/4}))$. These observations prove (10).
+
+\sect{One-step drift at the reoptimized offer}
+
+Work first with $k$ sufficiently large, $0<x\le b$ and $z=k\rho(x/k)$ sufficiently large, using (1) with $k$ replacing $n$. The offer selected by $T\le y$ is automatically feasible since $W\le My<x$. Write $Y=W1_{T\le y}$ and $G=R1_{T\le y}$. Then $\mathbb E Y=u$, $\mathbb E G=h(u)$ and $\operatorname{Var}Y=2a(y)y^3 f(y)$. The next load is $u'=u+(u-Y)/(k-1)$. For $d=(u'-u)/u$,
+\[
+ |d|\lesssim z^{-1},\qquad
+ \mathbb E d=0,\quad \mathbb E|d|\lesssim 1/k,\qquad
+ \mathbb E d^2\lesssim1/(kz),                                          \tag{11}
+\]
+using $z\lesssim k$ and $Q(y)\le M y u$. Let primes on state functions denote evaluation at $(k-1,x-Y)$. Taylor expansion of $h$, using (9) for the relative variation of $h''$ along this step, gives
+\[
+ H-\mathbb E(H'+G)=
+       \frac{\operatorname{Var}Y}{2(k-1)y^3 f(y)}+O(\eta(\ell)/k)
+     =\frac{a(y)}{k}+O(\eta(\ell)/k).                                    \tag{12}
+\]
+The $O$ estimate is absolute, including small variance.
+
+For $\Delta s=s'-s$ and $\Delta\ell=\ell'-\ell$, we have
+\[
+\begin{split}
+ |\Delta s|+|\Delta\ell|&=O(z^{-1}),\quad
+ \mathbb E[(\Delta s)^2+(\Delta\ell)^2]=O(1/(kz)),\\
+ \mathbb E\Delta s&=O(1/(kz)),\qquad
+ \mathbb E\Delta\ell=-1/k+O(\eta(\ell)/k).
+\end{split}
+\]
+Indeed $\Delta s=\log(1+d)$ and $\Delta\ell=\log(1-1/k)+L(s')-L(s)$; the first-order remainder for $L$ is at most $O(\eta(\ell)|\Delta s|)$ by (9). Applying (10) and then $I'=\eta$, $|\eta'|\lesssim\eta$, yields
+\[
+ J-\mathbb E J'=\frac{a(y)}k+O(\eta(\ell)/k),\qquad
+ I-\mathbb E I'=\frac{\eta(\ell)}k(1+o(1))\qquad(z\to\infty).              \tag{13}
+\]
+For example, the $J_{ss}$ error is $O(z\eta(\ell)/(kz))$; this explains the choice of smoothing widths.
+
+\sect{Arbitrary online deviations and comparison}
+
+Consider $U_\pm=H-J\pm K I$ for a fixed positive $K$. Under the reoptimized action their expected one-step residuals (current potential minus expected reward and successor potential) are
+\[
+                    O(\eta(\ell)/k)\ \pm K\frac{\eta(\ell)}k(1+o(1)),    \tag{14}
+\]
+with the first error independent of $K$. We show that optimizing the one-step action against $U_+$ can lower its residual by only $o_K(\eta(\ell)/k)$.
+
+An offer with feasible weight $w\ge x/2$ is rejected in this one-step optimization for large $z$. Indeed the fluid opportunity cost at period $k-1$ is at least $w/y(x/(k-1))\gtrsim z$ by concavity; the corrections at either end are $O_K(1+\log z)$, since any smaller-budget state at $k-1$ has scale at most $C_2 z$ by (8) and monotonicity of $h$. At zero budget set all potentials to zero. For $0<w<x/2$ (10) bounds the derivative of $J$ in the budget on $[x-w,x]$ at period $k-1$ by $O(\sqrt z\,\eta(\ell)/x)$: $\partial_x s=1/x$ and $\partial_x\ell=L'(s)/x$ at each state, and scales on this interval are comparable. The derivative of $I$ is $O(\eta(\ell)/x)$. Thus the opportunity cost for $U_+$ is at least
+\[
+                \frac w y[1-O_K(\eta(\ell)/\sqrt z)].
+\]
+Here we also used $y(x/(k-1))/y=1+O(1/k)$. In particular offers with $T>2y$ cannot become profitable. On $T\le2y$ we also have $w\le2My$, so the fluid derivative along the short interval is $(1+O(1/z))/y$. The opportunity cost has the matching upper estimate. Consequently a change from the reoptimized action can improve the one-step value only when $|T/y-1|\le C_K\eta(\ell)/\sqrt z$, and by at most $C_K R\eta(\ell)/\sqrt z$ there. By (2) the expected improvement is
+\[
+ O_K\big(F(y)\eta(\ell)^2/z\big)=O_K(\eta(\ell)^2/k)=o_K(\eta(\ell)/k).
+\]
+This bound applies to adaptive randomized decisions by conditioning on all past observations.
+
+Choose $K$ large compared to the absolute error constant in (14), then choose a sufficiently large fixed scale cutoff. Above it $U_+$ is a supersolution for every policy, and $U_-$ a subsolution for the reoptimized policy. Below it, (8) and the fluid bound give bounded values and bounded potentials. For any bounded set of small horizons the rewards are also bounded; one may set the potentials to zero there, using direct bounded comparison as the base and starting the drift estimates only where the entire successor row uses the formulas. More explicitly, choose $k_0$ so $b/k_0$ is in the small-load range; use the formulas for $k\ge k_0$, direct comparison at $k_0$, and enlarge the scale cutoff to cover any further exceptional finite rows. Add and subtract one sufficiently large constant respectively, leaving all one-step drifts unchanged. Induction gives $U_- - C_3\le D\le V\le U_+ + C_3$. The boundedness of $I$ and (10) prove (4).
+
+\sect{Fractional clairvoyance: a bound without the continuity modulus}
+
+The following two bounds near zero suffice here:
+\[
+             m(t)\gtrsim t F(t),\qquad t^2 f(t)/m(t)\gtrsim 1.           \tag{15}
+\]
+They hold under (2). They also follow from Arlotto--Xie (2020) Definition 1 for unit rewards, including $p<1$: for some $0<\lambda,\gamma<1$, $F(\lambda t)\le\gamma F(t)$, and $t^3 f(t)$ is nondecreasing near zero. Thus
+\[
+ \lambda(1-\gamma)tF(t)\le\int_{\lambda t}^t w f(w)\,dw
+                      \le (1/\lambda-1)t^2 f(t).
+\]
+This also forces positivity of the density there.
+
+Samplewise put
+\[
+ B_n(v)=vx/y+\sum_{i=1}^n (R_i-vW_i/y)_+,\qquad
+ S(v)=\sum_{i=1}^n W_i1_{T_i\le y/v}\qquad(v>0).
+\]
+The fractional optimum $L_n$ equals $\min_{v\ge0}B_n(v)$, by taking offers in increasing $T$, splitting at most one, and pricing by its reciprocal ratio (or price zero if all fit). Dropping that one fractional offer loses at most $M$. For unit rewards the integer optimum is exactly $\lfloor L_n\rfloor$. By convexity, integration of the one-sided slopes gives
+\[
+ B_n(1)-L_n=\frac1y\left[
+  \int_0^1 (x-S(v))_+\,dv+\int_1^\infty(S(v)-x)_+\,dv\right].             \tag{16}
+\]
+Ties affect only finitely many integration points. Also $\mathbb E B_n(1)=H$.
+
+Assume $z\ge1$ (otherwise (15) bounds $H$). On $1/2\le v\le2$ write $\mu_v=n m(y/v)$. By the second bound of (15), $|\mu_v-x|\gtrsim x|v-1|$, on the appropriate side of $x$. The summands of $S(v)$ are bounded by $2My$ and its variance by $2My\mu_v$. By Bernstein's inequality and Cauchy--Schwarz, the expected relevant positive part in (16) is bounded by
+\[
+                    C_4\,x z^{-1/2}\exp[-c_4 z(v-1)^2].                 \tag{17}
+\]
+Indeed, for $\mu_v\le2x$ the deviation event costs at most $2\exp(-c_5 z(v-1)^2)$ and the positive part there is bounded by $|S(v)-\mu_v|$. For $\mu_v>2x$ use the bound $x$ on the shortfall and lower-tail probability at most $\exp(-c_6\mu_v/y)$. Over $0<v<1/2$, monotonicity and the bound at $1/2$ suffice. Over $v>2$ the integral divided by $y$ is at most
+\[
+ 1_{\{S(2)\ge x\}}\sum_i R_i1_{\{T_i\le y/2\}}.
+\]
+This follows by integrating each $W_i/y$ over $2<v\le y/T_i$. The event has probability at most $\exp(-c_7 z)$ by (15) and Bernstein, and the sum has second moment $O(z+z^2)$ by (15), independence and bounded rewards. Integrating (17) proves the uniform bound for the fractional deficit, and hence (6).
+
+\sect{The fractional constant and rounding}
+
+Now assume (2)--(3), with $z\to\infty$. Define
+\[
+ \beta=\frac{y^2 f(y)}{m(y)},\qquad
+ \sigma^2=\frac{Q(y)-u^2}{yu},\qquad
+ Z_n=\frac{S(1)-x}{y\sqrt z}.
+\]
+The parameters are bounded and $\beta$ is bounded away from zero. Work on any subsequence where they converge to $\beta_*,\sigma_*^2$ respectively. The independent centered summands of $Z_n$ are bounded by $O(z^{-1/2})$ and the total variance is $\sigma^2$, so $Z_n\Rightarrow Z\sim N(0,\sigma_*^2)$, allowing zero variance.
+
+For fixed $s$ and $v=1+s/\sqrt z$,
+\[
+ \frac{S(v)-x}{y\sqrt z}=Z_n-\beta s+o_{L^2}(1).                         \tag{18}
+\]
+The mean difference follows by integrating $r f(r)$ between $y$ and $y/v$, using (3). The variance of the difference, before scaling, is at most $2My|\mu_v-x|=O(y^2\sqrt z)$, by applying the summand bound to this single interval. The approximation is uniform in probability on every bounded $s$ interval: use a finite grid, monotonicity of $S$, and the bounded slopes of the affine comparison.
+
+Substitute $v=1+s/\sqrt z$ in (16). The tails $|s|>L$ contribute vanishing expectation as first $n$, then $L$, tends to infinity by (17) and the two remote estimates. On compact intervals the scaled positive parts converge in law to the appropriate parts of $Z-\beta_* s$, with uniformly bounded second moments pointwise, so (17) also gives convergence of the integrated expectations. The integrated limiting area is $Z^2/(2\beta_*)$, by adding the two triangular areas (at most one is positive). Thus jointly
+\[
+ (Z_n,B_n(1)-L_n)\Rightarrow(Z,Z^2/(2\beta_*)),\qquad
+ \mathbb E[B_n(1)-L_n]\to\sigma_*^2/(2\beta_*).
+\]
+Since $\sigma^2/(2\beta)=a(y)$, this proves the fractional assertion by subsequences.
+
+For unit rewards, $\{B_n(1)\}$ modulo one converges jointly with $Z_n$ to a uniform circle variable independent of $Z$. Indeed for a nonzero integer Fourier index $j$ and fixed real frequency $t$ for $Z_n$, the one-offer factor, up to deterministic phases, is
+\[
+  1-F(y)+ F(y)\,\mathbb E\!\left[
+   \exp\{2\pi i j(1-W/y)+ i t W/(y\sqrt z)\}\mid W\le y,\text{ offer}\right].
+\]
+Here $F(y)$ includes the arrival probability. On $[1/2,1]$ the conditional density of $W/y$ is bounded below uniformly by (2). Hence the conditional characteristic factor stays strictly inside the unit disk: split off a fixed positive multiple of the uniform law on that interval. The full product vanishes since $nF(y)\gtrsim z$. Together with the zero Fourier mode this proves the joint convergence. The compact approximation in (18) and the same tail control give joint convergence also with the loss in (16). Subtracting it preserves the uniform limit modulo one for $L_n$. The discontinuity of the fractional-part representative has zero mass in this limit, so $\mathbb E\{L_n\}\to1/2$. This proves (5).
+
+\clearpage\sect{Sources, scope and checks}
+
+Primary literature checked 13 December 2026:
+
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \href{https://people.duke.edu/~aa249/ArlottoXie-DSKP-LogNheuristic-SSY2020.pdf\#page=21}{Arlotto and Xie (2020), \S{}\S{}1, 4, 7--9}~\cite{AX}. Definition 1 and Theorem 1 give their class and logarithmic upper bound. Our unit-reward $D$ uses their (18), not a newly optimized cutoff. Their (41) and following conjecture motivate (4)--(6). The $O(1)$ statements concern differences of expectations, not pathwise bounds.
+\item \href{https://arxiv.org/pdf/2007.07850\#page=11}{Gnedin (2020), \S{}9, (25)--(26)}~\cite{G} already obtains the $2/3$ deficit for uniform samples at fixed capacity. \href{https://link.springer.com/article/10.1007/s10440-021-00424-3}{Seksenbayev (2021)}~\cite{S} treats uniform optimal sequential selection and logarithmic asymptotics. These special cases are not claimed as new.
+\item \href{https://arxiv.org/abs/2012.07933}{Jiang and Zhang (2020)}~\cite{JZ} study broader resource systems with stochastic consumption and heterogeneous rewards, including logarithmic upper bounds; our heterogeneous assertion is for a single resource with the stated ratio regularity. \href{https://arxiv.org/pdf/2611.37827\#page=9}{Arlotto, Kuo and Xie (2026), \S{}\S{}3--4}~\cite{AKX} give a fixed-capacity variance and distributional comparison. Their Definition 1 is not the 2020 definition. Its inverse elasticity estimate implies $F_0(t)=\lambda t^d(1+O(t^{3/4}))$ by integrating the logarithmic derivative, and hence the density hypothesis of (7). A change in boundedly many terminal periods does not affect the bounded-error conclusions.
+\item \href{https://cc8029.github.io/papers/chen_chen_wang_zhang_resource_allocation_26.pdf\#page=15}{Chen, Chen, Wang and Zhang (30 November 2026), \S{}\S{}4.1--4.3, Theorem 4.1}~\cite{CCWZ} give the analogous common curvature--variance logarithmic correction for a much broader allocation model \textbf{on compact interior load sets}. Their local covariance coefficient specializes to (1). Our bounded-budget regime has $x/n\to0$ and singular curvature; their uniformity over compact interior sets does not justify substitution of this sequence. Indeed substituting $\log n$ for $\log z$ would give the wrong leading correction in (7).
+\end{itemize}
+
+
+The comparisons are not a priority claim. No formal verification or external peer review is asserted. Run \textbf{python3 -IB verify.py} and compare \textbf{replay.txt} for finite algebra and distribution diagnostics; these do not certify the limiting arguments.
+
+\par\vspace{12pt}
+\noindent{\color{accent}\sffamily\bfseries Three examples in Part I, \S1}\par
+\smallskip
+\noindent For each density on $(0,1)$ and a fixed positive capacity, let $h_1$ and $h_2$ denote the coefficient of $\log n$ in the two online deficits and the limiting offline deficit, respectively. All deficits here are relative to the exact fluid value $H$.
+\begin{center}
+\renewcommand{\arraystretch}{1.36}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Density $f(w)$ & Power index $d$ & Online $h_1$ & Offline $h_2$\\
+\midrule
+$1$ & $1$ & $1/12$ & $2/3$\\
+$2w$ & $2$ & $1/24$ & $5/8$\\
+$2(1-w)$ & $1$ & $1/12$ & $2/3$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent The uniform and decreasing triangular laws have the same leading powers at zero, but different fluid values. The table concerns the corrections, not the leading term.
+
+\parttitle{II}{THIN TRANSITIONS}{A logarithmic gap at a thin transition}{We construct a fixed continuous density in Arlotto and Xie's 2020 typical class for which the optimal online knapsack policy beats their reoptimized policy by order $\log n$ on a subsequence. The two leading losses have different constants, with bounded remainders. The optimal constant is a matching root for two half-line differential equations. Even for a density asymptotic to a pure power, nondecreasing near zero and of any prescribed finite smoothness, a gap of order $\sqrt{\log n}$ is possible. The proof is by direct one-step comparison, not a diffusion-limit assumption.}
+
+\sect{Problem and headline examples}
+
+Items have unit reward and iid positive sizes with cdf $F$ and density $f$. One item appears in each period; accept or reject it when observed. An acceptance subtracts the size from the available capacity and must leave the capacity nonnegative. Let $V(k,x)$ be the maximal expected number accepted online with $k$ periods left and capacity $x$, including the current decision. Put
+\[
+ m(y)=\int_0^y w f(w)\,dw,\qquad Q(y)=\int_0^y w^2 f(w)\,dw.
+\]
+Let $D(k,x)$ be the expected count under the reoptimized policy of \href{https://people.duke.edu/~aa249/ArlottoXie-DSKP-LogNheuristic-SSY2020.pdf\#page=9}{Arlotto--Xie (2020), \S{}4, (18)}~\cite{AX}: accept exactly when the size is at most $\min\{x,\sup\{y:m(y)\le x/k\}\}$. Write $H(k,x)=kF(m^{-1}(x/k))$ for the fluid upper bound when the load $x/k$ is small, with $H(k,0)=0$.
+
+Their \href{https://people.duke.edu/~aa249/ArlottoXie-DSKP-LogNheuristic-SSY2020.pdf\#page=21}{\S{}9, (41)}~\cite{AX} conjectures a bounded difference of the two expected online values for a large class. The examples here show why a positive result cannot simply quantify over their whole 2020 typical class, or just assume that a density is asymptotic to a power. This does not negate a statement about an unspecified large class. We do not use any stronger 2026 definition of typical.
+
+\headword{A. A fixed law with logarithmic loss.}Fix a smooth nondecreasing step $\theta$ equal to zero on $(-\infty,0]$ and one on $[1,\infty)$, for instance the normalized integral of a positive smooth bump on $(0,1)$ flat at both ends. Put $s_j=2^{-j}$, $j\ge1$, and on $s=s_j\le t<2s$ set
+\[
+        g(t)=\frac s2\left(1+\theta((t-s)/s^2)\right).
+\]
+Set $g(0)=0$, extend to $t\ge1$ by $\tfrac12(1-\theta(t-1))$, and normalize $f=Cg$ to integrate to one. This continuous density is nondecreasing near zero, so $F(\alpha t)\le\alpha F(t)$ for $0<\alpha<1$ there and $t^3 f(t)$ is nondecreasing. Both conditions in Arlotto--Xie's Definition 1 hold.
+
+For fixed unit capacity and $n=n_j=\lfloor1/m(s_j)\rfloor$, as $j\to\infty$,
+\[
+\begin{split}
+ H(n,1)-D(n,1)&=\tfrac7{60}\log(1/s_j)+O(1),\\
+ H(n,1)-V(n,1)&=\tfrac7{90}\nu(2)\log(1/s_j)+O(1),                    \end{split}\tag{1}
+\]
+where the root $\nu(2)$ is defined in \S{}4. In particular
+\[
+ \lim_{j\to\infty}\frac{V(n_j,1)-D(n_j,1)}{\log n_j}
+      =\tfrac7{270}\,[3/2-\nu(2)]>\tfrac1{504}.                         \tag{2}
+\]
+
+\headword{B. Arbitrarily high finite smoothness and an ordinary power asymptotic.}For every integer $h\ge0$ there is a compactly supported $C^h$ density, nondecreasing near zero and satisfying $f(t)\sim C t^{d-1}$ at zero with $d=2h+2$, for which at the same dyadic choice $n_j=\lfloor1/m(s_j)\rfloor$,
+\[
+              V(n_j,1)-D(n_j,1)\sim\frac{(\log2)^2}{8(d+2)}\sqrt j.
+                                                                            \tag{3}
+\]
+The law does not change with the horizon. Section 8 gives this construction and a more general criterion for vanishing transition heights.
+
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=24cm,y=11.5cm, font=\small]
+\fill[light] (.25,0) rectangle (.3125,.28);
+\draw[quiet,->] (0,0)--(.531,0) node[right]{$t$};
+\draw[quiet,->] (0,0)--(0,.3) node[above]{$g(t)$};
+\foreach \x/\lab in {.125/8,.25/4,.5/2}{
+ \draw[quiet] (\x,0) -- ++(0,-.006) node[below]{$\frac{1}{\lab}$};
+}
+\draw[quiet] (.3125,0)--++(0,-.006) node[below]{$\frac5{16}$};
+\foreach \y/\lab in {.125/8,.25/4}{
+ \draw[quiet] (0,\y) -- ++(-.003,0) node[left]{$\frac{1}{\lab}$};
+ \draw[quiet!35,densely dotted] (0,\y)--(.5,\y);
+}
+\draw[accent,line width=1.3pt] plot coordinates {(0.000000000,0.000000000)
+(0.001953125,0.000976562)
+(0.001953248,0.000976563)
+(0.001953371,0.000976563)
+(0.001953494,0.000976659)
+(0.001953617,0.000977887)
+(0.001953740,0.000983049)
+(0.001953863,0.000995438)
+(0.001953986,0.001017198)
+(0.001954109,0.001048804)
+(0.001954232,0.001089395)
+(0.001954356,0.001137383)
+(0.001954479,0.001190985)
+(0.001954602,0.001248567)
+(0.001954725,0.001308791)
+(0.001954848,0.001370640)
+(0.001954971,0.001433353)
+(0.001955094,0.001496335)
+(0.001955217,0.001559048)
+(0.001955340,0.001620896)
+(0.001955463,0.001681121)
+(0.001955586,0.001738702)
+(0.001955709,0.001792305)
+(0.001955832,0.001840292)
+(0.001955955,0.001880884)
+(0.001956078,0.001912490)
+(0.001956201,0.001934250)
+(0.001956324,0.001946639)
+(0.001956447,0.001951801)
+(0.001956571,0.001953029)
+(0.001956694,0.001953124)
+(0.001956817,0.001953125)
+(0.001956940,0.001953125)
+(0.003906250,0.001953125)
+(0.003906250,0.001953125)
+(0.003906742,0.001953125)
+(0.003907234,0.001953126)
+(0.003907727,0.001953317)
+(0.003908219,0.001955773)
+(0.003908711,0.001966097)
+(0.003909203,0.001990876)
+(0.003909696,0.002034395)
+(0.003910188,0.002097607)
+(0.003910680,0.002178790)
+(0.003911172,0.002274766)
+(0.003911664,0.002381970)
+(0.003912157,0.002497133)
+(0.003912649,0.002617582)
+(0.003913141,0.002741280)
+(0.003913633,0.002866705)
+(0.003914126,0.002992670)
+(0.003914618,0.003118095)
+(0.003915110,0.003241793)
+(0.003915602,0.003362242)
+(0.003916094,0.003477405)
+(0.003916587,0.003584609)
+(0.003917079,0.003680585)
+(0.003917571,0.003761768)
+(0.003918063,0.003824980)
+(0.003918555,0.003868499)
+(0.003919048,0.003893278)
+(0.003919540,0.003903602)
+(0.003920032,0.003906058)
+(0.003920524,0.003906249)
+(0.003921017,0.003906250)
+(0.003921509,0.003906250)
+(0.007812500,0.003906250)
+(0.007812500,0.003906250)
+(0.007814469,0.003906250)
+(0.007816438,0.003906252)
+(0.007818407,0.003906634)
+(0.007820376,0.003911547)
+(0.007822344,0.003932195)
+(0.007824313,0.003981751)
+(0.007826282,0.004068791)
+(0.007828251,0.004195215)
+(0.007830220,0.004357581)
+(0.007832189,0.004549532)
+(0.007834158,0.004763940)
+(0.007836127,0.004994266)
+(0.007838095,0.005235165)
+(0.007840064,0.005482560)
+(0.007842033,0.005733411)
+(0.007844002,0.005985339)
+(0.007845971,0.006236190)
+(0.007847940,0.006483585)
+(0.007849909,0.006724484)
+(0.007851878,0.006954810)
+(0.007853846,0.007169218)
+(0.007855815,0.007361169)
+(0.007857784,0.007523535)
+(0.007859753,0.007649959)
+(0.007861722,0.007736999)
+(0.007863691,0.007786555)
+(0.007865660,0.007807203)
+(0.007867629,0.007812116)
+(0.007869597,0.007812498)
+(0.007871566,0.007812500)
+(0.007873535,0.007812500)
+(0.015625000,0.007812500)
+(0.015625000,0.007812500)
+(0.015632876,0.007812500)
+(0.015640751,0.007812504)
+(0.015648627,0.007813269)
+(0.015656502,0.007823094)
+(0.015664378,0.007864390)
+(0.015672253,0.007963502)
+(0.015680129,0.008137581)
+(0.015688004,0.008390430)
+(0.015695880,0.008715162)
+(0.015703755,0.009099064)
+(0.015711631,0.009527880)
+(0.015719506,0.009988532)
+(0.015727382,0.010470330)
+(0.015735257,0.010965119)
+(0.015743133,0.011466822)
+(0.015751008,0.011970678)
+(0.015758884,0.012472381)
+(0.015766759,0.012967170)
+(0.015774635,0.013448968)
+(0.015782510,0.013909620)
+(0.015790386,0.014338436)
+(0.015798261,0.014722338)
+(0.015806137,0.015047070)
+(0.015814012,0.015299919)
+(0.015821888,0.015473998)
+(0.015829763,0.015573110)
+(0.015837639,0.015614406)
+(0.015845514,0.015624231)
+(0.015853390,0.015624996)
+(0.015861265,0.015625000)
+(0.015869141,0.015625000)
+(0.031250000,0.015625000)
+(0.031250000,0.015625000)
+(0.031281502,0.015625000)
+(0.031313004,0.015625008)
+(0.031344506,0.015626538)
+(0.031376008,0.015646188)
+(0.031407510,0.015728780)
+(0.031439012,0.015927005)
+(0.031470514,0.016275162)
+(0.031502016,0.016780860)
+(0.031533518,0.017430324)
+(0.031565020,0.018198128)
+(0.031596522,0.019055760)
+(0.031628024,0.019977065)
+(0.031659526,0.020940660)
+(0.031691028,0.021930238)
+(0.031722530,0.022933643)
+(0.031754032,0.023941357)
+(0.031785534,0.024944762)
+(0.031817036,0.025934340)
+(0.031848538,0.026897935)
+(0.031880040,0.027819240)
+(0.031911542,0.028676872)
+(0.031943044,0.029444676)
+(0.031974546,0.030094140)
+(0.032006048,0.030599838)
+(0.032037550,0.030947995)
+(0.032069052,0.031146220)
+(0.032100554,0.031228812)
+(0.032132056,0.031248462)
+(0.032163558,0.031249992)
+(0.032195060,0.031250000)
+(0.032226562,0.031250000)
+(0.062500000,0.031250000)
+(0.062500000,0.031250000)
+(0.062626008,0.031250000)
+(0.062752016,0.031250017)
+(0.062878024,0.031253076)
+(0.063004032,0.031292375)
+(0.063130040,0.031457560)
+(0.063256048,0.031854010)
+(0.063382056,0.032550324)
+(0.063508065,0.033561719)
+(0.063634073,0.034860647)
+(0.063760081,0.036396255)
+(0.063886089,0.038111520)
+(0.064012097,0.039954129)
+(0.064138105,0.041881320)
+(0.064264113,0.043860477)
+(0.064390121,0.045867286)
+(0.064516129,0.047882714)
+(0.064642137,0.049889523)
+(0.064768145,0.051868680)
+(0.064894153,0.053795871)
+(0.065020161,0.055638480)
+(0.065146169,0.057353745)
+(0.065272177,0.058889353)
+(0.065398185,0.060188281)
+(0.065524194,0.061199676)
+(0.065650202,0.061895990)
+(0.065776210,0.062292440)
+(0.065902218,0.062457625)
+(0.066028226,0.062496924)
+(0.066154234,0.062499983)
+(0.066280242,0.062500000)
+(0.066406250,0.062500000)
+(0.125000000,0.062500000)
+(0.125000000,0.062500000)
+(0.125504032,0.062500000)
+(0.126008065,0.062500034)
+(0.126512097,0.062506151)
+(0.127016129,0.062584751)
+(0.127520161,0.062915119)
+(0.128024194,0.063708020)
+(0.128528226,0.065100649)
+(0.129032258,0.067123438)
+(0.129536290,0.069721294)
+(0.130040323,0.072792510)
+(0.130544355,0.076223041)
+(0.131048387,0.079908259)
+(0.131552419,0.083762639)
+(0.132056452,0.087720953)
+(0.132560484,0.091734572)
+(0.133064516,0.095765428)
+(0.133568548,0.099779047)
+(0.134072581,0.103737361)
+(0.134576613,0.107591741)
+(0.135080645,0.111276959)
+(0.135584677,0.114707490)
+(0.136088710,0.117778706)
+(0.136592742,0.120376562)
+(0.137096774,0.122399351)
+(0.137600806,0.123791980)
+(0.138104839,0.124584881)
+(0.138608871,0.124915249)
+(0.139112903,0.124993849)
+(0.139616935,0.124999966)
+(0.140120968,0.125000000)
+(0.140625000,0.125000000)
+(0.250000000,0.125000000)
+(0.250000000,0.125000000)
+(0.252016129,0.125000000)
+(0.254032258,0.125000068)
+(0.256048387,0.125012302)
+(0.258064516,0.125169501)
+(0.260080645,0.125830238)
+(0.262096774,0.127416039)
+(0.264112903,0.130201297)
+(0.266129032,0.134246876)
+(0.268145161,0.139442589)
+(0.270161290,0.145585020)
+(0.272177419,0.152446082)
+(0.274193548,0.159816517)
+(0.276209677,0.167525278)
+(0.278225806,0.175441906)
+(0.280241935,0.183469144)
+(0.282258065,0.191530856)
+(0.284274194,0.199558094)
+(0.286290323,0.207474722)
+(0.288306452,0.215183483)
+(0.290322581,0.222553918)
+(0.292338710,0.229414980)
+(0.294354839,0.235557411)
+(0.296370968,0.240753124)
+(0.298387097,0.244798703)
+(0.300403226,0.247583961)
+(0.302419355,0.249169762)
+(0.304435484,0.249830499)
+(0.306451613,0.249987698)
+(0.308467742,0.249999932)
+(0.310483871,0.250000000)
+(0.312500000,0.250000000)
+(0.500000000,0.250000000)};
+\draw[warm,<-] (.283,.185) --(.355,.175) node[anchor=west,align=left,font=\footnotesize] {width $s^2$ at $s=\tfrac14$};
+\end{tikzpicture}
+\caption{\small\textbf{Example A before normalization.} Each transition doubles the height. Here $\theta(v)=e^{-1/v}/(e^{-1/v}+e^{-1/(1-v)})$ for $0<v<1$. Only a finite portion of the staircase is drawn; this illustration is not part of the verification.}
+\end{figure}
+
+\sect{A local transition theorem}
+
+Here are sufficient conditions used in proving both examples. Assume $f$ is continuous and $f(t)\asymp t^{d-1}$ near zero for a fixed $d\ge2$. Along a sequence $s\downarrow0$ use
+\[
+ n=\lfloor 1/m(s)\rfloor,\quad q=1/n,\quad a=q/s,\quad
+ \sigma^2=Q(s)/(qs).
+\]
+Thus $q\asymp s^{d+1}$, $a\asymp s^d$, $\sigma^2\asymp1$ and $m(s)/q=1+O(q)$. Suppose for constants $c_+,c_->0$, allowed to depend on $s$ but uniformly bounded above and away from zero, with $1\le r=c_-/c_+\le2$, the density of $T=W/s$ satisfies
+\[
+ \frac{s f(st)}a=\frac1{c_\pm}+O(|t-1|+s)
+       \quad\text{for } C_1s<\pm(t-1)<c_1,                             \tag{4}
+\]
+for fixed $C_1,c_1>0$. It is bounded above and below there and through the omitted transition by power comparability (shrink $c_1$ if necessary). The plus sign is on the \textbf{larger-size} side.
+
+\headword{Local theorem.}Under these assumptions, uniformly along the sequence,
+\[
+ H(n,1)-D(n,1)=\lambda_D\log(1/s)+O(1),\qquad
+ H(n,1)-V(n,1)=\lambda_V\log(1/s)+O(1),                                \tag{5}
+\]
+where
+\[
+          \lambda_D=\frac{\sigma^2(c_++c_-)}4,\qquad
+          \lambda_V=\frac{\sigma^2 c_+}2\,\nu(r).
+\]
+We prove this with no claim that the optimal rule is itself reoptimization, or that its state converges to a stationary diffusion.
+
+\subsection*{A preliminary bound for terminal states}
+
+For $0<x\le1$ and $u=x/k$ small, put $y=m^{-1}(u)$ and $h_0(u)=F(y)$. Then
+\[
+ h_0(u)\asymp u^p,\quad h_0'(u)=1/y,\quad
+ -h_0''(u)=1/(y^3 f(y))\asymp u^{p-2},\qquad p=\frac d{d+1}.
+\]
+The deterministic dual price $1/y$ gives $H(k,x)=k h_0(u)\ge V(k,x)$. We need
+\[
+          0\le H(k,x)-D(k,x)\lesssim 1+\log^+(k u^p).                   \tag{6}
+\]
+First, for all sufficiently large $k$, the one-step expected loss in $H$ under reoptimization, including the current reward, is $O(1/k)$. Indeed if $Y$ is the size used and $v=(x-Y)/(k-1)$, split the loss into the lost immediate net reward relative to the cutoff $y$ at price $1/y$, and
+\[
+              (k-1)\mathbb E[h_0(u)+h_0'(u)(v-u)-h_0(v)] .
+\]
+The first is zero unless $x<y$, in which case $ku^p\lesssim1$ and it is at most $h_0(u)$. In the second term the bracket is $O(u^{p-2}(v-u)^2)$ for $0\le v\le2u$: Taylor for $v\ge u/2$, and the size bound $O(u^p)$ otherwise. Use $\mathbb E Y^2\le Q(y)=O(u^{2-p})$. At zero capacity the loss vanishes.
+
+To sum this bound, fix initial load $u=x/k$, and stop at $k_*=\lceil u^{-p}\rceil$ periods left, or immediately if $k\le k_*$. Take the initial load small enough that $k_*$ exceeds the preceding fixed cutoff. Clipping at any intervening state with $i$ periods left occurs only for current load $v\lesssim i^{-1/p}$. The expected increase in load in one step is $(v-\mathbb E Y)/(i-1)$, zero without clipping and otherwise at most $C i^{-1/p}/(i-1)$. Thus the expected terminal load is at most $u+O(k_*^{-1/p})=O(u)$. Jensen and $h_0(v)\lesssim v^p$ bound the expected remaining fluid value by $O(1)$, and the sum until then proves (6). If stopping immediately, $ku^p$ is bounded already.
+
+\sect{Anchor price, state and limiting equations}
+
+Define the static dual and scaled coordinates
+\[
+ \mathcal H(k,x)=x/s+k\,\mathbb E(1-T)_+,\qquad
+ L=ka,\qquad z=(x/s-L)/\sqrt L.
+\]
+Thus $L\le1/s$ for $k\le n$. For $R=\mathcal H-V$ or $\mathcal H-D$, the one-step recursion adds the nonnegative loss
+\[
+ \ell(I,T)=(1-T)_+-(1-T)I,\qquad
+ L'=L-a,\qquad z'=\frac{\sqrt L\,z+a-TI}{\sqrt{L-a}},                  \tag{7}
+\]
+then uses successor $R(k-1,x-sTI)$. Here $I$ is the feasible acceptance indicator. For $V$ the pointwise minimum is taken after observing $T$; for $D$ the given action is used. Formula (7) follows by subtraction of the two successive static duals and expectation. In particular both regrets relative to $\mathcal H$ are nonnegative.
+
+Write
+\[
+ g_0(z)=\tfrac12 c_{\operatorname{sgn}z} z^2,\qquad
+ g_0^*(p)=\tfrac1{2c_{\operatorname{sgn}p}}p^2,
+\]
+both zero at zero. These functions are convex conjugates. We will use functions $U=U_V,U_D$ solving respectively
+\[
+\begin{split}
+ \lambda_V&=\tfrac12\sigma^2 U_V''+\tfrac z2U_V'-g_0^*(U_V'),\\
+ \lambda_D&=\tfrac12\sigma^2 U_D''-\tfrac z2U_D'+g_0(z).                 \end{split}\tag{8}
+\]
+For either solution with $U(0)=0$ we require uniformly
+\[
+ U'(z)=g_0'(z)+O((1+|z|)^{-1}),\quad
+ U(z)=g_0(z)+O(\log(2+|z|)),\qquad
+ U''\ \text{bounded and Lipschitz}.                                    \tag{9}
+\]
+These equations will give the local leading cancellation, and a separate comparison will handle the accumulated errors and all exit states.
+
+\sect{Solving the two equations}
+
+For the reoptimized equation take on $z\ge0$
+\[
+ U_D'(z)= c_+ z + (c_+\sigma^2-2\lambda_D)\,\sigma^{-2}
+                \int_0^\infty e^{-(2zt+t^2)/(2\sigma^2)}\,dt .
+\]
+On $z\le0$ take the negative of the expression at $-z$ with $c_-$ in place of $c_+$. The values agree at zero by (5), and their derivatives agree by (8). Differentiating the integral verifies the equation and bounds (9) directly.
+
+For the optimal equation let
+\begingroup\small
+\[
+ \phi_v(t)=\int_0^\infty w^{-v}e^{-(t+w)^2/2}\,dw\quad(0<v<1),
+ \qquad \phi_1(t)=e^{-t^2/2},\qquad
+ \phi_v(t)=-\phi_{v-1}'(t)\quad(1<v<2).
+\]
+\endgroup
+Integration by parts, then differentiation for $v>1$, gives
+\[
+                   \phi_v''+t\phi_v'+v\phi_v=0.
+\]
+For $v<1$ the function is positive, tends to zero at both infinities and has negative derivative at zero. At $-\infty$ the limit follows by splitting at $w=|t|/2$ and bounding the second part by a constant times $|t|^{-v}$. Every critical point is a strict maximum, so the peak $b(v)$ is unique and negative. For $v>1$, on $[0,\infty)$ the function is positive with positive derivative at zero and limit zero; define $b(v)$ to be the unique positive peak there. Put $b(1)=0$.
+
+The peak is strictly increasing in $v$. Indeed for $v_2>v_1$ the Wronskian
+\[
+ e^{t^2/2}(\phi_{v_2}'\phi_{v_1}-\phi_{v_2}\phi_{v_1}')
+\]
+is strictly decreasing past the larger peak, by the differential equations, and tends to zero. If $b(v_2)\le b(v_1)$ its value at $b(v_1)$ would be nonpositive. For continuity at 1 and the endpoint 2 one may normalize to value one at zero: for $v<1$, as $v\uparrow1$ the divergent factor from $w=0$ leaves $e^{-t^2/2}$ locally uniformly with derivatives. From above at 1 use $-\phi_0'=e^{-t^2/2}$ in the limiting integral. As $v\uparrow2$ normalize instead by $\phi_{v-1}(0)$, giving $t e^{-t^2/2}$, with peak 1. The simple critical points give continuity, including these limits. Set $b(2)=1$.
+
+For $1<r\le2$ there is a unique $\nu=\nu(r)\in(1,r)$ with
+\[
+                          b(\nu)+b(\nu/r)=0.                             \tag{10}
+\]
+The left side has strict opposite signs at the endpoints. Set $\nu(1)=1$. In particular $\nu(r)$ and $\nu(r)/r$ range over compact subsets of $(0,2)$ as $1\le r\le2$.
+
+On $t\ge b(v)$ put $p_v=-\phi_v'/\phi_v$. It starts at zero, is positive afterwards and satisfies $p_v'=v-tp_v+p_v^2$. Define
+\[
+ U_V'(z)=
+ \begin{cases}
+ c_+\sigma p_\nu(z/\sigma),& z\ge\sigma b(\nu),\\
+ -c_-\sigma p_{\nu/r}(-z/\sigma),&z\le\sigma b(\nu).
+ \end{cases}                                                             \tag{11}
+\]
+The zero values match, as do the slopes $c_+\nu=c_-\nu/r$. The Riccati equation proves (8) with (5).
+
+For clarity, as $t\to\infty$,
+\[
+ p_v(t)=t+(1-v)/t+O(t^{-3})
+\]
+uniformly over the needed ranges, with the remainder differentiable twice with the corresponding inverse powers. In the integral for $v<1$ set $w=u/t$ to obtain $e^{-t^2/2}t^{v-1}\Gamma(1-v)$ times the expectation of $e^{-X^2/(2t^2)}$ for a unit-rate gamma variable of shape $1-v$. This expectation is $1+O(t^{-2})$ with each fixed number of derivatives of corresponding order, by bounded gamma moments. For $v>1$ differentiate the formula for $v-1$ once. These estimates justify the Wronskian limit as well. On compact intervals of the indicated half-lines, continuity and positivity after the indicated normalizations give the derivative bounds. Thus (9) holds.
+
+A useful \textbf{strict separation} follows without any numerical special-function estimates. Test the optimal equation at $Z\sim N(2h,\sigma^2)$. Integration by parts cancels the terms $\sigma^2 U_V''/2-(Z-2h)U_V'/2$ in expectation, giving
+\[
+ \lambda_V=\mathbb E[(Z-h)U_V'(Z)-g_0^*(U_V'(Z))]
+                 \le \mathbb E g_0(\sigma G+h)
+\]
+for standard normal $G$. At $h=0$ the last expression is $\lambda_D$, its derivative is $-(c_--c_+)\sigma/\sqrt{2\pi}$ and its second derivative is at most $c_-$. Minimizing the quadratic upper bound gives
+\[
+                 \lambda_D-\lambda_V\ge
+            \frac{(c_--c_+)^2\sigma^2}{4\pi c_-}.                        \tag{12}
+\]
+
+\sect{Local estimates at the moving price}
+
+Write $B=1+|z|$, and work for large $L$ and $|z|\le\varepsilon\sqrt L$, with $\varepsilon>0$ sufficiently small. All estimates below hold with the same constants up to $2\varepsilon$ by reducing the allowed $\varepsilon$. We always have $s\le1/L$.
+
+For $t$ near 1 put $M_s(t)=m(st)/q$ and let $I_t=1_{T\le t}$. By (4),
+\[
+\begin{split}
+ M_s(1+v)&=1+v/c_{\operatorname{sgn}v}+O(v^2+s),\\
+ k\mathbb E\ell(I_{1+v},T)&=\frac{L v^2}{2c_{\operatorname{sgn}v}}
+                               +O\big(L(|v|^3+s|v|)\big).                \end{split}\tag{13}
+\]
+Indeed the respective integrands from 1 involve the scaled density times $t$ and $|t-1|$, and the exceptional strip has length $O(s)$. At $v=0$ the leading terms with ambiguous signs are zero. The reoptimized threshold in $T$ units, denoted $t_D$, is not clipped because $x/s=L+z\sqrt L\gg1$. It solves $M_s(t_D)=1+z/\sqrt L$. The inverse of the piecewise-linear term is Lipschitz; the exact slopes are bounded above and away from zero. Consequently
+\[
+ t_D=1+g_0'(z)/\sqrt L+O(B^2/L),\quad
+ k\mathbb E\ell(I_{t_D},T)=g_0(z)+O(B^3/\sqrt L).                        \tag{14}
+\]
+The latter follows from (13), since the quadratic on the two sides is continuously differentiable with derivative bounded by a constant times the distance from 1. Also $\mathcal H-H=k\mathbb E\ell(I_{t_D},T)$ exactly, as this cutoff spends the prescribed mean. The current load is $u=q(1+z/\sqrt L)$ and $ku^{d/(d+1)}\asymp L$. In particular in this region, for either regret,
+\[
+             R(k,x)=g_0(z)+O(B^3/\sqrt L+1+\log L)                       \tag{15}
+\]
+by (6).
+
+For a real $p$ with $|p|\le C_2 B$, the minimum over decisions of
+\[
+       k\mathbb E\ell(I,T)+p\sqrt L(1-\mathbb E[TI]/a)                   \tag{16}
+\]
+is $-g_0^*(p)+O(B^3/\sqrt L)$, for small enough $\varepsilon$ and large enough $L$. The minimizing cutoff is $t_p=(1-p/\sqrt L)^{-1}$ and is feasible. Substitution of $t_p-1=p/\sqrt L+O(B^2/L)$ in (13) gives the assertion. For the reoptimized cutoff the same expression is $g_0(z)-zp+O(B^3/\sqrt L)$.
+
+\sect{A cubic comparison, including the action minimization}
+
+Use $U,\lambda$ for the appropriate solution and constant. Put $P(z)=(1+z^2)^{3/2}$, and define trial regrets indexed by $\eta=\pm1$:
+\[
+       J_\eta(L,z)=\lambda\log L+U(z)
+              +\eta K\,\frac{P(z)-C_0}{\sqrt L}.                        \tag{17}
+\]
+The constants $C_0$ and then $K\ge1$ will be fixed large, and only then will we reduce $\varepsilon$ and increase the minimum $L$. Estimates written with constants independent of $K$ apply once $K B/\sqrt L\le c_2$ for a sufficiently small fixed $c_2$.
+
+At an interior state $|z|\le\varepsilon\sqrt L$, consider first the minimum of the trial recursion
+\[
+          k\,\mathbb E[\ell(I,T)+J_\eta(L',z')-J_\eta(L,z)]               \tag{18}
+\]
+over feasible actions whose successor stays in $|z'|\le2\varepsilon\sqrt{L'}$. Rejection is always allowed. We later treat any other successor for the lower comparison. For all allowed accepted offers $T>2$ the extra immediate loss $T-1$ exceeds any saving in successor trial regret: the derivative bound from (9), (17) gives
+\[
+ \sup_{|w|\le2\varepsilon\sqrt{L'}}
+       |\partial_z J_\eta(L',w)|/\sqrt{L'}\le1/4.
+\]
+Here and below we impose the smallness condition on $KB/\sqrt L$ in this enlarged region too. For $T\le2$, acceptance is feasible and the successor remains in the enlarged band; the successor change relative to rejection is at most $C_3 T B/\sqrt L$, since both states differ from $z$ by $O(1/\sqrt L)$. Thus the minimizer agrees with $I_1$ outside $|T-1|\le C_4 B/\sqrt L$. The cutoff minimizing (16) for $p=\partial_z J_\eta(L,z)$ and the cutoff in (14) have this same localization after enlarging $C_4$. All these constants can be chosen independently of $K$.
+
+For any such localized action put $Y=TI$ and $\Delta=z'-z$. We have
+\[
+ \mathbb E Y=O(a),\quad \mathbb E Y^2/a=\sigma^2+O(B/\sqrt L),
+ \quad \mathbb E |Y|^3\lesssim a,
+\]
+since the change from $I_1$ is confined to a strip of mass $O(a B/\sqrt L)$. Directly from (7),
+\[
+\begin{split}
+ k\mathbb E\Delta
+    &=z/2+\sqrt L(1-\mathbb E Y/a)+O(B/k+\sqrt L/k),\\
+ k\mathbb E\Delta^2&=\sigma^2+O(B/\sqrt L),\qquad
+ k\mathbb E|\Delta|^3\lesssim L^{-1/2}.                                  \end{split}\tag{19}
+\]
+For example $\Delta=((1-1/k)^{-1/2}-1)z+(a-Y)/\sqrt{L-a}$. In the second moment the centered-around-$a$ square gives $\mathbb E Y^2/a+O(a+1/k)$, and the other contributions are $O(B^2/k+B a/\sqrt L)$. We use $a=O(s^d)$, $s\le1/L$.
+
+Write $p=\partial_zJ_\eta(L,z)$, $p'=\partial_{zz}J_\eta(L,z)$. They are bounded by $C_5 B,C_5$ respectively, independently of $K$ under the chosen restriction. Taylor expansion in $z$, followed by the change of the scale in (17), gives the following expression for (18):
+\[
+\begin{split}
+ &-\lambda+\frac z2p+\frac{\sigma^2}2p'
+   +\eta\frac{K}{2\sqrt L}(P-C_0)
+   \\ &+ k\mathbb E\ell(I,T)+p\sqrt L(1-\mathbb E Y/a)
+   +O(B^3/\sqrt L)+O_K(B^3/L).                                         \end{split}\tag{20}
+\]
+In detail, the second derivative has Lipschitz constant $O(1+K/\sqrt L)$ by (9) and bounded $P'''$, giving the Taylor remainder using (19). The moments in (19) give errors $O(B^3/\sqrt L)$ or smaller in the linear and quadratic terms. Also $k\log(1-1/k)=-1+O(1/k)$, and the factor $L^{-1/2}$ changes by $L^{-1/2}(1/(2k)+O(k^{-2}))$. Replacing $\mathbb E P(z')$ in the latter contribution by $P(z)$ costs $O_K(B^2/L)$ by the pointwise size of $\Delta$. This proves (20) uniformly, so minimizing it is valid: both the exact minimizer and the minimizer of the action-dependent part are localized.
+
+For the optimal recursion take the minimum in (16), expand $g_0^*(p)$ at $U'(z)$ using its Lipschitz derivative, and use (8). For the reoptimized recursion use (14)--(16) at its prescribed action and the second equation in (8). In each case (20) reduces to
+\[
+\begin{gathered}
+ \eta\frac K{\sqrt L}
+    \left[\frac{P-C_0}{2}+b_0(z)P'+\frac{\sigma^2}2 P''\right]
+  \\+ O(B^3/\sqrt L)+O_K(B^3/L)+O(K^2 B^4/L),                              \end{gathered}\tag{21}
+\]
+where $b_0(z)=z/2-(g_0^*)'(U'(z))$ for the optimal recursion and $b_0(z)=-z/2$ for the reoptimized one. The last error is the quadratic Taylor bound for $g_0^*$ and is absent in the latter case. By (9), $b_0(z)=-z/2+O(1/B)$ in either case. Hence the bracket before subtracting $C_0/2$ equals $-|z|^3+O(1+|z|)$ at infinity. Choose $C_0$ uniformly so the bracket is at most $-c_3 B^3$ everywhere for some $c_3>0$.
+
+Choose $K$ sufficiently large to absorb the first error in (21) and the $B^3/\sqrt L$ errors in (15), then $\varepsilon$ sufficiently small and $L$ sufficiently large. The last two errors in (21) are absorbed, since their ratios to $K B^3/\sqrt L$ are $O_K(L^{-1/2})$ and $O(KB/\sqrt L)$. Thus (18) is \textbf{nonpositive} for $J_+$ and \textbf{nonnegative} for $J_-$, taking the restricted minimum in the optimal case and using the prescribed action in the reoptimized case.
+
+\sect{Boundary comparison and induction}
+
+In the outer band $\varepsilon\sqrt L\le |z|\le2\varepsilon\sqrt L$, (9) and (15) give $J_-\le R\le J_+$ for all sufficiently large $L$. Indeed $P/\sqrt L\gtrsim \varepsilon^3 L$ there, dominating the logarithms, and the cubic error has already been absorbed by $K$. Fix $L_0$ sufficiently large so this holds for $L\ge L_0$ and the interior estimates hold there. For $L_0\le L\le2L_0$ throughout the enlarged band we can use $J_--C_6\le R\le J_++C_6$ with fixed $C_6$: the potentials are bounded and $0\le R\le\mathcal H=O(L)$ there since $\mathbb E(1-T)_+\le F(s)=O(a)$.
+
+Use induction in $k$ for $L>2L_0$. For $R\le J_++C_6$, the restricted minimizer is an available action (or use reoptimization itself), so the upper recursion comparison suffices. For $R\ge J_--C_6$ we must also check every feasible successor outside the enlarged band in the optimal recursion. Such a successor requires acceptance with $T\ge\varepsilon L/2$, by (7); rejection remains within the band. This action costs at least $\varepsilon L/2-1$ immediately and its true continuation regret is nonnegative. The rejection continuation lower bound $J_-(L',z'_{\rm reject})-C_6$ is at most $C_7\varepsilon^2 L+O_K(1+\log L)$ by (9) and (17), where $C_7$ is independent of $K,\varepsilon$. Take $\varepsilon$ small enough and $L_0$ large enough to make this no larger than $\varepsilon L/2-1$. Therefore adding these actions cannot reduce the expected lower bound obtained by the restricted comparison. This proves both inductions without an assumption on the paths of optimal policies.
+
+Initially $L=1/s$, $z=0$, so (17) yields $R=\lambda\log(1/s)+O(1)$. Also $\mathcal H(n,1)-H(n,1)=O(L^{-1/2})$ by (14). This proves the local theorem.
+
+\sect{Evaluation and regularity}
+
+For example A, compare the density to the exact dyadic step of height $Cs$ on $[s,2s)$. The smoothing error on this interval is $O(s)$ over length $s^2$. Summing the scaled moments on the smaller dyadic intervals gives
+\[
+ \frac{m(s)}{Cs^3}=\frac32\sum_{\ell\ge1}2^{-3\ell}+O(s)
+      =\frac3{14}+O(s),\qquad
+ \frac{Q(s)}{Cs^4}=\frac73\sum_{\ell\ge1}2^{-4\ell}+O(s)
+      =\frac7{45}+O(s).
+\]
+Thus (4) holds with $c_+=a/(Cs^2)=3/14+O(s)$, $c_-=2c_+$, $\sigma^2=98/135+O(s)$. Substitution proves (1), since $s\log(1/s)$ is bounded. As $\log n=3\log(1/s)+O(1)$, (12) gives a limiting ratio at least $7/(1080\pi)>1/504$ (use $\pi<22/7$). This proves (2).
+
+To treat small relative jumps let $\delta=r-1\downarrow0$. We claim
+\[
+              \nu(1+\delta)=1+\delta/2-\tfrac14(\log2)\delta^2
+                                      +O(\delta^3).                      \tag{22}
+\]
+Indeed the derivative-to-value ratio at zero of $\phi_v$, writing $e=v-1$, is
+\[
+          \frac{e}{\sqrt2}\,\frac{\Gamma((1-e)/2)}{\Gamma(1-e/2)}
+          =\sqrt{\pi/2}\,e(1+e\log2+O(e^2)).
+\]
+The ratio follows by integrating the powers in \S{}4 at zero on either side of 1, using $\Gamma(t+1)=t\Gamma(t)$. The linear term in the gamma quotient follows from the duplication identity $\Gamma(t)\Gamma(t+1/2)=2^{1-2t}\sqrt\pi\,\Gamma(2t)$ differentiated logarithmically at $t=1/2$. After normalizing to value one, the differential equation gives second derivative $-v$ and third derivative $O(e)$ at zero. The peak is a smooth function near 1 by the implicit function theorem (smooth parameter dependence follows also by the linear equation with these smooth initial data), hence
+\[
+              b(1+e)=\sqrt{\pi/2}\,[e+(\log2-1)e^2]+O(e^3).
+\]
+Equation (10) has nonzero derivative in $\nu$ there; substitution gives (22).
+
+For example B, fix the integer $h$, $d=2h+2$, and take any sequence
+\[
+       0\le\delta_j\le[32(1+\|\theta'\|_\infty)]^{-1},\qquad
+                        \delta_j\longrightarrow0.
+\]
+On each $s=s_j\le t<2s$ use
+\[
+       g(t)=t^{d-1}
+         \left[1+\delta_j\,\theta((t-s)/s^2)\,
+                             \theta(4(7/4-t/s))\right].
+\]
+Extend by zero at and below zero, and by $t^{d-1}(1-\theta(t-1))$ at $t\ge1$; again normalize to $f=Cg$. Junctions at positive dyadic endpoints are smooth. Each derivative of order $i\le h$ is $O(s^{d-1-2i})$ on its dyadic interval, tending to zero, so the extension is $C^h$ by successive use of the mean value theorem. On $(0,1)$ the rising factor can only help monotonicity, and the falling factor costs at most $8\delta_j\|\theta'\|_\infty t^{d-2}$ in the derivative. Thus this law also meets the 2020 typical conditions. Clearly $f(t)\sim Ct^{d-1}$.
+
+For small $s=s_j$, (4) now holds with
+\[
+ c_-=\frac a{Cs^d},\qquad c_+=\frac{c_-}{1+\delta_j}.
+\]
+In fact on the left of 1 in the scaled coordinate the previous bump has ended, and on the right after the rising strip the multiplier is $1+\delta_j$. By the pure-power asymptotic, $c_+\to1/(d+1)$, $\sigma^2\to(d+1)/(d+2)$. Subtracting (5) and using (22),
+\[
+ V(n_j,1)-D(n_j,1)
+      =\left(\frac{(\log2)^2}{8(d+2)}+o(1)\right)j\delta_j^2+O(1).        \tag{23}
+\]
+In particular the gaps along this sequence of horizons are bounded \textbf{if and only if} $\sup_j j\delta_j^2<\infty$. Take $\delta_j=j^{-1/4}$ for all sufficiently large $j$ to obtain (3). This is an if-and-only-if for these laws along the chosen horizons, not a criterion over all distributions or all horizons.
+
+\sect{Prior work and checks}
+
+Sources checked 13 December 2026. The principal comparison is with \href{https://people.duke.edu/~aa249/ArlottoXie-DSKP-LogNheuristic-SSY2020.pdf}{Arlotto--Xie, 2020, Definition 1, Theorem 1, (18), (41)}~\cite{AX}. Their logarithmic upper bound allows our logarithmic example. The narrower class of \href{https://arxiv.org/pdf/2611.37827\#page=9}{Arlotto, Kuo and Xie, 2026, Definition 1}~\cite{AKX} includes a power-rate condition on inverse elasticity; our claims do not contradict their fluctuation results. \href{https://cc8029.github.io/papers/chen_chen_wang_zhang_resource_allocation_26.pdf\#page=15}{Chen, Chen, Wang and Zhang, 30 November 2026, Theorem 4.1}~\cite{CCWZ} prove bounded online gaps uniformly over compact interior load sets with local regularity. Here the initial load tends to zero and every new scale can encounter a thinner transition. The static-dual comparison is made at that moving transition, not at a fixed interior load. No priority claim, formal verification or external peer review is implied.
+
+Run \textbf{python3 -IB verify.py} and compare \textbf{replay.txt} for separate exact-arithmetic diagnostics. All asymptotic conclusions above use the analytic proof, not numerical matching of differential equations.
+
+\par\bigskip
+\subsection*{\color{accent}\sffamily Scope note: which conjecture do the examples delimit?}
+\href{https://people.duke.edu/~aa249/ArlottoXie-DSKP-LogNheuristic-SSY2020.pdf\#page=21}{Arlotto and Xie (2020), \S{}9, p. 189}~\cite{AX} qualify (41), the comparison between online policies, by \textbf{``for all $n\ge1$ and for a large class of weight distributions.''} The subsequent comparison of offline sort with the fluid bound instead mentions \textbf{``most continuous weight distributions''}. Neither phrase specifies a topology, a measure on distributions, or a universal quantifier over their Definition 1. The counterexample rejects the \textbf{universal extension of (41)} to the full 2020 typical class, not a claim that no large class enjoys a bounded gap. It does not reject the offline comparison.
+
+In both examples the density is continuous and nondecreasing near zero. Thus $F(\lambda w)=\lambda\int_0^w f(\lambda t)\,dt\le\lambda F(w)$ there for each $0<\lambda<1$, and $w^3 f(w)$ is nondecreasing. These verify (4)--(5) of \href{https://people.duke.edu/~aa249/ArlottoXie-DSKP-LogNheuristic-SSY2020.pdf\#page=3}{the 2020 Definition 1}~\cite{AX}.
+
+Neither the fixed-height staircase nor the choice $\delta_j=j^{-1/4}$ for all large $j$ in Example B belongs to \href{https://arxiv.org/pdf/2611.37827\#page=9}{Arlotto, Kuo and Xie (2026), Definition 1, p. 9}~\cite{AKX}. In both examples let $s=2^{-j}$ and $t=s+s^2$. Power comparability near zero gives $F(t)/F(s)=1+O(s)$ and $F(s)/(sf(s))\asymp1$. In A the density ratio $f(t)/f(s)=2$; in B it is $(1+s)^{d-1}(1+j^{-1/4})$ for large $j$. Hence the change in the inverse elasticity $F(w)/(wf(w))$ between $s$ and $t$ is of order one in A and of order $j^{-1/4}$ in B. The 2026 condition (10) would bound this change by $O(s^{3/4})$ in either case. This argument need not exclude other, much smaller choices of $\delta_j$ allowed in the general formula (23).
+
+
+\clearpage
+\renewcommand{\parthead}{SOURCES AND REPRODUCTION}
+\pdfbookmark[0]{Reproduction and references}{reproduce}
+\noindent{\color{accent}\sffamily\small\bfseries REVIEW MATERIALS}\par\vspace{5pt}
+\noindent{\fontsize{20}{24}\selectfont\bfseries Reproducing the checks\par}\medskip
+\noindent Each proof has its own directory in the repository. The links below point to fixed revisions. Download the scripts as plain files, then run \texttt{python3 -IB verify.py} and compare the output with \texttt{replay.txt}. Run \texttt{python3 -IB independent.py} separately. The scripts use Python's standard library; they are checks on finite identities and estimates, not computer proofs of the limits.
+\par\medskip
+\noindent\textbf{\color{accent}Part I.}\enspace
+\regular{theorem.md}{Audited text}\enspace$\cdot$\enspace
+\regular{verify.py}{Verifier}\enspace$\cdot$\enspace
+\regular{replay.txt}{Output}\enspace$\cdot$\enspace
+\regular{independent.py}{Independent checks}\enspace$\cdot$\enspace
+\regular{independent-audit.md}{Review}\par
+The diagnostics include 15,444 sample-dual calculations, 1,936 drift profiles, and exact checks of offline tails. The independent calculations include correlated rewards and sizes.
+\par\medskip
+\noindent\textbf{\color{warm}Part II.}\enspace
+\steps{theorem.md}{Audited text}\enspace$\cdot$\enspace
+\steps{verify.py}{Verifier}\enspace$\cdot$\enspace
+\steps{replay.txt}{Output}\enspace$\cdot$\enspace
+\steps{independent.py}{Independent checks}\enspace$\cdot$\enspace
+\steps{independent-audit.md}{Review}\par
+The diagnostics include 6,860 one-step comparisons and enclosures of five matching roots. The \steps{scope.md}{scope note} distinguishes the 2020 and 2026 definitions: the staircase in A and the specified power-asymptotic example in B satisfy the former, not the latter.
+\par\medskip
+\noindent\textit{Status.} Both arguments received independent internal AI review. This is neither a priority claim nor a substitute for external review.
+\begingroup\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}
