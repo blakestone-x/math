@@ -1,0 +1,5 @@
+# Proof batch 1873: Joint cluster classification for offline deficits
+
+[The theorem and independent audit](../Online-Subsequence-Selection/knapsack-offline-joint-cluster-classification-1873/theorem.md) characterize all joint possibilities for the subsequential limits of the expected offline knapsack deficit and the weak subsequential limits of its empirical distribution across integer horizons. The deficit cluster set is an interval containing the universal mean. The empirical cluster family can be any nonempty compact connected family supported there with the stated mean constraint, including loss of mean only for an unbounded upper endpoint.
+
+Every admissible pair is constructed separately for smooth, atomic and singular continuous size laws, even with an arbitrarily slowly diverging allowance in the CDF remainder. Both finite diagnostic replays matched. This is a classification of deterministic expectation sequences, not a limit law for random realized instances or an online result.
