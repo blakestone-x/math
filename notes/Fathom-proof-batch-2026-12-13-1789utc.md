@@ -1,0 +1,5 @@
+# Fathom proof batch 1789: Beyond square-root growth for rare planar distances
+
+The [proof](../Erdos-132-convex-lattice/rare-distance-beyond-square-root-growth-1789/theorem.md) establishes that the minimum number of rare distances in a planar n-point set, divided by n^(10001/20000), tends to infinity. Here a rare distance occurs on at least one and at most n unordered pairs. This crosses the square-root threshold, strengthening the earlier audited exponent 49/100. The uniform prefix edge conclusion has the exact hypotheses in the theorem.
+
+The proof uses the improved translation savings, angular rotation-energy bound, and adaptive radial envelope. The new simultaneous deletion removes anchors but not tests; both quantitative shell estimates and the independent rational ledgers are part of the packet. Guth–Katz supplies enough distinct distances for the final unrestricted prefix argument. Fresh analytic reviews and isolated exact replay passed. No effective onset, all-size two-distance claim, 19-point closure, formal verification, external review, or priority claim is made.
