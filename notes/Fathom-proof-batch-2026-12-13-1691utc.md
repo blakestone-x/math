@@ -1,0 +1,5 @@
+# Batch 1691: quickest online selection with a fixed number of turns
+
+The [theorem and proof](../Online-Subsequence-Selection/quickest-unimodal-stopping-1691/theorem.md) give the two-term minimum expected time, leading optimal variance, and a central limit theorem for reaching a fixed target length online. The unimodal case has one allowed turn. For target length n the optimal expected time is n²/4 + n log(n)/12 + O(n), and the optimal variance is asymptotic to n³/12. The central limit theorem also applies to any randomized or history-dependent policy whose expected time exceeds the optimum by o(n^(3/2)).
+
+This answers the time-focused unimodal question posed by Arlotto, Mossel and Steele in §7 of their 2016 paper and yields a distributional answer to their increasing stopping-time question. It does not address every problem in §7 or the fixed-horizon objective. The increasing-case mean and variance are prior work, as credited in the proof. Independent analytic audit and both finite diagnostic replays passed; novelty is subject to further literature review.
