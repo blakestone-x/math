@@ -1,0 +1,5 @@
+# Batch 1708: sharp four-region cylinder threshold and unequal-area phase diagram
+
+The [four-region proof](../Square-Partitions/four-region-cylinder-sharp-phase-1708/theorem.md) gives the sharp normalized minimum-area guarantee 1/√3 for transverse strips under free-wall conditions. The [unequal-area theorem](../Square-Partitions/four-region-cylinder-sharp-phase-1708/phase.md) goes farther: if every normalized area is at least 0.57, the minimum internal length is min(4,2+√3H/2), where H is the circumference in unit-width normalization. Only strips minimize above the transition, alternating staircases below, and both at equality. The transition is determined by total area within the stated range, not by how the four areas are split.
+
+This is not a theorem about square or rectangular partitions. The initial winding-edge estimate was rejected in audit and replaced by a separate valid isotropic charge. The [completed independent audit](../Square-Partitions/four-region-cylinder-sharp-phase-1708/audit.md) and both cold replays refer to the repaired proof only.
