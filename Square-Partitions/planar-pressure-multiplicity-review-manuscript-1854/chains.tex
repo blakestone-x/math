@@ -1,0 +1,1180 @@
+\documentclass[12pt,letterpaper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,courier,microtype,booktabs,fancyhdr}
+\usepackage[margin=.95in,top=.91in,bottom=.91in,headheight=16pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E40}
+\definecolor{sea}{HTML}{00685E}
+\definecolor{slate}{HTML}{405F71}
+\definecolor{aqua}{HTML}{CEF0E5}
+\definecolor{ice}{HTML}{E7F0F8}
+\definecolor{sand}{HTML}{F9E7C6}
+\definecolor{brick}{HTML}{9D462B}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,
+ pdftitle={Sharp pressure multiplicity for planar bubbles with isolated interior faces},
+ pdfauthor={Blake Stone math project, AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\rh}{Pressure coordinates}
+\newcommand{\topic}[1]{\renewcommand{\rh}{#1}}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace/\enspace\textsc{Geometric analysis}}
+\fancyhead[R]{\color{slate}\small\rh}
+\fancyfoot[L]{\color{slate}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\linespread{1.095}
+\setlength{\parskip}{5.3pt plus .8pt minus .8pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\half}{\tfrac12}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\AAir}{\mathcal A}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\lead}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\titleline}[1]{{\large\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\figtext}[2]{{\small\color{slate}\textbf{Figure #1.}\enspace #2\par}}
+\newcommand{\notebox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par\medskip}
+\newcommand{\theot}[2]{\par\smallskip\textcolor{sea}{\textbf{Theorem #1}}\quad\textbf{#2.}\enspace}
+\newcommand{\lemt}[2]{\par\smallskip\textcolor{sea}{\textbf{Lemma #1}}\quad\textbf{#2.}\enspace}
+\newcommand{\Pone}[2]{\href{https://github.com/blakestone-x/math/blob/d6cdfc1c10cf1f7238c7f8f189e10d4a13d00d7d/Square-Partitions/stable-planar-flowers-noninjective-pressure-coordinates-1792/#1}{#2}}
+\newcommand{\Ptwo}[2]{\href{https://github.com/blakestone-x/math/blob/70958bc613e764d252a90d98e4d395136dcf7a28/Square-Partitions/fivefold-planar-flower-pressure-multiplicity-1798/#1}{#2}}
+\newcommand{\Pthree}[2]{\href{https://github.com/blakestone-x/math/blob/b5bc6c5d2dd1c3e1dcd25e5989797675dcfa4353/Square-Partitions/quintic-planar-flower-pressure-singularity-1806/#1}{#2}}
+\newcommand{\flower}[1]{%
+ \foreach \j in {0,...,5}{
+   \pgfmathsetmacro{\a}{60*\j}
+   \begin{scope}[rotate=\a]
+    \draw[line width=.62pt,draw=ink,fill=ice]
+      (-30:{sqrt(3)}) arc[start angle=-60,end angle=60,radius=1]
+      -- (30:{#1*sqrt(3)}) -- (-30:{#1*sqrt(3)}) -- cycle;
+   \end{scope}
+ }
+ \draw[line width=.62pt,draw=ink,fill=aqua] (30:{#1*sqrt(3)})
+   \foreach \ang in {90,150,...,330}{--(\ang:{#1*sqrt(3)})}--cycle;}
+\newcommand{\Pfour}[2]{\href{https://github.com/blakestone-x/math/blob/1db2f7f024df4cd385879e99bfd0ea759e3b599f/Square-Partitions/complex-sixfold-moment-elimination-1804/#1}{#2}}
+\newcommand{\Pprev}[2]{\href{https://github.com/blakestone-x/math/blob/f9692304c5a80212bdd7c9a1d3a63599184eec1b/Square-Partitions/planar-flower-pressure-coordinates-review-manuscript-1807/#1}{#2}}
+\newcommand{\Pglobal}[2]{\href{https://github.com/blakestone-x/math/blob/5272466c6c101a50e9b380f69bfb5a692427ec16/Square-Partitions/all-shapes-near-equal-planar-flower-1810/#1}{#2}}
+\newcommand{\Ptip}[2]{\href{https://github.com/blakestone-x/math/blob/e2a00efc35c55054bda28e2d67f5e97bba1eb7c6/Square-Partitions/near-equal-planar-flower-uniform-endpoint-stability-1813/#1}{#2}}
+\newcommand{\Pstruct}[2]{\href{https://github.com/blakestone-x/math/blob/f9a36480da354f3b27d90000618e9686009322ee/Square-Partitions/isolated-interior-stars-pressure-count-1817/#1}{#2}}
+\newcommand{\Pear}[2]{\href{https://github.com/blakestone-x/math/blob/c742211a32a25ce0cdd6aeb0c2f34291d943f0cb/Square-Partitions/decorated-planar-flower-pressure-examples-1820/#1}{#2}}
+\newcommand{\Ptwin}[2]{\href{https://github.com/blakestone-x/math/blob/1a1519fdc1ea9b7b0e8b372c949065f6681d8f68/Square-Partitions/twin-flower-twenty-five-equilibria-1829/#1}{#2}}
+\newcommand{\Pchain}[2]{\href{https://github.com/blakestone-x/math/blob/d57a301bb83351c0b359197f9f314d48e408ec42/Square-Partitions/flower-chain-product-pressure-multiplicity-1831/#1}{#2}}
+\newcommand{\Pend}[2]{\href{https://github.com/blakestone-x/math/blob/1793544e0704fa7b91b4d2c583ff585d079c23da/Square-Partitions/flower-chain-terminal-pressure-multiplicity-1833/#1}{#2}}
+\newcommand{\Perr}[2]{\href{https://github.com/blakestone-x/math/blob/1731b0326f87d2b7a8cf1cecf3d8c2fac882e9d4/Square-Partitions/straight-edge-reduction-erratum-1853/#1}{#2}}
+\begin{document}
+\color{ink}
+\topic{Corrected v3 / 13 December 2026}
+\pdfbookmark[1]{Overview}{overview}
+{\fontsize{23}{27}\selectfont\bfseries Sharp pressure multiplicity for planar\\[2pt]
+bubbles with isolated interior faces\par}
+\vspace{8pt}
+
+\lead{Abstract.} How many strictly stable bubble clusters can have the
+same pressures and the same labelled plane topology? Suppose there are
+$N\ge3$ bounded faces, no two of the faces hidden from the exterior
+share an edge, and the positive pressures are distinct and sufficiently
+close in ratio to one. We prove the sharp bound
+\[
+ \boxed{\displaystyle \;5^{\lfloor(N-2)/5\rfloor}\;}
+\]
+For every $N$ one topology attains it on open pressure sets arbitrarily
+near equality. Each hidden face contributes at most five possible values
+of a scalar shape parameter. To attain the bound we join six-petal
+flowers so that they share pairs of petals. The pressure map has a
+product of quintic singularities even with those shared pressures.
+A quadratic boundary term cancels across every join, reducing the
+stability proof for chains of arbitrary finite length to four rational
+matrix calculations. Terminal triangles give the remaining sizes.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5,line join=round]
+ \foreach \j in {0,1,2}{
+ \begin{scope}[shift={({sqrt(3)*\j},0)}]
+  \draw[draw=ink,fill=ice,line width=.8pt](-30:1)
+     \foreach \a in {30,90,...,270}{--(\a:1)}--cycle;
+  \foreach \a in {-30,30,...,270}{
+   \draw[slate,thin](0,0)--(\a:1);
+   \fill[ink](\a:1) circle (2pt);}
+  \filldraw[draw=sea,fill=aqua,thick](0,0) circle (.185);
+  \node[sea,font=\small] at (0,0){$\j$};
+ \end{scope}}
+ \foreach \j in {0,1}{
+ \begin{scope}[shift={({sqrt(3)*\j},0)}]
+ \draw[brick,line width=1.7pt] (-30:1)--(30:1);
+ \foreach \a in {-30,30}{\fill[brick](\a:1)circle (2.5pt);}
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+\figtext{1}{The bounded-face dual of a 17-bubble example. Each dot is
+an exposed face, each numbered disk an interior face. Neighboring
+fans share the two labels on a red edge. This is a combinatorial
+diagram, not a plot of the interfaces. One vector of 17 distinct
+pressures can give exactly $5^3=125$ strictly stable realizations.}
+
+\notebox{\textbf{What is counted?} One topology, one assignment of
+pressures, and shapes up to translation and rotation. Each shape is
+stable at its own individual areas. The area vectors need not agree
+across shapes, and no global perimeter minimality is asserted.}
+
+{\small\textcolor{slate}{\textbf{Correction.} The exact line penalty on
+page~15 has coefficient 12, not 4. The weaker certificate remains
+valid, and both theorems are unchanged. See the \Perr{README.md}{erratum}.}\par}
+\newpage
+\topic{Statements and conventions}
+\sect{Two pressure theorems}
+
+A cluster is a finite union of disjoint compact embedded interface
+graphs. Positive-length circular or straight edges meet only at
+triple junctions of angles $120^\circ$; an isolated circle is allowed.
+Each edge separates distinct connected complementary faces. All $N$
+bounded faces, including any bounded holes, have their own labels and
+positive pressures. The unbounded face has pressure zero. With unit
+tensions, the signed counterclockwise curvature of a directed interface
+is its left pressure minus its right pressure. An \emph{interior} face
+has no exterior edge; every other bounded face is \emph{exposed}.
+
+Fix the oriented plane topology, including all incidences and cyclic
+orders, and quotient by translations and rotations. Strict stability
+means positive stationary second variation on all compatible $H^1$
+normal fields preserving each bounded area to first order, modulo
+infinitesimal rigid motions. Write $\Pi$ for the map to pressures.
+
+\theot{A}{Sharp maximum}
+For each $N\ge3$ there is $\eta_N>0$ with the following property.
+Let the bounded pressures be pairwise distinct, with ratio
+$\max p_i/\min p_i<1+\eta_N$. Suppose one topology with exactly $s$
+interior faces, all pairwise nonadjacent, admits a strictly stable
+realization at these pressures. Then its number of such realizations is at most
+\[
+ 5^s\le 5^{\lfloor(N-2)/5\rfloor}.
+\]
+Some topology of this class attains the right side on open sets of
+pressure vectors arbitrarily close to $\one=(1,\ldots,1)$.
+
+\theot{B}{Independent quintics}
+For $r\ge1$ the chain of $r$ fans in Figure~1, with $N=5r+2$, has
+strictly stable examples at pairwise distinct pressures arbitrarily
+near $\one$ where in real analytic source and target coordinates
+\[
+ \Pi:(t,y)\longmapsto
+ \left(\big(t_j^5+y_{j3}t_j^3+y_{j2}t_j^2+y_{j1}t_j\big)_{j=0}^{r-1},y\right),
+ \qquad y\in\R^{4r+2}.
+\]
+The $3r$ displayed entries of $y$ are distinct coordinates. Near each
+such example, all $5^r$ regular preimages can be obtained at once.
+
+\lead{Context.} Morgan \cite[p.~3]{Morgan} asks about using pressures
+in place of areas as local coordinates. The
+\Pprev{pressure.pdf}{single-flower paper} gives a negative answer.
+Here we count how much ambiguity can persist at distinct pressures.
+The issue is different from uniqueness at prescribed areas.
+
+\lead{How to read the proof.} Pages 3--8 give the upper bound without
+presuming a flower geometry. Pages 9--13 construct the pressure graph
+and check that all its small exterior contacts open. Pages 14--16
+test the second variation. Pages 17--20 recover the regular branches
+and handle all remaining sizes.
+\newpage
+\topic{Upper bound / graph and geometry}
+\sect{What strict stability rules out}
+
+Normalize the smallest bounded pressure to one by dilation. Put
+$\epsilon=\max_i p_i-1$ and keep $N$ fixed. We give the dual structure
+argument because a presupposed contact pattern could miss additional
+realizations.
+
+\lead{Connectivity.} If the interface graph is disconnected, translate
+one component slightly. Each boundary walk moves rigidly or stays
+fixed. Its signed area integral does not change, even when the face
+has several boundary components. All lengths stay fixed. A component
+with junctions has at least two, by trivalence. At a junction the
+normal projections determine the velocity. Two fixed junctions force
+a global rigid motion to be zero, and two junctions undergoing the
+same translation force that translation everywhere, impossible on a
+fixed compact component. If all components are circles, a rigid velocity
+tangent to a fixed circle is a rotation about its center. Its possible
+values at the moving center span at most a line; choose the translation
+outside it. Thus disconnection contradicts strict stability: we would have a nonrigid velocity on
+an exactly area-preserving path of constant length.
+
+\lead{Cells.} For a connected graph here, each face has a single
+boundary walk on the sphere. One way to see this is to start from
+a spanning tree and reinsert each missing arc, splitting a face
+and its walk into two. There are no bridges since the faces
+across each edge differ. A loop would force a bridge. The three
+sectors at a junction belong to distinct faces, so no facial walk
+repeats a vertex. Euler's formula gives $2N-2$ junctions and $3N-3$
+edges. The spherical dual is a triangulation, possibly with parallel
+edges. Delete the exterior vertex. Its incident triangles merge into
+the outer face of the bounded dual $G$, whose boundary walk $W$ lists
+the successive exposed labels. Routes through the removed vertex
+can be rerouted on $W$, so $G$ is connected.
+
+\lead{A diameter bound.} Follow the exterior cycle with the cluster
+on the left. Each corner turns by $-\pi/3$. With $m$ exterior arcs
+the smooth turning is $2\pi+m\pi/3$; the curvature is at least one.
+The cluster lies in the convex hull of this cycle, so has diameter at
+most
+\[
+ H=(N+1)\pi .
+\]
+Each internal curvature has magnitude at most $\epsilon$. For
+$2/\epsilon>H$ no internal arc can contain a semicircle. The chord
+bound on a minor arc gives length at most $\pi H/2$, hence the
+total absolute smooth turning on internal edges is $O_N(\epsilon)$.
+The straight case has zero turn.
+
+This bound does not require any lower control on the lengths. In
+particular it still holds as the number of faces stays fixed and some
+of the exterior contacts tend to zero, exactly the regime used for
+attainment.
+\newpage
+\topic{Upper bound / forbidden contacts}
+\titleline{Quadratic face potentials}
+
+For tangent $\tau$ use the right unit normal $\nu=-J\tau$, where
+$J$ rotates by $\pi/2$. Along an interface at $X$ with curvature
+$\kappa=p_i-p_j$, $\nu'=\kappa X'$. The pair
+\[
+ b=\nu-\kappa X,\qquad c=-\kappa|X|^2/2-b\cdot X
+\]
+is constant and satisfies $|b|^2-2\kappa c=1$. Summing these pairs on
+the three outgoing edges gives zero by balance and telescoping at the
+junction. Every cycle of the spherical dual is a sum of triangular
+boundaries, including a two-edge cycle. Hence $b=b_i-b_j,\ c=c_i-c_j$
+for face data, taken zero outside. In particular
+\begin{equation}
+ h_i(X)=p_i|X|^2/2+b_i\cdot X+c_i,\quad
+ h_i=h_j,\quad\nabla(h_i-h_j)=\nu
+ \label{eq:pot}
+\end{equation}
+on the edge with $i$ on the left. This is an on-edge description, not
+a global assumption that the faces are cells of a prescribed diagram.
+Related reciprocal descriptions occur in \cite{Moukarzel,Noll}.
+
+\lead{No repeated bounded neighbor.} Follow a bounded face positively.
+The initial normals on different edges are separated by at least $1/2$
+for small $\epsilon$: each of the two intervening portions contains a
+corner turn $\pi/3$, exterior arcs contribute positively, and the
+total negative smooth turn is $O_N(\epsilon)$. More explicitly, the
+turn from one initial normal to the other lies between
+$\pi/3-O_N(\epsilon)$ and $5\pi/3+O_N(\epsilon)$ because the whole
+boundary turns through $2\pi$. Two contacts with the
+same bounded neighbor would give a difference at most $\epsilon H$
+by \eqref{eq:pot}. Thus $G$ is simple. On an interior face the total
+smooth turn is $O_N(\epsilon)$, so the number of corners is exactly six.
+
+\lead{An exterior repetition allows motion.} If $W$ visits $i$ twice,
+two outer sectors split its incident edges into nonempty groups. A path
+in $G-i$ joining neighbors in opposite groups would give a Jordan
+cycle through $i$ separating the two sectors of the same outer face.
+Thus $i$ is a cut vertex. All its exterior edges lie on the circle
+of center $O_i=-b_i/p_i$ and radius $1/p_i$.
+
+Choose one component of $G-i$ and rotate all edges incident to it
+about $O_i$. On the $i$-exterior arcs keep the supporting circle and
+move the endpoints with their assigned edges. All else stays fixed.
+At a junction touching the chosen component,
+each other bounded face must be in that component or be $i$, since
+every two incident faces are adjacent. Thus either the whole junction
+rotates with its three edges, or the remaining two faces are $i$ and
+the exterior. In the latter case the exceptional edge stays on the
+same circle. The new tangents agree with the endpoint rotations,
+and the embedding persists by separation and transversality.
+\newpage
+\topic{Upper bound / dissection}
+\titleline{The cut rotation preserves each area}
+
+For the face $i$ use its signed area integral about $O_i$. On the
+exceptional arcs the change is the change in angular increment times
+$1/(2p_i^2)$. These changes sum to zero: they are differences of endpoint
+rotations and telescope around the boundary, since on every other
+edge both endpoints have the same rotation. All other contributions
+are unchanged. The same cancellation with $1/p_i$ preserves length.
+Every other bounded face is rigidly moved or fixed. A fixed face in
+another component of $G-i$ has two fixed junctions, whereas some
+junction of the moving component is not $O_i$. The motion is
+nonrigid, contradicting strict stability.
+
+Consequently $W$ is a simple outer cycle: a two-step out-and-back
+without a repeated vertex would require just one edge, excluded by
+$N\ge3$. The exposed labels have exactly one exterior contact each.
+
+\lead{Counting interior faces.} Even before assuming nonadjacency,
+two interior faces have at most two common neighbors. To see this,
+choose the origin in the cluster. Adjacent differences $b_i-b_j$
+are within $O_N(\epsilon)$ of the corresponding normals. The six
+neighbors of an interior face tend in this coefficient picture, up to
+rotation and translation, to the vertices of a regular unit hexagon.
+If two interior faces have a common neighbor, their coefficients stay
+separated by the normal gap at that neighbor. Three common neighbors
+along a sequence $\epsilon\to0$ would limit to three distinct points on
+two distinct unit circles: translate one coefficient to zero
+and pass to a convergent subsequence, noting that the second stays
+bounded by the two adjacency steps through a common neighbor. Hence adjacent interiors require at least
+$2+5+5-2=10$ faces, nonadjacent ones at least $2+6+6-2=12$.
+
+\lead{The dissection.} Now assume the $s$ interior faces are pairwise
+nonadjacent. Removing their vertices and incident edges from $G$
+merges each six-triangle star into a hexagon. The open stars were
+disjoint, though two can share an edge. We obtain a topological disk
+dissected into $s$ hexagons and $k$ triangles, with all $N-s$ vertices
+on its boundary. Triangulate each polygon to get
+\begin{equation}
+ 4s+k=N-s-2,\qquad s\le\lfloor(N-2)/5\rfloor .
+ \label{eq:count}
+\end{equation}
+The adjacency graph of cells through shared sides is connected, by
+paths avoiding the vertices. Nothing requires a straight-line drawing
+by the supporting centers. The
+\Pstruct{structure.md}{full structure proof} includes repeated contacts
+and the initial disconnected case.
+\newpage
+\topic{Upper bound / one scalar per interior}
+\sect{The angle equation}
+
+An exposed face $j$ has
+$h_j=p_j(|X-O_j|^2-p_j^{-2})/2$. For adjacent exposed faces the
+unit-gradient identity gives
+\begin{equation}
+ |O_j-O_k|^2=p_j^{-2}+p_k^{-2}-(p_jp_k)^{-1}.
+ \label{eq:dist}
+\end{equation}
+For an interior face $a$ dilate by its pressure $p_a$ and translate to
+the critical point of $h_a$, multiplying the potentials by $p_a$ under
+this change. In this frame put
+\[
+ h_a(X)=(|X|^2-D)/2,\quad D=-2p_a\min h_a^{\rm old},
+ \quad P_j=p_j/p_a=1-\delta_j .
+\]
+The six neighbors $j$ are exposed. For each consecutive pair $j,k$,
+apply $|b|^2-2\kappa c=1$ on the exterior, central, and pairwise
+interfaces. In this frame
+\begin{align*}
+ c_j&=-D\delta_j/2,\qquad |b_j|^2=1-D\delta_j(1-\delta_j),\\
+ 2b_j\cdot b_k&=1-D(\delta_j+\delta_k-2\delta_j\delta_k).
+\end{align*}
+These relations hold even if a spoke ends on another interior face.
+
+\lead{Uniform range.} In this frame the diameter is at most $2H$.
+At a central corner $Y$ the incident neighbor $j$ has
+$|\nabla h_j(Y)|\le1+4H$, by comparison to its exterior edge. Thus
+$|Y|\le2+4H$ and $|h_a(Y)|=|h_j(Y)|\le2H(1+4H)$ by integration
+along the chord to that edge. This bounds $|D|$ by a constant $B_N$.
+
+The six outward normals differ from $-b_j$ by $O_N(\epsilon)$, so
+the $b_j$ rotate positively with total turn $2\pi$. Define
+\[
+ B_D(u,v)=\sqrt3\left(\arccos
+ \frac{1-D(u+v-2uv)}
+ {2\sqrt{(1-Du(1-u))(1-Dv(1-v))}}-\frac{\pi}{3}\right).
+\]
+If $D=0$, every corner satisfies
+$(\delta_jY/2-b_j)\cdot Y=0$ for both incident neighbors.
+The two rows are independent by the angle gap and the bound on $Y$, forcing all corners to coincide at
+zero. Thus $D\ne0$, and the scalar closure is
+\begin{equation}
+ G(D,\delta):=D^{-1}\sum_{j=0}^{5} B_D(\delta_j,\delta_{j+1})=0
+ \qquad\text{(indices modulo six).}
+ \label{eq:G}
+\end{equation}
+\newpage
+\topic{Upper bound / six moments}
+\titleline{Why one equation gives at most five choices}
+
+For a vector $u$ and small scalar $e$, write $\delta=eu$. Introduce
+\[
+ B(w,e,X,Y)=\sqrt3\left(\arccos
+ \frac{1-w(X+Y-2eXY)}
+ {2\sqrt{(1-wX(1-eX))(1-wY(1-eY))}}-\frac{\pi}{3}\right).
+\]
+Then $B_D(eX,eY)=B(De,e,X,Y)$. Define the homogeneous moments
+\[
+ C_k(X,Y)=[w^k]B(w,0,X,Y),\qquad
+ M_k(u)=\sum_{j=0}^5 C_k(u_j,u_{j+1}).
+\]
+The constant coefficient in $w$ vanishes. For bounded $D,u$ we have
+the analytic continuation
+\begin{equation}
+ G(D,eu)=\sum_{k\ge1} e^k D^{k-1}\big(M_k(u)+O(e)\big).
+ \label{eq:series}
+\end{equation}
+The series converges with every fixed number of $D$ derivatives for
+sufficiently small $|e|$, by analyticity near $w=e=0$.
+
+\lead{Separation lemma.} The six polynomials $M_1,\ldots,M_6$ have
+no common nonzero real zero. Here is a finite certificate from the
+\Pfour{lemma.md}{projective calculation}. Since $M_1=\sum u_j$, write
+$u_j=v_{j+1}-v_j$ cyclically, $v_0=0$. Multiply $M_2,\ldots,M_6$ by
+all monomials in $v_1,\ldots,v_5$ bringing each to total degree 15.
+The resulting 7,281 rows in 3,876 columns have
+\Pfour{replay.txt}{rank 3,874 modulo 101}. The denominators are prime to
+101. A nonzero minor lifts, so the complex row annihilator has dimension
+at most two. Three distinct projective zeros would give three independent
+evaluations: separate one by two linear forms vanishing on the others,
+then multiply by a thirteenth power nonzero there.
+
+There are already two nonreal projective zeros $u_j=\zeta^j$,
+$\zeta^2-\zeta+1=0$. Geometric sums cancel through order five; coefficient comparison gives
+{\small
+\[
+ C_6=\frac{(X^2-XY+Y^2)
+ (17X^4+233X^3Y+306X^2Y^2+233XY^3+17Y^4)}{972}.
+\]}
+Thus both annihilate $M_6$. Neither has a real representative, so
+no real direction remains.
+
+\lead{Rolle's theorem.} For $\delta\ne0$ take $e=\|\delta\|_\infty$.
+Six roots on $[-B_N,B_N]$ along $e\downarrow0$ would give a zero of
+each derivative of order $k-1$ for $1\le k\le6$. Divide by
+$(k-1)!\,e^k$ in \eqref{eq:series} and take a convergent subsequence
+of $u$. Its norm-one limit would violate the lemma.
+\newpage
+\topic{Upper bound / unique placement}
+\titleline{No independent choices of reflection or arc}
+
+For fixed $D$, the six lengths and successive dot products on page~6
+determine the ordered vectors $b_j$ up to rotation because the angles
+turn positively. Thus all six exposed centers, and the central critical
+point, have a fixed relative placement. For each triangular cell,
+\eqref{eq:dist} gives a near-equilateral triangle. Its orientation is
+also forced: at the primal junction $X$ the outgoing right normals
+\[
+ \nu_{ij}=p_j(O_j-X)-p_i(O_i-X)
+\]
+and their cyclic successors have signed determinants of magnitude
+$\sqrt3/2$ in the prescribed order. They differ from the corresponding
+center differences by $O_N(\epsilon)$. Two neighboring cells have two
+distinct ordered centers in common, so their direct rigid placements
+propagate uniquely through the dissection. All potentials are fixed.
+
+An exterior vertex is the unique intersection of two supporting
+circles with the prescribed oriented determinant: the two transverse
+intersections have opposite signs. For two putative
+internal vertices $X,X'$ at the same junction, subtract the equations
+for two potential differences. The two rows annihilating $X'-X$ are
+the corresponding normals at $X$ plus $(p_i-p_j)(X'-X)/2$ and its
+analogue. Since both realizations have an exposed center in common,
+$|X'-X|\le2(H+1)$. The rows stay independent. Hence $X'=X$.
+Interior arcs are short, and each exterior arc is determined by
+its endpoints, circle and direction, including a major arc.
+
+Each tuple of $s$ roots therefore gives at most one realization.
+The pressures are distinct, so every local deficit vector is nonzero.
+Together with \eqref{eq:count}, this proves the upper bound in
+Theorem A. See the \Pstruct{theorem.md}{assembly proof} also for the
+case of some constant local stars.
+
+\medskip
+\begin{minipage}[c]{.37\linewidth}\centering
+\begin{tikzpicture}[scale=1.49,line join=round]
+\begin{scope}[rotate=-30]\flower{1/3}\end{scope}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.59\linewidth}
+\figtext{2}{An actual single-flower equilibrium at $D=1$ with all
+pressures one. Its central hexagon has side $1/\sqrt3$, each spoke
+has length $2/\sqrt3$, and each outer unit arc turns by $2\pi/3$.
+The equal pressures here are reference data, not the distinct pressures
+at which five regular realizations are attained.}
+\end{minipage}
+\newpage
+\topic{Lower bound / matching parameters}
+\sect{Building simultaneous fifth-order roots}
+
+Index the fans by $j=0,\ldots,r-1$. Number the six neighbors of each
+center counterclockwise by $0,\ldots,5$. Identify
+\[
+ (j,0)=(j+1,4),\qquad (j,1)=(j+1,3)
+\]
+and the edge they span, with consecutive fans on opposite sides. There
+are $5r+2$ bounded labels. The $r$ scalar equations use different
+$D_j$ but not disjoint pressure variables.
+
+\lead{One fan.} For $1\le k\le5$ put
+\[
+ \Psi_k(e,u)=\frac{\partial_D^{k-1}G(1,eu)}{e^k(k-1)!}.
+\]
+By \eqref{eq:series} the rows are analytic through $e=0$, with value
+$M_k(u)$. At $u_*=(2,-2,-1,1,-1,1)$ the first five moments vanish
+and $M_6=-7/3$. The derivative in $u$ of the five rows together with
+$u_0-u_1-4$ has determinant $320/3$. The
+\Ptwo{construction.md}{exact Jacobian} and
+\Ptwo{moments.md}{coefficient expansion} give
+\[
+ (\partial_e\Psi_k(0,u_*))_{k=1}^5=(18,0,36,0,142-35/3).
+\]
+The implicit function theorem gives a curve $u(e)$ solving
+the five vanishing rows and $u_0-u_1=4$, with $u(0)=u_*$ and
+\[
+ u'(0)=(a,a,b,c,c,b),\qquad
+ (a,b,c)=(5/2,-26/3,-17/6).
+\]
+The fifth Taylor coefficient of $G(1+s,eu(e))$ is
+$-7e^6/3+O(e^7)$, so $D=1$ is precisely a quintuple root at small
+positive $e$. The limiting five-row derivative has rank five, with
+kernel the radial line through $u_*$ by homogeneity.
+
+\lead{Alternation.} Ring symmetries preserve $G$. Use the curve
+$A(e)_k=u(e)_{-k}$ on even fans and $B(e)_k=u(e)_{k-1}$ on odd
+fans. The data for coupling are
+\[
+\begin{array}{c|rrrrrr}
+ k&0&1&2&3&4&5\\\hline
+ A(0)&2&1&-1&1&-1&-2\\
+ A'(0)&a&b&c&c&b&a\\
+ B(0)&1&2&-2&-1&1&-1\\
+ B'(0)&b&a&a&b&c&c
+\end{array}
+\]
+\newpage
+\topic{Lower bound / distinct physical pressures}
+\titleline{Solving the two matching equations at each step}
+
+Write $u_j=A$ or $B$ according to parity. At center $j$ assign pressure
+$\rho_j$ and at its neighbors
+\[
+ p_{j,k}=\rho_j\big(1-e_j u_j(e_j)_k\big).
+\]
+Call the right pair $H_j,L_j$ in order of decreasing leading local
+deficit, and the left pair $H_{j-1},L_{j-1}$ in the same convention.
+The alternating rows respect the physical identifications on page~9.
+Name the two remaining labels $M_j',N_j'$ in order of local values
+$-1,-2$. Thus in either parity
+\[
+\begin{array}{c|rrrrrr}
+ &H_j&L_j&H_{j-1}&L_{j-1}&M'_j&N'_j\\\hline
+ u_j(0)&2&1&1&-1&-1&-2\\
+ u'_j(0)&a&b&c&b&c&a
+\end{array}
+\]
+Start with $\rho_0=1,e_0=e$. Match the next left pair to the current
+right pair by solving both pressure equations exactly. At $(1,0)$
+the Jacobian rows in $(\rho_{j+1},e_{j+1})$ are $(1,-1),(1,1)$.
+The solution is analytic. Indeed, writing
+$\rho_j=1-\beta_j e+O(e^2)$ and $e_j=\lambda_j e+O(e^2)$,
+the first-order equations are
+\[
+ \beta_{j+1}+\lambda_{j+1}=\beta_j+2\lambda_j,\qquad
+ \beta_{j+1}-\lambda_{j+1}=\beta_j+\lambda_j .
+\]
+Thus each amplitude halves and the central deficit grows by
+$3e_j/2$ to first order, giving
+\begin{equation}
+ \lambda_j=2^{-j},\qquad e_j=\lambda_j e+O(e^2),\qquad
+ \rho_j=1-3(1-\lambda_j)e+O(e^2).
+ \label{eq:match}
+\end{equation}
+
+\lead{Breaking every tie.} For $d=\lim_{e\to0}(1-p)/e$, the values
+of $3-d$ on the center and four new labels in the order
+$H_j,L_j,M'_j,N'_j$ are
+\[
+ 3\lambda_j,\quad\lambda_j,\quad2\lambda_j,\quad4\lambda_j,\quad
+ 5\lambda_j .
+\]
+On $H_{-1},L_{-1}$ they are $2,4$. Thus all possible ties occur
+within the lists $H_{j-1},L_j,M'_{j+1}$ with unavailable entries
+deleted, including $j=-1$. Within the two relevant fans,
+\begin{align*}
+ p_{H_{j-1}}-p_{L_j}&=-(c-b)\lambda_j^2e^2+O(e^3),\\
+ p_{M'_{j+1}}-p_{L_j}&=-(c-b)\lambda_{j+1}^2e^2+O(e^3).
+\end{align*}
+The unknown second-order shifts of the center cancel in each
+difference. The displayed coefficients are nonzero and unequal.
+All physical pressures are distinct for small $e>0$ at fixed $r$.
+\newpage
+\topic{Lower bound / independent parameters}
+\titleline{Full parameter rank despite shared pressures}
+
+Fix a small positive $e$ at the matched pressure vector $p^*$.
+For each fan take the first five Taylor coefficients of its equation
+in $s_j=D_j-1$, of orders zero through four. The joint derivative
+in physical pressures \emph{other than} $H_{-1},L_{-1}$ has rank $5r$.
+
+Indeed, order columns by each center and the four new pressures it
+introduces. The matrix is block lower triangular: only the two left
+pressures come from earlier fans. Hold them fixed. In the variables
+$u=\delta_j/e_j$, treating the amplitude as fixed, this gives exactly
+the five-dimensional space of variations
+\[
+ \frac{v_{H_{j-1}}}{p_{H_{j-1}}}
+ =\frac{v_{L_{j-1}}}{p_{L_{j-1}}}.
+\]
+The four other labels vary independently, and changing $\rho_j$
+supplies the common ratio. The limiting plane requires those two
+entries to agree, whereas the radial kernel of the rescaled rows
+has entries $1,-1$ there. Thus each diagonal block is invertible after
+rescaling by the nonzero powers of $e_j$, and hence also before it.
+
+\lead{Analytic coordinates.} Prepare each equation at $(0,p^*)$ as
+a nonvanishing analytic factor times
+\[
+ s_j^5+\sum_{k=0}^4 a_{jk}(p)s_j^k,\qquad a_{jk}(p^*)=0 .
+\]
+For instance complexify and isolate the five nearby zeros on a small
+disk. Contour integration of the logarithmic derivative gives analytic
+power sums, hence the monic polynomial by Newton's identities. The zero count persists by Rouch\'e's
+theorem and conjugation gives real coefficients for real parameters. The
+quotient extends by removal and the Cauchy formula. In degrees below
+five the derivative of the unit contributes nothing at the base point.
+The coefficient differentials are therefore an invertible triangular
+change of the five derivative rows in each fan.
+
+Put $t_j=s_j+a_{j4}/5$, and call the remaining four coefficients
+$b_{j0},\ldots,b_{j3}$. At $p^*$ their differentials are $da_{jk}$.
+Use $(-b_{j0})_j$ as the first $r$ pressure coordinates; let $y$ consist
+of all $b_{j1},b_{j2},b_{j3},a_{j4}$ and the two centered initial
+pressures. These are target coordinates by the rank calculation.
+Adding the $t_j$ gives ambient coordinates in $(D,p)$. The common zero
+set is exactly the graph in Theorem B, parametrized by $(t,y)$.
+
+This proves the normal form for the scalar equations. It remains to
+show that the graph represents actual, strictly stable clusters.
+\newpage
+\topic{Realization / the singular reference}
+\sect{Joining the stars}
+
+Identify the plane with $\C$. At equal pressures and $D_j=1$, place
+the $j$-th star at $j\sqrt3$. Relative to it the neighbor centers,
+central corners and outer junctions are
+\[
+ z_k=\exp\!\big(i(k\pi/3-\pi/6)\big),\qquad
+ I_k=(z_k+z_{k+1})/3,\qquad X_k=3I_k .
+\]
+Each star has spokes $X_kI_k$ and outer arcs about $z_k$. In the first
+pair, the two common centers are $(\sqrt3/2,\pm1/2)$. Replace their two
+old spokes by one horizontal bridge of length $1/\sqrt3$ between the
+inner endpoints. Remove the four outer arcs belonging to these two
+labels. Each shared label now has two coincident outer endpoints.
+
+\begin{center}
+\begin{tikzpicture}[line width=.7pt,line join=round,scale=1.63]
+ \pgfmathsetmacro{\rt}{sqrt(3)}
+ \foreach \sg in {-1,1}{
+  \draw[fill=sand]({1/\rt},0)--({2/\rt},0)--({5/(2*\rt)},.5*\sg)
+  --({.5*\rt},1.5*\sg)--({.5/\rt},.5*\sg)--cycle;}
+ \foreach \side in {0,1}{
+ \begin{scope}[shift={(\side*\rt,0)},rotate={180*\side}]
+  \draw[fill=aqua](0:{1/\rt}) \foreach \k in {60,120,...,300}{--(\k:{1/\rt})}--cycle;
+  \foreach \k in {2,3,4,5}{
+  \begin{scope}[rotate={60*\k-30}]
+   \draw[fill=ice](-30:\rt) arc[start angle=-60,end angle=60,radius=1]
+    --(30:{1/\rt})--(-30:{1/\rt})--cycle;
+  \end{scope}}
+ \end{scope}}
+ \draw[sea,line width=1.65pt]({1/\rt},0)--({2/\rt},0);
+ \foreach \sg/\lab in {-1/U,1/V}{
+  \fill[brick]({.5*\rt},1.5*\sg)circle(2pt);
+  \node[ink,font=\small]at({.5*\rt},.55*\sg){$\lab$};}
+ \draw[brick,<-]({.5*\rt+.04},1.54)--(1.65,2.32)
+ node[anchor=west,font=\small]{collapsed contact};
+
+\end{tikzpicture}
+\end{center}
+\figtext{3}{Limiting geometry at one join, not an admissible
+two-fan equilibrium. The two red tips each represent two marked
+endpoints separated by a zero-length arc. The highlighted horizontal bridge has
+positive length. The labels $U,V$ are common to both fans.}
+
+For nearby roots, the lengths and angles of page~6 reconstruct the
+six ordered neighbor vectors, hence their potentials. At each old
+junction intersect two potential differences transversely. The identity
+$|b|^2-2\kappa c=1$ makes the gradients unit on their zero loci;
+the three normals telescope. This gives the required curvatures and
+angles. Undo each central normalization and align the common centers
+by \eqref{eq:dist}. Their potentials now agree identically. The bridge
+follows their common difference locus with its original orientation.
+Propagate down the chain; there is no closing constraint.
+\newpage
+\topic{Realization / opening the contacts}
+\titleline{Which way do the short outer arcs open?}
+
+Assign the lower circle the short directed gap from left to right and
+the upper one from right to left. Let $\psi_J$ be the signed angle
+between the corresponding normals, on the branch near zero, for
+either shared label $J$. Both gaps must be positive. The five internal
+sides and the prospective arc have six corner turns of $\pi/3$.
+Their total tangent rotation is a continuous multiple of $2\pi$, equal
+to $2\pi$ at the limit, even if one first treats the gap as signed.
+Hence
+\begin{equation}
+ \psi_J=\sum_{\text{five internal sides}}(p_{\rm other}-p_J)l.
+ \label{eq:turn}
+\end{equation}
+The two central sides and the bridge have limiting length $1/\sqrt3$;
+the two remaining ordinary spokes have length $2/\sqrt3$. By the
+table on page~10 and \eqref{eq:match} the contributions to
+$\lim_{e\downarrow0}\sqrt3\,\psi_J/(e\lambda_j)$ are
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+& center $j$&spoke $j$&center $j+1$&spoke $j+1$&bridge&sum\\\midrule
+$H_j$ &2&8&$1/2$&2&1&$27/2$\\
+$L_j$ &1&4&$-1/2$&1&$-1$&$9/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example $H_j$ has leading deficit 2 against the ordinary neighbor's
+$-2$ in fan $j$, and 1 against $-1$ in fan $j+1$ with half its amplitude.
+The other parity only exchanges the upper and lower labels. Both
+contacts open for all sufficiently small $e>0$ at fixed $r$.
+
+\lead{Separation.} At the limit, apart from the bridges, each fan
+lies on its own side of each cut. At a right cut the surviving top and
+bottom arcs have centers $(0,\pm1)$ in the local frame and horizontal
+displacement at most $\sqrt3/2$. Central corners have displacement at
+most $1/\sqrt3$. Equality on the cut occurs only at the two tips.
+The long branches from the left endpoint at either tip point at
+$120^\circ,240^\circ$; from the right endpoint at $60^\circ,300^\circ$.
+Their horizontal projections go strictly outward in small neighborhoods.
+The inserted arc projects monotonically between the endpoints, horizontally increasing at the
+lower arc and decreasing at the upper. The signs prove that the
+left endpoint is actually to the left of the right one on both arcs.
+Separated tangent cones and compact separation elsewhere now ensure
+embeddedness.
+
+Conversely \eqref{eq:pot} recovers every nearby $D_j$ analytically.
+The positive angles, transverse intersections and ordered pair
+placements give its analytic inverse on the common zero set. Thus
+the graph on page~11 describes the actual pressure map.
+\newpage
+\topic{Stability / exact edge calculus}
+\sect{Stability at fixed individual areas}
+
+For velocity $V=u\nu+w\tau$ the endpoints at each vertex come from
+one common velocity vector. The normal projections determine that
+vector. There is no requirement that the varied angles stay at
+$120^\circ$. The area derivative is the directed sum of $\int u$ around
+each face. The length derivative is $\int\kappa u+[w]$ per edge;
+balance cancels the endpoint terms. The stationary Hessian of length
+minus pressure times area is
+\begin{equation}
+ Q=\sum_e\left(\int_e(u'^2-\kappa^2u^2)\dd s-\kappa[uw]_0^l\right).
+ \label{eq:Q}
+\end{equation}
+Indeed for a linear displacement subtract $\int\kappa\det(V,V')$
+from $\int(u'-\kappa w)^2$ and integrate the derivative
+$-\kappa(uw)'$. This extends to compatible $H^1$ fields. We test the
+kernel of \emph{all} area derivatives, not just total area.
+
+\lead{A vertex potential.} Retain the abstract graph, even the
+shrinking edges. The directed integrals sum to zero on every bounded
+face, hence on every cycle by filling simple cycles. Equivalently
+\[
+ \int_{v\to w}u\dd s=\sqrt3\,(q_w-q_v)=\sqrt3\,\mu
+\]
+for a scalar $q$ at each primal vertex, unique up to a constant.
+On a vanishing arc keep $q_w=q_v$ and equal endpoint normal velocities, but not equality of tangential velocities.
+Keep the endpoint term of \eqref{eq:Q}. We justify this limit on
+page~16. These $q$ are unrelated to the face potentials $h_i$.
+
+\lead{Interval reduction.} Fix the endpoint values $U,V$ of the
+normal field and its integral $\sqrt3\,\mu$. The integral term of
+\eqref{eq:Q} has a unique minimizer solving
+$-u''-\kappa^2u=\mathrm{constant}$. In fact the remainder with zero
+endpoints and zero mean has strictly positive cost for
+$|\kappa|l<2\pi$ by the mean-zero periodic inequality. Integration by
+parts gives orthogonality. The three linear data therefore determine
+the three solution parameters, even at a semicircle.
+
+For a unit semicircle the minimizer is
+\[
+ u(s)=\tfrac12(U-V)\cos s+
+ \left(\tfrac{\sqrt3\mu}{2}-\tfrac\pi4(U+V)\right)\sin s
+ +\tfrac12(U+V).
+\]
+Thus there is no pole at the semicircle with the integral retained.
+\newpage
+\topic{Stability / gluing the forms}
+\titleline{A quadratic correction at each cut}
+
+Write physical position, velocity and normal as $(\sqrt3 x,y)$,
+$(\sqrt3 a,b)$ and $(\sqrt3 g,h)$, respectively. Their endpoint data
+are $U=3ga+hb$, $W=w/\sqrt3=-ha+gb$. Multiply $Q$ by $\sqrt3$.
+With $\lambda=\pi/\sqrt3$ the scaled minimum integral costs are
+{\small
+\begin{align*}
+\text{line of length }\sqrt3 d:\quad&
+ (U-V)^2/d+12\big(\mu-d(U+V)/2\big)^2/d^3,\\
+\text{unit arc of turn }k\pi/3:\quad&
+ (-1)^{k+1}(U^2+V^2)-4UV+
+ \frac{3(\mu-t(U+V))^2}{2t-k\lambda/3},\\
+\text{unit semicircle}:\quad&
+ 3\lambda(U+V)^2/4-3\mu(U+V),
+\end{align*}}
+where $k=1,2$ and $t=1/3,1$ respectively. Use the
+\Pear{stability.md}{unscaled formulas} and add $3(UW_0-VW_1)$ on
+each outer arc. For the line, set $z=s/\sqrt3$ and
+$\delta=\mu-d(U+V)/2$. The minimizer is the linear interpolant
+plus $6\delta z(d-z)/d^3$. The cross term vanishes and
+$\int_0^d(d-2z)^2\dd z=d^3/3$, giving the factor 12.
+
+\lead{Lower certificate.} The archived checks replace this 12 by 4
+and $\lambda$ by $9/5$. Both changes decrease or preserve each cost.
+The line loss $8\delta^2/d^3$ vanishes on every rigid trace since
+it is affine. See the \Perr{README.md}{exact comparison}.
+
+\lead{Cut data.} Split each bridge at its midpoint $M$, extending
+$q$ by the actual subinterval integrals. At a cut the upper tip $T$,
+midpoint $M$, and lower tip $B$ have common $x$ and heights
+$3/2,0,-3/2$. Both sides agree on $b,q$ at these three sites by the
+limiting normal and integral constraints. They need not agree on $a$
+at $T,B$. At $M$ only $b,q$ enter. Write $\sigma=+1$ on a right
+cut and $-1$ on a left cut. Keep the share
+$3\sigma(b_Ta_T-b_Ba_B)$ of the two collapsed endpoint terms:
+the top arc points left and the bottom one right.
+
+Modify each module by subtracting $\sigma S$ at the cut, where
+\begin{equation}
+ S=2(q_T-q_B)(b_T-b_B)
+ +\tfrac43(q_T+q_B-2q_M)(b_T+b_B-2b_M).
+ \label{eq:S}
+\end{equation}
+The corrections cancel exactly. For a rigid field the data are
+\begin{equation}
+ a=\alpha-\omega y,\quad b=\beta+3\omega x,\quad
+ q=\xi+\alpha y-\beta x-\tfrac\omega2(3x^2+y^2).
+ \label{eq:rigid}
+\end{equation}
+Here $\sqrt3\omega$ is angular velocity. The first and second
+differences of $q$ in \eqref{eq:S} recover $3\alpha$ and
+$-9\omega/4$, so the shared data determine all four constants.
+
+To see the choice of $S$, polarize against the rigid velocity $R$ in
+\eqref{eq:rigid}. Since $u_R'=\kappa w_R-\sqrt3\omega$, integrating
+the cross term against a test velocity $V$ gives the endpoint primitive
+$\sqrt3(-\kappa\det(R,V)-2\sqrt3\omega u_V)$, cancelling at full
+junctions. A right cut omits the short-arc integral endpoints, leaving
+$6(\alpha-\omega/2)b_T-6(\alpha+\omega/2)b_B$ there, and contributes
+$6\omega b_M$ at the new bridge endpoint. Their sum is precisely the
+cross term of $S$ with the rigid data. The matrix test checks the
+correction directly.
+\newpage
+\topic{Stability / four exact calculations}
+\titleline{A calculation independent of the length of the chain}
+
+For each module let $C\subseteq\{0,3\}$ indicate the right and left
+cuts. Use the physical points on page~12, but replace $X_k$ by
+$X_k/2$ for $k\in C$. Take central sides $I_{k-1}I_k$ with normal
+$z_k$, spokes $X_k I_k$ with normal $z_{k+1}-z_k$ and outer arcs
+$X_{k-1}X_k$ about $z_k$ when neither index is cut. Apply the rules
+on page~15. There are three data per marked point except that $a$ is
+omitted at each bridge midpoint.
+
+On each weakened rational matrix $H$, a positive pivot $H_{ii}$ splits
+off a square, leaving $H_{jk}-H_{ji}H_{ik}/H_{ii}$. The
+\Pchain{check.py}{exact calculation} checks the four kernel vectors in
+\eqref{eq:rigid}, splits off the following numbers of positive pivots
+and verifies that each final residual is identically zero.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$C$&$\varnothing$&$\{0\}$&$\{3\}$&$\{0,3\}$\\\midrule
+Variables&36&35&35&34\\
+Positive pivots&32&31&31&30\\
+Nullity&4&4&4&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Therefore a nonpositive limiting field has rigid data on every
+module. In global coordinates the four parameters agree by cut
+injectivity. The true limiting form dominates the sum of these weakened forms
+plus the interval remainders. In particular every remainder vanishes. The unique
+minimizers at rigid data are the rigid fields themselves, since they
+solve $u''+\kappa^2u=0$. This leaves no nonrigid zero mode.
+
+\lead{Passage to actual clusters.} For fixed $r$, suppose nonrigid
+fields of nonpositive form exist along equilibria approaching the
+limit. Subtract the vertex projection on rigid motions, which lie in
+the radical by invariance and stationarity. Normalize the sum of
+squared vertex velocities and integrated squared normal derivatives to
+one. The oscillation on an edge is at most $\sqrt l\,\|u'\|_2$.
+Pass to convergent vertex data and, on surviving intervals rescaled
+to fixed lengths, uniform and weak $H^1$ limits. Shrinking arcs have
+vanishing integrals and equal limiting normal values. Endpoint and
+zeroth-order terms converge. Lower semicontinuity and nonnegative
+derivative costs on lost arcs give a nonpositive limiting form, hence
+the zero field by rigidity and orthogonality. The derivative costs
+must now tend to zero, a contradiction. This proves strict stability
+for sufficiently close actual equilibria, with $r$ fixed.
+\newpage
+\topic{Attainment / ordinary additions}
+\sect{Reaching the upper bound}
+
+The preceding stability proof completes Theorem B. In its normal form
+take the first $r$ target coordinates zero, and for every $j$ set
+$y_{j1}=4h^4$, $y_{j2}=0$, $y_{j3}=-5h^2$, with all unused entries zero.
+The equations become
+\[
+ t_j(t_j^2-h^2)(t_j^2-4h^2)=0.
+\]
+First fix a small $e>0$ with all contacts positive and pressures
+distinct. Only then choose $h>0$ small enough to put all $5^r$
+preimages in the embedded, strictly stable neighborhood of that
+singular example. All roots are simple. Intersect the open pressure
+images of disjoint inverse neighborhoods. The upper bound makes the
+count exact throughout this intersection. This proves attainment for
+$N=5r+2$.
+
+\lead{Adding a triangle.} At a chosen outer junction $X_k$ shorten
+the spoke to $T_k=2X_k/3$ and put $L_k=2z_k$, $R_k=2z_{k+1}$.
+Add the segments $L_kT_k,T_kR_k$ and the directed unit semicircle
+$L_kR_k$ about $X_k$. Each adjacent petal loses $\pi/3$ of outer turn.
+This use of triangular decoration has geometric precedents
+\cite{MOstar,MOdec}. We check stability separately.
+
+\medskip
+\begin{minipage}[c]{.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.97,line width=.75pt,line join=round]
+ \pgfmathsetmacro{\rt}{sqrt(3)}
+ \draw[fill=ice](60:\rt)arc[start angle=90,end angle=30,radius=1]
+ --({2/\rt},0)--({1/\rt},0)--(60:{1/\rt})--cycle;
+ \draw[fill=ice](-60:\rt)arc[start angle=-90,end angle=-30,radius=1]
+ --({2/\rt},0)--({1/\rt},0)--(-60:{1/\rt})--cycle;
+ \draw[fill=sand](\rt,-1)arc[start angle=-90,end angle=90,radius=1]
+ --({2/\rt},0)--cycle;
+ \draw[sea,densely dashed](\rt,-1)--(\rt,1);
+ \fill[sea](\rt,0)circle(.9pt)node[right,font=\small]{$X_k$};
+ \node[above left,font=\small]at({2/\rt},0){$T_k$};
+ \node[above right,font=\small]at(\rt,1){$R_k$};
+ \node[below right,font=\small]at(\rt,-1){$L_k$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.55\linewidth}
+\figtext{4}{Actual reference geometry for one addition. The dashed
+diameter is not an interface. The new straight sides are the bisectors
+between the new center $X_k$ and the two old centers. The semicircle
+projects at least $\sqrt3$ on the bisecting radial direction, the
+two sides between $2/\sqrt3$ and $\sqrt3$. The addition stays in the
+wedge between the rays $z_k,z_{k+1}$.}
+\end{minipage}
+
+\medskip
+For nearby pressures, solve the two distance equations
+\eqref{eq:dist} for the new center near $X_k$. Their gradients are
+independent at the equilateral reference triangle. Intersect the
+potential differences transversely near each new junction. Continue
+the directed outer arc through a semicircle, allowing a major arc.
+All old supporting centers and central potentials are unchanged.
+\newpage
+\topic{Attainment / the exceptional size}
+\titleline{Where the additions go}
+
+For a single fan with up to three additions take an initial segment
+of the list $0,2,4$. These wedges are nonconsecutive. For $r\ge2$ distribute
+$t=N-5r-2$ additions, $1\le t\le4$, putting $\min(t,2)$ at the left
+end in positions $2,4$ and the rest at the right end in positions
+$5,1$. Each pair of decorated petals is disjoint from every shared
+pair. The new wedges lie on the outward side of the end fan, and
+the short contact turns at the joins are unchanged. The additional
+stability tests for these end modules are on page~20.
+
+Choose the new pressures $1+c_k e$ with distinct coefficients among
+$10,11,12,13$. These differ from all old pressures, since the old
+leading deficits are at least $-2$. The additions persist on a
+neighborhood of the matched example, with added pressures varying
+independently. The same additions at the same pressures work on all
+branches obtained by taking $h$ small afterwards. Their central $D$
+tuples still distinguish them.
+
+\lead{Eleven faces.} One fan with four additions requires a different
+construction. Select $0,1,3,4$. At petals $j=1,4$, two adjacent
+additions consume the entire old exterior arc at the reference.
+The distinct marked endpoints $R_{j-1},L_j$ coincide at $2z_j$.
+At each affected petal the two wedges meet only along a common ray, with their new edges
+meeting there just at this tip. Use the type $A$ row on page~9 with
+$d_j=A(0)_j$. The signed gap from $R_{j-1}$ to $L_j$ has, by the
+six corner turns as in \eqref{eq:turn},
+\[
+ \lim_{e\downarrow0}\frac{\sqrt3\,\psi_j}{e}
+ =7d_j-d_{j-1}-d_{j+1}+2(c_{j-1}+c_j)>0 .
+\]
+Indeed the central side and two shortened spokes have length
+$1/\sqrt3$, the sides facing additions $2/\sqrt3$, and
+$c_{j-1}+c_j\ge21$ while $|d_j|\le2$.
+
+Take $z_j$ horizontal and $Jz_j$ vertical. At the preceding endpoint
+the long branches point at $-150^\circ,-30^\circ$; at the next
+endpoint they point at $150^\circ,30^\circ$. Their vertical
+projections go strictly outward; the new short arc projects
+monotonically upward. This separates the branches. Elsewhere compact
+separation persists. With the exceptional test on page~20, the same
+two-stage choice of $e,h$ gives five strictly stable equilibria on
+open sets of eleven distinct pressures.
+\newpage
+\topic{Attainment / three to six faces}
+\titleline{The sizes below one full fan}
+
+For $3\le N\le6$ the upper bound is one. Start from a unit equilateral
+triangle of centers $O_0,O_1,O_2$ and add the reflected triangle on
+each of the first $N-3$ sides in the list $12,20,01$. The initial
+triangle is the medial triangle of a triangle of side two. The patches
+are convex, allowing straight angles at some boundary centers.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.74,line join=round]
+\foreach \i in {0,1,2,3}{
+ \begin{scope}[shift={({2.57*\i},0)}]
+ \coordinate (a) at (90:{1/sqrt(3)});
+ \coordinate (b) at (210:{1/sqrt(3)});
+ \coordinate (c) at (330:{1/sqrt(3)});
+ \draw[fill=aqua] (a)--(b)--(c)--cycle;
+ \ifnum\i>0\draw[fill=ice](b)--(c)--(270:{2/sqrt(3)})--cycle;
+ \fill[sea](270:{2/sqrt(3)})circle(1.65pt);\fi
+ \ifnum\i>1\draw[fill=ice](c)--(a)--(30:{2/sqrt(3)})--cycle;
+ \fill[sea](30:{2/sqrt(3)})circle(1.65pt);\fi
+ \ifnum\i>2\draw[fill=ice](a)--(b)--(150:{2/sqrt(3)})--cycle;
+ \fill[sea](150:{2/sqrt(3)})circle(1.65pt);\fi
+ \foreach \k in {a,b,c}{\fill[ink](\k)circle(1.65pt);}
+ \node[sea,font=\small] at (0,-1.48){$N=\the\numexpr3+\i\relax$};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+\figtext{5}{Supporting centers at pressure one. The dots, not the
+triangles, represent the bounded faces. Each triangle contributes
+one interior triple junction at its centroid.}
+
+At a boundary side $ij$ of a triangle $ijk$ use outer junction
+$O_i+O_j-O_k$. Join the junctions across each side by a straight
+bisector, of length $1/\sqrt3$ or $2/\sqrt3$. Use the counterclockwise
+unit arc about each boundary center. Its $d$ neighbors are in consecutive
+lattice directions spaced $\pi/3$ apart. For an arc point of radial
+unit vector $n$ to be strictly closer to this center than to each
+neighbor $v$ requires $n\cdot v<1/2$. The excluded intervals have
+union of length $(d+1)\pi/3$, leaving the prescribed arc of turn
+$(5-d)\pi/3$.
+
+Every displacement to another center is $av+bw$ for consecutive
+neighbor directions spanning it by convexity, with $a,b$ nonnegative
+integers since each pair forms a lattice basis.
+Its squared norm $a^2+ab+b^2\ge a+b$ extends the nearest-center test.
+At a centroid the squared distance to a lattice point with integer
+triangle coordinates $a,b$ is $1/3+a^2+ab+b^2-a-b$, minimized only
+on the three corners. Squared-distance differences are affine, so
+the inner segments have exactly their specified two nearest centers
+in their interiors. The common distance to them is strictly below
+one there by convexity and the centroid endpoint. Thus neither an
+extra bisecting interface nor a circular boundary can meet their interiors. No unintended crossings occur. The normals
+telescope, and the same transverse reconstruction as on page~17
+continues these equilibria to nearby arbitrary pressure vectors.
+\newpage
+\topic{Attainment / completing the proof}
+\titleline{The additional stability tests}
+
+Use the same weakened interval form as on page~15. For a terminal
+fan the cut prescription is unchanged. An added face has directed
+segments $L_kT_k,T_kR_k$ of normals $z_{k+1},z_k$ and the positive
+semicircle $L_kR_k$. Each adjacent petal loses $\pi/3$ in its outer
+turn per addition. For $N=11$ keep the two endpoints of each vanishing
+arc separately. Impose $\mu=0$ and $U=V$, retaining
+$3(UW_0-VW_1)$ without identifying $W_0,W_1$. These are not cuts;
+there is no correction \eqref{eq:S} at these tips.
+
+The \Pend{check.py}{terminal calculation} uses the primal potential
+and tests the four vectors in \eqref{eq:rigid}. Here are all its
+matrices, after the exceptional restrictions where applicable.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Module & Data & Positive pivots & Nullity\\\midrule
+Small patches $N=3,4,5,6$ & $12,18,24,30$ & $8,14,20,26$ & 4 each\\
+Right cut, add $2$ or $2,4$ & $41,47$ & $37,43$ & 4 each\\
+Left cut, add $5$ or $5,1$ & $41,47$ & $37,43$ & 4 each\\
+Uncut, add $0,1,3,4$ & 56 & 52 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the ordinary single-fan additions the
+\Pear{check.py}{single-fan calculation} instead retains independent
+edge integrals and eliminates one per area equation. Thus there is
+no additive gauge. For one, two and three additions it leaves
+$41,47,53$ variables respectively, with $38,44,50$ positive pivots
+and exactly the three rigid motions in each kernel.
+
+Every residual matrix is identically zero after positive pivots.
+Thus all the additional reference tests give precisely the same
+rigidity conclusion. The compactness argument on page~16 permits
+semicircles and simultaneous shrinking contacts. This proves
+strict stability for the constructions and completes Theorem A.
+\hfill$\square$
+
+\notebox{\textbf{Limits of the count.} The maximum is taken over
+one topology and one pressure vector at a time. There is no bound
+here for topologies with adjacent interior faces. We do not claim a
+pressure neighborhood or a stability constant uniform as $N$ grows.
+The exact multiplicity at fixed pressures does not imply multiplicity
+for prescribed areas.}
+
+\textcolor{slate}{\small The analytic reductions and the finite
+certificates are complementary. The matrices test whole spaces of
+velocities. No pressure grid or sampling argument is involved.}
+\newpage
+\linespread{1}\selectfont
+\topic{References and exact checks}
+\pdfbookmark[1]{References and exact checks}{references}
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+
+\medskip
+\titleline{Pinned proofs and computation guide}
+\begingroup\small
+\setlength{\parskip}{4pt}
+The links below identify exact revisions. The foam literature includes
+flower and chain studies \cite{WCG,CVW,FVCT}. The claims here concern
+the stated labelled fibers and constrained second variations, not the
+introduction of these geometries.
+
+\textbf{Upper count.} \Pstruct{structure.md}{Contact topology};
+\Pstruct{theorem.md}{assembly}; \Pfour{lemma.md}{moment separation}.
+Compile \Pfour{rank15.cpp}{rank15.cpp} with
+\texttt{g++ -O2 -std=c++17 rank15.cpp -o rank15}, run
+\texttt{./rank15} and compare \Pfour{replay.txt}{its output}.
+The \Ptwo{upper.md}{alternative real proof} uses polynomial elimination.
+
+\textbf{Pressure construction.} \Pthree{theorem.md}{Single quintic};
+\Ptwo{check.py}{symbolic coefficient check} (Python with SymPy);
+\Ptwin{geometry.md}{two-star geometry};
+\Pchain{pressure.md}{matching and rank};
+\Pchain{geometry.md}{all contacts}; \Pchain{theorem.md}{product theorem}.
+
+\textbf{Stability.} \Pchain{stability.md}{Chain modules},
+\Pear{stability.md}{ordinary additions},
+\Pend{certificate.md}{terminals and exceptions}.
+In each directory run \texttt{python3 -IB check.py} without optimization
+and compare the corresponding
+\Pchain{replay.txt}{chain}, \Pear{replay.txt}{ordinary} or
+\Pend{replay.txt}{terminal} replay. Only the Python standard library
+is needed for these three tests. The \Perr{compare.py}{comparison script}
+reruns the stability checks with both line weights, 4 and 12.
+
+\textbf{All sizes.} \Pend{theorem.md}{Extremal statement};
+\Pend{small.md}{small patches}; \Pend{eleven.md}{eleven faces};
+\Pend{ends.md}{end additions}. The
+\Pglobal{theorem.md}{single-fan classification} and
+\Ptip{theorem.md}{its endpoint estimates} are separate results.
+\endgroup
+
+\medskip
+\textcolor{slate}{\small AI-assisted draft for mathematical review.
+No claim of priority, external peer review or formal verification.}
+\end{document}
