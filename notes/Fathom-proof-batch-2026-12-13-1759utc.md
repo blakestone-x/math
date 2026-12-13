@@ -1,0 +1,5 @@
+# Fathom proof batch 1759: Sharp curvature energy in minimizing planar honeycombs
+
+For a perimeter-minimizing cluster of N unit-area planar chambers, the total integrated squared interface curvature is of order sqrt(N). The [upper proof](../Square-Partitions/planar-honeycomb-sharp-curvature-energy-1759/theorem.md) tests the original normal-line measures against the three normal lines of individual hexagons, using [metric excess, 1736](../Square-Partitions/planar-honeycomb-metric-stability-1736/theorem.md) and [uniform edge geometry, 1757](../Square-Partitions/planar-cluster-uniform-regularity-1757/theorem.md). The [matching lower order](../Square-Partitions/planar-honeycomb-sharp-curvature-energy-1759/sharpness.md) comes entirely from turning of the outer boundary.
+
+The two arguments have separate fresh internal audits. This is an energy estimate for pressure differences across seams, not an estimate for absolute pressure variance. No novelty, formal verification, or external peer review claim.
