@@ -2,7 +2,7 @@
 
 **12 December 2026 · AI-generated proof supplement for independent review**
 
-[Original model](../stochastic-wall-transport/paper/Heat-Transport.pdf) · [Limit proof](../transport-extensions/asymptotics/limit.md) · [Degree-five update](degree5/README.md) · [Optimal weight proof](weight.md) · [Review and next steps](../notes/Heat-correction-2026-12-12.md) · [Unit compact-interior theorem](unit-interior-gap/README.md)
+[Original model](../stochastic-wall-transport/paper/Heat-Transport.pdf) · [Limit proof](../transport-extensions/asymptotics/limit.md) · [Degree-five update](degree5/README.md) · [Optimal weight proof](weight.md) · [Review and next steps](../notes/Heat-correction-2026-12-12.md) · [Unit compact-interior theorem](unit-interior-gap/README.md) · [Three-halves improvement](three-halves-interior-gap/README.md)
 
 ## Statement
 
@@ -15,12 +15,29 @@ $$
 satisfies
 
 $$
- \boxed{-2.552682487<c_*<-2.445.}
+ \boxed{-2.540391220<c_*<-2.445.}
 $$
 
 The preceding enclosure was $(-2.581853,-2.4249)$; an earlier one was $(-2.629965,-2.2595)$. The new upper endpoint comes from the degree-five construction below. The endpoints bound a limit. Substitution into the asymptotic formula at a specified finite budget requires a separate remainder estimate.
 
 The improvement uses both sides of the optimization. We change the weight in a two-wall inequality and prove the best possible lower estimate within a specified class. On the construction side we discard the first seven harmonics of a consecutive family, change each profile, adjust the energy at the center and retune the relation between the frequency cutoff and molecular floor. The gradient cost in this problem is distinct from the fixed-shape setting of [Flandoli, Lange and Nobili](https://arxiv.org/abs/2611.41078).
+
+## Three-halves compact-interior lower update
+
+The strengthened [directed continuum certificate](three-halves-interior-gap/README.md) proves
+
+$
+R_k(w)\ge\frac32\int_{1/3}^{2/3}w^2\,dz
+\qquad(k\ge1\text{ real}).
+$
+
+A strict projected low branch, fifteen-cell continuum bridge and exact high
+multiplier argument cover every real frequency. Two directed implementations
+pass all 30 endpoint matrices at 160-digit precision; the hostile review
+rejected an insufficient 100-digit draft before release. Conditional on
+existence and physical identification of the correction limit, direct
+pointwise minimization gives $c_*>-2.540391220$. External review and formal
+verification remain pending.
 
 ## Unit compact-interior lower update
 
