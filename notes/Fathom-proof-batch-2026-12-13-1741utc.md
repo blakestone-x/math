@@ -1,0 +1,3 @@
+# Fathom proof batch 1741: fixed-sample and Poisson online selection means
+
+The [proof](../Online-Subsequence-Selection/fixed-sample-poisson-clock-mean-1741/theorem.md) answers the mean-remainder question in Seksenbayev (2021), §4, p. 24: the fixed-sample bounded remainder converges, and its constant is the same as for the Poisson-clock model. It also identifies the leading discrete correction. This concerns optimal expected length only, not variance or convergence of optimizing policies. The exact frozen theorem, independent analytic audit, diagnostic replay and a clarification of the auxiliary arrival cap are included.

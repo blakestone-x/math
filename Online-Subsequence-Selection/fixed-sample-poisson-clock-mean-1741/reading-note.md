@@ -1,0 +1,3 @@
+# Reading note on the auxiliary Poisson cap
+
+In §2, the finite truncation used to justify the integral equation counts only **eligible** opportunities. Marks below the current retained value do not spend the cap. After accepting a mark and leaving fraction y of the rank interval, thinning and rescaling give the same eligible-arrival problem at time sy with cap j−1. Starting with cap j, it cannot be reached before j calendar arrivals, so the lost rewards are bounded pathwise by (N_t−j)_+ for the full-clock Poisson count N_t. This establishes the stated convergence without asserting that the finite recursion holds for a cap on all calendar arrivals. The limiting Bellman equation and mean result are unchanged. See the [independent audit](independent-audit.md).
