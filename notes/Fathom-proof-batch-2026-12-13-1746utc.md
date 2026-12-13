@@ -1,0 +1,3 @@
+# Fathom proof batch 1746: planar pressure concentration
+
+The [theorem](../Square-Partitions/planar-honeycomb-pressure-concentration-1746/theorem.md) uses honeycomb perimeter excess to control the distribution of chamber pressures in stationary planar clusters, including the stated integrable countable case. For unit-area minimizers it gives convergence of empirical pressure in every Wasserstein distance of order below two. It does not bound untruncated variance, does not control every individual pressure, and its order-two obstruction is a stationary non-minimizing example. The proof is analytic and the independent audit is included.
