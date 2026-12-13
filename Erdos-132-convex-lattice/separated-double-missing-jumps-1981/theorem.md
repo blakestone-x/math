@@ -22,7 +22,7 @@ Hence D and some other length occur at most n times each.
 
 This allows the alternating case e=f/2. It does not treat a
 singly missing leg, two adjacent empty jumps, or the presence of
-a cut. We use the [one-empty-jump case](../one-double-gap-no-unit-cut-1972/theorem.md)
+a cut. We use the [one-empty-jump case](../one-double-missing-diameter-jump-1972/theorem.md)
 as a source of local lemmas, **not** its global count.
 
 ## 1. Setup and the alternating boundary
