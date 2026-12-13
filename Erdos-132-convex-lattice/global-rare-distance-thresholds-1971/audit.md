@@ -1,0 +1,7 @@
+# Independent check of the improved global size thresholds
+
+**PASS** for theorem.md SHA-256 ffaf4f0896c303426bcd893682404a4d18b4e23e934bee1126a265c28faaf660, using the exact published inputs stated there. The proof is conditional only on the displayed numerical thresholds, not on a cut, regularity, or any geometric hypothesis on the ambient family.
+
+A unique diameter uses 1930 for n≥5. If the second length is already rare there is nothing more to prove. Otherwise the 1964 bound yields a≤W≤5ν−1. If there is no cut, in the threshold n≥34a−37 with a≥3 the residual |F| is at least 33a−37≥2 and n≥7a−3. With the weaker of the two matching thresholds, n≥85ν−53 gives |F|≥80ν−52≥2, and n≥35ν−10≥7a−3 already for ν=1. In either event 1937 supplies a third rare length.
+
+In the cut case the restriction to A∪B retains all pairs at both top ranks. The exact 1878 bound gives W≤2a−2. To get the sharper matching threshold, the 1867 inequalities used in 1964 permit retaining the −q term instead of deleting it. An actual cut gives b≥2 and an occupied simultaneous step q≥1, so the forest calculation of 1964 §3 legitimately gives 2h−β≤5ν in this branch. Therefore W<N−b≤2h−β−q≤5ν−1, hence W≤5ν−2. Applying the exact audited 1957 cut threshold f(W)=W+32 floor(W/2)−3 is then valid. The function rises at each integer step. Substituting 2a−2 gives 34a−37; substituting 5ν−2 gives 85ν−53 for odd ν and 85ν−37 for even ν. All comparisons are inclusive as written. None of these inequalities asserts that every n satisfies the sufficient thresholds.
