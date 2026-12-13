@@ -1,0 +1,27 @@
+# Independent internal audit: nonregular pentagon third-rank bound (2174)
+
+**PASS, 2026-12-13 UTC.** Reviewed the exact 10,272-byte `theorem.md` including its final LF, SHA-256
+`3e4662a6b0eed40cc2ec59727ab360a58544f2b104e0f8058fe66fe7466b1266`.
+The proof is analytic at every order. I checked the new argument independently, with [2170 §§1–3](https://github.com/blakestone-x/math/blob/948d6d94ea2bcfe0613aebf1368a5764c4faa60b/Erdos-132-convex-lattice/irregular-five-diameter-cycle-rarity-2170/theorem.md) and [1937 §§1–2](../no-unit-cut-third-rank-1937/theorem.md) as local inputs. I had reviewed 2170; no step here imports its $n\ge19$ conclusion, its older four-row bound on $\mu(d)$ or any finite-order classification.
+
+## Shape, occupancy and contraction
+
+In the angle equation, any three equal sides give equal angles by strict increase of the half-angle sine. For indices $0,1,2$ the comparisons on $(2,3),(3,4),(4,0)$ force first $\theta_4=\theta_2$ and then $\theta_3=\theta_0$. For $0,1,3$, comparing $(0,1)$ with $(2,3)$ and $(3,4)$ forces both remaining angles equal without needing maximality. Hence every active subdiameter count is at most two.
+
+The five geometric junctions of 2170 are available without selection: the strict height estimates use only active sides at most one and $D<\sqrt3$. Their five different tight pairs exhaust the excess allowance in the disk count. Richness therefore gives only $(e,j,i)=(1,5,0),(2,4,0),(2,5,0),(2,5,1)$. In particular it is not legitimate simply to assume all five are present.
+
+For a unit side $TW$ the one possible omission leaves at least one of $X_T,X_W$ selected. With $X_T$ selected the realized $WX_T<1$ gives the same strict bound $d>2-D$ as in 2170. Each pair of polygon neighbors also has at least one selected junction; naming it $X_R$ makes $TX_R$ an actual subunit length, so $X_TX_R<TX_R\le d$ even if $X_T$ is missing. The mate-pair inequality $X_TX_U<2-D$ is geometric, independent of either selection. The maximum over the disk intersection occurs at multiple contacts by the open-arc argument, giving $\operatorname{diam} K<d$ in all four cases.
+
+## Two unit sides
+
+The nonadjacent maximal indices $0,2$ would force equal smaller angles at $3,4$ and then $F(\theta_3,\theta_4)<D^2-1$, impossible. With indices $0,1$ maximal, the unit sides have endpoint sets $\{0,2\}$ and $\{1,4\}$, each pairing a maximal angle with a strictly smaller one. Substituting $\sin(\theta_0/2)=1/(2D)$ into (1) gives $z_3^2=(D-1/D)^2$. In the coordinates of §3, subtraction of the two disk equations gives the abscissas $\mp D/2$, and the common sign of the heights follows from the supporting side $T_2T_4$. In particular $T_0T_3$ is the nonunit side $z_4$.
+
+* For $t=\sqrt{4D^2-1}$, the derivative of $D^2/t$ is $2D(2D^2-1)/t^3>0$. At $D=5/4$, direct squaring gives $R_0<.69$, $H>1.22$, $y<.92$, $D/(2t)<.28$. For larger $D$, $H<D$ gives $H'>3/4$, $y'<1/(2\sqrt3)<.29$, and $(D/(2t))'=-1/(2t^3)$. Thus $H-y>D/(2t)$ strictly there. The lower bound $T_0T_3^2>D^2/4+D^2/(4t^2)=D^4/t^2$ implies $d>R_0$. For smaller $D$ use $d>2-D\ge.75$. The radius for a consecutive triple is $D^2/\sqrt{4D^2-z_i^2}$ by its area, so no such triple can occur at $d$ from one site. Four indices contain a consecutive triple.
+* For a unit side from $T_i$ to $T_{i+2}$ the common mate is $T_{i+1}$, the **farther** of the two diagonal rays from that side in polygon order. Reflect for $T_{i-2}$. The bisector ray is between the two diagonals, giving $\psi-\alpha$, not $\psi+\alpha$. Since $\psi>\pi/3$ and $\alpha<\pi/6$, the difference is in $(0,\pi/2)$. Differentiating $1+w^2-2w\cos(\psi-\alpha)$ gives $2w'(w-\cos v)-2w\sin v$; $0<w'/w\le1/\sqrt3$, $w<1$, and $1-\cos v<\sin v$ give strict decrease. Also $w\le(t-\sqrt3)/2<R_0$ since $t<2\sqrt3$. Thus the two endpoint contributions of one unit side cannot tie, and the junction total is at most two.
+* At support $T$ the two arc endpoints are transverse, strict at the other constraints, and lie inside the respective triangles. The order $Q,U,V,P$ puts $TX_U$ between $TU,TP$ and $TX_V$ between $TQ,TV$. Distance to $P$ on this unit circle increases strictly with angular separation from $TP$ in the polygon wedge. Hence $PX_U>PX_V$ puts $TX_U$ before $TX_V$, so the whole feasible short arc lies strictly between $TU,TV$. For the nearer diagonal the squared-distance bound is $D^2+1-t$. Multiplying its difference from $R_0^2$ in the proof's order by $16t^2$ gives $-3t^4+16t^3-18t^2+1$. This increases to $t=3$ and then decreases on the interval in question; the endpoint values are $48\sqrt3-80>0$ and $176\sqrt{11}-560>0$. Consequently one mate is strictly below $d$. The three remaining possible targets are $Q,P,U$ or $V,Q,P$ in traversal order, so the circumradius obstruction leaves at most two per single.
+
+## Final count
+
+For one unit side all five junctions occur. At most one self-junction length can be maximal because $w$ increases strictly and the side of maximum length is unique. At most two other junction contributions come from the unit side. With the independent ten-pair bound of §1 the estimate is $2+\min(10,3+4s)\le\min(12,10+s)$.
+
+With two unit sides the bounds give $2+3i+\min(10,2+2s)$. Since the minimum term is at most $6+s$ (split at $s=4$), this is at most $8+3i+s$, and separately at most $12+3i$. The population bounds $n\ge9+s$ for $i=0$ and $n=11+s$ for $i=1$ prove $\mu(d)\le\min(n,15)$, also at equality thresholds. No assertion of attainment of 15, novelty, formal verification or external peer review is included.
