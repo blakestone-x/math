@@ -1,0 +1,538 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[top=.94in,bottom=.98in,left=1.05in,right=1.05in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,tikz,booktabs}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\definecolor{ink}{HTML}{162C40}
+\definecolor{teal}{HTML}{006761}
+\definecolor{soft}{HTML}{E2F4EF}
+\definecolor{slate}{HTML}{445E70}
+\definecolor{line}{HTML}{B2C9CF}
+\definecolor{rust}{HTML}{AF4727}
+\definecolor{cream}{HTML}{FFEFE2}
+\definecolor{paper}{HTML}{F2F6F8}
+\usepackage[colorlinks=true,allcolors=teal,bookmarksnumbered=true,
+pdfauthor={AI-assisted research draft for Blake Stone},
+pdftitle={Two rare distances beyond an explicit threshold}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{slate}\sffamily\footnotesize DISCRETE GEOMETRY\enspace/\enspace RARE DISTANCES}
+\fancyhead[R]{\color{slate}\sffamily\footnotesize\rightmark}
+\fancyfoot[L]{\color{slate}\sffamily\footnotesize Research draft\qquad 13 December 2026}
+\fancyfoot[R]{\color{teal}\sffamily\small\bfseries\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{firstpage}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\sect}[2]{\clearpage\markboth{#1}{#1}\section{\texorpdfstring{\sffamily\color{teal}#2}{#2}}}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\color{teal}\sffamily\bfseries #1}\enspace}
+\newcommand{\captiontext}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}\small\color{slate}\textsf{\textbf{\color{teal}#1}}\enspace #2\end{minipage}\par\medskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rare}{\mathcal R}
+\newcommand{\energy}{\mathcal E}
+\newcommand{\mom}{\mathcal S}
+\newcommand{\pins}{X}
+\newcommand{\repo}[2]{\href{\csname ref#1\endcsname/theorem.md}{#2}}
+\newcommand{\filelink}[3]{\href{\csname ref#1\endcsname/#2}{#3}}
+\newcommand{\batch}[1]{\repo{#1}{\textsf{#1}}}
+\newcommand{\num}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newtheoremstyle{colored}{7pt}{7pt}{\itshape}{}{\color{teal}\bfseries\sffamily}{.}{.4em}{}
+\theoremstyle{colored}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+% Pinned proof snapshots; the numbered packet labels below are clickable.
+\expandafter\def\csname ref1596\endcsname{https://github.com/blakestone-x/math/blob/d235ba14999d8d237ab00e4b58a2056317dc7e02/Erdos-132-convex-lattice/effective-normalized-frames-and-ring-energy-1596}
+\expandafter\def\csname ref1603\endcsname{https://github.com/blakestone-x/math/blob/e8f681deffdbb2078a84d30c01b1d649903c762b/Erdos-132-convex-lattice/effective-six-longest-two-layers-1603}
+\expandafter\def\csname ref1799\endcsname{https://github.com/blakestone-x/math/blob/df9d88a8a33214390af2ccbf8f4ded2a843efb98/Erdos-132-convex-lattice/heavy-circle-shell-structure-1799}
+\expandafter\def\csname ref1953\endcsname{https://github.com/blakestone-x/math/blob/e8f681deffdbb2078a84d30c01b1d649903c762b/Erdos-132-convex-lattice/general-open-cut-concyclicity-1953}
+\expandafter\def\csname ref1968\endcsname{https://github.com/blakestone-x/math/blob/71d2b98c0da42f567607b747da81ed5d51457331/Erdos-132-convex-lattice/linear-matching-linear-rarity-1968}
+\expandafter\def\csname ref1974\endcsname{https://github.com/blakestone-x/math/blob/3694f891d3413550b981d0f5275ce95700118772/Erdos-132-convex-lattice/diameter-matching-linear-rarity-envelope-1974}
+\expandafter\def\csname ref1978\endcsname{https://github.com/blakestone-x/math/blob/8873f4e9da38e14a1a6f384c6ec5f41528ee4678/Erdos-132-convex-lattice/heavy-circle-linear-rarity-1978}
+\expandafter\def\csname ref1984\endcsname{https://github.com/blakestone-x/math/blob/5e42dda28bf8f95a3b8190b0f483dbaec82a108b/Erdos-132-convex-lattice/convex-fraction-inverse-linear-rarity-1984}
+\expandafter\def\csname ref1989\endcsname{https://github.com/blakestone-x/math/blob/89ad05f3e48b99dab0971e5f6ee37bd8dc639fcd/Erdos-132-convex-lattice/weighted-frames-fifteen-sixteenths-1989}
+\expandafter\def\csname ref1990\endcsname{https://github.com/blakestone-x/math/blob/c8dfa57f3955d44c8b141e3e1c7d7c66ad24de3a/Erdos-132-convex-lattice/effective-convex-frames-two-rare-cutoff-1990}
+\expandafter\def\csname ref1992\endcsname{https://github.com/blakestone-x/math/blob/e8f681deffdbb2078a84d30c01b1d649903c762b/Erdos-132-convex-lattice/effective-unequal-target-grid-two-rare-cutoff-1992}
+\begin{document}
+\color{ink}\thispagestyle{firstpage}
+\pdfbookmark[0]{Overview}{overview}
+\noindent{\color{teal}\sffamily\small\bfseries DISCRETE GEOMETRY\enspace/\enspace ERD\H{O}S--PACH \#132}\hfill
+{\color{slate}\sffamily\small RESEARCH DRAFT}\par
+\vspace{5pt}{\color{teal}\hrule height .85pt}\vspace{14pt}
+{\noindent\fontsize{23}{27}\selectfont\bfseries Two rare distances beyond\\an explicit threshold\par}
+\vspace{6pt}
+{\noindent\color{teal}\sffamily\large Weighted triples, normalized frames and unequal circular targets\par}
+\vspace{8pt}
+{\noindent\color{slate}\sffamily\small Prepared for Blake Stone\quad/\quad AI-assisted manuscript\quad/\quad Not externally refereed\par}
+\vspace{14pt}
+\noindent\textbf{\color{teal}Abstract.}
+A distance is rare if it occurs on at least one and at most $n$ unordered pairs of an $n$-point set. We show that every planar set of at least $10^{36}$ points determines two distinct rare distances. The proof gives explicit estimates both for forcing many points onto a circle and for excluding that circle in a putative counterexample. The same finite inequality gives an inverse result: under a linear bound on the number of distances, a strictly convex subset of size $n^{15/16+\epsilon}$ forces the entire set onto boundedly many concentric circles, with a possible point at their center.
+
+\bigskip
+\noindent{\sffamily\Large\bfseries\color{teal}What the cutoff means}\par\smallskip
+\noindent Let $S\subset\R^2$ have $n$ distinct points. Write $D$ for the number of distinct positive distances, $\rare$ for the number of rare distances, and $H$ for the largest number of points on one positive-radius circle. The first question in Erd\H{o}s--Pach \#132 asks whether $\rare\ge2$ for every $n\ge5$ \cite{Bloom}.
+
+\begin{theorem}[Explicit bound]\label{th:cut}
+If $n\ge10^{36}$ then $\rare\ge2$. No restriction on the configuration is needed.
+\end{theorem}
+\noindent This is a sufficient threshold, not a solution for every finite order. The separate assertion that the minimum of $\rare$ tends to infinity is already known; see in particular Mehta's formalization \cite{Mehta}. The present argument is classical, not a new formal verification.
+
+\medskip
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Proof in the repository}&\textbf{Sufficient size}&\textbf{Decisive step}\\
+\midrule
+\batch{1603} & $10^{182}$ & Six long lengths\\
+\batch{1990} & $2^{96}\,25600^6$ & A monotone chain of linear size\\
+\batch{1992} & $10^{36}$ & Separate the two target populations\\
+\bottomrule
+\end{tabular*}\par\medskip
+\noindent\small\color{slate}The teal packet numbers link to the exact proofs. The comparison is with earlier sufficient bounds in this repository, not a priority claim.\par\normalsize\color{ink}
+
+\lead{Where the estimates meet.} If only one distance were rare, the first half of the proof would put more than $n/25600$ sites on one circle. In the second half, we count equal distances from that circle, sometimes adding a second circle of comparable size. Pairs with matching radii give too few coincidences on their own. The angular grid bounds the remaining coincidences, leaving a strict numerical contradiction.
+
+\sect{THE FINITE INEQUALITY}{Consecutive triples on a convex chain}\label{sec:profile}
+Call an ordered list of sites a \emph{chain} if the sites are vertices of their own convex hull in cyclic order, cut at the first site, and every increasing triple $x,y,z$ satisfies
+\[
+                |x-z|>\max\{|x-y|,|y-z|\}.
+\]
+Either cyclic orientation is allowed. In this proof ranks always refer to the increasing order of the $D$ distances in the \emph{whole} set. Squaring preserves these ranks.
+
+\begin{theorem}[Finite circle inequality, \batch{1989}]\label{th:frames}
+If $u,v$ are positive integers and $S$ contains a chain of at least $u+v+2$ sites, then
+\begin{equation}\label{eq:frame}
+\boxed{\displaystyle
+ \frac{3u^2v}{16D^3}
+ \le \frac{\max\{H,9D^{3/4}\}}{v}
+      +\sqrt{\frac{100H^2}{99u^2}+\frac{21}{\sqrt u}+\frac1u+\frac2{\sqrt v}}.}
+\end{equation}
+\end{theorem}
+
+\noindent The argument starts from Davis's three consecutive anchors \cite{Davis}. We overlap the triples, weight short rank spans more heavily, and normalize all classes in one sum using the center count of \repo{1596}{1596, \S3}. No unspecified incidence constant enters \eqref{eq:frame}.
+
+\smallskip
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[line,thick,domain=0:11.9,samples=50] plot(\x,{1.9-.042*(\x-5.95)^2});
+\foreach \k in {0,...,6} {
+\coordinate (p\k) at (\k,{1.9-.042*(\k-5.95)^2});
+\fill[teal] (p\k) circle(2.2pt);\node[above=3pt,teal] at (p\k) {$a_{\the\numexpr\k+1\relax}$};}
+\foreach \x in {7.7,8.75,9.8,10.85,11.9} {\fill[rust] (\x,{1.9-.042*(\x-5.95)^2}) circle(2.2pt);}
+\coordinate (z) at (9.8,{1.9-.042*(9.8-5.95)^2});
+\draw[rust,line width=.55pt] (p1)--(z) (p2)--(z) (p3)--(z);
+\node[rust,above=4pt] at (z) {$x$};
+\draw[line width=.7pt,teal] (1,.5)--(1,.34)--(3,.34)--(3,.5);
+\draw[line width=.7pt,teal] (2,.14)--(2,-.02)--(4,-.02)--(4,.14);
+\node[left,teal] at (.96,.34) {$T_2$};
+\node[left,teal] at (1.96,-.02) {$T_3$};
+\node[slate] at (5.4,.09) {$u+2$ anchors};
+\node[rust] at (9.8,.09) {$v$ pins};
+\end{tikzpicture}
+\end{minipage}
+\captiontext{Figure 1.}{The three segments record the profile at one pin. Each adjacent drop in rank is used at most twice as the triple moves one place at a time.}
+
+\noindent Use the first $u+2$ sites as anchors and the next $v$ as the set $X$ of pins. Let $T_i=(a_i,a_{i+1},a_{i+2})$, $1\le i\le u$. For any ordered triple $T=(a,b,c)$ define
+\[
+ F_T(x)=(|x-a|^2,|x-b|^2,|x-c|^2).
+\]
+Its entries strictly decrease along the triple. For fixed $T_i$ the first coordinate alone separates all pins. Let $s$ be the first rank minus the last, set $T_*=4D/u$, and weight the profile by $w(s)=(1-s/T_*)_+$, where $r_+=\max(r,0)$. The $u$ spans at a pin sum to at most $2D$, so the total weight of all occurrences is at least $uv/2$.
+
+There are at most $D(s-1)$ possible profiles of span $s$. For each $2\le s\le T_*$, both $x\ge s-1$ and $(1-x/T_*)^2\ge w(s)^2$ hold on $[s-1,s]$. Thus the sum of squared weights over \emph{distinct} profiles is at most
+\[
+ D\sum_{s\ge2}(s-1)w(s)^2
+ \le D\int_0^{T_*}x(1-x/T_*)^2\,dx=DT_*^2/12.
+\]
+
+\sect{THE FINITE INEQUALITY}{The noncongruent triples}\label{sec:conic}
+By Cauchy--Schwarz on the profile multiplicities, using injectivity for each triple, the number of ordered profile coincidences, including the diagonal, satisfies
+\begin{equation}\label{eq:energy}
+ \energy=\sum_{i,j}|F_{T_i}(X)\cap F_{T_j}(X)|
+ \ \ge\ \frac{3u^4v^2}{16D^3}=b u^2v,\qquad b=\frac{3u^2v}{16D^3}.
+\end{equation}
+We will bound the coincidences from noncongruent triples and then count the remaining ones in common coordinates.
+
+\lead{Translation bound.} A nonzero translation takes at most two sites of a strictly convex subset back into it. Otherwise three directed segments with the same displacement lie on three distinct parallel lines, since no three sites are collinear. Interpolate the two outside segments onto the middle line. The result is a segment of the same length in the hull. The endpoints of the original middle segment are extreme, so its segment is the whole hull section there. Interpolation must therefore have expressed both endpoints as proper convex combinations, a contradiction.
+
+\lead{Affine correspondence.} For triples $(a_\ell)$ and $(b_\ell)$, equate their squared distances at pins $x$ and $y$. Subtract the first equality from the other two. Since both triples are noncollinear, this gives $y=Kx+t$ with $K$ invertible, and the three polynomials
+\begin{equation}\label{eq:quad}
+ |x-a_\ell|^2-|Kx+t-b_\ell|^2,\qquad 1\le\ell\le3,
+\end{equation}
+are identical. If identically zero, $K$ is orthogonal and evaluation at $a_\ell$ gives $Ka_\ell+t=b_\ell$. Otherwise the common profiles force the source pins onto a nonzero quadratic equation, possibly of lower degree.
+
+\begin{lemma}\label{lem:quadratic}
+If $p$ sites of the chain lie on the zero set of a polynomial $Q$ of degree at most two whose symmetric quadratic matrix is not scalar, then $p\le9D^{3/4}$.
+\end{lemma}
+\begin{proof}
+For $p<18$ use $D\ge1$ and $D\ge p-1$ by pinning the first site if $p\ge2$. Otherwise apply \eqref{eq:energy} to the subchain of these $p$ sites with
+$u_0=\lfloor p/2\rfloor-2$ and $v_0=\lceil p/2\rceil$, both at least $p/3$.
+
+Five distinct sites of the subchain determine a quadratic equation up to scale. Evaluation has rank five on the six-dimensional polynomial space: for each chosen site the product of the lines through two pairs of the other four vanishes at those four but not at the chosen site.
+
+If two triples have five common profiles, \eqref{eq:quad} is a multiple of $Q$, possibly zero, by evaluation at the five source pins. It vanishes at the three source anchors too. Thus $Kx+t$ takes the anchors to their corresponding targets and preserves all distances among them. An affine map doing this for a noncollinear triple is an isometry; it is direct because the ordered triples have the same orientation.
+
+
+\clearpage
+\noindent Now $Q(Kx+t)$ also vanishes at the five source pins and is a nonzero multiple of $Q(x)$. Thus $K$ preserves or interchanges the two orthogonal eigendirections of the nonscalar matrix. This permits at most four rotation angles. For each source triple there is at most one target triple per angle, since two distinct targets at the same angle would be translates on three sites. Overlap of the triples causes no exception.
+
+Per source triple at most four intersections cost $v_0$ each and every other costs at most four. Applying \eqref{eq:energy} gives
+\[
+ \frac{3u_0^4v_0^2}{16D^3}\le4u_0(v_0+u_0)\le4u_0p,
+ \qquad p^4\le5184D^3<9^4D^3.\qedhere
+\]
+\end{proof}
+
+\noindent A nonzero equation with scalar quadratic matrix has as zero set a circle, a line, a point or the empty set. Therefore the intersection from each pair of noncongruent triples in the original chain has size at most
+\[
+                       P=\max\{H,9D^{3/4}\}.
+\]
+By \eqref{eq:energy}, congruent triples account for at least $(b-P/v)_+u^2v$ ordered coincidences.
+
+\section{\texorpdfstring{\sffamily\color{teal}All congruence classes in one moment}{All congruence classes in one moment}}\label{sec:classes}
+Group the $u$ triples by ordered congruence. In each class choose a template triple. Let $h_i$ be the unique direct isometry taking $T_i$ to its class template, and put $X_i=h_iX$. Within a class the maps are distinct and
+\[
+       |F_{T_i}(X)\cap F_{T_k}(X)|=|X_i\cap X_k|
+\]
+because distances to three noncollinear points determine a pin. For $z\in X$ and $1\le k\le u$ define
+\[
+             N_{zk}=\#\{i:T_i\text{ congruent to }T_k,\ h_i z\in X_k\}.
+\]
+The sum of these $uv$ numbers is exactly the congruent contribution. Cauchy--Schwarz gives
+\begin{equation}\label{eq:mom}
+ \mom=\sum_{z,k}N_{zk}^2\ \ge\ (b-P/v)_+^2 u^3v .
+\end{equation}
+Crucially there is no factor for the number of classes. In expanding this square, terms with $i=j$ contribute at most $u^2v$. Each remaining term has $i,j,k$ in the same class.
+
+Fix a class of size $t$ and $i\ne j$ in it. The motion $h_i h_j^{-1}$ is a rotation through a nonzero angle: equal linear parts would make the two triples translates. Denote its unique center by $w$. At each $k$ in the class, every pin $z$ counted for $i,j,k$ gives a distinct site $h_k^{-1}h_j z$ in $X$ sent back into $X$ by the conjugate
+\begin{equation}\label{eq:conj}
+                       h_k^{-1}h_i h_j^{-1}h_k .
+\end{equation}
+
+\clearpage
+\noindent Let $F_k$ be the \emph{full} domain in $X$ sent into $X$ by \eqref{eq:conj}. The rotations have the same angle, with centers $h_k^{-1}w$. Equal centers give identical domains. Domains at different centers meet in at most two sites by the translation bound: the two images of every common input differ by the same nonzero vector.
+
+\lead{Fibers over a center.} For each $w$ arising from an ordered $i\ne j$ in this class take all nonempty sets
+\[
+ C_{w,y}=\{k:h_k^{-1}w=y\},\qquad r_{w,y}=|C_{w,y}|,
+ \qquad f_w=\max_y r_{w,y},\qquad E_w=\sum_y r_{w,y}(r_{w,y}-1).
+\]
+Here $f_w\le H$. Indeed choose a template anchor $a\ne w$. For indices $k\in C_{w,y}$, the sites $h_k^{-1}a$ are distinct since they occupy the same offset in triples with distinct starts. They lie on the circle centered at $y$ of radius $|w-a|$.
+
+Also $E_w$ counts exactly the ordered pairs $i\ne j$ with center $w$, since $h_i^{-1}w=h_j^{-1}w$ characterizes the fixed point of $h_i h_j^{-1}$. Thus $\sum_w E_w=t(t-1)$. For each such pair put $W=\sum_k |F_k|$. Cauchy--Schwarz on $X$ gives
+\begin{equation}\label{eq:domain}
+ \frac{W^2}{v}\le\sum_{k,l}|F_k\cap F_l|\le f_w W+2t^2,
+ \qquad W\le vf_w+\sqrt{2v}\,t.
+\end{equation}
+
+\lead{Summing centers before classes.} Distinct labels $(w,y)$ give sets meeting in at most one index. For a common $w$ they are disjoint. Otherwise two common indices would give direct isometries agreeing on two distinct points, hence identical.
+
+Call a fiber large if it has more than $10\sqrt t$ indices. Write $L_w$ for the sum of large sizes at $w$, $L_*=\sum_w L_w$, and $a_*$ for the number of large fibers. Counting intersections on $t$ indices gives
+\[
+ \frac{L_*^2}{t}\le L_*+a_*^2\le L_*+\frac{L_*^2}{100t},
+ \qquad L_*\le\frac{100}{99}t .
+\]
+Centers with $f_w\le10\sqrt t$ contribute at most $10t^{5/2}$ to $\sum_w f_w E_w$. For the others, $E_w\le10t^{3/2}+H L_w$, since all sizes at each $w$ sum to $t$. Their $f_w$ sum to at most $L_*$. Thus
+\[
+ \sum_w f_w E_w\le 10t^{5/2}+10t^{3/2}L_*+H^2L_*
+             \le 21t^{5/2}+\tfrac{100}{99}tH^2 .
+\]
+By \eqref{eq:domain}, the class contributes at most $v\sum_w f_w E_w+\sqrt{2v}\,t^3$ off the diagonal. Sum over classes, using $\sum t=u$, $\sum t^{5/2}\le u^{5/2}$ and $\sum t^3\le u^3$. With the diagonal restored we obtain
+\[
+ \mom\le u^2v+21u^{5/2}v+\tfrac{100}{99}uvH^2+\sqrt{2v}\,u^3.
+\]
+Combining with \eqref{eq:mom}, dividing by $u^3v$ and using $\sqrt2\le2$ gives \eqref{eq:frame}. \hfill$\square$
+
+\sect{THE ASYMPTOTIC CONSEQUENCE}{When few distances force concentric circles}\label{sec:inverse}
+\begin{theorem}[Convex subset threshold, \batch{1989}]\label{th:inverse}
+Fix $C\ge1$ and $0<\epsilon<1/16$. Suppose $D\le Cn$ and a subset of at least $n^{15/16+\epsilon}$ sites is in strict convex position. For all sufficiently large $n$ depending on $C,\epsilon$, some circle has at least $n^{3/4+2\epsilon}$ sites. Apart from a possible point at its center, the whole set lies on $k=O_C(1)$ positive-radius circles about that center. Moreover
+\begin{equation}\label{eq:k}
+ D-\rare=O_C(n^{2/3}),\qquad
+ \rare\ge\frac{(k+1)(n-1)}4-O_C(n^{2/3}).
+\end{equation}
+The convex subset hypothesis alone implies $\rare\ge n/2-O(1)$ for all sufficiently large $n$.
+\end{theorem}
+
+\begin{proof}
+Let $m\ge n^{15/16+\epsilon}$ be the size of the strictly convex subset. Choose a strictly exposing unit normal at each vertex and partition all directions into four half-open quadrants. Rotate a most populated quadrant so it is centered vertically upwards. Each of its at least $m/4$ sites has a strictly supporting upper line with slope in $[-1,1]$. The two supports at any pair force distinct horizontal coordinates and a chord slope strictly between $-1$ and $1$. In increasing horizontal order the retained sites form a strictly concave chain. Any two forward chords have positive dot product, which gives the required distance inequalities.
+
+Choose $u=v=\lfloor m/10\rfloor$ in \eqref{eq:frame}, permissible for large $m$. If $H<n^{3/4+2\epsilon}$, multiplying by $u$ gives
+\[
+ \frac{3u^4}{16D^3}\ll H+D^{3/4}+u^{3/4}
+                    \ll_C n^{3/4+2\epsilon}.
+\]
+But the left side is $\gg_C n^{3/4+4\epsilon}$, impossible for large $n$.
+
+We now invoke the \repo{1799}{heavy-circle theorem, 1799, equation (1)}. Its hypotheses are $D\le Cn$ and a circle with at least $n^{3/4+\delta}$ sites, for fixed $0<\delta<1/4$ and sufficiently large $n$. With $\delta=2\epsilon$ it yields the shell assertion and \eqref{eq:k}.
+
+Finally, if $D>n$ then fewer than $n/2$ distances can each use at least $n+1$ pairs. Otherwise apply the theorem with $C=1$. For $k\ge2$, \eqref{eq:k} suffices. For $k=1$ a point on the circle sees at least $(n-2)/2$ positive chord lengths. For each length the degree on the circle is at most two; at most one length can gain additional pairs from a point at the center.
+\end{proof}
+
+\lead{Comparison.} Davis \cite{Davis} obtains the shell conclusion assuming a convex subset of size $n^{1-1/4096}$, and additionally controls angular differences. That theorem already covers the linear-fraction case of our alternative proof in the appendix. Here the sufficient subset exponent is smaller for small $\epsilon$; no endpoint at $15/16$ or optimality is asserted. The finite cutoff does not depend on the large-$n$ transfer in this section.
+
+\sect{THE FINITE CUTOFF}{Finding a long chain in a counterexample}\label{sec:active}
+From now through the proof of Theorem~\ref{th:cut} assume $n\ge10^{36}$ and $\rare\le1$. Counting pairs gives $(D-1)(n+1)+1\le\binom n2$ and $D\le n/2$.
+
+The diameter is rare by the planar diameter bound. Indeed, on a nondegenerate hull with $h$ vertices the edge-normal directions modulo $\pi$ cut the direction circle into at most $h$ intervals. On each interval the unordered pair of projection extremes is fixed. Each diameter pair gives unique extremes along its direction by strict tangency of the two diameter disks, so appears in one such interval. For collinear points the diameter is unique.
+
+The second-largest distance exists since an equidistant planar set has size at most three. Scale it to one and let $d>1$ denote the diameter. There are $N>n$ unit pairs. Write $A$ for the diameter endpoints, $B$ for the other sites with a unit neighbor, and $a=|A|$, $b=|B|$. Restricting to $A\cup B$ keeps all pairs of the two largest lengths. Vesztergombi's bound \cite{Vesz,CDL} on this smaller set gives
+\begin{equation}\label{eq:pop}
+                  n<N\le 3(a+b)/2,\qquad \max(a,b)>n/3.
+\end{equation}
+
+\lead{If $a>n/3$.} Every active site in $A$ is strictly exposed by a diameter disk centered at a mate. Disjoint diameters must cross: in a strictly convex quadrilateral the sum of diagonals exceeds the sum of either pair of opposite sides. The larger open arc of the active polygon cut by any diameter has at least $(a-2)/2$ sites and no internal diameter.
+
+We give the projection argument of \repo{1968}{1968, \S2} at scale $d$. For sites $U,V,Z$ in order on that arc, translate $U$ to zero. Write $p,v,z$ for the vectors to a diameter mate of $U$, to $V$ and to $Z$. The mate is off the arc. Thus $z$ lies angularly strictly between $p$ and $v$, and the angle between $p$ and $v$ is acute since $|v-p|\le d=|p|$.
+
+Suppose $|v|\ge |z|$. Write $z=\alpha p+\beta v$ with $\alpha,\beta>0$. Projecting perpendicular to $p$ gives $\beta<1$ since $z$ makes a smaller acute angle with $p$ than $v$ does. Strict extremality gives $\alpha+\beta>1$.
+
+Let $w$ point from $U$ to a diameter mate of $Z$. Then $|w-p|,|w-v|\le d=|w-z|$. Using $|p|=d>|z|$ and $|v|\ge |z|$, we have
+\[
+ w\cdot p\ge0,\qquad w\cdot p>w\cdot z,\qquad w\cdot v\ge w\cdot z.
+\]
+The first inequality uses $|w-p|\le|p|$. Consequently
+\[
+ w\cdot z\ge (1-\beta)w\cdot p+\beta w\cdot v>w\cdot z,
+\]
+a contradiction. Reversing the arc gives the other strict comparison. Thus the chosen arc is a chain.
+
+\clearpage
+\lead{If $b>n/3$.} A unit pair with both ends in $B$ is called a \emph{cut}. With a cut the \repo{1953}{open-cut construction, 1953, \S\S3--4}, yields a chain of size at least $\lceil b/2\rceil$. We use the chain construction there, not a later population hypothesis.
+
+Without a cut, let $\nu$ be the maximum number of vertex-disjoint diameters. The \repo{1974}{matching bound, 1974, equation (1)}, applies since $N>n$:
+\[
+ \rare>\min\left\{\frac{n-85\nu}{32},\ \frac{n-68\nu}{224}\right\}.
+\]
+For $\nu\le n/100$ this exceeds one. Hence $\nu>n/100$. Assign each site of $B$ to a unit neighbor in $A$, which exists in the absence of cuts. Some edge of a maximum diameter matching receives at most $b/\nu\le100$ assignments to its endpoints. Set those assignments aside. Each of the two remaining open arcs of $A$ contains no diameter pair. By the \repo{1968}{block lemma, 1968, \S\S2--3}, the sites assigned to either arc form a chain. Choose the larger group, of size at least $(b-100)/2$.
+
+Thus in all cases we have a chain of length at least $n/6-50$.
+
+\section{\texorpdfstring{\sffamily\color{teal}Forcing a populated circle}{Forcing a populated circle}}\label{sec:force}
+The numerical step from \repo{1990}{1990, \S2} uses different numbers of anchor triples and pins. Put
+\[
+ \begin{aligned}
+ u&=\lfloor n/10\rfloor-30, & \alpha&=99999/10^6,\\
+ v&=\lfloor n/15\rfloor-30, & \beta&=66666/10^6, & Q&=25600.
+ \end{aligned}
+\]
+Then $u+v+2\le n/6-58$, $u\ge\alpha n$, $v\ge\beta n$ and $u,v\ge n/16$. If $H\le n/Q$, the same bound holds for $9D^{3/4}$ since $9Q\le10^9\le n^{1/4}$. Moreover
+\[
+ \frac{21}{\sqrt u}+\frac{1}{u}+\frac{2}{\sqrt v}
+ \le92\cdot10^{-18}+16\cdot10^{-36}<93\cdot10^{-18}.
+\]
+Using $D\le n/2$ in \eqref{eq:frame} would therefore give
+\[
+ \frac{3\alpha^2\beta}{2}
+ \ \le\ \frac{1}{Q\beta}
+              +\sqrt{\frac{100}{99Q^2\alpha^2}+\frac{93}{10^{18}}}.
+\]
+The left side exceeds $999/10^6$, whereas the right side is less than $980/10^6$ by squaring after moving the first summand. These are rational comparisons reproduced by the \filelink{1990}{verify.py}{arithmetic checker}. We conclude
+\begin{equation}\label{eq:heavy}
+                              H>n/25600 .
+\end{equation}
+The argument so far has used only $n\ge10^{36}$, not the larger final cutoff in \batch{1990}.
+
+\sect{THE FINITE CUTOFF}{One target circle or two?}\label{sec:matched}
+The \repo{1596}{circle estimate, 1596, \S2}, states that if there are at most $K$ rare distances and $n\ge\max(128K,2^{96}Q^6)$, then no circle holds at least $n/Q$ sites, for $K\ge1$ integral and $Q\ge1$. Using $K=1$ and $Q=25600$ against \eqref{eq:heavy} gives the intermediate cutoff on page one. To reach $10^{36}$, use $Q=15$ instead, since $2^{96}15^6<10^{36}$, and estimate the remaining occupancies directly.
+
+Translate the center of a circle from \eqref{eq:heavy} to zero. Sort the occupied positive-radius circles about zero, called \emph{shells}, by populations $m=m_1\ge m_2\ge\cdots$. Then
+\[
+             n/25600<m<n/15.
+\]
+There must be a second shell, of size $r=m_2$. Use one or two shells as targets:
+\[
+ J=\begin{cases}
+       \{1\} & r\le0.65m,\\
+       \{1,2\} & r>0.65m ,
+    \end{cases}
+ \qquad M=\sum_{i\in J}m_i .
+\]
+Each target population is greater than $n/40000$. Here and below all terminating decimals denote exact rationals.
+
+\lead{How many comparisons are needed?} Use all $n'\ge n-1$ nonzero sites as pins. Count ordered comparisons $|X-p|=|Y-q|$ with $X,Y$ targets and $p,q$ pins. Include coincidences, now allowing length zero. By Cauchy--Schwarz there are at least
+\begin{equation}\label{eq:lower}
+               \frac{M^2(n')^2}{D+1}\ \ge\ 1.99\,nM^2
+\end{equation}
+comparisons. Call one \emph{matched} if the two radius multisets $\{|X|,|p|\}$ and $\{|Y|,|q|\}$ agree.
+
+When $X,Y$ are on the same shell, a match requires equal pin radii. For fixed $X,p,q$ there are at most two possible $Y$ by circle intersection since $q\ne0$. Such matches cost at most $2M\sum_i m_i^2$ over all pin shells.
+
+\lead{One target shell.} Divide the matched count by $nM^2$. It is at most
+\[
+           \frac{2(m^2+r(n-m))}{nm}
+           \le 2(0.65+0.35/15)<1.347.
+\]
+
+\lead{Two target shells.} For targets on distinct shells a match requires reversed pin radii. In each order there are $mr$ pin pairs and at most $2r$ possible target pairs by fixing the smaller-shell target first. With $M\ge1.65m$ and $4r^2\le M^2$, the normalized count of all matches is at most
+\[
+        \frac{2Mmn+4mr^2}{nM^2}\le\frac2{1.65}+\frac1{15}<1.279.
+\]
+
+\sect{THE FINITE CUTOFF}{An angular grid for unmatched comparisons}\label{sec:grid}
+Fix an ordered target pair $i,j\in J$, possibly equal, with radii $a,b$. We follow the product-of-circles method of \cite{SZZ} and the grid of \repo{1596}{1596, \S1}, keeping $m_i m_j$ rather than replacing it throughout by $m^2$. Write $X=aU$, $Y=bV$ with $|U|=|V|=1$. Each pair of nonzero pins defines a hyperplane in $\R^4$:
+\begin{equation}\label{eq:plane}
+             2a p\cdot U-2b q\cdot V=a^2-b^2+|p|^2-|q|^2.
+\end{equation}
+Its normal fixes $(p,q)$ up to a common nonzero factor. A second pair $(\lambda p,\lambda q)$ defining the same hyperplane must satisfy
+\[
+       (\lambda-1)\big[\lambda(|p|^2-|q|^2)-(a^2-b^2)\big]=0.
+\]
+The two differences cannot both vanish for an unmatched pair. Thus each such hyperplane has at most two pin labels.
+
+\lead{Four points per plane.} Any affine two-plane contained in an unmatched hyperplane meets the product of unit circles in at most four points. If both coordinate projections have rank below two, they each have rank one by joint injectivity, giving at most two points per projected line. Otherwise write the plane as $V=TU+c$ after swapping coordinates if needed. On the first circle $|TU+c|^2=1$ has at most four solutions unless it holds identically, by the degree-two trigonometric polynomial bound.
+
+In the identity case the second and first harmonics give $T^{\mathsf T}T=\lambda I$ and $T^{\mathsf T}c=0$. The zero matrix is impossible by \eqref{eq:plane} and $p\ne0$. Thus $T$ is invertible, $c=0$ and $T$ is orthogonal. Then \eqref{eq:plane} forces $a|p|=b|q|$ and $a^2+|p|^2=b^2+|q|^2$, a match, again impossible.
+
+\medskip
+\noindent\begin{minipage}{.445\linewidth}\centering
+\begin{tikzpicture}[x=.9cm,y=.68cm,font=\footnotesize\sffamily]
+\fill[soft] (0,0) rectangle (6,6);
+\foreach \x in {0,...,6} {\draw[line,very thin] (\x,0)--(\x,6) (0,\x)--(6,\x);}
+\draw[slate] (0,0) rectangle (6,6);
+\draw[slate,densely dashed] (3,0)--(3,6) (0,3)--(6,3);
+\draw[teal,very thick,samples=120,domain=0:6] plot(\x,{acos(.5*cos(60*\x)+.375)/60});
+\draw[rust,very thick,samples=120,domain=0:6] plot(\x,{6-acos(.5*cos(60*\x)+.375)/60});
+\node[below] at (0,0) {$0$};\node[below] at (6,0) {$2\pi$};
+\node[left] at (0,6) {$2\pi$};
+\node[below] at (3,0) {$x$};\node[left] at (0,3) {$y$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}
+\textbf{\color{teal}\sffamily Figure 2.}\enspace
+\small\color{slate}One pin pair on two copies of the unit circle: $|p|=1/2$, $|q|=1$, with both directions taken as zero. Equation \eqref{eq:plane} becomes
+\[
+                 \cos y=\tfrac12\cos x+\tfrac38 .
+\]
+The four branches are monotone after cutting each angular order at the two turning directions. In the proof, blocks have nearly equal numbers of sites, not necessarily equal angular lengths. The count is of cells visited, not points on the curves.
+\end{minipage}
+
+\lead{Cells visited.} Take $t=\lceil16 n^{2/3}\rceil$. Partition each shell in circular order into $t$ contiguous blocks of sizes differing by at most one. We have $t\le16.01n^{2/3}$ and $t/m_i,t/m_j<0.001$ since each chosen shell has more than $n/40000$ sites and $n^{1/3}\ge10^{12}$. Each block on shell $i$ therefore has size at most $1.001m_i/t$.
+
+For each unmatched pin pair split both circular orders at the turning directions of the corresponding projected cosines in \eqref{eq:plane}. Assign boundary points once. Each side now has two strictly monotone arcs, with at most $t+2$ block pieces in total. For a pair of arcs reverse one order if needed: solutions are monotone and visit at most the sum of the two piece counts in cells. Summing over four arc pairs gives at most $4t+8$ cells, including splits across a seam.
+
+\clearpage
+\noindent{\sffamily\Large\bfseries\color{teal}Summing the angular grid}\par
+\lead{Comparisons per cell.} In cell $\ell$ write $V_\ell$ for the number of possible ordered target pairs and $N_\ell$ for the number of ordered unmatched pin pairs contributing there. A pin pair with $s$ solutions has at least $(s-4)_+^4$ ordered affinely independent quadruples of solutions. Any three distinct solutions are noncollinear because they lie on a sphere. Their two-plane contains at most four solutions by the preceding argument.
+
+Each such quadruple determines the hyperplane in $\R^4$ and has at most two pin labels. Hence $\sum(s-4)_+^4\le 2V_\ell^4$ in this cell. H\"older's inequality bounds its comparisons by
+\[
+                        4N_\ell+2^{1/4}V_\ell N_\ell^{3/4}.
+\]
+There are $t^2$ cells, with
+\[
+ \sum_\ell N_\ell\le(4t+8)n^2\le4.001tn^2,\qquad
+ V_\ell\le1.001^2m_i m_j/t^2 .
+\]
+Using $\sum N_\ell^{3/4}\le t^{1/2}(\sum N_\ell)^{3/4}$, the unmatched count for $i,j$ is at most
+\begin{equation}\label{eq:grid}
+ 16.01\,t n^2+3.4\,m_i m_j n^{3/2}t^{-3/4}
+ \le 0.17\,nm^2+0.425\,n m_i m_j .
+\end{equation}
+Here $2^{1/4}(1.001)^2(4.001)^{3/4}<3.4$ and $t^{3/4}\ge8\sqrt n$. The first term divided by $nm^2$ is at most $(16.01)^2(25600)^2/n^{1/3}<0.17$.
+
+\lead{The final comparison.} Normalize by $nM^2$. For one target use \eqref{eq:grid} once. For two, charge the first term four times but sum the second using $\sum_{i,j\in J}m_i m_j=M^2$. Adding the matched counts gives
+\[
+ \begin{array}{ll}
+ \text{one shell:} & 1.347+0.17+0.425=1.942,\\[2pt]
+ \text{two shells:} & 1.279+4(0.17)/1.65^2+0.425<1.954.
+ \end{array}
+\]
+Even the larger upper bound leaves more than $0.036\,nM^2$ comparisons unaccounted for. Both cases contradict \eqref{eq:lower}. This proves Theorem~\ref{th:cut}. \hfill$\square$
+
+\appendix
+\sect{ALTERNATIVE ARGUMENT}{Two uses of the same rank bound}\label{sec:app}
+This appendix outlines the independent proof in \batch{1984} for a convex subset of size at least $cn$, with $c>0$ fixed and $D\le Cn$. Davis's inverse theorem \cite{Davis} already covers that case under a weaker size hypothesis. The distinction is the method: the same rank estimate finds local coincidences, then forces a common radius. Nothing here is needed for Theorem~\ref{th:cut}.
+
+Take a narrow cap by restricting the exposing normals as in Section~\ref{sec:inverse}, now using $100$ equal sectors. Take $B$ disjoint nonempty ordered row blocks, then $B$ disjoint nonempty ordered column blocks. In the cross matrix the ranks strictly decrease down columns and increase along rows. If $r_{ij}$ is one plus the largest minus smallest rank in a block pair, then
+\begin{equation}\label{eq:span}
+                       \sum_{i,j}r_{ij}\le B^2+2BD .
+\end{equation}
+Go up the left edge of each block and then across its top. For each column block, the vertical changes sum to at most $D$; for each row block so do the horizontal changes.
+
+\medskip
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\begin{scope}[xshift=3mm,x=.60cm,y=.60cm]
+\fill[soft] (0,3) rectangle (3,6);
+\fill[soft] (3,0) rectangle (6,3);
+\foreach \i in {1,...,6} {\foreach \j in {1,...,6} {
+\pgfmathtruncatemacro{\rank}{6-\i+\j}
+\ifnum\rank=6\fill[teal] (\j-.5,6.5-\i) circle(6pt);\node[white,font=\sffamily\scriptsize\bfseries] at (\j-.5,6.5-\i) {\rank};
+\else\node[ink,font=\sffamily\scriptsize] at (\j-.5,6.5-\i) {\rank};\fi}}
+\draw[slate] (0,0) rectangle (6,6) (3,0)--(3,6) (0,3)--(6,3);
+\draw[-{Latex},rust,line width=.9pt] (.1,3.45)--(.1,5.9)--(2.6,5.9);
+\node[anchor=south,teal,font=\sffamily\small\bfseries] at (3,6.2) {1. Equal entries};
+\node[anchor=north,slate,font=\sffamily\footnotesize] at (3,-.25) {ordered blocks};
+\end{scope}
+\draw[-{Latex},line,line width=1.5pt] (4.25,1.8)--(6.22,1.8);
+\node[above,align=center,slate,font=\sffamily\footnotesize] at (5.25,1.9) {motion\\lemma};
+\begin{scope}[xshift=68mm]
+\node[teal,font=\sffamily\small\bfseries] at (2.9,3.96) {2. Shared radius};
+\coordinate (O) at (2.85,.12);
+\foreach \a/\b in {35/47,62/74,102/114,136/148} {
+\draw[teal,thick] (O)++(\a:3.3) arc(\a:\b:3.3);
+\foreach \q in {0,4,8,12}{\fill[teal] (O)++(\a+\q:3.3) circle(1.9pt);}}
+\draw[line,densely dashed] (O)++(35:3.3) arc(35:148:3.3);
+\draw[rust] (O) -- ++(106:3.3) node[midway,left] {$\rho$};
+\draw[rust] (O) -- ++(43:3.3);
+\fill[ink] (O) circle(1.8pt);
+\node[below,slate] at (O) {$O_2$};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}
+\captiontext{Figure 3.}{Left: a schematic rank matrix $6-i+j$ at block size three; equal entries move both indices forward. Right: a common radius extracted from many disjoint fragments. Fragment order in the proof is cap order, not an assumed polar order.}
+
+\lead{First pass.} Choose a sufficiently large integer $d$ depending only on $c,C$, then take $n$ sufficiently large for this fixed $d$. Use consecutive blocks of $d$ sites, $B\asymp n/d$ per side. By \eqref{eq:span}, at least half the block pairs use $O(d)$ ranks. Within each such pair, Cauchy--Schwarz gives $\Omega(d^3)$ equal-entry pairs after discarding identities and orienting both indices forward. This supplies $\Omega(n^2d)$ equations
+\[
+                      |x-y|=|x'-y'|
+\]
+with both endpoint indices advancing by at most $d$.
+
+\clearpage
+\lead{The bridge.} We invoke the \filelink{1984}{motions.md}{motion extraction lemma of 1984} on the two successive sublists. It either gives a circle containing $\gg_d n$ points already, or gives a family
+\[
+ z\longmapsto O_2+R_\alpha(z-O_1),\quad \alpha\in E,\qquad
+ |E|\asymp d,\quad |E-E-E|\ll d,
+\]
+where angles are taken modulo $2\pi$, $R_\alpha$ denotes rotation, and each map moves $\gg n$ row sites forward by one to $d$ places. The two centers may differ. The constants in this second alternative do not depend on $d$.
+
+Here is why the alignment in this lemma is substantive. Squaring the equalities encodes them as orthogonality in dimension six. On dense induced subgraphs, projection gives complete rectangles. The affine correspondences they induce lead to circles, noncircular conics excluded by Pach--de Zeeuw \cite{PdZ}, or motions. After extracting the motions the proof bounds the number of frequently occurring quotients. Tao's product-set theorem \cite[Theorem 5.4]{Tao}, applied in a discrete group, places many motions in a translate of an approximate group $G$ with $|G^j|=O_j(d)$ and $\gg d$ distinct angles.
+
+Two noncommuting elements would give a nonzero translation in $G^4$ by taking their commutator. Conjugating by $G$ gives $\gg d$ translations in $G^6$. Multiplying by one representative per angle gives $\gg d^2$ distinct elements of $G^7$, impossible. A commuting family containing a nonidentity rotation fixes its center. The translate gives the displayed form and the angle bound. The linked lemma includes the density and uniformity estimates.
+
+\lead{Second pass.} In the family alternative, averaging over sources other than $O_1$ gives $\gg n$ productive sources with $\gg d$ images each in the next $d$ positions. Greedily take disjoint image windows. Each fragment has $\ge b d$ sites for fixed $b>0$, a single radius about $O_2$, and angles in $\phi_i+E$.
+
+Split the fragments into $B'\asymp n/d$ row fragments followed by as many column fragments. Apply \eqref{eq:span} again. At least half the pairs have span $\le C_1 d$. Group these by the floor of their minimum rank divided by $d$. Each of $O(B')$ buckets uses at most $(C_1+2)d$ ranks, while each list supplies at least $bd$ distinct ranks by pinning one row point.
+
+Lists from distinct unordered radius pairs overlap in $O(d^{2/3})$ ranks by \repo{1978}{1978, \S1}: every angular difference belongs to $\phi_i-\phi_j+E-E$, and subtracting any shift in $E$ lands in $\phi_i-\phi_j+E-E-E$, of size $O(d)$. Thus each bucket uses only $O(1)$ radius pairs. Indeed, $K$ of them with $Kb>C_1+3$ would require $Kbd-O(K^2 d^{2/3})$ ranks.
+
+Some bucket and radius pair account for $\gg B'$ fragment pairs. Fix a row point: its ranks over \emph{all} participating column fragments are distinct. Hence only $O(1)$ such fragments can pair with that row fragment. This forces $\gg B'$ row fragments, at least half with a common radius, and gives $\gg B'd\gg n$ sites on a circle.
+
+\clearpage\markboth{SOURCES AND CHECKS}{SOURCES AND CHECKS}
+\section*{\texorpdfstring{\sffamily\color{teal}Proof record and reproduction}{Proof record and reproduction}}
+\addcontentsline{toc}{section}{Proof record and reproduction}
+\noindent The main proof combines three independently checked research packets. The checks were internal, not external peer review. The linked originals preserve their statements and assumptions; the notation and order here are adapted for a single exposition.
+
+\medskip
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+\textbf{Packet}&\textbf{Contents}&\textbf{Diagnostic}&\textbf{Expected output}\\
+\midrule
+\batch{1989}&Weighted triples and frames&\filelink{1989}{verify.py}{verify.py}&\filelink{1989}{replay.txt}{replay.txt}\\
+\batch{1990}&Long chain and circle population&\filelink{1990}{verify.py}{verify.py}&\filelink{1990}{replay.txt}{replay.txt}\\
+\batch{1992}&Unequal target-shell grid&\filelink{1992}{verify.py}{verify.py}&\filelink{1992}{replay.txt}{replay.txt}\\
+\bottomrule
+\end{tabular*}
+
+\medskip
+\noindent Run \texttt{python3 -IB verify.py} in each packet separately and compare standard output with its \texttt{replay.txt}. The checks include 4,753 weighted-profile norm tests, 547,512 ordered open-arc triples, and 19,956 angular grids. These are diagnostic fixtures. They do not establish the geometric lemmas or enumerate all configurations.
+
+\lead{Dependency map.} The finite proof uses \repo{1953}{1953, \S\S3--4}, \repo{1968}{1968, \S\S2--3}, \repo{1974}{1974, (1)} and \repo{1596}{1596, \S2}. The asymptotic transfer alone uses \repo{1799}{1799, (1)}. The separate appendix uses the \filelink{1984}{motions.md}{1984 motion lemma} and \repo{1978}{1978, \S1}. The references below give the external background and methods; a link to a proof does not imply endorsement by its author.
+
+\begingroup
+\small
+\renewcommand{\refname}{\sffamily\color{teal}References}
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}
