@@ -1,0 +1,1021 @@
+\documentclass[12pt,letterpaper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr}
+\usepackage[margin=.95in,top=.91in,bottom=.91in,headheight=16pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E40}
+\definecolor{sea}{HTML}{00685E}
+\definecolor{slate}{HTML}{405F71}
+\definecolor{aqua}{HTML}{CEF0E5}
+\definecolor{ice}{HTML}{E7F0F8}
+\definecolor{sand}{HTML}{F9E7C6}
+\definecolor{brick}{HTML}{9D462B}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,
+ pdftitle={Pressure coordinates for strictly stable planar bubble clusters},
+ pdfauthor={Blake Stone math project, AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\rh}{Pressure coordinates}
+\newcommand{\topic}[1]{\renewcommand{\rh}{#1}}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace/\enspace\textsc{Geometric analysis}}
+\fancyhead[R]{\color{slate}\small\rh}
+\fancyfoot[L]{\color{slate}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{3.6pt plus .8pt minus .8pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\half}{\tfrac12}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\AAir}{\mathcal A}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\lead}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\titleline}[1]{{\large\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\figtext}[2]{{\small\color{slate}\textbf{Figure #1.}\enspace #2\par}}
+\newcommand{\notebox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par\medskip}
+\newcommand{\theot}[2]{\par\smallskip\textcolor{sea}{\textbf{Theorem #1}}\quad\textbf{#2.}\enspace}
+\newcommand{\lemt}[2]{\par\smallskip\textcolor{sea}{\textbf{Lemma #1}}\quad\textbf{#2.}\enspace}
+\newcommand{\Pone}[2]{\href{https://github.com/blakestone-x/math/blob/d6cdfc1c10cf1f7238c7f8f189e10d4a13d00d7d/Square-Partitions/stable-planar-flowers-noninjective-pressure-coordinates-1792/#1}{#2}}
+\newcommand{\Ptwo}[2]{\href{https://github.com/blakestone-x/math/blob/70958bc613e764d252a90d98e4d395136dcf7a28/Square-Partitions/fivefold-planar-flower-pressure-multiplicity-1798/#1}{#2}}
+\newcommand{\Pthree}[2]{\href{https://github.com/blakestone-x/math/blob/b5bc6c5d2dd1c3e1dcd25e5989797675dcfa4353/Square-Partitions/quintic-planar-flower-pressure-singularity-1806/#1}{#2}}
+\newcommand{\flower}[1]{%
+ \foreach \j in {0,...,5}{
+   \pgfmathsetmacro{\a}{60*\j}
+   \begin{scope}[rotate=\a]
+    \draw[line width=.62pt,draw=ink,fill=ice]
+      (-30:{sqrt(3)}) arc[start angle=-60,end angle=60,radius=1]
+      -- (30:{#1*sqrt(3)}) -- (-30:{#1*sqrt(3)}) -- cycle;
+   \end{scope}
+ }
+ \draw[line width=.62pt,draw=ink,fill=aqua] (30:{#1*sqrt(3)})
+   \foreach \ang in {90,150,...,330}{--(\ang:{#1*sqrt(3)})}--cycle;}
+\newcommand{\Pfour}[2]{\href{https://github.com/blakestone-x/math/blob/1db2f7f024df4cd385879e99bfd0ea759e3b599f/Square-Partitions/complex-sixfold-moment-elimination-1804/#1}{#2}}
+\begin{document}
+\color{ink}
+\topic{13 December 2026}
+\pdfbookmark[1]{Overview}{overview}
+{\fontsize{24}{28}\selectfont\bfseries Pressure coordinates for strictly stable\\[2pt] planar bubble clusters\par}
+\vspace{7pt}
+
+\lead{Abstract.} Seven pressures need not determine a strictly stable cluster
+of seven planar bubbles, even locally. A six-petal flower admits a continuous
+redistribution of its areas with no change in pressure. We prove strict
+stability against all infinitesimal variations preserving the individual
+areas, answering the pressure-coordinate question in Morgan's 2016 preprint
+in the negative. The effect is not confined to equal pressures. For a fixed
+cyclic assignment near this family, the sharp local multiplicity away from
+constant pressure vectors is five. We realize five regular preimages on
+open sets of distinct pressures and obtain an analytic quintic singularity
+where the seven pressures are themselves pairwise distinct. The proof uses
+an exact second variation, a scalar angle-sum equation, and six homogeneous
+polynomials in the pressure perturbations.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.17,line join=round]
+ \foreach \xp/\xx/\ll in {0/.24/{small center},4.66/.45869375/{equal areas},9.32/.76/{large center}}{
+ \begin{scope}[shift={(\xp,0)}]
+  \flower{\xx}
+  \node[font=\small,text=sea] at (0,-2.17){\ll};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+\figtext{1}{Three members of one analytic family at the same scale.
+Each outer arc is a unit-radius arc of turn $2\pi/3$. The total bounded
+area, the perimeter and all seven pressures stay fixed as the central
+hexagon grows. The six surrounding areas decrease.}
+
+\notebox{\textbf{What is fixed?} At any one cluster, the stability test
+preserves each of its seven areas. Comparing two clusters at the same
+pressures is a different problem: their area vectors may differ. No global
+perimeter-minimizing property is assumed or concluded.}
+
+\textcolor{slate}{\small Research manuscript for review. The geometric
+arguments are analytic. An accompanying exact polynomial calculation
+checks the finite elimination used in the upper bound.}
+\newpage
+\topic{Problem and conclusions}
+\sect{What can the pressures determine?}
+
+In the plane, a soap-bubble cluster at equilibrium has straight or
+circular interfaces meeting in threes at $120^\circ$. With unit line
+tensions and exterior pressure zero, the signed counterclockwise curvature
+on each directed edge equals the pressure on the left minus that on the
+right. We count the length of each edge once. Our bounded faces carry
+individual labels. We fix the embedded topology and quotient by
+translations and rotations.
+
+For such clusters, Morgan \cite[Theorem 1.4]{Morgan} describes the
+manifold of equilibria with positive second variation at fixed areas.
+It has the individual areas as local coordinates. On p.~3 of the
+preprint he asks whether one can instead use pressures. This is distinct
+from his Conjecture 1.5 about uniqueness at \emph{fixed areas}.
+
+Our graph has a central hexagon in the combinatorial sense, an outer
+six-cycle and six spokes joining corresponding vertices. It encloses the
+center $c$ and six petals $0,\ldots,5$ in positive cyclic order. We use
+the map $\Pi$ from equilibria to $p=(p_c,p_0,\ldots,p_5)$.
+
+\theot{A}{Failure at constant pressure}
+Each flower $\FF_x$ of Figure~1, $0<x<1$, has positive fixed-area
+second variation modulo rigid motions and $\Pi(\FF_x)=\one$.
+The central area is strictly increasing. In area coordinates the pressure
+derivative is negative semidefinite of rank six.
+
+\theot{B}{Sharp local count}
+Every compact subarc of this family has a neighborhood where each
+nonconstant pressure vector has at most five preimages for the specified
+cyclic assignment. In any neighborhood of any one member there are open
+sets of pairwise distinct positive pressures with five strictly stable
+regular preimages. At two of them the area Hessian of the local critical
+perimeter is negative definite; at the other three it has one positive
+and six negative eigenvalues.
+
+\theot{C}{Failure at distinct pressures}
+Arbitrarily close to every $\FF_x$, there are strictly stable points
+with seven distinct positive pressures where analytic changes of source
+and target coordinates give
+\[
+ \Pi:(t,y)\longmapsto
+ (t^5+y_3t^3+y_2t^2+y_1t,\ y),\qquad y\in\R^6 .
+\]
+Thus local injectivity fails there. The five regular preimages in
+Theorem B, in contrast, each have their own pressure chart.
+
+\newpage
+\topic{Geometry of the reference family}
+\sect{The six-petal flower}
+
+The geometry is classical. Flowers and their stability have been studied
+in the foam literature \cite{WCG,CVW,FVCT}. Numerical Hessian tests
+and nonrigid zero modes in other flowers provide important context.
+They do not substitute for positivity on the entire constrained space
+here. We give the calculation, including the endpoint terms.
+
+Identify the plane with $\C$ and write $J$ for rotation through $\pi/2$.
+Set
+\[
+ z_j=e^{ij\pi/3},\qquad e_j=e^{i(j+1/2)\pi/3},\qquad
+ X_j=\sqrt3\, e_j,\qquad Y_j=x X_j .
+\]
+The center has vertices $Y_j$, the spokes are $X_jY_j$, and outer arc
+$j$ runs from $X_{j-1}$ to $X_j$ along $z_j(1+e^{it})$,
+$-\pi/3\le t\le\pi/3$. Indices are modulo six. The polar angle along
+this arc is $j\pi/3+t/2$ and the radius is $2\cos(t/2)\ge\sqrt3$.
+The arcs thus occupy their own sectors. At $X_j$ the outgoing arc
+tangents are at angles $\pm\pi/3$ relative to $e_j$ and the spoke
+points inward. The central vertices balance by regularity. With unit
+curvature outside and straight interfaces inside we have equilibrium at
+$p=\one$.
+
+\medskip
+\begin{minipage}[c]{.47\linewidth}
+\centering
+\begin{tikzpicture}[scale=2.05,line join=round]
+\def\xx{.42}
+\draw[fill=ice,draw=ink,thick](-30:{sqrt(3)})
+ arc[start angle=-60,end angle=60,radius=1]--(30:{sqrt(3)*\xx})
+ --(-30:{sqrt(3)*\xx})--cycle;
+\draw[slate,densely dashed] (0,0)--(30:{sqrt(3)*\xx}) (0,0)--(-30:{sqrt(3)*\xx});
+\draw[sea,thick,->] (1,0)--(1.5,.8660254);
+\draw[sea,thick,->] (1,0)--(1.5,-.8660254);
+\foreach \a/\lab in {30/j,-30/{j-1}}{
+ \fill[ink] (\a:{sqrt(3)}) circle (.95pt) node[anchor=west,font=\small]{$X_{\lab}$};
+ \fill[ink] (\a:{sqrt(3)*\xx}) circle (.95pt) node[anchor=east,font=\small]{$Y_{\lab}$};}
+\fill[ink] (1,0) circle (.95pt) node[below left,font=\small]{$z_j$};
+\fill[ink] (0,0) circle (.95pt) node[left,font=\small]{$0$};
+\draw[sea] (1.125,-.216506) arc[start angle=-60,end angle=60,radius=.25];
+\node[sea,font=\footnotesize] at (1.56,0){$120^\circ$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}
+\figtext{2}{One petal, with $z_j$ the center of its outer circle.
+The central side has length $L=\sqrt3 x$, the spokes length
+$D_s=\sqrt3(1-x)$, and the outer arc length $\ell=2\pi/3$.
+The two arrows give its endpoint normals.}
+\end{minipage}
+
+\medskip
+The outer cycle encloses a regular hexagon of side $\sqrt3$ plus six
+segments of area $\pi/3-\sqrt3/4$. Thus total bounded area is
+$W=2\pi+3\sqrt3$ and perimeter $6(L+D_s+\ell)=2W$. The center
+has area $A_c=9\sqrt3\,x^2/2$ and each petal area $(W-A_c)/6$.
+All seven are equal when $x=\sqrt{2W/(63\sqrt3)}$. Since the center
+is the only bounded face not meeting the exterior, the changing central
+area distinguishes the shapes even without labels.
+\newpage
+\topic{First and second variations}
+\sect{Normal fields and the seven constraints}
+
+On an oriented edge parametrized by arclength, let $\tau$ be the tangent,
+$n=-J\tau$ the right normal and $\kappa$ the signed curvature, so
+$n'=\kappa\tau$ and $\tau'=-\kappa n$. Write a velocity as
+$V=u n+w\tau$. Compatibility means the three endpoint normal values
+at each vertex are projections of a common velocity vector there. It
+determines that vector and the endpoint values of $w$ uniquely. There
+is no restriction on first-order angle changes.
+
+The area derivative of a face is the sum of $\int u$ along its positive
+boundary, by the signed area integral $\half\oint X\times\dd X$,
+where $v\times w=(Jv)\cdot w$. The length derivative on each edge is
+$\int\kappa u+[w]$. The endpoint contributions cancel by balance.
+Hence perimeter minus pressure times area summed over the bounded
+faces is stationary. Acceleration drops out of its second variation,
+which equals that of perimeter on exactly area-preserving paths.
+
+Under linear displacement the terms from length and weighted area
+are $\int(u'-\kappa w)^2$ and $\int\kappa(V\times V')$, respectively.
+Subtract and integrate the total derivative $-\kappa(uw)'$ to obtain
+\begin{equation}
+ Q=\sum_{\text{edges}}\left\{
+ \int (u'^2-\kappa^2 u^2)\dd s-\kappa[uw]_{\rm start}^{\rm end}\right\}.
+ \label{eq:Q}
+\end{equation}
+This depends only on the normal fields, since endpoint values specify
+the vertex velocities. The expression extends by continuity to compatible
+$H^1$ normal fields. It allows arbitrary smooth interpolations of the
+tangential velocities in edge interiors.
+
+At $X_j$ write the velocity as $A_j e_j+B_j Je_j$ and at $Y_j$ as
+$a_j e_j+b_j Je_j$. Orient each outer arc and central side from index
+$j-1$ to $j$, and each spoke inward. With $p_*=\sqrt3/2$, $q=1/2$
+the normal endpoint values are
+\[
+ \begin{array}{c|cc}
+ &\text{start}&\text{end}\\\hline
+ \text{outer}&p_*A_{j-1}-q B_{j-1}&p_* A_j+q B_j\\
+ \text{central}&p_* a_{j-1}+q b_{j-1}&p_* a_j-q b_j\\
+ \text{spoke}&B_j&b_j .
+ \end{array}
+\]
+Indeed the outer normals have angles $-\pi/6,+\pi/6$ in the local
+radial bases; the central normals have opposite offsets. The outer
+tangential values are $qA_{j-1}+p_*B_{j-1}$ and $-qA_j+p_*B_j$.
+Consequently the endpoint terms of \eqref{eq:Q} sum to
+$p_*\sum_j(A_j^2-B_j^2)$.
+\newpage
+\topic{Eliminating the edge interiors}
+\titleline{Fixing each area}
+
+Write $m_{o,j},m_{i,j},m_{s,j}$ for the normal integrals on an outer arc,
+a central side and a spoke, respectively. The spoke normal $Je_j$ points
+from petal $j$ to petal $j+1$. The seven constraints are
+\begin{equation}
+ \sum_j m_{i,j}=0,\qquad
+ m_{o,j}-m_{i,j}+m_{s,j}-m_{s,j-1}=0\quad(0\le j<6).
+ \label{eq:areas}
+\end{equation}
+They are not replaced by preservation of total area.
+
+\medskip
+\titleline{An exact interval minimum}
+
+Fix endpoint values $U,V$ and normal integral $m$. Write $E_0$ for
+the minimum of $\int (|u'|^2-\kappa^2|u|^2)$ without the integral
+constraint and $P$ for the integral of its minimizer. Including the
+constraint gives the minimum
+\begin{equation}
+ E_0+\frac{|m-P|^2}{C}. \label{eq:min}
+\end{equation}
+For a straight interval of length $l$ the data are
+\[
+ E_0=\frac{|U-V|^2}{l},\qquad
+ P=\frac{l(U+V)}2,\qquad C=\frac{l^3}{12}.
+\]
+For an outer arc, with $\ell=2\pi/3$, they are
+\[
+ \begin{aligned}
+ E_0&=\frac{\cos\ell\,(|U|^2+|V|^2)-2\operatorname{Re}(U\overline V)}
+                  {\sin\ell},\\
+ P&=\sqrt3\,(U+V),\qquad C=2\sqrt3-\ell .
+ \end{aligned}
+\]
+Complex fields here use the sum of the real and imaginary forms.
+
+Indeed the free-integral interpolant solves $u''+\kappa^2 u=0$.
+It is linear on a straight interval and equals
+$(U\sin(\ell-s)+V\sin s)/\sin\ell$ on the arc. Integration and the
+boundary term $[\bar u u']$ give $P,E_0$. On zero-endpoint fields the
+quadratic form is positive definite by the interval Dirichlet inequality,
+since $\ell<\pi$. Its representative for integration solves
+$-h''-\kappa^2 h=1$ with zero endpoints. The solutions are
+\[
+ h(s)=s(l-s)/2,\qquad h(s)=\cos(s-\ell/2)/\cos(\ell/2)-1
+\]
+on the respective intervals and $\int h=C$. Adding $(m-P)h/C$
+gives the unique minimizer in \eqref{eq:min}. The remainder has zero
+endpoints and zero integral, is orthogonal in the edge form, and has
+strictly positive cost unless zero. No interior variation has been
+discarded at zero cost.
+\newpage
+\topic{Six cyclic modes}
+\sect{Positivity on the entire area kernel}
+
+Use the unitary discrete Fourier transform with mode $e^{ikj\pi/3}$.
+The quadratic form and \eqref{eq:areas} split by mode. Real fields pair
+the conjugate modes, so it suffices to examine $k=0,1,2,3$. Use $A,B,a,b$
+for the corresponding coefficients of the vertex velocities and put
+\[
+ h=k\pi/6,\quad s=\sin h,\quad c=\cos h,\quad v=s^2,\quad
+ B=iT,\quad b=i t .
+\]
+The last two substitutions are unitary. We can work over $\C$ and
+then impose reality, also at modes 0 and 3. Set
+$\gamma=2-2\pi/(3\sqrt3)\in(0,2)$.
+
+Multiply the entire form by $\sqrt3$. The free-integral edge minima and
+endpoint terms give the base form
+\begin{equation}
+ \binom{A}{T}^{\!*} H\binom{A}{T}
+ +\frac{|\sqrt3\,s a-c t|^2}{x}+\frac{|T-t|^2}{1-x},
+ \quad
+ H=\begin{pmatrix}6v-3&2\sqrt3 cs\\2\sqrt3 cs&-1-2v\end{pmatrix}.
+ \label{eq:base}
+\end{equation}
+In fact the outer endpoint sum and difference after removing a common
+phase $e^{-ih}$ are $\sqrt3 c A-sT$ and $-i(\sqrt3 s A+cT)$.
+The outer part is therefore
+\[
+ -\tfrac32|\sqrt3 c A-sT|^2+\tfrac12|\sqrt3 s A+cT|^2+
+ \tfrac32(|A|^2-|T|^2).
+\]
+The corresponding central expressions are $\sqrt3 c a+s t$ and
+$-i(\sqrt3 s a-c t)$.
+
+\lead{Constant mode.} The two requirements in \eqref{eq:areas} set
+$m_i=m_o=0$ with $m_s$ free. The preferred central and outer integrals
+are $3xa/2$ and $3A$. Adding the penalties \eqref{eq:min} to
+\eqref{eq:base} and completing the square gives
+\begin{equation}
+ (9/\gamma-3)|A|^2+\frac9x|a|^2+
+ \frac{|t-xT|^2}{x(1-x)}. \label{eq:rot}
+\end{equation}
+Only the rotation direction $A=a=0$, $b=xB$ has zero cost.
+
+\lead{Nonconstant modes.} The one constraint is
+$m_o-m_i+(1-e^{-2ih})m_s=0$. Its residual on the preferred integrals
+is $\sqrt3\,e^{-ih}R$, where
+\[
+ R=\sqrt3 c A-s(2-x)T-\tfrac{x}{2}\sqrt3 c a-s(1-x/2)t .
+\]
+Here the spoke integral is $iD_s(T+t)/2$ and
+$1-e^{-2ih}=2is e^{-ih}$.
+\newpage
+\topic{Strict stability}
+\titleline{Reducing to two variables}
+
+The minimum of the three penalties subject to the constraint adds
+\[
+ \frac{3|R|^2}{C_*},\qquad
+ C_*=\gamma+\frac{x^3}{4}+v(1-x)^3
+\]
+to \eqref{eq:base}. Indeed before scaling the least penalty for a residual
+$r$ is $|r|^2/(C_o+C_i+4vC_s)$ by weighted Cauchy--Schwarz, with
+equality by a correction proportional to the weighted conjugate constraint
+coefficients. The denominator is $\sqrt3 C_*$. As $s>0$, for fixed
+$A,T$ we can replace $a,t$ by $y=\sqrt3 s a-c t$ and $z=T-t$.
+Then
+\[
+ \begin{aligned}
+ R&=f^{\mathsf T}\binom{A}{T}
+ -\frac{xc}{2s}y+\left(s+\frac{x(1-2v)}{2s}\right)z,\\
+ f&=(\sqrt3 c,\,-3s-x(1-4v)/(2s))^{\mathsf T}.
+ \end{aligned}
+\]
+Minimize $|y|^2/x+|z|^2/(1-x)+3|R|^2/C_*$ by the same weighted
+identity. The remaining matrix on $A,T$ is
+\begin{equation}
+ \begin{aligned}
+ M&=H+\frac3K ff^{\mathsf T},\\
+ K&=C_*+\frac{3x^3c^2}{4v}
+ +3(1-x)\left(s+\frac{x(1-2v)}{2s}\right)^2>0 .
+ \end{aligned}\label{eq:M}
+\end{equation}
+At $k=1$, $v=1/4$, $K=\gamma+1+3x^3/2$ and
+\[
+ M=\frac{3(7-2\gamma-3x^3)}{4K}
+ \begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+\]
+has positive prefactor. At $k=2,3$ the upper-left entry is positive.
+Expanding $K\det H+3f^{\mathsf T}\operatorname{adj}(H)f$ gives
+\[
+ K\det M=
+ \begin{cases}
+ 3(9-2\gamma+x^3-6x^2),&k=2,\\
+ \tfrac92(10-2\gamma+3x^3-9x^2),&k=3 .
+ \end{cases}
+\]
+The cubics $x^3-6x^2$ and $3x^3-9x^2$ decrease to $-5,-6$ at $1$.
+Both determinants are positive. Every eliminated minimizer was unique.
+There are at most three real null dimensions: one at mode 0 and one
+complex dimension for modes 1 and 5 together. The two translations
+and rotation are independent on the vertices and exhaust this kernel.
+\newpage
+\topic{Area coordinates and pressure rank}
+\sect{The local equilibrium branch}
+
+Use the $24$ vertex coordinates and one signed curvature per edge,
+without imposing balance. All 18 turns have absolute value below
+$\pi$. Short arcs, including straight edges, depend analytically on
+endpoints and curvature. Equivalently one may use signed cap areas:
+if the chord length is $d$ and $\theta=2\arcsin(\kappa d/2)$, cap
+area $(\theta-\sin\theta)/(2\kappa^2)$ has positive curvature derivative.
+At zero the derivative is $d^3/12$; away from zero differentiate
+$(\beta-\sin\beta\cos\beta)/\sin^2\beta$ at $\beta=\theta/2$ to get
+$2(\sin\beta-\beta\cos\beta)/\sin^3\beta>0$. Embeddedness persists by
+transversality and separation. Fix one vertex and the direction to a
+second, giving a 39-dimensional rigid-motion slice. Zero normal velocity
+forces zero vertex velocities and cap derivatives, so the slice contains
+no hidden parametrization directions.
+
+The area map has rank seven: each outer cap independently transfers area
+from the exterior to its petal, and a central cap transfers area between
+the center and a petal. In local coordinates $(A,z)$ with $A$ the area
+vector, equilibria are exactly $P_z=0$ for perimeter $P$. Indeed at a
+restricted critical point $p=P_A$ makes $P-p\cdot A$ stationary, also
+before slicing. Testing caps gives the curvature jumps, then arbitrary
+junction motion gives balance. The converse follows by first variation.
+
+The fixed-area block $P_{zz}$ is positive definite by the preceding
+proof. The implicit function theorem gives the branch $z=z(A)$,
+with $\PP(A)=P(A,z(A))$ and $\nabla\PP=p$. The full Lagrangian
+Hessian splits by congruence into $P_{zz}$ and
+$D_A p=P_{AA}-P_{Az}P_{zz}^{-1}P_{zA}$.
+
+\lead{Unconstrained inertia.} The solutions used in \eqref{eq:base} are
+chart velocities: move the vertices at fixed curvatures. Indeed the
+tangent angle rate is $-(u'-\kappa w)$ and relative length rate is
+$\kappa u+w'$, so $\dot\kappa=-u''-\kappa^2u$ on each original edge.
+Zero-endpoint remainders have positive cost and are orthogonal. At
+mode 0, \eqref{eq:base} is $-3|A|^2+|b-xB|^2/(x(1-x))$ with $a$ free.
+At modes 1--3 only $H$ contributes nonpositive directions, with one
+negative each and a single zero at mode 1 since $\det H=3-12v$.
+Counting conjugates gives six negative and four radical dimensions.
+Three radical directions are rigid by invariance at a critical point.
+Thus $D_Ap$ has six negative and one zero eigenvalue. Its kernel is
+tangent to the explicit family, namely the span of $(6,-1,-1,-1,-1,-1,-1)$.
+This proves Theorem A.
+\newpage
+\topic{Recovering the geometry from pressure}
+\sect{Quadratic face potentials}
+
+Generalized Voronoi and reciprocal descriptions of equilibria have a
+long history \cite{Moukarzel,Noll}; see also the de Sitter formulation
+attributed to Fenyes in \cite[\S5]{Morgan}. We derive only what is
+needed for the local closure equation. Dilate by the positive central
+pressure $p_c$ to normalize
+\[
+ P_c=1,\quad P_j=p_j/p_c=1-\delta_j,\quad P_{\rm ext}=0.
+\]
+Keep $p_c$ as a separate coordinate for undoing the dilation.
+
+On a directed edge with face $i$ left and $j$ right, the right normal
+$n$ satisfies $n'=\kappa X'$ with $\kappa=P_i-P_j$. Thus
+$b_{ij}=n-\kappa X$ is constant; so is $c_{ij}$ defined by
+\[
+ \tfrac12\kappa|X|^2+b_{ij}\cdot X+c_{ij}=0 .
+\]
+Indeed differentiation gives $n\cdot X'=0$. The unit-normal identity
+is $|b_{ij}|^2-2\kappa c_{ij}=1$, including straight edges.
+Reversing the edge negates all coefficients.
+
+At a junction orient the three edges outward. Pressure jumps and
+normals sum to zero, so the $b$ coefficients sum to zero. Evaluation
+at the junction gives the same fact for $c$. In the spherical dual
+each junction is a triangle. Every closed dual walk is a sum of
+oriented triangle boundaries, by splitting at repeated vertices and
+filling simple cycles on the sphere. There is no period around the
+center. Thus the edge polynomials are uniquely differences $h_i-h_j$,
+where
+\[
+ h_i(X)=\tfrac12 P_i|X|^2+b_i\cdot X+c_i,\qquad h_{\rm ext}=0 .
+\]
+
+Translate to the critical point of $h_c$ and write $h_c=(|X|^2-D)/2$.
+Then $D=-2\min h_c$ is intrinsic after normalization. For $\FF_x$
+one has $b_j=-z_j$, $c_j=0$ on the petals and $D=3x$, by equating
+potentials at central sides of inradius $3x/2$. Subtracting the two
+unit-normal identities
+\[
+ |b_j|^2-2P_jc_j=|b_j|^2-2(P_j-1)(c_j+D/2)=1
+\]
+gives $c_j=-D\delta_j/2$, $|b_j|^2=1-D\delta_j(1-\delta_j)$.
+The spoke between $j$ and $k=j+1$ then gives
+\[
+ 2b_j\cdot b_k=1-D(\delta_j+\delta_k-2\delta_j\delta_k).
+\]
+\newpage
+\topic{Closure and reconstruction}
+\titleline{One scalar equation}
+
+The successive vectors $b_j$ turn through positive angles near $\pi/3$
+with total turn $2\pi$. Put
+\[
+ \alpha(D,u,v)=\arccos
+ \frac{1-D(u+v-2uv)}
+ {2\sqrt{(1-Du(1-u))(1-Dv(1-v))}}.
+\]
+Then closure is equivalent to
+\begin{equation}
+ F(D,\delta)=\sqrt3\sum_{j=0}^5
+ \big(\alpha(D,\delta_j,\delta_{j+1})-\pi/3\big)=0 . \label{eq:F}
+\end{equation}
+
+\begin{minipage}[c]{.38\linewidth}\centering
+\begin{tikzpicture}[scale=1.48,>=stealth]
+ \foreach \j in {0,...,5}{
+  \draw[slate,thin,dashed] (60*\j:1.23)--(60*\j+60:1.23);
+  \draw[slate,->] (0,0)--(60*\j:1.23);}
+ \draw[sea,thick,->] (0,0)--(0:1.23) node[right]{$b_j$};
+ \draw[sea,thick,->] (0,0)--(60:1.23) node[above right]{$b_{j+1}$};
+ \draw[brick,thick,->] (0:.56)arc[start angle=0,end angle=60,radius=.56];
+ \node[text=brick] at (30:.84){$\alpha$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.59\linewidth}
+\figtext{3}{The dual vectors at a reference flower. With perturbed
+pressures, $D$ and the deficits determine their lengths and successive
+angles. Fixing the direction of $b_0$ removes the rotational freedom.
+The final angle imposes one equation.}
+\end{minipage}
+
+\lead{Converse.} Given a nearby solution, take $b_0$ on the negative
+horizontal axis. Construct successive vectors with the indicated lengths
+and angles. Equation \eqref{eq:F} ensures the last angle agrees.
+At each reference vertex two incident difference polynomials vanish
+transversely: their gradients are independent unit normals. There is
+a unique nearby intersection, and the third difference vanishes there.
+On an edge locus the gradient of its difference has norm one by the
+unit-normal identity. Take the unique nearby short arc with these
+endpoints and signed curvature. Its right normal agrees with the gradient
+by continuity. The three outgoing normals sum to zero, so the angles
+are $120^\circ$. Embeddedness persists by vertex transversality and
+compact separation elsewhere. Undo the dilation.
+
+The construction and inverse are analytic, with uniform neighborhoods
+along any compact reference subarc by compactness and uniqueness at
+each reference member. Thus $(D,p)$ gives one nearby shape. Strict
+stability persists by openness in the chart. This also gives full field
+positivity: on nearby edges $|\kappa|l<\pi$. The minimizing interpolant
+at prescribed endpoints and integral solves $-u''-\kappa^2u=$ constant,
+so is realized by varying endpoints and the cap. Remaining fields have
+zero endpoints and integrals and strictly positive Dirichlet form unless
+zero. This is the same orthogonal splitting as in \eqref{eq:min}.
+\newpage
+\topic{Six angular moments}
+\sect{A finite test for the number of roots}
+
+For bounded $u=(u_0,\ldots,u_5)$ write $\delta=\eps u$. Introduce
+independent variables $w,\eps$ in
+\[
+ B(w,\eps,X,Y)=\sqrt3\left(\arccos
+ \frac{1-w(X+Y-2\eps XY)}
+ {2\sqrt{(1-wX(1-\eps X))(1-wY(1-\eps Y))}}-\frac\pi3\right).
+\]
+Then $F(D,\eps u)=\sum_j B(D\eps,\eps,u_j,u_{j+1})$. Set
+\[
+ C_k(X,Y)=[w^k]B(w,0,X,Y),\qquad
+ M_k(u)=\sum_j C_k(u_j,u_{j+1}),
+\]
+and let $N_k$ denote the analogous sum from $\partial_\eps B(w,0,X,Y)$.
+For $G(D,p)=F(D,\delta)/D$ the series is
+\begin{equation}
+ G=\sum_{k\ge1}\eps^k D^{k-1}
+ \big(M_k(u)+\eps N_k(u)+O(\eps^2)\big). \label{eq:series}
+\end{equation}
+Here each parenthesis is analytic in $\eps$. For bounded $D,u$ the
+series before truncation converges uniformly with any fixed number
+of $D$ derivatives for small $\eps$ by analyticity in $w,\eps$. The
+quotient extends at $D=0$.
+
+The first six homogeneous terms are as follows, by expanding the
+$w$ derivative and integrating with zero constant term:
+{\small
+\[
+\begin{aligned}
+ C_1&=(X+Y)/2,\\
+ C_2&=(X^2+8XY+Y^2)/12,\\
+ C_3&=(X+Y)(X^2+5XY+Y^2)/18,\\
+ C_4&=(7X^4+64X^3Y+24X^2Y^2+64XY^3+7Y^4)/216,\\
+ C_5&=(X+Y)(19X^4+181X^3Y-81X^2Y^2+181XY^3+19Y^4)/810,\\
+ C_6&=(X^2-XY+Y^2)(17X^4+233X^3Y+306X^2Y^2+233XY^3+17Y^4)/972 .
+\end{aligned}
+\]}
+\lemt{1}{Separation}
+If $M_1(u)=\cdots=M_6(u)=0$ for real $u$, then $u=0$.
+We prove this in the appendix.
+
+Suppose arbitrarily small $\delta\ne0$ give six closure roots in
+$0<D<3$, counting multiplicity. Set $\eps=\|\delta\|_\infty$ and
+pass to a subsequence $u\to u_*$ of unit max norm. Repeated Rolle
+gives a zero of each derivative $\partial_D^{k-1}G$, $1\le k\le6$,
+also for multiple roots. Dividing by $\eps^k$ gives
+$(k-1)!M_k(u)+O(\eps)$ uniformly. All six moments vanish at $u_*$,
+a contradiction. This proves the upper bound in Theorem B.
+\newpage
+\topic{A fivefold overlap}
+\sect{Prescribing the five roots}
+
+Choose any $0<D_1<\cdots<D_5<3$. Fix $p_c=1$ and put
+$p_j=1-\eps u_j$. To compute $N_k$ note that
+\[
+ \partial_\eps B(w,0,X,Y)=-(X^2\partial_X+Y^2\partial_Y)B(w,0,X,Y)
+ +\frac{w(X-Y)^2}{\sqrt{1-2w(X+Y)/3-w^2(X-Y)^2/3}} .
+\]
+Indeed replacing $X,Y$ by $X-\eps X^2,Y-\eps Y^2$ accounts for
+the denominators. Relative to that substitution the actual numerator
+has change $-\eps w(X-Y)^2$.
+
+Use divided differences in $D$ (a single node means evaluation):
+\begin{equation}
+ \Psi_k=\eps^{-k}[D_1,\ldots,D_k]G=0,\quad 1\le k\le5,
+ \qquad u_0-u_1=4 . \label{eq:psi}
+\end{equation}
+For $\eps\ne0$ these five zeros are equivalent to $G$ vanishing at
+all five nodes. The divided difference annihilates degrees below $k-1$,
+takes $D^{k-1}$ to 1 and $D^k$ to $\sum_{j\le k}D_j$, by dividing by
+$\prod_{j\le k}(D-D_j)$. Thus \eqref{eq:series} gives analytic continuation
+\[
+ \Psi_k=M_k+\eps\left(N_k+M_{k+1}\sum_{j\le k}D_j\right)+O(\eps^2).
+\]
+At $u_*=(2,-2,-1,1,-1,1)$ the first five $M_k$ vanish and
+$M_6=-7/3$. At $(0,u_*)$ the Jacobian of the six equations in $u$ is
+\begin{equation}
+ \begin{pmatrix}
+ 1&1&1&1&1&1\\
+ 0&0&-1&-1&1&1\\
+ 5/3&5/3&8/3&-1/3&-1/3&8/3\\
+ -4/3&4/3&-13/3&-5/3&5/3&13/3\\
+ 4&4&9&-1&-1&9\\
+ 1&-1&0&0&0&0
+ \end{pmatrix},
+ \quad \det=320/3. \label{eq:jac}
+\end{equation}
+There is an analytic solution $u(\eps)$ through $u_*$. Put
+$S=\sum_{j=1}^5D_j$. Substitution gives
+$(N_1,\ldots,N_5)(u_*)=(18,0,36,0,142)$. Differentiating the system and using \eqref{eq:jac},
+\[
+  D_u(\Psi_1,\ldots,\Psi_5,u_0-u_1)\big|_{(0,u_*)} u'(0)
+    =(-18,0,-36,0,-142+7S/3,0)^{\mathsf T}.
+\]
+Solving yields
+\[
+ u'(0)=(a,a,b,c,c,b),\qquad
+ a=6-7S/10,\quad b=-11+7S/15,\quad c=-4+7S/30.
+\]
+Since $b-c=-7+7S/30<0$, both repeated pairs split. No entry of
+$u_*$ is zero. All seven pressures are positive and pairwise distinct
+for small $\eps>0$.
+\newpage
+\topic{Regularity and alternating inertia}
+\titleline{Simple roots and persistent overlap}
+
+Along this solution, the coefficient of $\eps^k$ in $G$ is a polynomial
+in $D$ of degree at most $k-1$ and vanishes at all five nodes. It
+is therefore identically zero for $k\le5$. At order six the leading
+coefficient in $D$ is $M_6(u_*)=-7/3$, so
+\begin{equation}
+ G(D,p)=-\frac73\eps^6\prod_{j=1}^5(D-D_j)+O(\eps^7),
+ \label{eq:prod}
+\end{equation}
+also after one $D$ derivative. Since $F=DG$, the signs of $F_D$ at
+the five exact roots are $-,+,-,+,-$. Reconstruction gives five distinct
+strictly stable equilibria converging respectively to $\FF_{D_j/3}$.
+By simplicity of the roots each is a smooth function of its pressures
+and the inverse is smooth by the geometric chart. Intersect the five
+pressure neighborhoods and shrink to keep the five $D$ intervals
+disjoint. The five central areas are distinct by continuity from their
+strict ordering on the reference family.
+
+Choosing all five reference parameters first in any prescribed
+neighborhood of one member, then taking $\eps$ small, gives five
+overlapping pressure charts there. The count always refers to the
+specified cyclic pressure assignment, not to arbitrary permutations.
+The five shapes are distinct even as unlabelled shapes up to reflection,
+since the center and $D$ are intrinsic.
+
+\medskip
+\titleline{The last sign of the pressure derivative}
+
+Put $v=(6,-1,-1,-1,-1,-1,-1)$. By Theorem A the symmetric matrix
+$D_Ap$ stays negative definite on $v^\perp$ nearby. Fix the projection
+$p_\perp$ onto that plane and write $p=p_\perp+\lambda v$, no longer
+fixing $p_c$. Then
+\[
+ \partial_\lambda\delta_j=(p_c+6p_j)/p_c^2>0,\qquad
+ \left.\partial_{\delta_j} F\right|_{\delta=0}=D
+\]
+by $M_1=\sum u_j$. Hence $F_\lambda>0$ nearby. In this slice
+$\lambda'(D)=-F_D/F_\lambda$. At $p_\perp=\one$ the reference
+solution has $\lambda(D)=0$, with $(v\cdot A)'>0$ because central
+area increases with positive derivative and total area is constant.
+This inequality persists on nearby slices.
+
+Along such a slice $(D_Ap)A'=\lambda'v$. Thus $A'$ is orthogonal
+to $v^\perp$ in the Hessian form and transverse since $v\cdot A'>0$.
+The last sign is that of $(A')^{\mathsf T}(D_Ap)A'=\lambda' v\cdot A'$,
+opposite to $F_D$. These signs are $+,-,+,-,+$ and persist by
+nonsingularity. This proves Theorem B.
+\newpage
+\topic{A singular pressure map}
+\sect{Five coincident roots with independent parameters}
+
+For a fixed $0<D_0<3$ replace the divided differences in \eqref{eq:psi}
+by confluent ones:
+\[
+ \Psi_k=\frac{\partial_D^{k-1}G(D_0,p)}{\eps^k(k-1)!}=0
+ \quad(1\le k\le5),\qquad u_0-u_1=4 .
+\]
+The $D$ derivatives hold $p$ fixed. The analytic continuation now has
+$\Psi_k=M_k+\eps(N_k+k D_0 M_{k+1})+O(\eps^2)$. The same
+Jacobian \eqref{eq:jac} applies, and the splitting formula holds with
+$S=5D_0$. Thus at the resulting $p^*$ for small fixed $\eps>0$ the
+pressures are pairwise distinct and the equilibrium is strictly stable.
+The order of the zero is exactly five:
+\[
+ \frac1{5!}\partial_D^5G(D_0,p^*)=-\frac73\eps^6+O(\eps^7)\ne0
+\]
+by \eqref{eq:series}. Crucially the five Taylor coefficients of $G$ at
+$D_0$ of degrees $0,\ldots,4$, considered as functions of the physical
+pressures, have independent differentials at $p^*$. Indeed the first
+five rows of the Jacobian in $u$ remain independent, and we only
+multiply rows by nonzero powers of $\eps$ and change variables by the
+invertible $u\mapsto (p_j)_{j=0}^5$ on $p_c=1$.
+
+\lead{Preparation.} Set $s=D-D_0$. Analytic preparation gives
+\[
+ G(D_0+s,p)=U(s,p)
+ \left(s^5+a_4(p)s^4+a_3(p)s^3+a_2(p)s^2+a_1(p)s+a_0(p)\right)
+\]
+with $U(0,p^*)\ne0$ and $a_j(p^*)=0$. To see this directly,
+complexify the germ and take a small circle enclosing only the fivefold
+zero at $p^*$. For nearby complex $p$ five zeros remain inside by
+Rouch\'e. The integrals of $s^jG_s/G$ around the circle divided by
+$2\pi i$, $1\le j\le5$, supply their analytic power sums. Newton's
+identities give the monic polynomial, real on real parameters by
+conjugation. The quotient has removable zeros of the denominator and
+is jointly analytic by its Cauchy integral from the circle. Its base
+value is the nonzero fifth Taylor coefficient.
+
+Differentiating at $p^*$ through degree four in $s$ eliminates the
+derivative of $U$, which multiplies $s^5$. The differentials of those
+five Taylor coefficients are a lower triangular multiple of
+$(\dd a_0,\ldots,\dd a_4)$ with nonzero diagonal $U(0,p^*)$.
+Thus these five coefficient covectors are independent.
+\newpage
+\topic{Local noninjectivity at distinct pressures}
+\titleline{Coordinates on source and target}
+
+Translate the variable by $t=s+a_4(p)/5$ to obtain the monic polynomial
+\[
+ t^5+b_3(p)t^3+b_2(p)t^2+b_1(p)t+b_0(p) .
+\]
+For $0\le j\le3$ one has $\dd b_j=\dd a_j$ at $p^*$, because every
+change in those four coefficients contains products of vanishing
+coefficients. The coefficients of $t,t^2,t^3$ can therefore vary
+independently, even holding the constant term and $a_4$ fixed to first
+order. Preparation alone would not have established this fact.
+
+Take pressure coordinates
+\[
+ (r,y_1,\ldots,y_6)=(-b_0,b_1,b_2,b_3,a_4,\ell_1,\ell_2),
+\]
+where $\ell_1,\ell_2$ are centered linear functions completing the
+independent covectors to a basis. These are analytic coordinates by
+the inverse function theorem. Together with $t$ they give an ambient
+chart on $(D,p)$ since $\partial_D t=1$. In it the equilibrium
+hypersurface $G=0$ is exactly the graph
+\[
+ r=t^5+y_3t^3+y_2t^2+y_1t.
+\]
+Use $(t,y)$ on that graph. Projecting to $(r,y)$ proves the analytic
+coordinate equivalence in Theorem C, including rank six at the origin.
+
+\begin{center}
+\begin{tikzpicture}[x=2.42cm,y=.455cm,>=stealth]
+ \draw[->,slate](-2.37,0)--(2.49,0) node[below]{$t/h$};
+ \draw[->,slate](0,-5.15)--(0,5.15) node[right]{$r/h^5$};
+ \draw[thick,sea,domain=-2.15:2.15,samples=180,smooth]
+   plot(\x,{\x*(\x*\x-1)*(\x*\x-4)});
+ \foreach \x in {-2,-1,0,1,2}
+  {\fill[brick] (\x,0) circle (2.4pt);}
+ \foreach \x in {-2,-1,1,2}
+  {\node[text=ink,font=\small,fill=white,inner sep=.5pt] at (\x,-.89) {$\x$};}
+ \node[font=\small,text=ink] at (-.13,-.89){$0$};
+\end{tikzpicture}
+\end{center}
+\figtext{4}{Take $y_1=4h^4$, $y_3=-5h^2$ and all other $y_j=0$.
+The graph is drawn in scaled coordinates. At $r=0$ the polynomial
+$t(t^2-h^2)(t^2-4h^2)$ has five simple roots.}
+
+As $h\downarrow0$, all five preimages enter every source neighborhood,
+with common pressures still pairwise distinct by openness at $p^*$.
+This is failure of local injectivity at the singular point itself,
+not just overlap of separate regular charts.
+\newpage
+\topic{Appendix / separation of directions}
+\appendix
+\sect{The six-moment lemma}
+
+We prove Lemma 1. The \Ptwo{check.py}{exact calculation} accompanying
+this paper expands the stated polynomials and performs the Euclidean
+divisions below; no root isolation or numerical tolerances enter.
+
+For $M_1=0$ the direction has zero sum. Write uniquely
+\[
+ u_j=P_{j\bmod 3}+(-1)^j(r+Q_{j\bmod 3}),\qquad
+ \sum_{i=0}^2P_i=\sum_{i=0}^2Q_i=0.
+\]
+Use the averages of opposite entries for $P_i$ and alternating
+half-differences for $r+Q_i$. The unordered cyclic neighbor pairs
+are precisely $(P_i+r+Q_i,P_j-r-Q_j)$ for ordered $i\ne j$. Let
+\[
+ \begin{aligned}
+ A&=\sum P_i^2,& B&=\sum Q_i^2,& C&=\sum P_i Q_i,\\
+ U&=\sum P_i^3,& V&=\sum P_i^2Q_i,&
+ W&=\sum P_i Q_i^2,\quad T=\sum Q_i^3 .
+ \end{aligned}
+\]
+They satisfy
+\begin{equation}
+ \begin{aligned}
+ AW&=2CV-BU,\qquad AT=2CW-BV,\\
+ AV^2-2CUV+BU^2&=A^2(AB-C^2)/6 .
+ \end{aligned}\label{eq:invs}
+\end{equation}
+Indeed $AQQ^{\mathsf T}-C(PQ^{\mathsf T}+QP^{\mathsf T})+BPP^{\mathsf T}$
+is $(AB-C^2)$ times projection onto the zero-sum plane, by checking
+on $P,Q$ and using continuity when dependent. Dot the constant
+diagonal with $P$ or $Q$ for the first two identities. Apply the form
+to the vector $P_i^2-A/3$ for the last: its squared length is $A^2/6$
+since $\sum P_i^4=A^2/2$. The same argument gives $T^2\le B^3/6$.
+
+Expanding $M_2=M_3=0$ gives $B=A/3+3r^2$ and $U=3W-3Cr$.
+After the first substitution put $(G_4,G_5,G_6)=(-36M_4,-81M_5,
+-2187M_6)$. Substitution in the six neighbor pairs yields
+{\small
+\begin{align*}
+ G_4={}&72Ar^2+4C^2-24Tr+120Vr+63r^4,\\
+ G_5={}&192ACr+33AU-61AW-6CT+540Cr^3+468Ur^2+45Wr^2,\\
+ G_6={}&-4A^3+7020A^2r^2+540AC^2-810ATr+10530AVr+29160Ar^4\\
+ &+11340C^2r^2+4500CUr-3240TV-2430Tr^3+168U^2+1440UW\\
+ &+58320Vr^3+19683r^6 .
+\end{align*}}
+To check the identities insert $P=(a,b,-a-b)$ and $Q=(d,e,-d-e)$,
+then reduce the differences modulo $B-A/3-3r^2$ in $r$.
+\newpage
+\topic{Appendix / exact elimination}
+\titleline{Exceptional cases and reduction}
+
+If $r=0$ and $A=0$ then $B=0$. If $r=0$ and $A>0$, $G_4=0$
+gives $C=0$. Equation \eqref{eq:invs} and $U=3W$ give
+$W=U=0$, $T=-V/3$, $V^2=A^3/18$, hence $G_6=56A^3\ne0$.
+Otherwise divide the direction by $r$ so $r=1$. If $A=0$, then
+$B=3$ and $G_4=0$ gives $T=63/24$, violating $T^2\le B^3/6$.
+
+Thus $r=1$, $A>0$. Set $q=C^2$, $Z=32A^2+162A+81-12q$.
+Since $q\le AB=A^2/3+3A$, we have $Z>0$. Using \eqref{eq:invs},
+$M_2=M_3=0$ and then $G_4=0$ gives
+\[
+ \begin{aligned}
+ B&=A/3+3,\quad W=\frac{2CV+3BC}{A+3B},\quad
+ U=3W-3C,\quad T=\frac{2CW-BV}{A},\\
+ V&=-\frac{144A^3+8A^2q+774A^2-12Aq+567A-432q}{8Z}.
+ \end{aligned}
+\]
+After these substitutions define $f_5,f_6,f_7\in\mathbb Q[A,q]$ by
+\[
+ \begin{aligned}
+ 4ZG_5&=C f_5,\qquad 8Z^2G_6=f_6,\\
+ -576Z^2\big(AV^2-2CUV+BU^2-A^2(AB-C^2)/6\big)&=A^2 f_7.
+ \end{aligned}
+\]
+The displayed factors are polynomial factors; we do not divide by
+$C$ at $C=0$. We need $f_6=f_7=0$ and either $q=0$ or $f_5=0$.
+
+\lead{Euclidean certificate.} All gcds are up to rational scalars.
+For $q=0$, the gcd of $f_6(A,0), f_7(A,0)$ is $(2A+9)^2$, excluding
+$A>0$. Otherwise write $f_5=a q^2+b q+c$ where $a=48$. Divide $f_j$,
+$j=6,7$, by $f_5$ in $q$, with remainders $\mu_j q+\nu_j$.
+Set $R_j=c\mu_j^2-b\mu_j\nu_j+a\nu_j^2$,
+$H=16A^3+93A^2-783A-486$. Polynomial division gives
+\[
+ \begin{gathered}
+ \gcd_A(R_6,R_7)=H^2,\qquad\gcd_A(\mu_6,H)=1,\\
+ H\mid \mu_6(32A^2+162A+81)+12\nu_6 .
+ \end{gathered}
+\]
+At a common zero $\mu_j q=-\nu_j$, hence both $R_j$ vanish, without
+dividing by $\mu_j$. Thus $H=0$, $\mu_6\ne0$, and the last relation
+forces $\mu_6 Z=0$. This contradiction proves Lemma 1.
+\hfill$\square$
+\newpage
+\topic{Appendix / complex directions}
+\sect{An independent projective certificate}
+
+This appendix gives a stronger statement than Lemma 1 by a different
+method. It is optional: the real proof in Appendix A does not depend on
+the modular rank calculation.
+
+\lemt{2}{Exactly two complex directions}
+The simultaneous projective zero set of $M_1,\ldots,M_6$ over $\C$
+consists of exactly
+\[
+ [(1,\zeta,\zeta^2,\zeta^3,\zeta^4,\zeta^5)],\qquad
+ \zeta^2-\zeta+1=0 .
+\]
+The first five moments vanish on both directions by homogeneity and
+the geometric sum. The factor $X^2-XY+Y^2$ of $C_6$ annihilates each
+summand at degree six. These points are distinct and neither has a real
+representative.
+
+For the converse use $u_j=v_{j+1}-v_j$ cyclically with $v_0=0$.
+This is a linear bijection from five variables to the zero-sum hyperplane.
+For $2\le k\le6$ multiply $M_k$ by every degree-$(15-k)$ monomial
+in the five variables. Take the coefficient rows in the full degree-15
+basis, with $\binom{19}4=3876$ columns. The entries have denominators
+prime to 101. Exact reduction modulo 101 gives:
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Highest moment included & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Rows & 2380 & 4200 & 5565 & 6566 & 7281\\
+Rank & 2380 & 3199 & 3564 & 3756 & 3874\\
+\bottomrule
+\end{tabular}
+\end{center}
+A nonzero minor modulo 101 remains nonzero over $\C$, so the complex
+row annihilator has dimension at most two. Each common projective
+zero gives an evaluation functional in the annihilator. At any three
+distinct projective points the three evaluations are independent:
+separate one by a product of two linear forms, each zero at one other
+point and nonzero at the chosen point, times the thirteenth power of
+a linear form nonzero there. No third point is possible.
+\hfill$\square$
+
+\lead{Reproduction.} The \Pfour{rank15.cpp}{degree-15 calculation}
+constructs the $C_k$ by formal inversion of
+$2\cos(\pi/3+B/\sqrt3)$ through degree six, then uses normalized
+pivots over the prime field. An independent calculation with
+$u_5=-\sum_{j<5}u_j$, denominator-cleared coefficients and prime
+127 gives the same five ranks. We need no assertion about multiplicities
+of the complex projective zero scheme.
+\newpage
+\topic{References and supporting material}
+\pdfbookmark[1]{References and supporting material}{references}
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+
+\medskip
+\titleline{Supporting proofs and exact checks}
+\begingroup\small
+\setlength{\parskip}{4pt}
+The links below fix the working notes and computations to specific
+revisions. The only finite algebra needed for the main upper bound
+is the polynomial calculation in Appendix A.
+
+\textbf{Strict stability.}\quad
+\Pone{theorem.md}{Reference family};
+\Pone{stability.md}{edge and Fourier calculation};
+\Pone{coordinates.md}{chart and pressure inertia};
+\Pone{check.py}{symbolic mode checker}.
+
+\textbf{Fivefold overlap.}\quad
+\Ptwo{coordinates.md}{Exact reconstruction};
+\Ptwo{moments.md}{angular coefficients};
+\Ptwo{construction.md}{five nodes and inertia};
+\Ptwo{upper.md}{real separation};
+\Ptwo{check.py}{reproducible rational elimination};
+\Ptwo{replay.txt}{output}.
+
+\textbf{Two additional arguments.}\quad
+\Pthree{theorem.md}{Five confluent nodes, preparation and the rank of the
+unfolding}; \Pfour{lemma.md}{independent projective separation};
+\Pfour{replay.txt}{modular rank output}.
+\endgroup
+
+\notebox{\textbf{What remains open here.} These arguments do not
+determine whether any of the flowers minimize among all planar
+partitions, prove uniqueness at a prescribed area vector, or detect
+nonconcavity of the global isoperimetric profile. The signs proved in
+Theorem B are for the perimeter of a local equilibrium branch.}
+
+\textcolor{slate}{\small AI-assisted research draft for mathematical
+review. No claim of priority, external peer review or formal verification.}
+\end{document}
