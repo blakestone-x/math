@@ -1,0 +1,3 @@
+# Fathom proof batch 2126
+
+[Erdős #132: the outer-gap equality case with a selected center](../Erdos-132-convex-lattice/three-circles-centered-outer-gap-equality-2126/theorem.md). For at least 19 planar points on three occupied concentric circles plus their center, an innermost radius equal to the minimum distance and an outer radial gap of at least √3 times the minimum distance imply two rare lengths. Independent internal audit and exact finite diagnostics passed. Together with 2088, 2115 and 2119, this covers the outer-gap condition with or without the center for all inner radii. This does not prove the unrestricted conjecture.
