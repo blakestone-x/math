@@ -1,0 +1,3 @@
+# Fathom proof batch 2300
+
+This proves the weak-gap case including equality for nineteen planar sites with at least eleven strict hull vertices, original diameter paths on five and three vertices and at least one cut. [Proof and exact scope](../Erdos-132-convex-lattice/n19-five-vertex-and-three-vertex-diameter-paths-high-hull-weak-with-cuts-2300/theorem.md). A fresh referee independently rebuilt the directed readings and a separate closed interval cover of all four charts. With 2264 and 2297 this covers the same high-hull topology without any gap or cut restriction. No higher order or smaller-hull extension is claimed.
