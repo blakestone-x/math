@@ -1,0 +1,35 @@
+# Independent internal review: two shells with no rational separation on A
+
+**Result: PASS on the exact three-file packet below.** This is the stated sufficient condition on the larger-by-count shell (ties allowed), not all two-shell sets or unrestricted Erdős #132. I did not contribute to the candidate proof. No claim of external or formal verification.
+
+* theorem.md `167f2a553ee20c736aa0857c878ecd28b3d543087d9e2f7e00d4203b5d2c4993`
+* verify.py `435f721e912bd49e3ba27c539cea87f3cee12c3d6d90ccda25a43be47a4e715d`
+* replay.txt `bed86bf5d5211822c34a110910d8e973c2a08322e2b1a718a5196265219ee38a`
+
+The original verifier's isolated replay matched exactly. I also performed a separate exact elimination below, working in a different variable and without SymPy.
+
+## 1. Rank and torsion
+
+At the direction of a diameter its endpoints uniquely maximize and minimize projection, respectively: any other tied extremum would be too far from the opposite endpoint. During one turn each strict hull vertex has one open maximizing interval and one open minimizing interval, so at most $2n$ ordered pairs result. The rank inequality is precisely $L(n+1)\le n(n+1)/2$; equality forces a unique diameter and all other lengths of multiplicity $n+1$.
+
+The projection is only a device for ordering a path, not a claimed torsion-free embedding. A rational multiple of $\pi$ is precisely a torsion angle. Projection is injective on $U$, even when integer combinations of several differences can have torsion. Every increasing path contributes the full minimal number of sums with distinct projections. If the entire original sumset has that cardinality, each path's list equals the entire **original** sumset. The two interchanges around any elementary square have all but one term in common, so the remaining original terms are equal. This gives equality of every adjacent stride, including its torsion component, and its nonzero projection makes the stride of infinite order. Applied to $U-U$, no nonzero difference is fixed by negation and no chord is 1. All size deductions follow.
+
+## 2. Center, parity and small orders
+
+With the center, $a-1$ chords plus the center distance 1 already exhaust $a$ lengths. The other radius is necessarily an $A$ chord. One coset for mixed angles implies $2\omega\in\mathbb Z\theta$, which is incompatible with mixed distance 1 because $2\omega=\pi\pm j\theta$ and $\theta$ has infinite order. This distance is mixed by the nonrarity count for $b=a-1$, and for $b=a$ by the $2a-1$ distinct directed differences in one translate. With two cosets, each occupied coset contains $a$ positions exactly. Two different $B$ sites cannot give the same translate: a nonzero period of finite $U$ is itself a forbidden torsion difference. When $b=a-1$ the two cosets therefore leave only $a=3,b=2$. Interchanged cosets give each length once at each pin; fixed cosets force multiplicities in pairs within a pin, either contradicting unique diameter. The only equal-size case remaining here is $a=b=2$. The mixed multiplicities are two each. For $t>1$ the 1-count is at most five. For $t<1$ the required nonrarity at $t$ forces the $B$ chord to equal $t$, hence angle separation $\pm\pi/3$. Fixed cosets force $2v=2w$; interchanged cosets force reflection swapping the $U$ angles, whose resulting difference has zero cosine by the stated identity. Neither is possible.
+
+Without the center, $b\ge a-2$ and $b\ge2$. If two distinct $B$ angles project equally, disjoint translates of size $a$ exhaust $\Omega$. Every other translate has the same projected image by cardinality; its finite projected set cannot have a nonzero period. All translates would then be disjoint, giving $ab\le2a\le a+b$, impossible here. Thus progression equality applies on both lists in the surviving parities. For $b=a-2$ both the mixed and first-shell chords exhaust all lengths, contradicting uniqueness at the diameter. Equal sizes and $|D|=2a$ force two angular representatives for each mixed distance, also impossible.
+
+For $|D|=2a-1$ in equal sizes, the integer interval model is valid inside one coset because the stride has infinite order and $D$ meets $-D$. The symmetric interval pairs all off-center weights and leaves central weight $a$. If shifted by one, index the union by $0,\dots,2a-1$ with the first interval starting at zero. Negation pairs indices $1$ and $2a-2$, giving $2+1=3$ mixed pairs. This length cannot be the diameter. The two shells must each contribute $a-1$ more, uniquely forcing the index-one chord on both, impossible for $t\ne1$.
+
+## 3. Fold and independent residual elimination
+
+In the uncentered odd case the two matched sorted lists omit one element apiece; equality of source and image rank is impossible since $t\ne1$. Monotone scaling therefore moves every rank by exactly one in the direction of scaling. The larger-over-smaller ratio is constant and the induced minor-angle map has derivative strictly above one, so successive angular differences strictly increase. The full signed orbit has exactly one representative for each nonzero pair in $(0,\pi)$, with no fixed antipode; adjacent angles there genuinely determine consecutive circular gaps. Translation by the step preserves each directed gap except the two at the departing endpoint and at most one covering the returning point. Iteration reaches one of those exceptions by strictly increasing integer indices. This verifies the three-gap argument independently of its citation, also consistent with [van Ravenstein, 1988, p. 360](https://doi.org/10.1017/S1446788700031062). Thus $2\le m\le4$.
+
+The even-length symmetric interval has midpoint 0 or $\pi$ modulo $2\pi$; changing the real lift of $\theta$ by $2\pi$ only changes the midpoint convention. The two mixed values are distinct by infinite order. I checked the sign in $\chi=F_j-F_i$ from their difference $(2-z)\chi$. The first scaled chord has image $\ell\ne1$, and the remaining products account for every other scaled chord, with no assumptions about their sorted indices. Hence $m(m-1)^2=2,12,36$ are exhaustive. All common roots in the packet's certificate imply either $e^{3i\theta}=1$ or $e^{5i\theta}=1$.
+
+**Independent checker.** Set $q=e^{i\theta/2}$. Chord squares are the Laurent polynomials $D_j=2-q^{2j}-q^{-2j}$. The signed scaled radius absorbing the midpoint convention is
+\[
+       T=\pm\sum_{v=0}^{\ell-1} q^{2(\ell-1-2v)},
+\]
+by the ratio of sines. Use both signs and directly impose $1+T^2-T(q^r+q^{-r})=D_k$ for $(r,k)=(1,i),(3,j)$, together with the other scaled chord products. This uses no Chebyshev recurrence and no squaring of a sign variable. The companion independent.py computes the gcd in $\mathbb Q[q,q^{-1}]$ by integer leading-term cancellation, normalizing by nonzero scalars and powers of $q$, both units. Each remainder step decreases degree, and replacing the dividend by this combination preserves the gcd with the divisor up to a unit. All 100 signed choices give divisors of $(q^{30}-1)^2$, hence only torsion. Run `python3 -IB independent.py` and compare with independent.out. This is a separate finite certificate, not a test of approximate roots.
