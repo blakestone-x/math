@@ -1,0 +1,3 @@
+# Proof batch 1806: A quintic singularity at seven distinct pressures
+
+[The theorem](../Square-Partitions/quintic-planar-flower-pressure-singularity-1806/theorem.md) gives a strictly stable equilibrium with seven positive distinct pressures arbitrarily near every equal-pressure reference flower, at which the pressure map has a quintic local normal form and is not injective on any neighborhood. This differs from the five regular branches in 1798: it does not claim five local preimages of the singular pressure value itself. The construction was independently audited; it does not address global minimization or fixed-area uniqueness.
