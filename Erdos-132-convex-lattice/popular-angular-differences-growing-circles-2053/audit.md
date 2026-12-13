@@ -1,0 +1,18 @@
+# Independent transfer review: growing concentric shells
+
+**PASS** for the stated $k\to\infty$, $k^7=o(n)$ extension, with 1978 §1 and 1815 §§3–6 as inputs. Exact SHA-256:
+
+```
+b359b41b27b7d8de9e8bb3200c2c6f7b9c8ca110147027bde78a24ce99d5b7e4  theorem.md
+30005ba7984e9a3ab3709c668afc4ac16d303439ea8e36860139b3a4796ea6bb  verify.py
+47ff21a30978a5964c9823a51af000e0245f5435b4da06a97100f256b5655a44  replay.txt
+67272b0535d2a2b91c26925b7965fc5850bc704bbc8a1551240b46ba678d7858  concatenated
+```
+
+* 1978 §1 gives the drawing estimate **before** any common size cap. Its independent half-open partitions on point and shift first coordinates suffice to preclude exceptional antipodal coincidences, giving the absolute (4), including empty or sparse sets. For different labels, each ordered realization collision is an incidence of the two Cartesian products, with signs as stated, and vice versa. Shared shell indices and diagonals do not identify different ordered realizations within that product. Enlarging the sums to independent indices gives the first term of (5) from $(\sum_i m_i^{2/3})^4$, and $O(k^2N^2)$ for the linear terms.
+* For fixed value and label there are at most two low-frequency residues, so the diagonal contributes at most $2\tau S$, not a constraint on high residues. Squaring total low mass by Cauchy and setting $N=k^7\eta^{-6}$ gives normalized costs $\eta$ and $\eta^3/k^2$. Allowing both orientations counts at most double. The weighted average in the first prefix with mass at least $\delta N$ needs only that lower bound, while the mass **strictly** below the chosen shell size is bounded by the previous prefix even with ties or overshoot. A discarded target on a retained shell consumes more than half a row of low pairs. This proves (8), without trimming any possible pins.
+* For each retained target and pin, the intermediary shifts have distinct incidence data indexed by their intermediary site. Each common value fixes a selected pair of targets, and an incidence determines the value, giving $m_h^2/4$ without multiplicity loss. For each target shell at most $2k$ lists enter the sum. Using (9), the nonlinear term of (11) is $O(k^{10/3}N^{2/3}\eta^{-4/3})$ and the linear terms are $O(k^4\eta^{-2})$. Normalized by $kN$ these are $\eta^{2/3}$ and $\eta^4/k^4$, independent of the chosen shell size.
+* The symmetric excess identity (12) counts self-labels once. A small row forces almost all retained populations close to $M$. The two-list bound applies to every pair of **original** pins, in both orientations, so the full difference sets are squeezed between the two trimmed sets in both directions. With more than half of the retained starts available for each element, the common finite difference set is closed under subtraction. Ordered-pair counting gives $H\sim M$; cosine injectivity on a coset disjoint from its negative forces the two aligned choices. This restores complete shells, not merely an approximate subset, as required by 1815 (8).
+* I checked the transfer against 1815 §§3–6. Its torsion argument is size-independent; its signed-coset selection uses $O(k^4)=o(kn)$ first and then $o(n)$. The stronger absorption $k^4=o(H)$ holds since $k^5=o(n)$. These suffice for the bounded exception count, converse, both coefficient thresholds and the minimizer bounds, including the optional center. The old threshold examples are in the new range. No optimality for the exponent $7$ follows.
+
+Cold `python3 -IB verify.py` matched exactly across 108 cases, 4,194 incidence checks and 5,034 popular-shift injections, including overshooting quantiles, empty and partially retained targets and full-pin sensitivity. These diagnostics do not replace the asymptotic proof or the imported torsion bound.
