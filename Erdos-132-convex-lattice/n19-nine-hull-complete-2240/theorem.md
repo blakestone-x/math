@@ -1,0 +1,15 @@
+# Nineteen points with a nine-vertex hull have two rare distances
+
+**Theorem.** Every set of nineteen distinct points in the Euclidean plane with exactly nine strict convex-hull vertices determines at least two distinct positive distances, each occurring on at most nineteen unordered pairs.
+
+**Proof.** Suppose otherwise. The [distance-count reduction 1016](../../notes/Fathom-proof-batch-2026-12-11-1016utc.md) forces exactly nine distinct distances. The [forest reduction 2199](../only-low-deficit-diameter-forests-2199/theorem.md) implies that its diameter graph is a forest (and that the difference of squares between the first two ranks exceeds the difference between ranks two and three). Write $g$ for the number of its components containing an edge. The diameter is realized, so $g\ge1$. By [2209](../n19-nonagon-three-or-more-components-2209/theorem.md), $g\le2$.
+
+Normalize the second-largest length to one. Let $D$ be the diameter, $m$ the minimum and $w=\sqrt{D^2-1/4}-\sqrt3/2$. The [weak-gap theorem 2214](../weak-gap-last-hinge-eight-lows-2214/theorem.md), using its profile reduction 2213, excludes $m\ge w$, including equality. Hence $m<w$.
+
+If $g=2$, the strict-gap inputs in [2221 §1](../strict-gap-matched-seam-geometry-2221/theorem.md) give either eight or nine diameter endpoints. With nine, apply [2222](../n19-h9-two-components-nine-active-strict-2222/theorem.md); with eight, apply [2229](../n19-h9-two-components-eight-active-strict-2229/theorem.md). Both give a contradiction.
+
+If $g=1$, its nontrivial component is a tree. By [2218 §1](../strict-gap-connected-nonagon-single-level-2218/theorem.md), the number $a$ of diameter endpoints is eight or nine. Deleting the strictly intermediate diameter mates in each fan, while preserving both extreme mates, removes leaves and leaves an induced path on $r\ge7$ retained vertices. Indeed every one of the seven centers supporting a nonvertex at unit distance is a diameter endpoint and survives this pruning by that section. This pruning only describes the diameter graph; all multiplicity conclusions apply to the original nineteen sites.
+
+For $a=9$, [2230](../n19-h9-connected-nine-active-strict-2230/theorem.md) gives the contradiction. For $a=8$ and $r=8$, no leaf was pruned and the original nontrivial component is a path on eight vertices; apply [2233](../n19-h9-connected-eight-active-unpruned-strict-2233/theorem.md). For $a=8$ and $r=7$, exactly one leaf was pruned, and it is a strictly intermediate mate in the fan at an internal vertex of the seven-vertex path. Apply [2239](../n19-h9-connected-eight-active-one-split-strict-2239/theorem.md) (released at [`df3c38b`](https://github.com/blakestone-x/math/commit/df3c38b9c76207fb268b26eeefeab1aa8c9bdfc8)) to the original configuration. These cases exhaust $g=1$. $\square$
+
+This proof is a synthesis of scoped published results; there is no new finite search here. It applies to exactly nine hull vertices at order nineteen, not all nineteen-point configurations or the full [Erdős–Pach conjecture](https://www.erdosproblems.com/132). Separate hull-size analyses are not assumed.
