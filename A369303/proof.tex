@@ -1,0 +1,260 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,fancyhdr,xcolor,booktabs}
+\usepackage[margin=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Fixed points of Shannon's comma-transform sequence}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace OEIS A369303}
+\fancyhead[R]{\color{ink}\small 12 December 2026}
+\fancyfoot[L]{\color{ink}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{4pt}}
+\newcommand{\lead}{\operatorname{lead}}
+\newcommand{\N}{\mathbb{N}}
+\raggedbottom
+\begin{document}
+\titleline{Fixed points of Shannon's comma-transform sequence}
+
+Scott R. Shannon's \href{https://oeis.org/A369303}{OEIS A369303} starts with
+$a(1)=1$, $a(2)=2$. At step $n\ge3$, form the number
+\[
+ 10\big(a(n-2)\bmod 10\big)+\lead_{10}\big(a(n-1)\big).
+\]
+The next term is the least unused positive integer containing the decimal
+digits of this number as a consecutive string. Here $\lead_{10}$ is the
+first digit. Thus $210,120$ request the single digit $1$, and $a(10)=10$.
+This convention agrees with the \href{https://oeis.org/A367360}{comma transform}
+and the \href{https://github.com/oeis/oeisdata/blob/main/seq/A369/A369303.seq}{published data}.
+
+Shannon lists eleven fixed points through $7052$ and suggests there are
+infinitely many. \textbf{There are.} In fact almost every index with
+leading digit $9$ is fixed, with a sharp estimate for the exceptions.
+
+\sub{The decimal result}
+For $T=10^k$ let $D_k$ count the indices $9T\le n<10T$ with $a(n)\ne n$.
+Then
+\[
+ \boxed{\displaystyle D_k=\Theta\!\left(\left(\frac{9+\sqrt{117}}2\right)^k\right).}
+\]
+More than $90\%$ of this block is fixed for every $k\ge1458$.
+The threshold is sufficient and very conservative. For perspective,
+direct generation gives no fixed points in either of the blocks with
+$k=4$ and $k=5$.
+
+If $A(N)=\#\{n\le N:a(n)=n\}$, this gives
+\[
+ \liminf_{N\to\infty}\frac{A(N)}N\ge\frac1{81},\qquad
+ \limsup_{N\to\infty}\frac{A(N)}N\ge\frac19.
+\]
+Indeed, the counts from the completed blocks before $9T$ sum to
+$T/9+o(T)$. Inside the next block we add $N-9T+1$ up to $o(T)$
+exceptions. The resulting lower bound on the proportion increases
+through that block and decreases until the following one.
+These are lower bounds on global densities. We leave the contribution
+of leading digits $1$ through $8$ open.
+
+\sub{Scope and antecedents}
+Olivier Roland and Codex's
+\href{https://github.com/lefttosolve2/open-math-agents/issues/91639}{earlier proof}
+uses digit avoidance and leading-digit blocks to prove the permutation
+conjecture. Their \href{https://github.com/lefttosolve2/open-math-agents/pull/94648}{Lean contribution}
+also checks the finite list through $7052$. Their written account explicitly
+leaves infinitely many fixed points as a separate question.
+
+We use the same basic counting ideas. The extra step is to control
+\emph{runs of consecutive records}. Any gap surviving the earlier
+blocks must contain a $9$. A long run of consecutive records in the last
+block then forces a request for the single digit $9$, which must fill a
+gap if one remains. This turns sparse gaps into an estimate for exact equality.
+
+\newpage
+\titleline{Counting skipped values and irregular steps}
+
+\textbf{General setting.}
+Fix an integer $b\ge2$, write $B=b-1$, and start with any $s\ge2$
+distinct positive integers in any order. For $n>s$ request the ordinary
+base-$b$ representation of
+$b(a(n-2)\bmod b)+\lead_b(a(n-1))$.
+Choose the least unused positive integer containing this word.
+Every request has infinitely many candidates by appending digits.
+Set $T=b^k$ and
+\[
+ \lambda=\frac{B+\sqrt{B^2+4B}}2,\qquad
+ D_k=\#\{BT\le n<bT:a(n)\ne n\}.
+\]
+We prove $D_k=\Theta(\lambda^k)$ for each fixed base and seed.
+Since $B<\lambda<b$, the exceptional proportion tends to zero.
+
+\sub{How many values can be skipped?}
+A request is either a nonzero digit $d$ or a pair $rd$ of nonzero digits.
+Call a value universal if its representation contains every request.
+Among all length-$m$ words, including strings with initial zeros, let
+$f_m$ count words avoiding $dd$, and $g_m$ words avoiding $rd$ for $r\ne d$.
+Use the following recurrences, ignoring $g$ when $b=2$:
+\[
+ \begin{aligned}
+ f_0=g_0&=1,& f_1=g_1&=b,\\
+ f_m&=B(f_{m-1}+f_{m-2}),&
+ g_m&=b g_{m-1}-g_{m-2}\qquad(m\ge2).
+ \end{aligned}
+\]
+For $f$, an avoiding word ends in a digit other than $d$ or in such
+a digit followed by $d$. For $g$, appending one digit to an avoiding
+prefix creates a forbidden ending precisely by extending an avoiding
+word of length $m-2$ by $rd$. The new $r$ cannot complete $rd$.
+
+The first recurrence gives $f_m=\Theta(\lambda^m)$ by bounding
+$f_m/\lambda^m$ between the first two ratios using $\lambda^2=B(\lambda+1)$. For $g$ when $b\ge3$,
+the larger root of $x^2-bx+1$ is less than $\lambda$ since
+$\lambda>b/2$ and $\lambda^2-b\lambda+1=b-\lambda>0$.
+With $m=k+2$, a union bound for nonuniversal values below $b^2T$ is
+\[
+ F=B f_m+B(B-1)g_m+B^{m+1}.
+\]
+Padding with initial zeros creates no request. The last term counts
+the single-digit omissions with multiplicity.
+
+\sub{Records}
+Write $R_n=\max_{i\le n}a(i)$, and call missing positive values below
+$R_n$ holes. There are $H_n=R_n-n$ of them. Put $M=H_s+F$ and take
+$k$ large enough that $s<T$ and $bT+M<b^2T$. For $s\le n<bT$,
+\[
+                   n\le R_n\le n+M.
+\]
+Indeed $R_s=s+H_s$, and at every later step at least $n$ of the first
+$n+M$ integers contain the requested word. At most $n-1$ have been used.
+
+When a new record skips values, each new hole is nonuniversal by
+minimality. A value can be skipped only once. Hence the total number
+of initial and newly created holes is at most $M$. A step after the seed
+is \emph{regular} if $a(n)=R_{n-1}+1$. Every other step either creates
+at least one hole or fills one. There are at most $2M$ such irregular steps.
+
+\newpage
+\titleline{Why almost every index beginning with $B$ is fixed}
+
+\sub{One-digit requests on consecutive records}
+In any run of $b+2$ regular steps whose outputs all have leading digit $d$,
+one of the first $b$ outputs ends in zero. Two steps later the request is
+the single digit $d$. If an unused value below the current record contains
+$d$, this request cannot produce a new record.
+
+Set
+\[
+  L=1+M+(b+2)(2M+1).
+\]
+Since $L=O(\lambda^k)=o(T)$, we can require $L<T/b$.
+Any interval of $(b+2)(2M+1)$ steps after the seed and before $bT$
+contains $b+2$ consecutive regular steps, by splitting it into $2M+1$
+disjoint intervals of size $b+2$.
+
+\sub{Clearing earlier blocks}
+For $1\le d<B$, put $u=(d+1)T-L$. We claim that every $x\le u$
+containing $d$ has appeared by step $(d+1)T-1$.
+Otherwise consider the steps
+\[
+                 u+1\le n\le(d+1)T-1-M.
+\]
+There are exactly $(b+2)(2M+1)$ steps here. At a regular step the
+output is $R_n\in[n,n+M]$, so its leading digit is $d$. A run of
+$b+2$ regular steps therefore requests the digit $d$ while $x$ is
+available. The chosen value must be at most $x\le u<n$, contradicting
+regularity. This proves the claim.
+
+Consequently, by time $BT-1$ \textbf{every unused positive integer below
+$BT$ contains $B$}. To see this, take its leading digit $d$. If $d=B$
+we are done. Otherwise the claim forces it into the last $L$ positions
+before $(d+1)T$, since a number below $BT$ with leading digit $d<B$
+is less than $(d+1)T$. These positions have second digit $B$ because
+$L<T/b$. This also handles shorter representations. In base two
+every positive integer already contains $B=1$.
+
+\sub{From few holes to many fixed points}
+Consider $BT\le n\le bT-1-M$. Every record here is below $bT$.
+Every hole contains $B$, either from the preceding argument or from
+its leading digit. Split this interval into regular runs, separated by
+at most $2M$ irregular steps.
+
+On a regular run $H_n$ is constant. If it vanishes, $a(n)=R_n=n$
+throughout. If it is positive, all the records in the run have leading
+digit $B$, and the run has at most $b+1$ steps by the one-digit argument.
+A longer run would request $B$ with an earlier hole still available.
+In particular, even counting every irregular step and the final $M$
+positions as exceptions, we obtain
+\[
+ D_k\le M+2M+(b+1)(2M+1)=L-2.
+\]
+The same bound holds if we count all steps in the last block except
+regular steps with $H_n=0$. This stronger version gives long intervals
+of consecutive fixed points on the next page.
+
+\newpage
+\titleline{Matching obstruction and explicit fixed intervals}
+
+\sub{Why the exponent is sharp}
+For $k\ge3$ consider the base-$b$ numerals
+\[
+                     B\,0\,w\,0\,1
+\]
+where $w$ is a word of length $k-3$ avoiding $BB$ and is not all zeros.
+Each represents an integer $n\ge BT+2$ in the last block, and the
+whole numeral avoids $BB$. For sufficiently large $k$ these indices
+are past the seed. If $n-2$ and $n-1$ are both fixed, the former ends
+in $B$ and the latter begins with $B$. Thus $n$ requests $BB$ and
+cannot be fixed. These triples are disjoint since their right endpoints
+are all $1\bmod b^2$ and $b^2\ge4$. Consequently
+\[
+          D_k\ge f_{k-3}-1=\Theta(\lambda^k).
+\]
+This proves the lower bound, including for $b=2$.
+
+\sub{Whole intervals of consecutive fixed points}
+Choose a fixed prefix $P$ starting with $B$ that contains every pair
+$rB$ for $1\le r\le B$. All sufficiently long numerals with that
+prefix in a given length form an interval $[P b^j,(P+1)b^j)$ in the
+last block. Its length is a fixed positive fraction of $T$.
+By the stronger upper bound, one of its first $L$ positions is a regular
+step with $H_n=0$. At that point $a(n)=n$ and every integer through $n$
+has appeared. The next request ends in $B$ and is present in $n+1$
+whenever it is still in this interval. Induction fixes the entire
+remaining interval. For example, take the decimal prefix
+$P=919293949596979899$. For every sufficiently large $j$,
+\[
+           a(n)=n\quad\text{if}\quad
+           (P+\tfrac12)10^j\le n<(P+1)10^j .
+\]
+
+\sub{Exact checks and limits}
+For the decimal seeds $1,2$ the first $k$ with $s<T$, $bT+M<b^2T$
+and $bL<T$ is $1458$, by the integer recurrences on page two. These
+conditions persist because one-digit extension increases each word count
+by a factor of at most $b$. Thus $M$ and $L$ also grow by at most that factor.
+It follows that $D_k<T/10$ from then on. The asymptotic result does not require
+this finite calculation.
+
+The accompanying \texttt{verify.py} uses exact integer arithmetic.
+An arithmetic search and an independent word search agree through
+$10{,}000$ decimal terms and reproduce the displayed OEIS prefix
+and fixed points through $7052$. Some direct counts are below.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Base $b$ & $k$ & Last block size & Fixed indices & Obstructing triples\\
+\midrule
+2 & 16 & 65,536 & 62,575 & 609\\
+3 & 9 & 19,683 & 4,546 & 447\\
+10 & 3 & 1,000 & 1 & 0\\
+10 & 4 & 10,000 & 0 & 9\\
+10 & 5 & 100,000 & 0 & 98\\
+\bottomrule
+\end{tabular}
+\end{center}
+The computations are diagnostics. External review and priority
+confirmation for the infinite fixed-point result remain pending.
+\end{document}

@@ -1,0 +1,304 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Ultra-log-concavity for 321-avoiding lattice words},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Enumerative combinatorics}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+\newcommand{\shankar}{\href{https://arxiv.org/html/2608.30002v2}{Shankar}}
+\newcommand{\ee}{\mathrm{e}}
+
+\newcommand{\ct}{\operatorname{CT}}
+\newcommand{\sch}{\href{https://research.luminaryoddities.org/LO-2026-0306/v/3}{Schubr}}
+\begin{document}
+
+\sect{Three-row lattice words}{A binomial normalization for descent counts}
+
+Write $q_{k,j}$ for the number of words with $k$ copies each of $1,2,3$
+that have prefix counts $\#1\ge\#2\ge\#3$, avoid the subsequence $321$
+and have exactly $j$ adjacent strict descents. Take $k\ge1$.
+\shankar's Conjecture 9.3 asks for log-concavity in $j$.
+\sch's third edition already reports strict log-concavity for
+every sufficiently large $k$. We study a stronger inequality.
+
+\boxtext{\lead{Theorem}Put $D=\lfloor 3k/2\rfloor-1$, $r=3k-2j-2$,
+$p=2j/(3k)$ and $m=kp(1-p)$. The sequence
+$q_{k,j}/\binom{D}{j}$ is strictly log-concave at every
+$1\le j<D$ satisfying at least one of
+\[
+ \begin{gathered}
+   m\ge10^{40},\qquad k\ge32\min(j,r)^3,\\
+   k\le164,\qquad j\le34,\qquad r\le31.
+ \end{gathered}
+\]
+In particular every row $k\ge10^{124}$ is strictly ultra-log-concave.}
+
+The cutoff leaves an impractically large finite gap. The unrestricted
+conjecture remains open here. We use the upper-edge leading convolution
+described by \sch\ and give the arguments for the stronger normalization
+in detail. We make no priority claim.
+
+\sub{1. Mark the descending pairs}
+Descents are disjoint since $321$ is forbidden. Their types appear as
+$21$, then $31$, then $32$, with any block possibly empty.
+The first and last letters remain unpaired, so $2j\le 3k-2$.
+The coefficient at $j=0$ equals one. Separate the words with
+all ones before all threes, i.e., with no $31$ descent. Indeed if a three
+precedes the last one, no two may intervene. Write $B_{k,j}$ for this
+separated count. For fixed $j$ it is a polynomial in $k$ of degree at
+most $2j$, and
+\[
+ B_{k,j}\le \binom{2k}j\binom kj.
+\]
+For the bound take the indices of the twos used in descents and the
+indices of the paired ones or threes, with the latter two lists tagged by
+letter. These determine the descending pairs. Between pairs the sorted
+letters are forced by the marked indices and separation, with the
+unpaired twos going in their index gaps.
+
+For polynomiality the
+\href{https://github.com/blakestone-x/math/blob/main/Shankar-lattice-words/real-roots.pdf}{companion ballot convolution},
+equation (2), gives
+\[
+ B_{k,j}=\binom{2k}j\binom kj-2\binom{2k-1}{j-1}\binom{k+1}{j+1}
+       +\binom{2k-2}{j-2}\binom{k+2}{j+2},
+\]
+with negative lower indices read as zero.
+
+\newpage
+\sect{A positive sum}{Two ballot words and a middle shuffle}
+
+Suppose there are $b\ge1$ descents of type $31$. Cut at the first
+three and last one. In the left prefix put $x$ for its twos and $n$ for
+its ones. Reverse the right suffix and swap the alphabet order
+($1\leftrightarrow3$), obtaining a second binary prefix with $y=k-x$ twos.
+Both are ballot words. The middle is a shuffle of threes and ones,
+starting with three and ending with one. These conditions suffice,
+since the two ballot constraints in the middle are tightest at opposite ends.
+Here $1\le x\le k-1$.
+
+With $a$ descents, the binary prefix count is
+$\binom{n-1}a\binom xa-\binom{n-1}{a-1}\binom x{a+1}$
+by the ordinary ballot reflection on the two increasing lists of counts
+at descents, as in the companion proof. The contribution of the middle
+ones is $\binom{k-n-1}{b-1}$, from splitting into positive runs.
+Sum over $x\le n\le k-b$.
+Split the $a$ chosen positions in $[1,n-1]$ at $x-1$.
+Vandermonde's identity
+$\sum_{n=x}^{k-b}\binom{n-x}d\binom{k-n-1}{b-1}
+=\binom{y}{d+b}$
+gives the left factor
+\[
+ \sum_{i=0}^a f(x,a,i)\binom{y}{a-i+b},\qquad
+ f(x,a,i)=\binom xa\binom{x-1}i-\binom x{a+1}\binom{x-1}{i-1}.
+\]
+Use the same construction for the other factor, exchanging $x,y$.
+The two factors multiply, with $a+b+a'=j$.
+As polynomials in $x,y$ their product has degree at most $2j$.
+The endpoint terms vanish by the free binomials, so summing over
+$x=0,\ldots,k$ proves $\deg_k q_{k,j}\le 2j+1$ for $k\ge1$.
+
+\lead{Six binomials}
+Put $\alpha=a-i$. Pascal's identity gives
+\[
+ f(x,a,i)=\binom xi\left(\frac{\alpha}x\binom xa+
+                           \frac{\alpha+1}x\binom x{a+1}\right).
+\]
+Select either term by $\epsilon\in\{0,1\}$ and the other side's term by
+$\delta\in\{0,1\}$. Set $u=\alpha+\epsilon$, $v=a'-i'+\delta$.
+Then $q_{k,j}-B_{k,j}$ is the sum of
+\[
+ \frac{uv}{xy}\prod_{\ell=1}^6\binom{N_\ell}{e_\ell},\quad
+ N=(x,x,x,y,y,y),\quad
+ e=(i,i+u,b+v-\delta,\ i',i'+v,b+u-\epsilon),                 \tag{1}
+\]
+over $i,i'\ge0$, $x+y=k$, $x,y,u,v,b\ge1$ and
+$b=j-i-i'-u-v+\epsilon+\delta$. For $k\ge4$ take $x=\lfloor k/2\rfloor$, $u=v=1$. With $\epsilon=\delta=1$,
+varying $i,i',b$ fills $1\le j\le D-1$. With $\epsilon=\delta=0$ take
+$i=x-1$, $i'=y-1$, $b=x-1$ for $j=D$. Smaller rows are direct.
+
+\newpage
+\input{central.tex}
+\newpage
+\input{upper.tex}
+\newpage
+\sect{The lower edge}{Two marked meanders}
+
+Fix $n=j\ge1$. Write $c_n=[k^{2n+1}]q_{k,n}$ and $c_0=0$.
+The leading term of $f(x,a,i)$ has coefficient
+$\big(\binom{a+i}i-\binom{a+i}{i-1}\big)/(a+i)!$ in degree $a+i$.
+Set $h=b+\alpha+\beta$, with $\alpha=a-i$ and $\beta=a'-i'$.
+The left factor, pairing $f$ with the size-$x$ free binomial, has
+degree $2i+h$ and leading coefficient $M(i,h,\alpha)/(2i+h)!$, where
+\[
+ M(i,h,\alpha)=\binom{2i+h}{h-\alpha}
+    \left(\binom{2i+\alpha}i-\binom{2i+\alpha}{i-1}\right).
+\]
+The right factor is analogous. Integrating the leading powers over
+$x/k\in[0,1]$ gives the factorial quotient by the beta integral. Hence
+\[
+ (2n+1)!\,c_n=a_n-d_n,\qquad a_n=
+ \sum_{i+i'+h=n}\sum_{0\le\alpha,\beta\le h}
+ M(i,h,\alpha)M(i',h,\beta),
+\]
+where $d_n$ is the part with $\alpha+\beta\ge h$. All outer indices
+are nonnegative. The same formulas give $a_0=d_0=1$.
+
+\lead{Generating functions}
+$M$ counts nonnegative up/down paths ending at $\alpha$ with $i$
+down steps and $h-\alpha$ free horizontal steps. Use
+$E(z,u)=1+uE+zE^2$ for excursions by horizontal and down steps.
+Splitting at the last up step from each level below the endpoint
+gives $E^{\alpha+1}$ for paths ending at $\alpha$.
+Thus $M$ is $[z^i u^{h-\alpha}]E^{\alpha+1}$.
+With $J(z,u)=E/(1-uE)$ we obtain
+\[
+ a(z)=\sum a_n z^n=\ct_u J(z,u)J(z,z/u).
+\]
+
+For the removed terms put $s=\alpha+\beta-h\ge0$ and sum over the
+independent $\alpha-s,\beta-s\ge0$ and $s$. With $E_u=E(z,u)$ this gives
+\[
+ \sum d_nz^n=\ct_{u,v}\frac{E_u E_v}
+ {(1-z E_u E_v)(1-z E_u/v)(1-z E_v/u)}.
+\]
+For small $z$ take residues on two fixed small circles. First set $u=zE_v$
+at the only inner pole, then $v=zE(z,zE_v)$. Both roots near zero are
+$u=v=t$ with $t=z/(1-2t)$ by uniqueness. The second residue divides by
+$1-(z\,\partial_u E(z,t))^2=1-(t/(1-3t))^2$.
+Thus the answer is $(1-3t)/((1-2t)^2(1-4t))$.
+Writing $s=\sqrt{1-8z}$ gives $1/s-1/(1+s)+2/(1+s)^2$, so the binomial
+expansion yields $d_n=2^n\binom{2n}{n}(1+3n/(2(n+1)(n+2)))$.
+
+\newpage
+\sect{An exact recurrence}{A certificate by differentiation}
+
+Here we justify the recurrence used on the next two pages.
+All arrays in \texttt{operator\_data.py}, \texttt{minrec.py} and \texttt{rec.py}
+list coefficients in ascending order. The arithmetic described here
+is performed by \texttt{certify.py}. Put
+\[
+ A=(1-u)^2-4z,\ B=(u-z)^2-4zu^2,\ C=u-2u^2-z,\ D'=u-u^2-2z .
+\]
+For this page only write $D$ for $D'$. Rationalizing $J$ gives
+\[
+ 4z\,a(z)=\ct_u\,u(3u-1+\sqrt A)(3z-u+\sqrt B)/(CD).
+\]
+Use a fixed small circle in $u$, $|z|$ sufficiently small, and branches
+$1-u,u$ at $z=0$. Put $\theta=z\partial_z$ and
+$\mathcal L=\sum_{j=0}^6R_j(z)\theta^j$ with the supplied degree-15 rows.
+
+For $e,f\in\{0,1\}$ put $T=A^eB^f$, $H=CDT$,
+$U_0=u(3u-1)^{1-e}(3z-u)^{1-f}$. Define $U_j$ by
+$\theta^j(U_0\sqrt T/(CD))=U_j\sqrt T/(2^j CD H^j)$, using direct
+differentiation. Set $Y=T\sum_j 2^{6-j}R_jU_j H^{6-j}$. We verify that
+for each radical pair there exists $W\in\mathbb Q(z)[u]$ satisfying
+\[
+ 2uH W_u+u(CDT_u-12H_u)W=Y.
+\]
+Then $\mathcal L(U_0\sqrt T/(CD))=u\partial_u(W\sqrt T/H^6)/32$
+and its constant term vanishes. Hence $\mathcal L(z a(z))=0$.
+
+\lead{Why finitely many evaluations suffice}
+Use $\deg_u W\le m=6\deg_u H\le48$. Columns $1,\dots,m$ pivot on
+rows $1,\dots,m$ with diagonal $2jH(0,z)$ (constant term in $u$).
+The checker removes them and verifies consistency at $z=2,\ldots,301$.
+Coefficient columns have $z$-degree at most 5, and $Y$ at most 49.
+All augmented minors have degree at most $49+49\cdot5=294$.
+If column zero ever adds rank the generic rank is $m+1$ and all
+larger minors vanish. Otherwise all augmented minors of size $m+1$
+vanish. This proves consistency over the rational function field.
+
+\lead{Passage to the recurrence}
+Define $L_i(t)=\sum_j [z^i]R_j(z)t^j$. The coefficient of $a_n$ at
+$z^{n+1}$ is $L_0(n+1)=-15n(n-1)(n-2)(n+1)^2(2n+1)$,
+so three initial terms determine the series.
+The auxiliary recurrence $\sum_{i=0}^5 Q_i(n)a_{n+i}=0$ has $Q_5(n)>0$
+for $n\ge0$. The checker verifies agreement through index 14 and reduces
+both $\sum_{i=0}^{15}L_i(n+16-i)a_{n+15-i}$ and
+$\sum_{i=0}^6 P_i(n)a_{n+i}$ to zero using this recurrence.
+After clearing at most eleven degree-nine denominators the coefficients
+have degree at most $6+11\cdot9=105$. Testing $n=0,\ldots,109$ suffices.
+Thus the auxiliary solution obeys the differential equation and equals
+$a_n$, and the asserted order-six recurrence follows.
+
+\newpage
+\input{ratio.tex}
+
+
+\newpage
+\input{bands.tex}
+\newpage
+\sect{Exact edge checks}{Fixed positions for every multiplicity}
+
+\sub{The first 34 interior positions}
+The normalized inequality at $j$ follows from the stronger sign
+\[
+ T_j(k)=j(3k-3-2j)q_{k,j}^2-
+     (j+1)(3k-1-2j)q_{k,j-1}q_{k,j+1}>0 ,
+\]
+since $(3k-3)/2\le D$. This polynomial has degree at most $4j+3$.
+The least $k$ with $j<D$ is $s=\lceil(2j+4)/3\rceil$.
+For $1\le j\le34$, \texttt{edges.py} verifies
+$\Delta^i T_j(s)>0$ for $0\le i\le 4j+3$ by forward differences.
+Expansion in $\binom{k-s}i$ proves the claimed signs at every $k\ge s$.
+The program also checks $T_j(k)>0$ throughout every row through $164$.
+
+\sub{The last 15 interior positions}
+Fix $2\le r\le31$ and let $k=r+6+2a$ with $a\ge0$.
+Write $t=\lfloor r/2\rfloor$. The three counts at offsets $r,r\pm2$
+are polynomial in $a$ by the vacancy representation. Thus
+\[
+  jt q_{k,j}^2-(j+1)(t+1)q_{k,j-1}q_{k,j+1}
+\]
+has degree at most $2r+1$. The checker verifies positive Newton
+coefficients at $a=0$ through this degree. The largest row needed
+is $5r+8\le163$. All smaller admissible $k<r+6$ are covered by
+the direct check. This proves the remaining assertions.
+
+\lead{Independent enumeration}
+At prefix counts $(a,b,c)$ let $F$ count words ending in one,
+$S$ words with no $32$ subsequence and $H$ all $321$-avoiders, by
+descents with variable $X$. Here $F$ also avoids $32$. Give the empty
+word weight one in all three recurrences. Inadmissible states vanish.
+A non-one final letter in $S$ must be three if $c>0$, otherwise two.
+Let $V$ denote $S$ at the state with that letter removed, zero if
+$b=c=0$. Then $S=F+V$, and appending a one gives
+$F(a,b,c)=(F+XV)(a-1,b,c)$. Appending two after a three adds a descent.
+Thus
+\[
+ H=F+H(a,b,c-1)+\mathbf1_{b>c}
+       \big(H(a,b-1,c)+(X-1)H(a,b-1,c-1)\big).
+\]
+Use $q_{k,j}=[X^j]H(k,k,k)$. Packing polynomial coefficients in base
+$2^{5\cdot164+4}$ is exact since there are at most $3^{3\cdot164}$
+words of any relevant length.
+
+{\small\lead{Sources}U.~Shankar,
+\href{https://arxiv.org/html/2608.30002v2\#S9.SS2}{\emph{Avoiding patterns with three distinct
+letters in Canon permutations}}, \S9.
+S.~Schubr, \href{https://research.luminaryoddities.org/LO-2026-0306/v/3}{third edition on descent
+log-concavity for three-letter ballot words}, December 2026.
+See the accompanying README for scope and verification instructions.}
+\end{document}

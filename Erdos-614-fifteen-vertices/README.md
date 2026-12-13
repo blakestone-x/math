@@ -4,6 +4,12 @@
 
 [Six-page manuscript](proof.pdf) · [Editable LaTeX](proof.tex) · [Checks](check.py) · [Expected output](verification.txt) · [Earlier nine-vertex case](../Erdos-614-nine-vertices/README.md)
 
+**[Sharper linear error](linear-error/README.md).** The follow-up proves
+\[
+g(n)\le (n/2)^{6/5}+\frac{11}{20}n+O(n^{4/5}),
+\]
+so Benson's lower construction places the optimal limsup linear coefficient in $[2/5,11/20]$. This remains a one-sided partial result; the exact coefficient is open.
+
 For [Erdős Problem 614](https://www.erdosproblems.com/614), let $g(n)=\binom n2-f(n,13)$. This is the maximum number of edges in a graph with no fifteen vertices inducing minimum degree at least two. The proposed result is
 
 $$

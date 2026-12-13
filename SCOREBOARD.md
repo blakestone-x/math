@@ -2,15 +2,26 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## [Eighth-term reversal, fourth place and fixed points · 12 December 2026](notes/Big-Math-Research-2026-12-12-08.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Greedy $B_h$ eighth term](Greedy-Bh/eighth/README.md) | First decrease through index eight: $\gamma_8(94)>\gamma_8(95)$ by $589{,}904{,}238$. | All 658 comparisons for $2\le k\le8$, 68 two-copy obstructions and damaged-certificate tests reproduced independently. |
+| [Tree total transmission irregularity](Tree-transmission/fourth/README.md) | Exact fourth place for every $n\ge15$; fork rank $(2/\sqrt3)n^{1/4}+O(1)$. | Independent recurrences, 962 tail gaps and all 1,346,024 trees through order 20. |
+| [OEIS A369303 fixed points](A369303/README.md) | Infinitely many; almost every long leading-9 index is fixed. | $D_k=\Theta(((9+\sqrt{117})/2)^k)$ exceptions, independent generator and word-recurrence audit. |
+| [Erdős #614, $k=13$](Erdos-614-fifteen-vertices/linear-error/README.md) | $g(n)\le(n/2)^{6/5}+11n/20+O(n^{4/5})$. | Partial theorem. Limsup linear coefficient remains in $[2/5,11/20]$. |
+| [Erdős #616, rank 31](Erdos-616-rank-31/vertex-201/README.md) | Six points suffice on at most 200 vertices. | Computer-assisted partial theorem; unrestricted value remains six or seven. |
+| [Shankar 9.3](Shankar-lattice-words/log-concavity/README.md) | Strict normalized log-concavity in explicit finite, edge, central and eventual ranges. | Partial theorem; all $k\le164$ and all $k\ge10^{124}$, with a large finite gap remaining. |
+
 ## [Monotonicity disproof and exact classifications · 12 December 2026](notes/Big-Math-Research-2026-12-12-07.md)
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
-| [Greedy (B_h) monotonicity](Greedy-Bh/seventh/README.md) | False at index seven. First decrease is (245\to246), of size (18{,}415{,}540{,}476). | Full decrease classification, direct prefix generator and independent 300-ray audit. |
+| [Greedy $B_h$ monotonicity](Greedy-Bh/seventh/README.md) | False at index seven. First decrease is $245\to246$, of size $18{,}415{,}540{,}476$. | Full decrease classification, direct prefix generator and independent 300-ray audit. |
 | [OEIS A387094](A387094/README.md) | Every positive integer occurs exactly once. | Three implementations reproduce the OEIS table. Hostile review covers the infinite forcing argument. |
-| [Tree total transmission irregularity](Tree-transmission/irregularity/README.md) | Exact second place for (n\ge9) and [third place](Tree-transmission/third/README.md) for (n\ge15). | Two branch recurrences and 81,134-tree census. External review pending. |
+| [Tree total transmission irregularity](Tree-transmission/irregularity/README.md) | Exact second place for $n\ge9$ and [third place](Tree-transmission/third/README.md) for $n\ge15$. | Two branch recurrences and 81,134-tree census. External review pending. |
 | [Li–Li–Yang–Zhang 5.1](Narayana-immanants/README.md) | Proposed proof of all type B Narayana Hankel immanants, with determinant dominance. | Quantum-basis and character audits through order seven. |
-| [Erdős #614, (k=13)](Erdos-614-fifteen-vertices/README.md) | (inom n2-f(n,13)=(n/2)^{6/5}+O(n)). | Fixed-parameter asymptotic only. Optimal linear coefficient remains open. |
+| [Erdős #614, $k=13$](Erdos-614-fifteen-vertices/README.md) | $g(n)=\binom n2-f(n,13)\sim(n/2)^{6/5}$ and $g(n)\le(n/2)^{6/5}+O(n)$. | Fixed-parameter leading asymptotic with one-sided error. Optimal linear coefficient remains open. |
 | [Shankar 9.3 fixed cuts](Shankar-lattice-words/log-concavity/cuts/README.md) | Each cut fiber is ultra-log-concave. | Partial result. The summed conjecture remains open. |
 
 ## [Attainable limits and graph theorems · 12 December 2026](notes/Derangement-limits-and-graph-theorems-2026-12-12.md)

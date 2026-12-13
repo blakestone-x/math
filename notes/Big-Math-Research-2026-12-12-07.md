@@ -61,13 +61,19 @@ The precise source is Li, Li, Yang and Zhang, *Advances in Applied Mathematics* 
 
 ## Erdős #614 at fifteen vertices
 
-Write \(f(n,k)\) for the maximum number of edges in an \(n\)-vertex graph in which every two \(k\)-cycles have the same vertex set. For \(k=13\), the [proposed proof](../Erdos-614-fifteen-vertices/proof.pdf) gives
+For [Erdős Problem 614](https://www.erdosproblems.com/614), let $f(n,13)$ be the minimum number of edges in an $n$-vertex graph in which every fifteen vertices induce maximum degree at least 13. Equivalently,
 
 \[
-\binom n2-f(n,13)=(n/2)^{6/5}+O(n).
+g(n)=\binom n2-f(n,13)
 \]
 
-Benson's generalized-quadrangle construction shows that the linear error has positive limsup coefficient at least \(2/5\). The exact coefficient and exact finite values remain open. An independent reviewer reconstructed an explicit uniform linear constant, checked the path-overlap charging and source reductions, and reproduced all 208 overlap tests. This resolves the leading asymptotic for this fixed parameter, not Erdős #614 for every odd cycle length. See the [verification guide](../Erdos-614-fifteen-vertices/README.md) and [review](../Erdos-614-fifteen-vertices/audit/review.md).
+is the largest number of edges in an $n$-vertex graph with no fifteen vertices inducing minimum degree at least two. The [proposed proof](../Erdos-614-fifteen-vertices/proof.pdf) gives
+
+\[
+g(n)\sim(n/2)^{6/5},\qquad g(n)\le(n/2)^{6/5}+O(n).
+\]
+
+Benson's generalized-hexagon construction shows that the upper error cannot be $o(n)$ and gives limsup linear coefficient at least $2/5$. The exact coefficient and exact finite values remain open. An independent reviewer reconstructed an explicit uniform linear constant, checked the path-overlap charging and source reductions, and reproduced all 208 overlap tests. This resolves the leading asymptotic for this fixed parameter, not Erdős #614 for every $k$. See the [verification guide](../Erdos-614-fifteen-vertices/README.md) and [review](../Erdos-614-fifteen-vertices/audit/review.md).
 
 ## Fixed-cut ultra-log-concavity
 

@@ -6,17 +6,23 @@ The first two targets from the previous queue that now have complete answers in 
 
 [The latest manuscripts](notes/Derangement-limits-and-graph-theorems-2026-12-12.md) give the full interval for Vatter's attainable-values question. The separate characterization of convergence remains open here. A more focused next question asks whether a proper finitely based class with a rational generating function can have a transcendental derangement limit. For graph facets the new [series-parallel argument](Series-parallel-facets/README.md) gives the exact maxima for networks without a $K_4$ minor. The general upper bound would need a way to handle blocks outside that class.
 
+## Checkpoint 08 · strongest unfinished leads
+
+The [eighth greedy term](Greedy-Bh/eighth/README.md) now has its first decrease at $94\to95$; classify all later decreases or determine its eventual quasipolynomial. The [fourth-place tree theorem](Tree-transmission/fourth/README.md) settles the next distinct total-irregularity value for every $n\ge15$ and gives the fork rank. Its sharp next target is the exact first tree outside the path and unit-arm tripod families.
+
+[A369303](A369303/README.md) has infinitely many fixed points and a sharp leading-9 exception exponent; determine the exact global density. For Erdős #614 at $k=13$, close the linear-coefficient interval $[2/5,11/20]$. For Erdős #616 at rank 31, the projected-star computation moves the seven-point barrier to 201 vertices; decide whether a counterexample exists. For Shankar 9.3, combine the explicit edge, central and eventual regimes to close the remaining finite gap.
+
 ## Checkpoint 07 · verified next targets
 
-The [seventh greedy term](Greedy-Bh/seventh/README.md) gives a complete negative answer to monotonicity and a proposed full decrease classification. Continue at index eight without assuming that two copies of a candidate suffice. The [tree ranking](Tree-transmission/third/README.md) now reaches third place. The next exact target is fourth place, comparing a second outward leaf move with the end fork.
+The [seventh greedy term](Greedy-Bh/seventh/README.md) gives a complete negative answer to monotonicity and a proposed full decrease classification. The eighth-term follow-up is now resolved through its first decrease. The [tree ranking](Tree-transmission/third/README.md) reaches third place, and checkpoint 08 classifies fourth place.
 
-[A387094](A387094/README.md) and [Li–Li–Yang–Zhang Conjecture 5.1](Narayana-immanants/README.md) have internally reviewed complete proof proposals. Priority searches and external expert review are now more valuable than another internal rewrite. For Erdős #614 at (k=13), determine the optimal coefficient of the linear error. For Shankar 9.3, the fixed-cut theorem is insufficient because an adjacent-fiber closure inequality fails at (k=8). Seek a direct coupling or a Lorentzian refinement of the sum.
+[A387094](A387094/README.md) and [Li–Li–Yang–Zhang Conjecture 5.1](Narayana-immanants/README.md) have internally reviewed complete proof proposals. Priority searches and external expert review are now more valuable than another internal rewrite. The Erdős #614 and Shankar 9.3 targets have stronger partial results in checkpoint 08 but remain open.
 
 ## Complete questions · 12 December 2026
 
 [Checkpoint 06](notes/Big-Math-Research-2026-12-12-06.md) gives proposed resolutions of Nathanson 15–16, Shankar 9.1, 9.2, 9.4 and 9.5, and four permutation questions. Start from the [sixth-term digits](Greedy-Bh/sixth/digits.txt) to test strict increase of the seventh term as the order changes. Verify multiplicity bounds anew. At three letters the main remaining precise conjecture is Shankar 9.3 on descent log-concavity for the $321$-avoiding class. The negative moment certificate addresses another statistic.
 
-The Eulerian square now has an all-degree proof draft at weight one. Check the transition estimates before extending to other weights. The tree path comparison has prior work. The [second maxima](Tree-transmission/README.md) leave the exact second-largest total transmission irregularity open here.
+The Eulerian square now has an all-degree proof draft at weight one. Check the transition estimates before extending to other weights. The tree path comparison has prior work. The [second-place](Tree-transmission/irregularity/README.md), [third-place](Tree-transmission/third/README.md) and [fourth-place](Tree-transmission/fourth/README.md) classifications now settle the first four distinct total-transmission irregularity values for all sufficiently large orders.
 
 ## Edit-code follow-up · 12 December 2026
 

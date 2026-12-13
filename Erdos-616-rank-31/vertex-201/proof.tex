@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathcal F}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\repo}[2]{\href{https://github.com/blakestone-x/math/blob/main/#1}{#2}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Six points suffice on 200 vertices at rank 31}\\[5pt]
+Blake Stone math project \quad $\cdot$ \quad 12 December 2026\\
+Computer-assisted proof proposal for review
+\end{center}
+
+\textbf{Theorem.} Let $\F$ be a family of $31$-element sets. Suppose every
+nonempty subfamily of at most seven sets whose union has at most $90$
+vertices has a common point. If no six vertices meet every set, then
+$\card{\bigcup\F}\ge201$.
+
+This improves the earlier bound of $199$. The unrestricted value in
+\href{https://www.erdosproblems.com/616}{Erd\H{o}s problem 616} at rank
+$31$ remains six or seven. We use the
+\repo{Erdos-616-rank-31/README.md}{rank-31 certificate} and the
+\repo{Erdos-616-rank-31/forced-34.md}{pivot test} as inputs. The new step
+tracks which points coincide in two projected stars. These coincidences
+dictate extra losses in the exterior count. The two projections at the
+original pair must then agree on every occurrence of type $(4,4)$.
+
+\section*{1. Setup}
+Suppose a counterexample has $N\le200$ vertices. The
+\repo{Erdos-616-rank-26/geometry.md}{minimum-pair argument} gives minimum
+pair intersection seven. For any minimum pair $A,B$ put $P=A\cap B$.
+Choose for each $i\in P$ a companion $C_i$ avoiding $P\setminus\{i\}$.
+It contains $i$ and meets each of $A,B$ in seven points. The sets
+$C_i\setminus(A\cup B)$ are disjoint $18$-sets. These conclusions hold
+for every such choice.
+
+The $A$-projection consists of seven rows $U_i=C_i\cap(A\setminus B)$
+of size six. The $B$-projection is defined in the same way on the same
+seven labels. For distinct labels, the two row intersections have sizes
+$(3,4),(4,3)$ or $(4,4)$ by the certificate. Mark the pair of labels
+in the last case.
+
+Fix $i$ and put $C=C_i$, $T=A\cup B\cup C$. The triple $A,B,C$ has a
+single common point and $\card T=73$. Write $X$ for the six other
+companions at $A,B$. At $A,C$ choose companions with $B$ in the role
+of the central companion, and call the other six $Y$. At $B,C$ use $A$
+and call the other six $Z$. Each group has six disjoint $18$-sets
+outside $T$. Write $R_X,R_Y,R_Z$ for their respective unions.
+For any two groups, for example $X,Y$, put
+\[
+ L_{XY}=108-\card{R_X\cap R_Y}
+       =\sum_{D\in X,\,F\in Y}\bigl(3-\card{(D\cap F)\setminus T}\bigr).
+\]
+Since $R_X\cup R_Y$ is outside $T$, we have $L_{XY}\le N-181\le19$.
+
+\newpage
+\section*{2. The cost of sharing extra points}
+Write $D=C_j\in X$ and let $F\in Y$ be indexed by $w\in U_i$.
+For these two rows define
+\[
+ \begin{aligned}
+ x_j&=D\cap U_i,& M_j&=D\cap(A\setminus(B\cup C)),\\
+ h_w&=F\cap(P\setminus\{i\}),& E_w&=F\cap(A\setminus(B\cup C)).
+ \end{aligned}
+\]
+The rows in the first projection are $U_i$ and the six $x_j\cup M_j$.
+The reverse projection consists of $P\setminus\{i\}$ and the six
+$h_w\cup E_w$. Put
+\[
+ p=|x_j|,\quad t=|h_w|,\quad
+ a=[w\in x_j],\quad b=[j\in h_w],\quad
+ c=|M_j\cap E_w|,\quad s=|(D\cap F)\setminus T|.
+\]
+Here $p,t\in\{3,4\}$. The pivot test in both directions says
+$a+b\ge1$, with $c\ge1$ if $a+b=1$.
+
+We recall why each projection uses at most eleven points. A point $w$ in
+row $i$ missing from any row $j$ forces $j\in h_w$. At most four rows
+can miss it, so every positive column degree is at least three. On twelve
+columns, degrees between three and seven summing to $42$ give at most
+$\binom72+\binom52+10\binom32=61$ row-pair incidences, by concentrating
+the surplus above three. Thirteen or fourteen columns give at most $51$
+or $42$. But at least $3\binom72=63$ are required.
+
+The earlier exterior test gives $s\le3$. Charge one unit of $3-s$ for
+$a=0$ if $p=3$ or row $j$ is marked with $i$. This is precisely the
+case where the other projection has overlap four. Use the symmetric
+charge for $b=0$ if $t=3$ or the reverse row is marked with its central
+row. The pivot test prevents double charging.
+
+\textbf{Extra test.} If $s=3$, then
+\[
+ c=1,\quad\text{or}\quad c=0,\ p=t=4,\quad\text{or}\quad c=2,\ p=t=3.
+ \tag{1}
+\]
+To check this in \texttt{overlaps.cpp}, use the original quartet
+$A,B,C,D$ with bits $1,2,4,8$ and let $f_m$ count points of $F$ in cell
+$m$. Retain $f_7=0$, $f_5+f_{13}=1$, $f_8=3$ and $f_{13}+f_{11}\ge1$.
+The last inequality is the pivot test. Then $a=f_{13}$, $b=f_{11}$,
+$t=f_3+f_{11}$ and $c=f_9$. The program checks (1) on the entire
+remaining trace list for all three oriented quartet types. Thus a
+violation of (1) in an uncharged position costs at least one more unit.
+
+\newpage
+\section*{3. A small integer budget}
+For each group $X$ let $z_X$ count the rows marked with its central row.
+For two groups $X,Y$ let $n_{XY}$ count the rows in those groups that
+overlap the central row in three points on their shared anchor $A$.
+Equivalently, count $p=3$ among the six $j$ and $t=3$ among the six $w$.
+Every unmarked row contributes to exactly one such count. Consequently
+\[
+ L_{XY}\ge 3 n_{XY}+2(z_X+z_Y),\qquad
+ \sum n_{XY}=18-z_X-z_Y-z_Z,
+\]
+where the sum is over the three unordered pairs of groups.
+Summing the inequalities gives $54+\sum z_X\le57$. For each sorted
+triple of marks with sum at most three, compare the required sum of the
+$n$'s with the sum of their upper bounds
+$\lfloor(19-2(z_X+z_Y))/3\rfloor$.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Marks up to order & $000$ & $100$ & $200$ & $110$ & $300$ & $210$ & $111$\\
+\midrule
+Required sum &18&17&16&16&15&15&15\\
+Sum of upper bounds &18&16&16&15&14&14&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only $000,200,111$ remain. Every bound on $n$ is attained.
+For a particular comparison the two possibilities are therefore
+\[
+\begin{array}{c|c|c}
+ n_{XY} & z_X+z_Y & \text{extra units available}\\ \hline
+ 6 &0&1\\
+ 5 &2&0
+\end{array}
+\]
+At $n=6$ an uncharged violation of (1) is allowed at most once. At
+$n=5$ every violation must be charged. Thus a violation with $a=b=1$
+is impossible. A violation with $a=0$ and $p=4$ requires a mark on the
+old row $j$, and one with $b=0$ and $t=4$ requires a mark on the reverse
+row $w$. Count distinct required marks, even when one row is required by
+several positions.
+
+There is one more condition when $z_X=0$. Among the two comparisons
+$XY,XZ$ at least one has $n=6$. Indeed this holds in $000$, and in
+$200$ the group carrying the two marks can be only one of $Y,Z$.
+This couples the two projections of the original star.
+
+\newpage
+\section*{4. Finite exclusion}
+Start with all $2{,}784$ classes in the
+\repo{Erdos-616-rank-31/catalog.md}{projection census}. A surviving
+class must pass the following tests.
+
+\textbf{Reverse rows.} At each index $i$ try each hypothesized
+neighborhood of marks with $i$, a set of at most two indices from the
+four-overlaps. For each $w\in U_i$ choose $h_w$ of size three or four
+from the six other labels. Choose $E_w$ of size $6-|h_w|$ from the
+union of the $M_j$ and five fresh names. Five suffice since the reverse
+projection already uses six points in its first row. The same names
+are retained throughout this comparison. A simultaneous permutation
+of new names allows numbering in order of first use.
+
+Test the pivots, the two budgets, and all row intersections in the
+reverse projection. Require its class to remain live. At $n=5$ test
+the required old marks against the hypothesis and require enough of
+the two marks left for the distinct forced reverse rows. Ignoring
+other restrictions on those reverse marks only adds possibilities.
+Record whether $n=6$ is possible, only $n=5$ is possible, or neither.
+
+\textbf{Pair the projections.} On seven labels form the graph of
+three-overlaps in each projection. The two graphs must be edge-disjoint
+and the uncovered pairs are exactly the common mark graph. At every
+vertex the mark neighborhood must pass the reverse-row test on each
+side. At an isolated vertex of the mark graph the two sides cannot
+both be forced to use $n=5$. Try all relative label permutations.
+
+\textbf{Induction.} Every actual projection is initially present.
+Given an actual star, choose companions at the two other pairs of each
+triangle as above. Its reverse projections are actual, and supply
+witnesses whenever all actual classes still survive. The original
+star supplies a pair of projections with the very same marked pairs.
+Hence no deletion can remove an actual class. This argument works for
+individual deletions as well as simultaneous rounds.
+
+\textbf{Verification.} The first implementation deletes classes as it
+processes local tests, forms marked graphs and matches them by relabeling.
+The surviving counts after full passes are $156,48,26,17,15,3,0$.
+The second uses a fixed list within each round, enumerates kept labels
+directly, and infers the marks by subtracting two disjoint graphs.
+It leaves $235,73,31,21,17,15,9,0$ classes. Both start with the same census and use the same previously certified
+geometry and trace table. See the accompanying sources, exact outputs
+and reproduction instructions. The empty list proves the theorem.
+
+The loss budget changes at $201$ vertices. The calculation gives no
+example at that size and does not prove that six vertices always suffice.
+\end{document}

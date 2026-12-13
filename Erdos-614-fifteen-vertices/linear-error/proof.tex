@@ -1,0 +1,228 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[margin=.95in,headheight=16pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{sea}{HTML}{00635D}
+\definecolor{ink}{HTML}{132F44}
+\definecolor{pale}{HTML}{E9F4F2}
+\hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={The linear correction for fifteen-vertex windows},pdfauthor={Blake Stone math project with OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Extremal graph theory}\enspace / \enspace Erd\H{o}s 614}
+\fancyhead[R]{\color{ink}\small 12 December 2026}
+\fancyfoot[L]{\small\color{ink}Blake Stone math project\enspace /\enspace AI-assisted proof proposal}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[2]{\par{\color{sea}\small\textsc{#1}}\par{\color{ink}\LARGE\bfseries #2\par}}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\large\bfseries #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\raggedbottom
+\newcommand{\dd}{\mathrm{d}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\head{Erd\H{o}s 614 \enspace / \enspace The case $k=13$}{The linear correction for fifteen-vertex windows}
+Write $g(n)=\binom n2-f(n,13)$ in \href{https://www.erdosproblems.com/614}{Erd\H{o}s Problem 614}. Then $g(n)$ is the maximum number of edges in a finite simple graph in which no fifteen vertices induce minimum degree at least two. Call such graphs \emph{admissible}. The equivalence follows by complementation since the two degrees at a vertex on a fifteen-set add to fourteen. A forbidden subgraph need not be induced.
+
+\boxtext{\textbf{Proposed theorem.} As $n\to\infty$,
+\[
+ g(n)\ \le\ (n/2)^{6/5}+\frac{11}{20}\,n+O(n^{4/5}).
+\]
+In particular,
+\[
+ \frac25\ \le\ \limsup_{n\to\infty}\frac{g(n)-(n/2)^{6/5}}n
+ \ \le\ \frac{11}{20}.
+\]}
+
+The lower bound is the generalized hexagon construction, recalled on the last page. The earlier fifteen-vertex manuscript \cite{old} gives the sharp leading constant and an unspecified one-sided linear error. The proof here is independent of that bound. We first obtain a rough estimate on all vertex sets and then use it to sharpen the count of endpoint pairs.
+
+\sub{Where the coefficient comes from}
+Write $d$ for the mean degree in a large subgraph with $n$ vertices. For the graphs of interest $d\sim(n/2)^{1/5}$. Counting ordered five-edge walks gives a main term $nd^5$. Immediate reversals cost at most $4nd^4$ to first order. Repetition of endpoint pairs on ten-cycles costs at most another $\tfrac32nd^4$. All remaining losses are $O(nd^3)$, and the endpoint count has main term $n^2/2$. Thus the fifth power comparison costs $(4+3/2)/5$ in mean degree, or $11/20$ in the coefficient of $n$.
+
+Three issues matter at this precision. We first remove cycles of lengths three through six for $O(n/d)$ edges by bounding the total degree of a packing. We then count four-edge arcs on ten-cycles, paying for repeated uses at their actual multiplicities. Finally, a triangle in the graph of endpoint pairs usually gives a forbidden fifteen-cycle. Repeated intersections of the realizing paths require many four-step walks into small vertex sets. Iterating the induced edge bound controls this exception.
+
+This is an AI-assisted proof proposal. It leaves the optimal coefficient and the exact extremal numbers open.
+
+\newpage
+\head{01 \enspace / \enspace Short cycles}{The total degree of a packing}
+
+\lead{Claim} In an admissible graph on $n$ vertices of minimum degree at least $b n^{1/5}$ for fixed $b>0$, deleting $O_b(n^{4/5})$ edges suffices to obtain girth at least seven. All degrees in the proof of this claim are taken in the initial graph.
+
+Any two vertices have at most twelve common neighbors since $K_{2,13}$ is forbidden. For each $j=3,4,5,6$, fix a maximal family of vertex-disjoint $j$-cycles and choose a maximum-degree vertex as root on each. No two distinct roots can be joined by a simple path of length $t=16-2j$ whose internal vertices avoid the two endpoint cycles. The union would have $2j+t-1=15$ vertices and minimum degree two. Here $t$ is even and at least four.
+
+Independently color the vertices red, blue or green with equal probabilities. Retain a root only when its whole cycle is red. Let $R$ be the retained roots and $X$ the blue vertices with a neighbor in $R$. For a suitable coloring,
+\begin{itemize}\setlength\itemsep{1pt}
+\item every vertex has at least one quarter of its own degree in neighbors of each color,
+\item the sum of degrees in $R$ is at least $3^{-j}/2$ times the original root sum.
+\end{itemize}
+Indeed the first property fails with probability $o(1)$ by a binomial tail bound and a union bound. The expected retained sum is $3^{-j}$ times the original sum and the failure event costs at most $o(1)$ times that sum.
+
+The bipartite graph of edges between $R$ and $X$ has no simple path of length $t$ starting in $R$. Its intermediate roots would lie on other packed cycles, and the blue vertices avoid the red cycles. Thus it has at most $t(|R|+|X|)$ edges, since more would leave a subgraph of minimum degree greater than $t$ by peeling off smaller degrees. Consequently
+\[
+ b n^{1/5}|R|\le \sum_{r\in R} d_r\le 4 e(R,X)\le 4t(|R|+|X|).
+\]
+For large $n$ this gives $|R|=O_b(|X|/n^{1/5})$.
+
+Assign to each $x\in X$ one neighbor $r(x)\in R$. The edges between $X$ and the green vertices number at most $(t+12)n$. Otherwise a subgraph of minimum degree greater than $t+12$ permits a simple path of length $t-2$ from $x\in X$ to $x'\in X$ with $r(x')\ne r(x)$. At the last step, at most twelve choices are neighbors of $r(x)$ by the codegree bound. Appending the two assigned edges contradicts the prohibition on paths between roots. The green degree bound gives $|X|=O_b(n^{4/5})$.
+
+Thus the sum of degrees over each packing is $O_b(n^{4/5})$, since it is at most $j$ times the original root sum. Delete all edges at vertices in the four packings. Maximality proves the claim.
+
+
+\newpage
+\head{02 \enspace / \enspace Splitting}{Counting eight-cycles with original labels}
+
+Let $G$ be an admissible graph of girth at least seven on $n$ vertices with mean degree $d\ge(n/2)^{1/5}$. We work with such graphs through Section~06. Split the incident edges at each vertex into blocks of $L=\lceil4d\rceil$ and at most one smaller block. Use a separate copy for each block, retaining one copy of an isolate. Each original edge has a single lift joining the designated copies. The resulting graph $H$ has maximum degree at most $L$ and order
+\[
+ N=n+R,\qquad 0\le R\le nd/L\le n/4.
+\]
+There are at least $R$ blocks of size $L$. All forbidden configurations will be tested on the original labels. We do not assume $H$ admissible.
+
+A path means a simple path. Every path of length at most six in $H$ projects to a path in $G$, since a repeated label gives a closed trail of length at most six. Similarly a cycle of length eight or ten projects to a simple cycle. Two paths of total length at most six with the same ordered ends in $G$ must coincide, by girth. In particular a three-edge path in $H$ with prescribed endpoint labels is unique if it exists.
+
+\lead{Eight-cycles} There are $O(nd^2)$ eight-cycles in $H$. At each copy $v$ on such a cycle choose a reference eight-cycle. For each of its seven other original labels, mark the first edge of a path of length at most three from $v$ to that label in $H$ if such a path exists. By girth in $G$ and uniqueness of lifts there is at most one such path for each label.
+
+Any other eight-cycle through $v$ meets the reference at some other original label $w$. Otherwise the union of their projections has fifteen vertices and minimum degree two. If $w$ occurs within three steps of $v$ on the new cycle, that cycle uses a marked edge at $v$. If $w$ is opposite $v$, there are at most $L^2$ choices for the two halves. Indeed for a four-edge path from $v$ to label $w$, the first edge determines the final three by girth. Thus at most $7L^2$ cycles through $v$ fail to use a marked edge there.
+
+Outside $O(nd^2)$ exceptional cycles, every vertex of a cycle can point along a marked edge on it. Of the sixteen directed segments of length five, some segment traverses at least three edges in their pointed direction. Indeed the eight pointers contribute five traversals each. Choose a starting copy, three specified marked steps at bounded cost and two other steps at cost at most $L^2$. The final three edges closing the cycle are determined. This proves the count.
+
+
+\newpage
+\head{03 \enspace / \enspace Ten-cycles}{The cost of repeated endpoints}
+
+Call a four-edge path in $H$ \emph{clean} if it lies on no eight-cycle of $H$. It is then unique for its endpoints among four-edge paths. Indeed two such distinct paths would have disjoint interiors by girth, and would form an eight-cycle. A five-edge path or ten-cycle is clean if all its four-edge subpaths are clean. By Section~02, only $O(nd^3)$ five-edge paths fail this test, since each eight-cycle gives eight unoriented four-edge paths and each has at most $2L$ extensions.
+
+\lead{Complementary paths} For a fixed four-edge path on a ten-cycle in $H$, any two complementary six-edge paths share their first or their last edge when oriented alike. Otherwise their projected interiors are disjoint. In fact a shared internal label gives two prefixes or two suffixes to that label of total length at most six, forcing agreement there by girth. Disjointness would give in $G$ three internally disjoint paths of lengths $4,6,6$ with common endpoints, a forbidden fifteen-vertex subgraph.
+
+Between two fixed copies there are $O(d)$ five-edge paths, even without cleanliness. Record each path by its first and last edges, which determine it. If the projections of two paths meet internally, two prefixes or two suffixes have total length at most five, so the paths agree at the first or the last edge. Two distinct paths with the same first edge form, after removing it, an eight-cycle through the terminal vertex. If one first edge has at least four possible last edges and another has at least two, choose two for each with all four distinct. The resulting projected eight-cycles meet only at the terminal label, which is impossible. Thus either each first edge has at most three choices, or all but one have at most one. The bound follows.
+
+Fixing one complementary six-edge path, all others agree with it at one end, leaving at most $O(d)$ choices. Hence the $O(nd^2)$ four-edge paths on eight-cycles account for at most $O(nd^3)$ ten-cycles failing cleanliness.
+
+\lead{Heavy pairs} Distinct clean five-edge paths with the same endpoints have disjoint projected interiors. Otherwise they share an end edge, contradicting cleanliness of the remaining four-edge paths. On a clean ten-cycle let $m_i$ count the clean five-edge paths joining the $i$th opposite pair, with $i$ taken cyclically modulo five. Each $m_i\ge2$. Call the pair heavy if $m_i\ge3$.
+
+Two consecutive pairs cannot both be heavy. Label the cycle $v_0,\ldots,v_9$ and suppose the pairs at $0,1$ are heavy. For the four-edge path from $v_1$ through $v_2$ to $v_5$, make two new complements. Use $v_1v_0$ followed by a third path for pair $0$, or a third path for pair $1$ followed by $v_6v_5$. Both are valid by disjointness from the two original halves at their respective pairs. They agree at neither end, contrary to the complementary path property. Thus the number $h$ of heavy pairs is at most two.
+
+\newpage
+\head{04 \enspace / \enspace Accounting}{Four-edge paths pay for the repetitions}
+
+Let $P_4$ be the number of ordered four-edge paths in $H$. Let $\mathcal L$ count the excess of clean five-edge paths over covered endpoint pairs, taking both paths and pairs \emph{unoriented}. We prove
+\[
+ 2\mathcal L\le \tfrac32 P_4+O(nd^3).
+\]
+A pair with $m\ge2$ clean paths contributes $m-1$ excess paths. Assign weight $2/m$ to each of its $\binom m2$ ten-cycles. These are ten-cycles by the disjointness proved in Section~03. Cycles failing cleanliness contribute $O(nd^3)$ since a ten-cycle has only five opposite pairs. A clean cycle $C$ receives total weight
+\[
+ \ell(C)=5-h+\sum_{i\ {\rm heavy}}\frac{2}{m_i}.
+\]
+
+For an unoriented four-edge path $A$ lying on a clean ten-cycle, let $r(A)$ count such clean cycles through $A$. Distribute one unit from $A$ equally among these cycles. We claim that the total received by $C$ is at least
+\[
+ b(C)=10-4h+\sum_{i\ {\rm heavy}}\frac{4}{m_i-1}.
+\]
+
+Indeed, orient the six-edge complement of $A$ in $C$. Every other clean complement agrees at its first or last edge. Agreement at both is impossible by uniqueness of the middle four-edge path. If one alternative agrees only at the first and another only at the last, those alternatives would agree at neither, again impossible. Thus whenever $r(A)>1$ there is a common end edge. The extension of $A$ by that edge gives a fixed five-edge half of $C$. The other halves are $r(A)$ distinct clean paths, so the associated opposite pair $i$ is heavy and $r(A)\le m_i-1$.
+
+Each heavy pair accounts for exactly four candidate arcs $A$, obtained by deleting one end edge from one of its two halves. The candidate sets are disjoint, since a common candidate would give consecutive heavy pairs. All remaining arcs pay one unit, proving the claim.
+
+\boxtext{Since $h\le2$, we have
+\[
+ \frac32 b(C)-\ell(C)
+ =10-5h+\sum_{i\ {\rm heavy}}
+ \left(\frac{6}{m_i-1}-\frac{2}{m_i}\right)\ge0 .
+\]
+Summing and using the $P_4/2$ units available gives the stated bound.}
+
+\sub{A first estimate for all graph orders}
+Without controlling the endpoints, the number of ordered five-edge walks in $H$ is at most $N^2+O(nd^4)$. Count at most $N^2$ covered pairs, add $2\mathcal L=O(nd^4)$, and allow $O(nd^3)$ paths failing cleanliness and $O(NL^4)$ walks reversing an edge. By Section~06's independent random walk inequality this number is at least $nd^5$. Thus $d=O(n^{1/5})$.
+
+This proves an $O(m^{6/5})$ edge bound for \emph{all} admissible graphs of order $m$. Repeatedly remove vertices of degree below $m^{1/5}$, then apply Section~01 with $b=1$ if any vertices remain. Both deletion costs fit the bound. The preceding estimate applies to the resulting girth-seven graph unless the mean degree already gives the bound directly.
+
+
+\newpage
+\head{05 \enspace / \enspace The graph of endpoints}{Edges belonging to many triangles}
+
+We now have $n=\Theta(d^5)$. On the $N$ copies let $B$ join pairs covered by clean five-edge paths. Fix one realizing path per edge. We show
+\[
+ e(B)\le N^2/4+O(nd^3).
+\]
+Fix an edge $xy$ and vary the third vertex $z$ of a triangle. The three realizing paths project to a forbidden fifteen-cycle unless two have an additional common label. The number of $z$ for which the path from $x$ or $y$ to $z$ meets the path for $xy$ beyond its prescribed join is $O(d^4)$. At a specified step a fixed label offers at most one choice of neighbor.
+
+Otherwise the two paths to $z$ meet at some internal label in positions $i,j\in\{1,2,3,4\}$ measured from $x,y$. If $i+j\ge4$, the suffixes to $z$ have total length at most six and are identical, including their copies since each edge lifts uniquely. Thus $i=j$. When $i+j<4$ and $i\ne j$, the prefixes concatenate into a three-edge path between the endpoint labels, since these labels are distinct and nonadjacent by girth and the five-edge path for $xy$. That three-edge path is unique. There are $O(d^3)$ choices of $z$ by continuing the longer prefix. For $i=j=1$ the common label is unique by girth and there are $O(d^4)$ choices of $z$.
+
+For $i=j\in\{2,3,4\}$ let $U_i(x)$ be the copies reached by length $i$ prefixes of realizing paths from $x$. A common copy accounts for at most $L^{5-i}$ possible $z$. Consequently, if $xy$ lies in at least $N/24$ triangles, for some $i$ the set $U_i(x)\cap U_i(y)$ has size $\Omega(d^i)$. For $i\le3$ there are at most $O(d^i)$ such $y$, by counting all paths of length $i$ from the $O(d^i)$ vertices of $U_i(x)$.
+
+\lead{Four steps} For $i=4$, any such $y$ starts at least $c d^4$ walks ending in $U=U_4(x)$, with $c>0$ fixed. Put $T_0=U$ and let $T_{a+1}$ consist of vertices with at least $\eta d$ neighbors in $T_a$ for $a=0,1,2,3$. For small fixed $\eta>0$ all these $y$ belong to $T_4$. Indeed a walk from outside $T_4$ to $T_0$ must at some step go from outside $T_{a+1}$ into $T_a$, leaving at most $4\eta dL^3$ such walks per start. Since $|T_{a+1}|\le L|T_a|/(\eta d)$, the edge bound from Section~04 applied to the original labels gives
+\[
+ \eta d|T_{a+1}|\le 2e_H(T_a\cup T_{a+1})=O(|T_a|^{6/5}).
+\]
+Starting at exponent four, four iterations of $s\mapsto6s/5-1$ give $5-(6/5)^4<3$. Thus $|T_4|=O(d^3)$.
+
+Delete the $O(nd^3)$ edges in at least $N/24$ triangles. While a triangle remains on $s$ current vertices, its three degrees sum to at most $s+3N/24$ by counting common neighbors. Delete a vertex of degree at most $s/3+N/24$ on it. If $r$ vertices remain at termination, Mantel's theorem bounds the initial size after the edge deletions by
+\[
+ r^2/4+\sum_{s=r+1}^N(s/3+N/24)\le N^2/4
+\]
+for large $N$, proving the estimate.
+
+\newpage
+\head{06 \enspace / \enspace The mean degree}{Keeping the fourth-order terms}
+
+Let $D_v$ be degrees in $H$, $V=\sum_v(D_v-d)^2$ and $W$ the number of ordered walks of length five. A stationary random walk beginning with probabilities $D_v/(nd)$ gives any such walk $x_0\ldots x_5$ probability $(ndD_{x_1}\cdots D_{x_4})^{-1}$. The expected reciprocal probability is $W$. Jensen's inequality for the logarithm gives
+\[
+ W\ge nd\exp\left(\frac4{nd}\sum_v D_v\log D_v\right).
+\]
+The excess of $z\log z$ over its tangent at $d$ is at least $(z-d)^2/(2L)$ for $0\le z\le L$, since the second derivative is $1/z$. Use continuity at zero. At each full block it is also at least $(4\log4-3)d>7d/3$. Use three quarters of the latter estimate at the $R$ guaranteed full blocks and one quarter of the quadratic estimate throughout. Summing the tangents gives
+\[
+ \sum_v D_v\log D_v\ge nd\log d-dR+\tfrac74dR+V/(8L).
+\]
+Hence, independently of any endpoint estimates,
+\[
+ W\ge nd^5 (N/n)^2 \exp\left(R/n+V/(2Lnd)\right),
+\]
+using $(1+R/n)^2\le e^{2R/n}$.
+
+A walk with no immediate reversal is a path by girth. The number having a reversal at a specified position is at most $M_4=\sum_v D_v^4$, which also bounds $P_4$. Indeed removing the reversal leaves a three-step walk with a choice of neighbor at one specified vertex. At an end this counts all four-step walks, numbering $\sum_v(\sum_{u\sim v}D_u)^2$. By Cauchy--Schwarz this is at most $\sum_{vu}D_v^2D_u$ over ordered edges, the count at an internal position. The last sum is at most $M_4$ by $3D_v^2D_u\le2D_v^3+D_u^3$.
+
+Sections 03--05 give
+\[
+ W\le 2e(B)+2\mathcal L+4M_4+O(nd^3)
+ \le N^2/2+\tfrac{11}{2}M_4+O(nd^3).
+\]
+First $M_4=O(nd^4)$. Since $d^5\ge n/2$, the upper bound divided by $nd^5(N/n)^2$ is at most $1+O(1/d)$. Hence $R=O(n/d)$ and $V=O(nd)$. Taylor expansion on $[0,L]$, using $\sum_v(D_v-d)=-dR$, gives $M_4\le nd^4+O(nd^3)$. Substitution and division by $n(N/n)^2$ yield
+\[
+ d^5\le n/2+\tfrac{11}{2}d^4+O(d^3).
+\]
+Thus $0\le d-(n/2)^{1/5}=O(1)$ by the difference of fifth powers. Expanding once more gives $d\le(n/2)^{1/5}+11/10+O(1/d)$. This upper bound holds for all admissible graphs of girth at least seven, since a smaller mean degree already suffices.
+
+
+\newpage
+\head{07 \enspace / \enspace Returning to the problem}{The reduction and lower construction}
+
+Let $F(m)=(m/2)^{6/5}$. Starting from any admissible graph on $m$ vertices, delete vertices of current degree below $b m^{1/5}$ with $b=2^{-6/5}$ until none remain to be deleted. If $n>0$ vertices survive, apply Section~01 on them. This costs $O(n^{4/5})$ edges and leaves girth at least seven. The mean degree bound in Section~06 applies, enlarging the absolute constant for bounded $n$. Since $F(m)-F(n)\ge b m^{1/5}(m-n)$, the original edge count satisfies
+\[
+ e\le F(n)+\tfrac{11}{20}n+O(n^{4/5})+b m^{1/5}(m-n)
+ \le F(m)+\tfrac{11}{20}m+O(m^{4/5}).
+\]
+The same conclusion holds if $n=0$, directly from the deletion cost.
+
+For primes $q$, Benson's Theorem~2 \cite{ben} gives a bipartite $(q+1)$-regular graph of girth twelve on $2M$ vertices, where $M=1+q+\cdots+q^5$. As in \cite{old}, a fifteen-vertex subgraph of minimum degree two would contain a cycle of length twelve or fourteen. The remaining vertices induce a nonempty forest. A tree component gives a path of length at most four between two attachments on the cycle, using two leaves or two neighbors of an isolated vertex. Equal attachments give a short cycle directly. Distinct attachments close a cycle of length at most $4+7<12$, also impossible. Hence
+\[
+ g(2M)\ge M(q+1)=M^{6/5}+\tfrac25(2M)+O(M^{4/5}),
+\]
+by $M^{1/5}=q+1/5+O(1/q)$. This proves the stated interval. \hfill$\square$
+
+\sub{Scope and next question}
+The finite-family reduction is due to Ma and Tang \cite{mt}. Shmalo's theorem on orders of growth \cite{sh} gives order $n^{6/5}$ here. The earlier project note for nine vertices \cite{nine} motivated counting the loss by shorter arcs. A next target is to bound the fraction of four-edge paths charged by cycles with two large multiplicities, or to offset their contribution by endpoint pairs left uncovered. The present proof makes no assertion of priority or exactness.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{old} Blake Stone math project, \href{https://github.com/blakestone-x/math/tree/main/Erdos-614-fifteen-vertices}{The sharp leading constant for fifteen-vertex windows}, 12 December 2026, proof proposal.
+\bibitem{mt} Ma and Q. Tang, \href{https://github.com/QuanyuTang/erdos-614-turan-reduction}{Erd\H{o}s Problem 614, a Tur\'an-type reformulation}.
+\bibitem{sh} Y. Shmalo, \href{https://github.com/yspennstate/erdos614/blob/a122a23fdf0e7046beb768b16292589263094e1e/erdos614.tex}{Erd\H{o}s Problem 614 for fixed $k$}, v1, December 2026, Section 3. \href{https://doi.org/10.5281/zenodo.25072443}{Archive}.
+\bibitem{ben} C. T. Benson, \href{https://doi.org/10.4153/CJM-1966-109-8}{Minimal regular graphs of girths eight and twelve}, \emph{Canad. J. Math.} \textbf{18} (1966), 1091--1094, Theorem~2.
+\bibitem{nine} Blake Stone math project, \href{https://github.com/blakestone-x/math/tree/main/Erdos-614-nine-vertices/linear-error}{A linear error bound from six-cycle counts}, 12 December 2026, proof proposal.
+\end{thebibliography}
+\endgroup
+\end{document}

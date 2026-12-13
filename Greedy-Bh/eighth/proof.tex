@@ -1,0 +1,198 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={The first decrease in the eighth greedy Sidon term},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Number theory}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+
+\newcommand{\g}{\gamma}
+\begin{document}
+\sect{Greedy $B_h$-sets \enspace / \enspace Finite theorem}{The first decrease in the eighth greedy Sidon term}
+A set is $B_h$ if distinct multisets of $h$ of its elements have distinct sums.
+Begin with zero and repeatedly adjoin the least larger integer preserving this
+property. Write $\g_k(h)$ for the $k$th \emph{positive} term.
+Nathanson and O'Bryant [NO, p.~3] ask whether
+$\g_k(h)<\g_k(h+1)$ for all $h\ge1$ and $k\ge2$.
+O'Bryant [O, \S7] restates the question.
+
+\boxtext{\textbf{Theorem 1.} Among $2\le k\le8$ and $1\le h\le94$, every step
+from $h$ to $h+1$ is strictly increasing, with exactly one exception.
+The eighth term drops by $589\,904\,238$ at $94\to95$.
+\[
+ \g_8(94)=1\,784\,452\,381\,502
+ \quad>\quad
+ \g_8(95)=1\,783\,862\,477\,264 .
+\]}
+
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+Positive index & Order 94 & Order 95\\
+\midrule
+1 & 1 & 1\\
+2 & 95 & 96\\
+3 & 8\,931 & 9\,121\\
+4 & 424\,270 & 442\,368\\
+5 & 26\,864\,512 & 28\,016\,736\\
+6 & 1\,351\,056\,952 & 1\,412\,083\,969\\
+7 & 47\,817\,001\,442 & 51\,560\,081\,926\\
+8 & \textbf{1\,784\,452\,381\,502} & \textbf{1\,783\,862\,477\,264}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{When do two copies matter?}
+Call an integer $x$ between consecutive terms \emph{skipped}. Its addition
+creates two equal sums. Their multiplicities of $x$ differ, and we count the
+copies left after cancellation.
+
+\lead{Theorem 2}Through order 95 and positive index eight, every skipped
+integer has a collision with one or two copies. In the gap immediately
+before the eighth term, one copy suffices for every skipped integer exactly
+at the following 27 orders in this range.
+\[
+ 1,2,3,4,6,7,11,12,14,24,25,26,27,28,30,34,35,38,39,40,46,48,52,54,58,59,79.
+\]
+At order 5 the integer $5709$ lies between $2286$ and $5733$.
+One copy cannot collide, yet $2\cdot5709+2\cdot6+0=5\cdot2286$.
+
+\sub{Scope}
+The project previously gave a counterexample at index seven, at orders
+245 and 246. Here both computations start from the definition and use
+no earlier term formula. These finite results leave higher orders and
+indices unrestricted. This is an AI-assisted proof proposal for review.
+
+\newpage
+\sect{01 \enspace / \enspace Direct search}{Testing every possible multiplicity}
+Assume $0$ and $1=w_0<\cdots<w_s$ form the greedy prefix for this order.
+Write $a_+=\max(a,0)$, $P(d)=\sum_i(d_i)_+$ and $N(d)=P(-d)$.
+For an integer $x>w_s$, adjoining $x$ fails precisely when
+\begin{equation}
+ mx=d\cdot w,\quad 1\le m\le h,\quad d\in\mathbb Z^{s+1},
+ \qquad P(d)\le h,\quad N(d)\le h-m .
+ \tag{1}
+\end{equation}
+This is the signed form of [O, Lemma 4, (2)]. Cancel common terms
+in a collision. Equal counts of $x$ would contradict the old $B_h$ property
+after padding with zeros. Put the remaining copies of $x$ on one side
+and subtract the old terms on that side from the old terms on the other.
+Conversely, separate signs in (1) and pad both sides with zeros. Necessarily
+$mx\le hw_s$, so $hw_s+1$ is admissible.
+
+\sub{An interval partition}
+The program \texttt{generate.cpp} starts with best value $hw_s+1$ and
+searches $[w_s+1,hw_s]$. It expresses this interval as integer boxes
+\[
+ x+\sum_{i=0}^s t_iw_i,\qquad 0\le t_i\le a_i.
+\]
+At weight $w_j$ split the remaining offset range $[0,L]$ using
+$L=bw_j+r$ with $0\le r<w_j$. Digits $0,\ldots,b-1$ allow every
+offset in $[0,w_j-1]$ below them. Digit $b$ allows $[0,r]$.
+Descend to $w_0=1$. Empty ranges contribute nothing.
+
+\lead{Covering a box}Let $z=x+\sum_i a_iw_i$. A representation $mx=d\cdot w$
+works throughout the box if $P(d+ma)\le h$ and $N(d)\le h-m$.
+Indeed $d+mt$ gives a representation at each point and the two costs
+attain their maxima at opposite corners.
+
+Maintain residuals $Y,Z$, initially $mx,mz$, and budgets $p,n$,
+initially $h,h-m$. At weight $w_j$ require $-nw_j\le Y\le Z\le pw_j$.
+At $j=0$ this is exact. For $j>0$ the lower coefficient $d_j$ and
+upper coefficient $e_j=d_j+ma_j$ satisfy
+\[
+ -n\le d_j\le p-ma_j,\quad
+ Z-ma_jw_j-pw_{j-1}\le d_jw_j\le Y+nw_{j-1},
+\]
+since every remaining weight is at most $w_{j-1}$. Try all such integers.
+Subtract $d_jw_j,e_jw_j$ from $Y,Z$ respectively. Charge $(e_j)_+$ and
+$(-d_j)_+$ to $p,n$ and recurse.
+
+\lead{Completeness}A box whose minimum reaches the best value can be
+discarded. Otherwise try $m=1,2$ subject to $m\le h$ and $mz\le hw_s$.
+Bisect a longest side if necessary. At a singleton try \emph{all}
+$m$ with $mx\le hw_s$. Here the recursion is exact for (1), so a
+survivor replaces the best value. This proves the minimum by exhaustion.
+The run visits $56\,455\,762$ boxes and produces the 95 rows of
+\texttt{terms.txt}.
+
+\newpage
+\sect{02 \enspace / \enspace Verification}{A second check using balanced digits}
+The program \texttt{verify.cpp} checks all 665 choices after $1$ in
+the table. For each proposed term $y$ and every $m\le hw_s/y$, it
+searches for a signed representation of $my$ using (1). At weight
+$w_j$ try each integer coefficient $a$ from $-n$ to $p$, subtract
+$aw_j$ and charge its two signed parts to the budgets. A residual
+outside $[-nw_j,pw_j]$ is impossible, and at $w_0=1$ membership is
+sufficient. The calculation finds no collision.
+
+\sub{All smaller candidates}
+For $w_s<x<y$ choose digits $d_i$ in descending weight order,
+rounding the current residual divided by $w_i$ to the nearest integer,
+ties toward $+\infty$. The unit weight leaves zero residual.
+The top digit is at least one. Each lower digit lies between
+the rounded values of $\pm\lfloor w_{i+1}/2\rfloor/w_i$ by the
+previous rounding error.
+
+Read these digits from largest weight down. They are lexicographically
+at most the digits of $y-1$, since before the first disagreement equal
+quantities have been subtracted and rounding is monotone. Cover the
+boxes given by the first strict decrease, including equality on the last
+digit. This can introduce extra strings. A box with all values outside
+the candidate interval on the same side can be discarded.
+
+\lead{Certificate}For a box $L\le d\le U$ it suffices to find $m$ and a
+shift $v$ with
+\[
+ v\cdot w=0,\qquad P(mU+v)\le h,\qquad N(mL+v)\le h-m .
+\]
+Then $md+v$ certifies (1). The program searches for shifts by descending
+weight and directly checks each retained dot product. An incomplete
+list is safe because a box must have a certificate, be out of range,
+or split into two certified parts. Unresolved singletons fail the test.
+
+\lead{Multiplicity}At index eight try $m=1$ alone first. For each of the
+68 failures in \texttt{verification.txt}, a separate exact test at the
+reported integer rules out one copy and finds a two-copy collision.
+A fresh cover with $m=1,2$ succeeds in every such case and at all earlier
+indices. The run visits $23\,922\,522$ boxes. In particular at $h=95$,
+$x=\g_8(95)-95$ needs two copies, with
+$d=(-10,12,-57,-2,7,7,69)$ in (1). The script \texttt{points.py} repeats
+the individual tests with unbounded integers. This proves both theorems.
+\hfill$\square$
+
+{\footnotesize
+\lead{Arithmetic}The recurrence $w_{j+1}\le hw_j+1$ bounds all terms by
+$\sum_{j=0}^7 95^j<7.1\cdot10^{13}$. Digit magnitudes are at most 96.
+In the shift search each chosen coordinate has magnitude at most
+$95+2\cdot96=287$. Sums and residuals fit signed 64-bit integers,
+even bounding 20 products by $20\cdot287\cdot7.1\cdot10^{13}$.
+
+\textbf{[NO]} M.~B. Nathanson and K. O'Bryant,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL27/OBryant2/obryant4.pdf}{The fourth positive element in the greedy $B_h$-set},
+J. Integer Seq. 27 (2024), 24.7.3.
+\textbf{[O]} K. O'Bryant,
+\href{https://doi.org/10.37236/12977}{Bounds for Greedy $B_h$-sets},
+Electron. J. Combin. 32(2) (2025), P2.39.}
+\end{document}

@@ -1,5 +1,10 @@
 # The fifth and sixth positive terms of greedy $B_h$-sets
 
+**[Eighth-term first decrease](eighth/README.md).** Exact generation gives $\gamma_8(94)=1{,}784{,}452{,}381{,}502>1{,}783{,}862{,}477{,}264=\gamma_8(95)$, the first nonincrease among all 658 comparisons for indices two through eight and orders through 95. The package includes two exact generators, 68 necessary two-copy obstruction certificates and a separate hostile audit.
+
+**[Seventh-term monotonicity disproof](seventh/README.md).** The first decrease occurs at $245\to246$; the manuscript classifies every later decrease.
+
+
 **[Sixth-term theorem](sixth/README.md).** The [formula](sixth/proof.pdf) has 30 quintic pieces, least period 30 and sharp threshold 11. It answers the remaining threshold question in Nathanson 16. The [one-class disproof](sixth/threshold.md) can be verified separately from the two full formulas.
 
 ## Fifth term and all fixed indices

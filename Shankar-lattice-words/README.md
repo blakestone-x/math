@@ -5,7 +5,8 @@
 - **9.1 and 9.4** · [Real zeros and compatible paths](real-roots.pdf) · [LaTeX](real-roots.tex) · [Exact checks](check-paths.py) · [Expected output](path-checks.txt)
 - **9.2 and 9.5** · [Transcendence and a moment counterexample](proof.pdf) · [LaTeX](proof.tex) · [Exact checks](verify.py) · [Expected output](verification.txt)
 
-- **9.3 fixed cuts** · [Ultra-log-concavity in every cut fiber](log-concavity/cuts/README.md) · [Proof](log-concavity/cuts/cut.pdf) · [Exact checks](log-concavity/cuts/check-cut.py). The sum over cuts remains open.
+- **9.3 fixed cuts** · [Ultra-log-concavity in every cut fiber](log-concavity/cuts/README.md) · [Proof](log-concavity/cuts/cut.pdf) · [Exact checks](log-concavity/cuts/check-cut.py).
+- **9.3 quantitative partial theorem** · [Strict normalized log-concavity](log-concavity/README.md) for every $k\le164$, every $k\ge10^{124}$, the first 34 and last 15 interior positions, two growing edge bands and an explicit central region. The remaining finite gap is open.
 
 ## Four answers
 

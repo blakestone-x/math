@@ -6,7 +6,7 @@
 
 ## Exact total-irregularity rankings
 
-The [second-place classification](irregularity/README.md) determines the largest value below the path for every (n\ge9). The [third-place classification](third/README.md) determines the next distinct value for every (n\ge15) and proves a simultaneous tail comparison from (n=16). Both include editable proofs, independent branch recurrences and complete small-order censuses.
+The [second-place classification](irregularity/README.md) determines the largest value below the path for every (n\ge9). The [third-place classification](third/README.md) determines the next distinct value for every $n\ge15$ and proves a simultaneous tail comparison from $n=16$. The [fourth-place classification](fourth/README.md) settles the following distinct value for every $n\ge15$, including the fork crossover at odd orders and its rank $(2/\sqrt3)n^{1/4}+O(1)$. These packages include editable proofs, independent branch recurrences and complete small-order censuses.
 
 ## Two sharp second maxima
 

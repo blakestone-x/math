@@ -1,0 +1,109 @@
+\sub{A bound on five differences}
+Assume the recurrence $\sum_{j=0}^6 P_j(n)a_{n+j}=0$ with initial values
+$1,6,41,299,2269,17690$. We prove strict log-concavity of $n!c_n$, where
+\[
+ c_n=\frac{a_n-d_n}{(2n+1)!},\qquad
+ d_n=2^n\binom{2n}{n}\left(1+\frac{3n}{2(n+1)(n+2)}\right).
+\]
+Every numerical check on these two pages is implemented with exact
+integers and rational polynomials in \texttt{ratio.py}.
+
+For $n\ge1$ define $w_n=na_n/9^n$ and
+$A_j=9^jP_j(n)\prod_{0\le i\le6,\ i\ne j}(n+i)$, so
+$\sum_{j=0}^6 A_j w_{n+j}=0$. Fix five distinct numbers
+\[
+ (\lambda_i)_{i=1}^5=\left(1,\frac89,\frac59,\frac19,
+               \frac{4192038997487}{5921851938327}\right).
+\]
+They are the distinct roots of the coefficient of $n^{12}$ in
+$\sum_j A_j z^j$. We use them only as a change of coordinates.
+Write $V=(\lambda_i^j)_{0\le j\le4,\,1\le i\le5}$ and
+$e=V^{-1}(0,0,0,0,1)^{\mathsf T}$. Define $X=(x_1,\ldots,x_5)^{\mathsf T}$
+at index $n$ by
+\[
+ n(w_{n+j+1}-w_{n+j})=\sum_{i=1}^5\lambda_i^j x_i
+                  \qquad(0\le j\le4).
+\]
+Let $X'$ denote the same coordinates at $n+1$ and put
+$G_i=\sum_{j=0}^6 A_j\sum_{r=0}^{j-1}\lambda_i^r$.
+If the last display were extended to $j=5$, the resulting value
+of $w_{n+6}$ would give residual $w_n\sum_j A_j+\sum_i G_ix_i/n$
+in the recurrence. Only that last entry must change. Solving for it
+and applying $V^{-1}$ gives
+\[
+ w_{n+1}=w_n+\frac{\sum_i x_i}{n},\qquad
+ x'_i=\frac{n+1}{nA_6}\left(B_{i0}w_n+\sum_{j=1}^5 B_{ij}x_j\right),
+\]
+\[
+ B_{i0}=-ne_i\sum_{j=0}^6 A_j,\qquad
+ B_{ij}=\mathbf1_{i=j}\lambda_i A_6-e_iG_j\quad(1\le j\le5).
+\]
+
+Set $N=1000$, $r_1=1/10$, $r_2=\cdots=r_5=1/200$ and
+$\delta=\sum_i r_i=3/25$. Our bounds for every $n\ge N$ are
+\[
+                   w_n>0,\qquad |x_i|\le r_i w_n.
+\]
+The initial check computes $a_0,\ldots,a_{N+5}$ by the recurrence.
+At $n=N$ it evaluates $X$ using the five differences
+and verifies the bounds directly. For the induction, $w_{n+1}$
+lies between $(1-\delta/n)w_n$ and $(1+\delta/n)w_n$.
+Since $A_6>0$, it therefore suffices to verify each row inequality
+\[
+ (n-\delta)r_i A_6-(n+1)\left(|B_{i0}|+\sum_{j=1}^5r_j|B_{ij}|\right)
+ \ge0.
+\]
+
+\newpage
+\sub{Polynomial checks and the correction term}
+For each entry $B_{ij}$, take the sign of its leading coefficient
+and multiply the entry by that sign. The resulting polynomials
+all have nonnegative coefficients in powers of $n-N$.
+Thus they equal $|B_{ij}|$ throughout $n\ge N$. After substitution,
+the five row differences on the previous page have degrees
+$12,13,13,13,13$ and again all coefficients in powers of $n-N$
+are nonnegative. This proves the induction. The same
+coefficient check for $A_6$ gives a strictly positive constant term.
+
+In particular, for $n\ge N$,
+\[
+ 9\frac{n-\delta}{n+1}\le\frac{a_{n+1}}{a_n}
+                   \le 9\frac{n+\delta}{n+1}.
+\]
+The factor $1+3n/(2(n+1)(n+2))$ is nonincreasing for $n\ge1$,
+so $d_{n+1}/d_n\le8$. The initial values give $N^2d_N<a_N$.
+For $n\ge N$,
+\[
+ 9\frac{n-\delta}{n+1}-8\frac{(n+1)^2}{n^2}
+ =\frac{25n^3-627n^2-600n-200}{25n^2(n+1)}>0.
+\]
+It follows by induction that $0<d_n/a_n<1/n^2$. In particular
+$c_n$ is positive in this range.
+
+\sub{Strict decrease of the successive ratios}
+The two bounds together give
+$L(n)\le c_{n+1}/c_n\le U(n)$, where
+\begin{align*}
+ L(n)&=\frac{9(n-\delta)}{(n+1)(2n+2)(2n+3)}
+                          \left(1-\frac{1}{(n+1)^2}\right),\\
+ U(n)&=\frac{9(n+\delta)}{(n+1)(2n+2)(2n+3)}
+                          \left(1-\frac{1}{n^2}\right)^{-1}.
+\end{align*}
+Here we used the factor $(1-d_{n+1}/a_{n+1})/(1-d_n/a_n)$
+in the ratio. The numerator and denominator of $(n+1/4)L(n)-(n+2)U(n+1)$
+after cancellation both have nonnegative coefficients in $n-N$
+and positive constant terms. Thus $(n+1/4)c_{n+1}^2>(n+2)c_n c_{n+2}$ for
+all $n\ge N$.
+
+For the initial range put $b_n=a_n-d_n$.
+The checker verifies $b_n>0$ for $1\le n\le N+1$ and
+\[
+ (n-3/4)(2n+2)(2n+3)b_n^2>(n+1)(2n)(2n+1)b_{n-1}b_{n+1}
+                 \qquad(1\le n\le N).
+\]
+The same check gives $(2n+1)2^n\binom{2n}n\le12b_n$ for $1\le n\le N$.
+Beyond $N$ use $(2n+1)d_n/b_n<(2n+1)/(n^2-1)$. Hence for all $n\ge1$,
+\[
+ \frac{2^n}{n!^2}\le 12c_n,\qquad
+ (n+1)c_{n-1}c_{n+1} < (n-3/4)c_n^2.
+\]

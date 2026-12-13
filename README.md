@@ -6,11 +6,21 @@
 
 An exact computer-assisted certificate proves $N_3(1000)<N_4(1000)$ in the periodic stochastic wall-transport model. The [standalone package](stochastic-wall-transport/dimension/b1000-gap/README.md) gives $N_3(1000)\le271.7267244291325\ldots<271.7269824199117\ldots\le N_4(1000)$, checks every planar lattice shell through an exact tail cutoff and includes three independent replays. The result is internally reviewed; external specialist review is pending.
 
+### 12 December 2026 · [Eighth-term reversal, exact fourth place and fixed points](notes/Big-Math-Research-2026-12-12-08.md)
+
+**Three complete answers in their stated scope.** The eighth greedy $B_h$ term has its [first decrease at $94\to95$](Greedy-Bh/eighth/README.md). The [fourth-largest total transmission irregularity](Tree-transmission/fourth/README.md) is classified for every $n\ge15$, including the fork crossover and tie. [A369303](A369303/README.md) has infinitely many fixed points; almost every sufficiently long index beginning in 9 is fixed, with a sharp exponential count of exceptions.
+
+- [Erdős #614 at $k=13$](Erdos-614-fifteen-vertices/linear-error/README.md): $g(n)\le(n/2)^{6/5}+11n/20+O(n^{4/5})$, narrowing the limsup linear coefficient to $[2/5,11/20]$.
+- [Erdős #616 at rank 31](Erdos-616-rank-31/vertex-201/README.md): six points suffice through 200 vertices; a seven-point counterexample needs at least 201.
+- [Shankar 9.3](Shankar-lattice-words/log-concavity/README.md): explicit strict ultra-log-concavity ranges cover all $k\le164$, all $k\ge10^{124}$ and uniform edge/central regimes.
+
+Each result has a separate Astra/xhigh adversarial review and reproducible source or exact certificates. The last three are substantial partial theorems, not full solutions. External specialist review and priority confirmation remain pending.
+
 ### 12 December 2026 · [A monotonicity disproof and four exact answers](notes/Big-Math-Research-2026-12-12-07.md)
 
-**Four complete answers in their stated scope.** The seventh greedy (B_h) term [decreases from 245 to 246](Greedy-Bh/seventh/README.md), disproving the published monotonicity question. [A387094](A387094/README.md) contains every positive integer. The [second](Tree-transmission/irregularity/README.md) and [third](Tree-transmission/third/README.md) total-transmission extremizers are classified. A proposed proof resolves [Li–Li–Yang–Zhang Conjecture 5.1](Narayana-immanants/README.md) for type B Narayana Hankel immanants.
+**Four complete answers in their stated scope.** The seventh greedy $B_h$ term [decreases from 245 to 246](Greedy-Bh/seventh/README.md), disproving the monotonicity question. [A387094](A387094/README.md) contains every positive integer. The [second](Tree-transmission/irregularity/README.md) and [third](Tree-transmission/third/README.md) total-transmission extremizers are classified. A proposed proof resolves [Li–Li–Yang–Zhang Conjecture 5.1](Narayana-immanants/README.md) for type B Narayana Hankel immanants.
 
-- [Erdős #614 at (k=13)](Erdos-614-fifteen-vertices/README.md) has sharp leading asymptotic ((n/2)^{6/5}) with linear error.
+- For [Erdős #614 at $k=13$](Erdos-614-fifteen-vertices/README.md), $g(n)=\binom n2-f(n,13)\sim(n/2)^{6/5}$ and $g(n)\le(n/2)^{6/5}+O(n)$. This is one-sided error control, not a two-sided $O(n)$ expansion.
 - Every [fixed-cut fiber](Shankar-lattice-words/log-concavity/cuts/README.md) in Shankar's descent model is ultra-log-concave. Conjecture 9.3 after summing the fibers remains open.
 
 Separate Astra/xhigh agents adversarially reviewed the new proofs and reproduced the exact checks. External human review and priority confirmation remain pending.
