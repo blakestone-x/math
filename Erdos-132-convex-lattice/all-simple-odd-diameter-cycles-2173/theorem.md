@@ -1,0 +1,11 @@
+# Two rare distances for every simple odd diameter cycle
+
+Let $S$ consist of $n\ge5$ distinct points in the Euclidean plane. Suppose the graph of pairs at the diameter has exactly one nontrivial component, and that component is a simple odd cycle of length $h$. Thus there are no other diameter edges, but arbitrary isolated sites are allowed.
+
+**Theorem.** Two distinct realized distances in $S$ each occur on at most $n$ unordered pairs.
+
+**Proof.** The cycle contributes $h\le n$ diameter pairs, so the diameter is rare itself. If $h=3$, the three vertices of the cycle form an equilateral diameter triangle, and [1985](../equilateral-diameter-triangle-classification-1985/theorem.md) applies (in fact that result allows diameter leaves on the triangle). If $h=5$, apply the [regular pentagon theorem](../regular-five-diameter-cycle-rarity-2168/theorem.md) or the [nonregular pentagon theorem](../irregular-five-diameter-cycle-rarity-2170/theorem.md), according to whether the five cycle sites form a regular pentagon. If $h\in\{7,9,11\}$, apply [2152](../odd-diameter-cycles-seven-nine-eleven-2152/theorem.md). For every odd $h\ge13$, apply [2167](../large-simple-odd-diameter-cycles-2167/theorem.md). All four branches permit arbitrary sites that are isolated in the diameter graph. $\square$
+
+**A stronger witness statement for $h\ge7$.** If the second- and third-largest distances both occur more than $n$ times, the minimum distance occurs at most $n$ times. For $h\in\{7,9,11\}$, 2152 forces the cycle sites to be the vertices of a regular polygon, and the regular-polygon minimum argument of [2110, §4](../regular-odd-diameter-cycle-eight-rank-rarity-2110/theorem.md) applies with those same isolated sites. For $h\ge13$, 2167 supplies the minimum directly. We do not generalize this stronger statement to the two small sizes.
+
+The theorem does not cover an odd diameter cycle with pendant diameter edges, except where those edges are covered independently by 1985 in the triangle branch. It also does not cover an arbitrary diameter forest or settle the unrestricted Erdős–Pach conjecture. The assembly exhausts the odd cycle sizes, rather than introducing an additional geometric argument.
