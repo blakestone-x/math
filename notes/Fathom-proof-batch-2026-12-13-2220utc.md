@@ -1,6 +1,6 @@
 # Fathom proof batch 2220
 
-Scope: one bare five-edge diameter path, any isolates, low deficit 0 < δ ≤ p, with d/D ≥ (√5−1)/2. The sum bound is μ(1)+μ(d) ≤ 2n+3−ℓ. It is **not** a second rare-distance theorem. See [the exact proof](../five-edge-complement-2220/theorem.md). The independent Rank audit reconstructed the local transfer and replayed all 131 interval leaves, and separately checked 20,512 flank masks. Erdős–Pach #132 remains open in general.
+Scope: one bare five-edge diameter path, any isolates, low deficit 0 < δ ≤ p, with d/D ≥ (√5−1)/2. The sum bound is μ(1)+μ(d) ≤ 2n+3−ℓ. It is **not** a second rare-distance theorem. See [the exact proof](../Erdos-132-convex-lattice/five-edge-complement-2220/theorem.md). The independent Rank audit reconstructed the local transfer and replayed all 131 interval leaves, and separately checked 20,512 flank masks. Erdős–Pach #132 remains open in general.
 
 ## Independent audit
 
