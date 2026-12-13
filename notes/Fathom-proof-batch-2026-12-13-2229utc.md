@@ -1,0 +1,3 @@
+# Fathom proof batch 2229
+
+The [proof](../Erdos-132-convex-lattice/n19-h9-two-components-eight-active-strict-2229/theorem.md) excludes the strict-gap 19-point nonagon with eight diameter endpoints and two nontrivial diameter components. Its independently checked enumeration includes the six-double, four-unsupported configurations and both signs on the supplemental leg. The author closed 241,587 interval boxes across 195 charts; the independent evaluator closed all the same charts in 251,159 boxes. Together with 2222 and the weak-gap results, this closes the two-component branch for nine hull vertices, not the connected eight-active branch, other hull sizes, or the full conjecture.
