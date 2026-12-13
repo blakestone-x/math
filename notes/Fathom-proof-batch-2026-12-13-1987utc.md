@@ -1,0 +1,5 @@
+# Proof batch 1987: Improving the convex-subset exponent in the inverse theorem
+
+The [weighted three-anchor proof](../Erdos-132-convex-lattice/convex-subset-threshold-fifty-one-fifty-seconds-1987/theorem.md) lowers the sufficient exponent from 1−1/4096 in [Davis's stated inverse theorem](https://itsdavis.com/solved-conjectures/results/fishburn-polygon-rigidity/proof/) to 51/52+ε for each fixed positive ε in the stated range. When there are O(n) total distances, that many points in strict convex position force the whole set onto boundedly many concentric circles, with at most the center exceptional. The proof credits the three-anchor method and improves the count by weighting shared profiles and bounding the total of rich conjugate domains before taking their fibers. The [independent audit](../Erdos-132-convex-lattice/convex-subset-threshold-fifty-one-fifty-seconds-1987/audit.md) checks the analytic and replay gates.
+
+The exponent is sufficient, not claimed sharp or valid at its endpoint. This proof does not decide Erdős–Pach #132 for every finite order.
