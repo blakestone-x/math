@@ -1,0 +1,3 @@
+# Proof batch 1982: Isolated empty jumps amid arbitrary single-leg runs
+
+The [theorem](../Erdos-132-convex-lattice/isolated-empty-jumps-mixed-runs-1982/theorem.md) extends the no-unit-cut pure matching proof: both neighbors of every doubly missing jump must be full, but all other single-leg runs can have arbitrary orientations or lengths. If the second-largest is rich, the third-largest occurs on at most n−1 pairs. The [independent audit](../Erdos-132-convex-lattice/isolated-empty-jumps-mixed-runs-1982/audit.md) checks the transfer from final 1981 and the high-deficit branch. Adjacent nonfull and empty jumps, unit cuts, and general diameter graphs are not covered.
