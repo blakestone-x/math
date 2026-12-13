@@ -1,0 +1,1345 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[top=.94in,bottom=1.00in,left=1.09in,right=1.09in,headheight=15pt,headsep=17pt,footskip=31pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,booktabs,array,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{172B39}
+\definecolor{accent}{HTML}{075B64}
+\definecolor{pale}{HTML}{E6F1F1}
+\definecolor{quiet}{HTML}{496472}
+\definecolor{warm}{HTML}{A54724}
+\usepackage[colorlinks=true,allcolors=accent,bookmarksnumbered=true,pdfauthor={Research draft},pdftitle={A 13/25 exponent for rare planar distances}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{quiet}\sffamily\footnotesize RARE PLANAR DISTANCES\enspace/\enspace RESEARCH DRAFT}
+\fancyhead[R]{\color{quiet}\sffamily\footnotesize DISCRETE GEOMETRY\enspace/\enspace ERD\H OS--PACH \#132}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Research draft\quad/\quad 13 December 2026}
+\fancyfoot[R]{\color{accent}\sffamily\small\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{firstpage}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{7pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{accent}\sffamily #1}{#1}}}
+\newcommand{\headword}[1]{\par\smallskip\noindent{\color{accent}\sffamily\bfseries #1}\enspace}
+\newcommand{\doc}[2]{\href{https://github.com/blakestone-x/math/blob/72a3160bdb5df309852572fcdd87641ee2887550/Erdos-132-convex-lattice/#1}{#2}}
+\newcommand{\base}[1]{\doc{rare-distance-four-elevenths-manuscript-1703/rare-distances.pdf}{#1}}
+\newcommand{\repo}[3]{\href{https://github.com/blakestone-x/math/blob/#1/Erdos-132-convex-lattice/#2}{#3}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\boldname}[1]{\textsf{\bfseries\color{accent}#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\angles}{\mathcal A}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newtheoremstyle{research}{8pt}{5pt}{\normalfont}{}{\sffamily\bfseries\color{accent}}{.}{.5em}{}
+\theoremstyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\proofname}{\sffamily\bfseries\color{accent}Proof}
+\newcommand{\refline}[1]{\par\smallskip\noindent{\footnotesize\color{quiet}\sffamily #1}\par}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=9000
+\raggedbottom
+
+\begin{document}
+\color{ink}
+\thispagestyle{firstpage}
+\noindent{\color{accent}\sffamily\small\bfseries DISCRETE GEOMETRY\enspace/\enspace ERD\H OS--PACH \#132}\hfill
+{\color{quiet}\sffamily\small RESEARCH DRAFT}\par
+\vspace{5pt}
+{\color{accent}\hrule height 0.85pt}
+\vspace{15pt}
+{\noindent\fontsize{24}{28}\selectfont\bfseries
+A 13/25 exponent for\\rare planar distances\par}
+\vspace{10pt}
+\noindent{\small\color{quiet}\sffamily Prepared for Blake Stone\quad/\quad AI-assisted research draft\quad/\quad Not externally refereed}\par
+\vspace{15pt}
+\begingroup\small
+\noindent\boldname{Abstract.}\enspace
+In an $n$-point planar set, call a distance rare if it occurs on at least one and at most $n$ unordered pairs. We prove that the minimum number of distinct rare distances grows faster than $n^{13/25}$. The proof starts with many pairs at the largest distances and produces triangles whose distances to a common test point have close ranks. Their records cannot repeat often enough. Two mechanisms limit repetition: a confocal correspondence controls comparisons between different shapes, and a rotation estimate controls copies of the same shape. We restrict test images before choosing a common point of several copies, without removing any possible anchors.
+\par\endgroup
+
+\sect{The result}
+
+Let $A_0$ consist of $n$ distinct points in $\R^2$, and let $K(A_0)$ count its distinct rare distances. Write $F_J$ for the graph of \emph{all} pairs at the $J$ largest distinct positive distances. Set
+\[
+ \alpha=\frac{13}{25}=.52.
+\]
+\begin{theorem}\label{th:main}
+Along every sequence with $n\to\infty$, $K(A_0)\le n/128$, $J\to\infty$ and $J=O(n^\alpha)$, we have $e(F_J)=o(nJ)$. In particular all but $o(J)$ of these $J$ distances are rare.
+\end{theorem}
+\begin{corollary}
+Without a hypothesis on $K$, $\displaystyle\min_{|A_0|=n}K(A_0)/n^{13/25}\to\infty$.
+\end{corollary}
+\begin{proof}
+Each nonrare distance contributes more than $n$ pairs, proving the last assertion of the theorem from the edge bound. If $K(A_0)=O(n^\alpha)$ along a sequence, then $K(A_0)\le n/128$ eventually. Take $J=\max(2K(A_0)+2,\ceil{n^{2/5}})$. Guth and Katz~\cite[Theorem~1.1]{GK} give $\gg n/\log n$ distinct distances, enough for this prefix even with an arbitrary fixed implied constant. At least half the prefix would be nonrare, a contradiction.
+\end{proof}
+
+\headword{Scope.}
+This is a growth bound for Erd\H os--Pach \#132~\cite{Bloom}. It does not settle the two-distance assertion for every finite cardinality, or give a nearly linear rate. For the qualitative divergence see Mehta~\cite{Mehta}, who credits earlier Plasma AI work. Davis~\cite{Davis} reports a power bound with exponent $1/32768$. We make no priority or formal verification claim. The onset is not evaluated.
+
+\headword{What changes.}
+The previous \repo{142cfc7aa43011a9eda690419ed820ff6274bdcc}{rare-distance-251-over-500-growth-1827/theorem.md}{exponent $251/500$} used an exceptional set of anchors. Here the bad locations are removed only as test outputs. The choice works for every center of rotation. This matters when many isometries send the same point to the same image.
+
+\clearpage
+\sect{How the proof fits together}\label{sec:route}
+
+The hypothesis on $K$ matters for the edge estimate. On a regular $n$-gon every distance is rare, yet each cyclic step below $n/2$ gives $n$ pairs of one length. Thus a growing prefix can contain nearly $nJ$ edges. Our hypothesis gives a short list of distance ranks and excludes excessive concentration on circles.
+
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily, line width=.6pt,
+box/.style={draw=accent, rounded corners=2pt, fill=pale, align=center, inner sep=6pt, text width=58mm},
+wide/.style={box,text width=127mm},
+link/.style={-{Stealth[length=2mm]},draw=accent}]
+\node[wide] (p) {Many long edges give an ordered set of sites with few violations of a supporting line at each site.};
+\node[box,below=7mm of p.south,anchor=north,xshift=-34mm] (a) {Packing in the translation plane \\ limits every nonzero displacement.};
+\node[box,below=7mm of p.south,anchor=north,xshift=34mm] (b) {Packing at the original sites\\ gives short rank windows.};
+\node[wide,below=7mm of a.south,anchor=north,xshift=34mm] (c) {A triangle and a test site give a record of three squared distances.\\ Many short rank windows force many equal records.};
+\node[box,below=7mm of c.south,anchor=north,xshift=-34mm] (d) {Different shapes: charge a conic in the test plane or the anchor plane.};
+\node[box,below=7mm of c.south,anchor=north,xshift=34mm] (e) {One shape: use rotation energy and common images of direct isometries.};
+\node[wide,below=7mm of d.south,anchor=north,xshift=34mm] (f) {Combine the two bounds on the original set of incidences.\\ Too few equal records remain, a contradiction.};
+\draw[link] (p.south -| a.north)--(a.north);
+\draw[link] (p.south -| b.north)--(b.north);
+\draw[link] (a.south)--(c.north -| a.south);
+\draw[link] (b.south)--(c.north -| b.south);
+\draw[link] (c.south -| d.north)--(d.north);
+\draw[link] (c.south -| e.north)--(e.north);
+\draw[link] (d.south)--(f.north -| d.south);
+\draw[link] (e.south)--(f.north -| e.south);
+\end{tikzpicture}
+\end{center}
+
+\headword{Reading order.}
+Sections~\ref{sec:pool}--\ref{sec:shell} construct the ordered set and establish the geometric inputs. Sections~\ref{sec:conf}--\ref{sec:two} count coincidences between shapes. A special case of that count, with no pinning, gives the local circle estimate for Section~\ref{sec:core}. Sections~\ref{sec:pin}--\ref{sec:numbers} restrict the union of many isometric copies. We test this restriction on one shape, then return to the entire incidence layer in Sections~\ref{sec:layer}--\ref{sec:end}.
+
+\headword{Conventions.}
+Write $\ll$ and $\gg$ for bounds up to positive constant factors, and $\asymp$ for both. Constants may depend on a fixed lower bound in a contradiction sequence and on fixed exponents. An upper power $a$ means at most $n^{a+o(1)}$, and similarly for a lower power. We take subsequences for limits of bounded logarithms to base $n$. A fixed number of dyadic selections costs at most a fixed power of $L=\log(2n)$; where a density is needed before further losses, we give it explicitly. All terminating decimals are exact.
+
+\headword{Parameters.}
+The fixed numerical choices for the main application are
+\[
+ \alpha=.52,\qquad \sigma=.097,\qquad G=.5222,\qquad
+ \eps_0=1/50000,\qquad \beta=1/250.
+\]
+Here $\sigma$ controls the size of a local part, $G$ the cutoff for a circle with many sites, $\eps_0$ the incidence loss and $\beta$ the saving on nonzero displacements. We first prove several estimates for general parameters and then substitute these values.
+
+\clearpage
+
+\sect{From long edges to an ordered pool}\label{sec:pool}
+
+Assume Theorem~\ref{th:main} fails. On a subsequence $D=e(F_J)/n\ge cJ$ for some fixed $c>0$. Put $H=J\log(2J)$. Since each nonrare length accounts for more than $n$ pairs, the total number of lengths including zero is at most $n/2+K(A_0)+1\le n$ for large $n$.
+
+\headword{Two bounds on the long-edge graph.}
+For disjoint sets $U,V$ with $2\le a=|U|\le b=|V|$ and all cross edges in $F_J$,
+\begin{equation}\label{eq:biclique}
+ ab\ll H^2.
+\end{equation}
+Indeed $b\le 2J^2$ by fixing two centers in $U$. Mathialagan's bipartite distance theorems~\cite[Theorems 1.3--1.4]{Mathialagan} give $\gg\sqrt{ab}/\log(2b)$ cross distances, with the logarithm unnecessary for $a\le b^{1/3}$. This proves~\eqref{eq:biclique}. For every $S\subseteq A_0$ we also have
+\begin{equation}\label{eq:hereditary}
+ e(F_J[S])\ll H|S|.
+\end{equation}
+If $\lambda$ is the smallest of the $J$ lengths, lift each $x\in S$ to $(x,|x|^2)$. The halfspace for $y\in S$ is $t-2y\cdot x+|y|^2\ge\lambda^2$ in $(x,t)$-coordinates. Its incidences count ordered graph edges. No diagonal pair is incident, so the two label sets of any incidence biclique are disjoint. By~\eqref{eq:biclique} there is no $K_{k,k}$ for $k=\lceil C_2 H\rceil$ with $C_2$ sufficiently large. Chan and Har-Peled~\cite[Lemma 3.12]{Chan} give $O(k)$ times the sum of the numbers of points and halfspaces in dimensions at most three, proving~\eqref{eq:hereditary}. A sufficiently small boundary shift can make the finite incidence tests strict.
+
+\headword{Degree and direction.}
+In particular $D\ll H$. In the set of vertices of degree at least $C_1 H$ there are at most $2Dn/(C_1H)$ sites; by~\eqref{eq:hereditary}, for large fixed $C_1$ the induced edges cost at most $Dn/4$. Vertices of degree below $D/8$ cost at most $Dn/8$ further edges. Dyadic degree classes $[d,2d)$ between the cutoffs carry total degree at least $Dn/2$. As $\sum_d\sqrt{d/H}=O(1)$, some class has $\gg nD/\sqrt{dH}$ sites. Here $D/8\le d\ll H$.
+
+Divide directions into 36 fixed equal sectors, assigning boundary directions once. At every site in the class, some sector contains at least $d/36$ long neighbors. Retain a largest common choice of sector, rotating its central direction vertically upward. Each retained site $x$ therefore has $\gg d$ witnesses $y$ in the original set with
+\[
+ y_2>x_2,\qquad |y_1-x_1|\le (y_2-x_2)/10 .
+\]
+The slope cutoff follows from $\tan(\pi/36)<1/10$.
+
+\headword{Supporting lines.}
+By Appendix~\ref{app:dense}, every circle has fewer than $n^{.751}$ sites of $A_0$ for large $n$, since $K(A_0)\le n/128$. We delete no sites for this purpose. Use all original witnesses. At $x$ let $a_x$ be a median of $-(y_1-x_1)/(y_2-x_2)$ over its witnesses. A violation at $x$ is a site $z\ne x$ satisfying
+\[
+ z_2-x_2\le a_x(z_1-x_1).
+\]
+On the right of $x$, including a vertical tie, all violations have $(z-x)\cdot(y-x)\le0$ for the same half of the witnesses, those whose values of $-(y_1-x_1)/(y_2-x_2)$ are at least $a_x$. On the left take ratios at most $a_x$. Then $|z-y|>|x-y|$; all these new edges are long. By~\eqref{eq:biclique} there are $O(H^2/d)$ violations on either side, also allowing a singleton since $d\ll H$.
+
+Join two sites if either violates the other's supporting line. This includes every \emph{steep} pair, meaning $|\Delta x_2|>|\Delta x_1|/10$. Trimming degrees above twice an upper bound for the average leaves at least half the sites. We obtain an ordered pool $P$, in horizontal lexicographic order, with maximum undirected violation degree at most an integer $B_0$, where
+\begin{equation}\label{eq:pool}
+ m=|P|\gg nD/\sqrt{dH}\gg n/L,\qquad B_0\asymp H^2/d\ll J L^2 .
+\end{equation}
+Use a padded upper bound $B=\max(B_0,\ceil{n^{2/5}})$, so
+\[
+ n^{2/5}\le B\le n^{\alpha+o(1)},\qquad B=o(m),\qquad q=n/m\ll L.
+\]
+This is a bound on the degree, not an estimate of its actual size. The order and sites are unchanged. We have used $D\gg J\to\infty$ and $H/D\ll L$, not a positive power lower bound for $J$.
+
+\headword{What the order guarantees.}
+Write $P=(p_1,\ldots,p_m)$ for the pool. Distances may always be ranked in the original increasing list, including zero; missing values on a subsequence do not matter.
+\begin{lemma}\label{lem:gap}
+In any subsequence of $P$, every line contains $O(B)$ sites. A given displacement occurs on only $O(B)$ ordered pairs at index gap at least $g=2B+2$.
+\end{lemma}
+\begin{proof}
+For two sites $x<x'$ at gap at least $g$, at least one intervening site $z$ is joined to neither. For the two successive segments the horizontal coordinates strictly increase, since vertical pairs are steep. Nonviolation in both directions gives
+\[
+ a_x<\operatorname{slope}(x,z)<a_z<\operatorname{slope}(z,x')<a_{x'}.
+\]
+The full slope is a strict weighted mean of the two slopes. Thus
+\begin{equation}\label{eq:gap}
+ a_x<\operatorname{slope}(x,x')<a_{x'} .
+\end{equation}
+This prohibits three collinear sites separated by two successive gaps at least $g$, giving the line bound. Reverse a displacement if necessary so its horizontal component is positive; vertical displacements cannot occur at this gap. If more than $g$ qualifying pairs have that displacement, the first and last starts $x,x'$ in this list are separated by at least $g$, as are the corresponding ends $y,y'$ since translation preserves lexicographic order. At $y$,~\eqref{eq:gap} gives $\operatorname{slope}(x,y)<\operatorname{slope}(y,y')$; at $x'$ it gives $\operatorname{slope}(x,x')<\operatorname{slope}(x',y')$. Corresponding slopes are equal, a contradiction.
+\end{proof}
+
+In fact the last proof gives a \emph{rectangle condition}. For two ordered long pairs $(i,k),(j,l)$ with $p_k-p_i=p_l-p_j$, at least one connector gap $|i-j|,|k-l|$ is less than $g$. Indeed if both were long, the two strict slope comparisons above would contradict each other. Identical pairs satisfy the condition trivially. The order between the middle endpoints is irrelevant; they may coincide. Also, for $i<j<k$ with both successive gaps long, the two increments have positive dot product by~\eqref{eq:gap}, so the outer distance exceeds both inner distances.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,scale=1.05,line cap=round,font=\small]
+\coordinate (i) at (0,0); \coordinate (j) at (2,.36);
+\coordinate (k) at (3.3,-.45); \coordinate (l) at (5.3,-.09);
+\draw[accent,very thick,-Stealth] (i)--(k);
+\draw[accent,very thick,-Stealth] (j)--(l);
+\draw[thin,quiet,dashed] (i)--(j) (k)--(l);
+\foreach \u/\a/\t in {i/above left/x,j/above/x',k/below/y,l/above right/y'}{
+ \fill[ink] (\u) circle (1.3pt) node[\a] {$\t$};}
+\node[align=left,text width=6.2cm,anchor=west] at (6.3,0)
+{\color{quiet}\footnotesize\sffamily Equal long vectors (solid) force equal connector slopes (dashed). If both connectors were long, the support slope at $y$ would lie between the two slopes in the opposite order from the support slope at $x'$. Schematic, not to scale.};
+\end{tikzpicture}
+\end{center}
+
+\headword{A packing fact used twice.}
+For a finite list of $N$ disks in the plane and a finite set of sites off their boundaries, the membership words split into $O(\xi^{-2})$ classes of Hamming diameter at most $2\xi N$, for any $0<\xi\le1$. For $N=0$ use one class. Otherwise take a maximal collection of $r$ words at pairwise distance greater than $\xi N$ and assign each word to a representative within $\xi N$. Here are the details of the trace method of Haussler and Chazelle as presented by Mustafa~\cite{Mustafa}.
+
+Any $t\ge1$ coordinates admit at most $t(t-1)+2$ traces by counting regions of a circle arrangement: after the first circle each new one adds at most twice the previous number of circles to the region count. Repetitions do not increase it. In particular no four coordinates are shattered, that is, realize all patterns.
+
+In a binary family in which no $d+1$ coordinates are shattered, the number of pairs differing on just one coordinate is at most $d$ times the family size. Split on the last bit. Internal pairs are bounded by the corresponding counts in the union and intersection of the projected slices. Cross pairs number the size of the intersection. The union has dimension at most $d$ and a nonempty intersection at most $d-1$, giving induction with dimension zero immediate. With integer weights on words, weight each pair by the smaller weight of its endpoints and sum over positive integer thresholds. The same bound uses total weight.
+
+Sample $t=\ceil{12/\xi}$ coordinates independently with replacement, weighting traces by the number of representatives inducing them. The weighted pair count is at most $3r$. At a sampled position condition on all other positions. A projected class of $u$ representatives split into $a,u-a$ contributes at least $a(u-a)/u$, with expectation at least $\xi(u-1)/2$ by counting separated pairs. There are at most $t^2+2$ projected classes and each pair differs at a unique sampled position. Thus
+\[
+ 3r\ge(t\xi/2)(r-t^2-2),\qquad r\le 2(t^2+2)\le342/\xi^2 .
+\]
+
+\sect{The multiplicity of a translation}\label{sec:displ}
+
+For $v\ne0$ let $r(v)$ count ordered pairs of $P$ of displacement $v$. Write $r_\ell,r_s$ for its long and short counts, where an absolute index gap of at least $g=2B+2$ is long. Put
+\[
+ E_s=\sum_{v\ne0}r_s(v)^2,\qquad E_\ell=\sum_{v\ne0}r_\ell(v)^2.
+\]
+We need the uniform saving
+\begin{equation}\label{eq:disp}
+ \max_{v\ne0}r(v)\le m n^{-\beta}.
+\end{equation}
+The gap lemma bounds only long multiplicities. To handle short ones, apply the packing fact in the plane of \emph{translations}, not in the plane of sites.
+
+\headword{Swapping sides.}
+The rectangle condition gives $r_\ell(v)\le4g$ by fixing one pair with this displacement: every other pair has its start or end within fewer than $g$ places of the corresponding fixed site, and either index determines the pair. Two distinct long pairs $(i,k),(j,l)$ with equal vector give
+$p_j-p_i=p_l-p_k\ne0$, with at least one of these connector pairs short. This relabeling is injective. Identical pairs cost at most $m^2$ in total. Hence
+\[
+ E_\ell\le m^2+2\sum_{v\ne0} r_s(v)r(v)
+ \le m^2+2E_s+O(mg^2),
+\]
+using $\sum_v r_s(v)\le2mg$.
+
+\headword{Words in the translation plane.}
+Let $J_i=\{j:|j-i|<g\}$, including $i$. For each base $i$ and test $k$ with $|k-i|\ge2g$, use a column $(i,k,h)$ for each rank cut
+\[
+ \min_{j\in J_i}R(j,k)\le h<\max_{j\in J_i}R(j,k),
+\]
+where $R(j,k)$ is the rank of the distance between these sites. There are at most $6gmn$ columns. Indeed for fixed $k$, split the bases by side of $k$ and residue modulo $3g$. Reading outward within one class, successive neighborhoods are separated by a long gap and are also at long gaps from $k$. Thus each step increases the ranks, and a class uses at most $n$ cuts. Truncated neighborhoods work the same way.
+
+For any finite translation family the bit at $v$ asks whether $p_i+v$ lies in a disk about $p_k$ of radius between ranks $h$ and $h+1$. Choose each radius to avoid all boundary ties. These are disk tests about $p_k-p_i$ in the translation plane. Thus the family splits into $O(\xi^{-2})$ classes of Hamming diameter at most $12\xi gmn$.
+
+\headword{Common bases.}
+For $v\ne0$ let $X_v$ be the set of $i$ with $p_i+v=p_j$ for some $j\in J_i$. Thus $|X_v|=r_s(v)$. For distinct $v,w$ in one class put $t=|X_v\cap X_w|$. We claim
+\begin{equation}\label{eq:commonbases}
+ t\ll gn(1/m+\sqrt{\xi/m}).
+\end{equation}
+Suppose $t>0$. Each common base has at least $m/2$ tests because $m\ge8g$ eventually. Both translates are actual sites in that neighborhood, so the rank difference in absolute value is counted exactly by disagreements at the corresponding columns. At least $tm/4$ incidences therefore have difference at most $W=48\xi gn/t$.
+
+For such an incidence set $y=p_i+v-p_k$. The ranks specify $|y|^2,|y+w-v|^2$. Subtraction gives a linear projection of $y$ since $w\ne v$, so there are at most two vectors $y$. Each has at most $4g$ realizations by the long-gap rule and each realization fixes both $i,k$. Counting ordered rank pairs,
+\[
+ tm/4\le8gn(2W+1).
+\]
+Substitution and solution of this quadratic bound give~\eqref{eq:commonbases}, also when $W<1$.
+
+\headword{The energy of short pairs.}
+Take $R\ge C_0\sqrt{gn}$ with $C_0$ sufficiently large. Pack the vectors for which $R\le r_s(v)<2R$, taking
+\[
+ \xi=\min(1,c_0 R^4/(mg^2n^2))
+\]
+for sufficiently small $c_0>0$. Then~\eqref{eq:commonbases} is at most $R^2/(2m)$. In a class of $b$ vectors, if $I$ counts total memberships in the sets $X_v$, Cauchy--Schwarz on the bases gives
+\[
+ I^2/m\le I+b^2R^2/(2m)\le I+I^2/(2m).
+\]
+Thus $I\le2m$ and the class costs at most $2RI$ in short energy. Summing over the packing classes gives
+\[
+ \sum_{R\le r_s(v)<2R} r_s(v)^2\ll mR+m^3g^4n^4/R^7.
+\]
+Take $R_0=C_0 m^{1/4}g^{3/8}n^{1/2}\ge C_0\sqrt{gn}$. The contribution below $R_0$ is at most $2mgR_0$. Sum the last bound at $R=2^j R_0\le m$ for nonnegative $j$. The two geometric sums and the earlier side swap give
+\[
+ E_s+E_\ell\ll m^2+m^{5/4}g^{11/8}n^{1/2}.
+\]
+Here $mg^2$ is absorbed since $g\le m\le n$.
+
+\headword{One vector.}
+Fix $v\ne0$ with $r=r_s(v)>0$. Compare it with zero in the same rank words. At bases in $X_v$ the total width over the tests is at most $6gmn$. At least $rm/4$ incidences thus have width at most $24gn/r$. As above each rank pair determines at most two possibilities for $y=p_i-p_k$. There are $O(gn^2/r)$ possible $y$, since $gn/r\ge1$. Each occurrence uses a distinct long pair. Cauchy--Schwarz gives $r^2m^2\ll(gn^2/r) E_\ell$. Restoring $r_\ell(v)\le4g$, also when $r=0$, gives
+\[
+ r(v)\ll(gn^2)^{1/3}+m^{-1/4}n^{5/6}g^{19/24}.
+\]
+The upper powers are $(\alpha+2)/3$ and $7/12+19\alpha/24=199/200<1-\beta=.996$. As $m\gg n/L$, this proves~\eqref{eq:disp}.
+
+\headword{Why this step needs the energy.}
+The trivial bound $r_s(v)\le m$ need not improve even when few directions occur. The packing argument first limits the common bases of \emph{different} translations. The side swap then returns this information to the long pairs used to test just one translation.
+
+\sect{Local parts and telescoping rank spans}\label{sec:parts}
+
+For this section, take all of $P$ or an ordered subsequence $Y$ of size $m'$ with $B=o(m')$, and write $q'=n/m'$. Use a part parameter $s\to\infty$, $s=o(B)$. All tests range over $Y$, even sites we do not use as anchors. Use disjoint groups of $B$ consecutive sites in this order, leaving the last incomplete group for tests only.
+
+\headword{The active columns.}
+A column consists of a test site $z$ and a cut strictly between consecutive distance ranks, with bit equal to membership in the corresponding disk about $z$. A group is active for that column if both bits occur among its sites not steep to $z$. Count the active columns in group $b$ by $c_b$.
+
+Each column is active in $O(1)$ groups. Treat the two sides of $z$ separately, reading outwards and ignoring the group of $z$. Among sites not steep to $z$, an outside site before an inside site forces the pair to be steep: otherwise the two successive increments have positive dot product. If an inversion occurs, between the first outside and last inside, each intermediate site is steep to $z$ or to one of these endpoints. The interval thus spans at most $3B+2$ sites, and every mixed group on that side meets it. Without inversion at most one group on that side is mixed.
+
+At a fixed group keep the actual bits of \emph{all} its sites on its active columns. The packing fact of Section~\ref{sec:pool} at $\xi=256\sqrt{s/B}\le1/2$ gives at most $342/\xi^2\le B/(100s)$ parts. Discard parts smaller than $s$ as anchors, costing at most $B/100$ sites per full group. Subdivide the others into sizes in $[s,2s)$, adjoining the last remainder to a full part. These disjoint parts cover $\gg m'$ sites and satisfy
+\begin{equation}\label{eq:active}
+ \sum_b c_b\ll nm',\qquad
+ \text{active disagreements per pair in a part of group } b
+ \ \ll\sqrt{s/B}\,c_b .
+\end{equation}
+
+\headword{Placements and records.}
+A placement is an ordered pair or triple of distinct sites within a part. A record at a test $z$ is the corresponding ordered list of squared distances. Its width is the span of their ranks, largest minus smallest. A shape is a placement up to Euclidean isometry including reflection; the order of the anchors matters.
+
+For $l=2,3$, any family of $M\asymp m's^{l-1}$ distinct placements of $l$ sites has $\gg Mm'$ placement--test incidences of width
+\begin{equation}\label{eq:generalwidth}
+ O(q'\sqrt{Bs}).
+\end{equation}
+Indeed excluding tests steep to any anchor costs $O(MB)=o(Mm')$. Every rank cut within the span at a remaining test is an active disagreement of the first anchor with some other anchor. Each group contributes $O(Bs^{l-1})$ placements. By~\eqref{eq:active} the total usable width is $O(Mn\sqrt{Bs})$; discard at most half the usable mass by averaging.
+
+\begin{lemma}[Rank telescope]\label{lem:telescope}
+Suppose parts of total size $\gg m'$ have more than $s/10$ sites each on a line, or each on a proper conic, allowed to vary with the part. A \emph{proper conic} means a nonempty real degree-two locus with invertible homogeneous matrix. There are $M\asymp m'$ ordered triples within the designated sites, collinear in the line case and noncollinear in the conic case, with $\gg Mm'$ incidences of width $O(q'\sqrt{B/s})$.
+\end{lemma}
+\begin{proof}
+On a line, split the sites in order into two consecutive halves differing in size by at most one. The projection of any test cannot be interior to both spans. Hence on at least one half, distances to that test are monotone, allowing endpoint ties.
+
+On a proper conic, take a component with at least half the designated sites; there are at most two components by affine classification. Order the sites along it, choosing a cut outside the finite site set in the closed case. Split into five consecutive lists of sizes differing by at most one. For the quadratic equation $Q(x)=0$, the gradient is nonzero on the locus, since a zero there would yield a kernel vector $(x,1)$ for the homogeneous matrix. Critical points of squared distance to $z$ satisfy
+\[
+ \det(\nabla Q(x),x-z)=0 .
+\]
+This condition is equivalent to criticality because the tangent is perpendicular to the gradient. If the determinant vanishes identically on the conic, distance is constant on the chosen component. Otherwise there are at most four critical points by B\'ezout: a nonsingular homogenized conic is irreducible even over $\mathbb C$, and the determinant polynomial has degree at most two. Thus at least one of the five disjoint arc spans has no interior critical point. Distances along that list are monotone, endpoints included.
+
+Take consecutive triples in each list, without wraparound. On the chosen monotone list for a test the sum of their spans is at most twice the endpoint span, since each consecutive difference is used at most twice. If an endpoint is steep to the test, discard the contribution of this part and test. There are at most ten fixed endpoints per part, so the loss costs $O(m'B)=o(Mm')$ incidences. It does not matter that the chosen list may depend on the test. The retained mass is $\gg Mm'$.
+
+Every unit of endpoint span is an active disagreement. Summing over the bounded number of possible endpoint pairs, then at most $B/s$ parts per group, gives
+\[
+ O\left(\sum_b (B/s)\sqrt{s/B}\,c_b\right)=O(m'n\sqrt{B/s}).
+\]
+Averaging finishes the proof. The conic triples are noncollinear since a proper conic contains no line.
+\end{proof}
+
+\begin{lemma}[Line extraction]\label{lem:line}
+In the line case suppose $B^2(q')^4/(sn)=o(1)$. Write $X'=B(q')^4$. Some ordered shape yields $r=O(m')$ distinct direct isometries $g_i$ sending its first anchor to zero and its second onto the positive horizontal axis. There are sets $D_i\subseteq g_i(Y)$ with
+\begin{equation}\label{eq:line}
+ \sum_i |D_i|\gg rm',\qquad
+ \eta=\max(1,|\bigcup_iD_i|/m')
+ \ll\min\big(X'r/(ns),\sqrt{X'/s}\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the triples from Lemma~\ref{lem:telescope}. Count the narrow records just once per placement per record, still giving $\gg Mm'$ mass since two fixed anchors allow at most two tests. The number of different records is $V\ll n(q')^2B/s$. Two noncongruent ordered triples share only $O(B)$ records. Indeed with translated anchors $0,u,bu$ and squared entries $\ell_0,\ell_1,\ell_2$,
+\[
+ \ell_2-\ell_0=b(\ell_1-\ell_0)+b(b-1)|u|^2,\qquad b\ne0,1 .
+\]
+Equal relations force congruence; distinct ones in a collision prescribe $\ell_1-\ell_0$, restricting the test to a line with $O(B)$ sites by Lemma~\ref{lem:gap}.
+
+Assign each record to its most frequent shape. If its total frequency is $f$ and its largest shape frequency is $f_0$, it gives at least $f(f-f_0)$ ordered cross-shape pairs. Cauchy--Schwarz bounds the erasures by $O(M\sqrt{VB})=o(Mm')$ by hypothesis. The remaining supports separate by shape. Drop shapes with support exceeding a sufficiently large constant times $V/M$ times their placement count. This costs an arbitrarily small fraction of the placements and therefore at most that fraction of $Mm'$ records. Some surviving shape has $r$ placements with $\gg rm'$ records on support $O(Vr/M)$.
+
+The direct normalizations in the statement agree on the third anchor by ordered collinearity; the frames are distinct since a frame fixes the inverse of the entire normalized triple. For $D_i$ use the images of the retained tests. There are at most two images per record, giving union size $O(Vr/M)$, or at most two per pair of first ranks, giving $O(nq'\sqrt{B/s})$. Dividing by $m'$ proves~\eqref{eq:line}; the mass bound absorbs the maximum with one.
+\end{proof}
+
+\sect{Two incidence bounds}\label{sec:inc}
+
+We use the following form of the crossing argument. Suppose $b$ lines or positive-radius circles of one type meet pairwise at most twice, and at most two curves contain any two distinct points. On $a$ points their incidence count is
+\begin{equation}\label{eq:cross}
+ O\big((ab)^{2/3}+a+b\big).
+\end{equation}
+Join consecutive incident points along each curve, dropping one arc per nonempty circle. There are at least $I-b$ edges with multiplicity at most two. Keeping one per pair gives a simple graph drawn with $O(b^2)$ crossings after a local perturbation, since any two curves meet at most twice. The crossing lemma gives~\eqref{eq:cross}. Indeed in a minimum-crossing drawing adjacent edges need not cross, by swapping initial segments and smoothing. Sampling vertices independently at probability $p$ and using the planar bound after deleting one edge per crossing gives $p^2 E\le3pa+O(p^4 b^2)$ for the retained simple graph of $E$ edges before sampling. Take $p=6a/E$ if $E>6a$. This proves the bound, including for equal-radius circles, whose centers through two points have at most two choices.
+
+For $a$ points and distinct bounded-degree algebraic curves in a fixed bounded-complexity $d$-dimensional family, no two sharing an irreducible component, use Sharir and Zahl~\cite[Theorem~1.3 and Definition~3.1]{SZ}. With positive integer weights totaling $W$ and maximum at most $R$, the resulting bound for each fixed $\eps>0$ is
+\begin{equation}\label{eq:weighted}
+ I_{\rm wt}\ll_\eps a^{2/3}W^{2/3}R^{1/3}
+ +a^{2d/(5d-4)}W^{(5d-6)/(5d-4)+\eps}R^{2/(5d-4)}
+ +aR+W.
+\end{equation}
+Apply the unweighted theorem to curves of weight at least $j$ and sum over $j$. Their counts $b_j$ have sum $W$, so for $0<\omega<1$,
+$\sum b_j^\omega\le R^{1-\omega}W^\omega$ and $b_j^\eps\le W^\eps$.
+All positive-radius circles belong to a three-dimensional projective linear system. The full conic family has dimension five. Below we also give an explicit four-dimensional family of record ellipses and a three-dimensional family of polynomial graphs.
+
+\sect{A uniform estimate for concentric shells}\label{sec:shell}
+
+For any point $u$ in the plane let $P_u(g')$ consist of sites on positive-radius circles about $u$ carrying more than $n^{g'}$ sites of $P$ each. The center need not be a site.
+
+\begin{lemma}\label{lem:shell}
+For $G=.5222$, uniformly in the center $u$,
+\begin{equation}\label{eq:shell}
+ |P_u(G)|=o(n/L^6).
+\end{equation}
+\end{lemma}
+Since $m\gg n/L$, this is also $o(m/L^3)$, the scale needed for later deletions of test incidences.
+
+\begin{proof}
+A violation on a subsequence chooses a center $u$ for each set. Split the relevant circles into dyadic occupancy bands $(U,2U]$ beginning at $n^G$. Some band carries a subsequence $Y$ of size $m'\gg n/L^7$. Use all sites of the band, so $u\notin Y$. Write $\rr$ for its radius list, $k=|\rr|\le m'/U$, and
+\[
+ q'=n/m'=n^{o(1)},\qquad X'=B(q')^4\le n^{\alpha+o(1)}.
+\]
+Rebuild the groups and parts of Section~\ref{sec:parts} on $Y$ in the inherited order with $s'=\ceil{n^\zeta}$ as part parameter. Use these ranges for $n^{\rho_-}\le U\le n^{\rho_+}$:
+\[
+ \begin{array}{c|cc}
+ \zeta&\rho_-&\rho_+\\\midrule
+ .0905&.5222&.570\\
+ .275&.570&.751
+ \end{array}
+\]
+Use the lower range at a tie. Appendix~\ref{app:dense} gives the upper limit. In both rows $B=o(m')$ and $s'=o(B)$, using $B\ge n^{2/5}$. The degree and long-gap bounds of Section~\ref{sec:pool} hold for this subsequence, with the same $B$. In this proof take $\eps=\eps_0$.
+
+\headword{Radial lines.}
+First suppose that parts with at least half their sites on some line through $u$ cover $\gg m'$ sites. Lemma~\ref{lem:line} applies, with its smallness hypothesis checked below. We get $r=O(m')$ direct frames $g_i$, sets $D_i$ and relative union parameter $\eta$ satisfying~\eqref{eq:line} with $s'$ in place of $s$. Write
+\[
+ g_i(p)=U_i(p-u)+w_i
+\]
+with $U_i$ a rotation matrix. All $w_i=g_i(u)$ lie on the common horizontal axis. A fixed value occurs at most $2U$ times: $g_i^{-1}(0)$ is a site on the shell of radius $|w_i|$ about $u$ and differs from $u$. The images of these two points fix the frame.
+
+For each occurring rotation $V$ put $J_V=\{i:U_i=V\}$, $N_V=|J_V|$, and $M_V=\sum_{i\in J_V}|D_i|$. For any subcollection $\UU$ we have
+\[
+ \sum_{V\in\UU}\frac{M_V^2}{N_V}
+ \ll \eta m'\big(m'|\UU|+Br+Bm'\big).
+\]
+Indeed Cauchy--Schwarz on the union gives $M_V^2\le\eta m'\sum_{i,j\in J_V}|D_i\cap D_j|$. Divide by $N_V$ and sum. The diagonal gives the first term in parentheses. For $i\ne j$ the two preimages of a common image differ by the fixed nonzero vector $V^{-1}(w_j-w_i)$. Long gaps give $O(B)$ per ordered pair, hence $O(Br)$ after division. For a fixed short pair its displacement is sent to a horizontal vector by at most two rotations. At each such rotation any $i$ allows at most one $j$ since the $w_j$ are distinct in $J_V$. This costs at most $N_V$ before division, and $O(Bm')$ over all short pairs after division.
+
+Take $\UU$ to consist of matrices with $N_V>C_3\eta$. Then $|\UU|\le r/(C_3\eta)$ and Cauchy--Schwarz gives
+\[
+ \left(\frac{\sum_{V\in\UU}M_V}{rm'}\right)^2
+ \ll 1/C_3+\eta B/m'+\eta B/r .
+\]
+The conditions $B^2(q')^4/(s'n)=o(1)$ for extraction, $\eta B/m'=o(1)$ and $\eta B/r=o(1)$ for this pruning, and $U\eta/r=o(1)$ to remove equal centers below, follow from~\eqref{eq:line} and negativity of
+\[
+ 2\alpha-\zeta-1,\qquad
+ \alpha+(\alpha-\zeta)/2-1,\qquad
+ \rho_++\alpha-1-\zeta .
+ \tag{S2}
+\]
+The first power handles both extraction and $\eta B/r$. Choose $C_3$ sufficiently large and fixed, then discard the indicated rotations. We retain $\gg rm'$ mass; $r,\eta$ still have their original values.
+
+\headword{Pulling back opposite circles.}
+Total ordered overlap of the remaining sets is $\gg r^2m'/\eta$ by Cauchy--Schwarz. Pairs with $w_i=w_j$ cost at most $2Urm'$, negligible by (S2). For each remaining ordered pair $i,j$, a common image $y$ gives $p=g_i^{-1}(y)\in Y$ with
+\[
+ |p-b_{ij}|\in\rr,\qquad b_{ij}=g_i^{-1}(w_j)\ne u .
+\]
+Indeed the distance is $|y-w_j|$. This correspondence is injective for each ordered pair. Take the $k$ circles at each $b_{ij}$ with the given radii, combining coincident circles with multiplicity. Their total weight is at most $r^2 k\le n^3$ eventually. For a fixed $b=b_{ij}$, the nonzero vector $b-u$ is sent to $w_j-w_i$ by $U_i$, leaving at most two choices for $U_i$, each with at most $C_3\eta$ retained indices $i$. For fixed $i$, the value $w_j=g_i(b)$ occurs at most $2U$ times. Thus every circle has weight $O(U\eta)$.
+
+Use~\eqref{eq:weighted} with $d=3$ on $m'$ points, replacing $W$ by $r^2 k$, $R$ by $O(U\eta)$ and $W^\eps$ by $n^{3\eps}$. Multiply the terms by $\eta/(r^2m')$. The cube of the first, the eleventh power of the second, and the last two terms are bounded up to constants by
+\[
+ \frac{(X'/s')^3}{q'nU},\qquad
+ n^{33\eps}\frac{(X'/s')^{17/2}}{(q')^4 U^7},\qquad
+ U(X'/(ns'))^2,\qquad \sqrt{X'/s'}/U .
+\]
+For the first two, substitute $k\le m'/U$ to obtain bounds proportional to $\eta^4 m'/(r^2 U)$ and $n^{33\eps}\eta^{13}(m')^4/(r^4U^7)$. Use $\eta/r\ll X'/(ns')$ and then $\eta\ll\sqrt{X'/s'}$. The net powers of $q'$ are positive, $11$ and $30$. The four upper powers are consequently
+\[
+ \begin{array}{ll}
+ 3(\alpha-\zeta)-1-\rho_-,&
+ 33\eps+\tfrac{17}2(\alpha-\zeta)-7\rho_-,\\
+ \rho_++2(\alpha-\zeta)-2,& (\alpha-\zeta)/2-\rho_- .
+ \end{array}
+ \tag{S3}
+\]
+
+\headword{Nonradial pairs.}
+Otherwise parts without a radial line containing half the part account for $\gg m'$ sites. Take all ordered pairs $i,j$ in those parts noncollinear with $u$. There are $M\asymp m's'$ such placements: for any first site at least half the part is off its radial line. Use~\eqref{eq:generalwidth} and retain a common weak order of radii about $u$ for first anchor and test, losing at most half. There are $\gg Mm'$ incidences and $V\ll nq'\sqrt{Bs'}$ distinct squared-distance records.
+
+With $u$ as origin and $a=|i|^2,b=|j|^2$, the records at squared test radius $c>0$ lie on
+\[
+ (x,y)=(a+c,b+c)-2\sqrt c\,(i\cdot z,j\cdot z),\qquad |z|=1 .
+\]
+This is a nondegenerate ellipse with at most one test per incidence for a fixed placement and radius. Its center and squared first-coordinate half-width give $a+c,4ac$. The common weak order recovers $a,c$ separately, including ties. The second center coordinate gives $b$, and the squared half-width of $x+y$ gives $4c|i+j|^2$, thus $i\cdot j$. There are at most $2U$ first sites and two partners per first site, for weight at most $4U$. Use only labels satisfying that weak order.
+
+\headword{Family dimension.}
+These ellipses lie on a fixed projective hypersurface in coefficient space. Write a general ellipse as $x^TQx+2b^T x+c_0=0$, with vector $x,b$ and positive definite $Q$. Set
+\[
+ \Delta=\det Q,\quad H=-\operatorname{adj}(Q)b,\quad
+ U_j=(b^T\operatorname{adj}(Q)b-c_0\Delta)\operatorname{adj}(Q)_{jj}.
+\]
+Completing the square gives center coordinates $h_j=H_j/\Delta$ and squared coordinate half-widths $N_j=U_j/\Delta^2$. In the scalar notation above, $c^2-h_jc+N_j/4=0$ for $j=1,2$. Subtracting and eliminating $c$ without dividing by $h_1-h_2$ gives
+\[
+ (N_1-N_2)^2-4h_1(N_1-N_2)(h_1-h_2)+4N_1(h_1-h_2)^2=0.
+\]
+After multiplication by $\Delta^4$ this is homogeneous of degree eight. An axis-parallel ellipse with unequal axes and center zero violates it. Its zero locus has dimension four in $\mathbb{RP}^5$: at $h=(3,4)$, $N=(8,12)$ the relation holds and varying $N_2$ in the axis-parallel family gives derivative $-4$, exhibiting a smooth real point.
+
+Apply~\eqref{eq:weighted} with $d=4$ and $W\le Mk\le n^2$ eventually since $\zeta<\rho_-$. After division by $Mm'$ the terms
+\[
+ V^{2/3}(Mk)^{2/3} U^{1/3},\qquad
+ n^{2\eps} V^{1/2}(Mk)^{7/8} U^{1/8},\qquad VU,\qquad Mk
+\]
+have respective upper powers
+\[
+ \begin{array}{ll}
+ (\alpha-\rho_-)/3,& (2+2\alpha+\zeta-6\rho_-)/8+2\eps,\\
+ \rho_+-1+(\alpha-\zeta)/2,&-\rho_- .
+ \end{array}
+ \tag{S4}
+\]
+For example the first term after cubing and division by $(Mm')^3$ is $O(B(q')^4/U)$. These estimates use $m'=n/q'$ before bounding $q'$.
+
+The maxima of the three lists of powers in the two parameter ranges are
+\[
+ \begin{array}{c|rrr}
+ \zeta&\max{\rm(S2)}&\max{\rm(S3)}&\max{\rm(S4)}\\\midrule
+ .0905&-1/2000&-399/100000&-119/400000\\
+ .275&-1/250&-179/400&-2617/200000
+ \end{array}
+\]
+Thus (S2) justifies the extraction and discards. In either branch all normalized upper bounds tend to zero, contradicting the corresponding positive lower bound. This proof allowed an arbitrary sequence of centers, so the estimate is uniform.
+\end{proof}
+
+\sect{Comparison curves in the physical test plane}\label{sec:conf}
+
+From now on a shape is an ordered noncollinear triangle up to all Euclidean isometries, including reflection. To compare \emph{different} shapes we need to control coincidences of their comparison curves, not just the degree of each curve. The key feature is a confocal family. For the classical geometry see Izmestiev and Tabachnikov~\cite{Ivory}. We use an inverse question: given a curve in the original coordinates of the test plane, how many placements and opposing shapes can produce it?
+
+\headword{Comparison polynomial.}
+Consider a first ordered noncollinear placement $p_0,p_1,p_2$ and an opposing noncollinear shape with representative $q_0,q_1,q_2$. If both yield the same squared-distance record at $x,y$, respectively, subtract the zeroth entry from each of the other two. These two differences on each side are invertible affine coordinates of the test, since the rows of the linear part are twice the negatives of the two independent edges. Hence $y=L_1 x+t_0$ for a uniquely specified invertible affine map. The polynomial
+\[
+ F(x)=|x-p_j|^2-|L_1 x+t_0-q_j|^2
+\]
+is independent of $j$ and independent of the representative of the second shape, since a change of representative postcomposes the affine map by the same isometry. If the shapes differ, $F$ has degree two: otherwise $I-L_1^T L_1=0$ and the difference equations give $p_j-p_0=L_1^T(q_j-q_0)$, forcing congruence.
+
+\headword{Inverse confocal parameter.}
+A proper conic means a nonempty real degree-two locus with invertible homogeneous matrix. Its polynomial is irreducible even over $\mathbb C$, since a product of linear forms has matrix of rank at most two. Distinct proper conics meet at most four times by B\'ezout. Equal ones have proportional equations: a real point is nonsingular, hence gives infinitely many real points on the locus.
+
+Fix a proper conic with equation
+\[
+ Q(x)=x^TDx-2b^Tx+c,\qquad
+ H_Q=\begin{pmatrix} D&-b\\-b^T&c\end{pmatrix},
+\]
+where $D$ is symmetric and nonzero and $H_Q$ is invertible. If $F=\lambda Q$ for $\lambda\ne0$, comparison of coefficients gives
+\[
+ L_1^T L_1=M_\lambda:=I-\lambda D\succ0,\qquad
+ L_1^T(q_j-t_0)=p_j-\lambda b,\qquad
+ |p_j|^2-|q_j-t_0|^2=\lambda c .
+\]
+Substitute the second identity in the third, using the first. Rearranging and dividing by $-\lambda$ shows that each $p_j$ lies on
+\begin{equation}\label{eq:conf}
+ Q_\lambda(p)=Q(p)+\lambda(Dp-b)^T M_\lambda^{-1}(Dp-b)=0 .
+\end{equation}
+Indeed the expression expands to $p^T D M_\lambda^{-1}p-2b^T M_\lambda^{-1}p+c+\lambda b^T M_\lambda^{-1}b$.
+The opposing edge Gram matrix has entries $(p_j-p_0)^TM_\lambda^{-1}(p_l-p_0)$ for $1\le j,l\le2$, so the parameter and first placement fix the opposing shape.
+
+The matrix of~\eqref{eq:conf} is $H_Q+\lambda H_Q J^T M_\lambda^{-1}J H_Q$ for $J=[I_2\ \ 0]$. After factoring out $H_Q$ on the left, the other matrix is block upper triangular with diagonal blocks $M_\lambda^{-1}$ and $1$. Thus it is nonsingular, even when $D$ has rank one. The quadratic part $D M_\lambda^{-1}$ is nonzero. For a fixed first point $p$, on the interval $I-\lambda D\succ0$,
+\[
+ \frac{d}{d\lambda}Q_\lambda(p)=|M_\lambda^{-1}(Dp-b)|^2 .
+\]
+This follows by differentiating the eigenvalue factors $\lambda/(1-\lambda d_j)$. The derivative is strictly positive unless $Dp=b$, when $Q(p)\ne0$ since otherwise $(p,1)$ would give a kernel vector of $H_Q$. Thus each first point fixes at most one possible $\lambda$, and thereby a single proper conic through all the first anchors of any contributing placement with that first point.
+
+Write $H_\lambda$ for the matrix of~\eqref{eq:conf} and $E=J^TJ$. The local conic is intrinsic: replacing $H_Q$ by $aH_Q$ replaces $\lambda$ by $\lambda/a$ and scales $H_\lambda$ by $a$.
+
+\begin{lemma}[Reverse uniqueness]\label{lem:reverse}
+Fix a first triangle, a test $x$, and a projective local conic through the first anchors. Among noncongruent opposing shapes giving this conic as $Q_\lambda=0$, at most one gives an equal record at $x$.
+\end{lemma}
+\begin{proof}
+Direct multiplication gives the inverse identity
+\begin{equation}\label{eq:D1}
+H_\lambda^{-1}=H_Q^{-1}-\lambda E.
+\end{equation}
+For instance, the product of $H_Q^{-1}-\lambda E$ with $H_\lambda$ is the identity by $(I-\lambda D)M_\lambda^{-1}=I$. Fix any representative $G$ of the local conic and write $G=a H_\lambda$, $a\ne0$. Its quadratic block is $D_G=aD M_\lambda^{-1}$. Set $v=\lambda/a$. Then
+\begin{equation}\label{eq:D2}
+I+vD_G=M_\lambda^{-1}\succ0,\qquad
+ (G^{-1}+vE)^{-1}=aH_Q .
+\end{equation}
+Thus the confocal operation on $G$ with parameter $-v$ is admissible and gives $aH_Q$. A coinciding record requires the test $x$ to lie on that conic, so the same derivative argument, now starting at $G$, fixes $-v$ uniquely. Consequently both the matrix $aH_Q$ and the comparison polynomial $F=v(aQ)$ are fixed, independently of any choice of scale. The Gram formula fixes the opposing ordered shape. This bounds shapes, not their number of placements or tests.
+\end{proof}
+
+\sect{A two-way count of equal records}\label{sec:two}
+
+Take $m$ distinct planar sites and disjoint parts of size at most $2s$ for $s\ge1$; they need not cover the sites. Use $M\ge1$ distinct ordered noncollinear triples within parts as placements. An incidence consists of a placement and one of the $m$ sites as a test; its record is the ordered triple of squared distances. A layer is an arbitrary nonempty subset of these incidences. Suppose:
+
+\par\smallskip\noindent$\bullet$\enspace each ordered shape represented in the layer occurs on at least $R$ placements in the full family, $1\le R\le M$;
+\par\smallskip\noindent$\bullet$\enspace for any one shape and one record together, there are at most $D_*$ incidences in the layer.
+
+Put
+\[
+b=M/R,\quad b_0=\min(b,ms^{4/3}/R),\qquad H_w=\min(M,mw^2).
+\]
+Here $w\ge4$ is an integer threshold, not a bound on conic occupancies. For $0<\varepsilon<2/21$ set
+\[
+A=\frac{10}{2-21\varepsilon},\qquad B=\frac{21}{2-21\varepsilon}.
+\]
+
+\begin{lemma}[Two-way comparison]\label{lem:two}
+The number $Q_*$ of ordered pairs of incidences in the layer with identical record, counting the diagonal, satisfies for every such $w$
+\begin{equation}\label{eq:D3}
+\begin{aligned}
+ Q_*\ll_\varepsilon D_*\big[&
+ M\{m+b+(m b_0)^{2/3}\}\\
+ &+m^{2/3}(Mb)^{2/3}H_w^{1/3}
+ +m^{10/21}(Mb)^{19/21+\varepsilon}H_w^{2/21}\\
+ &+m^2\{s^2+s^{A-1}w^{3-B}\}\big].
+\end{aligned}
+\end{equation}
+The last line can be omitted if $w\ge2s$. There is no line or proper-conic occupancy hypothesis on the parts. In particular for $M\asymp ms^2$ the new last line, relative to the cost $M m$, is $O_\varepsilon(1+s^{A-3}w^{3-B})$.
+
+\end{lemma}
+\begin{proof}
+Fix a first placement and an opposing shape. Each first test has only one record so costs at most $D_*$ comparisons to the opposing shape. The same shape as the first costs at most $mD_*$ per first placement. For any different shape the comparison polynomial is quadratic. Its real zero set is a proper conic, at most two lines, a singleton or empty, by diagonalizing the quadratic part and completing squares. At most $b$ shapes are represented, so singletons cost at most $MbD_*$.
+
+If the equation contains a line, the affine test map restricts to an isometry there by the quadratic coefficient of squared distance along a unit-speed parametrization. Postcompose the second realization with an isometry so that the map fixes that line pointwise. Each opposing anchor is then the original anchor or its reflection in the line, because distances agree all along the line. Complementary choices give congruent shapes. For a fixed first placement each line thus belongs to at most three opposing shapes other than the original, even with on-line anchors or repeated line factors.
+
+Some two of the three anchors have the same reflection choice, so the corresponding side length is unchanged. For a fixed side position and length, a part of size $t$ admits $O(t^{4/3})$ ordered endpoint pairs by~\eqref{eq:cross} with equal-radius circles and at most $t$ choices for the third anchor. Over the parts this costs $O(\sum t^{7/3})=O(ms^{4/3})$ placements. Each represented opposing shape with this side has at least $R$ full placements with it. Hence at most $O(b_0)$ shapes are possible, allowing all three side positions. With at most two lines per equation and the line multiplicity just proved, the total line cost by~\eqref{eq:cross} is $O(MD_*[(mb_0)^{2/3}+m+b_0])$.
+
+Associate to each remaining pair (first placement, opposing shape) its proper test conic and its proper local conic $Q_\lambda=0$ from Section~\ref{sec:conf}. The latter contains the three first anchors, so is nonempty. The total number of pairs is at most $Mb$ since there are at most $b$ represented shapes. Split \emph{pairs} according to the number of sites of the first placement's own part on the local conic. No placement is discarded, and its different comparisons may be on different sides of the split.
+
+\headword{At most $w$ local sites.}
+Give each distinct physical test conic weight equal to the number of these pairs producing it. For a fixed test conic, the first anchor fixes at most one local conic by the forward direction of Section~\ref{sec:conf}, and also fixes its part. There are at most $(w-1)(w-2)$ choices of the other two anchors if a pair on this side exists, and the opposing shape is then determined. Also each first placement gives at most one opposing shape at this fixed test conic. Hence its weight is at most $H_w$.
+
+Apply Sharir and Zahl~\cite[Theorem~1.3 and Definition~3.1]{SZ} in the fixed projective coefficient space of conics of dimension five, with no common irreducible components between distinct conics. The unweighted estimate for $m$ points and $v$ conics is
+\begin{equation}\label{eq:D4}
+O_\varepsilon\left((mv)^{2/3}+m^{10/21}v^{19/21+\varepsilon}+m+v\right).
+\end{equation}
+For integer weight levels $j\le H_w$ let $v_j$ count conics of weight at least $j$. Summing \eqref{eq:D4}, use $\sum_j v_j\le Mb$, $\sum_j v_j^c\le H_w^{1-c}(Mb)^c$ for $0<c<1$, and $v_j^\varepsilon\le(Mb)^\varepsilon$. This gives the second line of \eqref{eq:D3} times $O_\varepsilon(D_*)$, plus $O_\varepsilon(D_*[mH_w+Mb])$ already covered.
+
+\headword{More than $w$ local sites.}
+Now fix instead the first placement and a local conic containing its anchors. Every test allows at most \emph{one} opposing shape with this particular local conic, by reverse uniqueness. Thus each such (placement, local conic) costs at most $mD_*$, even if it produces many different test conics as the test varies.
+
+In a part of $t$ sites, let $b_r$ count proper conics carrying at least $r\ge5$ sites. There are finitely many, since any five sites lie together on at most one. Using $r b_r$ as a lower bound in \eqref{eq:D4} gives
+\begin{equation}\label{eq:D5}
+b_r\ll_\varepsilon t^2/r^3+t/r+t^A r^{-B}.
+\end{equation}
+Indeed for sufficiently large $r$ absorb the $O_\varepsilon(b_r)$ term and invert the three remaining bounds separately. For bounded $r\ge5$ use $b_r\le\binom t5$ and $A\ge5$.
+
+Use dyadic lower endpoints $r=2^j(w+1)\le t$. Each conic in that range contributes fewer than $(2r)^3$ ordered triples. Summing \eqref{eq:D5} against this quantity bounds the number of (placement, local conic) pairs in the part by
+\[
+O_\varepsilon(t^2\log(2t)+t^3+t^A w^{3-B})
+ =O_\varepsilon(t^3+t^A w^{3-B}),
+\]
+since $B>3$. Summing over parts using $t\le2s$ and total size at most $m$ gives $O_\varepsilon(m[s^2+s^{A-1}w^{3-B}])$. Multiplying by $mD_*$ proves the last line of \eqref{eq:D3}. For $w\ge2s$ this case is empty. \end{proof}
+
+\sect{Rotation energy with one common set of outputs}\label{sec:core}
+
+For a rotation with few matches, averaging the rank spread over all blocks may charge the same bad output locations repeatedly. Here we exclude the bad output blocks \emph{once, independently of any rotation or center}. This makes the width estimate independent of the number of matches. A circumradius argument supplies the auxiliary local-circle estimate without any assumptions about the frequency of pinned frames.
+
+\headword{Setting.}
+
+In this section $b,J$ are local block parameters, not the shape count or prefix length. Let $P$ be an ordered sequence of $m=n^{1+o(1)}\le n$ distinct planar sites, with at most $n$ distance values including zero. We may rank the distances in a larger list of at most $n$ distinct numbers containing them. Fix $0<a<1$, $1/2\le G<1$. Suppose that for indices $i<j$ with $j-i\ge g$, the increment $p_j-p_i$ lies in a common cone of angle strictly less than $\pi/2$, where $g$ is a positive integer with $g\le n^{a+o(1)}$. The cone may depend on the set. Write $P_u(G)$ for the sites on positive-radius circles about $u$ containing more than $n^G$ sites of $P$ each.
+
+\begin{lemma}[Rotation energy]\label{lem:core}
+For any $H\ge1$, $H=n^{o(1)}$, there is a set $P^\sharp\subseteq P$ with $|P\setminus P^\sharp|=O(m/H)$, depending only on the ordered ranked set, $a,g,H$. Take any sequence of centers $u$ with $|P_u(G)|=o(m)$. For arbitrary
+\[
+Y\subseteq P\setminus\{u\},\qquad Z\subseteq P^\sharp\setminus\{u\},
+\]
+assume $Z$ has at most $n^{\tau+o(1)}$ sites per circle about $u$, $0\le\tau\le1$. Then, summing over all rotations $Q$ about $u$ including the identity,
+\begin{equation}\label{eq:R1}
+\sum_Q|\{y\in Y:Qy\in Z\}|^2\le n^{2+F(\tau)+o(1)},
+\end{equation}
+where, with $\gamma_0=\max(0,a+(G-1)/2)$,
+\begin{equation}\label{eq:R2}
+F(\tau)=\max\left(0,\frac{\gamma_0+\tau}{2},
+      \frac{2a+2\gamma_0+\tau}{6},\gamma_0-a+\tau\right).
+\end{equation}
+Only finitely many terms can be positive. In particular a uniform $o(m)$ bound on $|P_u(G)|$ gives \eqref{eq:R1} for arbitrary varying $u$ with the same choice of $P^\sharp$. The input sites $Y$ need not be in this set.
+
+\end{lemma}
+\begin{proof}
+\headword{Output blocks.}
+
+Take $b=\max(g,\lceil n^a\rceil)=n^{a+o(1)}$. Split the original order into $J=\lceil m/b\rceil$ consecutive blocks of size $b$ except possibly the last. For blocks $A,B$ separated by at least two in block number let $w(A,B)$ be the span of ranks on $A\times B$, and put $w(A,B)=0$ otherwise. All indices between separated blocks differ by at least $b$.
+
+If $i<j<k$ have successive gaps at least $g$, the two increments have positive scalar product, so the outer distance exceeds both inner ones. Hence
+\begin{equation}\label{eq:R3}
+\sum_{A,B}w(A,B)\ll nJ .
+\end{equation}
+Indeed for $A$ left of $B$, group the cells by the sum of block numbers and the parity of the first. Read each group in decreasing order of the first block number. Both ends move outwards by at least two blocks per step. Extending one end and then the other shows that every rank in a cell is at most every rank in the next. There are $O(J)$ groups, each of total span at most $n$, and the reverse order follows by symmetry.
+
+Delete as outputs all sites of every block $B$ with
+\begin{equation}\label{eq:R4}
+\sum_A w(A,B)>nH.
+\end{equation}
+The resulting $P^\sharp$ has the claimed size by \eqref{eq:R3} and $bJ=O(m)$. Never regroup: even a discarded block may be used for inputs or auxiliary anchors.
+
+\headword{Local circles from circumradii.}
+
+Fix any $\gamma_0<\gamma<a$. The sites lying on positive-radius circles about $u$ with more than $n^\gamma$ sites \emph{in their own block} number $o(m)$ in total, for the original blocks, without any deletion from \eqref{eq:R4}.
+
+Suppose otherwise. Discard the circles with more than $n^G$ sites in all of $P$, losing only $o(m)$ sites. The remaining block--circle lists still contain $\gg m$ sites. The lists are disjoint as sets of sites. Order each list around its circle with a cut off the sites, split it into five consecutive pieces of nearly equal size, and use all ordered consecutive triples within each piece, without wraparound. This gives $M\asymp m$ distinct ordered noncollinear placements. The cuts and triples are fixed before seeing the tests.
+
+For each test in a separated block there is a piece on which its distances to the list are monotone: squared distance along a circle is a sinusoid plus a constant, with at most two interior critical angles unless constant. At least one of the five disjoint arc spans has no critical angle in its interior. The monotone piece contributes a fixed proportion of the placements for that list, and the sum of the spans of its triples is at most twice the endpoint rank span. There are at most $3b=o(m)$ excluded tests per list and at most $b n^{-\gamma}$ lists per block. Thus $\gg Mm$ incidences are retained, of total rank span at most
+\[
+2b^2 n^{-\gamma}\sum_{A,B} w(A,B)\ll nmbn^{-\gamma}.
+\]
+Consequently $\gg Mm$ incidences have rank span at most some integer $1\le W\le n^{a-\gamma+o(1)}$.
+
+A fixed ordered shape (up to all Euclidean isometries) determines the circumradius of its triple, hence one circle about $u$. There are at most $n^G$ choices of first anchor on that circle. Each first anchor allows at most two placements of this shape: a congruence preserving the circle fixes the center, and the given first image leaves at most two orthogonal maps. In particular a shape occurs on at most $2n^G$ placements. No information about test images is used for this cap.
+
+Select a dyadic class $[R,2R)$ of full shape frequencies retaining $\gg Mm/\log(2n)$ narrow incidences. Write $R=n^{\rho+o(1)}$ on a subsequence, $0\le\rho\le G$. There are $O(nW^2)$ possible ordered records of three squared distances. Thus by Cauchy--Schwarz the number of ordered equal-record pairs in this layer has lower power $3-2(a-\gamma)$, where a lower power $p$ means at least $n^{p-o(1)}$.
+
+Apply Lemma~\ref{lem:two} to the original blocks, with part parameter $s=b$, local threshold $w=2b$ (using the block size for $b$ here) and cap $2R$ for the multiplicity of a fixed shape and record. The cap holds since distances to three noncollinear anchors determine a test uniquely. The last line of~\eqref{eq:D3} is absent. In its notation the two shape-count bounds are at most $M/R$ and its conic weight cap is at most $M$. The five upper powers, up to arbitrarily small fixed positive losses, are
+\[
+2+\rho,\quad 2,\quad 7/3+\rho/3,\quad 7/3+\rho/3,\quad
+ (50+2\rho)/21.
+\]
+All are at most $2+G$ before losses since $G\ge1/2$. But $3-2(a-\gamma)>2+G$, so we can fix the incidence loss small enough for a contradiction. This proves the local circle assertion.
+
+Let $X$ consist of $P$ except for $u$ and the locally rich sites just bounded. Thus $|X|=m-o(m)$, and at most $n^\gamma$ sites of $X$ are on any circle about $u$ in any block. This auxiliary restriction concerns neither $Y$ nor $Z$.
+
+\headword{Rank spread and angular incidences.}
+
+We prove \eqref{eq:R1} first with $\gamma$ in place of $\gamma_0$, writing $F_\gamma$ for the resulting function. If the bound fails by a fixed power, take one dyadic class $\mathcal Q$ of positive rotation multiplicities still violating it by a fixed power. Each ordered pair of noncentral sites on the same circle about $u$ determines one rotation. There are $O(\log(2n))$ classes, and on a subsequence we can write
+\[
+|\mathcal Q|=n^{t+o(1)},\qquad
+ r(Q)=|\{y\in Y:Qy\in Z\}|=n^{1-\delta+o(1)}
+ \quad(Q\in\mathcal Q),\qquad
+ e=t-2\delta>F_\gamma(\tau).
+\]
+Since $\sum_Q r(Q)\le |Y|n^{\tau+o(1)}$, we have $t-\delta\le\tau$ and $0\le\delta\le\tau-e$.
+
+For each such rotation and match $y,Qy$, take every $x\in X$ whose block $A$ is separated from the block $B$ of $Qy$. This gives $\gg m$ choices per match since at most $3b$ are excluded. The total span of these choices \emph{per match} is at most
+\[
+b\sum_Aw(A,B)\le bnH ,
+\]
+by \eqref{eq:R4}, because $Qy\in Z\subseteq P^\sharp$. Therefore among the $n^{2+t-\delta+o(1)}$ triples $(Q,x,y)$ we may retain at least half with $w(A,B)\le W_1$, for an integer $1\le W_1\ll 1+bnH/m=n^{a+o(1)}$. The exponent does not involve $\delta$.
+
+For fixed $Q$ the pairs of blocks $(D,B)$ occupied by $y,Qy$ number $O(J)$. Indeed split by both block parities. In the same parity class, two pairs with both block indices different have witnesses separated by long gaps in both input and output. Read them in increasing input order. The dot product of the input increment with its rotated increment has the sign of the cosine of the rotation angle; by the cone hypothesis it is strictly positive for increasing output order and strictly negative for decreasing order. Reverse the output order if the cosine is negative. If it is zero no such pairs exist. Entries with one index shared are already comparable. Thus each class forms a chain in the product order with at most $2J-1$ members.
+
+Sort retained triples into cells $(A,D)$, the blocks of $x,y$ before rotation. In each cell let $p_{A,D}$ count distinct pairs $(Q,|x-Qy|^2)$ from retained triples. At a fixed $Q$ and occupied block pair $(D,B)$ each $A$ allows at most $W_1+1$ ranks. Hence
+\begin{equation}\label{eq:R5}
+\sum_{A,D}p_{A,D}\ll J^2 |\mathcal Q|(W_1+1).
+\end{equation}
+
+Translate $u$ to zero and choose a reference rotation $Q_0$ for which no $Q Q_0^{-1}$ has angle $\pi$ modulo $2\pi$ in this finite class. Write $z$ for the tangent of half the relative angle and $y'=Q_0 y$. Each record becomes the point $(z,(1+z^2)|x-Qy|^2)$ injectively. For fixed $(x,y)$ its graph is
+\[
+(|x|^2+|y|^2)(1+z^2)-2(x\cdot y')(1-z^2)+4z\det(x,y').
+\]
+These graphs belong to a fixed three-dimensional projective linear family and are irreducible as equations linear with unit coefficient in the vertical variable; horizontal graphs are allowed. Their coefficients determine $|x|^2+|y|^2,x\cdot y',\det(x,y')$, hence $|x|^2|y|^2$. Thus there are at most two candidate values of $|x|^2$, including ties. Per cell this gives at most $2n^\gamma$ choices of $x$; each determines $y$ since $x\ne0$.
+
+Weight each graph by its number of pairs in the cell, with total weight at most $b^2$ and maximum $R_0=2n^\gamma$. Each pair at one angle counts at most once. By \eqref{eq:weighted} with family dimension three, the triple count in a cell of support size $p$ is at most a constant depending on $\varepsilon>0$ times
+\[
+p^{2/3}b^{4/3}R_0^{1/3}
+ +n^{2\varepsilon}p^{6/11}b^{18/11}R_0^{2/11}
+ +pR_0+b^2.
+\]
+By \eqref{eq:R5} and concavity, the total is bounded by $O_\varepsilon(J^2)$ times this expression at $p=|\mathcal Q|(W_1+1)$. Subtract $2+t-\delta$ from each power, multiplying the first difference by three and the second by eleven. The resulting upper excesses are
+\[
+\gamma-t+3\delta,\quad
+ 2a+2\gamma-5t+11\delta+22\varepsilon,\quad
+ \gamma-a+\delta,\quad\delta-t .
+\]
+Since $t=e+2\delta$ and $\delta\le\tau-e$, these are bounded above by
+\[
+\gamma+\tau-2e,\quad
+ 2a+2\gamma+\tau-6e+22\varepsilon,\quad
+ \gamma-a+\tau-e,\quad -e .
+\]
+All are negative at sufficiently small fixed $\varepsilon>0$, a contradiction. Letting the fixed $\gamma$ decrease to $\gamma_0$ proves \eqref{eq:R1} by continuity; equivalently any hypothesized positive power excess survives one sufficiently close fixed choice.
+
+\end{proof}
+\headword{Use in families of maps.}
+If $D_i\subseteq g_i(P)$ for $f$ isometries, replacing $D_i$ by $D_i\cap g_i(P^\sharp)$ loses only $O(fm/H)$ total incidences. In particular $H=\log^8(2n)$ preserves a lower density $\gg\log^{-3}(2n)$ up to constant factors, before any further pinning or cropping. Nothing here asserts that a preassigned common pin survives an arbitrary deletion.
+
+\sect{Pinning direct isometries}\label{sec:pin}
+
+A \emph{frame} is an orientation-preserving Euclidean isometry $g_i$. Throughout, frames within a family are distinct. Here $P$ again denotes the ordered pool; only $m\gg n/L$ and at most $n$ distance values are needed for the pin. We use subsets $D_i\subseteq g_i(P)$; their density is $\sum_i|D_i|/(fm)$ for $f$ frames. No particular point has to lie in any $D_i$.
+
+\begin{lemma}[One pin]\label{lem:pin}
+For $f\le n^2$ frames, suppose the density is at least $d=n^{-o(1)}$ and the union has size at most $mn^{U+o(1)}$ for fixed $U\ge0$. We can retain at least $f n^{-U-o(1)}$ frames and restrict their sets to have a common point. The new density is $\gg d/L$, and the union has size at most $mn^{U/2+o(1)}$.
+\end{lemma}
+\begin{proof}
+Drop points of membership below $dfm$ divided by twice the union size, losing at most half the mass. Split the rest dyadically by membership. Some layer $V$ with memberships in $[b,2b)$ carries mass $pfm$ with $p\gg d/L$ and $b\ge f n^{-U-o(1)}$. Put $B_i=D_i\cap V$. For $x\in V$ let $\ell_x$ count the sets $B_i$ containing it, and put $S_x=\sum_{i:x\in B_i}|B_i|$. Then
+\[
+ \sum_{x\in V} S_x=\sum_i|B_i|^2\ge p^2fm^2 .
+\]
+At least half this bound comes from $x$ with $S_x\ge (p/2)m\ell_x$. Since $S_x\le2bm$ and $|V|\le pfm/b$, these points number at least $p|V|/4$.
+
+The set of ordered pairs in $V$ occurring together in some $B_i$ has at most $n$ distances. By Guth--Katz~\cite[Proposition~2.2]{GK} the sum of squared multiplicities of nonzero distances on all of $V$ is $O(|V|^3\log(2|V|))$. Adding $|V|^2$ for zero, Cauchy--Schwarz bounds the number of co-occurring ordered pairs, without repetition, by $O(\sqrt{n|V|^3 L})$, since $|V|\le n^3$. The singleton case is immediate. Thus one of the indicated points has at most
+$O(\sqrt{n|V|L}/p)\le m n^{U/2+o(1)}$ partners, using $n/m\ll L$. Keep the sets $B_i$ containing this point. Their union is contained in its partner row, and $S_x$ gives the density.
+\end{proof}
+
+
+\sect{A pencil of maps agreeing at one point}\label{sec:pencil}
+
+A large family of direct isometries with dense images in a small union contains many maps agreeing at a point. When the original sites used in the images lie on a short list of concentric circles, the agreement point has to be the center of those circles in the range below. This gives a terminal estimate without a general weighted point--circle bound.
+
+\headword{A finite inequality.} Let $P$ be $m$ distinct planar points. Let $R$ be the largest number of ordered pairs in $P$ realizing a fixed nonzero displacement, or zero for $m=1$. Take $f\ge1$ distinct orientation-preserving Euclidean isometries $g_i$ and sets $D_i\subseteq g_i(P)$ with total mass $M>0$ and union size $V$. A pencil is a class of maps with $g_i(v)=w$ for one specified pair of points $v,w$. Write $B$ for the maximum pencil size; neither point is required to be a site. Then
+\begin{equation}\label{eq:P1}
+\frac{M^4}{fm V^2}\le 2f^2mB+f^3\sqrt{mR}.
+\end{equation}
+
+For $y\in P$ and a frame $k$, let $N_{yk}$ count $i$ with $g_i(y)\in D_i\cap D_k$. Then
+\[
+\sum_{y,k}N_{yk}=\sum_{i,k}|D_i\cap D_k|\ge M^2/V,\qquad
+ \sum_{y,k}N_{yk}^2\ge M^4/(fm V^2).
+\]
+In the square count, a contribution for $i,j,k$ requires that $p=g_k^{-1}g_j(y)$ be in $P$ and that $g_k^{-1}g_i g_j^{-1}g_k(p)$ also be in $P$. Here $p$ fixes $y$ for the given indices. The diagonal $i=j$ costs at most $f^2m$. For a nonidentity translation $g_i g_j^{-1}$ each conjugate is also a nonidentity translation, costing at most $R\le\sqrt{mR}$ per $k$.
+
+Otherwise $g_i g_j^{-1}$ is a nonidentity rotation of matrix $A$ about $w$. Its conjugate acts as $p\mapsto Ap+(I-A)v_k$ with $v_k=g_k^{-1}(w)$, since planar rotation matrices commute. Let $F_k\subseteq P$ be the inputs mapped into $P$, and $Z=\sum_k|F_k|$. If $v_k\ne v_l$, outputs on a common input differ by a fixed nonzero displacement since $I-A$ is invertible. The first output determines the input, so $|F_k\cap F_l|\le R$. For $v_k=v_l$ there are at most $B$ choices of $l$ per $k$. Consequently
+\[
+Z^2/m\le\sum_{k,l}|F_k\cap F_l|\le B Z+f^2R,\qquad
+ Z\le mB+f\sqrt{mR}.
+\]
+Sum this bound over rotation pairs, using the translation bound for the other off-diagonal pairs and $B\ge1$ for the diagonal. This proves \eqref{eq:P1}.
+
+In particular let $n\to\infty$, $R\le mn^{-\beta}$ for a fixed $\beta>0$, $M\ge fm n^{-o(1)}$ and $V\le mn^{U+o(1)}$ for fixed $U\ge0$. If $4U<\beta$, then some pencil has size
+\begin{equation}\label{eq:P2}
+B\ge f n^{-2U-o(1)}.
+\end{equation}
+Indeed the lower side of \eqref{eq:P1} is at least $f^3m n^{-2U-o(1)}$ and its last upper term is at most $f^3m n^{-\beta/2}$, negligible by the strict gap. No statement about weighted pencil cardinality is being assumed.
+
+\headword{Agreement away from the shell center.}
+
+Suppose additionally $m=n^{1+o(1)}$, $f=n^{a+o(1)}$ and \emph{each} $|D_i|\ge m n^{-o(1)}$ uniformly. Suppose all preimages $g_i^{-1}(D_i)$ lie on a common list of $k\le n^{1-\tau+o(1)}$ positive-radius circles about some $u$. Let $z_i=g_i(u)$. Assume
+\begin{equation}\label{eq:P3}
+4U<\beta,\qquad \tau>U,\qquad a>3U,\qquad a+2\tau>1+5U.
+\end{equation}
+Then \eqref{eq:P2} holds for a pencil with $v=u$. In particular one value of $z_i$ has at least $f n^{-2U-o(1)}$ occurrences.
+
+\headword{Proof.}
+Take the pencil in \eqref{eq:P2}. If $v=u$, the assertion is immediate, regardless of $w$. Suppose instead $v\ne u$. The $h\ge f n^{-2U-o(1)}$ maps in that pencil send $u$ to \emph{distinct} $z_i$, since two direct isometries agreeing at two distinct points coincide. These $z_i$ lie on the circle about $w$ of positive radius $|u-v|$.
+
+Fix one index $i$ in the pencil. The $h$ centers $b_j=g_i^{-1}(z_j)$ are distinct and lie on the circle about $v$ of that same positive radius. For each of these centers take the $k$ listed radii. These $hk$ circles are distinct; two different points lie together on at most two of them, because their perpendicular bisector meets the circle of possible centers in at most two points and the center fixes the radius. By the elementary crossing estimate \eqref{eq:cross}, their incidence count with $P$ is
+\[
+O((mhk)^{2/3}+m+hk).
+\]
+For every $j$ each point of $D_i\cap D_j$ pulls back by $g_i^{-1}$ to such an incidence, with the corresponding center $b_j$. This is injective over all $j$ for the fixed $i$, including $j=i$.
+
+Sum over the $h$ choices of $i$. The ordered overlap within the pencil is at least $h^2m n^{-U-o(1)}$ by Cauchy--Schwarz on the union, since each set is large. The three relative upper powers, multiplying the first by three, are at most
+\[
+1+5U-a-2\tau,\qquad 3U-a,\qquad U-\tau ,
+\]
+using $h\ge n^{a-2U-o(1)}$. All are negative by \eqref{eq:P3}, ruling out $v\ne u$. This proves the assertion.
+
+\headword{Terminal dominance of common centers.}
+
+\begin{lemma}[Terminal overlap]\label{lem:terminal}
+Under the size, union, displacement, shell and individual density assumptions above, suppose
+\begin{equation}\label{eq:P4}
+4U<\beta,\qquad \tau>U,\qquad a>4U,\qquad a+2\tau>1+6U.
+\end{equation}
+Then for some $\xi>0$,
+\begin{equation}\label{eq:P5}
+\sum_{i,j:z_i\ne z_j}|D_i\cap D_j|
+ \le f^2m n^{-U-\xi}
+\end{equation}
+eventually. In particular equal-center pairs supply at least $f^2m n^{-U-o(1)}$ overlap. No common multiplicity bin or polynomial upper bound on the number of distinct distances is needed.
+
+\end{lemma}
+\begin{proof}
+Choose $d>0$ so small that $a>4U+2d$ and $a+2\tau>1+6U+2d$. Write $N_z$ for the number of frames with normalized center $z$, and put
+\[
+c=a-3U-2d .
+\]
+Call a center small if $N_z<n^c$. Fewer than $f n^{-U-d}$ frames are at small centers eventually. Indeed otherwise restrict to them along a subsequence and take a limit of their count exponent $a'\ge a-U-d$. All individual densities persist, the union does not increase and \eqref{eq:P3} holds with $a'$ in place of $a$. Thus by the preceding argument some center among them has at least $n^{a'-2U-o(1)}\ge n^{a-3U-d-o(1)}$ frames, a contradiction. This application explains the extra slack in \eqref{eq:P4}.
+
+Pairs with a small first center contribute at most $f^2m n^{-U-d}$. For a remaining ordered pair of distinct centers $z,z'$, the $N_z$ points $g_i^{-1}(z')$ for $z_i=z$ are distinct: their inverse maps already agree at $z$. The points lie on a positive-radius circle about $u$, of radius $|z-z'|$. The same crossing argument now bounds the overlap for this center pair by
+\[
+O\big(N_{z'}[(m N_z k)^{2/3}+m+N_z k]\big).
+\]
+Here a common image gives an incidence by pulling back through $g_i$ as before, and the factor $N_{z'}$ permits all second indices $j$ at $z'$.
+
+Use $N_z\ge n^c$ and sum with $\sum_{z,z'} N_z N_{z'}=f^2$. Relative to $f^2m n^{-U}$ the three upper powers, multiplying the first by three, are
+\[
+1+3U-c-2\tau,\qquad U-c,\qquad U-\tau.
+\]
+Each is strictly negative by the choices of $d,c$. This proves \eqref{eq:P5} with a fixed positive power saving. The final conclusion follows by Cauchy--Schwarz on the whole union.
+
+\end{proof}
+\headword{Average density.}
+If one starts with only average density $n^{-o(1)}$, discard sets of size below half the average. At least half the mass remains on $f n^{-o(1)}$ or more indices. The lemma applies to this subfamily with the same exponents, not necessarily to the discarded sets. In a pinning argument where $a\ge\Lambda+2U$, $\tau\ge T>0$ and $U$ can be chosen sufficiently small, \eqref{eq:P4} follows from $\Lambda>0$, $\beta>0$ and $\Lambda+2T>1$.
+
+\sect{Two bounds on the frequency of direct isometries}\label{sec:freq}
+
+We now bound the size of a family of direct planar isometries whose test images have small union. The hypotheses concern displacements, concentric circles and rotation energy. All deletions are of \emph{test incidences}, not of potential anchors. A first pin can impose a cap on every surviving class of maps agreeing at a point. A separate argument applies without this preliminary pin.
+
+\headword{Inputs and statement.}
+
+Let $n\to\infty$, $L=\log(2n)$, and let $P$ consist of $n/L\ll m\le n$ planar points determining at most $n$ distinct distances including zero. A power denotes an exponent up to $o(1)$, so a count of power $a$ is $n^{a+o(1)}$. Take subsequences for limits of bounded base-$n$ logarithms as needed. Assume:
+
+\par\smallskip\noindent\textsf{\textbf{1.}}\enspace Every fixed nonzero displacement occurs on at most $mn^{-\beta}$ ordered pairs of $P$, uniformly, with fixed $\beta>0$.
+\par\smallskip\noindent\textsf{\textbf{2.}}\enspace For $0<G<1$ let $P_v(G)$ consist of the sites on positive-radius circles about $v$ carrying more than $n^G$ sites of $P$ each. Uniformly in $v$, $|P_v(G)|=o(m/L^3)$.
+\par\smallskip\noindent\textsf{\textbf{3.}}\enspace A fixed subset $P^\sharp\subseteq P$ has complement $o(m/L^3)$. Let $F:[0,G]\to[0,\infty)$ be nondecreasing and $1$-Lipschitz. For every sequence of centers $u$, subsets $S\subseteq P^\sharp\setminus\{u\}$ and fixed $\tau\in[0,G]$ with at most $n^{\tau+o(1)}$ sites of $S$ per circle about $u$, assume
+\begin{equation}\label{eq:U1}
+\sum_{Q\ {\rm about}\ u} r_S(Q)^2\le n^{2+F(\tau)+o(1)},
+ \qquad r_S(Q)=|\{p\in S:Qp\in S\}|.
+\end{equation}
+These are rotations including the identity. Lemma~\ref{lem:core} gives this bound with $H=L^8$ for the function in~\eqref{eq:R2} and our ordered pool. Here only the stated energy hypothesis is needed.
+
+A frame is an orientation-preserving Euclidean isometry $g_i$. All frames in a family are distinct. Each has a set of test images $D_i\subseteq g_i(P)$. Density for $f$ frames means $\sum_i |D_i|/(fm)$. A pencil consists of the frames sending a given point $v$ to a given $w$; neither need be a site.
+
+For positive $A$, $E\ge0$ and a pencil exponent cap $C_0\ge0$, put $\Lambda=A-2E$. Use the following conditions, with some fixed $T$:
+\begin{equation}\label{eq:U2}
+\begin{gathered}
+ 0<A<1,\qquad A/2<T<\Lambda,\qquad E<T,\qquad \Lambda+2T>1,\\
+ C_0+F(G)<2(A-E),\qquad F(G)<2\Lambda,\\
+ 2\Lambda+2\tau-F(\tau)>1+2E
+ \quad\text{for all }\tau\in[T,G]\text{ with }F(\tau)\ge\Lambda.
+\end{gathered}
+\end{equation}
+The last condition is vacuous if there are no such $\tau$.
+
+\begin{lemma}[Frequency bounds]\label{lem:both}
+Take fixed $h\ge0$ and $Q_0$ with
+\begin{equation}\label{eq:U3}
+Q_0\ge F(G),\qquad Q_0>\max(1/3,3h/2),\qquad
+ Q_0+5h/2<\min(1,2G).
+\end{equation}
+Suppose $r_0=n^{\rho+o(1)}$ frames have density $\gg L^{-2}$ and relative union size
+\[
+\eta=\max(1,|\bigcup_i D_i|/m)=n^{e+o(1)},\qquad 0\le e\le h.
+\]
+Then
+\begin{equation}\label{eq:U4}
+\rho-\tfrac52 e\le Q_0 .
+\end{equation}
+Also for every fixed $\kappa$ such that \eqref{eq:U2} holds at $A=\kappa$, $E=h/2$, $C_0=G$,
+\begin{equation}\label{eq:U5}
+\rho-e<\kappa .
+\end{equation}
+
+\end{lemma}
+
+\begin{proof}
+\headword{Projection to one shell list.}
+
+\emph{Obstruction.}
+Under \eqref{eq:U2} there is no family of $r=n^{A+o(1)}$ frames of density $\gg L^{-3}$, with union size at most $mn^{E+o(1)}$, pencil sizes at most $n^{C_0+o(1)}$ uniformly, and $D_i\subseteq g_i(P^\sharp)$.
+
+Recall Lemma~\ref{lem:pin}. For $f\le n^2$ frames with density at least $d=n^{-o(1)}$ and union at most $mn^{U+o(1)}$, it restricts to at least $f n^{-U-o(1)}$ frames and subsets of their tests containing a common point. The resulting density is $\gg d/L$ and union size at most $mn^{U/2+o(1)}$. It suffices to keep the reduction in count and union at each step; subsequent deletions need not retain an earlier pin. The maps themselves never change.
+
+\headword{Large pencils.}
+In the proposed obstruction family freeze all pencils with more than $n^T$ frames. There are finitely many: two distinct direct isometries agree at most at one point. Two different pencils share at most one frame. With $I$ memberships and $p$ frozen pencils, counting pairs of pencils through each frame gives
+\[
+I^2/r\le I+p^2,\qquad p\le I/n^T,\qquad I\le 2r
+\]
+eventually, since $A<2T$. For each membership $g_i(v)=w$ delete $\{w\}\cup g_i(P_v(G))$ from $D_i$. The loss, even counting overlaps repeatedly, is $o(rm/L^3)$. Call a remaining incidence $(i,y)$ marked if for at least one frozen membership of $i$, the circle about its input $v$ through $g_i^{-1}(y)$ carries more than $n^T$ sites of $P$. The radius is positive and occupancy is at most $n^G$.
+
+\headword{Unmarked option.}
+Suppose unmarked mass is $\gg rm/L^3$ on a subsequence. Keep only unmarked incidences and pin once. In every frozen pencil the pin differs from $w$ and its preimages are distinct since the inverses agree at $w$. These preimages lie on one circle of occupancy at most $n^T$ by the unmarked condition. Thus after pinning every pencil has size at most $n^T$, including those originally small.
+
+Apply a fixed total number $l\ge1$ of pins so $U=E/2^l$ satisfies $4U<\beta$. The count is at least $n^{\Lambda+2U-o(1)}$, using the total loss $E+E/2+\cdots+E/2^{l-1}=2E-2U$; density is still $n^{-o(1)}$. The pencil cap persists. By \eqref{eq:P2} some pencil has at least $n^{\Lambda-o(1)}$ frames, impossible since $T<\Lambda$.
+
+\headword{Marked option.}
+We therefore have marked mass $\gg rm/L^3$. If $T\ge G$ this is already impossible. Assign each marked incidence to one witnessing pencil membership, then choose a dyadic occupancy band $[H_1,2H_1)$ carrying mass at least $rm n^{-o(1)}$. On a subsequence $H_1=n^{\tau+o(1)}$ for $T\le\tau\le G$. For each membership take a row of its assigned input sites in this band, denoted $C_j$. There are at most $2r$ rows. Cauchy--Schwarz gives
+\[
+\sum_{j,k}|C_j\cap C_k|\ge (\sum_j|C_j|)^2/m\ge r^2m n^{-o(1)} .
+\]
+Choose a row $C_k$ so intersecting all rows with it leaves total mass at least $rm n^{-o(1)}$. Unite each frame's surviving rows and take their images. These unions lose no mass by the original single assignment. Keep the nonempty frames, still $n^{A+o(1)}$ with density $n^{-o(1)}$. All input sites now lie in $S=C_k\subseteq P^\sharp$ on one list of at most $m/H_1$ positive-radius circles around the input point $u$ of that row. Each circle has at most $2H_1$ sites of $P$. Fix $S,u,\tau$ and the list for the remaining argument. All restrictions preserve these containment statements and the original cap $n^{C_0+o(1)}$ on pencil sizes.
+
+\headword{Distinct centers through successive pins.}
+
+At stage $l\ge0$ of the marked option let $U=E/2^l$. Pass to a subsequence and write the current frame count as $f=n^{a+o(1)}$. We maintain
+\begin{equation}\label{eq:U6}
+a\ge\Lambda+2U,\qquad
+ \text{density}\ge n^{-o(1)},\qquad
+ |\bigcup_i D_i|\le mn^{U+o(1)} .
+\end{equation}
+Initially $a=A$. Split the normalized centers $z_i=g_i(u)$ into dyadic classes by their number of frames. Keep the frames of a class carrying at least a constant times $1/L$ of the mass, then remove sets of size below half their new average. This preserves \eqref{eq:U6} and the count exponent, since every set has size at most $m$. For clarity, let $c$ be the exponent of the chosen center multiplicity \emph{before} the individual size trim. The trimmed family has at most $n^{a-c+o(1)}$ centers, each with at most $n^{c+o(1)}$ frames; the trim costs at most half the class mass. Each surviving set has size at least $mn^{-o(1)}$. We continue to denote the trimmed frame count by $f$. The next pin can only decrease the number at a given center, so the next chosen multiplicity exponent is at most $c$.
+
+By Cauchy--Schwarz total ordered overlap is at least $f^2m n^{-U-o(1)}$. For $z_i=z_j$ the motion $Q=g_j^{-1}g_i$ is a rotation about $u$, with identity allowed, and $|D_i\cap D_j|\le r_S(Q)$. Each $Q$ has multiplicity at most $f$ (one index fixes the other), with sum of multiplicities at most $f n^{c+o(1)}$. By \eqref{eq:U1} and Cauchy--Schwarz, using $m=n^{1+o(1)}$,
+\begin{equation}\label{eq:U7}
+\sum_{i,j:z_i=z_j}|D_i\cap D_j|
+ \le fm n^{(c+F(\tau))/2+o(1)} .
+\end{equation}
+
+We maintain the strict inequality
+\begin{equation}\label{eq:U8}
+c+F(\tau)<2(a-U).
+\end{equation}
+At stage zero it follows from $c\le C_0$ and \eqref{eq:U2}. Thus \eqref{eq:U7} is negligible and distinct centers account for at least $f^2m n^{-U-o(1)}$ overlap.
+
+For two distinct normalized centers $z,z'$, the points $g_i^{-1}(z')$ for frames at $z$ are distinct, since the inverse maps agree at $z$. They lie on the circle of radius $|z-z'|>0$ about $u$. Take the fixed radius list at each such point, forming at most $b=n^{c+1-\tau+o(1)}$ circles. Any two sites lie together on at most two, since their perpendicular bisector meets the circle of possible centers in at most two points. Each common image pulls back through the first frame to an incidence. The crossing estimate \eqref{eq:cross}, with at most $n^{c+o(1)}$ choices of second frame, bounds the overlap for this center pair by
+\[
+O\big(n^{c+o(1)}[(mb)^{2/3}+m+b]\big).
+\]
+After summing over at most $n^{2(a-c)+o(1)}$ center pairs, the excesses relative to the distinct-center lower bound, multiplying the first by three, are
+\[
+1+3U-c-2\tau,\qquad U-c,\qquad U-\tau .
+\]
+The last is negative by $U\le E<T$. Therefore
+\begin{equation}\label{eq:U9}
+c\le U\qquad\text{or}\qquad c+2\tau\le 1+3U .
+\end{equation}
+
+Pin once, using the current family. At the next stage $U'=U/2$ and $a'\ge a-U\ge\Lambda+2U'$, while $c'\le c$ after the next binning. The density and union bounds in \eqref{eq:U6} follow by the one-pin lemma. To check \eqref{eq:U8}:
+
+\par\smallskip\noindent$\bullet$\enspace If $F(\tau)<\Lambda$, then $c'\le a'$ gives $c'+F(\tau)<a'+\Lambda\le 2(a'-U')$.
+\par\smallskip\noindent$\bullet$\enspace If $F(\tau)\ge\Lambda$ and $c\le U$, then $c'+F(\tau)\le U+F(G)<U+2\Lambda\le2(a'-U')$.
+\par\smallskip\noindent$\bullet$\enspace Otherwise \eqref{eq:U9} and the last condition of \eqref{eq:U2} give
+\[
+c'+F(\tau)\le1+3U-2\tau+F(\tau)
+ < 2\Lambda+3U-2E\le 2\Lambda+U\le 2(a'-U') .
+\]
+
+Thus the inequality persists without making a new choice of input center or shell list.
+
+\headword{Terminal contradiction.}
+Choose a fixed $l$ large enough that $4U<\beta$, $\Lambda>4U$, $T>U$ and $\Lambda+2T>1+6U$. This is possible by \eqref{eq:U2}, also for $E=0$. Only finitely many pins, dyadic selections and subsequences are involved. At this stage \eqref{eq:U6}, $\tau\ge T$ and the individual size trim give all hypotheses of Lemma~\ref{lem:terminal}. That lemma makes the distinct-center overlap smaller than $f^2m n^{-U}$ by a fixed power, contradicting \eqref{eq:U8} and the overlap lower bound. This proves the obstruction.
+
+\headword{The two uses of the obstruction.}
+
+Start with the original family and first replace each $D_i$ by $D_i\cap g_i(P^\sharp)$. This costs $o(r_0m/L^3)$ in all, preserving density $\gg L^{-2}$. Throughout this section $e$ refers to the \emph{original} union exponent; later restrictions may reduce it. Cropping to a given count means keeping the largest sets up to that many, or all if fewer. It cannot decrease density or increase the union.
+
+\headword{Without a preliminary pin.}
+Choose a fixed $A_*$ with $Q_0+5h/2<A_*<\min(1,2G)$. If $\rho-5e/2>Q_0$, take $A=\min(\rho,A_*)$, $E=e$, crop to $\lfloor n^A\rfloor$, and use the trivial pencil cap $C_0=A$. The count still has power $A$ and $A-5E/2>Q_0$. Consequently
+\[
+\Lambda>Q_0+E/2\ge\max(1/3,2E,F(G)),
+\]
+by \eqref{eq:U3}: $Q_0>3h/2\ge3E/2$ and $Q_0\ge F(G)$. The second comparison in the display can be equality if $E=0$ and $Q_0=F(G)$, but the first is strict. This gives $\Lambda>A/2$, $C_0+F(G)<2(A-E)$, $F(G)<2\Lambda$ and an empty last condition in \eqref{eq:U2}. Choose $T$ slightly below $\Lambda$ so that $T>A/2$, $T>E$, $\Lambda+2T>1$. All hypotheses of the obstruction hold, a contradiction. This proves \eqref{eq:U4}. In particular $\rho\le Q_0+5h/2<\min(1,2G)$ for the original family.
+
+\headword{With a preliminary pin.}
+Now suppose $\rho-e\ge\kappa$. Return to the whole family just after its first restriction to $P^\sharp$; we do not use any crop from the preceding contradiction. Freeze every pencil larger than $n^G$. Because $\rho<2G$, the same membership count as for the obstruction above gives at most $2r_0$ memberships. For each such membership $g_i(v)=w$ delete $\{w\}\cup g_i(P_v(G))$ from that frame's tests. This costs $o(r_0m/L^3)$ in all. Pin once, using the bound $e$ on the current relative union power. Since $\rho<1$, the one-pin count restriction is met. The result has at least $n^{\rho-e-o(1)}\ge n^{\kappa-o(1)}$ frames, density $\gg L^{-3}$ and union at most $mn^{h/2+o(1)}$.
+
+In any frozen pencil with a surviving frame the common pin differs from $w$. Its distinct preimages in that pencil are on a single positive-radius circle about $v$ of occupancy at most $n^G$, since the tests were pruned before choosing the pin. Thus \emph{every} surviving pencil has size at most $n^G$. Crop to $\lfloor n^\kappa\rfloor$, preserving the count exponent $\kappa$, pencil cap, lower density and upper union bound. The obstruction applies at $A=\kappa,E=h/2,C_0=G$, a contradiction. This proves \eqref{eq:U5}.
+
+\end{proof}
+
+\headword{Using the bounds.}
+In an application where the family arises from a shape in a larger incidence layer, \eqref{eq:U4}--\eqref{eq:U5} constrain the initial frame and union exponents. None of the test restrictions changes the full layer, and no preimage of an anchor is required to belong to a surviving test set. To check the continuum condition of \eqref{eq:U2}, $2\tau-F(\tau)$ is strictly increasing by the Lipschitz assumption, so only the smallest eligible $\tau$ matters.
+
+\sect{Specializing the frequency bounds}\label{sec:numbers}
+
+Return to the ordered pool $P$ of Section~\ref{sec:pool}. For Lemma~\ref{lem:core} take $a=\alpha$, $G=.5222$, the original ranks and $H=L^8$. Forward increments across gaps of at least $g$ have positive horizontal component and slope of absolute value at most $1/10$ by~\eqref{eq:gap}. This gives the required cone. The rank count is at most $n$, and~\eqref{eq:shell} is uniform in the center. We obtain $P^\sharp$ with complement $O(m/L^8)$, independent of the center. Taking $Y=Z=S$ in~\eqref{eq:R1} gives~\eqref{eq:U1}. The function is
+\[
+\begin{aligned}
+ \gamma_0&=\alpha+(G-1)/2=.2811,\\
+ F(\tau)&=\max\left(0,\frac{\gamma_0+\tau}{2},
+ \frac{2\alpha+2\gamma_0+\tau}{6},\gamma_0-\alpha+\tau\right),\\
+ Q_0&=F(G)=8033/20000 .
+\end{aligned}
+\]
+It is nondecreasing and $1$-Lipschitz. Together with~\eqref{eq:disp} and~\eqref{eq:shell}, this verifies the three pool hypotheses of Lemma~\ref{lem:both}.
+
+Let
+\[
+h=\frac{5(\alpha+\sigma)}{14}=\frac{617}{2800},\qquad
+ \kappa=1-\alpha+\sigma=\frac{577}{1000}.
+\]
+Suppose $r_0=n^{\rho+o(1)}$ distinct direct isometries $g_i$ have test sets $D_i\subseteq g_i(P)$ of total mass $\gg r_0m/L^2$, and
+\[
+\eta=\max(1,|\bigcup_iD_i|/m)=n^{e+o(1)},\qquad 0\le e\le h .
+\]
+We claim that
+\begin{equation}\label{eq:X2}
+\rho-\tfrac52 e\le Q_0,\qquad \rho-e<\kappa.
+\end{equation}
+Here and below pass to subsequences for bounded logarithms. The exponents refer to the \emph{original} family; Lemma~\ref{lem:both} deletes test incidences internally before the relevant pins. No earlier restriction of anchors or of rank columns is made.
+
+For \eqref{eq:U3} the three margins $Q_0-1/3$, $Q_0-3h/2$, $\min(1,2G)-Q_0-5h/2$ are
+\[
+4099/60000,\qquad 2489/35000,\qquad 1661/35000.
+\]
+For \eqref{eq:U2} take
+\[
+A=\kappa,\quad E=h/2=617/5600,\quad
+ \Lambda=A-2E=4993/14000,\quad C_0=G,\quad T=.35 .
+\]
+The margins are
+\[
+\begin{array}{ll}
+ T-A/2=123/2000,&\Lambda-T=93/14000,\\
+ T-E=1343/5600,&\Lambda+2T-1=793/14000,\\
+ 2(A-E)-C_0-F(G)=1371/140000,&2\Lambda-F(G)=43629/140000 .
+\end{array}
+\]
+For the remaining continuum condition, put $\tau_0=2\Lambda-\gamma_0=30253/70000$. We have $T<\tau_0<G$, and at $\tau_0$ the second branch $(\gamma_0+\tau_0)/2$ equals $\Lambda$ while all others are strictly smaller. Every nonconstant branch increases strictly, so $F(\tau)\ge\Lambda$ requires $\tau\ge\tau_0$. The function $2\tau-F(\tau)$ is increasing. Hence
+\[
+2\Lambda+2\tau-F(\tau)-1-2E
+ \ \ge\ 5\Lambda-2\gamma_0-1-2E=23/35000>0.
+\]
+For example, in this application eight pins after shell projection suffice for the terminal condition~\eqref{eq:P4}: at $U_*=E/2^8$, $4U_*<\min(\beta,\Lambda)$, $U_*<T$ and $\Lambda+2T>1+6U_*$. Thus \eqref{eq:U4}--\eqref{eq:U5} give \eqref{eq:X2}.
+
+\sect{Placements in narrow rank windows}\label{sec:layer}
+
+Apply Section~\ref{sec:parts} to the full $P$ with $s=\lceil n^\sigma\rceil=o(B)$. The disjoint parts of sizes $[s,2s)$ cover $\gg m$ sites and satisfy \eqref{eq:active}. All $P$ sites are available for tests.
+
+If parts with more than $s/10$ sites on a line account for $\gg m$ sites on a subsequence, Lemma~\ref{lem:line} applies since
+\[
+B^2q^4/(sn)\le n^{2\alpha-\sigma-1+o(1)}=n^{-57/1000+o(1)}.
+\]
+It gives $r_0=O(m)$ distinct direct frames of density bounded below by a positive constant and
+\[
+\eta\ll\min\big(Bq^4r_0/(ns),\sqrt{Bq^4/s}\big).
+\]
+The second bound has upper power $(\alpha-\sigma)/2=h-31/3500$. The first forces $\rho-e\ge\kappa$, contradicting \eqref{eq:X2}.
+
+Otherwise use parts covering $\gg m$ sites with at most $s/10$ sites on any line. Take all ordered noncollinear triples in them as placements, $M_0\asymp ms^2$ in total: after two different sites are chosen there are at least $9s/10$ choices off their line. By \eqref{eq:generalwidth} there are $\gg M_0m$ incidences with tests of rank span at most
+\[
+W=\lceil C_1 q\sqrt{Bs}\rceil\le n^{(\alpha+\sigma)/2+o(1)}
+\]
+for a sufficiently large fixed $C_1$. Keep all incidences of width at most $W$. A record is the ordered triple of squared distances to the test. There are at most $O(n W^2)$ records.
+
+\headword{Dyadic layer.}
+Split the incidences by two counts:
+
+\par\smallskip\noindent\textsf{\textbf{1.}}\enspace The number $[R_1,2R_1)$ of placements of the ordered shape in the full family, with congruence allowing reflection.
+\par\smallskip\noindent\textsf{\textbf{2.}}\enspace The number $[D_*,2D_*)$ of incidences of this shape and record together among \emph{all} width-restricted incidences.
+
+There are $O(L^2)$ layers. Keep one of mass $N\gg M_0m/L^2$. The count $Q_*$ of ordered equal-record pairs in this layer, including the diagonal, satisfies
+\begin{equation}\label{eq:X3}
+Q_*\gg N^2/(nW^2)\ge n^{P_*-o(1)},\qquad
+ P_*=3+3\sigma-\alpha=2771/1000.
+\end{equation}
+
+\headword{One shape for the frequency test.}
+There are at most $M_0/R_1$ shapes in the layer, so choose one carrying $\gg R_1m/L^2$ incidences. Send the first anchor to zero and the second onto the positive horizontal axis by direct isometries. Keep the more populous of the two third-anchor positions, measured by incidence mass. This gives $R_1/L^2\ll r_0\le2R_1$ distinct frames with density $\gg L^{-2}$, taking images of the retained tests: a normalized triangle fixes the placement under the inverse frame. Also $R_1=O(ms)$, by choosing two ordered anchors from one part and then at most two third anchors.
+
+For a fixed oriented triangle its record fixes the test image uniquely. Every occurrence of a retained shape and record passed both layer tests before choosing orientation. There were at most $2R_1m/D_*$ records of this shape before the orientation choice, so $\eta\ll R_1/D_*$, including the maximum with one since $D_*\le 2R_1$. 
+
+For a second cap split first ranks into consecutive blocks of length $W$, shortening the last. All three ranks lie in the block of the first rank or either neighbor. Solymosi and Zahl~\cite[\S1.1, Theorem~1.4]{SolZ} give $\Omega(N_1^{7/12})$ distinct distances from $N_1$ sites to three fixed noncollinear points. The estimate is uniform in the anchors by the fixed-degree formulation. Hence there are $O(W^{12/7})$ normalized images per block, adding back the anchors separately if necessary. Since there are $O(n/W)$ blocks,
+\[
+ \eta\ll q W^{5/7}\le n^{h+o(1)} .
+\]
+
+Take a common subsequence with $\log_n R_1\to\rho$, $\log_n D_*\to\nu$, $\log_n\eta\to e$. The frame count exponent is $\rho$, so \eqref{eq:X2} applies. We have $\nu\le\rho-e$, hence
+\begin{equation}\label{eq:X4}
+\rho\le Q_0+5h/2<1,\qquad
+ \nu<\kappa,\qquad
+ \nu\le\min\big(\rho,(3\rho+2Q_0)/5\big).
+\end{equation}
+The particular shape, chosen orientation and all subsequent test restrictions were used only to prove \eqref{eq:X4}. They do not replace the layer in \eqref{eq:X3}.
+
+\sect{The contradiction on the original layer}\label{sec:end}
+
+Apply~\eqref{eq:D3} to the full layer of Section~\ref{sec:layer} with $M=M_0$, part parameter $s$, multiplicity floor $R_1$, cap $2D_*$ in place of the multiplicity bound and $\varepsilon=\eps_0=1/50000$. Write $A_\varepsilon=10/(2-21\varepsilon)$ and $B_\varepsilon=21/(2-21\varepsilon)$. Take
+\[
+u_0=.0026,\qquad u=u_0+\max(0,\rho-Q_0)/12,\qquad
+ w=\max(4,\lceil n^u\rceil).
+\]
+This choice is after the limiting frequency is known: the comparison lemma is uniform in $w$ and does not select the layer by this threshold. We have $0<u<\sigma$ for $0\le\rho\le1$. The upper powers of $b,b_0,H_w$ in~\eqref{eq:D3} are $1+2\sigma-\rho$, $1+4\sigma/3-\rho$, $1+2u$. Also $M_0b\le M_0^2\le n^3$ eventually.
+
+The terms proportional to $D_*M_0m$ and $D_*m^2s^2$ have excess $\nu-\kappa<0$ over the lower power $P_*$. For the other five terms the upper excesses are
+\[
+\begin{aligned}
+ d_1&=\nu+2(1+2\sigma)-\rho-P_*,\\
+ d_2&=\nu+1+2\sigma+2(2+4\sigma/3-\rho)/3-P_*,\\
+ d_3&=\nu+[2+2(2+4\sigma-\rho)+1+2u]/3-P_*,\\
+ d_4&=\nu+[10+19(2+4\sigma-\rho)+2(1+2u)]/21+3\varepsilon-P_*,\\
+ d_5&=\nu-\kappa+(A_\varepsilon-3)\sigma+(3-B_\varepsilon)u.
+\end{aligned}
+\]
+Replace $\nu$ by the last bound of \eqref{eq:X4}. The resulting expressions are affine on each side of $\rho=Q_0$ with left slopes $0,1/3,1/3,2/21,1$ and right slopes
+\[
+-2/5,\qquad -1/15,\qquad -1/90,\qquad -13/45,\qquad -50357/1999580 .
+\]
+Their maxima at $Q_0$ are strictly negative, contradicting~\eqref{eq:X3} and proving Theorem~\ref{th:main}:
+\[
+\begin{aligned}
+ \alpha+\sigma-1&=-383/1000,\\
+ \alpha-2/3-\sigma/9+Q_0/3&=-4241/180000,\\
+ \alpha+(2u_0-\sigma-2+Q_0)/3&=-2603/60000,\\
+ \alpha+(13\sigma+4u_0-13+2Q_0)/21+3\varepsilon&=-101/525000,\\
+ Q_0-\kappa+(A_\varepsilon-3)\sigma+(3-B_\varepsilon)u_0&=-1507409/1999580000.\qquad\square
+\end{aligned}
+\]
+
+\clearpage
+\appendix
+\sect{Why a single circle cannot be too heavy}\label{app:dense}
+
+Here we start again with an arbitrary point set, independently of the ordered-pool construction. This is the \href{https://github.com/blakestone-x/math/blob/df9d88a8a33214390af2ccbf8f4ded2a843efb98/Erdos-132-convex-lattice/heavy-circle-shell-structure-1799/theorem.md}{concentric-shell theorem}. The main proof uses only its consequence for $K\le n/128$ at $\delta=1/1000$. In this appendix $D$ counts distances, $C$ is a distance-budget constant and $P$ denotes the whole set, not the earlier pool.
+
+Let $P$ be a set of $n$ distinct points in the Euclidean plane. Write $D$ for the number of distinct \emph{positive} distances and $K$ for the number of these occurring on at most $n$ \emph{unordered} pairs. Equality with the threshold counts as rare. Put $D_0=D+1$ to include zero.
+
+\headword{Heavy-circle theorem.} Fix $C\ge1$ and $0<\delta<1/4$. Suppose $D\le Cn$ and some positive-radius circle about $o$ contains at least $n^{3/4+\delta}$ sites of $P$. For all sufficiently large $n$ depending on $C,\delta$, the sites other than $o$ lie on just $k=O_C(1)$ occupied positive-radius circles about $o$. Writing their populations in decreasing order as $m_1,\ldots,m_k$, and $n'=\sum_i m_i=n-\mathbf1_{o\in P}$, we have
+\[
+\begin{aligned}
+0\le D-K&=O_C(n^{2/3}),\\
+K&\ge \frac{k+1}{4}n'
+  +\frac14\sum_{i<j}(m_i-m_j)-O_C(n^{2/3}).
+\end{aligned}
+\tag{A1}
+\]
+More precisely, the distance sets from any two \emph{different unordered shell pairs}, allowing repetition of a shell, intersect in $O_C(n^{2/3})$ values.
+
+In particular, for every fixed $c_*<1/2$, if $K\le c_* n$ then every circle carries fewer than $n^{3/4+\delta}$ sites eventually. Indeed $D\le K+n/2$ by counting pairs at nonrare lengths, so (A1) would give a contradiction. This also excludes such a heavy circle when $D=o(n)$. No exponent $3/4$ without the positive addition is asserted.
+
+The leading lower bound $(k+1)n/4$ for fixed $k$ is sharp, including for unrestricted residue classes of $n$; see the last paragraph of this appendix. The theorem does not assert a classification of extremizers.
+
+\headword{Context.} Sheffer, Zahl and de Zeeuw~\cite[Theorem~1.5 and \S4]{SZZ} exclude circles with $\Omega(n^{5/6})$ sites under $D=o(n)$. Their circle-to-arbitrary-set comparison is a starting point. See also \base{the earlier rare-distance manuscript, Appendix A}, including its credits for the angular method. Here we allow a linear distance budget, use a four-dimensional family with a different incidence theorem, and count twice to force a linear-size shell. The full distance-set overlap estimate then uses additive control of angular differences, not just a comparison of individual pins. No priority, external review or formal verification claim is made.
+
+\headword{Unmatched comparisons.}
+
+Translate $o$ to zero. Write $h=m_1$ for the largest shell size about this center. Fix two target radii $a,b>0$, possibly equal. Use all ordered pins $p,q\in P\setminus\{o\}$, possibly coincident. Write $X,Y$ for unit directions of targets, with $aX,bY\in P$. Consider
+\[
+|aX-p|=|bY-q|.
+\tag{A2}
+\]
+Call a comparison matched if the multisets $\{a,|p|\}$ and $\{b,|q|\}$ coincide. The number of \emph{unmatched} comparisons for these two ordered target radii is
+\[
+O_\varepsilon\big(h^{4/3}n^{4/3}+h n^{7/4+2\varepsilon}+h^2+n^2\big)
+\tag{A3}
+\]
+for each fixed $\varepsilon>0$, uniformly in the radii.
+
+Use angular variables $x,y$ for $X,Y$ and $\psi,\phi$ for the pins. The equation is
+\[
+\cos(y-\phi)=\lambda\cos(x-\psi)+\beta,\quad
+\lambda=\frac{a|p|}{b|q|}>0,\quad
+\beta=\frac{b^2+|q|^2-a^2-|p|^2}{2b|q|}.
+\tag{A4}
+\]
+The matched case is exactly $(\lambda,\beta)=(1,0)$: for positive radii the products and sums of squares determine the unordered pairs.
+
+Use coordinates $t=\tan(x/2)$, $u=\tan(y/2)$ with axes chosen so that all target directions have finite coordinates. Clearing denominators by multiplying by $(1+t^2)(1+u^2)$ in
+\[
+2a p\cdot X-2b q\cdot Y=a^2-b^2+|p|^2-|q|^2
+\tag{A5}
+\]
+gives polynomials of degree at most four in a fixed projective linear system of dimension four. Indeed the functions $1,\cos x,\sin x,\cos y,\sin y$ are independent, and the half-angle parametrization uses $(1-t^2,2t)/(1+t^2)$ and its analogue in $u$.
+
+\headword{Irreducibility.} Over $\mathbb C$ put $z=e^{\mathrm i(x-\psi)}$, $w=e^{\mathrm i(y-\phi)}$. The Laurent equation is
+\[
+w+w^{-1}=\lambda(z+z^{-1})+2\beta .
+\tag{A6}
+\]
+As a quadratic in $w$ after multiplying by $w$, its discriminant times $z^2$ is
+\[
+(\lambda z^2+2(\beta-1)z+\lambda)
+(\lambda z^2+2(\beta+1)z+\lambda).
+\]
+These factors have no common root: their difference is $4z$ and neither vanishes at zero. For the product to be a square in $\mathbb C(z)$ each factor must have a double root. That would give $(\beta-1)^2=(\beta+1)^2=\lambda^2$, precisely the matched case. Otherwise the quadratic is irreducible over that field, and being monic with constant term one it gives an irreducible Laurent polynomial up to units.
+
+The changes $z=e^{-\mathrm i\psi}(1+\mathrm it)/(1-\mathrm it)$ and similarly for $w,u$ are invertible fractional-linear maps. Off their zeros and poles the equation remains irreducible: these charts identify the affine parameters there with the two nonzero complex coordinates excluding one further constant each, and (A6) is not vertical or horizontal. Clearing denominators introduces no components on $t=\pm\mathrm i$ or $u=\pm\mathrm i$: for instance at $t=\pm\mathrm i$ the numerator in (A5) reduces to a nonzero multiple of $(p_1\pm\mathrm i p_2)(1+u^2)$ since $p$ is real and nonzero. The same argument uses $q$ for $u$. Thus the affine polynomial is irreducible even over $\mathbb C$ in every unmatched case.
+
+\headword{Multiplicity.} Proportional coefficient vectors in (A5) require the new pins to be $(v p,v q)$ for one real $v\ne0$. With $c_0=a^2-b^2$ and $e_0=|p|^2-|q|^2$, proportionality of constants says
+\[
+(v-1)(v e_0-c_0)=0 .
+\]
+The case $c_0=e_0=0$ is matched. Hence at most two ordered pin pairs give any one projective polynomial, including when one of $c_0,e_0$ vanishes separately.
+
+Apply Sharir and Zahl~\cite[Theorem~1.3 and Definition~3.1]{SZ} to at most $h^2$ points in the $(t,u)$ plane and at most $n^2$ distinct curves, restoring the factor two. The curves have bounded degree, lie in the fixed linear system, and no two distinct projective polynomials share an irreducible component. Empty real curves cost nothing; curves with only isolated real points can also be charged $O(1)$ each, since isolated real points are singular and a nonzero first partial has no common component with the irreducible polynomial. For a dimension-four family the estimate with $M$ points and $N$ curves is
+\[
+O_\varepsilon\big((MN)^{2/3}+M^{1/2}N^{7/8+\varepsilon}+M+N\big).
+\]
+This proves (A3). Take $\varepsilon=\delta/4$. Dividing the four terms in (A3) by $nh^2$ gives respective factors
+\[
+(n/h^2)^{1/3},\qquad n^{3/4+2\varepsilon}/h,\qquad 1/n,\qquad n/h^2 .
+\]
+All tend to zero uniformly for $h\ge n^{3/4+\delta}$.
+
+\headword{Forcing a linear shell.}
+
+Put $c=C+1$, so $D_0\le cn$. For any target subset of $M$ noncentral sites, its $Mn'$ ordered target--pin pairs (including zero distances) give at least
+\[
+(Mn')^2/D_0\ge M^2n/(4c)
+\tag{A7}
+\]
+ordered pairs of equal lengths, by Cauchy--Schwarz. All pins here remain noncentral.
+
+First take the largest shell alone. By the unmatched-comparison estimate only $o(nh^2)$ comparisons are unmatched. A matched comparison requires equal pin radii. Given both pins and one target, there are at most two choices for the other target, by intersection with a circle about a noncentral pin, also allowing zero distance. Thus
+\[
+2h\sum_i m_i^2\ge nh^2/(8c)
+\]
+eventually. Call a shell large if $m_i\ge h/(32c)$. Other shells contribute at most $nh/(32c)$ to the sum of squares. Consequently the large shells together have $M\ge n/(32c)$ sites, and number at most $32cn/h$.
+
+Now take all large shells as targets in (A7). The unmatched count is $o_C(n^3)$ by (A3) summed over at most $(32cn/h)^2$ ordered pairs of target radii. Matched comparisons with the same target radius twice cost at most $2M\sum_i m_i^2\le 2hn^2$. For distinct ordered target radii $a_i,a_j$, matching forces the pin radii to be $a_j,a_i$ in that order. There are $m_i m_j$ choices of pins, at most $h$ for the first target and at most two for the second. This costs at most another $2hn^2$ in total. By (A7) we obtain $h\gg_C n$.
+
+The second comparison is essential: a lower bound on $\sum_i m_i^2$ alone need not force one shell to have linear size.
+
+\headword{Full support intersections.}
+
+Represent shell $i$ by its angle set $A_i\subset[0,2\pi)$, and put $A=A_1$, so $|A|=h\gg_C n$. Work with real differences, not angles modulo a period. All $|A_i-A_j|\le4D_0$: for each pair of positive radii a distance determines the cosine of the real angle difference in $(-2\pi,2\pi)$, with at most four possibilities, including at the extrema.
+
+We need the uniform estimate
+\[
+|A_i-A_j-A|\ll_C n.
+\tag{A8}
+\]
+First $|A-A-A|\ll_C h$ by the Pl\"unnecke--Ruzsa inequality: apply Petridis~\cite[Theorem~1.2, proof on p.~8]{Petridis} with first set $A$, second set $-A$, $|A-A|/|A|=O_C(1)$, and two copies minus one copy of $-A$. For finite nonempty sets of reals use $|X-Z|\le |X-Y||Y-Z|/|Y|$: fix a representation of each element of $X-Z$ and encode it together with $y\in Y$ by $(x-y,y-z)$. With $Y=A$, first take $X=A-A,Z=A_j$, obtaining $|A-A-A_j|\ll_C n$. Next take $X=A_i,Z=A_j+A$. This proves (A8) without assuming $k$ bounded.
+
+Write $\Delta_{ij}$ for all distances using shell pair $\{i,j\}$, including zero if $i=j$. Compare two distinct unordered shell pairs. For each common distance choose a realizing difference $u\in A_i-A_j$ and one $v\in A_l-A_s$. The resulting points are distinct. By the cosine rule they lie on
+\[
+\cos v=\lambda\cos u+\beta,\qquad |u|,|v|<2\pi ,
+\]
+with the formula of (A4) now for those two radius pairs. Distinct unordered pairs ensure $\lambda>0$, $(\lambda,\beta)\ne(1,0)$.
+
+This locus consists of $O(1)$ exceptional points and $O(1)$ graphs with strictly monotone derivative, uniformly in the coefficients. Indeed split at $\sin v=0$, where there are only boundedly many solutions; on inverse-cosine branches
+\[
+v''=\lambda\,
+\frac{-\lambda\beta\cos^2 u+(1-\lambda^2-\beta^2)\cos u-\lambda\beta}
+{\sin^3 v}.
+\]
+The numerator is not identically zero. Its zeros subdivide the branches into the asserted graphs.
+
+For each such graph containing $T$ chosen points, translate both graph and points by every vector of $(-A)\times(-A)$. The $h^2$ translates are distinct, and the translated points lie in
+\[
+(A_i-A_j-A)\times(A_l-A_s-A),
+\]
+a set of $O_C(n^2)$ points by (A8). Any two translates intersect at most once, and any two distinct points lie on at most one translate. For both facts use that the difference of two distinct horizontal shifts of the function is strictly monotone on their common interval by the derivative condition. Equal horizontal shifts give parallel vertical translates; points with equal first coordinate cannot both lie on a graph.
+
+For completeness, $N$ such translates and $M$ points give $O((MN)^{2/3}+M+N)$ incidences. Join consecutive incident points along each graph to obtain a simple drawing with at least $I-N$ edges and at most $N^2$ intersecting pairs of edge interiors. Intersecting interiors have disjoint endpoints, and no edge contains another vertex in its interior. Sample vertices independently with probability $p$ and take the induced drawing. Deleting one edge per crossing pair and applying the planar edge bound gives $p^2 E\le 3pM+p^4N^2$ in expectation, with $E$ the original edge count. Take $p=6M/E$ if $E>6M$, otherwise use that bound directly. This argument also allows several crossings at a single nonvertex point.
+
+Therefore $Th^2\ll_C n^{8/3}$ and $T\ll_C n^{2/3}$. Adding the exceptional points and the bounded number of graphs gives
+\[
+|\Delta_{ij}\cap\Delta_{ls}|\ll_C n^{2/3}
+\quad\text{if }\{i,j\}\ne\{l,s\}\text{ as multisets}.
+\tag{A9}
+\]
+
+\headword{Distances and rare distances.}
+
+The $k$ lists $\Delta_{1j}$ each have at least $h/2$ entries: fix one pin on shell $j$, and at most two targets on shell 1 have any given distance from it. The assertion includes $j=1$ using zero. Since $h\gg_C n$, arbitrarily many lists would contradict $D_0\le cn$: choose a sufficiently large \emph{fixed} number depending on $C$, sum their sizes and subtract pairwise overlaps (A9), which together are $o_C(n)$ for that fixed number. Hence $k=O_C(1)$.
+
+A positive length occurring for just one unordered pair of positive shells has at most $n$ unordered realizations there. For distinct shells it has at most $2\min(m_i,m_j)\le m_i+m_j\le n$ by pinning on the smaller one. For a single shell the graph at a positive chord length has degree at most two, hence at most $m_i$ edges. These bounds include antipodes and any periodic angular coincidences. The center, when present, introduces at most $k$ lengths at which the count may change. Thus every nonrare length either is one of these or belongs to a pairwise intersection in (A9). This proves the first bound of (A1).
+
+In particular for $k=1$ at most the shell radius can be nonrare; for $k=2$ the three shell-pair lists are distinct as labels even when radii have special arithmetic relations. For every $i\le j$, pinning on shell $j$ gives $|\Delta_{ij}|\ge m_i/2$. Summing over shell pairs, subtracting the bounded number of pairwise overlaps and removing zero yields a lower bound for $D$, hence by the first part of (A1)
+\[
+K\ge\frac12\sum_{i=1}^k(k-i+1)m_i-O_C(n^{2/3}).
+\]
+Expanding the coefficients gives (A1). In particular the two-shell main term is $3n'/4+(m_1-m_2)/4$.
+
+\headword{Sharpness of the leading coefficient.}
+
+Fix $k$. For any sufficiently large $n$, with or without a prescribed site at the center, take $b=\lceil n'/k\rceil$. On each of $k$ distinct concentric circles take the aligned vertices of a regular $b$-gon and remove $kb-n'<k$ vertices in total, leaving each circle nonempty. Every shell-pair distance is determined by the cosine of an integral step of $2\pi/b$. There are at most $\lfloor b/2\rfloor+1$ possibilities per unordered shell pair and at most $k$ extra center lengths. Hence
+\[
+K\le D\le \binom{k+1}{2}(\lfloor b/2\rfloor+1)+k
+=\frac{k+1}4 n+O_k(1).
+\]
+Conversely any sequence with fixed $k$ and $K=O_k(n)$ has $D=O_k(n)$ and $h\ge(n-1)/k$, so (A1) supplies the matching leading lower bound. No claim about an exact finite minimum follows from this comparison.
+
+\clearpage
+\sect{Source notes and reproduction}\label{app:sources}
+
+This is a unified proof of the \repo{aa72939d2b7e1405ad697fa7ccb87d7593063d73}{rare-distance-13-over-25-growth-1842/theorem.md}{$13/25$ estimate}. The
+\repo{142cfc7aa43011a9eda690419ed820ff6274bdcc}{rare-distance-251-over-500-growth-1827/theorem.md}{earlier $251/500$ estimate}
+used a different treatment of exceptional centers. No earlier exponent bound is used here. The external mathematical inputs are cited where needed. The links below identify the source arguments, not extra assumptions.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.24\linewidth}p{.70\linewidth}@{}}
+\toprule
+\boldname{Sections} & \boldname{Source arguments}\\\midrule
+\ref{sec:pool}--\ref{sec:shell}, \ref{sec:pin} & \repo{b67f8e775f611e5686ab1f57890fa9df47b75574}{rare-distance-beyond-square-root-manuscript-1809/beyond-square-root.tex}{Ordered pool, displacement packing, local parts, incidence bounds, shell pruning and one pin} (\texttt{b67f8e77}).\\[5pt]
+\ref{sec:conf}--\ref{sec:two} & \repo{5959779a8660589a63602478d834edc25207ac32}{two-way-confocal-comparison-1822/theorem.md}{Two-way confocal comparison} (\texttt{5959779a}).\\[5pt]
+\ref{sec:core} & \repo{555da9d691062e9887c2e9ea64b8e1f726c7610a}{large-core-rotation-energy-1835/theorem.md}{Rotation energy on a common set of outputs} (\texttt{555da9d6}).\\[5pt]
+\ref{sec:pencil} & \repo{c4a23213f95904d5c727acd3019a935863500a69}{common-image-pencil-obstruction-1837/theorem.md}{A common-image pencil} (\texttt{c4a23213}).\\[5pt]
+\ref{sec:freq} & \repo{67f0312497165435a5771e98a5a0a066ec818266}{adaptive-pin-rotation-frequency-1840/theorem.md}{The pinning argument} (\texttt{67f03124}).\\[5pt]
+\ref{sec:numbers}--\ref{sec:end} & \repo{aa72939d2b7e1405ad697fa7ccb87d7593063d73}{rare-distance-13-over-25-growth-1842/theorem.md}{Application and optimization at $13/25$} (\texttt{aa72939d}).\\[5pt]
+Appendix~\ref{app:dense} & \repo{df9d88a8a33214390af2ccbf8f4ded2a843efb98}{heavy-circle-shell-structure-1799/theorem.md}{The heavy-circle theorem} (\texttt{df9d88a8}).\\[5pt]
+\bottomrule
+\end{tabular}
+\end{center}
+
+\headword{Endpoint note.}
+We follow the \repo{d31dd1bfb1a0dadeec251fa5d4510e476ec2c6c1}{adaptive-pin-rotation-frequency-endpoint-note-1851/erratum.md}{pinned clarification} (\texttt{d31dd1bf}). In the source of Section~\ref{sec:freq}, \S4, \emph{Without a preliminary pin}, line 137, the second comparison in the following display was strict:
+\[
+ \Lambda>Q_0+E/2\ge\max(1/3,2E,F(G)).
+\]
+The displayed weak sign is needed when $E=0$ and $Q_0=F(G)$. Indeed, $A-5E/2>Q_0$ gives the first strict inequality. Since $0\le E\le h$, condition~\eqref{eq:U3} gives $Q_0+E/2>\max(1/3,2E)$ and $Q_0+E/2\ge F(G)$. Thus $\Lambda$ still strictly exceeds the maximum. No hypothesis, conclusion or subsequent bound changes.
+
+\headword{Exact checks.}
+Run \texttt{python3 -B verify.py} with assertions enabled in the manuscript folder and compare the output with \texttt{replay.txt}. Both files are unchanged from revision \texttt{aa72939d}. The script uses rational arithmetic for the displacement bound, both shell ranges, the frequency conditions, eight successive pins, the line case and the two affine pieces of the final comparison. It does not establish the analytic reductions or verify the cited theorems.
+
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{rare-13-25}
+\end{document}
