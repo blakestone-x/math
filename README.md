@@ -1,5 +1,15 @@
 # Math proofs
 
+### 12 December 2026 · [Shortest derangement recurrence, three-copy tenth gaps and five sharp exponents](notes/Big-Math-Research-2026-12-12-13.md)
+
+**Three complete theorem-level answers in their stated scope.** The [five-cell derangement series](Derangement-limits/transcendental/d-finite/equation/profile/README.md) has minimum polynomial-recurrence span 70 and an exact span-degree frontier. Every skipped integer before the [tenth greedy \(B_h\) term](Greedy-Bh/tenth/README.md) needs at most three uncancelled copies, and three are necessary. The [restricted Shankar problem](Shankar-lattice-words/log-concavity/restricted/README.md) has five successive sharp normalized exponents.
+
+- [Tree ties](Tree-transmission/ties/arithmetic/effective/windows/README.md): more than twelve ties in a short power window force all 88 shifts onto one rational line with two explicit Diophantine approximations.
+- [A369303](A369303/symbolic/README.md): the eight leading-8 trials fall below \(10^{28}\) symbolic outputs; a referee-found interval-score defect was corrected before publication. The eventual bit remains unknown.
+- [Erdős #614](Erdos-614-fifteen-vertices/arc-frontier/README.md): finite tournament constructions saturate the colored-triangle inequalities, proving that this local incidence route alone cannot improve the \([2/5,11/20]\) linear interval.
+
+Eight adversarial Astra/xhigh reviews replayed and independently reconstructed the central certificates. External specialist review, formal verification and priority confirmation remain pending.
+
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
 ### 12 December 2026 · [Every ninth term, sharp Shankar exponent and an order-11 derangement equation](notes/Big-Math-Research-2026-12-12-12.md)

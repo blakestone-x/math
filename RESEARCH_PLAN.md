@@ -1,5 +1,13 @@
 # Open problems and next proof attempts
 
+## Checkpoint 13 · strongest unfinished leads
+
+The [optimal recurrence frontier](Derangement-limits/transcendental/d-finite/equation/profile/README.md) is complete. Compress or accelerate evaluation of its primitive span-70, degree-603 recurrence without losing optimality. The [tenth greedy gap](Greedy-Bh/tenth/README.md) has sharp universal collision multiplicity three; decide whether any order above 21 needs three copies, then derive the exact tenth-term quasipolynomial.
+
+For the [restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/restricted/README.md), determine the sharp exponent after removing the fourth odd edge band; \(7/4\) is proved and the next edge limit gives the upper candidate. For [tree ties](Tree-transmission/ties/arithmetic/effective/windows/README.md), bound integral points uniformly on one exceptional plane cubic.
+
+The [A369303 symbolic queue](A369303/symbolic/README.md) must separate temporarily coalesced request queues while preserving hole identity. For [Erdős #614](Erdos-614-fifteen-vertices/arc-frontier/README.md), local colored-triangle incidence is now known to be insufficient: seek a global endpoint-consistency saving \(C_2\le(1/4-\delta)nd^4+o(nd^4)\).
+
 The first two targets from the previous queue that now have complete answers in their stated scope are the ten-cycle line-graph maximum and Krizek's three-prime fixed-point problem. The ordinary Eulerian matrix square now has an [all-degree proof proposal](Eulerian-matrix-powers/all-degrees/README.md). Sun's prime-circle existence conjecture has an exact answer for all integer moduli. Queue item 2 now has a complete four-prime exclusion for every exponent and prime base. Queue item 6 is solved over all odd finite fields for every quadratic of degree two. The mixed-quadratic case in characteristic two also has a uniform construction and count. Queue item 3 now has an all-row proof at fixed exponent three. The [general binary proof](Sun-binary-quadratics/README.md) settles the remaining pure quadratics. The [scoreboard](SCOREBOARD.md) links each proof and its source.
 
 ## Checkpoint 12 · strongest unfinished leads

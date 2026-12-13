@@ -1,5 +1,16 @@
 # Proof fleet scoreboard
 
+## [Shortest recurrence, tenth-gap multiplicity and five sharp exponents · 12 December 2026](notes/Big-Math-Research-2026-12-12-13.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Five-cell derangement recurrence](Derangement-limits/transcendental/d-finite/equation/profile/README.md) | Exact frontier: \(s\ge70\), \(m\ge10\), \((s-69)(m-9)>593\); minimum span 70 and degree 603. | Exact matrix pencils, 46 boundary ranks, variant determinants, residuals through 1024 and three independent reviews. |
+| [Greedy \(B_h\) tenth gap](Greedy-Bh/tenth/README.md) | Three collision copies always suffice and are necessary; first decrease \(170\to171\); normalized tenth term has no limit. | First 171 terms, exact signed recursion, over 104M independent first-drop boxes and a hostile replay. Exact all-order tenth term remains open. |
+| [Restricted Shankar exponents](Shankar-lattice-words/log-concavity/restricted/README.md) | Five successive sharp exponents, beginning with \(\log_4 9\); strict exponent \(7/4\) after the stated omissions. | 60,492 exact comparisons, 4.53M proof boxes and an independent 7.48M-box reconstruction. |
+| [Centered-tree tie windows](Tree-transmission/ties/arithmetic/effective/windows/README.md) | A cluster forces one rational line and two simultaneous approximations. | Partial theorem. Exceptional lines and isolated ties remain uncontrolled. |
+| [A369303 symbolic queues](A369303/symbolic/README.md) | Eight trials below \(10^{28}\) outputs and more than \(6\cdot10^{21}\) cutoff-order switches. | Corrected exact interval DP; leading-8 bit remains unknown. |
+| [Erdős #614, \(k=13\)](Erdos-614-fifteen-vertices/arc-frontier/README.md) | Tournament examples saturate the current colored-triangle bounds and give an unbounded local ratio. | Negative result for one proof route. Linear interval remains \([2/5,11/20]\). |
+
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
 ## [Every ninth term, sharp exponents and an order-11 equation · 12 December 2026](notes/Big-Math-Research-2026-12-12-12.md)

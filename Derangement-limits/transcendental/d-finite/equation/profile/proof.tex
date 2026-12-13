@@ -1,0 +1,335 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,fancyhdr,xcolor,booktabs}
+\usepackage[margin=.95in,headheight=16pt,headsep=16pt,footskip=28pt]{geometry}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={The exact recurrence frontier for five-cell derangements}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace / \enspace Permutation patterns}
+\fancyhead[R]{\color{ink}\small 13 December 2026}
+\fancyfoot[L]{\color{ink}\small AI-assisted proof proposal\enspace / \enspace External review pending}
+\fancyfoot[R]{\color{sea}\thepage}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\head}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{4pt}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rvec}{\boldsymbol r}
+\newcommand{\uvec}{\boldsymbol u}
+\newcommand{\file}[1]{\href{https://github.com/blakestone-x/math/blob/main/Derangement-limits/transcendental/d-finite/equation/profile/#1}{\texttt{#1}}}
+\newcommand{\prior}[2]{\href{https://github.com/blakestone-x/math/blob/main/Derangement-limits/transcendental/d-finite/equation/#1}{#2}}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom
+\begin{document}
+
+\head{The exact recurrence frontier for five-cell derangements}
+Split positions and values into three consecutive intervals each, allowing empty
+intervals. A permutation belongs to $\X$ if some choice of cuts gives the grid
+below. Each arrow specifies the order within a cell as position increases. Blank
+cells are empty.
+\[
+ \begin{array}{c|c|c}
+ &\nearrow&\\\hline
+ \searrow&\searrow&\searrow\\\hline
+ &\nearrow&
+ \end{array}
+ \qquad
+ d_n=\#\{\pi\in\X_n:\pi(i)\ne i\text{ for all }i\},
+ \qquad y=D_0(z)=\sum_{n\ge0}d_nz^n.
+\]
+The \prior{proof.pdf}{preceding manuscript} proves that $y$ has minimal homogeneous
+differential order eleven. Its equation gives a recurrence of span 725. A separate
+\prior{span-bound.md}{count of denominators} gives existence at span 145. We determine
+the minimum and the cost of using fewer shifts.
+
+\sub{1. The theorem}
+For nonnegative integers $s,m$, ask whether there exist polynomials
+$c_0,\ldots,c_s\in\C[n]$, not all zero, of degree at most $m$, with
+\[
+ \sum_{b=0}^s c_b(n)d_{n+b}=0\qquad\text{for all sufficiently large }n. \tag{1}
+\]
+The shift span is the difference between the extreme shifts used. Translation
+of $n$ permits the displayed convention.
+
+\textbf{Theorem.} Equation (1) exists exactly when
+\[
+ \boxed{\quad s\ge70,\qquad m\ge10,\qquad(s-69)(m-9)>593.\quad} \tag{2}
+\]
+Rational coefficients suffice. In fact every relation (1) holds for $n\ge1$.
+\[
+\begin{array}{lrrrrrr}
+\toprule
+\text{Allowed span}&70&71&72&100&366&663\\
+\text{Least coefficient degree}&603&306&207&29&11&10\\
+\bottomrule
+\end{array}
+\]
+
+The lower bound 70 must hold even if $m$ is arbitrarily large. We first turn
+that question into a single rank test with an indeterminate. Two polynomial
+operators then give a division algorithm. For span 70 and degree 602 its last
+test is a nonsingular $592\times592$ matrix. At degree 603 there is one more
+unknown. Section 7 gives the recurrence by determinants.
+
+This computer-assisted argument uses the rational system and the independence
+proof in Sections 5--8 of the preceding manuscript. All new computations use
+exact arithmetic. The finite series comparisons on the last page are separate
+tests of implementation.
+
+A \href{https://github.com/blakestone-x/math/blob/main/Derangement-limits/transcendental/d-finite/equation/profile/variants.md}{separate addendum} treats two stronger requirements. At span 70 the
+least degree becomes 604 if (1) must include $n=0$, and 666 if the associated
+differential operator must give zero output as a power series.
+
+\newpage
+\head{Removing the degree bound}
+\sub{2. Euler derivatives and polynomial outputs}
+Write $\theta=z\,\dd/\dd z$. We use the earlier eleven functions as a column
+$\F$, with the period block changed to $(J_0,zJ_0',VJ_2,J_3)^{\mathsf T}$,
+$V=(4z-1)/z$, as in \prior{span.py}{\texttt{span.py}}. Thus
+\[
+ y=\rvec\F,\quad \theta\F=A\F,\qquad
+ \nabla\uvec=\theta\uvec+\uvec A,\qquad
+ \theta^j y=(\nabla^j\rvec)\F.
+\]
+Here $A$ is $z$ times the derivative matrix in these coordinates. The first
+function is $1$, a block on its own. We use two facts proved in the earlier
+paper. The entries of $\F$ are independent over $\C(z)$, and
+$\nabla^j\rvec$ for $0\le j\le10$ form a basis of rational rows.
+
+Relation (1) is equivalent to
+\[
+ \sum_{a=0}^s p_a(\theta)z^a y\in\C[z],
+ \qquad p_a(t)=c_{s-a}(t-s). \tag{3}
+\]
+Indeed, take the coefficient of $z^{n+s}$. Equivalently we may use
+$z^a\theta^j y$ with $0\le a\le s$, $0\le j\le m$, since
+$\theta z^a=z^a(\theta+a)$. Throughout, a relation means a combination
+with polynomial output, unless we specify zero output.
+By independence, such an output comes entirely from the first coordinate.
+Its multiplier in $\rvec$ is bounded at infinity, as checked in
+\file{frontier.py}. Euler differentiation preserves that bound. Hence the
+polynomial in (3) has degree at most $s$, proving the assertion for $n\ge1$.
+
+\sub{An obstruction over a field of rational functions}
+Let $t$ be an indeterminate, constant under $\theta$. On rows over $\C(t)(z)$
+put $E_t=\nabla-t$. In the quotient by its image, a vector space over $\C(t)$,
+$\nabla$ acts as $t$. Every polynomial multiple of the first unit row $e_0$
+vanishes in this quotient since $E_t(z^k e_0)=(k-t)z^k e_0$.
+Thus (3) implies that some rational row $\uvec$ satisfies
+\[
+ E_t\uvec=\sum_{a=0}^s p_a(t)z^a\rvec. \tag{4}
+\]
+This implication does not require a bound on the degrees of $p_a$.
+
+For the converse with polynomial data, evaluate a row polynomial
+$\sum_j t^j u_j(z)$ by $\sum_j\nabla^j u_j(z)$. This kills $E_t$ applied to
+any row polynomial in $t$. If (4) has $\uvec$ polynomial in $t$ over $\C(z)$,
+as in the cofactor construction below, this evaluation proves (3) with
+\emph{zero} output. The quotient is used only as a vector space. No multiplication
+of its classes by arbitrary functions of $z$ is needed.
+
+\newpage
+\head{A finite matrix for every coefficient degree}
+\sub{3. Bounding all possible rows in (4)}
+Use $s=70$ and allow the last coefficient to vanish. The blocks have sizes
+$1,1,1,1,1,2,4$. Index the eleven coordinates from 0. Set
+\[
+ l_i=-[i=5],\qquad h_i=71+[i\in\{7,8\}].
+\]
+At zero $u_i$ has valuation at least $l_i$, and at infinity its growth is
+$O(z^{h_i})$. Indeed, \file{span70.py} checks these bounds for $z^a\rvec$
+and verifies $\operatorname{ord}_0 A_{ij}\ge l_j-l_i$ and
+$A_{ij}=O(z^{h_j-h_i})$. Divide the coordinates by $z^{l_i}$ at zero or
+$z^{h_i}$ at infinity. The new matrix is regular at that endpoint, since the
+change also adds only a constant diagonal. A pole of the transformed row
+would force a nonzero leading vector in the left kernel of
+$C+kI-tI$ for a constant matrix $C$ and some integer $k$. This is impossible.
+
+At a finite $\alpha\ne0$, $A/z$ has at most a simple pole. Put
+$R=\operatorname{res}_\alpha(A/z)$. If $\uvec$ has a pole of order $j>0$
+in a block, with leading row $b$, the coefficient of $(z-\alpha)^{-j-1}$
+on the left of (4) is $\alpha b(R-jI)$. Except at $-5/4$ in the period
+block, all eigenvalues belong to
+$\{0,-1,-1/2,1/2,1/3,2/3\}$. At the exception the residue has row space
+spanned by $(5,4,0,0)$ and second row $(5/4,1,0,0)$. Thus it has one
+eigenvalue 1 and the others zero. Only this direction can support an extra
+simple pole. The script checks the residue assertions by polynomial division
+at all roots together. For a squarefree nonzero-pole denominator $f$, it
+substitutes $R=z f A/(z^2 f')$ at the roots and tests the product of
+the indicated linear factors, each raised to the block size.
+
+The maximum pole orders of $\rvec$ in each block are
+\[
+ \begin{array}{c|rrrrrrr}
+ &1&\Delta_0^{-1/2}&\Delta_1^{-1/2}&\Delta_2^{-1/2}&\Delta_3^{-1/2}&\text{cubic}&\text{periods}\\
+ \hline -1&3&2&0&2&2&3&2\\
+ 1&3&1&0&0&2&0&2
+ \end{array}
+\]
+All other nonzero finite poles have order at most one. For each coordinate
+take $z^k$ for $l_i\le k\le h_i$ and $(z-\alpha)^{-j}$ for
+$1\le j<$ the table entry at $\alpha=\pm1$. Add the one period row
+$(5,4,0,0)/(4z+5)$. Partial fractions show these $795+20+1=816$ rows suffice.
+
+Apply $E_t$ to these rows and append $z^a\rvec$ for $0\le a\le70$.
+Clear a common denominator of $A,\rvec$ in each block and stack coefficients
+from degree 0 through $h_i$ plus that denominator degree. This gives 955 rows
+and 887 columns. At $t=123456789$ modulo $1000000007$ the first 886 columns
+have a pivot minor $572123474$ (use the pivot columns of the transpose). Hence they are independent over $\C(t)$,
+so (4) is impossible for span below 70. In particular all
+$z^a\theta^j y$ with $a<70$ are independent modulo polynomials.
+
+\newpage
+\head{Two operators for polynomial division}
+\sub{4. Order ten and the polynomial of degree 593}
+Project away the first coordinate. The projected derivative rows of orders
+0 through 9 are independent over $\C(z)$. Otherwise an earlier dependence
+would persist under differentiation, contradicting rank ten on projecting
+the first eleven rows. The projection commutes with the connection because
+the first block is separate.
+
+Let $B=\sum_{i=0}^{10} B_i(z)\theta^i$ be the primitive polynomial relation
+on the projected rows, normalized up to a nonzero constant. The exact identities
+and degrees computed by \file{frontier.py} are
+\[
+ \begin{gathered}\deg B_{10}=\max_i\deg B_i=484,\quad
+ By=\frac{z^8 H}{D},\\
+ \deg H=655,\quad \deg D=179,\quad \gcd(z H,D)=1.\end{gathered} \tag{5}
+\]
+The script eliminates the ten projected coordinates of the ordinary derivatives
+and rechecks their cancellation. It multiplies by $z^{10}$, converts
+$z^i(\dd/\dd z)^i$ to the falling factorial in $\theta$, and removes the
+polynomial gcd. Applying $B$ to the original rational coordinate gives (5).
+
+It follows that all order-at-most-ten relations are polynomial multiples of
+$U=DB$. Indeed any such relation must be a rational multiple of $B$.
+Primitivity makes that multiplier polynomial and (5) forces $D$ to divide it.
+In particular the order-ten leading coefficient $q=U_{10}$ has degree 663,
+also the maximum degree of the coefficients of $U$.
+
+Form the operator $C=\theta U$ by left composition. Put
+\[
+ J=8H+\theta H,\quad Cy=z^8J,\qquad
+ G=\gcd_{0\le i\le11}(HC_i-JU_i),\quad U_{11}=0.
+\]
+Here $\theta H$ means differentiation of the polynomial. The decisive exact
+calculation is $\deg G=593$ and $\gcd(H,G)=1$. Define
+\[
+ W=J/H\pmod G,\quad\deg W<593,\qquad
+ V_*=(C-WU)/G. \tag{6}
+\]
+All coefficients are polynomials, since $H$ is invertible modulo $G$.
+The output $V_*y=z^8(J-WH)/G$ is polynomial as well. Most importantly,
+$V_*$ has order eleven and leading coefficient $g=q/G$ of degree
+$663-593=70$. Its other coefficients have degrees at most 662.
+
+\sub{Growth in the projected basis}
+On taking the projected rows of orders 0 through 9 as basis, \emph{every}
+projected derivative row has rational coordinates bounded at infinity. Indeed,
+(5) gives this for order ten by division by $B_{10}$. The induced derivative
+matrix is therefore bounded and Euler differentiation preserves this property.
+This observation controls the lower ten coefficients after division.
+
+\newpage
+\head{The exact tradeoff}
+\sub{5. Unique remainders modulo polynomial outputs}
+Write $Y_j=\theta^j y$ modulo polynomials. This quotient admits multiplication
+by $z$ and the action of $\theta$. Reduce a finite sum $\sum a_j(z)Y_j$
+in descending order. At $j\ge11$, divide $a_j$ by $g$ and subtract the
+quotient times the relation $\theta^{j-11}V_*y$. At $j=10$ use $q$ and
+$Uy$. The result has
+\[
+ \deg a_j<70\ (j\ge11),\qquad \deg a_{10}<663, \tag{7}
+\]
+with unrestricted lower coefficients. If the input has width at most $s$
+(all coefficients have degree at most $s$), those lower coefficients have
+degree at most $\max(s,662)$. This follows by projecting as in Section 4.
+The coordinates of the input and of all terms of order at least ten in (7)
+have growth at most this large. Their difference gives the polynomial
+coefficients of the first ten basis vectors.
+
+No nontrivial relation can satisfy (7). For orders through ten this follows
+from (5). Otherwise suppose a relation of order $h\ge11$ had leading
+coefficient of degree $b<70$. Use it and its Euler derivatives for reduction
+at all orders $j\ge h$, leaving degrees below $b$ there. Retain the previous
+rules below $h$. The same projection argument bounds the bottom ten degrees
+by 662 for inputs of width 69. Thus for $M\ge h$ the $70(M+1)$ inputs
+$z^aY_j$, $a<70$, $j\le M$, lie in a space of dimension at most
+\[
+ b(M-h+1)+70(h-11)+11\cdot663.
+\]
+This contradicts Section 3 for large $M$. This also proves uniqueness of (7).
+
+\sub{6. The remaining finite matrices}
+Assume $70\le s\le662$, $m\ge11$. Among inputs of width $s$ and order
+at most $m$, the monomials already satisfying (7) need no reduction.
+For the others take the triangularly equivalent list
+\[
+ \theta^{j-10}(z^aY_{10}),\qquad70\le a\le s,\quad 11\le j\le m. \tag{8}
+\]
+Their leading terms are $z^a Y_j$. In each remainder record only the
+coefficients of $z^{s+1},\ldots,z^{662}$ multiplying $Y_{10}$.
+
+A relation exists exactly when these records are linearly dependent.
+Necessity follows from uniqueness, because the already reduced inputs have
+zero records. Conversely a dependence leaves the coefficient at $Y_{10}$
+of degree at most $s$. The projection argument now bounds the bottom ten
+degrees by $s$ as well. Every remaining term is an already reduced input
+and can be subtracted. The coefficients of (8) are not all zero, so this
+constructs a nonzero relation.
+
+\newpage
+\head{Rank certificates and the shortest recurrence}
+Set $k=s-69$, $d=m-9$. The record matrix has $k(d-1)$ rows and $593-k$
+columns. More rows than columns forces a relation over $\Q$, precisely
+when $kd>593$. For $kd\le593$ the script verifies full row rank at the
+46 maximal pairs with $d\ge2$. These are
+\[
+ 1\le k\le296,\qquad d=\lfloor593/k\rfloor>\lfloor593/(k+1)\rfloor.
+\]
+Every smaller pair is covered by containment of the original allowed
+operator spaces. For $m=10$ or $s\ge663$ the result follows directly
+from Section 4, and the other exclusions are in Sections 3--4. This proves (2).
+
+To reproduce the records, let $w_i$ be the first eleven coefficients of (7),
+starting with $w_{10}=z^a$ and all others zero. The terms at higher orders
+can be dropped because their span with coefficients of degree below 70 is
+stable under $\theta$. Writing $//$ for polynomial quotient, use
+\[
+ h=w_{10}\mathbin{//}g,\qquad b_i=\theta w_i+w_{i-1}-h(V_*)_i,
+ \qquad w_i\gets b_i-(b_{10}\mathbin{//}q)U_i
+\]
+for $0\le i\le10$, with $w_{-1}=0$. This performs a single step in (8).
+The ranks use the prime of Section 3. Reduction preserves the degrees of
+$G,q,g$ and $H$ stays invertible modulo $G$, all checked by
+\file{frontier.py}. Hence the modular operations are reductions of the
+characteristic-zero ones. Nonvanishing minors certify the required lower bounds.
+
+\sub{7. A determinant that generates the recurrence}
+Take the 886 pivot rows from Section 3, in increasing order, obtaining a
+matrix $L(t)$ of size $886\times887$. Its 887 columns are dependent even
+before restriction, by (2), (3) and (4). The first 886 are independent after
+restriction. Therefore the signed maximal minors of $L$ give a kernel vector
+for the full array. With columns numbered from zero, take
+\[
+ f_a(t)=(-1)^a\det L(t)_{\widehat{816+a}},\qquad
+ \sum_{a=0}^{70} f_a(n+70)d_{n+70-a}=0\qquad(n\ge0).
+\]
+The hat deletes one column. Section 2 gives zero output since all entries
+of the kernel vector are polynomials. In particular $f_{70}\ne0$. Divide
+all $f_a$ by their polynomial gcd to get the optimal eventual recurrence.
+Indeed all span-70 relations give the same direction over $\C(t)$ by the
+one-dimensional kernel. Primitivity then makes every polynomial relation
+a polynomial multiple, so the maximum degree after division is exactly 603
+by (2). The divided recurrence is guaranteed for $n\ge1$.
+
+\file{check.py} solves this system at $n+70=74,100,512,1024$ and obtains zero
+residuals against the earlier independent series expansion. The pivot matrix
+can be singular at individual indices. Whether the primitive recurrence
+determines each next term from a minimal seed list remains open here.
+\end{document}
