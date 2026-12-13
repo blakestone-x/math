@@ -1,0 +1,755 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[top=.94in,bottom=1.00in,left=1.09in,right=1.09in,headheight=15pt,headsep=17pt,footskip=31pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,booktabs,array,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{172B39}
+\definecolor{accent}{HTML}{075B64}
+\definecolor{pale}{HTML}{E6F1F1}
+\definecolor{quiet}{HTML}{496472}
+\definecolor{warm}{HTML}{A54724}
+\usepackage[colorlinks=true,allcolors=accent,bookmarksnumbered=true,pdfauthor={Research draft},pdftitle={Rare distances in the plane: a four-elevenths bound}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{quiet}\sffamily\footnotesize RARE DISTANCES IN THE PLANE}
+\fancyhead[R]{\color{quiet}\sffamily\footnotesize DISCRETE GEOMETRY\enspace/\enspace ERD\H OS--PACH \#132}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Research draft\quad/\quad 13 December 2026}
+\fancyfoot[R]{\color{accent}\sffamily\small\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{firstpage}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{7pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{accent}\sffamily #1}{#1}}}
+\newcommand{\headword}[1]{\par\smallskip\noindent{\color{accent}\sffamily\bfseries #1}\enspace}
+\newcommand{\doc}[2]{\href{https://github.com/blakestone-x/math/blob/509ef516ac49c16ae14a7ad28dbeb656f0c09cda/Erdos-132-convex-lattice/#1}{#2}}
+\newcommand{\packet}[2]{\doc{rare-distance-four-elevenths-growth-1693/#1}{#2}}
+\newcommand{\cube}[2]{\doc{rare-distance-cube-root-growth-1682/#1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\angles}{\mathcal A}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newtheoremstyle{research}{8pt}{5pt}{\normalfont}{}{\sffamily\bfseries\color{accent}}{.}{.5em}{}
+\theoremstyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\proofname}{\sffamily\bfseries\color{accent}Proof}
+\newcommand{\refline}[1]{\par\smallskip\noindent{\footnotesize\color{quiet}\sffamily #1}\par}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=9000
+\raggedbottom
+\begin{document}
+\color{ink}
+\thispagestyle{firstpage}
+\noindent{\color{accent}\sffamily\small\bfseries DISCRETE GEOMETRY\enspace/\enspace ERD\H OS--PACH \#132}\hfill
+{\color{quiet}\sffamily\small RESEARCH DRAFT}\par
+\vspace{5pt}
+{\color{accent}\hrule height 0.85pt}
+\vspace{14pt}
+{\noindent\fontsize{22}{26}\selectfont\bfseries
+Rare distances in the plane:\\a four-elevenths bound\par}
+\vspace{9pt}
+\noindent{\small\color{quiet}\sffamily Prepared for Blake Stone\quad/\quad AI-assisted research draft\quad/\quad Not externally refereed}\par
+\vspace{13pt}
+\begingroup\small
+\noindent\textbf{\color{accent}\sffamily Abstract.}\enspace
+Call a positive distance rare if it occurs on at most $n$ unordered pairs of an $n$-point planar set. We prove that every such set determines at least a constant times $n^{4/11}/(\log(2n))^{67/11}$ rare distances. In the regime where at most $n/128$ distances are rare, we bound the total number of pairs realizing a growing initial segment of the longest distances. The proof compares ordered triples through quadratic distance maps. A weighted point--circle incidence estimate controls concentric concentrations. We then fix two normalized test images in succession, reducing the support of the surviving configurations while retaining enough incidences for a count of planar motions.
+\par\endgroup
+
+\sect{The result}\label{sec:intro}
+
+For a set $A\subset\R^2$ of $n$ distinct points, let $K(A)$ count the distinct positive distances occurring on between one and $n$ unordered pairs of $A$. Erd\H os and Pach asked whether $K(A)\ge2$ for every $n\ge5$ and whether the minimum of $K(A)$ tends to infinity~\cite{Bloom}. We address the rate of growth in the second question.
+
+Write $F_J$ for the graph on $A$ of pairs at the $J$ largest distinct distances, with all ties included. Set
+\[
+ L=\log(2n),\qquad f(n)=\frac{n^{4/11}}{L^{67/11}}.
+\]
+\begin{theorem}\label{th:main}
+Along every sequence with $n\to\infty$, $K(A)\le n/128$, $J\to\infty$ and $J=o(f(n))$, one has $e(F_J)=o(nJ)$. In particular, all but $o(J)$ of those $J$ distances are rare.
+\end{theorem}
+\begin{corollary}\label{cor:global}
+Every $n$-point planar set satisfies $K(A)=\Omega(f(n))$.
+\end{corollary}
+\begin{proof}
+Each nonrare distance contributes more than $n$ edges, giving the theorem's last assertion. If the corollary failed, take a sequence with $K(A)=o(f(n))$ and set $J=\max(2K(A)+2,\lceil n^{1/4}\rceil)$. This is $o(f(n))$, and the prefix exists eventually: fixing two sites shows that $d$ positive distances allow at most $2d^2+2$ sites. At least half of the prefix would be nonrare, contrary to Theorem~\ref{th:main}.
+\end{proof}
+
+\clearpage
+\headword{Scope and prior work.}
+Mehta's Lean development~\cite{Mehta} treats qualitative divergence. It credits earlier Plasma AI notes for several steps, including angular comparisons and sparse anchors. The rich-rotation argument in Mehta's step~5 also informs our count of motions. Davis~\cite{Davis} reports a power bound with exponent $1/32768$. This manuscript develops the argument in \packet{theorem.md}{research note 1693}, including its inherited geometric lemmas. It gives neither an evaluated finite cutoff nor a proof of the two-distance assertion for every $n\ge5$. The argument is a classical proof presented for review, not a claim of formal verification or priority.
+
+\headword{Proof strategy.}
+Suppose at least a constant times $nJ$ pairs occur among the $J$ largest distances. A point with many long edges has a supporting line violated by relatively few other points. That near-ordering lets us find disjoint triples with a useful property: from many test sites, their three distances occupy a short interval of the global rank list. If many different triples give the same records, either their shapes recur or the tests lie on exceptional curves.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ stage/.style={draw=accent!70,rounded corners=2pt,fill=pale,inner sep=5pt,align=center,font=\sffamily\small,text=ink},
+ line/.style={-{Stealth[length=2mm]},semithick,draw=accent}]
+\node[stage,text width=10.8cm] (top) at (0,0)
+ {Long edges $\longrightarrow$ ordered pool $\longrightarrow$ short rank records};
+\node[stage,text width=5.65cm] (a) at (-3.05,-1.55)
+ {Concentric restrictions\\Weighted circle incidences};
+\node[stage,text width=5.65cm] (b) at (3.05,-1.55)
+ {Unrestricted pool\\Quadratic comparison curves};
+\node[stage,text width=10.8cm] (join) at (0,-3.20)
+ {One oriented shape, many normalized tests};
+\node[stage,text width=10.8cm] (end) at (0,-4.40)
+ {Two pins $\longrightarrow$ small support $\longrightarrow$ motion count contradiction};
+\draw[line] (top.south -| a.north) -- (a.north);
+\draw[line] (top.south -| b.north) -- (b.north);
+\draw[line] (a.south) -- (a.south |- join.north);
+\draw[line] (b.south) -- (b.south |- join.north);
+\draw[line] (join.south)--(end.north);
+\end{tikzpicture}
+\end{center}
+\noindent The two middle counts do different jobs. The concentric count bounds the mass of sites on high-occupancy circles about \emph{each} center. The quadratic count then permits a separate exceptional center for every triple. Only after passing to one oriented shape do we pin normalized images; the pins are not prescribed original sites.
+
+\headword{Notation.}
+Write $a\ll b$ for $a\le Cb$ with a constant independent of $n$, and $a\asymp b$ for bounds in both directions. Constants may depend on a fixed lower bound for the proportion retained in a contradiction sequence. All logarithms are natural unless noted.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.20\linewidth}p{.73\linewidth}@{}}
+\toprule
+\textsf{Symbol}&\textsf{Role}\\\midrule
+$D,\ H$ & Edges per site $e(F_J)/n$, and $J\log(2J)$.\\
+$d,\ B$ & Degree scale and bound on the number of support violations.\\
+$Y,\ P$ & Ordered pool, then the owners of disjoint triples.\\
+$m,\ q,\ X$ & $|P|$, $n/m$, and the combined parameter $Bq^4$.\\
+$s,\ r,\ \eta$ & Partner-pool parameter, selected frame count, normalized union size relative to $m$ (at least one).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\sect{From long edges to an ordered pool}\label{sec:pool}
+
+Assume Theorem~\ref{th:main} fails. On a subsequence $D=e(F_J)/n\ge cJ$ for some fixed $c>0$. We may suppose $J\ge n^{1/4}$: in the other range the earlier \cube{theorem.md}{cube-root estimate} gives $e(F_J)=o(nJ)$ for growing $J$. Appendix~\ref{app:small} gives the needed small-$J$ argument. Put $H=J\log(2J)$ and $\alpha=4/11$. Since each nonrare length accounts for more than $n$ pairs, the total number of lengths including zero is at most $n/2+K(A)+1\le n$ for large $n$.
+
+\headword{Two bounds on the long-edge graph.}
+For disjoint sets $U,V$ with $2\le a=|U|\le b=|V|$ and all cross edges in $F_J$,
+\begin{equation}\label{eq:biclique}
+ ab\ll H^2.
+\end{equation}
+Indeed $b\le 2J^2$ by fixing two centers in $U$. Mathialagan's bipartite distance theorems~\cite[Theorems 1.3--1.4]{Mathialagan} give $\gg\sqrt{ab}/\log(2b)$ cross distances, with the logarithm unnecessary for $a\le b^{1/3}$. This proves~\eqref{eq:biclique}. For every $S\subseteq A$ we also have
+\begin{equation}\label{eq:hereditary}
+ e(F_J[S])\ll H|S|.
+\end{equation}
+If $\lambda$ is the smallest of the $J$ lengths, lift each $x\in S$ to $(x,|x|^2)$. The halfspace for $y\in S$ is $t-2y\cdot x+|y|^2\ge\lambda^2$ in $(x,t)$-coordinates. Its incidences count ordered graph edges. No diagonal pair is incident, so the two label sets of any incidence biclique are disjoint. By~\eqref{eq:biclique} there is no $K_{k,k}$ for $k=\lceil C H\rceil$ with $C$ sufficiently large. Chan and Har-Peled~\cite[Lemma 3.12]{Chan} give $O(k)$ times the sum of the numbers of points and halfspaces in dimensions at most three, proving~\eqref{eq:hereditary}. A sufficiently small boundary shift can make the finite incidence tests strict.
+
+\headword{Degree and direction.}
+In particular $D\ll H$. In the set of vertices of degree at least $C_1 H$ there are at most $2Dn/(C_1H)$ sites; by~\eqref{eq:hereditary}, for large fixed $C_1$ the induced edges cost at most $Dn/4$. Vertices of degree below $D/8$ cost at most $Dn/8$ further edges. Dyadic degree classes $[d,2d)$ between the cutoffs carry total degree at least $Dn/2$. As $\sum_d\sqrt{d/H}=O(1)$, some class has $\gg nD/\sqrt{dH}$ sites. Here $D/8\le d\ll H$.
+
+Divide directions into 36 fixed equal sectors, assigning boundary directions once. At every site in the class, some sector contains at least $d/36$ long neighbors. Retain a largest common choice of sector, rotating its central direction vertically upward. Each retained site $x$ therefore has $\gg d$ witnesses $y$ in the original set with
+\[
+ y_2>x_2,\qquad |y_1-x_1|\le (y_2-x_2)/10 .
+\]
+The slope cutoff follows from $\tan(\pi/36)<1/10$.
+
+\headword{Supporting lines.}
+Delete sites on circles carrying more than $C'n^{3/4}$ sites of $A$, for the fixed constant in Lemma~\ref{lem:mass}. The loss is $O(n^{11/12})=o(nD/H)$ because $H/D\ll L$. Use all the original witnesses, even those deleted. At $x$ let $a_x$ be a median of $-(y_1-x_1)/(y_2-x_2)$ over its witnesses. A violation at $x$ is a site $z\ne x$ satisfying
+\[
+ z_2-x_2\le a_x(z_1-x_1).
+\]
+On the right of $x$, including a vertical tie, all violations have $(z-x)\cdot(y-x)\le0$ for the same half of the witnesses, those whose values of $-(y_1-x_1)/(y_2-x_2)$ are at least $a_x$. On the left take ratios at most $a_x$. Then $|z-y|>|x-y|$; all these new edges are long. By~\eqref{eq:biclique} there are $O(H^2/d)$ violations on either side, also allowing a singleton since $d\ll H$.
+
+Join two sites if either violates the other's supporting line. This includes every \emph{steep} pair, meaning $|\Delta x_2|>|\Delta x_1|/10$. Trimming degrees above twice an upper bound for the average leaves at least half the sites. We obtain an ordered pool $Y$, in horizontal lexicographic order, with maximum undirected violation degree at most an integer $B$, where
+\begin{equation}\label{eq:pool}
+ |Y|\gg nD/\sqrt{dH}\gg n/L,\qquad B\asymp H^2/d .
+\end{equation}
+In the main range $n^{1/4}\ll H\ll B\ll JL^2\ll n^\alpha$, hence $B=o(|Y|)$.
+
+\begin{lemma}\label{lem:gap}
+In any subsequence of $Y$, every line contains $O(B)$ sites. A given displacement occurs on only $O(B)$ ordered pairs at index gap at least $g=2B+2$.
+\end{lemma}
+\begin{proof}
+For two sites $x<x'$ at gap at least $g$, at least one intervening site $z$ is joined to neither. For the two successive segments the horizontal coordinates strictly increase, since vertical pairs are steep. Nonviolation in both directions gives
+\[
+ a_x<\operatorname{slope}(x,z)<a_z<\operatorname{slope}(z,x')<a_{x'}.
+\]
+The full slope is a strict weighted mean of the two slopes. Thus
+\begin{equation}\label{eq:gap}
+ a_x<\operatorname{slope}(x,x')<a_{x'} .
+\end{equation}
+This prohibits three collinear sites separated by two successive gaps at least $g$, giving the line bound. Reverse a displacement if necessary so its horizontal component is positive; vertical displacements cannot occur at this gap. If more than $g$ qualifying pairs have that displacement, the first and last starts $x,x'$ in this list are separated by at least $g$, as are the corresponding ends $y,y'$ since translation preserves lexicographic order. At $y$,~\eqref{eq:gap} gives $\operatorname{slope}(x,y)<\operatorname{slope}(y,y')$; at $x'$ it gives $\operatorname{slope}(x,x')<\operatorname{slope}(x',y')$. Corresponding slopes are equal, a contradiction.
+\end{proof}
+
+\sect{Packing triples with short rank records}\label{sec:pack}
+
+Let $Y'\subseteq Y$ have at least a fixed positive fraction of the sites. Keep the order but rebuild the groups described below on $Y'$. Ranks and long witnesses always refer to $A$. Include zero in the rank list, and cut strictly between successive values. For a test $z\in Y'$ and each cut, a binary column records membership in the disk about $z$ with radius at the cut.
+
+\headword{Active columns.}
+Use consecutive groups of size $B$, omitting the last incomplete group. A column is active in a group when both bits occur among sites not steep to $z$. For such a column keep the actual bits of \emph{all} group sites. Every column is active in only $O(1)$ groups. To see this, ignore the group containing the test and treat the groups to its right. Relative coordinates $(u,v)$ of nonexcluded sites satisfy $u\ge0$ and $|v|\le u/10$. If an outside site precedes an inside site $(u',v')$, the two are steeply related: otherwise
+\[
+ |v'^2-v^2|\le (u'-u)(u'+u)/100
+\]
+precludes a decrease of squared radius. If the first nonexcluded outside site precedes the last nonexcluded inside site, the interval between them has length at most $3B+2$ in sites: at most $B$ intervening inside sites are steep to the first, at most $B$ outside sites to the last, and at most $B$ sites were excluded at $z$. Every mixed group meets that interval. If there is no such inversion there is at most one mixed group. Reflect horizontally for the other side. The same proof works for any fixed larger multiple of $B$ as group size.
+
+Write $c_b$ for the number of active columns in group $b$. As the total number of columns is at most $n|Y'|$,
+\begin{equation}\label{eq:columns}
+ \sum_b c_b\ll n|Y'|.
+\end{equation}
+
+\begin{lemma}\label{lem:pack}
+Let $16\le s\le 2^{-18}B$ be an integer. Each group can be partitioned into at most $B/(100s)$ parts in which two membership words disagree on $O(\sqrt{s/B}\,c_b)$ active columns.
+\end{lemma}
+\begin{proof}
+If $c_b=0$ take one part. Otherwise set $\delta=256\sqrt{s/B}\le1/2$ and choose a maximal family of $h$ words at pairwise normalized Hamming distance at least $\delta$. Assign each word to a representative within distance $\delta$. We give the packing bound by the method of Haussler and Chazelle, as presented by Mustafa~\cite{Mustafa}.
+
+On any $t\ge1$ columns there are at most $t(t-1)+2$ traces, by the region bound for $t$ circles avoiding the sites. This follows by inserting the circles one at a time, each new circle adding at most twice the number of preceding circles after the first. Repetitions do not increase the count. In particular no four coordinates are shattered.
+
+For a binary family of VC dimension at most $d_*$ the number of unordered pairs differing in one coordinate is at most $d_*$ times the family size. Split on the last coordinate and take the union and intersection of the two projected slices. Internal pairs are bounded by those in the union and intersection together, and cross pairs number exactly the size of the intersection. The union has dimension at most $d_*$ and the intersection at most $d_*-1$, proving the claim by induction, with dimension zero immediate. For integer vertex weights the same estimate holds with total vertex weight and each pair weighted by the smaller endpoint weight, by summing over weight thresholds.
+
+Sample $t=\lceil12/\delta\rceil$ active columns independently with replacement. Weight each distinct sampled trace by its number of representatives. The preceding pair sum is at most $3h$. At a sampled position condition on all others. A trace class of size $b'$ split into $a',b'-a'$ by that position contributes at least $a'(b'-a')/b'$. Its expectation is at least $\delta(b'-1)/2$ by counting separated unordered pairs. There are at most $t^2+2$ classes, and each distance-one pair contributes at its unique differing position. Hence
+\[
+ 3h\ge(t\delta/2)(h-t^2-2),\qquad
+ h\le 2(t^2+2)\le342/\delta^2\le B/(100s).
+\]
+Each part has diameter at most $2\delta$, as required.
+\end{proof}
+
+\headword{Owners and partners.}
+Discard parts of size below $s$, costing at most $B/100$ sites per full group. Reserve $\lfloor a/8\rfloor\ge a/16$ owners in each remaining part of size $a$. Let $P$ be the set of owners. Use the following local parameters each time we make this extraction:
+\begin{equation}\label{eq:params}
+ \begin{aligned}
+ m&=|P|\asymp |Y'|\asymp|Y|,\quad q=n/m\ll\sqrt{dH}/D\ll L,\\
+ X&=Bq^4\ll dH^4/D^4\ll H^5/D^4\ll JL^5\ll n^\alpha .
+ \end{aligned}
+\end{equation}
+The bound used at the critical exponent is
+\begin{equation}\label{eq:critical}
+ \frac{X^{11/8}L^{7/4}}{q^{1/4}\sqrt n}=o(1).
+\end{equation}
+Indeed, retaining the power of $q$ and using~\eqref{eq:pool},
+\[
+ X^{11/8}q^{-1/4}=B^{11/8}q^{21/4}
+ \ll \frac{d^{5/4}H^{43/8}}{D^{21/4}}
+ \ll J^{11/8}L^{53/8}.
+\]
+Thus the left side of~\eqref{eq:critical} is $O((J/f(n))^{11/8})$.
+
+Assign each owner $i$ two ordered partners $u_i,b_i$ in its part, with all triples disjoint. Write $h_i$ for the orientation-preserving isometry taking $i$ to zero and $u_i$ to the positive horizontal axis. When $Y'$ is supported on $k$ positive-radius circles about $v$, each containing at most $R_0$ sites of $Y'$, impose the additional capacity
+\begin{equation}\label{eq:quota}
+ \ceil{16R_0/s^2}\quad\text{on each label}\quad
+ (|u_i-i|,h_i(b_i),h_i(v)).
+\end{equation}
+As $i\ne v$, the last coordinate fixes the rotation at fixed $i$, and the label then determines both partners. Even after previous assignments at least $5a/8$ choices remain in the part for the first partner, yielding at least $a^2/4$ ordered pairs. At most $s^2/16$ labels can be saturated at the current owner radius $|i-v|=|h_i(v)|$ since at most $R_0$ owners lie there. The quota can thus be met greedily. On unrestricted pools we take arbitrary available partners.
+
+\headword{Rank budget.}
+The width at $(i,z)\in P^2$ is the span in ranks of the three distances from $z$ to the ordered triple at $i$. A pair is usable if no member of the triple is steep to $z$. Disjointness leaves at most $mB=o(m^2)$ unusable pairs. Each unit of usable width splits the triple in an active column, hence contributes a disagreement between the owner and at least one partner. With at most $B$ triples per group, Lemma~\ref{lem:pack} and~\eqref{eq:columns} bound the total usable width by
+\[
+ O\left(\sum_b B\sqrt{s/B}\,c_b\right)=O(mn\sqrt{Bs}).
+\]
+By Markov's inequality at least $m^2/2$ usable pairs have width $O(q\sqrt{Bs})$. In concentric applications now keep a single weak order between $|i-v|$ and $|z-v|$, losing at most half the pairs. In the unrestricted application we instead remove $o(m)$ tests for each owner as specified in Section~\ref{sec:quadratic}.
+
+A \emph{record} lists the three distances in anchor order. Count each distinct record once per owner. Each allows at most two tests there, so there are $\gg m^2$ records with owner multiplicity. Their union has size at most $Tm$, with
+\begin{equation}\label{eq:records}
+ T\ll Bs q^3,\qquad T/m\ll Xs/n.
+\end{equation}
+Indeed there are at most $n$ first ranks and $O(q\sqrt{Bs})$ choices for each of the other two ranks.
+
+\sect{Comparing ordered shapes}\label{sec:quadratic}
+
+An ordered shape consists of an ordered triple up to Euclidean isometry, including reflection. We first quantify how many record coincidences one must exclude.
+
+\begin{lemma}[Common frame]\label{lem:shape}
+Suppose the sum over ordered pairs of owners of different shapes of their numbers of shared records is $O(m^2 C_*)$. If
+\begin{equation}\label{eq:select}
+ Xs C_*/n=o(1),
+\end{equation}
+there are $r$ owners $i\in I\subseteq P$ of a common shape, with common normalized partner positions, and normalized retained test sets $D_i\subseteq h_i(P)$ such that
+\begin{equation}\label{eq:shape}
+ \sum_i|D_i|\gg rm,\qquad
+ \eta=\max\left(1,\frac{|\bigcup_iD_i|}{m}\right)\ll
+ \min\left(\frac{Xs r}{n},\sqrt{Xs}\right).
+\end{equation}
+In concentric applications, at most $\lceil16R_0/s^2\rceil$ of these indices have the same value of $h_i(v)$.
+\end{lemma}
+\begin{proof}
+Assign each record to a most frequent shape and erase it for all other shapes. A record with $a$ owners and maximum shape count $b$ gives at least $a(a-b)$ ordered pairs across shapes. By Cauchy--Schwarz and~\eqref{eq:records}, the erasures cost $O(\sqrt{Tm\cdot m^2C_*})=o(m^2)$ records with multiplicity.
+
+Supports are now disjoint across shapes. Dropping shapes whose support exceeds a sufficiently large constant times $T$ times their owner count removes an arbitrarily small fraction of the owners and costs at most $m$ records per removed owner. Some shape retains $\gg m$ records per owner on average. Keep the more frequent of the at most two positions of $h_i(b_i)$, counting records. This keeps a comparable number of owners, as none contributes more than $m$ records.
+
+For the remaining indices take images under $h_i$ of the tests for their retained records. In the common oriented frame each record gives at most two images, so the union has size $O(Tr)$. The first two ranks alone now give at most two images, hence also the bound $O(nq\sqrt{Bs})$. Dividing each by $m$ gives~\eqref{eq:shape}; the maximum with one is harmless by the mass bound. The quota follows from~\eqref{eq:quota}, since the other two coordinates of the label are fixed.
+\end{proof}
+
+\headword{Quadratic record maps.}
+Write $\ell_0,\ell_1,\ell_2$ for the squared distances of a record, and let
+\[
+ \delta=(\ell_1-\ell_0,\ell_2-\ell_0)^T,\qquad \delta_0=0 .
+\]
+For a collinear triple translated to $0,u,bu$, with $b\ne0,1$, one has $\delta_2=b\delta_1+b(b-1)|u|^2$. At a noncollinear triple these difference coordinates are an invertible affine map of the test, so that condition restricts its test to a line. For two collinear triples, equal relations force equal $b$ and $|u|$, hence congruence. Otherwise at most one $\delta_1$ is possible, again restricting a test to a line.
+
+For a noncollinear triple translate the first anchor to zero and form the matrix $M$ with the other two anchors as columns. Its Gram matrix $G=M^T M$ is positive definite and determines the shape. Set $g=(G_{11},G_{22})^T$. A test $z$ relative to the first anchor satisfies
+\begin{equation}\label{eq:gram}
+ \delta=g-2M^Tz,\qquad
+ \ell_0=F_G(\delta)=\tfrac14(\delta-g)^TG^{-1}(\delta-g).
+\end{equation}
+
+\begin{lemma}\label{lem:nothree}
+No three of the polynomials $F_G$ for distinct noncollinear ordered shapes are collinear in coefficient space.
+\end{lemma}
+\begin{proof}
+The quadratic part determines $G$. For $j=0,1,2$, the polynomial $F_G+\delta_j$ is nonnegative everywhere and has a unique zero: the difference coordinates of anchor $j$. This follows from~\eqref{eq:gram}, since every $\delta$ comes from a unique test and the expression is its squared distance to that anchor. Among three collinear polynomials one would be a strict convex combination of the other two. Add $\delta_j$ to each and evaluate at the zero for the middle one. All three must have this same zero. At that zero the squared-distance list is $(-\delta_j,\delta_1-\delta_j,\delta_2-\delta_j)$. Doing this for each $j$ forces equality of all inter-anchor distances, a contradiction.
+\end{proof}
+
+For a fixed first owner of shape $G$ and comparison shape $G'\ne G$, the common record tests on the first side thus lie on
+\begin{equation}\label{eq:locus}
+ (F_{G'}-F_G)(g-2M^Tz)=0.
+\end{equation}
+By Lemma~\ref{lem:nothree} different comparing shapes give nonproportional equations. Line and line-pair loci contribute at most $O(B)$ records per comparison by Lemma~\ref{lem:gap}.
+
+\headword{Why the circular exception has a prescribed center.}
+In the original coordinates write $a_j,a'_j$ for the two triples. Equality of difference coordinates gives an affine isomorphism $z'=Tz+b$. The three polynomials
+\[
+ |Tz+b-a'_j|^2-|z-a_j|^2
+\]
+are identical in $z$, by construction, and equal to the polynomial of~\eqref{eq:locus} after translation. If the locus is a positive-radius circle, the polynomial is proportional to its equation. Hence $T^TT-I$ is a nonzero scalar matrix, and $T=\mu U$ with $U$ orthogonal, $\mu>0$, $\mu\ne1$. The image is also a circle.
+
+Translate the two test planes to the respective circle centers. In these coordinates the map is $z'=\mu U z$. Write $p_j,p'_j$ for the centered anchors and $a>0$ for the first test radius. On the entire first circle the three identities give
+\[
+ |av-p_j|^2=|\mu aUv-p'_j|^2\qquad (|v|=1).
+\]
+Comparison of linear and constant terms in $v$ yields
+\[
+ p_j=\mu U^T p'_j,\qquad a^2+|p_j|^2=\mu^2a^2+|p'_j|^2.
+\]
+It follows that $|p_j|=\mu a$ and $|p'_j|=a$ for every $j$. In particular the center on each side is the circumcenter of its own triple, independent of the comparing triple.
+
+\begin{lemma}[Concentric comparison]\label{lem:concentric}
+When $P$ lies on $k$ positive-radius circles about $v$ and all records obey the same weak owner--test radius order, one may use $C_*=O(k)$ in Lemma~\ref{lem:shape}.
+\end{lemma}
+\begin{proof}
+A line meets at most $2k$ sites. A nonzero quadratic not containing a supporting circle meets at most $4k$, by restricting to a trigonometric polynomial of degree at most two on each circle. If a quadratic contains a circle it is proportional to its equation, by the same restriction. When a circular comparison gives more than $2k$ common records, both the first test circle and its image have more than $2k$ distinct realized tests, since each test determines one record there. Both must therefore be supporting circles about $v$. The preceding calculation gives the swapped owner--test radius pairs $(\mu a,a)$ and $(a,\mu a)$, contradicting the common weak order even when ties are allowed.
+\end{proof}
+
+\begin{lemma}[Aggregate comparison]\label{lem:aggregate}
+Suppose for each center $v$ the set $P_v$ of points of $P$ on positive-radius circles about $v$ with more than $t$ points of $P$ each has size $o(m)$ uniformly in $v$. For each noncollinear triple discard from its tests $P_v$ for its circumcenter $v$. In the unrestricted extraction one may then use
+\[
+ C_*=O(B+\sqrt m+t)
+\]
+in Lemma~\ref{lem:shape}.
+\end{lemma}
+\begin{proof}
+By the circular calculation, all circular comparisons cost at most $t$ records per owner pair after these deletions. Lines, empty sets and singletons have already been controlled. We give details for the remaining, nondegenerate noncircular real conics.
+
+Two such conics with nonproportional equations have at most four common points. Indeed take a real point of the first to the origin with tangent $y=0$ and write the equation as $y=Q(x,y)$ with $Q$ homogeneous quadratic and $Q(1,0)\ne0$; otherwise the equation factors. A projective parametrization covering its affine real points is
+\[
+ [X:Y:Z]=[uv:v^2:Q(u,v)],\qquad [u:v]\in\mathbb{RP}^1 .
+\]
+At $v=0$ this gives the origin; for every other affine solution take $[u:v]=[x:y]$. Substituting into a second homogeneous quadratic gives a binary quartic. It cannot vanish identically unless the two equations are proportional: the three substituted forms are a basis of the binary quadratics and their products span the five-dimensional space of binary quartics. Thus the kernel on ternary quadratics has dimension one. There are at most four projective roots.
+
+Such a conic also has at most eight Euclidean isometries preserving it. Its quadratic part has two distinct eigenvalues, since a scalar quadratic part gives a circle, singleton, empty set or lower degree. A preserving isometry takes the equation to a scalar multiple by the preceding paragraph. Its linear part permutes the two eigendirections, giving at most eight signed permutations. Two different isometries with the same linear part would yield a nontrivial preserving translation, putting infinitely many collinear points on the conic. The classification used here follows by diagonalizing the quadratic part and completing squares.
+
+For any family of distinct remaining conics with positive integer weights $w_C$, set $W=\sum_C w_C$, $M_*=\max_C w_C$ and $S=\sum_C w_C|C\cap P|$. Cauchy--Schwarz on the $m$ sites and the intersection bound give
+\begin{equation}\label{eq:agg}
+ S^2/m\le M_* S+4W^2,\qquad S\ll m M_*+\sqrt m\,W.
+\end{equation}
+Call a shape light if at most $\sqrt m$ owners have it. If at least one shape is light, orient the comparison with the light shape second, allowing a factor two. For fixed first owner, the comparing shapes give distinct conics by~\eqref{eq:locus}. Weight each by its number of owners, at most $\sqrt m$. Since $W\le m$,~\eqref{eq:agg} costs $O(m^{3/2})$ per first owner, or $O(m^{5/2})$ in all.
+
+For two distinct shapes $G,G'$ with multiplicities $r_G,r_{G'}>\sqrt m$, fix a canonical placement of $G$. Comparison with $G'$ gives one fixed conic. Move it by the unique isometry taking the canonical triple to each actual triple of shape $G$, allowing reflections. Its images are the actual test conics, and the isometries are distinct since the owners are distinct. No conic occurs more than eight times by the stabilizer bound. Now~\eqref{eq:agg} costs $O(m+\sqrt m\,r_G)=O(\sqrt m\,r_G)$ over the first owners. Multiplying by $r_{G'}$ and summing over ordered shape pairs costs $O(m^{5/2})$. The two comparison loci are affine images of each other; circularity on either side forces it on both. Thus the orientations used above cover every case.
+\end{proof}
+
+\sect{A uniform concentration estimate}\label{sec:concentration}
+
+For a center $v$ let $Y_v(u)$ denote the sites of $Y$ on positive-radius circles about $v$ with more than $u$ sites of $Y$ each. Counts here are always on the same pool $Y$. We prove
+\begin{equation}\label{eq:uniform}
+ \sup_{v\in\R^2}|Y_v(n^{499/1000})|=o(|Y|).
+\end{equation}
+
+\headword{One transfer.}
+Suppose $\sup_v|Y_v(C n^\rho)|=o(|Y|)$ for a fixed $C>0$. If the same conclusion fails at $n^\gamma$ for $\gamma<\rho$, take centers realizing a positive fraction along a subsequence. At each chosen center retain just the points on shells of occupancy in $(n^\gamma,Cn^\rho]$. This gives $Y'$ of positive proportion on $k\le n^{1-\gamma}$ circles, with at most $R_0=Cn^\rho$ sites on any of those circles.
+
+Use Section~\ref{sec:pack} on $Y'$ with $s=\lceil n^\sigma\rceil$, imposing~\eqref{eq:quota}. We choose $\sigma<1/4$, so the packing condition holds by~\eqref{eq:pool} in the main range. By Lemma~\ref{lem:concentric}, condition~\eqref{eq:select} holds when $\alpha+\sigma-\gamma<0$. Let $\UU=\bigcup_i D_i$ for the common oriented shape given by Lemma~\ref{lem:shape}. Then
+\[
+ \sum_i |D_i|\gg rm,\quad |\UU|\le m\eta,\quad
+ \eta\ll\min(Xsr/n,\sqrt{Xs}),\quad X\ll n^\alpha.
+\]
+Each $D_i$ lies on the circles about $w_i=h_i(v)$ with radii in the same list of $k$ positive radii. By the quota, a single center occurs at most
+\[
+ R=\ceil{16R_0/s^2}\ll n^{\rho-2\sigma}
+\]
+times, since we will use $\rho\ge2\sigma$.
+
+\headword{Counting repeated centers.}
+For $a$ planar points and $b$ distinct positive-radius circles, Sharir and Zahl~\cite[Theorem 1.3, \S3.2]{SZ} give
+\begin{equation}\label{eq:sz}
+ I\ll_\varepsilon a^{2/3} b^{2/3}
+       +a^{6/11} b^{9/11+\varepsilon}+a+b .
+\end{equation}
+Here the family of circles has dimension three, degree two and bounded complexity as noted on p.~13 of their preprint. Distinct circles share no irreducible component. We use $\varepsilon=1/5000$.
+
+For $1\le j\le R$ take just the centers occurring at least $j$ times, and let $b_j$ be the number of circles formed from these centers and the $k$ radii. This is a set of distinct circles: equal radii at different centers do not create a coincidence. Thus $\sum_j b_j=rk$ and $b_j\le n^2$. Every frame is covered by this count with its center's correct multiplicity. More precisely, at a center of multiplicity $a'$, the mass of its $a'$ frames is at most $a'$ times the incidences of $\UU$ with its $k$ circles. Consequently $\sum_i|D_i|$ is bounded above by the sum of incidences over the lists indexed by $j$.
+
+For $0<\beta<1$, H\"older gives $\sum_j b_j^\beta\le R^{1-\beta}(rk)^\beta$. Use also $b_j^\varepsilon\le n^{2\varepsilon}$. Applying~\eqref{eq:sz} and dividing by $rm$ gives
+\begin{equation}\label{eq:weighted}
+ 1\ll
+ \left(\frac{R\eta^2 k^2}{rm}\right)^{1/3}
+ +n^{2\varepsilon}\left(\frac{R^2\eta^6 k^9}{r^2 m^5}\right)^{1/11}
+ +\frac{R\eta}{r}+\frac{k}{m}.
+\end{equation}
+There is no assumption of uniform center multiplicity.
+
+\headword{Four strict transfers.}
+Use $\eta/r\ll Xs/n$, $\eta\ll\sqrt{Xs}$ and $m\gg n/L$. The cube of the first term in~\eqref{eq:weighted}, the eleventh power of the second and the third term are, respectively,
+\[
+ \begin{aligned}
+ &O(L n^{\rho+3\alpha/2-\sigma/2-2\gamma}),\\
+ &O(L^5 n^{2\rho+4\alpha+2-9\gamma+22\varepsilon}),\\
+ &O(n^{\rho+\alpha-\sigma-1}).
+ \end{aligned}
+\]
+Indeed $R\eta^2/r\ll R(Xs)^{3/2}/n$ and $R^2\eta^6/r^2\ll R^2(Xs)^4/n^2$. The fourth term is $O(Ln^{-\gamma})$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrr@{\qquad}rrrr@{}}
+\toprule
+$\rho$&$\gamma$&$\sigma$&\textsf{Selection}&\textsf{Cube}&\textsf{Eleventh}&\textsf{Third}\\
+\midrule
+$.75$&$.60$&$.21$&$-2900$&$-1050$&$-48516$&$-10600$\\
+$.60$&$.54$&$.15$&$-2900$&$-1050$&$-22116$&$-20500$\\
+$.54$&$.51$&$.14$&$-700$&$-500$&$-5616$&$-26000$\\
+$.51$&$.499$&$.125$&$-1140$&$-555$&$-1326$&$-27650$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The decimals are exact. The last four columns are $110000$ times the powers of $n$ for $\alpha+\sigma-\gamma$ and the three displayed bounds, with $\alpha=4/11$. All are negative. In each row $\rho>2\sigma$ and $\gamma>0$, so~\eqref{eq:weighted} is impossible. Start with the $C'n^{3/4}$ circle cap on $Y$ and take the upper-threshold constant to be one in each subsequent row. This proves~\eqref{eq:uniform}. Each implication was uniform; the center need not be the same in different rows.
+
+\headword{The unrestricted extraction.}
+Return to all of $Y$, set $s=16$ and take the owners $P$ from Section~\ref{sec:pack}. Write $t=n^{499/1000}$. The conclusion of~\eqref{eq:uniform} holds with $P$ in place of $Y$, since $P\subseteq Y$ and $m\asymp |Y|$. Apply Lemma~\ref{lem:aggregate}, deleting exceptional tests at each triple's own circumcenter. This gives $C_*=O(B+\sqrt m+t)$; condition~\eqref{eq:select} holds by~\eqref{eq:params} and $B\ll n^{4/11}$. Thus Lemma~\ref{lem:shape} gives $r$ owners with
+\begin{equation}\label{eq:mainsets}
+ \sum_i|D_i|\gg rm,\qquad \eta\ll\min(Xr/n,\sqrt X).
+\end{equation}
+From now on $P,m,q,X$ refer to this single unrestricted extraction.
+
+\sect{A rectangular estimate for direct isometries}\label{sec:motion}
+
+This section states the counting inequality before we choose the two pins. Call a class of inverse frames at $w$ the indices with one fixed value of $h_i^{-1}w$. Distinct direct isometries cannot agree at two distinct points.
+
+\begin{lemma}\label{lem:rectangle}
+Let $a$ direct frames have distinct owners in $P$ and $h_i(i)=0$. Assume every inverse class has size at most $R$. Let $A_i\subseteq h_i(P)$ have total mass at least $\delta a m$ and union of size at most $E m$. If the displacement bound of Lemma~\ref{lem:gap} holds, then
+\begin{equation}\label{eq:rectangle}
+ 1\ll\delta^{-4}E^2
+ \left(\frac{B}{a}+\sqrt{\frac Ba}+
+       \frac{R^2}{a^2}+\frac{m^{1/6}\sqrt R}{a}\right).
+\end{equation}
+\end{lemma}
+
+\headword{Two elementary incidence facts.}
+For $p$ points and $b$ distinct lines, circles of one positive radius, or translates of the graph of a differentiable function with strictly monotone derivative on an interval, we use
+\begin{equation}\label{eq:cross}
+ I\ll (pb)^{2/3}+p+b
+\end{equation}
+for each of these families separately. In each family two curves meet at most twice and two distinct points are on at most two curves. For translates these assertions follow from strict monotonicity of $f(x+h)-f(x)$ for fixed $h\ne0$ where both arguments lie in the interval.
+
+For completeness, join consecutive incident points by paths along the curves, cutting the cyclic order once on a circle. There are at least $I-b$ edges and multiplicity at most two. Keeping a single edge per pair gives a simple graph of crossing number $O(b^2)$ by the curve intersection bound. At a multiple crossing a small perturbation suffices, with at most one crossing per pair of local arcs; at a vertex separate the arcs radially. In a crossing-minimal drawing adjacent edges need not cross, by switching their initial portions and removing any loops. For $e$ edges and $c$ crossings one has $c\ge e-3p$ by deleting edges at crossings. If $e\ge6p>0$, keeping vertices independently with probability $\theta=6p/e$ yields $\theta^4c\ge\theta^2e-3\theta p$ in expectation, so $c\gg e^3/p^2$. This proves~\eqref{eq:cross}. In particular $a$ distinct lines have $O(a^2/u^3+a/u)$ points on at least $u\ge2$ lines: absorb the point term for large $u$, using line pairs for bounded $u$.
+
+\headword{Classes at all centers.}
+For each $w$, call inverse classes with more than $2\sqrt a$ elements large. Write $W_w$ for the sum of their sizes and $E_w^s$ for the number of ordered distinct pairs in common small classes there. We claim
+\begin{equation}\label{eq:classes}
+ \sum_w W_w\le 2a,\qquad \sum_w E_w^s\le a^2,\qquad
+ \sum_w(E_w^s)^{3/2}\ll a^{5/2}.
+\end{equation}
+Only finitely many centers have a nonsingleton class. Each distinct pair is counted at most once. Any two distinct nonsingleton classes share at most one index. Hence for total large membership $M$ in $c$ classes, Cauchy--Schwarz gives $M^2/a\le M+c^2$, where $c\le M/(2\sqrt a)$. This proves the first two bounds.
+
+For the last, identify the plane with $\mathbb C$. A frame's inverse graph is the complex line $v=\beta_i w+\gamma_i$, $|\beta_i|=1$. Rotate the $v$-coordinate by a common phase to avoid slope $-1$, writing $\beta_i$ for the new slopes. In coordinates $s=v+w,\ t=-\mathrm i(v-w)$, the slopes $-\mathrm i(\beta_i-1)/(\beta_i+1)$ are real. Apply a single generic real-linear functional $\mathbb C\to\R$ to both coordinates. This preserves the slopes, distinct parallel intercepts and distinct intersection points, by avoiding finitely many exceptional directions. Every original incidence persists. Thus the rich-line estimate bounds the total number of classes of size at least $u$ by $O(a^2/u^3+a/u)$.
+
+Writing $a_{w,v}$ for class sizes, the power mean inequality with weights $a_{w,v}$ gives
+\[
+ (E_w^s)^{3/2}\le\sqrt a
+    \sum_{v:\,2\le a_{w,v}\le2\sqrt a} a_{w,v}^{5/2}.
+\]
+At a dyadic scale $u\le2\sqrt a$, the sum on the right before the factor $\sqrt a$, over all $w$ and sizes in $[u,2u)$, is $O(a^2u^{-1/2}+a u^{3/2})$. Summing these geometric series proves~\eqref{eq:classes}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:rectangle}]
+Write $h_i(z)=A_i^{\circ}(z-i)$, where $A_i^{\circ}$ denotes the rotation matrix, distinct in notation from the set $A_i$. For $y\in P$ and an index $k$, let
+\[
+ N_{yk}=\#\{i:h_i y\in A_i\cap A_k\}.
+\]
+Cauchy--Schwarz on the union and then on the $ma$ entries gives
+\begin{equation}\label{eq:lower}
+ \sum_{y,k}N_{yk}=\sum_{i,k}|A_i\cap A_k|\ge\delta^2a^2m/E,\qquad
+ S=\sum_{y,k}N_{yk}^2\ge\delta^4 a^3m/E^2.
+\end{equation}
+For a contribution indexed by $i,j,y,k$, the site $h_k^{-1}h_j y\in P$ is mapped into $P$ by $h_k^{-1}h_i h_j^{-1}h_k$. For fixed $i,j,k$ this input is injective in $y$.
+
+\emph{Translations.} For $V\subseteq P$, let $r_V(u)$ count ordered pairs of displacement $u$. Pairs at gap at least $2B+2$ have multiplicity $O(B)$ per vector. The other $O(B|V|)$ pairs have multiplicity at most $|V|$ each, including zero displacement. Therefore $\|r_V\|_2\ll\sqrt B\,|V|$. For $i,j$ in the same rotation group $I_A=\{i:A_i^\circ=A\}$ the conjugate is translation by $(A_k^\circ)^{-1} A(j-i)$. Cauchy--Schwarz on the displacement counts of $I_A$ and $P$ bounds this contribution for fixed $A,k$ by $O(B|I_A|m)$. Summing gives $O(Ba^2m)$.
+
+\emph{Small source classes.} Otherwise $h_i h_j^{-1}$ is a nonidentity rotation about $w$, so $h_i^{-1}w=h_j^{-1}w$. At $w$ write $v_k=h_k^{-1}w$. The conjugate motion is a rotation about $v_k$ with the same angle. Let $F_k$ be the set of inputs of $P$ taken into $P$ by this rotation. Its size bounds the contribution for $i,j,k$.
+
+Suppose the source pair $i,j$ belongs to a small class at $w$. First consider $Z=\sum_{k\ {\rm small}} |F_k|$, over indices in small classes there. By Cauchy--Schwarz, $Z^2/m\le\sum_{k,l}|F_k\cap F_l|$. For a common input the two outputs differ by a vector depending only on $k,l$ and the angle. Outputs at gap at least $2B+2$ therefore contribute $O(Ba^2)$ by injectivity and Lemma~\ref{lem:gap}. For shorter gaps fix an input. Weight each output by its number of indices $k$. Different centers yield different outputs at the common nonzero angle. Hence the sum of squared weights is at most $a+E_w^s$. Each output has $O(B)$ short-gap neighbors, including itself. Bounding twice a product by the sum of squares, these contributions total $O(Bm(a+E_w^s))$. Since $a\le m$, we obtain
+\[
+ Z\ll m\sqrt B\,\sqrt{a+E_w^s}.
+\]
+Summing over the $E_w^s$ pairs and then $w$ costs $O(m\sqrt B\,a^{5/2})$ by~\eqref{eq:classes}. The omitted $k$ in large classes cost $O(ma^{5/2})$, since $E_w^s\le2a^{3/2}$ and $\sum_w W_w\le2a$.
+
+\emph{Large source classes.} Let $E_w$ now count ordered distinct pairs in common large classes at $w$, so $E_w\le R W_w$. For one such $i,j$ allow all $k$, put $Z_{ij}=\sum_k|F_k|$, and let $A=A_i^\circ(A_j^\circ)^{-1}$. Cauchy--Schwarz over the inputs gives
+\begin{equation}\label{eq:large}
+ Z_{ij}^2/m\le R Z_{ij}
+       +\sum_{k,l:\,v_k\ne v_l} r_P\big((1-A)(v_k-v_l)\big).
+\end{equation}
+Here $1$ is the identity matrix. At equal centers at most $R$ indices $l$ accompany a fixed $k$. At different centers use the displacement between the two outputs.
+
+For fixed $u=v_k-v_l\ne0$, as $A$ ranges over distinct rotations the vectors $(1-A)u$ are distinct on the circle about $u$ of radius $|u|$. The sum of $r_P$ on that circle is $O(m^{4/3})$ by~\eqref{eq:cross} on the $m$ equal-radius circles about $x+u$, $x\in P$. At fixed $w$ a rotation occurs for at most $W_w$ source pairs since it and $i$ determine $j$. Summing~\eqref{eq:large} over these pairs and applying Cauchy--Schwarz again, for $Z_w=\sum_{i,j}Z_{ij}$ and $E_w>0$ we obtain
+\[
+ \frac{Z_w^2}{mE_w}\le R Z_w+O(a^2 W_w m^{4/3}),\qquad
+ Z_w\ll mR^2 W_w +m^{7/6}a\sqrt R\,W_w .
+\]
+Sum using~\eqref{eq:classes}. Combining all contributions yields
+\[
+ S\ll Ba^2m + m\sqrt B\,a^{5/2}+mR^2 a +m^{7/6}a^2\sqrt R .
+\]
+Comparison with~\eqref{eq:lower} proves~\eqref{eq:rectangle}.
+\end{proof}
+
+\sect{Pinning normalized images}\label{sec:pins}
+
+We first arrange that retaining \emph{any} one common normalized image will enforce an inverse-class cap. We then choose the image carefully to reduce support.
+
+\headword{Trim once, before pinning.}
+Start with~\eqref{eq:mainsets}. Freeze the inverse classes on these $r$ indices, with the large classes defined by size $>2\sqrt r$. Their total membership is at most $2r$ by~\eqref{eq:classes}. Set $D_i$ empty when $i$ belongs to more than a sufficiently large fixed number $C_0$ of these classes. At most $2r/C_0$ indices are affected, each costing at most $m$ sites.
+
+For every other index $i$, for each original large class $(w,v)$ containing it, delete $\{w\}\cup h_i(P_v)$ from $D_i$. Here $v=h_i^{-1}w$, and $P_v$ is the exceptional set for $t=n^{499/1000}$ in Lemma~\ref{lem:aggregate}. By~\eqref{eq:uniform} this costs $o(m)$ per remaining index. The total mass is still at least $d_0rm$ for some fixed $0<d_0\le1$ and the original union bound $m\eta$ persists.
+
+For any point $x$ in the trimmed union, restrict to indices with $x\in D_i$. Every inverse class on these indices has size at most
+\begin{equation}\label{eq:trim}
+ R=2\sqrt r+t .
+\end{equation}
+An originally small class has size at most $2\sqrt r$. In an originally large one, the case $x=w$ is excluded by deletion. If $x\ne w$, all the preimages $h_i^{-1}x$ are distinct since the inverse frames already agree at $w$. They lie on one circle of radius $|x-w|$ about $v$. It cannot contain more than $t$ sites of $P$ if any of them survive, by the deletion of $h_i(P_v)$. This argument is simultaneous over all classes; it requires no uniform bound on the number of exceptional centers for the test set as a whole.
+
+\headword{Co-occurrence.}
+Suppose we have $a$ frames with sets $A_i\subseteq h_i(P)$, of total mass at least $\delta am$ for $0<\delta\le1$ and union size at most $Em$ for $E\ge1$. For a subset $U$ of that union let $W(U)$ be the ordered pairs of its sites occurring together in some $A_i$. Then
+\begin{equation}\label{eq:co}
+ |W(U)|\ll\sqrt{n |U|^3 L}.
+\end{equation}
+Every such pair realizes one of the at most $n$ distance values in $A$, by applying the corresponding $h_i^{-1}$. Guth and Katz~\cite[Proposition 2.2]{GK} bound the number of ordered equal nonzero distance comparisons on $U$ by $O(|U|^3\log(2|U|))$ for $|U|\ge2$. The zero-length comparisons add $|U|^2$. Cauchy--Schwarz on the length list gives~\eqref{eq:co}, since $|U|\le n^2$; the smaller cases are immediate. The energy estimate is on $U$ itself, not on the original set.
+
+\begin{lemma}[One pin]\label{lem:pin}
+Under the preceding assumptions there exist a dyadic scale $\nu\ge1$, a mass fraction $p>0$ and a subfamily whose sets can be restricted to contain one common point. With $u=\nu\delta/E$, the subfamily has frame count $a'$, density lower bound $\delta'$ and union parameter $E'$ satisfying
+\begin{equation}\label{eq:pin}
+ 0<u\le2,\quad p\gg\delta u^{1/10},\quad
+ a'\ge a/(2\nu),\quad\delta'=p/2,\quad
+ 1\le E'\ll\sqrt{\nu qL/p}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\ell_x$ for the number of current sets containing $x$. Disregard points with $\ell_x<\delta a/(2E)$, losing at most $\delta am/2$ incidences. Group the other points by powers of two $\nu$ with $a/(2\nu)<\ell_x\le a/\nu$. For each nonempty class, $\nu\le 2E/\delta$. Some class $U$ has
+\[
+ p=\frac{\sum_{x\in U}\ell_x}{am}\gg\delta(\nu\delta/E)^{1/10},
+ \qquad p\nu m\le |U|<2p\nu m .
+\]
+Indeed the fractions sum to at least $\delta/2$, while $\sum_\nu(\nu\delta/E)^{1/10}$ is bounded by an absolute geometric series. This weighted choice avoids a new logarithm.
+
+For $x\in U$ put $S_x=\sum_{i:x\in A_i}|A_i\cap U|$. Then $\sum_{x\in U}S_x=\sum_i|A_i\cap U|^2\ge p^2 a m^2$. Good points, those with $S_x\ge(p/2)\ell_x m$, account for at least half that lower bound: the others contribute at most $(p/2)m\sum_{x\in U}\ell_x$. As $S_x\le am/\nu$, there are at least $p^2\nu m/2$ good points. By~\eqref{eq:co}, among them choose one whose row of $W(U)$ has size
+\[
+ \ll \frac{\sqrt{n(p\nu m)^3 L}}{p^2\nu m}
+ =m\sqrt{\nu qL/p}.
+\]
+Keep just the indices containing this $x$, with sets $A_i\cap U$. Every site of their union is in that row, and goodness gives the density assertion on these same indices. The original test universe remains $P$.
+\end{proof}
+
+\headword{Two iterations.}
+Start with $(a_0,\delta_0,E_0)=(r,d_0,\eta)$ and apply Lemma~\ref{lem:pin} twice, using parameters $\nu_j,p_j,u_j$ and outputs $a_j,\delta_j,E_j$ for $j=1,2$. The two pins need not be distinct. Even if the first point is later removed from a set, all surviving \emph{indices} belonged to the first subfamily. The class cap~\eqref{eq:trim} therefore persists.
+
+For $z\in\{1/2,1,2\}$ we have
+\begin{equation}\label{eq:iterate}
+\begin{aligned}
+ \delta_2^{-4}E_2^2 a_2^{-z}
+ &\ll (qL)r^{-z}\nu_1^z\nu_2^{1+z}p_2^{-5}\\
+ &\ll (qL)^{(3+z)/2} r^{-z}\eta^{(1+3z)/2}
+   u_1^{(27z-3)/20}u_2^{z+1/2}\\
+ &\ll (qL)^{(3+z)/2}r^{-z}\eta^{(1+3z)/2}\\
+ &\ll (qL)^{(3+z)/2} n^{-z}X^{(1+5z)/4}.
+\end{aligned}
+\end{equation}
+To check the second line, $\nu_2=u_2 E_1/\delta_1\ll u_2\sqrt{\nu_1 qL}\,p_1^{-3/2}$, $p_2\gg p_1u_2^{1/10}$, $\nu_1\asymp u_1\eta$ and $p_1\gg u_1^{1/10}$. The power of $p_1$ before the final substitution is $-(13+3z)/2$. Both resulting exponents of $u_j$ are positive and $u_j\le2$. The last line uses $r\gg n\eta/X$ and $\eta\ll\sqrt X$ from~\eqref{eq:mainsets}.
+
+\clearpage
+\headword{Conclusion of the proof of Theorem~\ref{th:main}.}
+Apply Lemma~\ref{lem:rectangle} to the twice restricted sets, using $a_2,\delta_2,E_2$ and the global cap $R$ from~\eqref{eq:trim}. The lemma's internal split into small and large classes is now at $2\sqrt{a_2}$, not at $2\sqrt r$. Its four terms after multiplication by the prefactor have the following bounds from~\eqref{eq:iterate}:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item As $B=X/q^4$, the translation term is $\ll L^2X^{5/2}/(nq^2)\ll L^2 n^{-1/11}$.
+\item The small-class term is $\ll X^{11/8}L^{7/4}/(q^{1/4}\sqrt n)=o(1)$ by~\eqref{eq:critical}.
+\item For the third term retain $R^2\ll r+t^2$. For the $r$ part take the penultimate line of~\eqref{eq:iterate} with $z=2$ and multiply by $r$. This gives
+\[
+ \ll(qL)^{5/2}r^{-1}\eta^{7/2}\ll(qL)^{5/2} X^{9/4}/n .
+\]
+The $t^2$ part is $\ll(qL)^{5/2}X^{11/4}t^2/n^2$ by the last line. Together they are $O(L^5(n^{-2/11}+n^{-1/500}))$.
+\item Finally, $R\ll\sqrt n$, so $m^{1/6}\sqrt R\ll n^{5/12}$. This term is $O((qL)^2X^{3/2}n^{-7/12})=O(L^4 n^{-5/132})$.
+\end{enumerate}
+All four terms vanish, contradicting~\eqref{eq:rectangle}. This completes the main range of the proof.\hfill$\square$
+
+\headword{Why the prefix theorem has a hypothesis.}
+Take a regular $n$-gon. Each cyclic step below $n/2$ gives a different length on exactly $n$ pairs. For even $n$ the remaining step gives $n/2$ diameters. All lengths are therefore rare, but $e(F_J)\ge n(J-1/2)$ for every existing prefix. The small total-rarity hypothesis in Theorem~\ref{th:main} cannot simply be discarded, even though the corollary has no such hypothesis.
+
+\headword{What remains open.}
+The proof does not identify the optimal rate or decide the two-distance assertion at every finite size. Two quantitative issues are visible in the estimates. A third pin would reduce support further but would also reduce the denominator $a$ of the class term in~\eqref{eq:rectangle}. The concentration threshold has little slack there: the contribution of $t^2$ above saves just $n^{1/500}$ before logarithms. Improving one term alone does not establish a stronger rate.
+
+\clearpage
+\appendix
+\sect{Removing the most heavily occupied circles}\label{app:mass}
+
+This appendix supplies the estimate used before choosing the support lines. It combines an angular comparison from Mehta's method~\cite{Mehta}, a product-of-circles grid count and a sum over radii. The product-of-circles approach is inspired by Sheffer, Zahl and de Zeeuw~\cite[\S4]{SZZ}. Their result assumes $o(n)$ distinct distances. Here a linear number is permitted, so we give the argument for that case. Throughout, $K(A)\le n/128$ and $n$ is large. Let $\mathcal D_0$ be all distances including zero, so $|\mathcal D_0|\le (1/2+1/64)n$.
+
+\begin{lemma}\label{lem:mass}
+For a sufficiently large fixed $C'$, the union of all circles containing more than $C'n^{3/4}$ sites of $A$ contains $O(n^{11/12})$ sites.
+\end{lemma}
+
+\headword{Concentricity and conics.}
+We record a consequence of Natarajan and Sheffer~\cite[Theorem 1.2 and Corollary 1.3]{NS}, also used in Appendix~\ref{app:small}. For a sufficiently large absolute $C$, every locus of a nonzero quadratic without a line or circle component contains at most $Cn^{2/3}$ sites and all circles carrying more than $Cn^{2/3}$ sites are concentric. Indeed a polynomial of degree two is a Pfaffian function of bounded complexity with a trivial common chain. The single-curve result, in the absence of line and circle arcs, gives $\gg h^{3/2}$ distances on $h$ sites. For two nonconcentric circles take $h$ sites on each, dropping intersection sites if necessary. There are no parallel or orthogonal line arcs and no concentric circle arcs, so the two-curve bound gives $\gg h^{3/2}$ distances. A line or circle arc forces the corresponding component by restriction of the polynomial. Comparing with $|\mathcal D_0|\le n$ proves the assertions.
+
+\headword{Angular comparisons.}
+For positive radii $a,b,c,d$ compare the distance of angular sites $x,y$ at the first two radii with that of $z,t$ at the last two, all angles in $[0,2\pi)$. Equality is
+\begin{equation}\label{eq:cos}
+ \cos(z-t)=\lambda\cos(x-y)+\beta,\quad
+ \lambda=\frac{ab}{cd},\qquad
+ \beta=\frac{c^2+d^2-a^2-b^2}{2cd}.
+\end{equation}
+Call the comparison matched when $\{a,b\}=\{c,d\}$ as multisets. In the unmatched case $(\lambda,\beta)\ne(1,0)$ by the product and sum of squares. On $|u|,|v|<2\pi$ the curve $\cos v=\lambda\cos u+\beta$ splits into a bounded number of individual points and graphs with strictly monotone derivative. Indeed off $\sin v=0$, use branches of inverse cosine. There
+\[
+ v''=\lambda\,
+ \frac{-\lambda\beta\cos^2u+(1-\lambda^2-\beta^2)\cos u-\lambda\beta}
+      {\sin^3 v}.
+\]
+The numerator does not vanish identically; its zeros and the endpoints split the branches. Thus~\eqref{eq:cross} applies to collections of translates of any one branch.
+
+\headword{Excluding a nearly full circle.}
+About a fixed center list the occupied positive shells in decreasing order of size $m=m_1\ge m_2\ge\cdots$, with $\sum_i m_i=n'\ge n-1$. If there is only one shell, every chord length has at most $m$ unordered pairs by the degree-two bound at each pin. Only the radius can gain further pairs from the center. Fixing one pin gives at least $(m-1)/2$ distinct positive chord lengths, leaving more than $n/128$ rare distances after subtracting at most one.
+
+Suppose $m\ge 3n/4$ and there are at least two shells. Choose pins on each of the two largest shells and take the largest shell as target for both. Their two positive-distance lists each have size at least $(m-1)/2$. They intersect in $O(n^{2/3})$ lengths. To see this, let $\angles$ be the angular coordinates of the target sites. Each difference in $\angles-\angles$ lies in $(-2\pi,2\pi)$, and its cosine determines and is determined by the chord length; thus $|\angles-\angles|\ll n$. For each common distance choose one pair $(x,z)$ of target angles realizing it with the two fixed pin angles $y,t$. The pairs $(x-y,z-t)$ lie on the unmatched curve~\eqref{eq:cos}. For a branch with $T$ chosen pairs, translate that branch and its pairs by every element of $-\angles\times(-\angles)$. The $m^2$ different translates yield at least $Tm^2$ incidences on
+\[
+ (\angles-\angles-y)\times(\angles-\angles-t),
+\]
+a set of $O(n^2)$ points. By~\eqref{eq:cross}, $T\ll n^{2/3}$. Individual exceptional points cost $O(1)$. Thus the union of the two lists has size at least $m-1-O(n^{2/3})>|\mathcal D_0|$, a contradiction.
+
+\headword{A grid bound for two target radii.}
+For fixed positive target radii $a,b$ and at most $m$ sites on each target, take all ordered nonzero pins $p,q\in A$, translating the center to zero. The number of unmatched equalities
+\[
+ |aX-p|=|bY-q|,\qquad |X|=|Y|=1
+\]
+with $aX,bY$ in the target sets is, for any integer $1\le h\le m$,
+\begin{equation}\label{eq:grid}
+ \ll h n^2 + m^2 n^{3/2} h^{-3/4}.
+\end{equation}
+Each equation cuts the product of unit circles by the hyperplane
+\[
+ 2a p\cdot X-2b q\cdot Y=a^2-b^2+|p|^2-|q|^2 .
+\]
+Each unmatched hyperplane arises from at most two pin pairs: every other pair is $(up,uq)$, $u\ne0$, with $(u-1)(u e-c)=0$ for $c=a^2-b^2$ and $e=|p|^2-|q|^2$. The case $c=e=0$ is matched.
+
+Every affine two-plane in such a hyperplane meets the product of circles in at most four points. If neither coordinate projection has rank two, both have rank one, giving at most two choices each. Otherwise after exchanging the projections if needed, the plane is a graph $Y=M X+v$. The equation $|M X+v|^2=1$ on the unit circle in $X$ has at most four solutions unless it holds identically, by the trigonometric polynomial bound. In the latter case
+\[
+ M^TM=\lambda I,\qquad M^Tv=0,\qquad |v|^2+\lambda=1 .
+\]
+If $\lambda=0$, $Y$ is constant and the free $X$ contradicts $p\ne0$ in the hyperplane equation. Otherwise $v=0$, $M$ is orthogonal and $ap=bM^Tq$, $a^2+|p|^2=b^2+|q|^2$. Equal products and sums of squares force matched radius multisets.
+
+Partition each target in circular order into $h$ blocks, of size at most $\lceil m/h\rceil$, allowing empty blocks. For fixed pins split the two orderings at the turning directions of the respective projections, assigning endpoints once. Each projection is strictly monotone on each of its two arcs. Across those arcs each list has at most $h+2$ nonempty block pieces. For an arc pair, reversing one order if needed, equality of projected values up to positive scaling and a shift gives a monotone path of solutions. It visits at most the sum of the two block-piece counts in cells: passing to a new cell increases at least one piece index and decreases neither. Thus each pin pair visits $O(h)$ block cells across the four arc pairs.
+
+In one cell with $V$ target pairs and $N$ unmatched pin pairs having solutions, a pin pair with $s$ solutions supplies at least $(s-4)_+^4$ ordered affinely independent quadruples. Any three distinct product points are noncollinear as they lie on a sphere, and their plane contains at most four solutions. Each independent quadruple determines its hyperplane and is counted at most twice. H\"older therefore bounds the cell count by $4N+2^{1/4}V N^{3/4}$. Use $V\le4m^2/h^2$, $\sum N\ll h n^2$ and at most $h^2$ cells. A second application of H\"older proves~\eqref{eq:grid}.
+
+\headword{Largest shell.}
+We show $m=O(n^{5/6})$. Otherwise pass to a sequence with $m/n^{5/6}\to\infty$. As shown above $m<3n/4$. Write $r=m_2$. Take just the largest shell as target if $r\le m/2$, and the two largest otherwise, with total target size $M$. Among the $Mn'$ ordered pairs of a target and a nonzero pin, including coincidences, the number of ordered equal-distance comparisons is at least
+\[
+ \frac{(Mn')^2}{|\mathcal D_0|}\ge\frac{15}{8}nM^2.
+\]
+For matched comparisons using the same target radius twice, the pin radii must agree. Given both pins and one target, the other target has at most two choices. This costs at most $2M\sum_i m_i^2$. For one target shell it is at most
+\[
+ 2m(m^2+r(n-m))\le \tfrac74 nm^2.
+\]
+For two target shells and distinct target radii the two pin radii must be reversed. There are $mr$ pin pairs per order, and given the target on the smaller shell there are at most two choices on the other. Thus the total matched count is at most
+\[
+ 2Mmn+4mr^2\le (2m+r)nM\le\tfrac53 nM^2
+\]
+since $4mr\le M^2$, $M\le n$ and $r>m/2$. In either case the unmatched count is at least $nM^2/8$. Apply~\eqref{eq:grid} for each of the at most four ordered target-radius pairs. Taking $h$ to be the integer part of $\sqrt{n^{2/3}(m^2/n)}$, we have $n^{2/3}=o(h)$, $h=o(m^2/n)$ and $1\le h\le m$. Both terms of~\eqref{eq:grid} are $o(nm^2)$, a contradiction.
+
+\begin{proof}[Proof of Lemma~\ref{lem:mass}]
+The circles above the threshold $T_0=C'n^{3/4}$ are concentric by the first observation in this appendix. Let $a_i$ be their occupancies, $h=\sum_i a_i$ and $k$ their number. Assume $h>0$. The number of ordered equal-distance comparisons on those $h$ sites is at least $h^4/n$ by Cauchy--Schwarz. Matched radius comparisons cost $O(n^{5/6}h^2)$: choose the first pair and the smaller-shell site of the second pair, leaving at most two choices on the other shell, allowing both radius orders.
+
+For unmatched shell indices $i,j,l,s$, apply~\eqref{eq:cross} to $a_i a_l$ points $(x,z)$ and $a_j a_s$ translates by $(y,t)$ of each graph in~\eqref{eq:cos}. Isolated exceptional points cost $O(a_j a_s)$. Summing over the indices costs
+\[
+ O\left(\left(\sum_i a_i^{2/3}\right)^4+k^2h^2\right)
+ =O\left(h^4/T_0^{4/3}+h^4/T_0^2\right).
+\]
+For sufficiently large $C'$ this is at most $h^4/(2n)$. Comparison with the matched count gives $h^2\ll n^{11/6}$, proving the lemma.
+\end{proof}
+
+\clearpage
+\sect{The shorter-prefix input}\label{app:small}
+
+We include the range of the \cube{theorem.md}{earlier cube-root argument} needed in Section~\ref{sec:pool}, to make the proof independent of access to the repository. Suppose $J\to\infty$, $J<n^{1/4}$, and $D\ge cJ$ on a subsequence with $K(A)\le n/128$. The stronger bound of that earlier argument is not needed here. In this shorter range the first concentration test already suffices and just one normalized pin is used.
+
+The degree selection, support lines and Lemma~\ref{lem:gap} use only $D\to\infty$, $D\ll H$, $H/D\ll L$ and the deletion estimate of Appendix~\ref{app:mass}. Now $B\gg H\to\infty$, $B\ll JL^2$ and $|Y|\gg n/L$. Thus $B=o(|Y|)$ and the packing with $s=16$ is admissible eventually. On any fixed-positive-fraction restriction,~\eqref{eq:params} gives
+\begin{equation}\label{eq:short}
+ q\ll L,\qquad X=Bq^4\ll JL^5\ll n^{1/4}L^5.
+\end{equation}
+
+\headword{The heaviest circles: one partner.}
+By Appendix~\ref{app:mass}, the circles with more than $Cn^{2/3}$ original sites are concentric about some $O$ and number $k=O(n^{1/3})$. Suppose a fixed positive fraction of $Y$ lies on them. Restrict to that part of size $M$, put $Q=n/M\ll L$, and use $R_1=C'n^{3/4}$ as the individual circle cap on the pool. By Lemma~\ref{lem:gap} at most $C_0 B$ pool sites lie on any line for an absolute $C_0$.
+
+Rebuild consecutive blocks of size $C_2 B$ in the horizontal order, with $C_2$ a multiple of eight at least $8(C_0+1)$. Ignore the last partial block. In each full block reserve $C_2B/8$ owners, giving $m\asymp M$ owners in total. Give each owner $i$ a single disjoint partner $u$ in that block, neither reserved nor used nor on the line $Oi$. Before the quota at least $C_2B/2$ choices remain. For the direct frame taking $i$ to zero and $u$ to the positive horizontal axis, cap the label $(|u-i|,h_i(O))$ globally at $L_*=\lceil 8R_1/(C_2B)\rceil$. At fixed $i$ the label determines $u$ and occurs only at owner radius $|h_i(O)|$. At most $R_1/L_*\le C_2B/8$ labels there can be full. Thus this choice is always possible.
+
+Use the owners as tests. At most $mB=o(m^2)$ pairs fail usability, and the active-column argument in Section~\ref{sec:pack} applies to the enlarged blocks. The sum of usable rank differences between $|z-i|$ and $|z-u|$ is $O(Bnm)$, since each of at most $nm$ columns over the tests is active in boundedly many blocks. Retain $\gg m^2$ pairs of rank difference $O(BQ)$ and then one common weak order between $|i-O|$ and $|z-O|$. Each owner has a set $D_i^*$ of distinct squared-distance pairs. The sum of the sizes is $\gg m^2$ as each record has at most two preimages per owner. Their union has size $O(nBQ)$.
+
+Take $O$ as origin. At test radius $\rho>0$ the squared-distance pairs lie on the ellipse
+\[
+ (x,y)=(\rho^2+|i|^2,\rho^2+|u|^2)-2\rho(i\cdot v,u\cdot v),
+ \qquad |v|=1 .
+\]
+It is nondegenerate by the exclusion of the radial line. Its center and its squared first-coordinate half-width give $\rho^2+|i|^2$ and $4\rho^2|i|^2$. The common weak order determines these radii individually from their unordered pair, even at a tie. The second center coordinate then gives $|u|^2$, and the squared half-width of the projection $x+y$ gives $4\rho^2|i+u|^2$, fixing $i\cdot u$. Hence identical ellipses at retained radii force the labels to agree up to reflection across the horizontal axis.
+
+For each owner at most $2L_*$ owners can have even one coincident ellipse, diagonal included. Allow intersection size $m$ for each of those. Other pairs of owners have at most $4k^2$ common records by the four-intersection bound for distinct conics in Lemma~\ref{lem:aggregate}. By Cauchy--Schwarz,
+\[
+ m^4\ll n BQ\sum_{i,j}|D_i^*\cap D_j^*|
+ \ll n BQ\,m^2(L_*+k^2).
+\]
+Dividing yields $1\ll Q^3(R_1+Bk^2)/n=o(1)$ by~\eqref{eq:short} and the respective size bounds. Thus these circles cost only $o(|Y|)$ sites. Delete those sites to form $Y_0$ of size $N\asymp |Y|$. All circles on this pool have occupancy $O(n^{2/3})$.
+
+\headword{Concentration at arbitrary centers.}
+Set $t_0=n^{1/12}\sqrt N$. At any center, the sites of $Y_0$ on circles with more than $t_0$ sites each have total size $o(N)$ uniformly. Otherwise take the violating fraction for $Y'$ and make the concentric extraction of Section~\ref{sec:pack} with $s=16$. Here $k\le N/t_0$ and $k^2/m\ll n^{-1/6}$. By Lemma~\ref{lem:concentric} one may take $C_*=O(k)$, so~\eqref{eq:select} holds by~\eqref{eq:short}. In~\eqref{eq:shape} the center multiplicity is $R'\ll n^{2/3}$. Normalized images with distinct centers intersect in at most $2k^2$ points, even with equal radii. Allow $m$ common points for each of at most $rR'$ equal-center pairs. Cauchy--Schwarz on the normalized union gives
+\[
+ 1\ll\eta(R'/r+k^2/m)\ll X n^{-1/3}+\sqrt X n^{-1/6}=o(1),
+\]
+proving the assertion.
+
+\headword{One pin in this range.}
+Use the unrestricted extraction on $Y_0$, $s=16$. The line bound, the $O(n^{2/3})$ circle cap and the noncircular conic bound in Appendix~\ref{app:mass} give $C_*=O(n^{2/3})$ by~\eqref{eq:locus}. Thus~\eqref{eq:select} holds. We again have~\eqref{eq:mainsets}. Trim as in Section~\ref{sec:pins}, now with $t_0$ in place of $t$. Since $t_0\ge2\sqrt r$ eventually, the cap after one pin is $R\le t_0\ll n^{7/12}/\sqrt q$.
+
+Apply Lemma~\ref{lem:pin} once with starting density bounded below. It gives $a'\gg r/\eta\gg n/X$ and
+\[
+ (\delta')^{-4}(E')^2\ll p^{-5}\nu qL\ll \eta qL,
+\]
+since $p\gg(\nu/\eta)^{1/10}$ and $\nu\ll\eta$. Thus~\eqref{eq:rectangle} implies
+\[
+ 1\ll
+ \frac{X^{5/2}L}{nq^3}
+ +\frac{X^{3/2}L}{q\sqrt n}
+ +\frac{X^{5/2}L}{n^{5/6}}
+ +\frac{X^{3/2}q^{7/12}L}{n^{13/24}} .
+\]
+By~\eqref{eq:short} the powers of $n$ before logarithms are at most $-3/8,-1/8,-5/24,-1/6$, respectively. This contradiction proves the shorter-prefix input. No other use of the earlier cube-root bound is needed.
+
+\clearpage
+\sect{Verification and sources}\label{app:sources}
+The main argument corresponds to the frozen \packet{theorem.md}{theorem}, \packet{concentration.md}{concentration}, \packet{conics.md}{aggregate comparison} and \packet{pins.md}{pinning} notes in the public repository. The \packet{verify.py}{companion Python script} checks exact finite examples and the exponent arithmetic; \packet{replay.txt}{expected output} is provided. Running it requires only a current Python 3 interpreter with assertions enabled. The script is diagnostic, not a substitute for any incidence theorem or asymptotic proof.
+
+The appendices and intermediate lemmas consolidate the following research notes, linked at the same revision:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \doc{effective-normalized-frames-and-ring-energy-1596/theorem.md}{1596: product-of-circles grid and two-ring energy}; \doc{rare-distance-quarter-power-growth-1640/incidences.md}{1640: heavy-circle mass and inverse-frame incidences}; \doc{rare-distance-quarter-power-growth-1640/selection.md}{1640: median supports and active columns}.
+\item \doc{rare-distance-thirteen-forty-eighths-growth-1664/selection.md}{1664: active disk packing and partner quotas}; \doc{rare-distance-thirteen-forty-eighths-growth-1664/frames.md}{1664: rectangular motion estimate}; \doc{rare-distance-two-sevenths-growth-1670/theorem.md}{1670: restricting a pool before packing}.
+\item \cube{ellipses.md}{1682: one-partner ellipse argument}; \cube{pinning.md}{1682: normalized point pairs and one pin}; \cube{theorem.md}{1682: cube-root estimate and its original scope}.
+\end{itemize}
+\begingroup
+\small
+\bibliographystyle{unsrt}
+\bibliography{rare-distances}
+\endgroup
+\end{document}
