@@ -1,0 +1,5 @@
+# Batch 1713: when quickest online selection can match recall
+
+The [theorem](../Online-Subsequence-Selection/quickest-knapsack-online-recall-1713/theorem.md) compares irrevocable selection under a fixed scalar budget with selection from the entire observed prefix. It proves a distribution-free sufficient concentration condition, with a finite 1+36α upper bound in the stated small-error regime. A separate construction gives a single smooth density, positive away from zero, for which the optimal online-to-recall time ratio tends to one except on isolated target sizes, where it tends to 1.17409958734…. A parameter extension realizes the stated family of closed cluster sets.
+
+The construction is not a worst-ratio bound or a converse to the concentration condition. It does not contradict earlier equivalence results for power behavior near zero or fixed observation horizons. The [independent audit](../Online-Subsequence-Selection/quickest-knapsack-online-recall-1713/audit.md) checked the reserve and almost-sure feasibility, both comparison directions for the smooth construction, the cluster-set transfer, and exact finite diagnostics.
