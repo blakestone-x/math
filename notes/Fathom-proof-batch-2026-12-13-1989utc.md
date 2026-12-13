@@ -1,0 +1,5 @@
+# Proof batch 1989: The 15/16+ε convex threshold and a finite circle inequality
+
+The [weighted-profile proof](../Erdos-132-convex-lattice/weighted-frames-fifteen-sixteenths-1989/theorem.md) lowers the sufficient convex-subset exponent from 51/52+ε in this repository's weighted three-anchor proof to 15/16+ε. With O(n) total distances, the entire set then lies on boundedly many concentric circles, except possibly the common center. An explicit finite inequality bounds either the largest circle population or the number of distances using a chain, through an elementary treatment of noncircular quadratics and a moment over all congruence classes.
+
+The article credits [Cinna Davis's earlier three-anchor proof](https://itsdavis.com/solved-conjectures/results/fishburn-polygon-rigidity/proof/) and the prior normalized-frame technique. The [independent audit](../Erdos-132-convex-lattice/weighted-frames-fifteen-sixteenths-1989/audit.md) checks both the finite inequality and its asymptotic transfer. The sufficient exponent is not asserted sharp or attained at 15/16 itself. This packet does not state a new all-configuration numerical cutoff for Erdős–Pach #132.
