@@ -1,0 +1,5 @@
+# Proof batch 1826: When is the offline knapsack benchmark within a constant?
+
+[The theorem and reproduction files](../Online-Subsequence-Selection/knapsack-offline-bounded-deficit-criterion-1826/theorem.md) give a necessary and sufficient condition for a uniformly bounded additive gap between the expected-budget benchmark and the expected offline optimum, under a fixed iid law. The condition measures how far the inverse size-weighted distribution falls over its own fluctuation scale. It admits atoms, gaps and independently drawn packets whose offers can be dependent within each packet. Dyadic bounds also distinguish laws with sporadic large deficits.
+
+This gives an exact criterion for the offline question after Arlotto–Xie §9 equation (41), not the online comparison in (41) or a statement about how to measure “most” laws. The proof was independently reconstructed and the exact replays matched. In the packet directory, run `python3 -IB verify.py | cmp - replay.txt` and `python3 -IB exact.py | cmp - audit-replay.txt`. These finite checks support the identities; the general result rests on the proof. No priority or external peer-review claim is made.
