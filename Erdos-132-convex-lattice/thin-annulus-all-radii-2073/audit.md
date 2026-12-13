@@ -1,0 +1,11 @@
+# Independent composition audit: PASS for batch 2073
+
+Reviewed exact theorem SHA256 17175a8aa750d49f166a6ad02ed8836caa6ea95c8fdcbc140b9343e825c17c3e. The proof is a case synthesis, not another independent proof of each constituent. All constituent packets are verified public on main.
+
+- No center tie means O is absent or the least positive radius differs from the second distance. Those are the precise exclusions in 2050 (df36465fc32af39ca57d053ac363b03febe67aa8), 2058 (491f4d99f6c83a183a8ba6c83651fbcfe8bb7153), and 2061 (f511528b9274ce5a5cd3411f89da8fb61ad41b8f). The first gives the result unless the two exact ratios occur. The latter two give two rare distances in the respective ratios; neither is required to choose a rare one from the first two ranks. If the center is absent, r=d still satisfies the correct no-tie hypotheses.
+- With center tie, normalization matches 2065 (3730e9e4ead9503bd79e3e72a585b38f77b569e2), whose corollary under sole rarity gives the four-label cap, the exact range for d and at most three positive radii. Its use here is only a reduction. At most two such radii are covered by 2041 (88e8ace7e3494f6730f4fbb7290f12f400843f0e), which permits the center and requires no rare-distance rank. The endpoint d=d0 is covered by 2063 (37639d2a021ffc347afe9e469223711fd61cf49c); that proof includes both possible richness statuses of the minimum.
+- In the remaining case the exact radii d<e<R give four distinct short labels with the normalized minimum 1. If e²>d²+1, 2067 (fbaaa1ee81a3a66d08b454faeaf89072acbb2af4) has exactly the needed d<d0 and four-label hypotheses. If e²≤d²+1, 2068 (277b136f896e16fca1c651e7e93d40f99e631276) includes equality. Both cover n≥19 and closed band width at most sqrt(3)/2 in units of the minimum.
+
+Thus both center statuses, both radius thresholds and the exact angular endpoint cases are exhausted; no theorem is strengthened beyond its stated bounds. Positive radii are used only in measuring width, while all pair counts use the original set including possible center pairs. The rigid centered dodecagon example used to distinguish the conclusion from a first-two-rank strengthening has already been exactly counted and independently checked. No general plane or all n≥5 conclusion is asserted.
+
+Signed: independent internal review, 2026-12-13 UTC.
