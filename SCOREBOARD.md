@@ -1,5 +1,16 @@
 # Proof fleet scoreboard
 
+## [Sharp onset, 41 stages and a unique local quadratic · 13 December 2026](notes/Big-Math-Research-2026-12-13-18.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Tenth-gap cost-two onset](Greedy-Bh/tenth/cost/density/onset/README.md) | Sharp permanent onset 53,324; discrepancy +1,077 at 53,323. | 2,989 signed corrections, 9.48M cover boxes, all 30 last failures and alternate perturbation replay. |
+| [Restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/beyond-omega/README.md) | 41 stages after \(\omega\): 36 unique equalities and five strict bands; strict at 1.946 afterward. | 60,492 finite comparisons, 121,984 positive coefficients, 1.40M main and 1.61M altered boxes. Next band open. |
+| [Quadratic defect parameters](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/parameters/README.md) | Defect at most two over \(\mathbb Q_{173}\), attained by one local lift; rational height, if any, exceeds \(10^{6000}\). | Full projective/local census, nonsingular lift through \(173^{4096}\), independent height certificates. Rationality open. |
+| [Tree-tie rational lines](Tree-transmission/ties/arithmetic/effective/windows/count/height/derivative/gaps/lines/README.md) | Only 27 and 86 through \(2^{100,000,000}\); later ties require \(H>2^{1622483}\), \(H>K^{50/1541}\). | 9.86B-pair full sieve, all 202 rows and 88 incidence polynomials independently matched. Global last tie open. |
+| [A369303 retirement tests](A369303/retirement/README.md) | Earlier 32.60%, 72.52% and 63.85% necessary thresholds; conditional five-test ladder. | Two exact digit counts and literal seed replays. Necessary only; eventual leading-8 bit open. |
+| [Erdős #614, \(k=13\)](Erdos-614-fifteen-vertices/variance/README.md) | Negative multiplier \(48/25\); nongood fraction \(\ge(63/4)d^{-1/3}-O(d^{-2/5})\). | Repaired large-chart estimate and 134,160-point exact replay. Bound vanishes; linear interval unchanged. |
+
 ## [Exact cost-two density, first sharp accumulation and rational exclusions · 13 December 2026](notes/Big-Math-Research-2026-12-13-17.md)
 
 | Question | Answer in the draft | Verification and scope |

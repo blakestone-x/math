@@ -1,5 +1,13 @@
 # Open problems and next proof attempts
 
+## Checkpoint 18 · strongest unfinished leads
+
+The [cost-two onset](Greedy-Bh/tenth/cost/density/onset/README.md) is sharp from 53,324. Complete the count below 23,324, especially the two orders with cost three. For the [Shankar hierarchy](Shankar-lattice-words/log-concavity/beyond-omega/README.md), decide whether residual offset 53 is sharp at stage \(\omega+42\) and whether the fixed lower columns create a second accumulation.
+
+For the [unique local quadratic](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/parameters/README.md), decide whether its two 173-adic coefficients are rational. For [tree ties](Tree-transmission/ties/arithmetic/effective/windows/count/height/derivative/gaps/lines/README.md), use integrality on the zero-score cubic to force a relation of height at most \(K^{50/1541}\) at every remaining tie.
+
+For [A369303](A369303/retirement/README.md), evaluate the actual protected-hole count at the first singleton 8 reaching \(5T\). For [Erdős #614](Erdos-614-fifteen-vertices/variance/README.md), force a fixed fraction of missing arrows or uncovered arcs when the heavy-branch count is sparse; the present \(d^{-1/3}\) guarantee still vanishes.
+
 ## Checkpoint 17 · strongest unfinished leads
 
 The [cost-two density](Greedy-Bh/tenth/cost/density/README.md) is exact from a conservative threshold. Determine the first permanent order of its quasipolynomial. For the [Shankar hierarchy](Shankar-lattice-words/log-concavity/accumulation/README.md), prove or refute the next candidate at \((19,4)\) after the stage \(\omega+1\).

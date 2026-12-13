@@ -1,5 +1,15 @@
 # Math proofs
 
+### 13 December 2026 · [Sharp onset, 41 stages and a unique local quadratic](notes/Big-Math-Research-2026-12-13-18.md)
+
+**Three complete theorem-level results in their stated scope.** The [cost-two quasipolynomial](Greedy-Bh/tenth/cost/density/onset/README.md) has sharp permanent onset 53,324; at 53,323 its actual count exceeds the eventual value by 1,077. The [restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/beyond-omega/README.md) has 41 consecutive stages beyond its first accumulation, beginning with the unique equality (19,4), and is strict at 1.946 afterward. Every [admissible monic quadratic over Q_173](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/parameters/README.md) has defect at most two, with one unique local defect-two lift; if rational, its height exceeds 10^6000.
+
+- [Tree ties](Tree-transmission/ties/arithmetic/effective/windows/count/height/derivative/gaps/lines/README.md): only 27 and 86 through \(2^{100,000,000}\); every later tie requires \(H>2^{1,622,483}\) and \(H>K^{50/1541}\). The last order remains unknown.
+- [A369303](A369303/retirement/README.md): clearing the final protected holes forces earlier 32.60%, 72.52% and 63.85% thresholds, plus a conditional five-test ladder. The eventual bit remains unknown.
+- [Erdős #614](Erdos-614-fifteen-vertices/variance/README.md): the negative \(n^{14/15}\) multiplier improves to 1.92 and the nongood coefficient to 15.75. The linear interval remains \([2/5,11/20]\).
+
+Six Astra/xhigh hostile reviews and a cross-package audit passed. Review found and forced a repair to the Erdős large-chart estimate before publication; the corrected coefficient survived. External specialist review, formal verification and priority confirmation remain pending.
+
 ### 13 December 2026 · [Exact cost-two density, first sharp accumulation and rational exclusions](notes/Big-Math-Research-2026-12-13-17.md)
 
 **Three complete theorem-level results in their stated scope.** The [cost-two population](Greedy-Bh/tenth/cost/density/README.md) has the same exact limiting share, about \(4.70927\times10^{-20}\), on all 25 eventual two-copy order classes, with least quasipolynomial period 298,378,080,000. The [restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/accumulation/README.md) has an infinite sequence of unique finite sharp stages and a first accumulation at \(1.937114948126060\ldots\), followed by a strictly larger \((12,4)\) stage. Any [rational quadratic derangement defect](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/README.md) must be separable, coprime to the leading symbol, have height above 32,768 and defect at most 16.
