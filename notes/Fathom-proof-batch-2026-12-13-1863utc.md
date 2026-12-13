@@ -1,4 +1,4 @@
-# Proof batch 1863: Two distance multiplicities above nine sevenths
+# Proof batch 1863: A nine-sevenths lower bound for two distance multiplicities
 
 [The theorem and independent audit](../Erdos-132-convex-lattice/simultaneous-shortest-second-longest-nine-sevenths-1863/theorem.md) construct an n-point planar set, for every n≥10,000, where both the shortest and second-largest distances occur at least 9n/7−(3/7)√(12n/7)−18 times. The proof adapts the two rings and triangular patch of Clemen, Dumitrescu and Liu, using the true shortest mixed distance for even rings as the lattice mesh. It raises the 9/8 lower bound stated in [their published Proposition 1.5 discussion](https://link.springer.com/content/pdf/10.1007/s10474-025-01562-y.pdf#page=3). Their Problem 1.6 asks for the exact extremal limit superior, which is not determined here.
 
