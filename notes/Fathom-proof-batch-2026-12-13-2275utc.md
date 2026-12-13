@@ -1,0 +1,3 @@
+# Fathom proof batch 2275
+
+This closes the nineteen-point strict-gap no-cut case for a single diameter tree with eight or nine diameter endpoints and exactly seven vertices after fan pruning. The geometric order and supported path constraints sharply reduce the candidate marks, with explicit dyadic checks for the remaining terminal patterns. [Proof and exact scope](../Erdos-132-convex-lattice/n19-seven-retained-tree-eight-nine-actives-no-cuts-2275/theorem.md). An independent referee reconstructed the combinatorial screen and the final interval inequalities. No held result, shorter retained path, or unreleased eight-retained case is used.
