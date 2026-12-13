@@ -1,0 +1,17 @@
+# Independent audit: golden-ratio threshold for a middle contact
+
+**PASS** on theorem SHA-256 02c67faabbe0755fa2325aeb3e0172432bb1a74c7d22518d33df955d9e31881f, including the quantitative statement and sharpness. This is a direct analytic check, not external peer review or formal verification. It concerns arbitrary triples of the pin's contacts at the third-largest distinct distance; it does not bound that rank's total multiplicity.
+
+Normalize the third rank to one. For $\sigma\le55^\circ$ every pair of these contacts has minor angular separation at most $2\sigma$. After unwrapping within $\pm2\sigma$ of one direction, the complement of a separation of at most $4\sigma$ is strictly above $2\sigma$, so all these directions fit in one short arc. At the golden threshold the width is at most $108^\circ$.
+
+If neither extreme is at diameter distance from $P$, both are within $L$. Were both within one, taking their positive linear combination for the middle unit vector (the sum of coefficients is greater than one) would put the middle within one as well. At least one extreme has distance in $(1,L]$, hence exactly $L$ because the three ranks are actual. The nonzero position of $P$ lies on the negative bisecting ray: on the positive ray the other endpoint has strictly greater angular separation and hence distance. The other extreme cannot tie at $L$ since two distinct circles have at most two common points, so its distance is at most one.
+
+The resulting inequality $\rho\le-2\cos(s+b)$ forces $s+b>90^\circ$, $s>45^\circ$ and $b>35^\circ$. Thus $1<2\sin b=|WF|<|EF|\le D$: the third-rank hypothesis now specifically forces $|WF|=L$. The substitution is monotone since $\cos a>0$. Using $\cos(s+b)-\cos a=-2\sin s\sin b$ and $\sin b+2\sin s\cos(s+b)=\sin(2s+b)$ gives $\cos(2s)-\cos(2s+2b)\le1/2$. As cosine increases on the relevant interval past $180^\circ$, this yields $1+t-2t^2<1/2$ for $t=\cos(2s)$. The polynomial is increasing on the negative half-line and equals $1/2$ at $(1-\sqrt5)/4$. Hence failure requires $s>54^\circ$ strictly, including at the boundary case of the theorem.
+
+For the quantitative bound, $a<2s-90^\circ$ gives $198^\circ<4s-a<220^\circ$, so $-2\sin(4s-a)>2\sin18^\circ>3/5$. The available polynomial slack at $T=1-D^2/2\le t<0$ is therefore at least $(3/5)\sin a\ge3m/10$. Rescaling divides both $D$ and $m$ by the third rank.
+
+In the five-site example, the bisector quadratic has its positive solution strictly between zero and one. The product inequality is strict since $4\sin54^\circ\sin162^\circ=1$ and the second angle increases in the second quadrant. Reversibility at the positive upper bound yields $|PF|<1$. All ten lengths are then accounted for: only $EF$ exceeds the golden ratio, $PE,PW,WF$ equal it, $XE,XW,XF$ equal one, and $XP,PF,EW$ are smaller than one. The middle contact fails the diameter requirement and $D$ tends to the threshold strictly from above.
+
+**Historical scope.** A separate literature check for this packet points to the earlier middle-neighbor technique in [K. Vesztergombi, *On large distances in planar sets* (1987), Propositions 4–8](https://doi.org/10.1016/0012-365X(87)90027-6), in a different argument for the second-largest distance. The proof above uses no result from that article. Its threshold concerns a pin at the actual third-largest distance and a contact at the second; no priority claim is made for the technique.
+
+Signed: independent mathematical review, discovery lane, 2026-12-13 (internal AI audit).
