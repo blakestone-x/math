@@ -1,0 +1,382 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[top=.95in,bottom=1in,left=1.05in,right=1.05in,headheight=15pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,tikz,booktabs}
+\definecolor{ink}{HTML}{182A36}
+\definecolor{teal}{HTML}{006561}
+\definecolor{pale}{HTML}{E6F4F0}
+\definecolor{slate}{HTML}{435F73}
+\definecolor{warm}{HTML}{A84A2D}
+\usepackage[colorlinks=true,allcolors=teal,bookmarksnumbered=true,
+ pdfauthor={Research draft},pdftitle={When does the smallest-fit bound miss by only a constant?}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{slate}\sffamily\footnotesize STOCHASTIC KNAPSACK\enspace/\enspace FIXED CAPACITY}
+\fancyhead[R]{\color{slate}\sffamily\footnotesize OFFLINE PACKING}
+\fancyfoot[L]{\color{slate}\sffamily\footnotesize Research draft\quad/\quad 13 December 2026}
+\fancyfoot[R]{\color{teal}\sffamily\small\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{firstpage}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.3em}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{teal}\sffamily #1}{#1}}}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\color{teal}\sffamily\bfseries #1}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Leb}{\operatorname{Leb}}
+\newcommand{\prooflink}[2]{\href{https://github.com/blakestone-x/math/blob/5a2265a1cda08f019fb394219bf983ffdb1117e8/Online-Subsequence-Selection/knapsack-offline-bounded-deficit-criterion-1826/#1}{#2}}
+\newcommand{\earlier}[1]{\href{https://github.com/blakestone-x/math/blob/67b946e367d990eb3e4ad7edbc4bce047acf1213/Online-Subsequence-Selection/fixed-budget-knapsack-logarithmic-boundary-1774/theorem.md}{#1}}
+\newtheoremstyle{colored}{7pt}{7pt}{\itshape}{}{\color{teal}\bfseries\sffamily}{.}{.4em}{}
+\theoremstyle{colored}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\color{ink}\thispagestyle{firstpage}
+\pdfbookmark[0]{Overview}{overview}
+\noindent{\color{teal}\sffamily\small\bfseries PROBABILITY\enspace/\enspace ORDER STATISTICS}\hfill
+{\color{slate}\sffamily\small RESEARCH DRAFT}\par
+\vspace{5pt}{\color{teal}\hrule height .85pt}\vspace{14pt}
+{\noindent\fontsize{22}{26}\selectfont\bfseries When does the smallest-fit bound\\miss by only a constant?\par}
+\vspace{4pt}
+{\noindent\color{teal}\sffamily\large A necessary and sufficient condition at fixed capacity\par}
+\vspace{8pt}
+{\noindent\color{slate}\sffamily\small Prepared for Blake Stone\quad/\quad AI-assisted manuscript\quad/\quad Not externally refereed\par}
+\vspace{13pt}
+\noindent\textbf{\color{teal}Abstract.}
+The expected number of items that fit in a knapsack is bounded above by the count attainable under an expected budget. We characterize exactly when this bound exceeds the expected offline optimum by a bounded amount, uniformly in the number of offers. The test measures how far the inverse size-weighted distribution falls across one fluctuation scale. It permits atoms and gaps. Under a one-sided decay condition it reduces to a lower bound on the probability in intervals of length proportional to $t^{3/2}$ near a small size $t$. We also give a version for independent packets of dependent offers and quantitative bounds for the largest deficits on blocks of horizons.
+
+\sect{Three comparisons}
+
+Take $n$ independent sizes with the same fixed distribution and a capacity of one. Each accepted item earns one. An offline decision maker sees the entire sample and packs the smallest items first. If $P_n$ is this maximum count, why should the expected-budget upper bound $H_n$ be close to $\E P_n$? The obstacle is that a rule can meet its budget on average yet run out of room on many individual samples.
+
+For comparison, let $V_n$ be the optimal expected reward of an online rule, which must decide irrevocably as each size arrives. Let $D_n$ be the expected reward of any particular feasible online rule. Then
+\[
+\underbrace{H_n-\E P_n}_{\text{offline deficit}}
+\;+\;\underbrace{\E P_n-V_n}_{\text{value of hindsight}}
+\;+\;\underbrace{V_n-D_n}_{\text{policy loss}}
+\;=\; H_n-D_n .
+\]
+All three differences are nonnegative. \textbf{Only the first is the subject of our criterion.} On page~\pageref{sec:examples} we work through a law for which the first stays bounded but the second grows logarithmically.
+
+Arlotto and Xie~\cite[p.~190, \S9]{AX} ask about the offline deficit immediately after their online comparison~(41). Our answer classifies individual laws; it does not assign a mathematical meaning to \emph{most} continuous distributions.
+
+
+\clearpage
+\sect{The inverse-width criterion}\label{sec:main}
+
+Let $W>0$ be a typical size. Absence is allowed and contributes zero in every expectation. Write $F(t)=\Pr(W\le t)$ for finite $t$. Assume $F(t)>0$ for every $t>0$; otherwise even the expected-budget count is bounded. Define
+\[
+ H_n=\sup_{0\le b\le1}\{n\E b(W):n\E[W b(W)]\le1\},\qquad
+ \Delta_n=H_n-\E P_n .
+\]
+Here $b$ is a measurable selection probability, zero for an absent item. Let $P_{f,n}$ be the fractional optimum, allowing a split item to earn reward in proportion to the fraction taken. Sorting by size gives $P_n=\lfloor P_{f,n}\rfloor$.
+
+For small positive $v$, put
+\begin{equation}
+ \begin{aligned}
+ m(t)&=\E[W1_{\{W\le t\}}],&
+ y(v)&=\inf\{t:m(t)\ge v\},& g(v)&=1/y(v),\\
+ Q(v)&=\int_0^v y(w)\,dw,& A(v)&=\sqrt{Q(v)/v}.
+ \end{aligned}\label{eq:data}
+\end{equation}
+The inverse $y$ is defined on $(0,m(1)]$. It maps Lebesgue measure there to the weighted size measure $t\,dF(t)$ on $(0,1]$, since $y(v)\le t$ exactly when $v\le m(t)$. Hence $Q(v)$ accumulates the second size moment through weighted rank $v$, splitting any boundary atom linearly.
+
+For all sufficiently large $n$ the expected-budget optimizer takes all offers below $y(1/n)$, then just enough of a boundary atom to fill the budget in expectation. Thus
+\[
+ H_n=n\int_0^{1/n}g(v)\,dv .
+\]
+This is the Bruss--Robertson benchmark~\cite{BR,Rogers,Steele} in the continuous case, where it equals $nF(y(1/n))$. With atoms the latter expression can overcount.
+
+\begin{theorem}[Bounded deficits and block maxima]\label{th:main}
+Define
+\begin{equation}
+ \Xi(v)=A(v)\big[g(v)-g(v(1+A(v)))\big].\label{eq:Xi}
+\end{equation}
+Then
+\[
+ \boxed{\displaystyle
+ \sup_n\Delta_n<\infty
+ \quad\Longleftrightarrow\quad
+ \limsup_{v\downarrow0}\Xi(v)<\infty .}
+\]
+More precisely, for every sufficiently large integer $N$,
+\begin{equation}
+ \sup_{1/(2N)\le v\le 1/N}\Xi(v)
+ \ \lesssim\ 1+\max_{N\le n\le2N}\Delta_n
+ \ \lesssim\ 1+\sup_{1/(4N)\le v\le2/N}\Xi(v).\label{eq:block}
+\end{equation}
+The constants are absolute; the first admissible $N$ can depend on the law. The statements hold also for $H_n-\E P_{f,n}$. For the boundedness equivalence one may replace $1+A(v)$ in~\eqref{eq:Xi} by $1+cA(v)$ for any fixed $c>0$.
+\end{theorem}
+
+\noindent One cannot read~\eqref{eq:block} as a comparison at a single prescribed horizon. It does give growth rates: for $b(x)\ge1$ with bounded ratios on large arguments within a factor of two, $\Delta_n=O(b(n))$ if and only if $\Xi(v)=O(b(1/v))$.
+
+\clearpage
+\sect{A test on the ordinary CDF}\label{sec:examples}
+
+\begin{corollary}[Mass just above the threshold]\label{cor:cdf}
+Suppose $F(\theta t)\le qF(t)$ for some $\theta,q\in(0,1)$ and all sufficiently small $t>0$. Then $\sup_n\Delta_n<\infty$ if and only if there exist $C,c>0$ such that, for all sufficiently small $t>0$,
+\begin{equation}
+             F(t+C t^{3/2})-F(t)\ \ge\ c\sqrt t\,F(t).\label{eq:cdf}
+\end{equation}
+The lower endpoint is excluded, including when there is an atom at $t$.
+\end{corollary}
+
+\begin{proof}[Deduction from Theorem~\ref{th:main}]
+For $t=y(v)$ we have $A(v)^2\asymp t$. Indeed $F(\theta t/2)\le qF(t-)$ by applying the hypothesis just below $t$. Weighting by size can only decrease the lower fraction, so $m(\theta t/2)\le q m(t-)\le qv$. At least $(1-q)v$ of the weighted rank has size at least $\theta t/2$, while all of it has size at most $t$.
+
+If~\eqref{eq:cdf} holds, then at $t=y(v)$,
+\[
+  m(t+C t^{3/2})-m(t)\ge c t^{3/2}F(t)\ge c v A(v).
+\]
+Consequently $y(v(1+cA(v)))\le t+C t^{3/2}$. The modified width in Theorem~\ref{th:main} is at most $C$ since $A(v)\le\sqrt t$. This direction does not need the decay hypothesis.
+
+Conversely, if $\Xi$ is bounded, choose $v=m(t)$ at arbitrary small $t$. The decay hypothesis gives $y(v)\ge\theta t$ and $v\ge\theta(1-q)tF(t)$. Thus $A(v)\gtrsim\sqrt t$ and $1/y(v)-1/y(v(1+A(v)))\lesssim1/\sqrt t$. Inverting yields $y(v(1+A(v)))\le t+C t^{3/2}$. The weighted mass above $t$ through that point is at least $vA(v)\gtrsim t^{3/2}F(t)$. Since these sizes are at most $2t$ for small $t$, this proves~\eqref{eq:cdf}.
+\end{proof}
+
+\lead{Continuous example: uniform sizes.} For $W$ uniform on $[0,1]$, $m(t)=t^2/2$ there. At $t=y(v)=\sqrt{2v}$ we have $Q(v)=t^3/3$, $A(v)^2=2t/3$ and
+\[
+          \Xi(v)=\frac{A(v)}t\left[1-(1+A(v))^{-1/2}\right]\to\frac13 .
+\]
+This proves boundedness, not the limiting deficit. Gnedin~\cite[\S9, (25)]{Gnedin} gives the latter: $H_n=\sqrt{2n}$ for $n\ge2$ and $\E P_n=\sqrt{2n}-2/3+o(1)$. In contrast the \earlier{fixed-capacity online expansion, Theorem A and (7)}, gives $V_n=\sqrt{2n}-(\log n)/12+O(1)$, so $\E P_n-V_n$ grows without bound.
+
+\lead{Atomic example: a sharp spacing threshold.} Let $t_j=j^{-\alpha}$ with probabilities $j^{-\alpha d}-(j+1)^{-\alpha d}$ for $j\ge1$, $\alpha,d>0$. Telescoping between successive sites gives $F(t)=t^d(1+O(t^{1/\alpha}))$, hence the decay hypothesis. For $\alpha\le2$, taking $C$ large in $(1+C\sqrt t)^d=1+dC\sqrt t+O_C(t)$ dominates both relative CDF errors in~\eqref{eq:cdf}. For $\alpha>2$ the interval at $t_j$ misses the next site since $t_{j-1}-t_j\sim\alpha t_j/j$ is much larger than $t_j^{3/2}$. Thus boundedness holds exactly for $\alpha\le2$.
+
+
+\clearpage
+\sect{Packets and their second moments}
+
+The proof of Theorem~\ref{th:main} works in a more general model. Each of $n$ independent copies of one fixed packet law contains almost surely finitely many offers $(W_j,R_j)$ of positive size and reward. The sum of the rewards in a packet is at most one. Empty packets are allowed; the number and contents within a packet may be arbitrarily dependent. The offers can be combined freely: \emph{there is no one-choice constraint within a packet}. A different fixed bound on the packet reward can be handled by normalizing the rewards.
+
+Now $P_n$ and $P_{f,n}$ denote optimal integral and fractional offline rewards. Let $H_n$ maximize expected total reward subject only to expected total size at most one. Selection probabilities may depend on the packet. Conditioning on each packet in turn shows that information from other packets is unnecessary for this relaxation.
+
+\lead{One rank variable per packet.}
+For size per unit reward $T_j=W_j/R_j$ put
+\[
+                Y(t)=\sum_{j:T_j\le t}W_j,\qquad m(t)=\E Y(t).
+\]
+Observe that $Y(t)\le t$. Assume $m(t)>0$ for every $t>0$, since otherwise the fluid reward is bounded. Use $y,g$ from~\eqref{eq:data} with this $m$. At rank $v\in(0,m(1)]$ and $t=y(v)$ let $L$ be the total size strictly below ratio $t$, and $B$ the total tied there. Write
+\begin{equation}
+ Y_v=L+B1_{\{U\le\lambda\}},\qquad
+ \lambda=\frac{v-m(t-)}{m(t)-m(t-)} .                                  \label{eq:packet}
+\end{equation}
+At zero denominator use $\lambda=0$; $B=0$ almost surely at that fixed ratio. The uniform $U$ is independent of the packet, the same at all ranks within the packet, and independent across packets. Put $Y_0=0$. Then $\E Y_v=v$ and we use
+\[
+ Q(v)=\E Y_v^2=\E L^2+\lambda\,\E(2LB+B^2),\qquad A(v)=\sqrt{Q(v)/v}.
+\]
+This replaces the integral for $Q$ in~\eqref{eq:data} and agrees with it for a single unit-reward item. Independent marks for different tied offers would change the cross terms in $B^2$. The auxiliary mark is only for analysis and does not change the offline optimization.
+
+\lead{Facts needed in the proof.}
+The variables $Y_v$ are nondecreasing in $v$ and bounded by $y(v)$. At any fixed $t\le1$, $Y_{m(t)}=Y(t)$ almost surely because the left side is at most the right side and their expectations agree. For $0\le v\le w\le m(1)$ with $w>0$,
+\begin{equation}
+         0\le Q(w)-Q(v)\le 2y(w)(w-v).                                  \label{eq:Q}
+\end{equation}
+Thus $Q$ is continuous and nondecreasing. Also, by Cauchy--Schwarz,
+\begin{equation}
+ A(v)^2\le y(v)\to0,\qquad
+     \frac{v}{A(v)^2}=\frac{v^2}{Q(v)}\le\Pr(Y_v>0)\to0 .                 \label{eq:small}
+\end{equation}
+The probability vanishes since a finite packet almost surely has no ratios arbitrarily near zero. These are eventual facts for a fixed law.
+
+\clearpage
+\sect{From a packing problem to a price interval}
+
+At price $z>0$ put $p(z)=m(1/z)$ and $S(z)=\sum_{i=1}^nY^{(i)}(1/z)$ for the independent packets. An item of reward $R$ and size $W$ earns exactly $R$ by integrating its size up to price $R/W$. A feasible fractional selection contributes at most the available size and at most one at every price. Taking offers in order of increasing size per reward and splitting the last offer if needed achieves these bounds simultaneously. Applying the same argument to the expected size measure gives
+\begin{equation}
+ P_{f,n}=\int_0^\infty\min(1,S(z))\,dz,\qquad
+ H_n=\int_0^\infty\min(1,n p(z))\,dz .                                  \label{eq:price}
+\end{equation}
+If all offers fit in expectation the fluid rule takes all. Both integrals are finite since the total reward is at most $n$. For $1/n\le m(1)$ the inverse formula $H_n=n\int_0^{1/n}g(v)\,dv$ follows by integration, including for packets.
+
+\lead{The cost of a price.}
+Rounding down the one split offer costs at most one. Thus $0\le\Delta_n-\int_0^\infty D(z)\,dz\le1$, where
+\begin{equation}
+ D(z)=\min(1,n p(z))-\E\min(1,S(z))
+ =\begin{cases}
+  \E(S(z)-1)_+,&np(z)\le1,\\
+  \E(1-S(z))_+,&np(z)\ge1.
+ \end{cases}                                                          \label{eq:D}
+\end{equation}
+For $z\ge1$ with $p=p(z)$, $S(z)$ is a sum of independent copies of $Y_p$, each at most $1/z$. For $0<v<w\le m(1)$, the inverse relation reads
+\begin{equation}
+     \{z\ge1:v\le p(z)<w\}=(g(w),g(v)] .                                \label{eq:inverse}
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.83cm,font=\small]
+\fill[pale] (3.1,.45) rectangle (8.6,2.9);
+\draw[slate,->] (.2,0)--(11.7,0) node[below] {$z$};
+\draw[slate,->] (.2,0)--(.2,4.1) node[left] {$p(z)$};
+\draw[slate,dashed] (.2,2.9) node[left] {$w$}--(3.1,2.9)--(3.1,0);
+\draw[slate,dashed] (.2,1.38) node[left] {$v$}--(8.6,1.38)--(8.6,0);
+\draw[teal,line width=1.45pt] (.45,3.75)--(1.35,3.75) (1.35,2.9)--(3.1,2.9) (3.1,2.23)--(4.8,2.23) (4.8,1.38)--(8.6,1.38) (8.6,.83)--(10,.83) (10,.4)--(11.2,.4);
+\foreach \xx/\yy/\zz in {1.35/3.75/2.9,3.1/2.9/2.23,4.8/2.23/1.38,8.6/1.38/.83,10/.83/.4}{
+\draw[slate,densely dotted] (\xx,\yy)--(\xx,\zz);
+\fill[teal] (\xx,\yy) circle(2.4pt);
+\draw[teal,fill=white] (\xx,\zz) circle(2.4pt);
+}
+\draw[warm,line width=1.3pt] (3.1,.46)--(8.6,.46);
+\draw[warm,line width=.9pt,fill=white] (3.1,.46) circle(2.4pt);
+\fill[warm] (8.6,.46) circle(2.4pt);
+\node[below] at (3.1,0) {$g(w)$};\node[below] at (8.6,0) {$g(v)$};
+\node[warm,font=\sffamily\footnotesize] at (5.85,.87) {price width};
+\node[slate,font=\sffamily\footnotesize] at (7,3.43) {a plateau at $v$ counts in full};
+\draw[slate,->] (7,3.12)--(7,1.55);
+\end{tikzpicture}
+\end{center}
+\noindent{\small\color{slate}\textbf{Figure 1.} Schematic price profile for atomic sizes. The interval includes the full plateau at the lower rank $v$ and none of the plateau at $w$. Taking $w=v(1+A(v))$ and multiplying the marked width by $A(v)$ gives $\Xi(v)$.}
+
+
+\clearpage
+\sect{Necessity: a wide interval forces a large deficit}
+
+Fix a small rank $v$, abbreviate $A=A(v)$ and take $n=\lceil1/v\rceil$. Consider the interval in~\eqref{eq:inverse} with $w=v(1+A)$ and retain prices $z\ge128/A$. Throughout the retained interval, writing $p=p(z)$,
+\begin{equation}
+            1\le np\le1+2A,\qquad A^2/2\le\Var S(z)\le2A^2.               \label{eq:central}
+\end{equation}
+Indeed $1\le nv<1+v$ with $v=o(A^2)$ by~\eqref{eq:small}. The variance is $nQ(p)-np^2$, with $nQ(p)\ge nQ(v)\ge A^2$ and $np^2=O(v)$. The upper bound uses
+\[
+ n[Q(p)-Q(v)]\le 2n(p-v)/z\le (1+v)A^2/64
+\]
+by~\eqref{eq:Q}, since $y(p)\le1/z$.
+
+\lead{A lower probability bound without a density.}
+Set $Z=(np-S(z))/A=\sum_i Z_i$ with independent centered summands. Each has absolute value at most $1/128$. We claim
+\[
+             \E e^{64 Z}\ge e^{256},\qquad \E e^{128 Z}\le e^{32768}.
+\]
+For $|x|\le1/2$, $e^x\ge1+x+x^2/4$. Thus for the first estimate,
+\[
+ \log\E e^{64 Z}\ge\sum_i\log(1+64^2\Var(Z_i)/4)
+       \ge 64^2\Var(Z)/8\ge256 .
+\]
+Each increment inside the logarithm is at most $1/16$, so $\log(1+s)\ge s/2$ applies. For the second estimate use $e^x\le1+x+x^2$ for $|x|\le1$ and $\Var(Z)\le2$. Removing $Z<3$ costs at most $e^{192}$ of the first exponential moment. Cauchy--Schwarz on the remaining event gives
+\[
+        \Pr(Z\ge3)\ge(e^{256}-e^{192})^2 e^{-32768}=:c_0>0.
+\]
+On that event $1-S(z)\ge A$ by~\eqref{eq:central}. Hence $D(z)\ge c_0 A$ throughout the retained interval. The discarded price length was at most $128/A$, proving
+\begin{equation}
+                      \Delta_{\lceil1/v\rceil}\ge c_0(\Xi(v)-128).        \label{eq:necessity}
+\end{equation}
+This is an existence bound, not a useful numerical constant. For $1/(2N)\le v\le1/N$, the horizon is in $[N,2N]$, giving the first part of~\eqref{eq:block}.
+
+\lead{Why the multiplier is immaterial.}
+Write $\Xi_c$ for the version of~\eqref{eq:Xi} with $1+cA(v)$. If $\Xi_c$ is bounded, so is $\Xi_{c'}$ for any fixed $c'>0$. Starting at $v$, advance from each rank $w$ to $w(1+cA(w))$ until reaching or passing $v(1+c'A(v))$. For small $v$ the starting ranks lie in $[v,2v]$, where monotonicity of $Q$ gives $A(w)\ge A(v)/\sqrt2$. Each step is at least $cvA(v)/\sqrt2$ and costs a drop of $g$ of order at most $1/A(v)$. Only boundedly many steps are needed.
+
+\clearpage
+\sect{Sufficiency: choosing the fluctuation scale}
+
+Put $u=1/n$ for $n$ large and let
+\[
+                         X=\sup_{u/2\le v\le2u}\Xi(v).
+\]
+We will prove $\int D\lesssim1+X$ without requiring $A$ to be monotone.
+
+\lead{Covering by inverse intervals.}
+If $I\subseteq[u/2,2u]$ is an interval of length at most $\delta u$ on which $A(v)\ge b>0$, then
+\begin{equation}
+ \Leb\{z\ge1:p(z)\in I\}\le C\,\frac{X}{b}\left(1+\frac{\delta}{b}\right).
+ \label{eq:cover}
+\end{equation}
+Close $I$ first, using continuity of $A$. Starting at the left endpoint, advance from $v$ to $v(1+A(v))$ until \emph{strictly past} the right endpoint. All starts are in $I$, each step is at least $ub/2$ and each half-open step costs at most $X/b$ in price length by~\eqref{eq:inverse}. The strict passage is needed even for a singleton rank, which may represent a whole interval of prices.
+
+\lead{An implicit reference rank.}
+Choose $\delta\in(0,1)$ by
+\begin{equation}
+                   p_0=u(1-\delta),\qquad nQ(p_0)=\delta^2 .              \label{eq:root}
+\end{equation}
+The left side of the second equation decreases weakly and continuously from a positive value to zero while the right side increases strictly. Thus $\delta$ exists uniquely, and $\delta\le A(u)\to0$.
+
+The sum of $n$ copies of $Y_{p_0}$ has mean $1-\delta$ and standard deviation at most $\delta$. Hence both expected excess and expected shortage relative to one are at most $2\delta$. This bounds $D(z)$ for all $z\ge1$ by the monotone rank coupling: below $p_0$ compare excess, above $u$ compare shortage, and between them use excess at $u$, equal to shortage there. The argument works even when no actual price gives rank $p_0$.
+
+Consequently all prices up to $16/\delta$ together cost $O(1)$, including the prices below one where $D\le1$. In what follows take $z>16/\delta$, $p=p(z)$ and $q=nQ(p)$. Each summand in $S(z)$ is at most $1/z$, so $q\le np/z$. Ranks $p=0$ cost nothing.
+
+\lead{Above the reference rank.}
+For $np\ge1$ set $r=np-1$. Then
+\begin{equation}
+       \Pr(S(z)\le1)\le e^{-r^2/(2q)},\qquad
+       D(z)\le\sqrt q\, e^{-r^2/(4q)}.                                    \label{eq:neg}
+\end{equation}
+Indeed $e^{-x}\le1-x+x^2/2$ for $x\ge0$ bounds the log moment generating function of $np-S(z)$ at $t>0$ by $t^2q/2$. Apply exponential Markov at $t=r/q$ and then Cauchy--Schwarz with the centered sum. For $p\ge2u$, the first bound is at most $e^{-z/4}$, integrable in price.
+
+\clearpage
+\sect{Summing the two tails}
+
+For $p_0\le p<2u$, group ranks by
+\[
+                1+(j-1)\delta\le np<1+j\delta,\qquad j=0,1,\ldots .
+\]
+On each group, $A(p)^2=q/(np)\ge\delta^2/2$ by~\eqref{eq:root}. The price length is $O(X/\delta)$ by~\eqref{eq:cover}. In the retained price range,~\eqref{eq:Q} gives
+\[
+ q\le\delta^2+2n(p-p_0)/z\le\delta^2(1+(j+1)/8).
+\]
+For $j\ge2$ it follows from~\eqref{eq:neg} that $D(z)\lesssim\delta e^{-c j}$ with absolute $c>0$, absorbing a square-root factor by decreasing $c$. For $j=0,1$ use $2\delta$. Thus this entire range contributes $O(X)$.
+
+\lead{Below the reference rank.}
+Here $r=1-np>\delta$ and each summand is at most $b_0=r/16$. We claim
+\begin{equation}
+             D(z)\le\sqrt q\left(1+\frac{r^2}{16q}\right)^{-4}.            \label{eq:pos}
+\end{equation}
+At $t>0$ the log moment generating function of $S(z)-np$ is bounded above by
+\[
+                     \frac q{b_0^2}(e^{t b_0}-1-t b_0).
+\]
+Indeed expand the exponential of each \emph{uncentered} nonnegative variable $Y$ and use $Y^k\le Y^2 b_0^{k-2}$ for $k\ge2$, followed by $\log(1+x)\le x$ and centering. Set $x=b_0r/q$ and $t b_0=\log(1+x)$. The upper-tail exponent is then
+\[
+  -\frac q{b_0^2}\big((1+x)\log(1+x)-x\big)\le-8\log(1+x)
+\]
+because $(1+x/2)\log(1+x)\ge x$ by differentiation. Cauchy--Schwarz proves~\eqref{eq:pos}. For $p\le u/2$, $r\ge1/2$ and $q\le1/(2z)$, so~\eqref{eq:pos} is $O(z^{-9/2})$ and integrable.
+
+For $u/2<p<p_0$, split by $i\ge0$ and $j\ge1$:
+\[
+     b_i'=\delta\,2^{-i},\qquad (b_i')^2/4<q\le(b_i')^2,\qquad
+       j\delta\le r<(j+1)\delta .
+\]
+Each group is an interval in $p$, since $Q$ is nondecreasing. There $A(p)\ge b_i'/2$ and the price length is $O(X\delta/(b_i')^2)$ by~\eqref{eq:cover}. Multiplication by~\eqref{eq:pos} gives the summable majorant
+\[
+             C X\,2^i(1+j^2 4^i/16)^{-4}
+                     \lesssim X\,2^{-7i}j^{-8}.
+\]
+This proves $\int D\lesssim1+X$. For $N\le n\le2N$ we have $[u/2,2u]\subseteq[1/(4N),2/N]$. Together with~\eqref{eq:necessity} and the rounding bound this proves Theorem~\ref{th:main} for scalar items and packets.\hfill$\square$
+
+
+\clearpage
+\sect{Verification and scope}
+
+The analytical proof is complete above. The \prooflink{theorem.md}{original theorem} and the \prooflink{audit.md}{independent internal review} are pinned to the same repository revision. The review reconstructed the two tail arguments and the packet extension separately. Two exact Python checks test the identities on finite examples by different methods.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.21\linewidth}p{.49\linewidth}p{.21\linewidth}@{}}
+\toprule
+\textbf{Replay} & \textbf{Examples checked} & \textbf{Files}\\
+\midrule
+Original & 345 packet laws; 9,660 offline optima; 4,077 half-open inverse identities; 870 implicit-root comparisons. &
+\prooflink{verify.py}{Program}\quad\prooflink{replay.txt}{Output}\\[5pt]
+Independent & 25 three-type packet laws; 578 primal offline cases; 1,416 inverse comparisons; 78 cases where separate tie marks change a second moment. &
+\prooflink{exact.py}{Program}\quad\prooflink{audit-replay.txt}{Output}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The original program checks the fractional value against its price dual. The second computes the fractional optimum by allowing each possible split offer in turn and solving the remaining integral problem. Each also exhibits ranks where $A$ decreases. This is why the proof uses monotonicity of $Q$, not of $A$.
+
+From the pinned proof directory, run with assertions enabled:
+\begin{verbatim}
+python3 -IB verify.py | cmp - replay.txt
+python3 -IB exact.py  | cmp - audit-replay.txt
+\end{verbatim}
+
+\lead{Limits of the result.}
+Both checks concern finite algebraic identities. Neither proves the asymptotic bounds. The law is fixed; constants in~\eqref{eq:block} are absolute but the starting horizon is not uniform over changing laws. Dependence within a packet is allowed; independence across packets is essential to the argument. The paper neither constructs an online policy nor estimates its regret. The uniform-size comparison on page~\pageref{sec:examples} cites earlier results solely to distinguish those questions.
+
+\noindent This is an AI-assisted research draft, not a formal proof certificate, external peer review or claim of priority.
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}
