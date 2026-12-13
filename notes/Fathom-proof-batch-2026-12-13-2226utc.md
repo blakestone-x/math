@@ -1,0 +1,3 @@
+# Fathom proof batch 2226
+
+For a hypothetical 19-point counterexample with nine strict hull vertices, a connected diameter tree, and strict minimum gap, the [proof](../Erdos-132-convex-lattice/n19-h9-connected-high-occupancy-strict-2226/theorem.md) limits the ten nonvertices to at most five doubles and at most two unsupported sites. The independent referee recovered the three palette mechanisms and checked 93 expanded placement words and 2,062 candidate mark masks. A possibly doubly supported inactive hull vertex is not included in the five. Neither the strict-gap connected case nor the unrestricted conjecture is closed here.
