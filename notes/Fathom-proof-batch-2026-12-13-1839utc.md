@@ -1,0 +1,5 @@
+# Proof batch 1839: A universal average and exceptional spikes in offline knapsack
+
+For iid positive unit-reward sizes with a lower CDF regularly varying at zero of index d>0, [the horizon-average theorem](../Online-Subsequence-Selection/knapsack-offline-regular-variation-1839/averages.md) gives an exact limiting mean offline deficit of 1/2+1/[2(d+2)]. [Atomic and smooth examples](../Online-Subsequence-Selection/knapsack-offline-regular-variation-1839/examples.md) show that pointwise behavior can be very different. For some such laws the deficit tends to 1/2 outside a set of horizons of density zero, yet has infinite limsup; [those rare spikes](../Online-Subsequence-Selection/knapsack-offline-regular-variation-1839/pulses.md) carry the entire excess in the average.
+
+The [Gaussian approximation](../Online-Subsequence-Selection/knapsack-offline-regular-variation-1839/theorem.md), average, examples and spike results passed separate internal audit gates and exact finite diagnostics. They concern the offline upper-bound gap, not an online policy or an ordinary pointwise convergence claim.
