@@ -1,0 +1,3 @@
+# Fathom proof batch 1736: quantitative planar honeycomb stability
+
+The [theorem](../Square-Partitions/planar-honeycomb-metric-stability-1736/theorem.md) controls aggregate area and boundary discrepancy of the original planar labeled chambers by honeycomb perimeter excess, without a component-area cutoff or connectedness hypothesis. It also bounds exterior and secondary-component perimeter. The estimate allows separate orientations, does not establish a common lattice or literal connectedness, and does not claim priority for the exterior-perimeter bound. Exact source comparisons, independent review and diagnostic scripts are included.
