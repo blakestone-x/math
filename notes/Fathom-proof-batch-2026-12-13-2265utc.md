@@ -1,0 +1,3 @@
+# Fathom proof batch 2265
+
+The two-rare-distance conclusion now holds at every order when the nonisolated diameter graph is a single tree of graph diameter at least five and the minimum separation is at least the stated seam threshold. The proof includes equality in that threshold and arbitrary inactive cut occupancy; the saturated odd path uses a unique lens diameter. [Exact scope and proof](../Erdos-132-convex-lattice/connected-diameter-trees-weak-minimum-gap-2265/theorem.md). A fresh independent audit replayed the checks, tested odd sizes including the seven-active case, and reconstructed the cut and rank arguments. The complementary strict-gap regime and unrestricted problem are not claimed.
