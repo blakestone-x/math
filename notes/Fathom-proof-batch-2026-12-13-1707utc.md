@@ -1,0 +1,7 @@
+# Batch 1707: quickest online selection under several budgets
+
+The [theorem](../Online-Subsequence-Selection/quickest-vector-budget-volume-1707/theorem.md) treats fixed-target selection for fixed dimension and product-power cost densities with a bounded first-order relative error. It gives the two leading terms of the optimal mean, the normal limit for all policies with sufficiently small excess mean, and convergence of every fixed absolute moment at mean-optimality. Uniform differentiability of the relative density gives an explicit third-order correction. For uniform coordinatewise increasing selection in the square, the optimal mean is 2n³/9 + n² log(n)/6 + O(n²), and its variance is asymptotic to 2n⁵/27.
+
+The fixed-target problem appears in Arlotto, Mossel and Steele's 2016 conclusion. Earlier multi-budget work by Mallows, Nair, Shepp and Vardi already established the model and asymptotically optimal selection, and the scalar and fixed-horizon antecedents are credited in the proof. This is not a result for arbitrary continuous cost laws or the fixed-horizon objective. The analytic theorem does not depend on the finite diagnostics.
+
+The [independent audit](../Online-Subsequence-Selection/quickest-vector-budget-volume-1707/audit.md) checked the uniform boundary estimates, arbitrary-policy loss and normal limit, and the density-slope argument. It matched the exact replay and includes a separate finite sensitivity diagnostic.
