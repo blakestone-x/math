@@ -1,0 +1,3 @@
+# Fathom proof batch 2283
+
+This closes the strict minimum-gap cut case at 19 points with at least nine strict hull vertices, when the original nonisolated diameter graph is a six-vertex path plus a separate edge. [Proof and scope](../Erdos-132-convex-lattice/n19-six-vertex-diameter-path-and-edge-strict-with-cuts-2283/theorem.md). The proof builds actual mutually-low site lists for the existing six-letter test, including the four-cut-site boundary cases. A fresh independent referee rebuilt the crossing/arm screens and all terminal witness choices. Together with 2280 this covers the strict-gap topology without a cut restriction in the stated hull range; weak-gap cases are not claimed.
