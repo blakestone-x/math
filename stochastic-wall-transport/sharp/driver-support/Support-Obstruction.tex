@@ -1,0 +1,555 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title{A finite Fourier-support obstruction for six-driver\\
+torus eigenframes on five heat-transport shells}
+\author{AI-assisted proof proposal for independent review}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study pointwise orthonormal real torus eigenmaps
+\[
+ F_t:\T^3\longrightarrow\R^6,\qquad
+ -\Delta F_t=tF_t,\qquad
+ F_t(x)\cdot F_s(x)=\delta_{ts},
+\]
+on the five squared radii
+\(\{32,33,441,2466,2467\}\) arising in an exact
+wall-to-wall stochastic-transport optimizer at budget \(B=100\).
+We prove that any such frame, if it exists, uses at least eleven antipodal
+Fourier pairs.
+
+The proof combines analytic coefficient-space lemmas with an exact finite
+certificate.  The computational reduction uses the complete signed
+difference-set identity
+\[
+ a_1+b_1=a_2+b_2\quad\Longleftrightarrow\quad
+ a_1-a_2=b_2-b_1.
+\]
+All enumeration is over integer lattice vectors and uses no floating-point
+feasibility tolerance.  The result is a support lower bound inside target
+dimension six; it does not prove that six drivers are impossible.
+\end{abstract}
+
+\section{Statement and definitions}
+
+Let
+\[
+ \mathcal S=\{32,33,441,2466,2467\},\qquad
+ \Lambda_t=\{p\in\mathbb Z^3:|p|^2=t\}.
+\]
+For a real eigenmap write
+\[
+ F_t(x)=\sum_{p\in\Lambda_t}c_{t,p}e^{ip\cdot x},
+ \qquad c_{t,-p}=\overline{c_{t,p}}\in\C^6.
+\]
+Its \emph{antipodal support size} \(m_t\) is half the number of nonzero
+coefficients.  A field is \emph{single-pair}, \emph{two-pair}, or
+\emph{three-pair} when \(m_t=1,2,3\), respectively.
+
+\begin{theorem}[support obstruction]\label{thm:main}
+Let \(F_t:\T^3\to\R^6\), \(t\in\mathcal S\), be pointwise orthonormal real
+eigenmaps on the five distinct positive shells.  Then
+\[
+ \sum_{t\in\mathcal S}m_t\ge 11.
+\]
+\end{theorem}
+
+\begin{remark}[normalization]
+The optimizer formulation gives
+\(F_t\cdot F_s=a_t\delta_{ts}\) with \(a_t>0\).
+Replacing \(F_t\) by \(F_t/\sqrt{a_t}\) gives the normalization above
+without changing Fourier support.
+\end{remark}
+
+\section{Analytic coefficient-space lemmas}
+
+\subsection{Single-pair planes and the multiwave obstruction}
+
+\begin{lemma}[planar unit eigenmaps]\label{lem:planar}
+A positive-eigenvalue, constant-norm real torus eigenmap taking values in a
+fixed real two-plane has one antipodal Fourier pair.
+\end{lemma}
+
+\begin{proof}
+Identify the plane isometrically with \(\C\).  The map becomes a finite
+Laurent polynomial \(h\) satisfying \(hh^*=1\), where
+\(h^*(z)=\overline{h(1/\bar z)}\).  The identity holds in the Laurent
+polynomial ring because it holds on the torus.  Its only units are a
+nonzero constant times a monomial.
+\end{proof}
+
+A normalized single-pair field has the form
+\[
+ H(x)=A\cos(q\cdot x)+B\sin(q\cdot x),
+ \qquad |A|=|B|=1,\quad A\cdot B=0.
+\]
+It occupies a fixed real coefficient plane.  Single-pair fields on
+distinct shells have orthogonal coefficient planes, since their four
+signed cross-sums are nonzero and distinct.
+
+\begin{lemma}[highest-shell sum of squares]\label{lem:squares}
+Let \(f_j\) be real trigonometric polynomials supported on pairwise
+distinct positive shells.  If \(\sum_jf_j^2\) is constant, every \(f_j\)
+vanishes.
+\end{lemma}
+
+\begin{proof}
+Choose a nonzero coefficient \(c_p\) on the largest shell.  The coefficient
+of \(f_j^2\) at \(2p\) is exactly \(c_p^2\): if
+\(q+r=2p\) and \(|q|=|r|=|p|\), strict convexity forces \(q=r=p\).
+A lower shell cannot reach \(2p\), since
+\[
+ |p|^2=\left|\frac{q+r}{2}\right|^2
+ \le\frac{|q|^2+|r|^2}{2}<|p|^2.
+\]
+Thus the coefficient at \(2p\) cannot vanish.
+\end{proof}
+
+\begin{proposition}[at most two single-pair fields]\label{prop:multiwave}
+Among five pointwise orthonormal eigenmaps in \(\R^6\) on distinct
+positive shells, at most two are single-pair.
+\end{proposition}
+
+\begin{proof}
+Suppose three are single-pair fields \(H_j\), with mutually orthogonal
+planes \(P_j\) and squared radii \(t_j\).  For another field
+\(-\Delta G=sG\), its projection onto \(P_j\), being pointwise orthogonal
+to \(H_j\), is
+\[
+ \operatorname{proj}_{P_j}G=a_j(x)JH_j(x).
+\]
+If a frequency \(u\) occurs in the real scalar \(a_j\), both
+\(q_j+u\) and \(q_j-u\) lie on shell \(s\).  Hence
+\[
+ q_j\cdot u=0,\qquad |u|^2=s-t_j.
+\]
+For \(s<t_j\) this component vanishes; \(s=t_j\) is excluded by distinct
+shells; otherwise \(a_j\) lies on the positive shell \(s-t_j\).
+In \(\R^6\) the three planes exhaust the target, so
+\[
+ |G|^2=a_1^2+a_2^2+a_3^2=1.
+\]
+The nonzero scalars lie on distinct positive shells, contradicting
+Lemma~\ref{lem:squares}.
+\end{proof}
+
+\subsection{Two- and three-pair fields}
+
+\begin{lemma}[two-pair coefficient dimension]\label{lem:two}
+A normalized two-pair eigenmap has a four-dimensional real coefficient
+space, the orthogonal sum of the two real coefficient planes.
+\end{lemma}
+
+\begin{proof}
+Write the positive-frequency coefficients as \(c_p,c_r\), with
+\(p\ne\pm r\).  The coefficients of \(|F|^2=1\) at
+\(2p,2r,p+r,p-r\) give
+\[
+ c_p\cdot c_p=c_r\cdot c_r=c_p\cdot c_r
+ =c_p\cdot\overline{c_r}=0.
+\]
+Writing \(c_p=(A-iB)/2\) and \(c_r=(C-iD)/2\) shows that
+\(\operatorname{span}\{A,B\}\) and \(\operatorname{span}\{C,D\}\) are
+nonzero orthogonal real two-planes.
+\end{proof}
+
+\begin{lemma}[three-pair coefficient dimension]\label{lem:three}
+A normalized three-pair eigenmap into \(\R^6\) has three mutually
+orthogonal real coefficient planes and coefficient space \(\R^6\).
+\end{lemma}
+
+\begin{proof}
+Among three antipodal lines on one sphere, every nonzero signed sum has a
+unique unordered decomposition.  Indeed, a second decomposition must
+reuse a line.  Reuse with the same sign makes the decompositions equal.
+Opposite reuse gives, after relabeling, \(c=2a+b\) with
+\(|a|=|b|=|c|=R\).  Then
+\[
+ R^2=|2a+b|^2=5R^2+4a\cdot b
+\]
+forces \(b=-a\), making the original sum zero.
+The Fourier coefficients at \(2p_i,p_i+p_j,p_i-p_j\) now give the same
+isotropy and cross-orthogonality identities as in
+Lemma~\ref{lem:two}.  The three real two-planes are mutually orthogonal.
+\end{proof}
+
+\begin{lemma}[square-frame obstruction]\label{lem:square}
+There is no pointwise orthonormal list of \(d\) eigenmaps on \(d\)
+distinct positive shells taking values in a fixed real \(d\)-space.
+\end{lemma}
+
+\begin{proof}
+For such a square frame,
+\[
+ \sum_{j=1}^dF_jF_j^{\mathsf T}=I_d.
+\]
+Choose a nonzero coefficient \(v_p\) on the largest shell.  Strict
+convexity makes \(p+p\) the unique decomposition at \(2p\), and lower
+shells cannot reach \(2p\).  The matrix Fourier coefficient at \(2p\) is
+therefore \(v_pv_p^{\mathsf T}\ne0\), a contradiction.
+\end{proof}
+
+\section{The complete collision lemma}
+
+For a finite antipodally symmetric support \(A\), define
+\[
+ \Delta(A)=\{[a-a']:a,a'\in A,\ a\ne a'\},
+ \qquad [v]=\{v,-v\}.
+\]
+
+\begin{lemma}[signed-difference collision criterion]\label{lem:collision}
+For finite signed supports \(A,B\), two distinct cross-sum decompositions
+exist if and only if
+\[
+ \Delta(A)\cap\Delta(B)\ne\varnothing.
+\]
+\end{lemma}
+
+\begin{proof}
+The equality
+\[
+ a_1+b_1=a_2+b_2
+\]
+is equivalent to
+\[
+ a_1-a_2=b_2-b_1.
+\]
+The difference sets are symmetric, so passing to unoriented keys loses no
+information.
+\end{proof}
+
+\begin{corollary}\label{cor:orth}
+If two fields have disjoint signed-difference sets, their real coefficient
+spaces are orthogonal.
+\end{corollary}
+
+\begin{proof}
+Every cross Gram product occurs at a unique Fourier sum in the pointwise
+dot product and must vanish.
+\end{proof}
+
+\begin{remark}[withdrawn half-axis reduction]\label{rem:withdrawal}
+An earlier private proof replaced Lemma~\ref{lem:collision} by a
+shared-half-axis condition.  That omitted three-line collisions such as
+\[
+ p+q=-p+u,\qquad 2p=u-q.
+\]
+All conclusions obtained only from that incomplete condition were
+withdrawn.  The present certificate uses full signed-difference sets.
+\end{remark}
+
+\section{The eight-pair obstruction}
+
+The ten sums of two distinct elements of \(\mathcal S\) are
+\[
+65,473,474,2498,2499,2499,2500,2907,2908,4933.
+\]
+None belongs to \(\mathcal S\).
+
+\begin{lemma}[single--double attachment]\label{lem:attach}
+Let a single-pair field have frequency \(q\), and a two-pair field have
+frequencies \(p,r\).  If their coefficient spaces are not orthogonal, then
+\[
+ 2q=\pm p\pm r.
+\]
+If the same two-pair field is nonorthogonal to two distinct single-pair
+planes of squared radii \(a,b\), its shell is \(a+b\).
+\end{lemma}
+
+\begin{proof}
+A nonzero cross coefficient must have a second sum decomposition.
+With supports \(\{\pm q\}\) and \(\{\pm p,\pm r\}\), this forces the
+displayed relation.  The two possible single frequencies are, up to sign,
+\((p+r)/2\) and \((p-r)/2\); they are orthogonal and their squared lengths
+sum to the double shell.
+\end{proof}
+
+\begin{proposition}[no eight-pair frame]\label{prop:eight}
+No six-driver frame on \(\mathcal S\) has exactly eight antipodal pairs.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:multiwave}, eight pairs force multiplicities
+\((2,2,2,1,1)\).  Let \(P,Q\) be the orthogonal coefficient planes of the
+two single-pair fields, and put
+\[
+ E=(P\oplus Q)^\perp,\qquad\dim E=2.
+\]
+By Lemma~\ref{lem:attach} and the no-sum property, every two-pair field is
+nonorthogonal to exactly one of \(P,Q\).  A field attached to \(P\) is
+coefficientwise orthogonal to \(Q\); its four-dimensional coefficient
+space is therefore \(Q^\perp=P\oplus E\).  Similarly a field attached to
+\(Q\) has coefficient space \(P^\perp=Q\oplus E\).
+
+If all three attach to the same single plane, that single field and the
+three two-pair fields form a forbidden square frame in the fixed
+four-space complementary to the other single plane.
+
+It remains to treat a two--one split.  Let \(G_1,G_2\) attach to \(P\)
+and \(L\) attach to \(Q\).  Write \(H\) for the single-pair field in
+\(P\), \(X=JH\), and
+\[
+ G_i=a_iX+g_i,\quad g_i\in E,\qquad
+ L=bY+\ell,\quad\ell\in E.
+\]
+Orthogonality gives \(g_1\cdot\ell=g_2\cdot\ell=0\).  No displayed
+component vanishes identically, since otherwise a constant-norm field
+would take values in a fixed two-plane and be single-pair by
+Lemma~\ref{lem:planar}.  On a nonempty open set the two \(g_i\) are
+collinear.  Choosing a local unit vector \(e\in E\), the orthonormal pair
+has the form
+\[
+ G_1=\cos\theta\,X+\sin\theta\,e,\qquad
+ G_2=-\sin\theta\,X+\cos\theta\,e,
+\]
+with \(\sin\theta\cos\theta\ne0\) on a smaller open set.
+
+Let \(t\) be the shell of \(H\), and let \(\rho=|\nabla e|^2\).
+Differentiation gives
+\[
+ \nabla G_1:\nabla G_2
+ =\sin\theta\cos\theta(\rho-t).
+\]
+The eigenmap equations and \(G_1\cdot G_2=0\) give
+\(\nabla G_1:\nabla G_2=0\), hence \(\rho=t\).  Since a unit eigenmap on
+shell \(s_i\) satisfies \(|\nabla G_i|^2=s_i\),
+\[
+ s_1=|\nabla\theta|^2+t=s_2,
+\]
+contrary to distinct shells.
+\end{proof}
+
+\section{Exact finite certificates at nine and ten pairs}
+
+The certificate enumerates antipodal representatives on each shell.  Their
+counts are
+\[
+6,\ 24,\ 135,\ 360,\ 84,
+\]
+and the counts of two-pair supports are
+\[
+15,\ 276,\ 9045,\ 64620,\ 3486.
+\]
+For each support it stores \(\Delta(A)\), builds an inverted exact index
+from a difference key to supports containing it, and searches finite
+multipartite collision graphs.
+
+\begin{proposition}[nine-pair certificate]\label{prop:nine}
+Neither nine-pair multiplicity pattern
+\[
+ (2,2,2,2,1),\qquad(3,2,2,1,1)
+\]
+is realizable in six drivers on \(\mathcal S\).
+\end{proposition}
+
+\begin{proof}
+For \((2,2,2,2,1)\), every two-pair coefficient space has dimension four,
+so every pair of double supports must collide by
+Corollary~\ref{cor:orth}.  At least one double support must collide with
+the single support; otherwise all four coefficient spaces equal the fixed
+four-space perpendicular to the single plane and give a forbidden square
+frame.  The exact four-partite search, partitioned by the selected single
+shell and the nonempty set of single--double collisions, has counts
+\[
+ 0,\ 0,\ 0,\ 0,\ 0.
+\]
+
+For \((3,2,2,1,1)\), Lemma~\ref{lem:three} makes the three-pair
+coefficient space all of \(\R^6\).  It must therefore collide with both
+single supports and both double supports.  Exact dual-single enumeration
+has only
+\[
+\begin{array}{c|c|r}
+\text{single shells}&\text{triple shell}&\text{configurations}\\
+\hline
+32,441&2466&24\\
+33,441&2466&48\\
+441,2466&2467&48.
+\end{array}
+\]
+Every double field is nonorthogonal to exactly one single plane, by
+Lemma~\ref{lem:attach} and dimension.  The certificate tests all four
+assignments of the two remaining double shells to the two singles, requires
+each double to collide with the full-dimensional triple, and requires the
+two doubles to collide with one another.  All twelve assignment rows have
+zero survivors.
+\end{proof}
+
+\begin{proposition}[ten-pair exclusions]\label{prop:ten}
+The ten-pair patterns
+\[
+ (2,2,2,2,2),\qquad(3,2,2,2,1),\qquad(3,3,2,1,1)
+\]
+are not realizable in six drivers on \(\mathcal S\).
+\end{proposition}
+
+\begin{proof}
+For five two-pair fields, every pair of four-dimensional coefficient
+spaces requires a support collision.  The exact five-partite graph has no
+five-clique.
+
+For \((3,2,2,2,1)\), the full-dimensional three-pair field must collide
+with the single and all three doubles, while the three double supports must
+form a collision triangle.  The seven ordered single/triple roles have
+candidate counts
+\[
+132,\ 1596,\ 4296,\ 17184,\ 32220,\ 2952,\ 984,
+\]
+and each has zero survivors after all collision constraints.
+
+For \((3,3,2,1,1)\), each three-pair field must collide with both singles.
+The dual-single table in the proof of Proposition~\ref{prop:nine} admits
+at most one triple shell for each fixed pair of single shells.  The pattern
+requires two distinct triple shells.
+\end{proof}
+
+\section{The last ten-pair pattern}
+
+It remains to exclude \((4,2,2,1,1)\).  A four-pair field has coefficient
+dimension at least three: otherwise it would take values in a fixed real
+two-plane and be single-pair by Lemma~\ref{lem:planar}.  Consequently its
+support must collide with each two-pair support, since coefficient spaces
+of dimensions at least three and four cannot be orthogonal in \(\R^6\).
+It must also collide with at least one single support, since otherwise its
+coefficient space would lie in the two-dimensional common complement of
+the single planes.
+
+\begin{lemma}[energy polygon]\label{lem:polygon}
+Let \(G_1,\ldots,G_d:\T^n\to E\), where \(\dim E=d\), be a pointwise
+orthonormal frame in the fixed Euclidean space \(E\).  If
+\(-\Delta G_j=t_jG_j\), then
+\[
+ t_j\le\sum_{i\ne j}t_i\qquad(1\le j\le d).
+\]
+\end{lemma}
+
+\begin{proof}
+For each coordinate \(x_\alpha\), put
+\(\omega^\alpha_{ij}=G_i\cdot\partial_\alpha G_j\).
+Differentiating orthonormality makes \(\omega^\alpha\) skew.  Completeness
+of the frame gives
+\[
+ \partial_\alpha G_j=\sum_i\omega^\alpha_{ij}G_i.
+\]
+Set
+\[
+ w_{ij}=\int_{\T^n}\sum_\alpha(\omega^\alpha_{ij})^2\,dx
+ =w_{ji}\ge0.
+\]
+Integration by parts and \(|G_j|=1\) give
+\[
+ t_j=\int|\nabla G_j|^2=\sum_{i\ne j}w_{ij}.
+\]
+The sum \(\sum_{i\ne j}t_i\) contains every edge weight incident to \(j\)
+once and every edge among the other vertices twice, and is therefore at
+least \(t_j\).
+\end{proof}
+
+\begin{proposition}[four-pair certificate]\label{prop:four}
+The ten-pair pattern \((4,2,2,1,1)\) is not realizable in six drivers on
+\(\mathcal S\).
+\end{proposition}
+
+\begin{proof}
+Without a nonzero internal sum collision, the four coefficient planes of
+the four-pair field would be mutually orthogonal and require eight target
+dimensions.  The exact census therefore generates every four-line support
+containing two distinct decompositions of a common nonzero signed sum.
+The counts by shell are
+\[
+\begin{array}{c|rrrrr}
+\text{shell}&32&33&441&2466&2467\\
+\hline
+\text{supports}&3&54&2013&11409&393.
+\end{array}
+\]
+
+For each support the certificate imposes all necessary complete
+signed-difference collisions: each double attaches to one single, the
+doubles collide with one another, the four-pair support collides with both
+doubles, and it collides with at least one single.  Only three shell-role
+rows survive:
+\[
+\begin{array}{c|c|c|r}
+\text{four shell}&\text{single shells}&\text{double shells}&
+\text{labeled configurations}\\
+\hline
+33&32,2467&441,2466&2016\\
+441&32,2467&33,2466&1008\\
+2466&32,2467&33,441&1008.
+\end{array}
+\]
+In all \(4032\) configurations both doubles attach to the shell-32 single.
+
+The four-pair and double shells are all smaller than \(2467\), so none of
+their supports can collide with the shell-2467 single: a difference of two
+vectors on shell \(t<2467\) has length at most
+\(2\sqrt t<2\sqrt{2467}\).  Their coefficient spaces, and the shell-32
+single plane, lie in the fixed four-space perpendicular to the shell-2467
+single plane.  These four fields are pointwise orthonormal and have shells
+\[
+ 32,\quad33,\quad441,\quad2466.
+\]
+Lemma~\ref{lem:polygon} would require
+\[
+ 2466\le32+33+441=506,
+\]
+a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:multiwave} gives at most two single-pair fields, so
+fewer than eight total pairs are impossible.  Proposition~\ref{prop:eight}
+excludes eight, and Proposition~\ref{prop:nine} excludes nine.
+
+At total ten, the partitions consistent with at most two singles are
+\[
+ (4,2,2,1,1),\quad(3,3,2,1,1),\quad
+ (3,2,2,2,1),\quad(2,2,2,2,2).
+\]
+Proposition~\ref{prop:ten} excludes the last three.
+Proposition~\ref{prop:four} excludes the remaining pattern.
+\end{proof}
+
+\section{Reproducibility, limitations, and review status}
+
+The accompanying file \texttt{certificate.py} is self-contained and uses
+only integer tuple and set operations.  The file
+\texttt{verify\_difference\_exhaustive.py} independently compares the
+difference-set test with direct signed-sum multiplicities for all
+1,161,405 pairs consisting of a two-pair support on shell \(32\) and one
+on another shell.  It also passes 20,000 fixed-seed comparisons across all
+shell pairs.
+
+The certificate establishes infeasibility only when the necessary
+collision search has no survivors.  A nonzero survivor would not by itself
+construct a frame or solve the Gram equations.
+
+Six-driver supports with eleven or more pairs are open.  In
+particular, Theorem~\ref{thm:main} does not imply a driver lower bound
+\(M\ge7\).
+
+This manuscript and certificate are internally checked but not externally
+peer reviewed.  Two fresh independent reconstructions, a current
+primary-literature search, and explicit release authorization are required
+before publication.
+
+\end{document}
