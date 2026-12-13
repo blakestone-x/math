@@ -1,0 +1,5 @@
+# Independent internal synthesis audit
+
+**Pass**, exact theorem c520c2b2. I fetched all 15 linked dependencies at main 042046ba and checked their statements. Step one center marks would need two new diameter diagonals by the strict diagonal sum against the noncrossing opposite matching edge; step three is already diameter. For the induced matching, six diameter endpoints make the matching the entire graph (1706), seven endpoints are entirely excluded by 1687, and at eight or nine endpoints the seven possible mark counts are all covered. In particular 1718 is only used with at least eight endpoints and the two four-mark proofs together cover all separations of the two missing starts.
+
+The remaining isolate counts follow from 1533, 1557, 1586, the simple graph observation for five, and the triangle rows of the 1532 transcript. An independent parse of that exact transcript found zero positive three-isolate triangles and nine positive one- or two-isolate types. All nine match the printed edge lists. This is a necessary incidence list, not a geometric construction or an exclusion of the entire six-center case.
