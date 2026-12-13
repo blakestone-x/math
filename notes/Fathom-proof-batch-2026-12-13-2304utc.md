@@ -1,0 +1,3 @@
+# Fathom proof batch 2304
+
+This proves the weak-gap cut case for a six-vertex graph-diameter-four diameter tree plus a separate edge, at nineteen points and at least eleven hull vertices. Both internal leaf positions are covered. [Proof and exact scope](../Erdos-132-convex-lattice/n19-diameter-four-tree-edge-high-hull-weak-with-cuts-2304/theorem.md). An independent referee rebuilt all 29,724 layouts and both the opposition and ratio terminal contradictions. Combined with the public strict and no-cut proofs, the same graph type at H≥11 is covered across all stated gaps and cut counts. No general-order or lower-hull assertion is made.

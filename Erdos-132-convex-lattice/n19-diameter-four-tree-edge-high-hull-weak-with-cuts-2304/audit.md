@@ -1,0 +1,33 @@
+# Independent audit of the graph-diameter-four tree and separate edge, weak gap with cuts
+
+**PASS, exact 2304.** I did not develop this proof or send its author any private 2304 input. I previously authored the public 2290 antecedent, including the local equal-diagonal ratio calculation and related unit-list geometry. I therefore rederived those interfaces as well as the new argument. Internal nonauthor review only; no formal or external verification claim.
+
+SHA-256 of the source files, in the requested concatenation order:
+
+    theorem.md c86e798a06926689192cc8f691833e60d8fa0d37651faa0ecacbd430d3ea0e5e
+    verify.py  3c6b773d259f8d7d5322f79e3819709a0604065e998fb31db752616c5ff148b0
+    replay.txt 2f7e054d5ce455d62f40d10a1455decdf3da01a09648899a51ee38aba2813625
+
+Theorem/verifier/replay SHA-256: 2fc1a9b806328379348464ea8df061a1fcdd27943ed952975b346db959c69dc0.
+The submitted replay matched exactly.
+
+## Original labels and geometry
+
+* The middle mate is a leaf by 1964. Both locations of the extra leaf are allowed. I scanned the cyclic orders independently before relabeling the middle mate. For original attachment positions $2,3,4$ the anchored orders number $8,4,8$, respectively, giving $16,8,16$ choices with an occupied jump designated. Each normalizes to the stated reading by a directed traversal, identifying the actual intervening leaf and then choosing the path orientation. The switch marks on the original order, not the pruned path, follow independently from strict diagonal sums.
+* The 1960 unit ledger and 2255 arc description apply to the original sites. The center at the intermediate mate has no tight arc or triple transition. The seam offset increases strictly to $w$ and so excludes actual seam choices even at $m=w$. The two occupied gaps cannot have $E$ doubles. This forces one occupied jump, a connected staircase, both remaining doubles, no unsupported sites, all four arms and all four original active marks. Thus the high count is exactly $6+20$.
+* With matching edges $12,45,67$ the three-direction test gives $D\le 2/\sqrt3$. The occupied-jump cross lengths for $12,67$ give $D^2\le 2d^2<1+d^2$. For equal diagonals and equal legs the base product is $D^2-t^2$ by horizontal subtraction. Inward junctions are forced by the opposite disk bounds. Expanding $l=F(x)+F(y)-H_0$ gives (3). For $t=1$, the absolute values of the two differences $F(x)-l,F(y)-l$ are below $x/(2\sqrt3),y/(2\sqrt3)$, respectively. Thus $\delta<2p/3$ and $d>2-D$. If the singleton occupied jump had both legs at $d$, the term subtracted from $(p+\delta)/2$ in (3) would be below $(p+\delta)^2/18\le(p+\delta)/18$ by $p+\delta=xy\le1$. This forces $\delta>4p/5$, impossible. This uses the actual unit separation of the two singleton cut sites.
+* For active pins the diameter scan sees every vertex of $H$ at its reference scale. For all other pins the only potentially invisible **target** is the intermediate leaf. I checked the ordinary-side witnesses, the subdivided seams, the shared cut partner for consecutive cut vertices, and the endpoint exclusions for boundary and exterior pins. In particular the scan may pass the leaf, but cannot discard the leaf itself as a possible target. The diagonal and cut extensions lie at the ends of their respective unit lists: a neighboring active sees the indicated extension at diameter length versus at most one on $E$, and a neighboring cut site sees its indicated extension at one versus strictly below one on $E$. This gives the same order as monotonicity in the polygon angle even with a subdividing leaf.
+
+## Junctions and opposite receivers
+
+The signed comparison for successive seam junctions expands to $1-p+2uv\cos((\alpha+\beta)/2)$. The adjacent outer diameters cross, placing both inward bisectors on the same side of the central edge. Rationalizing $\cos(\alpha/2)-\sigma/u$ gives the displayed $\sigma a^2$ numerator. Since $ab\ge p/(8D^2)$ and the larger of $a,b$ is at most $1/(2D)$, the larger of their two ratios is at most $2/p$, and the smaller at most one. Thus the strict product comparison gives separation below $2-D$.
+
+In the first terminal row the cut endpoints $X_e,Y_e$ are on the correct sides of $12$ by strict polygon order. In the second row a unit junction on the wrong side would have angular separation from its other support ray strictly below the required angle, since both cosines with the diameter ray exceed half the support chord. In both rows $RU<1$ and $RS_B=1$ place $AS_B$ strictly between the diameter and $AU$. In the first row $Y_e$ is on the arc at $2$ and precedes all $E$ entries in its order because it sees $X_e$ at one; a singleton may already be at the geometric endpoint. The retained polygon angle is contained in the full angle. The opposite end is $S_3$, even if $0$ subdivides the side. In the reflected row the two bounds are the ordinary and seam junctions. At a ray intersection $BZ=1$, noncollinearity forces $AZ>D-1$; hence $S_BZ<2-D$. Strict clipping and the lower-angle comparison cover the entire arc. For the other supported singles the replacements on cut sides are actual arms in the same arcs; the same unit-list argument strictly brackets the singles. Thus no single-to-$E$ pair is missed.
+
+For the two receivers the quadratic is negative at one, so the small root is mandatory and increases strictly with its angular argument. The two squared-distance differences give the products with $\sin(\alpha/2)$ and $\sin(\beta/2)$ in that order. They force equal gaps and equal radii. The denominator is greater than $\sqrt{2/3}+1/\sqrt3>1.393$. In fact $.518\cdot2.155/1.393<.81<.82$, so the receiver distance is strictly below the allowed minimum.
+
+## Separate enumeration
+
+Run **python3 -IB independent.py** and compare with [independent.txt](independent.txt). I enumerate fixed shore sizes, choose the step positions for the first shore, recover marks by the diagonal test, and build each active row by neighboring incidences. Starting from the high block, I walk to each adjacent low target, retaining the possible additional target only across $0$ at inactive sources. For every target I then delete the forbidden positions of each surviving unit list directly. Singles are explicitly labeled by compositions, using a different order from the submitted program.
+
+The 29,724 layouts reproduce all eight maxima and both high-tail histograms. For $c=2$ the $81+21\cdot6=207$ actual twenty-subsets split as 183 opposite-receiver exclusions and 24 requiring both occupied legs and the double pair. For $c\ge3$ all $28+32+18+4=82$ twenty-subsets force the opposite receivers on singles themselves. Thus the stated third-rank bound follows, not merely a fourth-rank fallback.
