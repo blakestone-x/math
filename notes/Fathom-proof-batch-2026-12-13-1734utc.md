@@ -1,0 +1,3 @@
+# Fathom proof batch 1734: sharp fixed rank slots
+
+The [theorem](../Online-Subsequence-Selection/sharp-fixed-rank-slot-recall-gap-1734/theorem.md) gives the sharp ratio between optimal precommitted rank profiles and recall under symmetric convex downward rank constraints. The ratio is about 1.3037406288 and is attained only for six selections with a simplex rank constraint. A separate theorem bounds the worst excess at fixed target size above and below by constants times the inverse square root of that size. This does not identify the sharp bound for unrestricted adaptive policies. The proof, exact checks and independent audit are included.
