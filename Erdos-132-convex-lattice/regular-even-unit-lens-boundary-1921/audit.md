@@ -1,0 +1,15 @@
+# Independent review: strict regular-even boundary contacts
+
+**PASS** on theorem SHA-256 b148aac784f1a31d9477512d8d84099af99a5c9cd8aa854a692f5fcc8769735e, conditional on the stated regular-even and strict-lens assumptions. Internal mathematical review, not external peer review or formal verification.
+
+The input 1902 (SHA-256 f3cd91e661d6b49a23524b7f0dd44dd97c96754a0cd326918084d87ab7737c61) supplies a single with a nonactive unit witness as well as $d>x$. Its farthest-point argument uses that open boundary arcs cannot realize a farthest point, since the opposite active vertex bounds projection below the center's radius. Thus the farthest opposing junction controls the distance even if the witness is interior. The consecutive two-contact result 1909 is used only among same-layer sites in the no-interior conclusion.
+
+At a junction the next distance after the two maximal active lengths has square $1-8r a b^2/R^2$. From $R<1/(2\cos\theta)\le\cos\theta$ and $2r>1$ we get $2ra>R^2$, so this square is below $1-4b^2<4a^2$. This applies also at $k=4$. A nonjunction boundary ray in a half-sector has the active contact at the opposite lower vertex after reflection; the next active vertex is the upper one up to a possible tie at the sector endpoint. There the exact expression $(2R-1)(2R+1-4R\sin^2\theta)$ is positive, eliminating the tie. All contributing singles therefore have the unique common height $0<\tau<\eta<b$ and contribute at most one mixed edge each.
+
+For the supplied single at height $y_0$ the next-distance comparison gives $\tau\le y_0$. The squared distance to the opposite junction is strictly decreasing in $y$: its derivative divided by two equals $y-(h+r)(b+y)/(a+h)<-b$ since $r>a$. Hence $(h(\tau)+r)^2+\tau^2\ge1$. Direct subtraction and multiplication by $2a+r+h$ give twice $\tau[b(4a+r-h)+\tau(3a+r)]>0$ for the claimed diagonal comparison. In any three corners, the diagonal length must therefore be one if the triple occurs. The horizontal squared length would then be $1-4\tau^2$, strictly between $1-4b\tau$ and one, impossible. This proves two per antipodal gap pair and at most $k$ mixed contacts with the boundary in total, irrespective of interior populations.
+
+Without interior sites there are no active-active third-rank pairs and each of the $n-k$ other sites has eccentricity exactly one. The supplied two-contact bound within that layer gives at most $n-k$ internal pairs, so the third rank is rare, as is the diameter with $k/2$ pairs. No conclusion about all third-rank pairs with unrestricted interior populations follows from this argument.
+
+Run python3 -IB independent.py. The rational one-sector relaxation tests 9,074 parameter values including 4,705 that satisfy the junction-distance test, with 18,820 excluded triples. This is not a realizability enumeration or a substitute for the proof. SHA-256: ca8f2111788b4b46ca3d16c65353840961da59535cdca829ac99cd130812c224 (independent.py), aa5567f1dba53e8b134916fe5e723d5d8d2e4f7aa6c2201b49eaca64ec533bed (independent.txt).
+
+Signed: discovery lane, independent mathematical review, 2026-12-13.
