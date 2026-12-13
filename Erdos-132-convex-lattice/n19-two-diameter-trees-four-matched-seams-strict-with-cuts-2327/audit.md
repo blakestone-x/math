@@ -1,0 +1,30 @@
+# Independent review, 2327
+
+FINAL PASS, exact bytes cited below. Signed: left_0652, not a contributor to 2327. Earlier authorship of the public 2106 precursor and audit of public 2221 disclosed. Scope as stated only: n=19, two nontrivial diameter trees, a≥9, at least one cut, m<w and one of the four specified retained vertex-size profiles, with the bare and H=11 restrictions where stated. No conclusion on all strict-gap cases or all orders.
+
+- theorem.md 3d5261f600f80cccc5b2962aee38f34b199cafdcebd6a8430144dd72be403a85
+- verify.py 677be000acdb7728f7f37c605595832450d1df709cad0ac40bf712fa44eb596f
+- replay.txt 18f6cb74019e8ac869061be29038b5ef768da35ba0fbeb6f4f220f0e548655fe
+- sorted payload bf201fb6d5b3ad23ceace41cc4748b27456ef222172980f55bbd0e1996d67a7b
+
+Python -IB exact replay matched. In addition the independent script reconstructs the count from separate numbers of matched doubles and singles, without filtering by (4)–(7), and checks all residual matched-index sets.
+
+## Geometry
+
+For four successive path vertices the two disjoint end edges are diagonals; thus both outer vertices lie on the same side of the line of the central edge. This is the same signed turning convention for both triples (cyclically permute the first triple to put the middle edge first). A turn π−θ corresponds to unit-step factor −exp(−iθ); the sum of three such diameter vectors has norm D(2cos θ−1) since θ<π/3. Hence one unit chord gives z²=D(D−1) and all three-step chords are unit. The radial circle centered at that rotation's fixed point has radius D/(2 cos(θ/2)); a two-step chord is z and a four-step chord is 2z cos θ. Opposite neighbors average to −cos θ times the pivot position. The far circle intersection exceeds D and the near one shortens that vector by m, not by a signed negative offset: D>1 and m<2(D−1)/√3<ρ. Thus γ=1−m/ρ and M_h²=m²+γ s_h² with M_1=1. No orientation or convex-order assumption on the new sites is needed.
+
+The guards γ>3/4, cos θ>53/56 and 2z<3/4 follow at D<28/25 from σ/D<3/28, 3/(7√3)<1/4 and 4Dσ<9/16. All seven allowable index sets have a pivot of eccentricity at least four and a matched pair each of differences 1 and 3. Positivity of γ gives m<M₂; (1−γ)z²=2mσ cos(θ/2)>m² proves M₂<z and M₄<s₄. Also 4γcos² θ>1 gives z<M₄. Then s₄<3/4<γ<γD by the guards and D>1. Finally M₃²−(γD)²=(1+γ)m²>0 via γD²=1−m², and M₁²−M₃²=γp>0. This accounts for all eight distinct subunits, including the actual minimum. Thus ≥7 labels remain after excluding m,1,D, and floor((171−7−20−20)/7)=17.
+
+## Transfer
+
+Two occupied shores at a jump do not need to be singleton. The original 1960 ledger gives ≤R−d−2r active units, ≤4r arms and ≤c−r cuts. Each run of same-coordinate steps contributes its length minus one repetitions, exactly the degree excess two at that pivot and exactly the intermediate leaves omitted, so no lost mark is silently restored. The two end edges of P5 or longer are induced; with the other tree's edge this gives D≤2/√3. For P6 or longer, the three disjoint edges therein and one other give at least two cross-component projective gaps, and same-component gaps cost at least 2 arccos((1+1/D)/2). At D=28/25 the sum of the two half-gap lower angles has cosine (1325−√(159·327))/1568<.7. Hence 7m<1 in those cases.
+
+With a cut, 1030 supplies the degree bound for E; 2106 §1 is used only for the no-common-mate and one-nonleaf bounds (D<5/4, forest), not with sibling separation presupposed. Active minimum pairs therefore lie along sibling lists, at most u+e. 2221 mixed (a) applies to the original set with two components, D≤2/√3 and strict m<w. The matching misses every cut endpoint since each has an inactive support. Matched doubles occupy different pivots. Strict interior fan mates cannot be unit supports since a unit disk containing the extreme spokes' ends contains every intervening point of the radius-D arc strictly. The near and far intersection argument gives the strictly increasing span relation (8). The B minimum graph is a union of paths as b≤10; k=1 contradicts a cut for b≤8 at the long scales. For i≤3 the internal edge count minus minimum cover size is positive only for the triangle. Substituting q=b−c−v in (6) and v≥1+u+i+d−r−R+4 yields (7) with all the stated equality requirements.
+
+My independent direct count finds the identical five rows. At (5,2), u≥2 and i≤2 contradict (7). At (5,3), H=11 itself implies a=9,c=2 and r=1 by strict exposure, no invocation of the H≥12 theorem. Now all pivots have matched doubles and ε=2. If the long tree bears the extra leaf the small star's span is m, impossible at the equal span P₁P₃>w. If the star bears the extra leaf, both its gaps are m, so z≤2m. The identity D²−P₀P₃²=2(P₀−P₂)·(P₃−P₁)≤2z²≤8m²<p is incompatible with P₀P₃≤1. The strict last comparison follows from m<p/√3≤1/(3√3)<√3/8. This handles both H=11 rows independently.
+
+For the bare P7 case i=3,b=7,k=2,v=0,j=4 or 5. At j=4 the full active budget forces all four ordinary switch chords unit; the three-step formula strictly decreases in either incident angle because x+y/2<π/2. Thus angles alternate, and four matches necessarily meet both parities and equalize them. At j=5 at most one switch can be lost, with every span already matched. The P6 residue is i=3,u=1,k=2,ε=1,j=5,v=1 with all four pivots matched. The sibling forces the inserted leaf onto an end pivot, leaving the central consecutive switch through P₂,P₃ untouched. The unit budget forces the P₁P₄ mark on the original cells. Thus the lemma applies in each long case.
+
+## Separate observation, not used to certify the author's argument
+
+In the final two long rows the derived regular turns give an even shorter ending. Each pair of matched images has distance at least γz, because the pivot gaps range from 1 to 4. Here γ=(1−m²)/D²>.78 and γz/m>.78√(3D/(4(D−1)))>2. Thus matched images on a B-path must be at least three steps apart. Four such images on k=2 paths require b≥3·4−2·2=8, impossible for b=7. This additional observation is not part of the frozen packet or needed for PASS.
