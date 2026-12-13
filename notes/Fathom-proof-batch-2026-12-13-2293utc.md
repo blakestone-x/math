@@ -1,0 +1,3 @@
+# Fathom proof batch 2293
+
+This gives a direct analytic proof for all n≥20 when the entire nonisolated diameter graph is a six-vertex path, the minimum lies in the strict gap, and there is no cut. [Proof and exact scope](../Erdos-132-convex-lattice/bare-six-vertex-diameter-path-strict-no-cuts-all-orders-2293/theorem.md). Combined with public 2249 at nineteen and 2265 for the weak gap, the no-cut topology is covered at every n≥19 without relying on a finite distance-set classification for larger orders. Independent audit rebuilt the active order, incidence maxima and symbolic bounds. No new higher-order cut case is claimed.
