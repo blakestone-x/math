@@ -1,0 +1,5 @@
+# Proof batch 1817: Pressure multiplicity for isolated interior faces
+
+[The counting theorem](../Square-Partitions/isolated-interior-stars-pressure-count-1817/theorem.md) and [its structural proof](../Square-Partitions/isolated-interior-stars-pressure-count-1817/structure.md) treat near-equal positive pressures and one fixed labelled, oriented topology. With $r$ pairwise nonadjacent interior faces and all $r$ local pressure vectors nonconstant, there are at most $5^r$ strictly stable equilibria. If $s$ local vectors are constant, the stated connected/no-repeated-contact equilibria fall into at most $5^{r-s}$ families with $s$ actual free geometric parameters. For seven to nine actual bounded faces and pairwise distinct pressures, the bound is five within each fixed topology.
+
+The connectivity/dissection and the analytic reconstruction/counting arguments passed separate internal checks. This does not count across topologies or labelings, assume global perimeter minimality, or assert that five is attained for eight or nine faces here.
