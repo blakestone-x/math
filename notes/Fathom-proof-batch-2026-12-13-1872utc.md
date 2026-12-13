@@ -1,0 +1,5 @@
+# Proof batch 1872: The simultaneous multiplicity limit is 9/7
+
+[The upper bound and proof](../Erdos-132-convex-lattice/joint-shortest-second-longest-multiplicities-1872/theorem.md) show that 4N+3M≤9n+O(√n) for all planar point sets, where N counts pairs at the second-largest distinct distance and M at the smallest. The [matching construction](../Erdos-132-convex-lattice/simultaneous-shortest-second-longest-nine-sevenths-1863/theorem.md) gives a lower bound of 9n/7−O(√n) for min(N,M). Together they establish the exact limiting ratio 9/7 for [Clemen, Dumitrescu and Liu’s Problem 1.6](https://link.springer.com/content/pdf/10.1007/s10474-025-01562-y.pdf#page=3).
+
+The key upper-bound step pays for additional shortest pairs using a deficit in the multiplicity of the second-largest distance. It combines a geometric argument with the cyclic order of diameter endpoints. Both the main proof and the contact-count lemma received independent internal review; the finite checks are supporting diagnostics, not the proof. No claim is made about the exact finite optimum, historical priority, or a solution to Erdős #132.
