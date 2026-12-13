@@ -1,0 +1,12 @@
+from fractions import Fraction as F
+def r(t):return F(str(t))
+assert r(.916)**2-r(.25)>r(.767)**2 and r(.916)**2>r(.839)
+assert (r(.172)+F(2,3))/(4*r(.767))<r(.274)
+assert 1-r(.274)**2>r(.96)**2 and F(3,2)/r(.96)<r(1.563)
+assert r(1.732)**2<3 and r(.933)>r(.965)**2 and r(1.563)*r(.172)<r(.269)
+assert 1+(1-r(.269)**2/r(.839))/r(1.084)>r(1.84)
+assert r(.965)*r(1.84)/(2*r(1.563)*r(2.084))>r(.272)
+assert r(.744)**2>2*r(.172) and r(1.084)/(2*r(.916))<r(.6)
+assert 1/r(.172)>1/r(.8)
+assert r(1.732)-r(.084)>r(2.084)/r(1.732)
+print('2029 rational angle and bisection margins PASS')
