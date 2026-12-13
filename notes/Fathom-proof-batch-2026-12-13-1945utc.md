@@ -1,0 +1,5 @@
+# Proof batch 1945: All weak limits at the 9/8 relative-gap optimum
+
+The [classification](../Erdos-132-convex-lattice/near-nine-eighths-weak-limit-classification-1945/theorem.md), [construction](../Erdos-132-convex-lattice/near-nine-eighths-weak-limit-classification-1945/construction.md) and [independent audit](../Erdos-132-convex-lattice/near-nine-eighths-weak-limit-classification-1945/audit.md) determine the joint limits of the scaled minimum separation and the three empirical point populations. A constant-width body controls the angular packing of the two supported populations. The remaining population can have arbitrary supported limit under o(n) deficit, but at square-root deficit it must be atomic with summable square roots of the masses. The converse realizes every allowed datum at the stated scale on all sufficiently large cardinalities; the square-root deficit constant can depend on the datum.
+
+This is a weak-limit classification in the near-9/8 relative-gap regime, not an assertion about general planar sets or unrestricted 9/7 near-extremizers.
