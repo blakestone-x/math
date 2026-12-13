@@ -1,5 +1,11 @@
 # Proof fleet scoreboard
 
+## [Seven real coordinates for the five-shell heat frame · 13 December 2026](notes/Seven-driver-lower-2026-12-13.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Minimum real driver rank at \(B=100\)](stochastic-wall-transport/sharp/driver-support/seven-driver-lower/README.md) | Every pointwise orthonormal pure-shell frame on \(32,33,441,2466,2467\) in \(\mathbb T^3\) has \(M\ge7\). | Two independent reconstructions, hostile review and exact lattice replay. No support-size bound. Seven-driver existence, external review and formalization remain open. |
+
 ## [Sharp onset, 41 stages and a unique local quadratic · 13 December 2026](notes/Big-Math-Research-2026-12-13-18.md)
 
 | Question | Answer in the draft | Verification and scope |

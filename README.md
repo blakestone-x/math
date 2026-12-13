@@ -1,5 +1,9 @@
 # Math proofs
 
+### 13 December 2026 · [Seven real coordinates are necessary for the certified five-shell frame](notes/Seven-driver-lower-2026-12-13.md)
+
+**Unrestricted driver-rank theorem in its exact scope.** Every pointwise orthonormal real eigenframe on the five squared frequencies \(32,33,441,2466,2467\) of \(\mathbb T^3\) requires at least seven real coordinates. The proof has no Fourier-support-size bound and closes the larger-support gap left by the total-support enumerations. Its cofactor-completion theorem, exact lattice replay, independent reconstruction and hostile review are public. Seven-driver existence is not proved; ten suffice. Applying the result to heat transport inherits the certified \(B=100\) optimizer-to-eigenframe reduction. All review is internal; external specialist review, formal verification and priority confirmation remain pending.
+
 ### 13 December 2026 · [Hermite continuation, reciprocal sewing correction and final total-twelve rank role](notes/Heat-proof-audits-2026-12-13.md)
 
 **Two theorem-level results in their exact scopes and one proof correction.** The universal Hermite-complementarity theorem now supplies the continuum step behind the coefficient-two heat certificate, including singular wall cells and negative-mass branches. The final enumerated total-support-12 rank-six five-shell role is impossible, so every total-support-12 role has been excluded; larger support patterns remain open. A private (L^1)-only reciprocal-sewing lemma is false, but the public correction-limit conclusion survives conditionally through the stronger simultaneous (L^\infty+L^1) run-8 construction. The heat enclosure remains (-2.529060670<c_*<-2.445), conditional on the repaired existence and physical-identification chain. All reviews are internal; external specialist review, formal verification and priority confirmation remain pending.

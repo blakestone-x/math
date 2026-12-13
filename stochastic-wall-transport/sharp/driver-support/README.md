@@ -1,4 +1,10 @@
-# Six-driver Fourier-support obstruction
+# Seven-driver lower bound and Fourier-support history
+
+## Unrestricted rank theorem
+
+The [seven-coordinate theorem](seven-driver-lower/README.md) proves that every pointwise orthonormal real eigenframe on shells \(32,33,441,2466,2467\) of \(\mathbb T^3\) has target dimension at least seven. It has no Fourier-support-size assumption. The proof uses cofactor completion, a midpoint restriction on the second-largest shell, exact spacing of the signed permutations of \((0,21,45)\), and a coefficient-space dimension obstruction. Two independent reconstructions and a hostile objection review passed.
+
+This supersedes the open larger-support status recorded by the historical finite enumerations below. It does not prove that seven coordinates suffice, and its heat-transport application separately inherits the certified optimizer-to-eigenframe reduction.
 
 ## Completion of the enumerated total-support-12 cases
 
