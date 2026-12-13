@@ -1,0 +1,3 @@
+# Fathom proof batch 2291
+
+This strengthens the local three-diameter and three-junction obstruction: six auxiliary sites suffice instead of seven, and they need not be mutually below unit distance. Their required distances to the measured sites and the common low-distance palette remain in force. [Local theorem, exact replay, and separate application](../Erdos-132-convex-lattice/six-auxiliary-sites-three-diameter-full-legs-and-weak-no-cut-forests-2291/theorem.md). The independent referee checked the three changed threshold tests, cold-replayed all modes, and rebuilt the no-cut forest bookkeeping. The forest application gives necessary configurations for a counterexample, not a rarity theorem.
