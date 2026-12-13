@@ -1,5 +1,7 @@
 # Infinitely many fixed points in Shannon’s A369303
 
+**[The leading-8 alternative stabilizes](stabilization/README.md).** Sparse and dense leading-8 blocks cannot switch infinitely often. Every fixed seed list has the same eventual bit, so the cluster interval is eventually either $[1/81,1/9]$ or $[1/36,2/9]$. Which one remains open.
+
 **[The natural density does not exist](density/README.md).** If $A(N)$ counts fixed indices, then $\liminf A(N)/N\le1/36$, $\limsup A(N)/N\ge1/9$, and the oscillation is at least $8/81$. The proof classifies all sufficiently large decimal blocks up to a leading-8 alternative.
 
 **12 December 2026 · AI-assisted proof proposal for external review**

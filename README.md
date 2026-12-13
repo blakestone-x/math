@@ -2,6 +2,16 @@
 
 [Research scoreboard and proof manuscripts](SCOREBOARD.md) · [Next proof targets](RESEARCH_PLAN.md)
 
+### 12 December 2026 · [Three complete answers and three sharp advances](notes/Big-Math-Research-2026-12-12-10.md)
+
+**Three complete answers in their stated scope.** The [eighth greedy term](Greedy-Bh/eighth/cutoff/README.md) is now determined at every order, with the last formula exception at $h=4{,}123$ and every decrease classified. A proposed proof gives a positive answer to [Shankar Conjecture 9.3](Shankar-lattice-words/log-concavity/complete/README.md) for every row. The [transcendental derangement series](Derangement-limits/transcendental/d-finite/README.md) is D-finite and is minimally a three-variable rational diagonal.
+
+- [A369303](A369303/stabilization/README.md): its leading-8 behavior eventually stabilizes to the same seed-independent bit, though the bit remains unknown.
+- [Tree transmission ties](Tree-transmission/ties/README.md): only orders 27 and 86 through $2^{4096}$; the full tie set has zero-power growth.
+- [Erdős #614 at $k=13$](Erdos-614-fifteen-vertices/prefix-pairs/README.md): the negative $n^{14/15}$ correction improves by a factor $4(4/15)^{2/3}$.
+
+Six Astra/xhigh referee packages reproduced the checks. The Shankar referee caught an off-by-one conversion in the first draft; the corrected all-row proof and both independent row reconstructions passed. External specialist review, formal verification and priority confirmation remain pending.
+
 ### 12 December 2026 · [Four complete answers and two quantitative advances](notes/Big-Math-Research-2026-12-12-09.md)
 
 **Four complete answers in their stated scope.** The [eventual eighth greedy term](Greedy-Bh/eighth/tail/README.md) has least quasipolynomial period 600 and decreases with density $61/300$. The [first tree outside the path and unit-arm tripods](Tree-transmission/outside/README.md) is exactly classified for every order. [A369303](A369303/density/README.md) has no natural fixed-point density. A [proper finitely based permutation class](Derangement-limits/transcendental/README.md) with a rational counting series has a transcendental derangement limit.

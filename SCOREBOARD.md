@@ -2,6 +2,17 @@
 
 The six scoreboard releases contain **56 manuscripts**. The sixth adds two papers and seven pages. The first three releases recorded 47 manuscripts across a snapshot of 133 research projects. [Open review](https://github.com/blakestone-x/math/pull/1) · [Research queue](RESEARCH_PLAN.md)
 
+## [All orders, all rows and a rational diagonal · 12 December 2026](notes/Big-Math-Research-2026-12-12-10.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Greedy $B_h$ eighth term](Greedy-Bh/eighth/cutoff/README.md) | Complete all-order formula; final value exception 4,123; all decreases are 16 explicit rays. | 35-batch finite bridge, 2.08 billion exact boxes and independent boundary recursion. |
+| [Shankar Conjecture 9.3](Shankar-lattice-words/log-concavity/complete/README.md) | Strict ordinary log-concavity for every row and every interior index. | 285 complete rows, 586 edge rows and independent interval/Newton audits. Normalized strengthening remains open. |
+| [Derangement-series D-finiteness](Derangement-limits/transcendental/d-finite/README.md) | Transcendental D-finite; minimally a three-variable rational diagonal. | Explicit decorated automata and independent counts through length 16. |
+| [A369303 leading-8 blocks](A369303/stabilization/README.md) | The sparse/dense choice eventually stabilizes and is seed-independent. | Partial theorem. The eventual bit is not determined. |
+| [Centered-tree ties](Tree-transmission/ties/README.md) | Only 27 and 86 through $2^{4096}$; $O_\varepsilon(N^\varepsilon)$ possible ties through $N$. | Partial theorem; later ties remain possible. Three exact sieves agree. |
+| [Erdős #614, $k=13$](Erdos-614-fifteen-vertices/prefix-pairs/README.md) | Improves the negative $n^{14/15}$ coefficient by $4(4/15)^{2/3}$. | Partial theorem. Linear coefficient interval remains $[2/5,11/20]$. |
+
 ## [Eventual formulas, exact classifications and density failure · 12 December 2026](notes/Big-Math-Research-2026-12-12-09.md)
 
 | Question | Answer in the draft | Verification and scope |

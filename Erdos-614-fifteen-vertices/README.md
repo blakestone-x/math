@@ -4,7 +4,9 @@
 
 [Six-page manuscript](proof.pdf) · [Editable LaTeX](proof.tex) · [Checks](check.py) · [Expected output](verification.txt) · [Earlier nine-vertex case](../Erdos-614-nine-vertices/README.md)
 
-**[Sublinear incidence saving](incidence-saving/README.md).** The latest follow-up proves
+**[Paired-prefix improvement](prefix-pairs/README.md).** The latest follow-up multiplies the negative $n^{14/15}$ term by $4(4/15)^{2/3}=1.65719\ldots$. A projective-plane family shows why one prefix alone cannot improve the linear coefficient.
+
+**[Sublinear incidence saving](incidence-saving/README.md).** The earlier follow-up proves
 \[
 g(n)\le(n/2)^{6/5}+\frac{11}{20}n-\frac{2^{1/15}}{10}n^{14/15}+O(n^{13/15}).
 \]

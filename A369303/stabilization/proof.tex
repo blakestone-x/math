@@ -1,0 +1,225 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,fancyhdr,xcolor,booktabs}
+\usepackage[margin=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Stabilization of the decimal boundaries of A369303}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace OEIS A369303}
+\fancyhead[R]{\color{ink}\small 12 December 2026}
+\fancyfoot[L]{\color{ink}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{4pt}}
+\newcommand{\lead}{\operatorname{lead}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Hh}{\mathcal H}
+\raggedbottom
+\begin{document}
+\titleline{The leading-8 blocks of A369303 stabilize}
+Scott R. Shannon's \href{https://oeis.org/A369303}{A369303} starts with
+$1,2$. More generally take a fixed finite list of $s\ge2$ distinct positive
+seeds. At step $n>s$, request the decimal expansion of
+\[
+            10\big(a(n-2)\bmod10\big)+\lead(a(n-1)),
+\]
+where $\lead$ means the first decimal digit. Take the least unused positive
+integer containing the request as a consecutive string. The
+\href{https://oeis.org/A367360}{comma transform} drops an initial zero.
+Let $A(N)=\#\{n\le N:a(n)=n\}$, $T=10^k$ and $\lambda=(9+\sqrt{117})/2$.
+
+\sub{Theorem. There is one eventual choice for all seeds}
+There is a single $e\in\{0,1\}$, independent of the seed list, such that
+for every such list and all sufficiently large $k$, the fixed indices
+in $[T,10T)$ differ from
+\[
+                        [(9-e)T,10T)
+\]
+in $O(\lambda^k)$ positions in symmetric difference. In particular
+\textbf{infinitely many switches are impossible}. The set of subsequential
+limits of $A(N)/N$ is one of exactly two candidates,
+\[
+                 [1/81,1/9]\quad\text{or}\quad [1/36,2/9].
+\]
+We do not determine which candidate occurs. We give a finite prescription
+for the bit, but the proved window size is very large.
+
+\sub{What has to stabilize}
+A \emph{record} exceeds all previous outputs. A \emph{hole} is an unused
+positive integer below the current record. At a record in $[dT,(d+1)T)$
+with no hole containing $d$, all holes lie below $dT$. Each subsequent
+request ends in $d$ until the next boundary is crossed, since the earlier
+holes cannot answer it. In particular those holes persist unchanged
+throughout this part of the block.
+
+We prove the stronger conclusion that the entire set of these earlier
+holes stabilizes, described by offsets from $T,2T,\ldots,dT$. Comparing
+two decades requires matching \emph{all} eligible holes as well as
+the last two terms. We first localize the records and then match two
+histories at a common offset.
+
+\sub{Dependencies}
+The \href{https://github.com/blakestone-x/math/blob/main/A369303/density/proof.tex}{density proof}
+gives the two possible block shapes separately at each scale, via an
+obstruction below $T$ and estimates on regular runs. We use those estimates
+on the final page. The stabilization argument on pages two and three is
+independent of the obstruction and of all finite experiments.
+
+\newpage
+\titleline{A local count in record values}
+A step is \emph{regular} if its output equals the preceding maximum plus
+one. A value $v$ is \emph{clean for $d$} if it appears as a record leading
+with $d$, the last two outputs there are $v-1,v$, and no hole contains
+$d$. This fixes all the history we need except for the set of remaining
+holes. A later regular request for $d$ clears all smaller eligible values.
+
+\sub{Lemma 1. A uniform estimate}
+Call a number universal if it contains every possible request. Let $F_j$
+bound the number of nonuniversal values in any interval of at most $10^j$
+successive positive integers. We can use
+\[
+ F_j=90\cdot10^j(99/100)^{\lfloor j/2\rfloor},\qquad
+ E_j=23F_j+11\le10^{-6}10^j\quad(j\ge5000).
+\]
+Indeed the $j$-digit suffixes, padded if necessary, are distinct. For any
+of the 90 requests, disjoint pairs of positions each forbid at least one
+of 100 choices when the suffix avoids the request. Padding does not
+create a request. The estimate follows from $(99/100)^{2500}\le \exp(-25)$.
+
+Start just after a maximum $R$ with $H$ holes. In any subinterval of
+$(R,R+10^j]$ consisting of values leading with $d$, at most $11H+E_j$
+values fail to be clean for $d$. Indeed the maximum tends to infinity
+by distinctness. Up to the first record above the subinterval, every
+skipped value up to its right end is nonuniversal by minimality. At most
+$F_j$ such values are skipped and at most $H+F_j$ holes can be filled
+before that exit. The records inside the subinterval therefore split into
+at most $1+H+2F_j$ runs consecutive both in time and in value. A break
+requires a skip or a fill. In any twelve consecutive outputs of a run,
+one of the first ten ends in zero, forcing a single-$d$ request two steps
+later. Its record leaves no hole containing $d$. Thus only the first
+eleven values of each run can fail cleanliness. The bound follows.
+
+If $R$ itself is a clean record inside one leading block and we count
+only up to that block's end, we may use $H=0$ because all initial holes are
+inaccessible by the induction on page one. Subsequent skips in that
+block are still counted. The lemma also applies to a trial initialized
+with specified previous outputs and specified holes below its maximum.
+
+\sub{Lemma 2. Descent to a fixed window}
+Fix $m\ge5000$, $L=10^m$, $c=10^{-4}$. Suppose a clean record $R$ in a
+leading block precedes its right endpoint $B$ by at least $0.3L$.
+Then all but at most $10^{-5}L$ of the offsets
+\[
+                   cL\le w\le2cL
+\]
+give clean records $B-w$. Choose the largest $j$ with $0.3\cdot10^j\le B-R$.
+Then $j\ge m$ and $B-R<3\cdot10^j$. Lemma 1 with exponent $j+1$ misses
+at most $10^{-5}10^j$ positions in the analogous interval of offsets at
+scale $10^j$. Choose any clean one. At the next smaller scale the whole
+target interval is later, within $10^j$ places, so the same estimate
+holds there. Repeat down to $m$. Two such histories, even at different
+endpoints, therefore share a clean offset by counting.
+
+\newpage
+\titleline{Matching the whole boundary transition}
+Take $k\ge m+3$ so large that the seed maximum is below $T/10$ and
+$11H_s\le10^{-6}T$ for the initial hole count $H_s$. Put $U=T/10$.
+In each $[(d+0.95)U,(d+0.96)U)$, $1\le d\le9$, Lemma 1 from the seed
+with exponent $k$ provides a clean record. After the first eight, any
+unused positive integer below $9U$ starts with 9 or lies so late in
+its leading block that its second digit is 9. Indeed a missing number
+starting with $d<9$ must exceed the clean record for $d$, excluding all
+shorter lengths. Thus the clean 9 record has no holes at all. It is at
+least $0.04U\ge0.3L$ below $T$.
+
+\sub{Induction over $B=qT$, $q=1,\ldots,9$}
+Compare any two such decades, possibly with different $k$ and seeds.
+Before $B$ each history has a clean record at distance at least $0.3L$
+from $B$ in the preceding block. Their earlier holes are paired as
+\[
+                 pT-u,\qquad 1\le p<q,\quad 1\le u\le 2cL,
+\]
+with identical pairs $(p,u)$ in both histories, using each history's own
+$T$. The base $q=1$ has no earlier holes. By Lemma 2 choose a common
+clean offset $w$ before $B$. The earlier holes have stayed inaccessible.
+At $B-w$ the last two outputs are $B-w-1,B-w$, and every positive value
+through $B-w$ except the paired holes has appeared.
+
+Track the two processes from here up to a clean record in
+$[B+L/4,B+L/2)$. Such a record exists in each by Lemma 1, since
+$H\le 16cL$ and $11H+E_m<L/4$. Until that record every candidate that
+can win belongs to the paired holes or to $(B-w,B+L/2)$. Corresponding
+values have identical leading digit, final digit and set of requests.
+Indeed $pT-u$ consists of the digit $p-1$ if $p>1$, then $k-m$ nines,
+then the padded $m$ digits of $L-u$. This also works on the left of
+$B$ with $p=q$. On the right $B+v$ consists of $q$, then $k-m$ zeros,
+then the padded digits of $v$. The repeated parts have length at least
+three. Lengthening them changes no eligible word, including across a
+join. The order of these values is preserved.
+
+The next requests therefore agree and minimality selects paired outputs,
+inductively. One may stop at the first indicated clean record of the
+first run. Its counterpart always supplies a candidate in the second,
+and every smaller unused contender there is also paired. At the stop
+all holes have paired offsets, now allowing $p=q$, as every value at
+least $B$ through the record contains $q$. This is a clean start for
+the next boundary. The induction proves the asserted stabilization.
+
+\newpage
+\titleline{Which conclusions are effective?}
+Let $\Hh_q$ denote the stabilized set of pairs just after the transition
+at $qT$. Any two clean records in that block give the same earlier holes.
+Once the first has been reached, every later hole in the block itself
+contains $q$. In particular $\Hh_9$ is empty, since all the possible
+older holes contain a 9. The new conclusion concerns $\Hh_8$.
+
+\sub{An exact finite prescription}
+Choose $m=5000$, $L=10^m$, $T=1000L$. Start with $\Hh_0=\varnothing$.
+For $q=1,\ldots,8$, initialize a trial at $R=qT-L/2$, with the last
+outputs $R-1,R$, every positive integer through $R$ used except
+$pT-u$ for $(p,u)\in\Hh_{q-1}$, and nothing used above $R$.
+Run the original rule until the first clean record for $q$ in
+$[qT+L/4,qT+L/2)$. Read the remaining holes as $\Hh_q$.
+
+This initialization is clean for the preceding digit since the supplied
+holes lack that digit by induction, and for $q=1$ there are none.
+Lemma 2 thus matches the trial to a true run at a common offset before
+$qT$, and page three matches every subsequent choice up to the stop.
+It follows that
+\[
+                   e=\mathbf 1\{\Hh_8=\varnothing\}.
+\]
+The prescription is finite but has not been evaluated at this scale.
+A shorter trial has no such guarantee without a stronger argument.
+
+\sub{Consequences for densities}
+The earlier \href{https://github.com/blakestone-x/math/blob/main/A369303/density/proof.tex}{density proof}
+gives $O(\lambda^k)$ fixed indices in $[T,8T)$, and $O(\lambda^k)$
+exceptions to fixation in $[9T,10T)$. It determines the shape of
+$[8T,9T)$ by whether a regular single-8 record near its start has any
+holes. That record and our clean record agree on the earlier holes.
+Indeed the first of them makes every such hole inaccessible until the
+next boundary. At either record no hole within the block remains.
+This proves the fixed-set assertion on page one.
+
+Writing $x_+=\max(x,0)$, summation over completed decades now gives,
+uniformly for $T\le N<10T$,
+\[
+ A(N)=\frac{1+e}{9}T+\big(N+1-(9-e)T\big)_++O(\lambda^k).
+\]
+The finitely many initial decades cost $O(1)$ and the earlier errors
+sum geometrically. With $x=(N+1)/T$ the limiting ratio profile is
+$((1+e)/9+(x-9+e)_+)/x$ for $1\le x\le10$. Its range is the full
+interval from $(1+e)/(9(9-e))$ to $(1+e)/9$. The mesh tends to zero
+and the error is uniform, proving the two alternatives.
+
+\sub{Limit of the result}
+Allowing lead 8 introduces requests 8 and 98 that can reach $T-2$.
+The earlier five-value obstruction does not decide emptiness of
+$\Hh_8$. A useful next question is how to certify a surviving hole
+or full clearance without traversing the entire finite window.
+\end{document}

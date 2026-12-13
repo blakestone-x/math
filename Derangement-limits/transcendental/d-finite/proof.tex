@@ -1,0 +1,278 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,fancyhdr,xcolor,booktabs}
+\usepackage[margin=.92in,headheight=16pt,headsep=16pt,footskip=28pt]{geometry}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Three variables suffice for the derangement diagonal}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace / \enspace Permutation patterns}
+\fancyhead[R]{\color{ink}\small 12 December 2026}
+\fancyfoot[L]{\color{ink}\small AI-assisted proof proposal\enspace / \enspace External review pending}
+\fancyfoot[R]{\color{sea}\thepage}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\head}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{4pt}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\diag}{\operatorname{Diag}}
+\newcommand{\fix}{\operatorname{fix}}
+\newcommand{\ind}{\mathbf 1}
+\raggedbottom
+\begin{document}
+\head{Three variables suffice for the derangement diagonal}
+In a five-cell permutation class, the ordinary counting series is rational but
+the proportion of derangements tends to a transcendental number \cite{previous}.
+Does the series counting derangements satisfy a linear differential equation with
+polynomial coefficients? We prove that it does and locate the change from
+transcendence to algebraicity as the number of fixed points increases.
+
+\sub{1. The class and the result}
+Split the positions and the values into three consecutive intervals each, allowing
+empty intervals. A permutation belongs to $\X$ if some such cuts yield this grid.
+Arrows describe the order within each cell as positions increase. Blank cells are empty.
+\[
+ \begin{array}{c|c|c}
+ &T\nearrow&\\\hline
+ L\searrow&C\searrow&R\searrow\\\hline
+ &B\nearrow&
+ \end{array}
+ \qquad
+ F(z,s)=\sum_{\pi\in\X}z^{|\pi|}s^{\fix(\pi)},\qquad
+ D_k(z)=[s^k]F(z,s).
+\]
+Here $\fix(\pi)$ counts the indices $i$ for which $\pi(i)=i$. The empty permutation
+contributes 1. The derangement series is $D_0(z)=F(z,0)$.
+
+\textbf{Theorem.} $F(z,s)$ is a complete diagonal in three variables of a rational
+function with parameter $s$. Each $D_k$ is D-finite over $\Q(z)$, with the following
+sharper classification.
+\[
+ \boxed{\begin{array}{c|l}
+ k=0,1,2,3 & D_k\text{ is transcendental and needs three diagonal variables.}\\[2pt]
+ k\ge4 & D_k\text{ is algebraic and at most two variables suffice.}
+ \end{array}}
+\]
+In particular, the derangement series is both D-finite and transcendental.
+
+For a rational function $G$ regular at the origin we use
+\[
+ \diag G(z)=\sum_{n\ge0}[x^ny_1^n\cdots y_d^n]G(x,y_1,\ldots,y_d)\,z^n.
+\]
+Lipshitz's diagonal theorem \cite{lip} implies that every such series is D-finite in
+characteristic zero. A diagonal in just two variables is algebraic \cite{polya}.
+For rational coefficients this last fact also follows by integrating
+$G(u,z/u)\,du/(2\pi i u)$ on a small circle about zero for sufficiently small $|z|$.
+The contributing poles and their residues lie in an algebraic extension of
+$\Q(z)$, including residues at multiple poles by differentiation.
+
+Our upper bounds are independent of computation and of \cite{previous}.
+The lower bounds use its limiting law. The question addressed here comes from
+that manuscript. Vatter's Question 4.3 \cite{vatter}, on convergence across
+infinite permutation classes, remains separate.
+
+\newpage
+\head{One word per permutation}
+\sub{2. The canonical language}
+Given cuts, read the middle row from highest value down as a word $H$ on $L,R,C$.
+Read the middle column from left to right as $V$ on $B,T,C$. The $C$'s agree in
+order because their cell decreases. Between successive $C$'s, including the end
+gaps, put the horizontal letters first and then the vertical letters. This gives
+one word in
+\[
+ (L\mid R)^*(B\mid T)^*\big(C(L\mid R)^*(B\mid T)^*\big)^*.
+\]
+Conversely, sort occurrences stably by column to get positions. Sort by row
+from low to high to get values, reversing word order within the middle row and
+keeping it in the other two rows. These operations recover the two projections
+and the gridded permutation. In particular every pair of comparisons depends
+only on the two letters and which comes first in the word.
+
+Choose the lexicographically largest tuple of cell sizes $(l,r,b_0,t_0)$ for
+$L,R,B,T$. This tuple specifies all cuts, hence a unique word. For completeness
+we give the regularity argument of \cite{previous}. Guess a new cell for each
+occurrence. For every pair require the order of distinct new columns to agree
+with position, the order of distinct new rows to agree with value, and within
+one new cell require its prescribed monotonicity. These conditions suffice
+because the resulting columns and rows occupy consecutive intervals.
+
+A finite automaton can store the set of previously seen pairs
+(original letter, new cell) and check each new pair against the whole set.
+For $L,R$ the old and new sets of points are nested prefixes or suffixes of
+positions. For $B,T$ the same holds in value order. Thus for each of the four
+cells we can detect an increase by a gain in membership and a decrease by a
+loss. Both cannot occur in a consistent assignment. Track the first changed
+cell in priority order and its sign. Existence of a better assignment is a
+regular test by nondeterminism. Complement it within the displayed language
+to obtain the canonical words.
+
+\sub{3. The increasing cells}
+If the $j$th $B$ occurs at index $i$ in $V$, it has position $l+i$ and value $j$.
+Since $i\ge j$, it is fixed exactly when $l=0$ and the first $j$ letters of $V$
+are $B$. Counting from the right and from the largest value gives the reversed
+test for $T$. Thus the fixed $B$'s form the whole initial $B$-run of $V$ when
+$L$ is absent, and otherwise there are none. The fixed $T$'s form the whole
+terminal $T$-run when $R$ is absent, and otherwise there are none.
+
+Write exactly these fixed occurrences as lowercase $\mathtt b,\mathtt t$.
+This gives a unique decoration. It is regular since absence of a letter and
+an initial or terminal run in a projection are regular tests. Each lowercase
+letter receives weight $s$. The word $RR\mathtt{bbb}$ illustrates why the
+projection matters. It codes $12354$, with its first three points fixed.
+
+\newpage
+\head{A finite matrix formula}
+\sub{4. Marking the decreasing cells}
+Each decreasing cell contains at most one fixed point. In word order, fixed
+points from these cells must occur in the order $R,C,L$, omitting absent ones.
+Indeed, fixed points increase with position, and their values in the middle
+row decrease in word order.
+
+For a subset $S\subseteq\{L,R,C\}$ mark one occurrence from each chosen cell,
+in that order. For $h\in S$ let $d_h$ be the position of its mark minus its value.
+Each other occurrence contributes to $d_h$ its indicator of preceding the mark
+in position minus its indicator of preceding it in increasing value. The mark's
+own contribution is zero. Section 2 gives the following table, with lowercase
+letters treated as uppercase.
+\[
+\begin{array}{c|rrrrr|rrrrr}
+ &\multicolumn{5}{c|}{\text{before the mark in the word}}&
+   \multicolumn{5}{c}{\text{after the mark in the word}}\\
+ h&L&R&C&B&T&L&R&C&B&T\\\hline
+ L&1&0&0&-1&0&-1&-1&-1&-1&0\\
+ R&1&1&1&0&1&0&-1&0&0&1\\
+ C&1&0&1&0&1&0&-1&-1&-1&0
+\end{array}
+\]
+Take the deterministic automaton of Section 3 with initial state 0. Adjoin a
+phase $j$ indicating how many of the ordered marks have already appeared.
+Each edge can be taken unmarked. It may instead be taken as the next required
+mark, if its letter matches, advancing the phase by one. Give the resulting
+edge $e$ the weight
+\[
+ x\,s^{\ind_{\{\text{lowercase}\}}}\prod_{h\in S}y_h^{1+\delta_h(e)},
+\]
+where $\delta_h(e)$ is its table contribution. The current phase and marking
+choice determine all contributions, including those to other marks. All
+exponents are nonnegative. Let $M_S$ sum the edge weights from each state to
+each successor. Start at $(0,0)$ with row $a$. The final column $f$ indicates
+accepting base states at phase $|S|$. Put
+\[
+ G_S=a(I-M_S)^{-1}f,\quad P_S=\diag G_S,\qquad
+ \boxed{F(z,s)=\sum_{S\subseteq\{L,R,C\}}(s-1)^{|S|}P_S(z,s).} \tag{1}
+\]
+Every entry of $M_S$ is divisible by $x$. A length-$n$ path has $y_h$-degree
+$n+d_h$, so the diagonal enforces all marked fixed points. If a permutation has
+$v$ vertical and $m$ decreasing-cell fixed points, its total weight is
+$z^ns^v\sum_{j=0}^m\binom mj(s-1)^j=z^ns^{v+m}$. This proves (1).
+
+The file \texttt{automata.txt} gives the entire base automaton, with 102 live states.
+The eight blocks in (1) have $102\sum_S(1+|S|)=2040$ states. At $s=0$ one
+can delete lowercase edges and minimize again, giving $59\cdot20=1180$ states.
+This already proves D-finiteness with at most four diagonal variables.
+
+\newpage
+\head{Eliminating one rank constraint}
+\sub{5. Matching two counts}
+Consider a term with marks in $R,C$ or $C,L$. Denote the two marks by $i,j$
+in word order, splitting the word as $U\,i\,W\,j\,V'$. For the triple use $R,C$
+as the pair, so the $L$-mark lies in $V'$. If $|U|_A$ counts letters from $A$,
+the table in Section 4 gives
+\[
+\begin{array}{c|ccc}
+ (i,j)&\multicolumn{3}{c}{d_i-d_j}\\\hline
+ (R,C)&|U|_R&- |W|_{LRC}&+ |V'|_{CBT}\\
+ (C,L)&|U|_{CBT}&- |W|_{LRC}&+ |V'|_L .
+\end{array} \tag{2}
+\]
+Both displayed marks contribute zero to the difference. Thus $d_i=d_j$
+amounts to matching an outside count with an inside count. We will drop
+$y_i$ from the weights and enforce this equality in the rational function.
+
+Fix the phase-automaton states immediately after the $i$-mark and immediately
+before the $j$-mark. The middle paths between them form one weighted graph
+problem. Use just unmarked edges there. The outside paths form another.
+Concatenate a path from the initial state ending with the required $i$-edge at
+the first cut state, and a path from the second cut state beginning with the
+required $j$-edge to an accepting state. Use disjoint copies for these two parts
+and a single one-way edge of weight 1 to join them. The two marked edges may
+equivalently be fixed beforehand and summed over. Keep all phase conditions,
+including the third mark if present. For fixed cuts the two paths are independent,
+and their ordered pair reconstructs the original path uniquely.
+
+On each graph call a letter active if it counts on its side of (2). Neither
+boundary mark is active. Write $N$ for the neutral-edge matrix, $A$ for the
+active-edge matrix and $a,f$ for the initial and final vectors in that graph.
+The connector is neutral. With $E=(I-N)^{-1}$, the sum over paths with exactly
+$h$ active letters is $aE(AE)^hf$, by the unique split at active letters.
+Subscripts $o,m$ now denote outside and middle. The sum over equal counts is
+\[
+ (a_oE_o\otimes a_mE_m)
+ \big[I-(A_oE_o)\otimes(A_mE_m)\big]^{-1}
+ (f_o\otimes f_m). \tag{3}
+\]
+Indeed the $h$th matrix power multiplies the two sums for $h$. All inverses
+are regular at the origin. The constant neutral matrix is nilpotent and
+every active edge contains $x$. Sum (3) over the finitely many boundary choices.
+Taking the diagonal on the remaining variables enforces $d_j=0$ and any
+remaining mark, so (2) forces $d_i=0$ too.
+
+The triple now needs only three variables. Each of the pairs $RC,CL$ needs
+only two. The pair $RL$ already used three. Terms can be padded with unused
+diagonal variables $y$ by multiplying by $1/(1-y)$, so their sum is a single
+three-variable rational diagonal.
+
+\newpage
+\head{The transition at four fixed points}
+\sub{6. Algebraicity and transcendence}
+All the rational expressions above have denominators equal to 1 at $x=0$,
+independently of $s$ and the other variables, apart from optional padding.
+Taking a fixed $s$-coefficient gives a rational function regular at the origin,
+by differentiation at $s=0$, and commutes with the diagonal. Hence every $D_k$
+is a rational diagonal in at most three variables. When both $L,R$ are marked,
+neither vertical cell can fix a point. Those two terms of (1) have $s$-degree
+at most three including their prefactors. All other terms use at most two
+diagonal variables by Section 5. This proves algebraicity for $k\ge4$.
+
+For the lower bounds, the companion manuscript \cite{previous}, Sections 1--5,
+gives $|\X_n|/4^n\to16/27$ and limiting probability generating function
+\[
+ p(s)=\frac{s+3}{4}\left(1+\frac{s-1}{5}+q\frac{(s-1)^2}{25}\right),
+ \qquad q=\frac14+\frac{\arcsin(1/3)}{2\pi}.
+\]
+Here $q$ is transcendental by its Gelfond--Schneider argument. Convergence
+on $0\le s\le1$ implies convergence of each probability. Inductively subtract
+the terms below degree $k$, divide by $s^k$ and let $n\to\infty$ at fixed
+$0<s<1$. The remaining tail above $k$ is bounded by $s$, so letting $s\downarrow0$
+gives the claim. The coefficients of $q$ in degrees zero through three of $p$
+are $(3,-5,1,1)/100$. Each is nonzero. Consequently
+\[
+ \lim_{z\uparrow1/4}(1-4z)D_k(z)=\frac{16}{27}[s^k]p(s)
+ \qquad (0\le k\le3)
+\]
+by Abel averaging. An algebraic $D_k$ would make the left side algebraic.
+Indeed clear denominators in a polynomial relation for $(1-4z)D_k$ and remove
+all common factors $1-4z$ before specializing. This contradicts the displayed
+limits and rules out even two-variable rational diagonals.
+
+\textbf{Subclasses.} The upper bounds also hold for every permutation subclass
+of $\X$. Decode all five-letter words by the two sorting rules, even with
+unsorted gaps. Deletion commutes with standardization by the pair comparisons.
+The inverse image of a subclass is therefore subword-closed. By Higman's theorem
+\cite{hig,grid} its minimal forbidden subsequences are finite in number. Track the
+longest prefix of each seen as a subsequence, then intersect this regular test
+with the canonical language. All the upper-bound constructions still apply.
+
+\begingroup\small
+\begin{thebibliography}{6}
+\setlength\itemsep{0pt}
+\bibitem{previous} Big Math Research, \href{https://github.com/blakestone-x/math/tree/main/Derangement-limits/transcendental}{A transcendental derangement limit in a rational permutation class},
+12 December 2026, AI-assisted proof proposal.
+\bibitem{lip} L. Lipshitz, \href{https://doi.org/10.1016/0021-8693(88)90166-4}{The diagonal of a D-finite power series is D-finite}, J. Algebra 113 (1988), 373--378.
+\bibitem{polya} G. Pólya, \href{https://doi.org/10.5169/seals-515729}{Sur les séries entières, dont la somme est une fonction algébrique}, Enseign. Math. 22 (1921--22).
+\bibitem{vatter} V. Vatter, \href{https://doi.org/10.46298/dmtcs.17543}{An assortment of problems in permutation patterns}, DMTCS 28 (2026), p.~18.
+\bibitem{hig} G. Higman, \href{https://doi.org/10.1112/plms/s3-2.1.326}{Ordering by divisibility in abstract algebras}, Proc. London Math. Soc. 2 (1952), 326--336.
+\bibitem{grid} M.~H. Albert et al., \href{https://arxiv.org/abs/1108.6319}{Geometric grid classes of permutations}, Trans. AMS 365 (2013), \S5.
+\end{thebibliography}
+\endgroup
+\end{document}

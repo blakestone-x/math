@@ -1,5 +1,7 @@
 # A transcendental derangement limit in a rational permutation class
 
+**[The derangement series is D-finite](d-finite/README.md).** It is the complete diagonal of a rational function in three variables, and three variables are necessary. Fixed-point strata zero through three are transcendental D-finite; every fixed stratum from four onward is algebraic.
+
 **12 December 2026 · AI-assisted proof proposal · external review and priority confirmation pending**
 
 [Eight-page manuscript](proof.pdf) · [LaTeX source](proof.tex) · [The 92 forbidden patterns](basis.txt)

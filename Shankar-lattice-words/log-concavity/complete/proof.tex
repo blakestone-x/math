@@ -1,0 +1,703 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=.92in,top=.94in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{dim}{HTML}{435D6D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Log-concavity of descents in three-letter lattice words},pdfauthor={Blake Stone math project | AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace Enumerative combinatorics}
+\fancyhead[R]{\color{dim}\small 12 December 2026}
+\fancyfoot[L]{\color{dim}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par{\color{sea}\small\textsc{#1}}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+
+\setlength{\emergencystretch}{1.5em}
+ 
+\renewcommand{\ttdefault}{pcr}
+\raggedbottom
+\newcommand{\shankar}{\href{https://arxiv.org/html/2608.30002v2}{Shankar}}
+\newcommand{\ee}{\mathrm{e}}
+
+\newcommand{\ct}{\operatorname{CT}}
+\newcommand{\sch}{\href{https://research.luminaryoddities.org/LO-2026-0306/v/3}{Schubr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cuts}{\href{https://github.com/blakestone-x/math/tree/main/Shankar-lattice-words/log-concavity/cuts}{fixed-cut proof}}
+\newcommand{\edges}{\href{https://github.com/blakestone-x/math/tree/main/Shankar-lattice-words/log-concavity}{earlier edge proof}}
+\begin{document}
+\sect{Shankar's Conjecture 9.3}{Log-concavity of descents in three-letter lattice words}
+Let $Q_j$ count words with $k$ copies each of $1,2,3$, weakly decreasing
+prefix counts in letter order, no subsequence $321$, and exactly $j$
+adjacent strict descents. Suppress $k$ in the notation.
+
+\boxtext{\lead{Proposed theorem}For every $k\ge1$ the support of $Q_j$ is
+$0\le j\le \lfloor 3k/2\rfloor-1$, and
+\[
+                         Q_j^2>Q_{j-1}Q_{j+1}
+\]
+at every interior index. This gives an affirmative answer to
+\shankar's Conjecture 9.3.}
+
+This computer-assisted proof proposal concerns ordinary log-concavity.
+The stronger question about normalizing the entire row by binomial
+coefficients remains open here. \sch\ previously reported eventual
+ordinary log-concavity. The \cuts\ and \edges\ supply the encodings and
+degree bounds used below. We recall the needed arguments.
+The proof uses no previous asymptotic threshold.
+
+\sub{Plan of proof}
+At an interior index set
+\[
+ t=j+1,\quad n=t-1,\quad K=3k/2+1,\quad L=K-t,\]\[
+ p=t/K,\quad q=L/K,\quad \mu=tq,\quad \rho=(t^2-1)/L^2 .
+\]
+We prove $\rho Q_{j+1}+\rho^{-1}Q_{j-1}<2Q_j$ when $\mu\ge75$.
+The arithmetic--geometric mean inequality then gives the assertion.
+
+At a fixed cut in the word, allow paths to miss a required negative
+height. The surplus over all cuts telescopes. The enlarged families
+retain a matroid inequality and admit a representation by independent
+samples without replacement. Adding or deleting one observation in each
+sample controls the ratios between levels. A bound obtained by swapping
+observations controls an inverse moment of the ballot height.
+We average the resulting inequalities over cuts, with explicit
+bounds checked by integer intervals.
+
+The remaining indices are covered by exact complete rows and two
+polynomial interpolation tests. The final page gives replay instructions.
+The computations are part of the proof. Independent review is invited.
+
+\newpage
+\sect{1 \quad Enlarging the cut families}{One omitted height condition}
+Write $x$ for the number of twos before the last one, $y=k-x$.
+For $1\le x<k$, use the four lists of the \cuts. List $P$ records the
+indices of twos in $21$ descents before the last one. List $Q$ records
+the counts of ones before the lower letters of $21,31$ descents.
+Use $P',Q'$ at the other end, reversing the word and exchanging ones
+and threes. The twos available there are the last $y$ twos. The tests are
+\[
+ P\subseteq[x],\ Q\subseteq[k-1],\quad
+ P'\subseteq[y],\ Q'\subseteq[k-1],\qquad
+ |P|+|Q'|=|P'|+|Q|=j,
+\]
+\[
+ |P\cap[i]|\ge|Q\cap[i]|\ (i<x),\qquad
+ |P'\cap[i]|\ge|Q'\cap[i]|\ (i<y),\qquad |P\cap[x-1]|<|Q|.
+\]
+Indeed there is no two between the first three and the last one if
+these overlap. The binary ends therefore use the ordinary ballot tests
+on the two pairs of increasing lists. The common difference
+$|Q|-|P|=|Q'|-|P'|$ counts $31$ descents. A positive difference
+determines the middle alternating runs of threes and ones by the
+successive gaps in the unused entries of $Q',Q$ up to $k$.
+With difference zero the left end must include the last one after
+two number $x$, so $x\in P$. These alternatives give the final test.
+The binary ends are filled by sorted blocks between the specified
+descents. See pages 1--2 of the \cuts\ for the inverse.
+
+Drop just the final test. Denote the enlarged count at $j=s-1$ by
+$S_s(x)$. At $x=0,k$ define it to be
+$\binom k{s-1}\binom ks/k$, the binary ballot answer. The cut $0$
+indeed has this answer and the cut $k$ is artificial.
+
+\lead{Curvature within a cut}
+Put $D_x=k+\min(x,y)-1$. Each sequence $S_{j+1}(x)/\binom{D_x}j$
+is log-concave. In the slot proof, the ordered slots for an interior cut are
+\[
+ (UD)^{x-1}D^y U^{x+1}D(UD)^{y-1}.
+\]
+Mark $P,Q'$ on the up slots and $Q,P'$ on the down slots, primed
+lists reversed. Require nonnegative height on the two alternating
+ends, starting and ending at zero. Dropping the middle test leaves
+only prefix bounds on the number of marked up and unmarked down slots
+combined. Thus these subsets are bases of a lattice path matroid.
+Specialize the Lorentzian basis polynomial and its dual to the two
+slot variables as in page 3 of the \cuts, taking the smaller degree
+$D_x$. This uses \href{https://arxiv.org/abs/1902.03719}{Br\"and\'en and Huh},
+Theorems 3.10 and 2.10. The old support through $D_x$ remains and
+the empty lists add degree zero. Taking the union over cuts gives
+the stated support for the original words by the fixed-cut theorem.
+
+\newpage
+\sect{2 \quad The surplus}{A telescoping sum over all cuts}
+In a path that fails the final test put $m=|P\cap[x-1]|$ and $l=|Q|$.
+Thus $m\ge l$. Treat the last up slot of $P$ as belonging to the
+primed second list, enlarging that list's range to $k$.
+The two ballot factors are
+\[
+ B(x-1,k-1;m,l)\, B(y,k;j-l,j-m),\quad
+ B(a,b;i,h)=\binom ai\binom bh-\binom a{i+1}\binom b{h-1}.
+\]
+Here $a\le b$ and $i\ge h$. The subtraction reflects the first
+violation of the prefix inequality, exchanging the two lists up to it.
+The formula also counts the artificial endpoint $x=k$, where
+$m=l=j$ is forced. Out-of-range binomials are zero.
+
+Set $H_r=\binom k{j+r+1}\binom{2k-1}{j-r}$. At fixed $r=m-l$
+sum over $x=1,\ldots,k$ and $l=0,\ldots,j-r$. Vandermonde first
+combines the two factors of lengths $x-1,y$ and then those of
+lengths $k-1,k$. This gives $H_r-2H_{r+1}+H_{r+2}$.
+Summing over $r\ge0$ proves, for $s=j+1$,
+\begin{equation}
+ Q_{s-1}=\sum_{x=0}^k S_s(x)-C_s,\qquad
+ C_s=\binom ks\binom{2k-1}{s-1}-\binom k{s+1}\binom{2k-1}{s-2}.
+ \tag{1}
+\end{equation}
+
+\sub{Two independent samples}
+For $x,y>0$ put $d=x-k/2$ and
+$U=K+d=k+x+1,\ D=K-d=k+y+1$.
+Independently sample $s$ objects without replacement in each of
+two populations, uniformly over subsets. Use three colors in each.
+\[
+\begin{array}{c|c|c}
+ \text{size}&\text{color sizes}&\text{observed counts}\\\hline
+ U&(x,y,x+1)&(H,I',F)\\
+ D&(y,x,y+1)&(H',I,G)
+\end{array}
+\]
+Write $u=H-I,\ v=H'-I'$, $a_+=\max(a,0)$,
+$N_s(d)=\binom Us\binom Ds$. The next page proves
+\begin{equation}
+ S_s(x)=N_s(d)\,\E_s(u_+v_+)/(xy).
+ \tag{2}
+\end{equation}
+A missing sample size gives zero. In particular $S_s(x)=S_s(y)$.
+We may take $d\ge0$ in all estimates.
+
+\newpage
+\sect{3 \quad Ratios}{Adding and deleting observations}
+\lead{Proof of (2)}Fix $a=|P|$, $i=|Q\cap[x-1]|$. The left ballot
+factor is
+\[
+ \binom xa\binom{x-1}i-\binom x{a+1}\binom{x-1}{i-1}
+ =\sum_{\epsilon=0}^1\frac{a+\epsilon-i}x\binom xi\binom x{a+\epsilon}
+ \qquad(i\le a).
+\]
+The reflection is valid with the last position of $P$ free.
+Use the analogous primed formula with bit $\delta$. Write
+$H=a+\epsilon,\ I=i$, and similarly for $H',I'$.
+A positive contribution now just requires $u,v>0$.
+The free part of $Q'$ has size $s-1-a-I'$ in $x$ positions.
+Summing over $\epsilon$ gives $\binom{x+1}{s-H-I'}$.
+The other bit gives $\binom{y+1}{s-H'-I}$. This proves (2).
+
+\lead{Deletion}Delete a uniformly chosen observation from each sample.
+On $u,v>0$ both new differences are nonnegative. Their expected
+product is at least $(1-2/s)uv$ since the linear changes have means
+$-u/s,-v/s$ and the cross term is $(HH'+II')/s^2\ge0$.
+Outside this event retain zero as a lower bound. Hence
+\[
+ S_{s-1}\ \ge\ \frac{s(s-2)}{(U-s+1)(D-s+1)} S_s .
+\]
+Suppress the cut in $S_s$. In particular $\rho S_{t+1}\le S_t$.
+
+\lead{Addition}Define
+\[
+ X_s=\frac{\E_s[(x-H)\ind_{u>0}v_+]}{\E_s[u_+v_+]}
+\]
+when $S_s>0$. Add a uniformly chosen omitted observation in each
+population. The expected change of $u$ is
+$-u/(D-s)-2d(x-H)/((U-s)(D-s))$. The change of $v$ is
+$-v/(U-s)+2d(y-H')/((U-s)(D-s))$.
+Again the cross term is nonnegative, since only simultaneous increases
+or simultaneous decreases can have nonzero product. Dropping the
+last positive term and cancelling the binomial ratios yields
+\begin{equation}
+ (s+1)^2 S_{s+1}\ge
+ \big((K-s)^2-d^2-2(K-s)-2d X_s\big)S_s .
+ \tag{3}
+\end{equation}
+Indeed $S_s>0$ implies $s\le D-1$, so both additions exist.
+
+\newpage
+\sect{4 \quad An inverse moment}{A bound from sampling swaps}
+Fix $s$ with $S_s>0$. Write $f=u_+$. We claim
+\begin{align}
+ X_s&\le U J_s/s+2dx/D,\qquad
+ J_s=\tfrac12+\sqrt{\tfrac14+2\E_s\lambda_+/U}, \tag{4}\\
+ \lambda_+&=(x-H)(s-H)+I(D-x-s+I),\notag\\
+ \lambda_-&=H(U-x-s+H)+(x-I)(s-I).\notag
+\end{align}
+These rates count swaps between one sampled and one unsampled object
+in either population increasing or decreasing $u$ by one.
+Uniformity and reversal give $\E[\lambda_+g(u+1)]=\E[\lambda_-g(u)]$.
+Here and below expectations on this page use size $s$.
+
+\lead{Conditional monotonicity}
+Let $V(H,I)=\E[v_+\mid H,I]$. It increases weakly in both $H,-I$
+by sampling the remaining colors in a common random order. These
+two arguments are independent, so increasing functions of them have
+nonnegative covariance by successive conditioning. In particular the
+numerator of $X_s$ is at most
+$x(U-s)\E[\ind_{u>0}v_+]/U$.
+
+Also $\E[V\mid u]$ increases in $u$. Indeed $H,-I$ have log-concave
+mass functions on integer intervals by their binomial formulas.
+At sum $u$ the conditional masses of $H=h$ are proportional to
+$b(h)c(u-h)$ for these two mass functions. Raising $u$ by one moves
+the support endpoints weakly right and gives an increasing likelihood
+ratio by log-concavity of $c$. This implies stochastic increase by the
+single crossing of the masses. The same holds for $-I$. In a common
+quantile coupling of $H$ at the two sums, its increase is therefore
+zero or one, since the reversed quantiles couple $-I$ as well.
+Thus both coordinates can increase together. Conditioning on $u>0$
+and using nonnegative covariance in this one variable gives
+\[
+                   X_s\le\frac{x(U-s)}U\,\frac{\PP(u>0)}{\E f}.
+ \tag{5}
+\]
+
+\lead{A first swap identity}
+Write $\Delta=\lambda_--\lambda_+=Uu+2dI$.
+Using $g(u)=(u-1)_+$ gives
+$\E[f\Delta]=\E[\lambda_-\ind_{u>0}]$.
+On $u>0$, $\lambda_-\ge xs(U-s)/U$.
+To see this, lower $H$ to $I$ in the first term (a negative new
+value is harmless). Dividing by $U^2$ gives
+$ab+(1-2a-2b)w+2w^2$, with $a=x/U\le1/2$, $b=s/U$ and $w=I/U$.
+This is at least $ab(1-b)$, as detailed on the next page.
+
+\newpage
+\sect{5 \quad From one cut to the sum}{Keeping the product bound}
+The minimum of the quadratic over $0\le w\le a$ is either at an
+endpoint or at $w=(a+b-1/2)/2$. The endpoints give $ab,a(1-b)$.
+For an interior minimum, $|b-1/2|\le a$ gives
+$(1-2a)b(1-b)\ge(1/2-a)^2$, which is the required inequality.
+
+\lead{A second swap identity}
+Taking $g(u)=(u-1)_+^2$ and using the first identity yields
+\[
+ \E[(f^2-f)\Delta]=2\E[f\lambda_+]\le2\E f\,\E\lambda_+ .
+\]
+Indeed $\lambda_+$ decreases in $H,-I$ on their supports.
+Since $f$ is integral, the left side is at least $U\E(f^3-f^2)$.
+Cauchy--Schwarz gives $\E f^2/\E f\le J_s$. Now
+$\E[fI]\le\E f\,sx/D$. The first identity and the quadratic bound give
+\[
+ \frac{xs(U-s)}U\PP(u>0)
+ \le \E f\left(U J_s+2dsx/D\right).
+\]
+Together with (5) this gives (4). Direct counting gives
+\[
+ \E\lambda_+=\sum_{R=U,D}\frac{x(R-x)s(R-s)}{R(R-1)}
+\]
+with both terms retained in a tie.
+
+\sub{Combining the estimates}
+Write $h=1/\sqrt\mu$, $z=d\sqrt\mu/L$, $\beta=1-1/K$,
+$B=S_n/\rho$ and
+\[
+ G_s=h^2+z^2+2z\sqrt\mu\,X_s/L .
+\]
+Use only cuts with $S_n>0$. Otherwise all three terms vanish.
+Equation (3) at $n$ gives $B-S_t\le h^2 G_n B$ since the loss from
+the factor $(t^2-1)/t^2$ is at most $1/t^2$, and
+$\mu(1/L^2+1/t^2)\le h^2$.
+If $S_t>0$ put $r=\rho S_{t+1}/S_t$ and $s=B/S_t$. We have
+$0\le r\le1$ and (3) at $t$ gives $1-r\le h^2(2+G_t)$,
+using $2/t+2/L=2/\mu$. By the cut curvature,
+\[
+ 1-rs\ge\frac{K-d-1}{t(L-d)}\ge\beta h^2.
+\]
+Hence if $G$ bounds both $G_n,G_t$, the identity
+$r+s-2=rs-1+(1-r)(s-1)$ gives
+\begin{equation}
+ \rho S_{t+1}+B-2S_t
+ \le h^2 B\big[-\beta+(3+G)h^2 G_n\big]. \tag{6}
+\end{equation}
+This still holds if $S_t=0$, since then $h^2 G_n\ge1$.
+
+\newpage
+\sect{6 \quad Dimensionless bounds}{What the interval check needs}
+Assume $\mu\ge75$. Use the following scaled variables only in the
+bounds below, retaining $U,D,x,y$ as the original integers.
+\[
+ M=h^2,\quad N=1/K=pqM,\quad \delta=d/K=qzh,\quad
+ R=1+\delta,\quad T=1-\delta,
+\]
+\[
+ X=(1-N)/3+\delta,\qquad Y=(1-N)/3-\delta,\qquad
+ Z=1-qM,\qquad A=1+pM.
+\]
+Thus $R=U/K$, $T=D/K$, $X=x/K$, $Y=y/K$, $Z=n/t$, $A=(L+1)/L$.
+In the code the two capital letters $R,T$ are named \texttt{U,D}.
+Here $\delta\le1/3$ and $zh=d/L\le1$ for a contributing cut, since
+$n\le D-1$. The mean formula on page 6 and (4) allow
+\begin{align*}
+ \Lambda&=\frac{(A+zh)X(R-X)}{R(R-N)}
+             +\frac{(A-zh)X(T-X)}{T(T-N)},\\
+ J&=h/2+\sqrt{M/4+2\Lambda/R},\qquad
+ G=M+z^2+2z(RJ/Z+2zX/T).
+\end{align*}
+Indeed $\E_s\lambda_+\le\mu K\Lambda$ for $s=n,t$ using $s\le t$
+and $U-s,D-s\le L+1\pm d$ respectively. This gives $J_s\le J\sqrt\mu$
+and $G_s\le G$.
+
+\lead{Weight}
+Work at size $n$ and set
+\[
+ W=\frac{\E[u_+v_+]}{9\mu XY},\qquad
+ P=(3+G)MG .
+\]
+The bracket in (6) times $W$ is at most
+\[
+ \begin{cases}
+ (P-\beta)W_{\rm lo},&P\le\beta,\\
+ \min\big((P-\beta)W_{\rm hi},\,((3+G)M-\beta/G)E_{\rm hi}\big),
+       &P>\beta,
+ \end{cases}                                                     \tag{7}
+\]
+where we need lower and upper bounds on $W$ and an upper bound on
+$G_nW$. The second upper bound follows from $W\ge G_nW/G$.
+
+Write $-a,b$ for the means and $s_u,s_v$ for the variances of
+$u/\sqrt\mu,v/\sqrt\mu$ respectively. Then
+\[
+ a=2zZX/(RT),\quad b=2zZY/(RT),\qquad
+ s_u=V_R(X)+V_T(X),\quad s_v=V_R(Y)+V_T(Y),
+\]
+\[
+ V_R(C)=\frac{Z(A+zh)C(R-C)}{R^2(R-N)},\qquad
+ V_T(C)=\frac{Z(A-zh)C(T-C)}{T^2(T-N)} .
+\]
+These are the usual variances of independent hypergeometric counts.
+
+\newpage
+\sect{7 \quad Lower and upper weights}{Absolute moments and a swap of counts}
+\lead{Lower bound}
+Where this bound is used, the checker certifies $z\le1$ and $\mu s_u,\mu s_v\ge16$.
+We may take
+\[
+ W_{\rm lo}=\frac{(0.78\sqrt{s_u}-a)_+}{18XY}
+            \max\left(b,\frac{0.78\sqrt{s_v}+b}{2}\right)
+\]
+there, and zero elsewhere. Indeed $u_+,v_+$ have nonnegative covariance
+by page 5. For either integer difference $J_0$ of variance $v_0\ge16$,
+we use $\E|J_0|\ge0.78\sqrt{v_0}$.
+
+Each hypergeometric count is a sum in law of independent Bernoulli
+variables. Its generating polynomial up to a positive factor is
+the elementary symmetric polynomial of order $n$ in arguments $z$
+and $1$ repeated according to the two color sizes. This polynomial
+has only real nonpositive zeros. To see this, differentiate the product
+$\prod_i(w+z_i)$ to the required order in $w$ and put $w=0$.
+With all $z_i$ strictly in the upper half-plane all derivative zeros
+are below the real axis by Gauss--Lucas. Let the constant arguments
+approach $1$ from above and use continuity of roots.
+Factorization now proves the Bernoulli representation.
+
+Consequently the characteristic function of $J_0$ has modulus at most
+$\exp[-v_0(1-\cos t)]$ by multiplying the Bernoulli bounds.
+The geometric sum identity for
+$(1-\cos(mt))/(1-\cos t)$ integrates to $\pi |m|$ on $[0,\pi]$ for
+integer $m$. Integrating by parts, then setting $w=2\sin(t/2)$, gives
+\begin{align*}
+ \E |J_0|&\ge\frac1\pi\int_0^\pi
+ \frac{1-\exp[-v_0(1-\cos t)]}{1-\cos t}\,dt\\
+ &=\frac{2v_0}\pi\int_0^2\sqrt{1-w^2/4}\,\ee^{-v_0w^2/2}\,dw
+ \ge \sqrt{2v_0/\pi}\left(1-\frac1{4v_0}\right).
+\end{align*}
+The last line integrates $1-w^2/4$ up to infinity.
+
+\lead{Upper moments}
+For $z>0$, swapping $H>I$ with $I,H$ in their independent
+hypergeometric masses shows
+\[
+ \PP(u=l)\le\exp[-2dl/(L+1+d)]\PP(u=-l)\quad(l>0).
+\]
+Indeed the ratio is a product over $i=I,\ldots,H-1$ of
+$(D-x-n+i+1)/(U-x-n+i+1)$, with denominator at most $L+1+d$.
+The swapped counts are feasible since $I$ has the larger minimum
+and the same maximum. Thus, using $w/(1+\ee^w)\le0.28$ and
+$w^2/(1+\ee^w)\le0.49$ for $w\ge0$,
+\[
+ \E u_+/\sqrt\mu\le0.14(A+zh)/z,\qquad
+ \E u_+^2/\mu\le0.49((A+zh)/(2z))^2 .
+\]
+
+\newpage
+\sect{8 \quad Upper weights}{Two estimates for the same loss}
+The two elementary exponential bounds are certified in
+\texttt{finite.py}. Put $c=s_u/(s_u+a^2)$. By the one-sided variance
+inequality $\PP(u\ge0)\le c$, and by the swap $\PP(u>0)\le1/2$.
+Also $\E u_+^2/\mu\le V_R(X)$ since $I$ stochastically dominates an
+independent copy of $H$. For this domination remove $U-D$ uncolored
+objects before drawing a sample of size $n$ in a common random order.
+For two independent copies the positive squared difference has
+expectation equal to the variance.
+
+By Cauchy--Schwarz and $v_+=(|v|+v)/2$ one may take
+\begin{align*}
+ W_1&=\frac{\sqrt{(s_v+b^2)\min(V_R(X),\,0.49((A+zh)/(2z))^2)}}{9XY},\\
+ V&=\min\left(\sqrt{(s_v+b^2)\min(c,1/2)},\,
+              \frac{\sqrt{s_v+b^2}+b}2\right),\\
+ E_1&=(M+z^2)W_1+\frac{2z(A+zh)V}{9RY}.
+\end{align*}
+Here $V$ bounds $\E[v_+\ind_{u>0}]/\sqrt\mu$. Page 5 gives $X_n W\le x(U-n)V/(9\sqrt\mu\,U XY)$, proving $G_nW\le E_1$.
+
+\lead{Small $Y$}
+A second bound avoids division by $Y$. Use $v_+\le H'$ and condition
+on a specified object of the first color of the second sample being
+present. Inserting it by replacing a uniformly random sampled object
+if necessary decreases $I$ by at most one. The resulting sample is
+uniform subject to its inclusion by symmetry. Therefore
+\[
+ \E[u_+v_+]\le\frac{yn}D(\E u_++c),\qquad
+ \E[v_+\ind_{u>0}]\le\frac{yn}D c .
+\]
+Here increasing an integer $u$ by one raises $u_+$ by $\ind_{u\ge0}$.
+Since $\sqrt\mu/q=z/\delta$ this gives the second pair of bounds
+\[
+ W_2=\frac{Z(0.14(A+zh)+zhc)}{9\delta TX},\qquad
+ E_2=(M+z^2)W_2+\frac{2z^2 Z(A+zh)c}{9\delta TR}.
+\]
+Either pair suffices in (7). The code takes the smaller estimates
+when both are available. It uses the first pair if $Y>0.001$ throughout
+the interval and the second if $\delta>0.01$ throughout. It checks
+that at least one bound was obtained wherever needed.
+
+\newpage
+\sect{9 \quad Summing the cuts}{A finite interval calculation}
+Put $\omega=\sqrt\mu/L=ph$, $d_0=0$ or $1/2$ according to the parity
+of $k$, and $N_0^*=N_n(d_0)$. Multiply the entire tilted second
+difference by $\omega K^2\rho/(9N_0^*)$. By (2) and (6), the contribution
+from each interior cut is bounded above by $\omega N_n(d)/N_0^*$
+times (7). We use
+\begin{equation}
+ \exp\left(\frac{-z^2}{1-(zh)^2}\right)\le
+ \frac{N_n(d)}{N_0^*}
+ \le1.004\exp(-0.977z^2),                                   \tag{8}
+\end{equation}
+where the lower bound is only needed for $z\le1$.
+
+Indeed $\log(N_n(i)/N_n(i+1))$ equals twice the difference of
+$\operatorname{arctanh}((i+1/2)/R)$ at $R=L+3/2,K+1/2$ in that order.
+Bound the derivative of $\operatorname{arctanh}$ between one and
+$1/(1-(d/L)^2)$ and sum $2i+1$ from $d_0$ to $d-1$.
+The uncorrected exponent is
+\[
+ (z^2-\omega^2 d_0^2)\frac{1-qM}{(1+1.5pM)(1+0.5pqM)} .
+\]
+The fraction is between $1-1.5M$ and one, since
+$q+1.5p+0.5pq\le1.5$. Also $\exp(\omega^2/4)<1.004$.
+
+\lead{Grid}
+Regard the sum over signed cuts as the integral of a step function.
+Each cell of width $\omega$ centered at $\omega d$ carries its
+bound (7) times the appropriate bound from (8) at $z=\omega|d|$.
+For absent cuts and endpoints give the cell value zero.
+By symmetry integrate from zero and double. A negative bound is used
+only when $z\le1$, where $d\le L/\sqrt\mu<k/2$ and $n\le D-1$,
+so the cut exists and $S_n>0$.
+
+The program \texttt{grid.cpp} partitions $0\le p\le1$ into 30 equal
+intervals and $0\le h\le0.116$ into 16. On each rectangle it bounds
+the integral on $[0,5]$ using 1000 equal subintervals.
+Enlarge each subinterval at both ends by half the largest possible
+$\omega$ on that rectangle, clipping at zero. This includes every
+possible absolute center that contributes. Use interval arithmetic in
+(7), (8). When the sign is uncertain take the positive part of the
+second line in (7), or zero if that is larger. The maximum half-integral
+bound is $-15947423/(2\cdot10^9)<-0.007$.
+
+\newpage
+\sect{10 \quad Remaining contributions}{Tail, endpoints and correction}
+\lead{Tail}
+For an interior cut with $z\ge4.94$ we have $\Lambda\le1.02$
+using $X(R-X)\le R^2/4$ and its analogue for $T$.
+Thus $J\le1.51$ and $G\le7z^2$ by $X\le T$, $R\le4/3$,
+$Z\ge74/75$. Also $W\le4$. Indeed for $Y\ge0.1$ use $W_1$
+with $s_v\le1$, $b\le0.75z$, $X\ge0.33$, $A+zh\le2.02$.
+For $Y<0.1$ use $W_2$ with $\delta>0.23$, $X>0.55$, $zh\le1$.
+It follows that the positive contribution at an integration point
+$l\ge5$ is at most
+\[
+                   4(l+0.06)^4\exp[-0.977(l-0.06)^2]
+\]
+by (7), (8), since $|l-z|\le0.058$.
+Its logarithmic derivative is below $-8$ and its integral is below
+$10^{-6}$ on the half-line.
+
+\lead{Endpoints}
+For the binary counts $\rho S_{t+1}\le S_t$ directly, since
+$k-t+1\le L$. Thus the upper bound before scaling is $S_n/\rho$.
+If $n>k$ this is zero. Otherwise
+\[
+ \frac{S_n(k)}{N_n(k/2)}
+ =\frac{n}{k(k+1)}\frac{\binom kn}{\binom{2k+1}n}
+ \le\frac{n\,2^{-n}}{k(k+1)}.
+\]
+As $N_n(k/2)\le N_0^*$ and $n\ge74$, both scaled endpoint
+contributions together are below $10^{-6}$.
+
+\lead{Surplus}
+Only $t\le k$ can cost a positive amount in (1). Set
+$B_s^*=\binom ks\binom{2k-1}{s-1}$. Then $B_s^*/2\le C_s\le B_s^*$
+for $1\le s\le k$. Also
+\[
+ \frac{B_{t-1}^*}{\rho B_t^*}
+ =\frac{t}{t+1}\frac{L^2}{(k-t+1)(2k-t+1)}\ge\frac{75}{76}\frac98>1
+\]
+since the denominator product is $L^2-k^2/4$.
+Hence the cost is at most $1.5B_t^*$. Comparing falling factors gives
+\[
+ B_t^*/N_0^*
+ \le \frac{k-t+1}t(8/9)^n.
+\]
+Indeed replace $2k-1$ by $2k$ and compare the factors
+$(k-i)(2k-i)=(1.5k-i)^2-k^2/4$ with
+$(K-i)^2-d_0^2\ge(1.5k-i)^2$.
+
+\newpage
+\sect{11 \quad Completing the proof}{Two polynomial tests}
+The scaled surplus cost is therefore at most
+\[
+ \frac{\mu^{3/2}}{6q^4}(2/3+1/(3K)-p)(8/9)^{\mu/q-1}
+ \ \le\ \frac{75^{3/2}}9(8/9)^{74}<0.012 .
+\]
+In fact $(k-t+1)/K=2/3+1/(3K)-p\le2/3$.
+For $v=1/q\ge1$ the function $v^4(8/9)^{\mu v}$ decreases, and
+$\mu^{3/2}(8/9)^\mu$ decreases from $\mu=75$.
+Combining both half-integrals, the tail, endpoints and surplus gives
+a strictly negative result. This proves the claim for $\mu\ge75$.
+
+\sub{Finite coverage}
+The \edges\ establishes two exact polynomiality statements. For
+fixed $j$, $Q_j$ has degree at most $2j+1$ in $k$ for $k\ge1$
+with zeros outside the support. For fixed $r=3k-2j-2$,
+$Q_j$ has degree at most $r$ in $k$ of the appropriate parity
+when $k\ge r+4$.
+
+Here are short derivations. For the first, at each interior cut sum
+the product of the two ballot factors on page 4 and the two free
+binomials, without introducing bits. Their lower indices are fixed,
+and the total degree is at most $2j$. The restrictions on list
+lengths, including the dropped last test if restored, can be handled
+by extending binomials by zero on nonnegative sizes. For the original
+last test at difference zero one must force $x\in P$. One may instead
+use the enlarged families and subtract (1). Summing the enlarged
+formula over $1\le x<k$ raises the degree by at most one.
+The endpoints and (1) have the required degree too.
+
+For the second statement let $(a',c,f)$ and $(c',a,g)$ be the
+vacancies in the two color triples of (2), so $u=a-a'$,
+$v=c-c'$ and $a+a'+c+c'+f+g=r+2$. Then
+$x-y=f-g+v-u$. This determines $x,y\ge1$ with automatic parity
+for every nonnegative tuple with $u,v>0$. Endpoints and surplus
+vanish since $j>k$. In the binomial product cancel $xy$ using
+$\binom xa\binom yc$ with $a,c\ge1$. The remaining degree is $r$.
+
+\lead{Coverage check}For $k\ge286$, outside $j\le100$ and $r\le192$,
+both $t$ and $L=(r+2)/2$ exceed or equal $97$.
+Hence $\mu=tL/K\ge97(1-97/430)>75$ by concavity on
+$[97,K-97]$ and $K\ge430$. The stated indices and complete smaller
+rows are checked on the next page.
+
+\newpage
+\sect{12 \quad Exact verification}{Computing and extending the rows}
+Let $H_{abc}$ be the descent polynomial of admissible prefixes with
+letter counts $a\ge b\ge c$. Write $S$ for the subset avoiding the
+subsequence $32$, and $F$ for those ending in one. Every such ending
+automatically avoids $32$. Set $H_{000}=S_{000}=F_{000}=1$.
+With $P(a,b,c)$ meaning $(a,b,c-1)$ if $c>0$ and $(a,b-1,0)$
+otherwise, use absent states as zero and let $z$ mark a descent.
+\begin{align*}
+ F_{abc}&=\ind_{a>b}\big(S_{a-1,b,c}+(z-1)S_{P(a-1,b,c)}\big),\\
+ S_{abc}&=F_{abc}+S_{P(a,b,c)},\\
+ H_{abc}&=F_{abc}+H_{a,b,c-1}
+      +\ind_{b>c}\big(H_{a,b-1,c}+(z-1)H_{a,b-1,c-1}\big).
+\end{align*}
+In $S$ a last letter other than one must be three if $c>0$ and
+two otherwise. Appending one to such a word creates a descent.
+Appending two to $H$ creates a descent exactly after three.
+These last-letter decompositions prove the recurrence.
+
+\lead{Packing}
+At length $l$ encode degree $j$ in block $\lfloor(l-2j)/2\rfloor$,
+retaining blocks through $\lfloor R/2\rfloor$. Descents are disjoint.
+An increase in length by one without an added descent shifts the
+block by zero or one. A length increase by two with a descent
+keeps the block. Thus truncation modulo a power of the block base
+is exact. For maximum length $3m$, each retained coefficient is at
+most $(m+1)\binom{3m}{\min(\lfloor3m/2\rfloor,R+1)}$.
+Indeed mark the unpaired letter indices in the three ordered lists
+and specify the number of twos before the last one. This determines
+the word. The three descending pair types occur in order $21,31,32$
+and their multiplicities follow from the paired totals of each letter.
+The four lists on page 2 then determine the word, using the actual
+letter totals instead of $k$. The same reconstruction works with
+empty ends. The bound uses $R+1$ because the last block may have
+odd parity. The chosen bit widths exceed the required bounds.
+
+\lead{Interpolation}
+The full run gives $k\le285$. The truncated run supplies offsets
+$r\le194$ through $k=586$. For lower columns through $101$ use the
+first $2j+2$ rows. For upper offsets through $194$ use $r+1$ rows
+from $k=r+4$ in steps of two. Extend by forward differences.
+The program tests all Newton coefficients of $Q_j^2-Q_{j-1}Q_{j+1}$
+from the first applicable $k>285$, through degree $4j+2$ for
+$j=1,\ldots,100$ and $2r$ for $r=2,\ldots,192$.
+All are strictly positive. Since $\binom mi\ge0$ at nonnegative
+integers $m$, this proves both infinite ranges.
+
+\newpage
+\sect{13 \quad Reproduction}{Exact arithmetic and scope}
+The accompanying files are part of this proof proposal. Use a
+64-bit Linux system with GCC, GMP and Python 3.10 or later.
+Compile without disabling assertions. Run the two enumeration jobs
+sequentially. Each needs about two GiB of memory and writes a plain
+text file of hexadecimal coefficients, one row per line in descending
+degree order with the row number first.
+
+\begin{verbatim}
+g++ -std=c++17 -O2 -ftrapv grid.cpp -o grid
+./grid | diff -u grid.txt -
+g++ -std=c++17 -O3 rows.cpp -lgmp -o rows
+./rows 285 855 896 > full.txt
+./rows 586 204 960 > top.txt
+sha256sum -c rows.sha256
+python3 -B finite.py | diff -u finite.txt -
+\end{verbatim}
+
+\lead{Interval details}
+The endpoints in \texttt{grid.cpp} are integers in units of $10^{-7}$.
+Products and quotients use 128-bit intermediates with floor or ceiling
+as appropriate. Subtraction takes the positive part, as required for
+the one-sided bounds. In the sign test the negative branch subtracts
+in the reverse order and negates the result. The square-root estimate
+is checked by squaring consecutive integers. The exponential bounds
+use $(1-x/4096)^{4096}\le \ee^{-x}\le (1+x/4096)^{-4096}$
+for $0\le x\le4096$. All intervals used for the exponential satisfy
+this restriction. Invalid parameter combinations in a grid box can
+be ignored. The inequalities use only values at actual cuts.
+
+\lead{Checks and dependencies}
+The row comparisons include the overlap of the two runs.
+The exponential constants on page 8 follow from degree-twelve
+Taylor sums on intervals of width $0.001$ from 0 to 4. The ratios
+decrease beyond 4. No numerical test replaces the cut inequalities,
+the sampling identities, or the proof of interpolation degree.
+
+The problem is \href{https://arxiv.org/abs/2608.30002}{Umesh Shankar,
+\emph{Avoiding patterns with three distinct letters in Canon permutations}},
+Conjecture 9.3 in the numbering with open problems in Section 9.
+The earlier fixed-cut theorem uses the
+\href{https://doi.org/10.1016/S0097-3165(03)00122-5}{lattice path
+matroid construction of Bonin, de Mier and Noy} and
+\href{https://arxiv.org/abs/1902.03719}{Lorentzian polynomials}.
+The full-row result here is an AI-assisted argument prepared for
+mathematical review. No formal verification or claim of priority is made.
+\end{document}

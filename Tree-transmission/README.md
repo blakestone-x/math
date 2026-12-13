@@ -6,6 +6,8 @@
 
 ## Exact total-irregularity rankings
 
+The [tie theorem](ties/README.md) finds only $n=27,86$ through $2^{4096}$ where the centered double-leaf tree ties a unit-arm tripod, and proves at most $O_\varepsilon(N^\varepsilon)$ tie orders through $N$. Further ties remain open.
+
 The [first tree outside the path and unit-arm tripod families](outside/README.md) is uniquely the path on $n-2$ vertices with two leaves at the same center for every $n\ge21$. The theorem gives an exact rank, a sharp cutoff and all smaller exceptions.
 
 The [second-place classification](irregularity/README.md) determines the largest value below the path for every (n\ge9). The [third-place classification](third/README.md) determines the next distinct value for every $n\ge15$ and proves a simultaneous tail comparison from $n=16$. The [fourth-place classification](fourth/README.md) settles the following distinct value for every $n\ge15$, including the fork crossover at odd orders and its rank $(2/\sqrt3)n^{1/4}+O(1)$. These packages include editable proofs, independent branch recurrences and complete small-order censuses.

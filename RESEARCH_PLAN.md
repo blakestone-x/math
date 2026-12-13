@@ -6,6 +6,12 @@ The first two targets from the previous queue that now have complete answers in 
 
 [The latest manuscripts](notes/Derangement-limits-and-graph-theorems-2026-12-12.md) give the full interval for Vatter's attainable-values question. The separate characterization of convergence remains open here. A more focused next question asks whether a proper finitely based class with a rational generating function can have a transcendental derangement limit. For graph facets the new [series-parallel argument](Series-parallel-facets/README.md) gives the exact maxima for networks without a $K_4$ minor. The general upper bound would need a way to handle blocks outside that class.
 
+## Checkpoint 10 · strongest unfinished leads
+
+The [eighth greedy term](Greedy-Bh/eighth/cutoff/README.md) is complete at every order. The natural next target is the ninth positive term. The proposed [all-row proof of Shankar 9.3](Shankar-lattice-words/log-concavity/complete/README.md) settles ordinary log-concavity; the stronger binomially normalized form remains open.
+
+The [derangement series](Derangement-limits/transcendental/d-finite/README.md) is a minimal three-variable rational diagonal. Extract a compact differential equation and decide whether the four-fixed-point series is rational. For [A369303](A369303/stabilization/README.md), evaluate the seed-independent leading-8 bit. For the [tree ties](Tree-transmission/ties/README.md), decide whether 27 and 86 are the only orders globally. For Erdős #614, any further local single-prefix bound is obstructed by the projective-plane example; seek compatibility across paired prefixes to improve the $11/20$ coefficient.
+
 ## Checkpoint 09 · strongest unfinished leads
 
 The [eventual eighth-term theorem](Greedy-Bh/eighth/tail/README.md) classifies every step from $h=15{,}000$ and gives least periods 600 and 300. Determine the last exceptional order. The [outside-tree theorem](Tree-transmission/outside/README.md) identifies the centered double-leaf path for every $n\ge21$; classify all its later ties with unit-arm tripods.

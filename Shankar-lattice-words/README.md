@@ -7,7 +7,8 @@
 
 - **9.3 fixed cuts** · [Ultra-log-concavity in every cut fiber](log-concavity/cuts/README.md) · [Proof](log-concavity/cuts/cut.pdf) · [Exact checks](log-concavity/cuts/check-cut.py).
 - **9.3 quantitative partial theorem** · [Strict normalized log-concavity](log-concavity/README.md) for every $k\le164$, the first 34 and last 15 interior positions, two growing edge bands and an explicit central region.
-- **9.3 paired-mark improvement** · [Every row $k\ge41\cdot10^{18}$](log-concavity/paired-marks/README.md), reducing the earlier $10^{124}$ cutoff. The remaining finite gap is explicit and still open.
+- **9.3 complete ordinary theorem** · [Strict log-concavity in every row](log-concavity/complete/README.md), a proposed positive answer to Conjecture 9.3 for all $k\ge1$.
+- **9.3 normalized strengthening** · [Paired-mark and edge estimates](log-concavity/paired-marks/README.md). Strict log-concavity after division by $\binom{\lfloor3k/2\rfloor-1}{j}$ remains open.
 
 ## Four answers
 

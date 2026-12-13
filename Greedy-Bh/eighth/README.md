@@ -1,5 +1,7 @@
 # The first decrease in the eighth greedy Sidon term
 
+**[All orders now classified](cutoff/README.md).** The eventual quasipolynomial value holds from $h=4{,}124$, the sign pattern from $3{,}209$, and every decrease belongs to one of sixteen explicit progressions. The exception table plus the 600 tail polynomials determine $\gamma_8(h)$ for every positive order.
+
 [Three-page proof](proof.pdf) · [LaTeX](proof.tex) · [All 95 rows](terms.txt) · [Replay](replay.sh)
 
 **12 December 2026 · Computer-assisted proof proposal prepared with AI for external review**
