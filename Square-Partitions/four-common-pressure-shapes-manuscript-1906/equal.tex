@@ -1,0 +1,550 @@
+\documentclass[12pt,letterpaper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,courier,microtype,booktabs,fancyhdr}
+\usepackage[margin=.95in,top=.91in,bottom=.91in,headheight=16pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E40}
+\definecolor{sea}{HTML}{00685E}
+\definecolor{slate}{HTML}{405F71}
+\definecolor{aqua}{HTML}{CEF0E5}
+\definecolor{ice}{HTML}{E7F0F8}
+\definecolor{sand}{HTML}{F9E7C6}
+\definecolor{brick}{HTML}{9D462B}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,
+ pdftitle={The four planar clusters with equal areas and equal pressures},
+ pdfauthor={Blake Stone math project, AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\rh}{Equal-pressure geometry}
+\newcommand{\topic}[1]{\renewcommand{\rh}{#1}}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace/\enspace\textsc{Geometric analysis}}
+\fancyhead[R]{\color{slate}\small\rh}
+\fancyfoot[L]{\color{slate}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\linespread{1.085}
+\setlength{\parskip}{5.3pt plus .8pt minus .8pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\half}{\tfrac12}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\AAir}{\mathcal A}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\lead}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\titleline}[1]{{\large\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\figtext}[2]{{\small\color{slate}\textbf{Figure #1.}\enspace #2\par}}
+\newcommand{\notebox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par\medskip}
+\newcommand{\theot}[2]{\par\smallskip\textcolor{sea}{\textbf{Theorem #1}}\quad\textbf{#2.}\enspace}
+\newcommand{\lemt}[2]{\par\smallskip\textcolor{sea}{\textbf{Lemma #1}}\quad\textbf{#2.}\enspace}
+\newcommand{\Eproof}[2]{\href{https://github.com/blakestone-x/math/blob/c9187dae67ee8b1abda4025e6380990226d58c10/Square-Partitions/equal-area-equal-pressure-classification-1888/#1}{#2}}
+\newcommand{\flowshape}[1]{%
+ \foreach \j in {0,...,5}{
+   \begin{scope}[rotate=60*\j]
+    \draw[line width=.75pt,draw=ink,fill=ice]
+      (-30:{sqrt(3)}) arc[start angle=-60,end angle=60,radius=1]
+      -- (30:{(#1)/sqrt(3)}) -- (-30:{(#1)/sqrt(3)}) -- cycle;
+   \end{scope}}
+ \draw[line width=.75pt,draw=ink,fill=aqua] (30:{(#1)/sqrt(3)})
+   \foreach \ang in {90,150,...,330}{--(\ang:{(#1)/sqrt(3)})}--cycle;}
+\newcommand{\Dstar}{sqrt(2*(3*sqrt(3)+2*pi)/(7*sqrt(3)))}
+\newcommand{\gapp}{\frac{\pi}{6}-\frac{1}{2\sqrt3}}
+\begin{document}
+\color{ink}
+\topic{13 December 2026}
+\pdfbookmark[1]{The four models}{models}
+{\fontsize{23}{27}\selectfont\bfseries The four planar clusters with equal\\[2pt]
+areas and equal pressures\par}
+\vspace{9pt}
+
+\lead{Abstract.} Which finite collections of planar bubbles can be
+in equilibrium with every cell enclosing the same area at the same
+pressure? For a connected cluster in the free plane the only
+possibilities are a disk, the symmetric double, the symmetric triple
+and a seven-cell flower. We prove this without a perimeter-minimizing
+or stability hypothesis. When two cells with one exterior arc each meet on
+the boundary and have three and four neighbors respectively, their
+areas differ or a smaller cell occurs inside. A second argument gives a uniform lower bound on
+the spread of areas for every other topology, independent of size.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.18,line join=round]
+ \draw[fill=aqua,draw=ink,line width=.75pt](0,0) circle(1);
+ \begin{scope}[shift={(2.95,0)}]
+  \foreach \a/\f in {0/aqua,180/ice}{
+   \begin{scope}[rotate=\a]
+    \draw[draw=ink,fill=\f,line width=.75pt] (0,{-sqrt(3)/2})
+     arc[start angle=-120,end angle=120,radius=1] -- cycle;
+   \end{scope}}
+ \end{scope}
+ \begin{scope}[shift={(6.45,0)}]
+  \foreach \a/\f in {0/ice,120/aqua,240/sand}{
+   \begin{scope}[rotate=\a]
+    \draw[draw=ink,fill=\f,line width=.75pt] (0,0)--({1/sqrt(3)},-1)
+     arc[start angle=-90,end angle=90,radius=1] -- cycle;
+   \end{scope}}
+ \end{scope}
+ \begin{scope}[shift={(10.48,0)}]
+   \flowshape{\Dstar}
+ \end{scope}
+ \foreach \x/\n in {0/1,2.95/2,6.45/3,10.48/7}{
+  \node[font=\bfseries,sea] at (\x,-2.12){\n};}
+\end{tikzpicture}
+\end{center}
+\figtext{1}{All four shapes at common pressure one. Cell areas
+are equal \emph{within} each drawing, not between the four drawings.
+In the flower the central hexagon and all six petals have the same area.}
+
+\medskip
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{rll}
+\toprule
+Cells & Connected shape & Area per cell at pressure one\\
+\midrule
+1 & Disk & $\pi$\\
+2 & Double & $2\pi/3+\sqrt3/4$\\
+3 & Triple & $\pi/2+1/\sqrt3$\\
+7 & Six petals and a hexagon & $(3\sqrt3+2\pi)/7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\notebox{\textbf{Where finiteness enters.} Each finite connected
+component must spend a fixed amount of turning on its outer boundary.
+There is no such requirement in a periodic foam or an infinite
+honeycomb. Neither belongs to the classification.}
+\newpage
+\topic{Setting and statements}
+\sect{A free exterior and individual faces}
+
+Take a nonempty compact finite network in the plane, made of
+positive-length circular arcs and straight segments meeting at
+trivalent $120^\circ$ junctions. Isolated circles are allowed, but no
+intersections or extra contacts. The two sides of each edge belong to
+distinct faces. A \emph{face} is one connected component of the
+complement. Its area is never a sum over pieces sharing one name.
+
+Give the unbounded face pressure zero. Every bounded face has the
+same pressure $p$. Use unit tensions: the signed turning curvature of
+each directed edge is pressure on the left minus pressure on the
+right. In particular all films separating bounded faces are straight.
+Write $A_i$ for the bounded areas.
+
+\theot{A}{Classification} If the $A_i$ agree, then $p>0$ and a connected
+network is one of the four models on page~1, scaled by $1/p$, up to
+rigid motion and relabelling. Without connectedness, the whole list is
+obtained by taking finitely many copies of \emph{one row} of the table
+at a common scale and placing their filled clusters disjointly.
+
+\theot{B}{Uniform gap} With arbitrary areas, put
+\[
+       W=p^2(\max_i A_i-\min_i A_i),\qquad
+       c=\gapp=0.23492364\ldots\, .
+\]
+If $W<c$, the components all have one and the same type from the
+table. A flower may change its central size, but stays regular;
+Section~6 gives the exact area cost of that change. Thus every other
+connected topology has $W\ge c$, with a sufficient constant here.\footnote{Related work:
+a \href{https://github.com/blakestone-x/math/blob/bd74ea507336db40a5743bdae5e2de905aab68f1/Square-Partitions/sharp-common-pressure-area-spread-1904/theorem.md}{separate sharp estimate}
+replaces $c$ by $\pi/6-1/(4\sqrt3)$ and gives examples at equality.
+Neither proof here uses that estimate.}
+
+\lead{Context.} Equal-pressure cell geometry is classical. Vaughn
+\cite{Vaughn} discusses convex cells and the distinction between
+regions and components. Sroysang and Wichiramala \cite{SW5,SW6}
+study equal-pressure minimizing configurations at small numbers of
+regions. Reciprocal descriptions of foams appear in
+Moukarzel \cite{Moukarzel}, and symmetric flowers in Fortes et
+al.\ \cite{FVCT}. The present question imposes the area condition
+on every bounded face, including any putative internal chamber. It
+asks for a restriction on \emph{all} finite equilibria in this class,
+not the perimeter optimum among competitors with prescribed areas.
+
+Sections~2--4 develop the boundary identities. Sections~5 and~6 prove
+Theorem~A. Section~7 gives a second exclusion argument for Theorem~B
+that avoids any irrationality input.
+\newpage
+\topic{Every component has a turning budget}
+\sect{The outside cycle}
+
+No component can lie inside a bounded face of another. Every edge of
+such a nested component would separate two bounded faces, so would
+be straight. A circle cannot be straight. At a vertex maximizing a
+generic linear functional on a finite straight component, all three
+outgoing vectors would point strictly downhill, although their unit
+tangents sum to zero.
+
+For a component with junctions, view the graph alone on the sphere.
+Each complementary region has a single boundary walk: begin with a
+spanning tree and restore the remaining edges one at a time, splitting
+a face and its walk. A collar following a walk on its indicated side
+cannot be separated by other disjoint compact components. Hence a
+bridge would contradict the distinct-sides condition; a loop would
+leave a bridge. A repeated vertex on a face walk would put two of its
+three sectors in that face, again contrary to distinct sides. The
+cycles are therefore simple, allowing digons. Inside an outer cycle
+the bounded faces are connected by adjacency: take a transverse path
+between interior points avoiding the vertices.
+
+\lead{Scale.} Traverse the outer cycle enclosing the cluster on the
+left. At each corner the turn is $-\pi/3$. If $P_0$ denotes exterior
+length and $m$ the number of exterior arcs, then
+\[
+                   pP_0=2\pi+m\pi/3.
+\]
+A circle instead has $pP_0=2\pi$. In particular $p>0$. Dilate all
+lengths by $p$; henceforth the pressure is one, and $B_i=p^2A_i$.
+
+\lead{Boundary types.} A bounded face turns by $+\pi/3$ at each
+corner and has nonnegative smooth turning. It is convex: starting on
+any supporting tangent candidate, the signed distance to its left
+first increases and then decreases to zero as the tangent turns once.
+An \emph{interior} face has no exterior arc, hence six straight sides.
+For each \emph{exposed} face, let $d$ count straight contacts and
+$t$ its exterior arcs. Since consecutive arcs would repeat the exterior
+sector at a junction, and all arcs have positive length,
+\[
+  1\le t\le d,\qquad d+t\le5,\qquad
+             L_i^0=(6-d-t)\pi/3,
+\]
+where $L_i^0$ is the sum of its exterior lengths. Summing over exposed
+faces and comparing with the outer cycle yields
+\begin{equation}
+               \boxed{\displaystyle\sum_{\rm exposed}(6-d-2t)=6.}
+               \label{turn}
+\end{equation}
+This counts \emph{faces}, not visits to a face along the boundary.
+\newpage
+\topic{Metric information from the junctions}
+\sect{Supports and signed lengths}
+
+Assign a site $O_i$ and offset $D_i$ to each bounded face so that
+\[
+        h_i(X)=\tfrac12(|X-O_i|^2-D_i),\qquad h_{\rm ext}=0 .
+\]
+Across an edge, label the left and right faces $i,j$, and use its
+right unit normal $\nu$. We require
+\[
+                h_i=h_j,\qquad \nabla h_i-\nabla h_j=\nu .
+\]
+To see existence, first write $h_i=p_i|X|^2/2+b_i\cdot X+c_i$, with
+$p_i=1$ or $0$ in our units. The prescribed linear jump
+$\nu-(p_i-p_j)X$ is constant by differentiation along the edge. Once
+set, equality of values fixes the constant jump $c_i-c_j$. Both
+jumps sum to zero around every junction by evaluating there and using
+balance. This suffices for integration from the exterior: split any
+closed walk in the spherical dual into simple cycles and sum the
+oriented dual triangles on one side of each. Parallel edges are
+allowed. Complete the squares to obtain the sites and offsets.
+
+Every exposed offset equals one because its unit arc lies on $h_i=0$.
+For a bounded contact,
+\begin{equation}
+           O_j-O_i=\nu,\qquad
+           \nu\cdot(X-O_i)=\tfrac12(1+D_i-D_j).
+           \label{supports}
+\end{equation}
+Straight contacts on one face have different normals: between any
+two in either direction there is positive turning. Thus each bounded
+neighbor occurs just once. If the minimum offset occurs at an
+interior face, its six supporting constants in \eqref{supports} are
+at most $1/2$. It fits in the regular hexagon of inradius $1/2$ about
+its site, so its area is at most $\sqrt3/2$.
+
+\lead{Endpoint heights.} Put $O_i=(0,0)$, $O_j=(1,0)$, directing their
+contact upward. If the third face at the top is bounded, say $k$,
+the $+\pi/3$ normal turn at $i$ gives $O_k=(1/2,\sqrt3/2)$. Solve
+\eqref{supports} to find the endpoint:
+\[
+        \left(\frac{1+D_i-D_j}{2},
+               \frac{1+D_i+D_j-2D_k}{2\sqrt3}\right).
+\]
+For the exterior as third face the endpoint is $(1/2,\sqrt3/2)$ by
+the unit radius and the same normal turn. At the lower end negate the
+height for its own third face. Thus each length is the sum of two
+\emph{signed} heights, one contributed by each endpoint.
+\newpage
+\topic{Two adjacent boundary cells}
+\sect{The change from three to four neighbors}
+
+Integrate the normal component of $X-O_i$ around a bounded face.
+With $\ell_{ij}$ the length against bounded neighbor $j$, this gives
+\begin{equation}
+              2B_i=L_i^0+\sum_{j\sim i}
+                       \tfrac12(1+D_i-D_j)\ell_{ij}.
+              \label{green}
+\end{equation}
+For a face of type $(3,1)$ list its straight contacts in order as
+$l,a,j$. For a $(4,1)$ face write $i,a,b,k$. If the two occur
+consecutively outside, their common seam ends inside at a triple with
+the \emph{same} middle neighbor $a$. Put $x=(D_a-1)/2$ and
+$y=(D_b-1)/2$. These parameters may vanish.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.96,line join=round,line cap=round]
+\begin{scope}[line width=.75pt]
+ \draw[fill=aqua] (-1,0)--(-.2,.461880)--(.5,.057735)--(.5,-.866025)
+    arc[start angle=-60,end angle=-180,radius=1] -- cycle;
+ \draw[fill=sand] (.5,-.866025)--(.5,.057735)--(1.1,.404145)
+    --(1.5,.173205)--(1.5,-.866025)
+    arc[start angle=-60,end angle=-120,radius=1] --cycle;
+ \draw (-1,0) arc[start angle=240,end angle=210,radius=1]
+       (1.5,-.866025) arc[start angle=-120,end angle=-90,radius=1]
+       (-.2,.461880)--(-.2,.91) (1.1,.404145)--(1.1,.91)
+       (1.5,.173205)--(2,.461880);
+ \draw[brick,line width=1.45pt](.5,-.866025)--(.5,.057735);
+ \foreach \x/\y/\l in {-.75/.54/l,.42/.6/a,1.42/.62/b,
+                         -.02/-.27/i,1/-.27/j,1.83/-.27/k}
+   \node at (\x,\y) {$\l$};
+\end{scope}
+\begin{scope}[shift={(4.05,-.4)},line width=.8pt]
+  \draw[fill=ice] (-.5,.866025)--(1.5,.866025)--(2,0)--(0,0)--cycle;
+  \draw (0,0)--(.5,.866025)--(1,0)--(1.5,.866025);
+  \draw[brick,line width=1.45pt](0,0)--(1,0);
+  \foreach \x/\l in {-.5/l,.5/a,1.5/b}
+   \fill[ink] (\x,.866025)circle(.028)node[above=2pt]{$\l$};
+  \foreach \x/\l/\f in {0/i/aqua,1/j/sand,2/k/ice}
+   \draw[fill=\f] (\x,0)circle(.056)node[below=4pt]{$\l$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\figtext{2}{Physical faces (left) and their sites (right), with
+$x=1/5$, $y=1/10$. The red seam corresponds to the red dual edge.
+The two counts refer to bounded neighbors, not total sides.}
+
+\medskip
+The endpoint heights give these ordered contact lengths, multiplied by $\sqrt3$:
+\[
+ \begin{array}{c@{\quad}cccc}
+ i:&2-2x&1+2x&2-2x&\\
+ j:&2-2x&1+2x-2y&1+2y-2x&2-2y .
+ \end{array}
+\]
+For example $ja$ has opposite labels $i,b$, giving
+$1+D_j+D_a-D_i-D_b=1+2x-2y$. Each row also applies in isolation,
+with no requirement of a neighbor of the other type. Positivity in
+the first row implies $-1/2<x<1$. Substitution in \eqref{green} gives
+\begin{align}
+ \sqrt3 B_{3,1}(x)&=\sqrt3\pi/3+5/4-x-x^2,\label{row3}\\
+ \sqrt3 B_{4,1}(x,y)&=\sqrt3\pi/6+3/2-x-y-(x-y)^2.\label{row4}
+\end{align}
+Subtracting and completing a square yields
+\begin{equation}
+ B_{3,1}(x)-B_{4,1}(x,y)
+   =c+\frac{(y-x+1/2)^2+x(1-x)}{\sqrt3}.
+ \label{difference}
+\end{equation}
+For $x\ge0$ the degree-three face is larger by at least $c$.
+\newpage
+\topic{Exact equality forces six corners}
+\sect{Ruling out every other boundary word}
+
+Work on a component with $n\ge2$ bounded faces, $m$ exterior arcs
+and $V=2(n-1)$ triple junctions by Euler. At a junction with three
+bounded faces the three heights in Section~3 sum to $\sqrt3/2$ by
+cyclic cancellation. At an exterior junction the one straight contact
+contributes that same amount. Thus the total straight length is
+$\sqrt3(n-1)$. In \eqref{green} the two coefficients of each shared
+contact sum to one, so the mean normalized area is
+\begin{equation}
+        \bar B=\frac{\sqrt3}{2}(1-1/n)+\frac\pi n(1+m/6).
+        \label{mean}
+\end{equation}
+
+\lead{Short runs.} Apart from $(3,1)$ and $(4,1)$ the remaining
+types are $(1,1)$, $(2,1)$, $(2,2)$ and $(3,2)$. Every consecutive run
+of straight sides between exterior arcs has length at most two.
+Thus each contact has an exterior endpoint and every neighbor is
+exposed. A straight side with $u$ exterior endpoints has length
+$(1+u)/\sqrt3$: each inner endpoint involves only exposed sites,
+all with offset one. Summing $u$ gives $2t$. Hence
+\begin{equation}
+       B_{d,t}=(6-d-t)\pi/6+(d+2t)/(4\sqrt3).
+       \label{short}
+\end{equation}
+
+\lead{Proof of Theorem A.} Suppose the areas agree. Comparing the
+non-$\pi$ terms of \eqref{mean} and \eqref{short}, valid because
+$\pi/\sqrt3$ is irrational (page~9), gives
+\[
+                 d+2t=6(1-1/n).
+\]
+This excludes repeated exterior contacts. A $(1,1)$ face forces
+$n=2$, a $(2,1)$ face forces $n=3$. Both small cases are drawn on
+page~1. The double has just the straight chord of length $\sqrt3$ and
+two opposite unit arcs turning through $4\pi/3$. For the triple all
+contacts are pairwise, with one inner triple junction and three
+straight lengths $2/\sqrt3$. Each outer semicircle stays in its own
+$120^\circ$ sector: with the sector bisector as positive horizontal
+axis, $X=1/\sqrt3+\sqrt{1-Y^2}$ for $|Y|\le1$.
+
+For $n\ge4$ there are exactly six $(3,1)$ faces by \eqref{turn} and
+only $(4,1)$ faces otherwise on the boundary. Every interior offset
+exceeds one by \eqref{mean} and the minimum comparison on page~4.
+Thus $x\ge0$ in \eqref{difference}, making any transition between
+the two types impossible. The outside consists of six $(3,1)$ faces.
+\newpage
+\topic{The flower and its remaining parameter}
+\sect{One hexagon, six petals}
+
+Each of the six exposed faces has the preceding and following labels
+as its two end contacts. At the inner end of each seam between
+successive faces, the third label must be the middle contact of
+\emph{both}. Hence all six middle contacts share one label $a$, not
+on the boundary since no face is its own neighbor. Its six sides and
+all sides of the exposed faces are accounted for. Connectivity leaves
+exactly seven bounded faces. This argument needs only the boundary
+word, not area equality.
+
+Set $O_a=0$ and $D=D_a$. By \eqref{supports} the exposed sites are
+the six outward unit normals $z_j=(\cos(j\pi/3),\sin(j\pi/3))$ of
+the central cell, after rotation. Its side supports have distance
+$D/2$. The two endpoints of the seam between petals $j,j+1$ are
+\[
+          Y_j=(D/3)(z_j+z_{j+1}),\qquad X_j=z_j+z_{j+1}.
+\]
+Positive central sides and radial seams give exactly $0<D<3$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.08,line join=round]
+ \foreach \x/\d/\lab in {0/.8/0.8,4.95/\Dstar/D_*,9.9/2.3/2.3}{
+  \begin{scope}[shift={(\x,0)}]
+   \flowshape{\d}
+   \node[sea] at(0,-2.20){$D=\lab$};
+  \end{scope}}
+\end{tikzpicture}
+\end{center}
+\figtext{3}{Varying $D$ changes the areas at fixed pressure and
+fixed outer arcs. Only the middle configuration has seven equal areas.}
+
+\medskip
+Conversely the regular inner hexagon has circumradius $D/\sqrt3$.
+Continue its vertices radially to radius $\sqrt3$. The arc of petal
+$j$ has polar radius $2\cos\theta$ for angles $|\theta|\le\pi/6$
+measured from $z_j$. It stays in its sector at radius at least
+$\sqrt3$. The radii give the required $120^\circ$ contacts and the
+construction is embedded.
+
+The center has area $\sqrt3D^2/2$. Its difference from the common
+petal area in absolute value is $7/6$ times its difference from the
+mean \eqref{mean}, thus
+\[
+         \frac{7\sqrt3}{12}|D^2-D_*^2|,\qquad
+         D_*^2=\frac{2(3\sqrt3+2\pi)}{7\sqrt3},\quad 1<D_*<3.
+\]
+This proves the flower statements. The four means on page~1 are
+distinct, so equality across components forces one row, completing
+Theorem~A. \hfill$\square$
+\newpage
+\topic{A bound independent of the number of cells}
+\sect{A quantitative exclusion}
+
+\lead{Proof of Theorem B.} Assume $W<c$. Read the cyclic word of
+exposed labels around a component with junctions, one letter per
+arc. A label occurs $t$ times. Consecutive letters share a straight
+seam with an exterior endpoint. By \eqref{short},
+\[
+\begin{array}{ll}
+ B_{1,1}=2\pi/3+3/(4\sqrt3),&
+ B_{2,1}=\pi/2+1/\sqrt3,\\
+ B_{2,2}=\pi/3+6/(4\sqrt3),&
+ B_{3,2}=\pi/6+7/(4\sqrt3).
+\end{array}
+\]
+
+\lead{One contact.} A $(1,1)$ seam has both endpoints exterior. The
+other face must have a run of one. Types $(2,2)$ and $(3,2)$ are
+smaller by at least $\pi/3-\sqrt3/4>c$, leaving another $(1,1)$
+and therefore the double.
+
+\lead{Two contacts.} A $(2,1)$ seam has one exterior endpoint and
+the other bounded neighbor as opposite third label, so that third
+label is exposed. A $(2,2)$ neighbor would require two exterior
+endpoints. Besides $(2,1)$ this leaves a $(3,1)$ with $x=0$, a
+$(4,1)$ with one middle parameter zero, or $(3,2)$. By
+\eqref{row3}--\eqref{row4} and $-y-y^2\le1/4$, their areas are at
+most $\pi/3+5/(4\sqrt3)$, less than $B_{2,1}$ by more than $c$.
+Thus the word is entirely $(2,1)$, giving three mutually adjacent
+faces by \eqref{turn} and the triple construction.
+
+\lead{Three contacts.} The remaining types $(3,1),(4,1),(2,2),(3,2)$
+contribute $1,0,0,-1$ in \eqref{turn}, so there is a $(3,1)$. If
+the word is not all of that type, choose a transition. A $(2,2)$
+again requires two exterior endpoints. A $(3,2)$ would meet the seam
+in its run of two, forcing $x=0$ and
+$B_{3,1}(0)-B_{3,2}=c$. Against a $(4,1)$, \eqref{difference}
+rules out $x\ge0$. For $-1/2<x<0$ the opposite label has $D_a<1$.
+An interior site therefore attains the minimum, giving some face
+of area at most $\sqrt3/2$, whereas
+$B_{3,1}(x)>B_{3,1}(0)>\sqrt3/2+c$. This rules out every transition.
+
+The six remaining letters force the flower by Section~6. Finally
+the four possible component means on page~1, independent of $D$,
+are separated in descending order by
+\[
+       \pi/3-\sqrt3/4,\qquad \pi/6-1/(4\sqrt3),\qquad
+       3\pi/14-2\sqrt3/21 .
+\]
+Each exceeds $c$. Therefore all components have the same type, and
+each flower satisfies $|D^2-D_*^2|\le 12W/(7\sqrt3)$. \hfill$\square$
+\newpage
+\topic{Arithmetic, references and verification}
+\pdfbookmark[1]{Arithmetic, references and verification}{endnotes}
+\titleline{Arithmetic detail for the direct proof}
+
+For completeness, a standard integral argument gives the irrationality
+used in Section~5. Suppose $\pi^2=a/b$ for positive integers $a,b$ and put
+\[
+        f(z)=\frac{b^k z^k(\pi-z)^k}{k!},\qquad
+        F=f-f''+f^{(4)}-\cdots+(-1)^k f^{(2k)}.
+\]
+Every even derivative of $f$ at zero is an integer. The nonzero
+terms have derivative order at least $k$ and even powers of $\pi$
+cleared by $b^k$. Symmetry gives the same conclusion at $\pi$.
+But $F+F''=f$, so
+\[
+  0< F(0)+F(\pi)=\int_0^\pi f(z)\sin z\dd z
+           \le 2(b\pi^2/4)^k/k!\longrightarrow0 ,
+\]
+contradicting integrality. In particular $\pi/\sqrt3$ is irrational.
+The cyclic proof of Theorem~B also proves the classification without
+this argument.
+
+\begingroup
+\linespread{1.015}\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\medskip
+
+\titleline{Verification and scope}
+\begingroup\small
+The proofs above do not require a search over topologies. The
+\Eproof{theorem.md}{classification}, \Eproof{local.md}{boundary identities}
+and \Eproof{gap.md}{area-spread estimate} are linked at one immutable
+revision. To check the algebra independently of the illustrations,
+run \texttt{python3 -IB check.py} with assertions enabled on the
+\Eproof{check.py}{exact checker} and compare the \Eproof{replay.txt}{output}.
+It uses the standard library and rational arithmetic to test
+3,025 two-cell site assignments, including cases outside the positive
+length region, and to bound the numerical comparisons.
+See the \Eproof{sources.md}{comparison notes} for the literature scope.
+
+\medskip
+\textcolor{slate}{AI-assisted mathematical research draft for review.
+No claim of historical priority, external peer review or formal verification.}
+\endgroup
+\end{document}
