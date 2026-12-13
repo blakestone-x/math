@@ -1,0 +1,280 @@
+"""A connected active octagon on a four-pivot backbone (strict gap).
+Run python3 -IB verify.py. Counts are necessary masks, not placements.
+"""
+from functools import lru_cache
+from itertools import combinations
+from collections import Counter
+from math import isqrt
+
+assert __debug__
+V = tuple(range(8))
+E = tuple(combinations(V,2))
+
+
+def pair(x,y):
+    return (x,y) if x<y else (y,x)
+
+def meet(e,f):
+    x,y = e
+    u,v = f
+    return x in f or y in f or x<u<y<v or u<x<v<y
+
+def diagonals(e,f):
+    x,y,u,v = sorted(e+f)
+    return (x,u),(y,v)
+
+def canonical(edges):
+    return min(tuple(sorted(pair((k+r*x)%8,(k+r*y)%8) for x,y in edges))
+               for k in V for r in (1,-1))
+
+def neighbors(edges):
+    return [frozenset(v for v in V if v!=u and pair(v,u) in edges)
+            for u in V]
+
+def trees(D=(),remaining=E):
+    if len(D)==7:
+        if len(set(sum(D,())))!=8 or canonical(D)!=D:
+            return
+        nb=neighbors(D)
+        parts=0
+        unseen=set(V)
+        while unseen:
+            front=[unseen.pop()]
+            parts+=1
+            while front:
+                reach=unseen & nb[front.pop()]
+                unseen.difference_update(reach)
+                front.extend(reach)
+        if parts==1:
+            yield D
+        return
+    for k,e in enumerate(remaining):
+        yield from trees(D+(e,),tuple(f for f in remaining[k+1:] if meet(e,f)))
+
+def fan(u,S):
+    return sorted(S,key=lambda v:(v-u)%8)
+
+def marks(D):
+    pool=[e for e in E if e not in D and all(
+        meet(e,d) or all(f in D for f in diagonals(e,d)) for d in D)]
+    for k in range(4,len(pool)+1):
+        for M in combinations(pool,k):
+            if all(meet(x,y) or any(f in D for f in diagonals(x,y))
+                   for x,y in combinations(M,2)):
+                yield M
+
+def Ddata(D):
+    nb=neighbors(D)
+    hide=set();siblings=[]
+    for u in V:
+        z=fan(u,nb[u])
+        hide.update(z[1:-1])
+        siblings.extend(pair(x,y) for x,y in zip(z,z[1:]) if len(nb[x])==len(nb[y])==1)
+    if not any(len(nb[x])>1 and len(nb[y])>1 for x,y in D):return
+    W=[v for v in V if v not in hide]
+    G=[pair(u,v) for u,v in zip(W,W[1:]+W[:1])]
+    return nb,tuple(siblings),W,G
+def enc(D):return ''.join(str(i)+str(j) for i,j in D)
+E8=tuple(combinations(range(8),2))
+
+@lru_cache(None)
+def gap(edges):
+    graph=set(edges)
+    while True:
+        n=len(graph)
+        for i,j in E8:
+            if (i,j) in graph:continue
+            covered=[v for v in range(8) if v not in (i,j) and pair(i,v) in graph and pair(j,v) in graph]
+            if any(e in graph for e in combinations(covered,2)):graph.add((i,j))
+        if len(graph)==n:break
+    return 28-n
+
+
+@lru_cache(None)
+def trigger(D,M,s):
+    nb=neighbors(D)
+    for u,v in D:
+        if len(nb[u])==len(nb[v])==2:
+            p,=nb[u]-{v}
+            q,=nb[v]-{u}
+            if pair(p,q) in M and pair(p,v) in s and pair(q,u) in s:
+                return True
+    return False
+
+Q=1<<36
+def const(n):return n*Q,n*Q
+ONE=const(1);TWO=const(2)
+class Empty(Exception):pass
+def cut(a,b):
+    x=max(a[0],b[0]);y=min(a[1],b[1])
+    if x>y:raise Empty
+    return x,y
+def add(a,b):return a[0]+b[0],a[1]+b[1]
+def sub(a,b):return a[0]-b[1],a[1]-b[0]
+def mul(a,b):
+    if a[0]>=0 and b[0]>=0:return a[0]*b[0]//Q,-((-a[1]*b[1])//Q)
+    c=a[0]*b[0],a[0]*b[1],a[1]*b[0],a[1]*b[1]
+    return min(c)//Q,-((-max(c))//Q)
+def sc(a,k):return k*a[0],k*a[1]
+def dv(a,k):return a[0]//k,-((-a[1])//k)
+def div(a,b):
+    assert b[0]>0
+    return (a[0]*Q)//b[a[0]>=0],-((-a[1]*Q)//b[a[1]<0])
+def sq(a):
+    x,y=a
+    return (0 if x<=0<=y else min(x*x,y*y)//Q),-(-max(x*x,y*y)//Q)
+def rt(a):
+    if a[1]<0:raise Empty
+    return isqrt(max(0,a[0])*Q),1+isqrt(a[1]*Q)
+def det(t,x,y):
+    a,b=(x,y) if x[1]<y[1] else (y,x)
+    return rt(sub(sc(mul(t,a),4),sq(add(t,sub(a,b)))))
+def quad(t,x,y,u,v,cross):
+    # opposite vertices i, j; supports at a,b of squared distance t
+    n=sub(sub(x,y),sub(u,v))
+    h=det(t,x,y);g=det(t,u,v)
+    return div(add(sq(n),sq((add if cross else sub)(h,g))),sc(t,4))
+def palette(vals):
+    last=0; cnt=0
+    for l,h in sorted(vals,key=lambda x:x[1]):
+        if l<=last:continue
+        if not last:
+            last=h;cnt=1
+        else:
+            while last<l:
+                last*=4;cnt+=1
+                if cnt>7: raise Empty
+            last=min(last,h)
+    if (cnt>7 or last*4**(8-cnt)<Q):raise Empty
+
+# Dynamically choose a fixed straight-line program for a chart.
+# No predicted-cost threshold rejects a chart.
+def prepare(D,M,s,h):
+    seed={**{e:'D' for e in D},**{e:'1' for e in M},
+          **{e:'z' for e in s}}
+    if h:
+        assert h not in seed
+        seed[h]='seed'
+    rules=[]
+    for vertices in combinations(range(8),4):
+        x,y,z,w=vertices
+        for r in combinations(vertices,2):
+            e=tuple(i for i in vertices if i not in r)
+            i,j=e; a,b=r
+            sides=(pair(i,a),pair(i,b),pair(j,a),pair(j,b))
+            rules.append((e,(r,)+sides,r in ((x,z),(y,w))))
+    cost={e:{'1':0,'D':6,'z':10,'seed':30}[t] for e,t in seed.items()}
+    def price(rule):
+        e,inputs,cross=rule
+        return 10+sum(cost[t] for t in inputs)*(1 if seed.get(inputs[0]) in ('D','1') else 4)
+    program=[]
+    used=set()
+    while len(cost)<28:
+        choices=[r for r in rules if r[0] not in cost and all(f in cost for f in r[1])]
+        if not choices:break
+        best=min(choices,key=price)
+        program.append(best)
+        cost[best[0]]=price(best)
+        used.add(tuple(sorted(best[0]+best[1][0])))
+    # Up to twelve additional consistency tests.
+    quads={}
+    for rule in rules:
+        e,inputs,cross=rule
+        sig=tuple(sorted(e+inputs[0]))
+        if sig in used or e not in cost or not all(f in cost for f in inputs):continue
+        priority=price(rule)+cost[e]
+        if sig not in quads or priority<quads[sig][0]:quads[sig]=priority,rule
+    extra=[r for c,r in sorted(quads.values())[:12]]
+    return program,extra,len(cost)
+
+def one_box(chart,program,extra,p,z):
+    A,M,s,h,cal,mirror=chart
+    D=add(ONE,p) # squared diameter
+    aux=z
+    Z=div(mul(p,rt(D)),add(ONE,rt(D)))
+    z2=Z if cal else sq(z)
+    m=sq(div(p,add(rt(sub(D,dv(z2,4))),rt(sub(ONE,dv(z2,4))))))
+    low=(max(m[0],Q//16384),Q)
+    z2=cut(z2,low)
+    m=cut(m,low)
+    vals={**{e:D for e in A},**{e:ONE for e in M}}
+    for e in s:vals[e]=cut(vals.get(e,low),z2)
+    if h:vals[h]=cut(Z if mirror else sq(aux),low)
+    for rules in (program,extra):
+        for e,inputs,cross in rules:
+            ans=quad(*(vals[f] for f in inputs),cross)
+            vals[e]=cut(vals.get(e,low),ans)
+        lows=[m]+[vals[e] for e in E8 if e in vals and e not in A and e not in M]
+        palette(lows)
+    a=div(rt(m),rt(sub(D,dv(z2,4))))
+    for U,V in s:
+        P,=[v for v in range(8) if pair(U,v) in A and pair(V,v) in A]
+        for W in range(8):
+            if W in (U,V,P) or not all(pair(W,Y) in vals for Y in (P,U,V)):continue
+            r=vals[pair(P,W)]
+            mid=dv(add(vals[pair(U,W)],vals[pair(V,W)]),2)
+            lows.append(cut(low,add(add(r,m),mul(a,sub(mid,add(r,D))))))
+    palette(lows)
+
+
+def certify(chart):
+    D,M,s,h,cal,mirror=chart
+    assert s and not (set(D+M)&set(s))
+    assert not h or (h not in D+M+s and (cal or mirror))
+    program,extra,known=prepare(D,M,s,h)
+    hist=Counter()
+    def recurse(p,z,depth):
+        hist[depth]+=1
+        try:
+            one_box(chart,program,extra,p,z)
+        except Empty:
+            return
+        assert depth<19,('open box',chart,p,z)
+        pm=(p[0]+p[1])//2; zm=(z[0]+z[1])//2
+        for p1 in ((p[0],pm),(pm,p[1])):
+            for z1 in (((z[0],zm),(zm,z[1])) if h or not cal else (z,)):
+                recurse(p1,z1,depth+1)
+    recurse((Q//75,Q*441//1000),(Q//128,Q),0)
+    return known,sum(hist.values()),max(hist)
+
+
+def charts():
+    for D in trees():
+        info=Ddata(D)
+        if not info:continue
+        nb,sibs,W,G=info
+        if len(W)!=6:continue
+        assert sum(len(t)>1 for t in nb)==4
+        seams=tuple(e for e in G if nb[e[0]] & nb[e[1]])
+        assert len(seams)==4 and len(sibs)<=2
+        for M in marks(D):
+            assert len(M)<=5
+            for s in combinations(seams,7-len(M)):
+                R=frozenset(D+M+s)
+                cal=trigger(D,M,s)
+                mirror=(enc(D),enc(M),enc(s))==('03040515252637','1416273647','5607')
+                h=()
+                if mirror:
+                    assert not cal
+                    h=(0,1)
+                elif cal and gap(R):
+                    n,h=min([(gap(R),())]+[(gap(R|{e}),e) for e in E if e not in R])
+                yield D,M,s,h,cal,mirror
+
+
+if __name__=='__main__':
+    summary=Counter()
+    seen=set()
+    total=depth=0
+    print('D M S extra type known boxes depth')
+    for chart in charts():
+        D,M,s,h,cal,mirror=chart
+        kind='reflection' if mirror else ('cal+seed' if h else 'cal') if cal else 'base'
+        known,calls,level=certify(chart)
+        summary[kind]+=1
+        seen.add(D)
+        total+=calls
+        depth=max(depth,level)
+        print(enc(D),enc(M),enc(s),enc((h,)) if h else '-',kind,known,calls,level)
+    print('types',sorted(summary.items()))
+    print('diameters',len(seen),'charts',sum(summary.values()),'boxes',total,'max_depth',depth,'open',0)
