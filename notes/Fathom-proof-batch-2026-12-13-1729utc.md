@@ -1,0 +1,3 @@
+# Fathom proof batch 1729: the permutation-pattern multiplicity distribution
+
+The [theorem](../Random-Permutation-Patterns/poisson-multiplicity-total-variation-1729/theorem.md) gives joint total-variation Poisson approximation for fixed families of whole local components in the sparse range, and determines the full integer-valued multiplicity distribution throughout each fixed polynomially subquadratic range covered by its hypotheses. The conditional versions hold separately for a host, a sampled pattern, or the selected geometry. The sampling starts from a random occurrence, not a uniformly chosen distinct realized pattern. Exact pinned prerequisites, internal audit, and diagnostics are included.
