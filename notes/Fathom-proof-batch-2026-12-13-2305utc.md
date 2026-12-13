@@ -1,0 +1,3 @@
+# Fathom proof batch 2305
+
+This sharpens a local three-diameter obstruction to five unrestricted auxiliary witnesses in its stated geometric regimes, and gives an exact four-witness configuration showing that five cannot be replaced by four. A second example shows why the scale restriction cannot simply be removed in the noninduced fork regime, without claiming the numerical cap is optimal. [Theorem, examples, and exact replay](../Erdos-132-convex-lattice/three-diameter-auxiliary-witness-threshold-2305/theorem.md). A fresh nonauthor independently checked the interval-counting changes and reconstructed the algebraic ring examples. This is a local result, not a resolution of the full rarity conjecture.

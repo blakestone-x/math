@@ -1,0 +1,139 @@
+--- 1838/turns.cpp
++++ 2305/turns.cpp
+@@ -104,11 +104,11 @@
+ I cap(I a){return I(clamp(a.l,-2*S,2*S),clamp(a.r,-2*S,2*S));}
+ 
+ int depth0;
+-bool outside(Test &q,int nslots,V X,V Y,V *hulls,int nH,V *Z){
++bool outside(Test &q,int nslots,V X,V Y,V *hulls,int nH,V *Z,I top2){
+  int order[48]; assert(nslots<=48);
+  for(int i=0;i<nslots;i++)order[i]=i;
+  sort(order,order+nslots,[&](int a,int b){return q.M[a].r==q.M[b].r?a<b:q.M[a].r<q.M[b].r;});
+- I lows[7];
++ I lows[9]; // Actual selected low slots followed by 1 and D^2.
+  int k=0;
+  for(int ii=0;ii<nslots;ii++){int t=order[ii];
+     if(k && !(lows[k-1]<q.M[t])) continue;
+@@ -117,7 +117,8 @@
+  }
+  if(k<6||lows[0].l<=0)return true;
+  if(k==6){ if(depth0<13)return true;
+-  int n=1; V cells[8]; // All three missing: allow the circumcenter.
++  lows[6]=1;lows[7]=top2;
++  int n=0,loose=1; V cells[8]; // loose=1 only if a circumcenter cannot be enclosed.
+   V A[]={X,Y,*Z};
+   for(int i=0;i<3;i++){
+    V P=A[i],Q=A[(i+1)%3],R=A[(i+2)%3];
+@@ -127,18 +128,17 @@
+    auto test=[&](V W,int mask){
+     W={cap(W.x),cap(W.y)};
+     L lo=S/16384,hi=S;
+-    auto check=[&](I r,bool high,bool miss){
++    auto check=[&](I r,bool miss){
+      if(!miss){
+-      if(high&&!(r<1||1<r))return;
+-      for(int j=0;j<6;j++)if(!(r<lows[j]||lows[j]<r))return;
++      for(int j=0;j<8;j++)if(!(r<lows[j]||lows[j]<r))return;
+      }
+      lo=max(lo,r.l);hi=min(hi,r.r);
+     };
+-    check(norm(W-P),false,mask&1);check(norm(W-Q),false,mask&2);
+-    check(norm(W-R),false,mask&4);
+-    for(int j=0;j<nH;j++)check(norm(W-hulls[j]),true,false);
+-    if(lo<=hi&&n<7){
+-     for(int i=1;i<n;i++){
++    check(norm(W-P),mask&1);check(norm(W-Q),mask&2);
++    check(norm(W-R),mask&4);
++    for(int j=0;j<nH;j++)check(norm(W-hulls[j]),false);
++    if(lo<=hi&&n<5){
++     for(int i=0;i<n;i++){
+       auto join=[](I a,I b){return I(min(a.l,b.l),max(a.r,b.r));};
+       V m{join(cells[i].x,W.x),join(cells[i].y,W.y)};
+       if(sq(I(0,m.x.r-m.x.l))+sq(I(0,m.y.r-m.y.l))<I(S/16384,S/16384)){cells[i]=m;return;}
+@@ -146,21 +146,30 @@
+      cells[n++]=W;
+     }
+    };
+-   for(int a=0;a<6;a++){
++   if(i==0){
++    // All three anchor distances missing: enclose the circumcenter if
++    // the signed determinant is safely bounded away from zero.
++    V u=Q-P,v=R-P,top=rot(u)*norm(v)-rot(v)*norm(u);
++    I den=2*dot(rot(u),v);
++    if(den.r<=-S/64){den=-den;top=top*I(-1);}
++    if(den.l>=S/64){loose=0;test(P+top*(I(1)/den),7);}
++   }
++   for(int a=0;a<8;a++){
+     I x=dot(R-(P+Q)*I(S/2,S/2),dir),z=lows[a]-sq(x);
+     if(z.r>=0)for(int sig:{-1,1})test(R-dir*x+rot(dir)*(sig*rt(z)),3);
+-    for(int b=0;b<6;b++){
++    for(int b=0;b<8;b++){
+      I h=(t+lows[a]-lows[b])/(2*d),r=lows[a]-sq(h);
+      if(r.r>=0)for(int sig:{-1,1})test(P+dir*h+rot(dir)*(sig*rt(r)),i?4:0);
+     }
+     
+    }
+   }
+-  return n>=7;
+- }
+- auto viable=[&](I a,bool high){
++  return n+loose>=5;
++ }
++ lows[7]=1;lows[8]=top2;
++ auto viable=[&](I a){
+     for(I x:lows)if(!(a<x||x<a))return true;
+-    return high&&!(a<1||1<a);
++    return false;
+  };
+  int n=0;
+  I base=rt(norm(Y-X));
+@@ -174,10 +183,10 @@
+        V dir=(Y-X)*(I(1)/base);V W=X+dir*h+rot(dir)*(sig*x);
+        W={cap(W.x),cap(W.y)};
+        bool ok=true;
+-       if(!viable(norm(W-*Z),false))ok=false;
+-       for(int i=0;i<nH;i++)if(!viable(norm(W-hulls[i]),true))ok=false;
++       if(!viable(norm(W-*Z)))ok=false;
++       for(int i=0;i<nH;i++)if(!viable(norm(W-hulls[i])))ok=false;
+        if(!ok)continue;
+-       if(++n>=7)return true;
++       if(++n>=5)return true;
+     }
+  }
+  return false;
+@@ -204,7 +213,7 @@
+  v[N]=sq(r);
+  for(int i=2;i<=6;i++){
+   I z=norm(C-S0[i]);
+-  if((i==3||i==6||i==2)&&!(z<1||sq(diam)<z))z=q.M[BP]; // Optional low: duplicate BP whenever a high length is not safely excluded.
++  if((i==3||i==6||i==2)&&(!(z<1||1<z)||!(z<sq(diam)||sq(diam)<z)))z=q.M[BP]; // Optional low: duplicate BP only if 1 or D can occur.
+   else if(16384*z<1||1<z){return false;}
+   v[N+i-1]=z;
+  }
+@@ -219,14 +228,15 @@
+   
+   for(int i=0;i<7;i++){
+    I d=norm(O-S0[i]);
+-   if((i==0||i==2||i==3||i==6)&&!(d<1||sq(diam)<d))continue;
++   if((i==0||i==2||i==3||i==6)&&(!(d<1||1<d)||!(d<sq(diam)||sq(diam)<d)))continue;
+    h.M[k++]=d;
+   }
+   assert(k<=::N);
+   if(filter(h,k))return false;
+   if(level==0){
++   if(forkPF)return true; // Modes 3 and 4 never need auxiliary sites.
+    V T[]{S0[0],S0[2],S0[3],S0[6],C,O};
+-   return ::outside(h,k,S0[4],S0[1],T,6,S0+5);
++   return ::outside(h,k,S0[4],S0[1],T,6,S0+5,sq(diam));
+   }
+   L m=(u.l+u.r)/2;
+   return recur(recur,I(u.l,m),level-1)||recur(recur,I(m,u.r),level-1);
+@@ -239,7 +249,7 @@
+  return possible(q,S0,I(r.l,m),d-1)||possible(q,S0,I(m,r.r),d-1);
+ }
+ int test(Box box,int depth){
+- depth0=depth;auto [a,b,u,w]=box;if(full&&u.r<S)return 1;if(full)u=1;if(11<25*a*b*u)return 1;
++ depth0=depth;auto [a,b,u,w]=box;if(full&&u.r<S)return 1;if(full)u=1;if(forkPF&&11<25*a*b*u)return 1;
+  diam=rt(1+a*b*u);
+  I i=(a-u*b)/2,A=(b-u*a)/2,g=rt(1-sq(i)),k=rt(1-sq(A));
+  auto sx=ang(a,b,u),sy=ang(b,a,u);
