@@ -1,0 +1,3 @@
+# Fathom proof batch 2276
+
+This proves the two-rare-distance statement at order 19 when the original diameter graph is a five-vertex path, one separate diameter edge and otherwise isolates, with at least one second-distance pair among the isolates. The no-selected-seam and selected-seam arguments have independent exact replays. [Proof and scope](../Erdos-132-convex-lattice/n19-five-vertex-diameter-path-and-edge-with-cuts-2276/theorem.md). Together with the published no-cut theorem and publicly verified component reductions, the two-rare-distance conclusion now holds at order 19 whenever at most seven sites are diameter endpoints. This does not settle unrestricted order 19 or the full conjecture.
