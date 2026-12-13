@@ -1,0 +1,56 @@
+--- 2305/turns.cpp
++++ 2325/turns.cpp
+@@ -101,7 +101,7 @@
+   run(b,depth+1,cap,test,ct);
+  }
+ }
+-I cap(I a){return I(clamp(a.l,-2*S,2*S),clamp(a.r,-2*S,2*S));}
++I cap(I a){return I(clamp(a.l,-3*S,3*S),clamp(a.r,-3*S,3*S));}
+ 
+ int depth0;
+ bool outside(Test &q,int nslots,V X,V Y,V *hulls,int nH,V *Z,I top2){
+@@ -118,6 +118,10 @@
+  if(k<6||lows[0].l<=0)return true;
+  if(k==6){ if(depth0<13)return true;
+   lows[6]=1;lows[7]=top2;
++  // Private missing labels: cluster collisions need one common thin annulus.
++  L gap=S;
++  for(int r=0;r<7;r++)gap=min(gap,lows[r+1].l-lows[r].r);
++  I gap2=sq(I(max(L(0),gap),max(L(0),gap)));
+   int n=0,loose=1; V cells[8]; // loose=1 only if a circumcenter cannot be enclosed.
+   V A[]={X,Y,*Z};
+   for(int i=0;i<3;i++){
+@@ -127,7 +131,9 @@
+    V dir=(Q-P)*(I(1)/d);
+    auto test=[&](V W,int mask){
+     W={cap(W.x),cap(W.y)};
+-    L lo=S/16384,hi=S;
++    // Unknown length may be arbitrarily small a priori.
++    // Rigidity near any of the nine anchors permits this weaker lower bound.
++    L lo=top2.l>0?min(L(S/65536),(gap2/(16*top2)).l):0,hi=4*top2.r;
+     auto check=[&](I r,bool miss){
+      if(!miss){
+       for(int j=0;j<8;j++)if(!(r<lows[j]||lows[j]<r))return;
+@@ -141,7 +147,21 @@
+      for(int i=0;i<n;i++){
+       auto join=[](I a,I b){return I(min(a.l,b.l),max(a.r,b.r));};
+       V m{join(cells[i].x,W.x),join(cells[i].y,W.y)};
+-      if(sq(I(0,m.x.r-m.x.l))+sq(I(0,m.y.r-m.y.l))<I(S/16384,S/16384)){cells[i]=m;return;}
++      I e2=sq(I(0,m.x.r-m.x.l))+sq(I(0,m.y.r-m.y.l));
++      if(144*top2*e2<gap2){
++       I pad=rt(16*top2*e2);
++       bool ambiguous=false;
++       for(int j=0;j<8;j++){
++        auto near=[&](V v){
++          I z=norm(m-v);
++          return !(z+pad<lows[j]||lows[j]+pad<z);
++        };
++        if(!(near(P)||near(Q)||near(R)))continue;
++        int count=0;for(int y=0;y<nH;y++)count+=near(hulls[y]);
++        if(count>=4){ambiguous=true;break;}
++       }
++       if(!ambiguous){cells[i]=m;return;}
++      }
+      }
+      cells[n++]=W;
+     }
