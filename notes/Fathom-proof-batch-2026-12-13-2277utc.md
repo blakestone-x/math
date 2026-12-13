@@ -1,0 +1,3 @@
+# Fathom proof batch 2277
+
+This closes the nineteen-point cut case for a single diameter tree with nine diameter endpoints and graph diameter at least five. If the second-largest distance is rich, another realized length in [m,w] is rare; it need not be the minimum. [Proof and exact scope](../Erdos-132-convex-lattice/n19-nine-active-connected-diameter-tree-with-cuts-2277/theorem.md). Independent audit checked the retained order, the signed endpoint-angle inequality, the central six-retained exception, and the finite incidence ledger. Together with batch 2244 for smaller graph diameter, all nine-endpoint connected diameter trees with a cut are covered.
