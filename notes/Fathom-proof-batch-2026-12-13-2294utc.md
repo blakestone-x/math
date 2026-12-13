@@ -1,0 +1,3 @@
+# Fathom proof batch 2294
+
+At nineteen points with at least eleven strict hull vertices, this proves a second rare distance when the diameter graph is a five-vertex path with one internal extra leaf plus a separate edge, there is a cut, and the minimum is in the strict gap. Both internal attachment types are treated. [Proof and exact scope](../Erdos-132-convex-lattice/n19-five-vertex-diameter-path-leaf-and-edge-high-hull-strict-with-cuts-2294/theorem.md). A fresh referee rebuilt the sixteen residual masks and 166 preliminary assignments and checked the signed sibling contacts; no weak-gap or lower-hull assertion is made.
