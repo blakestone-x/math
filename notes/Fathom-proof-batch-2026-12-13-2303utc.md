@@ -1,0 +1,3 @@
+# Fathom proof batch 2303
+
+This proves that the second-largest or minimum distance is rare for nineteen sites with at least twelve strict hull vertices, original diameter components a five-vertex path and a star with at least three leaves, and at least one cut. [Proof and exact scope](../Erdos-132-convex-lattice/n19-five-vertex-diameter-path-and-larger-star-high-hull-with-cuts-2303/theorem.md). The argument includes both occupied jumps and requires no minimum-gap assumption. Independent audit reconstructed the original counts, saturated seam matches and the strict hinge bound. No smaller-hull assertion is made.
