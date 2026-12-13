@@ -1,0 +1,37 @@
+# Independent audit: minimum-distance rarity from three diameter components
+
+**Verdict: PASS** for the three frozen files below, as an internal mathematical review, not external peer review or formal verification. I supplied no part of this proof. My previously published three-unit-disk formula (2143) is an antecedent, not an independent re-review of the authorship of that result.
+
+SHA-256:
+* theorem.md 92793c70fb760c25c8b56803865f84b875304751e0902b9d10326279ffb5596e
+* verify.py aaae805cfe04cb20eafb0d089625414fdd260914ccbf46e81da502a8bd1a25ca
+* replay.txt 1923bf6b1e7173b5627d6e3e65b501bf85bb04e20341498b031871bdc5adfb54
+* Concatenated in that order: 9f8acbe65196f9ef3a581b330d6ff7f5e16b7338971044c1f6a6c27dd0086ff1
+
+I checked the actual 2257 account at 912258f7184d77f83b00326780b71a1e08a16ce4 and the three-disk formula (2143 §1). A cold isolated replay matched the diagnostic output byte for byte (442,857 face states and 265,720 linked counts). Separate exact checks gave 435,362 admissible aggregate face states through 70 surrounding steps and 2,383 placed linked-pair configurations through twelve ordered support sites. These finite checks are supplementary; the argument below checks general sizes.
+
+## Incidence inputs
+
+Three disjoint components allow an unoriented pair of selected diameters within 60 degrees; regrouping endpoints uses only distances at most one across components. Thus D≤2/√3 and m<.155. The strict thresholds give δ>4m² and δ/m>D. The active m-pair argument needs only m<D−1. The original unit ledger of 2257 on A∪B costs no distance loss at the two highest ranks and gives 2i+2λ≤v+a−2L, since the bound on support multiplicity uses D≤√2, not m<1−d. The latter separation was not imported.
+
+For a B site with supports X,Y even if inactive, a component avoiding both gives a full diameter in the three unit disks. The cap branch for l≥1 cannot fit D; below one the concave boundary has tangent 2−l at one. Hence l<1−m. Exclusive supports at an m-edge in B project apart by at least δ/m>D. A common and an extra support would be separated by more than 2 sin(π/6−asin(m/2)), which exceeds 1−m. The only internal edges are thus in singleton-support paths. The cone at B towards any I neighbor has half-angle below 30 degrees, whence that neighbor is unique.
+
+For a common-support pair on one I pin, the radius-one center has height at least √(1−m²)>d above the B chord. The pin lies on that same side. The separation between the directions from the B end to the support and the pin is asin(l/(2m))−asin(l/2), increasing from π/6−γ/2 to less than π/6 in the feasible set. Thus the pin gap lies in [60,90) degrees. Two common-support pairs at one pin using a shared B end need opposite angular sides by the minimum condition. Their two supporting centers extend beyond the pin on the perpendicular bisectors, so the two support rays at the shared B end flank its pin ray. This would give support separation above 1−m again. If the third B point's chosen support serves neither earlier B point, the away directions of the two centers at the pin differ by less than 90 degrees, from 2(1−m)²>D². One of the first two sites is then within 60 degrees of the new away direction, contradicting its required distance to that support.
+
+For exclusive witnesses the chord projection of the normal difference has magnitude at least δ/l+l. Under normal separation at most 60 degrees the support cones give l≤√3 m, on whose range this lower bound decreases and remains above one. The upper norm bound D+2m<2√5/3 is strict. Three disjoint support sets are impossible by unwrapping the three normals. This proves the two-neighbor pin ceiling, including incomparable sets which also share a support.
+
+## Ordered costs and skipped sectors
+
+Support normals strictly expose their sites in B∪I. The tangent projection bound follows directly from the opposite signs against the two endpoint normals of a chord for an arc shorter than π. For different doubles the B endpoints and pins are disjoint, permitting a simultaneous choice of all normals. Containment of one wide arc inside another would put at least three boundary steps on the larger short arc; interlacing is excluded by the disjoint two-spoke paths in the closed hull, extended to an exterior circle if necessary. Thus there are at most five wide pairs. For linked pairs the stronger projection estimate forbids even one intermediate B site; the same holds at each within-list minimum edge.
+
+The list endpoints may carry additional supports, but every interval from a linked exit to the next entry contains only singleton sites. These intervals do not overlap or share an endpoint, even with consecutive linked pairs. Their first payment and any path-break payments are disjoint by support and gap. If no break exists, all B steps in the interval are consecutive γ steps; an equal anchor on a successive touched step would reuse an endpoint or give a new intervening linked pair.
+
+For an unskipped touched step with adjacent pins, the two other vertices are the two distinct circle intersections about opposite vertices of a rhombus; the displacement is unchanged. Measured from the inward radius the exit offset is positive and the entry offset negative, with magnitude at least π/6−γ/2, so propagation across at most π/3−2γ cannot reach the entry. At the first skipped step of angle τ≥2γ, the start offset is at least −π/6+3γ/2+τ. Dotting the pin difference with the positive chord tangent gives exactly 2 sin(τ/2)/m−sin(τ/2+β′)−sin(τ/2−β). The lower bound in the proof is valid even if a subtracted sine is negative: their average argument is positive, and the sum formula bounds the sum from above. The resulting margin over one starts at zero and has derivative −sin(γ/2)+(3/2)cos(π/6−3γ/4)>0. Hence a marked transition can always be chosen in each unpaid interval.
+
+## Faces and the global inequality
+
+Retaining only components of I attached to the surrounding cycle gives a connected simple plane graph. Each touched B site is exposed, so the added cycle can enclose all edges in the prescribed order even for pins on the original hull. The bounded-face count is e′+r−i′+1. Summed bounded lengths are 2e′+3r, and hence the deficit above degree three is 3i′−e′−3. This identity counts bridge traversals with both occurrences.
+
+A face with t surrounding steps uses 2t spoke traversals by degree three at touched vertices, in addition to its I traversals. Its deficit pays all required credits except nominally for t=2 with zero I traversals and two marked steps. On this length-six walk the cross anchors are paired A₂,A₃ and A₄,A₁. For equal support lists one of those anchor pairs intervenes across other singleton entries, contradicting the consecutive linked property. With two supports the four singleton ends are distinct; the two cross-anchor pairs are wide and disjoint. Their short arcs must be the two complementary gaps outside the marked support arcs. Combined widths are strictly below 2·120+2·60 degrees, impossible. This also addresses repeated vertices on the facial walk: different singleton supports forbid the shared-vertex degeneration, and the equal-list argument only needs a skipped intermediate site.
+
+Thus the deficit is at least r−5−C. Restoring omitted components at cost at most three per vertex gives e(I,I)+r≤3i+C+2, then μ(m)≤n−L−2λ+2≤n. Scope is at least three nontrivial diameter components, both strict tests as stated, conditional rare minimum when the second is rich. No conclusion at either equality or below three components.

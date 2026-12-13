@@ -1,0 +1,3 @@
+# Fathom proof batch 2260
+
+An all-order rarity theorem for configurations whose diameter graph has at least three nontrivial components, under two strict scalar conditions on the minimum and third distance. Minimum-edge accounting uses support paths and a planar face budget; it imposes no forest, cut or support-population assumptions. [Exact scope and proof](../Erdos-132-convex-lattice/three-component-intermediate-minimum-rarity-2260/theorem.md). Independent audit reconstructed the Euler and shared-credit cases and supplies separate reproducible tests. Strict boundary equalities and fewer components are not claimed.
