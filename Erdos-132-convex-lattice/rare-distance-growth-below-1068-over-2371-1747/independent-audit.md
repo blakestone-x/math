@@ -1,0 +1,17 @@
+# Independent check of the three-dimensional rare-distance transfer
+
+**Verdict: PASS for each fixed loss $\delta>0$, not at $\delta=0$.** This is an internal mathematical review, not external refereeing or a formal proof. The checked transfer files have SHA-256:
+
+- theorem.md: bfe43a78e0c05a8e1d8bc5086aff7a1c120dbb89e8cdf3566d66bdb8f20fa524
+- verify.py: 9e2413e0be2721e1fdf1d868754a7e780a71e2fd86f4c91c9646bf3086f09306
+- replay.txt: 5fea25fa937ccb9a7dcbe2b21df3660aa1650aaa5fe06690e4cf6e3dd6244959
+
+I compared these files to the frozen transfer and reran its checker with a byte-identical replay. The additional independent ledger starts with the four critical raw equations rather than copying the proposed solution. It obtains $(\alpha_0,\zeta,\gamma,\sigma)=(1068/2371,109/2371,2329/4742,360/2371)$.
+
+**Shell terms.** The weighted counts have loss $3\varepsilon$ before the radial eleventh power, $2\varepsilon$ before any powering for the ellipses. With $r$ at its lower power $1+\zeta-\alpha+E$ and $E=(\alpha-\zeta)/2$, the radial circle weight power is $2r+1-\rho_-$, maximum individual weight power $\rho_-+E$ for the incidence term. Substitution gives the tight power $33\varepsilon+17(\alpha-\zeta)/2-7\rho_-=-307\delta/40$ at the lower shell. For the nonradial branch the support power is $1+(\alpha+\zeta)/2$ and ellipse weight power $2+\zeta-\rho_-$, giving tight difference $-\delta/5$. All other entries remain strictly negative. The lower and upper part powers are below $1/4$, hence $o(B)$ even at the smallest permitted prefix. The shell contradiction gives the required uniform little-oh mass, not a pointwise assertion with a center-dependent onset.
+
+**Two pins.** The motion inequality uses $a_2\ge n^{C-e/2-o(1)}$ and squared union at most $n^{e/2+o(1)}$. Small classes before the second pin fit because $\gamma>49/100$. The first-pin frame cutoff is strictly above both required lower powers and below $m$ eventually. The tight motion difference is $3(\alpha-\kappa)/4+7h/8=-3\delta/2$. The other scenario is affine in $\tau$ with the near-zero class term $-5\tau/6$ strict for the exact range $\tau>0$. No uniform separation at $\tau=0$ is used.
+
+**Shape comparisons.** The degree-27 bound in 1745 is per fixed first placement; this is the order of summation in 1740. Sharir–Zahl's family complexity is the projective degree, so no uniform three-dimensional family simultaneously parametrizing both placements is required. The affine coordinate change is invertible. Nonproportionality precludes common components for irreducible conics; the reflection test covers reducible line loci separately. The orientation restriction is used only for estimating the layer scales. Restoring both orientations for the same layer preserves the $2D_*$ cap for every shape and record, including the same shape. With $M$ of power $1+2\sigma$, the nonlinear collision term has excess $\alpha+(7\sigma-7)/11+2\varepsilon+\nu-9\rho/11$. Its upper envelope attains its maximum at $\rho=\gamma$, giving $-19\delta/20$. The classical term has strictly negative excess even at the endpoint. The same-shape term has strict excess $\nu-\kappa<0$ directly from the frame bound.
+
+**Quantifiers.** All losses are fixed before passing to subsequences; no zero-loss version of the incidence theorem is invoked. Larger $\delta$ follow by monotonicity. Since $\alpha_0<1/2$, the two-anchor lower bound on the total number of distances suffices to form the prefix in the corollary. The result does not settle all finite sizes.
