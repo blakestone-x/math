@@ -1,0 +1,532 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,fancyhdr,xcolor,booktabs}
+\usepackage[margin=.94in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Later restarts for the leading-eight trials in A369303}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Big Math Research}\enspace /\enspace OEIS A369303}
+\fancyhead[R]{\color{ink}\small 13 December 2026}
+\fancyfoot[L]{\color{ink}\small Blake Stone math project\enspace /\enspace AI-assisted draft for review}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\head}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{4pt}}
+\newcommand{\lead}{\operatorname{lead}}
+\newcommand{\prior}[2]{\href{https://github.com/blakestone-x/math/blob/main/A369303/#1/proof.tex}{#2}}
+\newcommand{\sym}{\prior{symbolic}{symbolic proof}}
+\newcommand{\1}{\mathbf1}
+\raggedbottom
+\begin{document}
+\head{Later restarts and holes at the first crossing}
+Scott R. Shannon's \href{https://oeis.org/A369303}{A369303} starts with
+$1,2$. Each new term is the least unused positive integer containing the
+decimal expansion of
+\[
+               10(a(n-2)\bmod10)+\lead(a(n-1)).
+\]
+Here $\lead$ gives the leading digit. The
+\prior{stabilization}{stabilization proof} gives a seed-independent bit $e$.
+In $[8T,9T)$, $T=10^k$, the proportion of fixed indices tends to $e$.
+It suffices to know which holes remain when the value $8T$ appears.
+The first output \emph{at least} $8T$ can occur much earlier.
+
+\sub{Theorem 1. Shorter exact trials}
+Use $T_*=10^{29}$ and the eight records on page six.
+The prescription on pages ten and eleven decides $e$ with fewer than
+$9\cdot10^{26}$ new outputs per trial. The \sym{} gave $10^{28}$
+at $10^{31}$. At that older scale the new records advance the eight
+states in the \prior{exchange}{exchange proof} by a total of
+\[
+                 41{,}707{,}605{,}252{,}385{,}401{,}166{,}641{,}012{,}112
+\]
+outputs. We force their exact endpoints without enumerating the
+intervening choices. Earlier frozen holes are preserved individually.
+
+\sub{Theorem 2. A specified set of holes}
+At the first crossing of $8T$, all numbers in
+\[
+         [8T-95{,}045{,}658{,}763{,}195{,}997{,}638{,}984,\,8T)
+\]
+containing no pair $r7$, $1\le r\le9$, are still unused.
+There are $10{,}866{,}939{,}237{,}259{,}914{,}118{,}047$ such numbers.
+Exactly $762{,}499{,}536{,}049{,}318{,}910{,}019$ also lack 8.
+The result holds in the decision trial and at sufficiently large true scales.
+
+\textbf{The bit remains open.} An earlier leading digit can return after
+the first crossing. We give a necessary condition for full clearance
+on the last page. This is an AI-assisted proof proposal for review.
+
+\newpage
+\head{A rank estimate with a variable digit bias}
+Consider the approach to $B=qT$, with $d=q-1$ for $q>1$ and
+$d=9$ otherwise. Start at a clean record $R$ leading with $d$,
+preceded by $R-1$, with no smaller unused value containing $d$.
+Work until just before the first crossing of $B$. The maximum after
+$t$ further outputs is $M_t$. The $H_t=M_t-R-t$ unused numbers
+in $(R,M_t]$ are called active holes. Earlier holes lack $d$.
+
+For selector $r$ (the last digit of the older output), the request is
+$rd$ in word notation, or just $d$ for $r=0$. Its cutoff is its
+greatest answer since $R$, or $R$ by default. A value $x>R$ has
+appeared precisely if it matches some selector whose cutoff is at
+least $x$. This follows from minimality, and retains all intersections.
+
+\sub{The last rise above a threshold}
+Let $t_0$ precede the first record at least $S>R$. Take $v>t_0$
+with $M_v\ge S$ and
+\[
+  M_u-\beta u\le M_v-\beta v+\sigma \qquad(t_0\le u\le v).
+\]
+Normally $\sigma=0$. Sort the ten cutoffs at $v$ decreasingly
+\emph{before} clipping them below at $S-1$. Call the clipped cutoffs
+$L_j$ and put $D_j=M_v-L_j$. Fix $i$ with $D_{i+1}>0$ and write $I$
+for the first $i$ selectors, assumed to be pair types.
+Let $u$ be the last time with $M_u\le L_{i+1}$. Since the next
+maximum is higher, $l=v-u\le\lceil(D_{i+1}+\sigma)/\beta\rceil$.
+Every request can be met in 100 consecutive new values, so
+$M_u\ge L_{i+1}-99$.
+
+Partition these $l$ outputs into $A$ above $L_{i+1}$ and $C$ at or below.
+All $A$ use selectors in $I$. Write $J$ for the count in $A$ ending
+outside $I$, and $c$ for the number of choices in $C$ made by $I$.
+If $n_I(C)$ counts endings in $I$, shifting by two gives
+\[
+                        J\le n_I(C)-c+2.                    \tag{1}
+\]
+We bound $n_I(C)-c$ by $\rho|C|+E$.
+
+\newpage
+\head{Why the lower ranks help}
+Suppose $d\in I$. Apart from at most 99 values above $M_u$,
+membership in $C$ means avoiding a nonempty set $K$ of old pairs
+and hitting a superset $U$ of current types. This holds strip by
+strip at the old and new cutoffs. An old singleton gives an empty
+strip. At each position reached by $j$ current cutoffs we have
+$|U|=j$. If the answer was chosen by rank $h$, then $h\le j$.
+This also applies below $S$ by the original sorting order.
+
+\sub{Counting full strings}
+For $m$ free digits following a common prefix, let
+$A_m(s,\delta,p)$ count strings avoiding $s$ pairs, with
+$\delta$ indicating whether $dd$ is one of them and $p$ indicating
+a prefix ending in one of their first digits. Starting at $(1,p)$ use
+\[
+               (a,b)\longmapsto(10a-b,\ sa-\delta b).
+\]
+The first coordinate is $A_m$. For an accepted count $n_m$, start
+with avoidance of $K$. Subtract avoidance of $U$ unless the prefix
+already supplies a hit or $U$ includes the singleton. Each final
+digit other than $d$ gives $n_{m-1}$ acceptances.
+
+For $j\ge2$ let $\eta_j(m)$ bound $1-9n_{m-1}/n_m$ over nonzero
+counts with at least $j$ current cutoffs. The code takes the maximum
+over nested initial segments after relabeling digits, all positions
+of $d$, prefix digits and subtraction flags. Allowing automatic hits
+at all ranks only enlarges the bound. Write $e_j=\eta_j(16)$.
+
+\sub{Assigning weights}
+Each full block in a strip of current rank $j\ge i+1$ has at most
+$e_j$ times its size in accepted values ending in $d$, plus the error
+below. Charge each accepted value $e_h$ if chosen by rank $h>i$,
+and $e_{i+1}$ otherwise. This covers the block since the $e_j$
+decrease weakly. There are at most twenty strips, with at most 18
+blocks of each smaller size per strip. Thus the excess, allowing
+unit leaves and the exceptions, is bounded using
+\[
+  10^4+360\sum_{m=1}^{15}10^m\max_{2\le j\le10}
+                       (\eta_j(m)-e_j)_+ <10^{16}.
+\]
+The $10^4$ also covers the bookkeeping on the next page.
+
+\newpage
+\head{From the charges to a distance bound}
+Any two non-$d$ selector counts in these $l$ steps differ by at most
+24. Indeed in each of at most twenty cutoff strips, two non-$d$
+endings have equal eligibility in each aligned ten, giving discrepancy
+at most one per strip, plus four for the shift. The same ending
+comparison holds in $C$ without the shift. Every selector of rank
+$h>i$ occurs only in $C$. Hence their total charge is at most
+$\bar e(|C|-c)+240$, where $\bar e$ is the mean of $e_{i+1},\ldots,e_{10}$.
+The other charge is at most $c$. Distributing non-$d$ endings
+equally to within 20 gives
+\[
+ n_I(C)-c\le \rho|C|+E,\qquad
+ \rho=1-(10-i)(1-\bar e)/9,\quad E=10^{16}.
+\]
+Indeed the excess charge on the $c$ entries contributes at most
+$(10-i)c/9\le c$. This averaging uses no randomness.
+
+For $d\notin I$ use $\rho=i/9$, $E=4\cdot10^5$. When all relevant
+values guarantee $dd$ and all but $b+1$ pairs, $b\le5$, use
+$\rho=1000i/(10000-108(b+1))$ instead. These follow from the
+aligned-ten and four-digit estimates on page three of the \sym.
+The same earlier proof gives at least $l/12-40\cdot10^8-2$
+singleton requests.
+
+\sub{Applying the rank calculation}
+By (1),
+$|A|+J/\rho\le (D_{i+1}+\sigma)/\beta+(E+3)/\rho$.
+The contribution in $(L_{s+1},L_s]$, $s\le i$, comes from matches
+of the first $s$ pairs. With $p_j=1-A_j(s,\delta,0)/10^j$,
+the mean weight using just the last $j$ digits is
+\[
+ c_s(j)=p_j+\rho^{-1}
+ \begin{cases}
+ (10-i)p_{j-1}/10,&d\in I,\\
+ p_j-i p_{j-1}/10,&d\notin I
+ \end{cases}\quad(j\ge1),\qquad c_s(0)=0.
+\]
+The extra weight for digit $a$ from the right is nonnegative and
+periodic with period $10^a$. Thus on length $l'$ the contribution
+is at least $c_s(j)l'-f_s(j)$ with
+$f_s(j)=\sum_{a=1}^j10^a(c_s(a)-c_s(a-1))$.
+
+\newpage
+\head{Fewer active holes throughout the approach}
+Choose $c_s=c_s(j_s)$ nondecreasing, with $c_i>1/\beta$. Sum the
+bounds and solve for $D_{i+1}$. For earlier bounds $V_s\ge D_s$ use
+\[
+ V_{i+1}=\left\lfloor
+ \frac{\sigma/\beta+(E+3)/\rho+\sum_{s\le i} f_s(j_s)+
+            \sum_{s<i}(c_{s+1}-c_s)V_{s+1}}{c_i-1/\beta}
+ \right\rfloor.                                               \tag{2}
+\]
+Start with $V_1=0$. The code tries $10\le j_i\le28$ and chooses
+earlier indices backwards as in the \sym. Stop at the first
+guaranteed type, as there are no holes in the level below its cutoff.
+For $b$ ranks the hole estimate above rank $b+1$ is
+\[
+ \min\left(V_{b+1},\sum_{s=1}^b
+ \left[\frac{A_m(s,1,0)}{10^m}(V_{s+1}-V_s)+10^m\right]\right).
+\]
+Indeed holes in each strip avoid its pairs. Each full period of
+suffixes gives this upper bound since $\delta=1$ gives larger avoidance.
+The fractions decrease, so substitution preserves the inequality.
+The formula bounds shorter lists too, by extending the bounds.
+
+\sub{A second application with slack}
+Take $v$ of maximum $H_v$, $S=R+1$, $\beta=1$, $\sigma=0$.
+Call a value bare if it has none of the nine pairs. For holes at $j$ let
+$P_j$ be the bare count less the number ending in zero. At $v$ at
+most $4.5\cdot10^{21}$ holes are nonbare by (2) through rank nine
+with $m=19$. If the singleton is last, all lower holes are bare.
+Thus $P_v\ge 8H_v/9-4.5\cdot10^{21}-200$ by aligned tens.
+
+Let $u$ be the last singleton taking a nonbare value, or zero.
+The score $10\mathbf1_{\rm bare}-1$ on any interval is below
+$1.4\cdot10^{24}$ by the 30-digit summaries on page eleven.
+In $(u,v]$ every bare answer uses the singleton and conversely.
+Counting zeros and shifting by two therefore gives
+\[
+         P_u\ge 8H_v/9-4.5\cdot10^{21}-1.4\cdot10^{23}-1000.  \tag{3}
+\]
+
+\newpage
+\head{The exceptional contact and the markers}
+Suppose $H_v\ge H=1.9\cdot10^{24}$. Then (3) requires $u>0$.
+Let $z$ be this singleton answer, matching pair $rd$. Every hole
+is above $z$, and in $(z,M_u]$ all positions avoiding the other
+eight pairs are holes. As on page six of the \sym, this gives
+\[
+ P_u\le\gamma H_u+4\cdot10^{20},\qquad
+ \gamma=.750\ (r\ne d),\quad .859\ (r=d).
+\]
+Indeed a full block with bare prefix contributes at most
+$A_m(9,1,p)-A_{m-1}(8,\delta,p')-\gamma A_m(8,\delta,p')$
+to $P_u-\gamma H_u$, where $\delta=\1_{r\ne d}$ and $p'\le p$.
+A nonbare prefix cannot contribute positively. The check uses length
+24 and at most 18 blocks per smaller length.
+
+Only $r=d$ is compatible with (3), and
+$H_v-H_u<1.03\cdot10^{23}$. At $u$ both the singleton and $dd$
+cutoffs are at most $z$. Apply (2) at $u$ with this last bound as
+$\sigma$, $\beta=1$ and only the eight non-$dd$ pairs above $z$.
+Stop as soon as the next cutoff is at most $z$, extending the bounds
+if necessary. This gives $M_u-z<1.164\cdot10^{25}$.
+The 23-digit avoidance estimate then gives fewer than
+$1.60\cdot10^{24}$ bare holes. But (3) plus $H_u/10-200$ zeros
+requires over $1.72\cdot10^{24}$. Thus always $H_t<H$.
+
+\sub{The new clean records}
+With $W=10^{27}$ put $Z=B-W+(F_d+1)10^{11}-1$.
+\begin{center}\small
+\begin{tabular}{cc@{\qquad\qquad}cc}
+\toprule
+$d$ & $F_d$ & $d$ & $F_d$\\
+\midrule
+9 &8969792919395949&4&4844742414346454\\
+1 &1811713121416151&5&5855752515356545\\
+2 &2822723212426252&6&6866762616365646\\
+3 &3833732313436353&7&7877672717375747\\
+\bottomrule
+\end{tabular}
+\end{center}
+Level $b$ fixes the first $16-2b$ of the 27 suffix digits to those
+of $F_d$, except that for $d\ne9$ levels 8 and 7 fix one and three
+digits. These nested intervals guarantee all except $b$ pairs,
+including $dd$ for $b\le6$. The final interval has length $10^{11}$.
+
+\newpage
+\head{Descending to four missing pairs}
+At each level take $S$ at its start and $S+L$ at the next start.
+Divide the first stretch into three, using the first two lengths
+below and the rest. Each piece retains all guaranteed matches.
+Write $t_0,t$ for the times immediately before reaching or passing
+$S,S+L$. At $t_0$ let $P$ be a bound on $H_{t_0}$. Initially $P=H$.
+
+\begin{center}\small
+\begin{tabular}{crrrr}
+\toprule
+$b$ & Minimum $L$ & $\beta$ & $m$ & Cap $C$\\
+\midrule
+8 & $63\cdot10^{24}$ & .970 &20& $72\cdot10^{21}$\\
+8 & $8\cdot10^{24}$ & .990 &20& $10^{22}$\\
+8 & $10\cdot10^{24}$ & .998 &19& $5\cdot10^{21}$\\
+7 & $10^{23}$ & .945 &19& $5\cdot10^{21}$\\
+6 & $61\cdot10^{21}$ & .918 &16& $6.2\cdot10^{18}$\\
+5 & $21\cdot10^{19}$ & .960 &14& $3\cdot10^{16}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take $v$ maximizing $M_v-\beta v$ on $[t_0,t]$.
+Equation (2) with zero slack gives at most $C$ holes at $v$
+at or above $S$. Other holes number at most $H_{t_0}+99$
+initially, and every singleton clears one while any remain.
+With $\delta=1-\beta\le1/12$ and $E_0=40\cdot10^8+102$,
+\[
+ H_t\le H_v-\delta(t-v)\le
+ C+\max(0,H_{t_0}+E_0-\delta(t-t_0)).
+\]
+As $M_t\ge S+L-100$, we have
+$t-t_0\ge L-100+H_{t_0}-H_t$.
+The code checks $\delta(L-100+P-C)>P+E_0$.
+Substitution rules out $H_t>C$. It also gives enough singletons to
+clear all earlier active holes below $S$. Use $C$ for the next entry bound.
+
+\sub{At the four remaining levels}
+For $1\le b\le4$ take $a=t_0+\lfloor9P/(8-b)\rfloor+10^5$.
+With $l=a-t_0$, (2) at slope $1.10$ bounds the rise through $a$
+by $U=1.10l+D+100$, using respective distance caps
+$10^{14},1.8\cdot10^{13},2.6\cdot10^{12},2.2\cdot10^{11}$
+in descending order of $b$.
+Indeed at a maximizer through any such step at most $P+99+D$
+holes remain. As $U<L-100$, even $t<a$ would contradict the
+same bound through $t$. All old active holes are in the preceding level.
+At least $(8-b)l/9-402>P+99$ selectors match that whole level,
+so all active holes by $a$ are in the current one.
+
+\newpage
+\head{Following several contacts backwards}
+Throughout $[a,t]$ let $N_j$ count active holes ending in zero.
+For a nonempty set $I$ of $i$ missing selectors let $C_I(j)$ count
+holes matching some member. Every member differs from $d$, so the
+number of holes ending in $I$ differs from $iN_j$ by at most $20i$
+by aligned tens. Also $9N_j-200\le H_j\le10N_j+200$ since
+the last digit $d$ can add a match and all others have equal eligibility.
+
+Take $v$ maximizing $N_v+\lambda M_v$ in $[a,t]$. Suppose $N_t>N_*$
+from page nine. Put $B_j=N_v+\lambda(M_v-M_j)$ for $a\le j\le v$.
+Then $B_j\ge N_j$ and $B_j>N_*$. The initial bound on page nine
+forces $v>a$. We may take a record, since filling a hole cannot
+increase the maximand. Its selector $r$ is missing, as a guaranteed
+selector could leave no holes. Start with $I=\{r\}$. No hole at $v$
+matches $r$, giving zero loss
+\[
+                D_I(j)=i(B_j-N_j)+C_I(j)\quad\text{at }j=v.
+\]
+
+\sub{One backwards step}
+From a time $j$ take $u$ at the last choice in $(a,j]$ made outside
+$I$ but matching $I$, or $a$ if none. In $(u,j]$ only members of $I$
+take its matches. Count on the new interval $(M_u,M_j]$ with
+\[
+  w_I(x)=\1_{x\bmod10\in I}-\1_{x\text{ matches }I}.
+\]
+For the answers removed, the sum of $w_I$ has absolute value at most
+two by the selector shift. Thus
+\[
+ D_I(u)\le D_I(j)+\max_{\rm intervals}\sum_x(w_I(x)+i\lambda)+1000.
+                                                               \tag{4}
+\]
+The error covers both endpoint discrepancies as well as the shift.
+
+\sub{Why contact costs something}
+Suppose $u>a$, and the choice $z$ matches type $r'\in I$.
+Its own cutoff is still below $z$. In holes above $z$ each strip
+avoids a set of at most $b-1$ other missing types. At least
+$.075$ of such holes on full nine-digit blocks match $r'$ by page
+three's recursion, including the prefix join. With $Y$ holes above
+$z$ their count $C^+$ matching $I$ satisfies
+$C^+\ge .075Y-7.5\cdot10^8$ by at most five strips.
+
+\newpage
+\head{Enlarging the set of selectors}
+If $z$ was chosen by a guaranteed selector, then $Y=H_u$ and
+$D_I(u)\ge .075(9B_u-200)-7.5\cdot10^8$.
+Otherwise adjoin the choosing selector $s$ to $I$. Only holes
+above $z$ can match $s$, so the new match count is at most
+\[
+ C_I-C^++Y\le C_I-C^++(C^++7.5\cdot10^8)/.075.
+\]
+The new loss is therefore at most $14(D_I(u)+10^9)$.
+Only for $b=2$ do we use $2D_I(u)$ instead. Then $s$ took a match
+of the sole other missing type. No greater answer was possible
+earlier, so $Y=0$. A third type could invalidate this argument.
+
+\sub{The finite inequalities}
+Use the following pieces, spending excess length on the last of
+each level. On a repeated row start at the previous endpoint
+($a=t_0$) with the preceding $N_*$.
+\begin{center}\small
+\begin{tabular}{crrrr}
+\toprule
+$b$& Minimum $L$ & $10^4\lambda$ & $N_*$ & Next hole cap\\
+\midrule
+4 & $11\cdot10^{17}$ &60& $102\cdot10^{12}$&$103\cdot10^{13}$\\
+3 & $25\cdot10^{15}$ &60& $8\cdot10^{12}$&$81\cdot10^{12}$\\
+3 & $6\cdot10^{15}$  &12& $25\cdot10^{11}$&$26\cdot10^{12}$\\
+2 & $345\cdot10^{12}$&100&$53\cdot10^{10}$&$54\cdot10^{11}$\\
+2 & $84\cdot10^{12}$&55&$16\cdot10^{10}$&$17\cdot10^{11}$\\
+2 & $81\cdot10^{12}$&16&$53\cdot10^{9}$&$54\cdot10^{10}$\\
+1 & $41\cdot10^{11}$&55&$79\cdot10^{9}$&$791\cdot10^{9}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Initially $H_a\le P+U-l$, so the four-digit estimate gives
+$N_a\le1000(P+U-l)/(10000-108b)+10^6$.
+Take $G$ as $N_*+\lambda(L-100-U)$ less this upper bound.
+For repeated rows put $U=0$ and subtract the previous $N_*$ instead.
+Thus $B_a-N_a\ge G$.
+
+Starting with zero loss, add (4)'s allowance at each $i$,
+maximized over all applicable $I$. Each result is below both
+$iG$ and $.075(9N_*-200)-10^9$. This rules out $u=a$ and guaranteed
+contacts. Enlarge and repeat. At $i=b$ neither possibility remains,
+a contradiction. Hence $N_t\le N_*$ and $H_t\le10N_*+200$.
+
+\newpage
+\head{Exact states and the stopping rule}
+Level zero matches every selector. On entering, at most
+$791\cdot10^9+99$ earlier active candidates remain in level one.
+Only the single missing type of that level can take records while
+any remain. Records advance one by one. In $l$ steps the missing
+type occurs at most $l/9+402$ times. Taking $10^{11}-2$ records
+before clearing would require
+$8(10^{11}-2)\le791\cdot10^9+99+9\cdot402$.
+So the last two outputs are $Z-1,Z$ and all earlier active holes
+have disappeared. Earlier frozen holes still have their original identities.
+
+\sub{A bound on the transition}
+At the first crossing the current block contributes at most $H+100$
+omissions. Holes inherited from $pT$ with $p<q$ lack all $h=q-p$
+digits $p,\ldots,q-1$, by the stopping rule below. They are a subset
+of the omissions at that earlier crossing, described by at most ten
+cutoff strips, including the unoccupied final segment. On each full
+20-digit block of a strip avoiding $s$ pairs, deletion of these digits
+preserves the target digit. If $y$ first digits of those pairs disappear,
+the count ratio is at most
+\[
+ \frac{A_{20}(s-y,\delta,p';10-h)}{A_{20}(s,\delta,p';10)}.
+\]
+The extra argument replaces 10 in the recursion. An excluded digit
+in the prefix gives zero, otherwise the join flag $p'$ is unchanged.
+Maximizing these ratios for each $h$, allowing $20\cdot10^{20}$ for
+partial blocks per crossing, gives fewer than $3.3\cdot10^{23}$
+inherited holes. Thus $A=2.25\cdot10^{24}$ bounds all earlier omissions.
+
+In $N=55\cdot10^{24}$ outputs from the crossing all choices are below
+$B+10^{27}$, since every request has more candidates than this
+output count in that window. At least $N-2A-1$ outputs are both
+at least $B$ and requested with ending $q$. Take the union of
+their ten cutoff prefixes above or at $B$. These values are all used.
+The 18-digit estimate in the \prior{recurrence}{recurrence proof}
+gives at least $17(N-2A-1)/180-20\cdot10^{18}-2>2A$
+zeros there, discarding the last two outputs.
+One such zero has both following answers at least $B$, since
+each old answer spoils at most two positions. The second takes
+$B$ unless already used. Only the singleton $q$ can take $B$,
+so every earlier survivor then lacks $q$.
+
+\newpage
+\head{Moving the trials and identifying holes}
+Take $T_*=10^{29}$. In order $q=1,\ldots,8$ set $B=qT_*$,
+start at $Z-1,Z$ with all through $Z$ used except the inherited
+holes, and run until $B$ appears. Retain every unused value below
+$B$ individually. Initially there are none to inherit.
+The length is at most $B-1-Z+N<9\cdot10^{26}$.
+Earlier candidates have the word of $pT_*-u$ with $1\le u\le W$.
+They have at least two nines before the padded suffix, preceded by
+$p-1$ if $p>1$. New candidates have $q$ and at least two zeros
+before the padded suffix. Lengthening these runs preserves all
+matches including joins, order, leading digits and residues.
+The prior clean starts in the \sym{} are earlier than $B-W$.
+Thus induction preserves the complete choices, and emptiness at
+the last stop is equivalent to $e=1$.
+
+At the older scale $10^{31}$ put $X=Z+1$, and take $E,K,t$ from
+the \prior{exchange}{exchange proof}. From $E$ onwards exactly $K+t$
+positions are already used at that checkpoint. All are below $X$.
+The new state therefore takes $X-E-K-t$ further choices.
+The sum on page one is evaluated in \texttt{progress.py}.
+
+\sub{Interval certificates}
+Keep total, maximal prefix, maximal suffix and maximal interval,
+allowing empty intervals. For consecutive summaries use
+\[
+ (a,p,s,h)\star(b,q,t,j)=
+ (a+b,\max(p,a+q),\max(t,s+b),\max(h,j,s+q)).
+\]
+A crossing interval splits at the join. \texttt{digits.py} concatenates
+ten children, remembering the preceding digit and all required hit
+information even inside a matched block. For (4) the integer score
+is $10^4(w_I+i\lambda)$ on the padded 27-digit block. Ignoring
+an initial join can only increase it. For (3) the 30-digit bare score
+has negative total. Its interval maximum and the sum of its prefix
+and suffix maxima are below $1.4\cdot10^{24}$, sufficient even
+across many blocks.
+
+\newpage
+\head{A terminal band still open at the crossing}
+For $q=2,\ldots,8$ take $d=q-1$. Let $f(w)$ count bare values
+in $[B-w,B)$ and let
+\[
+       M=\max_{0\le w\le10^{25}}(10f(w)-w).
+\]
+This time the true prefix ends in 9 and is bare.
+Use the suffix maximum on that block. Put
+$K=\lfloor(M-1)/10\rfloor-2$ and take the largest
+$L\le10^{25}$ with $f(L)\le K$. The code checks $f(L)=K$.
+At a maximizing $w$, $10f(w)-w>10K+20$, hence $w>L$.
+
+If any singleton has taken a value at least $B-L$ before crossing,
+every bare value in $[B-w,B-L)$ must have appeared, each by a
+singleton. From the first of these choices onward all outputs
+before crossing are in $[B-w,B)$ by minimality. Inside it at most
+$\lfloor w/10\rfloor$ values end in zero. Even allowing two
+earlier selectors, $f(w)-K\le\lfloor w/10\rfloor+2$, a contradiction.
+Thus every bare value in the specified band remains unused.
+Crossing itself cannot remove one and must use a pair.
+
+\sub{What clearance would require}
+The exact counts on page one use a second recursion excluding digit
+8. To remove any of those $762{,}499{,}536{,}049{,}318{,}910{,}019$
+holes before the stop requires an immediately preceding output below
+$8T$. A leading 7 then forces the request for the hole to be the singleton 7, because the hole
+is bare. Any other predecessor below $8T$ must be an inherited hole.
+Distinct removals have distinct preceding steps.
+A proof that these two sources together supply too few such steps
+would force $e=0$. The total inherited bound alone is too large.
+Even a hole lacking 8 can be taken during an excursion back to 7.
+
+\sub{Verification and limits}
+\texttt{verify.py} checks the rational inequalities, all eight records and
+all seven terminal bands. \texttt{check.py} independently tests 360
+score tuples, 140,000 terminal counts, 480 restricted-alphabet
+counts and 35 short greedy runs. These diagnostics do not evaluate
+the final transitions. The first crossing and the required stopping
+value are distinct in the seven cases, and the eventual bit is open.
+\end{document}

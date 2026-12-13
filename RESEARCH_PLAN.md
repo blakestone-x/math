@@ -1,5 +1,13 @@
 # Open problems and next proof attempts
 
+## Checkpoint 16 · strongest unfinished leads
+
+The [tenth-gap cost](Greedy-Bh/tenth/cost/README.md) is completely classified. Determine the asymptotic fraction of skips attaining cost two in each of the 25 eventual two-copy classes, and formally verify the inherited minimality layer. For the [Shankar hierarchy](Shankar-lattice-words/log-concavity/six-stages/README.md), prove or refute the next candidate at ((10,3)).
+
+For the [defect locus](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/README.md), decide whether (C_2(\mathbb Q)) contains an admissible exceptional quadratic and determine the least rational defect degree. For [tree ties](Tree-transmission/ties/arithmetic/effective/windows/count/height/derivative/README.md), force a relation of height at most (K^{1/32}) at every tie beyond the census, or find another route to an absolute last-order bound.
+
+For [A369303](A369303/boundary/README.md), determine whether the 762,499,536,049,318,910,019 specified no-8 holes can all acquire predecessors before the output equals (8T). For [Erdős #614](Erdos-614-fifteen-vertices/adjacent/README.md), turn the adjacent-mark gain into a fixed positive nongood fraction or a different linear saving.
+
 ## Checkpoint 15 · strongest unfinished leads
 
 The [tenth greedy term](Greedy-Bh/tenth/finite/README.md) is now complete at every order. Determine exactly which finite orders have maximum skip cost one versus two, and formally verify the complete table. For the [Shankar hierarchy](Shankar-lattice-words/log-concavity/obstructions/README.md), identify the next sharp exponent after the nine checkpoint-15 obstructions.

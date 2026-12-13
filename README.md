@@ -1,5 +1,15 @@
 # Math proofs
 
+### 13 December 2026 · [Collision costs, six sharp stages and defect geometry](notes/Big-Math-Research-2026-12-13-16.md)
+
+**Three complete theorem-level results in their stated scope.** The [maximum collision cost in every tenth greedy gap](Greedy-Bh/tenth/cost/README.md) is classified: after the sharp onset 4,124 it is one on five classes modulo 30 and two elsewhere, with cost three only at orders 5 and 21. The [Shankar hierarchy](Shankar-lattice-words/log-concavity/six-stages/README.md) has six further sharp stages beginning at the unique finite obstruction ((10,11)). The [derangement defect locus](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/README.md) is an absolutely irreducible hypersurface of degree (16,742+280f) for every residual degree (f\ge2); its quadratic normalization has genus at least 106.
+
+- [Tree ties](Tree-transmission/ties/arithmetic/effective/windows/count/height/derivative/README.md): only 27 and 86 through (2^{1,200,000}); every later tie requires (H>2^{18,787}) and (H>K^{1/32}). The last order remains unknown.
+- [A369303](A369303/boundary/README.md): eight trials advance by 41,707,605,252,385,401,166,641,012,112 outputs; 762,499,536,049,318,910,019 specified holes lack 8 at the first crossing. The eventual bit remains unknown.
+- [Erdős #614](Erdos-614-fifteen-vertices/adjacent/README.md): the nongood coefficient doubles to (567/50), and the negative (n^{14/15}) multiplier improves to 1.89. The linear interval is unchanged.
+
+Six Astra/xhigh hostile reviews passed. One tree endpoint discrepancy and one invalid A369303 enlargement step were corrected before publication. External specialist review, formal verification and priority confirmation remain pending.
+
 ### 13 December 2026 · [The complete tenth greedy term, nine sharp obstructions and all filter degrees](notes/Big-Math-Research-2026-12-13-15.md)
 
 **Three complete theorem-level results in their stated scope.** The [tenth greedy \(B_h\) term](Greedy-Bh/tenth/finite/README.md) is determined for every positive order; exactly two skipped values require three collision copies, at orders 5 and 21. The [Shankar hierarchy](Shankar-lattice-words/log-concavity/obstructions/README.md) has nine further sharp stages, beginning with a finite obstruction that refutes the proposed \(O_{11}\) value. [Every polynomial filter](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/README.md) of the five-cell derangement series has an explicit minimum span-degree pair.

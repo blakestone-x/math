@@ -1,5 +1,16 @@
 # Proof fleet scoreboard
 
+## [Collision costs, six sharp stages and defect geometry · 13 December 2026](notes/Big-Math-Research-2026-12-13-16.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Tenth-gap collision cost](Greedy-Bh/tenth/cost/README.md) | Exact for every positive order. From 4,124: cost one on five classes mod 30, two elsewhere; cost three only at 5 and 21. | 17,030 short witnesses, 55 residual batches over 3.74B integer boxes, exact ledgers and hostile scalar replays. |
+| [Restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/six-stages/README.md) | Six further sharp stages: four finite obstructions and the (O_{16},O_{17}) limits; strict (123/64) afterward. | 60,492 positions, 117,430 Newton coefficients, 1.59M submitted boxes and a 2.48M-box independent audit. |
+| [Residual-filter defect loci](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/README.md) | One absolutely irreducible hypersurface of degree (16,742+280f) for every (f\ge2); quadratic genus at least 106. | Three modular transitivity witnesses, degree and ramification reconstruction, all 210 symbol pairs. Rational quadratic existence remains open. |
+| [Tree-tie height](Tree-transmission/ties/arithmetic/effective/windows/count/height/derivative/README.md) | Only 27 and 86 through (2^{1,200,000}); later ties require (H>2^{18,787}) and (H>K^{1/32}). | Full 2.79B-pair sieve plus altered-precision replay. Partial: no absolute last order. |
+| [A369303 boundary](A369303/boundary/README.md) | 41,707,605,252,385,401,166,641,012,112 further outputs; exact terminal-hole bands at the first crossing. | Corrected contact induction and independent automaton. Leading-8 bit remains open. |
+| [Erdős #614, (k=13)](Erdos-614-fifteen-vertices/adjacent/README.md) | Nongood fraction (ge(567/50)d^{-1/3}-O(d^{-4/9})); negative multiplier 1.89. | 97,917-point rational certificate and independent spectral audit. No fixed positive fraction; linear interval unchanged. |
+
 ## [Complete tenth term, nine sharp obstructions and arbitrary filter degrees · 13 December 2026](notes/Big-Math-Research-2026-12-13-15.md)
 
 | Question | Answer in the draft | Verification and scope |
