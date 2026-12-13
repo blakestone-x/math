@@ -1,0 +1,3 @@
+# Fathom proof batch 2266
+
+We determine the sharp second-largest planar distance multiplicity at fixed order and fixed matching number of the diameter graph. A matching of opposite diameters in a regular even polygon and a regular odd cycle give the two extremal regimes, with both types at the transition. [Proof and equality cases](../Erdos-132-convex-lattice/sharp-second-distance-multiplicity-by-diameter-matching-2266/theorem.md). An independent audit reconstructed the occupancy bound and tested all 73,471 eligible square and triangular lattice subsets. This is about the second rank, not the full rarity conjecture.
