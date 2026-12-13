@@ -1,0 +1,3 @@
+# Fathom proof batch 2279
+
+For nineteen sites with at least ten strict hull vertices, this proves the eight-endpoint one-tree, six-retained case in the strict gap without cuts. [Proof and exact scope](../Erdos-132-convex-lattice/n19-eight-active-six-retained-diameter-tree-high-hull-no-cuts-2279/theorem.md). The extra hull vertices give two actual exterior isolates for the scale and packing bounds. A separate referee rebuilt the marked cases and used independent trisection of the geometric charts. This proof does not assume or classify a smaller hull, and proves no result for other retained counts or cuts.
