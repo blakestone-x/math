@@ -1,0 +1,3 @@
+# Fathom proof batch 2306
+
+This proves the weak-gap cut case for nineteen planar sites with at least eleven strict hull vertices and original diameter paths of five and four vertices. [Proof and exact scope](../Erdos-132-convex-lattice/n19-five-vertex-and-four-vertex-diameter-paths-high-hull-weak-with-cuts-2306/theorem.md). An independent audit enumerated every original singleton allocation and cut word without truncation, and confirmed both orientations and the equality boundary m=w. Together with 2301 it covers the stated topology with cuts in both gap regimes; no no-cut or lower-hull statement is inferred.
