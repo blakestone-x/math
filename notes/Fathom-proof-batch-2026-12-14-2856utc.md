@@ -1,0 +1,3 @@
+# Seven- and eight-input charts for two ten-square incidences
+
+The [independently audited theorem](../Square-Partitions/ten-square-two-residual-incidences-finite-branch-2856/theorem.md) reduces the regular stationary reconstruction of the two named ten-square incidences to explicit finite branch choices given seven or eight continuous parameters. Exact completeness of the construction uses the pressure bounds and the proof in the note; numerical warm configurations are regression tests only. The theorem does not count stationary roots across the continuous parameter domain, eliminate either incidence, or determine the minimum perimeter.
