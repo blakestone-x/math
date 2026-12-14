@@ -1,0 +1,3 @@
+# Proof batch 3051
+
+The [theorem](../Erdos-132-convex-lattice/three-term-sharp-same-row-separation-3051/theorem.md) determines the quadratic, linear and constant terms of the minimum normalized same-row separation, with a uniform O(1/N) error. The lower bound uses actual angular and projection gains; a two-arc configuration realizes every junction with precisely its prescribed supports and attains the expansion. Independent audit reconstructed the uniform error, analytic bounds and all physical witness distances, and matched the public 3047 pin and exact replay. This does not claim a finite-order optimizer classification, priority or an all-orders Erdős #132 solution.
