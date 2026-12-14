@@ -1,0 +1,112 @@
+--- public-2760/verify.js
++++ 2958/verify.js
+@@ -1,4 +1,4 @@
+-// Exact retained P11 no-cut rigidity, 21 sites and ten actual lengths.
++// Original retained P11/no cut, >=21 sites/exact ten lengths; population-lower-bound atlas only.
+ // Standard Node; each unresolved terminal raises after reporting it.
+ "use strict";
+ const assert = require("node:assert/strict"), digest=require("node:crypto").createHash("sha256");
+@@ -225,7 +225,7 @@
+  if(rankSquared[7][1]<=2*S-sq(D)[1])return false;
+  if(lens[1][0]*1000>lens[0][1]*1932)return false;
+  const idx=selected[0], U=P[idx],Y=P[active], dir=vs(Y,U),inv=rat(one,q),ex=vm0(inv,dir),ey=[km(-1,ex[1]),ex[0]];
+- const N=21-P.length, optional=[];
++ const N0=21-P.length, optional=[]; // rigorous lower bound on optional sites, not exact total
+  const maskOf=(I,cap=8)=>{let m=0;for(let t=0;t<=cap;t++)if(maskHit(I,rankSquared[t]))m|=1<<t;return m;};
+  for(let i=1;i<9;i++)for(let j=0;j<i;j++){
+    const R=lens[i],T=lens[j];
+@@ -242,14 +242,14 @@
+     if(good)optional.push({i,j,sig,W,masks});
+    }
+  }
+- if(optional.length<N)return false;
++ if(optional.length<N0)return false;
+  let E=Array.from({length:optional.length},()=>new Uint16Array(optional.length));
+  for(let i=0;i<optional.length;i++)for(let j=0;j<i;j++)E[i][j]=E[j][i]=maskOf(vsq(vs(optional[i].W,optional[j].W)),7);
+  let alive=optional.map((_,i)=>i);
+  // Degree core of the compatible optional positions.
+  for(;;){
+-   const nw=alive.filter(i=>alive.reduce((s,j)=>s+(E[i][j]!==0),0)>=N-1);
+-   if(nw.length<N)return false;
++   const nw=alive.filter(i=>alive.reduce((s,j)=>s+(E[i][j]!==0),0)>=N0-1);
++   if(nw.length<N0)return false;
+    if(nw.length===alive.length)break;
+    alive=nw;
+  }
+@@ -262,7 +262,7 @@
+  }
+  const cc=[], d=i=>alive.reduce((s,j)=>s+(E[i][j]!==0),0);alive.sort((i,j)=>d(j)-d(i));
+  for(const i of alive){let k=0;while(k<cc.length&&cc[k].some(j=>E[i][j]!==0))k++;if(k===cc.length)cc.push([]);cc[k].push(i);}
+- if(cc.length<N)return false;
++ if(cc.length<N0)return false;
+  if(allowMiss<=3){
+    const b=P.length-active,M=optional.length,G=Array.from({length:M+b},(_,i)=>i);
+    function root(x){while(G[x]!==x)x=G[x];return x;}
+@@ -283,9 +283,9 @@
+    }
+    const cs=[...free.values()].sort((a,b)=>b-a);
+    for(let j=0;j<allowMiss-required.size&&j<cs.length;j++)capacity+=cs[j];
+-   if(capacity<N-imax)return false;
+- }
+- if(N>=3){
++   if(capacity<N0-imax)return false;
++ }
++ if(N0>=3){
+    let fuel=220;
+    function can(v,k){
+      if(v.length<k)return false;
+@@ -293,32 +293,14 @@
+      for(let j=0;j+k<=v.length;j++)if(can(v.slice(j+1).filter(w=>E[v[j]][w]),k-1))return true;
+      return false;
+    }
+-   if(!can(alive,N))return false;
+- }
+- {
+-  const fixed=Array(9).fill(0), grp=Array(optional.length), colorMask=Array(optional.length);
+-  for(let k=0;k<cc.length;k++)for(const i of cc[k])grp[i]=k;
+-  for(let i=0;i<P.length;i++)for(let j=0;j<i;j++){
+-   if(dia[i]===j)continue;
+-   const m=maskOf(vsq(vs(P[i],P[j])));
+-   for(let z=0;z<9;z++)if(m&(1<<z))fixed[z]++;
+-  }
+-  for(const i of alive){const row=new Uint16Array(cc.length);for(const j of alive)row[grp[j]]|=E[i][j];colorMask[i]=row;}
+-  for(let z=0;z<9;z++){
+-   const bit=1<<z,best=Array(cc.length).fill(0);
+-   for(const i of alive){
+-    const a=optional[i].masks.filter(x=>(x&bit)!==0).length;
+-    let b=0;for(let m of colorMask[i])if(m&bit)b++;
+-    best[grp[i]]=Math.max(best[grp[i]],2*a+Math.min(N-1,b));
+-   }
+-   best.sort((a,b)=>b-a);
+-   if(fixed[z]+fd(best.slice(0,N).reduce((a,b)=>a+b,0),2)<22)return false;
+-  }
+- }
++   if(!can(alive,N0))return false;
++ }
++
+  return true;
+ }
+ 
+ 
++assert.equal(process.argv.length,2,"no arguments");
+ const cap=340000;
+ let rows=[];const pc=n=>{let k=0;for(;n;n&=n-1)k++;return k;};
+ const r8=m=>{let x=0;for(let i=0;i<8;i++)if(m&(1<<i))x|=1<<(7-i);return x;};
+@@ -327,7 +309,7 @@
+  const sel=[1,3,5,7].filter((_,k)=>bitS&(1<<k)),ordinary=bitS>>4;
+  if(sel.length===0)continue;
+  for(let m=0;m<1024;m++){
+-  const imax=Math.min(pc(bitS)+pc(m)-12,10-pc(bitS));
++  const imax=pc(bitS)+pc(m)-12;
+   if(imax<1)continue;
+   const edges=[];for(let k=0;k<8;k++)if(m&(1<<k))edges.push([k+1,k+2]);
+   const name=sel.map(t=>t+1).join("")+":"+ordinary+":"+m;
+@@ -395,7 +377,7 @@
+  all[0]++;all[1]+=vis;all[2]=Math.max(all[2],deep);all[3]+=blocked;largest=Math.max(largest,vis);
+  for(let j=0;j<5;j++)byCode[j]+=stats[j];
+  const a=JSON.stringify([i,row.name,vis,deep,blocked,stats]);digest.update(a+"\n");
+- if(blocked||process.env.ROW_DETAIL==="1")console.log(a);if(blocked)console.log(JSON.stringify(examples));
++ if(blocked)console.log(a);if(blocked)console.log(JSON.stringify(examples));
+  assert.equal(vis,stats.reduce((a,b)=>a+b,0));
+  assert.equal(vis,2*(stats[0]-blocked)+1);
+  assert.equal(blocked,0);
