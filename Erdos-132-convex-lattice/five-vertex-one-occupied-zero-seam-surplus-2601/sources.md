@@ -1,0 +1,8 @@
+# Exact dependency and review record
+
+This packet is analytic. No floating-point observation, finite search, or other unreleased proof is a premise. The two external dependencies are immutable publications in this repository:
+
+- [2597](https://github.com/blakestone-x/math/blob/16272f5fbd0f0cc9cb2674e95f70a389c41fad43/Erdos-132-convex-lattice/seam-deletion-zero-surplus-2597/theorem.md), exact SHA-256 `732b3cfdd9ca3672c4b898facae630dbcbf0ea36de2e88bf226a1d6eaa236c74`. Used for original-site seam degree and separation geometry in §1, local pin and zero-bonus refinements in §2, and the specific §4 pin arguments whose footprint is checked in the new proof. The older global theorem expressly excluded the t=5, one-occupied, zero-retained-surplus conclusion.
+- [2579](https://github.com/blakestone-x/math/blob/56a2da17afb82989e9ee5ea1c0fc913a432a8159/Erdos-132-convex-lattice/bare-path-edge-one-occupied-all-orders-2579/theorem.md), exact SHA-256 `d732bea794a7968c72fa45088f13011a33369c5ce3ac09d99dd9dbec81be80be`. Used for the original-site word and ledger, six slots (including the checked t=5 role identities), local supported contact possibilities, bracketing, and marked-switch turn identities. The older theorem excluded simultaneous selected seams and pins.
+
+Both pinned leaves were re-read in the exact versions above on 2026-12-14 UTC. The new ingredients are the sole-central-column terminal comparisons, the swapped-radii reciprocal calculation, and its coupling to the two exact retained overrun counts. Earlier fixed-palette cases are neither used nor claimed novel here. No independent verification or priority claim is encoded in these leaves.
