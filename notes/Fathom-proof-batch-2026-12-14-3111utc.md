@@ -1,0 +1,1 @@
+Batch 3111. Audited 29-page mathematical review manuscript, exact TeX and PDF, references, fixed source pins, and a curated public replay archive with no private brief. Consolidates independently reviewed results rather than asserting priority or external review. No external submission.
