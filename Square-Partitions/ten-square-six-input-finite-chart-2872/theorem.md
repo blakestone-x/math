@@ -1,0 +1,31 @@
+# Six-input finite reconstruction of the two non-Cox ten-square incidences (2872)
+
+Let the ten equal-area regular stationary chambers in the unit square have one of the two marked embedded incidences 14427 or 14428 of [2856][lower]. Each is a Jordan disk with prescribed area \(1/10\), positive-length circular or straight interfaces meeting by the stated regular triple and wall rules, and the actual signed pressure equations. The candidate class does not impose reflection. We count internal length once and no wall length, but no length minimization is used here.
+
+**Corollary.** Every such stationary drawing occurs in a finite-branch reconstruction from six real inputs. For fixed inputs there are at most **1,872** marked drawings for 14427 and **11,232** for 14428 satisfying the geometry, stationarity and prescribed areas. This is a chart with finite fibers, not a count of stationary drawings over the six-dimensional input domain. It is neither a realizability theorem for any input, an exclusion of either incidence, nor an optimality or fragmentation result.
+
+The inputs are the six lower coordinates in [2856, §2][lower]: \((a_1,r_1,a_7,r_7,s,t)\) for 14427; \((a_7,r_7,\xi,w,\eta,t)\) for 14428. Neither the central turn split nor the arclength of 89 is an additional free variable.
+
+## 1. Reconstruct the lower part and fix the neighbor sheets in one gauge
+
+Apply the central area equation in [2856, §5][lower], including the parallel-chord fallback and positive/minor tests, to obtain at most 26 central candidates. Then apply the one-side area rules of [2856, §3][lower]. These give at most six choices each on wires 29 and 68 for 14427, and on wires 19, 29 and 68 (19 before 29 on the right) for 14428. Retain both possible minor-angle intervals and the exact pressure exclusions of every flat straight case. Thus the numbers of completed lower configurations to keep are at most \(26\cdot 6^2=936\) and \(26\cdot 6^3=5616\), respectively. They give the cap and side areas and label 0's area, the wall tips and interior triples that have been determined so far, and the lower ends of the three unfinished edges 39, 89 and 58. These unfinished edges have their already-determined initial tangents and signed curvatures; no upper point on them is chosen yet.
+
+Use a single common quadratic gauge \(\psi_0=0\), after using \(p_0=0\). If an oriented known edge \(ij\) passes through \(X\) with right normal \(n\), its exact sheet difference is
+\[
+ \psi_i(x)-\psi_j(x)=\tfrac12(p_i-p_j)|x-X|^2+n\cdot(x-X).
+\]
+The known neighboring pressure and this difference propagate the next sheet. In 14427 propagate 2 directly via 02, then 3 via the forced wall edge 23. In 14428 propagate 1 via 01, then 2 via forced 12 and 3 via forced 23. In both, propagate 6 via 06 and then 5 via forced 56, and 8 and 9 via 08 and 09 directly. Reverse directed differences when necessary. This fixes exactly the four top-neighbor sheets \(3,9,8,5\) in the same gauge without an input for the common arc 89. By the stationary-sheet construction [2671, §1][sheet] every actual network has these same propagated values; for proposals, require consistency of the formula with all already-determined edges and pressures. A common shift of coordinates putting the top at \(y=0\) applies to every sheet together, not separate gauges for different branches. Reject unless the resulting vertical linear coefficients of sheets 3 and 5 agree, as an actual pair of perpendicular top tips would require.
+
+## 2. Complete the marked top chamber and close the remaining edges
+
+The top chamber is \(K=4\). From its right to its left tip the exterior neighbors of its four internal arcs are exactly \(A,B,C,D=3,9,8,5\), as verified by the [2856][lower] cyclic triples \(349,489,458\); the right and left tips are those of 34 and 45, respectively. Its only wall interval is on the open top side. The actual consecutive neighbor interfaces \(39,89,58\) supply the unit-support identities among those fixed sheets. Their endpoints on the lower network are \([239],[089],[568]\), respectively, in both graphs. These are exactly the hypotheses checked by [2864][top] for an eventual actual top completion. No existence or consistency of the unfinished interfaces is assumed of an arbitrary proposed lower configuration; any accepted completion must realize them.
+
+Use [2864][top] with prescribed area \(1/10\). It gives at most two marked completions of the chamber and hence its three upper interior triples. This count includes all projected ranks and the inverted null-line case; it does not rely on selecting generic parameters or dividing by a possibly zero rank minor. For each such chamber the three unfinished edges from the fixed lower triples to the corresponding upper triples are determined by their known supports, tangent orientation and positive minor arc condition (or the straight segment). They must match both endpoints and all prescribed tangent and pressure conditions. Thus each candidate top chamber allows at most one full drawing. Multiply the two finite counts from §1 by two.
+
+Finally require every actual fixed wall mark, single counterclockwise square wall traversal, positively ordered tips, the open-square embedded Jordan incidence, all tangent and curvature equations, and all prescribed areas. In particular require areas \(3,5,8,9\) after completing the top chamber, even where one follows from signed area addition. Reject coincident vertices, extraneous support intersections, wrong tangents, overlaps or edges outside the square; the mere algebraic sheet or signed drawings are not partitions. Every stationary drawing in the stated class enters these finite branches and passes the tests. No further scope is inferred.
+
+This synthesis uses the existing exact geometric reductions and performs no new numerical search.
+
+[lower]: https://github.com/blakestone-x/math/blob/6475d26513c6ede58ed39b13e57262836fcc12fa/Square-Partitions/ten-square-two-residual-incidences-finite-branch-2856/theorem.md
+[top]: https://github.com/blakestone-x/math/blob/4939a9e204286c42ee4ec3ad5afbecc1d1da39c4/Square-Partitions/rectangle-four-neighbor-top-sheet-completion-2864/theorem.md
+[sheet]: https://github.com/blakestone-x/math/blob/9930c3408129eaf91ab5c6560c908d98debe597d/Square-Partitions/gradient-rectangle-stationary-identity-2671/README.md
