@@ -1,0 +1,3 @@
+# Proof batch 3052
+
+The [finite-range synthesis](../Erdos-132-convex-lattice/n5-through-n22-complete-3052/theorem.md) proves that for every n from 5 through 22, every n-point planar set determines two different positive distances, each occurring on at most n original unordered pairs. The classical smallest cases, the exact classification deductions, and each later fixed-order theorem are explicitly credited and pinned. Two independent nonauthors checked the full order census, original-pair arguments, exact direct source hashes and Git objects, and cold replay. This is a contiguous finite range, not a claim of new priority at the old orders, external peer review, formal verification or a solution for arbitrary n.
