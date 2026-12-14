@@ -1,0 +1,1 @@
+Erratum to batch 3075: only its original Erdős #132 applications require an additional no-active-pin-minimum condition (automatic for m≤D−1). The local contact saturation theorem is unchanged. The historical review branch and original commit are retained.

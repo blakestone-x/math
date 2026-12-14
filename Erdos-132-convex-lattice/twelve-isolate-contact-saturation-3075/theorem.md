@@ -1,12 +1,14 @@
 # Twelve-site minimum-contact saturation and its strict seam-free rarity applications (3075)
 
+> **Scope correction (batch 3080):** The local twelve-site classification is unchanged. The rarity applications below require that no original minimum pair joins an active site to an unsupported isolate; the condition is automatic when \(m\le D-1\). The original application inadvertently omitted active–unsupported pairs. See [the erratum](ERRATUM.md).
+
 **Local theorem.** Let \(Q\) have twelve distinct planar sites at mutual distances at least \(m>0\). If at least 24 unordered pairs in \(Q\) have distance \(m\), the sites, up to similarity and reflection, are precisely the triangular-lattice sites in
 \[
  0\le x,y\le3,\qquad 1\le x+y\le4,
 \]
 where the unit lattice axes have angle \(60^\circ\) (lattice spacing \(m\)). In particular at most six sites can be strictly exposed by linear functionals on \(Q\).
 
-**Rarity applications.** Normalize the two largest realized lengths of the original set to \(D>1\) and one; write \(m\) for its minimum and \(w=\sqrt{D^2-1/4}-\sqrt3/2\). Suppose \(m<w\) and no original diameter isolate has actual unit contacts to distinct diameter mates of an original pivot. With exactly four original edge-bearing diameter components:
+**Rarity applications.** Normalize the two largest realized lengths of the original set to \(D>1\) and one; write \(m\) for its minimum and \(w=\sqrt{D^2-1/4}-\sqrt3/2\). Suppose \(m<w\) and no original diameter isolate has actual unit contacts to distinct diameter mates of an original pivot. Assume also that no original minimum pair joins a diameter-active site to an unsupported diameter isolate. This extra condition holds if \(m\le D-1\): a diameter mate \(R\) of the active site and the unsupported isolate \(X\) satisfy \(|R X|<1\), so if their active–unsupported pair had length \(m\), the triangle inequality would give \(D<m+1\). With exactly four original edge-bearing diameter components:
 * at order 23, the case with at least five unsupported diameter isolates is impossible for a failure of two rare lengths;
 * at order 24, the 12-active case is impossible for a failure of two rare lengths.
 
@@ -35,7 +37,7 @@ Suppose there were a failure. By [3072], the diameter graph is a forest and the 
 \]
 For \(n=23,i\ge5\), we have \(a_0=11\). Equality in the first inequality then forces \(i=5,\beta=1,u=c_0=r=0\). For \(n=24,a_0=12\), [3072] supplies exactly the same values. The sole multiedge component is a nonstar in both cases, so \(s_\star=0\). Consequently \(B=j=7\) and there are exactly twelve diameter isolates.
 
-The original minimum bounds in [3072] give at most \(u+s_\star=0\) minima on two active sites and at most \(B-c_0-j=0\) mixed minima. Thus **all** original minimal pairs lie on the twelve isolates. This alone rules out the \(n=24,a_0=12\) case by \(c(12)=24<25\).
+The original minimum bounds in [3072] give at most \(u+s_\star=0\) minima on two active sites and at most \(B-c_0-j=0\) active–supported minima. Active–unsupported minima are excluded by the extra hypothesis; they do not fall under the active–supported bound. Thus **all** original minimal pairs lie on the twelve isolates. This alone rules out the \(n=24,a_0=12\) case by \(c(12)=24<25\).
 
 At \(n=23\), apply the local theorem at the same original \(m\) to the twelve isolates. If \(X\) is any one of the seven supported isolates, choose an original active unit support \(R\). For every other isolate \(Y\), \(|Y-R|\le1\): \(Y\) has no diameter partner and all realized lengths below \(D\) are at most one. Therefore
 \[
