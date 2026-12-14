@@ -1,0 +1,3 @@
+# Proof batch 3058
+
+The [theorem](../equal-area-square-partitions/three-label-two-triple-bound-3058/theorem.md) proves that any minimizing partition of a free-wall rectangle into three positive prescribed areas has at most two interior triple junctions, even allowing disconnected labels. It strengthens this to at most one under the stated small balanced-area conditions and gives necessary, not sufficient, network types. A nonauthor reconstructed the geometric competitors, pressure estimate, area floors and topology and matched every exact public pin and cold replay. This does not classify all minimizers below the area floor of prior work.
