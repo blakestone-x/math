@@ -1,0 +1,3 @@
+# Proof batch 3018
+
+The [independently audited proof](../Erdos-132-convex-lattice/selected-seven-path-nine-lengths-3018/theorem.md) forces nine distinct distances above twice the larger selector displacement from a retained seven-vertex path and two actual distinct selectors at distinct pivots. It allows any spans, even unequal displacements, and uses the stated exterior original diameter component and displacement lower bound. The counting transfer proves two rare distances through order 22 under these hypotheses; original 2965 gives the exact multipin sole-P7 branch. All four public pins and 700,184 exact boxes replayed. This is an independent general theorem, not a release of another proof packet or an unrestricted n22 result.
