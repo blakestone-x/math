@@ -1,0 +1,118 @@
+--- public-2829/nonstar.js
++++ 2969/verify.js
+@@ -25,7 +25,7 @@
+ const clip=(a,b)=>[Math.max(a[0],b[0]),Math.min(a[1],b[1])];
+ const hit=(a,b)=>a[1]>=b[0]&&b[1]>=a[0], bad=(a)=>a[0]>a[1];
+ const e=Array(N).fill(0),stat=Array(5).fill(0),sur=[];let qi,xi,md=0,vis=0,ret=0,roots=0;
+-const [rn,UN,occupied,hereNS,otherNS,shard=0,nshards=1,bandLow=rn]=process.argv.slice(2).map(Number), nneed=19;
++const [rn,UN,occupied,hereNS,otherNS,shard=0,nshards=1,bandLow=rn]=process.argv.slice(2).map(Number), nneed=20;
+ assert([0,1,2].includes(occupied)&&rn>=4&&UN<=13&&(hereNS||otherNS));
+ const both=!!(hereNS&&otherNS), use2797=process.env.MATCH2797==="1";
+ const chosenBand=(!occupied ? (both ? 33/4 : hereNS ? 6 : 7) :
+@@ -261,7 +261,7 @@
+       for(const sgn of [-1,1])site.push({key,i:N-1,j,a,z,sgn,dbl,LM:sgn===1?lm:gm,RM:sgn===1?gm:lm});
+     }
+   }
+-  if(site.length<17)return 2;
++  if(site.length<18)return 2;
+   const Dmask=1<<(N-1), lowmask=Dmask-1;
+   const active=(P)=>P.i===N-1||P.LM===Dmask||P.RM===Dmask;
+   const isInterior=(T)=>T.a[0]>0&&T.a[1]<H[0]&&2*H[1]*T.z[1]<X[0]*T.a[0];
+@@ -290,8 +290,8 @@
+   for(let i=1;i<site.length;i++)for(let j=0;j<i;j++)if((A[i][j]&(1<<8))&&!possibleActive[i]&&!possibleActive[j]&&
+        (!occupied||!spoke(i,j)||!crossY(i,j)))A[i][j]=A[j][i]=A[i][j]&~(1<<8);
+   for(;;){
+-    const next=alive.filter(i=>alive.reduce((s,j)=>s+(A[i][j]!==0),0)>=16);
+-    if(next.length<17)return 2;
++    const next=alive.filter(i=>alive.reduce((s,j)=>s+(A[i][j]!==0),0)>=17);
++    if(next.length<18)return 2;
+     if(next.length===alive.length)break;
+     alive=next;
+   }
+@@ -309,7 +309,7 @@
+     if(v&4)V.LM&=~1;if(v&2)V.RM&=~1;
+     for(let j=0;j<site.length;j++)if(forcedActive[j]&&(v&~diamTo(site[j])))A[i][j]=A[j][i]=A[i][j]&~1;
+   }
+-  alive=alive.filter(i=>site[i].LM&&site[i].RM);if(alive.length<17)return 2;
++  alive=alive.filter(i=>site[i].LM&&site[i].RM);if(alive.length<18)return 2;
+   const exterior=i=>{const T=site[i];return T.i<9&&(T.LM&lowmask)!==0&&(T.RM&lowmask)!==0&&2*H[1]*T.z[1]>X[0]*T.a[0];};
+   const side=(i,j)=>site[i].sgn!==site[j].sgn;
+   const outside=alive.filter(exterior);
+@@ -421,15 +421,15 @@
+    for(let x=0;x<V.length;x++)for(let y=0;y<x;y++){
+     for(let m=A[V[x]][V[y]]&511;m;m&=m-1)cap[31-Math.clz32(m&-m)]++;
+    }
+-   return cap.every(x=>x>=22);
++   return cap.every(x=>x>=23);
+   }
+   if(!quota(alive)){gs.quota++;return 2;}
+   const needD=(hereNS?(both?3:4):2)+(otherNS?(both?3:4):1)+(!occupied||(both&&occupied===1)?1:0);
+   const spanThreshold=sub(f,kDiv(mult(rt(kMul(3,unit)),X),2))[1];
+   function hall(C){
+    const f=new Int16Array(1024);
+-   const F=Array.from({length:21},()=>new Int16Array(9)), M=Array.from({length:21},()=>new Int16Array(9));
+-   const pairs=Array.from({length:21},()=>new Uint16Array(21));
++   const F=Array.from({length:22},()=>new Int16Array(9)), M=Array.from({length:22},()=>new Int16Array(9));
++   const pairs=Array.from({length:22},()=>new Uint16Array(22));
+    const fat=Array(9).fill(0);
+    function edge(i,j,c){
+     f[c]++;pairs[i][j]=pairs[j][i]=c;
+@@ -455,7 +455,7 @@
+    const yRadial=C.reduce((z,i)=>z+(site[i].j===0),0);
+    if(use2797&&yRadial>(spanThreshold<S?2:3))return false;
+    let tMin=0;
+-   for(let i=0;i<21;i++){
++   for(let i=0;i<22;i++){
+      const row=pairs[i];let deg=6;
+      if(role[i]===1)deg=forcedD[i]>=2?1:3;
+      else if(use2797&&role[i]===-1&&row.some(m=>m===U))
+@@ -463,21 +463,10 @@
+      if(F[i][0]>deg)return false;
+      tMin+=Math.min(deg,M[i][0]);
+    }
+-   if(tMin<44)return false;
+-   const vertexFeasible=i=>M[i].some((u,k)=>u>=2&&fat[k]-F[i][k]<=20);
+-   for(let i=0;i<21;i++)if(!vertexFeasible(i))return false;
+-   function pairFeasible(i,j){
+-    const mask=pairs[i][j], forced=(mask&(mask-1))===0?mask:0;
+-    for(let k=0;k<9;k++){
+-      const b=1<<k;
+-      if(M[i][k]+M[j][k]-((mask&b)!==0)>=3&&fat[k]-F[i][k]-F[j][k]+(forced===b)<=19)return true;
+-    }
+-    return false;
+-   }
+-   for(let i=0;i<21;i++)for(let j=0;j<i;j++)if(!pairFeasible(i,j))return false;
++   if(tMin<46)return false;
+    for(let b=1;b<1024;b*=2)for(let m=0;m<1024;m++)if(m&b)f[m]+=f[m^b];
+    const count=(v)=>{let n=0;while(v){n++;v&=v-1;}return n;};
+-   for(let m=1;m<1024;m++){const d=22*count(m&511)+((m&512)?needD:0);if(210-f[1023^m]<d)return false;}
++   for(let m=1;m<1024;m++){const d=23*count(m&511)+((m&512)?needD:0);if(231-f[1023^m]<d)return false;}
+    return true;
+   }
+   // Greedy coloring of the permitted-distance graph upper-bounds clique size.
+@@ -488,13 +477,13 @@
+     let k=0;while(k<cc.length&&cc[k].some(j=>A[i][j]!==0))k++;
+     if(k===cc.length)cc.push([]);cc[k].push(i);
+   }
+-  if(cc.length<17)return 2;
++  if(cc.length<18)return 2;
+   if(alive.length<=26){
+     let draws=0;
+     function feasible(C,F){
+       if(++draws>1100)return true; // inconclusive retains box
+-      if(C.length+F.length<17||!quota(C.concat(F)))return false;
+-      if(C.length===17){
++      if(C.length+F.length<18||!quota(C.concat(F)))return false;
++      if(C.length===18){
+         const ex=C.filter(exterior);
+         const exE=[];
+         for(const i of ex)for(const j of ex)if(i<j&&ed(i,j))exE.push([i,j]);
+@@ -505,7 +494,7 @@
+         return hall(C);
+       }
+       const rem=F.slice();
+-      while(C.length+rem.length>=17){
++      while(C.length+rem.length>=18){
+         const i=rem.pop();
+         if(feasible(C.concat([i]),rem.filter(j=>A[i][j])))return true;
+       }
