@@ -1,0 +1,1 @@
+Batch 3084 exact with two independent final audits. Gives the transition order along every fixed area-ratio ray, the exact critical ratio and all ties and slope drops, with genuine four-phase examples. Builds on exact value 3079. No priority or external review claim.
