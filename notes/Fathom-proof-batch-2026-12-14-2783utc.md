@@ -1,0 +1,3 @@
+# Proof batch 2783: one extra site at odd cylindrical breadth
+
+The [audited odd-threshold theorem](../A371823/one-extra-odd-cylindrical-breadth-2783/theorem.md) classifies all length-one-above-minimum circular permutations at odd breadth r≥5. The largest label must be next to zero; removing it recovers one of the two minimum orientations. Thus exactly four normalized words occur. The analytic proof follows the actual overlapping windows rather than assuming the defect stays in one gap. Threshold three is explicitly excluded. No greedy maximal trajectory or longer-length classification is claimed.
