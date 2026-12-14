@@ -1,0 +1,11 @@
+# 2898 provenance and verification
+
+The proof is analytic. The support geometry, reflection, convex polygon bound, and comparison constants are proved in the theorem. The following immutable public sources are used only for the actual equal-ten label consequences:
+
+* [2673](https://github.com/blakestone-x/math/blob/c32173aeb4c5503249be19f01f0e4fd1abed245f/Square-Partitions/rectangle-minimizer-regularity-finite-topology-2673/theorem.md), SHA-256 `4d1d5399a172e3d90f95472090b616cadfd83237cd9f2745b065191e73c3dcaa`: regular rectangle finite representative and stationary curvature.
+* [2681](https://github.com/blakestone-x/math/blob/7aae7e293fb1d606ec9ce9cc52e5c1bc627c7fb6/Square-Partitions/rectangle-no-holes-global-minimizers-2681/theorem.md), SHA-256 `31f2432ba6e2109e1476e9969d4ca3f1af0c734f8d6ecaa9273942669c5e8301`: Jordan chambers and no holes.
+* [2700](https://github.com/blakestone-x/math/blob/0e4a3162fbc2af3c3b7fed1a4d61d0e0493f065b/Square-Partitions/ten-square-pressure-corner-topology-2700/theorem.md), SHA-256 `65929e826a2da88a7079627574a3784382966d9eec9d5f1f969eaa515127339c`: pure-pocket exterior special chamber, one wall interval on each adjacent side, pressure cap, and whole-label charge precedent.
+* [2599-v3](https://github.com/blakestone-x/math/blob/265818666028b388ebe713c6e9c32ae335ab0211/Square-Partitions/ten-square-signed-wall-chain-cut-2599/README.md), SHA-256 `97d6b3cba266daac8afb611467b9da0f17b7cb8cb5ccca358d7fcf0d961abc15`: the relative unit-square cut floor for the union of the other pieces of one label.
+* [2868](https://github.com/blakestone-x/math/blob/80e4bc4854e49e1bbe8cdfe8114c81d25e64a394/Square-Partitions/rectangle-quarter-pocket-minority-fence-2868/theorem.md), SHA-256 `fdb424c9fbd35ed35ffde645e2883dca4b18229381f90c24f7dc927bfad0c78b`: in an actual equal-ten minimum, the sole exterior chamber has area strictly larger than the pure quarter pocket.
+
+No numerical solver, compiled witness, or earlier convex-pocket branch is an input. The angle signs and exact geometric length and area factors are part of the proof. Run `sha256sum -c 2898.sha256` to check the packet. The applicability condition is nonpositive signed curvature along every smooth outer arc. No claim about positive-curvature branches, scope extension, priority, or external review is made.
