@@ -1,0 +1,3 @@
+# Three-point coset condition for aperiodic fixed cuts
+
+The [independently audited theorem](../Additive-Combinatorics/kneser-pollard-three-point-coset-test-2893/theorem.md) characterizes which summands pass the hereditary fixed-cut test in a finite abelian group and applies it to popular sums in certain composite and noncyclic quotients. Aperiodicity of the actual quotient cut is essential and is not interchangeable with being proper. The resulting numerical bounds apply under the stated sufficient gates only; the general numerical conjecture and false unrestricted stabilizer assertion are not restored.
