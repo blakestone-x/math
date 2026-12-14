@@ -1,0 +1,1 @@
+Batch 3098 exact independently audited. Under the stated original forest, minimum and bounded-defect population hypotheses for h≥145, two distances are rare. The proof combines induced-diameter packing and the minimum-path matching inequality; it has no palette, total-order, cut or selected-seam cap. Not unrestricted Erdős #132.
