@@ -1,0 +1,1 @@
+Batch 3105 exact independent audit, byte-identical widened local chart, and independent seating replay. This solves the original n=23 three-component strict-minimum branch with no selected seam, for any palette and all cuts. It does not settle unrestricted n=23 or other component counts by itself.
