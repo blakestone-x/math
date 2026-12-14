@@ -1,0 +1,1 @@
+Batch 3104 exact independent analytic audit and byte-matching case-0 replay. In the stated original n=23 strict seam-free three-component regime, a potential failure now needs exactly nine active vertices and eleven actual lengths. No unrestricted n=23 or surviving nine-active branch closure is asserted.
