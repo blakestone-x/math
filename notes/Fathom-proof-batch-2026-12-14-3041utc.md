@@ -1,0 +1,3 @@
+# Proof batch 3041
+
+The [proof](../Erdos-132-convex-lattice/n22-bare-p8-short-disconnected-complete-3041/theorem.md) closes the original 22-point bare, cut-free retained P8 short-minimum case when the minimum-distance graph on the isolates is disconnected. The argument reduces to one exact ledger and an eight-plus-six split. The six-vertex component has nine contacts; the resulting equilateral geometry contradicts the strict supporting normals. The nonauthor checked all nine original pins, independently enumerated the original component possibilities and matched the exact arithmetic replay. The short-minimum corollary also uses the published connected and decorated cases. It does not cover larger minima or claim unrestricted order 22.
