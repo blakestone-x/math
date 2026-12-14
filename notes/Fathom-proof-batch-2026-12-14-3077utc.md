@@ -1,0 +1,1 @@
+Batch 3077 v3 exact audited. Local thirteen-site contact bounds are separate from the original order-24 application, which requires no active–pin minima (automatic when m≤D−1). No unconditional claim for the active–pin residual; no external review claim.
