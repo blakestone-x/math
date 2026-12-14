@@ -1,0 +1,3 @@
+# Proof batch 3036
+
+The [theorem](../Erdos-132-convex-lattice/two-pin-nine-boundary-3036/theorem.md) proves two rare distances for an original diameter tree with exactly two pins, retained order r at least nine, 21 ≤ n ≤ r+13, and at most ten positive distances. The last assumption is automatic in an order-21 or order-22 failure here. The proof includes actual cuts and all original omissions, with a separate local contact lemma. Independent review matched thirteen exact public pins and all 47,628 case rows, including both reversed survivors and the geometric contradiction. It does not handle higher pin counts.
