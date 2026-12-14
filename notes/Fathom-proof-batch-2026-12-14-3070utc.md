@@ -1,0 +1,1 @@
+Batch 3070 independently audited exact. For three prescribed positive areas in a free-wall rectangle, a minimizing interface tree with two genuine triple junctions cannot have both terminal arms at either of its ends on the same wall. Does not exclude all two-junction trees or classify all minimizers.
