@@ -1,0 +1,22 @@
+# Batch 3096: order-23 strict seam-free forests with at least three diameter components
+
+**Theorem.** Let \(S\) consist of 23 distinct planar sites with at most ten actual positive distances. Normalize its two largest distances to \(D>1\) and one, and put \(w=\sqrt{D^2-1/4}-\sqrt3/2\). Suppose the original minimum satisfies \(m<w\), no diameter-isolate has original unit contacts to two distinct diameter mates of an original pivot, and the original diameter graph has at least three edge-bearing components. Then two distinct distances each occur on at most 23 unordered pairs.
+
+This is an original-set result. It does not assert the eleven-distance, one-component, two-component, selected-seam, or weak-minimum branches.
+
+**Proof.** Assume a failure. The original diameter graph is a forest, and [3078] excludes four or more components under the stated ten-distance cap without any assumption excluding active–pin minima. For exactly three components [3072] forces nine original active sites. All-star forests are excluded by [2183], so some original component is a nonstar, with at least four sites. It has four or five sites because each of the two other edge-bearing components uses at least two sites; in either case it is the only nonstar.
+
+If the nonstar has four sites, it is a four-vertex path and the remaining two components have sizes two and three. These are stars, so the unrestricted original-graph result [2180] applies. If the nonstar has five sites, the others are bare edges. The only nonstar trees of size five are the path and the tree of degree sequence \(3,2,1,1,1\). The bare five-vertex path is excluded by [3089].
+
+For the remaining degree sequence let \(v\) be the degree-three pivot and \(u\) its sole nonleaf mate. We verify the precise fan order needed in [3085]. Start the original oriented diameter half-period of [1964] at a jump before this component. Its two index ranges are disjoint modulo the original active count; each original unordered diameter appears once in the half-period. Use the row/column exchange if necessary so that \(v\) is a row. Both coordinates in this lifted word are nondecreasing, so all its spokes are in one row, with distinct ordered columns \(c_1<c_2<c_3\). Every earlier row has column at most \(c_1\), and every later row has column at least \(c_3\). If the middle column belonged to \(u\), its additional diameter would not occur at any row, contrary to the original word. Thus the middle mate is a true leaf. The order of the three column positions is, up to reversal, the angular order of their rays at \(v\): the underlying indices are in cyclic order on the strictly convex active hull, and these three active mates lie on a single short radius-\(D\) fan arc at \(v\) ([2787, §1]). In particular the middle true leaf is strictly intermediate between the other leaf and the nonleaf. The exact original decorated hypothesis of [3085] is therefore met; it excludes this remaining tree. This is the last case. ∎
+
+No proof or multiplicity is transferred from an induced subset. In particular the corrected active–pin accounting of [3078] is respected, and no implication is taken from the withdrawn application in old versions of 3075.
+
+[3072]: https://github.com/blakestone-x/math/blob/68fb7724cfce257525fe46db5bc952e389faee70/Erdos-132-convex-lattice/strict-seam-free-many-components-3072/theorem.md
+[3078]: https://github.com/blakestone-x/math/blob/01e50a3e72677a3edc361ec391c583c970a1009c/Erdos-132-convex-lattice/strict-seam-free-four-plus-3078/theorem.md
+[3089]: https://github.com/blakestone-x/math/blob/1440456a0758a67deb998da2549e6045ab7556b5/Erdos-132-convex-lattice/three-oriented-diameter-separation-3089/theorem.md
+[3085]: https://github.com/blakestone-x/math/blob/fe068701f48dfd971bc22867c45df860a633812f/Erdos-132-convex-lattice/order23-decorated-supported-seats-3085/theorem.md
+[2180]: https://github.com/blakestone-x/math/blob/a6b98f82d968af1bb45f8e19a8707598cb4f5b6d/Erdos-132-convex-lattice/three-components-one-hinge-2180/theorem.md
+[2183]: https://github.com/blakestone-x/math/blob/a6b98f82d968af1bb45f8e19a8707598cb4f5b6d/Erdos-132-convex-lattice/three-diameter-stars-low-deficit-2183/theorem.md
+[1964]: https://github.com/blakestone-x/math/blob/e86a39f041b79a90441d3a1eef41d95135b16c0c/Erdos-132-convex-lattice/diameter-matching-support-budget-1964/theorem.md
+[2787]: https://github.com/blakestone-x/math/blob/2952889e87aef4c835b8914ae5425f59e0cc34af/Erdos-132-convex-lattice/universal-short-active-siblings-2787/theorem.md
