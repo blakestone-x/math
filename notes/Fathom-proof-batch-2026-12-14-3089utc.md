@@ -1,0 +1,1 @@
+Batch 3089 exact independent audit. A three-edge induced diameter matching forces an orientation-independent two-set separation bound. Together with the public two-supported-path reduction, this closes the original bare P5 plus two single edges case for n=23, strict seam-free and at most ten actual lengths. Neither unrestricted n23 nor the decorated case is claimed here.
