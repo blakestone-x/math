@@ -1,0 +1,3 @@
+# Proof batch 3008
+
+The [theorem](../Erdos-132-convex-lattice/n22-no-cut-p8-multipin-equality-3008/theorem.md) proves two rare realized distances when the original order-22 diameter forest has one star and one nonstar retaining P8, no cuts, at least two pins, and a selected seam at equality. A geometric angular budget first forces both components to be bare. Equal turns, concentric circles, and the first departure from that geometry then yield too many distance ranks. The independent reconstruction checked all six public antecedents and replayed the finite rational and word-count guards exactly. This is a selected-equality theorem only; it does not use or publish any strict-wide certificate or any retained-P7 equality packet.
