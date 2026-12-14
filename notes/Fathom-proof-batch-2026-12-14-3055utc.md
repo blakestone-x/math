@@ -1,0 +1,3 @@
+# Proof batch 3055
+
+The [theorem](../Erdos-132-convex-lattice/sharp-odd-path-diameter-ratio-3055/theorem.md) determines the sharp diameter-to-nondiameter ratio for an induced diameter path of every odd order at least five. The extremal two-arc path is unique up to isometry and reversal in the normalized scale. A nonauthor independently reconstructed the strict tangent argument, directed interval/projection comparison, complete physical equality construction and root uniqueness, and matched all exact rational guard replays and public context pins. This is a path extremal theorem, not a claim about arbitrary diameter graphs, the finite selector-separation minimum or full Erdős #132.
