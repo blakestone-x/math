@@ -1,0 +1,1 @@
+Batch 3082 exact nonauthor audited. Original bare P5 plus two K2 components, strict seam-free and at most ten actual labels: a failure must have two pins, no cuts, and two original supported minimum paths with the exact matched-contact populations. This is a residual reduction, not full order-23 rarity.
