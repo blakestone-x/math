@@ -1,0 +1,1 @@
+Batch 3091 exact independent audit. The planar free-wall perimeter profile is not jointly concave, witnessed by rational mass vectors in a single strict minimizing phase. No higher-dimensional or smooth-body transfer is claimed.
