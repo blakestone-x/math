@@ -1,0 +1,1 @@
+Batch 3114 exact independent audit. Reduces the original order-24 strict seam-free three-component case to one nonstar with nine or ten actives, at least one pin and at most two pins plus omitted leaves. Gives narrower original path and matching constraints for the bare P5. A necessary reduction, not an unrestricted order-24 or rarity conclusion.
