@@ -1,0 +1,3 @@
+# Proof batch 3050
+
+The [complete order-21 theorem](../Erdos-132-convex-lattice/n21-complete-3050/theorem.md) proves that any 21 distinct planar points determine two different positive distances, each on at most 21 unordered pairs. The exhaustive original no-cut reduction leaves one tree or two nonstar components; independently audited public proofs exclude both directly at order 21. Two nonauthor readers verified the exact source pins and replay, and independently checked the original multiplicity scopes. This is the complete finite order 21 only, not the general conjecture or its asymptotic version. No priority, Lean verification or external peer-review claim is made.
