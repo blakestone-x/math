@@ -1,0 +1,3 @@
+# Proof batch 3037
+
+The [theorem](../equal-area-square-partitions/unequal-fractions-strip-onset-bound-3037/theorem.md) gives explicit lower bounds for strip onset from the two smallest positive prescribed area fractions. It treats the three-region single-flank construction separately from the two-flank construction for four or more regions. The quadratic expansion concerns the explicit comparison width only, not the exact optimizer or actual onset. Independent audit checked the two constructions, strictness at imbalance, all three original public pins, and exact replay. No unrelated proof materials are included.
