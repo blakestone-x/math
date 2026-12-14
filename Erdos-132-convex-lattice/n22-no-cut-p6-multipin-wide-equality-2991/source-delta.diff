@@ -1,0 +1,147 @@
+--- 2913/verify.js
++++ 2991/verify.js
+@@ -1,4 +1,5 @@
+-// 2913. Directed integer primitives adapted from 2858 (see sources.md).
++// 2991: original retained P6 true no-cut equality boards.
++// Directed primitives and ordinary-vacancy wrapper use exact public 2913.
+ // In particular sq([0,0]) is literal zero. Node 20+, standard library.
+ const assert=require("node:assert/strict");
+ const S=1<<24,U=[S,S], SB=BigInt(S);
+@@ -64,7 +65,7 @@
+ }
+ 
+ const lohi=(a,b,c,d)=>[num(a,b)[0],num(c,d)[1]];
+-const endpoints=[0,1,3,4];
++const endpoints=[0,1,4,5];
+ const flip=[1,-1];
+ 
+ function rankBad(list,m2) {
+@@ -73,42 +74,37 @@
+  return rankPlain(list)>=11 || rankPlain(list.filter(v=>v[0]>ceiling))>=9;
+ }
+ 
+-function home([D,intervalX],form) {
+- const d2=sq(D),p=sub(d2,U),ds=mul(D,sub(D,U));
+- const x=form==="adjacent"?rt(ds):clip(intervalX,[rt(ds)[0],2*S-D[0]]);
+- if(bad(x))return null;
+- const a=div(x,times(D,2)),c=rt(sub(U,sq(a)));
+- let L=x;
+- if(form!=="adjacent") {
+-  const V=clip(add(a,div(p,times(mul(D,x),2))),[0,S]); if(bad(V))return null;
+-  const W=rt(sub(U,sq(V)));
+-  const sv=sub(mul(V,c),mul(W,a)),cv=add(mul(W,c),mul(V,a));
+-  if(form==="split") {
+-   if(!ph(sv,a))return null; // Actual bordering turn must be half the full middle turn.
+-  } else {
+-   const hb=clip(times(sub(U,cv),1,2),[0,S]); if(bad(hb))return null;
+-   const sb=clip(rt(hb),div(sv,rt(times(add(U,cv),2)))); if(bad(sb))return null;
+-   L=clip(mul(times(D,2),sb),[div(ds,x)[0],2*S-D[0]]); if(bad(L))return null;
+-  }
++function home([D],form) {
++ const z=[pt(0),pt(0)], d2=sq(D), x=rt(mul(D,sub(D,U))), a=div(x,times(D,2)), c=rt(sub(U,sq(a)));
++ const ah=[c,a], E=[[U,pt(0)]];
++ const cm=(u,v)=>[sub(mul(u[0],v[0]),mul(u[1],v[1])),add(mul(u[0],v[1]),mul(u[1],v[0]))];
++ const vc=(v,s)=>[mul(v[0],s),mul(v[1],s)];
++ const va=(u,v)=>[add(u[0],v[0]),add(u[1],v[1])];
++ for(let j=1;j<=10;j++)E.push(cm(E.at(-1),ah));
++ const rs=times(sq(x),1,4);
++ const m=clip(sub(rt(sub(d2,rs)),rt(sub(U,rs))),lohi(1,13,1,5));if(bad(m))return null;
++ const m2=sq(m), w2=sq(sub(rt(sub(d2,num(1,4))),times(rt(num(3)),1,2)));
++ const ts=form==="terminal"?[1,1,1,1]:[1,2,1,1];
++ const selected=form==="terminal"?[1,4]:[1,3,4];
++ // Orient alternating true path edges. E is indexed by multiples of alpha/2.
++ const P=[z], bearing=[0], peaks=[];
++ for(let j=0;j<5;j++){
++  P.push(va(P[j],vc(E[bearing[j]],times(D,j%2?-1:1))));
++  if(j<4){peaks[j+1]=bearing[j]+ts[j];bearing[j+1]=bearing[j]+2*ts[j];}
+  }
+- const b=div(L,times(D,2)),d=rt(sub(U,sq(b)));
+- const sn=add(mul(a,d),mul(c,b)),cs=sub(mul(c,d),mul(a,b));
+- const r=times(sq(x),1,4);
+- const m=clip(sub(rt(sub(d2,r)),rt(sub(U,r))),lohi(1,13,1,5));
+- if(bad(m))return null;
+- const m2=sq(m),w2=sq(sub(rt(sub(d2,num(1,4))),times(rt(num(3)),1,2)));
+- const A=[mul(x,sn),mul(x,cs)],B=[mul(D,d),neg(times(L,1,2))];
+- const C=[pt(0),pt(0)],E=[B[0],neg(B[1])],F=[A[0],neg(A[1])];
+- const Y=[sub(B[0],mul(m,cs)),add(B[1],mul(m,sn))],Z=[Y[0],neg(Y[1])],G=[m,pt(0)];
+- const P=[A,B,C,E,F], active=form==="split"?P.concat([[D,pt(0)]]):P;
+- const nodes=active.concat(form==="terminals"?[Y,Z]:form==="adjacent"?[Y,G]:[Y,Z,G]);
+- const ranks=[m2,d2,U,sq(x),sq(L)];
++ // Hidden role is the actual midpoint spoke at original pivot 2.
++ const A=form==="hidden"?P.concat([va(P[2],vc(E[peaks[2]],D))]):P;
++ const nodes=A.concat(selected.map(j=>va(P[j],vc(E[peaks[j]],times(m,j%2?-1:1)))));
++ const active=A.length, ranks=[m2,d2,U,sq(x)];
+  for(let j=0;j<nodes.length;j++)for(let k=0;k<j;k++){
+-  if((j<5&&j-k===1)||(j===5&&active.length===6&&k===2))continue; // original diameters
+-  const e=clip(dd(nodes[j],nodes[k]),[m2[0],S]);if(bad(e))return null;
+-  ranks.push(e);
++   if((j<6&&j-k===1)||(j===6&&active===7&&k===2))continue;
++   if(j>=active&&[selected[j-active]-1,selected[j-active],selected[j-active]+1].includes(k))continue;
++   // Remaining active-active and active-seam pairs cannot have the sole short label.
++   const lo=k<active?w2[0]:m2[0];
++   const e=clip(dd(nodes[j],nodes[k]),[lo,S]);if(bad(e))return null;
++   ranks.push(e);
+  }
+- return {P,nodes,active:active.length,ranks,m2,w2};
++ return {P,nodes,active,ranks,m2,w2};
+ }
+ 
+ function survived(B,code,base) {
+@@ -122,7 +118,7 @@
+    list.push(e);
+  }
+  if(rankBad(list,m2))return false;
+- const H=P[[1,0,4,3][code>>1]];
++ const H=P[[1,0,5,4][code>>1]];
+  const ht=clip(dd(H,T),[w2[0],S]);
+  const a=rt(sub(div(U,ht),num(1,4)));
+  for(const sign of [-1,1]){
+@@ -139,7 +135,8 @@
+ }
+ 
+ function run(form) {
+- const stack=[[[lohi(16,15,7,6),lohi(1,4,14,15),[-S,S]],0,255]];
++ // Middle coordinate is fixed: x=sqrt(D*(D-1)) is not an independent variable.
++ const stack=[[[lohi(16,15,28,25),[0,0],[-S,S]],0,255]];
+  const attempts=Array(8).fill(0);
+  let boxes=0,depth=0,geometry=0,palette=0,witness=0;
+  while(stack.length) {
+@@ -155,7 +152,7 @@
+   if(!next){witness++;continue;}
+   let width=0,key=-1;
+   for(let j=0;j<3;j++){
+-   const size=(B[j][1]-B[j][0])*[8,form==="adjacent"?0:2,1][j];
++   const size=(B[j][1]-B[j][0])*[8,0,1][j];
+    if(size>width){width=size;key=j;}
+   }
+   if(d>=64||key<0||B[key][1]-B[key][0]<2)
+@@ -171,27 +168,5 @@
+ 
+ 
+ 
+-function controls() {
+- // One local KT, OT, OH control in each form.
+- const D=num(27,25), W=num(1,2);
+- const splitLo=num(41577,100000),splitHi=num(41578,100000);
+- function ds(j) {
+-  const a=div(j,times(D,2)),c=rt(sub(U,sq(a)));
+-  return sub(times(mul(a,c),2),add(a,div(sub(sq(D),U),times(mul(D,j),2))));
+- }
+- assert(ds(splitLo)[1]<0&&ds(splitHi)[0]>0);
+- for(const [form,x] of [["adjacent",null],["terminals",num(9,25)],["terminals",rt(mul(D,sub(D,U)))],["split",[splitLo[0],splitHi[1]]]]) {
+-  const q=home([D,x],form);assert(q);
+-  const A=q.P[0],T=[add(A[0],W),sub(A[1],rt(num(3,4)))];
+-  const rest=q.nodes.slice(1).map(Z=>dd(T,Z));
+-  const H=q.P[1],a=rt(sub(div(U,dd(H,T)),num(1,4)));
+-  const O=[add(times(add(H[0],T[0]),1,2),mul(a,sub(T[1],H[1]))),sub(times(add(H[1],T[1]),1,2),mul(a,sub(T[0],H[0])))];
+-  for(const Z of q.nodes)if(Z!==H)rest.push(dd(O,Z));
+-  for(const d of rest)assert(d[0]>q.w2[1]&&d[1]<S);
+-  const low=rankPlain(q.ranks.concat(rest));
+-  assert(low>=11);
+-  console.log("local vacancy control",form,"distinct squared labels >=",low);
+- }
+-}
+-controls();
+-for(const f of ["adjacent","split","terminals"])run(f);
++
++for(const f of ["terminal","hidden"])run(f);
