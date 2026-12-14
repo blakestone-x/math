@@ -1,0 +1,1 @@
+Batch 3076 independently audited exact. If the original strict seam-free configuration has h≥5 nontrivial diameter components and n≤2h+15, or h≥6 and n≤2h+16, then two distinct distances are rare. This has no palette, cut or pin cap. It excludes a class for unbounded n, not all configurations.
