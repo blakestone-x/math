@@ -1,0 +1,163 @@
+--- original.cpp
++++ verify.cpp
+@@ -8,8 +8,9 @@
+ #ifdef NDEBUG
+ #error Run with assertions enabled
+ #endif
+-// Eleven labels: one extra unit at a full double, directly or via a sibling.
+-// Arithmetic, rank and population tests adapted from 2367, 2375 and 2389.
++// 3113. Paired cut arms next to a full double, with no minimum band.
++// Based on 2400 Direct (8a35690df1f5c0a9b739195faa91324ded533f3b).
++// Only the dyadic spatial cover is used; no rank-nine circle enumeration.
+ // Auxiliary contacts to X,Y (indices 4,5) must be low; no others restricted.
+ // All interval endpoint integers are in units of 2^(-34).
+ using L=int64_t;using LL=__int128;
+@@ -60,7 +61,8 @@
+  }
+ }
+ 
+-I D2;int na,need;
++I D2;
++constexpr int na=8,need=15;
+ // Intervals for forced low squared distances, factor 3.733 to rank two, then four.
+ // The final advance to the required top low may use all remaining stabs.
+ bool fit(I *m,int n){
+@@ -133,8 +135,7 @@
+ 
+ long long visits;
+ 
+-long long filters[2];
+-L minsep(){return max(S/262144,sq(rt(D2-I(S/4,S/4))-rt(I(3))/2).l);}
++L minsep(){return S/262144;}
+ 
+ // Returns true unless this parameter box is certified impossible.
+ // vals has already been sorted and checked by fit.
+@@ -142,112 +143,48 @@
+  if(depth<9)return true;
+ 
+  L mi=minsep();
+- I known[11];int n=0;
++ I known[16];int n=0;
+  for(int i=0;i<nb;i++)if(!n||known[n-1]<vals[i])known[n++]=vals[i];
+  assert(n<=9);
+  for(int i=0;i<n;i++)mi=max(mi,known[i].l>>(2*(9-n+i)));
+- if(n==9){
+-    known[9]=1;known[10]=D2;
+-    I rd=I(1)/(2*rt(D2));
+-    // The whole auxiliary count uses one common subinterval of rank nine.
+-    auto enough=[&](auto &self,int local)->bool{
+-    auto meets=[&](I x,int n){for(int i=0;i<n;i++)if(!(known[i]<x||x<known[i]))return true;return false;};
+-    int ct=0;
+-    for(int u=0;u<11;u++)for(int v=0;v<11;v++){I a=known[u],b=known[v];
+-      I xx=(D2+a-b)*rd,yy=a-sq(xx);if(yy.r<0)continue;
+-      I q=rt(yy);
+-      for(int sg:{-1,1}){
+-        V B{xx,sg*q};
+-        bool ok=true;for(int j=2;j<na&&ok;j++)ok=meets(norm(B-A[j]),(j==4||j==5)?9:11);if(ok&&++ct>=need){
+-        if(local==4||depth<10)return true;
+-        I a=known[8];L mid=(a.l+a.r)/2;
+-        if(mid==a.l)return true;
+-        known[8].r=mid;
+-        bool ok1=self(self,local+1);
+-        known[8]=I(mid,a.r);
+-        bool ok2=ok1||self(self,local+1);
+-        known[8]=a;
+-        return ok2;
+-       }
+-      }
+-    }
+-    return false;};
+-    if(enough(enough,0))return true;
+-    filters[0]++;return false;
+- }
++
+  Cover c;
+  copy(A,A+na,c.A);c.minSq=mi;
+  bool ok=c.run({I(-2*S,2*S),I(-2*S,2*S)},vals,nb);
+  visits+=c.visits;
+- if(!ok){filters[1]++;return false;}
+- return true;
++ return ok;
+ }
+ 
+ int direct(Box b,int depth){
+  auto [x,y,z]=b;
+- I p=x*y;if(159<1000*p)return 1;
++ I p=x*y;
+  D2=1+p;
+  I low(minsep(),S),v=p/z;
+- if(!cut(v,I(0,2*S)))return 1;
++ // WZ=z >= D-1, so p/z <= D+1 < 3.
++ if(!cut(v,I(0,3*S)))return 1;
+  I D=rt(D2),f=F(x),g=F(y),h=F(x-y),zh=F(z-v);
+  I half(S/2,S/2),c=(y-2*x)/(4*(f+h));
+  V W{0,0},R{D,0},e{(x+y)/(2*D),-h/D},r{(z+v)/(2*D),zh/D};
+  V N=x*e,C=-y*e,B=y*(-half*e+c*J(e));
+  V S0=R+C,X=R+B,Y=(x/2)*e+(x*(2*y-x)/(4*(h+g)))*J(e);
+- V Z=z*r;
+- I vals[11]={sq(x),sq(y),sq(z),norm(B),norm(Y),1-p-2*dot(B,Y),
++ // ZT=WT=1 and T is below WR. Here J means rotation by pi/2.
++ V Z=z*r,T=half*Z-F(z)*J(r);
++ if(T.y.l>0)return 1;
++ I vals[16]={sq(x),sq(y),sq(z),norm(B),norm(Y),1-p-2*dot(B,Y),
+      norm(Z-N),1-p-2*dot(C,Z),1-p-2*dot(B,Z),norm(Y-Z),
+-     I(2*S-D2.r,S)};
++     I(2*S-D2.r,S),norm(T-R),norm(T-N),norm(T-S0),norm(T-X),norm(T-Y)};
+  for(auto &a:vals)if(!cut(a,low))return 1;
+- if(!fit(vals,11))return 2;
+- V sites[7]={W,R,N,S0,X,Y,Z};
+- if(!population(sites,vals,11,depth))return 3;
++ if(!fit(vals,16))return 2;
++ V sites[8]={W,R,N,S0,X,Y,Z,T};
++ if(!population(sites,vals,16,depth))return 3;
+ 
+  return 0;
+ }
+ 
+-long long calls=0;
+-int sibling(Box b,int depth){
+- auto [x,y,z]=b;
+- I p=x*y;if(159<1000*p)return 1;
+- D2=1+p;
+- I low(minsep(),S);
+- I D=rt(D2),f=F(x),g=F(y),h=F(x-y),zt=rt(D2-sq(z)/4);
+- I half(S/2,S/2),c=(y-2*x)/(4*(f+h));
+- V W{0,0},R{D,0},e{(x+y)/(2*D),-h/D},r{z/(2*D),zt/D};
+- V N=x*e,C=-y*e,B=y*(-half*e+c*J(e));
+- V S0=R+C,X=R+B,Y=(x/2)*e+(x*(2*y-x)/(4*(h+g)))*J(e);
+- V Z=z*r,U=Z-R;
+- I vals[11]={sq(x),sq(y),sq(z),norm(B),norm(Y),1-p-2*dot(B,Y),
+-     norm(Z-N),1-2*dot(C,Z),1-2*dot(B,Z),norm(Y-Z),
+-     I(2*S-D2.r,S)};
+- for(auto &a:vals)if(!cut(a,low))return 1;
+- if(!fit(vals,11))return 2;
+- if(depth<3)return 0;
+- auto rec=[&](auto&self,I t,int dep)->bool{
+-  calls++;
+-  I d=p/t;if(!cut(d,I(0,2*S)))return false;
+-  V E=(t/D2)*(((t+d)/2)*U+F(t-d)*J(U)),T=R+E;
+-  I ll[6]={sq(t),1+2*dot(Z,E),1-p+2*dot(Z-N,E),norm(C-E),norm(B-E),1-p+2*dot(Z-Y,E)};
+-  if(!cut(ll[1],norm(T))||!cut(ll[2],norm(T-N))||!cut(ll[5],norm(T-Y)))return false;
+-  for(auto&a:ll)if(!cut(a,low))return false;
+-  I q[17];copy(vals,vals+11,q);copy(ll,ll+6,q+11);
+-  if(!fit(q,17))return false;
+-  if(dep>=depth){V sites[8]={W,R,N,S0,X,Y,Z,T};return population(sites,q,17,depth);}
+-  L m=(t.l+t.r)/2;
+-  return self(self,I(t.l,m),dep+1)||self(self,I(m,t.r),dep+1);
+- };
+- if(!rec(rec,I(S/512,S),0))return 3;
+-
+- return 0;
+-}
+ int main(){
+- for(int mode=0;mode<2;mode++){
+-   na=7+mode;need=23-na;visits=0;calls=0;filters[0]=filters[1]=0;
+    long long ct[4]{};
+    I a(S/512,S);
+-   run(Box{a,a,a},0,mode?14:12,mode?sibling:direct,ct);
+-   printf("mode %d open %lld bounds %lld stabs %lld extension/population %lld (circle %lld cover %lld) visits %lld calls %lld\n",mode,ct[0],ct[1],ct[2],ct[3],filters[0],filters[1],visits,calls);
++   run(Box{a,a,a},0,16,direct,ct);
++   printf("paired open %lld bounds %lld stabs %lld population %lld visits %lld\n",ct[0],ct[1],ct[2],ct[3],visits);
+    fflush(stdout);assert(!ct[0]);
+- }
+ }
