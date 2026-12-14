@@ -1,0 +1,21 @@
+# A selected fan is necessary for a 23-point rare-distance counterexample (3115)
+
+**Theorem.** Let \(S\) be 23 distinct planar points. A realized distance is rare if it occurs on at most 23 unordered pairs. If \(S\) has fewer than two distinct rare distances, normalize its two largest distances to \(D>1\) and \(1\). The original diameter graph is a forest, and there exist a diameter-isolate \(Y\), an active vertex \(U\), and two distinct diameter mates \(L,R\) of \(U\), such that \(YL=YR=1\). Moreover, no such selection can lie at an internal vertex of any eight-vertex diameter path with \(L,R\) as its two path neighbors. If the original diameter graph has just one edge-bearing component, its retained path has six or seven vertices.
+
+**Proof.** In a failure, [2199] gives at least three realized distances and an original diameter forest. Its diameter is rare: a forest on 23 vertices has at most 22 edges. Each other distance occurs on at least 24 pairs. Twelve or more distances would give at least \(11\cdot24=264>\binom{23}2\) pairs, so at most eleven occur. Let \(h\) be the number of edge-bearing components; \(h\ge1\) because the diameter occurs.
+
+For \(h\ge3\), [3106] excludes absence of a selection with its definition in the original configuration, irrespective of cuts or minimum. For \(h=2\), [3113] excludes the same absence: its order and palette hypotheses have both just been checked and it also permits all cuts and minima.
+
+For \(h=1\) write \(r\) for the retained order. The reduction in [2265, §1][2265] suppresses only true leaves strictly intermediate among their common pivot's mates, keeps the extreme mates and produces a path. If the tree has at least two nonleaf vertices, these form the retained path's internal spine before attaching terminal leaves: they form a connected induced subgraph by the unique tree paths, and none is suppressed. As the retained graph is a path, the nonleaf spine is itself a path. At either end of this spine the original vertex has at least one leaf neighbor. At most one neighbor there is another nonleaf vertex, so at least one original leaf neighbor is an extreme mate and survives. A longest original path has length equal to the spine length plus two: any original path has at most one leaf at either end, and the two surviving end leaves attain the bound. If the original component is a star or a single edge, the diameter equality is immediate by the same retention rule. Thus \(r-1\) is the original graph diameter. If \(r\le5\), [2244, assertion 2][2244] excludes failure. If \(r\ge6\), [3054, §1][3054] supplies an actual selection in the original point set; this part of that proof imposes no minimum or palette assumption.
+
+Finally [3103] applies to the original diameter forest and gives both exclusions: a selected eight-path cannot occur, and the connected case cannot retain eight or more vertices. All counts are in the original 23-point set. \(\square\)
+
+This is a synthesis, not a resolution of the full 23-point case or of Erdős–Pach #132. It does not assert that a 24-point failure has a selection.
+
+[2199]: https://github.com/blakestone-x/math/blob/4df776da700270b0108db5d22b6b0566b7bccdf4/Erdos-132-convex-lattice/only-low-deficit-diameter-forests-2199/theorem.md
+[2244]: https://github.com/blakestone-x/math/blob/db6e8d6f3027dc252ebacf2e9470ff2fcb60a1dc/Erdos-132-convex-lattice/at-most-five-diameter-endpoints-rarity-2244/theorem.md
+[2265]: https://github.com/blakestone-x/math/blob/87201905cd3ce7ac871600e552a182ba2cb32018/Erdos-132-convex-lattice/connected-diameter-trees-weak-minimum-gap-2265/theorem.md
+[3054]: https://github.com/blakestone-x/math/blob/2f183159a2c7598284c3d441f597c1f4474eee47/Erdos-132-convex-lattice/eleven-label-long-connected-path-3054/theorem.md
+[3103]: https://github.com/blakestone-x/math/blob/410e8658dd1a345a186b3604a8040128b1267856/Erdos-132-convex-lattice/eleven-label-eight-path-obstruction-3103/theorem.md
+[3106]: https://github.com/blakestone-x/math/blob/92a5ae99d126ba2d522584752f6c8e8af25c2570/Erdos-132-convex-lattice/order23-three-plus-no-selected-seam-3106/theorem.md
+[3113]: https://github.com/blakestone-x/math/blob/e1b623d1b65db5c8447f4ab2296f18d0eeec06a8/Erdos-132-convex-lattice/two-components-no-selected-seam-3113/theorem.md
