@@ -1,0 +1,3 @@
+# Proof batch 2782: the two-component minimum shorter than D−1
+
+The [audited exact theorem](../Erdos-132-convex-lattice/n21-two-components-short-minimum-2782/theorem.md) proves two rare distances for every set of 21 sites whose diameter graph has two nontrivial components and whose original minimum satisfies m<D−1 after normalizing the second-largest distance to one. It covers all cut counts and has no palette assumption. The original finite role ledger, plane-contact bounds and direct signed seam proof were independently checked. The neighboring region m≥D−1 and the complete 21-point problem remain open.
