@@ -1,0 +1,376 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[margin=.95in,headheight=16pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{sea}{HTML}{00635D}
+\definecolor{ink}{HTML}{132F44}
+\definecolor{pale}{HTML}{E9F4F2}
+\hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Extreme tournament scores on twelve-cycles},pdfauthor={Blake Stone math project with OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\textsc{Extremal graph theory}\enspace / \enspace Erd\H{o}s 614}
+\fancyhead[R]{\color{ink}\small 14 December 2026}
+\fancyfoot[L]{\small\color{ink}Blake Stone math project\enspace /\enspace AI-assisted proof proposal}
+\fancyfoot[R]{\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[2]{\par{\color{sea}\small\textsc{#1}}\par{\color{ink}\LARGE\bfseries #2\par}}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\large\bfseries #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\raggedbottom
+\newcommand{\dd}{\mathrm{d}}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\M}{\mathcal M}
+\newcommand{\R}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sumi}{\sum\nolimits_I}
+\newcommand{\ds}{\displaystyle}
+\begin{document}
+\head{Erd\H{o}s 614 \enspace / \enspace Fifteen vertices}{Extreme tournament scores on twelve-cycles}
+
+In \href{https://mathweb.ucsd.edu/~erdosproblems/erdos/newproblems/SparseInducedSubgraphs.html}{Erd\H{o}s Problem 614} \cite{frs}, $f(n,13)$ minimizes the edges of an $n$-vertex graph in which every fifteen vertices induce maximum degree at least thirteen. Since complementary degrees on fifteen vertices sum to fourteen, $g(n)=\binom n2-f(n,13)$ maximizes the edges in a simple graph with no fifteen-vertex subgraph of minimum degree at least two. Call such graphs admissible.
+
+Take an admissible graph of girth at least seven and mean degree $d\ge(n/2)^{1/5}$. At each vertex split the incident edges into blocks of $\lceil4d\rceil$ and at most one smaller nonempty block. Use one vertex per block and keep one copy per isolate. Each edge lifts once. Work with the resulting graph $H$.
+
+An arc is a four-edge path. It is clean if on no eight-cycle. Longer paths and cycles are clean if all their arcs are clean. Two vertices form a heavy pair if at least three clean five-edge paths join them. Call such a path at a heavy pair a heavy branch. Its trims are the arcs obtained by deleting one end edge.
+
+An arc is good if it lies on a clean ten-cycle with two heavy opposite pairs, is no trim of a heavy branch and lies on no nonclean ten-cycle. Let $\eta$ be the fraction of simple twelve-cycles in $H$ having at least one nongood arc.
+
+\boxtext{\textbf{Theorem.} Uniformly over the graphs and splittings above as $n\to\infty$,
+\[
+ \eta \ \ge\ 16d^{-1/3}-O(d^{-2/5}).
+\]
+The coefficient increases from $63/4=15.75$ in \cite{var}.}
+
+\sub{Why the coefficient increases}
+We group the branches at each heavy pair in a weighted oriented graph. A balanced cyclic tripartite orientation on $l$ vertices can have $l^2/3$ arrows without any transitive triple. To use this threshold, we bound the weight lost at vertices whose smaller directed degree in a tournament completion is unusually low. We sample vertices and arrows, delete one arrow from each transitive triple and apply a cloning argument. We combine this estimate with the previous variance inequality using the \emph{same} tournament scores.
+
+This is an AI-assisted partial proof proposal. The guaranteed fraction still tends to zero. The limsup linear coefficient for $g$ remains in $[2/5,11/20]$.
+
+\newpage
+\head{01 \enspace / \enspace Graph inputs}{The charts and the selected branches}
+
+Write $B=nd^4$, $t=(d+d^{2/3})^{1/3}$, $u=t^{4/5}$ and $L=\lceil4d\rceil$. By \cite[Sections 02--06]{lin}, $d=(n/2)^{1/5}+O(1)$, the order $N$ of $H$ is $n+O(n/d)$ and its degrees $D_x$ satisfy $\sum_x(D_x-d)^2=O(nd)$. Obstructions in those arguments are tested on original labels. The twelve-cycle count is asymptotic to $nd^7/24$ by \cite[Section 03]{twelve}.
+
+\lead{Charts} For each ordered heavy pair $(c,v)$ form an oriented graph on the $m$ branches $P_i=(c,p_i,y_i,z_i,w_i,v)$. Join $P_i,P_j$ if they form a clean ten-cycle with two heavy pairs. Direct $i\to j$ when the other pair is $\{y_i,z_j\}$. The alternative $\{y_j,z_i\}$ reverses the arrow. Indeed branches at fixed ends have disjoint interiors and consecutive opposite positions cannot both be heavy \cite[Section 01]{arc}. Each trim determines its whole branch up to reversal.
+
+Write $i(A),o(A)$ for the indegree and outdegree of a branch $A$. Reversing branches interchanges them. Write $f$ for the number of missing edges in a chart, $F=\sum f$, $S=\sum m$, and $E$ for the total number of arrows.
+
+\lead{Selection} We may assume $\eta\le16/t$ since $t^{-1}=d^{-1/3}+O(d^{-2/3})$. As in \cite[Sections 01--02]{occ}, the uniform first-arc estimate gives
+\[
+ S+F=O(B/t),\qquad E=B+O(B/t),\qquad \sum m^2=2B+O(B/t).
+\]
+Indeed the probability that the first arc of a uniform rooted directed twelve-cycle is nongood equals $1-E/B+O(d^{-1/2})$ by \cite[Section 02]{press}. The counts in \cite[Section 02]{adj} bound $S+F$ by $O(B-E+B/d)$.
+
+Keep every branch with $i,o\ge u$ in the reversal-closed family $\M$. Let $l$ count the selected branches in each chart and take the induced orientation on them. For either directed degree at most $2u+1+\sqrt{2f}$ vertices have degree below $u$, by counting edges within that set. By Cauchy--Schwarz,
+\begin{equation}
+ R_0=\sum m(m-l)=O\left(uS+\sqrt{F\sum m^2}\right)=O(B/t^{1/5}),
+ \qquad \sum l^2=2B+O(B/t^{1/5}).                 \label{mass}
+\end{equation}
+
+\newpage
+\head{02 \enspace / \enspace Occupancy}{The arrows carry weights from other charts}
+
+For an ordered three-edge path $I$ let $k(I)$ count members of $\M$ whose interior after removing both end edges is $I$. Give \emph{every} heavy branch $A$ with interior $I$ the reversal-invariant weight $w_A=\min(1,k(I)/d)$.
+
+\lead{Marks on cycles} Mark the first four edges of every selected branch as an ordered arc and also mark the reverse of that arc. These are distinct, clean and nongood. By \cite[Sections 02--03]{clip}, total outdegree at each ordered three-edge prefix is at most the starting degree. Thus each prefix supports at most $L/u$ selected branches. The adjacent-mark formula of \cite[Sections 08--11]{adj}, with prefix parameter $\min(u,d^{1/5})$, yields
+\begin{equation}
+ \eta\ge \frac{12}{B}\sum_{A\in\M}(2-w_A)-O(t^{-6/5}).      \label{hit}
+\end{equation}
+Indeed the uncapped subtraction is $\sum_I k(I)^2/d$. Trim uniqueness gives $k(a,b,c,p)\le D_a$, so capping costs at most $L^4\sum_a|D_a-d|/d=O(B/\sqrt d)$ inside the sum. The other error is $O(S/(Bd^{1/5})+d^{-1/2})$.
+
+\lead{Paired heads} Give an arrow $i\to j$ the weight of $A_{ij}=(z_j,y_j,p_j,c,p_i,y_i)$. This is the head of the paired arrow from $(z_j,w_j,v,w_i,z_i,y_i)$ in the chart $(z_j,y_i)$. The map is an involution on all arrows \cite[Section 02]{occ}. In an induced chart write $e$ for the sum of arrow weights and $z$ for the sum of products of three weights over transitive triples. We use the estimates
+\begin{equation}
+ \sum_{A\in\M} l w_A\le 2\sum e+O(B/t^{1/5}),\qquad Z=\sum z=O(Bt^{3/5}).
+ \label{paired}
+\end{equation}
+Here $l$ at $A$ is its selected chart size. Before selection the total weight is $\sum_A i(A)w_A=\sum_A o(A)w_A$. Restricting to induced charts loses at most $2R_0$. Replacing $i+o$ by $l$ on the selected branches for an upper bound costs at most $2F+S$.
+
+For the second bound use the six-label injection of \cite[Section 03]{occ}. For $i\to j$, $j\to k$, $i\to k$, the labels $(c,p_k,y_k,p_i,p_j,y_j)$ recover the triple. The last trim of $A_{jk}$ gives $z_k$, then the first trim of $A_{ik}$ gives $y_i$. Their common incidence neighbor $P_k$ is unique by quadrilateral exclusion. This fixes the chart, and $p_i,p_j$ identify $P_i,P_j$ there. The weight sum over the last vertex of an interior with the first three fixed is at most $L^2/(ud)$ by the prefix bound. By reversal the same holds at the other end. Summing first over $y_j$, then $p_i,p_j$, gives $O(NL^2(d/u)^3)=O(Bt^{3/5})$.
+
+\newpage
+\head{03 \enspace / \enspace Incidences}{A score bound at paired prefixes}
+
+In the induced charts put $X=i'/t$, $Y=o'/t$ for normalized directed degrees. With $M=200$ define
+\begin{align*}
+ \psi(x)&=(x^2-1)_+-(x-M)_+^2,\\
+ \Phi(x,y)&=\psi(x)\min(y,M)+\psi(y)\min(x,M)-(1-x)_+-(1-y)_+ .
+\end{align*}
+The incidence estimate of \cite[Sections 02--03]{var} at threshold one gives
+\begin{equation}
+ \sum_{A\in\M}\Phi(X,Y)\le O(S/t+B/t^2+R_0/t)=O(B/t^{6/5}).
+ \label{inc}
+\end{equation}
+
+Here is the transfer to induced degrees. Write $A\succ T$ when a selected branch starts with $T$. Let $k_T$ count these branches and use $\bar T$ for reversal. The paired heads form a simple quadrilateral-free bipartite graph on the two prefix classes \cite[Section 03]{clip}. In the restriction to selected branches on both sides let $h_A$ be the degree at $A$. The excess estimate $\sum_{A\succ T}(h_A-\sqrt{k_{\bar T}})_+\le k_{\bar T}$ follows by counting pairs of rows above the threshold at each column and applying Cauchy--Schwarz.
+
+Since $\psi$ has Lipschitz constant $2M$, the sum at $T$ of $\psi(h_A/t)\min(Y,M)$ is at most
+\[
+ (k_{\bar T}/t^2-1)_+D_{\mathrm{start}(T)}/t+2M^2 k_{\bar T}/t.
+\]
+Replace the starting degree by $t^3$. At the reversed prefix the main term satisfies
+\[
+ (k_{\bar T}-t^2)_+\le\sum_{A\succ\bar T}(1-Y)_+
+                 +(D_{\mathrm{start}(\bar T)}-t^3)_+/t .
+\]
+Sum over all prefixes including empty classes. Both degree errors together cost $O(B/t^2)$, since $k_T\le L$ by trim uniqueness, there are at most $L^3$ prefixes per start and $\sum_x(D_x-t^3)_+=O(nd^{1/3})$ by the degree variance. An induced arrow counted by $i'$ but missing at $h_A$ has an unselected paired head. There are at most $R_0$ such occurrences by the involution. The cost of replacing $h_A/t$ by $X$ is therefore at most $2M^2R_0/t$. Branch reversal gives the other half of \eqref{inc}.
+
+\lead{The task} Write $a=l/t$, $J(a)=\max(a-2,2a-4)$. We will prove
+\begin{equation}
+ \sum lJ(a)\ \le\ \frac2t\sum(l^2/3-e)+O(B/t^{6/5}).          \label{goal}
+\end{equation}
+
+\newpage
+\head{04 \enspace / \enspace A marked inequality}{Cloning the unmarked vertices}
+
+Let $T$ be any tournament on $l$ vertices and let $D\subseteq T$ be a spanning oriented subgraph with no transitive triple. Partition its vertices into $A,B,C$, with $A,B$ marked and $C$ unmarked. Write $a_0,b_0,c_0$ for their sizes, $m=a_0+b_0$, and $P_T=\sum_A i_T+\sum_B o_T$.
+
+\boxtext{\textbf{Marked inequality.} For every such partition,
+\[
+ |E(D)|\le l^2/3-m(l-m)/3+P_T+m/2.
+\]}
+
+Indeed, write $e_A,e_B,e_C$ for internal edge counts and use arrows for directional counts between sets. Then
+\begin{align*}
+ |E(D)|-P_T\le\ & e_C + e_{A\to C}+e_{C\to B}+ e_A+e_B\\
+ &+a_0 b_0-\binom{a_0}2-\binom{b_0}2 .
+\end{align*}
+This uses only that the marked internal tournament edges contribute once each and the two omitted cross directions are paid by $P_T$.
+
+Maximize the first line over oriented graphs without transitive triples, fixing the graph on $A\cup B$. Among maximizers maximize the sum of squared sizes of twin classes in $C$, where twins have identical in- and out-neighborhoods in the whole graph. Two nonadjacent classes must coincide. Otherwise clone one class onto the other in the direction of larger contribution per vertex to the first line. The new copies are mutually nonadjacent, so no transitive triple is created. The objective cannot decrease and no other twin class splits, contradicting the second maximum. This optimization no longer fixes $T$.
+
+The classes in $C$ thus form a tournament with at most three vertices, since every four-vertex tournament has a transitive triple. Write their sizes $c_1\ge c_2\ge c_3\ge0$, padding with zeros. Put $g=c_1-c_2$. A vertex in $A$ sends arrows to at most one class. All vertices sending to the first class form an independent set, by their common out-neighbor. If $x$ vertices of $A$ do not send there, then
+\[
+ e_A+e_{A\to C}\le a_0c_1-gx+a_0x-x^2/2
+                    \le a_0c_1+(a_0-g)_+^2/2.
+\]
+For $C$ empty take $x=a_0$. The reversed bound holds at $B$.
+
+\newpage
+\head{05 \enspace / \enspace Sampling}{Deleting arrows and keeping scores fixed}
+
+To finish Section 04, use
+\[
+ e_C+mc_1\le (c_0^2+mc_0+m^2)/3-(m-g)^2/4.
+\]
+Indeed $e_C=(c_0^2-\sum c_j^2)/2$. Completing squares about $((c_0+2m)/3,(c_0-m)/3,(c_0-m)/3)$ gives the bound by the difference of the first two deviations. Also
+\[
+ \tfrac12\big((a_0-g)_+^2+(b_0-g)_+^2\big)
+ \le (m-g)^2/4+(a_0-b_0)^2/4,
+\]
+using $(a_0-g)_+\le a_0(m-g)_+/m$ and similarly at $b_0$ when $m>0$. The expression $a_0b_0-\binom{a_0}2-\binom{b_0}2$ is $m/2-(a_0-b_0)^2/2$. Combining proves the marked inequality.
+
+\lead{Two independent samples} Complete each nonempty induced chart to a tournament $T$ arbitrarily. Before sampling, fix any $m$ vertices and mark each in $A$ or $B$ to charge its smaller directed degree in $T$. For each vertex use $j_i$ for its completed indegree and now $p_i$ for the folded score
+\[
+ p_i=\frac{\min(j_i,l-1-j_i)+1/2}{l},\qquad
+ v(p)=(1/2-p)^2,\qquad \delta=1/3-e/l^2 .
+\]
+Sample each vertex independently with probability $\sigma=t^{-4/5}$. Independently of this, retain each actual arrow independently with its assigned probability. Equal weights still use separate trials. Only retained arrows with both endpoints sampled count. Their expected number is $\sigma^2 e$. The expected number of surviving transitive triples is $\sigma^3 z$. Delete one arrow from each surviving triple, allowing the same deletion to serve repeatedly. No new triples arise.
+
+Apply Section 04 with the restriction of the original completion and partition to the sampled vertices. If $l',m'$ are the sampled counts then
+\[
+ \mathbb E[(l')^2]=\sigma^2l^2+\sigma(1-\sigma)l,\quad
+ \mathbb E[m'(l'-m')]=\sigma^2m(l-m),\quad
+ \mathbb E P_{T'}=\sigma^2 P_T .
+\]
+Every tournament edge charge uses two distinct sampled endpoints. The chosen side of each mark stays fixed even if the order of its two scores changes. No independence of the surviving arrows after deletion is needed. Dividing by $\sigma^2 l^2$ gives, for $r=m/l$,
+\begin{equation}
+ \delta\ge r(1-r)/3-l^{-1}\sum_{\rm marked}p_i
+      -O((l/\sigma+\sigma z)/l^2).                       \label{low}
+\end{equation}
+
+\newpage
+\head{06 \enspace / \enspace Variance}{Two bounds on the same deficit}
+
+The second estimate is the tournament variance bound of \cite[Section 07]{var}:
+\begin{equation}
+ \delta\ge l^{-1}\sum_i v(p_i)-1/96-2z/l^3 .           \label{high}
+\end{equation}
+Indeed, in $T$ the number of cyclic triangles is
+$\binom l3-\sum_i\binom{j_i}2=(l^3-l)/24-l^2\sum_i v(p_i)/2$.
+Thin the actual arrows independently with their weights, now keeping all vertices. The number of cyclic triangles can only decrease. A graph with $q$ edges and degrees $d_i$ has at least $(\sum d_i^2-lq)/3$ triangles, by counting common neighbors over edges. The expected triangle count after thinning is thus at least $(4e^2/l-le)/3\ge le/2-25l^3/192$ by a tangent at $5l^2/16$. Compare with the cyclic count plus $z$ to obtain \eqref{high}.
+
+\lead{Continuous notation} Let $P(s)$ for $0<s\le1$ list the $p_i$ increasingly, each on an interval of length $1/l$. For every $0\le r\le1$,
+\begin{equation}
+ \int_0^r P(s)\,\dd s\ge r^2/4,\qquad
+ \int_0^r K(P(s))\,\dd s\ge 2\int_0^{r/2}K(p)\,\dd p       \label{maj}
+\end{equation}
+for every continuous nondecreasing concave $K$ on $[0,1/2]$. For $rl=k$ integral, split the first $k$ vertices into $h$ charged by indegree and $k-h$ by outdegree. Counting their two internal tournaments and adding the half units gives a sum of at least $(h^2+(k-h)^2)/(2l)\ge k^2/(4l)$. Linear interpolation proves the first assertion. For $K(p)=\min(p,b)$ the left integral is the minimum over $0\le x\le r$ of $\int_0^x P+(r-x)b$. The first assertion gives the comparison to $P(s)=s/2$. Positive combinations, constants and uniform approximation prove the second assertion.
+
+Let $\Delta$ be the maximum of
+\[
+ \int_0^1 v(P(s))\,\dd s-1/96,\qquad
+ \max_{0\le r\le1}\left\{r(1-r)/3-\int_0^r P(s)\,\dd s\right\}.
+\]
+In particular $\Delta\ge0$. Rounding $r$ to a mesh endpoint costs at most $1/(12l^2)$ in the second maximum by quadratic interpolation. Thus \eqref{low} for the first $m$ vertices and \eqref{high} give
+\begin{equation}
+ l^2\Delta\le l^2/3-e+O(l/\sigma+\sigma z+z/l).
+ \label{cost}
+\end{equation}
+
+\newpage
+\head{07 \enspace / \enspace Score comparison}{A moving threshold below two}
+
+For $0<a\le200$ write
+\[
+ h_a(p)=\frac{J(a)-\Phi(ap,a(1-p))}{2a},\qquad 0\le p\le1/2 .
+\]
+Our main comparison is
+\begin{equation}
+ \int_0^1 h_a(P(s))\,\dd s \le \Delta.                    \label{compare}
+\end{equation}
+For $x=ap$, $y=a-x$, the value of $\Phi$ is $a-2$ for $y\le1$, $xy^2-1$ for $x\le1\le y$, and $a(xy-1)$ for $x\ge1$.
+
+\lead{A common bound for $a\le2$} In this range
+\[
+ h_a(p)\le U(p)=(9/4-2p)(1/3-p)_+^2 .
+\]
+Only $y\ge1$ needs proof. There $h_a=1/2-1/(2a)-a^2p(1-p)^2/2$. For $p\ge1/3$ this is nonincreasing from $a=1/(1-p)$ where it is zero. For $p\le1/16$ it is nondecreasing up to two, where $U-h_2=5p(2-3p)/36$. Otherwise maximizing over all positive $a$ gives $1/2-(3/4)(2p(1-p)^2)^{1/3}$. The required cubic comparison is the first polynomial test in Section 08.
+
+\lead{The maximizing mark fraction} Choose $r$ maximizing the second expression for $\Delta$ and put $b=(1-2r)/3$. By the one-sided derivatives, $P(s)\le b$ before $r$ and $P(s)\ge b$ afterwards, apart from endpoints. This also covers $r=0$, while $r=1$ cannot maximize. Equation \eqref{maj} gives $b\ge r/4$, hence $1/11\le b\le1/3$. Consequently
+\[
+ \Delta\ge (1-3b)^2/12+\int_0^1(b-P(s))_+\,\dd s .
+\]
+Use weight $\lambda=1-U(b)/v(b)$ on this bound and $1-\lambda$ on the variance bound. Indeed $U/v$ decreases from one to zero on $[0,1/3]$, since both $9/4-2p$ and $(1/3-p)/(1/2-p)$ do. Put
+\[
+ g(p)=\lambda(b-p)_+ +(1-\lambda)v(p)-U(p),\quad
+ D=\lambda(1-3b)^2/12-(1-\lambda)/96.
+\]
+It suffices to show $D+\int_0^1g(P(s))\,\dd s\ge0$.
+
+\newpage
+\head{08 \enspace / \enspace Polynomial checks}{The two chords at the moving threshold}
+
+For $b\le p\le1/3$ we have $g(p)\ge0$ by the ratio bound. Above $1/3$ use $U=0$. On $[0,b]$ the function is concave since $U''(p)=43/6-12p\ge 19/6$ there from the left. Also $g(b)=0$ and $g(0)=\lambda(b-1/4)$.
+
+For $b\ge1/4$ it suffices that $D\ge0$. Otherwise $\min(0,g)$ on $[0,b]$ continued by zero is concave and nondecreasing. Apply \eqref{maj} at $r=1$ and use the two chords on $[0,b]$ meeting at $b/2$. Thus it suffices to check
+\[
+ D+\frac b2\big(g(0)+2k g(b/2)\big)\ge0,\qquad k=0,1 .
+\]
+Taking both handles the clipping at zero.
+
+\lead{Exact certificate} For the following four polynomials $Q$ on $[s,t_0]$ with indicated degree bounds $m$, all coefficients of
+\[
+ (1+w)^m Q\big((s+t_0 w)/(1+w)\big)
+\]
+are positive. The substitution covers the interval by $w\ge0$ and the limit at infinity. Here $U$ on $[0,1/3]$ is just the cubic without clipping.
+\begin{center}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{@{}lcc@{}}
+\textbf{Polynomial $Q(b)$} & \textbf{Interval} & $\boldsymbol m$\\ \hline
+$\ds\frac{(27/32)b(1-b)^2-(1/2-U(b))^3}{(1-3b)^2}$ & $[1/16,1/3]$ & 7\\
+$\ds v(b)\big[D+(b/2)(g(0)+2k g(b/2))\big],\ k=0,1$ & $[1/11,1/4]$ & 6\\
+$\ds v(b)D/(1-3b)^2$ & $[1/4,1/3]$ & 3
+\end{tabular}
+\end{center}
+In the first row the numerator and its derivative vanish at $1/3$. In the last row the factor cancels directly. Multiplication by $v(b)$ clears the denominator from $\lambda$. The companion program uses exact Newton interpolation at $w=0,\ldots,m$ to recover the monomial coefficients. The four checks comprise $8+14+4=26$ coefficients. This proves \eqref{compare} up to two.
+
+\newpage
+\head{09 \enspace / \enspace Scores above two}{Few and many extreme vertices}
+
+Take $2\le a\le 23/10$. Set $c=47/200$, $R=3/10$, $q=1/a$. On $[0,q]$ write
+\[
+ A(p)=-h_a(p)=-1+3/(2a)+a^2p(1-p)^2/2,\quad
+ G(p)=1/3-p+A(p),\quad H(p)=v(p)+A(p).
+\]
+Both $G,H$ are concave there, since $A''=a^2(3p-2)\le-2$. On $[q,1/2]$ both $-h_a$ and $v-h_a$ are nondecreasing, by the formula for $x\ge1$. On $[c,1/2]$ their respective minima are therefore
+\[
+ M_0=\min(A(c),A(q)),\qquad W=\min(H(c),H(q)),\quad A(q)=(a-2)^2/(2a).
+\]
+For $K=G,H$ let $\bar K(p)=\min(K(p),K(c))$ on $[0,c]$, continued by $K(c)$. These functions are nondecreasing and concave.
+
+Let $r$ be the proportion with $p_i\le c$. For $r\le R$, mark these vertices in the second bound defining $\Delta$. By \eqref{maj}, $\Delta-\int_0^1 h_a(P(s))\,\dd s$ is at least
+\[
+ E(r)=2\int_0^{r/2}\bar G(p)\,\dd p-r^2/3+(1-r)M_0 .
+\]
+Put $L_0=(a^2/4-7/6)_+$. Then $E(r)-L_0r^2/2$ is concave, since the slope of $\bar G$ is at most $a^2/2-1$. Interpolating at $0,R$, it suffices that
+\begin{equation}
+ M_0\ge L_0R^2/8,\qquad E(R)\ge L_0R^2/8 .                \label{few}
+\end{equation}
+
+For $r\ge R$ use the variance bound defining $\Delta$. Apply \eqref{maj} up to $r$ with $\bar H$ and bound the remainder by $(1-r)W$. We can also take any smaller $W$ uniformly in this step. The resulting lower bound on the difference is nondecreasing for $r\ge R$ if $\bar H(R/2)\ge W$. Hence we need
+\begin{equation}
+ \bar H(R/2)\ge W,\qquad
+ 2\int_0^{R/2}\bar H(p)\,\dd p+(1-R)W-1/96\ge0 .          \label{many}
+\end{equation}
+
+\newpage
+\head{10 \enspace / \enspace Exact meshes}{Extending the checks to every real scale}
+
+On an interval $[\alpha,\beta]\subset[2,23/10]$, lower-bound $A(p)$ at $p\le c$ by
+\[
+ -1+3/(2\beta)+\alpha^2p(1-p)^2/2 .
+\]
+Lower-bound $A(q)$ and $v(q)$ by their values at $a=\alpha$, and upper-bound $L_0$ at $a=\beta$. This gives lower bounds on $M_0,W$, denoted by $M_*,W_*$. The program checks \eqref{few} with these substitutions and uses $W_*$ as the lower bound on $[c,1/2]$ throughout \eqref{many}. Thus it checks both that the integral with $W_*$ suffices at $r=R$ and that $\bar H(R/2)\ge W_*$, ensuring the resulting bound cannot decrease as $r$ increases.
+
+\lead{Between $23/10$ and six} Use only the variance bound. On $[0,q]$, $H=v-h_a$ is still concave. On $[q,1/2]$ it is nondecreasing. Thus $\min(H(p),H(q))$ on $[0,q]$ extended constantly gives a concave nondecreasing minorant. By \eqref{maj} at $r=1$ it suffices that twice its integral be at least $1/96$. On each interval $[\alpha,\beta]$ a lower bound for this minorant is
+\[
+ \min\left(v(p)-1+\frac{4+\Phi(\alpha p,\alpha(1-p))}{2\beta},
+           \ v(1/\alpha)+\frac{(\alpha-2)^2}{2\alpha}\right).
+\]
+Indeed $4+\Phi$ is positive and nondecreasing along each ray. The cap is nondecreasing in $a$. This bounds the samples without tracking the moving junction $q$.
+
+\lead{Integration} The program takes equal-panel trapezoids of the \emph{lower sample values} in each case. The true concave minorant lies above the chords through these samples. Over $[2,23/10]$ use 600 equal intervals and 60 panels on $[0,R/2]$ for each integral. Over $[23/10,6]$ use 740 equal intervals and 64 panels on $[0,1/2]$. The three integral tests have lower margins exceeding $1/5000$, including all interpolation costs. All the auxiliary comparisons in \eqref{few} and \eqref{many} use non-strict inequalities, in particular at $a=2$.
+
+\lead{From six to 200} For $p\le1/2$, $\Phi(ap,a(1-p))\ge ap(a^2/4-1)-2$. By \eqref{maj} the mean is at least $a^3/16-a/4-2\ge J(a)$ by the value and derivative at six. This completes \eqref{compare}.
+
+\newpage
+\head{11 \enspace / \enspace Summing the charts}{The coefficient sixteen}
+
+In a nonempty chart of size $l\le200t$, the folded scores $ap_i,a(1-p_i)$ are the completed directed degrees in increasing order divided by $t$, each increased by $1/(2t)$. Symmetry and bounded Lipschitz constants of $\Phi$ on the compact square show that completion and these half units cost $O((l+f)/t)$ in the sum. By \eqref{compare} and \eqref{cost},
+\[
+ lJ(a)\le \sum_{\text{chart}}\Phi(X,Y)+\frac2t(l^2/3-e)
+        +O\big((l+f+l/\sigma+\sigma z+z/l)/t\big).
+\]
+This covers $l=1$ and there is no contribution at $l=0$.
+
+For $l>200t$ we need a direct argument. Since $e\le l^2/2$, a score mean of $7a/3$ suffices. If $f>l^2/1000$ the error $O(f/t)$ absorbs the entire deficit by $\Phi\ge-2$. Otherwise at most $2l/16+1+\sqrt{2f}$ vertices have induced indegree below $l/16$ and likewise for outdegree. At least half thus have both normalized degrees above twelve and $X+Y\ge a/8$. As $\psi(x)\ge12x-1$ for $x\ge12$, the score there is at least $12(12a/8-2)-2=18a-26$. Allowing $-2$ on the rest still gives mean at least $9a-14$.
+
+Since $\sigma=t^{-4/5}$ and $Z=O(Bt^{3/5})$,
+\[
+ \sum (l+f+l/\sigma+\sigma z)=O(B/t^{1/5}),\qquad
+ \sum_{l>0} z/l\le Z/u+uS=O(B/t^{1/5}).
+\]
+The latter splits at $u$ and uses $z\le l^3$ below the cut. Summing with \eqref{inc} proves \eqref{goal}.
+
+Finally $J(a)\ge(2-w)(a-2)$ for $0\le w\le1$. Using \eqref{paired}, \eqref{goal} and \eqref{mass},
+\begin{align*}
+ 2\sum_{A\in\M}(2-w_A)
+ &\ge \frac2t\sum l^2-\frac1t\sum_{A\in\M} l w_A-\sum lJ(a)\\
+ &\ge \frac4{3t}\sum l^2-O(B/t^{6/5})
+  =\frac{8B}{3t}-O(B/t^{6/5}).
+\end{align*}
+The arrow weights cancel. Equation \eqref{hit} now gives $\eta\ge16/t-O(t^{-6/5})$, proving the theorem. \hfill$\square$
+
+\newpage
+\head{12 \enspace / \enspace Scope}{Reproduction and the open linear term}
+
+\lead{Certificates} Run \texttt{python3 -B check.py} with assertions enabled. The small-scale argument uses the polynomial tests. The remaining integral tests use $121{,}300$ rational samples in the primary mesh. A second mesh uses 759 and 999 intervals, respectively, with 73 and 83 panels. The integral tests using $196{,}248$ alternate samples also have lower margins exceeding $1/5000$. Exact minima are recorded in \texttt{verification.txt}.
+
+\lead{Diagnostics} The program enumerates all partial orientations through order five and all $2{,}391{,}879$ markings of the cases with no transitive triple. For each marking, orient missing edges from $A$ to $C$ to $B$ and from $A$ to $B$ to minimize the charge. Within each class the orientation has no effect on the charge. A separate test enumerates $18{,}972$ joint sample outcomes in 36 weighted examples. These tests are independent of the proof.
+
+\lead{A cost to avoid} Deleting a vertex per transitive triple can lose a whole sampled degree. Charging the sampled order per surviving triple and dividing by $\sigma^2$ gives an allowance of order $(\sigma+\sigma^2l)z$ per chart. For $l$ of order $t$, summing the second term with the available bound for $Z$ only gives $O(B)$. Deleting an arrow suffices and keeps every vertex charge fixed.
+
+\lead{What remains} The edge estimate of \cite{var} still has multiplier $48/25$ on the negative term $(2^{1/15}/10)n^{14/15}$. The limsup of $(g(n)-(n/2)^{6/5})/n$ stays in $[2/5,11/20]$ by \cite{lin,ben}. A constant lower bound on $\eta$ would improve the linear upper coefficient by \cite[Section 04]{twelve}. Can one force a fixed proportion of missing arrows or uncovered arcs when $S=o(B)$? For $3\mid l$ the balanced cyclic tripartite orientation attains $l^2/3$ with no transitive triple and can be completed with nearly equal scores. New restrictions from the graph would be needed to rule out this extremum. No priority or formal verification is claimed.
+
+\begingroup\footnotesize\setlength{\parskip}{0pt}
+\begin{thebibliography}{10}\setlength{\itemsep}{2pt}
+\bibitem{frs} R. Faudree, C. C. Rousseau and R. H. Schelp, \emph{Problems in graph theory from Memphis}, in \emph{The Mathematics of Paul Erd\H{o}s II}, pp.\ 7--26. See the \href{https://mathweb.ucsd.edu/~erdosproblems/erdos/newproblems/SparseInducedSubgraphs.html}{UCSD problem archive}.
+\bibitem{lin} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/0b75f9369cc8531149a7b925a4ff241bd64ee208/Erdos-614-fifteen-vertices/linear-error/proof.tex}{The linear correction for fifteen-vertex windows}, Sections 01--07.
+\bibitem{clip} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/a8fc0d2beaa279e537f4b2d7a5397c5acebe0a6c/Erdos-614-fifteen-vertices/clipped-scores/proof.tex}{Clipping tournament scores at paired prefixes}, Sections 02--03.
+\bibitem{arc} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/969d2ac827ff4fbfc3f144afca7caa620df391bc/Erdos-614-fifteen-vertices/arc-frontier/proof.tex}{A sharp arc bound for fifteen-vertex windows}, Section 01.
+\bibitem{press} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/ad76dac2ab1d8af0009cb9f6069a4bb8bd18aa89/Erdos-614-fifteen-vertices/pressure/proof.tex}{Twelve-cycle failures and ten-cycles in dense subgraphs}, Section 02.
+\bibitem{adj} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/4f5c01e3569cc7ce30aa8428cc480af0b30dbc54/Erdos-614-fifteen-vertices/adjacent/proof.tex}{Adjacent marks on twelve-cycles and two score thresholds}, Sections 01--02, 08--11.
+\bibitem{occ} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/91ea533bd8ce39f8a5eb0e61586bb33e81d3d512/Erdos-614-fifteen-vertices/occupancy/proof.tex}{Heavy-branch occupancy and transitive triangles}, Sections 01--04.
+\bibitem{ben} C. T. Benson, \href{https://doi.org/10.4153/CJM-1966-109-8}{Minimal regular graphs of girths eight and twelve}, \emph{Canad. J. Math.} \textbf{18} (1966), 1091--1094, Theorem 2.
+\bibitem{twelve} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/02bdf2dd06a17000e4d94d35363884a23d5f30b0/Erdos-614-fifteen-vertices/twelve-cycles/proof.tex}{Twelve-cycle completions and global endpoints}, Sections 01--04.
+\bibitem{var} Blake Stone math project, \href{https://github.com/blakestone-x/math/blob/827daf4064c458a586aa854105851eb63b10b9ac/Erdos-614-fifteen-vertices/variance/proof.tex}{Prefix sizes and tournament variance}, Sections 01--03, 05--07.
+\end{thebibliography}
+\endgroup
+\end{document}

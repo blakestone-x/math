@@ -1,5 +1,15 @@
 # Math proofs
 
+### 14 December 2026 · [Irrational quadratic, second accumulation and finite populations](notes/Big-Math-Research-2026-12-14-19.md)
+
+**Three complete theorem-level results in their stated scope.** The unique [173-adic defect-two quadratic](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/parameters/irrational/README.md) is irrational: every quadratic over \(\mathbb Q_{293}\) has defect at most one, so its coefficient field has degree at least three and lies in no finite nilpotent Galois extension. The [restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/second-accumulation/README.md) has a second accumulation at \(1.949590516164873\ldots\), followed by 45 classified stages beginning at \(\omega\cdot2\). The [finite cost-two population](Greedy-Bh/tenth/cost/density/finite/README.md) has an exact terminating evaluator at every order below 23,324, with 19,561 values pre-tabulated.
+
+- [Tree ties](Tree-transmission/ties/arithmetic/effective/windows/count/height/derivative/gaps/lines/spectrum/README.md): the nine quadratic relation minima split into five exponents \(1/5\) and four exponents \(1/4\). This is ineffective; the last tie remains unknown.
+- [A369303](A369303/predecessors/README.md): necessary clearance exceeds 49.90%, 97.40% and 99.95% of the protected band before \(\tau_5,\tau_6,\tau_7\). The eventual bit remains unknown.
+- [Erdős #614](Erdos-614-fifteen-vertices/extreme-scores/README.md): the nongood coefficient improves from 15.75 to 16. The guarantee still vanishes and the linear interval remains \([2/5,11/20]\).
+
+Six Astra/xhigh hostile reviews and a cross-package audit passed. Review forced a C++ initialization repair, rejected an invalid Erdős vertex-deletion route and corrected one source locator. External specialist review, formal verification and priority confirmation remain pending.
+
 ### 13 December 2026 · [Prescribed-accuracy shell complexity for stochastic heat transport](notes/Shell-complexity-2026-12-13.md)
 
 **Two-sided asymptotic theorem in the periodic lattice model.** If \(n(B,\delta)\) is the least number of distinct horizontal radii needed for relative flux loss at most \(\delta\), then

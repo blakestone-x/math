@@ -1,5 +1,13 @@
 # Open problems and next proof attempts
 
+## Checkpoint 19 · strongest unfinished leads
+
+The [prime-293 obstruction](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/parameters/irrational/README.md) excludes rational defect two. Decide whether any rational quadratic of height above 32,768 has defect one. For the [Shankar hierarchy](Shankar-lattice-words/log-concavity/second-accumulation/README.md), prove or refute the candidate \((44,4)\) at stage \(\omega\cdot2+45\).
+
+The [finite greedy evaluator](Greedy-Bh/tenth/cost/density/finite/README.md) is exact, but 3,762 values are not pre-tabulated. Fill them and locate the last positive correction below order 6,000. For [tree ties](Tree-transmission/ties/arithmetic/effective/windows/count/height/derivative/gaps/lines/spectrum/README.md), combine the exact zero-score cubic with the ineffective spectrum to bound the exceptional strip points effectively.
+
+For [A369303](A369303/predecessors/README.md), evaluate the true count before \(\tau_5\) or exclude the forced consecutive \(7,97,7\) pattern. For [Erdős #614](Erdos-614-fifteen-vertices/extreme-scores/README.md), seek a fixed positive nongood fraction; another \(d^{-1/3}\) coefficient gain will not improve the linear term.
+
 ## Checkpoint 18 · strongest unfinished leads
 
 The [cost-two onset](Greedy-Bh/tenth/cost/density/onset/README.md) is sharp from 53,324. Complete the count below 23,324, especially the two orders with cost three. For the [Shankar hierarchy](Shankar-lattice-words/log-concavity/beyond-omega/README.md), decide whether residual offset 53 is sharp at stage \(\omega+42\) and whether the fixed lower columns create a second accumulation.

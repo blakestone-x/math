@@ -1,5 +1,16 @@
 # Proof fleet scoreboard
 
+## [Irrational quadratic, second accumulation and finite populations · 14 December 2026](notes/Big-Math-Research-2026-12-14-19.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Quadratic defect obstruction](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/parameters/irrational/README.md) | Every \(\mathbb Q_{293}\) quadratic has defect at most one; the unique 173-adic defect-two pair is irrational of field degree at least three. | Complete 86,143-class projective census, 283 unit-Jacobian families and independent reversed enumeration. Rational defect one remains open. |
+| [Restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/second-accumulation/README.md) | 608 stages, alternating \(j=5\) tails, second accumulation \(1.949590516164873\ldots\), then 45 stages from \(\omega\cdot2\). | 694-entry schedule, 134,435 positive Newton coefficients, two submitted grids and a third independent cover. |
+| [Tenth-gap cost-two population](Greedy-Bh/tenth/cost/density/finite/README.md) | Exact terminating evaluator below 23,324; 19,561 values tabulated and 3,762 evaluator-only. | 12 covers, 16,103 cone rows, residual searches and post-repair replays. Full table unfinished. |
+| [Tree relation spectrum](Tree-transmission/ties/arithmetic/effective/windows/count/height/derivative/gaps/lines/spectrum/README.md) | First five quadratic minima have exponent \(1/5\), last four \(1/4\). | Ineffective theorem; exact minima, dual witnesses and low-degree rank checks independently reproduced. Last tie open. |
+| [A369303 predecessors](A369303/predecessors/README.md) | Necessary protected-band clearance exceeds 49.90%, 97.40%, 99.95% before the fifth, sixth and seventh tests. | Exact interval scores, 5,628 continuation bounds and independent digit counts. Actual giant counts and bit open. |
+| [Erdős #614, \(k=13\)](Erdos-614-fifteen-vertices/extreme-scores/README.md) | Nongood fraction \(\ge16d^{-1/3}-O(d^{-2/5})\). | Corrected arrow-deletion proof, two exact meshes and independent panels. Bound vanishes; linear interval unchanged. |
+
 ## [Seven real coordinates for the five-shell heat frame · 13 December 2026](notes/Seven-driver-lower-2026-12-13.md)
 
 | Question | Answer in the draft | Verification and scope |
