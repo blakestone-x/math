@@ -1,0 +1,5 @@
+# Sources and scope
+
+[BHT](https://arxiv.org/abs/1608.06931) gives the ordinary Manhattan breadth criterion. [Bagno et al.](https://arxiv.org/abs/2006.04268) use cyclic breadth for cylindrical king permutations. [Van Dam et al.](https://doi.org/10.1287/opre.1060.0317) study related maximin Latin hypercube designs, while [2769](https://github.com/blakestone-x/math/blob/aee1735e7527683880680b994fc853d54c4f5fc8/A371823/minimum-cylindrical-breadth-and-insertions-2769/theorem.md) provides the precise minimum threshold and its toroidal constructions. Searches on Dec 14, 2026 checked related linear interleavers, optimal Lee distances and cyclic breadth. Modular constructions are standard in this setting; no priority for the linear designs or the obstruction is asserted. The point proved here is that every single deletion of the specified families fails the original threshold.
+
+Run `python3 -IB verify.py | diff -u replay.txt -`; it directly checks all short cyclic lags and the actual compressed directed arc after every deletion in 48 exact instances of each family. No finite check is needed for the proof.
