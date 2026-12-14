@@ -1,0 +1,3 @@
+# Proof batch 2769: extremal cylindrical breadth and insertion branching
+
+The [exact minimum and insertion theorem](../A371823/minimum-cylindrical-breadth-and-insertions-2769/theorem.md) classifies the smallest circular permutations with prescribed cylindrical breadth, proves that they are already toroidally separated, and identifies their initial binary insertion levels and first exceptional third gap. The toroidal constructions are credited; the new implications start from the weaker cylindrical hypothesis. The proof and exact replay passed fresh internal review. This is not a prediction of the greedy maximizing trajectory.
