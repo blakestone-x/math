@@ -1,0 +1,3 @@
+# A shorter minority-area fence around a quarter pocket
+
+The [independently audited theorem](../Square-Partitions/rectangle-quarter-pocket-minority-fence-2868/theorem.md) finds a strictly shorter relative fence when the area outside a quarter disk is positive and no larger than the pocket. Its partition consequence preserves the original labels and masses, even with arbitrary fragmentation elsewhere, provided the whole quarter-circle is one actual interface to a single exterior chamber. It does not prove labels are connected generally or exclude quarter pockets with arbitrary exterior geometry and mass.
