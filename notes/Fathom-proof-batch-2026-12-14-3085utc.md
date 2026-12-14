@@ -1,0 +1,1 @@
+Batch 3085 independently audited with exact frozen Python and separately reconstructed JS seating. Strict seam-free order 23, once-decorated five-site nonstar and two single edges, at most ten actual lengths. No unrestricted order claim.
