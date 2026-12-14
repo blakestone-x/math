@@ -1,0 +1,1 @@
+Batch 3069 exact cold independent audit: all 43,060 roots, 1,026,053 splits, zero unresolved, ten immutable public sources. Covers the stated actual selected path and original connected retaining ten-point path cases under the original eleven-label cap (automatic in those cases for hypothetical failures at orders 23 and 24). No unrestricted order claim.
