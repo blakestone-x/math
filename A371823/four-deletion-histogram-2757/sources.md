@@ -1,0 +1,5 @@
+# Scope and reproduction
+
+This specializes the existing insertion-and-cut model to four deletions and gives a pair-based second moment at all orders. It is **not** an assertion about the actual maximizing greedy children in [OEIS A371822](https://oeis.org/A371822) and [A371823](https://oeis.org/A371823). Bibliographic checks on December 14, 2026: [Bevan, Homberger and Tenner, JCTA 153 (2018), Thm. 2.25](https://arxiv.org/abs/1608.06931), and the repository's pinned per-child theorem, which had the full third-order histogram. No priority claim is made.
+
+Run `python3 -IB verify.py > actual.txt && diff -u replay.txt actual.txt`. The checker replays the six event fixtures (one repeated example witnesses two events), and compares the specified histogram with literal standardized outcomes on two full insertion ensembles. Its inverse pattern is obtained by listing survivor ranks in increasing surviving value order, a bijective encoding. Cross-check the all-order second moment on a separate order-five input. The proof is analytic and does not require these checks.
