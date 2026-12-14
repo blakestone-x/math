@@ -1,0 +1,1 @@
+Public extension of batch 1434's mate-set adjacency law. The new packet proves a shared-isolate obstruction without the previous bound on (D), with exact boundary (m=w) and scoped forest consequences. Independently reconstructed and cold-replayed; no #132 closure, novelty claim for the overlap, or external peer review. See the exact theorem and sources in the packet.
