@@ -1,0 +1,3 @@
+# Proof batch 2777: conditional rare-distance terminal at 1.5 million sites
+
+The [symmetric two-list terminal theorem](../Erdos-132-convex-lattice/symmetric-two-list-terminal-2777/theorem.md) proves two rare distances at order at least 1,500,000 whenever the original supported circle meets the threshold in the applicable retained-fraction row. The new proof uses two mixed projections for unequal radii, restricted convex orders and a separate angular charge for twins. The conditional geometry and exact certificates passed a fresh internal audit and independent replay. No starting circle or unconditional cutoff is asserted here.
