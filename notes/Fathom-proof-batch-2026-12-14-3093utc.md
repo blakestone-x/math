@@ -1,0 +1,1 @@
+Batch 3093 v2 independently audited exact. General induced diameter matching implies orientation-independent separation and a two-set perturbation inequality. Sharpness is angular only; no planar equality or unrestricted rare-distance claim.
