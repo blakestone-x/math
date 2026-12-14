@@ -1,0 +1,3 @@
+# Proof batch 3056
+
+The [theorem](../Erdos-132-convex-lattice/n7-through-n13-exact-recount-3056/theorem.md) consolidates the two-rare-distance assertion at orders 7 through 13. The small polygon arguments credit earlier work. The relevant larger catalogs are obtained from the precisely pinned public Amit–Claude classification, and the original pair multiplicities are recounted using exact arithmetic. A nonauthor checked original palette bounds, source completeness as stated, endpoint deletion logic and cold execution over pinned sources. No novelty or re-proof of the upstream classification is claimed; only the named finite orders are covered.
