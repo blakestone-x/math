@@ -1,0 +1,3 @@
+# Proof batch 3027
+
+The [theorem](../Erdos-132-convex-lattice/seven-path-exterior-completion-3027/theorem.md) sharpens the two-selector retained P7 result. With the stated maximum displacement at least 1/13, given any separate diameter edge, adding one of its endpoints to the nine measured sites suffices to force ten distinct distances greater than twice the larger displacement. The construction is sharp and a separate witness shows why one selector is insufficient. The independently verified cover used 1,994,624 exact nodes; the nonauthor matched all five public pins, all frozen artifact hashes, the source diff, and the full cold replay. It gives the scoped rarity result through order 24, not unrestricted order 24 or the full conjecture.

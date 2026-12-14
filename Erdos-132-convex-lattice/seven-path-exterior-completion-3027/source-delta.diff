@@ -1,0 +1,129 @@
+--- 3018/verify.py
++++ 3027/verify.py
+@@ -1,4 +1,4 @@
+-"""Directed-integer P7 two-selector atlas and witness for 3018. Standard library only."""
++"""Directed-integer P7 exterior completion and sharp witness for 3027. Standard library only."""
+ from collections import Counter
+ from sys import argv
+ from functools import lru_cache
+@@ -125,7 +125,7 @@
+     assert a*b < tl*tl
+     assert PI_UP - 4*angle(S, dl)[0] < 2*S
+     assert shift(dh, dh, S, S)[1]*2 < S
+-    assert all(7 + 10*(n+1) > n*(n-1)//2 for n in range(11, 23))
++    assert all(7 + 11*(n+1) > n*(n-1)//2 for n in range(11, 25))
+     return [dl] + [a]*5, [dh] + [b]*5
+ 
+ 
+@@ -172,7 +172,52 @@
+     return sum(l[1:]) <= W
+ 
+ 
+-def evaluate(i, j, l, h):
++def exterior(l, h, q, threshold, bands, W):
++    """Bound the diameter of the entire possible locus for an exterior point."""
++    dl, dh = l[0], h[0]
++    assert len(bands) == 9 and bands[-1] == (dl*dl, dh*dh)
++    assert all(hi <= U for lo, hi in bands[:-1])
++    options = [(0, threshold)] + bands[:-1]
++    sites = [(0, 0, 0, 0)]
++    shifts = []
++    lo = hi = 0
++    for k in range(6):
++        if k in q:
++            v = vec(*q[k], lo+l[k]//2, min(W, hi+up(h[k], 2)))
++            shifts.append((sub if k % 2 else add)(sites[k], v))
++        if k:
++            lo += l[k]
++            hi += h[k]
++        v = vec(dl, dh, lo, min(W, hi))
++        sites.append((sub if k % 2 else add)(sites[k], v))
++    sites.extend(shifts)
++    assert len(sites) == 9
++
++    def possible(cell):
++        for p in sites:
++            a, b = lensq(sub(cell, p))
++            if not any(a <= top and b >= low for low, top in options):
++                return False
++        return True
++
++    cells = [(dl-S, S, -S, S)]
++    for level in range(1, 9):
++        new = []
++        for a, b, c, d in cells:
++            x, y = (a+b)//2, (c+d)//2
++            for box in ((a, x, c, y), (a, x, y, d), (x, b, c, y), (x, b, y, d)):
++                if possible(box):
++                    new.append(box)
++        if len(new) > 256:
++            return None
++        cells = new
++        # Includes both endpoints in the same cell, and shared boundaries.
++        if all(lensq(sub(p, r))[1] < dl*dl for p in cells for r in cells):
++            return "ext" + str(level)
++    return None
++
++
++def evaluate(i, j, l, h, depth):
+     if not contract(l, h):
+         return "angle"
+     dl, dh = l[0], h[0]
+@@ -259,17 +304,17 @@
+                        b*b+mh*mh-(2*ml*a*s)//S):
+                 return "unit"
+ 
+-    def done():
+-        end, num = threshold, 0
++    def pack():
++        end, bands = threshold, []
+         for a, b in sorted(ranks, key=lambda x: x[1]):
+             if a > end:
+                 end = b
+-                num += 1
+-                if num == 9:
+-                    return True
+-        return False
+-
+-    if done():
++                bands.append((a, b))
++                if len(bands) == 10:
++                    break
++        return bands
++
++    if len(pack()) == 10:
+         return "early"
+     if not chord(0, 5) or not chord(1, 6) or not chord(0, 6):
+         return "unit"
+@@ -282,7 +327,12 @@
+                 return "unit"
+     if not chord(i, j, True, True):
+         return "unit"
+-    return "rank" if done() else None
++    bands = pack()
++    if len(bands) == 10:
++        return "rank"
++    if len(bands) == 9 and depth >= 42:
++        return exterior(l, h, q, threshold, bands, W)
++    return None
+ 
+ 
+ def cover(i, j):
+@@ -291,7 +341,7 @@
+     while stack:
+         l, h, d = stack.pop()
+         depth = max(depth, d)
+-        result = evaluate(i, j, l, h)
++        result = evaluate(i, j, l, h, d)
+         if result is not None:
+             counts[result] += 1
+             continue
+@@ -353,7 +403,7 @@
+           "local high 9; including exterior high 10, B5", B[5], flush=True)
+ 
+ 
+-masks = [(1, 5), (1, 4), (1, 3), (2, 4), (1, 2), (2, 3)]
++masks = [(2, 4), (2, 3), (1, 5), (1, 4), (1, 3), (1, 2)]
+ if __name__ == "__main__":
+     assert set(masks) | {(6-j, 6-i) for i, j in masks} == {
+         (i, j) for i in range(1, 6) for j in range(i+1, 6)}
