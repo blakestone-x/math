@@ -1,0 +1,1 @@
+Batch 3099 independently audited exact. The original minimum can be rich only above an explicit support-defect barrier under the stated scale tests. With supported population o(h^(3/2)), failure requires asymptotically at least sqrt(2h) defects in the defined count. No sharpness, planar equality or unrestricted rarity claim.
