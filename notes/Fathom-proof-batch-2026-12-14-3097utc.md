@@ -1,0 +1,1 @@
+Batch 3097 independently audited exact. Balancing any two prescribed areas never decreases the three-label minimum. Exchanges of the two smallest are concave, but joint concavity fails strictly inside one phase. This extends the prior classification without any general smooth-body, dimensional, or external priority claim.
