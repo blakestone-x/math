@@ -1,0 +1,8 @@
+# Scope and antecedents for batch 2698
+
+[Batch 2698](theorem.md) proves explicit lower bounds that allow arbitrary exceptional sites outside the selected concentric circles. Its distinct radial-type energy proof does not estimate a same-type squared multiplicity. Its asymptotic statements overlap earlier results in the repository:
+
+- [1799](https://github.com/blakestone-x/math/blob/d8876069316b8f871fffc3e97c01d679e8a7828f/Erdos-132-convex-lattice/heavy-circle-shell-structure-1799/theorem.md) already gives the leading one-half lower bound when there are (O(n^{1/4-arepsilon})) selected shells for fixed (arepsilon>0) and (s=o(n)): if the rare count is below a fixed fraction (<1/2), pair counting bounds the total length count by (O(n)), and pigeonholing yields the heavy shell required by 1799. The 2698 bound applies with explicit exceptional-site and shell errors and reaches (k=o(n^{1/4})) without that fixed exponent gap.
+- For all sites on the shells, with an optional center, [1801](https://github.com/blakestone-x/math/blob/d8876069316b8f871fffc3e97c01d679e8a7828f/Erdos-132-convex-lattice/concentric-shell-extremizer-stability-1801/theorem.md) gives a stronger fixed-(k) error and stability result. [2053](https://github.com/blakestone-x/math/blob/d8876069316b8f871fffc3e97c01d679e8a7828f/Erdos-132-convex-lattice/popular-angular-differences-growing-circles-2053/theorem.md) gives stronger growing-(k) conclusions under (k^7=o(n)). Thus the leading no-exception balanced-shell asymptotic in 2698 is a rederivation, not a separate discovery of the leading term.
+
+This note does not change the audited statements or their explicit arbitrary-exception bounds. No historical priority claim is made.
