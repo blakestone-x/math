@@ -1,0 +1,3 @@
+# Proof batch 3032
+
+The [theorem](../Erdos-132-convex-lattice/connected-one-pin-matched-chord-3032/theorem.md) proves two rare distances for an original diameter tree with retained order at least eight, at most one pin, and 21 ≤ n ≤ r+15 in the ten-length range. At orders 21 and 22 the length cap is automatic in a failure here. The proof includes arbitrary original omitted leaves and actual cuts. Independent audit reconstructed the matched-chord perimeter, original boundary order, terminal replacements and strict projection counts, checked all ten public pins, and matched the exact replay. Larger pin counts and unrestricted order 22 are not claimed.
