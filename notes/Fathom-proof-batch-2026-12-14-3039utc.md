@@ -1,0 +1,3 @@
+# Proof batch 3039
+
+The [standalone path theorem](../equal-area-square-partitions/fixed-peak-wall-path-stability-3039/theorem.md) gives the exact length minimum at fixed peak height and signed-area magnitude, distinguishes the circular and plateau optimizers, treats zero cases, and proves the stated quantitative stability and sharpness obstructions. Fresh nonauthor review independently reconstructed the optimization, equality, signed calibration and deficit estimates, checked the original cited work and matched the exact replay. No global rectangle classification, unsupported priority claim or other proof packet is included.
