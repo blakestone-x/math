@@ -1,0 +1,1 @@
+Batch 3087 exact independent audit. Necessary/sufficient height for first picks to pass at every legal even boundary, exact translation and original four-counter multi-pick endpoint classification in the stated range. Not an unrestricted initial-segment conjecture solution.
