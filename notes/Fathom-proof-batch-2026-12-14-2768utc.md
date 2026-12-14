@@ -1,0 +1,3 @@
+# Proof batch 2768: all-order insertion-and-cut histogram
+
+The [exact deletion-loss histogram](../A371823/three-contributors-all-orders-pgf-2768/theorem.md) uses just the top k positions of a circular parent of breadth at least k+2. At each insertion gap at most three old values contribute over all cuts, producing at most four losses; both bounds are sharp. The proof is analytic, with a reproducible sharp control. This does not establish the behavior of the greedy maximizing children of A371822 or A371823. The O(k²) calculation is an arithmetic-operation bound given the top positions and valid parent, not a bit-complexity bound.
