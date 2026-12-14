@@ -1,0 +1,3 @@
+# Proof batch 3046
+
+The [theorem](../equal-area-square-partitions/three-prescribed-area-strip-onset-3046/theorem.md) determines the exact aspect at which three strips become minimizing for arbitrary positive area fractions in a free-wall rectangle. The ratio of the two smallest fractions selects the competing three-side or cap Y. At the certified crossover both Y types tie the strips. The proof allows fragmented labels, identifies every minimizer in the specified terminal aspect range, and explicitly credits the already proved symmetric and comparison cases. A nonauthor reconstructed the variational and equality arguments, checked all nine immutable public pins, and matched the exact replay. The full profile below the stated range and any priority claim are excluded.
