@@ -1,0 +1,3 @@
+# Proof batch 2771: weak cut-free diameter forests with at least four components
+
+The [proof and exact six-case replay](../Erdos-132-convex-lattice/weak-no-cut-many-components-2771/theorem.md) prove two rare distances for n≥21 under the weak minimum-gap condition, no unit cut, a diameter forest with at least four nontrivial components, and at most ten realized lengths. At n=21 the palette hypothesis is automatic in a counterexample. This covers arbitrary bare runs, rather than assuming few single edges. The independently audited corrected v2 packet closed all 18,326,430 terminal boxes; the root replay also matched. This is not unrestricted order 21.
