@@ -1,0 +1,25 @@
+# Independent internal review of 2496
+
+**Verdict: PASS**, exact theorem and proof, including the classification with its cited asymptotic antecedent. This is a nonauthor mathematical and replay check, not external peer review. I did not contribute proof steps or checker code to this packet; I had reviewed 2493 and discussed applications of the 2496 statements to a different finite-order problem.
+
+Source SHA-256, alphabetic concatenation 31a1f1d2ac697f070f4385725b478f15a10203631379593ee4728857ea9b2293
+
+```
+49799644b8f86abcdba5ac7eb7b1d367c1a63c4c57076b818ac691170ed55700  theorem.md
+250c8922ff2e1216e2f3902a7e373266fb2e94b9a9ac46ef77f9a477d260a696  verify.py
+494e8d3c2b276b55ca27f7e023415c979cc78bf48811f29e9679db7972299bbf  replay.txt
+```
+
+The original checker replayed under Python -IB with stdout identical to replay.txt. Run `python3 -IB independent.py` and compare with independent-replay.txt for separate diagnostics. They test expansions by repeated symbolic multiplication, moment capacities via terminal runs of pivots, and field forms over degrees 3,4,6,7,9 in dimensions 2 through 5. For each sampled compression the modular rank is a lower bound on rational rank, since the entries are integral. No finite sample is needed for the proof.
+
+## Reconstruction
+
+1. The rank bound for the family of matrices uses rational bases of both the affine-dependence space and the entire zero-sum test space. All paired coefficient rows then lie in the same rational relation kernel of dimension r. No rationality of later moment spaces is required. For a first degree l and multiplier of degree 2(l-k) the paired polynomial has total degree less than 2l until the kth power. At equality the exponents across the sites are conjugately interchanged, with common sign and strictly positive weights after factoring it out. This forces every k from max(floor(l/2)+1,a,b) to l whenever M_ab survives. Equivalently, if t pivots end consecutively at l, at most 2t real moment dimensions survive unless t reaches ceil(l/2), when at most l+1 do. For pivot index j at l a bonus above 2j is thus possible only for l=2j and t=j, which fixes the first pivot to j+1, hence gives at most one bonus across the whole sequence. Distinct complex coordinates give the last zero by Vandermonde. This proves the proposed kernel bound, including r=0.
+
+2. At each orthogonal-axis selection fewer than p projections cost at most s dimensions apiece. The first shadow has dimension x at least v/p and pure-axis subspace of dimension at least v-(p-1)x. Their sum exceeds 3s/2 even for p=2. Enlarging B by zA while intersecting A with the inverse image of B preserves the sum and admissibility because the inserted products factor through (zA')A. The resulting stabilizer contains a scalar multiple of the reduced A of dimension greater than s/2, and lies in B since 1 belongs to B. Hence B has field dimension one and equals its stabilizer. On each remaining axis the two simultaneous product conditions cost at most 2(s-k), strictly below the pure-axis dimension; taking their ratio gives the common coset, and multiplying one of its nonzero pure vectors by the chosen scalar gives the square condition. This is a real embedding, not a total-reality assertion. For any nonzero functional the ambient weighted pairing on the field tuple is nondegenerate by varying one coordinate; restriction costs at most ps-v radical dimensions, and pullback along the onto zero-sum evaluation map preserves rank. The stated boundary example has squared norms 1,t,4 and off-diagonal inner products 0,t,1; a scaled field containing 1 would itself be that field.
+
+3. Killing all but r+1 labels uses only s-1 constraints. Compression cannot enlarge the original rank or the support bound. For a pin retained or not, every maximizing site of its squared-distance function is exposed as a hull vertex of that stage, so simultaneous removal at each stage gives a strict descent until the tested survivor. Equation (6) follows by substituting d=s+r. At (19,9,7) one has 11≤v≤14, hence 4≤q≤7, and the strict field gate 11>10.5 gives the uniform three-label lower bound 8. This is not an exclusion at that order.
+
+4. The chosen layer has exponent strictly beyond 205/224, and the hypotheses and two-radius lower bound agree with 2491 at C=1. Thus the one-radius step follows for sufficiently large order. The overlap of A-a and A-b has size greater than half the site count, so any two prescribed directed differences can use the same first site, yielding their difference again. For composite k the bound via its smallest prime factor forces a square-root rational defect even allowing the center; for odd prime k>3 the radius is not a chord. The center therefore forces all k vertices present by n≥2d, while without the center at most one is missing. The prime chord independence polynomial vanishes also at 1, ruling out any nonzero multiple of the prime cyclotomic polynomial of that degree. Multiplicities and the three converse cases follow as stated.
+
+No effective onset or assertion for the exponent endpoint follows.
