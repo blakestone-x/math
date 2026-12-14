@@ -1,0 +1,3 @@
+# Proof batch 3061
+
+The [theorem](../Erdos-132-convex-lattice/n23-n24-two-nonstar-weak-cut-3061/theorem.md) excludes the original weak-minimum two-nonstar cut case at orders 23 and 24 when both jumps are occupied, the squared diameter excess is at most .159, or one original tree has graph diameter at least four. The proof validates the local Direct test without borrowing its three-component global theorem. Independent audit checked all six immutable sources, original roles and signs, angle and pair budgets, and the exact replay. It leaves the stated two-double-star high-scale case and does not assert either entire order.
