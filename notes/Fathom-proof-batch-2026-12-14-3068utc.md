@@ -1,0 +1,1 @@
+Batch 3068 v2 independently audited exact, correct arXiv Theorem 2.25 locator. Exhaustive cutoff parent lengths 8–11; every maximizing gap-and-cut child of circular breadth-four parents remains so; a unique strict n=9 counterexample to substituting linear breadth. Does not settle the canonical OEIS conjecture.
