@@ -1,0 +1,1 @@
+Batch 3086 exact independent audit. For a padded infinite family of circular-breadth-four parents, the unique maximizing insertion and cut lowers circular breadth. The offending pair straddles the linear cut; no linear two-deletion or canonical OEIS resolution is claimed.
