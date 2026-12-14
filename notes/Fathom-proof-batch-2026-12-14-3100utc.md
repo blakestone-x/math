@@ -1,0 +1,1 @@
+Batch 3100 independently audited via exact transcript and independent C++ scorer. A circular-breadth-four parent first admits a linear-defective child at or above twice its best parent score at order twelve; this witness is strict, yet the global maximizing child preserves linear breadth. Not an arbitrary-parent global failure or a canonical OEIS claim.
