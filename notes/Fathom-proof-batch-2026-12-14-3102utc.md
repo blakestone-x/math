@@ -1,0 +1,1 @@
+Batch 3102 v2 exact independently audited. In original order 23 with three diameter components, strict minimum and no selected seam, a putative failure uses exactly eleven lengths and nine or ten active sites. Ten active sites satisfy the exact population rosters stated in the proof, retaining both possible three-pin minimum graphs. Not the unrestricted order-23 result.
