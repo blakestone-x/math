@@ -1,0 +1,1 @@
+Batch 3101 exact independent cold review and independently reconstructed all ring tables/orbit inventories. Complete small-ring classification and sharp modular thresholds, with an affine-line localization criterion in characteristic three. Nonzero, not necessarily invertible, determinants. Not a three-integer solution or external priority claim.
