@@ -1,0 +1,3 @@
+# Proof batch 3047
+
+The [standalone theorem](../Erdos-132-convex-lattice/sharp-same-row-selector-separation-3047/theorem.md) gives a quadratic lower bound on the separation of the two canonical unit junctions of an induced diameter path at every even internal pivot separation d ≥ 4. It imposes no positive lower bound on the diameter gap. A physical regular-polygon witness makes the leading coefficient asymptotically sharp; finite coefficients and equality are not claimed sharp. A nonauthor reconstructed the continuous argument, exact scalar guards, physical witness and all contextual public pins, and matched the cold replay. No transfer of population counts or full conjecture claim is made.
