@@ -1,0 +1,14 @@
+# Exact dependencies and scope
+
+This theorem is analytic; there are no numeric data leaves. Local stability is measured by fixed-label BV disagreement in the stated rectangle. The application supplies three distinct quadratic local minima, two provably non-global; it does not give any global-minimum conclusion. The BV quadratic rate follows from the new argument in this packet, not from a strict-only source.
+
+- [2544](https://github.com/blakestone-x/math/blob/f6fe5f51a93f36440f939bb8e3c7853792a5ead6/Square-Partitions/ten-square-stationary-circular-competitor-2544/README.md), SHA-256 `d8dcbf48fab4a1032c10beb61dc739189b2e1a7458871add0f25c4f3faf95e7b`: actual regular Cox reference, equal label areas and comparison normalization only.
+- [2550](https://github.com/blakestone-x/math/blob/e8893d1bbca793ba799fde2ff2f4c5d9e0c9938c/Square-Partitions/ten-square-fixed-incidence-local-stability-2550/README.md), SHA-256 `047fa0303f6c7298d73e58dc6b45c0d128b087ab285d3b5abc080177fee41751`: the exact quantitative C¹ fixed-incidence inequality at Cox, plus open embedding and circular replacement charts.
+- [2668](https://github.com/blakestone-x/math/blob/a2b6d30119edbfdf4f3b58a02fe6c9e77c42640b/Square-Partitions/ten-square-strict-bv-local-2668/theorem.md), SHA-256 `63f155e436e73d8b9ba42ff3b71660e99413d0a595d934721d634c2e5c92362c`: paired Lipschitz fields and the localized volume-selection, reflection and improved graph convergence gates for the free wall; its published conclusion itself has no quantitative rate.
+- [2887](https://github.com/blakestone-x/math/blob/5a9724c3d7825d750eb011e3fcda6cf3d6eebf4f/Square-Partitions/ten-square-two-local-length-roots-2887/theorem.md), SHA-256 `acb3915913fa9a48dcf8a421f88197b351e10f45c17b5dea832b4202aad689ae`: the two actual regular stationary references and their distinct lengths, each larger than Cox.
+- [2916](https://github.com/blakestone-x/math/blob/02670ac3c582775af7dfee7b28f4d7ec6cb064ea/Square-Partitions/ten-square-two-strict-c1-local-minima-2916/theorem.md), SHA-256 `c42ab471ee6e977d378185ec046792dc72e12fb9929e3cb5cfb148e59306df31`: the independently proved quadratic C¹ fixed-incidence lower estimate in the specified arc gauge for the two exact 2887 drawings.
+
+- [Cicalese–Leonardi–Maggi, arXiv:1409.6652v3](https://arxiv.org/pdf/1409.6652v3): primary local planar almost-minimizer results, in the exact localized scopes from 2668 (infiltration 4.5, pairwise boundary convergence 4.9, normal representations 4.12, cone formula (4.63) and equality, planar regularity 5.2 and singular convergence 5.5, flow displacement Lemma B.2). No global bounded-cluster theorem is used on the tiled reflection.
+- [Cicalese–Leonardi–Maggi, arXiv:1211.3698](https://arxiv.org/abs/1211.3698): prior planar selection/stability context, not a technical dependency.
+
+Exact readback: `sha256sum -c 2918.sha256`. No novelty or priority claim.
