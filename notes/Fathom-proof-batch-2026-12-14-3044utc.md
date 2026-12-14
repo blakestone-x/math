@@ -1,0 +1,3 @@
+# Proof batch 3044
+
+The [complete order-22 theorem](../Erdos-132-convex-lattice/n22-complete-3044/theorem.md) proves that any 22 distinct planar points realize two different positive distances, each on at most 22 unordered pairs. An exhaustive original configuration split uses 13 immutable publicly available scopes; it excludes every retained order, pin count, minimum range and cut status without moving pair counts to subsets. Two independent internal referees separately verified every direct raw hash and Git blob, reconstructed the case partition, and reran the exact packet checks. The general all-orders and asymptotic questions of Erdős–Pach #132 are not claimed, and this is not a priority, formalization or external peer-review claim.
