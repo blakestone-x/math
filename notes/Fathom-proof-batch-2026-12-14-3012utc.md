@@ -1,0 +1,3 @@
+# Proof batch 3012
+
+The [construction](../Erdos-132-convex-lattice/rank56-diameter-forest-interface-obstruction-3012/theorem.md) shows that rank five or six, actual short diameter forests (even with a second diameter component), exact full angular compatibility, and sparse-core deletion are not enough on their own to exclude a configuration. Cyclotomic examples have many more squared-distance labels than the relevant nine- or ten-label cap. This is a barrier to a proposed proof strategy, not a counterexample to Erdős–Pach #132. The nonauthor independently reconstructed the assertions and exactly replayed all 14 concrete variants.
