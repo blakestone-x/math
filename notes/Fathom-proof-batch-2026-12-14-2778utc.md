@@ -1,0 +1,3 @@
+# Proof batch 2778: minimum-distance contact bounds in diameter forests
+
+The [all-order contact bound](../Erdos-132-convex-lattice/strong-minimum-contact-and-p9-2778/theorem.md) covers the strict regime m<D−1 after normalizing the second-largest distance to one. Minimum pairs touching the diameter graph arise only from siblings; the isolates are bounded by Harborth's contact theorem. This also yields order-21 connected exclusions for retained paths of at least ten vertices with arbitrary cuts and for the nine-vertex path without a cut, in the same strict regime. No conclusion is asserted at equality, for arbitrary larger minimum, or for unrestricted order 21.
