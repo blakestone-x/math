@@ -1,0 +1,3 @@
+# Batch 2563: the connected diameter case through nine lengths
+
+The [proof and reproduction files](../Erdos-132-convex-lattice/connected-nine-labels-all-orders-2563/theorem.md) establish two rare distances for every configuration of at least nineteen planar points with at most nine distinct distances when the diameter graph has just one nontrivial component. At twenty points the nine-length restriction is automatic for a hypothetical failure. The proof uses independently checked local geometric certificates; its own decoder is diagnostic. This does not settle the unrestricted twenty-point case or the general Erdős–Pach question.
