@@ -1,0 +1,1 @@
+Batch 3095 exact independently audited. Actual induced matched diameters force quadratic seat costs on a shared minimum-path system and a weighted lower bound across path pairs. The original minimum-richness implication keeps all active–pin contacts and needs no ban on selected seams; no unrestricted rarity or automatic path decomposition claim.
