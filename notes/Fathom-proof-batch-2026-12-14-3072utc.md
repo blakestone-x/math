@@ -1,0 +1,1 @@
+Batch 3072 independently audited exact. No palette cap: original n=23,24 sets with a strict minimum and no actual selected seam have two rare distances when h≥5. At h=3 and h=4 the theorem gives residual original topology and population constraints, sharpened under the optional original ten-length cap. Neither full order is resolved.
