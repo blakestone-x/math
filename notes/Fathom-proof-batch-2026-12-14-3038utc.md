@@ -1,0 +1,3 @@
+# Proof batch 3038
+
+The [theorem](../Erdos-132-convex-lattice/n22-p8-multipin-normal-3038/theorem.md) excludes order-22 original connected cut-free retained P8 failures at or above the stated minimum threshold with two or more original pins, all permitted original omissions and all selected spans. The exact transfer includes the threshold equality, unseen rank positions and original multiplicities. A nonauthor matched 15 immutable public pins, reconstructed the exact source delta and roster independently, and replayed all 1,073 rows and 234,761 boxes (depth at most 22) with none unresolved. This does not cover the short-minimum reserve or unrestricted order 22.

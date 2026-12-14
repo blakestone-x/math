@@ -1,0 +1,80 @@
+--- 2933/verify-normal.js
++++ 3038/verify-normal.js
+@@ -1,4 +1,4 @@
+-// Author stage, original retained P8: two omitted leaves, exactly one pin, wide span inclusive.
+-// Standard Node without arguments. Any unresolved chart is a failure.
++// Original order 22, no-cut P8, m>D-1, at least two pins. All original omitted leaf counts.
++// Run with Node using no script arguments. Any unresolved chart is a failure.
+ "use strict";
+ const assert = require("node:assert/strict"), digest=require("node:crypto").createHash("sha256");
+@@ -36,5 +36,5 @@
+ const vm=(a,b)=>[sub(mul(a[0],b[0]),mul(a[1],b[1])),add(mul(a[0],b[1]),mul(a[1],b[0]))],va=(a,b)=>[add(a[0],b[0]),add(a[1],b[1])],vs=(a,b)=>[sub(a[0],b[0]),sub(a[1],b[1])],vm0=(m,a)=>[mul(m,a[0]),mul(m,a[1])],vmk=(k,a)=>[km(k,a[0]),km(k,a[1])],vsq=(a)=>add(sq(a[0]),sq(a[1]));
+ assert.equal(process.argv.length,2,"no checker arguments");
+-const T=6,R0=8,u=2,cap=800000,pinUpper=[0,3];
++const T=6,R0=8,cap=800000,pinUpper=[0,3,7,12,18,25];
+ const LO=fd(10673*S,10000),HI=cd(1143*S,1000);
+ const SBIT=1<<T,MBIT=1<<(T-1),LM=3*MBIT;
+@@ -105,7 +105,7 @@
+  const cost=p.map((x,i)=>Math.max(0,cd(flrt(vsq(vs(x[1],p[(i+1)%p.length][1]))[0]),mhi)-1)).sort((a,b)=>a-b);
+  for(let i=0;i<=imax;i++){
+-   const extra=21-ac-i-p.length;if(extra<0)continue;
++   const extra=22-ac-i-p.length;if(extra<0)continue;
+    const G=pinUpper[i];
+-   const badEdge=ac+u+G+(21-ac-i)-22;
++   const badEdge=ac+u+G+(22-ac-i)-23;
+    if(badEdge<0)continue;
+    const need=Math.max(0,p.length-badEdge);
+@@ -123,6 +123,5 @@
+  const shrink=(k,w)=>{V[k]=clip(V[k],w);return !bad(V[k]);};
+  if(!shrink(Tidx,pad))return 1;
+- const commonFloor=asi(rt(kd(sub(one,rat(one,D)),4)));
+- if(!shrink(Tidx,I(commonFloor[0],AHI)))return 1; // Wide span, including equality, from public 2843.
++ // No selected-span floor: all spans below, equal to and above D(D-1) in square.
+  for(let k=1;k<Tidx;k++)if(!shrink(k,pad))return 1;
+  for(let reps=0;reps<9;reps++){
+@@ -340,5 +339,5 @@
+  if(lens[1][0]*1000>lens[0][1]*1932)return false;
+  const idx=selected[which], U=P[idx],Y=P[active+which], dir=vs(Y,U),inv=rat(one,q),ex=vm0(inv,dir),ey=[km(-1,ex[1]),ex[0]];
+- const N=21-P.length, optional=[];
++ const N=22-P.length, optional=[];
+  const maskOf=(I,cap=8)=>{let m=0;for(let t=0;t<=cap;t++)if(maskHit(I,rankSquared[t]))m|=1<<t;return m;};
+  for(let i=1;i<9;i++)for(let j=0;j<i;j++){
+@@ -455,5 +454,5 @@
+    }
+    best.sort((a,b)=>b-a);
+-   if(fixed[z]+fd(best.slice(0,N).reduce((a,b)=>a+b,0),2)<22)return false;
++   if(fixed[z]+fd(best.slice(0,N).reduce((a,b)=>a+b,0),2)<23)return false;
+   }
+  }
+@@ -469,15 +468,15 @@
+  for(let a=1;a<=n-k+1;a++)yield* compositions(n-a,k-1,seq.concat(a));
+ }
+-for(const sz of compositions(8,6)){
++for(let u=0;u<=3;u++)for(const sz of compositions(6+u,6)){
+  const group=[];let v=1;for(const m of sz)group.push(Array.from({length:m},()=>v++));
+  for(let bitS=1;bitS<4*SBIT;bitS++){
+    const J=pc(bitS);
+-   if(J<5||J>8)continue;
++   if(J<4+u||J>8)continue;
+    const sel=Array.from({length:T},(_,k)=>k).filter(k=>bitS&(1<<k)),ordinary=bitS>>T;
+    if(sel.length===0)continue;
+    if(sel.some(k=>k+4<=6&&[k,k+1,k+2,k+3].every(q=>sel.includes(q))))continue;
+    for(let m=0;m<4*MBIT;m++){
+-    if(J+pc(m)<12)continue; // e+10+J>=22: exactly one original pin.
+-    const imax=1;
++    if(J+pc(m)<11+u)continue; // e+(14-u-i)+J>=23, with i>=2.
++    const imax=Math.min(5,J+pc(m)-9-u,14-u-J); if(imax<2)continue;
+     const edges=[];
+     for(let k=0;k<5;k++)if(m&(1<<k))edges.push([group[k].at(-1),group[k+1][0]]);
+@@ -526,7 +525,10 @@
+ }
+ rows=rows.filter(r=>!r.impossible);
+-assert.equal(rows.length,2067);
++assert.equal(rows.length,1073);
+ assert.equal(new Set(rows.map(r=>r.name)).size,rows.length);
+ console.log("rows",rows.length,rows.reduce((m,r)=>(m[r.u]=(m[r.u]||0)+1,m),{}),"degrees",rows.reduce((a,r)=>(a[r.free.size]=(a[r.free.size]||0)+1,a),{}));
++const nameDigest=require("node:crypto").createHash("sha256").update(rows.map(z=>z.name).sort().join("\n")+"\n").digest("hex");
++assert.equal(nameDigest,"a4b635e2247261d6daf76f3f2241c094fc90d18e0ef4f21dc715a6093a339234");
++console.log("sorted names SHA-256",nameDigest);
+ let all=[0,0,0,0]; const digest=require("node:crypto").createHash("sha256");
+ for(const [i,row]of rows.entries()){
