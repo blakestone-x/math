@@ -1,0 +1,15 @@
+# Exact exceptional-chain controls (2819)
+
+These are controls for the geometry before imposing the palette: the exceptional all-minimum chains of \(t=3,4\) genuinely exist, but carry at least nine actual subunit lengths. The models have thirteen and fifteen points, respectively, not twenty-one. They are not counterexamples to the rare-distance conjecture.
+
+Fix \(D=11/10\). Write \(m=q(x)=\sqrt{D^2-x^2/4}-\sqrt{1-x^2/4}\), \(\omega=\arcsin(m/(2D))\), \(\zeta=\arcsin(m/2)\), and \(\theta=\arcsin(xm/(2D))\), all positive. Take \(x\) to be any root of
+\[
+ F_t(x)=\sin(t\omega-(t-1)\zeta-\theta)=0
+\]
+in the rational bracket \((7999/10000,4/5)\) for \(t=3\), or \((3499/5000,7/10)\) for \(t=4\). On either bracket the argument is in \((-\pi/2,\pi/2)\) (each individual angle is below \(1/8\)), so this is equivalent to \(t\omega=(t-1)\zeta+\theta\). The verifier checks opposite signs of \(F_t\) at the endpoints using integer powers of unit complex numbers given by exact radical formulas, not transcendental sampling. By continuity a root exists. The verifier narrows the bracket by sign bisection and proves the strict pair inequalities uniformly on the final bracket. Width refinements select a root bracket, not a substitute for the intermediate value theorem.
+
+Set \(T=(0,0)\); with \(e(a)=(\cos a,\sin a)\), use true diameter leaves \(X_j=D e((2j-t)\omega)\), \(j=0,\ldots,t\). Put \(H=\sqrt{D^2-x^2/4}\), \(F=\sqrt{1-x^2/4}\), and add two more leaves \(L=(H,x/2)\), \(R=(H,-x/2)\). The actual selected seam is \(J=(m,0)\): \(JL=JR=1\) by \((H-m)^2+x^2/4=1\) and \(TJ=m\). Add supported sites \(I_k=e(-t\omega+\theta+2k\zeta)\) for \(k=0,\ldots,t-1\) and an exterior diameter edge \(AB\) with \(A,B=(3/4,\pm D/2)\).
+
+All \(TX_j,TL,TR,AB\) have length \(D\), all \(TI_k,JL,JR\) have length one. The named minimum chords are \(X_jX_{j+1}=2D\sin\omega=m\), \(I_kI_{k+1}=2\sin\zeta=m\), \(TJ=m\), \(X_0I_0=m\), and \(X_t I_{t-1}=m\). In the last two, the partner offset has magnitude \(\theta\) by the angular root equation and the cosine law gives \(m\): from \(D^2=1+m^2+2mF\) one gets \(\cos\theta=(1+mF)/D\). All other distances are proved strictly between \(m\) and one in the diagnostic. Hence the geometries have two actual diameter components, no pins, the required actual seam, and no missing supported side along the indicated unit chain. The code additionally checks the respective nine strict rank inequalities from the proof. The palette conclusion thus rules out these models in the order-21 contradiction argument, rather than ruling out the exceptional angular geometry itself.
+
+For a separate weak-endpoint warning, the exact [2797](https://github.com/blakestone-x/math/blob/7810ba93e64926682c548e518363c7e95f4073e2/Erdos-132-convex-lattice/short-mixed-support-matching-2797/sources.md) endpoint example has \(m=w\) and one supported isolate with two active minimum neighbors. The strict-band input used in this proof cannot simply be weakened to a matching assertion at equality.
