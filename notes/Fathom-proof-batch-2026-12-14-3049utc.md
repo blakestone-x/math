@@ -1,0 +1,3 @@
+# Proof batch 3049
+
+The [proof](../Erdos-132-convex-lattice/n21-two-nonstars-no-cut-3049/theorem.md) closes the original order-21 no-cut case with two edge-bearing diameter components, both nonstars. It re-derives the original order-21 row counts and phase constraints, using only the order-free portions of the matching and boundary lemmas. A nonauthor checked all ten public raw hashes and Git blobs, independently enumerated the literal selector masks, reconstructed the exact deficits and endpoint cases, and reran the exact checker. This theorem is the two-nonstar branch, not the separate full order-21 synthesis.
