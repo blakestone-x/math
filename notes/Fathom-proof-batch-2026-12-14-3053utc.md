@@ -1,0 +1,3 @@
+# Proof batch 3053
+
+The [theorem](../equal-area-square-partitions/three-area-phases-above-cut-floor-3053/theorem.md) gives the complete minimizer list for three prescribed areas when the smallest is at least the short side squared divided by π. It identifies the two Y geometries, the strip phase, all stated ties, and an explicit fraction vector with three strict phases. The exact proof credits the already known symmetric and terminal cases and makes no assertion below the area floor. A nonauthor checked the pressure and rotation arguments, equality and inversion, all five exact public pins and the clean checker replay.
