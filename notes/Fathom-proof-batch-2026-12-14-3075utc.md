@@ -1,0 +1,1 @@
+Batch 3075 exact independent audit. Equality in the twelve-site planar contact bound forces the specified triangular-lattice hexagon with exactly six exposed sites. This excludes original seam-free strict n23 h4 with at least five pins, and n24 h4 with twelve actives; n24 with eleven actives is not asserted.
