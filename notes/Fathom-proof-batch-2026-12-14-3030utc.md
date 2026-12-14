@@ -1,0 +1,3 @@
+# Proof batch 3030
+
+The [proof](../Erdos-132-convex-lattice/n22-bare-p8-short-connected-inactive-3030/theorem.md) excludes the original order-22 cut-free bare P8 short-minimum case when the graph of minimum-distance pairs on the diameter-isolates is connected. An angular bound using the original terminal chords forces two genuine selections too far apart for the exposed boundary walk. Independent review reconstructed the angular and contact arguments, verified four immutable public source pins and matched the exact replay. Disconnected inactive contacts and the normal-minimum branch remain outside the theorem.
