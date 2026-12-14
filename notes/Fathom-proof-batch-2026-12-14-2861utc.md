@@ -1,0 +1,3 @@
+# No-cut retained P10 with two omitted leaves
+
+The [independently audited theorem](../Erdos-132-convex-lattice/n21-retained-p10-two-omissions-2861/theorem.md) closes the order-21 case with one original nontrivial diameter tree, retained P10, no actual cut, and exactly two suppressed intermediate mates. Together with 2853 it also covers at least two suppressed mates under the same structural hypotheses. The proof couples the true isolate minimum graph to mixed matches and checks when the original switches or closing legs can be unit. It does not settle the bare or one-omission sectors in general.
