@@ -1,0 +1,3 @@
+# Fathom proof batch 2835: four equal seams cannot extend past fourteen sites
+
+[The independently checked synthesis](../Erdos-132-convex-lattice/four-seam-run-sharp-fourteen-synthesis-2835/theorem.md) combines the exact heptagonal shape and completion theorems. In an original planar diameter forest with at most ten distances, a consecutive four-pivot run with common normalized displacement at least 1/13 forces a sharp total size of at most fourteen. Hence that specific run is impossible in any relevant twenty-one-point case. The same restriction is not asserted for unequal displacements, separated pivots, or arbitrary palettes. The two public proofs and the exact rotational/physical interface received internal independent review.
