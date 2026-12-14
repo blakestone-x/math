@@ -1,0 +1,3 @@
+# Proof batch 2785: ten distances at a binary residue place
+
+The [audited theorem](../Erdos-132-convex-lattice/ten-distances-binary-place-2785/theorem.md) proves two rare distances for n≥21 and at most ten lengths under the stated binary-residue embedding of the normalized squared-distance field, in both split and nonsplit metric cases and with no ramification cap. At n=21,22 the palette hypothesis is unnecessary under that same field-place hypothesis. The exact replays use the verbatim linked public Amit–Claude input files; these are not redistributed. No unrestricted geometric conclusion is implied.
