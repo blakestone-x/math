@@ -1,0 +1,1 @@
+Batch 3067 exact independently audited. Original weak-minimum configurations at order 23 or 24 with an actual cut and exactly two multiedge diameter components, at least one nonstar, have two rare distances. General version assumes n≥23 and at most eleven actual labels. Does not cover a single-edge component.
