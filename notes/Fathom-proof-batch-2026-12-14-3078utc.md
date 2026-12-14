@@ -1,0 +1,1 @@
+Batch 3078 v2 exact nonauthor audited. At n=23, the strict seam-free four-component ten-label case closes, and the wider no-active–pin-minimum case closes without a palette assumption. At n=24 gives narrow exact rosters only. Uses corrected public 3075; no unrestricted order claim.
