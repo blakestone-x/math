@@ -1,0 +1,1 @@
+Batch 3088 exact independent audit. An order-12 arbitrary breadth-four circular parent has a unique maximizing child of circular breadth three. This is minimal among orders at least two. Its linear breadth remains four; canonical OEIS remains distinct.
