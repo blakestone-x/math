@@ -1,0 +1,3 @@
+# Proof batch 3042
+
+The [standalone geometric lemma](../Erdos-132-convex-lattice/retained-p8-same-parity-selector-gap-3042/theorem.md) rules out two short successive gaps among the stated three same-parity selectors of a retained eight-path. It is independent of pin counts and original population, with the stated diameter lower bound. The nonauthor checked all three public sources, exact sign and reversal logic, and arithmetic replay. Its application to a narrower order-22 template does not establish that every original configuration supplies this template. It is a separate method, not a dependency of batch 3044.
