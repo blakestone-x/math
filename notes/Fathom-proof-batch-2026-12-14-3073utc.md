@@ -1,0 +1,1 @@
+Batch 3073 exact independently audited. At most fourteen minimum pairs touch four original diameter isolates without any unit neighbor, under the stated scale and strict band, irrespective of cuts, selected seams, palette and n. No five-pin claim.
