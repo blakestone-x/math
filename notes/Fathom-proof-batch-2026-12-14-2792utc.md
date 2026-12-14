@@ -1,0 +1,3 @@
+# Proof batch 2792: conditional refilled-shell terminal at one million points
+
+The [audited theorem](../Erdos-132-convex-lattice/refilled-pin-shells-terminal-2792/theorem.md) proves two rare distances at n≥1,000,000 provided the original supported circle meets the applicable exact retained-fraction threshold. The proof refills selected shells at the actual next-shell cap and accounts separately for exchanged radii and angular twins. The new mathematics and tensor Bernstein arithmetic passed fresh independent review. It supplies the terminal implication only, not the circle seed or an unconditional cutoff.
