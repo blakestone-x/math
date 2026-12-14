@@ -1,0 +1,3 @@
+# Batch 2564: two components without cuts, or all multiedge components
+
+The [proof and reproduction files](../Erdos-132-convex-lattice/two-no-cut-and-multiedge-small-palette-2564/theorem.md) establish two rare distances for at least nineteen sites and at most nine distances in two regimes: exactly two nontrivial diameter components and no second-distance cut, or any cuts when there are at least two nontrivial components and each has at least two edges. At twenty sites neither regime needs a palette hypothesis. The underlying local geometry has exact certificates; this theorem's half-period diagnostic checks the endpoint decoding. The unrestricted twenty-site case remains open.
