@@ -1,0 +1,5 @@
+# Scope and exact proof-stage pins
+
+The theorem uses published 2946 and 2949 (with 2689 at order 21) for its original seam, palette, and minimum reductions. Public 2798 and 2895 contribute only their measured short-band certificates, with original population-sensitive counts re-established explicitly. Public 2950 is used on its own original one-omission/one-pin theorem, and as local geometry in the bare branch; the bare proof checks that an index covering at most one missing switch preserves the projected untouched-switch equations without reusing the central real-omission argument. All source leaves actually used for those transfers are pinned and unchanged. The only new interval executables are literal bare saturated and alternating charts. They do not use optional site population, hidden points, per-order multiplicity outside the proved role counts, or an open exploratory case.
+
+The n=22 bare path also independently passed a direct optional-atlas extension of public 2798, but that separate population-specific check is not an antecedent or proof input of 2957. No pending, unpublished or approval-held packet is used.
