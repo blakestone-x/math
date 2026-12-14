@@ -1,0 +1,3 @@
+# Proof batch 3065
+
+The [theorem](../equal-area-square-partitions/pressure-trace-component-independence-3065/theorem.md) proves a sharp k−1 upper bound on internal interface components in a minimizing k-label free-wall rectangle, without requiring connected labels. It uses independence of full-label area-transfer columns for the stated disjoint loaded traces and straight spans, and derives a repeated-terminal-wedge exclusion. A nonauthor reconstructed the variational and first-contact measure arguments including mixed signs and exact area repairs, checked all eight immutable sources, and matched cold replay. Earlier component and variation results are credited; neither priority nor a general partition classification is claimed.
