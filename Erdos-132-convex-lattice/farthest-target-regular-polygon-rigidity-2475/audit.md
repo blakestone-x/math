@@ -1,0 +1,32 @@
+# Independent mathematical review of 2475
+
+**Verdict: PASS, 2026-12-14.** The signed scope is the stated virtual-source farthest-target rigidity criterion and necessary deficit in a hypothetical failure of two rare distances. It is not an unconditional proof of that conjecture. This is internal mathematical review, not external peer review or machine-checked formalization. I authored the earlier, separately reviewed and published 2460 chain lemma. The 2475 author confirms only published inputs from me, with no private proof or checker contribution to the new extension.
+
+## Signed input and replay
+
+SHA-256, exact UTF-8 bytes:
+
+* theorem.md: 1d2c4dcb3bff7ff60bb246a858c8c7be8a548d856856e0e7de0b20045f7df429
+* verify.py: ac77941fe2ed3777a227ee420c4e2d9bb74b32b95736d9b68c6d93b589993798
+* replay.txt: 5b05999de6246e57f355fc00e6c6be3a50fc3e8da9eac40126dae5fe481369db
+* Sorted concatenation (replay, theorem, verify): 3afdc4959b14e03143b5039dfa4558203e1bbd0a3d533e270b1c9f0e273b5a05
+
+All four hashes matched independently. I read the pinned 2460 §1 (Git blob 7a19eae1e089735307e52516f67cd3751e9dab5b) and 2467 §§3–4 (blob e1044351b8bb939d67a652fb25bd844ea2c86055). I ran the exact author program via Python 3 with bytecode disabled and assertions enabled. It matched replay.txt byte-for-byte: 66,306 slack tests, 273,819 opposite-boundary guards, the virtual-only/nonreciprocal examples, and 68,454 polygon/center tests with 12,915 rich radii.
+
+## Reconstruction
+
+1. A hull source witnessing a target gives a positive-radius enclosing disk tangent only at that site in the supporting direction. Sending the source $Z$ further from the target $X$ multiplies each squared-distance advantage by $1+t$ and adds $t|XT|^2$, so a boundary witness exists even for a tie. On the upper boundary the farther endpoint comparison for $0<p<q<1$ has lower bound $(1-q)(1+q-2p)+(2p/q-1)z^2$ by the chord from the left diameter endpoint. In the negative-coefficient case its minimum with $z^2\le 1-q^2$ is $2p(1-q)/q>0$. Reversal handles the other endpoint. These comparisons require neither witness to be a vertex. Thus open-arc targets have opposite boundary witnesses. Such a witness is outside the triangle of three ordered open targets, and none of the targets can be between two other points in the hull. The strict diagonal-sum comparison and farthest inequality therefore imply both strict interval comparisons. In the version including the left diameter endpoint, a nondiameter last target cannot use that endpoint as a witness; a witness on the diameter segment is still outside the triangle. Hence endpoint distances increase up to a possible terminal run of ties at the diameter.
+
+2. Each open arc has at most $K$ targets since its nondegenerate internal spans give distinct ranks below the diameter. For fixed endpoint, preceding-target counts for its different diameter mates are distinct integers in $[M-2-K,K]$, giving degree at most $S+1$. Under the numerical hypothesis each open arc has $a$ sites with $N=a-1\ge51S+10$; the actual internal rank range $1,\ldots,K-1$ has end $N+s$. This exactly fits the local 2460 lemma, not its cut-dependent global theorem. The first-site reference sees a one-sided increasing list missing at most $s$ ranks in this full range. The key argument needs only consecutive ranks with intact steps; it works in reverse order by the sum/product-of-radii identity. Three lost keys per missing rank and two per broken step give the stated full-range test.
+
+3. Each endpoint has at least two nondiameter prefix contacts, so cannot be the arc center. At most two contacts are then diametral by circle intersection. The shorter prefixes miss at most $s+2$ ranks, hence the transfer cost is at most $15S+6<K-3$. Both endpoints lie on both circles. Because the opposite endpoint is already an intersection, at most one open site is at diameter from a given endpoint. This verifies the first-rank bound $\rho\le s_1+1$.
+
+4. On the other circle let the chosen oriented endpoint arc have angle $\alpha$ or $2\pi-\alpha$ with $0<\alpha\le\pi$. All open-site offsets $t$ are at most $\alpha$: the major case follows from $UQ\le UV$ and exclusion of its endpoint. If $UW\ge r$, the three bands each have at most $\rho+1$ targets by the strict internal spans, impossible. Thus the signed tilt is in $[-\delta,\delta]$ with $\sin\delta=UW/r<1$. For either sign the interval $[\delta,\pi-\delta]$ yields increasing distances, and each end half-band contributes at most $\rho+1$ losses since $4\cos(\delta/4)\cos(\delta/2)>2$. Even if one retained site is at the diameter, its exclusion from ranks through $K-1$ leaves at most $s_2+4(s_1+2)$ missing ranks. Transfer costs at most $15S+24<K-3$, strict also at $S=0,K=28$. The common third point is not on the diameter line, so gluing is valid.
+
+5. For another noncentral site the disjoint semicircle lists lose $S-2$ ranks counted with multiplicity on $1,\ldots,K$. Their valid key windows below the diameter lose at most $3(S-2)+12+2(b_1+b_2)+6S+4(b_1+b_2)\le45S/2+6$ slots. The anchor references may charge a missing key on both passes, whereas a broken step is on at most one pass. Thus some actual key survives and the site is circular. The finite angular difference set has size less than $3|X|/2$: two translates each overlap $X$ in more than half its size, giving closure under subtraction as in 2467. This yields $q$ and density greater than two thirds; no closed semicircle can contain all vertices present. The center is therefore an allowed source and all circular sites are targets. The radius coincides with a step exactly for $6\mid q$, and then more than one chord plus all center pairs occur at that length. The formulas for holes and the sole possible rich length follow. In a failure, $K\le n/2$ follows directly from $1+(K-1)(n+1)\le\binom n2$; negating the threshold for $K\ge28$ gives $104M<103n+230$. For $K<28$ the bound $M\le56$ suffices including $n=230$.
+
+## Additional exact probes
+
+Run **python3 -B independent.py** and compare with [independent.txt](independent.txt). This separate implementation clips every hull-edge source interval by all farthest inequalities on the noncollinear subsets of a $4\times3$ grid plus two diameter fans. It checks prefix order, ties, opposite sources and arc comparisons at all diameters, and probes signed transfers on rational circular arcs including major arcs. These are diagnostics, not substitutes for the proof.
+
+Signed: Forest referee, nonauthor of 2475.
