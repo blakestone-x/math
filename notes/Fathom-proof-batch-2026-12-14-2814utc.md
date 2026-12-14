@@ -1,0 +1,3 @@
+# Fathom proof batch 2814: count every wall-free chamber
+
+[The theorem](../Square-Partitions/ten-square-corner-wall-free-incompatibility-2814/theorem.md) proves that a connected-label global minimizer for ten equal regions of a square cannot have both a corner interface component and a wall-free chamber. The new reflection estimate counts wall-free chambers equally inside and outside a corner pocket. This is a topology restriction, not a global ten-region optimum or a proof of label connectedness. The exact theorem and all public dependency hashes received independent internal review and the rational verifier was cold-replayed.
