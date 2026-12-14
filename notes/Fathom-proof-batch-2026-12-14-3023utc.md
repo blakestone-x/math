@@ -1,0 +1,3 @@
+# Proof batch 3023
+
+The [theorem](../Erdos-132-convex-lattice/n22-connected-no-cut-reduction-3023/theorem.md) combines twelve exact public proofs. An order-22 configuration has two rare distances if its original diameter graph has a cycle, more than one edge-bearing component, or an actual unit cut. The remaining candidate counterexamples are restricted to one original edge-bearing diameter tree and no actual unit cut; this is a necessary condition, not an assertion that such counterexamples exist. A nonauthor independently checked the case split and all twelve raw hashes and Git blobs. No unpublished packet is a dependency.
