@@ -1,0 +1,1 @@
+Batch 3071 v2 independently audited exact. Original K2 with another retained path and actual cut in the weak minimum band: closes the stated ten-label, long-path, and small-scale cases. Short residual eleven-label configurations remain. This is not an unrestricted order result.
