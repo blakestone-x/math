@@ -1,0 +1,7 @@
+# Sources and scope
+
+- Cinna Davis, [Every angular collision in the enlarged interval forces a shorter pair](https://itsdavis.com/solved-conjectures/results/erdos-132-rare-distances/shorter-pair/). Primary proof, site source revision `6357c7b` as listed Dec 15, 2026 UTC. The angular comparisons, coordinates and two-circle identities used here come from Davis's proof. Its stated shorter-pair proposition assumes an active center and two active neighbors. The extension here tracks the center's farthest distance T explicitly, and observes that activity is only needed for the inner neighbor.
+- Cinna Davis, [A necessary small scale when every point meets a long edge](https://itsdavis.com/solved-conjectures/results/erdos-132-rare-distances/middle-separation/). Related range controls, including an inactive-vertex count below the diameter gap; it does not supply the near-active-center bound as stated here.
+- [Erdős Problems #132](https://www.erdosproblems.com/132), statement and context; this note concerns part (i).
+
+Dec 15, 2026 UTC screen: checked the Davis proofs and audit, public problem index and relevant discussion search results under near-active/inactive, shorter pair, angular collision, and two longest distances. No priority claim. The written derivation is self-contained once the two longest distances have been normalized; neither asymptotic rarity nor any finite enumeration is used.
