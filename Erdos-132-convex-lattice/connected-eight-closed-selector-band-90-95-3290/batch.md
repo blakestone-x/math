@@ -1,0 +1,3 @@
+# Batch 3290: Connected retained eight-paths in the closed selector band [9,9.5]
+
+For original sets of 25 or 26 sites, the connected retained diameter eight-path with a genuine selector is excluded as a rarity failure on the closed band \(9\le 1/q\le 19/2\). Original cuts, omissions and pins are allowed. The exact native replay qualified all 320 contiguous shards (737,594 roots, zero open) independently against the frozen author data. See [the theorem](theorem.md), [predicate delta](predicate-delta.md), and [reproduction](replay.md). The adjacent published band [9.5,10] joins at the included endpoint; this is not the whole connected P8 or unrestricted Erdős–Pach case.
