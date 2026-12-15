@@ -1,0 +1,279 @@
+--- 3135/verify.cpp
++++ 3136/verify.cpp
+@@ -9,8 +9,8 @@
+ #ifdef NDEBUG
+ #error Run with assertions enabled
+ #endif
+-// 3135: induced six path, three equal selected displacements.
+-// Inherited interval conventions from 3117. No mask or rich-label premise.
++// 3136: two supplementary six-path geometries.
++// Same interval, rank and population routines as 3135 (eight or nine anchors).
+ // All interval endpoint integers are in units of 2^(-34).
+ using L=int64_t;using LL=__int128;
+ constexpr L S=1LL<<34;
+@@ -134,7 +134,7 @@
+ // Return true unless fewer than 19-na sites suffice for a complete cover.
+ // The previous fit sorted the base intervals by upper endpoint.
+ bool population(V* A,int na,I* vals,int nb){
+- assert(na==9);
++ assert(na==8||na==9);
+  L mi=minimum;
+  I known[32];int n=0;
+  for(int i=0;i<nb;i++)if(!n||known[n-1]<vals[i])known[n++]=vals[i];
+@@ -148,106 +148,166 @@
+  return ok;
+ }
+ 
+-// Three selected pivots and one free.
+-I mid(I x,int side){return side? I(x.r,x.r):I(x.l,x.l);}
++// 0: bare cut with all switches. 1: extra terminal leaf and two minimum
++// displacements. 2: both closing legs and both ordinary doubles, no cut.
++int type,mask;
++bool regression=false;
++constexpr int naux=16;
++long long total,pruned[20],open;int high;
+ L wid(I x){return x.r-x.l;}
+-V conjv(V a){return {a.x,-a.y};}
+-V half(I t){I c=1/rt(1+sq(t));return {c,c*t};}
+-V spin(I t){I q=1/(1+sq(t));return {q*(1-sq(t)),2*q*t};}
+-// Angle in [-0.58,4.64], negative only for angle zero index.
+-V enclose(V A,V B,bool both=false){
+-  I x{min(A.x.l,B.x.l),max(A.x.r,B.x.r)};
+-  I y{min(A.y.l,B.y.l),max(A.y.r,B.y.r)};
+-  if(both){
+-   if(A.y.l<=0 && B.y.r>=0)x.r=S;
+-  }else{
+-   if(A.y.r>=0 && B.y.l<=0)x.l=-S;
+-   if(A.x.r>=0 && B.x.l<=0)y.r=S;
++bool clip1(I &v){return cut(v,I(-S,S));}
++bool clipV(V &v){return clip1(v.x)&&clip1(v.y);}
++bool clipD(V &v,I D){return cut(v.x,I(-D.r,D.r))&&cut(v.y,I(-D.r,D.r));}
++I qshift(I x){return (D2-1)/(rt(D2-x/4)+rt(1-x/4));}
++// Any cut in a bare path has its two ends inside K.
++bool cutPossible(V* P){
++ constexpr int a[8]={1,2,1,1,0,1,1,2},b[8]={0,1,1,2,1,-2,-1,-1};
++ int lo[8],hi[8];fill_n(lo,8,10000);fill_n(hi,8,-10000);
++ const L u=S/32;
++ for(int i=-32;i<32;i++)for(int j=-32;j<32;j++){
++  V W{I(i*u,(i+1)*u),I(j*u,(j+1)*u)};
++  bool ok=true;for(int k=0;k<6;k++)if(S<norm(W-P[k]).l){ok=false;break;}
++  if(ok) for(int k=0;k<8;k++){
++    int v=a[k]*i+b[k]*j;
++    lo[k]=min(lo[k],v+min(0,b[k]));
++    hi[k]=max(hi[k],v+a[k]+max(0,b[k]));
+   }
+-  return {x,y};
+-}
+-int M;
+-long long total,pruned[12],open;
+-int high;
+-double zz(L i){return i/(double)S;}
+-void print(Box b){
+- for(auto x:b)printf("[%.12f,%.12f] ",zz(x.l),zz(x.r));
+- puts("");
+-}
+-int eval3(Box box,int depth){
+- I D=box[0],T=box[1],Q=box[2];
+- D2=sq(D);
+- I p=D2-1;
+- V h1=half(mid(T,0)),h2=half(mid(T,1)),j1=half(mid(Q,0)),j2=half(mid(Q,1));
+- V h=enclose(h1,h2),j=enclose(j1,j2);
+- I X=2*D*h.y,Y=2*D*j.y;
+- if(!cut(X,I(0,S))||!cut(Y,I(0,S)))return 1;
+- I q=p/(D*h.x+F(X));
+- minimum=S/(512*512);maximum=sq(q).r;
+-
+- if(minimum>maximum)return 1;
+- low={minimum,S};
+- I A[5],R=D/(2*h.x),R2=sq(R),R1=R-q;
+- if(R1.r<=0)return 1;
+- // crude adjacent products and angular caps
+- if(X*X<D*(D-1)||X*Y<D*(D-1))return 1;
+- V ca=spin(mid(T,0)),cb=spin(mid(T,1));
+- V pa=ca,pb=cb;
+- V z[5];
+- z[0]=enclose(j1*conjv(h2),j2*conjv(h1),true);
+- V ra=j1*conjv(h1),rb=j2*conjv(h2);
+- for(int k=1;k<=5-M;k++){
+-  if(k>1) {pa=pa*ca;pb=pb*cb;}
+-  ra=ca*ra;rb=cb*rb;
+-  V a=enclose(pa,pb);
+-  z[k]=enclose(ra,rb);
+-  if(k%2){z[k]={-z[k].x,-z[k].y};a.x=-a.x;}
+-  A[k]=2*(1-a.x);
+- }
+- // same piece list
+- I m[64];int nb=0;
+- if(!slot(m,nb,sq(q))||!slot(m,nb,sq(Y)))return 2;
+- for(int k=2;k<=5-M;k++){
+-  if(!slot(m,nb,k==2?sq(X):R2*A[k],k>=3))return 3;
+-  if(k<=4-M&&!slot(m,nb,sq(q)+R*R1*A[k]))return 3;
+- }
+- for(int k=1;k<=3-M;k++)if(!slot(m,nb,sq(R1)*A[k]))return 3;
+- V P[10],W[10];P[M]={0,0};
+- for(int i=0;i<=5;i++)if(i!=M){
+-   int k=abs(i-M);
+-   for(int a=0;a<=int(i>0&&i<5);a++){
+-     V v=(a?R1:R)*z[k]-R*z[0];
+-     if(i<M)v=conjv(v);
+-     (a?W:P)[i]=v;
+-   }
+- }
+- int n=6;for(int i=1;i<5;i++)if(i!=M)P[n++]=W[i];
+- for(int i=0;i<M;i++)for(int a=0;a<=(i!=0);a++)
+- for(int j=M+1;j<=5;j++)for(int b=0;b<=(j!=5);b++){
+-   if(!a&&!b&&j-i==2)continue;
+-   V v=(a?W:P)[i]-(b?W:P)[j];
+-   if(!slot(m,nb,norm(v),!a&&!b&&(j-i==3||j-i==4)))return 4;
+- }
+- if(!fit(m,nb))return 5;
+- if(depth>=15&&!population(P,n,m,nb))return 6;
+- return 0;
++ }
++ for(int k=0;k<8;k++){
++  int h=hi[k]-lo[k];
++  if(h>=0&&16*h*h>=15*32*32*(a[k]*a[k]+b[k]*b[k]))return true;
++ }
++ return false;
+ }
++struct Test{
++ V P[16];
++ I sp[5],sval[5],D,m[64];
++ int n,nb=0;
++ int append(V H,int a,int b){
++  for(int i=0;i<n;i++)if(i!=a&&i!=b)
++    if(!slot(m,nb,norm(P[i]-H)))return 0;
++  P[n++]=H;return 1;
++ }
++ int get(I s,I a,I b,int depth){
++   // type 0: bare alternating switches; type 1: terminal restored; type 2: trapezoid
++   V X,Y;I md;
++   low={S/(512*512),S};minimum=low.l;maximum=S;
++   bool common=(type==1);
++   m[0]=0;
++   if(type<2){
++    I c=rt(1-sq(a)),d=rt(1-sq(b));
++    I v=1-8*a*b*(c*d-a*b);
++    if(!cut(v,I(S*100/169,S)))return 1;
++    D=1/rt(v);
++    if(!cut(D,I(S+S/600,S*13/10+1)))return 1;
++    D2=sq(D);
++    I xx=2*D*a,yy=2*D*b;
++    if(!cut(xx,I(0,S))||!cut(yy,I(0,S)))return 1;
++    V f{1-2*sq(a),2*a*c},g{1-2*sq(b),2*b*d};
++    P[1]={0,0};P[2]={-D,0};
++    P[0]=xx*V{a,c}+P[2];
++    P[3]=yy*V{-b,d};
++    P[4]=P[2]+xx*(g*V{a,-c});
++    P[5]=P[3]+yy*(g*f*V{-b,d});
++    n=6;
++    sp[1]=sp[3]=sq(xx);sp[2]=sp[4]=sq(yy);
++    if(type==1){
++      // At least one selector outside the split at pivot 1 is used, so m is known.
++      md=qshift((mask&4)?sp[3]:sp[2]); // mask bit j-1
++      I e=md/(2*D),l=rt(1-sq(e));
++      P[6]=P[0];n++;
++      P[0]=P[6]+md*V{2*a*c*l+f.x*e,f.x*l-2*a*c*e};
++      I zs=2*D*(a*l+c*e);
++      if(!cut(zs,I(0,S)))return 1;
++      sp[1]=sq(zs);
++    }
++   }else{
++    D=s;D2=sq(s);I delta=a,t=b,k=rt(1-sq(t));
++    I h=rt(1-sq(delta)),c=rt(D2-1+sq(delta));
++    I x=c+delta,y=c-delta;
++    if(!cut(x,I(0,S))||!cut(y,I(0,S)))return 1;
++    P[0]={-x/2,0};P[5]={x/2,0};
++    P[1]={y/2,h};P[4]={-y/2,h};
++    X={0,F(x)};Y={0,h-F(y)};
++    I a1=2*D*t;if(!cut(a1,I(0,S)))return 1;
++    sp[1]=sq(a1);
++    V w=2*t*V{c*t-h*k,c*k+h*t};
++    P[2]=P[0]+w;V v=V{delta,h}-w;
++    I a3=rt(norm(v));
++    if(!cut(a3,I((D*(D-1)).l,S)))return 2;
++    sp[3]=sq(a3);
++    V r=(1/a3)*v;if(!clipV(r))return 2;
++    P[3]=P[4]-I(1)/2*v-rt(D2-sp[3]/4)*J(r);
++    sp[2]=norm(P[1]-P[3]);sp[4]=norm(P[5]-P[3]);
++    n=6;
++   }
++   for(int j=1;j<=4;j++){
++    if(!cut(sp[j],low))return 3;
++    if(j>1&&sp[j]*sp[j-1]<D2*sq(D-1))return 3;
++    if(mask>>(j-1)&1){
++     I q=qshift(sp[j]);sval[j]=q;
++     if(common)minimum=max(minimum,sq(q).l);
++     maximum=min(maximum,sq(q).r);
++    }
++   }
++   if(maximum<minimum)return 4;
++   low.l=minimum;
++   for(int j=0;j<n;j++)if(!clipD(P[j],I(2)))return 5;
++   for(int i=0;i<6;i++)for(int j=i+2;j<6;j++){
++     if((type==2&&j==i+4)||(type<2&&j==i+3&&(i||type==0)))continue;
++     I t=j==i+2?sp[i+1]:norm(P[i]-P[j]);
++     if(!slot(m,nb,t,j==i+3||j==i+4))return 6;
++   }
++   if(type==1){
++     for(int j:{0,2,4,5})if(!slot(m,nb,j==0?sq(md):(j==2?sp[3]:norm(P[6]-P[j])),j>=4))return 7;
++   }
++   if(type==2){
++     if(!append(X,0,5)||!append(Y,1,4))return 8;
++   }
++   for(int j=1;j<=4;j++)if(mask>>(j-1)&1){
++     I q=sval[j];
++     if(!slot(m,nb,sq(q)))return 9;
++     V H=P[j]+q/(2*rt(D2-sp[j]/4))*(P[j-1]+P[j+1]-2*P[j]);
++     if(!append(H,j-1,j+1))return 9;
++   }
++   if(!fit(m,nb))return 10;
++   if(!regression&&type==0&&depth>=16&&D.l>122*S/100&&!cutPossible(P))return 12;
++   if(depth>=naux&&!population(P,n,m,nb))return 11;
++   return 0;
++ }
++};
+ void go(Box box,int depth){
+  ++total;high=max(high,depth);
+- int r=eval3(box,depth);
++ Test tt;int r=tt.get(box[0],box[1],box[2],depth);
+  if(r){pruned[r]++;return;}
+- if(depth>=40){if(open++<8)print(box);return;}
++ if(regression && depth>=31){
++   ++open;assert(type==0 && !cutPossible(tt.P));
++   printf("witness mask=%d a=[%lld,%lld] b=[%lld,%lld] cut=excluded\n",
++       mask,(long long)box[1].l,(long long)box[1].r,(long long)box[2].l,(long long)box[2].r);
++   return;
++ }
++ assert(depth<40);
+  int i=0; for(int j=1;j<3;j++)if(wid(box[j])>wid(box[i]))i=j;
+  I h=box[i];L t=(h.l+h.r)/2;assert(t>h.l&&t<h.r);
+  box[i].r=t;go(box,depth+1);
+  box[i].l=t;box[i].r=h.r;go(box,depth+1);
+ }
+-int main(){
+- for(M=1;M<=2;M++){
+-  total=visits=high=open=0;fill_n(pruned,12,0LL);
+-  go(Box{I(S+S/600,13*S/10+1),I(0,58*S/100),I(0,58*S/100)},0);
+-  printf("M=%d max=%d nodes=%lld aux=%lld open=%lld",M,high,total,visits,open);
+-  for(int i=1;i<7;i++)printf(" p%d=%lld",i,pruned[i]);
+-  puts("");assert(!open);
++void chart(int k,int selected){
++ type=k;mask=selected;
++ total=visits=open=high=0;fill_n(pruned,20,0LL);
++ if(type==2)go(Box{I(S+S/600,13*S/10+1),I(-S/2,S/2),I(0,S/2)},0);
++ else go(Box{I(0),I(0,S/2),I(0,S/2)},0);
++ printf("type=%d mask=%d depth=%d nodes=%lld aux=%lld %s=%lld",
++        type,mask,high,total,visits,regression?"witnesses":"open",open);
++ for(int i=1;i<=12;i++)printf(" p%d=%lld",i,pruned[i]);
++ puts("");fflush(stdout);assert(regression||!open);
++}
++int main(int argc,char**argv){
++ assert(argc==1||(argc==2&&!strcmp(argv[1],"regression")));
++ regression=(argc==2);
++ for(int b:{3,5,6,9})chart(0,b);
++ if(!regression){
++   for(int b:{3,5,6,9,10,12})chart(1,b);
++   for(int b:{1,2})chart(2,b);
+  }
+ }
