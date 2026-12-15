@@ -1,0 +1,3 @@
+# Small selected displacements and a separate angular transfer
+
+The exact radial checker covered 42,510 canonical roots and 476,022,858 splits with no unresolved leaves. Independent audit reconstructed the complete root indexing, verified the 86 parent and 260 recovery records without overlap, and reproduced the scale transcript and representative sanitized slices. For the local theorem the original configuration has at least 23 sites, a diameter forest, and the eleven-label hypotheses; the excluded positive displacement includes 1/10. The angular transfer has its own stated hypotheses. These do not by themselves assert that all configurations of either order are excluded.
