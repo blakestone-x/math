@@ -1,0 +1,3 @@
+# Catch-Up post-pivot gaps: an exact characterization across even prefixes
+
+The independent audit verified all five immutable references and reproduced the exact checker. The condition characterizes the folded profile across every even prefix in the stated class. The last-pair action table permits an unrestricted final pair after a valid prefix, and the negative-excess forced-length theorem has its own explicit hypotheses. Failure at an earlier prefix need not persist on the last board. This does not solve the consecutive-start conjecture.
