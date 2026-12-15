@@ -1,0 +1,25 @@
+# Mixed eccentricity shortest contacts (3174)
+
+Normalize the diameter of a finite set of distinct planar sites to 1. Let \(0<d<1\) be the shortest distance and set \(b=1-d+d^2\). Call a site high if its squared farthest distance is at least \(b\), and low otherwise. Use the original configuration throughout.
+
+**Mixed-contact lemma.** Suppose there is no equilateral diameter triangle. At any high center \(y\) and for every actual farthest witness \(w\), if a high neighbor \(x\) at distance \(d\) has positive bearing on one open side of the farthest ray \(yw\), no other shortest neighbor on its side can have a greater bearing. There is no activity assumption on that other neighbor. If a high shortest neighbor lies on the forward ray, it is the only shortest neighbor of \(y\).
+
+**Proof.** Take two shortest neighbors \(x,u\) with unsigned bearings \(\theta,\theta+\lambda\) on the same closed side, the inner one \(x\) high. Both angles lie in a cone strictly below \(120^\circ\) by the first cosine bound of public 3170, §1, applied using the center's high eccentricity \(W=|yw|\). Thus a backward ray is empty. Since \(|xu|\ge d\), one has \(\lambda\ge60^\circ\). Fix any farthest point \(t\) of \(x\) and write \(T=|xt|\).
+
+In the notation of 3170 §§1–4, using the original global minimum and diameter bounds throughout, the inequalities proving \(\pi-f(\theta)-\xi\le C(r)\) in the nonwrapped case and the equality reconstruction there only use \(W^2,T^2\ge b\), \(|yu|=d\), \(|xu|\ge d\), and \(|tu|\le1\); they do not use a bound on the eccentricity of \(u\). If \(\theta>0\), that proof excludes the wrapped case without any orientation choice and produces an equilateral diameter triangle, contradiction.
+
+If \(\theta=0\), the coordinates there give \(x=(0,0), y=(d,0), w=(d-W,0)\), so \(r=|xw|=W-d\), \(f(0)=0\) and the angular difference is \(\pi-\xi\). A wrapped alternative requires \(\pi-\xi\ge2\pi-C(r)\), while \(\pi-\xi\le\pi+B_y\le2\pi-C(r)\) by 3170 §3. Thus equality is necessary throughout, including \(\xi=-B_y\). Its cosine-sum proof is strict if \(W<1\), so \(W=1\) and \(r=1-d\); the cosine sum then forces \(T^2=b\). It follows that \(\cos B_y=(d-1/2)/\sqrt b\), whence \(t=(d-1/2,-\sqrt3/2)\). Thus \(y,w,t\) form an equilateral diameter triangle. In the nonwrapped case the original reconstruction again applies, and in fact would force \(\theta>0\). This proves that either case contradicts the hypotheses. An actual forward \(x\) can be assigned to the closed side of any second neighbor; the backward ray being empty, this excludes all such neighbors.
+
+## Useful contact debits
+
+At any high \(y\), all shortest neighbors lie in an open cone of total angle less than \(240^\circ\), so at most four occur since distinct shortest rays are separated by at least \(60^\circ\). If \(x\) is a low shortest neighbor, then \(|xw|^2<b\), and
+\[
+\cos\angle wyx>\frac{W^2+d^2-b}{2Wd}>0.
+\]
+There are at most three low shortest neighbors in this open half-plane. If \(W=1\) the bound is strictly above \(1/2\), so at most two low neighbors are possible and two lie on opposite open sides.
+
+In the triangle-free case, a high shortest neighbor at positive bearing \(\alpha<60^\circ\) blocks all other shortest neighbors on its side, and the forward ray as well: further neighbors are excluded by the lemma, closer ones by angular separation. More generally on a side already containing a high neighbor there is at most one low shortest neighbor, since two closer neighbors would require the high bearing at least \(120^\circ\). If a high vertex has two high shortest neighbors, their bearings straddle the farthest ray and any low shortest neighbor lies in the sector between them containing that ray (the sector may be reflex). These are local debits, not a rarity proof even for one low site.
+
+Keeping the no-diameter-triangle hypothesis, by 3170 the high induced shortest graph has maximum degree two; write \(P\) for its number of path components, including singletons. Its edge count is \(|H|-P\). If \(k=|L|\), a rich shortest distance requires \(e(H,L)+e(L,L)\ge k+P+1\). Angular separation gives overall shortest degree at most six, and hence \(P+e(L,L)\le 5k-1\). The unit-circumradius regular hexagon and its center, after diameter normalization, have one low site but twelve actual shortest edges, so the minimum is not automatically rare even in the one-low case. It is not a rare-distances counterexample.
+
+This is an all-orders local restriction, useful for testing mixed contacts in the 25-point search. The equality handling comes from a background proof check of [3170, literal published version](https://github.com/blakestone-x/math/blob/555a6bc7d82fe04b1a249ea426cfb978701e14ae/Erdos-132-convex-lattice/eccentricity-boundary-rigidity-3170/theorem.md), itself motivated by [Cinna Davis's shorter-pair argument](https://itsdavis.com/solved-conjectures/results/erdos-132-rare-distances/shorter-pair/). No unrestricted resolution, all-order one-low case, or historical priority is claimed.
