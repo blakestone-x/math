@@ -1,0 +1,7 @@
+# Comparison sources and limits
+
+* Cinna Davis, [Every angular collision in the enlarged interval forces a shorter pair](https://itsdavis.com/solved-conjectures/results/erdos-132-rare-distances/shorter-pair/), accessed 2026-12-15 UTC. The written angular collision argument is the starting point for the choice of a farthest axis; the cited proposition assumes a center and both neighbors meeting one of the two longest lengths. It forces the two neighbors to be closer to each other. Here the local conclusion allows either of two shorter pairs, and the main application is at the minimum.
+* [3165, An angular shorter-pair lemma with a near-active center](https://github.com/blakestone-x/math/blob/4e1165f81a33089eb083138d4d5512e624bece3a/Erdos-132-convex-lattice/near-active-angular-shorter-pair-3165/theorem.md), SHA-256 `9f9de74c5d40b86114244c728a25261e659f50b9ca78143e26b60b0794b9af18`, checked 2026-12-15 UTC. The center can be near-active in that note, but the inner neighbor is required to meet a top-two length. Its one-inactive conclusion bounds the shortest multiplicity by \(n+1\) subject to the stated hypotheses. The present proof gives \(n\) in that regime.
+* Searches on 2026-12-15 UTC for angular collisions, point eccentricity, diameter, shortest-distance graphs and rare distances were a limited screen, not a determination of priority. No novelty or external-review claim is made.
+
+All quantities in the proof are elementary Euclidean lengths and angles. No finite search, numerical root finding or imported multiplicity estimate is required.
