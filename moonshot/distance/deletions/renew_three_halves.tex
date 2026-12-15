@@ -1,0 +1,32 @@
+\paragraph{The terminal residual.}
+We integrate up to $T=7/10$ and write $A_m$ for the mean of $|G_T|$ on uniform binary words of length $m$. To retain cancellation, group partitions by their first block end $j$ at or beyond $N=18$. For $m\ge j\ge N$ put
+\[
+ B_j(w)=\sum_{i=0}^{N-1}G_T(w_1\cdots w_i)\,h_{j-i}(T)\,\sigma(w_{i+1}\cdots w_j).
+\]
+Here $i$ is the preceding block end, with $i=0$ allowed. By independence of the suffix, for $m\ge N$,
+\[
+ G_T(w)=\sum_{j=N}^m B_j(w)G_T(w^{(j)}),\qquad
+ A_m\le\sum_{j=N}^m a_j A_{m-j},\qquad a_j=\mathbb E|B_j|.
+\]
+We certify $\sum_{j\ge N}a_j z^j<1$ at $z=4/3$. For $1\le m<N$ the same prefix recursion below gives $\max z^m A_m=5854/10125$ at $m=3$ (see \texttt{independent.py}). Since $A_0=1$, induction gives $A_m\le z^{-m}$. In particular
+\[
+ \sum_{|w|=n}|G_T(w)|\le (3/2)^n.
+\]
+
+Here are details of the finite calculation. Encode letters as bits, write $S_i=\sum_{r=1}^i w_r$ and $g_i=10^i i!G_T(w_1\cdots w_i)$, with $g_0=1$. For $j\ge N$ and $t=w_j$ we have
+\[
+ 10^j j! B_j(w)=(-1)^{S_j+jt}
+ \sum_{\substack{0\le i<N\\w_{i+1}=t}}
+ \binom ji\big(10(j-i)-7\big)7^{j-i-1}(-1)^{S_i+it}g_i .
+\]
+Indeed a block beginning and ending with $t$ has sign $(-1)^{S_j-S_i+(j-i)t}$. The same formula with $i<j$ in place of $i<N$ computes $g_j$ for $1\le j\le N$. For $j=N$ use $t=w_N$. For $j>N$ the common outside sign disappears under absolute values, so average equally over $t=0,1$ independently of the first $N$ bits. Complement symmetry permits fixing $w_1=0$. Summation over all $2^{N-1}$ such prefixes with integer arithmetic and rational scaling gives, for $M=10$,
+\[
+ \sum_{j=N}^{N+M}a_j z^j < 0.995311.
+\]
+The accompanying script \texttt{renew\_three\_halves.py} reproduces this calculation. For larger $j$, use $|G_T|\le1$ and $\mathbb E|\sigma|=1/2$ on a block of size at least two. Since $j-i\ge M+2$, the bound $h_k(T)\le T^{k-1}/(k-1)!$ gives
+\[
+ \sum_{j>N+M}a_jz^j\le
+ \frac12\left(\sum_{i=0}^{N-1}z^i\right)
+ \frac{z(zT)^{M+1}}{(M+1)!\,(1-zT/(M+2))}<0.000005.
+\]
+This proves the claimed contraction.

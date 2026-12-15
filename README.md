@@ -1,5 +1,9 @@
 # Math proofs
 
+### 14 December 2026 · [Moonshot research collection](moonshot/README.md)
+
+**AI-assisted research drafts for independent review.** [Distance distortion in bivariate bicycle covers](moonshot/papers/Bicycle-Covers.pdf) gives a fixed-degree classification and two lifts of the same lattice with distances 6 and 182 at different logical dimensions. Earlier double-cover counterexamples are credited in the paper. The [33 research archives](moonshot/README.md#research-archive) include proofs, code, negative results and an [R19 correction](moonshot/papers/Erratum.pdf). See also [fractional deletion bounds](moonshot/papers/Deletion-Packing.pdf) and [systematic list decoding](moonshot/papers/RankLists.pdf).
+
 ### 14 December 2026 · [Complete cost-two table, twin accumulations and full quadratic monodromy](notes/Big-Math-Research-2026-12-14-20.md)
 
 **Three complete theorem-level results in their stated scope.** The [finite cost-two table](Greedy-Bh/tenth/cost/density/finite/table/README.md) now contains all 23,323 values; its repaired geometric formula is permanently a lower bound from order 800 and permanently exact from 5,647. The [restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/twin-accumulations/README.md) has two further accumulation levels and is classified through \(\omega\cdot4+4\). The [378 generic defect pairs](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/parameters/irrational/monodromy/README.md) have full geometric and arithmetic wreath-product monodromy; every rational defect-one exception has independent parameter, constant and rational-root heights above one million, and every split exception has coefficient height at least 618,035,224,819.

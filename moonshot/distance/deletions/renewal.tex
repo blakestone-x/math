@@ -1,0 +1,61 @@
+\section{A stronger binary estimate from random blocks}\label{sec:renewal}
+The inverse series also controls the signed values beyond the positivity threshold. We integrate to $T=1$ or $T=7/10$ and bound the cost of negative weights separately. This argument uses Lemma~\ref{easy} and the inverse formula in Section~\ref{threshold}, but does not require the exact value of $\tau$.
+
+\begin{theorem}\label{thm:renewal}
+Let $z_0>1$ be the unique solution of $(z_0-1)e^{z_0}=1$ and put $b=2/z_0<1.565$. Then
+\[
+ P_n=\frac{2^n}{n+1}+O(b^n).
+\]
+Both here and in the covering estimate below, a finite rational calculation improves $b$ to $3/2$. The same estimate holds for the minimum total nonnegative weight on long words when every short word must receive weight at least one.
+\end{theorem}
+
+\begin{proof}
+For $0\le s\le1$ put
+\[
+ h_k(s)=\frac{(k-s)s^{k-1}}{k!}
+       =\frac{s^{k-1}}{(k-1)!}-\frac{s^k}{k!},\qquad k\ge1.
+\]
+These numbers form a probability distribution. The inverse identity $H_sG_s=e$ gives, for every nonempty word $w$ of length $m$,
+\[
+ G_s(w)=\sum_{k=1}^m h_k(s)\sigma(w_1\cdots w_k)G_s(w^{(k)}).
+\]
+Partition the positive integers into successive independent blocks with this length distribution. Give a partition value zero if $m$ is not a block end. Otherwise take the product of $\sigma$ over all blocks through $m$. Conditioning on the first block shows that the expectation is $G_s(w)$. In particular $|G_s(w)|\le1$.
+
+\paragraph{An analytic bound at $T=1$.}
+Let $A_m$ be the uniform average of $|G_1|$ over binary words of length $m$. The sign of a prefix of length $k\ge2$ has absolute value one with probability $1/2$, independently of the remaining suffix. Since $h_1(1)=0$,
+\[
+ A_0=1,\qquad A_m\le\frac12\sum_{k=2}^m h_k(1)A_{m-k}\quad(m\ge1).
+\]
+Now $\sum_{k\ge2} h_k(1)z^k=1+(z-1)e^z$, which equals two at $z_0$. Induction gives $A_m\le z_0^{-m}$ and therefore
+\[
+ \sum_{|x|=n}|G_1(x)|\le b^n.
+\]
+
+\input{deletions/renew_three_halves}
+\paragraph{The integrated weights.}
+For either choice of $T$, write $f(y)=\int_0^T G_s(y)\,ds$ and let $r_y$ count the runs of $y$. We show $f(y)\ge0$ whenever $r_y$ exceeds an absolute constant. Fix $1/5\le s\le1$. The block length $K$ has tail $\Pr(K\ge a)=s^{a-1}/(a-1)!$. Consequently, conditional on reaching the $a$th position of a block, it ends there with probability $1-s/a$.
+
+Consider a run boundary $y_j\ne y_{j+1}$ with $j\ge5$. Conditional on the block-end indicators through position $j-5$, the age of the block at $j-4$ is known, counting its first position as age one. If the age is one, require three successive blocks of length two starting at $j-4$. Otherwise require the current block to end at $j-4$, followed by blocks of lengths three and two. Each event forces the two-letter block $y_jy_{j+1}$, making the partition value zero. In either case the conditional probability is at least
+\[
+ \min\{h_2(s)^3,\ h_3(s)h_2(s)/2\}\ge 1/1000,
+\]
+since $h_2(s)\ge .18$ and $h_3(s)\ge .018$. Greedily select boundaries in increasing order, separated by at least six positions. After discarding the first four possible boundary positions, this gives at least $(r_y-5)/6$ selections. Each previous event is decided by the time the next conditioning history is revealed. Thus for $r_y\ge5$,
+\[
+ |G_s(y)|\le (999/1000)^{(r_y-5)/6},\qquad 1/5\le s\le1.
+\]
+On the other hand $|G_s'(y)|\le r_y$ because $G_s'=-\mathcal D G_s$. By Lemma~\ref{easy}, the integral up to $1/5$ is at least the integral of $1-r_y s$ up to $1/r_y$ for $r_y\ge5$. Hence
+\[
+ f(y)\ge \frac1{2r_y}-(999/1000)^{(r_y-5)/6}.
+\]
+This proves the claim. Since $|f|\le1$ and the number of length-$m$ binary words with exactly $j$ runs is $2\binom{m-1}{j-1}$ for $m\ge1$, the total negative mass
+$N_n=\sum_{|y|=n-1}\max\{-f(y),0\}$ grows at most polynomially in $n$.
+
+\paragraph{Using the signed certificate.}
+Set $p_0=1/(n+1)$ and $c_y=\sum_{x:\,y\in D(x)}p_x$. We may assume $0\le p_x\le1$ in both problems, since capping each covering weight at one preserves feasibility. As $\mathcal D f=\mathbf1-G_T$, subtraction of the uniform assignment gives
+\[
+ \sum_{|x|=n}(p_x-p_0)
+ =\sum_{|y|=n-1}(c_y-1)f(y)
+  +\sum_{|x|=n}(p_x-p_0)G_T(x).
+\]
+At $T=1$ the last sum has absolute value at most $b^n$. For packing, $-1\le c_y-1\le0$ bounds the first sum above by $N_n$. For covering, $0\le c_y-1\le n$ bounds it below by $-nN_n$. Since $1<z_0<2$, both polynomial costs are $o(b^n)$. The uniform assignment is feasible for both problems. At $T=7/10$ the grouped estimate bounds the last sum by $(3/2)^n$, and both polynomial costs are $o((3/2)^n)$ as well.
+\end{proof}

@@ -1,0 +1,403 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{113453}
+\definecolor{greenblue}{HTML}{006B63}
+\hypersetup{colorlinks=true,urlcolor=greenblue,linkcolor=greenblue,citecolor=greenblue,pdftitle={Two deletions with an unchanged binary prefix}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{greenblue}Binary deletions and transition ranks}
+\fancyhead[R]{\small\sffamily\color{ink}RESEARCH DRAFT\quad / \quad 14 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Internal checks only\quad $\cdot$\quad R32}
+\fancyfoot[R]{\sffamily\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Two deletions with an unchanged binary prefix\par}
+\medskip
+{\large\sffamily\color{greenblue}A linear-time list decoder and odd cycles at fixed rank moments\par}
+\bigskip
+\noindent\textbf{Abstract.}
+For every binary message of length $n$ we append $3\log_2 n+O(1)$ bits
+and recover a list of at most two messages after any two deletions.
+Encoding and decoding take linear time on a word RAM. Each of the two
+run-moment fields separately resolves one message deletion with a
+constant-size tag. We identify which field survives by measuring
+the displacement of two guard boundaries. We then exhibit a limitation
+of resolving the remaining pair by an extra bit. Even with exact moments,
+weight, clipped gaps and two families of modular checks, the confusion
+graph contains Cartesian powers of an odd cycle. The cycle has the shortest
+odd length among relations on a specified set of allowed spans.
+
+\section{Setting and comparison}
+A trace is a subsequence obtained by deletions. A literal systematic encoder
+sends $x$ followed by a suffix depending on $x$. All transmitted bits are
+subject to deletion.
+Guruswami and H{\aa}stad \cite{GH}, Theorems 4.4--4.5, give the two-parent
+bound for a fixed trace and run statistics, and obtain codes of size
+$\Omega(2^N/N^3)$ at block length $N$ by choosing a large class.
+Their Corollary 4.6 allows $O(\log\log n)$ additional bits for efficient
+encoding. We address the cost of making the message an arbitrary unchanged
+prefix. The underlying two-parent bound and the redundancy by cardinality
+are prior results. The second part asks whether a binary refinement of
+these statistics can give unique recovery. Neither result determines
+the best redundancy of general unique-decoding codes.
+
+\begin{theorem}\label{code}
+For $n\ge2$, put $N=n+1$. There is a literal systematic binary code with
+redundancy
+\[
+ 18+\lceil\log_2(8N)\rceil+\lceil\log_2(16N^2)\rceil .
+\]
+For every trace after zero, one or two deletions the decoder returns all
+consistent messages, at most two. Both algorithms use $O(n)$ operations
+and $O(n)$ words of $O(\log n)$ bits.
+\end{theorem}
+\section{A literal systematic list-two code from transition
+ranks}\label{a-literal-systematic-list-two-code-from-transition-ranks}
+
+Fix binary message length \(n\ge2\), write \(N=n+1\), and take
+logarithms to base two. For a word \(x\), form the adjacent XORs of
+\(0x1\). Call this transition word \(D(x)\), and let \(R\) be its number
+of ones. Each zero of \(D(x)\) has rank equal to the number of ones
+preceding it. Write \(A,B\) for the sum and sum of squares of these zero
+ranks. At one transitions the cumulative ranks are exactly
+$1,\ldots,R$. Thus at fixed $R$ the first two ordinary run moments
+and our two moments determine each other under this sentinel convention.
+
+Transmit \[
+ x\quad 000111\quad
+ [A\bmod 8N]\,[R\bmod 5]\quad 000111\quad
+ [B\bmod 16N^2]\,[R\bmod 5].
+\] Use fixed-width binary with leading zeros and three bits per tag.
+Redundancy is
+\(18+\lceil\log(8N)\rceil+\lceil\log(16N^2)\rceil=3\log n+O(1)\). The
+list size is at most two, and at most one when fewer than two deletions
+hit the first augmented block. The underlying run-moment list-two
+principle has an antecedent in Guruswami and Håstad. The argument below
+is a direct transition-word proof.
+
+\subsection{Reading the fields}\label{reading-the-fields}
+
+Split each guard between its zeros and ones, assigning them to the
+respective adjacent blocks. At each original cut after position \(c\),
+the first received one at or after position \(c-1\) begins the surviving
+right block. Its start is \(c+1-d\) if \(d\le2\) deletions occurred on
+the left, and at least one leading one survives. Any received position
+from \(c-1\) up to that start exclusively is from the last three left
+positions, hence zero. This recovers both cumulative counts, and the
+total follows from length.
+
+If the first block lost \(e\) symbols, take the first \(n-e\) received
+symbols as \(y\). These are a subsequence of the message since at most
+\(e\) message bits disappeared. For \(e=0\) return it. For \(e=1\) at
+least one identified checksum block is intact. For \(e=2\) both are
+intact. The following calculation finds the matching parents directly.
+
+\subsection{Inserting a message
+symbol}\label{inserting-a-message-symbol}
+
+An insertion splits one transition. A one becomes 01 or 10, and a zero
+becomes 00 or 11. Thus in the transition word we either insert a zero or
+expand an existing zero into 11. The first operation leaves \(R\)
+unchanged and the second adds two, so the tag recovers the exact number
+of expansions among at most two operations. At fixed \(R\) the sorted
+zero ranks determine the transition word, since each possible rank
+specifies a gap among the ones. The initial sentinel determines the
+message.
+
+Write \(a_1\le\cdots\le a_k\) for the zero ranks in \(D(y)\). Inserting
+a zero at rank \(u\) adds \((u,u^2)\) to the moments. Expanding zero
+\(i\) removes its rank and adds two to every subsequent rank. Its
+increments are \[
+ (2k-h_i,f_i),\qquad h_i=a_i+2i,\qquad
+ f_i=-a_i^2+4\sum_{s>i}(a_s+1).
+\] Every intermediate transition word has length at most \(N\). Per
+operation the first increment lies in \([-N,2N]\) and the second in
+\([-N^2,4N^2]\), since each subsequent rank plus one is at most \(N\).
+Thus two operations give intervals of widths at most \(6N\) and
+\(10N^2\). Given the common baseline, equality modulo the transmitted
+moduli forces actual equality of each available moment.
+
+The sequence \(h_i\) is strictly increasing and \[
+ f_i-f_{i+1}=(h_{i+1}-h_i)(a_i+a_{i+1}+2)>0.
+\] Consequently either moment individually, with the tag, suffices for
+one insertion. For two insertions we now use both.
+
+\subsection{Two insertions}\label{two-insertions}
+
+\textbf{No expansion.} The sum and sum of squares determine the
+unordered pair of inserted ranks by determining their product. Hence
+there is just one possible word.
+
+\textbf{Two expansions.} Both expanded zeros are original, say \(i<j\).
+Expanding the right one first, the total increments are \[
+ 4k-2-h_i-h_j,\qquad f_i+f_j-4h_j+8k-4.
+\] Indeed the first expansion removes \(4(a_j+1)\) from the left
+expansion's suffix term and adds \(8(k-j)\) there. Thus \(h_i+h_j\) is
+fixed. Compare two possibilities \(i<i'<j'<j\). Put
+\(H=h_{i'}-h_i=h_j-h_{j'}>0\). By telescoping the displayed adjacent
+differences, \(f_i-f_{i'}\le H(2a_{i'}+2)\) and
+\(f_{j'}-f_j\ge H(2a_{j'}+2)\). The second increment therefore increases
+by at least \(4H\), proving uniqueness.
+
+\textbf{One expansion.} We can expand an original zero first and then
+insert a zero at some rank \(u\), with one exception described below.
+Indeed operations on distinct symbols commute with the insertion gap
+transported to the same side of the expanded symbol. If the inserted
+zero itself is expanded, the net effect is insertion of 11. In a gap
+between consecutive zeros, or before the first or after the last zero,
+this simply lengthens a possibly empty string of ones by two. Expand a
+bordering zero and reinsert a zero on the side of the new pair away from
+that string. This realizes the same word. If there are no original
+zeros, insertion of 11 gives the unique all-ones word.
+
+The first increment fixes \(u-h_i=C\) for a known integer \(C\). Define
+\(u_i=C+h_i\) for every index, even when infeasible. The second
+increment must equal \(F_i=f_i+u_i^2\), with \[
+ F_{i+1}-F_i=2(h_{i+1}-h_i)(u_i-a_i)
+            =2(h_{i+1}-h_i)(C+2i).
+\] This sequence decreases strictly then increases strictly, allowing
+one flat adjacent pair at the minimum and permitting either side to be
+empty. Every level has at most two indices. Each index fixes the rank to
+insert and hence the resulting word. This proves the asserted list
+bound, including boundary and guard deletions.
+
+
+\subsection{Complexity and sharpness}
+Compute $h_i,f_i$ by a forward and a backward scan. For two expansions
+scan from the two ends of the strictly increasing $h$ list. Advance the
+lower index if the sum is too small, retreat the upper index if too large,
+and move both after testing an equality. Strict increase justifies every
+discard. In the mixed case scan all indices and construct only the at most
+two matches, ignoring impossible insertion ranks. With no expansions,
+the absolute difference of the two inserted ranks is the square root of
+twice the sum of their squares minus the square of their sum.
+Even binary search for this root takes only $O(\log n)$ operations.
+Reconstruct and re-encode each candidate, checking the entire received
+trace by greedy subsequence matching. All integers are polynomially bounded.
+This proves Theorem~\ref{code}.
+
+For $n=7$, the messages $1000101$ and $1101000$ have ranks $(2,2,5)$
+and $(1,4,4)$ with $R=5$. Both give the trace $10000$ and the same
+trailer. Thus the list guarantee is sharp for this encoder.
+Any further field separating the unresolved pairs can be appended after
+the second field without a protective code. In the only ambiguous case,
+two losses in the first augmented block, the entire suffix survives.
+For smaller losses the decoder can ignore the extra field, using the
+known total transmitted length to infer the losses as before. Thus a
+polynomial-time auxiliary label with $(\log n)^{O(1)}$ possible values
+would suffice for the stated three-log unique-decoding objective.
+
+\section{Why one additional bit cannot suffice}
+Use zero-based indexing for the $d$ zero ranks $a_0,\ldots,a_{d-1}$.
+Let $g_s=a_s-a_{s-1}$ for $0\le s\le d$, with $a_{-1}=0$ and $a_d=R$.
+Fix an integer $M\ge1$ and the least prime $p>2M+4$.
+Besides $R,A,B$, give the decoder $\sum_i i a_i$, binary weight,
+last bit, every clipped value $\min(g_s,6M+4)$, and the following checks.
+For each $b=0,1$ retain in order those gaps strictly above
+$2M+b(2M+2)$. Give their count and the moments $\sum_j j^e g'_j\bmod p$
+of this filtered list, for $0\le e<4-2b$. Call all these data the profile.
+Giving the whole clipped vector strengthens a negative result. We make
+no small-size claim for this profile.
+
+Join distinct messages of length $n$ if they share a trace of length $n-2$.
+Consider the graph restricted to one profile. Its edges require unequal
+additional labels for unique decoding.
+
+\begin{theorem}\label{odd}
+For every $r\ge1$ and all $n$ above an explicit threshold of order
+$rp^2$, some profile contains the Cartesian power $C_{2p+1}^{\square r}$
+as a subgraph. For every binary labeling of that profile some message
+has at least $\lceil2r/(2p+1)\rceil$ distinct two-deletion traces shared
+with other messages having its label.
+\end{theorem}
+
+\subsection{A cycle on a sphere}
+In $2p$ coordinates write $E_j$ for the unit vectors,
+$I_j=\sum_{s=j}^{j+p-1}E_s$ and
+\[
+ V_m(i)=m(E_i+E_{i+m+1})-2\sum_{s=1}^m E_{i+s}.
+\]
+Each step annihilates both constant and linear moments. Set
+\[
+ S=2I_0-p(E_0+E_{2p-1}),\qquad F=p(E_0+E_{2p-1})-2I_p,\qquad
+ T_i=p(E_i-E_{i+p}).
+\]
+Start at $S$ and add $V_{p-2}(0)$ to reach $T_{p-1}$.
+For $i=p-2,\ldots,0$ go from $T_{i+1}$ to $T_i$ in two steps by
+adding $V_p(i)$ and $-V_{p-2}(i+1)$ in either order. Indeed their sum
+is $T_i-T_{i+1}$ and the alternative intermediate points are
+\[
+ p(E_i+E_{i+1})-2I_{i+1},\qquad
+ 2I_{i+1}-p(E_{i+p}+E_{i+p+1}).
+\]
+Finally add $V_{p-2}(p)$ to reach $F$ and subtract $V_{2p-2}(0)$ to
+close. Every point has squared norm $2p^2$. Outside the $T_i$ each is
+of the form $\pm(2I_j-p(E_a+E_b))$ with exactly one marked endpoint
+in the interval. Thus the squared norm is $4p+2p^2-4p$. The $T_i$
+have support two and the other points have support $p+1$. Among the
+latter, the two entries of absolute sizes $p,p-2$ determine the marked
+endpoints, adjacent for intermediates and extreme for $S,F$. The signs
+distinguish the two types of intermediate and distinguish $S,F$.
+There are $2p+1$ distinct vertices.
+
+\subsection{Literal realization at every sufficiently large length}
+Choose one order at every intermediate. Place $r$ independent copies
+side by side and add the common affine vector
+$w_i=p+H+(5p+12)i$ for $0\le i<2pr$, with $H=6M+5$.
+Since every change kills affine functions, the squared norm remains
+constant after the lift, as do both linear statistics. Put
+$U=w_{2pr-1}+p$. It suffices to take $n\ge U+2H+2pr$.
+Let $q=n\bmod 2$, append one fixed rank $U+H$ if $q=1$, and take
+$R=n+1-2pr-q$, which is odd. Every entry before lifting is in $[-p,p]$,
+so the active interior gaps are at least $3p+12$ and the remaining
+gaps at least $H$. Consequently the ranks are legal, the last transition
+is one and the last payload bit is zero. All gaps are clipped to the
+same value and both filtered lists contain all gaps.
+
+A positive step $V_m(i)$ changes just four gaps at
+$i,i+1,i+m+1,i+m+2$ by $m,-m-2,m+2,-m$.
+If $p\mid m$ the middle indices agree modulo $p$ and the outer changes
+vanish modulo $p$. If $p\mid m+2$ the reverse holds. Hence every recorded
+gap moment agrees. For an odd span, the norm equality gives
+$a\cdot V_m(i)=-m(m+2)$ in the source, forcing opposite endpoint
+parities. Exactly those two parities flip. For an even span no parity
+changes. Binary weight is the number of odd one ordinals plus the
+number of odd zero ranks minus the final sentinel, so it is fixed.
+
+Orient each adjacent pair so its change is $+V_m(i)$. With common
+prefix and suffix, its two transition fragments are
+\[
+ 0\,1^m\,11\,W\,0\,1^m,\qquad
+ 1^m\,0\,W\,11\,1^m\,0 .
+\]
+Here $W$ contains the $m$ interior zeros. Its leading and trailing
+ones counts are $a_{i+1}-a_i-m-2$ and $a_{i+m+1}-a_{i+m}$ in source
+coordinates. The intermediate gaps are unchanged. The final $m$ ones
+in the source exist since the target endpoint increases by $m$ and
+the target is legal. In both fragments contract the marked $11$ to a
+zero and the outer zero with the adjacent inward one to a one.
+These disjoint XOR contractions delete two literal payload bits and give
+the common fragment $1^m\,0\,W\,0\,1^m$. This proves adjacency.
+
+With $L=2p+1$ there are $rL^{r-1}$ coordinate cycles, each forcing
+a monochromatic edge. They share no edges. Averaging gives monochromatic
+degree at least $2r/L$ at some vertex. Two different neighbors cannot
+share the same length-$(n-2)$ trace with that vertex, by the two-parent
+bound for identical $R,A,B$ proved above. This proves Theorem~\ref{odd}.
+The same conclusions hold for the transmitted code since all these
+messages have identical trailers. This argument excludes one extra
+binary symbol even if its value depends arbitrarily on the message.
+It leaves open a three-color solution or any other larger alphabet.
+
+
+\section{A matching lower bound for the selected spans}
+The cycle has minimum odd length in the following restricted move graph.
+The restriction matters. Other moves may tie the profile, and we have not
+determined the odd girth of the full confusion graph.
+
+\begin{theorem}
+Let $p$ be an odd prime. Every odd-length signed zero sum of translated
+$V_m$ with $m=kp+\epsilon-1$, $k\in\{1,2,3\}$, $\epsilon\in\{-1,1\}$,
+has length at least $2p+1$, regardless of the ambient width.
+\end{theorem}
+\begin{proof}
+Identify vectors with coefficient polynomials and write the shift as
+$i$, sign as $\sigma$, and $j=i+(1+\epsilon)/2$. Direct expansion gives
+\[
+ (1-x)V_m(i)=kp(1-x)x^i(1+x^{kp+\epsilon})+2x^j(x^{kp}-1).
+\]
+Suppose the length $l$ is less than $2p$. Put
+\[
+ P=\sum\sigma x^j(x^{kp}-1),\qquad
+ Q=\sum\sigma k x^i(1+x^{kp+\epsilon}).
+\]
+Then $p(1-x)Q+2P=0$. Thus $P$ vanishes coefficientwise modulo $p$.
+Group the terms by $t=j\bmod p$. Each occupied class contains at least
+two terms since the single contribution to $P$ would have unit coefficients
+in that class. Hence some class is empty.
+
+At a primitive $p$th root $\zeta$, $P$ vanishes, so $Q$ does too.
+The two endpoint residues are $t-1,t$. Dividing by $1+\zeta^{-1}$
+shows that $\sum_t \sigma k$ is the same in every class by the minimal
+polynomial $1+x+\cdots+x^{p-1}$, where the subscript on the sum means
+restriction to that class. Thus every such sum is zero.
+If $P\ne0$, its positive mass is a positive multiple of $p$ and at most
+$l$, hence exactly $p$. It has one coefficient $+p$ and one $-p$.
+They must be in the same class because mass balances within each.
+Their first moment is nonzero, contradicting the vanishing class sum
+of $\sigma k$. Consequently $P=Q=0$ over the integers.
+
+The second moment of $P$ in each class gives
+$\sum_t \sigma k(j+kp/2)=0$. Put $D_t=\sum_t\sigma\epsilon k^2$.
+The two exponents contributing to $Q$ in residues $t-1,t$ respectively
+are
+\[
+ j+kp/2-1-\epsilon kp/2,\qquad j+kp/2+\epsilon kp/2.
+\]
+Their first-moment totals from class $t$ are $-pD_t/2$ and $pD_t/2$.
+Since $Q=0$, $D_t=D_{t+1}$ cyclically. An empty class forces all to
+vanish. Finally the second derivative at one of a translated $V_m$
+is $m(m+1)(m+2)/3$, since its two lower moments vanish. Summing and
+expanding gives
+\[
+ 0=p^3\sum\sigma k^3+3p^2\sum\sigma\epsilon k^2+2p\sum\sigma k .
+\]
+Therefore $\sum\sigma k^3=0$. The signed counts at scales one through
+three must be an integral multiple of $(5,-4,1)$, by the linear and cubic
+equations. Their sum is even and has the parity of $l$. Thus an odd
+relation needs length at least $2p+1$.
+\end{proof}
+
+\section{Reproducibility and scope}
+The reference implementation \texttt{codec.py} uses the rank inversion
+algorithm. For every payload of lengths 2 through 11, we generated all
+traces from zero through two deletions, collected the true sets of parents
+and compared the decoder output to each set. Selected counts follow.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Message length & Distinct traces & Traces with two parents\\
+\midrule
+6 & 8\,774 & 0\\
+7 & 19\,360 & 2\\
+8 & 42\,379 & 10\\
+9 & 94\,584 & 36\\
+10 & 210\,540 & 111\\
+11 & 465\,673 & 314\\
+\bottomrule
+\end{tabular}
+\end{center}
+A separate implementation counts parents without rank inversion and
+checks guard displacements through length ten. For $p=7$, a smaller
+affine lift of the cycle gives 15 messages of length 526 with $R=513$,
+$A=3591$, $B=1229011$, weight 263 and zero-based indexed sum 31710.
+Full longest-common-subsequence dynamic programming returned 524 on
+each cycle edge. These checks test the constructions, not the universal
+quantifiers in the proofs.
+
+A second construction program generates the cycle directly from the
+displayed vectors. For $p=7$ it checked all 64 orders of the intermediate
+steps, then checked both odd and even payload lengths for two factors
+with one chosen order. At each of lengths 1344 and 1345 it recovered
+both parents from a constructed trace on all 450 edges of 225 words.
+
+The next question is whether every residual graph on a fixed pair of
+run moments and run count admits a polynomial-time computable coloring
+with polylogarithmically many colors. The obstruction here is compatible
+with that possibility. Requiring the extra profile as transmitted data
+would itself require a separate cost bound.
+
+\begin{thebibliography}{9}
+\bibitem{GH} V. Guruswami and J. H{\aa}stad.
+Explicit two-deletion codes with redundancy matching the existential
+bound. \emph{Proceedings of SODA}, 2021.
+\href{https://arxiv.org/abs/2007.10592}{arXiv:2007.10592},
+especially Sections 2.2 and 4, Theorems 4.4--4.5 and Corollary 4.6.
+\end{thebibliography}
+\end{document}

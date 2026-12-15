@@ -1,0 +1,145 @@
+\input{layout}
+\newcommand{\runningtitle}{INFORMATION THEORY\quad / \quad Deletion packing}
+\hypersetup{pdftitle={Exponential accuracy of fractional deletion bounds}}
+\begin{document}
+\papertitle{Exponential accuracy of fractional packing\\[2pt] and covering bounds for deletion channels}
+\noindent\textbf{Abstract.}
+We answer a question posed by Cullina and Kiyavash concerning the binary single-deletion channel. Its fractional packing number exceeds $2^n/(n+1)$ by at most $O((3/2)^n)$ with an exact finite calculation, or $O(1.565^n)$ by analysis alone. The argument integrates a polynomial in the distinct-deletion operator. We determine its exact interval of simultaneous positivity on binary words and use a random partition to control signed weights beyond it. A separate argument using signed interval deletions gives relative error $O(\exp(-\beta n/t^2))$ for both fractional packing and fractional covering, uniformly over alphabets of size $q\ge2$ and $n\ge1024t^2$. Here $\beta=\log(16/9)/1024$. The exact extremal size of an integral single-deletion code remains outside these conclusions.
+
+\section{The question}
+A deletion can remove any one symbol without reporting its location. Two different transmitted words in a correcting code cannot share a possible received word. If we allow a fractional weight $p_x$ on each transmitted word, the total weight compatible with each received word must still be at most one. Let $P_n$ be the maximum total weight in this relaxation for binary words of length $n\ge1$.
+
+The inverse-run bound of Kulkarni and Kiyavash \cite{KK} and the improved binary bound of Cullina and Kiyavash \cite{CK} use the deletion hypergraph. The latter's Theorem 2 gives relative excess at most $26/[n(n-1)]$ above $2^n/(n+1)$ for $n\ge2$. At the end of Section III-B, they ask whether the additive error can be bounded by $O(2^{cn})$ for some $c<1$. A more recent online argument \cite{online} targets the polynomial correction for general alphabets. We use a different dual certificate.
+
+\begin{theorem}\label{one}
+Let $u\in(0,1)$ solve $u=\cos u$, and set $\tau=1-\sin u$. For $0\le T\le\tau$,
+\[
+ \frac{2^n}{n+1}\le P_n\le\frac{2^n}{n+1}
+ \left[1+n\left((1-T/2)^{n+1}-(-T/2)^{n+1}\right)\right].
+\]
+In particular $P_n=2^n/(n+1)+O((2-\tau)^n)$.
+\end{theorem}
+The case $T=1/5$ already answers the question, giving additive error $O(1.8^n)$. It uses only the next section. The endpoint uses Section~\ref{threshold}. The strongest estimate, Theorem~\ref{thm:renewal}, controls the signed residual beyond this endpoint. The argument for multiple deletions in Section~\ref{sec:uniform-deletion} is independent of both.
+
+\section{A positive polynomial and a dual certificate}
+For any finite word $x$ let $D(x)$ denote its set of distinct one-deletion outputs and put
+\[
+ (\mathcal D f)(x)=\sum_{y\in D(x)} f(y),\qquad
+ G_s(x)=\sum_{j=0}^{|x|}\frac{(-s)^j}{j!}(\mathcal D^j\mathbf1)(x).
+\]
+The empty word has no outputs. Here $\mathbf1$ is the constant function. Thus $G_0=\mathbf1$ and $G_s'=-\mathcal D G_s$. Deleting two positions gives the same output precisely when both positions belong to the same run, as one sees by comparing the intervening symbols. Always use the last position of a run.
+
+\begin{lemma}\label{easy}
+For every alphabet and $0\le s\le1/5$, all $G_s(x)$ are strictly positive.
+\end{lemma}
+\begin{proof}
+Fix a word $x$ of length $m$, followed by a permanent sentinel different from every letter. For a set of $j$ original positions deleted in uniformly random order, test that at each removal its letter differs from its current right neighbor. The coefficient of $(-s)^j$ in $G_s(x)$ is the sum of the success probabilities over these sets. Indeed valid ordered deletions count the paths in $\mathcal D^j$, with $j!$ orders per set.
+
+Write $H_i=G_s(x_i\cdots x_m)$ and $H_{m+1}=H_{m+2}=1$. Split by the first survivor $i+k$, including the sentinel if necessary. The survivor separates the validity tests on the two sides, and a uniform permutation induces independent uniform relative orders on disjoint subsets. Hence
+\[
+ H_i=H_{i+1}+\sum_{k=1}^{m-i+1}(-s)^k a_{i,k} H_{i+k+1},
+\]
+where $0\le a_{i,k}\le1$ is the success probability for the initial $k$ letters with the next letter fixed. By backward induction $H_i/H_{i+1}\ge1/2$. Indeed the known ratios give $H_{i+k+1}/H_{i+1}\le 2^k$. Discarding nonnegative even terms, the possible loss is at most $2s/(1-4s^2)\le10/21<1/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{one} under positivity]
+Each binary word of length $n-1$ has $n+1$ distinct parents. Insert before any letter its opposite or append either bit. These choices correspond exactly to the allowed last-in-run deletions. The uniform packing $1/(n+1)$ proves the lower bound. Writing $g_n(s)$ for the uniform average of $G_s$ over length $n$, double counting shows that
+\[
+ g_0=1,\qquad g_n'=-(n+1)g_{n-1}/2,\qquad
+ g_n(s)=(1-s/2)^{n+1}-(-s/2)^{n+1}.
+\]
+The last identity follows by differentiation and the initial values. If $G_s\ge0$ on all words for $0\le s\le T$, set $f(y)=\int_0^T G_s(y)\,ds$. Then $\mathcal D f=\mathbf1-G_T$. For any feasible $p$, each $0\le p_x\le1$. Therefore
+\[
+ \sum_xp_x
+ =\sum_x p_x(\mathcal D f)(x)+\sum_xp_xG_T(x)
+ \le\sum_{|y|=n-1} f(y)+2^ng_n(T).
+\]
+Summing $\mathcal D f$ over all long words gives $(n+1)\sum_y f(y)=2^n(1-g_n(T))$, as required. Equivalently, the dual weight $f$ can be completed by assigning each residual $G_T(x)$ to any one of its children.
+\end{proof}
+
+\section{Exact binary positivity threshold}\label{threshold}
+\begin{theorem}
+For binary words, $G_s(w)\ge0$ for every finite word $w$ at a given $s\ge0$ if and only if $s\le\tau$. On this closed interval the values are strictly positive.
+\end{theorem}
+
+\subsection{An inverse for concatenation}
+Identify a word function with its formal noncommutative series on letters $a,b$, with concatenation product and empty-word unit $e$. Let $E=a+b$ and let $\delta$ be the derivation $\delta a=ba$, $\delta b=ab$. By inserting an opposite before a letter or appending a letter, $\mathcal D F=\delta F+FE$. Thus $H_s=G_s^{-1}$ satisfies
+\[
+ H'_s=-\delta H_s+E H_s,\qquad H_0=e-E,
+\]
+by differentiating the inverse and using $G_0=(e-E)^{-1}$. Let $J_s$ satisfy the same equation with initial value $e$. Then $H_s=J_s-J_s'$ by the initial value and coefficientwise uniqueness.
+
+For a nonempty word $w$ of length $k$ define $\sigma(w)=0$ when the endpoints differ, and otherwise $(-1)$ to the power of the number of letters differing from its first letter. We claim $[w]J_s=\sigma(w)s^k/k!$. Singletons give the initial step. For $k\ge2$ the equation prescribes
+\[
+ \sigma(w)=\mathbf1_{\{w_1=w_2\}}\sigma(w_2\cdots w_k)
+ -\sum_{\substack{2\le i<k\\ w_i\ne w_{i+1}}}\sigma(w\setminus i).
+\]
+If the endpoints differ all terms vanish. Otherwise divide by the proposed sign on the left. Each transition deletion has sign $+1$ for the first color and $-1$ for the opposite before the exterior minus. The signed sum over transitions including position one is zero since the endpoints match. This verifies the recurrence.
+
+\subsection{A ratio estimate at the endpoint}
+Put $r=\tau/u$, $\gamma=0.32$, $b_k=(k-\tau)u^{k-1}/k!$, and $a_k=0$ for even $k$, $a_k=(-1)^{(k-1)/2}$ for odd $k$. Taylor expansion gives
+\[
+ \sum_{k\ge1}a_k b_k=\cos u-\tau\sin(u)/u=r.
+\]
+We record rational bounds used below. Alternating Taylor bounds for sine and cosine through degrees seven and eight, with the next term bounding the error, give $.739<u<.740$ and $.325<\tau<.327$. Thus $r<.443$, $b_1>.673$, $b_2>.60$, $b_3<1/4$, $b_4<1/15$, $b_5<.012$, $b_6<.002$. Since $b_{k+1}/b_k\le .74/(k-.327)<\gamma/2$ for $k\ge5$,
+\[
+ \sum_{k\ge6} b_k<.0024,\qquad
+ \sum_{k\ge5} b_k<.015,\qquad
+ \sum_{k\ge3} b_k<1/3 .
+\]
+
+For nonempty $w$ write $w^{(j)}$ for the suffix after dropping $j$ letters, using the empty word past the end. Define
+\[
+ R(w)=G_\tau(w)/G_\tau(w^{(1)}),\qquad d(w)=1-r/R(w),
+ \qquad d(\varnothing)=1.
+\]
+Inductively we prove $R(w)\ge r$ and $d(w)\ge\gamma d(w^{(1)})$. If the word lacks an initial alternating triple, we also prove $d(w)\ge\gamma$. Write $d_j=d(w^{(j)})$, $P_m=\prod_{j=1}^m(1-d_j)$ with $P_0=1$. The shorter denominators are already positive. The identity $H_\tau G_\tau=e$ gives
+\[
+ R(w)=\sum_{k\ge1}\sigma(w_1\cdots w_k)b_k P_{k-1},
+\]
+with unavailable prefixes assigned zero. This uses $\tau/r=u$.
+
+For a singleton the ratio is $b_1$. If the first two letters agree then $R\ge b_1+P_1(b_2-\sum_{k\ge3}b_k)\ge b_1$. If they differ and there is no alternating initial triple, the third sign vanishes and the fourth is nonnegative. Hence $R\ge .673-.015>.443/(1-\gamma)$, as needed.
+
+Let $p\ge3$ be the length of the longest alternating prefix. If $p=3$ or $4$, the suffix after two letters lacks an alternating initial triple. Thus $d_2\ge\gamma$ and
+\[
+ R\ge .673-(1-\gamma)(1-d_1)/3\ge r/(1-\gamma d_1).
+\]
+For the last inequality the left side is affine and dominates the convex right side at both endpoints of $[0,1]$.
+
+For $p\ge5$, put $c_j=-\sum_{k>j}a_k b_k$. Then $c_1=c_2=b_1-r>.230$. Alternation and decreasing odd terms give negative $c_j$ only at $j=4l-1,4l$, $l\ge1$, with magnitudes at most $b_{4l+1}$. Therefore
+\[
+ \sum_{\substack{j\ge3\\c_j<0}}|c_j|\gamma^{2-j}
+ \le \sum_{l\ge1} b_{4l+1}(\gamma^{3-4l}+\gamma^{2-4l})
+ <\frac{.012(\gamma^{-1}+\gamma^{-2})}{1-1/16}=.165 .
+\]
+Use $1-P_{k-1}=\sum_{j<k}d_jP_{j-1}$ and agreement of signs through $p$ to get
+\begin{align*}
+ R-r&\ge\sum_{j\ge1}c_jd_jP_{j-1}-2P_1\sum_{k>p}b_k\\
+ &\ge .230d_1+P_1\left[(.230-.165)d_2-2\sum_{k>p}b_k\right].
+\end{align*}
+Indeed $d_j\le\gamma^{2-j}d_2$ for $j\ge3$ by the shorter-word induction. The suffix after $p-2$ letters lacks an initial alternating triple, giving $d_2\ge\gamma^{p-3}$. The bracket is positive for $p=5$ since $.065\gamma^2>.0048$, and remains so because the tail contracts by a factor below $\gamma$. Finally $.230>.443\gamma/(1-\gamma)$, proving $R\ge r/(1-\gamma d_1)$. This closes the induction. For $0\le s\le\tau$, the coefficientwise finite identity $G_s=\exp((\tau-s)\mathcal D)G_\tau$ proves positivity.
+
+\subsection{Why alternating words obstruct larger times}
+For the alternating word $w_m$ of length $m$ starting at $a$, the inverse relation reduces to ordinary convolution, since exchanging the two colors preserves $G_s$. It gives
+\[
+ \sum_{m\ge0}G_s(w_m)z^m=\frac{1}{1+\sin(sz)-z\cos(sz)}.
+\]
+For $s>\tau$ the function $F(v)=1/(1+\sin v-(v/s)\cos v)$ is real analytic on $[0,\pi/2]$. Indeed $v\cos v/(1+\sin v)$ has derivative $(\cos v-v)/(1+\sin v)$ and maximum $\tau$. If every alternating coefficient were nonnegative, all derivatives of $F$ would be nonnegative at zero. This property propagates along that interval. The set of endpoints up to which it holds is closed by continuity and extends to the right at each interior endpoint by the convergent Taylor series for all derivatives on a common neighborhood. This would give $F(\pi/2)\ge F(0)$, contradicting $1/2<1$. This proves sharpness for this positivity method only.
+
+\input{deletions/renewal}
+\input{deletions/uniform}
+\section{Interpretation and replication}
+The binary bound controls every integer packing as well. A Varshamov--Tenengolts class of at least $2^n/(n+1)$ words exists by partition and single-deletion correction \cite{CK}. An exponentially small \emph{relative} error can leave an exponentially large absolute gap. In particular, exact optimality of the largest class does not follow. For larger $t$ the pure deletion linear programs have their own limitations. Mixed insertion and deletion constraints can yield better integral upper bounds when $t>q$ \cite{mixed}.
+
+The elementary short proof uses a weighted sum of deletion histories. It counts distinct one-step children, which differs from weighting by numbers of embeddings. For several deletions, simply iterating the one-step operator counts histories with unequal multiplicities. The signed interval identity in Section~\ref{sec:uniform-deletion} removes this obstacle.
+
+The accompanying scripts use only integers and rational arithmetic. Direct enumeration compares the signed recurrence with distinct subsequences in 70,706 word and deletion-count cases. A second implementation checks coefficients before merging equal outputs on 143,368 deletion masks and checks window boundaries. A separate test builds $G_s$ directly and checks the insertion counts and average. The proof for all lengths rests on the analytic estimates above. A useful external review can begin with Lemma~\ref{easy} and the dual certificate, then independently audit the two extensions.
+\begin{thebibliography}{9}\small
+\bibitem{CK} D. Cullina and N. Kiyavash. \emph{Generalized sphere-packing and sphere-covering bounds on the size of codes for combinatorial channels}. \href{https://arxiv.org/pdf/1405.1464v2}{arXiv:1405.1464v2}, 2015, Theorem 2 and p.~5, end of Section III-B. Journal version \href{https://doi.org/10.1109/TIT.2016.2565578}{IEEE Transactions on Information Theory 62 (2016), 4454--4465}.
+\bibitem{KK} A. A. Kulkarni and N. Kiyavash. \emph{Non-asymptotic Upper Bounds for Deletion Correcting Codes}. \href{https://arxiv.org/abs/1211.3128}{arXiv:1211.3128}.
+\bibitem{mixed} D. Cullina and N. Kiyavash. \emph{An Improvement to Levenshtein's Upper Bound on the Cardinality of Deletion Correcting Codes}. \href{https://arxiv.org/abs/1302.6562}{arXiv:1302.6562}, Section IV.
+\bibitem{online} A. Coll\'e, initiator. \href{https://mathematics.distributed.systems/problems/open-fourier-coding-information.html}{Second-Order-Optimal Non-Asymptotic Upper Bounds for $q$-ary Single-Deletion-Correcting Codes}. Online proof project, accessed 12 December 2026. The reported formalization was not rerun.
+\end{thebibliography}
+\noindent\footnotesize\textit{Provenance.} AI-assisted manuscript. Internal mathematical review and exact finite checks have been conducted. No external review or proof-assistant verification is claimed.
+\end{document}

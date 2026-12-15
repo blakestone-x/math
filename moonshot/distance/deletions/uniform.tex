@@ -1,0 +1,286 @@
+\section{Uniform bounds for several deletions}
+\label{sec:uniform-deletion}
+
+Let $\Sigma$ have $q\ge 2$ letters and let $1\le t<n$.
+For a word $x$, let $D_t(x)$ be its set of distinct subsequences obtained by deleting $t$ letters.
+On long words $x\in\Sigma^n$, the fractional packing number $P^*$ is the maximum of $\sum_x p_x$ over $p_x\ge 0$ subject to
+$\sum_{x:\,y\in D_t(x)}p_x\le 1$ for all $y\in\Sigma^{n-t}$.
+The fractional covering number $C^*$ is the minimum of the same objective over nonnegative weights on the same long words with the sum constraints reversed.
+Write
+\[
+ d=\sum_{j=0}^{t}\binom{n}{j}(q-1)^j,\qquad L=\frac{q^n}{d}.
+\]
+Every short word $y$ lies in exactly $d$ deletion sets.
+Indeed, scan a uniform long word to match $y$ greedily, continuing with a fixed target letter once $y$ is matched.
+The match indicators are independent Bernoulli variables of parameter $1/q$, since this is the conditional match probability given the entire past.
+Success means at most $t$ mismatches, so multiplying the success probability by $q^n$ gives $d$.
+
+\begin{theorem}\label{thm:uniform-deletion}
+For $n\ge 1024t^2$, uniformly in $q\ge 2$, with $\beta=\log(16/9)/1024$,
+\[
+ L\bigl(1-6e^{-\beta n/t^2}\bigr)
+ \le C^*\le L\le P^*
+ \le L\bigl(1+26e^{-\beta n/t^2}\bigr).
+\]
+\end{theorem}
+
+Thus both fractional optima have exponentially small relative error for fixed $t$, and relative error tending to zero for $t=o(\sqrt n)$.
+The assignment $p_x=1/d$ gives the middle inequalities.
+For the outer two we construct weights on short words.
+The main difficulty is that consecutive deletions can give several embeddings of a single output.
+We first express the distinct-output operator using signed deletions of intervals.
+
+\subsection{An identity for distinct subsequences}
+
+Work on functions on all words of lengths $0$ through $n$, with $n$ fixed throughout.
+Let $T_s f(x)=\sum_{y\in D_s(x)} f(y)$, with $T_0=I$ and an empty sum for $s>|x|$.
+Write $x\setminus S$ for deletion of a set $S$ of positions.
+Pad both ends of every word with a sentinel outside $\Sigma$.
+For an interval $B=[u,v]$ of positions, let $\phi_B(x)$ be one if $x_{v+1}$ is absent from $B$ and zero otherwise, and put $\phi_\varnothing=1$.
+A skipped set $S$ represents the leftmost greedy embedding of the retained word exactly when every maximal interval $B$ of $S$ has $\phi_B(x)=1$.
+Indeed, before retaining a letter the greedy scan skips no copy of that letter, and a trailing interval of skipped letters is unrestricted.
+Thus the coefficient for $S$ in the greedy enumeration is $\prod_B\phi_B(x)$.
+
+In this section $G_a$ denotes an interval operator, distinct from the earlier word polynomial. For $A=[i,j]$ set
+\[
+ g_A(x)=\mathbf 1_{\{x_i=x_j\}}-\mathbf 1_{\{x_i=x_{j+1}\}},
+ \qquad
+ G_a f(x)=\sum_{\substack{A\ \mathrm{interval}\\ |A|=a}}
+ g_A(x) f(x\setminus A).
+\]
+The one-letter operator $G_1$ deletes the last letter of each run.
+
+\begin{lemma}\label{lem:uniform-block}
+For $s\ge 1$ one has $sT_s=\sum_{a=1}^{s} G_a T_{s-a}$.
+\end{lemma}
+\begin{proof}
+Group the right side by the final deletion set $S$ in the original indexing.
+The first interval $A$ removed lies in one maximal interval $B=[u,v]$ of $S$.
+Every other maximal interval keeps its successor, since the separating positions survive.
+It remains to show
+\[
+ \sum_{\substack{A\subseteq B\\ A\ \mathrm{nonempty\ interval}}}
+ g_A(x)\,\phi_{B\setminus A}(x\setminus A)=|B|\,\phi_B(x),
+\]
+where $B\setminus A$ denotes its reindexed image, an interval or the empty set.
+If $z=x_{v+1}$ is absent from $B$, every $\phi$ in the sum is one.
+For each start $i$, summing over ends $j=i,\ldots,v$ telescopes to $1-\mathbf 1_{\{x_i=z\}}=1$.
+If $z$ has first and last occurrences $f,\ell$ in $B$, only $i\le f$ and $j\ge\ell$ qualify.
+For each such $i$, the sum over $j=\ell,\ldots,v$ telescopes to
+$\mathbf 1_{\{x_i=x_\ell\}}-\mathbf 1_{\{x_i=z\}}=0$.
+Multiply the identity by the other intervals' indicators and sum over $B$.
+The result follows from $\sum_B|B|=s$.
+\end{proof}
+
+Put $p=1-1/q$, $U=p+1/(8t)$ and $H_a=G_a/(nU)$.
+Iterating Lemma~\ref{lem:uniform-block} over the ordered compositions
+$\alpha=(a_1,\ldots,a_m)$ of $t$ gives
+\begin{equation}\label{eq:uniform-compositions}
+ \frac{t!}{(nU)^t}T_t
+ =\sum_\alpha c_\alpha (nU)^{m-t}H_{a_1}\cdots H_{a_m},
+ \qquad
+ c_\alpha=\frac{t!}{\prod_{j=1}^m(a_j+\cdots+a_m)}.
+\end{equation}
+The term with $m=t$ is $H_1^t$.
+The denominator in $c_\alpha$ includes $t$ and the remaining suffix sums form an arbitrary subset of $\{1,\ldots,t-1\}$, each subset occurring once.
+Consequently
+\begin{equation}\label{eq:uniform-poly}
+ \sum_\alpha c_\alpha z^{m}=(t-1)!\,z\prod_{j=1}^{t-1}(1+z/j)
+ =z(z+1)\cdots(z+t-1).
+\end{equation}
+
+\subsection{Control of local expressions}
+
+Write $r(x)$ for the number of runs, with $r(\varnothing)=0$, and define
+\[
+ R(x)=\frac{r(x)}{nU},\qquad h(x)=1-R(x)^t.
+\]
+Call $x$ regular if $|r(x)/n-p|\le1/(8t)$, irrespective of its length.
+Then $R\le1$ and $R^t\ge (1-1/(4tU))^t\ge(1-1/(2t))^t\ge1/2$, so $0\le h\le1/2$ on regular words.
+
+An ordinary factor of length $\ell=v-u+1$ is a function
+\[
+ A(x)=\frac{1}{n}\sum_{j=1}^{|x|}\psi(x_{j+u},\ldots,x_{j+v}),
+ \qquad u\le0\le v,\quad |\psi|\le1.
+\]
+Each such factor has absolute value at most one.
+Allow two more factors $R$ and $h$ of lengths $2$ and $2t$.
+Here $UR$ is an ordinary factor using the indicator $x_j\ne x_{j+1}$.
+Assign weight one to each ordinary factor and to $R$, and weight $1/2$ to $h$.
+A product has degree equal to the sum of lengths and weight equal to the product of weights.
+For a linear combination take the maximum degree and sum the weights times the absolute coefficients.
+The empty product has degree zero and weight one.
+These quantities refer to a chosen representation. Weight bounds absolute value on regular words.
+
+\begin{lemma}\label{lem:uniform-local}
+For a product $P$ of degree $D$ and weight $W$, $H_aP$ has a representation of degree at most $D+a+1$.
+The term $(H_a1)P$ has weight at most $W$ for $a=1$ and at most $2W$ otherwise.
+The remaining terms together have weight at most
+\[
+ 2W\left[\exp\left(\frac{4(a+1)D}{n}\right)-1\right].
+\]
+\end{lemma}
+\begin{proof}
+Fix a deleted interval $J=[i,i+a-1]$ and write
+$\Delta_J A=A(x\setminus J)-A(x)$.
+For an ordinary factor, pair old centers $j<i$ with $j$ and centers $j\ge i+a$ with $j-a$.
+A left center is unchanged unless $j+v\ge i$, in which case both summands use only $[j+u,j+v+a]$.
+A right center is unchanged unless $j+u\le i+a-1$, in which case both use only $[j+u-a,j+v]$.
+For a deleted center its old summand disappears. Enlarge that summand's window to include $J$.
+
+Thus $\Delta_J A$ is $1/n$ times a sum of at most $2(\ell-1)+a\le(a+1)\ell$ signed terms of absolute value at most one.
+Each window contains $J$ and has length at most $\ell+a$.
+All offsets are fixed relative to $i$. An old center outside the word is masked by the sentinel at that center, so the same description applies at both endpoints.
+For $R$ this estimate holds with $\ell=2$ and an extra factor $1/U\le2$.
+
+In $P(x\setminus J)$ expand each ordinary factor and each $R$ as its old value plus its difference. For each $h$ use
+\[
+ h(x\setminus J)=h(x)-\big[(R(x)+\Delta_J R)^t-R(x)^t\big].
+\]
+Index the resulting choices by subsets of a list in which each $h$ has $t$ slots of length two for copies of $R$.
+The sum of listed lengths is $D$.
+For an $h$ with no selected slots, retain $h$ unexpanded.
+When any slot is selected, the loss of weight $1/2$ costs a factor of two for that $h$.
+Including the scaling of $R$, a factor of four per selected slot covers both costs.
+
+For a nonempty selection $S$, expand the selected differences as above.
+In each term the selected windows all contain $J$.
+Their union with $[i,i+a]$, the window for $g_J$, has length at most $a+1+\sum_{j\in S}\ell_j$ since each extends beyond $J$ by at most its listed length.
+After multiplying by $g_J$ and averaging over $i$ with factor $1/n$, the product of these local terms is therefore a single ordinary factor.
+Invalid starts are masked by requiring $x_{i+a-1}$ to be a genuine letter.
+Unselected slots outside untouched copies of $h$ supply their original factors.
+Thus degree increases by at most $a+1$.
+Including $1/U\le2$ from $H_a$, the total weight for $S$ is bounded by
+\[
+ 2W\prod_{j\in S}\frac{4(a+1)\ell_j}{n}.
+\]
+Sum over nonempty subsets using $1+z\le e^z$ for $z\ge0$.
+For the empty selection $H_1 1=R$, and in general $UH_a1$ is an ordinary factor of length $a+1$.
+\end{proof}
+
+\subsection{A truncated inverse}
+
+Let
+\[
+ B=I-\frac{t!}{(nU)^t}T_t,\qquad
+ \lambda=\frac9{16},\qquad K=\left\lfloor\frac{n}{1024t^2}\right\rfloor .
+\]
+\begin{lemma}\label{lem:uniform-inverse}
+On regular words and for $0\le k\le K$,
+\[
+ |B^k1|\le\lambda^k,\qquad |B^k1-h^k|\le\lambda^k-2^{-k}.
+\]
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:uniform-compositions} to a product $P$ of degree $D\le 2t(K-1)$ and weight $W$.
+Each composition increases degree by at most $\sum_j(a_j+1)\le 2t$.
+Throughout the composition the degree is at most $D+2t$.
+Set $u_a=4(a+1)(D+2t)/n$.
+
+For $H_1$, Lemma~\ref{lem:uniform-local} bounds the weight multiplier of the difference terms by $2(e^{u_1}-1)\le e^{2u_1}-1$.
+The unchanged term has multiplier one.
+For $a>1$ the total multiplier is at most $2e^{u_a}\le2e^{2u_a}$.
+In any composition the product of the exponential factors is bounded by
+\[
+ E=\exp\left(\frac{16t(D+2t)}{n}\right)
+ \le \exp\left(\frac{32t^2K}{n}\right).
+\]
+In $H_1^t$ the branch using no differences gives $R^tP$.
+All remaining branches together weigh at most $(E-1)W$, by multiplying the sums $1+(e^{2u_1}-1)$ and dropping the all-unchanged choice.
+In a composition of length $m<t$ at most $t-m$ parts exceed one. Since $U\ge 1/2$,
+$2^{t-m}(nU)^{m-t}\le (4/n)^{t-m}$.
+By \eqref{eq:uniform-poly},
+\[
+ \sum_\alpha c_\alpha(4/n)^{t-m}
+ =\prod_{j=0}^{t-1}(1+4j/n)\le e^{2t^2/n}.
+\]
+Consequently $BP$ is $hP$ plus terms of total weight at most
+$(Ee^{2t^2/n}-1)W\le(e^{34/1024}-1)W<W/16$.
+The main term has weight $W/2$.
+Iterating from $1$ gives degree at most $2tk$ and weight at most $\lambda^k$.
+The branch choosing $h$ each time contributes $h^k$ of weight $2^{-k}$, leaving at most $\lambda^k-2^{-k}$ for all other branches.
+All expansions hold on all words. Only the final evaluation of the weight bound uses regularity.
+\end{proof}
+
+Define on all words
+\[
+ w_0=\frac{t!}{(nU)^t}\sum_{k=0}^{K-1}B^k1,\qquad \eta=\lambda^K .
+\]
+Telescoping gives $T_tw_0=1-B^K1$.
+By Lemma~\ref{lem:uniform-inverse}, on regular words
+\begin{equation}\label{eq:uniform-residual}
+ 1-\eta\le T_tw_0\le1+\eta,\qquad
+ 0\le w_0\le\frac{16}{7}\frac{t!}{(nU)^t}.
+\end{equation}
+For nonnegativity, the sum of $h^k$ for $0\le k<K$ is at least one and the total error is at most
+$\sum_{k\ge0}(\lambda^k-2^{-k})=16/7-2=2/7$.
+
+\subsection{Dual weights and exceptional words}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform-deletion}]
+Call $x\in\Sigma^n$ a parent of each $y\in D_t(x)$.
+A deletion decreases the number of runs by at most two and never increases it, so $r(x)-2t\le r(y)\le r(x)$.
+For a parent with $r$ runs we also have
+\[
+ A(r):=\max\left\{1,\binom{r-t+1}{t}\right\}
+ \le |D_t(x)|\le\binom{r+t-1}{t},
+\]
+where a binomial with top argument less than $t$ is zero.
+For the lower bound, choose $t$ nonconsecutive runs and delete the last symbol of each.
+The greedy condition holds, giving distinct outputs, and there is always at least one output.
+For the upper bound, the deletion counts in the original runs determine the remaining word and form a weak composition of $t$.
+
+Write $\mathcal R,\mathcal S,\mathcal A$ for the sets of words satisfying
+$|r(x)/n-p|\le b$ for $b=1/(8t),1/(16t),1/(32t)$ respectively.
+Thus $\mathcal R$ is the regular set.
+If any child lies in $\mathcal S$, the parent and all its children lie in $\mathcal R$, since $2t/n\le1/(512t)$.
+If the parent lies in $\mathcal A$, all children lie in $\mathcal S$.
+On short words assign
+\[
+ w(y)=\frac{\mathbf 1_{\mathcal R}(y) w_0(y)}{1-\eta}
+ +\frac{\mathbf 1_{\mathcal S^c}(y)}{A(r(y))},
+ \qquad
+ v(y)=\frac{\mathbf 1_{\mathcal S}(y) w_0(y)}{1+\eta}.
+\]
+Both weights are nonnegative.
+For a parent with a child in $\mathcal S$, the first summand gives $T_tw\ge1$ by \eqref{eq:uniform-residual}.
+Also $T_tv\le1$ since truncation drops only nonnegative terms for this parent.
+A parent $x$ with no such child has $T_tv=0$ and receives at least $1/|D_t(x)|$ from each child in the second summand of $w$, by monotonicity of $A$.
+Thus $T_tw\ge1$ and $T_tv\le1$ everywhere. On $\mathcal A$ we also have
+\[
+ T_tw\le(1+\eta)/(1-\eta),\qquad T_tv\ge(1-\eta)/(1+\eta).
+\]
+
+If a parent has a regular child, then $r=r(x)\le nU+2t$.
+By \eqref{eq:uniform-residual} and $\eta\le9/16$, the contribution of the first summand to $T_tw$ is at most
+\[
+ \left(\frac{16}{7}\right)^2\frac{t!}{(nU)^t}\binom{r+t-1}{t}
+ \le\left(\frac{16}{7}\right)^2e^{6t^2/n}<6.
+\]
+Otherwise this contribution vanishes.
+For $r\ge n/4$ the second summand contributes at most
+\[
+ \frac{\binom{r+t-1}{t}}{\binom{r-3t+1}{t}}
+ \le\left(\frac{r+t}{r-4t}\right)^t
+ \le e^{21t^2/n}<2,
+\]
+since $r-4t\ge n(1/4-4/1024)$.
+Thus $T_tw\le8$ on $r\ge n/4$.
+For $r<n/4$ no child is regular and $T_tw\le\binom nt$.
+
+For uniform $x\in\Sigma^n$ the run count has distribution $1+\operatorname{Bin}(n-1,p)$ by the constant conditional change probability.
+Its mean differs from $np$ by at most one.
+Since $1/(32t)-1/n\ge1/(34t)$, Hoeffding's inequality gives
+\[
+ \Pr(x\notin\mathcal A)\le2e^{-n/(578t^2)},\qquad
+ \Pr(r(x)<n/4)\le e^{-n/8}.
+\]
+Also $t/n\le1/1024$ implies $\binom nt\le(en/t)^t\le e^{n/128}$.
+Double counting gives $\sum_{|x|=n}T_t f(x)=d\sum_{|y|=n-t} f(y)$.
+Consequently weak duality yields
+\begin{align*}
+ P^*&\le\sum_y w(y)\le L\left[\frac{1+\eta}{1-\eta}+16e^{-n/(578t^2)}+e^{-n/10}\right],\\
+ C^*&\ge\sum_y v(y)\ge L\left(1-2e^{-n/(578t^2)}\right)\frac{1-\eta}{1+\eta}.
+\end{align*}
+Use $\eta\le(16/9)e^{-\beta n/t^2}$, $1/(1-\eta)\le16/7$ and $\beta<1/578$ to obtain the claimed bounds.
+\end{proof}
