@@ -1,0 +1,3 @@
+# Complete connected retained-seven rarity through order 24
+
+The independent audit checked the original cut and no-cut case split, all twelve immutable public sources, and the exact ledger replay. Exactly three selected pivots is excluded under the eleven-distance cap at any order. At orders through 24 the cap is automatic in a putative failure, and the separate verified results for every other selection count give two rare distances whenever the original diameter graph is one tree retaining seven vertices. This does not settle configurations with multiple diameter components or unrestricted Erdős–Pach #132.
