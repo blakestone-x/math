@@ -1,0 +1,12 @@
+# Complete equal-smaller positional join for the original bare four-selector eight-path
+
+**Corollary.** At original orders n=25 and 26, normalize the two greatest distinct realized distances to D>1 and one. Suppose the diameter graph consists of one bare eight-vertex path apart from original isolates, with exactly four original actual selecting pivots, at least one selecting displacement equal to the original minimum, and two equal unselected full turns strictly smaller than all the true selected full turns. Then there are two distinct rare distances, each occurring on at most n original unordered pairs. This holds with or without actual cuts and with any number of pins.
+
+In a proposed failure, [3218][3218] transfers the existence of one minimum selecting displacement to all four actual selectors and rules out zero pins. The independently verified [3260 scope join][3260-join] partitions all true exceptional position pairs and covers both of the following: all no-cut cases, regardless of original pin count, by its [direct no-cut multipin theorem][3260] and the [3259 one-pin positional join][3259-join]; and all actual-cut one-pin cases by the same 3259 join. The only remaining original class has an actual cut and two or more actual pins. The [current direct theorem](theorem.md) excludes that class, using the original ledger reducing to two actual pins and the two nonadjacent interior position pairs. Thus there is no gap by cut status, original pin count, positions, or placement of actual ordinary wrap marks in the stated comparison.
+
+The corollary treats *equal strictly smaller* unselected turns on the bare eight-path only. It does not claim other selected counts, unequal comparisons, hidden original leaves, other retained path sizes or orders, or unrestricted Erdős–Pach #132.
+
+[3218]: https://github.com/blakestone-x/math/blob/f98711ebc03ea2d8f44dbcfc181c17bb4e34bdd3/Erdos-132-convex-lattice/connected-eight-common-minimum-pinfree-3218/theorem.md
+[3260]: https://github.com/blakestone-x/math/blob/64c44fd52d8a67bc9bcbad188a8467293c27d375/Erdos-132-convex-lattice/connected-eight-equal-smaller-no-cut-complete-3260/theorem.md
+[3259-join]: https://github.com/blakestone-x/math/blob/032cdaf1a1430ed9a81c6510d67e24d10105f688/Erdos-132-convex-lattice/connected-eight-equal-smaller-one-pin-complete-3259/one-pin-join.md
+[3260-join]: https://github.com/blakestone-x/math/blob/64c44fd52d8a67bc9bcbad188a8467293c27d375/Erdos-132-convex-lattice/connected-eight-equal-smaller-no-cut-complete-3260/scope-join.md
