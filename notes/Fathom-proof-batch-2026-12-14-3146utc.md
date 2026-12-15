@@ -1,0 +1,3 @@
+# Five actual selected displacements below the gap on a retained seven-path
+
+The independent audit verified eight immutable source pins and reproduced the 19,496-node exact replay, with zero unresolved boxes. For a retained seven-path failure with at most eleven distances, all selected displacements must equal the common minimum strictly above the diameter gap, and there can be only one to three selected pivots. No below-gap chart sets an actual selected displacement equal to the minimum. This packet alone does not exclude the one-to-three-selection cases.
