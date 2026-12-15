@@ -1,0 +1,41 @@
+# A pin circle excludes the empty-middle low-deficit branch (3281)
+
+Normalize the three largest distinct realized distances of a finite planar set to \(D>1>d\). A diameter endpoint is called active. A cut is a true unit pair of original diameter isolates. A pin is an original diameter isolate with no unit partner; a supported isolate is an original diameter isolate with a unit partner. Let \(F\) consist of all original diameter isolates and partition \(F=E\sqcup I\) into supported isolates and pins. Put \(p=D^2-1,\delta=1-d^2\).
+
+**Local lemma.** Suppose there is no cut and \(\delta\le p\). For a pin \(Y\), at most two members of \(E\) are at distance \(d\) from \(Y\). If there are two, their rays are the two extreme rays of **all** original \(d\)-neighbors of \(Y\) in \(F\), in their single short angular interval. In particular, if \(i=|I|\in\{1,2\}\), the total number of original \(d\)-pairs in \(F\) meeting \(I\) is at most \(i+2\). No forest assumption, component number, population bound on \(E\), or marked-switch condition is needed.
+
+**Finite theorem.** At orders 25 and 26, with an original diameter forest with four edge-bearing components including exactly one multiedge component of retained order at least eight, no cuts, no selected seam, and \(\delta\le2p/3\), two distinct lengths each occur at most \(n=|S|\) times. Retention suppresses only original strictly intermediate true leaves of their fans for describing the path. By [3200 §1][population] the weak original-minimum condition supplies the forest/no-seam assumptions in a putative failure. The [separate coverage join](coverage.md) gives the complete weak low-deficit disconnected retained-long-path sector at these two orders. It is not a high-deficit, connected, short-forest, or unrestricted result.
+
+## 1. The original pin circle
+
+Every length in \(F\) is at most \(d\): there are no active sites in \(F\), and its unit pairs would be cuts. Each pin sees **all original sites** within \(d\). Every actual unit partner of a supported isolate \(X\in F\) is an active site \(A\), because two diameter isolates joined at one would give a cut. An original diameter mate \(A'\) of \(A\) exists, so \(r=|AY|\ge D-|A'Y|\ge D-d>0\).
+
+On the radius-\(d\) circle about \(Y\), directions within \(60^\circ\) of the ray opposite \(YA\) satisfy
+\[
+                |AX|^2\ge d^2+r^2+dr .
+\]
+The right-hand side increases with \(r\ge0\). At \(r=D-d\) it is
+\[
+            \frac{D^2+d^2+(D-d)^2}{2}>1,
+\]
+since \(D^2+d^2=2+p-\delta\ge2\) and \(D>d\). This proves strictness even at \(\delta=p\). The directions with \(|AX|>1\) are a single open circular arc centered at the ray opposite \(YA\), and it contains the entire closed interval of \(120^\circ\) above. This follows directly by writing \(|AX|^2=d^2+r^2-2dr\cos\phi\) for the angle \(\phi\) from \(YA\). When \(A\) is a real unit support of a particular \(X\) on this circle, that ray is at a boundary of this forbidden arc: it has value exactly one, the arc interior is strictly forbidden, and its other boundary is a different ray (indeed \(|r-d|\le d<1\) since \(Y\) is a pin). Any actual isolate at distance greater than one from active \(A\) would have to be a diameter partner of \(A\), which is impossible.
+
+Any two actual \(F\)-neighbors at distance \(d\) from \(Y\) are separated by a chord of length at most \(d\), so their minor angular separation is at most \(60^\circ\). With at least one ray, lift all rays about a reference member into \([-60^\circ,60^\circ]\). The entire range before using the extreme pair is at most \(120^\circ<180^\circ\), so their actual extreme minor angular difference equals their real lifted difference; it too is at most \(60^\circ\). Thus all rays are on a common short interval. An actual supported neighbor \(X\) cannot be interior to that interval: one direction from its ray enters the open forbidden arc coming from its actual support \(A\), and that side contains another actual neighbor within \(60^\circ\). Since the forbidden arc is wider than \(120^\circ\), the other ray is strictly inside it, a contradiction. This proves the extreme-ray statement; vacuous and one-neighbor cases are automatic.
+
+If there is one original pin there are at most two pin-involving \(d\)-pairs. For two pins \(Y,Z\), if \(YZ\ne d\) each contributes at most two supported neighbors, giving at most four in total. If \(YZ=d\) and neither pin has two supported neighbors, there are at most three including \(YZ\). Otherwise choose \(Y\) with two supported extrema \(U,V\). The distinct ray \(YZ\) lies strictly between \(YU,YV\); hence \(ZU,ZV<d\) by the strict chord bound on the radius-\(d\) circle about \(Y\). Suppose some other \(P\in E\) has \(ZP=d\). The pairs \(YU,YV,ZP\) belong to the original \(F\) diameter graph (the diameter of \(F\) is \(d\) here). Two such disjoint diameter pairs must properly cross. Indeed each endpoint is strictly exposed in \(F\) by the radius-\(d\) disk at its actual mate; the four endpoints are strictly convex and, if the pairs did not cross, their diagonals would have sum strictly greater than \(2d\). Thus the segment \(ZP\) would have to properly cross both boundary segments \(YU,YV\). But it starts strictly inside the convex wedge at \(Y\), of positive aperture at most \(60^\circ\); a segment starting inside a convex wedge cannot properly cross both boundary rays, since the intersection with the wedge is a single interval starting at that endpoint. This excludes every such \(P\), hence this case too has at most three pin-involving pairs, including \(YZ\). In particular the asserted \(i+2\) bound holds, without comparing altered ranks on a larger set.
+
+## 2. Pay the original missing-middle pair deficit
+
+Suppose failure in the finite theorem. By the original exact reductions [3277][large], [3280][middle], there is a sole empty pin-insertion jump strictly between two actual bare components; \(\rho=\mu(1)-n=1\). Write \(u\) for original hidden leaves, \(i\) for pins, \(j\) for actual ordinary doubles and \(b=b_{\mathrm{leg}}+b_{\mathrm{sw}}\) for missing original crossed-leg and switch flags. The original vacancy count in [3280 §§1,4–5][middle] yields \(i\in\{1,2\}\), \(b\in\{2,3\}\), \(j\in\{5,6\}\) and \(j=2+u+i+b\). There are two genuine missing crossed legs at that empty insertion. The original partition [3202 (4)–(5)][count] before its coarse substitution gives \(\mu(d)-n\le B_F-10+u-L-\Delta\), where \(B_F\) is the original internal \(F\) count at \(d\) and \(L,\Delta\ge0\).
+
+Use the \(E\)-only estimate of [3280 §2][middle] with no pooling. The base ordered jump budget is at most \(12-j\). Its possible extra cross payments use only relevant missing legs on full vacancies; when a leg serves two true cross charges the exact original shared-support refund removes that full vacancy's absent within-pair allowance. The two actual missing legs at the *empty* insertion are distinct from every such full-vacancy leg. Thus the net extra cost is at most \(b_{\mathrm{leg}}-2\), regardless of pin locations. The local lemma above, with \(\delta\le2p/3\le p\), pays at most \(i+2\) for all original pairs involving pins **within \(F\)**. This does not overlap the \(E\)-only estimate, and pin-to-active charges in 3202 stay unchanged. Therefore
+\[
+             B_F\le(12-j+b_{\mathrm{leg}}-2)+(i+2)
+                 \le12-j+b+i=10-u.
+\]
+The exact original partition now gives \(\mu(d)\le n\), contrary to failure. The forest diameter supplies the other rare original length. \(\square\)
+
+[population]: https://github.com/blakestone-x/math/blob/41d24f55552971f4358527d16a55f9ca24ae2e69/Erdos-132-convex-lattice/weak-long-retained-path-population-3200/theorem.md
+[large]: https://github.com/blakestone-x/math/blob/beb0e860d4b6c6ed28cc04b53e9dc2b04b199d40/Erdos-132-convex-lattice/four-or-more-components-no-cut-low-deficit-surplus-two-3277/theorem.md
+[middle]: https://github.com/blakestone-x/math/blob/9164b1727389ea429ae34774b57c7e4ef3b53c23/Erdos-132-convex-lattice/four-components-missing-flags-except-empty-middle-3280/theorem.md
+[count]: https://github.com/blakestone-x/math/blob/b507504edcc0303cd21f00f89fc274e2890ed5db/Erdos-132-convex-lattice/small-outside-population-third-rank-3202/theorem.md
