@@ -1,0 +1,3 @@
+# Three-pin contact bound and the short-minimum six-path
+
+A triangle-perimeter estimate and a perpendicular-bisector argument bound minimum contacts incident to up to three pins in a coupled geometric range. The active and supported perimeters put both short-minimum retained-six rosters in that range at every order from 25 onward. Together with the existing small-order result, a one-tree retained-six failure at any order at least 19 must have minimum strictly above the diameter gap, with every selected displacement equal to that minimum. No palette condition is required. The larger-minimum branch is not settled in general.
