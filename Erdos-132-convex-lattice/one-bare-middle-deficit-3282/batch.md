@@ -1,0 +1,3 @@
+# Batch 3282: one bare component in the middle deficit band
+
+For orders 25 and 26, closes the original weak-minimum disconnected long-path branch with at least four diameter components, exactly one bare component and $2p/3<\delta\le4p/5$, with or without cuts. The proof uses original unit-budget saturation, exact local strip and terminal-column controls, and an extreme-contact bound for supported isolates. A separate local lemma reaches $83p/100$ on the stated diameter scale. This is not a claim about the remaining middle band, other bare counts or the full conjecture. See [theorem.md](theorem.md), [antecedents.tsv](antecedents.tsv) and [verify.py](verify.py).
