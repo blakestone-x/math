@@ -1,5 +1,16 @@
 # Proof fleet scoreboard
 
+## [Complete cost-two table, twin accumulations and full quadratic monodromy · 14 December 2026](notes/Big-Math-Research-2026-12-14-20.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Tenth-gap cost-two population](Greedy-Bh/tenth/cost/density/finite/table/README.md) | All 23,323 values; sharp lower-bound onset 800 and exact-formula onset 5,647. | Every row reconstructed; independent modular cone checks at critical orders. Second complete replay of every new search remains desirable. |
+| [Restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/twin-accumulations/README.md) | Unique \((44,4)\), two more accumulation levels and every stage through \(\omega\cdot4+4\). | Exact schedule, hash-verified rows, 1.87M-box main and 2.01M-box alternate covers. \((51,32)\) is only an upper candidate afterward. |
+| [Quadratic defect monodromy](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/parameters/irrational/monodromy/README.md) | Full \((C_2)^{378}\rtimes S_{378}\) geometric/arithmetic monodromy; independent million-height exclusions. | Four exact fibers, 83-prime census, 12.03B triples and three complete sieves. Rational existence remains open. |
+| [Tree cubic spectrum](Tree-transmission/ties/arithmetic/effective/windows/count/height/derivative/gaps/lines/spectrum/cubic/README.md) | Fifteen cubic minima have exponent \(2/15\), four have \(1/4\); new effective denominator and minimum-product bounds. | Seven 861-row ranks, 88 shift checks, resultants and direct scoring independently reproduced. Last tie open. |
+| [A369303 ordered cutoffs](A369303/ordered/README.md) | Necessary clearance exceeds 61.53%, 98.59%, 99.97%; under one deficit, clearance allows at most six final-ten orders. | Three exact implementations and an artificial 23-step continuation. Actual inherited counts and bit open. |
+| [Erdős #614, \(k=13\)](Erdos-614-fifteen-vertices/cycle-scale/README.md) | \(24C_{12}/n\le d^7-(9/2)d^6+O(d^{35/6})\) for finite admissible regular bipartite girth-ten graphs; deficit \(23/2\) in the connected side-transitive infinite mass-transport class. | Matrix/path proof, exact diagnostics, independent generalized-hexagon and crossing checks. Unrestricted interval unchanged. |
+
 ## [Irrational quadratic, second accumulation and finite populations · 14 December 2026](notes/Big-Math-Research-2026-12-14-19.md)
 
 | Question | Answer in the draft | Verification and scope |

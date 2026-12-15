@@ -1,5 +1,15 @@
 # Math proofs
 
+### 14 December 2026 · [Complete cost-two table, twin accumulations and full quadratic monodromy](notes/Big-Math-Research-2026-12-14-20.md)
+
+**Three complete theorem-level results in their stated scope.** The [finite cost-two table](Greedy-Bh/tenth/cost/density/finite/table/README.md) now contains all 23,323 values; its repaired geometric formula is permanently a lower bound from order 800 and permanently exact from 5,647. The [restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/twin-accumulations/README.md) has two further accumulation levels and is classified through \(\omega\cdot4+4\). The [378 generic defect pairs](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/parameters/irrational/monodromy/README.md) have full geometric and arithmetic wreath-product monodromy; every rational defect-one exception has independent parameter, constant and rational-root heights above one million, and every split exception has coefficient height at least 618,035,224,819.
+
+- [Tree ties](Tree-transmission/ties/arithmetic/effective/windows/count/height/derivative/gaps/lines/spectrum/cubic/README.md): the asymptotic exponents of all 19 cubic minima on the strip are determined; every later tie has new effective minimum-product and denominator bounds. The absolute last tie remains unknown.
+- [A369303](A369303/ordered/README.md): necessary clearance rises to 61.53%, 98.59% and 99.97%; an artificial continuation shows that one forced local order is compatible with greedy choice, while the inherited bit remains open.
+- [Erdős #614](Erdos-614-fifteen-vertices/cycle-scale/README.md): admissible regular bipartite girth-ten graphs have twelve-cycle deficit coefficient at least \(9/2\) in the finite case and at least \(23/2\) in the connected side-transitive infinite mass-transport class. The unrestricted linear interval remains \([2/5,11/20]\).
+
+Six Astra/xhigh hostile reviews and a cross-package audit passed. Review forced one A369303 scope correction and two tree-proof wording repairs before publication. External specialist review, formal verification and priority confirmation remain pending.
+
 ### 14 December 2026 · [Irrational quadratic, second accumulation and finite populations](notes/Big-Math-Research-2026-12-14-19.md)
 
 **Three complete theorem-level results in their stated scope.** The unique [173-adic defect-two quadratic](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/parameters/irrational/README.md) is irrational: every quadratic over \(\mathbb Q_{293}\) has defect at most one, so its coefficient field has degree at least three and lies in no finite nilpotent Galois extension. The [restricted Shankar hierarchy](Shankar-lattice-words/log-concavity/second-accumulation/README.md) has a second accumulation at \(1.949590516164873\ldots\), followed by 45 classified stages beginning at \(\omega\cdot2\). The [finite cost-two population](Greedy-Bh/tenth/cost/density/finite/README.md) has an exact terminating evaluator at every order below 23,324, with 19,561 values pre-tabulated.

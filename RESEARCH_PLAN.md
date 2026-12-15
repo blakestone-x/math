@@ -1,5 +1,13 @@
 # Open problems and next proof attempts
 
+## Checkpoint 20 · strongest unfinished leads
+
+The [monodromy theorem](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/parameters/irrational/monodromy/README.md) shows that rational defect-one candidates are locally abundant even though each rational exception would have parameter, constant term and any rational roots of height above one million. Decide whether the high-genus global locus has a rational point; the large-prime density theorem and the finite height searches leave this open. For the [Shankar hierarchy](Shankar-lattice-words/log-concavity/twin-accumulations/README.md), prove or refute sharpness of the upper candidate \((51,32)\) at \(\omega\cdot4+5\).
+
+The [complete greedy table](Greedy-Bh/tenth/cost/density/finite/table/README.md) leaves 81 transfer corrections without a simple formula. Derive them from additional contact inequalities and formally verify the finished table. For [tree ties](Tree-transmission/ties/arithmetic/effective/windows/count/height/derivative/gaps/lines/spectrum/cubic/README.md), make the moving-subspace cubic theorem effective for the 88 exact score cubics and turn the new denominator bound into an absolute last order.
+
+For [A369303](A369303/ordered/README.md), use the actual incoming-hole state to exclude or realize requests 95, 96 and 98 immediately before the forced triple, and compute the true count before \(\tau_5\). For [Erdős #614](Erdos-614-fifteen-vertices/cycle-scale/README.md), prove a fixed lower bound for \(q+\mathbb E\beta_o/d^6\) in the finite admissible regular bipartite girth-ten class, then remove those restrictions.
+
 ## Checkpoint 19 · strongest unfinished leads
 
 The [prime-293 obstruction](Derangement-limits/transcendental/d-finite/equation/profile/compact/degree/locus/rational/parameters/irrational/README.md) excludes rational defect two. Decide whether any rational quadratic of height above 32,768 has defect one. For the [Shankar hierarchy](Shankar-lattice-words/log-concavity/second-accumulation/README.md), prove or refute the candidate \((44,4)\) at stage \(\omega\cdot2+45\).
