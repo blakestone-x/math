@@ -1,0 +1,38 @@
+# Small selector displacements in twelve-distance sets of order 25 (3185)
+
+Let $S$ have 25 distinct planar sites and exactly twelve realized distances, with the two greatest equal to $D_0>1$ and one. Assume the eleven nondiameter lengths each occur on at least 26 original pairs and the original diameter graph is a forest. Let $UL=UR=D_0$ and $YL=YR=1$ for distinct original sites with $Y$ a diameter isolate, and put $q=UY$.
+
+**Theorem.** Always $q>2/67$. If these sites are part of a **selected eight-path** as in [3103][3103] (the seven diameter edges form the path and $L,U,R$ are its consecutive fan), then $q>1/19$. This excludes only a small-displacement range, not the twelve-distance configuration or unrestricted order 25.
+
+## 1. General selected fan
+
+It is enough to suppose $q\le2/67$, since we prove a lower bound only. In that case $M=1/q\ge33.5$, so the bound $q<2/13$ needed in the radial calculation is automatic, not inferred from a turn budget. The endpoints $L,R$ have mutual distance at most one: otherwise they would be joined by the diameter, creating a triangle. Write $X=LR/q$ and use the scaled placement $U=(0,0)$, $Y=(1,0)$, $L,R=(H,\pm X/2)$ with $H=1+\sqrt{M^2-X^2/4}$. This is the near intersection since the far intersection cannot be within unit distance of $U$ before scaling. In particular the scaled diameter $D$ satisfies $.86<D-M<1$.
+
+The radial record proof of [3103, §2][3103] now applies without an eight-path. A site other than $U,Y$ cannot be diameter from both $L,R$: the only other common diameter intersection is at horizontal coordinate $2H>D$, outside the diameter disk at $U$. Thus the radial equations and the cases $g\le M$ or $g=D$ in [3103, (4)][3103] apply, yielding $0<r-s\le1$ and at most two sites per radial record. There are 23 such sites. The distance-ratio and third-length bounds are exactly those used in [3183][3183], by [1319][1319] and [2199][2199]. The entire twelve-rank radial word enumeration in [3183][3183] uses only this frame and these bounds after the initial turn argument. At $M\ge33.5$ it leaves no word capable of supplying 23 slots. This contradiction proves $q>2/67$ without assuming a retained path or asserting a general upper bound on $q$.
+
+## 2. The selected-eight-path high-scale interval
+
+Assume now the selected eight-path and $q\le1/19$. The scale lemma [3183][3183] reduces this to the closed interval $M\in[19,33.5]$ and scaled $D\le34.5$; including the excluded endpoint makes the cover conservative. The supplied native checker ports the path and signed-slot tests of [3103, §§1–5][3103] to twelve ranks and to 25 sites, **only on this interval**. The five quantitative turn and chord comparisons (sweep, neighboring-span product, two- and four-step windows, the signed branch starts, and ordinal distance monotonicity) in that proof are geometric and do not depend on eleven ranks. The anchored radial test applies its same high-block and ordered-support-pair bounds, now supplying 23 sites outside $U,Y$ and using the exact floor $19$. The proof does not use the eleven-rank exclusion or the old root count.
+
+For clarity, the path-rank upper masks must be redone. With ranks numbered $0$ through $11$, the admissible masks by path separation are
+$$
+\begin{array}{c|rrrrrrr}
+\text{separation}&1&2&3&4&5&6&7\\\hline
+\text{ranks}&11&0{:}8&1{:}10&1{:}9&0{:}9&2{:}10&0{:}8 .
+\end{array}
+$$
+Indeed the path has four vertices in each row. A same-row chord of separation $2r$ has $r-1$ strict shortenings and $3-r$ strict extensions within its row and then a diameter above it. Odd chords decrease upon extension by two at an end. Odd separation three can always extend to five (giving at least one smaller chord); separations five and seven need no lower restriction. Separations three, five and seven have one, two and three strict shortenings to a diameter, respectively. This is the order argument in [3103, §1 and (3)][3103], not equality of any candidate distances. In particular the span rank is at most 8. Put $D$ at index 11, unit at 10 and the third length at 9; the lower and upper ordinal masks of the near, far and step tests use these indices, and the signed records keep both signs when viable. The four fixed sites in the graph are $U,Y,L,R$, so a feasible candidate set requires a clique of size $25-4=21$, not 19. The core peeling demands 20 compatible other vertices; the greedy color bound checks for more than 20 independent classes; after fixing a tuple of path slots the common-neighbor count subtracts the actual tuple size from 21. All are necessary conditions on the original sites. No Hall relaxation is used in this interval replay.
+
+For reference, the port is a direct index/population/outer-scale generalization of the immutable [3103 checker][3103-code]. Its interval additions, subtractions, signed squaring, division and corrected integer square root, the adjacent-pair turn budget, and the conditional branch starts and three-/four-step table entries are the same formulas. The triple table is explicitly cleared between boxes; entries are used only at admissible indices. Its 12-rank bit masks fit unsigned 16-bit storage, graph color bits are restricted before reaching the 32-bit boundary, and the interval bounds and split priorities still enclose both closed children. Rank ties in an enclosing box are kept whenever admissible; no rejection from a floating approximate ordering is used. The exact native replay uses assertions and the undefined-behavior sanitizer; inability to refine, a real overflow or a failed integer-domain assertion is not an exclusion.
+
+## 3. Finite cover and replay
+
+The program enumerates every nondecreasing word with $e_0=0$ and $e_i\le\min(i,10)$, with the immediate radial record-count guard. Independently at $R=33.5$ the precheck admits no word. At $R=19$ it admits 419 words. On every survivor convert the radial envelopes outward, clip $M$ to $[19,33.5]$ and $D$ to a conservative interval, and fix each possible displacement index in $0,\ldots,9$ meeting the scaled value one. Test every span index from 0 through 10 before the admissible mask rejects impossible choices. The checker visits every resulting root in order; it has no stride or sample argument in this packet. Both children of each surviving split are included.
+
+Compile the supplied source with C++20, assertions enabled, and options shown in [replay](replay.txt). For every root the program prints its index, anchor indices, open count and exclusion counts; the transcript hash checks the entire stream, not just totals. At floor 19, it checks all 7381 roots from 419 words and leaves zero open. This excludes the full closed high-scale interval, proving the strict displacement bound. The lower interval $6.5<M<19$, and thus the order-25 selected-eight-path case itself, remain open in this packet. $\square$
+
+[1319]: https://github.com/blakestone-x/math/blob/679e446f12ad18f83039a92e270f0a33454f5549/Erdos-132-convex-lattice/rich-planar-distance-sharp-gap-1319/theorem.md
+[2199]: https://github.com/blakestone-x/math/blob/4df776da700270b0108db5d22b6b0566b7bccdf4/Erdos-132-convex-lattice/only-low-deficit-diameter-forests-2199/theorem.md
+[3103]: https://github.com/blakestone-x/math/blob/410e8658dd1a345a186b3604a8040128b1267856/Erdos-132-convex-lattice/eleven-label-eight-path-obstruction-3103/theorem.md
+[3103-code]: https://github.com/blakestone-x/math/blob/410e8658dd1a345a186b3604a8040128b1267856/Erdos-132-convex-lattice/eleven-label-eight-path-obstruction-3103/opt.cpp
+[3183]: https://github.com/blakestone-x/math/blob/a44022c73fd3ffd240feab0c5ee583863b66abed/Erdos-132-convex-lattice/selected-eight-twelve-radial-quotas-3183/theorem.md
