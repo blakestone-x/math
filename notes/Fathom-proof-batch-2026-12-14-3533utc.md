@@ -1,0 +1,1 @@
+One small positive-thickness threshold works uniformly across prolate shapes and compact interior shares in the original scalar quartic model. Exact independent audit; sharp cap and selected stress dependencies pinned. No general convex-body or multiphase claim.
