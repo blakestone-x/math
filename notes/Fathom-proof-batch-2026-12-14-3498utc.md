@@ -1,0 +1,1 @@
+Two independent exact audits of local C1,1 regularity with principal symbols proportional at contacts and bounded individual residuals with block cancellation, plus application to 3497 wetting layers.
