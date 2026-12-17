@@ -1,13 +1,13 @@
 """Location mixture of two experts, each with its own mean and its own spread.
 
 Expert 0: least-squares fit of a small smooth basis, refitted around every target with
-weights falling with distance in (Z, N).  Expert 1: the median of all generalised
-Garvey-Kelson stencil estimates of the highest available order (see model.py).
+weights falling with distance in (Z, N).  Expert 1: the median of all the
+difference-stencil estimates of the highest available order (see model.py).
 Each expert's spread is the kernel-weighted rms of its own past errors near the target;
 its weight is spread ** -3.  Compare model_avg2.py: same experts, one averaged mean."""
 import numpy
 E = [[(0, -1)]]
-for u in 1, 999, 998, 1000, 2, 1998, 2000, -997, 1, 2, 1996:
+for u in 1, 999, 998, 1000, 2, 1998, 2000, 1, 2, 1996, 999:
     E += [t + [(k - u, -c) for k, c in t] for t in E if len(t) < 5]
 R = []
 P = []

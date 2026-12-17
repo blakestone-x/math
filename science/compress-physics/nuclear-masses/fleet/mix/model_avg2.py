@@ -6,7 +6,7 @@ past errors near the target).  The spread of the average is calibrated the same 
 from the average's own past errors, and a scale mixture is returned."""
 import numpy
 E = [[(0, -1)]]
-for u in 1, 999, 998, 1000, 2, 1998, 2000, -997, 1, 2, 1996:
+for u in 1, 999, 998, 1000, 2, 1998, 2000, 1, 2, 1996, 999:
     E += [t + [(k - u, -c) for k, c in t] for t in E if len(t) < 5]
 R = []
 P = []

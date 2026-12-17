@@ -231,7 +231,7 @@ def main(argv):
     # ---- replay of the measured table, with the PIT of every measured value
     known = {}
     view = types.MappingProxyType(known)
-    recs, masks, abserr, fresh, dbits = [], [], [], {}, 0.0
+    recs, masks, abserr, fresh, failed, dbits = [], [], [], {}, {}, 0.0
     for t, i in enumerate(perm):
         z, nn, x, sg = rows[i]
         comps = _components(mod.predict(z, nn, sg, view))
@@ -244,7 +244,10 @@ def main(argv):
         dbits += bits_for(x, sg, comps)
         known[(z, nn)] = x
         for q in trigger.get(t, ()):
-            fresh[q] = ask(mod, q[0], q[1], query[q][1], view)
+            try:
+                fresh[q] = ask(mod, q[0], q[1], query[q][1], view)
+            except RuntimeError as e:  # a model may refuse nuclides outside the table
+                failed[q] = str(e)
     t_replay = time.time() - t0
     usual = [j for j in range(len(WINDOW)) if 2 * sum(mk[j] for mk in masks) >= n]
     ctx = [sum(mk[j] for j in usual) for mk in masks]
@@ -256,7 +259,13 @@ def main(argv):
     out = []
     for z, nn, e, es in est:
         steps, sg = query[(z, nn)]
-        comps = ask(mod, z, nn, sg, view)
+        if (z, nn) in failed:
+            continue
+        try:
+            comps = ask(mod, z, nn, sg, view)
+        except RuntimeError as e:
+            failed[(z, nn)] = str(e)
+            continue
         m, sd = moments(comps)
         h = half68(comps)
         lo, hi = tails(e, comps, es)
@@ -314,6 +323,7 @@ def main(argv):
     top = sorted(norm, key=lambda r: -abs(r["z"]))[:25]
     summary = {
         "model": os.path.relpath(model_path), "n_measured": n, "n_unmeasured": len(out),
+        "n_failed_queries": len(failed), "usual_cells_warning": len(usual) < 4,
         "seconds": round(seconds, 1), "seconds_replay": round(t_replay, 1),
         "median_abs_error_keV": statistics.median(abserr), "data_bits": round(dbits, 1),
         "usual_cells": [WINDOW[j] for j in usual], "usual_threshold": threshold,
@@ -355,6 +365,11 @@ def main(argv):
                  + (c["rms_normal_score"],)))
     print("\nNormal context: at least %d measured nuclides on the %d usual cells %s; populated: "
           "at least %d on all 24" % (threshold, len(usual), summary["usual_cells"], threshold_all))
+    if len(usual) < 4:
+        print("WARNING: fewer than 4 usual cells for this decode order; 'normal context' is weak")
+    if failed:
+        print("WARNING: predict() failed for %d nuclides outside the table, left out below; first: %s"
+              % (len(failed), next(iter(failed.values()))))
     print("\nz = (prediction - estimate)/sqrt(spread^2 + sigma_est^2) for %d unmeasured nuclides"
           % len(out))
     hdr = "%-10s %4s %8s %7s %6s %6s %6s %9s %9s %8s %8s" % (

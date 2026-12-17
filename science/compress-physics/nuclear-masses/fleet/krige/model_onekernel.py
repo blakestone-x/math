@@ -1,12 +1,12 @@
-"""One kernel for both jobs: kriging mean and kriging variance (variant of model.py).
+"""One kernel for both jobs: kriging mean and kriging variance (variant of model_local.py).
 
 For each target the 60 nearest decoded nuclides in (Z, N) are taken.  Their covariance
 is a cubic generalised covariance r^3 in an anisotropic metric, plus a vague prior
 (variance 1e5) on a small mean function (constant, quadratic in Z and N, a Wigner term
-|N-Z|/A, three parity offsets, kinks at five magic numbers), plus a nugget that grows as the cube of the squared
-distance from the target, which says that the model is only locally valid.  The mean
-and the raw variance q both come from one solve with that matrix.  The amplitude of
-the kernel is not stored: q is multiplied by the kernel-weighted mean of the squared
+|N-Z|/A, three parity offsets, kinks at five magic numbers), plus a nugget that grows
+as the cube of the squared distance from the target, which says that the model is
+only locally valid.  The mean and the raw variance q both come from one solve with
+that matrix.  The amplitude of the kernel is not stored: q is multiplied by the kernel-weighted mean of the squared
 standardised errors (error^2 / q) made on nearby nuclides.
 """
 import numpy
