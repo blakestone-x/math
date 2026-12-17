@@ -1,0 +1,1 @@
+All aspect ratios and all positive area triples, exact minimum and every minimizing form and tie. Covers the compact Klein-bottle question from Corneli et al. Remark 6.7; the infinite result is a pinned input. Two independent full proof audits on final exact bytes and optional rational numerical guard replay. No priority, formal verification or external peer review claimed.
