@@ -1,4 +1,4 @@
-# Standard (v1): what a question must be to enter the list
+# Standard (v1.1): what a question must be to enter the list
 
 **Aim.** A list of open questions outside mathematics, each written so that a claimed
 answer can be checked. Mathematics had thousands of open problems written as precise
@@ -41,12 +41,14 @@ tests the wording of every entry with readers who have not seen its author's not
 |---|---|
 | `P` | A program anyone can run: a proof assistant, a test suite, a fixed simulator, a scoring script on public data |
 | `T` | A public text that a qualified reader can check in hours: a statute, a standard, a source document |
+| `S` | A scoring service: a named custodian runs a fixed scoring program on data it holds back, and the data exist already |
 | `L` | A laboratory measurement by a standard protocol, repeatable by another laboratory |
-| `O` | An observation, field campaign, clinical trial or court that few can repeat |
+| `O` | An observation, field campaign, clinical trial or court that few can repeat; also a contest that scores forecasts against data that do not exist yet |
 
-A question with reach `compute` and checker `P` or `T` can be attacked today by anyone
-with computers. A question with reach `compute` and checker `L` is "proposed by
-computation, checked at the bench".
+A question with reach `compute` and checker `P`, `T` or `S` can be attacked today by
+anyone with computers. A question with reach `compute` and checker `L` is "proposed by
+computation, checked at the bench". Reach is `compute` only if the data needed are
+public today.
 
 ## Kinds of question
 
@@ -56,8 +58,9 @@ computation, checked at the bench".
 | `all` | Does every X in a stated set have property P? | proof, or checking the whole set | one counterexample |
 | `value` | What is q, to within a stated tolerance? | determinations that agree within it | not applicable |
 | `record` | What is the best achievable f? | reaching the stated end (a proof of optimality or a stated target) | not applicable; each new record is partial progress |
-| `predict` | Can stated held-out or future data be predicted to a stated score? | meeting the score on that data | a proof or agreed bound, or nothing |
-| `census` | Which X in a stated finite set have P? | the full list, each item checkable | not applicable; each item is partial progress |
+| `predict` | Can stated held-out or future data be predicted to a stated score? | meeting the score on that data, with the predictions fixed before the data were seen | a proof or agreed bound, or nothing |
+| `effect` | Does a stated effect hold in a stated population or system? | a test registered in advance, of stated size, that finds it at or above a stated magnitude | a test registered in advance, of stated size, that bounds it below that magnitude |
+| `census` | Which X in a stated finite set have P? | the full list, each item checkable, reached by two independent methods that agree; an empty list is an answer | not applicable; each item is partial progress |
 | `reconstruct` | What does this text say, or what happened? | a reading that passes a stated test on unseen material | not applicable |
 
 ## Admission
@@ -65,11 +68,15 @@ computation, checked at the bench".
 An entry enters the list when all five hold.
 
 1. **Form.** `tools/lint.py` passes.
-2. **Open.** A referee who did not write the entry searched for an existing answer and
-   did not find one. The queries and the nearest result are recorded. "Open" here
-   always means: as far as those searches found, on that date.
-3. **Sourced.** Every fact under "Known" carries a source that the referee confirmed.
-   Facts that could not be confirmed are removed.
+2. **Open.** Three looks, by three hands. The writer searched before writing. A
+   referee who did not write the entry judged how likely it is that an answer already
+   exists, and wrote the one query most likely to find it. An auditor ran those
+   queries, highest risk first, as far as the run's search allowance went. The vetting
+   line of each entry says which of the three it had. "Open" here always means: as
+   far as those searches found, on that date.
+3. **Sourced.** Every fact under "Known" carries a source. The referee opened every
+   source that could be opened and corrected the entry against it. The `seen:` tag on
+   each source says how it is known, and a fact that nobody saw in the run is removed.
 4. **Precise.** The referee writes five test cases for the entry: short descriptions
    of a result that someone might announce, at least two of them borderline, each
    with the verdict the entry gives (see below). Two readers who have seen only the
@@ -97,8 +104,11 @@ An entry enters the list when all five hold.
 - Verbs without a test: understand, explain, elucidate, the role of, the mechanism of.
 - Numbers with no stated origin. A threshold must come from somewhere: the current
   record, a physical limit, a standard, a clinically meaningful difference.
-- Questions settled by opinion, by vote or by definition.
-- Forecasts ("by 2030"). The list holds problems, not dates.
+- Questions settled by opinion, by vote or by definition. (What a named court holds
+  on a stated legal question is a fact, not an opinion in this sense.)
+- Bets on what will happen ("by 2030"). The list holds problems, not dates. Asking
+  for a method whose forecasts beat a stated baseline under a standing referee is a
+  `predict` question and is welcome.
 - Pure mathematics; other lists hold it. A formal statement about a real artifact (a
   program, a statute, a design, a dataset) is welcome.
 - Questions whose main use is harm: making a pathogen more dangerous, weapons,
@@ -127,7 +137,9 @@ added. Or: New here, and why it belongs.
 **Why it matters.** At most 35 words. Who is waiting for the answer.
 
 **Status.** Open as of 2026-12-17. Searched: "first query"; "second query". Nearest
-result: one sentence [2]. At most 70 words.
+result: one sentence [2]. At most 70 words. Only a query that ran is listed under
+"Searched". One that could not be run is written `Not run: "..."`. Evidence read
+directly is written `Read: the repository's leaderboard file`.
 
 **Sources.**
 1. Authors. Title. Venue, year. https://... (seen: page)
@@ -137,7 +149,8 @@ result: one sentence [2]. At most 70 words.
 Rules the linter enforces: the eight labelled paragraphs in this order; the four tags
 with allowed values; the word limits; at least two sources, each with a link (a URL, a
 DOI or an arXiv number) and a `seen:` tag; every `[n]` in the text points to a listed
-source; the Status paragraph carries the date and at least two quoted queries.
+source; the Status paragraph carries the date and at least two quoted items (queries
+that ran, queries marked not run, or things read).
 
 `seen:` says how the writer knows the source: `page` (the page or paper was opened and
 read in this run), `search` (a web search returned it with a summary that supports the
@@ -224,3 +237,12 @@ table"; "minimum description length nuclear masses". Nearest result: none found.
 If an entry is answered, wrong or unclear, that is a finding. Open an issue on the
 repository, or send a correction with a source. Entries are never silently deleted:
 an answered question moves to the answered list with the reference that answers it.
+
+## Changes
+
+- **v1.1 (17 December 2026, during round one).** Added the kind `effect` and the
+  checker `S`, both asked for by the writers. A census now needs two independent
+  methods. The "Open" and "Sourced" conditions were rewritten to say what this run
+  could do: its allowance of web searches ran out during round one, so the referees
+  did not search, and an audit ran one query per entry as far as the allowance went.
+  Status paragraphs may mark a query as not run.

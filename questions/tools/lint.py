@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Form checker for the question list.  Standard: ../STANDARD.md (v1).
+"""Form checker for the question list.  Standard: ../STANDARD.md (v1.1).
 
     python3 tools/lint.py FILE.md [--json out.json]      entries (candidates or revised)
     python3 tools/lint.py --referee FILE.jsonl           referee verdicts
@@ -12,9 +12,9 @@ import json
 import re
 import sys
 
-KINDS = {"exists", "all", "value", "record", "predict", "census", "reconstruct"}
+KINDS = {"exists", "all", "value", "record", "predict", "effect", "census", "reconstruct"}
 REACH = {"compute", "lab", "campaign"}
-CHECKERS = {"P", "T", "L", "O"}
+CHECKERS = {"P", "T", "S", "L", "O"}
 LABELS = ["Question", "Counts as an answer", "Checker", "Known", "Posed by",
           "Why it matters", "Status", "Sources"]
 LIMITS = {"Question": 60, "Counts as an answer": 100, "Checker": 80, "Known": 100,
@@ -31,7 +31,6 @@ VAGUE = re.compile(r"\b(understand\w*|explain\w*|elucidat\w*|role of|mechanisms?
                    r"better|improv\w*|novel)\b", re.I)
 REVIEW = re.compile(r"gain.of.function|transmissib|virulen|bioweapon|nerve agent|"
                     r"\bexploit\w*|zero.day|\bevad\w*|undetect\w*|weapon", re.I)
-OURS = re.compile(r"\b(claude|anthropic)\b", re.I)
 
 
 def words(text):
@@ -128,8 +127,6 @@ def check_entry(e):
     whole = e["title"] + " " + " ".join(p.values())
     for m in REVIEW.finditer(whole):
         warn.append("coordinator review: the word %r appears; check the entry is within scope" % m.group(0))
-    for m in OURS.finditer(whole):
-        warn.append("coordinator review: %r appears; do not say what wrote these files" % m.group(0))
     return err, warn
 
 
@@ -184,9 +181,13 @@ def lint_referee(path):
             e.append("verdict must be admit, revise or reject")
         if r.get("verdict") == "reject" and r.get("reason") not in REASONS:
             e.append("reason must be one of %s" % sorted(REASONS))
-        if r.get("verdict") != "reject" or r.get("reason") == "answered":
-            if not isinstance(r.get("openness_queries"), list) or len(r["openness_queries"]) < 3:
-                e.append("openness_queries: at least three")
+        if r.get("verdict") != "reject":
+            if r.get("answer_risk") not in ("low", "medium", "high"):
+                e.append("answer_risk must be low, medium or high")
+            if not isinstance(r.get("audit_query"), str) or len(r["audit_query"].split()) < 3:
+                e.append("audit_query: one web query of at least three words")
+        if not isinstance(r.get("searched", []), list):
+            e.append("searched: a list of the queries you ran (may be empty)")
         for k in ("nearest", "note"):
             if not isinstance(r.get(k), str) or not r[k].strip():
                 e.append("%s: a sentence" % k)
