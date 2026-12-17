@@ -1,0 +1,1 @@
+Independently audited theorem: compatible scalar cut minimizers give an exact weighted product value and force products for sufficiently costly slicing. Includes tree metrics, Hamming-square compatibility and exact cubic overlap ranges. Incompatible cases are only asserted to lie above the scalar-sum bound.
