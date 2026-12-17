@@ -1,0 +1,1 @@
+Complete phase sections and rays, unique maximum of the chain-lens exit, exact triple-point merger, compact feasibility, and the exact aspect interval where no band minimizes. Two independent exact audits and separate reproducible arithmetic checks. This is a phase corollary to the earlier global classifications.

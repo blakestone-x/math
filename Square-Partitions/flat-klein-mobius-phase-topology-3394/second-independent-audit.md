@@ -1,0 +1,5 @@
+# Second independent exact mathematical audit
+
+December 17, 2026 UTC. **PASS** theorem.md SHA-256 467fec37f6131180c005f71654097a5c81eded40bcd653eff3a24fd051dd5fec. The exact pinned all-Klein, infinite Möbius and cylinder phase inputs have the required scopes.
+
+Verified the long-chart strict derivative comparison, active-chart endpoint exclusions, diagonal roots and monotone section and ray continuation. Recomputed the strict compact wedge constraints including the merged triple and both exit graphs. The fixed-larger-mass derivative of the small-pressure-square product is positive in the exact box, forcing every stationary point of the chain–lens exit to be a strict downward crossing; existence follows by the two endpoint signs. The actual band phase criterion is the exact sum simplex bound at the lens/band crossing, with only one tie at either disappearance or reappearance. In particular the formal two band costs at aspect 4/3 are not both minimizing. The optional Node exact arithmetic guards passed independently. Internal audit only, not external review, formal verification or a priority assessment.
