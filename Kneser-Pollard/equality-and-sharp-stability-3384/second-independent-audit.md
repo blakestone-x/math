@@ -1,0 +1,10 @@
+# Exact independent mathematical audit
+
+2026-12-17. **PASS** for theorem.md SHA-256 ad2c48ecb204f76daecec8394f92da928d2429e11babd00b54ce5627a945db79. The immutable all-threshold parent proof was checked, and the argument is unchanged from the version I reconstructed independently.
+
+1. Partition actual triples into counts with zero, exactly one, and at least two outliers. For zero outliers use the difference between total hole-degree incidence and the number of removed triples; for one outlier subtract missing model neighbors. The resulting defect is exactly the signed expression in the proof. Every error summand has the asserted sign, including the count for tagged holes in the same coordinate.
+2. For pairs, the characterized exact top-level label has no edits, and every selected filled coset is identified by the strict occupancy threshold. The two-coordinate slack expression follows without having to assume the reduced-level stabilizer is the same. The proof also treats a full top level and transports the paired counts using the injective finite quotient.
+3. Both factors of the refined product are positive integers with their stated caps; the optimum at fixed total edits follows by balancing them as far as the smaller cap allows. The example with one omitted quotient slice has exactly the asserted two filled counts, and adding/removing the prescribed numbers keeps the group stabilizer of the top slice exactly as stated. This shows sharpness without relying on enumerating examples.
+4. Completing the quadratic in the remainder gives the 9/8 threshold and all scalar equality conditions under the theorem hypotheses. In the equality obstruction the two retained nonempty sets must each belong to a single coset of the top period, forcing at least twice the period size in deletions.
+
+Optional independent witness checker: node check-sharpness.js. It tested 28,560 parameter/placement cases, with h=2–15 and m=0–5. It independently computes all representation counts and verifies the exact deficit and top popular set for the witness construction. This is an internal audit, not formal verification or external peer review.

@@ -1,0 +1,1 @@
+Equality and defect decomposition, canonical occupancy completion, optimal individual and total edit bounds, sharp all-parameter constructions, and equality at the 9/8 threshold. Two dated nonauthor audits cover exact theorem ad2c48ecb204f76daecec8394f92da928d2429e11babd00b54ce5627a945db79; the attached example check is diagnostic, not the proof.
