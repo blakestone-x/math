@@ -1,0 +1,1 @@
+Arbitrary locally Lipschitz metric tensions: typical reduced interfaces have a fixed-box Lipschitz shortest-walk stack, stable under strict convergence. A horizontal duration comparison rules out singular projection and excess columns. Pure two-label patches follow. Local theorem only, not a full product conclusion.
