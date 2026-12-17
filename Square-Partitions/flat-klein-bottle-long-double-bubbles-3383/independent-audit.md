@@ -1,0 +1,10 @@
+# Independent exact audit: double bubbles on long flat Klein bottles
+
+December 17, 2026, 06:01 UTC. **FINAL PASS** for the complete theorem manuscript, SHA-256 `e96793e55c756d0a52bf59fe2ef6b3b4cccb29c170d9fa8c15135b64d1e8beaa`. I independently read and reconstructed the proof and verified the pinned infinite Möbius classification. No repository write, external review, formal verification, or priority determination was performed.
+
+- The comparison in the two smaller masses has the stated strictness. The chain inverse cannot stop at a chart face while its cost decreases: at the horizontal cutoff the cost is already below 4, the low-mass corner is impossible, and disk or lens comparison rules out each remaining face. The diagonal extension is nonsingular.
+- Every tying type fits. The plane diameter fits into both the radial and periodic dimensions; the chain fits clear of the opposite core. For the lens, supporting-line gaps and their glide offset rule out self-intersection even when the lens crosses a core. The three radial bands permit any order and the quoted equality threshold follows from the pinned infinite case.
+- Verified the pure-cut/section transfer, perimeter-preserving gluing, and sharp equality argument via connected measure-theoretic support. At an exact 2+2 cost, both labels cannot coexist in either piece by the planar bulk-area obstruction, and the single-label equality on each side forces central bands.
+- Reconstructed directional slicing on the orientation torus including the factors of two, Cauchy/Minkowski, and the cutoff at cost equal to area. Checked the per-label projection bound by Fubini and injectivity modulo one for arcs of length less than one. Checked every full-projection case, all rational coefficients, and strictness at radial length 3/2 as well as above it. This gives the stated equivalence and all placements/ties in the claimed regimes; it does not settle the shorter remaining range.
+
+This verdict applies only to the exact bytes identified above.
