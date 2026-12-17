@@ -1,0 +1,1 @@
+Quadratic support and thin-product rigidity for arbitrary constant-ratio finite metrics on compact surfaces; uniform pressure comparison and full BV competitors. The proof uses exactly on-support conformal transfer fields instead of classifying wetting interfaces.
