@@ -1,0 +1,1 @@
+Separately audited full constrained second variation for all cyclic modes, including odd counts, the N=3 resonance, exact switch, and odd/even asymptotics. Exact rational seven-petal height differs from the historical table. No nonlinear stability or source priority claim.
