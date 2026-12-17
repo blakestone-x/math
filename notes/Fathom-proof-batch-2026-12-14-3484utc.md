@@ -1,0 +1,1 @@
+Sharp dimension twelve for a noncongruent injective realization of the specified mixed Gosset unit bars, even when nonunit lengths change either way. Larger layer and E8 rigidity through eleven, plus sharp dimension fifteen for a fixed-cap subclass. Exact signed certificate, no Gaussian perimeter claim.
