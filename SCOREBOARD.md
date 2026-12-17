@@ -1,5 +1,14 @@
 # Proof fleet scoreboard
 
+## [Writing the questions · 17 December 2026](questions/CHECKPOINT-2026-12-17.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Can open questions outside mathematics be written so a claimed answer is checkable?](questions/STANDARD.md) | A standard of five conditions, and [108 questions](questions/LIST.md) admitted to it across ten fields from 128 candidates; 52 need only public data and a program. | Each entry carries its own vetting record. Not vetted by specialists; no entry has been attacked. |
+| [Is the wording precise enough that two readers agree?](questions/OBJECTIONS.md) | 537 of 540 test cases agreed at the first reading, two readers per entry, neither seeing the key; 526 agreed on the strict label. Twelve entries were repaired and passed a third reading 60 of 60. | The readers are AI agents of the same kind as the writers, so this measures the wording, not agreement between people. |
+| [Are they still open?](questions/ANSWERED.md) | 108 rationed searches, one per entry, found none answered; 13 entries gained a newer result short of their bar, 6 could not be settled. One candidate was found already answered by a referee, which proved it by running the circuit. | One query per entry on one date, written by that entry's own referee. Most pages could not be opened from the machine. |
+| [What stops a question from being admissible?](questions/REJECTED.md) | Not vagueness: 9 of the 20 refusals were "uncheckable" — real, sharp, sourced questions with nobody who could verify an answer. | Referee judgement against the standard, recorded per candidate. |
+
 ## [Compress physics: the nuclear mass table · 17 December 2026](science/compress-physics/CHECKPOINT-2026-12-17.md)
 
 | Question | Answer in the draft | Verification and scope |
