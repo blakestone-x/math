@@ -1,0 +1,1 @@
+Exact internal audits verify the weighted and warped transfer under the strict triangle / connected direct-contact hypothesis. The cost inequality includes the singular vertical measure and assumes factorized volume.
