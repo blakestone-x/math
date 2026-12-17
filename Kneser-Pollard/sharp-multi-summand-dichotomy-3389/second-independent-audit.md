@@ -1,0 +1,9 @@
+# Independent analytic read and finite diagnostics
+
+December 17, 2026 UTC. **PASS** for the exact theorem.md SHA-256 b3cfbec0680263446e65e56193aa4980b6d849aaa0a6e3f96d18c1f935d7300c.
+
+I reconstructed the multisummand Kemperman–Scherk reduction and the unweighted complementary pair setup, including the argument excluding a positive model offset. The two-way paired shifts require both bounds in the periodic intersection argument. In the quotient, only the tuple of all designated outliers can represent the exceptional label. The count of ordered complementary tuples and its completions is injective locally, and disjoint across indices because a tuple using two model entries cannot have a sum outside the popular set. This verifies the largest subthreshold multiplicity is the right usable input, not merely the minimum.
+
+At equality all holes in the minimizing pair model are in the complementary label, all off-level pairs have the same weight, and each tagged outlier occurs exactly once at the maximum label. Saturation of surviving pairs then puts the entire low support in its one top-period coset. The arbitrary-group quotient preserves tuple counts and transfers the coset, and the sharp examples meet every feasible positive bound stated in the theorem. This is a new extension in scope of the two-input result, not a claim to resolve a separate established published conjecture or historical priority.
+
+The optional `node verify.js` replay covered 134,694 thresholds, including 116,255 positive deficits, 969 proper low cases, and 241 exact sharp witnesses, with k = 3–8 and 21 assorted sample group structures plus witness families. Arithmetic and tuple counts are exact in these finite tests. They are not a dependency of the analytic proof. This is internal mathematical audit, not external peer review or formal verification.

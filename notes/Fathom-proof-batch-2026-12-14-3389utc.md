@@ -1,0 +1,1 @@
+All k at least three, every integer threshold, every abelian group: distinct sharp estimates for full popular support and genuine low-multiplicity sums, with one-coset rigidity at equality. Extends the two-summand result; no separate known conjecture or novelty priority asserted. Exact nonauthor independent audits and optional diagnostics included.
