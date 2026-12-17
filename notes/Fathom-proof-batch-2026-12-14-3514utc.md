@@ -1,0 +1,1 @@
+Effective threshold algorithm for the exact one-system planar no-carry theorem. Corrected exact normalization in Appendix C and independently audited all A–E. A numerical cutoff, feasible complexity, mixed effectivity, and small-base classification are not claimed.
