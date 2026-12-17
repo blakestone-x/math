@@ -1,0 +1,1 @@
+A terminating finite threshold for exact three-system planar no-carry counts and classification, with compatible phase and grid recovery and finite shell rounding. Independently audited; no numerical cutoff or small-base classification claimed.
