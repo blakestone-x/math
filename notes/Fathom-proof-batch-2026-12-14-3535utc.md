@@ -1,0 +1,1 @@
+The ball strictly beats all equal-volume nonspherical 3D ellipsoids for shares [9/160,151/160], inclusive. Uniform nonzero near-half band in every dimension for all ellipsoids. No full-share claim for general 3D ellipsoids or arbitrary convex containers.
