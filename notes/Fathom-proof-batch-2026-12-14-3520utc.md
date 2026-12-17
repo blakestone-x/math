@@ -1,0 +1,1 @@
+Exact audited singular-set extension for compact connected analytic homogeneous bases with nonnegative Ricci curvature. Handles stationary component closures, first contact and null-sheet regularity, and the cutoff-corrected second variation. No assertion that all neutral boundaries are nonsingular or of a full profile formula.
