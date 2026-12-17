@@ -1,0 +1,1 @@
+Uniform topology for every positive area ratio, including a vanishing share. Exact small-volume phase count under the simple-peak and cubic-pair hypotheses and a uniform centered insertion expansion. This is not a result at arbitrary total volumes.
