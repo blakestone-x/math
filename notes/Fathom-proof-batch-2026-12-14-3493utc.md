@@ -1,0 +1,1 @@
+Exact audited theorem of finite analytic or quasianalytic tie counts, unlimited analytic counts across metrics, and arbitrary growth for one smooth metric at every sufficiently small scale. No claim of infinitely many transitions at a fixed positive total area.
