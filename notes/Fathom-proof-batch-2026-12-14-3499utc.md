@@ -1,0 +1,1 @@
+Both independent mathematical audits passed low-dimensional ratio-independent necessity and the all-dimensional rare-cut theorem. Combined with 3495, this establishes the threshold order at every prescribed volume ratio in the stated low-dimensional models. No general-cut necessity in higher dimensions or sharp numerical transition is claimed.
