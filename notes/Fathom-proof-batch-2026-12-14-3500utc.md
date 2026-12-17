@@ -1,0 +1,1 @@
+Two independent full proof audits establish the sharp homogeneous matrix-rank formula for every binary simplicial complex over any field, and all equality images under strict balance. No upper bound for arbitrary nonlinear entropy is claimed.
