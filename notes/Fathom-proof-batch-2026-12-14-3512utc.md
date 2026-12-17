@@ -1,0 +1,1 @@
+One complete audited manuscript: fixed-link flexes, exact constrained spectral kernel, central-volume fold, local perimeter minimality against arbitrary nearby BV competitors, sharp quartic coefficient, and a free-slab extension below vertical instability. No global minimality claim.
