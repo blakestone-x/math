@@ -1,0 +1,1 @@
+Independent exact-byte audits confirm the comparable shrinking-chamber threshold order and all-scales Euclidean / half-space extension. The proof supplies exact products above scale and strict lower competitors below scale. No sharp numerical constant, arbitrary-ratio statement, or external review is claimed.
