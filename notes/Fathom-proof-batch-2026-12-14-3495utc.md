@@ -1,0 +1,1 @@
+Two independent exact mathematical audits on sharp-order sufficiency without any upper bound on ratios, by localized disagreement smoothing and capacity-tree volume routing. No pointwise opposite-direction assertion or numerical transition is claimed.
