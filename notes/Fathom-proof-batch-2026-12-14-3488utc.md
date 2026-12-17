@@ -1,0 +1,1 @@
+Audited matching lower construction for the Pohoata–Zakharov cube upper bound, exact Cartesian products, complete four-point planar minimum and matroid direct-sum characterization of the upper endpoint. Does not claim the unrestricted Kakeya conjecture.
