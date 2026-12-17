@@ -1,0 +1,1 @@
+An audited explicit smooth five-label disk example with exact tied wetting routes, calibration and uniqueness against arbitrary BV partitions of the fixed trace. Infinitely many genuine triple tips accumulate. This is a boundary-trace example, not a free-boundary or thin-product obstruction.
