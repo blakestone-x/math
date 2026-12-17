@@ -1,0 +1,1 @@
+All minimizers on compact real-analytic homogeneous bases of dimensions 2–7 with nonnegative Ricci curvature have no adverse opposite contacts. Neutral cuts have no shared sheet. An isometric first hit, cooriented null-sheet circle fibration, and volume-corrected Killing instability extend the flat-torus baseline. No full profile formula is claimed.
