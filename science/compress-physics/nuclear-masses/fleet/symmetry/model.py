@@ -1,50 +1,48 @@
-"""Liquid drop refit online; residuals predicted from decoded neighbours by a
-regression learned online; proton-rich nuclides predicted from their mirror."""
-import numpy as np
-
-rows = []
-vals = []
-X = []
-Y = []
-E = {}
-S = [(a, b) for a in range(-2, 2) for b in range(-2, 2) if 3 * b + 4 * a < 0]
-last = []
+"""Liquid drop with a Wigner term, |N-Z|/A, for the extra binding at N = Z; its
+coefficients are refit by least squares on the nuclides already decoded, so none is
+stored.  The residual of each nuclide is predicted from up to eleven decoded
+neighbours by a regression learned online on the last 80 decoded nuclides (missing
+neighbours are filled with the mean of the present ones).  The spread is the rms of
+the last 12 errors among nuclides with the same completeness of neighbourhood."""
+from numpy import array
+from numpy.linalg import lstsq
 
 
-def feats(Z, N):
+def f(Z, N):
     A = Z + N
-    return [Z, N, A ** (2 / 3), Z * (Z - 1) / A ** (1 / 3), (N - Z) ** 2 / A,
-            (1 - Z % 2 - N % 2) / A ** 0.5]
+    return array([Z, N, A ** (2 / 3), Z * (Z - 1) / A ** (1 / 3), (N - Z) ** 2 / A,
+                  (1 - Z % 2 - N % 2) / A ** .5, abs(N - Z) / A])
 
 
-def predict(Z, N, sigma, known):
-    for k in list(known)[len(vals):]:
-        rows.append(feats(*k))
-        vals.append(known[k])
-    coef = np.zeros(6)
-    if len(vals) > 11:
-        coef = np.linalg.lstsq(np.array(rows), np.array(vals), rcond=None)[0]
+R = [0 * f(1, 1)]
+V = [0]
+X = [[0] * 11]
+Y = [0]
+E = [[3e4], [3e4]]
+L = []
 
-    def r(z, n):
-        return known[z, n] - np.dot(coef, feats(z, n))
 
-    if last:
-        k, x, m, t = last
+def predict(Z, N, s, K):
+    if L:
+        k, x, m, t = L
+        R.append(f(*k))
+        V.append(K[k])
+    c = lstsq(R, V)[0] * (len(V) > 12)
+
+    def r(a, b):
+        return K[a, b] - c @ f(a, b)
+
+    if L:
         X.append(x)
         Y.append(r(*k))
-        E.setdefault(t, []).append(known[k] - m)
-    g = [r(Z + a, N + b) for a, b in S if (Z + a, N + b) in known]
-    mean = sum(g) / len(g) if g else 0
-    x = [r(Z + a, N + b) if (Z + a, N + b) in known else mean for a, b in S]
-    w = np.ones(len(S)) / len(S)
-    if len(Y) > 30:
-        w = np.linalg.lstsq(np.array(X[-400:]), np.array(Y[-400:]), rcond=None)[0]
-    mu = np.dot(coef, feats(Z, N)) + np.dot(w, x)
-    t = len(g) > 8
-    if (N, Z) in known and Z > N:
-        t = 2
-        mu = np.dot(coef, feats(Z, N)) + r(N, Z)
-    last[:] = (Z, N), x, mu, t
-    e = E.get(t, [3e4])[-60:]
-    s = (sum(v * v for v in e) / len(e)) ** 0.5
-    return mu, [(0.9, s), (0.1, 5 * s)]
+        E[t].append(K[k] - m)
+    q = [(Z + a, N + b) for a in range(-2, 2) for b in range(-2, 2) if 3 * b + 4 * a < 0]
+    g = [r(*k) for k in q if k in K]
+    m = sum(g) / len(g) if g else 0
+    x = [r(*k) if k in K else m for k in q]
+    m = c @ f(Z, N) + x @ (lstsq(X[-80:], Y[-80:])[0] * (len(Y) > 30))
+    t = len(g) > 9
+    L[:] = (Z, N), x, m, t
+    g = E[t][-12:]
+    s = (sum(a * a for a in g) / len(g)) ** .5
+    return m, [(.9, s), (.1, 5 * s)]

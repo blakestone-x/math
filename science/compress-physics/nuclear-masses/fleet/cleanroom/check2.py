@@ -2,14 +2,17 @@
 """check2.py: a second, independent scorer for the nuclear-mass compression task.
 
 Written from RULES.md alone.  The first scorer (checker/check.py) was never opened;
-it was only run as a black box to compare numbers.  Every place where RULES.md left
-a choice open is marked "READING" below and listed in REPORT.md.
+it was only run as a black box on small test models, and its answers were compared
+with this program's.  Every place where RULES.md leaves a choice open is marked
+"READING" below; REPORT.md lists them, with the reading first chosen here, what the
+black box does, and a proposed rewording of the rule.
 
     python3 fleet/cleanroom/check2.py path/to/model.py [--detail out.csv]
 
 Prints one JSON object.  Keys shared with the first scorer: rules, model, n,
 program_bits, data_bits, total_bits, data_bits_per_nuclide, rms_keV,
-median_abs_keV, seconds.  Extra key: data_bits_unrounded.
+median_abs_keV, seconds (or model, error).  Extra keys of this scorer:
+data_bits_unrounded, program_breakdown, audit_flags.
 """
 import argparse
 import ast
@@ -29,35 +32,49 @@ DATA = os.path.join(ROOT, "data", "ame2020_gs.csv")
 NODE_BITS = 5
 MAX_COMPONENTS = 8
 TIME_LIMIT_S = 600
-ALLOWED_MODULES = ("math", "numpy")
+
+# READING: "Imports other than math and numpy".  First reading: exactly those two
+# modules.  The black box also accepts the submodule numpy.linalg (and no other).
+ALLOWED_MODULES = ("math", "numpy", "numpy.linalg")
 
 BUILTIN_NAMES = (
     "abs all any bool dict divmod enumerate filter float frozenset int isinstance "
     "len list map max min pow range reversed round set slice sorted str sum tuple zip"
 ).split()
 
-# READING: "the common arithmetic and lookup exception classes".
+# READING: "the common arithmetic and lookup exception classes".  First reading:
+# ArithmeticError and LookupError with their subclasses.  The black box provides
+# these ten (LookupError is not among them; ValueError, TypeError, Exception and
+# StopIteration are).
 EXCEPTION_CLASSES = (
     ArithmeticError, ZeroDivisionError, OverflowError, FloatingPointError,
-    LookupError, KeyError, IndexError,
+    KeyError, IndexError, ValueError, TypeError, Exception, StopIteration,
 )
 
-# READING: "getattr, eval and the rest of the list in checker/check.py".  The list is
-# not in RULES.md, so this one was drawn up independently and then compared with the
-# black box by probing (see REPORT.md).
-BANNED_IDENTIFIERS = frozenset("""
-getattr setattr delattr hasattr eval exec compile open input globals locals vars dir
-type object super id hash memoryview breakpoint help exit quit
+# READING: "getattr, eval and the rest of the list in checker/check.py".  RULES.md does
+# not give the list.  These two lists were recovered from the black box by probing
+# 150 builtin names and 1,077 attribute names; a name outside those candidates could
+# still be on the black box's list without being here.
+BANNED_NAMES = frozenset("""
+breakpoint bytearray bytes callable classmethod compile delattr dir eval exec exit
+getattr globals hasattr help id input iter locals memoryview next object open
+property quit setattr staticmethod super type vars
 """.split())
 
 BANNED_ATTRIBUTES = frozenset("""
-gi_frame gi_code gi_yieldfrom cr_frame cr_code cr_await ag_frame ag_code ag_await
-f_back f_locals f_globals f_builtins f_code f_trace tb_frame tb_next
-co_consts co_names co_code co_varnames
-format format_map
-random load save savez savez_compressed loadtxt savetxt genfromtxt fromfile tofile
-memmap DataSource fromregex dump ctypeslib lib testing f2py os sys io
+DataSource cr_frame ctypes ctypeslib dump dumps errstate f2py f_back f_globals
+f_locals format format_map frombuffer fromfile fromiter fromregex fromstring
+genfromtxt gi_frame info lib load loads loadtxt memmap random save savetxt savez
+savez_compressed seterr seterrcall show_config stride_tricks tb_frame testing
+tobytes tofile
 """.split())
+
+# Not in RULES.md at all: the black box refuses these statements.
+BANNED_CONSTRUCTS = tuple(
+    getattr(ast, name) for name in (
+        "AsyncFunctionDef", "AsyncFor", "AsyncWith", "Await", "With", "Match",
+        "TypeAlias", "TryStar")
+    if hasattr(ast, name))
 
 
 class Rejected(Exception):
@@ -69,7 +86,8 @@ class Rejected(Exception):
 # ----------------------------------------------------------------------------------
 
 def is_free_statement(node):
-    """A statement that consists only of a string (a docstring, or any bare string)."""
+    """A statement that consists only of a string: a docstring or any bare string.
+    READING: anywhere in the file, not only in docstring position."""
     return (isinstance(node, ast.Expr)
             and isinstance(node.value, ast.Constant)
             and isinstance(node.value.value, str))
@@ -90,15 +108,11 @@ def constant_bits(node, source):
     if isinstance(v, float):
         return float_literal_bits(ast.get_source_segment(source, node))
     if isinstance(v, str):
-        # READING: "bytes" of a string = length of its UTF-8 encoding.
+        # READING: "bytes" of a string = length of the UTF-8 encoding of its value.
         return 8 * len(v.encode("utf-8")) + 8
-    if isinstance(v, bytes):
-        # READING: a bytes literal is charged like a string.
-        return 8 * len(v) + 8
-    if isinstance(v, complex):
-        # READING: an imaginary literal is charged like the float written before the j.
-        return float_literal_bits(ast.get_source_segment(source, node).rstrip("jJ"))
-    raise Rejected("constant of unsupported type %s" % type(v).__name__)
+    # READING: RULES.md prices no other constant.  First reading: charge bytes like
+    # strings and imaginary literals like floats.  The black box refuses both.
+    raise Rejected("constant type not allowed: %s" % type(v).__name__)
 
 
 def identifier_uses(node):
@@ -135,9 +149,10 @@ def walk_charged(tree):
         stack.extend(ast.iter_child_nodes(node))
 
 
-def program_cost(source):
+def program_cost(source, tree=None):
     """Return (program_bits, breakdown dict)."""
-    tree = ast.parse(source)
+    if tree is None:
+        tree = ast.parse(source)
     n_nodes = 0
     uses = []
     const = 0
@@ -147,7 +162,9 @@ def program_cost(source):
         if isinstance(node, ast.Constant):
             const += constant_bits(node, source)
     distinct = len(set(uses))
-    per_use = (distinct - 1).bit_length() if distinct else 0   # ceil(log2 V), exactly
+    # READING: ceil(log2 V) is 0 when V = 1.  The black box charges at least 1 bit
+    # per use, i.e. max(1, ceil(log2 V)); the two differ only for one-identifier files.
+    per_use = max(1, (distinct - 1).bit_length()) if distinct else 0
     bits = NODE_BITS * n_nodes + per_use * len(uses) + const
     return bits, {"nodes": n_nodes, "identifier_uses": len(uses),
                   "distinct_identifiers": distinct, "bits_per_use": per_use,
@@ -158,30 +175,31 @@ def program_cost(source):
 # what is not allowed (static part)
 # ----------------------------------------------------------------------------------
 
-def check_allowed(source):
-    tree = ast.parse(source)
+def check_allowed(tree):
     for node in ast.walk(tree):
+        if isinstance(node, BANNED_CONSTRUCTS):
+            raise Rejected("construct not allowed: %s" % type(node).__name__)
         if isinstance(node, ast.Import):
             for a in node.names:
-                # READING: only the two modules themselves, not dotted submodules.
                 if a.name not in ALLOWED_MODULES:
-                    raise Rejected("import of %r is not allowed" % a.name)
+                    raise Rejected("import not allowed: %s" % a.name)
         elif isinstance(node, ast.ImportFrom):
             if node.level or node.module not in ALLOWED_MODULES:
-                raise Rejected("import from %r is not allowed" % node.module)
-        # READING: "names or attributes that start with _" covers every identifier
-        # use, not only Name and Attribute nodes.
-        for ident in identifier_uses(node):
-            for part in ident.split("."):
-                if part.startswith("_"):
-                    raise Rejected("identifier %r starts with an underscore" % ident)
-                if part in BANNED_IDENTIFIERS:
-                    raise Rejected("use of %r is not allowed" % ident)
-        if isinstance(node, ast.Attribute) and node.attr in BANNED_ATTRIBUTES:
-            raise Rejected("attribute %r is not allowed" % node.attr)
-        if isinstance(node, ast.alias):
-            if node.name in BANNED_ATTRIBUTES:
-                raise Rejected("import of %r is not allowed" % node.name)
+                raise Rejected("import not allowed: %s" % node.module)
+            for a in node.names:
+                # "from numpy import load" is the attribute numpy.load by another road.
+                if a.name == "*" or a.name.startswith("_") or a.name in BANNED_ATTRIBUTES:
+                    raise Rejected("import not allowed: %s" % a.name)
+        elif isinstance(node, ast.Name):
+            # READING: "names ... that start with _".  First reading: every identifier
+            # use (names, arguments, definitions, keywords, aliases) with one leading
+            # underscore.  The black box refuses only Name nodes, and only those that
+            # start with two underscores or are on its list.
+            if node.id.startswith("__") or node.id in BANNED_NAMES:
+                raise Rejected("name not allowed: %s" % node.id)
+        elif isinstance(node, ast.Attribute):
+            if node.attr.startswith("_") or node.attr in BANNED_ATTRIBUTES:
+                raise Rejected("attribute not allowed: %s" % node.attr)
 
 
 # ----------------------------------------------------------------------------------
@@ -190,7 +208,7 @@ def check_allowed(source):
 
 def restricted_import(name, globals=None, locals=None, fromlist=(), level=0):
     if level != 0 or name not in ALLOWED_MODULES:
-        raise ImportError("import of %r is not allowed" % name)
+        raise ImportError("import not allowed: %s" % name)
     return __import__(name, globals, locals, fromlist, level)
 
 
@@ -205,67 +223,62 @@ def make_builtins():
     return table
 
 
-def load_model(source, path):
-    namespace = {"__builtins__": make_builtins(), "__name__": "model"}
-    exec(compile(source, path, "exec"), namespace)
-    if not callable(namespace.get("predict")):
-        raise Rejected("the file does not define predict(Z, N, sigma, known)")
-    return namespace
+# A tripwire that goes beyond the black box: note file, process and network events
+# raised while the submission runs.  They are reported in "audit_flags", not refused,
+# so the two scorers cannot disagree because of it.
+AUDIT = {"on": False, "flags": []}
+_SAFE_PREFIXES = tuple(sorted({os.path.realpath(p) for p in
+                               (sys.prefix, sys.base_prefix, sys.exec_prefix) if p}))
+_WATCHED = ("os.system", "os.exec", "os.posix_spawn", "os.spawn", "os.fork",
+            "subprocess.Popen", "socket.connect", "socket.bind", "socket.getaddrinfo",
+            "ctypes.dlopen", "sys._getframe")
 
 
-def as_real(value, what):
-    if isinstance(value, bool) or isinstance(value, (str, bytes, complex)):
-        raise Rejected("%s must be a real number, got %r" % (what, value))
-    try:
-        number = float(value)
-    except (TypeError, ValueError):
-        raise Rejected("%s must be a real number, got %r" % (what, value))
-    if not math.isfinite(number):
-        raise Rejected("%s must be finite, got %r" % (what, value))
-    return number
-
-
-def is_scalar(value):
-    if isinstance(value, (list, tuple, str, bytes, dict, set, frozenset)):
-        return False
-    try:
-        float(value)
-    except (TypeError, ValueError):
-        return False
-    return True
+def _audit(event, args):
+    if not AUDIT["on"] or len(AUDIT["flags"]) >= 20:
+        return
+    if event in ("open", "os.listdir", "os.scandir"):
+        # Reading inside the Python installation is what a lazy import does; pass it.
+        target = args[0] if args else None
+        if isinstance(target, (str, bytes, os.PathLike)):
+            real = os.path.realpath(os.fsdecode(target))
+            if real.startswith(_SAFE_PREFIXES):
+                return
+        AUDIT["flags"].append("%s %r" % (event, target))
+    elif event in _WATCHED:
+        AUDIT["flags"].append(event)
 
 
 def parse_prediction(result):
     """Return (mu, [(w, s), ...]) with weights that sum to one."""
     if not isinstance(result, (tuple, list)) or len(result) != 2:
         raise Rejected("predict must return (mu, s) or (mu, [(w, s), ...])")
-    mu = as_real(result[0], "mu")
+    # READING: which types count as numbers.  First reading: real numbers only (no
+    # bool, no str).  The black box converts with float(), so True and '2e4' pass.
+    mu = float(result[0])
+    if not math.isfinite(mu):
+        raise Rejected("mu is not finite")
     spread = result[1]
-    if is_scalar(spread):
-        pairs = [(1.0, spread)]
+    # READING: how a mixture is told from a single width.  First reading: anything
+    # that is not a number is iterated.  The black box treats exactly list and tuple
+    # as a mixture and passes everything else to float().
+    if isinstance(spread, (list, tuple)):
+        comps = []
+        for pair in spread:
+            w, s = pair
+            comps.append((float(w), float(s)))
     else:
-        try:
-            pairs = [tuple(p) for p in spread]
-        except TypeError:
-            raise Rejected("the second item must be a number or a list of (w, s)")
-    if not 1 <= len(pairs) <= MAX_COMPONENTS:
-        raise Rejected("a mixture needs 1 to %d components" % MAX_COMPONENTS)
-    comps = []
-    for pair in pairs:
-        if len(pair) != 2:
-            raise Rejected("each mixture component must be a pair (w, s)")
-        w = as_real(pair[0], "weight")
-        s = as_real(pair[1], "s")
-        # READING: weights are non-negative; widths are non-negative.
-        if w < 0:
-            raise Rejected("negative weight %r" % w)
-        if s < 0:
-            raise Rejected("negative width %r" % s)
-        comps.append((w, s))
-    total = math.fsum(w for w, _ in comps)
-    if not total > 0:
-        raise Rejected("weights sum to zero")
-    # READING: weights are normalised so that q is a probability density.
+        comps = [(1.0, float(spread))]
+    if not 1 <= len(comps) <= MAX_COMPONENTS:
+        raise Rejected("1 to %d mixture components" % MAX_COMPONENTS)
+    for w, s in comps:
+        # READING: RULES.md sets no conditions.  First reading: w >= 0 and s >= 0.
+        # The black box wants w > 0 (a zero weight is refused) and s >= 0, finite.
+        if not (math.isfinite(w) and math.isfinite(s) and w > 0.0 and s >= 0.0):
+            raise Rejected("weights must be > 0 and scales >= 0, all finite")
+    # READING: RULES.md writes q = sum_k w_k Normal(...) and does not say that the
+    # weights must sum to one.  Both scorers divide the weights by their sum.
+    total = sum(w for w, _ in comps)
     return mu, [(w / total, s) for w, s in comps]
 
 
@@ -274,16 +287,16 @@ LN2 = math.log(2.0)
 
 
 def nuclide_bits(x, sigma, mu, comps):
-    """-log2(q(x) * sigma), q = sum_k w_k Normal(mu, s_k^2 + sigma^2), in log space."""
+    """-log2(q(x) * sigma), q = sum_k w_k Normal(mu, s_k^2 + sigma^2), in log space.
+    READING: the formula in RULES.md underflows to q = 0 for a far-off prediction;
+    both scorers work with logarithms, so such a prediction costs a finite number."""
     terms = []
     for w, s in comps:
-        if w == 0.0:
-            continue
         var = s * s + sigma * sigma
         terms.append(math.log(w) - 0.5 * (LOG_2PI + math.log(var))
                      - (x - mu) ** 2 / (2.0 * var))
     top = max(terms)
-    log_q = top + math.log(math.fsum(math.exp(t - top) for t in terms))
+    log_q = top + math.log(sum(math.exp(t - top) for t in terms))
     return -(log_q + math.log(sigma)) / LN2
 
 
@@ -298,43 +311,58 @@ def read_table(path=DATA):
             if not line:
                 continue
             z, n, a, mass, sig = line.split(",")
-            rows.append((int(z), int(n), float(mass), float(sig), mass, sig))
+            rows.append((int(z), int(n), float(mass), float(sig)))
     return rows
 
 
 def decode_order(namespace, nuclides):
     n = len(nuclides)
-    order = namespace.get("order")
-    if order is None:
+    if "order" not in namespace:
         return list(range(n))
-    if not callable(order):
-        raise Rejected("order is defined but is not a function")
-    returned = order([tuple(t) for t in nuclides])
-    try:
-        raw = list(returned)
-    except TypeError:
-        raise Rejected("order must return a sequence of indices")
-    perm = []
-    for item in raw:
-        if isinstance(item, (bool, float, str, bytes)):
-            raise Rejected("order returned a non-integer index %r" % (item,))
-        try:
-            perm.append(item.__index__())
-        except (AttributeError, TypeError):
-            raise Rejected("order returned a non-integer index %r" % (item,))
+    # READING: "returns a permutation of the indices".  First reading: a sequence of
+    # integers.  The black box applies int() to each item, so 3.0, 3.7 and '3' all
+    # mean index 3.
+    perm = [int(i) for i in namespace["order"]([tuple(t) for t in nuclides])]
     if sorted(perm) != list(range(n)):
-        raise Rejected("order did not return a permutation of range(%d)" % n)
+        raise Rejected("order() must return a permutation of range(n)")
     return perm
+
+
+def run_model(source, path, table):
+    """Load the submission and decode the table.  Returns (perm, mus, bits)."""
+    nuclides = [(z, n, sig) for z, n, _, sig in table]
+    namespace = {"__builtins__": make_builtins(), "__name__": "model"}
+    exec(compile(source, path, "exec"), namespace)
+    if "predict" not in namespace:
+        raise Rejected("model must define predict(Z, N, sigma, known)")
+    perm = decode_order(namespace, nuclides)
+    known = {}
+    view = types.MappingProxyType(known)      # READING: "read-only dict"
+    mus, bits = {}, {}
+    for i in perm:
+        z, n, x, sigma = table[i]
+        # READING: "predict is called once per nuclide".  First reading: the function
+        # found after loading is the one called throughout.  The black box looks the
+        # name up again for every call, so a file that rebinds predict changes model.
+        mu, comps = parse_prediction(namespace["predict"](z, n, sigma, view))
+        b = nuclide_bits(x, sigma, mu, comps)
+        if not math.isfinite(b):
+            raise Rejected("non-finite code length at Z=%d N=%d" % (z, n))
+        mus[i], bits[i] = mu, b
+        known[(z, n)] = x
+    return perm, mus, bits
 
 
 def score(path, detail=None):
     with open(path, encoding="utf-8") as handle:
         source = handle.read()
-    program_bits, breakdown = program_cost(source)
-    check_allowed(source)
-
+    tree = ast.parse(source)
+    check_allowed(tree)
+    program_bits, breakdown = program_cost(source, tree)
     table = read_table()
-    nuclides = [(z, n, sig) for z, n, _, sig, _, _ in table]
+
+    import numpy
+    import numpy.linalg        # loaded now, so that the submission's import opens no file
 
     def out_of_time(signum, frame):
         raise Rejected("the run did not finish within %d seconds" % TIME_LIMIT_S)
@@ -342,26 +370,18 @@ def score(path, detail=None):
     signal.signal(signal.SIGALRM, out_of_time)
     signal.alarm(TIME_LIMIT_S)
     started = time.time()
+    AUDIT["on"] = True
     try:
-        namespace = load_model(source, path)
-        perm = decode_order(namespace, nuclides)
-        predict = namespace["predict"]
-        known = {}
-        view = types.MappingProxyType(known)      # READING: "read-only dict"
-        bits = [None] * len(table)
-        mus = [None] * len(table)
-        for i in perm:
-            z, n, x, sigma, _, _ = table[i]
-            mu, comps = parse_prediction(predict(z, n, sigma, view))
-            bits[i] = nuclide_bits(x, sigma, mu, comps)
-            mus[i] = mu
-            known[(z, n)] = x
+        perm, mus, bits = run_model(source, path, table)
     finally:
+        AUDIT["on"] = False
         signal.alarm(0)
     seconds = time.time() - started
 
-    data_bits = math.fsum(bits)
-    errors = sorted(abs(row[2] - mu) for row, mu in zip(table, mus))
+    data_bits = 0.0
+    for i in perm:                       # same running sum as the black box
+        data_bits += bits[i]
+    errors = sorted(abs(table[i][2] - mus[i]) for i in perm)
     count = len(errors)
     median = (errors[count // 2] if count % 2
               else 0.5 * (errors[count // 2 - 1] + errors[count // 2]))
@@ -370,12 +390,17 @@ def score(path, detail=None):
     if detail:
         with open(detail, "w", encoding="ascii") as handle:
             handle.write("Z,N,mass_excess_keV,sigma_keV,mu_keV,bits\n")
-            for row, mu, b in zip(table, mus, bits):
-                handle.write("%d,%d,%r,%r,%r,%r\n" % (row[0], row[1], row[2], row[3], mu, b))
+            for i in perm:               # decode order, as the black box writes it
+                z, n, x, sigma = table[i]
+                handle.write("%d,%d,%r,%r,%r,%r\n" % (z, n, x, sigma, mus[i], bits[i]))
 
+    try:
+        shown = os.path.relpath(os.path.abspath(path), ROOT)
+    except ValueError:
+        shown = path
     return {
         "rules": "1",
-        "model": path,
+        "model": shown,
         "n": count,
         "program_bits": program_bits,
         "data_bits": round(data_bits, 1),
@@ -386,6 +411,7 @@ def score(path, detail=None):
         "seconds": round(seconds, 1),
         "data_bits_unrounded": data_bits,
         "program_breakdown": breakdown,
+        "audit_flags": list(AUDIT["flags"]),
     }
 
 
@@ -394,13 +420,18 @@ def main(argv=None):
     parser.add_argument("model")
     parser.add_argument("--detail", metavar="OUT.csv", default=None)
     args = parser.parse_args(argv)
+    sys.addaudithook(_audit)
     try:
         result = score(args.model, args.detail)
     except Rejected as problem:
-        print(json.dumps({"rules": "1", "model": args.model, "error": str(problem)}))
-        return 1
+        result = {"model": args.model, "error": "rule: %s" % problem}
+    except Exception as problem:         # an error raised by the submission itself
+        result = {"model": args.model,
+                  "error": "%s: %s" % (type(problem).__name__, problem)}
+    if "error" in result and AUDIT["flags"]:
+        result["audit_flags"] = list(AUDIT["flags"])
     print(json.dumps(result))
-    return 0
+    return 1 if "error" in result else 0
 
 
 if __name__ == "__main__":
