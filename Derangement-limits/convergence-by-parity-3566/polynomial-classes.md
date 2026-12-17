@@ -1,0 +1,48 @@
+# A classification of derangement-ratio convergence in polynomial permutation classes
+
+Author-frozen proof candidate v1, December 17, 2026; independent audit still required. No priority claim.
+
+**Theorem.** Let C be an infinite permutation class with polynomially bounded enumeration. There are effectively computable rational numbers L_0,L_1 in [0,1] such that, writing e=n mod 2,
+    
+    |{p in C_n : p has no fixed point}| / |C_n| = L_e + O_C(1/n).
+
+Thus the set of accumulation values has at most two elements, and C has a limiting derangement fraction exactly when the two rational numbers coincide. The algorithm below takes any finite signed peg description and computes both limits exactly. This addresses the published Vatter Question 4.3 on the entire polynomial-growth regime, not on all classes. Separately, the exact derangement counts are eventually quasipolynomial, with no assertion here that all lower-order terms have period dividing two.
+
+## Unique templates and exact fixed-point conditions
+
+Use Theorem 1.4 and §2.4 of Cheyne Homberger and Vincent Vatter, *On the effective and automatic enumeration of polynomial permutation classes*, JSC 76 (2016), https://arxiv.org/pdf/1308.4946. They give a bijection of C with a disjoint union of finitely many signed peg fillings over coordinatewise convex sets of positive integer vectors. Every such set is the difference of two coordinatewise downsets; these have finite obstruction vectors. Membership is therefore Boolean in finitely many tests m_i >= a. Take the cuts of each coordinate at all thresholds used in its tests. On each resulting product of integer intervals the Boolean answer is constant, and every coordinate interval is either finite or a final ray. Break finite intervals into individual values. The resulting disjoint templates have a fixed peg p, some coordinates m_i fixed, and k free coordinates with m_i >= b_i. A dotted coordinate is fixed with m_i=1. Finite templates with k=0 do not matter asymptotically. This splitting is effective from the finite obstruction data. If the input is a finite signed peg-grid union, apply the constructive Homberger–Vatter step first.
+
+Write X_i = sum_{j<i} m_j and Y_i = sum_{p(j)<p(i)} m_j. The i-th block occupies positions X_i+1 through X_i+m_i with values Y_i+1 through Y_i+m_i. In an increasing (or dotted) block the entry in position X_i+t has value Y_i+t, so the block has a fixed point iff D_i=Y_i-X_i=0. In a decreasing block the value is Y_i+m_i+1-t: solving for an integer t in [1,m_i] gives a fixed point iff
+
+    m_i-1+D_i >= 0,   m_i-1-D_i >= 0,   D_i+m_i+1 = 0 (mod 2).
+
+These formulas include fixed-length blocks, boundary equalities, and the midpoint of a single decreasing block. Crucially, only the modulus 2 appears in the exact affine tests, even though counting on their boundaries can create additional lower-order periods.
+
+## Explicit algorithm for the leading limits
+
+For a template with k>0 free lengths x=(x_1,...,x_k), let c be the sum of the fixed lengths, N=n-c, and Delta={u in R^k_{>=0}: sum u_j=1}. Use (k-1)-volume in coordinates u_1,...,u_{k-1}; Vol(Delta)=1/(k-1)!. Let mu be its normalized measure; for k=1 use a point mass at u=1.
+
+For a parity vector r in {0,1}^k with sum r_j=e-c mod 2, evaluate congruences in the fixed-point tests using r and the fixed constants. Evaluate each affine inequality a dot x+d >=0 by the sign of a dot u at u in Delta if a is nonzero, and by d if a=0. Evaluate each affine equality a dot x+d=0 as false almost everywhere for a nonzero, and exactly by d if a=0. When a is a nonzero constant multiple of the all-ones vector, it has strict nonzero constant sign on Delta; hence calling the equality false and the inequality sign exact eventually causes no difficulty. On the zero set of any other nonzero form one may assign either answer, a null set for k>=2. Let P(T,r) be the measurable union of full-dimensional chambers on which no block is fixed according to these rules. For k=1 the rule contains no nontrivial zero case: nonzero a is never zero at u=1.
+
+Define q(T,e) as the arithmetic mean of mu(P(T,r)) over the 2^(k-1) compatible r. It is rational and computable by intersecting rational halfspaces in Delta, triangulating the resulting rational polytopes and computing determinant volumes. Every interval ray lower bound, as well as the constants c and d, remains in the exact finite counting. Lower bounds do not change the leading volumes. Fixed lengths need not be suppressed in affine equality degeneracies or congruence tests.
+
+Let K be the greatest k among nonempty templates, and t the number with k=K. There is at least one such template and K>=1 because C is infinite. The promised exact criterion is
+
+    L_e = (1/t) sum_{T : k(T)=K} q(T,e).
+
+## Error and completeness of the reduction
+
+Fix T and r and first assume k>=2. Solutions x>=b with sum x=N and x=r mod 2 project in the first k-1 coordinates to one translate of 2 Z^(k-1). The last coordinate's parity is then automatic since r was selected compatible with N. Dividing coordinates by N gives mesh h=2/N in the first k-1 independent coordinates. Free lower bounds remove only O(1)-width strips in original coordinates along simplex faces. Replacing an exact affine test with its chamber rule only disagrees when |a dot x|<=|d| for a not zero; after division by N this is a strip of width O(1/N) on Delta whenever the restriction has nonzero slope. Test equalities and exact boundaries are covered by the same strip. If the restriction is constant and nonzero, there is no disagreement for large N. If all coefficients vanish, the test was retained exactly. For each fixed finite set of strips and for simplex faces, the number of relevant grid cells or grid points is O(N^(k-2)): in the projected bounded domain each hyperplane slab of O(h) thickness has O(h) volume after enlarging by the grid-cell diameter, and the disjoint grid cells have volume h^(k-1). This argument also bounds the discrepancy between chamber volume times h^(-(k-1)) and its point count, including cells straddling the boundary. Hence the derangements contributed by this residue are
+
+    N^(k-1) Vol(P(T,r)) / 2^(k-1) + O_T(N^(k-2)).
+
+Summing compatible residues and using N=n-c yields n^(k-1)q(T,e)/(k-1)! + O_T(n^(k-2)). The analogous formula for all fillings has q=1 (also immediate by stars and bars, with the same leading coefficient for each template of a given k). For k=1 there is exactly one length eventually, the compatible parity is forced, and all nonconstant tests are decided by their leading slope eventually; thus the predicted ratio for this template is exact on each parity for all sufficiently large n. When K>=2 lower-k templates contribute O(n^(K-2)), so division by the positive denominator leading coefficient proves the formula and the error. When K=1 all finite templates disappear eventually and each ray is solved exactly, proving the assertion in that case too.
+
+For the optional exact quasipolynomial statement: in each template, constraints x>=b, sum x=n-c, and the Boolean combinations of the above affine inequalities/equalities/congruences are Presburger-definable. Fibers are finite since all lengths are positive. Apply Theorem 1.10 of Kevin Woods, *Presburger arithmetic, rational generating functions, and quasi-polynomials*, JSL 80 (2015), https://arxiv.org/abs/1211.0020. It yields piecewise quasipolynomial counting, hence eventual quasipolynomial in the one-dimensional parameter n. Do not infer exact period two. The elementary argument above proves the stronger restriction on leading periods directly, independent of the Woods theorem.
+
+## Scope and tests
+
+* For the class of layered permutations with at most K decreasing direct-sum blocks, every n>=1 permutation corresponds uniquely to its list of positive block sizes (decreasing blocks are sum indecomposable). Almost all length-n members have K layers. Derangement iff all block sizes are even. Thus L_0=2^(1-K), L_1=0 in each polynomial degree K-1: the distinction between the two limits is genuinely needed even at arbitrarily large polynomial degree. For K=1 this recovers the decreasing witness already printed in Vatter's survey.
+* For the skew sum of two monotone blocks, increasing left and decreasing right, take positive lengths a,b as dominant; lengths zero add only O(1), and for a>=2, b>=1 the inflation is unique because a is the maximal increasing prefix (for a=1 it still is the maximal increasing prefix). The left shifts up by b and has no fixed point. The right has one iff b>=a+1 and b-a is odd, which here is iff b>=a+1 and n is odd. The limits are L_0=1,L_1=1/2. Boundary lengths do not affect the count asymptotically.
+* Published survey for the target: Vincent Vatter, *An assortment of problems in permutation patterns*, DMTCS, https://dmtcs.episciences.org/en/articles/17543/download#page=18, Question 4.3. This is a convergence classification rather than the adjacent attainable-values question. The repo's internal audit 3565 handles the latter and is not a dependency of this proof.
+* Initial literature checks: searched for polynomial permutation classes with derangement quasipolynomials, peg-permutation fixed-point asymptotics, and derangement parity limits. Direct foundational prior art was the Homberger–Vatter peg decomposition and general Presburger counting, not a statement of these computed parity limits. This does not establish priority; the recent paper *On first-order limiting probabilities for small permutation classes* (https://arxiv.org/pdf/2610.34328) concerns the theory of two orders, with no derangement or fixed-point result located in its text.
