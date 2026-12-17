@@ -1,0 +1,1 @@
+Dimension-dependent uniform endpoint thresholds for all equal-volume ellipsoids, including near-round and unbounded eccentricity. Audited exact proof. No numeric threshold or overlap with the central band claimed.
