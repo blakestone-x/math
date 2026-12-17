@@ -1,0 +1,1 @@
+Two full independent audits of the hereditary strict-deletion theorem, all constant strict three-label metrics, and the separate all-metric one-dimensional model. This is high-scale sufficiency, not a weighted converse.
