@@ -21,9 +21,17 @@ error bars.  Runs unchanged on any model the checker accepts.
                make it many times larger than the interval that holds 68%.)
    steps       min |dZ| + |dN| to a measured nuclide.
    z           (prediction - estimate) / sqrt(spread^2 + estimate_sigma^2).
-   normal context   the number of measured nuclides with |dZ| <= 2 and |dN| <= 2 is at
-               least the 10th percentile of the number of already-decoded nuclides the
-               model had in that window during the replay.
+   window      the 24 neighbours with |dZ| <= 2 and |dN| <= 2.
+   usual cells the window cells that were already decoded in at least half of the
+               model's own replay predictions (for table order: the 12 backward ones).
+   normal context   the number of measured nuclides on the usual cells is at least the
+               10th percentile of what the model had on them during the replay.
+   populated   the same test on all 24 cells, whatever their direction.
+4. A second answer per nuclide, the fresh-state query: predict() is asked during the
+   replay, right after the last measured nuclide of the window was decoded (if the
+   window is empty: after the nearest measured nuclide).  The model then knows the
+   same window, and its running state is the one it had in that region of the chart
+   rather than the one left by the end of the table.
 """
 import csv
 import json
@@ -40,7 +48,7 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "checker"))
-from check import load_model, load_data, _components, point, static_check  # noqa: E402
+from check import load_model, load_data, _components, point, static_check, bits_for  # noqa: E402
 
 ND = statistics.NormalDist()
 P1 = ND.cdf(1.0)
@@ -136,14 +144,21 @@ def ask(mod, z, n, sg, view):
     return [tuple(c) for c in res]
 
 
-def calib_table(recs):
-    """recs: (A, pit, normal score, |x-mean|/sd, own coverage at 1,2,3 sd)."""
-    groups = [("all", lambda a: True), ("light A<40", lambda a: a < 40),
-              ("medium 40<=A<150", lambda a: 40 <= a < 150), ("heavy A>=150", lambda a: a >= 150)]
+def calib_table(recs, ctx, threshold):
+    """recs: (A, pit, normal score, |x-mean|/sd, own coverage at 1,2,3 sd); ctx: number of
+    usual cells already decoded when the nuclide was predicted."""
+    recs = [r + (c,) for r, c in zip(recs, ctx)]
+    groups = [("all", lambda r: True), ("light A<40", lambda r: r[0] < 40),
+              ("medium 40<=A<150", lambda r: 40 <= r[0] < 150),
+              ("heavy A>=150", lambda r: r[0] >= 150),
+              ("normal context", lambda r: r[5] >= threshold),
+              ("thin context", lambda r: r[5] < threshold)]
     out = []
     for label, keep in groups:
-        g = [r for r in recs if keep(r[0])]
+        g = [r for r in recs if keep(r)]
         k = len(g)
+        if not k:
+            continue
         row = {"group": label, "n": k,
                "deciles": [sum(1 for r in g if min(9, int(r[1] * 10)) == d) for d in range(10)]}
         for j, lev in enumerate((1, 2, 3)):
@@ -195,46 +210,66 @@ def main(argv):
     if sorted(perm) != list(range(n)):
         raise SystemExit("order() must return a permutation of range(n)")
 
+    # ---- nuclides outside the table, and when to ask the fresh-state query
+    est = []
+    with open(est_path, newline="") as fh:
+        for r in csv.DictReader(fh):
+            est.append((int(r["Z"]), int(r["N"]), float(r["mass_excess_keV"]), float(r["sigma_keV"])))
+    sig = {(z, nn): sg for z, nn, _, sg in rows}
+    pos = {(rows[i][0], rows[i][1]): t for t, i in enumerate(perm)}
+    query, trigger = {}, {}
+    for z, nn, e, es in est:
+        if (z, nn) in sig:
+            raise SystemExit("estimated.csv holds a measured nuclide: Z=%d N=%d" % (z, nn))
+        dist = {k: abs(k[0] - z) + abs(k[1] - nn) for k in sig}
+        steps = min(dist.values())
+        near = [k for k, d in dist.items() if d == steps]
+        inwin = [(z + dz, nn + dn) for dz, dn in WINDOW if (z + dz, nn + dn) in sig]
+        query[(z, nn)] = (steps, statistics.median(sig[k] for k in near))
+        trigger.setdefault(max(pos[k] for k in (inwin or near)), []).append((z, nn))
+
     # ---- replay of the measured table, with the PIT of every measured value
     known = {}
     view = types.MappingProxyType(known)
-    recs, counts, abserr = [], [], []
-    for i in perm:
+    recs, masks, abserr, fresh, dbits = [], [], [], {}, 0.0
+    for t, i in enumerate(perm):
         z, nn, x, sg = rows[i]
         comps = _components(mod.predict(z, nn, sg, view))
         m, sd = moments(comps, sg)
         lo, hi = tails(x, comps, sg)
         own = [tails(m + k * sd, comps, sg)[0] - tails(m - k * sd, comps, sg)[0] for k in (1, 2, 3)]
         recs.append((z + nn, lo, normal_score(lo, hi), abs(x - m) / sd, own))
-        counts.append(sum((z + dz, nn + dn) in known for dz, dn in WINDOW))
+        masks.append([(z + dz, nn + dn) in known for dz, dn in WINDOW])
         abserr.append(abs(x - m))
+        dbits += bits_for(x, sg, comps)
         known[(z, nn)] = x
+        for q in trigger.get(t, ()):
+            fresh[q] = ask(mod, q[0], q[1], query[q][1], view)
     t_replay = time.time() - t0
-    threshold = pct(counts, 0.10)
-    calib = calib_table(recs)
+    usual = [j for j in range(len(WINDOW)) if 2 * sum(mk[j] for mk in masks) >= n]
+    ctx = [sum(mk[j] for j in usual) for mk in masks]
+    threshold = pct(ctx, 0.10)
+    threshold_all = pct([sum(mk) for mk in masks], 0.10)
+    calib = calib_table(recs, ctx, threshold)
 
     # ---- queries outside the table, each in its own child process
-    est = []
-    with open(est_path, newline="") as fh:
-        for r in csv.DictReader(fh):
-            est.append((int(r["Z"]), int(r["N"]), float(r["mass_excess_keV"]), float(r["sigma_keV"])))
-    sig = {(z, nn): sg for z, nn, _, sg in rows}
     out = []
     for z, nn, e, es in est:
-        if (z, nn) in known:
-            raise SystemExit("estimated.csv holds a measured nuclide: Z=%d N=%d" % (z, nn))
-        dist = {k: abs(k[0] - z) + abs(k[1] - nn) for k in known}
-        steps = min(dist.values())
-        sg = statistics.median(sig[k] for k, d in dist.items() if d == steps)
+        steps, sg = query[(z, nn)]
         comps = ask(mod, z, nn, sg, view)
         m, sd = moments(comps)
         h = half68(comps)
         lo, hi = tails(e, comps, es)
-        cnt = sum((z + dz, nn + dn) in known for dz, dn in WINDOW)
+        cells = [(z + dz, nn + dn) in known for dz, dn in WINDOW]
+        cnt = sum(cells[j] for j in usual)
+        fm, fh_ = moments(fresh[(z, nn)])[0], half68(fresh[(z, nn)])
         out.append({"Z": z, "N": nn, "A": z + nn, "pred": m, "spread": h, "sd": sd, "est": e,
                     "esig": es, "steps": steps, "diff": m - e,
                     "z": (m - e) / math.sqrt(h * h + es * es),
-                    "z_pit": -normal_score(lo, hi), "count": cnt,
+                    "z_pit": -normal_score(lo, hi), "count": cnt, "count_all": sum(cells),
+                    "fresh_pred": fm, "fresh_spread": fh_,
+                    "fresh_z": (fm - e) / math.sqrt(fh_ * fh_ + es * es),
+                    "populated": int(sum(cells) >= threshold_all),
                     "normal": int(cnt >= threshold), "side": "n-rich" if any(
                         k[0] == z and k[1] < nn for k in known) and not any(
                         k[0] == z and k[1] > nn for k in known) else "p-rich" if any(
@@ -256,13 +291,18 @@ def main(argv):
             w = csv.writer(fh)
             w.writerow(["nuclide", "Z", "N", "A", "prediction_keV", "spread_keV",
                         "mixture_sd_keV", "estimate_keV", "estimate_sigma_keV",
-                        "steps_from_measured", "neighbours_in_window", "normal_context",
-                        "side", "z", "z_from_pit", "sigma_passed_keV", "components"])
+                        "steps_from_measured", "usual_cells_measured", "window_measured",
+                        "normal_context", "populated", "side", "z", "z_from_pit",
+                        "fresh_prediction_keV", "fresh_spread_keV", "fresh_z",
+                        "sigma_passed_keV", "components"])
             for r in out:
                 w.writerow([name(r["Z"], r["N"]), r["Z"], r["N"], r["A"], "%.1f" % r["pred"],
                             "%.1f" % r["spread"], "%.1f" % r["sd"], "%g" % r["est"],
-                            "%g" % r["esig"], r["steps"], r["count"], r["normal"], r["side"],
-                            "%.3f" % r["z"], "%.3f" % r["z_pit"], "%g" % r["sigma_passed"],
+                            "%g" % r["esig"], r["steps"], r["count"], r["count_all"],
+                            r["normal"], r["populated"], r["side"],
+                            "%.3f" % r["z"], "%.3f" % r["z_pit"], "%.1f" % r["fresh_pred"],
+                            "%.1f" % r["fresh_spread"], "%.3f" % r["fresh_z"],
+                            "%g" % r["sigma_passed"],
                             " ".join("%.4g:%.1f:%.1f" % c for c in r["components"])])
 
     by_steps = {}
@@ -275,9 +315,17 @@ def main(argv):
     summary = {
         "model": os.path.relpath(model_path), "n_measured": n, "n_unmeasured": len(out),
         "seconds": round(seconds, 1), "seconds_replay": round(t_replay, 1),
-        "median_abs_error_keV": statistics.median(abserr),
-        "window_count_threshold": threshold, "window_count_median_replay": pct(counts, 0.5),
+        "median_abs_error_keV": statistics.median(abserr), "data_bits": round(dbits, 1),
+        "usual_cells": [WINDOW[j] for j in usual], "usual_threshold": threshold,
+        "window_threshold": threshold_all,
         "calibration": calib, "all": zstats(out), "normal_context": zstats(norm),
+        "normal_context_fresh_state": zstats([dict(r, z=r["fresh_z"], diff=r["fresh_pred"] - r["est"],
+                                                   spread=r["fresh_spread"]) for r in norm]),
+        "populated": zstats([r for r in out if r["populated"]]),
+        "populated_fresh_state": zstats([dict(r, z=r["fresh_z"], diff=r["fresh_pred"] - r["est"],
+                                              spread=r["fresh_spread"]) for r in out if r["populated"]]),
+        "all_fresh_state": zstats([dict(r, z=r["fresh_z"], diff=r["fresh_pred"] - r["est"],
+                                        spread=r["fresh_spread"]) for r in out]),
         "normal_by_side": {s: zstats([r for r in norm if r["side"] == s])
                            for s in ("n-rich", "p-rich", "other")},
         "by_steps": by_steps,
@@ -292,8 +340,9 @@ def main(argv):
             json.dump(summary, fh, indent=1)
 
     # ---- plain-text summary
-    print("model %s: replay %.1f s, total %.1f s, median |error| on measured %.1f keV"
-          % (summary["model"], t_replay, seconds, summary["median_abs_error_keV"]))
+    print("model %s: replay %.1f s, total %.1f s, median |error| on measured %.1f keV, "
+          "data bits %.1f (must equal the checker's)"
+          % (summary["model"], t_replay, seconds, summary["median_abs_error_keV"], dbits))
     print("\nCalibration on the %d measured nuclides (PIT under mixture blurred by sigma)" % n)
     for c in calib:
         print("%-17s n=%4d deciles %s chi2=%.1f" % (c["group"], c["n"], " ".join(
@@ -304,8 +353,8 @@ def main(argv):
               % (tuple(100 * c[k] for k in ("central1", "central2", "central3", "sd1", "sd2",
                                             "sd3", "sd1_expected", "sd2_expected", "sd3_expected"))
                  + (c["rms_normal_score"],)))
-    print("\nNormal context: at least %d measured nuclides in the 5x5 window (replay median %d)"
-          % (threshold, summary["window_count_median_replay"]))
+    print("\nNormal context: at least %d measured nuclides on the %d usual cells %s; populated: "
+          "at least %d on all 24" % (threshold, len(usual), summary["usual_cells"], threshold_all))
     print("\nz = (prediction - estimate)/sqrt(spread^2 + sigma_est^2) for %d unmeasured nuclides"
           % len(out))
     hdr = "%-10s %4s %8s %7s %6s %6s %6s %9s %9s %8s %8s" % (
@@ -322,6 +371,10 @@ def main(argv):
             s["median_estimate_sigma_keV"])
     print(line("all", summary["all"]))
     print(line("normal", summary["normal_context"]))
+    print(line("nrm fresh", summary["normal_context_fresh_state"]))
+    print(line("populated", summary["populated"]))
+    print(line("pop fresh", summary["populated_fresh_state"]))
+    print(line("all fresh", summary["all_fresh_state"]))
     for s in ("n-rich", "p-rich", "other"):
         print(line("nrm " + s, summary["normal_by_side"][s]))
     for label in by_steps:

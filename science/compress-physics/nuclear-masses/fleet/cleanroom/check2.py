@@ -102,6 +102,13 @@ class Rejected(Exception):
     """The submission breaks a rule."""
 
 
+# A submission gets the real math module and can assign to its attributes
+# (math.pi = 1e-300, math.log = something).  Everything this scorer needs from math
+# after the submission has started is therefore bound here, once, beforehand.
+_log, _exp, _isfinite, _sqrt, _fsum = math.log, math.exp, math.isfinite, math.sqrt, math.fsum
+_MATH_BEFORE = dict(vars(math))
+
+
 # ----------------------------------------------------------------------------------
 # program_bits
 # ----------------------------------------------------------------------------------
@@ -331,16 +338,16 @@ def parse_prediction(result):
             comps = []
             for pair in spread:
                 # READING: "a list of pairs".  First reading: each pair is a tuple or
-                # list of two, as the third form demands of its items.
-                if not isinstance(pair, (tuple, list)) or len(pair) != 2:
-                    raise Rejected("every pair must be a tuple or list (w, s)")
-                comps.append((float(pair[0]), mu, float(pair[1])))
+                # list of two, as the third form demands of its items.  The first
+                # scorer unpacks any iterable of two ('19', a range, an array).
+                w, s = pair
+                comps.append((float(w), mu, float(s)))
         else:
             comps = [(1.0, mu, float(spread))]
     if not 1 <= len(comps) <= MAX_COMPONENTS:
         raise Rejected("1 to %d mixture components" % MAX_COMPONENTS)
     for w, mu, s in comps:
-        if not (math.isfinite(w) and math.isfinite(mu) and math.isfinite(s)):
+        if not (_isfinite(w) and _isfinite(mu) and _isfinite(s)):
             raise Rejected("every number must be finite")
         if not (w > 0.0 and s >= 0.0):
             raise Rejected("weights must be > 0 and scales >= 0")
@@ -357,11 +364,11 @@ def nuclide_bits(x, sigma, comps):
     terms = []
     for w, mu, s in comps:
         var = s * s + sigma * sigma
-        terms.append(math.log(w) - 0.5 * (LOG_2PI + math.log(var))
+        terms.append(_log(w) - 0.5 * (LOG_2PI + _log(var))
                      - (x - mu) ** 2 / (2.0 * var))
     top = max(terms)
-    log_q = top + math.log(sum(math.exp(t - top) for t in terms))
-    return -(log_q + math.log(sigma)) / LN2
+    log_q = top + _log(sum(_exp(t - top) for t in terms))
+    return -(log_q + _log(sigma)) / LN2
 
 
 def read_table(path=DATA):
@@ -405,7 +412,7 @@ def run_model(source, path, table):
         z, n, x, sigma = table[i]
         comps = parse_prediction(namespace["predict"](z, n, sigma, view))
         b = nuclide_bits(x, sigma, comps)
-        if not math.isfinite(b):
+        if not _isfinite(b):
             raise Rejected("non-finite code length at Z=%d N=%d" % (z, n))
         # READING: RULES.md does not say what the "mu" of a mixture with several means
         # is in the detail file and in rms_keV.  First reading: the mixture mean.
@@ -426,19 +433,30 @@ def score(path, detail=None):
     import numpy
     import numpy.linalg        # loaded now, so that the submission's import opens no file
 
+    late = []
+
     def out_of_time(signum, frame):
+        late.append(1)
         raise Rejected("the run did not finish within %d seconds" % TIME_LIMIT_S)
 
+    # The alarm repeats every second once the limit has passed, and the limit is checked
+    # again afterwards: a submission that catches the exception is refused all the same.
     signal.signal(signal.SIGALRM, out_of_time)
-    signal.alarm(TIME_LIMIT_S)
+    signal.setitimer(signal.ITIMER_REAL, TIME_LIMIT_S, 1.0)
     started = time.time()
     AUDIT["on"] = True
     try:
         perm, mus, bits = run_model(source, path, table)
     finally:
         AUDIT["on"] = False
-        signal.alarm(0)
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        changed = sorted(k for k in set(_MATH_BEFORE) | set(vars(math))
+                         if _MATH_BEFORE.get(k, AUDIT) is not vars(math).get(k, AUDIT))
+        if changed:
+            AUDIT["flags"].append("math module modified: " + " ".join(changed))
     seconds = time.time() - started
+    if late or seconds > TIME_LIMIT_S:
+        raise Rejected("the run did not finish within %d seconds" % TIME_LIMIT_S)
 
     data_bits = 0.0
     for i in perm:                       # running sum in decode order
@@ -447,7 +465,7 @@ def score(path, detail=None):
     count = len(errors)
     median = (errors[count // 2] if count % 2
               else 0.5 * (errors[count // 2 - 1] + errors[count // 2]))
-    rms = math.sqrt(math.fsum(e * e for e in errors) / count)
+    rms = _sqrt(_fsum(e * e for e in errors) / count)
     worst = max(perm, key=lambda i: bits[i])
 
     if detail:
