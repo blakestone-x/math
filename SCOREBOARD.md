@@ -1,5 +1,13 @@
 # Proof fleet scoreboard
 
+## [Compress physics: the nuclear mass table · 17 December 2026](science/compress-physics/CHECKPOINT-2026-12-17.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Shortest description of the 2,549 measured nuclear masses](science/compress-physics/nuclear-masses/LEADERBOARD.md) | 20,197.3 bits: 1,888 of program and 18,309.3 of data, by a local least-squares fit that stores no coefficient. Liquid-drop baseline: 32,351. | Computational, under a stated cost convention; an upper bound, not a minimum. Two independent checkers agree on all 33 scored files. |
+| [What each physical idea is worth](science/compress-physics/nuclear-masses/fleet/ledger/LEDGER.md) | Local refitting 11,121 bits; pairing 6,957 inside a local fit and -21 in a global formula; magic-number kinks 308; Wigner term 132 to 290. | Clean ablations scored by the checker. Of 19 gains claimed in round one, 13 reproduce and 6 do not. |
+| [Error bars and extrapolation](science/compress-physics/nuclear-masses/fleet/frontier/REPORT.md) | One step ahead the 68/95/99.7% intervals hold 73.7/97.7/100.0% of measured values. Held out 1, 2, 3 steps: 78/59/40% inside the 68% interval. | Hold-out on measured masses. The league scores one-step prediction only. |
+
 ## [Complete cost-two table, twin accumulations and full quadratic monodromy · 14 December 2026](notes/Big-Math-Research-2026-12-14-20.md)
 
 | Question | Answer in the draft | Verification and scope |

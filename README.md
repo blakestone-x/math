@@ -33,6 +33,10 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ## Research archive by date
 
+### 17 December 2026 · [Compress physics: the nuclear mass table in 20,197 bits](science/compress-physics/CHECKPOINT-2026-12-17.md)
+
+**AI-assisted research draft for independent review; a physics side project, with no theorem.** How short is the shortest program that reproduces the 2,549 measured nuclear masses of NUBASE2020, when every bit of program and every bit of surprise is charged? A fleet of agents competing under a description-length checker brought the total from 32,351 bits (a liquid-drop formula refitted online) to 20,197, with a 20-line program that stores no coefficient. The [ledger](science/compress-physics/nuclear-masses/fleet/ledger/LEDGER.md) prices each physical idea in bits: refitting locally is worth 11,000, pairing 7,000, magic-number kinks 300. Two independently written checkers agree on every score, and the second caught a fault in the first that two red teams had missed. Limits: the absolute number is a convention, the table is an evaluation and not a set of independent measurements, and the winner is reliable only one step beyond known masses.
+
 ### 14 December 2026 · [Moonshot research collection](moonshot/README.md)
 
 **AI-assisted research drafts for independent review.** [Distance distortion in bivariate bicycle covers](moonshot/papers/Bicycle-Covers.pdf) gives a fixed-degree classification and two lifts of the same lattice with distances 6 and 182 at different logical dimensions. Earlier double-cover counterexamples are credited in the paper. The [33 research archives](moonshot/README.md#research-archive) include proofs, code, negative results and an [R19 correction](moonshot/papers/Erratum.pdf). See also [fractional deletion bounds](moonshot/papers/Deletion-Packing.pdf) and [systematic list decoding](moonshot/papers/RankLists.pdf).
