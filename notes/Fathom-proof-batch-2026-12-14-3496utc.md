@@ -1,0 +1,1 @@
+Both internal audits pass the capped two-label flux, rank calibration, strict mass guard and homology transfer. This excludes the stated entire topological family but not the other topologies or the unrestricted phase diagram.
