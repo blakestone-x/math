@@ -1,0 +1,1 @@
+Two audited surface results: a common-reservoir comparison, and a route-factorization criterion for arbitrary competitors and independently varying prices off the selected shortest routes. Includes the exact calibrated X-junction regularity obstruction, not a thin-product counterexample.
