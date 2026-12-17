@@ -1,0 +1,1 @@
+Consolidated paper from batches 3488 and 3494, with exact audited LaTeX and a separately inspected 10-page PDF. The merged exposition is not an additional theorem result and does not include the later 3500 linear-rank result.
