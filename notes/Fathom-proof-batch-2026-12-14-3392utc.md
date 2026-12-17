@@ -1,0 +1,1 @@
+Exact transition topology and critical imbalance, two triple points, and a sufficient ordinary area threshold approximately 0.987823 instead of 166, with all previous shape and equality conclusions. Two exact independent audits with reproducible rational comparisons. The threshold is not claimed to be necessary.
