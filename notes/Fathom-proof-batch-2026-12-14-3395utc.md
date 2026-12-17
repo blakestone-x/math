@@ -1,0 +1,1 @@
+Every middle optimizer, including coexistence endpoints, is ambiently homeomorphic to a single lens at a tube wall. The two cap disks, punctured torus, and exactly one triple curve give connected chambers along the full small-volume edge. Three independent full exact mathematical audits included. Finite-volume analytic shape and uniqueness not asserted.
