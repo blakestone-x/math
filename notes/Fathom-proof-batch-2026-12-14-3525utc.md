@@ -1,0 +1,1 @@
+Metric triangle equalities and nonunique wetting routes allowed. An audited logarithmic second-blowup and monotone prefix analysis rules out infinitely many route switches. Applies to planar prescribed-area minimizing partitions with constant prices, not arbitrary chains or variable prices.
