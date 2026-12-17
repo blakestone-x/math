@@ -1,0 +1,1 @@
+Extends the homogeneous equality classification to all tied maximizing partitions and the parameter-one boundary. Includes a finite-extension normal form, constructive converse and two exact internal audits; no nonlinear or unequal-weight-extremizer claim.
