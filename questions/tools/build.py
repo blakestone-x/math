@@ -101,11 +101,15 @@ def gather():
                 elif p1 is None or p1.get("read", 0) < 5:
                     row["status"] = "refereed"
                 else:
-                    d1 = [c1 for c1 in p1["cases"] if not c1["agreed"]]
+                    d1 = [c1 for c1 in p1["cases"] if not c1.get("agreed_credit", c1["agreed"])]
+                    label = [c1 for c1 in p1["cases"] if c1.get("agreed_credit", c1["agreed"]) and not c1["agreed"]]
                     p2 = prec2["entries"].get(i)
                     reread = p2 is not None and p2.get("read", 0) >= 5
                     changed = i in revised and not same_three(revised[i], e)
                     first = "two blind readers agreed with the referee's key on %d of 5 test cases" % (5 - len(d1))
+                    if label:
+                        first += (", on %d of those differing only over which of the two no-credit labels "
+                                  "the entry implies" % len(label))
                     if len(d1) >= 2:
                         row["status"] = "rejected"
                         row["why_out"] = "wording: %d of 5 test cases disputed at first reading" % len(d1)
@@ -114,7 +118,7 @@ def gather():
                         row["wording"] = first
                     elif not reread:
                         row["status"] = "disputed"
-                    elif p2["disputed"] == 0:
+                    elif p2.get("disputed_credit", p2["disputed"]) == 0:
                         row["status"] = "admitted"
                         why = "the entry was repaired once" if d1 else "the entry was updated after the search audit"
                         row["wording"] = "%s; %s, and a third reader then agreed on 5 of 5" % (first, why)

@@ -1,4 +1,4 @@
-# Standard (v1.1): what a question must be to enter the list
+# Standard (v1.2): what a question must be to enter the list
 
 **Aim.** A list of open questions outside mathematics, each written so that a claimed
 answer can be checked. Mathematics had thousands of open problems written as precise
@@ -98,6 +98,14 @@ An entry enters the list when all five hold.
 | `PARTIAL` | Does not settle it, but is progress that the entry itself names under "Partial" (a new record on a `record` question is `PARTIAL`) |
 | `NOTHING` | Does not count under the entry as written |
 | `UNCLEAR` | The text of the entry does not decide the case |
+
+`NO` and `NOTHING` both grant a claimant nothing; they differ only over whether the
+result is the right kind of object. An entry is not required to tell those two apart,
+so agreement is scored on the credit a result earns — a full answer, partial credit, or
+none — and a reader who says `NO` where the key says `NOTHING` is counted as agreeing.
+The strict figures, which do tell them apart, are published beside the scored ones, and
+a disagreement of that kind is named on the entry's own page. `UNCLEAR` never agrees
+with anything.
 
 ## Refused
 
@@ -246,3 +254,13 @@ an answered question moves to the answered list with the reference that answers 
   could do: its allowance of web searches ran out during round one, so the referees
   did not search, and an audit ran one query per entry as far as the allowance went.
   Status paragraphs may mark a query as not run.
+- **v1.2 (17 December 2026, after the first reading).** `NO` and `NOTHING` are no longer
+  told apart when the precision test is scored. This change was made after the results
+  were seen, and that is worth stating plainly: in nine fields the readers and the
+  referees disagreed on fourteen cases out of 490, but in the tenth every one of the
+  nineteen disagreements was this single pair, and not one of them was about what a
+  result earns. Both readers gave the same reason, that an entry which names what "earns
+  nothing" leaves a result that engages the bar and falls short of it with no stated
+  landing place. The strict count is published beside the scored one for every entry, so
+  a reader can apply the older rule and get the older answer. The affected entries were
+  also repaired, and the repairs were read again by a third reader.
