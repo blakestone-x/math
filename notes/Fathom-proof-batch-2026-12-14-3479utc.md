@@ -1,0 +1,1 @@
+Establish conditional-entropy characterization, explicit bounds at every normalized rational output, the unique least three-test projective orbit, and the exact corrected folded-entropy infimum log(2/√3). No claim of a numerical exact SD exponent or matching upper asymptotic.
