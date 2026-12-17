@@ -1,0 +1,1 @@
+All C¹,¹ spatial finite metric tensions on compact curves yield quadratic support, pressure comparison and exact thin products. Two-label C¹,α counterexamples for every 0<α<1 fail for arbitrarily thin factors. Exact independent review and scope are included.
