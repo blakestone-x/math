@@ -1,0 +1,17 @@
+import numpy as np
+R = []
+
+
+def predict(Z, N, sigma, known):
+    A = Z + N
+    x = [Z, N, A ** (2 / 3), Z * Z / A ** (1 / 3), (N - Z) ** 2 / A, (1 - Z % 2 - N % 2) / A ** 0.5]
+    y = np.array(list(known.values()))
+    R.append(x)
+    if len(y) < 2:
+        return 8e3 * A, 3e4
+    X = np.array(R[:-1])
+    u = ((X[:, 0] - Z) ** 2 + (X[:, 1] - N) ** 2) ** -3
+    c = np.linalg.lstsq(X * u[:, None], y * u, rcond=None)[0]
+    r = (y - X @ c) * u
+    s = (r @ r / (u @ u)) ** 0.5
+    return c @ x, [(0.9, 1 * s), (0.1, 4 * s), (0.01, 3e4)]
