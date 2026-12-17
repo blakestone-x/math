@@ -1,0 +1,1 @@
+Unique thin-chamber transition with coexistence, a_c(v)=1/pi-v/2+O(v^(4/3)), and the sharp two-term interface expansion and slopes. Two dated exact independent mathematical audits on theorem SHA 55f61ecbc0932f874d53dff31647ca972995a535863999ab88e3c24512507b22. No classification of finite-volume non-slab topology or claim that the entire cubic diagram is solved.
