@@ -1,0 +1,1 @@
+An explicit regular 17-bubble with center pressure −1/5 has strictly positive full area-constrained second variation modulo rigid motions. Exact filmwise reduction plus replayed integer Sylvester certificate. Counterexample to Wichiramala Conjecture 7.4, not a global minimizer or priority claim.
