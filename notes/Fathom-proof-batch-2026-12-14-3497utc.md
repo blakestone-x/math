@@ -1,0 +1,1 @@
+Two independent checks of ordered wetting with arbitrary chain length, nested local C1-alpha sheets, and exact volume repair. The result covers constant three-label and spatial tree metrics, not general branching intervals or second-order regularity.
