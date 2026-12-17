@@ -1,0 +1,1 @@
+Exact right/min and left/max Hadamard envelopes for the literal fixed-epsilon diffuse scalar and affine multiphase models of Bogosel's question, and the sharp-interface analogue with all constant metric tensions. Includes joint fraction directions and an exact disk cusp. No global shape optimum or general derivative-through-epsilon-limit claim.
