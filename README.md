@@ -1,5 +1,26 @@
 # Math proofs
 
+## Start here: strongest results
+
+Selected results, ranked by mathematical significance and how much of the stated problem they resolve. Titles describe the mathematics; numbers such as **3366** are internal proof-batch IDs, not problem numbers or publication numbers. **Internally audited** means the argument was checked within this project. It does not mean external peer review.
+
+| Rank | Result | In plain English | Status · batch |
+| --- | --- | --- | --- |
+| 1 | [The double-bubble phase portrait on flat two-tori](Square-Partitions/flat-torus-phase-portrait-3366/theorem.md) | What is the least boundary needed to enclose two prescribed areas? The proof addresses Corneli et al.’s Conjecture 8.1: a minimizing chain runs along a shortest direction, and the cylinder determines the non-tiling phases. | Internally audited · 3366 |
+| 2 | [Double-bubble nonconcavity on thin flat tori](Square-Partitions/collapsed-flat-tori-nonconcavity-3379/theorem.md) | For sufficiently thin flat tori in every dimension from three up, interpolating between two pairs of volumes can cost less than the average of the endpoint costs. Includes skew tori; the cubic case is not settled. | Internally audited · 3379 |
+| 3 | [Kneser–Pollard at threshold four](Kneser-Pollard/numerical-threshold-four-3377/theorem.md) | The inequality controls how many sums two finite sets produce when each sum is counted at most four times. The numerical bound holds in all abelian groups at this threshold; the general threshold is open. | Internally audited, fixed threshold · 3377 |
+| 4 | [Stability of the seven-region square partition](Square-Partitions/seven-equal-area-square-quadratic-stability-2453/theorem.md) | Dividing a square into seven equal areas with nearly the least possible fencing forces the division to be close to a wheel. The extra fencing is bounded below by a constant times the square of the area that must change labels. | Internally audited, computer-assisted · 2453 |
+| 5 | [Caps, Y-shaped clusters and strips in a rectangle](Square-Partitions/rectangle-cap-y-strip-phase-3370/theorem.md) | Gives the least-perimeter shape for two exceptional areas of at least 0.36 in a unit-width rectangle when at least two other labeled areas are each at least 166. | Internally audited, stated area range · 3370 |
+| 6 | [Multiple stationary double-bubble chains at the same areas](Square-Partitions/standard-chain-full-multiplicity-3373/theorem.md) | The same two areas can admit more than one balanced chain; the proof counts all such chains in the stated setting. Being stationary does not make a chain perimeter-minimizing. | Internally audited, stationarity only · 3373 |
+
+**Research draft for specialist review:** [Distance distortion in bivariate bicycle codes](moonshot/papers/Bicycle-Covers.pdf). Two seven-sheet lifts of the same base produce codes with distances 6 and 182 at different logical dimensions. [Moonshot collection](moonshot/README.md).
+
+**Problem status:** [Erdős #132](https://www.erdosproblems.com/132) concerns distances that occur at most as many times as there are points. The repository’s case reductions and quantitative work should not be read as a complete solution.
+
+[Full research scoreboard](SCOREBOARD.md) · [Research plan](RESEARCH_PLAN.md)
+
+## Research archive by date
+
 ### 14 December 2026 · [Moonshot research collection](moonshot/README.md)
 
 **AI-assisted research drafts for independent review.** [Distance distortion in bivariate bicycle covers](moonshot/papers/Bicycle-Covers.pdf) gives a fixed-degree classification and two lifts of the same lattice with distances 6 and 182 at different logical dimensions. Earlier double-cover counterexamples are credited in the paper. The [33 research archives](moonshot/README.md#research-archive) include proofs, code, negative results and an [R19 correction](moonshot/papers/Erratum.pdf). See also [fractional deletion bounds](moonshot/papers/Deletion-Packing.pdf) and [systematic list decoding](moonshot/papers/RankLists.pdf).
