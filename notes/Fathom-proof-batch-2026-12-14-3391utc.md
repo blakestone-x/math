@@ -1,0 +1,1 @@
+Exact standard and slab-lens outer regimes, the unique first sphere–tube onset with asymptotics and coexistence, and exclusion of every nonzero translation period. The intermediate shape is known only through a tube limit, not exact geometry. Two dated full independent exact mathematical audits credit the prior one-volume and small-cluster inputs.
