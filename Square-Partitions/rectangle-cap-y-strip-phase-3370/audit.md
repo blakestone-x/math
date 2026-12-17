@@ -1,0 +1,5 @@
+# Independent internal audit
+
+A fresh persistent Astra referee audited the exact manuscript SHA-256 `c575d2d3f5b88bb90dafa2361a3d3d6bb9f4f35907ceeea20b92a1e9c85075ae`, reading the full proof and the pinned geometric and pressure inputs. Verdict: PASS. The referee checked the unbounded larger-area case, localization and all spill alternatives, the chart and clipping comparisons, all equality cases, the peak derivative signs, and the two chart witnesses. The author, referee, and root each replayed the certificate; all 59 exact rational guards passed.
+
+The cylinder phase structure independently appears in [3369](https://github.com/blakestone-x/math/blob/25903c62b4cc88d494516d97325c06ca316b9d92/Square-Partitions/cylinder-double-bubble-phase-topology-3369/theorem.md). The result here is the unrestricted labeled-rectangle transfer, the exclusion and classification of spill, and the exact family of rectangle minimizers; no new claim about the cylinder controls is made. No priority, human peer review, or formal verification is asserted.
