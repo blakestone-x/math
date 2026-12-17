@@ -1,0 +1,1 @@
+Exact axial threshold and full Morse index for every embedded width, with two independent analytical passes. Quantitative local BV minimization below and exact-volume instability above. This does not locate the global cubic transition.
