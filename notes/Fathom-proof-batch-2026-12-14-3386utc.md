@@ -1,0 +1,1 @@
+Individual-area C1 stability modulo hinges, exact grouped two-label Morse index, and sharp quartic growth for regular m≥7 planar flowers with fixed center area. Independent exact full audit covers theorem SHA b647b4d0e5f38237de0d54b2661f9f8097a4e44aa12791f7047c776f04c1bc8c; dated public audit included. Fixed incidence only, no unrestricted BV or global claim.
