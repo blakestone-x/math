@@ -1,17 +1,31 @@
 #!/usr/bin/env python3
-"""Score every model with the checker and write LEADERBOARD.md.  Run from nuclear-masses/."""
+"""Score every model with the checker and write LEADERBOARD.md.  Run from nuclear-masses/.
+
+Each file is scored twice, in fresh processes with different string-hash seeds.  A file whose
+two totals differ is not deterministic and is listed as refused.
+"""
 import glob
 import json
+import os
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
 
+def once(path, seed):
+    env = dict(os.environ, PYTHONHASHSEED=str(seed), OMP_NUM_THREADS="1")
+    p = subprocess.run([sys.executable, "checker/check.py", path], capture_output=True,
+                       text=True, timeout=700, env=env)
+    return json.loads(p.stdout.strip().splitlines()[-1])
+
+
 def run(path):
     try:
-        p = subprocess.run([sys.executable, "checker/check.py", path], capture_output=True,
-                           text=True, timeout=700)
-        return json.loads(p.stdout.strip().splitlines()[-1])
+        a, b = once(path, 0), once(path, 1)
+        if "error" not in a and "error" not in b and a["total_bits"] != b["total_bits"]:
+            return {"model": path, "error": "not deterministic: %s and %s bits"
+                    % (a["total_bits"], b["total_bits"])}
+        return a if "error" in a or "error" not in b else b
     except Exception as e:
         return {"model": path, "error": "%s: %s" % (type(e).__name__, e)}
 

@@ -21,7 +21,7 @@ costs more to state than it saves is worth nothing.
 
 | League | Data | Rules | Standings |
 |---|---|---|---|
-| Nuclear masses | 2,549 measured ground-state masses (AME2020 / NUBASE2020) | [RULES.md](nuclear-masses/RULES.md) | [LEADERBOARD.md](nuclear-masses/LEADERBOARD.md) |
+| Nuclear masses | 2,549 measured ground-state masses (AME2020 / NUBASE2020) | [RULES.md](nuclear-masses/RULES.md) (v2) | [LEADERBOARD.md](nuclear-masses/LEADERBOARD.md) |
 
 The particle data tables are the intended second league; they need a claim language
 for relations between unlike quantities, which the nuclear league does not.
@@ -37,3 +37,14 @@ for relations between unlike quantities, which the nuclear league does not.
 ## Log
 
 - 17 Dec 2026: rules v1, checker, data table and three baseline models published.
+- 17 Dec 2026: round one, eight agents. Best model 20,409 bits under rules v1, against
+  31,527 for the online liquid-drop baseline
+  ([frozen v1 standings](nuclear-masses/LEADERBOARD_v1.md)). A second checker, written
+  from the rules text alone, reproduces all nine scored models: program bits exactly,
+  data bits to 11 decimal places
+  ([report](nuclear-masses/fleet/cleanroom/REPORT.md)). The searchers found two holes
+  in the sandbox and a free information channel in the cost rule; no model used them.
+- 17 Dec 2026: rules v2 close those faults and allow general Gaussian mixtures
+  ([what changed](nuclear-masses/RULES.md#changes-from-v1)). Every round-one model
+  keeps its data bits exactly; program costs rise by 150 to 1,250 bits. Best model
+  under v2: 21,033 bits. Round two (merging the best ideas) started.
