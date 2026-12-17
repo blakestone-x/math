@@ -1,0 +1,84 @@
+# Sharp lower Cheeger scale for standard-bubble bases in every classified dimension
+
+December 17, 2026. Independently checked. Equal tensions and relative free walls throughout.
+
+## Theorem
+
+Let \(n\ge2\) and let \(B\) be Euclidean \(\mathbb R^n\), a Euclidean half-space, a round \(\mathbb S^n\), or a round closed hemisphere with free boundary. Let \(q\) be the number of labels, including the unbounded exterior on the Euclidean models. In the cases \(2\le q\le\min(6,n+1)\), the lower Cheeger threshold for exact products is sharp **without any comparability assumption on the volume vector**. For a prescribed positive vector \(x\), put \(m=\min x_i\), excluding the infinite exterior. On the compact bases restrict to \(m<m_0(B,q)\); on the Euclidean bases no restriction is needed. Then constants \(0<c<C<\infty\), independent of the fiber dimension, geometry and all chamber ratios, satisfy
+\[
+ h(Y)m^{1/n}<c\ \Longrightarrow\
+ I_{B\times Y}(|Y|x)<|Y|I_B(x),\qquad
+ h(Y)m^{1/n}>C\ \Longrightarrow\
+ \text{exact product value and only product minimizers}.
+\]
+Here \(Y\) is any smooth compact connected positive-dimensional Riemannian manifold, with or without smooth free walls, and \(h\) is its relative Cheeger constant. The high side is the existing theorem [U]; the new result is the low side for standard-bubble bases, in particular dimensions \(n\ge4\). More generally the new argument applies in any case of these bases where existence of a standard minimizing partition on the full space is known for every relevant vector, and where \(q\le n+1\) for the reflection to the free-wall model. Uniqueness of the standard minimizer is not required.
+
+## 1. Standard base choices, including walls
+
+The standard class exists and minimizes on the full Euclidean and spherical bases for \(2\le q\le\min(6,n+1)\): the one-bubble case is the scalar isoperimetric theorem, for \(q=3,4,5\) use [MN, Theorem 1.13], and for \(q=6\) use [P, Theorem 1.1 and Corollary 1.2]. In particular do not assert that all Euclidean quintuple minimizers are standard. Only one standard minimizer is needed: if the product infimum equalled the product base value, the product of **this** minimizer would minimize too.
+
+In the spherical model the cells minimize scores \(\langle u_i,y\rangle+h_i\) on the unit sphere. Every pair interface is nonempty and \(|u_i-u_j|^2-(h_i-h_j)^2=1\) ([MN, Remark 1.5, Remark 1.6, Corollary 10.3 and Proposition 10.10]). Choose a unit vector in \(\mathbb R^{n+1}\) perpendicular to the span of the \(q-1\) differences \(u_i-u_1\). The reflection across its equatorial hyperplane fixes all label comparisons. In the Euclidean model the analogous scores are
+\[
+ Q_i(z)=\kappa_i |z|^2+2c_i\cdot z+d_i,\qquad
+ |c_i-c_j|^2-(\kappa_i-\kappa_j)(d_i-d_j)=1.               \tag{1}
+\]
+This follows either from the standard stereographic construction or from [MN, Lemma 8.18], with normalization obtained by substituting the stereographic coordinates in the spherical scores. On \(Q_i=Q_j\), the vector \((\kappa_i-\kappa_j)z+c_i-c_j\) is a unit normal out of \(i\) at an \(i,j\) interface. Its tangential divergence is \((n-1)(\kappa_i-\kappa_j)\). The span of the differences \((c_i-c_1,\kappa_i-\kappa_1)\) has dimension at most \(q-1\) and its last coordinate is nonzero (a finite nonempty standard bubble cannot consist of all affine scores with normalized differences: those slopes would be an equidistant simplex and all its cells unbounded). The affine slice of this span at last coordinate \(-1\) contains the first \(n\) coordinates of every sphere center \(- (c_i-c_j)/(\kappa_i-\kappa_j)\), and its direction contains the normals of all planar separators. Its dimension is at most \(q-2\le n-1\). Reflection across any affine hyperplane containing that slice preserves the sides of every sphere and plane, hence all labels.
+
+In either free-wall case choose the standard full-space minimizer of the **doubled** volume list, and move its labelwise reflection wall to the given one. Its restriction has half the volumes and half the area: any interface separating the same labels cannot occupy a positive-area part of the reflection wall, as reflection of the same labels would contradict the opposite one-sided traces there. Conversely reflect any half-space or hemisphere competitor by the same rule; the two traces match, so there is no added free-wall defect. The restriction is thus a base minimizer. The doubled chosen partition is the full standard one.
+
+## 2. Low parameter forces a stationary unconstrained-stable limit
+
+Suppose the low side fails along \(h(Y_j)m_j^{1/n}\to0\), with \(m_j\to0\) on the compact bases. Rescale length by \(m_j^{-1/n}\). The least finite prescribed volume is one and there are fiber cuts with fraction \(0<\theta_j\le1/2\) and cut-to-volume ratio \(d_j\to0\). If \(E_j\) is a chosen minimizing base partition, its product is minimizing under the failure assumption. Take the standard choices in §1, and on Euclidean models choose the compact representatives of [L, §2.1] when using its estimates; every pointed region seeing the unit label is away from the artificial cuts. We invoke precisely the dimension-free statements [L, §§2.2 and 4.1–4.3], not the three-dimensional regularity argument of [L, §§5–7]. They provide:
+* uniformly bounded zero-sum pressure vectors after the rescaling;
+* pointed convergence in Euclidean charts or wall-relative charts to a partition with a positive bounded-volume chamber (positive volume at most one) and local convergence of each label perimeter measure without loss;
+* stationarity of the local functional \(P-\sum_i p_i v_i\) and nonnegative second variation on all compact smooth fields, or on all wall-equivariant compact smooth fields after doubling a half-space limit.
+
+For clarity, the last conclusion uses two opposite flows with times \(t\) and \(-\theta_j t/(1-\theta_j)\), one \(O(\theta_j t^2)\) volume correction, and seam loss \(O(d_j\theta_j|t|)\). Divide the product comparison by \(\theta_j t^2\), take \(j\to\infty\) at fixed \(t\), then \(t\to0\). There is no restriction on the rate at which \(\theta_j\) goes to zero. The wall case uses reflected same labels and only equivariant stability; no unjustified full stability of the double. Doubling preserves local strict convergence because there is no perimeter on the wall in either doubled partition. Euclidean compact representatives are unnecessary for interpreting the original configurations locally: transfer back from the artificial distant cuts exactly as in [L, §2.1].
+
+## 3. The limit is a normalized quadratic score partition
+
+For Euclidean sequences continue to use (1) in translated/rotated rescaled coordinates; its normalization is preserved by translations and rotations and by the rescaling rule \(Q_i^{\mathrm{new}}(z)=\lambda Q_i(z/\lambda)\) when lengths dilate by \(\lambda>0\). In the spherical case let \(s_j\to\infty\) be the rescaled sphere radius after absorbing the fixed initial radius. Use the stereographic coordinates centered at the selected point (or nearest wall point) with tangent normalization
+\[
+ y(z)=\frac{(z/s_j,\ 1-|z|^2/(4s_j^2))}{1+|z|^2/(4s_j^2)}
+\]
+on the unit sphere. In the chart centered at a wall point the great wall maps to a plane, and reflection to the ordinary reflection in that plane. Multiply the scores by the common positive \(2s_j(1+|z|^2/(4s_j^2))\). The resulting coefficients of (1) are
+\[
+ c_i=u_{i,\perp},\quad \kappa_i=(h_i-u_{i,n+1})/(2s_j),\quad
+ d_i=2s_j(h_i+u_{i,n+1}),
+\]
+so (1) holds for every pair; these charts converge smoothly in metric on fixed balls to the Euclidean charts of §2. Moreover \(h_{ij}/s_j=\kappa_{ij}+d_{ij}/(4s_j^2)\) is the signed intrinsic principal curvature along the \(i,j\) sheet. Here and below pair subscripts denote differences. At a contact \(z\) in the sphere chart, let \(g=\kappa_{ij}z+c_{ij}\), so \(|g|=1\) by (1), and \(d_{ij}=\kappa_{ij}|z|^2-2g\cdot z\). Consequently
+\[
+ \kappa_{ij}(1+|z|^2/(4s_j^2))=h_{ij}/s_j+g\cdot z/(2s_j^2).
+\]
+The right side is uniformly bounded at contacts in fixed balls by the pressure bound of §2: the curvature difference is the pressure difference divided by \(n-1\), by stationarity on the regular reference \(i,j\) sheet. In Euclidean coordinates the same pressure bound directly controls \(\kappa_{ij}\).
+
+Retain the labels of positive volume in the pointed full-space limit (double first if needed). Their positive-area contact graph is connected: if a label subset has no perimeter across its cut, its union is a.e. constant on the connected space. Each edge has bounded contacts of the same pair in the approximants. Here is a check that an interface cannot hide behind a label whose limit vanishes. On bounded sets choose simultaneous local weak limits of the original pair interface measures \(\mu_{ij,j}\), possible by the local perimeter bound. The sum across all pairs incident to \(i\) is the limit of \(|D1_{E_{i,j}}|\), which by strict convergence equals the limiting \(i\)-perimeter measure. On the reduced \(i,j\) interface in the limit, this measure gives positive mass in some bounded ball; every other label-perimeter measure vanishes on this interface (Caccioppoli partition structure). Since each original pair measure is nonnegative and dominated by either incident label-perimeter measure, the weak limiting \(i,j\) measure is exactly the limiting \(i\)-perimeter restricted to that interface. It is thus nonzero, and there must be original \(i,j\) interface points in a fixed ball.
+
+At such a point the normalization gives \(|\kappa_{ij}z+c_{ij}|=1\), so bounded \(\kappa_{ij}\) and \(z\) give bounded \(c_{ij}\), then bounded \(d_{ij}\) by the zero equation. Fix a spanning tree of the present-label graph, subtract one common present-label polynomial, and take a simultaneous convergent subsequence of coefficients on all present labels. The pair normalization (1) persists, so no pair difference of present labels is identically zero. At a.e. point all present scores are distinct; pass to a pointwise a.e. subsequence of the strict convergence of the indicator functions on expanding balls. The occupied present label in the limit must minimize its score among all present labels, since each such inequality holds in the approximants. Since at least one present label occupies a.e. every point, no condition involving absent labels is needed. This proves that the full pointed limit is exactly a normalized quadratic-score partition on its present labels.
+
+## 4. Every such limit with a finite cell is unstable
+
+Subtract the smallest common quadratic coefficient. Write \(H\) for the labels with resulting \(\kappa_i=0\). For every other label its score is eventually above all \(H\)-scores, so its cell is bounded. For \(i,j\in H\), (1) gives \(|c_i-c_j|=1\); these slopes form an affinely independent regular simplex (if \(|H|=1\) the assertions below hold with the one-label constant cone). The common affine equations \(2(c_i-c_j)\cdot z+(d_i-d_j)=0\) have a solution \(z_0\), since relative to one fixed \(j\) their normals are independent. Thus the affine-score fan from \(H\), denoted \(K\), is conical about \(z_0\). Each such label has an open positive-solid-angle cone since each simplex vertex is exposed, hence infinite volume. Outside a ball the limit \(E\) agrees exactly with \(K\). The positive bounded-volume label from §2 therefore has \(\kappa_i>0\), and all positive coefficients have finite cell volumes.
+
+In a reflected limit we may choose \(z_0\) on the reflection wall. Indeed the background fan \(K\) is labelwise reflection invariant: its values outside a ball centered on the wall agree with those of the reflection-invariant \(E\). For \(|H|\ge2\), each separating hyperplane between two distinct \(H\)-labels has a relatively open unbounded facet of the fan, by affine independence and \(n\ge2\). For example prescribe equal minimal scores for those two and strictly larger scores for the other vertices using the independent difference map; the resulting open face is a cone of dimension \(n-1\). Reflection preserves each such supporting hyperplane since it fixes the two incident labels and acts outside a fixed ball. Their common intersection is therefore reflection invariant and affine; averaging any point of it with its reflection puts it on the wall. If \(|H|=1\), take any center on the wall.
+
+Stationarity of \(E\) identifies its pressure differences with \((n-1)\kappa_{ij}\): on its reduced pair interfaces the conormal of the normalized score sphere/plane is \(\kappa_{ij}z+c_{ij}\) and its tangential divergence is \((n-1)\kappa_{ij}\). One can use any regular patch on each edge to test the identity. Such patches exist: every pair surface is a nondegenerate sphere or plane by (1), and the support is the finitely many cell boundary pieces, with triple equalities having zero interface measure. To see the latter, if two distinct normalized pair equality spheres/planes for triples shared a positive-area portion they would coincide, so their nonzero pair polynomials would be equal up to a scalar; by (1) the scalar is \(+1\) or \(-1\). Then the third pair polynomial would be either zero or twice a normalized difference, both violating its own normalization (1). Thus outside the finitely many lower-dimensional intersections each genuine interface patch is smooth. Connectivity gives the pressure identification up to one common additive constant. Normalize to \(p_i=(n-1)\kappa_i\), so all \(H\)-pressures are zero. Put
+\[
+ V=\sum_{\kappa_i>0}p_i |E_i|>0.
+\]
+
+Take a ball \(B_R(z_0)\) so large that \(E=K\) in its exterior and in a neighborhood of its sphere. Let \(A=P(E;B_R)-P(K;B_R)\). Use a smooth compact radial vector field about \(z_0\), equal to \(z-z_0\) on a neighborhood of \(B_R\) and vanishing sufficiently far out. Its flow is exact dilation by \(e^t\) on the deviations from \(K\) for small \(|t|\). In the rest of the annulus the background labels stay exactly fixed because rays do not change. The field is wall-equivariant when needed. In a fixed ball beyond the field support the change of relative perimeter is \((e^{(n-1)t}-1)A\): subtract the conical reference, unchanged by the flow, and compare the two scaled relative costs inside \(B_{e^t R}\), where the deviations are located. Pressures of all infinite labels are zero, so the change of the pressure term is \((e^{nt}-1)V\). Stationarity gives \((n-1)A=nV>0\). The functional's second derivative along this admissible compact field is therefore
+\[
+ (n-1)^2 A-n^2V=-(n-1)A=-nV<0.
+\]
+This contradicts the unconstrained stability forced by §2 and proves the low side. The use of a conical exterior only for the limiting **standard-score** partitions is essential. General Euclidean stable blowups need not have such an exterior; this proof is not the arbitrary-base dimension-\(\ge4\) converse.
+
+## Sources and scope
+
+* [L] [3499: lower Cheeger threshold in dimensions one through three](https://github.com/blakestone-x/math/tree/main/Square-Partitions/cheeger-lower-threshold-arbitrary-ratios-3499), §§2.1, 2.2, 4.1–4.3 (the dimension-free blowup/stability reduction). The present argument does not use its logarithmic cutoff or Plateau polygon argument.
+* [U] [3495: arbitrary-ratio high threshold](https://github.com/blakestone-x/math/tree/main/Square-Partitions/arbitrary-ratios-product-isoperimetry-3495).
+* [MN] Emanuel Milman and Joe Neeman, [The Structure of Isoperimetric Bubbles on \(\mathbb R^n\) and \(\mathbb S^n\)](https://arxiv.org/html/2205.09102), Definition 1.1, Remark 1.5–1.6, Theorems 1.9 and 1.13, Lemma 8.18, Corollary 10.3, Proposition 10.10. These supply standard existence/minimization and normalized score geometry.
+* [P] Emanuel Milman and Joe Neeman, [Plateau Bubbles and the Quintuple Bubble Theorem on \(\mathbb S^n\)](https://arxiv.org/html/2307.08164), Theorem 1.1 and Corollary 1.2, including existence but not uniqueness of Euclidean standard quintuple minimizers.
+* Ben Reichardt, [Proof of the Double Bubble Conjecture in \(\mathbb R^n\)](https://arxiv.org/abs/0705.1601), is independently sufficient for the Euclidean two-finite-cell case. Lia Bronsard and Michael Novack, [An Infinite Double Bubble Theorem](https://arxiv.org/abs/2401.08063), concern prescribed finite volumes in a cluster with infinite exterior cells; that result is not a strong-stability exclusion and is not needed here.
+
+No sharp numerical threshold, weighted extension, priority or external peer-review claim. No unclassified standard-bubble case is implied. A December 17 source check covered standard and infinite bubbles and the exact prior project threshold scopes; no priority adjudication.
