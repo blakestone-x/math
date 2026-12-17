@@ -1,0 +1,7 @@
+# Exact scope separation
+
+1. The analytic theorem begins with positive **real-analytic** pair tensions on the open host and a positive **real-analytic** area density. In particular it excludes all costs which fail to be analytic at the interior point whose finite graph is being considered. Real-analyticity enters the ordered-ray theorem's dry-baseline orders and the interface ODE.
+2. In the counterexample, write the positive bump in a neighborhood of its center `x_n` as `h(x)=A_n η((x−x_n)/r_n)`, where `A_n,r_n>0`, `η(0)>0`, `η′(0)=0` and `η″(0)<0`. For `u_i=±h/2`, the exact formula on the axis at that center gives `σ_i(x_n,0)=1−u_i″(x_n)u_i(x_n)>1` for both constituent tensions. On the negative x-axis the same tensions are identically one; at the origin all derivatives of their one-dimensional restrictions agree with the constant one. Their restrictions are therefore not real-analytic at the origin. The sum tension is likewise flat relative to two and greater than two at those centers, also nonanalytic. Analyticity on the plane would imply analytic restrictions to this axis.
+3. The construction is a counterexample to dropping the analytic assumption, not to the analytic statement. It has three labels and satisfies the stated compact-edit variational inequalities with zero error; the distinction is not an unmentioned additional phase or different kind of first variation. The bounded comparison retains a fixed trace and makes no claim for a free wall.
+
+The two exact theorem files and their proofs are independently audited against these scopes.
