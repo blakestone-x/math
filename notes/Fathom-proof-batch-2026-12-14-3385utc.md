@@ -1,0 +1,1 @@
+Arbitrary BV local stability through thickness sqrt(2), exact first-order transition with coexistence in a product, and a conditional symmetry consequence for the cubic concavity conjecture. Fresh independent audited theorem and Python certificate, including 2,054 literal rational boxes and an alternate reconstruction. No claim of an unconditional cubic concavity disproof.
