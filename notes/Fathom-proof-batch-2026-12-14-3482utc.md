@@ -1,0 +1,1 @@
+Exact entropy and mixed-norm characterization of sharpness, plus rigidity of all correlated Gaussian and finite-index lattice model optima. Does not prove the unrestricted inequality or determine any numerical sum–difference exponent.
