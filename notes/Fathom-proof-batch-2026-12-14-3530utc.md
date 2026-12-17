@@ -1,0 +1,1 @@
+Exact audited scalar diffuse-disk ellipse cusp at all compactly interior shares, uniform linear ellipse deficit and scalar/affine selected stress and pressure limits. No general derivative interchange or global container optimality claim.
