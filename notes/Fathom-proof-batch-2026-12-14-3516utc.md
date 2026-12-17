@@ -1,0 +1,1 @@
+Companion to 3512. A stable seven-petal ring with a concave-sided bounded exterior component contradicts the literal instability Conjectures 7.5 and 7.6. A fixed-link family contradicts 7.11 discreteness as a classical-flex consequence. Original thesis definitions, prior-work boundaries and two exact audits included.
