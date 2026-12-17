@@ -1,0 +1,31 @@
+# When interval digits are optimal in the even-base cyclic carrying problem
+
+Let b≥4 be even, q=b², and let an alphabet A consist of one representative of each residue modulo b in Z/q. For n positive, write C_n(A) for the number of ordered n-tuples from A whose sum modulo q is again in A. It is equivalent to optimize C_n(A) or the zero-terminal-carry probability C_n(A)/b^n. An interval alphabet is a unit dilate of a translate of {0,…,b−1}.
+
+**Theorem.** For each fixed even b≥4 there is an effectively computable threshold N(b) such that for every n≥N(b) at least one interval alphabet is optimal if and only if n−1 is not congruent to q/2, q, or 3q/2 modulo 2q. In the winning residues the optimal interval translations are exactly those in the phase rule of [batch 3554](https://github.com/blakestone-x/math/blob/79c4953c92c83c82cae3f7f3061b25e81af66dd9/Kneser-Pollard/even-base-asymptotic-interval-dichotomy-3554/theorem.md). At q/2 and 3q/2, if b≥6, at least one of A or A+1 beats every interval, where A is obtained from {0,…,b−1} by replacing 2 by b+2. Base four has the [exact classification for every n](https://github.com/blakestone-x/math/blob/30691eb8b95697e763e9ceeac7c2761c1c2c135a/Kneser-Pollard/base-four-modular-all-optimizers-3556/theorem.md). For b=2 every alphabet is an interval because its two digits differ by a unit modulo 4. We do not identify all noninterval winners for b≥6 or estimate the least threshold.
+
+## Proof for the two neutral residues
+
+Write ζ=exp(2πi/q), z_X(j)=b⁻¹∑_{x∈X}ζ^(jx), and r=n−1. By Fourier inversion,
+`q C_n(X)/b^(n+1) = 1 + ∑_{j≠0} |z_X(j)|² z_X(j)^r.`
+Dilation by a unit just reindexes the characters. Assume r≡q/2 or 3q/2 modulo 2q. Write J={1,…,b}. The transform of its translate by k is a real amplitude times exp(iπj(2k+b+1)/q). Thus the odd-frequency real contributions vanish, since cos(πjr(2k+b+1)/q)=0 for odd j. The even-frequency terms are unaffected by translation, since ζ^(jr)=1 for even j. All interval alphabets tie, and only their even nonzero frequencies remain.
+
+The proposed A is a transversal. For t=ζ^j and y=πj/q, the following exact identity holds at every nontrivial frequency:
+`z_A(j)=z_J(j)[1−4 sin²(y)(1+t)].`
+Indeed, the difference of the two digit polynomials is (1−t²)(1−t^b). Multiplying the geometric sum for J by (1−t)²(1+t)/t gives that difference; (1−t)²/t=−4 sin²(y). With s=sin²(y), the bracket's squared modulus is 1+16s(1−s)(4s−1). For y≤π/6 this is at most 1, strictly less at j=1. By conjugation it suffices to restrict to 1≤j≤q/2. If y≥π/6, the geometric-sum estimate b|z_J(j)|≤1/sin(y) gives
+`b² |z_A(j)|² ≤ 1/s+16(1−s)(4s−1) ≤ 4+9 = 13,`
+because s≥1/4 and (1−s)(4s−1)≤9/16 on [1/4,1].
+
+Let y₁=π/q, z=z_A(1), and ρ=|z|. The centered b-slot sum gives |z_J(1)|≥cos(by₁)≥1−π²/(2b²). The bracket's modulus is at least 1−8y₁². Using b≥6 and π²<10 yields ρ≥(31/36)(76/81)>4/5. In the first lobe 0<y≤π/b, |z_J(j)|=sin(by)/(b sin y) is decreasing: the centered cosine arguments have absolute value less than π and increase with y, and the average is nonnegative. Beyond this lobe, |z_J(j)|≤1/[b sin(π/b)]≤1/3 by concavity on [0,π/6]. Also
+`|z_J(2)|/|z_J(1)| = cos(by₁)/cos(y₁) < 1−8y₁².`
+In fact (1−8y₁²)cos(y₁)≥1−(17/2)y₁², whereas the alternating cosine Taylor bound gives cos(by₁)≤1−(b²/2−π²/24)y₁², with b²/2−π²/24>17/2. Hence γ=max(|z_J(2)|, 1/3, √13/b)<ρ. This bounds all nonleading A frequencies and all nonzero even J frequencies: use the modulus-at-most-one factor through π/6 and the absolute √13/b bound thereafter. The only leading A frequencies are ±1, and ρ<|z_J(1)|, so A is not an interval alphabet.
+
+At j=1 the bracket has positive real part at least 1−8y₁² and negative imaginary part of magnitude at most 8y₁³. Its argument Δ is strictly between −y₁ and 0 since 16y₁²<1. As the centered amplitude of J at j=1 is positive, arg z=(b+1)y₁+Δ. Therefore the argument of w=z/conjugate(z) lies strictly between the consecutive q-th-root angles 2by₁ and 2(b+1)y₁, with no wrap. The number w is algebraic and in Q(ζ). Every root of unity in this field is a q-th root, since q is even: if it had order m then adjoining it to ζ would give Q(ζ_lcm(q,m))=Q(ζ_q), but the Euler totient strictly increases on proper multiples of an even q. Thus w is not a root of unity.
+
+For every r≥1 choose the odd integer h nearest r arg(w)/π, so the purely imaginary linear form Λ=r log(w)−h log(−1), with log(w)=i arg(w) and the choice log(−1)=iπ, has |Λ|≤π and |h|≤r+1. It is nonzero because w is not a root of unity. The effective lower bound of [Baker and Wüstholz, *Logarithmic forms and group varieties*, J. Reine Angew. Math. 442 (1993), 19–62](https://doi.org/10.1515/CRLL.1993.442.19) applied to these two fixed logarithms gives |Λ|≥c r^(−D) for effective constants c,D>0. Consequently |cos(r arg z)|=|1+w^r|/2=|sin(Λ/(2i))|≥(c/π)r^(−D). Odd frequency terms flip sign under the one-step translation; choose A or A+1 so that the leading pair at ±1 is positive. In the normalized Fourier count its contribution is then at least 2(c/π)r^(−D)ρ^(n+1). All remaining terms minus the interval correction have absolute value at most 2(q−1)γ^(n+1), uniformly over intervals. The former strictly dominates for every sufficiently large n because γ/ρ<1. This cutoff is effective: select a rational ratio strictly between γ/ρ and 1, a positive rational lower constant and an integer upper power in the logarithm bound, then make the polynomial times the geometric sequence smaller than the lower constant in its monotonically decreasing range.
+
+Batch 3554 covers the other residues (including failure at q), completing the classification of when an interval can win.
+
+## Context and limits
+
+The cyclic question is the many-addend setting of [Alon, §4](https://web.math.princeton.edu/~nalon/PDFS/carry1.pdf), which proves the optimality of balanced alphabets for odd prime bases. [Monopoli](https://arxiv.org/abs/1511.02404) addresses the two-input metric and asymptotics as alphabet size grows. Their results are distinct from the fixed-even-base, many-input terminal model considered here. This theorem is not about ordinary column addition or the absence of intermediate carries. No priority claim is made from limited literature screening.
