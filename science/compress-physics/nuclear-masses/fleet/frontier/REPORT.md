@@ -1,119 +1,130 @@
 # Frontier: predictions outside the table, and whether the error bars are honest
 
-Models: `fleet/macro/model.py` (local least-squares refit) and `fleet/local/model.py` (difference stencils). The tool `predict_unmeasured.py` imports the checker's loader and parser, replays
-the 2,549 measured masses in the model's own order (it reproduces the checker's data bits: 18,533.8 and 18,244.7), then asks `predict()` for each of the 1,008 ground states NUBASE2020 marks
-`#` (`estimated.csv`), each query in its own forked process with the full table known.
+Headline model: the leader, `fleet/fuse/model.py` (20,197 bits; a local least-squares refit). Comparison models: `fleet/macro/model.py` (the same method, other constants) and
+`fleet/local/model.py` (difference stencils).
+The tool `predict_unmeasured.py` imports the checker's loader and parser, replays the 2,549 measured masses in the model's own order (it reproduces the checker's data bits: 18,309.3,
+18,533.8, 18,244.7), then asks `predict()` for each of the 1,008 ground states NUBASE2020 marks `#` (`estimated.csv`), each query in its own forked process with the full table known.
 
 ## Definitions
-- **prediction**: mean of the returned mixture. **spread**: half the width of its central 68.27% interval. The standard deviation is recorded (`detail_*.csv`) but is not used as the error
-  bar: macro keeps a 0.3% component 30 MeV wide, so its standard deviation is 1.2 to 45 times the spread (median 8.3; local: always 1.87).
-- **PIT**: probability, under the mixture blurred by the measurement sigma (the density the score uses), of a value below the measured one. Honest error bars give a flat histogram, and
-  central intervals that hold their nominal shares.
+- **prediction**: mean of the returned mixture. **spread**: half the width of its central 68.27% interval. The standard deviation is recorded (`detail_*.csv`) but is not the error bar: fuse
+  and macro keep a 0.3% component 30 MeV wide, so their standard deviation is 1.2 to 45 times the spread (median 7.7 and 8.3; local: 1.87).
+- **PIT**: probability, under the mixture blurred by the measurement sigma (the density the score uses), of a value below the measured one. **Coverage**: share of measured values inside the
+  central 68.27 / 95.45 / 99.73% intervals. **rms score**: rms of the normal scores of the PIT (honest: 1.00; below 1 means bars too wide).
 - **steps**: smallest |dZ| + |dN| to a measured nuclide. **z** = (prediction - estimate) / sqrt(spread^2 + sigma_est^2); positive means the model predicts a less bound nuclide than the
   evaluators.
 - **normal context**: take the neighbours within |dZ| <= 2 and |dN| <= 2 that the model usually has when it predicts (cells already decoded in at least half of its replay predictions; for
-  table order the 12 with lower A, or equal A and lower Z). At least 7 of them are measured; 7 is the 10th percentile of the replay. 107 of the 1,008 qualify: 51 holes inside the measured
-  region, 46 on the proton-rich edge, 10 on the neutron-rich edge. **populated**: the same test on all 24 neighbours whatever their direction (369 nuclides). **thin context**: the 212
-  measured nuclides that had fewer than 7 usual cells when they were predicted.
+  table order the 12 with lower A, or equal A and lower Z). At least 7 of them are measured; 7 is the 10th percentile of the replay. 107 of the 1,008 qualify (51 holes inside the measured
+  region, 46 on the proton-rich edge, 10 on the neutron-rich edge). **populated**: the same test on all 24 neighbours (369). **thin context**: the 212 measured nuclides that had fewer than 7
+  usual cells when predicted.
 
-## 1. Calibration on the measured table
-Share of measured values inside the central 68.27 / 95.45 / 99.73% intervals, rms of the normal scores of the PIT (honest: 1.00), chi-square of the decile histogram (9 degrees of freedom; 5%
-point 16.9, 1% point 21.7). Sampling error of the shares: 0.9 / 0.4 / 0.1 points for 2,549 nuclides, 3.2 / 1.4 / 0.4 for 212.
+## 1. The leader: calibration on the 2,549 measured masses
+Sampling error of the coverage: 0.9 / 0.4 / 0.1 points for 2,549 nuclides, 3.2 / 1.4 / 0.4 for 212. Chi-square of the PIT deciles has 9 degrees of freedom (1% point 21.7).
 
-| group | n | macro: shares | rms | chi2 | local: shares | rms | chi2 |
-|---|---|---|---|---|---|---|---|
-| all | 2,549 | 71.8 / 97.3 / 99.9 | 0.93 | 27.0 | 66.4 / 98.4 / 99.8 | 0.96 | 19.7 |
-| light, A < 40 | 248 | 73.4 / 96.8 / 100 | 0.90 | 8.1 | 68.1 / 99.2 / 100 | 0.94 | 16.0 |
-| medium, 40 <= A < 150 | 1,221 | 71.4 / 97.3 / 99.9 | 0.94 | 5.2 | 65.8 / 98.1 / 99.8 | 0.97 | 16.2 |
-| heavy, A >= 150 | 1,080 | 71.9 / 97.5 / 99.9 | 0.93 | 29.7 | 66.8 / 98.4 / 99.7 | 0.96 | 11.5 |
-| normal context | 2,337 | 72.1 / 97.9 / 100 | 0.91 | 32.8 | 67.4 / 98.9 / 100 | 0.93 | 18.3 |
-| thin context | 212 | 69.3 / 91.5 / 99.1 | 1.09 | 11.5 | 55.2 / 92.5 / 97.2 | 1.28 | 22.1 |
+| group | n | inside 68.27% | inside 95.45% | inside 99.73% | rms score | chi2 |
+|---|---|---|---|---|---|---|
+| all | 2,549 | 73.7 | 97.7 | 100.0 | 0.90 | 55.9 |
+| light, A < 40 | 248 | 75.4 | 96.8 | 100.0 | 0.85 | 16.0 |
+| medium, 40 <= A < 150 | 1,221 | 73.1 | 97.7 | 100.0 | 0.91 | 18.4 |
+| heavy, A >= 150 | 1,080 | 73.9 | 97.9 | 99.9 | 0.91 | 49.2 |
+| normal context | 2,337 | 74.0 | 98.2 | 100.0 | 0.88 | 58.9 |
+| thin context | 212 | 69.8 | 92.5 | 99.5 | 1.07 | 6.7 |
 
-Deciles of the PIT, all nuclides (flat: 255 each): macro 208 228 231 266 254 276 293 272 283 238; local 244 255 211 233 260 262 239 283 283 279. Within 1 / 2 / 3 standard deviations of the
-mixture: macro 99.5 / 99.8 / 99.8% (its own mixture expects 98.7 / 99.6 / 99.7), local 87.8 / 98.2 / 99.5% (expects 86.2 / 95.2 / 97.3).
+PIT deciles, all nuclides (flat: 255 each): 194 195 247 265 289 281 305 272 283 218.
+**Verdict.** One step ahead the leader's error bars are honest and on the safe side: 10 to 13% too wide in every mass region (74% inside the 68% interval, 98% inside the 95% interval, the
+outer deciles underfilled). It predicts slightly too bound: 53.3% of measured values lie above its median (55.1% for A >= 150), 3.4 standard errors from one half. With thin context the core
+is exact (69.8%) and the 95% interval is a little short (92.5%, 2.1 standard errors low).
 
-**Verdict.** In normal context both models state honest error bars, a little on the safe side. Macro's are 7 to 10% too wide (72% of values inside its 68% interval). Local's core is right
-(67%). Both carry more tail than the data need: 97 to 99% inside the 95% interval, and local budgets 2.7% beyond three standard deviations where 0.5% occur. The widths do not depend on the
-mass region. Two defects remain. (a) Both predict slightly too bound: 53.4% of measured values lie above macro's median (55.7% for A >= 150) and 52.8% above local's, 3.5 and 2.8 standard
-errors from one half. (b) With thin context, which is the situation of 901 of the 1,008 nuclides outside the table, macro stays close to honest (69 / 92 / 99) and local is overconfident: 55%
-inside its 68% interval, rms score 1.28.
+## 2. The leader against the evaluators' estimates, by distance
+The estimates are extrapolations of trends, not measurements, and they rest on the same neighbouring masses as the model. A z spread below 1 is therefore expected, and a large |z| is a
+prediction to be tested, not an error of either side. Shares are of |z| <= 1 / 2 / 3 in percent; medians in keV.
 
-## 2. Predictions against the evaluators' estimates
-The estimates are extrapolations of trends, not measurements, and they rest on the same neighbouring masses as the models. A z spread below 1 is therefore expected, and a large |z| is a
-prediction to be tested, not an error of either side. Shares are of |z| <= 1 / 2 / 3, in percent; differences in keV.
+| subset | n | rms z | shares | median abs difference | median spread | median sigma_est |
+|---|---|---|---|---|---|---|
+| normal context | 107 | 0.67 | 87 / 99 / 100 | 95 | 147 | 200 |
+| populated | 369 | 0.61 | 91 / 99 / 100 | 112 | 179 | 200 |
+| **1 step** | 388 | **0.86** | 90 / 99 / 99 | 114 | 178 | 200 |
+| **2 steps** | 241 | **1.70** | 80 / 91 / 96 | 224 | 218 | 400 |
+| **3 steps** | 163 | **1.46** | 67 / 90 / 94 | 414 | 244 | 400 |
+| 4 steps | 73 | 1.66 | 47 / 88 / 96 | 573 | 236 | 500 |
+| 5 or more | 143 | 0.99 | 72 / 94 / 100 | 295 | 232 | 530 |
 
-| subset | n | macro rms z | shares | median abs diff | local rms z | shares | median abs diff |
-|---|---|---|---|---|---|---|---|
-| **normal context** | 107 | **0.72** | 85 / 98 / 100 | 109 | **1.53** | 74 / 92 / 95 | 132 |
-| normal, holes | 51 | 0.74 | 84 / 98 / 100 | 98 | 0.71 | 88 / 98 / 100 | 100 |
-| normal, proton-rich edge | 46 | 0.48 | 96 / 100 / 100 | 126 | 2.19 | 54 / 83 / 89 | 271 |
-| normal, neutron-rich edge | 10 | 1.32 | 40 / 90 / 100 | 122 | 0.53 | 90 / 100 / 100 | 72 |
-| populated | 369 | 0.66 | 89 / 98 / 100 | 109 | 2.32 | 62 / 82 / 86 | 231 |
-| 1 step, any context | 388 | 1.37 | 88 / 98 / 99 | 110 | 2.48 | 59 / 81 / 85 | 257 |
-| 2 steps | 241 | 2.64 | 78 / 89 / 94 | 217 | 4.31 | 27 / 46 / 61 | 6,241 |
-| 3 steps | 163 | 2.22 | 61 / 85 / 90 | 461 | 6.95 | 6 / 17 / 26 | 23,494 |
-| 4 steps | 73 | 1.97 | 51 / 78 / 86 | 560 | 7.02 | 7 / 16 / 23 | 31,540 |
-| 5 or more | 143 | 4.16 | 18 / 35 / 49 | 1,617 | 16.18 | 1 / 1 / 2 | 148,410 |
+- The difference doubles from one step to two and again to three, while the spread rises by a third in all. On the neutron-rich side rms z is 0.65 / 0.88 / 1.21 / 1.45 at 1 / 2 / 3 / 4 steps
+  (n = 188, 147, 115, 50); on the proton-rich side 1.13 / 2.50 / 1.96 / 2.08 (n = 141, 93, 47, 22).
+- The proton-rich excess has one cause. No measured nuclide with N < Z has A above 75, so for the 28 targets with N < Z and A from 76 to 99 the |N - Z| term has been fitted on one side of
+  its cusp only. There the leader predicts a median 1.5 MeV, and up to 7.5 MeV (92Ag), less bound than the evaluators (rms z 5.5), with spreads near 0.3 MeV. This follows from the form of
+  the formula, not from data near the target. Without these 28, rms z over both sides is 0.61 / 0.89 / 1.24 / 1.38 at 1 / 2 / 3 / 4 steps.
+- Five or more steps out (123 of the 143 have Z >= 100) the agreement is between two smooth extrapolations where there are almost no data. It is not a test: macro, the same method with other
+  constants, differs from the leader there by a median 1.4 MeV.
 
-- **macro** agrees with the evaluators inside the combined error bars wherever the neighbourhood is populated (rms z 0.66 to 0.72, median difference 109 keV, largest |z| 2.4 in normal
-  context). Its spread does not grow with distance (median 199, 232, 256, 230, 171 keV at 1, 2, 3, 4, 5+ steps) while the difference does: the error bar is usable one step out and is not an
-  error bar from three steps on. On the neutron-rich side it holds for two steps (rms z 0.70, 0.92, 1.35 at 1, 2, 3 steps; n = 188, 147, 115). On the proton-rich side the formula changes
-  character for the 13 targets with N < Z between A = 86 and 99, where no measured nuclide has N < Z: its |N - Z| / A term has been fitted on one side of the cusp only. There macro predicts
-  93Ag 8.4 MeV, 99Sn 7.4 MeV, 91Pd 5.5 MeV (one step out) and 92Ag 11.3 MeV (two steps) less bound than the evaluators, with spreads of 0.2 to 0.9 MeV. These follow from the form of the
-  formula, not from nearby data.
-- **local** agrees as well as macro in the holes (rms z 0.71) and not beyond them. Its stencils reach backward only, so outside the table most have no data: 78Ni, one step from 79Cu, is
-  predicted at the mass of 77Cu, 14.0 MeV below the estimate, with a spread of 2.1 MeV. Two steps out the median difference is 6 MeV. The spreads quoted there (2,111 or 8,870 keV for 442 of
-  the 1,008 nuclides) are the errors its low-order stencils recorded at the end of the table, not a statement about the target. Local should not be used outside the table except in holes.
-- **Sign.** Both models sit below the estimates (median z -0.03 to -0.16, median difference -8 to -47 keV), the same sign as their bias on measured masses. **State.** Asking each nuclide
-  during the replay, right after its window was decoded, instead of at the end, changes little in normal context: rms z 0.67 for macro and 1.19 for local.
+## 3. The leader against real masses, one to three steps out (hold-out)
+`make_holdout.py` peels three layers off the measured table (a layer: every nuclide with a neighbour one step in Z or N that is not in the table). The core of 1,399 nuclides is replayed and
+the model is asked for the 1,150 removed ones, whose masses are known, so here z is a real standardised error.
 
-## 3. The 25 largest disagreements in normal context (prediction ± spread, estimate ± sigma, keV)
-| # | macro | prediction | estimate | z | local | prediction | estimate | z |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 217U | 23209 ± 57 | 22970 ± 80 | +2.44 | 104Sb | -60945 ± 142 | -59300 ± 100 | -9.47 |
-| 2 | 104Y | -53504 ± 133 | -54080 ± 200 | +2.40 | 108I | -51447 ± 232 | -52770 ± 100 | +5.24 |
-| 3 | 253Md | 81342 ± 88 | 81170 ± 30 | +1.84 | 103Sb | -58470 ± 182 | -56670 ± 300 | -5.13 |
-| 4 | 246Am | 64838 ± 85 | 64994 ± 18 | -1.79 | 185Bi | -3484 ± 260 | -2240 ± 80 | -4.57 |
-| 5 | 38Al | 15854 ± 331 | 16470 ± 150 | -1.70 | 42V | -5858 ± 537 | -7620 ± 200 | +3.08 |
-| 6 | 257Lr | 92537 ± 76 | 92670 ± 40 | -1.55 | 184Bi | 498 ± 224 | 1250 ± 120 | -2.96 |
-| 7 | 54Cu | -21956 ± 253 | -21240 ± 400 | -1.51 | 57Zn | -33571 ± 426 | -32550 ± 200 | -2.17 |
-| 8 | 170Ir | -23373 ± 84 | -23180 ± 100 | -1.48 | 26P | 13077 ± 953 | 10970 ± 200 | +2.16 |
-| 9 | 174Au | -14223 ± 73 | -14060 ± 100 | -1.32 | 118Ba | -62677 ± 119 | -62200 ± 200 | -2.05 |
-| 10 | 38Sc | -4710 ± 298 | -4250 ± 200 | -1.28 | 56Zn | -26337 ± 418 | -25390 ± 400 | -1.64 |
-| 11 | 258Lr | 94629 ± 71 | 94780 ± 100 | -1.23 | 227Pu | 37012 ± 124 | 36770 ± 100 | +1.52 |
-| 12 | 259Lr | 95743 ± 60 | 95850 ± 70 | -1.16 | 54Cu | -21950 ± 304 | -21240 ± 400 | -1.41 |
-| 13 | 21C | 46714 ± 716 | 45640 ± 600 | +1.15 | 170Ir | -23370 ± 92 | -23180 ± 100 | -1.40 |
-| 14 | 259Rf | 98261 ± 70 | 98370 ± 70 | -1.10 | 251No | 82146 ± 484 | 82850 ± 180 | -1.36 |
-| 15 | 248Es | 70180 ± 97 | 70300 ± 50 | -1.10 | 62Ge | -40940 ± 870 | -42140 ± 140 | +1.36 |
-| 16 | 237Am | 46670 ± 73 | 46570 ± 60 | +1.05 | 235Cm | 47828 ± 90 | 48010 ± 100 | -1.35 |
-| 17 | 56Zn | -26012 ± 496 | -25390 ± 400 | -0.98 | 240Bk | 55384 ± 139 | 55660 ± 150 | -1.35 |
-| 18 | 209Th | 16276 ± 83 | 16400 ± 100 | -0.96 | 242Bk | 57518 ± 112 | 57750 ± 140 | -1.30 |
-| 19 | 228Np | 33693 ± 107 | 33830 ± 100 | -0.94 | 178Ta | -50404 ± 143 | -50600 ± 50 | +1.29 |
-| 20 | 80Zr | -54300 ± 414 | -54760 ± 300 | +0.90 | 21C | 46590 ± 472 | 45640 ± 600 | +1.25 |
-| 21 | 59Ti | -26452 ± 619 | -25880 ± 300 | -0.83 | 78Y | -52817 ± 431 | -52170 ± 300 | -1.23 |
-| 22 | 258No | 91382 ± 62 | 91480 ± 100 | -0.83 | 112Cs | -46166 ± 172 | -46420 ± 120 | +1.21 |
-| 23 | 116Ba | -54759 ± 438 | -54380 ± 200 | -0.79 | 209Th | 16261 ± 68 | 16400 ± 100 | -1.15 |
-| 24 | 254Md | 83548 ± 84 | 83450 ± 100 | +0.75 | 59Ga | -33155 ± 502 | -33760 ± 170 | +1.14 |
-| 25 | 233Am | 43148 ± 154 | 43290 ± 110 | -0.75 | 60Ga | -38956 ± 537 | -39590 ± 200 | +1.11 |
+| steps from the core | n | rms z | inside 1 / 2 / 3 spreads, % | median abs error, keV | median spread, keV |
+|---|---|---|---|---|---|
+| 1 | 308 | 1.19 | 78 / 93 / 97 | 111 | 212 |
+| 2 | 312 | 1.97 | 59 / 83 / 93 | 207 | 241 |
+| 3 | 316 | 5.08 | 40 / 66 / 76 | 419 | 265 |
+| 4 | 84 | 4.42 | 35 / 58 / 68 | 575 | 247 |
 
-Local's six largest are odd-Z nuclides on the proton-rich edge, four of them one proton above a closed shell (Z = 51 and 83): it predicts 104Sb and 103Sb 1.6 and 1.8 MeV more bound, 185Bi
-1.2 MeV more bound and 108I 1.3 MeV less bound than the evaluators, who quote 80 to 300 keV. Macro sides with the evaluators on all four, inside spreads of 0.6 to 5.8 MeV. Outside normal
-context but in a populated neighbourhood, macro predicts 51Ar and 52Ar 2.6 MeV more bound (z = -3.6 and -2.6).
+The median errors (111, 207, 419, 575 keV) are the same as the median differences from the evaluators at the true frontier (114, 224, 414, 573 keV): most of the disagreement in section 2 is
+the size of the model's own extrapolation error.
 
-## 4. Where the two models disagree with each other
-With z_ab = (macro - local) / sqrt(spread_macro^2 + spread_local^2), from `compare_models.py`: in normal context rms z_ab is 0.83, 1.9% exceed 2, none exceeds 3, and the median difference is
-121 keV. Populated: 2.01, 15.2%, 9.5%, 218 keV. At 1, 2 and 3 steps: rms 2.63, 4.47, 6.91; 17%, 55%, 83% exceed 2; median difference 253, 6,164, 24,414 keV. So the models agree with each
-other in normal context, where two cases exceed 2. 104Y (+2.9): macro -53,504 ± 133, local -54,045 ± 129, evaluators -54,080 ± 200. 42V (-2.0): macro -8,161 ± 991, local -5,858 ± 537,
-evaluators -7,620 ± 200. Outside it they part at once. In each of the 15 largest cases among populated nuclides (97Br, 90As, 96Br, 52Ar, 100Kr, 51Ar, 145I, 130Ag, 129Ag, 78Ni, 128Ag, 77Ni,
-108Zr, 70Fe, 76Ni) local lies 12 to 19 MeV below macro, and macro is within 0.8 MeV of the evaluators in 13 of them.
+## 4. One-step league, multi-step use
+The league scores each mass predicted one step beyond what is already decoded, and that is the only place where the winner's error bar has been tuned and checked. Its mean degrades
+gracefully: the median error doubles with each further step (0.11, 0.21, 0.42 MeV against real masses). Its error bar does not follow: the spread grows 12% per step, so the 68% interval
+holds 78% one step out, 59% at two and 40% at three, and the 95% interval holds 93%, 83% and 66%. To be honest the spread would have to be multiplied by 1.3 to 2 at two steps and by 2.3 to 5
+at three (the lower figure from the median error, the higher from the rms). Used two or more steps out as it stands, the winner gives a usable central value on the neutron-rich side and an
+error bar that claims too much; for N < Z above A = 75 it should not be used at all. Nothing in the score rewards or penalises any of this.
 
-## 5. Rerunning, limits, next question
+## 5. The leader's 15 largest disagreements with the evaluators, one step out (keV)
+| # | nuclide | Z | N | prediction ± spread | estimate ± sigma | difference | z | context | macro z | local z |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 93Ag | 47 | 46 | -41412 ± 284 | -46400 ± 400 | +4988 | +10.17 | thin, proton-rich | +19.18 | -1.62 |
+| 2 | 91Pd | 46 | 45 | -42918 ± 317 | -46170 ± 420 | +3252 | +6.18 | thin, proton-rich | +11.86 | -1.85 |
+| 3 | 51Ar | 18 | 33 | -8848 ± 616 | -6490 ± 400 | -2358 | -3.21 | populated, neutron-rich | -3.58 | -8.96 |
+| 4 | 52Ar | 18 | 34 | -3695 ± 633 | -1380 ± 600 | -2315 | -2.65 | populated, neutron-rich | -2.63 | -9.63 |
+| 5 | 104Y | 39 | 65 | -53549 ± 131 | -54080 ± 200 | +531 | +2.22 | normal, neutron-rich | +2.40 | +0.15 |
+| 6 | 246Am | 95 | 151 | 64832 ± 84 | 64994 ± 18 | -162 | -1.87 | normal, neutron-rich | -1.79 | -1.07 |
+| 7 | 39Al | 13 | 26 | 20641 ± 348 | 21490 ± 300 | -849 | -1.85 | populated, neutron-rich | -2.05 | +0.79 |
+| 8 | 217U | 92 | 125 | 23156 ± 75 | 22970 ± 80 | +186 | +1.69 | normal, hole | +2.44 | -0.15 |
+| 9 | 253Md | 101 | 152 | 81327 ± 90 | 81170 ± 30 | +157 | +1.66 | normal, hole | +1.84 | +0.64 |
+| 10 | 70Fe | 26 | 44 | -37446 ± 191 | -36890 ± 300 | -556 | -1.56 | populated, neutron-rich | -1.90 | -6.33 |
+| 11 | 260Lr | 103 | 157 | 98059 ± 58 | 98280 ± 130 | -221 | -1.55 | thin, neutron-rich | -1.56 | -1.42 |
+| 12 | 257Lr | 103 | 154 | 92548 ± 70 | 92670 ± 40 | -122 | -1.50 | normal, neutron-rich | -1.55 | -0.29 |
+| 13 | 54Cu | 29 | 25 | -21912 ± 226 | -21240 ± 400 | -672 | -1.46 | normal, proton-rich | -1.51 | -1.41 |
+| 14 | 170Ir | 77 | 93 | -23368 ± 81 | -23180 ± 100 | -188 | -1.46 | normal, hole | -1.48 | -1.40 |
+| 15 | 190Ta | 73 | 117 | -28340 ± 170 | -28720 ± 200 | +380 | +1.45 | thin, neutron-rich | +1.11 | +3.24 |
+
+Only 5 of the 388 one-step nuclides exceed |z| = 2. 93Ag and 91Pd are the N < Z case of section 2. For 51Ar and 52Ar the leader predicts 2.4 and 2.3 MeV more bound than the evaluators; macro
+agrees with it. For 104Y it predicts 0.53 MeV less bound, in normal context, where local sides with the evaluators. For 246Am it sits 162 keV below an estimate quoted to 18 keV.
+
+## 6. Comparison: macro and local
+Coverage is inside 68.27 / 95.45 / 99.73%; rms z against the evaluators; hold-out rms z against real masses.
+
+| model | data bits | coverage, all | coverage, thin context | rms z, normal context | rms z at 1 / 2 / 3 steps | hold-out rms z at 1 / 2 / 3 steps |
+|---|---|---|---|---|---|---|
+| fuse | 18,309 | 73.7 / 97.7 / 100.0 | 69.8 / 92.5 / 99.5 | 0.67 | 0.86 / 1.70 / 1.46 | 1.19 / 1.97 / 5.08 |
+| macro | 18,534 | 71.8 / 97.3 / 99.9 | 69.3 / 91.5 / 99.1 | 0.72 | 1.37 / 2.64 / 2.22 | 1.27 / 1.81 / 3.24 |
+| local | 18,245 | 66.4 / 98.4 / 99.8 | 55.2 / 92.5 / 97.2 | 1.53 | 2.48 / 4.31 / 6.95 | 11.3 / 31.5 / 55.7 |
+
+- **macro** behaves like the leader: bars 7 to 10% too wide, same sign of bias, same failure for N < Z but larger (93Ag 8.4 MeV, 92Ag 11.3 MeV less bound than the evaluators). In normal
+  context the two differ by a median 26 keV (rms 0.19 of their combined spread); at 1 / 2 / 3 / 4 / 5+ steps by 35 / 119 / 240 / 412 / 1,433 keV.
+- **local** has an honest core in normal context (67% inside 68%) and too much tail (98.4% inside 95%), but with thin context it is overconfident (55% inside 68%). Its stencils reach
+  backward only, so outside the table most have no data: 78Ni, one step from 79Cu, is predicted at the mass of 77Cu, 14.0 MeV below the estimate, with a spread of 2.1 MeV. It agrees with the
+  evaluators in the 51 holes (rms z 0.71; the leader 0.68) and should not be used anywhere else outside the table. In normal context its largest disagreements are 104Sb (1.6 MeV more bound
+  than the evaluators, z = -9.5), 108I (1.3 MeV less bound, +5.2), 103Sb (1.8 MeV more bound, -5.1) and 185Bi (1.2 MeV more bound, -4.6); the leader and macro side with the evaluators on all
+  four. Leader against local: rms 0.99 of the combined spread in normal context, 2.30 one step out, 4.35 two steps out.
+
+## 7. Rerunning, limits
     python3 fleet/frontier/predict_unmeasured.py fleet/NAME/model.py --out pred.csv --detail detail.csv
+    python3 fleet/frontier/make_holdout.py core.csv targets.csv
+    python3 fleet/frontier/predict_unmeasured.py fleet/NAME/model.py --data core.csv --estimated targets.csv
     python3 fleet/frontier/compare_models.py detail_A.csv detail_B.csv
 
-Run from `nuclear-masses/`. The tool needs nothing from a model beyond the rules (it honours `order()`, the three return forms and module state) and prints the data bits, which must equal
-the checker's. Time: 26 s for macro, 13 s for local (one core each, about 2,000 forked queries). The sigma handed to `predict()` for an unmeasured nuclide is the median sigma of its nearest
-measured nuclides; neither model reads it. Checked unchanged on `fleet/order/model.py` (its own `order()`; 20,938.5 data bits reproduced) and `fleet/mix/model.py`. `make_estimated.py`
-rebuilds `estimated.csv` from `nubase_4.mas20.txt`. Limits: the estimates share their inputs with the models, so section 2 measures agreement, not truth; the only test of the frontier regime
-on real masses is the thin-context row of section 1. Next: hold out the outermost one, two and three measured isotopes of every element and score them with the same tool, which would measure
-the error bar k steps out against measurements instead of estimates.
+Run from `nuclear-masses/`. The tool needs nothing from a model beyond the rules (it honours `order()`, the three return forms and module state), prints the data bits, which must equal the
+checker's, and skips with a warning any nuclide on which `predict()` fails. Time: 20 s for fuse, 23 s for macro, 13 s for local (one core, about 2,000 forked queries). The sigma handed to
+`predict()` for a nuclide outside the table is the median sigma of its nearest measured nuclides; none of the three models reads it. `make_estimated.py` rebuilds `estimated.csv` from
+`nubase_4.mas20.txt`. Files: `predictions_{fuse,macro,local}.csv` and, with context flags and all z values, `detail_*.csv`.
+Limits: the estimates share their inputs with the models, so sections 2 and 5 measure agreement, not truth. The hold-out is a test on real masses, but its targets lie nearer to stability
+than the true frontier, so it is likely to flatter every model.

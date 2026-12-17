@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Description-length checker for the nuclear mass table.  Rules: ../RULES.md (v2).
+"""Description-length checker for the nuclear mass table.  Rules: ../RULES.md (v2.1).
 
     python3 check.py path/to/model.py [--detail out.csv]
 
@@ -16,7 +16,7 @@ import sys
 import time
 import types
 
-RULES_VERSION = "2"
+RULES_VERSION = "2.1"
 NODE_BITS = 5
 MAX_COMPONENTS = 8
 TIME_LIMIT_S = 600.0
@@ -178,7 +178,8 @@ def static_check(src):
         if isinstance(n, (ast.AsyncFunctionDef, ast.Await, ast.AsyncWith, ast.AsyncFor,
                           ast.With)):
             raise RuleError("construct not allowed: " + type(n).__name__)
-        if type(n).__name__ in ("TryStar", "Match", "TypeAlias"):
+        if type(n).__name__ in ("TryStar", "Match", "TypeAlias", "TypeVar", "ParamSpec",
+                                "TypeVarTuple"):
             raise RuleError("construct not allowed: " + type(n).__name__)
         if isinstance(n, ast.Constant) and isinstance(n.value, (bytes, complex)):
             raise RuleError("constant type not allowed")
@@ -203,44 +204,63 @@ LINALG_ALLOWED = """lstsq solve inv pinv norm det slogdet svd eigh eigvalsh eig 
 matrix_rank cond multi_dot LinAlgError""".split()
 
 
-_PROXY = []
 _EMPTY = types.SimpleNamespace()
+_WARM = []
+
+
+def _math_proxy():
+    """`math` as a submission sees it: a private copy.  The checker computes with the real
+    module, so a submission must not be able to assign to that."""
+    return types.SimpleNamespace(**{k: getattr(math, k) for k in dir(math)
+                                    if not k.startswith("_")})
 
 
 def _numpy_proxy():
-    """numpy as a model sees it: a fixed list of numeric functions and nothing else."""
-    if not _PROXY:
-        import numpy
-        la = types.SimpleNamespace(**{k: getattr(numpy.linalg, k) for k in LINALG_ALLOWED})
-        ns = {k: getattr(numpy, k) for k in NP_ALLOWED}
-        ns["empty"] = numpy.zeros            # no uninitialised memory
-        ns["empty_like"] = numpy.zeros_like
-        _PROXY.append(types.SimpleNamespace(linalg=la, **ns))
-        # trigger numpy's lazy internal imports now, outside the model
+    """numpy as a submission sees it: a fixed list of numeric functions and nothing else."""
+    import numpy
+    if not _WARM:
+        # trigger numpy's lazy internal imports now, outside the submission
+        _WARM.append(1)
         a = numpy.arange(6.0).reshape(2, 3)
         for m in ("sum", "mean", "std", "var", "prod", "max", "min", "any", "all",
                   "cumsum", "cumprod", "argmax", "argmin", "round", "ptp"):
             if hasattr(a, m):
                 getattr(a, m)()
         a.clip(0, 1); str(a); repr(a); numpy.linalg.lstsq(a.T @ a, a[0], rcond=None)
-    return _PROXY[0]
+    la = types.SimpleNamespace(**{k: getattr(numpy.linalg, k) for k in LINALG_ALLOWED})
+    ns = {k: getattr(numpy, k) for k in NP_ALLOWED}
+    ns["empty"] = numpy.zeros            # no uninitialised memory
+    ns["empty_like"] = numpy.zeros_like
+    return types.SimpleNamespace(linalg=la, **ns)
 
 
-def _restricted_import(name, globals=None, locals=None, fromlist=(), level=0):
-    if level == 0 and name == "math":
-        return math
-    if level == 0 and name == "numpy":
-        return _numpy_proxy()
-    if level == 0 and name == "numpy.linalg":
-        return _numpy_proxy().linalg if fromlist else _numpy_proxy()
-    if level == 0 and (name.startswith("numpy.") or name == "warnings"):
-        # C code inside numpy and the interpreter imports helper modules through this
-        # hook for the side effect only, then takes the module from sys.modules.  A model
-        # cannot write such an import (static_check), and would get nothing from it.
-        import importlib
-        importlib.import_module(name)
-        return _EMPTY
-    raise ImportError("import not allowed: " + name)
+def _make_import():
+    """The import hook of one submission, with its own copies of the two modules."""
+    made = {}
+
+    def get(key, build):
+        if key not in made:
+            made[key] = build()
+        return made[key]
+
+    def restricted_import(name, globals=None, locals=None, fromlist=(), level=0):
+        if level == 0 and name == "math":
+            return get("math", _math_proxy)
+        if level == 0 and name == "numpy":
+            return get("numpy", _numpy_proxy)
+        if level == 0 and name == "numpy.linalg":
+            np = get("numpy", _numpy_proxy)
+            return np.linalg if fromlist else np
+        if level == 0 and (name.startswith("numpy.") or name == "warnings"):
+            # C code inside numpy and the interpreter imports helper modules through this
+            # hook for the side effect only, then takes the module from sys.modules.  A
+            # submission cannot write such an import (static_check), and gets nothing.
+            import importlib
+            importlib.import_module(name)
+            return _EMPTY
+        raise ImportError("import not allowed: " + name)
+
+    return restricted_import
 
 
 class _DropDocstrings(ast.NodeTransformer):
@@ -252,7 +272,7 @@ class _DropDocstrings(ast.NodeTransformer):
             block = getattr(node, field, None)
             if isinstance(block, list) and any(_is_docstring(st) for st in block):
                 kept = [st for st in block if not _is_docstring(st)]
-                if not kept and field == "body":
+                if not kept:
                     kept = [ast.copy_location(ast.Pass(), block[0])]
                 setattr(node, field, kept)
         return node
@@ -261,7 +281,7 @@ class _DropDocstrings(ast.NodeTransformer):
 def load_model(src, path):
     import builtins
     safe = {k: getattr(builtins, k) for k in SAFE_BUILTINS if hasattr(builtins, k)}
-    safe["__import__"] = _restricted_import
+    safe["__import__"] = _make_import()
     safe["__build_class__"] = builtins.__build_class__
     safe["print"] = lambda *a, **k: None
     mod = types.ModuleType("model")
@@ -297,7 +317,11 @@ def _components(out):
         mu, spec = out
         mu = float(mu)
         if isinstance(spec, (tuple, list)):
-            comps = [(float(w), mu, float(s)) for w, s in spec]
+            comps = []
+            for c in spec:
+                if not isinstance(c, (tuple, list)) or len(c) != 2:
+                    raise RuleError("a scale mixture is a list of (w, s) pairs")
+                comps.append((float(c[0]), mu, float(c[1])))
         else:
             comps = [(1.0, mu, float(spec))]
     if not comps or len(comps) > MAX_COMPONENTS:
@@ -321,9 +345,13 @@ def point(comps):
 
 def bits_for(x, sigma, comps):
     """-log2( q(x) * sigma ), q = sum_k w_k Normal(x; mu_k, s_k^2 + sigma^2)."""
+    if abs(sum(w for w, _, _ in comps) - 1.0) > 1e-9:
+        raise RuleError("mixture weights are not normalised")
     logs = []
     for w, mu, s in comps:
         var = s * s + sigma * sigma
+        if not var > 0:
+            raise RuleError("variance underflow")
         logs.append(math.log(w) - 0.5 * math.log(2 * math.pi * var)
                     - (x - mu) ** 2 / (2 * var))
     m = max(logs)
@@ -350,7 +378,6 @@ def score(model_path, detail=None, data_path=DATA):
     else:
         perm = list(range(n))
     known = {}
-    view = types.MappingProxyType(known)
     dbits = 0.0
     worst = (0, 0, -math.inf)
     sq = 0.0
@@ -358,7 +385,8 @@ def score(model_path, detail=None, data_path=DATA):
     out_rows = []
     for i in perm:
         z, nn, x, sg = rows[i]
-        comps = _components(mod.predict(z, nn, sg, view))
+        # a read-only view of a copy: nothing a submission does can reach `known`
+        comps = _components(mod.predict(z, nn, sg, types.MappingProxyType(dict(known))))
         mu = point(comps)
         b = bits_for(x, sg, comps)
         if not math.isfinite(b):

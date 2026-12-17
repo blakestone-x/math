@@ -1,4 +1,4 @@
-# Leaderboard: nuclear masses (rules v2)
+# Leaderboard: nuclear masses (rules v2.1)
 
 Total bits = program bits + data bits, for 2,549 measured masses. Lower is better.
 

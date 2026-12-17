@@ -4,6 +4,11 @@ error bars.  Runs unchanged on any model the checker accepts.
 
     python3 predict_unmeasured.py MODEL.py [--estimated estimated.csv] [--out pred.csv]
                                   [--detail detail.csv] [--json summary.json]
+                                  [--data table.csv]
+
+--data replays another table instead of the contest table.  With a reduced table and the
+removed nuclides as --estimated (see make_holdout.py) the "estimates" are measurements,
+and the z statistics test the error bars k steps out against real masses.
 
 1. The model is loaded with the checker's own functions (imported, not copied) and the
    2,549 measured masses are replayed in the model's decode order.  For every measured
@@ -202,7 +207,7 @@ def main(argv):
     with open(model_path, encoding="utf-8") as fh:
         src = fh.read()
     static_check(src)
-    rows = load_data()
+    rows = load_data(opt("--data")) if opt("--data") else load_data()
     n = len(rows)
     mod = load_model(src, model_path)
     side = [(z, nn, sg) for z, nn, _, sg in rows]

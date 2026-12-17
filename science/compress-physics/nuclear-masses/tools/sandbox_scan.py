@@ -21,6 +21,7 @@ import check  # noqa: E402
 
 DEPTH = int(sys.argv[1]) if len(sys.argv) > 1 else 4
 proxy = check._numpy_proxy()
+math_proxy = check._math_proxy()
 import numpy  # noqa: E402
 
 DANGER = {getattr(builtins, k) for k in (
@@ -56,7 +57,7 @@ def errs():
 
 
 a = numpy.arange(6.0).reshape(2, 3)
-seeds = {"np": proxy, "np.linalg": proxy.linalg, "math": math}
+seeds = {"np": proxy, "np.linalg": proxy.linalg, "math": math_proxy}
 for k in check.SAFE_BUILTINS:
     if hasattr(builtins, k):
         seeds["builtin " + k] = getattr(builtins, k)
@@ -88,7 +89,7 @@ while frontier:
         continue
     seen.add(id(obj))
     if d > 0:
-        if isinstance(obj, BAD_TYPES) and obj is not math and obj is not proxy:
+        if isinstance(obj, BAD_TYPES):
             found.append((path, type(obj).__name__, getattr(obj, "__name__", "")))
             continue
         try:

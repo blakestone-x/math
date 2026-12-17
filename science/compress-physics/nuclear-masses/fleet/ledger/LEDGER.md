@@ -160,9 +160,9 @@ Not retested: mirror nuclei, bulk terms inside the local fit, interleaved orders
 | **964** | **23,505.2** | 22,541.2 | 141 | `fleet/ledger/model_p1000.py` | six-point relation, else plane, else wide; two scales proportional to 1/A |
 | 1,059 | 32,560.0 | 31,501.0 | 1,735 | `models/ldm_static.py` | textbook liquid drop, fixed spread |
 | **1,421** | **21,522.2** | 20,101.2 | 119 | `fleet/ledger/model_p1500.py` | local fit of curvature and parity; fixed spread proportional to 1/A |
-| 1,888 | 20,197.3 | 18,309.3 | 87 | `fleet/fuse/model.py` (round two, as scored at the end of this budget) | fused local fit and stencils |
+| 1,888 | 20,197.3 | 18,309.3 | 87 | `fleet/fuse/model.py` (round two, as scored at the end of this budget) | the local fit of `macro`, retuned and respelled; no stencils |
 | **2,000** | **20,740.4** | 18,740.4 | 97 | `fleet/ledger/model_p2000.py` | `macro` without Z kinks, anisotropy and softening, respelled |
-| 2,480 | 20,864.2 | 18,384.2 | 77 | `fleet/mix/model.py` (round two, same remark) | mixture of experts |
+| 2,480 | 20,864.2 | 18,384.2 | 77 | `fleet/mix/model.py` (round two, same remark) | median of stencil estimates, spread from nearby errors |
 | 2,499 | 21,032.8 | 18,533.8 | 94 | `fleet/macro/model.py` | round-one leader |
 | 2,663 | 21,135.8 | 18,472.8 | 94 | `fleet/krige/model.py` (round two, same remark) | Gaussian process |
 | 2,972 | 21,216.7 | 18,244.7 | 77 | `fleet/local/model.py` | stencils of order up to three |

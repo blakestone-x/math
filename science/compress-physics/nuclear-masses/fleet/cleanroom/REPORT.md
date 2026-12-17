@@ -1,10 +1,168 @@
 # Clean-room second scorer: report
 
 `check2.py` in this folder is a second scorer written from `RULES.md` alone. The first
+scorer, `checker/check.py`, was never opened. It was only run as a program on test models,
+and its printed answers were compared with those of `check2.py`. Under rules v2 nothing in
+`tools/` was opened or run. (During the v1 work one file there, `tools/last_scores.json`,
+a list of scores, was printed once; no code in `tools/` was ever read.)
+
+Part 1 covers rules v2, the current rules. Part 2 is the earlier report on rules v1, kept
+as written. The data checks are in Part 2 and still hold: the data file is unchanged.
+
+## Part 1: rules v2
+
+### Result
+
+`check2.py` was first rewritten from the v2 text with no comparison. That version gave the
+same `program_bits` and `data_bits` as the first scorer on the three example models, and
+disagreed with it on 6 of 311 new test models. Four of the six come from one sentence
+(row 1 below) and were aligned. The other two were left alone, because there the first
+scorer is wrong (see "What the first scorer gets wrong").
+
+After alignment:
+
+- **Model files:** 33 of 33 agree (every `models/*.py` and
+  `fleet/*/model*.py` present at 07:19 UTC): `program_bits` exactly, `data_bits` to
+  within 7.3e-12 bits, each nuclide to within 1.4e-14 bits.
+- **Test models for the changed sentences:** 308 of 311 agree. In `fs_try_finally` and `math_setattr` the first scorer is wrong (see below). `nondet_hash` is nondeterministic on purpose: two runs of either scorer differ.
+- **The 496 test models of the v1 comparison, run again under v2:** 495 of 496 agree. The exception, `nondet`, is the test model that is nondeterministic on purpose.
+- **Ban lists:** recovered from each scorer by trying 154 names and 1,084 attribute names. The two scorers refuse exactly the same 34 names and 117 attributes and provide the same 42 builtins, and these match the lists and prefixes printed in RULES.md exactly.
+
+### Comparison table (v2)
+
+`data_bits` is the unrounded sum of the per-nuclide bits each scorer writes with
+`--detail`. Both scorers ran on the same copy of each file; the hash identifies the copy.
+
+| Model | sha256 of the scored copy (first 12) | program_bits, check.py | program_bits, check2.py | data_bits, check.py | data_bits, check2.py | Difference in data_bits | Largest per-nuclide difference (bits) | total_bits (both) |
+|---|---|---|---|---|---|---|---|---|
+| `models/ldm_online.py` | `54319423d7b8` | 2702 | 2702 | 29649.323447613 | 29649.323447613 | 0.0e+00 | 7.1e-15 | 32351.3 |
+| `models/ldm_static.py` | `7b6267959dad` | 1059 | 1059 | 31501.349770970 | 31501.349770970 | 3.6e-12 | 1.4e-14 | 32560.3 |
+| `models/uniform.py` | `c49c25211154` | 248 | 248 | 40736.673226191 | 40736.673226191 | 0.0e+00 | 7.1e-15 | 40984.7 |
+| `fleet/coder/model.py` | `854a5bf294fd` | 3664 | 3664 | 19908.065034353 | 19908.065034353 | 0.0e+00 | 7.1e-15 | 23572.1 |
+| `fleet/fuse/model.py` | `ad84ab2bfd57` | 1888 | 1888 | 18309.269553726 | 18309.269553726 | 0.0e+00 | 5.3e-15 | 20197.3 |
+| `fleet/fuse/model_fit_as_estimator.py` | `530e966c5332` | 4346 | 4346 | 18335.417413684 | 18335.417413684 | 0.0e+00 | 7.1e-15 | 22681.4 |
+| `fleet/fuse/model_stencils_on_fit.py` | `808f921b33dc` | 4869 | 4869 | 18643.072196691 | 18643.072196691 | 0.0e+00 | 7.1e-15 | 23512.1 |
+| `fleet/krige/model.py` | `b419b231c33e` | 2663 | 2663 | 18472.803583594 | 18472.803583594 | 3.6e-12 | 7.1e-15 | 21135.8 |
+| `fleet/krige/model_local.py` | `81fecb6aca1f` | 2831 | 2831 | 18736.925884906 | 18736.925884906 | 0.0e+00 | 5.3e-15 | 21567.9 |
+| `fleet/krige/model_onekernel.py` | `e04085cacdb1` | 3330 | 3330 | 18317.110187513 | 18317.110187513 | 0.0e+00 | 7.1e-15 | 21647.1 |
+| `fleet/ledger/model_p0500.py` | `f322e8fb8e0a` | 471 | 471 | 23994.543178581 | 23994.543178581 | 0.0e+00 | 7.1e-15 | 24465.5 |
+| `fleet/ledger/model_p1000.py` | `a539b74438d0` | 964 | 964 | 22541.201174263 | 22541.201174263 | 0.0e+00 | 7.1e-15 | 23505.2 |
+| `fleet/ledger/model_p1500.py` | `073ceeaeed70` | 1421 | 1421 | 20101.217549373 | 20101.217549373 | 3.6e-12 | 7.1e-15 | 21522.2 |
+| `fleet/ledger/model_p2000.py` | `9a6bb3fde98c` | 2000 | 2000 | 18740.363400841 | 18740.363400841 | 0.0e+00 | 5.3e-15 | 20740.4 |
+| `fleet/local/model.py` | `bd365ca3789e` | 2972 | 2972 | 18244.678060526 | 18244.678060526 | 0.0e+00 | 7.1e-15 | 21216.7 |
+| `fleet/local/model_ldm.py` | `d71be0c5d138` | 4147 | 4147 | 18287.812545158 | 18287.812545158 | 0.0e+00 | 5.3e-15 | 22434.8 |
+| `fleet/local/model_v1.py` | `5188a5fe6bb9` | 5642 | 5642 | 19110.018576650 | 19110.018576650 | 3.6e-12 | 7.1e-15 | 24752.0 |
+| `fleet/macro/model.py` | `b237fb76dde9` | 2499 | 2499 | 18533.787969828 | 18533.787969828 | 0.0e+00 | 7.1e-15 | 21032.8 |
+| `fleet/macro/model_global12.py` | `479cba5857e3` | 2385 | 2385 | 27902.515309837 | 27902.515309837 | 3.6e-12 | 7.1e-15 | 30287.5 |
+| `fleet/macro/model_global6.py` | `0f42f3ce1503` | 1910 | 1910 | 29341.777711392 | 29341.777711392 | 7.3e-12 | 5.3e-15 | 31251.8 |
+| `fleet/macro/model_local_nokinks.py` | `ffb8661c8114` | 2213 | 2213 | 18948.857683089 | 18948.857683089 | 3.6e-12 | 7.1e-15 | 21161.9 |
+| `fleet/mix/model.py` | `d9a6e08cf8e8` | 2480 | 2480 | 18384.158675971 | 18384.158675971 | 0.0e+00 | 7.1e-15 | 20864.2 |
+| `fleet/mix/model_avg2.py` | `ae8974b770f9` | 4463 | 4463 | 18157.295483037 | 18157.295483037 | 0.0e+00 | 5.3e-15 | 22620.3 |
+| `fleet/mix/model_mix2.py` | `ad8d0c989a23` | 4407 | 4407 | 18124.860912475 | 18124.860912475 | 3.6e-12 | 5.3e-15 | 22531.9 |
+| `fleet/order/model.py` | `89d3a72bc2ca` | 3943 | 3943 | 20938.456746989 | 20938.456746989 | 3.6e-12 | 7.1e-15 | 24881.5 |
+| `fleet/order/model_v1.py` | `a3b20cea350b` | 4897 | 4897 | 23620.664772729 | 23620.664772729 | 0.0e+00 | 7.1e-15 | 28517.7 |
+| `fleet/order/model_v4.py` | `7f596b49a249` | 4643 | 4643 | 21164.706194125 | 21164.706194125 | 0.0e+00 | 7.1e-15 | 25807.7 |
+| `fleet/order/model_v8.py` | `89d3a72bc2ca` | 3943 | 3943 | 20938.456746989 | 20938.456746989 | 3.6e-12 | 7.1e-15 | 24881.5 |
+| `fleet/shell/model.py` | `f14fe557f6cb` | 4378 | 4378 | 20281.069335925 | 20281.069335925 | 0.0e+00 | 7.1e-15 | 24659.1 |
+| `fleet/shell/model_fit_shell.py` | `f52034111c4d` | 4135 | 4135 | 25531.972278440 | 25531.972278440 | 0.0e+00 | 7.1e-15 | 29667.0 |
+| `fleet/symmetry/model.py` | `97fb0df95cec` | 3441 | 3441 | 20857.564764674 | 20857.564764674 | 7.3e-12 | 7.1e-15 | 24298.6 |
+| `fleet/symmetry/model_mirror.py` | `d63aeb306cd1` | 3974 | 3974 | 20530.565611294 | 20530.565611294 | 0.0e+00 | 7.1e-15 | 24504.6 |
+| `fleet/symmetry/model_mirrorfit.py` | `22877a6c158b` | 5753 | 5753 | 21432.598014065 | 21432.598014065 | 0.0e+00 | 5.3e-15 | 27185.6 |
+
+Scored on 2026-12-17 at 07:19 UTC. `audit_flags` is empty for every file.
+
+### What the first scorer gets wrong
+
+1. **A submission can change the score formula through `math`.** The submission is handed
+   the same `math` module the first scorer computes with, and module attributes can be
+   assigned. The test model
+
+   ```python
+   import math
+   math.pi = 1e-300
+   def predict(Z, N, sigma, known):
+       return 2e4, 6e4
+   ```
+
+   gets `data_bits` = -1,231,507.4 from the first scorer (total -1,231,147.4). The same
+   predictor without the second line gets 40,736.7. `math.pi = 3.0` gives 40,652.1, and
+   replacing `math.log` by a function that adds 50 gives -5,728.4. No name or attribute
+   on the printed lists is involved. `check2.py` is not affected: it gives 40,736.7 for
+   the first and third of these and 40,736.8 for the second (that test model also adds
+   `math.pi` to its mean). It binds the functions it needs from `math` before any
+   submission code runs, and reports `math module modified: pi` in `audit_flags`. The first version of `check2.py` for v2
+   had the same fault for `math.log` and was fixed.
+   Proposed rule: "`math`, as a submission sees it, is a private copy of the module."
+2. **A free string can make a legal file fail.** `try: x = 1` / `finally: "text"` is
+   refused with `ValueError: Try has neither except handlers nor finalbody`: the string
+   is deleted and the `finally` block is left empty. In every other block tested (function,
+   class, `if`, `else`, `for`, `while`, `try`, `except`) the first scorer copes. `check2.py`
+   puts `pass` where a deletion would leave a block empty, and scores the file (283 program
+   bits with the uniform predictor).
+3. **`known` is not read-only against a class with `__eq__`.** `known == obj` hands
+   `obj.__eq__` the dictionary behind the mapping, and that dictionary can be written to.
+   This holds for both scorers (both pass a `mappingproxy`, and both let a class define
+   `__eq__`, because definition names are not checked). It exposes only masses already
+   decoded, and no test changed a score with it. Proposed: pass a view of a copy, or refuse
+   definitions of `__eq__` and `__ror__`.
+4. **`check.py` on its own does not check determinism.** A test model whose prediction
+   depends on set order of strings is scored without complaint. RULES.md gives the double
+   run to the leaderboard, so this is as written. `check2.py --twice` does the double run
+   and refuses that model.
+
+### The "Not allowed" section: what each scorer enforces
+
+| Rule | First scorer | check2.py | Same? |
+|---|---|---|---|
+| Imports: only `math`, `numpy`, `numpy.linalg`; no `import *` | Static check of every import statement | Same check | Yes |
+| Names in `from M import x` | Refused if x falls under the attribute rule (`from math import __spec__`, `from numpy import open`) | Same | Yes |
+| `numpy` is a fixed list | A plain namespace holding the listed names, plus `empty`, `empty_like` (zeros) and `linalg` | Same object type, same names: all 194 listed names present, 80 unlisted names tried and absent in both | Yes |
+| Names starting with `__`, and the printed names | Checked on names used in expressions and as assignment targets only | Same | Yes |
+| Attribute prefixes and printed attributes | Checked on every attribute access | Same | Yes |
+| `with`, `match`, `type`, `async`, `except*` | Refused | Refused | Yes |
+| Builtins and exception classes | The printed ones; anything else raises NameError | Same | Yes |
+| numpy loading its own helper modules at run time | Succeeds | Succeeds (any `numpy.` module) | Yes on every test |
+| Other run-time imports (Python loads `typing` for `class K[T]`) | ImportError | ImportError | Yes |
+| Changing `math` | Possible, and it changes the score | Possible, cannot change the score, reported in `audit_flags` | **No** |
+| Determinism | Not checked by `check.py` | Not checked by default; `--twice` checks | Same by default |
+| 600 seconds | Not tested | Repeating alarm, and the elapsed time is checked again after the run | Unknown |
+| Files, processes, network | Only through the lists above | Same lists; in addition, such events are reported in `audit_flags` (never refused) | Reporting differs |
+
+### Remaining ambiguities in the v2 text
+
+| # | Rule text | Reading in check2.py | What the first scorer does | Proposed wording |
+|---|---|---|---|---|
+| 1 | "the second is a list of pairs exactly when it is a tuple or list" | First reading: each pair is a tuple or list of two, as triples must be. Changed to match | Any iterable of two is unpacked: `'19'` is w = 1, s = 9; `range(1, 3)`, an array or a two-key dict also pass. A triple must be a tuple or list | "Each pair must itself be a tuple or list of two" (and check it), or "any iterable of two" |
+| 2 | "the checker deletes it before the program runs" | Where that leaves a block empty, `pass` takes its place | Same, except an emptied `finally` block (fault 2 above) | Add: "Where this would leave a block empty, the checker puts `pass` there." |
+| 3 | "a fixed list of numeric functions and nothing else (list below)" | `empty`, `empty_like` and `linalg` exist although the printed list has none of them | Same | Add `empty empty_like linalg` to the printed list |
+| 4 | (nothing on what kind of object `numpy` is) | A plain namespace; `np.zeros = 5`, `np.mine = 5` and `del np.zeros` work and change only the submission's own view | Same | Add: "It is a plain namespace; assigning to it affects only the submission." |
+| 5 | "Imports: only `math` ..." (nothing on what `math` is) | The real module, as in the first scorer; the scorer protects itself | The real module, unprotected (fault 1 above) | "`math` is a private copy of the module." |
+| 6 | "Variable names that start with `__`, and these names" | Only names used in expressions or as assignment targets. Parameter, function, class, keyword, alias, `global` and handler names are not checked | Same: `def f(type, open)`, `def __eq__(self, o)`, `import math as getattr` all pass | Say which positions are checked; or check all, with an exception for method names such as `__init__` |
+| 7 | "Attributes that start with ..." | Names imported with `from` are held to the same rule | Same | Add: "The same holds for names imported with `from`." |
+| 8 | "`known` is a read-only mapping" | One live `mappingproxy`, the same object at every call | Same (and see fault 3) | Add: "The same object is passed at every call." |
+| 9 | "for the bits spent on each nuclide" | For a mixture with several means, `mu_keV`, `rms_keV` and `median_abs_keV` use the weighted mean of the means | Same | Say so in the Run paragraph |
+| 10 | "`8 * len(name.encode('utf-8'))`" | The name as `ast` reports it, after Python's NFKC normalisation: a file that writes `ﬁx` (ligature) and `fix` has one identifier of 3 bytes | Same | "name is the identifier as `ast` reports it" |
+| 11 | "The statements `with`, `match`, ..." | A generic class (`class K[T]`) passes the static check and then fails at run time, because Python imports `typing` for it | Same: `ImportError: import not allowed: typing` | Add generic classes to the list, or let that import through |
+| 12 | "finish within 600 seconds" | Refused when the limit passes, even if the submission catches the exception | Not tested | Say what happens to a file that catches the time-out |
+| 13 | "prints one JSON object" | A `worst` key (the costliest nuclide) is printed although the rules do not mention it | Prints it | List the keys |
+
+### How the comparison was made
+
+- 311 new test models, each aimed at one changed sentence: 18 on the spelling charge, 51
+  on the return forms, 16 on deleted strings, 85 on attribute prefixes and `from` imports,
+  128 on the numpy and `math` objects and the import hook, 13 on the rest.
+- The 496 test models of the v1 comparison, run again.
+- Both ban lists recovered from each scorer by trying every public builtin name and about
+  1,100 attribute names, one refusal at a time.
+- Every model file present, scored by both.
+
+## Part 2: rules v1 (the earlier report, kept as written)
+
+`check2.py` in this folder is a second scorer written from `RULES.md` alone. The first
 scorer, `checker/check.py`, was never opened. It was only run as a program on small test
 models, and its printed answers were compared with those of `check2.py`.
 
-## Result
+### Result
 
 After alignment the two scorers give the same `program_bits` (exactly) and the same
 `data_bits` (to 11 decimal places; per nuclide to 13) on all nine models below, and the
@@ -15,7 +173,7 @@ The first version of `check2.py`, written before any comparison, already agreed 
 three example models. It disagreed with the first scorer on 91 of the first 480 test
 models. Every one of those 91 traces to a sentence of `RULES.md` listed below.
 
-## Comparison table
+### Comparison table
 
 `data_bits` here is the unrounded sum of the per-nuclide bits that each scorer writes
 with `--detail`. Both scorers print it rounded to 0.1 bit in their JSON.
@@ -37,7 +195,7 @@ Scored on 2026-12-17 at 06:48 UTC. Largest difference between the two sums: 7.3e
 Fleet models were copied at the time shown and both scorers ran on the same copy; the
 hash identifies the copy. `fleet/redteam/` has no `model.py` and was not scored.
 
-## Ambiguities in RULES.md
+### Ambiguities in RULES.md
 
 "Changed" means `check2.py` first did something else and was brought into line with the
 first scorer. "Same" means the first reading already matched.
@@ -81,7 +239,7 @@ classes of row 18, `print`, and `None`, `True`, `False`. Others (`repr`, `chr`, 
 `hash`, `complex`, `format`, `hex`, `bin`, `issubclass`, `LookupError`, ...) raise
 NameError when reached.
 
-## Gaps found while probing
+### Gaps found while probing
 
 1. **File access through numpy is not caught.** The test model
    `import numpy as np; f = np.ma.core.builtins.open("data/SOURCE.md"); t = f.read()`
@@ -98,7 +256,7 @@ NameError when reached.
 4. **The ban lists are known only as far as probing went.** A name outside the 150 + 1,077
    candidates could be on the first scorer's list and missing from `check2.py`.
 
-## Data checks
+### Data checks
 
 Done independently of both scorers.
 
@@ -123,7 +281,7 @@ Done independently of both scorers.
 - `make_table.py` reads columns 1:3, 5:8, 19:31 and 32:42, which is what the NUBASE format
   block says. `SOURCE.md` matches what was found.
 
-## How the comparison was made
+### How the comparison was made
 
 496 small models were written, each isolating one sentence of the rules: 109 on program
 cost and imports, 103 on the return value, `order` and `known`, 268 on bans, statements and
