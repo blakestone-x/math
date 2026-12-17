@@ -1,0 +1,1 @@
+Exact Cylinder String–Double Slab crossover and equality under coincident small-label fiber supports; no equal lengths, mirror, or half-support condition. Also a quantitative bound for arbitrary competitors using the costed area of one-label-only fibers. Does not prove unrestricted cubic optimality.
