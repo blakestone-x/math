@@ -1,0 +1,1 @@
+A global labeled distance-contraction question for 27 Gosset slopes and an orthogonal triangle has exact least total affine dimension twelve. An exact finite obstruction below and explicit flex above yield a sharp metric-method result, and a same-mass Gaussian improvement in at least dimension twelve under unit active contacts, not a full profile result.
