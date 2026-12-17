@@ -1,0 +1,1 @@
+Uniform finite-torus three-phase classification for all remaining volumes when both other volumes are at least four base areas times the larger base period. The exceptional volume fraction is eventually exactly quadratic in inverse height, with the second coefficient expressed through a fixed infinite-product profile.
