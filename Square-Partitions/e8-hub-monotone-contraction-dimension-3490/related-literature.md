@@ -1,0 +1,3 @@
+# Related literature and scope
+
+[Cohn, Jiao, Kumar and Torquato, Rigidity of spherical codes](https://msp.org/gt/2011/15-4/gt-v15-n4-p11-s.pdf) discusses the known rigidity of the E8 kissing configuration in its original dimension and higher-dimensional kissing extensions. This packet concerns a different question: the minimum affine dimension of a deformation of the same labeled 241 points, with every original unit contact preserved and all distances nonincreasing and at least one. Adding other kissing points is not such a deformation. Literature checked December 17, 2026; historical priority is not asserted.

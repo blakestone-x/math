@@ -1,0 +1,1 @@
+A spectral and packing argument forces dimension at least fourteen; an explicit deformation exists in dimension twenty-two. The bounds do not determine the exact dimension or give a Gaussian profile comparison.
