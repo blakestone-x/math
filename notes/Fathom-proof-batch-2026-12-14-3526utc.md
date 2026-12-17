@@ -1,0 +1,1 @@
+An open family of distinct-area 15-bubble data has two noncongruent strictly stable equilibria in one type, with identical pressures and perimeter. Proved through a hinged linkage, exact geometry and full constrained arithmetic, independently checked in Python and BigInt. This disproves planar pressure local injectivity as well, not global uniqueness of global minimizers.
