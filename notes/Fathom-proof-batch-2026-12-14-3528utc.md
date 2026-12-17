@@ -1,0 +1,1 @@
+Audited necessary conditions for arbitrary off-half planar convex shape extrema: no minimizing sectors, an active contact at every exposed point, and C¹,¹ wall with a common interior rolling radius. Convex maximizer existence is due to Bogosel–Oudet. No global disk comparison or contact at every point of a flat face.
