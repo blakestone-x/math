@@ -1,0 +1,1 @@
+Complete all-dimensional ideal-contact product theorem. Fixed-column quadratic support and signed binary calibrations control the full BV projection, including singular charges. Covers all majority-closed weighted binary labels with no pressure sign, while retaining the precise ideal-contact hypothesis.
