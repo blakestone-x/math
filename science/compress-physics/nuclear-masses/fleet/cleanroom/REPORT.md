@@ -6,8 +6,48 @@ and its printed answers were compared with those of `check2.py`. Under rules v2 
 `tools/` was opened or run. (During the v1 work one file there, `tools/last_scores.json`,
 a list of scores, was printed once; no code in `tools/` was ever read.)
 
-Part 1 covers rules v2, the current rules. Part 2 is the earlier report on rules v1, kept
+Part 0 covers rules v2.1, the current rules; nothing in `tools/` was opened or run for it
+either. Part 1 covers rules v2. Part 2 is the earlier report on rules v1, kept
 as written. The data checks are in Part 2 and still hold: the data file is unchanged.
+
+## Part 0: rules v2.1
+
+`check2.py` was brought to v2.1 from the text alone: `math` is a private namespace,
+`known` is a fresh view of a copy at every call, each pair must be a tuple or list of
+two, type parameters are refused, and a file still running at the time limit is stopped.
+The first scorer prints `"rules": "2.1"`. All runs: 2026-12-17, 07:28 to 07:35 UTC.
+
+- **Model files:** 33 of 33 agree (every `models/*.py` and `fleet/*/model*.py`). `program_bits`, `total_bits`, `rms_keV`, `median_abs_keV` and `worst` are identical. The largest difference in `data_bits` is 7.3e-12 bits; in one nuclide, 1.4e-14 bits.
+- **Test files:** 842 of 844 agree: 37 of 37 new ones for v2.1, 310 of 311 from v2, 495 of 496 from v1.
+- **Remaining disagreements:** two, `nondet_hash` and `nondet`. Both are nondeterministic on purpose, so two runs of either scorer differ. Neither scorer is wrong. (`nondet_hash` printed the same total in both this time, 40,737.0, from different predictions.)
+- **First reading:** 2 of the first 34 new test files differed, both on the order of names in `str(math)` and `str(numpy)`, which the rules do not give. `check2.py` now follows the first scorer; neither was wrong.
+- **The named cases, first scorer now:** `math_setattr` gets 40,736.8 bits (was 40,652.1) and `math.pi = 1e-300` gets 40,736.7 (was -1,231,507.4), both as `check2.py`. `fs_try_finally` is scored, at 283 program bits. A class whose `__eq__` or `__ror__` writes to what it is handed writes to a copy: the change shows in that call's own view and is gone at the next call, and clearing it changes nothing (six test files, same in both).
+
+| Finding in Part 1 | Status under v2.1 |
+|---|---|
+| Fault 1: `math` shared with the scorer | Fixed in the first scorer |
+| Fault 2: free string alone in `finally` | Fixed in the first scorer |
+| Fault 3: `__eq__` reaches the dictionary behind `known` | Fixed in both |
+| Fault 4: `check.py` alone does not check determinism | Still open, as written: the rules give the double run to the leaderboard |
+| Ambiguities 1 to 7, 9, 10, 13 | Reworded as proposed; both scorers follow the new text |
+| Ambiguity 8: `known` the same object at every call | Reworded the other way (a fresh view of a copy); both follow |
+| Ambiguity 11: generic classes | Fixed: type parameters are refused by both (six new test files) |
+| Ambiguity 12: the 600-second limit | Reworded; still not tested on the first scorer |
+
+Still open:
+
+1. **Time limit, first scorer: not tested.** A 600-second run was started and stopped unfinished when this report was due. `check2.py` was tested with the limit set to 3 seconds: an endless loop is refused at 3.1 s, loops that catch the time-out at 5.2 s, and one long call inside `sum` is ended at 13 s (message on stderr, exit status 1, no score).
+2. **The order of names in the two namespaces** is not in the rules. First scorer: `math` sorted; `numpy` with `linalg` first, then the printed list, then `empty`, `empty_like`. Proposed: say so, or say that `str()` of a namespace must not be relied on.
+3. `check2.py` prints the listed keys with the same values, and three more: `data_bits_unrounded`, `program_breakdown`, `audit_flags`.
+4. The time-limit code of `check2.py` was changed after the 33 model files and the 807 older test files were rerun. Only the 37 new test files and the three example models were rerun with the final file. Nothing else in the file changed in between.
+
+*Note added by the coordinator of the run after this part was written (2026-12-17, 07:45
+UTC).* Item 1: the first scorer was given a hard stop and tested with the limit set to
+3 seconds. Files that loop for ever in `predict`, in `order`, at load, or while catching
+every exception are refused at 3.0 s; one call that never yields is ended by the system
+at 13 s. Item 2: the rules now say that the order of names is not specified. Item 4:
+the 33 model files were scored again by both scorers with the final version of each
+file, and every printed value agrees.
 
 ## Part 1: rules v2
 

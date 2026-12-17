@@ -2,6 +2,12 @@
 
 **AI-assisted research draft for independent review.** Started 17 December 2026.
 
+**Result so far.** The 2,549 measured nuclear masses of NUBASE2020 in **20,197 bits**:
+1,888 bits of program and 18,309 bits of data given the program. A liquid-drop formula
+refitted online needs 32,351. The winning program is 17 lines and stores no
+coefficient. Read the [checkpoint of 17 December](CHECKPOINT-2026-12-17.md) first, then
+the [ledger](nuclear-masses/fleet/ledger/LEDGER.md) of what each physical idea is worth.
+
 ## The question
 
 How short is the shortest program that reproduces a table of measured physical
@@ -21,7 +27,13 @@ costs more to state than it saves is worth nothing.
 
 | League | Data | Rules | Standings |
 |---|---|---|---|
-| Nuclear masses | 2,549 measured ground-state masses (AME2020 / NUBASE2020) | [RULES.md](nuclear-masses/RULES.md) (v2) | [LEADERBOARD.md](nuclear-masses/LEADERBOARD.md) |
+| Nuclear masses | 2,549 measured ground-state masses (AME2020 / NUBASE2020) | [RULES.md](nuclear-masses/RULES.md) (v2.1) | [LEADERBOARD.md](nuclear-masses/LEADERBOARD.md) |
+
+Inside `nuclear-masses/`: `checker/` (the referee), `data/` (the table and how it was
+built), `models/` (three baselines), `tools/` (leaderboard, sandbox scan, where the bits
+go) and `fleet/` (one folder per agent: its models and its notes). The fleet folders of
+most use to a reader are `fuse` (the winner), `ledger`, `frontier` (error bars and
+predictions outside the table), `cleanroom` (the second checker) and `redteam2`.
 
 The particle data tables are the intended second league; they need a claim language
 for relations between unlike quantities, which the nuclear league does not.
@@ -29,6 +41,9 @@ for relations between unlike quantities, which the nuclear league does not.
 ## Status and limits
 
 - Internal checks only. No external specialist review.
+- The league scores prediction one step beyond known masses. The winner is not a
+  reliable extrapolator further out, and the table it compresses is an evaluation, not
+  a set of independent measurements. See the limitations in the checkpoint.
 - Scores depend on the reference machine (Python with `math` and `numpy`) and on the
   program-cost rule in the rules file. Differences between models are meaningful;
   the absolute number of bits is a convention.
@@ -47,4 +62,17 @@ for relations between unlike quantities, which the nuclear league does not.
 - 17 Dec 2026: rules v2 close those faults and allow general Gaussian mixtures
   ([what changed](nuclear-masses/RULES.md#changes-from-v1)). Every round-one model
   keeps its data bits exactly; program costs rise by 150 to 1,250 bits. Best model
-  under v2: 21,033 bits. Round two (merging the best ideas) started.
+  under v2: 21,033 bits.
+- 17 Dec 2026: round two, seven agents. Best model 20,197 bits
+  ([`fleet/fuse/model.py`](nuclear-masses/fleet/fuse/model.py)). Merging the two
+  leading approaches did not pay, nor did mixtures of experts or a single kernel; the
+  gain came from a cheaper program and a retuned kernel. New:
+  [ledger](nuclear-masses/fleet/ledger/LEDGER.md),
+  [calibration and predictions](nuclear-masses/fleet/frontier/REPORT.md),
+  [second red-team report](nuclear-masses/fleet/redteam2/REPORT.md).
+- 17 Dec 2026: rules v2.1. The second checker found that a submission could overwrite
+  `math.pi` inside the first checker. No model had; fixed
+  ([what changed](nuclear-masses/RULES.md#changes-from-v2-v21)). No score moved, and
+  the two checkers agree on all 33 scored files and on 842 of 844 test files (the two
+  exceptions are nondeterministic on purpose).
+- 17 Dec 2026: [checkpoint](CHECKPOINT-2026-12-17.md) written.

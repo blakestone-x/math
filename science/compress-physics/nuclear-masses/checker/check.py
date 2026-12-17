@@ -12,7 +12,9 @@ import io
 import json
 import math
 import os
+import signal
 import sys
+import threading
 import time
 import types
 
@@ -422,11 +424,26 @@ def score(model_path, detail=None, data_path=DATA):
     }
 
 
+def _watchdog(model):
+    """Refuse a file that is still running at the time limit, whatever it is doing."""
+    def stop():
+        sys.stdout.write(json.dumps({"model": model, "error": "rule: time limit exceeded"}) + "\n")
+        sys.stdout.flush()
+        os._exit(1)
+    timer = threading.Timer(TIME_LIMIT_S, stop)
+    timer.daemon = True
+    timer.start()
+    if hasattr(signal, "alarm"):
+        # backstop: one call that never lets another thread run is ended by the system
+        signal.alarm(int(TIME_LIMIT_S) + 10)
+
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
         return 2
     detail = argv[argv.index("--detail") + 1] if "--detail" in argv else None
+    _watchdog(argv[1])
     try:
         res = score(argv[1], detail)
     except RuleError as e:

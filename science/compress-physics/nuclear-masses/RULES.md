@@ -1,4 +1,4 @@
-# Rules (v2): compress the nuclear mass table
+# Rules (v2.1): compress the nuclear mass table
 
 **Data.** `data/ame2020_gs.csv` holds the 2,549 ground-state mass excesses that
 NUBASE2020 lists as measured (no `#`), with their uncertainties, in keV. 12C is left
@@ -13,17 +13,20 @@ optionally, `order(nuclides)`. Scores are defined on Python 3.13 with numpy 2.5.
   decoded. Default: table order.
 - `predict` is called once per nuclide, in that order; the name is looked up at each
   call. `known` is a read-only mapping `{(Z, N): mass_excess_keV}` of the nuclides
-  already decoded, in decode order. It is not a `dict` instance.
+  already decoded, in decode order. It is not a `dict` instance, and it is a fresh
+  view of a copy at every call.
 - `predict` returns a mixture of at most 8 Gaussians for the true mass excess in keV,
   as a tuple or list in one of three forms:
   `(mu, s)`; `(mu, [(w1, s1), ..., (wk, sk)])`, a common mean with several scales; or
   `[(w1, mu1, s1), ..., (wk, muk, sk)]`. If the first item is itself a tuple or list,
   the value is read as the third form, and every item must be a tuple or list of
   three. Otherwise it must have two items, and the second is a list of pairs exactly
-  when it is a tuple or list. `float()` is applied to every number. Each w must be
+  when it is a tuple or list; each pair must itself be a tuple or list of two.
+  `float()` is applied to every number. Each w must be
   greater than 0, each s at least 0, and every number finite. The weights are divided
   by their sum.
-- Module-level state is allowed, so a model may learn from `known` as it goes.
+- A model may keep state between calls, in module-level variables or anywhere else
+  in its own objects, so it may learn from `known` as it goes.
 
 **Score.** `total_bits = program_bits + data_bits`. Lower is better.
 
@@ -40,9 +43,10 @@ optionally, `order(nuclides)`. Scores are defined on Python 3.13 with numpy 2.5.
   attribute of an `Attribute`; the name of a function or class definition; each
   argument; each keyword-argument name; each import alias (twice if it has an `as`
   name); each name in `global` or `nonlocal`; a named exception handler. Nothing else is
-  a use, and a dotted module name such as `numpy.linalg` is one identifier.
+  a use, and a dotted module name such as `numpy.linalg` is one identifier. The module
+  named in `from M import x` is therefore free.
   **Each distinct identifier also pays once for its spelling:
-  `8 * len(name.encode('utf-8'))` bits.**
+  `8 * len(name.encode('utf-8'))` bits**, name being the identifier as `ast` reports it.
   Constants cost, on top of their node: 1 bit for `None`, `True`, `False` and `...`;
   `2 * bit_length(|n|) + 2` bits for an integer n; for a float,
   `ceil(len(digits) * log2(10)) + (2 * bit_length(|exponent|) + 2) + 1` bits, where
@@ -50,17 +54,22 @@ optionally, `order(nuclides)`. Scores are defined on Python 3.13 with numpy 2.5.
   literal as written; `8 * len(value.encode('utf-8')) + 8` bits for a string, value being
   the string after escapes. Bytes and imaginary literals are not allowed.
 - Comments are free. A statement that is a single plain string literal is also free,
-  wherever it stands, and the checker deletes it before the program runs. An f-string
-  statement is charged.
+  wherever it stands, and the checker deletes it before the program runs, putting
+  `pass` where that would leave a block empty. An f-string statement is charged.
 
 **Not allowed.** Any access to files, the network, the clock, random numbers or the
 checker's own memory, by any route. The lists below are how the checker enforces this;
 they are not the rule. A file that gets round them is disqualified.
 
 - Imports: only `math`, `numpy` and `numpy.linalg`; no `import *`.
-- `numpy`, as a submission sees it, is a fixed list of numeric functions and nothing
-  else (list below). `empty` and `empty_like` are provided and return zeros.
-- Variable names that start with `__`, and these names, even as assignment targets:
+- `math`, as a submission sees it, is a private copy of the public names of Python's
+  `math` module. `numpy` is a fixed list of numeric functions and nothing else (list
+  below). Both are plain namespaces: assigning to them changes only the submission's
+  own view. The order of their names, and what `str()` prints for them, is not
+  specified.
+- Names that start with `__`, and the names below, wherever they are used in an
+  expression or as an assignment target. Argument, function, class, keyword, alias,
+  `global` and handler names are not checked, so `def __init__(self)` is allowed:
 
 ```
 __import__ breakpoint bytearray bytes callable classmethod compile delattr dir eval exec
@@ -69,7 +78,7 @@ property quit setattr staticmethod super type vars
 ```
 
 - Attributes that start with `_`, `gi_`, `cr_`, `ag_`, `co_`, `f_`, `tb_` or `func_`,
-  and these attributes:
+  and the attributes below. The same holds for names imported with `from`:
 
 ```
 DataSource as_strided builtins byte_bounds char core cr_frame ctypes ctypeslib data
@@ -81,10 +90,12 @@ seterrcall setfield setflags show_config source stride_tricks strides strings sy
 tb_frame testing tobytes tofile tostring typing version with_traceback
 ```
 
-- The statements `with`, `match`, `type` aliases, anything `async`, and `except*`.
-- A run must be deterministic and finish within 600 seconds. The leaderboard scores
-  every file twice, in fresh processes with different string-hash seeds, and refuses
-  it if the totals differ.
+- The statements `with`, `match`, `type` aliases, anything `async`, `except*`, and
+  type parameters (`class K[T]`, `def f[T]()`).
+- A run must be deterministic and finish within 600 seconds; a file still running
+  then is stopped and refused, whatever it is doing. The leaderboard scores every
+  file twice, in fresh processes with different string-hash seeds, and refuses it if
+  the totals differ.
 
 **Why this is a fair code.** A decoder holding the program, the list of nuclides and
 their uncertainties can rebuild the table one mass at a time, because each prediction
@@ -131,7 +142,7 @@ subtract sum swapaxes take tan tanh tensordot tile trace transpose tri tril triu
 unique var vdot vstack where zeros zeros_like
 ```
 
-`numpy.linalg`:
+plus `empty` and `empty_like`, which return zeros, and `linalg`. `numpy.linalg`:
 
 ```
 lstsq solve inv pinv norm det slogdet svd eigh eigvalsh eig qr cholesky matrix_rank cond
@@ -140,9 +151,13 @@ multi_dot LinAlgError
 
 **Free side information.** Which nuclides were measured, and each uncertainty.
 
-**Run.** `python3 checker/check.py path/to/model.py` prints one JSON object, with
-`data_bits` and `total_bits` rounded to 0.1 bit. Add `--detail out.csv` for the bits
-spent on each nuclide, in decode order. `python3 tools/minify.py model.py` shortens the
+**Run.** `python3 checker/check.py path/to/model.py` prints one JSON object with the
+keys `rules`, `model`, `n`, `program_bits`, `data_bits`, `total_bits`,
+`data_bits_per_nuclide`, `rms_keV`, `median_abs_keV`, `worst` (the costliest nuclide)
+and `seconds`; `data_bits` and `total_bits` are rounded to 0.1 bit. Add
+`--detail out.csv` for the bits spent on each nuclide, in decode order. The single
+number reported as a prediction (in `rms_keV`, `median_abs_keV` and the detail file)
+is the mean of the mixture. `python3 tools/minify.py model.py` shortens the
 names a file defines; `python3 tools/sandbox_scan.py` searches for objects a submission
 should not be able to reach.
 
@@ -166,3 +181,22 @@ of its own identifiers are renamed.
 
 Also new in v2: mixtures whose components have different means (third return form).
 Program costs rose by 150 to 1,250 bits per model, almost all of it the spelling charge.
+
+## Changes from v2 (v2.1)
+
+The second checker, rewritten for v2 from this text alone, disagreed with the first
+on three of 311 test files. Two of the three were faults in the first:
+
+1. **A submission could change the score formula.** It was handed the same `math`
+   module the checker computes with, and `math.pi = 1e-300` gave a file minus 1.2
+   million bits. A submission now gets a private copy. The red team had not found
+   this; the second checker did, because it was immune and the two disagreed.
+2. **A free string alone in a `finally` block** made a legal file fail. Fixed.
+
+Also in v2.1: `known` is a view of a copy at every call (a class with `__eq__` could
+reach the dictionary behind the old view, though only masses already decoded); each
+pair of the second return form must be a tuple or list; type parameters are refused;
+the time limit now stops a file that never returns (before, the checker looked at the
+clock only after each prediction); several sentences above say more exactly what the
+checker does. No model used the `math` fault: all 33 scored files get identical scores
+from both checkers, and from v2 and v2.1.

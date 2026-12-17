@@ -5,11 +5,12 @@
 
 Starts from everything the checker hands a submission (the numpy namespace, `math`, the
 builtins, and typical values such as arrays, scalars, generators and exceptions) and follows
-every attribute name the static rules permit, to the given depth (default 4).  It reports any
+every attribute name the static rules permit, to the given depth (default 6).  It reports any
 module, file object, frame, code object, traceback or dangerous builtin it can reach.
 A clean scan is evidence, not proof: it does not call methods.
 """
 import builtins
+import collections
 import io
 import math
 import os
@@ -19,7 +20,7 @@ import types
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "checker"))
 import check  # noqa: E402
 
-DEPTH = int(sys.argv[1]) if len(sys.argv) > 1 else 4
+DEPTH = int(sys.argv[1]) if len(sys.argv) > 1 else 6
 proxy = check._numpy_proxy()
 math_proxy = check._math_proxy()
 import numpy  # noqa: E402
@@ -82,12 +83,16 @@ for i, e in enumerate(errs()):
     samples["exception %s" % type(e).__name__] = e
 seeds.update(samples)
 
-seen, found, frontier = set(), [], [(k, v, 0) for k, v in seeds.items()]
+# Breadth first, so that every object is first met at its smallest depth, and every visited
+# object is kept alive, so that no identity is reused by a later object and skipped.
+seen, keep, found = set(), [], []
+frontier = collections.deque((k, v, 0) for k, v in seeds.items())
 while frontier:
-    path, obj, d = frontier.pop()
+    path, obj, d = frontier.popleft()
     if id(obj) in seen:
         continue
     seen.add(id(obj))
+    keep.append(obj)
     if d > 0:
         if isinstance(obj, BAD_TYPES):
             found.append((path, type(obj).__name__, getattr(obj, "__name__", "")))

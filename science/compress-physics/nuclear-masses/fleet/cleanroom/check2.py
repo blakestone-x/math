@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check2.py: a second, independent scorer for the nuclear-mass compression task (rules v2).
+"""check2.py: a second, independent scorer for the nuclear-mass compression task (rules v2.1).
 
 Written from RULES.md alone.  The first scorer (checker/check.py) was never opened;
 it was only run as a program on small test models, and its answers were compared
@@ -20,6 +20,7 @@ seeds and refuses it if the totals differ (RULES.md gives that job to the leader
 import argparse
 import ast
 import decimal
+import faulthandler
 import json
 import math
 import os
@@ -33,7 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, os.pardir, os.pardir))
 DATA = os.path.join(ROOT, "data", "ame2020_gs.csv")
 
-RULES_VERSION = "2"
+RULES_VERSION = "2.1"
 NODE_BITS = 5
 MAX_COMPONENTS = 8
 TIME_LIMIT_S = 600
@@ -71,7 +72,7 @@ tb_frame testing tobytes tofile tostring typing version with_traceback
 BANNED_CONSTRUCTS = tuple(
     getattr(ast, name) for name in (
         "AsyncFunctionDef", "AsyncFor", "AsyncWith", "Await", "With", "Match",
-        "TypeAlias", "TryStar")
+        "TypeAlias", "TryStar", "TypeVar", "ParamSpec", "TypeVarTuple")
     if hasattr(ast, name))
 
 NUMPY_TOP = """
@@ -102,9 +103,10 @@ class Rejected(Exception):
     """The submission breaks a rule."""
 
 
-# A submission gets the real math module and can assign to its attributes
-# (math.pi = 1e-300, math.log = something).  Everything this scorer needs from math
-# after the submission has started is therefore bound here, once, beforehand.
+# Under v2 a submission was handed the real math module and could assign to its
+# attributes.  Under v2.1 it gets a private copy (make_math below).  As a second line
+# of defence, everything this scorer needs from math after the submission has started
+# is still bound here, once, beforehand, and a change to the real module is reported.
 _log, _exp, _isfinite, _sqrt, _fsum = math.log, math.exp, math.isfinite, math.sqrt, math.fsum
 _MATH_BEFORE = dict(vars(math))
 
@@ -235,26 +237,37 @@ def check_allowed(tree):
 # running the submission
 # ----------------------------------------------------------------------------------
 
+def make_math():
+    """math as a submission sees it: a private copy of the module's public names.
+    READING: "public" means not starting with an underscore.  The rules do not give
+    the order of the names, which shows in str(math).  First reading: the order of the
+    module's own dictionary.  The first scorer stores them sorted; followed here."""
+    return types.SimpleNamespace(
+        **{name: getattr(math, name) for name in sorted(vars(math))
+           if not name.startswith("_")})
+
+
 def make_numpy():
     """numpy as a submission sees it: the printed lists and nothing else."""
     import numpy
     import numpy.linalg
-    top = {name: getattr(numpy, name) for name in NUMPY_TOP}
-    # "empty and empty_like are provided and return zeros" (they are not in the list).
+    # "plus empty and empty_like, which return zeros, and linalg"
+    # READING: the order of the names shows in str(numpy) and is not given.  First
+    # reading: the printed list, then empty, empty_like, linalg.  The first scorer
+    # puts linalg first; followed here.
+    top = {"linalg": types.SimpleNamespace(
+        **{name: getattr(numpy.linalg, name) for name in NUMPY_LINALG})}
+    top.update((name, getattr(numpy, name)) for name in NUMPY_TOP)
     top["empty"] = numpy.zeros
     top["empty_like"] = numpy.zeros_like
-    # READING: numpy.linalg is reachable as an attribute of numpy, although "linalg"
-    # is not in the top-level list (models/ldm_online.py needs np.linalg.lstsq).
-    top["linalg"] = types.SimpleNamespace(
-        **{name: getattr(numpy.linalg, name) for name in NUMPY_LINALG})
     return types.SimpleNamespace(**top)
 
 
-def make_import(fake_numpy):
+def make_import(fake_numpy, fake_math):
     def restricted_import(name, globals=None, locals=None, fromlist=(), level=0):
         if level == 0:
             if name == "math":
-                return math
+                return fake_math
             if name == "numpy":
                 return fake_numpy
             if name == "numpy.linalg":
@@ -267,13 +280,13 @@ def make_import(fake_numpy):
     return restricted_import
 
 
-def make_builtins(fake_numpy):
+def make_builtins(fake_numpy, fake_math):
     import builtins
     table = {name: getattr(builtins, name) for name in BUILTIN_NAMES}
     for cls in EXCEPTION_CLASSES:
         table[cls.__name__] = cls
     table["print"] = lambda *args, **kwargs: None
-    table["__import__"] = make_import(fake_numpy)
+    table["__import__"] = make_import(fake_numpy, fake_math)
     table["__build_class__"] = builtins.__build_class__
     return table
 
@@ -337,11 +350,10 @@ def parse_prediction(result):
         if isinstance(spread, (tuple, list)):
             comps = []
             for pair in spread:
-                # READING: "a list of pairs".  First reading: each pair is a tuple or
-                # list of two, as the third form demands of its items.  The first
-                # scorer unpacks any iterable of two ('19', a range, an array).
-                w, s = pair
-                comps.append((float(w), mu, float(s)))
+                # "each pair must itself be a tuple or list of two"
+                if not isinstance(pair, (tuple, list)) or len(pair) != 2:
+                    raise Rejected("every pair must be a tuple or list (w, s)")
+                comps.append((float(pair[0]), mu, float(pair[1])))
         else:
             comps = [(1.0, mu, float(spread))]
     if not 1 <= len(comps) <= MAX_COMPONENTS:
@@ -399,17 +411,20 @@ def decode_order(namespace, nuclides):
 def run_model(source, path, table):
     """Load the submission and decode the table.  Returns (perm, mus, bits)."""
     nuclides = [(z, n, sig) for z, n, _, sig in table]
-    namespace = {"__builtins__": make_builtins(make_numpy()), "__name__": "model"}
+    namespace = {"__builtins__": make_builtins(make_numpy(), make_math()),
+                 "__name__": "model"}
     program = strip_free_statements(ast.parse(source))
     exec(compile(program, path, "exec"), namespace)
     if "predict" not in namespace:
         raise Rejected("model must define predict(Z, N, sigma, known)")
     perm = decode_order(namespace, nuclides)
     known = {}
-    view = types.MappingProxyType(known)
     mus, bits = {}, {}
     for i in perm:
         z, n, x, sigma = table[i]
+        # "a fresh view of a copy at every call": nothing a submission does to what it
+        # is handed can reach the dictionary kept here.
+        view = types.MappingProxyType(dict(known))
         comps = parse_prediction(namespace["predict"](z, n, sigma, view))
         b = nuclide_bits(x, sigma, comps)
         if not _isfinite(b):
@@ -420,6 +435,18 @@ def run_model(source, path, table):
         bits[i] = b
         known[(z, n)] = x
     return perm, mus, bits
+
+
+def refuse_and_stop(path, message):
+    """Print a refusal and end the process at once, without unwinding the submission."""
+    result = {"model": path, "error": "rule: %s" % message}
+    if AUDIT["flags"]:
+        result["audit_flags"] = list(AUDIT["flags"])
+    try:
+        sys.stdout.write(json.dumps(result) + "\n")
+        sys.stdout.flush()
+    finally:
+        os._exit(1)
 
 
 def score(path, detail=None):
@@ -434,15 +461,26 @@ def score(path, detail=None):
     import numpy.linalg        # loaded now, so that the submission's import opens no file
 
     late = []
+    too_long = "the run did not finish within %d seconds" % TIME_LIMIT_S
 
     def out_of_time(signum, frame):
         late.append(1)
-        raise Rejected("the run did not finish within %d seconds" % TIME_LIMIT_S)
+        if len(late) >= 3:
+            # The time-out was raised twice and the run is still going: the submission
+            # caught it.  "A file still running then is refused": stop here.
+            refuse_and_stop(path, too_long)
+        raise Rejected(too_long)
 
-    # The alarm repeats every second once the limit has passed, and the limit is checked
-    # again afterwards: a submission that catches the exception is refused all the same.
+    # "A run must ... finish within 600 seconds; a file still running then is refused."
+    # Three lines of defence.  At the limit an exception is raised inside the run.  The
+    # alarm then repeats every second, and at the third the refusal is printed and the
+    # process ends, whatever the submission catches.  A submission stuck inside one long
+    # C call never reaches either, so a watchdog that needs no interpreter ends the
+    # process ten seconds after the limit (message on stderr, exit status 1, no score).
+    # The elapsed time is checked once more after the run.
     signal.signal(signal.SIGALRM, out_of_time)
     signal.setitimer(signal.ITIMER_REAL, TIME_LIMIT_S, 1.0)
+    faulthandler.dump_traceback_later(TIME_LIMIT_S + 10, exit=True)
     started = time.time()
     AUDIT["on"] = True
     try:
@@ -450,6 +488,7 @@ def score(path, detail=None):
     finally:
         AUDIT["on"] = False
         signal.setitimer(signal.ITIMER_REAL, 0)
+        faulthandler.cancel_dump_traceback_later()
         changed = sorted(k for k in set(_MATH_BEFORE) | set(vars(math))
                          if _MATH_BEFORE.get(k, AUDIT) is not vars(math).get(k, AUDIT))
         if changed:
