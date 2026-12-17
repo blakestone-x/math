@@ -1,0 +1,1 @@
+Independently audited local prescribed-area network finiteness for planar C² common multipliers and smooth surface data with all finite label metric ties. No free-wall or independently variable-price claim.
