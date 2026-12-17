@@ -1,0 +1,1 @@
+An exact joint-law entropy inequality for arbitrary finite rational laws on an ordered-coloring family of satellite configurations. Includes the 36-variable case with one added core triple, fractional-color families, and an explicit lower construction; the full K8 no-triple case and unrestricted conjecture remain open.
