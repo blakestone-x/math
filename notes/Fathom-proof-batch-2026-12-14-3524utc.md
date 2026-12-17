@@ -1,0 +1,1 @@
+Two audited results: nonsmooth Hausdorff-local disk maximality for every compact interior area range, and global arbitrary convex planar bodies in a universal nonexplicit interval around half area. Includes quadratic Fraenkel stability and sharpness at half. Does not settle all fractions.
