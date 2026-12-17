@@ -1,0 +1,1 @@
+At every prescribed fraction, the disk wins among ellipses and the ball beats equal-volume prolate spheroids in every dimension. Exact fixed-volume cap monotonicity independently checked. No claim for arbitrary convex bodies or actual spheroid minimizers.
