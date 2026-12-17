@@ -1,0 +1,3 @@
+# Editorial delta verification
+
+PASS, December 17, 2026. Compared exact release theorem SHA-256 ee303dab5a8caa453f8315bce313bbdc074ad6219e74a250074c2e69ffb49b93 with the independently audited original SHA-256 d7a812c1a26b17f05a0b8d5b933cf723a90262172a30ac0b33a11c5f94fa3fba. The only changed lines remove the author/pending label, explicitly specify jointly smooth boundary graphs and define the relative isoperimetric profile at fraction c, and revise the literature paragraph to credit the Fall endpoint and avoid an incidental discussion of an unrelated prior second-variation argument. Quantifiers, scope, all estimates and arguments are unchanged. The independent audit applies to the release. No external peer review or novelty assertion.
