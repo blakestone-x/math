@@ -1,0 +1,1 @@
+No per-summand cardinality assumption in the nonempty positive-deficit regime: classification of the empty-level obstruction, removal up to a common shift, sharp low-deficit bounds sensitive to the product of small sizes, and equality rigidity. Two independently audited exact analytic proof reports are attached.
