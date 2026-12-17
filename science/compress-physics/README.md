@@ -4,7 +4,7 @@
 
 **Result so far.** The 2,549 measured nuclear masses of NUBASE2020 in **20,197 bits**:
 1,888 bits of program and 18,309 bits of data given the program. A liquid-drop formula
-refitted online needs 32,351. The winning program is 17 lines and stores no
+refitted online needs 32,351. The winning program is 20 lines and stores no
 coefficient. Read the [checkpoint of 17 December](CHECKPOINT-2026-12-17.md) first, then
 the [ledger](nuclear-masses/fleet/ledger/LEDGER.md) of what each physical idea is worth.
 

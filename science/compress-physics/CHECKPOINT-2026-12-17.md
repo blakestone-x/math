@@ -67,9 +67,10 @@ def predict(Z, N, s, K):
 In words: around each target nuclide, fit by least squares a surface that is quadratic
 in Z and N, with a cusp at N = Z, three odd-even terms, and kinks at 50, 82 and 126.
 Nuclides count less the farther they are from the target in the (Z, N) plane. The
-error bar is the root mean square, under the same weights, of the errors this
-procedure actually made on the nuclides nearby. No coefficient is stored: the fifteen
-numbers of the surface are relearned at every step from the masses already decoded.
+error bar is a weighted root mean square of the errors this procedure actually made
+on the nuclides nearby (the same weights, squared). No coefficient is stored: the
+fifteen numbers of the surface are relearned at every step from the masses already
+decoded. The program is 20 lines; its comment, which is free, is not shown.
 
 The physical content it is charged for is short: masses vary smoothly; odd and even
 nucleon numbers differ; N = Z is special; 50, 82 and 126 are special.
