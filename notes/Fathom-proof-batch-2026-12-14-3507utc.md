@@ -1,0 +1,1 @@
+Two fresh full proof audits confirm the weighted if-and-only-if cone, exact unequal rank budgets and all-affine partition exponent, with equality-image rigidity for a unique maximizing partition. These are linear rank results, not a general stochastic entropy upper bound.
