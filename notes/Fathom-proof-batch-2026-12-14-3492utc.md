@@ -1,0 +1,1 @@
+Exact constant-length classification and variable-length gate, with independently replayed directed checks of 6,396 and 6,716 complete rectangles. No unrestricted cubic-phase claim.
