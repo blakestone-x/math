@@ -1,0 +1,1 @@
+Internally audited parity/lattice and random affine-fiber construction yields C3c ≥ log_10(50). This is distinct from the three-slope Erdős #1097 result and does not determine the exact exponent.
