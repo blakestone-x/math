@@ -1,0 +1,1 @@
+Establish an exact weighted criterion for one-set and two-set exponents and the equality C3a=2−1/λ* for the unrestricted integer pair exponent. An outward-rounded integer certificate gives strict new lower bounds C3e>1855/1457 and C3a>2253/1855. These are not exact numerical exponent values.
