@@ -1,0 +1,1 @@
+Two independent checks of local entropy coercivity, all primitive three-test slopes and the four-test setting, with only the stated axis/parity integrability. Includes exact spectral replay and examples obstructing weakened uniform coercivity. No unrestricted inequality is claimed.
