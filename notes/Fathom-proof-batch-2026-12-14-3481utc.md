@@ -1,0 +1,1 @@
+Uniform exact three-label product rigidity for rectangular planar bases and any sufficiently small flat factor. Full Double Slab phase test and all slab ties in the thin regime, with a nonvariational one-dimensional formula for the universal quadratic coefficient. Not an unrestricted cubic theorem.
