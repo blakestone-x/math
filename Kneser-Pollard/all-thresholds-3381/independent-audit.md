@@ -1,0 +1,20 @@
+# Independent exact audit of the all-threshold Kneser–Pollard package
+
+Date: 2026-12-17, 05:56 UTC. **FINAL PASS** for the exact two-file package:
+
+| Public filename | SHA-256 |
+| --- | --- |
+| theorem.md | 36fc17fa92256062afcea979c0471a3cb590a378ece26f18122edd78242af84d |
+| proper-transform.md | 5c5bfbf111975917157ce15fb04db1607622a48e4a52e1e73599db066f713b5c |
+
+I audited the complete joined argument, not only earlier threshold-specific proofs. I checked exact hashes and the final positive-integer and translation clauses. This is an internal mathematical audit, not formal verification, external peer review, or a priority determination. No GitHub write or external action was performed by this reviewer.
+
+**Main induction.** Recomputed the symmetric trial identity and all size/strict-degree consequences. Checked the lexicographic induction when thresholds fall by duality or complementation, when one beneficial point edit increases the defect, when a tied point deletion lowers the excess, when the group is quotiented, and when the proper union/intersection transform strictly increases the square-size sum. The favorable edit need not finish the maximizing response: the model gap restores the changed point's exact model side, and the two error-margin costs justify reversing it. The two-complement rotation preserves the defect at the lower threshold and its model identities transfer with nonnegative multiple-of-period offset. The (t=1) step is Kneser's theorem; the rounding argument on the proper quotient either contradicts maximality of the common stabilizer or forces both neighboring integer defects to be zero, producing the exact model.
+
+**No proper transform.** Recomputed the ordinary overlap bound, Kneser saturation, and the quotient counts. In the multi-coset case the total and per-shift overlap bounds force even support and either fully saturated shifts or at most half as many nonsaturated shifts. Checked the exact total hole charge, the contribution of each outer point averaged over the group lifts, the inequalities (dge 2(e-u_0)), (d+2u_0le k-3), and the final strict contradiction. In the single-coset case verified exact saturation, disjoint residual sum support, positivity and all size hypotheses for the complemented lower-threshold trio, and propagation of the resulting period.
+
+**Proper transform.** Checked the grid lemma (including partial components and four-corner minimization), the coarser model's proper period and support inequalities, and the crucial same-orbit charge. P-hole allowance unused or counted twice supplies the first two discounts. The remaining pairs lie in the same coset of a two-coset orbit, with two full model contributions; the added-degree or initial-hole reserve supplies these terms without charging outside its budget. Recomputed both orientations, double-complement normalization, the local model price inequalities (truncate prices to sum to the lesser threshold and use the square-sum bound), the total rest counts, and the final subgroup-multiple rounding. Confirmed the global hole budget allows only one incomplete coset, so the common period truly extends across all labels.
+
+**Pair interpretation.** Verified the full-level case, the finite quotient/injectivity lift including filled representations, and the exact top stabilizer in the main theorem. The displayed scalar bound is (2.42) under H = Stab(S_t). Its outlier/hole refinement matches the numerical form of (2.43) with this same top-level (H), since the filled sets are the hulls of the indicated retained sets. The additional equality of stabilizers in the original structural conjunction does not follow and is false; the stated replacement by inclusion and the six-element obstruction are correct. This is not a claim that the original conjunction as written is true.
+
+Pass applies to the exact bytes listed above.
