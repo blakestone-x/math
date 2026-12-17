@@ -10,6 +10,7 @@ the precision results precision.json (first reading, two readers) and precision2
 folder.  Writes LIST.md, fields/<field>.md, index.json, REJECTED.md, ANSWERED.md,
 counts.json.
 """
+import glob
 import json
 import os
 import sys
@@ -50,8 +51,19 @@ def one_line(text):
 
 
 def load_audit():
-    p = os.path.join(ROOT, "audit.jsonl")
-    return {r["id"]: r for r in lint.load_jsonl(p) if r} if os.path.exists(p) else {}
+    out = {}
+    for p in sorted(glob.glob(os.path.join(ROOT, "audit", "*.jsonl"))):
+        for r in lint.load_jsonl(p):
+            if r and (r.get("ran") or r["id"] not in out):
+                out[r["id"]] = r
+    return out
+
+
+THREE = ("Question", "Counts as an answer", "Checker")
+
+
+def same_three(a, b):
+    return all(one_line(a["parts"].get(k, "")) == one_line(b["parts"].get(k, "")) for k in THREE)
 
 
 def gather():
@@ -61,7 +73,8 @@ def gather():
     out = []
     for folder, name in FIELDS:
         cand = lint.parse_entries(read("fleet/%s/candidates.md" % folder) or "")
-        final = {e["id"]: e for e in lint.parse_entries(read("fleet/%s/revised.md" % folder) or "")}
+        revised = {e["id"]: e for e in lint.parse_entries(read("fleet/%s/revised.md" % folder) or "")}
+        final = dict(revised)
         final.update({e["id"]: e for e in lint.parse_entries(read("fleet/%s/final.md" % folder) or "")})
         ref = {}
         p = os.path.join(ROOT, "fleet/%s/referee.jsonl" % folder)
@@ -89,23 +102,26 @@ def gather():
                     row["status"] = "refereed"
                 else:
                     d1 = [c1 for c1 in p1["cases"] if not c1["agreed"]]
-                    if not d1:
-                        row["status"] = "admitted"
-                        row["wording"] = "two blind readers agreed with the referee's key on 5 of 5 test cases"
-                    elif len(d1) >= 2:
+                    p2 = prec2["entries"].get(i)
+                    reread = p2 is not None and p2.get("read", 0) >= 5
+                    changed = i in revised and not same_three(revised[i], e)
+                    first = "two blind readers agreed with the referee's key on %d of 5 test cases" % (5 - len(d1))
+                    if len(d1) >= 2:
                         row["status"] = "rejected"
                         row["why_out"] = "wording: %d of 5 test cases disputed at first reading" % len(d1)
+                    elif not d1 and not changed:
+                        row["status"] = "admitted"
+                        row["wording"] = first
+                    elif not reread:
+                        row["status"] = "disputed"
+                    elif p2["disputed"] == 0:
+                        row["status"] = "admitted"
+                        why = "the entry was repaired once" if d1 else "the entry was updated after the search audit"
+                        row["wording"] = "%s; %s, and a third reader then agreed on 5 of 5" % (first, why)
                     else:
-                        p2 = prec2["entries"].get(i)
-                        if p2 is None or p2.get("read", 0) < 5:
-                            row["status"] = "disputed"
-                        elif p2["disputed"] == 0:
-                            row["status"] = "admitted"
-                            row["wording"] = ("two blind readers agreed with the key on 4 of 5 test cases; the "
-                                              "entry was repaired once, and a third reader then agreed on 5 of 5")
-                        else:
-                            row["status"] = "rejected"
-                            row["why_out"] = "wording: still disputed after one repair"
+                        row["status"] = "rejected"
+                        row["why_out"] = ("wording: still disputed after one repair" if d1
+                                          else "wording: disputed after the update that followed the search audit")
             a = row["audit"]
             if a and a.get("finding") == "answered" and row["status"] != "rejected":
                 row["status"], row["why_out"] = "answered", "search audit: an answer was found"
@@ -118,11 +134,11 @@ def vetting(row):
     r, a = row["referee"], row["audit"]
     risk = r.get("answer_risk", "not judged")
     if a and a.get("ran"):
-        found = {"none": "nothing newer found", "newer": "a newer result was found and the entry was updated",
-                 "unclear": "result unclear"}.get(a.get("finding"), a.get("finding"))
-        aud = "audit search on %s, \"%s\": %s" % (a.get("date", "2026-12-17"), a["query"], found)
-        if a.get("note"):
-            aud += " (%s)" % one_line(a["note"])
+        found = {"none": "nothing newer found", "newer": "a newer result was reported and the entry was updated",
+                 "unclear": "unclear"}.get(a.get("finding"), a.get("finding"))
+        aud = "audit search on %s, \"%s\": %s" % (a.get("date", "2026-12-17"), one_line(a["query"]), found)
+        if a.get("note") and a.get("finding") != "none":
+            aud += " (%s)" % one_line(a["note"]).rstrip(".")
     else:
         aud = "audit search not run (the search allowance ran out)"
     return ("*Vetting.* Referee: %s; risk that an answer already exists judged %s; %s. Sources: the referee "

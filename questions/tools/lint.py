@@ -94,7 +94,8 @@ def check_entry(e):
     for label in ("Question", "Counts as an answer"):
         for m in VAGUE.finditer(p.get(label, "")):
             warn.append("%s uses %r: give the test or the number instead" % (label, m.group(0)))
-    if "Partial" not in p.get("Counts as an answer", "") and "partial credit" not in p.get("Counts as an answer", "").lower():
+    counts = " ".join(p.get("Counts as an answer", "").split())
+    if "Partial" not in counts and "partial credit" not in counts.lower():
         err.append('Counts as an answer must say "Partial: ..." or "No partial credit."')
     st = p.get("Status", "")
     if not re.search(r"\b20\d\d-\d\d-\d\d\b", st):

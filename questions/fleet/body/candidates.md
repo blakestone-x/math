@@ -26,7 +26,8 @@ time and then received a human kidney [1]. In November 2026 a recipient treated 
 Mass General Brigham was reported to have reached one year with a gene-edited pig
 kidney, described as the longest for any patient [2]. For comparison, five-year graft
 survival of deceased-donor human kidneys transplanted in the United States in
-2017-2019 was 82.5% for recipients aged 18-34 and 66.1% for those aged 65 or older [3].
+2017-2019 was 82.5% for recipients aged 18-34 and 66.1% for those aged 65 or older
+[3].
 
 **Posed by.** A standing goal of xenotransplantation; case reports and the press track
 this record [1][2]. Sharpened here: the counting rule, the exclusion of brain-dead
@@ -54,24 +55,25 @@ confirmed [2].
 rewarmed keep a pig alive for 30 days after transplantation, when both of the
 recipient's own kidneys have been removed and no dialysis is given?
 
-**Counts as an answer.** Yes: a report of at least one recipient pig alive on day 30,
-with both native kidneys removed at or before the transplant and no dialysis, the
-organ's temperature log showing −150 °C or colder before rewarming, and serum
-creatinine measured through day 30. The temperature is the storage temperature of
-the 2026 pig-kidney work [2]; 30 days is the follow-up of the rat experiments [1].
-No: cannot be shown; open until a yes. Partial: survival beyond the two hours
-observed so far [3], or 30 days with one native kidney left in place.
+**Counts as an answer.** Yes: a report of at least one recipient pig (the donor itself
+or another pig) alive on day 30, with both native kidneys removed at or before the
+transplant and no dialysis, the organ's temperature log showing −150 °C or colder
+before rewarming, and serum creatinine measured through day 30. The temperature is the
+storage temperature of the 2026 pig-kidney work [2]; 30 days is the follow-up of the
+rat experiments [1]. No: cannot be shown; open until a yes. Partial: survival beyond
+the two hours observed so far [3], or 30 days with one native kidney left in place.
 
 **Checker.** The standard readouts of experimental transplantation: survival, urine
 output, serum creatinine and histology, together with the cooling and rewarming
 temperature log. Another large-animal transplant laboratory can repeat it from the
 published protocol in a few months.
 
-**Known.** Rat kidneys were vitrified, nanowarmed and transplanted; the rats were followed for 30 days, and kidney function matched that of
-healthy controls after day 14 [1]. An October 2026 preprint from a University of
-Minnesota team reports pig kidneys of human scale regaining partial function after
-vitrification and nanowarming, one of them after 366 days at −150 °C; transplanted
-kidneys showed blood flow and urine but were observed for only two hours [2][3].
+**Known.** Rat kidneys were vitrified, nanowarmed and transplanted; the rats were
+followed for 30 days, and kidney function matched that of healthy controls after day
+14 [1]. An October 2026 preprint from a University of Minnesota team reports pig
+kidneys of human scale regaining partial function after vitrification and nanowarming,
+one of them after 366 days at −150 °C; transplanted kidneys showed blood flow and
+urine but were observed for only two hours [2][3].
 
 **Posed by.** The 2026 preprint, which states that the method had not been
 demonstrated at the scale of clinically relevant organs [2]. Sharpened here: the
@@ -100,9 +102,9 @@ adult with type 1 diabetes who receives no immune-suppressing drug at any time, 
 that person from injected insulin for 365 consecutive days?
 
 **Counts as an answer.** Yes: a peer-reviewed or regulator-filed report of at least
-one adult with type 1 diabetes and no measurable C-peptide before treatment who,
-after receiving donor-derived or stem-cell-derived cells from another person and no
-systemic immune-suppressing drug, used no injected or pumped insulin for 365
+one adult with type 1 diabetes and no measurable C-peptide before treatment who, after
+receiving donor-derived or stem-cell-derived cells from another person and no
+immune-suppressing drug, systemic or local, used no injected or pumped insulin for 365
 consecutive days, with HbA1c at the end no higher than before treatment. One year
 matches the follow-up already reached without insulin independence [2]. No: cannot be
 shown. Partial: insulin independence for a shorter time, or meal-stimulated C-peptide
@@ -166,8 +168,8 @@ eyes from deceased organ donors, outside any recipient (Nature, 2022) [4]. A pre
 headline reports a first human whole-eye transplant; no visual outcome was found [5].
 
 **Posed by.** ARPA-H, through the THEA programme [1][3]. Sharpened here: the
-forced-choice test, the 18-of-20 criterion, the covered fellow eye and the
-independent examiners.
+forced-choice test, the 18-of-20 criterion, the covered fellow eye and the independent
+examiners.
 
 **Why it matters.** People blind from loss of the eye or optic nerve, for whom no
 treatment restores sight, and the teams funded to attempt the transplant.
@@ -194,11 +196,12 @@ by at least 23% in males and at least 26% in females in the same cohort, under t
 protocol of the US National Institute on Aging Interventions Testing Program (ITP)?
 
 **Counts as an answer.** Yes: an ITP report, or a study that follows the ITP protocol
-with concurrent untreated controls of both sexes, in which one treatment given in
-food or water meets both figures, whatever the starting age. The figures are the
-gains from rapamycin at 42 ppm started at 9 months [1]. No: cannot be shown; open
-until a yes. Partial: a treatment without an mTOR inhibitor that exceeds, in both
-sexes at once, the 22% (males) and 5% (females) of acarbose [2].
+with concurrent untreated controls of both sexes, in which one treatment given in food
+or water meets both figures, whatever the starting age. Restricted diets and genetic
+changes do not count. The figures are the gains from rapamycin at 42 ppm started at 9
+months [1]. No: cannot be shown; open until a yes. Partial: a treatment without an
+mTOR inhibitor that exceeds, in both sexes at once, the 22% (males) and 5% (females)
+of acarbose [2].
 
 **Checker.** The ITP's lifespan protocol in genetically heterogeneous UM-HET3 mice:
 treated and control groups of both sexes, median survival compared with a log-rank
@@ -208,9 +211,8 @@ runs until the mice have died.
 **Known.** Rapamycin at 42 ppm from 9 months of age increased median lifespan by 23%
 in male and 26% in female UM-HET3 mice, and maximal longevity in both sexes [1].
 Acarbose at 1,000 ppm from 4 months increased median lifespan by 22% in males but by
-5% in females [2]. The programme notes that acarbose works mainly in males [3].
-Rapamycin combined with acarbose did more than rapamycin alone in males and about the
-same in females [4].
+5% in females [2]. Rapamycin combined with acarbose did more than rapamycin alone in
+males and about the same in females [4].
 
 **Posed by.** The ITP exists to find such agents [3]. Sharpened here: the two figures
 taken from the programme's own rapamycin result, both sexes in one cohort, and the
@@ -236,16 +238,16 @@ the combination with rapamycin is excluded by the wording [4].
 
 `kind: value` `reach: lab` `checker: L` `cost: one lab, weeks per brain`
 
-**Question.** What is the mean number of neurons in the whole brain of adult women
-and of adult men without neurological disease, each to within 4 billion?
+**Question.** What is the mean number of neurons in the whole brain of adults without
+neurological disease, for women and for men separately, each to within 4 billion?
 
-**Counts as an answer.** Two determinations, from different laboratories or by
-different methods (isotropic fractionator; design-based stereology), each giving the
-mean for women and for men with a 95% confidence interval no wider than plus or minus
-4 billion, and agreeing with each other within 4 billion for each sex. Four billion
-is half the uncertainty of the 2009 estimate [2]. Ages and causes of death of the
-donors must be listed. No side: not applicable. Partial: one such determination, or
-the first estimate for women that meets the interval.
+**Counts as an answer.** Settled when two determinations, from different laboratories
+or by different methods (isotropic fractionator; design-based stereology), each give
+the mean for women and the mean for men with 95% confidence intervals no wider than
+plus or minus 4 billion, and agree with each other within 4 billion for each sex. Four
+billion is half the uncertainty of the 2009 estimate [2]. Ages and causes of death of
+the donors must be listed. No side: not applicable. Partial: a single determination
+that meets the interval for either sex.
 
 **Checker.** A second laboratory repeats the count on its own series of brains by
 isotropic fractionator or stereology, both standard methods, and compares means and
@@ -253,8 +255,8 @@ intervals. Weeks of bench work per brain.
 
 **Known.** The usual figure, 86.1 billion with an uncertainty of 8.1 billion, comes
 from a 2009 isotropic-fractionator study of adult male brains [2]. A 2025 essay argues
-that this sample cannot stand for the human population and that the plausible range
-is roughly 61 to 99 billion [1]. Two replies in the same journal defend "around 86
+that this sample cannot stand for the human population and that the plausible range is
+roughly 61 to 99 billion [1]. Two replies in the same journal defend "around 86
 billion" and a stereology-based range of 70 to 85 billion [3][4].
 
 **Posed by.** Goriely, in Brain [1], and the replies to him [3][4]. Sharpened here:
@@ -288,15 +290,14 @@ risk at a visit when no cancer was known or suspected?
 followed high-risk cohort (stored blood is allowed), with the cut-off locked before
 unblinding. Sensitivity is counted among participants whose stage I or II cancer was
 diagnosed before or at their next scheduled surveillance visit; specificity among
-participants free of pancreatic cancer through that visit. Both figures of [1] must
-be met and the 95% interval for sensitivity must lie above 50%. No: cannot be shown
-for all tests. Partial: such an evaluation of a named test that misses either
-figure.
+participants free of pancreatic cancer through that visit. Both figures of [1] must be
+met and the 95% interval for sensitivity must lie above 50%. No: cannot be shown for
+all tests. Partial: such an evaluation of a named test that misses either figure.
 
 **Checker.** The cohort's investigators unblind diagnoses after the laboratory has
 reported its calls; a statistician computes sensitivity, specificity and intervals.
-The assay can be rerun by a second laboratory on split samples; few groups hold such
-a cohort.
+The assay can be rerun by a second laboratory on split samples; few groups hold such a
+cohort.
 
 **Known.** A serum signature validated with a locked cut-off gave 78.5% sensitivity
 (95% CI 72.5-83.9) and 93.5% specificity (91.9-95.2) for early-stage disease, in 202
@@ -305,8 +306,8 @@ reached 86.8% for stage I or II, with false positives in 15.6% of high-risk cont
 [2]. A four-marker panel identified 87.5% of stage I and II cancers in a largely
 retrospective sample of 672 patients [3]. All compared diagnosed cases with controls.
 
-**Posed by.** The validation studies themselves call for confirmation in larger
-prospective studies [3]. Sharpened here: blood drawn before diagnosis, a locked
+**Posed by.** The authors of one validation study state that larger studies are needed
+to confirm their result [3]. Sharpened here: blood drawn before diagnosis, a locked
 cut-off, and the two figures of the best held-out validation [1].
 
 **Why it matters.** People with inherited risk, cysts or new diabetes who are followed
@@ -353,9 +354,8 @@ benchmark and the mean of all submissions (3.75) did better than random guessing
 The submission system stayed open after the challenge [1].
 
 **Posed by.** The TADPOLE organisers, who name the 4-point change as a useful target
-and report that no single submitted method reached it [1]. Sharpened here: scoring
-on visits after deposit, the two thresholds, and the exclusion of pooled
-submissions.
+and report that no single submitted method reached it [1]. Sharpened here: scoring on
+visits after deposit, the two thresholds, and the exclusion of pooled submissions.
 
 **Why it matters.** Alzheimer's trials enrol people expected to decline; sponsors and
 trial statisticians need forecasts of the cognitive endpoint itself.
@@ -428,9 +428,9 @@ method trained on the other five sites only?
 **Counts as an answer.** The end of this record is a proof of a ceiling set by the
 data; none is expected. Partial: any method with public code whose lowest per-site
 top-cause accuracy exceeds 0.30 under this protocol: inputs are the 168 binary
-symptoms as preprocessed for [1], following [2]; no cause label from the target site is used; the
-accuracy is the share of that site's deaths whose assigned cause equals the
-gold-standard cause. No partial credit for a higher average with a lower minimum.
+symptoms as preprocessed for [1], following [2]; no cause label from the target site
+is used; the accuracy is the share of that site's deaths whose assigned cause equals
+the gold-standard cause. No partial credit for a higher average with a lower minimum.
 
 **Checker.** A script that reruns the six leave-one-site-out fits from the claimant's
 code and counts matches against the gold-standard causes. The data can be downloaded
@@ -482,8 +482,8 @@ the public test partition.
 free, and the organisers state that it stays open indefinitely [1].
 
 **Known.** The organisers' baseline scored 9.7% and the top entry 5.8% when the
-competition closed in June 2024 [1]. A 2026 paper lists later entries at 5.68% and
-its own, a pretrained encoder with an ensemble merged by a language model, at 5.10%,
+competition closed in June 2024 [1]. A 2026 paper lists later entries at 5.68% and its
+own, a pretrained encoder with an ensemble merged by a language model, at 5.10%,
 ranked first [2]. On the '25 benchmark (256 electrodes, 1,450 held-out sentences) the
 same approach scored 1.76% [2].
 
@@ -513,24 +513,24 @@ predict success or failure of phase III drug trials registered on ClinicalTrials
 as labelled by the public Clinical Trial Outcome (CTO) procedure, with an area under
 the precision-recall curve of at least 0.623 at a 30% success rate?
 
-**Counts as an answer.** Yes: code and weights deposited with a public timestamp. The
-test set is every interventional phase III drug trial whose primary completion date
-falls after the deposit and which later receives a CTO label [2]; successes are
-subsampled to 30% of the set, as in the test sets of [1]; the lower end of a 95%
-bootstrap interval of the area is at least 0.623, the retrospective phase III score
-of [1]. No: cannot be shown. Partial: the same for phase II against 0.607 [1], or a
-point estimate above 0.623 whose interval reaches below it.
+**Counts as an answer.** Yes: code and weights deposited with a public timestamp and a
+closing date. The test set is every interventional phase III drug trial whose primary
+completion date falls between deposit and closing date and which receives a CTO label
+[2]; successes are subsampled to 30% of the set, as in the test sets of [1]; the lower
+end of a 95% bootstrap interval of the area is at least 0.623, the phase III score of
+[1]. No: cannot be shown. Partial: the same for phase II against 0.607 [1], or a point
+estimate above 0.623 whose interval reaches below it.
 
 **Checker.** A script that takes the deposited predictions, the registry's completion
 dates and the CTO labels [2], subsamples, and computes the area with its bootstrap
 interval. All inputs are public; an hour of computing once the labels exist.
 
-**Known.** HINT, trained on trials before a split date in 2014 and tested on later ones, reported
-areas under the precision-recall curve of 0.772, 0.607 and 0.623 for phases I, II and
-III, on test sets built at success rates of 70%, 33% and 30% [1]. The CTO dataset
-labels about 479,000 trials automatically; its labels agree with the hand-curated
-test labels of [1] at an F1 of 0.91, and 0.94 for phase III [2]. TrialBench adds
-related prediction tasks on the same registry [3].
+**Known.** HINT, trained on trials before a split date in 2014 and tested on later
+ones, reported areas under the precision-recall curve of 0.772, 0.607 and 0.623 for
+phases I, II and III, on test sets built at success rates of 70%, 33% and 30% [1]. The
+CTO dataset labels about 479,000 trials automatically; its labels agree with the
+hand-curated test labels of [1] at an F1 of 0.91, and 0.94 for phase III [2].
+TrialBench adds related prediction tasks on the same registry [3].
 
 **Posed by.** The HINT authors: predicting results would avoid running trials that
 will fail [1]. New here: the test on trials unfinished at deposit, which removes
@@ -554,16 +554,17 @@ Nearest result: retrospective time-split scores [1][2].
 
 `kind: census` `reach: compute` `checker: P` `cost: days of analysis on public data`
 
-**Question.** For which countries that had no national monthly death counts when the
-WHO made its 2022 estimates of excess deaths in 2020-2021, and whose counts for all 24
-months are now in the World Mortality Dataset, does the observed excess fall inside
-the WHO's 95% credible interval?
+**Question.** For which of the countries that had supplied no national monthly death
+counts for any month of 2020-2021 when the WHO made its 2022 estimates of excess
+deaths, and whose counts for all 24 months are now in the World Mortality Dataset,
+does the observed excess fall inside the WHO's 95% credible interval?
 
 **Counts as an answer.** The full list of such countries, each marked inside or
-outside, with the dataset commit named. Observed excess is registered deaths, as
-published, minus the WHO's own expected deaths for that country [2]. The list is
-complete when it covers every country that meets both conditions at the named
-commit. Partial: each country checked in this way is one item of progress. A
+outside, with the dataset commit named. Which countries had supplied no monthly counts
+is read from the WHO's data files [2]; in [1] they are 94 of 194. Observed excess is
+registered deaths, as published, minus the WHO's own expected deaths for that country
+[2]. The list is complete when it covers every country that meets both conditions at
+the named commit. Partial: each country checked in this way is one item of progress. A
 comparison that uses a different expected-deaths baseline does not count.
 
 **Checker.** A script that reads the WHO's published code and generated data [2] and
@@ -577,13 +578,13 @@ were predicted from covariates [1]. The WHO's global figure was the lowest of th
 the others being from The Economist and IHME [1]. The World Mortality Dataset now
 holds all-cause deaths for 128 countries and territories [3].
 
-**Posed by.** New here. The WHO team compared its estimates with two rival models
-but had no later counts to test against [1]; countries that have reported since
-supply that test.
+**Posed by.** New here. The WHO team compared its estimates with two rival models but
+had no later counts to test against [1]; countries that have reported since supply
+that test.
 
-**Why it matters.** The WHO and national statistics offices must estimate deaths
-where registration fails; whether the intervals held is the evidence for trusting
-the model in the next emergency.
+**Why it matters.** The WHO and national statistics offices must estimate deaths where
+registration fails; whether the intervals held is the evidence for trusting the model
+in the next emergency.
 
 **Status.** Not found answered in the sources read on 2026-12-17. No web search could
 be run for this entry (quota exhausted). Queries left for the referee: "WHO COVID-19
