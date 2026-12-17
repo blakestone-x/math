@@ -1,0 +1,8 @@
+# Root audit: PASS
+
+17 December 2026. The two exact mathematical statements were checked for consistency and verified against the source formula. No external peer review.
+
+- Square-band proof SHA-256 `87b192a8a853ab9dc0a3bf526d02ef04be47f2991dd26d58e6afa77e984cd131`: independently derived the bilinear coordinates, det(a,b)=1, width exactness, 2η opposite angular bound and uniform diameter bound; reconstructed the apex signed coordinates and filler triangle. Replayed all seven rational differences. The parallel limit reduces exactly to the square of the strip width; adding both opposite bounds cancels the quadratic difference. If w≠0 it forces 1−2p<5/16, whereas p≤17/50 gives ≥8/25. If w=0 the two widths and unit area force a square. Rectangle equality at p=1/π is consistent in both papers.
+- Trapezoid-phase proof SHA-256 `ad3a66869e0ba9ae8800569e991839ed7222e9595b1d7a4dffe0d4326222bc95`: verified centering even if one leg leans outward, the nonparallel wedge aperture and missing triangle, and exact reduction to the height H=L for any feasible target ≥1. At the feasibility boundary equality forces the endpoint in the tilt interval and the smallest legal height; strictly off-center tilts cannot match the active angle term. The strict convexity at L=1 gives the unique coexistence threshold and exactly two shapes there; the endpoint bisection is already covered by the source. The tranche restricted to trapezoids does not cover arbitrary quadrilaterals beyond the separate proved interval.
+
+Source citation checked: Bogosel–Bucur–Fragalà, arXiv:2609.07929v1, Remark 7(ii), formula (13), and Theorem 1 for bisection. These packets do not re-prove the source theorem or establish historical priority.
