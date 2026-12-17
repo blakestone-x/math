@@ -1,0 +1,16 @@
+# Independent exact audit: stationary annular linkage, version 2
+
+Audited 2026-12-17 at 05:52 UTC. Source: `stationary-linkage.md`. I read the complete literal version 2, including the opening Morgan paragraph, all sections 1–6 (including the Möbius application), and the entire bibliography and scope. SHA-256 of the exact bytes audited:
+
+`df8fd016cfa8f87d785d8a2a261db25d9e4522677395bdf9c2f9f25ec52a31f1`
+
+**FINAL PASS for these exact bytes.** This is a mathematical audit, not external peer review or formal verification. No publication was performed by the auditor.
+
+- Under the stated annular incidence hypotheses, the disk turns, consecutive chord direction relation, endpoint normal geometry and scalar force equality close without a reflection or minimality assumption. The nonzero case forces the identical orientation (not only parallelism) and rectangular repeated pairs.
+- In the zero-force case, the two exterior circle centers coalesce in each disk. The opposite midpoint offsets give the equilateral center linkage, and the vertical period gives the stated complex sum. The incidence test is sufficient by the Jordan disk and unused-branch arguments, with full developed translates included.
+- The oriented arc integral contributes the sector areas and the two chord terms with positive signs; restoring the separators adds or subtracts the signed circular segments. This independently yields the stated area and length formulas, their invariance even per component, and the ratio monotonicity. The lower-bound prefactor is sharp for each disk count by the given simultaneous limit; there is no claim of pointwise sharpness at a fixed total area.
+- The alternating two-angle base geometry has strict embedding slack, including when the separator is concave. The two real period constraints have rank two at that base. After translation removal and finite relabeling/isometry choices the local family retains dimension 2n−2. The statement concerns stationary, not necessarily stable or minimizing, configurations.
+- The Möbius calculation uses only the specified embedded stationary annulus upstairs and label-preserving free involution. The scaling gives total area (m+q)/2 and leaves perimeter equal to the downstairs cost, while Brouwer forces even multiplicity. The zero-force bound and the positive-force repeated-pair lower barrier exclude the other cases at cost at most K. No claim that arbitrary minimizers have that incidence is made here.
+- Checked the added attribution against Frank Morgan, arXiv:1605.07423, remarks after Theorem 1.4 and Figure 1. Morgan indeed describes a flexible planar necklace of equal-curvature bubbles surrounding a zero-pressure chamber, preserving areas and pressures, and imposes closure/central-area constraints. The distinction drawn here, a nonzero period with two alternating pressures and explicit conservation and invariants, is accurate and does not claim priority. The Corneli citations are consistent with the stationary quadrilateral geometry being used.
+
+Verdict applies only to the exact SHA displayed above.

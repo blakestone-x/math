@@ -1,0 +1,7 @@
+# Audit and reproduction
+
+**PASS (independent internal mathematical audit).** The exact joined theorem was independently checked for primitive winding, the lifted topology, glide action, area and perimeter scaling, chart uniqueness and endpoints, geometric embedding, all choices and ties, and the contrasting cylinder example. Two independent readers checked the wrapping reduction, including the Klein cut-and-transfer, compactness and tail control, the signed second variation, leaf removal and the primitive cycle. Two independent readers checked the substantive linkage proof. An attribution-only delta to the latter, crediting Morgan’s flexible planar necklaces and adding the reference, was separately checked. No author's self-audit of an appendix was counted as independent.
+
+Run `node check-diagonal.js` to check the four strict diagonal examples and the cylinder comparison by outward rational rounding. The two appendices are required dependencies; their exact hashes are pinned in the main text and the manifest.
+
+The target is the infinite-strip statement of [Corneli et al., Remark 6.7](https://www.ams.org/tran/2004-356-09/S0002-9947-04-03551-2/S0002-9947-04-03551-2.pdf#page=39). A December 17, 2026 search for double bubbles on flat Möbius, cylinder, and Klein surfaces did not find an earlier complete classification; no priority is claimed. Compact Klein bottles are outside the theorem. Internal audit is not external peer review or formal verification.
