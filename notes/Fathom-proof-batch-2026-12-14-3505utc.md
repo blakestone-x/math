@@ -1,0 +1,1 @@
+Two exact full independent audits confirm the pressure-free surface theorem and the higher-dimensional pressure criterion, the local ideal-layer theorem, and unique examples beyond ordered wetting. No general metric interval theorem is claimed.
