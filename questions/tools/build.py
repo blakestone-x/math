@@ -239,6 +239,16 @@ def main():
             if r["status"] == "answered":
                 a = r["audit"]
                 ans.append("- **%s** · %s. %s %s" % (r["id"], r["title"], one_line(a.get("note", "")), a.get("source", "")))
+    early = [r for folder, name, rows in data for r in rows
+             if r["status"] == "rejected" and (r["referee"] or {}).get("reason", "").startswith("answered")]
+    if len(ans) == 2:
+        ans.append("The audit found none: on 17 December 2026 every surviving entry was still open as "
+                   "written, as far as one search each could tell.\n")
+    if early:
+        ans.append("\nFound answered earlier, by a referee rather than by the audit, and refused rather "
+                   "than listed here. The reason is in [REJECTED.md](REJECTED.md).\n")
+        for r in early:
+            ans.append("- **%s** · %s." % (r["id"], r["title"]))
     open(os.path.join(ROOT, "ANSWERED.md"), "w", encoding="utf-8").write("\n".join(ans) + "\n")
     json.dump(counts, open(os.path.join(ROOT, "counts.json"), "w"), indent=1)
     keys = ("candidates", "draft", "refereed", "disputed", "admitted", "rejected", "answered")
