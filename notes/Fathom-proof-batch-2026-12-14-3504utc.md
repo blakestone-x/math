@@ -1,0 +1,1 @@
+Two independent audits of the exact periodic Steiner comparison, projected CMC flux, and original-minimizer recovery. The cubic corollary identifies Cylinder String under both full projections and noninterleaving, not all cubic minimizers.
