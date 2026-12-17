@@ -1,0 +1,1 @@
+Two independent checks of the exact simplicial classification and graph formula. A weighted entropy reveal and Hall allocation prove a higher-face extension; the counterexample refutes only the chosen monotone-weight certificate, not any general sharpness conjecture.
