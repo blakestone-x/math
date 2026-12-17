@@ -1,0 +1,1 @@
+Independently audited strict midpoint violations for sufficiently collapsed skew or rectangular flat tori in every dimension at least three. Includes an exact reproducible chart check. No cubic claim.
