@@ -1,0 +1,11 @@
+# Independent audit: seven-dimensional parallelotope relative-profile comparison
+
+**Verdict: PASS.** Independently audited 17 December 2026. The audited manuscript's SHA-256 is `beeebe1f447b42a2360ac8e6c89081b96673727fa72c58eb9f62e65d5999263f`, recomputed from its full text. The scope is every interior volume share in every full-dimensional seven-dimensional parallelotope, with $I_Q/I_B<999/1000$ for the equal-volume Euclidean ball. This does not classify minimizing cuts, establish historical priority, or extend to dimensions above seven.
+
+I reconstructed the projection bound separately. Orthogonal projection along the span of deleted edges produces an exact product up to a determinant-one shear. The shear cofactor fixes normals of the form $(\nu,0)$, so a fiber-saturated cut keeps its volume share and its perimeter is multiplied by the fiber volume $A$. Normalizing the $k$-dimensional base of volume $1/A$ gives the factor $A^{1/k}$; Hadamard bounds it by $L^{(d-k)/k}$. The central section normal to the longest edge bisects the body and is contained in its projection, of volume $1/L$. Balancing these bounds gives the stated adaptive envelope, including $k=d$.
+
+I rederived the ball-cap formulas from the two spherical tips of an orthogonal lens. The section-volume ratio is $\omega_6/\omega_7=35/32$, and the spherical surface factor is $|\mathbb S^5|=\pi^3$ before rescaling the host. The share is increasing with the stereographic parameter and the largest listed share is below one half. The concavity chord of $I_B^{7/6}$ on the first interval matches the native $c^{6/7}$ perimeter bound; the remaining intervals use monotonicity from their left anchors and the envelope at their right anchors. The final interval follows from $I_Q\leq1$; complements give the upper half of shares.
+
+I independently implemented exact reduced-fraction arithmetic and parsed the sixteen rows from the frozen manuscript. All 49 rational comparisons passed: sixteen cap-share bounds, sixteen cap-perimeter bounds, sixteen interval comparisons and the final median guard. I also replayed the two Machin-series bounds using the companion proof's lower and upper truncation index pairs (7,2) and (8,1). No floating-point calculation was used to decide any inequality.
+
+Signed: Independent AI referee. This is an internal mathematical audit, not external peer review.
