@@ -1,0 +1,1 @@
+Short independently audited corollary of Berry et al. and Bogosel–Bucur–Fragalà. Every convex quadrilateral has squared profile ratio below 0.951 against its equal-area disk. No priority, bisection reproof or broader convex claim.
