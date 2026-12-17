@@ -1,0 +1,1 @@
+A single finite set realizes the rank-subtracted entropy envelope simultaneously for all real linear projections, with logarithmic support and largest-fiber errors. This extends homogeneous linear projection entropy inequalities to arbitrary ranks, not a resolution of arithmetic Kakeya.
