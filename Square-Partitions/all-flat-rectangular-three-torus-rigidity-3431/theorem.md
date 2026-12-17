@@ -1,0 +1,71 @@
+# All-flat minimizing double bubbles on rectangular three-tori are Double Slabs
+
+## Theorem
+
+Let \(T=\mathbb R^3/\Lambda\) be an orthogonal rectangular flat three-torus with periods \(l_1,l_2,l_3>0\). Prescribe three strictly positive volumes summing to \(V=l_1l_2l_3\), and minimize the total interface area counted once among three-label finite-perimeter partitions. Suppose every connected regular interface sheet of a minimizer is totally geodesic, that is, its full second fundamental form vanishes. Then the minimizer consists of three consecutive slabs perpendicular to a coordinate of maximal period \(L=\max_i l_i\). Its area is \(3V/L\).
+
+Here “totally geodesic” is stronger than zero mean curvature. This does not say that the Double Slab minimizes for all volumes, or that a minimizer with one flat interface must be a Double Slab. The conclusion holds for every positive volume triple *conditional on all interfaces being flat*.
+
+We first prove a geometric reduction valid on any orientable flat three-torus: a flat-interface regular three-label cluster with \(120^\circ\) triple lines and no four-label points is either a parallel-plane partition, or invariant along one rational circle, with a trivalent straight network in its two-dimensional transverse quotient. This reduction makes no minimizing or volume-size assumption beyond the stated local structure.
+
+## 1. Regularity and closed sheet components
+
+We use the usual local structure of minimizing three-dimensional clusters, as in [LM, Theorem 1.1 and §2.2]. It applies to a fixed-volume minimizer on a flat torus by working in small Euclidean charts with the standard remote volume-fixing variations. For specificity on that point, the interface adjacency graph is connected: otherwise a union of positive labels of volume strictly between zero and \(V\) has perimeter zero. Two regular patches along a spanning tree give two independent first-order volume responses, and may be arranged outside a sufficiently small ball around any given point. This yields local \((\Lambda_0,r_0)\)-minimality with a penalty bounded linearly by changed volume, which is the local hypothesis in [LM]. The resulting sheets are regular up to their triple curves, one sheet of each incident pair at a triple point. No tetrahedral point is possible with three labels: each pair of sectors at a tetrahedral point shares an interface and the four sectors consequently require four distinct labels.
+
+The regular sheet components have compact embedded closures that are orientable surfaces, possibly with boundary. To see finiteness and the absence of any hidden identifications, cover the compact interface by finitely many local plane or \(Y\) charts. Each fixed pair has at most one local sheet if present in such a chart, and a chart at a triple point gives exactly one local half-sheet for each of its three pairs. Every component meets this finite chart cover. If a closure meets a triple line, it therefore has its genuine embedded one-sided boundary there, not two coincident ends. The closures are oriented by the normals pointing out of either fixed chamber. There are finitely many triple components by the same chart argument, and each is a compact embedded circle.
+
+When the sheets are flat their tangent planes, measured in the global parallel frame of the flat torus, are constant on each connected sheet. At a triple line, the two distinct incident tangent planes intersect in the line tangent to the junction, so the triple curve is locally straight. Consequently it is a whole closed geodesic with nonzero primitive winding vector in \(\Lambda\) up to sign. The flat sheets are smooth up to these straight boundaries even if one uses only the \(C^{1,\alpha}\) local parametrization in the regularity input.
+
+A flat sheet with boundary is an annulus. Indeed its Gaussian curvature and the geodesic curvature of its boundary both vanish; Gauss–Bonnet gives \(\chi=0\), and the compact connected orientable surface classification gives the annulus as the unique case with nonempty boundary. Its two boundary geodesics are homotopic up to orientation inside its closure, hence their ambient winding vectors are the same up to sign. So their directions are parallel, without having to assume beforehand that a lift of the whole sheet is an embedded strip.
+
+A flat sheet without boundary is an entire affine two-torus. Its lifts are affine planes: any Euclidean tangent direction stays tangent everywhere and its parallel flow is complete on the compact sheet. A lift therefore contains the full affine plane through any point. Restriction of the covering map to that plane realizes the compact embedded sheet as the plane modulo the rank-two sublattice of periods tangent to it. In particular its ambient winding group has rank two.
+
+## 2. A trivalent network forces a common circle for every sheet
+
+Assume there is a triple curve. Take one connected incidence network \(\mathcal N\), where junction curves and sheet closures are joined when incident. Every sheet of this network has boundary, and the annulus argument propagates one primitive direction \(v\in\Lambda\) (up to sign) through every sheet and junction in this network. The constant vector \(v\) is tangent to these compact sheets and to their boundaries, so its translation flow preserves their closures for all time. Hence \(\mathcal N\) is the full inverse image of its projection \(G\) under the quotient
+\[
+ q_v:T\longrightarrow Q_v=v^\perp/\operatorname{pr}_{v^\perp}(\Lambda).
+\]
+The group \(\mathbb R v/\mathbb Z v\) is a circle since \(v\) is primitive. The quotient is a flat two-torus: extend \(v\) to an integer basis of \(\Lambda\); the other two basis vectors project to a lattice basis. Local product charts identify the quotient of a sheet with a geodesic edge, and a junction with a vertex having three sectors of angle \(2\pi/3\). Since \(\mathcal N=q_v^{-1}(G)\) and the sheets and junctions have the stated local embedded structure, no spurious crossings or overlapping edges are created by projection. The finite embedded graph \(G\) has a vertex, and every edge is incident to two vertices counting a loop edge twice.
+
+Each connected component of \(Q_v\setminus G\) is an open topological disk. Here this assertion refers to the complement of the one network, not to actual chamber components of the whole partition. For a face, take its completion with one boundary copy per edge-side incident to the face and one corner per incident open sector at a vertex. If a face meets more than one sector at the same vertex, the corners in the completion remain distinct. This is the standard normalization of a face of a finite graph embedded in a surface: use separate closed half-strips on the edge interiors and separate closed wedge sectors near vertices, joined to the unchanged face interior. It is a compact connected orientable surface with piecewise geodesic boundary and the original face as its interior. Its boundary is nonempty, and contains a corner: a boundary point in an edge interior can be followed on its incident edge-side to an endpoint vertex; if a vertex is already in the boundary there is an incident sector. At each corner the interior angle is \(2\pi/3\). If there are \(N_F>0\) such corners counted with incidence, Gauss–Bonnet gives
+\[
+                     2\pi\chi = N_F\,(\pi/3).
+\]
+Thus \(\chi>0\); the normalized surface is a disk and has exactly six corners. No assumption that a developed polygon is embedded was used.
+
+The preimage of any one such open disk under \(q_v\) is a trivial circle bundle over it. In particular, every loop lying in this preimage has ambient winding in \(\mathbb Z v\). This also follows directly from the homomorphism on periods, whose kernel is \(\Lambda\cap\mathbb R v=\mathbb Z v\). Any other incidence network is disjoint from \(\mathcal N\) and lies in a connected component of its complement, hence within the preimage of one of these disks. A triple geodesic there must have primitive direction \(v\) or \(-v\); the annulus argument propagates it throughout that network. A closed sheet without boundary would also be disjoint from \(\mathcal N\), but its rank-two ambient winding group cannot lie in \(\mathbb Z v\). Such a sheet is impossible in the presence of the chosen junction network.
+
+All interfaces therefore have the one common tangential direction \(v\). Each chamber indicator has distributional derivative zero along \(v\), since its reduced boundary has normals perpendicular to \(v\), and is invariant almost everywhere under the whole translation circle. For example integrate its derivative against translated smooth test functions; this gives invariance in the sense of distributions and hence in \(L^1\). It factors through \(Q_v\) by averaging over the circle fibers. The quotient is a three-label planar partition with straight edges and genuine triple junctions. Its normalized complementary faces are disks with six corners by the same Gauss–Bonnet argument applied to the full quotient graph, if there is more than one graph component. This proves the geometric reduction relevant to the triple-curve case.
+
+## 3. A minimizing straight quotient must be hexagonal, and loses on rectangular three-tori
+
+Write \(W=|v|\) and \(s_v\) for the systole (length of a shortest noncontractible geodesic) of \(Q_v\). Every circle fiber has length \(W\); volumes and interface areas of the pullbacks are exactly \(W\) times the quotient areas and lengths, respectively, by local product volume forms. If the original cluster minimizes, the quotient minimizes for its own two prescribed planar areas: a planar competitor with shorter perimeter would lift to a valid three-dimensional competitor of smaller interface area.
+
+By [C, Theorem 6.1], among the five types of planar minimizer, a straight-interface configuration with triple vertices can only be a standard hexagon tiling. Indeed the standard double bubble, the standard chain, and the band lens each have a nonzero-curvature arc at positive areas, and the double band has no junction. Alternatively [C, Proposition 5.4.23] applies directly once the quotient is a tiling. By [C, Proposition 5.4.13 and Corollary 5.4.12] this hexagon tiling occurs only on the hexagonal flat torus and has length \(3s_v\) in unnormalized units. These conclusions concern minimizers, including ties, and not every stationary straight tiling.
+
+The physical area of the three-dimensional product is therefore \(3W s_v=3M\), where
+\[
+ M=\min\{|v\times w|:w\in\Lambda,\ w\notin\mathbb R v\}.
+\]
+This is the projected-vector formula for the quotient systole and the minimum is attained in its projected lattice. In coordinates of the rectangular torus, the three components of any such cross product are integer multiples of \(l_2l_3,l_1l_3,l_1l_2\), respectively. Thus \(M\ge\min_{i<j} l_i l_j=V/L\). The Double Slab competitor perpendicular to a longest direction has area \(3V/L\), so a minimizing hexagon product would have to satisfy \(M=V/L\).
+
+At an attaining \(w\), equality in this bound means exactly one cross-product component is nonzero, in a direction \(e_k\) with \(l_k=L\). Since \(v\) and \(w\) are perpendicular to the cross product, both are in the complementary coordinate plane. In that plane write \(v=(l_i a,l_j b)\) with coprime \(a,b\in\mathbb Z\). Orthogonal projection of the two-dimensional coordinate lattice onto the line perpendicular to \(v\) gives exactly the periods
+\[
+           \frac{l_i l_j}{W}\,\mathbb Z.
+\]
+Indeed the signed projections of \((l_i m,l_j n)\) on its unit normal are \(l_i l_j(an-bm)/W\); these generate all multiples by Bézout. The remaining coordinate gives the perpendicular period \(l_k\mathbb Z\). Hence \(Q_v\) is rectangular, not hexagonal: a rectangular planar lattice has at most four shortest nonzero vectors whereas a hexagonal one has six. This contradicts the necessary quotient shape. No all-flat minimizer has a triple curve.
+
+## 4. Parallel planes and equality
+
+Without triple curves every sheet is a closed affine two-torus, as in §1. Such a torus is a level of a primitive dual character \(x\mapsto k\cdot x\bmod1\), \(k\in\Lambda^*\). Two of these tori of nonparallel normals would intersect: the continuous map from \(T\) to the two-circle torus given by their two primitive integer characters is surjective, since it has full rank differential and the target is connected. Disjoint sheets consequently have parallel normals and use one primitive \(k\) up to sign. Their complements are consecutive slabs, each with a constant label. At least three sheets are required for three positive labels. The area of each level torus is \(V|k|\), by coarea of its constant-length gradient character and the equality of the areas of all parallel level tori.
+
+For the rectangular lattice \(k=(m_1/l_1,m_2/l_2,m_3/l_3)\) with \(m_i\in\mathbb Z\), not all zero, so \(|k|\ge1/L\), with equality only for one nonzero integer \(\pm1\) along a longest coordinate. Since the Double Slab competitor has total area \(3V/L\), equality requires exactly three sheets and this normal. Three consecutive slabs with all three labels present give the claimed Double Slab.
+
+## References and scope
+
+* [LM] G. P. Leonardi and F. Maggi, [Improved convergence theorems for bubble clusters. II. The three-dimensional case](https://arxiv.org/pdf/1505.06709), Theorem 1.1 and §2.2, local regularity of almost-minimizing clusters.
+* [C] J. Corneli, P. Holt, G. Lee, N. Leger, E. Schoenfeld, and B. Steinhurst, [The double bubble problem on the flat two-torus](https://arxiv.org/pdf/math/0308262), Theorem 6.1, Proposition 5.4.13 and Corollary 5.4.12, planar minimizer classification and the straight hexagonal case.
+* M. Carrión Álvarez, J. Corneli, G. Walsh, and S. Beheshti, [Double bubbles in the 3-torus](https://arxiv.org/pdf/math/0208120), Conjecture 2.1 and Figure 1, the broader three-dimensional classification problem.
+
+A December 17, 2026 literature check covered flat three-torus double bubbles, stable cluster interfaces, and the flat two-torus classification. No claim of historical priority, formal verification, general cubic classification or resolution of the volume transition is made.
