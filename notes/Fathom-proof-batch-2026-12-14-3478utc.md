@@ -1,0 +1,1 @@
+Exact minimum and full equality classification near the predicted cubic crossover when the two equal labels occupy opposite coordinate half-periods. No reflection assumption. A structural corollary uniformly separates every other competitor at or below the model scores from every such template. This does not settle unrestricted cubic Double Bubble.
