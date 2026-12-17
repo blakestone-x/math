@@ -1,0 +1,1 @@
+Analytic 17-area family and uniform quadratic finite-perimeter gap. The local area Hessian has one positive and sixteen negative eigenvalues; its pressure map is locally invertible. Uses independently certified 3517, finite arc replacement including major arcs, and a cold audit. No global optimality or general pressure coordinate claim.
