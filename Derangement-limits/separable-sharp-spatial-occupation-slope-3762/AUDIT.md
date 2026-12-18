@@ -1,0 +1,1 @@
+Independent cold audit checked the jump-resolvent Puiseux bounds, shifted radial positivity, signed pairing across the Green singularity and the two-pass improvement of the convolution remainder. The estimate proves profile regularity and a discrete derivative asymptotic, not a numerical value, a solver-rate certificate or an instantiated constant. Internal review only.
