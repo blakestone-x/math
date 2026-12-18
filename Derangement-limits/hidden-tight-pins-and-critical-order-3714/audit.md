@@ -1,0 +1,3 @@
+# Internal adversarial audit
+
+Two independent cold audits checked the long-pin recovery argument and the example. The upper convolution tail remains summable when a tight component has the same growth but cycle rank greater than two. The lower witness must activate all virtual gaps, not literally all tight strips. For the critical example the audits checked all-alternate relative word regularity, compressed alignment and recovery of the common antidiagonal, directional star independence and the endpoint factor 4/9. Both independent finite enumeration and root replay matched every reported count. No universal constant, historical priority, or external peer-review claim.
