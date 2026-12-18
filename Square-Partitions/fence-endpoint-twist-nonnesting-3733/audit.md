@@ -1,0 +1,3 @@
+# Cold audit
+
+Independently checked the fixed-area signed Green formula, orientation signs, strict mixed derivative including its straight limit, and strict Monge comparison. The shorter-corner rolling argument checks the inward nearest normal, the acute endpoint exclusion, the shared outer endpoint angle at most half the outer turn, and the final L/π<L/3 radius bound. The claimed regime is positive minor minimizing arcs with outer occupied-wall turn at most π/2 and L/3 interior rolling disks. No automatic full proper rectangle, equal-target uniqueness theorem, or global successor existence is asserted.
