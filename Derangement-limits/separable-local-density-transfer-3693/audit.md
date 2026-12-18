@@ -1,0 +1,1 @@
+The cold referee reconstructed the Lagrange coefficient cancellation, Fourier local bound, late conditional group independence on arities and continuation choices, two forced local atoms in each shell, the geometric shell sum, and cutoff balancing. No finite second-order term or evaluated certified interval is claimed.
