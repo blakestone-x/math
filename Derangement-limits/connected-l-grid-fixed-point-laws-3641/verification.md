@@ -1,0 +1,3 @@
+# Verification
+
+An independent internal referee reconstructed the shuffled-word encoding, the positive cell proportions from [Alshammari–Bevan](https://arxiv.org/html/2408.00607v4), the separated stopping times and conditional renewal laws, and the removal of gridding-size bias using only endpoint data. The proof includes empty cells in alternative griddings, uses both parities, and concerns precisely the stated signs. The finite Node replay gives 196 originals and 924,388 proposed alternatives, with no violation of the cut-localization claim. This is a supplementary test, not a computational proof of the limit. No formal verification or external peer review is asserted.
