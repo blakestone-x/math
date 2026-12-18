@@ -1,0 +1,1 @@
+The reduction identity, lattice denominator, congruence, finite-index threshold and arbitrary two-adic branch passed independent internal reconstruction. `python3 check.py` checks 18,568 exact abstract factor-obstruction triples through 200,000 for the supplied criteria; the proof itself is not restricted to that range. The full Gutkin irreducibility conjecture remains open.
