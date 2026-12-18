@@ -1,0 +1,29 @@
+# Exact ten-pattern basis for Bevan C2
+
+Let \(C_2\) have top row (−,−), bottom row (+,−), with integer cuts \(x,y\) and values at most \(y\) assigned to the bottom. The exact ordinary permutation-class basis is
+\[
+2134;\quad34125,34152,34512,35124,45123;\quad
+463152,463512,563142,563412.
+\]
+Only a bounded finite check is used to identify the list, after proving that every nongriddable permutation has a nongriddable subpattern of size at most eight. This supplies the missing completeness proof for the ten-pattern conjecture on Bevan PP25 slide 27. The broader 2×2 finite-basis theorem is due to [Albert and Brignall](https://arxiv.org/abs/1511.00473), who also use the relative horizontal juxtaposition and ordinate comparison; below the special sign pattern allows a short explicit witness.
+
+## Column intervals and obstructions
+
+Write \(L_x\) and \(R_x\) for the legal bottom thresholds if one considers respectively only positions \(\le x\) and only positions \(>x\). For a left ascent \(u<v\) the constraint is \(y\ge u\); for a left descent \(u>v\) it is \(y<u\). For a right ascent \(u<v\) it is \(u\le y<v\); right descents impose none. The intervals \(L_x\) are nested decreasing with \(x\), and \(R_x\) nested increasing. Cuts and thresholds can be empty/full at edges.
+
+A single left column is feasible iff it avoids 213 and 231. If an ascent lower endpoint \(a\) is at or above a descent upper endpoint \(p\), their two intervals conflict. At equality the shared first point gives 213 or 231. In the strict case the smaller decreasing pair and larger increasing pair form one of 2134,2314,2341,3214,3241,3421, each containing 213 or 231. Conversely either triple's two pairs conflict. A single right column is feasible iff it avoids 123,3142,3412. An empty intersection arises from two ascents whose lower endpoint in one is at or above the higher endpoint in the other. At equality they form 123. Otherwise the two disjoint-value ascents have one of order types 1234,1324,1342,3124,3142,3412, and the first four contain 123; the last two are recognized by the two obstructing pairs. Thus a left-column witness needs at most three points and a right-column witness at most four.
+
+## Bounded nongriddability witness
+
+Let \(a\) be the first cut with \(R_a\) nonempty and \(b\) the last with \(L_b\) nonempty. If \(a>b\), choose a left-column obstruction among positions \(\le b+1\) and a right-column obstruction among positions \(>b\). In their union, any cut either has all of the left obstruction left of it, or has all of the right obstruction right of it: the last position of the former is no later than the first position of the latter. The union of at most seven points is therefore nongriddable.
+
+Suppose \(a\le b\) and the permutation admits no full gridding. At cut \(a\), both intervals are nonempty and disjoint. (In particular \(a>0\), since \(L_0\) allows every threshold.) We construct two obstructing pairs \(P,Q\) wholly among positions \(\le a\) and positions \(>b\), respectively.
+
+* If \(L_a\) is below \(R_a\), take a left descent \(P=(h,v)\) with \(h-1=\max L_a\), and a right ascent \(Q=(r,s)\) with \(r\ge h\). Such pairs exist because the strict separation must come from an actual upper bound on the left and an actual lower bound on the right. Every point moved from right to left between \(a\) and \(b\) has value below \(h\): otherwise \(P\) and that point would form 213 within the individually feasible left column at \(b\). Consequently \(Q\) stays wholly after \(b\). Its lower bound \(y\ge r\) conflicts with \(P\)'s upper bound \(y<h\).
+* If \(L_a\) is above \(R_a\), take a left ascent \(P=(u,v)\) with \(u=\min L_a\), and a right ascent \(Q=(r,s)\) with \(s\le u\). Every moved point between \(a\) and \(b\) has value above \(u\): otherwise it and \(P\) form 231 in the individually feasible left column at \(b\). Thus \(Q\) stays wholly after \(b\). Its upper \(y<s\) conflicts with \(P\)'s lower \(y\ge u\).
+
+Finally include one right-column obstruction \(W\) from positions \(>a-1\), possible by minimality of \(a\); it has at most four points. Work in the induced subpermutation on \(P\cup Q\cup W\). Any cut before the last point of \(P\) leaves all of \(W\) on the right, because \(P\) ends at or before position \(a\), while all of \(W\) begins at or after \(a\). Any cut from the last point of \(P\) through just before the first point of \(Q\) has \(P\) wholly left and \(Q\) wholly right, with their contradictory bounds. Any remaining cut has \(P\) and the first point of \(Q\) wholly on the left, giving 213 in the first case or 231 in the second. Thus all cuts are excluded. The union has size at most \(2+2+4=8\). No relative orientation assumption across different cuts is needed: only their individual left feasibility at \(b\) was used.
+
+## Exact finite certificate and known work
+
+The attached dependency-free checker enumerates every permutation of sizes zero through eight, tests exact pair interval feasibility at every x, and checks all one-point deletions of each nongriddable permutation. By the size bound, a basis element at any length must be among these tested minimal nongriddable permutations. The checked counts of griddables through eight are 1,1,2,6,23,98,428,1855,7906; basis counts are 0,0,0,0,1,5,4,0,0, giving the displayed list. An exhaustive check without the witness theorem would not prove the basis. [Bevan PP25 slide 27](https://sites.cs.st-andrews.ac.uk/pp25/program/slides/bevan.pdf#page=27) labels this exact signing C2 and lists a conjectural ten-pattern basis; compare the finite-basis theorem and its juxtaposition framework in Albert–Brignall (2016). This does not decide the other basis conjectures on the slide. The proof was audited internally, not externally peer reviewed or formalized in Lean.
