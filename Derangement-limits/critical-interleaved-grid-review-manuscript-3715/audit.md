@@ -1,0 +1,3 @@
+# Internal cold audit and rendering
+
+The reader checked actual manuscript statements, equations (5)–(8), dependency scopes, use of local rather than global polynomial mark union, and the pin-example constant. Independent finite replays checked the alternating signed critical template through n=6 and the hidden decreasing pin template through n=7. The spectral-growth bibliography link and two wording details were corrected. The root compiled Tectonic using cached packages, checked all eight rendered pages, read back text and outbound proof links, and checked for overfull boxes and unresolved references. This is internal audit only.
