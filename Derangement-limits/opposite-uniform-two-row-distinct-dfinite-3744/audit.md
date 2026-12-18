@@ -1,0 +1,3 @@
+# Cold audit
+
+Independent review checked the bound a+b−1 by both ascent/descent counts and overlay of the two partitions, the maximal-prefix hereditary greedy proof with zero-width columns, exact auxiliary position/value singleton tags and the Boolean occupied-rectangle failure test, the signed subset sum at the least height, and a literal rational-diagonal extraction. The root's independent exhaustive test over four templates through size six agrees with literal validity, the bounded-height inequality, and the inclusion-exclusion count. The proof, not the finite test, gives D-finiteness. No general unicyclic algebraicity or historical priority claim.
