@@ -1,0 +1,5 @@
+# Audit and prior-art scope
+
+Independent mathematical reconstruction checked the single-column obstruction, the no-overlap case, the two disjoint-interval orientations, and the witness coverage after restriction. An independent enumeration and root replay both checked every permutation through size seven (5,914 in total), including every single-deletion minimality test. The same fourteen patterns were obtained, all at size five.
+
+The [OEIS entry A163824](https://oeis.org/A163824) already lists the fourteen size-five exclusions for the other orientation; position reversal maps them onto the displayed basis. The count is also separately known, including a public Lean development linked in the theorem. This packet does not claim novelty for the list or the exact count. It provides an explicit short-witness completeness proof for the basis marked conjectural on [Bevan's 2025 table](https://sites.cs.st-andrews.ac.uk/pp25/program/slides/bevan.pdf#page=27); general finite basing is credited to Albert–Brignall. No historical priority or external peer review is asserted.
