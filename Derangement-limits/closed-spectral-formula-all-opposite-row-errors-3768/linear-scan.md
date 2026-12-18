@@ -1,0 +1,19 @@
+# Linear-time evaluation of the opposite-row error growth
+
+The [exact spectral theorem](https://github.com/blakestone-x/math/blob/538d87c9dd6dfcf9500527ab5ac881bd83174fcd/Derangement-limits/closed-spectral-formula-all-opposite-row-errors-3768/theorem.md) expresses the positional-error growth of every fixed opposite-sign two-row template as a maximum over two kinds of endpoint pairs, E (same-row order) and S (row switch). Here we show **only physically adjacent pairs matter after deleting all-blank columns**. Scan the column word once and evaluate at most two explicit radicals. In particular, there is no need to enumerate nonadjacent overlaps or run quantifier elimination for the two-row error.
+
+Let \(u,v\) be the original occupied counts in the two rows, and \(s\) the shared-column count. For an adjacent pair, record the following available entries by designated row \(r\).
+- E is available if both columns permit \(r\). Its loss in the shared-column weight is \(t-\sqrt t\), where \(t\in\{0,1,2\}\) is the number of occupied endpoint cells in the opposite row.
+- S is available if the left column permits the opposite row and the right column permits \(r\). Its loss is 1 if the right column is shared, 0 otherwise.
+
+Keep only the minimum loss \(d_r\) per available row. In a top-row mode the squared-growth Gram matrix is \(\begin{pmatrix}u-1&s-d_r\\s-d_r&v\end{pmatrix}\), and in a bottom-row mode the subtraction of 1 is in the other diagonal. The answer is the larger top eigenvalue of the available matrices, or zero if there are none. The per-row loss is one of \(0,2-\sqrt2,1\). This computes the \(\Delta_n^{1/n}\) limit, not the weighted error for arbitrary preassigned initial cell weights.
+
+## Dominating nonadjacent modes
+
+Compare the nonnegative \(2\times2\) Gram matrices entrywise; this comparison is monotone for the top eigenvalue.
+
+For a nonadjacent S mode \((i,j,r)\), let \(\ell>i\) be the first column carrying \(r\), so \(\ell\le j\). Its predecessor is \(i\), which was required to allow the opposite row, or is an opposite-only column because all-blank columns were removed. Thus the adjacent pair \((\ell-1,\ell,r)\) admits S. It loses just one cell from row \(r\), whereas the original mode loses this row count plus all intervening column counts. The adjacent mode loses one unit of shared weight only if \(\ell\) is shared. In that case the original mode loses at least this one unit: either \(\ell=j\) is the original switched target, or \(\ell\) is an original intervening column. Hence the adjacent matrix dominates.
+
+For a nonadjacent E mode \((i,j,r)\), first suppose some adjacent pair in its interval permits \(r\) at both columns. Apply E there. It loses only one cell in row \(r\), as the original E does before clearing its intervening columns, and no cell count in the opposite row. Its only possible nonzero shared-weight loss is \(2-\sqrt2\), when the chosen adjacent pair consists of two shared columns. If they are the original endpoints the two matrices are the same; otherwise at least one of those shared columns is original-interior, so the original mode loses at least 1 shared unit from clearing, even before merging. Again the adjacent matrix dominates. If there is **no** adjacent pair permitting \(r\) within the interval, the column \(i+1\) is strictly interior and opposite-only. Adjacent S from column \(i\) to \(i+1\) deletes that one opposite row cell and loses no shared weight; the original E already deletes that entire interior column and further cells. This proves adjacency suffices.
+
+Once the removed row is fixed, the only varying entry of the mode matrix is its shared weight, so the minimum-loss rule is immediate. The formula also works for a single occupied row or disconnected supports. No prior-art priority or external verification is claimed.
