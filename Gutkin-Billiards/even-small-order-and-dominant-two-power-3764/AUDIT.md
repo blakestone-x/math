@@ -1,0 +1,1 @@
+Two independent cold replays checked the eventual small-order argument, order 4 all-exponent extension, the special cofactor-six gap and its exact interval exclusion, and the two exceptional boundary orders for the large 2-part condition. A coordinating exact run independently reproduced the n=186 interval certificate. No general even-index theorem or novelty clearance.
