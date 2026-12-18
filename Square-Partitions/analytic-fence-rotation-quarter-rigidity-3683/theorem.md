@@ -1,0 +1,35 @@
+# Full rotation number one quarter rigidity for the analytic fencing successor
+
+**Theorem.** In the analytic, positive-curvature-radius, no-straight-minimizer setting of [3677](https://github.com/blakestone-x/math/blob/36cd2cf0657a92ee59cf839b4b9d765b855ffb01/Square-Partitions/analytic-fence-successor-and-finite-split-spectrum-3677/theorem.md), rotation number 1/4 of the global normal successor forces the wall to be a disk. No rational periodicity assumption beyond the rotation number; other rotations and unrestricted fixed-share conjecture are not settled. The primary problem context is [Wang–Wang](https://arxiv.org/abs/2104.04954); the unrestricted question is not claimed here.
+
+## Identities and strict monotonicity
+
+Orient each wall arc counterclockwise and write t=(f(θ)−θ)/2 ∈(0,π/2), where f is the forward lift, L the common proper orthogonal fence length, n its unit wall normal, R its wall curvature radius. For an edge from θ to γ, the chord is A(t)(n(γ)−n(θ)), with A(t)=L/[(π−2t)tan t] and D(t)=−tan(t)A'(t)/2>0. The two differentiated chord identities from 3669 are R(θ)=P(t,f'(θ)) and R(γ)=P(t,1/f'(θ)), with P(t,k)=A(t)−D(t)+kD(t). These identities also follow by writing X'(θ)=R(θ)T(θ) and resolving the derivative of the chord in the two independent endpoint tangent directions.
+
+Set x=π/2−t. Direct algebra gives A−D=L[1−2x cot(2x)]/(4x²), D=L[2x csc(2x)−1]/(4x²). Both increase strictly in x on (0,π/2): the cot formula follows from the logarithmic derivative of the Euler sine product, yielding a strictly positive coefficient series for 1−y cot y in even powers y²; the reciprocal Euler product gives the same positivity for y csc y−1, both with strictly positive quartic term. Thus P is strictly decreasing with strictly negative derivative in t for every k>0, and strictly increases in k. At t*=π/4, A'=-2D.
+
+## Every four-cycle of the differentiable successor is regular in normals
+
+Rotation 1/4 gives a marked cycle with lift angles θ0<θ1<θ2<θ3<θ4=θ0+2π (strict sign of the continuous displacement f⁴−id−2π would contradict the rotation number). Its four positive half-turns sum to π. Parameterize t0=u+v,t2=u−v,t1=π/2−u+w,t3=π/2−u−w. The chord directed at its midpoint tangent has length b(t)=2A(t)sin t = L sin x/x = L∫₀¹cos(sx)ds. Hence 2L/π≤b(t)≤L and 0<b'≤L/2. In complex coordinates let β_i=(θ_i+θ_{i+1})/2; the actual chord arguments add π/2 to each β_i. Opposite argument gaps are π+2w (edges 0,2) and π−2v (edges 1,3); their pair-mean arguments differ π/2. Closure resolved in the first pair-mean coordinate frame is (b0−b2)cos w=(b1+b3)sin v and (b0+b2)sin w=(b1−b3)cos v. Since |v|,|w|<π/4, nonzero v implies L|v|≥|b0−b2| ≥(4L/π)|sin v|≥(8√2/π²)L|v|>L|v|. Nonzero w is identical. Thus half-turns alternate a,b,a,b with b=π/2−a.
+
+Write k_i=f'(θ_i)>0. At each vertex P(t_i,k_i)=P(t_{i−1},1/k_{i−1}). If a>b, strict monotonicity forces k_i k_{i−1}>1 at the even vertices and <1 at the odd vertices; taking each pair of products gives opposite strict signs relative to 1 for the same product ∏k_i. The reversed comparison excludes a<b. Thus all t_i=t*=π/4, k_i k_{i−1}=1, giving alternating derivatives k,1/k,k,1/k and return derivative 1.
+
+## Parabolic return is impossible (analytic germ argument)
+
+Use normal-angle coordinates centered at each marked θ_i, write F_i(u)=f^i(θ0+u)−θ_i, F0=u, F1=h(u), and F4=u+ε(u), with h'(0)=k. If the return is not the identity germ, analyticity gives ε=c u^m+O(u^(m+1)) with m≥2 and c≠0. Set s2=F2−u and s3=F3−h. The exact four-chord sum equals X(θ0+u+ε)−X(θ0+u), where X is the analytic support parametrization. Regard this as two analytic equations for (s2,s3) in parameters (u,ε), using F0=u,F1=h(u),F4=u+ε to construct the synthetic angles and their half-turns. When ε=0, the substitution s2=s3=0 solves exactly by antipodal cancellation of the opposite equal half-turn chords, for every small u.
+
+At the marked orbit, rotate n0=(1,0). Normal differences of the four edges are (−1,1),(−1,−1),(1,−1),(1,1). In the first variation with u fixed at zero, the common A part telescopes to (0,Aε). Varying A contributes (A'/2)(−2s2+ε,−2s3+ε). The right side has derivative (0,R0 ε). Thus the Jacobian in (s2,s3) is −A' times the identity and invertible. The analytic implicit function theorem and vanishing at ε=0 give s2=ε/2+O(u^(m+1)), s3=kε/2+O(u^(m+1)); here R0−A=D(k−1) and A'=−2D. Analytic remainders can be differentiated to O(u^m).
+
+For small u, outgoing half-turns at the first two vertices and the incoming half-turn at the initial vertex equal respectively a(u), b(u)+O(u^m), b(u)+O(u^m), where a=t*+(h−u)/2, b=π/2−a. For the incoming edge at the initial vertex use edge 3 evaluated at g^{-1}(u), where g(u)=u+ε(u): replacing u by g^{-1}(u) changes any of the analytic half-turns or derivative ratios by O(u^m). Use F_{i+1}'/F_i' to find k0(u)=h'(u), k1(u)=(1+ε'/2)/h'+O(u^m), k2(u)=h'+O(u^m), k3(u)=(1+ε'/2)/h'+O(u^m). In the latter two expansions, replace k by h'(u) in a coefficient of ε' at O(u^m) cost, and (ε')²=O(u^m). Consequently the incoming reciprocal derivative at the initial vertex is h'(1−ε'/2)+O(u^m).
+
+At the initial vertex compare P(a,h') to P(b,h') by adding/subtracting it in the incoming formula. This yields
+P(a,h')−P(b,h')+D(t*) k ε'/2 = O(u^m).
+Its first difference is (a−b) times an analytic factor tending to P_t(t*,k)<0. Therefore a−b=O(u^(m−1)) and the factor can be replaced by its value at zero. Likewise, at vertex 1, compare P(b,1/h') to P(a,1/h'), yielding
+−P_t(t*,1/k)(a−b)+D(t*) ε'/(2k)=O(u^m).
+At degree m−1 these two equations demand opposite signs of the coefficient of a−b because D(t*)>0, k>0 and both P_t<0, while ε' has nonzero coefficient mc. Contradiction. Hence the return is the identity germ. Analytic continuation gives f⁴(θ)=θ+2π globally.
+
+Every normal now lies on a winding-one four-cycle, so the preceding marked argument forces f(θ)=θ+π/2 everywhere; the chord derivative relation yields R≡A(t*) and the wall is a disk.
+
+## Audit targets and limitations
+
+Check especially the two complex closure signs, the derivative of the residual chord equation, and the predecessor evaluation at g^{-1}. No hypothesis that candidate four-cycles are minimizing is used beyond the global real-analytic successor and its common length; stationarity of fixed area is already built into the family. The setting here is narrower than the unrestricted unequal-share optimization problem. Do not call a full fence conjecture resolution or infer rotation 1/4 from share 1/4. An isolated 4-cycle has been ruled out unless the wall is circular; the earlier generic q≥4 unequal marked cycle construction in 3677 requires correction in q=4 because its antipodal family already fills the closure manifold's two dimensions. Unequal marked turns are still possible: take opposite a,b unequal; these do not satisfy derivative compatibility for a full analytic branch at every vertex. The earlier finite Fourier construction for unequal a,b remains valid. Its dimension statement distinguishes equal-turn one-dimensional configurations, not antipodal ones. No correction to its actual theorem is needed.
