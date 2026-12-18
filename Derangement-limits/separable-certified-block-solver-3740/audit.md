@@ -1,0 +1,3 @@
+# Cold audit
+
+Independently verified the atom correction and exact interval extrema, layer-cake boundary reward, monotone jump-tail integrand, outward bounds for positive interval masses, boxed-simplex greedy update, rational policy iteration and the nonlinear occupation bracket. Survival bounds must be clipped to [0,1]. The scale-independent sample-count claim is only for relative jump tails, not narrow interval masses. The finite checker replayed 7905 extrema and 144 simplex objectives with exact comparisons. No complexity bound for the complete numerical scheme or numerical C_sep is claimed.
