@@ -1,0 +1,3 @@
+# Internal adversarial audit
+
+The independent audit checked every corner sign and target shift, the high-probability polynomial size separation, the transition from a uniform finite word to an iid moving window conditional on finitely many endpoint probes, and the geometric visit law. Record ordering retains the original uniform rank law after inverse multiplicity weighting. The outermost clocks use no ends charged by the reciprocal tilt, including for one layer. Exact asymptotic constants follow from the specified cut sets and disjoint word ends. This does not resolve the general marked interleaving problem.
