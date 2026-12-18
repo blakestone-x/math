@@ -1,0 +1,3 @@
+# Internal cold audit
+
+Two independent workers reconstructed the projected norm, convex endpoint compression and exact volume integral. The rational upper certificate was verified by the adjugate coordinate bound and all 26 signed directions. A separate reconstruction checked all minors via the determinant-100 obstruction, Cramer's normal, the ordered mark inequalities and the error bound, so the explicit upper family does not rely on random equivalence. The strict lower bound checks the hypotheses of Mahler compactness and the classical centrally symmetric facet necessity. No external review or exact optimum claim.

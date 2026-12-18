@@ -1,0 +1,3 @@
+# Internal cold audit
+
+Independent reconstruction checked the multi-record omission at the preceding order, the singleton overlapping/out-of-range distinction, and the nonempty-center threshold. In the deterministic generic-continuity argument, a single record can be incident to several orthant faces, but no coordinate face holds two labels. Independent signed coordinate perturbations recover precisely the membership pattern; all cost comparisons remain strict. Conditional radial scaling gives absolute continuity of positive threshold laws. The two strict open basis constructions and the source's exact Apéry characterizations were separately read and checked. No priority or external peer-review claim.
