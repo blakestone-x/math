@@ -1,0 +1,37 @@
+# Exact evaluation of even Gutkin factors and exponent-uniform thin families
+
+December 18, 2026. Let n≥4 be even, A=n−1, B=n+1, r=A/B, P(X)=A(X^(n+1)−1)−B(X^n−X), and Q(X)=P(X)/(X−1)^3. The polynomial Q is primitive since A,B are coprime and the stripped divisor is monic. BFLT Lemmas 20–21 give unit-circle roots and remove 1 exactly; −1 is not a root since P(−1)=−4n. A primitive positive-leading integer factor F is reciprocal, has even degree d and constant coefficient and leading coefficient both L, by conjugate pairing of its nonreal roots.
+
+**Even evaluator.** The positive leading coefficients L of the nonconstant irreducible factors are >1 and partition the complete prime-power blocks of A. For each such factor,
+\[
+ B^d F(r)=L^n F(-1),\qquad
+ F(-1)L^{n-1}\equiv2^d\pmod{B},\qquad
+ F(-1)L^{n-1}\equiv2^d\pmod{A/L}.
+\]
+In particular Q is irreducible at every n=p^a+1 for odd prime p and a≥1.
+
+Proof. For a prime ℓ|A the reduction of P is B(X−X^n) and zero remains a simple root after removing (X−1)^3. Since a factor with ℓ|L has constant coefficient divisible by ℓ, the full ℓ-power of A belongs to exactly one factor. For this factor, Hensel gives α in ℓℤ_ℓ because its derivative at zero is a unit. From P(X)/B=(X−r)+(rX−1)X^n we have val_ℓ(α−r)=n val_ℓ(α)>val_ℓ(α), so val_ℓ(α)=val_ℓ(r)=val_ℓ(A). Polynomial subtraction then gives L^n | B^d F(r).
+
+For each prime v|n/2, B is a unit, r+1=2n/B, and val_v F(−1)≤val_v(n/2) by Q(−1)=n/2. The derivative identity from reciprocity is F′(−1)=−(d/2)F(−1). In the integral Taylor expansion at −1 evaluated at r, the linear term has valuation strictly above val_v F(−1), as do all higher terms because 2 val_v(2n)>val_v(n/2). Consequently val_v F(r)=val_v F(−1). By conjugate pairing F(−1)>0 and B^d F(r)>0. Also gcd(L,F(−1))=1 from gcd(A,n/2)=1. Thus L^n F(−1) divides B^d F(r). But P(r)=B(r²−1)r^n and (r+1)/(r−1)²=nB/2 give B^(n−2)Q(r)=(n/2)A^n. Multiplying the positive divisibilities over the factors forces every one to be equality. If L=1, the evaluation would give ∏|A−Bζ|=∏|1+ζ| over the roots of F, absurd since |A−Bζ|≥2>|1+ζ| for each ζ≠1. Reducing the evaluation modulo B uses A≡−2 and even d; modulo A/L it uses A≡0, B≡2. In either modulus L is a unit, so cancellation gives the displayed congruences.
+
+We also have n^d≤L^n F(−1)≤L(2n)^d. The upper bound is the unit-circle product bound. The polynomial (BU−1)^d F((AU−1)/(BU−1)) has leading coefficient L^n F(−1), constant F(1)≥1, and roots U=(ζ−1)/(Bζ−A) satisfying n|U|²=Re U: expand |AU−1|²=|BU−1|² and use A+B=2n. Thus |U|≤1/n and the root product gives the lower bound.
+
+**Fixed odd cofactor with arbitrary prime-power exponent.** Fix any odd t≥3 and choose a primitive t-th root ξ. For each unitary divisor L>1 of t (so gcd(L,t/L)=1) and each subset S of the nonidentity t-th roots, form the nonzero algebraic integer
+\[
+ D(L,S)=L^{t+1}\prod_{\zeta\in S}(1+\zeta)-2^{|S|}\in\mathbb Z[\xi].
+\]
+It is nonzero by reduction at a prime ideal over any odd prime dividing L. Let E_t be the set of prime divisors of the absolute field norms of these finitely many integers (include the empty subset). Then for each prime q≥5 not dividing t and not in E_t, and every b≥1, Q at n=tq^b+1 is irreducible. This gives an effective finite exclusion list uniform in b, not a list of reducible cases.
+
+Proof. If Q factors, take an irreducible factor F missing the whole q^b leading block. Thus L>1 is a unitary divisor of t, and F has only q-adic unit roots because its leading and constant coefficients are q-units. Work over a finite unramified field splitting the t-th roots of unity; their reductions are distinct. Modulo q the polynomial P is −BX(X^t−1)^(q^b); hence every root of F reduces to a t-th root. At each nonidentity center ζ^t=1 compute the negative Newton polygon of P(ζ+Y). The constant term is A(ζ²−1) of valuation b as ζ≢±1 mod q. For 1≤j≤q^b, val_q binom(n−1,j)=b−val_q(j) by writing binom(n−1,j)=(n−1)binom(n−2,j−1)/j; the lowest b base-q digits of n−2 are all q−1. In P=−BX(X^(n−1)−1)+A(X^(n+1)−1), at j=q^i for 1≤i≤b the main contribution from the constant ζ term multiplying X^(n−1)−1 has valuation b−i. The shifted j−1 contribution has valuation b and the term with A has valuation at least b. Between successive vertices, both j and j−1 have valuation at most the left endpoint exponent; the j−1 contribution at j=1 is zero. All later coefficients are integral. Thus the negative polygon has vertices (0,b),(q,b−1),…,(q^b,0). The widths q and φ(q^i) for 2≤i≤b are strictly increasing, each with slope −1/width. Over the unramified field a factor with a root of such normalized valuation has degree a multiple of the slope denominator; hence each width, already the exact total multiplicity at that slope, is one irreducible packet. Removing (X−1)^3 changes none of these packets. Frobenius permutes centers and packets; selected widths for an F defined over ℚ are identical in each orbit.
+
+Let e_ζ be the multiplicity of the reduction of ζ in F mod q. Since d is even, F(−1)≡L∏(1+ζ̄)^e_ζ. Divide the congruence F(−1)L^(n−1)≡2^d mod q by 2^d. The identity center contributes one. At each nonidentity Frobenius orbit the product of (1+ζ̄)/2 is in ℱ_q^×. Each higher packet width φ(q^i), i≥2, is a multiple of q−1, and the first packet width q acts by exponent 1. Also L^n≡L^(t+1) mod q. If S consists of the centers with their width-q packet in F, then the congruence is exactly D(L,S)≡0 at a prime ideal above q. Indeed any primitive t-th root in the residue extension defines a reduction of ℤ[ξ], since q∤t and the t-th roots are distinct. This forces q to divide the field norm, a contradiction.
+
+**The 3q^b+1 family.** At t=3 the only possible S are empty or the nonidentity pair. Indeed inversion preserves local slope at inverse unit centers and F is reciprocal. Since (1+ξ)(1+ξ^(−1))=1 and L=3, q has to divide 3^4−1=80 or 3^4−4=77. Thus every odd prime q other than 5,7,11 works for every b≥1 (q=3 is covered by prime-power leading coefficient).
+
+When b=1 there are no exceptions for odd prime q. For q=5,7,11 and n=3q+1, a factor F with L=3 has d≡0 or −3 mod q: nonidentity packet widths are q, and the identity cluster has one packet of width q−3. For the last statement expand P(1+Y)/Y³. Its constant n(n²−1)/6 has valuation one and the reduction vanishes to order exactly q−3; hence the first negative Newton segment has width q−3 and drop one. Enumerating positive even d<n−2 of these residues and c=F(−1)|n/2 in c·3^(n−1)≡2^d mod q gives:
+- q=5, n=16, degrees 2,10,12: the pairs (d,c)=(2,2),(10,2),(12,8).
+- q=7, n=22, degrees 4,14,18: no pairs.
+- q=11, n=34, degrees 8,22,30: no pairs.
+For q=5 the first pair violates 3^16 c≤3·32^d and the other two violate 16^d≤3^16 c. This excludes all three exceptional primes at b=1.
+
+**Prior work and scope.** [BFLT 1999](https://doi.org/10.4064/aa-90-2-121-153), [author PDF](https://people.math.sc.edu/filaseta/trifmaterial/papers/noncycl.pdf), Lemmas 20–21 give the unit-circle input; Proposition 4 and its following discussion use the residue clusters for primes dividing n−1. Theorem 4 gives a density-one statement, not explicit finite exceptions in q uniform over b. [Odd-index exact evaluation](https://github.com/blakestone-x/math/blob/5c321d522ab15d3969a01e44ea17829f3f242e6f/Gutkin-Billiards/exact-factor-evaluation-3626/theorem.md) is the related earlier method. The even cofactor here is identified with F(−1), and its residue is computed from the Frobenius packets. This does not prove the full conjecture or claim historical priority.
