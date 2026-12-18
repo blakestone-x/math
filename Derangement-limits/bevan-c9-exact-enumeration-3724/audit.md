@@ -1,0 +1,5 @@
+# Internal audit
+
+Two independent reconstructions checked the interval characteristic, row and column mover extremes, the singleton square, the four distinct-mover insertions including order ties, and classification of all disconnected cut sets. The second reviewer derived the reversed skew-sum form directly using the first repaired cut, giving the same two families as the proof. Both counts and signs were checked. A direct enumeration and an independently rerun enumerator agree through size nine, including 22,824 distinct plots and 56 extra components among them (14 adjacent breaks, 42 skipped gaps).
+
+On 2026-12-18, confirmed the C9 signing visually on PDF p. 27 of David Bevan's talk. Targeted searches by the class, signing, existing generating-function literature, and numerical counts did not locate an earlier equivalent expression. This is not a claim of priority or external peer review. This result and the other three in the overview answer the four question-mark generating-function entries, not the basis conjectures, arbitrary unicyclic grids, or a Lean formalization.
