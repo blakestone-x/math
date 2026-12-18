@@ -1,0 +1,3 @@
+# Verification
+
+An independent calculation reconstructed the area and cap-share expansions, verified that the arbitrary second-jet mean cancels, proved positivity in both resonance-angle regimes, and checked that the short circular arcs are admissible competitors. The disk profile and cap-pressure identity use Wang and Wang, [arXiv:2104.04954](https://arxiv.org/abs/2104.04954), Propositions 4 and 6. Their prior fixed-share local comparison and the project's prior uniform local wall comparisons are separate from the explicit moving-share coefficient here. The conclusion is conditional on the branch and its stated pressure expansion. No formal verification or external peer review is claimed.
