@@ -1,0 +1,23 @@
+# A robust obstruction to pair-local signed de-correlation over the entire K8 weight polygon
+
+Following 3633, this rules out a universal nonnegative signed-correction proof based on a latent generated solely from the offending pair, even allowing an arbitrary such latent and choosing weights adaptively anywhere in the 3568 polygon. It is not a counterexample to K8.
+
+Use weights (a,b,c) from 3568, so c=(33-a-8b)/28 and (a,b) lies in the convex hull of (0,5/8),(0,1),(1,1),(1,1/2). Satellite weights are all one. Let Y₁,Y₂ be fair bits with P(Y₁≠Y₂)=ε, 0≤ε≤1/64, namely diagonal probabilities (1−ε)/2 and off-diagonal probabilities ε/2. All six other Y bits are zero. Independently of the pair take X and all 28 Wₑ independent uniform integers on {0,…,N−1}, where N≥16. Set Dₑ=Wₑ−X and A=(Y,D). Let L be any finite stochastic latent generated from the pair alone: conditional on (Y₁,Y₂), L is independent of (X,W). Suppose Y₁,Y₂ are independent given L. In particular all original (X,Y,W) coordinates are independent in each fiber. For G the weighted row entropy minus the target [4H(A)+H(X|A)], the signed chain-rule gain is exactly
+```
+G−E[G|L] = Σ_r w_r I(R_r;L) − [3 I(A;L)+I(X,A;L)].
+```
+Then for every allowed (a,b,c) and such L, G−E[G|L] ≤ −235/512 bits. More generally it is bounded above by
+```
+[(2b+14c+28)/N] (1+h₂(ε)) − 4(1−h₂(ε)).
+```
+For ε=0 the exact value is (2b+14c+28)/N−4, approaching the elementary universal lower bound −4 for a fair-bit deterministic repair L=Y₁. There is no minimum-latent-entropy assumption.
+
+Proof. Since (X,W) is independent of ((Y₁,Y₂),L), so are X,D, jointly. Therefore both I(A;L) and I(X,A;L) are I(Y₁,Y₂;L). In a conditional product fiber with bit parameters p,q, its mismatch probability p(1−q)+(1−p)q is at least both min(p,1−p) and min(q,1−q), by minimizing the affine expression in the opposite argument. Thus the averages of both minima are ≤ε, and Jensen plus monotonicity of binary entropy on [0,1/2] shows H(Y₁|L), H(Y₂|L)≤h₂(ε). Consequently I(Y₁,Y₂;L)≥1−h₂(ε), even just by keeping the first bit.
+
+Every row is an independent uniform integer anchor (X or one Wₑ) plus an integer shift between 0 and k, where k is the number of included vertices from {1,2}. Thus its conditional output distributions given the pair share the same uniform mass 1/N on each point in {k,…,N−1}. Equivalently the row's channel can be simulated using a Bernoulli mask independent of the pair and L: with probability 1−k/N sample common uniform output there; otherwise use its residual channel depending on the pair. Giving the mask to the observer proves I(R_r;L)≤(k/N) I(Y₁,Y₂;L)≤(k/N)(1+h₂(ε)). For k=0 use independence; for ε=0 the tail outputs from the two possible shifts are disjoint, identify Y₁, and realize equality, because conditional independence of two identical bits forces Y₁ to be determined by L.
+
+Weighted k-count: the core contributes 2b+14c, since each special vertex belongs to seven pairs. For satellites each special vertex appears in two satellite subsets per each of seven incident edges, contributing 28 combined, counting both when applicable. The maximum of 2b+14c+28 on the four polygon vertices is 173/4. Finally h₂(ε)≤h₂(1/64)<1/8, since −(63/64)log₂(63/64)<1/(64 ln 2)<2/64 (use ln 2>1/2). With N≥16 the claimed uniform bound is (173/64)(9/8)−4(7/8)=−235/512.
+
+Reproduction: count k directly by iterating all 28 edges and their four subsets. All finite input coordinates and original atom masses are rational when ε is rational; for a strictly positive joint pair table take ε=1/64. The original (not conditioned) law has actual pair dependence. Conditional fibers exist (take L=Y₁), so the universal quantification is not vacuous. This obstruction does not apply to latents that also depend on the independent anchors, to leveraging quantitative positive conditional slack, or to a different decomposition or inequality. Indeed conditioning on all inputs is not pair-local. The useful lesson is that optimizing an independent-fiber split of only the offending pair cannot guarantee sign, even though it works in the 3633 example.
+
+Primary context: Green–Ruzsa, On the arithmetic Kakeya conjecture of Katz and Tao, §2, https://arxiv.org/abs/1712.02108; Kumar–Li–El Gamal, Exact Common Information, https://arxiv.org/abs/1402.0062, for the classical conditionally independent latent problem (we do not optimize H(L) and do not claim the entropy contraction step novel). Compare https://github.com/blakestone-x/math/blob/7fc6bc7078fe27576064b6dcea7826daad898175/Katz-Tao/signed-decoupling-k8-binary-3633/theorem.md and its same-family raw cost precursor 3622; 3568 gives the exact fixed-weight polygon. No priority claim.
