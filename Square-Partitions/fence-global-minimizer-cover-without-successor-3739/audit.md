@@ -1,0 +1,3 @@
+# Cold audit
+
+Independently checked the paired normal-angle radius formulas, first-order moment kernel and nonlinear moment correction, exact equality of whole-sector Green integrals, exp-flat phase bounds and their two-ended integration, the first variation coefficient 4A′g, and the controlled terminal reoptimization loss. The minimizers are global for each constructed body: the proper one-arc classification and explicit limiting disk-turn argument exclude distant endpoints, and the local tube estimate then exhausts every minimizer. The actual contact relation is order-preserving but lacks outgoing partners on odd-sector bumps. No local shape maximality, arbitrary-share rigidity, or external review is asserted.
