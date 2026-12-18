@@ -10,6 +10,8 @@ Companion strengthening of the fixed-order answer to [Awan et al. Question 2](ht
 \]
 This is the total non-\(B_h\) density, not a claim about consecutive most frequent cardinalities when \(h\) grows.
 
+**Prior attribution (18 December 2026).** [Shin, Proposition 11.8](https://arxiv.org/html/2609.01690v1) already gives the same asymptotic aggregate coefficient after normalization by \(k!\). The primitive-lattice constant below is an independent derivation, not a new priority claim. The uniform joint error and growing-order density regime are the distinct conclusions; the later [rank-two theorem](../rank-two-incidence-and-thresholds-3811/theorem.md) sharpens the dilute regime further.
+
 Put \(V=\{v\in\mathbb R^k:\sum_i v_i=0\}\), \(\Lambda=V\cap\mathbb Z^k\), \(d=k-1\), \(K=\{v\in V:\sum_i v_i^+\le1\}\), and \(P=\{x:0<x_1<\cdots<x_k<1\}\). Endow \(V\) with Lebesgue measure \(\lambda_\Lambda\) normalized so a fundamental cell of the lattice \(\Lambda\) has volume 1. For \(v\ne0\), write \(F(v)=\operatorname{vol}_{k-1}(P\cap v^\perp)/\|v\|_2\), with Euclidean section volume, and define
 \[
  C_k=\frac{k!}{2\zeta(k-1)}\int_K F(v)\,d\lambda_\Lambda(v).

@@ -4,6 +4,8 @@ This provides a formula and a negative answer to eventual monotonicity in [Awan,
 
 ## Question 2: positive rational limit, not eventually monotone
 
+**Prior attribution (18 December 2026).** [Shin, Theorem 11.6 and Corollary 11.14](https://arxiv.org/html/2609.01690v1) already give the fixed-order section-volume constant from the aggregate relation counts. The first part below independently derives that constant. The parity obstruction to eventual monotonicity and the exact periodic decision procedure are separate contributions.
+
 Let \(h\ge2,\ k\ge3\) be fixed, and \(N(q)\) count the \(k\)-subsets of \([q]\) that are not \(B_h\), i.e. two different weak \(k\)-compositions of \(h\) yield the same sum. Let \(P=\{x:0<x_1<\cdots<x_k<1\}\) and let \(\mathcal D\) be the primitive integer vectors up to sign with \(\sum_i d_i=0,\ 1\le\sum_i d_i^+\le h\) and \(d^\perp\cap P\ne\varnothing\). Then
 \[
  \lim_{q\to\infty}\frac{qN(q)}{\binom qk}
