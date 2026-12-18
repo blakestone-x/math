@@ -1,0 +1,1 @@
+Independent referees checked the dyadic killed-walk tail, stable conditional limit, log moment and both constants, clipped quantitative time-rate proof, and disjoint variable-length first-hit cylinders. The infinite time law and the finite one-sided upper bound are distinct. No finite two-sided second term or numerical prefactor asserted.
