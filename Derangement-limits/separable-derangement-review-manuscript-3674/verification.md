@@ -1,0 +1,3 @@
+# Editorial and render verification
+
+December 18, 2026. The manuscript synthesizes results already independently audited in 3657, 3663, and 3667. The coordinator checked the tree model, Green saturation and occupation estimate, harmonic barriers, finite transfer, and ancestry argument. Earlier claims and exact author lists were verified against the cited primary sources. The PDF was compiled from the included LaTeX with Tectonic. All 13 letter-sized pages were inspected after Poppler rendering, and no missing-glyph or overfull-box diagnostic appeared. This is an expert-review draft, not external review or submission.
