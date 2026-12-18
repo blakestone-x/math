@@ -1,0 +1,3 @@
+# Cold audit
+
+Independently verified the same-sign singleton shift, forced last special letter, endpoint independence at opposite shared ends, geometric count and reciprocal integral. The negative pin recovers across all capped alternative descending lengths because the positive singleton is in the second merged row and column; the ordinary zero- and one-point family loses the logarithm. The independent replay used a different seed and 10 points per active cell: 444,352 shifts, 322 accepted, zero disagreement. The sum of the length weights is 1/180, giving 4/(25π²). Scope: positive pin length one only; no exact finite-size formula or priority statement.
