@@ -1,0 +1,3 @@
+# Cold audit
+
+Independently checked third-order Green cancellation including the removed singular lattice term, the beta-derivative coefficients, reciprocal increment, fourth/fifth log-moment tails, the constant in the killed-generator residual, and sign of the reciprocal barriers. A decaying Green convolution repairs the finite core without destroying the vanishing exterior remainder. The overshoot argument and cubic reversion give the stipulated uniform relative order for a single radius. Numerical effectivity is not instantiated; this does not supply a numeric C_sep or a finite-permutation second term.
