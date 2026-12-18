@@ -2,7 +2,7 @@
 
 ## Start here: strongest results
 
-**OEIS correction:** [Golden-ratio rotation patterns](A374411/rotation-deletion-rigidity-3771/theorem.md) gives an exact counterexample to A374411’s greedy bound, a corrected universal bound, and sharp formulas for the first three deletion diagonals.
+**OEIS correction:** [Golden-ratio rotation patterns](A374411/rotation-deletion-rigidity-3771/theorem.md) gives an exact counterexample to A374411’s greedy bound, a corrected universal bound, and sharp formulas for the first three deletion diagonals. The [arbitrary-cycle theorem](A374411/circular-one-deletion-classification-3775/theorem.md) classifies every one-deletion collision.
 
 Selected results, ranked by mathematical significance and how much of the stated problem they resolve. Titles describe the mathematics; numbers such as **3366** are internal proof-batch IDs, not problem numbers or publication numbers. **Internally audited** means the argument was checked within this project. It does not mean external peer review.
 
