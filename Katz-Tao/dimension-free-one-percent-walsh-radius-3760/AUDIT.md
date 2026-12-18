@@ -1,0 +1,1 @@
+Cold audit independently reconstructed both density regimes, the Jensen and Parseval estimates and the endpoint reduction; exact arithmetic checked the rational guards. Bounds are dimension independent. No unrestricted K8 or nonbinary conclusion, no external review.
