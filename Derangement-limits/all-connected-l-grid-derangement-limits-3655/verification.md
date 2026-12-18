@@ -1,0 +1,3 @@
+# Verification
+
+The cold audit checked exact increasing-corner coordinates, uniform exponential truncation for distinct positive A frequencies, the untilted biased walk return probability, the stabilized local regridding test and preservation of critical-arm activation and independence after weighting. It separately checked coverage of all four spatial corner orientations using fixed-point-preserving transpose or half-turn, not arbitrary rotations of fixed points. The endpoint law after tilt is a precise probabilistic specification, not claimed to be geometric or simplified in all sign choices. No external peer review or formal verification is asserted.
