@@ -1,0 +1,7 @@
+# Audit and reproduction
+
+Independent cold review validated the proof: monotone transition band, constant interval-separation orientation, one minimum drop for increasing band, fixed right witness for decreasing band, and coverage across the splice and both flanks after deletion. The code audit confirmed thresholds, suffix timing, unnormalized deletions, max-insertion uniqueness, and single-deletion tests. The root independently reconstructed the proof and checked the actual depth-14 compiled transcript.
+
+Run `g++ -std=c++17 -O3 -Wall -Wextra -pedantic basis.cpp -o basis && ./basis 14 C9`. Each summary row is length, griddable count, attempted insertions, and minimal nongriddable count. An independent exhaustive run through nine agreed with the pruned search and direct pair-constraint membership. For the full run, attempted insertions equal n times the prior row's griddable count and every griddable count agrees with the exact C9 generating function. There are 32 distinct listed exclusions. This is a proof with a bounded computational step, not a finite-prefix inference.
+
+[Albert–Brignall (2016)](https://arxiv.org/abs/1511.00473) establish finite basing with a relative juxtaposition framework. [Bevan's PP25 table (PDF p. 27)](https://sites.cs.st-andrews.ac.uk/pp25/program/slides/bevan.pdf#page=27) identifies this signing and the 32-pattern conjecture. Targeted searches by the class and representative patterns dated 2026-12-18 found no matching earlier exact proof; this is not a priority guarantee or outside peer review.
