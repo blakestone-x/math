@@ -187,3 +187,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 43. Probe count, channel count and temperature count
 
 [The three-resource law](2026-12-19-resource-rates/README.md) gives the proposed sharp order of loss to the matched-heat reciprocal supremum, separately for exact heat and the heat cap. At the fastest inverse-fourth-power rate the mode count must grow at least as the seventh power of probe count. The one-mode construction uses arbitrarily hot probes. Both diagnostics matched. Quantitative constants and fixed bandwidth remain open.
+
+## 44. Two free-mode reservoirs and one resonance location
+
+[The two-probe small-heat theorem](2026-12-19-one-resonance/README.md) reduces the exact limit to two affine Fermi costs. At heat 0.75 it gives 0.30045309 versus 0.30067461 with arbitrary probe count. The three replays matched, including eight exact-balance designs with one distinct pole and growing multiplicity. The 0.27 example uses 175 fourth-order pairs. These are sufficient budgets. Next separate the effects of reservoir count and channel count as both grow.
