@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Directional advantage at fixed heat](science/quantum-transport/2026-12-19-directional-heat/README.md) | Proposed strict separation | Thirteen permutations achieve 0.37428424456 at 2:1, compared with the reciprocal ceiling 0.37038077407. Exact balance and local optimality. |
 | [Directional power at fixed resources](science/quantum-transport/2026-12-19-directional-law/README.md) | Proposed sharp theorem | All fixed mode budgets give the reciprocal leading power near Carnot. Two unit-mode probes retain the same first correction. 505,512 exact cut checks plus independent tests. |
 | [Sparse calibration and its limits](science/quantum-transport/2026-12-19-identify/README.md) | Proposed computer-assisted certificate and obstruction | 114 power readings, global probe uniqueness and a rational opposite-verdict example for any finite point grid. Synthetic tests only. |
 | [Equilibrium at optimal two-probe routing](science/quantum-transport/2026-12-19-stability/README.md) | Proposed computer-assisted theorem | Unique balanced state and global exponential return under stated storage assumptions. 503 boxes and four numerical starts. |

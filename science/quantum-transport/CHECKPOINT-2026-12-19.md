@@ -307,3 +307,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 73. Breaking reciprocity leaves the fixed-resource leading power unchanged
 
 [Two current projections](2026-12-19-directional-law/README.md) extend the full near-Carnot mode law to directional scattering. The three-cycle obstruction shows why using either projection indiscriminately would fail. With one mode at each lead and two probes of one mode each the same normalized expansion 3 − 8.916863693…√δ + o(√δ) holds. Clean checks passed 37,284 flows, 505,512 cuts, 16,144 independent cases and 11,664 overlap cases at 16 prices each. The many-probe upper estimate is uniform. Equality at finite heat does not follow, and unrestricted leading power can double in the growing-network limit.
+
+## 74. Directionality buys power at finite heat
+
+[One small three-cycle](2026-12-19-directional-heat/README.md) increases the reciprocal objective to first order after correcting the probe and heat constraints. Sorting all four ports gives power 0.37428424456118044, more than 18.31% over direct. The interval checker isolates an exact root and certifies local curvature in 16 sign regions. Independent quadrature on all thirteen bands agreed to within 4e−36 on the constraints. The global directional optimum is open. Any cost for nonreciprocity still needs to fit the margin.
