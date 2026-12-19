@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[The cost of reusing resonances](science/quantum-transport/2026-12-19-repeated-poles/README.md) gives a sharp tradeoff between total order and distinct pole locations for the directional optimum. The proof uses a derivative bound for general rational switches and an explicit matching construction.
+
 [Two short cycles explain the first directional advantage](science/quantum-transport/2026-12-19-cycle-gain/README.md). At small heat $q$, the optimal power gain over reciprocity is proportional to $q^{15/8}$ for every fixed temperature pair with one mode per lead and each of two probes. The proof also selects the unique directional states and probabilities up to symmetries.
 
 [Maximum directional power with two probes](science/quantum-transport/2026-12-19-directional-maximum/README.md) at the direct reference heat is 0.37428424456118… for 2:1 temperatures and one mode at every terminal. The full advantage over reciprocity is 1.05391% to five decimal places. Approaching the higher maximum requires a smaller asymptotic peak-delay order.

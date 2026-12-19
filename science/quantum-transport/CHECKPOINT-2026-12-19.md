@@ -335,3 +335,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 80. The next term of the directional advantage
 
 The [reciprocal optimum](2026-12-19-cycle-gain/reciprocal.md) is unique at sufficiently small heat or deficit up to the previous symmetries, and both productive joints switch inside overlaps. Subtracting optimized powers, the next normalized correction is between $-0.728162333\delta$ and $-0.728162332\delta$ with remainder $O(\delta^{5/4})$. An interval calculation and independent finite-deficit integrations on both signs of the return geometry passed. The onset scale remains open.
+
+## 81. The cost of a repeated pole
+
+[Derivative bound and construction](2026-12-19-repeated-poles/README.md) give $d_k=\max(cL^2,2cL^2-k)+o(L^2)$ for $k/L\to\infty$, $c=3/\pi^2$ and $L$ the log of inverse power loss at the directional maximum. The proof permits arbitrary pole positions in the lower half-plane. A repeated-pole test passes ten exact moment identities, a real root count and eight quadratures. The separate simple-pole simulation has power loss $7.41\cdot10^{-8}$ at degree 348, with the largest of five residuals below $5\cdot10^{-15}$. This is a numerical check. The sharp coefficient when $k/L$ has a finite positive limit remains to be determined.

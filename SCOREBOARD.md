@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Repeated poles](science/quantum-transport/2026-12-19-repeated-poles/README.md) | The optimal leading order can double when most poles must repeat. | Proposed sharp theorem and rational example, plus a separate 348-pole simulation. |
 | [Small-heat directional gain](science/quantum-transport/2026-12-19-cycle-gain/README.md) | Positive coefficient of heat to the 15/8 with two one-mode probes. The first two power terms agree. | Proposed asymptotic proof, rational enclosure of the branch split and two numerical replays. |
 | [Directional two-probe optimum](science/quantum-transport/2026-12-19-directional-maximum/README.md) | Proposed computer-assisted theorem | Global upper bound, uniqueness, local heat response and rational costs. 240 voltage panels and 2,983,648 interior vertices checked under the same heat cap as the reciprocal result. |
 | [Sharp corrections near Carnot efficiency](science/quantum-transport/2026-12-19-approach/README.md) | Proposed analytic classification | Three one-mode probes and one mode per lead give 6 − 38.55653937526… δ²ᐟ⁹ + o(δ²ᐟ⁹) in normalized power. From four probes onward the correction scales as √δ. |
