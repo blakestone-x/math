@@ -163,3 +163,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 37. Resolve the excess pole count for a delay limit
 
 [The joint law](2026-12-19-overhead/README.md) gives optimal peak delay up to constants at every pole allowance above the exact minimum. A logarithmic number of extra poles in inverse loss is necessary and sufficient for the free-order delay rate. A rational sharpening argument and a reflected grid prove opposite bounds. Four arithmetic certificates and three numerical logs replayed. If the allowance diverges, the scaled squared delay has limiting bounds 1.226 to 2.24267. Uniform estimates at slowly growing allowance are essential. The best prefactor and finite crossover remain open.
+
+## 38. An exact small-heat frontier
+
+[Jeffreys contact costs](2026-12-19-jeffreys/README.md) give the proposed exact reciprocal power supremum at small heat, half the directional leading power at fixed near-Carnot efficiency and a change in optimizing voltage at every temperature ratio. At temperatures 2 and 1 the onset lies in [0.75, 1.066). All five replays matched, including 1,003 rational rectangles and a finite-voltage witness with four independently integrated moment errors below 1e-13. Next check whether the power curve has a corner. No practical resource guarantee.
