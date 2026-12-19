@@ -175,3 +175,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 40. A change of slope and a gain from switching
 
 [The first voltage transition](2026-12-19-corner/README.md) at temperatures 2 and 1 is between heats 1.065979 and 1.065980. Its finite limiting voltages lie in (3.106, 3.114). The power curve has a corner with an upward slope change above 0.020. A 60/40 mix reaches power 0.37280595578 at average heat 1.066, over 0.000068 above every steady design at the same cap before switching costs. Three replays matched, including 2,293,135 direct-excess evaluations. The optimal mix remains open.
+
+## 41. A global two-probe upper bound
+
+[The two-probe ceiling](2026-12-19-two-probe-ceiling/README.md) excludes power above 0.390 even under a heat cap at the direct optimum. It leaves a gap below 0.01962 to the earlier local design. The standard-library and C++17 replay matched all 200 panels, 4,249 binary cuts and 143,054 price bounds with undefined-behavior sanitization. Next narrow the gap while maintaining coverage of hot and cold escaping states.

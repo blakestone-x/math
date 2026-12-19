@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Two one-mode probes](science/quantum-transport/2026-12-19-two-probe-ceiling/README.md) at matched heat have a proposed global power ceiling of 0.390, strictly below the achievable 0.4316226 with unrestricted finite counts. Global optimality of the local two-probe construction remains open.
+
 [A corner in the steady power curve](science/quantum-transport/2026-12-19-corner/README.md) allows time sharing between two ideal networks to beat the steady limit by over 0.000068 at average heat 1.066. The first change of voltage is localized within a millionth of heat. Switching costs are excluded.
 
 [Temperature restrictions](science/quantum-transport/2026-12-19-temperatures/README.md) have a sharp cost in probe channels at matched heat. As the spread of inverse temperatures shrinks, adding a midpoint changes the mode requirement from inverse sixth to inverse fourth power.

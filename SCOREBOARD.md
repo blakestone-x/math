@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Two-probe ceiling](science/quantum-transport/2026-12-19-two-probe-ceiling/README.md) | Proposed global computer-assisted bound | At the direct reference heat, power lies above 0.37038077406152 and at most 0.390. All 200 bias panels passed under undefined-behavior sanitization. |
 | [Power curve and time sharing](science/quantum-transport/2026-12-19-corner/README.md) | Proposed nonconcavity certificate | Heat in (1.065979, 1.065980), left slope below 0.167, right slope above 0.187. Checks cover 235 voltage cells and two additional designs. |
 | [Nearly equal temperatures](science/quantum-transport/2026-12-19-temperatures/README.md) | Proposed matching mode orders | At fixed gain and shrinking spread, two levels require inverse sixth power. Three separated groups attain inverse fourth. Two array diagnostics reproduced. |
 | [High-voltage power limit](science/quantum-transport/2026-12-19-jeffreys/README.md) | Proposed scalar formula and transition | Linear versus quadratic scaling as the resource budget changes. At temperatures 2 and 1 the first change of optimal voltage lies between heats 0.75 and 1.066. |
