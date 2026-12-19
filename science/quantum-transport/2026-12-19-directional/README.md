@@ -1,5 +1,7 @@
 # The cost of approaching a directional power ceiling
 
+**Tighter bounds.** The [refined directional count](../2026-12-19-probe-count/README.md) now gives 13,420–13,562 reservoirs at power 0.6999.
+
 **19 December 2026 · Proposed bounds with rational and integer certificates**
 
 At fixed temperatures 2 and 1, chemical potentials 0 and 2, one mode per external lead and $k_B=h=1$, directional transmission can approach power $P_*=\sqrt{4+\pi^2/3}-2=0.6999755802\ldots$. How many floating reservoirs does it need? There is no efficiency constraint. A probe may have any finite number of channels and must balance particle and energy currents separately.

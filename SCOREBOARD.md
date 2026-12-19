@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Quantum transport · Directional reservoir cost](science/quantum-transport/2026-12-19-probe-count/README.md) | Proposed finite exclusions and constructions | Counts 94–104 at 0.69, 1,032–1,052 at 0.699 and 13,420–13,562 at 0.6999. Unbounded internal mode budget. |
 | [Quantum transport · Clustered windows](science/quantum-transport/2026-12-19-clustered/README.md) | Proposed matching determinant pole counts | Leading cost 11/(8π²) times log²(1/ε) at fixed-order recovery. The joint limit with the optimal power correction has constant 11/(32π²). |
 | [Quantum transport · First power loss](science/quantum-transport/2026-12-19-second-order/README.md) | Proposed second-order asymptotic at one mode per terminal | Normalized optimum 3 − 8.91686369318…√δ + o(√δ). Four certified convex branch minima and nine simulated balances. |
 | [Quantum transport · Three resonances](science/quantum-transport/2026-12-19-three-poles/README.md) | Computer-assisted gain under fixed offsets, two floating probes | Three distinct poles give over 5% gain under the direct heat cap. Eight give over 10%. Includes a simulated microwave screen. |

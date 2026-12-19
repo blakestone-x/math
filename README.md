@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Directional reservoir count](science/quantum-transport/2026-12-19-probe-count/README.md) · At lead temperatures 2 and 1 and bias 2, reaching 0.6999 requires at least 13,420 probes and 13,562 suffice. The proposed asymptotic interval narrows by 43%.
+
 [Sharp four-port pole costs](science/quantum-transport/2026-12-19-clustered/README.md) · A clustered synthesis proposes matching constants 11/(8π²) and 11/(32π²) for sequential and joint limits. It saves one twelfth of the leading cost of separated windows.
 
 [First correction to the reciprocal limit](science/quantum-transport/2026-12-19-second-order/README.md) · Proposed sharp two-probe expansion at one mode per terminal. The normalized loss is asymptotic to 8.91686369318√δ, independent of temperature. The direct band must be in the middle.

@@ -91,3 +91,7 @@ An independent derivation checked the dual constants, contact identities, limiti
 ## 21. A proposed match for both four-port pole budgets
 
 [Clustered switching](2026-12-19-clustered/README.md) closes the factor 12/11 gap by placing two short gaps between the three productive windows. The sequential constant is 11/(8π²), and in the joint limit 11/(32π²) suffices even for the optimal first power loss. The correction had to preserve different entrywise error bounds through projection. Review prompted a separate involution argument for the diagonal perturbations, and checks of the localizer, winding, minors, two Jacobians and a noncommuting example passed. Numerical return tests use ideal main windows. Full analytic projection remains the main target for external scrutiny. No finite circuit tolerance is inferred.
+
+## 22. Reservoir count within 142 at target power 0.6999
+
+[Integer bounds and a spacing obstruction](2026-12-19-probe-count/README.md) narrow the necessary and sufficient counts to 13,420 and 13,562. A kernel bound charges price jumps in the exclusion and a finite-step correction sharpens path construction. The inverse-gap constant now lies between 1.014909 and 1.024972 in the limit-inferior and limit-superior sense. Checked 5,544 polygons, 5,897 vertices, 1,067,572 slope intervals, three exclusions, three constructions and 152 crossing examples. Independent numerical integration replayed both witnesses. Review clarified multiplicities for coinciding lines and the subsequence in the spacing theorem. The optimal spacing cost is open.
