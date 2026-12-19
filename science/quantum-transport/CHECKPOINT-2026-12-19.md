@@ -23,3 +23,7 @@ An independent derivation checked the dual constants, contact identities, limiti
 ## 4. Replacing ideal windows
 
 [The rational-filter results](2026-12-19-rational-filters/README.md) give an explicit passive reciprocal cascade. The split stage improves the bound from 2.49912 to 2.60237 direct coefficients at the same pole count. The simpler two-pole switch ties two parallel direct copies on a total-mode comparison in the small-gap limit. The 54-case stress exercise leaves a very small efficiency margin. The proposed first test measures linewidth mismatch and out-of-band transmission. A microwave measurement alone cannot establish useful electrical output.
+
+## 5. Calibration ambiguity
+
+[Two passive profiles](2026-12-19-calibration/README.md) have the same entire scan with different electron temperatures and opposite answers to the gain question. A center reading after controlled reheating distinguishes this pair. The synthetic offset study shows the cost of an omitted dark reference. Independent electron thermometry and stability under reheating are the next physical checks.
