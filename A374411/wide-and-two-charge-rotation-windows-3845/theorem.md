@@ -1,0 +1,57 @@
+# Exact cutoffs beyond the first rotation window
+
+December 19, 2026 UTC. Independently cold-audited.
+
+## Wide single-scale window and notation
+
+Let \(q\ge2\) and \(Q>2q\) be consecutive strictly increasing nearest-integer convergent denominators of an irrational rotation \(\theta\). For \(2q-1\le k<Q\), the exact eventual translation-rigidity cutoff for equal circular rank patterns after \(k\) deletions is
+\[
+ R_\theta(k)=M_q,\quad
+ M_q=\max_{1\le j<m}\bigl(J_{m-j}-J_{-j}\bigr),
+ \quad J_j=jQ+\lceil j\alpha\rceil q,\quad
+ m=k-q+2,\quad \alpha=\|Q\theta\|/\|q\theta\|.
+\]
+More generally the same conclusion holds for \(q\le k<Q\) if \(2H_{M_q}(L)>k\), where \(L=\|q\theta\|\) and \(H_n(L)\) denotes the minimum occupancy of arcs of length \(L\) with endpoints off the ambient orbit of size \(n\). The explicit range follows from \(H_{M_q}(L)\ge k-q+1\). When the next coefficient is one, \(Q=q+p\le2q-1\), so the explicit upper window is empty; the more general sufficient statement requires \(Q>2q\).
+
+We use the convergent-wise endpoint and lower-swap lemmas of [3810](../exact-two-convergent-rotation-cutoff-3810/theorem.md), and their arc-occupancy form recorded in [3837](../exact-high-ratio-three-scale-rotation-cutoff-3837/theorem.md). Specifically \(H_n(L)\ge m-1=k-q+1\) for all \(n\ge M_q\). This follows from \(H_n(L)\ge j\) iff \(n\ge J_j\) for positive integer \(j\) and from \(M_q\ge m Q+(\lceil m\alpha\rceil-1)q>J_{m-1}\). The endpoint lemma forbids equal patterns for \(n\ge M_q\) if some one subset has a run of at least \(q\) consecutive deleted labels and a retained gap longer than its match by a positive integer multiple of \(L\). The usual convergent swap supplies a nontranslate collision at \(n=M_q-1\).
+
+## A numeric-jump exclusion that also works without the extra occupancy condition
+
+Suppose two patterns match at \(n\ge M_q\) and the numeric displacement at rank \(i\) is the label of that rank in one subset minus the label in the other. The global displacement range is at most \(k\): from any earlier to later rank, each omitted-label count increases by an integer between zero and \(k\). A numeric displacement jump of absolute size \(d\) produces a run of \(d\) consecutive deleted labels in the subset with the larger numeric increment.
+
+In circular matched rank order, a change in displacement \(E\) gives the signed difference of the two gap lengths, modulo one after orienting the same way. If \(E\ne0\), \(|E|\le k<Q\) and thus its signed real gap difference has magnitude \(\ge\|E\theta\|\ge L\), by convergent best approximation. Conversely if \(E=0\) the signed gap difference is zero, since it has magnitude below one and is an integer. If the displacement is nonconstant, the signed differences are not all zero, and sum to zero; thus each subset has a strictly longer gap than its match somewhere. Its length is strictly greater than \(L\).
+
+If a jump of size \(>q\) occurs, choose \(q+1\) consecutive deleted labels in its numeric run and choose a generic \(L\)-arc within the longer gap of that same subset. Open arcs of length \(L\) cannot contain two of those \(q+1\) labels, since their numeric difference is at most \(q\), and circular distance at least \(L\) by best approximation (including equality for \(q\)). The arc contains at least \(k-q+1\) ambient labels, all deleted, so their union with the run contains at least \((q+1)+(k-q+1)-1=k+1\) deletions, impossible. Thus no matched collision at or above \(M_q\) has a numeric displacement jump exceeding \(q\), for any \(q\le k<Q\), whether or not \(Q>2q\). In particular every single-label replacement with displacement exceeding \(q\) is excluded there, including semiconvergent replacements.
+
+## Exact upper cutoff when two short arcs exceed the deletion budget
+
+Assume \(Q>2q\) and \(2H_{M_q}(L)>k\). For every \(n\ge M_q\), all retained gaps of either subset are at most \(2L\), because any longer gap admits two disjoint generic \(L\)-arcs. By the same disjoint counting, each subset has at most one gap longer than its match: each such gap admits a generic \(L\)-arc and the charged arcs are disjoint within a subset. A nonconstant displacement therefore has exactly two nonzero angular changes, equal and opposite, and hence exactly two distinct displacement values. Write \(E>0\) for their difference. Its signed actual gap difference has absolute value \(<2L\) since both matched gaps are positive and at most \(2L\).
+
+Reflect the rotation if necessary so the convergent errors for \(q,Q\) are \(L,-L'\), \(L'=\|Q\theta\|\). Represent the vector of \(E\) and the actual accompanying integer numerator in their unimodular convergent basis. Thus \(E=i q+jQ\) and its actual signed error is \(iL-jL'\) (possibly the negative of the gap difference depending on its sign convention; the magnitude is fixed). If \(j>0\), \(0<E<Q\) implies \(i\le-1\), and \(|iL-jL'|<2L\) forces \(i=-1\); then \(j=1\) is the only possible \(j\). If \(j<0\), \(E>0\) implies \(i\ge1\) and the error bound forces \(i=1\), incompatible with \(E>0\). If \(j=0\), \(i=1\). Therefore \(E=q\) or \(E=Q-q\). The latter exceeds \(q\), hence is excluded by the numeric-jump lemma: with two distinct values some consecutive numeric ranks cross between them. For \(E=q\), the crossing yields a numeric run of \(q\) in its subset, and that subset has the longer gap of excess precisely \(L\), so the endpoint lemma excludes it. This proves the upper bound; the last-size swap proves equality.
+
+This covers the entire explicit upper region. The next section covers an additional corridor, but there is no unrestricted cutoff claim.
+
+## The additional two-charge corridor
+
+Assume successive nearest-integer convergent denominators \(p<q<Q=aq+p\), \(q\ge2\), \(a\ge2\), and \(q+p\le k<\min(2q-1,Q)\). Define \(N=\max(M_q,M_p)\) if \(a=2\), and \(N=M_q\) if \(a\ge3\). If \(3H_N(L)>k\), the exact cutoff is \(R_\theta(k)=N\). In particular this holds when \(2k>3q-3\). In the top two slices \(k=2q-3,2q-2\) the formula simplifies to \(M_q\), regardless of the fractional record. Together with the wide-window theorem this proves the single-scale formula when \(k\ge q+p\) and \(k\ge2q-3\). The arguments below are independent of all fixed-excess/rational-ratio assumptions.
+
+Use the definitions, occupancy estimate \(h=H_n(L)\ge k-q+1\), and exclusion of every numeric displacement jump greater than \(q\) at \(n\ge M_q\) from the wide-window theorem. Here \(3h>k\) by the hypothesis, by monotonicity in \(n\ge N\), and the elementary sufficient condition follows from \(h\ge k-q+1\). Thus each retained gap is at most \(3L\), and each subset can pay at most two disjoint generic \(L\)-arcs. Orient \(q,Q\) to errors \(L,-L'\). In any nonzero matched angular change represent its displacement \(E=iq+jQ\) with actual signed error \(iL-jL'\) in the unimodular basis, as in the wide-window proof. Because \(0<|E|\le k<\min(2q,Q)\), \(i,j\) have opposite signs whenever both are nonzero, and \(i\ne0\). The larger gap can contain \(|i|\) disjoint generic \(L\)-arcs, as it is longer than the absolute error. Also \(|i|\le2\) by the strict error <\(3L\). For \(E>0\), \(j=0\) gives only \(E=q\); \(j<0\) is impossible because \(i\le2\) and \(Q>2q\); \(j>0\) gives \(j=1\), \(i=-1\) or \(-2\). Hence all changes are
+\[
+ \pm q,\quad \pm d,\quad \pm e,\qquad d=Q-q,\quad e=Q-2q=d-q ,
+\]
+where \(q,d\) cost one and \(e\) costs two. All comparisons and charges use actual errors, not a nearest-integer convention for the angular gap.
+
+Cyclic closure gives \(q\sum i+Q\sum j=0\). The total absolute \(i\)-cost is at most four and \(Q>2q\ge6\), so both sums are zero. The sign of \(i\) determines which subset pays. Thus total cost is either two or four in a nontranslation, distributed equally to the two subsets. Cost two has exactly two opposite changes \(\pm q\) or \(\pm d\). The \(d>q\) case forces a forbidden numeric jump, and the \(q\) case is closed by the \(q\)-endpoint lemma as in the wide-window proof.
+
+For cost four, regard \(q\) and \(d\) as unit steps on two independent formal axes; expand an \(e\) step into a \(d\) step and a negative \(q\) step, with the opposite expansion for \(-e\). The resulting closed walk has four unit steps by closure of both original coefficients, and the actual angular displacement values are among the vertices of this expanded walk, after applying the linear map to actual labels. A walk on one axis has at most two distinct actual values, because two steps in that direction span \(2q\) or \(2d>k\). A walk using both axes has exactly one positive and one negative step on each. It is a unit square or a two-edge path each traversed twice. For the square, four actual vertices span \(q+d=Q>k\); a triple cannot contain both extreme corners, so up to shift and overall reflection it has label values \(\{0,q,d\}\). The two-edge path has the same alternatives: its three numeric labels span \(q+d\) when the two steps away from the middle vertex have opposite numerical signs, and otherwise they are \(\{0,q,d\}\) up to shift and reflection. For a triple of the latter form, crossing the isolated 0 value in numeric-rank order requires a jump of at least \(q\), necessarily exactly \(q\) by the numeric-jump exclusion. For two actual vertices, their possible nonzero separations are \(q,d,e,q+d\) (and in the one-axis case only \(q,d\)). The \(d,q+d\) options are excluded by the numeric-jump bound. A \(q\) separation again yields a run of length \(q\).
+
+In either of the cost-four cases with such a run, its subset also pays exactly two \(L\)-arc charges because the costs on the two subsets are equal. Each generic arc can overlap a chosen run of \(q\) consecutive labels at most once, so the union of deletions has size at least \(q+2h-2\ge2k-q>k\), a contradiction. The only remaining two-vertex separation is \(e\); if \(a\ge3\), \(e\ge q+p>q\), impossible. If \(a=2\), \(e=p\) has positive gap excess \(2L+L'=\|p\theta\|\) in each subset and a run of \(p\) in one subset. The \(p\)-endpoint lemma applies because \(n\ge N\ge M_p\) when \(a=2\). For the extra simplification in the top two slices, using the formula for the two scales, with \(L/\|p\theta\|<1/2\), gives
+\[
+ M_q\ge(k-q+2)(2q+p)+q,\qquad
+ M_p\le(k-p+2)q+\Big\lceil\frac{k-p+2}{2}\Big\rceil p .
+\]
+Their difference is at least \((k-2q+p+3)q+(k-q+2-\lceil(k-p+2)/2\rceil)p>0\) for both tested slices. The denominator-one endpoint if \(p=1\) is already included in [3839](../complete-first-window-rotation-cutoff-3839/theorem.md). Thus all nontranslations are impossible, and the maximizing scale supplies the last collision by the corresponding convergent swap.
+
+## Exact verification and scope
+
+Run **node check-rotation-windows.cjs**. The independently replayed base sweep checks 603 exact lower witnesses and occupancy gates, up to cutoff 5142. The checker also constructs an exact last nontranslation at 611 for the slope with continued fraction [0;20,2,1,1,…], where (p,q,Q,k)=(1,20,41,29) and the two scales are Mq=591 and Mp=612. The smaller q-only formula is false there. This lies beyond the first window of 3839. The separate two-charge development also checked 468 cases and found 11 strict wins of the preceding scale; the exact upper argument is the proof, not a finite enumeration. When k is beyond the first window but neither occupancy gate applies, the cutoff can remain unknown. No external peer review.
