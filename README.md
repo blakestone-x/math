@@ -2,7 +2,7 @@
 
 ## Start here: strongest results
 
-**Five-mark distinct sums:** [Exact eventual minimum diameter](Additive-Sumsets/five-mark-eventual-optimum-3969/theorem.md) gives a short formula for every sufficiently large integer h: the leading terms are 7h³/25 + 27h²/25, and the exact linear and constant corrections have least quasiperiod 62,790. The onset is not specified. [Original leading-term proof](Additive-Sumsets/five-mark-exact-diameter-3954/theorem.md) and [review manuscript and replay](Additive-Sumsets/five-mark-review-and-replay-3955/README.md) give the geometric certificates. [Sharp random cutoff](Additive-Sumsets/five-mark-sharp-collision-free-edge-3961/theorem.md) gives exponent 23/2 and proves near-optimal sets cluster three marks at one end and two at the other.
+**Five-mark distinct sums:** [Exact eventual minimum diameter](Additive-Sumsets/five-mark-eventual-optimum-3969/theorem.md) gives a short formula for every sufficiently large integer h: the leading terms are 7h³/25 + 27h²/25, and the exact linear and constant corrections have least quasiperiod 62,790. The onset is not specified. [Original leading-term proof](Additive-Sumsets/five-mark-exact-diameter-3954/theorem.md) and [review manuscript and replay](Additive-Sumsets/five-mark-review-and-replay-3955/README.md) give the geometric certificates. [Sharp random cutoff](Additive-Sumsets/five-mark-sharp-collision-free-edge-3961/theorem.md) gives exponent 23/2 and proves near-optimal sets cluster three marks at one end and two at the other. A [literal sufficient onset bound](Additive-Sumsets/five-mark-explicit-onset-bound-4005/theorem.md) is proved; it is enormous, not the least onset.
 
 **Six-mark distinct sums:** A [contact-preserving lattice shear](Additive-Sumsets/six-mark-contact-shear-balanced-upper-bound-4002/theorem.md) lowers the asymptotic upper bound to 0.119704, about 14.9% below the previous 0.140625. The [earlier index-79 construction](Additive-Sumsets/six-mark-explicit-index-79-upper-bound-4000/theorem.md) had upper bound 0.1264. The exact optimum remains open.
 
@@ -86,7 +86,7 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 [Full research scoreboard](SCOREBOARD.md) · [Research plan](RESEARCH_PLAN.md)
 
-**Catch-Up:** [Exact game-tree and subset-sum equivalence for Fibonacci and dominant-jump boards](Catch-Up/fibonacci-and-dominating-order-cells-3996/theorem.md). The result covers arbitrary positive increasing seeds and gives an exact gap-word recursion. It does not settle the consecutive-integer conjecture.
+**Catch-Up:** [Exact outcomes and optimal openings for every Fibonacci/dominant-jump pattern](Catch-Up/fibonacci-dominating-complete-outcomes-4004/theorem.md). A draw occurs exactly at lengths divisible by three with no dominant jump ending a triple. Otherwise there is a unique winning opening. The [order-cell theorem](Catch-Up/fibonacci-and-dominating-order-cells-3996/theorem.md) explains the transfer over seed and jump sizes. The consecutive-integer conjecture remains open.
 
 ## Research archive by date
 
