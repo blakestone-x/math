@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[The resonance cost of matched heat](science/quantum-transport/2026-12-19-heat-cost/README.md) · At the two-probe local maximum, the proposed minimum determinant count scales as 7 log²(1/loss) divided by 2π². The same construction achieves inverse-linear peak delay.
+
 [Rare calibration excursions](science/quantum-transport/2026-12-19-resolution/README.md) can erase a switch’s predicted gain. At a scaled RMS tolerance of 0.50 and temperatures 2 and 1, the proposed worst-case coefficient beats direct by 5% at six determinant poles and falls below direct at four.
 
 [A link beats directionality](science/quantum-transport/2026-12-19-directional-bound/README.md) · Through temperature ratio two, any finite number of unlinked directional probes yields at most 2.94 times the direct near-Carnot coefficient. Two linked reciprocal probes yield three.
