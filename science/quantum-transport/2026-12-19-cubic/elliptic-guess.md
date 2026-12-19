@@ -1,5 +1,7 @@
 # A possible exact formula for the oscillation height
 
+> **Follow-up, 19 December.** The [all-order analysis](../2026-12-19-elliptic/README.md) now proposes proofs of the height conjecture and an exact formula for optimal power. The original finite checks remain independent.
+
 **Conjecture.** For the normalized maximizing profile at any fixed order $n\ge2$, put
 $$
  q=\exp(-\pi\sqrt{n/2}),\qquad

@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[An exact switch power formula at every order](science/quantum-transport/2026-12-19-elliptic/README.md) reduces optimal rational energy windows to a rapidly converging odd-divisor series. Proposed sharp counts of 42 and 120 determinant poles for relative losses of one part per million and one per trillion in the limiting coefficient.
+
 [Directional reservoir count](science/quantum-transport/2026-12-19-probe-count/README.md) · At lead temperatures 2 and 1 and bias 2, reaching 0.6999 requires at least 13,420 probes and 13,562 suffice. The proposed asymptotic interval narrows by 43%.
 
 [Sharp four-port pole costs](science/quantum-transport/2026-12-19-clustered/README.md) · A clustered synthesis proposes matching constants 11/(8π²) and 11/(32π²) for sequential and joint limits. It saves one twelfth of the leading cost of separated windows.

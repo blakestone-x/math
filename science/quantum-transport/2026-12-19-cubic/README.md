@@ -1,5 +1,7 @@
 # The unique best switch profile at each finite order
 
+> **Follow-up, 19 December.** The [all-order analysis](../2026-12-19-elliptic/README.md) now proposes proofs of the height conjecture and an exact formula for optimal power. The original finite checks remain independent.
+
 **19 December 2026 · Proposed analytic theorem and computer-assisted bounds**
 
 [Brief](brief.pdf) · [Structure](structure.md) · [Spectral identity](identity.md) · [Uniqueness and symmetry](symmetry.md) · [Exact cubic solution](cubic.md) · [Integer certificate](verification.md)

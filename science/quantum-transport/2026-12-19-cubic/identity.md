@@ -19,7 +19,7 @@ $$
  hD\pm BPQ=2h\left\{
  \begin{array}{ll}
  [\operatorname{Re}(e^{-i\alpha/2}\Delta)]^2 & (+),\\
- [\operatorname{Im}(e^{-i\alpha/2}\Delta)]^2 & (-).
+ {}[\operatorname{Im}(e^{-i\alpha/2}\Delta)]^2 & (-).
  \end{array}\right.
 $$
 These identities are necessary for optimality. The two real polynomials being squared have interlacing zeros by strict decrease of the phase. Their degrees can differ by one. For the cubic equality example use the original variable $y$, so $x=y/\sqrt3$. Before making $P$ monic in $x$, take $P=y^3-y$, $Q=2$, $\Delta=(y+i)(y^2+iy-2)$. Then $(y^2/3-1)PQ=\operatorname{Im}(\Delta^2)/6$.
