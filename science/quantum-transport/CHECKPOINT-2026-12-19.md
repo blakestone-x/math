@@ -223,3 +223,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 52. A four-probe circuit and two settled heat readings
 
 [The six-port design](2026-12-19-bias-trim/README.md) clears 0.37585 net power at the direct heat with simultaneous tolerances, including 0.2% suppression returned to input. The shorter bias rule guarantees above 0.37580 within 0.0007 below the heat cap. Its two readings allow error 0.00026 on a settled local branch. Exact checks and 108 simulated disturbances across three circuits passed. Readback covered 1,600 frequency samples. Test the H-to-C power fraction around 5.026460 GHz before considering a thermal experiment. Acceptance there cannot demonstrate conversion.
+
+## 53. Smaller reciprocal four-ports
+
+[Two simple resonances](2026-12-19-two-poles/README.md) beat the direct maximum by over 1.07% net under the same simultaneous deviations as the earlier three-resonance example. All 380 integration panels and 32 stability pivots passed, with 264 additional two-grid comparisons. A single repeated location gives an ideal gain above 1.60% at determinant degree five. One simple pole with unrestricted background remains open.
