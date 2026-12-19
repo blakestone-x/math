@@ -235,3 +235,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 55. One internal cycle is necessary and sufficient for the fastest rate
 
 [The ring construction](2026-12-19-ring/README.md) uses one mode per probe and one swap interval per internal link. Six strict rational checks passed for 31 through 480 probes. At 480 the power is 0.431506. The analytic continuation gives finite internal settings without a practical size bound. A forest has loss at least order 1/N for N one-mode probes, compared with order 1/N² for a single cycle. The best forest rate remains open.
+
+## 56. The local proof survives reversed crossings
+
+[Repricing the fixed schedule](2026-12-19-basin/README.md) and integrating the gain across a moving gap extends the radius from 0.00003 to 0.010 in five independent coordinates. The tests cover 2,275 and 2,215 routing cells and 16 and 32 matrix cases. An independent numerical test includes 510 gap reversals among 1,056 points. This handles the center of a proposed global proof. The exterior estimates require separate verification.
