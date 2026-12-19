@@ -135,3 +135,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 30. Sharp common-shift calibration limits
 
 [Calibration limits](2026-12-19-resolution/README.md) distinguish fixed standardized noise from worst-case centered laws at the same RMS bound. At temperatures 2 and 1 the latter guarantee vanishes at a scaled tolerance between 0.67991394 and 0.67991395. Limiting the outlying variance share to one percent raises the threshold above 2.26587. A specific zero-false-alarm screen at deficit 0.001 and miss probability at most 5% takes more than 412 million and at most 415 million exact independent observations. This is conditional on the reference and alternative classes. Both rational checks and five numerical logs replayed, including energy-bin bias. Correlated, inelastic and independent pole errors are outside this model.
+
+## 31. Completing the direct variation law
+
+[Intermediate variation budgets](2026-12-19-variation/README.md) from one to two have exactly one open heat interval where two equilibrated settings strictly beat all static transmissions. With fixed temperature ratio, as the budget increases to two, the interval closes linearly in the remaining variation and the gain at each fixed interior fraction decreases quadratically. The rational checker covers 96 rectangles and an analytic tail. At 15 parameter pairs direct quadrature checks the two supporting values. The conclusion requires adjustable bias and excludes switching costs.
