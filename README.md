@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Maximum power across temperature ratios](science/quantum-transport/2026-12-19-voltage/README.md) changes from requiring unbounded voltage at very low cold temperature to a unique finite voltage near equilibrium. Both limits are optimal at some intermediate ratio. The transition location remains open.
+
 [One ring of floating probes](science/quantum-transport/2026-12-19-ring/README.md) attains the optimal inverse-square power loss at matched heat. Every acyclic internal graph of one-mode probes has at least inverse-linear loss. The construction allows unbounded temperatures and energy ranges.
 
 [Four probes and two heat readings](science/quantum-transport/2026-12-19-bias-trim/README.md) give more than 0.37580 net power just below the direct heat cap under simultaneous modeled errors. The six-port circuit includes an inexpensive rejection test. Hardware validation remains open.

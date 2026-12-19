@@ -239,3 +239,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 56. The local proof survives reversed crossings
 
 [Repricing the fixed schedule](2026-12-19-basin/README.md) and integrating the gain across a moving gap extends the radius from 0.00003 to 0.010 in five independent coordinates. The tests cover 2,275 and 2,215 routing cells and 16 and 32 matrix cases. An independent numerical test includes 510 gap reversals among 1,056 points. This handles the center of a proposed global proof. The exterior estimates require separate verification.
+
+## 57. A change of optimizing voltage with temperature ratio
+
+[The general power law](2026-12-19-voltage/README.md) gives a unique three-price problem at each finite voltage and an explicit scalar limit at infinity. Only escaping voltages optimize for cold-to-hot ratio at most 0.00001. Near equilibrium the unique positive optimizing voltage is finite and direct transport provides 55.63% of power in the limit. Three integer replays and a separate stationary search passed. The candidate transition near 0.103224 is numerical. At some prescribed nonoptimal voltages, disconnected direct bands are necessary.
