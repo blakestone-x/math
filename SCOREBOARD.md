@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [How much do extra probes add?](science/quantum-transport/2026-12-19-many-probes/README.md) | With m ≥ 3 one-mode probes and one mode per lead, the coefficient is floor((m+2)²/4) times the direct value. A layer sum covers unequal mode counts. | Proposed proof with a uniform upper bound, exact construction, 487 weighted checks and two finite-width simulations. |
 | [Is the reciprocal one-window switch optimal near Carnot?](science/quantum-transport/2026-12-19-six-bands/README.md) | No for one mode at each terminal. Six bands reach three times the direct coefficient. The switch reaches two. | Proposed analytic counterexample, rational witness and five high-precision simulations. Ideal model only. |
 
 ## [Writing the questions · 17 December 2026](questions/CHECKPOINT-2026-12-17.md)
