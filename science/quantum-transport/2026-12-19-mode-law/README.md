@@ -1,5 +1,7 @@
 # The reciprocal near-Carnot law for every fixed terminal budget
 
+**Extension.** The [directional theorem](../2026-12-19-directional-law/README.md) proves the same leading coefficient for arbitrary unitary routing, including nonreciprocal devices.
+
 **19 December 2026 · Proposed analytic classification · Full-line Fermi scattering**
 
 The two-probe formula now allows unequal counts at all four terminals. Combined with the separate zero-, one- and many-probe results, it gives a coefficient for **any fixed list of positive mode counts**. A further result optimizes the allocation when the two lead counts can also change.

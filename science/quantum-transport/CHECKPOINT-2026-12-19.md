@@ -303,3 +303,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 72. The cost of an ideal forest
 
 [Path length, mode count and temperature](2026-12-19-forests/README.md) determine the order of loss. A single open path with N one-mode probes attains order 1/N, while six-probe trees attain order 1/N⁴ with enough modes. The exact checks reproduced 15 finite examples, including over 30.51% gain at no more than 342 probes and 1,901,748 modes. The largest example needs a conservative allowance of nearly 3.8 × 10¹⁸ modes. These schedules allow ideal switching.
+
+## 73. Breaking reciprocity leaves the fixed-resource leading power unchanged
+
+[Two current projections](2026-12-19-directional-law/README.md) extend the full near-Carnot mode law to directional scattering. The three-cycle obstruction shows why using either projection indiscriminately would fail. With one mode at each lead and two probes of one mode each the same normalized expansion 3 − 8.916863693…√δ + o(√δ) holds. Clean checks passed 37,284 flows, 505,512 cuts, 16,144 independent cases and 11,664 overlap cases at 16 prices each. The many-probe upper estimate is uniform. Equality at finite heat does not follow, and unrestricted leading power can double in the growing-network limit.

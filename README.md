@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Breaking reciprocity leaves the fixed-resource Carnot coefficient unchanged](science/quantum-transport/2026-12-19-directional-law/README.md) · Proposed proof covering all finite probe and mode counts. With two unit-mode probes and unit leads the first correction also agrees. Allowing the network to grow changes the conclusion.
+
 [Certifying a power comparison in 19 frequencies](science/quantum-transport/2026-12-19-identify/README.md) · Conditional on a verified degree-six ceiling, six power fractions per frequency suffice near two synthetic examples. Without an order cap, even exact complex data at every sampled point can give the wrong verdict.
 
 [Global stability of the optimal two-probe engine](science/quantum-transport/2026-12-19-stability/README.md) · The fixed design admits exactly one equilibrium. An instantaneous reservoir model returns there from every positive-temperature start.
