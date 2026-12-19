@@ -14,12 +14,12 @@ header-includes:
  - \\usepackage{microtype}
 ---
 
-**AI-assisted research draft for independent review.** A pair of short directed cycles raises power by a sharp positive multiple of heat to the $15/8$ power. We derive the coefficient, the optimal division of a limited directional budget, and the unique maximizing states and probabilities for sufficiently small positive heat. The last chapter separates two competing return geometries by a fourth-order calculation. Each chapter defines its own scales. In particular the last uses a fourth root of the natural width as its parameter $t$.''']
+**AI-assisted research draft for independent review.** A pair of short directed cycles raises power by a sharp positive multiple of heat to the $15/8$ power. We derive the coefficient, the optimal division of a limited directional budget, and the unique maximizing states and probabilities for sufficiently small positive heat. The fourth chapter separates two competing return geometries by a fourth-order calculation. Each chapter defines its own scales. In particular the last two use a fourth root of the natural width as their parameter $t$.''']
 base="https://github.com/blakestone-x/math/blob/main/science/quantum-transport/"
 def link(m):
     p=m[1]
     return "]("+base+(p[3:] if p.startswith("../") else "2026-12-19-cycle-gain/"+p)+")"
-for name in ["small","third","cycle-cost","branch"]:
+for name in ["small","third","cycle-cost","branch","reciprocal"]:
     if name!="small":
         parts.append(r"\newpage")
     body=(here/(name+".md")).read_text()

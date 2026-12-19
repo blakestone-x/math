@@ -331,3 +331,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 79. Two short cycles explain the first directional advantage
 
 [The first power gain](2026-12-19-cycle-gain/README.md) at fixed small heat is of order $q^{15/8}$. In the efficiency formulation the normalized gain starts at $2.56216039712\ldots\,\delta^{3/4}$. The analytic sign choice in the next order reduces exactly to $4h/f_+$. During review a factor of two in the common quadratic width penalty was corrected before publication. Independent row integration reproduces both absolute fourth coefficients at three temperature ratios. A separate rational interval check certifies the split. These are ideal results for four one-mode terminals. A main remaining question is strict gain at intermediate heat.
+
+## 80. The next term of the directional advantage
+
+The [reciprocal optimum](2026-12-19-cycle-gain/reciprocal.md) is unique at sufficiently small heat or deficit up to the previous symmetries, and both productive joints switch inside overlaps. Subtracting optimized powers, the next normalized correction is between $-0.728162333\delta$ and $-0.728162332\delta$ with remainder $O(\delta^{5/4})$. An interval calculation and independent finite-deficit integrations on both signs of the return geometry passed. The onset scale remains open.

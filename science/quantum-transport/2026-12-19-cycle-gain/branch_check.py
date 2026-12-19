@@ -58,6 +58,15 @@ def evaluate(f,r):
     C=correction(0,0)
     A=correction(1,0)-C
     B=correction(0,1)-C
+    if f.lo>0:
+        ratio=(B-A)/sum(R)
+        assert Q("0.098")<ratio.lo<=ratio.hi<Q("0.099")
+        print("0.098 < (C_B−C_A)/R < 0.099 for f>0.")
+        # Use the global coefficient bracket from the second-order theorem.
+        constant=I(Q("8.9168636931798"),Q("8.9168636931799"))
+        gain=constant*constant*(25*ratio*ratio-2)/192
+        assert Q("-0.728162333")<gain.lo<=gain.hi<Q("-0.728162332")
+        print("-0.728162333 < normalized gap correction < -0.728162332.")
     K=sum(R)/6
     return -2/f-2*C+2*K*B
 
