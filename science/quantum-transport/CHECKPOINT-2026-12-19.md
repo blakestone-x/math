@@ -219,3 +219,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 51. One fixed resonance location and sharp conversion costs
 
 [The prescribed-pole theorem](2026-12-19-prescribed/README.md) realizes every attainable moment vector at any strictly reduced common scale. Peak delay and determinant degree are of inverse-loss order in the worst reciprocal case and inverse square root for directional designs. With r ≥ 3 distinct states, directional currents scaled by 1/(r−1) admit exact reciprocal realization at the prescribed location. No larger factor works uniformly. Exact tests verified 27,750 flows and 16,318 dual witnesses. The continuous synthesis and degree arguments remain analytic. Next minimize orders for concrete balanced engines.
+
+## 52. A four-probe circuit and two settled heat readings
+
+[The six-port design](2026-12-19-bias-trim/README.md) clears 0.37585 net power at the direct heat with simultaneous tolerances, including 0.2% suppression returned to input. The shorter bias rule guarantees above 0.37580 within 0.0007 below the heat cap. Its two readings allow error 0.00026 on a settled local branch. Exact checks and 108 simulated disturbances across three circuits passed. Readback covered 1,600 frequency samples. Test the H-to-C power fraction around 5.026460 GHz before considering a thermal experiment. Acceptance there cannot demonstrate conversion.
