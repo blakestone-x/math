@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Quantum transport · First power loss](science/quantum-transport/2026-12-19-second-order/README.md) | Proposed second-order asymptotic at one mode per terminal | Normalized optimum 3 − 8.91686369318…√δ + o(√δ). Four certified convex branch minima and nine simulated balances. |
 | [Quantum transport · Three resonances](science/quantum-transport/2026-12-19-three-poles/README.md) | Computer-assisted gain under fixed offsets, two floating probes | Three distinct poles give over 5% gain under the direct heat cap. Eight give over 10%. Includes a simulated microwave screen. |
 | [Quantum transport · Best rational window](science/quantum-transport/2026-12-19-cubic/README.md) | Proposed all-degree uniqueness and exact cubic optimum | At six or seven determinant poles the switch attains π/(2√3) of its ideal coefficient. Seven rigorous brackets of width 10⁻²⁰ conditional on the analytic argument. |
 | [Quantum transport · Resonance budget](science/quantum-transport/2026-12-19-resonances/README.md) | Proposed sharp switch order and constructive lower bounds | Switch cost asymptotic to log²(1/ε)/π². A different network reaches 2.98394 of three direct coefficients with 24 determinant poles. |

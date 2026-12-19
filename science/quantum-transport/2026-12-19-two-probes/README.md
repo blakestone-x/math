@@ -67,3 +67,5 @@ The most useful adversarial checks are the return-link moment signs in Eq. (3) o
 ## Sources
 
 The one-window question and comparator come from Blake Stone's quantum transport program. R. S. Whitney, [Phys. Rev. B **91**, 115425 (2015)](https://arxiv.org/abs/1408.3348), Sec. IX B, Eqs. (47)–(51), gives the elastic benchmark. Sec. XV and Fig. 13 treat one relaxation reservoir, with different constraints. The [earlier construction and benchmark proofs](../2026-12-19-six-bands/README.md) and [many-probe cut bound](../2026-12-19-many-probes/sharp_many.md) are part of this project. The latter alone permits $N+3$ here. The [brief source](brief.tex) builds with pdflatex.
+
+**Beyond the leading coefficient.** At one mode per terminal the [first power correction](../2026-12-19-second-order/README.md) is proportional to the square root of the deficit in normalized units. It forces both probes toward the hot lead.
