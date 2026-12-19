@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Temperature and wiring limits](science/quantum-transport/2026-12-19-thermal/README.md) quantify the cost of keeping probe temperatures between the leads. For one mode per probe, a linear link budget permits inverse-square-root loss. A quadratic link budget permits inverse-linear loss.
+
 [Four probes remove an exponential channel requirement](science/quantum-transport/2026-12-19-small-heat/README.md) near the unrestricted small-heat frontier. At heat q, getting within order q⁴ in power costs exponentially many modes with two or three probes. Four need order q⁻⁵.
 
 [Maximum power across temperature ratios](science/quantum-transport/2026-12-19-voltage/README.md) changes from requiring unbounded voltage at very low cold temperature to a unique finite voltage near equilibrium. Both limits are optimal at some intermediate ratio. The transition location remains open.
