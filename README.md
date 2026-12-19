@@ -86,7 +86,7 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 [Full research scoreboard](SCOREBOARD.md) · [Research plan](RESEARCH_PLAN.md)
 
-**Catch-Up:** [Exact game-tree and subset-sum equivalence for Fibonacci and dominant-jump boards](Catch-Up/fibonacci-and-dominating-order-cells-3996/theorem.md). The result covers arbitrary positive increasing seeds and gives an exact gap-word recursion. It does not settle the consecutive-integer conjecture.
+**Catch-Up:** [Exact outcomes and optimal openings for every Fibonacci/dominant-jump pattern](Catch-Up/fibonacci-dominating-complete-outcomes-4004/theorem.md). A draw occurs exactly at lengths divisible by three with no dominant jump ending a triple. Otherwise there is a unique winning opening. The [order-cell theorem](Catch-Up/fibonacci-and-dominating-order-cells-3996/theorem.md) explains the transfer over seed and jump sizes. The consecutive-integer conjecture remains open.
 
 ## Research archive by date
 
