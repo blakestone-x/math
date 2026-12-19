@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Sharp corrections near Carnot efficiency](science/quantum-transport/2026-12-19-approach/README.md) | Proposed analytic classification | Three one-mode probes and one mode per lead give 6 − 38.55653937526… δ²ᐟ⁹ + o(δ²ᐟ⁹) in normalized power. From four probes onward the correction scales as √δ. |
 | [Sparse rational engines](science/quantum-transport/2026-12-19-sparse/README.md) | Proposed sharp orders and finite obstruction | Loss of order N⁻² at the reference heat needs Ω(N log N) links and Ω(√N) maximum internal degree with one mode per probe. At degree Θ(√N), Θ(N³ᐟ²) links are necessary and sufficient. |
 | [Integrated certification](science/quantum-transport/2026-12-19-integral/README.md) | Proposed computer-assisted guarantee | A combined missed fraction ≤0.00113 implies over 1.11% net gain at 2:1 with specified heat links and charges. Includes uniqueness and a failure example. |
 | [Directional advantage at fixed heat](science/quantum-transport/2026-12-19-directional-heat/README.md) | Proposed strict separation | Thirteen permutations achieve 0.37428424456 at 2:1, compared with the reciprocal ceiling 0.37038077407. Exact balance and local optimality. |

@@ -319,3 +319,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 76. Sharp simultaneous connection costs
 
 [Eight arguments on sparse rational scattering](2026-12-19-sparse/README.md) show where approximating ideal rings or forests changes the graph. A disjoint-word count forces order N log N links for inverse-square loss in the single-mode model. Two levels of contact resolution suffice when modes may share states. The graph counts structural amplitudes. No lower detection floor, order or delay budget is imposed. Checks include 97,336 integer budget choices, 4,608 exact transfers, and finite grid, tree and grouped unitary tests.
+
+## 77. First loss with three or more probes
+
+[Seven chapters](2026-12-19-approach/README.md) determine the coefficient after the leading near-Carnot result. For three one-mode probes and single-mode leads the optimal grouping has two probes near hot. Ten bands attain the first loss, even with all temperatures strictly inside the range. The rule for general counts agreed with 3,804 maximum cuts over 1,024 mode tuples. A separate four-probe rational calculation placed the change of optimal grouping at a temperature ratio between 1.479678820495040699 and 1.479678820495040700. All eight scripts passed in a clean snapshot. A finite-gap transition and a matching bound at the next order remain open.
