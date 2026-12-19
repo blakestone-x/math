@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Cost of approaching matched-heat power](science/quantum-transport/2026-12-19-resource-rates/README.md) | Proposed matching resource bounds | For N probes and M modes from N³ to N⁷, the best loss has order 1/√(NM) with unrestricted temperatures. Contact and crossing diagnostics replayed. |
 | [Finite networks at matched heat](science/quantum-transport/2026-12-19-networks/README.md) | Certified lower bounds in the ideal model | Seven one-mode probes exceed 0.39145589. The twelve-probe 21-pole filter exceeds 0.39464772. Twenty full-matrix simulations and an independent two-state asymptotic check. |
 | [Two-probe ceiling](science/quantum-transport/2026-12-19-two-probe-ceiling/README.md) | Proposed global computer-assisted bound | At the direct reference heat, power lies above 0.37038077406152 and at most 0.390. All 200 bias panels passed under undefined-behavior sanitization. |
 | [Power curve and time sharing](science/quantum-transport/2026-12-19-corner/README.md) | Proposed nonconcavity certificate | Heat in (1.065979, 1.065980), left slope below 0.167, right slope above 0.187. Checks cover 235 voltage cells and two additional designs. |

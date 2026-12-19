@@ -183,3 +183,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 42. Finite networks beyond the two-probe ceiling
 
 [Swap and filter designs](2026-12-19-networks/README.md) give >23.74267% with seven probes at 19 bands, >20.13353% with six probes at eleven distinct poles and >24.75163% with twelve at 21. A four-band family with two distinct states tends to 36.2073086% gain. All eight logs matched. The independent eight-port calculation found maximum balance residual below 5e-15. The next engineering test is robustness to mixer error and broken probe symmetry.
+
+## 43. Probe count, channel count and temperature count
+
+[The three-resource law](2026-12-19-resource-rates/README.md) gives the proposed sharp order of loss to the matched-heat reciprocal supremum, separately for exact heat and the heat cap. At the fastest inverse-fourth-power rate the mode count must grow at least as the seventh power of probe count. The one-mode construction uses arbitrarily hot probes. Both diagnostics matched. Quantitative constants and fixed bandwidth remain open.
