@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Directional probes without links](science/quantum-transport/2026-12-19-directional-bound/README.md) | Proposed computer-assisted bounds | Universal bracket 2.13098631 to 3.5 times direct. At temperature ratio two the upper bound is below three even with growing probe counts. |
 | [Matched-heat local optimum](science/quantum-transport/2026-12-19-local/README.md) | Two interval arguments | Power 0.370380774062 at heat 1.520925068455, temperatures 2 and 1. A strict local maximum over all reciprocal routings and five state parameters. |
 | [Power and delay](science/quantum-transport/2026-12-19-delay/README.md) | Proposed phase theorem and certified example | At one ppm loss, 42 determinant poles suffice with peak below 1635.638 versus above 2697.15 for power-maximizing profiles. |
 | [Geometry of optimal rational windows](science/quantum-transport/2026-12-19-geometry/README.md) | Proposed simple-root theorem, reciprocal interlacing and asymptotic widths at all orders. | 209 independently certified pole disks. The general proof uses analytic continuation and a winding argument. |
