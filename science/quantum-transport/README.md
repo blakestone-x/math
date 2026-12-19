@@ -1,0 +1,10 @@
+# Quantum transport
+
+Research drafts and replayable checks for ideal thermoelectric engines. Start with the [dated checkpoint](CHECKPOINT-2026-12-19.md). All contributions are AI-assisted proposals for independent review.
+
+## Results in order of significance
+
+1. [Six bands beat the one-window switch](2026-12-19-six-bands/README.md) gives two constructions attaining three times the direct one-mode coefficient near Carnot, with only two one-mode probes. [One-page brief](2026-12-19-six-bands/brief.pdf)
+2. [Sharp switch benchmark](2026-12-19-six-bands/comparator.md) proves the coefficient is exactly N+1 times the direct value within a specified routing family, for every fixed positive integer N.
+
+The comparisons hold the external mode counts fixed. The probes add hardware. High relative efficiency forces the absolute output here to zero.

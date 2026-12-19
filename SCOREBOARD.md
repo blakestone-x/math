@@ -1,5 +1,11 @@
 # Proof fleet scoreboard
 
+## [Quantum transport · 19 December 2026](science/quantum-transport/CHECKPOINT-2026-12-19.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| [Is the reciprocal one-window switch optimal near Carnot?](science/quantum-transport/2026-12-19-six-bands/README.md) | No for one mode at each terminal. Six bands reach three times the direct coefficient. The switch reaches two. | Proposed analytic counterexample, rational witness and five high-precision simulations. Ideal model only. |
+
 ## [Writing the questions · 17 December 2026](questions/CHECKPOINT-2026-12-17.md)
 
 | Question | Answer in the draft | Verification and scope |

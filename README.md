@@ -88,6 +88,10 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ## Research archive by date
 
+### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
+
+[Six bands beat the one-window switch](science/quantum-transport/2026-12-19-six-bands/README.md). Two proposed proofs give 50% more leading power near Carnot than the optimal one-window switch with one mode at each of four terminals. Absolute power tends to zero. [One-page brief](science/quantum-transport/2026-12-19-six-bands/brief.pdf)
+
 ### 17 December 2026 · [Writing the questions: 108 open questions outside mathematics, with checkers](questions/CHECKPOINT-2026-12-17.md)
 
 **AI-assisted research draft for independent review; not mathematics, and not vetted by specialists.** Mathematics states its open problems precisely and says what would settle them; most other fields list topics. This is a [standard](questions/STANDARD.md) for writing an open question outside mathematics so that a claimed answer can be checked — a precise question, what counts as an answer on both sides, and a named checker with its cost — and a [first list](questions/LIST.md) built to it across ten fields from cell biology to law. 128 candidates were written, 108 admitted and 20 refused; **52 can be attacked today** with public data and a program. Each entry's wording was tested on two readers who saw only the question, the answer criteria and five test cases, never the key: 537 of 540 cases agreed. The test's most useful result was a defect in itself, [recorded in full](questions/OBJECTIONS.md): in one field all nineteen disagreements were between the two verdicts that both mean "earns nothing". Limits: openness rests on one web query per entry on one date, the readers are AI agents of the same kind as the writers, and no specialist has read any entry.
