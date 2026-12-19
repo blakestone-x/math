@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Three nominal resonances under simultaneous errors](science/quantum-transport/2026-12-19-loss/README.md) give over 1.18% modeled net gain under the direct heat cap. A two-output RF test rejects a certified adverse example under stated measurement errors.
+
 [An exact switch power formula at every order](science/quantum-transport/2026-12-19-elliptic/README.md) reduces optimal rational energy windows to a rapidly converging odd-divisor series. Proposed sharp counts of 42 and 120 determinant poles for relative losses of one part per million and one per trillion in the limiting coefficient.
 
 [Directional reservoir count](science/quantum-transport/2026-12-19-probe-count/README.md) · At lead temperatures 2 and 1 and bias 2, reaching 0.6999 requires at least 13,420 probes and 13,562 suffice. The proposed asymptotic interval narrows by 43%.
