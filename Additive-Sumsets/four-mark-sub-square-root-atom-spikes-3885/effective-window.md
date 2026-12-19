@@ -20,19 +20,19 @@ The normalized cyclic Hecke operator \(T_b^{\rm cyc}\) has centered \(L^2\) norm
  O\bigl(\tau(b)b^{-25/64}\rho^{-3/4}\log(2/\rho)\bigr),\qquad
  O\bigl(\tau(b)b^{-25/64}\rho^{-7/4}\log(2/\rho)\bigr).
 \]
-The zeroth-order term is harmless in both. Use Fourier inversion with a split at frequency \\(\\rho^{-1}\\). Cauchy–Schwarz using the \\(H^1\\) weight inside this ball costs \\(O(\\rho^{-1/2})\\), whereas the \\(H^2\\) weight outside costs \\(O(\\rho^{1/2})\\). Indeed in dimension three their squared weight integrals are respectively \\(O(\\rho^{-1})\\) and \\(O(\\rho)\\). Both bounds cost the same power, so the shape error for either smooth test is
+The zeroth-order term is harmless in both. Use Fourier inversion with a split at frequency \(\rho^{-1}\). Cauchy–Schwarz using the \(H^1\) weight inside this ball costs \(O(\rho^{-1/2})\), whereas the \(H^2\) weight outside costs \(O(\rho^{1/2})\). Indeed in dimension three their squared weight integrals are respectively \(O(\rho^{-1})\) and \(O(\rho)\). Both bounds cost the same power, so the shape error for either smooth test is
 \[
- O_\xi\bigl(\tau(b)b^{-25/64}\rho^{-5/4}\log(2/\rho)\bigr).
+ O\bigl(\tau(b)b^{-25/64}\rho^{-5/4}\log(2/\rho)\bigr).
 \]
 
 ## Unchanged conditional-weight bound and balance
 
 The averaged Ramanujan proof of 3878 only uses the uniform pointwise derivative estimates, unchanged here. It keeps the error \(O(b^{-1}\tau(b)\log^2(2b)\rho^{-2})\) for both smooth tests. Raw-to-smooth replacement still costs the Haar bad mass plus the discrepancy for the smooth majorant. Therefore the combined uniform raw-event bound is
 \[
- O_\xi\left(\rho^{1/2}\log^2(2/\rho)
+ O\left(\rho^{1/2}\log^2(2/\rho)
   +\tau(b)b^{-25/64}\rho^{-5/4}\log(2/\rho)
   +b^{-1}\tau(b)\log^2(2b)\rho^{-2}\right).
 \]
-Set \(\rho=b^{-25/112}\). The first two polynomial powers before logarithms and divisors are both \(-25/224\); the third is \(-31/56\), smaller. The explicit TV bound is \(O(b^{-25/224}[\log^2(2b)+\tau(b)\log(2b)])\). In particular it yields the local law whenever \(N^2 b^{-25/224}[\log^2(2b)+\tau(b)\log(2b)]\to0\). The [sub-square-root spike construction](theorem.md) shows that a local law cannot hold across the entire sub-square-root range. Sorting conditions cost the same \(O(b^{-1})\) normalization error as 3878. For the atom result apply the TV estimate to the singleton \(\{G_b=N\}\) and use the independently sharp Haar atom law 3866; choose the TV loss smaller than twice the local-window loss. No claims about a full local law outside the stated range.
+Set \(\rho=b^{-25/112}\). The first two polynomial powers before logarithms and divisors are both \(-25/224\); the third is \(-31/56\), smaller. The explicit TV bound is \(O(b^{-25/224}[\log^2(2b)+\tau(b)\log(2b)])\). In particular it yields the local law whenever \(N^2 b^{-25/224}[\log^2(2b)+\tau(b)\log(2b)]\to0\). The [sub-square-root spike construction](theorem.md) shows that a local law cannot hold across the entire sub-square-root range. Sorting conditions cost the same \(O(b^{-1})\) normalization error as 3878. For the atom result apply the TV estimate to the singleton \(\{G_b=N\}\) and use the independently sharp Haar atom law 3866; use the explicit rate above. No claims about a full local law outside the stated range.
 
 This is primarily a quantitative refinement, not a priority claim. The new input is to retain the square root of the wall mass in the Sobolev derivative cost instead of estimating every derivative globally by its supremum.
