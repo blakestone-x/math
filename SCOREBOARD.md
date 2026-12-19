@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Nearly equal temperatures](science/quantum-transport/2026-12-19-temperatures/README.md) | Proposed matching mode orders | At fixed gain and shrinking spread, two levels require inverse sixth power. Three separated groups attain inverse fourth. Two array diagnostics reproduced. |
 | [High-voltage power limit](science/quantum-transport/2026-12-19-jeffreys/README.md) | Proposed scalar formula and transition | Linear versus quadratic scaling as the resource budget changes. At temperatures 2 and 1 the first change of optimal voltage lies between heats 0.75 and 1.066. |
 | [Pole and delay tradeoff](science/quantum-transport/2026-12-19-overhead/README.md) | Proposed two-sided uniform law | A logarithmic number of extra poles is necessary and sufficient for inverse square root delay in the loss. Scaled constants range from 1.226 to 2.24267. |
 | [Broadband measurement](science/quantum-transport/2026-12-19-moments/README.md) | Conditional certificate and synthetic replay | Two devices with identical 99% total routing straddle the power target. The eight-pattern reference plan requires 438 signal and dark pairs and tight systematic control. |

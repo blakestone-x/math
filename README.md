@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Temperature restrictions](science/quantum-transport/2026-12-19-temperatures/README.md) have a sharp cost in probe channels at matched heat. As the spread of inverse temperatures shrinks, adding a midpoint changes the mode requirement from inverse sixth to inverse fourth power.
+
 [The small-heat power limit](science/quantum-transport/2026-12-19-jeffreys/README.md) is governed by two contact entropy costs. With unrestricted finite probe networks the leading near-Carnot power is linear in the relative deficit. Directional scattering doubles its coefficient. Every temperature ratio has a change of optimal voltage.
 
 [A joint limit on filter order and delay](science/quantum-transport/2026-12-19-overhead/README.md) · The proposed theorem determines the scale of optimal peak delay at every extra pole allowance. A logarithmic allowance removes the growing penalty.

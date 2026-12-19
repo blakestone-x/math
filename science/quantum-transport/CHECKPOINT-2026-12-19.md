@@ -167,3 +167,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 38. An exact small-heat frontier
 
 [Jeffreys contact costs](2026-12-19-jeffreys/README.md) give the proposed exact reciprocal power supremum at small heat, half the directional leading power at fixed near-Carnot efficiency and a change in optimizing voltage at every temperature ratio. At temperatures 2 and 1 the onset lies in [0.75, 1.066). All five replays matched, including 1,003 rational rectangles and a finite-voltage witness with four independently integrated moment errors below 1e-13. Next check whether the power curve has a corner. No practical resource guarantee.
+
+## 39. How many channels nearly equal probe temperatures cost
+
+[Sharp mode orders](2026-12-19-temperatures/README.md) cover every fixed power strictly between the direct maximum and the unrestricted supremum, with either heat condition. Two inverse temperatures separated by d require order d⁻⁶ modes. Adding their midpoint improves the order to d⁻⁴. The proposed allocation inequalities exclude a negligible third group at the latter rate. Both array and rank diagnostics replayed. Constants and practical equilibration costs remain open.
