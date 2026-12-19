@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[A directional four-port with nine resonances](science/quantum-transport/2026-12-19-nine-poles/README.md) exceeds the unrestricted reciprocal two-probe ceiling at the same heat and terminal mode counts. The thirteen-resonance design has more margin. Both proposals include exact scattering data and a falsifiable radio-frequency test.
+
 [A weighted polarization theorem on the circle](science/quantum-transport/2026-12-19-polarization/README.md) determines the sharp cost and limiting distribution of resonances in a four-port engine. Equal spacing and equal weights uniquely maximize the weakest potential for the periodized log-coth kernel.
 
 [The cost of reusing resonances](science/quantum-transport/2026-12-19-repeated-poles/README.md) gives a sharp tradeoff between total order and distinct pole locations for the directional optimum. The proof uses a derivative bound for general rational switches and an explicit matching construction.
