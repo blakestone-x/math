@@ -6,6 +6,8 @@ A reciprocal engine with one mode at each of two leads and two floating probes c
 
 [One-page brief](brief.pdf) · [Fixed-state paper](fixed.md) · [Single family approaching three](sequence.md) · [Proof of both benchmarks](comparator.md)
 
+**Later on 19 December.** The [proposed sharp upper bound](../2026-12-19-two-probes/README.md) matches this lower bound at one mode.
+
 ## Precise comparison
 
 Set $k_B=h=1$, $T_H>T_C>0$, $\mu_H=0,\mu_C=V>0$. Each reservoir has $f_i=(1+\exp((E-\mu_i)/T_i))^{-1}$. For a measurable reciprocal unitary on the real energy axis write $j_i=\sum_j t_{ij}(f_i-f_j)$. Probes $A,B$ each have $\int j_i=\int E j_i=0$. There are no other sources or leaks. For $Q=\int E j_H>0$, maximize $P=V\int j_H$ subject to $P/Q\ge (1-\delta)(1-T_C/T_H)$. Let $P_1$ be this supremum, allowing all positive probe temperatures and all biases. Then

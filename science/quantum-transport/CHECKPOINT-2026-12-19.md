@@ -13,3 +13,9 @@ The next question is whether any routing beats three at one mode and what change
 ## 2. Three or more probes
 
 [The cut bound and matching constructions](2026-12-19-many-probes/README.md) solve the corresponding problem for three or more probes in the proposed proof. Each mode layer contributes the product of the two most equal group sizes. The critical check is compatibility of the final internal moment, especially on the side with a single probe. The arithmetic sweep tests both group orientations. Fixed bandwidth and two probes remain separate questions.
+
+## 3. The original two-probe question
+
+[The proposed upper bound](2026-12-19-two-probes/README.md) matches the larger of the two constructions for every fixed positive integer N. At N = 1 this changes the earlier conjecture from two to three. At N = 2 both mechanisms have the same coefficient. At N > 2 the switch is optimal to leading order. The one-mode case has an analytic proof.
+
+An independent derivation checked the dual constants, contact identities, limiting orders and signs in the compact verifier. The exact subdivision passed 36,801 leaves over 16 sign choices. The outer regressions passed 650 moment cases, 4,753 slope cases and two constant inequalities. No formal proof or specialist review has been obtained. Next, bound the price of approximating the bands with a finite number of resonances.

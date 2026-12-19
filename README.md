@@ -90,6 +90,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Sharp two-probe limit](science/quantum-transport/2026-12-19-two-probes/README.md). With one mode per external lead and N modes per floating probe, the proposed optimal coefficient is 1 + max(2, N) times the direct value. The general upper bound uses exact subdivision. An analytic argument covers N = 1.
+
 [Six bands beat the one-window switch](science/quantum-transport/2026-12-19-six-bands/README.md). Two proposed proofs give 50% more leading power near Carnot than the optimal one-window switch with one mode at each of four terminals. Absolute power tends to zero. [One-page brief](science/quantum-transport/2026-12-19-six-bands/brief.pdf)
 
 [A power law for three or more floating probes](science/quantum-transport/2026-12-19-many-probes/README.md) gives the proposed sharp near-Carnot coefficient at every fixed set of mode counts.
