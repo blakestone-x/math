@@ -255,3 +255,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 60. Closing the global two-probe gap
 
 [The proposed global theorem](2026-12-19-two-probe-optimum/README.md) replaces the earlier ceiling of 0.37530 by the stationary value 0.37038077406153094… at the direct maximum-power heat. Equality and the positive cap agree. All 240 outer bias panels, 60,596 priced boxes, 1,357 local referrals and 1,939,072 vertex tests passed. Removing pruning and doubling three error allowances still excludes power of 0.370380761 outside the local cube. The maximum is unique up to the stated symmetries and phases. This makes the earlier local degree and delay asymptotics global. The most important independent test is the signed curvature estimate and the integer arithmetic ledger, followed by continuation in the heat cap.
+
+## 61. Measure where lost power goes
+
+[All six visible complex transmissions can agree](2026-12-19-absorption/README.md) at every energy, even with equal scattering determinants, while the devices lie on opposite sides of direct power. The hidden electrical debit in the absorbing model exceeds 0.023429. For this exact pair a single hot reflection reading with absolute fraction error at most 0.001 separates the models at 0.0025. Four certificates, 128 positive stability pivots and an independent eight-mode scattering replay passed. The damped designs use five modes on the shared cold bus, also allowed to the comparator. Physical termination and thermal balances need direct tests.

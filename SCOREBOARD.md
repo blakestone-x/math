@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Absorption and electrical accounting](science/quantum-transport/2026-12-19-absorption/README.md) | Exact counterexample and computer-assisted designs | At 0.5% missing power, cold absorption changes 0.33871 to 0.31499, below direct power. Four additional cold modes included on both sides. Three and two damped resonances retain over 2.06% and 0.51% net gain in a separate model. |
 | [Global two-probe maximum at matched heat](science/quantum-transport/2026-12-19-two-probe-optimum/README.md) | Proposed computer-assisted theorem | 17.08064625% above direct at equal heat. Checks covered 240 exterior bias panels and 1,939,072 interior vertices, with a separate local proof and an unpruned replay. |
 | [Temperatures and internal links](science/quantum-transport/2026-12-19-thermal/README.md) | Proposed joint rate laws | For one-mode probes, inverse-square power loss requires peak temperature of order N³ with linearly many links, N² with quadratically many. Three fixed temperatures attain the bounded-temperature rate. |
 | [Small heat and growing mode budgets](science/quantum-transport/2026-12-19-small-heat/README.md) | Proposed sharp rate laws | Fourth-order loss requires log M of order at least 1/q with two or three probes. Four probes can instead use order q⁻⁵ modes. Unlimited-mode loss has an explicit large-count coefficient. |

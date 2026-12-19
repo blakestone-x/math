@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Where the missing current goes](science/quantum-transport/2026-12-19-absorption/README.md) gives two reciprocal devices with identical visible transmissions and opposite power conclusions. One reflection test separates them. A three-resonance alternative still wins after charging all absorbing cold channels.
+
 [The global two-probe maximum at matched heat](science/quantum-transport/2026-12-19-two-probe-optimum/README.md) is 0.37038077406153 for temperatures 2 and 1, one mode per terminal. The proposed proof fixes the unique ideal routing up to symmetries and extends the pole and delay bounds to every approaching sequence.
 
 [Temperature and wiring limits](science/quantum-transport/2026-12-19-thermal/README.md) quantify the cost of keeping probe temperatures between the leads. For one mode per probe, a linear link budget permits inverse-square-root loss. A quadratic link budget permits inverse-linear loss.
