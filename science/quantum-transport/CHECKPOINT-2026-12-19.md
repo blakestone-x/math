@@ -215,3 +215,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 50. Three probes beat every pair
 
 [The endpoint estimate](2026-12-19-three-probe-separation/README.md) reduces the two-probe ceiling from 0.380 to 0.37530. The strict power gap to three probes exceeds 0.000019. The independent comparison and full undefined-behavior-sanitized replay passed across 200 bias intervals at maximum depth 56. The next challenge is preserving the separation with a small finite passive circuit under simultaneous losses.
+
+## 51. One fixed resonance location and sharp conversion costs
+
+[The prescribed-pole theorem](2026-12-19-prescribed/README.md) realizes every attainable moment vector at any strictly reduced common scale. Peak delay and determinant degree are of inverse-loss order in the worst reciprocal case and inverse square root for directional designs. With r ≥ 3 distinct states, directional currents scaled by 1/(r−1) admit exact reciprocal realization at the prescribed location. No larger factor works uniformly. Exact tests verified 27,750 flows and 16,318 dual witnesses. The continuous synthesis and degree arguments remain analytic. Next minimize orders for concrete balanced engines.

@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Prescribed resonance and current conversion](science/quantum-transport/2026-12-19-prescribed/README.md) | Proposed sharp synthesis theorems | Inverse-loss degree in the reciprocal worst case, inverse square root in the directional case. Converting r distinct states retains at least 1/(r−1) of all currents for r ≥ 3. Exact checks of 27,750 flows and 16,318 dual witnesses. |
 | [Three probes beat every pair](science/quantum-transport/2026-12-19-three-probe-separation/README.md) | Proposed global separation at matched heat | P₀ = P₁ < P₂ < P₃ for one mode per terminal. 200 voltage panels, 6,753 cuts, 488,747 whole-cell bounds and 306,951 endpoint bounds. |
 | [Global reciprocal power](science/quantum-transport/2026-12-19-support/README.md) | Proposed exact characterizations with computer-assisted bounds | 0.43162296413… at matched heat and 0.43854182825… with unrestricted heat. One direct band, unique limiting voltages and upper bounds including time sharing. |
 | [Growing mode counts near Carnot](science/quantum-transport/2026-12-19-crossover/README.md) | Proposed uniform two-term formula | Scalar optimum, nested energy intervals and inverse-square logarithmic approach to the two-probe limit. Two numerical replays include three temperature pairs. |

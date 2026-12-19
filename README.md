@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[One prescribed resonance](science/quantum-transport/2026-12-19-prescribed/README.md) can preserve every current proportion and every probe balance exactly, with arbitrarily little common loss. Repeated factors and peak delay have sharp, different growth rates for reciprocal and directional scattering.
+
 [Three probes beat every pair](science/quantum-transport/2026-12-19-three-probe-separation/README.md) at the direct heat budget. The upper certificate bounds all two-probe powers by 0.37530, while a three-probe circuit with seven energy bands and two internal links exceeds 0.3753190017.
 
 [Global power at temperatures 2 and 1](science/quantum-transport/2026-12-19-support/README.md) is characterized by two stationary systems. The proposed reciprocal suprema are 36.43985% above direct power at matched heat and 38.62696% above it with unrestricted heat. Both have unique limiting voltages.
