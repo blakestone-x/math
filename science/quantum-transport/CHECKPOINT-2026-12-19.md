@@ -339,3 +339,7 @@ The [reciprocal optimum](2026-12-19-cycle-gain/reciprocal.md) is unique at suffi
 ## 81. The cost of a repeated pole
 
 [Derivative bound and construction](2026-12-19-repeated-poles/README.md) give $d_k=\max(cL^2,2cL^2-k)+o(L^2)$ for $k/L\to\infty$, $c=3/\pi^2$ and $L$ the log of inverse power loss at the directional maximum. The proof permits arbitrary pole positions in the lower half-plane. A repeated-pole test passes ten exact moment identities, a real root count and eight quadratures. The separate simple-pole simulation has power loss $7.41\cdot10^{-8}$ at degree 348, with the largest of five residuals below $5\cdot10^{-15}$. This is a numerical check. The sharp coefficient when $k/L$ has a finite positive limit remains to be determined.
+
+## 82. Weighted polarization fixes the resonance distribution
+
+[The new curve](2026-12-19-polarization/README.md) determines minimum degree and forces the limiting pole distribution when $k/L$ has a finite positive limit. For $k/L\to1$ the coefficient lies in $[2.235760718,2.235761341]$, with two more rational brackets at ratios 2 and 6. The independent replay used 2,048 cells per bound. The circle test passed 201 elliptic periods and 1,980 weighted trials. A separate argument covers $\sqrt L\ll k\ll L$. The next question is what happens when a single shared pole can affect the leading cost.

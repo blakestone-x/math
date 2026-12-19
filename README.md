@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[A weighted polarization theorem on the circle](science/quantum-transport/2026-12-19-polarization/README.md) determines the sharp cost and limiting distribution of resonances in a four-port engine. Equal spacing and equal weights uniquely maximize the weakest potential for the periodized log-coth kernel.
+
 [The cost of reusing resonances](science/quantum-transport/2026-12-19-repeated-poles/README.md) gives a sharp tradeoff between total order and distinct pole locations for the directional optimum. The proof uses a derivative bound for general rational switches and an explicit matching construction.
 
 [Two short cycles explain the first directional advantage](science/quantum-transport/2026-12-19-cycle-gain/README.md). At small heat $q$, the optimal power gain over reciprocity is proportional to $q^{15/8}$ for every fixed temperature pair with one mode per lead and each of two probes. The proof also selects the unique directional states and probabilities up to symmetries.
