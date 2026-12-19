@@ -174,3 +174,5 @@ unrestricted four-port routing. The practical question is whether
 static mixing errors and broadband loss stay small over the required
 range of linewidths. An experimental test of cancellation is preferable
 to extrapolating commercial power from a limiting coefficient.
+
+**Further result.** [The finite-order optimum](../2026-12-19-cubic/README.md) is unique and symmetric after normalization. Integer certificates now bound the first seven optimal switch fractions to 20 decimal places.
