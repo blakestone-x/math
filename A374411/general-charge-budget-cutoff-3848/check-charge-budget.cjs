@@ -90,6 +90,7 @@ for(const [pre,p,q] of [[[0,2,1,1],3,5],[[0,3,1,1],4,7],[[0,2,1,1,1],5,8],[[0,2,
     cases++; if(2*k<=3*q-3)oldGap++;maxN=Math.max(maxN,e.N);
   }
 }
-const fixture=quadCutoff({prefix:[0,2,1,5,4,100],p:3,q:17,Q:71,k:23,r:0,mode:"q"});
+const fixture=quadCutoff({prefix:[0,2,1,5,4,100],p:3,q:17,Q:71,k:22,r:0,mode:"q"});
 ok(oldGap>0);
+assert.equal(fixture.N,514);assert.equal(fixture.minL,7);assert.equal(fixture.witnessSize,513);
 console.log({cases,oldGap,maxN,fixture});
