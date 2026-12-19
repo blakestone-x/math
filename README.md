@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[When time sharing improves power](science/quantum-transport/2026-12-19-direct/README.md) gives a proposed global uniqueness proof for direct elastic engines and isolates a variation constraint under which two settings beat every fixed voltage. Includes a 0.73306% certified example before switching costs.
+
 [Three nominal resonances under simultaneous errors](science/quantum-transport/2026-12-19-loss/README.md) give over 1.18% modeled net gain under the direct heat cap. A two-output RF test rejects a certified adverse example under stated measurement errors.
 
 [An exact switch power formula at every order](science/quantum-transport/2026-12-19-elliptic/README.md) reduces optimal rational energy windows to a rapidly converging odd-divisor series. Proposed sharp counts of 42 and 120 determinant poles for relative losses of one part per million and one per trillion in the limiting coefficient.
