@@ -1,0 +1,36 @@
+# Stability near one-third rotation of proper fixed-length fence successors
+
+**Theorem.** Let \(X\) be the normal-angle support-point parametrization of a strictly convex planar wall of positive Lipschitz radius \(R\), so \(X'=RT\), where \(n=(\cos t,\sin t)\) and \(T=n'\). Suppose a continuous degree-one lift \(f\) satisfies the proper fixed-length chord equation
+\[
+X(f(t))-X(t)=L\,\ell(f(t)-t)T((t+f(t))/2),\quad
+0<f(t)-t<\pi,\quad \ell(u)=\frac{\sin((\pi-u)/2)}{(\pi-u)/2}.
+\]
+Normalize the radius bounds by \(\|R\|_\infty+\operatorname{Lip}(R)\le BL\). Write \(\rho\) for the rotation number in turns. There exist \(C_B,\epsilon_B>0\) such that, if \(|\rho-1/3|<\epsilon_B\),
+\[
+ \|f-\mathrm{id}-2\pi/3\|_\infty+\|f'-1\|_\infty\le C_B|\rho-1/3|,
+\quad \|R-r_*\|_\infty+\inf_c\|h_c-r_*\|_{C^2}\le C_B L|\rho-1/3|,
+\qquad r_*=\frac{\sqrt3}{\pi}L .
+\]
+Here \(h_c=(X-c)\cdot n\). The estimate is linear even for the wall's radius. For disks with constant nearby turn \(u=2\pi\rho\) and radius \(L\tan((\pi-u)/2)/(\pi-u)\), the turn error is exactly \(2\pi|\rho-1/3|\) and the radius derivative with respect to \(\rho\) is nonzero at \(1/3\). Thus the linear exponent is sharp relative to this specified fixed target radius, not a lower bound on distance to the family of all disks.
+
+Proof. Normalize \(L=1\). By the continuous successor regularity and endpoint identities of [3686](https://github.com/blakestone-x/math/blob/509280cb419ef5afafcefd37900c4dd2e02887b0/Square-Partitions/continuous-fence-successor-rigidity-3686/theorem.md), \(f\) is a positive \(C^1\) circle diffeomorphism lift and
+\[
+ R(t)=C(u)+D(u)f'(t),\quad R(f(t))=C(u)+D(u)/f'(t),\qquad
+ C(u)=\frac{1-z\cot z}{z^2},\quad D(u)=\frac{z\csc z-1}{z^2},\quad z=\pi-u .
+\]
+As in [4009](https://github.com/blakestone-x/math/blob/f41f8a9102829ee258c498231de514bde12320c1/Square-Partitions/quantitative-quarter-rotation-fence-4009/theorem.md), \(\ell(u)\ge2/\pi\), while the chord is at most \(Bu\), so \(u\ge\eta=2/(\pi B)\). The smooth positive endpoint coefficient \(D\) has positive lower bound on \([\eta,\pi]\), using its smooth continuation \(D(\pi)=1/6\); \(C\) continues positive with \(C(\pi)=1/3\). The two identities imply upper and positive lower bounds on \(f'\), hence a positive lower bound on every \(R(t)-C(u)\), all depending only on \(B\). Cases with no admissible wall are vacuous.
+
+For a base point \(t\), set \(\theta_i=f^i(t)\), \(u_i=\theta_{i+1}-\theta_i\) for \(i=0,1,2\), and \(d=\theta_3-t-2\pi\). When \(|d|\) is sufficiently small, force just the last endpoint normal to \(t+2\pi\). Its turns are \(w_0=u_0,w_1=u_1,w_2=u_2-d\), sum \(2\pi\), lie in \([\eta/2,\pi+|d|]\). The formal three edges \(E_i=\ell(w_i)T(\theta_i+w_i/2)\) sum to \(O_B(|d|)\): the actual sum is \(X(t+d)-X(t)=O_B(|d|)\), and only the final edge changes by \(O_B(|d|)\) (smooth sinc). Let \(v_i=E_i/\ell(w_i)\). Since the direction from \(v_i\) to \(v_{i+1}\) cyclically advances \((w_i+w_{i+1})/2=\pi-w_{i+2}/2\), crossing \(v_i\) with the sum gives
+\[
+\ell(w_{i+1})\sin(w_{i+2}/2)-
+\ell(w_{i+2})\sin(w_{i+1}/2)=O_B(|d|).
+\]
+All sines in the denominators are bounded below for small \(|d|\). Thus all three \(F(w_i)=\ell(w_i)/\sin(w_i/2)\) differ by \(O_B(|d|)\). On \(0<u<\pi\), \(F(u)=\tan((\pi-u)/2)/((\pi-u)/2)\) is strictly decreasing with derivative nonzero, since \(x\sec^2 x-\tan x>0\) for \(0<x<\pi/2\) by differentiating from zero. Although forced turns can exceed \(\pi\), compactness shows that all are uniformly close to \(u_*=2\pi/3\) as \(d\to0\): any sequence violating this has a limiting triple in \([\eta/2,\pi]\), equal under the continuous and strictly decreasing \(F\) there, and with sum \(2\pi\). Then a uniform local derivative bound yields \(|u_i-u_*|\le C_B |d|\).
+
+Write \(r_i=R(\theta_i)\), \(p_i=f'(\theta_i)\), \(C_0=C(u_*), D_0=D(u_*)\), and \(J(r)=C_0+D_0^2/(r-C_0)\) on \((C_0,\infty)\). The endpoint formulas and the turn bounds give \(r_{i+1}=J(r_i)+O_B(|d|)\), \(i=0,1,2\). For small \(|d|\) all \(r_i-C_0\) for \(i\le2\) have a common positive lower bound. In comparing the three iterates exactly with \(J^3(r_0)\), the intermediate exact arguments \(J(r_0),J^2(r_0)\) stay within \(O_B(|d|)\) of \(r_1,r_2\) by induction, so also stay bounded away from the pole. The map \(J\) is a decreasing involution with fixed point \(r_*=C_0+D_0=\sqrt3/\pi\). Lipschitz radius gives \(r_3=r_0+O_B(|d|)\). Therefore \(|r_0-r_*|\le |r_0-J(r_0)|=O_B(|d|)\), since \(J(r_0)-r_*\) has opposite sign to \(r_0-r_*\). The recurrence now gives the same error for the other radii, and the first endpoint identity gives \(p_i=1+O_B(|d|)\). Thus \(|d'(t)|=|p_0p_1p_2-1|\le C_B|d(t)|\) whenever \(|d(t)|\) is small.
+
+The lift \(f^3-2\pi\) has radian translation number \(2\pi(3\rho-1)\). If its periodic displacement \(d\) changes sign, it has a zero. Otherwise iterating gives \(\min_t|d(t)|\le2\pi|3\rho-1|\), since each individual advance has magnitude at least this minimum and common sign. Starting at a point attaining the minimum, Gronwall for \(|d|\) on one period prevents the first exit from the common small window when \(|\rho-1/3|\) is sufficiently small. Hence all the pointwise estimates hold globally with \(\|d\|_\infty=O_B(|\rho-1/3|)\). Since \((X-r_*n)'=(R-r_*)T\), integrating over a period after choosing the translation \(c\) to cancel \(X-r_*n\) at one point gives both \(\|h_c-r_*\|_\infty\) and \(\|h_c'\|_\infty\) bounded on the same scale. The identity \(h_c''=R-h_c\) gives the \(C^2\) bound. Restore \(L\).
+
+Prior credit: [3677](https://github.com/blakestone-x/math/blob/main/Square-Partitions/analytic-fence-successor-and-finite-split-spectrum-3677/README.md) establishes exact one-third rigidity in its global analytic successor setting, and [3702](https://github.com/blakestone-x/math/blob/main/Square-Partitions/quasianalytic-arclength-successor-zero-curvature-3702/README.md) handles exact rotation in the stated zero-curvature arclength scope. [Esposito–Ferone–Kawohl–Nitsch–Trombetti](https://arxiv.org/abs/1011.6248) supplies background on the original fencing problem. Distinguish dynamical rotation number from area share; no general existence or unrestricted optimization claim. No priority claim. Independent cold audit checked the forced triangle cross products, smooth coefficient bounds, involution estimate, and the global C² conclusion.
+
+**Optional comparison corollary.** Using the prior [Hausdorff local disk theorem 3582](https://github.com/blakestone-x/math/blob/main/Square-Partitions/hausdorff-local-planar-all-share-fences-3582/theorem.md), for fixed B all sufficiently near-one-third walls in the scope of this theorem are either disks or strictly lose to their equal-area disks at every nontrivial area split. Indeed the linear support bound sandwiches the translated wall between concentric disks of radii r_* ± O_B(L|ρ−1/3|), giving the same relative area-normalized Hausdorff bound. Its centroid moves by O_B(L|ρ−1/3|), by integrating the first moment only over the annulus between the two disks and using an interior area lower bound. This does not exclude nonround local maximizers below the disk value or remove the global successor and regularity assumptions. The same comparison corollary near one-quarter follows from 4009 independently.
