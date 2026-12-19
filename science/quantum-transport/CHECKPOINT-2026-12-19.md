@@ -211,3 +211,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 49. Exact global characterizations at two heat budgets
 
 [The stationary systems](2026-12-19-support/README.md) enclose the matched and unrestricted power suprema within intervals of width 1e−11. A single direct interval and the limiting voltages follow from price convexity, verified voltage curvature and exterior exclusions. At average heat 1.066 a time-sharing example comes within 7.1e−9 of its global bound. During review the zero cold curvature term was changed to a rational zero to avoid type promotion. The six primary and six supplemental replays matched after the correction. The smallest final sign margin exceeds 1.25e−12. The main challenges for review are the analytic quadrature allowances and the limiting passage to exactly balanced finite systems.
+
+## 50. Three probes beat every pair
+
+[The endpoint estimate](2026-12-19-three-probe-separation/README.md) reduces the two-probe ceiling from 0.380 to 0.37530. The strict power gap to three probes exceeds 0.000019. The independent comparison and full undefined-behavior-sanitized replay passed across 200 bias intervals at maximum depth 56. The next challenge is preserving the separation with a small finite passive circuit under simultaneous losses.

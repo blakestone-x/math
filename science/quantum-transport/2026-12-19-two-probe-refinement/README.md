@@ -2,6 +2,8 @@
 
 **19 December 2026 · Proposed computer-assisted theorem**
 
+Update · [Three probes suffice](../2026-12-19-three-probe-separation/README.md). The later endpoint estimate tightens the two-probe ceiling to 0.37530.
+
 [Brief](brief.pdf) · [Proof](refinement.md) ([PDF](refinement.pdf)) · [Replay](replay.py) · [Earlier bound](../2026-12-19-two-probe-ceiling/bound.md)
 
 At the same heat as the maximum-power direct engine, the ideal reciprocal power with two one-mode probes satisfies
