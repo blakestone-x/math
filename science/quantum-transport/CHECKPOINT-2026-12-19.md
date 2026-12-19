@@ -259,3 +259,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 61. Measure where lost power goes
 
 [All six visible complex transmissions can agree](2026-12-19-absorption/README.md) at every energy, even with equal scattering determinants, while the devices lie on opposite sides of direct power. The hidden electrical debit in the absorbing model exceeds 0.023429. For this exact pair a single hot reflection reading with absolute fraction error at most 0.001 separates the models at 0.0025. Four certificates, 128 positive stability pivots and an independent eight-mode scattering replay passed. The damped designs use five modes on the shared cold bus, also allowed to the comparator. Physical termination and thermal balances need direct tests.
+
+## 62. Which two temperatures should the probes share?
+
+[The two-temperature law](2026-12-19-pair/README.md) identifies the zero set of a quadratic moment and its effect on the joint cost of probes, modes and links. Rational enclosures give opposite moment signs at inverse temperatures (0.57, 0.755) and (0.57, 0.80), proving a unique tuning between them. At a tuned pair, loss of order 1/N² with N probes takes order N³ modes with unrestricted links or N⁴ with order N links. At any fixed untuned pair it takes exponentially many modes. The estimates need not be uniform as the temperatures approach a zero.

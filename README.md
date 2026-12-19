@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Choosing two probe temperatures](science/quantum-transport/2026-12-19-pair/README.md) can change the channel cost of approaching the reciprocal limit from exponential to polynomial. A quadratic moment of the ideal contact currents distinguishes the rates.
+
 [Where the missing current goes](science/quantum-transport/2026-12-19-absorption/README.md) gives two reciprocal devices with identical visible transmissions and opposite power conclusions. One reflection test separates them. A three-resonance alternative still wins after charging all absorbing cold channels.
 
 [The global two-probe maximum at matched heat](science/quantum-transport/2026-12-19-two-probe-optimum/README.md) is 0.37038077406153 for temperatures 2 and 1, one mode per terminal. The proposed proof fixes the unique ideal routing up to symmetries and extends the pole and delay bounds to every approaching sequence.
