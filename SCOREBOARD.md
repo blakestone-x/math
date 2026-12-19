@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Small heat and growing mode budgets](science/quantum-transport/2026-12-19-small-heat/README.md) | Proposed sharp rate laws | Fourth-order loss requires log M of order at least 1/q with two or three probes. Four probes can instead use order q⁻⁵ modes. Unlimited-mode loss has an explicit large-count coefficient. |
 | [Reciprocal power and voltage](science/quantum-transport/2026-12-19-voltage/README.md) | Proposed analytic and computer-assisted results | Normalized limiting powers 0.378240719 for a cold lead approaching zero and 0.450374729 near equal temperatures. Includes a counterexample to one direct band at fixed voltage. |
 | [A single cycle and the cost of forests](science/quantum-transport/2026-12-19-ring/README.md) | Proposed analytic separation and six exact-heat designs | A 31-probe ring gives 30.15% gain over direct. A 480-probe ring comes within 0.000117 of the unrestricted limit. Large internal temperatures and energies can be required. |
 | [Four probes and two heat readings](science/quantum-transport/2026-12-19-bias-trim/README.md) | Computer-assisted circuit and tuning bounds | Net gain above 18.81% at matched heat for four probes, eight nominal pole locations, 19 with repetition. Two-reading adjustment and synthetic six-port fault screen. |
