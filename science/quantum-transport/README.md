@@ -6,7 +6,7 @@ Research drafts and replayable checks for ideal thermoelectric engines. Start wi
 
 1. [The full reciprocal power law](2026-12-19-mode-law/README.md) covers every fixed number of probes and every positive terminal mode count. Includes an allocation rule at equal total modes. [Brief](2026-12-19-mode-law/brief.pdf)
 2. [The first loss below three](2026-12-19-second-order/README.md) is 8.91686369318 times the square root of the relative Carnot deficit, to leading order. Equality forces both probes toward the hot lead. [Brief](2026-12-19-second-order/brief.pdf)
-3. [The unique best switch at every order](2026-12-19-cubic/README.md) gives the exact cubic solution and certifies the first seven optima within 10⁻²⁰. [Brief](2026-12-19-cubic/brief.pdf)
+3. [The unique best switch at every order](2026-12-19-cubic/README.md) gives the exact cubic solution and certifies the first nineteen optima within 10⁻²⁰. [Brief](2026-12-19-cubic/brief.pdf)
 4. [Three resonances under a heat cap](2026-12-19-three-poles/README.md) give over 5% modeled net gain at 1% of half-width tolerance per coordinate. Eight reach 10% at the same tolerance. [Brief](2026-12-19-three-poles/brief.pdf)
 5. [Seventeen distinct poles under a heat cap](2026-12-19-few-poles/README.md) give over 12% net gain with attenuation or over 14% in a separate phase-error model. Includes RF targets and a falsification test. [Brief](2026-12-19-few-poles/brief.pdf)
 6. [How many resonances suffice?](2026-12-19-resonances/README.md) A lossless 24-pole network recovers over 99.46% of the ideal leading coefficient. A sharp switch law gives the cost as relative loss vanishes. [Brief](2026-12-19-resonances/brief.pdf)

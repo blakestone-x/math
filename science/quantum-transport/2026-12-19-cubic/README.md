@@ -44,3 +44,14 @@ python3 -B check.py
 The first command uses only the standard library. It verifies seven solutions in coefficient boxes of radius $10^{-36}$, the required root order and brackets of width $10^{-20}$ for the optimal fractions. The second uses SymPy, SciPy and NumPy to check the cubic identities and 45 numerical quadratures. To regenerate candidate boxes in a scratch copy, run **python3 -B solve.py** with mpmath, SciPy, NumPy and the sibling resonances folder. Recheck regenerated boxes with the integer certificate.
 
 Earlier [rational profiles](../2026-12-19-resonances/filters.json) supplied initial guesses. A direct polynomial elimination attempt was expensive even for the cubic. Alternation avoids that route. The main next question is whether a closed formula or a stable recurrence yields the optimal polynomials at high order. AI-assisted proposal for independent review.
+
+## Extension through order twenty
+
+The [weighted alternation search](extension.md) gives twelve further [certified intervals](high_check.txt). Forty determinant poles bring the relative loss of the ideal switch coefficient below 1.5 parts per million. Thirty-nine cannot. An [elliptic formula for the oscillation height](elliptic-guess.md) agrees numerically at all nineteen orders. This is a conjecture about an intermediate quantity. The optimal fractions are certified independently of that conjecture.
+
+~~~sh
+python3 -B high_check.py
+python3 -B elliptic_guess.py
+~~~
+
+The check uses only the standard library. The elliptic diagnostic requires mpmath. These results concern the small-deficit limit taken at each fixed order.
