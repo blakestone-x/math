@@ -179,3 +179,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 41. A global two-probe upper bound
 
 [The two-probe ceiling](2026-12-19-two-probe-ceiling/README.md) excludes power above 0.390 even under a heat cap at the direct optimum. It leaves a gap below 0.01962 to the earlier local design. The standard-library and C++17 replay matched all 200 panels, 4,249 binary cuts and 143,054 price bounds with undefined-behavior sanitization. Next narrow the gap while maintaining coverage of hot and cold escaping states.
+
+## 42. Finite networks beyond the two-probe ceiling
+
+[Swap and filter designs](2026-12-19-networks/README.md) give >23.74267% with seven probes at 19 bands, >20.13353% with six probes at eleven distinct poles and >24.75163% with twelve at 21. A four-band family with two distinct states tends to 36.2073086% gain. All eight logs matched. The independent eight-port calculation found maximum balance residual below 5e-15. The next engineering test is robustness to mixer error and broken probe symmetry.
