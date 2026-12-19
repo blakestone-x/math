@@ -199,3 +199,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 46. Net gain with individually disturbed filters and probes
 
 [Three passive networks](2026-12-19-probe-banks/README.md) retain over 24.07%, 20.62% and 15.38% net gain under three different simultaneous disturbance budgets. The first two designs allow 18 independent heat leaks. All six transcripts matched, including 72 disturbed equilibria and an independent calculation of 2,502 synthetic scattering matrices. Suppressed power must return to the input. With H driven, compare two B outputs at 4.914658 GHz for row W. The next step is to bound absorption and path calibration errors before testing heat transport.
+
+## 47. Distinct resonances versus repetitions
+
+[The allocation theorem](2026-12-19-locations/README.md) gives sharp orders at the two-probe local maximum. The first three budgets require inverse-loss exponents 1, 3/4 and 1/2. The proof uses a determinant estimate at each scale and a continuous construction restoring the five exact moments. Checks cover the first 100 budgets and 8,656 exact pairs of demands. The next issue is what a single prescribed location can realize at arbitrary states.

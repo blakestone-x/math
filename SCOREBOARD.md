@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Distinct resonance locations](science/quantum-transport/2026-12-19-locations/README.md) | Proposed two-sided order bounds | All budgets including growing counts, with simultaneous peak delay. Exact enumeration through 100 locations and 8,656 independent allocation tests. |
 | [Individually disturbed probe banks](science/quantum-transport/2026-12-19-probe-banks/README.md) | Conditional net power and local stability | Three rigorous checks include unequal mixers, pole errors, leaks and charges. Over 20.62% net with 2% suppression returning to input. All 2,502 simulated matrices independently reconstructed. |
 | [Two-probe separation](science/quantum-transport/2026-12-19-two-probe-refinement/README.md) | Proposed computer-assisted ceiling of 0.380 | Four probes exceed 0.38099258 at matched heat. The upper certificate checks 200 voltage intervals, 5,264 binary bounds and 325,666 affine bounds. |
 | [Two reservoirs with unlimited modes](science/quantum-transport/2026-12-19-one-resonance/README.md) | Proposed sharp formula at low heat | At temperatures 2 and 1 through heat 0.75. Checks include 1,198 rectangles and eight one-location designs with independent digamma calculations. |

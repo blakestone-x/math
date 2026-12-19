@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Resonance locations and filter order](science/quantum-transport/2026-12-19-locations/README.md) have a ten-step allocation rule near the matched-heat local maximum. Reaching the optimal order of total degree requires logarithmically many distinct pole locations.
+
 [A twelve-probe filter under simultaneous disturbances](science/quantum-transport/2026-12-19-probe-banks/README.md) retains over 20.62% net gain at the direct heat cap, assuming suppressed transmission returns to its input. A two-output RF test detects a mixer error invisible in total power.
 
 [Four probes and two internal links](science/quantum-transport/2026-12-19-two-probe-refinement/README.md) suffice to beat every two-probe system at matched heat with one channel per terminal. An eleven-pole filter with six probes also clears the new ceiling.
