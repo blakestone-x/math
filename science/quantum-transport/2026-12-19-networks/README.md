@@ -2,6 +2,8 @@
 
 **19 December 2026 · Proposed computer-assisted results**
 
+Update · [A tighter ceiling of 0.380](../2026-12-19-two-probe-refinement/README.md) establishes that the four-probe, two-link design below already beats every two-probe design.
+
 [One-page brief](brief.pdf) · [Swap networks](windows.pdf) · [Passive filters](banks.pdf) · [Four-band limit](split.pdf)
 
 **Seven probes beat every two-probe design** with one channel per terminal under the same ideal assumptions. At temperatures 2 and 1 and heat 1.520925068455… the [two-probe ceiling](../2026-12-19-two-probe-ceiling/README.md) is 0.390. The seven-probe circuit exceeds 0.39145589 at bias about 1.67603 with efficiency about 25.74%. Eight probes exceed 0.39062849 with four internal links. A passive rational design with twelve probes, 21 distinct poles and determinant degree 44 exceeds 0.39464772. These comparisons permit extra internal hardware. Whether fewer than seven one-mode probes suffice for 0.390 remains open.

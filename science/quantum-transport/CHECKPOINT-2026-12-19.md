@@ -191,3 +191,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 44. Two free-mode reservoirs and one resonance location
 
 [The two-probe small-heat theorem](2026-12-19-one-resonance/README.md) reduces the exact limit to two affine Fermi costs. At heat 0.75 it gives 0.30045309 versus 0.30067461 with arbitrary probe count. The three replays matched, including eight exact-balance designs with one distinct pole and growing multiplicity. The 0.27 example uses 175 fourth-order pairs. These are sufficient budgets. Next separate the effects of reservoir count and channel count as both grow.
+
+## 45. Four probes beat every pair
+
+[The tighter two-probe ceiling](2026-12-19-two-probe-refinement/README.md) reduces 0.390 to 0.380. Two internal links suffice with four probes. The six-probe smooth design also clears this bound. Both logs reproduced, including signed-integer sanitization. Independent of the heat constraint, power above 0.369 requires absolute bias below 12. The next question is whether three probes suffice.

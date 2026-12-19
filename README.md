@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Four probes and two internal links](science/quantum-transport/2026-12-19-two-probe-refinement/README.md) suffice to beat every two-probe system at matched heat with one channel per terminal. An eleven-pole filter with six probes also clears the new ceiling.
+
 [One repeated resonance location](science/quantum-transport/2026-12-19-one-resonance/README.md) suffices to approach the two-probe limit at low heat. Even unlimited parallel channels leave a fourth-order gap to the arbitrary-probe power. Eight finite examples include power 0.27 at heat 0.75 with 175 fourth-order channel pairs.
 
 [Probe count, mode count and temperature choices](science/quantum-transport/2026-12-19-resource-rates/README.md) have different costs at the reciprocal power limit. With N probes the fastest loss rate, inverse fourth power, requires order N⁷ modes and a number of temperatures proportional to N.
