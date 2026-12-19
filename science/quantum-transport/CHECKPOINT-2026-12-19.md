@@ -31,3 +31,7 @@ An independent derivation checked the dual constants, contact identities, limiti
 ## 6. From currents to finite routing
 
 [The proposed projection proof](2026-12-19-current-projection/README.md) verifies the path shortcut in the handoff and extends it to a finite number of switching energies. A reciprocal probability matrix with a triangle of partial transmissions can evade the matching polytope. Its currents still admit the simpler representation. A second proof uses an additive auxiliary payoff and counts just 33 connected comparisons. The finite primal and dual calculations are checks on the same meshes. The smallest sufficient switch count is open.
+
+## 7. Removing the numerical dependency for every N
+
+[Four nearby crossings](2026-12-19-two-probes/analytic.md) now have a direct analytic upper bound for every fixed positive integer N. A separate audit checked the case split, endpoint inequalities, capacity competition and the passage back to physical currents. The auxiliary grid and random test covers 525,625 inputs. The older 36,801-leaf proof remains an independent route through the bounded crossing problem. The outer argument is common to both and remains the most important target for external review.

@@ -1,8 +1,8 @@
 # Sharp power near Carnot with two reciprocal floating probes
 
-**19 December 2026 · Proposed computer-assisted theorem for every fixed mode budget · Analytic alternative for one mode**
+**19 December 2026 · Proposed analytic theorem for every fixed mode budget · Independent subdivision check**
 
-[One-page brief](brief.pdf) · [Outer proof](outer.md) · [Compact inequality](compact.md) · [Exact checker](verify_compact.py) · [Lower bounds](../2026-12-19-six-bands/README.md)
+[One-page brief](brief.pdf) · [Outer proof](outer.md) · [Analytic crossing bound](analytic.md) · [Alternative subdivision](compact.md) · [Exact checker](verify_compact.py) · [Lower bounds](../2026-12-19-six-bands/README.md)
 
 ## Result
 
@@ -31,10 +31,13 @@ The entries multiply the direct one-mode coefficient at fixed relative efficienc
 **Upper bound.** It suffices to treat arbitrary sequences of feasible engines with $\delta\to0$. A hypothetical violation at the level of suprema would give a violating sequence, by choosing powers within $o(\delta^2)$ of the suprema. Finiteness also follows from the one-mode hot heat bound in the switch proof, which uses no routing assumption for that step.
 
 1. [Outer proof](outer.md). Measure each probe's inverse temperature in units of the difference between the leads, with the hot lead at 0 and cold at 1. Relabel the probe slopes so $a\le b$. The first dual estimate handles divergent slopes and all limiting $|a|+|1-b|\ge1/4$. For the remaining slopes the proof handles extreme bias, escaping offsets, and offsets large compared with the Carnot window. The last case uses both particle and energy conservation on the contacts. Simply discarding their entropy would lose the bound.
-2. The remaining sequences have a limiting positive finite bias, $|a|+|1-b|<1/4$ eventually and bounded offsets $A=u/L,B=w/L$ in the notation of the outer proof. On a further subsequence either $\max(|A|,|B|)\ge3/4$, handled by [a four-edge bound](local-large.md), or both moduli are at most one, handled by [the compact proof](compact.md). The regions overlap. The latter uses the simultaneous mode constraints to subtract the gain counted twice by independent edge estimates.
-3. [Returning to physical units](bridge.md) justifies this scaling even if a return contact has a vanishing slope and its positive support escapes to infinity. For the large offsets the contact gain is nonpositive. The other four gains are supported on bounded intervals on the chosen subsequence.
+2. The remaining sequences have a limiting positive finite bias, $|a|+|1-b|<1/4$ eventually and bounded offsets $A=u/L,B=w/L$ in the notation of the outer proof. [The analytic crossing bound](analytic.md) supplies affine probe prices for all such inputs. In the case where four profitable crossings can compete, the two-by-two array of mode allocations has only two extreme assignments. In other cases a sum of individual edge bounds suffices. The proof includes its own passage to physical units.
 
-This bounds the upper limit by the claimed value, proving existence of the limit subject to the stated proof and certificate.
+This bounds the upper limit by the claimed value. Together with the constructions this proves the proposed limit without any numerical step.
+
+### Independent alternative for the crossing step
+
+The earlier computer-assisted route is preserved. For $\max(|A|,|B|)\ge3/4$ use [a four-edge bound](local-large.md). For both moduli at most one use [the compact proof](compact.md) with exact integer subdivision. The regions overlap. [Returning to physical units](bridge.md) treats the prices specific to that route. Both approaches use the same outer argument.
 
 ### An analytic route at one mode
 
@@ -53,12 +56,13 @@ Run in this directory with Python 3.11 or later and assertions enabled. No third
 
 ~~~sh
 python3 check_outer.py
+python3 audit_cases.py
 python3 verify_compact.py
 ~~~
 
-The first script checks 650 moment identities, 4,753 slope cases and two constant inequalities. It does not prove any limit. The second proves the stated box inequalities by exact integer bounds over a partition with 36,801 leaves across 16 sign choices. An unresolved box fails the run. The analytic origin estimate, all tails, and the translation from the code to physical currents remain mathematical proof obligations for independent readers. This is an AI-assisted proposal, without formal verification or peer review.
+The first script checks 650 moment identities, 4,753 slope cases and two constant inequalities. It does not prove any limit. The second exercises 525,625 grid and random inputs to the analytic crossing bound, including both orders of the roots. The third proves the stated box inequalities by exact integer bounds over a partition with 36,801 leaves across 16 sign choices. An unresolved box fails the run. The analytic origin estimate, all tails, and the translation from the code to physical currents remain mathematical proof obligations for independent readers. This is an AI-assisted proposal, without formal verification or peer review.
 
-The most useful adversarial checks are the return-link moment signs in Eq. (3) of the outer proof, the log-convex estimate in Eq. (4), and the treatment of zero slopes at the end of the scaling argument. A stronger result would replace the box cover by a short analytic inequality or give a quantitative error uniform in bias at finite deficit.
+The most useful adversarial checks are the return-link moment signs in Eq. (3) of the outer proof, the log-convex estimate in Eq. (4), and the treatment of zero slopes at the end of the scaling argument. A stronger result would give a quantitative error uniform in bias at finite deficit.
 
 ## Sources
 
