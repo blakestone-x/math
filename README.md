@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Three-resonance test](science/quantum-transport/2026-12-19-three-poles/README.md) · A fixed one-stage reciprocal router with two floating probes exceeds direct net power by 5% at the same heat cap in the model. Includes fixed offsets of 1% of linewidth half-width, a microwave test and adverse simulations.
+
 [A unique optimal rational window](science/quantum-transport/2026-12-19-cubic/README.md) · Proposed all-degree uniqueness, symmetry and algebraicity after division by π. The six-pole switch recovers exactly π/(2√3) of the ideal coefficient. Integer certificates enclose seven optima.
 
 [Resonance budgets](science/quantum-transport/2026-12-19-resonances/README.md) · A proposed sharp logarithmic-squared pole law for switches and two causal four-port designs. With 24 poles counted with multiplicity the stronger design reaches 2.98394 direct coefficients against a ceiling of three.

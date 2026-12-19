@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Quantum transport · Three resonances](science/quantum-transport/2026-12-19-three-poles/README.md) | Computer-assisted gain under fixed offsets, two floating probes | Three distinct poles give over 5% gain under the direct heat cap. Eight give over 10%. Includes a simulated microwave screen. |
 | [Quantum transport · Best rational window](science/quantum-transport/2026-12-19-cubic/README.md) | Proposed all-degree uniqueness and exact cubic optimum | At six or seven determinant poles the switch attains π/(2√3) of its ideal coefficient. Seven rigorous brackets of width 10⁻²⁰ conditional on the analytic argument. |
 | [Quantum transport · Resonance budget](science/quantum-transport/2026-12-19-resonances/README.md) | Proposed sharp switch order and constructive lower bounds | Switch cost asymptotic to log²(1/ε)/π². A different network reaches 2.98394 of three direct coefficients with 24 determinant poles. |
 | [Quantum transport · Directional cycle](science/quantum-transport/2026-12-19-directed-cycles/README.md) | Proposed counterexample at unit modes, no interprobe links | Four balanced probes exceed 2.08789 direct coefficients against the reciprocal ceiling 2. Exact rational witness and three finite-gap simulations. |

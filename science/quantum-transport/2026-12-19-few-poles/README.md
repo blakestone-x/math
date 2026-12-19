@@ -44,3 +44,5 @@ python3 -B brief.py
 ## Next test
 
 Test the widest, ten-pole design on a room-temperature analog. Measure all channels, both directions, reflection and branch phases before and after thermal cycling. A resolved hot-to-A probability above $10^{-5}$ fails both models. A finite sweep cannot prove the continuum guarantee. A separate electronic experiment must test probe balances and delivered power. The main open design question is how far the half-width tolerances can be relaxed while preserving the advantage.
+
+**Related designs.** [Three distinct poles at 1% half-width tolerance](../2026-12-19-three-poles/README.md) give over 5% net gain under a fixed-offset model. An eight-pole version exceeds 10%. Those guarantees do not include the independent attenuation allowance of Model I here.
