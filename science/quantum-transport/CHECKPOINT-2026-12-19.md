@@ -195,3 +195,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 45. Four probes beat every pair
 
 [The tighter two-probe ceiling](2026-12-19-two-probe-refinement/README.md) reduces 0.390 to 0.380. Two internal links suffice with four probes. The six-probe smooth design also clears this bound. Both logs reproduced, including signed-integer sanitization. Independent of the heat constraint, power above 0.369 requires absolute bias below 12. The next question is whether three probes suffice.
+
+## 46. Net gain with individually disturbed filters and probes
+
+[Three passive networks](2026-12-19-probe-banks/README.md) retain over 24.07%, 20.62% and 15.38% net gain under three different simultaneous disturbance budgets. The first two designs allow 18 independent heat leaks. All six transcripts matched, including 72 disturbed equilibria and an independent calculation of 2,502 synthetic scattering matrices. Suppressed power must return to the input. With H driven, compare two B outputs at 4.914658 GHz for row W. The next step is to bound absorption and path calibration errors before testing heat transport.
