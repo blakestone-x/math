@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[A test for four-port prototypes](science/quantum-transport/2026-12-19-moments/README.md) uses eight shaped broadband inputs. The reference example has a 438-pair measurement plan conditional on receiver and calibration bounds. These are simulated outcomes.
+
 [A global matched-heat bound](science/quantum-transport/2026-12-19-contacts/README.md) · With any finite number of reciprocal probes, the ideal power gain lies between 36.4397% and 36.4415% at temperatures 2 and 1. Any two distinct prescribed probe temperatures suffice in the supremum. Internal resources are unbounded.
 
 [A local delay minimum](science/quantum-transport/2026-12-19-lag-minimum/README.md) at exactly one part per million of lost switch power uses the minimum 42 determinant poles. The normalized peak lies between 1630.21974336114085 and 1630.21974336114087.
