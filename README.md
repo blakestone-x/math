@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Sharp four-port pole costs](science/quantum-transport/2026-12-19-clustered/README.md) · A clustered synthesis proposes matching constants 11/(8π²) and 11/(32π²) for sequential and joint limits. It saves one twelfth of the leading cost of separated windows.
+
 [First correction to the reciprocal limit](science/quantum-transport/2026-12-19-second-order/README.md) · Proposed sharp two-probe expansion at one mode per terminal. The normalized loss is asymptotic to 8.91686369318√δ, independent of temperature. The direct band must be in the middle.
 
 [Three-resonance test](science/quantum-transport/2026-12-19-three-poles/README.md) · A fixed one-stage reciprocal router with two floating probes exceeds direct net power by 5% at the same heat cap in the model. Includes fixed offsets of 1% of linewidth half-width, a microwave test and adverse simulations.

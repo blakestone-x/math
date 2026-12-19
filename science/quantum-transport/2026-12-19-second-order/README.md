@@ -1,5 +1,7 @@
 # Rigidity, the first power loss and the cost in poles
 
+**Subsequent result.** The [clustered construction](../2026-12-19-clustered/README.md) proposes matching upper bounds for both pole constants below. The separated-window synthesis here remains a simpler independent alternative.
+
 [One-page brief](brief.pdf) · [Leading two-probe law](../2026-12-19-two-probes/README.md) · [Resonance budgets](../2026-12-19-resonances/README.md)
 
 **19 December 2026 · Proposed analytic result.** Write $\delta$ for the relative efficiency deficit from Carnot. At one mode per terminal, the maximum reciprocal power with two probes obeys

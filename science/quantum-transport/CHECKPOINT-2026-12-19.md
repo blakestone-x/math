@@ -87,3 +87,7 @@ An independent derivation checked the dual constants, contact identities, limiti
 ## 20. Certified switch orders through twenty
 
 [Alternation and continuation](2026-12-19-cubic/extension.md) generate candidate boxes for orders nine through twenty. The unchanged integer checker bounds each optimum within 10⁻²⁰. Forty determinant poles are necessary and sufficient for a limiting loss below 1.5 parts per million. A [theta function conjecture](2026-12-19-cubic/elliptic-guess.md) matches the oscillation heights within 0.501 rounding units at 82 decimal places across all nineteen nominal centers. These centers have much wider certified uncertainties. The proposed formula is separate from the power fraction.
+
+## 21. A proposed match for both four-port pole budgets
+
+[Clustered switching](2026-12-19-clustered/README.md) closes the factor 12/11 gap by placing two short gaps between the three productive windows. The sequential constant is 11/(8π²), and in the joint limit 11/(32π²) suffices even for the optimal first power loss. The correction had to preserve different entrywise error bounds through projection. Review prompted a separate involution argument for the diagonal perturbations, and checks of the localizer, winding, minors, two Jacobians and a noncommuting example passed. Numerical return tests use ideal main windows. Full analytic projection remains the main target for external scrutiny. No finite circuit tolerance is inferred.
