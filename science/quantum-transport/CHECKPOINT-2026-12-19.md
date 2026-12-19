@@ -227,3 +227,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 53. Smaller reciprocal four-ports
 
 [Two simple resonances](2026-12-19-two-poles/README.md) beat the direct maximum by over 1.07% net under the same simultaneous deviations as the earlier three-resonance example. All 380 integration panels and 32 stability pivots passed, with 264 additional two-grid comparisons. A single repeated location gives an ideal gain above 1.60% at determinant degree five. One simple pole with unrestricted background remains open.
+
+## 54. Three probes and a finite rational five-port
+
+[A 171-pole construction](2026-12-19-rational-separation/README.md) exceeds 0.3753016 at the direct maximum-power heat. Proof checks covered 1,245 integration panels and a separate geometric construction with 937 poles. An independent complex-matrix reconstruction gave sampled unitarity error below 3.5 × 10⁻¹¹. The margin over the earlier ceiling is narrow. Reducing order and tolerating errors remain separate problems.
