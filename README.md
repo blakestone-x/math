@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[A lower-delay energy filter](science/quantum-transport/2026-12-19-delay/README.md) meets the one-part-per-million power specification with the minimum 42 determinant poles. Its normalized peak delay falls by more than 39.35% against power-optimal profiles. These are model bounds.
+
 [Geometry of the best rational windows](science/quantum-transport/2026-12-19-geometry/README.md) locates every resonance by an elliptic integral and predicts the narrowest half-width. Integer arithmetic encloses all 209 scalar poles at orders 2–20 within radii of 10⁻¹⁵.
 
 [When time sharing improves power](science/quantum-transport/2026-12-19-direct/README.md) gives a proposed global uniqueness proof for direct elastic engines and isolates a variation constraint under which two settings beat every fixed voltage. Includes a 0.73306% certified example before switching costs.

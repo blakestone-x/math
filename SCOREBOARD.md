@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Power and delay](science/quantum-transport/2026-12-19-delay/README.md) | Proposed phase theorem and certified example | At one ppm loss, 42 determinant poles suffice with peak below 1635.638 versus above 2697.15 for power-maximizing profiles. |
 | [Geometry of optimal rational windows](science/quantum-transport/2026-12-19-geometry/README.md) | Proposed simple-root theorem, reciprocal interlacing and asymptotic widths at all orders. | 209 independently certified pole disks. The general proof uses analytic continuation and a winding argument. |
 | [Time sharing and spectral variation](science/quantum-transport/2026-12-19-direct/README.md) | A full step and a half-height band beat every single setting over a heat interval at every temperature ratio when variation is limited to one. | Proposed theorem. At heat 0.185, power 0.06812327 versus 0.06762752. Average heat, with no switching overhead. |
 | [Leakage in a three-resonance circuit](science/quantum-transport/2026-12-19-loss/README.md) | Nine conditional power guarantees and an electrical break-even near 0.09527% for a separate adverse case at equal heat | Exact interval checks and simulated spectra. The bounds depend on how residual paths use reflected power. |
