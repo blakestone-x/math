@@ -279,3 +279,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 66. Disconnected probe pairs and unitarity
 
 [Pairs](2026-12-19-disconnected/README.md) suffice even at temperatures strictly between the leads. With one mode per probe the shortfall is of order max(N⁻¹ᐟ², B⁻¹ᐟ²) with N probes and B constant intervals. Relaxing unitarity changes the interval term to B⁻². The clean geometry check covered endpoint signs and 2,027,025 chord intersections. The construction permits ideal switches. The rational case requires a different connection pattern.
+
+## 67. Distinct state exclusions
+
+[At most two, three or four distinct states](2026-12-19-four-states/README.md) give power below 0.43154, 0.43162 and 0.431622 respectively at the direct heat or cap. Repetition and arbitrary finite mode counts are allowed. Both exact comparison programs reproduced their logs from a clean tree. The four-state test uses a mixed-label covering argument. Sharp finite-state bounds remain open.
