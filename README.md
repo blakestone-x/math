@@ -28,7 +28,7 @@
 
 Selected results, ranked by mathematical significance and how much of the stated problem they resolve. Titles describe the mathematics; numbers such as **3366** are internal proof-batch IDs, not problem numbers or publication numbers. **Internally audited** means the argument was checked within this project. It does not mean external peer review.
 
-**Geometric rigidity:** [Actual shared-contact odd cycles](Square-Partitions/actual-odd-cycle-fence-rigidity-3824/theorem.md) force the disk for nearby minimizing fences with the specified midpoint normals. [Coherent even cycles](Square-Partitions/actual-even-cycle-fence-branches-3831/theorem.md) admit nonround analytic realizations but the alternating normal offset strictly increases length, ruling out near-disk minimizers.
+**Geometric rigidity:** [A global shortest-fence successor of exact order five forces a disk](Square-Partitions/global-exact-five-fence-rigidity-3966/theorem.md), in both possible windings, under the proper fixed-length chord hypotheses. The result does not cover a successor that merely has rotation number one fifth or two fifths, or the general fence conjecture. [Actual shared-contact odd cycles](Square-Partitions/actual-odd-cycle-fence-rigidity-3824/theorem.md) force the disk for nearby minimizing fences with the specified midpoint normals. [Coherent even cycles](Square-Partitions/actual-even-cycle-fence-branches-3831/theorem.md) admit nonround analytic realizations but the alternating normal offset strictly increases length, ruling out near-disk minimizers.
 
 | Rank | Result | In plain English | Status · batch |
 | --- | --- | --- | --- |
