@@ -1,0 +1,24 @@
+# A fixed equal partition does not prevent a Catch-Up win, draw, and loss under translation
+
+**Theorem.** Add a positive integer \(M\) to each of \((0,13,17,20,23,25,30,34)\). The first player wins for \(M\le31\), draws at \(M=32\), and loses for every \(M\ge33\), even though the same two equal-size hands give an equal score for every \(M\). The optimal score difference is \(+4\) for \(M=1,3,\ldots,31\), \(+2\) for \(M=2\), zero at \(M=32\), and \(-2\) for \(M\ge33\).
+
+The hands \((0,17,30,34)\) and \((13,20,23,25)\) each sum to \(81\), and shifting adds \(4M\) to each. For \(M\ge33\) the exact opening payoffs in increasing card order are
+\[
+(-22,-2,-10,-12,-6,-6,-6,-4).
+\]
+
+We use the [ordinary score-minimax rules](https://we-solve.github.io/problems/the-catch-up-optimal-draw-conjecture-for-consecutive-integers/) of [Isaksen, Ismail, Brams and Nealen](https://www.nealen.net/papers/catch-up-a-game-in-which-the-lead-alternates-2015.pdf). The original article already gives a multiset obstruction to possible draw implying optimal draw, and [Orchard Math](https://math.orchardai.ai/uploads/?id=2905756732759082) gives a five-distinct-card obstruction with a first-player win. Here the two hands have equal cardinality and remain unchanged under translation, yet the outcome ranges from a first-player win through a draw to a loss on a single board shape. This is not a result about the ordinary board \(\{1,\ldots,N\}\), nor a claim of priority or smallest possible losing example.
+
+## Why a finite exact replay proves the infinite statement
+
+For \(2k\) cards of fixed offsets plus \(M\), suppose the smallest \(k\) cards sum to more than the largest \(k-1\). Then for every \(0\le j<k\), the smallest \(j+1\) outweigh the largest \(j\): the consecutive differences decrease as \(j\) increases, since the additional card in the small sum is smaller than the additional card in the large sum. Inductively, the two hands always differ in size by at most one. With equal sizes any pick gives the mover a score lead; with sizes differing by one, only the smaller hand can be behind and make the next pick, restoring equal sizes. Thus every score comparison is either determined by card counts or, at equal sizes, by the offsets alone. This also preserves transfers on equality. Each complete play ends with equal hand sizes, since the board is even, so the terminal score difference ignores \(M\) as well. Consequently the entire game and its payoffs are unchanged throughout the strict card-count regime, not just under optimal play.
+
+For the eight offsets the difference of the smallest four and largest three is \(M-39\). It is sufficient to verify \(M=1,\ldots,40\). We did this using two independently implemented exact minimax recurrences. The one-pick recursion at deficit \(d\) continues the same turn after \(x<d\), otherwise negates the follower's value at deficit \(x-d\); exhaustion returns \(-d\). The full-turn recursion can instead enumerate all nonempty sets \(U\) with total \(s\ge d\) and either \(|U|=1\) or \(s-\max U<d\). This criterion is necessary by considering the actual last pick, and sufficient by putting a maximum last. If all remaining cards total less than \(d\), the actor gets them all. Both recurrences agree in the listed range; the replay also checks all shifts through \(120\). The finite replay is part of the proof and requires no search over unbounded shifts.
+
+## Six-card control
+
+For offsets \((0,1,3,4,5,7)\), the two triples \((0,3,7)\), \((1,4,5)\) each total \(10\). The game draws for integer \(1\le M\le6\) and the first player wins by \(2\) for every \(M\ge7\). In the latter range the six opening payoffs are \((-4,-2,-2,-2,-2,2)\), so only the largest opener wins. The strict count threshold is \(M=9\), and the replay confirms \(M=1,\ldots,250\).
+
+The width \(7\) is minimal for six distinct integer cards admitting an equal triple partition but not drawing in the strict count regime. Width below \(5\) is impossible. By normalizing the smallest offset to zero, width \(5\) leaves only \((0,1,2,3,4,5)\) whose total remains odd. For width \(6\), the replay exhausts the five possible offset sets and obtains exactly three with an equal triple partition: \((0,1,2,3,4,6)\), \((0,1,2,4,5,6)\), \((0,2,3,4,5,6)\). Their opening vectors have maximum zero at the start of their respective strict regimes, and hence throughout them. This does not assert a minimal card count for a first-player loss.
+
+**Reproduction.** Run `node check.cjs`. The replay and translation lemma passed a separate cold reconstruction from the original rules. These are useful controls against a strategy depending only on arithmetic draw feasibility. Compare [4019](../unshifted-equal-split-obstruction-4019/theorem.md), which obtains a different obstruction at reachable states in ordinary consecutive boards.
