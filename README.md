@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[A reciprocal power law for every fixed terminal budget](science/quantum-transport/2026-12-19-mode-law/README.md) gives a proposed sharp coefficient near Carnot and an allocation formula. With six total modes the best direct coefficient is three units. Four one-mode probes and two one-mode leads reach nine units in the ideal model.
+
 [One floating reservoir](science/quantum-transport/2026-12-19-one-probe/README.md) preserves all external current pairs for equal lead counts, even with directional routing. With unequal counts it can improve direct power at every efficiency floor between zero and Carnot.
 
 [A fixed reciprocal device](science/quantum-transport/2026-12-19-fixed-heat/README.md) exceeds the direct power maximum by over 12% net under its heat cap despite bounded losses. The proof includes a passive rational example and conditional local stability.

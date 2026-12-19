@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [What is the best near-Carnot power at a fixed channel budget?](science/quantum-transport/2026-12-19-mode-law/README.md) | Proposed sharp formula for any fixed list of mode counts, including unequal leads and two different probes. | Analytic upper bound and constructions. Allocation formulas checked on 65,519 ordered budgets. Absolute power tends to zero. |
 | [Exactly when does one probe help?](science/quantum-transport/2026-12-19-one-probe/README.md) | At every efficiency between zero and Carnot if the leads have unequal mode counts. With equal counts the entire current set is unchanged. | Proposed analytic proofs by assignment and cycle decomposition. Two independent reciprocal probes can help even with equal leads. |
 | [Can fixed filters keep the gain without retuning?](science/quantum-transport/2026-12-19-fixed-heat/README.md) | Over 12% net above the direct maximum under its heat cap for the stated loss set. | Proposed interval proof and local dynamics with convex storage. Tight residual errors, extra hardware, no measurements. |
 | [Do two probes help at fixed heat?](science/quantum-transport/2026-12-19-matched-heat/README.md) | A reciprocal design at temperatures 2 and 1 improves power by 17.014% at the elastic maximum’s heat input. | Constructive lower bound with interval arithmetic and direct quadrature. Two extra modes, unrestricted probe potentials. |

@@ -47,3 +47,7 @@ An independent derivation checked the dual constants, contact identities, limiti
 ## 10. The full single-probe frontier
 
 [The equal-lead theorem](2026-12-19-one-probe/README.md) eliminates a single floating reservoir for every external current pair, with at most two direct swap intervals. With unequal leads the strict gain is relative to the smaller direct bottleneck. A separate construction adds a short band to any optimal direct engine and uses the reflecting side for balancing. This proves strict improvement whenever the independent-probe capacity increases. One-mode leads with two independent probes give a leading factor of two, compared with three when all links are available. Directional scattering with several independent probes remains separate.
+
+## 11. Full reciprocal classification and optimal channel allocation
+
+[The general mode law](2026-12-19-mode-law/README.md) supplies the remaining two-probe case with arbitrary positive counts on both leads and both probes. The larger of a separated-band coefficient and an opposite-group matching gives the answer. The key checks concern the weighted entropy estimate and the changing affine prices near a crossing. The allocation theorem counts total modes including external leads and makes no equal-cost claim. A useful next target is a sharp finite-deficit comparison or an explicit uniform rate of convergence.
