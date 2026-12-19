@@ -159,3 +159,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 36. Recover the limiting poles from their moments
 
 [Switch delay spectrum](2026-12-19-delay-spectrum/README.md) gives strict uniqueness of the minimum peak up to constant phases, finite-order product identities, peak corrections and generating functions for all positive integer inverse moments of the limiting heights. The sum of inverse squared heights is 1/4 minus 1/π². A mixed odd-even pair sum is exactly 1/8. The integer replay through moment 141 encloses each of the first four heights to width 10⁻³⁶ conditional on the analytic identities. Independent quadrature covers 480 heights and finite checks cover scalar orders 2–20. Uniform finite-order recovery beyond the leading limit remains open.
+
+## 37. Resolve the excess pole count for a delay limit
+
+[The joint law](2026-12-19-overhead/README.md) gives optimal peak delay up to constants at every pole allowance above the exact minimum. A logarithmic number of extra poles in inverse loss is necessary and sufficient for the free-order delay rate. A rational sharpening argument and a reflected grid prove opposite bounds. Four arithmetic certificates and three numerical logs replayed. If the allowance diverges, the scaled squared delay has limiting bounds 1.226 to 2.24267. Uniform estimates at slowly growing allowance are essential. The best prefactor and finite crossover remain open.

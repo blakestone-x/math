@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Pole and delay tradeoff](science/quantum-transport/2026-12-19-overhead/README.md) | Proposed two-sided uniform law | A logarithmic number of extra poles is necessary and sufficient for inverse square root delay in the loss. Scaled constants range from 1.226 to 2.24267. |
 | [Broadband measurement](science/quantum-transport/2026-12-19-moments/README.md) | Conditional certificate and synthetic replay | Two devices with identical 99% total routing straddle the power target. The eight-pattern reference plan requires 438 signal and dark pairs and tight systematic control. |
 | [Global reciprocal contact law](science/quantum-transport/2026-12-19-contacts/README.md) | Proposed formula and rational enclosure | At the direct maximum-power heat the unrestricted power supremum is between 0.4316226 and 0.431628. No fixed probe count or circuit size is asserted. |
 | [One-ppm delay optimum](science/quantum-transport/2026-12-19-lag-minimum/README.md) | Proposed local certificate | The normalized peak drops from 1635.638 to 1630.220. The global minimum is open. |
