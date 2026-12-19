@@ -1,0 +1,35 @@
+# A fixed nonround wall has only finitely many proper global fence successors
+
+**Theorem.** Let \(X:\mathbb R\to\partial K\) parametrize a fixed strictly convex smooth wall by outward normal angle, \(X'=R T\) with \(R>0\) and \(R\in C^1\) periodic. If the wall is not a disk, there are only finitely many pairs \((f,L)\), where \(L>0\), \(f\) is a continuous degree-one lift with \(0<u(\theta):=f(\theta)-\theta<\pi\), and
+\[
+ X(f(\theta))-X(\theta)=A(u,L)(n(f(\theta))-n(\theta)),\qquad
+ A(u,L)=\frac{L\tan x}{2x},\qquad x=\frac{\pi-u}{2}.
+\]
+No minimizing, cap-incidence, area, rational-rotation, analyticity, or assumed differentiability of \(f\) is needed. The lift is uniquely fixed by the advance convention. A disk has a continuum, one translation for each \(0<u<\pi\) with \(L\) chosen by \(A=R\).
+
+**First-order structure.** By the elementary scalar implicit-function argument of [batch 3686](https://github.com/blakestone-x/math/tree/main/Square-Partitions/continuous-fence-successor-rigidity-3686), proper \(f\) is \(C^1\). More explicitly, differentiate the vector contact residual in its second argument. Its component along the midpoint normal is a nonzero multiple of \(R(f)-A\); if that factor is zero, the term along the normal difference is proportional to \(A_u\ne0\), hence the partial vector never vanishes in the proper regime. Continuity of \(f\) allows the scalar implicit-function conclusion. The two components of the differentiated law are \(R(\theta)=C+D f'\), \(R(f)f'=D+C f'\), with \(C=A-D\) and
+\[
+ D(u,L)=\frac{L(2x\csc(2x)-1)}{4x^2}>0.
+\]
+These coefficients have smooth extensions through \(u=\pi\), \(A=L/2,\ C=L/3,\ D=L/6\), by the even Taylor series at \(x=0\). For given \(L\) use the scalar ODE \(f'=(R(\theta)-C(f-\theta,L))/D(f-\theta,L)\), locally Lipschitz in \(f\) throughout \(0<f-\theta<\pi\). Two distinct successors cannot agree at any fixed \(\theta\): if they do, the nonzero normal difference specifies the same \(A\) and hence the same \(L\) at that point, and ODE uniqueness plus continuation gives equality everywhere.
+
+**Uniform bounds for a fixed nondisk.** By the chord law, \(\|X(f)-X(\theta)\|=L\sin x/x\), where \(2/\pi\le \sin x/x\le1\); thus \(L\le (\pi/2)\operatorname{diam}K\). If a sequence had \(L_j\to0\), its chords would uniformly shrink, and since \(X\) is an embedded periodic curve with advances in \((0,\pi)\), compactness forces \(u_j\to0\) uniformly. There is a \(\theta_0\) with \(R'(\theta_0)\ne0\) because \(R\) is not constant. Then \(R\) is strictly monotone in a small neighborhood. Holding this basepoint fixed, write
+\[
+ G_\theta(\gamma)=(X(\gamma)-X(\theta))\cdot n((\gamma+\theta)/2)
+ =-\int_{-u/2}^{u/2}R((\gamma+\theta)/2+t)\sin t\,dt .
+\]
+For all sufficiently small positive \(u=\gamma-\theta_0\), pairing \(t\) and \(-t\) makes the integral strictly signed by strict monotonicity. This contradicts \(G_\theta(f(\theta))=0\) from the chord law. Therefore all lengths are bounded away from zero; comparing the lower chord bound \(2L/\pi\) to the boundary length at most \(\|R\|_\infty u\) also bounds all advances away from zero.
+
+**Accumulation forces disk, including an antipodal limit.** In an infinite sequence of distinct successors, first pass to \(L_j\to L_*>0\). On the compact coefficient domain just furnished, \(D\) is uniformly positive including \(u=\pi\). The ODE gives a uniform Lipschitz bound. Arzelà–Ascoli on lifts over one period gives \(f_j\to f_*\) uniformly; the ODE's continuous right-hand side now gives \(f_j'\) uniformly convergent, hence \(f_*\in C^1\). The limit chord equation and the two differentiated identities hold by continuity, with \(0<u_*\le\pi\). At each fixed \(\theta\), the \(\gamma_j=f_j(\theta)\) are distinct zeros of the scalar \(G_\theta\). Consequently \(G_\theta'(f_*(\theta))=0\), even if a term of the sequence equals the limiting root (omit that one term). At a pair satisfying the chord law,
+\[
+ G_\theta'(\gamma)=R(\gamma)T(\gamma)\cdot n((\gamma+\theta)/2)
+   +\tfrac12 A(n(\gamma)-n(\theta))\cdot T((\gamma+\theta)/2)
+   =(A-R(\gamma))\sin(u/2).
+\]
+This midpoint-normal formula, unlike multiplication by the sum of the normals, remains nondegenerate at \(u=\pi\). Hence \(R(f_*(\theta))=A\) at every \(\theta\). The second differentiated identity gives \(Df_*'=D\), because \(R(f_*)-C=A-C=D\), so \(f_*'=1\) everywhere and \(u_*\) is constant. Since the limiting lift is degree one and \(A\) is now constant, \(R\) is constant. Integrating \(X'=RT\) gives a disk, contradiction.
+
+**Fence implication.** For a fixed smooth nondisk, only finitely many unequal shares can carry proper global successor branches of actual global minimizers. Each pair \((f,L)\) determines the oriented proper minor orthogonal arc at any fixed basepoint and therefore its area (up to choosing the complement); the normal turns specify the circle via the endpoint normal orthogonality, and length specifies the minor orientation. Independently, first variation gives constancy of area along a branch of actual caps of constant length, since wall-endpoint terms vanish and the curvature of every proper minor arc is nonzero. This gives global finiteness of the set of such shares, without using profile continuity. It does not count branches involving straight or improper arcs, prove any particular branch cannot exist, or rule out a family of varying walls at varying shares. In particular it does not settle the isolated periodic-return question for a single one of the finitely many branches.
+
+**Context.** The [original longest-shortest-fence theorem](https://arxiv.org/abs/1011.6248) concerns the extremizing wall at half share, and constructs special equal-length arc families; this fixed-wall result is about finiteness of globally defined *proper* chord successors, for arbitrary lengths and without optimality. The repository's finite-Fourier/algebraic-support result instead bounds individual caps at a *fixed* area/length and excludes a positive-stress extremum in those special classes. No inference about existence or nonexistence of a single branch on arbitrary walls follows here. Wichiramala cluster examples concern a different variational setting. A targeted literature search has not established priority. A separate cold audit reconstructed the limiting and root-derivative arguments, including the antipodal and positive-Lipschitz cases. See also the [second-variation companion](second-variation.md).
+
+**Regularity improvement.** The theorem holds also for positive Lipschitz radius $R$ (so $X\in C^{1,1}$); the rest of the proof only needs continuity of $R$. For the small-length argument, a nonconstant Lipschitz function is absolutely continuous and has some differentiability point \(\theta_0\) where \(R'(\theta_0)\ne0\). Expand \(R(\theta_0+s)=R(\theta_0)+R'(\theta_0)s+o(u)\) uniformly for \(0\le s\le u\). In the paired sine integral this yields \(G_{\theta_0}(\theta_0+u)=-R'(\theta_0)u^3/12+o(u^3)\), since \(\int_{-u/2}^{u/2}t\sin t\,dt=u^3/12+O(u^5)\). Thus the necessary nonvanishing does not require monotonicity on an open interval.
