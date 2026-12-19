@@ -40,3 +40,14 @@ pdflatex brief.tex
 ~~~
 
 This is an AI-assisted research proposal for independent review.
+
+## Seven finite filters
+
+The [finite-filter proof](radial.md) ([PDF](radial.pdf)) gives global uniqueness across the full simultaneous tolerances of the [six three- to eight-pole designs](../2026-12-19-three-poles/README.md) and the [two-pole pair](../2026-12-19-two-poles/README.md). This includes three independently varying thermal conductances in the closed interval from zero to 0.05. For **each fixed** set of admissible spectral errors and conductances, instantaneous inventory dynamics converge globally to the corresponding equilibrium. The previous power and heat guarantees apply once settled. The proof gives no performance guarantee while tolerances change in time.
+
+Run the [preprocessor](radial.py) with Python 3.11 or later and GNU C++17. It builds and runs the [integer check](radial.cpp) with undefined behavior checks enabled. The [transcript](radial.log) gives 5,117 accepted boxes across all seven devices. The error models here differ from [cold-bus absorption](../2026-12-19-absorption/README.md).
+
+~~~sh
+python3 -B radial.py
+pandoc radial.md --pdf-engine=pdflatex -o radial.pdf
+~~~

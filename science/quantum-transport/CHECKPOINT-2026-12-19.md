@@ -291,3 +291,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 69. A single simple matrix pole with arbitrary background
 
 [The elastic maximum](2026-12-19-simple/README.md) lies in (0.21799281600, 0.21799281601) both at the cap and without it. Two probes can beat it by over 12.67% at the cap or 12.59% using less heat than every elastic maximizer. This fixes the external modes and one simple matrix pole, allowing two determinant factors instead of one. Neither example beats unrestricted direct power. The clean cover passed 67,573 nodes, 53,022 vertices, eight exclusion rows and five rational scripts. The arbitrary-background unrestricted-probe comparison remains open.
+
+## 70. Seven finite filters have unique equilibria under simultaneous errors
+
+[The stability extension](2026-12-19-stability/radial.md) covers all six designs in the three- to eight-pole study and the two-pole pair, including independent thermal links from zero to 0.05. The clean integer replay with undefined behavior checks reproduced all 5,117 accepted boxes. Global exponential return assumes instantaneous currents and bounded positive densities of states. Time-varying spectra remain outside the result.
