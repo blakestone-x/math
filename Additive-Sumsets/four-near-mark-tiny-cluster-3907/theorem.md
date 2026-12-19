@@ -1,0 +1,37 @@
+# A four-mark tiny endpoint bound for monomial curves
+
+December 19, 2026 UTC. Independently internally audited.
+
+Let d≥4 and let 0<p1<...<pd<b be chosen uniformly among tuples primitive together with b. Write G_b for the number of minimal homogeneous binomial generators of the corresponding projective monomial curve. For every ε>0,
+\[
+\mathbb E[G_b;p_4\le A]\ll_{d,\epsilon} b^{d-8+\epsilon}A^5 .
+\]
+Reflection gives the upper-endpoint counterpart. In particular, with six total locations (d=4), a cluster containing all four interior marks up to b^(4/5−ε) contributes a vanishing mean, with no ordering or spacing assumption except the strict original ordering. This is not full six-mark mean convergence.
+
+## Positive coefficient moves and averaged local caps
+
+Fix a=p4, let g=gcd(a,p1,p2,p3), n=a/g, and q_i=p_i/g for i≤3. Put M={z∈Z³: sum q_i z_i=0 mod n} and Λ=λ_3(M) in a fixed Euclidean norm; M has index n. Rounding any point in R³ to M costs O(Λ) by rounding coefficients in three independent vectors of norm at most Λ. For i≤3 put δ_i=min(q_i,n−q_i). A move supported on 0,q1,q2,q3,n has three free coordinates z, and completion coordinates −sum q_j z_j/n at n and −sum(1−q_j/n)z_j at 0. Prescribe z_i=−KΛ n/δ_i, z_j=CΛ for j≠i, round to M, and take C exceeding the rounding constant, K sufficiently large compared with C. Then the two completion coordinates and the other two active coordinates are nonnegative, and total free exponent decreases. Alternatively consume n copies of q_i and produce q_i copies of n and n−q_i of zero. Choose the smaller consumption move separately for each i.
+
+Apply an allowed move only if the current exponent at its consumed coordinate strictly exceeds the number consumed. All resulting monomials retain that coordinate, so stay within the same connected component of the common-variable graph. At each application the sum of the three free exponents strictly decreases. Upon termination all three exponents satisfy caps C_i≪min(n,Λ n/δ_i). Any further move below has this same decrease property, so may be added to the list and enforced simultaneously.
+
+We show that the sum of products of attainable caps over all primitive ordered triples at n is O_ε(n^{4+ε}). Split the δ_i into dyadic widths H_i, relabeling H1≤H2≤H3, and split by dyadic U≈n/Λ. Since det M=n and an independent triple of lattice vectors has volume at least n, Λ≥n^(1/3), hence U≪n^(2/3); also Λ≤n. By lattice transference there is a nonzero dual witness with numerator coordinates O(U). At its exact order ℓ|n, one common unit multiplier h modulo ℓ has δ_i≡h x_i mod ℓ with |x_i|≤U'=C Uℓ/n (the signs of x_i absorb the replacements q_i→n−q_i). Ignore orders with U'<1. These pairs lie in rectangular boxes |x|≤U', |y|≤H_i in L_h={y≡hx mod ℓ}. Each positive δ_i lies in the corresponding original interval and is comparable to H_i, and the choices of which side it is on contribute only a bounded factor. For each fixed witness, the cap formula reads C_i≪n min(1,n/(U H_i)).
+
+A rank-two box has O(U'H_i/ℓ) lattice points: in its anisotropically rescaled norm both successive minima are at most 1, so the usual lattice point bound divided by the covolume gives this count. Summed over h, positive pairs in the narrow box count O(U'H1). For nonzero x each f=gcd(x,ℓ) allows at most f multipliers per positive y which must be divisible by f; x=0 contributes at most H1 across all units. A rank-one box with positive pairs must be oblique: a positive vertical point implies H≥ℓ, which admits both (0,ℓ) and (1,h mod ℓ), and the nonzero horizontal direction alone has no positive y. In any nested rank-one boxes their positive points are multiples of a common generator (x0,y0), y0>0. For j widths of which one is H1, their counts' product is at most H1 (U')^(j−1)/(y0 |x0|^(j−1)). Given the generator, at most f=gcd(x0,ℓ) multipliers are possible and f|y0; substitute x0=f x',y0=f y' and apply harmonic sums and a divisor bound. The resulting sum over h is O_ε(n^ε H1 (U')^(j−1)), for j=2 or 3.
+
+If the middle box has rank two, sum the narrow one over units and take independent rank-two counts for the two largest. After dividing by n³, the probability contribution at this order is O(U³H1H2H3/n⁵) (use U'=C Uℓ/n and ℓ≤n). This times the product of caps is O(n) since H_i min(1,n/(UH_i))≤n/U. If just the largest has rank two, sum the two smaller by the ray bound, then multiply by the uniform count for the largest. The normalized contribution is O_ε(n^ε U²H1H3/n⁴), giving O_ε(n^(1+ε)) after charging the two factors H1,H3 against their own caps and using the crude n bound on the third cap.
+
+If all three boxes are rank one, their positive pairs lie on the same generator. Two q_i are on the same nearer-endpoint side (assign the tie deterministically). Call them i,j with δ_i<δ_j. Write δ_i=t_i y0 and δ_j=t_j y0. Consume t_j of i and produce t_i of j and t_j−t_i copies of their common endpoint. This preserves total degree and weighted degree by t_j δ_i=t_i δ_j, works at either endpoint, and decreases the total free exponent sum. Add it to the moves while retaining the geometric cap at j and at the remaining index k. We obtain C_i≤t_j≤H_j, and specifically
+\[
+t_j\min(1,n/(UH_j))\le n/U,\qquad
+H_1\min(1,n/(UH_k))\le n/U
+\]
+where H_1 in the second inequality denotes the smallest of all widths. The normalized probability from the three-way ray bound is O_ε(n^ε U²H_1/n³); multiply by t_j n² and the geometric factors at j,k to get O_ε(n^(1+ε)). This checks the same ray by a uniform worst-case cap product for the entire bin and its orientations, even when several dual witnesses exist; pick any applicable witness, or simply overcount all. Summing the polylogarithmic bins and the divisor-many exact orders proves the cap-product sum, allowing ε to change by a fixed factor. Summing over original triples at a via the exact gcd strata multiplies by no more than a divisor factor: sum_{n|a} n^(4+ε)≪_ε a^(4+ε), again by adjusting ε.
+
+## Global edge count
+
+For each disconnected full fiber use a spanning tree on the components of the common-variable graph, choose the above capped representatives, and count one difference per tree edge. Supports are disjoint between distinct components. The representative edge degree is at most 2b by the minimal balanced pairings bound of batch 3896; the cap moves preserve degree. The signed difference determines the edge's bidegree and component pair, since the positive and negative parts are the representatives themselves. Count the differences in the three capped coordinates, allow O_d(b^(d−4)) for the exterior interior coordinates, and use congruence modulo b to solve for the a-coordinate difference in its O(b) range. This costs O(gcd(a,b)) and there is at most one completion at 0,b. Thus the per-curve edge count is O_d(C_1 C_2 C_3 b^(d−4) gcd(a,b)), absorbing additive ones into caps. Sum over triples at a and then the O_d(b^(d−4)) choices of larger marks. Divide by the Ω_d(b^d) primitive tuples and use sum_{a≤A} gcd(a,b)≤A τ(b). This gives the stated expectation bound.
+
+This proof follows the local cap mechanism in 3897, adds the compatible same-side circuit for a common ray in rank three, and uses the standard index and transference facts as in 3883/3896. It makes no novelty or external-review claim.
+
+
+Run `node check.cjs` for 323,400 integer moves, 1,896,102 numerical charge checks, 92,415 lifts, and 72,362 rank-one shape cases. The finite replay supplements the proof.
