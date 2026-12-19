@@ -1,6 +1,6 @@
 # A protected-reserve strategy settles an expanding upper ray in Catch-Up
 
-Use standard score-minimax with equality passing and positive distinct integer cards; see the [original consecutive-board formulation](https://we-solve.github.io/problems/the-catch-up-optimal-draw-conjecture-for-consecutive-integers/) and [Cowgill's exact-sum exclusion](https://github.com/bocowgill-collaborations/catch-up-research/blob/b0853b4e71d240ed539855cbaf91da7855a4685f/CatchUp/ExactSumResiduals.lean). A position is \((S,d)\), mover deficit \(d\). This proves an expanding upper ray, not full first-pair draw, all replies, or the original conjecture. In particular all replies above the exact asymptotic fraction stated below (approximately 0.630602), are nonlosing after opening 1.
+Use standard score-minimax with equality passing and positive distinct integer cards; see the [original consecutive-board formulation](https://we-solve.github.io/problems/the-catch-up-optimal-draw-conjecture-for-consecutive-integers/) and [Cowgill's exact-sum exclusion](https://github.com/bocowgill-collaborations/catch-up-research/blob/b0853b4e71d240ed539855cbaf91da7855a4685f/CatchUp/ExactSumResiduals.lean). A position is \((S,d)\), mover deficit \(d\). This proves an expanding upper ray, not full first-pair draw, all replies, or the original conjecture. On sufficiently large boards, every reply above any fixed fraction strictly greater than the threshold below (approximately 0.630602) is nonlosing after opening 1.
 
 ## Protected-pair theorem
 
@@ -38,3 +38,10 @@ They are disjoint, available and have larger member \(>g\). This proves nonloss 
 Indeed when \(b\le2g\) the maximum \(u\) is \(b-g-1\) up to the harmless endpoint, and the comparison is \((b-g)^2/2>g^2/4+O(N)\). For \(b>2g\) the simpler protected pair works once \(b>2a\). The constant is only a sufficient asymptotic threshold, not a sharp boundary; the remaining lower ray and first-pair draw are not settled.
 
 Prior-art gate: the [maintained endpoint table](https://github.com/bocowgill-collaborations/catch-up-research/blob/main/results/lower-ray-endpoints.md), original conjecture and pinned reserve tools were checked for this statement. The proof credits the earlier exchange tools and adds a protected-block induction and a finite deletion budget. No priority or external peer-review claim. Independent cold checks reconstructed the legal turn transfers, exact-sum induction, and budget bound.
+
+
+### Exact budget when the high cards have gaps
+
+One can use the actual high cards instead of their interval envelope. Let \(H=\{h\in S:h>b\}\) and let \(M(H\cup\{b\})\) be the maximum sum of within-pair differences over disjoint pairs in \(H\cup\{b\}\), allowing unused cards. The same nonloss conclusion holds if \(W\ge M(H\cup\{b\})\), retaining \(b>g\) and protected pairs with larger member \(>g\). Indeed deleting an exact-avoidance pair of high cards \(w,v\) decreases the matching budget by at least \(w-v=P\) (extend any residual matching by that pair), and can destroy protected weight at most \(P\). In a reserve-consuming turn the prefix has weight \(P<w-b\le M\), strictly below the protected weight, so one midpoint pair survives. The previous proof then applies by induction on the number of high cards. If there are no high cards, the singleton exact-sum exclusion already proves nonloss.
+
+Sort \(H\cup\{b\}\); its budget is the sum of its largest \(\lfloor(|H|+1)/2\rfloor\) entries minus the sum of its smallest that many, by pairing extremes. Thus in the full integer envelope it is at most \(\lfloor(g+1)^2/4\rfloor\). This sharpens the finite sufficient test without changing the asymptotic fraction.
