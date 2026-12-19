@@ -171,3 +171,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 39. How many channels nearly equal probe temperatures cost
 
 [Sharp mode orders](2026-12-19-temperatures/README.md) cover every fixed power strictly between the direct maximum and the unrestricted supremum, with either heat condition. Two inverse temperatures separated by d require order d⁻⁶ modes. Adding their midpoint improves the order to d⁻⁴. The proposed allocation inequalities exclude a negligible third group at the latter rate. Both array and rank diagnostics replayed. Constants and practical equilibration costs remain open.
+
+## 40. A change of slope and a gain from switching
+
+[The first voltage transition](2026-12-19-corner/README.md) at temperatures 2 and 1 is between heats 1.065979 and 1.065980. Its finite limiting voltages lie in (3.106, 3.114). The power curve has a corner with an upward slope change above 0.020. A 60/40 mix reaches power 0.37280595578 at average heat 1.066, over 0.000068 above every steady design at the same cap before switching costs. Three replays matched, including 2,293,135 direct-excess evaluations. The optimal mix remains open.

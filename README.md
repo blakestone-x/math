@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[A corner in the steady power curve](science/quantum-transport/2026-12-19-corner/README.md) allows time sharing between two ideal networks to beat the steady limit by over 0.000068 at average heat 1.066. The first change of voltage is localized within a millionth of heat. Switching costs are excluded.
+
 [Temperature restrictions](science/quantum-transport/2026-12-19-temperatures/README.md) have a sharp cost in probe channels at matched heat. As the spread of inverse temperatures shrinks, adding a midpoint changes the mode requirement from inverse sixth to inverse fourth power.
 
 [The small-heat power limit](science/quantum-transport/2026-12-19-jeffreys/README.md) is governed by two contact entropy costs. With unrestricted finite probe networks the leading near-Carnot power is linear in the relative deficit. Directional scattering doubles its coefficient. Every temperature ratio has a change of optimal voltage.
