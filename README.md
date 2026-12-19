@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[A fixed reciprocal device](science/quantum-transport/2026-12-19-fixed-heat/README.md) exceeds the direct power maximum by over 12% net under its heat cap despite bounded losses. The proof includes a passive rational example and conditional local stability.
+
 [Matched heat input](science/quantum-transport/2026-12-19-matched-heat/README.md) gives 17.014% more power at exactly the heat of the best one-mode elastic engine, with two extra floating reservoirs. A different bias and design save 29.800% heat at the same output.
 
 [Ten simple routings](science/quantum-transport/2026-12-19-current-projection/README.md) suffice to preserve particle and energy totals for four one-channel Fermi reservoirs. The proposed proof gives a finite upper bound of 510 switching energies.

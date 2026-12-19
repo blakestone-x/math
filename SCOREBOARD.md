@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Can fixed filters keep the gain without retuning?](science/quantum-transport/2026-12-19-fixed-heat/README.md) | Over 12% net above the direct maximum under its heat cap for the stated loss set. | Proposed interval proof and local dynamics with convex storage. Tight residual errors, extra hardware, no measurements. |
 | [Do two probes help at fixed heat?](science/quantum-transport/2026-12-19-matched-heat/README.md) | A reciprocal design at temperatures 2 and 1 improves power by 17.014% at the elastic maximum’s heat input. | Constructive lower bound with interval arithmetic and direct quadrature. Two extra modes, unrestricted probe potentials. |
 | [Can simple switches preserve the mean currents?](science/quantum-transport/2026-12-19-current-projection/README.md) | Yes at fixed states. Four one-mode terminals need at most 510 switches between ten patterns. | Proposed analytic proof. Exact current checks on 3,244 cases. No smoothness or circuit complexity guarantee. |
 | [Can calibration hide the sign of the gain?](science/quantum-transport/2026-12-19-calibration/README.md) | Yes. Two filters have the same full broadened trace and ratios 0.9402 and 1.0155 to the direct coefficient. | Analytic pair with rational checks. Separate synthetic screen, including dark reference. No lab data. |

@@ -39,3 +39,7 @@ An independent derivation checked the dual constants, contact identities, limiti
 ## 8. Finite power at equal heat
 
 [Matched operating points](2026-12-19-matched-heat/README.md) raise the December 17 design’s equal-heat gain from 12.157% to 17.014%. Changing the bias and passbands instead gives a 29.800% heat saving at equal power. The original eight comparisons were reconstructed from antiderivatives. The new designs have rational enclosures and a separate 50-digit quadrature check. In the loss-tolerant row, exact retuning after calibration is a serious practical limitation. The next test is whether fixed passbands can retain useful gain under simultaneous uncertainty.
+
+## 9. Fixed filters and return to equilibrium
+
+[The fixed-design guarantee](2026-12-19-fixed-heat/README.md) includes simultaneous spectral attenuation, heat leakage, limited residual errors, loading and control draw. The lower net gain exceeds 12% at a heat cap, with exact balance and no retuning. A separate symmetric Jacobian bound gives conditional local exponential stability. Numerical tests include 256 equilibrium trials. The 288-pole upper bound and narrow admissible spectral errors motivate a lower-order realization. Test the six spectra before assigning prototype value.
