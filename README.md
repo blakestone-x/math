@@ -83,6 +83,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 [Full research scoreboard](SCOREBOARD.md) · [Research plan](RESEARCH_PLAN.md)
 
+**Catch-Up:** [Exact game-tree and subset-sum equivalence for Fibonacci and dominant-jump boards](Catch-Up/fibonacci-and-dominating-order-cells-3996/theorem.md). The result covers arbitrary positive increasing seeds and gives an exact gap-word recursion. It does not settle the consecutive-integer conjecture.
+
 ## Research archive by date
 
 ### 17 December 2026 · [Writing the questions: 108 open questions outside mathematics, with checkers](questions/CHECKPOINT-2026-12-17.md)

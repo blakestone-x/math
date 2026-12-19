@@ -1,0 +1,56 @@
+# Exact subset-sum order cells for Fibonacci/dominating boards
+
+**Theorem.** A board is a labeled increasing positive sequence $x_1,\ldots,x_n$, with $n\ge2$. Fix any pattern on indices $3,\ldots,n$ prescribing either equality $x_j=x_{j-1}+x_{j-2}$ or a dominant jump $x_j>\sum_{i<j}x_i$. Then the complete weak order, including all ties, of the labeled subset sums is independent of the numerical values throughout the pattern. The pattern describes the **entire** cell in the sign arrangement of all labeled subset-sum comparisons. Its closure in the ambient space of labeled boards is a simplicial cone of dimension $2+J$, where $J$ is the number of jumps. Distinct patterns give distinct cells (so there are $2^{n-2}$ described cells, not an enumeration of all possible cells).
+
+Consequently all boards in a pattern give isomorphic labeled Catch-Up game trees, preserving wins, draws, and losses at every history and all optimal strategies. This uses the ordinal outcome objective (win > draw > loss, margin immaterial), not any game that values the actual score difference. The all-equality pattern covers every pair of increasing positive real seeds, including all integer Fibonacci-like and Lucas shifts which have increasing seeds. More generally, a recurrence $x_j=k_j x_{j-1}+x_{j-2}$ with integers $k_j\ge1$ belongs to the cell of its binary pattern $k_j=1$ versus $k_j\ge2$; magnitudes of multipliers above one and the two increasing positive seeds do not affect the game tree.
+
+## Proof of sign reduction
+
+Write $P_j=\sum_{i=1}^j x_i$, $P_0=0$. Either allowed step has $x_{i+2}-x_{i+1}\ge x_i$, so $P_{j-2}\le x_j-x_2$ for $j\ge2$ by telescoping. Hence $P_{j-1}\le x_j+x_{j-1}-x_2<2x_j$ for $j\ge2$; also $P_0<2x_1$. This also shows that a step with $k_j\ge2$ is dominant: $P_{j-1}=P_{j-3}+x_{j-2}+x_{j-1}\le2x_{j-1}+x_{j-2}-x_2 < x_j$, valid already for $j=3$ with $P_0=0$.
+
+Cancel common terms in any comparison of two subsets, leaving $D=\sum_i e_i x_i$, $e_i\in{-1,0,1}$. For nonzero coefficient vector, let $j$ be its largest occupied index and negate the comparison if needed to assume $e_j=+1$. For $j\le2$ the sign is strictly positive by seed ordering. If $j$ is a jump it is strictly positive by dominance. In a recurrence step, if $e_{j-1}\ge0$ it is strictly positive by $x_j>P_{j-2}$. Otherwise simplify $x_j-x_{j-1}=x_{j-2}$; combining coefficients at $k=j-2$ gives 0, 1, or 2. The cases 0 and 1 recurse on a shorter signed list. In the case 2, positivity is strict because $2x_k>P_{k-1}$. The zero vector yields a tie. Thus the signed outcome is computed by a linear-time procedure reading only the signs and pattern; neither seed nor jump magnitude is queried. The termination sign is restored across any negations.
+
+## Exact cell and Catch-Up
+
+Conversely, the signs of the comparisons against the empty set and of $\{2\}$ against $\{1\}$ enforce positive increasing seeds. At each prescribed equality the equality of $\{j\}$ with $\{j-1,j-2\}$ is part of the weak order, and at each jump the strict comparison of $\{j\}$ against the whole earlier prefix is part of that order. These imply all defining conditions. Thus any board with the same comparison structure lies in the described pattern, and different patterns differ at a specified comparison. Positive slack parameters $x_1, x_2-x_1, x_j-P_{j-1}$ for jumps give a linear bijection from the open positive orthant onto the cell by triangular forward reconstruction. Allowing zero slacks gives its closure, hence the simplicial-cone claim.
+
+In the original Catch-Up game the starting player picks once; subsequently one must pick at least once, continuing on the same turn while strictly behind and passing the turn upon reaching or exceeding the opponent. When counters run out, scores determine win/draw/loss. Early loss pruning (deficit exceeds sum of all unused labels) also uses only the comparison of two disjoint subsets: the current mover's labels plus all unused against the opposing labels. Every game-tree decision, including ties and terminal comparisons after exhaustion, therefore depends only on the preserved comparison order. Labeled play has an exact same-history bijection, even when some labels are deleted from the initial board or divided between the two players as initial scores. An externally assigned numerical deficit not arising from the same labeled subsets is outside this statement.
+
+## Scope and prior art
+
+Original rules and ordinal outcome comparison: [Isaksen, Ismail, Brams and Nealen, Catch-Up: A Game in Which the Lead Alternates](https://mpra.ub.uni-muenchen.de/108784/) and [Lean formal definition](https://firsching.ch/formal-conjectures/src/FormalConjectures/Paper/CatchUpConjecture/). The complete standard Fibonacci multiple-of-three draw is claimed in [a submitted Fibonacci analysis](https://we-solve.github.io/contributions/the-catch-up-optimal-draw-conjecture-for-consecutive-integers/attempt-4/r1/), explicitly not verified by its host. This theorem transfers any independently established seed-instance outcome, but does not assume or assert that submission's result. It does not solve the consecutive-integer conjecture. Search for generalized Fibonacci signed sums and subset-sum order found Zeckendorf literature such as [Miller et al.](https://sites.oxy.edu/lengyel/papers/2005.10396%20ZECKENDORF%E2%80%99S%20THEOREM%20USING%20INDICES%20IN%20AN%20ARITHMETIC%20PROGRESSION%20%28Miller%20et%20al.%20FQ2021%29.pdf) on unique legal-digit representations; the stated result is an all-subsets order-cell analysis, not a claim of novelty for elementary Fibonacci dominance identities. No matching all-label order-cell statement was found in the targeted search, and no priority assertion is made.
+
+
+## Exact finite check (supplementary)
+
+For each length 2 through 9 and each binary pattern, compare three integer instances with seeds (1,2), (7,10), (3,20), and jump slack $1+(j-1)(t+1)$ on instance number $t=0,1,2$. Enumerate every signed support list in $\{-1,0,1\}^n$; all signs matched: 255 patterns, 3,023,307 comparisons against both other instances. This is an exact integer check, not needed for the analytic argument.
+
+
+## Exact Fibonacci subset-sum values and gap word
+
+In the all-equality cell let \(f_j=F_{j+1}\) for ordinary \(F_0=0,F_1=1\) (so \(f_1=1,f_2=2\)). Write \(\varphi=(1+\sqrt5)/2\) and \(\alpha=\varphi^{-2}\). In basis \((a,b-a)\), the two coordinates of the \(j\)-th counter with seeds \(0<a<b\) are \((f_j-B_j,B_j)\) with \(B_j=F_{j-1}\), by the recurrence and the first two values. The scalar difference satisfies the exact identity
+\[
+\alpha f_j-B_j=(-1)^{j-1}\varphi^{-j-1}.
+\]
+Both sides satisfy the Fibonacci recurrence and the two initial values match. If a finite subset has standard sum \(h\) and second coordinate \(B\), the positive terms in the error sum are bounded strictly above by \(\varphi^{-2}/(1-\varphi^{-2})=1-\alpha\), while the negative terms are bounded strictly below by \(-\varphi^{-3}/(1-\varphi^{-2})=-\alpha\). Equivalently \(-\alpha<\alpha h-B<1-\alpha\). Thus
+\[
+B=\lfloor (h+1)\alpha\rfloor,\qquad
+s_h= a h+(b-2a)\lfloor(h+1)\alpha\rfloor .
+\]
+These identities apply to every subset without selecting a canonical representation.
+
+For a prefix of length \(n\), the standard sums exhaust the integers from zero through \(H_n=\sum_{j\le n} f_j\): the length-one case is immediate, \(f_2\le 1+f_1\), and \(f_j\le H_{j-1}+1\) for \(j\ge3\) by the recurrence. When adding a counter, the two consecutive integer intervals therefore overlap or meet with no missing integer. The ordered distinct values of the seeded prefix are exactly \(s_0,\ldots,s_{H_n}\), since their successive increments are positive: \(a\) or \(b-a\). The increment indexed \(h-1\to h\) uses \(b-a\) exactly at \(h=\lfloor k\varphi^2\rfloor\) for integers \(k\ge1\) with \(h\le H_n\); equivalently the indicator is \(\lfloor(h+1)\alpha\rfloor-\lfloor h\alpha\rfloor\). If \(b=2a\) the two increments are numerically equal and the indicator still records the second-coordinate change. This mechanical word is classical; see [Griffiths, *A Formula for an Infinite Family of Fibonacci-Word Sequences*](https://www.fq.math.ca/Papers1/56-1/GriffithsmgFibWordSeq121517.pdf). The formula identifies its role for subset sums of arbitrary increasing seeds, not a new Beatty-sequence identity.
+
+
+## Exact gap words for all jump patterns
+
+For each pattern, let \(c_j\) be its canonical integer values: seeds \(1,2\), each recurrence unchanged, and each jump given slack one, \(c_j=1+\sum_{i<j}c_i\). Write \(H_j=\sum_{i\le j}c_i\). Its distinct subset sums are precisely \(0,\dots,H_j\): at each step \(c_j\le H_{j-1}+1\), so the old interval and its translate are contiguous. Therefore any other board in this pattern has exactly \(H_j+1\) distinct prefix subset sums for each \(j\), ranked by the canonical sums.
+
+For any rank, select a realizing subset in the canonical instance. In every board the same subset realizes that rank; its numerical sum is an integral linear form in the positive slacks, because the forward reconstruction is integral. An adjacent-rank difference is then an integral linear form strictly positive for every positive slack vector, hence has nonnegative integral coefficients. At all slacks equal to one it is exactly one. It follows that each gap equals exactly one of the slack coordinates. This proves a common symbolic gap word for the whole cell, even when different slack coordinates happen to take the same numerical value.
+
+The words have a simple exact recursion. Let \(G_j\) be the word of the first \(j\) board positions, with letters labeling \(x_1,\ x_2-x_1,\) and the jump slacks. The word \(G_2\) has letters \(x_1,\ x_2-x_1,\ x_1\) in that order. At a jump, the two distinct-sum blocks are disjoint translates separated by the jump slack, so \(G_j\) is \(G_{j-1}\), then the new jump letter, then \(G_{j-1}\) again. At a Fibonacci step, \(G_j\) is \(G_{j-1}\) followed by its suffix of length \(c_j\). Indeed the new ranks \(H_{j-1}+1,\dots,H_{j-1}+c_j\) are realized only by including \(j\), and come from old ranks \(H_{j-1}+1-c_j,\dots,H_{j-1}\) translated by \(x_j\). The contact rank \(H_{j-1}\) can also be realized using \(j\), because \(c_j\le H_{j-1}\); its translated realization agrees exactly by the preserved tie. Thus the first beyond-contact gap is included in that suffix as well. The multiplicity of each letter in \(G_n\) is the corresponding coefficient in \(P_n=\sum_{j\le n}x_j\). 
+
+The exact recursion was separately replayed against direct sorted subset sums for all 511 patterns of lengths 2 through 10, with seeds 5,17 and successive jump slacks 102,103,… (all distinct from the two seed slacks 5 and 12). All 199,616 individual consecutive gaps matched their predicted letters.
+
+
+Independent audit verified the full order cell, the multiplier reduction, the Lean rule comparison, and the pure Fibonacci gap formula. The audit repeated all 3,023,307 signed cases across two comparison instances (6,046,614 individual checks). The mixed gap recursion follows from the interval and tie argument above. This is an exact transfer principle, not a reported solution of the consecutive-integer or submitted mod-three conjecture.
