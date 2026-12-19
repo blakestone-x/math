@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Ten simple routings](science/quantum-transport/2026-12-19-current-projection/README.md) suffice to preserve particle and energy totals for four one-channel Fermi reservoirs. The proposed proof gives a finite upper bound of 510 switching energies.
+
 [An identical calibration trace can hide opposite power predictions](science/quantum-transport/2026-12-19-calibration/README.md) for two passive three-pole filters. One center reading after controlled reheating distinguishes the pair under stated error bounds.
 
 [Finite-pole designs](science/quantum-transport/2026-12-19-rational-filters/README.md) extend the six bands to a passive causal model. Twelve distinct poles suffice for a limiting coefficient above 2.60 times the one-mode elastic benchmark. Linewidths still shrink to zero.

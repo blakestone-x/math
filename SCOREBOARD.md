@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Can simple switches preserve the mean currents?](science/quantum-transport/2026-12-19-current-projection/README.md) | Yes at fixed states. Four one-mode terminals need at most 510 switches between ten patterns. | Proposed analytic proof. Exact current checks on 3,244 cases. No smoothness or circuit complexity guarantee. |
 | [Can calibration hide the sign of the gain?](science/quantum-transport/2026-12-19-calibration/README.md) | Yes. Two filters have the same full broadened trace and ratios 0.9402 and 1.0155 to the direct coefficient. | Analytic pair with rational checks. Separate synthetic screen, including dark reference. No lab data. |
 | [Can causal filters beat the one-window switch?](science/quantum-transport/2026-12-19-rational-filters/README.md) | Yes in the proposed scattering model. A six-stage cascade exceeds 2.60 direct coefficients, against two for the ideal switch. | Exact witness arithmetic and finite-width simulations. A separate simpler design has a 54-case tolerance test. No measurements. |
 | [What is the sharp limit for two probes?](science/quantum-transport/2026-12-19-two-probes/README.md) | With one mode per lead, the proposed coefficient is 1 + max(2, N) times the direct value for N modes per probe. | Analytic one-mode argument. General upper proof uses an integer checker with 36,801 leaves and informal analytic reductions. |

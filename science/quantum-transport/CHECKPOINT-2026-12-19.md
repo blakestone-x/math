@@ -27,3 +27,7 @@ An independent derivation checked the dual constants, contact identities, limiti
 ## 5. Calibration ambiguity
 
 [Two passive profiles](2026-12-19-calibration/README.md) have the same entire scan with different electron temperatures and opposite answers to the gain question. A center reading after controlled reheating distinguishes this pair. The synthetic offset study shows the cost of an omitted dark reference. Independent electron thermometry and stability under reheating are the next physical checks.
+
+## 6. From currents to finite routing
+
+[The proposed projection proof](2026-12-19-current-projection/README.md) verifies the path shortcut in the handoff and extends it to a finite number of switching energies. A reciprocal probability matrix with a triangle of partial transmissions can evade the matching polytope. Its currents still admit the simpler representation. A second proof uses an additive auxiliary payoff and counts just 33 connected comparisons. The finite primal and dual calculations are checks on the same meshes. The smallest sufficient switch count is open.
