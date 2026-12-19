@@ -1,0 +1,3 @@
+# Mean addendum to the frozen monomial-curve review
+
+The original [16-page review PDF](review.pdf) remains unchanged. Its statement that the next mean term was open was accurate for the version it records. The [subsequent all-degree theorem](../arithmetic-second-order-generator-mean-3871/theorem.md) now proves the full arithmetic correction, including a finite constant along primes, a negative logarithmic-logarithmic drift along primorials, and the sharp lower envelope attained along least common multiples. It does not resolve the separate all-degree median conjecture or give a growing finite-degree local atom theorem.
