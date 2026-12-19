@@ -287,3 +287,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 68. Global return to the optimal two-probe state
 
 [Uniqueness](2026-12-19-stability/README.md) requires no storage assumption once the bias and ideal routing are frozen. With bounded positive densities of states on the whole line and instantaneous currents, a relative entropy decays at rate at least 10⁻⁶/M for upper density bound M. The exact check passed 503 boxes. Four startup traces reproduced with maximum quadrature discrepancy below 4 × 10⁻¹³. Finite-band storage and delays remain outside the proof.
+
+## 69. A single simple matrix pole with arbitrary background
+
+[The elastic maximum](2026-12-19-simple/README.md) lies in (0.21799281600, 0.21799281601) both at the cap and without it. Two probes can beat it by over 12.67% at the cap or 12.59% using less heat than every elastic maximizer. This fixes the external modes and one simple matrix pole, allowing two determinant factors instead of one. Neither example beats unrestricted direct power. The clean cover passed 67,573 nodes, 53,022 vertices, eight exclusion rows and five rational scripts. The arbitrary-background unrestricted-probe comparison remains open.
