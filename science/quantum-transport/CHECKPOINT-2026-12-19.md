@@ -59,3 +59,7 @@ An independent derivation checked the dual constants, contact identities, limiti
 ## 13. Reducing the fixed design to two filters
 
 [The smooth four-port designs](2026-12-19-few-poles/README.md) bring the demonstrated cost for a 12% guarantee down to 17 distinct poles and 24 determinant poles under an error model around their own spectra. The alternative pole-drift model gives more than 14%. No claim combines the two uncertainty sets. Two independent simulations and a generated RF reference make the practical precision test explicit. Start with the ten-pole network, whose narrowest line has the largest tolerance. Neither exact passive implementation in hardware nor commercial feasibility follows from the calculation.
+
+## 14. A strict return-band advantage at finite heat
+
+[Exact lower and upper certificates](2026-12-19-return-band/README.md) separate a two-cut design from all ordered single cuts at fixed states. Power 0.370380718954 beats the single-cut ceiling 0.37036542. The unrestricted ceiling is 0.37038140. Checked all ten patterns, both tails and all 32 vertices plus an interpolation allowance excluding 20% gain on a 1% parameter box. Adaptive quadrature reproduced the witness and dual. The high-energy return band yields a small improvement and requires near-perfect contact probabilities. The global state search remains open.
