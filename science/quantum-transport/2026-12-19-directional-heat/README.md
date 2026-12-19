@@ -1,5 +1,7 @@
 # Directional advantage with two one-mode probes
 
+**Update.** The [global directional proof](../2026-12-19-directional-maximum/README.md) now resolves the optimality question left open in this note.
+
 [Brief](brief.pdf) · [Paper](directional.md) ([PDF](directional.pdf)) · [Exact verification](verify.py) · [Run log](verify.log)
 
 At the direct reference heat and lead temperatures 2 and 1, directional operation achieves **0.37428424456118044** in power, more than 1.0539% above the [global reciprocal maximum](../2026-12-19-two-probe-optimum/optimum.md). The ideal device uses only permutations of four ports. Finite passive rational unitaries approach its power with exact probe balance and heat.

@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Maximum directional power with two probes](science/quantum-transport/2026-12-19-directional-maximum/README.md) at the direct reference heat is 0.37428424456118… for 2:1 temperatures and one mode at every terminal. The full advantage over reciprocity is 1.05391% to five decimal places. Approaching the higher maximum requires a smaller asymptotic peak-delay order.
+
 [First power loss with three or more probes](science/quantum-transport/2026-12-19-approach/README.md) gives a two-ninths exponent with one mode everywhere. A single extra mode on one lead changes the exponent to one quarter. The proof gives a common first correction for reciprocal and directional scattering at any fixed mode counts in this range.
 
 [Sparse rational networks](science/quantum-transport/2026-12-19-sparse/README.md) have sharp simultaneous limits on probe count, mode count, internal links and neighbors. In the single-mode model, omitting triangles and squares limits active components to six probes in total.
