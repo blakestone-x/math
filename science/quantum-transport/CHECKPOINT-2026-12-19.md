@@ -299,3 +299,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 71. What a finite sweep can and cannot certify
 
 [The 19-frequency test](2026-12-19-identify/README.md) uses six power fractions at each setting and a separately established determinant degree cap of six. The centered band budgets are 25 and 75 ppm of incident power. One row loses at its own heat. The other exceeds 4.3% net gain after specified charges. Higher-order networks can match even the full complex matrices at every point of any finite grid and reverse the verdict. Review caught a subdivision error before publication. The repaired checker verified all 19 basis terms, 320 intervals and 889 panels per reference. Four replay logs matched and all 456 single-reading challenges abstained. No calibration accuracy or hardware order bound has been demonstrated.
+
+## 72. The cost of an ideal forest
+
+[Path length, mode count and temperature](2026-12-19-forests/README.md) determine the order of loss. A single open path with N one-mode probes attains order 1/N, while six-probe trees attain order 1/N⁴ with enough modes. The exact checks reproduced 15 finite examples, including over 30.51% gain at no more than 342 probes and 1,901,748 modes. The largest example needs a conservative allowance of nearly 3.8 × 10¹⁸ modes. These schedules allow ideal switching.
