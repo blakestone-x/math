@@ -1,0 +1,34 @@
+# Exact dual rotation cutoff in the high-ratio corridor when the next jump is at least two
+
+December 19, 2026 UTC. Independently cold audited. This extends [3825](https://github.com/blakestone-x/math/blob/0acc32bb97aee1373adfb27f849e6d9084578fa6/A374411/finite-three-scale-middle-rotation-cutoff-3825/theorem.md) to a genuinely different denominator band. [OEIS A374411](https://oeis.org/A374411) supplies its combinatorial context; classical three-distance results concern orbit gaps rather than this collision cutoff. Targeted primary search found no matching result; no priority claim.
+
+**Theorem.** Suppose \(r,p,q,Q\) are strictly increasing consecutive convergent denominators (nearest-integer errors), with \(r=q-p\ge2,\ p>2r,\ Q=aq+p,\ a\ge2\). Let \(k=q+s\), \(0\le s<p\) integer. Then
+\[
+ R_\theta(k)=\max(M_q,M_r),
+\]
+with cutoff and endpoint scales as in [3810](https://github.com/blakestone-x/math/blob/72169e19e9ed8060673f59c95187fe50e7e76634/A374411/exact-two-convergent-rotation-cutoff-3810/theorem.md). No claim for \(a=1\), \(r=1\), or \(s\ge p\).
+
+**Occupancy.** Set \(\delta=\|p\theta\|\), \(L=\|q\theta\|\), \(\beta=L/\delta<1/2\), \(D=q+\beta p=1/\delta\), \(N=\max(M_q,M_r)\), \(m=p+s+2\). The exact occupancy result underlying 3819 is that \(H_n(\delta)\ge j\) for \(n\ge j q+\lceil j\beta\rceil p\). The ratio of the successor error at \(p\) to the one at \(r\) is \(1/(1+\beta)\). The ceiling definition therefore yields
+\[
+ M_r\ge mp+\left\lfloor m/(1+\beta)\right\rfloor r.
+\]
+Taking \(h=\lfloor2m/3\rfloor\), we have \(h+\lceil h\beta\rceil\le\lceil3h/2\rceil\le m\) and \(h\le\lfloor m/(1+\beta)\rfloor\). Thus every generic \(\delta\)-arc has at least \(h\) labels when \(n\ge N\). It also has at least \(s+r+2\) labels: if \(h<s+r+2\) then \(s\ge2p-3r-1\ge r+1\). Now \(Q\ge2q+p\ge2D\), and \(M_q\ge(s+2)Q\ge(s+r+3)D\). The exact threshold for \(s+r+2\) labels is at most \((s+r+2)D+p<(s+r+3)D\).
+
+If \(p+s\ge3r-2\) then \(h\ge\lfloor k/2\rfloor+1\), so the two occupancy inequalities directly meet the 3810 guard with \(\sigma=\delta\). Else \(p+s\le3r-3,\ r\ge4\), and \(3h>k\) (indeed \(h\ge2m/3-2/3\)). Also
+\[
+ 2h-m>0,\quad 2h+r-2>k,\quad 2h+p-r-2>k.
+\]
+Here \(m\ge7\) implies the first inequality from the three cases modulo \(3\), the second difference is \(2h-m\), and the third difference is \(2h-m+p-2r\). We prove the cutoff in this remaining range.
+
+**Classification when the old two-charge guard fails.** Fix \(n\ge N\) and a putative equal-pattern nontranslation. Use the numeric-rank displacements and their common cyclic angular order as in 3825. Their total displacement range is at most \(k\). Each retained gap is at most \(3\delta<1/2\), since three disjoint generic \(\delta\)-arcs each cost \(h\). For a nonzero angular displacement change of numeric size \(E\), decompose \(E=i p+bq\) in the unimodular integer numerator-denominator basis, so the signed matched gap difference is \(-i\delta+bL\). For \(E>0,\ i\ge1\) we have \(b\le0\) since \(E\le k<p+q\); for \(E>0,\ i\le-1\) we have \(b\ge1\). Negating gives the analogous statements for \(E<0\). Thus every nonzero coefficient \(i\) gives at least \(|i|\) disjoint generic \(\delta\)-arcs in the longer gap, and the sign of \(i\) fixes the subset in which they lie. Disjoint angular gaps give disjoint charges; each subset can pay at most two. Cyclic summation gives \(\sum i=0\bmod q\), hence zero exactly since \(\sum |i|\le4<q\). The possible combined costs are 0, 2 and 4.
+
+* Cost zero: all displacement values are congruent modulo \(q\). As in 3810, a nontranslation gives a numeric deletion run of length \(\ge q\) in some subset; this subset has a longer matched gap because gap sums agree and the differences are not all zero. Its excess is \(L\), since the displacements span less than \(2q\). The endpoint lemma at \(q\) forbids it.
+* Cost two: there are two changes with coefficients \(+1,-1\), and each subset pays for one arc. The displacement residues are separated by \(p\) modulo \(q\). Any difference of consecutive numeric displacements of at least \(p\) in magnitude creates a run of \(p\) consecutive deletions in one subset, with at most one overlapping its paid arc: differences of labels in the run are \(<q\) so angular separation is \(\ge\delta\). This costs \(p+H_n(\delta)-1>k\). Therefore all nonzero numeric jumps are \(\pm r\), alternate in the two residues, and leave exactly two displacement values at distance \(r\). The corresponding longer matched gap exceeds its mate by \(L_r\) in the subset with a numeric run of \(r\), and the endpoint lemma at \(r\) excludes it.
+* Cost four with some odd coefficient: normalize a cyclic partial sum of the coefficients at its minimum. Since the positive sum is two, all partial sums lie in \(\{0,1,2\}\). In residues modulo \(q\), the even cluster is \(\{0,2p\}\) up to translation and the odd cluster is \(\{p\}\), separated from each even residue by circular numeric distance \(r\). Both clusters occur, so some consecutive numeric ranks have displacements differing by at least \(r\). Its subset has a run of \(r\) deletions and also two disjoint paid arcs, each overlapping this run at most once. Cost \(2h+r-2>k\) forbids it.
+* Cost four with only even coefficients: the changes are exactly \(+2,-2\), with residues separated by \(2r\) modulo \(q\). Any numeric jump of size \(\ge p-r=q-2r\) gives a run of that many deletions in its subset, still choosing fewer than \(q\) consecutive labels; the two paid arcs overlap it at most twice. Cost \(2h+p-r-2>k\) is impossible. Thus the only surviving nonzero numeric jumps would be \(\pm2r\), and this is possible only if \(2r<p-r\); the signs alternate because the two residues differ by \(2r\) with \(4r<q\). The actual displacements then take two values separated by \(2r\). The subset in which a numeric step forces a run of \(2r\) must have a longer gap, by equality of gap sums; the excess equals \(2L_r<1/2\) (since \(2(1+\beta)\delta<3\delta\)). The endpoint lemma at \(r\) accepts any positive integer multiple of \(L_r\), not just a one-step difference. This is the distinction from the low-ratio case: no semiconvergent endpoint lemma is required.
+
+This excludes all nontranslations, giving \(R_\theta(k)\le N\). The maximizing convergent's last-size swap from 3810 provides the matching lower bound.
+
+**Reproducibility.** The associated exact quadratic-field checker verifies a maximizing one-swap witness in 32 finite windows (17 winners \(q\), 15 winners \(r\)). In \([0;10,2,1,2,12,1,1,\ldots]\), \(r=10,p=21,q=31,Q=83,k=31\), one obtains \(M_q=197,M_r=643,H_{643}(\delta)=15\), whereas the older two-arc guard requires \(16\). The witness at 642 has displacement 10. The checks are finite lower witnesses and occupancy checks, not a substitute for the upper proof.
+
+Run **node check-exact-witnesses.cjs** for the finite checks.

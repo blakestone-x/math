@@ -1,0 +1,7 @@
+# Independent cold audit of high-ratio rotation dual cutoff
+
+December 19, 2026, UTC. Reviewed exact theorem in theorem.md against immutable 3810 upper endpoint and lower-swap lemmas, and the 3825 angular charge approach.
+
+A needed ceiling correction was supplied: the scale M_r is bounded below by m p + floor(m/(1+β)) r, not always by the ceiling. Since β<1/2, floor(m/(1+β)) ≥ floor(2m/3)=h; hence the occupancy proof is unchanged after that correction. The author updated the theorem. The inequality h+ceil(βh)≤m, and the supplemental s+r+2 gate via Q≥2D and s≥r+1 when the first gate fails, were independently checked. The direct old-guard range and the 0/2/4 classification inequalities were checked, including the cyclic partial-sum range [0,2], circular distances r and 2r, arc overlap at most one per charged arc by convergent spacing, and application of endpoint lemma at r even when the large gap has excess twice its convergent error. Lower swap uses the exact maximizing denominator. The candidate covers p>2r, r≥2, 0≤s<p, next coefficient a≥2, with no broader claim.
+
+Replayed exact quadratic checker rotation-high-ratio-check-0052.cjs in hosted JavaScript. All 32 windows passed, 17 winners at q and 15 at r. The exact fixture with r=10,p=21,q=31,Q=83,k=31 gives scales 197 and 643, occupancy 15 versus old guard 16, and a nontranslation at 642. Checker validates lower witnesses and counts, not the universal upper statement. Internal independent audit only.
