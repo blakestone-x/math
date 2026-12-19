@@ -267,3 +267,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 63. When a transmission window becomes a step
 
 [The moving-cap law](2026-12-19-moving-edge/README.md) tracks determinant degree and peak delay at fixed interior heat caps, maximum power and intermediate joint limits for a direct elastic engine. With one resonance location the loss orders at fixed interior heat and at maximum power are d⁻² and (log d)⁴/d⁴. Exact allocation tests covered 3,300 cases. Five high-precision prices test the limiting tail estimates. The analytic interpolation between regimes still needs independent scrutiny.
+
+## 64. One resonance location has a sharp loss constant
+
+[The leading coefficient](2026-12-19-single-site/README.md) for the normalized switch loss is 4π² at inverse-square determinant degree. With only a peak delay budget the one-location loss constant is above 4.07360 versus an unrestricted upper bound below 2.24267. An exact calculation checked the delay comparison and eight high-precision finite windows tested the degree equivalent. The exact delay-only constant remains open.
