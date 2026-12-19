@@ -311,3 +311,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 74. Directionality buys power at finite heat
 
 [One small three-cycle](2026-12-19-directional-heat/README.md) increases the reciprocal objective to first order after correcting the probe and heat constraints. Sorting all four ports gives power 0.37428424456118044, more than 18.31% over direct. The interval checker isolates an exact root and certifies local curvature in 16 sign regions. Independent quadrature on all thirteen bands agreed to within 4e−36 on the constraints. The global directional optimum is open. Any cost for nonreciprocity still needs to fit the margin.
+
+## 75. Four integrated observations replace a pole-count assumption
+
+[Power integrals](2026-12-19-integral/README.md) close a loophole in finite point measurements. The single-profile test passes at a missed fraction of .00113. Three profiles permit .0023 apiece, with a net gain floor above 1.11% at the reference heat cap. This requires a fixed reciprocal law and the stated thermal and cold-bus model. Verification regenerated 2,560 profile cells and all four calculation logs. Both synthetic CSV files reproduced and passed above 3.92%. Increasing the uncertainty gave two inconclusive verdicts. No device has been measured.
