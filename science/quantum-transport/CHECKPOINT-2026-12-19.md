@@ -231,3 +231,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 54. Three probes and a finite rational five-port
 
 [A 171-pole construction](2026-12-19-rational-separation/README.md) exceeds 0.3753016 at the direct maximum-power heat. Proof checks covered 1,245 integration panels and a separate geometric construction with 937 poles. An independent complex-matrix reconstruction gave sampled unitarity error below 3.5 × 10⁻¹¹. The margin over the earlier ceiling is narrow. Reducing order and tolerating errors remain separate problems.
+
+## 55. One internal cycle is necessary and sufficient for the fastest rate
+
+[The ring construction](2026-12-19-ring/README.md) uses one mode per probe and one swap interval per internal link. Six strict rational checks passed for 31 through 480 probes. At 480 the power is 0.431506. The analytic continuation gives finite internal settings without a practical size bound. A forest has loss at least order 1/N for N one-mode probes, compared with order 1/N² for a single cycle. The best forest rate remains open.
