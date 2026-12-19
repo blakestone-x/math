@@ -1,0 +1,18 @@
+# Local anchor laws in the saddle and pole regimes
+
+Supplement to the [saddle-point theorem](theorem.md), using its notation. Statements concern the canonical greedy anchors of 3918, not any arbitrary hidden declaration.
+
+**Gaussian range.** If \(v/V\to0\), let \(I\) be any deterministic selected set of free-length slots, with aggregate tilted variance \(V_I=o(V)\). The simultaneous law of these slots under the uniform feasible encoding is asymptotically independent in total variation, with each slot having its full unconditioned \(t\)-tilted law. This includes their free words, drawn uniformly conditional on lengths, and transfers to uniform distinct outputs by the exponential decoding error of 3918. There need be no bound on the number selected.
+
+Proof: Feasible encodings have exactly the product tilt conditioned on \(S=m\), including conditional word laws. The remaining sum \(S_R\) has \(V_R\sim V\), \(v/V_R\to0\) whenever a geometric slot remains, and the identical Fourier bounds as for the theorem (if none remains, just use hidden variance). Fourier inversion by \(L^1\) convergence of scaled centered characteristic functions gives
+\[
+\sup_{j\in\mathbb Z}\left|
+ \sqrt{V_R}\Pr(S_R=j)
+ -\phi\!\left(\frac{j-\mathbb E S_R}{\sqrt{V_R}}\right)
+\right|\longrightarrow0.
+\]
+The supremum uses the same absolute Fourier-integral difference for every \(j\), since the extra phase has modulus one. For selected sum \(S_I\) under the product law, Chebyshev gives \((S_I-\mathbb ES_I)/\sqrt{V_R}\to0\) in probability. The likelihood ratio of conditioning for the selected slots is \(\Pr(S_R=m-S_I)/\Pr(S=m)\). It tends to one in product probability and is uniformly bounded by the two local limits; hence it tends to one in \(L^1\), proving TV convergence. Pushing forward through the same word kernel preserves the bound.
+
+**Pole range.** If \(B\) is fixed and \(v/V\to a>0\), keep the notation \(s,\tau,Q,g_B\) of the theorem. Conditional on total \(m\), \(Y=s(Q-\mathbb E Q)\) converges weakly to the probability law obtained by reweighting \(N(0,\tau^2)\) by \(g_B(B-y)\) and normalizing (if \(\tau=0\), the limit is the point mass at zero). Jointly the normalized geometric suffix vector converges to \((B-Y)W\), where \(W\) is independent and uniform on the unit \((B-1)\)-simplex (for \(B=1\), \(W=1\)).
+
+Proof: For a bounded continuous \(f\), the conditional expectation of \(f(Y)\) is \(\mathbb E[f(Y)p_{m-Q}]/\mathbb E[p_{m-Q}]\) with \(p_j\) the unconditioned negative binomial mass. Apply the uniform approximation of \(p_j/s\) and the convergence of the unconditioned \(Y\) proved in the theorem. The only discontinuity at \(Y=B\) when \(B=1\) has zero limiting probability. This proves the tilted limit, supported on \(Y<B\) up to a null set. Thus conditional \(s(m-Q)\Rightarrow B-Y>0\) a.s., and conditional \(m-Q\to\infty\) in probability. Given \(Q\le m\), the geometric vector is uniform on weak compositions of \(m-Q\) into \(B\) parts since all such outcomes have equal product probability. Dividing by its total, its law converges to uniform simplex measure by elementary grid Riemann sums (point mass for \(B=1\)). For bounded continuous product tests, the conditional expectation of a fixed test of the proportions is uniformly close to its simplex average once the total exceeds a fixed threshold, giving independence in the limit; tightness of the two marginals gives joint weak convergence. Multiply by \(s(m-Q)\). For the zero-total representation proportions may be assigned arbitrarily; that event vanishes. Injective good-encoding transport via 3918 gives the same aggregate gap and hidden count laws for uniform distinct outputs.
