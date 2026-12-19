@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Quantum transport · Resonance budget](science/quantum-transport/2026-12-19-resonances/README.md) | Proposed sharp switch order and constructive lower bounds | Switch cost asymptotic to log²(1/ε)/π². A different network reaches 2.98394 of three direct coefficients with 24 determinant poles. |
 | [Quantum transport · Directional cycle](science/quantum-transport/2026-12-19-directed-cycles/README.md) | Proposed counterexample at unit modes, no interprobe links | Four balanced probes exceed 2.08789 direct coefficients against the reciprocal ceiling 2. Exact rational witness and three finite-gap simulations. |
 | [How many resonances can deliver more power under the same heat cap?](science/quantum-transport/2026-12-19-few-poles/README.md) | Seventeen distinct poles suffice for over 12% net gain under stated attenuation, ten for over 11%. | Interval certificates, complex scattering simulations, RF test generator. Neither minimality nor physical validation established. |
 | [How costly is the last directional power gain?](science/quantum-transport/2026-12-19-directional/README.md) | At temperatures 2 and 1 and bias 2, at least 10,650 and at most 14,080 probes for 0.6999 power. | Entropy and constructive bounds with integer certificates. No efficiency floor or internal channel cap. |

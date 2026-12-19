@@ -67,3 +67,7 @@ An independent derivation checked the dual constants, contact identities, limiti
 ## 15. The independent-probe ceiling needs reciprocity
 
 [A four-cycle through both leads](2026-12-19-directed-cycles/README.md) beats the coefficient 2 without any transmission between probes. The rational witness exceeds 2.07856867. A family with four probes exceeds 2.08789 and the supremum over finite counts exceeds 2.12729953. Checked the signs and both moments using exact fractions, independently reviewed the ordered limits, and simulated at three scales with 75 digits. Absolute power vanishes in the limit. The sharp directional ceiling remains open.
+
+## 16. Counting poles to price an ideal energy window
+
+[Sharp switch cost and explicit filters](2026-12-19-resonances/README.md) count poles of the scattering determinant with multiplicity. The fixed-order switch optimum is a scalar mass-to-spread problem. The budget to lose at most ε of the limiting coefficient grows as log²(1/ε)/π². An aligned cascade raises the 12-location bound from 2.60237 to 2.85261. The additive reactance design reaches 2.98394 with 24 locations and 24 determinant poles. An independent phase check exposed an omitted inactive factor in an intermediate identity. The repaired formula and regenerated PDF include it. Seven exact profile enclosures, the cubic check, two-order quadratures, full-network replays and the three-stage leakage prediction were tested. Both the sharp unrestricted cost and experimental cancellation remain to be established.
