@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[A seventeen-pole engine](science/quantum-transport/2026-12-19-few-poles/README.md) clears 12% net gain at the best direct engine’s heat cap with bounded attenuation. The separate pole and phase model gives over 14%. Includes a simulated four-port reference generator and a pointwise screening tool.
+
 [Directional power ceiling](science/quantum-transport/2026-12-19-directional/README.md). Reaching 0.6999 now requires at least 10,650 floating reservoirs and 14,080 suffice. Two proofs narrow the asymptotic inverse-gap constant to within about 1.8% if it exists.
 
 [A reciprocal power law for every fixed terminal budget](science/quantum-transport/2026-12-19-mode-law/README.md) gives a proposed sharp coefficient near Carnot and an allocation formula. With six total modes the best direct coefficient is three units. Four one-mode probes and two one-mode leads reach nine units in the ideal model.

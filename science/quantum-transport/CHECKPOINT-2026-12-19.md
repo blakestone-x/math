@@ -55,3 +55,7 @@ An independent derivation checked the dual constants, contact identities, limiti
 ## 12. Directional power with a reservoir budget
 
 [Finite and asymptotic bounds](2026-12-19-directional/README.md) now count the use of the same probe over the full energy range. The finite intervals improve the 17 December table in both directions. The asymptotic product of minimum count and power gap has lower and upper limits between 1.00756 and 1.02523. Uniform spacing across many projected energy slices remains an obstruction. The proof assumes unrestricted finite internal channel counts.
+
+## 13. Reducing the fixed design to two filters
+
+[The smooth four-port designs](2026-12-19-few-poles/README.md) bring the demonstrated cost for a 12% guarantee down to 17 distinct poles and 24 determinant poles under an error model around their own spectra. The alternative pole-drift model gives more than 14%. No claim combines the two uncertainty sets. Two independent simulations and a generated RF reference make the practical precision test explicit. Start with the ten-pole network, whose narrowest line has the largest tolerance. Neither exact passive implementation in hardware nor commercial feasibility follows from the calculation.
