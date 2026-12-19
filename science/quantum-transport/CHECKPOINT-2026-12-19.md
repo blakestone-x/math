@@ -51,3 +51,7 @@ An independent derivation checked the dual constants, contact identities, limiti
 ## 11. Full reciprocal classification and optimal channel allocation
 
 [The general mode law](2026-12-19-mode-law/README.md) supplies the remaining two-probe case with arbitrary positive counts on both leads and both probes. The larger of a separated-band coefficient and an opposite-group matching gives the answer. The key checks concern the weighted entropy estimate and the changing affine prices near a crossing. The allocation theorem counts total modes including external leads and makes no equal-cost claim. A useful next target is a sharp finite-deficit comparison or an explicit uniform rate of convergence.
+
+## 12. Directional power with a reservoir budget
+
+[Finite and asymptotic bounds](2026-12-19-directional/README.md) now count the use of the same probe over the full energy range. The finite intervals improve the 17 December table in both directions. The asymptotic product of minimum count and power gap has lower and upper limits between 1.00756 and 1.02523. Uniform spacing across many projected energy slices remains an obstruction. The proof assumes unrestricted finite internal channel counts.

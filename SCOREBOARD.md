@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [How costly is the last directional power gain?](science/quantum-transport/2026-12-19-directional/README.md) | At temperatures 2 and 1 and bias 2, at least 10,650 and at most 14,080 probes for 0.6999 power. | Entropy and constructive bounds with integer certificates. No efficiency floor or internal channel cap. |
 | [What is the best near-Carnot power at a fixed channel budget?](science/quantum-transport/2026-12-19-mode-law/README.md) | Proposed sharp formula for any fixed list of mode counts, including unequal leads and two different probes. | Analytic upper bound and constructions. Allocation formulas checked on 65,519 ordered budgets. Absolute power tends to zero. |
 | [Exactly when does one probe help?](science/quantum-transport/2026-12-19-one-probe/README.md) | At every efficiency between zero and Carnot if the leads have unequal mode counts. With equal counts the entire current set is unchanged. | Proposed analytic proofs by assignment and cycle decomposition. Two independent reciprocal probes can help even with equal leads. |
 | [Can fixed filters keep the gain without retuning?](science/quantum-transport/2026-12-19-fixed-heat/README.md) | Over 12% net above the direct maximum under its heat cap for the stated loss set. | Proposed interval proof and local dynamics with convex storage. Tight residual errors, extra hardware, no measurements. |

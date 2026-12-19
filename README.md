@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Directional power ceiling](science/quantum-transport/2026-12-19-directional/README.md). Reaching 0.6999 now requires at least 10,650 floating reservoirs and 14,080 suffice. Two proofs narrow the asymptotic inverse-gap constant to within about 1.8% if it exists.
+
 [A reciprocal power law for every fixed terminal budget](science/quantum-transport/2026-12-19-mode-law/README.md) gives a proposed sharp coefficient near Carnot and an allocation formula. With six total modes the best direct coefficient is three units. Four one-mode probes and two one-mode leads reach nine units in the ideal model.
 
 [One floating reservoir](science/quantum-transport/2026-12-19-one-probe/README.md) preserves all external current pairs for equal lead counts, even with directional routing. With unequal counts it can improve direct power at every efficiency floor between zero and Carnot.
