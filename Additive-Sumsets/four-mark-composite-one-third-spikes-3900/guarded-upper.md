@@ -1,0 +1,33 @@
+# Upper bounds on guarded four-mark atom and window masses
+
+December 19, 2026 UTC. Independently internally audited. Let \(\mathcal H\) be the union of curves admitting a short direction to which the exact same-sign guard theorem [3874](https://github.com/blakestone-x/math/blob/a5ec6c48f6be15a2398d776e29dab7c5b23a0198/Additive-Sumsets/exact-same-sign-and-moving-local-generator-atoms-3874/theorem.md) or the exact negative-level opposite-sign guard theorem [3867](https://github.com/blakestone-x/math/blob/f3de5ff877c0b928230ce69a58b9db3e55033986/Additive-Sumsets/exact-plateau-generator-unit-window-3867/theorem.md) applies, including weight reflection. Thus “guarded” here does not silently include axes or opposite directions of nonnegative signed level. For every \(\varepsilon>0\), every sufficiently large fixed absolute threshold \(T\), and \(1\le H\le T/2\),
+\[
+ \Pr(T<G_b\le T+H,\mathcal H)
+ \ll_\varepsilon b^\varepsilon\!\left((H+1)T^{-2}+(bT)^{-1/2}\right).
+\]
+In particular the [two-prime spike lower bound](theorem.md) \((bT)^{-1/2}\) is sharp in power among guarded atoms at \(T\asymp b^\theta\), \(1/3<\theta<1\). This bound does not account for unguarded curves and does not prove a relative local limit at small powers.
+
+Write \(X=b/T\), and let \(A,B\) be the positive absolute primitive direction coordinates, \(g\) its exact residue order modulo \(b\). One has \(g\mid b\). The reflection \((p,q)\mapsto(b-q,b-p)\) preserves all fiber component counts and swaps absolute direction coordinates (and permits reorienting a vector's sign), so assume \(A\ge B\). We overcount directions and can charge their union by a sum.
+
+For the opposite sign theorem the formula differs by an absolute constant from \(b/(g^2 A B)\). Thus the integer product \(P=A B\) lies in an interval of length \(O(b(H+1)/(g^2 T^2))\) and satisfies \(g^2P\ll X\). Each product has at most \(\tau(P)\ll_\varepsilon b^\varepsilon\) factorizations, with allowance for a bounded number of reflections. For a fixed direction, the levels \(h=g(Ap-Bq)/b\) are integers with \(-gB<h<0\). On each level \(p\) lies in one residue class modulo \(B\), so at most \(O(b/B+1)\) pairs occur regardless of their phase or primitive conditions. There are fewer than \(gB\) levels and \(B\ll b\), giving \(O(gb)\) pairs. Dividing by \(\gg b^2\), the number of primitive sorted degree choices, and summing over divisors \(g\le C\sqrt X\) bounds this contribution by
+\[
+ \frac{C_\varepsilon b^\varepsilon}{b}
+ \sum_{g\mid b,\ g\le C\sqrt X}
+   g\left(1+\frac{b(H+1)}{g^2 T^2}\right)
+ \ll_\varepsilon b^{2\varepsilon}
+       \left((bT)^{-1/2}+(H+1)T^{-2}\right).
+\]
+The reason one phase bucket can have multiplicity comparable to \(g b\) is exemplified by the exact two-prime construction, not an assumption about phase equidistribution in this estimate.
+
+For a same-sign direction \(g(A,B)\) use integer \(h=g(Ax+By)\), \(e=g(A+B)-h\). The difference of the central roots in 3874 is \(L=b(y-x)/(he)\). The exact count \(G_b=\lceil r_0\rceil-\lfloor r_3\rfloor+2\) lies within four of \(L\), whether the roots are integers or not. On a fixed \(h\)-line the solutions move by \((p,q)\mapsto(p+B,q-A)\), up to reversing direction. Consequently \(L\) moves by \(-(A+B)/(h e)\); no need to fix phase classes, since the **real** length differs from the exact answer by a bounded absolute constant uniformly across all those classes. In particular at most \(O(1+(H+1)h e/(A+B))\) lattice pairs on the level can have \(T<G_b\le T+H\). Since \(h,e\ge1\) and \(he/(A+B)\le g\min(h,e)\), this is at most \(O((H+1)g h)\).
+
+There are two useful constraints from \(L\gg T\). First \(e\ge gA(1-x)\ge gA(y-x)\), giving \(h\ll X/(gA)\). Second \(he=g^2(Ax+By)(A(1-x)+B(1-y))\ge g^2AB(y-x)\), since the mixed factor \(x(1-y)+y(1-x)\) exceeds \(y-x\). Thus \(A B\ll X/g^2\). Setting \(X_g=X/g^2\), the \(h\)-range lies strictly between \(0\) and \(g(A+B)\) and below \(CgX_g/A\). Sum the per-level bound over \(h\) to get \(O((H+1)g^3\min(A,X_g/A)^2)\) pairs per direction. Include only \(X_g\gg1\) and sum over directions: for \(A\le\sqrt{X_g}\) there are at most \(A\) choices of \(B\), giving \(O(X_g^2)\) after summing \(A^3\). For \(A>\sqrt{X_g}\) there are at most \(C X_g/A\) choices, giving \(O(X_g^3\sum_{A>\sqrt{X_g}} A^{-3})=O(X_g^2)\), with fixed rounding constants. The total same-sign count is \(O((H+1)X^2\sum_{g\mid b}1/g)\). Divide by the population and use \(\tau(b)=b^{o(1)}\). Renaming \(\varepsilon\) completes the assertion.
+
+### Guarded maximum spikes at prime degrees
+
+At prime \(b\) the guard forces \(g=1\), since a direction of order \(b\) cannot have squared length \(O(b)\). For fixed \(\theta\in[1/2,1)\), put \(\mathscr L_b=\log b/\log\log b\). For atoms \(N\asymp b^\theta\), \(H=1\) leaves only \(O(1)\) candidate products in the opposite-sign analysis. [Wigert's maximal divisor bound, in Nicolas–Robin's primary paper](https://doi.org/10.4153/CMB-1983-078-5) gives
+\[
+ \Pr(G_b=N,\mathcal H)
+ \le b^{-1}\exp\!\left(((1-\theta)\log 2+o(1))\mathscr L_b\right),
+\]
+where the same-sign \(O(N^{-2})\) fits this scale. The coefficient \((1-\theta)\log 2\) is attained along prime degrees by grouping balanced factorizations: partition \([10m(\log m)^2,20m(\log m)^2]\) into \(k=\lfloor\log m\rfloor\) consecutive bins of multiplicative ratio \(2^{1/k}\). By the prime number theorem one bin contains \(2m\) primes for large \(m\). Order the selected primes and partition into blocks of \(2k\), with even remainder. Put \(k\) primes of each full block in one factor and the other \(k\) in the other; split the remainder equally. If \(P\) is the total product, the number of unordered choices is \(2^{2m-o(m)}\). The ratio of either factor to the other is at most the product of the within-block endpoint ratios to the power \(k\), which is at most \(2\) by interlacing and the bin width. Choose prime \(b\) by Bertrand near \(P^{1/(1-\theta)}\). The [3885 rectangle construction](https://github.com/blakestone-x/math/blob/8cc208becfa7681548085cc03eef77c763344a75/Additive-Sumsets/four-mark-sub-square-root-atom-spikes-3885/theorem.md) now gives \(\gg b\) distinct guarded pairs per factorization; different directions give disjoint families since their determinant is \(O(P)<b\). Their labels belong to two adjacent integers and concentrate at one \(N\sim b/P\asymp b^\theta\) by pigeonhole. Since \(\log P=(2+o(1))m\log m\) and \(m\log m\sim(1-\theta)\log b/2\), the achieved lower probability is \(b^{-1}\exp(((1-\theta)\log2-o(1))\mathscr L_b)\). This is a sharp guarded maximum only at and above the square-root scale; below it the product interval contains potentially many nearby integers, and the same argument does not match the upper bound.
