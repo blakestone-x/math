@@ -1,9 +1,9 @@
 # Five-mark one-command offline replay
 
-Place `replay.cjs` and `check-even-construction.cjs` in the same new directory directly under `Additive-Sumsets/`, alongside the older batch directories in a complete repository checkout. The even-parameter checker in this packet is 3,241 bytes (Git blob 459ea6b47ad34e22ce1c0d6da5f362bd5e989a7d). Earlier scripts are pinned by their canonical Git blob IDs at main commit 5a5d0b91ee244b7533ee7797d19ac62568342c19. Do not normalize line endings. Node reads direct filesystem files, and no package installation, Git command, or network is used during replay.
+Use a complete repository checkout and keep the driver and its three local checkers in the packet directory under `Additive-Sumsets/`. The even-parameter checker in this packet is 3,241 bytes (Git blob 459ea6b47ad34e22ce1c0d6da5f362bd5e989a7d). The shape proofs use their original pinned Git blob IDs; the later endpoint-orbit census and the coefficient checkers are pinned below. Do not normalize line endings. Node reads direct filesystem files, and no package installation, Git command, or network is used during replay.
 
-- Full replay: `node path/to/replay.cjs` (25 invocations).
-- Quick six diagnostics: `node path/to/replay.cjs --quick`. Does not certify all shape cases.
+- Full replay: `node path/to/replay.cjs` (28 invocations).
+- Quick nine diagnostics: `node path/to/replay.cjs --quick`. Does not certify all shape cases.
 - File/command list: `node path/to/replay.cjs --list`.
 
 The driver verifies the exact source bytes of every selected file before running any, then executes the published assertions without alteration, stops at first failure, and prints per-check status. Older shape/construction diagnostics are included for convenient review; full coverage uses all the exact anchor, strict endpoint, and interval checks.
@@ -35,3 +35,6 @@ The driver verifies the exact source bytes of every selected file before running
 | interval cover | `../five-mark-exact-diameter-3954/check-cover.cjs` | `524b20149145ad6046f06bfe95b7f270c30391b8` | quick and full |
 | original construction regression | `../five-mark-diameter-bounds-3827/check-five-marks.cjs` | `8648509a8f8ed6d02fb0716b136ca6540d1553e7` | quick and full |
 | even-parameter construction and first-collision regression | `check-even-construction.cjs` | `459ea6b47ad34e22ce1c0d6da5f362bd5e989a7d` | quick and full |
+| universal endpoint contact census | `../five-mark-full-critical-lattice-classification-3959/check.cjs` | `b5cc5d8f36925b41c59916decc0acfbb80ebc10a` | quick and full |
+| edge coefficient chart and angular geometry | `check-edge-geometry.cjs` | `2e92411e506521252f3b7fb13f6e4375946a0841` | quick and full |
+| edge coefficient rigorous scalar enclosure | `check-edge-scalar.cjs` | `e188489939109f9d8204c71c84571dfb1eebb316` | quick and full |

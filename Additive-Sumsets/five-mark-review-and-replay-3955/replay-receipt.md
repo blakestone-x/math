@@ -1,0 +1,3 @@
+# Revision 2 replay receipt
+
+December 19, 2026. The complete pinned-byte offline replay passed **28/28** in 787.1 seconds on Node v24.24.0. Quick mode passed 9/9; a separately altered copy of the scalar checker was rejected before any checks began. The additional exact census reproduced all seven endpoint-contact rows and all six critical lattices. The geometry and outward arithmetic checks certified `0.158820398291 <= C <= 0.158820398292`. The [separate eventual optimum checkers](../five-mark-eventual-optimum-3969/theorem.md#reproduction-and-status) were also replayed internally; they are not counted in the 28-step driver. The seven-page PDF was rendered and visually checked, with SHA-256 `24e0b576b4414684e5e786e66fc93f9cbf1108769bd051283f129030c8afa1da`.

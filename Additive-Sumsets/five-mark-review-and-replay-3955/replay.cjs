@@ -33,7 +33,10 @@ const jobs = [
   ["widened local-window check","../five-mark-exact-diameter-3954/check-local.cjs","d4c6086f4595febe997811319a2977d354941b5a",true],
   ["interval cover","../five-mark-exact-diameter-3954/check-cover.cjs","524b20149145ad6046f06bfe95b7f270c30391b8",true],
   ["original construction regression","../five-mark-diameter-bounds-3827/check-five-marks.cjs","8648509a8f8ed6d02fb0716b136ca6540d1553e7",true],
-  ["even-parameter construction and first-collision regression","check-even-construction.cjs","459ea6b47ad34e22ce1c0d6da5f362bd5e989a7d",true]
+  ["even-parameter construction and first-collision regression","check-even-construction.cjs","459ea6b47ad34e22ce1c0d6da5f362bd5e989a7d",true],
+  ["universal endpoint contact census","../five-mark-full-critical-lattice-classification-3959/check.cjs","b5cc5d8f36925b41c59916decc0acfbb80ebc10a",true],
+  ["edge coefficient chart and solid-angle geometry","check-edge-geometry.cjs","2e92411e506521252f3b7fb13f6e4375946a0841",true],
+  ["edge coefficient rigorous scalar enclosure","check-edge-scalar.cjs","e188489939109f9d8204c71c84571dfb1eebb316",true]
 ];
 const args = process.argv.slice(2);
 const usage = 'Usage: node replay.cjs [--quick | --list | --help]';
