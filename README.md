@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Global power at temperatures 2 and 1](science/quantum-transport/2026-12-19-support/README.md) is characterized by two stationary systems. The proposed reciprocal suprema are 36.43985% above direct power at matched heat and 38.62696% above it with unrestricted heat. Both have unique limiting voltages.
+
 [The two-probe crossover](science/quantum-transport/2026-12-19-crossover/README.md) quantifies how increasing channel counts changes near-Carnot power from quadratic to linear. At a fixed positive product of mode count and efficiency deficit, two nested windows beat a shared switch at second order.
 
 [Resonance locations and filter order](science/quantum-transport/2026-12-19-locations/README.md) have a ten-step allocation rule near the matched-heat local maximum. Reaching the optimal order of total degree requires logarithmically many distinct pole locations.

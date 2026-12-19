@@ -207,3 +207,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 48. Joint limit with two probes and growing channel counts
 
 [The two-probe crossover](2026-12-19-crossover/README.md) gives the first two terms along every joint approach to Carnot with diverging channel count. At unit product and temperatures 2 and 1 the nested correction is 0.868709 versus 0.235611 for a shared switch. Both diagnostic transcripts matched, including the approach to the high-channel asymptotic penalty. Bias escape and smoothness at vanishing product are the principal review points. Next distinguish mode count from rational filter complexity.
+
+## 49. Exact global characterizations at two heat budgets
+
+[The stationary systems](2026-12-19-support/README.md) enclose the matched and unrestricted power suprema within intervals of width 1e−11. A single direct interval and the limiting voltages follow from price convexity, verified voltage curvature and exterior exclusions. At average heat 1.066 a time-sharing example comes within 7.1e−9 of its global bound. During review the zero cold curvature term was changed to a rational zero to avoid type promotion. The six primary and six supplemental replays matched after the correction. The smallest final sign margin exceeds 1.25e−12. The main challenges for review are the analytic quadrature allowances and the limiting passage to exactly balanced finite systems.

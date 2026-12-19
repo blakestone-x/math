@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Global reciprocal power](science/quantum-transport/2026-12-19-support/README.md) | Proposed exact characterizations with computer-assisted bounds | 0.43162296413… at matched heat and 0.43854182825… with unrestricted heat. One direct band, unique limiting voltages and upper bounds including time sharing. |
 | [Growing mode counts near Carnot](science/quantum-transport/2026-12-19-crossover/README.md) | Proposed uniform two-term formula | Scalar optimum, nested energy intervals and inverse-square logarithmic approach to the two-probe limit. Two numerical replays include three temperature pairs. |
 | [Distinct resonance locations](science/quantum-transport/2026-12-19-locations/README.md) | Proposed two-sided order bounds | All budgets including growing counts, with simultaneous peak delay. Exact enumeration through 100 locations and 8,656 independent allocation tests. |
 | [Individually disturbed probe banks](science/quantum-transport/2026-12-19-probe-banks/README.md) | Conditional net power and local stability | Three rigorous checks include unequal mixers, pole errors, leaks and charges. Over 20.62% net with 2% suppression returning to input. All 2,502 simulated matrices independently reconstructed. |
