@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Sparse calibration and its limits](science/quantum-transport/2026-12-19-identify/README.md) | Proposed computer-assisted certificate and obstruction | 114 power readings, global probe uniqueness and a rational opposite-verdict example for any finite point grid. Synthetic tests only. |
 | [Equilibrium at optimal two-probe routing](science/quantum-transport/2026-12-19-stability/README.md) | Proposed computer-assisted theorem | Unique balanced state and global exponential return under stated storage assumptions. 503 boxes and four numerical starts. |
 | [Disconnected probe pairs](science/quantum-transport/2026-12-19-disconnected/README.md) | Proposed analytic limits | Sharp probe, mode and switching costs at the reciprocal heat cap. The chord check covers 2,027,025 intersections. |
 | [Two prescribed temperatures](science/quantum-transport/2026-12-19-pair/README.md) | Proposed sharp rate classification | One common temperature always leaves a gap. Two distinct temperatures suffice. Achieving loss ε needs order 1/ε or 1/ε³ one-mode probes according to a quadratic moment. |

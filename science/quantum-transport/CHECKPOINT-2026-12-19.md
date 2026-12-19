@@ -295,3 +295,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 70. Seven finite filters have unique equilibria under simultaneous errors
 
 [The stability extension](2026-12-19-stability/radial.md) covers all six designs in the three- to eight-pole study and the two-pole pair, including independent thermal links from zero to 0.05. The clean integer replay with undefined behavior checks reproduced all 5,117 accepted boxes. Global exponential return assumes instantaneous currents and bounded positive densities of states. Time-varying spectra remain outside the result.
+
+## 71. What a finite sweep can and cannot certify
+
+[The 19-frequency test](2026-12-19-identify/README.md) uses six power fractions at each setting and a separately established determinant degree cap of six. The centered band budgets are 25 and 75 ppm of incident power. One row loses at its own heat. The other exceeds 4.3% net gain after specified charges. Higher-order networks can match even the full complex matrices at every point of any finite grid and reverse the verdict. Review caught a subdivision error before publication. The repaired checker verified all 19 basis terms, 320 intervals and 889 panels per reference. Four replay logs matched and all 456 single-reading challenges abstained. No calibration accuracy or hardware order bound has been demonstrated.
