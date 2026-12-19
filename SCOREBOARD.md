@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [One-ppm delay optimum](science/quantum-transport/2026-12-19-lag-minimum/README.md) | Proposed local certificate | The normalized peak drops from 1635.638 to 1630.220. The global minimum is open. |
 | [Resonance cost at finite heat](science/quantum-transport/2026-12-19-heat-cost/README.md) | Proposed simultaneous limits | A change of both contacts costs four single-swap changes. Eight jumps give the sharp coefficient 7/(2π²), with peak delay of inverse loss order. |
 | [Energy calibration limits](science/quantum-transport/2026-12-19-resolution/README.md) | Proposed robust switch law | Fixed noise shape and a uniform guarantee over centered laws give different thresholds. A specified screen at deficit 0.001 needs 412–415 million samples. |
 | [Directional probes without links](science/quantum-transport/2026-12-19-directional-bound/README.md) | Proposed computer-assisted bounds | Universal bracket 2.13098631 to 3.5 times direct. At temperature ratio two the upper bound is below three even with growing probe counts. |

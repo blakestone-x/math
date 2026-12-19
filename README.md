@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[A local delay minimum](science/quantum-transport/2026-12-19-lag-minimum/README.md) at exactly one part per million of lost switch power uses the minimum 42 determinant poles. The normalized peak lies between 1630.21974336114085 and 1630.21974336114087.
+
 [The resonance cost of matched heat](science/quantum-transport/2026-12-19-heat-cost/README.md) · At the two-probe local maximum, the proposed minimum determinant count scales as 7 log²(1/loss) divided by 2π². The same construction achieves inverse-linear peak delay.
 
 [Rare calibration excursions](science/quantum-transport/2026-12-19-resolution/README.md) can erase a switch’s predicted gain. At a scaled RMS tolerance of 0.50 and temperatures 2 and 1, the proposed worst-case coefficient beats direct by 5% at six determinant poles and falls below direct at four.
