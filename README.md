@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Sparse rational networks](science/quantum-transport/2026-12-19-sparse/README.md) have sharp simultaneous limits on probe count, mode count, internal links and neighbors. In the single-mode model, omitting triangles and squares limits active components to six probes in total.
+
 [Four integrated power readings](science/quantum-transport/2026-12-19-integral/README.md) suffice to certify a net gain over the direct engine in the fixed reciprocal model, without a degree bound. A finite filter passes a 12-reading variant with absolute errors of 0.001. Includes stepped illumination profiles and synthetic data.
 
 [Directional routing at fixed heat](science/quantum-transport/2026-12-19-directional-heat/README.md) gives over 1.0539% more power than the best reciprocal engine with two probes and a single mode at every terminal. The advantage disappears from the leading near-Carnot coefficient.

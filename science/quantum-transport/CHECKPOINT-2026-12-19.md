@@ -315,3 +315,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 75. Four integrated observations replace a pole-count assumption
 
 [Power integrals](2026-12-19-integral/README.md) close a loophole in finite point measurements. The single-profile test passes at a missed fraction of .00113. Three profiles permit .0023 apiece, with a net gain floor above 1.11% at the reference heat cap. This requires a fixed reciprocal law and the stated thermal and cold-bus model. Verification regenerated 2,560 profile cells and all four calculation logs. Both synthetic CSV files reproduced and passed above 3.92%. Increasing the uncertainty gave two inconclusive verdicts. No device has been measured.
+
+## 76. Sharp simultaneous connection costs
+
+[Eight arguments on sparse rational scattering](2026-12-19-sparse/README.md) show where approximating ideal rings or forests changes the graph. A disjoint-word count forces order N log N links for inverse-square loss in the single-mode model. Two levels of contact resolution suffice when modes may share states. The graph counts structural amplitudes. No lower detection floor, order or delay budget is imposed. Checks include 97,336 integer budget choices, 4,608 exact transfers, and finite grid, tree and grouped unitary tests.
