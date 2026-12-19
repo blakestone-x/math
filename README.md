@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Rare calibration excursions](science/quantum-transport/2026-12-19-resolution/README.md) can erase a switch’s predicted gain. At a scaled RMS tolerance of 0.50 and temperatures 2 and 1, the proposed worst-case coefficient beats direct by 5% at six determinant poles and falls below direct at four.
+
 [A link beats directionality](science/quantum-transport/2026-12-19-directional-bound/README.md) · Through temperature ratio two, any finite number of unlinked directional probes yields at most 2.94 times the direct near-Carnot coefficient. Two linked reciprocal probes yield three.
 
 [Strict local optimum at matched heat](science/quantum-transport/2026-12-19-local/README.md) · With two floating probes, the proposed local maximum gives 17.08064625% more ideal power than one direct channel at the same hot heat. The global question remains open.
