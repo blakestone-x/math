@@ -30,3 +30,7 @@ For fixed Y, upper-bound the first two independent Gaussian events at width targ
 The calculations do not bound the full random-weight law: small t together with multiple collapsing gaps can yield both larger near-anchor clusters and highly anisotropic projective column minors. Constants in the moderate-t comparison are not asserted uniform as τ→0. Do not elevate this to an unrestricted cutoff without new proof. No novelty, priority, or external audit claim.
 
 An independent internal reconstruction checked the complementary Plücker identities, disjoint gap integrals and conditional shape domination in both protected-hit cases. No claim concerns the simultaneous small-scale multi-gap collapse.
+
+## Relation to the existing six-mark result
+
+[Batch 3929](../six-mark-sharp-joint-haar-moments-3929/theorem.md) already proves the full joint cutoff of two for six marks. This batch supplies a quantitative tail bound on the specified sectors, not the first resolution of that cutoff. The simultaneous small-scale multi-gap case is a limitation of these quantitative estimates, not an open question about finiteness of the six-mark limiting moments below two.
