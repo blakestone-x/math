@@ -1,0 +1,3 @@
+# Internal cold audit
+
+An independent worker reconstructed the M-matrix subset reductions, both-cost minimum and unique stable representatives, socle permutation vectors, chain-resolution minimality, endpoint regular-sequence base change and fixed-degree joint equidistribution. The root checked the free-module alternative, graph identification and finite fixtures at degrees 190 and 219. A generic strict-sign chart can avoid all permutation-degree equality hyperplanes; this only gives positive lower frequency, not a classification or an exact limiting density. The resolution and Stirling vector are expressly credited to Postnikov–Shapiro in the parking-ideal setting. No external referee review.
