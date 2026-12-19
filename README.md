@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Geometry of the best rational windows](science/quantum-transport/2026-12-19-geometry/README.md) locates every resonance by an elliptic integral and predicts the narrowest half-width. Integer arithmetic encloses all 209 scalar poles at orders 2–20 within radii of 10⁻¹⁵.
+
 [When time sharing improves power](science/quantum-transport/2026-12-19-direct/README.md) gives a proposed global uniqueness proof for direct elastic engines and isolates a variation constraint under which two settings beat every fixed voltage. Includes a 0.73306% certified example before switching costs.
 
 [Three nominal resonances under simultaneous errors](science/quantum-transport/2026-12-19-loss/README.md) give over 1.18% modeled net gain under the direct heat cap. A two-output RF test rejects a certified adverse example under stated measurement errors.

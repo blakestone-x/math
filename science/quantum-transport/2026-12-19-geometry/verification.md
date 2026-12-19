@@ -1,0 +1,17 @@
+# Finite certificates and numerical checks
+
+The [polynomial certificate](../2026-12-19-cubic/verification.md) verifies the existence of exact polynomial solutions within coefficient boxes for $2\le n\le20$. The comparison result there identifies them with the optimal normalized profiles. Here `disk_check.py` reruns that certificate before deriving new conclusions from its real-root intervals and spectral-factor coefficient bounds. This calculation uses integer and rational arithmetic, independently of the elliptic analysis.
+
+The root brackets have radius $10^{-8}$. Direct endpoint comparisons after multiplication give reciprocal interlacing. Evaluation with coefficient uncertainties gives $P(1)>Q(1)>0$. Each row of `pole_centers.json` lists centers $(x+iy)/Z$, using integers and $Z=10^{30}$. Only the nonnegative real sides of the upper roots are listed. Reflect those with positive real part across the imaginary axis. Around each center take radius $R/Z$ with $R=10^{15}$. These disks are pairwise disjoint, strictly inside the unit circle and above the real axis, as verified by integer comparisons. There are exactly $n$ disks at order $n$ after reflection.
+
+Take $S_0=10^{82}$ and $T_0=10^{46}$. The certificate bounds the errors of the $n$ nonleading coefficients of $\Delta^\#$ by $T_0/S_0$. Each of those coefficients has fixed real or imaginary parity. For each listed center expand
+$$
+ S_0 Z^n\Delta^\#((x+iy+R u)/Z)
+$$
+at the nominal coefficients as a polynomial in $u$, using Gaussian integers. The error everywhere on $|u|=1$ is at most $n T_0 Z^n$ since the original argument has modulus less than one. The maximum of the absolute real and imaginary parts of the nominal linear coefficient exceeds this error plus the sum of absolute real and imaginary parts of all other coefficients. Thus the linear term dominates on the circle. Rouché's theorem proves there is exactly one root in the disk, necessarily simple. Reflection then certifies all the disks. A final check finds an enclosing rational radius $r<1$ greater than the largest positive $P$ root for which $P(r)<Q(r)$ throughout the coefficient box. The unique positive crossing therefore lies above $r$.
+
+The center generator uses Newton iteration initialized by the large-index asymptotic formula, even for small indices. Its convergence is unnecessary for the certificate once the centers are available. The floating diagnostics in `roots_check.py`, `poles_check.py` and `geometry.py` test the asymptotic errors and the complex integral targets. These do not prove any assertion at unbounded orders.
+
+## Standard inputs
+
+The elliptic conventions follow the [preceding sources](../2026-12-19-elliptic/references.md). In particular the complete-integral logarithmic expansion and its differentiated form use [NIST DLMF §19.12](https://dlmf.nist.gov/19.12). The dilogarithm uses its principal branch and derivative $-\log(1-z)/z$ as in [DLMF §25.12](https://dlmf.nist.gov/25.12). For the elementary genus-one Abel map fact used here, a nonzero holomorphic differential on a compact curve of genus one has no zeros. Integration modulo its two periods therefore gives a local biholomorphism onto the period torus. Compactness gives a covering, and the image on fundamental groups is the whole period lattice by its definition. This is a one-sheeted covering, proving injectivity. The smooth compact double cover in the argument has four simple branch values, hence genus one by Riemann–Hurwitz.
