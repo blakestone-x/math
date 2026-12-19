@@ -263,3 +263,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 62. Which two temperatures should the probes share?
 
 [The two-temperature law](2026-12-19-pair/README.md) identifies the zero set of a quadratic moment and its effect on the joint cost of probes, modes and links. Rational enclosures give opposite moment signs at inverse temperatures (0.57, 0.755) and (0.57, 0.80), proving a unique tuning between them. At a tuned pair, loss of order 1/N² with N probes takes order N³ modes with unrestricted links or N⁴ with order N links. At any fixed untuned pair it takes exponentially many modes. The estimates need not be uniform as the temperatures approach a zero.
+
+## 63. When a transmission window becomes a step
+
+[The moving-cap law](2026-12-19-moving-edge/README.md) tracks determinant degree and peak delay at fixed interior heat caps, maximum power and intermediate joint limits for a direct elastic engine. With one resonance location the loss orders at fixed interior heat and at maximum power are d⁻² and (log d)⁴/d⁴. Exact allocation tests covered 3,300 cases. Five high-precision prices test the limiting tail estimates. The analytic interpolation between regimes still needs independent scrutiny.
