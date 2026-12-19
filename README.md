@@ -86,7 +86,7 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 [Full research scoreboard](SCOREBOARD.md) · [Research plan](RESEARCH_PLAN.md)
 
-**Catch-Up:** [Exact outcomes and optimal openings for every Fibonacci/dominant-jump pattern](Catch-Up/fibonacci-dominating-complete-outcomes-4004/theorem.md). A draw occurs exactly at lengths divisible by three with no dominant jump ending a triple. Otherwise there is a unique winning opening. The [order-cell theorem](Catch-Up/fibonacci-and-dominating-order-cells-3996/theorem.md) explains the transfer over seed and jump sizes. The consecutive-integer conjecture remains open.
+**Catch-Up:** [Exact outcomes and optimal openings for every Fibonacci/dominant-jump pattern](Catch-Up/fibonacci-dominating-complete-outcomes-4004/theorem.md). A draw occurs exactly at lengths divisible by three with no dominant jump ending a triple. Otherwise there is a unique winning opening. The [order-cell theorem](Catch-Up/fibonacci-and-dominating-order-cells-3996/theorem.md) explains the transfer over seed and jump sizes. For dense odd boards, the [sharp width criterion](Catch-Up/sharp-width-winning-opening-4007/theorem.md) gives a unique winning opener at a linear translation; the [majority criterion](Catch-Up/odd-majority-minimax-4006/theorem.md) also gives an exact scoring recursion. The consecutive-integer conjecture remains open.
 
 ## Research archive by date
 
