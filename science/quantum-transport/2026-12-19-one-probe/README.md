@@ -31,3 +31,5 @@ python3 pair.py > /tmp/independent-pair.json
 The [recorded examples](pair.json) use 70-digit arithmetic. For the widest example, at temperatures 2 and 1 the power is 0.03369 and efficiency 0.4548. That power is about 22.9% above an analytic upper bound on direct power at that efficiency. The comparison holds external modes fixed. A second reservoir requires extra hardware.
 
 The [source comparison](one-probe.md) discusses Whitney (2015), Sec. XV, Eq. (76), which uses the larger lead count. The strict gain with unequal counts here is over the smaller direct bottleneck. The finite-gap optimal power with unequal leads remains open. AI-assisted research for independent review.
+
+**Scope of the two-channel bound.** [A directional loop through both leads](../2026-12-19-directed-cycles/README.md) with four independent one-mode probes exceeds the reciprocal bound. The one-probe statement still holds for directional scattering.

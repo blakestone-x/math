@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Directed four-cycle](science/quantum-transport/2026-12-19-directed-cycles/README.md) · Even with no links between probes, four independent one-mode probes can exceed the reciprocal power coefficient by 4.39% near Carnot. Proposed counterexample with exact limiting moments.
+
 [A seventeen-pole engine](science/quantum-transport/2026-12-19-few-poles/README.md) clears 12% net gain at the best direct engine’s heat cap with bounded attenuation. The separate pole and phase model gives over 14%. Includes a simulated four-port reference generator and a pointwise screening tool.
 
 [Directional power ceiling](science/quantum-transport/2026-12-19-directional/README.md). Reaching 0.6999 now requires at least 10,650 floating reservoirs and 14,080 suffice. Two proofs narrow the asymptotic inverse-gap constant to within about 1.8% if it exists.

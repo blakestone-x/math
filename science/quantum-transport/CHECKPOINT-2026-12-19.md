@@ -63,3 +63,7 @@ An independent derivation checked the dual constants, contact identities, limiti
 ## 14. A strict return-band advantage at finite heat
 
 [Exact lower and upper certificates](2026-12-19-return-band/README.md) separate a two-cut design from all ordered single cuts at fixed states. Power 0.370380718954 beats the single-cut ceiling 0.37036542. The unrestricted ceiling is 0.37038140. Checked all ten patterns, both tails and all 32 vertices plus an interpolation allowance excluding 20% gain on a 1% parameter box. Adaptive quadrature reproduced the witness and dual. The high-energy return band yields a small improvement and requires near-perfect contact probabilities. The global state search remains open.
+
+## 15. The independent-probe ceiling needs reciprocity
+
+[A four-cycle through both leads](2026-12-19-directed-cycles/README.md) beats the coefficient 2 without any transmission between probes. The rational witness exceeds 2.07856867. A family with four probes exceeds 2.08789 and the supremum over finite counts exceeds 2.12729953. Checked the signs and both moments using exact fractions, independently reviewed the ordered limits, and simulated at three scales with 75 digits. Absolute power vanishes in the limit. The sharp directional ceiling remains open.
