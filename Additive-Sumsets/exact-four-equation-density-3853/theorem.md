@@ -1,6 +1,6 @@
 # Exact four- and five-equation densities and the median for projective monomial curves
 
-December 19, 2026 UTC. Independently cold-audited. Let \(G_b\) be the number of minimal ideal generators of the projective monomial curve with exponents \(0<p<q<b\), uniformly chosen subject to \(\gcd(p,q,b)=1\), as in [the fixed-degree Betti law](../fixed-degree-monomial-curve-betti-law-3835/theorem.md). For every sequence of integer degrees tending to infinity and every coefficient field,
+December 19, 2026 UTC. Independently cold-audited. Let \(G_b\) be the number of minimal ideal generators of the projective monomial curve with exponents \(0<p<q<b\), uniformly chosen subject to \(\gcd(p,q,b)=1\), as in [the fixed-degree Betti law](../fixed-degree-monomial-curve-betti-law-3835/review.md). For every sequence of integer degrees tending to infinity and every coefficient field,
 \[
  \lim_{b\to\infty}\Pr(G_b=4)=\frac{\log 2-1/2}{\zeta(2)}
        =0.1174194057\ldots .
