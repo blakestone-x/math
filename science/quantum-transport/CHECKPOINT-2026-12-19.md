@@ -251,3 +251,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 59. Temperature is a resource in the ring comparison
 
 [The joint bounds](2026-12-19-thermal/README.md) require temperature of order N³ to reach inverse-square loss with order N internal connections. They also cover arbitrary link counts and give a separate law with a total mode budget. The rational replay verified the eight finite derivative bounds. The rank argument for correcting currents and the joint limit in temperature and link count are analytic. A useful next test is how much remains possible with a single neighbor per probe.
+
+## 60. Closing the global two-probe gap
+
+[The proposed global theorem](2026-12-19-two-probe-optimum/README.md) replaces the earlier ceiling of 0.37530 by the stationary value 0.37038077406153094… at the direct maximum-power heat. Equality and the positive cap agree. All 240 outer bias panels, 60,596 priced boxes, 1,357 local referrals and 1,939,072 vertex tests passed. Removing pruning and doubling three error allowances still excludes power of 0.370380761 outside the local cube. The maximum is unique up to the stated symmetries and phases. This makes the earlier local degree and delay asymptotics global. The most important independent test is the signed curvature estimate and the integer arithmetic ledger, followed by continuation in the heat cap.

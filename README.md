@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[The global two-probe maximum at matched heat](science/quantum-transport/2026-12-19-two-probe-optimum/README.md) is 0.37038077406153 for temperatures 2 and 1, one mode per terminal. The proposed proof fixes the unique ideal routing up to symmetries and extends the pole and delay bounds to every approaching sequence.
+
 [Temperature and wiring limits](science/quantum-transport/2026-12-19-thermal/README.md) quantify the cost of keeping probe temperatures between the leads. For one mode per probe, a linear link budget permits inverse-square-root loss. A quadratic link budget permits inverse-linear loss.
 
 [Four probes remove an exponential channel requirement](science/quantum-transport/2026-12-19-small-heat/README.md) near the unrestricted small-heat frontier. At heat q, getting within order q⁴ in power costs exponentially many modes with two or three probes. Four need order q⁻⁵.
