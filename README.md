@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Global stability of the optimal two-probe engine](science/quantum-transport/2026-12-19-stability/README.md) · The fixed design admits exactly one equilibrium. An instantaneous reservoir model returns there from every positive-temperature start.
+
 [Disconnected probe pairs](science/quantum-transport/2026-12-19-disconnected/README.md) can approach the full 36.44% matched-heat advantage. Each probe needs just one internal partner and one lead. A sharp band cost separates unitary devices from fractional routing.
 
 [Choosing two probe temperatures](science/quantum-transport/2026-12-19-pair/README.md) can change the channel cost of approaching the reciprocal limit from exponential to polynomial. A quadratic moment of the ideal contact currents distinguishes the rates.

@@ -283,3 +283,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 67. Distinct state exclusions
 
 [At most two, three or four distinct states](2026-12-19-four-states/README.md) give power below 0.43154, 0.43162 and 0.431622 respectively at the direct heat or cap. Repetition and arbitrary finite mode counts are allowed. Both exact comparison programs reproduced their logs from a clean tree. The four-state test uses a mixed-label covering argument. Sharp finite-state bounds remain open.
+
+## 68. Global return to the optimal two-probe state
+
+[Uniqueness](2026-12-19-stability/README.md) requires no storage assumption once the bias and ideal routing are frozen. With bounded positive densities of states on the whole line and instantaneous currents, a relative entropy decays at rate at least 10⁻⁶/M for upper density bound M. The exact check passed 503 boxes. Four startup traces reproduced with maximum quadrature discrepancy below 4 × 10⁻¹³. Finite-band storage and delays remain outside the proof.

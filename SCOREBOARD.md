@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Equilibrium at optimal two-probe routing](science/quantum-transport/2026-12-19-stability/README.md) | Proposed computer-assisted theorem | Unique balanced state and global exponential return under stated storage assumptions. 503 boxes and four numerical starts. |
 | [Disconnected probe pairs](science/quantum-transport/2026-12-19-disconnected/README.md) | Proposed analytic limits | Sharp probe, mode and switching costs at the reciprocal heat cap. The chord check covers 2,027,025 intersections. |
 | [Two prescribed temperatures](science/quantum-transport/2026-12-19-pair/README.md) | Proposed sharp rate classification | One common temperature always leaves a gap. Two distinct temperatures suffice. Achieving loss ε needs order 1/ε or 1/ε³ one-mode probes according to a quadratic moment. |
 | [Absorption and electrical accounting](science/quantum-transport/2026-12-19-absorption/README.md) | Exact counterexample and computer-assisted designs | At 0.5% missing power, cold absorption changes 0.33871 to 0.31499, below direct power. Four additional cold modes included on both sides. Three and two damped resonances retain over 2.06% and 0.51% net gain in a separate model. |
