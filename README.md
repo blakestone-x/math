@@ -2,7 +2,7 @@
 
 ## Start here: strongest results
 
-**Five marks with distinct sums:** [The equatorial-axis minimum](Additive-Sumsets/five-mark-equatorial-axis-minimum-3886/theorem.md) is exactly \(7/25\), with a classification of equality and qualitative neighborhood control. [The exact vertical-pole minimum](Additive-Sumsets/five-mark-sharp-vertical-axis-minimum-3890/theorem.md) is \(39/128\). The unrestricted optimum remains open.
+**Five marks with distinct sums:** [The equatorial-axis minimum](Additive-Sumsets/five-mark-equatorial-axis-minimum-3886/theorem.md) is exactly \(7/25\), with a classification of equality and qualitative neighborhood control. [The exact vertical-pole minimum](Additive-Sumsets/five-mark-sharp-vertical-axis-minimum-3890/theorem.md) is \(39/128\). [Coarse projected-height layers](Additive-Sumsets/five-mark-coarse-projected-height-exclusion-3895/theorem.md) are excluded at the candidate optimum without assuming an axial contact. The unrestricted optimum remains open.
 
 **Growing permutation-grid decorations:** [Arbitrarily many interleaved pin levels](Derangement-limits/growing-interleaved-weak-grid-anchors-3892/theorem.md) have exponentially accurate weak-cut counts in an explicit family, even as the number of pins grows with the permutation. [Uniform counts and a critical transition](Derangement-limits/growing-grid-pin-menus-and-critical-tilt-3879/theorem.md) give sharp distinct counts even for rare, growing hidden blocks and show how a single logarithmic critical hidden word changes the limiting anchor locations. [Several critical menus](Derangement-limits/ordered-critical-grid-pin-menus-3884/theorem.md) give an explicit joint tilt determined by pattern-cluster rates.
 
