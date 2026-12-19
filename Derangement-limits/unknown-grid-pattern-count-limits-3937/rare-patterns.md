@@ -1,0 +1,48 @@
+# Sharp growth powers for higher-descent patterns in unknown bounded-template grids
+
+December 19, 2026 UTC. Independently internally audited. Use the bounded unknown template model of [3930](https://github.com/blakestone-x/math/blob/c4326d4bfdff85fc569c2aef989743a3cf7ac636/Derangement-limits/unknown-bounded-grid-templates-3930/theorem.md); use the prefix coupling and Markov martingale proof of [3932](https://github.com/blakestone-x/math/blob/c59520e744f3a7eb47657596b6687422957d8a4f/Derangement-limits/unknown-grid-stage-brownian-profiles-3932/theorem.md). The canonical normalized grammar is \(L=\mathcal W^*\) over the finite token alphabet \(\mathcal A\), where the generator words in \(\mathcal W\) are the normalizations of allowed levels and the active one-token words \(A_1,\ldots,A_k\). Each token \(a\) has a width \(|a|\) and stage labels for its value offsets.
+
+For \(\pi\in S_r\), define integers \(D_\pi(v)\) for every token word \(v=(a_1,\dots,a_d)\), \(1\le d\le r\), as follows. Choose a nonempty subset of offsets in each token, with \(r\) offsets total. Order the chosen values lexicographically by (token index, offset), and rank them \(1,\ldots,r\) in that order. The permutation induced by the choices is obtained by displaying those ranks sorted first by stage and then by token index, and, in each common stage and token, in decreasing offset order. Let \(D_\pi(v)\) be the number of choices whose displayed ranks equal \(\pi\). Define \(d_\pi=\max\{d:D_\pi(v)>0\text{ for some }v\in\mathcal A^d\}\), with zero meaning that no such \(v\) exists.
+
+If \(d_\pi=0\) the pattern never occurs. Otherwise, for positive constants \(\nu_a\) specified below,
+\[
+ \frac{C_{\pi,n}}{n^{d_\pi}}\longrightarrow
+ c_\pi=\frac1{d_\pi!}\sum_{v\in\mathcal A^{d_\pi}}D_\pi(v)\prod_h\nu_{a_h}>0
+\quad\text{in probability and in mean}.
+\]
+For any fixed finite set of such patterns, \((C_{\pi,n}-c_\pi n^{d_\pi})/n^{d_\pi-1/2}\) converge jointly, in distribution and in first and second moments, to a centered Gaussian vector, possibly degenerate. To compute the covariance, mark an edge by its token only at the first unit edge of that token. Tilt the weight by \(e^{\theta_a}\) there and leave other edge weights unchanged. With \(\lambda(\theta)\) the dominant Perron eigenvalue near zero, put \(\nu=\nabla\log\lambda(0)\) and \(K=\nabla^2\log\lambda(0)\). Define
+\[
+G_{\pi,a}(t)=
+\sum_{v\in\mathcal A^{d_\pi}}D_\pi(v)\sum_{h:a_h=a}
+\frac{t^{h-1}(1-t)^{d_\pi-h}}{(h-1)!(d_\pi-h)!}\prod_{\ell\ne h}\nu_{a_\ell}.
+\]
+The covariance of the indicated normalized counts is \(\int_0^1 G_\pi(t)^T K G_\tau(t)\,dt\). The covariance of the token process obeys the exact structural nullspace test
+\[
+ \ker K=\{q:\ \exists c\ \forall w\in\mathcal W,\ 
+                  \sum_{a\in w}q_a=c\,|w|\},
+\]
+where \(|w|\) is total width including multiplicity. In particular, for any linear combination the Gaussian variance vanishes exactly when its corresponding polynomial vector \(G(t)\) lies in this same explicitly given subspace for each \(t\), or equivalently when each polynomial coefficient vector does. This is a finite check. For nonzero limiting variance the actual variance is asymptotic to that constant times \(n^{2d_\pi-1}\).
+
+## Exact expansion and growth order
+
+For every normalized record \(R\), an \(r\)-element set of values determines uniquely the touched token sequence, its nonempty local subsets, and the positions of those tokens in \(R\). Its displayed ranks are precisely those defining \(D_\pi\), because distinct bands are ordered by value inside each stage, and all selected values for one stage in one token form part of one decreasing block. Conversely these data determine the selected set. Thus
+\[
+ C_\pi(R)=\sum_{d=1}^{r}\sum_{v\in\mathcal A^d}D_\pi(v)\,S_v(R),
+\]
+with \(S_v(R)\) the number of subsequences of the ordered tokens of \(R\) spelling \(v\), not necessarily consecutive. In particular patterns with \(d_\pi=0\) never occur in a normalized record and hence never occur in this union of permutations. Any token \(a\) appearing in the alphabet appears in a generator. Thus concatenating generators that contain \(a_1,\dots,a_d\), in order, realizes every word \(v\) as a token subsequence of some valid record. There is no constraint to apply on finite signatures beyond the displayed formula. Lower \(d\) terms have deterministic size \(O(n^{d_\pi-1})\), owing to the positive token widths and the number of offsets per token being bounded. For \(d=r\) it suffices to choose active tokens of the desired stages, so \(d_\pi=r\) holds exactly for patterns with at most \(k-1\) descents, as in the [stage-pattern theorem](theorem.md).
+
+## Token fluid and fluctuation limits
+
+The stage-count proof of 3932 used only that the finite unit-edge chain carries a bounded vector edge reward. Replace that reward by the vector which marks the token coordinate at the first unit edge of its expanded path, and is zero at other unit edges. Distinct paths of each token are retained by edge multiplicity, including the case of a unit-width token, so the mark is well-defined even with parallel edges. The same endpoint prefix total-variation comparison with length \(m=\lceil\log^2n\rceil\), Poisson martingale and compensation give joint Brownian fluctuations in the cumulative token-start counts through unit value time, with drift \(\nu\), covariance \(K\), and uniform fourth moments of the rescaled centered sup norms. The mgf argument of 3932 identifies these coefficients with the tilted Perron derivatives because each active mark is counted once per token. The torus or any new sampling assumption is not needed. Every token has positive stationary frequency: for every \(w\in\mathcal W\), the reset state \(d\) has a live cycle spelling \(w A_1^{2M}\). Acceptance of \(d\) ensures any generator can be read without dying, and the ensuing reset returns to \(d\). Each edge of this cycle lies in the primitive dominant component, hence is stationary-positive. Since every alphabet token appears in some \(w\), its mean rate is positive.
+
+For the nullspace, a vanishing scalar diffusion coefficient implies the Poisson martingale difference is zero on every positive edge in the dominant component. Therefore each cycle has contrast sum equal to its length times the fixed center \(c=q\cdot\nu\). At \(d\), compare the cycle for \(wA_1^{2M}\) with the equal-length cycle of only \(A_1\)'s. One obtains \(\sum_{a\in w}q_a=|w|q_{A_1}\); \(q_{A_1}=c\) by the active loop. Conversely, if the claimed equality holds for all generators, it holds for every concatenation, yielding exact deterministic equality for the total contrast at weight \(n\) in every accepted word; the Brownian limit at \(t=1\) then forces zero covariance in that contrast. This identifies the whole kernel, including grammar-imposed affine conservation laws besides the width constraint.
+
+## Subword functional and passage to actual permutations
+
+Within a word, the token-start value times are strictly increasing and describe the token order exactly. The normalized empirical measure of each token type in this time is of total mass at most one, with one count per start. Apply the prefix Stieltjes recursion and first-order expansion of the [stage-pattern theorem](theorem.md) to these measures in place of stage empirical measures. The proof carries verbatim: the signed integrators have uniformly bounded variation, their cumulatives tend uniformly to zero, tight continuous test functions yield uniformly negligible remainders, and the normalized count increments at one value point are \(O(n^{-1})\). Every \(S_v/n^d\) has deterministic limit \(\prod_h\nu_{a_h}/d!\), and its first variation is the corresponding Brownian polynomial kernel formula. Terms with \(d<d_\pi\) disappear even at the claimed fluctuation scale; summing over the finite top signatures proves the assertions. Fourth-moment boundedness by the stage-subword induction (now using the token empirical processes) gives the stated moment convergence. Exponential decoding error transfers everything to uniform distinct outputs. No hidden assertion of independence among token counts is used.
+
+For example, with two stages and the only allowed pin pattern \(11\), the pattern \(321\) uses at most two bands and has a unique top signature \(A_2,11\), with the smaller chosen value in \(A_2\) and both larger values in \(11\). This is because only stage 1 may occur twice in a band, and different bands in the same stage cannot make a descending pair. Thus \(d_{321}=2\) and \(c_{321}=\nu_{A_2}\nu_{11}/2>0\). The two-stage full-order stable sort would see no \(321\) at all, so this example has a genuine lower-order count. Its variance is positive: the repeated-stage token has weight two and the active stages weight one, so the nullspace test reduces here to width-proportional contrasts; at \(t=0\) the polynomial vector assigns positive coefficient to \(A_2\) but zero to \(A_1\). This yields a nondegenerate \(n^{3/2}\)-scale fluctuation despite the vanishing length-three density.
+
+Scope: fixed finite template family, not a growing or unbounded family. The finite exponent analysis and nullspace contrast criterion are new deductions for this model, not a priority assertion about general permutation classes.
+
+Run `node check-rare.cjs` for 4,120 records, 66,840 local signatures, 186,401 exact expansions and 356 rare-order checks. The Gaussian and moment arguments are analytical.
