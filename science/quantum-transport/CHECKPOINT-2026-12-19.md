@@ -35,3 +35,7 @@ An independent derivation checked the dual constants, contact identities, limiti
 ## 7. Removing the numerical dependency for every N
 
 [Four nearby crossings](2026-12-19-two-probes/analytic.md) now have a direct analytic upper bound for every fixed positive integer N. A separate audit checked the case split, endpoint inequalities, capacity competition and the passage back to physical currents. The auxiliary grid and random test covers 525,625 inputs. The older 36,801-leaf proof remains an independent route through the bounded crossing problem. The outer argument is common to both and remains the most important target for external review.
+
+## 8. Finite power at equal heat
+
+[Matched operating points](2026-12-19-matched-heat/README.md) raise the December 17 design’s equal-heat gain from 12.157% to 17.014%. Changing the bias and passbands instead gives a 29.800% heat saving at equal power. The original eight comparisons were reconstructed from antiderivatives. The new designs have rational enclosures and a separate 50-digit quadrature check. In the loss-tolerant row, exact retuning after calibration is a serious practical limitation. The next test is whether fixed passbands can retain useful gain under simultaneous uncertainty.

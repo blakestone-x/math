@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Do two probes help at fixed heat?](science/quantum-transport/2026-12-19-matched-heat/README.md) | A reciprocal design at temperatures 2 and 1 improves power by 17.014% at the elastic maximum’s heat input. | Constructive lower bound with interval arithmetic and direct quadrature. Two extra modes, unrestricted probe potentials. |
 | [Can simple switches preserve the mean currents?](science/quantum-transport/2026-12-19-current-projection/README.md) | Yes at fixed states. Four one-mode terminals need at most 510 switches between ten patterns. | Proposed analytic proof. Exact current checks on 3,244 cases. No smoothness or circuit complexity guarantee. |
 | [Can calibration hide the sign of the gain?](science/quantum-transport/2026-12-19-calibration/README.md) | Yes. Two filters have the same full broadened trace and ratios 0.9402 and 1.0155 to the direct coefficient. | Analytic pair with rational checks. Separate synthetic screen, including dark reference. No lab data. |
 | [Can causal filters beat the one-window switch?](science/quantum-transport/2026-12-19-rational-filters/README.md) | Yes in the proposed scattering model. A six-stage cascade exceeds 2.60 direct coefficients, against two for the ideal switch. | Exact witness arithmetic and finite-width simulations. A separate simpler design has a 54-case tolerance test. No measurements. |
