@@ -6,7 +6,8 @@ Research drafts and replayable checks for ideal thermoelectric engines. Start wi
 
 1. [Sharp limit for two probes](2026-12-19-two-probes/README.md) gives the proposed coefficient 1 + max(2, N) for one mode per lead and N per probe. [One-page brief](2026-12-19-two-probes/brief.pdf)
 2. [The power law for three or more probes](2026-12-19-many-probes/README.md) gives a sharp coefficient for arbitrary fixed mode counts. [One-page brief](2026-12-19-many-probes/brief.pdf)
-3. [Six bands beat the one-window switch](2026-12-19-six-bands/README.md) gives two constructions attaining three times the direct one-mode coefficient near Carnot, with only two one-mode probes. [One-page brief](2026-12-19-six-bands/brief.pdf)
-4. [Sharp switch benchmark](2026-12-19-six-bands/comparator.md) proves the coefficient is exactly N+1 times the direct value within a specified routing family, for every fixed positive integer N.
+3. [Causal rational filters](2026-12-19-rational-filters/README.md) reach at least 2.60237 direct coefficients with at most twelve distinct poles. A separate two-pole switch has a sharp ceiling of 4π/9. [Brief](2026-12-19-rational-filters/brief.pdf)
+4. [Six bands beat the one-window switch](2026-12-19-six-bands/README.md) gives two constructions attaining three times the direct one-mode coefficient near Carnot, with only two one-mode probes. [One-page brief](2026-12-19-six-bands/brief.pdf)
+5. [Sharp switch benchmark](2026-12-19-six-bands/comparator.md) proves the coefficient is exactly N+1 times the direct value within a specified routing family, for every fixed positive integer N.
 
 The comparisons hold the external mode counts fixed. The probes add hardware. High relative efficiency forces the absolute output here to zero.

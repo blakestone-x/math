@@ -19,3 +19,7 @@ The next question is whether any routing beats three at one mode and what change
 [The proposed upper bound](2026-12-19-two-probes/README.md) matches the larger of the two constructions for every fixed positive integer N. At N = 1 this changes the earlier conjecture from two to three. At N = 2 both mechanisms have the same coefficient. At N > 2 the switch is optimal to leading order. The one-mode case has an analytic proof.
 
 An independent derivation checked the dual constants, contact identities, limiting orders and signs in the compact verifier. The exact subdivision passed 36,801 leaves over 16 sign choices. The outer regressions passed 650 moment cases, 4,753 slope cases and two constant inequalities. No formal proof or specialist review has been obtained. Next, bound the price of approximating the bands with a finite number of resonances.
+
+## 4. Replacing ideal windows
+
+[The rational-filter results](2026-12-19-rational-filters/README.md) give an explicit passive reciprocal cascade. The split stage improves the bound from 2.49912 to 2.60237 direct coefficients at the same pole count. The simpler two-pole switch ties two parallel direct copies on a total-mode comparison in the small-gap limit. The 54-case stress exercise leaves a very small efficiency margin. The proposed first test measures linewidth mismatch and out-of-band transmission. A microwave measurement alone cannot establish useful electrical output.

@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Finite-pole designs](science/quantum-transport/2026-12-19-rational-filters/README.md) extend the six bands to a passive causal model. Twelve distinct poles suffice for a limiting coefficient above 2.60 times the one-mode elastic benchmark. Linewidths still shrink to zero.
+
 [Sharp two-probe limit](science/quantum-transport/2026-12-19-two-probes/README.md). With one mode per external lead and N modes per floating probe, the proposed optimal coefficient is 1 + max(2, N) times the direct value. The general upper bound uses exact subdivision. An analytic argument covers N = 1.
 
 [Six bands beat the one-window switch](science/quantum-transport/2026-12-19-six-bands/README.md). Two proposed proofs give 50% more leading power near Carnot than the optimal one-window switch with one mode at each of four terminals. Absolute power tends to zero. [One-page brief](science/quantum-transport/2026-12-19-six-bands/brief.pdf)
