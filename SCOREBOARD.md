@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Disconnected probe pairs](science/quantum-transport/2026-12-19-disconnected/README.md) | Proposed analytic limits | Sharp probe, mode and switching costs at the reciprocal heat cap. The chord check covers 2,027,025 intersections. |
 | [Two prescribed temperatures](science/quantum-transport/2026-12-19-pair/README.md) | Proposed sharp rate classification | One common temperature always leaves a gap. Two distinct temperatures suffice. Achieving loss ε needs order 1/ε or 1/ε³ one-mode probes according to a quadratic moment. |
 | [Absorption and electrical accounting](science/quantum-transport/2026-12-19-absorption/README.md) | Exact counterexample and computer-assisted designs | At 0.5% missing power, cold absorption changes 0.33871 to 0.31499, below direct power. Four additional cold modes included on both sides. Three and two damped resonances retain over 2.06% and 0.51% net gain in a separate model. |
 | [Global two-probe maximum at matched heat](science/quantum-transport/2026-12-19-two-probe-optimum/README.md) | Proposed computer-assisted theorem | 17.08064625% above direct at equal heat. Checks covered 240 exterior bias panels and 1,939,072 interior vertices, with a separate local proof and an unpruned replay. |

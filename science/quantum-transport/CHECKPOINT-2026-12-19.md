@@ -275,3 +275,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 65. Two absorption thresholds and a power-only order test
 
 [Continuous redistribution between reflection and cold absorption](2026-12-19-absorption/crossover.md) leaves all six complex transmissions and the determinant unchanged. The fixed-budget break-even absorbed fraction lies in (0.00471430, 0.00471436). At the device's own heat the crossing lies in (0.00471548, 0.00471555). Both strict crossing checks and the auxiliary heat calculation passed. A separate [finite test](2026-12-19-absorption/order.md) at 15 frequencies with four power fractions each and total absolute errors at most 0.001 forces at least six determinant poles for the specified targets. All six compact and wide grids passed, and the synthetic CSV gave the expected lower bound. Neither result establishes measured thermal performance.
+
+## 66. Disconnected probe pairs and unitarity
+
+[Pairs](2026-12-19-disconnected/README.md) suffice even at temperatures strictly between the leads. With one mode per probe the shortfall is of order max(N⁻¹ᐟ², B⁻¹ᐟ²) with N probes and B constant intervals. Relaxing unitarity changes the interval term to B⁻². The clean geometry check covered endpoint signs and 2,027,025 chord intersections. The construction permits ideal switches. The rational case requires a different connection pattern.
