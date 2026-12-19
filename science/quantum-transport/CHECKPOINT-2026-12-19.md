@@ -43,3 +43,7 @@ An independent derivation checked the dual constants, contact identities, limiti
 ## 9. Fixed filters and return to equilibrium
 
 [The fixed-design guarantee](2026-12-19-fixed-heat/README.md) includes simultaneous spectral attenuation, heat leakage, limited residual errors, loading and control draw. The lower net gain exceeds 12% at a heat cap, with exact balance and no retuning. A separate symmetric Jacobian bound gives conditional local exponential stability. Numerical tests include 256 equilibrium trials. The 288-pole upper bound and narrow admissible spectral errors motivate a lower-order realization. Test the six spectra before assigning prototype value.
+
+## 10. The full single-probe frontier
+
+[The equal-lead theorem](2026-12-19-one-probe/README.md) eliminates a single floating reservoir for every external current pair, with at most two direct swap intervals. With unequal leads the strict gain is relative to the smaller direct bottleneck. A separate construction adds a short band to any optimal direct engine and uses the reflecting side for balancing. This proves strict improvement whenever the independent-probe capacity increases. One-mode leads with two independent probes give a leading factor of two, compared with three when all links are available. Directional scattering with several independent probes remains separate.

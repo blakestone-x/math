@@ -5,13 +5,14 @@ Research drafts and replayable checks for ideal thermoelectric engines. Start wi
 ## Results in order of significance
 
 1. [Sharp limit for two probes](2026-12-19-two-probes/README.md) gives an analytic proof proposal for the coefficient 1 + max(2, N) for one mode per lead and N per probe. [One-page brief](2026-12-19-two-probes/brief.pdf)
-2. [Fixed filters under a heat cap](2026-12-19-fixed-heat/README.md) retain over 12% net gain in a specified uncertainty set. A separate argument gives local stability with convex storage. [Brief](2026-12-19-fixed-heat/brief.pdf)
-3. [Equal heat and equal power](2026-12-19-matched-heat/README.md) gives a 17.014% power increase at the best elastic engine’s heat input, or a 29.800% heat saving at its power with other settings. [Brief](2026-12-19-matched-heat/brief.pdf)
-4. [The power law for three or more probes](2026-12-19-many-probes/README.md) gives a sharp coefficient for arbitrary fixed mode counts. [One-page brief](2026-12-19-many-probes/brief.pdf)
-5. [Causal rational filters](2026-12-19-rational-filters/README.md) reach at least 2.60237 direct coefficients with at most twelve distinct poles. A separate two-pole switch has a sharp ceiling of 4π/9. [Brief](2026-12-19-rational-filters/brief.pdf)
-6. [Identical scans with opposite power predictions](2026-12-19-calibration/README.md) gives a three-pole example and a one-reading test after reheating. [Brief](2026-12-19-calibration/brief.pdf)
-7. [Ten routing patterns suffice](2026-12-19-current-projection/README.md) to preserve all particle and energy totals at four one-mode terminals. At most 510 switching energies are needed. [Brief](2026-12-19-current-projection/brief.pdf)
-8. [Six bands beat the one-window switch](2026-12-19-six-bands/README.md) gives two constructions attaining three times the direct one-mode coefficient near Carnot, with only two one-mode probes. [One-page brief](2026-12-19-six-bands/brief.pdf)
-9. [Sharp switch benchmark](2026-12-19-six-bands/comparator.md) proves the coefficient is exactly N+1 times the direct value within a specified routing family, for every fixed positive integer N.
+2. [One probe at every efficiency](2026-12-19-one-probe/README.md) preserves the whole direct current set for equal leads, even with directional unitaries. Unequal leads or two independent probes permit strict improvement. [Brief](2026-12-19-one-probe/brief.pdf)
+3. [Fixed filters under a heat cap](2026-12-19-fixed-heat/README.md) retain over 12% net gain in a specified uncertainty set. A separate argument gives local stability with convex storage. [Brief](2026-12-19-fixed-heat/brief.pdf)
+4. [Equal heat and equal power](2026-12-19-matched-heat/README.md) gives a 17.014% power increase at the best elastic engine’s heat input, or a 29.800% heat saving at its power with other settings. [Brief](2026-12-19-matched-heat/brief.pdf)
+5. [The power law for three or more probes](2026-12-19-many-probes/README.md) gives a sharp coefficient for arbitrary fixed mode counts. [One-page brief](2026-12-19-many-probes/brief.pdf)
+6. [Causal rational filters](2026-12-19-rational-filters/README.md) reach at least 2.60237 direct coefficients with at most twelve distinct poles. A separate two-pole switch has a sharp ceiling of 4π/9. [Brief](2026-12-19-rational-filters/brief.pdf)
+7. [Identical scans with opposite power predictions](2026-12-19-calibration/README.md) gives a three-pole example and a one-reading test after reheating. [Brief](2026-12-19-calibration/brief.pdf)
+8. [Ten routing patterns suffice](2026-12-19-current-projection/README.md) to preserve all particle and energy totals at four one-mode terminals. At most 510 switching energies are needed. [Brief](2026-12-19-current-projection/brief.pdf)
+9. [Six bands beat the one-window switch](2026-12-19-six-bands/README.md) gives two constructions attaining three times the direct one-mode coefficient near Carnot, with only two one-mode probes. [One-page brief](2026-12-19-six-bands/brief.pdf)
+10. [Sharp switch benchmark](2026-12-19-six-bands/comparator.md) proves the coefficient is exactly N+1 times the direct value within a specified routing family, for every fixed positive integer N.
 
 The comparisons hold the external mode counts fixed. The probes add hardware. High relative efficiency forces the absolute output here to zero.
