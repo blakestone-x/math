@@ -203,3 +203,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 47. Distinct resonances versus repetitions
 
 [The allocation theorem](2026-12-19-locations/README.md) gives sharp orders at the two-probe local maximum. The first three budgets require inverse-loss exponents 1, 3/4 and 1/2. The proof uses a determinant estimate at each scale and a continuous construction restoring the five exact moments. Checks cover the first 100 budgets and 8,656 exact pairs of demands. The next issue is what a single prescribed location can realize at arbitrary states.
+
+## 48. Joint limit with two probes and growing channel counts
+
+[The two-probe crossover](2026-12-19-crossover/README.md) gives the first two terms along every joint approach to Carnot with diverging channel count. At unit product and temperatures 2 and 1 the nested correction is 0.868709 versus 0.235611 for a shared switch. Both diagnostic transcripts matched, including the approach to the high-channel asymptotic penalty. Bias escape and smoothness at vanishing product are the principal review points. Next distinguish mode count from rational filter complexity.

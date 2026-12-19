@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[The two-probe crossover](science/quantum-transport/2026-12-19-crossover/README.md) quantifies how increasing channel counts changes near-Carnot power from quadratic to linear. At a fixed positive product of mode count and efficiency deficit, two nested windows beat a shared switch at second order.
+
 [Resonance locations and filter order](science/quantum-transport/2026-12-19-locations/README.md) have a ten-step allocation rule near the matched-heat local maximum. Reaching the optimal order of total degree requires logarithmically many distinct pole locations.
 
 [A twelve-probe filter under simultaneous disturbances](science/quantum-transport/2026-12-19-probe-banks/README.md) retains over 20.62% net gain at the direct heat cap, assuming suppressed transmission returns to its input. A two-output RF test detects a mixer error invisible in total power.
