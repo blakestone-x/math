@@ -1,0 +1,54 @@
+# Sharp Haar moment threshold for five-mark homogeneous monomial curves
+
+December 19, 2026 UTC. Independently internally audited.
+
+Let d=3 in the limiting Haar-and-weight model G(W,L) of 3835. Every real moment q<2 with q≥0 is finite, while every q≥2 diverges by 3875. For every fixed strictly ordered W the same proof gives the upper tail O_W(N^-2 log^2(2N)). The joint upper tail is \(O(N^{-2}\log^4(2N))\), and the threshold also holds for every fixed strictly ordered weight vector. The argument does not imply the finite-degree arithmetic moments converge for all q<2.
+
+## Geometric reduction
+
+Use the normalized charts of 3880. At each fixed W there are M(W)≪1+log(1/η) charts, η the minimum adjacent spacing; each chart lattice is individually Haar unimodular after coordinate normalization. A generic contributor has two disjoint endpoint supports partitioning the five coordinates and the endpoints are the positive and negative parts of its lattice difference v. One endpoint has support at least three; take any three of its positive coordinates as J={j1,j2,j3}. Its remaining coordinates indexed by the complement {a,b} are either zero or already positive. Count both signs and all triples, at bounded cost. In normalized kernel K=ker A⊂R^5, denote coordinate functionals (or their Riesz vectors) by l_i. Their norms are at most 1. By the midpoint rounding argument of 3880 all eligible v satisfy ||v||≪max(1,λ3(L)).
+
+Take a shortest primitive vector u of the dual lattice. Its norm t=1/R satisfies λ3(L)≍R by standard transference. Small R is bounded by isotropic packing (λ3 is then bounded and the covolume is one). For R≥1 and V=u⊥, L0=L∩V has covolume t=1/R. Each candidate v lies in one of O(1) layers u·v=n∈Z because ||v||≪R. Each nonempty layer is an affine translate of L0, and its intersection with the candidate ball has Euclidean radius ≪R.
+
+On V the constraints l_a(z)>0 and l_b(z)>0 define an open wedge. For all orientations except a spherical null set the restrictions are nonzero and nonparallel. Denote its angle ω∈(0,π); put ε=sin(ω/2). Choose orthonormal bisector coordinates (x,y) in V. The determinant-one stretch D=diag(sqrt(ε),1/sqrt(ε)) takes the wedge intersected with the ball of radius m to a set containing an open disk with center D(m/2,0) and radius c sqrt(ε)m, for an absolute small c (inverse image has |Δx|≤cm, |Δy|≤cεm and tan(ω/2)≥ε, so stays strictly in wedge and original ball). Set Λ=sqrt(R)D L0. Rounding in the independent successive-minimum vectors shows the covering radius of Λ is at most λ2(Λ), even if they only generate a sublattice. Consequently a nonzero z∈L0 in the wedge with ||z||≤M exists for M=C λ2(Λ)/sqrt(R ε), for a large absolute C.
+
+Write γ_j=||l_j restricted to V|| for j∈J. If the endpoint has v_j>γ_j M for every j∈J, adding z makes *all* coordinates strictly positive. That contradicts the support-fiber criterion. Therefore v belongs to some layer strip |l_j(v)|≤γ_j M, j∈J, of intrinsic width ≤2M. The orientations with γ_j=0 can be discarded as null; alternatively then a positive v_j cannot be the restricting coordinate. The disk-strip intersection has area ≪RM and perimeter ≪R (regardless of how big M is). This is the key angular normalization: no factor γ_j^-1 is lost in the strip width.
+
+## Convex lattice count and conditional moments
+
+In any translate of a rank-two lattice of determinant Δ and shortest length r, a planar convex set contained in a disk of radius O(R) has at most area/Δ+O(1+R/r) points. To prove this choose a shortest primitive vector, use parallel lattice lines spaced by h=Δ/r, and reduce the shear of a companion basis element along this vector to at most r/2. Its length is at least r, so h≥sqrt(3)r/2. Each line has at most 1+chordlen/r points, and there are O(1+R/h) lines. Chord lengths are concave on their support interval and have total variation O(R) after extension by zero. The shifted Riemann sum times h is therefore at most the area plus O(h R), by summing the cellwise variation. Apply to each strip in each layer:
+G_{chart,J} ≪ R²M+R/r+1.
+
+Primitive-dual-vector Siegel unfolding on SL_3 decomposes Haar with distinguished primitive dual u as ζ(3)^-1 du times the conditional probability on the covolume-one planar lattice sqrt(R)L0 and its torus shear. Inside this conditional probability the planar lattice is Haar. For a direct description use an oriented orthonormal frame for V and u/||u||; the matrix columns are ((R^-1/2)B,0) in the first two columns and a last column (τ,R), where B∈SL_2 and τ modulo the span lattice. This is the fiber of mappings with dual e3 sent to u, whose stabilizer consists of block SL2 and planar translations; the invariant probability is the normalized SL2/Z lattice measure and Haar torus. The pushforward on R³−{0} is Lebesgue up to Siegel's primitive constant. An area preserving D fixed by u leaves the conditional lattice Haar, independent of any need to control its correlation with the unstretched lattice. For planar Haar, λ2 and λ1^-1 have finite q moments for q<2: Minkowski bounds their ratio multiplicatively, and Siegel's count bounds P(λ1<s)≪s². Thus conditionally the q moment of the preceding strip-count bound is ≪_q R^(3q/2)(1+ε^-q/2). To legally unfold, apply the preceding deterministic bound only on a shortest primitive dual; the bound is nonnegative and the shortest restriction can then be erased by summing it over *all* primitive duals of that shell. No unsupported distribution of a shortest vector is used.
+
+## Angular and weight integration
+
+In the oriented Euclidean 3-space K the determinant of the two restricted coordinate forms on V is |ν·(l_a×l_b)|, ν=u/||u||. Their norms are ≤1, so ε≥sinω/2≥|ν·(l_a×l_b)|/2. The coordinate of uniform ν on any unit axis of the sphere is uniform in [-1,1], so the angular integral of ε^-q/2 is ≪_q ||l_a×l_b||^-q/2 for q<2.
+
+The identity ||l_a×l_b||²=Σ_{i<j∈J}det(A_i,A_j)² / det(AA^T) is the complementary Plücker-minor identity (expand the unit three-form for K, Hodge-dual to the normalized wedge of the two rows of A, along a,b). In 3880, A_i=(s_i,s_i(W_i−W_p)/t_chart) with s_i=t_chart/(t_chart+|W_i−W_p|), and t_chart≥η/5 and ≤2. Therefore the largest minor over the triple J has size ≥c t_chart·span(W_J); the denominator is bounded above because all columns are bounded. Hence ||l_a×l_b||≳ η·span(W_J). The dyadic dual shell integrates to ≪_q R^(−3+3q/2) (η·span(W_J))^-q/2, summable for q<2. All bounded R shells contribute a constant by packing.
+
+For the conditional q moment sum over all charts: for q≥1, (Σ G_chart)^q≤M(W)^(q−1)ΣG_chart^q. For s=q/2<1, the weight factor M(W)^q (η span(W_J))^-s is integrable. Indeed η^-s≤Σ_i g_i^-s for the four spacings g_i, and among the at least two distinct consecutive gaps inside the span of J pick one k≠i, so (span)^-s≤g_k^-s. The ordered uniform weights give Dirichlet(1,1,1,1) spacings; the product of negative moments of two distinct gaps is finite whenever each exponent <1. Hölder absorbs all chart logarithms, by first choosing a slightly larger exponent below 1. The case q<1 follows from the first moment. The divergence statement follows from 3875's P(G≥N)≫N^-2, which is proved on a fixed open patch of weights and lattices, with no novelty claim here about the earlier lower bound.
+
+Optional fixed-W tail: weak L² for planar λ2 and λ1^-1 gives the conditional strip bound probability ≪min(1,R³/(N² ε)). Integrating ν costs O_W(a log(2/a)) for a=R³/N²≤1 and ≤1 otherwise. The deterministic lattice ball cap O(R³) from 3880 permits restricting to R≳N^(1/3). Integrating each dual shell with R^-3 and summing to N^(2/3), then the geometric tail beyond, gives O_W(N^-2 log²(2N)), including the finite chart count by a union bound.
+
+
+## Tail rate over both weights and lattices
+
+Let S be the minimum span of a weight triple. For a single chart and threshold H, the planar weak L² estimate followed by the uniform angular integral at dyadic R gives the smaller of 1 and O(a log(e/a)) when a=R³/(H² t_chart S)≤1, and at most 1 otherwise, times the measure cost O(R^-3). Summing over all R≥1 gives O(Φ(C/(H² t_chart S))), with Φ(x)=1 for x≥1 and Φ(x)=x log²(e²/x)/4 for x≤1. This monotone gauge absorbs absolute constants; bounded-R lattices, with uniformly bounded chart count, are absorbed by increasing C. Indeed each shell up to R³≤H² t_chart S contributes O(log(e H² t_chart S/R³)/(H² t_chart S)), giving at most a squared logarithm, and later shells have a geometric tail.
+
+Index the charts by k≥0 with t_chart comparable to 2^k η; each k has bounded multiplicity depending only on the number of marks. Use union thresholds H_k=cN 2^-k/4, choosing absolute c small enough that the sum over all charts is ≤N. Each bound is then O(Φ(B_k/(η S))) with B_k=C 2^-k/2/N². There exist distinct gap indices i,j such that η S≥g_i g_j: take i to be a minimum gap and choose j≠i among two distinct gaps spanned by a minimizing triple. Therefore the expectation is bounded by the sum of the six unordered gap-pair contributions. For each pair the joint Dirichlet marginal density on [0,1]² is bounded, so its expectation is at most a constant times
+```
+ ∫_[0,1]² Φ(B_k/(x y)) dx dy = ∫_0^1 Φ(B_k/z) log(1/z) dz
+ = O(B_k log^4(e/B_k))
+```
+for B_k≤1 (large B_k is harmless by the trivial bound). For z≤B_k use Φ≤1; on the rest integrate B_k log²(e²z/B_k) log(1/z) against dz/z. Summing geometric k weights proves the joint upper tail O(N^-2 log^4(2N)). Neither logarithmic exponent is claimed optimal.
+
+The lower tail from 3875 also holds conditionally for every fixed strictly ordered W, with a W-dependent constant, by repeating its chosen basis patch at that W. At e0=(1,1,0)/sqrt2 and a0=(1,−1,0)/sqrt2, their lifts in coordinates (0,1,2,4) have strict signs (−,+,+,−) and (−,+,−,+), respectively, for every 0<W1<W2<1. Choose the small frame, basis and slope patches using these strict margins. The exact two-fiber and Haar-volume arguments of 3875 are unaltered. Thus the threshold holds both for each fixed W and for the joint model.
+
+## Sources and replay
+
+- [Siegel, A Mean Value Theorem in Geometry of Numbers](https://doi.org/10.2307/1969027).
+- [Kleinbock–Margulis, Logarithm laws for flows on homogeneous spaces, Proposition 7.1](https://people.brandeis.edu/~kleinboc/Pub/lldjournal.pdf#page=25), for primitive-vector unfolding, used on the dual through g↦g^-T.
+- [Banaszczyk, New bounds in some transference theorems in the geometry of numbers](https://doi.org/10.1007/BF01445125), for λ3(L) comparable to λ1(L*)^-1.
+- 3835 for the limiting support-fiber model; 3880 for normalized charts and radius/count caps; 3875 for the heavy-tail lower chart.
+- `node check.cjs` verifies 30,000 complementary-minor identities and 20,200 exact rational wedge-corner checks with BigInt; it does not test Haar integrals. A targeted primary-source search found no matching sharp five-mark Haar moment threshold; no priority claim is asserted.
