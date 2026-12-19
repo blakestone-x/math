@@ -271,3 +271,7 @@ The numerical branch choice and asymptotics were tested separately. A Gaussian-i
 ## 64. One resonance location has a sharp loss constant
 
 [The leading coefficient](2026-12-19-single-site/README.md) for the normalized switch loss is 4π² at inverse-square determinant degree. With only a peak delay budget the one-location loss constant is above 4.07360 versus an unrestricted upper bound below 2.24267. An exact calculation checked the delay comparison and eight high-precision finite windows tested the degree equivalent. The exact delay-only constant remains open.
+
+## 65. Two absorption thresholds and a power-only order test
+
+[Continuous redistribution between reflection and cold absorption](2026-12-19-absorption/crossover.md) leaves all six complex transmissions and the determinant unchanged. The fixed-budget break-even absorbed fraction lies in (0.00471430, 0.00471436). At the device's own heat the crossing lies in (0.00471548, 0.00471555). Both strict crossing checks and the auxiliary heat calculation passed. A separate [finite test](2026-12-19-absorption/order.md) at 15 frequencies with four power fractions each and total absolute errors at most 0.001 forces at least six determinant poles for the specified targets. All six compact and wide grids passed, and the synthetic CSV gave the expected lower bound. Neither result establishes measured thermal performance.
