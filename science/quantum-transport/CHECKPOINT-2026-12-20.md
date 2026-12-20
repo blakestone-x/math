@@ -11,3 +11,9 @@ The reduced equations passed rational box checks for n equal to 2, 5, 10, 100 an
 ## 86. Sparse location counts at the directional maximum
 
 [One shared pole](2026-12-19-modulo/README.md) and six interval switches attain the sharp degree for every growing sublogarithmic pole count. At fixed k the order is L^(1−1/S) ε^(−1/(2S)), where L is log inverse power loss and S is twice the quotient on dividing k by twelve, plus one if the remainder is positive. For growing multiples of twelve below the square-root scale a single additional location can save an unbounded factor. Both factorizations reproduced all thirteen permutations. The leading constants for bounded counts are open.
+
+## 87. Equal hot heat can conceal electrical power reversal
+
+[Exact equality of heat](2026-12-20-equal/README.md) is imposed alongside both individual probe balances at two different states. In the seven-pole example the common heat is about 7.42102 × 10⁻⁸, the powers about −4.63914 × 10⁻¹² and +4.83256 × 10⁻¹². Both probe temperatures and potentials lie strictly within the lead ranges. The heat difference has nonzero derivative on varying the common hot chemical potential. A six-pole example permits probe potentials outside the lead range.
+
+Under external power two broad poles suffice for bistability and are minimal if lead-to-probe transmission vanishes at infinity. Two shared resonances with 2N probes can give at least 3ᴺ regular equilibria including 2ᴺ stable ones. The minimum stable current spacing is achievable within a factor of order √N of the family upper bound. Ten simulated pairs gave 1,024 stable currents with minimum spacing near 1.38 × 10⁻¹⁰. The numerical script tests spectra and residuals. The all-count result uses uniform analytic continuation. Independent quadratures reproduced the few-probe examples. Investigate controllability under finite pulses and noise.

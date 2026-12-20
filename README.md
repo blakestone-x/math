@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[The same heat input can accompany opposite electrical power](science/quantum-transport/2026-12-20-equal/README.md) in one fixed passive circuit. A nine-equation certificate enforces equal heat at two stable states. In a separate externally powered family, two shared resonances can support at least 2ⁿ stable readings with 2n floating probes.
+
 [Unbounded multistability with just two probes](science/quantum-transport/2026-12-20-multistability/README.md) holds for every fixed pair of distinct reservoirs. A passive reciprocal four-port can have at least n stable equilibria with n+4 simple resonances, even with arbitrarily weak transmission. Each finite target count has its own circuit.
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
