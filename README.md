@@ -22,6 +22,8 @@
 
 **Zero forcing and split decomposition:** [Every ordinary coefficient holds with prime bags through order fourteen, and every rooted coefficient with prime bags through nine](Zero-Forcing/rooted-nine-ordinary-fourteen-prime-bags-4066/theorem.md). The first five rooted coefficients also hold on every graph, with no split restriction.
 
+**Spanning even cycle factors:** [Every ordinary and rooted coefficient satisfies Boyer’s bound](Zero-Forcing/spanning-even-two-factor-4101/theorem.md) with arbitrary extra edges. This covers hosts of properly 3-edge-colored cubic factors, including bridgeless planar cubic factors.
+
 **Claw-free cubic graphs:** [Every ordinary and rooted zero-forcing coefficient is bounded by the path](Zero-Forcing/claw-free-cubic-all-ranks-4096/theorem.md), including disconnected graphs. The proof lifts a short cycle of the triangle quotient to a fort. [The same conclusion holds for minimum-degree-three graphs formed from arbitrary cliques joined by a matching](Zero-Forcing/claw-free-cubic-all-ranks-4096/clique-matching-extension.md).
 
 **Zero-forcing conjecture: [proof map and remaining cases](Zero-Forcing/cubic-dissociation-range-4047/README.md).** A [dissociation-set argument](Zero-Forcing/cubic-dissociation-range-4047/theorem.md) settles the coefficients through a fifth of the graph order for all cubic graphs and all coefficients when a bridge separates off at most two fifths of the vertices. The full conjecture remains open.

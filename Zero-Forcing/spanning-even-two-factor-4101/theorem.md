@@ -1,0 +1,17 @@
+# Boyer's path comparison for every graph with a spanning even 2-factor
+
+**Theorem.** If a finite simple graph \(G\) has a spanning disjoint union of even cycles, then every ordinary zero-forcing coefficient is at most the corresponding path coefficient. The same holds for any suppressed actor, comparing to the endpoint-suppressed path. No restrictions are imposed on additional host edges.
+
+Indeed any independent set in the factor already fails: each blue vertex has two distinct white cycle neighbors, so there is no possible first force even in the host and with any actor suppressed. To count such seeds, introduce the Lucas polynomials \(c_0=2,\ c_1=1,\ c_n=c_{n-1}+x c_{n-2}\). For \(n\ge3\) \(c_n\) is the independent-set polynomial of the \(n\)-cycle, either by conditioning along the first edge or the usual circular binary-string transfer matrix. Equivalently \(c_n=\lambda_+^n+\lambda_-^n\) for the two roots of \(z^2-z-x=0\). Thus
+\[
+ c_a c_b=c_{a+b}+(-x)^{\min(a,b)}c_{|a-b|}.
+\]
+When \(a,b\) are even the additional polynomial has nonnegative coefficients (also when \(a=b\), using \(c_0=2\)). By induction over the even components, the factor's independent-set polynomial coefficientwise dominates \(c_n\). For \(n>0\) and \(0\le k\le n/2\), the cycle independent-set coefficient is
+\[
+ [x^k]\,c_n=\frac{n}{n-k}\binom{n-k}{k}\ge\binom{n-k}{k}.
+\]
+For example, count binary circular strings with \(k\) separated ones by distinguishing a zero; there are \(n\) choices of its label and \(\binom{n-k}{k}\) choices of which of the \(n-k\) consecutive zero gaps are followed by ones, and division by \(n-k\) removes the distinguished zero. The endpoint-suppressed path has exactly \(\binom{n-k}{k}\) failed seeds, namely independent sets excluding its unsuppressed endpoint. The ordinary path target is smaller; the upper ranks with target zero and the empty graph are immediate.
+
+**Consequences.** Every spanning regular bipartite factor of degree at least two has two disjoint perfect matchings by Hall's theorem and hence an even 2-factor. So does every properly 3-edge-colored spanning cubic factor. This includes all bipartite cubic factors and all bridgeless planar cubic factors by the standard equivalence of their edge-colorability with the four-color theorem. These consequences apply even to a nonbipartite or nonplanar host. They do not require a Hamiltonian path. For example replace every edge of a planar \(K_4\) by a distinct cubic cube with one edge removed, joining its two exposed ports to the original endpoints. The cubes can be colored to give both new joining edges the color of the replaced \(K_4\) edge. Removing the four original vertices leaves six components, which a Hamiltonian path cannot do (deleting four of its vertices leaves at most five path pieces).
+
+**Prior and audit.** [Boyer et al.](https://arxiv.org/abs/1801.08910) determine the cycle coefficients and prove the comparison given a spanning path; those are credited. The even-cycle merger and its fixed two-white-witness transfer give the stated extension. Prior checks included [Curtis et al.](https://arxiv.org/abs/2208.12899) and [Menon–Singh](https://arxiv.org/abs/2405.01423); no exact matching result was found in the targeted search, not a claim of priority. Independent internal reconstruction checked the sign in the Lucas merger and the suppression scope. The exact integer replay check.cjs is supplementary. No external review claim.
