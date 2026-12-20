@@ -121,3 +121,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 111. Attainment by ideal periodic switching
 
 [Prescribed contacts](2026-12-20-programmed/README.md) give attracting responses with the full cut coefficient at any fixed budget. The loss from the cut is at least of square-root order with two or more probes, sharp for three unit probes with variable densities and all lists of four or more probes. The strict uniform bound at all efficiencies now has an explicit coefficient. Checked 7,680 mode lists, 25,520 group balances and four exact damping integrals. No switching cost or frequency conversion in this model.
+
+## 112. Voltage at the global power maximum
+
+[Fixed direct filters](2026-12-20-optimal-bias/README.md) have a sharp temperature threshold in (0.8600055100, 0.8600055102). Optimize both potentials, allowing both polarities. Through this ratio a single interval gives the frontier above step voltage. At 2 and 1, voltage 1.20 allows power in (0.0958890202, 0.0958890203). Above threshold local and global voltage excesses have exponents 2 and 7.143… at onset. Verified exact series, 993 outer tests, 16 derivative boxes and eight design enclosures.

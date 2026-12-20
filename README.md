@@ -107,6 +107,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Voltage at maximum power](science/quantum-transport/2026-12-20-optimal-bias/README.md) has a sharp change at a temperature ratio of approximately 0.860005510. Below it the single-line voltage is a ceiling and one interval gives the entire tradeoff above step voltage. Above it the local and global limits separate.
+
 [Free periodic control](science/quantum-transport/2026-12-20-programmed/README.md) attains the full power multiplier given by the maximum cut near Carnot. With one channel per terminal and one or two probes, the steady multipliers of one and three become two and four. This ideal control law excludes driving costs and frequency conversion.
 
 [Two moving probes](science/quantum-transport/2026-12-20-invariant/README.md) retain the sharp steady coefficient near Carnot under common bounds, for every fixed list of channel counts. With reciprocal routing and one channel each, the limiting multiplier stays below four even without common bounds.

@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Optimal voltage at peak power](science/quantum-transport/2026-12-20-optimal-bias/README.md) | Proposed theorem and interval checks | A threshold at 0.860005510… separates single-line and multiband voltage regimes. Eight optimal power enclosures have width 10⁻¹⁰. |
 | [Programmed scattering](science/quantum-transport/2026-12-20-programmed/README.md) | Proposed asymptotic theorem | The maximum cut is sharp for all channel budgets with free switching. Three unit probes give a square-root loss by alternating one small reservoir. |
 | [Two moving probes near Carnot](science/quantum-transport/2026-12-20-invariant/README.md) | Proposed analytic theorem | Common bounds give the steady coefficient for any mode counts. Without them the reciprocal unit multiplier remains strictly below four. |
 | [Moving reservoirs at every efficiency](science/quantum-transport/2026-12-20-moving-cut/README.md) | Proposed analytic bound and strict shortfall | Any temperature ratio and finite list of modes, including directional scattering. Entropy primitives allow unbounded temperatures under sublinear storage. Tested 5,512 pair configurations. |
