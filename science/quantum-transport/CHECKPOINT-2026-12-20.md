@@ -101,3 +101,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 106. Nearly optimal direct filters for a given cycle
 
 [Eight intervals](2026-12-20-stronger/README.md) reduce the power lost to the probe path during a cycle. The steady shortfall lies between 0.214850% and 0.214864% of cycle power, or up to 0.216311% at exactly the cycle heat. One comparator limits the gap under unrestricted heat to below 0.2181% for every direct spectrum. The 4,096-phase proof, quartic, interval root, nodes, 24,474 exterior and 1,850 central tests and heat witness all replayed. The two direct contacts alone tolerate independent center errors up to five millionths and relative width errors up to one part per million while retaining over 0.128%. Next redesign the six contacts to the moving reservoirs.
+
+## 107. Large pulses, a loss test and an entropy warning
+
+[Pulse circuit](2026-12-20-pulse-circuit/README.md) separates a 1,100-fold rectangular-filter drift guarantee from two 1,109-fold finite-order results. Two necessary RF readings are 8,256 Hz apart. A common damping shift forces reference Q above 5.19 million. Interval and UBSan runs, independent integration, four tone tests, synthetic Touchstone readback, both syntheses and the packet bounds passed. Causal packets preserve large pulses at extreme storage scales. They also admit misleading entropy estimates with nominal thermal labels. Next seek exact static Fermi inputs and characterize when passive dynamics are compatible with thermodynamic sign constraints.

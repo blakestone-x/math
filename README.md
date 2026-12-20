@@ -101,6 +101,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[A 5 GHz test for a pulse circuit](science/quantum-transport/2026-12-20-pulse-circuit/README.md) · Two proposed reciprocal designs exceed 1,109-fold current contrast under electrical bias. A necessary loss condition and two rejection thresholds precede any build. All RF data are simulated.
+
 [A limit on improving the filters](science/quantum-transport/2026-12-20-stronger/README.md) · A proposed cycle beats every steady voltage by 0.214850–0.214864% of cycle power. Even an unrestricted direct filter cannot achieve 0.2181% at this orbit. The cycle delivers 128.34 billionths in model units at 7.17% efficiency.
 
 [When can a cycle beat every steady voltage?](science/quantum-transport/2026-12-20-narrow-engine/README.md) With a single floating Fermi reservoir, any sustained output can be approached by equilibria, even if its temperature grows without bound. Two reservoirs suffice for a strict separation in the instantaneous model. A proposed eight-band example gives a steady shortfall of 114.111–114.114 parts per million of cycle power.
