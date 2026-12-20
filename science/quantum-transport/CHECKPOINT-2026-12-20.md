@@ -105,3 +105,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 107. Large pulses, a loss test and an entropy warning
 
 [Pulse circuit](2026-12-20-pulse-circuit/README.md) separates a 1,100-fold rectangular-filter drift guarantee from two 1,109-fold finite-order results. Two necessary RF readings are 8,256 Hz apart. A common damping shift forces reference Q above 5.19 million. Interval and UBSan runs, independent integration, four tone tests, synthetic Touchstone readback, both syntheses and the packet bounds passed. Causal packets preserve large pulses at extreme storage scales. They also admit misleading entropy estimates with nominal thermal labels. Next seek exact static Fermi inputs and characterize when passive dynamics are compatible with thermodynamic sign constraints.
+
+## 108. More than one percent against all steady voltages
+
+[Two floating reservoirs](2026-12-20-one-percent/README.md), one channel at every terminal. At temperatures 2 and 1 the cycle delivers about 1.821884 billionths at heat 43.456448 billionths. The unrestricted steady shortfall is 1.052043–1.052106% of cycle power. The matched-heat upper endpoint is 1.052647%. Replayed the 4,096-phase validation, nodes, quartic, interval root and two sanitized checkers including 20,532 exterior tests, 2,353 central tests and a heat crossing. Any additional direct spectrum alone at this orbit gives less than 1.1225% unrestricted advantage. Next recover absolute power and test whether finite probe equilibration could overturn these comparisons.

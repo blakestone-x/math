@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [One percent against unrestricted steady power](science/quantum-transport/2026-12-20-one-percent/README.md) | Proposed computer-assisted circuit comparison | Eight filters and two floating reservoirs. Over 0.908% survives specified changes to the two direct contacts. Direct redesign alone at this orbit cannot reach 1.1225%. |
 | [Can a four-port circuit generate large pulses?](science/quantum-transport/2026-12-20-pulse-circuit/README.md) | Two 26-pole model proofs and a 52-pole analog | Verified orbits, independent integration, damping bound and readback of 2,815 synthetic matrices. No physical validation. |
 | [Cycle power with arbitrary direct filters](science/quantum-transport/2026-12-20-stronger/README.md) | Proposed comparison and obstruction | Over 98.5% of the best relative separation possible at this orbit. Over 0.128% advantage with two specific direct-filter tolerances. |
 | [Minimum number of reservoirs for a power advantage](science/quantum-transport/2026-12-20-narrow-engine/README.md) | Proposed proof and computer-assisted example | Exactly two under sublinear inventory change. At temperatures 2 and 1 the example delivers 2.27771654 millionths at 24.2403% efficiency. |
