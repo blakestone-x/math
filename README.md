@@ -114,6 +114,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[How efficient can a filter be at its own maximum power?](science/quantum-transport/2026-12-20-peak-efficiency/README.md) At half the hot temperature the sharp ceilings are 29.2893% for Bose particles, 29.5308% for classical particles and 29.6331% for electrons. Both potentials vary independently. The proof allows arbitrary fixed elastic spectra.
+
 [How far can voltage at peak power exceed the single-line value?](science/quantum-transport/2026-12-20-voltage-limit/README.md) The universal excess rounds to 3.67091 × 10⁻⁸ in normalized units. Three intervals already reach this precision. The change alone offers little incentive for hardware investment.
 
 [Three holding times expose irreversibility](science/quantum-transport/2026-12-20-three-clocks/README.md) in finite irreducible continuous-time Markov chains. Under failure of detailed balance, lengthening the waits in at most three states can force infinitely many crossings of the new stationary values for every transition probability. Three is sharp. The jumps keep their destination probabilities.

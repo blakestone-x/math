@@ -177,3 +177,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 125. Six significant digits for the universal voltage excess
 
 [Across all temperature ratios](2026-12-20-voltage-limit/README.md), the largest normalized voltage gain at global maximum power lies between 3.67090844756 and 3.670914 times 10⁻⁸. Three narrow intervals suffice to give the same rounded answer. Replayed the two lower certificates and both upper checks including the sharp 2,476 single-variable, 507 curvature and 3,486 other rectangle tests. The exact maximizing ratio is unknown here.
+
+## 126. Peak efficiency for arbitrary spectra
+
+[At a fixed engine’s power maximum](2026-12-20-peak-efficiency/README.md) the ideal line bounds Fermi efficiency and the Curzon–Ahlborn value is the sharp Bose supremum with both potentials below the support. We prove the full Bose frontier at every peak power, unattained in the open range. For Fermi transport one interval wins near either endpoint and throughout a neighborhood of equal temperatures. Independent checks of the signs and compactness arguments, 56 rounded values reproduced by integer intervals. Intermediate Fermi powers at large temperature differences remain open here.
