@@ -2,7 +2,7 @@
 
 ## Start here: strongest results
 
-**Zero-forcing extensions:** [A spanning four-cycle-free five-factor suffices](Zero-Forcing/five-factor-four-cycle-free-4075/theorem.md), even with triangles everywhere and arbitrary extra host edges. [The stronger rooted comparison](Zero-Forcing/rooted-minimum-six-transfer-4075/theorem.md) now also holds on the localized min-degree-six four-cycle and bounded-overlap six-factor classes.
+**Zero-forcing extensions:** [A spanning four-cycle-free five-factor suffices](Zero-Forcing/five-factor-four-cycle-free-4075/theorem.md), even with triangles everywhere and arbitrary extra host edges. [A bounded-overlap six-factor extension](Zero-Forcing/six-factor-one-repeat-4077/theorem.md) now permits embedded complete bipartite K₂,₃ subgraphs, unlimited variable overlap multiplicity, and up to 5% local exceptions. [The stronger rooted comparison](Zero-Forcing/rooted-minimum-six-transfer-4075/theorem.md) now also holds on the localized min-degree-six four-cycle and bounded-overlap six-factor classes.
 
 **Zero forcing at minimum degree five:** [Every coefficient satisfies the path bound](Zero-Forcing/minimum-five-local-girth-4071/theorem.md) if no vertex of degree five through seven lies on a triangle or four-cycle. There is no maximum-degree or connectivity restriction.
 
