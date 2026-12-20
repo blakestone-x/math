@@ -109,6 +109,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Scheduled contacts near Carnot](science/quantum-transport/2026-12-20-density/README.md) have sharp loss orders for every channel budget. With three floating reservoirs a density ratio of order δ⁻³ᐟ² is necessary and sufficient to reach the square-root order when two optimal groupings can alternate.
+
 [A nonlinear thermometer test](science/quantum-transport/2026-12-20-anticipation/README.md) exposes a failure of a coherent feedback model. The unique confined response anticipates an arbitrary voltage pulse. An equilibrium past instead leads to cooling toward zero. The diagnosis concerns the model alone.
 
 [Connections and stability at matched heat](science/quantum-transport/2026-12-20-components/README.md) · With N one-mode probes a shared lead contact in each triangle changes the best gap from order N⁻¹ᐟ² to N⁻². A separate rational design has exponentially many attracting powers at exactly the same heat, all at inverse-square loss.

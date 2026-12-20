@@ -141,3 +141,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 116. One pulse exposes a nonlinear failure
 
 [One floating reservoir](2026-12-20-anticipation/README.md) with constant scattering has exactly one confined whole-line solution, which for a voltage pulse from equilibrium is already above the lead temperature before the pulse starts. With an unperturbed past the response cools toward zero instead. Exact rational checks give pre-pulse temperature above 1.00429 versus one and post-pulse temperature below 0.491 versus above one at scaled time five in the specified test. This is an inconsistency of the continuum feedback assumptions with a causal confined response.
+
+## 117. How small the storage density must be
+
+[Sharp first losses](2026-12-20-density/README.md) complete the scheduled-contact orders at all mode counts. With one probe the normalized loss has order δ if the larger lead has as many channels as the other lead and probe combined or more. Otherwise it has order δ^(6/13), as for two probes. Three can reach square-root order precisely with alternating maximal cuts and allowed density ratio at least of order δ^(−3/2). Spare channels change the intermediate rates. All 28,392 sorted three-probe budgets up to 12 passed the two tests. Costs of control and leading loss constants remain open.

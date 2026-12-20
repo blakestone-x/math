@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Storage densities and the first power loss](science/quantum-transport/2026-12-20-density/README.md) | Proposed sharp orders | One to three probes classified for arbitrary mode counts and density limits. Checked 28,392 budgets exactly. Ideal free schedules. |
 | [Voltage pulse and thermometer feedback](science/quantum-transport/2026-12-20-anticipation/README.md) | Proposed nonlinear proof | A single probe has one confined choice of initial derivative. Larger values give finite-time divergence and smaller ones give cooling to zero. Four finite-time bounds. |
 | [Small components and matched heat](science/quantum-transport/2026-12-20-components/README.md) | Proposed proofs and interval calculation | One shared contact per triangle gives inverse-square loss. Pairs allow global convergence. One repeated pole location permits exponentially many stable powers. |
 | [Thermometer feedback](science/quantum-transport/2026-12-20-response/README.md) | Proposed analytic theorem and interval test | Exactly n growing roots for n floating probes at common equilibrium with any passive analytic load. One resonant filter distinguishes two sources by opposite entropy signs. |
