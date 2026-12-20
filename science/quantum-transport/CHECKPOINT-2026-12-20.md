@@ -81,3 +81,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 101. Independent choice of both lead potentials
 
 [All steady mixtures under a heat cap](2026-12-20-free-voltage/README.md) permits both polarities and no restriction on component heats. The cycle delivers 0.005605263817478 at 0.013793273885410 heat. A direct comparison using 3,960 exterior and 5,875 interior interval tests passed with UBSan. A pair of unstable witnesses evaluated separately with 32 nodes on each band nearly matches the cycle. Gap strictly between 5.70 and 5.735 times 10⁻¹³, at equality or under the cap. The escape estimate and limiting occupation tests extend strict separation to sufficiently accurate finite passive circuits. Next remove heat entirely from the competitor constraints.
+
+## 102. A passive cycle exceeds the full steady power range
+
+[Power with unrestricted heat and voltage](2026-12-20-cycle-power/README.md) uses the opposite polarity to reduce the power consumed by a probe path. The total cycle output exceeds every steady setting and steady mixture of this circuit. One steady branch crosses the cycle heat. This brackets the gain at 1.468–1.471 parts per billion even at exact heat. The 2,048-phase validator and quadrature check passed. UBSan runs covered 1,722 exterior tests and 2,278 central tests plus independent branch enclosure. Next increase the margin and test finite response times.

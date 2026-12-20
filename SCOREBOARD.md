@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [All steady powers, unrestricted heat and voltage](science/quantum-transport/2026-12-20-cycle-power/README.md) | Proposed computer-assisted counterexample in a four-port Fermi model | Cycle power above 0.007429506452619. All steady powers below 0.007429506441711. Persists for sufficiently close passive rational filters. |
 | [All steady voltages under a heat cap](science/quantum-transport/2026-12-20-free-voltage/README.md) | Proposed computer-assisted separation and attainable upper bracket on the gap | Mean power advantage between 5.70 and 5.735 times 10⁻¹³. Fixed eight-band circuit, both polarities, unstable states included. |
 | [Beyond mixtures of steady engines](science/quantum-transport/2026-12-20-steady-mixtures/README.md) | Proposed global power inequalities under a heat cap at fixed voltage | All gate offsets, positive probe temperatures and steady mixtures including idling. Finite passive realizations exist. Practical precision unknown. |
 | [Autonomous heat engine at fixed voltage](science/quantum-transport/2026-12-20-gate/README.md) | Proposed computer-assisted comparison over all gate offsets and positive probe temperatures | 20.9013–20.9016% more power at exactly the same heat. Under a cap a verified steady point wins. |

@@ -101,6 +101,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Steady power need not bound sustained power](science/quantum-transport/2026-12-20-cycle-power/README.md) · One fixed passive circuit can sustain a stable oscillation above the entire steady power range. Every voltage, polarity and equilibrium is allowed, with no limit on steady heat input. The gain is only 1.468–1.471 parts per billion in this example.
+
 [All steady voltages at matched heat](science/quantum-transport/2026-12-20-free-voltage/README.md) · A passive cycle produces more power than any steady mixture of its device, even with both lead potentials independently adjustable. A second calculation bounds the advantage above as well as below. The difference is about one ten-billionth of cycle power.
 
 [Can steady mixtures imitate a passive cycle?](science/quantum-transport/2026-12-20-steady-mixtures/README.md) · In two designs the periodic output lies beyond all combinations of steady settings, including unstable ones, at the same or lower heat and fixed voltage. The larger certified relative gap exceeds 0.706 parts per million. The proof also covers sufficiently close finite passive filters.
