@@ -101,6 +101,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[An oscillating heat engine at matched heat](science/quantum-transport/2026-12-20-gate/README.md) · The same seven fixed filters at a different static offset give a 20.9% advantage over every attracting steady setting. Either allowing unused heat or dropping stability reverses the verdict. Interval proofs include both counterexamples.
+
 [Three readings of a chaotic current](science/quantum-transport/2026-12-20-three-samples/README.md) identify the full state on a designed hyperbolic attractor. Two continuous measurements cannot suffice. An explicit decoder, exact periodic counts and a sharp allowance for drift, gain and missing readings extend the result.
 
 [More than 1,110-fold autonomous current modulation](science/quantum-transport/2026-12-20-contrast/README.md) on a static reciprocal path at fixed voltage. The interval proof controls pulse shape, period and transverse stability. Conditional timing and count tests address noise. This circuit consumes power.

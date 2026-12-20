@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Autonomous heat engine at fixed voltage](science/quantum-transport/2026-12-20-gate/README.md) | Proposed computer-assisted comparison over all gate offsets and positive probe temperatures | 20.9013–20.9016% more power at exactly the same heat. Under a cap a verified steady point wins. |
 | [Three samples and a stable inverse](science/quantum-transport/2026-12-20-three-samples/README.md) | Proposed sharp theorem | Exact count 3+m+b+2s+e for m drift coefficients, gain flag b, s arbitrary replacements and e erasures on a designed chaotic attractor. |
 | [Autonomous current pulses](science/quantum-transport/2026-12-20-contrast/README.md) | Proposed computer-assisted bounds | Peak to trough 1,110 to 1,113. Two-duration count test with conditional error below 0.112%. Electrical input required. |
 | [Oscillation at matched heat](science/quantum-transport/2026-12-20-engine-cycle/README.md) | Proposed computer-assisted comparison | Four finite circuits with stable cycle above the nearby stable equilibrium at the same voltage and heat. Local gate comparison, no global gain claim. |
