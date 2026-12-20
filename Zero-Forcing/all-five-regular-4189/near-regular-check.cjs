@@ -1,0 +1,14 @@
+'use strict';
+const {strict: assert}=require('node:assert');
+const dn=406269n, dd=36875n;
+assert.equal(dn*125n*10n*125n*767n,dd*234n*(43n*125n*767n+152n*10000n));
+assert((11n*44n*125n-2n*8n*343n)*1000n-3n*44n*125n*10n>767n*13n*44n*125n);
+assert(233n*5n>4n*286n);
+assert(24n*767n*125n>4n*152n*1000n);
+assert(234n*24n<9n*125n*5n);
+assert(dn>11n*dd);
+assert((dn+2n*dd)*200n>2603n*dd);
+assert(117n*767n*dd*50000n>1493n*250n*1000n*(dn+dd));
+assert(2603n**1493n*50000n**50000n>200n**1493n*53981n**50000n);
+assert(266n**266n*16n**16n*50000n**500n<32n**32n*250n**250n*53981n**500n);
+console.log('Near-regular comparison: all exact guards passed.');
