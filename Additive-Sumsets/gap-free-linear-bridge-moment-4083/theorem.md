@@ -1,0 +1,52 @@
+# A gap-free seven-mark second-moment sector from exact bridges and rank-drop compression
+
+Work with the seven-mark finite-degree arithmetic model of 4017 and 4078. Let \(R,M\) be the first reciprocal dual length and the reciprocal shortest projected dual length, respectively, and let \(G_b\) be the minimal generator count. On a dyadic shell \(R\asymp T,\ M\asymp S\), with \(T,S\ge1\), put
+\[
+ A=b^{4/5}S^{-6},\qquad C=b^{12/5}T^{-3}S^{-5}.
+\]
+**Theorem.** Without any endpoint-spacing, support, angle, primality, or comparable-radius assumption,
+\[
+ \mathbb E[G_b^2;\ R\asymp T,M\asymp S]\ \ll A+A^{1/9}C^{8/9}.
+\]
+Consequently for every fixed \(\epsilon>0\), some \(2+\sigma\) moment tends to zero on the union of shells with
+\[
+ S\ge b^{2/15+\epsilon},\qquad T^{24} S^{46}\ge b^{20+\epsilon}.
+\]
+In particular comparable shells \(R\asymp M\gtrsim b^{2/7+\epsilon}\) need no spacing hypothesis; the preceding gap-free condition in 4078 required \(R\asymp M\gtrsim b^{3/10+\epsilon}\). The new theorem also covers materially noncomparable shells, e.g. \((T,S)\asymp(b^{.32},b^{.27})\) where the former \(RM>b^{3/5}\) test does not apply. It does not settle lower annuli or full variance.
+
+## 1. Relation plane and an exact bridge of size \(qH\)
+
+Use true endpoint elimination, with bounded linear map \(F:\mathbb R^5\to\mathbb R^7\) restoring endpoint rows. Native integer relation lattice is \(L_p=\{x:p\cdot x=0\bmod b\}\), normalized \(L=b^{-1/5}L_p\), dual \(\mathcal D=L^*\). Let \(u\) be the shortest dual vector and \(v\) the lift of a shortest nonzero orthogonal projection modulo its line, reduced parallel to \(u\). Write \(D\) for their plane, \(\mathcal S=D\cap\mathbb Z^5\), \(H=\det\mathcal S\). If the image of the unscaled dual section in \((\mathbb R/\mathbb Z)^5\) has order \(e\mid b\), put \(q=b/e\). As in 4031, \(p\bmod e\in\mathcal S\bmod e\) and \(qH\ll b^{3/5}/(TS)\). Indeed the section's normalized covolume is \(b^{2/5}H/e\) and is \(\|u\|\|\operatorname{proj}_{u^\perp}v\|\asymp1/(TS)\). The equality holds because \(u\) and the projection of \(v\) are primitive, so \(u,v\) generate the dual plane lattice. Thus the layer lattice \(L\cap D^\perp\) has covolume of this same order. A covering-radius upper bound \(Q_2\ll b^{2/5}/(TS)\) follows by transference from the integer rank-three wedge lower bound \(b^{3/5-1}\) divided by the first two wedge lengths; see 4023/4031.
+
+The saturated integer perpendicular lattice has covolume \(H\) (unimodular orthogonal lattice determinant identity). Its intersection \(\Lambda=L_p\cap D^\perp\) has index at most \(q\) inside it: \(p\cdot x=0\bmod e\) for each integral \(x\perp D\), so the remaining congruence has image of order at most \(q\). Hence \(\det\Lambda\le qH\). For unused label set \(O\) put \(\Lambda_0=\Lambda\cap\ker F_O\). This is a full lattice in \(D^\perp\cap\ker F_O\), since \(F_O\) has an integer matrix in a \(\Lambda\)-basis. It still has covolume \(\ll qH\): the orthogonal coarea determinant formula is
+\[
+ \det\Lambda_0 \cdot \det(F_O\Lambda)
+   = \det\Lambda\cdot \operatorname{Jac}(F_O|_{(\ker F_O)^\perp\cap D^\perp}).
+\]
+This follows by taking a basis of the kernel lattice and adjoining lifts of an image basis, then orthogonally projecting the lifts off the kernel. The Jacobian is bounded by dimensional constants, and \(F_O\Lambda\) is an integer lattice in its span, thus has covolume at least one. Rank zero uses the empty determinant convention.
+
+For either target support \(C_0\), suppose its projection of \(F(\operatorname{span}\Lambda_0)\) contains a nonzero nonnegative vector. Choose one positive coordinate \(i\), scale it to one, and use signed relation columns and negative slack unit columns to represent \(e_i\), omitting slack at \(i\). Here relation columns are the \(F\)-images of independent successive-minimum lattice vectors of \(\Lambda_0\). Their product of native norms is \(O(qH)\) by Minkowski's second theorem, each norm is at least one, and their \(F\)-image norms are bounded above by a constant times their native norms. A minimal nonnegative conic representation uses linearly independent columns; otherwise shift along a dependence until a coefficient vanishes. Choose an invertible integer row minor on these columns. Cramer's rule and multiplication by the absolute denominator yield nonnegative integer coefficients. The numerator on any selected relation column is bounded by the product of norms of the **other** selected native vector columns, up to constants, by Hadamard; joining the norm of that selected relation column therefore costs \(O(qH)\), not a power of \(qH\). Signed copies of the same column cannot appear twice in an independent set, and all slack columns have unit length. Summing the resulting full relation contributions gives an integer lattice displacement of norm \(O(qH)\), nonnegative on the target, with a positive marked entry, and zero throughout \(O\). The target coordinates obey this in all rows: coefficients were already a conic solution, and the chosen minor computes those same coefficients. After normalization the bridge length is \(O(b^{2/5}/(TS))\). This strengthens the power-cost lift from 4031 and allows either endpoint within the target.
+
+## 2. The same shell bound whether or not a bridge exists
+
+Fix \(0<z\le1/2\), and restrict to nearest endpoint distance \(\eta_1\ge z\). The height estimate of 3889 gives total monomial degree \(O(b^{1/5}T/z)\), hence normalized representative differences have radius \(O(T/z)\). The dual pairings with \(u,v\) take integer values and give \(O(z^{-2}T/S)\) affine layers: \(\|u\|\ll1/T\), \(\|v\|\ll1/S\), and \(S\ll T\) by shortestness and parallel reduction. A component-tree edge has disjoint representative supports \(A_0,C_0\); orient toward the smaller support \(C_0\), of size at most three. Unused rows are \(O\). Sum over finitely many support pairs.
+
+If the bridge exists, add it to the source monomial. If all active source coordinates retain positivity, the new monomial shares a label with each representative, contradiction. A coordinate can be lost only in an intrinsic strip of width at most the normalized bridge length about the zero row in the layer: the row's variation is at most its restriction norm on \(D^\perp\) times that bridge length. A row vanishing on \(D^\perp\) is unaffected. Count lattice points by thickening this strip by covering cells of radius \(Q_2\). With layer determinant \(\asymp1/(TS)\), its bound is \(O(TS(T/z)^2 b^{2/5}/(TS))\) per layer, giving \(O(z^{-4}b^{2/5}T^3/S)\). If \(Q_2\) exceeds the candidate radius, the coarse height bound \(O((T/z)^5)\) for the count is dominated by the same expression, since \(b^{2/5}/(TS)\gtrsim T/z\) in that case. This coarse bound is the successive-minima estimate in 3889.
+
+If no bridge exists, projection of \(F(D^\perp\cap\ker F_O)\) onto \(C_0\) is proper (the full space has positive vectors), and therefore has dimension at most two. In any pairing layer intersected with the unused-zero constraints, the target monomial's exponents are, up to sign, the \(C_0\)-projection of the unnormalized relation difference. They lie in an affine space of dimension at most two. Some at most two coordinate rows are injective there, so the integer box of side \(O(b^{1/5}T/z)\) contains \(O((b^{1/5}T/z)^2)\) possible target monomials. Each monomial determines its own fiber, with boundedly many component edges. Multiply by the layer count for the identical \(O(z^{-4}b^{2/5}T^3/S)\) bound. This includes non-full supports, endpoint placements, and all exact-rank-drop directions.
+
+Squaring and applying the 4017 two-witness shell census \(O(T^{-6}S^{-4})\) gives contribution \(\ll z^{-8} A\) on \(\eta_1\ge z\).
+
+## 3. A nearest-gap gain on the determinant census
+
+The event \(R\asymp T,M\asymp S\) supplies some saturated native plane \(\mathcal S\) of height \(H\ll e b^{-2/5}/(TS)\) with \(p\bmod e\in\mathcal S\bmod e\). For a fixed such plane and \(e\), the relaxed residue vectors modulo \(b\) satisfying the membership condition number \(b^5/e^3\), by saturation. Choose them uniformly. For each fixed coordinate \(j\), its marginal is uniform on multiples modulo \(b\) of \(g=\gcd(e,x_j,y_j)\) for an integral basis \(x,y\) of \(\mathcal S\): the relaxed set is an additive subgroup, its coordinate projection is the specified subgroup (all lifts by \(e\) are free), and fibers have equal size. Among these multiples the probability of \(1\le p_j\le zb\), or \(b-zb\le p_j<b\), is at most \(z\) for each side, since \(\lfloor zb/g\rfloor/(b/g)\le z\). Importantly zero is excluded by the actual sample. This is valid even if the coordinate vanishes identically modulo \(e\). Union over coordinates and both sides. Summing the rank-two integer height bound \(O(H^5)\) of 4017 with the membership cost \(e^{-3}\) yields
+\[
+ \Pr(R\asymp T,M\asymp S,\eta_1\le z)
+ \ll z\, b^{-2}(TS)^{-5}\sum_{e\mid b}e^2
+ \ll z(TS)^{-5}.
+\]
+The actual primitive, distinct, nonzero sample has size \(\asymp b^5\), so restriction to it only changes absolute constants; the union has been counted in the relaxed larger sample. No conditional angle or shape independence enters.
+
+On these small nearest-gap configurations the spacing-free 4078 global cap gives \(G_b\ll b^{6/5}T\). Thus their squared contribution is \(\ll z C\). Combine with section 2 and take \(z=\min(1/2,(A/C)^{1/9})\), establishing the displayed moment bound. On the stated shell region \(A\ll b^{-6\epsilon}\) and \(A^{1/9}C^{8/9}=b^{20/9}T^{-8/3}S^{-46/9}\ll b^{-\epsilon/9}\). The \(O(\log^2 b)\) relevant shells and universal \(G_b=O(b^2)\) cap then permit some \(\sigma>0\). All coordinate geometry is native, and the same argument is valid up to bounded chart constants if dual directions are selected there.
+
+**Prior work and scope.** 3889 supplies height/lattice count, 4017 supplies the two-short incidence and integer plane count, 4023/4031 supply layer geometry, third-wedge lower bound and earlier sign-bridge method, and 4078 supplies the spacing-free global cap. The new steps are the index/coarea/minima linear-size bridge, compression in every obstructed support rather than excluding rank-drop cases, and the subgroup-based single-gap saving on the plane census. No unrestricted variance or priority claim. Independent internal audit checked the exact coarea index and Cramer products, including zero rows and rank zero, the intrinsic-width and projection counts, and the subgroup nearest-gap census. No external peer review.
