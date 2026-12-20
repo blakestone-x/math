@@ -73,3 +73,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 99. A finite cycle against every steady setting
 
 [Equal heat at fixed voltage](2026-12-20-gate/README.md) gives a 20.9013–20.9016% advantage for an attracting cycle against every attracting equilibrium of case A. The cycle delivers about 1.966e−7 at heat 1.238e−6. An unstable equilibrium wins at exact heat. Another stable equilibrium wins under a cap. The critical bandwidth also produces a discontinuous change of the global stable power curve for small negative mistuning. Replayed the 1,024-phase certificate, regenerated a separate guide, verified the two operating roots via global exclusion with UBSan, checked the critical width and Gauss nodes, reproduced both shooting diagnostics and enclosed the cap counterexample. Next test a price on heat against even unstable steady mixtures.
+
+## 100. A passive engine outside the steady convex hull
+
+[Steady mixtures](2026-12-20-steady-mixtures/README.md) at constant voltage can include both stable and unstable solutions, arbitrary gate offsets and idling. An attracting cycle beats them even at an upper heat budget, by over 0.706 parts per million of cycle power for the thin band. Two sanitized sweeps passed with 352 and 348 central score tests. Both rational quadrature checks, six exact normalized products and determinant checks at four orders passed. Weighted spectral convergence transfers both inequalities to finite rational scatterers, with no effective pole budget. Next allow every lead potential independently.

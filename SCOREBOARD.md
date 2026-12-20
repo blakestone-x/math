@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Beyond mixtures of steady engines](science/quantum-transport/2026-12-20-steady-mixtures/README.md) | Proposed global power inequalities under a heat cap at fixed voltage | All gate offsets, positive probe temperatures and steady mixtures including idling. Finite passive realizations exist. Practical precision unknown. |
 | [Autonomous heat engine at fixed voltage](science/quantum-transport/2026-12-20-gate/README.md) | Proposed computer-assisted comparison over all gate offsets and positive probe temperatures | 20.9013–20.9016% more power at exactly the same heat. Under a cap a verified steady point wins. |
 | [Three samples and a stable inverse](science/quantum-transport/2026-12-20-three-samples/README.md) | Proposed sharp theorem | Exact count 3+m+b+2s+e for m drift coefficients, gain flag b, s arbitrary replacements and e erasures on a designed chaotic attractor. |
 | [Autonomous current pulses](science/quantum-transport/2026-12-20-contrast/README.md) | Proposed computer-assisted bounds | Peak to trough 1,110 to 1,113. Two-duration count test with conditional error below 0.112%. Electrical input required. |

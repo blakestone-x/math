@@ -101,6 +101,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Can steady mixtures imitate a passive cycle?](science/quantum-transport/2026-12-20-steady-mixtures/README.md) · In two designs the periodic output lies beyond all combinations of steady settings, including unstable ones, at the same or lower heat and fixed voltage. The larger certified relative gap exceeds 0.706 parts per million. The proof also covers sufficiently close finite passive filters.
+
 [An oscillating heat engine at matched heat](science/quantum-transport/2026-12-20-gate/README.md) · The same seven fixed filters at a different static offset give a 20.9% advantage over every attracting steady setting. Either allowing unused heat or dropping stability reverses the verdict. Interval proofs include both counterexamples.
 
 [Three readings of a chaotic current](science/quantum-transport/2026-12-20-three-samples/README.md) identify the full state on a designed hyperbolic attractor. Two continuous measurements cannot suffice. An explicit decoder, exact periodic counts and a sharp allowance for drift, gain and missing readings extend the result.
