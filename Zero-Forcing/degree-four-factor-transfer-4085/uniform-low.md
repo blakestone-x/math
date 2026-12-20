@@ -1,0 +1,25 @@
+# Universal degree-four rooted and ordinary zero-forcing low range
+
+**Theorem.** For every finite simple graph of minimum degree at least four, the path inequality holds at ranks \(k\le .31 n\). In the rooted variant it suffices that every eligible actor has degree at least four, with no degree restriction at the suppressed vertex. Neither all ranks nor a high-girth statement is claimed.
+
+Delete from a uniform \(\ell\)-set \(S\) every blue eligible vertex with at most one white neighbor; the remaining set \(T\) and each of its subsets are stalled, since deleting blue vertices can only raise the white-neighbor count at retained eligible vertices. This uses the eligible-actor convention (ordinary or suppressed-root) throughout. Only proper subsets are counted, as \(\ell<n\). The degree-four certificate probability is the worst among eligible degrees at least four by restricting to four chosen neighbors. At \(t=\ell/n\) it equals
+\[
+ \frac{(\ell)_4}{(n)_4}\bigl[4-3t+12(1-t)/(n-4)\bigr],
+\]
+with value zero if \(\ell<4\). Indeed among the five distinguished entries exactly four blue including the actor or all five are allowed. Bounding each ratio by \(t\) except the \(i=3\) factor gives
+\[
+ \frac{(\ell)_4}{(n)_4}\le t^4\left[1-\frac{3(1-t)}{t(n-3)}\right].
+\]
+Hence the certificate probability is at most \(a_4(t)=t^4(4-3t)\) whenever \(t\le 4(n-4)/(7n-24)\): multiply the bracket, discard the negative cross term, and use \(3(4-3t)/(t(n-3))\ge 12/(n-4)\). This is a conservative \(n\)-fold estimate for both ordinary and rooted. In particular \(\mathbb E|T|\ge n[t-a_4(t)]\).
+
+For \(n\ge750\), use 4045 below \(r=k/n=1/12\). Its sparse transfer only needs the path failed fraction \(\le e^{-k^2/n}\), valid also for the rooted path because \(\prod_{i=0}^{k-1}(1-k/(n-i))\le e^{-k^2/n}\). The eligible degree-four hypothesis strengthens its degree-three sparse initial-certificate estimates. For the remaining range, choose \(\ell=\lfloor Ln\rfloor\) in each fixed rational row of the checker; hence \(L-1/750\le t\le L\). On these rows \(L<4(750-4)/(7\cdot750-24)\), and this right-hand ratio increases with \(n\). Also \(a_4'(t)=t^3(16-15t)\) increases until \(t=.8\); the checker ensures \(a_4'(L)<1\). Thus \(\mathbb E|T|\ge mn\) for the row-specific \(m<(L-1/750)-a_4(L-1/750)\).
+
+Use exact uniform Jensen, as in 4080: \(F_k/\binom nk\ge\binom{mn}{k}/\binom\ell k\), because all \(k\)-subsets of \(T\) fail, each prescribed subset is in \(S\) with probability \(\binom\ell k/\binom nk\), and the real binomial is convex increasing above \(k-1\) with zero extension below. Dividing by the rooted path fraction \(\binom{n-k}{k}/\binom nk\) and bounding \(\ell/n\le L\), its logarithm is at least
+\[
+ n[E(r)+mH(r/m)-LH(r/L)]-\log[L/(L-r)]-\log[(1-r)^2/(1-2r)].
+\]
+The integrand log((m−z)/(L−z)) is decreasing, so its left sum is at least its integral. The rooted path log ratio has a left-sum surplus at most log((1−r)²/(1−2r)), its endpoint variation. The additional log(L/(L−r)) debit is conservative. Here \(E(r)=(1-2r)\log(1-2r)-2(1-r)\log(1-r)\) and \(H(u)=-u\log u-(1-u)\log(1-u)\). On a row \([a,b]\), the bracket is bounded below by \(E(a)+mH(b/m)-LH(a/L)\) since \(E\) increases and \(H\) decreases on \([1/2,1]\), with \(a/L>1/2\) and \(b<m\). Both variation terms increase with \(r\). The checker verifies the bracket is positive and that 750 times the bracket exceeds both combined corrections at \(b\), certifying 21 consecutive intervals from \(1/12\) to .31. The unrooted path has the smaller failed-set target and separately uses its own certificate count.
+
+For \(5\le n<750\) apply the degree-four first-actor union bound \(4n\binom{n-5}{k-4}\), or \(4(n-1)\binom{n-5}{k-4}\) if rooted, followed by the exact uniform Markov deletion comparison if necessary. The per-actor first-force count \(d\binom{n-d-1}{k-d}\) decreases for \(d\ge4\) in this range. For \(\ell\), grouped certificate probability is \([4\binom\ell4(n-\ell)+5\binom\ell5]/[5\binom n5]\). When \(B=|S\setminus T|\le\ell-k\) one can choose a failed \(k\)-set from \(S\); Markov gives normalized failure fraction at least \((1-\mathbb EB/(\ell-k+1))/\binom\ell k\), since each chosen set is contained in only \(\binom{n-k}{\ell-k}\) possible supersets. The exact replay discharges all 86,699 parameter pairs in each version: ordinary 45,771 initial + 40,928 deletion, rooted 45,810 initial + 40,889 deletion. Orders 2–4 cannot meet the eligible-degree hypothesis; orders 0–1 and rank zero are direct.
+
+Run `node uniform-check.cjs`. Independently replayed all 21 windows and both ordinary/rooted finite comparisons. Rational logs are enclosed via scaled atanh series and binary reduction; the explicit Taylor tail and rounding allowance are checked. No graph census. The improvement combines the uniform Jensen method in 4080 with a favorable degree-four finite-population factor. Original Boyer et al. arXiv:1801.08910; initial actors Curtis et al. arXiv:2208.12899; related decomposition German arXiv:2605.10836v2. Targeted prior search did not find a matching degree-four linear coefficient range. No priority or external-review claim.
