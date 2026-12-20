@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+**Zero-forcing closure under clique completions:** [Simultaneous completion of neighborhoods of connected sets](Zero-Forcing/neighborhood-completion-closure-4081/theorem.md) shrinks zero-forcing closure, even with overlapping neighborhoods and specified simplicial actors suppressed. The proof extends to b-forcing and gives a local closure test.
+
 **Zero-forcing extensions:** [A spanning four-cycle-free five-factor suffices](Zero-Forcing/five-factor-four-cycle-free-4075/theorem.md), even with triangles everywhere and arbitrary extra host edges. [A bounded-overlap six-factor extension](Zero-Forcing/six-factor-one-repeat-4077/theorem.md) now permits embedded complete bipartite K₂,₃ subgraphs, unlimited variable overlap multiplicity, and up to 5% local exceptions. [The stronger rooted comparison](Zero-Forcing/rooted-minimum-six-transfer-4075/theorem.md) now also holds on the localized min-degree-six four-cycle and bounded-overlap six-factor classes.
 
 **Zero forcing at minimum degree five:** [Every ordinary and rooted coefficient satisfies the path bound](Zero-Forcing/minimum-five-local-four-cycle-4080/theorem.md) when a spanning minimum-degree-five subgraph has no four-cycle through degree-five to degree-seven vertices. Triangles, higher-degree four-cycles and arbitrary extra host edges are allowed. [Without short-cycle restrictions](Zero-Forcing/minimum-five-local-four-cycle-4080/uniform-low.md), the ordinary degree-five bound reaches 40.9% of the graph order; the [rooted low bound](Zero-Forcing/minimum-five-local-four-cycle-4080/rooted-low.md) needs degree five only at eligible actors.
