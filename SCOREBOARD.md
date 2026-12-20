@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Weighted rational step](science/quantum-transport/2026-12-20-weighted-step/README.md) | Proposed sharp asymptotic | Uniform in location count for one jump, explicit constants at fixed count and a unique limiting shape. |
 | [Opposite power signs at identical heat](science/quantum-transport/2026-12-20-equal/README.md) | Proposed computer-assisted result at fixed leads, including local stability | Seven poles give both outcomes inside the lead ranges. Two suffice for externally driven bistability and are minimal with zero lead-to-probe background. |
 | [Multiple steady states with two probes](science/quantum-transport/2026-12-20-multistability/README.md) | Proposed analytic theorem for any two distinct reservoir states | At least n stable states and n−1 saddles with n+4 simple determinant poles. No uniform power or relaxation guarantee. |
 | [Bistable thermoelectric probes](science/quantum-transport/2026-12-19-bistability/README.md) | Proposed computer-assisted counterexample to joint uniqueness | Two stable states and a saddle in one reciprocal four-port. Six simple poles suffice for opposite power signs. |
