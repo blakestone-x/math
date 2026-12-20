@@ -5,7 +5,7 @@
 - At a matched eligible actor use the [four-nonmate-neighbor pattern](theorem.md): there is no pattern if the four selected neighbors contain both ends of a block, and otherwise the pattern is the actor and those four neighbors.
 - At each unmatched eligible actor choose any five graph neighbors. For each four-subset of these, make a pattern of the actor and those four, discarding the pattern if it asks for both endpoints of the same block.
 
-A pattern requests each of its five vertices as the blue endpoint of its block. Join two patterns if they request opposite endpoints of a common block. Suppose the resulting graph has maximum degree at most 11. If \(n\) is even and \(d\le 5n/12\), or if \(n\) is odd and \(d\le 3n/40\), all ordinary (respectively endpoint-rooted) Boyer coefficients hold. This does not assert these local pattern hypotheses for general near-perfect matchings.
+A pattern requests each of its five vertices as the blue endpoint of its block. Join two patterns if they request opposite endpoints of a common block. Suppose the resulting graph has maximum degree at most 11. If \(n\) is even and \(d\le 5n/12\), or if \(n\) is odd, \(n\ge21\), and \(d\le 3n/40\), all ordinary (respectively endpoint-rooted) Boyer coefficients hold. This does not assert these local pattern hypotheses for general near-perfect matchings.
 
 ## Lopsided comparison
 
@@ -27,9 +27,9 @@ is nondecreasing in \(r\) for \(u<1\). Replace \(r\) by \(117/250\). The logarit
  A=\prod_{j=1}^8(2000-234j)=85646314096134522142720,\qquad
  B=\prod_{j=1}^8(2000-117(8+j))=1816285011062767974400.
 \]
-Thus the ratio is at least \((A/B)^{k/8}\ge (A/B)^{1173n/4000}\). The exact inequality \(4^{2000}A^{117}>5^{2000}B^{117}\) proves the transfer at probability \((4/5)^n\). If \(d\le 5n/12\) the local-lemma probability is at least \((23/25)^{8n/3}>(4/5)^n\), since \((23/25)^8>(4/5)^3\). In particular a perfect-matching asymmetric local-lemma proof only needs the product of its avoidance weights to be at least \((4/5)^n\).
+Thus the ratio is at least \((A/B)^{k/8}\ge (A/B)^{117n/2000}\). The exact inequality \(4^{2000}A^{117}>5^{2000}B^{117}\) proves the transfer at probability \((4/5)^n\). If \(d\le 5n/12\) the local-lemma probability is at least \((23/25)^{8n/3}>(4/5)^n\), since \((23/25)^8>(4/5)^3\). In particular a perfect-matching asymmetric local-lemma proof only needs the product of its avoidance weights to be at least \((4/5)^n\).
 
-**Odd order.** Here \(d\ge1\), so \(d\le 3n/40\) gives \(n\ge21\). The corresponding product ratio has factors \((n-1-2i)/(n-k-i)\), all at least 1. For \(i<k/2\), writing \(x=i/n\), the factor is at least \((1-r-1/n)/(1-3r/2)>8/5\): the factor decreases in \(x\), and the resulting lower bound increases in \(r\) for \(n\ge21\); evaluate at \(r=117/250,n=21\). The number of such factors is \(\lceil k/2\rceil>7n/30\). Also \(n+4d\le39n/30\), and the exact inequality \((23/25)^{39}(8/5)^7>1\) finishes the transfer.
+**Odd order.** Use the stated order guard \(n\ge21\). The corresponding product ratio has factors \((n-1-2i)/(n-k-i)\), all at least 1. For \(i<k/2\), writing \(x=i/n\), the factor is at least \((1-r-1/n)/(1-3r/2)>8/5\): the factor decreases in \(x\), and the resulting lower bound increases in \(r\) for \(n\ge21\); evaluate at \(r=117/250,n=21\). The number of such factors is \(\lceil k/2\rceil>7n/30\). Also \(n+4d\le39n/30\), and the exact inequality \((23/25)^{39}(8/5)^7>1\) finishes the transfer.
 
 ## Nonvacuity without a perfect matching
 
