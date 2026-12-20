@@ -31,3 +31,5 @@ For every even \(t\ge6\), another family has \(t/2-1\) cycles of length \(2t-2\)
 ## Status
 
 The result concerns square-order forests of cycles with ordinary time \(t\) and persistent reveals, not all graphs or fresh-menu-only play. [Bonato, Marbach, Marcoux and Mishura](https://arxiv.org/abs/2505.10727) introduced liminal burning. Their general disconnected examples involving cliques do not give this cycle-forest extremum. Targeted searches found no identical theorem; no priority claim is made. An independent internal audit reconstructed both exact perturbation examples, the two-round disclosure argument, and the sharp extremal construction. The proof is analytic; a finite arithmetic replay was an optional check, not a proof dependency. No external peer review.
+
+**Nonsquare extension.** The [companion proof](nonsquare.md) determines the exact worst-case width at every nonsquare order with \(\lceil\sqrt n\rceil\ge6\).
