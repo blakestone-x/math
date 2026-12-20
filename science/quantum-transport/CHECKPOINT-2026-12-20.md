@@ -77,3 +77,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 100. A passive engine outside the steady convex hull
 
 [Steady mixtures](2026-12-20-steady-mixtures/README.md) at constant voltage can include both stable and unstable solutions, arbitrary gate offsets and idling. An attracting cycle beats them even at an upper heat budget, by over 0.706 parts per million of cycle power for the thin band. Two sanitized sweeps passed with 352 and 348 central score tests. Both rational quadrature checks, six exact normalized products and determinant checks at four orders passed. Weighted spectral convergence transfers both inequalities to finite rational scatterers, with no effective pole budget. Next allow every lead potential independently.
+
+## 101. Independent choice of both lead potentials
+
+[All steady mixtures under a heat cap](2026-12-20-free-voltage/README.md) permits both polarities and no restriction on component heats. The cycle delivers 0.005605263817478 at 0.013793273885410 heat. A direct comparison using 3,960 exterior and 5,875 interior interval tests passed with UBSan. A pair of unstable witnesses evaluated separately with 32 nodes on each band nearly matches the cycle. Gap strictly between 5.70 and 5.735 times 10⁻¹³, at equality or under the cap. The escape estimate and limiting occupation tests extend strict separation to sufficiently accurate finite passive circuits. Next remove heat entirely from the competitor constraints.

@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [All steady voltages under a heat cap](science/quantum-transport/2026-12-20-free-voltage/README.md) | Proposed computer-assisted separation and attainable upper bracket on the gap | Mean power advantage between 5.70 and 5.735 times 10⁻¹³. Fixed eight-band circuit, both polarities, unstable states included. |
 | [Beyond mixtures of steady engines](science/quantum-transport/2026-12-20-steady-mixtures/README.md) | Proposed global power inequalities under a heat cap at fixed voltage | All gate offsets, positive probe temperatures and steady mixtures including idling. Finite passive realizations exist. Practical precision unknown. |
 | [Autonomous heat engine at fixed voltage](science/quantum-transport/2026-12-20-gate/README.md) | Proposed computer-assisted comparison over all gate offsets and positive probe temperatures | 20.9013–20.9016% more power at exactly the same heat. Under a cap a verified steady point wins. |
 | [Three samples and a stable inverse](science/quantum-transport/2026-12-20-three-samples/README.md) | Proposed sharp theorem | Exact count 3+m+b+2s+e for m drift coefficients, gain flag b, s arbitrary replacements and e erasures on a designed chaotic attractor. |
