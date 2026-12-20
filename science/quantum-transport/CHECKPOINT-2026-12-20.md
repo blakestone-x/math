@@ -137,3 +137,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 115. Small groups, stable operation and equal heat
 
 [One shared vertex in each triangle](2026-12-20-components/README.md) is sufficient for inverse-square loss against the reciprocal ceiling at temperatures 2 and 1. Limiting each probe to one lead per triangle gives inverse-square-root loss, even with autonomous motion. Verified the two interval allocation inclusions. Globally attracting pairs can approach the ceiling. A different construction with one prescribed repeated pole location has exponentially many stable powers in arithmetic progression at exactly the reference heat. No order or precision guarantee. The invariant resource argument also appears in the concurrent contribution at checkpoint 104.
+
+## 116. One pulse exposes a nonlinear failure
+
+[One floating reservoir](2026-12-20-anticipation/README.md) with constant scattering has exactly one confined whole-line solution, which for a voltage pulse from equilibrium is already above the lead temperature before the pulse starts. With an unperturbed past the response cools toward zero instead. Exact rational checks give pre-pulse temperature above 1.00429 versus one and post-pulse temperature below 0.491 versus above one at scaled time five in the specified test. This is an inconsistency of the continuum feedback assumptions with a causal confined response.

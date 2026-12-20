@@ -109,6 +109,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[A nonlinear thermometer test](science/quantum-transport/2026-12-20-anticipation/README.md) exposes a failure of a coherent feedback model. The unique confined response anticipates an arbitrary voltage pulse. An equilibrium past instead leads to cooling toward zero. The diagnosis concerns the model alone.
+
 [Connections and stability at matched heat](science/quantum-transport/2026-12-20-components/README.md) · With N one-mode probes a shared lead contact in each triangle changes the best gap from order N⁻¹ᐟ² to N⁻². A separate rational design has exponentially many attracting powers at exactly the same heat, all at inverse-square loss.
 
 [An exact count of unstable feedback modes](science/quantum-transport/2026-12-20-response/README.md) · A coherent reservoir law passes periodic entropy tests but gives exactly n growing roots with n floating probes at common equilibrium. Even arbitrary passive linear loading preserves the count in the stated continuum model.
