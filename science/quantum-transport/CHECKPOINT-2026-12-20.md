@@ -165,3 +165,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 122. Confinement and pulse response for coupled reservoirs
 
 [Grounded constant unitary networks](2026-12-20-thermal-network/README.md) admit confined responses exactly for active voltages with uniformly bounded local mean square. Selection near steady operation is unique. A pulse from equilibrium forces every affected probe to cool toward zero instead. Before a pulse the confined solution can have opposite signs at two probes and infinitely many switches on odd directed rings. Replayed the rational signs with both temperature margins above 4.8 × 10⁻⁹ at scaled time −3. This tests an unbounded continuum feedback rule, with no implication of physical anticipation.
+
+## 123. Detailed balance, diagonal scaling and oscillatory signs
+
+[An irreducible grounded probe matrix](2026-12-20-detailed-balance/README.md) has internal detailed balance exactly when its inverse grounded Laplacian has real spectrum at every positive diagonal storage scaling. With imbalance one can expose oscillating signs in a positive weighted average before the pulse under the whole-line condition. A slower real mode can mask them on one probe. Checked 4,576 irreducible matrices with 8,090 asymmetric triples, all negative discriminants. This is a model diagnosis.

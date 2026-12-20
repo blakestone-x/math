@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Detailed balance and sign changes](science/quantum-transport/2026-12-20-detailed-balance/README.md) | Proposed characterization | Real spectrum at every storage scaling exactly under internal balance. Nonlinear sign proof and parity tests. 8,090 negative discriminants. |
 | [Thermal feedback in networks](science/quantum-transport/2026-12-20-thermal-network/README.md) | Proposed model diagnosis | Existence for exactly the drives with bounded local mean square on active leads. Pulse from equilibrium gives exponential cooling. A reciprocal pair gives opposite signs under confinement. |
 | [Voltage at peak power and optimal band arrays](science/quantum-transport/2026-12-20-voltage-array/README.md) | Proposed proof with interval checks | Exact transition to infinitely many bands. Near the critical temperature ratio the voltage gap closes geometrically with band count and power collapses as its square root. |
 | [Passive oscillation with two resonances](science/quantum-transport/2026-12-20-two-resonances/README.md) | Proposed construction and sharp point-contact count | Two simple poles with static background, two probes and one mode per port. Three isolated energies needed for point contacts at any probe count. No minimum speed. |

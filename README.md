@@ -109,6 +109,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[A test for internal detailed balance](science/quantum-transport/2026-12-20-detailed-balance/README.md) uses a three-index Schur complement to expose complex eigenvalues. For confined thermal feedback, a positive spatial average or at most n−1 readings of a single probe suffice to reveal repeated sign changes.
+
 [A network test of coherent thermal feedback](science/quantum-transport/2026-12-20-thermal-network/README.md) gives an exact mean-square voltage condition for confined responses. Equilibrium initial data before a pulse instead force every affected probe to cool toward zero in this model.
 
 [One optimal energy band gives way to infinitely many](science/quantum-transport/2026-12-20-voltage-array/README.md) as the required voltage at peak power rises. The proposed proof covers the transition at every temperature ratio above 0.860005510… and gives the entire power frontier just above that ratio.
