@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Universal voltage excess at peak power](science/quantum-transport/2026-12-20-voltage-limit/README.md) | Computer-assisted enclosure | Between 3.67090844756 and 3.670914 times 10⁻⁸. Both potentials free. Absolute normalized voltage difference. |
 | [Three holding times expose irreversibility](science/quantum-transport/2026-12-20-three-clocks/README.md) | Proposed sharp characterization | One choice works for every binary stationary autocovariance. Two slowdowns can fail at every size from four on. Checked 216 integer settings and 9,198 jump triples. |
 | [Detailed balance and sign changes](science/quantum-transport/2026-12-20-detailed-balance/README.md) | Proposed characterization | Real spectrum at every storage scaling exactly under internal balance. Nonlinear sign proof and parity tests. 8,090 negative discriminants. |
 | [Thermal feedback in networks](science/quantum-transport/2026-12-20-thermal-network/README.md) | Proposed model diagnosis | Existence for exactly the drives with bounded local mean square on active leads. Pulse from equilibrium gives exponential cooling. A reciprocal pair gives opposite signs under confinement. |

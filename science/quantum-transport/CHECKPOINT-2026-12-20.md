@@ -173,3 +173,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 124. Three longer waits characterize irreversibility
 
 [Finite irreducible continuous-time Markov chains](2026-12-20-three-clocks/README.md) violate detailed balance exactly when three holding-time increases can force all transition probabilities to cross stationarity infinitely often. The same choices work for all pairs of binary observables. Integer multipliers suffice. Two can fail for every size from four on, even in a four-state example with initially real simple spectrum. Replayed two determinant tests, 216 integer settings, the irreducible cubic and 9,198 jump triples. The example with multipliers 7, 7, 3 and 1 loses over 400 orders of magnitude per period. Existence gives no uniform detectability.
+
+## 125. Six significant digits for the universal voltage excess
+
+[Across all temperature ratios](2026-12-20-voltage-limit/README.md), the largest normalized voltage gain at global maximum power lies between 3.67090844756 and 3.670914 times 10⁻⁸. Three narrow intervals suffice to give the same rounded answer. Replayed the two lower certificates and both upper checks including the sharp 2,476 single-variable, 507 curvature and 3,486 other rectangle tests. The exact maximizing ratio is unknown here.

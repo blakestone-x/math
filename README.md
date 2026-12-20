@@ -112,6 +112,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[How far can voltage at peak power exceed the single-line value?](science/quantum-transport/2026-12-20-voltage-limit/README.md) The universal excess rounds to 3.67091 × 10⁻⁸ in normalized units. Three intervals already reach this precision. The change alone offers little incentive for hardware investment.
+
 [Three holding times expose irreversibility](science/quantum-transport/2026-12-20-three-clocks/README.md) in finite irreducible continuous-time Markov chains. Under failure of detailed balance, lengthening the waits in at most three states can force infinitely many crossings of the new stationary values for every transition probability. Three is sharp. The jumps keep their destination probabilities.
 
 [A test for internal detailed balance](science/quantum-transport/2026-12-20-detailed-balance/README.md) uses a three-index Schur complement to expose complex eigenvalues. For confined thermal feedback, a positive spatial average or at most n−1 readings of a single probe suffice to reveal repeated sign changes.
