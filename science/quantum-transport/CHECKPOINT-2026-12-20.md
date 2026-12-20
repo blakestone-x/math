@@ -153,3 +153,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 119. Calibration on withheld sweeps and thermal summaries
 
 [Electrical study](2026-12-20-heat-leak/conductance/README.md) on a separate molecular junction with 198 development gates and 110 withheld gates. Adding phase reduced absolute prediction error from .270818 to .164510 pA. Replayed the primary and finite-excitation checks on the digest-pinned noncommercial 4TU file. A 10% gain change alerted only two of five blocks. [Thermal summaries](2026-12-20-heat-leak/measured/README.md) reproduce two endpoint estimates and isolate an offset-invariant discrepancy under a common slope model. Simultaneous heat and current waveforms from an eligible device remain necessary for an end-to-end test.
+
+## 120. Two resonances can sustain a periodic current
+
+[The sharp three-site proof and two-pole realization](2026-12-20-two-resonances/README.md) separate point contacts from resonances. With any finite number of probes, two isolated energies forbid periodic motion. A passive symmetric rational four-port with two simple poles and a constant background can produce it for every distinct lead pair. With both thermal and chemical driving the design can select either power sign. Both reduced Hopf checks and three 70-digit spectral tests reproduced. No finite bandwidth or signal guarantee. The one-pole case with arbitrary background remains open here.
