@@ -133,3 +133,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 114. A sign constraint and a feedback obstruction
 
 [The coherent source model](2026-12-20-response/README.md) has exactly n growing roots at common equilibrium with n grounded floating reservoirs and arbitrary passive analytic loading. Reciprocal amplitude scattering with symmetric real passive loading makes every growing root real. All nonzero thermal directions detect at least one pole. The proof uses instantaneous local fluxes in an unbounded continuum. At one fixed resonance, exact entropy coefficient enclosures separate −0.06655118724 and +0.10094593921 for two preparations. All 38 directed ring tests passed. Test finite spectral and temporal resolution before extrapolating to instruments.
+
+## 115. Small groups, stable operation and equal heat
+
+[One shared vertex in each triangle](2026-12-20-components/README.md) is sufficient for inverse-square loss against the reciprocal ceiling at temperatures 2 and 1. Limiting each probe to one lead per triangle gives inverse-square-root loss, even with autonomous motion. Verified the two interval allocation inclusions. Globally attracting pairs can approach the ceiling. A different construction with one prescribed repeated pole location has exponentially many stable powers in arithmetic progression at exactly the reference heat. No order or precision guarantee. The invariant resource argument also appears in the concurrent contribution at checkpoint 104.

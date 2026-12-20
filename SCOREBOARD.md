@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Small components and matched heat](science/quantum-transport/2026-12-20-components/README.md) | Proposed proofs and interval calculation | One shared contact per triangle gives inverse-square loss. Pairs allow global convergence. One repeated pole location permits exponentially many stable powers. |
 | [Thermometer feedback](science/quantum-transport/2026-12-20-response/README.md) | Proposed analytic theorem and interval test | Exactly n growing roots for n floating probes at common equilibrium with any passive analytic load. One resonant filter distinguishes two sources by opposite entropy signs. |
 | [Prescribing many equilibria](science/quantum-transport/2026-12-20-interpolation/README.md) | Proposed theorem and interval certificate | Positive quadrature gives 2m+4 simple determinant poles for m states. A six-node check places two sinks of opposite power signs and a saddle. |
 | [Optimal voltage at peak power](science/quantum-transport/2026-12-20-optimal-bias/README.md) | Proposed theorem and interval checks | A threshold at 0.860005510… separates single-line and multiband voltage regimes. Eight optimal power enclosures have width 10⁻¹⁰. |

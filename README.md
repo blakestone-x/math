@@ -109,6 +109,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Connections and stability at matched heat](science/quantum-transport/2026-12-20-components/README.md) · With N one-mode probes a shared lead contact in each triangle changes the best gap from order N⁻¹ᐟ² to N⁻². A separate rational design has exponentially many attracting powers at exactly the same heat, all at inverse-square loss.
+
 [An exact count of unstable feedback modes](science/quantum-transport/2026-12-20-response/README.md) · A coherent reservoir law passes periodic entropy tests but gives exactly n growing roots with n floating probes at common equilibrium. Even arbitrary passive linear loading preserves the count in the stated continuum model.
 
 [Prescribed equilibria](science/quantum-transport/2026-12-20-interpolation/README.md) link an extended Chebyshev theorem to a four-port device. Two floating reservoirs allow any finite list of nearby sink and saddle targets, with independent local adjustment of six quantities at each target. The construction can require extremely small widths.
