@@ -110,6 +110,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Three holding times expose irreversibility](science/quantum-transport/2026-12-20-three-clocks/README.md) in finite irreducible continuous-time Markov chains. Under failure of detailed balance, lengthening the waits in at most three states can force infinitely many crossings of the new stationary values for every transition probability. Three is sharp. The jumps keep their destination probabilities.
+
 [A test for internal detailed balance](science/quantum-transport/2026-12-20-detailed-balance/README.md) uses a three-index Schur complement to expose complex eigenvalues. For confined thermal feedback, a positive spatial average or at most n−1 readings of a single probe suffice to reveal repeated sign changes.
 
 [A network test of coherent thermal feedback](science/quantum-transport/2026-12-20-thermal-network/README.md) gives an exact mean-square voltage condition for confined responses. Equilibrium initial data before a pulse instead force every affected probe to cool toward zero in this model.

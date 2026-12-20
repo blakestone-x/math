@@ -169,3 +169,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 123. Detailed balance, diagonal scaling and oscillatory signs
 
 [An irreducible grounded probe matrix](2026-12-20-detailed-balance/README.md) has internal detailed balance exactly when its inverse grounded Laplacian has real spectrum at every positive diagonal storage scaling. With imbalance one can expose oscillating signs in a positive weighted average before the pulse under the whole-line condition. A slower real mode can mask them on one probe. Checked 4,576 irreducible matrices with 8,090 asymmetric triples, all negative discriminants. This is a model diagnosis.
+
+## 124. Three longer waits characterize irreversibility
+
+[Finite irreducible continuous-time Markov chains](2026-12-20-three-clocks/README.md) violate detailed balance exactly when three holding-time increases can force all transition probabilities to cross stationarity infinitely often. The same choices work for all pairs of binary observables. Integer multipliers suffice. Two can fail for every size from four on, even in a four-state example with initially real simple spectrum. Replayed two determinant tests, 216 integer settings, the irreducible cubic and 9,198 jump triples. The example with multipliers 7, 7, 3 and 1 loses over 400 orders of magnitude per period. Existence gives no uniform detectability.
