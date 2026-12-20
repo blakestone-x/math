@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Autonomous current oscillation](science/quantum-transport/2026-12-20-oscillation/README.md) | Proposed computer-assisted theorem | Two floating probes suffice and one is impossible. In the six-band case a fixed-voltage attracting orbit is enclosed independently of the local bifurcation. |
 | [Repeated voltage switching](science/quantum-transport/2026-12-20-switching/README.md) | Proposed computer-assisted proof | Two resonances, two floating probes and a 4.44-fold current separation at one holding voltage. Verified 32,132 trajectory pieces with ordinary and widened error bounds. |
 | [Steady states and runaway heating](science/quantum-transport/2026-12-20-existence/README.md) | Proposed theorem with two independent threshold certificates | Two poles guarantee existence for any finite connected probe network. Three suffice for failure. An explicit critical width is enclosed to 10⁻²⁸. |
 | [Weighted rational step](science/quantum-transport/2026-12-20-weighted-step/README.md) | Proposed sharp asymptotic | Uniform in location count for one jump, explicit constants at fixed count and a unique limiting shape. |

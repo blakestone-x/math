@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[One floating Fermi probe cannot sustain a cycle. Two can.](science/quantum-transport/2026-12-20-oscillation/README.md) At fixed voltages and equal lead temperatures, a reciprocal four-port has a verified attracting current oscillation. The maximum current magnitude is 1.28065 to 1.28070 times the minimum. This circuit consumes electrical power.
+
 [Voltage-only switching](science/quantum-transport/2026-12-20-switching/README.md) of two persistent currents is now supported by a complete interval trajectory certificate through startup and arbitrarily many cycles. Both states consume power.
 
 [A sharp threshold for probe heating](science/quantum-transport/2026-12-20-existence/README.md) guarantees a steady state for all connected networks of determinant degree at most two. Three poles can force indefinite heating of a single probe. The predicted growth changes from a square root to a cube root at the critical width.
