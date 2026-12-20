@@ -43,3 +43,9 @@ In the example with lead states (0,2) and (16,1), the critical width lies betwee
 [The path device](2026-12-20-oscillation/README.md) with temperatures 2 and 2 and chemical potentials −6.01 and 6.01 has a stable periodic current with magnitude ratio between 1.28065 and 1.28070. Both the six-band and four-pole constructions prove a supercritical Hopf bifurcation. One probe has a strict potential excluding all nonconstant periodic solutions. In the four-pole construction the two lead currents jointly identify phase on small cycles. The basic examples require electrical work.
 
 All six Python transcripts matched. Independent integer C++ checks with UBSan enclosed a cycle at the specified voltage through 4,096 Hermite panels. The finer pass used 65,536 slices and enclosed the period in [52376.9,52394.2] model time units. This proves attraction locally and leaves the global basin open. Test whether a thermal gradient alone can sustain the effect and quantify sensitivity to physical losses.
+
+## 93. A singular limit for the small extra contact
+
+[The leakage law](2026-12-20-leakage/README.md) determines the steady temperature, the slow linear rate and the scaled evolution on the entire time half-line. At fixed positive population inversion with resonant leakage the temperature is exponentially large in the inverse peak. Constant leakage instead gives inverse square root growth. The resonant law has an additive refinement with vanishing absolute error.
+
+The numerical checks use direct energy integration, 60-digit pole sums and arrival times in a symmetric setup. At width 1/4 the temperature ranges from 5.20 to 467,125 for two added channels separately with peak 0.01. These extremes depend strongly on the unbounded spectrum. Test truncation and finite probe bands before attempting a hardware interpretation.
