@@ -27,3 +27,9 @@ The scripts check polynomial identities, allocation examples, the complex produc
 ## 89. One voltage control for two persistent readings
 
 [The two-resonance test](2026-12-20-pulse/README.md) gives certified local folds near biases 12.9508413877 and 13.8793472667, verified again by direct numerical integration of the occupations on real energies. Two certified neighborhoods of attraction at 13 correspond to hot currents near −0.05742142 and −0.25492683. Both states draw power. In BDF and Radau simulations the larger pulses change the current on return to 13 and two shorter controls preserve it. All four replay transcripts matched. The local proofs leave the full pulse paths and global bifurcation diagram open.
+
+## 90. Existence ends at three poles
+
+[The coupled network proof](2026-12-20-existence/README.md) traps all trajectories inside a common compact region after finite time for determinant degree at most two. The degree of the balance equations is +1. If the equilibria are regular their number is odd. Three poles suffice for no positive-temperature solution, even with one probe, one mode at each terminal, reciprocal routing and arbitrary distinct fixed lead states.
+
+In the example with lead states (0,2) and (16,1), the critical width lies between 3.4852557526962618778128015592 and that number plus 10⁻²⁸. Digamma intervals and an independent 256-panel integer Taylor integration give the same endpoint signs. At the threshold temperature grows as the cube root of time. Below it, temperature grows as the square root. Just above, relaxation time diverges as the inverse cube of the detuning. The four replay transcripts matched, including transient tests from three initial states. Inspect high-energy leakage and the constant-density assumption before applying the result.

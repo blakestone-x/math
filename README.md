@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[A sharp threshold for probe heating](science/quantum-transport/2026-12-20-existence/README.md) guarantees a steady state for all connected networks of determinant degree at most two. Three poles can force indefinite heating of a single probe. The predicted growth changes from a square root to a cube root at the critical width.
+
 [Sharp orders for passive step filters](science/quantum-transport/2026-12-20-weighted-step/README.md) cover every budget of distinct resonance locations. At fixed count the limiting transition profile is unique, with an explicit Bessel formula.
 
 [The same heat input can accompany opposite electrical power](science/quantum-transport/2026-12-20-equal/README.md) in one fixed passive circuit. A nine-equation certificate enforces equal heat at two stable states. In a separate externally powered family, two shared resonances can support at least 2ⁿ stable readings with 2n floating probes.

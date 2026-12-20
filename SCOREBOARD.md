@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Steady states and runaway heating](science/quantum-transport/2026-12-20-existence/README.md) | Proposed theorem with two independent threshold certificates | Two poles guarantee existence for any finite connected probe network. Three suffice for failure. An explicit critical width is enclosed to 10⁻²⁸. |
 | [Weighted rational step](science/quantum-transport/2026-12-20-weighted-step/README.md) | Proposed sharp asymptotic | Uniform in location count for one jump, explicit constants at fixed count and a unique limiting shape. |
 | [Opposite power signs at identical heat](science/quantum-transport/2026-12-20-equal/README.md) | Proposed computer-assisted result at fixed leads, including local stability | Seven poles give both outcomes inside the lead ranges. Two suffice for externally driven bistability and are minimal with zero lead-to-probe background. |
 | [Multiple steady states with two probes](science/quantum-transport/2026-12-20-multistability/README.md) | Proposed analytic theorem for any two distinct reservoir states | At least n stable states and n−1 saddles with n+4 simple determinant poles. No uniform power or relaxation guarantee. |
