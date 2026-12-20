@@ -125,3 +125,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 112. Voltage at the global power maximum
 
 [Fixed direct filters](2026-12-20-optimal-bias/README.md) have a sharp temperature threshold in (0.8600055100, 0.8600055102). Optimize both potentials, allowing both polarities. Through this ratio a single interval gives the frontier above step voltage. At 2 and 1, voltage 1.20 allows power in (0.0958890202, 0.0958890203). Above threshold local and global voltage excesses have exponents 2 and 7.143… at onset. Verified exact series, 993 outer tests, 16 derivative boxes and eight design enclosures.
+
+## 113. Positive quadrature and prescribed operating points
+
+[The zero count](2026-12-20-interpolation/README.md) pairs shifted powers of any positive order with logarithmic multiples. For power companions with exponents up to one in magnitude, the exact universal range follows from a boundary contribution at infinity and a four-function counterexample. Two probes admit independent local control of 6m state and output coordinates at m selected equilibria. Verified 4,706 interlacings, 3,600 with repeated columns, 200 dyadic matrices, 18 offset samples and the six-node interval certificate. Common width scale 10⁻⁷⁰ in that example.
