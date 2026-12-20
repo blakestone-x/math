@@ -2,7 +2,7 @@
 
 ## Start here: strongest results
 
-**Large trees dominate even paths:** [A proof of Behague–Crudele–Noel–Simbaqueba Conjecture 8.1](Tree-Homomorphisms/large-trees-even-path-domination-4100/theorem.md) gives an explicit polynomial size threshold. For each fixed path with an even number of vertices, every sufficiently large tree has at least its normalized homomorphism density per edge, in every host graph. Internally independently audited; no external peer review yet.
+**Large trees dominate even paths:** [A proof of Behague–Crudele–Noel–Simbaqueba Conjecture 8.1](Tree-Homomorphisms/large-trees-even-path-domination-4100/theorem.md) gives an explicit polynomial size threshold. For each fixed path with an even number of vertices, every sufficiently large tree has at least its normalized homomorphism density per edge, in every host graph. [Review PDF and LaTeX source](Tree-Homomorphisms/large-trees-even-path-domination-4100/README.md). Internally independently audited; no external peer review yet.
 
 **Zero-forcing closure under clique completions:** [Simultaneous completion of neighborhoods of connected sets](Zero-Forcing/neighborhood-completion-closure-4081/theorem.md) shrinks zero-forcing closure, even with overlapping neighborhoods and specified simplicial actors suppressed. The proof extends to b-forcing and gives a local closure test.
 

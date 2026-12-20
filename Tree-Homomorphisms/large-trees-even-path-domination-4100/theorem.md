@@ -4,7 +4,7 @@
 
 **Theorem (Conjecture 8.1 of Behague–Crudele–Noel–Simbaqueba).** Write \(P_{m+1}\) for the path with \(m\) edges. For each odd \(m\ge3\), every tree \(H\) with
 \[
-E=|E(H)|\gem\big[(2m-1)(8m-12)+2\big]
+E=|E(H)|\ge m\big[(2m-1)(8m-12)+2\big]
 \]
 satisfies \(t(H,G)^m\ge t(P_{m+1},G)^E\) for every nonempty finite graph \(G\). The case \(m=1\) holds for every nontrivial tree, as also follows from the certificate below by choosing the two bipartite orientations onto \(K_2\) equally: the unique edge load is \(E\) and both vertex loads are \((E+1)/2\le E\). The stated threshold is sufficient, not sharp.
 
