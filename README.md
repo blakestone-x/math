@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+**Zero forcing at girth five:** [Every coefficient satisfies the path bound](Zero-Forcing/high-girth-degree-six-4063/theorem.md) if degrees are at least six and no degree-six vertex meets a vertex of degree greater than sixteen. Separately, minimum degree six alone suffices through 45.7% of the graph order.
+
 **Bipartite zero forcing:** [Every coefficient satisfies the path bound](Zero-Forcing/bipartite-minimum-degree-five-4055/theorem.md) on bipartite graphs of minimum degree at least five. The same proof covers a broader independent-side class, and the lower 34.9% of ranks at minimum degree five in general.
 
 **Zero forcing at minimum degree seven:** [Every coefficient satisfies the path bound](Zero-Forcing/absolute-minimum-degree-seven-4052/theorem.md) on graphs of minimum degree at least seven. Any smallest counterexample must now be connected with minimum degree three through six; its maximum degree is not bounded by this result. [Rooted version](Zero-Forcing/rooted-nonroot-degree-seven-4058/theorem.md): seven suffices at every vertex allowed to act, with no condition on the suppressed root.
