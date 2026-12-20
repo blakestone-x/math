@@ -35,7 +35,7 @@
 
 **Catch-Up terminal strategy:** [Exact win–loss parity with one high outlier](Catch-Up/one-outlier-parity-4093/theorem.md) holds even with arbitrary holes among the low counters. It gives real nearby losing terminal positions without an exact midpoint, not a solution of the opening conjecture. [A compressed threshold strategy](Catch-Up/many-outlier-threshold-parity-4097/theorem.md) gives an exact parity law for arbitrarily many high counters under an explicit separation condition.
 
-**Odd-period fence returns:** [On a strictly convex C² oval with a proper fixed-length successor](Square-Partitions/odd-return-finite-contact-order-4091/theorem.md), every odd-period return set is finite or the entire circle. Nonexact returns cannot be infinitely flat. Successor existence and isolated unequal cycles remain open.
+**Odd-period fence returns:** [On a strictly convex C² oval with a proper fixed-length successor](Square-Partitions/odd-return-finite-contact-order-4091/theorem.md), every odd-period return set is finite or the entire circle. Nonexact returns cannot be infinitely flat. Successor existence and isolated unequal cycles remain open in general. [A near-disk rigidity theorem](Square-Partitions/near-disk-odd-rational-fence-rigidity-4102/theorem.md) now excludes nondisks at every fixed odd-denominator rational rotation, without assuming exact finite order.
 
 **Six-mark packing:** [A certified strict joint local minimum at the balanced shape](Additive-Sumsets/six-mark-certified-balanced-minimum-4082/theorem.md) improves the rigorous global upper bound to 0.11968645692. The local minimum is not established as global. [Parity wedges give a uniform lower bound of 0.09425](Additive-Sumsets/six-mark-parity-wedges-4088/theorem.md).
 

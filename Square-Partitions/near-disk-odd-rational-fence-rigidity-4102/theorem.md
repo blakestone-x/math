@@ -1,0 +1,28 @@
+# Near-disk rigidity for every fixed odd-denominator rational fence rotation
+
+**Theorem.** Fix a reduced rational \(p/q\in(0,1/2)\) with \(q\) odd. There exists \(\varepsilon_{p,q}>0\) such that if a positively curved strictly convex planar oval, after scale and translation, has normalized \(C^2\) support function within \(\varepsilon_{p,q}\) of the unit disk and admits a continuous degree-one proper global common-length chord successor as in [4072](../c2-quarter-rotation-fence-rigidity-4072/theorem.md), with rotation number \(p/q\), then it is a disk. The successor is not assumed to have exact order \(q\). Equivalently, in this neighborhood a \(q\)-periodic orbit of winding \(p\) already forces the disk. In particular no near-disk nondisk has an isolated five-return of either winding. The neighborhood may depend on \(p/q\); there is no uniform claim over rational angles and no assertion of rigidity for arbitrary walls.
+
+Write the normalized support function as \(1+g(\theta)\), with mean \(g=0\) and its first sine and cosine coefficients zero by translation. Put \(n(\theta)=(\cos\theta,\sin\theta)\), \(T=n'\), \(Y=g n+g'T\), so the wall is \(X=n+Y\). The chord law with advance \(u=f(\theta)-\theta\in(0,\pi)\) is
+\[
+Y(\theta+u)-Y(\theta)=(A(u,L)-1)(n(\theta+u)-n(\theta)),\qquad
+A(u,L)=L\,\cot(u/2)/(\pi-u).
+\]
+Put \(U=2\pi p/q\). Either the actual advance is identically \(U\), or its range includes \(U\): for a degree-one increasing circle map of rational rotation number there is a \(q\)-return (otherwise \(f^q-(\mathrm{id}+2\pi p)\) would have a fixed strict sign uniformly on the circle, contradicting the rotation number by iteration). The average advance on this orbit is \(U\). Translate back to normal-angle coordinates, which are valid for a support function sufficiently close to the unit disk.
+
+Initially, for every \(\theta\), \(|A(u,L)-1|\le(\pi/2)\|Y'\|_\infty\) by the chord law, \(|n(\theta+u)-n(\theta)|=2\sin(u/2)\ge2u/\pi\), and integrating \(Y'\). The same bound holds for \(U\), so \(L\) is in a compact neighborhood of its disk value \(1/A(U,1)\) when \(\|g\|_{C^2}\) is small. The function \(A(\cdot,L)\) is smooth strictly decreasing with derivative nonzero on the proper range. From the same bound and monotonicity, all \(u\) lie in a fixed compact interior neighborhood of \(U\) for sufficiently small \(\|g\|_{C^2}\) (bracket \(U\) by two fixed proper angles and compare their \(A\)'s). Now use the chord law again with the chord denominator bounded below, to get \(|A(u,L)-1|\le C\|Y\|_\infty\) and likewise for \(U\). The mean value theorem on this compact interval now yields
+\[
+ \|u-U\|_\infty\le C\|Y\|_\infty\le C\|g\|_{C^1}.
+\]
+
+Let \(Sg(\theta)=g(\theta+U)\), \(s=\sin(U/2),c=\cos(U/2)\). Projection onto the actual midpoint normal \(n(\theta+u/2)\) kills the right side of the chord law. Projection of the fixed-window expression \(Y(\theta+U)-Y(\theta)\) onto \(n(\theta+U/2)\) equals
+\[
+ \mathcal L_U g=c(S-I)g-s(S+I)g'.
+\]
+This follows from the signs of \(T(\theta+U)\cdot n(\theta+U/2)=-s\) and \(T(\theta)\cdot n(\theta+U/2)=s\). Replacing the midpoint normal and changing the terminal argument incurs bounded errors \(C\|u-U\|_\infty\|Y\|_\infty\) and \(\|u-U\|_\infty\|Y'\|_\infty\), respectively. Therefore
+\[
+ \|\mathcal L_Ug\|_\infty\le C\|g\|_{C^2}\|g\|_{C^1}.
+\]
+
+Since \(q\) is odd and \(S^q=I\), \(S+I\) is boundedly invertible on continuous functions, with inverse \(\frac12\sum_{j=0}^{q-1}(-S)^j\). The only Fourier kernel of \(\mathcal L_U\) has frequencies \(0,\pm1\): on mode \(k\) the multiplier is \(c(e^{ikU}-1)-iks(e^{ikU}+1)\), which vanishes exactly when \(\tan(kU/2)=k\tan(U/2)\), and nontrivial rational-angle resonances are excluded by [Van Cyr, Theorem 1](https://arxiv.org/abs/1103.5072). There is no division at a tangent pole because \(e^{ikU}+1\ne0\) for odd \(q\). Thus on the normalized subspace there is a coercivity bound \(\|g\|_{C^1}\le C\|\mathcal L_U g\|_\infty\). To prove it by contradiction, take a sequence of \(C^1\)-norm one and with residual tending to zero. Uniform compactness gives a subsequence converging in \(C^0\); the identity \(g'=s^{-1}(S+I)^{-1}[c(S-I)g-\mathcal L_U g]\) gives uniform convergence of its derivatives, so the limit has \(C^1\)-norm one but is in the prohibited normalized kernel. Combining the two inequalities and making \(\|g\|_{C^2}\) sufficiently small implies \(g=0\).
+
+**Prior and scope.** [Gutkin](https://arxiv.org/abs/1012.2448) supplies the classical fixed-angle spectral equation and [Van Cyr](https://arxiv.org/abs/1103.5072) solves its rational nonresonance. The variable-window linearization already appears in database batch 3988, which treats a formal bifurcation at an irrational resonance and specifically notes a Sobolev closed-range failure there. The odd finite shift here gives sup-norm coercivity and the nonlinear chord law lets it apply when only rotation is prescribed. Previous 3966 covers exact-five without near-disk restriction, 3986 fixed-wall finiteness of successors, and 4041 an open exclusion for certain different walls. Wang–Wang's nearby-disk fencing comparison is a minimization statement, not this fixed-length nonminimizing successor rigidity. Even denominator has a different leading shift behavior and is not claimed. Independent internal reconstruction checked the actual-to-fixed midpoint projection, compact-interval MVT estimate, and bounded inverse on the normalized support subspace. No external refereeing or general arbitrary-wall rigidity claim.
