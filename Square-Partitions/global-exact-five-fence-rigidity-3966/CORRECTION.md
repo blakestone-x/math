@@ -9,3 +9,5 @@ As a result the unrestricted-in-shape global exact-five disk conclusion from 396
 **Partial repair.** A [separate corrected proof](../corrected-exact-five-fence-rigidity-4112/theorem.md) restores disk rigidity in winding two, including C² arclength walls. For winding one it reduces the unresolved nonround possibilities to 20 or 70 repeat events. The original all-windings conclusion is not restored.
 
 **Further repair.** The [closed-word folded support certificate](../fence-winding-one-seventy-event-4114/theorem.md) excludes 70 events in winding one. Only the 20-event case remains in winding one; the general fence conjecture is not settled.
+
+**Completed repair.** [A new winding-one proof](../complete-exact-five-fence-rigidity-4118/theorem.md) rules out nonround exact five directly by the forced high-singleton palindrome, without either the erroneous rotation inference or the 70-event reduction. Together with the corrected winding-two proof it establishes the original conditional exact-five disk conclusion at C² arclength regularity. The historical proof remains invalid. The all-share shortest-fence conjecture is not settled.
