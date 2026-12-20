@@ -53,3 +53,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 94. Sustained cycles from a temperature difference
 
 [Two mechanisms](2026-12-20-thermal-cycle/README.md) with fixed leads. Four simple poles permit exact isolation. Two probes are minimal. A separate construction keeps both probe potentials near the midpoint for any distinct leads. Connected fixed devices settle near equilibrium. Replayed 90-digit return-map samples at five scales and four reduced Hopf diagnostics. The proofs allow extremely remote energies and small signals.
+
+## 95. Universal dynamics and observation
+
+[Four layers of floating probes](2026-12-20-dynamics/README.md) approximate arbitrary fields and one lead readout in first derivatives for any distinct leads. The explicit hyperbolic example has log k entropy per return. Five generic exact samples distinguish all states. Replayed 4,097 target inequalities, 42 sets of periodic separation tests, a separate 15-interval periodic ring by two quadratures and two return-map estimates. The analytic chaos proof allows very small signals. No bench demonstration.
