@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Multiple steady states with two probes](science/quantum-transport/2026-12-20-multistability/README.md) | Proposed analytic theorem for any two distinct reservoir states | At least n stable states and n−1 saddles with n+4 simple determinant poles. No uniform power or relaxation guarantee. |
 | [Bistable thermoelectric probes](science/quantum-transport/2026-12-19-bistability/README.md) | Proposed computer-assisted counterexample to joint uniqueness | Two stable states and a saddle in one reciprocal four-port. Six simple poles suffice for opposite power signs. |
 | [Finite directional four-ports](science/quantum-transport/2026-12-19-nine-poles/README.md) | Proposed computer-assisted separation at equal heat and one mode per port | Nine simple poles exceed 0.37042612 against a reciprocal ceiling below 0.370381. No allowance for control costs. |
 | [Weighted circle polarization](science/quantum-transport/2026-12-19-polarization/README.md) | Optimizing both masses and locations gives a sharp filter degree curve. | Proposed analytic proof, matching rational filters and three independent coefficient enclosures. |

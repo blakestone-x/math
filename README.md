@@ -97,6 +97,10 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 </details>
 
+### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
+
+[Unbounded multistability with just two probes](science/quantum-transport/2026-12-20-multistability/README.md) holds for every fixed pair of distinct reservoirs. A passive reciprocal four-port can have at least n stable equilibria with n+4 simple resonances, even with arbitrarily weak transmission. Each finite target count has its own circuit.
+
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
 [Bistability of coupled thermoelectric probes](science/quantum-transport/2026-12-19-bistability/README.md) gives a counterexample to joint uniqueness with one mode per port. Even the sign of electrical output can depend on the initial state in a passive six-pole device. The powers are tiny.
