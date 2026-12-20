@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+**Bipartite zero forcing:** [Every coefficient satisfies the path bound](Zero-Forcing/bipartite-minimum-degree-five-4055/theorem.md) on bipartite graphs of minimum degree at least five. The same proof covers a broader independent-side class, and the lower 34.9% of ranks at minimum degree five in general.
+
 **Zero forcing at minimum degree seven:** [Every coefficient satisfies the path bound](Zero-Forcing/absolute-minimum-degree-seven-4052/theorem.md) on graphs of minimum degree at least seven. Any smallest counterexample must now be connected with minimum degree three through six; its maximum degree is not bounded by this result.
 
 **Zero-forcing conjecture: [proof map and remaining cases](Zero-Forcing/cubic-dissociation-range-4047/README.md).** A [dissociation-set argument](Zero-Forcing/cubic-dissociation-range-4047/theorem.md) settles the coefficients through a fifth of the graph order for all cubic graphs and all coefficients when a bridge separates off at most two fifths of the vertices. The full conjecture remains open.
