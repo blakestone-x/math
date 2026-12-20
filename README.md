@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+**Zero forcing at minimum degree seven:** [Every coefficient satisfies the path bound](Zero-Forcing/absolute-minimum-degree-seven-4052/theorem.md) on graphs of minimum degree at least seven. Any smallest counterexample must now be connected with minimum degree three through six; its maximum degree is not bounded by this result.
+
 **Zero-forcing conjecture: [proof map and remaining cases](Zero-Forcing/cubic-dissociation-range-4047/README.md).** A [dissociation-set argument](Zero-Forcing/cubic-dissociation-range-4047/theorem.md) settles the coefficients through a fifth of the graph order for all cubic graphs and all coefficients when a bridge separates off at most two fifths of the vertices. The full conjecture remains open.
  An [exact bridge formula and cut-fort bound](Zero-Forcing/rooted-bridge-interface-4051/theorem.md) identify the rooted inequality needed to remove bridges completely.
 
