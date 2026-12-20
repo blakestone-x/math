@@ -154,6 +154,13 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ## Research archive by date
 
+### 20 December 2026 · Longest paths and the depth hidden by noise
+
+[Probability draft](science/computational-time/v6/Longest-paths.pdf) · [Quantum-information draft](science/computational-time/v6/Hidden-depth.pdf) · [Review and adverse evidence](science/computational-time/CHECKPOINT-2026-12-20-review.md)
+
+The [rooted longest-path argument](science/computational-time/v6/rooted.md) proposes both regimes of Foss et al., Conjecture 5.16. A [Brownian excursion formula](science/computational-time/v6/critical-window.md) gives a proposed law at the transition. A separate placement extension has substantial [finite-size misses](science/computational-time/v6/evidence.md). In a laboratory simulation model [two bits of memory](science/computational-time/v6/memory.md) can raise a one-batch task to 98 batches while preserving every isolated pair of wire marginals. These are drafts for independent review.
+
+
 ### 20 December 2026 · [Computational time](science/computational-time/README.md)
 
 Two qubit networks can agree on every sublinear set of inspected wires while their full records require one batch of calls versus nearly the entire sequence. The [proposed proof](science/computational-time/v5/syndrome.md) uses correlated errors and a specified model of laboratory access. The [new collection](science/computational-time/v5/README.md) also covers sparse relativistic clocks, curvature from incomplete readings and a joint asymptotic for longest paths.

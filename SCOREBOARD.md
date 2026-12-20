@@ -1,5 +1,16 @@
 # Proof fleet scoreboard
 
+## [Sparse ordered graphs and hidden quantum depth · 20 December 2026](science/computational-time/CHECKPOINT-2026-12-20-review.md)
+
+| Question | Candidate result | Status |
+|---|---|---|
+| Longest path from vertex one | [Both regimes of Foss et al., Conjecture 5.16](science/computational-time/v6/rooted.md) and a [critical law](science/computational-time/v6/critical-window.md) | Proposed proofs. Shift improved empirical distribution fit in eight of nine settings. |
+| Where do unusually well-connected vertices matter? | [Excursion occupation and placement](science/computational-time/v6/layer.md) | Substantial [quantitative misses](science/computational-time/v6/evidence.md) in paired tests. No reliable finite-size prediction. |
+| How much depth can pair tests miss? | [One versus 98 batches at 100 labs](science/computational-time/v6/memory.md) | Isolated marginals only. [A live test distinguishes the channels](science/computational-time/v6/quantum-review.md). |
+
+[Conjectures I–X](science/computational-time/v6/CONJECTURES.md) · [Seven diagnostics](science/computational-time/v6/verification.txt) · [Release 6 and both manuscripts](science/computational-time/v6/)
+
+
 ## [Computational time · 20 December 2026](science/computational-time/CHECKPOINT-2026-12-20.md)
 
 | Question | Answer in the draft | Verification and scope |

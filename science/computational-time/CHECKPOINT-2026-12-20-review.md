@@ -1,0 +1,32 @@
+# Research checkpoint · 20 December 2026 · validation and extensions
+
+[Release 6](v6/README.md) · [Probability draft](v6/Longest-paths.pdf) · [Quantum-information draft](v6/Hidden-depth.pdf) · [Conjecture register](v6/CONJECTURES.md) · [Diagnostic log](v6/verification.txt)
+
+## Publication decision
+
+The best case for a focused paper is the rooted longest-path question in a [published probability survey](https://doi.org/10.1214/24-PS28). The candidate proofs cover the two hypotheses of Conjecture 5.16 and give a proposed law in a third, intervening range. There is a clear statement an independent expert can accept or refute. Circulate the core argument first. Separate the thin-layer extension until its quantitative misses are understood. A second paper on the exact quantum batch game and its two-bit example also merits specialist review.
+
+The repository records drafts and reproducible diagnostics. The review was internal, by AI collaborators. There is no independent external endorsement, novelty determination, formal proof, journal submission or basis for a physics announcement. None of the models derives a clock from completely unstructured data. The random graphs assume an orientation and the geometric recovery arguments assume a local expansion or supply a smooth geometry.
+
+## What changed mathematically
+
+1. The [rooted analysis](v6/rooted.md) follows a single fastest genealogy below the transition. It strengthens the survey's point-probability claim to agreement in a coupling. In the long regime, [a moving interval and a second moment](v6/stone-iii.md) treat both prescribed and free starts. Finite free starts add a leading correction absent for the prescribed first vertex. The endpoint bound is [included](v6/endpoint.md).
+2. At $np\sim c\log^2(1/p)$, [two ancestral barriers](v6/critical-window.md) give a proposed total-variation comparison with a shifted Yule tree, using the excursion maximum law. A [weighted prefix estimate](v6/prefix.md) addresses an infinite-offspring issue in applying a step of the trajectory-transform proof in [Chen, Madaule and Mallein](https://arxiv.org/abs/1507.04506). It recovers the needed transform from their Proposition 3.1. The [joint comparison](v6/race.md) predicts exact identity of the winning path in a specified shared-tree coupling.
+3. The [inhomogeneous model](v6/layer.md) uses edge probabilities determined by the receiving vertex. Compressing pauses on separate ancestral lines produces an excursion occupation functional. The [limiting placement argument](v6/placement.md) rules out every finite collection of atoms as an optimizer. [Mean and rounding bounds](v6/means.md) separate a limiting lattice effect from uncontrolled finite-size corrections.
+4. A [finite game](v6/game.md) gives a model-specific reduction from unknown laboratories to a scheduling problem. [Two bits of memory](v6/memory.md) achieve $n-2$ batches at error below one half despite independent uniform two-wire marginals. The [general exact extremum](v6/exact.md) is $n-k$. [Replacement and refresh](v6/robust.md) permit quantitative robustness tests. [Two-batch thresholds](v6/two-batches.md) strictly decrease with every added lab in the proposed proof. A [separate obstruction](v6/overlap.md) works at the first opportunity to compress larger budgets.
+5. The [clock audit](v6/clock-review.md) identifies a reachability obstruction even with high mean degree. The [curvature audit](v6/geometry-review.md) improves the proposed bound on surviving measurements compatible with a hidden curvature direction to $11.2N+19323$. The [large-dimension speed calculation](v6/speed-review.md) deserves independent scrutiny as a distinct probability problem.
+
+## Validation and failures worth preserving
+
+The previous release's manifest and 13 diagnostic programs were checked and its log reproduced. Release 6 adds seven programs. The logs include 15 exact graph laws, 32,768 binary rank comparisons, 25,374 schedules, 27 small adaptive support games, a separate family of 15 exact games, six exact total-variation checks, integer threshold certificates through nine labs and independent modular curvature witnesses. Finite checks cannot resolve unbounded statements.
+
+- In 18,900 homogeneous graph simulations the shift improved the empirical cumulative-distribution fit in eight settings out of nine. A large residual persists in several cases. Grid refinement was necessary. The [test report](v6/evidence.md) records the misses and which cases were added later.
+- The placement tests have 11,425 pairs. Moving the same block inward shortened mean height in all 13 settings. A discrepancy of 11.8 paired standard errors and a growing gap in four follow-up point estimates preclude a claim of accurate finite prediction. The homogeneous conjecture arguments are logically separate.
+- Interpreting isolated marginals as arbitrary local observations fails. [A live three-link protocol](v6/quantum-review.md) sends one bit perfectly in the correlated model, while the reference yields an independent fair bit.
+- Replacing a weighted tail sum with the probability that any prefix crosses the cutoff fails for an unbounded offspring cloud. Bounding the entire population when one successful ancestor suffices also loses the scale of the rooted transition.
+
+## What would change the verdict
+
+A probability referee should check the conversion from the trajectory transform to restricted minima, the transfer to fixed graph size, and the cancellation of untouched blocks for overlapping paths in the long regime. The first two arguments in the [published question](https://pure.hw.ac.uk/ws/portalfiles/portal/141236438/24-PS28.pdf#page=57) are separable. Failure of the second-moment argument would leave the short and critical proofs independently reviewable. Searches of ordered random graphs, branching walks with selection and related limit theorems found the conjecture and earlier ingredients. They cannot exclude a prior solution.
+
+The next target is [Stone IX](v6/CONJECTURES.md), which asks for an estimate uniform as the critical ratio slowly diverges. For the placement result use an independent finite-size analysis and direct simulation before appealing to slow convergence. For the quantum result the highest-value check is whether the schedule lemma exactly captures the intended operational class, followed by the affine rank converse under adaptive schedules. The current work leaves the origin of spacetime unresolved.

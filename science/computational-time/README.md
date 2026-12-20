@@ -4,6 +4,14 @@ Can the minimum depth needed to reproduce independently testable records recover
 
 ## Current release · 20 December 2026
 
+**[Release 6 and the publication assessment](v6/README.md)** · [Longest paths, 33 pages](v6/Longest-paths.pdf) · [Hidden depth, 30 pages](v6/Hidden-depth.pdf) · [Conjectures I–X](v6/CONJECTURES.md) · [Review checkpoint](CHECKPOINT-2026-12-20-review.md)
+
+The leading submission candidate addresses both regimes of [Foss et al., Conjecture 5.16](v6/rooted.md). A [Brownian excursion formula](v6/critical-window.md) predicts the critical distribution. The separate [placement extension](v6/layer.md) missed quantitative predictions on finite graphs, including the largest follow-up. See [the adverse results](v6/evidence.md).
+
+In a [qubit network](v6/memory.md), every isolated pair of wires can agree with an independent reference while the required number of batches rises from one to 98 in a 100-lab example. A [live three-wire experiment](v6/quantum-review.md) distinguishes the processes. The scope of an intervention matters. These are candidate mathematical results requiring external review. The physical origin of time remains open.
+
+## Release 5 · 20 December 2026
+
 **[When computation acts as a clock](v5/README.md)** · [125-page PDF](v5/Computational-time.pdf) · [Eight Stone conjectures](v5/CONJECTURES.md) · [Checkpoint](CHECKPOINT-2026-12-20.md) · [Verification log](v5/verification.txt)
 
 Two qubit networks can agree exactly on every selected group of wires up to a sublinear size. The first takes a single batch of laboratory calls. The second requires nearly the full sequence at low global error. [The proposed separation](v5/syndrome.md#5-fixed-qubits-and-every-sublinear-set-of-inspected-wires) gives a reason to treat long-range correlations as a fundamental assumption in any clock defined by compulsory computation.
