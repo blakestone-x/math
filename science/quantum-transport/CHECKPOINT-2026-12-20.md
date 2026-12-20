@@ -181,3 +181,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 126. Peak efficiency for arbitrary spectra
 
 [At a fixed engine’s power maximum](2026-12-20-peak-efficiency/README.md) the ideal line bounds Fermi efficiency and the Curzon–Ahlborn value is the sharp Bose supremum with both potentials below the support. We prove the full Bose frontier at every peak power, unattained in the open range. For Fermi transport one interval wins near either endpoint and throughout a neighborhood of equal temperatures. Independent checks of the signs and compactness arguments, 56 rounded values reproduced by integer intervals. Intermediate Fermi powers at large temperature differences remain open here.
+
+## 127. Sharp budgets for seeing a hidden oscillation
+
+[The leading oscillation](2026-12-20-clock-budgets/README.md) can have a frequency to decay ratio as small as order χ^(3/2) even with full control of holding times. Three changes suffice to reach this order. Positive rates of bounded ratio give linear order with bounded real multipliers and sharp inverse order for integer budgets. A graph bound gives the exact number for several signed observations. Reproduced the construction on four chains, 256 inverse comparisons, 45,010 discriminants and every graph through six vertices. A worst-case algorithm gives over three million bits per changed multiplier even in a four-state example.

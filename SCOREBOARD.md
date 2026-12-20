@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Coherence and observation budgets](science/quantum-transport/2026-12-20-clock-budgets/README.md) | Proposed proof and algorithm | Sharp worst-case exponent 3/2, linear with bounded positive rate ratios, exact count for multiple signed observations. |
 | [Efficiency at peak power](science/quantum-transport/2026-12-20-peak-efficiency/README.md) | Proposed analytic proof | Sharp Bose, classical and Fermi ceilings at every temperature ratio. Complete finite peak power tradeoff for Bose with potentials below the spectrum and for Fermi near equal temperatures. |
 | [Universal voltage excess at peak power](science/quantum-transport/2026-12-20-voltage-limit/README.md) | Computer-assisted enclosure | Between 3.67090844756 and 3.670914 times 10⁻⁸. Both potentials free. Absolute normalized voltage difference. |
 | [Three holding times expose irreversibility](science/quantum-transport/2026-12-20-three-clocks/README.md) | Proposed sharp characterization | One choice works for every binary stationary autocovariance. Two slowdowns can fail at every size from four on. Checked 216 integer settings and 9,198 jump triples. |

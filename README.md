@@ -114,6 +114,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[What it costs to reveal a hidden oscillation](science/quantum-transport/2026-12-20-clock-budgets/README.md) In an irreversible chain a fast oscillation may be hidden by a slow decay. Even varying every holding time, the best visible coherence can fall to order 3/2 in the original fast ratio. Includes a constructive algorithm.
+
 [How efficient can a filter be at its own maximum power?](science/quantum-transport/2026-12-20-peak-efficiency/README.md) At half the hot temperature the sharp ceilings are 29.2893% for Bose particles, 29.5308% for classical particles and 29.6331% for electrons. Both potentials vary independently. The proof allows arbitrary fixed elastic spectra.
 
 [How far can voltage at peak power exceed the single-line value?](science/quantum-transport/2026-12-20-voltage-limit/README.md) The universal excess rounds to 3.67091 × 10⁻⁸ in normalized units. Three intervals already reach this precision. The change alone offers little incentive for hardware investment.
