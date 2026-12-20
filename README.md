@@ -109,6 +109,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[One optimal energy band gives way to infinitely many](science/quantum-transport/2026-12-20-voltage-array/README.md) as the required voltage at peak power rises. The proposed proof covers the transition at every temperature ratio above 0.860005510… and gives the entire power frontier just above that ratio.
+
 [Two resonances can sustain an oscillating current](science/quantum-transport/2026-12-20-two-resonances/README.md) in the instantaneous probe model for every distinct pair of lead states. Two isolated energies cannot. The tails of a distant resonance matter even when every transmission is uniformly weak.
 
 [Thermal contacts lower the channel minimum from six to four](science/quantum-transport/2026-12-20-heat-leak/Brief.pdf) · Give each floating probe a heat link to its own bath and count all heat supplied. The [new design](science/quantum-transport/2026-12-20-heat-leak/Heat-Paths.pdf) tolerates 172.6 aW at eight channels in the 2 K / 1 K model. The [original architecture](science/quantum-transport/2026-12-20-heat-leak/Leakage-Limits.pdf) tops out near 81.2 aW even after optimizing its filters. Separate [calibration study](science/quantum-transport/2026-12-20-heat-leak/conductance/README.md) on measured sweeps from another device. No prototype validation.
