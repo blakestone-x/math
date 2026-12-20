@@ -1,5 +1,7 @@
 # Can voltage alone select a persistent current?
 
+**Follow-up of 20 December.** A [complete trajectory enclosure](../2026-12-20-switching/README.md) proves indefinite repeated switching for the longer reset of 10,000. The shorter reset and controls below keep their original numerical status.
+
 [One-page protocol](brief.pdf) · [Paper](paper.pdf) · [Proof and simulation details](pulse.md) · [Fixed circuit](../2026-12-20-equal/binary.md)
 
 **Proposed local theorem and numerical experiment.** Two broad resonances, four one-mode terminals, two floating Fermi probes and fixed temperatures 2 and 1. At the same holding bias 13, the model has two locally attracting currents near −0.05742142 and −0.25492683. Both consume power. The larger magnitude is about 4.44 times the smaller. Both probe potentials and temperatures can go outside the ranges set by the leads.

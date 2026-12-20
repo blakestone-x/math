@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Voltage-only switching](science/quantum-transport/2026-12-20-switching/README.md) of two persistent currents is now supported by a complete interval trajectory certificate through startup and arbitrarily many cycles. Both states consume power.
+
 [A sharp threshold for probe heating](science/quantum-transport/2026-12-20-existence/README.md) guarantees a steady state for all connected networks of determinant degree at most two. Three poles can force indefinite heating of a single probe. The predicted growth changes from a square root to a cube root at the critical width.
 
 [Sharp orders for passive step filters](science/quantum-transport/2026-12-20-weighted-step/README.md) cover every budget of distinct resonance locations. At fixed count the limiting transition profile is unique, with an explicit Bessel formula.
