@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+**Zero-forcing extensions:** [A spanning four-cycle-free five-factor suffices](Zero-Forcing/five-factor-four-cycle-free-4075/theorem.md), even with triangles everywhere and arbitrary extra host edges. [The stronger rooted comparison](Zero-Forcing/rooted-minimum-six-transfer-4075/theorem.md) now also holds on the localized min-degree-six four-cycle and bounded-overlap six-factor classes.
+
 **Zero forcing at minimum degree five:** [Every coefficient satisfies the path bound](Zero-Forcing/minimum-five-local-girth-4071/theorem.md) if no vertex of degree five through seven lies on a triangle or four-cycle. There is no maximum-degree or connectivity restriction.
 
 **Zero forcing without four-cycles:** [Every coefficient satisfies the path bound](Zero-Forcing/minimum-six-four-cycle-free-4068/theorem.md) for all four-cycle-free graphs of minimum degree at least six. Triangles and arbitrary maximum degree are allowed. [A localized refinement](Zero-Forcing/minimum-six-four-cycle-free-4068/localized-four-cycles.md) also permits arbitrary four-cycles among degree-eleven-and-up vertices and a small exceptional fraction of lower-degree vertices. The [companion low-density theorem](Zero-Forcing/high-girth-degree-six-4063/theorem.md) needs no cycle restriction and covers ranks through 45.7% of the graph order.
