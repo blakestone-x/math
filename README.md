@@ -107,6 +107,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Free periodic control](science/quantum-transport/2026-12-20-programmed/README.md) attains the full power multiplier given by the maximum cut near Carnot. With one channel per terminal and one or two probes, the steady multipliers of one and three become two and four. This ideal control law excludes driving costs and frequency conversion.
+
 [Two moving probes](science/quantum-transport/2026-12-20-invariant/README.md) retain the sharp steady coefficient near Carnot under common bounds, for every fixed list of channel counts. With reciprocal routing and one channel each, the limiting multiplier stays below four even without common bounds.
 
 [A bound for sustained power at every efficiency](science/quantum-transport/2026-12-20-moving-cut/README.md) · A proposed theorem compares even moving Fermi reservoirs with the optimized direct engine times a maximum cut. For three or more floating reservoirs the multiplier is sharp near Carnot, yet the supremum falls strictly below the comparison at each positive deficit.

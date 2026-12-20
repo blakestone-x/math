@@ -117,3 +117,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 110. Moving reservoirs with a fixed spectrum
 
 [Two probes](2026-12-20-invariant/README.md) give three times the leading direct one-mode power under common bounds, including directional routing. The result covers arbitrary fixed mode counts and controlled spectral tails. With reciprocal unit routing a sequence cannot reach four even with escaping states and spectra. The corresponding shrinking-spectrum coefficient is three. Exact elimination checks passed in 27,716 cases. Resolve arbitrary escaping tails next.
+
+## 111. Attainment by ideal periodic switching
+
+[Prescribed contacts](2026-12-20-programmed/README.md) give attracting responses with the full cut coefficient at any fixed budget. The loss from the cut is at least of square-root order with two or more probes, sharp for three unit probes with variable densities and all lists of four or more probes. The strict uniform bound at all efficiencies now has an explicit coefficient. Checked 7,680 mode lists, 25,520 group balances and four exact damping integrals. No switching cost or frequency conversion in this model.
