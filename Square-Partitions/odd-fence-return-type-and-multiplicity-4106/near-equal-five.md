@@ -1,0 +1,27 @@
+# Near-equal five-returns are simple or quadratic, classified by palindrome symmetry
+
+**Theorem.** In the \(C^2\) arclength setting of 4091, fix \(p=1,2\) and \(U=2\pi p/5\). There is a neighborhood of the equal turn word \((U,\ldots,U)\) such that every unequal five-return in it is simple if its turn word has no cyclic reflection symmetry, and exactly quadratic if its cyclic word can be rotated to a palindrome. In particular near equal turns, neutral returns are precisely the palindromic ones. This concerns genuine marked returns under an assumed proper successor, not existence of such a wall or isolated orbit. No uniform neighborhood radius is specified.
+
+## Closure manifold and its dihedral trace
+
+At \(\sum_i u_i=2\pi p\) choose \(\theta_0=0,\theta_{i+1}=\theta_i+u_i\) and \(n_i=e^{\mathrm i\theta_i}\). The complex closure equation is \(\mathcal C(u)=\sum_{i=0}^4 A(u_i)(n_{i+1}-n_i)=0\). Its differential at equal turns on the sum-zero tangent space is
+\[
+ d\mathcal C(v)=A'(U)(e^{\mathrm iU}-1)\sum_{i=0}^4 e^{\mathrm iUi}v_i.
+\]
+The omitted differential term is the derivative of \(A(U)\sum(n_{i+1}-n_i)\), identically zero on the hyperplane. This has real rank two, with kernel \(K\) the other real Fourier mode in the sum-zero space (mode 2 for \(p=1\) and mode 1 for \(p=2\)). The nearby closed-word manifold is an analytic graph over \(K\) via its orthogonal projection, by the implicit function theorem. It is equivariant for cyclic shifts and reversal: the former rotate the normal chord sum by a common unit factor, and the latter negate and conjugate it. Orthogonal projections commute with these dihedral actions; uniqueness of the small graph gives equivariance of its parameterization.
+
+Let \(\Phi(w)=\operatorname{tr}(T_{u_4}\cdots T_{u_0})\) on that graph, with \(w=0\) the equal word in \(K\). It is cyclically invariant; reversal inverts the product since each transfer is an involution. Since dimension is two and determinant is \(-1\), taking the inverse negates the trace. Each reflection fixes a line in \(K\), and the five reflections give distinct lines (nontrivial Fourier modes of the prime cyclic group of order five have faithful rotations). Consequently \(\Phi\) vanishes on their union and is \(\mathcal P h\), with \(\mathcal P\) a product of linear equations of the five lines and \(h\) analytic. Indeed an analytic function vanishing on one linear coordinate axis is divisible by its defining linear form by its convergent power series; after division, on each remaining line except the origin the removed form is nonzero, so the quotient still vanishes there and at the origin by continuity. A reflection fixes the parameter exactly when it fixes its word, by the equivariant analytic graph and its inverse. In an odd cycle each reflection can be rotated to ordinary reversal.
+
+## Exact coefficient makes the factor a unit
+
+Use the palindromic branch \(r,s,t,s,r\) with analytic \(s=s(r)\) from [the companion proof](palindrome-jet.md), and \(\varepsilon=r-U\). On it the unnormalized reference rates from \(a_2=a_3=(1,A(t))\) satisfy \(a_5=a_0\). The turn-rate vector \(\nu_i=b_{i+1}-b_i\) is tangent to the sum hyperplane. It is also tangent to \(\mathcal C=0\): with the rates \(b_i\) of the normal angles, each chained chord derivative is \(x_{i+1}T(\theta_{i+1})-x_iT(\theta_i)\) by the two transfer equations. These telescope to zero because \(x_5=x_0\) and the endpoint tangent is the initial tangent. To use the chart with first normal fixed, subtract \(b_0\) from every angular rate; this subtracts the common infinitesimal rigid rotation of the chord vectors, whose sum is already zero. Hence the derivative \(J(r)\) of the trace along the reference tangent, computed in the companion proof and checker, is \(D\Phi(w(r))[v(r)]\) with \(v=\operatorname{proj}_K\nu\).
+
+As \(r\to U\), \(w(r)=O(\varepsilon)\), and \(v(r)=O(\varepsilon)\) since at the equal word all the reference angular rates are the same. At the palindromic branch \(\mathcal P(w(r))=0\), so
+\[
+ J(r)=h(w(r))\,D\mathcal P(w(r))[v(r)].
+\]
+The second factor is \(O(\varepsilon^5)\) because \(\mathcal P\) is homogeneous of degree five. If \(h(0)=0\), the product is \(O(\varepsilon^6)\). But the exact fifth Taylor coefficient of \(J(r)\) is certified nonzero for both windings by [the companion checker](check.cjs), contradiction. Thus \(h\) is nonzero in a neighborhood of the equal word and trace zero there is equivalent to palindrome symmetry. Since \(\operatorname{tr}M=\lambda-\lambda^{-1}\), nonzero trace gives \(\lambda\ne1\), hence a nonzero linear return term. At an unequal nearby palindrome the companion proof establishes a nonzero quadratic term. No claim on arbitrary unequal turns farther away, or on actual realizability, follows.
+
+Prior dependencies: 3792 for closed palindrome branch, 3960 for distinct first-order splitting of tied angles, 4091 for arithmetic transfer and genuine-return contact comparison. The dihedral analytic manifold and exact fifth coefficient establish the new local alternative.
+
+The same factorization shows the computed quintic is the leading coefficient of the palindromic trace derivative. For the rebased \(r,s,t,s,r\) word, the sign of its true quadratic return coefficient is therefore \(-\operatorname{sgn}(r-U)\) in winding 1 and \(+\operatorname{sgn}(r-U)\) in winding 2. Reparametrization and positive arclength conjugacy preserve these signs. Independent exact replay and cold reconstruction checked the two coefficients and the dihedral argument; no external review.

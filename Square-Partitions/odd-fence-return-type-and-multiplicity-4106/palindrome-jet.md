@@ -1,0 +1,23 @@
+# Every near-round unequal palindromic five-return is quadratic
+
+Under the 4091 hypotheses (strictly convex \(C^2\) arclength wall, a continuous degree-one proper global fixed-length chord successor, zero curvature allowed), fix winding \(p=1\) or \(2\) and let \(U=2\pi p/5\). If an unequal marked five-return has palindromic cyclic turns and all five are sufficiently close to \(U\), the first nonzero contact term of \(f^5(s)-s-pP\) is quadratic at each basepoint of the orbit. This is conditional on a genuine successor and does not assert that the near-round palindromic configurations are realizable on such a wall. The result gives no explicit uniform radius for the sufficiently-near clause.
+
+Rebase at the reflection-fixed index so the turn word is \(r,s,t,s,r\). Arclength conjugacy by a positive \(C^1\) derivative preserves order and existence of a nonzero leading coefficient. Set \(L=1\) by a homothety (sufficient-near applies to dimensionless turns, and order is unaffected). The exact scalar closure from 3792 is
+\[
+ F(r,s)=(A(r)-A(s))\sin r+(-1)^p(A(t)-A(s))\sin(t/2)=0,\quad t=2\pi p-2r-2s.
+\]
+At \(r=s=t=U\), \(F_s=-A'(U)(\sin U+3(-1)^p\sin(U/2))\ne0\), since \(0<U<\pi\), \(A'<0\), and \(0<\sin U<2\sin(U/2)\). The implicit function theorem gives analytic \(s=s(r)\) near \(U\), and on this branch \(r=U\) implies the equal word.
+
+Write \(R=T_r,\ S=T_s,\ T=T_t\) for the transfer matrices of 4091. All are involutions. At the marked word the product is \(M=RSTSR\), conjugate to \(T\), so the positive eigenvalue is one. Take the unnormalized eigenline states \(a_2=a_3=(1,A(t))\), \(a_1=a_4=S a_2\), \(a_0=a_5=R a_1\). Their first coordinates give the analytic reference turn tangent, before positive speed rescaling: \((\delta,\epsilon,0,-\epsilon,-\delta)\) with \(\delta=b_1-b_0,\epsilon=1-b_1\). At a genuine return the normalized states have positive arclength velocities, so rescaling here by \(1/x_0\) is finite and nonzero. More explicitly the actual marked middle state is a positive scalar times \((1,A(t))\), because \(x_2>0\) and \(A(t)>0\).
+
+The derivative of the trace of the ordered product along that turn tangent is
+\[
+ K(r)=2\bigl[\delta\,\operatorname{tr}(STS\,T_r'R)+\epsilon\,\operatorname{tr}(T\,T_s'S)\bigr].
+\]
+Indeed differentiate both symmetric occurrences, apply cyclicity of the trace, and use \(RR'=-R'R\) and \(SS'=-S'S\); the central \(t\) derivative is zero. Since the eigenvalues are \(\lambda,-1/\lambda\), at \(\lambda=1\) the \(\lambda\) derivative is half the trace derivative, with the same nonzero rescaling. Thus nonzero \(K(r)\) implies \(Q_Z''\ne0\) for the analytic reference defect whose first derivative is \(\lambda-1\).
+
+The companion BigInt certificate proves the fifth Taylor coefficient of \(K\), about \(r=U\), lies in \((-14.608,-14.607)\) for \(p=1\) and \((0.00230,0.00231)\) for \(p=2\). No assertion about exact vanishing of earlier coefficients is used. Analyticity and the nonzero fifth coefficient imply \(K\) does not vanish identically at \(U\) and has no zero in a sufficiently small punctured neighborhood. The true \(C^2\) arclength defect inherits the nonzero quadratic leading term from the comparison in 4091.
+
+Certificate notes: all arithmetic uses outward-rounded rational intervals with denominator \(10^{65}\); \(\pi\) is rigorously enclosed by Machin's formula \(16\arctan(1/5)-4\arctan(1/239)\) and alternating series, and the sine and cosine initial values by their alternating Taylor series and first omitted terms. Higher composite trigonometric series coefficients through degree five follow from \(S'=Cu'\), \(C'=-Su'\) in the formal perturbation variable. For each order \(j\), set the unknown coefficient of \(s\) to zero, compute \(F_j\), and set that coefficient to \(-F_j/F_s\); the dependence is exactly linear because the center is fixed. Exact rational \((A,D)\) derivatives use \(A'/A=(\pi-u)^{-1}-(\sin u)^{-1}\) and \(D=((\pi-u)/\sin u-1)/(\pi-u)^2\). Replay as node check.cjs. Decimal numbers emitted by node are diagnostic only (all guards are exact integer inequalities).
+
+Prior: the static family of palindromic cores and scalar closure are in 3792, first-order splitting of the repeated turns in 3960, and transfer and finite-order comparison in 4091; splitting of individual turn values is not the order of the return displacement. This result is a local restriction on the latter and not a full classification.
