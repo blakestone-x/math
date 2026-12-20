@@ -57,3 +57,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 95. Universal dynamics and observation
 
 [Four layers of floating probes](2026-12-20-dynamics/README.md) approximate arbitrary fields and one lead readout in first derivatives for any distinct leads. The explicit hyperbolic example has log k entropy per return. Five generic exact samples distinguish all states. Replayed 4,097 target inequalities, 42 sets of periodic separation tests, a separate 15-interval periodic ring by two quadratures and two return-map estimates. The analytic chaos proof allows very small signals. No bench demonstration.
+
+## 96. Positive-output cycles and a matched comparison
+
+[Four finite heat engines](2026-12-20-engine-cycle/README.md) with local Hopf onset. A seventh band lets a cycle beat every nearby stable equilibrium at matched voltage and mean heat using a different static offset. A critical width gives square-root separation. Replayed both onset checks, three comparison certificates and a 75-digit finite-difference diagnostic. No guaranteed usable gate interval.

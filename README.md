@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[An oscillating engine can beat its own steady branch](science/quantum-transport/2026-12-20-engine-cycle/README.md) in a local comparison at fixed voltage and matched heat. Four seven-band examples use different constant gate settings. The gain vanishes at onset, with a square-root law at critical tuning.
+
 [Universal local dynamics and observable chaos](science/quantum-transport/2026-12-20-dynamics/README.md) · At any two distinct fixed lead states a reciprocal network approximates arbitrary smooth dynamics and a chosen observable on a bounded box after rescaling. A temperature difference alone can sustain a chaotic attractor visible in one lead current.
 
 [Heat alone can sustain a periodic current](science/quantum-transport/2026-12-20-thermal-cycle/README.md) in an ideal passive reciprocal four-port. Two floating probes suffice for every temperature difference. Zero bias gives zero work. A positive voltage allows positive average electrical output. The signal may be extremely small.

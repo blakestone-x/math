@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Oscillation at matched heat](science/quantum-transport/2026-12-20-engine-cycle/README.md) | Proposed computer-assisted comparison | Four finite circuits with stable cycle above the nearby stable equilibrium at the same voltage and heat. Local gate comparison, no global gain claim. |
 | [Universal local Fermi dynamics](science/quantum-transport/2026-12-20-dynamics/README.md) | Proposed realization and observation theorems | Every smooth field on a box after a constant time change. Chaotic attractors visible in five generic exact samples of one current. No noise guarantee. |
 | [Heat-driven oscillation](science/quantum-transport/2026-12-20-thermal-cycle/README.md) | Proposed existence and obstruction theorems | Two probes, four simple poles and no direct path. Every fixed connected device settles sufficiently near equilibrium. |
 | [Autonomous current oscillation](science/quantum-transport/2026-12-20-oscillation/README.md) | Proposed computer-assisted theorem | Two floating probes suffice and one is impossible. In the six-band case a fixed-voltage attracting orbit is enclosed independently of the local bifurcation. |
