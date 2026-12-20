@@ -49,3 +49,7 @@ All six Python transcripts matched. Independent integer C++ checks with UBSan en
 [The leakage law](2026-12-20-leakage/README.md) determines the steady temperature, the slow linear rate and the scaled evolution on the entire time half-line. At fixed positive population inversion with resonant leakage the temperature is exponentially large in the inverse peak. Constant leakage instead gives inverse square root growth. The resonant law has an additive refinement with vanishing absolute error.
 
 The numerical checks use direct energy integration, 60-digit pole sums and arrival times in a symmetric setup. At width 1/4 the temperature ranges from 5.20 to 467,125 for two added channels separately with peak 0.01. These extremes depend strongly on the unbounded spectrum. Test truncation and finite probe bands before attempting a hardware interpretation.
+
+## 94. Sustained cycles from a temperature difference
+
+[Two mechanisms](2026-12-20-thermal-cycle/README.md) with fixed leads. Four simple poles permit exact isolation. Two probes are minimal. A separate construction keeps both probe potentials near the midpoint for any distinct leads. Connected fixed devices settle near equilibrium. Replayed 90-digit return-map samples at five scales and four reduced Hopf diagnostics. The proofs allow extremely remote energies and small signals.
