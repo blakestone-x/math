@@ -109,3 +109,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 108. More than one percent against all steady voltages
 
 [Two floating reservoirs](2026-12-20-one-percent/README.md), one channel at every terminal. At temperatures 2 and 1 the cycle delivers about 1.821884 billionths at heat 43.456448 billionths. The unrestricted steady shortfall is 1.052043–1.052106% of cycle power. The matched-heat upper endpoint is 1.052647%. Replayed the 4,096-phase validation, nodes, quartic, interval root and two sanitized checkers including 20,532 exterior tests, 2,353 central tests and a heat crossing. Any additional direct spectrum alone at this orbit gives less than 1.1225% unrestricted advantage. Next recover absolute power and test whether finite probe equilibration could overturn these comparisons.
+
+## 109. Every efficiency, arbitrary motion and a uniform loss
+
+[An entropy primitive and a folded temperature price](2026-12-20-moving-cut/README.md) bound sustained power by the full optimized one-mode direct curve times the maximum weighted cut. The strict correction is at least a positive ratio-dependent constant times the relative Carnot deficit times the excess cut capacity times direct power. This includes varying counts and escaping states with sublinear storage. The multiplier is sharp in the limit for three or more probes. The tests included 1,256 reversed, 760 tied and 3,496 ordered price pairs. Next determine the sharp leading factor for two moving probes without assuming compactness, and quantify the uniform correction.
