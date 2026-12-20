@@ -1,0 +1,478 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.92in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\usepackage{tikz}
+\usepackage{booktabs}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Graph Burning at Bounded Maximum Leaf Number},
+  pdfauthor={Review manuscript},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Graph Burning at Bounded Maximum Leaf Number}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{An exact fixed-parameter algorithm}
+\author{Review manuscript}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that ordinary Graph Burning is fixed-parameter tractable on
+connected graphs parameterized by the maximum number of leaves in a
+spanning tree. This improves the XP algorithm of Kobayashi and Otachi
+and answers the connected case of their open question. We mark at most
+two extremal sources per degree-two thread, reduce the remaining fires
+to covering the uncovered intervals, and show that only a bounded
+low-capacity signature is needed. Bounded-dimensional integer
+programming then chooses the positions and radii of the marked sources
+without enumerating their numeric values. The proof also covers
+disconnected graphs without isolates, or with each isolate counted in
+the parameter.
+\end{abstract}
+
+\textbf{Theorem.} Let \(\ell\) be the maximum number of leaves of a
+spanning tree of a connected graph \(G\). There is an exact algorithm to
+decide \(b(G)\le k\) in \(f(\ell)\operatorname{poly}(|G|+\log(k+1))\)
+time for a computable function \(f\), with polynomial exponent
+independent of \(\ell\). Thus the burning number can also be computed in
+fixed-parameter time. The algorithm works for disconnected graphs
+without isolated vertices when \(\ell\) is summed over components, and
+for arbitrary graphs when isolated vertices contribute one each to
+\(\ell\).
+
+This answers the connected case of the question in
+\href{https://link.springer.com/article/10.1007/s00453-022-00962-8\#Sec11}{Kobayashi--Otachi,
+§5}. Their Theorem 4.2 gave an \(n^{O(\ell^2)}\) bound and supplies the
+effective-source idea. Here the effective fires are \textbf{not}
+enumerated by numeric position or radius. Instead their geometry and the
+remaining gap feasibility are compiled into a parameter-bounded
+collection of fixed-dimensional integer programs.
+
+This concerns ordinary Graph Burning. It does not address online reveals
+or claim the disconnected parameterization under the convention that
+arbitrarily many isolates may contribute zero.
+
+\section{Core, threads, and the covering
+model}\label{core-threads-and-the-covering-model}
+
+Use the usual equivalent covering formulation: one ball of radius \(r\)
+is allowed for each integer \(0\le r<k\), and their union must cover
+\(V(G)\). Some slots may be unused. The formulation describes
+\(k\)-round burning because in round \(i\) a planned center has final
+radius \(k-i\). If it is already burned at source selection then some
+actual earlier source \(u\) in round \(j<i\) has \(d(u,v)\le i-j\), and
+\(B(v,k-i)\subseteq B(u,k-j)\). Replacing that plan, or filling an
+unused slot, with any legal center if one is required cannot lose
+planned coverage. After completion no additional ignition is necessary.
+Empty graphs, graphs with one vertex, and the horizon \(k=0\) can be
+handled directly.
+
+In each nontrivial component let \(U\) consist of its non-degree-two
+vertices. If the component is a cycle, put one arbitrary vertex in
+\(U\). An isolate, when counted in the parameter, is a core vertex and
+belongs to no thread. A thread is a maximal chain with internal vertices
+of degree two and endpoints in \(U\), with two coordinate ends even when
+the endpoints are the same vertex. Decomposing into threads takes
+polynomial time. Write \(p\) for their number. The standard maximum-leaf
+subdivision bound cited in
+\href{https://doi.org/10.1007/s00453-022-00962-8}{Kobayashi--Otachi,
+Theorem 4.2} gives \(O(\ell)\) non-degree-two vertices in the nontrivial
+components. A vertex star can be extended to a spanning tree without
+reducing its number of leaves, so maximum degree is at most the
+component's maximum leaf number (the degree-one case is immediate). Thus
+\(p=O(\ell^2)\) by counting core incident half-edges, without assuming
+the thread multigraph is simple. The artificial cycle core vertices also
+cost \(O(\ell)\). For the algorithm only \(p\) and \(U\) are computed,
+not \(\ell\).
+
+A thread of length \(L_e\) has internal integer coordinates
+\(1,\ldots,L_e-1\) and endpoint coordinates \(0,L_e\). Compute core
+distance \(D(u,v)\) in the original graph, ignoring infinite distances
+between components.
+
+\section{Effective marked fires leave few
+gaps}\label{effective-marked-fires-leave-few-gaps}
+
+Take a successful radius cover. At each core vertex having a source mark
+the one of largest radius. On each thread with internal sources of
+coordinates \(x\) and radii \(r\), mark one maximizing \(r-x\) and one
+maximizing \(r+x\), possibly the same source. There are at most
+\(h=2p+|U|\) marked radii.
+
+Every contribution along a route that touches the core is dominated by
+one of these marked sources. For an unmarked internal source, a route
+first reaches an endpoint, traveling \(x\) or \(L_e-x\) edges in its
+thread. The left or right maximizing marked source reaches that endpoint
+along its thread with at least as much radius remaining and can follow
+the rest of the route. Sources at a core vertex are dominated by its
+chosen source. This shows in particular that the marked balls cover all
+core vertices.
+
+On thread \(e\), any coverage from a core-touching route reaches its
+target along a prefix or suffix from an endpoint (use the last visited
+core vertex). There is, in addition, the direct interval \([x-r,x+r]\)
+from each marked source on that thread. Intersect all these intervals
+with the internal coordinates. Across all marked fires the covered part
+consists of a union of a prefix, a suffix and at most two other
+intervals. More directly, the uncovered interior is the region between
+the endpoint coverages minus at most two intervals, so it contains at
+most three consecutive gaps.
+
+An unmarked source on thread \(e\) can affect its uncovered vertices
+only via its direct interval. The minimum \(x-r\) and maximum \(x+r\)
+over all source intervals on \(e\) are attained at marked intervals.
+Hence its direct interval is inside their hull. This hull has at most
+one gap between the marked direct intervals, and the marked prefixes and
+suffixes can only trim that gap. If one source supplied both extrema,
+the hull is already covered. Thus each unused radius meets at most one
+residual gap at at most \(2r+1\) vertices, even if some unused radius is
+larger than some marked radius. A thread with no internally marked
+source in this extracted configuration has no internal source at all.
+Parallel threads are separate, and loop threads follow the same rule
+because first/last visits to the common endpoint are visits to \(U\).
+
+Conversely, take \emph{any} distinct marked radii with at most two
+marked internal centers per thread and at most one per core vertex. If
+they cover the core and the remaining capacities \(2r+1\) can cover the
+residual gap orders, finish as follows. In each gap, partition its
+interval into contiguous segments of sizes at most the assigned
+capacities (allow empty segments); a midpoint of a nonempty segment
+covers it using the corresponding radius along the thread. Thus there is
+a valid overall cover. The algorithm need not demand that its guessed
+marked sources be extrema for its eventual completion: the extremum
+extraction in an existing valid cover proves necessity of some guess,
+and this converse proves soundness of any passing guess.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.78cm,y=.58cm]
+  \definecolor{covered}{HTML}{16697A}
+  \definecolor{uncov}{HTML}{AC4D29}
+  \draw[gray!65, line width=1.15pt] (0,0)--(14.5,0);
+  \draw[covered,line width=2.6pt] (0,0)--(2.4,0);
+  \draw[covered,line width=2.6pt] (3.8,0)--(5.4,0);
+  \draw[covered,line width=2.6pt] (8.5,0)--(10.5,0);
+  \draw[covered,line width=2.6pt] (12.0,0)--(14.5,0);
+  \fill[covered] (0,0) circle (3pt) (14.5,0) circle (3pt);
+  \node[below] at (0,-.14) {$u$};
+  \node[below] at (14.5,-.14) {$v$};
+  \draw[covered] (3.8,.42)--(3.8,.66)--(10.5,.66)--(10.5,.42);
+  \node[covered,above] at (7.15,.67) {\footnotesize hull of marked direct intervals};
+  \draw[uncov] (5.4,-.35)--(5.4,-.62)--(8.5,-.62)--(8.5,-.35);
+  \node[uncov,below] at (6.95,-.62) {\footnotesize only uncovered gap inside the hull};
+\end{tikzpicture}
+\caption{A thread after boundary sources have been marked. An unmarked direct interval lies inside the hull, so it cannot serve either of the two outer gaps.}
+\end{figure}
+
+\section{Compile marked geometry into finitely many linear
+branches}\label{compile-marked-geometry-into-finitely-many-linear-branches}
+
+Guess a pattern of marked center types: named core vertex, or internal
+to a named thread. At most two internal labels per thread and one label
+per core vertex are needed. For each internal center use an integer
+coordinate \(x\) with \(1\le x\le L_e-1\); for each center use an
+integer radius \(r\) with \(0\le r<k\). Guess their strict numerical
+radius order and impose it as linear inequalities, so radii cannot be
+used twice.
+
+For an internal center on thread \(s\) of length \(L_s\) with endpoints
+\(u,v\), its distance to core vertex \(w\) is the smaller of
+\(x+D(u,w)\) and \(L_s-x+D(v,w)\). A path must leave its source thread
+via an endpoint to reach the core; each candidate length is the length
+of an actual walk. Thus using routes that revisit vertices cannot create
+spurious coverage. For a center already on the core, just use its core
+distances.
+
+For a target thread, include direct interval \([x-r,x+r]\) if the source
+lies on it. Include a prefix from each feasible affine route to its left
+endpoint, and a suffix from each affine route to its right. For example,
+an affine route of length \(d_0\) to the left endpoint covers target
+coordinates \(y\le r-d_0\); one to the right covers \(y\ge L_e+d_0-r\).
+Together these cover exactly the marked ball on the thread: every path
+is either direct or uses a walk via its first and last core visits. All
+routes between different graph components are omitted.
+
+There are parameter-many affine endpoint forms. For each thread branch
+on which endpoints are clipped to \(1\) and \(L_e-1\), which intervals
+are empty, the orders of starts and ends, and whether consecutive
+intervals in a sweep overlap or touch (\(a\le b+1\) for next start \(a\)
+and current covered end \(b\)). Every choice is expressible with integer
+linear inequalities, including strict comparisons by shifting by one.
+Each branch fixes the set of gaps and expresses their sizes \(g_i\) as
+affine functions. Empty interiors contribute no intervals or gaps.
+Similarly branch on a marked covering route for each core vertex, and
+require it to be within radius. The number of forms and the number of
+branches depend only on \(p+|U|\), not the numeric thread lengths. This
+step does not guess which integer coordinates or radii to use.
+
+\section{Compile gap feasibility without enumerating large
+values}\label{compile-gap-feasibility-without-enumerating-large-values}
+
+Use the
+\href{https://github.com/blakestone-x/math/blob/901093672cd32cd3f88fa08bd178a89ea4476e5a/Graph-Burning/prescribed-prefix-gap-cover-4171/faster-fixed-parameter.md}{deleted-capacity
+gap algorithm}, proved below in the appendix, with the fixed analysis
+bound \(P=\max(1,3p+2p+|U|)\). This bounds the number of gaps plus
+marked radii. Put \(H=4096P\) and \(L=2^{26}P^2\).
+
+If \(k<L\), instead guess the core/thread type of \emph{every} permitted
+source (an unused source is a possible type). Their radii are fixed by
+their slot, and there are parameter-many source types and variables in
+this branch. The same interval compiler works with any parameter-bounded
+number of sources per thread. Constrain the core and all interiors to be
+fully covered, with no residual gaps. This is a direct fixed-dimensional
+integer program and covers all small-horizon instances, including cases
+with more than two actual internal sources per thread.
+
+If \(k\ge L\), work with only the marked centers. The slack for the
+residual demands is \[
+ W=k^2-\sum_{\text{marked }r}(2r+1)-\sum_i g_i.
+\] Here \(k\) is the fixed input, not a variable; consequently the slack
+is affine. Discard branches with \(W<0\). In a branch \(W\ge P^2\), the
+gap-cover criterion accepts outright. For \(0\le W<P^2\), branch on its
+exact integer value, on which gaps are tiny (\(g_i<H\)), and on the
+exact positive size of each tiny gap. All other gaps need only be
+constrained to have size at least \(H\). Write \(M_0\) for the largest
+tiny gap, or zero if there are none. For each marked capacity, guess its
+exact odd value if it is at most \(M_0+W\), or constrain it to be
+larger. These guesses are bounded by a function of \(P\). With that
+signature fixed, run the tiny-demand dynamic program using the
+determined available low capacities. By the medium and large repairs in
+the cited theorem, it passes precisely when the whole residual cover is
+possible; the magnitudes not recorded in the signature need not be
+guessed. If no gaps remain, the capacity decision is vacuous.
+
+The surviving branches are integer linear feasibility problems with
+dimension bounded by a function of \(\ell\). Their coefficient bit
+lengths, including the constant \(k^2\) and the original graph
+distances, are polynomial in the input length. Apply
+\href{https://doi.org/10.1287/moor.8.4.538}{Lenstra's fixed-dimensional
+integer programming algorithm} to each. Branch count and all signature
+work are bounded in the parameter, so this proves fixed-parameter
+tractability. Since feasibility is monotone in \(k\) and
+\(b(G)\le |V(G)|\), binary search computes the optimum. No runtime
+benchmark or polynomial graph kernel is inferred.
+
+\section{Scope and prior art}\label{scope-and-prior-art}
+
+\href{https://doi.org/10.1007/s00453-022-00962-8}{Kobayashi--Otachi}
+introduced the two extremal sources per degree-two path and searched
+their numeric data in their XP algorithm.
+\href{https://www.sciencedirect.com/science/article/pii/S0304397525002956}{Burn
+and Win} gives FPT for different parameters, including the burning
+number on apex-minor-free graphs; even a single path can have unbounded
+burning number with fixed maximum leaf number. A targeted search on
+2026-12-20 found the §5 question and the cited XP result but no earlier
+resolution of the connected case. The added ingredients are the one-gap
+property without ordering marked above remaining radii, the finite
+signature for deleted-capacity gap covering, and the integer compilation
+in place of numeric enumeration.
+
+If isolates contribute zero under the disconnected parameter definition,
+their number \(t\) is not parameter-bounded. They can be assigned the
+smallest \(t\) radii by exchanging larger isolate radii with smaller
+nonisolate radii, but the remaining pool is then a shifted interval of
+odd capacities. The algorithm above uses an initial interval with a
+parameter-bounded number of deletions and does not by itself handle this
+shifted pool when both the shift and remaining horizon are unbounded.
+
+\section{Reproducibility}\label{reproducibility}
+
+The
+\href{https://github.com/blakestone-x/math/tree/9231e0edeb8ad04e77eae9a3bb5099ebf5e8f2a6/Graph-Burning/max-leaf-fpt-4182}{proof
+packet and finite checker} are pinned on GitHub. Run
+\texttt{node\ check.cjs} to replay 3,305 graph-and-horizon decisions,
+16,305 affine-route ball comparisons, and 74,632 one-gap checks. Two
+independent internal audits covered the mathematical arguments. The
+replay does not implement the fixed-dimensional integer solver, and the
+manuscript has not been externally peer reviewed.
+
+\appendix
+
+\section{Deleted-capacity gap
+covering}\label{deleted-capacity-gap-covering}
+
+Given demands \(g_1,\dots,g_b>0\), a nonnegative binary integer \(m\),
+and a list of \(h\) distinct deleted indices in \([1,m]\), the remaining
+capacities are the odd numbers \(2j-1\) for nondeleted \(1\le j\le m\).
+Each can be given to one demand or left unused. The question is whether
+every demand can be met or exceeded.
+
+\textbf{Theorem.} Put \(p=b+h\). This problem can be decided in
+\(2^{O(p\log(p+1))}\operatorname{poly}(N)\) time, where \(N\) is the
+binary input length.
+
+\section{Exact packing despite a bounded number of
+holes}\label{exact-packing-despite-a-bounded-number-of-holes}
+
+If at most \(b\ge1\) nonempty bins each have length at least \[
+L_0=10^4((h_0+3b)^2+1)
+\] and their sum is exactly the mass remaining after \emph{any} \(h_0\)
+deletions, they can be partitioned exactly. The empty and single-bin
+cases follow by conservation.
+
+Use the packing lemma from \href{fixed-parameter.md}{the previous
+algorithm}, with the following change to its initial peeling argument.
+If the current maximum index \(j>L_0\), then holes below it remove at
+most \(h_0(2j-1)\) mass and all earlier peel moves have larger indices.
+Thus a largest bin has size at least \((j^2-2h_0j)/b\), so it stays at
+least \(L_0\) after taking \(2j-1\): \(j\ge 4b+2h_0\) gives the lower
+bound \(2j+1\). Repeat until \(j\le L_0\). In each bin except the last,
+take the largest tile while its unfilled size \(g>3j\). At the stop
+\(j\le g\le3j\); the previous largest-tile move, if any, left \(g\)
+greater than the old maximum index, and a fresh bin starts at
+\(g\ge L_0\).
+
+At each repair the untouched final bin implies \(j\ge\sqrt{L_0}\). The
+number of holes is at most \(h_0+3b<0.01j\), as each earlier repair uses
+at most three. If \(g\) is odd use one available odd length in
+\([j/8,j/4]\) (at least \(j/16-1\) options before holes). For the
+remaining even \(R\in[3j/4,3j]\), use a pair of distinct indices in
+\([\lceil j/16\rceil,j]\) with sum \(R/2+1\). There are at least
+\(j/8-2\) pairwise disjoint choices, by intersecting that interval with
+its reflection and removing the possible diagonal. The holes and
+optional odd tile cannot destroy every pair. Fill the last bin with the
+rest.
+
+\subsection{Decision algorithm}\label{decision-algorithm}
+
+We may use \textbf{any upper bound} \(P\ge b+h\) in the analysis below;
+the algorithm takes \(P=p\). If \(b=0\), accept. Write \(W\) for
+surviving capacity mass minus total demand and reject if \(W<0\). Let \[
+H=4096P,\qquad L=2^{26}P^2.
+\] If \(m<L\), use clipped-residual DP on all gaps, processing only the
+surviving capacities. Every demand is at most \(m^2=O(P^4)\) after the
+mass check. The DP has \(O(P^4)^b\) states per layer and \(O(P^2)\)
+layers.
+
+Now assume \(m\ge L\). Call demands below \(H\) tiny, those in \([H,L)\)
+medium, and the rest large. Let \(D\) and \(M\) be the sum and largest
+value of the tiny demands (zero if none).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(W\ge P^2\), give each tiny demand the smallest unused surviving
+  odd tile meeting it. At step \(i\), the overrun is at most
+  \(2i-1+2h\); there are at most \(h+i-1\) exclusions among smallest
+  candidates and the needed capacities are far below \(2m-1\). The total
+  overrun is at most \(b^2+2bh\le P^2\).
+\item
+  If \(0\le W<P^2\), test whether the tiny demands can all be covered
+  with total overrun at most \(W\). Only surviving odd capacities at
+  most \(M+W\) can be used for these demands in such an assignment. Use
+  the exact assigned-sum DP from the previous algorithm, ignoring
+  deleted capacities, pruning each coordinate above its demand plus
+  \(W\). The test is necessary for any overall yes answer. Every
+  coordinate and the number of layers are \(O(P^2)\).
+\end{itemize}
+
+In both cases any accepted tiny assignment removes mass at most
+\(D+P^2\le4097P^2\), hence at most \(65P\) capacities: even with
+deletions the sum of any \(q\) distinct odd capacities is at least
+\(q^2\).
+
+Now fill each medium demand \(g\) \textbf{exactly}, using at most three
+available tiles. If it is odd choose an available odd tile in
+\([g/8,g/4]\) (at least \(g/16-1\) candidates). In either parity the
+remaining even demand \(R\) lies in \([3g/4,g]\). There are
+\(\lfloor R/4\rfloor\) pairs of distinct positive odd numbers summing to
+\(R\); the candidate pairs are pairwise disjoint in their tile values.
+Every candidate tile is at most \(g < L\le m\), so it is in the original
+capacity pool. The original holes and the tiles spent on tiny and
+earlier medium demands exclude at most \(h+65P+3b\le69P\) choices, plus
+possibly one more for the odd tile just placed. Both odd and pair counts
+exceed \(69P+1\) since \(g\ge4096P\).
+
+Finally at most \(69P\) tiles are missing. If there are any large
+demands, add the remaining slack to one, so their sum equals the
+surviving mass. The lemma applies with \(h_0\le69P\) since
+\(10^4((69P+3b)^2+1)\le L\). If there are no large demands, nothing
+remains to cover. This proves sufficiency even for an arbitrary feasible
+tiny assignment. In the huge-horizon branch, the bounded coordinates of
+the tiny DP are the only exponential computation and there is no need to
+enumerate the medium or large assignments to decide. The stated time
+bound holds in both branches.
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A. Bonato, J. Janssen, and E. Roshanbin. How to burn a graph.
+  \emph{Internet Mathematics} 12(1--2), 85--100, 2016.
+  \href{https://doi.org/10.1080/15427951.2015.1103339}{DOI}.
+\item
+  Y. Kobayashi and Y. Otachi. Parameterized complexity of graph burning.
+  \emph{Algorithmica} 84, 2379--2393, 2022.
+  \href{https://doi.org/10.1007/s00453-022-00962-8}{DOI}.
+\item
+  H. W. Lenstra, Jr.~Integer programming with a fixed number of
+  variables. \emph{Mathematics of Operations Research} 8(4), 538--548,
+  1983. \href{https://doi.org/10.1287/moor.8.4.538}{DOI}.
+\item
+  P. Ashok, S. Das, L. Kanesh, S. Saurabh, A. Tomar, and S. Verma. Burn
+  and win. \emph{Theoretical Computer Science} 1049, 115357, 2025.
+  \href{https://doi.org/10.1016/j.tcs.2025.115357}{DOI}.
+\end{enumerate}
+
+\end{document}
