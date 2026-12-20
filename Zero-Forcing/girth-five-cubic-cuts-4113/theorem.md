@@ -1,0 +1,42 @@
+# Girth-five cubic cut theorem
+
+**Theorem.** If a graph has a spanning cubic factor of girth at least five, then through \(k\le \lfloor n/4\rfloor\) its ordinary and endpoint-rooted failed-set counts are at least \(\binom{n-k}{k}\). If the graph is itself cubic of girth at least five, the conclusion extends to all ranks if it has a bridge or a matching two-edge cut with nonadjacent cut endpoints on the smaller side. More generally, use any nonempty matching \(q\)-edge cut whose \(q\) endpoints in a chosen side of order \(m\) are pairwise nonadjacent and \(m+q\le 2\lfloor n/4\rfloor+3\). Rooted means that any one actor may be suppressed, compared with a suppressed endpoint of the path. No unrestricted cubic Boyer claim.
+
+## Local repair and overlap bound
+
+Use the uniform \(\ell\)-sample, degree classes \(C_i\), and \(U=C_2\setminus N(C_3)\) repair of [4111](https://github.com/blakestone-x/math/blob/941415b1d07ba2f0c3ac40adcbda1ce71ccf5b7e/Zero-Forcing/girth-six-cubic-bridges-4111/theorem.md). Delete \(C_3\) and isolated \(U\); in nontrivial components of \(H[U]\) delete a smaller side of a maximum cut, with the additional half-vertex bonus for each certified \(P_3\) centered at the vertex under consideration. The surviving factor-induced maximum degree is at most one. Measured in twice the expected density, the contribution with a prescribed sole white port of \(v\in C_2\) is minus the probability \(v\in U\), minus the probability \(v\in U\) isolated, plus the probability of a sufficient \(P_3\) certificate.
+
+The exposed star and four level-two children are distinct by absence of triangles and quadrangles. Children in the same branch cannot be adjacent (triangle); cross-edges between children in opposite branches form a matching, since two neighbors among opposite children form a quadrangle with their parent. For each designated white port label the two children on each side so the cross-edges match the first \(j\) children, \(j=0,1,2\). Other neighbors of the children cannot lie in the exposed star (triangle or quadrangle) or among the four children except those matching edges.
+
+If a branch has two blue children it gives a \(C_3\) guard, so the vertex incurs no \(U\)-loss. With zero blue it never puts a neighbor in \(U\). With exactly one blue child the corresponding port is a candidate. Its exclusion from \(U\) requires that this child have both additional neighbors blue. Thus, among non-guard masks, isolated loss requires all candidate-child blockers. Already specified cross-neighbor colors are respected; none of the prescribed whites can be used as a blue blocker. Each blocker has exactly its two distinct additional neighbors, some of which may be fixed by a cross-edge. When both children are candidates, their still unexposed neighbors share at most one vertex (two would make a quadrangle), and share none if the two candidate children are adjacent (triangle). For the upper bound on blocker probability always allow one common unexposed vertex in the nonadjacent case. The resulting upper bound is safe because specifying fewer blue vertices cannot lower the probability under uniform sampling. The sufficient \(P_3\) certificate requires exactly one blue child per arm, and both additional neighbors of both blue children white. Respect prescribed colors again, now using no identification of unexposed white positions, a lower bound. Under this condition the ports lie in \(U\) and the selected children have only one blue neighbor, so the \(U\)-component is exactly \(P_3\).
+
+Write \(H_{ab}=(\ell)_a(n-\ell)_b/(n)_{a+b}\). Summing the 16 child masks gives a fixed-port bound; the per-vertex sum over the three possible white ports is bounded by the minimum across matching types, irrespective of whether matching type is the same for different white ports. Let \(F_j\) be the twice-survivor bound if each port receives its corresponding type-\(j\) bound (equivalently, take the common terms and three times the loss/bonus contribution for a port having that type). All three have common part
+\[
+ 2H_{10}-2H_{40}-6H_{35}-12H_{44}-12H_{53}.
+\]
+Additional parts for \(j=0,1,2\), respectively, are
+\[
+\begin{array}{c|l}
+ 0& -12H_{64}-12H_{83}+12H_{57}\\
+ 1&-6H_{64}-3H_{73}-3H_{83}+6H_{56}+3H_{57}\\
+ 2&-6H_{73}+6H_{55}.
+\end{array}
+\]
+The type-zero expression is precisely 4111, expanded after marginalizing unused colors. Verify it directly from the displayed masks or by applying \(H(a,b)=H(a+1,b)+H(a,b+1)\) in 4111's formula. In particular compare \(F_1-F_0\) and \(F_2-F_0\) using the differences
+\[
+\begin{aligned}
+F_1-F_0&=6H_{64}-3H_{73}+9H_{83}+6H_{56}-9H_{57},\\
+F_2-F_0&=12H_{64}-6H_{73}+12H_{83}+6H_{55}-12H_{57}.
+\end{aligned}
+\]
+
+For \(n\ge1200\) and \(1/4\le \ell/n\le .36\) we have \(H_{73}/H_{64}\le 3/5\), \(H_{56}/H_{64}\le 5/2\), \(H_{57}/H_{56}\le 4/5\), \(H_{55}/H_{64}\le13/4\), \(H_{57}/H_{55}\le16/25\). These follow respectively from \((\ell-6)/(n-\ell-3)\), \((n-\ell-4)(n-\ell-5)/[(\ell-5)(n-10)]\), \((n-\ell-6)/(n-11)\), \((n-\ell-4)/(\ell-5)\), and sequential insertion of two whites from \(H_{55}\). Here \(\ell-5\ge .24n\), all denominators \(n-10,n-11\ge.99n\), and \(n-\ell-3\ge .60n\). Discarding positive \(H_{83}\), the resulting lower bounds for the differences in units \(H_{64}\) are \(6/5\) and \(147/50\), respectively. Thus 4111's large-\(n\) transfer with its exact constants applies unchanged. In its 34,810 finite samples for \(16\le n<1200\), the exact checker below also verifies \(F_1,F_2\ge F_0\); no additional transfer guard is needed. Below 16, the cubic girth-five Moore bound is \(n\ge1+3+6=10\), and \(n\) is even. For \(n=10,12,14\), the 4047 recurrence through \(\lfloor n/5\rfloor+1\) already includes the desired ranks.
+
+## Improved fort size at an independent matching cut
+
+Apply the [4051](https://github.com/blakestone-x/math/blob/2768e7321886fb115962d690ef748cf2b23dcf87/Zero-Forcing/rooted-bridge-interface-4051/theorem.md) recoloring separately to both orientations of a maximum cut on the induced side. In each, take one side white, turn all roots blue, and whiten both internal neighbors of every root. Root independence ensures no conflict; every surviving blue nonroot initially had at least two white neighbors by local optimality of the max cut, and none of its white neighbors are lost (every internal neighbor of a recolored root is now white). Each root has both internal neighbors white. These nonempty white sets are forts avoiding the interface. Over the two orientations, each internal neighbor of a root is whitened at most once, so there are at most \(2q\) additions total, and exactly \(q\) total removals of white roots. In fact the combined size is exactly \(m-q+|N_A(R)|\), where \(R\) is the set of cut roots and \(N_A(R)\) its set of internal neighbors. This is at most \(m+q\); one fort has size at most \(\lfloor(m+q)/2\rfloor\). The assumed condition makes this at most \(\lfloor n/4\rfloor+1\). Any seed disjoint from the fort fails even without actor suppression; hence each upper rank has at least \(\binom{n-k}{k}\) failures (the target is zero for \(2k>n\)). For \(q=1,2\), choosing the smaller side gives \(m\le n/2\) and even \(n\) implies the stated numerical condition. The independence restriction is vacuous for a bridge. No interface claim merely for a factor in a host: extra host edges can destroy this cut structure.
+
+## Scope / prior art
+
+[Boyer et al.](https://arxiv.org/abs/1801.08910) is the primary source for the conjecture; targeted follow-up searches for girth five, cubic bridges, and zero-forcing *polynomial* coefficient comparison did not surface this claim. Lower bounds for the zero-forcing *number*, even at the same girth, are a different theorem. [Menon–Singh](https://arxiv.org/abs/2405.01423) concerns the coefficient comparison in other settings; 4111 provides the exact fixed-size transfer and 4051 the cut framework. This is a limited structural theorem, not priority or independent peer-reviewed certification. Independent internal verification reconstructed the matching and color-mask cases, checked the two-cut fort, and reran the 69,620 exact difference comparisons in [the companion checker](check.cjs). The separate [4111 checker](https://github.com/blakestone-x/math/blob/941415b1d07ba2f0c3ac40adcbda1ce71ccf5b7e/Zero-Forcing/girth-six-cubic-bridges-4111/check.cjs) supplies the inherited finite rank and large-order transfer arithmetic. Neither method assumes Hamiltonicity.
+
