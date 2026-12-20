@@ -107,6 +107,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Two moving probes](science/quantum-transport/2026-12-20-invariant/README.md) retain the sharp steady coefficient near Carnot under common bounds, for every fixed list of channel counts. With reciprocal routing and one channel each, the limiting multiplier stays below four even without common bounds.
+
 [A bound for sustained power at every efficiency](science/quantum-transport/2026-12-20-moving-cut/README.md) · A proposed theorem compares even moving Fermi reservoirs with the optimized direct engine times a maximum cut. For three or more floating reservoirs the multiplier is sharp near Carnot, yet the supremum falls strictly below the comparison at each positive deficit.
 
 [Over one percent at every steady voltage](science/quantum-transport/2026-12-20-one-percent/README.md) · The shortfall of the best steady power is 1.052043–1.052106% of cycle output, even without a heat restriction. The same-device gain comes at very low absolute power and a period near 130 billion model time units.

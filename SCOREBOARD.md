@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Two moving probes near Carnot](science/quantum-transport/2026-12-20-invariant/README.md) | Proposed analytic theorem | Common bounds give the steady coefficient for any mode counts. Without them the reciprocal unit multiplier remains strictly below four. |
 | [Moving reservoirs at every efficiency](science/quantum-transport/2026-12-20-moving-cut/README.md) | Proposed analytic bound and strict shortfall | Any temperature ratio and finite list of modes, including directional scattering. Entropy primitives allow unbounded temperatures under sublinear storage. Tested 5,512 pair configurations. |
 | [One percent against unrestricted steady power](science/quantum-transport/2026-12-20-one-percent/README.md) | Proposed computer-assisted circuit comparison | Eight filters and two floating reservoirs. Over 0.908% survives specified changes to the two direct contacts. Direct redesign alone at this orbit cannot reach 1.1225%. |
 | [Can a four-port circuit generate large pulses?](science/quantum-transport/2026-12-20-pulse-circuit/README.md) | Two 26-pole model proofs and a 52-pole analog | Verified orbits, independent integration, damping bound and readback of 2,815 synthetic matrices. No physical validation. |

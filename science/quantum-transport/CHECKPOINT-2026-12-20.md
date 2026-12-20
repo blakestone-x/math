@@ -113,3 +113,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 109. Every efficiency, arbitrary motion and a uniform loss
 
 [An entropy primitive and a folded temperature price](2026-12-20-moving-cut/README.md) bound sustained power by the full optimized one-mode direct curve times the maximum weighted cut. The strict correction is at least a positive ratio-dependent constant times the relative Carnot deficit times the excess cut capacity times direct power. This includes varying counts and escaping states with sublinear storage. The multiplier is sharp in the limit for three or more probes. The tests included 1,256 reversed, 760 tied and 3,496 ordered price pairs. Next determine the sharp leading factor for two moving probes without assuming compactness, and quantify the uniform correction.
+
+## 110. Moving reservoirs with a fixed spectrum
+
+[Two probes](2026-12-20-invariant/README.md) give three times the leading direct one-mode power under common bounds, including directional routing. The result covers arbitrary fixed mode counts and controlled spectral tails. With reciprocal unit routing a sequence cannot reach four even with escaping states and spectra. The corresponding shrinking-spectrum coefficient is three. Exact elimination checks passed in 27,716 cases. Resolve arbitrary escaping tails next.
