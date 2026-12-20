@@ -99,6 +99,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 19 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Bistability of coupled thermoelectric probes](science/quantum-transport/2026-12-19-bistability/README.md) gives a counterexample to joint uniqueness with one mode per port. Even the sign of electrical output can depend on the initial state in a passive six-pole device. The powers are tiny.
+
 [A directional four-port with nine resonances](science/quantum-transport/2026-12-19-nine-poles/README.md) exceeds the unrestricted reciprocal two-probe ceiling at the same heat and terminal mode counts. The thirteen-resonance design has more margin. Both proposals include exact scattering data and a falsifiable radio-frequency test.
 
 [A weighted polarization theorem on the circle](science/quantum-transport/2026-12-19-polarization/README.md) determines the sharp cost and limiting distribution of resonances in a four-port engine. Equal spacing and equal weights uniquely maximize the weakest potential for the periodized log-coth kernel.
