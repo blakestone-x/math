@@ -1,0 +1,19 @@
+# Beyond equal order: a linear lower bound for the universal domination threshold
+
+For any fixed \(1<c<\sqrt2\) and all sufficiently large odd integers \(m\), there is a tree \(H\) with \(E(H)=cm+O(1)\) edges that does not dominate \(P_{m+1}\). Hence the liminf of the least universal edge threshold divided by \(m\) is at least \(\sqrt2\). This does not prove a superlinear lower bound or settle the order of the optimal threshold.
+
+Use the homomorphism LP dual in Behague–Crudele–Noel–Simbaqueba, [arXiv:2305.16542v2](https://arxiv.org/html/2305.16542v2), Lemma 2.12. This adapts their equal-order near-star construction (Theorem 1.8), not a claim of a different LP method. Let the source near-star have \(p\) length-two arms and \(q\) length-one arms; put \(N=p+q\) and \(E=2p+q\). Assign weight 1 to every target vertex, 0 to every edge, then at the first four target vertices \(a,b,c_0,d\) perturb the respective vertex weights by \(-1,-\gamma+\varepsilon,-\varepsilon,0\), and set the edge weights on \(ab,bc_0,c_0d\) to \(1-\delta,\gamma,\varepsilon\), respectively. The perturbation makes the sum of weights smaller by \(\delta-\varepsilon\).
+
+For each homomorphism consider the total additional weight beyond \(E+1\). Contributions separate over the arms after including the center's own weight change. When the center is mapped to \(a,b,c_0\), respectively, the minimum excess is at least
+\[
+\begin{split}
+-1+N(1-\delta-\gamma+\varepsilon)-p\delta,\qquad
+-\gamma+\varepsilon-q\delta+p\min\{\gamma,1-2\delta-\gamma+\varepsilon\},\\
+(N-1)\varepsilon-p\delta.
+\end{split}
+\]
+For the second expression, a length-two arm via \(a\) costs \(1-2\delta-\gamma+\varepsilon\), while via \(c_0\) it costs \(\gamma\). For the third, the first step costs \(\varepsilon\) toward either neighbor, and the second at worst \(-\delta\); for the first, leaves on second steps cost at worst \(-\delta\). These bounds hold for \(\gamma-\varepsilon\ge-\delta\). At \(d\) and farther, all arm contributions are nonnegative (a step from \(d\) into \(c_0\) costs zero, and any continuation costs nonnegative). Thus if the three bounds are nonnegative, the perturbation increases the cost of every homomorphism. Add its reflection at the opposite end of the target; the supports are disjoint for large \(m\), keeping all weights nonnegative. Since each perturbation separately increases every homomorphism's cost, their sum does likewise.
+
+Set \(r=2-\sqrt2\), \(\delta_* =r/(2-r^2)\), \(\gamma_*=(1-r)/(2-r^2)\), \(\varepsilon_*=r\delta_*\). With \(u>0\) small, let \(\delta=(1-u)\delta_*,\gamma=(1-u)\gamma_*+u/4,\varepsilon=(1-u)\varepsilon_*+u/4\). For \(p/N\to r\) and \(N\to\infty\), the limiting coefficients after division by \(N\) in the three homomorphism bounds are all positive: first \(1-(1-u)/(2-r^2)>0\); second both \(ru/4\) and \(ru\) on the two branches; third \(u/4\). Also \(\delta-\varepsilon\to(2-\sqrt2)/4\) as \(u\downarrow0\). The total dual cost of both perturbations is \(m+1-2(\delta-\varepsilon)\); rescale all weights by \(E/(E+1)\), so every homomorphism's cost meets the dual constraint \(e(H)=E\). For \(E/m\to c<\sqrt2\) choose \(u\) sufficiently small that \(1-2(\delta-\varepsilon)<1/c\). Indeed \(E[m+1-2(\delta-\varepsilon)]/(E+1)<m\) is exactly \(1-2(\delta-\varepsilon)<m/E\). This gives a feasible dual of value below the target edge count \(m\) for all sufficiently large \(m\), proving non-domination. Integer rounding: \(N=\lfloor cm/(1+r)\rfloor,\ p=\lfloor rN\rfloor,\ q=N-p\).
+
+This lower bound complements the [quadratic sufficient threshold](../quadratic-even-path-threshold-4105/theorem.md). The two-end perturbations are disjoint once \(m\ge7\). The homomorphism minimization and exact dual constraint from the primary paper were independently checked. No external referee or optimality claim.
