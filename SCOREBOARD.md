@@ -4,6 +4,7 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Cycle power with arbitrary direct filters](science/quantum-transport/2026-12-20-stronger/README.md) | Proposed comparison and obstruction | Over 98.5% of the best relative separation possible at this orbit. Over 0.128% advantage with two specific direct-filter tolerances. |
 | [Minimum number of reservoirs for a power advantage](science/quantum-transport/2026-12-20-narrow-engine/README.md) | Proposed proof and computer-assisted example | Exactly two under sublinear inventory change. At temperatures 2 and 1 the example delivers 2.27771654 millionths at 24.2403% efficiency. |
 | [Minimum channels for 95% of Carnot at power 0.02](science/quantum-transport/2026-12-20-steady-emulation/bridge/README.md) | Six internal channels in the two-probe full-contact architecture. Each uses a four-site chain. | Integer enclosures for the all-voltage obstruction, equilibrium and local stability. Model only. |
 | [Can an oscillator beat every stable redesign?](science/quantum-transport/2026-12-20-steady-emulation/stable.md) | Strict improvement by a redesigned steady engine at the same heat and voltage, with two prescribed probe temperatures | Proposed proof for reciprocal compact invariant motion off equilibrium. Unbounded redesign resources. [Asymptotic resource costs](science/quantum-transport/2026-12-20-steady-emulation/resources.md) also extend to motion. |

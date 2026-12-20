@@ -97,3 +97,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 105. A sharp minimum, including unbounded temperature
 
 [Two probes suffice](2026-12-20-narrow-engine/README.md) and one cannot beat steady power at all lead potentials. The proof handles every bounded spectrum including directional scattering. The best steady power misses by 114.111–114.114 parts per million of cycle output, with no constraint on heat or stability. At matched heat the shortfall is 114.111–114.367. The 4,096-phase certificate, node tests, 1,758 exterior and 1,617 central tests and matched witness replayed. The period exceeds four billion model units. Seek a larger relative gap and an upper bound on what changing just the direct paths can achieve.
+
+## 106. Nearly optimal direct filters for a given cycle
+
+[Eight intervals](2026-12-20-stronger/README.md) reduce the power lost to the probe path during a cycle. The steady shortfall lies between 0.214850% and 0.214864% of cycle power, or up to 0.216311% at exactly the cycle heat. One comparator limits the gap under unrestricted heat to below 0.2181% for every direct spectrum. The 4,096-phase proof, quartic, interval root, nodes, 24,474 exterior and 1,850 central tests and heat witness all replayed. The two direct contacts alone tolerate independent center errors up to five millionths and relative width errors up to one part per million while retaining over 0.128%. Next redesign the six contacts to the moving reservoirs.
