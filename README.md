@@ -109,6 +109,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[An exact count of unstable feedback modes](science/quantum-transport/2026-12-20-response/README.md) · A coherent reservoir law passes periodic entropy tests but gives exactly n growing roots with n floating probes at common equilibrium. Even arbitrary passive linear loading preserves the count in the stated continuum model.
+
 [Prescribed equilibria](science/quantum-transport/2026-12-20-interpolation/README.md) link an extended Chebyshev theorem to a four-port device. Two floating reservoirs allow any finite list of nearby sink and saddle targets, with independent local adjustment of six quantities at each target. The construction can require extremely small widths.
 
 [Voltage at maximum power](science/quantum-transport/2026-12-20-optimal-bias/README.md) has a sharp change at a temperature ratio of approximately 0.860005510. Below it the single-line voltage is a ceiling and one interval gives the entire tradeoff above step voltage. Above it the local and global limits separate.

@@ -129,3 +129,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 113. Positive quadrature and prescribed operating points
 
 [The zero count](2026-12-20-interpolation/README.md) pairs shifted powers of any positive order with logarithmic multiples. For power companions with exponents up to one in magnitude, the exact universal range follows from a boundary contribution at infinity and a four-function counterexample. Two probes admit independent local control of 6m state and output coordinates at m selected equilibria. Verified 4,706 interlacings, 3,600 with repeated columns, 200 dyadic matrices, 18 offset samples and the six-node interval certificate. Common width scale 10⁻⁷⁰ in that example.
+
+## 114. A sign constraint and a feedback obstruction
+
+[The coherent source model](2026-12-20-response/README.md) has exactly n growing roots at common equilibrium with n grounded floating reservoirs and arbitrary passive analytic loading. Reciprocal amplitude scattering with symmetric real passive loading makes every growing root real. All nonzero thermal directions detect at least one pole. The proof uses instantaneous local fluxes in an unbounded continuum. At one fixed resonance, exact entropy coefficient enclosures separate −0.06655118724 and +0.10094593921 for two preparations. All 38 directed ring tests passed. Test finite spectral and temporal resolution before extrapolating to instruments.
