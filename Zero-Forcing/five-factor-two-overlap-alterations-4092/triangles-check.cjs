@@ -1,0 +1,85 @@
+"use strict";
+const assert=require("node:assert/strict");
+const gcd=(a,b)=>{if(a<0n)a=-a;for(;b;)[a,b]=[b,a%b];return a;};
+const R=(a,b=1)=>{a=BigInt(a);b=BigInt(b);if(b<0n){a=-a;b=-b;}const g=gcd(a,b);return[a/g,b/g];};
+const A=(a,b)=>R(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+const N=a=>[-a[0],a[1]], S=(a,b)=>A(a,N(b));
+const M=(a,b)=>R(a[0]*b[0],a[1]*b[1]), D=(a,b)=>R(a[0]*b[1],a[1]*b[0]);
+const P=(a,j)=>R(a[0]**BigInt(j),a[1]**BigInt(j));
+const cmp=(a,b)=>a[0]*b[1]-b[0]*a[1];
+const zero=R(0),one=R(1),two=R(2),grid=10n**24n;
+function atanhScaled(x){
+ const [a,b]=D(S(x,one),A(x,one));let u=a,v=b,lo=0n;const n=70;
+ for(let j=0;j<n;j++){lo+=2n*grid*u/(v*BigInt(2*j+1));u*=a*a;v*=b*b;}
+ assert(2n*grid*u*b*b<v*BigInt(2*n+1)*(b*b-a*a));
+ return [lo,lo+BigInt(n)+1n];
+}
+const log2=atanhScaled(two),logCache=new Map();
+function log(x){
+ const key=x.join("/");if(logCache.has(key))return logCache.get(key);
+ assert(cmp(x,zero)>0n);let z=x,j=0;
+ while(cmp(z,one)<0n){z=M(z,two);j--;}
+ while(cmp(z,two)>0n){z=D(z,two);j++;}
+ const [l,h]=atanhScaled(z),k=BigInt(j);
+ const out=j<0?[R(l+k*log2[1],grid),R(h+k*log2[0],grid)]:[R(l+k*log2[0],grid),R(h+k*log2[1],grid)];
+ logCache.set(key,out);return out;
+}
+const wlog=(w,x)=>M(w,log(x)[cmp(w,zero)<0n?1:0]);
+const sum=(...a)=>a.reduce(A,zero);
+const rows=[[55,444,349,415,424],[60,462,415,440,444],[66,482,440,460,465],[74,500,460,480,483]];
+let pairs=0,intervals=0,sharedCases=0;
+const G=[444409,462495,482461,500168],B=[444021,461682,480802,495878];
+let rid=0;
+for(const [pn,mn,lo,hi,floor] of rows){
+ const p=R(pn,100),mu=R(mn,1000),m=R(floor,1000),ell=A(p,R(1,150)),q=S(one,p);
+ const probs=[p,q];
+ const good=R(G[rid],1000000),bad=R(B[rid],1000000);assert(cmp(D(A(M(R(25),good),bad),R(26)),mu)>0n);rid++;
+ for(let h=0;h<5;h+=2){
+ const E=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)if(!(i<h&&(i^1)===j))E.push([i,j]);
+ const scenarios=[[[],[],false],...E.flatMap((e,i)=>[[e,[],false],...E.slice(i).map((f,j)=>[e,f,j===0])])];
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)for(let k=j+1;k<5;k++)if(![[i,j],[i,k],[j,k]].some(([a,b])=>a<h&&(a^1)===b))scenarios.push([[i,j,k],[],true]);
+ for(const [e,f,flag] of scenarios){
+  let F=zero;
+  for(let w=0;w<5;w++)for(let x=0;x<=1;x++)for(let y=0;y<=1;y++){
+   let v=M(probs[x],probs[y]);for(let i=0;i<5;i++)if(i!==w){
+    let t=+(i<h),j=+(w<h&&(w^1)===i),u=+e.includes(i),z=+f.includes(i);
+    if(j+x*u+y*z===0)v=M(v,S(one,P(p,4-t-u-z)));
+   }
+   F=A(F,v);
+  }
+  assert(cmp(S(S(p,P(p,6)),M(M(P(p,5),q),F)),flag?bad:good)>0n,"profile "+[pn,h,e,f]);sharedCases++;
+ }pairs++;
+ }
+ assert(cmp(M(R(4400),P(S(mu,m),2)),M(p,q))>=0n);
+ assert(cmp(M(two,R(lo,1000)),ell)>0n && cmp(m,R(hi,1000))>0n);
+ assert(cmp(D(ell,S(ell,R(hi,1000))),R(4))<0n);
+ for(let j=lo;j<hi;j++){
+  const x=R(j,1000),y=R(j+1,1000),x2=S(one,M(two,x)),x1=S(one,x),my=S(m,y),ex=S(ell,x);
+  const lb=sum(wlog(x2,x2),wlog(M(R(-2),x1),x1),wlog(N(y),D(y,m)),wlog(N(my),D(my,m)),wlog(x,D(x,ell)),wlog(ex,D(ex,ell)));
+  assert(cmp(lb,R(17,1000))>0n,"rational log interval "+j);intervals++;
+ }
+}
+const p=R(74,100),mu=R(1,2), L=R(52,100);
+for(const r of [R(48,100),R(481,1000)]){
+ const m1=S(mu,r), l1=S(L,r);
+ const z=sum(wlog(mu,mu),wlog(N(m1),m1),wlog(N(L),L),wlog(l1,l1),wlog(N(r),p));
+ assert(cmp(z,zero)>0n);
+}
+function ceilRoot(a){let s=Math.floor(Math.sqrt(a));while(s*s<a)s++;while((s-1)*(s-1)>=a&&s>0)s--;return s;}
+let hits=[0,0];
+for(let n=6;n<1100;n++)for(let k=Math.floor(409*n/1000)+1;2*k<=n;k++){
+ let hit=0;
+ for(const [pn,mn] of rows){
+  const M=mn,B=ceilRoot(25*n*pn*(100-pn)),u=M*n-B,L=Math.ceil(pn*n/100);
+  if(u>=1000*(k-1)){
+   let x=1n,y=1n;for(let i=0;i<k;i++){x*=BigInt(u-1000*i)*BigInt(n-i);y*=1000n*BigInt(L-i)*BigInt(n-k-i);}
+   if(x>=y){hit=1;break;}
+  }
+  if(M*n>=1000*(k-1)){
+   let x=1n,y=1n;for(let i=0;i<k;i++){x*=BigInt(M*n-1000*i);y*=BigInt(10*pn*(n-k-i));}
+   if(x>=y){hit=2;break;}
+  }
+ }
+ assert(hit,"finite rooted "+n+","+k);hits[hit-1]++;
+}
+console.log(JSON.stringify({pairs,sharedCases,intervals,hits}));
