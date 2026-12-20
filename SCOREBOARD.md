@@ -1,5 +1,13 @@
 # Proof fleet scoreboard
 
+## [Computational time · 20 December 2026](science/computational-time/CHECKPOINT-2026-12-20.md)
+
+| Question | Answer in the draft | Verification and scope |
+|---|---|---|
+| How many lab calls must be sequential? | [A finite optimization](science/computational-time/v5/duality.md) for hidden Weyl errors. Four labs give a [sharp error of 1/16](science/computational-time/v5/amplification.md) despite exact three-lab windows. | Rational certificate, independent flow computation and [13 diagnostic scripts](science/computational-time/v5/verification.txt). External work between calls is free. |
+| Can sparse transmission measure elapsed time? | [Uniform proper time](science/computational-time/v5/local.md) under a supplied local rule. [Curvature recovery](science/computational-time/v5/erasures.md) survives any seven missing pairs at 12 generic landmarks in the joint linearized model. | 350 rank checks. Zero of 160 graphs at 1,200 sites achieved the half-unit accuracy target in the critical experiment. |
+| Does Lorentz order minimize waiting? | [Partial finite comparisons](science/computational-time/v5/tails.md) and a [candidate asymptotic](science/computational-time/v5/crossover.md). | [Stone I through VIII](science/computational-time/v5/CONJECTURES.md) remain open. The drafts await external review. |
+
 ## [Quantum transport · 19 December 2026](science/quantum-transport/CHECKPOINT-2026-12-19.md)
 
 | Question | Answer in the draft | Verification and scope |

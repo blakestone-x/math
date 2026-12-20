@@ -2,6 +2,14 @@
 
 Can the minimum depth needed to reproduce independently testable records recover the readings of relativistic clocks? This project separates an operational definition, a family of mathematical reconstruction results and an open physical question.
 
+## Current release · 20 December 2026
+
+**[When computation acts as a clock](v5/README.md)** · [125-page PDF](v5/Computational-time.pdf) · [Eight Stone conjectures](v5/CONJECTURES.md) · [Checkpoint](CHECKPOINT-2026-12-20.md) · [Verification log](v5/verification.txt)
+
+Two qubit networks can agree exactly on every selected group of wires up to a sublinear size. The first takes a single batch of laboratory calls. The second requires nearly the full sequence at low global error. [The proposed separation](v5/syndrome.md#5-fixed-qubits-and-every-sublinear-set-of-inspected-wires) gives a reason to treat long-range correlations as a fundamental assumption in any clock defined by compulsory computation.
+
+For a small exact example, see [the four-lab counterexample](v5/amplification.md). For the gravitational question, start with [the sparse local model](v5/local.md) and [curvature recovery](v5/gravity.md). For probability theory, see [the proposed joint correction to longest-chain speed](v5/crossover.md). The [new collection](v5/) contains 24 technical papers, the conjecture registry, diagnostic programs and a manifest.
+
 ## First four releases · 19 December 2026
 
 | Release | Read | Scope |
