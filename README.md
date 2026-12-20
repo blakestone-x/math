@@ -101,6 +101,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Three readings of a chaotic current](science/quantum-transport/2026-12-20-three-samples/README.md) identify the full state on a designed hyperbolic attractor. Two continuous measurements cannot suffice. An explicit decoder, exact periodic counts and a sharp allowance for drift, gain and missing readings extend the result.
+
 [More than 1,110-fold autonomous current modulation](science/quantum-transport/2026-12-20-contrast/README.md) on a static reciprocal path at fixed voltage. The interval proof controls pulse shape, period and transverse stability. Conditional timing and count tests address noise. This circuit consumes power.
 
 [An oscillating engine can beat its own steady branch](science/quantum-transport/2026-12-20-engine-cycle/README.md) in a local comparison at fixed voltage and matched heat. Four seven-band examples use different constant gate settings. The gain vanishes at onset, with a square-root law at critical tuning.

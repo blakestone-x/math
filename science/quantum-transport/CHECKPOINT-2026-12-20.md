@@ -65,3 +65,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 97. Large pulses and the count test
 
 [Same six swaps, larger constant voltage](2026-12-20-contrast/README.md) with a ratio between 1,110 and 1,113. Replayed the 32,768-panel trap, 100 harmonics, two noise certificates under UBSan, two floating-point checks and the adaptive count inequalities. One-bin readout is too noisy for the original error budget under the independent fixed-waveform model. Contrast above 430 is testable by combining one and 400 bins under the stated assumptions.
+
+## 98. Sharp number of samples of a chaotic current
+
+[Three equally spaced current readings](2026-12-20-three-samples/README.md) on a designed chaotic attractor. Exact return count, entropy and stable decoder. A single device covers any finite list of nuisance budgets at different sample spacings. Replayed 9,376 rotating-disk trials, 729 exact extraction submatrices, 195 two-frequency subsets, primitive counts through 100 and eight simultaneous gain and drift cases. The joint replay uses extreme scales and assumes no achievable hardware precision.
