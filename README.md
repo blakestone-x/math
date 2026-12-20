@@ -2,7 +2,7 @@
 
 ## Start here: strongest results
 
-**Zero forcing at girth five:** [Every coefficient satisfies the path bound](Zero-Forcing/minimum-six-girth-five-4067/theorem.md) for all graphs of minimum degree at least six with no triangles or four-cycles, with no maximum-degree or adjacency restrictions. The [companion low-density theorem](Zero-Forcing/high-girth-degree-six-4063/theorem.md) needs no girth restriction and covers ranks through 45.7% of the graph order.
+**Zero forcing without four-cycles:** [Every coefficient satisfies the path bound](Zero-Forcing/minimum-six-four-cycle-free-4068/theorem.md) for all four-cycle-free graphs of minimum degree at least six. Triangles and arbitrary maximum degree are allowed. The [companion low-density theorem](Zero-Forcing/high-girth-degree-six-4063/theorem.md) needs no cycle restriction and covers ranks through 45.7% of the graph order.
 
 **Bipartite zero forcing:** [Every coefficient satisfies the path bound](Zero-Forcing/bipartite-minimum-degree-five-4055/theorem.md) on bipartite graphs of minimum degree at least five. The same proof covers a broader independent-side class, and the lower 34.9% of ranks at minimum degree five in general.
 
