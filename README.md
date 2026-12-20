@@ -101,6 +101,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[When can a cycle beat every steady voltage?](science/quantum-transport/2026-12-20-narrow-engine/README.md) With a single floating Fermi reservoir, any sustained output can be approached by equilibria, even if its temperature grows without bound. Two reservoirs suffice for a strict separation in the instantaneous model. A proposed eight-band example gives a steady shortfall of 114.111–114.114 parts per million of cycle power.
+
 [Six channels suffice. Test eight first.](science/quantum-transport/2026-12-20-steady-emulation/Brief.pdf) · An ideal two-probe engine meets a joint power and efficiency target with [six smooth four-site channels](science/quantum-transport/2026-12-20-steady-emulation/bridge/README.md). Five fail at every voltage for complete lead contacts. Eight allow more heat leakage. A [separate proof](science/quantum-transport/2026-12-20-steady-emulation/stable.md) shows how a redesigned stable steady device can beat the mean power of a reciprocal oscillator at identical heat and voltage. Internal resources can increase.
 
 [Steady power need not bound sustained power](science/quantum-transport/2026-12-20-cycle-power/README.md) · One fixed passive circuit can sustain a stable oscillation above the entire steady power range. Every voltage, polarity and equilibrium is allowed, with no limit on steady heat input. The gain is only 1.468–1.471 parts per billion in this example.

@@ -1,0 +1,413 @@
+// Eight-band comparison against the convex hull of all equilibria.
+// Uses the projection and parametric interval Newton test of the global gate proof.
+#ifdef NDEBUG
+#error "Assertions must be enabled"
+#endif
+#include <cassert>
+#include <array>
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <limits>
+using namespace std;
+static_assert(numeric_limits<double>::is_iec559);
+double lo(double x){return nextafter(x,-INFINITY);}
+double hi(double x){return nextafter(x,INFINITY);}
+struct I {
+ double l,h;
+ I(double x=0):l(x),h(x){}
+ I(double a,double b):l(a),h(b){}
+ double absmax()const{return max(abs(l),abs(h));}
+ void print()const{printf(" [%.16g,%.16g]",l,h);}
+};
+I decimal(double a){ return {lo(a),hi(a)}; }
+I operator+(I a,I b){return {lo(a.l+b.l),hi(a.h+b.h)};}
+I operator-(I a){return {-a.h,-a.l};}
+I operator-(I a,I b){return a+(-b);}
+I operator*(I a,I b){
+ auto [m,M]=minmax({a.l*b.l,a.h*b.l,a.l*b.h,a.h*b.h});
+ return {lo(m),hi(M)};
+}
+I operator/(I a,I b){assert(b.l>0);return a*I(lo(1/b.h),hi(1/b.l));}
+struct empty_box{};
+I restrict_to(I a,I b){
+ double l=max(a.l,b.l),h=min(a.h,b.h);
+ if(l>h)throw empty_box{};
+ return {l,h};
+}
+I span(I a,I b){return {min(a.l,b.l),max(a.h,b.h)};}
+I symmetric(I a){return {-a.absmax(),a.absmax()};}
+I offset(I w){return symmetric(w/2);}
+I logistic(double x){
+ if(x<0)return 1-logistic(-x);
+ if(x>40)return {0,5e-18};
+ I z=I(x)/64;
+ I y=1;
+ for(int i=20;i;--i)y=1+z*y/i;
+ y=y+I(0,1e-18);
+ for(int i=0;i<6;++i)y=y*y;
+ return 1/(1+y);
+}
+I F(I z){return {logistic(z.h).l,logistic(z.l).h};}
+struct coarse_box{};
+I zlog(double f){
+ if(!(f>1e-10 && f<.995))throw coarse_box{};
+ double t=log((1-f)/f);
+ I b(t-1e-10,t+1e-10);
+ assert(logistic(b.l).l>f && logistic(b.h).h<f);
+ return b;
+}
+I L(I f){return {zlog(f.h).l,zlog(f.l).h};}
+const I x=decimal(11.63716255), p=decimal(4.94734489), a=decimal(5.565449505), y=decimal(11.70074541);
+const I wx=decimal(8.9069e-7), wp=decimal(1.4161e-9), wa=decimal(5.4782e-9), wy=decimal(.004);
+
+const I wH=decimal(4.7967e-5), d=decimal(-4.64496725), wD=decimal(.000032);
+const I d2=decimal(-10),w2=decimal(.000001);
+const I h0=decimal(-.78),V=decimal(-1.90000160);
+const I voltage=V-h0;
+const I unit(0,1),positive(0,INFINITY);
+using Box=array<I,6>;
+Box project(I t,I c,I X){
+ I h=h0+t,v=V+c;
+ I R=x+offset(wx+wH),J=F((R-h)/2);
+ I Ex=symmetric((2*wH*J-X)*(wH+wx)/2);
+ I bX=restrict_to(J-X/wH,unit);
+ I W=symmetric(wa);
+ I Cy=F(y+offset(wy)-v);
+ I Zp,Za,Zx,Zy;
+ I capW=((y-x)*X+wy*wy*wy*Cy/12+symmetric(wa*wa/2)-Ex)/(y-a);
+ W=restrict_to(W,{-wa.h,capW.h});
+ for(int iter=0;iter<3;iter++){
+   I by=restrict_to(Cy+(X-W)/wy,unit);
+   bX=restrict_to(bX,{by.l,1});
+   I Lx=L(bX),Ly=L(by);
+   I beta=restrict_to((Ly-Lx)/(y+offset(wy)-R),positive);
+   Zx=Lx-symmetric(beta*offset(wx+wH));
+   Zy=Ly-symmetric(beta*offset(wy));
+   I fy=F(Zy+beta*offset(wy));
+   I Ey=wy*wy*wy/12*(Cy*(1-Cy)-beta*fy*(1-fy));
+   I yy=F(y-v)+symmetric(wy*wy*Cy/24)+(X-W)/wy+symmetric(wy*wy*beta*beta*fy/24);
+   Zy=restrict_to(Zy,L(yy));
+   I Ea=symmetric(wa*wa/2);
+   W=restrict_to(((y-x)*X+Ey+Ea-Ex)/(y-a),W);
+   I U=-((a-p)*W+symmetric((wx*wx+wp*wp)/2)+Ea)/(x-p);
+   I Bp=F(Zx+beta*(p+offset(wp)-x));
+   I Bx=F(Zx+beta*offset(wx));
+   I ax=restrict_to(Bx+U/wx,unit);
+   I aa=restrict_to(F(a+offset(wa)-v)+W/wa,unit);
+   I ap=restrict_to(Bp+(-W-U)/wp,unit);
+   aa=restrict_to(aa,{ax.l,1});
+   ap=restrict_to(ap,{aa.l,1});
+   if(ap.h>.98){
+     // Use x,a first if the estimated A occupation at p is too close to one.
+     I Zax=L(ax),Zaa=L(aa);
+     I alpha=(Zax-Zaa)/(x+offset(wx)-a-offset(wa));
+     ap=restrict_to(ap,F(Zaa+alpha*(p+offset(wp)-a-offset(wa))));
+   }
+   I Lp=L(ap),La=L(aa);
+   I alpha=restrict_to((La-Lp)/(a+offset(wa)-p-offset(wp)),positive);
+   Zp=Lp-symmetric(alpha*offset(wp));
+   Za=La-symmetric(alpha*offset(wa));
+   restrict_to(ax,F(Za+alpha*(x+offset(wx)-a)));
+ }
+ return {Zp,Za,Zx,Zy,t,c};
+}
+using Mat=array<Box,6>;
+struct R {
+ Box b;
+ Mat M;
+ I power;
+};
+const double xx[]={0.12523340851146892,0.36783149899818019,0.58731795428661745,0.76990267419430469,0.90411725637047486,0.98156063424671925};
+const double ww[]={0.24914704581340279,0.23349253653835481,0.20316742672306592,0.16007832854334623,0.10693932599531843,0.047175336386511827};
+struct Band {I e,w;int i,j;};
+const Band contacts[]={{x,wx,0,1},{p,wp,0,1},{a,wa,0,3},{y,wy,1,3},
+  {x+(2*wx+wH)/4,wH/2,1,2},{x-(2*wx+wH)/4,wH/2,1,2},{d,wD,2,3},{d2,w2,2,3}};
+R evaluate(Box z,bool output=false){
+ R r{};
+ I h=h0+z[4],v=V+z[5];
+ assert(((z[1]-z[0])/(a-p)).absmax()<5);
+ assert(((z[3]-z[2])/(y-x)).absmax()<48);
+ for(auto [e,w,i,j]:contacts)
+ for(int k=0;k<6;k++)for(int s:{-1,1}){
+   if(i==2&&!output)continue;
+   I E=e+s*decimal(xx[k])*w/2;
+   I wt=w*decimal(ww[k])/2;
+   I u=(E-p)/(a-p),q=(E-x)/(y-x);
+   Box ds[4]={{1-u,u,0,0,0},{0,0,1-q,q,0},{0,0,0,0,-.5},{0,0,0,0,0,-1}};
+   I L[4]={z[0]+u*(z[1]-z[0]),z[2]+q*(z[3]-z[2]),(E-h)/2,E-v};
+   I f=F(L[i]),g=F(L[j]);
+   I net=f-g;
+   Box deriv;
+   for(int l=0;l<6;++l)deriv[l]=-f*(1-f)*ds[i][l]+g*(1-g)*ds[j][l];
+   for(int b:{i,j}){
+     if(b==3)continue;
+     I coeff=wt*(i==b?1:-1);
+     if(b<2){
+       for(int l=0;l<2;l++){
+         int m=2*b+l;
+         I row=coeff*(l?(E-(b?y:a)):I(1));
+         r.b[m]=r.b[m]+row*net;
+         for(int n=0;n<6;++n)r.M[m][n]=r.M[m][n]+row*deriv[n];
+       }
+     }else{
+       r.power=r.power+coeff*net*(v-h);
+       r.b[4]=r.b[4]+coeff*(E-h)*net;
+     }
+   }
+ }
+
+ I pad(-1e-23,1e-23);
+ for(auto& x:r.b)x=x+pad;
+ for(auto& row:r.M)for(auto& x:row)x=x+pad;
+ r.power=r.power+pad;
+ return r;
+}
+double mid(I a){return (a.l+a.h)*.5;}
+Mat pre(Mat M){
+ Mat A{};
+ for(int i=0;i<4;i++)A[i][i]=1;
+ for(int i=0;i<4;i++){
+   double inv=1/mid(M[i][i]);
+   assert(isfinite(inv));
+   for(int k=0;k<4;k++){
+     A[i][k]=mid(A[i][k])*inv;
+     M[i][k]=mid(M[i][k])*inv;
+   }
+   for(int j=0;j<4;j++)if(j!=i){
+     double c=mid(M[j][i]);
+     for(int k=0;k<4;k++){
+       A[j][k]=mid(A[j][k])-c*mid(A[i][k]);
+       M[j][k]=mid(M[j][k])-c*mid(M[i][k]);
+     }
+   }
+ }
+ return A;
+}
+Box contract(Box B,bool verify){
+ Box m;
+ for(int i=0;i<6;++i)m[i]=mid(B[i]);
+ auto f=evaluate(m);
+ auto J=evaluate(B).M;
+
+ Mat A=pre(f.M);
+ Box z=m;
+ for(int i=0;i<4;i++){
+   I norm;
+   for(int k=0;k<4;k++)z[i]=z[i]-A[i][k]*f.b[k];
+   for(int j=0;j<6;j++){
+     I h=(i==j);
+     for(int k=0;k<4;k++)h=h-A[i][k]*J[k][j];
+     if(j<4)norm=norm+h.absmax();
+     z[i]=z[i]+h*(B[j]-m[j]);
+   }
+   if(verify)assert(z[i].l>B[i].l && z[i].h<B[i].h && norm.h<1);
+   z[i]=restrict_to(z[i],B[i]);
+ }
+ z[4]=B[4]; z[5]=B[5];
+ return z;
+}
+Box solve4(Mat J,Box rhs){
+ Mat M=J;
+ Mat K=pre(M);
+ Box u{};
+ I frob;
+ for(int i=0;i<4;i++){
+  I norm;
+  for(int j=0;j<4;j++){
+    I w=(i==j);
+    for(int k=0;k<4;k++)w=w-K[i][k]*J[k][j];
+    M[i][j]=w;
+    norm=norm+w.absmax();
+    u[i]=u[i]+K[i][j]*rhs[j];
+  }
+  frob=span(frob,norm);
+ }
+ assert(frob.h<.5);
+ I radius;
+ for(auto v:u)radius=span(radius,symmetric(2*v));
+ Box z{},t{};
+ for(int i=0;i<4;i++)z[i]=radius;
+ for(int k=0;k<10;k++){
+   for(int i=0;i<4;i++){
+    t[i]=u[i];for(int j=0;j<4;j++)t[i]=t[i]+M[i][j]*z[j];
+   }
+   z=t;
+ }
+ return z;
+}
+struct Pair {I P,Q;};
+Pair direct(I e,I w){
+  Pair o{};
+  for(int k=0;k<6;k++)for(int s:{-1,1}){
+     I E=e+s*decimal(xx[k])*w/2;
+     I wt=w*decimal(ww[k])/2;
+     I g=wt*(F((E-h0)/2)-F(E-V));
+     o.P=o.P+g*voltage;
+     o.Q=o.Q+g*(E-h0);
+  }
+  I pad(-1e-23,1e-23);
+  return {o.P+pad,o.Q+pad};
+}
+const I ex=(wx+wH)*wH/2;
+const I scale=I(8)/100;
+int extCount=0;
+// Main direct power by the value and gradient over a rectangle.
+I direct_upper(I z,I V0){
+ I m=mid(z),v0=mid(V0);
+ I res,der1,der2;
+ for(int k=0;k<6;k++)for(int s:{-1,1}){
+    I q=s*decimal(xx[k])*wD/2;
+    I wt=wD*decimal(ww[k])/2;
+    I r=z+q,r0=m+q;
+    I f=F(r/2),g=F(r-V0);
+    res=res+wt*(v0)*(F(r0/2)-F(r0-v0));
+    der1=der1+wt*((V0)*(g*(1-g)-f*(1-f)/2));
+    der2=der2+wt*(f-g-(V0)*g*(1-g));
+ }
+ I pad(-1e-23,1e-23);
+ return res+pad+(der1+pad)*(z-m)+(der2+pad)*(V0-v0);
+}
+int totalproj=0;
+bool possible(I t,I c,I X,int depth=0){
+ ++totalproj;
+ try{
+   project(t,c,X);
+ }catch(empty_box&){return false;}
+ catch(coarse_box&){}
+ if(depth>=11)return true;
+ return possible(t,c,I(X.l,mid(X)),depth+1) || possible(t,c,I(mid(X),X.h),depth+1);
+}
+// z and W are reflected together if the voltage is negative.
+void exterior(I z,I W,int sign,I goal,int n=0){
+ ++extCount;
+ assert(n<=40);
+ I Z=z+offset(wD);
+ if(Z.h<=2*W.l)return;
+ I h=d-sign*z;
+ I V0=sign*W;
+ I t=h-h0,u=h+V0-V;
+ if(t.absmax()<scale.l && u.absmax()<scale.l)return;
+ I r=x-h;
+ I cap=I(0,decimal(1.6e-6).h);
+ if((r-2*V0).l>0 && (V0).h<0)cap=symmetric(V0*ex/(r-2*V0));
+ if(sign>0)cap.h=min(cap.h,(V0*wH*F((r+offset(wx+wH))/2)).h);
+ I tail=d2+offset(w2)-h;
+ I S2=w2*(V0)*(F(tail/2)-F(tail-V0));
+ I extra=cap+S2;
+ if((wD*(W)*(F(Z/2)-F(Z-W))+extra).h<goal.l)return;
+ I dir=direct_upper(z,W);
+ if((dir+extra).h<goal.l)return;
+ if(sign<0 && n>=15 && W.l>0 && (r-2*V0).l>0){
+   I X(- (ex/(r-2*V0)).h,min((wH*F((r+offset(wx+wH))/2)).h,((dir+S2-goal)/W).h));
+   if(X.l>X.h || !possible(t,u,X))return;
+ }
+ if(z.h-z.l>W.h-W.l){
+    exterior(I(z.l,mid(z)),W,sign,goal,n+1);
+    exterior(I(mid(z),z.h),W,sign,goal,n+1);
+ }else{
+    exterior(z,I(W.l,mid(W)),sign,goal,n+1);
+    exterior(z,I(mid(W),W.h),sign,goal,n+1);
+ }
+}
+// Total derivative along the implicitly defined steady solution.
+I derivative(Box b,Box u,int l){
+ I h=h0+b[4],v=V+b[5],res;
+ for(auto [e,w,i,j]:contacts){
+   if(i!=2&&j!=2)continue;
+   for(int k=0;k<6;k++)for(int s:{-1,1}){
+     I E=e+s*decimal(xx[k])*w/2;
+     I wt=w*decimal(ww[k])/2;
+     I q=(E-x)/(y-x);
+     I f=F((E-h)/2),g=F(i==2?E-v:b[2]+q*(b[3]-b[2]));
+     I zp=i==2?I(l==5?-1:0):u[2]+q*(u[3]-u[2]);
+     I dj=(l==4?f*(1-f)/2:I(0))+g*(1-g)*zp;
+     res=res+wt*((l==4?I(-1):I(1))*(f-g)+(v-h)*dj);
+   }
+ }
+ return res+I(-1e-23,1e-23);
+}
+int calls=0,keep=0,survive=0;
+double peak=-1;
+// Enclose the equilibrium power by independent lead derivatives.
+void bound(Box b,I goal,int n){
+ ++calls;
+ assert(n<40);
+ b=contract(b,true);
+ assert(b[1].l>b[0].h && b[3].l>b[2].h);
+ auto J=evaluate(b).M;
+ Box m=b;
+ I error;
+ for(int l=4;l<6;l++){
+   Box rhs;
+   for(int i=0;i<4;i++)rhs[i]=-J[i][l];
+   Box u=solve4(J,rhs);
+   for(auto q:u)assert(q.absmax()<4);
+   m[l]=mid(b[l]);
+   error=error+derivative(b,u,l)*(b[l]-m[l]);
+ }
+ for(int k=0;k<4;k++)m=contract(m,false);
+ auto X=evaluate(m,true);
+ I score=X.power+error;
+ if(score.h<goal.l){
+    peak=max(peak,score.h);return;
+ }
+ int j=(b[4].h-b[4].l>b[5].h-b[5].l)?4:5;
+ auto l=b,r=b;
+ l[j].h=r[j].l=m[j].l;
+ for(int i=0;i<4;i++){
+    I q=b[i]+I(-1e-5,1e-5);
+    l[i]=r[i]=q;
+ }
+ bound(l,goal,n+1);bound(r,goal,n+1);
+}
+// Central square in the two lead potentials.
+void interior(I goal) {
+ I r=x-h0+offset(2*scale),V0=voltage+offset(4*scale);
+ assert((V0).h<0);
+ assert((V0*ex/(r-2*V0)).absmax()<decimal(1e-9).l);
+ assert((ex/(r-2*V0)).h<decimal(1e-9).l);
+ assert((wH*F((r+offset(wx+wH))/2)).h<decimal(105e-9).l);
+ int panes=0;
+ for(int i=-20;i<20;i++){
+
+   for(int j=-20;j<20;j++){
+     I t=I(i,i+1)/250,c=I(j,j+1)/250;
+     I v=voltage+c-t,z=d-h0-t,Z=d2+offset(w2)-h0-t;
+     I test=direct_upper(z,v)+w2*(v)*(F(Z/2)-F(Z-v))+decimal(1e-9);
+     if(test.h<goal.l)continue;
+     I X(-decimal(1e-9).h,min(decimal(105e-9).h,((test-decimal(1e-9)-goal)/(-v)).h));
+     if(X.l>X.h||!possible(t,c,X))continue;
+     Box hull;bool found=false;
+     for(int k=-1;k<105;k++){
+       I X=I(k,k+1)/1000000000;
+       try {
+         auto b=project(t,c,X);keep++;
+         for(int z=0;z<3;z++)b=contract(b,false);
+         for(int h=0;h<6;h++)hull[h]=found?span(hull[h],b[h]):b[h];
+         found=true;survive++;
+       }catch(empty_box&){}
+     }
+     assert(found);panes++;
+     for(int k=0;k<4;k++)hull[k]=hull[k]+I(-1e-3,1e-3);
+     bound(hull,goal,0);
+   }
+
+ }
+ printf("central passes %d %d %d, total tests %d, peak %.16g\n",panes,keep,survive,calls,peak);
+}
+#ifndef NO_DRIVER
+int main(){
+ auto a1=direct(d,wD),a2=direct(d2,w2);
+ I X=I(91.2163,91.2165)/1000000000;
+ I P=voltage*X+a1.P+a2.P;
+ assert(P.l>decimal(2.2777164e-6).h && P.h<decimal(2.2777167e-6).l);
+ I target=decimal(2.277456630e-6);
+ assert((P-target).l>decimal(2.59e-10).h);
+ assert((P-target).l>(P*decimal(.000114)).h);
+ printf("cycle P, threshold");P.print();target.print();puts("");fflush(stdout);
+ for(int m:{1,-1})exterior(I(-1,20),I(0,11),m,target);
+ printf("exterior tests %d (%d projections)\n",extCount,totalproj);fflush(stdout);
+ interior(target);
+}
+#endif
