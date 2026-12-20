@@ -109,6 +109,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ### 20 December 2026 · [Quantum transport](science/quantum-transport/README.md)
 
+[Thermal contacts lower the channel minimum from six to four](science/quantum-transport/2026-12-20-heat-leak/Brief.pdf) · Give each floating probe a heat link to its own bath and count all heat supplied. The [new design](science/quantum-transport/2026-12-20-heat-leak/Heat-Paths.pdf) tolerates 172.6 aW at eight channels in the 2 K / 1 K model. The [original architecture](science/quantum-transport/2026-12-20-heat-leak/Leakage-Limits.pdf) tops out near 81.2 aW even after optimizing its filters. Separate [calibration study](science/quantum-transport/2026-12-20-heat-leak/conductance/README.md) on measured sweeps from another device. No prototype validation.
+
 [Scheduled contacts near Carnot](science/quantum-transport/2026-12-20-density/README.md) have sharp loss orders for every channel budget. With three floating reservoirs a density ratio of order δ⁻³ᐟ² is necessary and sufficient to reach the square-root order when two optimal groupings can alternate.
 
 [A nonlinear thermometer test](science/quantum-transport/2026-12-20-anticipation/README.md) exposes a failure of a coherent feedback model. The unique confined response anticipates an arbitrary voltage pulse. An equilibrium past instead leads to cooling toward zero. The diagnosis concerns the model alone.

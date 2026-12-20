@@ -1,0 +1,12 @@
+# Decisions locked before the quantitative held-out evaluation
+
+This public copy shortens administrative wording. The original local decision record has SHA-256 41801d7893354f12b131bc876e41657e5a579408fd658127aa1a3365368c7a8e.
+
+The split plan in protocol.md had digest 789c3c5803456b2a8cb65b5ba5ab1f452021479e83f02c886868eb13f8b20923. No quantitative held-out metrics were evaluated before this choice. Withheld gate coordinates were available. The file header and a few example rows from an outermost gate were visible. The 198 development gates were used for exploratory model selection.
+
+* Primary predictor. Multiply the supplied conductance magnitude in nS by minus the cosine of column 8 converted from degrees to radians. Fit an ordinary least-squares slope and additive conductance floor once to the primary contrasts on the development gates. Carry both constants into every held-out calculation, including the subranges. Integrate by cumulative trapezoids on the recorded bias axis in mV. Predict current differences in pA. No shift or additional smoothing.
+* Reference predictors. The archive magnitude integral alone, its global slope-only and slope-plus-offset calibrations, zero, mean, uncalibrated signed projection, signed projection with only a gain, and gate-linear interpolation of the development DC targets with constant edge continuation. For the gate interpolation benchmark only, current measurements at other gates of the same device are available. Report all results, including any failures.
+* Secondary windows. Apply the same edge contrast with ten samples per end on the first 52 bias samples, last 52 samples, and center 51 samples. Report all.
+* Error injections on the held-out derivative input only. ±10% gain, polarity, quadrature swap, scale factors 1000 and 1/1000, ±3 bias samples with constant endpoint extension, ±2 gate samples within a test block with constant edge extension, and ±5 degree phase offsets. Post-fit primary predictor always stays fixed.
+* Registration diagnostic. Compare the mean absolute error on the primary contrast to the worst held-out-one-block development error. Use a strict inequality for an alert, on 22-gate blocks. Score the unchanged test as an empirical negative control. Report the individual corruption hit counts. No statistical coverage claim. Gate labels are a correlated sweep. Do not label any unmodified measurement as wrong.
+* Report numerical performance and do not revise this predictor after evaluating the withheld gates.

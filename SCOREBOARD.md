@@ -4,6 +4,8 @@
 
 | Question | Answer in the draft | Verification and scope |
 |---|---|---|
+| [Thermal paths and the channel minimum](science/quantum-transport/2026-12-20-heat-leak/README.md) | Four channels with passive local heat contacts versus six without. At eight channels the sharp direct leakage ceiling increases about 2.55 times. | Proposed steady theorem, outward interval checks and four-site designs. Strong thermal isolation required. |
+| [Phase and DC calibration](science/quantum-transport/2026-12-20-heat-leak/conductance/README.md) | Phase reduced mean absolute error 39.25% versus calibrated magnitude on 110 withheld sweeps. | Noncommercial retrospective analysis of one device. A 10% gain error escaped in three of five blocks. |
 | [Storage densities and the first power loss](science/quantum-transport/2026-12-20-density/README.md) | Proposed sharp orders | One to three probes classified for arbitrary mode counts and density limits. Checked 28,392 budgets exactly. Ideal free schedules. |
 | [Voltage pulse and thermometer feedback](science/quantum-transport/2026-12-20-anticipation/README.md) | Proposed nonlinear proof | A single probe has one confined choice of initial derivative. Larger values give finite-time divergence and smaller ones give cooling to zero. Four finite-time bounds. |
 | [Small components and matched heat](science/quantum-transport/2026-12-20-components/README.md) | Proposed proofs and interval calculation | One shared contact per triangle gives inverse-square loss. Pairs allow global convergence. One repeated pole location permits exponentially many stable powers. |

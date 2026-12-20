@@ -145,3 +145,11 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 117. How small the storage density must be
 
 [Sharp first losses](2026-12-20-density/README.md) complete the scheduled-contact orders at all mode counts. With one probe the normalized loss has order δ if the larger lead has as many channels as the other lead and probe combined or more. Otherwise it has order δ^(6/13), as for two probes. Three can reach square-root order precisely with alternating maximal cuts and allowed density ratio at least of order δ^(−3/2). Spare channels change the intermediate rates. All 28,392 sorted three-probe budgets up to 12 passed the two tests. Costs of control and leading loss constants remain open.
+
+## 118. A sharp heat budget with and without local heat contacts
+
+[Two-page brief and replay](2026-12-20-heat-leak/README.md). Allowing local heat contacts and counting their heat changes the electronic threshold from six to four channels. For eight channels at 2 K and 1 K the direct leakage ceiling rises from about 81.2 to 207.2 aW. A four-site design covers 172.6 aW with independent errors on 72 parameters. Replayed the two optimization certificates, four filter boxes, thermal stress tests and an SI input audit with 176 numerically feasible controls. Strong thermal isolation and instantaneous feedback are material limitations. Measure the conductance of each thermal path independently.
+
+## 119. Calibration on withheld sweeps and thermal summaries
+
+[Electrical study](2026-12-20-heat-leak/conductance/README.md) on a separate molecular junction with 198 development gates and 110 withheld gates. Adding phase reduced absolute prediction error from .270818 to .164510 pA. Replayed the primary and finite-excitation checks on the digest-pinned noncommercial 4TU file. A 10% gain change alerted only two of five blocks. [Thermal summaries](2026-12-20-heat-leak/measured/README.md) reproduce two endpoint estimates and isolate an offset-invariant discrepancy under a common slope model. Simultaneous heat and current waveforms from an eligible device remain necessary for an end-to-end test.

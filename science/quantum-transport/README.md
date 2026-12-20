@@ -4,6 +4,8 @@ Research drafts and replayable checks for ideal thermoelectric engines. Read the
 
 ## Results in order of significance
 
+**Thermal design.** [Four-channel theorem and finite filters](2026-12-20-heat-leak/Heat-Paths.pdf) · [Leakage limits with electronic contacts only](2026-12-20-heat-leak/Leakage-Limits.pdf) · [SI heat checker](2026-12-20-heat-leak/meter.md) · [Measured calibration study](2026-12-20-heat-leak/conductance/README.md). Four channels require strong added heat contacts. The earlier six-channel minimum below still applies to its original architecture.
+
 **Design and dynamics.** [One-page brief](2026-12-20-steady-emulation/Brief.pdf) · [Six-channel threshold and four-site realization](2026-12-20-steady-emulation/Channels.pdf) · [Stable redesign and asymptotic costs](2026-12-20-steady-emulation/Steady.pdf) · [Waveform calibration test](2026-12-20-steady-emulation/modulation.md). The fixed-device separations below permit a gain that disappears when unrestricted redesign is allowed.
 
 1. [A thermometer feedback model has exactly n growing roots for n probes](2026-12-20-response/README.md) · At common equilibrium no passive linear load in the specified variables changes the count. Each thermal direction detects a pole. Two resonances suffice for the underlying response tests. [Brief](2026-12-20-response/brief.pdf)
