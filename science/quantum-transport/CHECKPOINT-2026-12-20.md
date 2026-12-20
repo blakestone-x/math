@@ -23,3 +23,7 @@ Under external power two broad poles suffice for bistability and are minimal if 
 [The weighted-step calculation](2026-12-20-weighted-step/README.md) gives a uniform leading equivalent for a single switch on a compact observation interval. For linear weight the inverse error exponent changes from 1/4 with one resonance location to 1/8 with two and 1/12 with three. The sharp fixed-count constants involve a bandlimited extremum evaluated by positive Bessel quadrature. Every attaining sequence has the same limiting profile after rescaling. A separate growing-count result allocates poles among several weighted jumps.
 
 The scripts check polynomial identities, allocation examples, the complex products on displaced pole scales and the quadrature formula at eight exponents. The proof remains analytic. Closing the residual gap for peak delay at the sharp degree is open.
+
+## 89. One voltage control for two persistent readings
+
+[The two-resonance test](2026-12-20-pulse/README.md) gives certified local folds near biases 12.9508413877 and 13.8793472667, verified again by direct numerical integration of the occupations on real energies. Two certified neighborhoods of attraction at 13 correspond to hot currents near −0.05742142 and −0.25492683. Both states draw power. In BDF and Radau simulations the larger pulses change the current on return to 13 and two shorter controls preserve it. All four replay transcripts matched. The local proofs leave the full pulse paths and global bifurcation diagram open.
