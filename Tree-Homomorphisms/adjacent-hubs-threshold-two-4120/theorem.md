@@ -26,3 +26,5 @@ Scaling by E/(E+1) puts every homomorphism above the dual floor E, and the total
 For the quantitative claim let a=⌊√m/8⌋ and n=⌊(2m−K√m)/4⌋. Then m≥4a and E=2m−K√m+O(1), while the displayed left side is 1/2+4/√m+O(1/m) and m/E=1/2+K/(4√m)+O(1/m). K>16 gives strict feasibility for all sufficiently large m. For any fixed c<2 choose a large enough so that a/(2a−1)<1/c, then n=⌊cm/4⌋ and large m. Lemma 2.12 proves non-domination. No numerical optimization is required for the integer formulas or either bound.
 
 Independent internal audit reconstructed the symbolic minima and both weight totals. [An optional exact replay](check.cjs) checks 81,378 local recurrence values and 40,491 adjacent pairs. The mathematical proof does not depend on finite replay. No claim is made that two is the sharp asymptotic constant.
+
+[Quantitative sequel](tapered-padding.md): tapering the endpoint padding yields the stronger explicit lower bound of twice the path length minus four times its square root, up to a bounded term.
