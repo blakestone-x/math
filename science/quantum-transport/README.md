@@ -4,6 +4,8 @@ Research drafts and replayable checks for ideal thermoelectric engines. Read the
 
 ## Results in order of significance
 
+**Design and dynamics.** [One-page brief](2026-12-20-steady-emulation/Brief.pdf) · [Six-channel threshold and four-site realization](2026-12-20-steady-emulation/Channels.pdf) · [Stable redesign and asymptotic costs](2026-12-20-steady-emulation/Steady.pdf) · [Waveform calibration test](2026-12-20-steady-emulation/modulation.md). The fixed-device separations below permit a gain that disappears when unrestricted redesign is allowed.
+
 1. [A cycle exceeds every steady power at any voltage](2026-12-20-cycle-power/README.md) · Even with no heat restriction, any pair of lead potentials and unstable equilibria allowed. A single steady point at equal heat brackets the gain at 1.468–1.471 parts per billion of cycle power. [Brief](2026-12-20-cycle-power/brief.pdf)
 2. [Universal local dynamics and observable chaos](2026-12-20-dynamics/README.md) · For any two distinct fixed leads a static reciprocal network approximates any smooth field and one observable on a compact box. Heat alone can sustain a hyperbolic chaotic attractor. Almost every choice of five noiseless current samples identifies its state. No bound on usable speed or precision. [Brief](2026-12-20-dynamics/brief.pdf)
 3. [Every steady voltage and every steady mixture](2026-12-20-free-voltage/README.md) · Free both lead potentials, including reversed polarity. The cycle wins under a heat cap. A nearly matching steady mixture brackets the power gain between 5.70 and 5.735 times 10⁻¹³. [Brief](2026-12-20-free-voltage/brief.pdf)
