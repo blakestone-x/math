@@ -61,3 +61,7 @@ The numerical checks use direct energy integration, 60-digit pole sums and arriv
 ## 96. Positive-output cycles and a matched comparison
 
 [Four finite heat engines](2026-12-20-engine-cycle/README.md) with local Hopf onset. A seventh band lets a cycle beat every nearby stable equilibrium at matched voltage and mean heat using a different static offset. A critical width gives square-root separation. Replayed both onset checks, three comparison certificates and a 75-digit finite-difference diagnostic. No guaranteed usable gate interval.
+
+## 97. Large pulses and the count test
+
+[Same six swaps, larger constant voltage](2026-12-20-contrast/README.md) with a ratio between 1,110 and 1,113. Replayed the 32,768-panel trap, 100 harmonics, two noise certificates under UBSan, two floating-point checks and the adaptive count inequalities. One-bin readout is too noisy for the original error budget under the independent fixed-waveform model. Contrast above 430 is testable by combining one and 400 bins under the stated assumptions.
