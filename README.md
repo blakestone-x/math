@@ -2,7 +2,7 @@
 
 ## Start here: strongest results
 
-**Zero-forcing triples:** [The path maximizes the count among all graphs](Zero-Forcing/path-extremal-triples-4037/theorem.md). This proves one universal coefficient of Boyer et al.'s conjecture, not the full coefficientwise statement.
+**Zero-forcing triples:** [The path maximizes the count among all graphs](Zero-Forcing/path-extremal-triples-4037/theorem.md). This proves one universal coefficient of Boyer et al.'s conjecture, not the full coefficientwise statement. [A growing range of coefficients is extremal](Zero-Forcing/path-extremal-growing-coefficients-4038/theorem.md) for every graph with n ≥ (8k)ᵏ; in particular every fixed coefficient holds for sufficiently large orders.
 
 **Five-mark distinct sums:** [Exact eventual minimum diameter](Additive-Sumsets/five-mark-eventual-optimum-3969/theorem.md) gives a short formula for every sufficiently large integer h: the leading terms are 7h³/25 + 27h²/25, and the exact linear and constant corrections have least quasiperiod 62,790. The onset is not specified. [Original leading-term proof](Additive-Sumsets/five-mark-exact-diameter-3954/theorem.md) and [review manuscript and replay](Additive-Sumsets/five-mark-review-and-replay-3955/README.md) give the geometric certificates. [Sharp random cutoff](Additive-Sumsets/five-mark-sharp-collision-free-edge-3961/theorem.md) gives exponent 23/2 and proves near-optimal sets cluster three marks at one end and two at the other. A [literal sufficient onset bound](Additive-Sumsets/five-mark-explicit-onset-bound-4005/theorem.md) is proved; it is enormous, not the least onset.
 
