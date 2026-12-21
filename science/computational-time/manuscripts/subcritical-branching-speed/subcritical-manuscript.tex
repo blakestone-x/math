@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\note}[2]{\href{https://github.com/blakestone-x/math/blob/815981be45e123530d88859b049ce1f8922a79b1/science/computational-time/audits/#1}{#2}}
+\newcommand{\E}{\mathbb E}
+\title{An exact tail correction for the speed of a branching random walk with selection}
+\author{Research review draft}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a discrete branching random walk retaining the \(N\) rightmost children per generation, we describe the exact speed correction due to large offspring families. Throughout the subcritical inverse-square regime with divergent marked-family third logarithmic moment, that correction is a sine-weighted integral of the marked family tail. The family may contain dependent siblings, and the best-child negative displacement needs only a first moment. This review manuscript assembles the proof from linked, version-pinned modules; it does not reproduce each auxiliary strip estimate.
+\end{abstract}
+
+\section{Model and statement}
+Each parent independently samples a finite nonempty displacement family \((X_1,\ldots,X_J)\) with \(1<\E J<\infty\). Displacements within a family need not be independent. Write \(X_*=\max_i X_i\) and assume \(\E(X_*^-)<\infty\). Let
+\[
+ \psi(t)=\log\E\sum_i e^{tX_i},\qquad
+ \psi(\theta)=\theta\psi'(\theta),\quad v=\psi'(\theta),
+\]
+where \(\theta>0\), with \(\psi\) finite on a neighborhood of \(\theta\) and \(\psi''(\theta)>0\). Set \(Y_i=\theta(v-X_i)\), \(B=\sum_i e^{-Y_i}\); the marked law is \(Q(G)=\E\sum_i e^{-Y_i}G(\text{family},i)\). Then \(Q\) is a probability law, \(QY=0\), and \(D=QY^2/2=\theta^2\psi''(\theta)/2>0\). Let \(v_N\) be the deterministic asymptotic speed of the selected process, and put \(K=\pi^2D\) and \(F(t)=Q(\log B>t)\). The exponential neighborhood concerns \(Y\) under \(Q\); it does not require a negative second moment for \(X_*\).
+
+\begin{theorem}[Pinned proof: \note{4298-full-divergent-subcritical/theorem.md}{4298}]
+Suppose \(F(t)=o(t^{-2})\) and \(H(w)=\int_1^w t^2F(t)\,dt\to\infty\). For \(L=\log N\), \(W=L+3\log L\), set
+\[
+ S(w)=\frac2w\int_0^w \sin^2(\pi t/w)F(t)\,dt.
+\]
+Then \(\theta(v-v_N)=K/W^2+(1+o(1))S(W)\). There is no regular-variation condition or minimum divergence rate imposed on \(H\).
+\end{theorem}
+The normalization \(W\) matters: replacing \(K/W^2\) by \(K/L^2\) introduces an error of order \((\log L)/L^3\), not necessarily negligible beside \(S(W)\asymp H(L)/L^3\).
+
+\section{Proof dependencies and quantitative assembly}
+\paragraph{Strip estimates used as modules.}
+The mean-speed and nonlinear comparison are in \note{4238-unbounded-light-tail-upper/theorem.md}{4238}. The killed-walk connector and the forest split and first-deletion estimates come from \note{4241-independent-light-tail-width/theorem.md}{4241}, \note{4246-dependent-sibling-width/theorem.md}{4246}, and \note{4282-exact-pure-cubic-speed/theorem.md}{4282}; use only the centered-walk estimates from the independent-sibling setting, not its family hypotheses. The nonlinear product transform is developed in \note{4272-cubic-family-tail-logarithmic-bound/theorem.md}{4272}. The signed repair for a smoothed cap, nonlinear product clipping, and the growing-intercept comparison are detailed in \note{4290-sine-tail-transform/theorem.md}{4290} and \note{4292-near-critical-log-tail/theorem.md}{4292}. The chronological first-moment transfer is in \note{4285-first-moment-speed/theorem.md}{4285}. These links form part of this proof; in particular the hit-count second-moment and deletion bounds are not asserted to follow solely from the raw first moment.
+
+\paragraph{Cutoff and energy.}
+Write \(M=1+H(L)\) and \(\zeta=\sup_{u\ge\sqrt M/3}u^2F(u)\). Choose
+\[
+ \delta=\max\{e^{-\sqrt{\log M}},e^{-1/\sqrt\zeta}\},\qquad A=M\delta .
+\]
+Thus \(A\to\infty\), \(A=o(M)\), and \(M=o(L)\). Split the two tail integrals at \(M/\zeta\): below the split use \(u^2F(u)\le\zeta\), and above use \(H(3L)=O(M)\), which follows from monotonicity of \(F\). This gives \(\int_{A/3}^{3L}uF(u)\,du=o(1)\). The weighted integral \(\int_{A/3}^{3L}u\log u\,F(u)\,du\) and the supremum of \(u^2\log u\,F(u)\) over that interval are both \(o(\log A)\). Write \(b_L\) for one plus their sum. The logarithmic smoothing and fixed pad/inset errors of the strip modules cost \(O(b_L/L^3)=o(S(W))\). Replacing \(F(t)\) by \(F(t+A)\) inside the sine integral costs \(o(A/L^3)\): below \(A\) use \(\int_0^A t^2F(t)\,dt=o(A)\); above \(A\) use the bound \(CA t/L^2\) on the difference of squared sines and the first tail integral. The slope-normalized eigenfunction is relatively \(1+o(1)\) times the Dirichlet sine, by comparing derivatives and integrating from the nearer endpoint. Pairing the eigen-equation with that sine gives the energy \(K/w^2+(1+o(1))S(W)\) uniformly for the strip widths used below.
+
+\paragraph{Short extraction and long transfer.}
+The signed repaired sub- and superprofiles \(g_\pm\) have relative one-step error \(O(b_L/L^3)\). Use the pointwise central extraction of \note{4295-vanishing-slow-multiplier/theorem.md}{4295} at time \(s\asymp w^2\), including bounded inward steps near either endpoint: the discounted killed kernel satisfies \(K_s\mathbf 1_{\rm center}\ge c g_-/w\). Applying the semigroup to this inequality yields long return lower bounds with factor \(e^{-O(b_L)}\). The long upper bounds have factor \(e^{O(b_L)}\). This avoids subtracting an exponentially enlarged upper bound from an exponentially reduced lower bound. The connector gives a lower return to a fixed endpoint interval of \(c w^{-3}e^{-O(b_L)}\).
+
+\paragraph{Staggered seeding and the two speed inequalities.}
+Use groups \(1\le r\le L^{1/4}\) of capacity \(\lfloor N e^{-r}/2\rfloor\), staggered over disjoint windows of length comparable to \(L^3/r^2\). At group \(r\) use strip width \(W-20(A+r)\), seed count \(\lceil e^{3(A+r)}\rceil\), and cap intercept \(A\), not \(A+r\). The return estimate and the single-split pair bound give one-seed hit probability at least \(c r^{-4}e^{-A-O(b_L)}\); the first-deletion bound costs \(O(e^{-13(A+r)+O(b_L)})\). The bounded-jump seeding and chronological coupling of 4292 and 4285 give conditional failure \(O(e^{-c(A+r)})\). Independent private group histories given the outer trunk prevent biasing a later group's seeding loss by previous failures. The total expected positive block loss is \(O(A)\), including the rare fallback calculated with the first negative moment. Dividing by block length at least \(L^3\) costs \(o(S(W))\). For the converse, apply the nonlinear product comparison at width \(W\) with trial correction reduced by \(\eta S(W)\), \(\eta>0\). The bulk gain dominates the signed-profile residual, the endpoint repair absorbs the large-family term, and leakage \(O(L^{-3})\) is negligible. Letting \(\eta\downarrow0\) matches both bounds. The speed comparison and all uniform block cost details are in 4298.
+
+\section{Consequences, boundaries, and context}
+For slowly varying divergent \(H\), split at \(\varepsilon W\): the high interval contributes \(o(H(W)/W^3)\) while the low interval has \(\sin(\pi t/W)/(\pi t/W)=1+O(\varepsilon^2)\). Thus \(S(W)\sim 2\pi^2 H(L)/L^3\), including \(F(t)\sim c t^{-3}\), for which \(H(L)\sim c\log L\). If \(F(t)\sim t^{-2}\lambda(t)\), with \(\lambda\to0\) slowly varying, rescaling the sine integral gives \(S(W)\sim 2\lambda(L)L^{-2}\int_0^1\sin^2(\pi x)x^{-2}\,dx\) by a Potter bound with exponent less than one. These are examples, not extra hypotheses.
+
+For finite \(H(\infty)\), \note{4255-additive-family-moment-classification/theorem.md}{4255} and the transfer in 4285 give \(\sqrt{K/[\theta(v-v_N)]}=W+O(1)\), not an exact constant remainder; the moment criterion there is \(\E[B(\log_+B)^3]<\infty\). At \(F(t)\sim c/t^2\) with \(c>0\), the leading coefficient is instead \(D j_{\sqrt{1/4+c/D},1}^2\) in \note{4267-exact-critical-bessel-speed/theorem.md}{4267}, with first-negative-moment reset in \note{4270-fractional-speed-correction/first-moment-reset.md}{4270, companion}. A separate \note{4301-critical-ground-energy/theorem.md}{ground-energy theorem} obtains a scale-dependent leading coefficient throughout \(F(t)=O(t^{-2})\), with genuinely oscillatory examples. Its \note{4301-critical-ground-energy/extended.md}{extended comparison} identifies bounded-energy subsequences and matching divergence for arbitrary marked tails, not a relative speed law on diverging subsequences. These are leading-scale results, not replacements for the finer subcritical expansion proved here. We do not treat continuous-time selection.
+
+B\'erard--Gou\'er\'e \cite{bg} prove the leading inverse-log-squared slowdown for their binary model using killed branching walks. Gantert--Hu--Shi \cite{ghs} study survival above a near-critical barrier. Mallein \cite{mal} treats the general offspring point process at leading order; his shifted family-tail condition (1.9) is a direct antecedent to the observable used here. In the light-tailed Brownian-spine setting, the shift by a marked displacement does not change the \(o(t^{-2})\) criterion, by sandwiching the shifted tail between \(F(3t/2)-Q(|Y|>t/2)\) and \(F(t/2)+Q(|Y|>t/2)\). The \(3\log\log N\) correction to width has a phenomenological antecedent in \cite{bddmm}; that discussion is not a proof of the present asymptotic. This modular draft and its proof records are for review; they are not a claim of priority or external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{bg} J. B\'erard and J.-B. Gou\'er\'e, \emph{Brunet--Derrida behavior of branching-selection particle systems on the line}, \href{https://arxiv.org/abs/0811.2782}{arXiv:0811.2782}.
+\bibitem{ghs} N. Gantert, Y. Hu and Z. Shi, \emph{Asymptotics for the survival probability in a killed branching random walk}, Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{47} (2011), 111--129, \href{https://doi.org/10.1214/10-AIHP362}{doi:10.1214/10-AIHP362}.
+\bibitem{mal} B. Mallein, \emph{\(N\)-branching random walk with \(\alpha\)-stable spine}, \href{https://arxiv.org/abs/1503.03762}{arXiv:1503.03762}.
+\bibitem{bddmm} E. Brunet, B. Derrida, A. H. Mueller and S. Munier, \emph{A phenomenological theory giving the full statistics of the position of fluctuating pulled fronts}, \href{https://arxiv.org/abs/cond-mat/0512021}{arXiv:cond-mat/0512021}.
+\end{thebibliography}
+\end{document}
