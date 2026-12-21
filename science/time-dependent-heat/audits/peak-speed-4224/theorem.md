@@ -1,0 +1,29 @@
+# Optimal planar heat transport with nearly minimum peak speed
+
+**Theorem.** Fix a horizontal period \(L>0\) and consider the unit-height no-slip periodic strip, with temperature fixed to one at the lower wall and zero at the upper wall. For all sufficiently large \(P\) (threshold depending on \(L\)), there is a deterministic smooth time-periodic prescribed incompressible velocity with instantaneous spatial mean \(|\nabla u|^2\le P\), whose periodic temperature has \(\mathrm{Nu}\ge cP^{1/3}\) and whose peak speed satisfies
+\[
+\|u\|_\infty\le C P^{1/3}(1+\log P).
+\]
+The constants can be absolute. The known upper bound \(\mathrm{Nu}\le C'P^{1/3}\) gives the exact order, including for the larger class with only time-averaged enstrophy bounded. Conversely \(\mathrm{Nu}\le1+\|u_2\|_\infty/2\) for periodic solutions, so this construction is within a logarithm of the smallest possible peak speed at this transport order.
+
+## Proof and independent audit of the switching argument
+
+Keep the geometry, no-slip rolls, test field, independent symmetric two-state clocks and finite-run extraction of [the switching construction](../../switching.md). In its height-\(H\) coordinates, write \(J=1+\lfloor\log_2 H\rfloor\), and change only the amplitudes and flip rates at the \(J\) dyadic scales:
+\[
+U_s=\min(s^{1/4},J),\qquad \rho_s=U_s/s.
+\]
+Overlapping scales differ by a factor at most four, so their amplitude ratios remain bounded by \(4^{1/4}\), and wavenumber ratios are unchanged. As \(U_s\le s^{1/4}\), the velocity gradient estimate in (1) can only improve. For the spatial part of the test estimate (2) use \(U_s\ge1\) to bound the sum by \(C\sum_s(1/s+s/W^2)\le C(1+H/W^2)\) with \(W=LH\). This is bounded for \(H\ge\max(8,L^{-4})\). Its jump-energy part is bounded by \(C\sum_s sU_s^{-2}\rho_s=C\sum_s1/U_s\). The latter is uniformly bounded since
+\[
+\sum_s1/U_s\le (1-2^{-1/4})^{-1}+1.
+\]
+The pointwise test amplitude remains bounded from finite overlap and \(U_s\ge1\). The correlation in (3) is unchanged since it uses the product \(U_sU_s^{-1}=1\).
+
+For the advective dual estimate (4), independent stationary signs give orthogonal Walsh modes. Each same-phase diagonal term contributes \(f_s f_s'\); the sum over the two phases and all scales is \(F'\). Integration by parts controls this zero sign mode by the bounded support of \(F-1\). Each remaining nonzero pair coefficient has squared spatial norm at most \(C/s\): only comparable overlapping scales interact, the derivative-to-wavenumber ratios are bounded, and the interaction has pointwise size \(C/s\) on \(O(s)\) vertical length. Since the pair sign eigenvalue is \(2(\rho_i+\rho_j)\), the dual bound follows from \(C\sum_s 1/(s\rho_s)=C\sum_s1/U_s\), using a bounded number of partners per index. This controls all sign-dependent tests, not just ones independent of the past.
+
+For clarity on that last point, the conditional running average \(g\) in (5) need not be the solution of an assumed stationary surrogate. The product rule for the temperature fluctuation paired against a test of the current sign vector gives precisely the jump term \(-\Lambda\) after taking expectation of predictable Poisson increments. The terminal pairing remains and is bounded by \(CH/M\) for the test field; skew symmetry with test \(g\) then yields the lower bound on the actual mean flux from a finite run at \(M=KH\). The temperature energy identity provides a realization with finite jumps and positive integrated dissipation bounded away from zero. Repeating that realization and replacing conductive initialization by the unique periodic solution costs at most \(H/(2M)\) in mean squared gradient norm of their difference. Positive temporal convolution preserves the instantaneous gradient cap and the peak cap; convergence of periodic temperatures in mean gradient norm follows by testing the difference equation with their difference. These steps use the maximum principle and fixed-height Poincaré contraction, with no stochastic term in the final scalar PDE.
+
+Pointwise, both components of each roll are at most \(C U_s\), using \(k_s\ge1/s\), \(|f_s'|\le C/s\) and finite overlap. Thus the height-\(H\) peak is at most \(CJ\). Rescaling the velocity by \(H\) to the unit-height strip multiplies the spatially averaged enstrophy by \(H^3\), the mean integrated thermal dissipation above by \(H\), and the peak bound by \(H\). Taking \(H=(P/C_0)^{1/3}\) as in the switching proof gives the theorem. For necessity, the periodic vertically conserved total heat flux has depth average \(\mathrm{Nu}=1+[u_2 T]\), where brackets denote space-time mean. Incompressibility and no penetration give zero horizontal mean of \(u_2\) at each height and time, so replace \(T\) by \(T-1/2\) in this term, and use \(0\le T\le1\).
+
+## Significance and limits
+
+The switching proof for the large-budget exponent was cold-audited independently, including extraction of a smooth deterministic periodic flow. This addresses [PC-4395](https://github.com/OpenRSI-Foundation/openrsi-physics/blob/0d9ad5609409bde61e0724726ec6e1e8d0531acb/commons/p/PC-004395/index.html) within the stated PDE. The sharp upper bound and lower constructions with logarithmic loss in the steady planar setting are due to [Doering–Tobasco](https://arxiv.org/abs/1712.08945); [Kumar](https://arxiv.org/abs/2205.03367) proves the corresponding full scale in 3D and described the unsteady planar scaling as plausible in his [2022 seminar](https://www.math.princeton.edu/events/optimal-scalar-transport-using-branching-pipe-flows-2022-09-29t190000). Targeted checks did not locate a subsuming written proof; no priority guarantee. The peak estimate above is a refinement of the switching construction. This is not a heat exchanger design, not a Navier–Stokes or actuator-energy claim, and not proof that the remaining peak-speed logarithm is necessary. No external peer review.
