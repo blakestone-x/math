@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Exact quota allocation with independently moving hole zones](Graph-Burning/independent-constant-sum-zones-4232/theorem.md) extends the shared-coordinate result using constant-sum separated zones. [A source-wide linear test for tree domination](Tree-Homomorphisms/fractional-independent-transport-4232/theorem.md) uses fractional independent-set weights and needs no branch neutrality.
+
 [Three outside attachments already witness the revised ST obstruction](ST-Longest-Path/three-attachment-obstruction-4231/theorem.md), extending the planar proof to some nonplanar graphs. [Two-cycle factors in minimum-degree-three graphs](Zero-Forcing/two-cycle-external-witnesses-4231/theorem.md) give all Boyer ranks, including arbitrary single-actor suppression and disparate odd cycles.
 
 [The third-order branching-selection speed proof](science/computational-time/audits/4230-third-order-width/theorem.md) passed two independent internal audits in the stated bounded-jump model. The correction is stable for finite third logarithmic offspring moments; a heavier family tail changes it even when the mean offspring measure is identical.
