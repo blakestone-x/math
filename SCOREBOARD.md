@@ -1,5 +1,13 @@
 # Proof fleet scoreboard
 
+## [Hidden family sizes and speed laws · 20 December 2026](science/computational-time/CHECKPOINT-2026-12-20-families.md)
+
+| Question | Finding | Status |
+|---|---|---|
+| Can retained histories identify speed scaling? | [Exact coupling below any chosen capacity ceiling](science/computational-time/v8/indistinguishable.md). Proposed deficits of orders 1/log N and 1/log² N. | The speed separation depends on the proposed classification. |
+| Which reproduction assumptions matter? | [Leading speed test and inverse-square transition](science/computational-time/v8/leading.md), [third logarithmic moment criterion](science/computational-time/v8/width.md). | Bounded jumps and finite critical tilt. Independent review pending. |
+| Fluctuations and further models | [Gaussian limits and two graph thresholds](science/computational-time/v8/Fluctuation-laws.pdf), [Brownian selection and quantum refinement](science/computational-time/v8/Selection-and-noise.pdf). | Separate drafts with prior dependencies. [Diagnostic results](science/computational-time/v8/verification.txt). |
+
 ## [Black hole optics · 20 December 2026](science/black-hole-optics/README.md)
 
 | Question | Candidate result | Status |

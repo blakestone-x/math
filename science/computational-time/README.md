@@ -4,6 +4,12 @@ Can the minimum depth needed to reproduce independently testable records recover
 
 ## Current release · 20 December 2026
 
+**[Release 8](v8/README.md)** · [Identical observations, different speed laws](v8/Hidden-families.pdf) · [Fluctuation laws](v8/Fluctuation-laws.pdf) · [Selection and noise](v8/Selection-and-noise.pdf) · [Review checkpoint](CHECKPOINT-2026-12-20-families.md)
+
+For any fixed observation ceiling, two populations can have [exactly the same retained histories](v8/indistinguishable.md) and the same mean offspring measure. Their proposed speed deficits can decay at different powers of log capacity. The [leading speed criterion](v8/leading.md) and [third-order criterion](v8/width.md) identify different thresholds in the distribution of family size. These are research drafts pending independent review.
+
+## Release 7 · 20 December 2026
+
 **[Release 7 and review guide](v7/README.md)** · [Branching speed, 22 pages](v7/Branching-speed.pdf) · [Ordered graphs, 42 pages](v7/Ordered-graphs.pdf) · [Further tests, 26 pages](v7/Further-tests.pdf) · [Conjectures through XII](v7/CONJECTURES.md) · [Checkpoint](CHECKPOINT-2026-12-20-speed.md)
 
 We propose a [third-order velocity estimate](v7/particles.md) for branching populations with selection, addressing the speed prediction of Brunet, Derrida, Mueller and Munier. A [separate graph argument](v7/graph.md) gives the coefficient predicted by Mallein and Ramassamy and a candidate proof of Stone IX. The [exact sibling coupling](v7/replicas.md) rules out a universal next width constant based only on the mean offspring measure. The [placement follow-up](v7/finite-placement.md) reproduces a substantial finite-size miss. All proofs await independent review.
