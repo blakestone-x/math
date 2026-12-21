@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Convex S2 shore concentration](S2-Convex-Triangles/shore-concentration-4258/theorem.md) improves the global upper coefficient again and gives a stronger bound near maximal red-pair density. [Boyer on alternating odd-factor rings](Zero-Forcing/alternating-odd-factor-rings-4258/theorem.md) handles arbitrarily large mixed-length nontraceable packages.
+
 [Sharp second-order term for four-token domination](Token-Graph-Domination/four-token-sharp-correction-4257/theorem.md) gives a matching quadratic correction to the known Turán term, with linear error and stability for nearly optimal covers. It does not resolve the underlying Turán conjecture.
 
 [Sharp branching-selection width: the additive-family moment criterion](science/computational-time/audits/4255-additive-family-moment-classification/theorem.md) proves the full bounded-remainder iff for the stated unbounded light-tailed setting, without count or sibling independence or factorial moments.
