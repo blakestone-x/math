@@ -1,0 +1,25 @@
+# A nonaffine certificate at a rigorously excluded affine residue
+
+Use [the exact folded transport](../folded-boundary-layer-4281/theorem.md); affine impossibility also follows from [the companion characterization](affine-criterion.md). This is a strict separation: infinitely many growing balanced combs dominate their targets although no folded affine profile can certify them. No general conjecture or priority claim.
+
+**Theorem.** For K=2, p=4 and m=8h+5, h≥1, the 4281 balanced comb dominates the m-edge path. No folded certificate is affine in the sense that p_v(j) is constant for j≥1 at each vertex.
+
+**Data.** Its leaves count L=8h+4=m−1, branches B=4h+2, degree-two count n2=4h+4. All degree-two vertices are at odd shaft depths and hence independent; the four at penultimate depths are called terminal parents, the remaining 4h are called ordinary. Each degree-two vertex meets two branches except terminal parents, which meet a branch and a leaf. Nonterminal leaf neighbors are all branches. The only branch–branch edge is XY. The edge count E=16h+9≥m. Write ell=2/(m−1) and c=h/(h+1), 0<c<1. Give g=1+ell to leaves, −1 to branches, c to degree-two vertices. Then sum d_v g_v=0: using sum d over branches =2B+L−2, the equation reduces to 2n2 c = 2(B−1)−L ell =8h. Charge gives sum g_v=L−1+ell L/2=m−1.
+
+**Profile.** Begin with p_v(0)=1+g_v, p_v(j)=2−ell g_v at levels 1 through r−1 (r=(m+1)/2). This baseline need not have all couplings. Set δ=ell(1+c); let z_v=δ on terminal parents, −δ/h on ordinary degree-two vertices, and 0 elsewhere. Add z_v to level 1 and subtract it from center level r−1 (these are distinct). Both sum z_v and sum d_v z_v vanish, since z is supported on degree two and 4δ−4hδ/h=0. All degree-weighted target totals and unweighted capacities therefore remain exact from the baseline, as does total mass at each vertex. All marginals are nonnegative: ell≤1/6, |z|≤δ<1/3, and original interior marginals are ≥2−ell(1+ell)>1.
+
+**Nonloop flows.** For baseline lower endpoint u and higher endpoint v define the oriented flow f_i(u,v)=[Q_u(i)+Q_v(i)+P_u(i)−P_v(i)]/2. Changing p(1) as above changes f_i(u,v) by z_u at odd i, by −z_v at positive even i, and by 0 at i=0. This follows because P shifts by z_v at all i from 1 through r−2 and Q shifts by (−1)^(i−1) z_v.
+
+For a lower-g endpoint a and higher-g endpoint b (write a,b also for their g values below), the baseline flow from a to b is:
+- at even i: 1+a+(i ell/2)(b−a);
+- at odd i: 1−b−ell a+((i−1)ell/2)(b−a).
+The reverse flow is at least this flow at every cut (its difference is (1−i ell)(b−a)≥0). More specifically at odd i it is at least [2−(1+ell)(a+b)]/2; at even i it is at least the same even-cut sum/2 = [2+a+b]/2. These follow from the exact prefix formulas.
+
+On a terminal parent–leaf edge only the odd lower-parent direction could be negative at baseline: with a=c, b=1+ell it is ≥−ell(1+c)=−δ with equality at i=1. It gains δ; the other odd direction stays nonnegative because its baseline is ≥[2−(1+ell)(1+ell+c)]/2 potentially a weak bound, so check that directly: its baseline decreases in i, attaining its minimum at the largest odd cut i=r−2. At that cut the baseline reverse flow is (Q_u+Q_v+ell(b−a))/2 = 1−a/2−b/2−ell a. With b=1+ell and a=c this is (1−c)/2−ell(1/2+c). Since 1−c=1/(h+1), ell=1/(4h+2), this equals [ (4h+2)−(3h+1) ]/[2(h+1)(4h+2)] = (h+1)/[2(h+1)(4h+2)] >0. At even i the only decreased direction is lower leaf to upper parent, with baseline ≥[2+c+(1+ell)]/2>δ.
+
+On a terminal parent–branch edge the only negative perturbation is even lower branch to upper parent. Its baseline equals (i ell/2)(1+c)≥δ when i≥2, and i=0 is unchanged. Odd baseline directions are nonnegative since max(c,−1)+ell min(c,−1)≤1; positive shift does not hurt.
+On an ordinary degree-two–branch edge the only negative shift is odd lower degree-two to upper branch. Its baseline is ≥[2−(1+ell)(c−1)]/2≥1, so subtracting δ/h<1 is harmless. Both unshifted baseline directions are admissible by the same edge condition. Nonterminal leaf–branch edges satisfy the affine edge condition with equality (1+ell)+ell(−1)=1. XY and initial cut stay nonnegative.
+
+**Loop.** The last nonloop cut r−2=4h+1 is odd. Baseline leftover is 1+(g_u+g_v)/2, with perturbation −z_u−z_v, using the exact formula. On XY and nonterminal leaf–branch edges it is unchanged and nonnegative. Ordinary degree-two edges gain. Terminal parent–branch leftover (1+c)/2 ≥δ, and terminal parent–leaf leftover is larger, so both remain nonnegative. This proves all couplings and hence domination. For affine impossibility, at L=m−1 charge saturation forces all leaves and branches to the same extremes above; the affine terminal edge inequalities then force all four terminal parents to −1. Weight balance makes the other 4h degree-two vertices average 1+1/h, above the affine individual upper bound 1+ell, a contradiction.
+
+A separate internal audit checked both orientations and the center loop on each edge type, including the first instance h=1. No external peer review.

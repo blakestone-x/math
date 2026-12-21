@@ -1,0 +1,13 @@
+# Integrated boundary excess excludes bounded periodic repairs to folded certificates
+
+Use the source and notation of [the exact folded transport](../folded-boundary-layer-4281/theorem.md). On any sufficiently early window this requires sustained excess at one source vertex; the witnessing vertex may depend on the window.
+
+Let I=[a,b] be any nonempty consecutive set of folded nonloop cuts and J=[a,b+1] its adjacent levels. Define
+M_I = max over source vertices v of (sum_{j in J} p_v(j))/|I|.
+For the 4281 growing balanced comb, for every R≤K(h+1)+1,
+2m ≤ [2ph+(p+1)(R−1)] M_I + (p+1)2E(a+b+1)/R.
+Proof: write overbars for averaging over i∈I. For a given oriented boundary flow the inequalities 0≤X_i≤p_u(i),p_v(i+1) give 0≤avg X_i≤M_I, and the same for reversed flow. Thus |avg P_u−avg P_v|=|avg X−avg Y|≤M_I on every source edge. The cut charge inequality averaged is sum_v (2−d_v)avg P_v≥2m; weighted sum equals 2E(a+b+1) by averaging 2E(2i+1). Thus the exact same residual charge pairing as 4281, namely 2ph paired leaf/parent units, plus positive p tips and Y and nonpositive X, gives the displayed bound by walking R distinct vertices from each residual positive charge and averaging their prefix masses.
+
+In particular for b=o(m) the result gives M_I≥4K/p−o(1) uniformly over all such windows (same R=floor(sqrt(m(b+1))) as 4281). For every d_*<4K/p one can equivalently pick δ>0 and show M_I>d_* simultaneously on all I⊆[0,floor(δm)] for sufficiently large m, by the 4281 choices ε,δ with R=floor(εm) and a+b+1≤2b+1. This statement remains valid if the window is moved as a function of m. For macroscopic |I| and p<2K, take d_*>2: there is a source vertex (possibly different for each window) whose cumulative window mass exceeds 2|I| by a positive fraction of |I|. More precisely this implies average per level >d_* |I|/(|I|+1). A periodic perturbation of constant-slope middle profiles, if uniformly bounded amplitudes and uniformly o(m) periods and every vertex's full-period mean at most 2+o(1), cannot work even after arbitrary o(m) endpoint repairs: choose a positive-length proportional window entirely in the unrepaired initial region. For an interval long compared to the period, two partial periods contribute o(m), so the uniform mean bound contradicts M_I>d_* there. Likewise excludes bounded discrepancy from slope 2, not merely fixed period. This rules out an architecture only; varying mean or period comparable to m remains open, and general domination not disproved. The p=2K affine classifications are logically separate.
+
+Independent internal audit checked the averaging and residual charge argument. No non-domination or external peer-review claim.

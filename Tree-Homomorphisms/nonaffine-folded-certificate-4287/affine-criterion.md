@@ -1,0 +1,25 @@
+# Exact edge-aware affine criterion for even-path domination
+
+The starting point is the forest-LP formulation of [Behague–Crudele–Noel–Simbaqueba](https://arxiv.org/html/2305.16542v2), Sections 2 and 8. We use [the exact folded LP](../folded-boundary-layer-4281/theorem.md) and sharpen [the earlier symmetric affine sufficient condition](../folded-boundary-layer-4281/affine-positive.md). These results concern the affine certificate class, not necessity for domination or a universal linear threshold. No priority claim.
+
+Target m=2r−1 edges, r≥3. Source tree with E≥m edges and degrees d_v. Put ell=1/(r−1)=2/(m−1), k=1/(1+ell). Call a folded profile affine if all its levels i≥1 have the same p_v(i) for each v. Feasible affine folded certificates exist if and only if the following linear program has optimal value at least m−1:
+maximize S=sum g_v; require sum d_v g_v=0, g_v≥−1, and g_u+ell g_v≤1 and g_v+ell g_u≤1 on each edge uv.
+In particular L≥m−1 is necessary for any affine profile, and the maximum is attained by a bounded polytope.
+
+Proof. Total mass m forces p_v(0)=1+g_v, p_v(i)=2−ell g_v for i≥1. Weighted loads equivalent to sum d_v g_v=0. The ordinary and alternating prefix sums satisfy P_v(i)=2i+1+(1−i ell)g_v, Q_v(i)=1+g_v at even i and 1−(1+ell)g_v at odd i. On an even cut, the nonnegativity inequality |P_u−P_v|≤Q_u+Q_v follows from g_u,g_v≥−1 and 0≤1−i ell≤1. On odd cuts it is strongest at i=1, always a nonloop cut because r≥3. With g_u≥g_v, expanding that inequality gives 2g_u+2ell g_v≤2. Edge inequalities bound every g≤1+ell because every vertex has a neighbor with g≥−1, so all p_v(i)≥0. The center loop nonnegativity at i=r−2 demands g_u+g_v≤2k if i is even and g_u+g_v≥−2 if i is odd; the former follows by adding the two edge inequalities, the latter by lower bounds. Vertex cap at i=0 requires S≤E−1, and at every i≥1 requires S≥2/ell=m−1. A vector with S≥m−1 scales by (m−1)/S to obtain both, because the origin satisfies the constraints. Exact folded gluing supplies domination. By balance, 2S=sum(2−d_v)g_v≤L(1+ell)+(L−2), using sum over branch vertices (d_v−2)=L−2. Thus S≤L−1+ell L/2; S≥m−1 implies L≥m−1. Equality at L=m−1 forces every leaf g=1+ell and every branch g=−1.
+
+## A sufficient leaf criterion attaining the sharp affine objective bound
+
+Let B be branch count, D the number of degree-two vertices adjacent to a leaf, and F the remaining degree-two count. If L≥m−1 and F>0, a sufficient criterion is
+|B−1+D−L ell/2|≤ k F.
+If F=0 require numerator equal zero instead. Assign leaves g=1+ell, branch vertices and the D degree-two neighbors of leaves g=−1, all F others g=c=(B−1+D−L ell/2)/F (absent if F=0). Balance follows by sum of branch degrees 2B+L−2. Each leaf's neighbor is indeed assigned −1; leaves cannot be adjacent since E≥3. Edges among nonleaves work by g≤k. The resulting objective saturates the universal charge bound and suffices. This theorem is useful for more than any one comb whenever leaves sit next to branch or isolated degree-two buffer vertices. No assertion of overall nondomination from an affine failure.
+
+## Balanced combs at p=2K: exact affine residue classification
+
+Use the growing comb of [4281](../folded-boundary-layer-4281/theorem.md), K even; h=floor(m/(4K)); each of p shafts carries h teeth and hub Y carries ph balancing leaves. For h≥1 and ph≥2, L=2ph+p, B=ph+2; the p terminal predecessors are the only degree-two leaf neighbors, so D=p and F=p[(K−1)(h+1)−1]. Write s=m mod 4K, odd. At p=2K, L≥m−1 iff s≤2K+1. For K≥4, c→1/(K−1) as h→∞ (p,K fixed), which lies strictly between 0 and limit k=1. Thus all such residues are feasible and the others impossible for this affine architecture, with no scope beyond it. [The earlier criterion](../folded-boundary-layer-4281/affine-positive.md) gave only the sufficient residues s≤2K−3.
+
+For K=2, p=4, the exact eventual residue list is s=1 or 3. To prove feasibility for these, instead choose branch g=−1, all degree-two g=c, all nonterminal leaves g=1+ell, terminal leaves g=1−ell c. Balance is
+c=[2(B−1)−(L−p)ell]/[2n2−p ell],
+where n2=p(h+1). Here ell=2/(8h+s−1), so c=1−1/h+O(h^−2) and k=1−1/(4h)+O(h^−2); in particular 0<c<k eventually. Nonterminal leaves meet branch, terminal leaves meet degree-two and satisfy their strongest directed inequality exactly since g_terminal≥c by c≤k. Nonleaf edges satisfy pair constraints. Charge gives S=L−1+ell(L−p−pc)/2≥L−1≥m−1 for s=1,3 and sufficiently large h. At s=7 the leaf cap already fails. At s=5, L=m−1 and equality forces the leaves and branches to extremes; then all D=p terminal degree-two neighbors must be −1 by edge inequalities. Remaining F=ph must average (B−1+p−L ell/2)/(ph)=(ph+p)/(ph), strictly exceeding 1+ell since ph ell<1 and p=4. This contradicts the per-vertex bound. This distinct exceptional K=2 obstruction is only to the affine profile and is not a counterexample to path domination.
+
+Independent internal audit reconstructed the directed constraints including both center-loop parities and verified the exceptional K=2 case. No external peer review.
