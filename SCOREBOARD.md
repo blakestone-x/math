@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+[Two-frequency detection · 20 December 2026](science/computational-time/CHECKPOINT-2026-12-20-one-tone.md) · Proposed proofs and numerical checks for real scalar media. Independent review pending.
+
 ## [Time-dependent planar heat transport · 20 December 2026](science/time-dependent-heat/CHECKPOINT-2026-12-20.md)
 
 | Question | Proposed result | Status |
