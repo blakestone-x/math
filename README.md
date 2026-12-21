@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Move pendant crowns to prove tree domination](Tree-Homomorphisms/pendant-crown-routing-4234/theorem.md) covers certain low-leaf unbalanced crowns without long terminal leaf runs. [A three-center ST splice](ST-Longest-Path/bidirectional-triangle-4234/theorem.md) follows from six directed transitions, with an exact five-label cover test.
+
 [Second response to heavy offspring tails](science/computational-time/audits/4233-second-tail-response/theorem.md) determines the next signed correction to branching-selection speed, including an exact integral criterion at the critical tail envelope. Bounded jumps; internally audited.
 
 [Exact quota allocation with independently moving hole zones](Graph-Burning/independent-constant-sum-zones-4232/theorem.md) extends the shared-coordinate result using constant-sum separated zones. [A source-wide linear test for tree domination](Tree-Homomorphisms/fractional-independent-transport-4232/theorem.md) uses fractional independent-set weights and needs no branch neutrality.
