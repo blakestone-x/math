@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Sharp Gaussian branching-selection speed](science/computational-time/audits/4240-gaussian-sharp-width/theorem.md) proves the full log-log correction for independent unbounded Gaussian jumps, also with finite-second-moment random family sizes independent of the jumps.
+
 [Short-stem crown routing](Tree-Homomorphisms/short-crown-routing-4239/theorem.md) proves tree domination with substantially smaller sufficient reach and size. [Odd pairs with a vertex kept white](Zero-Forcing/rooted-odd-pair-exposure-4239/theorem.md) strengthen the Boyer factor method. [Coupled tight-cut roots](Graph-Burning/coupled-tight-cut-roots-4239/theorem.md) solve guarded quota branches where unary elimination fails.
 
 [Unbounded light-tailed jumps](science/computational-time/audits/4238-unbounded-light-tail-upper/theorem.md) satisfy the one-sided branching-selection speed bound at log-log width. [Reversible cut windows](ST-Longest-Path/stable-reversal-windows-4238/theorem.md) give an exact pinned ST splice criterion and explicit interleaving obstructions.
