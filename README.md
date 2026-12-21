@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Short-stem crown routing](Tree-Homomorphisms/short-crown-routing-4239/theorem.md) proves tree domination with substantially smaller sufficient reach and size. [Odd pairs with a vertex kept white](Zero-Forcing/rooted-odd-pair-exposure-4239/theorem.md) strengthen the Boyer factor method. [Coupled tight-cut roots](Graph-Burning/coupled-tight-cut-roots-4239/theorem.md) solve guarded quota branches where unary elimination fails.
+
 [Unbounded light-tailed jumps](science/computational-time/audits/4238-unbounded-light-tail-upper/theorem.md) satisfy the one-sided branching-selection speed bound at log-log width. [Reversible cut windows](ST-Longest-Path/stable-reversal-windows-4238/theorem.md) give an exact pinned ST splice criterion and explicit interleaving obstructions.
 
 [Optimal planar heat transport with optimal peak-speed scaling](science/time-dependent-heat/audits/optimal-peak-tangential-4237/theorem.md) removes the logarithmic peak penalty while retaining exact space and time Fourier cutoffs and the instantaneous gradient budget. This is an internally audited prescribed-flow theorem, not a device claim.
