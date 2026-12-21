@@ -1,0 +1,22 @@
+# Mixed-parity strengthening of the alternating ring transfer
+
+Companion to [the pentagon ring theorem](../pentagon-factor-rings-4297/theorem.md). This extends the coefficientwise transfer to the stated mixed-parity cases.
+
+**Theorem.** Let a finite simple graph have a spanning cycle-factor partition into alternating rings as in the prior theorem and standalone even cycles. All ring cycles now have arbitrary lengths a_i,b_i≥4, donor marks adjacent and each receiver's two incoming marks distinct and nonadjacent. In the odd-order pairs a_i+b_i, call a pair reinforced when a_i is odd, b_i is even, and the two nonadjacent incoming marks on its receiver are in the same bipartition class. Suppose every odd-order pair is reinforced, with the possible exception of one unreinforced odd-order pair whose order is largest among all pair orders and standalone even-cycle orders. Then all ordinary Boyer and one-arbitrary-suppressed-actor coefficients satisfy their path comparisons. In particular one can mix arbitrary even and odd cycles in the very same ring, provided each donor–receiver pair has matched parity. Extra edges harmless.
+
+The witness and transfer matrices are exactly those in the pentagon note, valid for all indicated lengths: in an active donor force the two exterior neighbors white; for a square there is no remainder. Deleting two distinct nonadjacent receiver marks leaves positive paths l,m with l+m=b−2, regardless of parity. R_b=p_l p_m≥p_2p_(b−4): for b=4 this is (1+z)²≥1+2z. For b≥5, the join formula needs p_(l−2)p_(m−2)≥p_(b−6). If l,m≥2, their residual path lengths sum to b−6 and joining proves it. If one is 1, the residual product is p_(b−5)≥p_(b−6). No parity assumption is used.
+
+The four scaled difference inequalities for A=c_a c_b, X=c_a S_b, Y=Q_a S_b, B=Q_ap_2p_(b−4), C=c_(a+b) are again A+B−C, 3A+2Y−3C, 3X+2B−2C, 9X+4Y−6C. Each obeys the ordinary Fibonacci recurrence separately in a,b at index ≥6; use base a,b∈{4,5}:
+- (4,4): (0,0,1,2,2); (0,0,2,6,8); (1,5,7,2,2); (3,15,19,6,10).
+- (4,5): (0,0,1,3,3); (0,0,2,8,9); (1,6,11,6,4); (3,18,31,16,12).
+- (5,4): (0,0,1,3,3,0); (0,0,2,8,11,2); (1,6,11,6,1,0); (3,18,31,16,7,4).
+- (5,5): (0,0,1,4,5,0); (0,0,2,10,14,0); (1,7,16,13,5,0); (3,21,46,35,13,0).
+Hence the same common-row comparator exists with u+v=C for all lengths≥4.
+
+When a is odd, b is even and both receiver marks are in one parity class, the other parity class is a legal maximum set of b/2 vertices even after both omissions. Q_a has a maximum set of size (a+1)/2; both Q_a R_b and Y=Q_a S_b therefore have coefficient ≥1 at j=(a+b+1)/2. C has coefficient zero there. We may increase v_j from 0 to 2/3 and leave u_j=0 without violating T_i≥(u_i,(3/2)v_i)^T(1,2/3), because the actual two-omission R_b is used for the diagonal entry. All other degrees retain the prior comparator. Thus each reinforced pair contributes c_(a+b)+(2/3)z^((a+b+1)/2) in the product lower bound, with the same (1,2/3) row in every matrix. Even pairs and unreinforced odd pairs contribute just c_(a+b).
+
+For odd order a=2s+1≥3 and any b≥a, (2/3)c_b≥z^s c_(b−a) coefficientwise. For d=b−a≥3, insert a new vertices into one edge of C_d. Since an independent set on C_d does not contain both endpoints, at most one of the two new boundary sites is prohibited. Reserve exactly one unavailable boundary site (choose a side if both are free) and use any maximum s-set on the remaining path of length 2s. There are s+1 such sets; retaining the old chosen part makes all extensions disjoint, so c_b≥(s+1)z^s c_d. For d=0 the top coefficient is a≥3 and c_0=2. For d=1 the coefficient of z^s in C_(2s+2) is at least two (choose s from either parity class); for d=2 the same holds at z^s, and the independent sets of size s+1 in C_(2s+3) number 2s+3≥5, hence dominate the needed 2z at coefficient factor 3/2. This proves the estimate. By Lucas, (c_a+(2/3)z^(s+1))c_b≥c_(a+b) for b≥a. Start merging with the largest order (the exceptional unreinforced odd if it exists); each next even block merges directly, while each next odd block is reinforced so uses the inequality. Coefficientwise dominance c_n and the comparison with p_(n−1) finish.
+
+This applies to entirely odd lengths as a special case of the pentagon ring theorem. No claim about mixed parity pairs in reversed orientation (even donor/odd receiver), or marks adjacent on receivers. No claim about all cubic graphs.
+
+A separate internal audit reproduced every base polynomial and checked the independent-set cycle insertion and all Lucas merges. No external peer review.
