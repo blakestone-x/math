@@ -1,0 +1,243 @@
+% Self-contained technical note. Compile twice with pdflatex.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.88in,right=0.88in,top=0.91in,bottom=0.9in,headheight=22pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142E40}
+\definecolor{sea}{HTML}{006A69}
+\definecolor{grayink}{HTML}{465D6A}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={Sharp heat transport by time-dependent planar flows},pdfauthor={OpenAI ChatGPT, research draft}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea} HEAT TRANSPORT\quad /\quad PLANAR FLOWS}
+\fancyhead[R]{\sffamily\footnotesize\color{grayink} 20 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayink} RESEARCH DRAFT\quad /\quad PENDING INDEPENDENT REVIEW}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{sea} NOTE\quad \thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .65pt\hfill}}
+\newcommand{\topic}[1]{{\color{ink}\Large\bfseries #1\par}\vspace{1pt}}
+\newcommand{\smallhead}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}#1\par}\nobreak}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[2]{\lVert #1\rVert_{#2}}
+\newcommand{\Nu}{\mathrm{Nu}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\vphi}{\varphi}
+
+\newcommand{\refentry}[2]{\par\hangindent=21pt\noindent\makebox[21pt][l]{\textsf{\textbf{#1}}}#2}
+\begin{document}
+\fontsize{11.5}{15}\selectfont
+\color{ink}
+\topic{Sharp heat transport by time-dependent planar flows}
+\textbf{Proposed answer to PC-4395.} A smooth two-dimensional flow can carry heat between parallel plates at the same asymptotic order as an optimal three-dimensional flow. The design brings four translating squares together at different times. An auxiliary test function treats them as a single larger square. A summable error pays for the change of test function. The actual fluid obeys incompressibility throughout.
+
+\smallhead{Problem and proposed theorem}
+On $(\R/L\mathbb Z)\times(0,1)$, with $L>0$ fixed, consider
+\[
+ T_t+u\cdot\nabla T=\Delta T,\qquad T(x,0,t)=1,\quad T(x,1,t)=0,\qquad
+ \nabla\cdot u=0,\quad u|_{z=0,1}=0 .
+\]
+Write $\overline{f}$ for the spatial average, and $[f]$ for the limsup as $b\to\infty$ of
+$b^{-1}\int_0^b \overline{f(t)}\dd t$. The quantity to optimize is
+\[
+ Q_L(P)=\sup_{[|\nabla u|^2]\le P}\Nu(u),\qquad \Nu(u)=[|\nabla T|^2].
+\]
+Velocities are bounded with locally finite dissipation. We take the energy solution, for instance with initial data $1-z$. The answer is independent of the initial data in $L^2$.
+
+\textbf{Claim.} For all sufficiently large $P$ there is a constant $c_L>0$, independent of $P$, such that
+\begin{equation}
+ c_L P^{1/3}\le Q_L(P)\le 2P^{1/3}.
+\end{equation}
+The lower bound holds for smooth periodic flows. For any fixed $b_0>0$, it still holds, with a constant depending also on $b_0$, if all temporal angular frequencies of the velocity satisfy $|\omega|\le b_0 P^{2/3}$. In the companion note we show that a cap $o(P^{2/3})$ forces $o(P^{1/3})$ flux for smooth periodic flows. This specifies a frequency scale, with no assertion of an optimal prefactor.
+
+\smallhead{Relation to previous work}
+Doering and Tobasco [1] proved the general upper order. The planar steady construction [1,2] gives $P^{1/3}/(\log P)^{4/3}$ up to constants. Kumar [3] obtained the full order in 3D and explicitly suggested an unsteady branching-blob approach in talks [4]. Alben, Wang and Vuong [5] studied finite-power improvements numerically. The present argument supplies a detailed construction and estimates for the time-dependent question [6]. We make no claim of historical priority.
+
+\smallhead{Status and scope}
+This AI-generated manuscript is a proposed mathematical solution for independent review. The velocity is prescribed. The budget charges viscous dissipation, without additional constraints on pressure, actuator placement or peak force. No experiment or pump-performance prediction is asserted.
+
+\newpage
+\topic{1 \quad Flux identities and a choice of units}
+\smallhead{The upper bound for general time dependence}
+Initial temperatures in $[0,1]$ stay in that interval. Given two solutions for the same velocity, their difference $D$ has zero wall values and satisfies
+\[
+ \tfrac12\overline{D(b)^2}+\int_0^b \overline{|\nabla D|^2}\dd t
+ \le \tfrac12\overline{D(0)^2}.
+\]
+Thus the rms gradients over a time interval of length $b$ differ by at most $O(b^{-1/2})$. This proves the initial-data assertion once one bounded solution has a finite mean. For a periodic velocity, the evolution over one period $\tau$ contracts $L^2$ distances by a factor at most $\exp(-\pi^2\tau)$ by vertical Poincar\'e. There is a unique periodic solution, bounded between zero and one by iteration, and smooth for the smooth velocities below.
+
+Use the test function $\phi-T$ with $\phi(z)=(1-z/h)_+$, $0<h\le1$. Write $\langle\cdot\rangle_b$ for the space-time average up to $b$. Integration by parts gives
+\[
+ \av{|\nabla T|^2}_b
+ =\frac{1}{h}\av{\mathbf{1}_{z<h}(u_2T-T_z)}_b
+ +\frac{1}{b}\left[\overline{T\phi-T^2/2}\right]_0^b .
+\]
+At $h=1$ the first term is the average upward heat current. At smaller $h$ its conductive part is at most $1/h$. The no-slip condition gives
+$\langle\mathbf{1}_{z<h}|u_2|^2\rangle_b\le h^2\langle|\nabla u|^2\rangle_b$
+by vertical integration. Cauchy--Schwarz and the bounded endpoint term imply
+\[
+ \Nu(u)\le h^{-1}+\sqrt{hP}.
+\]
+Take $h=P^{-1/3}$ for $P\ge1$. These tests also hold in the energy class by time averaging the equation before taking the zero-trace test and then passing to the limit. Bounded drift gives $T_t\in L^2_{\rm loc}(H^{-1})$ and the usual $L^2$ energy identity.
+
+\smallhead{The large strip}
+We now work on a strip of height $H$, width $W=LH$ and period $R$ in time. Use capitals $X,Z$ and time $t$. In the construction, set
+\[
+ \mathcal I(f)=\frac1{WR}\int_0^R\!\!\int_0^W\!\!\int_0^H f\dd Z\dd X\dd t,
+ \qquad \|f\|_p=\mathcal I(|f|^p)^{1/p}.
+\]
+The vertical integral is \emph{not} divided by $H$. Write $U$ for the velocity and $\Theta$ for the periodic temperature, with diffusivity one. Our target is $\|\nabla U\|_2^2\le C_L$ and $\|\nabla\Theta\|_2^2\ge c_L$ uniformly as $H$ grows. Dividing lengths by $H$ and time by $H^2$ will give the different powers of $H$ in (1).
+
+\newpage
+\topic{2 \quad Two arrivals for each departure}
+Take $R=2^N$ for an integer $N\ge1$, $m=\lceil 3L\rceil$, $W=16mR$, $A=16m/L$ and $H=AR\ge48R$. For each dyadic side length $s=1,2,4,\ldots,R$, partition the horizontal circle into intervals of width $16s$ starting at zero. A station is a square of side $s$ at the center of each interval, at height $16s$.
+
+\smallhead{The lower half}
+For every integer $n$, a square of side $s<R$ moves from its station during $[(n+0.45)s,(n+0.55)s]$. It travels on the segment to one quadrant of its parent station. With $X_p$ the horizontal center of the parent, the destination center is
+\[
+ (X_p\pm s/2,\ 32s+\sigma_n s/2),\qquad
+ \sigma_n=\begin{cases} +1 & n\text{ odd},\\ -1 & n\text{ even}.\end{cases}
+\]
+Use the minus sign on the left and the plus sign on the right for the horizontal coordinate. Parameterize every segment by the same nondecreasing smooth step on $[0,1]$, flat to all orders at both ends. Squares wait still before and after travel.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}ll@{}}
+\textbf{Time divided by $s$, less $2k$} & \textbf{Activity at one parent}\\ \hline
+$[-0.55,-0.45]$ & Two children move into the upper row.\\
+$[0.45,0.55]$ & Two more move into the lower row.\\
+$[0.70,0.80]$ & Change from four masks to one at rest.\\
+$[0.90,1.10]$ & The parent departs.\\
+$[1.45,1.55]$ & The next upper row arrives.\\
+\end{tabular}
+\end{center}
+At side one, load a stationary mask during $[n+0.1,n+0.3]$. At side $R$ translate vertically from $16R$ to $H-16R$ during $[(n+0.45)R,(n+0.55)R]$. Above this transfer use the lower network in reverse time, reflected in height, omitting a second copy of the transfer. Thus the largest mask is ready by phase $0.4$, travels in $[0.45,0.55]$, and splits during $[0.6,0.65]$. All schedules repeat after $R$ since $2s$ divides $R$ for $s<R$.
+
+\smallhead{Clearance}
+The centers of siblings on opposite sides remain at least $s$ apart horizontally. The top edges of the second pair never rise above the bottom of the waiting upper row. Distinct parent tiles have separate corridors. Neighboring travel windows are disjoint by the table. A noncentral move occupies only $15.5s\le Z\le33s$, disjoint from the corridor two levels away. Waiting squares are at stations, where the table lists all arrivals and departures. The root corridor meets only the adjacent stations at either end, which are empty apart from the transfer during its motion. Hence nominal boxes may touch, but moving interiors never intersect other active interiors.
+
+\newpage
+\topic{3 \quad Prescribing the velocity and the moving test}
+Fix $\epsilon=1/1024$ and set $g_s=\epsilon s^{3/4}$. In a square of side $s$ with centered coordinates $y$, define cutoffs by taking products over the four signed inward distances $d=s/2\pm y_i$ to its faces. Let $\chi$ be the step on page 3, extended by zero to the left and one to the right. For example, take $\chi(q)=h(q)/(h(q)+h(1-q))$ with $h(q)=\exp(-1/q)$ for $q>0$ and zero otherwise. Put
+\[
+ M_s(y)=\prod_d\chi(d/g_s-1),\qquad
+ B_s(y)=\prod_d\chi(4d/g_s-1).
+\]
+The mask $M_s$ equals one beyond distance $2g_s$ from all edges and vanishes within $g_s$ of any edge. The velocity cutoff $B_s$ equals one on a neighborhood of the mask support and vanishes within $g_s/4$ of any edge.
+
+\smallhead{Fluid motion}
+On a segment with center $C(t)$ and velocity $V=C'(t)$ use $y=(X,Z)-C(t)$ and set
+\[
+ \psi=(V_2 y_1 - V_1 y_2)B_s(y),\qquad
+ U_{\rm box}=(-\partial_Z\psi,\partial_X\psi).
+\]
+Sum over moving boxes and use zero elsewhere. All pieces are smooth, periodic and divergence free, with zero velocity near the plates. On the mask $U=V$, so $M_s(y)$ is exactly transported. The return flow in the cutoff region is included in the cost.
+
+Each segment has speed at most $C_L$ and acceleration at most $C_L/s$. In the collar of area at most $Csg_s$ the product rule gives $|U_{\rm box}|\le C_Ls/g_s$ and
+$|\nabla U_{\rm box}|\le C_L s/g_s^2$. The spatial gradient vanishes off the collar. The time derivative is a translated acceleration field plus $-V\cdot\nabla U_{\rm box}$. The first part has size at most $C_L/g_s$ throughout the box. Hence
+\[
+ \int_{\rm box}(|\nabla U_{\rm box}|^2+|\partial_t U_{\rm box}|^2)
+ \dd X\dd Z\le C_L(s^3/g_s^3+s^2/g_s^2)\le C_L' s^3/g_s^3.
+\]
+At most $C W/s$ such boxes of size $s$ occur at any instant, including the reflected network. Consequently
+\begin{equation}
+ \|\nabla U\|_2^2+\|\partial_t U\|_2^2
+ \le C_L\sum_{s=1,2,4,\ldots,R} s^2/g_s^3
+ \le C_L\epsilon^{-3}\sum_{j\ge0}2^{-j/4}<\infty .
+\end{equation}
+The same estimate holds for each fixed time with only the horizontal normalization. There is no claim of an $H$-independent pointwise speed bound.
+
+\newpage
+\topic{4 \quad Paying for the handoffs}
+Let $\xi$ equal the sum of the active masks. On the handoff interval in the table, interpolate from the sum of the four stationary child masks to the parent mask, using $\chi$ of the fractional time in the interval. At the bottom multiply a unit mask by the analogous increasing ramp for its load. Reverse these operations in the upper network. Thus $0\le\xi\le1$, $\xi$ is smooth, periodic and zero at the walls. Since
+$\int_{\rm box}|\nabla M_s|^2\dd X\dd Z\le Cs/g_s$, the same count as in (2) and convexity during interpolation give
+\[
+ \|\nabla\xi\|_2^2\le C\sum_{s=1,2,4,\ldots,R}1/g_s\le C_\epsilon .
+\]
+Only the test function changes shape at a handoff. The true temperature continues to solve its equation, with no imposed reset.
+
+\smallhead{An absolute error bound}
+Write $D_U=\partial_t+U\cdot\nabla$. We have $D_U\xi=S_--S_++J$, where $S_\mp$ are the nonnegative loading and unloading rates and $J$ contains only handoffs. In a single box $\int (1-M_s)\le8sg_s$ with the integral over that box. The four nominal quadrants tile the parent. The integrated absolute difference of the two mask profiles is therefore at most
+\[
+ 4(8sg_s)+8(2s)g_{2s}\le64sg_s .
+\]
+Monotonicity of the interpolating ramp makes this also a bound on the space-time integral of the absolute material derivative per handoff. Per horizontal length and time there is one event per $(32s)(2s)$ on each side. Consequently
+\begin{equation}
+ \mathcal I(|J|)\le2\sum_{s<R}g_s/s\le\frac{2\epsilon}{1-2^{-1/4}}<14\epsilon .
+\end{equation}
+There is one unit load per width $16$ and time one. Thus $\mathcal I(S_-)\ge (1-8\epsilon)/16$. Both rates are uniformly bounded and supported within distance $17$ of their respective walls.
+
+\smallhead{A lower bound for the actual temperature}
+For any smooth $R$-periodic no-slip incompressible velocity $V$ on this strip let $\Theta$ be its $R$-periodic temperature and $E=\|\nabla\Theta\|_2^2$. By vertical integration from the two walls,
+\[
+ \mathcal I((1-\Theta)S_-+\Theta S_+)\le C\sqrt E .
+\]
+Indeed the $L^2$ norm of the temperature difference from its wall value in each end strip is at most $17\sqrt E$, and the two rates have bounded $L^2$ norm. Since $0\le\Theta\le1$, (3) implies
+\begin{equation}
+ \mathcal I(\Theta D_U\xi)\ge (1-8\epsilon)/16-14\epsilon-C\sqrt E
+ \ge 1/32-C\sqrt E.
+\end{equation}
+\newpage
+\topic{5 \quad Heat flux and temporal resolution}
+Testing the actual equation for $\Theta$ against $\xi$ and integrating by parts in time and space gives the exact identity
+\[
+ \mathcal I(\Theta D_U\xi)
+ =\mathcal I\!\left(\nabla\Theta\cdot[\nabla\xi+(V-U)\xi]\right).
+\]
+Here incompressibility moves the derivative in $\Theta(U-V)\cdot\nabla\xi$ onto $\Theta$. Combining this with (4) gives
+\begin{equation}
+ 1/32\le \big(C+\|\nabla\xi\|_2+\|V-U\|_2\big)\sqrt E .
+\end{equation}
+Taking $V=U$ proves a uniform positive lower bound on $E$. More generally fix any $\Omega>0$ and let $V$ be the temporal Fourier projection of $U$ onto angular frequencies $|2\pi k/R|\le\Omega$. It preserves the boundary conditions and incompressibility. Parseval and (2) give
+\[
+ \|\nabla V\|_2^2\le \|\nabla U\|_2^2\le C_0,\qquad
+ \|V-U\|_2\le\Omega^{-1}\|\partial_t U\|_2\le \sqrt{C_0}/\Omega ,
+\]
+where $C_0=C_0(L)\ge1$ is independent of $R$ and $\Omega$. Although the projected flow need no longer transport the masks rigidly, (5) gives $E\ge c(L,\Omega)>0$.
+
+\smallhead{All sufficiently large power budgets}
+Return to height one with
+\[
+ u(x,z,t)=H V(Hx,Hz,H^2t),\qquad T(x,z,t)=\Theta(Hx,Hz,H^2t).
+\]
+The horizontal period is $L$, the time period $R/H^2$. Each derivative in space gains a factor $H$ and the vertical average introduces $H^{-1}$. Thus
+\[
+ [|\nabla u|^2]=H^3\|\nabla V\|_2^2\le C_0H^3,
+ \qquad \Nu=H E\ge c(L,\Omega)H .
+\]
+For each sufficiently large $P$ take the largest dyadic $R$ with $C_0(AR)^3\le P$. Then $H>(P/C_0)^{1/3}/2$. Taking $\Omega=b_0$ bounds the unit-strip angular frequencies by $b_0H^2\le b_0P^{2/3}$. This proves the proposed theorem. \hfill$\square$
+
+\smallhead{What the result would decide}
+The construction attains the three-dimensional power law using only two spatial coordinates. Time lets the upper row pass through a region before the lower row occupies it. The proof uses a small total area of mask changes and the maximum principle to control their effect. It requires neither a tracer that is constant in each box nor an estimate of temperature along an individual fluid trajectory.
+
+\newpage
+\topic{6 \quad Context, verification and open questions}
+\smallhead{Scope of the answer}
+The comparison holds up to multiplicative constants at a fixed aspect ratio. The proof does not determine an optimal coefficient, the budget at which a particular design overtakes another, or the best arrangement for a finite device. Large recirculation speeds in thin collars may lead to poor constants. Specifying an admissible forcing or a pressure limit changes the problem.
+
+The companion note \emph{Necessary time scales for planar heat transport} derives a frequency obstruction by testing with a function of height and the stream function. In particular, a smooth periodic family with flux bounded below by a positive multiple of $P^{1/3}$ must carry a positive fraction of the dissipation in each wall layer at frequencies between fixed positive multiples of $P^{2/3}$. This makes the sufficient frequency scale in Section 5 sharp in order. The construction and its proof of (1) are independent of that necessity argument.
+
+\smallhead{Verification priorities}
+The critical assertions can be examined separately. First check the two arrival times, especially the row order, and the reversal at the largest scale. Then check that the cutoff produces rigid motion on the support of the test, and that all velocity gradients in the return flow are charged. Finally check that (4) applies to the actual periodic temperature even after projecting the velocity. The accompanying finite checks serve as diagnostics for these points. The estimates uniform in $N$ come from the proof.
+
+\smallhead{Sources}
+{\small
+\refentry{[1]}{C. R. Doering and I. Tobasco, \href{https://arxiv.org/abs/1712.08945}{On the optimal design of wall-to-wall heat transport}, Communications on Pure and Applied Mathematics 72 (2019), 2385--2448. Theorem 1.2 and Section 5 use $\mathrm{Pe}^2=P$.}
+\refentry{[2]}{I. Tobasco and C. R. Doering, \href{https://doi.org/10.1103/PhysRevLett.118.264502}{Optimal wall-to-wall transport by incompressible flows}, Physical Review Letters 118 (2017), 264502.}
+\refentry{[3]}{A. Kumar, \href{https://arxiv.org/abs/2205.03367}{Three dimensional branching pipe flows for optimal scalar transport between walls}, Nonlinearity 37 (2024), 115011. See Sections 1.2 and 1.3 of the preprint.}
+\refentry{[4]}{A. Kumar, \href{https://calendar.mit.edu/event/numerical_methods_for_partial_differential_equations_3772}{MIT seminar announcement} (2022) and \href{https://berkeleyams.lbl.gov/spring23/kumar.html}{Berkeley Applied Mathematics Seminar} (2023). Both describe the unsteady scaling as a prospective result. These abstracts establish prior discussion of the mechanism.}
+\refentry{[5]}{S. Alben, X. Wang and N. Vuong, \href{https://arxiv.org/abs/2507.12564}{Enhancing wall-to-wall heat transport with unsteady flow perturbations}, Journal of Fluid Mechanics 1024 (2025), A51.}
+\refentry{[6]}{\href{https://github.com/OpenRSI-Foundation/openrsi-physics/blob/0d9ad5609409bde61e0724726ec6e1e8d0531acb/commons/p/PC-004395/index.html}{Physics Commons PC-4395}, Sharp power dependence of unsteady planar wall-to-wall heat transport. This listing does not validate the proof.}
+}
+
+\textit{Prepared with OpenAI ChatGPT as a research draft, 20 December 2026. No claim of external review, formal verification or experimental validation.}
+\end{document}
