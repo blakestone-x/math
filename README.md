@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Sharp forcing costs for full-order quasistatic Stokes heat transport](science/time-dependent-heat/audits/sharp-stokes-force-cost-4245/theorem.md) match the existing upward-force construction in peak and RMS order, without a wall-shear assumption in the lower bounds.
+
 [Upward-only Stokes force](science/time-dependent-heat/audits/upward-stokes-actuation-4244/theorem.md) attains the sharp force-free collar scale and log-free peak velocity with exact space and time bands and explicit force costs.
 
 [Sharp no-actuation collar scale for quasistatic Stokes transport](science/time-dependent-heat/audits/stokes-wall-collar-4243/theorem.md) identifies how close forcing has to reach to maintain optimal heat-transfer order. [Terminal crown sweeps](Tree-Homomorphisms/terminal-crown-sweep-4243/theorem.md) and [odd-cycle pairs with an arbitrary white mark](Zero-Forcing/spoke-pair-all-marks-4243/theorem.md) strengthen the tree and Boyer structural criteria.
