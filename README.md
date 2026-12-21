@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Flat tree cohorts](Tree-Homomorphisms/flat-cohort-routing-4251/theorem.md) cover low-leaf trees even when their diameter is shorter than the target path. [Size-free odd-cycle spoke certificates](Zero-Forcing/large-even-merger-4251/theorem.md) give ordinary and prescribed-white comparisons in both directions and a larger-even-district merger test.
+
 [Local stability for the two-interval S2 construction](S2-Convex-Triangles/two-interval-stability-4250/theorem.md) gives a sharp isolation radius and a relative edit bound. [List-level ST splices](ST-Longest-Path/list-weighted-selection-4250/theorem.md) extend label-selection tests to attachment choices that overlap.
 
 [Pruned branching at a third marked logarithmic moment](science/computational-time/audits/4249-pruned-log-moment-width/theorem.md) proves the sharp width for unbounded light jumps and some offspring laws with infinite weighted pair intensity. [Stokes forcing localization](science/time-dependent-heat/audits/stokes-localized-force-4249/theorem.md) gives necessary force energy at transport-scale wall depths and wavelengths.
