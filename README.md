@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Unbounded light-tailed jumps](science/computational-time/audits/4238-unbounded-light-tail-upper/theorem.md) satisfy the one-sided branching-selection speed bound at log-log width. [Reversible cut windows](ST-Longest-Path/stable-reversal-windows-4238/theorem.md) give an exact pinned ST splice criterion and explicit interleaving obstructions.
+
 [Optimal planar heat transport with optimal peak-speed scaling](science/time-dependent-heat/audits/optimal-peak-tangential-4237/theorem.md) removes the logarithmic peak penalty while retaining exact space and time Fourier cutoffs and the instantaneous gradient budget. This is an internally audited prescribed-flow theorem, not a device claim.
 
 [A four-center ST splice barrier](ST-Longest-Path/four-centers-necessary-4236/theorem.md) proves that three outside vertices do not always suffice, even when all old vertices can be retained.
