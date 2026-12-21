@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[One adjacent donor pair for Boyer factor mergers](Zero-Forcing/one-adjacent-pair-mergers-4254/theorem.md) sharply weakens the needed spoke structure. [Mixed-charge tree cohorts](Tree-Homomorphisms/mixed-charge-cohort-routing-4254/theorem.md) allow aggregate charge compensation and delimit an exact obstruction to the evenly negative packet method.
+
 [Sharp branching-width moment threshold](science/computational-time/audits/4253-unbounded-log-moment-necessity/theorem.md) proves necessity for unbounded light-tailed tilted jumps with a weighted family count, and gives an if-and-only-if classification in the matched conditional-intensity class.
 
 [A lower upper bound for convex S2](S2-Convex-Triangles/shadow-degree-upper-4252/theorem.md) improves the published leading coefficient to 0.3582531755. [Revised ST in partial-2-tree transition graphs](ST-Longest-Path/full-partial-2-tree-lists-4252/theorem.md) gives a longer path retaining every old vertex with at most four additions, even with overlapping attachment lists.
