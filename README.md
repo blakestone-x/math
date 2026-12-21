@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Local stability for the two-interval S2 construction](S2-Convex-Triangles/two-interval-stability-4250/theorem.md) gives a sharp isolation radius and a relative edit bound. [List-level ST splices](ST-Longest-Path/list-weighted-selection-4250/theorem.md) extend label-selection tests to attachment choices that overlap.
+
 [Pruned branching at a third marked logarithmic moment](science/computational-time/audits/4249-pruned-log-moment-width/theorem.md) proves the sharp width for unbounded light jumps and some offspring laws with infinite weighted pair intensity. [Stokes forcing localization](science/time-dependent-heat/audits/stokes-localized-force-4249/theorem.md) gives necessary force energy at transport-scale wall depths and wavelengths.
 
 [Mirrored signed-depth layering](Tree-Homomorphisms/mirror-signed-layering-4248/theorem.md) proves tree domination for explicit low-leaf, short-segment families. [Convex S2 corner rules](S2-Convex-Triangles/witness-corners-congestion-4248/theorem.md) give an exact congestion barrier for the missing-pair method, not a full extremal solution.
