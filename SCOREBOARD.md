@@ -1,5 +1,13 @@
 # Proof fleet scoreboard
 
+## [Time-dependent planar heat transport · 20 December 2026](science/time-dependent-heat/CHECKPOINT-2026-12-20.md)
+
+| Question | Proposed result | Status |
+| --- | --- | --- |
+| Can unsteady planar stirring match 3D at large gradient budget $P$? | [Moving squares](science/time-dependent-heat/moving-squares.pdf) and [switching rolls](science/time-dependent-heat/switching.md) give order $P^{1/3}$. | Two proposed arguments for PC-4395. Independent review pending. |
+| What resolution is needed? | [Temporal threshold](science/time-dependent-heat/time-scales.pdf) of order $P^{2/3}$ and a [horizontal band law](science/time-dependent-heat/horizontal-bands.md) giving $P^{3/11}$ for one optimally chosen wavelength. | Smooth periodic lower examples. Temporal necessity concerns periodic flows. |
+| What can drive the flow? | [Distributed forcing and work estimates](science/time-dependent-heat/forcing.md). | Matching force bounds require spatially constant pressure. |
+
 ## [Hidden family sizes and speed laws · 20 December 2026](science/computational-time/CHECKPOINT-2026-12-20-families.md)
 
 | Question | Finding | Status |
