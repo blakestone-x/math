@@ -1,0 +1,31 @@
+# Three-root exact nonmonotone exchanges for 4-covers
+
+Fix any 4-uniform family H covering all 5-sets, and three roots T={a,b,c}, with W their complement. Freeze all members of H meeting T in at most one vertex. For root pair ij, define the 3-graph L_ij on W: a triple U belongs to L_ij precisely when both frozen 4-sets i∪U and j∪U are absent. Write τ₂(L_ij) for the fewest graph edges on W meeting each triple in L_ij by containment.
+
+Any replacement of 4-sets with at least two roots is parametrized by three graphs G_ij on W (select ijxy for xy in G_ij), and S⊆W (select T∪{x} for x∈S). This is an exact cover iff (i) each G_ij hits all triples of L_ij; and (ii) S is a vertex cover of Q, the graph of pairs of W outside the union of the three G_ij. Indeed five-sets with ≤1 root are unchanged, five-sets with exactly two roots ij containing U have precisely the two frozen facets and three G_ij facets, and five-sets with three roots T∪{x,y} have precisely the three associated pair-graph facets and the two candidates corresponding to x,y in S. Thus the unconstrained minimum size of the replacement equals
+min over admissible G_ij of [Σ|G_ij| + τ_vertex(Q)].
+Keeping T missing adds the condition S=∅, thus requires union G_ij=K_W. Requiring T present instead uses, for |W|≥1, max(1,τ_vertex(Q)) in the additive term. This is a genuine edit (old edge deletions allowed), not the additive-repair model of batch 4271.
+
+In particular if H is minimum and T is missing, then for this triple
+Σ τ₂(L_ij) ≥ binom(|W|,2) − |W|.
+Proof: initially S=∅ and the three G_ij cover all W pairs, so their total edge count is at least binom(|W|,2). Choosing each minimizing graph independently and adding S=W always repairs the full cover with size Σ τ₂(L_ij)+|W|. This density test is stronger than the usual bound on observed pair degrees, as it uses optima of the three frozen pair link-cover instances. It rules out an entire regime of candidate roots without a 4-cover search. Also the cost of *requiring* an extension of a single fixed missing triple after optimizing the three pair graphs (without preserving other shadow triples) is at most one, but this alone does not give a global second-order result.
+
+Exact shadow-preserving version. To keep every currently extendible triple extendible in the replacement, add these constraints:
+- For a one-root triple ixy, if it had no frozen extension but was in the original shadow, require xy∈G_ij∪G_ik. These are the only possible changing extensions of ixy.
+- For a two-root triple ijx in the original shadow, require G_ij to have positive degree at x or require x∈S. Those are all its possible extensions.
+- No-root triples have no extensions using at least two roots, hence unchanged. For T itself require S≠∅ if already extended or if the objective is repairing it.
+For a candidate triple of G_ij satisfying (i) and the one-root constraints, collect the set U of forced S vertices from the two-root constraints. The best choice of S then costs |U|+τ_vertex(Q[W∖U]), raised to at least one if T must be extended and W is nonempty. Thus this gives an exact safe local-exchange objective. In a minimum H chosen to minimize its missing shadow among minimum H, no such shadow-preserving T-repair of at most the incumbent edge count can exist. No claim about how often this certificate improves a general base; no full compatibility proof.
+
+Related prior art checked: Benítez-Bobadilla et al., arXiv:2611.15124v1 §3.2, for compatible cover sufficient construction; Suvagiya 2612.00048v1 §2 for four-token compatible covers. These do not give the three-root deletion/replacement objective. Repository 4271 treats only additions. This is an exact structural optimization and method, not a density progress claim by itself.
+
+## Variational obstruction for asymptotically minimum H
+For weights w with total 1, draw independent labels with law w on [m] for each vertex of a much larger ground set. Select every 4-set with colliding labels and each 4-set whose four distinct labels form an H edge. Every 5-set with a repeated label has a colliding 4-subset; every other 5-set is covered by H. Taking expected densities of this cover gives t5≤24∑_{E∈H}∏_{v∈E}w_v +6∑w_v² by union bound on collision pairs. For an asymptotically minimum H_m and bounded mean-zero p_m with |p|≤1, choose w_v=(1+s p_v)/m and |s|≤1. The collision error is ≤24/m. The quartics F_m(s)=24m^-4 Σ_E ∏_{v∈E}(1+s p_v) have uniformly bounded coefficients, F_m(0)→t5, and each subsequential polynomial limit has minimum t5 at zero. Consequently
+m^-4 ∑_v d_H(v)p_v→0 and liminf m^-4∑_{uv}d_H(uv)p_u p_v≥0.
+This is a necessary finite-class quadratic variational obstruction when seeking coherent edits or a stability argument. No claim that the PSD condition by itself excludes general large missing shadow; forcing by symmetric 2+2 types alone may be neutral in such a test.
+
+### Finite approximate PSD and direct degree spread
+For *minimum* H, the normalized unweighted covering densities are nondecreasing by restriction and averaging, so F(0)=24|H|/m^4≤t5. For the above weights, mean zero implies Σw²≤(1+s²)/m. Average the lower bounds at +s and −s: if q is the quadratic coefficient and r the quartic coefficient of F, then q s²+r s⁴≥−6(1+s²)/m. Since r≤1, choose s²=√(6/m) for m≥6 to obtain the explicit bound
+24 m^(-4) Σ_{uv} d_H(uv)p_u p_v ≥ −2√(6/m)−6/m.
+Also exact degree spread |d_H(u)−d_H(v)|≤binom(m−2,2)−d_H(uv) follows by replacing u with a clone of v: retain all edges not using u, clone each edge using v but not u, and select every edge using both u and v. A 5-set using the new u but not v is covered by transferring v to u; one using both contains a selected 4-set containing both u and v; all remaining sets were untouched. Compare sizes by minimality and swap u,v. This provides a finite, elementary stationarity statement separate from the asymptotic one.
+
+Independent internal verification checked the facet and shadow classifications, the signed quadratic inequality and the cloning argument. `node check.js` replays 524,288 exact replacements on a six-point domain against direct five-set coverage and shadow enumeration; this supplements the general proof. No external peer review.
