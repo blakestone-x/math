@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Optimal planar heat transport with optimal peak-speed scaling](science/time-dependent-heat/audits/optimal-peak-tangential-4237/theorem.md) removes the logarithmic peak penalty while retaining exact space and time Fourier cutoffs and the instantaneous gradient budget. This is an internally audited prescribed-flow theorem, not a device claim.
+
 [A four-center ST splice barrier](ST-Longest-Path/four-centers-necessary-4236/theorem.md) proves that three outside vertices do not always suffice, even when all old vertices can be retained.
 
 [One reinforced odd cycle](Zero-Forcing/single-odd-factor-4235/theorem.md) gives all Boyer ranks for the indicated factor class. [Touching hole zones](Graph-Burning/adjacent-affine-slabs-4235/theorem.md) give exact guarded Graph Burning allocation under affine prefix cancellation.
