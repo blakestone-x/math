@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Arbitrary-length odd-factor rings for Boyer](Zero-Forcing/arbitrary-length-odd-factor-rings-4260/theorem.md) remove the matched-length restriction. [Second-order token domination lower bound for fixed k](Token-Graph-Domination/fixed-k-second-order-lower-4260/theorem.md) extracts a general smaller-order Turán correction without a hypergraph removal lemma.
+
 [Exact leading branching-selection speed criterion](science/computational-time/audits/4259-leading-law-tail-criterion/theorem.md) proves the converse to the classical sufficient tail condition, with explicit one-sided heavy-tail bounds. [Subcubic ST permitted transitions](ST-Longest-Path/subcubic-transition-4259/theorem.md) prove endpoint-preserving extension for arbitrary lists when their permitted-transition graph is subcubic.
 
 [Convex S2 shore concentration](S2-Convex-Triangles/shore-concentration-4258/theorem.md) improves the global upper coefficient again and gives a stronger bound near maximal red-pair density. [Boyer on alternating odd-factor rings](Zero-Forcing/alternating-odd-factor-rings-4258/theorem.md) handles arbitrarily large mixed-length nontraceable packages.
