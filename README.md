@@ -13,6 +13,8 @@
 
 ### Earlier proofs and supporting results
 
+[Unequal-shaft comb obstruction](Tree-Homomorphisms/balanced-comb-nondomination-4303/unequal-shafts.md): at least two macroscopic shafts force a family-specific nondomination gap near equal edge counts. [ST correction](ST-Longest-Path/degree-two-triangle-side-4306/theorem.md): the 4306 degree-two triangle-side proof is withdrawn; the earlier guarded results are unchanged.
+
 [Mean-turn fence area comparison](Square-Partitions/midpoint-mean-area-4268/theorem.md) adds a strict variance term at the true midpoint mean; it does not compare fixed area shares. [Balanced-comb obstruction](Tree-Homomorphisms/terminal-only-lift-barrier-4268/theorem.md) shows why terminal-only tree lifts cannot alone give a universal linear threshold.
 
 [One adjacent donor pair for Boyer factor mergers](Zero-Forcing/one-adjacent-pair-mergers-4254/theorem.md) sharply weakens the needed spoke structure. [Mixed-charge tree cohorts](Tree-Homomorphisms/mixed-charge-cohort-routing-4254/theorem.md) allow aggregate charge compensation and delimit an exact obstruction to the evenly negative packet method.
