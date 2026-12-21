@@ -1,0 +1,32 @@
+# Adjacent equal hubs: constructive square-root sufficient margin
+
+Theorem. Fix 0<d<sqrt(2), and let m tend to infinity through odd integers. For any integer sequence n satisfying m−2n−1=d sqrt(m)+O(1), the tree formed by linking two hubs and adding n vertex-disjoint two-edge pendant arms to each hub dominates the m-edge path, for all sufficiently large m. Its edge count is E=4n+1=2m−2d sqrt(m)+O(1). This does not assert any bound for small m or n, sharpness at d=sqrt(2), or a universal linear bound. The [4120 tapered dual](../adjacent-hubs-threshold-two-4120/theorem.md) gives obstruction at 2m−4 sqrt(m)+O(1) for this model; the [4209 guard](../positive-surplus-transport-4209/theorem.md) gave sufficiency at E≥2m+3. The normalization and proof certificate are Behague–Crudele–Noel–Simbaqueba arXiv:2305.16542v2, Lemma 2.6, as used in [4218](../path-order-and-tropical-hosts-4218/README.md).
+
+## Certificate from scalar central-edge weights
+Index target vertices 0…m, edges 0…m−1. Set c=(4n+1)/m, β=(c−1)/(4n), λ=c/(2n), k=(m−1)/2, so kλ+β=1. Take symmetric nonnegative edge probabilities Q with sum 1 and set S_i=sum_{j≤i} Q_j, S_{−1}=0. The two hubs are sent to a random edge Q with fair orientation, so each hub has marginal h_i=(Q_{i−1}+Q_i)/2, with zero nonexistent edge probabilities. Each parity has mass 1/2.
+
+For one arm, send mass t_i from i to i−2 if i is positive even, where t_i=sum_{j≥i, even}h_j/n=(1−S_{i−2})/(2n). Send mass t_i from i to i+2 if i is odd and i<m, where t_i=sum_{j≤i, odd}h_j/n=S_i/(2n). Put t_0=t_m=0. These are two-step nonbacktracking arm assignments. Their edge-crossing mass is t_{i+2}+t_{i−1} on even i and t_{i+1}+t_i on odd i, i.e. (1−(−1)^i Q_i)/(2n), treating absent drift as zero. The remaining mass D_i=h_i−t_i is assigned to two-step backtracks. The residual backtracking mass demanded by edge i, after including the central edge and 2n arms, is
+ b_i = [(c−Q_i)/(2n)−(1−(−1)^i Q_i)/(2n)]/2
+     = β for even i and β−Q_i/(2n) for odd i.
+The total b mass equals total D mass because the target arm load (c−Q_i)/(2n) sums to 2 and each drift uses two edges. If r_i=sum_{j≤i}D_j−sum_{j<i}b_j satisfies 0≤r_i≤b_i, vertex i assigns exactly r_i mass to backtracking right and b_{i−1}−r_{i−1} left. Endpoints have only one such assignment, by total balance. In particular this condition proves D_i≥0, avoiding any prior assumption that t_i≤h_i. Conditional on the hubs, sample each arm via its corresponding marginal kernel; if h_i=0 the unused kernel may be arbitrary.
+
+Endpoint drift gives every leaf v_i=(1−1/n)h_i for interior i and v_i=(1−1/n)h_i+1/(2n) for i=0,m, by subtracting successive parity tails/prefixes. Thus degree-minus-two charge 2(n−1)h_i−2nv_i is zero interior and −1 at endpoints. Uniform edge load c gives occupancy c interior and (c+1)/2≤c at endpoints because c≥1 for all sufficiently large m. This proves normalized domination.
+
+## Recurrence and exact symmetry
+Pair t_(2p−1)+t_(2p)=(1+Q_(2p−1))/(2n); odd Q contributions in cumulative backtrack demands cancel in r_even. Together with cumulative h occupancy S_(i−1)+Q_i/2 this gives
+ r_(2p)=S_(2p−1)+Q_(2p)/2−pλ
+ r_(2p+1)=S_(2p)+Q_(2p+1)/2−pλ−β−S_(2p+1)/(2n).
+Set T_p=S_(2p−1)−pλ, R_p=r_(2p). Desired Q entries are
+ Q_(2p)=2(R_p−T_p),  Q_(2p+1)=λ+T_(p+1)+T_p−2R_p.
+Write g_p=4β−λ+pλ/n and A_p=g_p−T_p/n. Subtract the odd formula from b_(2p+1), substitute the displayed Q, and get
+ u_p=b_(2p+1)−r_(2p+1)=[T_p+A_p−2(1−1/n)R_p−T_(p+1)]/2.
+Start T_0=0. In the initial phase set R_p=0 and T_(p+1)=min(0,T_p+A_p). Continue this phase through the first index at which T_(p+1)=0 (g_0<0, so the first step is negative for the asymptotic models). After recovery, set T_(p+1)=0 and R_p=min(β/2,g_p/[2(1−1/n)]). Fill entries i<k by these pair formulas. Specify Q_k=1−2 sum_{i<k} Q_i, then Q_(m−1−i)=Q_i.
+
+For all sufficiently large m, the left construction reaches the constant core T=0, R=β/2 before the center. If k=2j, the left mass is jλ, and central Q=1−kλ=β, the even formula. If k=2j+1, left mass is jλ+β and central Q=1−2jλ−2β=λ−β, the odd formula. Thus at the center the formulas agree with reflection and the left inequalities apply. On the right, symmetry of h, drift, and b together with total balance gives r_(m−1−i)=b_i−r_i, so inequalities reflect exactly. This argument checks the central edge explicitly; it does not assume a fictitious second center or a prescribed center cumulative mass.
+
+## Asymptotic inequalities (including recovery)
+With δ=m−2n−1, g_0=−(δ+1/2)/(nm)=−2d m^(−3/2)+O(m^(−2)); slope λ/n=4m^(−2)+O(m^(−5/2)); β=1/(2m)+O(m^(−3/2)), λ=2/m+O(m^(−2)). The sum of all negative affine g_p is −d²/(2m)+O(m^(−3/2)), by summing the arithmetic progression through floor(−g_0/(λ/n)) and absorbing the bounded endpoint rounding. Throughout the initial phase T_p≤0, and T_p stays above that negative sum since A_p≥g_p and the truncation min(0,T_p+A_p) never sends T negative when the untruncated value was positive. Moreover recovery happens by ceil(C sqrt(m)) for any fixed C>d, since otherwise T at that index is at least the full sum of preceding g_p, namely 2(C²−Cd)/m+O(m^(−3/2))>0, a contradiction. At recovery g_p≥0: T_p+A_p=(1−1/n)T_p+g_p≥0 and T_p≤0. Subsequent g_p increase, so the post-recovery minimum defining R never gives a negative value.
+
+Both during the initial phase and on its recovery step, Q_even≥0 and Q_odd=λ+T_next+T≥(2−d²)/m+O(m^(−3/2))>0. The recovery step itself may truncate an overshoot: then u=(T_p+A_p)/2, not generally zero, but it is O(m^(−3/2)) since the phase length is O(sqrt(m)), A=O(m^(−3/2)), T_p≤0. All other initial steps have u=0. After recovery Q_even=2R≥0 and Q_odd=λ−2R≥λ−β>0. Throughout Q=O(1/m), so b_odd=1/(2m)+O(m^(−3/2)). After recovery u=max(0,(g_p−(1−1/n)β)/2). On the left through the center, p≤m/4+O(1) and hence g_p≤1/m+O(m^(−3/2)); therefore u≤1/(4m)+O(m^(−3/2))<b_odd. Also at the center g_p=1/m+O(m^(−3/2)), sufficient to force the constant core R=β/2. All even edge constraints follow from R∈[0,β/2]. The certificate uses rational coefficients for every qualifying m,n. Exact finite replay checks individual instances only and is not needed for the proof.
+
+**Internal audit.** Independently reconstructed the two-step drift, exact cumulative flows and center with both parities. Exact BigInt replay passes (m,n,E)=(1001,484,1937), (1003,485,1941), (20001,9901,39605) and (20003,9902,39609). No finite universal cutoff or external review claim.
