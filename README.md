@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Even-order convex triangle extremizers](S3-Convex-Triangles/even-rigidity-4242/theorem.md) resolves the even classification in the (S_3)-free problem and proves near-extremizer stability. [Doubled-cycle transition blocks](ST-Longest-Path/doubled-cycle-blocks-4242/theorem.md) yield old-vertex-retaining ST splices in cactus and small-block cases.
+
 [The branching-selection log-log correction beyond Gaussian jumps](science/computational-time/audits/4241-independent-light-tail-width/theorem.md) proves bounded effective-width error for independent jumps with an exponential moment near the critical tilt, including lattice laws and some raw polynomial left tails.
 
 [Sharp Gaussian branching-selection speed](science/computational-time/audits/4240-gaussian-sharp-width/theorem.md) proves the full log-log correction for independent unbounded Gaussian jumps, also with finite-second-moment random family sizes independent of the jumps.
