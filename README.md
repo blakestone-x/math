@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[The fixed-edge longest-cycle chord conjecture holds in all 3-connected planar graphs](ST-Longest-Path/fixed-edge-minor-free-4228/theorem.md), and more generally in 3-connected graphs excluding a K₃,₃ minor. This is a class resolution, not the unrestricted conjecture. [Critical marked-family branching tails](science/computational-time/audits/4228-critical-tail-profiles/theorem.md) now have an independently audited leading speed comparison and an exact subsequential spectral formula, including examples with a continuum of limit constants.
+
 [Planar heat transport with exact simultaneous spatial and temporal cutoffs](science/time-dependent-heat/audits/simultaneous-bandwidth-4227/theorem.md) reaches optimal order within a logarithm of the minimal peak speed. [Hamiltonian blocks of mixed parity](Zero-Forcing/odd-hamiltonian-blocks-4227/theorem.md) satisfy all Boyer coefficients under a local majority condition, even with arbitrary edges between blocks.
 
 [Moving-hole graph-burning quotas](Graph-Burning/moving-hole-additive-4226/theorem.md) now have an optimal per-bin additive rounding guarantee for arbitrary independent large counts, with a succinct algorithm. Exact feasibility without a margin remains open.
