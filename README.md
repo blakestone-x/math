@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Five-token domination shadow upper bound](Token-Graph-Domination/five-token-shadow-upper-4261/theorem.md) cuts the prior additive gap by about fourfold. [Asynchronous virtual rays](Tree-Homomorphisms/asynchronous-virtual-rays-4261/theorem.md) handle opposite-parity source attachments and unequal arm lengths, including a family outside the earlier guarded flat-prefix architecture.
+
 [Arbitrary-length odd-factor rings for Boyer](Zero-Forcing/arbitrary-length-odd-factor-rings-4260/theorem.md) remove the matched-length restriction. [Second-order token domination lower bound for fixed k](Token-Graph-Domination/fixed-k-second-order-lower-4260/theorem.md) extracts a general smaller-order Turán correction without a hypergraph removal lemma.
 
 [Exact leading branching-selection speed criterion](science/computational-time/audits/4259-leading-law-tail-criterion/theorem.md) proves the converse to the classical sufficient tail condition, with explicit one-sided heavy-tail bounds. [Subcubic ST permitted transitions](ST-Longest-Path/subcubic-transition-4259/theorem.md) prove endpoint-preserving extension for arbitrary lists when their permitted-transition graph is subcubic.
