@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Two-white odd-cycle districts](Zero-Forcing/two-white-three-odd-4247/theorem.md) allow a third odd cycle in an all-ranks Boyer factor theorem. [Doubled parallel-path blocks](ST-Longest-Path/doubled-parallel-blocks-4247/theorem.md) give old-vertex-retaining ST splices, including arbitrarily large theta blocks.
+
 [Sharp branching width with dependent siblings](science/computational-time/audits/4246-dependent-sibling-width/theorem.md) extends the bounded log-log remainder to correlated and count-dependent families under a weighted pair moment, including some infinite offspring-variance laws.
 
 [Sharp forcing costs for full-order quasistatic Stokes heat transport](science/time-dependent-heat/audits/sharp-stokes-force-cost-4245/theorem.md) match the existing upward-force construction in peak and RMS order, without a wall-shear assumption in the lower bounds.
