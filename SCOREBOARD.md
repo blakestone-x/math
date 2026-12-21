@@ -1,5 +1,12 @@
 # Proof fleet scoreboard
 
+## [Black hole optics · 20 December 2026](science/black-hole-optics/README.md)
+
+| Question | Candidate result | Status |
+|---|---|---|
+| Can light determine horizon area? | [An arbitrary area ratio at equal total mass, surface gravity and electromagnetic response](science/black-hole-optics/v1/What-light-cannot-tell-us.pdf) | Prescribed stress or weak collisionless matter. Stability and formation open. |
+| Which additional data fix the exterior? | [Two mode transmission probabilities on sequences approaching zero](science/black-hole-optics/v1/source/sequence.tex) | Exact Schwarzschild end and nondegenerate horizon. [Reproducible checks](science/black-hole-optics/CHECKPOINT-2026-12-20.md). Independent review pending. |
+
 ## [Third-order speed and finite deadlines · 20 December 2026](science/computational-time/CHECKPOINT-2026-12-20-speed.md)
 
 | Question | Candidate result | Status |
