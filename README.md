@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Mirrored signed-depth layering](Tree-Homomorphisms/mirror-signed-layering-4248/theorem.md) proves tree domination for explicit low-leaf, short-segment families. [Convex S2 corner rules](S2-Convex-Triangles/witness-corners-congestion-4248/theorem.md) give an exact congestion barrier for the missing-pair method, not a full extremal solution.
+
 [Two-white odd-cycle districts](Zero-Forcing/two-white-three-odd-4247/theorem.md) allow a third odd cycle in an all-ranks Boyer factor theorem. [Doubled parallel-path blocks](ST-Longest-Path/doubled-parallel-blocks-4247/theorem.md) give old-vertex-retaining ST splices, including arbitrarily large theta blocks.
 
 [Sharp branching width with dependent siblings](science/computational-time/audits/4246-dependent-sibling-width/theorem.md) extends the bounded log-log remainder to correlated and count-dependent families under a weighted pair moment, including some infinite offspring-variance laws.
