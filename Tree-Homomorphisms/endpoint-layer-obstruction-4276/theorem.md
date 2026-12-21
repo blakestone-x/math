@@ -1,0 +1,25 @@
+# Endpoint slope demanded by reflected path transport
+Dec 21, 2026. Sources: Behague–Crudele–Noel–Simbaqueba, Sidorenko-Type Inequalities for Pairs of Trees, https://arxiv.org/html/2305.16542v2 (§2 forest LP; Conjecture 8.1 asks a finite, not linear, threshold for paths of even vertex order); [4274 exact interlacing-CDF formulation](../interlacing-cdf-transport-4274/theorem.md); balanced-comb construction of 4268 as specified in 4274. Proof-first searches found the primary qualitative problem; no priority claim for the characterization or obstruction.
+
+Theorems. In an E-edge source tree H with bipartition U,W, let m=2r−1≥5 be target edge count and use the exact reflected CDF formulation of 4274 multiplied by m. A_u(j) is the scaled even-color CDF, B_w(j) the odd-color CDF, j=−1,…,r−1, with endpoints 0,m. Define boundary arrays a_u=A_u(0), b_w=B_w(0), c_u=m−A_u(r−2), d_w=m−B_w(r−2); use capital roman sums A=sum(deg·a), B=sum(deg·b), C=sum(deg·c), D0=sum(deg·d). Put f_u=a_u+c_u, f_w=b_w+d_w. Every reflected certificate satisfies
+  A+D0=2E, B+C=4E,
+  sum_v f_v≥m+3E, so sum_v (2−deg v)f_v≥2m.
+The first equality is mirrored loads at edges 0,m−1. The next pair 1,m−2 has mirrored load B−A+C−D0=2E. Colors 2,…,m−2 (m−3 colors) are invariant as a set under reflection, and their total aligned occupancy in scaled units is m(E+1)−sum f, at most E(m−3). Thus all displayed inequalities hold before imposing any affine or uniform-load restriction.
+
+Set L=max(max_u[A_u(1)−A_u(0)], max_w[B_w(r−2)−B_w(r−3)]). For every uw edge,
+ 0≤b_w−a_u≤A_u(1)−A_u(0)≤L,
+ 0≤c_u−d_w≤B_w(r−2)−B_w(r−3)≤L.
+These follow from adjacent CDF interlacing. Hence f≥0 and |f_u−f_w|≤L, because the two differences enter with opposite signs. Degree-weighted total of f is 6E. Along any path starting at x with at least R vertices, 6E≥sum of f over its first R vertices and f_y≥f_x−(R−1)L at those vertices. Thus f_x≤6E/R+(R−1)L. This is an explicit finite endpoint control for any source.
+
+For fixed positive p and even K, take h=floor(m/(4K)); source hub X has p shafts of length K(h+1) and adjacent hub Y; each shaft has a tooth leaf attached at depths K,2K,…,hK; Y has ph balancing leaves. Here E=1+pK(h+1)+2ph, and X and Y have degrees p+1 and ph+1. In the signed charge sum, pair each tooth leaf with its degree-three parent, and each balancing leaf against one of the −1 units of Y’s charge. Residual charges are +(each shaft terminal), +Y and (1−p)X; all other charges are zero. Leaf-parent pairs number 2ph and contribute at most L each. Since f_X≥0, omit its nonpositive residual. Paths from each terminal or from Y have ≥K(h+1)+1 vertices. For any 1≤R≤K(h+1)+1, necessarily
+ 2m ≤ 2phL+(p+1)[6E/R+(R−1)L].
+Consequently along any sequence of reflected feasible CDFs for these combs as m grows, liminf L≥4K/p: take R=floor(sqrt(m)) for all sufficiently large m, E=O_{p,K}(m), and rearrange the inequality to bound L below directly. In particular a global affine interpolation of A_u(j), B_w(j) between j=0 and j=r−2 has L≤m/(r−2)→2 and cannot certify these combs for all large m if p<2K (hence for 4268 parameters K>p). No conclusion on full CDF feasibility or nondomination.
+
+Exact compressed affine test, for any H and m≥5. Let q=r−2≥1, choose a,b,c,d∈[0,m] coordinatewise and set A_u(j)=a_u+j(m−c_u−a_u)/q, B_w(j)=b_w+j(m−d_w−b_w)/q for j=0,…,q. Take implicit boundary values 0 and m as above. Its criterion consists of:
+1. For each uw: 0≤b_w−a_u≤(m−c_u−a_u)/q, and 0≤c_u−d_w≤(m−d_w−b_w)/q.
+2. A+D0=2E and B+C=4E.
+3. Plain sum a+d≤2E, b+c≤2E, and a+b+c+d≥m+3E.
+For (1), same-index B−A is affine with endpoints given by the nonnegative differences; adjacent-index A(j)−B(j−1) is affine, with endpoints j=1,q corresponding to the two upper bounds. Both increments are nonnegative by (1), so CDFs are valid and span 0 to m. For q=1 both upper bounds express the same interlacing inequality. Odd-index edge sums are constant under mirrored pairings by affinity and (2); endpoint even sums equal 2E by (2). The remaining even sums, j∈[1,q], are independent of j after reflection and equal [(q−1)(A+D0)−(q+1)(B+C)+2mE]/q=2E as m=2q+3. Vertex endpoints pair to a+d, next-in pair to b+c, and each bulk pair has constant sum [m(E+1)−sum f]/q; this yields precisely (3). Thus (1)–(3) are equivalent to an affine reflected certificate. The endpoint charge argument applies to arbitrary CDFs without requiring this auxiliary test.
+
+Next approach: non-affine architectures should deliberately reserve asymmetric near-boundary increments exceeding 4K/p on these combs, rather than simply clipping a global affine optimizer. The obstruction only mandates a peak on two specified CDF increments; it does not preclude a fixed-width discrete endpoint repair plus a different interior profile or nonuniform aligned degree-load allocation. Numerical positive reflected certificates in 4274 are compatible with the bound.
+Independent internal verification reconstructed the weighted edge sums, checked the extremal layers including target order six, and replayed the signed-charge cancellation and exact limiting bound. No external peer review.
