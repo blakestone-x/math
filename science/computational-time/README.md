@@ -4,6 +4,12 @@ Can the minimum depth needed to reproduce independently testable records recover
 
 ## Current release · 20 December 2026
 
+**[Release 10](v10/README.md)** · [What a second frequency reveals](v10/Real-potentials.pdf) · [One tone and an unknown interior](v10/One-tone.pdf) · [Shape and noise](v10/Shape-and-noise.pdf) · [Review checkpoint](CHECKPOINT-2026-12-20-one-tone.md)
+
+[Two low frequencies](v10/acoustic.md) in one direction can detect a real acoustic contrast that averages to zero. The proposed proof gives a sharp worst-case power of the noise level. At [a single frequency](v10/radial.md) the whole far field can be extraordinarily small. [Two different unknown media](v10/rotation.md) can remain hard to distinguish on a band. A [separate proof](v10/one-tone.md) uses infinitely precise measurements of a single resonance along a designed sequence of wall movements to identify the interior. These research drafts await independent review.
+
+## Release 9 · 20 December 2026
+
 **[Release 9](v9/README.md)** · [One eigenvalue at every radius](v9/Inverse-spectrum.pdf) · [Selection speed](v9/Selection-speed.pdf) · [Hidden histories](v9/Hidden-histories.pdf) · [Review checkpoint](CHECKPOINT-2026-12-20-spectrum.md)
 
 The [candidate geometry theorem](v9/balls.md) separates a rotationally symmetric metric and a radial potential using two eigenvalue curves. For any fixed number of lowest modes, an explicit family agrees at every radius. The [inverse proof](v9/horn.md) characterizes which curves occur. A [separate spectral formula](v9/spectral.md) handles irregular tails in branching populations. See the [prior attribution](v9/literature.md) and [estimate correction](v9/previous-audit.md) for release 8. These drafts await external review. The physical question remains open.
