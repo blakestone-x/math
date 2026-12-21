@@ -1,0 +1,20 @@
+# All-rank zero forcing from Hamiltonian blocks of mixed parity
+
+**Theorem.** Partition the vertices of a finite simple graph into blocks of at least three vertices, each with a spanning cycle on its own vertices. In each odd block of order \(a=2r+1\), suppose there exists a set of \(r+1\) blue vertices each with at least two white neighbors within that block. This bonus hypothesis can be dropped in one block of largest order. Then the Boyer comparison holds at every rank, both ordinarily and with any one actor suppressed versus the path with an endpoint suppressed. In particular, the bonus holds in any odd block with internal minimum degree at least three, by taking the larger side of a maximum cut inside the block and downsampling to \(r+1\) vertices. No restriction on edges between blocks is imposed. More generally, one may first pair unreinforced odd blocks with distinct reinforced odd blocks of no greater size. Merge each pair with the same inequality below to create an even package. The stated criterion then applies to the remaining blocks and these packages, with any unpaired exceptional block required to be largest at that stage.
+
+Write \(c_a(x)\) for the independent-set polynomial of a cycle of order \(a\ge3\), extended by \(c_0=2,c_1=1,c_2=1+2x\). Every independent set stalls robustly on any host of that cycle: each blue vertex has at least two white cycle neighbors. The bonus in an odd block has size \(r+1\), larger than its cycle independence number \(r\), so represents a distinct additional robust stalled set. Products enumerate distinct robust stalled sets across the partition, valid in the full graph even when there are extra edges, since the required two white neighbors already lie within each block. These sets are proper because the block sets used are proper.
+
+For \(b\ge a\) the [cycle Lucas identity](../spanning-even-two-factor-4101/theorem.md) gives
+\[
+ c_a c_b=c_{a+b}+(-x)^a c_{b-a}.
+\]
+An even block \(a\) merges directly. When \(a=2r+1\) is odd, the bonus gives
+\[
+(c_a+x^{r+1})c_b \ \ge_{\mathrm{coeff}}\ c_{a+b}
+ \quad\text{since }c_b\ge_{\mathrm{coeff}} x^r c_{b-a}.
+\]
+For \(b-a\ge3\), insert \(a\) new vertices into an edge of a cycle of order \(b-a\) and add the \(r\) new vertices at internal positions \(2,4,\ldots,2r\). No added vertex neighbors either original endpoint; this injects every independent set after shifting size by \(r\). If \(b-a=0\), the coefficient \([x^r]c_a=a\ge2=c_0\); if \(b-a=1\) an independent \(r\)-set exists; if \(b-a=2\) an independent \(r\)-set exists and there are \(b\ge2\) independent sets of size \(r+1\), as needed for \(c_2\). All comparisons are coefficientwise rational integer identities. Merge from a block of largest order and then each smaller or equal block; the running total is never less than a new summand, and the first block need not supply any bonus. The final robust failure polynomial dominates \(c_n\), which in turn dominates the endpoint-suppressed-path failure coefficients \(\binom{n-k}{k}\) (independent cycle sets count \(n/(n-k)\binom{n-k}{k}\) below or at the midpoint). Thus both comparisons hold.
+
+For a concrete connected example, take a \(K_{4,4}\) and at least three disjoint odd \(K_5\) blocks. Add one edge from a single common vertex of \(K_{4,4}\) to each \(K_5\). The graph has minimum degree four, lacks a Hamiltonian path because deleting that vertex leaves at least four components, and has no spanning even cycle factor since every attachment is a bridge and each \(K_5\) has odd order. It is covered without reliance on a cubic-factor or girth restriction.
+
+The proof extends [the even-cycle merger](../spanning-even-two-factor-4101/theorem.md) and differs from the [signed length criteria for odd cycles](../odd-cycle-factor-comparison-4107/theorem.md): robust majority sets absorb each negative merger individually, without restrictions on the number or relative lengths of the odd pieces. The full minimum-degree-four and unrestricted Boyer problems remain open. Internal reconstruction and an exact replay of the local mergers checked the proof; no external peer review.

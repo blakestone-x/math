@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Planar heat transport with exact simultaneous spatial and temporal cutoffs](science/time-dependent-heat/audits/simultaneous-bandwidth-4227/theorem.md) reaches optimal order within a logarithm of the minimal peak speed. [Hamiltonian blocks of mixed parity](Zero-Forcing/odd-hamiltonian-blocks-4227/theorem.md) satisfy all Boyer coefficients under a local majority condition, even with arbitrary edges between blocks.
+
 [Moving-hole graph-burning quotas](Graph-Burning/moving-hole-additive-4226/theorem.md) now have an optimal per-bin additive rounding guarantee for arbitrary independent large counts, with a succinct algorithm. Exact feasibility without a margin remains open.
 
 [At minimum degree four](Zero-Forcing/minimum-degree-four-high-band-4225/theorem.md), the Boyer comparison now holds from 49.1% of graph order upward, and [small forcing separators](Zero-Forcing/minimum-degree-four-high-band-4225/separators.md) give all ranks for covered graphs. In the black-hole optics model, the [weak collisionless-matter construction passed a cold audit](science/black-hole-optics/kinetic-area-asymptotics-4225/theorem.md) and its horizon-area contrast has an exact large-shell exponential rate.
