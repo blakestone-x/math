@@ -4,6 +4,12 @@ Can the minimum depth needed to reproduce independently testable records recover
 
 ## Current release · 20 December 2026
 
+**[Release 9](v9/README.md)** · [One eigenvalue at every radius](v9/Inverse-spectrum.pdf) · [Selection speed](v9/Selection-speed.pdf) · [Hidden histories](v9/Hidden-histories.pdf) · [Review checkpoint](CHECKPOINT-2026-12-20-spectrum.md)
+
+The [candidate geometry theorem](v9/balls.md) separates a rotationally symmetric metric and a radial potential using two eigenvalue curves. For any fixed number of lowest modes, an explicit family agrees at every radius. The [inverse proof](v9/horn.md) characterizes which curves occur. A [separate spectral formula](v9/spectral.md) handles irregular tails in branching populations. See the [prior attribution](v9/literature.md) and [estimate correction](v9/previous-audit.md) for release 8. These drafts await external review. The physical question remains open.
+
+## Release 8 · 20 December 2026
+
 **[Release 8](v8/README.md)** · [Identical observations, different speed laws](v8/Hidden-families.pdf) · [Fluctuation laws](v8/Fluctuation-laws.pdf) · [Selection and noise](v8/Selection-and-noise.pdf) · [Review checkpoint](CHECKPOINT-2026-12-20-families.md)
 
 For any fixed observation ceiling, two populations can have [exactly the same retained histories](v8/indistinguishable.md) and the same mean offspring measure. Their proposed speed deficits can decay at different powers of log capacity. The [leading speed criterion](v8/leading.md) and [third-order criterion](v8/width.md) identify different thresholds in the distribution of family size. These are research drafts pending independent review.
