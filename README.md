@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Sharp second-order term for four-token domination](Token-Graph-Domination/four-token-sharp-correction-4257/theorem.md) gives a matching quadratic correction to the known Turán term, with linear error and stability for nearly optimal covers. It does not resolve the underlying Turán conjecture.
+
 [Sharp branching-selection width: the additive-family moment criterion](science/computational-time/audits/4255-additive-family-moment-classification/theorem.md) proves the full bounded-remainder iff for the stated unbounded light-tailed setting, without count or sibling independence or factorial moments.
 
 [One adjacent donor pair for Boyer factor mergers](Zero-Forcing/one-adjacent-pair-mergers-4254/theorem.md) sharply weakens the needed spoke structure. [Mixed-charge tree cohorts](Tree-Homomorphisms/mixed-charge-cohort-routing-4254/theorem.md) allow aggregate charge compensation and delimit an exact obstruction to the evenly negative packet method.
