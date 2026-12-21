@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Sharp branching width with dependent siblings](science/computational-time/audits/4246-dependent-sibling-width/theorem.md) extends the bounded log-log remainder to correlated and count-dependent families under a weighted pair moment, including some infinite offspring-variance laws.
+
 [Sharp forcing costs for full-order quasistatic Stokes heat transport](science/time-dependent-heat/audits/sharp-stokes-force-cost-4245/theorem.md) match the existing upward-force construction in peak and RMS order, without a wall-shear assumption in the lower bounds.
 
 [Upward-only Stokes force](science/time-dependent-heat/audits/upward-stokes-actuation-4244/theorem.md) attains the sharp force-free collar scale and log-free peak velocity with exact space and time bands and explicit force costs.
