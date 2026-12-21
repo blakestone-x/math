@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Sharp branching-selection width: the additive-family moment criterion](science/computational-time/audits/4255-additive-family-moment-classification/theorem.md) proves the full bounded-remainder iff for the stated unbounded light-tailed setting, without count or sibling independence or factorial moments.
+
 [One adjacent donor pair for Boyer factor mergers](Zero-Forcing/one-adjacent-pair-mergers-4254/theorem.md) sharply weakens the needed spoke structure. [Mixed-charge tree cohorts](Tree-Homomorphisms/mixed-charge-cohort-routing-4254/theorem.md) allow aggregate charge compensation and delimit an exact obstruction to the evenly negative packet method.
 
 [Sharp branching-width moment threshold](science/computational-time/audits/4253-unbounded-log-moment-necessity/theorem.md) proves necessity for unbounded light-tailed tilted jumps with a weighted family count, and gives an if-and-only-if classification in the matched conditional-intensity class.
