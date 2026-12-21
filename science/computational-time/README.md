@@ -4,6 +4,12 @@ Can the minimum depth needed to reproduce independently testable records recover
 
 ## Current release · 20 December 2026
 
+**[Release 7 and review guide](v7/README.md)** · [Branching speed, 22 pages](v7/Branching-speed.pdf) · [Ordered graphs, 42 pages](v7/Ordered-graphs.pdf) · [Further tests, 26 pages](v7/Further-tests.pdf) · [Conjectures through XII](v7/CONJECTURES.md) · [Checkpoint](CHECKPOINT-2026-12-20-speed.md)
+
+We propose a [third-order velocity estimate](v7/particles.md) for branching populations with selection, addressing the speed prediction of Brunet, Derrida, Mueller and Munier. A [separate graph argument](v7/graph.md) gives the coefficient predicted by Mallein and Ramassamy and a candidate proof of Stone IX. The [exact sibling coupling](v7/replicas.md) rules out a universal next width constant based only on the mean offspring measure. The [placement follow-up](v7/finite-placement.md) reproduces a substantial finite-size miss. All proofs await independent review.
+
+## Release 6 · 20 December 2026
+
 **[Release 6 and the publication assessment](v6/README.md)** · [Longest paths, 33 pages](v6/Longest-paths.pdf) · [Hidden depth, 30 pages](v6/Hidden-depth.pdf) · [Conjectures I–X](v6/CONJECTURES.md) · [Review checkpoint](CHECKPOINT-2026-12-20-review.md)
 
 The leading submission candidate addresses both regimes of [Foss et al., Conjecture 5.16](v6/rooted.md). A [Brownian excursion formula](v6/critical-window.md) predicts the critical distribution. The separate [placement extension](v6/layer.md) missed quantitative predictions on finite graphs, including the largest follow-up. See [the adverse results](v6/evidence.md).

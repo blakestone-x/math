@@ -1,5 +1,13 @@
 # Proof fleet scoreboard
 
+## [Third-order speed and finite deadlines · 20 December 2026](science/computational-time/CHECKPOINT-2026-12-20-speed.md)
+
+| Question | Candidate result | Status |
+|---|---|---|
+| Branching walk with selection | [Velocity prediction of Brunet, Derrida, Mueller and Munier](science/computational-time/v7/particles.md) for bounded families under the stated hypotheses. [Independent binary extension](science/computational-time/v7/tails.md) under exponential moments. | Internal proof review. Exact sibling duplication rules out a universal next constant from the mean family measure alone. |
+| Sparse ordered graph | [Third-order term predicted by Mallein and Ramassamy](science/computational-time/v7/graph.md), finite deadline cancellation and Stone IX in mean absolute error. | Candidate proof. No earlier critical distributional limit required. |
+| Placement and noise | [Finite placement misses reproduced](science/computational-time/v7/finite-placement.md), [Stone X at small budgets](science/computational-time/v7/support.md) and [qubit lower bound 2.0054616](science/computational-time/v7/quantum.md). | [Six diagnostics](science/computational-time/v7/verification.txt). General X and the exact qubit limit remain open. |
+
 ## [Sparse ordered graphs and hidden quantum depth · 20 December 2026](science/computational-time/CHECKPOINT-2026-12-20-review.md)
 
 | Question | Candidate result | Status |
