@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Can unsteady planar stirring match 3D at large gradient budget $P$? | [Moving squares](science/time-dependent-heat/moving-squares.pdf) and [switching rolls](science/time-dependent-heat/switching.md) give order $P^{1/3}$. | Two proposed arguments for PC-4395. Independent review pending. |
 | What resolution is needed? | [Temporal threshold](science/time-dependent-heat/time-scales.pdf) of order $P^{2/3}$ and a [horizontal band law](science/time-dependent-heat/horizontal-bands.md) giving $P^{3/11}$ for one optimally chosen wavelength. | Smooth periodic lower examples. Temporal necessity concerns periodic flows. |
-| What can drive the flow? | [Distributed forcing and work estimates](science/time-dependent-heat/forcing.md). | Matching force bounds require spatially constant pressure. |
+| Can localized forces drive the flow? | [Upward forcing on stationary stripes](science/time-dependent-heat/pressure-and-actuators.pdf) with matching force orders under a wall-shear condition and variable pressure. [Matched-power test](science/time-dependent-heat/PRESSURE-2026-12-20.md). | Proposed theorem allows arbitrarily fine spacing. Numerical check uses a steady roll. |
 
 ## [Hidden family sizes and speed laws · 20 December 2026](science/computational-time/CHECKPOINT-2026-12-20-families.md)
 
