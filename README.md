@@ -2,6 +2,8 @@
 
 ## Start here: strongest results
 
+[Three outside attachments already witness the revised ST obstruction](ST-Longest-Path/three-attachment-obstruction-4231/theorem.md), extending the planar proof to some nonplanar graphs. [Two-cycle factors in minimum-degree-three graphs](Zero-Forcing/two-cycle-external-witnesses-4231/theorem.md) give all Boyer ranks, including arbitrary single-actor suppression and disparate odd cycles.
+
 [The third-order branching-selection speed proof](science/computational-time/audits/4230-third-order-width/theorem.md) passed two independent internal audits in the stated bounded-jump model. The correction is stable for finite third logarithmic offspring moments; a heavier family tail changes it even when the mean offspring measure is identical.
 
 [Moving-hole quota allocations](Graph-Burning/exact-one-coordinate-holes-4229/theorem.md) are now exact for independently chosen counts when hole positions and target masses share one affine coordinate, including close-to-saturated lower demands. [Neutral terminal bundles](Tree-Homomorphisms/neutral-reach-thirteen-4229/theorem.md) satisfy the tree–path homomorphism comparison with substantially shorter reach and smaller source size than before.
