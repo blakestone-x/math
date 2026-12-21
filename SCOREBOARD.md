@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+[Inverse spectral geometry · 20 December 2026](science/computational-time/CHECKPOINT-2026-12-20-spectrum.md) · Joint reconstruction and a fixed-mode obstruction. Independent review pending.
+
 ## [Hidden family sizes and speed laws · 20 December 2026](science/computational-time/CHECKPOINT-2026-12-20-families.md)
 
 | Question | Finding | Status |

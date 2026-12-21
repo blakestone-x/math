@@ -158,6 +158,8 @@ Selected results, ranked by mathematical significance and how much of the stated
 
 ## Research archive by date
 
+[Two eigenvalue curves and the limits of low-mode data](science/computational-time/v9/README.md) · 20 December 2026 · Proposed proofs, counterexamples and seven diagnostics.
+
 - [Identical observations, different speed laws](science/computational-time/v8/Hidden-families.pdf) · 20 December 2026. For any fixed observation ceiling two branching populations can have identical retained histories and the same mean family measure. The [proposed classification](science/computational-time/v8/README.md) predicts different slowdown exponents, an inverse-square transition and a sharp third-moment criterion for the logarithmic width correction. [Review checkpoint and limitations](science/computational-time/CHECKPOINT-2026-12-20-families.md). Independent validation pending.
 
 ### 20 December 2026 · [What light cannot tell us about a black hole](science/black-hole-optics/README.md)
