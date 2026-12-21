@@ -14,7 +14,7 @@ The explicit pair on pages 4–5 has a millionfold horizon area ratio. Maxwell's
 | How can the electromagnetic response be identical? | [Conformal invariance, Einstein equations and the shell](v1/source/construction.tex) |
 | Can the two shells obey the same matter equations? | [Weak Einstein–Vlasov construction](v1/source/kinetic.tex) and [explicit constants](v1/source/kinetic_constants.tex). Some particles occupy exactly circular orbits. |
 | What could recover the geometry? | [Threshold argument](v1/source/sequence.tex) and [reconstruction](v1/source/consequences.tex). Exact transmission probabilities of one Maxwell and one scalar mode along sequences approaching zero suffice with a regular nondegenerate horizon and an exact Schwarzschild far region. |
-| Can actual finite measurements do this? | [Finite data and finite precision](v1/source/finite.tex). The proof of uniqueness assumes exact infinite data. |
+| Can actual finite measurements do this? | [Finite data and finite precision](v1/source/finite.tex). The [finite-jet and weighted-measurement extension](frequency-jets-4220/theorem.md) keeps finitely many such observations exactly constant across a local interval of areas; it does not give arbitrary contrast for exact matched readings. |
 
 ## Scope and status
 
