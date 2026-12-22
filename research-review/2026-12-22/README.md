@@ -6,6 +6,12 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**Sharp logarithmic minimum threshold:** [Rank-BBM weak effective grids: γ>2 sufficient, γ∈(1,2] counterexamples including the endpoint](../../science/computational-time/manuscripts/General-Rank-BBM-Logarithmic-Weak-Grid-Sharp-Threshold-2038/README.md). Explicit microscopic divergence despite finite continuous deterministic edge and strictly positive lower rate b≥x; sharp universal guarantee, not failure of every model.
+
+**Exact toric index threshold windows:** [Joint independent Poisson sparse/dense transitions in every norm and sequential scaled law](../../Algebraic-Geometry/Toric-sparse-dense-index-thresholds-2037/README.md). Refines prior existence/smoothness results, including fixed-index asymptotics and exponential–beta product limit.
+
+**Matrix inertia Mahler closure:** [Arbitrary unconditional block compositions preserve sharp matrix and volume inequalities with kernel rigidity](../../Convex-Geometry/Matrix-Inertia-Mahler-Unconditional-Block-Composition-2036/README.md). Factors must satisfy the stated inequalities; recursively broad class, not full conjecture; separate reflection result conditional.
+
 **Expanded toric surface solutions:** [Tien Questions 7.1 (elementary-proof part), 7.2 and 7.3: all-norm random index laws and exact deterministic defect classification](../../Algebraic-Geometry/Tien-random-toric-index-law-convex-balance-complete-2033/README.md). Elementary full fixed-window universality, exact geometric mixture, exact finite strip criterion, and eventual equality for all fixed norms. True optimal error order and higher-dimensional analogue remain open.
 
 **Continuous free boundaries and logarithmic rank killing:** [General edge continuity and microscopic-minimum convergence](../../science/computational-time/manuscripts/General-Rank-BBM-Logarithmic-Killing-Edge-2032/README.md), including fixed-pop bottom-grid lower bound with γ>1. No stationary uniqueness claim.
@@ -144,6 +150,7 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 38. [All-tree degree-local stability and normalized Minkowski obstruction](../../Random-Completion/degree-local-and-Minkowski-obstruction-1530/README.md), independent finite local result, not additive counterexample.
 
 Additional audited results will be added in subsequent batches.
+
 
 
 
