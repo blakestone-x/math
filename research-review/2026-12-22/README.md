@@ -6,6 +6,8 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**Complete finite double-star theorem:** [Exact random completion for every double-star, all host graphons and completion probabilities](../../Random-Completion/double-stars-full-finite-all-probabilities-2003/README.md). Strict equality classification; analytic all n≥30 and exact finite certificate n2..29. This closes the entire double-star family of the ZWW conjecture, not arbitrary finite trees.
+
 **Complete growing multipartite threshold:** [Random Cayley sum graphs: all balanced growing complete multipartite graphs](../../Random-Cayley-Sum-Graphs/growing-balanced-multipartite-threshold-1957/README.md), uniform k≥3,t≥1 with kt=o(log n), threshold p=n^{-2/((k−1)t)}. Extends the clique/biclique approach via a palette-compression bound.
 
 **Carry-slot conjecture refuted:** [Marashdeh Conjecture 6.1 infinite counterexample family and sharp upper-half factor-two repair](../../Numerical-Semigroups/Marashdeh-carry-slot-conjecture-counterexample-1957/README.md). Disproves the proposed carry-slot inequality, not Wilf’s conjecture or Conjecture 6.2.
