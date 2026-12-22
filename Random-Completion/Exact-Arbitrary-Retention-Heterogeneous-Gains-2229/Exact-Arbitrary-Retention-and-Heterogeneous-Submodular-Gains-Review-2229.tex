@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\title{Exact random-retention gains for submodular functions:\\
+laminar minorants, arbitrary laws, and heterogeneous independent deletion}
+\author{Blake Stone}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the sharp additive power-transform gain under arbitrary random retention for normalized monotone submodular functions with equal positive singleton values. The extremal problem reduces exactly to ordinary partition rank functions, and for independent but unequal deletion probabilities the maximization reduces further to only $m$ univariate polynomials on an $m$-element ground set, as it also does for exchangeable dependent retention. At each block count an optimal partition has a single merged block of the most likely retained elements, leaving the other elements as singletons. We give equality criteria under full-support retention, solve the heterogeneous first-order endpoint explicitly, and provide a substantially shorter proof of the uniform independent scalar extremum. The method combines Suciu's known normal-polymatroid minorant with a classical uncrossing argument and a level-set decomposition of laminar coverage. Explicit examples show why the scalar extremum fails for unequal independent deletion and even exchangeable correlated retention.
+\end{abstract}
+
+\section{The partition extremal theorem}
+Let $E$ have $m\ge2$ elements. A function $f:2^E\to\mathbb R_{\ge0}$ is normalized monotone submodular if $f(\varnothing)=0$, $f(H)\le f(J)$ for $H\subseteq J$, and
+\[
+ f(A)+f(B)\ge f(A\cap B)+f(A\cup B).
+\]
+Throughout suppose $f(\{e\})=d>0$ for every $e\in E$. Let $\mu$ be any probability distribution on $2^E$; write $H\sim\mu$. For $0\le x\le1$, with $0^0=1$, define
+\[
+ \mathcal G_\mu(f,x)=\E_\mu x^{f(H)}-x^{f(E)}.
+\]
+For a partition $\pi$ of $E$ into nonempty blocks, let $r_\pi(H)=|\{B\in\pi:B\cap H\ne\varnothing\}|$, the rank of its capacity-one partition matroid. Then $r_\pi(E)=|\pi|$.
+\begin{theorem}\label{main}
+For every probability law $\mu$ and every $d>0$,
+\[
+ \max_{\substack{f\ {\rm normalized,\ monotone,\ submodular}\\ f(\{e\})=d,\ 0\le x\le1}}\mathcal G_\mu(f,x)
+ =
+ M_\mu:=\max_{\pi\ {\rm partition\ of}\ E}\ \max_{0\le u\le1}
+ \left(\E_\mu u^{r_\pi(H)}-u^{|\pi|}\right).
+\]
+If $\mu$ has full support on $2^E$, equality holds precisely when $f=d\,r_\pi$ and $u=x^d$ for a pair $(\pi,u)$ maximizing the right-hand side. In that case every maximizing base is interior.
+\end{theorem}
+
+\section{Proof by laminar minorants}
+A weighted coverage function has the form
+\[
+ g(H)=\sum_{\varnothing\ne B\subseteq E} a_B\,1_{\{B\cap H\ne\varnothing\}},\qquad a_B\ge0 .
+\]
+This is a normal polymatroid in the terminology of Suciu. The following result is exactly Suciu \cite[Lemma 6.8 and Appendix E]{Suciu}, also stated in Hannula \cite[Section 4.4]{Hannula}. We reproduce its proof in interval representation for self-containment, not as a new minorant lemma.
+\begin{lemma}\label{minor}
+For any normalized monotone submodular $f$, allowing unequal singleton values, there is a coverage function $g\le f$ with $g(E)=f(E)$ and $g(\{e\})=f(\{e\})$ for every $e$.
+\end{lemma}
+\begin{proof}
+Induct on $|E|$, starting with the empty ground set. Choose a pivot $e$ and contract it: $f_e(H)=f(H+e)-f(\{e\})$ for $H\subseteq E\setminus\{e\}$. Contraction preserves the three properties. By induction represent its coverage minorant using sets $A'_j$ whose union measures give that minorant, where each singleton measure and the total union measure agree with $f_e$.
+
+Add a disjoint interval $I$ of length $f(\{e\})$ and take $A_e=I$. For $j\ne e$ append to $A'_j$ an initial interval of $I$ of length
+\[
+ \ell_j=f(\{j\})-f_e(\{j\})=f(\{e\})+f(\{j\})-f(\{e,j\})\in[0,f(\{e\})],
+\]
+using monotonicity and submodularity. All singleton and total union measures are correct. If $e\in H$, its union measure is at most $f(\{e\})+f_e(H\setminus\{e\})=f(H)$. Otherwise, for $\varnothing\ne H\subseteq E\setminus\{e\}$, the nested interval union has length $\max_{j\in H}\ell_j$. Diminishing returns gives
+\[
+ \ell_j=f(\{e\})-[f(\{e,j\})-f(\{j\})]
+ \le f(\{e\})-[f(H+e)-f(H)].
+\]
+Add the outside measure, at most $f_e(H)$, to obtain a union measure at most $f(H)$. The empty case is immediate. The finitely many membership patterns of the sets give the required coverage weights.
+\end{proof}
+
+\begin{lemma}[Laminar coverage minorant]\label{lam}
+Every weighted coverage function $g$ has a weighted coverage minorant $h\le g$ with the same singleton values and full-set value, whose positive supports form a laminar family (each pair is disjoint or nested).
+\end{lemma}
+\begin{proof}
+Among coverage functions $h$ satisfying these finite linear constraints, choose weights $b_B$ maximizing $\sum_B b_B|B|^2$. The feasible set is nonempty (take $g$) and compact: nonnegative weights sum to the fixed $g(E)$. Hence a maximizer exists.
+
+Suppose intersecting incomparable positive supports $A,B$ occur. Let $\varepsilon=\min(b_A,b_B)>0$; decrease both weights by $\varepsilon$ and increase the weights on $A\cap B$ and $A\cup B$ by $\varepsilon$. Both new supports are nonempty. Singleton values and the total weight are unchanged. For every $H$, the hit indicator $j_H(S)=1_{\{H\cap S\ne\varnothing\}}$ is submodular as a function of $S$, so
+\[
+ j_H(A\cap B)+j_H(A\cup B)\le j_H(A)+j_H(B).
+\]
+Thus the uncrossed function remains a minorant of $g$. But the objective increases by
+\[
+ \varepsilon\big(|A\cap B|^2+|A\cup B|^2-|A|^2-|B|^2\big)
+ =2\varepsilon|A\setminus B|\,|B\setminus A|>0,
+\]
+a contradiction. No intersecting incomparable positive supports remain.
+\end{proof}
+
+\begin{lemma}[Partition levels]\label{levels}
+A laminar coverage function $h$ with common singleton $d>0$ has a representation
+\[
+ h(H)=\sum_j \alpha_j r_{\pi_j}(H),\qquad
+ \alpha_j>0,\quad \sum_j\alpha_j=d ,
+\]
+by finitely many partitions $\pi_j$ of $E$.
+\end{lemma}
+\begin{proof}
+For each positive support $B$ assign the half-open interval
+\[
+ I_B=\left[\sum_{A\supsetneq B}b_A,\ \sum_{A\supseteq B}b_A\right)
+\]
+using only positive supports. Its length is $b_B$. The supports containing a fixed element $e$ form a chain; the strict supersets of each member also contain $e$. Thus these intervals concatenate, in decreasing set order, to $[0,d)$ because their lengths sum to $h(\{e\})=d$. At every height $t\in[0,d)$, the supports whose intervals contain $t$ are disjoint: overlapping supports would be nested, whose intervals do not overlap. Every $e$ belongs to exactly one of them, so they form a partition $\pi(t)$. Integrating its rank,
+\[
+ \int_0^d r_{\pi(t)}(H)\,dt
+ =\sum_B b_B\,1_{\{B\cap H\ne\varnothing\}}=h(H).
+\]
+The partition is constant between finitely many interval endpoints. Combining equal partitions gives the stated representation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Use Lemmas \ref{minor}--\ref{levels} successively to obtain $h\le g\le f$ with the same full and singleton values and a partition-level representation. Set $C=f(E)=h(E)=\sum_j\alpha_j k_j$ with $k_j=|\pi_j|\ge1$. If $x\in(0,1)$, put $P=x^C$ and $\theta_j=\alpha_j k_j/C$, so $\theta_j>0$ and $\sum_j\theta_j=1$. At every $H$,
+\[
+ \frac{h(H)}C=\sum_j\theta_j \frac{r_{\pi_j}(H)}{k_j}.
+\]
+Convexity of $s\mapsto P^s$ and $h\le f$ give
+\begin{equation}\label{blend}
+ x^{f(H)}\le x^{h(H)}
+ \le \sum_j\theta_j (P^{1/k_j})^{r_{\pi_j}(H)} .
+\end{equation}
+At $H=E$ both sides equal $P$. Taking expectations and subtracting $P$ shows $\mathcal G_\mu(f,x)\le M_\mu$. At $x=0$ the gain is $\mu(\varnothing)$ by positive singleton values and monotonicity, and at $x=1$ it is zero, both bounded by $M_\mu$. Conversely choose a maximizing partition and base $u$ (finitely many partitions and continuous functions), take $f=d\,r_\pi$ and $x=u^{1/d}$, and attain $M_\mu$.
+
+If $\mu$ has full support, the all-singleton partition attains a value strictly greater than $\mu(\varnothing)$ at some sufficiently small $u>0$: its positive linear coefficient $\sum_{|H|=1}\mu(H)$ dominates the subtraction $u^m$. Therefore any maximizing $x$ is interior. Every inequality in the expectation of \eqref{blend} is tight, so strict decrease of $x^s$ forces $f(H)=h(H)$ for every $H$. Strict convexity of $P^s$ forces all normalized rank vectors $r_{\pi_j}(H)/k_j$ with positive $\theta_j$ to agree for every $H$. At singletons these values are $1/k_j$, so all block counts coincide; at pairs the ranks distinguish whether the two elements share a block, so all partitions coincide. Hence $f=h=d\,r_\pi$, and its base $x^d$ must maximize the partition expression. Conversely every such pair is an extremizer.
+\end{proof}
+
+This proof uses standard uncrossing (see, e.g., Hirai \cite{Hirai}) and known coverage minorants. The new extremal consequence is the reduction to ordinary partitions with sharp equality, not a claim that uncrossing itself is new.
+
+\section{Independent heterogeneous deletion: only $m$ polynomials}
+Suppose elements are deleted independently with probabilities $p_i\in[0,1]$, and label them so $p_1\ge p_2\ge\cdots\ge p_m$. For $1\le k\le m$ define the tail product $P_k=\prod_{i=k}^m p_i$ and
+\[
+ G_k(u)=\left(\prod_{i=1}^{k-1}[p_i+(1-p_i)u]\right)
+ [P_k+(1-P_k)u]-u^k,\qquad 0\le u\le1.
+\]
+An empty product is one.
+
+\begin{theorem}\label{hetero}
+The sharp universal gain is $\max_{1\le k\le m}\max_{0\le u\le1}G_k(u)$. If all $p_i\in(0,1)$, equality for $f,x$ holds precisely when $f=d\,r_\pi$, where $\pi$ has $k-1$ singleton blocks on a choice of the $k-1$ largest deletion probabilities (ties allowed), and one block of all remaining elements, and $(k,x^d)$ maximizes the displayed expression.
+\end{theorem}
+\begin{proof}
+For a partition $\pi$ of $k$ blocks, the block hit indicators are independent, with absence probability $\prod_{i\in B}p_i$. Its gain is
+\[
+ \prod_{B\in\pi}\left[u+(1-u)\prod_{i\in B}p_i\right]-u^k.
+\]
+First take $0<p_i<1$ and $0<u<1$. Set $w_i=-\log p_i$, so $0<w_1\le\cdots\le w_m$, and block sums $s_B=\sum_{i\in B}w_i$. The sum of the $j$ smallest block sums is at least $\sum_{i=1}^j w_i$ for $j\le k-1$: their disjoint blocks contain at least $j$ elements, all weights positive. The vector
+\[
+ (w_1,\ldots,w_{k-1},\ \sum_{i=k}^m w_i)
+\]
+is in nondecreasing order, has the same total, and achieves all these smallest-prefix lower bounds. Equivalently its decreasing rearrangement majorizes the block-sum vector of every $k$-block partition. The function
+\[
+ \phi(s)=\log(u+(1-u)e^{-s}),\qquad
+ \phi''(s)=\frac{u(1-u)e^{-s}}{(u+(1-u)e^{-s})^2}>0
+\]
+is strictly convex. Karamata's inequality gives maximum product at the displayed vector, realized by the specified singleton-tail partition. Equality is possible only for the same multiset of block sums. When $k\ge2$, equality of the smallest $k-1$ sum with $\sum_{i=1}^{k-1}w_i$ and positivity of all $w_i$ force those $k-1$ blocks to contain exactly $k-1$ elements, hence be singleton blocks of the smallest weights, up to ties. The $k=1$ case has only one partition.
+
+The comparison at $u=0,1$ follows by continuity; the same holds when some $p_i$ equal zero or one, by approximation within the ordered probability list. Theorem \ref{main} now proves the formula. For interior $p_i$ the law has full support, so all extremizers are interior partition ranks and the strict equality statement for the fixed block count applies. This proves the characterization.
+\end{proof}
+
+For rational input probabilities these are polynomials of degree at most $m$ with rational coefficients. Exact algebraic maximization is reduced to their endpoints and real derivative roots in $(0,1)$ (an identically constant polynomial needs just one point). Thus the formula is finite and exact without enumerating exponentially many partitions.
+
+\section{A short proof of the uniform scalar extremum}
+When all $p_i=p\in(0,1)$, $q=1-p$, the previous polynomials are
+\[
+ G_k(u)=(p+qu)^{k-1}[p^s+(1-p^s)u]-u^k,\qquad s=m-k+1 .
+\]
+We show every $k<m$ has strictly smaller maximum than
+\[
+ \Lambda_m(p)=\max_{0\le u\le1}[(p+qu)^m-u^m]=\max G_m .
+\]
+This supplies a shorter independent proof of the uniform sharp gain theorem obtained earlier in \cite{earlier} via weighted-support splitting.
+For $k=1$, $G_1=p^m(1-u)$, and $\Lambda_m(p)>p^m$ because the scalar polynomial has positive derivative at $u=0$. For $2\le k<m$, if the maximum is at a boundary, its value is $p^m$ or zero and already strict. Otherwise let $u$ be an interior maximizer of $G_k$. Write
+\[
+ A=(p+qu)^{k-1}[p^s+(1-p^s)u],\quad z=u^k/A,\quad
+ v=u/(p+qu),
+\]
+\[
+ r_0=qv,\qquad r_s=\frac{(1-p^s)u}{p^s+(1-p^s)u}.
+\]
+Interior stationarity gives $kz=(k-1)r_0+r_s$. Splitting a singleton off the tail block, i.e. replacing $G_k$ by $G_{k+1}$ at the same $u$, changes the gain by
+\[
+ A(1-u)(z-b),\qquad b=\frac{q(1-p^{s-1})u}{p^s+(1-p^s)u}<q r_s.
+\]
+If this change were nonpositive then $z\le b<q r_s\le q$, and stationarity would give
+\[
+ (k-1)(1-r_0/z)>p/q.
+\]
+On the other hand $z\le v^{k-1}$ since $u/[p^s+(1-p^s)u]\le1$. Thus
+\[
+ r_0/z=qv/z\ge q z^{1/(k-1)-1}\ge q^{1/(k-1)}
+\]
+using $z\le q$ and nonpositive exponent. Consequently the left side of the preceding strict inequality is at most $(k-1)(1-q^{1/(k-1)})\le-\log q<p/q$, contradiction. Hence an interior maximizer of $G_k$ strictly improves upon passing to $G_{k+1}$. Descending induction from $k=m$ completes the proof. Theorem \ref{hetero} and full-support equality in Theorem \ref{main} now show the unique shape of an extremizing submodular function is modular $f(H)=d|H|$. Differentiating $G_m$ gives the unique optimizing density
+\[
+ u=\frac{p q^{1/(m-1)}}{1-q^{m/(m-1)}}\in(0,1).
+\]
+
+\section{Exchangeable dependent retention: another $m$-polynomial formula}
+Suppose $\mu$ is exchangeable, i.e., invariant under permutations of $E$, without independence. Define
+\[
+ A_s=\Pr(\text{a specified }s\text{-element set is entirely absent}),\qquad 0\le s\le m.
+\]
+These probabilities are well-defined and discretely convex: $A_s-A_{s+1}$ is the probability of absence of $s$ specified elements and retention of an extra specified element. Under exchangeability, the probability for $s+1$ absent elements and a retained element is obtained by imposing one more absence condition on the same event. Hence $A_s-A_{s+1}\ge A_{s+1}-A_{s+2}$.
+
+For a partition of $k$ blocks of sizes $b_1,\ldots,b_k$, expanding $u^{r_\pi(H)}$ as a product of $u+(1-u)$ times the block absence indicator gives the exact formula
+\[
+ \E_\mu u^{r_\pi(H)}
+ =\sum_{I\subseteq[k]}u^{k-|I|}(1-u)^{|I|}A_{\sum_{i\in I}b_i}.
+\]
+Transfer one element from a block of size $b_j\ge2$ to a block of size $b_i\ge b_j$. Terms indexed by $I$ containing both or neither of $i,j$ are unchanged. Pair the remaining terms indexed by $S\cup\{i\}$ and $S\cup\{j\}$ with $S\subseteq[k]\setminus\{i,j\}$. They have the same nonnegative coefficient. If $t=\sum_{\ell\in S}b_\ell$, their probability sum changes from $A_{t+b_i}+A_{t+b_j}$ to $A_{t+b_i+1}+A_{t+b_j-1}$, which is no smaller by discrete convexity. Repeated transfers from smaller nonsingleton blocks to a largest block yield sizes $(m-k+1,1,\ldots,1)$, so these maximize for each fixed block count and base.
+\begin{corollary}\label{exchange}
+For exchangeable retention, the exact universal gain is the maximum over $1\le k\le m$ and $0\le u\le1$ of
+\[
+ \sum_{j=0}^{k-1}\binom{k-1}{j}u^{k-1-j}(1-u)^j
+ [uA_j+(1-u)A_{m-k+1+j}]-u^k .
+\]
+An extremizing function can always be chosen as a scaled partition rank with one tail block and all other blocks singleton.
+\end{corollary}
+For arbitrary exchangeable laws we do not require that all maximizing block-size vectors have this shape: the transfer inequalities may be non-strict. Under full support, Theorem \ref{main} still forces every extremizing function to be a partition rank.
+
+\section{Exact heterogeneous endpoint}
+A one-sided retention family $\mu_\varepsilon$ is assumed to satisfy, for each $i$,
+\[
+ \mu_\varepsilon(E\setminus\{i\})=\varepsilon a_i+o(\varepsilon),
+ \qquad
+ \sum_{|E\setminus H|\ge2}\mu_\varepsilon(H)=o(\varepsilon),
+ \qquad a_i\ge0 .
+\]
+This includes independent deletion $p_i=\varepsilon a_i+o(\varepsilon)$. Sort the rates $a_1\ge\cdots\ge a_m$. At fixed $f,x$ the normalized endpoint equals
+\[
+ D(f,x)=\lim_{\varepsilon\downarrow0}\mathcal G_{\mu_\varepsilon}(f,x)/\varepsilon
+ =\sum_{i=1}^m a_i\big(x^{f(E\setminus\{i\})}-x^{f(E)}\big).
+\]
+\begin{theorem}\label{endpoint}
+The exact maximum of $D(f,x)$ over the admissible functions and bases is
+\[
+ \max\left(\left\{\frac{\sum_{i=1}^{k-1}a_i}{k}
+       \left(1-\frac1k\right)^{k-1}:2\le k<m\right\}
+       \cup\left\{\frac{\sum_{i=1}^m a_i}{m}
+       \left(1-\frac1m\right)^{m-1}\right\}\right).
+\]
+The first set is empty when $m=2$. Each candidate is attained by the corresponding singleton-tail partition or the all-singleton partition at $x^d=1-1/k$. If all $a_i>0$, every maximizer is one of these partition ranks, allowing ties in rates and in the displayed maxima.
+\end{theorem}
+\begin{proof}
+Use the same pointwise blend \eqref{blend} on each $H=E\setminus\{i\}$; it bounds $D(f,x)$ by a convex combination of corresponding partition endpoint values. Boundary $x=0,1$ gives zero since $m\ge2$. Deleting one element from a partition rank of $k$ blocks lowers its rank exactly when that element is in a singleton block. Thus writing $S_\pi$ for its singleton elements, the endpoint is
+\[
+ \Big(\sum_{i\in S_\pi}a_i\Big)(1-u)u^{k-1}.
+\]
+The $k=1$ case is zero. At fixed $k\ge2$ the optimum base is $u=1-1/k$ when the singleton rate sum is positive. For $k<m$ there are at most $k-1$ singleton blocks; the largest available rate sum is achieved by taking the $k-1$ largest rates as singleton blocks and all remaining elements in one block. For $k=m$ all elements are singleton. This proves the maximum formula and attainment.
+
+Suppose all rates positive and $D(f,x)$ attains the maximum, which is positive because the all-singleton candidate is positive. Thus $x$ is interior. All normalized partition terms in \eqref{blend} must attain the endpoint maximum, and strict convexity forces them to have identical normalized rank at every $E\setminus\{i\}$ since each $a_i>0$. Each maximizing partition with $k<m$ must have exactly $k-1$ singleton elements of greatest rates: fewer gives a strictly smaller rate sum. For $k=m$ it has all singleton elements. Distinct such maximizing partitions differ in singleton set or block count, and hence in some normalized co-singleton rank (equal to $1-1/k$ on singleton elements and one otherwise). They therefore cannot occur together in the blend. It follows that the laminar minorant is $h=d\,r_\pi$ for one maximizing partition, and strict decrease of $x^s$ forces $f(E\setminus\{i\})=h(E\setminus\{i\})$ for each $i$.
+
+For every singleton element $i$ of $\pi$, the full-set marginal of $f$ is then $d$. Diminishing returns and the singleton value $d$ force its marginal to be $d$ at every subset not containing it. Thus all singleton blocks are modular independent of the remaining elements. If $\pi$ has a nonsingleton tail block $T$, its full value after removal of those singletons is $f(T)=d$; by monotonicity and equal singleton values its value on every nonempty subset of $T$ is exactly $d$. If there is no tail, all elements are modular independent. In both cases $f=d\,r_\pi$, completing the equality proof.
+\end{proof}
+For $a_i=1$, all $k<m$ candidates are at most $(1-1/k)^k<e^{-1}$, while the all-singleton value $(1-1/m)^{m-1}>e^{-1}$. This recovers the strict uniform endpoint and its unique modular shape.
+
+\section{Exact counterexamples to broader scalar claims}
+The independent equal-$p$ conclusion cannot simply be extended to unequal $p_i$. For $m=3$, let $p_1=0.9$, $p_2=p_3=0.1$. The partition $\{\{1\},\{2,3\}\}$ at $u=1/2$ gives gain
+\[
+ (0.9+0.1/2)(0.01+0.99/2)-1/4=0.22975.
+\]
+The modular polynomial is $0.009+0.163u+0.747u^2-0.919u^3$. Its derivative has exactly one positive zero, between $0.634$ and $0.635$ by direct substitution; on this interval its value is bounded above by $0.009+0.163(0.635)+0.747(0.635)^2-0.919(0.634)^3<0.2$. The boundary values are $0.009,0$. Hence the modular maximum is strictly smaller. All three deletion probabilities are interior.
+
+Even exchangeability of a correlated law does not imply scalar optimality. A small example has $m=3$, with $H=\varnothing$ with probability $9/10$ and otherwise a uniformly random two-element set. The modular maximum is that of $9/10+u^2/10-u^3$, exactly $9/10+1/6750$ at $u=1/15$. The partition $\{\{1,2\},\{3\}\}$ has gain $9/10+u/30-14u^2/15$, whose maximum is $9/10+1/3360$ at $u=1/56$, strictly greater. For another example, let $m=4$ and let $H=\varnothing$ with probability $0.999$ and otherwise a uniformly random two-element set. The partition $\{\{1,2\},\{3\},\{4\}\}$ has gain
+\[
+ 0.999+0.001(u+5u^2)/6-u^3,
+\]
+which at $u=0.007$ is exactly $0.9990008645$. The modular maximum is that of $0.999+0.001u^2-u^4$, exactly $0.99900025$, attained when $u^2=0.0005$. Thus independence in the uniform scalar result is substantive.
+
+\section{Scope and prior art}
+The general theorem applies directly to log-supermodular edge-subset homomorphism densities: if positive edge-factor products give $t(H)$ with common positive singleton density less than one, $f(H)=-\log t(H)$ is normalized monotone submodular and the gain at $x=e^{-1}$ is precisely $\E_\mu t(H)-t(E)$. This recovers the earlier random-completion applications to FKG kernels and other sufficient host classes, and yields a sharp universal upper bound for heterogeneous or correlated edge deletion in this log-supermodular setting. It does not assert that every graphon has this property, nor resolve the unrestricted finite-tree random-completion conjecture of Zhao--Wang--Zhou \cite{ZWW}.
+
+The normal-polymatroid minorant, uncrossing and convex majorization are established tools, explicitly credited here. Our earlier uniform theorem \cite{earlier} used a longer splitting and weighted-induction proof; the new laminar reduction supplies an independent simpler route and fully generalizes its extremal law. A targeted literature search on December 22, 2026 for coverage-function laminarization, partition extremizers and power-transform random-retention gains located the cited normal-polymatroid and uncrossing works but no matching extremal theorem. Priority of the gain application remains provisional pending independent literature review and peer review.
+\begin{thebibliography}{9}
+\bibitem{Suciu} D. Suciu, \emph{Applications of information inequalities to database theory problems}, arXiv:2304.11996, Lemma 6.8 and Appendix E.
+\bibitem{Hannula} M. Hannula, \emph{Information inequality problem over set functions}, ICDT 2024, LIPIcs 290, 19:1--19:20, Section 4.4.
+\bibitem{Hirai} H. Hirai, \emph{On uncrossing games for skew-supermodular functions}, J. Oper. Res. Soc. Japan 59 (2016), 218--223.
+\bibitem{earlier} B. Stone, \emph{Sharp random-retention gains for monotone submodular functions and a random-completion theorem for FKG kernels}, companion internal manuscript, December 22, 2026.
+\bibitem{ZWW} Zhao--Wang--Zhou, arXiv:2612.25514v1 (2026).
+\end{thebibliography}
+\end{document}
