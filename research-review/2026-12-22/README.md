@@ -6,7 +6,7 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Priority reading guide
 
-**New high-reach results to review:** [Exact eight-direction tomography minimum n(2,8)=12](../../Discrete-Tomography/Alpers-Gritzmann-Eight-Directions-Minimum-12-2104/README.md) and [sharp simplex partial-cover curve / Euler-constant full density lower](../../Convex-Geometry/Simplex-covering-Euler-constant-sharp-partial-cover-2103/README.md).
+**New high-reach results to review:** [Both Hamming crossing conjectures](../../Discrete-Geometry/Hamming-Ternary-Unit-Crossing-2133/README.md), [Exact eight-direction tomography minimum n(2,8)=12](../../Discrete-Tomography/Alpers-Gritzmann-Eight-Directions-Minimum-12-2104/README.md) and [sharp simplex partial-cover curve / Euler-constant full density lower](../../Convex-Geometry/Simplex-covering-Euler-constant-sharp-partial-cover-2103/README.md).
 
 These are selected for complete answers to named questions and breadth of independently audited results, not an externally established significance ranking. The detailed release list below preserves the exact scope and earlier steps.
 
@@ -20,6 +20,14 @@ These are selected for complete answers to named questions and breadth of indepe
 8. [Symmetric matrix Mahler closure](../../Convex-Geometry/Matrix-Inertia-Mahler-Unconditional-Block-Composition-2036/README.md) and [nonsymmetric determinant closure](../../Convex-Geometry/Nonsymmetric-Inertia-Mahler-Block-Composition-2042/README.md): substantial verified families, not full conjectures.
 
 ## Highest reach
+
+**Sharp composition-refined word-border entropy:** [Uniform all-composition asymptotic law](../../Combinatorics/Composition-Refined-Border-Profile-Entropy-2134/README.md), including arbitrarily sparse growing minority counts, with a stronger binary race counting lower bound.
+
+**Two Hamming crossing conjectures resolved:** [Sharp unit-distance crossing order and directional density](../../Discrete-Geometry/Hamming-Ternary-Unit-Crossing-2133/README.md). Matches the known upper bound for every strict faithful drawing; spectral triangle packing also applies without faithfulness.
+
+**All finite forests on rank-one hosts:** [Exact random-completion bound with equality](../../Random-Completion/ZWW-rank-one-host-all-forests-2135/README.md), all probabilities and normalized endpoint; not the unrestricted host conjecture.
+
+**High-threshold reversible critical sets:** [Sharp logarithmic approximation order](../../Graph-Algorithms/Reversible-Critical-Set-High-Threshold-2136/README.md), connected bipartite hardness under P≠NP and harmonic greedy upper.
 
 **Superpolylogarithmic common-length race gain:** [Riis multilayer construction](../../Combinatorial-Games/Riis-Multilayer-Common-Length-Superpolylogarithmic-Gains-2125/README.md) improves the linear-bound disproof to N_m=O(m exp(−c(loglog m)^2)) for every 0<c<1/(2log2). Not exact N_m.
 
