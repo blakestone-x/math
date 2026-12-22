@@ -1,0 +1,17 @@
+# Reproduction for exact joint tree/cycle LP certificates (1243)
+Use Python 3.10+; the builder and verifier need only the Python standard library. Copy the files tree-cycle-joint-LP-builder-1243.py and tree-cycle-joint-LP-certificates-1243.json from this directory, then run
+ python tree-cycle-joint-LP-builder-1243.py --verify-suite tree-cycle-joint-LP-certificates-1243.json
+Expected result: Exact replay PASS 19. All rows and certificate arithmetic are fractions.Fraction exact. No floating-point dependency for replay. SciPy/HiGHS is optional only for proposing new rational LP witness/Farkas certificates:
+ python tree-cycle-joint-LP-builder-1243.py --selftest
+SciPy was installed (1.17.0) in the computation environment, used to propose all certificates, then the complete suite was independently replayed using the standard-library verifier. Numerical results that cannot be reconstructed exactly are labelled unverified and not accepted as decisions.
+For a new comparison, input JSON example:
+ {"psd":false,"trees":[{"edges":[[0,1],[1,2]],"right":2}],"cycles":[{"length":4,"left":1}]}
+This compares t(C4,U) >= t(P2,U)^2 over all individually bounded signed kernels. Run --input case.json to obtain a decision certificate; redirect JSON to cert.json, then --input case.json --verify cert.json to verify exactly. Set psd:true for operator PSD restriction. Tree vertices can be integer or string labels; each explicit tree must have at least one edge. Isolated vertices contribute one and can be omitted. Cycles specified by integer length>=3. left/right multiplicities are nonnegative integers, default zero; duplicates canonically merged. --dump-lp emits the first normalized implication LP (second is the negated objective when same nonzero parity requires equality). A parity mismatch is an exact combinatorial gate, not an LP certificate. A positive result requires exact Farkas certificate for all necessary directions; a negative result requires at least one exact primal violating assignment. Source checker is a small transparent reproduction implementation rather than a production large-tree optimized solver; recursive canonicalization and exact sparse matrix verification suitable for review fixtures.
+
+19 verified cases include pure cycle convexity and normalized ℓ_p inequalities, signed odd/even parity impossibility, PSD positive odd cycle behavior, same-nonzero-parity equality and failure, tree-only PSD path, mixed C4>=P2² and reverse, C4>=star4 false, and genuine nonpath norm coupling. Let T have edges [[0,1],[1,2],[1,3],[0,4],[4,5],[4,6]], star4 four-edge star, and D double-star consisting of two degree-three hubs. The signed inequality t(C4) t(star4)^2>=t(T)^2 and PSD inequality t(C3) t(D)^3>=t(T)^3 both have exact Farkas witnesses; reverse PSD comparison has exact violation. These reflect operator norm inequalities for the rooted input F_i=d²:
+ ||T_U F_i||²<=||T_U||²||F_i||² (signed),
+ ||T_U F_i||²<=||T_U||<F_i,T_UF_i> (PSD).
+They illustrate tree/cycle coupling beyond separate path/star inequalities.
+
+Certificate verifier and theorem do not rely on numerical solver success for correctness, nor claim these 19 examples exhaust all graph types. Polynomial-size LP proof provides the universal decision theorem; ordinary exact rational LP algorithms provide theoretical polynomial time.
+Independent root replay on December 22, 2026: `Exact replay PASS 19`, exit 0. This checker verifies rational LP certificates, not the analytic profile proof.

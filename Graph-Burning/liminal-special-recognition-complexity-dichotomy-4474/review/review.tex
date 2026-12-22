@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The complexity of recognizing \((k,d)\)-special graphs: a sharp dichotomy}
+\author{Blake Stone}
+\date{December 22, 2026}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+/usr/share/texmf/fonts/map/dvips/lm/lm.map}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+A graph is \((k,d)\)-special if its vertices can be partitioned into blocks of size \(k\), with at most one smaller block, and each block has diameter at most \(d\) in the ambient graph. Bonato, Marbach, Marcoux and Mishura introduced this condition in their study of liminal burning and asked for the complexity of recognizing it. For every fixed \(k\ge3\), we prove NP-completeness for \(1\le d\le2k-3\), and give a polynomial-time criterion for \(d\ge2k-2\). The hardness persists on connected graphs, and on connected bipartite graphs when \(d\ge2\). The polynomial range follows from a constructive spanning-tree partition. The cases \(k=1,2\) are polynomial for every \(d\).
+\end{abstract}
+
+\section{The recognition problem}
+All graphs are finite, simple and undirected. Distances between vertices in different connected components are infinite. Following Bonato et al.~\cite{bonato}, we call a graph \(G\) \((k,d)\)-special if there is a partition of \(V(G)\) into nonempty blocks, each of order \(k\) except for at most one of smaller order, such that
+\[
+\max_{u,v\in S}\operatorname{dist}_G(u,v)\le d
+\]
+for every block \(S\). In particular, the diameter is measured in \(G\), not in the subgraph induced by \(S\). The definition is equivalent to partitioning the graph power \(G^d\) into cliques of order \(k\) with at most one smaller clique. The question at the end of Section~3.1 of~\cite{bonato} asks for the complexity of deciding this property. We give a dichotomy in the two fixed parameters.
+
+\begin{theorem}\label{thm:main}
+Let \(k,d\) be fixed positive integers.
+\begin{enumerate}
+\item For \(k\le2\), recognizing \((k,d)\)-special graphs is polynomial-time solvable.
+\item For \(k\ge3\) and \(1\le d\le2k-3\), recognition is NP-complete, even on connected graphs whose order is divisible by \(k\). For \(2\le d\le2k-3\) it remains NP-complete on connected bipartite graphs.
+\item For \(k\ge3\) and \(d\ge2k-2\), a graph is \((k,d)\)-special if and only if at most one connected component has order not divisible by \(k\). A witness can be produced in polynomial time.
+\end{enumerate}
+\end{theorem}
+
+In particular, for each fixed \(k\ge3\), recognizing \(k\)-special graphs (the case \(d=k\)) is NP-complete. The diameter threshold in Theorem~\ref{thm:main} is exact.
+
+\section{The polynomial range}
+The case \(k=1\) is immediate. For \(k=2\), construct \(G^d\) and find a maximum matching; the required property holds precisely when its size is \(\lfloor |V(G)|/2\rfloor\).
+
+\begin{lemma}\label{lem:tree}
+For every positive integer \(k\), every connected graph has a partition into blocks of size \(k\) and at most one smaller block, with ambient diameter at most \(2k-2\).
+\end{lemma}
+\begin{proof}
+Take a spanning tree and root it. Process the vertices in postorder. Each processed child passes up a connected residual subtree of fewer than \(k\) vertices, containing that child if nonempty; every other vertex in its subtree has already been assigned to a full block.
+
+At a vertex \(v\), combine \(v\) with all nonempty child residuals into a connected subtree \(R\). Every vertex of \(R\) is at distance at most \(k-1\) from \(v\), because a nonempty child residual has at most \(k-1\) vertices. Thus any subset of \(R\) has ambient-tree diameter at most \(2k-2\).
+
+While \(|R|\ge k\), remove \(k\) vertices, one at a time as leaves of the current tree, retaining \(v\) unless the tree is being removed completely. Put the \(k\) removed vertices into one block. The remainder is connected, contains \(v\) whenever nonempty, and eventually has fewer than \(k\) vertices. Pass it to the parent. At the final root, the remaining vertices, if any, form the sole smaller block. Tree distances dominate distances in \(G\), so all blocks satisfy the claim.
+\end{proof}
+
+A block cannot span different connected components. Consequently, every component of order not divisible by \(k\) requires a smaller block. Lemma~\ref{lem:tree} proves the converse for \(d\ge2k-2\), and provides the constructive polynomial-time algorithm. In particular, these conclusions continue to hold when \(k,d\) are part of the input in the stated range.
+
+The threshold cannot be lowered as a universal connected-graph guarantee. For \(k\ge3\), take a spider with \(k+1\) pendant arms of length \(k-1\). It has \(k^2\) vertices, but its \(k+1\) terminal leaves have pairwise distance \(2k-2\). If \(d\le2k-3\), they cannot fit in the required \(k\) blocks. This is the spider obstruction discussed in~\cite{bonato}, with its leaf distance computed directly.
+
+\section{Hardness}
+We reduce from the \(K_k\)-factor problem, which is NP-complete for every fixed \(k\ge3\) by Kirkpatrick and Hell~\cite{kirkpatrickhell}. The input graph \(F\) may be assumed to have order divisible by \(k\): other inputs are automatic NO instances. It may also be assumed connected, since linking components by bridges creates no new clique of size at least three.
+
+When \(d=1\), the two recognition problems coincide. Now assume \(2\le d\le2k-3\). Set
+\[
+\ell=2\lfloor d/2\rfloor .
+\]
+Then \(\ell\le d<2\ell\). Replace every edge of \(F\) by a path of length \(\ell\), internally disjoint from the others. We call its new vertices \emph{fillers}. The resulting graph is connected and bipartite, and two original vertices have distance at most \(d\) precisely when they are adjacent in \(F\).
+
+For every filler \(u\), we attach a private tree, meeting the rest of the graph only in \(u\). The tree includes \(u\), has order divisible by \(k\), admits a partition into full blocks of diameter at most \(d\), and will be forced to use only its own vertices in every global partition. There are two constructions.
+
+\paragraph{Small diameter, \(2\le d<k-1\).}
+Attach a stem of length \(d-1\) beginning at \(u\), followed by \(k-d\) leaves adjacent to its last vertex. The resulting tree, including \(u\), has exactly \(k\) vertices. Every terminal leaf has distance \(d\) from \(u\), so its distance from every vertex outside the gadget is at least \(d+1\). The full block containing such a leaf must therefore be the whole gadget. Its diameter is at most \(d\), so this block is valid.
+
+\paragraph{Middle diameter, \(k-1\le d\le2k-3\).}
+Let
+\[
+h=d-k+1,\qquad m=h+1.
+\]
+Attach to \(u\) a stem of length \(h\) ending at a hub (the hub is \(u\) when \(h=0\)); attach \(m\) arms, each of length \(k-1\), to the hub. The gadget has \(m\) stem vertices and \(m(k-1)\) arm vertices, for a total of \(mk\). Every terminal leaf has distance
+\[
+h+k-1=d
+\]
+from the unique attachment vertex \(u\), and hence distance greater than \(d\) from all outside vertices. Two distinct terminal leaves have distance \(2k-2>d\), so no full block can contain two of them.
+
+It follows that the \(m\) terminal leaves occupy \(m\) distinct full blocks, all wholly contained in the gadget. These blocks use \(mk\) distinct vertices and therefore exhaust the gadget. Conversely, a valid partition of the gadget is obtained by pairing each arm's \(k-1\) vertices with one distinct stem vertex. Within every such block the distance between the stem vertex and the terminal leaf is at most \(h+k-1=d\), and distances among arm vertices are no larger. So every block has the required diameter. This construction supplies precisely the hard range not covered by the single-leaf gadget.
+
+\paragraph{Correctness.}
+Let \(G\) be the subdivided graph with all the private trees attached. Since the original order is divisible by \(k\) and each filler gadget has order divisible by \(k\), the order of \(G\) is divisible by \(k\). Hence a partition witnessing \((k,d)\)-specialness cannot contain a genuinely smaller exceptional block: summing block sizes modulo \(k\) rules that out.
+
+Every private gadget is exhausted by full blocks wholly within it, by the leaf arguments above. Consequently the remaining blocks partition the original vertices of \(F\). Distances between original vertices have not changed when the pendant trees were attached: a detour into a tree leaves and returns via its unique attachment vertex, never shortening a path. Thus the remaining blocks have ambient diameter at most \(d\) exactly when they are \(k\)-cliques of \(F\).
+
+Conversely, a \(K_k\)-factor of \(F\), together with the explicit private-tree partitions, supplies the required witness in \(G\). The transformation is polynomial, since all lengths and gadget orders depend only on the fixed \(k,d\). It preserves connectedness and bipartiteness of the subdivided graph. Finally, the recognition problem is in NP because a proposed partition and all distances can be checked in polynomial time. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Concluding scope}
+The classification concerns the exact-cardinality, ambient-distance witness introduced for liminal burning; it does not assert the same complexity for partitions of bounded induced diameter, or determine the optimal liminal burning strategy. The positive construction also yields, by Theorem~16 of~\cite{bonato}, the elementary connected-graph estimate \(b_k(G)\le \lceil |V(G)|/k\rceil+2k-2\) in their game convention. The present proof is independent of the already known computational complexity results for playing liminal burning itself.
+
+This manuscript is for independent scrutiny. The argument received internal adversarial review; external mathematical peer review and comprehensive priority verification remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{bonato}
+A.~Bonato, T.~G.~Marbach, J.~Marcoux, and T.~Mishura,
+\emph{Between burning and cooling: liminal burning on graphs},
+Discrete Mathematics \textbf{349} (2026), 115198.
+\href{https://doi.org/10.1016/j.disc.2026.115198}{doi:10.1016/j.disc.2026.115198};
+\href{https://arxiv.org/abs/2505.10727}{arXiv:2505.10727}.
+\bibitem{kirkpatrickhell}
+D.~G.~Kirkpatrick and P.~Hell,
+\emph{On the complexity of general graph factor problems},
+SIAM Journal on Computing \textbf{12} (1983), 601--609.
+\href{https://doi.org/10.1137/0212040}{doi:10.1137/0212040}.
+\end{thebibliography}
+\end{document}

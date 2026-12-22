@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\homc}{\operatorname{hom}}
+\newcommand{\HDE}{\operatorname{HDE}}
+\newcommand{\RR}{\mathbb R}
+\title{Compact Linear Programs for Homomorphism Domination and Tropical Profiles of Trees and Chordal Series-Parallel Graphs}
+\author{}
+\date{December 2026 --- review draft}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+/usr/share/texmf/fonts/map/dvips/lm/lm.map}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kopparty--Rossman characterized the homomorphism domination exponent for chordal sources and series-parallel targets, and Behague--Crudele--Noel--Simbaqueba gave an exact linear program for normalized forest domination. Blekherman--Raymond established polyhedrality of tropical homomorphism-number profiles for chordal series-parallel families. We show that the specialized forest domination program has a polynomial-size extended formulation, replacing its homomorphism-indexed constraints by a min-cost tree dynamic program. We give a compact vertex-edge projection of the Kopparty--Rossman polymatroid polytope for tree targets and a max-cost dynamic program, hence polynomial-time HDE computation for forest sources and tree targets. Together with the one-negative-coefficient reduction for number profiles, these yield explicit polynomial-size extended linear programs for the full ordinary tropical number and density profiles of any finite family of trees, including arbitrary binomial density inequalities. A local three-variable subspace construction extends the compact HDE and profile formulations to chordal series-parallel graphs. The contribution is algorithmic compression, not the previously established domination characterization or polyhedrality itself.
+\end{abstract}
+
+\section{Background}
+For finite simple graphs $F,X$, let $\homc(F,X)$ denote the number of homomorphisms and $t(F,X)=\homc(F,X)/|V(X)|^{|V(F)|}$ the normalized homomorphism density. For positive-edge graphs write $H\succcurlyeq T$ when
+\[
+ t(H,X)^{e(T)}\ge t(T,X)^{e(H)}
+\]
+holds for every ordinary graph host $X$. Equivalently one may test all pointwise nonnegative graphons bounded by one.
+
+Kopparty--Rossman \cite[Theorem 3.3]{KR} proved an exact formula for the homomorphism domination exponent for chordal sources and series-parallel targets. Their general program may have exponentially many variables and constraints. Behague--Crudele--Noel--Simbaqueba \cite[Section 2]{BCNS} specialized the criterion to ordinary forest domination. Blekherman--Raymond \cite[Theorem 3.2]{BR} used the Kopparty--Rossman theorem to show that number-profile tropicalizations for chordal series-parallel families are rational polyhedral. We make the tree-specialized linear programs compact by standard dynamic-programming ideas and an exact local projection of the polymatroid constraints. All polynomial-time claims refer to explicit input graphs and standard exact rational LP feasibility and optimization.
+
+\section{A direct compact program for normalized forest domination}
+The dual linear program of \cite[Section 2, Lemmas 2.6 and 2.12]{BCNS} minimizes
+\[
+ \sum_{v\in V(T)}y_v+\sum_{e\in E(T)}y_e
+\]
+over $y\ge0$, subject to
+\begin{equation}\label{eq:dlp}
+ \sum_{u\in V(H)}y_{\phi(u)}+
+ \sum_{uv\in E(H)}y_{\phi(u)\phi(v)}
+ \ge e(H)
+ \qquad\text{for every }\phi:H\to T.
+\end{equation}
+For nonempty positive-edge forests $H,T$, their results assert that the optimum is $e(T)$ exactly when $H\succcurlyeq T$. The assignment $y_v=0$, $y_e=1$ is always feasible. Thus it suffices to replace the potentially exponential constraint set \eqref{eq:dlp} by a polynomial-size extended formulation.
+
+Root every component of $H$. For each source vertex $u$ and allowed target vertex $v$, let $L^*_{u,v}$ be the minimum cost of a homomorphism of the descendant subtree at $u$ taking $u$ to $v$, counting all node and internal edge costs. When the source component has an edge, restrict allowed target labels to nonisolated vertices; every homomorphism necessarily uses only those. For singleton components allow all target vertices. The recurrence is
+\[
+ b^*_{u,c,v}=\min_{w\in N_T(v)}(y_{vw}+L^*_{c,w}),
+ \qquad
+ L^*_{u,v}=y_v+\sum_{c\text{ child of }u}b^*_{u,c,v}.
+\]
+All minima are finite on these allowed labels, and empty child sums are zero. Introduce reals $L_{u,v},b_{u,c,v}$ with
+\[
+ b_{u,c,v}\le y_{vw}+L_{c,w}\quad(w\in N_T(v)),\qquad
+ L_{u,v}\le y_v+\sum_c b_{u,c,v}.
+\]
+For component root $r$ introduce $a_r\le L_{r,v}$ for all allowed $v$, and require $\sum_r a_r\ge e(H)$. Every feasible $L,b$ underestimates the true minima by induction; conversely exact minima satisfy the constraints. Thus the extension projects exactly onto \eqref{eq:dlp}.
+
+\begin{theorem}\label{thm:forests}
+Ordinary normalized domination between positive-edge forests is decidable by a rational LP with $O(|V(H)|(|V(T)|+|E(T)|))$ variables and constraints, with polynomial bit length. In particular it is decidable in polynomial time.
+\end{theorem}
+This theorem is a compact implementation of the previously exact program \cite{BCNS}, not a new proof of its domination criterion.
+
+\section{The homomorphism domination exponent}
+For graphs $F,G$ with a homomorphism $F\to G$, define
+\[
+ \HDE(F,G)=\sup\{c:\homc(F,X)\ge\homc(G,X)^c
+                    \text{ for all graph hosts }X\}.
+\]
+The Kopparty--Rossman theorem \cite[Theorem 3.3]{KR} gives, when $F$ is chordal and $G$ series-parallel,
+\[
+ \HDE(F,G)=\min_{p\in\mathcal P(G)}\max_{\phi:F\to G}
+   \sum_{S\subseteq\operatorname{MaxCliques}(F)}-(-1)^{|S|}
+              p\left(\phi\left(\bigcap S\right)\right),
+\]
+with the standard empty-intersection convention of the clique inclusion-exclusion expression. Here $\mathcal P(G)$ is the polytope of normalized $G$-polymatroids: $p(\varnothing)=0$, $p(V(G))=1$, $p$ monotone submodular, and
+\[
+ p(A)+p(B)=p(A\cap B)+p(A\cup B)
+\]
+whenever $A\cap B$ separates $A\setminus B$ from $B\setminus A$ in $G$.
+
+\begin{lemma}\label{lem:local}
+If $G$ is a tree, the projection of $\mathcal P(G)$ onto vertex and edge values is exactly
+\begin{align}
+ p_v&\ge0,&
+ \max\{p_u,p_v\}&\le p_{uv}\le p_u+p_v\quad(uv\in E(G)),\label{eq:local}\\
+ \sum_{uv\in E(G)}p_{uv}-\sum_{v\in V(G)}(\deg_G(v)-1)p_v&=1.&&\label{eq:mass}
+\end{align}
+\end{lemma}
+\begin{proof}
+Local inequalities follow by monotonicity and submodularity; the total-mass identity follows by leaf elimination and the separator equality at each parent vertex.
+
+Conversely root $G$. Use a nonatomic measure space of labels, giving the root a set $S_r$ of measure $p_r$. At each child $v$ of $u$, choose a subset of $S_u$ of measure $I_{uv}=p_u+p_v-p_{uv}$, and add a fresh disjoint private set of measure $p_v-I_{uv}$. Such choices exist by the local inequalities. Every label's carrier among vertices is connected (a label can reappear only by inheritance along tree edges). Define $p(A)$ to be the measure of $\bigcup_{v\in A}S_v$. This is monotone submodular with the desired local values. If $A\cap B$ separates $A\setminus B$ from $B\setminus A$, a label appearing both in the unions for $A,B$ either appears at a separator vertex or would have a connected carrier meeting both sides but avoiding their separating set, a contradiction. Thus the intersection of these two unions is exactly the separator union, proving the required modular equality. The total measure is $p_r+\sum_{u\to v}(p_v-I_{uv})$, equal to the left-hand side of \eqref{eq:mass}. It is therefore normalized.
+\end{proof}
+
+For a forest source $F$, clique inclusion-exclusion simplifies to
+\begin{equation}\label{eq:score}
+ C_\phi(p)=\sum_{uv\in E(F)}p_{\phi(u)\phi(v)}
+ +\sum_{u\in V(F)}(1-\deg_F(u))p_{\phi(u)}.
+\end{equation}
+An isolated source vertex contributes its vertex value. The simplification follows by considering the edge cliques incident to each nonisolated vertex: the alternating sum of intersections of at least two incident cliques has coefficient $1-\deg_F(u)$. Disjoint intersections contribute zero. The score depends only on the local values of Lemma~\ref{lem:local}.
+
+For each connected component $S$ of $F$, root it and let $f_S(p)=\max_{\phi:S\to G}C_\phi(p)$. The following max-cost dynamic program gives its epigraph. For source vertex $u$ and target $v$ use variables $d_{u,v}$, and for child $c$ variables $b_{u,c,v}$. Impose
+\[
+ b_{u,c,v}\ge p_{vw}+d_{c,w}\quad(w\in N_G(v)),\qquad
+ d_{u,v}\ge (1-\deg_S(u))p_v+\sum_c b_{u,c,v}.
+\]
+Finally require $z_S\ge d_{r,v}$ for every target label at the root. Every such feasible table upper bounds the true maximum, by induction; choosing the exact maxima attains it. Positive-edge tree targets have at least one neighbor at every vertex, so all states are finite. Singleton sources simply give $f=\max_v p_v$. Component maxima add independently.
+
+\begin{theorem}\label{thm:hde}
+For a forest source $F$ and positive-edge tree target $G$, the exact homomorphism domination exponent is computable by a polynomial-size rational LP: minimize $\sum_S z_S$ over \eqref{eq:local}--\eqref{eq:mass} and the above epigraph constraints. The number of variables and constraints is $O(|V(F)|(|V(G)|+|E(G)|))$.
+\end{theorem}
+
+The source is chordal and the target series-parallel, and every forest maps to a positive-edge tree, so all hypotheses of \cite{KR} hold. Lemma~\ref{lem:local} and \eqref{eq:score} prove the formula. Repeated source components can be represented by multiplicities in the objective, without expanding them. This is useful, for instance, for positive-edge trees $H,J$ with $E=e(H)\ge m=e(J)$: normalized domination is equivalent to
+\[
+ \homc(H,X)^m|V(X)|^{E-m}\ge\homc(J,X)^E.
+\]
+One may test it using Theorem~\ref{thm:hde} with $m$ copies of $H$ and $E-m$ singleton components, minimizing $m z_H+(E-m)z_{\bullet}$, and asking if the optimum is at least $E$.
+
+\section{Full tropical number and density profiles}
+Fix a finite list $\mathcal T=(T_1,\ldots,T_h)$ of distinct connected trees, optionally including the singleton. The ordinary number-profile tropicalization consists of the logarithmic limit set of the simultaneous nonzero homomorphism counts $\homc(T_i,X)$ over finite simple hosts. It is contained in the nonnegative orthant.
+
+Blekherman--Raymond \cite[Corollary 2.9 and Theorem 3.2]{BR} prove rational polyhedrality for this family and show that the cone of valid homogeneous log inequalities is generated by the single-negative-coordinate inequalities
+\[
+ \sum_{i\ne j}\alpha_i x_i\ge\beta x_j,\qquad \alpha_i\ge0,\quad \beta\ge0,
+\]
+as well as nonnegative coordinates. Their theorem follows from the Kopparty--Rossman formula and the max-closure of tropical number profiles of connected graphs. We use their single-negative reduction and make it polynomial-size.
+
+Fix a positive-edge target $T_j$. Let $P_j$ be its compact local normalized polytope \eqref{eq:local}--\eqref{eq:mass}, and put
+\[
+ f_i(p)=\max_{\phi:T_i\to T_j}C_\phi(p),\qquad i\ne j.
+\]
+The largest $\beta$ in the displayed inequality for fixed nonnegative integer $\alpha$ is exactly the HDE of the corresponding disjoint union of source trees against $T_j$, hence
+\begin{equation}\label{eq:beta}
+ \beta_j(\alpha)=\min_{p\in P_j}\sum_{i\ne j}\alpha_i f_i(p).
+\end{equation}
+This holds equally on the simultaneous-positive profile: any host with a positive count for a positive-edge tree has an edge, and every tree maps to that edge. Targets with zero count impose no additional positive-exponent inequality. Formula \eqref{eq:beta} extends to rational $\alpha$ by scaling and to real $\alpha\ge0$ by continuity on the compact $P_j$. A singleton target $T_j$ has no nontrivial positive $\beta$ in this family: add arbitrarily many isolated vertices to a fixed edge host, preserving all connected positive-edge counts while increasing the vertex count.
+
+Let
+\[
+ R_j=\{u\in\RR^{h-1}:\text{ some }p\in P_j
+                   \text{ has }f_i(p)\le u_i\text{ for all }i\ne j\}.
+\]
+Each $f_i$ is convex as a maximum of linear forms; hence $R_j$ is a closed convex upper set. For $x_j>0$, all single-negative-coordinate inequalities at $j$ are equivalent to $(x_i/x_j)_{i\ne j}\in R_j$. Indeed, if this vector is outside, strict separation from the closed upper set gives a nonnegative normal $\alpha$ with $\alpha\cdot(x_i/x_j)<\min_{p\in P_j}\sum\alpha_i f_i(p)$, contradicting the valid inequality. Conversely membership implies every such inequality. For $x_j=0$ those inequalities are automatic given $x_i\ge0$.
+
+We therefore obtain the following compact LP description. Require $x_i\ge0$. For each positive-edge $T_j$, introduce independent scaled local rank variables $p^{(j)}$ satisfying \eqref{eq:local} and replacing the right side of \eqref{eq:mass} by $x_j$. For each $i\ne j$, impose the max-cost epigraph inequalities for $T_i\to T_j$ from Theorem~\ref{thm:hde}, with final upper bound $x_i$. Do not impose self-constraints $i=j$. If $x_j>0$, division by $x_j$ gives precisely the $R_j$ membership condition. If $x_j=0$, all scaled variables may be zero. This is exact by the single-negative reduction.
+
+\begin{theorem}\label{thm:profile}
+The ordinary number-profile tropicalization of an arbitrary finite tree family has the above polynomial-size rational extended LP; its size is $O(N^2)$ for $N=\sum_i|V(T_i)|$. The ordinary density-profile tropicalization also has a polynomial-size rational extended LP, obtained by including the singleton and projecting via
+\[
+ y_i=x_i-|V(T_i)|x_{\bullet}.
+\]
+In particular every pure binomial inequality of ordinary tree densities is decidable in polynomial time in the explicit family and rational exponent bit lengths.
+\end{theorem}
+\begin{proof}
+The number statement is the preceding construction. Its state and constraint counts sum to $O(N^2)$ over ordered source-target pairs because every target tree has edge count linear in its vertex count. For the density statement, the displayed map is the exact logarithmic normalization for every finite host. Every point in the number tropical cone gives a corresponding density log limit. Conversely every finite host log-count tuple with nonzero entries belongs to the number tropical cone by taking tensor powers; hence its log-density tuple belongs to the projected cone. That cone is closed, since it is polyhedral. Bounded $[0,1]$-graphons admit finite simple graph approximations in all specified densities, which can be chosen arbitrarily accurate for every nonzero tuple along a log-limit sequence. This proves equality for the usual graphon density profile. The binomial assertion follows by testing a rational linear implication on the cone; zeros follow by continuity (e.g.\ perturb the graphon toward positive constant one). If arbitrary bounded nonnegative kernels rather than $[0,1]$-graphons are allowed, add the one-dimensional span of the edge-count vector to the projected cone, corresponding to positive global kernel scaling.
+\end{proof}
+
+\section{Extension to chordal graphs of clique number at most three}
+The compact HDE and profile formulations extend from trees to connected chordal series-parallel graphs, equivalently chordal graphs of maximum clique size at most three. We first replace the vertex-edge projection by a clique projection.
+
+\begin{lemma}\label{lem:cliques}
+Let $G$ be connected chordal with maximal clique size at most three, and choose a clique tree $\mathcal B$ with edge separators $S=B\cap B'$. The projection of $\mathcal P(G)$ onto subsets of maximal cliques is exactly the following local polytope: one variable $p_A$ for each such subset (identifying common subsets), $p_\varnothing=0$, monotonicity and submodularity within each maximal clique, and
+\[
+ \sum_{B\in\mathcal B}p_B-\sum_{BB'\in E(\mathcal B)}p_{B\cap B'}=1.
+\]
+\end{lemma}
+\begin{proof}
+Necessity follows from local restrictions and successive leaf-bag elimination with separator modular equalities. For sufficiency first take rational feasible local values and scale them by an integer $M$ to integral values $r_A$.
+
+Every integral monotone submodular function on at most three elements is realizable as the dimensions of sums of finite vector subspaces over $\mathbb F_2$. For one or two elements this is immediate from private and common subspaces. For three elements $a,b,c$, use the information coordinates: private coordinates $r_{abc}-r_{bc}$ and cyclic variants; conditional pair coordinates $r_{ac}+r_{bc}-r_c-r_{abc}$ and cyclic variants; and triple interaction
+\[
+ \tau=r_a+r_b+r_c-r_{ab}-r_{ac}-r_{bc}+r_{abc}.
+\]
+Private and pair coordinates are nonnegative. If $\tau\ge0$, direct-sum private, pair-shared, and triple-shared coordinate spaces realize the rank function, by inclusion-exclusion inversion. If $\tau<0$, write $q=-\tau$. Each conditional pair coordinate is at least $q$ because adding $\tau$ gives the nonnegative unconditional mutual information. Subtract $q$ from each of the three pair coordinates and put the interaction coordinate to zero; realize these nonnegative modified coordinates by shared spaces. Add $q$ independent copies of the two-dimensional block in which the three subspaces are the lines spanned by $x,y,x+y$. This block has private coordinates zero, each conditional pair coordinate one, and interaction $-1$. The resulting ranks are exactly the original ones.
+
+Realize the clique ranks locally this way and glue along the clique tree. A separator has size at most two, and its individual subspace dimensions and joint-span dimension agree by local consistency. Any two ordered pairs of subspaces with the same such dimensions are isomorphic as pairs (choose a basis of their intersection and extend within each subspace). Consequently identify the separator spans, preserving the marked subspaces, and place the complementary dimensions of each new clique in a fresh direct-sum space. The running-intersection property guarantees that a new bag intersects previous bags only at its separator. The total span has dimension $M$ by the normalization identity.
+
+Let $U_v$ be the resulting subspace for vertex $v$ and define $p(A)=\dim(\sum_{v\in A}U_v)/M$. This is normalized monotone submodular. To see all separator equalities, take a uniform random linear functional on the entire ambient span and let $X_v$ be its restriction to $U_v$. The entropy of $X_A$ in bits is exactly $\dim(\sum_{v\in A}U_v)$. At each gluing step, conditional on the separator variables the new complementary coordinates are independent uniform bits and independent of the previous variables. Therefore the joint law factors into a root clique marginal and a product of conditional factors on the child cliques. For any graph separator, conditioning on the values of its variables of positive probability makes factors involve at most one remaining component at a time, so the remaining components are independent. This gives all required $G$-separator modular identities for the entropy function. Local values agree. Finally rational points are dense in the rational local feasible polytope, and the full normalized polymatroid polytope is compact; taking a limit proves extension for arbitrary real local values.
+\end{proof}
+
+For a chordal source $F$ admitting a homomorphism into such $G$, every source clique has size at most three. Choose clique trees on its components. The Kopparty--Rossman score of a homomorphism $\phi$ is
+\[
+ C_\phi(p)=\sum_{B\text{ source bag}} p_{\phi(B)}
+           -\sum_{S\text{ source separator}}p_{\phi(S)}.
+\]
+This follows by successively removing leaf bags in the clique inclusion-exclusion formula: terms involving the removed bag and another bag besides its neighbor cancel in pairs by toggling that neighbor; the running-intersection property says the intersection is already contained in the neighbor. Only the leaf bag and its parent separator remain. This argument does not require $\phi$ injective beyond each clique.
+
+The maximum score is again a polynomial-size dynamic-programming epigraph. A bag-state is an injective clique map into $G$, at most $|V(G)|^3$ choices. Its local contribution is the image clique rank minus its image parent-separator rank, with no subtraction at the root. A child-state is compatible if it agrees on the separator. Remove any state having no compatible completion by a bottom-up feasibility pass, independent of the weights. The epigraph table uses one bound $d$ per state and one auxiliary bound per child of each state, with the latter at least the child $d$ for every compatible state, and parent $d$ at least its local score plus child bounds. The global component bound is at least every root-state value. Exact maxima attain these inequalities, and every feasible table upper bounds them. Thus the exact Kopparty--Rossman minimum over Lemma~\ref{lem:cliques}'s local values is a polynomial-size rational LP. This proves polynomial-time HDE computation for chordal sources and chordal series-parallel targets whenever $F\to G$. If there is no homomorphism, the defining positive-exponent inequality already fails at host $G$.
+
+For a finite connected chordal-series-parallel family with mixed clique sizes, a slight refinement is needed in the one-negative-coordinate argument: some source $H_i$ may fail to map to target $H_j$. Let $I_j$ be the indices $i\ne j$ for which a map exists. The maximum $\beta$ for a valid inequality $\sum_{i\ne j}\alpha_i x_i\ge\beta x_j$ on the simultaneous-positive number profile is
+\begin{equation}\label{eq:mixed}
+ \beta_j(\alpha)=\min_{p\in P_j}\sum_{i\in I_j}\alpha_i f_i(p),
+\end{equation}
+where $P_j$ denotes the local clique polytope of Lemma~\ref{lem:cliques}. For integer multiplicities the lower bound follows from Kopparty--Rossman on the union of mappable source components, since omitted counts are at least one on the simultaneous-positive profile. If there are no mappable terms the lower bound zero is immediate.
+
+For the upper bound use \cite[Claim 7.3]{KR}: for any normalized $H_j$-polymatroid there is a sequence of blowups $X_n\to H_j$ such that a fixed chordal homomorphism $\phi:H_i\to H_j$ has number of lifts with logarithmic exponent $C_\phi(p)$. Summing over image maps gives exponent $f_i(p)$ for every mappable $H_i$, and the identity map of $H_j$ gives target exponent at least $1$. Nonmappable $H_i$ have no maps into $X_n$, by composition. Add a disjoint fixed $K_3$ to every $X_n$. All input graphs are 3-colorable, and since they are connected their homomorphism counts into the disjoint union add. Consequently all counts are positive, nonmappable source exponents exactly zero, and mappable source exponents unchanged. A $\beta$ larger than the right-hand side of \eqref{eq:mixed} is contradicted by choosing a minimizing $p$ and taking the limit. Scaling and continuity extend the formula to any nonnegative real $\alpha$. A singleton target is handled as before by adding arbitrarily many isolated vertices to fixed $K_3$.
+
+The preceding upper-set separation proof now applies to the mappable indices $I_j$ only. Nonmappable indices contribute nonnegative log counts but do not increase \eqref{eq:mixed}. For each positive-edge target introduce its scaled local clique weights with normalization $x_j$ and impose the clique-DP epigraph for each $i\in I_j$, with final value at most $x_i$; omit the self-constraint. If $x_j=0$, zero tables are feasible. Together with $x_i\ge0$ this is an exact extended description by the one-negative reduction of \cite{BR}. The same projection involving the singleton gives normalized density profiles.
+
+\begin{theorem}
+For any finite family of connected chordal graphs with maximum clique size at most three, the ordinary number and density tropical profiles have polynomial-size rational extended LPs. All ordinary pure binomial density inequalities in this family are therefore decidable in polynomial time. The result compresses the known rational-polyhedrality theorem rather than replacing its mathematical content.
+\end{theorem}
+
+The extension here is limited to chordal series-parallel targets; arbitrary nonchordal series-parallel targets may impose further separator constraints, not treated by the local clique construction.
+
+\section{Scope}
+The exact forest-domination criterion and ordinary chordal-series-parallel number-profile polyhedrality are prior results. We give compact polynomial-size extensions for tree and chordal series-parallel families by combining tree and clique dynamic programs, local polymatroid projection, and the established single-negative reduction. No general polynomial-time claim for HDE outside the stated chordal series-parallel target class is made, and no claim is made about multi-term polynomial inequalities or the un-tropicalized profiles.
+
+\begin{thebibliography}{9}
+\bibitem{KR} S.~Kopparty and B.~Rossman,
+\emph{The homomorphism domination exponent}, European J. Combin. 32 (2011), 1097--1114; arXiv:1004.2485, Theorem~3.3.
+\bibitem{BCNS} N.~Behague, G.~Crudele, J.~A.~Noel and L.~M.~Simbaqueba,
+\emph{Sidorenko-type inequalities for pairs of trees}, arXiv:2305.16542v2, Section~2.
+\bibitem{BR} G.~Blekherman and A.~Raymond,
+\emph{A path forward: tropicalization in extremal combinatorics}, arXiv:2108.06377v2, Corollary~2.9 and Theorem~3.2.
+\end{thebibliography}
+\end{document}
