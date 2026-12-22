@@ -1,0 +1,6 @@
+// Exact parity regression for disjoint triples; remove one mark per triple.
+// Path padding ensures quotient vertices are the t+1 gaps.
+function det(rows,t){let a=rows.slice();for(let c=0;c<t;c++){let i=c;while(i<t&&!(a[i]>>c&1))i++;if(i===t)return 0;[a[c],a[i]]=[a[i],a[c]];for(let j=c+1;j<t;j++)if(a[j]>>c&1)a[j]^=a[c]}return 1}
+function parity(triples){let t=triples.length,ds=new Array(t),res=0,count=0;function go(i){if(i<t){for(let a=0;a<3;a++){ds[i]=a;go(i+1)}return}let rows=triples.map((tri,k)=>{let pair=tri.filter((_,i)=>i!==ds[k]);let l=Math.min(...pair),r=Math.max(...pair),mask=0;for(let j=0;j<t;j++){let d=triples[j][ds[j]];if(l<d&&d<r)mask|=1<<j}return mask});let d=det(rows,t);res^=d;count+=d;}go(0);if(res!==1)throw Error(JSON.stringify(triples));return count}
+function exhaust(t){let arr=Array.from({length:3*t},(_,i)=>i),total=0,min=Infinity,max=0;function place(left,ts){if(!left.length){let count=parity(ts);total++;min=Math.min(min,count);max=Math.max(max,count);return;}let a=left[0];for(let i=1;i<left.length;i++)for(let j=i+1;j<left.length;j++){let tri=[a,left[i],left[j]];place(left.filter(x=>!tri.includes(x)),ts.concat([tri]))}}place(arr,[]);return{t,total,min,max}}
+for(let t=1;t<=4;t++)console.log(exhaust(t));
