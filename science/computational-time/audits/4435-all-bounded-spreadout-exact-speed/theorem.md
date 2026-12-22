@@ -1,0 +1,48 @@
+# Exact third-order speed for all bounded spread-out tilted branching-selection laws
+
+Dec22. Internally independently cold-audited scope extension of [bounded-density theorem](../4430-bounded-density-exact-speed/theorem.md). Proof is direct measure-valued transfer, not a density approximation or blocking the selected process. No external peer review or novelty priority assertion.
+
+## Theorem (spread-out bounded law)
+
+Let iid offspring families have 1≤#≤M, bounded real displacements δ∈[−R,R], arbitrary sibling dependence. Tilted expected child measure p(dδ)=EΣ_child e^δ1_{δ∈dδ} normalized and centered, variance σ²>0, third moment μ3. Assume **for some fixed k≥1 the convolution p^{*k} has a nonzero absolutely continuous component** (spread-out). p itself may contain atoms, singular continuous components or no density at all.
+
+At each generation retain N rightmost offspring. From N ties define asymptotic speed v_N. Put L=lnN, l=lnL, K=σ²π²/2, κ0=π²/2. Let J be first strict ascending ladder height of the centered one-step tilted random walk; O equilibrium ascending overshoot with density P(J>y)/EJ; define C=Ee^-O=(1−Ee^-J)/EJ, c=EO=EJ²/(2EJ). Let 𝒟=lim Σ(−X_u)e^{X_u} unrestricted derivative martingale, finite strictly positive a.s., and γ=lim_{s↓0}[E ln(1+s𝒟)/s−ln(1/s)] finite. Then
+ $
+ v_N=-K/L²+6K l/L³+2K[γ-ln(4κ0/C)+c-mu_3/(3σ²)]/L³+o(L^{-3}).
+$
+All constants belong to the **one-step original law**. No multiplication by k or delayed selection. This includes bounded tilted densities, arbitrary mixtures with any nonzero AC component, and bounded singular laws whose some convolution has AC component. It excludes general nonarithmetic non-spread-out laws (e.g. finite incommensurate discrete support) and does not assert unbounded family/jump or law-uniform remainders.
+
+## 1. Exact unselected exponential analytic extension
+
+First AC-component case p=r dx+s with bounded compact nonzero subdensity r, s residual mass<1. For Poisson ramp R0''=p−δ0, factor A=(1−∂²)R0=(δ0−s)*(δ0+g dx), g=(Σs^{*n})*(R0−r) exponentially weighted bounded L². Fourier δ+g symbol zero-free strip by AC nonarithmetic and uniform RL; inverse multiplier 1−ĝ+ĝ²/(1+ĝ), squared term integrable on shifted contours, exponential inverse density. Thus A^-1 finite signed exp-moment measure, not necessarily density. Handle (P−I)f=e pointwise via F=R0*f, F''=e distributionally, H=F−e=A*f pointwise and exact associative inversion. Sublinear f with exponentially decaying forcing gives pointwise exponential constant even if f discontinuous; polynomial f harmonic right gives affine asymptote. Hence one-step branching derivative reward and all-time terminal U_h exponential convergence unchanged.
+
+Ladder J has bounded AC subdensity: if none in positive steps, initial negative density step followed by forced positive run, finite first ascent possibilities each submeasure of AC convolution. Ladder renewal with AC subdensity r_J and residual s_J: U_s=Σs_J^n finite exp moment, q=U_s*r_J probability density exp-tail L², U_J=U_s*U_q. Contour renewal density u_q→1/Eq exponential, hence U_J decomposes exp-tail residual measure + density→1/EJ exponential. Overshoot TV convergence to equilibrium exponential including nonstrict contact (exact renewal atom exponentially small). Individual V,b may jump, but all killed derivative, terminal, strong packet and entropy proofs need only harmonic/TV and bound, unchanged. At high threshold finite tip atoms exp-small; limiting overshoot Exp(1) independent μ and marked weighted continuous tip density D_* via strong matching. Harmonic finite-part: replace true renewal V by affine k+c uniformly in central window **before** occupation test, so individual V jumps harmless. Exact c cancellation unchanged.
+
+For general k-step spread-out assumption apply Poisson inverse to P^k with forcing Σ_{j<k}P^j e, same original f and constant; affine too. Ladder J AC subcomponent: force initial negative run deeper than kR, then k-step block accepted by thinning its sum to bounded AC subdensity of p^{*k} (all block prefixes below0), append forced positive run long enough to cross. Each possible first ascent position law submeasure of convolution containing accepted block density; finite union positive bounded AC component. Reverse ladder analogous. Thus original one-step microscopic proof applies; p^{*k} only analytic device. No actual selection blocking.
+
+## 2. Exact measure-valued heat, including deterministic roots
+
+For direct mixture free n law = all-residual exp-small measure + AC density. Fourier for ≥2 density draws subtract ŝ^n+n r̂ ŝ^{n−1}, remainder bounded at high freq by n²|r̂|²ρ^{n−2}, integrable L². Uniform centered Gaussian density LLT O(1/n) of AC part; tilted AC density sup C/√n and residual exp. For k>1 apply block law to m complete k-step blocks then convolve bounded remainder, same density LLT O(1/n) and exp residual; small n use interval trivial bound. Killed thirds split: middle AC and reversed survival by exact Lebesgue duality yield usual two-end interval upper, residual exp absorb. Integrated Green unit bins from gambler positive-run.
+
+KMT final unrestricted reserve gives bulk endpoint law as BM density + O(L^-1.6 lnL) density + exp-small signed TV residual, uniformly deterministic start. Reverse near-wall buffer with V gives per-unit-bin TV entrance quantitative (valid V jumps). Forward bulk deterministic-root near-upper band by split time: first-half bulk density approximate + exp residual, push through second kernel via Lebesgue duality to reverse entrance; nonbulk intermediates bounded unit-bin product O(δ²/L²). Thus near-wall endpoint law in TV (not falsely pointwise) with density V_dual(d)BM inward derivative/L². Last arbitrary step pushes to overshoot density λ(o)=∫_{δ≥o}V_dual(δ−o)p(dδ), ∫λ=σ²/2, arbitrary inverse-polylog TV residual. Short-block and reciprocal fixed-width bands, central lower, near-wall return lower all from these integrated laws. No lattice compatibility or finite-time actual density premise.
+
+## 3. Actual stationary/local/trim and adaptive absolute transfer
+
+Actual relative kernel Feller and tagged compact reset as bounded-density proof. Count concentration despite mean atoms by generalized-inverse quantile grid with **both ≥/> evaluations** at each threshold, monotone interpolation, exact continuous count-tail integral. Local invariant jump continuity: for u=e^x H monotone-tail local limit, jump measure J_{Tu}≤p_at*J_u, since only atomic p contributes to jumps of Pu and clipping decreases. Spread-out implies p_at total<1 (purely atomic convolution never AC). Invariance + fixed compact jump bound with linearly bounded mean gives E J_u(I)≤C ρ^n(1+nR)→0. Thus continuous local fixedness proof (adjacent-time TV o(1) by density+exp residual), affine asymptote pointwise inverse, min0 wave b+C V continuous even renewal atoms by expected jump Ee^-J−1+C EJ=0; u'=b a.e., strict clipping. Actual ∫u=L², unit-bin TV entrance tested against empirical u0 using sup per bin ≤C integral preceding bin, clipping-safe far supremum≤L². Actual slope κ0 and h=ln(C_*W/(NL²)), C_*=κ0/C. Signed trim centroid same continuous +1 term, g_*=−c+μ3/(3σ²). All count heat, projection inverse, central/recovery and joint trim UI use interval uppers/continuous tests; L³EQ→2K g_*.
+
+Actual adaptive rare: per-time seam TV residual tested against bounded mark, sum sup g_{r-o,n}≤C(1+r) via terminal Mallein, absorbed by rates; long delay similarly. Exact e^{-j-k} overshoot cancellation and large/small seam pair excess, omitted strong packet unit-bin charges, background/angle transfer unchanged. Finite actual atom at overshoot/bins smoothed against limiting Exp(1) density; same B Jacobian gives c_*=D_*K/2. Weighted complement J-sensitive late seam requires no extra l: middle AC killed density domination at t~L² gives ≤C(d_source+1)(d_target+1)/L³ dy plus exp TV, push last step to bounded overshoot density, integrate Σg=U_{r-o}≤C; residual exp ×Σ sup g harmless. Then real central lower, weighted anchor/inverse tails, signed normalized M and centered D tests exact. Actual absolute constants unchanged:
+ L³ EM=2K[l−ln l−ln(4(α−2))]−2c_*ℋ+o(1),
+ L³ ED=2K[(α−2)l−ln l−ln(α−2)−γ+ln C_*]−2c_*ℋ+o(1).
+Exact stationary modified-sine telescope v_N=lnρ−ED+EM−EQ (bounded ln(wG) fixed N), lnρ=−K/L²+2Kαl/L³+o. Cancellation yields theorem.
+
+## Proof dependency and audit record
+
+Base full bounded-density theorem assembly [bounded-density theorem](../4430-bounded-density-exact-speed/theorem.md) and its seven component proofs, internally audited. New measure/atom/k-step extension package:
+- [microscopic-mixture.md](microscopic-mixture.md) — independent internal cold audit passed;
+- [measure-heat.md](measure-heat.md) — independent internal cold audit passed;
+- [wave-continuity.md](wave-continuity.md) — independent local lemma;
+- [stationary-trim.md](stationary-trim.md) — independent internal cold audit passed;
+- [actual-transfer.md](actual-transfer.md) — independent internal cold audit passed;
+- [general-convolution-transfer.md](general-convolution-transfer.md) — independent internal cold audit passed.
+
+Primary quantitative heat/terminal and coarse dependencies same as bounded-density assembly: Mallein arXiv:1503.03762, 1605.08292, KMT Part II 1976 (Theorem1/1B), prior renewal context Bardet–Christen–Fontbona arXiv:1504.06184; established bounded-family coarse width 4285. Novelty/priority separate. The new scope does not use pointwise density of singular p, exact tip atoms or phase Haar. No external peer review. More general purely singular nonarithmetic laws without AC convolution remain open in this proof package.
