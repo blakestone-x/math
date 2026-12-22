@@ -1,0 +1,5 @@
+# Unified branching-selection slowdown: repository review draft
+
+[Read the five-page PDF](unified-branching-review.pdf) or the [LaTeX source](unified-branching-review.tex). This draft consolidates the [leading relative theorem](../../audits/4309-universal-relative-ground-energy/theorem.md) and the [explicit cliff transition](../../audits/4309-universal-relative-ground-energy/cliff-transition.md). It treats the [finer subcritical expansion](../subcritical-branching-speed/subcritical-manuscript.pdf) as a separate result. The paper gives the half-line limit and renormalization in the text and links the local strip and reset modules at immutable revisions. It is a review draft, not a submission or external refereeing.
+
+With a standard TeX Live installation, run `pdflatex -interaction=nonstopmode -halt-on-error unified-branching-review.tex` twice. The checked repository PDF is 228,942 bytes; SHA-256 `97eeb7615c200567d8915bd0924a6c0c89673f7bbd3f604681702715525c21a8`. A local rebuild can differ at the byte level due to versions and PDF metadata. All five rendered pages were checked, and the six pinned module URLs resolved.
