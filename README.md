@@ -4,6 +4,8 @@
 
 ### Review shortlist (22 December 2026)
 
+**[Finite graph diameter for every fixed-distance component of the rational three-sphere](Rational-Unit-Sphere-Connectivity/dimension-four-finite-diameter-4469/theorem.md).** A fixed auxiliary quaternion trace shell has bounded generation on a simultaneous real/dyadic identity neighborhood, using unconditional Green–Tao–Ziegler prime linear forms and local-global quadratic norms. Compactness and Margulis–Platonov then give a uniform finite diameter for each q. No numerical sharp value claimed. Independent internal audit passed.
+
 **[Exact rational-sphere component membership and graph metrics](Rational-Unit-Sphere-Connectivity/component-and-metric-classification-4467/theorem.md).** Complete pairwise component criteria in dimensions four and five, exact diameter in every dimension ≥6, and sharp finite/infinite component-diameter dichotomy in dimension five. Inert-prime geodesic rays in dimension three are partial structure. Independent internal audits passed; external review pending.
 
 **[Exact connectedness classification for rational fixed-distance unit sphere graphs](Rational-Unit-Sphere-Connectivity/exact-dimensions-4463/theorem.md).** Completes both missing sufficiency directions in Yang–Lei–Dai arXiv:2612.34316v1 (Dec. 21): dimension 4 iff v₂(q)=0, dimension 5 iff v₂(q)≤1, together with their n≥6 and low-dimensional results. Quaternion norm-one MP/local filtration and elementary scalar dyadic transitions. [Exact dimension-four component counts](Rational-Unit-Sphere-Connectivity/exact-dimensions-4463/dimension-four-components.md) also proved; independently reconstructed and audited. Dimension-five exact component membership is now independently proved in the follow-on above; external review pending.
