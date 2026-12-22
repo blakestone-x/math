@@ -994,3 +994,5 @@ The proofs, Lean code and manuscripts here are released under the [Apache Licens
 ### Additional zero-forcing proofs
 
 [Linked triples and stars](Zero-Forcing/linked-triples-and-stars-4339/theorem.md) extend the coefficientwise comparison beyond matching-based residual blocks; see also [separate witness stars](Zero-Forcing/linked-triples-and-stars-4339/stars.md).
+
+- [Exact absolute stationary center-motion finite part (4386)](science/computational-time/audits/4386-absolute-motion-constant/theorem.md) — removes the logloglog divergence of this single term; full speed constant pending.
