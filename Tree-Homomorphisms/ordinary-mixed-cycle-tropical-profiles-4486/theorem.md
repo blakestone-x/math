@@ -5,7 +5,7 @@ Dec 22. Theorem extending ordinary Blekherman–Raymond even-only and odd-only c
 Let L finite nonempty set of lengths k>=3; E even lengths, O odd. For finite simple host X define S_k=hom(C_k,X)=tr(A_X^k). Number tropical profile is closed log-limit set of (log_R S_k)_k with all counts nonzero, R→infinity. Then it equals the polynomial-size rational LP projection: require x_k>=0 and, for each k, affine line a_k+b_k l with a_k,b_k>=0 satisfying equality at own coordinate x_k=a_k+b_k k and
  - if k even: a_k+b_k e<=x_e for every e in E;
  - if k odd: a_k+b_k e<=x_e for all e in E, and a_k+b_k ℓ<=x_ℓ for every odd ℓ>=k in O.
-This is a compact full mixed profile, with O(|L|²) inequalities. Hence all pure binomial inequalities among arbitrary finite mixtures of ordinary odd/even cycle homomorphism numbers are decidable in polynomial time (linear implication in this cone). No claim about vertex count/density or arbitrary polynomial inequalities.
+This is a compact full mixed profile, with O(|L|²) inequalities. Hence all pure binomial inequalities among arbitrary finite mixtures of ordinary odd/even cycle homomorphism numbers are decidable in polynomial time: positive-coordinate LP implication together with the elementary [zero-support guard](zero-support-guard.md), which covers all finite hosts. No claim about vertex count/density or arbitrary polynomial inequalities.
 
 ## 1. Crucial mixed interpolation inequality
 For every finite simple host X, even e>=2, and odd ℓ>k>e, one has
