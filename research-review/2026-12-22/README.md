@@ -6,6 +6,12 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**Random toric surfaces: Tien Questions 7.2 and 7.3:** [Exact limiting singularity law and convex-body index balance](../../Algebraic-Geometry/Tien-random-toric-index-law-convex-balance-2028/README.md). Almost-sure total variation geometric-mixture limit in original sup-norm random model; direct deterministic bijection, exact eventual equality under every norm and sharp finite defect bound (with small exceptions).
+
+**Deepest-point location for random-line polytope coverage:** [Joint Gaussian/exponential location law independent of Gumbel depth](../../Random-Geometry/Werman-polytope-joint-deepest-location-2025/README.md), both independent and dependent models.
+
+**Rank-BBM passive leading interval:** [Strong stationary selection and all finite expected Wasserstein orders](../../science/computational-time/manuscripts/General-Rank-BBM-Support-Gap-Stationary-2026/README.md). Removes support-to-tip requirement under strict rate gap and finite-edge hypotheses.
+
 **Three random covering problems:** [Werman Problems 9–11: Gumbel laws for independent and dependent spanned flats, and rate sharpness](../../Random-Geometry/Werman-full-spanned-flat-Gumbel-Problems-9-11-2017/README.md). All original dimensions, convex bodies and continuous densities for the limiting law, with exact implicit centering; explicit loglog order for Lipschitz densities. Independent and dependent models have the same law, including the clump regime. Sharpness over the class is proved using the uniform ball. Multiple internal audits; external review pending.
 
 **Generalized Collatz fixed-budget mergers:** [Beale's §12 fixed-budget structural question](../../Number-Theory/Beale-fixed-budget-primitive-merger-classification-2018/README.md). Complete reachable-loop criterion, exact maximal length when finite, eventual polynomial pattern count, and seven minimal budgets certified; not Collatz convergence.
@@ -130,6 +136,7 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 38. [All-tree degree-local stability and normalized Minkowski obstruction](../../Random-Completion/degree-local-and-Minkowski-obstruction-1530/README.md), independent finite local result, not additive counterexample.
 
 Additional audited results will be added in subsequent batches.
+
 
 
 
