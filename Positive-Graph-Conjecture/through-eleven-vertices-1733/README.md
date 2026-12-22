@@ -1,4 +1,6 @@
 # Positive graphs through eleven vertices
+
+> **Prior-art update (22 December 2026):** Joonkyung Lee and David Conlon announced a proof of the full Positive Graph Conjecture at the [17 November 2026 IBS seminar](https://dimag.ibs.re.kr/event/2026-11-17/); the [host confirms that the talk took place](https://dimag.ibs.re.kr/2026/joonkyung-lee-2026-seminar/). We have not independently reviewed a full public manuscript. These contributions are independent explicit restricted classifications and witnesses, not claims to be first to resolve an open unrestricted conjecture.
 Primary reduction CCHLL arXiv:1205.6510v2 §5 and component Lemma 6. Proof through ten vertices and exact checkers included; this packet extends the finite-order result to eleven.
 ## Reproduce
 - node positive-graph-order11-reg4-classification-1728.js > replay.json
