@@ -1,0 +1,35 @@
+# Outerplanar independent-set pair inequality and tight-vertex reduction for equitable four-colouring
+
+Primary target: Cranston–Mahmoud, Equitably Coloring Planar and Outerplanar Graphs, arXiv:2509.16123v3 (21 Dec 2026), Conjecture 1, lines 63–67, asks if every outerplanar n-vertex graph with α_v≥floor(n/s) for every vertex has equitable proper s-colouring, for s=4,5. Their Lemma 20 in v2 / corresponding appendix in v3 reduces s5 to s4. Targeted searches 22 Dec 2026 confirm still open, no matching complete proof/counterexample. We obtain a strong structural reduction for s4; not the full conjecture.
+
+## Theorem 1 (pair inequality)
+In every simple finite outerplanar graph G on n≥2 vertices, for every two distinct vertices a,b,
+α_a(G)+α_b(G)≥ceil(n/2),
+where α_v is maximum size of an independent set containing v.
+
+Proof. For n=2 immediate. Extend G on its existing vertex set to a maximal outerplanar graph H (outerplane completion); independent-set sizes can only decrease, so enough to prove inequality in H. Such an H is a triangulated polygon, has a Hamiltonian outer-boundary cycle, is 3-colourable, and its weak dual of triangles is a tree. If a,b adjacent in H, choose any proper 3-colouring. They occupy different classes, and the third has size ≤floor(n/2) by the boundary cycle. Thus their two class sizes sum to ≥ceil(n/2), proving the claim.
+
+If a,b nonadjacent in H, a separating chord uv separates them into sides A and B with shared endpoints T={u,v} and no cross edges between A\T and B\T. To see the separator, triangles incident to a form a connected subtree of the weak dual, likewise b; these subtrees are disjoint since the hubs are nonadjacent. Follow the dual path between them and pick an edge exiting a's subtree; its shared primal chord uv excludes a,b, has a-triangle on its A side and separates the hubs. In particular a adjacent u,v (used later).
+
+Let X be private A-side neighbours of a, Y private B-side neighbours of b, W_A remaining private A-side vertices other than a, W_B corresponding for b. Thus n=4+|X|+|Y|+|W_A|+|W_B|. Put w_A=α(H[W_A]), w_B=α(H[W_B]), treating empty as 0. In a proper 3-colouring, a's colour contains no vertex of X; its part of W_A has size ≤w_A. Thus at least one of the other two colour classes restricted to X∪W_A has size at least (|X|+|W_A|−w_A)/2. Similarly one class in Y∪W_B has size at least (|Y|+|W_B|−w_B)/2. Since the sides have no private cross edges, combining a, a maximum independent set in W_A, and that B-side large class yields an independent set; analogously for b:
+α_a(H)≥1+w_A+(|Y|+|W_B|−w_B)/2;
+α_b(H)≥1+w_B+(|X|+|W_A|−w_A)/2.
+Adding gives α_a(H)+α_b(H)≥n/2+(w_A+w_B)/2≥n/2. All sizes integers, so ceil suffices. QED.
+
+## Theorem 2 (two tight vertices force equitable four-colouring)
+Let G be outerplanar on n=4q vertices. If there are two distinct vertices a,b with α_a(G)=α_b(G)=q, then G has an equitable 4-colouring. No separate lower bound on other α values is needed.
+
+Proof. q=1 immediate. Extend to a maximal outerplanar graph H, so the two α values ≤q. Theorem 1 within H gives sum ≥2q, thus both equal q. If a,b adjacent in H, in a proper 3-colouring their two classes have sizes ≤q, third ≤2q, and sum=4q forces exactly q,q,2q. Split third independent class into equal halves, giving proper equitable 4-colouring of H and G.
+
+Suppose a,b nonadjacent in H. Use the separator uv and private sets from the nonadjacent proof of Theorem 1, choosing the separating chord exiting the a-star, so a adjacent u,v. Equality forces w_A=w_B=0, hence W_A=W_B=∅. Every private vertex on the A side other than a lies in X=N(a) on that side, and every private vertex on B except b lies in Y=N(b). The neighbours of any vertex in maximal outerplanar H induce a simple path (the consecutive incident triangular faces, no edges between nonconsecutive neighbours), so X,Y each induce disjoint unions of paths. Since α_a(H)=q and a is nonadjacent to all of Y, |Y|≤2q−2; analogously |X|≤2q−2. Their sizes sum to 4q−4, hence both exactly 2q−2.
+
+We need one elementary boundary fact: among separator endpoints u,v, at least one has at most one neighbour in Y. If b adjacent both, each has the other as a common neighbour with b; no K2,3 in outerplanar graph then gives at most one additional Y neighbour each. If b adjacent exactly one endpoint, the other lies in a one-vertex pocket between consecutive b-neighbours along the B-side outer boundary (one of these two neighbours is the adjacent endpoint). A triangulated pocket with one vertex is an ear, so the nonadjacent endpoint has just one neighbour in Y. If neither u nor v adjacent b, they are the only two b-nonneighbours on the B-side polygon and consecutive along its outer-boundary root edge uv. They lie in a single two-vertex pocket between consecutive b-neighbours x,y∈Y, a quadrilateral x,u,v,y closed by edge xy. Its triangulation adds exactly one diagonal, either xv or uy. One of u,v consequently has just one neighbour in Y. No edges from pocket interior to other b-neighbours are possible because they would cross the star edges of b or the pocket boundary. This proves the fact. Relabel u,v so v has at most one Y neighbour. On A side, u has at most one X neighbour as a is adjacent both u,v and v is a common neighbour of a,u; K2,3 exclusion bounds their total common neighbours by two.
+
+Every disjoint union of paths with even total order admits a proper 2-colouring with equal class sizes: each even path balanced, an even number of odd paths remain, and choose opposite imbalances equally many times. Such a balanced colouring can be globally interchanged to place any one prescribed vertex in either class. Thus partition X=X0⊔X1 and Y=Y0⊔Y1 into equal independent halves of order q−1, orienting X's partition to put u's possible sole X neighbour into X0 and Y's similarly to put v's possible sole Y neighbour into Y0. Since no edges cross private sides, the four classes
+{a}∪Y0, {b}∪X0, {u}∪X1, {v}∪Y1
+are all independent, all have order q, and partition H. QED.
+
+## Corollary for the conjecture
+Let G be an outerplanar counterexample to Conjecture 1 at s=4 and q=floor(n/4). Assume the local condition α_v≥q for all v. Then at most one vertex has α_v=q. For n≡0 mod4 this is Theorem 2; otherwise two such vertices would violate Theorem 1. If such a vertex exists, its degree is ≥n−3q+2: since outerplanar graphs are 3-colourable, α_v≥1+ceil((n−d(v)−1)/3), and α_v=q forces n−d(v)−1≤3(q−1). Thus a putative counterexample has a unique very high-degree obstruction in terms of individual independent-class slack, or every vertex has at least q+1 independent-set capacity. The challenge remains to make all four classes simultaneously; this does not claim the full conjecture.
+
+Independent exact computation tested many larger randomly generated maximal outerplanar graphs and targeted tight-hub fan triangulations (n=24–60), found only no-equitable cases violating local α condition and no counterexample; finite sampling is not a proof and exact count logs tracked separately. Fresh independent cold audit of the structural lemmas and novelty gate requested.
