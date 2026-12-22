@@ -1,0 +1,53 @@
+# Bridge connectors permit simultaneous exterior hits in the signed ST book
+
+Use the distinct genuine cuts, symmetric Euler completion, simple real chord graph, and central book from [4314](../page-side-multiplicity-4314/theorem.md). The central real class \(AB\) has maximum degree at most two on original labels. A page \(D\) is any quotient component adjacent both to \(A\) and to \(B\). Each class from either central component \(S\in\{A,B\}\) to any other quotient component besides the opposite central component is a real matching on original labels.
+
+For each \(S\in\{A,B\}\), every page \(D\), and each component \(E\notin\{A,B,D\}\), build an auxiliary bipartite **multigraph** on those original labels of \(D\) and \(E\) which have a real neighbor in \(S\). Include each real \(D\)–\(E\) chord between two such labels. Also include a marked connector \(d_a e_a\) whenever the same \(a\in S\) has real spokes to \(d_a\in D\) and \(e_a\in E\). Keep an actual chord and a connector joining the same labels as separate edges. Distinct connectors are disjoint by the matching assumptions. Assume every connector is a bridge in this auxiliary multigraph.
+
+**Theorem.** The conclusions of 4314 hold under this bridge condition instead of its outside guard. Thus either a genuine splice retains all old vertices and the prescribed endpoints, or no real nonloop \(AB\) chord crosses any real nonloop, and no page arm crosses any real nonloop incident with either central component. As before, there is no claim about crossings with quotient loops or with page-side exterior chords that do not meet \(A\) or \(B\). The revised Du–Zhan conjecture is not settled.
+
+## Even degree forces the connector crossings away
+
+Assume no splice. We use only the distinct-slot four-center lemma and signed quotient rows of [4259](../subcubic-transition-4259/theorem.md) and [4314](../page-side-multiplicity-4314/theorem.md). Any real chord crossing another real chord must share an original endpoint, and the nonloop interlacers of a real chord have even incidence at every quotient component.
+
+Fix \(S,D,E\) as above. For any actual real \(DE\) chord \(de\), its possible real crossing chords meeting \(S\) are only the \(S\)-spoke at \(d\) and the \(S\)-spoke at \(e\), at most one each. Its row at \(S\) forces both to cross or neither; this also forbids a lone spoke crossing when one endpoint lacks an \(S\)-mate. Select the auxiliary edge \(de\) if both spokes cross that chord. Select a connector \(d_a e_a\) if \(ad_a\) and \(ae_a\) cross.
+
+For a \(D\)-label \(d\) in the auxiliary graph with \(S\)-mate \(a\), consider the row of \(ad\) at \(E\). Any real crossing chord counted there must share \(a\) or \(d\). Those through \(d\) are exactly the incident selected actual edges, by the preceding row test at \(S\). The one possible crossing through \(a\) is \(ae_a\), counted exactly when the connector is selected. Hence the selected auxiliary edges have even degree at \(d\). The symmetric row at \(D\) for an \(E\)-label proves the same there. A finite even-degree subgraph contains no bridge of the ambient graph: count degree sum modulo two on one side of the bridge cut. Consequently none of the connectors are selected. In particular every page arm has no crossing through its central endpoint to any outside \(E\); its remaining exterior interlacers all run through its page endpoint, in even numbers for each \(E\).
+
+This is precisely the row property replacing the outside guard in the proof of 4314. To track the dependence explicitly: the row at the page now forbids an opposite-central arm crossing (its exterior contributions are all even), and the row at the opposite central component forces zero or two central \(AB\) crossings for an arm. The \(AB\) color propagation therefore remains valid. In the alternating case, the middle-arm signed row at the central component sees only the two associated \(AB\) arcs, as exterior crossings lack central endpoints; omitted chords incident with the central component of the terminal gap still cross none of the retained group and cancel within their gaps. Thus the partial-flow contradiction, paired-core reinsertion, and no-crossing conclusions of 4314 go through without any new assumptions about exterior page-side multiplicity.
+
+The bridge guard includes 4314: before adding connectors, the page endpoint of every connector under that guard has no actual neighbor on the other side, and it lies in at most one connector, so the connector is pendant. More generally the new method permits every auxiliary component to have arbitrarily many cycles of actual edges, and even permits several connectors, provided none lies on an auxiliary cycle. It is exact **for the isolated parity argument**, in this sense: a nonbridge connector lies on an auxiliary cycle, and selecting that cycle is consistent with these even-degree equations. This does not assert that the cycle's selected crossings have a genuine word realization.
+
+## Strict example with both exterior compensation candidates present
+
+Take four quotient components \(A,B,D,E\), with seven cyclically indexed labels in each. Use the full genuine-word construction of 4314: a forward virtual distance-one cycle and a bidirected real distance-two cycle per component, then append reverse virtual closed excursions and restore the seam for the symmetric completion. Use the following additional real bidirected edges:
+\[
+\begin{array}{ll}
+AB:& a_0b_0,\ a_0b_1,\ a_1b_0,\ a_1b_1,\\
+AD:& a_0d_0,\ a_1d_1,\\
+BD:& b_0d_2,\ b_1d_3,\\
+AE:& a_0e_0,\ a_2e_2,\\
+DE:& d_1e_0,\ d_0e_2.
+\end{array}
+\]
+Here \(D\) is the only page. For \(S=A\), the auxiliary graph contains the path \(d_1-e_0-d_0-e_2\), with middle edge the sole connector. For \(S=B\), there is no connector because \(BE\) is empty. The arm \(a_0d_0\) fails the 4314 outside guard: \(a_0\) and \(d_0\) both meet \(E\), and even the exterior endpoint \(e_0\) itself meets \(D\). The auxiliary path nevertheless excludes an \(a_0d_0\)–\(a_0e_0\) crossing under the no-splice hypothesis. The directed source for the genuine word is balanced and strongly connected, every label occurs at least three times, and the original real chord graph is simple. This only witnesses strictness of the hypotheses on genuine words; it is not an example lacking a splice.
+
+Primary formulation: [Du–Zhan, arXiv:2612.21926v1, §3](https://arxiv.org/html/2612.21926v1#S3). 4314 is the exact dependency for downstream signed book arguments. The preceding parity argument alone makes no claim when a connector lies on an auxiliary cycle. The separate alternating-cycle argument below covers such cycles under an added hypothesis. No novelty, priority, or external peer-review claim.
+
+
+## Equivalent projected cycle-space guard
+
+Contract every marked connector in the auxiliary graph (retaining loops and parallel edges). Each actual edge takes its orientation from its physical \(D\)-label to its physical \(E\)-label. A projected loop corresponds to a genuine real triangle \(a,d_a,e_a\), with all six directions at distinct genuine cuts, and already gives the [4259](../subcubic-transition-4259/theorem.md) triangle splice. Thus, after disposing of this case, the bridge guard is equivalent to asking that every simple projected cycle, including any parallel two-edge cycle, use at each vertex either two incoming or two outgoing edges.
+
+Indeed, a simple projected cycle lifts to a split cycle by inserting the unique connector at every mixed-incidence vertex, and no connector at same-side vertices. Conversely a split cycle using a connector projects to an even edge set of original \(DE\)-edges, which decomposes into edge-disjoint simple cycles. At a contracted vertex whose connector was used, the selected \(D\)- and \(E\)-incidences each have odd parity (the two split vertices each had that connector plus one real edge). Hence at least one constituent cycle has mixed incidence. Equivalently, under the projected guard any even selected edge set has even outdegree and even indegree separately at every vertex, which forces each spoke-crossing indicator to vanish. A forest of projected edges is sufficient, but not required.
+
+
+## Stronger guard: allow alternating connector cycles
+
+The theorem remains valid with the bridge guard replaced by the following weaker assumption: **every simple auxiliary cycle containing a connector alternates actual \(DE\)-edges and connectors**. Length-two cycles formed by a parallel actual edge and connector are included. Cycles containing only actual edges are unrestricted. This is stronger than the parity-only theorem in mathematical coverage: it permits nonbridge connectors on actual auxiliary cycles.
+
+If a connector were selected, the selected even subgraph would contain a simple cycle through it. By assumption that cycle alternates. Expand each connector \(d_a-e_a\) along its pair of genuine real spokes \(d_a-a-e_a\). The resulting original cycle is simple: its \(D/E\) labels came from a simple auxiliary cycle, and the expanded central labels are distinct because different connectors correspond to different mates. Every pair of cyclically adjacent original chords crosses. At a central vertex this is precisely connector selection; at any other vertex it is the selection of its actual \(DE\) edge, which crosses both mating spokes. All other pairs are disjoint and do not cross under no splice. A length-two auxiliary cycle expands to a genuine bidirected real triangle, which splices by 4259. Any longer auxiliary cycle has length at least four and expands to a cycle of length at least six, so the [4289 full cyclic interlacement theorem](../parallel-triangle-splices-4289/theorem.md) gives a genuine splice. This contradiction excludes every selected connector, leaving the same downstream 4314 argument.
+
+To see strictness over the bridge variant, in the four-component construction replace the \(AE\) layer by \(a_0e_0,a_1e_1\) and the \(DE\) layer by \(d_0e_1,d_1e_0\). The auxiliary graph for the \(A,D,E\) triple is a four-cycle whose two connectors and two actual edges alternate, so neither connector is a bridge. There are no \(B\)-side connectors. This is a strict example of hypotheses, not a word with no splice. The projected parity-only source/sink guard fails here: the alternating auxiliary four-cycle contracts to two opposite-oriented parallel edges in the projection.
+
+An internal audit checked the selected auxiliary even-degree graph, projected cycle equivalence, genuine examples, and why a selected alternating cycle gives a simple fully interlaced original cycle.
