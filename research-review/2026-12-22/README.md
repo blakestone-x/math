@@ -6,7 +6,7 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Priority reading guide
 
-**New high-reach results to review:** [Optimal series-parallel zero-free disk](../../Chromatic-Polynomials/Series-Parallel-Optimal-Zero-Free-Disk-2208/README.md), [Every fixed-size polynomial margin cycle](../../Combinatorial-Games/Riis-Polynomial-Margins-All-Fixed-Cycle-Sizes-2206/README.md), [25-year generalized-theta root conjecture](../../Chromatic-Polynomials/Generalized-Theta-Extremal-Root-Conjecture-2158/README.md), [Kurz scoring committee question](../../Scoring-Games/Kurz-Disconnected-Attainable-Parameters-2139/README.md), [arbitrary graphs on rank-one hosts](../../Random-Completion/ZWW-rank-one-all-graphs-2143/README.md), [Both Hamming crossing conjectures](../../Discrete-Geometry/Hamming-Ternary-Unit-Crossing-2133/README.md), [Exact eight-direction tomography minimum n(2,8)=12](../../Discrete-Tomography/Alpers-Gritzmann-Eight-Directions-Minimum-12-2104/README.md) and [sharp simplex partial-cover curve / Euler-constant full density lower](../../Convex-Geometry/Simplex-covering-Euler-constant-sharp-partial-cover-2103/README.md).
+**New high-reach results to review:** [MPZ spectrum conjecture and complex dichotomy](../../Chromatic-Polynomials/Chromatic-Evaluation-Spectrum-Dichotomy-2215/README.md), [Universal submodular gain theorem](../../Random-Completion/Universal-Submodular-Gain-FKG-Host-2212/README.md), [Optimal series-parallel zero-free disk](../../Chromatic-Polynomials/Series-Parallel-Optimal-Zero-Free-Disk-2208/README.md), [Every fixed-size polynomial margin cycle](../../Combinatorial-Games/Riis-Polynomial-Margins-All-Fixed-Cycle-Sizes-2206/README.md), [25-year generalized-theta root conjecture](../../Chromatic-Polynomials/Generalized-Theta-Extremal-Root-Conjecture-2158/README.md), [Kurz scoring committee question](../../Scoring-Games/Kurz-Disconnected-Attainable-Parameters-2139/README.md), [arbitrary graphs on rank-one hosts](../../Random-Completion/ZWW-rank-one-all-graphs-2143/README.md), [Both Hamming crossing conjectures](../../Discrete-Geometry/Hamming-Ternary-Unit-Crossing-2133/README.md), [Exact eight-direction tomography minimum n(2,8)=12](../../Discrete-Tomography/Alpers-Gritzmann-Eight-Directions-Minimum-12-2104/README.md) and [sharp simplex partial-cover curve / Euler-constant full density lower](../../Convex-Geometry/Simplex-covering-Euler-constant-sharp-partial-cover-2103/README.md).
 
 These are selected for complete answers to named questions and breadth of independently audited results, not an externally established significance ranking. The detailed release list below preserves the exact scope and earlier steps.
 
@@ -20,6 +20,16 @@ These are selected for complete answers to named questions and breadth of indepe
 8. [Symmetric matrix Mahler closure](../../Convex-Geometry/Matrix-Inertia-Mahler-Unconditional-Block-Composition-2036/README.md) and [nonsymmetric determinant closure](../../Convex-Geometry/Nonsymmetric-Inertia-Mahler-Block-Composition-2042/README.md): substantial verified families, not full conjectures.
 
 ## Highest reach
+
+**Generalized theta runner-up:** [Eventually one length-four path, gap asymptotic 1/log k](../../Chromatic-Polynomials/Generalized-Theta-Runner-Up-2217/README.md), distinct from earlier all-graph fixed-corank runner-up.
+
+**Infinite catalecticant rank family:** [Mersenne-degree rational forms with a power-adjacent number of distinct rational factors](../../Discrete-Tomography/Sato-Mersenne-Degree-Rank-2218/README.md); no enumeration, conditional tomography moment consequence.
+
+**Miyazaki–Pohoata–Zheng Conjecture 6.1:** [Complete complex chromatic-evaluation spectrum growth dichotomy](../../Chromatic-Polynomials/Chromatic-Evaluation-Spectrum-Dichotomy-2215/README.md), exp((1/2−o(1))n log n) for all complex nonexceptional values, sharp-order algebraic classification.
+
+**Universal equal-singleton submodular gain:** [Sharp random-retention inequality and FKG kernels](../../Random-Completion/Universal-Submodular-Gain-FKG-Host-2212/README.md), all uniform source hypergraphs in the stated host class; related normal-polymatroid minorant credited.
+
+**Riis quartic local measure:** [Two-term local law and nearest-witness length at p4](../../Combinatorial-Games/Riis-Quartic-Local-Measure-2212/README.md), extends source theorem from v=2,3,5 with precise scope.
 
 **Riis arbitrary-border cycle growth:** [Superpolylogarithmic strengthening beyond n^(m+2)](../../Combinatorial-Games/Riis-Arbitrary-Border-Cycle-Count-2208/README.md) in every open bias interval, union over coins; n^5 log n triple growth fails for arbitrary borders.
 

@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{Sharp random-retention gains for monotone submodular functions\\
+and a random-completion theorem for FKG kernels}
+\author{Blake Stone}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a normalized monotone submodular function on an $m$-element set have a common positive singleton value. We prove that the additive gain of its power transform under independent random retention is bounded by the corresponding modular maximum, strictly unless the function is modular. The bound includes a sharp normalized zero-completion endpoint. A known normal-polymatroid minorant, expressed constructively as coverage, preserves every singleton and the full-set value while lying below the original submodular function on all subsets. For weighted coverage functions, tilted stationary splitting and a surplus-singleton deletion argument prove the needed sharp inequality. The Fortuin--Kasteleyn--Ginibre correlation inequality then yields exact scalar-optimal random completion for arbitrary finite uniform source hypergraphs with symmetric coordinatewise nondecreasing, lattice-log-supermodular vertex-label kernels. Equality forces a constant kernel for every nonmatching source. This supplies a non-rank-one host class for the Zhao--Wang--Zhou problem, without claiming the unrestricted graphon conjecture.
+\end{abstract}
+
+\section{The sharp submodular gain bound}
+Let $m\ge2$, $0<p<1$, and $q=1-p$. Write
+\[
+ \Lambda_m(p)=\max_{0\le u\le1}((p+qu)^m-u^m),\quad
+ \rho_m(p)=\frac{p q^{1/(m-1)}}{1-q^{m/(m-1)}},\quad
+ \lambda_m=(1-1/m)^{m-1}.
+\]
+The unique maximizing density in the first expression is $\rho_m(p)\in(0,1)$, by differentiation; $\Lambda_m(p)>p^m$. The endpoint scalar expression $m(1-u)u^{m-1}$ has unique maximum $\lambda_m$ at $u=(m-1)/m$.
+
+\begin{theorem}\label{main}
+Let $E$ have $m$ elements, and let $f:2^E\to \mathbb R_{\ge0}$ be normalized, monotone and submodular; that is, $f(\varnothing)=0$, $f(A)\le f(B)$ for $A\subseteq B$, and
+\[
+ f(A)+f(B)\ge f(A\cup B)+f(A\cap B).
+\]
+Suppose that $f(\{e\})=d>0$ for every $e\in E$. Set $C=f(E)$, and let $H$ retain the elements of $E$ independently with probability $q$. For $0\le x\le1$, using $0^0=1$,
+\[
+ \E x^{f(H)}-x^C\le\Lambda_m(p),\qquad
+ \lim_{p\downarrow0}\frac{\E x^{f(H)}-x^C}{p}\le\lambda_m.
+\]
+Both bounds are strict unless $f(A)=d|A|$ for every subset $A$. In this modular case equality holds precisely at $x^d=\rho_m(p)$ and $x^d=(m-1)/m$, respectively.
+\end{theorem}
+
+\section{Coverage minorants}
+A weighted coverage function on $E$ is a set function of the form
+\[
+ g(H)=\sum_{\substack{B\subseteq E\\ B\cap H\ne\varnothing}} a_B,\qquad a_B\ge0.
+\]
+Equivalently $g(H)$ is the measure of the union of sets indexed by $H$. We will not require a coverage representation equal to $f$ on all subsets. The following is Suciu's normal-polymatroid minorant lemma \cite[Lemma 6.8 and Appendix E]{Suciu}, also discussed by Hannula \cite[Section 4.4]{Hannula}; a normal polymatroid is exactly a nonnegative sum of these coverage indicators. We independently recovered the same contraction-and-maximum proof before identifying the reference; the interval formulation below is its transparent measure representation.
+\begin{lemma}[Singleton- and full-set-preserving minorant]\label{coverage}
+For every finite normalized monotone submodular function $f$ (allowing unequal singleton values), there is a weighted coverage function $g$ such that $g(H)\le f(H)$ for every $H$, $g(E)=f(E)$, and $g(\{e\})=f(\{e\})$ for each $e$.
+\end{lemma}
+\begin{proof}
+Induct on $|E|$; the empty case is immediate. Choose a pivot $e\in E$ and write
+\[
+ f_e(H)=f(H\cup\{e\})-f(\{e\}),\qquad H\subseteq E\setminus\{e\}.
+\]
+This contraction is normalized, monotone and submodular. By induction obtain sets $A'_j$ on a measure space whose union measures equal a minorant for $f_e$, with exact singleton measures $f_e(\{j\})$ and full union measure $f_e(E\setminus\{e\})$. Add a disjoint interval $I$ of length $f(\{e\})$ and set $A_e=I$. For each $j\ne e$, let $A_j=A_j'\cup I_j$ where $I_j$ is an initial subinterval of $I$ of length
+\[
+ \ell_j=f(\{j\})-f_e(\{j\})
+      =f(\{e\})+f(\{j\})-f(\{e,j\}).
+\]
+Submodularity and monotonicity imply $0\le\ell_j\le f(\{e\})$. All singleton measures are correct, and the full union measure equals $f(E)$.
+
+If $e\in H$ then the inside union measure is exactly $f(\{e\})$; the outside union is bounded by $f_e(H\setminus\{e\})$, giving $g(H)\le f(H)$. If $\varnothing\ne H\subseteq E\setminus\{e\}$, the inside union of nested intervals is $\max_{j\in H}\ell_j$. Diminishing returns for the marginal of $e$ gives
+\[
+ \ell_j=f(\{e\})-(f(\{e,j\})-f(\{j\}))
+       \le f(\{e\})-(f(H\cup\{e\})-f(H)).
+\]
+Hence the combined union measure is at most
+\[
+ f_e(H)+f(\{e\})-f(H\cup\{e\})+f(H)=f(H).
+\]
+The empty union is zero. Each point in the finite family of sets has one of at most $2^{|E|}$ membership patterns; their measures are weights $a_B$ in a finite coverage representation. This completes the induction.
+\end{proof}
+
+\section{The sharp gain inequality for coverage}
+We prove the coverage bound self-containedly, using the splitting mechanism for uniform-incidence matroid sums from the companion work \cite{rank}. Start with integer weights, viewing the supports as a multiset of nonempty subsets $B$ with each $e$ appearing in the same positive integer number $d$ of supports. Write $S(H)$ for the number of supports touched by $H$, $C=S(E)$, and $A=\E x^{S(H)}$. Define the deficit $\Delta=dm-C=\sum_B(|B|-1)$, the number $K$ of nonsingleton supports, and $j_e$ the number of singleton supports on $e$. Thus
+\[
+ C=K+\sum_e j_e,\qquad 0\le j_e\le d .
+\]
+We prove the sharp positive-completion bound by induction on $\Delta$, simultaneously for all $d$. When $\Delta=0$ all supports are singletons, so $S(H)=d|H|$. Otherwise $K>0$. At $x=0$ and $x=1$ the gains are $p^m$ and zero, both strict. At any interior stationary point, put
+\[
+ z=x^C/A,\qquad
+ \mu(H)=p^{m-|H|}q^{|H|}x^{S(H)}/A .
+\]
+Stationarity gives $Cz=\E_\mu S(H)$.
+
+For each incidence of $e$ in a nonsingleton support $B$, replace that support by $B\setminus\{e\}$ and the singleton $\{e\}$. The full exponent increases by one and the retained exponent increases by one exactly when both $e\in H$ and $H\cap(B\setminus\{e\})\ne\varnothing$. Writing $b_{B,e}$ for the probability of this event under $\mu$, the gain change equals $A(1-x)(z-b_{B,e})$. The operation preserves uniform incidence and reduces the deficit by one.
+
+Conditional on $H\setminus\{e\}$, addition of $e$ increases the coverage exponent by some $\ell\in\{0,\ldots,d\}$, so its tilted inclusion probability is $qx^\ell/(p+qx^\ell)\le q$. In particular
+\[
+ b_{B,e}\le q\Prb_\mu(H\cap(B\setminus\{e\})\ne\varnothing)
+        <q\Prb_\mu(H\cap B\ne\varnothing),
+\]
+where strictness follows from positive probability of $H=\{e\}$.
+
+\paragraph{Case $K\ge d$.}
+Suppose every candidate split satisfies $b_{B,e}\ge z$. Then $z\le q$ and the $K$ nonsingleton supports contribute strictly more than $Kz/q$ to $\E_\mu S(H)$. Let $L=\#\{e:j_e=d\}$ be the number of elements incident only to singleton supports, and let $B_0=\sum_{e:j_e<d}j_e$. Each of the latter elements has a nonsingleton incidence with $b\ge z$, so its inclusion probability is at least $z$. Every all-singleton element, however, has tilted inclusion probability exactly $qv_d$ with $v_d=x^d/(p+qx^d)$. Using $C=K+B_0+dL$, stationarity gives
+\[
+ Cz>Kz/q+B_0z+dLqv_d,\qquad
+ dL(1-qv_d/z)>Kp/q.
+\]
+For $L=0$ this is impossible. Otherwise the pointwise bound $S(H)\le K+\sum_{e\in H}j_e$ gives
+\[
+ A\ge x^K\prod_e(p+qx^{j_e}),\qquad z\le v_d^L.
+\]
+Since also $z\le q$, we have $qv_d/z\ge qz^{1/L-1}\ge q^{1/L}$. The last stationarity inequality has left-hand side at most
+\[
+ dL(1-q^{1/L})\le-d\log q<dp/q\le Kp/q,
+\]
+a contradiction. Thus at an interior global maximum some split strictly improves the gain. Since the deficit decreases by one, the induction hypothesis bounds the improved maximum by $\Lambda_m(p)$, proving the original maximum strict.
+
+\paragraph{Case $0<K<d$.}
+Each element has at most $K$ nonsingleton incidences and hence at least $d-K$ singleton incidences. Delete exactly $d-K$ singleton supports on each element. The reduced system has incidence $d'=K$ and the same $K$ and deficit; it satisfies the just-proved case of this induction step. Its exponent and full rank are $S'(H)=S(H)-(d-K)|H|$ and $C'=C-(d-K)m>0$. For any interior $x$, fix $P=x^C$ and put $\theta=C'/C\in(0,1)$. Then
+\[
+ \frac{S(H)}C=\theta\frac{S'(H)}{C'}+(1-\theta)\frac{|H|}m.
+\]
+Convexity of the exponential implies
+\begin{equation}\label{eq:interp}
+ x^{S(H)}\le
+ \theta(P^{1/C'})^{S'(H)}+(1-\theta)(P^{1/m})^{|H|}.
+\end{equation}
+The expectation minus $P$ is thus bounded by a convex combination of a strict reduced-system gain and a scalar gain. This proves strictness and completes the induction. There is no circular step: the $K\ge d$ branch was proved using only the smaller deficit, and then the $K<d$ branch reduces to it at the same deficit.
+
+\paragraph{Normalized endpoint.}
+Deleting one element $e$ from the full set lowers the coverage rank exactly by the number $j_e$ of its singleton supports. Thus at $0<x<1$ the derivative is
+\[
+ D=x^C\sum_e(x^{-j_e}-1).
+\]
+For $K\ge d$, convexity of $s\mapsto x^{-s}-1$ on $[0,d]$ gives
+\[
+ D\le\frac{C-K}{d}(1-x^d)x^{C-d}
+   \le(C/d-1)(1-u)u^{C/d-1},\qquad u=x^d.
+\]
+If $C=d$ this is zero; otherwise the last expression is at most $(1-d/C)^{C/d}<e^{-1}<\lambda_m$. For $0<K<d$, divide the bound from \eqref{eq:interp} after subtracting $P$ by $p$ and take the limit; the reduced endpoint is strict. Boundary derivatives vanish because $m\ge2$. If $K=0$, the endpoint is scalar as asserted.
+
+\paragraph{Real weights.}
+Normalize the common incidence weight to one (absorbing its original value into $x$). The feasible vector of weights for the finite collection of nonempty supports lies in the compact rational polytope given by $a_B\ge0$ and $\sum_{B:e\in B}a_B=1$ for every $e$. At its rational vertices clear denominators, turn the integer weights into multiplicities, and apply the preceding theorem with the corresponding rescaling of the base. For a convex combination of such vertices with coefficients $\alpha_s$, write $S_s(H)$ and $C_s$ for the exponents. Every $C_s\ge1$; at fixed original $P=x^C$ we have the identity
+\[
+ \frac{S(H)}C=\sum_s\frac{\alpha_s C_s}{C}\frac{S_s(H)}{C_s}.
+\]
+Exponential convexity and the same gain and endpoint averaging as above prove the bound for arbitrary real weights. If a nonsingleton weight is positive, some rational vertex occurring with positive coefficient also has a positive nonsingleton weight. The bound is strict at that vertex, so the combination is strict. This completes the coverage theorem.
+
+\paragraph{Completion of the proof of Theorem~\ref{main}.}
+Apply Lemma~\ref{coverage} to $f$, with coverage minorant $g$. Since $g\le f$ and the full values agree, $0<x<1$ gives
+\[
+ \E x^{f(H)}-x^{f(E)}\le\E x^{g(H)}-x^{g(E)}.
+\]
+The weights of $g$ have the same singleton incidence $d$ and hence satisfy the coverage theorem. If $f$ is not modular then $C<dm$: otherwise the inequalities $f(E)\le f(H)+d(m-|H|)$ and $f(H)\le d|H|$ would force $f(H)=d|H|$ for every $H$. Therefore $g(E)=C<dm$ and $g$ has a positively weighted nonsingleton support. Its gain is strictly bounded, as required. The endpoint inequality follows by the same domination for every $p>0$ and a one-sided limit. At fixed $x$ all these expectations are finite polynomials in $p$, so the derivatives exist. The boundary cases have gain $p^m$ or zero; the modular case is the scalar expression. This concludes the proof.
+
+\section{A graphon and hypergraphon criterion}
+Fix a positive integer $r\ge2$ and a symmetric measurable kernel $W:[0,1]^r\to[0,1]$. Here a kernel uses only independent vertex labels, not higher-order latent variables. Let $F$ be a finite $r$-uniform hypergraph with $m\ge2$ labelled edge objects, parallel edges allowed but each edge containing $r$ distinct vertices. For $H\subseteq E(F)$ write
+\[
+ t(H,W)=\int_{[0,1]^{V(F)}}\prod_{e\in H}W((x_v)_{v\in e})\,d\mathbf x,
+ \qquad W_p=p+qW.
+\]
+The expansion over edge subsets gives
+\[
+ t(F,W_p)=\sum_{H\subseteq E(F)}p^{m-|H|}q^{|H|}t(H,W).
+\]
+In particular Theorem~\ref{main} applies at $x=e^{-1}$ whenever all $t(H,W)$ are positive, the edge mean lies strictly between zero and one, and the edge-indexed function $f(H)=-\log t(H,W)$ is submodular. Equivalently the density function is log-supermodular:
+\begin{equation}\label{eq:logt}
+ t(A\cup B,W)t(A\cap B,W)\ge t(A,W)t(B,W)
+ \quad (A,B\subseteq E(F)).
+\end{equation}
+Monotonicity of $f$ follows from $0\le W\le1$, and its singleton is always $-\log\int W$. This criterion does not itself hold for arbitrary graphons and sources.
+
+\begin{theorem}[Monotone log-supermodular kernels]\label{thm:FKG}
+Let $W$ be symmetric, pointwise coordinatewise nondecreasing, and satisfy the lattice condition
+\begin{equation}\label{eq:logkernel}
+ W(\mathbf x)W(\mathbf y)\le
+ W(\mathbf x\wedge\mathbf y)W(\mathbf x\vee\mathbf y)
+\end{equation}
+for all $\mathbf x,\mathbf y\in[0,1]^r$ (componentwise minimum and maximum). Then for every finite $r$-uniform hypergraph $F$ as defined above,
+\[
+ t(F,W_p)-t(F,W)\le\Lambda_m(p),\qquad
+ \lim_{p\downarrow0}\frac{t(F,W_p)-t(F,W)}p\le\lambda_m.
+\]
+If $F$ has two edges with a common vertex, equality holds exactly for $W=\rho_m(p)$ almost everywhere, or $W=(m-1)/m$ almost everywhere at the normalized endpoint. For a matching the respective equalities require only that the mean kernel equal those scalar densities.
+\end{theorem}
+\begin{proof}
+We first prove \eqref{eq:logt}. For $I=A\cap B$, the common-edge weight
+\[
+ \Psi(\mathbf x)=\prod_{e\in I}W((x_v)_{v\in e})
+\]
+is log-supermodular on the product lattice, since coordinate projections preserve the lattice operations and the product of nonnegative log-supermodular weights retains the lattice inequality. The observables
+\[
+ U(\mathbf x)=\prod_{e\in A\setminus B}W((x_v)_{v\in e}),\qquad
+ V(\mathbf x)=\prod_{e\in B\setminus A}W((x_v)_{v\in e})
+\]
+are nonnegative and increasing in all vertex labels. On a finite product of finite chains, the FKG inequality \cite[Proposition 1]{FKG} applied with weight $\Psi$ gives the unnormalized inequality
+\[
+ \Big(\sum \Psi UV\Big)\Big(\sum \Psi\Big)
+   \ge \Big(\sum \Psi U\Big)\Big(\sum \Psi V\Big).
+\]
+Zero masses cause no difficulty: the positive support of a log-supermodular weight is a sublattice, to which the FKG proposition applies, while an identically zero weight gives equality. The result is valid for uniform probability weights on the chains after dividing by the square of the number of assignments.
+
+To pass to arbitrary measurable pointwise-monotone kernels, independently for each vertex choose $N$ independent uniform samples in $[0,1]$, and view the sorted samples as that vertex's finite chain. For each $H$, let $t_N(H,W)$ average the product of its kernels over every choice of one grid index per vertex. Each summand has expectation $t(H,W)$, because the vertex sample pools are independent. Two summands with distinct indices at every vertex depend on disjoint samples and are independent. The proportion of pairs sharing an index at some vertex is at most $|V(F)|/N$; boundedness of the summands then gives variance at most $|V(F)|/N$. Thus $t_N(H,W)\to t(H,W)$ in probability, jointly for the finitely many subsets under consideration. Sorting does not affect the average. Each finite product chain satisfies the FKG inequality by the pointwise hypotheses, giving \eqref{eq:logt} in the limit. This argument needs neither continuity nor assumptions on diagonal values outside the chosen pointwise lattice condition.
+
+If $\int W=0$ or one, then $W$ equals zero or one almost everywhere, so the gain is $p^m$ or zero. Otherwise $t(H,W)>0$ for every $H$. Indeed a nonnegative nonzero monotone kernel has a point with all coordinates below one and with positive value. Giving all finitely many vertices labels above the maximum of those coordinates yields a positive lower bound on the integrand on a set of positive measure. Now the criterion preceding the theorem applies: $f(H)=-\log t(H,W)$ is normalized monotone submodular, with equal positive singleton. Theorem~\ref{main} proves both inequalities and says equality requires modularity of $f$ and the corresponding scalar optimal mean.
+
+For a matching, modularity holds automatically because disjoint edges use independent vertex labels. Suppose instead two labelled edge objects share $k\ge1$ vertices. Let
+\[
+ D_k(x_1,\ldots,x_k)=
+     \int W(x_1,\ldots,x_k,y_{k+1},\ldots,y_r)\,d\mathbf y .
+\]
+For $k=r$ the integral is interpreted as $W$. Symmetry and independence of the unshared labels imply that the joint density of the two edges is $\E D_k^2$. Modularity of $f$ forces this to equal $(\E W)^2$. Since $\E D_k=\E W$, the conditional degree $D_k$ is constant almost everywhere. Taking conditional expectation implies that $D_1$ is constant almost everywhere as well.
+
+For almost every pair $x,x'\in[0,1]$, monotonicity in the first coordinate gives
+\[
+ \int |W(x,\mathbf y)-W(x',\mathbf y)|\,d\mathbf y
+   =|D_1(x)-D_1(x')|=0.
+\]
+Thus by Fubini replacing the first coordinate by an independent copy leaves $W$ unchanged almost surely. Symmetry yields the same property for every coordinate; replacing all coordinates successively shows that the values of $W$ on two independent uniform $r$-tuples agree almost surely. Hence $W$ is constant almost everywhere. Conversely, the constant kernel at the corresponding scalar optimum gives equality. This proves the stated sharp criteria.
+\end{proof}
+
+\section{Scope and examples}
+For $r=2$, condition \eqref{eq:logkernel} is precisely the two-by-two total positivity inequality of order two, with nonnegative entries. For example, $W(x,y)=\min(x,y)$ and $W(x,y)=\exp(c(xy-1))$, $c\ge0$, are symmetric nondecreasing kernels satisfying it. For the first example one checks the crossed product by ordering the four scalar endpoints; for the second the logarithmic crossed difference is $c(x'-x)(y'-y)\ge0$ for $x\le x'$ and $y\le y'$. These furnish non-rank-one hosts. Monotone rank-one factors also satisfy the lattice inequality with equality. More generally on $r$ coordinates,
+\[
+ W(\mathbf x)=\exp\left[-C_0+a\sum_i x_i+b\sum_{i<j}x_i x_j\right]
+\]
+is a symmetric nondecreasing log-supermodular kernel when $a,b\ge0$ and $C_0\ge ar+b\binom r2$. The one-coordinate terms are modular and each two-coordinate product is supermodular in the logarithm.
+
+This sharp class does not include all graphons. For the complete bipartite graphon with unequal block masses $a,1-a$ and $0<a<1$, set $\gamma=a(1-a)$. The edge density is $2\gamma$, a two-edge path has density $\gamma$, and a three-edge path has density $2\gamma^2$. Thus for the two overlapping two-edge paths forming a three-edge path, the left side of \eqref{eq:logt} is $4\gamma^3<\gamma^2$ unless the blocks have equal mass. The submodularity criterion therefore fails on this simple host. We make no claim that an extremizer for a general finite tree can be restricted to the FKG class.
+
+The random-completion conjecture of Zhao, Wang and Zhou \cite{ZWW} concerns arbitrary graphons. Their scalar benchmark is used throughout. The weighted rank-sum splitting argument was developed in the companion manuscript \cite{rank}; here it is included in the special coverage form, and the coverage-minorant construction extends it to all monotone submodular functions with uniform positive singletons. We credit classical FKG \cite{FKG} and its nonnegative-measure form directly. The coverage minorant is known as the normal-polymatroid minorant in Suciu \cite[Lemma 6.8 and Appendix E]{Suciu} and Hannula \cite[Section 4.4]{Hannula}. We do not claim its novelty; the independently recovered proof uses the same contraction and maximum of singleton mutual-information deficits, realized here by nested intervals. The broader coverage-approximation literature includes \cite{approx}. Targeted primary-source searches on December 22, 2026 for additive rank-power gain inequalities and the stated host application found no matching result. This does not establish priority. The proofs are analytic; independent internal reconstruction checks are not external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{ZWW} X. Zhao, Y. Wang and J. Zhou,
+\emph{Extremal Gain of Graph Copies under Random Completion},
+arXiv:2612.25514v1 (2026), \url{https://arxiv.org/abs/2612.25514}.
+\bibitem{rank} B. Stone, \emph{Uniform-incidence matroid sums and sharp random rank-power gains}, companion research manuscript, December 22, 2026.
+\bibitem{FKG} C. M. Fortuin, P. W. Kasteleyn and J. Ginibre,
+\emph{Correlation inequalities on some partially ordered sets},
+Commun. Math. Phys. 22 (1971), 89--103.
+\url{https://doi.org/10.1007/BF01651330}.
+\bibitem{Suciu} D. Suciu, \emph{Applications of Information Inequalities to Database Theory Problems}, LICS 2023, arXiv:2304.11996, Lemma 6.8 and Appendix E. \url{https://arxiv.org/abs/2304.11996}.
+\bibitem{Hannula} M. Hannula, \emph{Information Inequality Problem over Set Functions}, ICDT 2024, LIPIcs 290, Article 19, Section 4.4. \url{https://doi.org/10.4230/LIPIcs.ICDT.2024.19}.
+\bibitem{approx} N. R. Devanur, S. Dughmi, R. Schwartz, A. Sharma and M. Singh,
+\emph{On the Approximation of Submodular Functions}, arXiv:1304.4948,
+\url{https://arxiv.org/abs/1304.4948}.
+\end{thebibliography}
+\end{document}
+

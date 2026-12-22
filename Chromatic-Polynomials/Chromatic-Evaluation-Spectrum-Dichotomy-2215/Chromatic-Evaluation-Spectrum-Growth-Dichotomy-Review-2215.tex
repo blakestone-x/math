@@ -1,0 +1,347 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\title{Superexponential Chromatic Evaluation Spectra:\\
+A Complete Growth Dichotomy}
+\author{Blake Stone\\\small Independent research, internal review draft}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Miyazaki, Pohoata and Zheng conjectured that the number of
+distinct counts of acyclic orientations among $n$-vertex graphs
+grows superexponentially. We prove this conjecture and establish
+a general dichotomy: for every fixed complex parameter
+$q\notin\mathbb Z_{\ge0}$, the chromatic polynomial evaluated at
+$q$ takes at least $\exp((1/2-o(1))n\log n)$ distinct values on
+simple $n$-vertex graphs; for $q\in\mathbb Z_{\ge0}$, there are
+at most $q^n+1$ values. The construction uses a path attached
+to a common clique. Inclusion--exclusion yields a two-state
+recurrence in which the chosen attachment sizes can be
+recovered exactly from its final projective coordinate. For every algebraic
+$q\notin\mathbb Z_{\ge0}$ the growth order is exactly
+$\exp(\Theta(n\log n))$.
+\end{abstract}
+
+\section{Introduction}
+For a finite simple graph $G$, let $P_G(q)$ denote its chromatic
+polynomial, and define
+\[
+ S_n(q)=\{P_G(q):|V(G)|=n\}.
+\]
+Miyazaki, Pohoata and Zheng \cite{MPZ} obtained exponential
+lower bounds for the size of this set at each fixed real
+$q\notin\{0,1,2\}$, even for planar graphs. They conjectured
+that $|S_n(-1)|$ is superexponential (Conjecture 6.1).
+By Stanley's reciprocity theorem \cite{Stanley}, at $q=-1$
+these evaluations count the acyclic orientations, up to
+the fixed sign $(-1)^n$.
+
+We answer their conjecture and classify the growth across the
+whole complex parameter plane, for unrestricted simple graphs.
+
+\begin{theorem}\label{thm}
+For each fixed $q\in\mathbb C\setminus\mathbb Z_{\ge0}$,
+\[
+ \liminf_{n\to\infty}
+        \frac{\log|S_n(q)|}{n\log n}\ge\frac12.
+\]
+For $q\in\mathbb Z_{\ge0}$, one has $|S_n(q)|\le q^n+1$
+for all $n\ge1$. In particular, the spectrum grows
+superexponentially precisely when $q$ is not a nonnegative
+integer.
+\end{theorem}
+
+\begin{corollary}
+The number of distinct acyclic orientation counts of
+simple $n$-vertex graphs is $\exp(\Theta(n\log n))$.
+\end{corollary}
+\begin{proof}
+The theorem applies at $q=-1$. The number of acyclic
+orientations of any simple graph is at most $n!$, since
+every acyclic orientation has at least one topological
+ordering of its vertices and each ordering induces just
+one orientation. There are thus at most $n!+1$ possible
+integer values. Together with the lower bound and
+Stanley reciprocity this gives the claim.
+\end{proof}
+
+\section{Graphs and an interval-partition formula}
+Fix $q\notin\mathbb Z_{\ge0}$ and an integer
+\[
+ m\ge \max(4,\,2|q|+4).
+\]
+Let
+\[
+ k=2m,\qquad K=k-q,\qquad h=\lfloor m/3\rfloor .
+\]
+For a finite word $\mathbf a=(a_1,\ldots,a_j)$ over
+$\{1,\ldots,h\}$ construct the graph $G_{\mathbf a}$ as follows.
+Take a clique $C$ of order $k$ and partition it into disjoint
+sets $L,R$ of size $m$ each. Add a path $v_1,\ldots,v_j$.
+For each odd $i$, choose any fixed subset $T_i\subseteq L$
+of size $a_i$; for each even $i$ use a subset of $R$ of that
+size. Let $v_i$ be adjacent to each member of $C\setminus T_i$
+and to no member of $T_i$. There are no other edges.
+In particular the graph is simple, with $k+j$ vertices.
+Consecutive sets $T_i,T_{i+1}$ are disjoint; this is the
+specific feature of the construction used below.
+
+Write $(t)_k=t(t-1)\cdots(t-k+1)$ for the falling factorial.
+Put $A_i=K-a_i$. Define $F_j(\mathbf a)$ as the sum over all
+partitions of $[j]$ into consecutive nonempty blocks, where a
+singleton block $\{i\}$ has weight $A_i$, and every block of
+size at least two has weight $K$. The weight of a partition
+is the product of its block weights; $F_0=1$.
+
+\begin{lemma}\label{lem:eval}
+\[
+ P_{G_{\mathbf a}}(q)=(-1)^j(q)_k F_j(\mathbf a).
+\]
+\end{lemma}
+\begin{proof}
+First work at an integer $t\ge k+j$. There are $(t)_k$
+proper colorings of the clique, and after fixing one of
+them, vertex $v_i$ may use any color except those of
+$C\setminus T_i$.
+
+Apply inclusion--exclusion to the $j-1$ path edges, imposing
+equality on the ends of each edge in a chosen subset.
+Such a subset uniquely determines a partition into
+consecutive blocks, and every such partition arises.
+If the partition contains $b$ blocks, the subset has
+$j-b$ edges and sign $(-1)^{j-b}$.
+Each singleton block $\{i\}$ has $t-k+a_i$ color choices.
+Any block of size at least two contains two consecutive
+vertices, whose allowed subsets of clique colors are
+disjoint, and therefore can use precisely the $t-k$
+colors outside the clique. Distinct blocks are unconstrained
+in this inclusion--exclusion term, so all these factors
+multiply.
+
+We obtain a polynomial identity by varying the integer $t$.
+At $t=q$, each singleton factor is $-A_i$ and each other
+block factor is $-K$. The sign common to each term is
+$(-1)^{j-b}(-1)^b=(-1)^j$, which proves the formula.
+This reasoning applies without any positivity assumption
+on the complex weights.
+\end{proof}
+
+\section{Two-state recurrence and injectivity}
+For a word (or a prefix of a word), let $Y_i$ be the weight
+sum of the interval partitions of $[i]$ whose final block
+has length at least two. By convention $Y_1=0$.
+Write $X_i=F_{i-1}$ for $i\ge1$.
+The partition weights of $[i]$ satisfy
+\[
+ F_i=A_iX_i+Y_i .
+\]
+To obtain a partition of $[i+1]$ whose final block is not a
+singleton, extend the final block of a partition of $[i]$
+by one vertex. If it was a singleton its old weight $A_i$
+is replaced by $K$, contributing $KX_i$ in aggregate.
+Otherwise its weight remains $K$, contributing $Y_i$.
+Consequently $Y_{i+1}=KX_i+Y_i$. Neither this quantity nor
+$X_{i+1}=F_i$ depends on the digit at position $i+1$.
+In matrix form,
+\begin{equation}\label{eq:rec}
+ \binom{X_{i+1}}{Y_{i+1}}
+ =\begin{pmatrix}K-a_i&1\\K&1\end{pmatrix}
+       \binom{X_i}{Y_i},\qquad
+ \binom{X_1}{Y_1}=\binom10.
+\end{equation}
+The matrix has determinant $-a_i\ne0$.
+
+\begin{lemma}\label{lem:code}
+Distinct words of the same length $j$ give distinct pairs
+$(X_{j+1},Y_{j+1})$.
+\end{lemma}
+\begin{proof}
+We prove a stronger projective injectivity assertion.
+Let $r_i=X_i/Y_i$, with the initial $r_1=\infty$.
+For a digit $a$ the update from \eqref{eq:rec} is
+\[
+ r'=\frac{(K-a)r+1}{Kr+1}
+    =1-\frac{a}{K+1/r}.
+\]
+Use the convention $1/\infty=0$. All subsequent ratios lie
+in the disk $|r-1|\le1/3$, as follows by induction.
+In that disk $|1/r|\le3/2$, and
+\[
+ |K|\ge 2m-|q|\ge 3m/2+2.
+\]
+Hence, for $1\le a\le h$,
+\[
+ |r'-1|\le\frac{m/3}{|K|-3/2}<\frac13 .
+\]
+This also shows that the denominator is nonzero. In vector
+terms, $Y'=X(K+1/r)\ne0$, since initially $X=1$ and each
+subsequent ratio is nonzero. Thus every update from the
+initial state has a finite nonzero resulting ratio.
+
+Now the digit itself is encoded in the ratio:
+\[
+ K(1-r')=a-\frac{a}{Kr+1}.
+\]
+The discrepancy from $a$ is zero when $r=\infty$. For a
+finite allowable ratio, $|r|\ge2/3$ and therefore
+\[
+ \left|\frac{a}{Kr+1}\right|
+ \le \frac{m/3}{(2/3)|K|-1}
+ \le \frac{m/3}{m+1/3}<\frac13 .
+\]
+Thus $a$ is precisely the nearest integer to
+$\Re(K(1-r'))$. Starting from a final ratio one recovers
+the last digit uniquely, then inverts its nonsingular
+M\"obius transformation to recover the preceding ratio.
+For a word of length $j$, repeat this $j$ times. This
+recovers the entire word and establishes injectivity.
+\end{proof}
+
+\section{Counting spectra}
+Append one fixed extra digit $a_{j+1}=1$.
+Equation \eqref{eq:rec} shows
+\[
+ F_j=X_{j+1},\qquad
+ F_{j+1}=(K-1)X_{j+1}+Y_{j+1}.
+\]
+Hence the pair $(F_j,F_{j+1})$ determines the pair
+$(X_{j+1},Y_{j+1})$. By Lemma \ref{lem:code}, the $h^j$
+words give $h^j$ distinct pairs.
+
+Let $N=k+j+1$. The graph $G_{\mathbf a}$ has $N-1$
+vertices; append a single isolated vertex to it, which
+multiplies its chromatic polynomial evaluation by $q$.
+The graph $G_{(\mathbf a,1)}$ has $N$ vertices already.
+By Lemma \ref{lem:eval}, their evaluations are respectively
+\[
+ q(-1)^j(q)_k F_j,\qquad
+ (-1)^{j+1}(q)_k F_{j+1}.
+\]
+These fixed coordinate multipliers are nonzero, since
+$q\notin\mathbb Z_{\ge0}$. Thus the $h^j$ distinct pairs
+are realized within $S_N(q)\times S_N(q)$. It follows that
+\[
+                     |S_N(q)|^2\ge h^j.
+\]
+
+For large $N$ choose
+\[
+ m=\left\lfloor\frac{N}{\log N}\right\rfloor,\quad
+ j=N-2m-1,\quad h=\left\lfloor\frac{m}{3}\right\rfloor.
+\]
+Since $q$ is fixed, all the conditions on $m$ and $j$
+eventually hold. We have $j/N\to1$ and
+$\log h/\log N\to1$. Consequently
+\[
+ \liminf_{N\to\infty}\frac{\log |S_N(q)|}{N\log N}
+ \ge \lim_{N\to\infty}\frac{j\log h}{2N\log N}=\frac12.
+\]
+For $q\in\mathbb Z_{\ge0}$, every evaluation counts
+proper colorings and is an integer between $0$ and $q^N$,
+so $|S_N(q)|\le q^N+1$. This completes the proof of
+Theorem \ref{thm}.
+
+\section{Exact order at algebraic parameters}
+\begin{corollary}
+For each algebraic $q\notin\mathbb Z_{\ge0}$,
+\[
+                     |S_n(q)|=\exp(\Theta(n\log n)).
+\]
+More precisely, if $q$ has degree $d$ over $\mathbb Q$, then
+\[
+ \limsup_{n\to\infty}\frac{\log |S_n(q)|}{n\log n}\le d.
+\]
+\end{corollary}
+\begin{proof}
+Represent elements of $\mathbb Q(q)$ in the power basis
+$1,q,\ldots,q^{d-1}$. Multiplication by $q$ is a fixed
+rational $d\times d$ matrix $M$. Choose a positive integer
+$D$ such that $B=DM$ has integer entries, and choose
+$C\ge\max(1,D,\|B\|_\infty)$, with the induced infinity norm.
+If $\mathbf e=(1,0,\ldots,0)^T$, the scaled coordinate vector
+of $q^i$ at denominator $D^n$ is
+$D^{n-i}B^i\mathbf e$, an integer vector of norm at most
+$C^n$ for $0\le i\le n$.
+
+By the alternating-sign property of chromatic coefficients
+(Whitney's broken-cycle theorem \cite{Whitney}) and Stanley
+reciprocity, the sum of absolute coefficients of $P_G$
+is $|P_G(-1)|\le n!$. The scaled coordinate vector of
+$P_G(q)$ therefore belongs to the integer box
+$[-n!C^n,n!C^n]^d$. Distinct field elements have distinct
+coordinate vectors, so
+\[
+ |S_n(q)|\le (2n!C^n+1)^d
+              =\exp((d+o(1))n\log n).
+\]
+Apply Theorem \ref{thm} for the lower bound.
+\end{proof}
+
+\section{Scope, related results, and reproducibility}
+The construction uses simple unrestricted graphs, but the
+shared clique is large, so it makes no corresponding
+superexponential claim for planar graphs or bounded-degree
+graphs. For integer $q\ge3$, the exponential lower bound
+of Miyazaki--Pohoata--Zheng \cite{MPZ} and the elementary
+upper bound above give exponential growth. For $q=0,1$
+the spectra are bounded, and for $q=2$ the only possible
+values are zero and powers $2^c$ for $1\le c\le N$, since
+a bipartite graph has two proper two-colorings per
+connected component.
+
+The related spanning-tree spectrum conjecture (Conjecture
+6.2 of \cite{MPZ}) has separately been resolved by Jain
+\cite{Jain}. The present paper concerns chromatic evaluation
+spectra, not a new spanning-tree theorem.
+Moreover, a November 13, 2026 Georgia Tech seminar by Miyazaki
+\cite{Seminar} announces that the number of distinct chromatic
+polynomials has order $2^{\Theta(n^2)}$ and mentions related
+fixed-parameter results without stating them. For transcendental
+$q$ the evaluation map on polynomials is injective, so the
+announced polynomial-count theorem would yield the corresponding
+stronger order in that case. We did not locate a manuscript
+containing that announced proof and make no priority claim
+for the polynomial-count theorem.
+
+All estimates and the coding/decoding procedure are exact
+and analytic; no computation or numerical certification
+is needed. The sole external theorem used for the acyclic
+orientation interpretation is Stanley reciprocity; the
+spectral bound itself is self-contained. A targeted
+literature search on December 22, 2026, including the
+title, exact conjecture, AIRR and AIxiv, located no matching
+proof of Conjecture 6.1 or complex-parameter classification.
+This is a provisional novelty assessment, not external
+peer review or a claim of definitive priority.
+
+\begin{thebibliography}{9}
+\bibitem{MPZ}
+R. Miyazaki, C. Pohoata and M. Zheng,
+\emph{Chromatic polynomial evaluation spectra},
+arXiv:2512.19600 (2025).
+\url{https://arxiv.org/abs/2512.19600}.
+\bibitem{Stanley}
+R. P. Stanley, Acyclic orientations of graphs,
+\emph{Discrete Mathematics} \textbf{5} (1973), 171--178.
+\bibitem{Jain}
+V. Jain, The size of the spanning-tree spectrum of simple graphs,
+\emph{International Mathematics Research Notices} (2026),
+rnag281.
+\href{https://doi.org/10.1093/imrn/rnag281}{doi:10.1093/imrn/rnag281}.
+\bibitem{Whitney}
+H. Whitney, A logical expansion in mathematics,
+\emph{Bulletin of the American Mathematical Society}
+\textbf{38} (1932), 572--579.
+\bibitem{Seminar}
+R. Miyazaki, \emph{How many chromatic polynomials are there?},
+Georgia Tech seminar, November 13, 2026.
+\href{https://math.gatech.edu/seminars-colloquia/series/additional-talks-and-lectures/rafael-miyazaki-20261113}{Seminar abstract}.
+\end{thebibliography}
+\end{document}
+
