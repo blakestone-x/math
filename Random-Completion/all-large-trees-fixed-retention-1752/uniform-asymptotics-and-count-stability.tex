@@ -1,0 +1,1094 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\1}{\mathbf 1}
+\title{Uniform relative asymptotics and missing-count stability for random completion of trees}
+\author{Blake Stone\\\small Manuscript for independent review}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Zhao, Wang and Zhou conjectured a sharp formula for the
+random-completion gain of every finite tree in the graphon
+variational problem. We prove their predicted gain asymptotically
+in relative error, uniformly over all trees with a growing number
+of edges and all completion probabilities. In particular the error
+is small relative to the predicted gain even when the completion
+probabilities tend to zero at an arbitrary rate. There is no
+restriction on the host graphon or the maximum degree of the
+source tree. The proof develops a compound-Poisson approximation
+for missing-edge counts at small average missing degree, separates
+large pendant stars from a growing core, and uses a bipartite
+conditioning inequality for bounded cores. We also characterize the
+missing-count distributions of asymptotically optimal hosts: away from
+full completion they converge in total variation to a particular Poisson
+law, including at vanishing completion probability. The exact finite-tree
+formula and the characterization of graphon extremizers remain open.
+\end{abstract}
+
+\section{Statement}
+A graphon is a symmetric measurable function
+$W:[0,1]^2\to[0,1]$. For a finite simple graph $F$, write
+\[
+ t(F,W)=\int_{[0,1]^{V(F)}}\prod_{uv\in E(F)}W(x_u,x_v)
+ \prod_{v\in V(F)}dx_v.
+\]
+For a completion probability $0<p<1$, set $q=1-p$ and
+$W_p=p+qW$. Define
+\[
+ \Psi_T(W,p)=t(T,W_p)-t(T,W),\qquad
+ \gamma_T(p)=\sup_W\Psi_T(W,p).
+\]
+These agree with the graphon variational formulation of
+Zhao, Wang and Zhou \cite[Lemma 2.3]{zww}.
+For a tree with $m\geq2$ edges, the conjectured value
+\cite[Conjecture 6.1]{zww} is
+\[
+ \Lambda_m(p)=\frac{p^m}{(1-q^{m/(m-1)})^{m-1}},
+ \qquad
+ \rho_m(p)=\frac{p q^{1/(m-1)}}{1-q^{m/(m-1)}}.
+\]
+A $\rho$-regular graphon has degree function $\rho$ almost
+everywhere. Successive leaf integration shows that each such
+graphon has $t(T,W)=\rho^m$. A one-variable maximization of
+$(p+q\rho)^m-\rho^m$ on $0\leq\rho\leq1$ gives the maximum
+$\Lambda_m(p)$ at $\rho=\rho_m(p)$
+\cite[Lemma 4.2]{zww}. In particular $\gamma_T(p)\geq\Lambda_m(p)$.
+The conjecture asserts equality for every tree, and that its
+extremizers are exactly the regular graphons of this density.
+
+Put
+\[
+ L(q)=(1-q)q^{q/(1-q)}=p q^{q/p}.
+\]
+Equivalently $L(q)=\sup_{\lambda\geq0}
+(e^{-q\lambda}-e^{-\lambda})$ for $0<q<1$.
+Our main result is the following.
+\begin{theorem}\label{thm}
+There is a sequence $\epsilon_m\to0$ such that for every
+tree $T$ of $m$ edges, every graphon $W$, and every $0<p<1$,
+\[
+ \Psi_T(W,p)\leq L(1-p)+p\epsilon_m .
+\]
+Consequently,
+\[
+ \lim_{m\to\infty}\sup_{\substack{T\text{ tree}\\|E(T)|=m}}
+ \sup_{0<p<1}
+ \left|\frac{\gamma_T(p)}{\Lambda_m(p)}-1\right|=0.
+\]
+\end{theorem}
+In particular the ratio bound is uniform even along sequences
+$p=p_m$ tending to zero. We make no assertion of equality at
+a specified finite $m$ or of uniqueness or stability of
+the extremizing graphons.
+
+\section{The missing-count experiment}
+Write $U=1-W$ and
+\[
+ d_U(x)=\int_0^1 U(x,y)\,dy,\qquad
+ \delta=t(K_2,U).
+\]
+Assign independent uniform labels on $[0,1]$ to all vertices
+of a source graph $F$. Conditionally on the labels, mark each
+edge independently with probability $U(x_u,x_v)$.
+Let $M_F$ be the number of marked (missing) edges. Then
+\[
+ \Prb(M_F=0)=t(F,W),\qquad
+ \E p^{M_F}=t(F,p+qW).
+\]
+Define $g_p(0)=0$ and $g_p(j)=p^j$ for positive integers $j$.
+It follows that
+\begin{equation}\label{gain}
+ t(F,W_p)-t(F,W)=\E g_p(M_F),\qquad 0\leq g_p\leq p .
+\end{equation}
+We use total variation distance with the convention
+$\TV(X,Y)=\sup_A|\Prb(X\in A)-\Prb(Y\in A)|$. Thus a total
+variation error $\eta$ in replacing a count changes the
+expectation in \eqref{gain} by at most $p\eta$.
+
+A deterministic deletion of $r$ source edges changes the
+missing count, using the same labels and edge uniforms, with
+probability at most $r\delta$. This follows from the union bound,
+as each source edge has marginal missing probability $\delta$.
+
+A compound Poisson count here means a sum of a Poisson number
+of independent nonnegative integer marks, allowing a finite
+superposition of such counts with different mark laws.
+The mark intensities and distributions may also depend on a
+random external parameter; conditionally on that parameter,
+the components are independent. We call the resulting
+unconditional distribution a mixture of compound Poisson counts.
+If the total intensity of strictly positive marks is $\mu$,
+then the conditional probability of count zero is $e^{-\mu}$.
+Also, since $1-p^j\geq q$ for $j\geq1$, its conditional
+expectation of $p$ raised to the count is at most $e^{-q\mu}$.
+It follows that any mixture of compound Poisson counts $Z$ satisfies
+\begin{equation}\label{CPgain}
+ \E g_p(Z)\leq L(q).
+\end{equation}
+The problem therefore becomes one of finding such a
+count approximation, or another comparison with the same
+bound, uniformly over the relevant source and host geometry.
+
+\section{Two elementary total variation estimates}
+We use elementary versions of the dependency-graph
+Poisson approximation of Arratia, Goldstein and Gordon
+\cite{agg} and the Poisson-binomial approximation of
+Le Cam \cite{lecam}. For completeness we give the needed
+bounds, including their coupling interpretation.
+
+\begin{lemma}\label{dep}
+Let $X_1,\ldots,X_N$ be Bernoulli random variables with
+$\Prb(X_i=1)=a_i$. Suppose that each $X_i$ is independent
+of the joint vector of its nonneighbors in a dependence
+graph. Let the $Y_i$ be independent Bernoulli variables with
+probabilities $a_i$. Then
+\[
+ \TV\bigl((X_i)_{i=1}^N,(Y_i)_{i=1}^N\bigr)
+ \leq 2\sum_{\substack{j<i\\ i\sim j}}
+   \bigl(\Prb(X_i=X_j=1)+a_i a_j\bigr).
+\]
+In particular the same estimate holds for the two sums.
+\end{lemma}
+\begin{proof}
+Generate the $X_i$ sequentially with their true conditional
+probabilities
+$\theta_i=\Prb(X_i=1\mid X_1,\ldots,X_{i-1})$, using
+independent uniforms. Use the same uniform at step $i$ to
+produce $Y_i$ at threshold $a_i$. The $Y_i$ are independent
+and the probability of any mismatch is at most
+$\sum_i\E|\theta_i-a_i|$.
+
+For fixed $i$, condition on the history $H$ of its preceding
+nonneighbors. By independence $\E(\theta_i-a_i\mid H)=0$.
+Let $A$ denote the event that some preceding neighbor is
+one. On $A^c$, the entire preceding history is determined
+by $H$ and the all-zero neighbor vector. Thus
+\[
+ \E(|\theta_i-a_i|\1_{A^c}\mid H)
+ =\left|\E((\theta_i-a_i)\1_{A^c}\mid H)\right|
+ \leq \E(|\theta_i-a_i|\1_A\mid H).
+\]
+Consequently
+\begin{align*}
+ \E|\theta_i-a_i|
+ &\leq 2\bigl(\Prb(X_i=1,A)+a_i\Prb(A)\bigr)\\
+ &\leq2\sum_{\substack{j<i\\i\sim j}}
+       \bigl(\Prb(X_i=X_j=1)+a_i a_j\bigr).
+\end{align*}
+The coupling bound proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{poi}
+A sum of independent Bernoulli variables with probabilities
+$a_i$ can be coupled to $\Pois(\sum_i a_i)$ with mismatch
+probability at most $\sum_i a_i^2$. Also
+$\Pois(\lambda)$ and $\Pois(\lambda')$ can be coupled
+with mismatch probability at most $|\lambda-\lambda'|$.
+\end{lemma}
+\begin{proof}
+For $0\leq a\leq1$, couple $\Ber(a)$ to the indicator
+that a $\Pois(a)$ variable is nonzero, at cost
+$a-(1-e^{-a})\leq a^2/2$. The Poisson variable differs
+from this indicator only when it is at least two, with
+probability at most $a^2/2$ by its second factorial moment.
+Take independent copies of these couplings and use a union
+bound. For the second assertion, add to the lower-mean
+Poisson an independent Poisson of the difference of the
+means; its probability of being nonzero is at most that
+difference.
+\end{proof}
+
+\section{Mean-dense hosts: a compound-Poisson approximation}
+The next proposition applies to forests so that we can use
+it later on a residual source. Its total variation statement
+is stronger than a bound on the gain at any one probability.
+
+\begin{proposition}\label{dense}
+Fix $C>0$. Let $F$ be any forest with $m$ edges, let $W$ be
+any graphon satisfying $\delta=t(K_2,1-W)\leq C/m$, and
+let $M_F$ denote its missing count. There exists a mixture
+of compound Poisson counts $Z$ such that
+\[
+ \TV(M_F,Z)=o_C(1)\qquad(m\to\infty)
+\]
+uniformly over $F$ and $W$. Neither the approximation nor
+its error depends on $p$.
+\end{proposition}
+\begin{proof}
+Discard isolated vertices, so there are at most $2m$ vertices.
+The argument has four stages.
+
+\paragraph{A gap in the source degrees.}
+For sufficiently large $m$, set $K=\lfloor\sqrt{\log m}\rfloor$
+and
+\[
+ D_j=m^{1/10+(3/20)j/K}\qquad(0\leq j\leq K).
+\]
+Because the sum of source degrees is $2m$, some interval
+$(D_j,D_{j+1}]$ contains vertices with total degree at most
+$2m/K$. Fix one, write $D=D_j,D'=D_{j+1}$, and call the
+vertices of degree at most $D$ low, those in $(D,D']$
+intermediate, and those of degree greater than $D'$ high.
+There are at most $H=2m/D'$ high vertices.
+
+Delete all edges incident to intermediate vertices, all
+high-high edges, and all high incident edges at any low
+vertex having at least two high neighbors. The last deletion
+removes at most $2H$ edges: the bipartite subgraph on those
+low vertices $P$ and the high vertices is a forest, with
+at least $2|P|$ and at most $H+|P|$ edges. The high-high
+subgraph has at most $H$ edges. The resulting forest has
+only low-low and low-high edges, each low vertex has degree
+at most $D$, and each low vertex has at most one high
+neighbor. The deterministic deletions change the missing
+count with probability at most
+$\delta O(m/K+H)=o_C(1)$. We henceforth use this modified
+forest.
+
+Set
+\[
+ \eta=(DD')^{-1/2}.
+\]
+We record the estimates
+\begin{equation}\label{gap}
+ D\eta\to0,\quad D'\eta\to\infty,\quad
+ \frac{D}{m\eta^2}\leq m^{-1/4},\quad
+ \frac{D^2}{m\eta}\leq m^{-1/4}.
+\end{equation}
+Indeed $D'/D=m^{3/(20K)}\to\infty$ and
+$D,D'\leq m^{1/4}$. In particular also
+$1/(m\eta^2)=o(1)$.
+
+\paragraph{Exceptional labels and separated stars.}
+Let
+\[
+ E=\{x:d_U(x)>\eta\},\quad \varepsilon=|E|,\quad
+ O=[0,1]\setminus E .
+\]
+By Markov's inequality
+$\varepsilon\leq C/(m\eta)=o(1)$.
+The probability that any high label is exceptional is
+at most $H\varepsilon=O_C((D'\eta)^{-1})=o(1)$.
+Discard this bad event; conditional on its complement
+the high labels are still independent, each uniform on
+$O$ with normalized measure. Denote their fixed values by
+$\mathbf h$ for the moment.
+
+Independently, let $S$ be the set of low vertices whose label
+lies in $E$. The flags of $S$ are independent Bernoulli
+variables of parameter $\varepsilon$. Given $S$, the selected
+labels are independent with normalized $E$-measure and
+the others independent with normalized $O$-measure.
+If $\varepsilon=0$, take $S$ empty and use zero hypothetical
+marks throughout.
+
+The number of pairs of low vertices at distance one or two
+in the low-low forest is $O(mD)$: the edges account for
+$O(m)$ pairs and the length-two paths are bounded by the sum
+of $\binom{\deg(v)}2$ over low vertices. Thus the probability
+of two selected low centers at this distance is at most
+\[
+ O(mD\varepsilon^2)=O_C(D/(m\eta^2))=o(1).
+\]
+Call $S$ collision-free when this event does not occur.
+We do \emph{not} condition the flag distribution on
+collision-freeness; the excluded event is charged its
+probability.
+
+On a collision-free flag set, the edges incident to each
+exceptional low center form a star. These stars have disjoint
+free low labels (center and low neighbors). If they share
+a high endpoint, its fixed label $\mathbf h$ does not
+introduce conditional dependence. Delete every edge not
+incident to $S$ that has a low endpoint which is a low
+neighbor of $S$. Then the surviving ordinary edges use
+no free labels from the stars. There are at most $D^2|S|$
+such deletions. Both endpoints of these deleted edges have
+ordinary labels; averaged also over $\mathbf h$, their
+missing probabilities are at most $\delta/(1-\varepsilon)^2$.
+Their total mismatch probability, averaged over all flags
+for which we perform deletions, is at most
+\[
+ \frac{\delta D^2\E|S|}{(1-\varepsilon)^2}
+ \leq \frac{2m\varepsilon\delta D^2}{(1-\varepsilon)^2}
+ =O_C\left(\frac{D^2}{m\eta}\right)=o(1).
+\]
+
+\paragraph{Approximation of the ordinary count.}
+Fix $\mathbf h$ and a collision-free $S$.
+For a surviving ordinary edge $e_i$, let $a_i$ be its
+conditional missing probability. Its free labels are ordinary,
+and every fixed high label is ordinary. Therefore
+$a_i\leq\eta/(1-\varepsilon)$, using the bound on every
+ordinary row of $U$.
+
+Two ordinary indicators are dependent only if their edges
+share a free low endpoint; each indicator has at most $2D$
+such neighbors. An indicator is independent of the joint
+vector of all its nonneighbors because their free labels
+and edge uniforms are disjoint. Two high-low edges cannot
+share their free low endpoint. Thus in a dependent pair
+at least one edge is low-low. Condition on the shared low
+label and all variables of the other edge. The remaining
+free label of the low-low edge is independently ordinary,
+so the joint missing probability of the pair is at most
+$\eta/(1-\varepsilon)$ times the marginal of the other edge.
+Choosing such an other edge for each pair gives
+\[
+ \sum_{i\sim j}\Prb(X_i=X_j=1)
+ +\sum_{i\sim j}a_i a_j
+ =O\left(\frac{D\eta}{1-\varepsilon}\sum_i a_i\right).
+\]
+Here either ordered or unordered pair convention only modifies
+the constant. By Lemmas \ref{dep} and \ref{poi}, the ordinary
+count is within total variation
+$O(D\eta\sum_i a_i/(1-\varepsilon))$ of
+$\Pois(\lambda_S(\mathbf h))$, with
+$\lambda_S(\mathbf h)=\sum_i a_i$. Averaged over
+$\mathbf h,S$, we have
+$\E\sum_i a_i\leq m\delta/(1-\varepsilon)^2=O_C(1)$,
+so this approximation costs $o_C(1)$.
+
+Define $\lambda(\mathbf h)$ instead as the sum of conditional
+missing probabilities on \emph{all} edges of the modified
+forest in the hypothetical experiment where every low label
+is ordinary. This mean is independent of $S$. The omitted
+edge count between this experiment and the surviving ordinary
+edges is at most $(D+D^2)|S|$. Its averaged conditional
+missing mass is at most
+\[
+ \E_{\mathbf h,S}|\lambda(\mathbf h)-\lambda_S(\mathbf h)|
+ \leq \frac{(D+D^2)2m\varepsilon\delta}{(1-\varepsilon)^2}
+ =o_C(1).
+\]
+Here $\mathbf h$ is independent of the flags and the
+hypothetical ordinary marginals average to at most
+$\delta/(1-\varepsilon)^2$. Lemma \ref{poi} therefore
+allows replacement of the Poisson mean by $\lambda(\mathbf h)$
+at cost $o_C(1)$. All these count replacements can be made
+independent of the star counts conditionally on $\mathbf h,S$,
+because those star counts are independent of the ordinary
+process by the preceding separation.
+
+\paragraph{Poissonization of exceptional stars.}
+For each low vertex $v$, let $M_v$ be the hypothetical
+missing count of its incident star, sampled with an exceptional
+center label, ordinary low neighbors, its possible high
+neighbor fixed at $\mathbf h$, and independent edge uniforms.
+Given $\mathbf h$, construct these hypothetical counts
+independently for all $v$. Each mark law depends on the
+center and $\mathbf h$, not on $S$. On collision-free $S$,
+the actual star count sum has precisely the law of
+$\sum_{v\in S}M_v$ conditional on $\mathbf h,S$. Replacing
+the distribution on the bad flag event costs at most its
+probability. Therefore the original count, including all
+previously removed edges, is within total variation $o_C(1)$
+of the mixture over $\mathbf h$ of
+\[
+ \Pois(\lambda(\mathbf h))+\sum_v I_v M_v ,
+\]
+where given $\mathbf h$, all variables in this expression
+are independent and $I_v$ are Bernoulli$(\varepsilon)$.
+
+Finally replace each Bernoulli flag by a Poisson$(\varepsilon)$
+number of independent marks with its own center-specific
+law. Coupling each flag to its Poisson number via
+Lemma \ref{poi} and using the same first mark when the
+numbers agree costs at most $2m\varepsilon^2=o(1)$.
+The result is a mixture of compound Poisson counts,
+as asserted. All displayed errors depend on $C,m$ only,
+not the forest, graphon or completion probability.
+\end{proof}
+In particular Proposition \ref{dense} and \eqref{CPgain} give
+\begin{equation}\label{densegain}
+ t(F,W_p)-t(F,W)\leq L(q)+p\,o_C(1)
+\end{equation}
+under the assumptions of the proposition.
+
+\section{General hosts: a growing nonleaf core}
+We prove the desired relative upper bound along any source
+sequence whose number $k$ of nonleaf vertices tends to infinity.
+It suffices throughout to consider $q\geq q_0>0$ for some
+fixed $q_0<1$. Indeed if $q\to0$ along a subsequence, then
+$\Psi_T(W,p)\leq p$ by \eqref{gain}, and
+$L(q)/p=q^{q/(1-q)}\to1$, so the required relative error
+already tends to zero. Fix $q_0\in(0,1)$ and put $a=1-q_0$,
+so $p\leq a<1$. For every integer $j\geq0$,
+\begin{equation}\label{scaled}
+ g_p(j)\leq \frac{p}{a}\,a^j .
+\end{equation}
+
+\paragraph{A matching guard.}
+A maximal matching of size $\nu$ has $2\nu$ endpoints
+forming a vertex cover. Each of the $r$ nonleaf vertices
+outside the cover has at least two neighbors in the cover.
+Acyclicity gives $2r\leq r+2\nu$, so $k\leq4\nu$.
+The missing indicators on matching edges are independent,
+hence for $s\in[0,1]$,
+\[
+ t(T,1-sU)\leq(1-s\delta)^\nu\leq e^{-s\delta k/4}.
+\]
+Using \eqref{scaled},
+$\Psi_T(W,p)/p\leq a^{-1}\E a^{M_T}
+\leq a^{-1}e^{-q_0\delta k/4}$.
+Consequently, whenever $\Psi_T(W,p)/p\geq\epsilon>0$,
+\begin{equation}\label{meanbound}
+ \delta k\leq \frac{4}{q_0}\log\frac1{a\epsilon}.
+\end{equation}
+The other branch has $\Psi_T(W,p)<p\epsilon$ and will
+cause no difficulty.
+
+\paragraph{Removing the core edges of heavy hubs.}
+The subgraph induced by the nonleaf vertices is a tree
+(the core). For each core vertex $v$, let $\ell_v$ denote
+its number of pendant leaves and $d_C(v)$ its degree in
+the core. Fix a large $L>2$. Call $v$ heavy if
+\[
+ \ell_v>L\max\{1,d_C(v)\}.
+\]
+Delete all core edges incident to heavy vertices. The
+remaining forest is the disjoint union of the heavy stars
+and a residual forest $R$ on the other core vertices and
+their pendant leaves. For $k\geq2$ the number $n$ of
+residual edges satisfies
+\[
+ n\leq k-1+\sum_{v\text{ light}}\ell_v
+ \leq (1+2L)k,
+\]
+since the core degree sum is $2(k-1)$.
+
+We now show the deletion changes the gain by at most a
+small multiple of $p$, even if $\delta m$ is unbounded.
+At an independently uniform heavy-center label $x_v$,
+write $\lambda_v=\ell_v d_U(x_v)$,
+$\Lambda=\sum_{v\text{ heavy}}\lambda_v$ and
+\[
+ A_v(s)=\E e^{-s\lambda_v},\qquad
+ A(s)=\prod_v A_v(s)=\E e^{-s\Lambda}.
+\]
+The empty heavy set gives $A(s)=1,\Lambda=0$.
+Let $M_h$ be the missing count on the heavy pendant edges.
+The original count and the deleted-forest count share this
+subcount. If their values differ, their respective $g_p$
+values are both between zero and $(p/a)a^{M_h}$ by
+\eqref{scaled}; if they agree, the difference is zero.
+Conditional on all core labels, the missing indicators
+on deleted core edges are independent of the heavy pendant
+marks. Also
+\[
+ \E(a^{M_h}\mid\text{core labels})
+ =\prod_{v\text{ heavy}}(1-q_0d_U(x_v))^{\ell_v}
+ \leq e^{-q_0\Lambda}.
+\]
+The expected change in gain is thus at most
+\begin{equation}\label{deletion}
+ \frac pa\sum_{vw\text{ deleted}}
+ \E[U(x_v,x_w)e^{-q_0\Lambda}].
+\end{equation}
+For each deleted edge, choose one heavy endpoint $v$.
+If $A(q_0)\geq\epsilon$, each heavy factor
+$A_w(q_0)\geq\epsilon$ as all factors are at most one.
+Integrating $x_w$ and dropping its exponential factor
+when it too is heavy bounds the individual weighted term by
+\[
+ \epsilon^{-1}\E[d_U(x_v)e^{-q_0\lambda_v}]
+ \prod_{\substack{z\text{ heavy}\\ z\ne v}}A_z(q_0).
+\]
+There are fewer than $\ell_v/L$ assigned edges at each $v$.
+Summing and using $z e^{-z}\leq e^{-1}$ for $z\geq0$ gives
+\[
+ \sum_{vw\text{ deleted}}\E[U(x_v,x_w)e^{-q_0\Lambda}]
+ \leq \frac1{\epsilon L}\E[\Lambda e^{-q_0\Lambda}]
+ \leq \frac1{e q_0\epsilon L}.
+\]
+Here, in the last denominator, $e$ denotes the base of
+natural logarithms. If instead $A(q_0)<\epsilon$, then each
+of the original and deleted-forest gains is at most
+$pA(q_0)/a<p\epsilon/a$ by the shared heavy count and
+\eqref{scaled}. The absolute difference between their
+nonnegative values is at most the same bound. In all cases
+the deletion loss in absolute value is
+\begin{equation}\label{delbound}
+ O_{q_0}\bigl(p(\epsilon+1/(\epsilon L))\bigr).
+\end{equation}
+
+\paragraph{Poissonization of the heavy stars.}
+Given the heavy-center labels, the heavy missing count
+$M_h$ is a sum of independent Bernoulli variables, with
+$\ell_v$ repetitions of probability $d_U(x_v)$ at each
+heavy $v$. Its mean is $\Lambda$. On the event
+$\Lambda\leq M_0$, Lemma \ref{poi} bounds total variation
+to $\Pois(\Lambda)$ by
+\[
+ \sum_v\ell_v d_U(x_v)^2\leq M_0^2/L.
+\]
+After adding any independent residual count, the error in gain
+is still at most $pM_0^2/L$. On $\Lambda>M_0$, each of the
+actual and Poisson-surrogate counts (including any independent
+residual count) has expected $g_p$ at most
+$(p/a)e^{-q_0\Lambda}$ by \eqref{scaled} and their conditional
+probability-generating functions. Thus the gain replacement
+costs at most
+\[
+ p M_0^2/L+(p/a)e^{-q_0M_0}.
+\]
+Take $M_0=\log L$ to obtain $p\,o_{L,q_0}(1)$.
+We do not need, or assert, a uniformly small total variation
+error for the heavy count when $\Lambda$ is large.
+
+\paragraph{The residual count.}
+On the branch \eqref{meanbound},
+\[
+ \delta n\leq (1+2L)\frac4{q_0}\log\frac1{a\epsilon},
+\]
+a fixed constant for fixed $L,\epsilon,q_0$. If $n\to\infty$
+along a sequence with growing $k$, Proposition \ref{dense}
+approximates the residual count by a mixture of compound
+Poisson counts at total variation $o(1)$. If $n$ remains
+bounded, \eqref{meanbound} gives $\delta\to0$, and the
+residual count can be replaced by zero at mismatch probability
+at most $n\delta=o(1)$. Each subsequence has a further
+subsequence of one of these two types, which suffices for
+the upper limit argument. The residual forest uses disjoint
+source labels and is independent of all heavy-star variables.
+
+Replace the residual and the heavy counts by these independent
+surrogates. Conditional on their parameters, their sum is
+compound Poisson, including the Poisson unit marks from
+the heavy stars. Hence \eqref{CPgain} and the error estimates
+show
+\[
+ \Psi_T(W,p)\leq L(q)+
+ p\left(o(1)+o_{L,q_0}(1)+O_{q_0}(\epsilon+1/(\epsilon L))\right)
+\]
+on \eqref{meanbound}; the other branch satisfies the assertion
+with error $\epsilon p$. For fixed $L$ take
+$\epsilon=L^{-1/2}$, send $k\to\infty$, then send $L\to\infty$.
+This proves the uniform relative upper bound whenever
+the nonleaf core grows.
+
+\section{A universal-set comparison}
+For the bounded-core case we need a different argument:
+the residual need not satisfy a small average missing
+degree. We first establish a scalar and then a bipartite
+comparison.
+
+\begin{lemma}\label{scalar}
+For $0<q<1$, $p=1-q$, $0\leq\alpha,x\leq1$,
+and an integer $N\geq0$,
+\[
+ \alpha\left[x^q(p+q\alpha)^N-x\alpha^N\right]\leq L(q).
+\]
+\end{lemma}
+\begin{proof}
+The cases $\alpha=0$, $x=0$, or $\alpha=1$ are immediate
+from the definition of $L$. Otherwise write
+$\alpha=e^{-u}$, $x=e^{-z}$ with $u>0,z\geq0$, and
+\[
+ r(u)=-\log(p+qe^{-u})/u .
+\]
+Weighted arithmetic--geometric mean gives $0<r(u)\leq q$.
+If $z+Nu=0$ the bracket is zero. Otherwise set
+$H=z+Nu$; since $(qz+Nr(u)u)/H\geq r(u)$, the bracket
+is at most $e^{-r(u)H}-e^{-H}\leq L(r(u))$. It remains
+to show $e^{-u}L(r(u))\leq L(q)$.
+
+Put $s(v)=q e^{-v}/(p+q e^{-v})$. Then
+$s'=-s(1-s)$, $r(u)=u^{-1}\int_0^u s(v)\,dv$ and
+$r'(u)=(s(u)-r(u))/u$. Integration by parts and concavity
+of $s(1-s)$ give
+\begin{align*}
+ r(u)-s(u)
+ &=u^{-1}\int_0^u v s(v)(1-s(v))\,dv\\
+ &\leq \int_0^u s(v)(1-s(v))\,dv
+ \leq u r(u)(1-r(u)).
+\end{align*}
+For $0<r<1$, the derivative of $\log L(r)$ is
+$\log r/(1-r)^2$. Therefore
+\[
+ \frac d{du}\log(e^{-u}L(r(u)))
+ \leq -1+\frac{r(u)(-\log r(u))}{1-r(u)}<0,
+\]
+using $\log(1/r)<1/r-1$. As $u\downarrow0$ we have
+$r(u)\to q$, proving the claim.
+\end{proof}
+
+\begin{lemma}\label{universal}
+Let $R$ be any finite bipartite graph, and let $W'$ be a
+graphon with a measurable universal set $A$ of measure
+$\alpha$, meaning $W'(x,y)=1$ for almost every pair
+with at least one endpoint in $A$. For every integer $h\geq1$
+and every $x\in[0,1]$,
+\[
+ \alpha^h\left[x^q t(R,p+qW')-x t(R,W')\right]\leq L(q).
+\]
+\end{lemma}
+\begin{proof}
+The cases $\alpha=0,1$ are immediate. For $0<\alpha<1$,
+let $B=[0,1]\setminus A$. Independently sample a
+normalized $B$-label at each source vertex regardless of
+its flag; the flags independently choose $B$ with probability
+$1-\alpha$. Sample independent edge uniforms. Use all the
+$B$-labels and uniforms to form a random missing subgraph
+$H$ of $R$ according to $1-W'$ on $B\times B$.
+This random subgraph is independent of the flags. The actual
+missing edges are precisely those edges of $H$ whose
+endpoints both have $B$ flags; this uses the universal
+property of $A$.
+
+Conditional on $H$ and all flags on one bipartite shore,
+let $k_v$ be the number of $H$-neighbors flagged $B$ for
+each vertex of the opposite shore. If $I_v$ is its
+remaining independent $B$ flag, then the actual missing
+count is $\sum_v k_v I_v$. Let $N$ count the vertices
+where $k_v\geq1$. The conditional probability of zero
+missing edges equals $\alpha^N$, and the conditional
+expectation of $p$ raised to the count equals
+\[
+ \prod_v\bigl[\alpha+(1-\alpha)p^{k_v}\bigr]
+ \leq (p+q\alpha)^N .
+\]
+Thus the left-hand side of the lemma is bounded by the
+expectation of
+$\alpha^h[x^q(p+q\alpha)^N-x\alpha^N]$. If the bracket is
+negative, this term is nonpositive. If nonnegative, use
+$\alpha^h\leq\alpha$ and Lemma \ref{scalar} to bound it
+by $L(q)$. This proves the claim without any independence
+assumption on edge indicators sharing a host label.
+\end{proof}
+
+\section{General hosts: a bounded nonleaf core}
+Consider a sequence of trees with $m\to\infty$ and
+bounded nonleaf count $k$. Pass to a subsequence with
+fixed $k$ and identical labeled core tree. For each core
+vertex its pendant leaf count can, along a further
+subsequence, be assumed either fixed or tending to
+infinity. There are finitely many core vertices, so these
+choices can be made simultaneously. Call the vertices in
+the second class heavy, and write $h\geq1$ for their number.
+At least one is heavy since $m\to\infty$ and the core
+is fixed. Let $\ell_{\min}$ be the minimum of their leaf
+counts; it tends to infinity.
+
+As before, it suffices to consider $q\geq q_0>0$ and
+$a=1-q_0$, with \eqref{scaled}. Set
+\[
+ \eta=\ell_{\min}^{-1/2},\qquad
+ A=\{x:d_U(x)\leq\eta\},\qquad \alpha=|A|.
+\]
+Let $\Lambda$ again denote the sum of heavy leaf-count
+means. If any heavy-center label is outside $A$, then
+$\Lambda>\ell_{\min}\eta=\sqrt{\ell_{\min}}$. By conditioning
+on heavy-center labels and using the heavy missing subcount,
+\eqref{scaled} bounds the expected gain on this event by
+\[
+ (p/a)\exp(-q_0\sqrt{\ell_{\min}})=o(p).
+\]
+Thus we may restrict all heavy-center labels to $A$ at
+this \emph{unnormalized} error. If $\alpha=0$, this
+already proves the desired bound.
+
+Delete the bounded number of core edges incident to heavy
+vertices. The residual forest $R$ on light core vertices
+and their leaves is now fixed and finite. The deleted-edge
+count changes the missing count under the restricted label
+experiment only if such an edge is marked. Assign each
+removed edge to a heavy endpoint. Integrating the other
+label and dropping its $A$ indicator if necessary shows
+that the expected missing probability, including the
+restriction indicators, is at most
+\[
+ \int_A d_U(x)\,dx\leq\eta .
+\]
+Thus the total gain error is at most $kp\eta=o(p)$,
+by \eqref{gain}; this does not divide by the possibly
+small probability $\alpha^h$ of the restricted event.
+
+Define a modified graphon $W'$ to coincide with $W$ off
+pairs incident to $A$ and to equal one on such pairs.
+It has universal set $A$ and
+\[
+ \|W'-W\|_1\leq 2\int_A d_U(x)\,dx\leq2\eta .
+\]
+Use $W'$ for the residual forest only. Coupling the two
+residual missing-count experiments by the same labels
+and uniforms changes the count with probability at most
+$|E(R)|\|W'-W\|_1=o(1)$, so the gain error is $o(p)$.
+This modification is permissible because the residual
+and heavy stars now use disjoint source labels.
+
+Given the restricted heavy-center labels, replace their
+missing count by $\Pois(\Lambda)$ exactly as in the
+growing-core argument, with $L$ replaced by
+$\ell_{\min}$ and $M_0=\log\ell_{\min}$. The error is
+$o(p)$ uniformly over the labels and the independent
+residual count, including on $\Lambda>M_0$. Write
+$x=e^{-\Lambda}$. Given these labels, the surrogate
+count is the sum of $\Pois(\Lambda)$ and the missing
+count of $R$ in $W'$. Its exact gain is
+\[
+ x^q t(R,p+qW')-x t(R,W').
+\]
+The heavy tuple lies in $A$ with probability $\alpha^h$;
+conditional on that event the labels are independently
+uniform on normalized $A$. For every realized tuple,
+Lemma \ref{universal} bounds $\alpha^h$ times the
+displayed expression by $L(q)$. Integrating over the
+conditional tuple distribution and accounting for the
+previous errors gives
+\[
+ \Psi_T(W,p)\leq L(q)+o(p).
+\]
+This closes the bounded-core case, including arbitrary
+fixed residual forests and arbitrary nonregular hosts.
+
+\section{Uniformity and the relative conclusion}
+Suppose a positive normalized excess over the claimed bound
+persisted along some sequence $m\to\infty$ of source trees,
+hosts and completion probabilities. Pass to a subsequence
+with either $q\to0$ (already settled by \eqref{gain}) or
+$q\geq q_0>0$. Next pass to a subsequence with either
+growing nonleaf count or bounded nonleaf count. The
+growing-core and bounded-core arguments respectively exclude
+a positive normalized excess. This is the sequential
+criterion for the uniform statement: there exists
+$\epsilon_m\to0$ such that
+\[
+ \Psi_T(W,p)\leq L(q)+p\epsilon_m
+\]
+for all trees, hosts and $0<p<1$.
+
+For the conversion to the conjectured finite-$m$ value,
+take a regular constant graphon of degree
+$\rho=q^{1/(mp)}$. Weighted arithmetic--geometric mean
+gives $p+q\rho\geq\rho^q$, hence its gain is at least
+$\rho^{mq}-\rho^m=L(q)$. Thus $\Lambda_m(p)\geq L(q)$.
+Also
+\[
+ \frac{L(q)}p=q^{q/p}\geq e^{-1},
+\]
+using $-q\log q\leq1-q=p$. The known regular optimizer
+attains $\Lambda_m(p)$ in every tree. We conclude
+\[
+ \Lambda_m(p)\leq\gamma_T(p)\leq L(q)+p\epsilon_m
+ \leq\Lambda_m(p)+p\epsilon_m,
+ \qquad
+ 1\leq\frac{\gamma_T(p)}{\Lambda_m(p)}
+ \leq1+e\epsilon_m .
+\]
+This proves Theorem \ref{thm}. The same inequalities show that
+both $\Lambda_m(p)/L(q)$ and $\gamma_T(p)/L(q)$ converge
+uniformly in the stated range to one.
+
+
+\begin{proposition}[The single-missing-edge endpoint]
+Let
+\[
+ \mu_T=\sup_W\Prb(M_T=1).
+\]
+Then $\mu_T\to e^{-1}$ uniformly over trees with $m$ edges as
+$m\to\infty$.
+\end{proposition}
+\begin{proof}
+For each graphon and $0<p<1$, the count formula gives
+\[
+ 0\leq \Psi_T(W,p)/p-\Prb(M_T=1)
+ \leq p,
+\]
+because $g_p(j)/p=p^{j-1}\leq p$ for $j\geq2$.
+Taking suprema and using Theorem \ref{thm} as $p\downarrow0$
+shows
+$\mu_T\leq e^{-1}+\epsilon_m$, since
+$(1-p)^{(1-p)/p}\to e^{-1}$.
+The constant graphon of missing degree $1/m$ gives independent
+missing edge indicators and
+$\Prb(M_T=1)=(1-1/m)^{m-1}\to e^{-1}$.
+The two bounds are uniform in $T$.
+\end{proof}
+
+\section{Asymptotic stability of the missing-count law}
+The value theorem also yields an asymptotic characterization
+of optimal missing-count distributions. This is a distributional
+stability statement, not a characterization of the degree functions
+or of finite-tree extremizers. Set
+\[
+ \lambda_*(q)=-\frac{\log q}{1-q}\quad(0<q<1),
+ \qquad \lambda_*(1)=1 .
+\]
+
+\begin{theorem}\label{stability}
+Consider any sequence of trees $T_m$ with $m\to\infty$ edges,
+graphons $W_m$ and probabilities $0<p_m<1$, with
+$q_m=1-p_m$. Let $M_m$ be the associated missing count.
+\begin{enumerate}
+\item If $q_m\geq q_0>0$, the following are equivalent:
+\[
+ \frac{\Psi_{T_m}(W_m,p_m)}{\Lambda_m(p_m)}\to1,
+ \qquad
+ \TV(M_m,\Pois(\lambda_*(q_m)))\to0.
+\]
+In particular
+$\Prb(M_m=1)\to e^{-1}$ if and only if
+$\TV(M_m,\Pois(1))\to0$.
+\item If $q_m\to0$, asymptotically optimal gain is equivalent
+to
+\[
+ \Prb(M_m=0)\to0,\qquad q_m M_m\to0
+ \quad\text{in probability}.
+\]
+Poisson approximation need not hold in this latter regime.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Stability for compound Poisson mixtures.}
+First suppose $q_m\geq q_0>0$.
+For a compound Poisson mixture $Z$, let $\mu$ be its conditional
+intensity of positive marks and $\theta\leq\mu$ the
+conditional intensity of marks of size at least two. Define
+\[
+ F_q(u)=\frac{e^{-qu}-e^{-u}}{1-q}\quad(q<1),\qquad
+ F_1(u)=u e^{-u}.
+\]
+This extends continuously to $q=1$ and on $q\in[q_0,1]$
+has a unique maximum at $u=\lambda_*(q)$, equal to
+$L(q)/p$ for $q<1$ and $e^{-1}$ for $q=1$.
+The bound $F_q(u)\leq u e^{-q_0u}$ gives uniform vanishing
+tails as $u\to\infty$. Consequently compactness and uniqueness
+of the maximum show that for every fixed $\tau>0$ the
+deficit from the maximum has a positive uniform lower bound
+when $|u-\lambda_*(q)|\geq\tau$.
+
+For a mark of size $j\geq2$,
+$1-p^j\geq q+pq$. It follows conditionally on the
+mixture parameters that
+\[
+ \Prb(Z=0)=e^{-\mu},\qquad
+ \E p^Z\leq e^{-q\mu-pq\theta},
+\]
+and therefore
+\begin{equation}\label{CPstab}
+ \frac{L(q)-\E g_p(Z)}p
+ \geq \E\left[\frac{L(q)}p-F_q(\mu)\right]
+    +\E\left[e^{-q\mu}\frac{1-e^{-pq\theta}}p\right].
+\end{equation}
+Both terms are nonnegative. If the left side tends to zero,
+uniform strictness of the maximum gives
+$\mu-\lambda_*(q)\to0$ in probability. In particular $\mu$
+is tight. On $\mu\leq M_0$, the second integrand is bounded
+below by $q_0e^{-2M_0}\theta$ using $1-e^{-u}\geq u e^{-u}$.
+It follows that $\theta\to0$ in probability as well.
+Conditionally on the parameters, couple $Z$ to its unit-mark
+count $\Pois(\mu-\theta)$ by dropping the multiple marks,
+at mismatch probability at most $1-e^{-\theta}$. Then couple
+to $\Pois(\lambda_*(q))$ at probability at most
+$\min\{1,|\mu-\theta-\lambda_*(q)|\}$.
+Both errors tend to zero in expectation, proving
+\begin{equation}\label{CPstabconcl}
+ \TV(Z,\Pois(\lambda_*(q)))\to0
+ \quad\text{if}\quad
+ (L(q)-\E g_p(Z))/p\to0 .
+\end{equation}
+
+\paragraph{Transfer for a growing core.}
+Assume the first gain condition of Theorem \ref{stability}.
+Theorem \ref{thm} and $L(q)/p\geq e^{-1}$ imply
+$\Psi_T(W,p)/p-L(q)/p\to0$ and in particular
+$\Psi_T(W,p)/p\geq1/(2e)$ for all sufficiently large $m$.
+For a growing nonleaf core, use the same construction
+and notation as in Section 5. The matching guard gives
+$\delta k=O_{q_0}(1)$. Also
+$\Psi_T(W,p)/p\leq A(q_0)/a$ for the shared heavy subcount,
+so $A(q_0)\geq a/(2e)$, uniformly for every heavy threshold
+$L$. The estimate used in \eqref{deletion} consequently gives
+\[
+ \sum_{vw\text{ deleted}}
+ \E[U(x_v,x_w)e^{-q_0\Lambda}]=O_{q_0}(1/L).
+\]
+For each fixed $L$, the residual count has total variation
+error tending to zero in its compound Poisson approximation,
+as established in Section 5. Choose a deterministic diagonal
+schedule $L=L_m\to\infty$ sufficiently slowly that these
+residual errors still tend to zero: for each positive integer
+level choose a threshold beyond which the associated residual
+error is at most its reciprocal, and increase the level only
+after that threshold. The heavy gain approximation and the
+weighted deletion estimates then show that the surrogate
+\[
+ Z_m=\Pois(\Lambda)+
+ \text{an independent residual compound Poisson mixture}
+\]
+has normalized gain tending to $L(q)/p$.
+The positive-mark intensity of this conditional compound
+Poisson mixture is at least $\Lambda$.
+By \eqref{CPstabconcl}, its count is within $o(1)$ in total
+variation of $\Pois(\lambda_*(q))$, and for a fixed
+$M_0>\max_{q\geq q_0}\lambda_*(q)+1$ we also have
+$\Prb(\Lambda>M_0)\to0$.
+
+We can now upgrade the weighted deletion estimate to an
+unweighted count coupling. Using the same labels and marks,
+\begin{align*}
+ \Prb(\text{any deleted edge is missing})
+ &\leq \Prb(\Lambda>M_0)
+   +\sum_{vw\text{ deleted}}\E[U(x_v,x_w)\1_{\{\Lambda\leq M_0\}}]\\
+ &\leq \Prb(\Lambda>M_0)+
+ e^{q_0M_0}\sum_{vw\text{ deleted}}
+        \E[U(x_v,x_w)e^{-q_0\Lambda}]
+ =o(1).
+\end{align*}
+Likewise the heavy conditional count can be coupled to
+$\Pois(\Lambda)$ at average mismatch probability at most
+$M_0^2/L_m+\Prb(\Lambda>M_0)=o(1)$.
+The residual coupling already has error $o(1)$ and the
+heavy and residual source labels are disjoint after deletion.
+Thus the actual count has total variation error $o(1)$
+from $Z_m$, proving the claimed Poisson approximation.
+
+\paragraph{Transfer for a bounded core.}
+Use Section 7 with fixed core, fixed residual forest,
+$\ell_{\min}\to\infty$, and universal-set approximation
+$A=\{d_U\leq\ell_{\min}^{-1/2}\}$, $\alpha=|A|$.
+The gain upper bound there was
+\[
+ \Psi_T(W,p)/p
+ \leq \alpha^h \E_A[x^q t(R,p+qW')-x t(R,W')]/p+o(1).
+\]
+Here $x=e^{-\Lambda}$ and $\E_A$ refers to independent
+heavy labels normalized on $A$; if $\alpha=0$ the gain
+itself is $o(p)$. The proof of Lemmas \ref{scalar} and
+\ref{universal} gives the sharper upper bound
+\[
+ \Psi_T(W,p)/p\leq \frac{\alpha L(r)}p+o(1),
+ \qquad r=-\log(p+q\alpha)/(-\log\alpha)
+\]
+when $0<\alpha<1$. We claim that near-optimal gain forces
+$\alpha\to1$, uniformly also when $p\to0$.
+Indeed, as $\alpha\downarrow0$, putting $u=-\log\alpha$,
+\[
+ \frac{\alpha L(r)}p\leq\frac{\alpha(1-r)}p
+ =\frac{\alpha}{pu}\log\left(1+\frac{p(1-\alpha)}\alpha\right)
+ \leq\frac{1-\alpha}{u}\to0.
+\]
+On any closed interval of $\alpha$ values strictly between
+zero and one, the ratio extends continuously to $q=1$,
+with limit
+\[
+ e^{-1}\frac{1-\alpha}{-\log\alpha}<e^{-1}.
+\]
+At $q<1$ the strict inequality $\alpha L(r)<L(q)$ was
+proved in the scalar lemma. Compactness and the small
+$\alpha$ bound give a positive uniform gap from $L(q)/p$
+whenever $\alpha\leq1-\tau$ for fixed $\tau>0$.
+Thus $\alpha\to1$.
+
+Since the heavy tuple has probability $\alpha^h\to1$ of
+lying in $A$, requiring this event now changes the original
+count distribution by $o(1)$ in total variation. On the
+restricted experiment the removed core edges have mismatch
+probability $o(1)$ by the estimates of Section 7
+(the unnormalized estimate divided by $\alpha^h$ still
+tends to zero). The modified residual complement
+$1-W'$ is supported on the square of the complement of
+$A$, so its density is at most $(1-\alpha)^2$; the fixed
+residual count is zero with probability tending to one.
+Its replacement from $W$ to $W'$ also costs $o(1)$ in
+total variation. Thus the residual count can be discarded.
+
+The Poisson surrogate $\Pois(\Lambda)$ under the normalized
+$A$-tuple distribution has normalized gain tending to
+$L(q)/p$ by the bounded-core proof, since $\alpha^h\to1$
+and all normalized gain errors vanish. Apply
+\eqref{CPstabconcl} with $\mu=\Lambda,\theta=0$.
+This yields $\Lambda-\lambda_*(q)\to0$ in probability
+and Poisson-mixture convergence in total variation.
+Conditionally the actual heavy pendant count and
+$\Pois(\Lambda)$ have mismatch probability at most
+$M_0^2/\ell_{\min}$ on $\Lambda\leq M_0$, and the tail
+probability tends to zero for fixed $M_0$ above the
+limiting mean range. Thus the actual count also converges
+to the stated Poisson law.
+
+Combining the bounded and growing core subsequences proves
+the forward implication in Theorem \ref{stability}(1).
+Conversely the function $g_p/p$ is bounded between zero
+and one, and its expectation under $\Pois(\lambda_*(q))$
+is exactly $L(q)/p$. Total variation convergence and
+Theorem \ref{thm} give the converse. If
+$\Prb(M_m=1)\to e^{-1}$, apply this result with
+$p_m=1/m$ (or any vanishing sequence in $(0,1)$):
+the normalized gain differs from the single-missing-edge
+probability by at most $p_m$. Since $\lambda_*(q_m)\to1$,
+Poisson coupling gives the asserted law. Conversely that
+law immediately implies $\Prb(M_m=1)\to e^{-1}$.
+
+\paragraph{Near-full completion.}
+If $q\to0$, both $\Lambda_m(p)$ and $L(q)$ tend to one
+by Theorem \ref{thm} and the explicit formula for $L$.
+The gain equals $\E(1-q)^M-\Prb(M=0)$, with first term
+at most one and second nonnegative. It tends to one
+if and only if its two terms tend to one and zero
+respectively. Since $-\log(1-q)/q\to1$, the first
+condition is equivalent to $qM\to0$ in probability.
+This proves Theorem \ref{stability}(2).
+For clarity, the Poisson conclusion cannot extend to this
+regime: take $q_m=1/m$ and a constant missing graphon
+$U=m^{-1/2}$. Then $M_m\sim\operatorname{Bin}(m,m^{-1/2})$,
+so its mean is $\sqrt m$, its zero probability tends to
+zero, and $q_mM_m\to0$ in probability. The gain is
+asymptotically optimal, yet the missing count law has total
+variation distance tending to one from
+$\Pois(\lambda_*(q_m))$ whose mean is of order $\log m$.
+Indeed the binomial is above $\sqrt m/2$ with probability
+tending to one by Chebyshev's inequality, whereas the
+Poisson is above that threshold with probability tending
+to zero by Markov's inequality.
+
+\section*{Scope and verification}
+The proof settles the unrestricted relative asymptotic gain
+value, not exact equality for each finite tree. The stability theorem
+characterizes the missing-count law rather than the host graphon
+itself. It does not classify finite-tree extremizers or give a rate
+for $\epsilon_m$.
+The argument is analytical and has no computational
+certificate dependencies. The constituent probability estimates,
+source decompositions and scalar comparisons were developed
+with AI assistance and subjected to independent internal
+mathematical audits. No external peer review or formal
+proof-assistant verification is asserted.
+The primary source and related Poisson approximation literature
+were checked on December 22, 2026; targeted searches found no
+matching subsequent unrestricted relative asymptotic theorem.
+Priority remains provisional pending external review.
+
+\begin{thebibliography}{9}
+\bibitem{zww}
+X. Zhao, Y. Wang and J. Zhou,
+\emph{Extremal Gain of Graph Copies under Random Completion},
+arXiv:2612.25514v1 (2026),
+\url{https://arxiv.org/abs/2612.25514v1}.
+
+\bibitem{agg}
+R. Arratia, L. Goldstein and L. Gordon,
+Two moments suffice for Poisson approximations:
+the Chen--Stein method,
+\emph{Ann. Probab.} \textbf{17} (1989), 9--25.
+\url{https://doi.org/10.1214/aop/1176991491}.
+
+\bibitem{lecam}
+L. Le Cam,
+An approximation theorem for the Poisson binomial distribution,
+\emph{Pacific J. Math.} \textbf{10} (1960), 1181--1197.
+\url{https://doi.org/10.2140/pjm.1960.10.1181}.
+\end{thebibliography}
+\end{document}
+

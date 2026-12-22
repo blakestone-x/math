@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Crown}{\mathcal C}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Signed negativity of every crown beyond the hexagon}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The crown graph $\Crown_k$ is obtained from $K_{k,k}$ by deleting a perfect matching. We prove that it is positive in the sense of the Positive Graph Conjecture if and only if $k\leq3$. The even orders follow from existing odd-degree obstructions. For all odd $k\geq15$ a single signed kernel on 24 labels suffices; the proof reduces the sign to the coefficients of an explicit five-term hyperbolic-sine polynomial. Two additional Paley Hadamard matrices handle the remaining five odd orders. In particular $\Crown_5$ is the graph $G_4$ left undecided by the ten-vertex classification of Antolín Camarena, Csóka, Hubai, Lippner and Lovász. All finite calculations are exact and accompanied by reproducible certificates.
+\end{abstract}
+
+\section{Introduction}
+A finite simple graph $G$ is \emph{positive} if
+\[
+ \operatorname{hom}(G,W)=\sum_{\phi:V(G)\to[N]}
+ \prod_{uv\in E(G)}W_{\phi(u),\phi(v)}\geq0
+\]
+for every finite real symmetric matrix $W$ (equivalently for every bounded symmetric real kernel). A stable involution exchanges two vertex shores with no edges between them and fixes an independent set, and is sufficient for positivity. The Positive Graph Conjecture asserts that this is also necessary~\cite{positive}. The crown $\Crown_5$ is the ten-vertex graph $G_4$ among the three possible minimal counterexamples left by the computations in~\cite[Section~5]{positive}. The result of Lee and Sch\"ulke~\cite{convex} that $\Crown_k$ is not norming for $k>3$ does not establish the sign needed here. We give an explicit sign classification for the entire family.
+
+\begin{theorem}
+For an integer $k\geq1$, $\Crown_k=K_{k,k}-M$, where $M$ is a perfect matching, is positive if and only if $k\leq3$.
+\end{theorem}
+
+\section{The parity-set identity}
+Let $H$ be an $n\times n$ Hadamard matrix with entries in $\{-1,1\}$ and mutually orthogonal rows, not necessarily symmetric. Define the asymmetric sum
+\[
+ T_k(H)=\sum_{x_1,\ldots,x_k\in[n]}
+        \sum_{y_1,\ldots,y_k\in[n]}
+        \prod_{i\ne j} H_{x_i,y_j}.
+\]
+For $R\subseteq[n]$ put
+\[
+ f_i(R)=\sum_{y=1}^n \prod_{j\in R\triangle\{i\}} H_{j,y}.
+\]
+The empty product is 1. Define the formal power series
+\[
+ S_H(t)=\sum_{\substack{R\subseteq[n]\\ |R|\ {\rm odd}}}
+   \prod_{i\in R}\sinh(f_i(R)t)\;
+   \prod_{i\notin R}\cosh(f_i(R)t).
+\]
+\begin{lemma}
+For every odd integer $k$, $T_k(H)=k![t^k]S_H(t)$.
+\end{lemma}
+\begin{proof}
+For a left-label tuple let $m_i$ count occurrences of row $i$, and let $R=\{i:m_i\ {\rm odd}\}$. The sum over right label $y_j$ of the edges incident with the corresponding right vertex is $f_{x_j}(R)$: the omitted diagonal incidence toggles the parity of exactly its row label, and $H_{i,y}^2=1$. Independent summation over the right labels yields $\prod_i f_i(R)^{m_i}$. The number of ordered tuples with these multiplicities is $k!/\prod_i m_i!$. Extracting the coefficient of $t^k$ from the indicated hyperbolic sine and cosine factors imposes precisely the odd multiplicities on $R$ and the even multiplicities off $R$. Since $k$ is odd, only odd $R$ occur.
+\end{proof}
+
+For $k\geq3$ the crown is connected bipartite. Consequently the symmetric block matrix
+\[
+ W=\begin{pmatrix}0&H\\H^\top&0\end{pmatrix}
+\]
+has $\operatorname{hom}(\Crown_k,W)=2T_k(H)$. Every nonzero map uses opposite host blocks on the two source shores, and the two orientations give the same sum by exchanging the shores of the crown. In particular a negative asymmetric sum gives an actual symmetric witness.
+
+\section{Three Paley matrices}
+For a prime $q\equiv3\pmod4$, let $n=q+1$ and index rows and columns by $0,\ldots,q$. Use the Paley type I matrix
+\[
+ H_{0j}=1,\quad H_{i0}=-1\ (i>0),\quad H_{ii}=1\ (i>0),\qquad
+ H_{ij}=\chi(i-j)\quad (i,j>0,\ i\ne j),
+\]
+where $\chi$ is the quadratic character modulo $q$. We use $q=11,19,79$. The accompanying integer checks verify $HH^\top=nI$ directly.
+
+The computation of a parity profile is finite: discard $R$ if $f_i(R)=0$ for any $i\in R$; otherwise group $R$ by the two sorted multisets of absolute values of $f_i(R)$ for $i\in R$ and for $i\notin R$. Each profile receives signed multiplicity $\sum_R\prod_{i\in R}\sgn f_i(R)$. The terms with zero even factors contribute 1. A convenient exact implementation represents each row by a bitmask of its negative entries. The product mask on $R$ is the XOR of these row masks, and $f_i(R)=n-2\operatorname{popcount}(\operatorname{mask}(R)\operatorname{\,XOR\,}\operatorname{mask}(i))$. This is an exhaustive enumeration, not a search over random matrices.
+
+\subsection{One witness for every odd $k\geq15$}
+For $q=11$, all $2^{11}$ odd subsets give the following nonzero aggregated profiles (zero even factors omitted).
+\[
+\begin{array}{ccc}
+\toprule
+ |f_i|,\ i\in R & |f_i|,\ i\notin R\text{ nonzero} & \text{signed multiplicity}\\
+\midrule
+ 12 & - & 12\\
+ 4,4,4,4,4 & 8 & 792\\
+ \underbrace{4,\ldots,4}_{9} & - & -220\\
+\bottomrule
+\end{array}
+\]
+Here 1024 odd subsets have nonzero required factors. Thus with $x=4t$,
+\[
+ S_H(t)=12\sinh(3x)+792\sinh^5(x)\cosh(2x)-220\sinh^9(x).
+\]
+Expansion of the exponentials gives
+\[
+ 64S_H(t)=-55\sinh(9x)+2079\sinh(7x)-9900\sinh(5x)
+       +22812\sinh(3x)-30690\sinh(x).
+\]
+For each odd $k$ this implies
+\[
+ \frac{64T_k(H)}{4^k}
+ =-55\,9^k+2079\,7^k-9900\,5^k+22812\,3^k-30690 .
+\]
+Dropping two negative terms and dividing by $9^k$ gives the upper bound
+$-55+2079(7/9)^k+22812(1/3)^k$, which decreases with $k$. It is strictly negative at $k=15$, as one can verify by the exact integer inequality
+\[
+ 55\,9^{15}-2079\,7^{15}-22812\,3^{15}
+   =1453504558767714>0.
+\]
+This proves strict negativity for every odd $k\geq15$.
+
+\subsection{Orders $7,9,11,13$}
+For $q=19$, complete enumeration of the $2^{19}$ odd subsets (262144 with nonzero required factors) gives the following profiles. Superscripts denote repetition, and zero even factors are omitted.
+\[
+\begin{array}{ccc}
+\toprule
+\text{odd absolute factors}&\text{nonzero even absolute factors}
+ &\text{signed multiplicity}\\
+\midrule
+20&-&20\\
+4^{(5)}&8^{(5)}&-10944\\
+4^{(4)},12&8^{(3)}&4560\\
+4^{(9)}&8^{(4)}&109440\\
+4^{(8)},12&8^{(2)}&-54720\\
+4^{(9)}&16&3800\\
+4^{(13)}&8^{(3)}&-41040\\
+4^{(12)},12&8&36480\\
+4^{(16)},12&-&-1140\\
+\bottomrule
+\end{array}
+\]
+To evaluate the coefficient without rational arithmetic, a dynamic program stores factorial-scaled coefficients $D_\ell$. For a factor of magnitude $a$ with prescribed parity $p$, update
+\[
+ D'_{\ell+m}\mathrel{+}=\binom{\ell+m}{m} D_\ell a^m
+ \qquad(m\equiv p\pmod2)
+\]
+from $D_0=1$. Apply this to each factor and multiply by the signed multiplicity. The resulting exact sums are
+\[
+\begin{array}{cr}
+\toprule
+k&T_k(H)\\
+\midrule
+7&-539215462400\\
+9&-21378643782533120\\
+11&-141479656425311436800\\
+13&-299652185378837674065920\\
+\bottomrule
+\end{array}
+\]
+All are strictly negative.
+
+\subsection{Order $5$}
+For $q=79$, $n=80$. Orthogonality simplifies the parity-set identity: any tuple with a repeated row is zero unless all five rows are equal. Indeed its odd set has size 1 or 3. In the first case, an omitted row not belonging to it leaves exactly two odd rows; in the second case, omitting an odd row leaves two. Their correlation vanishes by orthogonality. The all-equal tuples contribute $n^6$. For four distinct row labels put $F(A)=\sum_y\prod_{a\in A}H_{a,y}$. Then
+\[
+ T_5(H)=80^6+120\!\!\sum_{S\in\binom{[80]}5}\prod_{i\in S}F(S-\{i\}).
+\]
+The complete enumeration of the 1,581,580 four-subsets gives the integer histogram
+\[
+\begin{array}{c|rrrrr}
+F &-16&-8&0&8&16\\\hline
+\#&126321&373828&451880&447772&181779
+\end{array}
+\]
+and the sum over all 24,040,016 five-subsets equals $-12922650624$
+(1,774,656 positive, 1,971,840 negative, 20,293,520 zero products).
+Hence
+\[
+ T_5(H)=-1288574074880,\qquad
+ \operatorname{hom}(\Crown_5,W)=-2577148149760 .
+\]
+The finite witness is independently checked using two bitset counting implementations and a separate full exhaustive replay.
+
+\section{Completion and scope}
+For even $k\geq4$, the crown is connected and all its degrees $k-1$ are odd. Theorem 1.2 of Conlon, Lee and Versteegen~\cite{around} therefore proves nonpositivity. One may alternatively apply Sidorenko's odd-uniform Levi method~\cite{hypergraphs}: integrate the right shore to realize an arbitrary symmetric odd-order tensor on the left labels; take its support to be distinct $(k-1)$-subsets of $k$ labels, with exactly one such subset negative. Any two left vertices share a neighbor, so all surviving assignments are injective, and every bijection uses each subset exactly once, yielding negative sum. Finally $\Crown_1$ is edgeless, $\Crown_2$ is two disjoint edges (a square), and $\Crown_3=C_6$ has a stable involution. These cases complete the theorem.
+
+The source paper's $G_4$ problem is therefore resolved; in fact all odd crowns, not just the first one, are nonpositive. The result concerns the ordinary signed cone and does not imply the unrestricted Positive Graph Conjecture or analogous positivity on positive-semidefinite kernels. Targeted literature checks found no earlier negative witness for the odd-crown family; this assessment of originality remains provisional and subject to scrutiny.
+
+\paragraph{Reproduction.}
+The supplementary \texttt{crown-profile-checker.js} implements the complete $q=11,19$ profile enumeration, integer coefficient recurrence, and exact inequality above. The supplementary \texttt{crown5-checker.js} enumerates all four- and five-subsets for $q=79$ without symmetry assumptions. No numerical optimization or external solver is needed. The label and bitset convention in this text reproduces the reported integers.
+
+\begin{thebibliography}{9}
+\bibitem{positive} O. Antolín Camarena, E. Csóka, T. Hubai, G. Lippner and L. Lovász,
+\emph{Positive graphs}, European J. Combin. 52B (2016), 290--301.
+\href{https://arxiv.org/abs/1205.6510}{arXiv:1205.6510}.
+\bibitem{around} D. Conlon, J. Lee and L. Versteegen,
+\emph{Around the positive graph conjecture},
+\href{https://arxiv.org/abs/2404.17467}{arXiv:2404.17467}.
+\bibitem{convex} J. Lee and B. Sch\"ulke,
+\emph{Convex graphon parameters and graph norms},
+\href{https://arxiv.org/abs/1910.08454}{arXiv:1910.08454}.
+\bibitem{hypergraphs} A. Sidorenko,
+\emph{On positive hypergraphs}, European J. Combin. 106 (2022), 103574.
+\href{https://arxiv.org/abs/2110.05349}{arXiv:2110.05349}.
+\end{thebibliography}
+\end{document}
+

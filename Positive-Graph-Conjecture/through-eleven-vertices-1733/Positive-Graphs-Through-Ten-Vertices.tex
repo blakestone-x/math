@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{The positive graph conjecture through ten vertices}
+\author{Blake Stone\\\small Research manuscript for independent review}
+\date{22 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Camarena, Csóka, Hubai, Lippner and Lovász established the positive graph conjecture for graphs on at most nine vertices in their 2012 paper and left three ten-vertex candidates for a counterexample: the twofold independent blow-up of $C_5$, the join of $C_6$ with four isolated vertices, and the five-crown graph. We exhibit a negative symmetric kernel for all three. The first uses a quadratic-character matrix of order 17, the second an elementary character-orthogonality construction, and the third a Paley Hadamard matrix of order 80. The two finite calculations are exact, with independently authored reproducible checkers. Combined with the published enumeration, this establishes the conjecture for all graphs on at most ten vertices.
+\end{abstract}
+\section{Context and theorem}
+A graph $G$ is positive if, for every bounded symmetric real kernel $W$ on a probability space,
+\[
+ t(G,W)=\int \prod_{uv\in E(G)}W(x_u,x_v)\prod_{v\in V(G)}d\mu(x_v)\ge0.
+\]
+The conjecture of Camarena, Csóka, Hubai, Lippner and Lovász \cite[Conjecture 1]{CCHLL} asserts that every positive graph is symmetric in their sense: it has a partition into two isomorphic sides with no edges between them and an independent fixed set. The converse follows by a square integral.
+In Section 5, p. 16 of the revised primary paper, the authors report that their searches settle all graphs on at most nine vertices, and leave exactly these three candidates among graphs up to ten vertices:
+\[
+ G_2=C_5[\overline K_2],\qquad
+ G_3=C_6\vee\overline K_4,\qquad
+ G_4=K_{5,5}\setminus M.
+\]
+Here $[\overline K_2]$ replaces each vertex with two independent vertices and each edge with a complete bipartite block, $\vee$ is graph join, and $M$ is a perfect matching. These identities are read directly from the three graphs in their figure. We provide negative kernels for each; the reduction of all other small graphs is the published computational result, not a new exhaustive enumeration.
+\begin{theorem}
+Each of $G_2,G_3,G_4$ is nonpositive.
+\end{theorem}
+\begin{corollary}
+Using the computational reduction of \cite[Section 5]{CCHLL}, the positive graph conjecture holds for every graph with at most ten vertices.
+\end{corollary}
+\section{The twofold blow-up of the pentagon}
+Let $q=17$, and let $\chi$ be the quadratic character of $\mathbb F_{17}$ with $\chi(0)=0$. Since $-1$ is a square, $W(a,b)=\chi(a-b)$ is a real symmetric matrix. Give its $17$ labels equal probability. For every unordered pair $p=(a,b)$, $a\leq b$, of labels, let $m_p=1$ if $a=b$ and $m_p=2$ otherwise. Define the $153\times153$ integer matrix
+\[
+ L_{(a,b),(c,d)}=m_{(c,d)}W(a,c)W(a,d)W(b,c)W(b,d).
+\]
+The unnormalized homomorphism sum of the twofold independent blow-up of a cycle of length five into $W$ is exactly $\operatorname{tr}(L^5)$: group the two vertices of each blown-up part as an unordered label pair, multiply the four cross-edge entries at each adjacent pair of parts, and count the $m_p$ label orders once per part. There are no other edges.
+Direct integer multiplication gives
+\[
+ \operatorname{tr}(L^5)=-95\,372\,720.
+\]
+Thus $t(G_2,W)=-95\,372\,720/17^{10}<0$. The companion checker constructs $L$ from the definition and multiplies five times, with signed 64-bit integer operations whose magnitudes are bounded by $153^5 2^5<2^{63}$. No floating point or nonlinear optimization enters.
+\section{The six-cycle join: a character witness}
+We prove a more general statement to isolate the mechanism.
+\begin{theorem}\label{th:join}
+Let $F$ be a connected graph with $n\ge2$ vertices and at least one edge. Suppose either $n$ is odd, or $F$ is bipartite with at least one bipartition class of odd size. If $m>\alpha(F)$, then $F\vee\overline K_m$ is nonpositive.
+\end{theorem}
+\begin{proof}
+Use an $n$-point set $A$ indexed by vertices of $F$ with total measure $\epsilon>0$, uniformly split, and set $B=\mathbb F_2^{n-1}$ with total measure $1-\epsilon$, uniformly split. On $A\times A$ the kernel is the signed adjacency matrix of $F$, with exactly one undirected edge of weight $-1$ and all other edges $+1$, nonedges zero. On $B\times B$ use zero. Choose $g_1,\ldots,g_n$ to be the $n-1$ standard basis vectors of $\mathbb F_2^{n-1}$ and their sum as the last vector. On the cross block set
+\[
+ W(i,b)=W(b,i)=(-1)^{g_i\cdot b}.
+\]
+The only subsets of these vectors summing to zero are the empty set and the full set. Indeed the coefficient of every standard basis vector must equal the indicator of inclusion of the last vector.
+A nonzero contribution can have only an independent set of source vertices mapped into $B$. In the join, this set is entirely on one side. Since $m>\alpha(F)$, the unique independent set of size $m$ is the whole edgeless side; all other nonzero assignments send at most $m-1$ vertices to $B$. Consider the leading assignment pattern, mapping the $n$ vertices of $F$ to $A$ and the $m$ edgeless vertices to $B$. For an $A$-tuple $(a_1,\ldots,a_n)$, integrating the labels in $B$ gives
+\[
+ \left(2^{-(n-1)}\sum_{b\in B}(-1)^{b\cdot\sum_{i=1}^n g_{a_i}}\right)^m.
+\]
+By character orthogonality the factor is either zero or one, the latter precisely when the odd-multiplicity set of the $A$-tuple is empty or all of $A$. An empty odd-multiplicity set is impossible for an odd length tuple. For a connected bipartite $F$ with an odd-sized shore, a nonzero map $F\to F$ carries the two shores consistently to the two target shores, possibly interchanged, so it visits one target shore an odd number of times; again not all multiplicities can be even. Thus all $n$ labels must occur once. Such a nonzero map is a bijective endomorphism of $F$, hence an automorphism (it maps its edge set injectively to itself). Every such tuple has product of internal edge weights $-1$. The leading assignment pattern therefore has normalized contribution
+\[
+ -\frac{|\operatorname{Aut}(F)|}{n^n}\epsilon^n(1-\epsilon)^m.
+\]
+All other assignments have absolute total contribution at most $2^{n+m}\epsilon^{n+1}$, as $|W|\le1$ and at least $n+1$ source vertices are sent to $A$. For sufficiently small positive rational $\epsilon$, the negative leading term dominates. This proves nonpositivity.
+\end{proof}
+For $F=C_6$, there are 12 automorphisms and each bipartition class has size three. Taking $m=4$ is permissible since $\alpha(C_6)=3$. The leading contribution equals $-\epsilon^6(1-\epsilon)^4/3888$, and the error is at most $1024\epsilon^7$. With $\epsilon=10^{-8}$ the sum is strictly negative (divide by $\epsilon^6$). This settles $G_3$ with no computation. More generally $C_{4r+2}\vee\overline K_{4r}$ is a nonpositive regular graph for each $r\ge1$.
+\section{The five-crown: Paley Hadamard witness}
+Define an $80\times80$ sign matrix $H$ with row and column labels $0,1,\ldots,79$. Let $\chi$ denote the quadratic character modulo the prime 79. The first row is all $+1$, the first column below the first entry is all $-1$, and on the lower-right $79\times79$ block put $H_{ii}=1$ and $H_{ij}=\chi(i-j\bmod79)$ for $i\ne j$. This is a Paley Hadamard matrix, with $HH^\top=80I$; orthogonality is also verified by the independent finite checker.
+Write $n=80$ and, for four distinct rows,
+\[
+ F(a,b,c,d)=\sum_{j=0}^{n-1}H_{aj}H_{bj}H_{cj}H_{dj}.
+\]
+For maps of the two crown shores into row and column labels, the unnormalized weighted homomorphism sum is
+\[
+ T=\sum_{a_1,\dots,a_5}\prod_{i=1}^5
+       \left(\sum_{j=0}^{n-1}\prod_{h\ne i}H_{a_hj}\right).
+\]
+Every repeated-row tuple other than an all-equal tuple has a leave-one-out set of four rows whose odd-multiplicity subset consists of two distinct row labels. This can be checked from the five nonconstant repeated multiplicity patterns of 5: $4+1,3+2,3+1+1,2+2+1,2+1+1+1$ (all other possibilities are all-equal or distinct). The corresponding product component is zero by row orthogonality. All-equal tuples contribute $n^6$. All distinct tuples group into $5!$ orders of each subset. Therefore
+\[
+ T=80^6+120\sum_{|S|=5}\prod_{a\in S}F(S\setminus\{a\}).
+\]
+The exact independent checkers enumerate all $\binom{80}{5}=24\,040\,016$ subsets using bitset parity to calculate each $F$. They give the following reproducible counts and sum:
+\[
+\begin{array}{r|r}
+\text{positive products}&1\,774\,656\\
+\text{negative products}&1\,971\,840\\
+\text{zero products}&20\,293\,520\\\hline
+\text{sum}&-12\,922\,650\,624
+\end{array}
+\qquad
+ T=-1\,288\,574\,074\,880.
+\]
+All arithmetic is exact (even the crude bound $n^5\binom n5$ is below $2^{63}$). Finally form the symmetric $160$-label kernel
+\[
+   W=\begin{pmatrix}0&H\\H^\top&0\end{pmatrix}
+\]
+with equal label weights. The crown is connected bipartite, so a nonzero map must carry its two shores into opposite target blocks. The two orientations contribute the same value by swapping the source shores. Hence
+\[
+ t(G_4,W)=\frac{2T}{160^{10}}<0.
+\]
+This completes all three negative witnesses and the corollary.
+\section{Review scope}
+The analytic argument for the join and the two exact certificates are independently checked. This result closes the three documented residual graphs in the original paper; it does not settle the conjecture for larger graphs. The corollary assumes the authors' published complete filtering of all other graphs of order at most ten. A targeted literature search on December 22, 2026 found no matching negative witnesses or full ten-vertex resolution, although priority remains provisional and external peer review is outstanding. The crown was already known not to be a norming graph for these parameters \cite{LS}, but nonnorming does not imply nonpositivity; the explicit sign witness is stronger for the question considered here.
+\begin{thebibliography}{9}
+\bibitem{CCHLL} O. Antolín Camarena, E. Csóka, T. Hubai, G. Lippner, L. Lovász, Positive graphs, \href{https://arxiv.org/abs/1205.6510v2}{arXiv:1205.6510v2}, Section 5, p. 16 (original 2012).
+\bibitem{LS} J. Lee, B. Schülke, Convex graphon parameters and graph norms, \href{https://arxiv.org/abs/1910.08454}{arXiv:1910.08454}, 2019.
+\end{thebibliography}
+\end{document}
