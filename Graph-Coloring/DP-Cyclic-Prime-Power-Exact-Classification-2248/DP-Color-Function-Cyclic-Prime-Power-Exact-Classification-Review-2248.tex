@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{An Exact DP Color Function Classification for Cyclic Prime-Power Triangle Complexes}
+\author{Blake Stone\\\small Independent research, internal review draft}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be a connected simple graph and let $X_G$ be the complex obtained by filling every triangle of $G$. If $\pi_1(X_G)\cong C_{p^a}$ for a prime $p$, then the DP color function of $G$ is eventually quasipolynomial, with least period a precisely determined power of $p$. A finite lexicographic comparison of signed simple-cycle counts decides the exponent, and an integer-coefficient baseline polynomial is attained eventually precisely on multiples of that period. In particular we characterize when the DP function eventually equals the ordinary chromatic polynomial. The proof uses eventual flatness via cyclic permutation repair and a uniform inclusion--exclusion mass-transfer estimate.
+\end{abstract}
+\section{Statement}
+The DP color function $P_{\rm DP}(G,q)$ is the minimum number of proper correspondence colorings over $q$-fold covers of $G$; it need not be polynomial \cite{KM,period}. We determine its eventual behavior for a structural class of graphs. Throughout $G$ is finite, connected, and simple, $n=|V(G)|$, and $X_G$ denotes the complex with one-skeleton $G$ and a triangular face for every graph triangle. Assume
+\[
+\pi_1(X_G)\cong C_{p^a},\qquad p\text{ prime},\quad a\ge1.
+\]
+For a simple cycle $C$ its homotopy class is defined up to conjugacy and inversion, which do not change the order. Say $C$ is essential if it is not null-homotopic. For each $0\le j\le a$ form the integer vector
+\[
+(V_j)_\ell=(-1)^\ell \#\{C:\ C\text{ essential simple unoriented }\ell
+\text{-cycle},\ \operatorname{ord}[C]\mid p^{a-j}\},
+\quad 3\le\ell\le n.
+\]
+Compare these vectors lexicographically starting with $\ell=3$. Let $j_*$ be the smallest index attaining the lexicographic minimum.
+\begin{theorem}\label{main}
+Under these hypotheses $P_{\rm DP}(G,q)$ is eventually quasipolynomial of exact least period $p^{j_*}$. There is an integer-coefficient polynomial $B_*(q)$, specified below, such that for sufficiently large integers $q$,
+\[
+P_{\rm DP}(G,q)=B_*(q)\quad\Longleftrightarrow\quad p^{j_*}\mid q,
+\qquad
+P_{\rm DP}(G,q)>B_*(q)\quad\text{otherwise}.
+\]
+Moreover $P_{\rm DP}(G,q)=P(G,q)$ for every sufficiently large $q$ if and only if $j_*=0$, where $P(G,q)$ is the ordinary chromatic polynomial.
+\end{theorem}
+For $a=1$ this recovers the parity rule in \cite{prime}: the shortest essential cycle has odd length if and only if $j_*=0$, and otherwise the exact least period is $p$. The present statement allows all prime powers, with no hypothesis on essential systole.
+\section{Eventual flatness for cyclic presentations}
+\begin{lemma}\label{flat}
+For sufficiently large $q$, each minimizing full $q$-fold cover of $G$ has trivial holonomy around every triangle.
+\end{lemma}
+\begin{proof}
+Complete every partial cross-edge matching to a bijection to obtain a full cover; adding conflicts cannot increase the number of proper colorings. In full covers, orient the graph edges and assign permutations of $[q]$ to them, inverse on opposite orientations. Fix a spanning tree and relabel the fibers to make tree-edge permutations identity. Thus the remaining edge permutations define a representation $\varphi:F\to S_q$ of the free group on cotree generators $u_i$. The triangle words $r_T$ present $\pi_1(X_G)=F/\langle\!\langle r_T\rangle\!\rangle$ by the presentation of the fundamental group of a triangular complex \cite{Hatcher}.
+The unnormalized Hamming distance $d$ on permutations is bi-invariant. Let
+\[
+D=\sum_T d(\varphi(r_T),1).
+\]
+A cover is flat if $D=0$, which is exactly the condition that $\varphi$ factors through $C_{p^a}$.
+Write $m=p^a$. Fix a word $w\in F$ representing a generator of $C_m$, and exponents $0\le e_i<m$ representing each $u_i$ in terms of that generator. The words $w^m$ and $u_iw^{-e_i}$ lie in the normal closure of the triangle relators. For each choose a fixed expression as a finite product of conjugates of triangle relators and inverses. The triangle inequality and bi-invariance imply
+\[
+d(\varphi(w)^m,1)\le C D,\qquad
+d(\varphi(u_i),\varphi(w)^{e_i})\le C_i D,
+\]
+for constants depending only on the graph and the chosen expressions.
+Put $\sigma=\varphi(w)$. Replace each cycle of $\sigma$ whose length does not divide $m$ by fixed points, leaving all other cycles unaltered. The resulting permutation $\pi$ satisfies $\pi^m=1$, and
+\[
+d(\pi,\sigma)=d(\sigma^m,1)\le CD.
+\]
+Indeed the cycles whose lengths do not divide $m$ are exactly those on which $\sigma^m$ moves every label. Bi-invariance and telescoping powers give
+$d(\pi^{e_i},\sigma^{e_i})\le e_i d(\pi,\sigma)$.
+Repair the cover by assigning $\pi^{e_i}$ to each cotree edge and leaving tree-edge permutations identity. This is a flat cover with total changed-edge Hamming distance at most $C'D$.
+We check that nonflat covers cannot minimize when $q$ is large. For $A\subseteq E(G)$ let $c(A)$ count components of the spanning subgraph $(V(G),A)$ and $N_H(A)$ count assignments satisfying all matching equalities along $A$ in a cover $H$. Inclusion--exclusion gives
+\[
+P_{\rm DP}(G,H)=\sum_{A\subseteq E(G)}(-1)^{|A|}N_H(A).
+\]
+The count in a connected component is at most $q$, determined by one root label via its spanning tree, followed by the checks on its other edges. For a fixed $A$ compare the original and repaired covers using the same rooted spanning forest. For each oriented edge, the two matching permutations disagree on at most its Hamming distance many input labels. Under the original forest propagation, each endpoint label is a bijective function of that component's root label. Thus at most the sum of changed-edge distances root labels encounter any disagreement: if no original propagated input encounters a change, propagation and every edge check coincide in both covers. Taking root-label sets in both covers and telescoping the product across components yields
+\[
+|N_H(A)-N_{\rm rep}(A)|\le C'D q^{c(A)-1}.
+\]
+Forests have equal counts $q^{c(A)}$ in both covers. A cyclic subset of rank $n-c(A)=2$ is exactly a triangle and isolates. Its count difference relative to the repaired flat triangle is $-d_T q^{n-3}$, with $d_T=d(\varphi(r_T),1)$; the odd inclusion--exclusion sign reverses this. All triangle excesses sum to $Dq^{n-3}$. The other cyclic subsets have rank at least three, with total error bounded by $C''Dq^{n-4}$. Hence the original color count exceeds the repaired one by at least
+\[
+Dq^{n-3}-C''Dq^{n-4}>0
+\]
+if $D>0$ and $q>C''$. This proves the lemma.
+\end{proof}
+\section{Actions and mass transfer}
+A flat cover is an action of $C_{p^a}$ on $[q]$. Its orbits have sizes $p^j$, $0\le j\le a$. Let $x_j$ be the number of labels in orbits of size $p^j$, so $x_j\ge0$ is a multiple of $p^j$ and $\sum_jx_j=q$. For each $1\le h\le a$, the subgroup of order $p^h$ fixes precisely the labels in orbits with $j\le a-h$. Thus its fixed-label count is
+\[
+f_h=\sum_{j=0}^{a-h}x_j,\qquad f_0=q.
+\]
+This follows because all subgroups of a cyclic prime-power group form a chain, and the stabilizer of a point in an orbit of size $p^j$ is the unique subgroup of order $p^{a-j}$.
+
+For an edge subset $A$ and a connected component $W$ of $(V(G),A)$ its closed-walk image is a subgroup of $\pi_1(X_G)$, based via a path as usual. Let its order be $p^{h(W)}$, where $h=0$ means the trivial subgroup. The number of consistent assignments in $W$ is exactly $f_{h(W)}$: choose a root label, propagate along a spanning tree, and impose that the root is fixed by its loop subgroup. If $c_h(A)$ is the number of components of image order $p^h$, then the flat count is
+\begin{equation}\label{F}
+F(q,f_1,\ldots,f_a)=
+\sum_{A\subseteq E(G)}(-1)^{|A|}
+\prod_{h=0}^a f_h^{c_h(A)} .
+\end{equation}
+Zero-exponent factors are understood as one. This polynomial expression also makes sense for real nonnegative masses $x_j$ summing to $q$, regardless of divisibility constraints.
+\begin{lemma}\label{transfer}
+Let $j<k$, and transfer a real mass $\lambda>0$ from type $j$ to type $k$ with enough mass available. Define
+\[
+I=\{a-k+1,\ldots,a-j\}.
+\]
+If there are no simple cycles whose homotopy classes have order $p^h$ with $h\in I$, then the transfer leaves $F$ unchanged. Otherwise let $\ell$ be the minimum length of such a cycle and let $M$ count them at length $\ell$. Uniformly over all real masses and allowed $\lambda$,
+\[
+F_{\rm after}-F_{\rm before}
+=-\lambda(-1)^\ell M q^{n-\ell}
++O_G(\lambda q^{n-\ell-1}).
+\]
+\end{lemma}
+\begin{proof}
+The transfer decreases $f_h$ by $\lambda$ exactly for $h\in I$. Call a subset $A$ affected if one of its component subgroup orders has exponent in $I$. A component's graph loops are generated by simple cycles up to conjugating paths, since one may split a closed walk at repeated vertices and discard backtracking. In the cyclic prime-power group, subgroups generated by cycle images form a chain, so their generated subgroup has order equal to the maximum among those simple-cycle image orders. Thus an affected component contains a cycle with order exponent in $I$. In particular, without such cycles no affected subsets occur and $F$ is unchanged.
+
+Suppose $\ell,M$ are as stated. Each affected subset has rank at least $\ell-1$. At rank exactly $\ell-1$, an affected component has exactly $\ell$ vertices, all on a length-$\ell$ cycle $C$ of order exponent in $I$, and all other vertices are isolated. We claim its edge set contains precisely this cycle. Any additional edge is a chord, which splits $C$ into two shorter simple cycles within that component. Both image orders are no larger than the component image order, whose exponent is in $I$. By the choice of $\ell$, neither shorter cycle has exponent in $I$. Therefore both exponents are strictly below $\min I$. Their generated subgroup lies below the subgroup of order $p^{\min I}$ by the chain property. The class of $C$ is the product of their classes, after suitable basing, contradicting its exponent in $I$. Thus no chord is present \emph{in the subset}. The cycle need not be induced in the original graph.
+
+The rank-$\ell-1$ affected subsets are consequently the $M$ cycles with isolates, each giving change $-\lambda(-1)^\ell q^{n-\ell}$. In every remaining affected subset rank is at least $\ell$. In each product in \eqref{F}, telescope over components. Their factors all lie between zero and $q$ at both mass vectors, and each changes by either zero or $\lambda$. Thus each product changes by at most $c(A)\lambda q^{c(A)-1}\le n\lambda q^{n-\ell-1}$. Sum over the finitely many subsets, proving the uniform estimate.
+\end{proof}
+For $j<k$, a cycle's orbit-type fixed indicator can only decrease as $j$ increases, and decreases precisely when its image order exponent lies in $I$. The first differing coordinate of $V_j$ and $V_k$ is therefore at $\ell$ of Lemma \ref{transfer}: the difference is $-(-1)^\ell M$. If all coordinates tie there are no affected cycles. Hence lexicographic comparison agrees exactly with the sign of any positive allowed mass transfer between these types for sufficiently large $q$. This also holds for transfers in the reverse direction, by applying the estimate to the reversed pair of mass vectors. Finitely many type pairs give one common threshold.
+\section{Exact baseline and residue behavior}
+Define the integer-coefficient polynomial
+\[
+B_*(q)=F(q,f_1^*,\ldots,f_a^*),\qquad
+ f_h^*=\begin{cases}q&\text{if }j_*\le a-h,\\0&\text{otherwise}.\end{cases}
+\]
+Equivalently this assigns all mass to the type $j_*$ in the polynomial expression \eqref{F}, whether that mass is realizable by an action or not.
+
+Starting from any real mass vector, transfer the masses of every other type one at a time to $j_*$. The transfer effect is strictly favorable whenever the source type is lexicographically suboptimal and has positive mass, and has no effect whenever that type ties $j_*$. By Lemma \ref{transfer}, for all sufficiently large $q$,
+\[
+F(q,f_1,\ldots,f_a)\ge B_*(q),
+\]
+with equality precisely when every positive mass belongs to a lexicographically optimal type. In an integer feasible action all such optimal types have index $\ge j_*$ by its minimality among tied indices. Each orbit size therefore is divisible by $p^{j_*}$, so equality requires $p^{j_*}\mid q$. Conversely if this divisibility holds, fill the label set with orbits of size $p^{j_*}$ and attain equality. Eventual flatness from Lemma \ref{flat} proves the asserted baseline equality set for $P_{\rm DP}$.
+
+In any minimizing action, a suboptimal type $j$ cannot carry mass at least $\operatorname{lcm}(p^j,p^{j_*})$: transferring exactly this amount to $j_*$ keeps both orbit-count integrality conditions while strictly improving the count. Thus every suboptimal mass is bounded by a graph-dependent constant. For any tied optimal type $j>j_*$, its entire mass can be converted to type $j_*$ with no effect on the count and with integrality preserved. There consequently exists a minimizing action using just type $j_*$ and bounded suboptimal masses.
+
+There are only finitely many vectors of these bounded suboptimal masses, each obeying its own divisibility requirement. Given such a vector, the remaining mass is $q-\sum_{j\ne j_*}x_j$ of type $j_*$. For sufficiently large $q$ this is feasible exactly on one residue class modulo $p^{j_*}$. Each $f_h$ is affine in $q$ under this pattern, giving one polynomial count by \eqref{F}. Every sufficiently large minimum is attained among these finitely many patterns. A finite collection of polynomials has an eventually constant order on any unbounded positive arithmetic progression (ties identically zero are permitted). Hence on every residue class modulo $p^{j_*}$ the minimum is eventually a polynomial.
+
+Finally, if $d$ is any eventual quasiperiod, the polynomial for residue zero modulo $d$ agrees with $B_*$ on infinitely many multiples of $\operatorname{lcm}(d,p^{j_*})$, hence agrees identically. If $p^{j_*}\nmid d$, infinitely many multiples of $d$ are not multiples of $p^{j_*}$, where the minimum is strictly above $B_*$. This is impossible. Thus the least period is exactly $p^{j_*}$. If $j_*=0$, the baseline all-singleton action is the ordinary cover, and $B_*=P(G,q)$. If $j_*>0$, eventual equality with the ordinary polynomial would contradict the least period. The proof of Theorem \ref{main} is complete.
+\section{Scope and prior work}
+This classification depends on the actual order of each simple-cycle class in the cyclic prime-power group. Given these classes the finite lexicographic criterion is explicit; no efficient word-problem algorithm is assumed. The chain of subgroups is essential to the uniform comparison, so we do not claim a general classification for cyclic groups of composite non-prime-power order or arbitrary finite groups. We also make no claim that the DP color function of every graph is eventually quasipolynomial. Kaul and Mudrock \cite[Question 7]{KM} asked about eventual polynomiality, and Kaul et al.\ \cite[Question 2]{Bip} recently prove it for bipartite graphs. The finite-group repair method and prime cyclic special case are companion results \cite{period,prime}; here the new signed-cycle lexicographic rule determines the exact period for every cyclic prime-power triangle complex. A targeted primary literature search on December 22, 2026 for DP color quasiperiods and cyclic fundamental groups found no matching classification. Novelty remains provisional, not external peer review.
+\begin{thebibliography}{9}
+\bibitem{KM} H. Kaul and J. A. Mudrock, On the chromatic polynomial and counting DP-colorings, \emph{Advances in Applied Mathematics} 123 (2021), 102131, arXiv:1904.07697.
+\bibitem{Bip} H. Kaul, J. A. Mudrock, G. Sharma and A. Ullyot, The DP color function of bipartite graphs, arXiv:2608.02335.
+\bibitem{Hatcher} A. Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002.
+\bibitem{period} B. Stone, Every positive integer is an eventual quasiperiod of a DP color function, companion internal manuscript, December 22, 2026.
+\bibitem{prime} B. Stone, DP color functions of prime cyclic triangle complexes, companion internal manuscript, December 22, 2026.
+\end{thebibliography}
+\end{document}

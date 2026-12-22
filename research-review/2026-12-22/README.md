@@ -25,6 +25,10 @@ These are selected for complete answers to named questions and breadth of indepe
 
 **Logarithmic order for every eventual DP quasiperiod:** [At most 1+1324 log₂(m) vertices for least period m≥2](../../Graph-Coloring/DP-Logarithmic-Order-Arbitrary-Period-2243/README.md), strengthening the linear-order construction.
 
+**Prescribed/bounded DP quasiperiod recognition:** [Undecidability for any fixed excluded divisor or finite period bound](../../Graph-Coloring/DP-Quasiperiod-Divisibility-Recognition-Undecidable-2248/README.md), even 3-chromatic, 4-degenerate graphs.
+
+**Cyclic prime-power triangle complexes:** [Exact least eventual quasiperiod by signed cycle-order lexicographic comparison](../../Graph-Coloring/DP-Cyclic-Prime-Power-Exact-Classification-2248/README.md).
+
 **Prime cyclic triangle complexes:** [Shortest essential cycle parity exactly determines eventual DP-polynomiality or least prime quasiperiod](../../Graph-Coloring/DP-Prime-Cyclic-Triangle-Complex-Classification-2240/README.md), in this specified topological class.
 
 **Dong–Yang Problem 2, algorithmic barrier:** [Undecidability of eventual equality of DP and chromatic color functions](../../Graph-Coloring/DP-Eventual-Chromatic-Equality-Undecidable-2238/README.md), even connected simple graphs with every edge triangular and the equality/strict dichotomy promised; no semidecision for equality or computable stabilization bound. Not a claim that a nonalgorithmic characterization is impossible.
