@@ -6,6 +6,14 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**Exact microscopic minimum criterion:** [Necessary and sufficient rare-rank hazard integral for concave rank killing](../../science/computational-time/manuscripts/General-Rank-BBM-Concave-Killing-Minimum-Integral-Criterion-2043/README.md). Generalizes sharp logarithmic weak-grid threshold; explicit left divergence/separation when the integral condition fails, under finite-edge and hydrodynamic hypotheses.
+
+**Simultaneous sparse toric scaling:** [Universal exponential–beta product law, every norm and every diverging sparse population](../../Algebraic-Geometry/Toric-simultaneous-sparse-scaled-law-2041/README.md). L1 first moment, bounded-population Poisson endpoint, no quantitative mixing assumption. Supersedes sequential scaling restriction.
+
+**Nonsymmetric inertia Mahler determinant closure:** [Unconditional composition with arbitrary verified factor bodies](../../Convex-Geometry/Nonsymmetric-Inertia-Mahler-Block-Composition-2042/README.md). No centroid coincidence condition; strict simplex bound for nontrivial composites, hypothetical stronger matrix counterexample distinct from actual determinant conjecture.
+
+**Ratio-monotone rank strong stationary selection:** [Broad lower-power and logarithmic classes, strict pushed expected all finite Wasserstein orders, pulled expected W1 under top-rate condition](../../science/computational-time/manuscripts/General-Rank-BBM-Ratio-Monotone-Strong-Stationary-Selection-2040/README.md). Exact scope and proof dependencies stated.
+
 **Sharp logarithmic minimum threshold:** [Rank-BBM weak effective grids: γ>2 sufficient, γ∈(1,2] counterexamples including the endpoint](../../science/computational-time/manuscripts/General-Rank-BBM-Logarithmic-Weak-Grid-Sharp-Threshold-2038/README.md). Explicit microscopic divergence despite finite continuous deterministic edge and strictly positive lower rate b≥x; sharp universal guarantee, not failure of every model.
 
 **Exact toric index threshold windows:** [Joint independent Poisson sparse/dense transitions in every norm and sequential scaled law](../../Algebraic-Geometry/Toric-sparse-dense-index-thresholds-2037/README.md). Refines prior existence/smoothness results, including fixed-index asymptotics and exponential–beta product limit.
@@ -150,6 +158,7 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 38. [All-tree degree-local stability and normalized Minkowski obstruction](../../Random-Completion/degree-local-and-Minkowski-obstruction-1530/README.md), independent finite local result, not additive counterexample.
 
 Additional audited results will be added in subsequent batches.
+
 
 
 
