@@ -1,0 +1,2 @@
+Independent final corollary PASS. Add one universal vertex to finite sample strict negative witness of 2329, changes density at most m/(N+1), connected diameter≤2. Diameter≤1 hosts complete K_N, tree density (1−1/N)^(m−1) incl K1, finite rational polynomial sign along sequence approaching1 decided by exact root isolation, final interval sign and finite initial values. Host threshold exactly2 (arbitrary nonbipartite allowed); no source diameter3 result.
+

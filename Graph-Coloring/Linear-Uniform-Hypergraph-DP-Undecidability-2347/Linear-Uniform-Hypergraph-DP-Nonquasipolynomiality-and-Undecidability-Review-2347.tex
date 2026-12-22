@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\DP}{P_{\rm DP}}
+\title{Nonquasipolynomiality and Undecidability for DP Color Functions of Linear Uniform Hypergraphs}
+\author{Blake Stone\\\small Internal research review draft}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed uniformity \(r\ge3\), we construct finite connected simple linear \(r\)-uniform hypergraphs whose DP color function is not eventually quasipolynomial. Moreover, for each such fixed uniformity, recognizing eventual quasipolynomiality is undecidable and its affirmative class is not recursively enumerable, even on the promise of eventual equality to the chromatic polynomial or failure of eventual quasipolynomiality. The construction transfers earlier graph results to hypergraphs by replacing each graph edge with one hyperedge containing \(r-2\) private vertices. Conditional counting gives an exact weighted correspondence inclusion--exclusion formula. A weighted-rank analysis preserves the flatness, tiling-score and finite-quotient separation mechanisms of the graph constructions.
+\end{abstract}
+\section{Definitions and theorem}
+We use the hypergraph DP color-counting convention of Cui, Wan and Dong \cite{CWD}, based on Bernshteyn--Kostochka's definition. A \(q\)-fold cover gives, for each hyperedge, at most \(q\) forbidden tuples of labels, one label at each vertex of the edge, with any two tuples for that edge differing at every coordinate. A coloring chooses one label from \([q]\) at every vertex and avoids every forbidden tuple. The DP color function is the minimum of the number of allowed colorings over covers. A perfect cover has exactly \(q\) tuples on each edge. Every partial collection extends to such a perfect one: at each coordinate the unused labels have equal cardinalities, and arbitrary bijections between them complete the tuples. Adding forbidden tuples cannot increase the number of colorings, so perfect covers suffice for the minimum.
+
+\begin{theorem}\label{main}
+For every fixed \(r\ge3\), there is a connected simple linear \(r\)-uniform hypergraph whose DP color function is not eventually quasipolynomial. In fact its DP color function has an integer-coefficient polynomial baseline \(P_0(q)\) and integers \(d\ge0\), constants \(c,C,\alpha>0\), with
+\[
+ c q^\alpha\le\frac{\DP(H,q)-P_0(q)}{q^d}\le C\sqrt q
+\]
+for all sufficiently large positive even \(q\).
+
+For each fixed \(r\ge3\), no algorithm decides whether the DP color function of an input connected simple linear \(r\)-uniform hypergraph is eventually quasipolynomial. Recognizing the affirmative class is not recursively enumerable, even under the promise that the function is either eventually equal to the ordinary chromatic polynomial or not eventually quasipolynomial.
+\end{theorem}
+We use the two companion graph constructions \cite{NonQuasi,UndecQuasi}, including their exact presentation-complex and tiling-score lemmas, and the quantitative tiling defect bound of \cite{Quant}. These are explicit mathematical dependencies. The transfer below is self-contained once their stated graph-construction properties are given. No general assertion that edge expansion preserves nonquasipolynomiality of an arbitrary graph is used.
+
+\section{Edge expansion and weighted inclusion--exclusion}
+Let \(G\) be a connected simple graph with \(n\) vertices and \(m\) edges. Obtain \(H=H_r(G)\) by replacing each edge \(uv\) by the hyperedge consisting of \(u,v\) and \(r-2\) new vertices private to that edge. Then \(H\) is connected, simple, linear and \(r\)-uniform, with \(N=n+(r-2)m\) vertices. In a perfect cover, the forbidden tuples on this hyperedge project onto a perfect matching between the labels of \(u,v\); equivalently each oriented original edge carries a permutation from one label fiber to another. Conversely any set of graph edge permutations is realized by such hyperedge forbidden tuples, choosing arbitrary bijective coordinates for the private vertices.
+
+Fix the original-vertex labels. For one expanded edge the number of allowed private-label choices is \(q^{r-2}-1\) if its endpoints satisfy the matching equality, and \(q^{r-2}\) otherwise: in the former case exactly one private tuple is forbidden, in the latter none is. All private choices are disjoint between original edges. Let \(N_\varphi(A)\) be the number of original-vertex label choices satisfying the matching equalities on all edges of \(A\subseteq E(G)\) for a permutation assignment \(\varphi\). Multiplying the conditional factors and expanding gives the exact coloring count
+\[
+ F_r(q,\varphi)
+ =\sum_{A\subseteq E(G)}(-1)^{|A|}q^{(r-2)(m-|A|)}N_\varphi(A).
+\tag{1}
+\]
+In particular \(\DP(H_r(G),q)=\min_\varphi F_r(q,\varphi)\); identity permutations give the ordinary chromatic polynomial \(P(H_r(G),q)\).
+
+Let \(c(A)\) be the number of components of the spanning graph \((V(G),A)\), including isolates, and define
+\[
+ \operatorname{rk}(A)=n-c(A),\qquad
+ w(A)=\operatorname{rk}(A)+(r-2)|A|.
+\]
+Spanning-tree propagation in each component gives \(N_\varphi(A)\le q^{c(A)}\), with equality for forests and the identity assignment. Its term in (1) is therefore bounded by \(q^{N-w(A)}\). A simple cycle of length \(\ell\) has weight
+\[
+ w_\ell=(r-1)\ell-1.
+\tag{2}
+\]
+Weights are nondecreasing under inclusion; adding an edge increases weight by at least \(r-2\ge1\), and raises it by \(r-1\) if the edge joins distinct current components. In particular, if a subset contains an induced cycle, the first edge added outside that cycle has both endpoints not already in its one nonsingleton component, or joins that component to an isolate; it must join distinct components. Thus any strict superset of the edges of an induced \(\ell\)-cycle has weight at least \(w_{\ell+1}\).
+
+\section{Weighted flatness}
+Both companion constructions use a finite connected simple graph \(G\) which is the one-skeleton of a triangular presentation complex \(X\), with its graph triangles exactly the triangular faces and no noncontractible simple graph cycle of length less than six. Gauge by a spanning tree. An assignment \(\varphi\) is flat if every triangle holonomy is identity; equivalently it gives a finite permutation action of \(\Gamma=\pi_1(X)\). We show that for all sufficiently large \(q\), minimizing (1) forces flatness.
+
+Let \(D\) be the sum of Hamming defects from identity over triangle holonomies. Hamming distance of permutations is bi-invariant. Every fixed null-homotopic loop word lies in the normal closure of the finitely many triangle relators; choosing once an expression as a product of conjugates of relators and inverses bounds its defect by a constant times \(D\), by telescoping. For an edge subset \(A\) all of whose component loops are null-homotopic, propagation along component spanning trees and a union bound on the finitely many fundamental-loop checks imply
+\[
+ |N_\varphi(A)-q^{c(A)}|\le C_A D q^{c(A)-1}.
+\tag{3}
+\]
+All constants here may depend on the fixed graph, not on \(q\) or the assignment.
+
+A triangle edge subset contributes excess over identity \(d_T q^{N-w_3-1}=d_T q^{N-3(r-1)}\), where \(d_T\) is its holonomy defect, since its odd sign negates the lost matching-equality assignments. These sum to \(Dq^{N-3(r-1)}\). Any other cyclic subset with only trivial component loop images has graph rank at least three and at least three edges, or contains a triangle with an extra edge; in every case its weight is at least \(w_3+1\). Its contribution to the difference is bounded by (3) times the private factor, thus by \(C_A D q^{N-w_3-2}\). If a component loop has a nontrivial image in \(\Gamma\), some fundamental simple cycle is noncontractible and has length at least six. Such a subset has weight at least \(w_6=6(r-1)-1\), so its difference is at most \(q^{N-w_6}\le q^{N-3(r-1)-1}\), also by the crude matching-equality bound. Forests never contribute a difference. Summing over finitely many subsets gives
+\[
+ F_r(q,\varphi)-F_r(q,1)
+ \ge Dq^{N-3(r-1)}-C Dq^{N-3(r-1)-1}
+                  -C' q^{N-3(r-1)-1}.
+\]
+For \(D>0\), integrality gives \(D\ge1\), so the expression is positive for large \(q\). Hence every minimizing perfect cover projects to a flat assignment.
+
+\section{Weighted tiling-score construction}
+Recall the precise dependency properties from \cite{NonQuasi,UndecQuasi}. In the unconditional graph construction \cite{NonQuasi}, the complex \(X\) has essential systole six. Its unique essential six-cycle is the induced designated generator cycle for a central involution \(t\). Each objective generator \(y\) has its own distinct induced seven-cycle. Every other essential seven-cycle represents a conjugate of \(t^{\pm1}\). Some designated objective cycles can represent identity, which causes no problem. In the finite-quotient gate construction \cite{UndecQuasi}, these same properties hold in its nontrivial-finite-quotient branch, with the compatible finite actions used below. In both cases an action \(\rho\) has
+\[
+ f=|\Fix_\rho(t)|,\qquad
+ S(\rho)=\sum_y|\Fix_\rho(y)|=A_0(q-f)-D'(\rho)+S_{\rm fix},
+\]
+where \(A_0\) is a fixed integer, \(D'\ge0\), and \(0\le S_{\rm fix}\le W f\) for a fixed constant \(W\). This is the positive fixed-word encoding of the robust aperiodic tile predicate. In the direct construction, for each positive even \(q\) there is a \(t\)-free action with \(D'=O(\sqrt q)\). Every such free action has \(D'\to\infty\) uniformly (the original companion theorem), and with the specific tile set of \cite{Quant}, \(D'\ge cq^\alpha\) for a fixed \(\alpha>0\). In the gated construction with a nontrivial finite quotient, the same upper action exists on every multiple of a fixed positive even integer \(b\), by the compatible shared-involution action; the lower bound on all free actions follows by restriction to the tiling subgroup.
+
+Let \(B_r(q)\) be the integer polynomial obtained by summing \((-1)^{|A|}q^{N-w(A)}\) over edge subsets whose component loop images in \(\Gamma\) are all trivial, excluding all designated objective seven-cycle subsets. For a flat action the matching-equality counts for these subsets are exactly \(q^{c(A)}\). The exclusion ensures that any identity objective symbol is still counted just once. Set
+\[
+ d=N-7(r-1)\ge0.
+\]
+The inequality follows since the graph contains an objective seven-cycle, so \(N\ge7+(r-2)7=7(r-1)\).
+
+We claim the uniform estimate
+\[
+ \left|F_r(q,\rho)-B_r(q)-f q^{d+r-1}+S(\rho)q^d\right|
+ \le K(f+1)q^d .
+\tag{4}
+\]
+To see this, each nondesignated subset with a nontrivial loop image contains an essential simple cycle. Its least possible weight is \(w_6\), attained by the designated induced six-cycle alone, contributing \(f q^{N-6(r-1)}=f q^{d+r-1}\). If it strictly contains that induced cycle its weight is at least \(w_7\), by the first-extra-edge argument following (2); there are no intervening weights with nontrivial loop images. Each designated objective seven-cycle contributes exactly \(-|\Fix_\rho(y)|q^d\), including identity objective symbols. Summing gives \(-S(\rho)q^d\).
+
+For any remaining nontrivial-image subset of weight \(w_7\), an essential cycle in it has length at most seven. If it is a designated objective cycle, that subset is already exactly the cycle (otherwise weight is larger), excluded. Thus it contains an essential six-cycle or a nondesignated essential seven-cycle representing \(t^{\pm1}\) up to conjugacy. Root propagation gives \(N_\rho(A)\le f q^{c(A)-1}\); its entire term is at most \(f q^{N-w_7-1}=f q^d\) in magnitude. All other nontrivial-image subsets have integer weight at least \(w_7+1\), so their terms are at most \(q^{N-w_7-1}=q^d\). This exhausts the subsets and proves (4).
+
+Set \(P_0(q)=B_r(q)-A_0q^{d+1}\). By (4) the normalized contrast is
+\[
+ \frac{F_r(q,\rho)-P_0(q)}{q^d}
+ =f q^{r-1}+A_0f+D'-S_{\rm fix}+E_\rho,
+ \qquad |E_\rho|\le K(f+1).
+\]
+For the allowed even subsequence the explicit free action has contrast \(O(\sqrt q)\). Any action with \(f\ge1\) has contrast at least \(q^{r-1}-O(1)\) for large \(q\), using \(D'\ge0\) and \(r\ge3\), so cannot minimize. Together with weighted flatness this forces all minimizing projections to be \(t\)-free there. Their contrast is at least \(D'-K\), and the quantitative free-defect bound proves the two inequalities in the first assertion of Theorem \ref{main}. In the gated case unboundedness alone already suffices. If the function were eventually quasipolynomial, its restriction to multiples of a common period and the selected even-subsequence modulus would be a single polynomial. Subtracting \(P_0\), the resulting normalized contrast tends to infinity but is \(o(q)\), impossible for a polynomial divided by \(q^d\).
+
+\section{Weighted undecidability transfer}
+We also verify the other case of the gate construction \cite{UndecQuasi}. Its presentation is effectively obtained from an input finite group presentation \(\Pi\); if \(\Pi\) has no nontrivial finite quotient, then \(t\) is invisible in every finite action of \(\Gamma\). In that branch every essential simple cycle of length at most six is conjugate to \(t^{\pm1}\). Every essential simple cycle of length seven or eight is conjugate to \(t^{\pm1}\) or to an objective generator or its inverse. For length nine the same holds except designated induced nine-cycles for the other original generator symbols. These are exactly the companion collar graph's short-loop properties; they do not require the generators to be abstractly nontrivial.
+
+Write \(D_y=\sum_y d(\rho(y),1)\) over objective generators and \(D_o=\sum_g d(\rho(g),1)\) over other original generators except \(t\). For each subset whose fundamental simple cycles all have classes in the short list \(t,y^{\pm1}\), the defect estimate (3) holds with \(D_y\) in place of \(D\), because \(t\) is invisible and Hamming distance is conjugacy-invariant. For an arbitrary subset it holds with \(D_y+D_o\) in place of \(D\), by expressing its finite list of fixed fundamental simple-cycle words in the presentation generators and telescoping. When both sums vanish the action is trivial.
+
+Compare (1) for this flat action to the identity action. The following exhausts the weighted orders:
+\begin{itemize}
+\item Weight below \(w_7\) admits no cycle of length seven or higher; all essential simple cycles are invisible, so no difference.
+\item At weight \(w_7\), the only subsets with a possible differing loop check are precisely the designated induced seven-cycles. Their odd signs give total excess \(D_y q^{N-w_7-1}\).
+\item At weights strictly between \(w_7\) and \(w_9\), each simple cycle has length at most eight, so the absolute errors total \(O(D_y q^{N-w_7-2})\).
+\item At weight \(w_9\), the designated induced nine-cycles contribute \(D_o q^{N-w_9-1}\). Any subset containing one of these cycles with the same weight is exactly that cycle, since any extra edge increases weight. All other subsets at this weight have fundamental cycle classes from \(t,y^{\pm1}\), by the short-loop property, giving error \(O(D_y q^{N-w_9-1})\).
+\item At weights above \(w_9\), the general generator word estimate gives total error \(O((D_y+D_o)q^{N-w_9-2})\).
+\end{itemize}
+Each estimate multiplies the original root-label defect count by the private factors, as in (3). Since \(w_9>w_7\), combining the estimates yields a lower bound
+\[
+ F_r(q,\rho)-F_r(q,1)
+ \ge D_yq^{N-w_7-1}+D_oq^{N-w_9-1}
+     -C D_yq^{N-w_7-2}
+     -C(D_y+D_o)q^{N-w_9-2}.
+\]
+For all sufficiently large \(q\), this is strictly positive unless \(D_y=D_o=0\). Weighted flatness then forces the identity minimum, giving eventual ordinary chromatic equality for \(H_r(G)\).
+
+The graph gate \cite{UndecQuasi} is effective on finite presentations of \(\Pi\); edge expansion is also effective for any fixed \(r\). Its no-finite-quotient branch has eventual ordinary equality by the preceding argument, whereas its nontrivial-finite-quotient branch is not eventually quasipolynomial by (4) and the subsequence argument. Bridson--Wilton \cite{BW} prove undecidability of existence of a nontrivial finite quotient. That existence property is recursively enumerable by enumerating finite multiplication tables and testing the presentation's relations and nontriviality of the generated image. Therefore absence is not recursively enumerable. The effective reduction implies both undecidability and failure of recursive enumerability asserted in Theorem \ref{main}, under the stated promise. This completes the proof.
+
+\paragraph{Scope and primary literature.}
+The exact hypergraph DP definition and perfect-cover convention are from \cite[Cui--Wan--Dong, Definitions 1 and 4]{CWD}, and also used in their later work \cite{CWD2}. A targeted primary-literature search on December 22, 2026 for eventual polynomiality/quasipolynomiality of fixed-uniform linear hypergraph DP functions found results on hypertrees, unicyclic hypergraphs, eventual chromatic equality and join constructions, but no matching nonquasipolynomial or undecidability theorem. We do not assert that a hypergraph-specific eventual quasipolynomiality conjecture was explicitly posed in these papers; the regularity question extends the original graph question. The new proof transfer uses weighted rank and the exact private-coordinate reduction, not a new tiling or undecidability theorem. Priority remains provisional pending external review.
+
+\begin{thebibliography}{9}
+\bibitem{CWD} R. Cui, L. Wan and F. Dong, DP color functions of hypergraphs, \href{https://arxiv.org/abs/2503.14879}{arXiv:2503.14879}, Section 2.2 and Definition 4.
+\bibitem{CWD2} R. Cui, L. Wan and F. Dong, The DP color function of joins and vertex-gluing of hypergraphs, \href{https://arxiv.org/abs/2610.13458}{arXiv:2610.13458v1} (2026).
+\bibitem{BW} M. R. Bridson and H. Wilton, The triviality problem for profinite completions, \emph{Invent. Math.} \textbf{202} (2015), 839--874, \href{https://arxiv.org/abs/1401.2273}{arXiv:1401.2273}, Theorem A.
+\bibitem{NonQuasi} B. Stone, The DP color function need not be eventually quasipolynomial, companion research manuscript, December 22, 2026.
+\bibitem{UndecQuasi} B. Stone, Undecidability of eventual DP quasipolynomiality, companion research manuscript, December 22, 2026.
+\bibitem{Quant} B. Stone, A polynomially growing defect for robust self-similar tilings and DP color functions, companion research manuscript, December 22, 2026.
+\end{thebibliography}
+\end{document}
+

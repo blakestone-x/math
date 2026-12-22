@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Deciding Linear Homomorphism-Density Inequalities on Bounded-Degree Hosts of Bounded Treewidth}
+\author{Blake Stone}
+\date{December 22, 2026 --- candidate for independent review}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed maximum degree and treewidth bounds, universal validity of rational linear inequalities in normalized ordinary homomorphism densities of any finite list of connected sources is decidable. The same holds for unnormalized counts, and for hosts restricted by an additional monadic-second-order sentence. The local homomorphism counts are linear functions of the multiplicities of finitely many bounded-radius neighborhood types. These multiplicity profiles form an effectively semilinear set by tree automata and Parikh's theorem. Normalization yields polynomial weights in the total host order; on each linear set, exchanging periods by their eventually ordered per-vertex costs reduces universal validity to finitely many univariate integer polynomial sign tests.
+\end{abstract}
+
+\begin{theorem}\label{main}
+Given positive integer bounds \(\Delta,w\), a finite list of connected finite simple source graphs \(F_1,\ldots,F_s\), and rational coefficients \(c_1,\ldots,c_s\), there is an algorithm deciding whether
+\[
+\sum_{i=1}^s c_i\,t(F_i,G)\ge0
+\]
+for all finite nonempty simple graphs \(G\) with maximum degree at most \(\Delta\) and treewidth at most \(w\). The same holds with ordinary homomorphism counts instead of normalized densities, or with an input monadic-second-order sentence further restricting the host class. In particular it holds for all finite trees of bounded maximum degree.
+\end{theorem}
+The sources need not have bounded degree, diameter, or treewidth; their connectedness is the essential hypothesis. In the companion works \cite{count,density}, undecidability results for tree counts and densities do not impose both of these host bounds; their constructions use unbounded degrees. The present result is a complementary decidable regime.
+
+\section{Local profile reduction}
+Let \(v_i=|V(F_i)|\) and choose a root in each connected source. Take \(R=\max_i(v_i-1)\). For a graph \(G\) of maximum degree at most \(\Delta\) and \(x\in V(G)\), all images of a homomorphism of \(F_i\) whose root maps to \(x\) belong to the induced radius-\(R\) ball about \(x\), since every source vertex is joined to the root by a path of length at most \(v_i-1\). Thus that rooted homomorphism count is determined by the rooted isomorphism type of that ball. There are finitely many such types, effectively enumerable from \(\Delta,R\), since the ball has a bounded number of vertices. Index them by \(\tau\in\mathcal B\). Let \(n_\tau(G)\) be the multiplicity of type \(\tau\) among vertices of \(G\). Compute integers \(h_{i,\tau}\) by brute-force rooted homomorphism enumeration inside the representative ball. Then with \(n=|V(G)|=\sum_\tau n_\tau(G)\),
+\[
+\operatorname{hom}(F_i,G)=\sum_{\tau\in\mathcal B} h_{i,\tau}n_\tau(G).
+\tag{1}\label{local}
+\]
+Fix the host class from the theorem, with any additional monadic-second-order condition. We will use the following effective semilinearity fact.
+
+\begin{lemma}\label{semi}
+For the above host class the set of multiplicity vectors \((n_\tau(G))_{\tau\in\mathcal B}\) is effectively semilinear: it can be represented as a finite union of sets
+\[
+b+\sum_{j=1}^m t_jp_j,\qquad t_j\in\mathbb Z_{\ge0},\quad
+b,p_j\in\mathbb Z_{\ge0}^{\mathcal B}.
+\tag{2}\label{linear}
+\]
+\end{lemma}
+\begin{proof}
+We describe both the elementary tree case and the bounded-treewidth generalization.
+
+For tree hosts, encode an arbitrary rooting and child order by a finite ranked alphabet, whose symbols record the number of children (at most \(\Delta\)) and the claimed rooted radius-\(R\) ball type. Require that the underlying tree's vertex degrees obey the bound (root degree equals its number of children, other degrees one plus that number), and that each symbol's ball type agrees with the actual radius-\(R\) induced ball in the underlying unrooted tree. This is a first-order, hence monadic-second-order, requirement on the ranked tree: for each finite ball type one can quantify its finitely many distinct vertices, require the exact adjacency matrix and center, and require that every vertex at distance at most \(R\) from the center is one of them. Distance at most \(R\) is expressible by a finite disjunction of formulas for walks of length at most \(R\). The additional host condition is also monadic-second-order on this representation. The effective correspondence between monadic-second-order logic on finite ranked trees and regular tree languages \cite{TW} gives a finite bottom-up tree automaton for exactly these correctly annotated encodings.
+
+For general treewidth at most \(w\), use the usual finite graph-construction algebra with \(w+1\) boundary slots (equivalently nice tree decompositions). We give the details relevant to counting. Start from the empty graph, introduce a vertex carrying a ball-type label in a free boundary slot, add edges between two distinct active slots, forget a slot, and join two graphs with the same active slots by identifying vertices of the same active slots. At a join, require agreement of the ball-type labels on the identified boundary vertices. A slot is a temporary boundary name, not a permanent vertex identifier. Forgotten vertices remain in the graph but cease to be active, and reusing a freed slot creates a fresh vertex. Each operation is a symbol of finite arity (zero, one, or two) with finitely many possible slot indices and type labels; at forgetting, annotate the symbol with the label of the forgotten vertex. Require agreement of that annotation with the active slot label. Output terms have empty boundary. This finite algebra generates exactly graphs of treewidth at most \(w\), because the active vertex sets form a width-\(w\) decomposition, and conversely every such graph admits a nice decomposition with those operations and at most \(w+1\) active slots. Edges are set-valued and loops are forbidden, so graph simplicity is preserved.
+
+The effective monadic-second-order recognizability theorem for bounded-width graph construction terms \cite{Courcelle} produces a regular tree language of terms whose resulting graph is nonempty, obeys the degree bound and the additional host sentence, and whose persistent vertex labels agree with the actual local ball types. These latter checks are again first-order as described above. The syntactic slot and label checks are finite-state; intersect with them and the empty-boundary requirement. This also allows sentences in the edge-set version of monadic-second-order logic, using the standard bounded-treewidth variant of the construction. Alternatively the recognizability statement follows from finite MSO types of boundaried relational structures and their effective composition under gluing.
+
+Count one terminal of type \(\tau\) at every forget operation whose forgotten vertex has type \(\tau\), and count no terminal at other operations. Each final graph vertex is counted exactly once. Indeed, if introduced in both child terms of a join it is identified only while active and not yet counted; when eventually forgotten above that join it is counted once. Nonactive vertices are never identified by a join. Since the final boundary is empty, there are no uncounted vertices; the assertion can also be checked inductively by keeping track of precisely the nonactive vertices at each subterm. Thus the multiset of counted terminals is exactly the local ball-type multiset of the output graph.
+
+In either construction, take the preorder traversal of accepted terms and emit a single terminal for each counted label (tree case: at every vertex; general case: at each annotated forget). This yields a context-free word language: for each automaton transition \(\alpha(q_1,\ldots,q_r)\to q\), form a grammar production
+\[
+q\longrightarrow u_\alpha q_1\cdots q_r,
+\]
+where \(u_\alpha\) is the counted terminal or the empty word, and use the accepting states as starts. Each such derivation corresponds to an accepted term and vice versa. Its Parikh image is exactly the desired multiplicity set. Effective Parikh's theorem \cite{Parikh} yields the finite semilinear representation \eqref{linear}. No efficiency of the representation is asserted.
+\end{proof}
+
+\section{Polynomial weights on a semilinear set}
+The remaining step is arithmetic, and explains why linear combinations with normalized densities can still be decided.
+
+\begin{lemma}\label{arith}
+Given an effectively semilinear set \(S\subseteq\mathbb Z_{\ge0}^{r}\) not containing zero, and rational univariate polynomials \(P_1,\ldots,P_r\), it is decidable whether
+\[
+\sum_{\tau=1}^{r}x_\tau P_\tau\left(\sum_{\sigma=1}^{r}x_\sigma\right)\ge0
+\quad\text{for all }x\in S.
+\tag{3}\label{objective}
+\]
+\end{lemma}
+\begin{proof}
+Handle the finitely many linear sets \eqref{linear} separately. Delete zero period vectors, and write
+\[
+n=n_0+\sum_{j=1}^m w_j t_j,\qquad
+n_0=\sum_\tau b_\tau,\quad w_j=\sum_\tau p_{j,\tau}>0 .
+\]
+On such a set the left side of \eqref{objective} equals
+\[
+A(n)+\sum_{j=1}^m B_j(n)t_j,
+\quad A(n)=\sum_\tau b_\tau P_\tau(n),\quad
+B_j(n)=\sum_\tau p_{j,\tau}P_\tau(n).
+\tag{4}\label{linearobj}
+\]
+If there are no periods, evaluate directly. Otherwise compare the finitely many rational polynomials \(B_j(n)/w_j\). Their pairwise orders are constant for sufficiently large integer \(n\), and a threshold \(N\) for this can be computed by bounding all positive real roots of their nonzero pairwise differences. Choose a cheapest period \(j_0\) beyond this threshold (breaking ties arbitrarily). For any \(n\ge N\), replacing \(w_{j_0}\) copies of another period \(j\ne j_0\) by \(w_j\) copies of period \(j_0\) preserves the total \(n\), preserves membership in the linear set, and changes \eqref{linearobj} by
+\[
+w_jB_{j_0}(n)-w_{j_0}B_j(n)\le0.
+\]
+Repeat until \(0\le t_j<w_{j_0}\) for every \(j\ne j_0\). Therefore if a negative value exists at an order at least \(N\), there is one whose noncheapest period multiplicities satisfy these finite bounds.
+
+Enumerate those finitely many tuples. For each, \(n\) is a fixed affine function of the remaining nonnegative integer \(t_{j_0}\), so \eqref{linearobj} becomes a univariate rational polynomial in \(t_{j_0}\). The condition \(n\ge N\) is a computable lower bound on this integer. Existence of a strictly negative value is decidable by a real-root bound followed by the eventual leading-coefficient sign test and exact evaluation at the finitely many remaining integer values (including the identically zero and constant cases). Orders \(n<N\) give only finitely many period tuples because all \(w_j>0\); check them directly. This decides \eqref{objective}.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+Set \(V=\max_i v_i\). For a nonempty host \(G\), multiply the density inequality by the strictly positive factor \(n^V\). Using \eqref{local} gives
+\[
+n^V\sum_i c_i t(F_i,G)
+=\sum_{\tau\in\mathcal B} n_\tau(G)
+\left(\sum_i c_i h_{i,\tau} n^{V-v_i}\right).
+\]
+This has exact form \eqref{objective}, where the \(P_\tau\) are rational polynomials. Lemma \ref{semi} computes the semilinear profile set and Lemma \ref{arith} decides its universal sign. If the host class is empty, the inequality holds vacuously, and an empty semilinear representation handles this case. For unnormalized counts the same argument applies with constant \(P_\tau=\sum_i c_i h_{i,\tau}\) and no multiplication by powers of \(n\). This proves the theorem.
+
+\section{Scope and relation to prior methods}
+The local-neighborhood reduction uses connected sources; a disconnected source gives a product of local sums, so after normalization the objective need no longer be linear in type multiplicities at fixed order, and the cost-exchange argument would not apply. The bounded maximum degree is needed to make the radius-\(R\) type catalogue finite. Bounded treewidth gives the regular construction language; the theorem does not infer decidability from bounded degree alone. Classical MSO recognizability and effective Parikh's theorem are standard prior tools, credited in \cite{TW,Courcelle,Parikh}. The additional one-budget cost-exchange step addresses the normalization denominator, which is not merely a fixed monadic-second-order test or a linear semilinear-set query. A targeted literature search on the precise normalized inequality validity problem versus bounded-degree tree/treewidth hosts did not establish an earlier matching algorithm; novelty remains provisional.
+
+\begin{thebibliography}{99}
+\bibitem{TW} J. W. Thatcher and J. B. Wright, Generalized finite automata theory with an application to a decision problem of second-order logic, \emph{Math. Systems Theory} \textbf{2} (1968), 57--81.
+\bibitem{Courcelle} B. Courcelle, The monadic second-order logic of graphs I: Recognizable sets of finite graphs, \emph{Inform. Comput.} \textbf{85} (1990), 12--75.
+\bibitem{Parikh} J. Esparza, P. Ganty, S. Kiefer and M. Luttenberger, Parikh's theorem: A simple and direct automaton construction, \emph{Inf. Process. Lett.} \textbf{111} (2011), 614--619. \href{https://arxiv.org/abs/1006.3825}{arXiv:1006.3825}.
+\bibitem{count} B. Stone, Undecidability of linear tree homomorphism-count inequalities on tree hosts, companion research manuscript, December 22, 2026.
+\bibitem{density} B. Stone, Undecidability of linear inequalities in a fixed family of trees of diameter four, companion research manuscript, December 22, 2026.
+\end{thebibliography}
+\end{document}

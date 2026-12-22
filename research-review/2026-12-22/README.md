@@ -21,6 +21,12 @@ These are selected for complete answers to named questions and breadth of indepe
 
 ## Highest reach
 
+**Fixed-excess Fejes Tóth finite reduction:** [Quadratic upper bound N<4πk²/3 for smallest counterexamples conditional on smaller excesses](../../Discrete-Geometry/Fejes-Toth-Fixed-Excess-Finite-Reduction-2345/README.md), excess three reduced to d≤31; still open.
+
+**Bounded degree and treewidth decidability contrast:** [Linear connected-source hom-density inequalities decidable](../../Graphon-Theory/Bounded-Degree-Treewidth-Connected-Source-Decidability-2345/README.md), but [polynomial star-density/linear forest-density validity undecidable on bounded-degree caterpillars](../../Graphon-Theory/Bounded-Degree-Caterpillar-Forest-Undecidability-2346/README.md). [Sharp unrestricted connected host diameter threshold two](../../Graphon-Theory/Unrestricted-Host-Diameter-Threshold-2347/README.md).
+
+**Linear uniform hypergraph DP regularity:** [Every fixed uniformity r≥3 admits nonquasipolynomial DP color functions and undecidable recognition](../../Graph-Coloring/Linear-Uniform-Hypergraph-DP-Undecidability-2347/README.md) by exact weighted rank transfer of the earlier graph construction.
+
 **Fixed uniformity chromatic root density:** [Every real interval has sign-changing roots and complex roots are dense everywhere, for every fixed k≥3](../../Chromatic-Polynomials/Fixed-Uniform-Chromatic-Roots-Dense-Real-Complex-2344/README.md). Connected simple uniform hypergraphs. Two independent cold audits; prior mixed-size real and 3-uniform complex density credited.
 
 **Exact source-diameter threshold and integer arithmetic:** [Diameter-three normalized double-star convex hull semialgebraic, sharp diameter-four threshold](../../Graphon-Theory/Double-Star-Convex-Hull-Sharp-Source-Threshold-2343/README.md) on triangle-free/bipartite hosts and small degree caps. [Linear unnormalized tree counts undecidable on radius-two tree hosts](../../Graphon-Theory/Unnormalized-Tree-Count-Undecidability-2341/README.md); [Unnormalized diameter-three count validity equivalent to bivariate integer positivity](../../Graphon-Theory/Diameter-Three-Unnormalized-Bivariate-Positivity-2343/README.md), not a solution to two-variable Diophantine decidability.
