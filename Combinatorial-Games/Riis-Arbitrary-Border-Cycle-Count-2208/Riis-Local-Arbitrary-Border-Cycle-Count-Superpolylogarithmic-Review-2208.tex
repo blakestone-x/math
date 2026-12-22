@@ -1,0 +1,325 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{Superpolylogarithmic gains in local counts of common-length cyclic pattern races}
+\author{Blake Stone}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For independent Bernoulli pattern races, Riis proves that the number of common-length cyclic profile triples with one proper border, realizable somewhere in a given open bias interval, has order \(n^5\log n\). He asks whether this order survives arbitrary borders. We answer negatively: for any fixed cycle size \(m\ge3\), any open bias interval, and any \(0<c<1/(2\log2)\), the number of distinct cyclic profile lists of length \(n\) and common composition realizable somewhere in that interval is at least
+\[
+ \Omega\!\left(n^{m+2}\exp(cm(\log\log n)^2)\right).
+\]
+The result holds for every sufficiently large integer \(n\), even with no common proper border. The construction varies the top weight, full composition, top-border lengths and independent lower-border hierarchies; a generalized fourth-order comparison gives one bias for each top tuple, uniformly over its lower variants. Different top tuples may need different biases. The lower bound is not asserted to be an exact asymptotic.
+\end{abstract}
+
+\section{Statement and scope}
+For a binary word \(U\), let \(T_U\) be its first occurrence completion time in an independent stream of Bernoulli bits of one-probability \(p\), and put
+\[
+ W_p(U,V)=\PP(T_U<T_V)+\frac12\PP(T_U=T_V),\qquad F(U,V)=2W_p(U,V)-1.
+\]
+The waiting profile records the length and one-count of each nonempty border, including the full word. A directed cyclic list consists of distinct profiles, each beating the next and the last beating the first, at a common bias. Count lists up to cyclic rotation. If three profiles form a strict directed triangle, there is just one orientation up to rotation for those profiles at that bias.
+
+Riis~\cite[Section 4 and Section 14, Question 6]{Riis} asks about growth of cyclic profile counts, where a list counts if it works at any bias below fairness. The local count in his Theorem 4 similarly counts unordered profile triples with one proper border each, common length and composition, cycling at some bias in a specified open interval. We use this union-over-biases convention, not a common bias for all counted lists.
+
+\begin{theorem}\label{main}
+Let \(I\subset(0,1)\) be a nonempty open interval, \(m\ge3\) a fixed integer, and \(0<c<1/(2\log2)\). For all sufficiently large integers \(n\) there are
+\[
+ \Omega_{I,m,c}\!\left(n^{m+2}\exp(cm(\log\log n)^2)\right)
+\]
+distinct directed cyclic lists of \(m\) profiles of common length \(n\) and common composition, up to rotation, each realizable at a bias in \(I\). Each list can have no proper border common to all of its profiles.
+\end{theorem}
+In particular, for \(m=3\) the arbitrary-border unordered triple count in any such interval grows faster than \(n^5\log n\). This is a negative answer to the survival question in Riis's Question 6; exact growth remains open.
+
+We first work below fairness. Centers \(p_0^r=(1-p_0)^s\), for coprime positive integers \(r<s\), are dense in \((0,1/2)\) because the logarithmic ratio \(\log p/\log(1-p)\) is continuous with range \((1,\infty)\) there. Choose one such \(p_0\in I\). If \(I\) has no part below fairness, reflect all bits and the bias; thus it is enough to prove the result in the below-fair interval.
+\section{A fourth-order comparison formula}
+Fix coprime positive integers \(r<s\), let \(p_0^r=q_0^s\), \(q_0=1-p_0\), and \(\lambda=q_0^{-1/r}=p_0^{-1/s}\). The arithmetic weight of a border of length \(j\) and one-count \(s_j\) is \(w_j=rj+(s-r)s_j\), and its reciprocal block probability at \(p_0\) is \(h_j=\lambda^{w_j}\). Consider words of common length \(n\), common composition, and the same multiset of proper arithmetic weights; the latter fixes
+\[
+\begin{gathered}
+ a=\sum_jh_j,\quad L=\frac{rp_0^{-1}+sq_0^{-1}}{s-r},\quad A=\frac{p_0^{-1}+q_0^{-1}}{s-r},\\
+ H=\frac{rp_0^{-2}-sq_0^{-2}}{s-r},\quad J=\frac{2rp_0^{-3}+2sq_0^{-3}}{s-r},\quad
+ S=\frac{A}{L}\sum_j w_jh_j-an .
+\end{gathered}
+\]
+Sums indexed by borders in this section mean proper borders unless stated otherwise.
+
+We use an auxiliary common full-word probability \(u\) and the bias parameter
+\begin{equation}\label{tune}
+ p(u)=p_0+\alpha u+\beta u^2+\chi u^3,\quad
+ \alpha=-1/L,\quad
+ \beta=(a-n+1/2+H/(2L^2))/L .
+\end{equation}
+Eventually we choose \(u\) consistent with the actual full-word probability at this bias. Until then it is an analytic variable in the rational overlap formulas. Define
+\begin{align}
+ \kappa={}&L\chi/2+\frac{H^2}{4L^4}+\frac{H(a-n+1/2)}{2L^2}
+ -\frac{J}{12L^3}-\frac S2+\frac{a^2}2-2an+\frac a2+\frac{3(n^2-n)}4 .
+ \label{kappa}
+\end{align}
+
+\begin{lemma}\label{exp}
+For two such profiles \(U,V\), the signed comparison, as an analytic function of \(u\) near zero defined by the overlap formulas, has vanishing constant and first three Taylor coefficients. Its coefficient of \(u^4\) is
+\begin{equation}\label{F4}
+ F_4(U,V)=G_V-G_U-\frac12\sum_{j\in U,\,k\in V}
+ h_j h_k (j-k)|j-k|,
+ \qquad
+ G_X=\sum_{j\in X}h_j\left[-\frac{j^3}{3}+\frac{a+1}{2}j^2+\kappa j\right].
+\end{equation}
+In particular \(\kappa\) can be set arbitrarily by \(\chi\).
+\end{lemma}
+
+\begin{proof}
+For each profile \(X\), denote its reciprocal prefix probabilities at \(p(u)\) by \(h_j(p(u))\). Write
+\[
+\begin{gathered}
+ a_X(p)=\sum_jh_j(p),\quad b_X(p)=\sum_j(n-j)h_j(p),\\
+ c_X(p)=\sum_j\binom{n-j}2h_j(p),\quad d_X(p)=\sum_j\binom{n-j}3h_j(p).
+\end{gathered}
+\]
+Unadorned \(b_X,c_X,d_X\) denote evaluation at \(p_0\). Define coefficient notation
+\begin{align*}
+ a_X(p(u))&=a+A_Xu+A_{2X}u^2+A_{3X}u^3+O(u^4),\\
+ b_X(p(u))&=b_X+B_Xu+B_{2X}u^2+O(u^3),\\
+ c_X(p(u))&=c_X+C_Xu+O(u^2).
+\end{align*}
+Since \(h_j'(p_0)=h_j(Lj-Aw_j)\), we have \(A_X=b_X+S\). A second useful common quantity is
+\begin{equation}\label{C0}
+ C_0=A_{2X}-B_X+(a-n+1)b_X+c_X .
+\end{equation}
+To see that it is independent of \(X\), write \(g=Lj-Aw_j\), \(g'=\frac{w_j(p_0^{-2}-q_0^{-2})}{s-r}-jH\). The contribution of a border divided by \(h_j\) is
+\[
+ \beta g+\frac{g^2+g'}{2L^2}+\frac{g(n-j)}{L}
+ +(a-n+1)(n-j)+\frac{(n-j)(n-j-1)}2 .
+\]
+The quadratic coefficient in \(j\) vanishes and the linear one is
+\(\beta L-a+n-1/2-H/(2L^2)=0\). The remaining term depends only on the arithmetic weight and common data, proving \eqref{C0}.
+
+\paragraph{Contour and pole.}
+The classical overlap formulas~\cite{Riis,GO} are
+\[
+\begin{gathered}
+ H_X(z)=1+u\sum_jh_j(p(u))z^{n-j},\quad Q_X(z)=(1-z)H_X(z)+uz^n,\\
+ F_X(z)=\frac{uz^n}{Q_X(z)},\quad S_X(z)=\frac{H_X(z)}{Q_X(z)} .
+\end{gathered}
+\]
+At actual full probability, these generate the first-hit and survival masses. For small positive real \(u\) even in the auxiliary parametrization, the same coefficient sums are absolutely convergent and sum to one for \(F_X\): the denominator has its single near-one zero strictly outside the unit circle, by the Rouch\'e argument below and \(Q_X(1)>0>Q_X(1+2u)\). The other zeros are farther out. Thus the bilinear race formula (even for these auxiliary series) is
+\[
+ 2W(U,V)=\frac1{2\pi i}\int_{|z|=1}F_U(z)(1+1/z)S_V(1/z)\frac{dz}{z}.
+\]
+Its signed version \(F=2W-1\) is antisymmetric under swapping profiles, since the two coefficient sums of first-hit masses are each one. This algebraic identity extends to the analytic functions below.
+
+Define \(D_X=Q_X-(1-z)\) and \(E_X(z)=u[(1-z)\sum_jh_j(p(u))z^j-z]\). Let the near-one root of \(Q_V\) be \(\lambda_V=1+x\), put \(y=x/(1+x)\), \(z_*=(1+x)^{-1}\). Deform the unit contour inward across the pole \(z_*\). The pole contribution is
+\begin{equation}\label{pole}
+ P=\frac{(1+z_*)/(1+T)}{1-ny+x H'_V(\lambda_V)/H_V(\lambda_V)},\qquad
+ T=(y/u)(1+x)^nH_U(z_*),
+\end{equation}
+using \(u\lambda_V^n=xH_V(\lambda_V)\). As in the earlier comparison calculation~\cite{Stone}, the inner integrand after discarding an analytic term is the convergent expansion
+\begin{equation}\label{inner}
+ -u^2\frac{1+z}{(1-z)^3}
+ \sum_{i,k\ge0}(-1)^{i+k}
+ \left(\frac{D_U(z)}{1-z}\right)^i
+ \left(\frac{z^{-n}E_V(z)}{1-z}\right)^k .
+\end{equation}
+The required score is the outer pole plus inner integral minus one. Uniform convergence on the smaller contour and the effective analytic domain needed for growing \(n\) will be checked in Section~\ref{remainder}.
+
+\paragraph{Inner coefficients.}
+Put \(s_2(x)=x(x+1)(2x+1)/6\). Termwise residues in~\eqref{inner} of geometric degree zero vanish. Degree one gives
+\[
+ u^3\left[\sum_j h_j(p(u))(n-j)^2-s_2(n-1)\right],
+\]
+so its cubic coefficient is \(2c_V+b_V-s_2(n-1)\) and fourth coefficient \(2C_V+B_V\). In degree two, the term \((i,k)=(2,0)\) is analytic at zero. The \((1,1)\) contribution to the fourth coefficient is
+\[
+ -\sum_{j>k} h_jh_k(j-k)^2+\sum_{j\in U}h_j s_2(j-1).
+\]
+Indeed \(D_UE_Vz^{-n}/u^2\), after removal of terms analytic at zero against the kernel, is
+\[
+ (1-z)^2\sum_{j\in U,k\in V} h_jh_k z^{k-j}
+ -(1-z)\sum_{j\in U}h_j z^{1-j}.
+\]
+The \((0,2)\) term contributes
+\[
+ -2a(2c_V+b_V)-2b_V^2
+ +2\sum_{j\in V}h_j s_2(2n-j-1)-C_{\rm const}
+\]
+where \(C_{\rm const}\) is common (the coefficient of \(z^{2n-3}\) in \((1+z)/(1-z)^5\)). All higher geometric degrees have coefficients zero through \(u^4\). These expressions follow by the geometric kernel coefficient identities
+\([z^{d-1}](1+z)/(1-z)^3=d^2\) and
+\([z^{d-1}](1+z)/(1-z)^4=s_2(d)\), for positive integers \(d\).
+
+\paragraph{Outer coefficients and simplification.}
+For clarity we specify a finite formal-series calculation whose symbolic identities are also reproduced by the accompanying exact SymPy verifier. In \(x=u+x_2u^2+\cdots+x_5u^5\), the root equation \(xH_V(1+x)=u(1+x)^n\) determines \(x_k\) recursively as the coefficient at degree \(k\) in \(u(1+x)^n-xH_V(1+x)\) with the unknown \(x_k\) set to zero. To calculate~\eqref{pole}, use
+\begin{align*}
+ H_V(1+x)=1+u\big[&a+A_Vu+A_{2V}u^2+A_{3V}u^3\\
+ &+(b_V+B_Vu+B_{2V}u^2)x+(c_V+C_Vu)x^2+d_Vx^3\big]+O(u^5).
+\end{align*}
+For \(H_U(z_*)\) use the analogous expression with \(x\) replaced by \(-y\); differentiate the polynomial in \(x\) for \(H'_V\). Substitute \(A_X=b_X+S\), \(A_{2X}=C_0+B_X-(a-n+1)b_X-c_X\) before multiplying the finite series. One obtains \(P_0=1\), \(P_1=P_2=0\), \(P_3=s_2(n-1)-2c_V-b_V\), and the only mixed \(U,V\) term of \(P_4\) is \(-b_U b_V\). For explicit verification, with the profile subscript suppressed, the individual-profile contributions to \(P_4\) are
+\begin{align*}
+ P_{4,U}={}&\tfrac14[-2A_3+2B_2-2Ba+2Bn-2B-2C-2Sb\\
+ &\quad+2a^2b-4abn+4ab+4ac+3bn^2-5bn+2b-4cn+4c+2d],\\
+ P_{4,V}={}&-\tfrac14[-2A_3+2B_2-2Ba+2Bn+2B+6C-2Sb\\
+ &\quad+2a^2b-4abn-8ab-20ac-8b^2+7bn^2+3bn-2b+20cn+10d],
+\end{align*}
+up to common terms. These are polynomial identities obtainable by the degree-five root recurrence and ordinary series multiplication and reciprocal expansion.
+
+Cubic terms cancel with the corresponding inner term. Antisymmetrize the fourth coefficient, using the exact antisymmetry of the score. The symmetric mixed pole term \(-b_Ub_V\) disappears. The truncated squared-distance term of the inner degree two contribution becomes
+\[
+ -\frac12\sum_{j\in U,k\in V}h_jh_k(j-k)|j-k|.
+\]
+The remaining scalar difference is \(g_V-g_U\), with a scalar for each profile obtained as half its \(V\)-only contribution minus half its \(U\)-only contribution. Adding the inner scalar terms above and using
+\(\sum_jh_j(n-j)^2=2c+b\), \(\sum_jh_j(n-j)^3=6d+6c+b\)
+gives, up to a common constant,
+\[
+ g=\frac{A_3}{2}+\frac{B(a-n+1)}2-\frac{B_2}2+\frac C2+
+ \frac{Sb}2-\frac{a^2b}2+abn-\frac{ab}2+
+ \frac{bn^2}4-\frac{3bn}4+\frac b2-cn+2c+\frac{3d}2 .
+\]
+
+Finally substitute the border derivatives into this last expression. For a border of weight \(w\) and length \(j\), let
+\[
+ g_0=Lj-Aw,\quad g_1=\frac{w(p_0^{-2}-q_0^{-2})}{s-r}-jH,\quad
+ g_2=\frac{w(-2p_0^{-3}-2q_0^{-3})}{s-r}+jJ .
+\]
+Its first three reciprocal derivatives divided by itself are
+\(g_0,\ g_0^2+g_1,\ g_0^3+3g_0g_1+g_2\). Therefore its contribution divided by \(h_j\) to the relevant Taylor coefficients is
+\begin{align*}
+ A_3/h_j&=\chi g_0+\alpha\beta(g_0^2+g_1)
+             +\alpha^3(g_0^3+3g_0g_1+g_2)/6,\\
+ B/h_j&=\alpha(n-j)g_0,\qquad
+ B_2/h_j=(n-j)[\beta g_0+\alpha^2(g_0^2+g_1)/2],\\
+ C/h_j&=\alpha\binom{n-j}2g_0.
+\end{align*}
+Here \(b/h_j=n-j,c/h_j=\binom{n-j}2,d/h_j=\binom{n-j}3\) refer to the individual terms. Collecting powers of \(j\) in the expression for \(g\) yields cubic coefficient \(-1/3\), quadratic coefficient \((a+1)/2\), and linear coefficient \(\kappa\) given in~\eqref{kappa}, independent of \(w\). The constant depends on \(w\) and common data, so cancels between profiles with the same arithmetic weight multiset. This proves~\eqref{F4}.
+\end{proof}
+
+
+\section{Independent nested borders at a rational-slope center}
+Put \(c_0=1/(r+s)\). Choose \(R\in(2,3)\) with \(c<1/(2\log R)\), and choose finitely many decreasing ratios
+\[
+ 4=\rho_1>\rho_2>\cdots>\rho_J=R,\qquad \rho_{i+1}>3-2/\rho_i,
+\]
+then take \(\rho_i=R\) for \(i\ge J\). Such a finite sequence exists because \(t-(3-2/t)\) has a positive minimum on \([R,4]\), allowing small enough decreasing steps. Choose \(\delta>0\) sufficiently small that
+\begin{align*}
+ (c_0-\delta)\rho_i-2(c_0+\delta)&>0,\\
+ (c_0-\delta)(\rho_i+2/\rho_{i-1})-3(c_0+\delta)&>0\quad(i\ge2),\\
+ 4(c_0-\delta)-2(c_0+\delta)&>c_0+\delta .
+\end{align*}
+All hold strictly at \(\delta=0\) by the ratio conditions. Choose a sufficiently large starting integer \(w_0=W\), then \(w_i=\lceil\rho_iw_{i-1}\rceil\). The inequalities still hold with actual ratios \(w_i/w_{i-1}\) by uniform rounding error \(O(1/W)\). As the sequence eventually has constant limiting ratio \(R\), dividing the recurrence by successive powers of \(R\) gives
+\[
+ \log w_i=i\log R+O_{R,W}(1).
+\]
+
+At each weight \(w_i\) choose an integer length \(\ell_i\) in \([2c_0w_i-\eta w_i,2c_0w_i+\eta w_i]\), with a fixed \(\eta>0\) sufficiently small that the resulting counts
+\[
+ z_i=\frac{s\ell_i-w_i}{s-r},\qquad
+ y_i=\frac{w_i-r\ell_i}{s-r}
+\]
+both lie in \([(c_0-\delta)w_i,(c_0+\delta)w_i]\). Require \(r\ell_i\equiv w_i\pmod{s-r}\); since \(\gcd(r,s-r)=1\), this restricts \(\ell_i\) to one residue class. Thus there are \(\Theta(w_i)\) choices. Within that interval choose \(m\) disjoint subintervals, each of width comparable to \(w_i\); the player class indexed \(t\in\{0,\ldots,m-1\}\) uses the \(t\)-th subinterval at every layer. By taking \(W\) large there are at least \(c_1 w_i\) admissible integer lengths for each class and every layer, for a constant \(c_1>0\) depending on the fixed parameters. This ensures that lower borders of different classes cannot coincide.
+
+The ratio inequalities imply \(z_i>2z_{i-1}\) and \(y_i>2y_{i-1}\). The unique one-run marker lengths \(F_0=y_0,\ F_i=y_i-2y_{i-1}\) strictly increase: the bottom gap uses the third displayed inequality, and for \(i\ge2\),
+\[
+ F_i-F_{i-1}
+ \ge(c_0-\delta)w_i-3(c_0+\delta)w_{i-1}
+     +2(c_0-\delta)w_{i-2}>0.
+\]
+
+\begin{lemma}[Marker nesting]\label{nest}
+If a binary word \(V\) begins with zero, ends with one and has a unique longest one-run of length \(k\), and \(M=0^a1^b\) with \(a>0,\ b>k\), then the proper borders of \(VMV\) are precisely \(V\) and the proper borders of \(V\).
+\end{lemma}
+\begin{proof}
+Borders of length at most \(|V|\) are exactly the borders of \(V\), including \(V\). A longer proper border begins strictly between the first and second starts of \(V\). Its prefix \(V\) must occur there followed by zero, since the original prefix \(V\) is followed by the marker. All one-runs of this occurrence thus match exactly, including its last run, which is followed by zero. Its longest run of length \(k\) occurs only once in each original \(V\), and cannot occur as an entire run in the new longer marker. Matching that run at its specified offset forces the occurrence to begin at one of the starts of the original two copies, a contradiction. All run boundaries are preserved since these words start with zero and end with one.
+\end{proof}
+
+Set \(V_0=0^{z_0}1^{y_0}\) and recursively
+\[
+ V_i=V_{i-1}\,0^{z_i-2z_{i-1}}1^{y_i-2y_{i-1}}\,V_{i-1}.
+\]
+These have precisely the prescribed counts. The bottom word is unbordered since any matching prefix and suffix of a two-run word must match both entire runs. The unique longest run at each stage is its new marker. Lemma~\ref{nest} therefore gives the precise proper border list \(V_0,\ldots,V_{i-1}\).
+
+For length parameter \(n\), let \(j\) be the largest index with \(w_j\le\lfloor(\log_\lambda n)/4\rfloor\). The number \(K_t\) of independent lower length choices for each player class satisfies
+\begin{align*}
+ \log K_t
+ &\ge\sum_{i=0}^j\log(c_1w_i)
+ =\frac{j(j+1)}2\log R+O(j+1)\\
+ &=\frac{(\log\log n)^2}{2\log R}+O(\log\log n).
+\end{align*}
+This is at least \(c(\log\log n)^2\) for all sufficiently large \(n\), uniformly over the fixed classes. All lower lengths are \(O(\log n)\). Their common sum of reciprocals obeys
+\[
+ A_{\rm low}=\sum_{i=0}^j\lambda^{w_i}
+ \le \sum_{k=0}^{\lfloor(\log_\lambda n)/4\rfloor}\lambda^k
+ =O(n^{1/4}).
+\]
+
+\section{Variation of top weight, composition and top lengths}
+Choose a fixed \(\epsilon>0\) sufficiently small that \(40\epsilon<r\) and \(6(c_0+\delta)\epsilon<1/3\). Choose an integer top weight \(w\in[\epsilon n,2\epsilon n]\), and an integer common full one-count \(N_1\in[n/3,2n/3]\). For the top proper border choose lengths \(b_t\), \(0\le t<m\), in \(m\) disjoint ordered subintervals of
+\[
+ [2c_0w-\eta w,\,2c_0w+\eta w],
+\]
+each of width comparable to \(w\) and with gaps comparable to \(w\), restricted to the residue \(rb_t\equiv w\pmod{s-r}\). Thus each class has \(\Theta(n)\) choices, and \(b_0<\cdots<b_{m-1}=B\) with every pairwise separation \(\Theta(n)\). The top counts \(X=(s b_t-w)/(s-r)\) and \(Y=(w-rb_t)/(s-r)\) satisfy \((c_0-\delta)w\le X,Y\le(c_0+\delta)w\).
+
+For every independent choice of the lower tuple in class \(t\), define
+\[
+ V_{\rm top}=V_j\,0^{X-2z_j}1^{Y-2y_j}\,V_j,\quad
+ U_t=V_{\rm top}\,0^{n-N_1-2X}1^{N_1-2Y}\,V_{\rm top}.
+\]
+Both newly introduced markers have positive runs, and their one-runs strictly exceed all earlier ones, since \(X,Y=\Theta(n)\), lower counts are \(O(\log n)\), and \(N_1>3Y\) by the choice of \(\epsilon\). The full-word zero-run is also positive since \(n-N_1>3X\). By Lemma~\ref{nest} the proper border list consists exactly of the lower borders with weights \(w_0,\ldots,w_j\) and the chosen top border with weight \(w\) and length \(b_t\). The word has length \(n\) and one-count \(N_1\) as required. Across classes no proper border is common: lower lengths occupy disjoint subintervals at each weight, top lengths differ, and a common length-and-count pair would have common arithmetic weight.
+
+\section{Uniform signs for arbitrary lower choices}
+At the centered coin put \(H_t=\lambda^w\) (here independent of the class index) and \(a=H_t+A_{\rm low}\). Define
+\[
+ f_B(b)=\frac{b+B}{2}-\frac{b^2+bB+B^2}{3},\qquad
+ \kappa=-H_t B-\frac{f_B(b_0)+f_B(b_{m-2})}{2}.
+\]
+Choose \(\chi\) by~\eqref{kappa}. For top lengths \(b<b'\), omit lower borders and temporarily replace \(a\) by \(H_t\) in~\eqref{F4}, keeping \(\kappa\). Then the top-only signed coefficient is
+\[
+ H_t(b'-b)[\kappa+H_t b'+f_{b'}(b)].
+\]
+Indeed its mixed term is \(+H_t^2(b'-b)^2/2\), and direct subtraction of the two top cubics gives the expression. Since the chosen lengths and their gaps are comparable to \(n\), the difference \(\Delta=f_B(b_0)-f_B(b_{m-2})\) is positive and comparable to \(n^2\): factor it as
+\[
+ (b_{m-2}-b_0)\left[\frac{b_0+b_{m-2}+B}{3}-\frac12\right].
+\]
+Consequently the two top-only edges \(b_0\to B\) and \(B\to b_{m-2}\) have fourth coefficient at least \(c_2 H_t n^3\) for some \(c_2>0\). Each ascending consecutive comparison \(b_i\) against \(b_{i+1}<B\) has bracket
+\(-H_t(B-b_{i+1})+O(n^2)\), negative. Thus the reverse edge \(b_{i+1}\to b_i\) has fourth coefficient at least \(c_3 H_t^2 n^2\) for some \(c_3>0\). All these constants are uniform across the chosen top tuples.
+
+Restore the lower borders. Denote by \(\ell=O(\log n)\) their largest length. The difference from the top-only coefficient caused by \(a-H_t=A_{\rm low}\) in the top scalar part is \(H_tA_{\rm low}(b'^2-b^2)/2=O(H_tA_{\rm low}n^2)\). The lower scalar parts together are bounded by
+\[
+ O\!\left(A_{\rm low}[\ell^3+(H_t+A_{\rm low}+1)\ell^2+|\kappa|\ell]\right)
+\]
+with \(|\kappa|=O(H_tn+n^2)\). The top--low squared-distance terms are a sum, for each common lower weight, of its reciprocal times \(H_t/2\) times the difference of the two squares \((b'-\ell_i)^2\) and \((b-\ell_i')^2\). Their absolute sum is \(O(H_t A_{\rm low}n^2)\). The low--low terms are bounded by \(A_{\rm low}^2\ell^2/2\). Using \(A_{\rm low}=O(n^{1/4})\), all these errors are \(o(H_tn^3)\) uniformly. Thus the cycle of fourth coefficients
+\[
+ 0\longrightarrow m-1\longrightarrow m-2\longrightarrow\cdots\longrightarrow1\longrightarrow0
+\]
+has strict signed margins at least a constant times \(H_t n^3\), for every selection of the lower variants.
+
+\section{Uniform analytic remainder and actual bias}\label{remainder}
+For the chosen weights \(a=H_t+A_{\rm low}\), the quantities in~\eqref{tune} and~\eqref{kappa} give \(\beta=O(a+n)\), \(\chi=O((a+n)^2)\), because the center and its derivative parameters are fixed. Choose a sufficiently small constant \(c_*>0\) and radius \(\sigma=c_*(a+n+1)^{-4}\) for the auxiliary \(u\)-disc. On \(|u|\le\sigma\), \(p(u)-p_0=O(|u|)\) and each reciprocal at that bias is at most twice its centered value in absolute value for large \(n\): its logarithmic change is \(O(n\sigma)=o(1)\). Their absolute sum thus is at most \(2a\).
+
+On \(R=1-1/(n+1)\), the inverse powers \(|z|^{-n}\) are uniformly bounded and \(|1-z|^{-1}\le n+1\). The geometric expansion ratios in~\eqref{inner}, and \(D_V(z)/(1-z)\) on the outer circle \(|z|=1/R\), are \(O(\sigma an)=o(1)\) uniformly. This follows directly from the definitions of \(D,E\) by the triangle inequality. Rouch\'e on the outer circle gives a unique simple near-one root of \(Q_V\); on \(|\lambda_V-1|=2|u|\) it lies inside because \(|(1-\lambda_V)H_V(\lambda_V)|\ge2|u|(1-o(1))\) and \(|u\lambda_V^n|\le |u|e^{2n\sigma}\). The root and pole extend analytically to \(u=0\). For real positive \(u\), \(Q_V(1)>0>Q_V(1+2u)\) and the root is greater than one, ensuring coefficient convergence on the unit circle. In the pole expression~\eqref{pole}, the equivalent \(T=\lambda_V^{2n-1}H_U(1/\lambda_V)/H_V(\lambda_V)\) has limit one uniformly, as do the denominator's other factor and \(z_*\). The pole is bounded by two. The inner integral is analytic on the disc by uniform geometric convergence and has magnitude \(O(\sigma^2 n^3)=o(1)\). Hence the signed auxiliary score is bounded by four on the disc. Cauchy's coefficient estimate gives
+\[
+ F(U,V)=u^4F_4(U,V)+O((a+n+1)^{20}|u|^5),\qquad |u|\le\sigma/2.
+\]
+
+The centered actual full probability is \(u_0=\lambda^{-[r(n-N_1)+sN_1]}\le\lambda^{-rn}\), while \(a\le2\lambda^{2\epsilon n}\) for large \(n\). On \([u_0/2,2u_0]\) the bias displacement is \(O(u_0)\), and the full probability ratio \(p(u)^{N_1}(1-p(u))^{n-N_1}/u_0=1+o(1)\) uniformly because the center is fixed and its log derivative in the bias is \(O(n)\). By continuity there is \(u_*\sim u_0\) in that interval with \(u_*=p(u_*)^{N_1}(1-p(u_*))^{n-N_1}\). It lies in the half-disc for large \(n\) because \((a+n+1)^4u_0\to0\). At the actual bias, the remainder divided by the smallest required leading fourth-order term is \(O((a+n+1)^{20}u_*/(H_tn^3))=o(1)\), by \(40\epsilon<r\). Thus all three, or more generally all \(m\), cyclic signs are strict at the actual bias, which lies in \(I\) for large \(n\) since it tends uniformly to \(p_0\). The tuning data \(a,S,\kappa,n\) depend on the top tuple, full composition and weights, not individual lower choices; the one common bias per tuple works for every selection of lower variants.
+
+\section{Counting distinct lists}
+There are \(\Theta(n)\) choices of \(w\), \(\Theta(n)\) of \(N_1\), and \(\Theta(n)^m\) choices of the selected \(m\) top lengths (with their prescribed residues and disjoint intervals). For each base tuple there are at least \(\prod_{t=0}^{m-1}K_t\ge \exp(cm(\log\log n)^2)\) independent lower choices. Every selected set yields the cyclic orientation established above.
+
+Distinct choices cannot yield the same unordered set of profiles: the full composition, common top arithmetic weight, distinct top lengths in increasing order, and each lower length tuple are read directly from the profiles. Hence the tuples also give distinct directed lists up to rotation. The count is at least the product of the indicated bounds,
+\[
+ \Omega_{I,m,c}\!\left(n^{m+2}\exp(cm(\log\log n)^2)\right).
+\]
+For \(m=3\) these are distinct unordered triples as well. Since \(\exp(3c(\log\log n)^2)/\log n\to\infty\), the arbitrary-border count is not of the one-border order \(n^5\log n\). This proves Theorem~\ref{main}.
+
+\section*{Prior work and limitations}
+Riis~\cite{Riis}, Section 14, Question 6 asks whether \(n^5\log n\) survives arbitrary borders. His Theorem 4 establishes exactly that order for one-border triples locally, with variable bias; his cycle census counts a directed list if it appears at some bias. Our count uses identical quantifiers and replaces the one-border restriction by an explicit hierarchy of exact distinct borders. The arithmetic-center geometry and earlier independent race results are credited to Riis. The growing-depth hierarchy and its marker lemma are from our preceding manuscript~\cite{StoneHierarchy}; the fourth-order comparison proof and exact symbolic verifier are from~\cite{Stone}. Here the new ingredients are arbitrary rational-slope centers and independent variation of top weight, composition and separated top lengths, ensuring injective counting, local validity and no common proper borders. The polynomial factor and superpolylogarithmic gain are lower bounds; there is no matching upper bound or claim of exact asymptotic growth. Different base tuples generally require different biases, so this does not establish the same global count at one predetermined bias. No numerical search is required; originality remains provisional after a targeted primary-source search dated December 22, 2026.
+
+\begin{thebibliography}{9}
+\bibitem{Riis} S.~Riis, \emph{Which coins admit cyclic races?}, arXiv:2612.33153v1 (2026), \url{https://arxiv.org/abs/2612.33153}.
+\bibitem{GO} L.~J. Guibas and A.~M. Odlyzko, \emph{String overlaps, pattern matching, and nontransitive games}, J. Combin. Theory Ser. A 30 (1981), 183--208.
+\bibitem{Stone} B.~Stone, \emph{Sublinear common-length thresholds for cyclic binary-pattern races}, manuscript Riis-Common-Length-Sublinear-Thresholds-Review-2121, December 22, 2026, \url{https://github.com/blakestone-x/math}.
+\bibitem{StoneHierarchy} B.~Stone, \emph{Common-length cyclic races with gains beyond all polylogarithms}, manuscript Riis-Multilayer-Common-Length-Superpolylogarithmic-Gains-Review-2125, December 22, 2026, \url{https://github.com/blakestone-x/math}.
+\end{thebibliography}
+\end{document}
+

@@ -6,7 +6,7 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Priority reading guide
 
-**New high-reach results to review:** [25-year generalized-theta root conjecture](../../Chromatic-Polynomials/Generalized-Theta-Extremal-Root-Conjecture-2158/README.md), [Kurz scoring committee question](../../Scoring-Games/Kurz-Disconnected-Attainable-Parameters-2139/README.md), [arbitrary graphs on rank-one hosts](../../Random-Completion/ZWW-rank-one-all-graphs-2143/README.md), [Both Hamming crossing conjectures](../../Discrete-Geometry/Hamming-Ternary-Unit-Crossing-2133/README.md), [Exact eight-direction tomography minimum n(2,8)=12](../../Discrete-Tomography/Alpers-Gritzmann-Eight-Directions-Minimum-12-2104/README.md) and [sharp simplex partial-cover curve / Euler-constant full density lower](../../Convex-Geometry/Simplex-covering-Euler-constant-sharp-partial-cover-2103/README.md).
+**New high-reach results to review:** [Optimal series-parallel zero-free disk](../../Chromatic-Polynomials/Series-Parallel-Optimal-Zero-Free-Disk-2208/README.md), [Every fixed-size polynomial margin cycle](../../Combinatorial-Games/Riis-Polynomial-Margins-All-Fixed-Cycle-Sizes-2206/README.md), [25-year generalized-theta root conjecture](../../Chromatic-Polynomials/Generalized-Theta-Extremal-Root-Conjecture-2158/README.md), [Kurz scoring committee question](../../Scoring-Games/Kurz-Disconnected-Attainable-Parameters-2139/README.md), [arbitrary graphs on rank-one hosts](../../Random-Completion/ZWW-rank-one-all-graphs-2143/README.md), [Both Hamming crossing conjectures](../../Discrete-Geometry/Hamming-Ternary-Unit-Crossing-2133/README.md), [Exact eight-direction tomography minimum n(2,8)=12](../../Discrete-Tomography/Alpers-Gritzmann-Eight-Directions-Minimum-12-2104/README.md) and [sharp simplex partial-cover curve / Euler-constant full density lower](../../Convex-Geometry/Simplex-covering-Euler-constant-sharp-partial-cover-2103/README.md).
 
 These are selected for complete answers to named questions and breadth of independently audited results, not an externally established significance ranking. The detailed release list below preserves the exact scope and earlier steps.
 
@@ -20,6 +20,16 @@ These are selected for complete answers to named questions and breadth of indepe
 8. [Symmetric matrix Mahler closure](../../Convex-Geometry/Matrix-Inertia-Mahler-Unconditional-Block-Composition-2036/README.md) and [nonsymmetric determinant closure](../../Convex-Geometry/Nonsymmetric-Inertia-Mahler-Block-Composition-2042/README.md): substantial verified families, not full conjectures.
 
 ## Highest reach
+
+**Riis arbitrary-border cycle growth:** [Superpolylogarithmic strengthening beyond n^(m+2)](../../Combinatorial-Games/Riis-Arbitrary-Border-Cycle-Count-2208/README.md) in every open bias interval, union over coins; n^5 log n triple growth fails for arbitrary borders.
+
+**2023 Bencs–Huijben–Regts Conjecture 30:** [Optimal 5/27 zero-free punctured closed disk for all series-parallel graphs](../../Chromatic-Polynomials/Series-Parallel-Optimal-Zero-Free-Disk-2208/README.md), unique boundary tangency.
+
+**Riis polynomial margins for all fixed cycle sizes:** [Every sufficiently large common length](../../Combinatorial-Games/Riis-Polynomial-Margins-All-Fixed-Cycle-Sizes-2206/README.md), triangle minimum advantage asymptotic (4^33+o(1))(log n)^37/n^34, not optimal exponent claim.
+
+**Uniform-incidence weighted matroid sums:** [Sharp rank-power gain and full rank-one uniform hypergraph consequence](../../Random-Completion/Uniform-Incidence-Matroid-Sums-2204/README.md), no unrestricted graphon claim.
+
+**Sato decic catalecticant and nine-direction minimum support lower:** [Full rank and weighted rational-support spark at least 30](../../Discrete-Tomography/Sato-Decic-and-Nine-Direction-Spark-2205/README.md); n(2,9)≥15 only, upper 18.
 
 **BHSW 2001 generalized-theta extremal chromatic-root conjecture:** [Uniform all-k elementary proof](../../Chromatic-Polynomials/Generalized-Theta-Extremal-Root-Conjecture-2158/README.md), original k≤8 credited and related earlier eventual fixed-corank claim noted; exact k≥9 statement, no arbitrary graph claim.
 
