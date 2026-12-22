@@ -40,4 +40,13 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 27. [Constructive signed/PSD walk-partition criteria](../../Positive-Graph-Conjecture/walk-partition-PSD-1626/README.md), with Conlon–Lee announcement credit.
 28. [Sublinear hexagon defect and near-linear convex polyiamond area count](../../Perfect-Hexagon/sublinear-defect-and-area-count-1427/README.md).
 
+## Latest audited releases
+
+29. [General continuous nonempty K-way Brownian branching: exact long-run third-order speed](../../science/computational-time/manuscripts/general-continuous-BBM-exact-speed-1822/README.md), conditional on discrete 4485; extends binary result above.
+30. [Whole-population N-BBM genealogy corollaries](../../science/computational-time/manuscripts/N-BBM-population-genealogy-corollaries-1818/README.md) and [stationary fluctuation W1 and shape moments](../../science/computational-time/manuscripts/N-BBM-stationary-fluctuation-W1-1819/README.md), companion-theorem dependencies explicit.
+31. [Exact random completion for all trees through five edges](../../Random-Completion/finite-trees-through-five-1825/README.md), all completion probabilities and hosts.
+32. [Universal finite-order high-fill endpoint and large bounded-degree regimes](../../Random-Completion/universal-high-fill-endpoint-1757/README.md) and [arbitrary-source near-optimal high-fill stability](../../Random-Completion/near-optimal-high-fill-oriented-stability-1820/README.md), not the complete exact high-fill conjecture.
+33. [Three rainbow bases: structural sufficient classes](../../Rainbow-Bases/nullity-one-3-cover-1816/README.md) and [binary rank-four exact exhaustive certificate](../../Rainbow-Bases/binary-rank-four-exact-1823/README.md), partial toward Conjecture 40.
+34. [Private spectral-block decorated-tree positivity classification](../../Positive-Graph-Conjecture/decorated-tree-spectral-classification-1835/README.md), independent constructive result with Conlon–Lee prior-announcement credit.
+
 Additional audited results will be added in subsequent batches.

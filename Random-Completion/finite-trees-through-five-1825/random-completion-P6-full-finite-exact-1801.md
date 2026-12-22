@@ -1,0 +1,15 @@
+# Exact random completion of the five-edge path P6
+Primary Zhao–Wang–Zhou arXiv:2612.25514v1 Conj6.1 includes odd paths; primary explicitly says odd paths not dominating beginning P4. Full P6 proof all q∈(0,1), all graphons, exact regular extremizers. Independent cold audit requested, external novelty provisional. This is a spectral polynomial inequality with very small exact trivariate Bernstein certificate.
+
+Let ρ=E W, d=W1, f=d−ρ, V=E f²≤ρ(1−ρ)/2 by orthogonal ANOVA. In decomposition L²=constants⊕mean-zero, W as self-adjoint integral operator has block [[ρ, f*],[f,Z]], where Z kernel W−ρ−f(x)−f(y), rowzero. On mean-zero subspace spectrum lies in [−1/2,1/2]: for every centered g, |<g,Wg>|≤(E|g|)^2/2≤||g||²/2 by same-sign / opposite-sign split and 0≤W≤1, and g pairs identically with Z. Thus for V>0 the spectral measure of Z on f/√V is a probability on this interval. Put moments I=<f,Zf>, K=<f,Z²f>, L=<f,Z³f>.
+Exact path expansion from <W²1, W W²1>, W²1=(ρ²+V,ρ f+Zf):
+ t(P6,W)=ρ⁵+4ρ³V+3ρV²+3ρ²I+2VI+2ρK+L.
+Completion scales f,Z by q, mean becomes p+qρ. Let C=1+q+q²+q³+q⁴, A=q⁴−Cρ, B=pq³+2q⁴ρ−Cρ², E=p²q²+3pq³ρ+3q⁴ρ²−Cρ³. With h(ρ)=(p+qρ)^5−ρ^5, direct subtraction/division by p gives
+ (Ψ−h)/p=V E_spectral[G0(λ)+V Q(λ)],
+ G0=4E+3Bλ+2Aλ²−Cλ³, Q=3A−2Cλ.
+(The V² terms are 3A V²−2C V I.) Since 0≤V≤R/2, R=ρ(1−ρ), the integrand at any λ bounded by max(G0,G0+RQ/2). Thus Ψ/p≤h/p+(R/2) max(0, sup G0,sup(G0+RQ/2)).
+We prove for each j=0,1 that every λ in interval either G_j<0 or h/p+(R/2)G_j<Λ_5/p, where G_1=G0+RQ/2. This implies strict inequality if V>0: if both G_j strictly negative across spectral interval, actual correction strictly negative (continuous compact); otherwise positive maximum at some λ gives strict gap by certificate.
+
+Let z=q^{1/4}, z∈[1/2,1] (q≥1/16), N=1+z+z²+z³, D=N+z⁴, scalar Λ_5/p=N⁴/D⁴. H=h/p=p⁴+5p³qρ+10p²q²ρ²+10pq³ρ³+5q⁴ρ⁴−Cρ⁵. Δ=N⁴−D⁴ H. Define polynomial G=2G0 for mode0 or G=2G0+RQ for mode1 and P=4Δ−D⁴ R G. Thus G<0 certifies negative correction; P>0 certifies strict gap.
+Exact checker random-completion-P6-bernstein-checker-1801.js constructs these polynomials with BigInt coefficients and transforms monomials for z=(1+t)/2, ρ=u, λ=−1/2+w, multiplying common denominator 2^{n_z+n_λ}. Bernstein conversion multiplies factorial common denominators per dimension. Recursive subdivision at midpoint alternates z,ρ,λ; uses integer de Casteljau sums and powers of 2 to maintain positive common scales. If every Bernstein coefficient of G is negative, or every coefficient of P positive, box certified with boundaries included. Exact output for each mode: nodes7, negative G leaves1, positive gap leaves3, max depth2, no failures. In fact only z/ρ subdivisions needed. All coefficients strictly signed; no approximate optimization.
+For q≤1/16 (overlaps q≤1/10), universal finite low-q entropy theorem reconstructed in 1759 or Tree 1757 applies, mq≤(1−q)^{m−1}. Thus all q. Equality iff V=0 and scalar optimal ρ; if ρ=0 strict. All finite path P4 and P6 now covered, not all odd paths yet.
