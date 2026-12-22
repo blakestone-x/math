@@ -1,0 +1,43 @@
+# Bounded polynomial Fourier modulus gap: real microscopic constants, strong packet and harmonic finite part
+
+Dec22 exploratory direct generalization of strongly nonlattice and finite-affine microscopic tools, no selected assertion. Physical tilt exponent1. Bounded centered nondegenerate p, bounded nonempty iid families, assume constants c>0,A<∞ with
+ 1−|p̂(t)| ≥ c(1+|t|)^−A for |t|≥1.
+This is quantitative nonarithmetic *modulus* condition; it excludes exact affine spacing at fixed time, even if |1−p̂| has polynomial gap. Allows purely atomic nonaffine laws (finite Diophantine support), singular continuous, spread-out. For A=0 strong Cramér covered separately. No AC hypothesis.
+
+## 1. Polynomial ladder interval renewal and overshoot
+
+Spatial Wiener–Hopf factorization (Döring–Savov–Trottner–Watson arXiv:2312.13106 directly checked):
+ 1−p̂(t)=(1−E e^{-it J})(1−E e^{-it J_-}),
+strict ascending J>0, weak descending J_-≤0, both proper by centered oscillation, bounded. Thus |1−\hat f_J(it)|≥(1−|p̂(t)|)/2≥c'(1+|t|)^−A for |t|≥1. On compact imaginary axis away0 denominator nonzero: if ladder transform equals1 then p̂=1, contradicting modulus gap at multiples. Near0 simple root m_J z, m_J=EJ>0. Bounded J implies |f̂_J(v+it)−f̂_J(it)|≤C|v| uniformly. For T≫1 choose ε_T=c0 T^-A (if A=0 fixed small); rectangle |Im z|≤T, |Re z|≤ε_T zero-free except0, denominator ≥c T^-A on left boundary/horizontals by simple root local/compact/high gap. 
+
+Renewal U=Σ f_J^{*n} locally finite (binomial positive height), Laplace transform 1/(1−f̂_J). For smooth compact test f supported bounded shifts, U*f(h) inverse Laplace on Re z=1/h; denominator ≥1−E e^{-J/h}≥c/h. Choose T=h^θ0, 0<θ0<1/(A+1) and small enough ε_T≫1/h (Aθ0<1). Truncate central contour |t|≤T and shift left −ε_T, residue (∫ f)/m_J. Derivative integration by parts |f̂_test(z)|≤C |z|^-m||f^{(m)}||₁. Left integral ≤C e^-ε_T h T^{A+1}||f||₁, horizontal ≤C T^-m||f^{(m)}||₁ (ε_T factor cancels T^A), original tails ≤C h T^{1-m}||f^{(m)}||₁. Smooth intervals of bounded offsets at width ω=h^-θ0/2, sandwich upper/lower (including endpoints) with derivative norms≤C_m ω^-m. Choose m fixed large gives all contour errors O(ω), so
+ U([h+u,h+v])=(v−u)/m_J+O(h^-η), η>0, uniformly bounded endpoints and open/closed conventions.
+Atom U({h})=O(h^-η). Both strict and nonstrict overshoot CDF via renewal interval formula integrating over j, lengths min(j,y), yield sup CDF error O(h^-η) vs equilibrium O with density P(J>y)/m_J. W1 same bounded support, no TV. Thus V(d)=d+c+O(d^-η), b(d)=C+O(d^-η), c=EO,C=Ee^-O=(1−Ee^-J)/m_J, killed harmonic exact, V increasing (Wald) and V(0+)=m_J, b(0+)=Ee^-J.
+
+## 2. Pointwise Poisson boundary lemma and derivative/terminal rates (no inverse needed)
+
+Unit-bin killed Green C(d+1) uniformly initial, by fixed positive run then gambler no further bin return, bounded steps; density-independent. If locally bounded real f=o(x) right satisfies (P−I)f=e=O(poly(x)e^-c x) pointwise, stop reverse walk on exit (T,B0). Optional martingale f(X_n)−sum e, exit time finite; absolute forcing before lower exit ≤C sum_{j≥0}(j+1) sup_{[T+j,T+j+1]}|e|≤C poly(T)e^-cT by lower-killed Green. Upper exit chance≤C(x−T+R)/(B0−T), boundary f=o(B0), contribution→0 for fixed x as B0→∞. Lower exit a.s., bounded overshoot, gives
+ f(x)=E f(T−O_{x−T})+O(poly(T)e^-cT)
+uniform x>T. One fixed T makes f bounded right. If f has uniform BV on intervals [T−R,T], overshoot CDF polynomial ⇒ difference from E f(T−O) O((x−T)^-η). Compare x,x' using T=min(x,x')/2, conclude f→constant at polynomial rate.
+
+Derivative killed martingale, positivity, tail O(1/y), Laplace branching deficit as earlier bounded models. r(x)=e^x p_D(e^-x)−x bounded; uniform Lipschitz via p_D(s)/s=∫e^-sy P(𝒟>y)dy, derivative wrt x bounded by s∫ y e^-sy min(1,C/y)dy. Centered Poisson forcing exponentially small. Lemma yields r∞ polynomial convergence, log reward γ=r∞+EulerGamma and E ln(1+s𝒟)=s ln1/s+sγ+O(s(1+ln1/s)^-η). Terminal U_h=e^hΣ_n P(M_n≥h)=o(h) positive lower via Mallein and early Hoeffding; union deficit forcing ≤C(1+h)e^-h. First lemma yields bounded U; e^-hU_h nonincreasing gives uniform BV on bounded intervals, hence U_h→D_*>0 polynomially pointwise. Negative height/delay bounds unchanged. Weighted marked tip measures later; unmarked interval exact integration U_h−U_{h+Δ}+∫_h^{h+Δ}U gives D_*Δ+O(h^-η). High atom mass O(h^-η). No density or Liouville claim. 
+
+## 3. Strong polynomial packet, uniform tails without circularity
+
+Use real weighted matching metric as Cramér/affine notes; seam at h−r, β=e, first crossing overshoot π, mark count product e^-h U_{r-o}; mismatch excess O(r^-η) since U converges polynomial. Omitted sibling fractional weighted norm charge exp in r by unit-bin Green/independent success and uniform unrestricted fractional norm. Thus P_h within O(r^-η') of overshoot mixture, *without comparing overshoot laws yet*. Direct threshold normalized raw/weighted norm tail at cutoff B via Markov for short times and Mallein long delay ≤C(1+h+lnB)B^-c0. To uniformize, choose r=B^ε, ε<c0/2. If h≤2r direct power; if h>2r arbitrary seam mixture at residual thresholds r−o has direct power plus mismatch O(r^-η'), bounded ramp norm test transfers. Gives uniform power tail all h before strong convergence. Nearby threshold coupling for |t−t'|≤δ, t,t'≈r: nested success mass loses O(δ+r^-η), shared positions shift δ, norm cutoff δ^-1/2 with uniform power tail gives strong distance O(δ^c+r^-η). Couple tilted overshoot mixtures by W1 poly(r)^-1, weight correction U_{r-o}/normalizer=1+O(r^-η), choose common r=min(h,h')/2; obtain P_h→P^th at polynomial rate. Recenter via norm≤h^ε and overshoot≤ε ln h, matching distortions poly h, limit O_tip~Exp(1) independent μ by exact real threshold shifts. Weighted marked interval density D_* dm μ with polynomial error, endpoint atoms via ramps. Uniform log moments and first-gap deep-tail power via choose h0=G^ε, n≤G Hoeffding and late delay, transfer with polynomial rate; only first gap weighted norm needed, choose polylog depth G=l^B large. This is literal general real version of Move affine strong packet proof, no moving-grid dependence needed.
+
+Entropy exact all-time weighted continuum: B ln(1+1/B)=BΣ_n E j(P_tip,B e^-M_n), scaled marked intervals D_* dm μ and uniform raw tails; change variable x yields D_* EH=1, j≤CA/(x+A)^2, H bounded. c_*=D_*K/2, c_*EH=K/2 unchanged.
+
+## 4. Harmonic finite part with polynomial V error (essential variance cancellation)
+
+Same true killed harmonic log telescope B=e^{H-r}, left limit r+c−γ+O(poly(r)e^-r), prior-high charge exponential via seam+MRCA unit bins. Far x=e^{k-r} tails controlled by uniform polynomial norm tails, central k=H−tip∈[r−B1 ln r,r+B1 ln r] captures all except o as B1 large. Negative heights as earlier. Need replace V(k+g) by affine k+g+c although error only O(k^-η); naive O(x k^-1−η) over central polynomial x too weak.
+
+Use variance-sensitive replacement (independently cold-audited in affine irrational proof, works any real increments): let old affine total B0=kA+A1+cA, true error E0=Σ e^-g(V(k+g)−(k+g+c)). Fresh affine total Y, fresh error E. Both true and affine harmonic centered for k≫R, so EY=B0, EE=E0. |E|≤Ck^-η A, Var(E)≤Ck^-2η A, Var(Y)≤Ck² A by independent parent bounded marks. Interpolate u∈[0,1], Δ=Y−B0+u(E−E0) centered, D0=x+B0+uE0≥c0(x+kA); actual fresh ratio compact positive throughout. Jensen derivative E0/D0−E[E/(D0+Δ)] exact reciprocal expansion. Linear covariance ≤sqrt(Var(E)VarΔ)/D0² ≤C k^{1−η} A/D0²; quadratic remainder ≤max|E| VarΔ/(c D0³)≤C k^{2−η}A²/(x+kA)^3 ≤C k^{1−η}A/(x+kA)^2. Thus
+ |J_k^V−j_{k+c}|≤C k^{1−η}A/(x+kA)^2,
+ multiply by x gives ≤C k^-η uniformly A. Central O(ln r) unit bins bounded weighted occupancy, total error o(1). Replace by continuous affine kernel **before** H→∞, no continuity V needed. Weighted marked interval limit gives continuum identity
+ D_* ∫_{e^{k_safe-r}}∞ E j_{r+ln x+c}(P,x)dx=r+c−γ+o.
+As previous continuum comparison set r=s−ln s, k_ref=s+ln(C_*A); derivative ∂_k j≤C kA/(x+kA)^2, s∂_k j(P,sv)→−v j'(P,v); difference ln(C_*A/v)−c, signed entropy integral yields −ℋ/2 plus (ln C_*−c)EH, c cancels exactly. Consequently
+ 4c_*∫ E j_kref dx=2K[s−ln s−γ+ln C_*]−2c_*ℋ+o.
+Motion reference same compact ratio identity. No phase or integer tile.
+
+Status: genuine polynomial modulus-gap microscopic/strong/harmonic transfer proved as direct generalizations of independently audited affine and Cramér components. Needs fresh cold audit for this broader assumption and actual polynomial interval heat/selected proof; no full theorem. Diophantine modulus lower is stronger than gap on 1−p̂ alone; affine lattice with irrational shift handled separately.
