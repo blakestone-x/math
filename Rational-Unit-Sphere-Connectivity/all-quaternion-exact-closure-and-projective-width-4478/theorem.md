@@ -1,0 +1,8 @@
+# Exact local-global trace-shell normal closures and projective conjugacy width over Q
+
+Beyond [bounded word width of all noncentral norm-one shells](../quaternion-division-width-and-orthogonality-4475/all-quaternion-width.md), we determine the local-global normal subgroup itself for every rational quaternion division algebra, including indefinite forms.
+
+- [Existence, normal closure, component count, membership and connectivity](exact-normal-closure.md): the difference subgroup of every finite ramified local trace shell is computed in an explicit congruence or residue filtration; the rational global closure is the product of the local difference subgroups together with one coupled order-two shell coset. This yields exact component counts and connectivity criteria and, by the previous bounded-width theorem, finite component diameter. The edge-existence test is precisely nonsquareness of c²−1 at every ramified completion for c≠±1.
+- [Every projective rational quaternion conjugacy class has finite width in its normal closure](projective-width.md): unlike the norm-one G-conjugacy caveat, this is an *individual* class in the full projective rational group D×/Q×, symmetrized with its inverse. A noncentral norm-one commutator and its full shell produce a finite-index bounded subset, while the norm squareclass quotient has order at most two for this normal closure.
+
+All results are over Q for division quaternion algebras, not arbitrary S-arithmetic subgroups or general global fields. Primary MP and local division/trace-shell facts are credited; independent internal cold reconstruction passed both the all-local exact table and projective corollary. External priority and review remain separate.
