@@ -10,7 +10,7 @@ Write \(P_N(k)\) for the probability the selected process ever hits the positive
 \[
  P_N(k)=1-\exp(-C_i S H_N)+o(S).
 \]
-In particular \(P_N(k)/S=C_iH_N+o(1)\) in the rare regime \(S\to0\). In the stationary cloud of either law, whenever \(k/\log L\to\infty\) and \(k=o(L)\), the conditional ratio \(P_N(k)/(W2^{-k})\) converges in probability to \(C_i/2\). In fact for any (k	oinfty), (k=o(L)), the stationary conditional chance equals (1-exp[-(C_i/2)W2^{-k}]+o_{mathbb P}(1)). The two constants differ, but this does not compare stationary speed or unnormalized probabilities between models.
+In particular \(P_N(k)/S=C_iH_N+o(1)\) in the rare regime \(S\to0\). In the stationary cloud of either law, whenever \(k-2\log_2 L\to\infty\) and \(k=o(L)\), the conditional ratio \(P_N(k)/(W2^{-k})\) converges in probability to \(C_i/2\). In fact for any \(k\to\infty\), \(k=o(L)\), the stationary conditional chance equals \(1-\exp[-(C_i/2)W2^{-k}]+o_{\mathbb P}(1)\). The two constants differ, but this does not compare stationary speed or unnormalized probabilities between models.
 
 ## Lower bound
 
@@ -36,10 +36,10 @@ The [uniform killed-walk limit](../4320-stationary-sine-profile/two-wall-constra
 
 ## Specialization to stationarity
 
-The [stationary mass bound](../4318-stationary-weighted-depth/mass.md) gives \(S=o_{\mathbb P}(1)\) when \(k/\log L\to\infty\). The [stationary sine profile](../4320-stationary-sine-profile/theorem.md) gives
+The [sharp stationary mass bound](mass-and-phase.md) gives \(S=o_{\mathbb P}(1)\) when \(k-2\log_2 L\to\infty\). The [stationary sine profile](../4320-stationary-sine-profile/theorem.md) gives
 \[
  H_N\longrightarrow\int_0^1(1-x)\frac{\pi}{2}\sin(\pi x)\,dx=\frac12
 \]
-in probability. Apply the deterministic estimate conditionally on the cloud. For the absolute conditional estimate without a bound on (S), restrict first to (Sle M), where the bounded-intensity result applies and replacing (H_N) by (1/2) gives (o_{mathbb P}(1)). On (S>M) the same strip lower bound has cap error at most (W2^{-sqrt L}=o_{mathbb P}(1)), by the [sharp mass theorem](mass-and-phase.md), and (T_{a_-}	o1/2). Hence on (S>M), both the true probability and claimed approximation differ from one by at most (e^{-cM}+o_{mathbb P}(1)), with (c>0) fixed. Let (M	oinfty). For target heights (k=2log_2 L+O(1)) (rounded to integers), the intensity fluctuation cannot be replaced by a deterministic positive mass constant: (W/L^2) and its reciprocal are tight, and its logarithmic phase is asymptotically uniform. It is the shape-corrected coefficient \(C_i/2\), not the shallow-seed coefficient \(C_i\). What this does **not** prove is a renewal or excursion-frequency relation that would convert this ever-hit probability with a random initial intensity into a fine correction to long-run speed.
+in probability. Apply the deterministic estimate conditionally on the cloud. For the absolute conditional estimate without a bound on \(S\), restrict first to \(S\le M\), where the bounded-intensity result applies and replacing \(H_N\) by \(1/2\) gives \(o_{\mathbb P}(1)\). On \(S>M\) the same strip lower bound has cap error at most \(W2^{-\sqrt L}=o_{\mathbb P}(1)\), by the [sharp mass theorem](mass-and-phase.md), and \(T_{a_-}\to1/2\). Hence on \(S>M\), both the true probability and the claimed approximation differ from one by at most \(e^{-cM}+o_{\mathbb P}(1)\), with \(c>0\) fixed. Let \(M\to\infty\). For target heights \(k=2\log_2 L+O(1)\) rounded to integers, \(W2^{-k}\) and its reciprocal are tight. Its mass factor has an asymptotically uniform logarithmic phase and cannot be replaced by a positive deterministic constant on scale \(L^2\). It is the shape-corrected coefficient \(C_i/2\), not the shallow-seed coefficient \(C_i\). What this does **not** prove is a renewal or excursion-frequency relation that would convert this ever-hit probability with a random initial intensity into a fine correction to long-run speed.
 
 The bound was reconstructed independently with a longer time cutoff and then simplified to the two-wall argument above; both calculations were checked internally.

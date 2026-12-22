@@ -2,7 +2,7 @@
 
 Use either of the two bounded-offspring lattice laws from [4311](../4311-finite-height-boundary-barrier/theorem.md). In the invariant relative cloud write \(L=\log_2N\), \(W=\sum_i2^{-j_i}\), and let \(F_t\) be the integer front displacement at time \(t\), in units \(d=\log 2\). Write \(W_t\) for the mass after recentering at that front and \(R_t=2^{F_t}W_t/W\) for the ratio before recentering.
 
-**Theorem.** \(W/L^2\) and \(L^2/W\) are tight. Moreover, the stationary phase \(\log_2(W/L^2)\bmod 2\) converges in distribution to the uniform law on the circle of length two. In particular, \(W/L^2\) cannot tend in probability to a positive deterministic constant. In fact every subsequential limit of (W/L^2) is atomless, since its continuous log-phase projection is uniform. Neither a limiting law for \(W/L^2\) on the positive real line nor a fine speed correction is asserted.
+**Theorem.** \(W/L^2\) and \(L^2/W\) are tight. Moreover, the stationary phase \(\log_2(W/L^2)\bmod 2\) converges in distribution to the uniform law on the circle of length two. In particular, \(W/L^2\) cannot tend in probability to a positive deterministic constant. In fact every subsequential weak limit of \(W/L^2\) is atomless, since its continuous log-phase projection is uniform. Neither a limiting law for \(W/L^2\) on the positive real line nor a fine speed correction is asserted.
 
 Use the [stationary sine profile](../4320-stationary-sine-profile/theorem.md), which also gives \(R_t\to e^{-\pi^2 b/2}\) in probability at \(t/L^2\to b>0\). Its proof uses only this ratio, so rounding \(t\) to an even integer does not change it. The [earlier mass theorem](../4318-stationary-weighted-depth/mass.md) gives \(\log_2W=O_{\mathbb P}(\log L)\).
 
