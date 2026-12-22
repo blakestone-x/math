@@ -53,5 +53,20 @@ by the same log Jensen quadratic lower bound for ratios in \([1/2,4]\). The exac
 
 On compact-start rare terminal events of the selected process, the enriched Palm law identifies packet/dust complex vector in a linear mass frame: for wavenumber \(\theta L\to\pi\), the ordinary weighted sine/cosine dust projection tends to \(+i(\pi/4)B\), and the terminal packet tends to \(-A\); after fresh marks, the packet tends to \(-S\), dust unchanged. Hence (1) is precisely the *leading-law* integral obtained from a complex log-modulus reproduction difference in that rare limiting state. One can also formulate the finite-N exact stationary logarithmic identity using a smooth radial regularized function of the normalized complex projection instead of its true modulus, to avoid zeros outside typical profiles. Turning the rare leading cancellation into an actual fine stationary coefficient requires a rate for the angle and for replacement errors, not just convergence in distribution; the possible deterministic regularization errors outside typical states also need quantitative control. The identity alone neither yields the \(3\log L\) width shift nor distinguishes the twins' next-order speeds.
 
+## Addendum: full complex Log identity on a common branch
 
-The conditional signed integral and no-moment domination were independently reconstructed.
+For \(\phi\) in any sufficiently small fixed neighborhood of \(\pi\), the two rays \(icB\) (B≥0) and \(t e^{i\phi}\) (t>0) lie in a sector of angular width strictly less than \(\pi\) (including their positive linear combinations); choose a single continuous holomorphic Log branch on a slightly larger sector avoiding zero. Then the same fixed-packet analytic calculation is valid with \(F_B(t)=\operatorname{Log}(icB+t e^{i\phi})\) instead of its real part. In particular \(F_B''(t)=-e^{2i\phi}/(icB+t e^{i\phi})^2\), and direct integration gives
+\[
+ \int_0^\infty F_B''(t)\,dB=\frac{i e^{i\phi}}{c t}.
+\]
+The conditional-affine-tangent subtraction and absolute integrable second-derivative bound remain valid in complex modulus, exactly as in the proof of (1). Therefore, conditionally on each finite packet,
+\[
+ \int_0^\infty E_Y[
+    \operatorname{Log}(icB+S e^{i\phi})
+   -\operatorname{Log}(icB+A e^{i\phi})\mid P]\,dB
+ =\frac{i e^{i\phi}}{c} H(P).
+\]
+Its conditional signed complex integrand is absolutely bounded by a constant times \(\mathcal J(P,B)\) after averaging marks; hence packet averaging is justified by the entropy normalization. The real part is (1); the imaginary part is \(\cos\phi\,H(P)/c\), in particular \(-H(P)/c\) at \(\phi=\pi\). With rare-measure normalization its value is \(-\kappa/(2c)\) there. This is an exact angular identity for the limiting terminal packet and fixed dust direction on the stated branch. It is not an unregularized complex-log/phase identity for all actual finite-N clouds, which may approach zero or cross branch cuts; nor does it supply rates for a fine speed computation.
+
+
+Independent cold checks cover the signed conditional modulus integral and the common-branch complex extension; no finite-N global phase claim is made.
