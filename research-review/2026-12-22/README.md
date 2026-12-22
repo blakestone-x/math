@@ -14,12 +14,16 @@ These are selected for complete answers to named questions and breadth of indepe
 2. [Tien/Yang random toric surfaces: all-norm index laws and exact classification](../../Algebraic-Geometry/Tien-random-toric-index-law-convex-balance-complete-2033/README.md), with [sparse/dense thresholds](../../Algebraic-Geometry/Toric-sparse-dense-index-thresholds-2037/README.md), [simultaneous scaled law](../../Algebraic-Geometry/Toric-simultaneous-sparse-scaled-law-2041/README.md) and [exact second-moment transition](../../Algebraic-Geometry/Toric-sparse-second-moment-transition-2047/README.md).
 3. [General rank-BBM microscopic minimum and stationary selection](../../science/computational-time/manuscripts/General-Rank-BBM-Ratio-Monotone-Hazard-Integral-Stationary-2047/README.md). Necessary-and-sufficient hazard-integral criterion, with sharp logarithmic failure examples and exact stationary extensions under stated assumptions.
 4. [ZWW exact finite random completion for all equal-depth-two trees](../../Random-Completion/equal-depth-two-full-finite-theorem-2054/README.md). Complete infinite family, exact coverage certificate, not unrestricted all-tree.
-5. [Riis two exact race questions](../../Combinatorial-Games/Riis-Regular-Five-and-Minimum-Five-Cycle-2106/README.md). Regular-five/all odd cyclic tournaments, explicit finite witness, and minimum five-cycle length 11.
+5. [Riis common-length Q4: sublinear bound](../../Combinatorial-Games/Riis-Common-Length-Sublinear-Thresholds-2121/README.md), and [two exact race questions](../../Combinatorial-Games/Riis-Regular-Five-and-Minimum-Five-Cycle-2106/README.md). Regular-five/all odd cyclic tournaments, explicit finite witness, and minimum five-cycle length 11.
 6. [Minimum order of a Graffiti.pc 302 counterexample](../../graffiti-pc-302/minimum-order/README.md): every smaller graph satisfies the inequality, and the known 18-vertex witness is minimal; witness credited to its original author.
 7. [Kim Problem 3: exact exponent four](../../Kim-Goodman/optimal-density-exponent-1332/README.md).
 8. [Symmetric matrix Mahler closure](../../Convex-Geometry/Matrix-Inertia-Mahler-Unconditional-Block-Composition-2036/README.md) and [nonsymmetric determinant closure](../../Convex-Geometry/Nonsymmetric-Inertia-Mahler-Block-Composition-2042/README.md): substantial verified families, not full conjectures.
 
 ## Highest reach
+
+**Riis common-length open question answered negatively:** [N_m=O(m/log m), no positive linear lower bound](../../Combinatorial-Games/Riis-Common-Length-Sublinear-Thresholds-2121/README.md). Exact fourth-order comparison and nested-border cyclic clusters; verified all-large-m quantifier, not a free-length or finite-N7 result.
+
+**Reversible f-critical set parameter complexity:** [Matching quadratic FPT exponent under ETH and no polynomial compression](../../Graph-Algorithms/Reversible-f-Critical-Set-Kernel-and-Quadratic-ETH-2120/README.md). 2^{O(k²)} deterministic upper, no 2^{o(k²)} under ETH, compression conditional on NP not in coNP/poly, exact source kernel question answered.
 
 **Discrete tomography weighted spark:** [Exact minimum support 24 for eight lattice directions](../../Discrete-Tomography/Eight-Direction-Weighted-Spark-24-2106/README.md), arbitrary real or complex weights, not just equal-cardinality sets; planar sharpness.
 
@@ -203,6 +207,7 @@ These are selected for complete answers to named questions and breadth of indepe
 38. [All-tree degree-local stability and normalized Minkowski obstruction](../../Random-Completion/degree-local-and-Minkowski-obstruction-1530/README.md), independent finite local result, not additive counterexample.
 
 Additional audited results will be added in subsequent batches.
+
 
 
 

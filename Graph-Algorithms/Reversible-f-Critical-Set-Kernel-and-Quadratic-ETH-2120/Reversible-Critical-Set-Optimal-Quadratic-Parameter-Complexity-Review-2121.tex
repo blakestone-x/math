@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Quadratic-exponential parameter complexity and kernel lower bounds for reversible critical sets}
+\author{Blake Stone}
+\date{December 22, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Marcilon and da Costa Silva established fixed-parameter tractability
+of reversible \(f\)-Critical Set in the solution budget \(k\), with
+dependence \(k^{O(k^3)}\), and asked whether a polynomial kernel exists.
+We give a deterministic \(2^{O(k^2)}|I|^{O(1)}\)-time algorithm, and
+prove that deterministic running time \(2^{o(k^2)}|I|^{O(1)}\) is impossible under the Exponential
+Time Hypothesis. We also rule out polynomial compression unless
+\(\mathsf{NP}\subseteq\mathsf{coNP}/\mathsf{poly}\).
+Both lower bounds hold even on connected bipartite graphs with every
+threshold at most its vertex degree. The compression lower bound
+continues to hold with a supplied vertex cover and path decomposition
+whose sizes are linear in \(k\).
+\end{abstract}
+
+\section{Problem and results}
+Let \(G=(V,E)\) be a simple finite graph with threshold function
+\(1\le f(v)\le d(v)+1\), where \(d(v)=|N(v)|\).
+Every vertex initially has state zero or one; at each synchronous
+step it flips exactly when at least \(f(v)\) neighbors have the opposite
+state. A set \(S\subseteq V\) is critical when starting exactly \(S\)
+in state one gives the all-one state by time one and thereafter.
+All-one is stationary since thresholds are positive.
+The input is \((G,f,k)\) and the question is whether a critical set
+of size at most \(k\) exists. This is the reversible \(f\)-Critical Set
+problem of~\cite{MCS}.
+Put
+\[
+ g(v)=d(v)-f(v)+1.
+\]
+Directly from the rule, criticality is equivalent to
+\begin{equation}\label{criterion}
+ |N(v)\cap S|\ge
+ \begin{cases}g(v),&v\in S,\\f(v),&v\notin S.\end{cases}
+\end{equation}
+Our arguments use this one-step condition, not eventual convergence
+over an unrestricted number of steps.
+
+\begin{theorem}\label{main}
+Reversible \(f\)-Critical Set has a deterministic algorithm with
+running time \(2^{O(k^2)}|I|^{O(1)}\), where \(|I|\) is the input size.
+Unless ETH fails, it has no deterministic algorithm with running time
+\(2^{o(k^2)}|I|^{O(1)}\), even on connected bipartite graphs with
+\(1\le f(v)\le d(v)\).
+Unless \(\mathsf{NP}\subseteq\mathsf{coNP}/\mathsf{poly}\), it has no
+polynomial compression parameterized by \(k\), even on such graphs
+supplied with a vertex cover of size \(O(k)\) and a path
+decomposition of width \(O(k)\).
+\end{theorem}
+
+The deterministic upper improves the \(O(nk^{\Theta(k^3)})\)
+bound reported in~\cite[Theorem 18]{MCS}; the corresponding
+quadratic-exponent lower and polynomial-kernel conclusion answer
+the challenges in its Section 5.
+
+\section{The algorithm}
+The cases \(k=0\) or \(k\ge |V|\) are immediate from
+\eqref{criterion}, so assume \(1\le k<|V|\).
+Define forced and optional vertices
+\[
+ A=\{v:f(v)>k\},\qquad B=\{v\notin A:g(v)\le k-1\}.
+\]
+Every solution of size at most \(k\) contains \(A\): otherwise a
+vertex in \(A\) has fewer than its required number of selected
+neighbors. If \(|A|>k\), or some \(v\in A\) has \(g(v)>k-1\),
+reject. Every feasible solution has the form \(A\cup T\) for
+\(T\subseteq B\). Indeed a selected vertex has at most \(k-1\)
+selected neighbors. Every optional vertex satisfies
+\[
+ d(v)=f(v)+g(v)-1\le2k-2.
+\]
+
+\subsection{A small core of unsatisfied vertices}
+Let \(Q\) be the set of vertices failing \eqref{criterion} with
+baseline \(S=A\):
+\[
+ Q=\{v\in A: |N(v)\cap A|<g(v)\}
+ \cup \{v\notin A: |N(v)\cap A|<f(v)\}.
+\]
+If \(A\cup T\) is feasible, each \(q\in Q\setminus T\)
+must have a neighbor in \(T\), because its membership status
+is unchanged. Thus
+\[
+ |Q|\le |T|+\sum_{v\in T}d(v)\le k+2k^2 .
+\]
+Reject if this fails. Enumerate \(R\subseteq Q\cap B\) with
+\(|A|+|R|\le k\), specifying the selected optional vertices
+inside \(Q\). There are \(2^{O(k^2)}\) branches.
+Write \(S_0=A\cup R\). Each core vertex has now fixed membership
+and a residual requirement
+\[
+ b_q=\max(0,t_q-|N(q)\cap S_0|),\qquad
+ t_q=\begin{cases}g(q),&q\in S_0,\\f(q),&q\notin S_0.\end{cases}
+\]
+The remaining selected vertices \(T'\) must be in \(B\setminus Q\).
+They have at most \(2k^2\) incident edges in total, so reject
+this branch if \(\sum_{q\in Q}b_q>2k^2\).
+All vertices outside \(Q\) whose membership does not change
+from \(A\) were already satisfied and remain so, since selected
+neighbor counts cannot decrease.
+
+\subsection{Deterministic separation}
+Color \(B\setminus Q\) red and blue. For any feasible completion
+\(T'\), we want a coloring in which \(T'\) is red while
+\((N(T')\setminus T')\cap(B\setminus Q)\) is blue. This prescribes
+at most \(k+2k^2\) colors by the degree bound.
+A standard deterministic universal family of binary colorings
+on an \(N\)-element ground set realizes every pattern on any
+\(L\) prescribed elements with size \(2^L L^{O(\log L)}\log N\)
+and construction time \(2^{O(L)}N^{O(1)}\)~\cite{NSS}.
+Take \(N=|B\setminus Q|\), \(L=\min(N,k+2k^2)\); smaller
+prescriptions may be extended to \(L\) elements arbitrarily.
+For an empty ground set use the empty coloring; for a one-element ground set enumerate both colors directly.
+We enumerate this family in \(2^{O(k^2)}|I|^{O(1)}\) time.
+
+In a separating coloring, \(T'\) is a union of connected
+components of the graph induced by red vertices. Different
+red components have no edges between them.
+For a fixed coloring, call a red component \(P\) eligible if
+\[
+ |P|\le k-|S_0|,\qquad
+ |N(v)\cap(S_0\cup P)|\ge g(v)\quad(v\in P).
+\]
+These local inside conditions do not depend on which other
+red components are selected. For each eligible component
+compute its contribution \(c_P(q)=|N(q)\cap P|\) to each
+core vertex \(q\in Q\).
+
+\subsection{Capped knapsack and correctness}
+Use a zero--one dynamic program over eligible components.
+A state records the number of selected vertices so far
+(up to \(k-|S_0|\)) and coverage coordinates \(x_q\) with
+\(0\le x_q\le b_q\). Initially all coordinates and the count
+are zero. When processing \(P\), skip it or add \(|P|\)
+to the count and update
+\[
+ x_q\longleftarrow\min(b_q,x_q+c_P(q)).
+\]
+Accept if the saturated vector \((b_q)_{q\in Q}\) is reached
+within the budget. Number of states is at most
+\[
+ (k+1)\prod_{q\in Q}(b_q+1)
+ \le (k+1)2^{\sum_{q\in Q}b_q}
+ \le(k+1)2^{2k^2},
+\]
+using \(b+1\le2^b\) for every nonnegative integer \(b\).
+
+If the program accepts, the selected components and \(S_0\)
+make every core requirement hold. Every newly selected
+vertex outside the core lies in an eligible component and
+meets its inside condition. All remaining vertices outside
+the core retain baseline membership and were already valid.
+Thus \eqref{criterion} holds globally.
+Conversely, given any feasible \(S\), choose the enumerated
+\(R=(S\setminus A)\cap Q\). Its true remaining vertices
+\(T'=S\setminus S_0\) give the required residual demand bound.
+A universal coloring separates \(T'\) from its outside
+neighbors, so \(T'\) is a union of full red components.
+Each such component is eligible: its vertices see no selected
+vertex outside \(S_0\) and their own component. The dynamic
+program can select precisely these components, hence accepts.
+
+There are at most \(|V|\) components per coloring, polynomial-time
+local and contribution computations, and \(2^{O(k^2)}\) states,
+branches, and colorings up to polynomial factors. This proves
+the claimed deterministic running time.
+
+\section{A direct Set Cover transformation}
+We use a single construction for both lower bounds. Given a
+nonempty universe \(U\), a family \(\mathcal F\) of nonempty
+subsets with union \(U\), and a positive cover budget \(\ell\),
+let \(d=\max_{F\in\mathcal F}|F|\) and \(a=d+1\).
+Set \(K=a+\ell\). Pad the indexed family with copies of one
+member until it has \(M>K\) members, which does not change the
+minimum cover size. Create \(a\) pool vertices \(A\), an element
+vertex \(y_e\) for each \(e\in U\), and a set vertex \(x_F\)
+for each indexed \(F\). Join every set vertex to all pool
+vertices and to its elements; there are no other edges.
+Define thresholds
+\[
+ f(v)=M \ (v\in A),\qquad
+ f(x_F)=a,\qquad f(y_e)=1 .
+\]
+The pool degree is \(M\), set degree is \(a+|F|\), and element
+degree is positive, so all thresholds are between one and
+their degree. The graph is connected and bipartite, with
+parts consisting of the set vertices and the pool plus element
+vertices.
+
+\begin{lemma}\label{cover}
+The Set Cover instance has a cover of size at most \(\ell\)
+if and only if the constructed graph has a critical set of
+size at most \(K\).
+\end{lemma}
+\begin{proof}
+Given a cover, select all pool vertices and its set vertices.
+There is at least one selected set since \(U\ne\varnothing\);
+every pool vertex has fewer than \(M\) outside neighbors and
+stays one. Each unchosen set sees all \(a\) pool vertices
+and activates, while a chosen set has at most \(|F|\le a-1\)
+outside neighbors and stays one. Every element sees a selected
+covering set and activates. This satisfies \eqref{criterion}.
+
+Conversely, a critical set \(S\) with \(|S|\le K\) must contain
+the entire pool: an unchosen pool vertex needs \(M>K\)
+selected neighbors. At most \(\ell\) other vertices are chosen.
+Each element vertex, if unchosen, sees some chosen set because
+its threshold is one. If chosen it has no outside neighbor,
+again because its threshold is one, and it has positive
+degree. Thus the chosen set vertices cover every element,
+using at most \(\ell\) sets. Removing any duplicate choices
+preserves this cover.
+\end{proof}
+The construction has polynomial size in the explicit set family
+and the input universe and budget, for the parameter ranges
+used below.
+
+\section{ETH-tight lower bound}
+Assume ETH. Bounded-occurrence \(3\)-SAT has no deterministic
+\(2^{o(N)}N^{O(1)}\)-time algorithm, where \(N\) is the number
+of variables. For completeness, the sparsification lemma
+of~\cite{IPZ} reduces the general ETH question to \(3\)-CNF
+with linearly many clauses. Replace each variable of \(t\)
+literal occurrences by \(t\) clones, one per occurrence, and
+impose equality of consecutive clones by the two clauses
+\((\neg x_i\lor x_{i+1})\), \((x_i\lor\neg x_{i+1})\).
+The number of variables and clauses remains linear in the
+sparse input; each clone occurs at most five times. This
+preserves satisfiability. Thus it suffices to take formulas
+with clauses of length at most three and at most five
+occurrences per variable. Empty clauses and empty formulas
+are decided directly.
+
+Given such a formula, let \(h=\lceil\sqrt N\rceil\) and
+partition the variables into \(\ell=\lceil N/h\rceil\le h\)
+nonempty blocks of at most \(h\) variables. Create a Set Cover
+universe with one element for every clause and one marker
+for each block. Every assignment of a single block produces
+one set containing its own marker and the clauses with a
+literal in that block made true by the assignment.
+Every set has size at most \(5h+1\), charging a covered clause
+to an occurrence in its block. At most \(h2^h\) sets are
+generated in \(2^{O(\sqrt N)}N^{O(1)}\) time.
+Every universe element belongs to some set, as each clause
+is nonempty. Use cover budget \(\ell\). A cover of that size
+must choose one assignment for each block, as each set
+contains precisely its own marker. Their assignments concatenate
+to a satisfying assignment exactly when all clauses are
+covered. The converse follows by restricting a satisfying
+assignment to each block.
+
+Apply Lemma~\ref{cover}: its crucial parameter is the maximum
+\emph{set size}, not the universe size. Thus
+\[
+ K=(d+1)+\ell\le6h+2=O(\sqrt N).
+\]
+The graph has encoding size \(2^{O(\sqrt N)}N^{O(1)}\).
+A hypothetical deterministic \(2^{o(K^2)}|I|^{O(1)}\)-time critical-set
+algorithm solves the bounded-occurrence formula in
+\(2^{o(N)}N^{O(1)}\) time, contradicting ETH.
+The construction already has all the graph and threshold
+restrictions of Theorem~\ref{main}. This proves tightness
+of the quadratic parameter exponent, not a precise exponential
+base.
+
+\section{Compression lower bound}
+Small Universe Set Cover, parameterized by \(u=|U|\),
+has no polynomial compression unless
+\(\mathsf{NP}\subseteq\mathsf{coNP}/\mathsf{poly}\).
+The lower bound is due to Dom, Lokshtanov and Saurabh~\cite{DLS};
+we use its compression form~\cite[Theorem 19.7]{FLSZ},
+also explicitly used in~\cite[Corollary 1.2]{Kundu}.
+We may assume \(u\ge1\), each element covered by the family,
+and \(1\le\ell\le u\), after deciding the trivial cases
+directly. Fixed connected bipartite YES and NO instances
+for our target are a single edge with both thresholds one,
+with budgets two and one respectively.
+
+Use Lemma~\ref{cover}, with \(a=d+1\le u+1\) and
+\(K\le2u+1\). Padding adds only \(O(u)\) members, so this
+is a polynomial parameter transformation.
+The constructed graph has a supplied vertex cover
+\(A\cup Y\) of size \(a+u\le2u+1\).
+The bags \(A\cup Y\cup\{x_F\}\), one for each indexed set
+in any path order, form a path decomposition of width
+at most \(2u+1\): all edges are present in a bag,
+every core vertex occurs in all bags, and each set vertex
+occurs in its unique bag.
+
+If a polynomial compression existed for critical sets with
+parameter \(K\), even under these restrictions, composing
+it with this transformation would give a polynomial compression
+for Small Universe Set Cover in \(u\), a contradiction under
+the cited assumption. A polynomial kernel is a particular
+compression. The same argument applies to the combined
+parameter \(K+\operatorname{vc}(G)+\operatorname{pw}(G)+
+\operatorname{tw}(G)\), as these structural quantities are
+\(O(u)\) on the output. For clarity, the ETH reduction above
+does not bound the vertex-cover or pathwidth parameters by
+\(O(K)\).
+
+Small Universe Set Cover is additionally \(\mathsf{WK}[1]\)-hard
+under polynomial parameter transformations~\cite{Hermelin,Kundu}.
+Our reduction therefore proves the same hardness for these
+restricted critical sets. A polynomial Turing kernel would
+give a polynomial Turing kernel for every problem in
+\(\mathsf{WK}[1]\). This is a conditional consequence, not
+an unconditional exclusion of such kernels.
+
+\section*{Scope and provenance}
+The original model, positive FPT result, and explicit open
+kernel question are due to Marcilon and da Costa Silva.
+Our contributions are the small-core universal-coloring
+algorithm with capped-demand dynamic programming, the
+quadratic-exponent ETH lower through bounded-size sets,
+and the linear-parameter compression lower through
+Small Universe Set Cover. All lower-bound assumptions are
+stated separately. Targeted literature searches on
+December 22, 2026 found no directly matching results;
+external priority and peer review remain provisional.
+No claim is made for unrestricted-time conversion sets,
+planar instances, or a polynomial kernel lower bound with
+maximum threshold added to the parameter.
+
+\begin{thebibliography}{9}
+\bibitem{MCS} T.~Marcilon and M.~I.~da Costa Silva,
+Parameterized complexity of the \(f\)-Critical Set problem,
+Discrete Applied Mathematics 388 (2026), 222--236.
+\url{https://doi.org/10.1016/j.dam.2026.03.040}.
+\url{https://arxiv.org/abs/2511.11546}.
+\bibitem{NSS} M.~Naor, L.~J.~Schulman and A.~Srinivasan,
+Splitters and near-optimal derandomization,
+Proceedings of the 36th IEEE Symposium on Foundations of
+Computer Science (FOCS), 1995.
+\bibitem{IPZ} R.~Impagliazzo, R.~Paturi and F.~Zane,
+Which problems have strongly exponential complexity?,
+Journal of Computer and System Sciences 63 (2001), 512--530.
+\url{https://doi.org/10.1006/jcss.2001.1774}.
+\bibitem{DLS} M.~Dom, D.~Lokshtanov and S.~Saurabh,
+Kernelization lower bounds through colors and IDs,
+ACM Transactions on Algorithms 11(2), Article 13 (2014).
+\url{https://doi.org/10.1145/2650261}.
+\bibitem{FLSZ} F.~V.~Fomin, D.~Lokshtanov, S.~Saurabh and M.~Zehavi,
+Kernelization: Theory of Parameterized Preprocessing,
+Cambridge University Press, 2019.
+\bibitem{Hermelin} D.~Hermelin, S.~Kratsch, K.~Soltys,
+M.~Wahlstr\"om and X.~Wu,
+A completeness theory for polynomial (Turing) kernelization,
+Algorithmica, 2015.
+\bibitem{Kundu} M.~Kundu, D.~Lokshtanov, F.~Panolan,
+M.~S.~Ramanujan, S.~Saurabh and M.~Zehavi,
+Directed Feedback Vertex Set has No Polynomial Kernel,
+arXiv:2612.15451v1 (2026).
+\url{https://arxiv.org/abs/2612.15451}.
+\end{thebibliography}
+\end{document}
