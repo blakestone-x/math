@@ -6,18 +6,26 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Priority reading guide
 
+**New high-reach results to review:** [Exact eight-direction tomography minimum n(2,8)=12](../../Discrete-Tomography/Alpers-Gritzmann-Eight-Directions-Minimum-12-2104/README.md) and [sharp simplex partial-cover curve / Euler-constant full density lower](../../Convex-Geometry/Simplex-covering-Euler-constant-sharp-partial-cover-2103/README.md).
+
 These are selected for complete answers to named questions and breadth of independently audited results, not an externally established significance ranking. The detailed release list below preserves the exact scope and earlier steps.
 
 1. [Werman Problems 9–11: random geometric covering laws](../../Random-Geometry/Werman-full-spanned-flat-Gumbel-Problems-9-11-2017/README.md). Same Gumbel law for independent and dependent spanning flats and sharp logarithmic error over the class.
 2. [Tien/Yang random toric surfaces: all-norm index laws and exact classification](../../Algebraic-Geometry/Tien-random-toric-index-law-convex-balance-complete-2033/README.md), with [sparse/dense thresholds](../../Algebraic-Geometry/Toric-sparse-dense-index-thresholds-2037/README.md), [simultaneous scaled law](../../Algebraic-Geometry/Toric-simultaneous-sparse-scaled-law-2041/README.md) and [exact second-moment transition](../../Algebraic-Geometry/Toric-sparse-second-moment-transition-2047/README.md).
 3. [General rank-BBM microscopic minimum and stationary selection](../../science/computational-time/manuscripts/General-Rank-BBM-Ratio-Monotone-Hazard-Integral-Stationary-2047/README.md). Necessary-and-sufficient hazard-integral criterion, with sharp logarithmic failure examples and exact stationary extensions under stated assumptions.
 4. [ZWW exact finite random completion for all equal-depth-two trees](../../Random-Completion/equal-depth-two-full-finite-theorem-2054/README.md). Complete infinite family, exact coverage certificate, not unrestricted all-tree.
-5. [Riis regular cyclic tournament construction](../../Combinatorial-Games/Riis-Regular-Cyclic-Tournaments-2059/README.md). Solves the regular-five challenge and generalizes to all odd cyclic tournaments.
+5. [Riis two exact race questions](../../Combinatorial-Games/Riis-Regular-Five-and-Minimum-Five-Cycle-2106/README.md). Regular-five/all odd cyclic tournaments, explicit finite witness, and minimum five-cycle length 11.
 6. [Minimum order of a Graffiti.pc 302 counterexample](../../graffiti-pc-302/minimum-order/README.md): every smaller graph satisfies the inequality, and the known 18-vertex witness is minimal; witness credited to its original author.
 7. [Kim Problem 3: exact exponent four](../../Kim-Goodman/optimal-density-exponent-1332/README.md).
 8. [Symmetric matrix Mahler closure](../../Convex-Geometry/Matrix-Inertia-Mahler-Unconditional-Block-Composition-2036/README.md) and [nonsymmetric determinant closure](../../Convex-Geometry/Nonsymmetric-Inertia-Mahler-Block-Composition-2042/README.md): substantial verified families, not full conjectures.
 
 ## Highest reach
+
+**Discrete tomography: exact eight-direction minimum:** [n(2,8)=12](../../Discrete-Tomography/Alpers-Gritzmann-Eight-Directions-Minimum-12-2104/README.md), all choices of eight integer directions distinguish any two sets of ≤11 points; known 12+12 witness credited to Ghiglione. Exact finite modular certificate, not general rank/all directions count.
+
+**Riis two race questions:** [Finite regular-five and all odd cyclic tournaments, plus exact free-length five-cycle minimum 11](../../Combinatorial-Games/Riis-Regular-Five-and-Minimum-Five-Cycle-2106/README.md), two independent exact certificate checks. Arbitrary tournament question remains open.
+
+**Simplex covering: Euler-constant lower:** [Sharp asymptotic partial coverage 1−exp(−a) and θ_T≥(e^(-γ)−o(1))n](../../Convex-Geometry/Simplex-covering-Euler-constant-sharp-partial-cover-2103/README.md), improves the recent coefficient 1/e by over half; explicit finite lower bound, upper order gap open.
 
 **Complete finite equal-depth-two tree family:** [Exact ZWW conjectured gain for every J,l](../../Random-Completion/equal-depth-two-full-finite-theorem-2054/README.md), strict normalized endpoint and equality; final 28 cases exact certified, all local replay matches. The unrestricted finite all-tree conjecture remains open.
 
@@ -187,6 +195,7 @@ These are selected for complete answers to named questions and breadth of indepe
 38. [All-tree degree-local stability and normalized Minkowski obstruction](../../Random-Completion/degree-local-and-Minkowski-obstruction-1530/README.md), independent finite local result, not additive counterexample.
 
 Additional audited results will be added in subsequent batches.
+
 
 
 
