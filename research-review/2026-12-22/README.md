@@ -6,11 +6,13 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**Three random covering problems:** [Werman Problems 9–11: Gumbel laws for independent and dependent spanned flats, and rate sharpness](../../Random-Geometry/Werman-full-spanned-flat-Gumbel-Problems-9-11-2017/README.md). All original dimensions, convex bodies and continuous densities for the limiting law, with exact implicit centering; explicit loglog order for Lipschitz densities. Independent and dependent models have the same law, including the clump regime. Sharpness over the class is proved using the uniform ball. Multiple internal audits; external review pending.
+
 **Arbitrary complete multipartite threshold:** [Complete multipartite random Cayley sum graphs](../../Random-Cayley-Sum-Graphs/growing-all-complete-multipartite-threshold-2014/README.md). Uniform over all part sizes when v=o(log n), including the sharp v/n factor for very unbalanced targets; supersedes equal-part result.
 
 **Exact rational sphere connectivity refinement:** [Five-dimensional rational unit sphere: component equivalence, exact counts and sharp dyadic metric growth](../../Rational-Geometry/rational-sphere-d5-exact-components-metric-2014/README.md). Exact all edge distances in the stated range; extends Yang–Lei–Dai's known connectivity classification.
 
-**Independent random flat covering:** [Werman Problem 9 leading order and exact profile-dependent centering](../../Random-Geometry/Werman-independent-flat-covering-first-order-and-ball-loglog-2005/README.md). Leading-order answer for independent spanned flats; bounded fluctuation centering for Lipschitz densities, including a third logarithmic scale in the uniform square. Limiting law and dependent flats not claimed in this release.
+**Independent random flat covering:** [Werman Problem 9 leading order and exact profile-dependent centering](../../Random-Geometry/Werman-independent-flat-covering-first-order-and-ball-loglog-2005/README.md). Leading-order answer for independent spanned flats; bounded fluctuation centering for Lipschitz densities, including a third logarithmic scale in the uniform square. Superseded for the limiting law and dependent model by the unified Problems 9–11 result above.
 
 **Rank-BBM strong stationary selection:** [Regularly varying atom-free killing: minimal-wave stationary convergence](../../science/computational-time/manuscripts/General-Rank-BBM-Regularly-Varying-Strong-Selection-1956/README.md). Expected Wasserstein-1 under the stated positive-tip and edge regularity assumptions; includes slowly varying index zero and pushed waves. Not zero-tip or growing suppressed rank.
 
@@ -120,5 +122,6 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 38. [All-tree degree-local stability and normalized Minkowski obstruction](../../Random-Completion/degree-local-and-Minkowski-obstruction-1530/README.md), independent finite local result, not additive counterexample.
 
 Additional audited results will be added in subsequent batches.
+
 
 
