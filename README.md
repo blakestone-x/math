@@ -16,6 +16,8 @@ The following order ranks mathematical reach and completeness, not recency or th
 
 ### Detailed research ledger (22 December 2026)
 
+**[Resolved complexity of recognizing (k,d)-special graphs in liminal burning](Graph-Burning/liminal-special-recognition-complexity-dichotomy-4474/theorem.md).** Answers the explicit Bonato–Marbach–Marcoux–Mishura §3.1 open question: fixed k≥3 NP-complete up to d=2k−3, polynomial from d=2k−2; k≤2 polynomial throughout. Hardness persists for connected bipartite graphs when d≥2. Exact forcing trees and spanning-tree construction; independent internal audit passed.
+
 
 **[Finite graph diameter for every fixed-distance component of the rational three-sphere](Rational-Unit-Sphere-Connectivity/dimension-four-finite-diameter-4469/theorem.md).** A fixed auxiliary quaternion trace shell has bounded generation on a simultaneous real/dyadic identity neighborhood, using unconditional Green–Tao–Ziegler prime linear forms and local-global quadratic norms. Compactness and Margulis–Platonov then give a uniform finite diameter for each q. No numerical sharp value claimed. Independent internal audit passed.
 
