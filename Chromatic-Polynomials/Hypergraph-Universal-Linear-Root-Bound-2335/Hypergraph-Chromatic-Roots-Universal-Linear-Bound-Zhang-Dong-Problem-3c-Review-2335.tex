@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A Universal Linear Bound for Hypergraph Chromatic Roots}
+\author{Blake Stone\\\small Internal research review draft}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every weak chromatic polynomial of a loopless hypergraph on \(n\) vertices has all its complex roots in the open disk of radius \(20n/3\), with no bound required on edge sizes, degree, or number of edges. In particular this gives a linear-order negative-real zero-free interval for Zhang--Dong Problem 3(c); their earlier single-anchor clique construction shows that this order in \(n\) is best possible. The proof combines the standard component/partition expansion with a signed Stirling-number bound and a short ratio induction.
+\end{abstract}
+\section{Statements}
+Let \(H=(V,E)\) be any finite hypergraph in which every edge has size at least two, with \(n=|V|\ge1\). Denote its chromatic polynomial counting colorings with no monochromatic edge by \(P_H(x)\).
+\begin{theorem}\label{main}
+For all complex \(z\) with \(|z|\ge20n/3\), one has \(P_H(z)\ne0\).
+\end{theorem}
+This is a bound in terms of order, not a bound in terms of maximum vertex degree. It applies to arbitrary nonuniform as well as uniform hypergraphs.
+
+Zhang and Dong \cite[Section 6, Problem 3(c)]{ZD} ask for a function of \(n\) giving a negative-real zero-free ray for all connected hypergraphs of order \(n\). Theorem \ref{main} supplies the ray \((-\infty,-20n/3]\); its linear order is optimal. Indeed, their own construction attaches a common new vertex to every edge of \(K_{n-1}\). The resulting connected \(3\)-uniform hypergraph has polynomial
+\[
+ x(x-1)^{n-1}\left(1+\frac{n-1}{x-1}\right)
+ =x(x-1)^{n-2}(x+n-2)
+\]
+for \(n\ge3\), so a negative root of magnitude \(n-2\). This lower bound is prior art, not a new example. In particular the maximum possible magnitude of a negative real root over connected loopless hypergraphs of order \(n\) is between \(n-2\) and \(20n/3\), so is of order \(n\); the optimal leading constant is not determined.
+
+\section{Bounds on one-component weights}
+Write \(H[S]\) for the hypergraph induced by \(S\subseteq V\), whose edges are those fully contained in \(S\). For nonempty \(S\), let \(w(S)=[x]P_{H[S]}(x)\) be the linear coefficient of its chromatic polynomial. In particular \(w(\{v\})=1\).
+
+The standard inclusion--exclusion formula
+\[
+ P_{H[S]}(x)=\sum_{F\subseteq E(H[S])}(-1)^{|F|}x^{c(S,F)}
+\]
+counts monochromatic edges, with \(c(S,F)\) the number of components (including isolated vertices). Hence \(w(S)\) is exactly the alternating sum over those spanning edge subsets with a single component. Alternatively \(P_{H[S]}(x)=\sum_{\pi\ {\rm valid}}(x)_{|\pi|}\), where \(\pi\) is a partition into blocks containing no edge, and \((x)_j=x(x-1)\cdots(x-j+1)\). Both expansions are standard; in particular the same component expansion and exponential-type method are used by Fadnavis \cite{Fad}, extending the Csikv\'ari--Frenkel framework.
+
+Let
+\[
+ b_s=\sum_{j=1}^s \left\{\begin{matrix}s\\j\end{matrix}\right\}(j-1)!,
+\]
+where the braces are Stirling numbers of the second kind. For \(s\ge2\) the signed sum over \emph{all} partitions of \(s\) elements is zero:
+\[
+ \sum_{j=1}^s(-1)^{j-1}
+ \left\{\begin{matrix}s\\j\end{matrix}\right\}(j-1)!
+ =[x]x^s=0.
+\]
+Thus the positive-sign and negative-sign total weights over all partitions are both \(b_s/2\). Since the valid partitions are a subset of all partitions and the linear coefficient of \((x)_j\) is \((-1)^{j-1}(j-1)!\), their signed sum lies in \([-b_s/2,b_s/2]\). Consequently
+\begin{equation}\label{weight}
+ |w(S)|\le b_{|S|}/2\qquad (|S|\ge2).
+\end{equation}
+
+The exponential generating function of these bounds is
+\[
+ \sum_{s\ge1} b_s\frac{u^s}{s!}
+ =\sum_{j\ge1}\frac{(e^u-1)^j}{j}
+ =-\log(2-e^u),
+ \qquad 0\le u<\log2 .
+\]
+The first equality follows from the usual labeled set-partition expansion \((e^u-1)^j/j!\); the series converge absolutely on the displayed nonnegative real interval. Differentiating and omitting its \(s=1\) term \(b_1=1\) yields
+\begin{equation}\label{series}
+ \frac12\sum_{s\ge2}b_s\frac{u^{s-1}}{(s-1)!}
+ =\frac{e^u-1}{2-e^u}.
+\end{equation}
+
+\section{Nonvanishing by induced-subset ratios}
+Fix a nonzero \(z\in\mathbb C\), and set \(Z(U)=z^{-|U|}P_{H[U]}(z)\) for \(U\subseteq V\), with \(Z(\varnothing)=1\). Decomposing any spanning edge subset of \(H[U]\) into its connected components gives the exact polymer partition expansion
+\[
+ Z(U)=\sum_{\pi\text{ partition of }U}
+       \prod_{S\in\pi}\big(w(S)z^{1-|S|}\big).
+\]
+Indeed, each chosen edge lies entirely inside one component; for a fixed component partition the connected spanning edge subsets in its parts can be chosen independently, so their signed sums multiply. This is also a direct instance of the previously established exponential-type coefficient decomposition \cite{Fad}. Grouping the partitions by the block containing \(v\in U\) gives
+\begin{equation}\label{rec}
+ Z(U)=Z(U\setminus\{v\})+
+    \sum_{\substack{S\subseteq U,\ v\in S\\ |S|\ge2}}
+ w(S)z^{1-|S|}Z(U\setminus S).
+\end{equation}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Set \(\eta=2/5\), and suppose \(|z|\ge20n/3\). We prove by induction on \(|U|\) that \(Z(U)\ne0\), and for every \(v\in U\),
+\[
+ \left|\frac{Z(U)}{Z(U\setminus\{v\})}-1\right|\le\eta .
+\tag{2}
+\]
+The empty-set nonvanishing is immediate; for a singleton the ratio is one. Assume the claims for all smaller subsets. For any term of \eqref{rec} with \(|S|=s\ge2\), the quotient
+\(\left|Z(U\setminus S)/Z(U\setminus\{v\})\right|\)
+is bounded by \((1-\eta)^{-(s-1)}\): delete the \(s-1\) other vertices of \(S\), one at a time, and use the inverses of the smaller-set induction ratios, whose absolute values are at least \(1-\eta>0\) before inversion. Dividing \eqref{rec} by the nonzero \(Z(U\setminus\{v\})\), taking absolute values and using \eqref{weight}, we obtain
+\begin{align*}
+ \left|\frac{Z(U)}{Z(U\setminus\{v\})}-1\right|
+ &\le\sum_{s=2}^{|U|}\binom{|U|-1}{s-1}\frac{b_s}{2}
+                  \big((1-\eta)|z|\big)^{-(s-1)}\\
+ &\le \frac12\sum_{s\ge2}b_s\frac{u^{s-1}}{(s-1)!}
+ =\frac{e^u-1}{2-e^u},\qquad
+ u=\frac{n}{(1-\eta)|z|}.
+\end{align*}
+Here the binomial coefficient is at most \(n^{s-1}/(s-1)!\) and \eqref{series} applies since \(u\le1/4<\log2\).
+
+In fact \(e^{1/4}<9/7\). One elementary verification is that \(\log x>2(x-1)/(x+1)\) for \(x>1\), by differentiating the difference and using equality at one; for \(x=9/7\) the latter fraction is \(1/4\). Therefore
+\[
+ \frac{e^u-1}{2-e^u}
+ <\frac{9/7-1}{2-9/7}=\frac25=\eta.
+\]
+This proves (2), uniformly in the distinguished vertex, and the ratio lies in the open disk of radius \(\eta<1\) about one. Thus it is nonzero, so \(Z(U)\ne0\). The induction proves \(Z(V)\ne0\), equivalently \(P_H(z)\ne0\).
+\end{proof}
+
+\paragraph{Scope and prior art.}
+Fadnavis \cite[Theorem 1.1]{Fad} proved a modulus bound \(8et\Delta\) for \(t\)-uniform hypergraphs of maximum vertex degree \(\Delta\), using bounded exponential-type polynomial machinery. This can be much larger than a linear order bound for dense uniform hypergraphs, and does not give the present uniformity-independent estimate directly as stated. Our proof uses the same standard partition expansion and a direct hard-core polymer ratio induction; the new ingredient here is the simple half-signed ordered-partition bound \eqref{weight} together with its exact generating function. A targeted primary-literature search on December 22, 2026 located the Fadnavis result and the authors' negative-root problem but no matching explicit uniformity-independent linear radius bound. It may be implicit in general exponential-type machinery, so priority is provisional and no new general zero-free method is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{ZD} R. Zhang and F. Dong, Properties of chromatic polynomials of hypergraphs not held for chromatic polynomials of graphs, \href{https://arxiv.org/pdf/1611.04245v3}{arXiv:1611.04245v3} (2017), Theorem 1 and Section 6, Problem 3(c).
+\bibitem{Fad} S. Fadnavis, On the roots of hypergraph chromatic polynomials, \href{https://arxiv.org/abs/1509.05950}{arXiv:1509.05950}, Theorems 1.1, 3.3 and 3.6.
+\end{thebibliography}
+\end{document}
+
