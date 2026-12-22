@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Exact game outcomes and efficient move bounds for doubling}
+\author{Blake Stone\\\small Research manuscript for independent review}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We settle the equal-goal two-player question of Sch\"urenberg and Freudenberg under their stated move rules and the natural draw convention: the next player wins exactly from a one-move predecessor of the goal, and all other nonterminal states draw under optimal play. We also establish exact worst-case shortest length for every reachable equal-target regime and exact per-instance shortest length at total at most twice the field count. Finally we give polynomial-size succinct move certificates for arbitrary reachable labeled targets and improve the elementary-move bounds in several regimes, without claiming a general polylogarithmic elementary-move bound.
+\end{abstract}
+
+\section{Two-player outcomes}
+The doubling game has positive initial counts and a move replaces \(a\ge b\ge1\) by \(a-b,2b\). Sch\"urenberg and Freudenberg~\cite[\S6]{sf} ask which player wins in the two-player equal-goal version. Their Definition 1.1 explicitly permits equality \(a=b\); a zero may therefore be created and cannot be restored. The educational rules cited in their Section 1.5~\cite{edu} state that players alternate and whoever produces equality wins. We make the draw convention explicit: if neither player ever achieves equality (including when a zero permanently prevents equality), neither wins. We do not address alternate rules forbidding emptying or treating it as an automatic loss.
+
+\begin{theorem}\label{th:game}
+Let \(k\ge3\), total \(N=kq>0\), target \((q,\ldots,q)\). If \(q\) is even, the next player wins precisely from the positive non-goal states with multiset
+\[
+ \{q/2,\,3q/2,\,\underbrace{q,\ldots,q}_{k-2}\}.
+\]
+The win occurs in one move. Every other non-goal state is a draw under optimal play. If \(q\) is odd, all non-goal states draw.
+\end{theorem}
+\begin{proof}
+A move into equality must double its receiver from \(q/2\) to \(q\), and decrease its donor from \(3q/2\) to \(q\). This is possible only for even \(q\), and the indicated multiset \(W\) is exactly the one-move winning set. If \(q\) is odd there are no such moves, so no player can ever win from a non-goal state.
+
+For even \(q\), every positive non-goal state outside \(W\) admits a move which does not lead into \(W\) or the goal, or guarantees a draw immediately. If two positive counts are equal, move between them to empty one field permanently; the positive equal target is then unreachable. Otherwise all counts are distinct. At least one count lies outside \(\{q/2,q,3q/2\}\): for \(k\ge4\) by pigeonhole, and for \(k=3\) because the three distinct values inside that set form precisely \(W\). Move between any two other fields, leaving this outside count unchanged. The successor cannot be the goal or a member of \(W\). Thus a player to move outside \(W\) can repeatedly preserve safety, and win if their opponent ever moves into \(W\). This is a nonloss strategy against arbitrary opposition. Both players have such a strategy outside \(W\), since the first player cannot win immediately there. Hence neither can force a win. A state containing a zero already has the goal permanently unreachable, so also draws.
+\end{proof}
+
+\section{Exact shortest lengths in two regimes}
+Here the single player seeks a fair tuple, with no adversary.
+
+\begin{theorem}[Equal-target worst case]\label{th:eq}
+Let \(k\ge2\), \(N=kq\), and \(q=g2^e\) with \(g\) odd and \(e\ge0\). Among all positive initial tuples from which the equal target is reachable, the maximum of the shortest number of moves is exactly \((k-1)e\).
+\end{theorem}
+\begin{proof}
+Normalize by \(g\): every reachable initial tuple is divisible by \(g\) since the odd gcd part equals that of the target. The new target equals \(2^e\) at every field, and the odd gcd part is one. Use the halving algorithm of \cite[\S3.2]{sf}: while the current target is \(2^j\ge2\), make all counts even, then divide them and the target by two in a bookkeeping reduction. Each normalized move is a legal actual move after rescaling.
+
+We sharpen the cost of each stage from \(k\) to \(k-1\). The odd count \(O\) is even. Any pair of unequal odds can be removed by one move. If all odds equal \(x\) and an even field of count \(z\ne2x\) exists, a move between these counts gives a new odd count \(|x-z|\ne x\); combining it with another odd \(x\) removes both odds, in two moves total. If all even fields equal \(2x\), the gcd has odd part \(x\), hence \(x=1\), and the total would be below \(2k\), contradiction. Thus, in the presence of an even field, eliminating a pair costs at most two moves (and leaves every field positive). If \(O\le k-1\), the cost of the stage is at most \(O\le k-1\). If \(O=k\), all counts are odd, and not all equal since odd gcd part one and total at least \(2k\). Remove one unequal odd pair in one move, then remove the remaining \(k-2\) odds in at most \(k-2\) moves, total at most \(k-1\). After \(e\) stages all normalized counts are positive summing to \(k\), hence equal one. This proves the upper bound.
+
+For the matching lower bound use initial tuple
+\[
+ (g,\ldots,g,N-(k-1)g).
+\]
+It is fairable by the algorithm. Each of the \(k-1\) fields initially holding \(g\) must reach \(g2^e\), and a field increases only when it is a receiver, doubling its count. Thus it must receive at least \(e\) times, and a move has only one receiver. At least \((k-1)e\) moves are necessary. For \(e=0\) the assertion is immediate.
+\end{proof}
+
+\begin{theorem}[Small totals, exact instance length]\label{th:small}
+For every positive initial tuple \(d\) of total \(k\le N\le2k\), its shortest fair-reaching length is exactly
+\[
+ D(d)=\sum_{i=1}^k\max(d_i-2,0).
+\]
+The worst case is \(\max(0,N-k-1)\).
+\end{theorem}
+\begin{proof}
+Any fair tuple here is positive with counts at most two, so has \(D=0\). If a receiver has count \(b\ge2\), doubling increases its contribution to \(D\) by exactly \(b\), whereas its donor loses at most \(b\); the total \(D\) cannot decrease. If a receiver has count one, \(D\) decreases by at most one. Hence any winning sequence takes at least the initial \(D\) moves. Conversely, while \(D>0\) some field has count at least three and some field one, because \(N\le2k\). Let the former pay one to the latter, reducing \(D\) by exactly one and leaving both positive. After \(D\) moves all counts are one or two, hence fair. Finally \(D=(N-k)-\#\{i:d_i\ge2\}\), so concentrating the excess \(N-k>0\) in one field attains maximum \(N-k-1\); zero excess gives length zero.
+\end{proof}
+
+\section{Succinct move certificates}
+We use the complete reachability and mixed-parity strong-component construction in the companion proof~\cite{reach}. Normalize by the initial gcd and let \(M\) denote the resulting total. An odd--even pair has odd total \(S\le M\), and doubling the labeled coordinate modulo \(S\) is a permutation. The inverse of one such move can be implemented by at most \(M\) mutual moves. We call either a forward elementary move or this inverse operation a \emph{macro-step}. An inverse can be represented by one exponent at most \(M\): if the current labeled count is \(x\), verify the resulting count by modular exponentiation. All intermediate moves in this block are legal and positive by odd pair total. Reversing a macro-step again takes one macro-step. Logs in the following estimates mean \(1+\log_2 M\).
+
+\begin{theorem}\label{th:macro}
+For \(k\ge3\), every reachable positive labeled target admits a path of \(O(k\log^2 M+\log^3 M)\) macro-steps, hence at most \(O(M[k\log^2 M+\log^3 M])\) actual moves. For arbitrary reachable nonnegative labeled targets the corresponding bounds are \(O(k^2\log^2 M+k\log^3 M)\) macros and \(O(M[k^2\log^2 M+k\log^3 M])\) actual moves. In particular a fully specified path can be certified with a polynomial number of bits in the binary input size, and verified in polynomial time via modular exponentiation. This does not assert polynomial actual move length or polynomial deterministic computation of the needed exponents.
+\end{theorem}
+\begin{proof}
+We give the accelerations to the companion construction; all macro reductions preserve positivity and the mixed odd count.
+
+With at least two even fields, begin with cup \(2u\), \(u\) odd, by inverse halving. The half-cup toggle reduction of \cite{reach} takes \(O(\log M)\) macros to produce a positive count \(z<u\): the excess \(x-u\) at each successful reduction \(x\mapsto x/2\) or \((x+u)/2\) decreases by at least a factor two, or a positive even complementary count below \(u\) appears. If \(z\) is even or \(z\le u/2\), the companion construction creates a cup with odd part at most \(u/2\). Otherwise \(z\) is odd and \(u/2<z<u\). Let the old cup \(2u\) pay \(z\), giving new cup \(2z\) and an accompanying odd count \(x=2u-z\). Pair this count with a noncup even. If the complementary even \(f\le z\) occurs, its odd part is at most \(f/2<u/2\); otherwise toggle then inverse-half with the new cup gives \(x=u\) on the first iteration, and subsequently halves the excess \(x-z\) until \(x\) becomes even. The nonzero excess cannot vanish as \(z\nmid u\). Once even, halve to \(x/2\le u/2\), producing a small count; the current cup can pay it if it is odd, or inverse halve if even. Thus \(O(\log M)\) macros halve the cup odd part. Repetition obtains cup two in \(O(\log^2 M)\) macros.
+
+When exactly one even field exists, there are at least two odd fields. A bulk measuring-cup transfer of \(Dc\) from an odd donor \(F>Dc\) to an odd receiver, using an even cup \(c\), takes \(O(\log^2(D+1))\) macros: greedily decompose \(D\) into chunks \(2^h-1\). For each chunk double the cup \(h\) times by donor payments, then inverse halve it \(h\) times into the receiver, restoring \(c\). The largest chunk exponent drops after each subtraction, except possibly one repeated last chunk, so there are \(O(\log(D+1))\) chunks of length \(O(\log(D+1))\).
+
+First inverse halve the unique even field to \(2u\), \(u\) odd. If \(u>1\) choose an odd field not divisible by \(u\) (gcd one). Bulk transfer to another odd reduces this count to its odd residue \(\rho\) modulo \(2u\), with \(\rho\ne u\). The reduction in \cite[Lemma 4.7]{sf} gives a new cup \(2v\), \(v=\min(\rho,2u-\rho)<u\): for \(\rho<u\), the old cup pays \(\rho\) to that field, leaving an accompanying odd count \(A=2u-v\); for \(\rho>u\), perform the two transfers yielding accompanying odd count \(A=4u-3v\). In both cases
+\[
+ A=v+2a(u-v),\qquad a\in\{1,2\}.
+\]
+Let \(U_0\) be the odd part at the start of a phase. If \(v\le4U_0/5\), the phase ends. Otherwise \(A<2v\), since \(u\le U_0\) and \(4(u-v)<v\). We can use the same second reduction directly, with \(\rho=A>v\), without any bulk transfer. New odd part \(w=2v-A=v-2a(u-v)>0\), with accompanying odd count \(w+4(v-w)\). While the odd part remains above \(4U_0/5\) this reasoning continues; the positive successive gap at least doubles each time, so \(O(\log M)\) simple reductions force a decrease by a factor \(4/5\). Each phase uses one bulk transfer costing \(O(\log^2 M)\) macros and \(O(\log M)\) ordinary moves. Thus cup two is obtained in \(O(\log^3 M)\) macros.
+
+With cup two, the companion local labeled-pair reduction to count one halves \(x\) or its excess \(x-1\), requiring \(O(\log M)\) macros. Setting the \(k-1\) other even fields to two and correcting parity labels therefore takes \(O(k\log M)\) macros (for a unique even cup, use a bulk pair transfer to reduce the desired label to one before swapping). Finally transfer pairs from all but one odd field to the remaining odd field in \(O(k\log^2 M)\) macros by the bulk transfer. This bounds the path to the canonical tuple, and its reverse, by \(O(k\log^2 M+\log^3 M)\).
+
+The full positive-target construction of \cite{reach} reduces odd counts in \(O(k)\) moves and, for an all-even target, records at most \(O(\log M)\) formal backward splits to a mixed predecessor (each restored by one actual forward move). This proves the positive-target bound. For targets with zeros, at most \(k\) expansions of the positive support each use a mixed-component path and one recorded split; the two-positive mixed pair stage uses at most one compressed cycle block, and valuation splits take \(O(\log M)\) moves. This gives the general bound. Every exponent and intermediate count has \(O(\log M)\) bits, and modular verification of each encoded move block is polynomial. Multiplying macro counts by the maximum block length \(M\) gives the elementary-move bounds.
+\end{proof}
+
+\section{A polylogarithmic elementary-move regime}
+For fair targets having exactly one odd field, a different acceleration avoids inverse cycles until the terminal pair. We state its scope explicitly.
+
+\begin{lemma}\label{lem:unit}
+Any positive tuple of at least three active fields, odd total at most \(M\), gcd one, can produce a unit field in \(O(\log^2 M)\) actual moves without emptying a field.
+\end{lemma}
+\begin{proof}
+We adapt the nearest-remainder method of Frei, Rossmanith and Wehner~\cite[Theorem 1]{frw} and the nonmultiple-reserve arrangement of \cite[Lemma 4.6]{sf}. If minimum \(m>1\), choose another count \(U\) not divisible by \(m\), and a third count \(V\). If \(V<U\) and \(V\) is a nonmultiple, exchange the labels; otherwise repeatedly have \(U\) pay \(V\) until \(V>U\). This takes \(O(\log M)\) moves; \(U\) remains nonmultiple (so no equality with \(V\), a multiple of \(m\)). If \(U<m\), then either \(U\le m/2\) or the old minimum pays \(U\), leaving \(m-U\le m/2\). Otherwise \(U>m\) and \(V\ge U\).
+
+Write \(U=Dm+r\), \(0<r<m\). If \(r\le m/2\), standard binary absorption by the minimum \(m\) (with reserve \(V\)) leaves donor \(U=r>0\). If \(r>m/2\), put \(Q=D+1\), \(h=\lfloor\log_2 Q\rfloor\). Double the minimum \(h\) times, using the lower \(h\) binary digits of \(Q\) to choose the payer \(U\) or \(V\), giving total payment \((Q-2^h)m\) from \(U\), at most \((2^h-1)m\) from \(V\). Both are at most \(Dm<U\le V\), so payers remain positive. The minimum's field now holds \(2^hm\); the remaining count on \(U\) is \(2^hm-(m-r)\), strictly less and positive. Have the former pay the latter, leaving \(m-r<m/2\). Each block thus halves the positive minimum in \(O(\log M)\) actual moves. The odd total and odd gcd invariant preserve gcd one throughout. At most \(O(\log M)\) blocks suffice.
+\end{proof}
+
+If the fair target has exactly one odd count \(P\pm1\) and \(k-1\) copies of an even count \(P\), replace the unit-production routine in \cite[\S4.5]{sf} by Lemma~\ref{lem:unit}. Each of its \(k-2\) retirement rounds then takes \(O(\log^2 M)\) actual moves (unit production, donor preparation and binary absorption). The last pair has odd total \(2P\pm1\), with one count a power of two, and takes at most \(\operatorname{ord}_{2P\pm1}(2)\) mutual moves to become fair. Hence the total is
+\[
+ O\bigl(k\log^2 M+\operatorname{ord}_{2P\pm1}(2)\bigr).
+\]
+In particular when \(P=2^e\) the terminal order divides \(e+1\) or \(2(e+1)\), and the actual move bound is \(O(k\log^2 M)\). The general unequal-target polynomial elementary-move question remains open. Theorem~\ref{th:eq} and Theorem~\ref{th:small} give exact lengths in their stated regimes, not a general shortest algorithm.
+
+\begin{thebibliography}{9}
+\bibitem{sf} T. Sch\"urenberg and T. Freudenberg, \emph{Fair balancing of numbers under the doubling rule}, arXiv:2612.34504v1, 21 December 2026. \url{https://arxiv.org/abs/2612.34504}
+\bibitem{edu} Landesbildungsserver Sachsen-Anhalt, \emph{Ausgleich der Felder}, Knobelspiel des Monats, source rules cited by \cite{sf}. \url{https://moodle.bildung-lsa.de/webakademie/pluginfile.php/316/mod_resource/content/1/Ausgleich%20der%20Felder.pdf}
+\bibitem{frw} F. Frei, P. Rossmanith and D. Wehner, \emph{An Open Pouring Problem}, FUN 2021, LIPIcs 157, 14:1--14:9. \url{https://doi.org/10.4230/LIPIcs.FUN.2021.14}
+\bibitem{reach} Companion research manuscript, \emph{Complete reachability and least spread in the doubling game}, 22 December 2026.
+\end{thebibliography}
+\end{document}

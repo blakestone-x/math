@@ -52,4 +52,9 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 33. [Three rainbow bases: structural sufficient classes](../../Rainbow-Bases/nullity-one-3-cover-1816/README.md) and [binary rank-four exact exhaustive certificate](../../Rainbow-Bases/binary-rank-four-exact-1823/README.md), partial toward Conjecture 40.
 34. [Private spectral-block decorated-tree positivity classification](../../Positive-Graph-Conjecture/decorated-tree-spectral-classification-1835/README.md), independent constructive result with Conlon–Lee prior-announcement credit.
 
+35. [Doubling game: exact labeled reachability and minimum spread](../../Doubling-Game/exact-reachability-and-minimum-spread-1530/README.md), complete answer to the published least-spread question; additional scoped shortest-move theorems.
+36. [Counterexample to the informal multicolor equal-tree assertion and proportional double stars](../../Multicolor-Trees/Chen-Clemen-Noel-counterexamples-1522/README.md); exact Figure 4 example, not a refutation of the paper's main theorem.
+37. [Goodman tree-core book-leaf families](../../Kim-Goodman/tree-core-book-leaf-families-1530/README.md), restricted sharp bounds.
+38. [All-tree degree-local stability and normalized Minkowski obstruction](../../Random-Completion/degree-local-and-Minkowski-obstruction-1530/README.md), independent finite local result, not additive counterexample.
+
 Additional audited results will be added in subsequent batches.
