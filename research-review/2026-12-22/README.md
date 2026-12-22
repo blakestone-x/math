@@ -6,6 +6,8 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**Strong stationary selection:** [All positive-atom killing laws with positive actual tip, including genuinely pushed fronts](../../science/computational-time/manuscripts/General-Rank-BBM-Strong-Stationary-Selection-1948/README.md). Stationary minimum-centered empirical law converges weakly in probability and in expected Wasserstein-1 to the minimal-speed deterministic wave. No inverse-killing-moment gate. Extends classical hard-cutoff stationary selection; no atom-free or zero-tip stationary-profile claim.
+
 **Exact fixed-population speed for all killing distributions:** [General donor-scaled rank BBM large-population speed](../../science/computational-time/manuscripts/General-Rank-BBM-All-Death-Laws-Exact-Speed-1940/README.md), arbitrary killing D, grid-compatible bounded birth with actual tip limit≥0, exact shooting formula even when no finite left edge or proper wave exists. A robust-tip envelope and a counterexample to speed convergence without tip consistency are included. This substantially generalizes the previous positive-tip/power/atomic theorem.
 
 **Exact component counts and diameter:** [Four-dimensional rational sphere graph component formula](../../Rational-Sphere-Graphs/dimension-four-exact-component-count-1939/README.md), including every disconnected edge-bearing parameter; five-dimensional connected graphs have infinite diameter with explicit denominator lower bounds.
