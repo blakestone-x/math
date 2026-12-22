@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\title{A polynomial-time algorithm for signed tree homomorphism domination}
+\author{Blake Stone}
+\date{December 22, 2026}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+/usr/share/texmf/fonts/map/dvips/lm/lm.map}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact rational linear program deciding whether one finite tree dominates another in the signed-kernel homomorphism-density order proposed by Behague--Crudele--Noel--Simbaqueba. The same method decides its restriction to kernels with positive semidefinite (PSD) integral operators. There is no degree restriction. The characterization uses only rooted-monomial H\"older inequalities and, for PSD hosts, edge-pairing Cauchy--Schwarz inequalities. Its necessity follows from an exact local polynomial dual and an intrinsic strict exponent assignment that exploits the parity of Newton-polytope vertices of globally nonnegative real polynomials. The exponentially many possible H\"older representations have a polynomial-size extended LP. Consequently both orders are decidable in polynomial time on explicitly given trees. This does not solve the distinct order on nonnegative graphons. Internal audits are not external refereeing.
+\end{abstract}
+
+\section{Statement}
+A kernel is a bounded measurable real symmetric function $U$ on the square of a probability space. We use its integral operator $T_U$; PSD means $T_U\succeq0$, without requiring nonnegative entries. On finite graphs let $t(G,U)$ denote integrated edge-product density. For nonempty connected trees, write
+\[
+ H\succeq_s J \quad\Longleftrightarrow\quad
+ t(H,U)^{e(J)}\ge t(J,U)^{e(H)}
+ \text{ for every signed kernel }U,
+\]
+as proposed in \cite[\S8]{BCNS}. Restricting hosts to PSD kernels gives $\succeq_{\rm psd}$. Homogeneity makes a fixed positive uniform absolute-entry bound immaterial to these comparisons.
+
+\begin{theorem}[Main theorem]\label{main}
+Both $\succeq_s$ and $\succeq_{\rm psd}$ are decidable in polynomial time on explicitly given finite trees of positive edge count. The algorithm is the exact rational LP in Section~\ref{algorithm}, after elementary tree-isomorphism, size and source-positivity gates. Every true comparison admits a finite rational multiplicative H\"older/Cauchy--Schwarz certificate on the associated dictionary of rooted monomials.
+\end{theorem}
+
+\section{Rooted functions and exact local polynomial dual}
+Root a finite list of trees at arbitrary vertices. Let $I$ be the finite set of distinct proper descendant rooted types (subtrees rooted at nonroot vertices), recursively closed under taking descendants. Write $z_i$ for the edge output variable, $F_i(z)$ for its child product monomial, and $R_H(z)$ for the complete root product of a rooted input tree. Thus for a genuine kernel, $z_i(x)=T_U F_i(z(x))$ by leaf recursion and $t(H,U)=\E R_H(z)$. Put
+\[
+ q_{ij}(z)=F_i(z)z_j-F_j(z)z_i,\qquad
+ B_{ij}(z)=\tfrac12(F_i(z)z_j+F_j(z)z_i).
+\]
+Self-adjointness gives $\E q=0$; on PSD operators $\E B\succeq0$.
+
+We will use linear independence of distinct rooted-tree density functions simultaneously on a finite host. For completeness, homomorphisms of finite rooted simple graphs factor through their image by vertex-and-edge-surjective maps followed by vertex-injective maps, with the image automorphism count as denominator. On the finite isomorphism list of rooted graphs up to a sufficiently large order, sort by number of vertices then edges. The surjective and injective count matrices are triangular with nonzero diagonals; consequently the rooted hom-count matrix is invertible. This proves independence of any list of rooted trees as functions of rooted finite graph hosts. A finite nonsingular evaluation minor can be assembled into one common host by disjoint union of the evaluating hosts: a rooted connected tree maps inside the component of the specified root, and uniform global probability only multiplies each tree's evaluation row by the same positive factor. Holding the atom weights fixed, this minor is polynomial in symmetric kernel entries, so its nonvanishing can also be achieved in the nonempty open cone of strictly positive-entry positive-definite matrices. In particular a finite SPD reference can be chosen with all rooted input functions $F_i$ linearly independent.
+
+\begin{lemma}[Exact local dual]\label{local}
+For a constant plus a finite real linear combination of connected-tree densities, put $p(z)=c_0+\sum c_H R_H(z)$. Universal signed nonnegativity is equivalent to
+\[
+ p(z)-\lambda\cdot q(z)\ge0\quad\text{for all }z\in\R^I
+\]
+for real multipliers $\lambda$. Universal PSD nonnegativity is equivalent to the same inequality with an additional subtraction $\tr(MB(z))$, for some symmetric $M\succeq0$.
+\end{lemma}
+\begin{proof}
+Necessity of $\E q=0$ and PSD $\E B$ for actual output laws was noted above. Conversely any finitely supported law of $z$ satisfying these constraints can be approximated in the relevant moments by genuine laws. Mix with arbitrarily small positive mass of the fixed SPD reference law $\nu$. Its independent $F_i$ vectors ensure that the mixed input Gram matrix is positive definite, while $\E q=0$ remains true, and $\E B$ becomes strictly positive definite in the PSD case. On the span $V$ of the input functions prescribe $L F_i=z_i$. Its compression $A$ to $V$ is symmetric by $\E q=0$, and in the PSD case strictly positive definite by $\E B$. Writing $C$ for the orthogonal component of $L$, extend by
+\[
+ \begin{pmatrix} A&C^*\\ C&D\end{pmatrix},
+ \qquad D=CA^{-1}C^*+\delta I\quad\text{in the PSD case},
+\]
+and arbitrary symmetric $D$ in the signed case. This finite operator realizes all messages exactly by descendant induction. The mixed law approaches the original in all specified moments. Thus universal positivity is precisely nonnegative $\E p$ on every feasible finite law.
+
+There are no nonzero polynomial identities on all actual rooted output tuples: each distinct monomial in $z_i$ is the rooted density of the tree made by attaching its indicated multiset of branches at a fresh root, and the resulting rooted types are distinct. Apply the independence above. It follows that $0$ is interior relative to $W=\operatorname{span}\{q(z)\}$ of $\operatorname{conv}\{q(z)\}$: otherwise a nonzero supporting functional yields a nonzero polynomial $\lambda q\ge0$ everywhere with expectation zero on every actual host, hence vanishing at every positive-weight atom of those hosts, a contradiction.
+
+For the signed case let $v(x)=\inf\{\E p:\E q=x\}$ over finite probability laws, and for PSD let $v(x,S)$ additionally require $\E B\succeq S$. These are convex value functions. Under universal nonnegativity their values at zero are finite and nonnegative. The signed feasible domain contains a neighborhood of zero in $W$. For PSD, choose finitely many $q$-point tuples spanning a neighborhood of zero and mix their distributions with a high fixed proportion of $\nu$, whose $\E_\nu B\succ0$. Then attainable $q$ means still contain a neighborhood and the $B$ means remain uniformly positive definite. Thus the feasible domain contains a neighborhood of $(0,0)$ in $W\times\mathrm{Sym}_I$. None of these value functions can be $-\infty$ anywhere feasible: a small opposite feasible point can be mixed with a sequence going to $-\infty$ to violate the finite origin value. A finite-dimensional convex function finite near zero has a subgradient there. Write it $\lambda$ or $(\lambda,M)$; PSD $M$ follows from $v(0,-tN)\le v(0,0)$ for each $N\succeq0$, which entails $\tr(MN)\ge0$ by the subgradient inequality. Evaluate at a single point law $z$ to obtain the required pointwise certificate. Conversely such a certificate directly integrates to the universal inequality.
+\end{proof}
+The lemma allows constant terms and arbitrary connected tree types. It is not an assertion that arbitrary polynomial inequalities in disconnected-forest densities have linear local duals.
+
+\section{Source gates and tangent reduction}
+\begin{lemma}[Positivity gates]\label{positive}
+Every strict source is nonnegative on all hosts of its domain. A tree is nonnegative on all signed kernels precisely when its unique centroid vertex has every rooted incident branch type in even multiplicity. It is nonnegative on all PSD kernels precisely when it has this property, or its centroid is an edge splitting into isomorphic rooted halves.
+\end{lemma}
+\begin{proof}
+Universal cross-power comparison in either domain implies absolute normalized comparison: apply the assumed comparison to $U\otimes U$, whose graph densities are squared and which remains PSD when relevant. Hence zero source implies zero target regardless of signs.
+
+Suppose a source has negative density on $V$. Write $F=t(H,\cdot)$, $G=t(J,\cdot)$, $E=e(H)$, $m=e(J)$. For any host $U$ with $F(U)>0$, form a block-diagonal mixture with $V$ and choose positive block masses $p,1-p$ so $p^{E+1}F(U)+(1-p)^{E+1}F(V)=0$. The domain is preserved and connected-tree densities split with those powers. Zero source forces target cancellation with powers $m+1$. Taking $U=1$ fixes the ratio, giving
+\[
+ G(U)=\operatorname{sgn}(F(U))\,|F(U)|^{(m+1)/(E+1)}
+\]
+for all positive or negative $F(U)$ (for negative hosts mix with constant1), and zero otherwise. Evaluating on any constant kernel $c\in(0,1)$ gives $m/E=(m+1)/(E+1)$, hence $m=E$ and equality of densities on the whole tested domain. In PSD case, equality on the open SPD cone of each finite symmetric matrix size extends polynomially to all such matrices. Unrooted hom-count independence (same factorization as rooted) then implies isomorphism. Thus distinct sources must be positive.
+
+For classification root at a centroid. For even $E$, tree order $E+1$ odd has unique centroid, and all proper descendant weights $w_i=|V(i)|\le E/2$. Assign $z_i$ weight $w_i$. Root monomial has weighted degree $E$; every $q$ and $B$ term has degree $w_i+w_j-1\le E-1$. If the tree is positive, Lemma~\ref{local} followed by scaling $z_i\mapsto t^{w_i}z_i$, dividing by $t^E$ and letting $t\to\infty$, forces the root monomial globally nonnegative. Its exponents must all be even, and conversely such pairing gives a pointwise product of squares. This handles both host domains at even $E$.
+
+Odd $E$ cannot be signed-positive by constant kernel $-1$. For PSD, if centroid unique, all branches have size $<(E+1)/2$ and the same weighted argument would force even multiplicities and even $E$, impossible. If centroid consists of two adjacent vertices, split into rooted halves $A,B$ of common order $w=(E+1)/2$. Root at $A$ endpoint. The only proper type of weight $w$ is $B$; all others smaller. Root monomial is $F_A z_B$, independent lower-variable monomial $F_A$ times $z_B$. Among $q/B$ correction terms the only one of weighted degree $E$ is the PSD term $B_{BB}=F_B z_B$ (diagonal $q=0$). Weighted leading nonnegativity gives $(F_A-M_{BB}F_B)z_B\ge0$ for all real $z$, forcing $F_A=M_{BB}F_B$. Distinct rooted types have distinct child monomials with coefficient1, so halves isomorphic. Conversely such gluing has density $\langle F_A,T_UF_A\rangle\ge0$ on PSD kernels.
+\end{proof}
+The signed-positive tree classification is prior work \cite[Corollary 19]{PositiveGraphs}; the proof above also gives the PSD extension.
+
+\begin{lemma}[Size and tangents]\label{tangent}
+For a distinct comparison the source must pass the positivity gate and $E\ge m$. After these gates, with $a=E/m$, the comparison in either domain is equivalent to both universal linear inequalities
+\[
+ t(H,U)-s a\,t(J,U)+a-1\ge0,\qquad s\in\{-1,+1\}.
+\]
+\end{lemma}
+\begin{proof}
+The constant-one kernel on a block of mass $p\in(0,1)$, zero elsewhere, gives normalized tree density $p^{1+1/e}$, forcing $E\ge m$; it is PSD. For a positive source, tensor-square necessity above gives equivalence to $t(H)\ge |t(J)|^a$. Convex supporting tangents to $|x|^a$ at $\pm1$ give the displayed inequalities. Conversely for nonzero target density scale $U$ by $|t(J,U)|^{-1/m}>0$ to normalize its magnitude to1, retaining sign and PSD, and apply the matching tangent. Zero target follows from positivity.
+\end{proof}
+
+\section{The finite rational algorithm}\label{algorithm}
+Check identity, size and source positivity by standard tree canonization and centroid algorithms. Reject failed gates. For the surviving pair choose arbitrary leaf roots and common descendant list $I$ as in Lemma~\ref{local}; write $w_i$ for type $i$'s number of vertices. Form finite monomial exponent dictionary $\mathcal D$ consisting of $0$, the two root exponents of $H,J$, and all exponents of $F_i z_j$, $i,j\in I$. Remove duplicates. For $\alpha\in\mathcal D$, let $T_\alpha$ be the free tree obtained by attaching at a new root the multiset of branches described by $\alpha$. In particular $e(T_\alpha)=\sum_i w_i\alpha_i$. Identify isomorphic free trees; use one real variable $x_T$ per free class, with singleton constant $x_0=0$. Denote by $K_{ij}$ the free tree represented by $F_i z_j$, which joins original rooted inputs along an edge and equals the class of $F_j z_i$.
+
+Let $\mathcal D_{\rm ev}$ be the exponents with all coordinates even, including zero. For each $\alpha\in\mathcal D$ impose
+\begin{equation}\label{holder}
+ x_{T_\alpha}\le \sum_{\beta\in\mathcal D_{\rm ev}}\lambda_\beta x_{T_\beta}
+ \quad\text{whenever }\alpha=\sum_\beta\lambda_\beta\beta,\ 
+ \lambda_\beta\ge0,\ \sum_\beta\lambda_\beta=1.
+\end{equation}
+For the PSD domain add
+\begin{equation}\label{cs}
+ 2x_{K_{ij}}\le x_{K_{ii}}+x_{K_{jj}}\qquad(i\ne j).
+\end{equation}
+The exact answer is yes if and only if these homogeneous constraints imply
+\begin{equation}\label{objective}
+ x_H-a x_J\ge0.
+\end{equation}
+Test by adding $x_H-a x_J\le-1$ and checking infeasibility. Despite the quantification over convex representations, this is a polynomial-size extended LP: for each $\alpha$ introduce arbitrary real affine-functional parameters $u_\alpha\in\R^{I},c_\alpha\in\R$ with
+\[
+ u_\alpha\cdot\beta+c_\alpha\le x_{T_\beta}\quad(\beta\in\mathcal D_{\rm ev}),
+ \qquad
+ u_\alpha\cdot\alpha+c_\alpha\ge x_{T_\alpha}.
+\]
+If $\alpha$ lies in the convex hull, finite LP duality between minimization of $\sum\lambda_\beta x_{T_\beta}$ over representing probabilities and maximization of affine minorants proves equivalence. If $\alpha$ lies outside, strict separation from the compact finite hull allows affine minorants of arbitrarily large value at $\alpha$, so there is no restriction.
+
+For sufficiency of the test, on an actual kernel take $x_T=\log |t(T,U)|$ for nonzero densities. Inequality \eqref{holder} is generalized H\"older:
+\[
+ |t(T_\alpha,U)|\le \E |z|^\alpha
+ \le\prod_\beta (\E z^\beta)^{\lambda_\beta};
+\]
+the even monomials are nonnegative. Inequality \eqref{cs} is Cauchy--Schwarz for the PSD matrix of edge pairings $\langle F_i,T_U F_j\rangle$. Zero density cases follow by perturbing $U+\epsilon1$ (also PSD when relevant): every dictionary density is a polynomial of degree its edge count and top coefficient1, so choose positive $\epsilon\to0$ avoiding their finitely many roots. By source positivity \eqref{objective} gives the comparison.
+
+\section{Necessity of the LP}
+Two elementary observations turn the exact local dual into a proof of necessity.
+
+\begin{lemma}[Common strict exponent direction]\label{strict}
+There is a class-invariant numerical direction $s_T$ with $s_0=0$ satisfying every nontrivial constraint \eqref{holder} strictly and all \eqref{cs} strictly. Nontrivial means that the representing probability is not supported solely on $\alpha$ itself.
+\end{lemma}
+\begin{proof}
+Define $b_T$ to be the squared Euclidean norm of the centroid branch multiplicity vector if $T$ is positive with paired vertex centroid (zero for singleton); $b_T=0$ if it has PSD-positive equal halves across a centroid edge; and $b_T=-1$ otherwise. Set $s_T=M e(T)^2+b_T$ for sufficiently large fixed $M>0$.
+
+There are only finitely many extreme representing probabilities for each $\alpha$, after excluding $\alpha$ itself. A nontrivial representation including $\alpha$ with positive weight reduces, after division by the remaining weight, to a representation excluding it. If active $\beta$ have unequal edge counts, strict convexity of square and linearity of edge count in the exponent give strictly positive primary gap. Choose $M$ large enough to dominate the finite secondary gaps.
+
+If active even $\beta$ all have edge count $e_0$, they represent paired vertex-centroid trees: every branch size is at most $e_0/2$ because its multiplicity even. The tree order $e_0+1$ is odd, centroid unique; root of every such monomial is that centroid. Every branch type appearing in their convex combination $\alpha$ also has size at most $e_0/2$, so this root is likewise the unique centroid of $T_\alpha$. If $T_\alpha$ positive, its centroid vector is precisely $\alpha$ and $b_{T_\alpha}=\|\alpha\|^2$, $b_{T_\beta}=\|\beta\|^2$; distinct active $\beta$ give strict square Jensen. Otherwise $b_{T_\alpha}=-1$ and all active $b_{T_\beta}\ge0$. This proves strictness even with free-tree identifications (a paired unique centroid determines its branch multiset).
+
+For edge constraints, $K_{ii}$ is positive by equal halves across its centroid edge, so $b=0$. If $w_i=w_j$ with $i\ne j$, $K_{ij}$ has unique centroid edge with distinct rooted halves, hence nonpositive and $b=-1$. If weights differ, the primary square gap
+$\tfrac12(e(K_{ii})^2+e(K_{jj})^2)-e(K_{ij})^2=(w_i-w_j)^2$ is strictly positive. Increasing $M$ handles all finitely many such constraints. Thus one direction suffices simultaneously.
+\end{proof}
+
+\begin{lemma}[Newton parity]\label{newton}
+Every vertex exponent of the Newton polytope of a nonzero globally nonnegative real polynomial is coordinatewise even and has positive coefficient.
+\end{lemma}
+\begin{proof}
+Choose a real linear functional $\ell$ exposing this vertex $\alpha$ uniquely. Substitute $z_i=\eta_i t^{\ell_i}$, $\eta_i\in\{-1,1\}$, and divide by $t^{\ell\cdot\alpha}$ as $t\to\infty$. The limit $c_\alpha\prod\eta_i^{\alpha_i}$ must be nonnegative at every sign pattern. The coefficient nonzero, so all exponents even and coefficient positive.
+\end{proof}
+
+\begin{proof}[Necessity of the LP test; proof of Theorem~\ref{main}]
+Suppose $H$ dominates $J$ after the gates. Its $+1$ tangent is universally nonnegative by Lemma~\ref{tangent}. Let $p$ be its root polynomial. Lemma~\ref{local} supplies a globally nonnegative real polynomial $P=p-\lambda q$ (signed) or $P=p-\lambda q-\tr(M'B)$ for some $M'\succeq0$ (PSD). Its monomial support lies entirely in $\mathcal D$.
+
+If \eqref{objective} fails, take feasible $x$ with negative gap. Add sufficiently small positive multiple of the strict direction of Lemma~\ref{strict}, retaining negative gap and making every nontrivial representation and edge constraint strict. Shift $x_T$ by $c e(T)$ so that $x_J=0$. This preserves all gaps, since edge count is linear on exponent vectors and equals the average of diagonal edge-join counts; it preserves the objective gap because $a=E/m$. Thus $x_H<0$.
+
+For $t\to+\infty$ let $y_T=t^{x_T}$ and linearly evaluate polynomials by $\Phi_t(z^\alpha)=y_{T_\alpha}$. This is a purely numerical evaluation, not assumed to be moment realization. If $P\ne0$, every Newton vertex is even with positive coefficient by Lemma~\ref{newton}. Every nonvertex support exponent is a convex combination of distinct even vertices. By strictly feasible \eqref{holder}, its assigned exponent is strictly below the maximum assigned exponent of those vertices. Consequently only vertices can contribute maximal $t$-power in $\Phi_t(P)$; their coefficients are positive. Thus $\Phi_t(P)>0$ eventually (and it is zero if $P\equiv0$).
+
+Each $q$ has two monomials of the same free class, so $\Phi_t(q)=0$. In PSD case $\Phi_t(B)=(y_{K_{ij}})$; diagonal normalization sends its diagonal to1 and each offdiagonal to0 by strict \eqref{cs}. Hence it is SPD eventually, and $\tr(M'\Phi_t(B))\ge0$. In both domains the exact certificate then implies $\Phi_t(p)\ge0$ for all sufficiently large $t$. But
+\[
+ \Phi_t(p)=y_H-a y_J+a-1=y_H-1<0,
+\]
+contradiction. This proves necessity.
+
+For complexity, $|I|\le |V(H)|+|V(J)|-2$, $|\mathcal D|\le |I|^2+3$. Rooted and free-tree isomorphism classes can be identified by ordinary canonical tree codes (centroid roots and sorted child codes). The dictionary trees have sizes bounded by the sum of two input descendant sizes plus one. The extended LP has $O(|\mathcal D||I|)$ new variables, $O(|\mathcal D|^2+|I|^2)$ inequalities, integer exponent entries bounded by input sizes and rational objective coefficient $E/m$. All bit lengths polynomial. Gates are polynomial and standard exact rational LP feasibility decides in polynomial time. No weak SDP-feasibility or numerical-precision assumption is involved.
+\end{proof}
+
+\begin{corollary}[Completeness of rational H\"older/CS certificates]
+After gates, any true comparison in either domain follows by multiplying finitely many dictionary inequalities \eqref{holder}, \eqref{cs} in their multiplicative H\"older/CS form with nonnegative rational powers and canceling matching free-tree factors. Such a certificate can be encoded with polynomial bit length in explicit input size.
+\end{corollary}
+\begin{proof}
+Replace convex representations by their extreme representing probabilities; each vertex has support at most $|I|+1$ and rational polynomial bit length by linear determinant bounds. These may be exponentially many but describe a finite rational inequality cone. Farkas duality expresses the implied objective as a nonnegative combination of such row vectors (and edge CS rows) modulo $x_0=0$. By conic Carath\'eodory choose at most the number of free classes independent rows; the coefficients can be taken rational with polynomial bit length by solving the independent rational linear system. Exponentiating absolute log inequalities, clearing denominators if desired, and perturbing zero cases proves the claim. A false comparison likewise has a polynomial-bit rational extended LP violation after the gates.
+\end{proof}
+
+\section*{Scope and relation to earlier work}
+The ordinary homomorphism order on nonnegative graphons has its own information-theoretic Kopparty--Rossman LP for trees and forests \cite{BCNS,KR}. That is not the present signed/PSD order or our LP. The Newton parity observation relies on nonnegativity over \emph{all real} $z$, and the exact local dual also uses freely signed kernel entries; one cannot substitute entrywise-nonnegative hosts in the proof. The signed-positive tree classification is credited to \cite{PositiveGraphs}. The tensor-square and PSD pairing facts are standard; compare the zero-regular PSD-kernel setting of \cite{LocallyDense}, distinct from unrestricted PSD positivity here.
+
+Our accompanying research notes establish full fixed-order signed and PSD linear cones, exact widths/heights, and explicit spider classifications; odd-branching panel conservation and tensor reductions give additional structural descriptions. The main theorem supersedes earlier degree-restricted LP/SDP decision criteria, but not those structural refinements. The novelty of the combined local-dual/Newton/strict-centroid LP method remains provisional pending broader literature review and external refereeing. The source-of-record proof dossier is pinned at \url{https://github.com/blakestone-x/math/tree/6952215310c0e1e53a190f2629e2716f025043b0/Tree-Homomorphisms/all-tree-polynomial-time-signed-PSD-order-4473}.
+
+\begin{thebibliography}{9}
+\bibitem{BCNS} N. Behague, A. Crudele, J. A. Noel, L. Simbaqueba, \emph{Sidorenko-type inequalities for pairs of trees}, arXiv:2305.16542v2, especially \S8; Random Structures \& Algorithms (2025), DOI 10.1002/rsa.70026.
+\bibitem{KR} S. Kopparty and B. Rossman, \emph{The homomorphism domination exponent}, European Journal of Combinatorics 32 (2011), 1097--1114.
+\bibitem{PositiveGraphs} G. Antol\'in Camarena, E. Cs\'oka, T. Hubai, G. Lippner, L. Lov\'asz, \emph{Positive graphs}, arXiv:1205.6510, Corollary 19.
+\bibitem{LocallyDense} D. Brada\v{c}, B. Sudakov, Y. Wigderson, \emph{Counting subgraphs in locally dense graphs}, \url{https://n.ethz.ch/~ywigderson/math/static/LocallyDense.pdf}, Definition 4.1 and Lemmas 2.16, 4.5.
+\end{thebibliography}
+\end{document}

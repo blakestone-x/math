@@ -1,0 +1,10 @@
+# Exact tropical profiles and independent signs for every finite family of trees
+
+The [all-tree polynomial-time signed/PSD comparison theorem](../all-tree-polynomial-time-signed-PSD-order-4473/theorem.md) extends to arbitrary finite families: 
+
+- [Exact absolute tropical density profile](absolute-profile.md) is precisely the projection of a polynomial-size rational Hölder/PSD Cauchy–Schwarz LP. This uses the established real moment cone tropicalization theorem (Blekherman–Rincón–Sinn–Vinzant–Yu arXiv:2203.06291v2 Theorem 4.12), an exact finite moment ray lifting via coordinate isolation and Hadamard powers, and the rooted kernel realization lemma. All absolute forest binomial inequalities are decidable in polynomial time.
+- [Independent signs at every feasible exponent, forest positivity, and signed binomial inequalities](independent-signs.md). Every nonpositive connected tree class may independently take either sign at every tropical exponent, while positive classes take +. A forest is positive iff every nonpositive component class appears with even multiplicity. An explicit parity test plus the same LP decides arbitrary signed integer forest binomial inequalities. No general multi-term polynomial inequality or ordinary nonnegative graphon claim.
+- [Seven-page self-contained all-tree LP paper](review/main-LP.pdf), [LaTeX](review/main-LP.tex). Focused manuscript includes exact local moment dual, positivity gates and complete rational multiplicative Hölder/CS certificates for pair comparison.
+- [Runnable exact rational checker](check.py), [25 test cases and Farkas/primal certificates](certificates.json), and [reproduction instructions](REPRODUCE.md). Root independently replayed every certificate using only standard Python Fraction arithmetic, not a floating-point solver. These finite examples illustrate the theorem; the proof is not computational enumeration.
+
+Both new profile and sign theorems passed independent cold reconstruction, with primary moment theorem credit and distinct ordinary graph-profile prior literature. No external peer review or formal Lean certification is claimed.
