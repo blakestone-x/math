@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Exact Finite Scalar Certificates for Equal Depth-Two Branch Trees}
+\author{Blake Stone}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We supplement the analytic covariance proof for equal depth-two trees $T_{J,l}$ by exact finite scalar certification. Combining the earlier $J\ge60$ theorem, the domination region $J\le l+1$, and the full finite subdivided-star theorem, only 1596 source pairs require testing. We certify 1568 of them using rational interval arithmetic in a single completion parameter and a monotone scalar cutoff. Exactly 28 pairs remain unresolved by this method, all with $J\le13$. In particular, the exact random-completion benchmark and its strict normalized derivative endpoint hold for every equal depth-two tree with at least fourteen first-level children, uniformly in the leaf multiplicity. No assertion is made for the remaining pairs outside previously certified regimes or for unequal branches.
+\end{abstract}
+\section{The result}
+We use the conventions and covariance estimates of the companion paper. In particular $T_{J,l}$ consists of $J$ children of one root, each carrying $l$ pendant leaves, and has $m=J(l+1)$ edges. Let $W_p=p+q W$ with $q=1-p$, and $\Lambda_m(p)=\max_{0\le r\le1}[(p+qr)^m-r^m]$.
+
+\begin{theorem}
+For every equal depth-two branch tree $T_{J,l}$, every graphon and $0<p<1$, the exact inequality
+\[
+ t(T_{J,l},W_p)-t(T_{J,l},W)\le\Lambda_{J(l+1)}(p)
+\]
+holds, with equality precisely at the regular optimal degree, except that the present proof does not resolve the following 28 pairs $(J,l)$:
+\[
+\begin{array}{c|l}
+J & \text{unresolved }l\\\hline
+4&2\\
+5&2,3\\
+6&2,3,4\\
+7&2,3,4,5\\
+8&2,3,4,5,6\\
+9&2,3,4,5,6,7\\
+10&2,3,4,5\\
+11&2\\
+12&2\\
+13&2
+\end{array}
+\]
+The normalized single-missing-edge endpoint and its strict equality characterization hold for each resolved pair. Moreover, for all pairs (including the unresolved pairs above) the exact bound is certified in the high-completion regime $q\le1/10$, $qJ\le1/27$.
+\end{theorem}
+This is not the unrestricted all-tree conjecture. The ordinary stars and full subdivided-star family are handled by the prior results, as are the domination region $J\le l+1$ and $J\ge60$. It remains to certify the finite grid $4\le J\le59,2\le l\le J-2$ of 1596 pairs.
+
+\section{A sharpened covariance criterion}
+In the companion notation, let $d=W1$, $u=1-d$, $A=W d^l$, $t=\|A\|_J$, $r=t^{1/(l+1)}$, $z=d^l$, $\mu=\E z$, $w=1-t$, $x=qJw$, $\alpha=1/l$, $\beta=l/(l+1)$. Define
+\[
+ F(z)=((p+qd)^l-d^l)/p,\quad c(z)=1-z-F(z),\quad
+ s=1-\E c,\quad C=s-qUF,\quad h=1-C.
+\]
+Then $A_p=qA+pC$. The target norm is $C_*=[(p+qr)^{l+1}-q r^{l+1}]/p$, and $H_*=1-C_*$. Write $D=\E h-H_*$. The companion proof establishes $D\ge(q/2\beta)\Var z$, strictly positive in the nonregular situation. If $\E c\ge H_*$ then $C\le s\le C_*$ already. Otherwise the same proof yields
+\[
+ \E(1-z)^2\le\frac{l^2}{l^2-1}[-\log t]^2,\quad
+ H_*\le\frac{q\beta}2[-\log t]^2,\quad
+ \delta=\E u\le \alpha w+\beta[-\log t]^2.
+\]
+For $t\ge1/2$, the companion secant estimates give
+\[
+ \Var(UF)\le(\sqrt\delta+w/(1-w))^2\Var z .
+\]
+Retaining the factor $s^{J-2}$ in Taylor's estimate at $\E C=s-q\E uF$ shows that sufficient strictness for $\|C\|_J<C_*$ is
+\[
+ \frac{J-1}{2}\Var h<D s\left(1-\frac{q\E uF}s\right)^{J-1}.
+\]
+The right side divided by $D$ is at least $s-q(J-1)\E uF\ge1-H_*-q(J-1)\E(1-z)^2$. Put $k=w/(1-w)^2$, $k_*=(-\log t)^2/w$ (zero at $w=0$), and
+\[
+ C_0=\frac{\beta}{2J}+\frac{(J-1)l^2}{J(l^2-1)}.
+\]
+Consequently the following strict scalar inequality suffices:
+\begin{equation}\label{crit}
+ x\left[\frac{J-1}{J}\beta
+   \left(\sqrt{\alpha+\beta k_*}+\sqrt k\right)^2+C_0 k_*\right]<1,\qquad t\ge1/2 .
+\end{equation}
+The implementation uses the rational upper estimate
+\[
+ k_*\le w\left(1+\frac w2+\frac{w^2}{3t}\right)^2
+\]
+from the positive logarithm series. Every term of the resulting left side increases with $q,w$, so it suffices to certify \eqref{crit} at an interval's largest $q$ and at a lower cutoff $r_0$, certifying every $r\ge r_0$.
+
+The previous low-$qJ$ proof also gives the slightly stronger threshold $qJ\le1/27$ when $q\le1/10$: its variance bound is $\Var h\le26qD$, and it obtains $s>1/2$ on the near-viable region. Hence $(J-1)\Var h/2\le13D/27$ while $Ds(1-q)^{J-1}>D(1-qJ)/2\ge13D/27$.
+
+\section{Excluding lower values of $r$}
+As $\mu\le r^l$ and $F$ is concave with $z+F(z)$ increasing,
+\[
+ \|A_p\|_J\le q t+p s\le q t+p[r^l+F(r^l)]=B ,
+\]
+where
+\[
+ B=(p+qr)^l-q(1-r)r^l,\quad
+ S=(1-r)\left[r^l+\sum_{k=0}^{l-1}(p+qr)^{l-1-k}r^k\right],
+ \quad B=t+pS .
+\]
+Therefore the normalized scalar gain upper is
+\[
+ G(q,r)=S\sum_{k=0}^{J-1}B^{J-1-k}t^k .
+\]
+This polynomial decreases with $q$ at fixed $r$ and is continuous at $q=1$.
+For $p>0$,
+\[
+ B'(r)=lq[(p+qr)^{l-1}-r^{l-1}]+q(l+1)r^l\ge q\,t'(r).
+\]
+Also $B/t=q+[(p/r+q)^l-q]/r$ decreases in $r>0$. Hence $B^J-t^J$ is increasing on $(0,r_0]$ if $q(B/t)^{J-1}\ge1$ at $r_0$. The equivalent test, regular at $p=0$, is
+\begin{equation}\label{mono}
+ \frac SB\sum_{k=0}^{J-2}(t/B)^k\ge1.
+\end{equation}
+On a closed interval $q\in[q_-,q_+]$, at fixed $r_0$, the lower $S$ at $q_+$, upper $B$ at $q_-$, and lower $t$ yield an exact lower test for \eqref{mono}. Continuity handles $q=1$.
+Thus if \eqref{crit} holds at $q_+,r_0$, \eqref{mono} holds uniformly, and
+\[
+ G(q_-,r_0)<\frac{\Lambda_m(1-q_+)}{1-q_+},
+\]
+then every $r$ is covered: for $r\ge r_0$ the covariance criterion applies, and for $r<r_0$ the scalar upper is strictly suboptimal. The normalized benchmark decreases in $q$ and is given continuously by
+\[
+ \frac{\Lambda_m(p)}p=
+ \left(\frac{\sum_{k=0}^{m-2}b^k}{\sum_{k=0}^{m-1}b^k}\right)^{m-1},
+ \qquad b=q^{1/(m-1)} .
+\]
+
+\section{Exact arithmetic certificate}
+The standalone companion JavaScript uses BigInt fixed-point scale $Q=2^{32}$, with outward rounding for multiplication, division, powers, square roots and roots. For each of 1596 pairs it starts with the closed interval $q\in[0,1]$. If the low-$qJ$ bound holds, accept the interval. Otherwise binary search the fixed-point grid for the first $r_0$ satisfying the rounded strict criterion \eqref{crit} and $t\ge1/2$. Evaluate \eqref{mono} from positive polynomial bounds; then compare the upper normalized gain at $q_-,r_0$ to the lower scalar benchmark at $q_+$. For the latter use an upper bound on $b$ (the geometric-sum ratio decreases in $b$), a lower geometric sum in the numerator and upper terminal power. If both tests pass, the interval is certified. Otherwise bisect it; if still unresolved at depth 18, mark the entire source pair unresolved. This does not assert a counterexample.
+
+The exact replay tested 45,878 interval boxes, certified all intervals for 1568 pairs and left 28 unresolved. The compact JSON records every passing pair and number of terminal intervals, and the unresolved boxes for the other pairs. The standalone program reproduces the complete output directly. Every accepted pair exhausts the entire $q$ interval, including the normalized endpoint. No floating-point maximization or sampled hosts are used for certification.
+
+For a nonregular graphon in the near-viable region, all variance comparisons are strict because $D>0$. At $q=1$, the functions have continuous limits (in particular $F=l(1-d)d^{l-1}$), and the same normalized tests apply. Strictness of $\|C\|_J<C_*$ persists for $q$ near one by continuity, giving a strict deficit after dividing by $p$ and passing to the derivative, exactly as in the companion analytic proof. Regular equality is the unique scalar maximizing degree. All claims for the other 28 pairs remain limited to independently proven regimes.
+
+\section*{Reproduction and limitations}
+Run \texttt{node equal-depth-two-finite-cert-2047.js}; the companion compact JSON lists the same exact replay counts and residual pairs. This is a finite scalar certificate, not a finite-step graphon search: it covers every measurable symmetric graphon via the proved moment and covariance inequalities. The source-family statements are restricted to equal leaf multiplicities. Internal verification does not constitute external peer review, and priority remains provisional.
+\end{document}
+

@@ -6,6 +6,14 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**Exact hazard criterion and stationary selection, unified:** [Local ratio-monotone killing and exact rare-rank integral](../../science/computational-time/manuscripts/General-Rank-BBM-Ratio-Monotone-Hazard-Integral-Stationary-2047/README.md) extends concave-only minimum criterion and explicit-power/log-only strong stationary selection. Strict pushed all expected finite Wasserstein moments; pulled expected W1 under extra tip-rate condition.
+
+**Equal-depth-two random completion:** [All source shapes except 28 explicitly listed finite pairs](../../Random-Completion/equal-depth-two-trees-28-residual-2048/README.md), all J≥14 and all second-level sizes, exact 45,878-interval certificate. Remaining cases are not counterexamples.
+
+**Exact sparse toric second-moment phase transition:** [Universal competing-scale law π⁴/18+8p_h log h](../../Algebraic-Geometry/Toric-sparse-second-moment-transition-2047/README.md), in probability and L1 under the given sparse regime, all fixed norms.
+
+**Optimal random-flat sampling:** [Sharp disk/3-ball line and all-dimensional two-flat profile optimization](../../Random-Geometry/Werman-optimal-random-flat-sampling-2044/README.md). Exact continuous-density optima/suprema in stated classes; high-dimensional random-line strict gap only.
+
 **Exact microscopic minimum criterion:** [Necessary and sufficient rare-rank hazard integral for concave rank killing](../../science/computational-time/manuscripts/General-Rank-BBM-Concave-Killing-Minimum-Integral-Criterion-2043/README.md). Generalizes sharp logarithmic weak-grid threshold; explicit left divergence/separation when the integral condition fails, under finite-edge and hydrodynamic hypotheses.
 
 **Simultaneous sparse toric scaling:** [Universal exponential–beta product law, every norm and every diverging sparse population](../../Algebraic-Geometry/Toric-simultaneous-sparse-scaled-law-2041/README.md). L1 first moment, bounded-population Poisson endpoint, no quantitative mixing assumption. Supersedes sequential scaling restriction.
@@ -158,6 +166,7 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 38. [All-tree degree-local stability and normalized Minkowski obstruction](../../Random-Completion/degree-local-and-Minkowski-obstruction-1530/README.md), independent finite local result, not additive counterexample.
 
 Additional audited results will be added in subsequent batches.
+
 
 
 
