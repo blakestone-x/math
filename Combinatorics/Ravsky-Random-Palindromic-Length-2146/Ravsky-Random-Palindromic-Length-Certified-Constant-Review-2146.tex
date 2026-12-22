@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Certified effective approximation of the mean random palindromic length}
+\author{Blake Stone}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\kappa$ denote the limiting expected minimum number of palindromes per letter needed to partition a uniformly random binary word. Ravsky established existence and bounds approximately $0.08781$ and $0.2030$. We show that the capped-length variants have rational limits and give explicit exponentially accurate error bounds for approximating $\kappa$ by them. A deterministic finite-state integer certificate with maximum palindrome length $15$ yields $0.135634<\kappa<0.156675$. This is a certified improvement of both bounds, not a formula for an elementary exact value.
+\end{abstract}
+
+\section{Definitions and result}
+For a finite binary word $w$, write $\mathrm{PL}(w)$ for its palindromic length, the minimum number of nonempty palindromes whose concatenation is $w$. The empty word has palindromic length zero. For an integer $L\ge2$, define $\mathrm{PL}_L(w)$ analogously, allowing only palindromes of length at most $L$; single letters are always available. Write $U_n$ for a uniformly random binary word of length $n$. Let
+\[
+ \kappa=\lim_{n\to\infty}\frac{\mathbb E\mathrm{PL}(U_n)}n,\qquad
+ \kappa_L=\lim_{n\to\infty}\frac{\mathbb E\mathrm{PL}_L(U_n)}n .
+\]
+Both limits exist by subadditivity, and Ravsky's Theorem 2 \cite{ravsky} gives the quoted prior estimates for $\kappa$. For any word $w$ let
+\[
+ P_L(w)=\max_{0\le j\le |w|}\mathrm{PL}_L(w[1:j]),
+\]
+where $w[1:0]$ is empty.
+\begin{theorem}
+For every $L\ge2$, the number $\kappa_L$ is rational and effectively computable. Moreover
+\[
+ 0\le \kappa_L-\kappa
+ \le \left(2^{-\lfloor(L-1)/2\rfloor}+2^{-\lfloor L/2\rfloor}\right)
+          \sum_{k=1}^\infty 2^{-k}\mathbb E P_L(U_k).
+ \tag{1}
+\]
+The series is at most $2$, and for $L\ge12$ it is at most $1411851/1048576$. In particular $\kappa$ is a computable real with explicitly exponentially accurate rational approximants $\kappa_L$.
+For random binary words, the accompanying exact integer certificate proves
+\[
+ \boxed{0.135634<\kappa<0.156675.}
+\]
+\end{theorem}
+
+\section{Finite-state capped palindromic length}
+Fix $L$. For a sequence of letters, put $D_i=\mathrm{PL}_L(w[1:i])$, with $D_0=0$. Selecting the last block of an optimal partition gives
+\[
+ D_i=1+\min_{\substack{1\le l\le\min(i,L)\\w[i-l+1:i]\text{ palindrome}}}D_{i-l}.
+ \tag{2}
+\]
+The adjacent differences satisfy $|D_i-D_{i-1}|\le1$. One direction follows by appending a singleton. For the other, delete the last letter from the last palindrome of an optimal partition of $w[1:i]$. A nonsingleton palindrome is $aXa$ with $X$ a palindrome (possibly empty), and its truncation $aX$ costs at most two allowable blocks; a singleton disappears. This proves the other direction.
+
+Set $\Delta_i=D_i-D_{i-1}\in\{-1,0,1\}$. Once $i\ge L-1$, retain in a state the last $L-1$ letters and the last $L-1$ increments. Appending one letter gives the admissible suffix lengths in (2) and determines the increment
+\[
+ v=1-\max_{\text{admissible }l}\sum_{j=0}^{l-2}\Delta_{i-j},
+ \tag{3}
+\]
+with the empty sum zero for $l=1$. Shift both histories and append the new letter and $v$. Complementing the letters preserves all palindrome tests and increments. We may canonicalize each suffix by taking the smaller of its two binary integer encodings, corresponding to a first bit zero. This quotient is valid because the two subsequent letters are equally likely.
+
+The initial valid states are obtained from all prefixes of length $L-1$ whose first bit is zero (the other prefixes are their complements), evaluating (2) exactly. Starting from them, breadth-first search generates the finite reachable state set and both transitions $T_0,T_1$ with increments $v_0,v_1$. There are at most $6^{L-1}/2$ states. Each transition has probability $1/2$. In a finite rational Markov chain, limiting expected Ces\`aro reward is rational: for each closed irreducible class the stationary distribution is found by a rational linear system, and transient-state absorption probabilities solve rational linear systems as well. The initial distribution is rational. This reasoning holds whether or not the chain is irreducible or aperiodic. Applied to the additive reward (3), it computes the rational number $\kappa_L$.
+
+For a much cheaper bound than solving the linear systems, fix an integer $b$ and define the integer-valued potential sequence on the reachable states
+\[
+ f_0(s)=2^{b-1}(v_0(s)+v_1(s)),\qquad
+ f_{j+1}(s)=\left\lfloor\frac{f_j(T_0s)+f_j(T_1s)}2\right\rfloor.
+ \tag{4}
+\]
+If $R_j(s)$ is the conditional expected increment after $j$ transitions from state $s$, induction proves
+\[
+ f_j(s)\le 2^b R_j(s)\le f_j(s)+j.
+\]
+The initial relation is exact; averaging preserves the error interval and the floor loses less than one additional unit. Consequently at every time beyond the initial history plus $j$, the unconditional expected increment is between
+\[
+ 2^{-b}\min_s f_j(s),\qquad 2^{-b}(\max_s f_j(s)+j).
+\]
+Indeed condition on the state $j$ transitions earlier. Averaging in time and passing to the limit gives these same bounds on $\kappa_L$. No assumption about mixing or a stationary initial distribution is used.
+
+\section{Control of long palindromes}
+Extend a finite random word to a doubly infinite sequence of independent fair bits. Every potential palindrome has a center, either a letter position for odd lengths or a gap for even lengths. Let $R$ be the maximal number of matching pairs around a specified center before the first mismatch. In both cases
+\[
+ \Pr(R=r)=2^{-r-1},\qquad r\ge0.
+\]
+The odd central letter is unconstrained, and the successive pairs of bits are disjoint, so this geometric law follows immediately.
+
+The largest admissible matching-pair radius is $r_0=\lfloor(L-1)/2\rfloor$ at odd centers and $\lfloor L/2\rfloor$ at even centers. Consider a palindrome block of radius $r>r_0$ in an optimal, unrestricted factorization of a given finite word. Its central subpalindrome of radius $r_0$ is allowable, and its two outer pieces are mirror images of length $j=r-r_0$. Let
+\[
+ K=\max(R-r_0,0).
+\]
+Read the $K$ extra letters outward, on one chosen side of the center, starting immediately beyond the central radius $r_0$. When $K>0$, conditional on $R=r_0+K$ these letters are independent uniform bits: prescribing the bits on one side does not alter the probability of the required pair matches and subsequent mismatch. Every outer piece used by a palindrome of radius at most $R$, up to reversal, is a prefix of this extra word. Its capped palindromic length is therefore at most $P_L(U_K)$ for the actual extra word. Replacing the block by its central palindrome and capped partitions of both outer pieces increases the cost by at most $2P_L(U_K)$.
+
+Different blocks of any factorization have distinct centers. Sum the nonnegative potential replacement charges over all $n$ odd and $n-1$ even centers of the finite word. This bounds the difference between the capped and unrestricted minimum, irrespective of dependence among centers. The bi-infinite extension can only add possible extra letters when a center lies near the finite boundary, so the bound is valid there too. For a center of type $r_0$, its expected charge is
+\[
+ \sum_{k\ge1}2^{-r_0-k-1}\cdot2\,\mathbb E P_L(U_k)
+   =2^{-r_0}\sum_{k\ge1}2^{-k}\mathbb E P_L(U_k).
+\]
+Take expectations, divide by $n$, and pass to the limit to obtain (1). Since $P_L(U_k)\le k$, the series is at most $\sum_{k\ge1}k2^{-k}=2$.
+
+For a sharper explicit bound when $L\ge12$, all capped and unrestricted palindrome tests coincide on words of length at most 12. Direct exact enumeration using (2) gives the following sums $s_k=\sum_{w\in\{0,1\}^k}P_L(w)$:
+\[
+\begin{array}{c|rrrrrr}
+k&1&2&3&4&5&6\\\hline
+s_k&2&6&14&30&62&138\\
+k&7&8&9&10&11&12\\\hline
+s_k&294&636&1370&2894&6100&12800
+\end{array}
+\]
+The remaining terms obey $\sum_{k\ge13}k2^{-k}=14/4096$. Hence the series in (1) is at most
+\[
+ \sum_{k=1}^{12}\frac{s_k}{4^k}+\frac{14}{4096}
+ =\frac{1411851}{1048576}.
+\]
+
+\section{Integer certificate at maximum allowable length 15}
+The accompanying standalone Python/NumPy checker implements the reachable-state search and recurrence (4) using $b=40$. Suffix histories are encoded in base two, complement canonicalized; increment histories use base three with values $\Delta+1$. Every transition and palindrome test is exact. State indices use unsigned 32-bit integers and all potentials use signed 64-bit integers; their magnitudes and two-term sums are bounded by $2^{40}+75$ and $2^{41}+150$, respectively, so no overflow occurs. The integer floor is directed downward even for negative values. No floating point is used to obtain any asserted bound.
+
+The reachable state count is exactly $12{,}895{,}687$. The computed lower and upper numerators for $\kappa_{15}$ over $2^{40}$ (upper includes the floor-error allowance) are:
+\[
+\begin{array}{c|rr}
+j &\min f_j&\max f_j+j\\\hline
+25&170302750720&173166723097\\
+50&172231258834&172283761527\\
+75&172263463495&172265059639
+\end{array}
+\]
+The checker asserts the reachable state count and both terminal integer endpoints. Reproduce with \texttt{python checker.py 15} after installing NumPy. The exact prefix sums and the rational error correction are also computed by the script. Thus
+\[
+ \frac{172263463495}{2^{40}}\le\kappa_{15}
+ \le\frac{172265059639}{2^{40}} .
+\]
+For length cap 15, the multiplier in (1) is $2^{-7}+2^{-7}=1/64$. Subtracting its exact error estimate from the lower endpoint gives
+\[
+ \frac{172263463495}{2^{40}}-\frac{1411851}{64\cdot1048576}
+ \le\kappa\le\frac{172265059639}{2^{40}} .
+\]
+Exact integer comparison yields the displayed theorem. The more precise approximate endpoints are $0.1356344880$ and $0.1566741591$.
+
+\section{Scope and prior work}
+Ravsky's 2003 paper establishes the existence and earlier bounds on the average asymmetry of binary words; our contribution is the effective rational approximation theorem and improved certified interval, not that existence theorem. The separate extremal max-factor versus max-prefix problem treated by Khaziev \cite{khaziev} concerns worst-case words rather than the average considered here. A targeted literature search dated December 22, 2026 did not identify a matching prior effective approximation or improved mean bounds, although priority remains provisional. An independent internal cold reconstruction checked the Markov-state sufficiency, floor-directed arithmetic, geometric center law and correction, and inspected the exact code; this is internal verification, not external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{ravsky} O. Ravsky, \emph{On the palindromic decomposition of binary words}, Journal of Automata, Languages and Combinatorics 8(1) (2003), 75--83, \url{https://arxiv.org/abs/1004.1278}.
+\bibitem{khaziev} G. Khaziev, \emph{A sharp bound on the palindromic length of factors and binary extremal words}, arXiv:2612.34732v1 (2026), \url{https://arxiv.org/abs/2612.34732}.
+\end{thebibliography}
+\end{document}
+

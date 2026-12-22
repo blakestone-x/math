@@ -21,6 +21,10 @@ These are selected for complete answers to named questions and breadth of indepe
 
 ## Highest reach
 
+**Binary hypercube unit-distance crossing number:** [Sharp Θ(4^d√d) order](../../Discrete-Geometry/Binary-Hypercube-Unit-Crossing-2145/README.md), all strict faithful unit-distance drawings, not ordinary unrestricted crossings.
+
+**Random palindrome partition constant:** [Computable constant and improved certified two-sided interval](../../Combinatorics/Ravsky-Random-Palindromic-Length-2146/README.md), .135634<κ<.156675, exact finite-state certificate and exponential error.
+
 **Kurz scoring committee connectedness question answered negatively:** [Exact five-voter game with exactly two isolated parameters](../../Scoring-Games/Kurz-Disconnected-Attainable-Parameters-2139/README.md). All canonical profiles certified by exact polynomial arithmetic.
 
 **Arbitrary finite-source random completion on rank-one hosts:** [All simple graphs, exact finite bound and equality](../../Random-Completion/ZWW-rank-one-all-graphs-2143/README.md), including nonbipartite graphs; supersedes rank-one forest scope. General graphons remain open.
