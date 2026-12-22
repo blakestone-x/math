@@ -1,0 +1,545 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\K}{\mathcal{K}}
+\title{An explicit angle-power threshold of \(7/4\) on the real projective plane}
+\author{Blake Stone}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For arbitrary probability measures on the real projective plane,
+we prove that the expected normalized acute angle to the power \(7/4\)
+is maximized uniquely, up to rotation, by equal mass on three mutually
+perpendicular lines. In the threshold terminology of Lim and McCann,
+this gives an explicit bound \(\alpha_{\Delta^2}\le7/4\), improving
+their qualitative estimate \(\alpha_{\Delta^2}<2\).
+The proof starts from an angle-power majorant with a localized
+error, obtains approximate isotropy and a small mixed-angle moment,
+and uses a determinant-weighted triple to localize the measure.
+A polar orthonormalization of conditional means and a one-sided
+semiconcavity estimate strengthen this localization to all support
+points. Finally a variance-refined cap-collapse inequality proves
+exact optimality. All scalar constants are checked by rational
+arithmetic.
+\end{abstract}
+\section{Statement and prior work}
+For lines in \(\mathbb R^3\) represented by unit vectors \(x,y\),
+write \(\theta(x,y)=\arccos|x\cdot y|\in[0,\pi/2]\).
+The normalized angular energy of a Borel probability measure
+\(\mu\) on \(\RP^2\) is
+\[
+ B_\alpha(\mu)=\iint
+ \left(\frac{2\theta(x,y)}{\pi}\right)^\alpha
+ d\mu(x)d\mu(y).
+\]
+There is no restriction on the size of its support.
+Equal mass on an orthogonal basis gives \(B_\alpha=2/3\)
+for every positive exponent.
+Fejes T\'oth's original conjecture~\cite{FT} is the
+case \(\alpha=1\). The threshold formulation, monotonicity
+in the exponent, local stability, and uniqueness for exponents
+above an abstract threshold were developed by Lim and
+McCann~\cite{LM}; their Corollary 3.8 gives the qualitative
+bound \(\alpha_{\Delta^d}<2\), using the majorization
+at \(2\) proved by Bilyk, Glazyrin, Matzke, Park and
+Vlasiuk in their Appendix A. The local and global
+support arguments in~\cite[Theorem 2.4 and Lemma 3.4]{LM}
+are relevant precedents. Our purpose is an explicit bound
+strictly below \(2\) in projective dimension two.
+Targeted literature checks on December 22, 2026 did not
+identify a competing explicit threshold below \(2\);
+priority of the explicit bound remains provisional.
+
+\begin{theorem}\label{main}
+For every probability measure \(\mu\) on \(\RP^2\),
+\[
+ B_{7/4}(\mu)\le\frac23.
+\]
+Equality holds precisely for measures of equal mass on
+three orthogonal lines. The same statement holds for every
+\(\alpha\ge7/4\).
+\end{theorem}
+
+The following proof is entirely analytic; the companion Python
+file checks only the strict rational scalar comparisons in it,
+not any geometric search. We use the standard bounds
+\(3.14<\pi<3.142<22/7\).
+Decimals in inequalities are terminating rationals.
+
+\section{A localized majorant}
+Throughout the proof fix \(\alpha=7/4\). Write
+\[
+ f(\theta)=\left(\frac{2\theta}{\pi}\right)^\alpha,\qquad
+ A=(2/\pi)^\alpha,\qquad
+ K(\theta)=\sin^2\theta\cos^2\theta.
+\]
+Put \(\delta_0=234/10^6\).
+\begin{lemma}\label{majorant}
+For all \(0\le\theta\le\pi/2\),
+\[
+ f(\theta)\le\sin^2\theta-\frac18K(\theta)
+       +\delta_0{\bf1}_{\{\theta\le0.1\}} .
+\]
+\end{lemma}
+\begin{proof}
+For \(\theta\le.1\), Taylor's lower bound gives
+\(\sin\theta\ge.998\theta\). Thus the right side without the
+error is at least \(b\theta^2\), where
+\(b=(7/8)(.998)^2\).
+The global maximum over \(\theta\ge0\) of
+\(A\theta^{7/4}-b\theta^2\) equals
+\[
+ \frac18\left(\frac{2}{\pi\cdot.998}\right)^{14}
+ <\frac{234}{10^6}.
+\]
+For \(.1\le\theta\le.2\), we have \(\sin\theta\ge.99\theta\) and
+\[
+ \frac{f(\theta)}{\theta^2}\le
+ (.637)^{7/4}10^{1/4}<.82.
+\]
+Their squared-angle gap exceeds \(K(\theta)/8\).
+For \(.2\le\theta\le\pi/4\), concavity of sine gives
+\(\sin\theta\ge(2\sqrt2/\pi)\theta>.9\theta\),
+and \(f(\theta)/\theta^2\le(.637)^{7/4}5^{1/4}<.68\),
+again enough.
+
+If \(\theta\ge\pi/4\), put \(t=\pi/2-\theta\) and \(z=2t/\pi\).
+Concavity of the \(3/4\)-power gives
+\(f(\theta)\le(1-z)(1-3z/4)\).
+Using \(\cos^2t\ge1-t^2\), we find
+\[
+ \sin^2\theta-f(\theta)\ge
+ \frac{7t}{2\pi}-\left(1+\frac3{\pi^2}\right)t^2
+ \ge\frac{11-\pi^2}{4\pi}t>.08t
+\]
+when \(0<t\le\pi/4\). If \(t\le.5\), then
+\(K(\theta)/8\le t^2/8\le.0625t\).
+If \(t\ge.5\), then \(\cos^2t<.8\), so
+\(K(\theta)/8\le .8t^2/8<.08t\).
+The endpoint \(t=0\) is immediate.
+\end{proof}
+
+\section{Quantitative initial localization}
+By compactness and continuity there is a maximizing
+probability measure \(\mu\). Since a balanced orthogonal basis
+is available, \(B_\alpha(\mu)\ge2/3\).
+Set
+\[
+ M=\int xx^{\mathsf T}\,d\mu(x),\qquad
+ a_0=\|M-I/3\|_F^2,\qquad
+ \K=\iint K(\theta(x,y))\,d\mu(x)d\mu(y).
+\]
+The matrix \(M\), independent of the choices of unit signs, is
+positive semidefinite with trace one, and
+\(\mathbb E\cos^2\theta=\tr M^2=1/3+a_0\).
+The localized error in Lemma~\ref{majorant} therefore gives
+\[
+ a_0+\K/8\le \delta_0\Pr(\theta\le.1)
+ \le\frac{\delta_0}{.99}(1/3+a_0),
+\]
+since \(\cos^2\theta\ge.99\) on the indicated cap.
+In particular
+\begin{equation}\label{defect}
+ a_0+\K/8\le\frac{\delta_0}{3(.99-\delta_0)}
+ <.000079,\qquad
+ \sqrt{a_0}<.0089,\quad \K<.000632 .
+\end{equation}
+
+\subsection{A determinant-weighted triple}
+Take independent \(\mu\)-samples \(x_1,x_2,x_3\), with
+arbitrary measurable unit representatives. Reweight their
+joint law by \(\det(x_1,x_2,x_3)^2/Z\), where
+\[
+ Z=\mathbb E\det(x_1,x_2,x_3)^2=6\det M.
+\]
+This identity follows by expanding both determinants and
+using independence. Let \(P=\sum_{i<j}(x_i\cdot x_j)^2\) and
+\(C=\sum_i\int K(\theta(x_i,y))d\mu(y)\).
+If \(\lambda_i=1/3+z_i\) are the eigenvalues of \(M\),
+then \(\sum_i z_i=0,\ \sum z_i^2\le.000079,\ |z_i|<.009\).
+Consequently
+\[
+ Z=6\left(\frac1{27}-\frac16\sum_i z_i^2+
+ z_1z_2z_3\right)>.222,\qquad
+ \lambda_{\max}(M)<.3423 .
+\]
+Integrating over the third sample gives
+\[
+ \int\det(x_i,x_j,x_k)^2d\mu(x_k)
+ =(x_i\times x_j)^{\mathsf T}M(x_i\times x_j)
+ \le\lambda_{\max}(M)\sin^2\theta(x_i,x_j).
+\]
+Integrating over both other samples gives
+\[
+ \int\det(x_i,x_j,x_k)^2d\mu(x_j)d\mu(x_k)
+ =2x_i^{\mathsf T}\operatorname{cof}(M)x_i
+ \le2\lambda_{\max}(M)^2.
+\]
+For the identity, diagonalize \(M\) and expand the determinant
+squared; the integrals of the mixed coordinate terms vanish,
+and each surviving squared term occurs twice.
+The expected \(P,C\) in the reweighted law are therefore
+less than \(4.65\K,\,3.17\K\), respectively. Choose a triple
+in the support with
+\begin{equation}\label{sample}
+ J=1.75 C+.57 P\le8.2\K .
+\end{equation}
+This follows from the preceding expectation bound and
+\(1.75(3.17)+.57(4.65)<8.2\), with a zero-expectation
+case included.
+
+\subsection{From the triple to an approximate basis}
+Let \(X\) have columns \(x_i\), and let \(G=X^{\mathsf T}X\).
+By \eqref{defect} and \eqref{sample},
+\(P<.0091\) and
+\(\|G-I\|_{\rm op}\le\|G-I\|_F=\sqrt{2P}<.136\).
+Take its polar decomposition \(X=QG^{1/2}\), so that
+the columns \(e_i\) of \(Q\) are orthonormal.
+Their squared chord shifts obey
+\begin{equation}\label{polar1}
+ \sum_i\|x_i-e_i\|^2=\|G^{1/2}-I\|_F^2
+ \le\frac{2P}{(1+\sqrt{1-.136})^2}<.54P.
+\end{equation}
+For a point \(y\), let \(t_i=(x_i\cdot y)^2\).
+Then \(\sum_i t_i\ge.864\) and
+\[
+ \sum_i K(\theta(x_i,y))
+ =\sum_i t_i(1-t_i)
+ \ge .864(1-\max_i t_i).
+\]
+Assign each \(y\) to a nearest \(x_i\) in angular metric.
+The average squared sine of this distance is thus at most
+\(C/.864<1.16 C\).
+The assigned mass \(\widehat m_i\) is at most
+\(\int t_i\,d\mu+1.16 C\), since pointwise its indicator
+is at most \(t_i+(1-\max_j t_j)\).
+Hence \(\widehat m_i<.3423+1.16 J/1.75<.35\).
+For an assigned \(y\), the cross product triangle inequality
+gives
+\(\sin\theta(y,e_i)\le\sin\theta(y,x_i)+\|x_i-e_i\|\).
+Define the squared sine localization error for the actual
+nearest orthogonal axis by
+\[
+ D_0=\int \sin^2\big(\min_i\theta(y,e_i)\big)\,d\mu(y).
+\]
+Using \eqref{polar1} and the \(L^2\) triangle inequality yields
+\[
+ \sqrt{D_0}\le\sqrt{1.16 C}
+       +\sqrt{\sum_i\widehat m_i\|x_i-e_i\|^2}
+ \le\sqrt{1.16 C}+\sqrt{.19 P}.
+\]
+Squaring with the elementary bound
+\((s+t)^2\le1.5s^2+3t^2\), we obtain
+\begin{equation}\label{D0}
+ D_0\le1.74 C+.57 P\le J\le8.2\K<.005183.
+\end{equation}
+
+\section{Polar orthonormalization of conditional means}
+Partition the measure into nearest-axis regions \(C_i\) for
+the basis \(e_i\), choosing measurable ties arbitrarily.
+Orient each unit representative \(y\in C_i\) towards \(e_i\).
+Let \(m_i=\mu(C_i)\) and let \(u_i\) be the conditional mean
+of these representatives in \(C_i\).
+For the assignment vector minus the vector of squared
+basis coordinates, its one positive component is
+\(1-\max_j (y\cdot e_j)^2\), equal to the absolute sum
+of its negative components. Hence its Euclidean norm is
+at most \(\sqrt2\) times that positive component.
+Taking expectations and using \eqref{defect}, \eqref{D0}
+gives
+\[
+ |m_i-1/3|\le\sqrt{a_0}+D_0<.014083,\qquad
+ \left(\sum_i(m_i-1/3)^2\right)^{1/2}
+ \le\sqrt{a_0}+\sqrt2 D_0<.01624.
+\]
+In particular \(m_i>1/3-.014083>.319\) and
+\begin{equation}\label{massratio}
+ \frac{\min_i m_i}{\max_i m_i}>.918 .
+\end{equation}
+The total within-cluster variance is
+\[
+ V=\sum_i m_i(1-\|u_i\|^2).
+\]
+Since \(e_i\cdot u_i\ge0\) and every nearest-axis cosine
+is at least \(1/\sqrt3\),
+\[
+ V\le2\int(1-\cos(\min_i\theta(y,e_i)))d\mu(y)
+ \le\frac{2}{1+1/\sqrt3}D_0<.006583.
+\]
+Let \(T\) be the sum of the unnormalized conditional
+covariance matrices. It is positive semidefinite with trace \(V\).
+Writing \(\mathcal C\) for the matrix with columns \(\sqrt{m_i}u_i\),
+we have
+\[
+ \mathcal C\mathcal C^{\mathsf T}=M-T,\qquad
+ \|M-T-I/3\|_F\le\sqrt{a_0}+V<.015483.
+\]
+The matrix \(M-T\) is positive definite. Write its polar
+factorization
+\[
+ \mathcal C=(M-T)^{1/2}Q',\qquad
+ e_i'=\text{column }i\text{ of }Q' .
+\]
+The new axes \(e_i'\) form an orthonormal basis. Dividing
+each eigenvalue square-root difference by the sum of roots
+gives
+\(\|(M-T)^{1/2}-I/\sqrt3\|_F
+< .88(.015483)\); the denominators exceed \(1/.88\)
+since the smallest eigenvalue is \(>1/3-.015483\).
+Likewise
+\(\|(\sqrt{m_i})-(1/\sqrt3)\mathbf1\|_2<.88(.01624)\).
+Therefore
+\begin{align}
+ \sum_i m_i\|u_i-e_i'\|
+ &\le \|\mathcal C-Q'\operatorname{diag}(\sqrt m)\|_F
+ <.88(.015483+.01624)<.028,\label{meanavg}\\
+ \|u_i-e_i'\|&<\frac{.88(.015483+.014083)}{.565}
+ <.047\quad\text{for each }i. \label{meanmax}
+\end{align}
+Here \(\sqrt{m_i}>.565\).
+For orientation and assignment control, note
+\[
+ e_i\cdot u_i\ge1-D_0/m_i>.98,\qquad
+ \|P_{e_i^\perp}u_i\|\le\sqrt{D_0/m_i}<.128 .
+\]
+The angle from \(e_i\) to the direction \(u_i\)
+is at most \(2(.128)/.98\), and from that direction
+to \(e_i'\) is at most \(2(.047)/.98\); their sum is
+less than \(.358\). These are oriented angles:
+\(e_i\cdot u_i>.98\) and \eqref{meanmax} imply
+\(e_i\cdot e_i'>0\). All points facing the old axis
+also face the new axis, since their old oriented angle
+is less than \(1\) (as \(\arccos(1/\sqrt3)<1\)),
+and \(1+.358<\pi/2\).
+
+\section{One-sided potential control and support localization}
+Let \(g(t)=f(\arccos|t|)\), \(t\in[-1,1]\), where
+\(A=(2/\pi)^{7/4}<.455\).
+We first show that \(g(t)-(3/8)t^2\) is concave.
+For \(0<t<1\), putting \(\theta=\arccos t\),
+\[
+ g'(t)=-A\alpha\frac{\theta^{\alpha-1}}{\sin\theta},
+ \qquad
+ g''(t)=A\alpha\theta^{\alpha-2}
+        \frac{\alpha-1-\theta\cot\theta}{\sin^2\theta}.
+\]
+If \(\theta\le.6\), then
+\(\theta\cot\theta\ge\cos\theta\ge.82>.75\),
+so \(g''\le0\).
+Otherwise
+\(\alpha-1-\theta\cot\theta\le(\alpha-1)\sin^2\theta\),
+since \((\alpha-1)\sin\theta\cos\theta\le\theta\).
+Hence
+\[
+ g''\le .455(1.75)(.75)(.6)^{-1/4}<.75 .
+\]
+Symmetry, the downward derivative jump at zero, and
+continuity at the endpoints give the stated concavity.
+
+The potential \(U_\mu(x)=\int g(x\cdot y)d\mu(y)\)
+is at most \(B_\alpha(\mu)\) everywhere, by varying
+towards a point mass; it equals \(B_\alpha(\mu)\ge2/3\)
+throughout the support by integration and continuity.
+Concavity applied separately to each cluster yields
+\begin{equation}\label{potential}
+ U_\mu(x)\le\sum_i m_i g(x\cdot u_i)+\frac38 V .
+\end{equation}
+
+Let \(\mu_*'=\frac13\sum_i\delta_{e_i'}\), and put
+\(d=\min_i\theta(x,e_i')\). Suppose \(d\ge.35\).
+Any positive difference
+\(g(x\cdot u_i)-g(x\cdot e_i')\) requires the absolute
+dot product to have decreased, so all intermediate
+angles are at least \(.35\).
+On \([.35,\pi/2]\), the maximum of
+\(A\alpha\theta^{\alpha-1}/\sin\theta\) occurs at an
+endpoint, as the sign of its logarithmic derivative
+is the sign of \(\alpha-1-\theta\cot\theta\),
+which increases. At \(.35\) this magnitude is bounded by
+\(.455(1.75)(1.31)/(1-.35^2/6)<1.12\);
+at \(\pi/2\) it is \(2\alpha/\pi<1.12\).
+Therefore the positive difference is at most
+\(1.12\,\|u_i-e_i'\|\), a bound also valid if the
+difference is nonpositive. The mass error against the
+balanced measure is at most half the mass \(\ell^1\)
+distance, since \(0\le g\le1\).
+Combining \eqref{meanavg}, \eqref{potential} and the
+mass and variance bounds gives
+\begin{equation}\label{potentialerror}
+ U_\mu(x)-U_{\mu_*'}(x)
+ <1.12(.028)+(\sqrt3/2)(.01624)+(3/8)(.006583)<.048 .
+\end{equation}
+
+But for any \(d\ge.35\),
+\begin{equation}\label{deficit}
+ \frac23-U_{\mu_*'}(x)>.0484.
+\end{equation}
+To see this, let \(e_1'\) be a nearest axis.
+Since \(f(\theta)\le2\theta/\pi\),
+\[
+ 3\left(\frac23-U_{\mu_*'}(x)\right)
+ \ge \frac2\pi\sum_{i=2,3}|x\cdot e_i'|-A d^\alpha.
+\]
+On \([.35,\pi/4]\) the sum is at least \(\sin d\).
+The resulting lower bound \(h(d)=(2/\pi)\sin d-A d^\alpha\)
+is concave. Its endpoints satisfy
+\[
+ \begin{split}
+ h(.35)&>(7/11)(.35-.35^3/6)-.455(.16)>3(.0484),\\
+ h(\pi/4)&=\sqrt2/\pi-2^{-\alpha}>.449-.298>3(.0484).
+ \end{split}
+\]
+For \(d\ge\pi/4\), each of the other absolute coordinates
+is at most \(\cos d\), so their sum is at least
+\(\sin^2d/\cos d\). The improved lower bound
+\[
+ h_2(d)=\frac2\pi\frac{\sin^2d}{\cos d}-A d^\alpha
+\]
+is increasing for \(\pi/4\le d<1\): the derivative
+of its first term is at least \((4/\pi)\sin d\),
+which is greater than \(A\alpha\), while the
+subtracted derivative is at most \(A\alpha\).
+At \(\pi/4\) it equals \(h(\pi/4)\).
+This proves \eqref{deficit}.
+
+Equations \eqref{potentialerror}, \eqref{deficit}
+contradict \(U_\mu(x)\ge2/3\) for a support point
+with \(d\ge.35\). Thus the entire support lies in
+the three new caps of radius \(r=.35\).
+The earlier assignments coincide with the new caps:
+the corresponding old axis is within \(r+.358<\pi/4\)
+of a point in the new cap, so it is uniquely closest
+among the old axes. The orientations are the same as
+proved above, and hence the masses and conditional
+vector means retain their bounds.
+
+\section{Variance-refined cap collapse}
+For each new cap \(i\), take independent \(x,x'\) in
+its conditional law \(\mu_i\) and write
+\(S_i=\mathbb E\|x-x'\|\).
+For two different caps set
+\(D_{ij}=\mathbb E_{x\sim\mu_i,y\sim\mu_j}|x\cdot y|\).
+We estimate first the cross loss relative to a measure
+with the same masses concentrated on the three axes,
+then the within-cap gain.
+
+In cap \(i\) write \(x=\sqrt{1-\|v\|^2}e_i'+v\),
+where \(v\perp e_i'\) and \(\|v\|\le\sin r\).
+The longitudinal graph has slope bounded by \(\tan r\),
+so transverse chord projection has length at least
+\(\cos r\,\|x-x'\|\).
+By Jensen's inequality for absolute values and
+\eqref{meanmax}, we obtain
+\[
+ \begin{split}
+ 2\sum_{j\ne i}D_{ij}
+ &\ge\mathbb E_{x,x'}\sum_{j\ne i}|(x-x')\cdot u_j|\\
+ &\ge(\cos r-.094)S_i.
+ \end{split}
+\]
+For a cross-cap pair put \(z=1-2\theta/\pi\), which
+lies in \([0,4r/\pi]\). Concavity of the
+\((\alpha-1)\)-power gives
+\[
+ 1-f(\theta)\ge[\alpha-(\alpha-1)z]z
+ \ge[\alpha-(\alpha-1)4r/\pi](2/\pi)|x\cdot y|.
+\]
+It follows using \eqref{massratio} that the ordered cross loss
+is at least
+\[
+ \sum_{i\ne j}m_i m_j\mathbb E[1-f(\theta)]
+ \ge \frac{.918}{\pi}
+ [1.75-.75(4r/\pi)](\cos r-.094)
+ \sum_i m_i^2 S_i
+ >.34\sum_i m_i^2 S_i .
+\]
+
+For the intra-cap term, let \(X,Y\) be independent
+samples in the cap, \(u=u_i\), and define
+\[
+ R=\|X-u\|,\quad R'=\|Y-u\|,\quad D=\|X-Y\|,
+ \quad v_i=\mathbb E R^2.
+\]
+Then \(v_i\le V/m_i<.006583/.319\),
+and \(R,R'\le r+.047=.397=:R_{\max}\).
+The triangle inequality gives \(D\le R_{\max}+\min(R,R')\).
+Also \(\mathbb E D\ge\mathbb E R\) by Jensen and
+\(\mathbb E D^2=2v_i\).
+Cauchy--Schwarz and independence give
+\[
+ \mathbb E[D\min(R,R')]
+ \le\sqrt{2v_i\,\mathbb E\min(R,R')^2}
+ \le\sqrt{2v_i}\,\mathbb E R.
+\]
+If \(S_i=\mathbb E D>0\), apply Jensen to the
+concave \((\alpha-1)\)-power using the probability
+law reweighted by \(D/S_i\):
+\[
+ \frac{\mathbb E D^\alpha}{S_i}
+ \le\left(\frac{\mathbb E D^2}{S_i}\right)^{\alpha-1}
+ \le(R_{\max}+\sqrt{2v_i})^{\alpha-1}
+ <(.601)^{3/4}.
+\]
+The case \(S_i=0\) is immediate. Since the intra-cap
+angles are at most \(2r=.7\),
+the chord bound \(D=2\sin(\theta/2)
+\ge\theta(1-\theta^2/24)\) implies
+\(\theta^\alpha\le1.04 D^\alpha\).
+Thus the within-cap energy obeys
+\[
+ \mathbb E f(\theta)
+ < .455(1.04)(.601)^{3/4}S_i
+ < .325 S_i
+\]
+when \(S_i>0\), and vanishes otherwise.
+
+The energy of the collapsed orthogonal measure of masses
+\(m_i\) is \(1-\sum_i m_i^2\). Subtracting the cross loss
+and adding the within-cap gain just estimated yields
+\[
+ B_\alpha(\mu)\le1-\sum_i m_i^2
+                -(.34-.325)\sum_i m_i^2S_i
+ \le\frac23.
+\]
+Since \(\mu\) was maximizing and the balanced basis
+achieves \(2/3\), equality forces all \(S_i=0\),
+hence each conditional law is a point mass.
+It also forces all masses \(1/3\) and every cross angle
+to be exactly \(\pi/2\). Conversely this configuration
+attains the bound. This proves Theorem~\ref{main} at \(7/4\).
+For every larger exponent, monotonicity
+of \(t^\alpha\) for \(t\in[0,1]\) gives the same bound
+and equality set.
+
+\section*{Scope and reproducibility}
+The result is unrestricted in support and weights of a
+probability measure on \(\RP^2\), and gives the explicit
+upper threshold bound \(\alpha_{\Delta^2}\le7/4\).
+It does not settle the original exponent-one conjecture
+or assert the finite equal-weight correction for numbers
+of lines not divisible by three. The elementary rational
+comparisons are reproduced by the companion Python file
+using standard-library exact fractions. The proof uses
+no optimization output or numerical geometry.
+
+\begin{thebibliography}{9}
+\bibitem{FT}
+L. Fejes T\'oth, \emph{\"Uber eine Punktverteilung auf der Kugel},
+Acta Math. Acad. Sci. Hungar. 10 (1959), 13--19.
+\bibitem{LM}
+T. Lim and R. J. McCann, with an appendix by
+D. Bilyk, A. Glazyrin, R. Matzke, J. Park and O. Vlasiuk,
+\emph{Maximizing expected powers of the angle between pairs
+of points in projective space},
+arXiv:2007.13052v3 (2021),
+\url{https://arxiv.org/abs/2007.13052}.
+\end{thebibliography}
+\end{document}
+

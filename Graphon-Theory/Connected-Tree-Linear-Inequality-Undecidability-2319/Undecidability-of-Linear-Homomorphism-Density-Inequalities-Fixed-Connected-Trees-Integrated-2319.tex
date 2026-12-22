@@ -1,0 +1,400 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\title{Undecidability of Linear Homomorphism-Density Inequalities in a Fixed Family of Connected Trees}
+\author{Blake Stone}
+\date{December 22, 2026 --- independently internally audited, external review draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+Universal validity of rational linear inequalities between ordinary graph homomorphism densities is undecidable even when every source graph is a connected tree, with all sources drawn from a single fixed finite family of diameter at most six. We first prove undecidability of polynomial inequalities in a fixed family of diameter-at-most-four tree densities (equivalently linear inequalities of forests). The arithmetic reduction forces tagged components whose positive degrees approximately follow an arithmetic ladder, and extracts its length via rational functions of tree densities. Quantitative rounding converts small residuals into positive integer ladder lengths, enabling a single polynomial-sign reduction from the Davis--Putnam--Robinson--Matiyasevich theorem. A universal-root amplification then converts these forest inequalities into linear inequalities involving connected trees alone. Strict counterexamples can be taken as rational finite-step graphons, and by approximation as finite simple graphs. Universally valid inputs are not recursively enumerable, while invalid ones are recursively enumerable.
+\end{abstract}
+
+\section{Statement and context}
+For a finite simple graph \(F\) and a graphon \(W:[0,1]^2\to[0,1]\) (symmetric, measurable), write
+\[
+t(F,W)=\int_{[0,1]^{V(F)}}\prod_{uv\in E(F)}W(x_u,x_v)\prod_{v\in V(F)}\dd x_v.
+\]
+For finite simple hosts \(G\), this agrees with normalized homomorphism counts on the associated adjacency step graphon. The empty product is one.
+
+Hatami and Norine \cite{HN} established undecidability for arbitrary finite graph sources. Blekherman, Raymond, and Wei \cite{BRW} extended the general-source result to broader classes of weighted kernels. The restrictions to ordinary tree sources and then connected linear inequalities are essential here; neither colored densities, induced densities, cyclic source graphs, nor tuples of independent hosts are used. The proof relies on the nonnegative bounded graphon setting and does not establish the same restricted-source result for signed kernels. Our explicit construction below also supplies strict negative witnesses in rational finite-step graphons.
+
+\begin{theorem}\label{main}
+There is a fixed finite collection \(\mathcal T\) of finite trees, every one of diameter at most four, such that the following problem is undecidable: given \(p\in\mathbb Q[z_T:T\in\mathcal T]\), determine whether
+\[
+p((t(T,W))_{T\in\mathcal T})\geq0
+\]
+for every graphon \(W\). The same holds with the quantifier over finite simple graph hosts, finite-step graphons, or rational finite-step graphons. The set of universally valid inputs is not recursively enumerable in each case, and its complement is recursively enumerable.
+In particular, there is no algorithm for universal validity of rational linear inequalities of ordinary homomorphism densities of forests, even with connected components drawn from a single fixed finite family of trees of diameter at most four.
+\end{theorem}
+For clarity, the result is not a statement about pure binomial inequalities, or about linear combinations restricted to connected trees alone. Polynomials permit products, and these products correspond to disjoint unions of source trees.
+
+We prove a constructive finite-variable reduction. All constants are deliberately wasteful.
+
+\section{Rooted tree expressions and rational extraction}
+Use the notation
+\[
+d(x)=\int W(x,y)\dd y,\quad M=\int d(x)\dd x,\quad
+D_W(x)=\int W(x,y)d(y)\dd y,
+\]
+\[
+V(x)=\int W(x,y)(d(y)-d(x))^2\dd y,\qquad
+Q(x)=\int W(x,y)(d(y)-d(x))^4\dd y.
+\]
+All equalities involving functions are understood almost everywhere. A rooted tree density is its homomorphism integral with the root coordinate fixed at \(x\). Products at one root glue distinct copies at that root, hence again give rooted trees; integrating the root yields an ordinary tree density. In particular \(d,D_W,V,Q\) are linear combinations of rooted tree densities of height at most two and at most \(1,2,3,5\) edges, respectively. This follows by binomial expansion: a term \(d(x)^a\int W(x,y)d(y)^b\dd y\) is a double star rooted at one endpoint, with \(1+a+b\) edges. We will also use edge integrals of polynomials in \(d(x),d(y)\), likewise ordinary double-star densities.
+
+Fix \(K\geq2\), using one reference type and \(K-1\) arithmetic types. Our first extraction is
+\[
+c_K=\frac1K\sum_{j=1}^K j^2,\qquad
+b=\frac{\int V}{c_K M},\qquad
+S^*(x)=\prod_{i=2}^K(V(x)-i^2 b d(x))^2.
+\]
+Whenever \(M>0\) and \(\int S^*d>0\), define
+\[
+L=2K-1,\qquad R=\frac{2^{L+1}+2}{2^L+2},\qquad
+h=\frac{\int S^*d^2}{R\int S^*d}.
+\]
+The numerator is strictly positive if the denominator is positive. Because \(0\leq d\leq1\), we have \(0<h\leq1/R<1\). Put \(h_j=jh\) and form the new tags
+\[
+S_j(x)=\prod_{i\neq j}(V(x)-i^2h^2d(x))^2,\qquad
+\ell_j=\int S_j(x)d(x)\dd x \quad (1\leq j\leq K).
+\]
+For each \(2\leq j\leq K\), set
+\[
+A_j(x)=d(x)(d(x)-h_j),\quad B_j(x)=d(x)^2+h_j d(x)-D_W(x),
+\]
+\[
+U_j=\int S_j A_j^2,\quad Z_j=\int S_j B_j^2,\qquad
+X_j=\frac{4U_j}{Z_j}.
+\]
+We call the extraction admissible when
+\[
+M>0,\quad \int S^*d>0,\quad
+\ell_j>0,\ U_j>0,\ Z_j>0\quad(2\leq j\leq K).
+\tag{1}\label{domain}
+\]
+All tested quantities are nonnegative whenever defined, and the conditions are successive. On this domain every \(X_j>0\). Every scalar here is a rational expression over \(\mathbb Q\) in a fixed finite family of connected tree densities (with \(K\) fixed). No square roots occur in the extraction.
+
+The polynomial residuals with these rational coefficients are
+\begin{align*}
+E_1&=\iint W(x,y)\prod_{i=1}^K((d(y)-d(x))^2-i^2h^2)^2\dd x\dd y,\\
+E_2&=\int(dQ-V^2),\\
+E_{3j}&=\int S_j(X_j B_j^2-4A_j^2)^2,\qquad 2\leq j\leq K,\\
+E&=E_1+E_2+\sum_{j=2}^KE_{3j}.
+\end{align*}
+Each is nonnegative: for \(E_2\), apply Cauchy--Schwarz for the row measure \(W(x,y)\dd y\). For the tree-family bound, \(E_1\) expands into double stars of at most \(4K+1\) edges, \(E_2\) into rooted products of at most six, and \(E_{3j}\) into rooted products of at most \(6(K-1)+8=6K+2\) edges. The extractions use no more. Every tree in these expansions has diameter at most four (rooted height at most two, or a double star). Thus throughout we may take \(\mathcal T=\mathcal T_K\) to consist of all trees of diameter at most four with at most \(6K+2\) edges.
+
+\section{Exact realization of squares}
+\begin{lemma}\label{realize}
+For arbitrary positive integers \(n_2,\ldots,n_K\), there is an admissible rational finite-step graphon with \(X_j=n_j^2\) for every \(j\geq2\), and with \(E=0\).
+\end{lemma}
+\begin{proof}
+Let \(n_1=1\). For a single component with integer \(N\geq1\), step \(s>0\), and physical measure \(\lambda>0\), use levels \(i=0,\ldots,N\) with desired degrees
+\[
+d_i=(N+1-i)s.
+\]
+Put \(r_i=\binom{N-1}{i}\) for \(0\leq i\leq N-1\) and \(r_{-1}=r_N=0\). Define \(a_i=(r_{i-1}+r_i)/(N+1-i)\) and \(A=\sum_{i=0}^Na_i\). The level measures are \(\mu_i=\lambda a_i/A\). The only nonzero entries connect consecutive levels \(i,i+1\), with symmetric edge weight
+\[
+w_i=\frac{s\lambda r_i}{A\mu_i\mu_{i+1}}
+=\frac{s A r_i}{\lambda a_i a_{i+1}}.
+\]
+For sufficiently small \(s>0\), these weights are at most one. The row degree at level \(i\) is exactly \(d_i\): the downward and upward incident edge measures sum to \(s\lambda(r_{i-1}+r_i)/A\), which divided by \(\mu_i\) gives \(d_i\). Here downward means toward the smaller degree. The fraction of the incident row measure directed downward is
+\[
+\alpha_i=\frac{r_i}{r_{i-1}+r_i}=\frac{N-i}{N}=\frac{d_i/s-1}{N}.
+\]
+Consequently every edge has absolute degree difference \(s\), and
+\[
+D_W(x)=d_i(d_i+s(1-2\alpha_i)),\quad
+d_i^2+s d_i-D_W(x)=\frac{2}{N}d_i(d_i-s).
+\tag{2}\label{exactrel}
+\]
+The formulas include both endpoints and \(N=1\); all \(a_i>0\).
+Write \(m_N=\sum_i(a_i/A)(N+1-i)>0\), the conditional mean degree in units of \(s\). Build \(K\) disjoint such components, component \(j\) with \(N=n_j\) and \(s=jh_0\), where \(h_0>0\) is chosen sufficiently small, and choose
+\[
+\lambda_j=\frac{(j m_{n_j})^{-1}}{\sum_{i=1}^K(i m_{n_i})^{-1}}.
+\]
+Then their physical measures sum to one, and the integrals of \(d\) on the \(K\) components are identical. Choose \(h_0\) rational and small enough to ensure all weights in \([0,1]\). Every number specifying the graphon is rational.
+
+On component \(j\), \(V=d j^2h_0^2\) and \(Q=d j^4h_0^4\). The equality of component integrals of \(d\) makes \(b=h_0^2\) in the extraction. Thus \(S^*\) vanishes off component 1 and on it is a positive constant times \(d^{2(K-1)}\). For \(n_1=1\), the conditional level measures are \(1/3,2/3\) with degrees \(2h_0,h_0\), respectively, so the ratio \(\int S^*d^2/\int S^*d\) is exactly \(h_0 R\). Hence extracted \(h=h_0\).
+
+The new tag \(S_j\) vanishes off component \(j\) and is strictly positive on that component. Relation \eqref{exactrel} implies \(Z_j=4U_j/n_j^2>0\): \(A_j\) is strictly positive on the top level, which has positive measure. Therefore \(X_j=n_j^2\) and all domain conditions hold. The edge differences, row variance, and relation \eqref{exactrel} give \(E_1=E_2=E_{3j}=0\).
+\end{proof}
+
+\section{Quantitative ladder rounding}
+The key point is that a small residual forces each extracted square close to an actual positive integer square, with a polynomially controllable error. All estimates below require only symmetry, measurability, and \(0\leq W\leq1\).
+
+\begin{lemma}\label{round}
+Let \(W\) be admissible and let \(n_j=\sqrt{X_j}\) for \(2\le j\le K\). Put
+\[
+C_0=(1+K^2)^{2(K-1)},\qquad B_0=100K+100.
+\]
+Suppose \(0<\theta\le10^{-6}\) satisfies
+\[
+\theta\le h,\quad
+\theta\le\frac1{1+\sum_{j=2}^K X_j},\quad
+\theta\le \frac{X_j}{1+X_j},\quad
+\theta\le\frac{\ell_j}{100 C_0}\quad (2\le j\le K),
+\tag{3}\label{theta}
+\]
+and \(E\le\theta^{B_0+20}\).
+Then for every \(j\ge2\) there is an integer \(m_j\ge1\) with
+\[
+|n_j-m_j|\le3\theta^2,\qquad |X_j-m_j^2|\le10\theta.
+\tag{4}\label{rounded}
+\]
+\end{lemma}
+\begin{proof}
+Set \(\delta=\theta^4\), \(\eta=\theta^2\), and \(\varepsilon=\theta^6\). The assumptions imply \(\sqrt\theta\le n_j\le\theta^{-1}\).
+
+\paragraph{Preliminary good vertices.}
+At \(x\), let \(e_1(x)\) be the inner row integral of \(E_1\), \(e_2(x)=d(x)Q(x)-V(x)^2\), and \(e_{3j}(x)=S_j(x)(X_jB_j(x)^2-4A_j(x)^2)^2\). All are nonnegative. Call a vertex provisionally good if \(d(x)\ge\delta\) and
+\[
+e_1(x)+e_2(x)+\sum_{j=2}^K e_{3j}(x)\le\theta^{B_0}.
+\]
+Among vertices with degree at least \(\delta\), the measure of those not provisionally good is at most \(\theta^{20}\) by Markov's inequality.
+
+For a provisionally good vertex \(x\), write \(\mathbb P_x\) for the probability measure \(W(x,y)\dd y/d(x)\). Set
+\[
+r(x,y)=\frac{(d(y)-d(x))^2}{h^2},\qquad
+g(x)=\mathbb E_x r=\frac{V(x)}{d(x)h^2}.
+\]
+The normalized row residual gives
+\[
+\mathbb E_x\prod_{i=1}^K(r-i^2)^2
+\le\theta^{B_0-4-4K},\qquad
+\mathbb E_x(r-g(x))^2\le\theta^{B_0-12}.
+\]
+Here the denominators are \(d(x)h^{4K}\) and \(d(x)^2h^4\), respectively. By Markov, the probability that \(r\) has distance greater than \(\theta^8\) from every \(i^2\) is at most \(\theta^{B_0-4-20K}\); also the probability of \(|r-g(x)|>\theta^8\) is at most \(\theta^{B_0-28}\). Both are much smaller than \(\theta^{20}/2\) for the stated \(B_0\). The intersection of the two complementary events is nonempty. Since distinct squares \(1^2,\ldots,K^2\) differ by at least three, there is a unique type \(j(x)\) with
+\[
+|g(x)-j(x)^2|\le2\theta^8.
+\]
+An edge from this vertex is called typical at \(x\) if \(|r(x,y)-j(x)^2|\le3\theta^8\). Its failure has probability at most \(\theta^{20}\), by the second Markov bound. For a typical edge from a vertex of type \(j\),
+\[
+\left|\left|\frac{d(y)-d(x)}{h_j}\right|-1\right|\le3\theta^8.
+\tag{5}\label{jump}
+\]
+This follows by dividing \(r-j^2\) by \(j^2\) and using \(|u-1|=|u^2-1|/(u+1)\) for \(u\ge0\).
+
+\paragraph{Incoming typicality.}
+Let \(I(x)\) be the integral in \(y\) of \(W(x,y)\) over provisionally good \(y\) for which the edge \(yx\) is not typical at \(y\). Symmetry and Fubini give \(\int I\le\theta^{20}\int d\le\theta^{20}\). Discard provisionally good \(x\) with \(I(x)>\theta^{10}\); their measure is at most \(\theta^{10}\). Call the remaining vertices good. The total discarded or non-good measure among vertices of degree at least \(\delta\) is at most \(2\theta^{10}\). Thus, at any good vertex, incoming atypical edge weight from provisionally good vertices is at most \(\theta^{10}\). Outgoing edge mass to the non-good vertices of degree at least \(\delta\) is at most \(2\theta^{10}\), since \(W\le1\). An edge typical at both good endpoints must connect the same type, by the disjointness of the intervals about the squared levels.
+
+\paragraph{Every required type exists.}
+Since \(0\le V\le d\) and \(h\le1\), \(S_jd\le C_0 d^{2(K-1)+1}\le C_0d\le C_0\). The contribution to \(\ell_j\) from degrees below \(\delta\) is at most \(C_0\delta\); that from higher-degree non-good vertices is at most \(2C_0\theta^{10}\). At a good vertex of another type \(i\ne j\), one factor in \(S_j\), namely \((V-i^2h^2d)^2\), is at most \(4\theta^{16}d^2\) by its type definition. The remaining factors bound the integrand by \(4C_0\theta^{16}\). Thus if no good vertices of type \(j\) had positive measure, its marker would satisfy
+\[
+\ell_j\le C_0(\theta^4+2\theta^{10}+4\theta^{16})<100C_0\theta,
+\]
+contradicting \eqref{theta}. In fact each required type has good positive-measure support.
+
+\paragraph{Approximate row law and bounds.}
+Fix a good vertex of type \(j\ge2\). For brevity let \(n=n_j\), \(z=d(x)/h_j\), and \(\Delta=(d(y)-d(x))/h_j\). Let \(\alpha=\mathbb P_x(\Delta<0)\), with zero increments counted as nonnegative. By \eqref{jump}, on typical edges the difference between \(\Delta\) and the sign convention \(+1\) for nonnegative, \(-1\) for negative, has magnitude at most \(3\theta^8\). Elsewhere \(|\Delta|\le1/h_j\le\theta^{-1}\). Thus
+\[
+|\mathbb E_x\Delta-(1-2\alpha)|\le3\theta^8+(1+\theta^{-1})\theta^{20}\le4\theta^8.
+\]
+Define \(\beta=(1-\mathbb E_x\Delta)/2=B_j(x)/(2 h_j d(x))\), so \(|\beta-\alpha|\le2\theta^8\).
+
+Since the other squared levels differ by at least three, the tag satisfies
+\[
+S_j(x)\ge(d(x)^2h^4)^{K-1}\ge\theta^{12(K-1)}.
+\]
+Also \(N B_j^2-4A_j^2=4h_j^2d(x)^2(N\beta^2-(z-1)^2)\) for \(N=n^2=X_j\). The bound on \(e_{3j}\) therefore implies
+\[
+\big|n^2\beta^2-(z-1)^2\big|^2
+\le\frac1{16}\theta^{B_0-12(K-1)-20}.
+\]
+Using \(|u-v|^2\le|u^2-v^2|\) for \(u,v\ge0\), the difference between \(n|\beta|\) and \(|z-1|\) is at most \(\theta^8\) (indeed much smaller). The difference between \(n|\beta|\) and \(n\alpha\) is at most \(2n\theta^8\le2\theta^7\). Hence
+\[
+\big||z-1|-n\alpha\big|\le\varepsilon.
+\tag{6}\label{rowlaw}
+\]
+In particular \(z\le1+n+\varepsilon\). If \(z<1-3\theta^8\), no typical negative increment is possible because \(d(y)\ge0\); then \(\alpha\le\theta^{20}\), and \eqref{rowlaw} gives \(1-z\le\varepsilon+n\theta^{20}\le2\varepsilon\). Otherwise the same bound is immediate. We have proved
+\[
+1-2\varepsilon\le z\le1+n+\varepsilon.
+\tag{7}\label{range}
+\]
+Consequently any good vertex of this type has degree \(d(x)\ge h_j/2\ge\theta/2\).
+
+\paragraph{Directional good neighbors.}
+If \(z\ge1+\eta\), \eqref{rowlaw} implies \(\alpha\ge(\eta-\varepsilon)/n\ge\theta^3/2\). At least \(\theta^3/2-\theta^{20}\ge\theta^3/3\) of the row probability consists of typical negative increments. Their edge mass is at least \(\theta^4/6\). Every such neighbor has
+\[
+d(y)\ge h_j(z-1-3\theta^8)\ge\theta^3/2>\delta.
+\]
+Remove non-good neighbors of degree at least \(\delta\) and incoming atypical edges to provisionally good vertices, altogether mass at most \(3\theta^{10}<\theta^4/6\). There remains a good same-type neighbor reached by a decrease \(1\pm3\theta^8\) in \(z\).
+
+If \(z\le1+n-\eta\), then \eqref{range} and \(n\ge\sqrt\theta\) imply \(|z-1|\le\max(2\varepsilon,n-\eta)=n-\eta\). Hence \((1-\alpha)n\ge\eta-\varepsilon\) by \eqref{rowlaw}, and the same lower mass bound applies to typical positive increments. Their endpoint degree is at least \(h_j/2\), hence above \(\delta\), and the identical removal argument supplies a good same-type neighbor reached by an increase \(1\pm3\theta^8\) in \(z\). These conclusions are all in the almost-everywhere sense; the remaining sets have positive row measure. Taking the good domain inside a single full-measure set where the displayed row formulas hold permits each neighbor to be chosen there.
+
+\paragraph{Walking between endpoints.}
+Start at any good vertex of type \(j\), which exists. While \(z\ge1+\eta\), choose a good decreasing neighbor. Every decrease is at least \(1-3\theta^8>1/2\), and all good vertices of this type obey \eqref{range}. Thus in finitely many steps we reach \(z_0\in[1-2\varepsilon,1+\eta)\). Starting there, choose increasing neighbors while \(z\le1+n-\eta\). This stops at some \(z_m\in(1+n-\eta,1+n+\varepsilon]\), with \(m\le2(n+2)\le4\theta^{-1}\), and
+\[
+|(z_m-z_0)-m|\le3m\theta^8.
+\]
+The endpoint estimates give
+\[
+|(z_m-z_0)-n|\le2\eta+3\varepsilon.
+\]
+It follows that \(|m-n|\le2\theta^2+3\theta^6+12\theta^7\le3\theta^2\). Since \(n\ge\sqrt\theta\), this ensures \(m\ge1\). Finally \(|m^2-n^2|\le3\theta^2(2n+3\theta^2)\le10\theta\). This completes the rounding for each type.
+\end{proof}
+
+\section{A single signed polynomial}
+For any polynomial \(P\in\Z[x_2,\ldots,x_K]\), there is an effective rational function of the tree profile which is negative for some graphon if and only if \(P\) has a zero on positive integer squares. We then turn it into a polynomial without changing strict-negativity feasibility.
+
+Let \(D=\deg P\) (take \(D=0\) for the zero polynomial), \(C=\sum |\text{coefficients of }P|\). On the admissible domain define
+\[
+\theta=\frac{h}{
+10^6 C_0(1+C)(D+1)(12+\sum_{j=2}^KX_j)^{D+2}}
+\prod_{j=2}^K
+\frac{X_j}{1+X_j}\frac{\ell_j}{1+\ell_j}.
+\tag{8}\label{tolerance}
+\]
+This is strictly positive and rational in the profile, and satisfies all inequalities \eqref{theta}. Consider the rational function
+\[
+\mathcal R_P=P(X_2,\ldots,X_K)^2-\frac14+\frac{E}{\theta^{B_0+20}}.
+\tag{9}\label{objective}
+\]
+If it is negative, then \(|P(X)|<1/2\) and \(E<\theta^{B_0+20}\). Lemma \ref{round} gives positive integer squares \(Y_j=m_j^2\) with \(\max_j|Y_j-X_j|\le10\theta\). All coordinates \(X,Y\) are contained in \([0,12+\sum X]\). For a monomial of degree \(a\le D\), telescoping its \(a\) coordinate factors bounds the difference by \(a(12+\sum X)^{a-1}\max_j|Y_j-X_j|\) (the degree zero case is constant). Therefore
+\[
+|P(Y)-P(X)|\le10\theta C D (12+\sum X)^{D-1}<1/4,
+\]
+with the constant-polynomial case interpreted separately. Thus \(|P(Y)|<3/4\); because \(P(Y)\) is an integer, \(P(Y)=0\).
+
+Conversely, if \(P\) vanishes on positive integer squares, Lemma \ref{realize} gives an admissible rational finite-step graphon realizing these squares exactly, with \(E=0\), so \(\mathcal R_P=-1/4\).
+
+\begin{lemma}\label{clear}
+There is an effectively constructed polynomial \(F_P\in\mathbb Q[z_T:T\in\mathcal T_K]\) with the following properties on every graphon: it is zero whenever extraction is not admissible, and when admissible its sign is the same as the sign of \(\mathcal R_P\).
+\end{lemma}
+\begin{proof}
+We spell out how to clear the successive domain tests in \eqref{domain}. Starting with the profile variables, represent each rational expression by a pair of rational polynomials (numerator, denominator), using the formal arithmetic rules for sums, products and reciprocals. Do not cancel common factors. Begin the list of gate polynomials with \(M\). On \(M>0\), the denominator for every expression defining the next test \(\int S^*d\) is nonzero; add its numerator to the gate list. At each successive test in \eqref{domain}, add its numerator to the list. The numerator vanishes if and only if that test vanishes when earlier tests hold, since the denominators in this construction come from the earlier nonzero tests. The tests are nonnegative where defined, so failure means zero. The remaining divisions in \eqref{tolerance} and \eqref{objective} are by strictly positive expressions on the admissible domain. Hence obtain a formal numerator-denominator pair \((p_P,q_P)\) for \(\mathcal R_P\), with \(q_P\ne0\) throughout that domain. Let \(G\) be the product of the gate polynomials, and define \(F_P=G^2p_Pq_P\).
+
+If admissibility fails, take the first failed test; its numerator gate is zero, all earlier denominators being nonzero. Thus \(F_P=0\), whether or not later expressions would be defined as rational functions. If admissibility holds, \(G^2q_P^2>0\), giving \(F_P=G^2q_P^2\mathcal R_P\), as required. The gate construction uses only effective finite polynomial arithmetic.
+\end{proof}
+
+Combining the lemmas,
+\[
+\exists W:\ F_P((t(T,W))_{T\in\mathcal T_K})<0
+\quad\Longleftrightarrow\quad
+\exists m_2,\ldots,m_K\in\N_{>0}:\ P(m_2^2,\ldots,m_K^2)=0.
+\tag{10}\label{reduction}
+\]
+In the right-to-left direction a rational finite-step graphon suffices. The proof of the reverse direction applies to every graphon, including all adjacency step graphons.
+
+\section{Fixed family and undecidability}
+Fix a recursively enumerable nonrecursive subset \(\mathcal U\) of the positive integers. The Davis--Putnam--Robinson--Matiyasevich theorem \cite{Davis,Matiyasevich} gives a single integral polynomial \(H(a,y_1,\ldots,y_s)\), with a fixed finite number \(s\) of auxiliary variables, such that \(a\in\mathcal U\) if and only if \(H(a,\mathbf y)=0\) has a solution with \(\mathbf y\in\Z^s\). The integer-variable version follows, for example, from the positive-integer version by replacing a positive witness by one plus the sum of four integer squares (Lagrange's theorem).
+
+Every integer is a sum of two differences of positive integer squares. Indeed every odd integer of absolute value at least three is one such difference; for \(1\) use \(3^2-4^2+3^2-1^2\) and negate for \(-1\). A positive even integer \(u\) is \((u+3)-3\), a difference of two odd integers at least three, and each is itself a difference of positive squares. Negate for negative even integers; zero follows by repeated equal squares.
+
+Consequently take \(K=4s+1\) (assume \(s\ge1\)), and effectively substitute one expression \(x_i-x_{i+1}+x_{i+2}-x_{i+3}\) in disjoint blocks of four variables \(x_2,\ldots,x_K\) for each integer \(y_j\) of \(H(a,\mathbf y)\). This gives an integral polynomial \(P_a\) in a fixed number \(K-1\) of variables, and
+\[
+a\in\mathcal U
+\quad\Longleftrightarrow\quad P_a \text{ vanishes on a tuple of positive integer squares.}
+\]
+By \eqref{reduction}, \(a\in\mathcal U\) if and only if the rational polynomial \(F_{P_a}\) fails universal nonnegativity on graphons. This reduction has a fixed source family \(\mathcal T_K\), independent of \(a\). Any algorithm deciding universal nonnegativity would decide \(\mathcal U\), impossible. If universally valid inputs were recursively enumerable, then the complement of \(\mathcal U\) would be recursively enumerable by this effective reduction. Since \(\mathcal U\) is recursively enumerable and not recursive, that is likewise impossible.
+
+The same reduction already works on rational finite-step graphons. To see the equivalence of strict-negativity feasibility with finite simple graph hosts, any graphon can be approximated simultaneously in the densities of finitely many source graphs by finite simple graphs. For completeness, sample independently uniform vertex labels and then independently sample each edge with its corresponding graphon probability. For a fixed graph \(F\), the average of the homomorphism indicators has expectation tending to \(t(F,W)\): non-injective maps contribute \(O_F(1/N)\) as the host order \(N\to\infty\), while injective maps have exactly the required expectation. The variance tends to zero since disjoint-image maps are independent and the proportion of pairs with intersecting images is \(O_F(1/N)\). A union bound for finitely many \(F\) gives simultaneous approximation. Polynomial continuity preserves a strict negative value once the errors are sufficiently small. The converse follows by passing from a finite simple graph to its adjacency step graphon. For all host classes of the theorem, nonvalid inputs are therefore recursively enumerable by exhaustive enumeration of finite simple hosts and exact rational homomorphism counts.
+
+Finally \(t(T_1,W)t(T_2,W)=t(T_1\sqcup T_2,W)\), likewise for any number of factors. Thus polynomial inequalities from the fixed family are exactly rational linear inequalities on forests with components in that family, allowing the constant term via the single isolated vertex. This proves Theorem \ref{main}.
+
+\section{Connected linear inequalities}
+The preceding theorem uses products of tree densities. We next replace those products by linear combinations of connected trees themselves.
+\begin{theorem}\label{mainconnected}
+There exists a fixed finite collection \(\mathcal S\) of connected finite trees, all of diameter at most six, such that the following decision problem is undecidable: given rational coefficients \((c_S)_{S\in\mathcal S}\), determine whether
+\[
+\sum_{S\in\mathcal S}c_S t(S,W)\geq 0
+\]
+for every graphon \(W\). The same holds for finite simple graph hosts, finite-step graphons, and rational finite-step graphons. For each host class, valid inputs are not recursively enumerable and invalid inputs are recursively enumerable.
+\end{theorem}
+
+\section{A connection lemma}
+For a graphon \(W\), write \(d(x)=\int W(x,y)\dd y\). For each tree \(T\), choose a root \(r_T\) and let \(\tau_T(W;y)\) denote the rooted homomorphism integral with that root coordinate fixed at \(y\). Thus \(0\le\tau_T\le1\) and \(\int\tau_T(W;y)\dd y=t(T,W)\).
+
+\begin{lemma}\label{connect}
+Let \(\mathcal T\) be a fixed finite collection of ordinary trees rooted at vertices of eccentricity at most \(r\). There is an effective transformation from a rational polynomial \(F\) in the coordinates indexed by \(\mathcal T\) to a rational linear combination \(L_F\) of connected tree densities with source diameter at most \(2r+2\), having these properties:
+\begin{enumerate}
+\item If \(F((t(T,W))_T)\ge0\) for every graphon \(W\), then \(L_F(W)\ge0\) for every graphon \(W\).
+\item If some graphon \(W_*\) satisfies \(F((t(T,uW_*))_T)<0\) for all sufficiently small \(u>0\), then \(L_F(W)<0\) for some graphon \(W\). If \(W_*\) is rational finite-step, a rational finite-step negative witness exists.
+\end{enumerate}
+The connected source sizes in \(L_F\) can be bounded in terms of the sizes of trees in \(\mathcal T\) and the total degree of \(F\) alone, irrespective of the coefficients.
+\end{lemma}
+\begin{proof}
+Write \(F(z)=\sum_{\alpha} f_\alpha z^\alpha\), where \(\alpha\) ranges over finitely supported nonnegative integer vectors, and use \(|\alpha|=\sum_T\alpha_T\). Put
+\[
+C_F=\sum_\alpha |f_\alpha|(1+|\alpha|),\quad
+A=\max\left(\{0\}\cup\left\{\sum_T\alpha_T |E(T)|: f_\alpha\ne0\right\}\right),\quad B=2A+2.
+\]
+The empty polynomial \(F=0\) is permitted. Define
+\[
+z_T(W;x)=\int W(x,y)\tau_T(W;y)\dd y.
+\]
+These numbers belong to \([0,1]\), and
+\[
+0\le t(T,W)-z_T(W;x)
+=\int(1-W(x,y))\tau_T(W;y)\dd y\le1-d(x).
+\]
+By telescoping each monomial, \(F\) has Lipschitz constant at most \(C_F\) for the sup norm on the unit cube. Consider
+\[
+L_F(W)=\int d(x)^B
+\big[F((z_T(W;x))_T)+C_F(1-d(x))\big]\dd x.
+\tag{1}\label{formula}
+\]
+The bracket is at least \(F((t(T,W))_T)\), proving property 1.
+
+Every term in the integral is the homomorphism density of a connected tree: \(z_T(W;x)\) attaches an independent copy of \(T\) by one edge from the distinguished vertex \(x\) to \(r_T\); multiplication of these terms glues their distinguished vertices, and multiplication by \(d(x)^B\) attaches \(B\) leaves. Integrating at \(x\) removes the distinguished label. The two penalty terms are stars with \(B\) and \(B+1\) edges. All copies are otherwise disjoint, hence no cycles or parallel edges arise, and the maximum distance to the distinguished vertex is \(r+1\). The resulting diameter is at most \(2r+2\) (also for the stars). The largest edge count is at most
+\[
+B+\max\left(1,\max_{\alpha:f_\alpha\ne0}\sum_T (|E(T)|+1)\alpha_T\right).
+\tag{2}\label{edgecount}
+\]
+This bound is computable from \(F\) and bounded uniformly under a fixed input degree bound. Formula \eqref{formula} is a rational linear combination of ordinary connected trees.
+
+For property 2, suppose \(W_*\) has the required negative dilations. Since \(t(T,uW_*)=u^{|E(T)|}t(T,W_*)\), the univariate quantity \(F((t(T,uW_*))_T)\) is a polynomial in \(u\) of degree at most \(A\), strictly negative for every sufficiently small \(u>0\). Its first nonzero coefficient is negative. Hence there are constants \(c>0,u_0>0\) such that
+\[
+F((t(T,uW_*))_T)\le -c u^A\qquad (0<u<u_0,\ u<1).
+\tag{3}\label{witness}
+\]
+This remains true if \(A=0\), when the polynomial is constant.
+
+Take \(\lambda=u^{A+1}\), and form \(W^{(u)}\) on two parts of measures \(1-\lambda,\lambda\). On the old part put a rescaled copy, in vertex measure, of \(uW_*\); all edges incident to the new part, including within that part, have weight one. Thus the new vertices are universal: for almost every \(x\) there, \(d(x)=1\) and \(z_T(W^{(u)};x)=t(T,W^{(u)})\). For old vertices \(d(x)\le u(1-\lambda)+\lambda\le2u\). For every fixed \(T\), the sampled homomorphism integral differs from \(t(T,uW_*)\) in magnitude by at most \(1-(1-\lambda)^{|V(T)|}\le |V(T)|\lambda\): the conditional contribution with all vertices in the old part agrees exactly, and all other values are in \([0,1]\). Let \(v=\max_{T\in\mathcal T}|V(T)|\). By the Lipschitz bound and \eqref{witness}, for small enough \(u>0\),
+\[
+F((t(T,W^{(u)}))_T)\le -c u^A+C_F v\, u^{A+1}\le-\frac c2 u^A.
+\tag{4}\label{newwitness}
+\]
+The contribution to \eqref{formula} from the universal part is then at most \(-\lambda(c/2)u^A=-(c/2)u^{2A+1}\). On the old part the bracket is bounded above by \(\sum_\alpha |f_\alpha|+C_F\le2C_F\), yielding an upper bound \(2C_F (2u)^B\) for its contribution. Since \(B=2A+2\),
+\[
+L_F(W^{(u)})\le-\frac c2 u^{2A+1}+2^{B+1}C_F u^{2A+2}<0
+\]
+for sufficiently small \(u>0\). If \(W_*\) has rational block measures and weights, take \(u>0\) rational sufficiently small, making all new measures and weights rational as well.
+\end{proof}
+
+\section{Application to the arithmetic-ladder family}
+For precision we state the exact input used from the preceding arithmetic-ladder theorem. There is a recursively enumerable nonrecursive set \(\mathcal U\) of positive integers, a fixed finite family \(\mathcal T\) of trees of diameter at most four, and an effective map \(a\mapsto F_a\), where \(F_a\) is a rational polynomial in the coordinates indexed by \(\mathcal T\), such that:
+\begin{enumerate}
+\item For \(a\notin\mathcal U\), \(F_a(t(\mathcal T,W))\ge0\) for every graphon \(W\).
+\item For \(a\in\mathcal U\), the exact realization is a family of rational finite-step graphons \(W_h\) for every sufficiently small rational \(h>0\), with fixed block measures and each nonzero block weight a positive constant times \(h\), such that \(F_a(t(\mathcal T,W_h))<0\).
+\item The total degree of \(F_a\) is bounded by a constant independent of \(a\).
+\end{enumerate}
+The preceding reduction obtains item 3 as follows. Fix a single Diophantine polynomial representing membership in \(\mathcal U\) via Davis--Putnam--Robinson--Matiyasevich, then substitute fixed differences of positive squares into its fixed finite number of witness variables. The input \(a\) is specialized to an integer parameter, so the number of monomials and degree in the remaining variables admit uniform bounds. In the preceding proof, the tree source bound, reference scale extraction, type markers, row residuals and gate tests depend only on the fixed number of variables. Its tolerance and penalty use an exponent determined by the polynomial degree and fixed exponents determined by that number of variables; one may uniformly take the maximum degree before specializing \(a\). The coefficient norm appearing in the tolerance changes coefficients only. Formal numerator--denominator arithmetic without cancellation and polynomial gates therefore have uniformly bounded expression size and degrees. This yields item 3. Item 2 follows from the exact realization there: fixed integer ladder lengths give block measures independent of \(h\), and the block weights are linear in \(h\). The extraction equals the squared ladder lengths for every permissible \(h\), all residuals vanish, and the rational objective is identically \(-1/4\). Its polynomial gates and denominator factors are nonzero on those witnesses, preserving strict negativity. No effective knowledge of the ladder lengths is needed to compute \(F_a\).
+
+For item 2, select a sufficiently small rational \(h_*>0\) in this family and set \(W_*=W_{h_*}\). Then \(W_h=(h/h_*)W_*\) whenever \(0<h<h_*\). The construction and sign identity apply also for real \(h\) in this interval (or use continuity and the fact that the polynomial has negative leading coefficient on small rationals). Hence the second hypothesis of Lemma \ref{connect} holds. Root each member of \(\mathcal T\) at a center: a tree of diameter at most four has a center of eccentricity at most two. The lemma now yields the effective map \(a\mapsto L_{F_a}\), with connected source diameters at most six. Its edge-count bound \eqref{edgecount} and item 3 give a single finite family \(\mathcal S\) containing every source needed for every \(a\). Pad coefficients by zero when necessary. We obtain
+\[
+a\in\mathcal U\quad\Longleftrightarrow\quad
+\exists W:\ L_{F_a}(W)<0.
+\]
+The negative witness may be chosen rational finite-step. This proves both undecidability and failure of recursive enumerability of valid inputs for graphons, finite-step graphons, and rational finite-step graphons.
+
+The strict negative graphon value can also be approximated by finite simple graph hosts: sample a graph from a graphon, and its finitely many required homomorphism densities simultaneously approach their graphon values in probability (the expectations differ by at most the proportion of non-injective maps; the variance is bounded by the proportion of intersecting image pairs). A fixed strictly negative linear combination remains negative under sufficiently close approximation. Conversely every finite simple graph has an adjacency step graphon realizing exactly its normalized homomorphism counts. Thus invalidity is equivalent for all the host classes in Theorem \ref{mainconnected}. Exhaustively enumerate finite simple graphs and evaluate the rational linear combinations exactly to semidecide invalidity. This concludes the proof of Theorem \ref{mainconnected}.
+
+
+\section{Scope and reproducibility}
+The reduction is effective: for each input polynomial, generate the finitely many rooted monomial expansions, unroot them, collect isomorphic trees by any finite graph-isomorphism algorithm, apply \eqref{tolerance}--\eqref{objective}, and use Lemma \ref{clear}. There is no need to solve or enumerate the Diophantine solutions while constructing the polynomial. The exact realization uses a rational graphon with finitely many levels whenever a solution exists. The rounding proof is quantitative precisely to avoid an unjustified implication from exact constrained feasibility to unconditional single-sign validity.
+
+The proof establishes undecidability for connected linear combinations, but not for pure binomial inequalities, profiles using only paths, or signed kernels. The diameter-six bound is not claimed sharp. At diameter at most two, linear inequalities are decidable: each connected source is a star, so a linear expression is the integral of a univariate polynomial in the vertex degree. Constant graphons realize every degree in the unit interval, hence universal nonnegativity is exactly univariate polynomial nonnegativity on that interval. The use of a fixed nonrecursive enumerable set and its single Diophantine polynomial establishes existence of a fixed finite family, without optimizing its size. Targeted literature searches on December 22, 2026 for forest, tree, and tree density profile versions of homomorphism-inequality undecidability identified the general-source results \cite{HN,BRW}, but no matching fixed bounded-diameter tree-source result. The literature novelty conclusion is provisional pending external scrutiny; the mathematical theorem is independent of that conclusion. No external peer review is represented by this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{HN} H. Hatami and S. Norine, Undecidability of linear inequalities in graph homomorphism densities, \emph{J. Amer. Math. Soc.} \textbf{24} (2011), 547--565. \href{https://arxiv.org/abs/1005.2382}{arXiv:1005.2382}.
+\bibitem{BRW} G. Blekherman, A. Raymond and F. Wei, Undecidability of polynomial inequalities in weighted graph homomorphism densities, \emph{Forum Math. Sigma} \textbf{12} (2024), e40. \href{https://doi.org/10.1017/fms.2024.19}{doi:10.1017/fms.2024.19}.
+\bibitem{Davis} M. Davis, Hilbert's tenth problem is unsolvable, \emph{Amer. Math. Monthly} \textbf{80} (1973), 233--269. \href{https://www.cs.cmu.edu/~cdm/resources/Davis1973-Hilbert-10.pdf}{Full text}.
+\bibitem{Matiyasevich} Yu. V. Matiyasevich, Diophantine representation of enumerable predicates, \emph{Math. USSR-Izv.} \textbf{5} (1971), 1--28. \href{https://doi.org/10.1070/IM1971v005n01ABEH001004}{doi:10.1070/IM1971v005n01ABEH001004}.
+\end{thebibliography}
+\end{document}

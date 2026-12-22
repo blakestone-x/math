@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\DP}{P_{\rm DP}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{No Polynomial Stabilization Threshold for the DP Color Function of Bipartite Graphs}
+\author{Blake Stone\\\small Independent research, internal review draft}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kaul, Mudrock, Sharma and Ullyot proved that for each bipartite graph its DP color function eventually agrees with a Tutte forest specialization, and asked whether a polynomial threshold in graph order suffices. We answer negatively. For $K_{d,d}$ the stabilization threshold is at least $\exp(\Omega(\sqrt d))$. Two ingredients bridge existence of covers and the actual coloring-count equality: a strict broken-circuit comparison shows that, for $q\ge2|E(G)|$, the forest polynomial is attained precisely by cycle-shattering full covers; a Schatten-moment argument forces a vertex-rainbow cycle in any regular bipartite locally injectively vertex-colored graph on fewer than exponentially many vertices in the square root of its degree. We also adapt the recursive abelian labels of Kane, Lovett and Rao to obtain an all-integer exponential upper bound in graph order.
+\end{abstract}
+\section{Introduction and main results}
+For a finite simple graph $G$ on $n$ vertices with $m$ edges, its DP color function $\DP(G,q)$ is the minimum number of proper correspondence colorings over $q$-fold covers \cite{KM}. Define
+\[
+F_G(q)=\sum_{\substack{J\subseteq E(G)\\ (V(G),J)\ {\rm acyclic}}}
+ (-1)^{|J|} q^{c(J)},
+\]
+where $c(J)$ is the number of components of the spanning graph $(V(G),J)$. This is the forest polynomial appearing in the Tutte specialization $(-1)^{n-c(G)}q^{c(G)}T_G(1-q,1)$.
+
+Kaul, Mudrock, Sharma and Ullyot \cite[Theorem 3]{KMSU} prove that for every bipartite graph $G$, $\DP(G,q)=F_G(q)$ whenever $q\ge m+2^m$. After their Theorem 5, they specifically ask whether the stabilization threshold can be lowered to a polynomial in $|V(G)|$. We answer their question in the negative, obtaining a superpolynomial obstruction to the equality itself, not just to a particular sufficient construction.
+\begin{theorem}\label{main}
+For all integers $d$ sufficiently large and all integers $q$ satisfying
+\[
+2d^2\le q<\frac{\exp(\sqrt{d/e}-1)}{2d},
+\]
+one has
+\[
+\DP(K_{d,d},q)>F_{K_{d,d}}(q).
+\]
+In particular no polynomial in graph order can serve as a universal stabilization threshold for the bipartite DP color function.
+\end{theorem}
+Our first ingredient is a stronger comparison than needed asymptotically:
+\begin{theorem}\label{strict}
+Let $G$ be bipartite and $H$ a full $q$-fold cover. For each simple cycle $C$ let $f_C$ be the number of assignments to its vertex fibers satisfying every edge matching on that cycle. Then, for every integer $q\ge1$,
+\[
+\DP(G,H)-F_G(q)\ge
+\left(2-(1+1/q)^m\right)\sum_{C} f_C q^{n-|C|},
+\]
+where $|C|$ denotes its length and the sum is over unoriented simple cycles. Consequently for $q\ge2m$ the inequality $\DP(G,H)\ge F_G(q)$ is strict unless $H$ is cycle-shattering, that is, $f_C=0$ for every simple cycle. Equality holds for every cycle-shattering full cover.
+\end{theorem}
+In particular when $q\ge2m$, the actual minimum equals $F_G(q)$ if and only if there is a cycle-shattering full cover. Theorem \ref{strict} removes the exponential requirement from the comparison part of \cite[Theorem 3]{KMSU}; only the existence of suitable covers can force a superpolynomial stabilization threshold.
+
+Our second ingredient is a degree bound for vertex-rainbow-free graphs.
+\begin{theorem}\label{rainbow}
+Let $L$ be a finite $d$-regular simple bipartite graph on $N$ vertices with $d\ge1$, whose vertices are colored so that each color class lies in one bipartition shore and the neighbors of each vertex have distinct colors. If $L$ contains no simple cycle with pairwise distinct vertex colors, then for every integer $k\ge2$,
+\[
+d\le k(k-1)N^{1/k}.
+\]
+In particular for $N\ge3$ we have $\log N\ge\sqrt{d/e}-1$ (natural logarithm).
+\end{theorem}
+The Schatten-moment proof uses vertex colors and local injectivity; it is not an application of a properly edge-colored rainbow-cycle theorem. Such edge-coloring results, including the moment estimates of Kim, Lee, Liu and Tran \cite{KLLT}, motivate the method but do not alone exclude repeated vertex colors in graph lifts.
+
+\section{A strict forest comparison via broken circuits}
+A full cover assigns to each base edge a bijection between its endpoint fibers. For a subset of vertices, an assignment chooses one label in each fiber. The \emph{conflict graph} of an assignment $x$ is the graph on these vertices whose edges are exactly those where the selected labels satisfy the cover's matching equality. A proper assignment has no conflicts. Inclusion--exclusion over edge conflicts gives
+\begin{equation}\label{ie}
+\DP(G,H)=\sum_{J\subseteq E(G)}(-1)^{|J|}N_H(J),
+\end{equation}
+with $N_H(J)$ the number of assignments satisfying all matching equalities on $J$. A forest $J$ has $N_H(J)=q^{c(J)}$ by propagation from a root in each tree. For a cycle $C$, its $f_C$ possible assignments are equivalently the fixed labels of its cycle holonomy.
+
+Fix a total order of all base edges. For a simple cycle $C$, let $e_C$ be its largest edge and $B_C=C-e_C$ its broken circuit. The following standard connected form of Whitney's broken circuit identity is included for clarity \cite{Whitney}.
+\begin{lemma}\label{nbc}
+For a simple graph $K$ on a nonempty set $S$ with linearly ordered edges, the sum of $(-1)^{|J|}$ over all connected spanning edge subsets $J$ of $K$ equals $(-1)^{|S|-1}$ times the number of its spanning trees containing no broken circuit.
+\end{lemma}
+\begin{proof}
+On connected spanning subsets that contain a broken circuit, choose the largest edge $e$ for which a broken circuit $C-e$ (with $e$ the largest edge of $C$) is contained in the subset. Toggle $e$. Connectivity is unchanged because the broken path is already present. The same edge $e$ remains eligible. Removing it cannot create a larger eligible edge. Adding it cannot create one either: if a newly eligible $f>e$ has a broken path using $e$, replace that occurrence by the broken path for $e$, consisting entirely of old edges smaller than $e$. This gives a walk in the old subset joining the endpoints of $f$ and using edges smaller than $f$. Reduce it to a path, which with $f$ forms a cycle with largest edge $f$, contradicting the maximal choice of $e$. Thus toggling is a sign-reversing involution. Surviving connected spanning subsets contain no broken circuit and hence are acyclic, so are spanning trees. This proves the identity (with the empty tree counted once for a singleton).
+\end{proof}
+For each nonempty $S\subseteq V(G)$ let $\tau_S$ count spanning trees of $G[S]$, with $\tau_S=1$ for a singleton and zero for a disconnected induced graph. Put $a_S=q\tau_S$. This is the number of pairs consisting of a spanning tree of $G[S]$ and an assignment satisfying every edge of the tree, since each tree assignment can be propagated uniquely from a root label.
+
+Let $D_S$ count those tree-assignment pairs for which the tree is not broken-circuit-free in the conflict graph of the assignment on $S$, with edge order inherited from $G$. In particular $0\le D_S\le a_S$. Applying Lemma \ref{nbc} separately to each assignment gives
+\begin{equation}\label{connected}
+\sum_{\substack{J\subseteq E(G[S])\\ (S,J)\ {\rm connected}}}
+(-1)^{|J|}\,N_{H|S}(J)
+=(-1)^{|S|-1}(a_S-D_S).
+\end{equation}
+Here $H|S$ restricts to vertex fibers in $S$ and $N$ counts assignments on $S$.
+
+Two bounds estimate the deficit $D_S$:
+\begin{align}
+D_S&\le\sum_{\substack{C\subseteq G[S]\\ C\ {\rm simple\ cycle}}}
+ f_C\,\#\{T:\ T\text{ spanning tree of }G[S],\ B_C\subseteq T\},
+ \label{upperD}\\
+D_S&\ge\sum_{\substack{C\ {\rm simple\ cycle}\\ V(C)=S}} f_C .
+ \label{lowerD}
+\end{align}
+For \eqref{upperD}, every bad tree-assignment pair has some cycle of its conflict graph whose broken path is contained in the tree. For a fixed cycle $C$ and fixed spanning tree $T$ containing $B_C$, exactly $f_C$ assignments satisfy both the cycle and all edges of $T$. Indeed, a consistent assignment on the cycle determines one on its broken path, and propagation along the spanning tree extends it uniquely to $S$. Summing yields the upper bound, allowing multiple charges for a bad pair.
+
+For \eqref{lowerD}, whenever $V(C)=S$, the broken path $B_C$ is itself a spanning tree of $G[S]$. Each of the $f_C$ consistent cycle assignments makes it a bad pair. Different simple cycles on exactly $S$ give different broken paths: the path uniquely identifies the two endpoints and its closing edge, since the graph is simple. Thus no pair is counted twice in this lower bound.
+
+Next group \eqref{ie} by the partition $\pi$ of $V(G)$ into the connected components of an edge subset. Put $r(\pi)=n-|\pi|$. Applying \eqref{connected} in each block gives
+\[
+\DP(G,H)=\sum_{\pi}(-1)^{r(\pi)}\prod_{S\in\pi}(a_S-D_S).
+\]
+The corresponding forest identity is
+\[
+F_G(q)=\sum_{\pi}(-1)^{r(\pi)}\prod_{S\in\pi}a_S,
+\]
+since each block of a forest is a spanning tree on that component. Let
+\[
+\Delta_\pi=\prod_{S\in\pi}a_S-\prod_{S\in\pi}(a_S-D_S)\ge0 .
+\]
+Then
+\begin{equation}\label{diff}
+\DP(G,H)-F_G(q)=\sum_{\pi}(-1)^{r(\pi)+1}\Delta_\pi.
+\end{equation}
+All cycles in a bipartite graph have even length. In particular, a partition consisting of one even-sized block $S$ and singletons outside $S$ has odd rank and contributes positively, with $\Delta_\pi=D_S q^{n-|S|}$. By \eqref{lowerD}, summing these positive contributions over $S$ gives at least
+\begin{equation}\label{positive}
+\sum_C f_C q^{n-|C|}.
+\end{equation}
+All other odd-rank partitions contribute nonnegatively.
+
+We now bound the entire negative part. In a partition of even rank, telescope to get
+\[
+\Delta_\pi\le\sum_{S\in\pi}D_S\prod_{S'\in\pi,\ S'\ne S}a_{S'}.
+\]
+Apply \eqref{upperD} and expand the other tree counts. For a fixed charged cycle $C$ in block $S$, each summand chooses a spanning tree containing $B_C$ on $S$ and an arbitrary spanning tree on each other block. This is one spanning forest of rank $r=r(\pi)$ containing $B_C$, with weight
+\[
+ f_C q^{|\pi|-1}=f_C q^{n-r-1}.
+\]
+For fixed $C$ the forest determines the partition $\pi$ and the unique block containing the connected broken path $B_C$. Thus the correspondence does not overcount any forest for this fixed $C$. Since $|B_C|=|C|-1$ is odd and $r$ is even, the rank excess
+\[
+t=r-(|C|-1)
+\]
+is a positive integer. The number of forests of this rank extending $B_C$ is at most $\binom{m}{t}$, by choosing the $t$ extra edges; no spanning or acyclicity restriction is needed for this upper bound. The weight equals $f_C q^{n-|C|-t}$. Hence the absolute value of the full negative part is bounded by
+\begin{align}
+\sum_C f_C q^{n-|C|}\sum_{t\ge1}\binom mt q^{-t}
+&=\left((1+1/q)^m-1\right)\sum_C f_C q^{n-|C|}.
+\label{negative}
+\end{align}
+Combining \eqref{positive} and \eqref{negative} proves the displayed inequality of Theorem \ref{strict}.
+
+If $q\ge2m$ and $m\ge1$, then $(1+1/q)^m\le \exp(m/q)\le\exp(1/2)<2$, giving strictness whenever some $f_C>0$. The edgeless case is immediate. If every $f_C=0$, no assignment can satisfy any edge subset containing a cycle, so \eqref{ie} reduces exactly to the forest terms. This is the cycle-shattering condition of \cite{KMSU}, since any nonzero cyclic subset contains a cycle with $f_C>0$, and the converse is witnessed by its own edge subset. This finishes the proof of Theorem \ref{strict}. Since each partial edge matching can be completed to a bijection and this does not increase the proper-coloring count, the DP minimum is attained among full covers, as used in the stated consequence.
+
+\section{A spectral bound for repeated vertex colors}
+We prove Theorem \ref{rainbow}. Write $A$ for the adjacency matrix of $L$, and let $P_c$ be the orthogonal coordinate projection onto vertices of color $c$. Neighbor-color injectivity implies that two distinct vertices of the same color cannot have a common neighbor. Since $L$ is $d$-regular,
+\begin{equation}\label{ortho}
+P_c A^2P_c=dP_c.
+\end{equation}
+Let $U_c$ denote the linear map $d^{-1/2}AP_c$ restricted to the color-$c$ coordinate space. Equation \eqref{ortho} says $U_c$ is an isometry. Its range projection is $Q_c=d^{-1}AP_c A$, and
+\begin{equation}\label{Q}
+\sum_c Q_c=A^2/d.
+\end{equation}
+We also write $\mathcal E(X)=\sum_c P_c X P_c$ for the block compression onto the color classes.
+
+Fix $k\ge2$ and regard a closed walk of length $2k$ as a sequence of $2k$ cyclic positions, with the implicit last-to-first edge. The total number is $\Tr(A^{2k})$. For an even gap $i$ with $2\le i\le2k-2$, the number whose positions $0,i$ have the same color is
+\begin{equation}\label{repeat}
+B_i=\sum_c\Tr(P_c A^i P_c A^{2k-i})
+=\Tr\big(\mathcal E(A^i)\mathcal E(A^{2k-i})\big).
+\end{equation}
+This follows by summing $(A^i)_{uv}(A^{2k-i})_{vu}$ over vertices $u,v$ of equal color.
+\begin{lemma}\label{moment}
+For every such even gap,
+\[
+B_i\le d\,\Tr(A^{2k-2}).
+\]
+\end{lemma}
+\begin{proof}
+For $i=2$ or $2k-2$, use $\mathcal E(A^2)=dI$ by \eqref{ortho}, and the fact that $\mathcal E$ preserves trace. Thus \eqref{repeat} gives the bound exactly.
+
+Otherwise define conjugate exponents
+\[
+p=\frac{2k-4}{i-2},\qquad p'=\frac{2k-4}{2k-i-2}.
+\]
+They are greater than one and $1/p+1/p'=1$. Both block-compressed matrices in \eqref{repeat} are positive semidefinite, because the powers are even. On the color-$c$ coordinate space,
+\[
+P_cA^iP_c=dU_c^* A^{i-2}U_c .
+\]
+For a positive semidefinite matrix $X$ and an isometry $U$, the trace compression inequality
+\[
+\Tr((U^* X U)^p)\le\Tr(U^* X^p U),\qquad p\ge1,
+\]
+follows directly by taking an orthonormal eigenbasis of the compressed matrix and applying scalar Jensen to the spectral measure of $X$ in each corresponding unit vector in the range of $U$. Summing the resulting inequalities proves it. In the present application $A^{i-2}$ is positive semidefinite and its $p$th power is $A^{2k-4}$, understood by spectral calculus (the final exponent is even). It follows from \eqref{Q} that
+\begin{align*}
+\Tr(\mathcal E(A^i)^p)
+&\le d^p\sum_c\Tr(Q_c A^{2k-4})\\
+&=d^{p-1}\Tr(A^{2k-2}).
+\end{align*}
+Analogously
+\[
+\Tr(\mathcal E(A^{2k-i})^{p'})\le d^{p'-1}\Tr(A^{2k-2}).
+\]
+Trace Hölder for the two positive semidefinite matrices gives the product of their Schatten $p$ and $p'$ norms as an upper bound on \eqref{repeat}. One can also see this Hölder inequality by expanding the trace product in their two eigenbases, with weights equal to squared orthonormal overlaps, and applying scalar Hölder to the weighted sums. The weights have each row and column sum one. Consequently
+\[
+B_i\le d^{(p-1)/p+(p'-1)/p'}\Tr(A^{2k-2})
+=d\,\Tr(A^{2k-2}).
+\]
+This proves the lemma.
+\end{proof}
+If $L$ contains no vertex-rainbow simple cycle, then every closed $2k$-walk repeats at least one color among its $2k$ cyclic positions: otherwise all its vertices are distinct and it would be such a cycle. Because color classes lie in individual shores of the bipartition, repeated colors can occur only at positions of the same parity. There are exactly $2\binom k2=k(k-1)$ unordered pairs of such positions. Rotate the starting position of the closed walk for each pair and apply Lemma \ref{moment}; a union bound gives
+\begin{equation}\label{walkineq}
+\Tr(A^{2k})\le k(k-1)d\,\Tr(A^{2k-2}).
+\end{equation}
+Since the eigenvalues of the real symmetric adjacency matrix are real, scalar Hölder gives
+\[
+\Tr(A^{2k-2})\le N^{1/k}\Tr(A^{2k})^{(k-1)/k}.
+\]
+The eigenvalue $d$ exists by regularity, so $\Tr(A^{2k})\ge d^{2k}>0$. Substitution into \eqref{walkineq} yields
+\[
+d^2\le\Tr(A^{2k})^{1/k}\le k(k-1)d\,N^{1/k},
+\]
+which gives the first bound in Theorem \ref{rainbow}. For $N\ge3$ take $k=\lceil\log N\rceil$; this is at least two. Then $N^{1/k}\le e$ and $k(k-1)\le(\log N+1)^2$. Rearrangement gives the second bound.
+
+\section{Superpolynomial stabilization is necessary}
+Consider any full $q$-fold cover $H$ of $K_{d,d}$. Delete the edges within each vertex fiber and retain only the edge matchings. The resulting lift $L$ has $N=2dq$ vertices, is simple $d$-regular bipartite, and is vertex-colored by the base vertex whose fiber contains the lift vertex. Each color class lies in one bipartition shore, and each lift vertex has exactly one neighbor in every opposite base fiber, because every cross-edge matching is full.
+
+A vertex-rainbow simple cycle of this lift projects injectively to a simple cycle $C$ of $K_{d,d}$ and supplies a consistent matching assignment on that cycle. Conversely any such consistent assignment for a base cycle gives a vertex-rainbow cycle in the lift. Thus the lift has no vertex-rainbow cycle if and only if the full cover is cycle-shattering, equivalently all its $f_C$ vanish. Theorem \ref{rainbow} forces
+\[
+2dq\ge\exp(\sqrt{d/e}-1)
+\]
+for a cycle-shattering cover. In particular below this bound every full cover has some $f_C>0$. Now $K_{d,d}$ has $d^2$ edges, so whenever $q\ge2d^2$ Theorem \ref{strict} makes the coloring count of every full cover strictly larger than its forest polynomial. There are finitely many full covers up to labeled fiber matchings, and consequently their minimum is also strictly larger. This proves Theorem \ref{main}.
+
+As $d\to\infty$, the upper end of the displayed strict-inequality interval eventually exceeds any prescribed polynomial in $2d$ as well as its lower end $2d^2$. Thus a uniform polynomial stabilization threshold in vertex count cannot exist. This directly answers the question after Theorem 5 of \cite{KMSU}.
+
+\section{An exponential upper bound in vertex count}
+For completeness we give an all-integer upper bound which is smaller than exponential in edge count for dense bipartite graphs. It adapts the recursive cycle-free abelian labels of Kane, Lovett and Rao \cite{KLR}. They prove an exponential lower bound for cycle-free abelian-group labels and an explicit $3N$-coordinate binary construction for $K_{N,N}$ with $N$ a power of two. That abelian-group lower bound does not apply to arbitrary permutation covers, which is the reason the spectral argument above is needed.
+
+\begin{proposition}\label{upper}
+Let $G$ be bipartite with shore sizes $a,b$ and $m$ edges. Choose a power of two $N\ge\max(2,a,b)$. For every integer
+\[
+q\ge\max\{2m,\ 2N 2^{3N}\}
+\]
+one has $\DP(G,q)=F_G(q)$. In particular the stabilization threshold is at most $\exp(O(n))$ in graph order.
+\end{proposition}
+\begin{proof}
+It suffices to construct cycle-shattering full covers of $K_{N,N}$ for every integer $q\ge2N 2^{3N}$ and restrict them to $G$.
+
+We recall the recursive vector labels of \cite{KLR}, viewed first as vectors of ordinary integers with entries in $\{0,1\}$. Index rows and columns by $1,\ldots,N$. For $N=2$, give the four edges distinct unit coordinates in six dimensions. For larger $N$, write $x',y'$ for folded indices modulo $N/2$ taking values in $1,\ldots,N/2$. The $3N$-coordinate label $\gamma_N(x,y)$ has three consecutive blocks. Its first $N$ coordinates are the unit vector at $x$ if $y$ is in the first half, otherwise zero. Its next $N/2$ coordinates are the unit vector at $y'$ if $x$ is in the first half, otherwise zero. The remaining $3N/2$ coordinates are $\gamma_{N/2}(x',y')$.
+
+For a simple cycle, take the signed alternating sum of these integer vectors. We claim the first nonzero coordinate of its sum has value $1$ or $-1$ (and hence such a coordinate exists). In the first block, each row vertex of the cycle occurs exactly once with two incident edges bearing opposite signs. Its coordinate is therefore $0$, $1$ or $-1$; it is zero exactly when both neighboring columns are in the same half. If the first block vanishes, connectedness around the cycle implies all its column vertices are in one half. In the second block the folded column indices of these vertices are now distinct, and each coordinate again is $0$, $1$ or $-1$. If that block vanishes too, similarly all its row vertices are in one half. Folding now maps the cycle injectively to a simple cycle of $K_{N/2,N/2}$, so the claim follows by induction in the remaining block. The base $N=2$ is immediate from the distinct edge-coordinate labels.
+
+Replace each vector by the integer weight
+\[
+w(x,y)=\sum_{j=0}^{3N-1}2^j\gamma_N(x,y)_j
+\]
+with the earliest block assigned the lowest positions. All weights are between zero and $2^{3N}-1$. The signed integer circulation of any simple cycle is nonzero: its lowest nonzero coordinate in the signed vector sum is $\pm1$, so the integer circulation divided by the corresponding power of two is odd. The absolute circulation is less than $2N 2^{3N}$, because a simple cycle has at most $2N$ edges.
+
+For any integer $q\ge2N2^{3N}$, assign labels $\mathbb Z_q$ to each vertex fiber. On the edge from row $x$ to column $y$ match $z$ to $z+w(x,y)\pmod q$. Reverse edges use the inverse shift. The holonomy around any simple cycle is translation by its signed integer circulation modulo $q$, which is nonzero by the preceding bound. A nonzero translation has no fixed label, so this is a cycle-shattering full cover. Restrict to the desired bipartite graph; cycles remain shattered. Theorem \ref{strict} supplies equality when also $q\ge2m$. Choosing the smallest admissible power of two gives $N=O(n)$, proving the assertion.
+\end{proof}
+
+\section{Scope and literature}
+The question answered is the polynomial stabilization threshold in the actual DP color function of bipartite graphs, posed explicitly in \cite[following Theorem 5]{KMSU}. The previously known cycle-free circulations over abelian groups \cite{KLR} are relevant to special translation covers, but they do not constrain arbitrary noncommuting perfect matchings. Theorem \ref{rainbow} treats arbitrary full lifts, and the broken-circuit strictness in Theorem \ref{strict} is needed to transfer that obstruction to strict coloring-count inequality. The construction for the upper bound credits the recursive labels of \cite{KLR} and adds the positional integer conversion to cover every sufficiently large integer $q$. We do not claim an exact stabilization threshold, or an exponential linear lower exponent. Targeted searches on December 22, 2026 for DP cycle-shattering, stabilization thresholds, locally injective vertex-rainbow cycles, and the recent rainbow-cycle-number literature found no matching solution to the stated polynomial-threshold question; priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{KM} H. Kaul and J. A. Mudrock, On the chromatic polynomial and counting DP-colorings, \emph{Advances in Applied Mathematics} \textbf{123} (2021), 102131, \href{https://arxiv.org/abs/1904.07697}{arXiv:1904.07697}.
+\bibitem{KMSU} H. Kaul, J. A. Mudrock, G. Sharma and A. Ullyot, The DP color function of bipartite graphs, \href{https://arxiv.org/abs/2608.02335}{arXiv:2608.02335} (2026), Theorem 3 and question after Theorem 5.
+\bibitem{Whitney} H. Whitney, A logical expansion in mathematics, \emph{Bulletin of the American Mathematical Society} \textbf{38} (1932), 572--579.
+\bibitem{KLLT} J. Kim, J. Lee, H. Liu and T. Tran, Rainbow cycles in properly edge-colored graphs, \emph{Combinatorica} \textbf{44} (2024), 909--919.
+\bibitem{KLR} D. Kane, S. Lovett and S. Rao, The independence number of the Birkhoff polytope graph, and applications to maximally recoverable codes, \href{https://arxiv.org/abs/1702.05773}{arXiv:1702.05773}, Theorems 1.2 and 1.4 and Section 2.
+\end{thebibliography}
+\end{document}
