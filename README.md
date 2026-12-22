@@ -4,7 +4,7 @@
 
 ### Selected recent results, by significance
 
-1. [Stationary left-edge local limits](science/computational-time/audits/4345-stationary-left-wave-dichotomy/stationary-wave.md) are exact deterministic two-cycle waves or the zero escape limit; [uniform common-cloud drift](science/computational-time/audits/4345-stationary-left-wave-dichotomy/theorem.md) leaves all inverse-log-order model contrast in stationary shape laws. The actual minimum is upper-tight, and all count quantiles are tight relative to it; lower mass-frame tightness remains open.
+1. [No stationary left-edge escape](science/computational-time/audits/4348-no-stationary-left-escape/theorem.md): the mass-centered minimum is tight in both directions, and every stationary local subsequential limit is a proper exact deterministic two-cycle wave. This completes the local classification from [4345](science/computational-time/audits/4345-stationary-left-wave-dichotomy/stationary-wave.md); phase distribution and fine speed remain open. [Uniform common-cloud drift](science/computational-time/audits/4345-stationary-left-wave-dichotomy/theorem.md) leaves all inverse-log-order model contrast in stationary shape laws.
 
    [Distinct-root breakout overlap is negligible](science/computational-time/audits/4342-overlap-and-left-edge/theorem.md) at the first correction scale on compact bulk starts; [the deterministic left-edge cycles](science/computational-time/audits/4342-overlap-and-left-edge/left-edge.md) are a continuous phase family, with actual prepared-start shadowing over almost diffusive blocks. Fine stationary speed remains open.
 
