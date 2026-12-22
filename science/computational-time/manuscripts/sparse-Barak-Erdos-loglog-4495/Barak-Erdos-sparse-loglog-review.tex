@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Lcal}{\mathcal L}
+\title{The third term in the sparse Barak--Erd\H{o}s longest-path expansion}
+\author{}
+\date{Research manuscript for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the logarithmic third term predicted by Mallein and Ramassamy in the small-edge-probability expansion of the Barak--Erd\H{o}s graph growth constant. The missing lower bound is obtained directly from a rank-dependent continuous-time branching-selection process. A positive modified sine projection separates its speed into a fixed-frame Jensen loss, motion of the mass center, leftmost deletion, and rank-rate suppression. The last two are of order $(\log N)^{-3}$; the first two have exact logarithmic coefficients obtained through a single deep seam and time-averaged tilted exit flux. This avoids passing a third-order expansion through the usual uniform-rank lower comparison. The accompanying proof dossier supplies the detailed estimates and internal independent audits; external referee review remains outstanding.
+\end{abstract}
+
+\begin{theorem}
+Let $C(p)$ be the almost-sure asymptotic longest-path growth constant of the Barak--Erd\H{o}s directed random graph with independent forward edges of probability $p$. Put $L_p=\log(1/p)$. Then, as $p\downarrow0$,
+\[
+ C(p)=\e p-\frac{\e\pi^2p}{2L_p^2}
+       +\frac{3\e\pi^2p\log L_p}{L_p^3}
+       +o\left(\frac{p\log L_p}{L_p^3}\right).
+\]
+Equivalently,
+\[
+ C(p)=\e p-\frac{\e\pi^2p}
+ {2\bigl(L_p+3\log L_p+o(\log L_p)\bigr)^2}.
+\]
+\end{theorem}
+
+This is the specific next coefficient proposed following Theorem~1.6 of
+\cite{MR}. It does not determine the constant-order term $p/L_p^3$.
+We use the separate exact uniform infinite-bin expansion in the
+\href{https://github.com/blakestone-x/math/tree/d2bc8c04dade9652b587ed3fd98243451f15e22e/science/computational-time/audits/4477-uniform-IBM-third-order-conjecture}{pinned uniform-model proof}
+and the fixed-law unselected and selected estimates in the
+\href{https://github.com/blakestone-x/math/tree/8cd621d69f5dd4295cd6da30a0e5837d92b298f9/science/computational-time/audits/4485-joint-all-exp-all-count-exact-speed}{pinned joint-moment proof}.
+These are fixed-law results, not uniform-in-distribution or simultaneous mesh limits. We specify below how they enter the present continuous-time argument.
+
+\section{Rank representation and coarse speed}
+
+In the infinite-bin representation \cite{MR}, one addition selects descending rank $i$ with probability $p(1-p)^{i-1}$ and places a child one unit to its right. Give rank $i$ an independent clock of rate $r_i=(1-p)^{i-1}$. The total rate is $1/p$, so the continuous front speed is $C(p)/p$.
+
+Fix a sufficiently small constant $\eta>0$ and set $N=\lfloor\eta/p\rfloor$.
+Keep the top $N$ particles and delete the leftmost one at each birth.
+The retained rate at rank $i\le N$ is $r_i$, with $r_i\ge1-2\eta$ for small $p$.
+The monotonicity of sorted rank updates and use of the same clocks imply that this truncated front is dominated by the original geometric-rank front.
+Center positions by $-\e t$, and write $v_N$ for the centered truncated speed.
+Then
+\[
+ \e+v_N\le C(p)/p.
+\]
+For $m=\lfloor1/p\rfloor$, geometric rank is stochastically no smaller than uniform rank on $\{1,\dots,m\}$, since $1-(1-p)^k\le pk\le k/m$ for $k\le m$.
+Thus $C(p)/p\le c_m/(pm)$, where $c_m$ is the continuous uniform-$m$ speed.
+The pinned uniform result gives
+\[
+ c_m=\e-\frac K{(\log m)^2}
+       +\frac{6K\log\log m}{(\log m)^3}+O((\log m)^{-3}),
+ \qquad K=\frac{\e\pi^2}{2}.
+\]
+Writing $L=\log N$, $\ell=\log L$, it suffices to prove
+\begin{equation}\label{soft}
+ v_N=-K/L^2+6K\ell/L^3+o(\ell/L^3).
+\end{equation}
+Here $L=L_p+O(1)$, while $pm=1+O(p)$.
+There is no limit $\eta\to0$ in the argument.
+
+Relative configurations starting from a tie have contiguous integer support of span at most $N-1$. Prescribing $N$ successive rightmost births resets to one particle per consecutive site, so there is a unique finite recurrent shape class and a common stationary speed. The top $M=\lfloor N/L^A\rfloor$, $A>4$, dominate a uniform-$M$ system slowed by $r_M\ge1-O(L^{-A})$; uniform-$N$ dominates the truncated system. The same uniform expansion yields the coarse estimate
+\begin{equation}\label{coarse}
+ v_N=-K/L^2+O(\ell/L^3).
+\end{equation}
+
+For centered positions $X_i$ put $W=\sum_i\e^{X_i}$, $p_i=\e^{X_i}/W$, $P_2=\sum_i p_i^2$, and $w=W\e^{-F}$ where $F=\max_i X_i$. At birth $i$, $W$ is multiplied by $1+b_i$, with $b_i=\e p_i-p_{\min}\ge(\e-1)p_i$.
+Between births $W'=-\e W$. Thus $W$ is a supermartingale, and stationarity of the relative shape gives
+\[
+ -v_N=\e\E\sum_i(1-r_i)p_i+\E[p_{\min}\sum_i r_i]
+       +\E\sum_i r_i[b_i-\log(1+b_i)].
+\]
+All summands are nonnegative. In particular $\E P_2=O(L^{-2})$.
+
+\section{Exact log-projection identity}
+
+Fix $\alpha>2$, let $a=\ell/L$, and define
+\[
+ \theta=\frac{\pi}{L+\alpha\ell},\quad
+ q=\log(\theta/\sin\theta),\quad
+ h=\log(C_*W/(NL^2)),\quad C_*>0.
+\]
+For a stationary selected cloud use
+\[
+ S=\sum_i\e^{X_i+q(X_i-h)}\sin(\theta(X_i-h)),\quad
+ C=\sum_i\e^{X_i+q(X_i-h)}\cos(\theta(X_i-h)),\quad G=S/W.
+\]
+The deterministic bounds $G\ge ca$, $G\le C_0$ hold for all clouds; the same bounds with $a$ replaced by $P/L$ hold for broad padding
+$h_P=\log W-L-P$, $\theta_P=\pi/(L+2P)$, $A_0\ell\le P\le L$.
+Indeed the tip is at most $\log W$, leaving upper sine slack of logarithmic size, while the total negative deep-tail mass is bounded geometrically using the $N$-particle count. The addition of a $+1$ child and removal of one minimum preserve positive old and recentered projections.
+
+Write $S_i,C_i$ for the hypothetical child's added projection and cosine in the old frame, $s_i=S_i/S$, $u_i=\log(1+\e p_i)$.
+The exact candidate recentering log is
+\[
+ m_i=-q u_i+\log\left[
+ \cos(\theta u_i)-\frac{C+C_i}{S+S_i}\sin(\theta u_i)\right].
+\]
+Let $Q_i$ be the candidate-own minus selected-own log projection (removing the minimum), and set
+\begin{align*}
+ D&=\sum_i[s_i-\log(1+s_i)],\\
+ M&=\sum_i m_i+q\e+\theta\e C/S,\qquad Q_r=\sum_i r_i Q_i,\\
+ \Lambda&=\sum_i(1-r_i)[\log(1+s_i)+m_i].
+\end{align*}
+Since $\e^q\sin\theta=\theta$, linear cosine terms cancel exactly. Between births $\log S$ has derivative $-\e$, and at a birth its increment is $\log(1+s_i)+m_i-Q_i$. Consequently
+\begin{equation}\label{identity}
+ v_N=\lambda-\E D+\E M-\E Q_r-\E\Lambda,\quad
+ \lambda=\e(\e^q\cos\theta-1-q).
+\end{equation}
+In particular
+\begin{equation}\label{lambda}
+ \lambda=-K/L^2+2K\alpha\ell/L^3+O(\ell^2/L^4).
+\end{equation}
+There is no random-width approximation in this identity.
+
+\section{Actual cloud estimates}
+
+The following intermediate estimates are given with proof in the accompanying dossier. We include their derivation and exact scope to expose the dependencies of the final constants.
+
+\begin{lemma}[Actual macro, inverse projection, and anchors]\label{macro}
+Uniformly for the fixed small-$\eta$ process as $N\to\infty$, the stationary weighted depth distribution $\sum_i p_i\delta_{(F-X_i)/L}$ converges to $(\pi/2)\sin(\pi x)\,dx$ on $[0,1]$, with arbitrary inverse-polylogarithmic precision for bounded Lipschitz tests. For any fixed power $A$, $\Prob(\log w>C_A\ell)=O(\ell L^{-A})$. Moreover, with narrow $G$ and broad projections as above,
+\[
+ L^2\E[P_2\1_{G\le t}]\le Ct\quad(t\ge A_0a),\qquad
+ \E[P_2/G]=O(\ell/L^2),
+\]
+\[
+ \Prob(G\le t)\le C a t^\nu+C L^{-1/2}t^{1-\nu}
+ \quad(ca\le t\le \delta_0,\quad 0<\nu<1/2),
+\]
+and $G^{-1}(1+\log_+(1/G))^m$ is uniformly integrable for every fixed $m$. Finally
+\[
+ L^2\E[P_2/G;\,w>w_0]\le C\ell^2(\ell+\log w_0)/w_0.
+\]
+\end{lemma}
+
+\noindent\emph{Proof structure.}
+The unselected tilted path is $P_{\e t}-\e t$. Its local heat can be established directly: optional exit gives the half-line survival upper $C(d+1)/\sqrt{t+1}$; three-block splitting, reversed survival and the Poisson local limit theorem yield compatible point upper bounds with both wall factors and an off-diagonal exponential. Integrated upper-killed Green in a unit bin at gap $d$ is at most $C(d+1)$, by integrating over unit-time skeleton phases. The strong approximation \cite{KMT} for independent unit increments, including within-unit Poisson and Brownian oscillations, gives continuous killed tests and cumulative upper exit at polynomial precision. Reserve a final time $L^{8/5}$ for point smoothing; inward gambler escape to buffer $L^{3/5}$ gives the near-wall central lower for margins at least one. No density or parity factor is used.
+
+Actual comparison is essential. For old raw $W_0$, narrow lower wall $\log(W_0/N)+A\ell$ and raw cap $W_t\le W_0 L^B$, rank suppression above that wall is at most $CL^{B-A}$. The expected omitted terminal raw mass is $CTW_0L^{B-A}$. The full uniform narrow forest cap $N$ fails with probability at most $L^{-A}$ by its raw martingale, hence its unsuppressed narrow labels really survive selection. Wide lower first-entry leakage has expected terminal raw at most $CN(T+1)\exp(\log(W_0/N)-A\ell)$. All polynomial errors are made arbitrarily small by $A$ chosen after $B$.
+
+The fixed-grid Yule strong-front estimates in the pinned proofs apply through the slower top $N/L^A$ rank coupling, giving strong logmass and diffusive confinement. The actual traced backward killed test has nonpositive suppression/deletion drift; its compensating birth variance is controlled by the stationary $P_2$ bound and killed survival. Passing first to diffusive subsequences gives $R\nu'(f)\le\nu(\mathcal P_b f)$ for Brownian Dirichlet $\mathcal P_b$ and $R=W_T/W_0$, while $\E\log R\to-Kb$. The sine eigenfunction saturates this inequality. Its Doob transform has the unique invariant sine-square measure, by the Dirichlet sine series, yielding the stated ordinary sine density and $R\to\e^{-Kb}$. Killed variance and the narrow/wide comparison over time $C L^2\log\ell$ give the claimed quantitative profile.
+
+For the positive projector, direct candidate rotation and bounded child shift give
+\[
+ D\asymp\sum s_i^2,\quad D\le Ca^2P_2/G^2+\text{small error},\quad
+ |M|\le\frac{C\theta}{G}(P_2+\sqrt{P_2D})
+       +\frac{C\theta^2P_2}{G^2}+CqP_2.
+\]
+On broad padding $P$, $D_P\ge c(P/L)^2P_2/G_P^2$ up to exponentially small error. Negative trim or suppression scores are bounded by $Ce^{-P}/P$ there, since the weighted sine birth/removal derivative is positive away from the lower cutoff. Apply \eqref{identity} at broad padding, absorb the mixed motion terms and use \eqref{coarse}. For $F(t)=L^2\E[P_2\1_{G\le t}]$ this gives $F(t)\le Ct+(C/L)\int dF(s)/(s+t)$; the supremum of $F(t)/t$ over $t\ge A_0a$ is bounded by choosing $A_0$ large and integrating by parts. This proves the weighted Stieltjes bound. It also bounds the stationary broad log-projection's predictable absolute drift residual and jump quadratic rate by $C\ell/L^3$.
+
+For inverse projection, use a variable lookback $T=bL^2$, $b=t^\nu$. Broad log-projection concentration fails with probability $O(ba)$. Full killed raw variance is at most $CW_0\e^H\log(T+2)/T$ by the early-time Green bound and late-time endpoint point bound. Take $H=\log W_0+\log(1/t)+\ell/2$, upper contact probability at most $tL^{-1/2}$. The killed mean is at most $Cb^{-1/2}W_0G_0$, far smaller than the required raw $W_0G_0/t$ on a small-current-$G$ event. Starting with the first inverse bound $\Prob(G\le t)\le C(t+a)$, conditional Chebyshev averaging its inverse square yields the stated refined bound. Layer-cake integration gives inverse-log uniform integrability. The ordinary unpadded sine $J$ differs by $O(a)$ from $G$, so $\Prob(J\le Ca)=O(L^{-5/4}\operatorname{poly}(\ell))$ using $\nu=1/4$.
+
+For the final bound, stop successively when the centered broad log projection changes by magnitude one. Expected extra anchors are $O(a)$ by its absolute predictable variation and optional martingale square bound over a fixed diffusive block. Between anchors the projection stays within fixed ratios. Split raw mass into $O(\ell)$ geometric bins, dominate selected visits by the corresponding full upper-killed forest, and sum the Green bound below the tip constraint $w>w_0$. The expected inverse projection at the initial anchor is $O(\ell)$ and at extra anchors at most $C/a$, giving the displayed weighted-anchor tail.
+
+\begin{lemma}[Damping and trim]\label{trim}
+For fixed sufficiently small $\eta>0$,
+\[
+ \E|Q_r|+\E|\Lambda|=O(L^{-3}).
+\]
+\end{lemma}
+
+\noindent\emph{Proof structure.}
+A regular old shape $J_0\ge K_0a$ has, except arbitrary polynomial failure, actual terminal central projection $S_T\ge cW_0J_0$: choose the narrow lower wall as before and a low upper wall $H=\log W_0-B'\ell$; clipped sine loses at most $C(A+B')a$, actual central mean is $cW_0J_0$, and killed variance is arbitrarily small relative to mean by $B'$ large. Genuine narrow labels and missed-birth bounds transfer this to the actual cloud. The deterministic floor handles a possible negative deep tail.
+
+For tiny $J_0$ and old $w\ge L^\varepsilon$ ($\varepsilon=1/16$), a separate virtual recovery has
+\[
+ S_T\ge cW_0 L^{-1-\kappa A'}M^{-\kappa},\qquad
+ M=\sup_{s\le T}W_s/W_0,\quad\kappa=O(\sqrt\eta),
+\]
+except arbitrary polynomial failure. Here is the reason for choosing $\eta$ fixed small. On a deterministic bucket $M\le\e^j$, use independent seed roots of total mass $cW_0$ above lower wall $a_0+1$, $a_0=\log(W_0/N)-C_0$, and upper wall $H=\log W_0-\varepsilon\ell/2$. Virtual lineages reproduce at rate $1-2\eta$ until reaching $a_1=a_0+j+A'\ell+C_1$, then at rate $1-O(L^{-A'})$. On the bucket these rates are dominated by the actual corresponding ranks, since rank at $x$ is at most $W_s\e^{-x}$. With normalized weight $z=\e^{x-H}\le1$, the cap function $z-\xi z^2$ has drift at most $-\xi(\e^2-2\e)z^2$ under maximal retained births; its exponential supermartingale gives overflow probability $\exp(-cL^{\varepsilon/2})$. The low-phase stopped tilted path crosses in time $O_\eta(j+\ell)$ at weighted cost at most a loss $\exp[-\kappa(j+A'\ell)]$, by changing to positive Poisson drift $O(\sqrt\eta)$ and bounded stopping-line likelihood. The high-phase central-band heat gives mean $c/L$. Independent seed second moments are at most $CU_0\e^H/L^2$ in total, by the upper Green and separated suffix heat. Thus lower concentration is exponentially good if $\kappa(A'+B)\ll\varepsilon$. Sum the deterministic bucket failures, and use Ville $\E M^r\le C_r$ for $r<1$. This does not assume independence of the bucket and the forest.
+Small old $w<L^\varepsilon$ is recovered by repeated top-root virtual forests over $t=L^{1/2}$: near-wall mean $c/\sqrt t$, second moment $C/t$, and a killed upper-front bound give constant success probability of $w\ge L^\varepsilon$. Retry $O(\ell)$; reset the old frame only for static estimates. This event initially has probability $O(L^{-2+2\varepsilon})$.
+
+The count estimate needed for damping and trim is direct. Take $c_0=\log(W_0/(NL^2))$, $u_T(x)=\e^x H_T(x)$, where $H_T(x)$ is the actual fraction at centered positions at least $c_0+x$. The stopped backward reverse-Poisson grid $y_k(s)=x+\e(T-s)-k$ moves at the same drift as empirical positions; threshold counts are constant between births. Thus the reverse coefficient equation exactly cancels deterministic translation and uniform expected birth increments, leaving a nonpositive soft/deletion drift and lower-boundary source bounded by $\e^{A}$. The upper boundary jump vanishes before contact. Compensate the positive birth increments, and bound their variance by the full upper-killed Green. Choosing upper contact $H=\log W_0+2\ell+\zeta x$ yields
+\[
+ \E[u_T(x)^2\mid\text{old}]\le C(x+1)^2\e^{\zeta x}
+                  +CL^{-2}\e^{(2-\zeta)x},\quad X_0\le x\le C_1\ell,
+\]
+with $\zeta<1$ close to one. The birth-score derivative is bounded by $C\theta\e^{X_i}(1+|X_i-h|)/S_T$; in bin $x$, rank defect is at most $\eta H_T(x)$. The minimum trim has the same bound since presence above $x$ forces $H_T(x)=1$. Hence both scaled absolute terms are at most
+\[
+ C\frac{W_0}{S_T}\sum_{x\in\mathbb Z}\e^x H_T(x)^2
+             (1+|x|+|\log(W_T/W_0)|).
+\]
+In the regular case, insert central lower, Ville moments and the count second moment with H\"older. Choose small exponent $\kappa/r$ so $-1+2\kappa/r+\zeta(1-\kappa/r)<0$; the positive-bin sum is summable, negative bins geometric, and far positive bins use raw cap. The conditional bound is $C(1+\log_+(1/G_0))/G_0$, integrable by Lemma~\ref{macro}. For tiny regular-mass starts, the extra $L^{1+\kappa A'}\operatorname{poly}(\ell)$ is absorbed by their probability $O(L^{-5/4}\operatorname{poly}(\ell))$; small old mass recovery is absorbed by $O(L^{-2+2\varepsilon})$. Thus the stated order follows, without solving any nonlinear local traveling wave.
+
+\section{Continuous rare marks and their entropy}
+
+The unselected uniform $+1$ Yule process has centered tilted walk $P_{\e t}-\e t$. Use any fixed mesh $\Delta>0$ with $\e\Delta$ irrational. The pinned joint-moment proof and restricted Yule proof apply to its skeleton: geometric count, all joint weighted moments, Poisson tilted increments. Mixing the first-family remainder $u\in[0,\Delta)$ gives the continuous terminal occupation. In detail, if a first-family child is at $x$, its successful skeleton mark count at threshold $h$ has expectation $\e^{x-h}U^\Delta_{h-x}$; $\E\sum\e^x=1$, and excess matches from pairs are $O(\e^{-h})$ after normalization. For an omitted sibling, use any $0<r<1$: its weighted gap norm at threshold $h$ has $r$-moment bounded by $\e^{r(x-h)}(1+|h-x|+\sqrt t)^r$, and the terminal success delay bound \cite{MalleinTerminal}, via fixed mesh, makes $\sum_t t^{r/2}g_{h,t}$ finite. First-family joint moments are uniform over the bounded remainder. Therefore the exact-tip weighted occupation
+\[
+ \mathcal A(dm,dP)=\int_0^\infty
+       \E[\e^{M_t}\delta_{M_t,P_t}(dm,dP)]\,dt
+\]
+has translated compact-interval limit $D_*\,dm\,\mu(dP)$, bounded threshold occupation, and uniform positive fractional norm-power tails on unit height bins. Here $M_t$ is the unselected centered tip and $P_t$ its recentered packet. The delay envelope is $g_{h,t}=\e^h\Prob(M_t\ge h)\le C(1+h_++\log(t+2))/(t+1)^{3/2}$. No microscopic convergence rate is required.
+
+For packet weights $w_i=\e^{-g_i}$, $A=\sum_iw_i\ge1$, define
+\[
+ j(P,x)=\sum_i\left[\frac{\e w_i}{x+A}
+ -\log\left(1+\frac{\e w_i}{x+A}\right)\right],
+\quad
+ H(P)=\sum_i[(A+\e w_i)\log(1+\e w_i/A)-\e w_i].
+\]
+Direct integration gives $\int_0^\infty j(P,x)\,dx=H(P)$, $0\le H\le C$.
+The unselected additive mass $W_t$ is a martingale converging to zero. Its generator applied to $\log(B+W_t)$ is $-j(P_t,B\e^{-M_t})$; integrate and use log uniform integrability to get
+\[
+ B\log(1+1/B)=\int xj(P,x)\,\mathcal A(dm,dP),\qquad x=B\e^{-m}.
+\]
+Translated occupation and the fractional tails (using $j\le CA/(x+A)^2$) imply
+\begin{equation}\label{entropy}
+ D_*\int H(P)\,\mu(dP)=1.
+\end{equation}
+The weighted signed-area identity for $H$ also gives leading length over a diverging log-height interval: if $U_H(h)=\e^h\int\E[\1_{M_t\ge h}H(P_t)]\,dt\to1$, then $dU_H=U_H\,dh-H\,d\mathcal A$.
+
+\section{Actual rare score transfer}
+
+\begin{lemma}[Actual rare constants]\label{rare}
+In the stationary soft process,
+\[
+ L^3\E D=2K(\alpha-2)\ell+o(\ell),\qquad
+ L^3\E M=2K\ell+o(\ell).
+\]
+\end{lemma}
+\noindent\emph{Proof structure.}
+Observe at $T$ uniform on a real time window of length $L^{3/2}$ about $bL^2$, and write $B_{\rm old}=W_0\e^{-F_T}$. Weighted complements are controlled using Lemma~\ref{macro}, the central denominators, and the old-sine-sensitive terminal upper
+\[
+ \Prob(F_T\ge z\mid\text{old})\le
+ C W_0\e^{-z} L^{-2}(J_{0,+}+a),\qquad z-\log W_0=O(\ell).
+\]
+For this upper, split upper-seam exit at $T/2$: early exits use the late terminal delay bound, late exits the two-wall near-end point flux times bounded total residual occupation. Wide low ancestry and roots above seam are charged directly. Regular central lower then gives small-$G$ probability at most $Cw_0t/L^2$ conditional on old shape on $w\le w_0$, and integration from deterministic floor controls $P_2/G$. Tiny central recovery costs only $L^\nu\operatorname{poly}(\ell)$ in this weighted conditional bound, absorbed by the tiny-start probability. Large $w$ uses weighted anchors; small $B_{\rm old}$ uses the all-start terminal bound; large $B_{\rm old}$ uses the old inverse bound. Thus keep $B_{\rm old}$ in polynomial-log bins $[d,\e d)$ between $a/\ell^B$ and $\ell^C$, good old macro profile including $J_0\ge\pi/8$, and bulk old winning root. On this good shape the low-upper regular central lower gives $S_T\ge cW_0$ with arbitrary polynomial conditional failure, even removing one bulk root (its old relative mass is exponentially small). Hence actual tip-unit projection is at least $c(a+d)$ on retained bins; this lower is not inferred from the weaker $J_0\ge K_0a$ alone. High-upper ordinary-background precision need not supply it.
+
+Use one deep global seam $u=\log W_0-r$, $r=\ell^R\gg\ell$. At first tilted upper exit of bulk old root $-j$ at time $t$ with overshoot $o\in[0,1]$, let $H_{j,t}(do)$ be the exit intensity. Original mark factor $\e^{-j-u-o}$ times residual terminal success at level $k$ gives exact cancellation $\e^{-j-k}g_{k-u-o,T-t}$. A uniform separated-point heat bound gives intensity $O(L^{-2})$ up to fixed polylog factors for all times. Residual delays beyond $\ell^Q$ have arbitrary inverse-polylog cost by the terminal delay envelope. Successful same-root pair excess and strong omitted sibling norm are superpolynomially small: stopped weighted successful mark count from $x'$ is at most $\e^{x'-k}$, and the pre-seam parent Green bound integrates the product of two branches at most a polylog factor times $L^2\e^{-r}$. The narrow/wide and true soft missed-birth comparisons therefore transfer the actual unique short marked packet. A short mark cannot cross the lower wall, since downward physical drift is bounded and its delay is polylogarithmic. Narrow/wide \emph{successful count} difference is nonnegative; no monotonicity of the signed score is assumed.
+
+Conditional on the necessary unrestricted winning-root hit, other-root forests are independent and their ordinary raw background becomes $B=\e^{-Kb}B_{\rm old}$, sine $c_0B$ with $c_0=\pi/4$, cosine negligible, maximum relative particle weight $O(L^{-1})$. The actual other-root birth Jensen is quadratic; centered motion cancels its linear contribution. Normalizing $D$ by $(a+d)^2/a^2$ and $M$ by $(a+d)/\theta$ makes all these errors arbitrary inverse-polylog on retained bins, whose probability scale is $d/L^2$. This also handles actual angle errors and strong packet truncations without an uncentered $d/a$ loss.
+
+Set $s=(\alpha-2)\ell$, $\epsilon=\theta/c_0$, $\delta_0=\epsilon s$, $k=s+\log(C_*(A+B))$, and $B_k=\sum_iw_i(k+g_i)$.
+Write $\phi(z)=z-1-\log z$. The resulting true marked scores are
+\begin{align*}
+ D_*^{\rm score}(P,B)
+ &=\sum_i\phi\left(1+\frac{\epsilon\e w_i(k+g_i-1)}
+                                   {B+\epsilon B_k}\right),
+\\
+ M_*^{\rm score}(P,B)
+ &=\epsilon\sum_i\left[
+ \frac{(A+\e w_i)\log(1+\e w_i/(A+B))}
+      {B+\epsilon[B_k+\e w_i(k+g_i-1)]}
+ -\frac{\e w_i A}{(A+B)(B+\epsilon B_k)}
+ \right].
+\end{align*}
+The second term is the centered motion subtraction, not an optional approximation. For $B/\delta_0$ in a compact interval and compact weighted packet norm, the first score tends to $j(P,B/\delta_0)$. The integrable envelope requires only a fractional moment: $\max_g\e^{-g}(k+g)\le Ck$, hence $\sum_i[w_i(k+g_i)]^2\le Ck B_k$ and
+\[
+ \frac{B D_*^{\rm score}}{\delta_0}
+ \le C\frac{k}{s}\frac{B\epsilon B_k}{(B+\epsilon B_k)^2}.
+\]
+For $B/\delta_0\le1$ this gains $B/\delta_0$; for large ratio split norm at its square root and use its fractional tail, with only logarithmic norm factors. Thus by \eqref{entropy}, uniformly $\log B_y=r+O(1)$,
+\[
+ B_y\int_0^\infty \E D_*^{\rm score}(P_v,B_y\e^{-M_v})\,dv
+     =\delta_0+o(\delta_0).
+\]
+For motion put $y=B/A$, $z_i=\e w_i/A$, $k_0=B_k/A$, $k_i=k+g_i-1$. The centered summand has zero first derivative at $z=0$; its second derivative is bounded by
+$C(1+k_i/k_0)^2/[(1+y)(y+\epsilon k_0)]$.
+Since $\sum_i z_i^2(1+k_i/k_0)^2\le C/A$ by the same weighted-square bound,
+\[
+ |B M_*^{\rm score}/\epsilon|
+ \le C\frac{\min(1,B/\delta_0)}{1+B/A}.
+\]
+Uniform fractional tails suffice outside the central log interval; no higher marked moment is assumed. On $B\in[a^{1-\zeta},a^\zeta]$, fixed $0<\zeta<1/2$, compact packet norm gives $B M_*^{\rm score}/\epsilon\to H(P)$ uniformly by centered Hessian comparison. The excluded endpoint log lengths cost $O(\zeta\ell+\log\ell)$, so \eqref{entropy} and the signed-area identity, then $\zeta\downarrow0$, give
+\[
+ B_y\int_0^\infty \E M_*^{\rm score}(P_v,B_y\e^{-M_v})\,dv
+     =\epsilon[\ell+o(\ell)].
+\]
+
+Finally translate the $H_{j,T-v}$ average over $T$ to the unshifted average $\overline H_j$, costing at most $CvL^{-3/2}$ times the separated point intensity at delay $v$. The residual time cutoff makes this negligible. In the marked sum $B_y=\exp(r-o-Kb)$, so the mark factor $\exp(r-o)$ cancels \emph{exactly} against $B_y$, leaving $\e^{Kb}$. No overshoot or affine phase independence is needed. The averaged Brownian upper exit flux from ordinary initial sine density is
+\[
+ \sum_j p_j\overline H_j([0,1])
+   =\frac{K\,\e^{-Kb}}{2L^2}(1+o(1)).
+\]
+Indeed it is the difference of cumulative exit CDFs over the time window, controlled by the continuous strong approximation at error $O(\operatorname{poly}(\ell)/L)$, and the Brownian inward flux is $-(\e/2)\rho'(1)\e^{-Kb}=K\e^{-Kb}/2$ for $\rho=(\pi/2)\sin\pi x$. Multiplying the two exact marked integrals by this flux and $\e^{Kb}$, and using $L\epsilon\to4$, proves Lemma~\ref{rare}. This is a time-averaged actual selected rare law, not a pointwise near-wall density assertion.
+
+\section{Cancellation and conclusion}
+
+From \eqref{identity}, \eqref{lambda}, Lemmas~\ref{trim} and \ref{rare},
+\[
+ v_N=-K/L^2+
+ \frac{[2K\alpha-2K(\alpha-2)+2K]\ell}{L^3}
+ +o(\ell/L^3)=-K/L^2+6K\ell/L^3+o(\ell/L^3).
+\]
+This is \eqref{soft}. Apply the rank sandwich in Section~1, replace $L$ by $L_p+O(1)$, and multiply by $p$. All constants in the soft recovery are chosen once (the error exponents, then sufficiently small $\eta$); no joint limit over $\eta$, the skeleton mesh, or the reproduction law is used. The proof addresses the infinite-volume growth constant only. Finite-size predictions and any absolute geometric-rank constant require separate statements and proofs.
+
+\paragraph{Verification and scope.}
+The accompanying dossier contains the detailed continuous heat, actual stationary profile and inverse, regular and tiny central recovery, exact moving-grid count Duhamel, damping/trim, continuous marked reference, and actual rare-transfer lemmas. Independent internal cold reconstruction identified and repaired two specific issues: the true-score envelope needed to use fractional rather than polynomially high marked moments, and the retained-bin projection lower required a fixed positive old sine on the good-profile event. Both corrections are included explicitly above. This manuscript relies on the two pinned prior proof packages stated after Theorem~1; it is not an independently human-refereed or formalized proof. Targeted literature searches found the original prediction and the known two terms, but do not certify priority.
+
+\begin{thebibliography}{9}
+\bibitem{MR} B. Mallein and S. Ramassamy,
+\emph{Barak--Erd\H{o}s graphs and the infinite-bin model},
+\href{https://arxiv.org/abs/1610.04043}{arXiv:1610.04043}.
+See Theorem 1.6 and the discussion following it in the
+\href{https://www.normalesup.org/~ramassamy/publications/Barak_Erdos_IBM.pdf}{author-hosted published version}.
+\bibitem{MRUniform} B. Mallein and S. Ramassamy,
+\emph{Two-sided infinite-bin models and analyticity for Barak--Erd\H{o}s graphs},
+Bernoulli 25 (2019), \href{https://doi.org/10.3150/18-BEJ1097}{doi:10.3150/18-BEJ1097}, Remark 1.5.
+\bibitem{BG} J. B\'erard and J.-B. Gou\'er\'e,
+\emph{Brunet--Derrida behavior of branching-selection particle systems on the line},
+\href{https://arxiv.org/abs/0811.2782}{arXiv:0811.2782}.
+\bibitem{Mallein} B. Mallein,
+\emph{N-branching random walk with $\alpha$-stable spine},
+\href{https://arxiv.org/abs/1503.03762}{arXiv:1503.03762}.
+\bibitem{MalleinTerminal} B. Mallein, \emph{Asymptotic of the maximal displacement in a branching random walk},
+\href{https://arxiv.org/abs/1605.08292}{arXiv:1605.08292}.
+\bibitem{KMT} J. Koml\'os, P. Major and G. Tusn\'ady,
+\emph{An approximation of partial sums of independent RV's, and the sample DF. II},
+Z. Wahrscheinlichkeitstheorie verw. Gebiete 34 (1976), 33--58.
+\end{thebibliography}
+\end{document}
+

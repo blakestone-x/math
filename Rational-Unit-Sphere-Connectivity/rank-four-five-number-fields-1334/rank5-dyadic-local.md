@@ -1,0 +1,68 @@
+> Private review queue, December 22, 2026. Independent internal audit passed for the scoped theorem. Chronological candidate/awaiting-audit wording below predates the final review; external acceptance and priority are not asserted. The files in this packet are not yet published to main.
+
+# Dyadic rank-five scalar classification: integral c except balanced critical depth
+
+Candidate local theorem. Let L/Q_2 finite, valuation v, uniformizer π, e=v(2), residue field k=F_Q with Q=2^f. Consider local scalar graph on L\{±1}, edges F(t,s)=1−t²−s²−c²+2cts nonzero outside −L^{×2}. Let c integral, c²≠1, and m=max(v(c−1),v(c+1)). Then:
+(i) If m>e, unique ε∈{±1} satisfies v(c−ε)=m. From actual unit vertex (1,0) in form 1⊕N_D, exact scalar component is t≡1 modπ^m if ε=+, or t≡±1 modπ^m if ε=−. Paths from c to allowed interior t uniformly bounded, with either parity if ε=+, alternating signs if ε=−.
+(ii) If m<e, every interior local scalar lies in one connected component; both path parities possible, no uniform bound. This includes all integral c whose residue is not1 (m=0), and all c with v(c±1) equal to m<e.
+Balanced case m=e (possible only Q≥4), and nonintegral c, not addressed yet. Combined with 1303 this extends global rank-five classification to arbitrary dyadic anisotropic primes satisfying these integral cases. Fresh audit requested.
+
+## 1. Elementary dyadic square tests
+
+If v(z)>2e, 1+z is square by Hensel at1. If v(z)<2e is positive odd, 1+z is nonsquare: any root r has residue1 and, when v(r−1)<e, v(r²−1)=2v(r−1) even, while v(r−1)≥e forces v(r²−1)≥2e. Finally for a unit A, 1±4A is square iff Tr_{k/F2}(A modπ)=0. Substitute r=1+2x (any root r must satisfy v(r−1)≥e as above); the residual equation x²+x∓A=0 has derivative1 moduloπ and solvable iff absolute trace zero, so Hensel gives converse. In particular at valuation exactly2e, prescribing a normalized residue with absolute trace1 guarantees nonsquare.
+
+## 2. Deep sign ball m>e
+
+Necessity as in odd case. If t≡δ modπ^m, h=v(t−δ)≥m, then v(1−t²)=h+e; v(1−c²)=m+e. If s−ct has valuation b<m, then A=(1−t²)(1−c²) has valuation≥2m+2e and A/(s−ct)² has valuation>2e. Hence −F=(s−ct)²(1−A/(s−ct)²) square, forbidden. Thus next s≡εδ. Endpoints ±1 obey same rule.
+
+For h>m reduce in one step to exact depth m. Indeed ct−εδ has exact depth m. If h+m odd, choose z=s−ct of valuation>(h+m+2e)/2; F=A−z² has odd valuation, allowed, and v(z)>m. If h+m even, choose v(z)=(h+m)/2>m, so A/z² has valuation2e. By varying leading residue of z, normalized A/(4z²) ranges all k× (squaring automorphism), choose trace1, and F allowed. Again s exact depth m.
+
+For exact depth t=δ(1+π^m T), s=εδ(1+π^m S), c=ε(1+π^m C) with all T,S,C units, write U=bar(S−T−C) in k. If U≠0, then z=s−ct val m and
+ A/(4z²) modπ = bar(T)bar(C)/U²,
+because π^m/2 has positive valuation. Thus the scalar step is allowed whenever Tr(bar(T)bar(C)/U²)=1.
+
+We prove the finite graph on nonzero residue labels T with these allowed edges is connected and has an odd closed walk, plus every T has a neighbor. Consider the additive Cayley graph of k2=F_(Q²) with generators norm N0(D)=bar(C). Delete zero and all edges A→A+D with D collinear with A over k (this includes all edges incident to zero); an undirected graph on Q²−1 nonzero vertices remains. Every nonzero A has exactly one such collinear generator (norm scalar squares bijective), so degree exactly Q. Distinct vertices in the original Cayley graph have at most two common neighbors: solving N0(X−A)=N0(X−B)=C subtracts to nonconstant linear equation, then intersect affine line with anisotropic norm circle gives at most two. Thus within any connected component of the retained graph of size M, counting all two-step walks from one vertex not returning immediately gives Q(Q−1)≤2(M−1), hence M≥Q(Q−1)/2+1. There are at most two components. Norm-one rotations form cyclic odd group of order Q+1, preserve retained edges, hence cannot permute two components nontrivially; if disconnected, each is union of full norm levels of size Q+1. The smaller component then has at most (Q−2)/2 levels, size≤(Q²−Q−2)/2, contradicting lower bound (Q²−Q+2)/2. Therefore connected. It is Q-regular on odd number Q²−1 vertices, so cannot be bipartite (regular bipartite sides equal), giving an odd closed walk.
+
+Project A→T=N0(A). All nonzero residues occur. Along retained edge D, let S=N0(A+D), U=S−T−C, equals nonzero polar trace of A and D (anisotropic binary norm in char2, polar zero iff collinear). In k2, the ratio D/A has irreducible quadratic characteristic polynomial X²+(U/T)X+C/T, so absolute trace TC/U²=1. Thus every projected step is admissible, depending only on residues. Paths lift to arbitrary actual t/s exact-depth values of those residues with required signs; if endpoints have same residue and parity requires a nonzero even walk, take any projected neighbor and back. Connectedness and odd closed walk give both lengths parities on residues; lift to actual endpoints with sign dictated by ε. For ε+, signs fixed and arbitrary parity available; for ε−, prescribed destination sign selects parity. Higher-depth reductions of both endpoints complete uniform local path bound.
+
+## 3. Shallow integral c, m<e
+
+Here v(c−1)=v(c+1)=m (since their difference val e); put d=1−c and g=e−m>0. The exact useful identity is
+ −F(t,s)=(t−s+d)²+2d(s−1)(t+1).
+When B=t−s+d nonzero, admissibility follows by the square tests if z=2d(s−1)(t+1)/B² has valuation exactly2e with normalized trace1, or positive odd valuation below2e. In each exact2e construction below the freely chosen leading residue of either s or s−1 ranges k× and normalized residue of z/4 is a fixed nonzero scalar times that residue or its inverse. Hence pick trace1. In the one case involving higher-depth square cancellation §3(c) use A rather than identity.
+
+(a) Nonintegral t, depth k=−v(t)>0. If k>g choose s of depth k−g; B dominated t, t+1 dominated t, s−1 dominated s. Then v(z)=e+m−(k−g)−k+2k=2e. Choose leading residue of s for trace1; reduce depth by g. At 1≤k≤g choose integral s with v(s−1)=g−k≥0. Again B dominated t so v(z)=e+m+(g−k)−k+2k=2e. Choose leading residue of s−1 for trace1. This reaches integral s with h=v(s+1)=g−k<e (both signs equal valuation below e).
+
+(b) Integral t with h=v(t+1)<e. If h=0, choose s nonintegral depth g; B dominated s, and v(z)=e+m−g+0+2g=2e. If 0<h<g, choose s nonintegral depth g−h, then B dominated s and v(z)=e+m−(g−h)+h+2(g−h)=2e. From that s of depth k=g−h choose a further integral w with v(w−1)=h−1=g−k−1. By same calculation as (a), v(z)=2e−1 (positive odd), so step allowed without residue restriction; integral depth h decreased by1. If g≤h<e, choose s integral with v(s−1)=h−g, which is strictly less than both h and m (the latter since h<e). Here B dominated s−1, because t−1 has val h and d val m. Then v(z)=e+m+(h−g)+h−2(h−g)=2e. Leading residue choice gives allowed step decreasing depth by g. Thus all integral t with h<e reach h=0 class.
+
+(c) Integral t with h=v(t+1)≥e, t interior. Then h0=v(1−t²)≥2e. Since c−1 and c+1 have val m<e, ct+1 has exact depth m. Put A=(1−t²)(1−c²), val h0+2m. If odd, choose s−ct of sufficiently large valuation (>m), giving odd F valuation and s+1 exact depth m. If even, choose v(s−ct)=m+h0/2−e≥m, so A/(s−ct)² has valuation2e. Choose normalized residue trace1. If h0>2e, chosen difference has depth>m, so s+1 depth m. If h0=2e, difference has depth exactly m; avoid the one leading residue cancelling ct+1. Trace1 choices of leading residue number Q/2 (bijection by squaring/inversion). Q≥4 in this subcase, since if Q=2 and t+1 has depth e then t−1 has depth>e (their leading coefficients at e equal), or conversely; both depth e impossible. Thus a trace1 choice avoiding cancellation exists. This reduces h to m<e, and (b) applies.
+
+(d) Core connectivity. Every h=0 integral t reaches some depth-g s by (b). For any depth-g t,t', choose shared integral s with h=0. The trace1 condition in (a) is an affine-free nonzero F2-linear functional of leading residue s−1, one for t and another for t'. If functionals coincide, choose any value with trace1; if distinct, they are linearly independent over F2, so simultaneous value1 exists. It is automatically nonzero. All depth-g values thus connected in at most two steps; all interior scalars connect to this core by (a)–(c). Both parities available by the unrestricted local orthogonal-group reflection argument of 1303: actual local sphere connected, every reflection conjugate to one fixing e because complement norm universal, so bipartition homomorphism impossible. Observe an odd cycle from generic unit e to get open scalar odd closed walk. This completes (ii).
+
+Audit requested. Scope only integral c with m≠e; the balanced and nonintegral cases remain separate. No novelty assertion beyond standard local square tests and targeted extension of prior rational calculations.
+
+## 4. Nonintegral c is also unrestricted (added 13:10 UTC)
+
+Let a=−v(c)>0, d=1−c with v(d)=−a, g=e+a. Use same identity −F=B²+2d(s−1)(t+1), B=t−s+d, and square tests. If t has depth k>g, choose s of depth k−g>0; B dominated t, normalized correction valuation e−a+g=2e, choose leading s residue for trace1. Thus reduce k by g.
+
+For 1≤k<g choose s of depth l=g+k−1, which is strictly greater than a and k (since g≥2). Then B dominated s, correction normalized valuation e−a−k+l=2e−1, positive odd, giving allowed step without residue condition. If k=1 this reaches depth g. If k>1, l>g and previous reduction reaches depth k−1. Iterate to depth g. For depth-g t and any integral h=0 neighbor candidate s (i.e. v(s−1)=v(s+1)=0), B dominated t, normalized correction val2e, choose leading residue s−1 for trace1. Any two depth-g t,t' share such integral s by the same two nonzero F2-linear functionals argument as §3(d). Thus all nonintegral t connect to single core; all h=0 integral t likewise by choosing depth-g s with appropriate leading residue.
+
+For general integral t, h=v(t+1)>0. If h<e, choose s nonintegral of depth l=g−h>a, then B dominated s, normalized correction val e−a+h+l=2e, choose leading residue for trace1, hence reach nonintegral class. If h≥e, then t unit, h0=v(1−t²)≥2e and ct depth a. Put A=(1−t²)(1−c²), val h0−2a. If odd choose s−ct of sufficiently high valuation >−a to retain odd F; if even choose v(s−ct)=h0/2−a−e≥−a, so A/(s−ct)² has valuation2e and choose trace1. If equality h0=2e, avoid the one cancellation of ct leading residue; Q≥4 in this subcase as §3(c), giving ≥2 choices. Thus s nonintegral depth a and reaches core. Both parities follow from same actual local graph connectedness and reflection argument. This handles ALL nonintegral c; remaining only balanced integral m=e.
+
+
+## 5. Balanced integral case m=e: complete dyadic classification (added 13:11 UTC)
+
+If m=e then v(c−1)=v(c+1)=e, which is possible only Q≥4. Write c=1+2C with C unit and its residue C0∉{0,1}. The exact scalar component of e is the single unsigned ball t≡1 modulo π^e (equivalently modulo 2). All allowed interior scalars connect in uniformly bounded length, with both parities; −1 lies in same ball (no sign restriction).
+
+Necessity: for t in ball, v(1−t²)≥2e, and v(1−c²)=2e; if z=s−ct has v(z)<e, A/z² with A=(1−t²)(1−c²) has valuation>2e, so −F=z²(1−A/z²) square, forbidden. Hence next s in same ball. Endpoints fit rule.
+
+For balanced-depth t=1+2T,s=1+2S with residues T0,S0∈k\{0,1}, z=s−ct=2(S−T−C−2TC). If U=S0−T0−C0 nonzero, then v(z)=e and
+ A/(4z²) modπ = T0(T0+1) C0(C0+1)/U²
+since 1−t²=−4T(1+T), 1−c²=−4C(1+C). Thus open steps are assured by absolute trace1. For fixed T0∉{0,1}, as U ranges k×, exactly Q/2 choices give trace1 (inverse-square bijection). None yields S0=0 or1: put T=T0,C=C0 throughout this residue argument. For S=0 and U=T+C≠0,
+ TC(T+1)(C+1)/U²=(TC/U)²+(TC/U)+(TC/U²);
+ the last term equals (T/U)(T/U+1), so absolute trace is zero. For S=1 and U=T+C+1≠0, numerator (TC)²+TC U gives ratio (TC/U)²+TC/U, again trace zero. Therefore every vertex T in the projected finite graph on Q−2 residues has exactly Q/2 admissible neighbors counting a possible loop. Any two vertices have a common neighbor since Q/2+Q/2>Q−2. So it is connected with diameter≤2 and every projected step lifts to arbitrary actual values in corresponding residues (nonzero U and trace1 ensure open). It has a loop: at S=T the trace condition becomes Tr[T(T+1)(C+1)/C]=Tr[T(1/√C+1/C)], using invariance of trace under squaring. This is a nonzero F2-linear functional since C≠0,1, so some T has trace1; T=0,1 never qualify. Hence both path parities achievable with uniformly bounded added length.
+
+If t in ball but its normalized T residue is 0 or1, then h0=v(1−t²)>2e (t interior). The scalar ct has balanced residue C0 or C0+1, neither zero nor one. Set A=(1−t²)(1−c²), valuation h0+2e>4e. If odd choose s−ct high enough to leave F odd, with v(s−ct)>e. If even choose v(s−ct)=h0/2>e then A/(s−ct)² has val2e; pick leading residue with trace1. This preserves balanced-depth residue of ct and gives open step. Every allowed interior scalar now reduces to balanced-depth core; uniform paths and both parities follow.
+
+Combining §§2–5: for arbitrary finite dyadic L, local component is unrestricted iff c nonintegral or m<e; if m=e, restrictive unsigned ball modulo π^e; if m>e, restrictive signed ball(s) modulo π^m with ε sign as above and common parity for ε−. Thus together with odd local formulas 1303, global rank-five positive-definite-at-all-real-places theorem holds over every number field with at least one real place, no excluded dyadic primes; unrestricted/restrictive count and diameter conclusions unchanged. Fresh independent audit requested of final §5 algebra and earlier nonintegral proof.
+

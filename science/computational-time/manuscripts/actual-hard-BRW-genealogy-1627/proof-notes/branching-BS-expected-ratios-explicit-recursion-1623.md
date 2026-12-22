@@ -1,0 +1,4 @@
+# Explicit Bolthausen–Sznitman expected MRCA ratios
+For Λ(dp)=c dp, c>0, normalized ratios a_b=c E T_b satisfy a_1=0 and
+ a_b = [1+Σ_{j=2}^b binom(b,j) ((j−2)!(b−j)!/(b−1)!) a_{b−j+1}] / [Σ_{j=2}^b binom(b,j) ((j−2)!(b−j)!/(b−1)!)] .
+Since the sum of rates is b−1 (sum of b/[j(j−1)] from j=2..b), this is exact finite recursion. a_2=1, a_3=5/4, a_4=25/18, a_5=427/288, a_6=11177/7200, a_7=69437/43200, a_8=437231/264600, a_9=19084511/11289600, a_10=1575805867/914457600; root independently computed Python Fraction. In model with stationary genealogy f.d.d. and uniform exponential tail UI, E[T_b^N]/(log N)^3→a_b/c and ratios E[T_b^N]/E[T_2^N]→a_b. c=eπ² physical IBM or π²σ² critical discrete. Joint pair-age matrix mixed moments via Hölder/max exponential bound. Not asserted for purely singular nonaffine laws without audited UI.

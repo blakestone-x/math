@@ -1,0 +1,77 @@
+# Actual uniform IBM: cubic lower genealogy time scale via stopped fixed sine
+
+Dec22. New candidate strengthens cold-audited near-cubic genealogy theorem (branching-uniform-IBM-genealogy-logcube-lower-1252.md) to its conjectured lower *order*. Fresh independent audit required. This is not the cubic upper bound, nor Bolthausen–Sznitman limit.
+
+**Theorem candidate.** In stationary relative shape of actual uniform N-selection Yule process (each of N labels gives birth at rate one to child +1, parent stays, remove leftmost label), let two distinct uniform sampled labels at time T be traced back. Write L=ln N. Then
+ lim_{δ↓0} limsup_{N→∞} P(two sampled labels at time T=δ L³ have the same time-zero ancestor)=0.
+Equivalently the retrospective pair-merger age divided by L³ is bounded away from zero in probability in this precise lower-tail sense. In particular no coalescence for any T=o(L³) in probability; fixed k by union. No upper tightness or limiting process assertion. Standing literature check as prior genealogy note: actual N-BRW light-tail genealogy conjecture (Brunet–Derrida–Mueller–Munier, Conj.86 Berestycki notes), absorption and random/noisy selection differ; no matching actual uniform result found in targeted search. Internal proof not external priority.
+
+Incoming audited inputs: uniform exact speed 4477 d2bc8c04dade9652b587ed3fd98243451f15e22e, giving physical v_N=e+λ with λ=−K/L²+6K l/L³+O(L^-3), l=lnL, K=eπ²/2. Actual stationary macro w/L² tight reciprocal, G→π/4, EP2=O(L^-2), refined inverse tails, regular/tiny central lower and HeatTail conditional old frame from soft profile and damping notes (uniform specialization, all birth rates one). Near-cubic genealogy note §§1–2 supplies terminal min lower and long-strip heat; we explicitly improve long-strip spectral error using actual fine speed, not broad λ. New gates: quantitative weighted current-small-G trim bound, stopped fixed-projection drift/variance and true-strip comparison. All continuous times here physical per-rank rate one.
+
+## 1. Quantitative stationary weighted trim tail
+
+Normalize critical raw W=Σ e^X at a stationary selected shape. Adaptive h=ln(C_*W/(NL²)), narrow positive G=S_ad/W as prior (angle π/(L+αl), α>2 fixed, deterministic floor ca with a=l/L). Let m current leftmost, r=N e^m/W (raw trim rate: each birth always removes old min as child +1). We show for 0<u≤1,
+ F(u):=L² E[(r/G)(1+|m−h|) 1_{G≤u}] ≤ C u^γ + C L^{-c} poly(l)
+for some fixed c,γ>0. Also full F(∞)≤C from audited absolute trim bound. This strengthens that bound only at tiny current G; crucially it is a *weighted* probability bound.
+
+Use observation horizon bL² from independent deterministic initial old cloud with raw W0, c0=ln(W0/(NL²)), old G0,g0=ln_+(1/G0), M=max_{s≤bL²} W_s/W0≥1. Old regular J0≥K_*a implies S_ad,T≥c W0 G0 except arbitrary polynomial probability by regular central lower. Enforce also M≤L^B0 with B0 large; on failure deterministic per-cloud L²(r/G)(1+|m−h|) bounded by polynomial in L (positive distance m−h≤2l+C since N e^m≤W; negative distance geometric e^{m−h}, G≥ca). Those failures negligible averaged. On regular good, R_T=W_T/W0≥cG0, hence |m−h_T|≤|x|+g0+ln M+C for old min bin m−c0∈[x,x+1). Also L²r/G_T=N L² e^m/S_ad,T≤C e^x/G0. On M≤L^B0, x≤C1 l from N e^m≤W_T; C1 fixed. For G_T≤u, S_ad,T≥cW0G0 implies R_T≥cG0/u, conditional probability≤C min(1,u/G0) by raw Ville. Conditional min-tail HeatTail p_x≤C(x+1)^2 e^{−(2−ζ)x}+C L^-2 e^−ζx for x≥X0 (fixed ζ<1 sufficiently close1), trivial bound1 for x≤X0. This is actual count Duhamel absolute second moment in damping note, no independence of central-good or small-G event assumed.
+
+Let q0∈(0,1), conditional E M^q0≤C by Ville; choose κ>0 tiny, b0=1−κ/q0 close1. Hölder gives E[(1+ln M)1_E]≤C P(E)^b0 for any event E, independently of central selection; use 1+ln M≤Cκ M^κ. Thus conditional contribution of good regular old cloud to F(u) bounded
+ C/G0 Σ_{x≤C1l} e^x(1+|x|+g0) min(p_x, C u/G0)^b0
+ ≤ C u^γ (1+g0)/G0^{1+γ}.
+Proof: min(p,t)^b0≤t^γ p^{b0−γ}; choose γ>0 small and b0 close1 so (b0−γ)(2−ζ)>1 and −2(b0−γ)+C1[1−ζ(b0−γ)]<0, possible ζ close1 and γ,κ tiny. Then first HeatTail geometric sum summable with polynomial x, second suppressed power L^-c even with poly(l), negative x geometric. t may exceed1 harmless. Refined positive inverse tail from audited profile §4:
+ P(G≤z)≤C a z^ν+C L^-1/2 z^{1−ν} for z≥ca, ν=1/4, and deterministic floor. Layer cake yields sup E[G^{-1−γ}(1+ln_+1/G)]<∞ for γ<min(ν,1/2−ν), by terms a^{ν−γ}, L^-1/2 a^{-ν−γ} at floor and bounded upper range. Thus averaged regular contribution≤C u^γ.
+
+Tiny old initial J0≤K_*a: refined tail probability O(L^-5/4 poly(l)); audited tiny/recovery integration in damping note gives conditional scaled trim-position expectation O(L^{1+κ1 A'}poly(l)) with κ1 A'<1/8 (uniform model no damping, or use fixed tiny η constants). To see same bound for raw weighted moment rather than signed Q, use directly the dominating bin expression in damping §2–3, which bounds L² (r/G)(1+|m−h|) since S=WG; no cancellation assumed. Thus tiny-old contribution O(L^-c poly(l)). Small old w<L^ε recovery probability O(L^-2+2ε) with ε=1/16, same conditional bound; static frame reset allowed since we estimate unconditional terminal statistic, not original background. Central/upper/recovery rare failures arbitrary powers. This proves F(u). It also yields for every fixed j≥0
+ L² E[(r/G)(1+|m−h|)(1+g)^j]≤C_j, g=ln_+(1/G),
+by layercake with tail F(e^-t), bounded cutoff t≤Cl and vanishing polynomial term. In particular F(C a) is polynomially small, even multiplied by arbitrary fixed powers of l. This is the only new stationary weighted-tail input needed below.
+
+## 2. Exact speed moving strip: long heat improvement
+
+Use moving coordinate X_t=original height−v_N t. Let old top0, raw W0. For any fixed constants A,R,B ≥0, strip
+ a0=lnW0−L−2l−B−A, H=lnW0+l+R, width D=L+3l+B+A+R.
+For long weighted killed heat, same proof as prior genealogy §2: tilt from P_et−v_N t to centered Poisson P_{v_N t}−v_N t. Weight factor e^{ρt+ζ(y−x)} with ζ=ln(e/v_N)=O(L^-2), ρ=v_N ζ=−λ+O(L^-4). Padded eigen μ_heat=−v_Nπ²/[2(D+4)²]+O(L^-4). Now **exact speed** yields
+ |ρ+μ_heat|≤C(1+A+B+R)/L³
+since −λ=K/L²−6K l/L³+O(L^-3) and eigen correction +2K(3l+A+B+R+4)/L³. Therefore for T≤δ L³, all previous integrated heat and count bounds hold with E_δ=C exp(C δ(1+A+B+R)) instead of exp(C T l/L³), uniformly old W0. For each fixed A,B,R, E_δ bounded as δ↓0, constants from short heat uniform. Extend upper-gap visit bound (ii) for source near lower, target upper gap g≤L/4: integrated ≤C E_δ h_T(g+1)/L, h_T=1+T/L²; same short opposite-end separated heat ∫ (g+1)n^-3/2 offdiag gives C(g+1)/L, long both φ factors give C E_δ(g+1)T/L³. This will estimate actual colored visit variance. Upper exits and continued low reentry charges exactly as previous note, no approximation to true genealogy.
+
+## 3. Stopped fixed projection controls absolute moving-frame raw from below
+
+For this subsection fix A=R=1 (any fixed positive values work), B=0; use lower a0=lnW0−L−2l−A and upper H=lnW0+l+R. Define θ=π/(D+4), q=ln(v_N θ/(e sinθ))=O(L^-2), and fixed projected single-particle weight
+ f(x)=e^x e^{q(x−a0)} sin(θ(x−a0+2)).
+On strip (and overshoots≤1), f>0 except irrelevant endpoint beyond pad; f/e^x comparable (1+min margins)/L on strip. Full one-parent Yule drift/birth generator −v_N f'(x)+f(x+1) equals μ_f f(x), real because e^{1+q}sinθ−v_Nθ=0, and
+ μ_f=e^{1+q} cosθ−v_N(1+q)=−λ−K θ²/π²+O(L^-4)=O((1+A+R)/L³).
+Here −K θ²/π²=−eθ²/2, cancellation by exact speed and D=L+3l+A+R. No adaptive center motion term: f fixed in this v_N frame.
+
+Let Sfix_t=Σ_{actual alive, a0<X<H} f(X). At time0 Sfix0/W0→π/4 by macro sine and O(l) walls; deep below a0 raw≤N e^a0=W0 L^-2 e^-A, all old roots below H. Stop at deterministic T=δL³, first actual upper contact, or first Sfix exiting [c1 W0,C1 W0] (fixed e.g. π/8,π/2). Initial bad probability o(1). On stopped pre-event states, Gfix=Sfix/W satisfies Gfix≥c/L: inside f/e^x≥c/L, outside-below raw≤Ne^a0≪W0, and Sfix≥c1 W0. Also Gfix≤C. Hence W/W0=Sfix/(W0 Gfix)∈[c,CL]. Let adaptive G for current state (same moving frame, translation invariant), its h=ln(C_*W/(NL²)). Uniform on stopped state
+ |Gfix−G|≤C l/L,
+because h−a0=A+ln C_*+ln(W/W0)=O(l), angle differences O(l/L²) times positions inside O(L), modified q factors differ O(1/L). Below-strip adaptive raw sum negligible W0 L^-2/W. All above H absent before contact. This comparison is not assumed on arbitrary unstopped clouds.
+
+**Trim.** Each birth trims the leftmost old label m (child > parent≥m). If m outside below a0 projected removal zero; otherwise φ_fix(m)=f(m)/e^m≤C(1+|m−a0|)/L. Before stop,
+ normalized projected trim rate N f(m)/W0 ≤ C/L (r/Gfix)(1+|m−h|+A+ln_+1/Gfix),
+using Sfix/W0 bounded and |ln(W/W0)|≤C+ln_+1/Gfix. Compare current G. If G≥C2 a (fixed large C2), Gfix≥G/2 and log inverse comparable, so expected bound (even intersecting stopped event) ≤C(1+A)/L³ by §1 log-weighted moment. If G<C2 a, G/Gfix≤Cl and ln_+1/Gfix≤Cl, scaled bound ≤C(1+A) l² L² (r/G)(1+|m−h|)1_{G<C2a}; expectation→0 by quantitative F(C2a). Thus total expected normalized trim up to stopped T ≤C_A T/L³+o(T/L³)=O_A(δ). Stationary current shape at all deterministic times makes this expectation legitimate despite stop and initial random W0: stopped inequalities are pointwise in translation-invariant current r,G,m−h. No conditional distribution of stopped shape asserted.
+
+**Birth martingale and other finite variation.** On no upper contact until the stopped time, Sfix evolves by exact generator μ_f for every in-strip retained parent (birth child increment f(x+1), deterministic physical drift), plus births entering from below a0, minus deterministic lower drift exits, minus actual projected trim. Compensate independent actual rate-one parent births. For in-strip parent at potential upper-crossing birth, include padded f(x+1) in martingale and compensator; if contact occurs stop and its mask correction is irrelevant on no-contact event. All births from below with child entering strip contribute nonnegative entry compensator, ≤C N e^a0/L per unit time. Lower exits happen only by deterministic downward drift; each label at most once, count≤N+births, each exit loses f(a0)≤C e^a0/L. Thus expected normalized entry+exit absolute variation ≤C(1+T)L^-3 e^-A. μ_f drift normalized absolute ≤C(1+A+R)T/L³ on stopped Sfix bounded. Simultaneous lower exits are counted by their nonnegative total, no martingale approximation. The exact semimartingale is obtained by integrating deterministic drift between events and summing these jumps, so no time-dependent smooth boundary issue.
+
+For birth quadratic variation, parent in strip at upper gap g≤L/4 has |f(x+1)|²≤C e^{2x}(g+1)^2/L² (padding includes potential contact). Actual in-strip parents before τ are traced in genuine killed segments: old in-strip roots or last actual upward entry. Expected total integrated weighted visits in upper gap bin from old roots ≤C W0 E_δ h_T(g+1); entries at most N rate, each starts ≤a0+1, bound §2 ≤C e^a0 E_δ h_T(g+1)/L. Sum over entry times ≤C W0 E_δ h_T(g+1)(T e^-A/L³). Conditional future full forest expectations apply at entry; no independence of competing labels needed. Hence multiplying by e^x, summing e^-g polynomial,
+ E⟨M⟩_τ/W0² ≤ C E_δ(e^H/W0) h_T/L² (1+T e^-A/L³)+o(1)
+ ≤ C E_δ e^R(δ+1/L)(1+δ e^-A)+o(1).
+Far parent g>L/4: crude |f|²≤C e^{2x}, e^x≤e^H e^-L/4 and total integrated raw from all segments ≤C E_δ(W0 T+N e^a0 T²), exponentially negligible after W0² normalization. Below-strip entries add at most Ce^a0/L weight, variance ≤C N T e^{2a0}/L², again negligible. Division by W0 (initial-measurable) allows Doob conditional or unconditional normalized martingale. These estimates prove max martingale exceeds fixed multiple W0 with probability O(E_δ e^R δ).
+
+**Upper contact** probability before T in actual true forest: same lower-segment charge as prior genealogy. Initial labels bound C W0 e^-H E_δ h_T=C E_δ e^-R (δ+1/L); lower entries bound C N T e^{a0-H} E_δ h_T/L=C E_δ e^{-A-R}δ(δ+1/L). Thus limsup O(δ) with A,R fixed. This upper control does not rely on stopping Sfix. Combining, on initially good Sfix0 away from endpoints, any exit from allowed interval before T without upper contact requires ≥cW0 change; deterministic drift, expected trim/lower/entry and Doob bound yield limsup probability O_{A,R}(δ). All terms vanish as δ↓0. In particular at T=δ L³,
+ lim_{δ↓0} limsup_N P(W'_T/W0<c)=0
+for fixed c>0, because on no stop Sfix_T≥c1W0 and f/e^x≤C. No claim of convergence for fixed δ, no need upper raw control after stop. This is actual finite-horizon lower, not obtained by replacing adaptive drift by its mean.
+
+## 4. Cubic genealogy lower with actual moving frame
+
+Use previous genealogy proof true labelled forest, now horizon T=δ L³ and exact speed v_N. For error tolerance choose fixed B large. By §3 moving raw lower and stationary min lemma in earlier genealogy §1:
+ lim_{δ↓0} limsup_N P(actual min_T < c) can be made arbitrarily small as B→∞,
+ c=lnW0−L−2l−B. Indeed outside small-raw event W'_T≥c_*W0 and min≥ln W'_T−L−2l−C with arbitrarily high probability choosing C; absorb ln c_*.
+
+Choose fixed A≥1,R≥1 and strip a=c−A, H=lnW0+l+R; long heat §2 with E_δ=C exp(C δ(1+A+B+R)). Upper contact expectation initial C E_δ e^-R(δ+o(1)), entries C E_δ e^{-B-A-R}δ(δ+o(1)). Low ancestry terminal fraction from last true lower entries on good min/no upper ≤C e^-A(A+1)(1+E_δ δ), using integrated Green and uniform entrance offset proof from near-cubic note. Since A fixed then A→∞, this can be made arbitrarily small; no requirement it vanish for fixed A. All actual other labels came from distinct old in-strip independent full root families. Conditional killed descendant-count squares for those roots exactly as previous note. Diagonal negligible, means squared≤C E_δ² e^{2B}(A+1)² P2→0 in expectation; near-upper factorial pair contribution normalized ≤
+ C E_δ³ e^{R+2B}(A+1)^2 (h_T/L)
+ → C E_δ³ e^{R+2B}(A+1)^2 δ.
+Far exponential negligible. Constants depend on fixed jump law, not W0. For actual uniform pair common-root probability, on good min/no upper low label probability ≤2 times expected low fraction (distinct sampling marginal uniform), and both never-low pair probability at most N/(N−1)Σ(Y_i/N)^2. Thus limsup_N bounded by min-bad probability + C E_δ e^-R δ + C E_δ e^{-A-R-B}δ² + C e^-A(A+1)(1+E_δδ) + C E_δ³ e^{R+2B}(A+1)^2δ. First δ↓0 at fixed A,B,R, then A,B→∞ (R fixed), yields zero. Fixed sample size k union. For arbitrary T_N=o(L³), compare to any δL³ via stationarity and monotonicity of common ancestor in backward window, get probability→0.
+
+This proves the conjectured **cubic lower scale** for uniform IBM if new gates pass cold audit. It is not the exact order (upper tail/tightness still open); proving upper scale likely requires positive probability of an order-one family takeover from rare above-front excursion within L³, then regeneration/conditional repetition. That is a different gate than lower exclusion and not supplied by speed expansion. No full coalescent law.
+
+Erratum Dec 22: the fixed cubic upper wall has e^H/W0 = L e^R (or L e^{R_pad}), not h_T e^R. The corrected near-upper factorial pair bound is proportional to h_T/L, i.e. O(δ) or O(η), rather than its square. This still vanishes in the required small cubic-window limit. The exact near-cubic predecessor uses H=ln W0+ln h_T+R, for which the squared factor is valid.

@@ -1,0 +1,65 @@
+> Private review queue, December 22, 2026. Independent internal audit passed for the scoped theorem. Chronological candidate/awaiting-audit wording below predates the final review; external acceptance and priority are not asserted. The files in this packet are not yet published to main.
+
+# Complete rank-five component classification over all number fields and real signatures
+
+Candidate theorem extending audited 1303 and dyadic 1310. Let K be any number field, Q a nondegenerate rank-five quadratic form representing 1, X={x∈K^5:Q(x)=1}, adjacency B(x,y)=c for distinct x,y, c∈K. Fix any unit e and W=e⊥, rank4. At each real place Q signature (p_v,q_v), p_v≥1; spherical if q_v=0, Lorentzian if p_v=1, rich indefinite otherwise. Let R be the finite places where W_v is anisotropic (finite set, independent of e). At these places W_v is isometric to the quaternion division norm.
+
+## 1. Exact statement for c²≠1
+
+Graph has no edges if at any spherical place |c_v|>1 or Lorentzian place |c_v|<1. Otherwise it has edges, and a pair x,y with t=B(x,y) is in the same component iff the following conditions hold simultaneously:
+
+At finite v∈R of odd residue characteristic:
+- v(c)<0: unrestricted;
+- c integral, residue not ±1: t integral;
+- c≡ε_v=±1, m_v=v(c−ε_v)>0: t≡1 modπ_v^m for ε+, and t≡δ_v modπ_v^m for ε− with δ_v=±1.
+
+At dyadic v∈R, e_v=v(2), m_v=max(v(c−1),v(c+1)):
+- v(c)<0 or m_v<e_v: unrestricted;
+- m_v=e_v: t≡1 modπ_v^e (unsigned ball, includes −1);
+- m_v>e_v, unique ε_v with v(c−ε_v)=m_v: same signed ball criterion as odd case.
+
+At Lorentzian real places:
+- if c_v>1, require t_v≥1 (same sheet);
+- if c_v<−1, require δ_v=sign(t_v)∈{±1} (either sheet).
+
+All δ_v at finite sign-flip places ε_v=−1 AND at negative-c Lorentzian real places must be the SAME sign (common length parity). Spherical and rich indefinite real places impose no further component conditions beyond actual unit pair.
+
+A finite place in R is called restrictive if its row imposes a condition. If any restrictive place exists, countably infinitely many components. Otherwise, with s Lorentzian real places, component count 2^s if all Lorentz c_v positive, 2^(s−1) if any negative, empty s means one. In particular connected iff no restrictive v and s=0, or no restrictive v and s=1 with c_v<−1. Each component infinite diameter iff some Lorentzian place exists OR some v∈R unrestricted; otherwise all component diameters bounded by a common finite constant. No exact finite diameter values claimed.
+
+## 2. Endpoint parameters c=±1
+
+W is isotropic over K iff R empty and every real place rich indefinite (or none), by Hasse–Minkowski. If W anisotropic, c=1 graph isolated vertices and c=−1 disjoint antipodal matching, because B(x,y)=±1 implies y∓x null in x⊥≅W. If W isotropic globally, both graphs connected of finite diameter (proof gives ≤5). No claim exact finite diameter here.
+
+## 3. Existence, slices and local arithmetic
+
+Rank4 W represents every nonzero scalar permitted by its real signatures, using local u=4 and Hasse. Thus neighbor cx+w exists iff real signatures permit 1−c², giving stated edge-existence criterion. Scalar t≠±1 occurs as first coordinate of unit vertex iff real signatures permit 1−t²: spherical |t|<1, Lorentz |t|>1, rich unrestricted. Stabilizer of e acts transitively on each slice by Witt theorem, including nondegenerate w≠0. If t=±1 and W globally anisotropic, vertex exactly ±e; if W isotropic, independent endpoints may occur. Such degenerate cases only when no Lorentz/spherical and R empty.
+
+For t,s≠±1, neighbor from t slice to s slice iff F(t,s)/(1−t²) represented by residual ternary T_t=w_t⊥ inside W, with F=1−t²−s²−c²+2cts. At real places, sign of this target and residual signature determine existence. At v∈R local quaternion division model reduces to pure norm F/(1−t²)²: nonzero F allowed iff F outside −K_v^{×2}, and zero trivial. Exact local component conditions from e, open scalar paths and parity properties are precisely audited 1303 odd residue and 1310 dyadic. Each restrictive place has uniform local path-length bounds; each unrestricted permits both parities without uniform bound. Necessity of local restrictions survives F=0 because any step violating invariant ball/integrality necessarily has strictly dominant square term forcing F≠0 and −F square. Endpoints ±1 obey conditions by explicit neighbors ±c.
+
+## 4. Real local scalar paths for all signatures
+
+At spherical places, strict real F>0 paths from c to t are available with uniform length bound and both parities, by contractions s≈ct toward zero and small core loops; see 1303. At Lorentzian place W negative definite, t=δ cosh β with β>0, c=ε coshσ, σ>0. Every edge changes scalar sign by ε (unit sphere sheets), and for s=εδ coshγ with γ>0, strict F>0 is equivalent to |β−σ|<γ<β+σ because F=(sinhβ sinhσ)²−(s−ct)². This is exactly sufficient for real scalar step (F/(1−t²)<0, residual negative definite). Every β∈(0,2σ) connects to σ by one strict step, and larger β reduce by σ/2 until entering that interval. Loop at β=σ (0<σ<2σ) permits both parities of underlying positive scalar path, with actual sign alternation if ε−. Thus scalar walks from initial c to t obey exactly sheet signs and chosen parity, not length bound uniform in β. Necessity of sheet sign is immediate from hyperbolic unit product.
+
+At rich indefinite place any interior t≠±1 connects to any sufficiently large |s| with F(t,s)<0. Indeed if |t|<1, its residual has negative index q_v≥1, and target F/(1−t²)<0; if |t|>1, residual has positive index p_v−1≥1, target positive. Every such s occurs as local unit scalar. For two fixed endpoints choose one huge common scalar to join in two steps. For three steps choose first huge scalar and second still larger, making all three F<0 (for given first scalar F dominated by minus square of second). Thus both parities available with uniform bound, for every real c and all allowed generic scalar endpoints. All these paths have strict local representation signs, nonzero F.
+
+## 5. Global paths and fixed-endpoint bridges
+
+For t≠±1 satisfying all component conditions, local walks from initial c to t at anisotropic finite places and all real places exist with one common length parity: if sign-flip places exist, their prescribed δ corresponds to total path parity from e, and initial c is after first step. Pad paths by two-step backtracking to same sufficiently large length with that parity. At all real and anisotropic finite places paths are strictly admissible (F≠0), hence open.
+
+As in 1303/1236, choose rational anchors at even indices, close to prescribed local values, fixed endpoints, with t≠±1 throughout. Each anchor scalar occurs globally by W representation theorem. If odd length, first step from fixed c choose next anchor by weak approximation including its residual T_c exceptional isotropic-W primes, as below; then bridge even subsequence. For each consecutive pair of fixed even anchors a,b, forms T_a,T_b anisotropic at finitely many finite places; include their union, besides original constraints. At any extra finite v, W_v isotropic and split W_v=H⊥A (rank2 A). Choose local s near1 but ≠1 with m_s=1−s² nonzero represented by A (take tiny nonzero square scaling of a represented value and square root of 1−m_s by Hensel). Pick w_s∈H with norm m_s; T_s≅<-m_s>⊥A isotropic. So this s admits local scalar step to any fixed anchor by symmetry of step relation (Witt isometry transitive on local nondegenerate slices); pick s avoiding finitely many F(a,s),F(b,s) roots. There are infinitely many such choices of tiny squares. The two step conditions are open in s via FIXED endpoint forms T_a,T_b, because resulting nonzero represented target remains in the same squareclass locally. Weak approximation chooses rational midpoint meeting all real, R, extra finite conditions. At all other finite primes T_a,T_b isotropic and represent everything. Apply Hasse–Minkowski separately to fixed residuals to obtain exact steps. The same argument with just one endpoint handles odd initial link from c. Thus global scalar walk of same length lifted, fixing uncontrolled new primes via known residuals only.
+
+Witt transitivity of slices then reaches every unit in target slice, giving sufficiency. Necessity established locally. For t=−1 when W anisotropic, target is antipode: excluded exactly by any finite ε+ ball or positive-c Lorentz place; otherwise −c satisfies all component conditions with common signs, is reachable, and adjacent to −e. t=+1 is e. If W globally isotropic, all finite conditions empty and every real place rich/no real. For independent degenerate t=±1 target y, choose rational neighbor z of y with B(e,z)≠±1, possible since smooth rational neighbor quadric is Zariski dense and nonzero functional from e not proportional to y is nonconstant. Then z is reachable by generic argument, giving y. Endpoints covered similarly. Orthogonal transitivity sends arbitrary starting vertex x to e, so pairwise theorem follows.
+
+## 6. Component counts and diameter
+
+For restrictive finite v, component of e has integral t and W-coordinate norm integral at that division completion, giving bounded local coordinate denominators. Any component is K-orthogonally isometric to this one, so has its own denominator bound. By weak approximation choose scalars with arbitrarily negative valuation at this place and compatible real signs (e.g. prescribed interior scalars at each real, positive sheet at Lorentz), and W represents 1−t². Infinitely many vertices with unbounded denominators therefore cannot lie in finitely many such components. Countably infinitely many because K countable. If no restrictive v, component membership is sheet vectors modulo common sign-change vector sign(c_v); all real sheet vectors attained by simultaneous weak approximation of unit quadric. Thus counts 2^s or2^(s−1).
+
+If Lorentzian place exists, hyperbolic metric length per edge σ_v gives lower bound distance≥β/σ_v, and weak approximation on scalar t can force β arbitrarily large with required sign at Lorentz places and allowed local finite scalars elsewhere. Thus component of e unbounded diameter. Likewise if some anisotropic finite v unrestricted, choose allowed scalars of arbitrary negative valuation there, all other conditions via weak approximation. Fixed neighbor reflections across e−z have uniformly bounded local coordinate denominators because scalar c fixed and W_v=N_D with norm of vector part fixed; denominator Q(e−z)=2−2c fixed. A k-edge walk is product of k such maps by pulling next neighbor back under current isometry, so local denominator growth at most linear in k. This forces infinite diameter. Otherwise no Lorentz and all R restrictive, local path lengths uniformly bounded, real spherical contractions and rich 2/3 paths uniformly bounded. Fixed-endpoint bridges preserve chosen path length, giving uniform distance upper bound, with at most one extra edge for degenerate endpoints. All components isometric, proving dichotomy.
+
+## 7. c=±1 in globally isotropic W
+
+As above if W anisotropic graphs trivial. Otherwise all real places rich, all finite W_v isotropic. Choose nonzero null u∈W; x=c e+u is unit neighbor of e when c=±1, independent of e. Since x⊥≅W isotropic nondegenerate, its rational null cone spans x⊥: in H⊥A use both null H axes and vector a+ suitable H coordinates cancelling Q(a), so every a in its span. Thus choose null v∈x⊥ with B(e,v)≠0 (functional nonzero by independence), scale to ensure y=c x+v has scalar not±1. This gives generic reachable slice in two edges.
+
+For any generic scalar a to target generic b, choose one rational midpoint s by fixed-endpoint bridge: at each real rich place choose sufficiently large |s|, with F(a,s)=−(s−c a)²<0 and F(b,s)<0 for c=±1, both represented by residual sign as §4. At finite extra anisotropic T_a,T_b use universal anchor of §5, avoiding F roots; all other finite primes residuals isotropic. Thus generic slice-to-slice two steps. Every generic target reached in ≤4 from e. For independent degenerate t=±1 target y, choose null v∈y⊥ with B(e,v)≠0 and scale so neighbor z=c y+v is generic, reachable; then y in ≤5. For antipode −e, c=−1 immediate edge; c=1 choose independent neighbor x=e+u, then x and −e have pairing −1 and null difference after sign correction; common-neighbor free hyperbolic coefficient in x⊥ gives 2-step link (fix pairings to x and null direction, adjust along null), yielding three-step path. So graph connected of diameter≤5. All statements are component/dichotomy, not exact finite diameter for rank5.
+
+Sources: audited 1303 odd residue plus 1310 dyadic classification, 1236 bridge, 1258 real geometry, standard Hasse–Minkowski, Witt extension, Cartan–Dieudonné, local anisotropic rank4 classification. Primary target YLD arXiv:2612.34316v1 concerns rational Euclidean sphere and leaves n4/n5 connectedness partly open; this general theorem includes all rank5 forms over all number fields. Prior targeted search no matching general theorem; provisional novelty. Fresh independent audit requested of mixed real paths and endpoint null-cone argument.

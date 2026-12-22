@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Acal}{\mathcal A}
+\title{Bounded third-order remainder in the sparse Barak--Erd\H{o}s expansion}
+\author{}
+\date{Proof addendum for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+The accompanying soft-rank selection proof establishes the logarithmic third term of the Barak--Erd\H{o}s growth constant. Here a continuous harmonic log telescope and a bounded entropy signed-area identity strengthen its error from $o(p\log\log(1/p)/\log^3(1/p))$ to $O(p/\log^3(1/p))$. The argument needs neither a rate of convergence of the marked extremal occupation nor a rate of ladder renewal convergence. It does not determine the absolute geometric-rank constant.
+\end{abstract}
+
+\begin{theorem}
+With $L_p=\log(1/p)$ and $K=\e\pi^2/2$, the asymptotic Barak--Erd\H{o}s longest-path growth constant satisfies
+\[
+ C(p)=\e p-\frac{Kp}{L_p^2}
+        +\frac{6Kp\log L_p}{L_p^3}
+        +O(p/L_p^3)\qquad(p\downarrow0).
+\]
+Equivalently the effective width in the Brunet--Derrida slowdown is
+$L_p+3\log L_p+O(1)$.
+\end{theorem}
+
+This proves a bounded effective-width error beyond the coefficient stated following Theorem 1.6 in \href{https://www.normalesup.org/~ramassamy/publications/Barak_Erdos_IBM.pdf}{Mallein--Ramassamy}. The stronger error order was proposed in an earlier repository draft, \texttt{science/computational-time/v7/graph.md}; this is an independent direct proof of that order, not an external-priority assertion.
+
+\section{Setup and incoming actual transfer}
+
+We use the actual continuous top-$N$ process with $N=\lfloor\eta/p\rfloor$ for fixed sufficiently small $\eta>0$, rank rates $(1-p)^{i-1}$, critical drift $-\e$, $L=\log N$, $\ell=\log L$. Let $\alpha>2$, $s=(\alpha-2)\ell$, $\theta=\pi/(L+\alpha\ell)$, $\epsilon=\theta/(\pi/4)$ and $\delta_0=\epsilon s$. The companion proof gives the exact stationary identity
+\[
+ v_N=\lambda-\E D+\E M-\E Q_r-\E\Lambda,
+ \quad \lambda=-K/L^2+2K\alpha\ell/L^3+O(\ell^2/L^4),
+ \quad \E|Q_r|+\E|\Lambda|=O(L^{-3}).
+\]
+Its actual one-seam/time-average transfer writes the scaled expectations of $D,M$ in terms of continuous \emph{unselected} marked integrals, with error $o(1)$ after multiplication by $L^3$. The proof dossier gives all weighted complement and normalized bin bounds. In Section~6 we check the precision needed here.
+
+Let $M_t$ be the centered tip of unrestricted rate-one parent-stays $+1$ Yule, and $P_t$ the recentered tip packet. For a packet write $w_i=\e^{-g_i}$ for nonnegative gaps $g_i$, $A=\sum_i w_i\ge1$, $A_1=\sum_iw_ig_i$. Its exact-tip weighted occupation is
+\[
+ \Acal(dm,dP)=\int_0^\infty \E[\e^{M_t}\delta_{M_t,P_t}(dm,dP)]\,dt.
+\]
+The companion continuous reference proves a uniform positive fractional moment of $A+A_1$ under every unit-height occupation bin, including negative heights, and terminal delay envelope
+\[
+ g_{h,t}=\e^h\Prob(M_t\ge h)\le
+ C(1+h_++\log(t+2))(t+1)^{-3/2}.
+\]
+The unrestricted additive and derivative limits and the derivative logarithmic reward are fixed-law consequences of the
+\href{https://github.com/blakestone-x/math/tree/d2bc8c04dade9652b587ed3fd98243451f15e22e/science/computational-time/audits/4477-uniform-IBM-third-order-conjecture}{pinned Yule proof}:
+$\mathcal D>0$, $\Prob(\mathcal D>y)\le C/y$, and
+\begin{equation}\label{reward}
+ B\,\E\log(1+\mathcal D/B)=\log B+\gamma+o(1).
+\end{equation}
+We only need bounded error in this identity.
+
+For $B>0$, $k=s+\log(C_*(A+B))$, $B_k=\sum_jw_j(k+g_j)$, $k_i=k+g_i-1$, and $\phi(1+z)=z-\log(1+z)$,
+the actual-transfer reference scores are
+\begin{align*}
+ D_\mathrm{true}(P,B)&=\sum_i\phi\left(1+\frac{\epsilon\e w_i k_i}{B+\epsilon B_k}\right),\\
+ M_\mathrm{true}(P,B)&=\epsilon\sum_i\left[
+ \frac{(A+\e w_i)\log(1+\e w_i/(A+B))}
+      {B+\epsilon(B_k+\e w_i k_i)}
+ -\frac{\e w_i A}{(A+B)(B+\epsilon B_k)}
+ \right].
+\end{align*}
+Here $k\ge s-C$ is positive for large $L$. The deep-seam parameter is $B_y=\exp(\ell^R+O(1))$, $R>1$ fixed.
+We prove, uniformly along these parameters,
+\begin{align}
+ B_y\int_0^\infty \E D_\mathrm{true}(P_t,B_y\e^{-M_t})dt
+     &=\epsilon[s-\log s+O(1)],\label{Dgoal}\\
+ B_y\int_0^\infty \E M_\mathrm{true}(P_t,B_y\e^{-M_t})dt
+     &=\epsilon[\log(1/\delta_0)+O(1)].\label{Mgoal}
+\end{align}
+
+\section{Bounded entropy signed area}
+
+Define
+\[
+ j(P,x)=\sum_i\left[\frac{\e w_i}{x+A}
+  -\log\left(1+\frac{\e w_i}{x+A}\right)\right],\qquad
+ H(P)=\int_0^\infty j(P,x)\,dx.
+\]
+Here $0\le H\le C$, $j\le CA/(x+A)^2$. The exact unselected generator of $\log(B+W_t)$ is $-j(P_t,B\e^{-M_t})$. The additive martingale tends to zero; log uniform integrability gives
+\[
+ \int xj(P,x)\,\Acal(dm,dP)=B\log(1+1/B),\qquad x=B\e^{-m}.
+\]
+Integrate this identity over $b=\log B\in[h_1,h_2]$, any $0\le h_1<h_2$. The right side is $h_2-h_1+O(1)$, and Fubini gives the left side as
+\[
+ \int \Acal(dm,dP)\int_{\exp(h_1-m)}^{\exp(h_2-m)} j(P,x)\,dx.
+\]
+The inner integral can be replaced by $H(P)\mathbf1_{h_1\le m\le h_2}$ with total error $O(1)$: the small-$x$ boundary tail at distance $d$ costs $C\e^{-d}$; the large-$x$ tail costs $C\min(1,A\e^{-d})$, bounded by $CA^r\e^{-rd}$ using any available fractional norm moment $0<r<1$. Sum geometric log bins at each boundary. Thus
+\begin{equation}\label{area}
+ \int_{[h_1,h_2]}H(P)\,\Acal(dm,dP)=h_2-h_1+O(1)
+\end{equation}
+uniformly, not merely along a translated interval with a microscopic convergence rate.
+
+\section{True motion to bounded error}
+
+The companion fractional-envelope bound is
+\[
+ |B M_\mathrm{true}/\epsilon|\le
+ C\frac{\min(1,B/\delta_0)}{1+B/A}.
+\]
+Its integrated log-bin contribution outside $B\in[\delta_0,1]$ is $O(1)$, by splitting large $B$ at $A=\sqrt B$ and using the fractional tail. We compare the interior integrand directly to $H(P)$.
+
+Set $y=B/A$, $z_i=\e w_i/A$, $k_0=B_k/A$, $u=\epsilon/y$. Write $B M_\mathrm{true}/\epsilon=A\sum_i \Phi_i(z_i)$, with
+\[
+ \Phi_i(z)=F(z)Q_i(z)-zQ_i(0)/(1+y),\quad
+ F(z)=(1+z)\log(1+z/(1+y)),\quad
+ Q_i(z)=(1+u(k_0+zk_i))^{-1}.
+\]
+Compare $h(z)=(1+z)\log(1+z)-z$, so $H(P)=A\sum_i h(z_i)$. Both centered terms vanish with first derivative zero at zero. For $0\le z\le z_i$ and $y\le1$,
+\[
+ |F|\le Cz,\ |F'|+|F''|\le C,\ |F''-h''|\le Cy,\quad
+ |Q_i-1|\le u(k_0+z_i k_i),\ |Q_i'|\le uk_i,\ |Q_i''|\le2(uk_i)^2.
+\]
+The weighted sums
+\[
+ A\sum_i z_i^2\le C,\qquad
+ \sum_i z_i^2 k_i\le Ck_0/A,\qquad
+ \max_i z_i k_i\le Ck/A
+\]
+follow from $w_i\le1$ and $w_ig_i\le1/\e$. Taylor and summation imply
+\[
+ |B M_\mathrm{true}/\epsilon-H(P)|\le
+ C[y+uk_0+(uk_0)^2].
+\]
+For $x=B/\delta_0\ge1$, split norm $A+A_1\le\sqrt x$. There $uk_0=\epsilon B_k/B\le C(1+\log x)x^{-1/2}$, so the interior error is at most $C[B+(1+\log x)x^{-1/2}]$. The complement uses the universal centered envelope and fractional norm tail. Both errors sum to $O(1)$ over log-height bins. Thus apply \eqref{area} with $h_1=\log B_y$, $h_2=\log(B_y/\delta_0)$, proving \eqref{Mgoal}.
+
+\section{An exact continuous killed harmonic}
+
+For $d>0$, let
+\[
+ V(d)=\tfrac12\sum_{n\ge0}\Prob(U_1+\dots+U_n<d),
+ \quad U_i\text{ iid uniform on }[0,1],
+\]
+and put $V(d)=0$ for $d\le0$. The renewal index has finite mean, so Wald's identity gives $d\le V(d)\le d+1$; also $V(d)\ge1/2$. Differentiating the uniform renewal convolution gives
+\[
+ V'(d)=V(d)-V(d-1)\quad\text{for almost every }d>0.
+\]
+This is exactly the harmonic equation for depth drift $+\e$ and jumps $-1$ at rate $\e$, killed at nonpositive depth. In particular no asymptotic renewal rate is needed.
+
+Kill unrestricted descendants crossing upper wall $H_0>0$ in the centered frame, and define
+$D_t^{H_0}=\sum_{\rm alive}\e^X V(H_0-X)$.
+It is a nonnegative martingale starting at $V(H_0)$, by many-to-one and the harmonic identity (or direct drift cancellation). The upper wall cannot be crossed by centered deterministic drift. On no prior full upper contact, its limit equals $\mathcal D$, since $V(d)=d+O(1)$ and the additive mass vanishes; a fixed skeleton suffices to identify the limit. It is monotone in $H_0$, and the full all-time upper supremum is finite almost surely by raw Ville. Thus $D_\infty^{H_0}\le\mathcal D$ and they differ only on a set of probability at most $\e^{-H_0}$.
+
+For nonempty killed packet tip $m<H_0$, $k_h=H_0-m$, put $V_k=\sum_iw_iV(k_h+g_i)$, $C_i=\e w_iV(k_h+g_i-1)$ (zero if the child is killed). Its log generator satisfies the exact telescope
+\begin{multline}\label{harm}
+ B'\int_0^\infty \E J^V(P_t^{H_0},H_0-M_t^{H_0},B'\e^{-M_t^{H_0}})\,dt\\
+ =B'\log(1+V(H_0)/B')-B'\E\log(1+D_\infty^{H_0}/B'),
+\end{multline}
+where $J^V=\sum_i\phi(1+C_i/(x+V_k))$ and empty packet contributes zero. Indeed the linear birth increment cancels deterministic drift by the harmonic equation, and log uniform integrability follows from the finite first moment of $D_t^{H_0}$.
+
+Set $B'=B_y/\epsilon$, $r=s-\log s$, $H_0=\log B'+r$. Both $r$ and $H_0$ increase, and $H_0^2/B'\to0$. The first term is $H_0+O(1)$. Replacing killed derivative by full costs at most
+\[
+ B'\int_0^\infty \min\{\e^{-H_0},C/[B'(\e^u-1)]\}\,du
+   =O((1+r)\e^{-r}),
+\]
+by the contact support and derivative tail. Apply \eqref{reward} in its single fixed-law limit $B'\to\infty$. Thus \eqref{harm} equals
+\begin{equation}\label{harmval}
+ r+O(1)=s-\log s+O(1).
+\end{equation}
+
+\section{Actual-parameter harmonic comparison}
+
+First, for any $h\ge1$, $H_0=h+R$ large $R$, the full prior-contact weighted occupation above $h$ is at most $C\operatorname{poly}(R)\e^{-R/6}$. To see this, place intermediate seam $h+R/2$. If a successful terminal path crossed that seam, the stopped expected first-mark count is at most $\e^{-h-R/2}$; its residual success duration is at most $C\operatorname{poly}(R)\e^{R/3}$ by the negative-threshold terminal delay envelope. Otherwise a successful path below the seam and the prior-high path split at a birth below the seam. The integrated expected parent count at $x$ is bounded by $C(h+R/2-x+1)\e^{-x}$ in each unit bin (upper-killed Green). One branch hits $H_0$ with probability at most $C\e^{x-H_0}$; the other's terminal success duration is at most $C\e^{x-h}$ for $x\le h$, or $C\operatorname{poly}(x-h)\e^{2(x-h)/3}$ for larger $x$. Their future branches are independent. Multiply and integrate, giving the asserted charge. The charge also bounds killed packets after full contact, since their successful terminal event is a subset of the full one.
+
+Put $x=B'\e^{-m}$, $v=x/s$, so $B=\epsilon x$ and $k_h=H_0-m=s+\log v$. For affine $j_k(P,x)=\sum_i\phi(1+\e w_i(k+g_i-1)/(x+B_k))$ with $k\ge2$,
+\[
+ xj_k\le Ck\frac{xB_k}{(x+B_k)^2},\qquad xj_k\le Cx .
+\]
+Indeed $\sum_i[w_i(k+g_i-1)]^2\le CkB_k$, and the sum of linear increments is bounded. The harmonic score obeys the same bounds with $k_h+1$ and $V_k$ in place of $k$ and $B_k$, using $V(d)=d+O(1)$, $V(d)\ge1/2$, and killed child weight at most $C$ times parent weight.
+
+These bounds remove $v\notin[\e^{-s/4},\e^{s/4}]$ with $o(1)$ weighted occupation error, where multiplication by $x$ converts time integrals to weighted occupation. For small $v$ use $Cx$; for large $v$ split norm at $\sqrt v$, using $k\le C(s+\log_+v+\log A)$ and fractional tails. On the remaining $O(s)$ bins remove norm greater than $\e^{s/8}$ with $o(1)$ by the same logarithmic norm factors and fractional tails. These estimates include all negative tip heights. 
+On the central bins $k_h\in[3s/4,5s/4]$, the prior-contact charge and $x$-score bound $O(s)$ allow replacement of killed by full packet occupation with $o(1)$ error.
+
+For the affine replacement of $V$ by depth, every child and old harmonic weight differs relatively by $O(1/k_h)$ from its affine counterpart. Since for $z\ge0$
+\[
+ \frac{d\phi(1+z)}{d\log z}=\frac{z^2}{1+z}\le2\phi(1+z),
+\]
+we obtain $x|J^V-j_{k_h}|\le Cx B_{k_h}/(x+B_{k_h})^2$. This integrates to $O(1)$: for $v\le1$ gain $Cv$ since $B_{k_h}\ge cs$, and for $v\ge1$ split norm at $\sqrt v$, gain $Cv^{-1/2}$ or a fractional-tail bound. No decay rate in the $O(1)$ renewal error is used.
+
+The true parameter differs by
+\[
+ k-k_h=\log\bigl(C_*(A+\delta_0v)/v\bigr).
+\]
+Both and all interpolations belong to $[s/2,2s]$ on the retained cuts. Differentiating affine ratio $z_i=\e w_i(k+g_i-1)/(x+B_k)$ gives
+$|\partial_k z_i|\le Cw_i/(x+B_k)+A z_i/(x+B_k)$.
+Since $\phi'(1+z_i)\le z_i$ and the same weighted-square sum applies,
+\[
+ x|\partial_k j_k|\le C\frac{x B_k}{(x+B_k)^2}.
+\]
+Multiply by $|k-k_h|\le C+|\log v|+\log A+\log_+v$. The log-bin envelope just used remains integrable (for the large-norm complement absorb log norm by a slightly smaller fractional power). Hence changing affine parameter costs $O(1)$ in weighted integral. Together with \eqref{harmval}, this proves \eqref{Dgoal}, uniformly in the actual joint seam parameters.
+
+\section{Bounded cancellation at actual selected scale}
+
+We finally record why the incoming actual rare transfer precision is sufficient. The large-$w$ weighted stopping anchor, old small-sine and tiny recovery bound, small/large background and old bad-profile exclusions can be chosen to cost $o(1)$ at scale $L^3$ by sufficiently large fixed cutoff powers in $\ell$. On retained background bins $[d,\e d)$, normalized $D,M$ errors are arbitrary inverse-polylogarithmic, while the bin-scale factors at scale $L^3$ are respectively $O(\ell)$ and $O(1)$ and the number of bins is $O(\ell)$. The independent low-upper denominator on good old profile $J_0\ge\pi/8$ removes any hidden factor $d/a$. Deep-seam pair and missed-label charges, delay cutoff, and time-window translations have the same arbitrary precision. The actual rotation remainder is $O(1/(\ell L^3))$. These are bounds on the actual soft cloud, not deductions from a limiting marked law.
+
+Reference cutoff removal is also valid at this scale: for $D$, the universal envelope for $BD/\delta_0$ gains $B/\delta_0$ at small background and a fractional power on large background, so sufficiently large polynomial-log cutoffs cost $o(\epsilon)$; norm tails on the retained bins have the same precision after choosing cutoff powers. For $M$ the universal centered envelope gives the corresponding bounds. Thus \eqref{Dgoal}--\eqref{Mgoal} may be used directly with the exact seam prefactor $\exp(r_{\rm global}-o)/B_y=\e^{Kb}$ and averaged flux $K\e^{-Kb}/(2L^2)$, whose relative error can be any inverse logarithmic power. Consequently
+\[
+ L^3\E D=2K[s-\log s]+O(1),\qquad
+ L^3\E M=2K[\ell-\log s]+O(1),
+\]
+as $L\epsilon=4+O(\ell/L)$. Inserting into the actual log identity cancels the two potentially divergent $-\log s$ terms. With the already proved absolute damping and trim bounds, this gives
+\[
+ v_N=-K/L^2+6K\ell/L^3+O(L^{-3}).
+\]
+The exact rank sandwich with fixed $\eta$, $\log N=L_p+O(1)$, and the pinned uniform exact upper yield the theorem.
+
+\paragraph{Verification.}
+The independent internal cold audit passed the exact signed area, killed martingale and joint harmonic log telescope, prior-contact charge, fractional-moment affine and parameter comparisons, true motion and actual-transfer error precision. No new convergence-rate premise is used. This remains a mathematical proof submitted for external scrutiny, not a claim of external peer review, formal proof, or priority. The bounded remainder does not identify the geometric-rank constant.
+\end{document}

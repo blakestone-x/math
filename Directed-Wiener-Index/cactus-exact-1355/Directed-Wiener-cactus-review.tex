@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dist}{d}
+\title{Acyclic domination for block graphs and exact directed Wiener minimization on cacti}
+\author{Blake Stone\\\small Research manuscript for independent review}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The minimum directed Wiener index counts distance zero when an ordered
+pair is unreachable. Although the general conjecture that an
+acyclic orientation attains the minimum has been disproved, we
+prove a stronger coordinatewise domination property for every graph
+whose blocks are cycles or distance-hereditary graphs. In particular
+it holds for all cactus graphs and for graphs assembled by gluing
+complete multipartite graphs at articulation vertices. We further
+give an exact polynomial-time algorithm for the unweighted directed
+Wiener minimum of an arbitrary cactus, including reconstruction of
+an optimal orientation. Its states consist of reachability counts and
+distance sums at articulation vertices, and a constant number of
+aggregate variables along the directed runs of a cycle. No bound on
+cycle length or number of blocks is required.
+\end{abstract}
+
+\section{Introduction}
+For an orientation $D$ of a finite simple graph $G$, let
+$d_D(x,y)$ be the shortest directed-path length, with value zero
+if no path exists (and $d_D(x,x)=0$). Put
+$W(D)=\sum_{x,y}d_D(x,y)$ and $W_{\min}(G)=\min_D W(D)$.
+Okechukwu \cite{oke} shows that cycles can be forced in every
+minimum orientation, disproving the general acyclicity conjecture
+attributed to Knor, \v{S}krekovski and Tepeh \cite{kst}.
+He asks in his concluding discussion which graph classes retain an
+acyclic minimum. The minimum also has algorithmic hardness in
+general, as discussed in \cite{dank,oke}.
+We establish a pointwise comparison for a large block-structured
+class, followed by an exact polynomial algorithm for cacti.
+
+\begin{theorem}\label{thm:dom}
+Suppose each block of $G$ is a cycle or a distance-hereditary graph.
+For every orientation $D$ of $G$ there is an acyclic orientation
+$A$ of $G$ such that $d_A(x,y)\le d_D(x,y)$ for all ordered pairs.
+In particular, an acyclic minimizer exists for the directed Wiener
+objective, even with arbitrary nonnegative ordered-pair weights.
+\end{theorem}
+
+A graph is distance-hereditary when every connected induced subgraph
+is isometric in the original graph \cite{howorka}; in particular any
+induced path is a geodesic. Complete multipartite graphs, including
+complete graphs and single edges, are distance-hereditary: adjacent
+vertices have distance one, and any distinct same-part vertices in
+a connected induced subgraph have distance two, just as in the
+ambient graph. Cacti have only edge and cycle blocks.
+
+\begin{proof}
+First suppose $G$ itself is distance-hereditary.
+Choose a topological order of the strongly connected components of
+$D$, and an arbitrary vertex order within each component.
+Orient all edges forward in the resulting total vertex order, giving
+an acyclic $A$. The direction of every intercomponent edge agrees
+with $D$. Thus any $A$-path can be lifted to a $D$-walk between the
+same endpoints, using strong connectivity for portions within a
+component. A pair reachable in $A$ is therefore reachable in $D$.
+A shortest $A$-path has no chord in the underlying graph, since any
+chord between nonconsecutive positions points forward along the
+path, shortening it. Hence it is geodesic in $G$ and its length
+cannot exceed the length of a shortest $D$-path. Unreachable pairs
+in $A$ contribute zero.
+
+If $G$ is a cycle, an orientation not consistently directed is already
+acyclic. Otherwise, reverse a single arc. All remaining forward
+pairs on the path formed by the unreversed arcs retain exactly
+their old forward distances, apart from the pair joined by the new
+shortcut arc, whose length falls to one. The other pairs now
+contribute zero. This proves the comparison for a cycle.
+
+For a general graph as in the statement, independently apply the
+appropriate comparison to every block. A simple path between
+distinct vertices must traverse the unique chain in the block--cut
+tree, with fixed intervening articulation vertices through which
+the path passes. The directed distance is positive precisely when
+each block segment is reachable; in that case its length is the
+sum of shortest directed segment distances. In the modified
+orientation a reachable pair has all these segments reachable
+as before, and no segment length has increased. Pairs no longer
+reachable have distance zero. Every directed cycle would lie in
+one block, so the resulting orientation is acyclic.
+Disconnected components and isolated vertices do not affect the
+argument.
+\end{proof}
+
+\section{An exact algorithm for cactus graphs}
+\begin{theorem}\label{thm:alg}
+For a finite unweighted cactus with $N$ vertices, an orientation
+attaining $W_{\min}$ can be found in deterministic polynomial time.
+The number of cycles and their lengths are unrestricted.
+\end{theorem}
+
+\subsection{Articulation states}
+By Theorem~\ref{thm:dom} it suffices to consider acyclic orientations.
+Root the block--cut tree of each connected component at a vertex.
+For a processed subgraph attached to the rest at a single vertex
+$v$, record $(I,O,A,B)$: the numbers of other vertices reaching
+$v$ and reachable from $v$, and the respective sums of their
+positive distances to and from $v$. Store the least internal
+Wiener index for each state. Counts are at most $N$ and sums at
+most $N^2$, so the number of states is polynomial.
+The singleton state is $(0,0,0,0)$ with objective zero.
+If two processed pieces meet only at $v$, combine their states by
+coordinatewise addition; for their least objectives $w_1,w_2$
+the combined cost is
+\[
+ w_1+w_2+A_1O_2+I_1B_2+A_2O_1+I_2B_1.
+\]
+Indeed every cross-piece path goes through $v$. For each
+combined state retain the least cost.
+
+\subsection{Block costs}
+Consider a block with cyclic vertex order $v_0,\ldots,v_{\ell-1}$
+and parent attachment $v_0$. At each $v_i$ there is a child piece
+with feasible states, with singleton at $v_0$ (other pieces there
+are joined when processing the articulation).
+For a selected state $(I_i,O_i,A_i,B_i)$ write
+\[
+ a_i=I_i+1,\quad b_i=O_i+1,\quad
+ \alpha_i=A_i,\quad\beta_i=B_i,
+\]
+and denote its internal cost $w_i$.
+When $v_i$ reaches $v_j$ within the oriented block, $i\ne j$,
+at distance $d$, the contribution between these child pieces is
+\[
+ C_{ij}(d)=b_j\alpha_i+a_i\beta_j+a_ib_jd.       \tag{1}
+\]
+If the pair of block vertices is not reachable its contribution
+is zero. For the resulting root state, each $i\ne0$ reaching
+$0$ contributes $a_i$ to $I$ and $\alpha_i+a_id(i,0)$ to $A$.
+Each $i\ne0$ reachable from $0$ contributes $b_i$ to $O$ and
+$\beta_i+b_id(0,i)$ to $B$. Internal costs $w_i$ are counted once.
+A bridge is processed by either direction and equation (1) at
+$d=1$.
+
+\subsection{Processing directed runs of a cycle}
+An acyclic orientation of a cycle has signs $+$ or $-$ around
+the cycle (forward versus backward relative to the cyclic order).
+Maximal constant-sign runs meet at sources and sinks.
+Every directed path remains in a single run.
+If there are at least four switches, each reachable ordered pair
+of distinct block vertices occurs in precisely one run, at
+distance its separation in that run. With exactly two switches
+there is a unique source $s$ and sink $t$, and two directed
+$s$--$t$ paths. Their only duplicated ordered pair of distinct
+block vertices is $(s,t)$: the distance is the shorter of the
+two path lengths.
+
+We give a polynomial state recurrence rather than enumerate the
+exponentially many choices of signs or child states.
+
+\paragraph{At least four switches.}
+Enumerate a source $s$ other than $v_0$ (there are at least two)
+and its feasible child state. Unfold the cycle into the list
+$w_0=s,w_1,\ldots,w_\ell=s$. The first edge has sign $+$ and
+the last sign $-$. Sweep successive vertices, selecting the next
+edge sign and its head's child state. The closing vertex uses
+the state already chosen for $s$. Track the number of internal
+switches, capped at three; require it to be at least three at
+the end (the switch at $s$ brings the total to at least four).
+
+While a $+$ run is processed, maintain
+\[
+ \sum_{i}a_i,\qquad \sum_i\alpha_i,\qquad \sum_i i a_i
+\]
+over indices previously in the run. Adding vertex $j$ gives the
+new cross-piece cost
+\[
+ b_j\sum_i\alpha_i+\beta_j\sum_i a_i+
+ b_j\left(j\sum_i a_i-\sum_i i a_i\right).
+\]
+For a $-$ run the new vertex is the source of each new ordered
+pair; use
+\[
+ a_j\sum_i\beta_i+\alpha_j\sum_i b_i+
+ a_j\left(j\sum_i b_i-\sum_i i b_i\right).
+\]
+Then add the new vertex to the aggregates. When the sign switches,
+reset the aggregates to the single shared endpoint, using its
+already selected state. Its internal cost was already counted.
+Each internal vertex contributes its own cost exactly once;
+the initial $s$ contributes its cost at initialization, and the
+closing duplicate $s$ contributes no new internal cost.
+
+Keep the root state accumulators concurrently. Let $r$ be the
+position of $v_0$ in the unfolded list. When the root is added
+to a run, the preceding run aggregates give exactly the counts
+and sums of distances to it (in a $+$ run) or from it (in a $-$
+run). For a new vertex later in a run containing position $r$,
+update the counts and distance sums using (1)'s root-state rule
+at distance $j-r$. A sign switch at the root starts a new run
+with the root retained as the shared endpoint. There is no
+duplicate root pair because there are at least four switches.
+
+A sweep state stores the current child state, sign, capped
+switch count, run start index, run aggregates, parent-root
+accumulators, and least objective. It also remembers the fixed
+initial state within each outer enumeration. Every sum or
+index is bounded by a polynomial in $N$, and the number of
+coordinates is independent of $\ell$. Thus the number of sweep
+states and transitions is polynomial. Keep minima for each
+parent-root state on completion.
+
+\paragraph{Exactly two switches.}
+Enumerate the distinct source $s$ and sink $t$ and their feasible
+child states, fixing these states in both directed paths through
+the block. Sweep each of the two paths in its directed traversal
+order, using the above $+$ recurrence with no switches. Their
+interior vertices are disjoint, and the fixed endpoint internal
+costs are counted only once on combination.
+Subtract $C_{st}(d_{\rm long})$ from the combined objective, where
+$d_{\rm long}$ is the longer path length (either if tied).
+This retains the correct contribution of the shortest path.
+If the parent root is $s$ or $t$, its root-state accumulators
+also contain the other endpoint twice. Subtract one count and
+the corresponding distance sum from the longer path: for root $s$
+subtract $b_t$ and $\beta_t+b_td_{\rm long}$ from $O,B$, and for
+root $t$ subtract $a_s$ and $\alpha_s+a_sd_{\rm long}$ from $I,A$.
+If the root is an interior vertex it lies on exactly one path and
+needs no correction. Both path DPs have polynomially many states;
+all endpoint enumerations and combinations are polynomial.
+
+The all-forward and all-backward orientations are cyclic and were
+excluded by Theorem~\ref{thm:dom}. Every remaining orientation is
+among the two cases. All child internal costs and cross-piece
+costs are exactly partitioned as in (1), and the state variables
+fully specify interactions with the remaining graph. Combining
+these block transitions with the articulation recurrence proves
+Theorem~\ref{thm:alg}. Retaining predecessors reconstructs an
+optimal orientation. For disconnected graphs solve each component
+independently.
+
+\section{Verification and scope}
+The accompanying standard-library Python exact regression compares
+the run sweep with explicit enumeration for 75 independently
+generated cycle profiles (19,479 root-state minima), and compares
+the whole cactus block algorithm with brute-force search over
+all orientations for 100 small cactus graphs. All comparisons pass.
+The proof itself is independent of these finite tests and has
+received internal independent mathematical audit.
+The present results do not claim an acyclic minimizer for
+arbitrary series--parallel or chordal graphs, or a polynomial
+algorithm for arbitrary binary-encoded ordered-pair weights;
+the counts and sums used by Theorem~\ref{thm:alg} concern the
+unweighted all-pairs directed Wiener objective. Targeted literature
+search on 22 December 2026 found no matching exact cactus
+minimum algorithm or pointwise statement; this is not a
+claim of absolute priority or external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{oke} O. Okechukwu, \emph{Every orientation can be forced at the minimum Wiener index}, Hexagon 2612.03268v1, 17 December 2026.
+\href{https://hexagonmath.org/pdf/2612.03268v1}{hexagonmath.org/pdf/2612.03268v1}.
+\bibitem{kst} M. Knor, R. \v{S}krekovski, A. Tepeh,
+\emph{Some remarks on Wiener index of oriented graphs},
+Applied Mathematics and Computation (2016).
+\bibitem{dank} P. Dankelmann, \emph{On the Wiener index of orientations of graphs}, Discrete Applied Mathematics (2023).
+\href{https://doi.org/10.1016/j.dam.2023.04.004}{doi:10.1016/j.dam.2023.04.004}.
+\bibitem{howorka} E. Howorka, \emph{A characterization of distance-hereditary graphs}, Quarterly Journal of Mathematics 28 (1977), 417--420.
+\end{thebibliography}
+\end{document}

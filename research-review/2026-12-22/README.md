@@ -25,4 +25,19 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 15. [Nine-piece perfect lattice hexagon, side 504](../../Perfect-Hexagon/nine-piece-perfect-1508/README.md), improved prior upper bounds, not first existence or claimed minimality.
 16. [Strong LinkStones modular composition, split and block graph solutions](../../LinkStones/strong-modular-split-block-1739/README.md), not general SG or higher hypercube solve.
 
+## Additional audited dossiers
+
+17. [Discrete hard-selection BRW genealogy and uniform IBM](../../science/computational-time/manuscripts/actual-hard-BRW-genealogy-1627/README.md): broad finite-dimensional distribution, burn and moment theorems, with different stated scopes.
+18. [Sparse Barak–Erdős log-log coefficient and bounded remainder](../../science/computational-time/manuscripts/sparse-Barak-Erdos-loglog-4495/README.md), independent corroboration of earlier candidate scope.
+19. [Exact unit quadric graph components and rank-five metric over all number fields](../../Rational-Unit-Sphere-Connectivity/rank-four-five-number-fields-1334/README.md), rank-four effective finite metric bounds rather than exact distances.
+20. [Exact weighted burning constant 4/√15](../../Weighted-Graph-Burning/exact-constant-1505/README.md), auditable endpoint certificates.
+21. [PSD exact tree and uniformly decorated cycle profiles](../../Tree-Homomorphisms/uniform-decorated-cycle-PSD-profile-1330/README.md).
+22. [Critical sets: apex-minor-free kernel and planar subexponential algorithm](../../Critical-Sets/apex-minor-free-kernel-1311/README.md).
+23. [Directed Wiener index exact cactus algorithm](../../Directed-Wiener-Index/cactus-exact-1355/README.md).
+24. [Carousel cyclic Hamilton decomposition classification for 3p](../../Carousel-Tournaments/prime-product-classification-1552/README.md), prime-product consequences.
+25. [Bukh–Conlon rooted tree blowup partial cut-charge criteria](../../Rooted-Tree-Blowups/Bukh-Conlon-Cut-Charge-1660/README.md).
+26. [Exact finite clique phase shifts](../../Random-Completion/finite-clique-phase-shift-1434/README.md).
+27. [Constructive signed/PSD walk-partition criteria](../../Positive-Graph-Conjecture/walk-partition-PSD-1626/README.md), with Conlon–Lee announcement credit.
+28. [Sublinear hexagon defect and near-linear convex polyiamond area count](../../Perfect-Hexagon/sublinear-defect-and-area-count-1427/README.md).
+
 Additional audited results will be added in subsequent batches.

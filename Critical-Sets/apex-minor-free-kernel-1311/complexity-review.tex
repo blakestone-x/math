@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\FPT}{\mathsf{FPT}}
+\newcommand{\W}{\mathsf{W}}
+\title{The parameter exponent, kernelization, and approximability of reversible critical sets}
+\author{Research review manuscript}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An $f$-critical set in a synchronous reversible threshold process makes every vertex active after at most one update. Marcilon and Silva (Discrete Applied Mathematics 388, 2026) proved fixed-parameter tractability in the seed-set budget $k$, with running time $k^{O(k^3)}$ times a polynomial in the input size. Their final remarks raise the polynomial-kernel question, further improvements in the dependence on $k$, and approximation questions. We give a deterministic $2^{O(k^2)}$-time parameterized algorithm and a matching $2^{o(k^2)}$ lower bound under ETH, even for connected bipartite graphs of diameter at most four. Unless $\NP\subseteq\coNP/\mathrm{poly}$, no polynomial compression exists for the solution-size parameter. Unless $\mathsf P=\NP$, no polynomial-time $o(\log n)$-approximation exists. A separate observation reconciles three open entries in their irreversible-process complexity table with classical vector domination results. This is a mathematical review draft; the results have received internal independent proof checks, not external peer review.
+\end{abstract}
+\section{Setting and results}
+Let $G=(V,E)$ be a finite simple graph, $n=|V|$, and $f:V\to\mathbb N$ a positive threshold function. A vertex flips its state at each synchronous update precisely when it has at least $f(v)$ neighbors of the opposite state. Given a seed set $S$ (initially state one, other vertices state zero), all vertices have state one after at most one step and forever thereafter if and only if
+\begin{align}
+ |N(v)\cap S|&\ge f(v) &&(v\notin S),\label{activation}\\
+ |N(v)\setminus S|&< f(v) &&(v\in S).\label{safety}
+\end{align}
+The all-one configuration is fixed because thresholds are positive. Thresholds exceeding $d(v)+1$ may be capped there. If zero thresholds are allowed, any such vertex rules out a permanently all-one state and can be handled separately. The decision problem asks whether a set of size at most $k$ satisfies \eqref{activation}--\eqref{safety}. We write $\opt(G,f)$ for the minimum size.
+
+Our results concern exactly the one-step reversible problem of Marcilon and Silva~\cite{MarcilonSilva}, not the multistep conversion-set problem or irreversible target set selection.
+
+\begin{theorem}\label{thm:time}
+The decision problem admits a deterministic algorithm running in $2^{O(k^2)}(n+|E|)^{O(1)}$ time. Under ETH there is no algorithm running in $2^{o(k^2)}(n+|E|)^{O(1)}$ time, even on connected bipartite graphs of diameter at most four.
+\end{theorem}
+\begin{theorem}\label{thm:kernel}
+Unless $\NP\subseteq\coNP/\mathrm{poly}$, the problem has no polynomial compression parameterized by $k$, even for connected bipartite graphs of diameter at most four, and even with combined parameter $k$ plus the vertex cover number or treewidth.
+\end{theorem}
+\begin{theorem}\label{thm:approx}
+There is an absolute $c>0$ such that, unless $\mathsf P=\NP$, there is no polynomial-time $\max(1,c\ln n)$-approximation algorithm for the minimum reversible critical set, even on connected bipartite graphs of diameter at most four. In particular, there is no constant-factor or $o(\log n)$-approximation.
+\end{theorem}
+
+\section{Algorithm with quadratic exponent}
+We use the forced-set partition and small core observation of \cite[Definitions 8--9 and Lemma 12]{MarcilonSilva}. The new step is to replace the simultaneous search over component profiles by a deterministic red/blue separation and a capped coverage dynamic program.
+
+Assume $1\le k<n$; other cases are immediate. Define
+\[
+ A=\{v:f(v)>k\},\qquad C=\{v:d(v)-k\ge f(v)\},\qquad
+ B=V\setminus(A\cup C).
+\]
+Every feasible seed set of size at most $k$ contains $A$ and avoids $C$, by \eqref{activation}--\eqref{safety}. Reject if $A\cap C\ne\varnothing$ or $|A|>k$. Every $v\in B$ has degree at most $2k-1$.
+
+Let
+\[
+\begin{aligned}
+ A'&=\{v\in A:|N(v)\setminus A|\ge f(v)\},\\
+ B'&=\{v\in B:|N(v)\cap A|< f(v)\},\\
+ C'&=\{v\in C:|N(v)\cap A|< f(v)\}.
+\end{aligned}
+\]
+Set $F=A'\cup B'\cup C'$ and $D=B\setminus B'$. Any solution is of the form $A\cup R\cup X$, with $R\subseteq B'$ and $X\subseteq D$. Every vertex of $F\setminus R$ needs a neighbor in $R\cup X$ to satisfy its condition. Since $R\cup X$ contains at most $k$ vertices of degrees at most $2k-1$, a yes-instance has
+\[
+ |F|\le (2k-1)k+|R|\le2k^2.
+\]
+Reject otherwise.
+
+Enumerate every $R\subseteq B'$ with $|A|+|R|\le k$. There are at most $(2k^2+1)^k$ choices. Put $Y=A\cup R$, $b=k-|Y|$. For $v\in F$ define
+\[
+ r_v=\begin{cases}
+ d(v)-f(v)+1,&v\in Y,\\ f(v),&v\notin Y,
+ \end{cases}\qquad
+ a_v=\max(0,r_v-|N(v)\cap Y|).
+\]
+For a given $R$, the remaining core conditions are exactly $|N(v)\cap X|\ge a_v$ for every $v\in F$. Reject this choice if $\sum_{v\in F}a_v>(2k-1)b$, because $b$ vertices of $D$ supply at most that many incidences. Thus the sum of all caps is at most $2k^2$.
+
+\paragraph{Separate the unknown components.}
+If $X$ is the unknown selected part of $D$, color every vertex in $X$ red and every vertex of $N_{G[D]}(X)\setminus X$ blue. At most $2k^2$ colors are specified. By the deterministic universal-set construction of Naor, Schulman and Srinivasan~\cite{NSS}, a family of $2^{O(k^2)}n^{O(1)}$ such colorings, containing every assignment on at most $2k^2$ vertices, can be generated in the same time. If $|D|<2k^2$, use the construction with $|D|$ instead. An empty $D$ needs only one coloring.
+
+For each coloring, compute the connected components of $G[D_{\mathrm{red}}]$. An item is a component $P$ with $|P|\le b$ and for which every $w\in P$ satisfies
+\[
+ |N(w)\setminus(Y\cup P)|<f(w).
+\]
+Give the item cost $|P|$ and vector $h_P(v)=|N(v)\cap P|$ for $v\in F$. Distinct items have no edges between them. Any union of admissible items is therefore safe on its selected $D$ vertices. Every unselected $D$ vertex already activates from $A$ by definition. Likewise $A\setminus A'$ is safe and $C\setminus C'$ activates, independently of the choice of items.
+
+Use a standard zero-one item dynamic program, with state
+\[
+ (z_v)_{v\in F}\in\prod_{v\in F}\{0,\ldots,a_v\}
+\]
+and value the minimum cost. The initial state is zero, with value zero. For each item, either omit it or add $|P|$ to cost and replace every coordinate by $\min(a_v,z_v+h_P(v))$. Accept if the all-cap state has cost at most $b$. The number of states is at most
+\[
+ \prod_v(a_v+1)\le 2^{\sum_v a_v}\le2^{2k^2}.
+\]
+This takes $2^{O(k^2)}n^{O(1)}$ time per coloring.
+
+Soundness follows from the preceding checks and exact core conditions. For completeness, fix a solution and its $R$. In a separating coloring, every red component meeting $X$ lies entirely in $X$, because all its outside neighbors in $D$ are blue. These red components are exactly the components of $G[X]$. Each is admissible: its vertices have no edges to any other selected component, so safety within $Y\cup P$ is equivalent to safety in the full solution. Selecting these items reaches the all-cap target within budget. Hence the enumeration accepts every yes-instance.
+
+Multiplying the three factors (choices of $R$, universal colorings, and states) yields the asserted $2^{O(k^2)}(n+|E|)^{O(1)}$ deterministic bound.
+
+\section{A matching ETH lower bound}
+We first give a bounded-set-size Set Cover encoding. Let $U$ have a family $\mathcal F$ covering it, all sets nonempty and of size at most $d$, and let $b$ be the cover budget. Put
+\[
+ s=d+1,\qquad K=s+b,\qquad L=K+2.
+\]
+Construct a bipartite graph with left part $U$ plus $s$ sponsors, and right part $L$ distinct copies of each set. A copy is adjacent to its elements and to all sponsors. The sponsor threshold is its degree plus one; each set-copy threshold is $s$; each element threshold is one. The graph is simple, connected, of diameter at most four (all right vertices have a common sponsor and every element has a right neighbor).
+
+In any critical set of size at most $K$, all sponsors are selected, and no element is selected: each element has degree at least $L>K$, and its safety at threshold one would need all these neighbors selected. An unselected right vertex activates from the sponsors. A selected right vertex sees at most $d=s-1$ outside neighbors, so is safe. Every element must activate from a selected set-copy. Therefore
+\begin{equation}\label{eq:cover}
+ \exists\ \text{cover of size }\le b\quad\Longleftrightarrow\quad
+ \exists\ \text{critical set of size }\le K.
+\end{equation}
+Duplicate copies chosen in a solution may be deduplicated without increasing the cover size.
+
+Now begin with a sparse bounded-occurrence $3$-CNF formula. The sparsification lemma~\cite{IPZ} reduces arbitrary $3$-SAT to sparse instances, with $2^{\eta N}$ overhead for arbitrary fixed $\eta>0$ on $N$ variables. A sparse formula can be made bounded-occurrence with linear blowup: create a copy for each occurrence of a variable and add a cyclic chain of implications connecting its copies, forcing their values equal. Each copy participates in its original clause and at most two new binary clauses. Thus we have $M=O(N)$ variables, $O(N)$ clauses, and at most three occurrences per variable.
+
+Let $g=\lceil\sqrt M\rceil$, partition the variables into $b=\lceil M/g\rceil$ groups of size at most $g$. Form a Set Cover universe of all clauses and one marker per group. For each assignment to each group, introduce a set consisting of that group's marker and every clause satisfied by one of its assigned literals. Each set has size at most $d=3g+1$, and the total number of sets is at most $b2^g$. Because of the markers, a cover of size at most $b$ must choose exactly one assignment per group. These combine to a satisfying assignment if and only if they cover the clauses. Empty-clause or other trivial inputs can be decided directly.
+
+Apply \eqref{eq:cover}. The resulting graph has size $2^{O(\sqrt N)}$ (including its edges), and
+\[
+ K=d+1+b=O(\sqrt N).
+\]
+A hypothetical $2^{o(K^2)}(n+|E|)^{O(1)}$ algorithm would therefore solve each sparse $3$-SAT instance in time $2^{o(N)}$. Choosing $\eta$ in the sparsification lemma below ETH's positive lower exponent contradicts ETH. This proves the second assertion of Theorem~\ref{thm:time}.
+
+\section{No polynomial compression}
+Use a different Set Cover reduction. Begin with universe $U$ of $m\ge1$ elements, family $\mathcal F$ covering $U$, and budget $1\le b\le m$. Other cases can be decided immediately. Add a common new element to every set and to the universe, which does not change feasibility; write $m'=m+1$. Put $K=m'+b$ and $L=K+1$.
+
+Construct the ordinary bipartite incidence graph of the augmented universe and $L$ copies of each set. A left vertex has threshold its degree; a right vertex has threshold one. The graph is connected of diameter at most four because all right vertices share the new element. Each left vertex has degree at least $L>K$. Thus in any critical set of size at most $K$, every left vertex is selected (otherwise it cannot activate). All right vertices therefore activate or remain active, regardless of their initial states. A selected left vertex stays active exactly when some adjacent set-copy is selected. Consequently a critical set of size at most $K$ exists exactly when at most $b$ original sets cover $U$.
+
+This is a polynomial parameter transformation with $K\le2m+1$. The Set Cover problem parameterized by universe size has no polynomial compression unless $\NP\subseteq\coNP/\mathrm{poly}$; see \cite{DLS} and the stronger Theorem 11 of \cite{LPRS}. Composing a polynomial compression of our problem with the reduction would violate that result. Moreover left vertices form a vertex cover of size $m'$, and a tree decomposition with all left vertices in a bag plus one right vertex at a time has width at most $m'$. Thus the combined parameters claimed in Theorem~\ref{thm:kernel} are still $O(m)$. A polynomial kernel is a special case of a compression.
+
+\section{Logarithmic approximation hardness}
+The reduction of Section 3 can be amplified so that its forced sponsor budget is negligible relative to the optimal cover cost. Let $U$ contain $m\ge1$ elements, $\mathcal F$ have $r$ nonempty sets covering $U$, $d$ be maximum set size, and $N$ the explicit input size. Set
+\[
+ s=d+1,\quad t=s,\quad B=s+tm,\quad L=NB+1.
+\]
+Construct $t$ disjoint copies of the incidence structure of Section 3, sharing the same $s$ sponsors. In each copy use $L$ copies of every set, thresholds identical to Section 3. The graph is connected bipartite of diameter at most four; $n=O(N^5)$ and its complete encoding has polynomial size.
+
+The graph has a critical set of size at most $B$ (choose one set per element in each copy, together with sponsors). Every critical set of size less than $L$ contains all sponsors and no universe-copy vertices, for exactly the degree and threshold-one reason of Section 3. The selected right vertices in each copy must then cover that universe copy. Conversely any collection of covers together with all sponsors is critical. Therefore the exact graph optimum equals
+\[
+ s+t\,\opt_{\mathrm{SC}}.
+\]
+Here $\opt_{\mathrm{SC}}\ge1$.
+
+Suppose a polynomial-time approximation algorithm has ratio $\alpha(n)=\max(1,c\ln n)$ with $c=1/100$. For large $N$, $\alpha(n)\le N$, so its output $S$ has size at most $\alpha(n)B<L$. Extract the cheapest cover among the $t$ copies, deleting duplicate sets. Its size is at most
+\[
+ \frac{|S|-s}{t}\le \alpha(n)\opt_{\mathrm{SC}}+(\alpha(n)-1)\frac{s}{t}
+ \le 2\alpha(n)\opt_{\mathrm{SC}}.
+\]
+Since $n=O(N^5)$, $2\alpha(n)\le\frac12\ln N$ for sufficiently large $N$. This is impossible unless $\mathsf P=\NP$ by logarithmic Set Cover hardness in explicit input size~\cite{Moshkovitz}. The finitely many smaller sizes can be handled exactly. Hence Theorem~\ref{thm:approx}.
+
+\section{A separate literature reconciliation}
+For the irreversible one-step model, condition \eqref{safety} disappears. The problem is therefore exactly \emph{ordinary Vector Dominating Set}, not total vector domination~\cite{IshiiOnoUno}. Betzler et al.~\cite{Betzler} already proved $\W[1]$-hardness parameterized by treewidth. The connected, positive-threshold restriction is not an issue: from Bounded-Degree Vertex Deletion with degree cap $d$, add a universal vertex $h$ with threshold $n+1$ (forced selected), and set the old vertex threshold to $1+\max(0,d_G(v)-d)$. Budget increases by one; treewidth increases by at most one. The irreversible critical sets are exactly $\{h\}$ plus feasible deletion sets. The stronger feedback-vertex-set hardness of Ganian, Klute and Ordyniak~\cite{GKO} transfers by the same argument.
+
+For treewidth $w$ and maximum threshold $m_f$, a standard nice-decomposition dynamic program stores selected membership and capped selected-neighbor counts for bag vertices. Introduce-edge nodes increment the appropriate counts, forget nodes check the threshold for unselected vertices, and join nodes add and cap counts. At most $(m_f+2)^{w+1}$ states per bag suffice, with quadratic state-pair time at joins. Thus irreversible one-step critical set is FPT for treewidth plus maximum threshold, hence also treewidth plus maximum degree. These observations fill the three irreversible entries marked open in \cite[Table 1]{MarcilonSilva}. They are literature reconciliation, not a new underlying hardness discovery.
+
+\section{Scope and verification}
+The quadratic exponent is tight under ETH; we do not claim a precise leading constant in the exponent. Kernel and approximation bounds are conditional on the stated, different complexity assumptions. None of the reductions claims planarity or bounded maximum threshold. The strong approximation lower bound does not supply a matching approximation algorithm. The cited primary article, its journal version, standard universal sets, and the older complexity hardness sources were checked; targeted literature and public proof-repository searches through 22 December 2026 found no matching proofs of Theorems~\ref{thm:time}--\ref{thm:approx}. Priority remains provisional. Internal independent checking is not external peer review or formal proof certification.
+
+\begin{thebibliography}{99}
+\bibitem{MarcilonSilva} T. Marcilon and M. I. da Costa Silva, Parameterized complexity of the $f$-Critical Set problem, \emph{Discrete Applied Mathematics} 388 (2026), 222--236. \href{https://doi.org/10.1016/j.dam.2026.03.040}{doi:10.1016/j.dam.2026.03.040}; \href{https://arxiv.org/abs/2511.11546}{arXiv:2511.11546}.
+\bibitem{NSS} M. Naor, L. J. Schulman and A. Srinivasan, Splitters and near-optimal derandomization, FOCS 1995, 182--191. \href{https://users.cms.caltech.edu/~schulman/Papers/splitters.pdf}{Author manuscript}, Section 5.2.
+\bibitem{IPZ} R. Impagliazzo, R. Paturi and F. Zane, Which problems have strongly exponential complexity?, \emph{J. Comput. Syst. Sci.} 63 (2001), 512--530.
+\bibitem{DLS} M. Dom, D. Lokshtanov and S. Saurabh, Incompressibility through colors and IDs, ICALP 2009, 378--389.
+\bibitem{LPRS} D. Lokshtanov, F. Panolan, M. S. Ramanujan and S. Saurabh, Lossy kernelization, \href{https://arxiv.org/abs/1604.04111}{arXiv:1604.04111}, Theorem 11.
+\bibitem{Moshkovitz} D. Moshkovitz, The Projection Games Conjecture and the NP-hardness of $\ln n$-approximating Set-Cover, \emph{Theory of Computing} 11 (2015), 221--235. \href{https://doi.org/10.4086/toc.2015.v011a007}{doi:10.4086/toc.2015.v011a007}.
+\bibitem{Betzler} N. Betzler, R. Bredereck, R. Niedermeier and J. Uhlmann, On Bounded-Degree Vertex Deletion parameterized by treewidth, \emph{Discrete Applied Mathematics} 160 (2012), 53--60. \href{https://doi.org/10.1016/j.dam.2011.08.013}{doi:10.1016/j.dam.2011.08.013}.
+\bibitem{IshiiOnoUno} T. Ishii, H. Ono and Y. Uno, (Total) Vector Domination for Graphs with Bounded Branchwidth, \emph{Discrete Applied Mathematics} 207 (2016), 80--89. \href{https://arxiv.org/abs/1306.5041}{arXiv:1306.5041}.
+\bibitem{GKO} R. Ganian, F. Klute and S. Ordyniak, On structural parameterizations of the Bounded-Degree Vertex Deletion problem, STACS 2018, Art. 33. \href{https://doi.org/10.4230/LIPIcs.STACS.2018.33}{doi:10.4230/LIPIcs.STACS.2018.33}.
+\end{thebibliography}
+\end{document}
+

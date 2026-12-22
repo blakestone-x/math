@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\al}{\alpha_0}
+\newcommand{\Rk}{\mathcal R}
+\newif\ifcomplete
+\completetrue % All finite certificates have now completed.
+\title{The extremal asymptotic constant for vertex-weighted graph burning}
+\author{Blake Stone\\\small Research manuscript for independent review}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Tianxing Yu asked whether the extremal asymptotic vertex-weighted burning constant equals his lower bound \(4/\sqrt{15}\).
+\ifcomplete
+We answer this question affirmatively by reducing the burning problem to fractional covers of arbitrary rooted trees, proving a metric-tree rounding theorem for large radii, and verifying the remaining finite family of radius inequalities by exact rational pruning certificates.
+\else
+We reduce equality to one remaining exact price-cone certificate, and independently obtain the unconditional upper bound \(\sqrt{551/500}<1.05\). All endpoint certificates except the last \(k=8,q=11\) case have been completed; this draft does not claim equality while that computation is pending.
+\fi
+The finite certificates are not tests of trees up to a fixed order: a finite residual grammar certifies all tree orders, and exact linear-programming certificates cover the entire continuous price domain. We give reproducible algorithms and distinguish the analytic and computer-assisted parts.
+\end{abstract}
+
+\section{Introduction and results}
+In vertex-weighted graph burning, each vertex has a positive integer transmission delay. At each integer time a new source may be ignited, and a burning vertex transmits to its neighbors after its delay. We write \(b_w(G)\) for the least number of rounds needed for all vertices to be activated and \(W=\max_v w(v)\). The model was introduced by Abdoli Masinan, Ataiy, Mehrabiun and Rahmani~\cite{masinan}. Yu~\cite{yu} disproved their proposed general square-root bound and showed in particular that the extremal asymptotic constant
+\[
+ C^*=\limsup_{n,W\to\infty}\ \sup_{\substack{G\text{ connected}\\|V(G)|=n,\ \max w=W}}
+       \frac{b_w(G)}{\sqrt{nW}}
+\]
+satisfies \(4/\sqrt{15}\le C^*\le(\sqrt7+1)/3\). His Question~5.1 asks whether equality holds at the lower endpoint.
+\begin{theorem}
+Unconditionally,
+\[
+ \frac4{\sqrt{15}}\le C^*\le \sqrt{\frac{551}{500}}<1.05.
+\]
+\ifcomplete
+In fact \(C^*=4/\sqrt{15}\).
+\else
+Equality follows from completion of the remaining \(k=8,q=11\) finite certificate described in Section~\ref{sec:grammar}. The other endpoint cases in the proof below have passed their exact checkers.
+\fi
+\end{theorem}
+The lower bound is Yu's; our contribution is the upper direction. We use the ordinary asymptotic burning theorem of Norin and Turcotte~\cite{nt} and the exact metric-tree random-cover theorem of Wu and Lu~\cite{wu}. The latter is especially effective at large radii. The small-radius issue is genuinely discrete: complete-cover estimates on separated pieces may fail, so one must allow boundary-aware deletions of neighboring branches rather than merely approximate a metric tree.
+
+\section{A rooted fractional-cover reduction}
+For a rooted tree \(H\) of order \(m\) with root \(o\), write
+\[
+ I_k(H)=\{v:d_H(o,v)\ge k-1\}.
+\]
+For \(a>0\), let \(\Rk_k(a)\) be the following assertion: there exists a probability distribution on finite covers of \(I_k(H)\) by graph balls of integer radii \(0,\ldots,k-1\), centered in \(H\), in which the expected number of balls of every radius is at most \(am/k^2\), for every rooted tree \(H\). We abbreviate \(\Rk_k=\Rk_k(16/15)\).
+
+\begin{lemma}[Price formulation]\label{lem:price}
+Put \(\lambda=a/k^2\). The assertion \(\Rk_k(a)\) is equivalent to: for every rooted \(H\) and every price vector \(p=(p_0,\ldots,p_{k-1})\ge0\), the minimum price of a cover of \(I_k(H)\) is at most \(\lambda m S\), where \(S=\sum p_i\). It suffices to test \(0\le p_0\le\cdots\le p_{k-1}\).
+\end{lemma}
+\begin{proof}
+An inclusion-minimal cover has at most \(m\) balls, each possessing a private target. There are therefore finitely many relevant radius-count vectors \(Z\). Existence of the desired distribution is precisely membership of the resource vector \(\lambda m\mathbf1\) in \(\operatorname{conv}(Z)+\R_{\ge0}^k\). This closed convex set is characterized by all price inequalities with nonnegative price vector, since a separating linear form bounded below on it must have nonnegative coefficients. For arbitrary prices replace \(p_i\) by \(\widehat p_i=\min_{j\ge i}p_j\), a nondecreasing vector. Enlarge any selected radius to one attaining this minimum in the original prices. Its price is unchanged and its covered set only increases, while \(\sum\widehat p_i\le S\).
+\end{proof}
+
+\begin{proposition}[Sufficient endpoint family]\label{prop:reduction}
+If \(\Rk_k(a)\) holds for every \(k\ge1\), with \(a\ge16/15\), then \(C^*\le\sqrt a\).
+\end{proposition}
+\begin{proof}
+By monotonicity and passage to a spanning tree, it suffices to treat trees with constant delay \(W\). For uniform delay, the available ordinary ball radii at final time \(T\) are \(\lfloor j/W\rfloor\), \(0\le j<T\), by the uniform-delay cover formulation in \cite{yu,masinan}. Put \(\rho=W/n\) and \(\tau=T/n\). If \(q\rho\le\tau\le(q+1)\rho\), the normalized counts are \(\rho\) for radii \(0,\ldots,q-1\), and \(\tau-q\rho\) for radius \(q\).
+
+For trial time \(\tau_0=\sqrt{a\rho}\), the price-weighted normalized count is
+\[
+ f(\rho)=\sqrt a\,p_q\sqrt\rho+
+   \rho\Bigl(\sum_{r<q}p_r-q p_q\Bigr)
+\]
+on \([a/(q+1)^2,a/q^2]\). This function is concave. At the left endpoint it equals \(a\sum_{r\le q}p_r/(q+1)^2\), and \(\Rk_{q+1}(a)\) covers targets at depth at least \(q\). At the right endpoint it equals \(a\sum_{r<q}p_r/q^2\), and \(\Rk_q(a)\) covers even the larger target set at depth at least \(q-1\). Thus the local weighted cap for depth-\(q\) targets holds throughout by Lemma~\ref{lem:price}. The restriction \(\tau_0\le1\) only truncates the \(q=1\) upper endpoint (if it occurs); at \(\rho=1/a\), \(f(\rho)=p_0/a+(1-1/a)p_1\ge p_0\) for ordered prices, so singleton cover is enough. The case \(q=0\) or \(\tau_0\ge1\) is trivial by one ignition per vertex when needed.
+
+We turn local distributions into a global schedule. For fixed \(M\), greedily select separator vertices by removing a deepest rooted subtree of more than \(M\) vertices, retaining its root in the separator and finalizing its child subtrees. The separator has size at most \(n/(M+1)\), and every component of its complement has at most \(M\) vertices. Choose any vertex of a component adjacent to the separator as its root. Radius-\(q\) balls centered on separator vertices cover every local vertex of depth less than \(q\). Apply the local convex allocations just proved to all other vertices, grouping components by rooted isomorphism type. Multiply the finite convex allocation by the component multiplicity and round every profile multiplicity down. The rounded counts stay within the original capacity; the number of leftover components is bounded in terms of \(M,q\) only, and \(O_{M,q}(1)\) extra balls suffice. Extending the schedule by the separator size and this bounded number of rounds supplies extra slots of radius at least \(q\). Taking \(T=\lceil\tau_0n\rceil\) preserves all original trial slots, including the top fractional slot after rounding to an integer count. Consequently, if \(\rho\) lies in a fixed compact subinterval of \((0,1]\), the normalized burning ratio is at most \(\sqrt a+O(1/M)+o_M(1)\), uniformly as \(n\to\infty\).
+
+For \(\rho\le 1/256\), subdivision and rounding \cite{yu,masinan,nt} give the asymptotic bound \(1+\frac12\sqrt\rho\le33/32<4/\sqrt{15}\); for \(\rho\ge1\), \(b_W\le n\). Let \(M\to\infty\). This proves the assertion.
+\end{proof}
+
+A converse local obstruction is useful: if a rooted target-cover LP at parameters \(q,\rho,\tau\) fails, repeat its rooted tree \(H\) in \(N\) disjoint copies attached by their roots to one hub. A depth-\(q\) target is at distance \(>q\) from any outside center. The burning slots would give an empirical convex allocation in the infeasible local system, a contradiction. Rational approximations of the parameters and multiples of \(N\) yield \(C^*\ge\tau/\sqrt\rho\). In particular this recovers Yu's two-arm lower-bound example, without claiming it as a new construction.
+
+
+\begin{proposition}[Effective rooted characterization]
+The extremal constant is computable. More precisely, for \(M\ge2\) let \(L_M\) be the supremum of the ratios \(\tau/\sqrt{\rho}\) over failed local rooted-tree tests with tree order at most \(M\), \(1/256\le\rho\le1\), \(0\le\tau\le1\), \(q\rho\le\tau\le(q+1)\rho\), and integer \(0\le q\le256\). A test fails when the convex hull of radius-count vectors covering depth-\(q\) targets cannot meet the resource vector \(m(\rho,\ldots,\rho,\tau-q\rho)\). Set \(L_M=0\) if there is no failure. Then \(L_M\) is an effectively computable algebraic real,
+\[
+       L_M\le C^*\le L_M+\frac{16}{M},\qquad L_M\uparrow C^* .
+\]
+In particular near-extremal lower-bound examples can be obtained by attaching arbitrarily many copies of a single bounded rooted tree to one hub.
+\end{proposition}
+\begin{proof}
+There are finitely many rooted shapes of order at most \(M\), and each has finitely many relevant radius-count vectors (an inclusion-minimal cover uses at most \(M\) balls). Convex feasibility is a finite rational linear system with \(\rho,\tau\) as parameters. Projecting its compact simplex of mixture coefficients produces a closed rational polyhedral feasible region in the admissible parameter polygon. Finite rational operations, or real quantifier elimination, compute the supremum of \(\tau/\sqrt{\rho}\) over its complement as an algebraic number. Increasing \(M\) only adds tests.
+
+The repeating-gadget obstruction preceding the proposition proves the lower bound for any failed triple; failure persists under rational approximation within the admissible polygon since feasibility is closed, and rational parameters give integer slot capacities along a subsequence of multiplicities. For the upper bound, choose trial ratio \(L_M+\varepsilon\) for each \(\rho\in[1/256,1]\), or use \(n\) rounds if this trial time exceeds \(n\). After rounding the trial time upward, its ratio is still greater than \(L_M\), so all tests pass. The separator construction in Proposition~\ref{prop:reduction} incurs at most \(n/(M+1)\) separator slots and \(O_M(1)\) rounding slots, uniformly because \(q\le256\). Dividing by \(\sqrt{nW}\) costs at most \(16/M+o_M(1)\). The small- and large-ratio regimes were already bounded strictly below Yu's lower bound. Let \(\varepsilon\downarrow0\).
+\end{proof}
+
+\section{Metric covers and analytic price reductions}\label{sec:metric}
+We use Wu and Lu's theorem \cite[Thm.~1.3]{wu}: a finite metric tree of length \(L\ge2R\) has a random finite ball cover whose expected radius intensity is at most \((L/R^2)\,ds\) on \([0,R]\).
+Give every graph edge length one. A continuous center is within \(1/2\) of a graph vertex. Rounding its radius \(s\) to \(\lfloor s+1/2\rfloor\) preserves every covered vertex, by integrality of graph distance. Take \(R=k-1/2\); the endpoint \(s=R\) has zero expected mass and does not occur almost surely. Every discrete radius preimage has length at most one.
+
+\begin{lemma}[Small rooted trees]\label{lem:small}
+For \(k\ge8\), every rooted \(H\) of order at most \(2k-1\) satisfies \(\Rk_k\).
+\end{lemma}
+\begin{proof}
+The nonempty-target case has \(m=k+t\), \(0\le t\le k-1\). Let \(L'\) be the metric length of the hull of its targets and \(h\) its radius. If their LCA is itself a target, its depth is at least \(k-1\); otherwise two branches from it extend to depth \(k-1\), which implies its depth is at least \(k-1-t\) by counting their root paths. Thus \(L'\le2t\), and \(h\le L'/2\le t\).
+Take \(\lambda=16/(15k^2)\). If \(h>0\), give Wu--Lu's cover distribution on the target hull at scale \(h\) total mass \(\lambda m h^2/L'\). Add one-ball covers centered at the hull center with radii \(s\in[h,R]\) and measure \(\lambda m\,ds\); for a singleton omit the first part. Both laws cover the targets. Total mass is at least
+\[
+ \lambda m(h^2/L'+R-h)\ge
+ \lambda(k+t)(k-\tfrac12-t/2)
+ \ge \lambda(k^2-k/2)\ge1.
+\]
+Here the expression \(h^2/L'-h\) decreases until \(h=L'/2\), and the quadratic in \(t\) is concave with equal endpoint values. Divide by total mass to obtain a probability measure and round as above; the per-radius cap is at most \(\lambda m\).
+\end{proof}
+
+\begin{corollary}\label{cor:large}
+For \(k\ge16\), \(\Rk_k\) holds for all rooted trees.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:small} covers \(m<2k\). For \(m\ge2k\), the whole tree length \(m-1\ge2R\), and \(1/R^2\le16/(15k^2)\) since \(15k^2\le16(k-1/2)^2\) for \(k\ge16\). The Wu--Lu intensity after rounding satisfies the requested cap.
+\end{proof}
+
+For a general price vector and \(m\ge2k\), the same rounding gives a complete cover of price at most
+\((m-1)(S-p_0/2)/(k-1/2)^2\): the radius-zero preimage has length \(1/2\), the other intervals length one. For \(\lambda=a/k^2\) put
+\[
+ C=\lambda(k-\tfrac12)^2,\qquad
+ x=\frac{p_0}{\lambda S},\qquad X=\frac{2(1-C)}{\lambda}.
+\]
+The complete-cover bound is at most \(\lambda mS\) whenever \(x\ge X\); if \(1<x<X\), it is enough that
+\[
+ m\le U(x)=1+\frac{2C}{\lambda(X-x)}. \tag{1}
+\]
+Singletons settle \(x\le1\).
+
+Suppose all smaller endpoints are proved, possibly with coefficients \(a_j\). If \(S_j=\sum_{r<j}p_r\le \lambda j^2 S/a_j\) for some \(1\le j<k\), split the tree at depth \(k-j\) into rooted descendant subtrees and apply \(\Rk_j(a_j)\) to their local targets. Their orders sum to at most \(m\), so the cap follows. Otherwise monotonicity of prices implies
+\[
+ \frac{p_r}{\lambda S}
+ \le B_r:=\frac{k^2/a-r^2/a_r}{k-r},\quad 0\le r<k, \tag{2}
+\]
+where the \(r=0\) term \(r^2/a_r\) is zero.
+Moreover if \(p_r\le\lambda(r+1)S\), repeatedly choose a deepest rooted subtree of size at least \(\lceil p_r/(\lambda S)\rceil\) (zero price is trivial). Its children have smaller size, hence height at most \(r\), so one root ball covers it cheaply and it can be removed. The leftover root tree has fewer than \(k\) vertices and no targets. We may therefore restrict to the strict region where these cheap cases fail.
+
+In particular set \(P=B_{k-1}\), and in that hard region let
+\(q=\lceil p_{k-1}/(\lambda S)\rceil\), so \(k+1\le q\le\lceil P\rceil\).
+Choose a deepest rooted piece of order \(m\ge q\), with all children of order \(b\le q-1\). A piece \(m<2k\) is covered by one radius-\(k-1\) ball (diameter at most \(2k-2\)); a piece \(2k\le m\le U\) is handled by (1). For \(m>U\) one can use a radius-\(k-1\) root ball and residual depth-\(k-1\) targets in each child. Write \(b=k+t\) for a child with targets, \(s\) for their number. Then \(s\le t+1\) and their diameter is at most \(2t+2-s\): if their diameter endpoints have LCA depth \(d\le k-2\), their root paths contain \(2k-3-d\) nontarget vertices, yielding \(d\ge k-3-t+s\) and the claimed diameter bound; if \(d\ge k-1\), diameter is at most \(t\). Thus residual cost relative to \(\lambda bS\) is at most
+\[
+ \beta=\min\{sx/b,\ B_r/b\},
+ \qquad r=\begin{cases}0&s=1,\\t+1-\lfloor s/2\rfloor&s\ge2.\end{cases} \tag{3}
+\]
+Every such piece is cheaply removable if
+\[
+ 2C(1-\beta)\ge(\min(q,P)-1)\lambda(X-x). \tag{4}
+\]
+Indeed (4) is \((1-\beta)(U-1)\ge \min(q,P)-1\), sufficient to pay root price from the one-vertex credit and all child deficits. Iterating removes complete pieces; the remaining root tree has order less than \(q\le2k-1\) in all applications and is covered by Lemma~\ref{lem:small}. 
+
+\section{Unconditional improved upper bound}
+Take \(a=551/500\), use \(a_r=16/15\) for \(r\le7\) once the low-radius certificates below are established, and \(a_r=a\) for previously proved higher radii. For \(k\ge10\), \(X=2k^2/a-2(k-1/2)^2\le1\) (at \(10\) it is \(1089/1102\), and the quadratic decreases thereafter), so the metric/one-point argument and Lemma~\ref{lem:small} suffice. Only \(k=8,9\) need (4).
+The left-minus-right side of (4) is the maximum of two affine functions of \(x\), so its minimum is among \(1,X,B_r/s\) within this interval. Exact rational enumeration over \(q,b,s\) gives
+\[
+\begin{array}{c|c|c|c|c}
+k&X&P&\text{endpoint tests}&\text{minimum gap}\\\hline
+8&4025/1102&107015/8816&80&334296327/22568960000\\
+9&2761/1102&8500/551&182&4826223439/18566496000
+\end{array}
+\]
+All are positive. These are reproducible by the short arithmetic supplement; no graph search is involved. Thus \(\Rk_k(a)\) for all \(k\) and Proposition~\ref{prop:reduction} give the unconditional upper bound.
+
+\section{Finite pruning-grammar certificates}\label{sec:grammar}
+Here and below \(a=\al=16/15\), so \(\lambda=16/(15k^2)\). A complete rooted subtree is \emph{cheap} if its entire vertex set can be covered at price at most \(\lambda S\) times its order. An attached child group is cheap if the union of a nonempty set of child subtrees at a common parent can be covered at the same price per removed vertex (the parent may be used as a center and is not removed). Either operation can be removed leaving the remaining root component connected or empty. We may greedily perform any certified cheap operations until none remain. No actual target depths in the remaining root component change.
+
+\subsection{Exact local covering dynamic program}
+A ball centered at depth \(d_c\) with radius \(r\) has penetration \(r-d_c\) at its rooted subtree root. If its penetration is \(t\ge0\), it covers every vertex of depth at most \(t\) via the triangle inequality through the root. If \(t<0\), it cannot cover outside its own child branch.
+For a finite rooted tree \(T\), define a DP state \((T,d,e,g,\mathrm{exact})\), with target threshold \(d\), all vertices of depth at most \(e\) already covered externally, maximum internal penetration at most \(g\) (or exactly \(g\) for the exact state). Negative penetration is collapsed to \(-1\). The value is an optimum count profile with its exact cost, or infeasible. Consider each possible maximum \(t=-1,0,\ldots,g\), with \(t=g\ge0\) in exact states. Let \(z=\max(e,t)\); if root is among targets and \(z<0\), reject the choice. For each child solve independently with threshold \(d-1\), external depth \(z-1\), cap \(t+1\) (at most \(k-1\)). If \(t=-1\) these child solutions suffice. Otherwise require a provider realizing penetration \(t\): either a root ball radius \(t\), or one child solution with exact penetration \(t+1\); choose least price increment over independent minima. This recursion is exact. Any feasible global cover yields its child data and a provider, and conversely a genuine provider covers all the assumed depths by root paths, with the other targets covered in the child subproblems. Even the provider branch may assume depth \(z-1\) externally covered, because the provider is actually selected. Minimize over \(t\). The three costs tested are the full tree (\(d=0\)), child group (\(d=1\), charged \(|T|-1\)), and final residual (\(d=k-1\)), with no external cover and cap \(k-1\).
+
+\subsection{Finite closure and all tree orders}
+For any fixed price sample, construct a list of possible residual rooted shapes. Start with a leaf if it is not cheap. Repeatedly enumerate all child multisets from the current list in stable order. On any cheap attached group stop extending that prefix (its supersets can delete that group). Otherwise test the full tree consisting of parent and the group. If not cheap, add its rooted shape and require that its final residual \(d=k-1\) cover is cheap at charge \(|T|\). Continue if needed. If a stage finds no new shapes and finishes enumerating all groups (with explicit size and state guards), the list is closed. Induction on height shows that every tree remaining after greedy cheap removals is in this closed list: all its children are in the list, no cheap prefix group can occur, and the full shape itself is either cheap or listed. Thus a finite closed grammar certifies \emph{all} rooted orders. The optimized variant also excludes singleton and two-child cheap groups before longer group enumeration; these are valid instances of the same operation. When proving \(k=8\), Lemma~\ref{lem:small} and the metric-price complete-cover inequality provide additional exact shortcuts.
+
+Every selected cover count vector \(v\) at charge \(m\) supplies a homogeneous linear clause
+\[
+       (16m\mathbf1-15k^2v)\cdot p\ge0. \tag{5}
+\]
+A successful grammar proves the desired cover bound at every price satisfying its clauses; it is irrelevant whether a shape deemed irreducible at the sample becomes cheap elsewhere, since the listed shapes may overinclude residuals.
+
+\subsection{Exact price polytope coverage}
+Normalize \(S=1\) and represent ordered price vectors by their nonnegative differences \(y_i=(k-i)(p_i-p_{i-1})\), \(p_{-1}=0\). Then \(\sum y_i=1\). Every homogeneous price clause transforms to integer coefficients in \(y\) after multiplication by \(\operatorname{lcm}(1,\ldots,k)\).
+Maintain a finite stack of price cells, each cut out by homogeneous halfspaces. Select a relative interior price sample, construct its closed grammar, and process the grammar clauses in order. If the maximum of the negative of a clause over the cell is nonpositive, it is implied. Otherwise split on its hyperplane, push the negative daughter for new grammar construction, and keep the positive daughter. Once all clauses hold, the retained cell is certified. The original cell is covered by its two closed daughters, so an empty stack proves the entire price domain.
+For \(k=2,\ldots,7\), the supplement implements rational vertex clipping on the ordered price simplex, keeping all extreme vertices and computing edge adjacency by rank of common tight constraints. For \(k=8\), it instead uses exact fraction-free primal simplex: impose \(y\ge0,\sum y\le1\), and maximize common slack \(t\ge0\) with each transformed line and each \(y_i\) at least \(t\) to find a strict interior sample. Every LP optimum is checked by an explicit exact primal vector and nonnegative slack-dual multipliers satisfying dual feasibility and equal objectives. Thus there is no floating-point tolerance. Cells with no strict interior can be omitted because the completed finite certificate excludes only a finite union of hyperplanes; for any fixed rooted tree its minimum cover cost is continuous, as the minimum of finitely many linear functions. The omitted boundaries follow by continuity. Limits and failure flags never report an unfinished search as a proof.
+
+
+For the interval \(k=8,q=11\) we accelerate this same grammar certificate by allowing a cheap operation to change its cover profile with the prices in a whole cell. This is an exact alternative to splitting on a selected profile inequality. For a particular operation with target set \(D\) in its finite rooted tree and charge \(m\), enumerate the vertex-centered balls of integral radius at most \(k-1\) on that tree, restricted to \(D\). Equal masks keep their smallest radius; a mask contained in one of no larger radius may be discarded. These deletions preserve the optimum at every ordered price. By Wu and Lu~\cite[Lemma 2.18]{wu}, the incidence matrix of these tree balls is balanced, and its set-covering polyhedron is integral. Thus, writing \(B\) for the resulting incidence matrix, the least integral cover price is exactly
+\[
+ \max\left\{\sum_{v\in D}\mu_v:\ \mu_v\ge0,\ 
+ \sum_{v\in D\cap b}\mu_v\le p_{r(b)}\text{ for each retained ball }b\right\}.
+\]
+Here there is always a cover by singleton balls. Let \(L=\operatorname{lcm}(1,\ldots,k)\), \(p_i=L\sum_{j\le i}y_j/(k-j)\), so that \(\sum_i p_i=L\sum_j y_j\). On the cell's price cone impose \(\sum_j y_j\le1\). The exact joint LP maximizing
+\[
+ 15k^2\sum_{v\in D}\mu_v-16mL\sum_j y_j
+\]
+subject to its price-cone inequalities, nonnegativity, and the preceding dual inequalities certifies universal cheapness when its maximum is nonpositive. All constraints and objective coefficients are integers. The origin is feasible; the LP is bounded since each target lies in a retained ball and prices are bounded. The code checks the exact primal and dual LP certificates as above. Each grammar clause records every cheap operation it represents, unless it represents an analytic shortcut, in which case the profile-line implication must be checked directly or the cell split. An operation once proved cheap on a cell stays cheap in each subcell; such certificates are inherited. Reused grammar certificates remain valid because they retain the complete list of their cheap operations and their profile or analytic clauses. Failure to certify any necessary cheap operation leads to the original exact halfspace split; no unproved operation is treated as cheap. This modification does not change the finite-grammar inductive argument. For \(q=11\) there were 9,892 joint LP calls, with 7,062 successful universal-operation certificates, in addition to the ordinary LP counts below.
+
+\subsection{Exact finite results}
+The base checker gives:
+\[
+\begin{array}{c|r|r|r}
+k&\text{price cells}&\text{grammar states}&\text{largest residual list}\\\hline
+2&9&130&2\\
+3&25&1039&6\\
+4&61&5701&9\\
+5&314&143068&29\\
+6&1405&2053220&67\\
+7&5810&24372868&154
+\end{array}
+\]
+This proves \(\Rk_2,\ldots,\Rk_7\); \(\Rk_1\) is immediate. Independent small-radius proofs and optimized replays are supplementary and are not needed here.
+
+For \(k=8\), restrict to the hard price region following (2), with \(x<X=15/2\) and \(q-1\le P_{\rm actual}\le q\), \(q=9,\ldots,15\). The \(q=9\) case is elementary: the children have size at most 8, and only a singleton target in size 8 can remain after the root radius-7 ball. Its residual density is at most \(x/8\). Since \(U-1=112.5/(7.5-x)\), the deficit satisfies \((1-x/8)(U-1)\ge 112.5\cdot7/(8\cdot6.5)>8\), paying the root surplus. The other intervals use the exact LP grammar above with the small-tree and metric shortcuts.
+\[
+\begin{array}{c|r|r|r}
+q&\text{price cells}&\text{grammar states}&\text{exact LP calls}\\\hline
+10&726&5\,190\,837&25\,721\\
+11&2\,831&8\,423\,279&89\,542\\
+12&21\,667&33\,872\,691&790\,369\\
+13&28\,601&31\,843\,827&887\,941\\
+14&19\,897&16\,866\,975&541\,281\\
+15&10\,370&6\,357\,050&219\,061
+\end{array}
+\]
+\ifcomplete
+All hard intervals have passed; hence \(\Rk_8\).
+\else
+All displayed numerical runs finished exactly with success; the pending interval is not treated as proved in this draft.
+\fi
+
+\section{Finite high-radius hull and integer-knapsack certificates}
+We now establish \(\Rk_k\) for \(k=9,\ldots,14\) conditional only on the preceding endpoints.
+
+\subsection{Irreducible child hulls}
+Before selecting complete pieces, remove any one-ball-cheap rooted subtree. Therefore all children of a deepest large piece are one-ball-irreducible, as are all their descendant subtrees. Let \(b\) be a child's actual order, and consider its residual target hull of order \(n\), rooted at its LCA and with threshold \(j\) for targets (take \(j=0\) if LCA is itself a target). The known ancestor stem length is \(d_0=k-1-j\). If \(j>0\) the hull root has at least two children; each leaf has depth at least \(j\). The actual stem length is at least \(d_0\), and
+\[
+ b\ge n+d_0,\qquad E=b-(n+d_0)
+\]
+bounds all vertices outside this minimal skeleton. Thus it suffices to enumerate every \(j=0,\ldots,q-1-k\), every rooted shape of order \(n\le q-k+j\) satisfying these conditions, and every actual charge \(b=n+d_0,\ldots,q-1\). Generate rooted shapes by sorted child multisets.
+
+For an ancestor suffix of \(r\le d_0\) stem vertices together with the hull, the skeleton contains \(c=n+r\) vertices and has diameter \(\max(\operatorname{diam}(\mathrm{hull}),\operatorname{height}(\mathrm{hull})+r)\). At most \(E\) extra vertices can increase the true descendant-subtree diameter by at most \(E\). Therefore its whole subtree fits in one ball of radius the ceiling of half the diameter bound. Its price must be at least \(\lambda cS\), since otherwise this descendant subtree would already have been removed. Apply the same bound to every rooted subtree of the hull itself; if its root is a target, there are no extra descendants outside the hull. Also use the full child radius bound from its size. These are necessary homogeneous price lower bounds for every truly irreducible child.
+
+At fixed \(q\), put \(\bar P=\min(q,P)\) and \(Q=15k^2,D=4(2k-1)^2,Z=16(\bar P-1)\). From (1), it suffices that every such child's residual price is at most
+\[
+ \lambda bS\left(1-\frac{(\bar P-1)\lambda(X-x)}{2C}\right). \tag{6}
+\]
+As a homogeneous price form of denominator \(2QD\), its numerator has coefficient \(2b[16D-Z(Q-D)]\) on each price and an extra \(bZQ\) on \(p_0\). This is thus a finite hull-cover verification. For each hull and charge \(b\), intersect the hard price cone and irreducibility constraints with the halfspaces saying each already found cover costs at least (6). Obtain a strict interior sample by exact LP; if its exact DP optimum is no greater than (6), append that profile inequality, and continue until the cone has no strict interior. If any strict bad price exists it belongs to this intersection, so exhaustion certifies the hull. Exact linear constraints and all guard failures are reported, with no reliance on numerical LP.
+
+For \(k=12\), the same finite check even works without irreducibility, using minimum \(b=n+d_0\) since (6) is positive. For \(k=10,11\), use all the stem constraints and actual charges. The exact runs yield the following totals of tested hull/charge cases; each row consists of all consecutive \(q\)'s in its displayed range, and every one passed.
+\[
+\begin{array}{c|c|r|r}
+k&q\text{ range}&\text{hull/charge tests by }q&\text{largest profile-cut count}\\\hline
+10&11,\ldots,18&1,4,12,32,83,212,545,1411&1\\
+11&12,\ldots,20&1,4,12,32,83,212,545,1411,3689&0\\
+12&13,\ldots,22&1,3,8,20,51,129,333,866,2278,6039&3
+\end{array}
+\]
+These establish \(\Rk_{10},\Rk_{11},\Rk_{12}\), successively assuming lower endpoints.
+
+\subsection{Integer cutoff and the \(k=9\) certificate}
+For \(m>U\), integer mass \(m-1\ge N=\lfloor U(x)\rfloor\). With any root radius \(h\), residual targets in each child have threshold \(h\). Root price surplus above its one-vertex credit is \(p_h-\lambda S\). In a fixed integer bin \(N\), the density bound
+\[
+ \text{residual price}\le \lambda bS-\frac bN(p_h-\lambda S) \tag{7}
+\]
+is sufficient, linear in the actual prices. Partition \(x\) by \(N=\lfloor U(x)\rfloor\), using exact lower and upper bounds
+\[
+  \frac{(Q-D)(N-1)-D}{8(N-1)}\le x\le
+  \frac{(Q-D)N-D}{8N}.
+\]
+It is enough to check \(N<500\): for \(k=9,b=k\), singleton density is at most \(X/k\), while for \(k<b\le q-1\le2k-2\) the strict small-hull mixture mass exceeds \(1.04\), giving density at most \(25/26\). With \(N\ge500\) and normalized root surplus at most 15, (7) follows for \(h=k-1\).
+
+For the remaining cases where a common density is too restrictive, assign integers \(W_0>0\), \(w_b\ge0\) such that every irreducible child of order \(b\) has residual price at most
+\[
+ \lambda bS-\frac{w_b}{W_0}(p_h-\lambda S).
+\]
+Require that every multiset of such sizes with total mass at least \(N\) has total weight at least \(W_0\). This last condition has a finite integer knapsack certificate: the minimum weight at mass \(z\) is
+\(F(z)=\min_b(F(z-b)+w_b)\) from \(F(0)=0\), and test all \(N\le z\le N+q-2\). Any larger mass has a submultiset in this interval, and weights are nonnegative. Thus these bounds pay the root surplus.
+
+The code chooses weights at a price sample from the worst residual price over the possible irreducible hulls; correctness relies only on subsequent verification of the chosen weights and not on the choice procedure. Try \(h=k-1,k-2,k-3\) and several integer scales. With the weights fixed, price inequalities are linear. Certify all candidate hulls in that price cell by the cover-profile LP, and also certify the cap is nonnegative for every size \(b=1,\ldots,q-1\), since an empty-target child can have any size. When a hull test encounters a bad price, it is either excluded at the sample by some cheap stem clause or cheap there by a particular cover profile. Split on that clause, retaining the certified side and processing the other. A closed grammar is an alternative certificate if weights cannot be found. The exact code also has conservative integer filters from lower price envelopes: a strict bad singleton or one-ball profile forces a lower bound on \(x\) or on its ball price; monotonicity, prefix lower bounds and the total price mass may immediately contradict these. A failing filter is never taken as proof and goes through the exact LP.
+
+The repaired checker (with cap sign checked at every size) completes all \(k=9\) intervals \(q=10,\ldots,16\):
+\[
+\begin{array}{c|r|r|r}
+q&\text{hull/charge cases}&\text{knapsack cells}&\text{exact LP calls}\\\hline
+10&1&0&0\\11&4&0&3\\12&12&1&45\\13&32&3&167\\
+14&83&4&406\\15&212&8&1639\\16&545&29&14352
+\end{array}
+\]
+There was no grammar fallback in these runs. Thus \(\Rk_9\) follows from the lower endpoints.
+
+\subsection{Analytic end of induction}
+For \(k=13,14\), the same elementary inequality (4) with \(a=a_r=16/15\) is already sufficient (one may use the fixed threshold \(\lceil P\rceil\), upper root price \(P\)). Exact endpoint arithmetic gives:
+\[
+\begin{array}{c|c|c|r|c}
+k&X&P&\text{tests}&\text{minimum gap}\\\hline
+13&35/8&375/16&164&7471/359632\\
+14&3&405/16&179&12731/54880
+\end{array}
+\]
+Both gaps are positive, proving the two endpoints.
+For \(k=15\), \(\Rk_{15}\) even holds independently of the lower endpoints. In the metric-invalid hard region \(1<x<11/8\), \(U(1)=3367/3\). Take deepest pieces of size at least 30, with child sizes \(b\le29\). If \(m\le U\) use the metric complete cover. If \(m>U\), use a radius-14 root ball, and at most \(b-14\) singleton residual targets in each child with \(b\ge15\). The residual density is at most
+\[
+ \frac{11}{8}\frac{15}{29}=\frac{165}{232},
+\]
+whereas the root price is at most \(S=(3375/16)\lambda S\). For \(m>3367/3\) the saved mass pays this root price, proving complete-piece cheapness. The leftover has order at most 29 and Lemma~\ref{lem:small} applies. Together with Corollary~\ref{cor:large} this ends the induction.
+\ifcomplete
+All \(\Rk_k(16/15)\) now hold. Proposition~\ref{prop:reduction} gives \(C^*\le4/\sqrt{15}\), matching Yu's lower bound.
+\else
+Once \(\Rk_8\) is completely verified, the preceding induction gives all \(\Rk_k\) and hence the desired equality. The unconditional improved upper bound was already proved separately.
+\fi
+
+\section{Reproducibility and scope}
+The code is supplementary, not an opaque invocation of a numerical optimizer. Its DP produces exact integer count profiles, and its rational simplex certifies each LP value with primal feasibility, dual feasibility, and equal objectives. Each search has explicit failure/limit guards. In the finite grammar proof, closure rather than any bound on the original tree order is the logical certificate. The recursive shape generation only concerns the finite lists of irreducible residuals or finite target hulls. The independent small-radius and high-radius analytic arguments reduce computational work further.
+
+For review, the corresponding supplements are:
+\begin{itemize}
+\item \texttt{weighted-burning-finite-grammar-checker-1357.js}: run with arguments \(2,3,4,5,6,7\).
+\item \texttt{weighted-burning-q-interval-grammar-checker-1429.js}: run with arguments \(8,10,10\) and \(8,12,15\) (endpoints inclusive).
+\item \texttt{weighted-burning-price-universal-operation-LP-1450.js}:\\ run with arguments \(8,11,11\).
+\item \texttt{weighted-burning-integer-cutoff-hybrid-checker-1432.js}:\\ run with \(9,10,16\); this is the repaired cap-sign version.
+\item \texttt{weighted-burning-irreducible-stem-hull-checker-1422.js}: run with \(10\) and \(11\) separately.
+\item \texttt{weighted-burning-adaptive-target-hull-checker-1416.js}: run with \(12\).
+\item \texttt{weighted-burning-upper-551over500-checker-1436.js}: unconditional upper arithmetic. The \(13,14\) arithmetic uses the same displayed finite endpoint formula.
+\end{itemize}
+Run with Node.js supporting BigInt; no external packages, network access or stochastic sampling are needed. The larger price-grammar intervals have many exact LP calls and can require substantial computation. Reported success is from completed exact executions, not intermediate progress or numerical evidence. The proof uses the stated external theorems of the cited papers; it is not a Lean or external peer-reviewed result.
+
+\begin{thebibliography}{9}
+\bibitem{masinan} A. Abdoli Masinan, A. Ataiy, H. Mehrabiun, and M. R. Rahmani, \emph{Vertex-Weighted Graph Burning: Bounds and Algorithms}, arXiv:2612.02839 (2026).
+\bibitem{yu} T. Yu, \emph{Disproving the Vertex-Weighted Graph Burning Conjecture and Tighter General Upper Bounds}, arXiv:2612.24508v1 (2026), especially Proposition 2.1, Theorem 1.3, and Question 5.1.
+\bibitem{nt} S. Norin and J. Turcotte, \emph{The burning number conjecture holds asymptotically}, Journal of Combinatorial Theory, Series B 168 (2024), 208--235.
+\bibitem{wu} Q. Wu and Y. Lu, \emph{Exact random covers of metric trees: balanced rounding, duality, and sharp thresholds}, arXiv:2608.18967v1 (2026), Theorem 1.3.
+\end{thebibliography}
+\end{document}
