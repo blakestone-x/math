@@ -1,0 +1,38 @@
+# Logarithmic uniform integrability on compact-initial-mass Palm ensembles
+
+This supplements the causal post-entrance projection theorem. Use the original absolute frame and two 4311 laws. Fix \(b_0,b>0\), \(T=\lfloor b_0L^2\rfloor\), \(t=\lfloor bL^2\rfloor\), integer \(K=3\log_2 L+O(1)\). Consider deterministic initial clouds such that \(W/L^2\) belongs to a fixed compact subset of \((0,\infty)\), the initial normalized zero-extended sine projection is bounded below by a fixed \(\rho>0\), and \(\Pr(\tau\le T\mid\mathrm{initial})\ge c S\), where \(S=W2^{-K}\) and \(\tau\) is the actual first selected \(K\) hit. All constants are uniform under these restrictions. Let \(A_s\) be the original-frame selected raw additive mass and \(G_s\) its fixed clipped monotone projection from 4327. Under the entrance conditioning, the families
+\[
+ \log(A_{\tau+t}/W)
+ \quad\hbox{and}\quad
+ \log\bigl((G_{\tau+t}+e^{-L}A_{\tau+t})/W\bigr)
+\]
+are uniformly integrable, indeed their absolute moments of every fixed finite order are bounded for large \(L\). The logarithm of \(G_{\tau+t}\) alone is not asserted to be integrable: a nonempty cloud can entirely leave the support on the left. The regularized statistic is a well-defined selected observable; this lemma does not identify it with a long-time speed.
+
+## Upper tail of raw mass
+
+Split actual selected labels into the winning initial root \(J\) and the rest. For a fixed possible winner \(j\), the supremum of unrestricted raw mass of all other roots exceeds \(uW\) with probability at most \(1/u\) by martingale maximal inequality. This event is independent of the \(j\)-tree's full unrestricted \(K\) hit, which is necessary for \(J=j\) and has probability at most \(w_j2^{-K}\). Sum over \(j\) and divide by \(\Pr(\tau\le T)\) to get conditional upper bound \(C/u\) for the unmarked part at any time through \(T+t\).
+
+For the marked labels start afresh from their actual selected descendants at \(\tau\), and consider an auxiliary upper wall \(H=K+R\), \(R\ge1\) an integer. Conditional on the entrance event, an unrestricted \(H\) hit by the winning full root has probability at most \(C2^{-R}\), by summing \(w_j2^{-H}\) over all roots and dividing by \(cS\). On the complementary event, all marked particles at \(\tau+t\) are contained in the independently branching forest launched from the actual marked descendants at \(\tau\), killed at this upper wall. This does not condition that launched forest on absence of hits when evaluating its expectation. The conditional mean of its terminal additive mass given \(\mathcal F_\tau\) is at most \(C_b L^{-1}\sum_{\mathrm{marked\ at}\ \tau} 2^x(H-x)\), by one-wall tilted survival from \(H-x\). By 4332 (ordered first-hit \(\times\) alive mass) and the first-stop mean count bound of 4328, the entrance-conditional expected harmonic mass of the entire actual cloud, and hence of the marked part, satisfies
+\[
+ E\!\left[\sum_{\mathrm{selected\ at}\ \tau}2^x(H-x)\mid\tau\le T\right]
+ \le C\left[W(K+\mu)+2^K+R(W+2^K)\right],
+\quad
+ \mu=\sum_iw_i j_i/W\le L .
+\]
+Adding the entrants themselves contributes only \(O(R2^K)\) since their conditional mean count is bounded. Dividing by \(L\), the last display is at most \(C W(1+R)\) under compact mass and \(2^K\asymp L^3\). Thus conditional probability that the marked terminal mass exceeds \(uW\) is at most \(C2^{-R}+C(1+R)/u\). Taking \(R=\max(1,\lceil\log_2 u\rceil)\) and combining with the unmarked bound yields \(C(1+\log u)/u\) for the raw tail (factor 2 in \(u\) is harmless). All positive log moments are uniformly bounded. Since \(0\le G_s\le A_s\), this also handles the regularized projection.
+
+## Lower tail via the genuinely retained narrow background
+
+Fix \(B>0\) sufficiently large, \(a=\lfloor L-B\log_2 L\rfloor\), \(H=K+1\). For each specified omitted root \(j\), use the unselected forest of the others killed at the two walls, entirely within the common labeled full forest. Applying the full additive maximal inequality as in 4334, with probability at least \(1-O(S L^{3-B})\) the total full mass through \(T+t\) is at most \(N2^{-a}\). Then fewer than \(N\) particles of the full forest lie strictly above \(-a\) at every time, and every particle in each such killed forest is genuinely selected by induction. This bounds \(G_s\) below by the \(g\)-projection of the killed forest.
+
+Let \(Z_i\) be the intrinsic strip sine projection of one retained root's killed tree at any chosen \(s\le T+t\), and \(\mu_s= \sum_{i\ne j}E Z_i\). Under the initial shape lower bound, deletion of at most weight 1, the \(O(\log L/L)\) uniform change in sine, and \(\lambda^s\ge c_b>0\), we have \(\mu_s\ge c'W\) for all such \(s,j\). Also \(\sum (E Z_i)^2\le W\), since \(EZ_i\le w_i\le1\). For the variance sum, at parent height \(x=H-z\) one-step conditional family variance in the compensated sine process is at most \(C_b 4^x(z+1)^2/L^2\). The total expected parent visits at this \(x\) from all initial roots are at most \(W2^{-x}\,2z\) by the tilted upper-stopped Green bound. Summing all \(z\ge1\), and using bounded eigenvalue compensation through \(T+t\), gives
+\[
+ \sum_{i\ne j} E Z_i^2\le C_b W2^H/L^2+C W .
+\]
+The \(Z_i\)'s are independent and nonnegative; the elementary bound \(e^{-v}\le1-v+v^2/2\) and the exponential Markov inequality give
+\(\Pr(\sum Z_i\le\mu_s/2)\le\exp[-\mu_s^2/(8\sum E Z_i^2)]\le e^{-c''L}\).
+No upper bound on the individual \(Z_i\)'s is required. The comparison \(g(x)\ge c_3\,2^x\sin(\pi(H-x)/(H+a))\) holds throughout the narrow strip: both top endpoints are \(H\), and enlarging the width by \(O(\log L)\) from \(H+a\) to \(H+\lfloor L\rfloor\) preserves a fixed multiplicative lower bound by \(\sin(\theta u)\ge\theta\sin u\) for \(0<\theta\le1\), \(0\le u\le\pi\). Thus this same concentration bounds the actual clipped projection below by a positive fixed fraction of \(W\). Union over at most \(T+t+1=O(L^2)\) times, but not over root labels. The unsafe event for each specified omitted-root forest is independent of the corresponding unrestricted root's hit; multiplying by \(w_j2^{-K}\), summing, and dividing by \(cS\) makes its entrance-conditional cost \(O(L^2e^{-c''L})\).
+
+Together with maximal retention failure, \(\Pr(G_{\tau+t}/W<c_4\mid\tau\le T)\le O(L^{3-B})+ O(L^2e^{-c''L})\). Deterministically \(A_{s+1}\ge A_s/2\) since each retained parent has a child of mass at least half of its own and top-\(N\) retains total mass no smaller than that of those representatives. Hence for both raw and regularized projected ratios the negative logarithm is bounded by \(O(L^2)\) through \(T+t\). Given any fixed moment order, choose the auxiliary \(B\) sufficiently large to absorb this power (the underlying observable is independent of \(B\)). This proves the moment and UI statements.
+
+The arguments concern exact rare selected conditioning for prescribed starts satisfying the compact mass, shape and hit-probability conditions. These assertions can be transferred to stationary Palm ensembles only on such good initial-cloud sets; the uncontrolled initial bad set or untruncated initial mass is not dismissed. With a proved actual projected-mass weak limit, the regularized log observable then has convergent conditional expectations on these controlled ensembles. It is not claimed that log of the raw ratio has the same limit as log of the principal projection, or that one-window log means yield a regeneration formula.
