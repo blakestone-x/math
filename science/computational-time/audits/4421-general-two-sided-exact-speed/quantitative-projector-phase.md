@@ -1,0 +1,61 @@
+# General bounded two-sided modified projector, broad bootstrap and quantitative phase
+
+Dec22 independent reconstruction. Fixed β>1, bounded nonempty iid integer families jumps [-R_-,R_+], centered tilted p, variance σ²>0, p0>0, support gcd1. (Strong aperiodicity of support differences suffices, but main statement uses p0.) L=log_βN,l=log_βL,a=l/L,K=π²σ²/2. General C_* from wave note; any fixed positive C_* works for projector. Use stationary EP2,Er=O(L^-2), v_N=−K/L²+O(l/L³) established in general stationary note and coarse width theorem. Use general two-sided heat/Green/entrance/KMT ledger §1. This note proves actual positive projection/inverse-log and quantitative profile/phase independently of adaptive rare law and local trim.
+
+## 1. Exact modified real eigenprojection
+
+Analytic m(z)=E_p e^{zδ}. F(q,θ)=Im m(q+iθ)/θ even analytic in θ, F(0,0)=0, F_q(0,0)=σ². IFT gives q=μ3 θ²/(6σ²)+O(θ⁴), ρ=m(q+iθ)>0 exactly real, lnρ=−σ²θ²/2+O(θ⁴). Narrow θ=π/(L+αl), α>2, h=log_β(C_*W/(NL²)); broad θ_P=π/(L+2P), h_P=log_βW−L−P, P∈[A0l,L] (A0 large fixed). Define S=Σβ^x e^{q(x−h)} sinθ(x−h), G=S/W, normalized cosine Cnorm likewise.
+
+For narrow x≥h+l, broad x≥h+P/2 and x≤log_βW, exponent=1+O(1/L), sine≥c a or cP/L respectively. Mass below cutoff ≤C/L or β^-P/2; negative sine weighted contribution ≤(Nβ^h/W) sup_{z≤0} θ|z|β^z e^{qz}≤C θ Nβ^h/W, using lnβ+q≥lnβ/2. Thus deterministic G_n≥ca,G_P≥cP/L, both and cosine bounded above by fixed C. Candidate raw U and selected T in [β^-R_-,Mβ^R_+], center shifts bounded. Candidate top≤log_βW+R_+, so upper sine slack (α−2)l+O(1) or P+O(1) tends infinity. Positive weighted sine truncated below h is nondecreasing up to candidate top: derivative sign from (lnβ+q)sin+θcos≥0. Each parent has child displacement≥−R_-, whose positive weighted sine ≥constant times parent positive sine minus Cθ times parent β^x e^{q(x−h)} on main region; deep lower sign handled geometric. Rank best N dominates one-child-per-parent subset, so old-frame selected/candidate S ratios compact positive; upper bounds from bounded family and same one-step tilt. Own-frame changes bounded shifts, relative angle effect O(θ/G)=O(1/l) uniformly, so also compact positive all intermediate trim states. All fixed N logs bounded over shapes.
+
+Old fresh marks Y_c=Σ_child β^δ e^{qδ}cosθδ=Y+O(θ²), Y_s=Σ_child β^δ e^{qδ}sinθδ=θZ+O(θ³); EY=1,EZ=0, VarY>0 by positive-bearing family. Exact EY_c=ρ,EY_s=0. Parent sine mark β^x e^{q(x−h)}(s Y_c+c Y_s); cosine mark cY_c−sY_s. Standard deviation lower ≥c s when s≫θ by reverse L² triangle, upper variance≤C(s²+θ²). Deep lower squared sum ≤N(β^{h+l}/W)^2 e^{2ql}=O(1/(NL²)) narrow, broad analogous O(β^{-L-P}), by lnβ+q>0. Thus if Dθ=lnρ−E ln(V_s/G) conditional projected Jensen, V_s fresh old sine normalized W, Dθ comparable conditional variance V_s/G by compact positivity. For broad t=P/L, P2/G_P²≤C t^-2(D_P+η), exponentially small η (and narrow with t=a). For variance upper, split near-top x≥logW−C_1l where sine O(a) narrow, rest squared weight polynomially tiny, deep exponential; gives D_n≤C a² P2/G_n²+η_A for arbitrary L^-A using sufficiently large C_1. Broad near-top sine comparable t; transfers broad P=A0l upper estimates to narrow when needed. Cosine mark variance≤CP2.
+
+Own frame motion u=ln U, Δh=u/lnβ:
+ Mθ=−qu/lnβ−θu V_c/(lnβ V_s)+O(θ²u²/G²).
+This is Taylor of exact rotation and exponential e^-qΔh, with compact ratio; conditional Eu²≤CP2, |Eu|≤CP2. Let B=V_s/G, C=V_c, both bounded, B compact positive. Var(C)≤CP2, Var(B)≈Dθ. Lipschitz ratio C/B yields Var(C/B)≤C(P2+Dθ); mean bounded. Covariance with u gives
+ |E(Mθ|cloud)|≤C θ(P2+sqrt(P2 Dθ))/G+C θ²P2/G²+C|q|P2,
+ E(Mθ²|cloud)≤C θ²P2/G².
+Here the term sqrt(P2·P2) absorbed P2. Modified trim derivative exactly e^{q(x−h*)}sinθ(x−h*)−q G*/lnβ−θ Cnorm,*/lnβ. Negative derivative possible only x≤h*+fixed constant by log-weight sine slack; absolute scaled sign bound Cθ[(1+|x−h|)e^{q(x−h)}+1]. Geometric count yields Q_n,-≤C L^-3/G_n; broad Q_P,-≤Cβ^-P/P (since Nβ^{h_P}/W=β^-P). q term expectation O(L^-4) via exact raw log trim.
+
+Stationarity identity v_N=lnρ−ED+EM−EQ, because log S ratio = log raw R + bounded log G telescope at fixed N.
+
+## 2. Broad Stieltjes bootstrap, inverse tails, anchor bounds
+
+Moderate-angle comparison and deep geometric tail give |G_n−G_P|≤C P/L=Ct; floors imply G_P≥c(G_n+t). Coarse |lnρ_P−v|≤CP/L³=Ct/L². Insert signed conditional M and negative trim into identity. Mixed θ sqrt(P2 D_P)/G_P ≤C θ/t(D_P+η) via lower variance; θ²P2/G_P²≤C θ²/t²(D_P+η). Absorb coefficients O(1/P+1/P²), choose A0 enough for arbitrary-poly-small broad negative trim; retain primary term θ E P2/G_P. Then
+ ED_P≤C[t/L²+L^-1 E(P2/(G_n+t))]+L^-A
+with constants independent of A0 beyond fixed threshold. F(s)=L² E[P2 1_{G_n≤s}], bounded by C. On G_n≤t, G_P≤Ct, lower variance gives P2≤C(D_P+η); hence
+ F(t)≤Ct+(C/L)∫ dF(s)/(s+t), A0 a≤t≤1.
+Let M_N=sup_{t∈[A0a,1]}F(t)/t. Integration split s<A0a, intermediate by F(s)≤M_N s, above1 bounded, gives integral O(1+M_N(1+ln L)). Divide by t and choose A0 large so C(1+ln L)/(A0 l)≤1/2. Therefore F(t)≤Ct, E P2/G_n=O(l/L²), ED_P=O(l/L³) at P=A0l. Narrow upper variance plus G_P≤C G_n for this fixed pad (both floors O(a), ratio bounded) gives ED_n same: a² E P2/G_n²≤C ED_P, exponentially small η. Broad |EM| and E|Q| same order by formulas/identity. Conditional second moment bound averaged O(l/(L³ P²)) via θ² P2/G_P²≤C ED_P/P².
+
+Broad raw log projector centered Z_t=ln(S_t/S0)−t lnρ_P decomposes two martingales and predictable/trim variation. For old log candidate ratio, conditional variance O(D_P) by compact log; frame motion conditional variance as above; predictable signed magnitudes and E|Q| O(l/L³). Thus martingale quadratic expectation and expected variation over t≤bL² are O(ba). For b∈[a^ν,1], P(S_t/S0<e^-Kb/2)≤Cba, since lnρ_P=−K/L²+O(a/L²).
+
+First inverse tail at fixed b: old upper H=ceil(log_βW+P), contact ≤β^-P, lower near log_βW−L−P, first selected low entry expected endpoint raw≤(T+1)Wβ^-P. Killed survival at T≤C min(margins)/L by halfline from nearer wall; compare rounded strip sine to broad G_P with O(1/L) and low negative tail, floor absorbs. Hence E[(W_T/W)/G_P(C0);nohit]≤C. On sine-good same ratio ≥c/G_P(C_T). Markov and stationarity yield P(G_P<s)≤C(s+a), transfer narrow and ordinary unpadded J by O(a). Positive padded inverse E G^-1=O(l), E G^-2=O(1/a). Narrow negative trim expectation O(l/L³); identity gives E|Q_n| same.
+
+Improved inverse-log: t∈[a,δ0], b=t^ν with 0<ν<1/2, T≈bL², old lower near log_βW−L−A0l, upper H=ceil(log_βW+log_β(1/t)+l/2). Contact ≤t L^-1/2, low leakage /W≤CL^{2-A0}. Initial clipped strip sine≤C G_P by O(l) shifts and floor. Killed raw mean /W≤C b^-1/2 G_P. Variance /W²≤C(β^H/W) ln L/T≤C ln L/(t b L^1.5): early parent times≤T/2 suffix upper survival≤C(d+1)/√T, integrated upper Green C(d+1); late parent expected visits at gap d time s≥T/2≤C Wβ^-x(d+1)/T by one-sided LLT, sum suffix survival² over remaining delays ≤C(d+1)^2 ln L. Geometric d sum. This uses general overshoot bounds only; no exact hits. On G_P(C_T)<t and sine-good, raw ratio≥c G_P(C0)/t, killed mean less quarter for δ0 small. Chebyshev+leak Markov with inverse moments gives
+ P(G_P≤t)≤Cba+C t L^-1/2+C t² E G_P^-2 ln L/(t b L^1.5)+C t L^{2-A0} E G_P^-1
+ ≤C a t^ν+C L^-1/2 t^{1−ν}.
+Transfer by O(a) and floor to narrow; for s∈[ca,a] bound by t=C'a and floors. Ordinary J may be negative; only P(J≤Ca)=o(1/(Ll)) via ν=1/4, no inverse J. Layer cake of s^-1(1+ln_+1/s)^m on positive padded G gives near-zero bound C_m[a^ν+L^-1/2 a^-ν](1+l)^m→0, hence all inverse-log moments UI.
+
+Weighted large-w anchor: centered Z over fixed diffusive block has expected variation+martingale quadratic O(a). Stop sequential unit crossings of Z from previous anchor; optional orthogonality charges each completed crossing either variation≥1/2 or martingale squared increment≥1/4, so expected #extra O(a) (finite jumps and finite block). E Σ_anchor G_P^-1≤O(l) initial plus O(a)/(ca). Between anchors S within fixed ratios (linear t drift O(1)), raw W∈[cS_anchor,C S_anchor/a]. Choose upper H above log raw upper; actual labels during interval lie in full upper-killed forest from anchor. Split W into O(l) geometric bins Wb≤W≤β Wb. If wrel>r0, every x≤floor(log_β(β Wb/r0)). For P2/G=Σβ^{2x}/(W S), conditional integrated visits from anchor ≤C(H−x+1) W_anchor β^-x by upper Green. Sum geometric x and divide Wb S_anchor gives per-bin bound C G_anchor^-1(l+ln r0)/r0 (if cutoff above H, truncate; same upper via monotonic x-sum). Sum bins+anchors, divide time T by stationarity, compare G_n pointwise:
+ L² E[P2/G_n;wrel>r0]≤C l²(l+ln r0)/r0, r0≥1.
+Original W raw martingale only; no retilted mass martingale assumed.
+
+## 3. Quantitative ordinary profile (arbitrary inverse-polylog)
+
+For fixed p>0, unit bounded Lipschitz continuum f, ordinary sine profile expectation error O(l^-p) uniformly. Initial W,h0=log_β(W/(NL²)), ordinary uncut J=Σp_i sin(π(X_i−h0)/L). Exclude J<L^-1/4 with probability O(L^-1/4+a) by first inverse tail. Take T nearest b_N L², b_N=C_p ln l; narrow/wide old lower walls a_±=floor(log_β(W/N)±A l), common upper H=ceil(log_β W+l/2). Width L+O(l), shifted endpoints O(l). Clipped principal sine differs from J by O(a) uniformly by geometry/deep tail.
+
+KMT strong approximation at T=O(L² ln l) with scaled error O(ln L/L) except arbitrary polynomial-small (bounded centered increments, fixed model). Brownian interpolation mesh same. For either strip and terminal test f((X−h0)/L), endpoint Lipschitz error O(ln L/L), survival mismatch controlled by nested inner/outer Brownian strip survival difference O(ln L/L), uniformly all starts and b≥b0 by Brownian sine-series survival Lipschitz in positions/endpoints (away from b=0). Shifting endpoints O(l) gives scalar heat test error O(a), or retain actual width with relative principal eigenvalue error O(b_N a). Brownian principal mass m=(4/π)W e^-K b_N J; terminal test target m g(f), g(f)=(π/2)∫sinπy f(y)dy. Relative higher modes O(e^-cKb_N) by |sin kπx|≤k sinπx. Choose C_p large. Since m/W≥c L^-.25 l^-KC_p, all absolute KMT/frame errors /m are polynomial L-small. Means of both killed forests and mass difference relative to m O(l^-p).
+
+Conditional independent killed test variance ≤C Wβ^H ln(T+1)/T by early/late Green/S survival split §2; divided m² ≤C L^-1 poly(l). Thus concentration and mean abs error negligible. Actual selected terminal bracket: narrow genuine labels retained except raw cap failure≤W/(Nβ^{a_+})≤CL^-A; common upper contact≤Wβ^-H≤CL^-1/2; wide low ancestry expected endpoint raw≤(T+1)Nβ^{a_-}≤C W L^{2-A} ln l negligible /m. On good, signed test difference bounded by wide−narrow raw plus leakage. Narrow mass≥m/2 except small relative error event; actual normalized test then within mean O(l^-p) of g(f). On failures tests bounded. Ville W_T/W≤L^A; narrow mass lower m/2 gives log ratio≥−Cl, so current mass center shifts O(l), argument error O(a). Stationarity gives required arbitrary l^-p ordinary profile convergence. No local/rare input.
+
+## 4. Quantitative phase
+
+At fixed broad P=A0l, centered telescope estimate for t≤C L²:
+ E|ln(S_t/S0)−t lnρ_P|≤C[√(t l/L³)+t l/L³].
+Modified broad G differs O(a) from ordinary sine test, so E|G−π/4|=O(l^-p) any p. Floor ca gives log deviation ≤C l times absolute deviation on low tail, hence log difference also arbitrary inverse-polylog. Therefore
+ E|ln R_t+Kt/L²|≤C[√(t l/L³)+t l/L³]+O(l^-p).
+Integer-front phase Θ=log_β(w/L²) mod1 increment log_β R_t mod1. For k≤l^B choose t_k nearest (lnβ)L²/(2Kk). Under reference drift character exp(2πikΘ) flips sign; stationarity and Lipschitz character give
+ |E exp(2πikΘ)|≤C[√(ka)+a+k/L²]+O(k l^-p).
+Fejér order M=floor l^B gives unit Lipschitz discrepancy ≤C[lnM/M+√(Ma)+a lnM+M/L²]+O(M l^-p). Choose B,p to get any inverse-polylog rate. Approximate interval by Lipschitz ramp optimizing width; still arbitrary exponents; BV from Stieltjes/interval discrepancy, deterministic phase shifts unchanged. These supply rare kernel polylog test rates, not claimed stronger polynomial L rate.
+
+No circular reliance on the local trim or exact M/D constant. Independent cold proof audit passed.
