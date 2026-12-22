@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\setlength{\emergencystretch}{3em}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The optimal exponent for the first shortest cycle in a random edge order}
+\author{}
+\date{December 22, 2026 --- internal review draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+Geelen asked whether the lower bound on the probability that a prescribed shortest cycle is first in a uniformly random edge order can be improved from order $n^{-8}$ to order $n^{-4}$. We prove this improvement with an explicit constant. The exponent four is optimal for complete bipartite graphs.
+\end{abstract}
+
+\begin{theorem}\label{main}
+Let $G$ be a finite simple graph on $n$ vertices, and let $C$ be any specified shortest cycle in $G$. In a uniformly random ordering of the edges of $G$, the probability that $C$ is the first cycle encountered is at least
+\[
+\frac{e^{-12}}{2n^4}.
+\]
+\end{theorem}
+Geelen's Theorem 2 in \cite{G} gives the lower bound $1/(2n^8)$ and immediately suggests that $c/n^4$ should hold for an absolute constant $c>0$. Theorem~\ref{main} establishes that suggestion. Geelen's short-path argument, building on the regular-matroid random-deletion work of Chandrasekaran, Chekuri and Zhu \cite{CCZ}, already gives the correct exponent up to constants when the girth is at least logarithmic. The added ingredient here is a sharper count of cycles and endpoint paths by shared breakpoints in the smaller-girth regime.
+
+\section{Reduction and unique short segments}
+Write $g=|C|$ for the girth. Assign independent uniform $[0,1]$ weights to edges; sorting them gives a uniformly random edge order. Let $H_p$ be the graph of edges with weight at most $p$. If $H_p$ contains $C$ and no other cycle, then $C$ is the first cycle in the full ordering. Condition on all $g$ edges of $C$ lying in $H_p$, which has probability $p^g$; the remaining edges are still sampled independently with probability $p$.
+
+Any additional cycle either uses no edge of $C$, or contains an external path $P$ with distinct endpoints $u,v$ on $C$ and interior off $C$: choose consecutive visits to $C$ along the additional simple cycle that enclose an edge outside $C$. Joining $P$ to the shorter $u,v$ arc on $C$ gives a simple cycle of length at most $|P|+\lfloor g/2\rfloor$. Thus $|P|\ge\lceil g/2\rceil$. It suffices that the sampled edges outside $C$ contain neither a cycle nor such an endpoint path.
+
+Put $a=\lfloor(g-1)/2\rfloor$. Any simple path of length at most $a$ is uniquely determined by its endpoints among paths of at most that length: distinct paths would have a cycle of length at most $2a<g$ in their union. In particular there are at most $\binom n2$ paths of length $a$.
+
+For any length $h\ge1$, put $s=\lceil h/a\rceil$. Split an ordered path of length $h$ into $s$ segments, all but the last of length $a$. Given its endpoints and $s-1$ intermediate breakpoints, all segments are uniquely determined by the preceding uniqueness. Hence the number of simple $h$-edge paths with two distinct endpoints in $C$ is at most $g^2n^{s-1}$. Similarly, choose a deterministic starting vertex and orientation of any simple $h$-cycle and split into the same segments. The $s$ segment start vertices determine it, so the number of such cycles is at most $n^s$. We use these counts in $G$ to upper-bound the corresponding counts in $G-E(C)$.
+
+\section{Proof of Theorem~\ref{main}}
+We handle three regimes. All failure bounds below are conditional on the edges of $C$ having been sampled.
+
+\paragraph{Small girth: $g=3$ or $4$.}
+Take $p=1/(4n)$. The sum of expected counts of outside cycles is at most
+\[
+\sum_{h\ge3} n^h p^h=\frac1{48}.
+\]
+The sum for external endpoint paths is at most
+\[
+\sum_{h\ge2}g^2n^{h-1}p^h=\frac{g^2}{12n}\le\frac13.
+\]
+Their sum is less than one half. Thus the probability that $C$ is the sole sampled cycle is at least $p^g/2\ge1/(512n^4)$.
+
+\paragraph{Large girth: $g\ge5$ and $g\ge\log n$.}
+Here take $p=n^{-2/a}$, exactly the unique-short-path method used by Geelen. The probability of any sampled $a$-edge path outside $C$ is at most $\binom n2p^a\le1/2$. Absence of such paths rules out both obstructions. Since $g$ is either $2a+1$ or $2a+2$, and $a\ge g/3$ for $g\ge5$,
+\[
+p^g=n^{-2g/a}\ge n^{-4}\exp(-4\log n/a)
+\ge e^{-12}n^{-4}.
+\]
+The desired bound follows.
+
+\paragraph{Intermediate girth: $5\le g<\log n$.}
+Put $\kappa=1/1024$, $p_0=n^{-4/g}$ and $p=\kappa^{1/g}p_0$. We bound the expected outside cycles and endpoint paths at $p_0$ and then use the factor $\kappa^{h/g}$.
+
+Write $h=ja+u$ with $1\le u\le a$, so $s=j+1$. For endpoint paths of length $h\ge\lceil g/2\rceil$, one has $j\ge1$ and
+\begin{equation}\label{path}
+s-1-4h/g\le -1-(j-1)/3.
+\end{equation}
+Indeed if $g=2a+1$, the left side is $-j(2a-1)/(2a+1)-4u/(2a+1)$, at most $-1$ for $j=u=1$, decreasing by at least $1/3$ per increase in $j$. If $g=2a+2$, it is $-j(a-1)/(a+1)-2u/(a+1)$, exactly $-1$ for $j=u=1$ and again decreases by at least $1/3$ per increase in $j$ (use $a\ge2$). Thus
+\[
+\sum_{h\ge\lceil g/2\rceil}g^2n^{s-1}p_0^h
+\le\frac{g^2a}{n(1-n^{-1/3})}
+\le\frac{2g^3}{n}
+< \frac{2(\log n)^3}{n}<4.
+\]
+Here $1/(1-n^{-1/3})\le4$ for $n\ge3$, $a\le g/2$, and $\sup_{x\ge0}2x^3e^{-x}=54/e^3<4$. Since $h/g\ge1/2$, the outside endpoint-path probability at $p$ is at most $4\sqrt{\kappa}=1/8$.
+
+For outside cycles, $h\ge g$ and $j\ge2$. The exponent is one greater than in \eqref{path}. If $j=2$, it is at most $-1$: in the odd case $u\ge1$ gives this bound; in the even case $h\ge2a+2$ requires $u\ge2$, also giving the bound. For $j\ge3$ it is at most $-2/3-(j-3)/3$: at $j=3,u=1$ the odd case gives a bound even smaller than $-2/3$, and the even case gives $-2(a-1)/(a+1)\le-2/3$, with subsequent $j$-slope at most $-1/3$ in either case. Hence
+\[
+\sum_{h\ge g}n^s p_0^h
+\le a n^{-1}+\frac{a n^{-2/3}}{1-n^{-1/3}}
+\le5a n^{-2/3}
+<\frac52(\log n)n^{-2/3}<\frac52.
+\]
+The last inequality follows from $\sup_{x\ge0}xe^{-2x/3}=3/(2e)<1$. Since $h/g\ge1$, the outside-cycle probability at $p$ is at most $5\kappa/2$.
+
+The total conditional failure probability is at most $1/8+5\kappa/2<1/2$. Therefore $C$ is the only cycle of $H_p$ with probability at least $p^g/2=1/(2048n^4)$. Combining the three regimes, and using $e^{-12}/2<1/2048$, proves Theorem~\ref{main}.\hfill$\square$
+
+\section{Sharp exponent}
+For the complete bipartite graph $K_{d,d}$, $n=2d$, all shortest cycles have length four. The graph automorphism group is transitive on its $\binom d2^2$ such cycles. Since at most one can be first, the probability for any specified one is at most $\binom d2^{-2}=O(n^{-4})$. Thus the exponent four cannot be improved in general.
+
+The proof concerns any prescribed shortest simple cycle, in the original scope of \cite[Theorem 2]{G}, and does not require connectedness or knowledge of the girth by the random-order algorithm. Targeted literature searches on 22 December 2026 found the freshly posted conjectural improvement in \cite{G}, but no subsequent resolution. Novelty remains subject to external scrutiny; this is not an external peer-review claim.
+
+\begin{thebibliography}{9}
+\bibitem{G}
+J. Geelen, Karger's algorithm applied to cycles,
+\href{https://arxiv.org/abs/2612.30906}{arXiv:2612.30906v1} (December 2026).
+\bibitem{CCZ}
+K. Chandrasekaran, C. Chekuri, and W. Zhu,
+Random deletion for circuits in regular matroids,
+\href{https://arxiv.org/abs/2610.33918}{arXiv:2610.33918} (October 2026).
+\end{thebibliography}
+\end{document}
