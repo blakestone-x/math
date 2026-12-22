@@ -1,0 +1,9 @@
+# Universal DP quasipolynomiality for finite groups with cyclic Sylow subgroups
+
+Direct corollary of [exact split metacyclic classification](split-metacyclic-dichotomy.md). Independent internal audit passed, including check of the classical presentation theorem in Robinson, *A Course in the Theory of Groups*, Theorem 10.1.10, [text](https://eclass.uoa.gr/modules/document/file.php/MATH784/D.J.S.%20Robinson%20A%20Course%20in%20the%20Theory%20of%20Groups.pdf#page=307).
+
+## Classification of all finite groups with cyclic Sylow subgroups
+
+**Corollary.** Among all finite groups with every Sylow subgroup cyclic, universal eventual quasipolynomiality holds exactly for the trivial group, cyclic prime-power groups, and faithful mixed-prime-power cyclic Frobenius semidirect products C_(p^k)⋊C_(l^h) as above.
+
+Use the classical Hölder–Burnside–Zassenhaus representation Γ=C_m⋊C_n=ZM(m,n,r), with gcd(m,n)=gcd(m,r−1)=1, r^n≡1 (mod m). For a precise reference see Marius Tărnăuceanu, *On the sum of inverses of subgroup orders in finite groups*, p.116, https://www.math.uaic.ro/~martar/pdf/articole/articol%20141.pdf (lines50–62 in accessible extraction), citing Huppert, *Endliche Gruppen I* (Springer, 1967). Every finite group with cyclic Sylows has this representation. If either m=1 or n=1, Γ cyclic and previously audited cyclic dichotomy applies. If m contains two different primes, its normal cyclic kernel contains two incomparable characteristic subgroups of those prime orders, normal in Γ, which yields negative by the nonchain-normal theorem. If n contains two different primes, Γ has a cyclic quotient of two distinct prime factors, yielding negative by quotient lifting. Otherwise m,n are positive powers of distinct primes, and the [split metacyclic classification](split-metacyclic-dichotomy.md) applies, completing classification. (This includes the nonabelian order pq case without any further group theory.)
