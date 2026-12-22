@@ -6,7 +6,7 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Priority reading guide
 
-**New high-reach results to review:** [Both Hamming crossing conjectures](../../Discrete-Geometry/Hamming-Ternary-Unit-Crossing-2133/README.md), [Exact eight-direction tomography minimum n(2,8)=12](../../Discrete-Tomography/Alpers-Gritzmann-Eight-Directions-Minimum-12-2104/README.md) and [sharp simplex partial-cover curve / Euler-constant full density lower](../../Convex-Geometry/Simplex-covering-Euler-constant-sharp-partial-cover-2103/README.md).
+**New high-reach results to review:** [Kurz scoring committee question](../../Scoring-Games/Kurz-Disconnected-Attainable-Parameters-2139/README.md), [arbitrary graphs on rank-one hosts](../../Random-Completion/ZWW-rank-one-all-graphs-2143/README.md), [Both Hamming crossing conjectures](../../Discrete-Geometry/Hamming-Ternary-Unit-Crossing-2133/README.md), [Exact eight-direction tomography minimum n(2,8)=12](../../Discrete-Tomography/Alpers-Gritzmann-Eight-Directions-Minimum-12-2104/README.md) and [sharp simplex partial-cover curve / Euler-constant full density lower](../../Convex-Geometry/Simplex-covering-Euler-constant-sharp-partial-cover-2103/README.md).
 
 These are selected for complete answers to named questions and breadth of independently audited results, not an externally established significance ranking. The detailed release list below preserves the exact scope and earlier steps.
 
@@ -20,6 +20,16 @@ These are selected for complete answers to named questions and breadth of indepe
 8. [Symmetric matrix Mahler closure](../../Convex-Geometry/Matrix-Inertia-Mahler-Unconditional-Block-Composition-2036/README.md) and [nonsymmetric determinant closure](../../Convex-Geometry/Nonsymmetric-Inertia-Mahler-Block-Composition-2042/README.md): substantial verified families, not full conjectures.
 
 ## Highest reach
+
+**Kurz scoring committee connectedness question answered negatively:** [Exact five-voter game with exactly two isolated parameters](../../Scoring-Games/Kurz-Disconnected-Attainable-Parameters-2139/README.md). All canonical profiles certified by exact polynomial arithmetic.
+
+**Arbitrary finite-source random completion on rank-one hosts:** [All simple graphs, exact finite bound and equality](../../Random-Completion/ZWW-rank-one-all-graphs-2143/README.md), including nonbipartite graphs; supersedes rank-one forest scope. General graphons remain open.
+
+**Quartic arithmetic coin strict transitivity:** [Complete independent proof for p=(1−p)^4](../../Combinatorial-Games/Riis-Quartic-Arithmetic-Coin-2135/README.md), independently completes the source’s prior proposed proof, credited.
+
+**Fejes Tóth eight-line reduction:** [All four noncycle graph cases eliminated](../../Discrete-Geometry/Fejes-Toth-Eight-Lines-Noncycle-Cases-2127/README.md). Only C8 remains, not full conjecture.
+
+**Strict-majority critical-set / total positive influence domination:** [Logarithmic approximation tight up to constants](../../Graph-Algorithms/Reversible-Critical-Set-Strict-Majority-2140/README.md) under P≠NP on connected bipartite all-odd-degree graphs. High-threshold manuscript revised with precise hardness source-size clarification.
 
 **Sharp composition-refined word-border entropy:** [Uniform all-composition asymptotic law](../../Combinatorics/Composition-Refined-Border-Profile-Entropy-2134/README.md), including arbitrarily sparse growing minority counts, with a stronger binary race counting lower bound.
 

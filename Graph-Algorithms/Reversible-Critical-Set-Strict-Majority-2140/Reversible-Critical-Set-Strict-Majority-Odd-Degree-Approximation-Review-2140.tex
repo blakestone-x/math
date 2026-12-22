@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Logarithmic approximation hardness even at uniform strict majority\\and odd degrees}
+\author{Research manuscript for mathematical review}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed $\varepsilon\in(0,1/2)$, we prove that minimum one-step critical sets for synchronous reversible strict-majority dynamics cannot be approximated within $(1/2-\varepsilon)\ln n$ in polynomial time unless $\mathrm P=\mathrm{NP}$, even on connected bipartite graphs all of whose degrees are odd. The reduction from Set Cover uses paired copies and parity-balanced common support pools, keeping the auxiliary optimum cost negligible. On the constructed graphs the problem is exactly minimum total positive-influence domination with threshold fraction one half. The logarithmic approximation order is therefore tight in this restricted class, with the stated lower coefficient under the ordinary $\mathrm P\ne\mathrm{NP}$ assumption.
+\end{abstract}
+
+\section{Introduction and theorem}
+Let $G=(V,E)$ be a finite simple graph without isolated vertices, and put $f(v)=\lfloor\deg(v)/2\rfloor+1$ at every vertex. In the reversible synchronous threshold process, a vertex flips if at least $f(v)$ of its neighbors have the opposite label. A one-step critical set $S$ initially labeled one must bring every vertex to one after at most one step. Equivalently,
+\begin{equation}\label{eq:crit}
+\begin{cases}
+|N(v)\cap S|\ge f(v),&v\notin S,\\
+|N(v)\cap S|\ge\deg(v)-f(v)+1,&v\in S .
+\end{cases}
+\end{equation}
+The all-one state is invariant since thresholds are positive. Marcilon and da Costa Silva \cite{MCS} ask about approximation algorithms for reversible critical sets.
+
+A total positive-influence dominating set with fraction one half is a subset $S$ satisfying $|N(v)\cap S|\ge\lceil\deg(v)/2\rceil$ for \emph{every} vertex $v$, independently of membership in $S$. If all degrees are odd, this is exactly the reversible one-step strict-majority condition \eqref{eq:crit}. It is also equivalent to having strictly more than half of every open neighborhood selected.
+
+\begin{theorem}\label{thm}
+For every fixed $\varepsilon\in(0,1/2)$, unless $\mathrm P=\mathrm{NP}$, no deterministic polynomial-time algorithm achieves approximation guarantee
+\[
+\max\{1,(1/2-\varepsilon)\ln n\}
+\]
+for either minimum reversible one-step strict-majority critical set or minimum total positive-influence dominating set with fraction one half, even on connected bipartite graphs all of whose degrees are odd. Here $n$ is the number of graph vertices.
+\end{theorem}
+
+There is a polynomial-time $O(\log n)$ approximation on this class by classical total vector domination covering algorithms or directly by greedy capped integer coverage \cite{CMV,Dinh}. Thus the approximation order is logarithmic, although we do not determine its exact optimal leading coefficient.
+
+Dinh et al.~\cite[Theorem 4]{Dinh} previously prove the $(1/2-o(1))\ln n$ approximation barrier for positive-influence and total positive-influence domination under the stronger assumption excluding deterministic $n^{O(\log\log n)}$ algorithms for NP. They also obtain degree-based logarithmic hardness under $\mathrm P\ne\mathrm{NP}$. Cicalese, Milani\v{c} and Vaccaro \cite{CMV} establish logarithmic approximation hardness under $\mathrm P\ne\mathrm{NP}$ for broader domination variants. Our contribution here is the stated coefficient under ordinary $\mathrm P\ne\mathrm{NP}$, already in the connected bipartite all-odd-degree restriction, and its exact correspondence to uniform reversible strict majority.
+
+\section{Explicit-length Set Cover hardness input}
+The proof of Moshkovitz's Set Cover hardness theorem~\cite[Theorem 2, Section 4.2]{Mos} uses the number $N$ of universe elements in its logarithm. We need the following direct consequence of the same construction for an explicit incidence-list encoding of length $N_0$: for every fixed $\delta\in(0,1)$, approximation within $(1-\delta)\ln N_0$ is NP-hard. We explain the size conversion to avoid identifying these parameters on arbitrary inputs.
+
+Let $m$ be the SAT input length, fix the small constant $\alpha>0$ and the constant prime power $D$ used in that construction, and take list size $\ell'=\Theta(\log m)$ with a sufficiently large fixed coefficient. Choose base soundness $\eta=(\log m)^{-\gamma}$ for a sufficiently small fixed $\gamma>0$ in the Moshkovitz--Raz projection game (Theorem 3 of~\cite{Mos}). Its graph size is $m^{1+o(1)}$, its degrees are polylogarithmic and its alphabet size is $\exp(\operatorname{poly}(1/\eta))=m^{o(1)}$ by choosing $\gamma$ small. Choose a \emph{fixed} number $k$ of repetitions with $\gamma k/4>2$. The Dinur--Steurer parallel repetition (Theorem 4 in the same manuscript) gives soundness $(2\eta)^{k/2}$, maintaining subpolynomial alphabet size because the repeated alphabet is the $k$-fold product. Its square root is at most $\alpha/[2(D\ell')^2]$ for all sufficiently large $m$, as required in the proof of Corollary 4.4. Thus the agreement/list transformations of Lemmas 4.2 and 4.3 apply. They preserve the alphabet and yield fixed right degree $D$; the right-side replication in Lemma 4.2 is quadratic in the old polylogarithmic right degree. All constructions take polynomial time since $k$ is constant. We may pad by disjoint copies of the projection game before agreement transformation if needed to make its right side have at least $m$ vertices, preserving regularity, alphabet and soundness.
+
+Write $A',B'$ for the resulting projection-game sides, $\Sigma_{A'}$ for its left alphabet, and $D_{A'}$ for its left degree. Hence $|B'|\ge m$, $|\Sigma_{A'}|=|B'|^{o(1)}$, and biregularity gives $|A'|D_{A'}=D|B'|$. In the Set Cover reduction in Section 4.2, its partition universe has size $u'=\Theta(|B'|^{1/\alpha})$, and the full universe has $N=|B'|u'$ elements. Its indexed sets correspond to the left labels, each set consisting of at most $D_{A'}$ subsets of cardinality at most $u'$. Thus its number of sets is at most $D|B'||\Sigma_{A'}|$, and total incidences at most
+\[
+|A'||\Sigma_{A'}|D_{A'}u'=D|\Sigma_{A'}|N=N^{1+o(1)}.
+\]
+Encoding the elements, indexed sets and their incidence lists explicitly with binary indices therefore costs $N_0=N^{1+o(1)}$. In particular $\ln N_0=(1+o(1))\ln N$ on these hard instances. The gap in Claim 4.6 is $(1-2\alpha)\ln u'\ge(1-3\alpha-o(1))\ln N$. Choose $\alpha<\delta/4$. For sufficiently large instances the gap exceeds $(1-\delta)\ln N_0$. A polynomial-time approximation within the latter factor would solve SAT in polynomial time. This is the explicit-size hardness input used below, and involves no change to the source gap construction.
+
+\section{Construction}
+Use a nonempty coverable Set Cover universe $U$, $u=|U|$, and an indexed family of $s$ nonempty subsets covering it. The optimum cover size is $C_*\ge1$. Empty or trivial cases can be handled directly. Let $N_0\ge2$ denote the explicit input length and let $I$ denote the number of element--set incidences; $u,s,I\le N_0$. Put
+\[
+L=2N_0\lceil\log_2(N_0+1)\rceil.
+\]
+Take $L$ vertex-disjoint copies of the incidence graph. In each copy, a set vertex $x_F$ has $s_F=|F|$ element neighbors, and an element vertex $y_e$ has $k_e\ge1$ set neighbors, where $k_e$ is the number of sets containing $e$.
+
+We add auxiliary support neighbors. Every set vertex $x_F$ requests $h=s_F+1$ support neighbors and every element vertex $y_e$ requests $h=k_e-1$. Treat the two shores separately: there are
+\[
+S_X=L(I+s),\qquad S_Y=L(I-u)
+\]
+requested support incidences on the set and element shore respectively. These totals are even, $S_X>0$, and each is at most $2LN_0$. A shore with zero total requests receives no auxiliary vertices.
+
+For a positive total $S$ on a given shore, let $a$ be the smallest odd integer at least $\sqrt S$ and create a common auxiliary pool $A$ of $a$ vertices. This size is at least every individual request $h$: that request type occurs in all $L$ copies, so $S\ge Lh$ and $L\ge h$. The latter follows from $h\le N_0+1$ and the choice of $L$.
+
+\paragraph{Balanced even loads.}
+Partition the copies into pairs. In a pair, give corresponding incidence vertices the \emph{same} list of $h$ distinct support neighbors from $A$. Choose these lists successively by consecutive indices in the cyclic sequence
+\[
+0,1,\ldots,a-1,0,1,\ldots,
+\]
+advancing by $h$ only once for each pair of corresponding vertices. No row receives a repeated neighbor since $h\le a$. The half-list allocation has $S/2$ slots, so each pool vertex appears in at most $\lceil S/(2a)\rceil$ lists. Its total incidence degree is therefore even and bounded by
+\[
+D=2\left\lceil\frac{S}{2a}\right\rceil.
+\]
+Create a second common pool $B$ of $D+1$ vertices, joining every vertex of $A$ to every vertex of $B$. No other edges are added.
+
+Use disjoint such pool pairs $A_X,B_X$ and $A_Y,B_Y$ for the two original shores when nonempty. The resulting graph is simple and bipartite: each $A$ belongs opposite to its incidence inputs, with its $B$ on the same side as those inputs. It is connected. The nonempty complete bipartite graph on $A_X,B_X$ joins all set vertices across the copies, since each set requests support neighbors; each element vertex has an incident set vertex. If the Y pools exist they connect to at least one element. All pool vertices, even unused incidence support indices, are connected through their complete bipartite pool graph.
+
+\paragraph{All degrees are odd.}
+Every original set vertex now has degree $2s_F+1$, and every original element vertex has degree $2k_e-1$. Every $A$ vertex has even incidence degree and the odd number $D+1$ of neighbors in $B$. Every $B$ vertex has odd degree $a$. Assign threshold $f(v)=\lfloor\deg(v)/2\rfloor+1$ to every vertex of this graph, without exception. Since all degrees are positive and odd, both cases of \eqref{eq:crit} require exactly $(\deg(v)+1)/2$ selected neighbors.
+
+\section{Encoding, decoding, and cost bounds}
+For any critical set in the constructed graph, an element vertex $y_e$ requires at least $k_e$ selected neighbors. At most $k_e-1$ of its neighbors are from the common auxiliary pool. Thus it has a selected set neighbor within its own copy. Consequently the selected set vertices in every copy form a cover. A cheapest decoded cover can be found directly and has size at most $|S|/L$, since the selected set vertices of the $L$ copies are disjoint. In particular,
+\begin{equation}\label{eq:lower}
+\operatorname{OPT}_{\rm crit}\ge LC_*.
+\end{equation}
+No claim about forced membership of pools is needed for decoding.
+
+Conversely, select all auxiliary pool vertices, and in every copy select precisely the set vertices of a fixed minimum cover. Select no elements. Every selected $A$ vertex has $D+1$ selected neighbors in $B$ and at most $D$ other neighbors; hence more than half its neighbors are selected. Every selected $B$ vertex has all neighbors selected. Every set vertex sees its $s_F+1$ selected support neighbors, and every element vertex sees $k_e-1$ selected support neighbors and at least one selected covering set vertex. Thus this is a critical set (equivalently, a total positive-influence dominating set).
+
+If $H$ denotes the total number of auxiliary vertices, this proves
+\begin{equation}\label{eq:upper}
+\operatorname{OPT}_{\rm crit}\le LC_*+H.
+\end{equation}
+On a shore with positive total $S$ the pool sizes satisfy
+\[
+a\le\sqrt S+2,\qquad D\le\sqrt S+2,
+\qquad |A|+|B|\le2\sqrt S+5.
+\]
+Indeed $a\ge\sqrt S$, and $D\le S/a+2$. Since there are at most two nonempty pool pairs and $S_X,S_Y\le2LN_0$,
+\[
+H\le4\sqrt{2LN_0}+10=O(\sqrt{LN_0})=o(L).
+\]
+The last relation follows from $L/N_0\longrightarrow\infty$. Hence the shared auxiliary cost is negligible relative to the cost of the $L$ replicated covers, even when $C_*=1$.
+
+\section{Proof of the approximation barrier}
+The output vertex count is
+\[
+n=L(u+s)+H=O(N_0^2\log N_0).
+\]
+All edges can be generated explicitly in polynomial time. The auxiliary complete bipartite edges are $a(D+1)=O(S+1)$ on each shore, the support incidences total $S_X+S_Y$, and the original incidence edges total $LI$.
+
+A $\rho(n)$-approximate solution to the target problem decodes, by \eqref{eq:lower}--\eqref{eq:upper}, to a cover of approximation ratio at most
+\[
+\rho(n)\left(1+\frac H{LC_*}\right)=\rho(n)(1+o(1)).
+\]
+The error is uniform because $C_*\ge1$. For the proposed $\rho(n)=\max\{1,(1/2-\varepsilon)\ln n\}$, we obtain
+\[
+\rho(n)(1+o(1))
+\le(1-2\varepsilon+o(1))\ln N_0
+<(1-\varepsilon)\ln N_0
+\]
+for every sufficiently large input size. Here we used $\ln n\le2\ln N_0+O(\ln\ln N_0)$. As usual the finitely many bounded small input sizes can be solved by exhaustive search. This gives a polynomial-time approximation contradicting the Set Cover hardness with $\delta=\varepsilon$ unless $\mathrm P=\mathrm{NP}$. The equivalence of the two problems on this all-odd-degree graph proves Theorem~\ref{thm}.
+
+\section{Upper bound and scope}
+For completeness, the equivalence on odd-degree graphs leads immediately to a monotone covering greedy algorithm. Put $k_v=(\deg(v)+1)/2$ and
+\[
+F(S)=\sum_v \min\{k_v,|N(v)\cap S|\}.
+\]
+This is integer-valued, monotone and submodular, since per-row gains are capped nonnegative neighbor counts. Criticality is equivalent to attaining $Q=\sum_v k_v$. If an optimal set has size $k$, a greedy step has gain at least the current deficit divided by $k$, by submodularity. Consequently greedy finishes after at most $1+k\ln Q$ steps. Since $Q\le n^2$, the approximation factor is $O(\log n)$. Stronger harmonic total vector domination bounds are classical \cite{CMV,Dinh}. We do not claim novelty for the greedy algorithm.
+
+The result concerns minimum \emph{cardinality} of a selected set, not multiplicative approximation of the signed objective $2|S|-n$. It uses uniform strict-majority thresholds with no degree-threshold exceptions, and does not apply automatically to eventual multi-step reversible or irreversible dynamics. Previous logarithmic hardness for related domination problems is credited; the stronger coefficient under the ordinary complexity assumption and the connected bipartite all-odd-degree restriction are the specific contributions.
+
+\begin{thebibliography}{9}
+\bibitem{MCS}
+T. Marcilon and M. I. da Costa Silva.
+Parameterized complexity of the $f$-Critical Set problem.
+\emph{Discrete Applied Mathematics} 388 (2026), 222--236.
+\href{https://doi.org/10.1016/j.dam.2026.03.040}{doi:10.1016/j.dam.2026.03.040}.
+
+\bibitem{CMV}
+F. Cicalese, M. Milani\v{c}, and U. Vaccaro.
+On the approximability and exact algorithms for vector domination and related problems in graphs.
+\emph{Discrete Applied Mathematics} 161 (2013).
+\href{https://doi.org/10.1016/j.dam.2012.10.007}{doi:10.1016/j.dam.2012.10.007}.
+
+\bibitem{Dinh}
+T. N. Dinh et al.
+On the approximability of positive influence dominating set in social networks.
+\emph{Journal of Combinatorial Optimization} 27 (2014), 487--503.
+\href{https://doi.org/10.1007/s10878-012-9530-7}{doi:10.1007/s10878-012-9530-7}.
+See especially Theorem 4 in the
+\href{https://www.cise.ufl.edu/research/OptimaNetSci/papers/joco12_dinh.pdf}{author manuscript}.
+
+\bibitem{Mos}
+D. Moshkovitz.
+The Projection Games Conjecture and the NP-Hardness of $\ln n$-Approximating Set-Cover.
+Manuscript, July 2, 2014, Theorem 2.
+\href{https://people.csail.mit.edu/dmoshkov/papers/set-cover/set-cover-full.pdf}{Author manuscript}.
+\end{thebibliography}
+\end{document}

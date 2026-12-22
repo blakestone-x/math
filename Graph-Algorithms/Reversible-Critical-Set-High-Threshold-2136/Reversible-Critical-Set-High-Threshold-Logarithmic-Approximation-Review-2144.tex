@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{The logarithmic approximation order of high-threshold reversible critical sets}
+\author{Blake Stone}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify a logarithmic approximation regime of the minimum one-step critical set problem for reversible threshold dynamics. When every threshold is at least half the degree rounded above the tie, feasibility is a nonnegative integer covering system. A capped modular greedy algorithm achieves the harmonic approximation factor \(H_{2\max f-1}\). Conversely, for every fixed \(\varepsilon\in(0,1/2)\), a \((1/2-\varepsilon)\ln n\) approximation is NP-hard even on connected bipartite graphs in this class. The reduction uses many independent Set Cover instances sharing two small forcing pools. Thus the logarithmic order is best possible in the high-threshold regime, in contrast to the superpolylogarithmic hardness known for the unrestricted threshold problem. We also obtain a logarithmic approximation in fixed-parameter time when parameterized by the number of vertices below the threshold range.
+\end{abstract}
+\section{Definitions and results}
+Let \(G=(V,E)\) be a finite simple graph, \(n=|V|\), and \(1\le f(v)\le d(v)=\deg(v)\) integer thresholds. In the synchronous reversible update rule of Marcilon and da Costa Silva~\cite{MCS}, a vertex flips if at least \(f(v)\) neighbors have the opposite label. A critical set \(S\) of initially one-labeled vertices gives all ones after at most one update. Since thresholds are positive, the all-one configuration is stable. Equivalently, writing \(x_v=\mathbf1_{\{v\in S\}}\),
+\begin{equation}\label{criterion}
+\sum_{u\in N(v)}x_u\ge
+\begin{cases}
+ f(v),&v\notin S,\\
+ d(v)-f(v)+1,&v\in S.
+\end{cases}
+\end{equation}
+The objective is to minimize \(|S|\).
+
+\begin{theorem}\label{main}
+Suppose \(f(v)\ge\lceil(d(v)+1)/2\rceil\) for all vertices, in addition to \(f(v)\le d(v)\). Let \(M_f=\max_v f(v)\), and \(H_k=\sum_{i=1}^k1/i\).
+\begin{enumerate}
+\item There is a deterministic polynomial-time \(H_{2M_f-1}\)-approximation, in particular an approximation factor at most \(1+\ln(2n-3)\).
+\item For every fixed \(\varepsilon\in(0,1/2)\), unless \(\mathrm P=\mathrm{NP}\), no polynomial-time algorithm has approximation guarantee \(\max\{1,(1/2-\varepsilon)\ln n\}\), even on connected bipartite graphs satisfying these same threshold inequalities.
+\end{enumerate}
+\end{theorem}
+This settles the order of approximation factors in the high-threshold class as logarithmic; it does not determine the precise optimal leading constant. In particular the lower bound does not require any low-threshold vertex. The upper bound is an application of integer covering greedy analysis, for which we supply a self-contained harmonic estimate. Marcilon and da Costa Silva ask about approximation algorithms in their final remarks~\cite[Section 5]{MCS}; we address this restricted regime rather than eventual multi-step conversion.
+\section{The greedy algorithm}
+The inequalities~\eqref{criterion} are equivalent to
+\begin{equation}\label{cover}
+ \sum_{u\in N(v)}x_u+(2f(v)-d(v)-1)x_v\ge f(v)\quad(v\in V).
+\end{equation}
+The high-threshold condition means that every coefficient is a nonnegative integer. Write \(w_{vu}\) for the coefficient of item \(u\) in row \(v\), and define
+\[
+ \mathcal H(S)=\sum_{v\in V}\min\left\{f(v),\sum_{u\in S}w_{vu}\right\}.
+\]
+This capped sum is monotone and submodular: an item's marginal increment in each row is its weight capped by that row's remaining deficit, which cannot increase when more items are selected. Its goal value is \(Q=\sum_v f(v)\), attained by \(V\), and a set is critical precisely when \(\mathcal H(S)=Q\).
+
+Start from the empty set and repeatedly choose an unselected vertex of maximum marginal gain, stopping when \(Q\) is reached. Every nonzero deficit admits a positive gain, and the number of steps is at most \(n\); marginal gains can be computed directly from the rows.
+
+We give the integer token argument for the harmonic ratio, a special case of classical integer/submodular covering greedy bounds~\cite{Wolsey}. Fix an optimal solution \(O\). For each row \(v\), assign its \(f(v)\) abstract tokens to items of \(O\), allocating at most \(w_{vu}\) to item \(u\). Such an allocation exists by~\eqref{cover}. At each greedy step the reduction in each row's deficit is an integer; remove exactly this many of its remaining tokens. If the selected item belongs to \(O\), first remove all tokens still assigned to that item in each row, then arbitrary other tokens of that row until the decrement is filled. This rule is feasible because the item's own remaining token count is at most both its row weight and the remaining row deficit. Consequently previously selected optimal items have empty remaining buckets.
+
+At a step of total gain \(g\), charge each removed token \(1/g\); the total charge for that step is one. For any optimal item \(u\) with remaining bucket size \(R_u>0\), item \(u\) is still unselected and its remaining token count is at most its marginal gain. As greedy selects an item of largest gain, \(g\ge R_u\). If the step removes \(s\) tokens from the bucket of \(u\), their charge is at most
+\[
+ \frac{s}{R_u}\le\sum_{j=R_u-s+1}^{R_u}\frac1j .
+\]
+Summing over the steps telescopes each bucket's harmonic charge. The total charge for \(u\) is at most \(H_{R_u(0)}\), which is no larger than \(H_{\mathcal H(\{u\})}\). Since the whole greedy size equals total charge, the ratio is at most \(H_{\max_u\mathcal H(\{u\})}\). Finally,
+\[
+ \mathcal H(\{u\})=d(u)+(2f(u)-d(u)-1)=2f(u)-1
+\]
+because all neighboring rows have demand at least one and the self weight is at most \(f(u)-1\). This proves the upper part of Theorem~\ref{main}.
+
+\begin{corollary}
+For arbitrary positive thresholds no larger than degrees, let \(b\) be the number of vertices with \(2f(v)<d(v)+1\). There is an \(H_{2M_f-1}\)-approximation in time \(2^b\operatorname{poly}(n)\).
+\end{corollary}
+\begin{proof}
+Enumerate the \(2^b\) possible selections of the low-threshold vertices. For a fixed choice, each low-threshold row has fixed selected/unselected status, hence a fixed required number of selected neighbors. Subtract the contributions of all fixed selections from every row. The remaining rows are nonnegative integer covering constraints on the high-threshold variables: low rows use only neighbor weights, while high rows retain the nonnegative self coefficient from~\eqref{cover}. Drop rows whose residual demand is nonpositive. If choosing all high-threshold variables fails a row, this choice is infeasible by monotonicity; otherwise apply the same greedy algorithm. Each high-threshold item has total row weight at most \(2f(v)-1\), so the harmonic bound persists. Add the fixed selected low vertices to the greedy solution and keep the smallest result over all feasible choices. The choice agreeing with an actual optimum on its low vertices has residual optimum equal to the optimum's high-vertex count, since a smaller completion would contradict global optimality. The approximation bound follows after adding the fixed number of selected low vertices. This is an approximation algorithm in fixed-parameter time, not an exact algorithm for that parameter.
+\end{proof}
+
+\section{Logarithmic hardness by a shared-pool construction}
+We use the ordinary NP-hardness of approximating Set Cover within \((1-\delta)\ln N_0\) for every fixed \(\delta\in(0,1)\) on a family of explicitly encoded instances of size \(N_0\). To make the size convention precise, Moshkovitz~\cite[Theorem 1.2 and its proof]{Mos} states the gap using the number \(N\) of universe elements. His construction can be restricted to instances with \(N_0=N^{1+o(1)}\), as follows. For SAT input size \(m\), use the Label Cover theorem in his Theorem 2.3 with error parameter \(\eta_m=(\ln m)^{-c}\), for a sufficiently small fixed \(c>0\), and a sufficiently large fixed repetition count \(k\). The alphabet is \(m^{o(1)}\), since its size is exponential in a fixed power of \(1/\eta_m\) with \(k\) fixed. The soundness \((2\eta_m)^{k/2}\) is a sufficiently small negative power of \(\ln m\) to apply Lemmas 4.4 and 4.7 for list lengths \(\Theta(\ln m)\), precisely as in Corollary 4.8. The alphabet is unchanged by those lemmas, and the final constraint graph has constant right degree \(D\) and polynomial size in \(m\). If necessary pad by disjoint copies of the Label Cover graph to ensure at least \(m\) right vertices; this preserves perfect completeness, the agreement soundness fraction, and the constant right degree. Remove isolated left vertices. In the final Set Cover construction, \(N=|B|u\), where \(B\) is the right side and \(u\) is the size of the partition-system universe. There are at most \(|A||\Sigma_A|\) sets, and at most
+\[
+ \sum_{a\in A} |\Sigma_A|\,d(a)u=D|\Sigma_A|N
+\]
+element--set incidences. Since \(|A|\le D|B|\) and \(|\Sigma_A|=m^{o(1)}=N^{o(1)}\), the explicit list encoding, including logarithmic index lengths, has size \(N_0=N^{1+o(1)}\). The source gap is \((1-3\alpha)\ln N\) for arbitrarily small fixed \(\alpha>0\), so choosing \(\alpha<\delta/4\) gives the asserted \((1-\delta)\ln N_0\) hardness. This is just the source parameter specialization; no conjectural projection-games assumption is used. Consider a coverable nonempty universe \(U\), \(u=|U|\), and an indexed family of \(s\) nonempty sets covering it. Degenerate inputs are handled directly. Write \(C_*\ge1\) for the minimum cover size. Let \(k_e\ge1\) be the number of sets containing element \(e\), and \(s_F\ge1\) the cardinality of set \(F\).
+
+Take
+\[
+ L=N_0\lceil\log_2(N_0+1)\rceil,\qquad
+ a_X=\max_F(s_F+1),\quad a_Y=\max_e(k_e-1),\quad a=a_X+a_Y.
+\]
+Construct \(L\) copies of the Set Cover incidence graph. Each copy has set vertices \(x_F\), element vertices \(y_e\), and an edge iff \(e\in F\). Add two disjoint common pools \(A_X,A_Y\) of sizes \(a_X,a_Y\) respectively (the second may be empty), and one distinct private leaf adjacent only to each pool vertex. In every copy, join each set vertex \(x_F\) to the first \(s_F+1\) vertices of \(A_X\), and each element vertex \(y_e\) to the first \(k_e-1\) vertices of \(A_Y\). There are no other edges.
+
+The graph is simple and bipartite: one shore consists of all element vertices, \(A_X\), and the leaves of \(A_Y\); the other consists of all set vertices, \(A_Y\), and the leaves of \(A_X\). Every set vertex meets the first vertex of \(A_X\), so all copies' set vertices are in one connected component; every element has an incident set. Each nonempty pool is fully used by a vertex attaining its size maximum and hence is in that component. Each leaf is adjacent to its own pool vertex. Thus the graph is connected.
+
+Assign the threshold of every pool vertex to be its degree; each private leaf has threshold one. An element vertex has degree \(2k_e-1\), threshold \(k_e\); a set vertex has degree \(2s_F+1\), threshold \(s_F+1\). Every threshold is at least \(\lceil(d(v)+1)/2\rceil\) and at most degree. For both element and set vertices, the selected and unselected requirements in~\eqref{criterion} coincide.
+
+\paragraph{Decoding.}
+Every critical set forces all pool vertices to be selected: if a pool vertex were unselected, its degree threshold would require its own private leaf to be selected, but a selected degree-one threshold-one leaf requires its neighbor to be selected. Every element vertex, whether itself selected or not, needs \(k_e\) selected neighbors; at most \(k_e-1\) are from its pool. Consequently each copy's selected set vertices cover every element of that copy. Return a cheapest such copy's cover. Its size is at most \(|S|/L\), since the selected set vertices in different copies are disjoint.
+
+\paragraph{Encoding.}
+Select all pool vertices and private leaves, and in each copy select the set vertices of a fixed minimum cover. Select no element vertices. Every selected pool vertex and leaf has its paired neighbor selected, as required at its degree threshold. Every set vertex, selected or unselected, sees its \(s_F+1\) selected pool neighbors, meeting either requirement. Every element sees \(k_e-1\) selected pool neighbors plus a selected set vertex covering it. Hence this is critical. If \(\operatorname{OPT}_{\rm crit}\) denotes the target optimum, we have
+\[
+ L C_*\le\operatorname{OPT}_{\rm crit}\le LC_*+2a.
+\]
+In particular auxiliary pool costs become negligible by sharing rather than repeating the pools.
+
+\paragraph{Approximation transfer.}
+We have \(u,s\le N_0\), \(a_X\le N_0+1\), \(a_Y\le N_0-1\), and \(a\le2N_0\). The graph has
+\[
+ n=L(u+s)+2a=O(N_0^2\log N_0)
+\]
+vertices, and all edges are explicit and generated in polynomial time. A \(\rho(n)\)-approximate critical set decodes to a cover of approximation ratio at most
+\[
+ \rho(n)\left(1+\frac{2a}{LC_*}\right)
+ =\rho(n)(1+o(1)),
+\]
+uniformly in the input as \(N_0\to\infty\), because \(C_*\ge1\) and \(L\) grows as \(N_0\log N_0\). If \(\rho(n)=\max\{1,(1/2-\varepsilon)\ln n\}\), then, using \(\ln n\le2\ln N_0+O(\ln\ln N_0)\), the decoded ratio is at most
+\[
+ (1-2\varepsilon+o(1))\ln N_0
+ <(1-\varepsilon)\ln N_0
+\]
+for all sufficiently large inputs. Bounded small input sizes can be solved exhaustively at constant cost. This contradicts the stated Set Cover hardness with \(\delta=\varepsilon\) unless \(\mathrm P=\mathrm{NP}\), proving the lower part of Theorem~\ref{main}.
+\section*{Scope}
+The upper applies to all graphs in the high-threshold range; the lower already holds on connected bipartite graphs. Degree thresholds in the forcing pools are allowed by this range, so the result is not a hardness statement for the subclass in which every threshold equals strict majority exactly. All results concern the one-step reversible criterion, and do not transfer automatically to eventual convergence. Targeted literature search on December 22, 2026 found no matching high-threshold approximation classification, though eventual reversible and irreversible dynamos have substantial separate literature. The generic submodular covering guarantee is classical, not claimed novel; the threshold-specific formulation, hardness construction and resulting tight logarithmic regime are the contributions. External priority and peer review remain provisional.
+\begin{thebibliography}{9}
+\bibitem{MCS} T.~Marcilon and M.~I. da Costa Silva, Parameterized complexity of the \(f\)-Critical Set problem, \emph{Discrete Applied Mathematics} 388 (2026), 222--236, \url{https://doi.org/10.1016/j.dam.2026.03.040}; \url{https://arxiv.org/abs/2511.11546}.
+\bibitem{Mos} D.~Moshkovitz, The Projection Games Conjecture and the NP-Hardness of \(\ln n\)-Approximating Set-Cover, \emph{Theory of Computing} 11(7) (2015), 221--235, Theorem 1.2, \url{https://theoryofcomputing.org/articles/v011a007/}.
+\bibitem{Wolsey} L.~A. Wolsey, An analysis of the greedy algorithm for the submodular set covering problem, \emph{Combinatorica} 2 (1982), 385--393.
+\end{thebibliography}
+\end{document}
+

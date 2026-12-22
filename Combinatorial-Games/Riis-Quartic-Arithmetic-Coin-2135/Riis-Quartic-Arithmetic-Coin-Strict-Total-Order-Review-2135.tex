@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title{A strict total order at the quartic arithmetic coin}
+\author{Blake Stone}
+\date{December 22, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For the arithmetic coin \(p=(1-p)^4\), we prove that the independent binary-pattern races strictly totally order distinct waiting profiles. In particular no cyclic triangle exists at this bias. This completes the quartic case of Riis's arithmetic-coin question by an independent proof and exact computational certificates. Riis's technical companion already describes a proposed quartic exclusion awaiting verification; we credit that proposed Pisot-based route and the arithmetic comparison machinery of Riis and Bansal. The proof uses a negative real conjugate giving mean-difference width less than two, an effective corrected-rank separation, a finite algebraic-integer lattice check, and an exact finite rank census with certified Laurent residuals. No claims are made for the remaining arithmetic indices \(6,8,\ldots,14\).
+\end{abstract}
+
+\section{Statement and notation}
+In independent binary-pattern races, words \(U,V\) are completed on independent streams with common bias \(p\), and their score is
+\[
+ W_p(U,V)=\PP(T_U<T_V)+\tfrac12\PP(T_U=T_V).
+\]
+Write \(F(U,V)=2W_p(U,V)-1\); a win means \(F(U,V)>0\). A waiting profile lists all border lengths and corresponding one-counts, including the full word. Riis~\cite[Section 14, Question 1]{Riis} conjectures that the arithmetic coin \(p_k=(1-p_k)^k\) admits a strict triangle exactly when \(k=7\) or \(k\ge15\). The source proves the positive cases, the negative cases \(k=2,3,5\), and records a proposed proof for \(k=4\) awaiting independent verification~\cite[Section 21]{Companion}. We establish the latter case independently.
+
+\begin{theorem}\label{main}
+At the unique bias \(p\in(0,1)\) satisfying \(p=(1-p)^4\), every pair of distinct waiting profiles has a strict comparison, and the resulting tournament is transitive.
+\end{theorem}
+
+Put \(q=1-p\), \(\beta=q^{-1}\), so \(\beta^4-\beta^3-1=0\). Give zero weight one and one weight four. A word of weight \(w\) has full probability \(u=\beta^{-w}\). Each profile entry \((t,j)\) represents a border of weight \(t\), length \(j\) and reciprocal \(h_j=\beta^t\). Define
+\[
+ \mu=\sum_jh_j,\quad J=\sum_jjh_j,\quad K=J/\mu,\quad
+ D=n-K,\quad C=u\mu,\quad R=\mu+K .
+\]
+For a mixed word (both letters present) use scale \(s=w\), for a zero run of length \(z\) use \(s=z+4\), and for a one run of length \(o\) use \(s=4o+1\); write \(\lambda=\beta^s\).
+
+\section{Elementary constants and comparison inequalities}
+The classical overlap formula gives \(\mu=\EE T\) and expresses every race through the profile~\cite{Riis,GO}. We use the following elementary bounds:
+\[
+ \lambda-E<\mu\le c\lambda,\quad n\le s,\quad
+ u\le E/\lambda,\qquad c=1.3,\ E=3.64.
+\]
+For mixed words, \(\mu\ge\lambda,C\le1.3,D\le2\); in general \(C\le3.64,D\le2.64\). Pure run formulas from geometric summation are
+\[
+\begin{array}{c|ll}
+ &\mu&D\\\hline
+ 0^z&\lambda-\beta^4&\beta^4-1-z/(\beta^z-1)\\
+ 1^o&\lambda-\beta&\beta-1-o/(\beta^{4o}-1).
+\end{array}
+\]
+For mixed words prove the bounds inductively. Let \(P\) be the longest proper border, with least period block weight \(d\) and length \(e\); every shorter border is a border of \(P\). A period block of a mixed word must itself be mixed, so \(d\ge5,e\le d-3\). Setting \(r=\mu_P/\beta^w\), we have \(C=1+r\), \(D=r(e+D_P)/(1+r)\). If \(P\) mixed, \(r\le1.3q^d\), giving \(C\le1+1.3q^5<1.3\) and \(D\le1.3q^d(d-1)<2\). If \(P\) is a pure run of \(j\) letters of weight \(a\in\{1,4\}\), the two copies must be disjoint with an opposite letter between, hence \(w\ge2aj+5-a\). Geometric summation yields \(r\le q^{aj}(1-q^{aj})\le1/4\). Thus \(C\le1.25\); for \(d\le9\), \(D\le(d-3+2.64)/5<2\), whereas for \(d\ge10\), \(D\le3.64q^d(d-.36)<2\). These inequalities follow using \(q<.725\), checking the first value and decreasing ratios. Unbordered words are immediate. The displayed constants, and all numerical thresholds below, are included as exact rational inequalities in the accompanying checker.
+
+We recall general comparison estimates from the arithmetic analyses in Riis's companion~\cite[gold.tex, Eqs.~(3)--(6); cubic.tex]{Companion}, which apply to any bias. Let \(A,B\) have lengths \(m,n\), block probabilities \(u,v\), masses \(a_i,b_i\); set \(x=\PP(A>B)\), \(y=\PP(B>A)\), \(c_0=\PP(A=B)\) using the waits as variables. Then
+\[
+ |\mu_Ay-\mu_Bx|\le C_A C_B(m+n),\qquad c_0\le\min(u,v).
+\]
+In particular if \(A\) fails to beat \(B\), then
+\begin{equation}\label{mean}
+ \mu_B-\mu_A\le C_B+2C_AC_B(m+n),
+\end{equation}
+because \(x\ge(1-c_0)/2,y\le1/2\) and \(\mu_B c_0\le C_B\).
+For different scales with larger \(s\ge32\) the smaller scale wins. If the smaller word is mixed the mean gap is at least \((1-c/\beta)\lambda-E>E+4cEs\); if it is a run, at least \((1-1/\beta)\lambda-E>E+4E^2s\). Both inequalities hold at \(s=32\) using \(\beta>1.38\) and improve thereafter, and apply~\eqref{mean}.
+
+For words of the same scale \(s\ge32\), choose the shorter tester \(A\), so \(m\le n\). The exact opponent identity and increment estimate of~\cite{Companion} are
+\begin{align}
+ F(A,B)&=\sum_j(h_{B,j}-h_{A,j})G_j,\qquad
+ G_j=\sum_i\pi_i(a_{i-j}+a_{i-j+1}),\label{opp}\\
+ |\mu_A\Delta G_j-G_j|&\le(2m-2+4C_AD_A)uv,\qquad 1\le j\le n,\label{increment}
+\end{align}
+where \(\pi\) is the law of \(A+B\). The latter follows by applying the renewal convolution identity to the monotonically decreasing post-hit masses \(f_i=a_{m+i}\): \(f_i-S_A(i)/\mu_A\) is a weighted average of shifted mass differences with \(\ell^1\) norm at most \(2uD_A\). Moving the two indices in the averaged difference by \(m-1\) costs at most \((2m-2)uv\); shifting the error term costs at most \(4C_AD_Auv\), since the increment of the convolution is bounded by \(uv\). See the cited general identity for this calculation.
+
+The same source gives
+\[
+ \mu_AG_0\ge(1-u)x-2mu,\qquad
+ x\ge\frac{\mu_A(1-c_0)-C_A C_B(m+n)}{\mu_A+\mu_B}.
+\]
+Our constants imply \(x>.373\) and \(\mu_AG_0>.35\) for \(s\ge32\): substitute \(\mu_A\ge\lambda-E,\mu_A+\mu_B\le2c\lambda\), \(c_0\le E/\lambda\), and \(m+n\le2s\); the worst ratios \(s/\lambda\) occur at \(s=32\).
+After division by \(G_0\), the right side in \eqref{increment} is at most \(9s/\lambda\) for two mixed words (use \(uv=\lambda^{-2}\)), and \(158s/\lambda\) generally. Summing increments gives
+\[
+ L_G=\max_{j\le n}|G_j/G_0-1|
+ \le\frac{s}{\mu_A}(1+L_G+A_*s/\lambda),
+\]
+so \(L_G\le1.1s/\lambda\) in the mixed case and \(1.3s/\lambda\) generally. It follows that
+\[
+ |\mu_A\Delta G_j/G_0-1|\le B_*s/\lambda,\qquad
+ B_*=11\text{ for mixed pairs},\quad160\text{ generally}.
+\]
+Summation by parts in~\eqref{opp}, using that every signed suffix sum of reciprocal coefficients is bounded by the larger mean, allows replacement of \(G_j/G_0\) by \(1+j/\mu_A\) at cost at most \(B_*s^2\max\mu/(\lambda\mu_A)\). The affine approximation equals
+\[
+ (1+K_B/\mu_A)(R_B-R_A)-(K_B/\mu_A)(K_B-K_A).
+\]
+Its last term costs at most \(s^2/\mu_A\). Since the mean ratio is at most \(c/(1-E/\lambda)\), we have the sufficient rank test
+\begin{equation}\label{ranktest}
+ |R_A-R_B|>T s^2/\lambda
+ \quad\Longrightarrow\quad\text{smaller rank wins strictly},
+ \qquad T=20\text{ for mixed pairs},\quad250\text{ generally}.
+\end{equation}
+The rational starting inequalities at \(s=32\) are part of the checker.
+
+\section{Equal means}
+At common scale \(s\ge32\), different profiles with equal means must both be mixed, since mixed means are at least \(\lambda\) and pure means are below it, with distinct pure offsets. Cancel identical leading border entries in \eqref{opp} while keeping the original kernel. The residual means still agree. If the two residuals are mixed, their weights agree since \(c<\beta\); their first different lengths differ by at least three. A larger residual length implies larger average length and larger weighted kernel value: in units \(G_0/\mu_A\), the gain from three lengths is at least \(3(1-\eta)\) and the cost of averaging from its top at most \(2(1+\eta)\), where \(\eta=11s/\lambda<.012\), giving a strict gain. Thus these comparisons follow \(R\).
+
+The only equalities of a mixed residual mean with a pure run are the zero runs \(0^z\), \(z=4,5,6,7\), paired with mixed profile of full weight \(z+3\), length \(z\), and proper zero borders of lengths \(1,\ldots,z-4\). We prove completeness. Opposite pure runs would have zero-run scale \(s\) larger than one-run scale \(t\) with \(\beta^s-\beta^t=\beta^4-\beta\); for \(t\ge9\) gap one is already too large, and at \(t=5\) gaps one and two straddle the target. A mixed profile cannot match a one-run scale \(t\ge13\) since \((1-c/\beta)\beta^t>\beta\); smaller scales are finite. For zero run \(z\ge8\), \(s=z+4\), any equal mixed mean has weight \(w=s-1=z+3\): lower weights \(w\le s-2\) have gap \((1-c/\beta^2)\beta^s>\beta^4\). The required proper-border mean is \(\beta^z-\beta^4=\mu(0^{z-4})\). By induction, a pure proper border of length \(z-4\) must fit two copies and a one, requiring \(w\ge2(z-4)+4\), impossible for \(z\ge8\). A matching mixed residual by the claimed lower cases has weight \(z-1\), leaving period weight four, impossible for a mixed word. An opposite run was already excluded. The base classifications follow by exact enumeration of profile supersets through weight twenty (checker), giving precisely the four displayed ties. In each, the mixed residual moves positive reciprocal mass from the upper four entries of the zero run to a single entry at the same maximal length \(z\). Its mean is equal and its first moment and increasing kernel average are strictly larger. Hence all equal-mean comparisons at the large scales follow rank strictly.
+
+\section{Conjugate bounds and the intermediate certificate}
+The polynomial \(x^4-x^3-1\) is irreducible: it has no rational roots, and a product of monic integral quadratics with constants \(1,-1\) would have equal linear coefficients (zero coefficient of \(x\)), contradicting their sum \(-1\). Its roots are \(\beta>1\), a negative real \(\nu=-r\), and conjugates \(z,\bar z\), with
+\[
+ .8191<r<.8192,\quad .2194<\Re z<.2195,\quad
+ .9144<\Im z<.9146,\quad \rho=|z|<.941 .
+\]
+These are isolated exactly in the lattice checker by bisection and Vieta's identities.
+
+Every negative-real conjugate of a profile mean lies in an interval of width strictly less than two. Indeed successive mixed border weights differ by at least five; same-parity mixed weights differ by at least six. Without initial pure run, positive contributions are bounded by \(r^6/(1-r^6)\) and negative magnitudes by \(r^5/(1-r^6)\). A zero-run prefix of length \(j\) contributes in \([-r,0]\); any subsequent mixed entry has weight at least \(2j+4\), hence positive tail at most \(r^{2j+4}/(1-r^6)\) and negative magnitude at most \(r^{2j+5}/(1-r^6)\). A one-run prefix of length \(j\) contributes positively up to \(r^4/(1-r^4)\); any ensuing mixed entry has weight at least \(8j+1\), so its positive tail from even exponents is bounded by the missing one-run series tail \(r^{4(j+1)}/(1-r^4)\), and its negative contribution is certainly within the previous negative bound. Including pure runs alone, every mean lies in
+\[
+ [-r-r^7/(1-r^6),\ r^4/(1-r^4)] .
+\]
+The exact width is less than two, as verified by rational intervals.
+
+Complex-conjugate differences \(V\) of profile means satisfy
+\[
+ |\Re V(z)|<4.4,\qquad |\Im V(z)|<5.1,\qquad |V(z)|<7.
+\]
+The exact finite certificate uses a profile superset through weight 65 (201,961 rows, including empty), evaluating all conjugate sums by integer intervals. Missing mixed exponents beyond 65 have spacing at least five, so their total magnitude is at most \(\rho^{66}/(1-\rho^5)<.07\). If a pure initial run itself extends beyond the cutoff, its remaining geometric sum has magnitude at most \(2\rho^{66}/|1-z^a|\) for letter weight \(a=1,4\); any subsequent mixed entry has weight at least 132, giving the same total bound .07. Thus the truncation ranges extended by .07 on either side prove the complex difference bounds; the exact checker verifies the two coordinate widths below \(4.4,5.1\).
+
+In particular, if \(V\ne0\) and \(h\) is an integer multiple of three, then \(V\ne h\) (negative conjugate width less than two). Since the field degree is four, every nonzero algebraic integer \(X\) satisfies
+\begin{equation}\label{norm}
+ |X|\,|X(\nu)|\,|X(z)|^2\ge1
+\end{equation}
+by its integral norm.
+
+\section{Rank separation for mixed distinct means}
+Assume same scale \(s\ge90\), both mixed and unequal means. Write \(V=\mu_B-\mu_A\ne0\), \(h=n_A-n_B\) (multiple of three). Suppose \(|\Delta R|\le20s^2/\lambda\); then \(|V|\le s\) by the length difference and deficit bounds. Let \(d\) be the smaller weight of the least period blocks.
+
+If \(d\ge(s-4)/2\), both deficits are at most \(3s\beta^{-s/2}\). This follows from \(D\le s\mu_P/\lambda\): a mixed proper leader gives \(\mu_P/\lambda\le c\beta^{-d}\), and a pure leader of letter weight \(a\in\{1,4\}\) has weight at most \((s-5+a)/2\) by disjoint copies and an opposite letter, hence shifted mean scale at most \((s+5-a)/2\). Both bounds are at most \(3\beta^{-s/2}\). Therefore
+\begin{equation}\label{uncorr}
+ |V-h|\le3s\beta^{-s/2}+20s^2\beta^{-s}.
+\end{equation}
+
+Otherwise the longer proper leader weight exceeds \((s+4)/2\), and hence is mixed. Both least-period weights must be \(d\): if the second were larger, its proper leader would have weight at most \(s-d-1\) when mixed, or shifted scale at most \(s-d-1\) when pure (by disjoint copies). The corresponding mean gap is at least \((1-c/\beta)\beta^{s-d}>s\) for \(s\ge90\), contradiction.
+
+Write \(s=rd+y\) with \(0\le y<d\). The word consists of \(r\) complete period blocks and a prefix of weight \(y\). The borders at least one block in length are exactly those removing a whole number of blocks: any other period with border length at least the least period would, by Fine--Wilf, imply its gcd with the least period is also a period, contradicting minimality. For period length \(e\), the long-border-only deficit is exactly
+\[
+ \frac{e}{\beta^d-1}-\frac{re}{\beta^{rd}-1}.
+\]
+The subtracted term is at most \(s\beta^{d-s}\); the total mean of shorter borders is below \(\beta^d\) (a mixed proper prefix uses \(c<\beta\), a pure prefix leaves an opposite letter in the period block), so restoring them increases the weighted deficit by at most \(s\beta^{d-s}\). Relabel so \(\delta=e_A-e_B\ge0\). Hence
+\[
+ \left|D_A-D_B-\frac{\delta}{\beta^d-1}\right|\le3s\beta^{d-s}.
+\]
+If \(\delta=0\), this reduces to \eqref{uncorr}. Otherwise the period lengths differ by a multiple of three, and the one-count bounds of mixed blocks give
+\[
+ 0<\delta\le3(\lfloor(d-1)/4\rfloor-1),\qquad
+ h\ge(r+1)\delta-3\lfloor(d-1)/4\rfloor .
+\]
+For the second inequality, the longer period block has \(\delta/3\) fewer ones than the shorter one. The shorter-prefix count can offset the total difference by at most three times that longer block's one-count. Also \(|h|\le3(\lfloor(s-1)/4\rfloor-1)\). The rank closeness implies
+\begin{equation}\label{corr}
+ \left|V-h+\frac{\delta}{\beta^d-1}\right|
+ \le3s\beta^{d-s}+20s^2\beta^{-s}.
+\end{equation}
+
+\paragraph{Exact intermediate range, \(90\le s<250\).}
+The lattice checker enumerates all nonzero integers \(V=a_0+b_0\beta+c_0\beta^2+d_0\beta^3\) with \(|V|\le250\) and the preceding conjugate bounds. To specify a finite enumeration, write \(z=x+iy\), \(g=3x^2-y^2\), \(A_c=-[(x-\nu)^2+y^2]\), \(D_c=x^3-3xy^2-\nu^3-g(x-\nu)\). Define
+\[
+ c_*=-D_c/A_c,\quad b_*=-2xc_*-g,\quad a_*=-\nu b_*-\nu^2c_*-\nu^3 .
+\]
+Since \(e=b_0+2xc_0+g d_0=\Im V(z)/y\), \(|e|<5.6\), elimination between real embeddings gives
+\[
+ |c_0-c_*d_0|<7,\quad |b_0-b_*d_0|<10,\quad |a_0-a_*d_0|<16.
+\]
+For the first bound use \(|\Re V(z)-V(\nu)|<6.4\), \(|A_c|>1.91\), and \(x-\nu<1.05\); the others follow by substitution. The real embedding equals \(d_0(a_*+\beta b_*+\beta^2c_*+\beta^3)\) plus error less than 44. The coefficient exceeds 4.8, so \(|d_0|\le64\). Exact intervals give centers \(c_*\) within .0001 of .3803, \(b_*\) within .0001 of .5249, \(a_*\) within .0002 of .7245. Padded boxes of widths \(\pm8,\pm11,\pm17\) about their respective integer floors times \(d_0\) therefore cover all possible coefficients. Outward conjugate filters leave 21,366 candidates (surplus allowed), with disjoint sorted real intervals.
+
+For each multiple-of-three target \(h\), set \(s_0=\max(90,4(|h|/3+1)+1)\), require \(s_0<250\), and verify that every candidate \(V\) violates \eqref{uncorr} at \(s_0\). For corrected targets take \(d\ge9,\delta>0\) satisfying the period-count bounds, \(t_0=\max(s_0,2d+5)<250\) and the lower bound on \(h\) at \(t_0\). Verify that every candidate violates \eqref{corr} at \(t_0\). The allowances decrease thereafter while the lower bound on \(h\) only strengthens; hence the tests cover. Exact interval calculations pass 123 uncorrected and 86,881 corrected targets. Minimum conservative distance/tolerance ratios exceed \(5.09\) and \(3.06\), respectively. No equality or inconclusive case remains.
+
+\paragraph{Infinite range, \(s\ge250\).}
+If \(d\ge s/3\), including the uncorrected large-period case, the difference of deficits is at most \(5s\beta^{-s/3}\) by the previous estimates. Norm~\eqref{norm} for nonzero \(V-h\) gives
+\(|V-h|\ge 1/(4s^3)>5s\beta^{-s/3}+20s^2\beta^{-s}\), a contradiction.
+Otherwise common short periods and \eqref{corr} apply. Let
+\[
+ Y=(\beta^d-1)(V-h)+\delta.
+\]
+It is nonzero for \(\delta=0\). If \(\delta>0\) and \(Y=0\), then \(\delta/(\beta^d-1)\) would be an algebraic integer in \(\mathbb Z[\beta]\), since \(V,h\) lie there. For \(d\le63\) the exact checker inverts multiplication by \(\beta^d-1\) over the rational basis \(1,\beta,\beta^2,\beta^3\); no allowed multiple-of-three \(\delta\) gives integer coefficients. For \(d\ge64\),
+\[
+ |N(\beta^d-1)|\ge(\beta^d-1)(1-.82^d)(1-.941^d)^2
+ >(3d/4)^4\ge\delta^4,
+\]
+contradicting integer norm multiplicativity. The inequality holds at \(d=64\) via \(\beta>1.38\), with increasing ratio thereafter. Thus \(Y\ne0\). Its nonprincipal conjugates have magnitudes at most \(2(s+7)+\delta\le3s\), since \(\delta<s/4\). Norm~\eqref{norm} gives
+\[
+ \left|V-h+\frac{\delta}{\beta^d-1}\right|
+ \ge\frac{1}{27s^3\beta^d} >3s\beta^{d-s}+20s^2\beta^{-s},
+\]
+contradiction. The two tail inequalities above are checked exactly at \(s=250,251,252\), replacing \(\beta\) by \(1.38\) and rounding fractional negative exponents conservatively; their ratios decrease in steps of three. This completes the mixed distinct-mean separation.
+
+\section{Runs at large scales}
+At \(s\ge90\), a one run has rank at most \(\lambda-\beta+(s-1)/4\). A mixed word has length at least \((s+3)/4\), and thus rank at least \(\lambda+(s-5)/4\). The difference exceeds \(\beta-1\), larger than the rank tolerance. The zero run is also strictly above the one run in rank by its formula, with more than the needed gap.
+
+For a zero run versus a mixed word with \(r\) ones and proper-border mean \(M\), the rank difference is
+\[
+ R_{\rm zero}-R_{\rm mix}
+ =X+\frac{s-4}{\beta^{s-4}-1}+D_{\rm mix},
+ \qquad X=3(r-1)-2\beta^4-M .
+\]
+If the absolute rank gap is at most \(250s^2/\lambda<1\), then \(M<s\), \(D_{\rm mix}\le sM/\lambda\le s^2/\lambda\), and the zero-run correction is below \(s^2/\lambda\). But \(X\ne0\): for \(r=1\) it is negative, and for \(r\ge2\) its negative-root conjugate \(3(r-1)-2\nu^4-M(\nu)>3-.91-.82>0\). Moreover \(|X(\nu)|\le s+3\), \(|X(z)|\le s+9\); the latter uses the complex mean difference bound against the empty profile, hence proper-mean modulus less than seven. Therefore
+\[
+ |X|\ge[(s+3)(s+9)^2]^{-1}>252s^2/\lambda ,
+\]
+contradicting closeness. The exact starting inequality at \(s=90\) and monotonicity are in the checker. Thus all comparisons at scale \(s\ge90\) strictly follow corrected rank, including runs and the equal-mean cases handled earlier.
+
+\section{Exact rank census at finite scales}
+The remaining scales are treated by a standalone integer certificate, adapting the finite-census and Laurent residual method of the cubic-bias checker in Riis's companion~\cite{Companion}. We detail completeness and the error check, since a numerical rank observation would not suffice.
+
+\paragraph{Profile supersets.}
+Generate recursively by weight. Include all pure runs and unbordered mixed compositions. If the longest proper border is disjoint from its other copy, append the full entry to a previously generated border profile, allowing every intervening composition. Otherwise use a least period block of weight \(d\), the short-border profile with weight below \(d\), and the remainder prefix weight \(y\) as one of that profile's entries or empty. Extend by possible mixed period block counts containing the short profile; append the long entries obtained by adding complete blocks, as in the preceding period argument. The word has weight \(rd+y>2d\); this is the overlapping case. Every genuine profile is included by induction, since the short profile has smaller weight and all long borders follow from the actual least period. Extra profiles in the generated sets are allowed; we only need correct comparisons on genuine rows.
+
+\paragraph{Exact comparison residual.}
+Use integer dyadic interval enclosures of the algebraic powers of \(\beta\). From a profile \(P\), compute lower and upper bounds on \(\mu,J,R=\mu+J/\mu,C\) by outward integer division and sum. At scale \(s\ge32\), skip pairs only when the rank bounds separate by the corresponding threshold in~\eqref{ranktest}, or for exactly equal mean field coordinates with strictly ordered rank bounds. All other comparisons are tested directly. For the combined small group of scales five through 31, skip only the mean gaps established by~\eqref{mean}, using the larger of the upper \(C\)-bounds conservatively; test every remaining pair directly.
+
+The direct check uses the Laurent identity for the difference of the two waiting times. The waiting polynomial for word \(A\) is
+\[
+ Q_A(z)=u z^m\left[1+(1-z)\sum_j h_{A,j}z^{-j}\right],
+\]
+where \(h_{A,j}\) are the reciprocal border probabilities (including the full border); define \(Q_B\) analogously. It has constant coefficient one and \(Q_A(1)=u\). In exact notation put \(P(z)=Q_A(z)\), \(Q(z)=z^n Q_B(1/z)\), and full probabilities \(u,v\) (here \(m,n\) are the two word lengths). The Laurent generating function of \(T_A-T_B\) is \(uv z^m/(P(z)Q(z))\). If polynomials \(R_0,T_0\) of degrees less than \(m,n\), respectively, satisfy
+\[
+ R_0Q+T_0P=z^m ,
+\]
+then \(uvR_0/P\) accounts for the nonnegative powers and \(uvT_0/Q\) for strictly negative powers on the unit circle. The signed advantage is
+\[
+ uT_0(1)-vR_0(1)+uvR_0(0).
+\]
+The checker constructs dyadic approximate \(R_0,T_0\) by polynomial recursion. Correctness does not assume this recursion accurate: with exact coefficients the error Laurent series is
+\[
+ \frac{uv}{P Q}\bigl(z^m-R_0Q-T_0P\bigr).
+\]
+The inverse factor \(uv/(PQ)\) has nonnegative Laurent coefficients summing to one, being a shift of the difference-wait law for genuine profiles. Hence the signed advantage error is bounded by the coefficient \(\ell^1\) norm of the polynomial residual. Integer dyadic bounds for \(P,Q,u,v\) add their explicit outward errors. The code verifies strictly nonzero signs by this residual calculation. Even if non-realizable profiles occur in the superset, the correctness argument applies to all genuine rows.
+
+\paragraph{Transitivity checks.}
+For a sorted rank list, assign strict signs by the proven gap/equal-mean tests or the certified direct signs. Use the baseline transitive outdegrees \(N-1,\ldots,0\) and update the two outdegrees for every direct inversion. A complete strict tournament is transitive if its degree multiset is \(0,\ldots,N-1\), by induction removing an outdegree-zero vertex. Thus even spurious rows cause no difficulty if the entire assigned tournament is transitive.
+
+The independent reproduction through scale 89 generates 1,712,268 profiles in its weight supersets. For scales 5 through 31 jointly, 2,902 rows yield 190,807 direct residual comparisons and 4,018,544 mean-gap skips, with six rank inversions and a transitive degree multiset. Scales 32 through 46 individually have zero inversions, and scales 47 through 89 also have zero inversions (only three direct near-rank unequal-mean comparisons in the latter range). All exact comparisons are strict on genuine rows. The accompanying Python checker accepts parameters for reproducing either range, and its printed counts track every unordered pair. It uses only integer arithmetic and a dyadic polynomial residual certificate; floating point in reporting is not part of any sign decision. The separate conjugate/lattice checker verifies all constants, the small residual mean classifications, the 123 and 86,881 intermediate targets, and the tail and divisibility inequalities.
+
+Combining the finite-scale check, the strict cross-scale ordering above scale 31, the equal-mean proof, and the rank separations from scale 90 establishes Theorem~\ref{main}.
+
+\section*{Scope and prior work}
+Riis's primary question and companion explicitly identify a proposed quartic exclusion awaiting verification, with finite evidence through weight 46. We credit that earlier proposal, the use of Pisot conjugates, the comparison-kernel method developed by Bansal and Riis, and their published cubic finite-census recursion. The present proof supplies complete quartic bounds, the exact residual mean classification, the independent arithmetic lattice and finite comparison certificates through scale 89, and the infinite tail justification. It establishes the quartic negative case and strict order; it does not settle the other outstanding arithmetic indices or claim priority over the earlier proposed proof. Independent internal verification and external peer review remain distinct.
+
+\begin{thebibliography}{9}
+\bibitem{Riis} S.~Riis, \emph{Which coins admit cyclic races?}, arXiv:2612.33153v1 (2026), \url{https://arxiv.org/abs/2612.33153}.
+\bibitem{Companion} S.~Riis, \emph{Which coins admit cyclic races? Technical companion, Lean proofs and computational certificates}, v1.0.0 (2026), \url{https://doi.org/10.5281/zenodo.25448693}. Source \url{https://github.com/SR123/which-coins-admit-cyclic-races}; arithmetic derivations in \texttt{paper/details/gold.tex}, \texttt{paper/details/cubic.tex}; certificate architecture in \texttt{appendices/arithmetic/cubic.py}.
+\bibitem{GO} L.~J. Guibas and A.~M. Odlyzko, \emph{String overlaps, pattern matching, and nontransitive games}, J. Combin. Theory Ser. A 30 (1981), 183--208.
+\end{thebibliography}
+\end{document}
+
