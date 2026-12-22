@@ -6,6 +6,10 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**Exact fixed-population speed for all killing distributions:** [General donor-scaled rank BBM large-population speed](../../science/computational-time/manuscripts/General-Rank-BBM-All-Death-Laws-Exact-Speed-1940/README.md), arbitrary killing D, grid-compatible bounded birth with actual tip limit≥0, exact shooting formula even when no finite left edge or proper wave exists. A robust-tip envelope and a counterexample to speed convergence without tip consistency are included. This substantially generalizes the previous positive-tip/power/atomic theorem.
+
+**Exact component counts and diameter:** [Four-dimensional rational sphere graph component formula](../../Rational-Sphere-Graphs/dimension-four-exact-component-count-1939/README.md), including every disconnected edge-bearing parameter; five-dimensional connected graphs have infinite diameter with explicit denominator lower bounds.
+
 **Point-count assertion corrected:** [Immovable crossing-free partitions with singleton parts](../../Crossing-Free-Partitions/singleton-six-plates-and-point-count-correction-1935/README.md), giving k+12<2k points in R³ for k≥13, contrary to the asserted necessity of at least two points per part. Separate five-donor singleton lower bound expands the exact unrestricted range. No fixed-radial claim.
 
 **Two complete low-dimensional sphere graph classifications:** [Rational fixed-distance connectivity in dimensions four and five](../../Rational-Sphere-Graphs/dimensions-four-five-complete-connectivity-1934/README.md). Connected exactly when v₂(q)=0 in dimension four and v₂(q)≤1 in dimension five, proving both missing converses of Yang–Lei–Dai. Two independent five-dimensional bridge proofs; independent cold audits.
