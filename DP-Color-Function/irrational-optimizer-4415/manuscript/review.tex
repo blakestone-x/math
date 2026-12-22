@@ -1,0 +1,596 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\setlength{\emergencystretch}{3em}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DPcount}{P_{\mathrm{DP}}}
+\title{The ordinary DP color function need not be eventually quasipolynomial}
+\author{}
+\date{December 22, 2026 --- internal review draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a finite simple connected graph whose ordinary (minimum)
+DP color function is not eventually quasipolynomial. This strengthens a
+negative answer to the eventual-polynomial question of Kaul and Mudrock.
+The mechanism is a continuous optimization of orbit proportions of an
+action of the Klein four group. We enforce the group by triangulated
+relation attachments without changing a prescribed finite portion of the
+action-dependent logarithmic proper-color expansion. Cycle gadgets then
+produce a first variable coefficient proportional to \(r^3-r\), with
+irrational minimum. Finite-group permutation stability and
+inclusion--exclusion ensure that unrestricted minimizing covers are
+eventually flat, so the obstruction applies to the ordinary minimum,
+not merely to an auxiliary family of covers.
+\end{abstract}
+
+\section{Introduction}
+For a finite simple graph \(G\) and a positive integer \(q\), a full
+\(q\)-fold correspondence cover can be encoded by a permutation matching
+on each edge between lists of \(q\) labels. A proper correspondence
+coloring assigns a label to each vertex and avoids every edge matching.
+The ordinary DP color function \(\DPcount(G,q)\) is the minimum number of
+proper colorings over all \(q\)-fold covers; partial matchings can be
+completed to full matchings without increasing that count.
+
+The question whether every graph has an eventually polynomial DP color
+function was posed by Kaul and Mudrock \cite{KM}. Recent work of Kaul,
+Mudrock, Sharma and Ullyot \cite{KMSU}, Question~2, proves eventual
+polynomiality for all bipartite graphs and describes the general question
+as open. We distinguish the ordinary minimum from the dual maximum
+count. Our conclusion rules out even an eventual collection of
+polynomials indexed by congruence classes.
+
+\begin{theorem}\label{main}
+There exists a finite simple connected graph \(G\), with \(n=|V(G)|>12\),
+rational numbers \(b_1,\ldots,b_{12}\), and a positive integer \(C\), such
+that, along even integers \(q\to\infty\),
+\[
+ \frac{\DPcount(G,q)}{q^n}
+ =1+\sum_{j=1}^{11}b_jq^{-j}
+ +\left(b_{12}-\frac{2C}{3\sqrt3}\right)q^{-12}
+ +o(q^{-12}).
+\]
+In particular, \(\DPcount(G,q)\) is not eventually quasipolynomial. An explicit
+choice of gadgets in Section~\ref{explicit} has \(C=1\).
+\end{theorem}
+
+The proof has three ingredients: eventual flatness from finite-group
+stability, preservation of low-order color coefficients under
+topological completion, and a finite algebraic gadget construction.
+We give the details rather than assuming that the optimization is over
+a restricted cover class.
+
+\section{Flat covers for finite clique fundamental groups}
+Let \(K(G)\) be the clique complex of \(G\), and suppose
+\(\Gamma=\pi_1(K(G))\) is finite. A cover is called \emph{flat} if every
+triangle holonomy is the identity. Reverse edges have inverse
+permutations. Gauge changes relabel vertex lists and do not change the
+number of proper colorings.
+
+\begin{lemma}[Eventual flatness]\label{flat}
+For every fixed finite connected simple \(G\) with finite
+\(\pi_1(K(G))=\Gamma\), all sufficiently large \(q\) admit a minimizing
+flat full cover. In fact every minimizing full cover is flat. After
+gauging a spanning tree, flat covers are exactly permutation actions of
+\(\Gamma\) on \(q\) labels.
+\end{lemma}
+\begin{proof}
+Gauge a spanning tree to identity. Non-tree edges are free generators,
+and triangle relators present \(\Gamma\). Write \(\rho\) for the current
+permutation assignment, and
+\[
+ \Delta=\sum_{\text{triangle relators }u}
+ d(\rho(u),1),
+\]
+where \(d\) is unnormalized Hamming distance. We use the standard linear
+repair for a fixed finite group (Glebsky--Rivera \cite{GR}); for
+completeness the argument is as follows. For each \(g\in\Gamma\), choose
+a representing word \(w_g\), with \(w_1\) empty, and put
+\(\sigma_g=\rho(w_g)\). All multiplication words
+\(w_gw_hw_{gh}^{-1}\), and each generator's word equating it to its
+representative, are fixed finite products of conjugates of triangle
+relators or their inverses. Consequently their Hamming defects are at
+most constant multiples of \(\Delta\), by bi-invariance and the triangle
+inequality. The set of labels \(x\) satisfying
+\(\sigma_g\sigma_h(x)=\sigma_{gh}(x)\) for all \(g,h\) has complement
+of size \(O_G(\Delta)\).
+This good set is invariant: for a good \(x\) and any \(k\),
+\[
+ \sigma_g\sigma_h\sigma_k(x)
+ =\sigma_g\sigma_{hk}(x)
+ =\sigma_{ghk}(x)
+ =\sigma_{gh}\sigma_k(x).
+\]
+On the good set the permutations form an exact action. Make the action
+trivial on its complement. This gives an exact action \(\tau\) whose
+edge permutations differ from the original ones in total Hamming
+distance \(O_G(\Delta)\).
+
+For \(A\subseteq E(G)\), let \(F(A)\) count assignments satisfying all
+edge matchings in \(A\), without constraints on other edges.
+Inclusion--exclusion gives \(P=\sum_A(-1)^{|A|}F(A)\).
+For forests, \(F(A)=q^{c(A)}\), where \(c(A)\) counts spanning
+components, including isolates. For the three edges of a triangle,
+\(F(A)=q^{n-3}\Fix(\rho(u))\). These are the only cyclic edge subsets of
+rank at most two in a simple graph.
+If edge permutations change by Hamming distances \(d_e\), then
+\[
+ |F(A)-F'(A)|\le 2\sum_{e\in A}d_e q^{c(A)-1}.
+\]
+Indeed a differing assignment satisfies one of the changed matchings
+but not the other, restricting a root label in its component to at
+most \(d_e\) possibilities. Propagation along a spanning tree then
+determines that component; each other component has at most \(q\)
+choices. Count both directions and sum.
+The repaired triangles contribute a decrease of
+\(\Delta q^{n-3}\) in the proper count, while all cyclic edge subsets
+of rank at least three contribute a total adverse change at most
+\(O_G(\Delta q^{n-4})\). Thus every nonflat full cover is strictly
+improved for sufficiently large \(q\). The presentation description of
+flat covers, and the completion of partial matchings, prove the lemma.
+\end{proof}
+
+\section{Normalized inclusion--exclusion and locality}
+For an exact action of \(\Gamma\), write \(y_H=\Fix(H)/q\) for the
+fraction fixed by all elements of \(H\le\Gamma\), with \(y_1=1\).
+For a graph \(J\) with prescribed voltage homomorphism into \(\Gamma\),
+each spanning edge subset \(A\) contributes
+\[
+ Z_J(t,\mathbf y;\mathbf z)=
+ \sum_{A\subseteq E(J)}(-1)^{|A|}
+ t^{\rk A}\prod_{D\in\mathcal C(A)} y_{H_D}
+ \prod_{e\in A}z_e,\qquad t=1/q.
+ \tag{1}
+\]
+Here \(\rk A=|V(J)|-c(A)\), \(D\) runs over components, and
+\(H_D\) is the image of its loop subgroup, up to conjugacy.
+This is the normalized proper count at \(\mathbf z=\mathbf1\): a
+component has one possible propagation for each root label fixed by
+its loop subgroup. The identity holds for all actions, and (1) is also
+a formal polynomial. Write \(L_J=\log Z_J\), expanded formally at
+\(t=0\); it is well-defined because the constant term is 1.
+
+\begin{lemma}[Support of log coefficients]\label{support}
+A monomial in \(L_J\) with \(t\)-degree \(s\) and edge support \(W\)
+(the edges occurring in its \(\mathbf z\)-part) has \(\rk W\le s\).
+Its coefficient is zero if \(W\) is disconnected on its nonisolated
+vertices. It is also zero if \(W\) splits at a single vertex into
+two nonempty edge sets, one of which has trivial loop image.
+If all loops of \(W\) have trivial image, the coefficient is
+action-independent.
+\end{lemma}
+\begin{proof}
+Expand \(\log(1+(Z-1))\). A term is a union of edge sets whose ranks
+sum to \(s\); subadditivity of graphic rank proves the bound. Its
+coefficient depends only on \(W\), since variables on other edges can
+be set to zero. If \(W\) is disconnected, normalized counts factor
+over components, and logs add, preventing a monomial supported across
+components.
+For a single-vertex gluing with one side loop-trivial, each
+anti-assignment on the other side extends to the loop-trivial side by
+exactly \(q^{c(A_1)-1}\) assignments on any edge subset \(A_1\) there,
+independently of the common vertex label. Rank is additive. The
+normalized inclusion--exclusion polynomial factors, so logs again add.
+All trivial loop subgroups contribute 1 in (1).
+\end{proof}
+
+\begin{lemma}[Low-order topological completion]\label{collar}
+Let \(B\) be finite connected simple and triangle-free, and let
+\(\phi:\pi_1(B)\twoheadrightarrow\Gamma\) be onto a finite group.
+Given an integer cutoff \(R\ge1\), there exists a finite simple connected
+graph \(G\) containing \(B\) as an induced subgraph and
+\(\pi_1(K(G))\cong\Gamma\), with the restriction on \(B\) equal to
+\(\phi\). For the exact actions of \(\Gamma\), the coefficients through
+\(t^R\) in \(L_G-L_B\) are independent of the action.
+\end{lemma}
+\begin{proof}
+Choose finitely many based relator walks in \(B\) normally generating
+\(\ker\phi\). This is possible by using free generators of \(\pi_1(B)\)
+and a finite presentation of the finite quotient (for instance its
+multiplication table). Walks may be padded by backtracks to length
+at least four. For each walk \(v_0,v_1,\ldots,v_{\ell}=v_0\), attach a
+triangulated mapping cylinder followed by a disk cap as follows.
+
+For each occurrence \(v_i\) in the cyclic walk use a stationary chain
+\(a_i^0,\ldots,a_i^H\) of distinct new vertices, for \(H\ge10R+10\).
+Join chains cyclically by edges \(a_i^Ha_{i+1}^0\).
+Fill the chain fan with triangles \([v_i,a_i^j,a_i^{j+1}]\)
+and fill each transition with
+\[
+ [v_i,v_{i+1},a_{i+1}^0],\qquad
+ [v_i,a_{i+1}^0,a_i^H].
+\]
+This is a triangulated mapping cylinder over the walk, with its
+bottom identified to the appropriate base vertices and edges.
+The first ring projects to the walk, stationary chains projecting
+to \(v_i\). Above the first ring add ordinary annular mapping cylinders
+to a total depth of \(R+2\) rings: each new ring has fresh vertices,
+one may repeat the same chain construction over the previous ring,
+and each edge projects to a single vertex or edge of that ring.
+Cone off the last ring with a fresh apex. All new vertices of distinct
+attachments are disjoint. The resulting simplicial realization has
+fundamental group \(\Gamma\), since each attachment fills its prescribed
+relator.
+
+Take its 1-skeleton. Passing to the clique complex imposes no
+additional fundamental-group relation: triangles involving a cap
+apex are the intended final cone triangles; every other triangle
+projects under the mapping-cylinder retractions to a closed walk
+of length at most three in the triangle-free graph \(B\), hence is
+null-homotopic in the intended complex. Higher-dimensional simplices
+do not affect fundamental group. No new edge between base vertices
+was added. This proves the topological assertion.
+
+We now remove some edges for the purpose of comparing coefficients.
+First delete all apex-incident edges. A log coefficient of degree at
+most \(R\) supported on one such edge has connected support of at most
+\(R+1\) vertices by Lemma~\ref{support}, or vanishes. This support
+cannot meet \(B\) since the cap is farther than \(R\) from \(B\).
+It lies in one capped collar above the base, a disk with trivial loop
+image. Hence deleting cap edges changes only action-independent
+coefficients through \(R\).
+
+In each long stationary chain of the first ring cut a midpoint edge
+at distance at least \(4R\) from both ends. Partition the first-ring
+vertices into intervals between cuts. Delete every positive-layer edge
+whose endpoints' first-ring projections lie in different intervals.
+Such an edge projects to one of the chosen midpoint edges; this
+removes upper-layer bypasses too. Consider, before these cuts but
+after cap removal, a connected support \(W\) with at most \(R+1\)
+vertices containing one such edge \(e\) over the chain for \(v_i\).
+In \(W-v_i\) the component containing \(e\) cannot reach a chain
+transition: each projected step moves by at most one, and there are
+at most \(R\) steps. It cannot reach any other base vertex, because
+away from transitions its only possible base adjacency is to \(v_i\).
+The same component, together with \(v_i\) if present, thus projects
+constantly to \(v_i\), so has trivial loop image. If it is the whole
+support, its coefficient is action-independent. Otherwise the support
+splits at \(v_i\) and its full-support log coefficient vanishes by
+Lemma~\ref{support}. Deleting all the cut edges consequently changes
+only action-independent coefficients through rank \(R\).
+
+The remaining graph is \(B\) plus decorations attached along base
+edges. Indeed each interval contains exactly one ring transition,
+and all vertices projecting there have base adjacencies only to the
+two endpoints of that base edge. Each decoration, together with its
+shared base edge, has trivial loop image (it projects into that edge).
+Gauge its matchings to identity, consistently with the shared edge.
+For each proper assignment on \(B\), the number of decoration
+extensions is independent of the actual endpoint labels, since
+they are distinct and ordinary color permutations are symmetric.
+It is therefore a function only of \(q\), with independent
+multiplicative factors for interiors of distinct decorations.
+After normalization, these factors have constant term 1 at \(t=0\)
+and hence action-independent logs. Equivalently, the factorization is
+formal in (1): for edge subsets of a trivial decoration excluding the
+shared edge, if its endpoints are disconnected the normalized
+anti-count factorizes. If connected, its constraints imply the
+shared edge matching; the two base subsets differing by that edge
+cancel in inclusion--exclusion, since the rank and loop subgroup
+monomials are unchanged. Thus the cut graph's normalized polynomial
+is that of \(B\) times a \(q\)-only polynomial in \(t\).
+This completes the comparison.
+\end{proof}
+
+The coefficient comparisons can also be described on the simplex
+of orbit fractions: if \(x_O\) is the fraction of labels in the
+transitive \(\Gamma\)-set type \(O\), then
+\(y_H=\sum_O x_O |O^H|/|O|\).
+All coefficient polynomials are rational in the \(x_O\), and the
+normalized log is analytic in \(t\) uniformly over this compact
+simplex. Truncation after order \(s\) has remainder \(O(t^{s+1})\)
+and its variation between profiles \(x,x'\) is
+\(O(t^{s+1}\|x-x'\|_1)\).
+For the latter assertion, differentiate the convergent log expansion
+in the profile coordinates on a common sufficiently small disk
+around \(t=0\). Fixed finite \(J\) gives uniform derivative bounds.
+
+\section{Restricting the minimizing orbit types}
+Use the Klein group \(\Gamma=\{0,a,b,c=a+b\}\).
+Our base \(B\) will be a triangle-free cactus (with bridge paths)
+carrying voltage \(c\) on exactly one elementary four-cycle;
+all elementary \(a,b\) cycles have length at least five, and their
+numbers of length five are equal and positive, say \(M\) each.
+Each elementary cycle has prescribed voltage on one edge and
+identity on the rest. The base voltage map is onto \(\Gamma\).
+
+Apply Lemma~\ref{collar} with \(R=12\). For the resulting \(G\), the
+\(t^3\) coefficient of the normalized logarithm has variable part
+\(\Fix(c)/q\): the only possible nontrivial component at rank at most
+three is the single \(c\) four-cycle. On the face \(\Fix(c)=0\), the
+\(t^4\) coefficient has variable part
+\[
+ -M\bigl(\Fix(a)+\Fix(b)\bigr)/q .
+ \tag{2}
+\]
+Indeed nontrivial loop components of rank four arise from the
+elementary five-cycles, or from a component carrying only the
+\(c\)-cycle with an added edge, which has fixed fraction zero on
+this face. Log corrections at rank four depend only on the earlier
+\(c\)-fraction.
+
+Consider even \(q\). The transitive group actions are singleton
+trivial orbits, the three two-element types
+\(O_u=\Gamma/\langle u\rangle\), \(u=a,b,c\), and the regular
+four-element type. The labels fixed by \(c\) lie in singleton
+orbits and \(O_c\); their total number \(s\) is even. Replacing all
+of them by \(s/2\) orbits \(O_a\) improves the order-three coefficient
+by \(-s/q\). The remainder change is \(O((s/q)t^4)\) by the uniform
+Lipschitz estimate; the improvement in the log is strict for large
+\(q\) if \(s>0\). Then replacing any regular orbits by \(O_a\) preserves
+\(\Fix(c)=0\) and improves (2) by \(-Ms/q\), where \(s\) now counts
+the regular labels replaced; the remaining change is
+\(O((s/q)t^5)\). By Lemma~\ref{flat}, unrestricted minimizers for large
+even \(q\) therefore use only \(O_a,O_b\). Set \(r=f/q\), where \(f\)
+is the number of \(O_a\) labels. The feasible fractions are
+\(r=0,2/q,\ldots,1\). On this face
+\[
+ y_{\langle a\rangle}=r,\qquad
+ y_{\langle b\rangle}=1-r,\qquad y_{\langle c\rangle}=y_\Gamma=0.
+ \tag{3}
+\]
+
+\section{Engineering a cubic objective}
+\subsection{Base gadget}
+Take four pentagons of voltage \(a\), labeled \(A_1,\ldots,A_4\),
+and four of voltage \(b\), labeled \(B_1,\ldots,B_4\). Glue pairs
+at vertices only, with intersection edges
+\[
+ A_1B_1,\quad A_2B_1,\quad A_1B_2,\quad A_3B_2 .
+\]
+Use distinct vertices within each pentagon for its different gluing
+incidences. This intersection forest has one five-node path and three
+isolates. The resulting graph is a cactus; its only simple cycles
+are the eight pentagons. Its counts of vertex-disjoint pairs and
+triples, by class, are
+\[
+\begin{array}{c|rrr}
+\text{pairs}&AA&AB&BB\\\hline
+ &6&12&6
+\end{array}\qquad
+\begin{array}{c|rrrr}
+\text{triples}&AAA&AAB&ABB&BBB\\\hline
+ &4&14&13&4 .
+\end{array}
+\]
+For mixed triples, sum \(\binom{4-d}{2}\) over vertices on the
+opposite side: degrees on the \(B\)-side are \(2,2,0,0\), on
+the \(A\)-side \(2,1,1,0\).
+
+Under (3) every nonconstant component in (1) requires rank at least
+four. A connected component carrying both \(a,b\) loops contributes
+zero. Thus rank \(k\) has degree at most \(\lfloor k/4\rfloor\)
+as a polynomial in \(r\). At rank four, the potential linear term is
+\(-4r-4(1-r)=-4\). At rank eight, the contribution from the only
+potential degree-two terms (disjoint pairs of pentagons) is
+\[
+ 6r^2+12r(1-r)+6(1-r)^2=6.
+\]
+At rank twelve, the contributions from the only potential degree-three
+terms (disjoint triples) are
+\[
+ -4r^3-14r^2(1-r)-13r(1-r)^2-4(1-r)^3
+ =-4+r^3-r.
+\]
+Pass to the log. The coefficient of \(r^3t^{12}\) remains \(+1\):
+products in the log correction with three linear factors would require
+three rank-four factors, but their variable parts cancel; products with
+one quadratic and one linear factor would require ranks eight and four,
+whose respective quadratic and linear parts cancel. All coefficients
+through order eleven have degree at most two, and those of order
+less than eight have degree at most one.
+
+\subsection{Linear corrections}
+Let \(T=J-I\) on \(q\) labels, and write
+\[
+ \epsilon_d=(-1)^d,\qquad
+ A_d=\frac{(q-1)^d-\epsilon_d}{q},\qquad
+ T^d=A_dJ+\epsilon_dI .
+\]
+This also holds at \(d=0\). For a single cycle of length \(k+1\)
+with voltage \(a\) or \(b\), its proper count is
+\(qA_{k+1}+\epsilon_{k+1}\Fix(a)\) or its \(b\)-analogue.
+The first variable normalized log coefficient is
+\(\epsilon_{k+1}r\) or \(\epsilon_{k+1}(1-r)\) at order \(t^k\).
+Thus either linear sign can be added without affecting earlier
+orders. We use \(k\ge5\). Such helpers cannot introduce cubic
+terms through rank twelve, since the cube of their variable part
+begins at rank \(3k\ge15\).
+
+\subsection{Quadratic corrections}
+Let \(M_0\) be two pentagons sharing a root, of voltages \(a,b\).
+Put \(A=A_5\). Conditional on a root color of either type, the
+number of proper fillings is \(A(A-1)\), so \(P_0=qA(A-1)\)
+is exactly independent of \(r\).
+
+Mark a nonroot vertex on the \(a\)-pentagon, at distance \(s\) along
+one path from the root and distance \(5-s\) along the other, with
+the voltage on the latter path. Set
+\[
+ B_s=A_sA_{5-s},\qquad
+ H_s=\epsilon_s A_{5-s}+\epsilon_{5-s} A_s.
+\]
+For fixed marked color \(x\) and root color \(y\), the first pentagon
+contributes
+\[
+ (A_s+\epsilon_s\mathbf1_{y=x})
+ (A_{5-s}+\epsilon_{5-s}\mathbf1_{y=\tau_a x}).
+\]
+Summing over all \(y\) gives \(A-1\) for type \(O_a\), and \(A\)
+for type \(O_b\), because \(q B_s+H_s=A\).
+When \(y\) is restricted to type \(O_b\), the corresponding sums are
+\((q-f)B_s\) and \((q-f)B_s+H_s\), respectively. The other pentagon
+root count is \(A-1\) on \(O_b\) labels and \(A\) otherwise.
+Therefore the numbers of module fillings conditional on a marked
+color of the two types are
+\[
+ N_a=A(A-1)-(q-f)B_s,\qquad
+ N_b=A^2-(q-f)B_s-H_s,
+ \qquad D=N_a-N_b=-q B_s .
+ \tag{4}
+\]
+Marking the \(b\)-pentagon reverses the sign of \(D\).
+Take \(s=1\); the absolute leading order of \(D\) is \(q^4\),
+while \(P_0\sim q^9\).
+
+Take two copies, identify their marked vertices if \(d=0\), or
+join them by an ordinary path of length \(d\ge1\).
+With differences \(D,D'\), the count is
+\[
+ \begin{split}
+ P_{\rm pair}
+ &=A_dP_0^2+\epsilon_d\sum_x N_xN'_x\\
+ &=\frac{P_0^2(q-1)^d}{q}
+ \left(1+\frac{\epsilon_d q^2r(1-r)DD'}
+ {P_0^2(q-1)^d}\right).
+ \end{split}
+ \tag{5}
+\]
+Indeed \(N_a=P_0/q+(1-r)D\), \(N_b=P_0/q-rD\),
+so the sum of products is \(P_0^2/q+qr(1-r)DD'\).
+For either chosen sign, the first variable log coefficient of (5)
+is \(\pm r(1-r)\) at order \(t^{8+d}\). Its square begins no
+earlier than order sixteen, so all its variable coefficients through
+rank twelve have degree at most two. The helper adds equally many
+\(a,b\) pentagons.
+
+\subsection{Exact finite tuning}
+For disjoint unions, normalized logs add. Starting with the base
+gadget, process ranks \(k=5,\ldots,12\) in order. If needed, take
+enough identical copies of the current union to clear denominators
+of its rank-\(k\) coefficients in \(r\); this preserves all earlier
+cancellations. For \(8\le k<12\) use paired helpers of \(d=k-8\)
+with either sign to cancel the quadratic term. Use linear helpers
+of length \(k+1\) to cancel the linear term. Below rank eight only
+linear helpers are needed. At rank twelve the cubic coefficient
+\(C\) is a positive integer: it arose as \(+1\) in the base and is
+only scaled by duplication, never changed by corrections. Cancel
+the quadratic coefficient as before, but adjust the linear
+coefficient to \(-C\). This finite procedure leaves the variable
+log expansion
+\[
+  Ct^{12}(r^3-r)+O(t^{13}).
+ \tag{6}
+\]
+The sole \(c\)-voltage four-cycle is now added separately; its count
+on (3) is independent of \(r\). Join the disconnected components using
+ordinary internally disjoint bridge paths of length at least thirteen.
+Lemma~\ref{support} shows that all action-dependent log coefficients
+through rank twelve are unchanged by this connection: a support of
+rank at most twelve cannot reach two original components, and a
+support reaching one component and only a tree fragment beyond it
+has a loop-trivial articulation side. The graph \(B\) so constructed
+has exactly the elementary cycle properties required for the orbit
+type restriction. Its voltage map is onto. Complete its clique
+fundamental group using Lemma~\ref{collar}.
+
+\subsection{An explicit choice of counts}\label{explicit}
+The preceding proof is independent of any computation. For
+reproduction, one may choose adjacent articulation vertices in
+each interior pentagon of the five-pentagon chain. An exact
+conditional-count recursion gives a particularly small tuning.
+Initialize \(v=(A-1,A)\). When appending a pentagon of class
+\(u\in\{a,b\}\) along adjacent marks, replace, for \(i=a,b\),
+\[
+ v_i \longmapsto
+ A_1A_4 \,[f v_a+(q-f)v_b]
+ +(\epsilon_1 A_4+\epsilon_4A_1-\mathbf1_{i=u})v_i .
+\]
+This follows by the same two-path matrix product as (4).
+Append classes \(b,a,b,a\) in succession, sum the final vector
+weighted by \(f,q-f\), and multiply by the isolated single-cycle
+counts of classes \(a,b,b\). The base has 36 vertices. Expanding
+the normalized log by the finite Taylor sum
+\(\sum_{k=1}^{12}(-1)^{k+1}(Z-1)^k/k\) gives its variable part
+\[
+ -3r(1-r)t^9-35r(1-r)t^{10}-223r(1-r)t^{11}
+ +[r^3-r-1024r(1-r)]t^{12}.
+\]
+Using opposite marked types in the paired helpers (5), add
+three helpers of length \(d=1\), four of \(d=2\), six of \(d=3\),
+and eleven of \(d=4\). Their signs alternate \(+,-,+,-\).
+Exact expansion of (5) cancels the displayed quadratic
+terms through rank twelve, leaving (6) with \(C=1\).
+All coefficients can be reproduced by polynomial multiplication
+in \(q,r\), substituting \(f=qr\), normalizing by the appropriate
+power of \(q\), and retaining powers \(q^{-j}\), \(j\le12\).
+The common denominator \(27720=\operatorname{lcm}(1,\ldots,12)\)
+suffices for the truncated log.
+The optional accompanying exact scripts verify these coefficients
+and separately check (4)--(5) against direct finite-label matrix
+sums in 28,160 profiles. These checks support, rather than replace,
+the general proof above.
+
+\section{Irrational minimum and nonquasipolynomiality}
+By the collar lemma and the construction, after evaluating over
+the two-type actions the log coefficients of ranks one through
+eleven are rational constants and rank twelve is a rational
+constant plus \(C(r^3-r)\). Exponentiation preserves the first
+variable coefficient and the uniform error bound, so for this
+action
+\[
+ Z_G=1+\sum_{j=1}^{11}b_jt^j+
+ [b_{12}+C(r^3-r)]t^{12}+O(t^{13}),
+\]
+uniformly for \(0\le r\le1\), with all \(b_j\in\mathbb Q\).
+The function \(r^3-r\) has unique minimum at \(1/\sqrt3\) on
+that interval, equal to \(-2/(3\sqrt3)\). Along even \(q\), the
+feasible fractions are \(2j/q\), and the nearest such fractions
+approach the minimizer. Uniformity of the expansion and the
+orbit-restriction proof show that the \emph{unrestricted} ordinary
+minimum obeys Theorem~\ref{main}'s asymptotic formula.
+
+Suppose now that an eventual quasipolynomial of period \(d\) existed.
+Along positive multiples of \(2d\) the values would be given
+eventually by a single polynomial \(p(q)\). Its coefficients must
+be rational, since the integer values of \(p\) at sufficiently
+many distinct positive integer arguments yield a rational polynomial
+by interpolation. The asymptotic expansion forces degree \(n\)
+and leading coefficient \(1\), and recursively the coefficients
+of \(q^{n-j}\) through \(j=12\) must equal those displayed in
+Theorem~\ref{main}; \(n>12\) by construction. The last coefficient
+is irrational, contradiction. This proves Theorem~\ref{main}.
+
+\section{Scope and limitations}
+The theorem concerns the standard ordinary minimum over all covers.
+It does not contradict eventual polynomiality of specific classes,
+such as bipartite graphs, and establishes no minimal counterexample
+size. The construction uses a standard finite-group Hamming stability
+argument and elementary formal-log factorization; the new combination
+is application to DP minimizers with a topology-preserving
+coefficient construction, followed by irrational orbit optimization.
+It provides an obstruction stronger than parity or other finite
+periodic dependence. It does not claim a general classification
+of the asymptotics of all DP color functions.
+The paper is a research manuscript for independent mathematical
+review; internal proof audits and exact checks do not constitute
+external refereeing or priority certification.
+
+\begin{thebibliography}{9}
+\bibitem{KM}
+H. Kaul and J. A. Mudrock,
+On the chromatic polynomial and counting DP-colorings of graphs,
+\emph{Advances in Applied Mathematics} 123 (2021), 102131.
+\href{https://arxiv.org/abs/1904.07697}{arXiv:1904.07697}.
+\bibitem{KMSU}
+H. Kaul, J. A. Mudrock, G. Sharma and A. Ullyot,
+The DP color function of bipartite graphs,
+August 4, 2026, Question~2.
+\href{https://arxiv.org/abs/2608.02335}{arXiv:2608.02335}.
+\bibitem{GR}
+L. Glebsky and L. M. Rivera,
+Almost solutions of equations in permutations,
+\emph{Taiwanese Journal of Mathematics} 13 (2009), 493--500.
+\href{https://arxiv.org/abs/0709.1134}{arXiv:0709.1134}.
+\end{thebibliography}
+\end{document}
