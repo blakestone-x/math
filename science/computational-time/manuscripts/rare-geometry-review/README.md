@@ -1,0 +1,3 @@
+# Universal leading waves and non-universal rare geometry
+
+Review manuscript pinned to 4356. [Five-page PDF](branching-rare-geometry-review.pdf), [LaTeX source](branching-rare-geometry-review.tex), and [editable Markdown overview](branching-rare-geometry-review.md). The overview consolidates exact stationary ordinary and rare laws and their equal leading contribution to speed, with version-pinned complete proofs and explicit scope. This is a review draft, not a submitted paper, external peer review, or a proof of the fine stationary-speed correction.
