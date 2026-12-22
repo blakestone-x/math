@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\title{Normalized Hypergraph Chromatic Monotonicity at the Minimum-Edge Threshold: Zhang--Dong Problem 8}
+\author{Blake Stone\\\small Internal research review draft}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the normalized chromatic polynomial of every nonempty hypergraph on \(n\) vertices with minimum edge size \(h\ge2\) is strictly increasing on the real interval \([n-h+1,\infty)\). This answers Zhang--Dong Problem 8 affirmatively and strengthens the dichromatic monotonicity conjecture to the directed-girth threshold. The earlier TrureTuring formal resolution for the threshold \(n-1\) supplies the marked-singleton transfer identity and its positivity estimate. We show that only transfers splitting a block of size at least \(h\) can cross the valid-coloring boundary; the stronger local threshold for each such transfer is already available in that estimate, even when other partition weights are signed. Thus the new contribution is the minimum-edge threshold and its application to all hypergraphs.
+\end{abstract}
+\section{Statements and source attribution}
+Let \(H=(V,E)\) be a finite hypergraph with \(n=|V|\), all edges of size at least two. A proper coloring assigns colors to vertices with no monochromatic edge. Its chromatic polynomial \(P_H(x)\) counts proper colorings at positive integers \(x\). A partition of \(V\) is valid if each block contains no edge. If \(E=\varnothing\), then \(P_H(x)=x^n\) and the normalized function is constant for \(x>0\).
+
+\begin{theorem}\label{main}
+Suppose \(E\ne\varnothing\) and \(h=\min_{e\in E}|e|\). Then for every real \(x\ge n-h+1\),
+\[
+ \frac{d}{dx}\left(\frac{P_H(x)}{x^n}\right)>0.
+\]
+In particular the normalized polynomial is strictly increasing on \([n-h+1,\infty)\).
+\end{theorem}
+Since any digraph with a directed cycle and without loops has cycle hypergraph consisting of its directed-cycle vertex sets, its acyclic-coloring polynomial is \(P_H\) with \(h\) equal to the length of a shortest directed cycle. The theorem applies also to digons, with \(h=2\). Acyclic digraphs have constant normalized polynomial one, and a loop forces zero proper colorings.
+
+\begin{theorem}\label{cor}
+Zhang and Dong's Problem 8 \cite{ZD} has an affirmative answer: for any hypergraph of order \(n\), the normalized step inequality
+\[
+ \frac{P_H(\lambda)}{\lambda^n}\ge
+ \frac{P_H(\lambda-1)}{(\lambda-1)^n}
+\]
+holds for every real \(\lambda\ge n\) for which the denominators are positive. For nonempty \(H\) it in fact holds strictly for all real \(\lambda\ge n-h+2\).
+\end{theorem}
+The ordinary \(h=2\) monotonicity for all real \(x\ge n-1\), including the dichromatic conjecture of Crew et al. \cite{Crew}, already has a public TrureTuring proof and Lean implementation \cite{TT}. Their mathematical derivation gives a stronger stochastic order on the full partition lattice in that range. It also immediately applies to all hypergraphs at \(n-1\), so the original Zhang--Dong step inequality is a consequence of that prior result. We do not claim priority for those assertions. The new assertion here is the threshold improvement to \(n-h+1\) for the hereditary block constraint, where the full partition weights need not even be nonnegative.
+
+\section{The marked-singleton transfer identity}
+For self-containedness we give the algebraic transfer formula and estimate from the primary public derivation \cite{TT}, preserving attribution. For a real \(x\), write \(\fall{x}{k}=x(x-1)\cdots(x-k+1)\), with \(\fall{x}{0}=1\). The standard partition expansion is
+\[
+ P_H(x)=\sum_{\pi\ {\rm valid}}\fall{x}{|\pi|},
+\]
+by choosing distinct colors for the blocks at positive integers, then polynomial identity.
+
+For a partition \(\pi\) of \(V\), mark its blocks using independent commuting variables \(t_B\), one for each nonempty subset \(B\) of \(V\), and write \(t_\pi=\prod_{B\in\pi}t_B\). Use commuting variables \(y_v\), \(v\in V\), with \(y_v^2=0\), and \(y_B=\prod_{v\in B}y_v\). This nilpotent algebra makes every series below finite. Define
+\[
+ A(z)=1+\sum_{\varnothing\ne B\subseteq V}t_B y_B z^{|B|},
+ \qquad S=\sum_{v\in V}t_{\{v\}}y_v.
+\]
+For real \(x\), the binomial expansion gives
+\[
+ [y_V]A(1)^x=\sum_{\pi}\fall{x}{|\pi|}t_\pi .
+\]
+Write \(A'(z)\) for differentiation in \(z\) and \(J(z)=SA(z)-A'(z)\). For each \(B\) of size \(r\ge2\), the \(y_B\) contribution to \(J(z)\) equals
+\[
+ y_Bz^{r-1}\sum_{v\in B}
+ \big(t_{\{v\}}t_{B\setminus\{v\}}-t_B\big).
+\]
+The size-one terms cancel. Since \((\log A(z))'=S-J(z)/A(z)\), integrating in \(z\) from zero to one gives \(\log A(1)=S-\int_0^1J(u)/A(u)\,du\). Also \( [y_V]A(1)^{x-1}A'(1)=(n/x)[y_V]A(1)^x\), by homogeneity in \(z\). These yield, for \(x>0\),
+\[
+ \frac{d}{dx}\left(x^{-n}[y_V]A(1)^x\right)
+ =x^{-n}[y_V]\left(
+ A(1)^{x-1}J(1)-A(1)^x\int_0^1\frac{J(u)}{A(u)}\,du\right).
+\tag{1}
+\]
+For a block \(B\) of size \(r\ge2\), a marked vertex \(v\in B\), and a partition of its complement into \(k\) blocks of sizes \(b_1,\ldots,b_k\), equation (1) has the marker difference for splitting \(v\) from \(B\), times \(x^{-n}W_x(r;b_1,\dots,b_k)\), where
+\begin{align*}
+ W_x(r;b_1,\dots,b_k)
+ &=\fall{x-1}{k}-\int_0^1u^{r-1}C_x(u)\,du,\\
+ C_x(u)&=\sum_{I\subseteq[k]}(-1)^{|I|}|I|!\fall{x}{k-|I|}
+                u^{\sum_{i\in I} b_i}.
+\end{align*}
+Indeed the first coefficient is the complement count in \(A(1)^{x-1}\). For the second, expand \(A(u)^{-1}\) as the finite geometric series in \(A(u)-1\): picking \(I\) among the specified complement blocks contributes \((-1)^{|I|}|I|!\) times the indicated power of \(u\), and the rest have \(\fall{x}{k-|I|}\) choices in \(A(1)^x\). If \(r=2\), marking either vertex yields the same singleton split, but both transfers are included, precisely as in the \(J(z)\) expansion; no factor is lost.
+
+\begin{lemma}\label{weight}
+Let \(r\ge2\), \(b_i\ge1\), and \(n=r+\sum_i b_i\). If \(x\ge n-r+1\), then
+\[
+ W_x(r;b_1,\dots,b_k)\ge\frac{\fall{x-1}{k}}{x+1}>0 .
+\]
+\end{lemma}
+\begin{proof}
+Set \(d=x-k\). Since \(k\le\sum_i b_i=n-r\), the hypothesis gives \(d\ge1\) and \(\fall{x-1}{k}>0\). The beta density \(d(1-v)^{d-1}\) on \([0,1]\) has moment
+\(\int_0^1v^j d(1-v)^{d-1}dv=j!/[(d+1)\cdots(d+j)]\),
+including moment \(1\) at \(j=0\). Dividing the finite sum for \(C_x\) by \(\fall{x}{k}\), the moment formula gives
+\[
+ \frac{C_x(u)}{\fall{x}{k}}=
+ d\int_0^1(1-v)^{d-1}\prod_{i=1}^{k}(1-vu^{b_i})\,dv.
+\]
+Using \(\fall{x}{k}/\fall{x-1}{k}=x/d\) and changing variable \(w=uv\), the subtracted term in \(W_x\), divided by \(\fall{x-1}{k}\), becomes
+\[
+ x\int_0^1\int_w^1u^{r-2}(1-w/u)^{d-1}
+       \prod_{i=1}^{k}(1-wu^{b_i-1})\,du\,dw.
+\tag{2}
+\]
+Endpoint conventions may be assigned by limits; the integrand is nonnegative, bounded by the estimate below on the open triangle, and boundaries have measure zero.
+
+For each \(i\) let \(s_i=b_i-1\). The \(s_i\) numbers equal to \(w/u\) and the one number \(wu^{s_i}\) have geometric mean \(w\) and lie in \([0,1]\). Their arithmetic mean is at least \(w\), so the arithmetic mean of their complements is at most \(1-w\). The arithmetic--geometric mean inequality for those complements yields
+\[
+ (1-w/u)^{s_i}(1-wu^{s_i})\le (1-w)^{s_i+1}.
+\]
+The remaining exponent \(d-1-\sum_i s_i=x-1-(n-r)\) is nonnegative by hypothesis. Using \(1-w/u\le1-w\), the integrand of (2), apart from \(u^{r-2}\), is at most \((1-w)^{d-1+k}=(1-w)^{x-1}\). Finally \(u^{r-2}\le1\), as \(r\ge2\). Therefore (2) is bounded above by
+\[
+ x\int_0^1(1-w)^{x-1}(1-w)\,dw=\frac{x}{x+1}.
+\]
+Subtract from one to obtain the claimed lower bound. The argument also covers \(k=0\) using empty products and sums.
+\end{proof}
+
+\section{The new minimum-edge threshold}
+\begin{proof}[Proof of Theorem \ref{main}]
+Apply to the marker-polynomial identity (1) the linear functional that sends \(t_\pi\) to one if the partition is valid and to zero otherwise. The left side becomes the derivative of \(P_H(x)/x^n\). For each marked-singleton split, its marker difference is sent to
+\[
+ \boldsymbol{1}_{\{\text{fine partition valid}\}}-
+ \boldsymbol{1}_{\{\text{coarse partition valid}\}}.
+\]
+Splitting a block preserves validity whenever the coarse partition is valid, so this difference is either zero or one. Crucially, when it is one, the coarse partition must be invalid because the \emph{split block itself} contains an edge: every other block is unchanged and is valid in the fine partition. Its size \(r\) therefore satisfies \(r\ge h\). Consequently \(x\ge n-h+1\) implies \(x\ge n-r+1\) for every contributing transfer. Lemma \ref{weight} makes each such transfer strictly positive. Transfers with zero difference cancel identically, regardless of their signs.
+
+At least one boundary split exists: take a minimum edge \(e\) of size \(h\), form the coarse partition having \(e\) as one block and singleton blocks elsewhere, and split off one vertex of \(e\). The other piece has size \(h-1\), too small to contain any edge, and all singleton blocks are valid. Thus its marker difference is one. The derivative is a finite sum of nonnegative terms with at least one strictly positive term. This proves the assertion for every real \(x\ge n-h+1\ge1\). There is no need for signs or probabilistic interpretation of individual partition weights at \(x<n-1\); the identity and cancellation are algebraic over the reals.
+\end{proof}
+Theorem \ref{cor} follows by integrating this derivative over \([\lambda-1,\lambda]\) for nonempty hypergraphs, and by the constant normalized function for edgeless hypergraphs. For the original statement \(h\ge2\) ensures \(n-h+2\le n\).
+
+\paragraph{Scope.}
+The transfer identity and the beta-moment/AM--GM estimate are due to the TrureTuring public proof \cite{TT}; the local block-size inequality is retained rather than replaced by a global \(n-1\) bound. This yields the new boundary-dependent theorem. A targeted primary-literature and proof-repository search on December 22, 2026 found the exact earlier \(n-1\) theorem and its marked-singleton argument, but no explicit matching \(n-h+1\) hypergraph threshold statement. Priority for the threshold extension remains provisional. We do not claim that \(n-h+1\) is optimal.
+
+\begin{thebibliography}{9}
+\bibitem{ZD} R. Zhang and F. Dong, Problems on chromatic polynomials of hypergraphs, \emph{Electronic Journal of Graph Theory and Applications} \textbf{8} (2020), 241--246, \href{https://doi.org/10.5614/ejgta.2020.8.2.4}{DOI: 10.5614/ejgta.2020.8.2.4}, Problem 8.
+\bibitem{Crew} L. Crew, B. Keller, K. Kuehr, S. Y. Lin, M. I. Monroy Rodríguez and T. Williams, Properties of the dichromatic polynomial, \href{https://arxiv.org/abs/2611.13273}{arXiv:2611.13273v1}, Conjecture 2.
+\bibitem{TT} The Omega Institute, TrureTuring, Crew et al., Conjecture 2, \href{https://the-omega-institute.github.io/trureturing-mdbook/Problems/crew-et-al-2026-dichromatic-monotonicity.html}{formal theorem page}, version dated November 20, 2026; \href{https://github.com/the-omega-institute/trureturing/issues/31546}{public issue 31546}, November 19, 2026 derivation of the marked-singleton transfer formula and beta-moment estimate.
+\end{thebibliography}
+\end{document}
+
