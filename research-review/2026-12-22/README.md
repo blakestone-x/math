@@ -6,6 +6,12 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**Point-count assertion corrected:** [Immovable crossing-free partitions with singleton parts](../../Crossing-Free-Partitions/singleton-six-plates-and-point-count-correction-1935/README.md), giving k+12<2k points in R³ for k≥13, contrary to the asserted necessity of at least two points per part. Separate five-donor singleton lower bound expands the exact unrestricted range. No fixed-radial claim.
+
+**Two complete low-dimensional sphere graph classifications:** [Rational fixed-distance connectivity in dimensions four and five](../../Rational-Sphere-Graphs/dimensions-four-five-complete-connectivity-1934/README.md). Connected exactly when v₂(q)=0 in dimension four and v₂(q)≤1 in dimension five, proving both missing converses of Yang–Lei–Dai. Two independent five-dimensional bridge proofs; independent cold audits.
+
+**Exact pushed and pulled speed selection:** [Fixed-population general rank-dependent BBM nonlinear wave-speed theorem](../../science/computational-time/manuscripts/General-Rank-BBM-Exact-Pushed-Speed-1934/README.md). For positive tip rate and atomic or specified sublinear killing laws, the microscopic selected speed converges to the exact minimum deterministic traveling-wave speed, including pushed cases. No stationary-profile or growing-population claim.
+
 **Smallest graphic counterexample:** [Fractional-plus-one conjecture, exact minimum 11 labels for every graphic regime](../../Matroid-Intersection/minimum-graphic-counterexample-1925/README.md), including parallel edges. [Binary-matroid strict fractional minimum](../../Matroid-Intersection/minimum-binary-strict-fractional-1922/README.md) additionally extends the 11-label minimum to all binary pairs when the fractional cover number is below two.
 
 **Sharp high-dimensional geometry:** [Consolidated point-count theorem](../../Crossing-Free-Partitions/optimal-point-counts-high-dimensions-1927/README.md), exact high-dimensional minima for k=4/5/6, exact no-singleton minimum for all k≥6 in dimensions≥3, and further unrestricted and balanced optima. No minimum ambient dimension claim.

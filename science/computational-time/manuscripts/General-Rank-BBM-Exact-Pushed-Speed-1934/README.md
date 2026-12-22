@@ -1,0 +1,8 @@
+# Exact nonlinear wave-speed selection for pushed rank-dependent branching Brownian motion
+
+For the fixed-population donor-scaled rank BBM of [Groisman–Soprano-Loto (2021)](https://arxiv.org/abs/2008.09460v2), under bounded grid-compatible birth rates, positive continuous tip rate, and a killing law with positive zero atom or specified sublinear lower-power and continuous-edge conditions, the selected speed converges exactly to the minimal deterministic CDF-wave speed. In particular genuinely pushed fronts are covered, not only the linear-tip/KPP regime. The proof uses a scalar shooting characterization and a finite-time exponential quantile envelope with independent block upper/lower comparisons. It does not interchange the limits in time and population.
+
+- [Proof manuscript (PDF)](General-Rank-BBM-Exact-Pushed-Speed-Selection-Review-1934.pdf) · [LaTeX](General-Rank-BBM-Exact-Pushed-Speed-Selection-Review-1934.tex)
+- [Detailed proof](groisman-soprano-loto-exact-pushed-speed-wave-envelope-1934.md) · [Independent cold audit](groisman-soprano-loto-exact-pushed-speed-wave-envelope-cold-audit-move-1934.md)
+
+Companion manuscripts: [hydrodynamic limit](../General-Rank-BBM-Hydrodynamic-Limit-1903/README.md), [uniform minimum convergence](../General-Rank-BBM-Free-Boundary-Minimum-1919/README.md), and [KPP speed / pushed lower](../General-Rank-BBM-KPP-Speed-Pushed-Obstruction-1930/README.md). Scope excludes general positive population growth, arbitrary killing without edge-cleanup conditions, stationary profile convergence, and finite-N corrections. Internal independent audit passed; external review and priority remain provisional.
