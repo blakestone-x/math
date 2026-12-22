@@ -1,0 +1,7 @@
+# Exact components and graph metrics for nonstandard positive-definite rational quadratic forms
+
+[Five-dimensional forms 1⊕N_D](quaternion-complement-five.md), for every positive-definite rational quaternion norm N_D: complete local same-component criterion (including common path parity coupled across ramified primes), exact connectedness versus infinitely many components, and sharp dichotomy between finite and infinite diameter per component. The proof uses finite-field norm Cayley graphs, dyadic and odd local scalar transitions, Hasse–Minkowski and simultaneous real/p-adic weak approximation. It is not a classification of every five-dimensional quadratic form.
+
+[Every positive-definite rational quadratic form of dimension n≥6 representing 1](arbitrary-dimension-six-plus.md): the fixed rational distance graph is connected, with exact diameter depending only on θ=arccos(1−q/2). It is ceil(π/θ) in the acute/right-angle case, and max(3,ceil((π/(π−θ)+1)/2)) for obtuse θ. In dimension ≥5 edges always exist. Meyer universality on the rank≥4 positive-definite perpendicular form removes any dependence on quaternion arithmetic in the higher-dimensional result.
+
+These extend the [original rational unit-sphere theorem](../complete-metric-review-4471/review.pdf) well beyond the sum of squares form. Both passed independent cold reconstruction, with primary Yang–Lei–Dai Lemma 6.1 credited for Meyer-based universality. Novelty provisional, external review pending.
