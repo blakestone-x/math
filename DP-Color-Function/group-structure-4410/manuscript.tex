@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\DPcount}{P_{\mathrm{DP}}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\title{Fundamental groups, permutation stability, and eventual DP color functions}
+\author{}
+\date{December 22, 2026 --- internal review draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+We connect the ordinary minimum DP color function of a finite graph to finite permutation actions of the fundamental group of its clique complex. If this group is permutation-stable, every sufficiently large minimizing full cover is triangle-flat. A broken-circuit condition then gives an explicit polynomial lower bound, with equality exactly when eligible essential cycles have fixed-point-free holonomy. For a finite fundamental group, an exact replacement argument yields an eventual quasipolynomial whose least period is the gcd of the sizes of the transitive actions invisible to these cycles. The broken-circuit condition holds for every finite poset comparability graph, in particular for 1-skeleta of barycentric subdivisions in arbitrary dimension. In the free and finitely generated free abelian cases the polynomial lower bound is attained at every sufficiently large integer. These are sufficient structural criteria, not a general eventual-quasipolynomial claim.
+\end{abstract}
+
+\section{Introduction}
+Correspondence coloring, introduced by Dvo\v{r}\'ak and Postle, replaces equality of colors across an edge by a matching between its two fibers \cite{DP}. Kaul and Mudrock introduced the ordinary minimum DP color function and asked whether it always agrees with a polynomial for all sufficiently large color counts \cite[Question 7]{KM}. The question was restated in \cite[Question 2]{KMSU}, which proves the eventual-polynomial property for bipartite graphs, with a Tutte-polynomial specialization. Exact expressions for some other classes appear in \cite{theta}. Here we provide a structural connection between eventual DP behavior and topological and group-theoretic invariants of the underlying graph. In particular we characterize the least eventual period under an even broken-circuit condition and finite fundamental group. Positive results for free and free abelian fundamental groups follow from the same method.
+
+Throughout $G=(V,E)$ is a finite connected simple graph with $n=|V|$ and $M=|E|$, and $X$ is its clique complex. Write $\Gamma=\pi_1(X)$ for its fundamental group with a fixed base vertex. A full $q$-fold cover has fibers of size $q$ and a perfect matching for each edge. Label each fiber by $[q]$; the matching of an oriented edge is a permutation, and reversal uses its inverse. A transversal chooses one label per vertex, and is proper when no chosen pair belongs to an edge matching. We minimize the number of proper transversals over covers to define $\DPcount(G,q)$. It suffices to minimize over full covers: completing partial matchings can only decrease the count. Tree gauges (relabelings of fibers) make every matching on a fixed spanning tree the identity. A cover is \emph{triangle-flat} if the permutation product around every triangle is the identity. After tree gauge this is equivalent to the edge permutations defining an action of $\Gamma$ on $[q]$: non-tree edges generate the fundamental group of the graph, triangle boundary words impose the relators of its clique complex.
+
+\section{Permutation stability forces optimal flatness}
+A finitely presented group is permutation-stable (or P-stable) if any sequence of permutation assignments to its generators for which all normalized Hamming relator defects tend to zero can be changed, in normalized Hamming distance tending to zero, to exact representations on the same finite sets. The definition is independent of the finite presentation \cite[Definition 3.2 and following observation]{AP}; see also \cite[Definitions 1.3--1.5 and Proposition 1.7]{BM} and \cite{BLT}. The same-degree requirement is essential here; a flexible stability theorem allowing a larger label set would not suffice. Finite groups are P-stable by Glebsky and Rivera \cite{GR}; free groups trivially have this property; finitely generated abelian groups have it by Arzhantseva and P\u aunescu \cite{AP} (also polynomial stability in \cite[Theorem 1.16]{BM}). We use only this established stability theorem, not any linear quantitative estimate.
+
+\begin{theorem}\label{flat}
+If $\Gamma$ is P-stable, every minimizing full $q$-fold cover of $G$ is triangle-flat for all sufficiently large integers $q$.
+\end{theorem}
+\begin{proof}
+For $A\subset E$ let $c(A)$ be the number of connected components of the spanning subgraph $(V,A)$ and $\rho(A)=n-c(A)$. Let $N(A)$ denote the number of transversals matched on every edge of $A$. Inclusion--exclusion gives the proper transversal count
+\[
+P(G,H)=\sum_{A\subset E}(-1)^{|A|}N(A).
+\]
+For forests $N(A)=q^{c(A)}$ (choose one label at each root and propagate). In general $N(A)\le q^{c(A)}$ by the same propagation bound along a spanning forest. Define $\Delta$ to be the sum, over triangles, of the number of nonfixed labels of the triangle holonomy. Rank-two cyclic edge sets are precisely the three edges of a triangle (with all other vertices isolated). Relative to the canonical cover, their inclusion--exclusion difference is \emph{positive}, exactly $\Delta q^{n-3}$. All forests contribute identically, and the total of other cyclic differences is bounded in absolute value by $2^M q^{n-3}$, since their rank is at least three. Therefore any minimizing cover has $\Delta\le 2^M$, uniformly in $q$. If no triangles exist, flatness is automatic.
+
+Suppose along some sequence $q\to\infty$ a minimizing cover has $\Delta>0$. Gauge tree matches to the identity. The finite presentation with generators for non-tree edges and relators for triangles has total normalized defects bounded by $2^M/q\to0$. P-stability gives a corrected assignment on the same $[q]$ defining a triangle-flat cover, with total unnormalized edge Hamming distance $D=o(q)$.
+
+For a fixed edge set $A$, changing an oriented edge matching at $d$ tail labels creates or destroys at most $d q^{c(A)-1}$ matched transversals each: the tail label determines its connected component by spanning-tree propagation, and other components have at most $q$ choices for each root. A union bound over changed edges therefore gives $|N_{\rm new}(A)-N_{\rm old}(A)|\le 2Dq^{c(A)-1}$. Forest counts do not change. Triangle correction reduces the proper count by $\Delta q^{n-3}$. The sum of all remaining cyclic differences is $O_G(Dq^{n-4})=o(q^{n-3})$. Since $\Delta\ge1$, the corrected cover has strictly fewer proper transversals for large $q$, contradicting minimality. This excludes all unbounded sequences of nonflat minimizers.
+\end{proof}
+
+\section{A restricted broken-circuit polynomial}
+
+Fix a total edge order. For a simple cycle $C$, put $B_C=C\setminus\{\max C\}$ (edge sets understood). Call $C$ \emph{null} if its loop is contractible in $X$, and \emph{essential} otherwise. A forest $A$ is \emph{admissible} if it contains no $B_C$ from a null cycle. An essential $C$ is \emph{eligible} if $B_C$ is admissible. Let $\mathcal E$ be the set of eligible even cycles. Define the polynomial
+\[
+B_G(q)=\sum_{\substack{A\subset E\\ A\ {\rm admissible\ forest}}}
+(-1)^{|A|}q^{n-|A|}.
+\]
+
+We call the edge order \emph{even-reducing} if for each eligible odd cycle $C$ there is a cycle $C'\in\mathcal E$ with $B_{C'}\subset B_C$ such that in every triangle-flat cover any transversal wholly matched on $C$ is wholly matched on $C'$. If there are no eligible odd cycles, this condition holds trivially.
+
+\begin{lemma}\label{visibility}
+For any edge order, in a triangle-flat cover, some essential simple cycle has a fixed label if and only if some eligible essential cycle has one. Under an even-reducing order this is also equivalent to a cycle in $\mathcal E$ having a fixed label. Consequently invisibility of a group action is independent of the particular even-reducing edge order.
+\end{lemma}
+\begin{proof}
+Suppose an essential simple cycle $C$ has a matched transversal on its vertices. If $B_C$ is inadmissible, it contains the broken circuit $B_N$ of a null cycle $N$. This is a connected path, hence a contiguous subpath of $B_C$, and is proper: equality of the paths would force $C=N$ in a simple graph. Replace this subpath in $C$ by the missing edge of $N$, which is matched by flatness. The complement in $C$ has length at least two, so this makes a shorter simple cycle with the same loop class up to conjugacy or reversal (the null loop $N$ gives the homotopy). The new cycle is essential and matched. Repeat until its broken circuit is admissible. This proves the first equivalence. The even-reducing implication gives the second.
+\end{proof}
+
+\begin{theorem}\label{nbc}
+Assume an even-reducing edge order. For any triangle-flat full cover $H$ and integer $q\ge 2M$,
+\[
+P(G,H)\ge B_G(q).
+\]
+Equality holds exactly when each cycle in $\mathcal E$ has fixed-point-free holonomy in $H$.
+\end{theorem}
+\begin{proof}
+The edgeless case is immediate. For a transversal $T$ let $G_T$ be the spanning conflict graph with edges precisely the matched pairs. Whitney's broken-circuit cancellation \cite{Whitney}, at color parameter one, gives
+\[
+{\bf1}_{E(G_T)=\varnothing}=
+\sum_{\substack{A\subset E(G_T)\\ A\ {\rm contains\ no\ broken\ circuit\ of}\ G_T}}
+(-1)^{|A|}.
+\]
+Indeed, among all potentially bad edge sets choose the smallest edge $e$ which is largest in a cycle of $G_T$ whose broken circuit is contained in the set; toggle $e$. The selected edge remains the same because its broken circuit and all earlier tests use smaller edges. Surviving edge sets are forests. In a flat cover, a null cycle is wholly matched whenever its broken circuit is, because its holonomy is the identity. Thus surviving forests are admissible. The even-reducing condition permits ignoring odd eligible cycles: any matching odd broken-circuit obstruction implies a matching even one contained in the same forest.
+
+Summing over transversals, each admissible forest would contribute $(-1)^{|A|}q^{n-|A|}$ before exclusion of matched eligible even cycles. Thus the difference from $B_G$ is a sum over bad pairs $(A,T)$ with an admissible forest and a wholly matched eligible even $C$ with $B_C\subset A$, of sign $(-1)^{|A|+1}$. Order the eligible even cycles arbitrarily and assign each bad pair to its earliest such cycle. For a fixed $C$ of length $\ell$, let $a_C$ be the number of anti-colorings of $C$ on which no earlier eligible even $C'$ with $B_{C'}\subset B_C$ is wholly matched. Such earlier tests depend only on labels on $C$ because each broken circuit spans its cycle vertices. The base forest $B_C$ contributes exactly $+a_Cq^{n-\ell}$ assigned pairs, since $\ell$ is even. An extension forest with $\ell-1+s$ edges assigned to $C$ restricts to one of these choices and has at most $a_Cq^{n-\ell-s}$ completions by propagation; there are at most $\binom{M}{s}$ extension edge sets. Hence the signed difference assigned to $C$ is at least
+\[
+a_C q^{n-\ell}\big[2-(1+1/q)^M\big].
+\]
+The bracket is strictly positive for $q\ge2M$. Summing proves the inequality. If any eligible even cycle has a fixed label, extend its anti-coloring arbitrarily to a transversal and choose the earliest wholly matched eligible even cycle; this yields $a_C>0$ for that cycle. Conversely if all such cycles are fixed-point-free there are no bad pairs. This proves the exact equality condition.
+\end{proof}
+
+\begin{theorem}\label{poset}
+Every finite poset comparability graph admits an even-reducing edge order.
+\end{theorem}
+\begin{proof}
+Give each poset element an integer rank strictly increasing along strict comparison, for example its position in a linear extension. Order edges by increasing rank span, breaking ties arbitrarily. On an odd cycle the directions of comparison cannot alternate cyclically. Thus it has a monotone consecutive pair $S<T<U$ (reversing direction as needed); edges $a=ST$ and $b=TU$ have shortcut $c=SU$ with span equal to the sum of their positive spans. Hence both $a,b<c$ and $\{a,b\}$ is the broken circuit of a null triangle.
+
+If an odd cycle is eligible, its largest edge is one of $a,b$, otherwise that triangle broken circuit survives in $B_C$. Shortcut $c$ then exceeds every edge of $C$. Essential odd $C$ has length at least five. Replacing $a,b$ by $c$ gives a shorter even simple cycle $C'$, homotopic to $C$ through the triangle, with largest edge $c$. Thus $B_{C'}=E(C)\setminus\{a,b\}\subset B_C$, and $C'$ is eligible. If a flat cover matches $C$, it matches the shortcut by triangle-flatness, and hence matches $C'$. This is precisely the required condition.
+\end{proof}
+
+In particular the graph on nonempty faces of any finite simplicial complex, with edges whenever one face strictly contains the other, is the 1-skeleton of its barycentric subdivision. Its clique complex equals that subdivision because pairwise comparable sets form a chain. Thus Theorem~\ref{poset} applies in every dimension, with fundamental group unchanged by subdivision.
+
+\section{Polynomial attainment via finite actions}
+
+\begin{corollary}\label{semigroup}
+Under the hypotheses of Theorems~\ref{flat} and \ref{nbc}, $\DPcount(G,q)=B_G(q)$ for all sufficiently large $q$ if there are finitely many finite $\Gamma$-actions with coprime sizes in aggregate, each making every cycle in $\mathcal E$ fixed-point-free. More generally, if at least one such action exists, let $d$ be the gcd of the sizes of all such actions. For sufficiently large $q$, $\DPcount(G,q)=B_G(q)$ exactly when $d\mid q$.
+\end{corollary}
+\begin{proof}
+Disjoint unions of actions preserve fixed-point-freeness. Their attainable sizes thus form a nonempty additive semigroup, generated by sizes of such actions; finitely many suffice to realize the gcd $d$. An elementary numerical semigroup argument shows that all sufficiently large multiples of $d$ are attainable: divide by $d$, pick one generator $h$, and use nonnegative combinations of the others to obtain every residue modulo $h$ (they generate the full cyclic group together, since gcd is one). Fix one representative of each residue, then add copies of $h$ beyond its value. Any finite action gives a triangle-flat cover by tree gauge. The equality criterion and optimal flatness prove both directions.
+\end{proof}
+
+\begin{theorem}\label{free}
+For a graph with even-reducing order and finitely generated free or free abelian $\Gamma$, the ordinary DP color function is eventually the polynomial $B_G(q)$.
+\end{theorem}
+\begin{proof}
+Free and finitely generated free abelian groups are P-stable as discussed above. It suffices to separate the finitely many nonidentity eligible cycle words in finite quotients of coprime order, since regular actions of these quotients are fixed-point-free on every separated word.
+
+For $\Gamma=\mathbb Z^r$, reduction modulo sufficiently large powers of two and three supplies such quotients. For a free group we give a direct residual-$p$ proof. For a prime $p$ take the finite algebra of noncommuting polynomials over $\mathbb F_p$ in variables $X_j$ indexed by generators, truncated above total degree $D$. Its augmentation ideal $I$ is nilpotent and $1+I$ a finite $p$-group. Map generator $x_j$ to $1+X_j$. Write each nontrivial reduced word in syllables $x_{j_1}^{a_1}\cdots x_{j_s}^{a_s}$, where adjacent indices differ and $a_i$ are nonzero integers. The first nonconstant term of $(1+X)^a$ in characteristic $p$ has degree $p^{\nu_p(a)}$, with nonzero coefficient $a/p^{\nu_p(a)}$ modulo $p$; this also holds for negative exponents using the formal inverse. In the word expansion the monomial with consecutive blocks $X_{j_i}^{p^{\nu_p(a_i)}}$ has nonzero coefficient: its $s$ maximal blocks require positive degree from every one of the $s$ syllables, and then each exponent is prescribed. Choose $D$ at least the total degree of this monomial for every target word. All target words map nontrivially into a finite $p$-group. Apply for $p=2,3$ and use their regular actions. The trivial group and empty target list are immediate. Corollary~\ref{semigroup} now applies.
+\end{proof}
+
+\section{Finite fundamental groups: exact least period}
+
+Let $\Gamma$ be finite, of order $m$. There are finitely many transitive action types $O=\Gamma/H$ up to conjugacy of subgroups $H$; write $s_O=|O|$. Call a type \emph{invisible} if every essential simple cycle has fixed-point-free holonomy on $O$, and visible otherwise. By Lemma~\ref{visibility}, equivalently test just $\mathcal E$. The regular action is invisible (as every eligible cycle is essential). Define
+\[
+d=\gcd\{s_O: O\ \text{invisible}\}.
+\]
+The number $d$ divides $m$.
+
+\begin{theorem}\label{period}
+For finite $\Gamma$ and an even-reducing edge order, $\DPcount(G,q)$ is eventually a quasipolynomial of least period $d$. It equals $B_G(q)$ on residue zero modulo $d$ for all sufficiently large $q$, and is strictly larger on every other residue. In every sufficiently large optimal full cover each visible type $O$ occurs in fewer than $m/s_O$ copies.
+\end{theorem}
+\begin{proof}
+Finite groups are P-stable, so by Theorem~\ref{flat} every large optimal full cover is flat. For a flat action write $n_O$ for orbit multiplicities, so $\sum_O n_Os_O=q$. For each admissible forest $A$ and each tree component $T_i$, choose a root. A root label determines all labels of its component by matching propagation. Let $b_{A,i}(O)$ count labels of one copy of $O$ on which at least one eligible even cycle with broken circuit contained in $T_i$ is wholly matched. This number depends only on the action type; root transport acts by a permutation. It is zero for invisible orbits. Restricted broken-circuit cancellation as in Theorem~\ref{nbc} gives the exact count
+\begin{equation}\label{orbit}
+P(G,H)=\sum_{A\ {\rm admissible\ forest}}(-1)^{|A|}
+\prod_{i=1}^{n-|A|}\left(q-\sum_O n_O b_{A,i}(O)\right).
+\end{equation}
+Indeed, each component's root must avoid all indicated circuit tests, independently of other components; a broken circuit is connected, so no test spans distinct components. Null tests have already been excluded and odd tests are redundant. Every factor is a nonnegative integer at most $q$.
+
+Fix a visible type $O$. If $n_O\ge m/s_O$, replace exactly $m/s_O$ copies by a single regular orbit; number of labels remains $q$. Every factor of \eqref{orbit} increases by $(m/s_O)b_{A,i}(O)\le m$. Let $\ell$ be the shortest length of an eligible even cycle having a fixed label in $O$. No factor changes at $|A|<\ell-1$, since no matching circuit on that orbit can fit. At $|A|=\ell-1$ a changing forest must be exactly $B_C$ of such a shortest cycle $C$. Its other components are isolates, each contributing $q$, and any changed factor increases by at least one. All changed terms at that rank carry negative sign, so the total improvement is at least $q^{n-\ell}$. At rank $|A|\ge\ell$, telescope the product difference: each factor changes by at most $m$ and all remaining factors at most $q$, giving bound $nmq^{n-|A|-1}$, so the sum of higher-rank differences is $O_G(q^{n-\ell-1})$. (For $\ell=n$ there are no such ranks.) The replacement therefore strictly reduces the count for large $q$, uniformly over all other multiplicities. This proves the asserted bound on every visible orbit count.
+
+There are now finitely many visible patterns, with total visible label count $s(a)$ for each pattern $a$. At fixed $a$ expression \eqref{orbit} is one polynomial $f_a(q)$, independent of invisible orbit multiplicities. Such a pattern is feasible exactly when $q-s(a)$ is a nonnegative combination of invisible orbit sizes. By the numerical semigroup argument of Corollary~\ref{semigroup}, for all sufficiently large $q$ this is equivalent to $q\equiv s(a)\pmod d$. The minimum over finitely many feasible polynomials on each residue eventually equals one polynomial: each pairwise difference has eventual constant sign or vanishes identically. Thus the function eventually has period $d$.
+
+On residue zero there is an all-invisible action for every large $q$ and its count equals $B_G(q)$ by Theorem~\ref{nbc}. For other residues at least one visible orbit is required, implying strict inequality in that theorem. To see that no smaller or nonmultiple period $d'$ is possible, its polynomial on residue zero modulo $d'$ would agree with $B_G$ on infinitely many multiples of $\operatorname{lcm}(d,d')$ and hence identically. If $d\nmid d'$, the same progression contains infinitely many integers congruent to $d'$ modulo $d$, where strict inequality holds. Contradiction. Therefore the least eventual period is exactly $d$.
+\end{proof}
+
+\begin{corollary}
+For every finite connected simplicial complex with finite fundamental group, the ordinary DP color function of the 1-skeleton of its barycentric subdivision is eventually quasipolynomial. Its least period divides the order of that group and is given by Theorem~\ref{period}. If every nonidentity conjugacy class, up to inversion, has an eligible even cycle representative, the least period is the full group order.
+\end{corollary}
+\begin{proof}
+Apply Theorems~\ref{poset} and \ref{period}. In the additional situation, every nonregular transitive orbit has a nontrivial stabilizer element, represented up to conjugacy/inversion by an eligible cycle, so is visible. Only regular orbits are invisible and $d=m$.
+\end{proof}
+
+\section{Scope}
+The central point is the interaction of exact minimization with permutation stability: qualitative normalized stability suffices to force exact triangle repair in every large minimizer. The even-reducing condition controls the sign of the first nonvanishing orbit replacement term, and comparability graphs supply this condition without a dimension bound. We have not proved eventual quasipolynomial behavior for arbitrary graphs, nor for arbitrary finite-fundamental-group clique complexes lacking this order. Theorems~\ref{free} and \ref{period} complement, rather than replace, explicit counterexamples to general eventual-polynomial assertions. The known bipartite formula \cite{KMSU} is recovered qualitatively from Theorem~\ref{free}: a bipartite graph has no triangles, its clique-complex group is free, all cycles are essential and even, and $B_G$ is the signed forest polynomial. We make no priority claim for that special case. Targeted literature searches on 22 December 2026 for DP color functions, fundamental groups, comparability graphs, finite group actions, stability, and eventual quasipolynomials did not find these general sufficient criteria; novelty remains subject to external scrutiny. The proofs here are mathematical arguments, not external peer review or mechanized formal verification.
+
+\begin{thebibliography}{10}
+\bibitem{DP} Z. Dvo\v{r}\'ak and L. Postle, Correspondence coloring and its application to list-coloring planar graphs without cycles of lengths 4 to 8, \emph{J. Combin. Theory Ser. B} 129 (2018), 38--54.
+\bibitem{KM} H. Kaul and J. A. Mudrock, On the chromatic polynomial and counting DP-colorings of graphs, \emph{Adv. Appl. Math.} 123 (2021), 102131, \href{https://arxiv.org/abs/1904.07697}{arXiv:1904.07697}.
+\bibitem{KMSU} H. Kaul, J. A. Mudrock, G. Sharma, and A. Ullyot, The DP color function of bipartite graphs, \href{https://arxiv.org/abs/2608.02335}{arXiv:2608.02335} (2026).
+\bibitem{theta} C. Halberg, H. Kaul, A. Liu, J. A. Mudrock, P. Shin, and S. Thomason, On polynomial representations of the DP color function: theta graphs and their generalizations, \href{https://arxiv.org/abs/2012.12897}{arXiv:2012.12897}.
+\bibitem{GR} L. Glebsky and L. M. Rivera, Almost solutions of equations in permutations, \emph{Taiwanese J. Math.} 13 (2009), 493--500, \href{https://arxiv.org/abs/0709.1134}{arXiv:0709.1134}.
+\bibitem{AP} G. Arzhantseva and L. P\u aunescu, Almost commuting permutations are near commuting permutations, \emph{J. Funct. Anal.} 269 (2015), 745--757, \href{https://arxiv.org/abs/1410.2626}{arXiv:1410.2626}.
+\bibitem{BM} O. Becker and J. Mosheiff, Abelian groups are polynomially stable, \href{https://arxiv.org/abs/1811.00578}{arXiv:1811.00578}.
+\bibitem{BLT} O. Becker, A. Lubotzky, and A. Thom, Stability and invariant random subgroups, \href{https://arxiv.org/abs/1801.08381}{arXiv:1801.08381}.
+\bibitem{Whitney} H. Whitney, A logical expansion in mathematics, \emph{Bull. Amer. Math. Soc.} 38 (1932), 572--579.
+\end{thebibliography}
+\end{document}
