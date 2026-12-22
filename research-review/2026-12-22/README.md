@@ -6,6 +6,10 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**Independent random flat covering:** [Werman Problem 9 leading order and exact profile-dependent centering](../../Random-Geometry/Werman-independent-flat-covering-first-order-and-ball-loglog-2005/README.md). Leading-order answer for independent spanned flats; bounded fluctuation centering for Lipschitz densities, including a third logarithmic scale in the uniform square. Limiting law and dependent flats not claimed in this release.
+
+**Rank-BBM strong stationary selection:** [Regularly varying atom-free killing: minimal-wave stationary convergence](../../science/computational-time/manuscripts/General-Rank-BBM-Regularly-Varying-Strong-Selection-1956/README.md). Expected Wasserstein-1 under the stated positive-tip and edge regularity assumptions; includes slowly varying index zero and pushed waves. Not zero-tip or growing suppressed rank.
+
 **Complete finite double-star theorem:** [Exact random completion for every double-star, all host graphons and completion probabilities](../../Random-Completion/double-stars-full-finite-all-probabilities-2003/README.md). Strict equality classification; analytic all n≥30 and exact finite certificate n2..29. This closes the entire double-star family of the ZWW conjecture, not arbitrary finite trees.
 
 **Complete growing multipartite threshold:** [Random Cayley sum graphs: all balanced growing complete multipartite graphs](../../Random-Cayley-Sum-Graphs/growing-balanced-multipartite-threshold-1957/README.md), uniform k≥3,t≥1 with kt=o(log n), threshold p=n^{-2/((k−1)t)}. Extends the clique/biclique approach via a palette-compression bound.
@@ -112,3 +116,4 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 38. [All-tree degree-local stability and normalized Minkowski obstruction](../../Random-Completion/degree-local-and-Minkowski-obstruction-1530/README.md), independent finite local result, not additive counterexample.
 
 Additional audited results will be added in subsequent batches.
+
