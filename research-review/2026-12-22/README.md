@@ -6,6 +6,10 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**Complete growing multipartite threshold:** [Random Cayley sum graphs: all balanced growing complete multipartite graphs](../../Random-Cayley-Sum-Graphs/growing-balanced-multipartite-threshold-1957/README.md), uniform k≥3,t≥1 with kt=o(log n), threshold p=n^{-2/((k−1)t)}. Extends the clique/biclique approach via a palette-compression bound.
+
+**Carry-slot conjecture refuted:** [Marashdeh Conjecture 6.1 infinite counterexample family and sharp upper-half factor-two repair](../../Numerical-Semigroups/Marashdeh-carry-slot-conjecture-counterexample-1957/README.md). Disproves the proposed carry-slot inequality, not Wilf’s conjecture or Conjecture 6.2.
+
 **Atom-free strong stationary selection:** [Exact-power killing, minimum-centered stationary convergence and expected W1](../../science/computational-time/manuscripts/General-Rank-BBM-Atomfree-Power-Strong-Stationary-Selection-1952/README.md). Establishes strong selection for D(z)=z^α, 0<α<1, with positive actual tip rate; independent audits. Broader atom-free killing laws remain outside this release.
 
 **Fixed random Cayley sum graphs:** [Rank threshold formula, layered hypercube characterization, triangle-family exact exponents and Poisson constants](../../Random-Cayley-Sum-Graphs/fixed-graph-rank-layered-thresholds-1943/README.md). Known linear-system methodology credited, fixed H only.
