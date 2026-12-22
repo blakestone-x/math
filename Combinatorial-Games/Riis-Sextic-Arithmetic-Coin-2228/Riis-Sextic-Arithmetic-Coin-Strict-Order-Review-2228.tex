@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ord}{\operatorname{ord}}
+\title{A strict total order for the sextic arithmetic coin in cyclic pattern races}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the coin $p=(1-p)^6$ in the race of independent waits for finite binary patterns, with half-credit for ties. We prove a strict total order on distinct border profiles, answering the sextic case of Riis's arithmetic-coin question. The proof uses the existing waiting-time comparison kernel, a new cancellation lemma for nearly equal border means, algebraic norms in a field with two expanding conjugates, and finite exact interval certificates. It excludes strict cyclic races of any length for this coin. All finite tests are reproducible with integer arithmetic and rational enclosures.
+\end{abstract}
+\noindent\textbf{Status.} All exact computational certificates have passed, and a fresh independent internal mathematical and code audit passed. External mathematical review remains outstanding. The methods, not the entire arithmetic-coin conjecture, are addressed here.
+
+\section{Setup and result}
+Riis \cite{riis}, Section 14, asks whether the arithmetic coin $p_k=(1-p_k)^k$ admits strict triangular races precisely when $k=7$ or $k\ge15$. We consider the unresolved sextic case. We use the renewal comparison machinery and finite-profile generation of Riis's public companion \cite{comp}, rather than claiming these methods as new.
+
+Set $q=1-p$, $\beta=q^{-1}$, so $\beta^6-\beta^5-1=0$. The letters $0,1$ have weights $1,6$. The \emph{profile} of a finite nonempty pattern is the set of pairs $(w,j)$ of weights and lengths of all nonempty borders, including the pattern itself. Independent streams are used for the two competing waiting times; the probability of a win is $W(A,B)=\Pr(A<B)+\frac12\Pr(A=B)$.
+
+\begin{theorem}
+At the coin $p=(1-p)^6$, distinct profiles have $W(A,B)\ne1/2$, and the directed comparison $W(A,B)>1/2$ is transitive. In particular no strict directed cycle is possible among any finite family of patterns.
+\end{theorem}
+
+For full weight $w$ and length $n$ write $u=\beta^{-w}$, and define
+\[
+ \mu=\sum_{(t,j)}\beta^t,\quad J=\sum_{(t,j)}j\beta^t,\quad
+ K=J/\mu,\quad D=n-K,\quad C=u\mu,\quad R=\mu+K.
+\]
+Here $\mu$ is the expected wait. A mixed word has scale $s=w$, a zero run of length $z$ has scale $s=z+6$, and a one run of length $o$ has scale $s=6o+1$. Put $\lambda=\beta^s$, $c=5/4$, $E=451/100$. Bounds used below are
+\[
+ \lambda-E<\mu\le c\lambda,\quad C\le E,\quad D\le E-1,\quad n\le s,\quad u\le E/\lambda.
+\]
+For mixed words, $\mu\ge\lambda$, $C\le c$, $D\le2$.
+
+To verify these bounds, the pure-run geometric sums are
+\[
+ \begin{array}{ll}
+ \mu(0^z)=\beta^{z+6}-\beta^6,&D(0^z)=\beta^6-1-\dfrac{z}{\beta^z-1},\\
+ \mu(1^o)=\beta^{6o+1}-\beta,&D(1^o)=\beta-1-\dfrac{o}{\beta^{6o}-1}.
+ \end{array}
+\]
+For mixed words use induction on length. If $P$ is the longest proper border, put $r=\mu_P/\lambda$, and let the least-period block have weight $d$, length $e$. This block is mixed (otherwise the whole word is pure), hence $d\ge7$, $e\le d-5$. Then
+\[
+ C=1+r,\qquad D=\frac{r(e+D_P)}{1+r}.
+\]
+If $P$ is mixed, $r\le cq^d<1/4$ and $D\le cq^d(d-3)<2$ for $d\ge7$. If $P$ is pure, consisting of $j$ letters of weight $a=1$ or $6$, the two border copies are disjoint with an opposite letter between them. Hence $s\ge2aj+7-a$, and the geometric sum gives $r\le q^{aj}(1-q^{aj})\le1/4$. For $d\le11$,
+$D\le(d-5+3.51)/5<2$. For $d\ge12$, the bound
+\[
+ D\le \frac{Eq^d}{1+Eq^d}(d-5+3.51)<2
+\]
+holds at $d=12$ and the expression decreases thereafter. The unbordered case is immediate. Throughout, $1.285<\beta<1.28521$, $q<.779$; all displayed numerical tests are checked using exact rationals. Observe that consecutive mixed border weights are separated by at least $7$.
+
+\section{Comparison machinery}
+For independent waits $A,B$ of lengths $m,n$ and full-pattern probabilities $u,v$, use $x=\Pr(A>B)$, $y=\Pr(B>A)$, $c_0=\Pr(A=B)$, $F=2W(A,B)-1$. The source renewal bounds from \cite[gold.tex, equations (3)--(6)]{comp} give
+\[
+ |\mu_Ay-\mu_Bx|\le C_AC_B(m+n),\qquad c_0\le\min(u,v).
+\]
+If $A$ does not beat $B$, then $x\ge(1-c_0)/2$ and $y\le1/2$. Substitution yields
+\[
+ \mu_B-\mu_A\le C_B+2C_AC_B(m+n). \tag{1}
+\]
+In particular, at different scales with larger $s\ge45$, the smaller scale strictly wins: the mean gap is at least $(1-c/\beta)\lambda-E$ when smaller mixed, or $(1-1/\beta)\lambda-E$ otherwise. These exceed $E+4cEs$ and $E+4E^2s$ respectively, as checked at $45$ with increasing $\lambda/s$.
+
+For equal scales $s\ge45$ choose labels with $m\le n$. In the source rank-kernel identity \cite[cubic.tex]{comp},
+\[
+ F=\sum_j(h_{B,j}-h_{A,j})G_j,\qquad
+ G_j=\sum_i\pi_i(a_{i-j}+a_{i-j+1}),
+\]
+where $a_i$ are masses of $A$, $\pi$ is the law of $A+B$ and $h_{A,j}$ is reciprocal border probability, zero if absent. Reuse its exact increment and lower bounds
+\[
+ |\mu_A\Delta G_j-G_j|\le(2m-2+4C_AD_A)uv,\qquad
+ \mu_AG_0\ge(1-u)x-2mu .
+\]
+The increment estimate follows by the source decomposition of post-hit mass $f_i=a_{m+i}=S_A(i)/\mu_A+e_i$, for which $\sum|e_i|\le2uD_A$ and shifting by two indices costs $4C_AD_Auv$ in the convolution, using $|\Delta\pi_i|\le uv$. The remaining displacement costs $(2m-2)uv$. From the renewal bound,
+\[
+ x\ge\frac{\mu_A(1-c_0)-C_AC_B(m+n)}{\mu_A+\mu_B}
+ \ge \frac{1-2E/\lambda-2E^2s/\lambda}{2c}.
+\]
+Consequently $\mu_AG_0>.38$. Dividing the increment estimate by $G_0$ and using the preceding bounds gives right side at most $8s/\lambda$ (both mixed) or $230s/\lambda$ (general). With $L_g=\max_j|G_j/G_0-1|$, summation gives
+\[
+ L_g\le(s/\mu_A)(1+L_g+230s/\lambda)\le1.3s/\lambda .
+\]
+Thus $|\mu_A\Delta G_j/G_0-1|\le B s/\lambda$ with $B=10$ (both mixed) or $232$ otherwise. By summation by parts, replacing $G_j/G_0$ by $1+j/\mu_A$ changes the sum by at most $Bs^2\max(\mu_A,\mu_B)/(\lambda\mu_A)$: each signed suffix sum of the $h$ difference has magnitude at most the larger mean. The affine sum equals
+\[
+ (1+K_B/\mu_A)(R_B-R_A)-(K_B/\mu_A)(K_B-K_A),
+\]
+with the latter term at most $s^2/\mu_A$ in modulus. We conclude the following strict rank test:
+\[
+ \boxed{|R_B-R_A|>Ts^2/\lambda,\quad
+ T=20\text{ if both mixed},\quad T=350\text{ otherwise}.} \tag{2}
+\]
+Then the smaller rank strictly wins. Each numerical step follows from the rational estimates at scale $45$ and decreasing $s/\lambda$, as certified in the constants script.
+
+\section{Equal means}
+An equal-mean pair at one scale must be mixed, since pure runs lie below $\lambda$ and their two constants differ. Cancel common identical leading entries in the opponent identity, retaining its original kernel. The residual means agree. If both residuals mixed, their top weights agree because $c<\beta$. Their first distinct full lengths differ by a nonzero multiple of $5$. In normalized units the kernel increments lie between $1-\eta$ and $1+\eta$, $\eta=10s/\lambda<.01$. The longer residual thus has strictly greater weighted kernel average: the length gain is at least $5(1-\eta)$ against mean deficit loss at most $2(1+\eta)$. Its $J$ is strictly larger too.
+
+The only residual equalities involving a pure and mixed profile are a zero run $z=6,\ldots,11$ versus a mixed profile of weight $z+5$, length $z$, with proper zero borders through $z-6$. The equality of opposite pure runs would require zero-run scale $s>t$, one-run scale $t$, and $\beta^s-\beta^t=\beta^6-\beta$. For $t\ge13$ gap one is already too large; at $t=7$ gap one is smaller and gap two larger. Mixed versus one run at scale $t\ge19$ is excluded by $(1-c/\beta)\beta^t>\beta$, and below this by the finite equality script. Mixed versus zero run at scale $s=z+6\ge18$ requires mixed weight $s-1=z+5$: smaller weights miss by more than $\beta^6$, larger weights exceed. The requisite proper mean is $\beta^z-\beta^6=\mu(0^{z-6})$. For $z\ge12$, induct on $z$. A proper pure border matching that run requires $z+5\ge2(z-6)+6$, impossible. A matching mixed border by induction would have weight $z-1$, impossible because the mixed period gap would be $6$. Other run equality is excluded. Exact enumeration through weight $40$ supplies precisely the six base equalities. In each, the mixed profile moves the positive weight of the six largest pure borders to the largest length $z$, leaving smaller terms unchanged. Its $J$ and increasing kernel average strictly grow. Thus all distinct equal-mean cases at $s\ge45$ follow strict rank.
+
+\section{Algebraic estimates}
+The polynomial $X^6-X^5-1$ is irreducible modulo $2$: it has no irreducible factor of degree at most $3$, checked against $X$, $X+1$, $X^2+X+1$, $X^3+X+1$, $X^3+X^2+1$. Its six roots are isolated by disjoint rational Gaussian disks with Rouch\'e's theorem applied to the linear Taylor term (radius $10^{-6}$). Besides the real root $\beta$ there is a negative real root $\nu$ with $|\nu|<.882$, a complex conjugate pair of modulus less than $.911$, and a complex pair of modulus between $1.032$ and $\gamma=1.034$. In particular $\gamma^7<\beta$.
+
+For any border mean, $|\mu(\nu)|<2$. The pure zero-run initial segment contributes at most $|\nu|$ in magnitude by alternation; an initial pure one run contributes at most $|\nu|^6/(1-|\nu|^6)$. The mixed part has weights at least $7$ separated by at least $7$, giving tail $\le|\nu|^7/(1-|\nu|^7)$. The sum of that tail and the maximum of the earlier bounds is less than $2$. The inner complex mean modulus is at most $.911/(1-.911)$, so mean differences have inner modulus less than $21$. Thus for distinct means $V=\mu_B-\mu_A$ and any $h\in5\mathbb Z$, $V-h\ne0$: nonzero $h$ is impossible in the negative embedding, and $h=0$ would be equal means.
+
+\section{Near ranks and period deficits}
+Consider two mixed profiles at $s\ge111$ and suppose contrary to rank separation that
+\[
+ |R_B-R_A|\le20s^2/\lambda.
+\]
+Put $V=\mu_B-\mu_A$, $h=n_A-n_B\in5\mathbb Z$. We have
+$|h|\le5(\lfloor(s-1)/6\rfloor-1)$ and $|V|\le s$.
+If both least-period weights are at least $(s-6)/2$ (including unbordered), then
+\[
+ |D_A-D_B|\le3s\beta^{-s/2}. \tag{3}
+\]
+Indeed for mixed proper leaders, the mean ratio is bounded by $c\beta^{-d}\le c\beta^3\beta^{-s/2}<3\beta^{-s/2}$. For a pure leader of letter weight $a=1$ or $6$, disjointness gives leader weight $\le(s-7+a)/2$ and its shifted scale adds $7-a$, bounding the ratio by $\beta^3\beta^{-s/2}$.
+
+Otherwise the smaller period weight $d<(s-6)/2$ gives a proper leader weight $t=s-d>(s+6)/2$ which must be mixed. Both period weights are $d$: if the other were larger its proper mean would be $\le c\beta^{t-1}$, also if pure by disjointness and the shifted-scale bound. Thus $|V|\ge(1-c/\beta)\beta^t>s$, contrary to the hypothesis.
+
+For common $d$, write $s=rd+y$, $0\le y<d$. Label block lengths $e_A,e_B$ so $\delta=e_A-e_B\ge0$. The long borders (length at least one period) remove exactly $j=0,\ldots,r-1$ complete blocks; by Fine--Wilf a different period with remaining border length at least $e$ is a multiple of the least period. The weighted average deficit over long borders is
+\[
+ \frac{e}{\beta^d-1}-\frac{re}{\beta^{rd}-1}.
+\]
+The subtracted term is at most $s\beta^{d-s}$. Total mean of shorter borders is less than $\beta^d$: a mixed leader has weight below $d$, and a pure leader has an opposite letter elsewhere in the first mixed block, giving shifted scale at most $d$. Including shorter borders increases the deficit by at most $s\beta^{d-s}$. Subtract these estimates for the two words, safely obtaining
+\[
+ |D_A-D_B-\delta/(\beta^d-1)|\le3s\beta^{d-s}. \tag{4}
+\]
+When $\delta=0$, (3) is sufficient. Otherwise $d\ge13$ and
+\[
+ \delta\in5\mathbb Z_{>0},\quad
+ \delta\le5(\lfloor(d-1)/6\rfloor-1),\quad
+ h\ge(r+1)\delta-5\lfloor(d-1)/6\rfloor. \tag{5}
+\]
+For the last inequality, if $A$'s block has $o_A$ ones then $B$ has $o_A+\delta/5$, so $h=r\delta+$ prefix length difference $\ge r\delta-5o_A$.
+
+The algebraic integer
+\[
+ Y=(\beta^d-1)(V-h)+\delta
+\]
+is nonzero when $\delta>0$. Otherwise $\beta^d-1$ divides $\delta$ in $\mathbb Z[\beta]$. For $13\le d\le119$ exact polynomial inversion modulo $X^6-X^5-1$ gives denominator lcm larger than the permitted $\delta$. For $d\ge120$ the norm lower bound
+\[
+ |N(\beta^d-1)|\ge(\beta^d-1)(1-.882^d)(1-.911^d)^2(1.032^d-1)^2>d^6\ge\delta^6
+\]
+excludes divisibility. The strict inequality holds at $120$ by rational arithmetic and its ratio to $d^6$ grows, since the first factor grows by ratio $>\beta>(121/120)^6$ and all others grow.
+
+\section{Residual cancellation}
+The exterior complex embedding prevents a uniform direct bound on all means. However a small difference of means has low-weight representatives.
+\begin{lemma}
+If genuine profile means differ by $V$ with $|V|\le H$, then $V$ is the difference of two members of the following pool: genuine profile means of actual weight at most
+\[
+ T(H)=\max\{t\in\mathbb Z_{\ge0}:1.285^t\le40(H+5)\},
+\]
+the zero mean, and the two constants $-\beta,-\beta^6$.
+\end{lemma}
+\begin{proof}
+Cancel common leading mixed-weight terms while both residuals mixed and have the same top weight. Remaining residuals are genuine profiles or empty. If nonempty scales differ, at maximum scale $t$ the mean gap is at least $(1-c/\beta)\beta^t-E>\beta^t/40-5$, yielding $t\le T(H)$. If one residual is empty the same bound follows from $\mu\ge\beta^t-E$. Two pure residuals at equal scale give the difference of their two negative constants. A mixed and pure residual at equal scale have the same leading $\beta^t$ term, leaving a signed sum of the mixed proper mean and the pure positive constant; this is the difference of the proper mean and negative constant. The proper mean is at most $H$, and its actual weight is thus at most $T(H)$. Two mixed residuals of equal scale allow another cancellation. This exhausts the possibilities.
+\end{proof}
+
+Near-rank comparison with (3)--(4) implies $|V|\le |h|+2$, since $\delta/(\beta^d-1)<1$ for $d\ge13$ and the allowances are less than one at $s\ge111$.
+
+\section{Finite residual certificates}
+For $111\le s\le999$, $T(|h|+2)\le42$. The residual script enumerates all profile means through weight $42$ using the superset generator described below, adds the empty and two negative constants, and deduplicates by exact field coordinate, retaining the smallest representative weight. The dyadic enclosure of $q$ has width $2^{-384}$, and powers are bracketed at precision $2^{-192}$. Sort all pair differences on a coarse grid $Q=2^{40}$, applying a three-unit outward buffer so every near-target difference is visited. All grid differences fit signed 64-bit integer range. For visited pairs test the necessary representative-weight bound $T(|h|+2)$; omit exact field equality $V=h$ by the negative-conjugate argument, or $h=V=0$ (equal means excluded in this section). Otherwise use exact interval separation.
+
+In the uncorrected case test all $h\in5\mathbb Z$ with $|h|\le830$ and
+$s_0=\max(111,6(|h|/5+1)+1)\le999$:
+\[
+ |V-h|>3s_0q^{\lfloor s_0/2\rfloor}+20s_0^2q^{s_0}.
+\]
+In the corrected case test $13\le d\le496$, all $\delta,h$ satisfying (5) at
+$s_0=\max(111,2d+7,6(|h|/5+1)+1)\le999$, with
+\[
+ |V-h+\delta q^d/(1-q^d)|>3s_0q^{s_0-d}+20s_0^2q^{s_0}.
+\]
+All actual cases included: $s_0\le s$, the lower constraint on $h$ strengthens with $s$, and the actual error allowances decrease with $s$. The floor in the first bound is a conservative approximation at $s_0$. Exact replay visits $2{,}735{,}975$ corrected targets and $17{,}240{,}896$ residual pair candidates overall. No unresolved target remains. Weight and integer-equality exclusions alone suffice in this replay.
+
+\section{Exterior norm bound for all larger scales}
+For $s\ge1000$, use the residual lemma with $H=s$. At either exterior conjugate,
+\[
+ |V'|\le62\gamma^{T(s)}\le62[40(s+5)]^{1/7}\le s.
+\]
+The geometric bound covers negative constants too (the cutoff exceeds $6$), and the last inequality is exact at $1000$ with increasing ratio thereafter. Thus $V-h\ne0$ and its norm yields
+\[
+ |V-h|\ge[(s+4)(s+21)^2(2s)^2]^{-1}>\frac1{5s^5}.
+\]
+This contradicts (3) plus the rank tolerance. If $d\ge8\log_\beta s$, the correction in (4) is at most $2s^{-7}$, so the corrected absolute gap is $>1/(6s^5)$, again contradicting the allowance. For $d<8\log_\beta s<s/3$, the nonzero $Y$ above has three inside nonprincipal conjugates bounded by $5s$ each and two outside by $5s\gamma^d$ each. The bounds follow from $|V'-h|<s+21$ inside, $\le2s$ outside, $|\delta|\le s$, and $|\beta'^d-1|\le2\max(1,|\beta'|^d)$. Therefore
+\[
+ \left|V-h+\frac{\delta}{\beta^d-1}\right|
+ \ge \frac1{3125s^5\beta^d\gamma^{2d}}
+ > \frac1{3125s^{16}},
+\]
+using $\beta^d<s^8$ and $\gamma^d<\beta^{d/7}$. The allowance is less than $23s^9\beta^{-s}$, smaller than this bound since
+$3125\cdot23\cdot1000^{25}(.779)^{1000}<1$ and the ratio thereafter decreases. This proves strict rank separation for mixed distinct means at every scale $s\ge111$.
+
+\section{Run comparisons for large scales}
+At $s\ge111$, the one-run rank is at most $\lambda-\beta+(s-1)/6$. A mixed length is at least $(s+5)/6$, and mixed deficit is at most $2$, giving rank gap at least $\beta-1>350s^2/\lambda$. The opposite pure-run rank gap is larger directly by the geometric formulas. For zero run versus mixed with $y$ ones,
+\[
+ R_{\rm zero}-R_{\rm mix}
+ = X+\frac{s-6}{\beta^{s-6}-1}+D_{\rm mix},\qquad
+ X=5(y-1)-2\beta^6-M,
+\]
+where $M$ is the proper-border mean, or zero. If the gap is at most $350s^2/\lambda<1$, then $M<s$, $D_{\rm mix}\le sM/\lambda\le s^2/\lambda$, and the run correction at most $s^2/\lambda$. Also $X\ne0$: when $y=1$ it is real negative; when $y\ge2$ its negative-real embedding is at least $5-2|\nu|^6-2>0$. For $s\le999$, the finite residual script enumerates possible proper means of weight at most $\lfloor\log_{1.285}999\rfloor$ and excludes $|X|\le352s_0^2q^{s_0}$, where $s_0=\max(111,6y+1)$; all $166$ choices of $y$ and $387$ candidate means pass. For $s\ge1000$, each exterior $|M'|\le31s^{1/7}\le s$, each inner complex $|M'|<11$, negative $|M'|<2$. Accordingly each inner complex $|X'|\le s+13$, negative $\le s+4$, exterior $\le2s+3$, yielding $|X|\ge1/(100s^5)>352s^2\beta^{-s}$ by norm and the checked threshold. Thus run comparisons also follow strict rank.
+
+\section{Finite tournament certificate}
+The remaining scales are finite. The checker adapts Riis's profile superset generation \cite[cubic.py]{comp}, with full detail in its code. Pure runs and unbordered mixed compositions initialize the sets. If longest proper border copies are disjoint, append a compatible full composition to its profile. If they overlap, the mixed least-period block has weight $d$, length $e$, and there are at least two blocks plus remainder with full weight $w>2d$. All long borders (length $\ge e$) remove complete blocks by Fine--Wilf. Their short-border profile has weight $t<d$ and contains the remainder prefix weight as one of its borders, or zero. Iterate all such shorter profiles, remainder and compatible mixed block counts, appending the corresponding long-border chain. This exact induction covers all genuine profiles. Superfluous profiles may be included.
+
+For near pairs directly certify the sign by integer Laurent residuals, adapted from \cite[cubic.py]{comp}. Let $P(z)=Q_A(z)$, $Q(z)=z^nQ_B(1/z)$ denote the source normalized waiting polynomials. The Laurent series of the wait difference is $uvz^m/(PQ)$. A proposed polynomial splitting $RQ+TP\approx z^m$, with degrees $<m,<n$ respectively, gives signed advantage $uT(1)-vR(1)+uvR(0)$ from its positive and strictly negative parts. The splitting is only a proposal; the $\ell^1$-norm of the residual bounds its error because $uv/(PQ)$ has nonnegative Laurent coefficients summing to one (a shift of the difference distribution). Explicit coefficient and probability interval errors are added before certifying a strict sign. No floating-point value is accepted as a proof.
+
+For each scale $45,\ldots,110$ use (2), equal-mean comparisons, or direct Laurent residual. These scales pass, with no inverse-rank edge in the final rank-skip run. Pool all scales $7,\ldots,44$ and use (1) with conservative $\max(C_A,C_B)$ in place of $C_B$ or direct residual, testing every pair. The pooled exact parallel replay passed: $6307$ superset vertices, $567{,}532$ direct strict residual comparisons, $19{,}318{,}439$ mean-gap skips, and $40$ inversions relative to raw rank. Its outdegrees are exactly $0,\ldots,N-1$. This multiset characterizes a transitive tournament by induction removing the unique outdegree-zero vertex. Even if artificial profile orientations have no probabilistic meaning, the restriction to genuine profiles is then transitive. Distinct scales above the pool are strictly separated, and all scales from $111$ are strictly rank-ordered. This completes the theorem.
+
+\section{Reproduction and scope}
+The supplement provides four standalone Python scripts, plus an optional parallel pooled-census replay: the finite census (optional arguments for maximum and starting scale; default $110,7$), residual targets (NumPy), constants and norm bounds (SymPy), and small run equalities. They use rational enclosures or exact integers, no unverified numerical sign. All four scripts' asserted numerical gates have passed; the pooled low census was also independently parallelized, with exit code zero. The proof is specific to the sextic arithmetic coin; other unresolved arithmetic cases and the full structure of cyclic biases remain open. The fresh internal audit examined mathematical arguments and certificate implementation, not an independent full expensive replay. This is not external peer review; it is a computer-assisted proof manuscript for review.
+\begin{thebibliography}{9}
+\bibitem{riis} S. Riis, \emph{Which Coins Admit Cyclic Races?}, arXiv:2612.33153v1, 2026. \url{https://arxiv.org/abs/2612.33153}.
+\bibitem{comp} S. Riis, companion repository, \url{https://github.com/SR123/which-coins-admit-cyclic-races}; arithmetic detail sources \texttt{paper/details/gold.tex}, \texttt{paper/details/cubic.tex}, and \texttt{appendices/arithmetic/cubic.py}.
+\end{thebibliography}
+\end{document}
+

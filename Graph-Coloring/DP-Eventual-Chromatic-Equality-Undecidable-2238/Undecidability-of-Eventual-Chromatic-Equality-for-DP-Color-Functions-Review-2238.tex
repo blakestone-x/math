@@ -1,0 +1,634 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\title{Undecidability of Eventual Equality Between\\
+DP Color Functions and Chromatic Polynomials}
+\author{Blake Stone\\\small Independent research, internal review draft}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that no algorithm can decide, given a finite
+connected simple graph $G$, whether its DP color function
+$P_{\rm DP}(G,q)$ equals its chromatic polynomial $P(G,q)$
+for all sufficiently large positive integers $q$.
+This remains true even when every edge lies in a
+triangle and under the promise that either equality holds
+eventually or strict inequality holds eventually.
+The proof transforms a finite group presentation into a
+triangular complex with sufficiently large, even shortest
+essential loop length. Inclusion--exclusion forces every
+eventual minimizing full correspondence cover to have
+trivial triangle holonomy, so the relevant covers are
+precisely permutation actions of the presented group.
+The existence of a nontrivial finite quotient then
+characterizes eventual strict inequality for these graphs.
+Bridson and Wilton's undecidability theorem completes
+the reduction. In particular no computable bound in
+terms of graph order can control the stabilization
+threshold on this promised class.
+\end{abstract}
+
+\section{Introduction}
+For a finite simple graph $G$, let $P(G,q)$ denote its
+ordinary chromatic polynomial and $P_{\rm DP}(G,q)$
+its DP color function, introduced by Kaul and Mudrock
+\cite{KM}. The latter is the minimum number of proper
+correspondence colorings over all full or partial
+$q$-fold covers, and always satisfies
+$P_{\rm DP}(G,q)\le P(G,q)$.
+
+Dong and Yang \cite{DY} distinguish the properties
+of eventual equality and eventual strict inequality,
+and ask for a determination of the graph families
+having each of these (Problem 2). We prove that no
+algorithmic classification of these families is
+possible, even on a family where every graph satisfies
+exactly one of the two eventual properties.
+
+\begin{theorem}\label{thm:main}
+There is no algorithm that, given a finite connected
+simple graph $G$, decides whether
+\[
+        P_{\rm DP}(G,q)=P(G,q)
+        \qquad\text{for all sufficiently large integers }q.
+\]
+This holds even on graphs satisfying both of the
+following promises:
+\begin{enumerate}
+\item every edge belongs to a triangle;
+\item either the equality above holds eventually, or
+$P_{\rm DP}(G,q)<P(G,q)$ holds for all sufficiently large $q$.
+\end{enumerate}
+\end{theorem}
+
+The reduction is from the following theorem of Bridson
+and Wilton \cite[Theorem A]{BW}: there is no algorithm
+that decides, from a finite presentation of a group
+$\Gamma$, whether $\Gamma$ admits a nontrivial finite
+quotient.
+
+\section{Effective graph construction}
+Fix a finite presentation
+\[
+       \mathcal P=\langle g_1,\ldots,g_d\mid
+                               R_1,\ldots,R_b\rangle
+\]
+of $\Gamma$, where $d\ge1$. The excluded no-generator
+case is trivially decidable. Discard empty relators
+and add the redundant word $g_i g_i^{-1}$ as a relator
+for every generator. This does not change the group.
+Choose an even integer $s\ge6$ and set $H=s$.
+For the reduction we may fix $s=6$.
+
+\subsection{The finite complex}
+Construct a bouquet of $d$ loops at a common vertex,
+one for each generator, and subdivide each loop into a
+simple $s$-cycle having private internal vertices.
+Call this simple graph $S_0$ the skeleton; it is bipartite
+because $s$ is even.
+
+For each relator word of length $\ell\ge1$, follow its
+specified oriented generator paths, reversing the path
+for an inverse letter. The resulting closed boundary
+walk has length $L=s\ell$. Consecutive boundary positions
+are distinct vertices, but nonconsecutive positions
+may represent the same vertex or edge of the skeleton.
+We attach a disk along this closed walk as follows.
+
+Index the boundary positions by $i\pmod L$,
+and write $v_{0,i}$ for the corresponding skeleton
+vertex. Insert $H$ rings, each a cycle of length $L$,
+with private vertices $v_{j,i}$, $1\le j\le H$.
+Join consecutive vertices within each ring and join
+$v_{j-1,i}$ to $v_{j,i}$. In each quadrilateral between
+adjacent levels insert a private square center and
+join it to its four corners. Finally insert a private
+cap apex connected to every vertex of the innermost
+ring. This triangulates the disk, allowing only
+the prescribed boundary identifications. Every
+positive-level vertex, square center, and cap vertex
+is private to its disk. Different relator disks have
+disjoint interiors even when their boundary walks
+coincide.
+
+The resulting finite complex $X$ is an ordinary
+presentation complex with subdivided generator edges
+and triangulated relator disks. Thus
+\[
+                         \pi_1(X)\cong\Gamma .
+\]
+This is the usual fundamental-group construction for
+a finite presentation \cite{Hatcher}. Let $G$ be its
+one-skeleton. The entire construction depends only on
+the given strings of generators and relators, and
+does not require a group word-problem algorithm.
+
+\begin{lemma}\label{lem:graph}
+The graph $G$ is connected and simple, each edge
+belongs to a triangle, and all graph triangles are
+exactly the triangular faces of $X$.
+\end{lemma}
+\begin{proof}
+The skeleton is connected and simple, with distinct
+private interior vertices on each generator loop.
+Consecutive boundary positions of every attached
+disk are distinct, so the four corners of each
+of its squares are distinct. Apart from shared
+boundary edges, every added edge has a private
+interior endpoint. Each radial edge from a boundary
+position ends at its own private ring vertex; a
+square center has four distinct neighbors. It
+follows that there are no loops or repeated edges.
+The added disks and rings preserve connectivity.
+Each disk edge is in a triangular face, and the
+redundant relator for each generator ensures all
+skeleton edges are in triangular faces too.
+
+For the final claim, first remove the square centers
+and cap apices. The remaining graph is bipartite:
+the skeleton is bipartite, each boundary walk
+alternates in that inherited coloring, and the
+coloring extends across the annular grid by flipping
+parity at successive radial levels. This is consistent
+even when several boundary positions are identified.
+There are no edges between centers, between cap
+apices, or between a center and a cap apex.
+Thus every triangle contains exactly one of those
+special vertices.
+
+A triangle containing a square center must contain
+an edge between two of its four corners.
+Opposite corners lie on different levels, with at
+least one of them private to the disk. The only
+interlevel edges are radial. At the boundary two
+consecutive positions are distinct, so no opposite
+corner acquires a radial edge through an identification.
+Therefore two adjacent corners in this triangle
+must be consecutive corners of the square, yielding
+a face of its subdivision. A triangle containing
+a cap apex must use an edge of the innermost cycle,
+also giving a triangular face. No two faces
+duplicate a vertex triple because their centers
+or cap vertices are private and the incident square
+or cycle edges are distinct. Thus all graph triangles
+are precisely the faces.
+\end{proof}
+
+\subsection{The lifted metric and essential loop length}
+A closed walk is called \emph{essential} if its based
+homotopy class in $X$ is nontrivial.
+The universal covering of the presentation complex
+has the following skeleton. There is a vertex for each
+$z\in\Gamma$ and a separately labeled oriented path
+$e(z,i)$ of length $s$ from $z$ to $zg_i$.
+Each has private internal vertices. In particular
+different directed generator edges are different
+geometric paths, even if their endpoints coincide
+or the represented group elements coincide.
+This remains the usual Cayley skeleton when the group
+is infinite or when a generator evaluates to the
+identity.
+
+The universal cover has a lift of each relator disk
+for each $z\in\Gamma$ with the same annular triangulation
+and with its boundary attached along the corresponding
+lifted walk. Left multiplication of $\Gamma$ translates
+these labeled paths and disk copies, preserving their
+internal positions. This is the standard universal
+Cayley complex of the presentation, with its specified
+subdivisions.
+
+\begin{lemma}\label{lem:distance}
+The length of every essential closed graph walk in
+$G$ is at least $s$. The generator loop corresponding
+to any nonidentity element $g_i$ is an essential
+simple cycle of length $s$.
+\end{lemma}
+\begin{proof}
+We show that any lifted graph vertex $v$ has graph
+distance at least $s$ from $av$ for any nonidentity
+deck translation $a\in\Gamma$.
+
+First consider a point $x$ of the metric lifted skeleton,
+where all subdivided edges have unit length.
+If $x$ is a group vertex, then $ax$ is different
+and any path between them traverses at least one
+entire generator path of length $s$.
+If $x$ belongs to the interior of a generator path,
+then $ax$ belongs to a different labeled generator
+path at the same internal position. Every skeleton
+route between them must first reach an endpoint of
+the first path and end through an endpoint of the
+second. If those endpoints are both starts or both
+ends of their respective paths, their group labels
+are different, so the middle route has length
+at least $s$. If one is a start and the other an
+end, the initial and final portions together have
+length $s$. Thus the skeleton distance is at least
+$s$ in every case, including when some generator
+paths are loops.
+
+Remove the cap apices in the lifted graph.
+There is an equivariant projection to the metric
+skeleton sending each ring vertex to its corresponding
+boundary position, every square center to the
+midpoint of its corresponding boundary edge, and
+each skeleton vertex to itself. The image of
+each remaining graph edge has length at most one:
+radial edges map to a point, ring edges to a
+boundary edge, and square-center edges to a half
+boundary edge. Repeated boundary positions cause
+no difficulty because all projecting interior
+vertices belong to separately indexed disks.
+Hence any path from $v$ to $av$ avoiding cap apices
+projects to a skeleton path between translated
+points of length no greater, giving the desired
+lower bound.
+
+Now suppose such a path visits a cap apex.
+If its endpoints are in the skeleton, the path
+must travel from a cap apex to the skeleton in
+at least one direction. Otherwise its endpoints
+lie in distinct lifted disk interiors, since left
+translation by a nonidentity element changes the
+starting group vertex labeling every disk. So again
+it must contain a segment from some cap apex to the
+skeleton boundary. Radial coordinate $j$ on ring
+vertices, $j-1/2$ on square centers and $H+1$ at
+the cap changes by at most one per graph edge and
+is zero at the boundary. Therefore the segment
+has length at least $H+1\ge s$.
+
+This proves the distance bound. An essential
+closed walk lifts to one ending at a nonidentity
+translate of its initial vertex, so its length
+is at least $s$. The original generator loop for
+a nonidentity group element $g_i$ is simple of
+length $s$ by construction and has that nontrivial
+homotopy class.
+\end{proof}
+
+In particular an essential simple cycle of length $s$
+has no chord: a chord would split it into two shorter
+contractible cycles, forcing the original to be
+contractible too.
+
+\section{Flat covers are eventually optimal}
+Label the fibers of a full $q$-fold DP cover $H$
+by $[q]$, so that each oriented edge has a permutation
+$\sigma_{uv}$, with inverse on the reverse edge.
+Choose a spanning-tree gauge making all tree-edge
+permutations identity. Permutations may act on the
+right to agree with directed path concatenation.
+Every partial cover can be completed to a full one,
+so the minimum may be taken over full covers.
+
+The cotree generators form the free group of the
+graph; the triangular face words give a presentation
+of $\pi_1(X)=\Gamma$. Define the total defect
+\[
+          D=\sum_T d(\sigma_T,1),
+\]
+where $T$ ranges over graph triangles, $\sigma_T$
+is its holonomy, and $d$ is unnormalized Hamming
+distance on permutations. Distance is unaffected
+by choice of basepoint or orientation of a triangle
+because it is bi-invariant and invariant under
+taking inverses. A cover is called \emph{flat}
+when $D=0$. By the cellular presentation, flat
+covers in this gauge are exactly the permutation
+representations of $\Gamma$ on $[q]$.
+
+The key point here, unlike the finite-group
+repair argument in our companion constructions,
+is that $\Gamma$ need not be finite or stable in
+permutations. The large essential loop length
+will suffice.
+
+For $A\subseteq E(G)$ let $c(A)$ denote the number
+of components of the spanning subgraph $(V(G),A)$.
+Let $N_H(A)$ count all assignments of labels
+satisfying the match equations on every edge of $A$.
+Inclusion--exclusion yields
+\begin{equation}\label{eq:IE}
+          P_{\rm DP}(G,H)
+             =\sum_{A\subseteq E(G)}(-1)^{|A|}N_H(A).
+\end{equation}
+For a forest $A$, every component has $q$ possible
+root labels and each propagates uniquely, hence
+$N_H(A)=q^{c(A)}$. In every connected component,
+even when there are cycles, any one root label
+determines at most one satisfying assignment.
+Thus $0\le N_H(A)\le q^{c(A)}$ in general.
+For the canonical cover $H_0$ with all matchings
+identity, $N_{H_0}(A)=q^{c(A)}$ for all $A$ and
+$P_{\rm DP}(G,H_0)=P(G,q)$.
+
+For each component $W$ of $(V(G),A)$ let
+$\Gamma_W$ denote the image of its closed walks in
+$\Gamma$, defined up to conjugacy using a base
+path. Call $A$ \emph{trivial-image} if every such
+subgroup is trivial.
+
+\begin{lemma}\label{lem:trivial}
+For each fixed trivial-image edge subset $A$, there
+is a constant $C_A$ depending only on the complex
+and $A$, such that
+\[
+           0\le q^{c(A)}-N_H(A)
+                            \le C_A D q^{c(A)-1}.
+\]
+\end{lemma}
+\begin{proof}
+Choose a spanning tree in each component of
+$(V(G),A)$. The other edges give finitely many
+fundamental loops based at the tree roots.
+All have trivial image in $\Gamma$ by assumption.
+As words of the free group of the original graph
+(after choosing base paths), each belongs to the
+normal closure of the triangular face relators.
+Indeed those relators define $\pi_1(X)$.
+
+Each fundamental loop is therefore a finite product
+of conjugates of triangular relators or their
+inverses. Choose such expressions once for the
+given $A$, with a finite number of factors.
+Bi-invariance of Hamming distance and the
+triangle inequality show that its evaluated
+holonomy has defect at most a fixed multiple of $D$.
+The same estimate holds at the component root
+because a base path contributes only conjugation.
+
+For a given component, propagate a root label
+along its tree. This assignment fails a cotree
+edge constraint exactly when the root label is
+moved by the associated fundamental-loop
+holonomy. The union bound over the finitely many
+fundamental loops shows that at most a fixed
+multiple of $D$ root labels fail. If $a_W$ is the
+number of valid root labels in component $W$,
+then $0\le q-a_W\le C_W D$ for some fixed $C_W$.
+Since $N_H(A)=\prod_W a_W$, telescoping the product
+gives
+\[
+ q^{c(A)}-\prod_W a_W
+ \le \sum_W (q-a_W)q^{c(A)-1}
+ \le C_A D q^{c(A)-1}.
+\]
+No computable estimate on these constants is needed:
+there are only finitely many fixed edge subsets $A$.
+\end{proof}
+
+\begin{proposition}\label{prop:flat}
+For every graph and complex in the above construction,
+all minimizing full $q$-fold covers are flat for
+all sufficiently large $q$.
+\end{proposition}
+\begin{proof}
+Write $n=|V(G)|$ and $e=|E(G)|$. Compare
+\eqref{eq:IE} for $H$ and $H_0$. Forest terms
+are identical.
+
+A cyclic subset of rank $n-c(A)=2$ in a simple
+graph consists of exactly the three edges of a
+triangle and isolated vertices. Each such triangle
+is a face and has trivial image. If its defect is
+$d_T$, its old anticoloring count is
+$(q-d_T)q^{n-3}$ and the canonical count is
+$q^{n-2}$. Its negative sign in \eqref{eq:IE}
+therefore contributes $+d_Tq^{n-3}$ to
+$P_{\rm DP}(G,H)-P(G,q)$. Summing these terms
+gives $Dq^{n-3}$.
+
+All other trivial-image cyclic subsets have rank
+at least three, so Lemma \ref{lem:trivial} bounds
+the sum of their absolute differences by
+$CDq^{n-4}$, with $C$ a fixed finite constant.
+
+If $A$ is not trivial-image, one of its components
+contains an essential simple cycle: the loops of
+a graph are generated by its simple cycles, with
+conjugating paths, so a nontrivial image requires
+at least one nontrivial simple cycle image.
+By Lemma \ref{lem:distance}, that cycle has length
+at least $s$, so $A$ has rank at least $s-1$.
+Both anticoloring counts lie between zero and
+$q^{c(A)}$, so their absolute difference is at
+most
+\[
+                      q^{c(A)}\le q^{n-s+1}.
+\]
+There are at most $2^e$ such subsets.
+
+Combining the estimates, every cover with $D>0$
+has
+\[
+ P_{\rm DP}(G,H)-P(G,q)
+       \ge Dq^{n-3}-CDq^{n-4}-2^e q^{n-s+1}>0
+\]
+for all sufficiently large $q$: here $s\ge6$ and
+$D$ is an integer at least one. The canonical
+cover is available, so a nonflat full cover cannot
+minimize.
+\end{proof}
+
+\section{Finite quotients characterize eventual equality}
+\begin{theorem}\label{thm:criterion}
+For a graph $G$ constructed from $\mathcal P$, the
+following equivalence holds:
+\[
+\begin{split}
+ &P_{\rm DP}(G,q)=P(G,q)\ \text{for all sufficiently
+ large integers }q\\
+ &\hspace{35mm}\Longleftrightarrow\quad
+ \Gamma\ \text{has no nontrivial finite quotient}.
+\end{split}
+\]
+If $\Gamma$ has a nontrivial finite quotient,
+then $P_{\rm DP}(G,q)<P(G,q)$ for all sufficiently
+large integers $q$.
+\end{theorem}
+\begin{proof}
+Suppose first that $\Gamma$ has no nontrivial
+finite quotient. Every homomorphism $\Gamma\to S_q$
+is trivial, as its image is a finite quotient.
+Hence every flat permutation representation
+in the spanning-tree gauge is canonical.
+Proposition \ref{prop:flat} proves eventual
+equality of the two counting functions.
+
+Conversely let $Q$ be a nontrivial finite
+quotient of $\Gamma$, and write $h=|Q|\ge2$.
+For each $q$, use the label action consisting
+of $\lfloor q/h\rfloor$ regular orbits of $Q$
+and $f=q\bmod h$ singleton trivial orbits,
+pulled back along the quotient map $\Gamma\to Q$.
+This is a full flat cover.
+
+At least one presentation generator has a
+nontrivial image in $Q$, since the quotient
+map is onto. Its simple generator cycle has
+length $s$ and is essential. Under the label
+action the holonomy on this cycle has exactly
+$f$ fixed labels, because a nonidentity element
+acts fixed-point-freely on each regular orbit.
+
+In the inclusion--exclusion formula comparing
+this flat cover $H$ with $H_0$, all edge subsets
+of rank less than $s-1$ have trivial-image
+components and hence have equal anticoloring
+counts. Any nontrivial-image subset of rank
+exactly $s-1$ contains an essential cycle of
+length $s$; its cyclic component has precisely
+$s$ vertices. Such an essential shortest cycle
+is induced, as observed after Lemma
+\ref{lem:distance}, so the subset consists
+of the cycle and isolated vertices.
+Its sign in the formula is positive because
+$s$ is even. Its anticoloring count is at most
+the canonical value, so these differences are
+nonnegative in $P(G,q)-P_{\rm DP}(G,H)$.
+In particular the selected generator cycle
+contributes
+\[
+                      (q-f)q^{n-s}.
+\]
+All remaining subsets with possibly changed
+counts have rank at least $s$, each changing
+by absolute magnitude at most $q^{n-s}$.
+Therefore
+\[
+ P(G,q)-P_{\rm DP}(G,H)
+       \ge (q-f-2^e)q^{n-s}>0
+\]
+for all sufficiently large $q$, because
+$f<h$ is uniformly bounded. Since
+$P_{\rm DP}(G,q)\le P_{\rm DP}(G,H)$, this proves
+eventual strict inequality.
+\end{proof}
+
+\section{Undecidability and its consequences}
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Suppose an algorithm decided eventual equality
+under the stated graph promises.
+Given a finite group presentation, apply the
+explicit finite construction in Section 2; this
+requires no solution of the group word problem.
+Lemma \ref{lem:graph} ensures that every edge of
+the resulting connected simple graph is in a
+triangle, and Theorem \ref{thm:criterion} ensures
+that it satisfies the promised eventual dichotomy.
+The answer of the graph algorithm is affirmative
+if and only if the presented group has no
+nontrivial finite quotient. This would decide
+the existence of such a quotient, contradicting
+Bridson--Wilton \cite[Theorem A]{BW}.
+\end{proof}
+
+\begin{corollary}
+There is no semidecision procedure accepting
+exactly the eventual-equality graphs, even
+under the promises of Theorem \ref{thm:main}.
+\end{corollary}
+\begin{proof}
+Existence of a nontrivial finite quotient of a
+finitely presented group is recursively enumerable:
+enumerate finite permutation groups (or merely
+all tuples of permutations on successively larger
+finite sets), and test the finitely many relators
+and nontriviality. If there were such a
+semidecision procedure for the graph property,
+compose it with the construction to semidecide
+the absence of a nontrivial finite quotient.
+Running the two semidecision procedures in
+parallel would decide the existence problem,
+contrary to \cite{BW}.
+\end{proof}
+
+\begin{corollary}
+There is no computable function $N(n)$ which
+bounds the stabilization threshold of the
+comparison between the DP color function and
+the chromatic polynomial for $n$-vertex graphs
+in the constructed class. Namely, it cannot
+be guaranteed that for every such graph, one
+of the two relations $=$ and $<$ holds for all
+$q\ge N(n)$.
+\end{corollary}
+\begin{proof}
+Otherwise, given an input presentation, construct
+$G$, compute $N(|V(G)|)$, and evaluate the two
+counting functions at $q=\max(1,N(|V(G)|))$.
+For a fixed finite graph and a fixed integer $q$,
+these evaluations are computable by exhaustive
+enumeration of full permutation covers and of
+label assignments, as full covers suffice for
+the DP minimum. The assumed stabilization
+bound would then decide which relation holds
+eventually. Theorem \ref{thm:criterion} and
+\cite{BW} contradict this.
+\end{proof}
+
+\section{Scope and prior work}
+The reduction establishes a computational barrier
+to the family-classification question of \cite{DY};
+it does not rule out nonalgorithmic mathematical
+characterizations of these families. All graphs
+in the reduction have odd girth three and the
+same local property that every edge lies in a
+triangle, while their eventual DP behavior encodes
+a global finite-quotient property of a group.
+The result does not settle whether every graph's
+DP color function is eventually quasipolynomial.
+It concerns eventual comparison with the ordinary
+chromatic polynomial.
+
+The triangular forcing principle is related to our
+companion work on nonpolynomial DP color functions
+and arbitrary quasiperiods. Here, by using sufficiently
+long essential loops, the proof avoids any assumption
+of permutation stability of arbitrary infinite groups.
+The finite-group undecidability input is entirely
+the theorem of Bridson and Wilton \cite{BW}.
+A targeted literature search on December 22, 2026
+for DP color function undecidability, eventual
+chromatic equality, finite quotients, AIRR and AIxiv
+located no matching theorem. This is a provisional
+novelty assessment, not external peer review.
+The reduction is effective and the counting estimates
+are analytic; no numerical experiments are required.
+
+\begin{thebibliography}{9}
+\bibitem{KM}
+H. Kaul and J. A. Mudrock,
+On the chromatic polynomial and counting DP-colorings
+of graphs,
+\emph{Advances in Applied Mathematics} \textbf{123} (2021),
+102131.
+\href{https://arxiv.org/abs/1904.07697}{arXiv:1904.07697}.
+\bibitem{DY}
+F. Dong and Y. Yang,
+DP color functions versus chromatic polynomials,
+\emph{Advances in Applied Mathematics} \textbf{134}
+(2022), 102301.
+\href{https://arxiv.org/abs/2105.11081}{arXiv:2105.11081}.
+\bibitem{BW}
+M. R. Bridson and H. Wilton,
+The triviality problem for profinite completions,
+\emph{Inventiones Mathematicae} \textbf{202} (2015),
+839--874.
+\href{https://arxiv.org/abs/1401.2273}{arXiv:1401.2273}.
+\bibitem{Hatcher}
+A. Hatcher, \emph{Algebraic Topology},
+Cambridge University Press, 2002.
+\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Author's edition}.
+\end{thebibliography}
+\end{document}
+
