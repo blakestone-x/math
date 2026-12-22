@@ -1,5 +1,7 @@
 # Math proofs
 
+**Newest audited releases (22 December 2026):** [ranked research index](research-review/2026-12-22/README.md). See this index for the exact scope, proof and audit for the latest work, including the announced Conlon–Lee positive graph theorem prior-art update.
+
 ## Start here: strongest results
 
 ### Priority review map (22 December 2026)

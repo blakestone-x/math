@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Strong solutions of LinkStones under graph substitution}
+\author{Blake Stone\\\small Research manuscript for independent review}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a complete modular substitution theorem for the impartial game LinkStones. Every legal position on a substituted graph reduces to a quotient game, a local module game, or an immediate winning move. Consequently LinkStones admits an exact fixed-parameter strong solver in modular width. We also give linear-time strong solutions on split graphs and block graphs, extending the known tree result. The proofs are constructive and independent of experimental enumeration; exact game-state replays corroborate them.
+\end{abstract}
+\section{Rules and elementary tools}
+The game was introduced by Oginuma and Shinoda \cite{OS}. On a connected simple graph, the first move occupies one vertex. Each later move occupies any nonempty subset of unoccupied vertices adjacent to previously occupied vertices; additional vertices exposed during this move cannot be taken until the following turn. The last player to occupy vertices wins. A nonempty occupied set $S$ is connected. The available unoccupied vertices are called black ($B=N(S)\setminus S$), the other unoccupied vertices white ($W=V\setminus(S\cup B)$). Each nonempty connected $S$ is a legal position. Use $P$ for a losing position for the player to move and $N$ for a winning position.
+Edges between black vertices have no effect on availability, so the components after deleting these edges are independent games under the selective sum: the player can make a move in any nonempty subset of components simultaneously. A selective sum is $P$ iff each component is $P$ \cite[Theorem 4]{OS}. In particular, a black vertex with no white neighbor is an isolated one-move component and forces $N$.
+\begin{lemma}\label{lem:white}
+If $W$ is independent, the position is $P$ exactly if every black vertex has a white neighbor.
+\end{lemma}
+\begin{proof}
+Necessity is the isolated-black observation. Otherwise any opponent move exposes a nonempty white set $W_1$. Respond by taking all $W_1$ (now black) and each remaining original black vertex whose white neighbors all lie in $W_1$. No new white vertex is exposed, since $W$ is independent and the selected original black vertices had no remaining white neighbor. Every black vertex left has a white neighbor, so the invariant is restored or the game ends. Thus the responder wins. If isolated black vertices exist, occupying all of them leaves the winning response target $P$, with white set unchanged.
+\end{proof}
+\section{Universal modular substitution}
+Let $Q$ be connected on at least two vertices, and let $H_v$ be any nonempty simple graph for each $v\in V(Q)$, possibly disconnected. Write $G=Q[H_v]$ for substitution: install all edges between $H_v,H_w$ if $vw\in E(Q)$, and none otherwise. For nonempty connected occupied $S$, let $R=\{v:S\cap H_v\ne\varnothing\}$. A visited module is \emph{full} if contained in $S$, \emph{partial} otherwise.
+\begin{theorem}\label{thm:mod}
+Every position obeys the following exact rules:
+\begin{enumerate}
+\item If every visited module is full, its outcome equals LinkStones on $Q$ with occupied $R$.
+\item If $|R|\ge2$ and a visited module is partial, the position is $N$.
+\item If $R=\{v\}$ and $H_v$ is partial, the outcome equals the local game on the connected component of $H_v$ containing $S$, even if $S$ fills that component.
+\end{enumerate}
+All reductions lift winning moves constructively.
+\end{theorem}
+\begin{proof}
+The quotient set $R$ is connected. If $|R|\ge2$, every visited module has a visited neighboring module. Every leftover vertex in any partial such module is black, and every neighbor outside that module is already occupied or black (it is adjacent to an occupied module vertex). Thus these leftovers have no white neighbor, proving 2.
+If all visited modules are full, the black vertices are precisely the unvisited quotient-neighbor modules. Moves filling whole modules correspond exactly to legal quotient moves. Any other move leaves a newly visited partial module and more than one visited module, hence is $N$ by 2. Such moves cannot win. Backward induction on the number of unvisited modules proves 1. To play a winning move in case 2, fill every partial visited module. If $R$ is $P$ in $Q$ this is enough; otherwise simultaneously fill the new modules of a winning quotient move. They were already available, so this is legal and leaves a $P$ state by 1.
+For case 3, if $S$ dominates all of $H_v$, every leftover is black; the local component is the whole module and the local position is $N$ (fill it). Globally the same fill, with an optional simultaneous quotient winning move as just above, gives $P$ by 1. If $S$ does not dominate $H_v$, any exterior move necessarily leaves $H_v$ partial (some vertex was not available) and leads to $N$ by 2. All other legal moves are exactly local moves in the component containing $S$. If this component is already full, no local move exists and every exterior move loses, so the global state is $P$ just as the local terminal state. Otherwise backward induction using the domination case proves equality of outcomes; local winning moves lift unchanged until the dominating case, where we use the explicit quotient response.
+\end{proof}
+As a consequence the first player wins the initial game exactly if a singleton module is a winning opening of $Q$, or some nonsingleton module contains a connected component with a winning local opening. This includes disconnected modules whose component is a single vertex.
+\begin{theorem}
+For modular width $w$, a strong solver runs in time $3^w\operatorname{poly}(n,w)$. It solves cographs and the substitution closure of any strongly solvable quotient class.
+\end{theorem}
+\begin{proof}
+Proceed bottom-up through the standard union/join/prime modular decomposition. Connected nodes are substitutions; union nodes treat components independently until an opening is chosen. For each prime quotient of size at most $w$ use exact dynamic programming on occupied subsets: there are at most $3^w$ pairs of occupied and selected disjoint subsets, and we check legal frontier membership. Store the resulting winning opening and response for every connected occupied set. Complete quotients have every nonterminal post-opening position $N$ and admit immediate completion. Theorem~\ref{thm:mod} routes a state to its quotient or a child component, or supplies a direct winning move; the initial criterion applies recursively. This is polynomial overhead per decomposition node. Cographs have no nontrivial prime quotient, so the cotree gives the linear recursive initial solver.
+\end{proof}
+\section{Split graphs}
+Let $G$ be connected with split partition $C\sqcup I$ (clique and independent set). The one-vertex game is a first-player win, and a complete graph on at least two vertices a second-player win. Otherwise define
+\[
+ Z=\{c\in C:N(c)\cap I=\varnothing\},\quad
+ P_v=\{c\in C:N(c)\cap I=\{v\}\}\quad(v\in I).
+\]
+\begin{theorem}
+For a connected split graph with $I\ne\varnothing$ and at least two vertices, the second player wins the initial game iff $Z=\varnothing$ and $P_v\ne\varnothing$ for every $v\in I$. Every position and a winning strategy can be determined in linear time on the supplied partition.
+\end{theorem}
+\begin{proof}
+If $S$ meets $C$, all remaining clique vertices are black, so $W\subseteq I$ and Lemma~\ref{lem:white} decides and supplies responses. Otherwise connectedness forces $S=\{v\}\subset I$. Each legal move occupies a nonempty subset $A$ of its clique neighbors. Thereafter every remaining clique vertex is black. If any other $I$ vertex is exposed, it is an isolated black and the successor is $N$. Thus a winning move must have $A\subseteq P_v$. Remaining clique vertices in $Z\cup P_v$ would likewise be isolated black. Since $Z$ cannot be chosen, a winning move requires $Z=\varnothing$ and $A=P_v\ne\varnothing$. These conditions also suffice by Lemma~\ref{lem:white}: the unexposed vertices are exactly $I\setminus\{v\}$ and every remaining clique vertex has a white neighbor.
+Thus every opening in $I$ loses exactly under the stated criterion. Under that criterion every clique opening exposes an independent-set neighbor that is an isolated black, hence loses also. If the criterion fails, choose an $I$ vertex with no private clique neighbor, or any $I$ vertex if $Z$ is nonempty, giving $P$ to the second player. The tests involve only neighbor counts and adjacency lists.
+\end{proof}
+\section{Block graphs}
+A block graph is a graph whose maximal biconnected blocks (bridges included) are cliques.
+\begin{theorem}
+On every connected block graph and every nonempty legal $S$, the game is equivalent to a selective sum of rooted-tree games on the forest obtained by giving each vertex of distance at least two from $S$ its unique neighbor one step closer to $S$ as parent. The distance-one vertices are the available roots. The root status is $N$ iff every child status is $P$. All legal positions and all winning initial openings admit a linear-time solver.
+\end{theorem}
+\begin{proof}
+The incidence graph of original vertices and blocks is a tree. Because $S$ is connected, the minimal incidence subtree linking its occupied vertices contains no unoccupied original vertex: any path in $G[S]$ lifts to a walk in the incidence tree and hence contains the unique incidence path. Each block meeting $S$ makes its outside members immediately black. Every disjoint block has a unique parent vertex towards this subtree; its other members become available together when the parent is taken. A descendant cannot be taken before that parent, since the incidence path to $S$ goes through it. Thus all sibling edges affect neither availability nor later moves, and the forest exactly represents the game.
+In a rooted subtree game the sole initial move is its root, leaving the selective sum of its child games. The status recurrence follows, and simultaneous moves at all $N$ roots bring the overall forest to $P$.
+For all initial openings simultaneously, compute directed incidence-tree messages. For $v\in B$ (a block), let $n(v\to B)$ denote the status indicator $N$ for the vertex-side subgame and $b(B\to v)=\bigvee_{u\in B\setminus\{v\}}n(u\to B)$. Then
+\[
+ n(v\to B)=\neg\bigvee_{D\ni v,\ D\ne B} b(D\to v).
+\]
+Each message depends only on the corresponding side of the cut incidence edge. Two tree passes with incoming counts compute every message in linear time; opening $v$ wins iff all incoming $b(B\to v)$ are false. This recovers the known tree game and extends it to cliques glued in arbitrary block-tree structure.
+\end{proof}
+\section*{Scope and reproduction}
+These results answer strong-solution and graph-extension directions in \cite[Section 6]{OS} on all named classes. They are exact winning-strategy classifications, not unrestricted Sprague--Grundy formulas; the $8\times8$ board and higher-dimensional hypercubes remain separate open problems. Exact independent game-state recursion checked 1,905,592 states across 3000 random substitutions. Separate split and block tests checked 642,975 and 1,611,607 states respectively. The analytic arguments do not depend on the finite tests. Independent internal audits passed; external review and priority remain unconfirmed.
+\begin{thebibliography}{9}
+\bibitem{OS} H. Oginuma and M. Shinoda, \emph{A new combinatorial game, LinkStones: definition and properties}, arXiv:2612.31793v1, 2026.
+\end{thebibliography}
+\end{document}

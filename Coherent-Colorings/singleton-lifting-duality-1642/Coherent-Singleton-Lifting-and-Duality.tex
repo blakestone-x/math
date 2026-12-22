@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Lifting singleton coherent colorings from two colors to every number of colors}
+\author{Blake Stone\\\small Research manuscript for independent review}
+\date{22 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove a general reduction: on any restriction-closed class of matroids, the singleton coherent two-coloring property implies the singleton coherent $k$-coloring property for every positive integer $k$. Applying Bérczi--Chandrasekaran--Király--Szabo's graphic two-color theorem answers affirmatively the first part of their Question 3 for all graphic matroids and all $k$. A separate duality transfer proves the two-color property for all cographic matroids, so the lifting theorem also covers cographic matroids for every $k$. The argument gives a polynomial-call reduction to constructive two-coloring and ordinary matroid-union oracles.
+\end{abstract}
+\section{Definitions}
+For a matroid $M$ on $E$ and marks $x,y\in E$, say a partition $F_1,\ldots,F_k$ is coherent if both $F_i\setminus\{x\}$ and $F_i\setminus\{y\}$ are independent in $M$ for every $i$. Denote by $P_k$ the property that separate $k$-colorability after deleting either mark implies such a coherent partition. Empty classes are allowed. The marks may be assumed distinct. This is the singleton question in \cite[Section 7, Question 3]{BCKS}.
+
+\section{Lifting the number of colors}
+\begin{theorem}[Two colors imply arbitrary colors]\label{lift}
+Let $\mathcal C$ be a class of finite matroids closed under restriction. If every matroid in $\mathcal C$ satisfies $P_2$, then every matroid in $\mathcal C$ satisfies $P_k$ for every integer $k\ge1$.
+\end{theorem}
+\begin{proof}
+Fix $k\ge2$ and $M\in\mathcal C$. Write $U_k$ for its $k$-fold matroid union, whose independent sets are exactly those partitionable into $k$ independent sets of $M$. By the two deletion hypotheses, if $E$ is not independent in $U_k$, it has a unique $U_k$-circuit $C$: the one obtained by adding $x$ to the independent set $E\setminus\{x\}$, which must also contain $y$. Otherwise any partition of $E$ works.
+
+Every proper subset of $C$ is independent in $U_k$, and the matroid-union rank criterion gives $|C|=k r_M(C)+1$. Thus any partition of $C\setminus\{x\}$ into $k$ independent sets consists of $k$ bases of $M|C$. It is sufficient to find a coherent coloring on $C$: choose a partition of $E\setminus\{x\}$ initially and retain its outside-$C$ pieces. The intersection of each initial class with $C$ is a basis of $C$ by saturation; its outside piece is independent in $M/C$. Any independent set in $C$ after either marked deletion can be extended to a basis of $C$ and combined with this outside piece, proving the extension.
+
+Work henceforth in $M|C$ and put $r=r_M(C)$. Choose any partition $\mathcal B^0=(B_1^0,\ldots,B_k^0)$ of $C\setminus\{x\}$ into bases. For any such base partition $\mathcal B$ and distinct $i,j$, the set $B_i\cup B_j\cup\{x\}$ has a unique circuit $K_{ij}$ in the two-fold union, containing $x$. It is dependent since it has $2r+1$ elements. Set $S_{ij}=K_{ij}\setminus\{x\}$. Since $|S_{ij}|=2r_M(S_{ij})$ and its two intersections with $B_i,B_j$ are independent, each intersection is a basis of $S_{ij}$. A \emph{pair move} repartitions $S_{ij}$ into any two bases of that restriction, keeping all other assignments unchanged. This produces another partition into full bases: replacing an independent subset by another basis of its own span preserves independence with the unchanged outside part.
+
+Let $\mathcal R$ be the set of base partitions reachable from $\mathcal B^0$ by pair moves. Define the set of reachable exchange elements
+\[
+ R=\{z\in C\setminus\{x\}:\exists\,\mathcal B\in\mathcal R,\ i\text{ with }z\in B_i
+          \text{ and }B_i-z+x\text{ a basis}\}.
+\]
+For any reachable partition and any pair $i,j$, we claim $S_{ij}\subseteq R$. For $z\in S_{ij}$, both $K_{ij}-x$ and $K_{ij}-z$ are two-fold-union independent. The restriction to $K_{ij}$ satisfies $P_2$, giving a coherent two-coloring with marks $x,z$. Its ground has odd size $2r_M(K_{ij})+1$, and either deletion leaves two bases. Therefore the two marks lie in the same larger class. Deleting $x$ gives two bases of $S_{ij}$; deleting $z$ gives two bases including $x$ instead. Extend this pair move to $B_i,B_j$ by keeping all outside elements fixed. Since a basis of $K_{ij}$ spans $S_{ij}$ and vice versa, the resulting full basis still admits the direct exchange of $z$ for $x$. This proves $z\in R$.
+
+Every pair move between reachable partitions exchanges only elements of its $S_{ij}\subseteq R$, replacing bases of that set by other bases. Consequently for each fixed $j$ the flat
+\[
+                      \operatorname{cl}(B_j\cap R)
+\]
+is the same in every reachable partition: in a changed class, the elements of $R$ outside $S_{ij}$ remain, and those inside span the same $S_{ij}$.
+
+Now take any $z\in R$ and a witnessing partition $\mathcal B$ where $z$ is directly replaceable in $B_i$. For every $j\ne i$, the set $(B_i-z+x)\cup B_j$ is two-fold-union independent. Hence $z$ lies in the unique circuit $K_{ij}$ of $B_i\cup B_j\cup\{x\}$, i.e. in $S_{ij}$. It is consequently spanned by $B_j\cap S_{ij}$, which is contained in $B_j\cap R$. For $j=i$, it already belongs to $B_i\cap R$. The invariance of these spans shows that every initial $B_j^0\cap R$ spans all of $R$.
+
+Since the initial intersections are independent and partition $R$, we have $|R|=k r_M(R)$. Furthermore $x\in\operatorname{cl}(R)$: in any initial basis, its fundamental circuit with $x$ is nontrivial (a loop $x$ could not survive deletion of $y$), and every other circuit element is directly replaceable by $x$ in that basis and hence belongs to $R$. Therefore
+\[
+ |R\cup\{x\}|=k r_M(R\cup\{x\})+1,
+\]
+so $R\cup\{x\}$ is dependent in the $k$-fold union. The minimality of the circuit $C$ forces $R\cup\{x\}=C$. In particular $y\in R$. Choose its witnessing reachable base partition of $C-x$ and place $x$ in the color containing $y$. Deleting $x$ returns the base partition, and deleting $y$ uses the direct exchange, giving coherence. The extension outside $C$ completes the proof.
+\end{proof}
+
+\paragraph{Algorithmic reduction.}
+With access to constructive $P_2$ on restrictions and ordinary matroid union, one need not search the graph of all reachable partitions. Start a queue of elements of the fundamental circuits of $x$ in the initial bases (other than $x$), storing their witnessing initial partitions. For each newly added $z$ with witnessing partition and color $i$, find each circuit $K_{ij}$ by deleting or testing elements in the two-fold union; for each new element $w\in S_{ij}$, a call to $P_2$ on $K_{ij}$ with marks $x,w$ constructs its witness partition by the move above. Store each element only once. The process terminates in at most $|C|$ additions. Every move used in stored witnesses exchanges only elements included in the final queue, so the span-invariance argument of the proof applies to this final $R$. Each processed element is spanned by every original $B_j^0\cap R$; as before, $R=C-x$, so a witness for $y$ is stored. This uses $O(k|C|)$ pair-circuit computations and at most $|C|$ successful two-color oracle calls, plus ordinary finite matroid operations. It is a polynomial-call reduction, not an unconditional algorithmic claim for an arbitrary class.
+
+\section{A duality transfer for two colors}
+\begin{theorem}\label{dual}
+If a class $\mathcal C$ is closed under restrictions and parallel extensions and every member satisfies $P_2$, then every dual of a member of $\mathcal C$ satisfies $P_2$.
+\end{theorem}
+\begin{proof}
+Let $M=N^*$ with $N\in\mathcal C$, rank $r$. Separate two-colorability of $E-x$ in $M$ is equivalent to existence of two disjoint bases in the parallel extension $N+x'$ (where $x'$ copies $x$): by duality each complement of a color class contains a basis of $N$, so those bases can intersect only at $x$; two occurrences of $x$ can be separated by the parallel copy. Conversely such bases map back to bases intersecting at most in $x$, and their elements other than $x$ can be placed in separate classes, distributing other elements arbitrarily. The same holds for $y$.
+
+If $N$ already has two disjoint bases, distributing elements between them yields ordinary two-colorability of $M$, hence coherence. Otherwise the two-fold union rank of $N$ on $E$ is exactly $2r-1$, because adding $x'$ permits rank $2r$. Choose a union basis $K\subseteq E$ of that size. In the common parallel extension $N'=N+x'+y'$, neither new copy lies in the union closure of $K$, as each alone raises the rank of $E$. Thus $K+x'$ and $K+y'$ partition into two bases of $N'$. Restrict to their union $K+x'+y'$ and apply $P_2$ with marks $x',y'$. Its larger class contains both marks; write it as $J+x'+y'$ and the other class as $T$. Then $T,J+x',J+y'$ are bases in $N'$. Neither original mark can lie in $J$, since it would remain parallel to the corresponding new copy after deleting the other mark. Thus $T,J+x,J+y$ all are bases of $N$. Partition $E$ into $R$ containing $T\cup\{x,y\}$ and $S$ containing $J$, distributing leftovers arbitrarily. These required sets are disjoint. $S$ is $M$-independent since its complement contains $T$; $R-x$ and $R-y$ are $M$-independent since their complements contain $J+x$ and $J+y$, respectively. This is the coherent two-coloring.
+\end{proof}
+
+\begin{corollary}
+Every graphic and every cographic matroid satisfies $P_k$ for all $k\ge1$. This answers the graphic $k\ge3$ part of Question 3 affirmatively and settles the cographic subfamily of the regular-matroid clause.
+\end{corollary}
+\begin{proof}
+Graphic matroids are restriction- and parallel-extension-closed, and \cite[Theorem 1.5]{BCKS} proves their $P_2$ property. Apply Theorem~\ref{lift}. Theorem~\ref{dual} gives $P_2$ for cographic matroids, which are restriction-closed; apply Theorem~\ref{lift} again.
+\end{proof}
+
+\paragraph{Scope.}
+The lifting theorem also propagates the two-color paving-matroid theorem and any future restriction-closed two-color result. It does not prove $P_2$ for general regular matroids or arbitrary mark sets $X,Y$. The published paper's separate binary counterexample and the later simple-binary counterexample are not new claims here. This work uses the standard matroid-union theorem of Edmonds and credits the original graphic two-color theorem. Targeted December 22 literature search found no matching lifting result. Independent internal audit completed; external review remains necessary.
+
+\begin{thebibliography}{9}
+\bibitem{BCKS} K. Bérczi, K. Chandrasekaran, T. Király, D. P. Szabo, \emph{Coherent Colorings of Matroids}, \href{https://arxiv.org/abs/2612.26857}{arXiv:2612.26857v1}, December 2026.
+\bibitem{Edmonds} J. Edmonds, \emph{Minimum partition of a matroid into independent subsets}, J. Res. Natl. Bur. Standards Sect. B 69B (1965), 67--72.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,952 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\raw}{\mathcal W}
+\newcommand{\BK}{\mathsf K}
+\title{Actual hard-selection branching Brownian genealogy:\\
+direct continuum transfer and exponential-tail mechanism}
+\author{Blake Stone\\\small Internally audited research manuscript for independent review}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a direct proof of the finite-dimensional genealogy limit for binary rate-one
+branching Brownian motion in which the leftmost particle is removed at every
+birth to preserve population size \(N\). The limiting clock is
+\(\Lambda(dp)=2\pi^2\,dp\) on physical time \((\log N)^3\).
+The route works with inherited ancestral colors and actual retained
+lineages, not with genealogies of a positionally coupled barrier process.
+We give a separate exponential-tail mechanism based on unbranched Brownian
+snippets with absolutely continuous terminal shifts. The combined argument,
+including the deterministic-time marginal and burn-in proof, has passed
+independent internal mathematical audits. This manuscript has not undergone
+external peer review or formal verification.
+\end{abstract}
+\tableofcontents
+
+\section{Precise scope, review status, and normalization}
+The actual process has \(N\) independent standard Brownian motions on the
+line. Each particle, independently at rate one, is replaced by two particles
+at its current location; immediately retain the \(N\) rightmost particles.
+The genealogy is the actual binary parent--child tree, with selected labels
+removed. With probability one the only ties at a birth (apart from possible
+initial ties at time zero) are the two children of that parent; deleting
+either of those has identical ancestral meaning. No time-dependent tie
+rule is needed. Initial configurations may be arbitrary deterministic
+\(N\)-point multisets.
+
+Write \(L=\log N\), \(\ell=\log L\) and
+\[
+ X=\sqrt2\,y-2t,\qquad K=\pi^2.
+\]
+In these critical coordinates the individual motion has generator
+\(\partial_x^2-2\partial_x\); the full binary branching generator adds \(+1\)
+in the first moment. Thus \(\raw=\sum e^X\) is the critical full
+nonnegative martingale and the weighted spine is centered Brownian motion
+of variance \(2\). For selected particles \(\raw\) is a supermartingale
+because deletion removes nonnegative mass. We do not assume an exact
+selected-speed theorem. The deterministic analytic frame
+\[
+ \lambda=-K/L^2+6K\ell/L^3,\qquad Y=X-\lambda t
+\]
+is used only on short cubic windows. In the leading diffusive monitoring
+frame we instead use \(X+Kt/L^2\).
+
+Here is the precise main theorem.
+\begin{theorem}[Actual hard-selection genealogy]\label{thm:scope}
+There is a deterministic burn-in \(B_N=O(L^2\ell)=o(L^3)\) such that,
+uniformly in deterministic starting configurations and deterministic windows
+entirely after \(B_N\), the actual retrospective partitions of a fixed
+uniform distinct \(k\)-sample at times \(sL^3\) converge in finite-dimensional
+distributions to the Bolthausen--Sznitman coalescent with
+\(\Lambda(dp)=2\pi^2\,dp\). No convergence in a common-clock \(J_1\)
+topology is asserted. The independent exponential-tail mechanism below
+gives uniform integrability of every fixed positive power of the
+scaled finite-sample most-recent-common-ancestor time for the two-sided
+stationary process. In that setting,
+\[
+ \E T_2/L^3\longrightarrow (2\pi^2)^{-1},\qquad
+ \E T_3/\E T_2\longrightarrow 5/4,\qquad
+ \E T_4/\E T_2\longrightarrow 25/18 .
+\]
+For finite deterministic histories with unrelated initial roots the last
+statement must instead be interpreted for censored ages, or windows with
+a sufficiently long preceding history; an uncensored age need not exist
+if the sample has distinct initial ancestors. We do not assert genealogies
+across the arbitrary initial burn-in.
+\end{theorem}
+
+The distinction from prior art is essential. The absorption model of
+Berestycki, Berestycki and Schweinsberg \cite{BBS} has the predicted
+coalescent genealogy but does not keep exactly \(N\) rightmost labels.
+Maillard's positional sandwich \cite{Maillard} explicitly does not preserve
+the genealogical tree. The actual hard-selection problem is identified as
+open in Tough's multicolor paper \cite{Tough} and the 2024 paper
+on non-local competition \cite{Nonlocal}; recent noisy-selection
+models are different processes. Our targeted search of 22 December
+found no earlier proof for this exact actual hard-selection model. This
+is not a certification of priority.
+
+\section{Minimal deterministic-time marginal inputs}
+\label{sec:marginal}
+This section states the interface to the separate direct continuum
+macro/recovery proof; it is not an appeal to an exact-speed result.
+For a translated configuration write \(W=\sum_i e^{x_i}\), top \(F=\max_i
+x_i\), \(w=W e^{-F}\), and \(h=\log W-L-2\ell\). Define the canonical
+clipped sine
+\[
+ J=W^{-1}\sum_i e^{x_i}\sin\!\left(\pi(x_i-h)/L\right)
+                 \one_{\{h\le x_i\le h+L\}},
+ \quad
+ \omega_i=\frac{e^{x_i}\sin(\pi(x_i-h)/L)\one_{\{h\le x_i\le h+L\}}}
+ {WJ}.
+\]
+Use the positive padded projection
+\[
+ G=W^{-1}\sum_i e^{x_i}
+ \sin\!\left(\frac{\pi(x_i-\log W+L+3\ell)}{L+4\ell}\right)
+ \one_{\{\log W-L-3\ell\le x_i\le\log W+\ell\}}.
+\]
+It has deterministic floor \(c\ell/L\le G\le1\) and
+\(|G-J|\le C\ell/L\). Broad Good means \(w\le L^C\) and fixed positive
+raw mass fraction in depths \([L/4,L/2]\) below the top. It implies
+\(J\ge c>0\). Denote a more restrictive Good state with converging
+canonical profile by \({\rm Good}_N\).
+The required direct finite-diffusive-window lemma is:
+\begin{enumerate}
+\item Uniformly from every deterministic shape, broad Good is reached in
+time at most \(C L^2\) with a fixed positive probability, at an observable
+time. There is uniform conditional broad Good closure on suitable compact
+fixed diffusive lags, with failure \(O(\sqrt{\ell}/L)\).
+\item After time \(B_N=O(L^2\ell)\), at \emph{every deterministic time}
+uniformly in the law at time zero,
+\[
+\begin{aligned}
+ \Pp({\rm not\ broad\ Good})&=O(\sqrt{\ell}/L),\qquad
+ \E[1/G;{\rm not\ Good}_N]=o(1),\\
+ \Pp(G<C_0\ell/L)&=O(\ell^{3/2}/L^2).
+\end{aligned}
+\]
+for each fixed relevant \(C_0\), and
+\[
+ \Pp(G\le u)\le C u\sqrt{\ell}/L+C\ell^{3/2}/L^2
+ \quad(c\ell/L\le u\le u_*).
+\]
+Thus inverse moments \(G^{-1-\gamma}\) with fixed log factors are uniformly
+bounded and uniformly integrable for some (indeed any fixed) \(0<\gamma<1\).
+Also \(\Pp(w<L^\eta)=O(L^{-2+\eta}\operatorname{poly}(\ell))\)
+for a fixed small \(\eta>0\).
+\item Uniformly at these times, the old-frame normalized weighted
+canonical profile converges weakly to \((\pi/2)\sin(\pi v)\,dv\) on
+\([0,1]\); \(J\to\pi/4\), \(\max_i\omega_i\to0\), and the actual minimum
+\(m\ge h-O_{\Pp}(1)\). With \(r_m=N e^m/W\), put
+\[
+ Z_j=L^2(r_m/G)(1+|m-h|)(1+\log_+(1/G))^j,\quad
+ F_*(u)=L^2\E[(r_m/G)(1+|m-h|)\one_{\{G\le u\}}].
+\]
+Each fixed \(Z_j\) is uniformly integrable and
+\(F_*(u)\le C u^\gamma+C L^{-c}\operatorname{poly}(\ell)\);
+in particular \(\ell^j F_*(C_0\ell/L)=o(1)\) for each fixed \(j,C_0\).
+\end{enumerate}
+The inverse and minimum estimates are unconditional deterministic-time
+marginals, not marginals at a selected stopping time or at a birth-clock
+event. This distinction will be used in the trim compensator. The
+separate macro/burn proof gives the adaptive projection, direct weighted
+tail It\^o test, high-fill absorption queue, strong tiny virtual cap,
+small-\(w\) rescue, and deterministic offset iteration; these are the
+estimates proved in the final marginal module and checked in an independent internal audit.
+Nothing further about the selected process's asymptotic speed is needed.
+
+\section{Continuous killed heat, stopping lines, and position comparison}
+For full critical BBM, weighted many-to-one identifies the expected
+raw mass over any path event with \(e^x\) times the centered variance-two
+Brownian probability from \(x\). The same statement holds on a first-hit
+stopping line by optional stopping and truncation. The exact second
+moment of a nonnegative terminal test is the diagonal plus
+\[
+ 2\int_0^T \E\sum_{\text{live parents at }s}
+       [\text{expected full continuation test from }x]^2\,ds.
+\]
+This sums ordered distinct sibling pairs at their unique common birth.
+After any stopping line, full independent descendant subtrees may be
+attached to every contact. Actual retained labels are a subset of the
+corresponding full forests, so upper bounds may overcount; positional
+couplings are never used as ancestry.
+
+For reuse, the Dirichlet halfline reflection kernel of diffusivity one is
+\[
+ (4\pi t)^{-1/2}\{\exp[-(g-z)^2/(4t)]-\exp[-(g+z)^2/(4t)]\}.
+\]
+It gives survival \(C\min(1,g/\sqrt t)\), upper-gap Green integral
+\(C(g+1)\) for any starting point and unit target gap bin \(g\), and
+arbitrary-start late gap-bin mass \(C(g+1)/t\).
+An upper-gap source \(g\), target nearest-wall gap \(k\) in a fixed strip
+have simultaneous endpoint factors and off-diagonal bound
+\[
+ C t^{-1/2}\min(1,g/\sqrt t)\min(1,k/\sqrt t)
+       \exp[-c|x-y|^2/t].
+\tag{3.1}
+\]
+Indeed split at \(t/2\) and use the upper-halfline reflection for the
+first half and the reversed target-nearest-halfline reflection for the
+second. The first reflection factor is at most
+\(C\min(1,g/\sqrt t)(1+|z-x|/\sqrt t)\), since the intermediate gap is at
+most \(g+|z-x|\); similarly for the second. Absorb both polynomials into
+weaker Gaussian exponents and integrate the free Gaussian product.
+For unit target bins and \(t\le1\) use free Gaussian probabilities with
+\(1+t\) and gaps \(+1\), not a singular density. In a strip of width
+\(D=L+O(\ell)\), the relative principal-kernel formula is
+\[
+ \frac{2}{D}e^{-\pi^2 t/D^2}
+ \sin\frac{\pi(x-a)}D\sin\frac{\pi(y-a)}D
+ \{1+O(e^{-3\pi^2t/D^2})\}
+\tag{3.2}
+\]
+for large diffusive lags, relative uniformly at interior endpoints
+by \(|\sin(nv)|\le n\sin v\).
+
+In the analytic frame \(Y\), the weighted spine has drift \(-\lambda\)
+and growth \(e^{-\lambda t}\). On the strips used below, exponential
+gauge \(q=\lambda/2\) has bounded ratio and
+\(\lambda^2T=o(1)\) for \(T\le\delta L^3\). With width
+\(D=L+3\ell+O(1)\), cancellation of the first-mode exponent gives weighted
+growth bounds
+\[
+ E_\delta=\exp\{C[1+\delta(1+\text{fixed wall offsets})]\}.
+\]
+Write \(u_T=1+T/L^2\). Integrated parent raw occupation per upper gap bin
+from arbitrary old mass \(W\) is at most \(C E_\delta W u_T(g+1)\);
+from offset \(1\) above the lower wall it is at most
+\(C E_\delta e^{a+1}u_T(g+1)/L\). The short part follows from reflected
+Green bounds (opposite-end Green for the latter); the long part from
+(3.2). Weighted first upper contact has zero overshoot and follows by
+upper derivative flux or stopped gambler estimates.
+
+\paragraph{Separated entries.}
+At a lower wall \(a\) mark a return to \(a+1\) only after first contact
+with \(a\), then reset the pending status. The expected number of such
+separated returns over each unit time interval is \(O(N)\) uniformly.
+Embed the \(N\) current particles in independent full unit Yule forests;
+there are \(O(N)\) expected label lifetimes. Conditional reproduction tree,
+each Brownian life has uniformly bounded expected number of separated
+gap-one traversals: the probability of completing another traversal in
+remaining time at most one is bounded by a fixed \(q<1\), yielding
+a geometric bound. Inherit the pending status at births. Thus charges
+are genuine stopping times with raw \(e^{a+1}\); a path which touched
+\(a\) but has not made its next return lies at \(x\le a+1\).
+This avoids enumerating infinitely many Brownian crossings.
+
+\paragraph{True retention and positional lower comparisons.}
+A full narrow-killed path above a lower \(a_+\) is truly retained
+if full raw cap guarantees fewer than \(N\) full labels above \(a_+\)
+at each birth. Between births Brownian rank crossings do not cause
+deletion. Wide lower leakage may instead charge each actual label's
+first low contact during its own life (or birth below), at most
+\(N+2\) times the actual birth count in expectation; its full future
+raw has the charge's same mean, and counting overlapping forests only
+increases the bound.
+
+For uncolored positional lower comparisons, pair virtual and actual
+corresponding high ranks with common independent Brownian increments
+and clocks between events; extra actual labels independent.
+Sort/rematch at each birth/kill. The paired coordinate inequalities
+are preserved between events even when ranks cross; strong Markov and
+memoryless clocks preserve each marginal. For two colors, dominant
+red ranks are higher with at least as many reds and dominant blue
+ranks are lower with at most as many blues. Pair equal colors
+where possible and unmatched red against unmatched blue; births in
+the unmatched pair favor the indicated order. Top-\(N\) trimming
+preserves this order: if red counts equal, a red minimum removed
+in the dominant system forces a red minimum in the other;
+otherwise deleting one extra red cannot reverse count order or the
+remaining upper red order statistics. This gives competitive prefix
+comparison with iid colors on the same uncolored starting shape,
+without any genealogy assertion from the positional coupling.
+
+
+\section{Safe cubic denominator and ordinary short-buffer genealogy}
+For a cell of length \(T\le\delta L^3\) start with old raw \(W_0\).
+Use fixed walls in \(Y\):
+\[
+ a=\log W_0-L-2\ell-B,\quad H_h=\log W_0+\ell+R,\quad
+ H_b=\log W_0+\ell-A.
+\]
+Separated entries and the stopping-line estimates from Section 3 give
+\[
+ \Pp(\hbox{actual upper contact})\le
+ C E_\delta e^{-R}(u_T/L)(1+\delta e^{-B}).
+\tag{4.1}
+\]
+For \(H=H_h,H_b\) define
+\[
+ f_H(x)=e^x e^{(\lambda/2)(x-a)}
+       \sin\frac{\pi(x-a+2)}{H-a+4}.
+\]
+In the moving frame \((\partial^2-(2+\lambda)\partial+1) f_H
+=\beta_H f_H\) exactly, with
+\(\beta_H=-\lambda-\lambda^2/4-\pi^2/(H-a+4)^2
+=O((1+A+B+R)/L^3)\).
+For the high projection sum this smooth \emph{signed} function over all
+actual labels, including below \(a\), until high contact.
+For \(x\le a\), \(|f_H|+|f_H'|\le C e^a/L\), so the below-wall
+signed error is \(O(N e^a/L)=O(W_0L^{-3}e^{-B})\).
+For the black projection count only actual lineages that have never
+left \([a,H_b]\) since cell start; black status is killed once at the
+first exit. Inside, both are positive and \(f_{H_b}\le C f_{H_h}\).
+
+Stop at high contact, high sum \(>C'W_0\), or black sum \(<\pi W_0/16\).
+Initial projections divided by \(W_0\) tend to \(\pi/4\) by the marginal
+profile gate. Prior to stop \(cW_0\le W\le CC'L W_0\).
+Near upper gap \(g\),
+\(|f|+|f'|\le C e^x(g+1)/L\).
+The Brownian martingale quadratic is \(2\int\sum f'^2\);
+the compensated birth additions quadratic is \(\int\sum f^2\).
+Integrating parent visits and summing the geometric \(e^{-g}\)
+gives normalized high quadratic at most
+\(C E_\delta e^R (u_T/L)(1+\delta e^{-B})\); black at most
+\(C E_\delta e^{-A}u_T/L\).
+Pending below-wall paths cost negligible deterministic quadratic.
+Eigen drift before stop is bounded by \(CC'(1+A+B+R)\delta\).
+For high upward exit discard all nonnegative trim; possible negative
+below-wall trim contributes expected \(C\delta e^{-B}W_0\).
+Doob/Markov bound high-up failure by
+\(C E_\delta e^R\delta/(C')^2+C\delta e^{-B}/C'+o(1)\).
+
+Black lower exits count at most initial labels plus the number ever
+born (each label loses black status once), so their expected cost
+is \(C\delta e^{-B}W_0+o(W_0)\).
+Black upper exits are dominated by a full low-killed stopping line,
+each weight \(f_{H_b}(H_b)\le C e^{H_b}/L\).
+Mean normalized loss at most \(CE_\delta u_T/L\), diagonal normalized
+second moment at most \(CE_\delta e^{-A}u_T/L\).
+Distinct old roots give product of means. Same-root distinct exits split
+at a unique true binary birth; from parent gap \(g\), expected future
+absolute upper-exit mass is at most
+\(C E_\delta e^x[1+\delta(g+1)]/L\) (short stopped exit probability
+and long strip derivative flux). Integrate the sibling-product against
+\(C W_0E_\delta u_T(g+1)\) parent raw gap occupation, sum geometric
+\(e^{H_b-g}\), to obtain normalized second moment
+\[
+ C E_\delta^3\{e^{-A}u_T/L+(u_T/L)^2\}.
+\tag{4.2}
+\]
+
+\paragraph{Predictable pre-min trim.}
+Let \(G_h=S_h/W\) on the safe prestate. The positive margin and negligible
+signed tail imply \(G_h\ge c/L\), \(|G_h-G|\le C\ell/L\),
+\(W/W_0\le C'/G_h\), and
+\((h-a)_+\le B+C+\log_+(1/G_h)\).
+At each birth the removed label is the \emph{old minimum} \(m\)
+(the two coincident children have the same projection).
+Black trim is zero when \(m<a\), otherwise is at most
+\(C e^m(1+m-a)/L\).
+Thus \(L^3\) times normalized positive trim \emph{intensity}
+(rate \(N\)) is bounded by
+\[
+ C L^2 (r_m/G_h)(1+|m-h|+\log_+(1/G_h)).
+\tag{4.3}
+\]
+When \(G\ge K_0\ell/L\) this is bounded by \(C Z_1\);
+otherwise its expected envelope is at most
+\(C\ell^2 F_*(K_0\ell/L)=o(1)\).
+Use the predictable birth compensator and drop stop indicators
+on the nonnegative tails. The deterministic-time marginal UI in
+Section 2 is exactly the needed input; no post-birth stationary
+assumption. Truncate the envelope at \(M_0\): actual total bounded
+cost at most \(2M_0\delta\) with high probability by Poisson total
+birth count, and residual expectation at most \(\eps\delta+o(1)\).
+With fixed cutoffs and small \(\delta\), black-down failure is therefore
+bounded by
+\(CE_\delta^3(\delta e^{-A}+\delta^2)+C\delta e^{-B}+C\eps\delta+o(1)\).
+Choose \(A,B,R\) large, \(C'\) large after \(R\), then small trim tolerance
+and fixed \(M_0\), then \(\delta\downarrow0\).
+The coefficient of \(\delta\) in the total failure probability
+can be arbitrarily small. On the safe event
+\(cW_0\le W_T\le CLW_0\); at deterministic terminal time the additional
+macro gate gives \(W_T J_T\ge cW_0\) with probability tending to one.
+For fixed finite deterministic grids all such unweighted endpoint errors
+are \(o_N(1)\) before shrinking the grid.
+
+\paragraph{Ordinary no-merger buffers.}
+For \(L^2\le T=o(L^3)\), on safe and terminal minimum lower event,
+endpoint labels have heights \(\ge c_0=\log W_0-L-2\ell-B_0\);
+use lower wall \(a=c_0-A_0\) with \(A_0>2\).
+A path touching \(a\) must return to \(a+1\) before ending above \(c_0\).
+The expected full count above \(c_0\) from return is the weighted killed
+kernel against \(e^{a+1-y}dy\).
+Integrate short lags (or their unit suprema) using reflected lower
+halfline Green from offset \(1\) to gap \(A_0+j\), giving a bound
+\(C(A_0+j+1)\); the long lag kernel is
+\(CE_\delta(A_0+j+1)/L^3\).
+Sum geometric \(e^{-j}\), use \(O(N)\) entries per unit, and divide
+by \(N\): low ancestry probability at most
+\(C e^{-A_0}(A_0+1)(1+E_\delta\delta)\).
+For a distinct pair sharing an old root with no low ancestry,
+charge their true MRCA split to the full killed forest.
+For parent upper gap \(g\le L/4\), all-lag suffix expected count
+above \(c_0\) is bounded by
+\(CE_\delta e^{x-c_0}(g+1)(A_0+1)/L^3\)
+using (3.1) and the geometric target sum; far upper gaps are
+exponentially suppressed. Integrating the sibling-product and dividing
+by \(N^2\) gives \(CE_\delta^3e^{R+2B_0}(A_0+1)^2u_T/L=o(1)\).
+Diagonal sampling costs \(1/N\) if needed.
+First let \(N\to\infty\) at fixed cutoffs and then relax the minimum
+tolerance and lower wall. Thus ordinary uniform endpoint pairs do not
+merge over \(o(L^3)\) buffers. If \(T<L^2\), enlarge the retrospective
+interval to length \(L^2\) on the left within postburn slack, preserving
+the same sampled terminal labels and nested equality event.
+This applies to deterministic terminal times only.
+
+\section{Small-mark pair classification and actual rare families}
+Fix an additional marking seam \(H_f=\log W_0+\ell-A_f\) independent
+of the denominator's black wall. On a safe cell canonical terminal
+sine weights are bounded by \(C\phi_h(x)\), where
+\(\phi_h=(1+\hbox{nearest high-strip margin})/L\);
+their denominator is at least \(cW_0\).
+The weighted high-killed projected suffix expectation from \(x\)
+is bounded by \(CE_\delta e^x\phi_h(x)\) for every lag
+(short killed boundary-distance estimate or long principal heat).
+For low-touch paths the separated return charge at \(a+1\) has
+projected suffix \(CE_\delta e^{a+1}/L\); summing \(O(N)\) per unit
+gives normalized pair debit \(C E_\delta\delta e^{-B}\).
+For a pair whose split is before their first common \(H_f\) contact,
+the true pre-contact MRCA parent in low-killed forest has upper gap
+\(g=H_f-x\); its sibling-product projected suffix is at most
+\(CE_\delta^2 e^{2x}(A_f+R+g+1)^2/L^2\).
+Integrate parent visits \(C W_0 E_\delta u_T(g+1)\) and sum gaps:
+normalized bound \(CE_\delta^3 e^{-A_f}(1+A_f+R)^2 u_T/L\).
+This charges distinct-hit, hit/nonhit and nohit/nohit same-root pairs
+without any independence assumption about actual selected continuations.
+
+The remaining pairs descend from one actual first-hit label.
+Full stopping-line contact count expectation at most
+\(CE_\delta e^{A_f}u_T/L\); contacts in final \(g_*=\lfloor\ell^4\rfloor\)
+time cost \(O(E_\delta e^{A_f}g_*/L^3)=o(1)\).
+For fresh full BBM after a hit set \(D_t=\sum(-X_i)e^{X_i}\)
+(relative critical coordinate), \(W_t=\sum e^{X_i}\).
+Continuous derivative convergence and critical raw convergence
+are standard \cite{LS,MP}; on the integer-time skeleton, the
+Seneta--Heyde result \cite{AS} and the derivative-tail result
+\cite[Theorem 2.2]{BIM} give
+\(\sqrt{g_*}W_{g_*}\) tight, \(D_{g_*}\to D_\infty>0\)
+and \(t\Pp(D_\infty>t)\to1\).
+The skeleton count is Yule with all positive moments and the tilted
+endpoint Gaussian has all exponential moments, so the hypotheses
+of these theorems hold. The norm is the critical exponential
+with exponent one, not the unscaled spatial derivative.
+With probability tending to one \(W_{g_*}\le\ell^{-3/2}\),
+max relative height at most \(\log\ell\) by Ville, and all ancestral
+path excursions \(O(g_*)\) by Gaussian reflection and Yule many-to-one
+(the full process is nonextinct, so each earlier life has a terminal
+descendant). Bad fresh amplifications multiply the expected contact count.
+
+Let \(z=e^{-A_f}D_{g_*}^+\). Amplified seeds inside the high strip
+have raw \(U\) and padded projection \(S\) obeying
+\[
+ U/W_0\le CL e^{-A_f}W_{g_*},\qquad
+ S/W_0\le C(z+e_N),\quad e_N=o(1).
+\]
+This follows by upper affine-gap sum; shallow removed negative derivative
+cost at most \(C(A_f+R+\log\ell+1)W_{g_*}\), and deep excluded seeds
+only decrease the positive sum. Analytic frame drift in \(g_*\) is \(o(1)\).
+Full killed continuation projected raw \(Q\) dominates the actual
+family. Conditional on finite amplification its mean is at most
+\(CE_\delta S\); integrated upper parent raw bound has short term
+\(CU(g+1)\) and long term
+\(CE_\delta(S+U/L)(T/L^2)(g+1)\).
+True split integral and diagonal give
+\[
+ \E[(Q/W_0)^2\mid\calF_{g_*}]
+ \le CE_\delta^C\{(z+e_N)^2+
+ e^R[e^{-A_f}W_{g_*}+\delta(z+e_N)+\delta e^{-A_f}W_{g_*}]\}.
+\tag{5.1}
+\]
+The diagonal follows from
+\(e^{2x}\phi_h^2\le C e^{H_h}e^x(g+1)^2e^{-g}/L^2\).
+This padded source term \(S+U/L\) matters for shallow particles.
+For \(z\le\eps\), derivative tail and finite-time convergence with cutoff
+slack yield
+\(\E[z^2;z\le\eps]\le C\eps e^{-A_f}+o_N(1)\) and
+\(\E[z;z\le\eps]\le Ce^{-A_f}(1+A_f)+o_N(1)\).
+Multiply by expected contact count. Thus the probability of a canonical
+weighted pair sharing an old root but not both descending from the same
+actual large fixed contact is bounded by
+\[
+ CE_\delta^C\{\delta e^{-B}+\delta e^{-A_f}(1+A_f+R)^2+
+        \delta\eps+\delta^2 e^R(1+A_f)\}
+ +\Pp(\mathrm{unsafe})+o_N(1).
+\tag{5.2}
+\]
+Diagonal weighted sampling is negligible by the macro gate.
+This is weighted-pair classification, not a claim about conditional
+future skeleton.
+
+\subsection{Short diffusive monitoring and actual observable markers}
+Reanchor each deterministic block of length \(dL^2\), \(d\) fixed,
+from current raw \(W\), leading frame \(X+Kt/L^2\).
+Monitor first contact with \(H=\log W+\ell-A_{\rm mon}\).
+The weighted expected full hit count is \(O_d(e^{A_{\rm mon}}/L)\).
+The same-root count factorial bound is \(O_d(e^{A_{\rm mon}}/L)\)
+by a genuine pre-contact binary split (each suffix mean at most
+\(C_d e^{x-H}\)); distinct root products are
+\(O_d(e^{2A_{\rm mon}}/L^2)\).
+Each fresh amplification has independent derivative tail conditional
+on the \emph{first-hit line}, so two large marks \(z\ge u_0>0\)
+from one root have cost \(O_{d,u_0}(e^{-A_{\rm mon}}/L)\),
+distinct roots \(O_{d,u_0}(L^{-2})\).
+Finite-marker mismatch is bounded by expected symmetric difference of
+the actual and ideal fresh mark lists, using \(D_{g_*}\to D_\infty\)
+and continuity thresholds or slack. One need not assume convergence of
+a finite marker's second moment: excess count
+\(n\one_{n>1}\) changes by at most twice the symmetric difference.
+
+Wide lower \(a_-=\log(W/N)-D_w\ell\) actual leakage to upper contact
+has expected count \(O_d(e^{A_{\rm mon}}L^{1-D_w})=o(1/L)\)
+by separated entries. For wide paths hitting narrow lower
+\(a_+=\log(W/N)+D_c\ell\) before upper (including initial roots there),
+tilted upper-before-wide-lower probability is \(O_d(\ell/L)\)
+from first lower contact by gambler's estimate and bounded short drift
+gauge. Weighted total first-lower contact mass is \(O_d(W)\);
+thus the wide--narrow count discrepancy is \(O_d(e^{A_{\rm mon}}\ell/L^2)\).
+True narrow retained paths follow from full raw cap failure \(L^{-D_c}\).
+Debit discarded cap event by Cauchy--Schwarz with full first-hit
+count second moment \(O_{d,A_{\rm mon}}(1/L)\).
+All descendants during fresh \(g_*=o(L)\) stay above narrow lower
+on the amplification/path good event, so their finite derivative marker
+is actually observable in the retained genealogy by amplification end.
+Last \(g_*\) of a diffusive block has flux \(O_{d,A_{\rm mon}}(g_*/L^3)\).
+Early/late fixed fractions of monitor windows can be removed with
+arbitrarily small normalized total flux by choosing them after cutoffs.
+These arguments concern actual labels, never the genealogy of a
+positionally dominated forest.
+
+\subsection{Actual monitored family after slow mixing}
+Condition a broad Good old block state (arbitrary finite ancestral
+palette). At hit time \(\tau\le dL^2\), critical absolute height
+in the old frame is \(H-K\tau/L^2\). Mark red the descendants of
+this specific hit label. With \(z=e^{-A_{\rm mon}}D_{g_*}^+\in[u,v]\)
+fixed positive compact, evaluation after amplification and
+\(b_LL^2\), \(b_L\to\infty\) slowly (\(e^{2Kb_L}/\ell\to0\)),
+is a stopping time. Full independent narrow/wide red killed strips
+have lower \(a_\pm\), uppers \(\log W-2\ell-R_0\) and \(H+R_s\)
+up to fixed \(d\)-dependent margins. Wide upper contact after
+amplification has probability \(O(e^{-R_s}W_{g_*})\), negligible
+in summed mark Palm. Their amplified seed projection is
+\[
+ S_{\rm red}
+ =(\pi/L)e^{H-K\tau/L^2}
+   \{D_{g_*}+(H'-H+K\tau/L^2)W_{g_*}+o_{\Pp}(1)\}
+ =\pi Wz e^{-K\tau/L^2}+o_{\Pp}(W).
+\]
+Removed shallow seeds cost \(O(\ell W_{g_*})\); deep removals
+have negligible path probability. Formula (3.2) gives common sine
+profile after slow buffer and terminal raw
+\(4Wz e^{-Kb_L-K\tau/L^2}+o_{\Pp}(W e^{-Kb_L})\).
+Conditional independent seed variance is bounded by
+\(CU_{\rm red}e^{H'}/L^2+
+ C(S_{\rm red}+U_{\rm red}/L)e^{H'}\ell/L^2\)
+by short Green/late one-end and suffix survival squares (use
+\(\min(1,C(g+1)^2/u)\) for small lags). Relative variance after division
+by \(W^2 e^{-2Kb_L}\) tends to zero on the good amplification by
+\(e^{2Kb_L}(W_{g_*}+\ell/L)\to0\).
+
+Low ancestry over the random continuous evaluation horizon is charged
+without a time-index union: summing full descendant raw of each first
+actual low label charge (including overlapping forests with multiplicity)
+is a nonnegative submartingale with positive immigrations. The expected
+terminal sum up to deterministic maximal horizon
+\((d+b_L+1)L^2\) is at most \(CW L^{2-D_w}(1+b_L)\).
+Doob supremum gives arbitrary-poly tail for the normalized raw
+(\(D_w\) large); debit in mark Palm by the full second moment.
+Thus narrow/wide red squeeze is valid at the stopping-time evaluation.
+
+Other old roots are independent of the marked root tree; conditional
+fixed \(\tau\), their projections from each old color \(a\) are
+\(WJ_a e^{-K\tau/L^2}\) and after mixing their raw mass
+\((4/\pi)WJ_a e^{-Kb_L-K\tau/L^2}\) with identical sine. Removed old
+root has weight \(o(W)\); variance is relative \(o(1)\) by low upper
+strip and (3.2). Their low leakage is covered above.
+The marked-root side branches are charged at the true pre-hit sibling
+split: expected large hit from one child at \(x\) at most
+\(C_u e^{-A_{\rm mon}}e^{x-H+O(1)}\); side upper contact in other child
+at most \(C_d e^{x-H-R_s}\).
+Integrated same-parent Green yields side-contact Palm
+\(C_u e^{-R_s}/L\); otherwise its killed projected suffix at long buffer
+gives side raw expectation at most
+\(C_u e^{-A_{\rm mon}}W e^{-Kb_L}(R_s+1)/L\).
+This explicitly debits actual same-root side ancestry.
+The genuine retained families therefore satisfy at evaluation
+\[
+ q_{\rm red}=\frac{\pi z}{J+\pi z}+o_{\rm Palm}(1)
+       \longrightarrow p(z)=\frac{4z}{1+4z}.
+\tag{5.3}
+\]
+Here \(J\to\pi/4\) at macro-good monitor starts; for merely broad Good
+the displayed fraction itself suffices. Canonical center differs by
+\(O(\ell)\), and top lower from old bulk near-upper band and upper
+raw cap ensure broad Good at evaluation. Each old palette color
+has fraction \(q_a=J_a/J\); if the hit-root color is \(c\), the entire
+palette at evaluation approaches
+\((1-p)q+p e_c\). The factor \(e^{-K\tau/L^2}\) cancels between red
+and blue, so there is no extraneous \(e^{K\tau/L^2}\) multiplier.
+
+At a macro-good deterministic monitor start the Brownian upper exit
+flux from the killed sine profile \(\nu\), after removing diffusive
+decay by leading-frame growth, is \(2\pi\int\sin(\pi v)\nu(dv)\).
+For total canonical \(\nu=(\pi/2)\sin(\pi v)dv\), this equals
+\(K/2\). For arbitrary finite color submeasure dominated by \(\nu\),
+after early fixed diffusive age \(b_0\) the colored flux is
+\((K/2)q_a+O(e^{-3K b_0})+o_N(1)\) by (3.2) and its exact derivative
+at the upper wall; early integrated error bounded by \(C b_0\).
+On a fixed long \(dL^2\) block derivative-tail thinning yields
+\[
+ \E\left[\sum_{\text{marks color }a}F(z)\,\middle|\,\calF_s\right]
+ =\frac{d}{L}\frac K2\,q_a\int F(z)z^{-2}\,dz
+    +\frac dL O(\eps_{\rm flux}+o_N(1)).
+\tag{5.4}
+\]
+First choose \(b_0\) large, then \(d\) large, then seam cutoffs,
+\(N\to\infty\); tests compact on positive amplitudes.
+For variance/Taylor tests bounded by \(C p(z)^2\), the integral
+is uniformly finite independent of the tiny classification threshold.
+Expected omitted \(p^2\) mass for \(z<u\) or \(z>v\) is at most
+\(C(u+1/v)\) on unit cubic time. Mark expectations from arbitrary
+old shape bounded \(C_{d,u}/L\); across blocks finite markers known
+by block end, conditional rare count gives cross-block expected
+factorial \(O(\delta^2)\), and same-block excess as above.
+Do not condition on future uniqueness in applying (5.4).
+
+
+\subsection{Fixed cubic contact to monitored contact bridge}
+On safe prestate at monitor start \(s\), \(W'_s/W_0\le C/G\)
+if \(G\ge K_0\ell/L\), otherwise \(\le CL\); on macro Good
+it is in \([c,C]\). Conditional relevant fixed first-hit count
+in next \(dL^2\) is at most \(C_d W'_s e^{-H_f}\) by unrestricted
+stopped many-to-one from roots below seam; do not condition on
+future safe. Expected bad-start count over \(O(\delta L+1)\)
+blocks is at most
+\[
+ C_de^{A_f}O(\delta L+1)\{L^{-1}\E[1/G;{\rm not\ Good}_N]
+              +\Pp(G<K_0\ell/L)\}=o_N(1).
+\]
+Partial blocks and last slow evaluation buffer cost
+\(O(e^{A_f} b_L/L)=o(1)\) similarly. In global \(Y\),
+monitor threshold is
+\(H_{\rm mon}(r)=\log W'_s+\ell-A_{\rm mon}
+                    -(\lambda+K/L^2)r\).
+Choose \(A_{\rm mon}>A_f+\log C+2\): monitor seam below fixed
+\(H_f\) and initially above all roots. Every relevant actual
+fixed first contact \(m\) descends from a monitored first contact
+\(c\) on its own lineage in the block. They can occur inside the
+same lifetime. On the same full tree the positive derivative
+branching identity gives \(D_\infty(c)\ge e^{X_m-X_c}D_\infty(m)\),
+valid at stopping times by strong Markov and continuous a.s.
+derivative limit \cite{LS,MP}, with \(W_t\to0\) all times. Hence
+\[
+ z_{\rm mon}\ge(W_0/W'_s)
+  e^{(\lambda+K/L^2)r_c+\lambda(\tau_m-\tau_c)}z_f.
+\tag{5.5}
+\]
+A fixed lower ratio \(e^{-Kd-1}/C\) suffices if \(d\) chosen first.
+Stronger short-delay bridge: gap from \(c\) to \(H_f\) bounded by
+fixed \(D\), tilted \(Y\)-drift positive toward upper for large \(N\);
+survival below fixed seam to \(g_{\rm delay}=\ell^B\to\infty\)
+at most \(C(D+1)/\sqrt{g_{\rm delay}}\) by centered halfline.
+Stopped weighted first exit after that lag and by block end has
+count mean at most \(C_d\) times this factor, since growth
+bounded and \(e^{Y_c-H_f}\le1\). Sum bounded expected monitor
+contacts (fixed cutoffs); all relevant delays \(o(L^2)\) whp.
+Thus ratio in (5.5) at least \(c_*=1/(2C)\) independent of \(d\).
+Fresh finite derivative marker slack error tends zero multiplied
+by bounded stopping-line count. Set fixed-low large threshold
+\(4u_0/c_*\); every such fixed contact has an actual observable
+monitor ancestor with amplitude above \(u_0\). Both endpoint descendants
+of the fixed contact are red of the monitor ancestor. Therefore
+(5.2) transfers to monitored same-family classification. Isolated
+\(>v_0\) marks remain valid in this classification and are discarded
+only in variance accounting; multiple marks paid expected excess.
+
+\section{Curved envelopes and arbitrary-future color transport}
+\label{sec:local}
+This section's direct continuum transport has received separate cold
+audit. It uses the marginal gates and independent high-fill queue.
+\subsection{Reverse log wall and all-depth count envelope}
+For centered diffusivity-one BM \(B\), gap
+\(Y_t=g+\gamma\log(1+t)-B_t\) killed at zero,
+\(S_g(t)=\Pp(\mathrm{survive})\).
+Optional stopped expectation gives
+\(\E[Y_t;\mathrm{alive}]=g+\int_0^t \gamma S_g(s)/(1+s)\,ds\).
+From \(t/2\), remaining wall increment \(\le\gamma\log 2\),
+so halfline survival gives \(S_g(t)\le C A(t)/\sqrt t\)
+for \(t\ge2\), \(A=g+1+\int_0^t\gamma S_g(s)/(1+s)ds\).
+Gronwall using \(A'\le C\gamma A/[(1+t)\sqrt t]\) gives
+\(S_g(t)\le C(g+1)/\sqrt{1+t}\).
+For any deterministic subset raw \(U>0\), terminal
+\(t\in[bL^2,B_LL^2]\), \(B_L\le C\log\ell\) or fixed, choose
+\(1<\gamma<3/2\) and set
+\[
+ H_0=\log U+R,\quad h_t=\log U-2\ell+R,\quad
+ h_s=\min(H_0,h_t+\gamma\log(1+t-s)).
+\]
+Early \(s\le t/2\) flat, Ville upper contact probability \(e^{-R}\).
+For \(s\ge t/2\), reverse split killed density gives first-free
+half density \(C/\sqrt s\) and reversed late survival
+\(C(g+1)/\sqrt s\) from terminal gap \(g\) by preceding lemma.
+Expected killed parent raw gap bin \(\le CU(g+1)/L^2\).
+In a late unit interval wall drop bounded; conditional expected
+full stopped contact raw from \(x=h_s-g\) at most
+\(Ce^xe^{-cg^2}\) by maximal Gaussian bound, divide by minimum
+contact raw \(e^{h_s-C}\). Sum gaps/intervals:
+\[
+ \Pp(\hbox{full curved contact})\le C e^{-R}(1+B_L)
+\tag{6.1}
+\]
+since \(Ue^{-h_s}/L^2\le e^{-R}/L^2+
+ e^{-R}(1+t-s)^{-\gamma}\).
+
+Endpoint bin \(I_d=[h_t-d-1,h_t-d]\), killed raw \(Y_d\).
+Conditional midpoint cloud, future mean
+\(\le C(d+1)D_{\rm mid}/L^3\) with
+\(D_{\rm mid}=\sum e^x(H_0-x+1)\) by source halfline
+survival, middle free density and reverse target survival.
+Fixed-wall harmonic gap and entropy of at most \(N\) normalized
+old weights imply \(\E D_{\rm mid}\le CU(L+R+1)\).
+One Markov bound controls all bin means by \(C_*U(d+1)/L^2\).
+For remaining lag \(u=t-s\), current upper gap \(g\), fixed cap
+\(h_s\) dominates future; suffix probability into \(I_d\) at most
+\[
+ C(g+1)(d+1+\log(u+2))(u+1)^{-3/2}
+       e^{-c\,\mathrm{dist}(x,I_d)^2/(u+1)}
+\]
+by reflection (unit probability/Gaussian for \(u\le1\)).
+If \(g\le d/4\) displacement \(\ge d/2\) for \(d\ge8\);
+else geometric \(e^{-g}\) penalty in split product. Thus late
+split variance at most
+\[
+ \frac{CU e^{h_t}}{L^2}\int_0^{t/2}
+ \frac{(u+2)^\gamma(d+1+\log(u+2))^2}{(u+1)^3}
+       (e^{-cd^2/(u+1)}+e^{-cd})\,du
+ \le\frac{CU e^{h_t}(d+1)^2}{L^2(d+1)^{4-2\gamma}}.
+\tag{6.2}
+\]
+Diagonal \(\le CU e^{h_t-d}(d+1)/L^2\) by terminal reverse bound.
+Midpoint descendants conditionally independent; expectation of their
+conditional variance bounded by this calculation. Normalize
+\(U^2(d+1)^2/L^4\); summable since \(4-2\gamma>1\).
+Choose \(R,C_*\) for arbitrary fixed tolerance (polylog in slow case).
+Simultaneously \(Y_d\le C_*U(d+1)/L^2\), none above \(h_t\)
+on no-contact. Count tail below \(h_t\) bounded by
+\(C_*e^{h_t-y}(1+h_t-y)\) via geometric bin sum. \(U=0\) trivial.
+
+\subsection{Local color mixing and exceptional mass}
+Start broad Good, arbitrary finite colors, mix \(T=b_LL^2\) slowly
+(\(b_L\to\infty\), \(e^{2Kb_L}\le\operatorname{poly}(\ell)\)).
+Curve with \(U=W,R=C_R\log\ell\), lower narrow/wide
+\(\log(W/N)\pm A\ell\). True narrow retention, wide low leakage
+\(O(W L^{2-A} b_L)\) expectation, curve contact (6.1).
+Ordinary bins fixed tiny width \(w_b\), centers
+\(y\in[h_0+2R_L,h_0+L-2R_L]\), \(R_L=\ell^B\),
+canonical nearest margin \(k_y\), terminal upper gap \(d=h_T-y\).
+Bracket narrow/wide killed means by fixed strips with uppers
+\(h_T,H_0\). Relative sine formula and wall shifts \(O(\ell)\)
+give for each color raw mean
+\[
+ M(y)(J_c+o(1)),\quad
+ M(y)=\frac{2w_b W}{L}e^{-Kb_L}\sin(\pi(y-h_0)/L).
+\tag{6.3}
+\]
+Early split variance \(C_{w_b}We^{H_0}k_y^2/L^6\) by long
+two-end suffix and upper Green. Late variance
+\(C_{w_b}We^{h_T}k_y^2/[L^2(d+1)^{4-2\gamma}]\) by (6.2)
+with target nearest margin \(k_y\) and fixed current-strip
+two-end kernel (3.1); wall shift \(O(\ell)\ll R_L\).
+Diagonal \(CWe^{h_T-d}k_y/L^2\) exponentially suppressed.
+Relative variance divided by \(M(y)^2\):
+\(C_{w_b}e^{R+2Kb_L}[L^{-2}+(d+1)^{-(4-2\gamma)}]\).
+Union early over \(O(L/w_b)\) bins vanishes, late sum
+over \(d\ge R_L\) vanishes for \(B\) large vs polylog factors.
+Choose \(A\) large so low leakage below smallest bin tolerance.
+Within bin raw/count factor \(e^{w_b}\); ordinary color count
+fraction \(q_c+O(w_b)+o(1)\), \(q_c=J_c/J\).
+
+Upper exceptional raw \(\le WL^{-2}\operatorname{poly}(\ell)\)
+by curve envelope. For lower exception use weighted-tail It\^o test:
+shift \(z=x-h_0\), \(F_t(v)=N^{-1}\#\{z_i\ge v\}\),
+\(u_t(v)=e^v F_t(v)\).
+Killed backward centered heat \(K_r\) on \((a,h)\) with smooth
+terminal unit test supported \([y-1,y]\), define
+\(G_r(z)=\int_a^{\min(z,h)}e^v K_r(v)dv\) (zero below \(a\)).
+It is \(C^1\) at walls and inside
+\((\partial_r+\partial^2-2\partial+1)G_r=e^a K'_r(a)\).
+Actual birth compensation subtracts \(G_r(\min)\ge0\);
+boundary integral at most \(e^a\). Initial weighted-tail integral
+\(L^2\), so initial test \(\le C(y+1)\) by one-end long heat.
+On cap \(H=\log W+\ell/2\) (failure \(L^{-1/2}\)),
+quadratic for normalized test Brownian+birth
+\(\le C(y+1)^2 e^H/(WL^2)=C(y+1)^2 L^{-3/2}\)
+by opposite-end all-lag heat and integrated upper Green.
+This works \(y\le4R_L+O(1)\ll L\).
+Terminal test \(\ge e^{-1}u_T(y)\) by monotone count, so
+Chebyshev over polylog integer \(y\) yields \(u_T(y)\le C(y+1)\)
+whp. Deep below use deterministic raw \(\le N e^{h_0+\mathrm{const}}\).
+Summing lower bins gives same bound as upper exception.
+Ordinary means sum to \(W_T=(4/\pi)WJ e^{-Kb_L}(1+o(1))\).
+True narrow old-bulk near-upper band upper
+\(\log W-(2+\eta)\ell\) has expected count
+\(\ge c L^\eta/\operatorname{poly}(\ell)\) and relative variance
+\(o(1)\) by two-end heat; with curve cap gives top
+\(\log W+O(\ell)\), own frame shift \(O(\ell)\), broad Good.
+Exceptional relative raw \(\le L^{-3/2}\).
+Uniform fixed diffusive time shifts allowed; not simultaneous
+union over all physical times.
+
+\subsection{Microscopic-color invisibility at arbitrary future horizons}
+From broad Good let minority raw \(U\le WL^{-1-\eta}\).
+Virtual independent old bulk roots in fixed strip
+\(a=h_0+C_A,H_v=\log W-3\ell\), over fixed diffusive lag plus
+fixed \(J_0\). At every time expected count
+\(\le CW e^{-a}/L^2=CN e^{-C_A}\) by separated bulk-to-lower
+heat and far exponential targets; choose \(C_A\) large.
+Variance \(\le CW e^{H_v}e^{-2a}/L^6\) plus exp-small far and
+diagonal, relative \(O(L^{-5})\). Union \(O(L^2)\) fixed
+small-mesh points gives count \(\le N/4\) whp; between mesh,
+pure Yule from \(N/4\) reaches \(N/2\) with exp-small probability
+for short fixed mesh by geometric root moments, kills help.
+Thus actual positional dominance throughout.
+At both \(t_1=BL^2,t_2=BL^2+J_0\), all fixed-width interior
+bands nearest margin \(k\ge1\), upper depth \(d\),
+mean raw \(\ge cWk/L^2\) by (3.2);
+early variance \(CWe^{H_v}k^2/L^6\), late
+\(CWe^{H_v}k^2/[L^2(d+1)^4]\) via (3.1), diagonal
+\(CWe^{H_v-d}k/L^2\).
+Relative terms \(O(L^{-5}),O(L^{-1}(d+1)^{-4}),
+O(L^{-1}e^{-d}/k)\) summable/vanishing. Hence actual strict
+tail lower counts \(cWe^{-y} L^{-2}[1+\min(H_v-y,y-a)]\)
+away from fixed margins. Near lower band yields \(\alpha N\)
+high labels at both times.
+
+High-fill queue: from \(\alpha N\) roots above \(a+C_1\),
+virtual capped BBM killed at lower \(a-R'\) reaches \(N\)
+by \(J_0/2\) whp, since independent full killed-tree count
+mean \(>2N\), variance \(O(N)\) for suitable fixed \(J_0,R'\).
+Full first lower-hit arrivals over any deterministic length \(h\)
+have mean and variance \(\le C_{J_0}\eta_{R'}Nh\),
+\(\eta_{R'}\to0\): first-hit density uniformly small from
+initial high roots, condition reproduction tree and sum ancestral
+paths, square per-root count bounded by total Yule labels times
+count. Total arrivals \(\le N/4\) whp.
+After fill deficit served by rate-\(N/2\) opportunities:
+thin virtual birth intensity and add dummy clocks when count
+below \(N/2\). Constant compensator gives Poisson opportunities;
+on high-count event all genuine births. Last busy period ending
+with positive deficit either starts within \(M/N\) of final time
+(probability \(\le C\eta_{R'}M\)), or at dyadic \(h=2^j M/N\),
+with births on final \(h\) all used: Poisson lower service tail
+\(e^{-cNh}\), otherwise arrivals in last \(2h\) must be \(\ge Nh/4\),
+Chebyshev \(\le C\eta_{R'}/(Nh)\).
+Sum, choose \(M,R'\) large. No service/arrival independence.
+Positional domination gives actual min at \(t_2\ge a-O_{\Pp}(1)\).
+This and actual band events can use separate virtual couplings,
+then union bounds on the actual marginals.
+
+Minority full curved envelope with its own \(U\) has terminal top
+\(h_{\min}\le H_v-\eta\ell+R_B\), tail at most
+\(C_Be^{h_{\min}-y}(1+h_{\min}-y)\).
+Upper-half actual strict tail ratio \(\le CU/W\); lower-half
+\(\le CLU/W=o(1)\); below strip use \(\alpha N\) and actual
+min tightness. No minority above minority top, and number actual
+strictly higher exceeds each fixed \(i_0\) whp.
+Every ordered prefix minority fraction thus \(\le\eps\),
+top \(i_0\) none, with arbitrary small tolerance. Compare
+competitively to iid minority probability \(2\eps\),
+prefix Chernoff after \(i_0\) large. Reference uncolored genealogy
+independent iid flags, expected future minority exactly \(2\eps\)
+at any deterministic future horizon. Let \(\eps\), tolerance
+decrease. This proves uniform microscopic-color invisibility.
+
+\subsection{Ancestral palette identities}
+At mixed cut, remove highest fixed length of ordinary bins.
+Each remaining bin has preceding higher unit-length interval of
+controlled bins with count \(\ge c/w_b\) times its count
+(local sine/count comparability); partial final bin discrepancy
+therefore \(O(w_b)\) times prefix count. Recolor exceptions entirely
+red or entirely blue, sandwich prefix fractions by
+\(q\pm Cw_b\pm o(1)\), ensure first \(i_0\) extreme, compare
+competitively to iid \(q\pm\eps\) via Chernoff. True vs extremes
+differ only by exceptional descendants negligible by previous
+minority lemma (relative raw \(L^{-3/2}\)).
+Uniform expected future red fraction \(q+o(1)\).
+Sample count law agrees with reference iid colors on distinct
+mixed-cut ancestors (not independent per sampled individual);
+hypergeometric monotonicity in total red count.
+Independent Bernoulli hashes on old labels have concentration
+of reproductive fraction by max weight \(o(1)\).
+For fixed hash parameter \(r\in(0,1)\) the all-red probability
+equals \(\E r^{J_{\rm old}}\), where \(J_{\rm old}\) is distinct
+old-ancestor count, while the reference gives
+\(\E r^{J_{\rm mixed}}+o(1)\).
+Since \(J_{\rm old}\le J_{\rm mixed}\le k\), strict inequality
+costs fixed positive gap: no merger during initial mixing
+for any sufficiently far future uniform sample.
+For finite inherited palette, give each old label independent
+Bernoulli with probability \(r_{c(i)}\) by old color; its
+reproductive fraction concentrates at \(\sum_c r_c q_c\).
+All-success event is PGF of distinct old palette counts.
+Reference comparison and no-initial-merger give
+\(\E[(\sum_c r_c q_c)^{J_{\rm old}}]+o(1)\).
+Finite polynomial interpolation gives coefficientwise TV errors.
+For \(k=2\), \(J_2\) distinct old ancestors:
+\[
+\begin{aligned}
+ \E\#\mathrm{red\ sample}&=2q+o(1),\\
+ \E\#\mathrm{distinct\ red\ ancestors}&=q\E J_2+o(1),\\
+ \Pp(\mathrm{both\ red})&=q^2+q(1-q)\Pp(J_2=1)+o(1).
+\end{aligned}
+\tag{6.4}
+\]
+Condition deterministic Good/history, uniform sufficiently far horizons.
+Independent finite hashes of arbitrary past ancestor classes give
+class equality collision probability \(\le k(k-1)/(2r)\),
+then \(r\to\infty\) after \(N\).
+No joint conditioning on future skeleton is asserted.
+
+
+\input{N-BBM-Forward-FV-and-Tail-Review-1652.tex}
+\input{N-BBM-Deterministic-Marginal-Burn-Review-1652.tex}
+\begin{thebibliography}{99}
+\bibitem{BBS} J. Berestycki, N. Berestycki, J. Schweinsberg,
+The genealogy of branching Brownian motion with absorption,
+\emph{Ann. Probab.} (2013), arXiv:1001.2337.
+\bibitem{Maillard} P. Maillard, Speed and fluctuations of
+\(N\)-particle branching Brownian motion with spatial selection,
+arXiv:1304.0562; see also his habilitation manuscript, p.~34,
+on why positional comparisons deform the genealogy.
+\bibitem{Tough} O. Tough, Scaling limit of the Fleming--Viot
+MultiColor process, \emph{Ann. Probab.} (2023),
+doi:10.1214/23-AOP1654.
+\bibitem{Nonlocal} Branching random walk with non-local competition,
+\emph{J. London Math. Soc.} (2024), doi:10.1112/jlms.12919.
+\bibitem{LS} S. Lalley and T. Sellke, A conditional limit theorem
+for the frontier of a branching Brownian motion,
+\emph{Ann. Probab.} 15(3):1052--1061 (1987).
+\bibitem{MP} P. Maillard and M. Pain,
+1-stable fluctuations in branching Brownian motion at critical
+temperature I: the derivative martingale, arXiv:1806.05152.
+\bibitem{AS} E. A\"id\'ekon and Z. Shi,
+The Seneta--Heyde scaling for the branching random walk,
+arXiv:1102.0217.
+\bibitem{BIM} D. Buraczewski, A. Iksanov, B. Mallein,
+On the derivative martingale in a branching random walk,
+arXiv:2002.05215, Theorem 2.2.
+\end{thebibliography}
+\end{document}

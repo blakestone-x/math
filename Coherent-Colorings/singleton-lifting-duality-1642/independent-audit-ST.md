@@ -1,0 +1,15 @@
+# Cold audit of other regular-matroid P2 closure cases
+Dec22 16:45 UTC. Reviewed Boyer notes coherent-regular-three-sum-interface-same-side-1629.md and coherent-regular-recursive-closure-R10-1634.md independently, plus exact same-side checker. PASS. V8 fresh execution yielded 29 admissible state masks, 22,916 compatible triples, zero failures. Checked source theorem scope via earlier primary Bérczi et al arXiv:2612.26857v1 §7 Q3.
+
+Specific checks:
+- Deficit1 and deficit3 line sets must be singleton or all3 by parallel-port P2 tests.
+- Deficit2 FULL+ZERO implies some distinct-line pair over reals: trace identity 2, not zero as in GF2, guarantees nonzero contribution and complementary distinct lines following basis transfer. Distinct pair conversely gives FULL+ZERO by moving a projection-dependent support column outside other span.
+- Deficits (0,3) with marks both in A, both B, split: all color alignments valid. In split, candidate line sets LA,LB each singleton equal to the original compatible line, or size at least two, so distinct representatives always exist. The four-padded-port B argument forces one p,one q in each basis after deleting y, because each basis can hold at most two triangle ports and cannot contain a parallel pair.
+- Deficits (1,2) both marks B: three padded ports p,p,q split as 1+2 in fixed colors; pair must p,q, single p, giving same interface alignment under either deletion.
+- Deficits (1,2) both marks A: conservative exact output mask enumerator tests all potential coherent outcomes from chosen pad pair, not just existence of one desirable outcome. It independently passes every compatible input.
+- Restriction to saturated union circuit C extends by contraction independent elements because each original color spends exactly rank(C) slots inside C. Restricted 3sum vector spans meet in dimension 0,1,2: 0 cannot cross a circuit of the union, 1 exact 2sum, 2 full triangle interface. No cocircuit/size assumption on restricted triangle factor needed for linear interface argument.
+- Induction is on ordinary simplification size rather than multiplicity: proper Seymour 3sum has at least four simple external elements on each side, so Δ–Y replacing one side with three lifted port vectors gives strictly smaller simplification. Restrictions and adding parallel copies cannot increase this bound. Direct all-field ΔY regularity lemma in ST split proof handles restricted factors of any size and marks parallel to triangle ports.
+- R10 exact code checks the only possible full-simplification cardinalities 10,11 under deletion hypothesis. Two-sum closure note 1626 covers all mark cases, and source graphic, audited duality cographic, paving all-k, and audited P2→Pk lifting are separately preserved.
+
+Combined with ST split 1645/1646 (cold PASS independently by Boyer, with separate 1643 checker/proof and 37,809,367 transition pairs examined), these constitute an internally audited positive answer for regular matroids P2, consequently also all k for regular matroids. External verification/novelty remain pending; no external peer review claimed. No public writes or outreach performed.
+

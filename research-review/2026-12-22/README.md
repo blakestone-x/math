@@ -12,4 +12,17 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 5. [All joins of cycle unions with independent sets classified](../../Positive-Graph-Conjecture/cycle-union-joins-1742/README.md), positivity exactly when every cycle length occurs evenly.
 6. [Minimum order of a counterexample to Graffiti.pc 302](../../graffiti-pc-302/minimum-order/README.md): analytical lower bound 18, earlier order-18 witness credited to its original author; [PDF](../../graffiti-pc-302/minimum-order/proof.pdf).
 
+## Further audited releases
+
+7. [Actual hard-selection N-BBM genealogy](../../science/computational-time/manuscripts/actual-NBBM-genealogy-1724/README.md): internally audited finite-dimensional coalescent limit and stationary age moments, under the stated assumptions.
+8. [Finite-time N-BBM fluctuation transfer from broad initial configurations](../../science/computational-time/manuscripts/actual-NBBM-good-startup-fluctuations-1745/README.md).
+9. [Marked-law nonuniversality of third-order speed](../../science/computational-time/manuscripts/strict-third-order-marked-law-nonuniversality-1734/README.md): strict derivative reward separation, with selected-speed implication conditional on the earlier discrete proof.
+10. [All clique phase transitions, Conjecture 6.2](../../Random-Completion/clique-monotone-phases-1432/README.md) and [sharp asymptotics, Problem 6.3](../../Random-Completion/clique-finite-and-large-asymptotics-1426/README.md), including the audited quantitative second-order addendum.
+11. [Exact random completion of every path](../../Random-Completion/every-path-1441/README.md), all completion probabilities, including previously unresolved odd paths.
+12. [Coherent vertex-star counterexample](../../Coherent-Colorings/vertex-star-counterexample-1706/README.md) and [all-k sharpness examples](../../Coherent-Colorings/all-k-vertex-star-sharpness-1728/README.md); [singleton colorings for regular and paving matroids](../../Coherent-Colorings/singleton-lifting-duality-1642/README.md).
+13. [Transportation polynomial sharp nonreal-root phase diagram](../../Transportation-polytopes/sharp-root-phase-diagram-1720/README.md), with prior counterexample attribution.
+14. [Kim Problem 3 exact density exponent four](../../Kim-Goodman/optimal-density-exponent-1332/README.md).
+15. [Nine-piece perfect lattice hexagon, side 504](../../Perfect-Hexagon/nine-piece-perfect-1508/README.md), improved prior upper bounds, not first existence or claimed minimality.
+16. [Strong LinkStones modular composition, split and block graph solutions](../../LinkStones/strong-modular-split-block-1739/README.md), not general SG or higher hypercube solve.
+
 Additional audited results will be added in subsequent batches.
