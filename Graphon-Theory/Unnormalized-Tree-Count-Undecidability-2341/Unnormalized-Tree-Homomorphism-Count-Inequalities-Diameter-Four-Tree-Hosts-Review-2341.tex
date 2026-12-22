@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\homc}{\operatorname{hom}}
+\title{Undecidability of Linear Tree Homomorphism-\emph{Count} Inequalities on Tree Hosts}
+\author{Blake Stone}
+\date{December 22, 2026 --- candidate for independent review}
+\begin{document}
+\maketitle
+\begin{abstract}
+For unnormalized homomorphism counts, universal validity of rational linear inequalities in a fixed finite family of connected tree sources of diameter at most four is undecidable, even when the finite simple host is itself a tree of diameter at most four. A local integer interpolation of neighbor-degree counts allows the Diophantine reduction to be much simpler than in the normalized-density case.
+\end{abstract}
+
+\begin{theorem}\label{main}
+There exists a fixed finite family \(\mathcal T\) of ordinary connected finite trees of diameter at most four for which the following problem is undecidable: given rational coefficients \(c_T\), decide whether
+\[
+\sum_{T\in\mathcal T}c_T\,\homc(T,G)\ge0
+\]
+for every finite simple graph \(G\). The same holds if the universal hosts are restricted to finite trees of diameter at most four. In both cases invalid inputs are recursively enumerable and valid inputs are not recursively enumerable.
+\end{theorem}
+Here \(\homc(T,G)=|\operatorname{Hom}(T,G)|\) is the unnormalized count. The classical general-source count-inequality undecidability result is due to Ioannidis and Ramakrishnan, as discussed by Kopparty and Rossman \cite{KR} and Blekherman, Raymond and Wei \cite{BRW}. The normalized-density tree-source restriction is addressed in \cite{density}. The present result uses both connected tree sources and connected tree hosts, with a fixed source family; it is not an assertion about normalized densities on sparse tree hosts.
+
+\section{Integer-valued interpolation of neighbor degrees}
+For a finite simple graph \(G\), write \(d(x)\) for its integer degree and
+\[
+M_j(x)=\sum_{y\sim x}d(y)^j,\qquad j\ge0.
+\]
+We take \(M_0(x)=d(x)\), including \(0^0=1\) for that defining exponent if needed. The quantity \(M_j(x)\) is the rooted homomorphism count of a star with \(j+1\) edges, rooted at a leaf adjacent to the center. Products of rooted homomorphism counts with their distinguished root fixed at \(x\) correspond to gluing otherwise disjoint rooted trees at that root. Summing over \(x\) removes the root label. Hence for any rational polynomial in finitely many \(M_j(x)\), its sum over \(x\) is a rational linear combination of ordinary connected-tree homomorphism counts of diameter at most four, with source edge count bounded by the degree-weighted size of the monomials.
+
+Fix an integer \(K\ge2\), and choose distinct marker degrees \(m_i=i+1\) for \(1\le i\le K\). For each \(i\), there is a rational polynomial \(p_i(z)\) of degree at most \(K+1\) taking the value 1 at \(z=m_i\) and 0 at every other integer in \(\{0,1,\ldots,K+1\}\), and integer-valued at every nonnegative integer. Indeed the unique interpolation polynomial on these consecutive integers has Newton forward expansion \(\sum_{j=0}^{K+1} b_j\binom zj\), where \(b_j\) are the integer forward differences at zero of the prescribed integer values. Each \(\binom zj\) is an integer at nonnegative integers (zero for \(j>z\)). Thus
+\[
+Y_i(x)=\sum_{y\sim x}p_i(d(y))
+\]
+is always an integer, for every vertex of every finite simple graph, irrespective of whether the neighboring degrees belong to the marker set. Each \(Y_i\) is a fixed rational linear combination of the local moments \(M_0,\ldots,M_{K+1}\). If a vertex has neighbors only of marker degrees, \(Y_i\) is precisely the number of its neighbors of degree \(m_i\).
+
+\section{Diophantine reduction}
+Fix a recursively enumerable nonrecursive subset \(U\) of the positive integers. By the Davis--Putnam--Robinson--Matiyasevich theorem \cite{Davis,Matiyasevich}, fix an integer polynomial \(H(a,z_1,\ldots,z_s)\), with a fixed number of witness variables \(s\ge1\), such that \(a\in U\) if and only if \(H(a,\cdot)\) has a zero in integers. The integer-variable version follows from the positive-integer version by substituting one plus four integer squares for each positive witness. Put \(K=2s\).
+
+Define at a vertex
+\[
+Z_j(x)=Y_{2j-1}(x)-Y_{2j}(x)\quad(1\le j\le s),\qquad
+B(d)=\prod_{m=1}^{K+1}(d-m)^2.
+\]
+For each positive integer input \(a\), form the expression
+\[
+L_a(G)=\sum_{x\in V(G)} B(d(x))
+\left[H(a,Z_1(x),\ldots,Z_s(x))^2-\frac14\right].
+\tag{1}\label{objective}
+\]
+This is a rational linear combination of ordinary connected-source tree counts of diameter at most four by the rooted expansion above. Since \(K\) and the degree of \(H\) in the witness variables are bounded independently of \(a\), one fixed finite family of such trees suffices for all inputs. Coefficients are computable by polynomial expansion. The gate \(B\) is nonnegative, vanishes at all marker and leaf degrees, and is positive at integer degrees greater than \(K+1\).
+
+If \(a\notin U\), then all \(Z_j(x)\in\mathbb Z\) and \(H(a,Z(x))\) is a nonzero integer. The bracket in \eqref{objective} is therefore at least \(3/4\) at every vertex of every graph. Thus \(L_a(G)\ge0\) holds on all finite simple graphs.
+
+If \(a\in U\), choose an integer solution \(z=(z_1,\ldots,z_s)\). For each \(j\), choose positive integers \(n_{2j-1},n_{2j}\) with difference \(z_j\); we may make both arbitrarily large. Build a finite tree consisting of one distinguished root \(r\), with \(n_i\) children of marker degree \(m_i\) for each \(i\). Each such child has its parent edge to \(r\) and \(m_i-1\) additional new leaf neighbors, giving its required degree. There are no other vertices or edges. The host has radius at most two about \(r\) and diameter at most four. Choose the \(n_i\) large enough that \(d(r)=\sum_i n_i>K+1\). At \(r\) all neighbors have marker degrees, so \(Y_i(r)=n_i\), \(Z_j(r)=z_j\), and \(H(a,Z(r))=0\). The contribution of \(r\) to \eqref{objective} is \(-B(d(r))/4<0\). At every other vertex the degree is one or a marker degree in \(2,\ldots,K+1\), so \(B(d)=0\) and its contribution vanishes identically. Hence \(L_a(G)<0\) already on a tree of diameter at most four.
+
+Therefore
+\[
+a\in U\quad\Longleftrightarrow\quad
+\exists G\text{ finite tree of diameter at most four}: L_a(G)<0,
+\]
+and the same equivalence holds with arbitrary finite simple hosts. This proves undecidability and non-recursive-enumerability of valid inputs: otherwise the complement of \(U\) would be recursively enumerable, and \(U\) would be recursive. Invalidity is recursively enumerable in each case by exhaustive enumeration of the allowed finite graphs and exact rational count evaluation. This proves Theorem \ref{main}.
+
+\section{Scope}
+No polynomial inequality in normalized densities is obtained from \eqref{objective}: its variables are the actual integer neighbor-degree counts, and normalization would destroy their integrality. The input restriction to one fixed family of connected trees, and the negative witnesses within finite trees of diameter at most four, are the contributions here. Linear count inequalities using only connected source stars are in contrast decidable on arbitrary finite simple hosts, because their value is \(\sum_x f(d(x))\) for a rational univariate polynomial \(f\), and regular complete graphs realize every nonnegative integer degree. A rational polynomial is decidably nonnegative on nonnegative integers by an eventual-sign bound and finite evaluation (the constant and zero cases are immediate). No conclusion about the general diameter-three source-count case is drawn. Targeted searches on December 22, 2026 did not identify an earlier matching connected-tree-source and diameter-four-tree-host restriction; novelty remains provisional.
+
+\begin{thebibliography}{99}
+\bibitem{KR} S. Kopparty and B. Rossman, The homomorphism domination exponent, \emph{European J. Combin.} \textbf{32} (2011), 1097--1114. \href{https://arxiv.org/abs/1004.2485}{arXiv:1004.2485}.
+\bibitem{BRW} G. Blekherman, A. Raymond and F. Wei, Undecidability of polynomial inequalities in weighted graph homomorphism densities, \emph{Forum Math. Sigma} \textbf{12} (2024), e40. \href{https://doi.org/10.1017/fms.2024.19}{doi:10.1017/fms.2024.19}.
+\bibitem{Davis} M. Davis, Hilbert's tenth problem is unsolvable, \emph{Amer. Math. Monthly} \textbf{80} (1973), 233--269. \href{https://www.cs.cmu.edu/~cdm/resources/Davis1973-Hilbert-10.pdf}{Full text}.
+\bibitem{Matiyasevich} Yu. V. Matiyasevich, Diophantine representation of enumerable predicates, \emph{Math. USSR-Izv.} \textbf{5} (1971), 1--28. \href{https://doi.org/10.1070/IM1971v005n01ABEH001004}{doi:10.1070/IM1971v005n01ABEH001004}.
+\bibitem{density} B. Stone, Undecidability of linear inequalities in a fixed family of trees of diameter four, companion normalized-density research manuscript, December 22, 2026.
+\end{thebibliography}
+\end{document}
