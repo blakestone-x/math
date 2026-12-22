@@ -1,0 +1,9 @@
+# Exact signed tree-poset height with a vertex cap
+
+Let n≥2. On isomorphism classes of connected trees having at least one edge and at most n vertices, under the BCNS signed cross-power domination order, the height (number of elements in a longest strict chain) is exactly floor((n−1)/2)+1.
+
+By the [nonpositive-minimality theorem](../signed-order-structure-4443/theorem.md), every strict source is positive and therefore has even edge count. By [fixed-size antichain theorem](exact-width-and-cone.md), distinct comparables have different edge counts. The one-block kernel equal to one on a block of measure p∈(0,1) and zero elsewhere gives density p^(e+1) for every connected e-edge tree and normalized density p^(1+1/e), so domination forces source edge count at least target edge count. Hence in a strict chain the edge counts decrease strictly and every count except possibly the terminal one is a positive even integer. This bounds height by floor((n−1)/2)+1.
+
+For equality, let k=floor((n−1)/2). For k≥1, use P_(2k)≻P_(2k−2)≻...≻P_2≻K2 (paths indexed by edge count). For a bounded self-adjoint integral operator A, spectral measure μ of the unit constant vector gives t(P_(2j),U)=∫ λ^(2j) dμ=||A^j1||². Monotonicity of L^p norms under this probability measure proves the normalized comparisons for all signed kernels. Cauchy–Schwarz gives t(P_2,U)≥|t(K2,U)|². Trees of distinct sizes cannot be isomorphic or mutually dominate by strict edge-count monotonicity. For k=0, only K2 is possible. Thus the claimed height is exact. This is the signed order with a size cap; at one fixed vertex size the height is one by the antichain theorem. No assertion about ordinary nonnegative graphon order.
+
+Independent root check passed the spectral and block-kernel argument; prior dual and nonpositive-minimality dependencies independently internally audited.
