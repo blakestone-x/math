@@ -1,0 +1,174 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\DP}{P_{\mathrm{DP}}}
+\title{A superpolynomial threshold for the bipartite DP forest polynomial}
+\author{}
+\date{December 22, 2026 --- internal review draft}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Kaul, Mudrock, Sharma and Ullyot showed that the DP color function of a bipartite graph \(G\) eventually equals a forest specialization of its Tutte polynomial, and asked whether the threshold can be made polynomial in the order of \(G\). We answer this question negatively. We first prove that for \(q\ge2|E(G)|\) every full \(q\)-fold cover has at least the forest-polynomial number of proper colorings, with equality exactly for cycle-shattering covers. A new closed-walk bound for the locally injective vertex coloring of an arbitrary full cover of \(K_{d,d}\) shows that a cycle-shattering cover requires
+\[
+q\ge \tfrac12 4^{\lfloor\sqrt d/2\rfloor-1}\qquad(d\ge16).
+\]
+The bound applies to arbitrary permutation matchings, not only translation covers. We also obtain a sufficient linear threshold for planar bipartite graphs, and polynomial thresholds in two minor-free bipartite classes.
+\end{abstract}
+
+\section{Introduction}
+A full \(q\)-fold DP cover of a finite simple graph \(G\) consists (ignoring edges within fibers) of a \(q\)-element fiber for each vertex, and a perfect matching between fibers of every edge. A transversal chooses one vertex from each fiber; it is proper if it contains no matched edge. Write \(P(G,\mathcal H)\) for the number of proper transversals of a cover, and \(\DP(G,q)\) for the minimum over all \(q\)-fold covers. It suffices to minimize over full covers, since adding matching edges cannot increase the number of proper transversals.
+
+For a spanning subgraph \((V(G),A)\), write \(c(A)\) for its number of components, including isolates. If \(n=|V(G)|\), set
+\[
+F_G(q)=\sum_{\substack{A\subseteq E(G)\\A\text{ acyclic}}}(-1)^{|A|}q^{n-|A|}.
+\]
+In terms of the Tutte polynomial, \(F_G(q)=(-1)^{n-c(E(G))}q^{c(E(G))}T_G(1-q,1)\).
+
+Kaul, Mudrock, Sharma and Ullyot \cite{KMSU} prove that for bipartite \(G\) with \(m\) edges,
+\[
+\DP(G,q)=F_G(q)\quad\text{for }q\ge m+2^m.
+\]
+They ask whether the threshold can be reduced to linear or polynomial in the number of vertices. This requires understanding both existence and extremality of \emph{cycle-shattering} full covers, defined as follows.
+
+For a simple cycle \(C\), an anti-coloring of \(C\) chooses one color at each cycle vertex and satisfies each cycle-edge matching. A cover is cycle-shattering if every simple cycle has zero anti-colorings.
+
+\begin{theorem}\label{thm:optimality}
+Let \(G\) be bipartite, with \(m\ge1\) edges. For \(q\ge2m\), every full cover \(\mathcal H\) satisfies
+\[
+P(G,\mathcal H)\ge F_G(q).
+\]
+Equality holds if and only if \(\mathcal H\) is cycle-shattering. Consequently \(\DP(G,q)=F_G(q)\) in this range if and only if a cycle-shattering full \(q\)-cover exists.
+\end{theorem}
+
+\begin{theorem}\label{thm:lower}
+Suppose \(K_{d,d}\) admits a cycle-shattering full \(q\)-cover. Then for every integer \(k\ge2\),
+\[
+q\ge\frac{d^{k-1}}{2k!(k-1)!}.
+\]
+In particular for \(d\ge16\),
+\[
+q\ge\frac12 4^{\lfloor\sqrt d/2\rfloor-1}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:negative}
+There is no polynomial threshold in \(|V(G)|\) for the bipartite identity \(\DP(G,q)=F_G(q)\). In fact the family \(K_{d,d}\) requires a threshold \(\exp(\Omega(\sqrt d))\).
+\end{corollary}
+
+This resolves the explicit quantitative threshold question in \cite{KMSU} negatively; it does not contradict the eventual identity for any fixed bipartite graph.
+
+\section{Broken-circuit optimality}
+Fix the cover \(\mathcal H\) and a total order on the edges of \(G\). A transversal \(T\) defines a spanning \emph{conflict graph} \(G_T\) consisting of the edges whose two selected colors are matched. It is proper precisely when \(G_T\) is edgeless.
+
+For a simple cycle \(C\), write \(B_C\) for the broken circuit obtained by removing its largest edge. The Whitney broken-circuit identity, applied at one color to \(G_T\), gives
+\begin{equation}\label{eq:nbc}
+{\bf1}_{E(G_T)=\varnothing}
+=\sum_{\substack{A\subseteq E(G_T)\\
+ A\text{ contains no } B_C\text{ with }C\subseteq G_T}}
+ (-1)^{|A|}.
+\end{equation}
+One can see the cancellation directly: for any subset containing a broken circuit, choose the smallest edge \(e\) that is the largest edge of a cycle in \(G_T\) whose broken circuit is present, and toggle \(e\). This is a sign-reversing involution, because the qualifying status of \(e\) and of all smaller edges depends only on smaller edges and is unchanged. The surviving edge sets are forests.
+
+For any fixed forest \(A\), there are exactly \(q^{n-|A|}\) transversals for which \(A\subseteq E(G_T)\): choose one root color per component, then propagate through the perfect matchings. Comparing the sum of \eqref{eq:nbc} over all transversals with \(F_G(q)\) gives
+\[
+P(G,\mathcal H)-F_G(q)=\sum_{(A,T)\text{ bad}}(-1)^{|A|+1},
+\]
+where a bad pair has \(A\) a forest, \(A\subseteq E(G_T)\), and some fully matched cycle \(C\subseteq G_T\) with \(B_C\subseteq A\).
+
+Fix another total order, on all simple cycles. Assign each bad pair to the earliest such cycle \(C\). Let \(\ell=|E(C)|\), an even number by bipartiteness. Let \(a_C\) be the number of anti-colorings on the vertices of \(C\) that do not match any earlier cycle \(C'\) with \(B_{C'}\subseteq B_C\). This is a condition solely on the vertices of \(C\), since removing one edge from a simple cycle does not remove any vertex of that cycle.
+
+The base forest \(A=B_C\) contributes exactly \(a_C q^{n-\ell}\) pairs assigned to \(C\), with positive sign as \(|B_C|=\ell-1\) is odd. For any extension forest \(A\supset B_C\) having \(\ell-1+s\) edges, a pair assigned to \(C\) restricts to one of those \(a_C\) local anti-colorings: an earlier matched broken circuit already contained in \(B_C\) would still be contained in \(A\). The subtree \(B_C\) spans \(C\), so its local choices specify the colors of its whole \(A\)-component uniquely, while every other component has at most \(q\) root choices. Thus at most \(a_Cq^{n-\ell-s}\) pairs for this extension are assigned to \(C\). There are at most \(\binom ms\) possible extensions with \(s\) additional edges.
+
+The total signed contribution assigned to \(C\) is therefore at least
+\[
+a_Cq^{n-\ell}\left(1-\sum_{s=1}^{m}\binom ms q^{-s}\right)
+=a_Cq^{n-\ell}\left[2-(1+q^{-1})^m\right].
+\]
+For \(q\ge2m\), the bracket is positive, as \((1+q^{-1})^m\le e^{1/2}<2\). Summing over \(C\) proves the inequality, strictly if any \(a_C>0\).
+
+In a shattering cover no bad pair exists, and equality holds. Conversely if any cycle has an anti-coloring, extend that choice arbitrarily to a transversal, and choose the earliest fully matched cycle in its conflict graph. That cycle certifies \(a_C>0\). This proves Theorem~\ref{thm:optimality}.
+
+\section{A closed-walk obstruction to shattering}
+We use a count of walks with repeated fiber colors. This shares the homomorphism-counting perspective of rainbow-cycle bounds for properly edge-colored graphs \cite{KLLT,JS}, but the setting here is vertex colors with locally injective neighborhoods, rather than edge colors.
+
+Let \(H\) be a full shattering cover of \(K_{d,d}\), so \(H\) is a \(d\)-regular bipartite graph on \(N=2dq\) vertices. Color vertices of \(H\) by their fiber. Every vertex has one neighbor in each opposite-side fiber, and no two vertices in the same fiber have a common neighbor. If \(A\) is the symmetric adjacency matrix and \(M=A^2\), then \(M\) is positive semidefinite. For the orthogonal coordinate projection \(P_C\) onto a fiber \(C\),
+\begin{equation}\label{eq:local}
+P_CMP_C=dP_C.
+\end{equation}
+
+\begin{lemma}\label{lem:compression}
+If \(M\) is positive semidefinite, \(U\) is an isometry into its underlying space, and \(a,b\ge0\), then
+\[
+\tr[(U^*M^aU)(U^*M^bU)]\le \tr(U^*M^{a+b}U).
+\]
+Here exponent zero denotes the identity, including on the nullspace.
+\end{lemma}
+\begin{proof}
+Put \(Q=UU^*\), an orthogonal projection, and choose an orthonormal eigenbasis of \(M\), with eigenvalues \(\mu_i\ge0\). The left side is \(\sum_{i,j}\mu_i^a\mu_j^b|Q_{ij}|^2\). Symmetrizing, use
+\[
+\mu_i^a\mu_j^b+\mu_j^a\mu_i^b\le\mu_i^{a+b}+\mu_j^{a+b},
+\]
+which follows from monotonicity of the two powers on nonnegative reals. Thus the expression is at most \(\sum_i\mu_i^{a+b}\sum_j|Q_{ij}|^2=\sum_i\mu_i^{a+b}Q_{ii}\), the right side.
+\end{proof}
+
+Let \(W_k=\tr M^k\), the number of closed walks of length \(2k\) in \(H\). Regularity and positivity give \(W_k\ge d^{2k}\), and \(W_1=Nd\). In any closed walk of length \(2k\), the positions \(0,\ldots,2k-1\) cannot have all distinct fiber colors: otherwise they project to a simple cycle of \(K_{d,d}\) with an anti-coloring, contrary to shattering. The terminal return position is not included in this list.
+
+Equal fiber colors can occur only at positions of the same bipartite parity. A pair of positions separated by \(2r\), \(1\le r\le k-1\), contributes exactly
+\[
+B_r=\sum_C\tr(P_C M^rP_C M^{k-r}P_C)
+\]
+closed walks with the two fiber colors equal, by cyclic symmetry of the walk count.
+
+On the coordinate space of each \(C\), \(U=M^{1/2}P_C/\sqrt d\) defines an isometry by \eqref{eq:local}. There \(P_CM^rP_C=dU^*M^{r-1}U\). Lemma~\ref{lem:compression} with \(a=r-1\), \(b=k-r-1\) bounds that class's contribution by
+\[
+d^2\tr(U^*M^{k-2}U)=d\tr(P_CM^{k-1}P_C).
+\]
+Sum over the fibers, whose projectors partition identity, to obtain \(B_r\le dW_{k-1}\).
+
+There are \(2\binom k2=k(k-1)\) possible pairs within the two parity classes of positions. A union bound over them, because every walk has a repeated fiber, gives the simple recursion
+\[
+W_k\le k(k-1)dW_{k-1}.
+\]
+Iterating from \(W_1=Nd=2d^2q\) yields
+\[
+d^{2k}\le W_k\le 2q\,d^{k+1}k!(k-1)!.
+\]
+This proves the first inequality of Theorem~\ref{thm:lower}. If \(d\ge16\), take \(k=\lfloor\sqrt d/2\rfloor\ge2\). Since \(k!(k-1)!\le k^{2k-2}\) and \(d/k^2\ge4\), we obtain the second inequality.
+
+As an alternative bound, Hölder gives \(W_{k-1}\le N^{1/k}W_k^{1-1/k}\), whence \(d\le k(k-1)N^{1/k}\). Taking \(k=\max(2,\lceil(\ln N)/2\rceil)\) gives \(d\le e^2(1+\tfrac12\ln N)^2\), and therefore \(q\ge\exp((2/e)\sqrt d-2)/(2d)\).
+
+To see Corollary~\ref{cor:negative}, note \(m=d^2\). For any polynomially growing \(q\ge2d^2\), sufficiently large \(d\) violates the necessary shattering bound, so by Theorem~\ref{thm:optimality} the forest-polynomial equality is impossible at those \(q\). This excludes any purported polynomial threshold.
+
+\section{Positive subclasses and additive labels}
+\begin{corollary}
+For planar bipartite \(G\) with \(m\ge1\) edges, \(\DP(G,q)=F_G(q)\) whenever \(q\ge2m\). In particular a linear sufficient threshold in the order is \(4n-8\) for simple planar bipartite \(G\) on \(n\ge3\) vertices.
+\end{corollary}
+\begin{proof}
+Use a plane embedding of each connected component. There is a skew-symmetric integer edge weighting with signed boundary circulation \(1\) on every bounded face (the outer face balances their sum). For example send one unit from each bounded-face dual vertex to the outer root along a dual spanning tree and use the resulting signed crossed-edge flows as the primal weights. Repeated bridge-edge occurrences on face boundaries cancel. Every simple cycle's circulation is, up to sign, the number of bounded faces it encloses, an integer between \(1\) and \(m\). This standard planar circulation construction is also used in deterministic matching isolation \cite{AGGT}.
+
+Now take fibers labeled by \(\mathbb Z/q\mathbb Z\), matching \(a\) to \(a+w(u,v)\) along the oriented edge \(uv\). A cycle is anti-colorable precisely when its circulation is zero modulo \(q\). For \(q>m\) no simple cycle has this property, so the cover is shattering. Apply Theorem~\ref{thm:optimality}. The planar edge bound gives the assertion in \(n\).
+\end{proof}
+
+Arora, Gupta, Gurjar and Tewari \cite{AGGT} construct polynomially bounded integer weights with nonzero circulation on every simple cycle for \(K_5\)-minor-free or \(K_{3,3}\)-minor-free bipartite graphs. If these weights have maximum magnitude \(L\), any \(q>nL\) gives a shattering translation cover. Theorem~\ref{thm:optimality} thus gives polynomial thresholds on both classes.
+
+For unrestricted bipartite graphs, the obstruction is even stronger within the narrower family of translations by a finite abelian group. If a \(K_{d,d}\) labeling into a group of order \(q\) shatters, then color each perfect matching by its sum of edge labels. Two matchings adjacent in the Birkhoff polytope graph differ along a single alternating cycle; equality of sums would give zero circulation. Thus the matching sums properly color that graph, whose chromatic number is exponential in \(d\) by Kane, Lovett and Rao \cite{KLR}. This gives an exponential bound in the abelian case. Theorem~\ref{thm:lower} is weaker in exponent but applies to \emph{all} full covers, and is therefore sufficient to settle the polynomial-threshold question.
+
+\begin{thebibliography}{9}
+\bibitem{KMSU} H. Kaul, J. A. Mudrock, G. Sharma and A. Ullyot, The DP Color Function of Bipartite Graphs, \href{https://arxiv.org/abs/2608.02335}{arXiv:2608.02335} (2026).
+\bibitem{KLLT} J. Kim, J. Lee, H. Liu and T. Tran, Rainbow cycles in properly edge-colored graphs, \emph{Combinatorica} 44 (2024), 909--919.
+\bibitem{JS} O. Janzer and B. Sudakov, On the Turán number of the hypercube, \emph{Forum of Mathematics, Sigma} 12 (2024), e38. \href{https://doi.org/10.1017/fms.2024.27}{doi:10.1017/fms.2024.27}.
+\bibitem{AGGT} R. Arora, A. Gupta, R. Gurjar and R. Tewari, Derandomizing Isolation Lemma for \(K_{3,3}\)-free and \(K_5\)-free bipartite graphs, \href{https://arxiv.org/abs/1411.7614}{arXiv:1411.7614}.
+\bibitem{KLR} D. Kane, S. Lovett and S. Rao, The Independence Number of the Birkhoff Polytope Graph, and Applications to Maximally Recoverable Codes, \emph{SIAM Journal on Computing} 48 (2019), \href{https://arxiv.org/abs/1702.05773}{arXiv:1702.05773}.
+\end{thebibliography}
+\end{document}
