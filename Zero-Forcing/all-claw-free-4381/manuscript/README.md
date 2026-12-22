@@ -1,0 +1,3 @@
+# Review manuscript for the full ordinary claw-free theorem
+
+[PDF](boyer-clawfree.pdf) and modular LaTeX ([main](boyer-clawfree.tex), [full line-graph appendix](line-graph-proof.tex), [BibTeX](references.bib)). Compiled twice, clean log, 18 rendered pages inspected. Extends the earlier 14-page line-graph manuscript to all ordinary claw-free graphs, drawing on Chudnovsky–Seymour's quasi-line structural theorem and a forcing-preserving line scaffold. It retains the proof of the stronger arbitrary-actor-suppressed line-graph theorem but does not claim that variant for all quasi-line graphs. The original arbitrary-graph conjecture remains open. For owner review, not externally submitted or peer-reviewed.

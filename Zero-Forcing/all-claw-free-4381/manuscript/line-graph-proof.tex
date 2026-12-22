@@ -1,0 +1,409 @@
+\section{The full line-graph theorem}\label{app:line}
+\begin{theorem}[Line-graph theorem]\label{thm:main}
+Let \(G=L(H)\), where \(H\) is any finite loopless multigraph, and let \(n=|V(G)|\).
+Then
+\[
+ z(G;k)\leq z(P_n;k)
+ \quad\text{for every integer }0\leq k\leq n.
+\]
+If \(n>0\), let \(r\) be any vertex of \(G\), and let \(e\) be an endpoint of \(P_n\) (its only vertex if \(n=1\)). Then
+\[
+ z(G,r;k)\leq z(P_n,e;k)
+ \quad\text{for every integer }0\leq k\leq n.
+\]
+\end{theorem}
+
+The proof first handles minimum degree three and one exceptional suppressed vertex, then reduces smaller degrees. The only computer-assisted ingredient is the bounded integer check of Section~\ref{sec:verification}, which enumerates parameter profiles, not graphs.
+
+\section{Source forts and incidence restrictions}\label{sec:source}
+
+A nonempty white set \(Q\) is a \emph{fort} if every vertex outside \(Q\) has either zero or at least two neighbors in \(Q\). No force can be the first to enter \(Q\) from outside it. Consequently every seed avoiding \(Q\) fails, with or without a suppressed actor. The fort method and failed-set extremal questions have been studied, for example, in \cite{Boyer,UffermanSwanson}. A proper blue set is \emph{stalled} under the specified suppression if it admits no legal force. In particular a proper blue set each of whose eligible vertices has two or more white neighbors is stalled.
+
+In this and the next three sections take the source \(H\) to be simple and discard its isolated vertices. Set
+\[
+ n=|E(H)|,\quad v=|V(H)|,\quad
+ a=|\{x:d_H(x)=2\}|,\quad
+ \ell=|\{x:d_H(x)=1\}|,\quad h=v-a-\ell.
+\]
+We call a source vertex of degree at least three high. For a source edge \(xy\),
+\begin{equation}\label{eq:edgesum}
+ d_{L(H)}(xy)=d_H(x)+d_H(y)-2.
+\end{equation}
+
+\begin{lemma}[Source forts and sparsity]\label{lem:fort}
+The edge set of every simple cycle of \(H\), and the edge set of every simple path between two distinct leaves of \(H\), is a fort in \(L(H)\). If a set \(S\) of \(k\) source edges forces \(L(H)\), with or without suppression, then
+\begin{equation}\label{eq:forestbound}
+ k\geq n-v+\ell=n-a-h\geq\frac{n-a+\ell}{3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+An outside source edge incident to a cycle or an internal vertex of the given path meets two distinct edges of that cycle or path. A leaf endpoint of the path has no outside incident edge. Thus the resulting set of line vertices is a fort.
+
+The white graph on the fixed source vertex set \(V(H)\), with edge set \(E(H)\setminus S\), must be acyclic and each of its connected components must contain at most one original source leaf. Otherwise it contains a fort disjoint from \(S\) of the preceding types. Counting isolated vertices as components, the forest has \(v-n+k\) components; hence \(v-n+k\geq\ell\). The degree sum gives \(3h\leq 2n-2a-\ell\), and this proves \eqref{eq:forestbound}.
+\end{proof}
+
+When \(n>0\), a nontrivial component of \(H\) contains a cycle or is a tree with two leaves. Thus the shortest length \(f\) in edges of a source cycle or a source leaf-to-leaf path exists. If \(k\geq f\), a fort of size \(f\) leaves at least
+\(\binom{n-f}{k}\geq\binom{n-k}{k}\) failed seeds. This already proves both of the desired coefficient inequalities at such ranks. We may also ignore ranks \(2k>n\), whose rooted failure target is zero.
+
+We will use a source growth bound expressed in terms of
+\begin{equation}\label{eq:growthdefs}
+ t=\left\lfloor\frac{f-1}{2}\right\rfloor,\qquad
+ b_{c,i}=c\,2^{\lfloor(i-1)/2\rfloor}\ (i\geq1),\qquad
+ M_c(f)=\sum_{i=1}^t b_{c,i}+\gamma_f b_{c,t+1},
+\end{equation}
+where \(\gamma_f=1/2\) if \(f\) is odd and \(\gamma_f=1\) if \(f\) is even. Here \(c\) will be two or three.
+
+\begin{lemma}[Source tree growth]\label{lem:moore}
+Suppose a source root vertex has \(c\) retained first-level branches, and its shortest-path tree through depth \(t\), restricted to these branches, has no leaves of \(H\) away from the root. Suppose every retained tree edge between nonroot vertices has endpoint degree sum at least five. Then \(n\geq M_c(f)\). If a source leaf adjacent to the root was excluded, its edge adds one to the bound.
+\end{lemma}
+\begin{proof}
+There are unique shortest paths from the root to all vertices through depth \(t\): two different such paths would contain a cycle of length at most \(2t<f\). Edges between these vertices apart from parent edges can only join two depth-\(t\) vertices; if \(f\) is even, even those edges are excluded, since each would create a cycle of length at most \(2t+1<f\). Removing a whole first-level branch does not affect these facts inside the other branches.
+
+Let \(L_i\) count retained vertices at depth \(i\), \(1\leq i\leq t\), and let \(L_{t+1}\) instead be the number of forward incidences from vertices at depth \(t\), namely the sum of degree minus one at those vertices. These incidences need not have distinct outside endpoints. There are at least \(c\) first-level vertices. Each nonroot vertex has degree at least two, so \(L_2\geq L_1\) when that level is used (for \(t=1\) interpret \(L_2\) as incidences). The two-step forward incidence count from a nonroot vertex is at least two: a vertex of degree two has one child, whose degree is at least three by the edge-sum condition; a vertex of degree at least three has at least two children, each with at least one further incidence. All children involved are at depth at most \(t\) and are nonleaves. Thus \(L_{i+2}\geq 2L_i\) whenever \(i\geq1\) and \(i+2\leq t+1\). For levels through \(t\) the forward edges have distinct tree child vertices; at \(t+1\) only incidences are counted. It follows that \(L_i\geq b_{c,i}\). The edges through level \(t\) contribute \(\sum_{i=1}^tL_i\); forward incidences at the boundary yield at least \(\gamma_f L_{t+1}\) additional edges, with possible double counting only in the odd case. This yields the bound. The excluded leaf edge is separate.
+\end{proof}
+
+Each function \(M_c(f)\) is increasing in \(f\). On increasing \(f\) by two, its increase is
+\[
+ b_{c,t+1}+\gamma_f\big(b_{c,t+2}-b_{c,t+1}\big)
+ \ \geq\ b_{c,t+1}.
+\]
+We will repeatedly use this elementary growth fact.
+
+\section{Counting stalled seeds by source blocks}\label{sec:block}
+
+We first establish a reusable counting lemma. Pair blocks consist of two incident source edges at degree-two source vertices, and singleton blocks consist of individual edges. The pair blocks used below are always disjoint. A domain seed chooses at most one blue edge from each pair block and any subset of the singleton blocks. In a later exceptional case we omit the suppressed root edge entirely; the domain definition remains the same.
+
+For fixed nonnegative numbers \(p,u\) of pair and singleton blocks and fixed rank \(k\), put
+\begin{align}
+ T&=[z^k](1+2z)^p(1+z)^u,\label{eq:T}\\
+ C(d,q)&=[z^{k-d}](1+2z)^{p-q}(1+z)^{u-d+q}.\label{eq:C}
+\end{align}
+The latter counts domain seeds that contain specified \(d\) edge labels in distinct blocks, \(q\) of them in pair blocks. An orientation in a prescribed pair is fixed. Use zero when \(k<d\). We will only evaluate \(C(d,q)\) on feasible prescribed-block counts, except terms multiplied by zero, which are interpreted as zero. The coefficients in \eqref{eq:T}--\eqref{eq:C} are explicitly finite binomial sums. At any high source vertex, its incident edges belong to distinct blocks, since a repeated pair would require two edges to the same degree-two neighbor in a simple source.
+
+The exclusions are as follows: at every high source vertex, forbid all its incident edges to be blue (saturation); if a high vertex is incident to any blue source-leaf edge which is an eligible line vertex, forbid it to have only one incident white edge as well. In the cases with all eligible source-leaf edges, this is the union described next. The excluded events are sufficient to guarantee stalledness in the applications; the precise argument for each domain is given below.
+
+\begin{lemma}[Affine saturation cost]\label{lem:affine}
+Assume \(p+u\geq3\). Define
+\[
+ q_0=\max(0,3-u),\quad q_1=\min(3,p),\quad
+ V_0=C(3,q_0),\quad V_1=C(3,q_1)
+\]
+and
+\[
+ D=\max(1,q_1-q_0),\qquad P=V_1-V_0,\qquad
+ A=D V_0-q_0P,\qquad \B(d,q)=d A+3qP.
+\]
+For a high source vertex of degree \(d\) with \(q\) incident paired labels,
+\begin{equation}\label{eq:affine}
+ 3D\, C(d,q)\ \leq\ \B(d,q),\qquad \B(d,q)\geq0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The sequence \(C(3,q)\) for \(q_0\leq q\leq q_1\) is discretely convex. For three successive indices in this interval,
+\[
+ C(3,q)-2C(3,q+1)+C(3,q+2)
+ =
+ [z^{k-5}](1+2z)^{p-q-2}(1+z)^{u-3+q}\ \geq\ 0,
+\]
+since the second difference factors by \(((1+2z)-(1+z))^2=z^2\).
+Therefore the endpoint chord gives \(C(3,q)\leq (A+Pq)/D\); if \(q_0=q_1\), the same assertion is an equality.
+
+A seed containing all the \(d\) incident labels contains every triple. Averaging the above bounds over the triples, whose average paired count is \(3q/d\), gives
+\[
+ C(d,q)\leq \frac{A+3Pq/d}{D}.
+\]
+The right side is nonnegative, as it is an average of affine upper bounds on nonnegative triple counts. Since \(d\geq3\), multiplying this bound by \(d/3\geq1\) proves \eqref{eq:affine}.
+\end{proof}
+
+We next account for high vertices with leaf neighbors. All the high vertices having eligible source-leaf edges in our applications have degree at least four, apart from one possible suppressed leaf edge whose own high neighbor will be handled by saturation alone.
+
+Let \(s=d-q\) be a high vertex's number of singleton incident labels, including its leaf edges. If it has exactly one leaf edge and that edge is eligible, the forbidden union consists of all \(d-1\) prescribed subsets except the subset omitting the leaf edge. It includes the saturated assignment. If it has at least two leaf edges and they are eligible, every \(d-1\) subset is forbidden, since each contains a leaf edge. Two distinct such prescribed subsets can simultaneously be present only in the saturated assignment. Consequently the exact sizes of these two unions are, respectively,
+\begin{align}
+ U_1(d,q)
+ &=qC(d-1,q-1)+(s-1)C(d-1,q)-(d-2)C(d,q),\label{eq:U1}\\
+ U_2(d,q)
+ &=qC(d-1,q-1)+sC(d-1,q)-(d-1)C(d,q).\label{eq:U2}
+\end{align}
+The exact overlap subtractions are important; no independence of adjacent stars is assumed.
+
+For the fixed parameters \(p,u,k\) define a nonnegative integer \(E\) as the maximum of zero and the following two families:
+\begin{align}
+ &2\big(3D U_1(d,q)-\B(d,q)\big),
+ && 4\leq d\leq k+1,\quad 0\leq q\leq\min(p,d-1),\quad 1\leq s=d-q\leq u,\label{eq:E1}\\
+ &3D U_2(d,q)-\B(d,q),
+ && \text{same domain, but }s\geq2.\label{eq:E2}
+\end{align}
+The domain may contain incidence profiles not realizable in an actual source graph; retaining them only increases this bound. A high vertex with \(\ell_x\) incident leaf edges has excluded-union size at most
+\begin{equation}\label{eq:localcost}
+ \frac{2\B(d,q)+\ell_x E}{6D}.
+\end{equation}
+For no leaf edges this is \eqref{eq:affine}; for one, use \eqref{eq:E1}; for at least two, use \eqref{eq:E2} and \(E\geq0\). If \(d>k+1\), every excluded count is zero, and \(\B(d,q)\geq0\). If the sole leaf edge is the suppressed root and saturation alone is imposed, the same bound remains conservative.
+
+Since \(\B\) is affine in the incident counts, summing \eqref{eq:localcost} over the high vertices and applying the usual union bound yields a useful exact estimate. If their total paired incidence count is \(Q\), total singleton incidence count is \(U\), and total leaf count is \(\ell\), then the number of domain seeds meeting every exclusion is at least
+\begin{equation}\label{eq:globalcost}
+ T-\frac{2\B(Q+U,Q)+\ell E}{6D}.
+\end{equation}
+When no leaf-edge near-saturation exclusion is needed, use \(T-\B(Q+U,Q)/(3D)\) instead. This statement allows arbitrary interactions between exclusions.
+
+\section{The minimum-degree-three case}\label{sec:minthree}
+
+\begin{proposition}\label{prop:minthree}
+If \(H\) is simple and \(G=L(H)\) has minimum degree at least three, then both comparisons in Theorem~\ref{thm:main} hold.
+\end{proposition}
+\begin{proof}
+For \(n=0\) the assertion is immediate. Otherwise \eqref{eq:edgesum} gives \(d_H(x)+d_H(y)\geq5\) at every source edge. Hence every vertex of degree one or two has only high neighbors. In particular the \(a\) two-edge blocks at degree-two source vertices are disjoint, and \(a\leq n/2\).
+
+A rank at most two cannot force because any eligible actor has degree at least three and would require at least itself and two neighbors blue before acting. For larger ranks assume \(3\leq k<f\) and \(2k\leq n\), using Lemma~\ref{lem:fort} and the path target for all other ranks. Unless all seeds fail, \eqref{eq:forestbound} implies
+\begin{equation}\label{eq:ordlimits}
+ n\leq6k,\qquad \ell\leq3k-n+a .
+\end{equation}
+
+If the source has leaves, root at the neighbor of any leaf and exclude the branch to that leaf. This root has degree at least four, so \(c=3\) retained branches are available. No other leaf is in these branches through depth \(t\) because its path to the excluded leaf would have length at most \(t+1<f\). If there are no leaves, choose a vertex of maximum degree in any nontrivial component; its degree is at least three, giving the same \(c=3\). Lemma~\ref{lem:moore} applies and gives
+\[
+ n\geq M_3(f)+\one_{\ell>0}.
+\]
+For \(f=17,18\) the values of \(M_3\) are \(114,138\), both strictly larger than \(6(f-1)\). Increasing \(f\) by two adds at least \(48\) to \(M_3\) for \(f\geq17\), while the comparison bound only increases by 12. Thus \(k\geq16\), \(f\geq k+1\) would imply \(n>6k\), contrary to \eqref{eq:ordlimits} for any forcing seed. The residual range is
+\begin{equation}\label{eq:baseprofiles}
+ \begin{gathered}
+ 3\leq k\leq15,\qquad
+ \max(2k,M_3(k+1)+\one_{\ell>0})\leq n\leq6k,\\
+ 0\leq a\leq \lfloor n/2\rfloor,\qquad
+ 0\leq \ell\leq\min(n-2a,3k-n+a).
+ \end{gathered}
+\end{equation}
+The bound \(\ell\leq n-2a\) is because all leaf edges are distinct singleton edges under the pair-block construction.
+
+Take \(p=a\) pair blocks and \(u=n-2a\) singleton blocks. Require the exclusions of Section~\ref{sec:block}. Every remaining domain seed is stalled even without suppression: a blue edge with both endpoints nonleaves sees one white incident edge at each endpoint, by the pair condition or nonsaturation. These two edges are distinct in a simple source. A blue leaf edge has a high endpoint, where the additional exclusion supplies two white incident edges. The seed is proper, since \(n>0\) and \(k\leq n/2\).
+
+The high source vertices have paired incidence count \(Q=2a\), singleton incidence count \(U=2u-\ell\). Applying \eqref{eq:globalcost}, the sufficient inequality is therefore
+\begin{equation}\label{eq:baseguard}
+ 6DT-2\B(2a+2u-\ell,2a)-\ell E
+ \ \geq\ 6D\binom{n-k}{k}.
+\end{equation}
+The exact check in Section~\ref{sec:verification} verifies it on the whole domain \eqref{eq:baseprofiles}: 4,889 leafless and 2,485 positive-leaf profiles. Thus the robust stalls meet the stronger failure benchmark, finishing the proof for both comparators.
+\end{proof}
+
+\section{The exceptional suppressed actor}\label{sec:exception}
+
+We must also allow one degree-two vertex of \(L(H)\) when it is suppressed and all other line vertices are eligible of degree at least three. This is needed for the induction, rather than assuming that the suppressed actor always has large degree.
+
+\begin{proposition}\label{prop:exception}
+Let \(H\) be simple. Suppose the line graph has a specified degree-two vertex \(r\) suppressed, and every other vertex has degree at least three. Then the suppressed comparison in Theorem~\ref{thm:main} holds.
+\end{proposition}
+\begin{proof}
+Every source edge apart from \(r\) has endpoint degree sum at least five. The endpoints of \(r\) have degree sum four. Thus the defect is of type \((1,3)\) or type \((2,2)\). As before ranks \(k\leq2\), \(k\geq f\) or \(2k>n\) are immediate. We work with \(3\leq k<f\) and \(2k\leq n\); the forest bound \eqref{eq:forestbound} remains necessary.
+
+\smallskip\noindent
+\textbf{Type \((1,3)\): a suppressed pendant source edge.}
+No degree-two vertices of \(H\) are adjacent. The high endpoint of \(r\) has exactly one source-leaf neighbor, since another leaf edge there would be a second degree-two line vertex, and it would be eligible. At this high endpoint forbid saturation only: the single suppressed leaf-edge itself need not have two white neighbors when blue. Other high vertices retain their usual exclusions. With \(p=a\), \(u=n-2a\), these conditions ensure that every eligible blue edge has two white neighbors by the argument of Proposition~\ref{prop:minthree}.
+
+If \(\ell\geq2\), take a source leaf other than the suppressed edge's leaf and root at its high neighbor of degree at least four, excluding that leaf. The retained tree has no other leaf through radius \(t\). The defective edge ends at a leaf, so it cannot be an edge of this retained nonleaf tree. We have \(n\geq M_3(f)+1\). Thus the profiles \eqref{eq:baseprofiles} still suffice. At the exceptional high endpoint the leaf charge \(\ell_x E\) merely overcounts since \(E\geq0\), so \eqref{eq:baseguard} applies unchanged.
+
+If \(\ell=1\), root at the neighbor of this sole leaf, of degree three, and exclude the leaf branch. The retained tree now has \(c=2\) first-level branches and no deficient tree edge between nonleaves. Lemma~\ref{lem:moore} gives \(n\geq M_2(f)+1\). At \(f=19,20\) these lower bounds are \(109,125\), both greater than \(6(f-1)\). Increasing \(f\) by two adds at least 32 to \(M_2\) in this range, so the forest bound \(n\leq6k\) rules out any forcing seed at \(k\geq18\), \(f>k\).
+
+In this one-leaf case no high vertex needs a leaf near-saturation exclusion. Its aggregate saturation cost is at most \(\B(2a+2u-1,2a)/(3D)\). The sufficient condition is
+\begin{equation}\label{eq:pendantguard}
+ 3DT-\B(2a+2u-1,2a)\geq3D\binom{n-k}{k}.
+\end{equation}
+The exact guard verifies this on all
+\[
+ \begin{gathered}
+ 3\leq k\leq17,\quad
+ \max(2k,M_2(k+1)+1)\leq n\leq6k,\\
+ 0\leq a\leq\lfloor n/2\rfloor,\quad
+ u=n-2a\geq1,\quad 1\leq3k-n+a .
+ \end{gathered}
+\]
+There are 2,540 such profiles (including the empty additional range \(k=18\) in the checker).
+
+\smallskip\noindent
+\textbf{Type \((2,2)\): a suppressed edge between degree-two vertices.}
+Write \(r=ij\) with \(i,j\) of degree two, and write \(x,y\) for their two other incident edges. Both those edges meet high vertices; the high endpoints might coincide. No other degree-two pair is adjacent. The union of edges incident to degree-two vertices has \(2a-1\) edges, so \(2\leq a\leq\lfloor(n+1)/2\rfloor\). Unless all seeds fail, the forest bound now gives
+\begin{equation}\label{eq:pathdefnecessary}
+ n\leq6k+1,\qquad \ell\leq3k-n+a.
+\end{equation}
+
+Take only domain seeds omitting the edge \(r\), so \(r\) is white. Its two neighboring edges \(x,y\) are singleton blocks, as each receives a guaranteed white incident edge \(r\) at its degree-two endpoint. Put
+\[
+ p=a-2,\qquad u=n-1-2p\geq2.
+\]
+All other degree-two vertices give the usual disjoint pair blocks. All high vertices keep their usual saturation and near-saturation exclusions. An eligible blue edge then has two white neighbors, using \(r\) at \(i\) or \(j\) if applicable. Thus the robust count is sufficient; there is no restriction on the white suppressed vertex. The total high paired incidences are \(Q=2p\); singleton incidences are \(U=2u-\ell-2\), since the singleton edges \(x,y\) each have one degree-two endpoint and leaf edges each have one leaf endpoint. Also \(\ell\leq u-2\). The sufficient inequality from \eqref{eq:globalcost} is
+\begin{equation}\label{eq:defectguard}
+ 6DT-2\B(2p+2u-\ell-2,2p)-\ell E
+ \ \geq\ 6D\binom{n-k}{k}.
+\end{equation}
+
+We use three necessary source order bounds to keep the finite range short.
+\begin{enumerate}[label=(\roman*),ref=(\roman*)]
+\item\label{it:defMoore}
+Without leaves choose a high vertex as source root. There is one in a nontrivial component: otherwise such a component would be a cycle of degree-two vertices, giving at least three deficient line vertices in a simple source. With leaves, root at the high neighbor of any leaf (degree at least four), excluding its leaf branch. At least three first-level branches are initially available in either case. In the unique shortest-path tree through depth \(t\), if the exceptional edge \(r\) is a tree edge, discard its entire first-level branch. This removes at most one first-level branch; all remaining tree edges between nonleaves have endpoint sum at least five. If \(r\) is a boundary edge it does not enter the two-step tree-growth argument. With at least two retained branches, Lemma~\ref{lem:moore} yields
+\[
+ n\geq M_2(f)+\one_{\ell>0}.
+\]
+At \(f=20,21\) the unaugmented bounds are \(124,156\), both greater than \(6(f-1)+1\), and for larger \(f\) the increment in two steps is at least 32. Thus \(k\geq19\) contradicts \eqref{eq:pathdefnecessary} for a forcing seed.
+\item\label{it:leafballs}
+If \(\ell>0\), radius-\(t\) source balls around all original leaves have disjoint vertex sets; otherwise their distance would be at most \(2t<f\). Each contains a shortest-path tree with its first edge from its leaf to a high vertex, and at least three forward branches from that high vertex when the second level is used. No other leaf lies within the ball. At most one ball contains the exceptional edge \(r\) as a tree edge, because the balls' vertices are disjoint, and from that ball we may discard the affected first branch at the high neighbor of its leaf. Put
+\[
+ J_c(f)=1+\sum_{s=2}^{t}c\,2^{\lfloor(s-2)/2\rfloor}\quad(c=2,3).
+\]
+Each of the other balls contains at least \(J_3(f)\) tree edges and the possible defective one at least \(J_2(f)\). These are separate edge counts, without counting any boundary incidence. Therefore
+\[
+ n\geq(\ell-1)J_3(f)+J_2(f).
+\]
+\item\label{it:depthfour}
+If \(\ell=0\) and \(k\geq9\), then \(f\geq10\). Starting from the two endpoints of \(r\), grow two depth-four trees without using \(r\). A collision within one tree would give a cycle of length at most eight; a cross-tree collision would give one of length at most nine via \(r\). Both are impossible. The two first-level vertices are high; the combined numbers at depths one, two, three and four are at least \(2,4,4,8\), by their degrees and the ordinary two-step growth away from the deleted edge. No source leaf exists. Each depth-four vertex has at least one forward incidence, and every such additional edge is counted at most twice. Hence
+\[
+ n\geq1+2+4+4+8+8/2=23.
+\]
+\end{enumerate}
+
+Finally, a maximum cut of the line graph gives a proper blue shore of size at least \(\lceil n/2\rceil\) in which every eligible blue vertex has at least \(\lceil d_G(x)/2\rceil\geq2\) white neighbors. This supplies the stronger failure benchmark at \(k=\lfloor n/2\rfloor\) (and the target vanishes above it). We may require \(n\geq2k+2\) in the finite check for this defect.
+
+The finite guard scans all
+\[
+ \begin{gathered}
+ 3\leq k\leq18,\quad \max(2k+2,M_2(k+1))\leq n\leq6k+1,\\
+ 2\leq a\leq\lfloor(n+1)/2\rfloor,\quad
+ 0\leq\ell\leq\min(u-2,3k-n+a)
+ \end{gathered}
+\]
+and enforces the additional leaf bounds in items \ref{it:defMoore}--\ref{it:leafballs}, with \(f\) replaced conservatively by \(k+1\), since both growth functions are nondecreasing. It also rejects the no-leaf profiles covered by item~\ref{it:depthfour}. The exact checker verifies \eqref{eq:defectguard} for all 7,335 remaining profiles; 29 no-leaf profiles were rejected by item~\ref{it:depthfour}. Thus the desired stronger failure target holds. Both exceptional types have been proved.
+\end{proof}
+
+\section{Completing the induction on line graphs}\label{sec:induction}
+
+To pass from the preceding results to all line graphs, the leaf and contraction operations must preserve the graph class. We first record the two counting reductions, with explicit attention to suppression.
+
+\begin{lemma}[Leaf reduction]\label{lem:leaf}
+Let \(v\) be a leaf of a simple graph \(G\), with neighbor \(x\). For ordinary forcing, or suppression at a vertex outside \(\{v,x\}\), write \(F_\star\) for the corresponding failure counts with the same suppression in any reduced graph. Then
+\[
+ F_\star(G;k)\geq F_\star(G-v;k)+F_\star(G-\{v,x\};k-1).
+\]
+If \(x\) is suppressed, all seeds avoiding \(v\) fail. If \(v\) is suppressed, then
+\[
+ F(G,v;k)=F(G-v,x;k)+F(G-v;k-1).
+\]
+\end{lemma}
+\begin{proof}
+The first part is the leaf injection of Menon--Singh~\cite[Lemma 3.1]{MenonSingh}, whose proof also respects an unchanged suppressed actor. A failed seed in \(G-v\) maps to itself if it omits \(x\), and to the seed replacing \(x\) by \(v\) otherwise. If the image forced \(G\), deleting \(v\) and precoloring \(x\) if it was in the original seed would permit the same propagation in \(G-v\). Indeed the leaf does not force any vertex other than \(x\), and removing it removes at most a white-neighbor obstruction at \(x\). This contradicts the initial failure. A failed seed in \(G-\{v,x\}\) maps to the seed adding \(x\). Since \(v\) is white, \(x\) cannot force another vertex until it forces \(v\); after that it has no white neighbors. Thus any successful propagation of the image would give success in the smaller graph. The two maps are injective and have disjoint images, distinguished by whether \(x\) is seeded.
+
+If \(x\) is suppressed it can never force its leaf \(v\), proving the second case.
+
+For a suppressed leaf \(v\) that is seeded, ordinary forcing on \(G-v\) is equivalent to suppressed forcing on \(G\). When \(v\) is unseeded, a successful process must use \(x\) to force \(v\); that actor cannot force any other vertex. Restricting the process to \(G-v\) gives success with \(x\) suppressed. Conversely such a successful restricted process also works on \(G\) with \(v\) white because \(x\) need not act, after which \(x\) can force its leaf. This proves the exact decomposition by whether the leaf is seeded.
+\end{proof}
+
+\begin{lemma}[Degree-two contraction reduction]\label{lem:contract}
+Suppose \(v\) has distinct neighbors \(x,y\) and degree two in \(G\). In \(G_1\) contract \(\{x,v\}\) to \(X\), retaining \(Y=y\). In \(G_2\) contract \(\{x,v,y\}\) to \(w\). Each contraction replaces its vertex set by one vertex with the union of its external neighbors, suppressing loops and repeated edges. For ordinary forcing, or one suppressed actor \(r\ne v\) mapped to its image under each contraction, the corresponding failure counts satisfy
+\[
+ F_\star(G;k)\geq F_\star(G_1;k)+F_\star(G_2;k-1).
+\]
+\end{lemma}
+\begin{proof}
+The ordinary contraction principle follows the stalled-closure approach of Ufferman--Swanson~\cite[Theorem 2]{UffermanSwanson} and the two-contraction counting recurrence recorded in \cite{Reduction}. We give the local argument in full, including the new suppression cases.
+
+Fix an initial seed \(B\) outside \(\{x,v,y\}\). Write \(g_i,h_i,j_i\) for the numbers of failed extensions of \(B\) by exactly \(i\) vertices of the distinguished local sets in \(G,G_1,G_2\), respectively. We will show \(g_i\geq h_i+j_{i-1}\), defining out-of-range counts to be zero. A failed seed extends to a proper stalled closure in each graph.
+
+First lift stalled colorings of \(G_1\). If \(X\) is white, restore \(x,v\) both white and give \(y\) its former color \(Y\). If \(X,Y\) are both blue, restore \(x,v,y\) all blue. If \(X\) is blue and \(Y\) white, restore \(x\) blue, \(v,y\) white. Outside blue vertices retain their relevant counts; in the first case a blue \(y\) may gain a second white neighbor already represented by \(X\). In the third case an eligible blue \(x\) retains the white neighbor represented by \(Y\), now given by \(v\), and any original extra edge to \(y\) only adds a white neighbor. The lifts are proper stalled sets. If the suppressed actor in \(G\) is \(x\) or \(y\), it has been mapped to \(X\) or \(Y\) respectively, so the only newly exempt local count remains exempt in the lift. Thus a failed empty local seed in \(G_1\) lifts to a failed empty seed in \(G\); failed \(X\) to failed \(x\); failed \(Y\) to failed \(y\); and failed \(XY\) to every failed two-site subset in \(G\).
+
+Next lift stalled colorings of \(G_2\). If \(w\) is white, set \(v\) blue, \(x,y\) white; the eligible actor \(v\) sees two whites, and outside white-neighbor counts do not become one. If \(w\) is blue, set \(x,y\) blue. When both endpoints see outside whites, set \(v\) white: each eligible endpoint has two white neighbors. With neither endpoint seeing outside whites, set \(v\) blue. If exactly one endpoint sees outside whites, set \(v\) blue whenever that endpoint sees at least two or is itself suppressed. In the remaining case the sole endpoint with an outside white has exactly one and is eligible. Then \(w\) must have been suppressed, since its white-neighbor count would otherwise prevent a stalled coloring. As \(v\) is eligible, the original root is the \emph{other} endpoint \(x\) or \(y\). Set \(v\) white, giving the eligible endpoint its second white neighbor, while the suppressed endpoint may see only \(v\). All lifts are proper and stalled. Hence failure of \(w\) as a local singleton implies failure of \(x,y,xy\) locally in \(G\). If the empty \(G_2\) local seed fails but its \(w\) singleton succeeds, the failed closure cannot contain \(w\), hence the white-\(w\) lift shows failure of singleton \(v\).
+
+The collision case is as follows. Suppose both \(X,Y\) singleton seeds fail but \(XY\) succeeds. Their respective proper stalled closures cannot contain both \(X,Y\); the first lifts to a white fort containing \(v,y\) but not \(x\), and the second to one containing \(v,x\) but not \(y\). The forts are relative to the unchanged suppression. Their union minus \(v\) is again a fort relative to that suppression: the eligible actor \(v\) sees both \(x,y\); every other eligible vertex outside the new fort lies outside both old forts and is not adjacent to \(v\). This new fort avoids \(B\cup\{v\}\), so \(v\) fails. If instead \(XY\) fails, its all-blue lift already gives failure of \(v\).
+
+These implications prove the counts. At local rank zero use \(h_0\). At rank one the \(h_1\) distinct lifts give failures of \(x,y\) as applicable. If \(j_0=1,j_1=0\), add the failed \(v\). If \(j_1=1\), both \(x,y\) are already failed, and \(v\) is required only when \(h_1=2\), which is the collision case or the all-blue lift. At rank two, if \(h_2=1\), all three pairs fail, enough for \(h_2+j_1\); if \(h_2=0\), only the possible \(xy\) lift for \(j_1\) is required. The right side is zero at local rank three. Thus \(g_i\geq h_i+j_{i-1}\) at every rank. Sum over all fixed outer seeds and local ranks of total size \(k\).
+\end{proof}
+
+\begin{lemma}[Preservation of the line-graph class]\label{lem:sourceclosure}
+If \(G=L(H)\) for a finite simple \(H\), both contractions in Lemma~\ref{lem:contract} at any degree-two line vertex are line graphs of loopless multigraphs. Induced vertex deletions in any line graph of a loopless multigraph preserve this class.
+\end{lemma}
+\begin{proof}
+A vertex deletion is a source edge deletion. At a degree-two line vertex, the source edge \(v=ab\) has endpoint degree sum four. There are exactly two types.
+
+If both endpoints have degree two, write the other adjacent edges \(x=pa\) and \(y=bq\). Contracting \(x,v\) at the line-graph level is realized by contracting the source edge \(ab\), deleting that edge and identifying \(a,b\). The retained edge \(x\) now represents the merged line vertex, and is adjacent to \(y\). All its external adjacencies and all other labels' adjacencies are correct. This can create parallel source edges if \(p=q\), which are allowed. For the contraction of \(x,v,y\) together, delete \(a,b\) and the three edges, replacing them by the single source edge \(pq\) when \(p\ne q\). This may be parallel to an old edge \(pq\). If \(p=q\), the three edges formed a triangle; instead add one new pendant edge at \(p\) with a fresh leaf. Its line vertex sees precisely the required external neighbors at \(p\). In either case no other labels' adjacencies change.
+
+Otherwise one endpoint \(a\) is a leaf and the other \(b\) has degree three, with \(x=bp\), \(y=bq\) and \(p\ne q\). Here \(x,y\) are already adjacent, so contracting \(\{v,x\}\) has the same effect as deleting \(v\), represented by deleting \(ab\) from the source. Contracting \(\{x,v,y\}\) together is represented by deleting \(a,b\) and their three edges and adding a single new edge \(pq\), possibly parallel to an existing one. Again its line vertex sees exactly the union of external neighbors of the contracted triple. All resulting sources are loopless.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Induct simultaneously on \(n\) for the ordinary and every specified-actor comparison, within the class of line graphs of finite loopless multigraphs. The cases \(n\leq2\) are immediate.
+
+If the source contains parallel edges, their two individual labels are twin line vertices and give an ordinary fort of size two. This proves the ordinary benchmark for \(k\geq1\) and the suppressed benchmark for \(k\geq2\), by avoidance. For the latter \(k=1\), at most one singleton can force under suppression in any graph. Indeed a successful singleton would give a spanning forcing chain, since each vertex can act at most once and each new blue vertex has one parent. The chain must be the whole graph as an induced path, since a chord from an earlier actor to a vertex later than its next intended successor would have blocked the earlier force. In a path of order at least two with one vertex suppressed, only a singleton at the opposite endpoint can force if the root is an endpoint; if the root is internal neither endpoint works. Thus the suppressed singleton comparison holds also in the parallel-edge case. We can therefore assume the source is simple.
+
+If \(G\) is disconnected, apply induction to the forcing polynomials of the components, which multiply. In the ordinary case the union of two comparator paths has a forcing polynomial coefficientwise at most that of the joined path: if a forcing seed in each separate path did not contain a global endpoint or adjacent pair after joining, it had to include each joining endpoint, which would now be an adjacent pair. In the suppressed case join the comparator of the component containing the root to an ordinary comparator path at the endpoint opposite the suppressed root and at an endpoint of the ordinary path. The same argument shows that a forcing seed in the separate rooted path and the ordinary path forces the joined rooted path: in the absence of any global eligible endpoint or adjacent pair, each component's joining endpoint would have been selected, which is impossible. A component of order one must simply have its sole vertex seeded, so it satisfies the same argument. Repeating the joining step proves the disconnected claims. We may assume \(G\) connected, with \(n\geq3\).
+
+If \(G\) has a leaf, use Lemma~\ref{lem:leaf}, with smaller graphs still in the class. For ordinary forcing, the inductive path targets in the recurrence sum to
+\[
+ \binom{n-k-2}{k}+\binom{n-k-2}{k-1}
+ =\binom{n-k-1}{k}.
+\]
+For a suppressed actor outside the leaf pair, use instead
+\[
+ \binom{n-k-1}{k}+\binom{n-k-1}{k-1}=\binom{n-k}{k}.
+\]
+If the neighbor of a leaf is suppressed, the \(\binom{n-1}{k}\) seeds avoiding the leaf suffice at \(k\geq1\). If the leaf itself is suppressed, its exact decomposition uses the smaller rooted comparator on \(G-v\) at rank \(k\) and ordinary comparator on \(G-v\) at rank \(k-1\); their targets are the same last two binomials. In these applications only positive path targets at \(k\geq1\) need induction, so the binomial identities are used within their usual nonnegative-top domains. The zero rank is immediate.
+
+If a degree-two vertex is eligible, use Lemmas~\ref{lem:contract} and~\ref{lem:sourceclosure}; both smaller line graphs have the correct orders \(n-1\) and \(n-2\). For ordinary forcing the preceding ordinary Pascal identity applies. For the suppressed case, the root maps into both reductions, and the rooted Pascal identity applies. Thus all such graphs satisfy the claimed comparisons.
+
+In the remaining cases all eligible vertices have degree at least three. If indeed all vertices have degree at least three, Proposition~\ref{prop:minthree} proves both assertions. Otherwise the only line vertex of degree below three is a suppressed vertex of degree two, because the graph is connected and leaves were handled. Proposition~\ref{prop:exception} gives the remaining rooted comparison; the ordinary comparison on this same graph was already handled by the ordinary degree-two reduction. The induction is complete.
+\end{proof}
+
+\section{Exact verification and reproducibility}\label{sec:verification}
+
+For clarity we isolate all the numerical comparisons used in the proof. The order bounds make them bounded dimension checks involving only \(n,k,a,\ell\), or \(n,k,a\) in the one-leaf case. None is a claim inferred from testing graphs. All the quantities are exact integers after multiplication by the positive integer \(3D\) or \(6D\). The polynomial coefficients are evaluated by
+\[
+ [z^j](1+2z)^p(1+z)^u
+ =\sum_{i=0}^{j}2^i\binom pi\binom u{j-i}.
+\]
+For a negative coefficient index return zero. All parameters supplied by the proof have nonnegative exponents; a term of a leaf-union expression with multiplicity zero is evaluated as zero. The following table gives the exhaustive ranges and outcomes. The relevant inequalities are \eqref{eq:baseguard}, \eqref{eq:pendantguard}, and \eqref{eq:defectguard}.
+
+\begin{center}
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+Profile class & ranks tested & comparison & checked & min.\ margin group\\
+\midrule
+Min.\ degree three, \(\ell=0\) & \(3,\ldots,16\) & \eqref{eq:baseguard} & \(4{,}889\) & \\
+Min.\ degree three, \(\ell>0\) & \(3,\ldots,16\) & \eqref{eq:baseguard} & \(2{,}485\) & \(30\)\\
+Suppressed pendant, \(\ell=1\) & \(3,\ldots,18\) & \eqref{eq:pendantguard} & \(2{,}540\) & \\
+Suppressed \((2,2)\) root & \(3,\ldots,18\) & \eqref{eq:defectguard} & \(7{,}335\) & \(26\)\\
+\midrule
+Total & & & \(17{,}249\) & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The two margins are minima within the two corresponding exact scripts, for the scaled integer difference between the left and right sides of their inequalities. Ranks 16 and 18 in the first and third groups, respectively, have empty feasible ranges, as already proved. In the fourth group 29 additional no-leaf parameter profiles are excluded by the two-sided depth-four source-tree bound in Proposition~\ref{prop:exception}.
+
+Here is an implementation-independent description of the finite checks. It intentionally uses inclusive integer interval endpoints and the monotonic lower bounds \(M_c(k+1)\), \(J_c(k+1)\). First define a function \(\operatorname{profile}(p,u,k)\) that evaluates \(T,C,D,A,P,\B\) by \eqref{eq:T}, \eqref{eq:C}, and Lemma~\ref{lem:affine}; evaluate \(E\) by looping over the inclusive domains \eqref{eq:E1}--\eqref{eq:E2}, retaining the maximum including zero. In each line below, test the indicated inequality after substituting the block counts of that line. A profile is counted only after passing every listed range filter.
+
+\begin{enumerate}[leftmargin=*]
+\item For \(k=3,\ldots,16\), \(n=\max(2k,M_3(k+1)),\ldots,6k\), \(a=0,\ldots,\lfloor n/2\rfloor\), set \(p=a,u=n-2a\). Check \eqref{eq:baseguard} first with \(\ell=0\). If \(n\geq M_3(k+1)+1\), also loop over \(1\leq\ell\leq\min(u,3k-n+a)\) to check the same inequality. This includes some impossible profiles (for example leafless profiles with \(3k-n+a<0\) that cannot have forcing seeds); checking such supersets is harmless.
+\item For \(k=3,\ldots,18\), \(n=\max(2k,M_2(k+1)+1),\ldots,6k\), \(a=0,\ldots,\lfloor n/2\rfloor\), set \(p=a,u=n-2a\). Retain \(u\geq1,3k-n+a\geq1\) and check \eqref{eq:pendantguard}.
+\item For \(k=3,\ldots,18\), \(n=\max(2k+2,M_2(k+1)),\ldots,6k+1\), \(a=2,\ldots,\lfloor(n+1)/2\rfloor\), set \(p=a-2,u=n-1-2p\geq2\). Loop over \(0\leq\ell\leq\min(u-2,3k-n+a)\). If \(\ell>0\), require both
+\[
+ n\geq M_2(k+1)+1,\qquad n\geq(\ell-1)J_3(k+1)+J_2(k+1).
+\]
+If \(\ell=0\), \(k\geq9\), \(n<23\), skip the profile by the depth-four bound. Check \eqref{eq:defectguard} for every remaining profile.
+\end{enumerate}
+The checks are reproduced in the companion Node.js scripts, using \texttt{BigInt} for every coefficient, cost and comparison. All indices, powers of two in the integer order bounds, and loop limits are small exact integers. No randomization, external package, or numerical tolerance is used. The primary replays return:
+
+\begin{verbatim}
+PASS { noLeaves: 4889, hasLeaves: 2485, minScaledMargin: '30' }
+PASS { pendant: 2540, path: 7335, impossible: 29,
+       minScaledMargin: '26' }
+\end{verbatim}
+
+As an independent regression, the rooted degree-two recurrence was checked on every labelled graph on three through seven vertices with a fixed central degree-two vertex and fixed neighbors, for all suppressed vertices other than that center and all outer seeds. It passed all 33,866 such labelled graphs and all 3,187,764 local root/seed profiles. This is not a premise of the deductive contraction lemma, and no graph census is used in the theorem.
+
+\paragraph{Immutable code.}
+Download the following pinned scripts without altering line endings; the SHA-256 values verify the exact archived bytes.
+\begin{itemize}[leftmargin=*]
+\item \href{https://github.com/blakestone-x/math/blob/67cbe52eaf04d5b69aa2120938aa4de54045316c/Zero-Forcing/all-minimum-three-line-graphs-4368/check.cjs}{\texttt{check.cjs}}:
+\nolinkurl{78d1eb7166bd7317597f76624b67d740e0650bbd97f3444e4500c3160ba0fad4}.
+\item \href{https://github.com/blakestone-x/math/blob/dd025ca99bf15c03b04866d2bf2ce79759549f1e/Zero-Forcing/all-line-graphs-4370/check-rooted.cjs}{\texttt{check-rooted.cjs}}:
+\nolinkurl{aa33f27d18251d6fa8ad9271421a551252bbd343de09bf2d39298cae56a1faf3}.
+\item \href{https://github.com/blakestone-x/math/blob/dd025ca99bf15c03b04866d2bf2ce79759549f1e/Zero-Forcing/all-line-graphs-4370/rooted-contraction-regression.cjs}{\texttt{rooted-contraction-regression.cjs}}:
+\nolinkurl{617dcca4dbb5db4977f0451aae3717b684923ba839c6bbae760e86c42639ca9a}.
+\end{itemize}
+Run each file with \texttt{node}; the third is optional. Audit provenance:
+\href{https://github.com/blakestone-x/math/blob/67cbe52eaf04d5b69aa2120938aa4de54045316c/Zero-Forcing/all-minimum-three-line-graphs-4368/theorem.md}{minimum degree three},
+\href{https://github.com/blakestone-x/math/blob/2560e596467d9b35ea1503ea3913173e78892f62/Zero-Forcing/all-line-graphs-4370/theorem.md}{all ordinary line graphs},
+\href{https://github.com/blakestone-x/math/blob/dd025ca99bf15c03b04866d2bf2ce79759549f1e/Zero-Forcing/all-line-graphs-4370/rooted.md}{rooted extension}.
+
