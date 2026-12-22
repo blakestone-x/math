@@ -5,6 +5,9 @@
 This index gives the scope of completed mathematical manuscripts. Independent internal audits are not external peer review. No unrestricted conjecture is claimed beyond the stated scope.
 
 ## Highest reach
+
+**New complete negative answers:** [Mercer Conjectures 12 and 14](../../science/computational-time/manuscripts/Mercer-conjectures-12-and-14-counterexamples-1834/README.md). Two explicit continuous densities contradict the respective predicted positive limiting speeds; both proofs independently audited.
+
 1. [Actual hard-selection N-BBM: exact third-order stationary speed](../../science/computational-time/manuscripts/actual-NBBM-exact-third-order-speed-1752/README.md), conditional on our separately internally audited discrete all-moment theorem.
 2. [Random completion: exact bound and regular extremizers for all sufficiently large trees, fixed positive retention](../../Random-Completion/all-large-trees-fixed-retention-1752/README.md), no bound uniform as retention tends to zero.
 3. [Positive Graph Conjecture through eleven vertices](../../Positive-Graph-Conjecture/through-eleven-vertices-1733/README.md), using the published regularity reduction and exact graph enumeration.
