@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\setlength{\emergencystretch}{3em}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cav}{\operatorname{cav}}
+\title{Asymptotic cycle avoidance and the shadow-pattern constant}
+\author{}
+\date{December 22, 2026 --- internal review draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the cycle-containment order introduced by Elizalde, Quail and Rombach, we determine the exact leading asymptotic for avoiding any finite family of patterns each having at least two cycles. If $\ell$ is the smallest number of cycles of a forbidden pattern, the leading constant is the value at one of the avoidance exponential generating function of the family of patterns obtained by deleting exactly $\ell-1$ whole cycles. In particular the asymptotic for a single multi-cycle pattern depends only on its cyclic components, not their interleaving. We also give an exponential-scale transfer theorem for single-cycle patterns. The proof uses independent continuous labels on cycles, a separation argument, and elementary generating-function estimates.
+\end{abstract}
+
+\section{Results}
+Following \cite[Definition 2.1]{EQR}, a permutation $\pi$ cycle-contains $\sigma$ if deleting some labels in disjoint cycle notation and standardizing by relative rank gives $\sigma$. For a finite family $\mathcal F$ write $\cav_n(\mathcal F)$ for the number of permutations on $[n]$ containing none of its patterns in this sense, and
+\[
+E_{\mathcal F}(z)=\sum_{n\ge0}\cav_n(\mathcal F)\frac{z^n}{n!}.
+\]
+The authors of \cite[\S7]{EQR} propose describing the possible asymptotic behaviors of cycle-avoidance counts.
+
+\begin{theorem}\label{main}
+Let $\Sigma$ be a finite nonempty family of forbidden patterns with minimum number of disjoint cycles $\ell\ge2$. For every $\sigma\in\Sigma$, delete exactly $\ell-1$ whole cycles in every possible way and standardize the remaining labels. Let $\Delta$ be the resulting family of shadow patterns. Then $E_\Delta(z)$ is analytic in a disk of radius greater than one, and
+\[
+\boxed{\displaystyle
+\cav_n(\Sigma)\sim
+E_\Delta(1)\frac{(n-1)!(\log n)^{\ell-2}}{(\ell-2)!}.}
+\]
+\end{theorem}
+
+\begin{corollary}\label{single}
+If $\sigma$ has $\ell\ge2$ disjoint cycles, let $\alpha_1,\ldots,\alpha_\ell$ be its cyclic component patterns, each standardized separately, and let $a_j$ count cyclic permutations on $[j]$ avoiding every $\alpha_i$. Then
+\[
+\cav_n(\sigma)\sim
+\exp\!\left(\sum_{j\ge1}\frac{a_j}{j!}\right)
+\frac{(n-1)!(\log n)^{\ell-2}}{(\ell-2)!}.
+\]
+\end{corollary}
+
+Thus two single patterns with the same multiset of standardized cyclic components have the same leading asymptotic, regardless of interleaving of labels across components. This is not a claim of exact Wilf equivalence. In particular any multi-cycle pattern with a singleton component has leading constant one; a pattern consisting of at least two transpositions has leading constant $e$; if all components are the same cyclic triple orientation, the constant is $\exp(e-1)$. Theorem~\ref{main} treats mixtures of sizes and numbers of cycles in the forbidden family.
+
+\section{Weighted cycles and coefficients}
+For a uniformly random permutation of $n$ abstract labels, attach independent uniform random variables on $[0,1]$ to its vertices. Relabel the vertices by the ranks of these values. The resulting permutation is uniform, since this is conjugation by an independent random permutation. All labels are distinct and interior almost surely, and cycle containment can be checked directly by comparing the real labels before ranking.
+
+Conditional on the abstract permutation, the lists of real labels around distinct cycles are independent. A rotation-invariant event depending only on the labels of a cycle of length $j$ has probability $p_j$ depending only on $j$. The corresponding weighted cycle EGF is $\sum_{j\ge1}p_jz^j/j$, since there are $(j-1)!$ cycles on $j$ labels. The exponential formula then counts all permutations with the indicated independent cycle conditions. More generally, an independent event on a remaining disjoint label set contributes its own weighted permutation EGF. The coefficients of these EGFs are probabilities, i.e.\ weighted counts divided by $n!$. Throughout, $L(z)=-\log(1-z)$ is the unrestricted cycle EGF.
+
+\begin{lemma}\label{coef}
+Suppose $H(z),D(z)$ are analytic power series in a disk of radius greater than one, with $H(1)>0$. For a fixed integer $s\ge1$,
+\[
+[z^n]H(z)\frac{(L(z)-D(z))^s}{s!}
+\sim H(1)\frac{(\log n)^{s-1}}{(s-1)!n}.
+\]
+For $s=0$ the coefficients are exponentially small.
+\end{lemma}
+\begin{proof}
+The unsigned Stirling number of the first kind $c(n,s)$ satisfies
+\[
+[z^n]\frac{L(z)^s}{s!}=\frac{c(n,s)}{n!}
+=\frac1n e_{s-1}\left(1,\frac12,\ldots,\frac1{n-1}\right),
+\]
+where $e_h$ is an elementary symmetric function. Expanding the corresponding power of the harmonic sum, terms with repeated indices have lower order because $\sum j^{-2}<\infty$. Thus for fixed $s\ge1$ the expression is asymptotic to $(\log n)^{s-1}/((s-1)!n)$ (including $s=1$). Multiplication by an analytic power series multiplies its leading coefficient by that series evaluated at one: by exponential decay of analytic coefficients, convolution indices at most $\sqrt n$ give uniform ratio tending to one, and the remaining tail is exponentially small. Expand $(L-D)^s$; lower powers of $L$ contribute strictly smaller logarithmic order or exponentially small terms. This proves the lemma.
+\end{proof}
+
+\section{A lower bound from the shadow family}
+Let $\Delta_1\subseteq\Delta$ be the nonempty subfamily of single-cycle shadows. Call a cycle eligible if it contains at least one member of $\Delta_1$. Let $p_j$ be the probability that an iid-labelled cycle of length $j$ is ineligible, and put
+\[
+B(z)=\sum_{j\ge1}p_jz^j/j.
+\]
+Then $B$ is analytic in a disk of radius greater than one. Indeed, choose any $\alpha\in\Delta_1$ of length $h$. Split a list of iid labels around the cycle into disjoint blocks of length $h$. Each block has probability at least $1/h!$ of realizing a prescribed linearization of $\alpha$, independently across blocks. If $h=1$, $p_j=0$ for all $j\ge1$. Otherwise $p_j\le(1-1/h!)^{\lfloor j/h\rfloor}$. Every $\Delta$-avoiding permutation has only ineligible cycles, so $E_\Delta(z)$ is coefficientwise bounded by $\exp(B(z))$ and hence analytic in a disk of radius greater than one.
+
+Consider permutations formed from a $\Delta$-avoiding remainder and exactly $\ell-1$ additional eligible cycles. Such a decomposition is unique because the additional cycles are precisely all the eligible ones. They avoid $\Sigma$: if a pattern $\sigma\in\Sigma$ occurred, its distinct component cycles would occupy distinct ambient cycles. At most $\ell-1$ of these are additional cycles. Remove exactly $\ell-1$ components of the occurrence, including all components occupying additional cycles and any further components needed to reach that number. Since $\sigma$ has at least $\ell$ cycles, some remain. Their standardization is a member of $\Delta$ occurring in the remainder, a contradiction.
+
+The EGF of this subfamily is
+\[
+E_\Delta(z)\frac{(L(z)-B(z))^{\ell-1}}{(\ell-1)!}.
+\]
+Lemma~\ref{coef} yields
+\begin{equation}\label{lower}
+\liminf_{n\to\infty}
+\frac{(\ell-2)!\,\cav_n(\Sigma)}{(n-1)!(\log n)^{\ell-2}}
+\ \ge\ E_\Delta(1).
+\end{equation}
+
+\section{Versatile cycles and the upper bound}
+Let $k$ be the largest size of a pattern of $\Sigma$. Fix $0<\epsilon<1/(4k)$. Partition $[0,1]$ into $M$ equal bins with mesh $1/M<\epsilon/(k+2)$.
+
+Call a cycle \emph{versatile} if for every standardized cyclic component of every member of $\Sigma$, of size $h$, and every choice of $h$ distinct bins in increasing order, the cycle realizes that component on values lying in those bins in the prescribed rank order. The nonversatile probability $v_j$ for a cycle of length $j$ decays exponentially in $j$ for this fixed $\epsilon$: each individual task is realized by a specified rank-to-bin list in any disjoint block of $h$ consecutive positions with probability $M^{-h}$, and there are finitely many tasks. Hence
+\[
+V(z)=\sum_{j\ge1}v_j z^j/j
+\]
+is analytic in a disk of radius greater than one, and the versatile cycle EGF is $L-V$.
+
+Call an occurrence \emph{$\epsilon$-separated} if its sorted selected values have distances at least $\epsilon$ from the endpoints 0 and 1 and gaps at least $\epsilon$ between successive selected values. Two deterministic facts control avoidance.
+\begin{itemize}
+\item If there are at least $\ell$ versatile cycles, a member of $\Sigma$ with exactly $\ell$ cycles occurs: assign its components to distinct versatile cycles and assign distinct increasing bins to all its ranks.
+\item If there are $\ell-1$ versatile cycles and a separated occurrence of a shadow $\delta\in\Delta$ in other cycles, then a forbidden pattern occurs. Choose $\sigma\in\Sigma$ and a deletion of $\ell-1$ whole cycles producing $\delta$. Assign the selected values of the shadow occurrence to the corresponding surviving ranks of $\sigma$. Every gap between them, including the endpoint gaps, has length at least $\epsilon$ and contains at least $k$ entire bins. Assign distinct increasing bins in these gaps to all missing ranks of $\sigma$. The $\ell-1$ versatile cycles realize the missing components on these bins, one per component. The union of selections therefore has the cycle notation and global relative order of $\sigma$.
+\end{itemize}
+
+Consequently every avoiding permutation, with every assignment of distinct continuous labels, has either at most $\ell-2$ versatile cycles, or exactly $\ell-1$ versatile cycles and no $\epsilon$-separated shadow occurrence among its remaining cycles.
+
+The probability of the first event is the coefficient of
+\[
+\exp(V(z))\sum_{s=0}^{\ell-2}\frac{(L(z)-V(z))^s}{s!},
+\]
+which is $o((\log n)^{\ell-2}/n)$ by Lemma~\ref{coef} (for $\ell=2$ it is exponentially small).
+
+Let $d_j(\epsilon)$ be the probability that a uniform permutation of $j$ points with iid continuous labels has no $\epsilon$-separated occurrence of any member of $\Delta$, and set
+\[
+D_\epsilon(z)=\sum_{j\ge0}d_j(\epsilon)z^j.
+\]
+These are weighted EGF coefficients, because each equals the weighted count on $j$ labels divided by $j!$. The second event is bounded by the coefficient of
+\[
+D_\epsilon(z)\frac{(L(z)-V(z))^{\ell-1}}{(\ell-1)!}:
+\]
+select the $\ell-1$ versatile cycles and independently require that the remaining labelled permutation has no separated shadow occurrence. This may count some configurations with extra versatile cycles, which only increases the upper bound. Independence of labels on disjoint subsets justifies the product even though the remainder condition can involve several of its cycles.
+
+For any cyclic $\alpha\in\Delta_1$, the remainder condition forbids separated $\alpha$ occurrences inside each of its cycles. The probability a length-$j$ cycle has no such occurrence decays exponentially in $j$: choose suitably separated bins for one linearization and use independent consecutive blocks as above (the bound on $\epsilon$ ensures enough room for these bins). Thus $D_\epsilon(z)$ is coefficientwise bounded by the weighted all-cycles species with such exponential probability weights, so is analytic in a disk of radius greater than one. Lemma~\ref{coef} now gives
+\[
+\limsup_{n\to\infty}
+\frac{(\ell-2)!\,\cav_n(\Sigma)}{(n-1)!(\log n)^{\ell-2}}
+\ \le\ D_\epsilon(1).
+\]
+
+For fixed $j$, almost surely every ordinary shadow occurrence has strictly positive minimum spacing and endpoint distances, because the labels are distinct and interior. Hence $d_j(\epsilon)$ decreases to $\cav_j(\Delta)/j!$ as $\epsilon\downarrow0$. For $\epsilon\le\epsilon_0$ these coefficients are dominated by $d_j(\epsilon_0)$, whose sum is finite by analyticity. Dominated convergence gives $D_\epsilon(1)\downarrow E_\Delta(1)$. Taking the infimum of the fixed-$\epsilon$ upper bounds and using \eqref{lower} proves Theorem~\ref{main}. This takes $n\to\infty$ at each fixed $\epsilon$ before decreasing $\epsilon$; no uniformity in the bin parameter is asserted.
+
+Corollary~\ref{single} follows because in that case $\Delta$ consists exactly of the cyclic component patterns, so the exponential formula gives $E_\Delta(1)=\exp(\sum_j a_j/j!)$.
+
+\section{Single-cycle patterns at exponential scale}
+Theorem~\ref{main} addresses families whose minimum number of cycles is at least two. For a single cyclic pattern $\alpha$ of length at least three, there is a complementary transfer result. Let $a_j$ count cyclic permutations of $j$ labels avoiding $\alpha$. Then $1\le a_j\le C^j$ for a constant $C$: a monotone cyclic order of one orientation always avoids $\alpha$, and writing a cycle starting at its smallest label forces its tail to avoid the classical pattern formed by the remaining entries of $\alpha$ written starting at its minimum, so the Marcus--Tardos theorem \cite{MT} bounds the count exponentially. (For the cyclic pattern of length two only the identity avoids.)
+
+Write $\mathrm{Bell}_n$ for the ordinary Bell number and put $\lambda_+=\limsup a_j^{1/j}$ and $\lambda_-=\liminf a_j^{1/j}$.
+\begin{theorem}\label{transfer}
+\[
+\limsup_n\left(\frac{\cav_n(\alpha)}{\mathrm{Bell}_n}\right)^{1/n}
+=\lambda_+,\qquad
+\liminf_n\left(\frac{\cav_n(\alpha)}{\mathrm{Bell}_n}\right)^{1/n}
+\ge\lambda_-.
+\]
+In particular, if the cyclic avoidance exponential growth constant exists, the Bell-normalized root limit of the full avoidance class equals that constant.
+\end{theorem}
+\begin{proof}
+For fixed $w>0$, the Bell polynomial $\mathrm{Bell}_n(w)=\sum_b S(n,b)w^b$ satisfies $\mathrm{Bell}_n(w)/\mathrm{Bell}_n=\exp(o(n))$. One elementary proof uses
+\[
+\frac1n\log \mathrm{Bell}_n=\log n-\log\log n-1+o(1).
+\]
+For the lower bound take partitions of fixed block size $\lfloor\log n\rfloor$ except possibly one leftover block and use Stirling's formula. For the upper, $S(n,b)\le b^n/b!$, whose upper approximation $(e/b)^b b^n$ is maximized where $b\log b=n$; summing at most $n+1$ terms gives the bound. For fixed $\delta>0$, terms with $b\ge\delta n$ satisfy $S(n,b)\le\exp(n\log n-\delta n\log n+O(n))$ uniformly, negligible compared to $\mathrm{Bell}_n$ even weighted by $\max(w,1)^n$. For $b<\delta n$, $w^b$ lies between $\min(w,1)^{\delta n}$ and $\max(w,1)^{\delta n}$. Let $\delta\downarrow0$.
+
+Since $\alpha$ is cyclic, any occurrence is contained within one ambient cycle, so
+\[
+\cav_n(\alpha)=\sum_{\mathcal P}\prod_{C\in\mathcal P}a_{|C|},
+\]
+where the sum is over set partitions of $[n]$. For $\eta>0$ there is a constant $K$ with $a_j\le K(\lambda_++\eta)^j$ for all $j$, so $\cav_n\le(\lambda_++\eta)^n\mathrm{Bell}_n(K)$. Likewise for small $\eta>0$ there is $c>0$ with $a_j\ge c(\lambda_--\eta)^j$, giving the analogous lower bound with $\mathrm{Bell}_n(c)$. Taking roots and decreasing $\eta$ gives the upper limsup and lower liminf.
+
+For the reverse limsup inequality choose $j\to\infty$ with $a_j^{1/j}\to\lambda_+$ and put $n=j\lfloor e^j\rfloor$. Partitions with every block of size $j$ give
+\[
+\cav_n(\alpha)\ge
+\frac{n!}{(j!)^{n/j}(n/j)!}\,a_j^{n/j}.
+\]
+Since $j\sim\log n$, the logarithm of the factorial prefactor divided by $n$ is $\log n-\log\log n-1+o(1)$ by Stirling, the same as for $\mathrm{Bell}_n$. Taking the root along this subsequence proves the reverse inequality.
+\end{proof}
+
+\section{Scope}
+The exact multi-cycle asymptotics are for every fixed finite forbidden family with at least two cycles in each pattern. Theorem~\ref{transfer} does not assert that the growth constant of a cyclic avoidance class always exists; it relates that separate question to the global avoidance sequence. Targeted literature searches on 22 December 2026 located the primary paper \cite{EQR} and its explicit asymptotic research direction, but no matching general shadow-pattern formula. All novelty claims remain subject to external scrutiny.
+
+\begin{thebibliography}{9}
+\bibitem{EQR}
+S. Elizalde, J. Quail, and P. Rombach,
+Cycle-avoidance in permutations,
+\href{https://arxiv.org/abs/2612.29990}{arXiv:2612.29990v1} (21 December 2026).
+\bibitem{MT}
+A. Marcus and G. Tardos,
+Excluded permutation matrices and the Stanley--Wilf conjecture,
+\emph{J. Combin. Theory Ser. A} 107 (2004), 153--160.
+\end{thebibliography}
+\end{document}
