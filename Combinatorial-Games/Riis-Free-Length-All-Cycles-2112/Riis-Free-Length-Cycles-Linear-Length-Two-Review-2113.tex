@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{Free-length binary-pattern race cycles with maximum length at most \(2r+1\)}
+\author{Blake Stone}
+\date{December 22, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For every integer \(r\ge3\), we construct a directed cycle visiting \(r\) distinct independent binary-pattern waiting profiles at a common coin bias, with maximum word length at most \(2r+1\). For \(r\ge5\) the words have precisely the consecutive lengths \(r+2,\ldots,2r+1\). At the golden-ratio coin their full word probabilities and proper-border reciprocal sums agree; a small explicit perturbation orders the intermediate players and closes the cycle. The proof gives a uniform effective comparison expansion for all \(r\ge50\) and exact rational certificates of 1,215 strict edges covering \(5\le r\le49\). This is a free-length construction, not a bound on the common-length invariant of Riis.
+\end{abstract}
+\section{Statement and word family}
+For a word \(U\) let \(T_U\) be the first completion time in an independent Bernoulli stream with one-probability \(p\). The independent-race score is \(W_p(U,V)=\PP(T_U<T_V)+\frac12\PP(T_U=T_V)\), with independent streams for the two words. Write \(U\to V\) if \(W_p(U,V)>1/2\). A profile lists pairs of border lengths and one-counts, including the full word, as in Riis~\cite{Riis}.
+
+\begin{theorem}\label{main}
+For every integer \(r\ge3\) there exists a strict directed cycle visiting \(r\) distinct profiles with maximum word length at most \(2r+1\), all played at one common bias. For \(r\ge5\) the following specific words suffice, in the indicated order:
+\[
+ U_r,U_{r-1},\ldots,U_2,E,
+ \qquad
+ U_s=10\,1^{s-2}0^{W-2s-2}\,10,\quad E=001\,0^{W-4},
+ \quad W=2r+2 .
+\]
+\end{theorem}
+The lengths are \(W-s\) and \(W-1\), so all profiles are distinct. Write \(\lambda=(1+\sqrt5)/2\), \(q_0=\lambda^{-1}\), \(p_0=\lambda^{-2}=1-q_0\), and
+\[
+ t=q_0^W,\quad a=\lambda^3,\quad
+ L=p_0^{-1}+2q_0^{-1},\quad
+ \gamma=\frac{p_0^{-1}+q_0^{-1}}L,\quad H=p_0^{-2}-2q_0^{-2},\quad
+ \alpha=-L^{-1}.
+\]
+For every \(r\ge50\) the common bias can be taken to be
+\begin{equation}\label{bias}
+ p=p_0+\alpha t+\beta t^2,\qquad
+ \beta=\frac2L\left(\frac{a}{4(r-1)}-(r+2)+\frac{\gamma W+a}{2}+\frac14+\frac{H}{4L^2}\right).
+\end{equation}
+For \(5\le r\le49\) we certify nearby rational biases explicitly. Representatives of size three and four with maximum lengths five and nine, respectively, are already known~\cite[Section 2]{Riis}.
+
+Each \(U_s\) has sole proper border \(10\). If \(s=2\), the only two ones are the initial and penultimate letters, so a proper suffix starting with one can only be \(10\). If \(s=r\), only two zeros occur, at position two and at the end; the only proper prefix ending in zero has length two. Otherwise the middle one-run is nonempty and middle zero-run has length at least two. A proper suffix starting with \(10\) besides the final \(10\) would start at the last one of the middle run, then its third letter is zero rather than the one in the prefix. Thus no longer border occurs. For \(E\), the unique one forces all proper borders to be zero runs, of lengths one or two. At \(p_0\) every full word has probability \(t\) because its zero-count plus twice its one-count is \(W\). The sum of the proper reciprocal probabilities equals \(a=\lambda^3\) for every word: \(U_s\) has reciprocal \(1/(p_0q_0)=\lambda^3\), and \(E\) has reciprocals \(\lambda,\lambda^2\), whose sum is also \(\lambda^3\).
+
+\section{Uniform pair comparison}
+For \(n=W-s\) use \(u_n(p)=p^s(1-p)^{W-2s}\). At the bias~\eqref{bias} Taylor expansion gives
+\begin{align}
+ u_n&=t(1+A_n t+B_n t^2+O(W^3t^3)),\\
+ A_n&=\alpha g_n=n-\gamma W,\qquad B_n=\beta g_n+\tfrac12\alpha^2(h_n+g_n^2),\\
+ g_n&=W(p_0^{-1}+q_0^{-1})-nL,\qquad h_n=-W(p_0^{-2}-q_0^{-2})+nH.
+\end{align}
+These coefficients will also be the Taylor coefficients in a complex auxiliary variable used below. For a word \(X\), write \(a_X(p)=\sum_j h_j(p)\), where the sum is over its proper borders and \(h_j\) denotes reciprocal prefix probability; put \(J_X=\sum_j jh_j(p_0)\) and \(b_X=a n_X-J_X\). Thus \(a_X(p_0)=a\) and \(a_X(p)=a+\alpha a'_X(p_0)t+O(Wt^2)\). Write \(a'_X\) for this derivative.
+
+For words \(U,V\) of lengths \(n<m\) in our family, put \(d=m-n\). We will prove
+\begin{equation}\label{comparison}
+ 2W_p(U,V)-1=t^2[dK_n+C_{UV}]+\mathcal E,\qquad
+ |\mathcal E|\le 3\cdot10^9W^4t^3\quad(r\ge50),
+\end{equation}
+where
+\[
+ K_n=n-\frac{\gamma W+a}{2}-\frac14+\frac{\beta L}{2}
+                   -\frac{H}{4L^2},\qquad
+ C_{UV}=\frac{J_V-J_U+\alpha(a'_V-a'_U)}2.
+\]
+
+\subsection{Exact pole and inner contour}
+Classical overlap generating functions~\cite{Riis,GO} give
+\[
+ H_U(z)=1+u\sum_j h_j(p)z^{n-j},\quad Q_U(z)=(1-z)H_U(z)+uz^n,
+ \quad F_U(z)=\frac{uz^n}{Q_U(z)},\quad S_U(z)=\frac{H_U(z)}{Q_U(z)},
+\]
+where \(u=u_n\), \(F_U\) generates first-hit probabilities and \(S_U\) survival probabilities. The analogous quantities for \(V\) use \(v=u_m\). The race formula is
+\[
+ 2W_p(U,V)=\frac1{2\pi i}\int_{|z|=1} F_U(z)(1+1/z)S_V(1/z)\frac{dz}{z}.
+\]
+Let \(M=W+2\), \(R=1-1/M\), and set
+\[
+ D_U(z)=Q_U(z)-(1-z),\qquad
+ E_V(z)=v[(1-z)\sum_j h_j(p)z^j-z].
+\]
+Their coefficient \(\ell^1\) norms are \(O(t)\), since the proper border list has at most two bounded entries. The two geometric ratios \(D_U(z)/(1-z)\) and \(z^{-m}E_V(z)/(1-z)\) on \(|z|=R\) have magnitude \(O(Wt)\). The same bound for \(D_V(w)/(1-w)\) on \(|w|=1/R\) gives by Rouch\'e one simple zero \(\lambda_V=1+x\) of \(Q_V\) inside that circle, with \(0<x<2v\) for large \(W\). Because waiting distributions have geometric tails, the denominator has no zero on or inside the unit circle. Thus contour deformation crosses just the pole \(z_*=\lambda_V^{-1}\); put \(y=x/(1+x)\). Its contribution, by the root equation \(v\lambda_V^m=xH_V(\lambda_V)\), is
+\begin{equation}\label{pole}
+ P=\frac{(1+z_*)/(1+T)}{1-my+x H'_V(\lambda_V)/H_V(\lambda_V)},
+ \qquad T=\frac{yH_U(z_*)}{uz_*^n}.
+\end{equation}
+The inner integral equals the sum of the termwise residues at zero by uniform convergence on the inner contour, for the expansion
+\begin{equation}\label{inner}
+ -uv z^{n-m}\frac{1+z}{(1-z)^3}
+ \sum_{i,j\ge0}(-1)^{i+j}
+ \left(\frac{D_U(z)}{1-z}\right)^i
+ \left(\frac{z^{-m}E_V(z)}{1-z}\right)^j.
+\end{equation}
+This follows by writing \(S_V(1/z)=(1-F_V(1/z))/(1-1/z)\); the portion without \(F_V(1/z)\) is analytic inside the inner circle. At total geometric degree zero the contribution is \(-uv(m-n)^2=-t^2d^2+O(W^3t^3)\), from the coefficient of \(z^{d-1}\) in \((1+z)/(1-z)^3\). The remaining terms have order \(O(W^4t^3)\) by the contour estimate.
+
+\subsection{Quadratic coefficient}
+Expanding the root equation in powers of \(v\) gives
+\[
+ x=v+(m-a_V(p))v^2+
+ \left((m-a_V(p))^2+\frac{m(m-1)}2-b_V(p)\right)v^3+O(W^3v^4),
+\]
+where \(b_V(p)=\sum_j(m-j)h_j(p)\). This follows either by coefficient comparison or by substituting the displayed approximation into the root equation; the derivative stays \(-1+O(Wv)\) for the corresponding \(Q_V\). With \(A=A_n\), \(A_m=A+d\), \(L_m=m-a-1\), \(\Delta B=B_m-B_n\) and \(\delta_a=\alpha(a'_U-a'_V)\), obtain
+\[
+ y/t=1+Y_1t+Y_2t^2+O(W^3t^3),
+ \quad Y_1=A_m+L_m,\quad
+ Y_2=B_m+2A_mL_m+L_m^2+\frac{m(m-1)}2-b_V-\alpha a'_V.
+\]
+The other factors in \eqref{pole} have expansions
+\begin{align*}
+ \lambda_V^n&=1+nt+\left[n(A_m+m-a)+\frac{n(n-1)}2\right]t^2+O(W^3t^3),\\
+ H_U(z_*)&=1+at+[aA+\alpha a'_U-b_U]t^2+O(W^2t^3).
+\end{align*}
+Thus \(T=1+T_1t+T_2t^2+O(W^3t^3)\), where
+\begin{align*}
+ T_1&=Y_1-A+n+a=2m-1,\\
+ T_2&=\Delta B+2A_mL_m+L_m^2+\frac{m(m-1)}2-b_V+\delta_a-A(d+L_m)\\
+ &\quad+n(A_m+m-a)+\frac{n(n-1)}2+aA-b_U+(d+L_m)n+(d+L_m)a+na .
+\end{align*}
+Moreover
+\[
+ (1-my+xH'_V/H_V)^{-1}
+ =1+mt+(m^2+mY_1-b_V)t^2+O(W^3t^3),\qquad
+ 1+z_*=2-t-Y_1t^2+O(W^2t^3).
+\]
+In \eqref{pole} the linear terms cancel, leaving the quadratic coefficient
+\[
+\begin{aligned}
+ &\frac{m(2m-1)}2+(m-\tfrac12)Y_1-b_V-\tfrac12 T_2\\
+ &=\frac{4Am-4An+2b_U-2b_V-2\delta_a-2\Delta B}{4}
+  +\frac{5m^2-8mn-m+3n^2+n}{4}.
+\end{aligned}
+\]
+Subtracting \(d^2\) from the inner integral, substituting \(b_U-b_V=-ad-J_U+J_V\) and
+\[
+ \Delta B=d[-\beta L+H/(2L^2)+A+d/2],
+\]
+gives precisely \(dK_n+C_{UV}\) in~\eqref{comparison}. These are Taylor coefficients of the auxiliary analytic score considered next; the algebraic identities are exact.
+
+\subsection{An effective uniform remainder}
+Fix \(W\ge8\). Introduce a complex variable \(\xi\) and replace the bias and full probabilities by
+\[
+ p(\xi)=p_0+\alpha\xi+\beta\xi^2,\qquad
+ u_n(\xi)=\xi[p(\xi)/p_0]^s[(1-p(\xi))/q_0]^{W-2s}.
+\]
+At \(\xi=t\) this is exactly the actual bias and probability. Define proper reciprocals, polynomials, the outer pole \eqref{pole}, and inner integral \eqref{inner} with these artificial probability parameters. Off \(\xi=t\) no probabilistic interpretation is required. We show that their sum minus one is an analytic function \(f(\xi)\) bounded by \(W+3\) on \(|\xi|\le\sigma=1/(1000W)\).
+
+We use \(.3<p_0<.4\), \(.6<q_0<.7\), \(L>5\), \(0<\gamma<1\), \(4<a<5\), \(|H|/L^2\le1\), and \(|\beta|\le W\) from~\eqref{bias}. For the last bound use \(a/[4(r-1)]<.625\), \(r+2\le W\), and the triangle inequality to bound \(|\beta|\) by \(.4(1.5W+3.625)\le W\). Consequently \(|p(\xi)-p_0|\le .201\sigma\). Binomial expansion gives
+\[
+ |u_n(\xi)/\xi-1|\le (1+.67\sigma)^W-1<.002.
+\]
+The sum of absolute proper reciprocals is less than ten, since the entries use only \(1/(pq)\), or \(1/q\) and \(1/q^2\), and the modulus bounds on \(p,q\) stay above .2999 and .5999.
+
+For \(\xi\ne0\), on \(|\lambda_V-1|=2|\xi|\), the magnitude of \((1-\lambda_V)H_V(\lambda_V)\) is at least \(2|\xi|(1-11\sigma)\), whereas \(|v\lambda_V^m|\le1.002|\xi|e^{.002}<1.006|\xi|\). Here \(|H_V-1|\le11\sigma\) throughout the disk. Rouch\'e gives a unique simple root with \(|x|\le2|\xi|\), hence analytic in \(\xi\) by uniqueness and the implicit-function theorem, including at zero (root one, derivative \(-1\)). The expression
+\[
+ T=(v/u)\lambda_V^{m+n-1}H_U(1/\lambda_V)/H_V(\lambda_V)
+\]
+is analytic with a removable full-probability ratio at zero. The three factors respectively differ from one by less than .005, .005 and .003: these follow from the bound .002 for full ratios, \((1+2\sigma)^{2W}\le e^{.004}\), and \(|H_U(1/\lambda_V)-1|,|H_V(\lambda_V)-1|<11\sigma\), using \((1-2\sigma)^{-W}<1.003\). Thus \(|T-1|<.014\), \(|1+T|>1.9\). Also \(|my|<.0021\), \(|H'_V|<11W\sigma=.011\), and \(|xH'_V/H_V|<.000003\). The outer residue in~\eqref{pole} is analytic and its magnitude is less than two.
+
+For the inner integral, coefficient \(\ell^1\) norms of \(D_U,D_V,E_V\) are at most \(21\cdot1.002\sigma<22\sigma\). With \(M\le1.25W\), \(R^{-M}<4\), both geometric ratios and the outer Rouch\'e ratio are bounded by \(22\sigma(1.25W)4=.11\). The entire inner integral is analytic with magnitude at most
+\[
+ 2(1.002\sigma)^2\cdot4(1.25W)^3/(1-.11)^2
+ <21\sigma^2W^3<W .
+\]
+This proves the claimed analytic bound for \(f\). At actual \(\xi=t\) the contour decomposition shows \(f(t)=2W_p(U,V)-1\); the constant and linear coefficients vanish and the quadratic coefficient is as computed above. By Cauchy's coefficient estimate, whenever \(t\le\sigma/2\), the exact remainder after this quadratic term is bounded by
+\[
+ (W+3)(t/\sigma)^3/(1-t/\sigma)\le3\cdot10^9W^4t^3 .
+\]
+For every even \(W\ge102\), use \(q_0<5/8\) and the exact integer inequalities
+\[
+ 3000000000\cdot102^5\cdot5^{102}<8^{102},\qquad
+ 2000\cdot102\cdot5^{102}<8^{102}.
+\]
+The quantities \(W^5(5/8)^W\) and \(W(5/8)^W\) both decrease in steps of two for \(W\ge102\), as their successive ratios are bounded by \(((W+2)/W)^5(5/8)^2<1\). Therefore \(t\le\sigma/2\) and the displayed remainder is less than \(t^2/W\). This proves~\eqref{comparison} with effective threshold \(r\ge50\).
+
+\section{Strict cyclic comparisons}
+For successive \(U\)-words, the proper-border profiles agree and \(C_{UV}=0\). Choice~\eqref{bias} gives \(K_{r+2}=a/[4(r-1)]>2/W\), and \(K_n\) increases by one per additional unit of length. Hence all successive \(U\)-word edges are strictly positive by the effective error bound.
+
+For comparing a \(U\)-word with \(E\),
+\[
+ J_U=2\lambda^3,\qquad J_E=\lambda+2\lambda^2,\qquad J_E-J_U=-\lambda,
+\]
+and
+\[
+ a'_U=a(-p_0^{-1}+q_0^{-1})=-\lambda^3,\qquad
+ a'_E=\lambda^2+2\lambda^3,\qquad
+ a'_E-a'_U=\lambda^2+3\lambda^3=L\lambda^2 .
+\]
+Since \(\alpha=-1/L\), this gives \(C_{UE}=-(\lambda+\lambda^2)/2=-a/2\).
+The comparison \(U_2\to E\) has length gap one and leading coefficient \(K_{r+2}+r-2-a/2>1/W\) for \(r\ge50\). The comparison \(U_r\) versus \(E\) has gap \(r-1\) and coefficient \((r-1)K_{r+2}-a/2=-a/4<-1/W\). Thus \(E\to U_r\). Every required edge is strict.
+
+\section{Exact finite certificates}
+For each \(5\le r\le49\), the companion standalone integer-interval checker supplies an explicit rational bias with denominator \(10^{120}\), and checks all the \(r\) successive edges of the same words, including the closing edge. There are exactly \(\sum_{r=5}^{49}r=1215\) edges. All signed advantages have strictly positive certified lower bounds.
+
+Here is the complete verification mechanism. At actual rational bias, use the exact pole and inner contour expressions above, now taking \(M=\max(n,m)\), \(R=1-1/M\). With \(H_U(z)=1+\sum_{j\ge1} H_{U,j}z^j\) and likewise \(H_V\), the geometric ratios and outer Rouch\'e ratio are bounded by
+\[
+ \rho=4\max\{\sum_{j\ge1}H_{U,j}+Mu,\ \sum_{j\ge1}H_{V,j}+Mv\}.
+\]
+This follows from \(R^{-M}\le4\), the geometric series denominator bound, and \(D_U=(1-z)(H_U-1)+uz^n\). The checker verifies \(\rho<1\), encloses the root by exact opposite-sign interval endpoints between \(1\) and \(1/R\), and computes the pole term~\eqref{pole}. A proposed root center is found by integer Newton; no convergence or accuracy assumption about this proposal is used because its endpoints are subsequently certified by direct sign tests. It sums all terms of~\eqref{inner} with \(i+j\le K\), where \(K=12\) for \(r\le7\), \(K=7\) for \(8\le r\le10\), and \(K=4\) otherwise. The omitted magnitude is at most
+\[
+ 8uv M^3 (K+2)\rho^{K+1}/(1-\rho)^2 .
+\]
+The checker expands the finite polynomial powers \(D_U^i,E_V^j\) exactly in interval coefficients; the residue for each is the coefficient at \(m(j+1)-n-1\) of
+\((1+z)D_U^i E_V^j/(1-z)^{i+j+3}\).
+These coefficients are integers in the kernel series:
+the coefficient at \(h\ge0\) in \((1+z)/(1-z)^d\) is \(\binom{h+d-1}{d-1}+\binom{h+d-2}{d-1}\), with the second term zero for \(h=0\). The scalar exterior factor and sign are \(uv(-1)^{i+j+1}\).
+
+Every interval endpoint is an integer divided by \(10^{150}\); addition, multiplication, division, and powers use directed integer rounding, with divisions excluding zero. Exact integer numerators of the rational biases are included in the checker, so no algebraic approximation assertion is needed for the finite cases. The checker emits the minimum certified lower bound for each \(r\), asserts all 1,215 signs strictly positive, and independently verifies the integer inequalities at \(W=102\). The accompanying raw output records the bounds and all rational inputs. These certificates, the analytic argument for \(r\ge50\), and the cited \(r=3,4\) examples complete Theorem~\ref{main}.
+
+\section*{Scope and previous work}
+The construction is for free word lengths. It does not improve the common-length cycle bounds in Riis~\cite{Riis}, such as the common-length upper bounds with leading coefficient three or the common-length minimum for five profiles. Riis's first free five-cycle minimum was left open; the separate exact witness at maximum length eleven is the \(r=5\) word family here, at a slightly retuned rational bias. Our earlier accompanying result constructs all regular odd cyclic tournaments (a stronger orientation requirement than existence of a Hamiltonian cycle) using a different one-one family and very small biases. The current construction supplies a much shorter explicit word-length bound for cycles without prescribing all other edges. It asserts no general optimality of \(2r+1\). The overlap formula, arithmetic coin setting and cyclic-profile research program are credited to the prior papers. External peer review and priority remain provisional.
+
+\begin{thebibliography}{9}
+\bibitem{Riis} S.~Riis, \emph{Which coins admit cyclic races?}, arXiv:2612.33153v1 (2026), \url{https://arxiv.org/abs/2612.33153}.
+\bibitem{GO} L.~J. Guibas and A.~M. Odlyzko, \emph{String overlaps, pattern matching, and nontransitive games}, J. Combin. Theory Ser. A 30 (1981), 183--208.
+\end{thebibliography}
+\end{document}
+

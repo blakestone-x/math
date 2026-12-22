@@ -21,6 +21,14 @@ These are selected for complete answers to named questions and breadth of indepe
 
 ## Highest reach
 
+**Discrete tomography weighted spark:** [Exact minimum support 24 for eight lattice directions](../../Discrete-Tomography/Eight-Direction-Weighted-Spark-24-2106/README.md), arbitrary real or complex weights, not just equal-cardinality sets; planar sharpness.
+
+**Sato low-degree catalecticants:** [Complete e≤3 classification](../../Discrete-Tomography/Sato-rational-binary-catalecticant-low-degree-classification-2108/README.md), [quartic universal rank for all m≥11](../../Discrete-Tomography/Sato-Quartic-Catalecticant-Rank-2112/README.md) (m8 negative, m9/10 open), and [infinite rational rank-deficient symmetry families](../../Discrete-Tomography/Rational-Split-Catalecticant-Rank-Counterexamples-2120/README.md). Exact modular/valuation certificates and rational counterexamples; not full classification.
+
+**Exact covering minima:** [Unconditional block aggregates](../../Convex-Geometry/Covering-Product-Unconditional-Block-Aggregate-2115/README.md), all quotient dimensions and sharp multiplicative covering product; preserves the covering-product conjecture under the stated hypotheses, not full conjecture.
+
+**All free-length cycles:** [Riis upper bound 2r+1 every r≥3](../../Combinatorial-Games/Riis-Free-Length-All-Cycles-2112/README.md), analytic all r≥50 plus exact 1,215 finite signs, not common-length or exact minimum for all r.
+
 **Discrete tomography: exact eight-direction minimum:** [n(2,8)=12](../../Discrete-Tomography/Alpers-Gritzmann-Eight-Directions-Minimum-12-2104/README.md), all choices of eight integer directions distinguish any two sets of ≤11 points; known 12+12 witness credited to Ghiglione. Exact finite modular certificate, not general rank/all directions count.
 
 **Riis two race questions:** [Finite regular-five and all odd cyclic tournaments, plus exact free-length five-cycle minimum 11](../../Combinatorial-Games/Riis-Regular-Five-and-Minimum-Five-Cycle-2106/README.md), two independent exact certificate checks. Arbitrary tournament question remains open.
@@ -195,6 +203,7 @@ These are selected for complete answers to named questions and breadth of indepe
 38. [All-tree degree-local stability and normalized Minkowski obstruction](../../Random-Completion/degree-local-and-Minkowski-obstruction-1530/README.md), independent finite local result, not additive counterexample.
 
 Additional audited results will be added in subsequent batches.
+
 
 
 
