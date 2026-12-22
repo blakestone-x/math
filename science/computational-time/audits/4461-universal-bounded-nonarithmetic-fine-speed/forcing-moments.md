@@ -1,0 +1,56 @@
+# Exact forcing-moment formulas for derivative reward and terminal intensity, with bounded-law continuity
+
+Dec22. Physical exponent-one boundary model: bounded nonempty iid families (common count bound M and jump bound R when comparing laws), tilted p(dδ)=EΣ_child e^δ 1_{δ∈dδ}, mass1 centered, σ²>0, μ3=E_p δ³. No selected process in this note. All killed Green/derivative and Mallein terminal assumptions as earlier. This gives rate-free global moment formulas, qualitative nonarithmetic constants, and continuity of their averaged values under weak perturbations in the common bounded class. Does not assert uniform fine selected speed.
+
+## 1. Exact derivative forcing mass and first moment
+
+Unrestricted derivative 𝒟=lim Σ(−X)e^X finite positive a.s., tail P(𝒟>y)≤C/y, killed proof general bounded law (no nonarithmetic assumption). Let p_D(s)=1−Ee^-s𝒟. Branching law gives
+ p_D(s)=∫ e^-δ p_D(se^δ)p(dδ)−ε(s),
+ ε(s)=E[Σ_child p_D(se^δ)−(1−∏_child(1−p_D(se^δ))) ]≥0.
+Here independent descendant subtrees conditional family; ε bounded above M. Small s, p_D(s)/s=ln(1/s)+O(1) by killed Taylor H=ln1/s, so bounded family pair deficit ε(s)=O(s²(1+ln1/s)²). Define all-real r(x)=e^x p_D(e^-x)−x, e(x)=e^x ε(e^-x). Then exact centered (P−I)r=e for reverse count-tail P f(x)=∫p(dδ)f(x−δ); e≥0, left O(e^x), right O((1+x)²e^-x), hence mass and first moment finite. r(x)=−x+O(e^x) left, bounded right.
+
+Compact centered ramp R0(z)=E(z−δ)_+−z_+, ∫R0=m0=σ²/2, ∫zR0=m1=μ3/6, R0''=p−δ_0 distribution. Set F=R0*r, F''=e. Left F(x)=−m0 x+m1+O(e^x). Therefore exactly
+ F(x)=−m0 x+m1+∫_{−∞}^x(x−y)e(y)dy,
+because difference second derivative0 and left asymptote fixes affine terms. Right F bounded (r bounded), so coefficient of x must vanish:
+ ∫_R e(x)dx=m0=σ²/2.
+Remaining limit F∞=m1−∫ x e(x) dx. This is rate-free, no tail convergence assumption.
+
+If p nonarithmetic in additive sense (no d>0 with support⊂dℤ), strict ascending ladder J nonarithmetic: spatial Wiener-Hopf factorization 1−p̂(t)=(1−fhat_J(t))(1−fhat_{J_-}(t)) (Döring–Savov–Trottner–Watson arXiv:2312.13106v2 p.2, strict ascending + weak descending). A unit value fhat_J=1 implies p̂=1, excluded. Classical Blackwell renewal theorem for nonarithmetic positive bounded J gives U_J([h+u,h+v])→(v−u)/EJ, and overshoot CDF convergence to equilibrium continuous residual density P(J>o)/EJ by same interval-Stieltjes formula as polynomial microscopic note (no rate). Uniform offset discrepancy on compact follows monotonic grid squeeze. Atoms asymptotically vanish. Thus V(d)=d+EO_d has bounded excess and asymptote d+c; b(d)→C. Killed-bin Green and optional Poisson boundary lemma apply without quantitative rate: for x>T, r(x)=E r(T−O_{x−T})+O(poly(T)e^-T) using centered exit, bounded uniformly r and exp forcing. r Lipschitz uniformly since p_D(s)/s=∫ e^-sy P(𝒟>y)dy, derivative wrt x=ln1/s bounded by s∫ y e^-sy min(1,C/y)dy. Therefore at fixed T, as x→∞ the overshoot expectation tends E r(T−O), and T→∞ forces limsup−liminf→0. So r→r∞ qualitatively, F∞=m0 r∞. If arithmetic support in dℤ, positive primitive span d, recurrence from verified periodic/lattice proof yields r(x) asymptotic period d; then F∞=m0 average r_period by integrating F over period and Fubini. No strong nonlattice or rate required for nonarithmetic conclusion.
+
+Exact log reward identity
+ E ln(1+s𝒟)=∫_0∞ e^-z p_D(sz) dz/z
+ =s[ln(1/s)−∫ e^-z ln z dz+∫ e^-z r(ln(1/s)−ln z)dz].
+Thus nonarithmetic constant γ=r∞+EulerGamma, and arithmetic periodic γ has mean rbar+EulerGamma (average over period, same integral). Therefore universally where γ or its arithmetic mean denoted γ_av,
+ γ_av=EulerGamma+μ3/(3σ²)−(2/σ²)∫_R x e(x)dx.
+Sign: ∫e^-z ln z dz=−EulerGamma. All forcing mass/first moments absolute integrable. For holding mixture ε scales λ exactly because singleton zero family contributes no pair deficit and derivative law unchanged by active-tree argument; σ²,μ3 scale λ; identity directly confirms mean γ preserved.
+
+## 2. Terminal intensity forcing moment
+
+U(x)=e^x Σ_n P(M_n≥x), finite all real x. Mallein terminal bounds: U=O(ln x)=o(x), positive lower for x large, left U≤C(1+|x|) e^{x/3}. Let E(x)=Σ_{n≥1}e^x conditional union deficit for terminal success at n: for each n, E_n(x)=e^x E[Σ_child P(M_{n−1}≥x−δ)−(1−∏_child(1−P(M_{n−1}≥x−δ))) ]≥0. Exact sum recursion with root n=0 term e^x1_{x≤0}:
+ (P−I)U = E(x)−e^x 1_{x≤0}=:Frc(x).
+For x>R, bounded family and one success factor ≤Ce^-x via additive bound give E(x)≤Ce^-x Σpδ U(x−δ)=O(poly(x)e^-x). For x≤0, E(x)≤PU(x)=O(poly(|x|)e^{x/3}), so Frc integrable with first moment.
+
+Poisson boundary lemma as derivative: U=o(x) first yields uniform boundedness right (fixed T), using killed-bin Green exponential forcing and upper exit probability o boundary. Then e^-x U(x) nonincreasing => uniformly BV on fixed-width intervals. Nonarithmetic overshoot CDF convergence from Blackwell implies expectation of BV boundary test tends stationary (uniform CDF by grid squeeze and continuity of equilibrium); compare x,x'→∞ at fixed T then T→∞ gives U→D_*>0 qualitatively. Positive lower Mallein at n~A x². Arithmetic primitive d: previously proved compatible or all-time integer coefficient and periodic interpolation U(x) asymptotic d-periodic, with average denoted U_av. In either case F_U=R0*U satisfies F_U''=Frc, left→0 with slope0, bounded right, so ∫Frc=0, F_U∞=−∫ x Frc(x)dx=m0 U_av (constant D_* if nonarithmetic). Therefore
+ ∫ E(x)dx=1,
+ U_av=−(2/σ²)[1+∫_R x E(x)dx].
+Here ∫_{−∞}^0 x e^x dx=−1 gives sign +1 in bracket. For integer lattice physical span d, U at exact h∈dℤ tends D_*^lat and interpolation x between grid levels gives average (1−e^-d)D_*^lat/d; this is weighted tip intensity per unit height. This identity gives rate-free terminal continuum intensity (or average lattice), no local marked strong law assumption.
+
+## 3. Uniform killed convergence and continuity of derivative reward under bounded-law perturbation
+
+Suppose family laws converge weakly in compact union of sorted jump vectors (1..M children, each in [-R,R]), all centered boundary normalized p, with tilted variance bounded below σ0²>0. Intensity p_j weak continuous, first/moment conditions preserved. Claim full derivative limits 𝒟_j converge in distribution, and γ_av_j→γ_av, even if arithmetic type changes.
+
+Uniform free unit-interval concentration: choose nonnegative Fejér-type kernel k(z)=(sin(ε z)/(ε z))² bounded below on |z|≤1, Fourier transform supported [-2ε,2ε], integrable. For small fixed ε depending R and σ0, uniform characteristic |p̂_j(t)|≤e^-c t² on that interval by bounded support/variance. Thus sup_y P(S_n∈[y,y+1])≤C E k(S_n-y)≤C ∫_{-2ε}^{2ε}|p̂_j(t)|^n dt≤C/√(n+1), uniformly even singular/lattice. Uniform halfline survival ≤C(d+1)/√(n+1) by centered quadratic gambler strip h~√n, bounds R and σ0. Killed two-ended unit-bin upper from source depth H and target gap d: split thirds, first survival, middle free interval. Condition final path; allowed middle initial endpoint set J interval within endpoint bin length1, if nonempty reverse from fixed bin representative survives enlarged wall ±1, prob≤C(d+1)/√n (same as prior interval proof; need only nonempty). Middle concentration gives C/√n; product first/reverse survival yields C(H+1)(d+1)/(n+1)^1.5 uniformly. Thus D_n^H killed harmonic variance tail after generation n bounded
+ C(H+1)e^H Σ_{m≥n}(m+1)^-1.5 Σ_{d bins≥0} e^-d(d+1)^3 ≤C(H+1)e^H/√(n+1).
+No quantitative ladder renewal needed; V(H−X) between depth and depth+R universally. Killed additive expectation survival≤C(H+1)/√n. Upper contact probability≤e^-H. On no global contact H,
+ 𝒟∞=D∞^H, and |𝒟_n−D_n^H|≤(H+R)W_n^H.
+Therefore for fixed H, derivative full finite-generation 𝒟_n approximates 𝒟∞ in probability uniformly in models, via L² variance tail and Markov killed additive; then H large controls contact uniformly. Finite-generation derivative law continuous under weak family perturbation: finite potential M-ary tree to depth n, iid family vector draws converge jointly, child count discrete, locations continuous on count strata, finite sums continuous. Thus 𝒟_j→𝒟 in distribution by uniform approximation. This avoids any claim of continuity of killed overshoot functions under weak perturbation.
+
+Uniform derivative tail ≤C/y by same killed L² second moment and contact, choosing H=ln y. Uniform Laplace normalization p_D(s)/s=ln1/s+O(1) by killed mean H+bounded excess and second moment with constants R,M,σ0. Hence e_j(x) bounded by common integrable envelope C e^x left, C(1+x)^2e^-x right. For fixed x, derivative law convergence gives p_{D_j}(s)→p_D(s), uniformly on compact s bounded away from0 by |p_D'(s)|≤1/(e s). Expected family sums in pair-deficit continuous by weak tilted intensity or family draws, so e_j(x)→e(x). Dominated convergence of first moment and tilted moments implies γ_av continuity by identity §1. This is continuity of the averaged microscopic reward, not uniform finite-N speed or pointwise convergence rate.
+
+Analogous terminal U_av continuity via forcing moment may also hold: for fixed x outside countable atoms of limiting finite-time tip laws, terminal g_{x,n} converge at each n by weak finite-tree law, Mallein bounds might need uniform-in-law constants for infinite time sum. No such uniform Mallein constant proved here, so no U_av continuity claim. 
+
+## 4. Continuous residual overshoot constants under weak perturbation (optional exact result)
+
+For completed nonarithmetic constant, residual c=EJ²/(2EJ), C=(1−Ee^-J)/EJ, where J strict ascending ladder height. Even if strict ladder law itself discontinuous at perturbation creating tiny positive ascents, these ratios are continuous in bounded centered nondegenerate weak p perturbations. Proof: along subsequence J_j and weak descending heights H_-j jointly marginal subsequential laws J*≥0,H_-*≤0 on compact. Spatial WH passes to limit. J* cannot identically0 because then 1−p̂=0; let q=P(J*=0)<1, normalize positive part J*_+. Then (1−E e^{-itJ*})=(1−q)(1−E e^{-itJ*_+}). Absorb factor1−q into descending by replacing H_-* with mixture (1−q)H_-* + q δ0 (as laws). This gives WH factorization with strictly positive ascending and weak nonpositive descending probability laws. Uniqueness Theorem3 of Döring–Savov–Trottner–Watson arXiv:2312.13106v2 implies J*_+ has actual strict ascending J law of p. Therefore J* = q δ0+(1−q)J; EJ²/EJ and (1−Ee^-J)/EJ ratios unchanged, bounded convergence and EJ*>0 give continuity along each subsequence. This is for CONTINUOUS residual definitions, even if lattice; actual equilibrium discrete-ladder residual on span d has c_lat=c_cont−d/2 and C_lat=d C_cont/(1−e^-d), giving mesh-dependent arithmetic correction and consistency as d→0. It does not by itself justify selected speed uniformity.
+
+Status: rigorous forcing identities, qualitative constants and averaged derivative reward continuity complete; external Blackwell renewal theorem standard and WH primary cited. Independent internal cold audit passed the relevant forcing and qualitative gates. No uniform selected-speed or arbitrary nonarithmetic absolute fine transfer claim.

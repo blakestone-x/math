@@ -1,0 +1,31 @@
+# Rate-free time-averaged total rare flux and remaining overshoot interaction
+
+Dec22. Complement to rate-free marked forcing/seam-average and Liouville obstruction notes. Bounded centered real tilted p, arbitrary nonarithmetic or arithmetic, KMT bounded iid, no quantitative Fourier gap. Physical exponent1. The following actual tilted-kernel estimates use only strong approximation and universal unit-bin concentration, and identify why they do not yet prove the joint marked adaptive kernel.
+
+## 1. Time-smoothed upper-exit total flux to polynomial accuracy
+
+Strip (a,H) width L+O(polylog L), deterministic start x in bulk distance at least δL from walls (δ inverse polylog), T≈bL² and window length J=L^κ with fixed 1<κ<2. Let H_s(x,total)=P_x(first exit upper before lower at integer time s), overshoot arbitrary. KMT coupling with σ-Brownian on times O(L²) gives spatial sup≤C_A ln L except L^-A, Brownian integer mesh correction same. Upper-before-lower cumulative exit event by time T sandwiched by BM events with boundaries shifted O(ln L): for upper bound use upper H−ε and lower a−ε, for lower bound upper H+ε and lower a+ε (coupling ensures inequalities; mesh/time rounding O(1) harmless). Scaled Brownian cumulative upper exit distribution at b in compact positive range is uniformly Lipschitz in both boundary parameters/start (explicit killed heat flux integrated, or smooth parabolic solution on unit interval; near t=0 bulk start exponential). Thus difference between actual cumulative and nominal BM cumulative at T or T+J is O(ln L/L)+arbitrary polynomial-small, uniform bulk/shift. Brownian density of upper exit at b equals (σ²/2)∂in p_b^BM(x/L,upper), smooth in b. Subtract CDFs at window endpoints:
+ (L²/J) Σ_{s=T}^{T+J-1} H_s(x,total)
+ = (σ²/2) ∂in p_b^BM(x/L,upper)
+   + O(L ln L/J + J/L²) + small parameter shifts.
+All errors polynomial L-small for κ∈(1,2), arbitrary inverse-polylog. No local LLT or arithmetic premise.
+
+For completeness uniform all-time upper H_s(x,total)≤Cδ^-2/L² for bulk x separated from seam δL follows universal unit-interval concentration of bounded centered sums (Fourier compact kernel near0, variance positive) and one-wall killed split/tilt: near seam endpoint band fixed width, two-end or one-end survival plus Gaussian off-diagonal tilt bound yields separated upper. This suffices to control time-window shift errors below. No point density.
+
+## 2. Time average decouples terminal residual n, but not overshoot
+
+Observe actual selected cloud at time T' uniformly over integer window [T,T+J), independent; stationarity makes expectation of any actual terminal-state observable unchanged. For artificial marked seam u=k−r and terminal residual n≤M=polylog L, the normalized count involves
+ (1/J) Σ_{T'} Σ_{n≤M} ∫ H_{T'-n}(x,do) G_n(r-o),
+G_n(h)=e^h E[1_{M_n≥h} f(P_tip,O_tip)] bounded by ||f|| sup g. Replace shifted time window T'-n by original T' for each fixed n; symmetric difference at most2n indices. Using all-time total upper Cδ^-2/L² and Σ_{n≤M} n sup g ≤polylog L (M fixed power), normalized L² error ≤Cδ^-2 polylog L/J arbitrary small. Long residual n>M Mallein tail and all-time upper as usual. Therefore averaged count equals
+ ∫ overline H^u(x,do) U_f(r-o)
+plus arbitrarily inverse-polylog normalized error, where overline H^u is time-averaged seam exit measure and U_f all-time marked threshold functional. This is exact decoupling of terminal time from seam kernel, not a factorization of overshoot.
+
+The previous rate-free marked forcing lemma gives ∫w_R(r) U_f(r-o)dr = L_f+O(C_f/R) uniformly fixed o, and arbitrary long-interval signed area ∫_A^B(U_f−L_f)=o(1) uniformly B≥A→∞: integrate R0*U_f−m0L_f exponentially, compare convolution to unsmoothed integral by boundary shifts of fixed width times sup tail |U_f−L_f|→0. This latter bound useful for logarithmically long motion integrals. However overline H^u with u=k−r depends on r, and total flux approximation above says nothing about its joint distribution in o. Cannot interchange to infer averaged marked coefficient without additional argument.
+
+Concrete barrier: for a fixed tilted path and varying upper seam u between consecutive ladder maxima, first-crossing position y is constant and residual threshold h=k−y=r−o is constant on that seam interval. Thus averaging seam depth is not automatically averaging h in Lebesgue fashion; near-arithmetic structures can retain correlations between overshoot o and U_f(r−o). Liouville rate obstruction shows pointwise overshoot/marked convergence cannot be assumed polylog-small. Time averaging removes residual n dependence and accurately fixes total flux, but overshoot interaction remains. If one can prove a weighted integration/cancellation exploiting the marked Poisson harmonic identity, then full rate-free route is plausible. No such joint lemma proved here.
+
+## 3. Narrow padding idea (conditional, not established)
+
+Choose θ=π/(L+2l+s_L) with s_L→∞ perhaps much smaller than l, h fixed local center. Deterministic sine floor ≍s_L/L, eigenvalue shift 4K l+2K s_L. Ideal D leading 2K s_L, M leading 2K(l−ln s_L−ln4), their log terms and s_L cancel to same final coefficient. One could choose s_L slowly enough that qualitative microscopic error times s_L→0, and use signed area lemma above to remove logarithmic M errors. But actual sine inverse/variance and weighted cutoff estimates currently proved for floor a=l/L, and naive θ² E[P2/G²] bound yields L^-3 l/s_L², inadequate for arbitrary slow s_L. Need new static weighted bound E[P2/G²]≤C/(L s_L) and actual averaged mark coefficient control, not presently known. This is a concrete target, not a proof. It shows further why simply substituting α−2=s_L/l into fixed-α theorem does not establish arbitrary nonarithmetic.
+
+Status: rigorous total flux and time-decoupling lemmas, signed-area consequence of marked forcing, The initially open overshoot barrier is resolved in [global seam M/D](global-seam-M-D.md); this note records why a naive rate-based transfer is insufficient.
