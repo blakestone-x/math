@@ -1,0 +1,3 @@
+# Review manuscript: exact equality-size spider classification
+
+The six-page self-contained manuscript proves the classification for both parities and the reusable commuting-kernel inequality. It passed independent internal mathematical audit; no external peer review or submission. Main theorem is [4389](../theorem.md). Reproduce by running pdflatex twice on spider-classification.tex (standard LaTeX with amsmath, amsthm, geometry, hyperref and Latin Modern). PDF SHA-256: 515fb95ad6f3edd30a448a3ccdfa7094d893cc94ce10354dec3e42806287c2b8. Source SHA-256: 68d8f6094287410e60a9f935401ad9cc87c1f3467e02e8e8429a8af3a8dd054d. All six pages rendered and inspected; no undefined references or overfull boxes. No claim of an arbitrary-tree linear threshold.

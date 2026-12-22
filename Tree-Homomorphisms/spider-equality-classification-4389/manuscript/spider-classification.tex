@@ -1,0 +1,486 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Prb}{\mathbb P}
+
+\title{Commuting-kernel walk bounds and\\
+the equality-size domination order of spiders}
+\author{}
+\date{Draft for mathematical review, December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We characterize the spiders with \(m\) edges that dominate the
+\(m\)-edge path in normalized homomorphism density:
+exactly those in which all but at most one arm have the same length.
+For sufficiency we establish the weighted walk inequality
+\[
+ \langle\one,CB^p\one\rangle\leq
+ \int (C\one)(B\one)^p
+\]
+for commuting symmetric nonnegative kernels \(B,C\) and positive
+integers \(p\), by representing the walk as a directed operator
+on \(C\)-edge states. For necessity we use the forest
+homomorphism-domination linear program. Its equality case forces
+connected distance-shell cores, from which two elementary
+multiplicity arguments give the classification.
+\end{abstract}
+
+\section{Introduction and statement}
+
+For a finite graph \(F\) and a nonempty finite graph \(G\), let
+\(t(F,G)=|\operatorname{Hom}(F,G)|/|V(G)|^{|V(F)|}\).
+If \(F,H\) both have at least one edge, write \(F\succcurlyeq H\)
+when
+\[
+ t(F,G)^{1/e(F)}\geq t(H,G)^{1/e(H)}
+ \quad\text{for every such }G.
+\]
+Write \(P_n\) for the path with \(n\) vertices.
+A spider of degree \(w\geq3\) has \(w\) pendant paths
+of positive lengths \(a_1,\ldots,a_w\) with a unique common vertex,
+called the hub, and otherwise disjoint vertices.
+
+We study equality-sized comparison to a path,
+in the tree-domination order of
+Behague--Crudele--Noel--Simbaqueba \cite{BCNS}.
+The classical integer walk-versus-degree bound of Fiol--Garriga
+\cite{FG} will be extended in a commuting-kernel direction.
+
+\begin{theorem}\label{thm:classification}
+Let \(S\) be a spider of degree \(w\geq3\), with arm lengths
+\(a_1,\ldots,a_w\) and \(m=\sum_i a_i\). Then
+\[
+ S\succcurlyeq P_{m+1}
+ \quad\Longleftrightarrow\quad
+ \text{at least \(w-1\) of the arm lengths are equal}.
+\]
+\end{theorem}
+
+For tripods this says exactly that two arms must have equal length.
+For arbitrary degree it excludes not just pairwise-distinct arms,
+but also every profile with at least two exceptional lengths
+relative to the most frequent one.
+The characterization holds for either parity of \(m\).
+
+\section{A commuting-kernel walk bound}
+
+Throughout this section \(\mu\) is a probability measure on a finite
+set \(\Omega\) with positive point masses.
+A nonnegative kernel \(B\) denotes also its integral operator
+\(Bf(x)=\sum_y\mu(y)B(x,y)f(y)\), so composition of kernels uses \(\mu\).
+Inner products are on \(L^2(\mu)\).
+
+\begin{theorem}\label{thm:commuting}
+Let \(B,C\) be symmetric nonnegative kernels with \(BC=CB\).
+For every positive integer \(p\),
+\begin{equation}\label{eq:commuting}
+ \ip{\one}{CB^p\one}
+ \leq \int (C\one)(x)(B\one)(x)^p\dd\mu(x).
+\end{equation}
+\end{theorem}
+
+Neither kernel is required to be positive semidefinite.
+The proof uses a directed version of the degree-power walk bound.
+
+\begin{lemma}\label{lem:directed}
+Let \(L\) be a nonnegative operator on a finite probability space
+with masses \(\nu\), with row and column degrees
+\(r=L\one\) and \(c=L^*\one\), respectively.
+For each integer \(p\geq1\),
+\[
+ \ip{\one}{L^p\one}_\nu
+ \leq \left[
+ \left(\int r^p\dd\nu\right)
+ \left(\int c^p\dd\nu\right)\right]^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+For \(p=1\) both sides are the total mass of the operator.
+Suppose \(p\geq2\).
+Represent \(L\) by its actual transition matrix entries \(L_{xy}\)
+and use the directed edge measure \(\eta(x,y)=\nu(x)L_{xy}\).
+Its row and column marginals are respectively \(r\nu\) and \(c\nu\).
+
+For \(i=1,\ldots,p\), choose conjugate edge H\"older exponents
+\[
+ \alpha_i=\frac{p-1}{p-i},\qquad
+ \beta_i=\frac{p-1}{i-1}
+\]
+where division by zero denotes infinity. Edge-measure H\"older,
+followed by H\"older with respect to \(\nu\) with exponents
+\(p,p/(p-1)\), gives
+\[
+ \begin{aligned}
+ |\ip{g}{Lf}_\nu|
+ &\leq
+ \left(\int r|g|^{\alpha_i}\dd\nu\right)^{1/\alpha_i}
+ \left(\int c|f|^{\beta_i}\dd\nu\right)^{1/\beta_i}\\
+ &\leq
+ \|r\|_p^{1/\alpha_i}\|c\|_p^{1/\beta_i}
+ \|g\|_{p/(p-i)}\|f\|_{p/(i-1)}.
+ \end{aligned}
+\]
+At an infinite exponent take the corresponding essential supremum
+before applying the finite-factor inequality.
+The degree factors are interpreted as absent when raised to the
+zero power. Zero-degree states receive no mass in the corresponding
+edge marginal.
+
+Duality bounds \(L:L^{p/(i-1)}(\nu)\to L^{p/i}(\nu)\)
+by the product of these degree factors.
+Compose the \(p\) bounds, from \(L^\infty\) to \(L^1\), and apply
+to the constant function \(\one\), whose \(L^\infty\) norm is one.
+As \(\sum_i1/\alpha_i=\sum_i1/\beta_i=p/2\), the desired
+inequality follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:commuting}]
+Set \(z_C=\int C\one\dd\mu\).
+If \(z_C=0\), the nonnegative kernel \(C\) is zero and there is
+nothing to prove.
+Otherwise work on the state space
+\[
+ \mathcal S=\{(x,y):C(x,y)>0\},
+ \qquad
+ \nu(x,y)=\frac{\mu(x)\mu(y)C(x,y)}{z_C}.
+\]
+By symmetry both marginals of \(\nu\) equal \((C\one)\mu/z_C\).
+
+Define a nonnegative operator \(L\) on these states by actual
+transition-matrix entries
+\begin{equation}\label{eq:lift}
+ L_{(x,y),(u,v)}
+ = B(y,v)\mu(v)\,
+   \frac{B(x,u)C(u,v)\mu(u)}{(BC)(x,v)}.
+\end{equation}
+An entry with zero denominator is set to zero.
+If \(C(x,y)>0\) and \(B(y,v)>0\), then
+\((CB)(x,v)\geq C(x,y)B(y,v)\mu(y)>0\).
+Since \(BC=CB\), the denominator cannot vanish on a contributing
+row transition. The fraction in \eqref{eq:lift} then sums to one
+over \(u\). In particular, for a function \(h\) of the second
+state coordinate alone,
+\[
+ L[h(\text{second coordinate})](x,y)=(Bh)(y).
+\]
+This gives \(r(x,y)=B\one(y)\) and \(L^p\one(x,y)=B^p\one(y)\).
+
+For the column degree, fix \((u,v)\in\mathcal S\). By commutation,
+\[
+ \begin{aligned}
+ \sum_{x,y}\nu(x,y)L_{(x,y),(u,v)}
+ &=\nu(u,v)\sum_x\mu(x)B(x,u)
+   \frac{\sum_y\mu(y)C(x,y)B(y,v)}{(BC)(x,v)}\\
+ &=\nu(u,v)(B\one)(u).
+ \end{aligned}
+\]
+The ratio equals one on every contributing term: if \(B(x,u)>0\),
+then \(C(u,v)>0\) ensures \((BC)(x,v)>0\).
+Symmetry of \(B\) identifies the final sum.
+Consequently \(c(u,v)=B\one(u)\).
+
+The row and column degrees have the same distribution under
+\(\nu\), since its coordinate marginals agree.
+Apply Lemma~\ref{lem:directed}:
+\[
+ \begin{aligned}
+ \frac{\ip{\one}{CB^p\one}}{z_C}
+ &=\ip{\one}{L^p\one}_\nu\\
+ &\leq\int (B\one(y))^p\dd\nu(x,y)
+ =\frac{1}{z_C}\int (C\one)(B\one)^p\dd\mu.
+ \end{aligned}
+\]
+This is \eqref{eq:commuting}.
+\end{proof}
+
+\section{Sufficiency in the classification}
+
+Suppose \(w-1\) arms have common length \(a\) and the remaining
+arm has length \(b\). On a finite nonempty simple host let \(\mu\)
+be uniform and \(A\) its adjacency integral operator.
+Take \(B=A^a\), \(C=A^b\), \(p=w-1\).
+Both powered kernels are nonnegative symmetric and commute.
+Integrating each arm independently conditional on the hub yields
+\[
+ t(S,G)=\int(A^b\one)(A^a\one)^{w-1}\dd\mu.
+\]
+Theorem~\ref{thm:commuting} therefore gives
+\[
+ t(S,G)\geq\ip{\one}{A^{b+a(w-1)}\one}
+ =t(P_{m+1},G).
+\]
+Both source and target have exactly \(m\) edges, so this is the
+desired normalized domination.
+
+\section{Necessary equality structure}
+
+We recall the forest homomorphism-domination criterion in
+\cite[Theorem 2.15]{BCNS}, following Kopparty--Rossman \cite{KR}.
+For two nonempty trees \(F,H\) with \(e(F)\geq e(H)\),
+domination is equivalent to a distribution on homomorphisms
+\(F\to H\) whose expected preimage edge loads are all
+\(e(F)/e(H)\) and whose expected preimage vertex occupancies
+are at most \(e(F)/e(H)\).
+Only its necessary direction is needed here.
+At equality of source and target edge counts the common expected
+edge load is one, and every expected vertex occupancy equals one,
+since their capacities sum to the total number of source vertices.
+
+\begin{lemma}\label{lem:core}
+Let a tree \(T\) with \(m\) edges dominate \(P_{m+1}\).
+Put \(H=\lfloor m/2\rfloor\), write \(D\) for the
+diameter of \(T\), and let \(q=\min(\lceil D/2\rceil,H)\).
+Then there exists a distribution of nonempty connected subtrees
+\(C\subseteq T\) such that every vertex of \(T\) is within distance
+\(q\) of \(C\), and
+\[
+ \E\left|\{v:\operatorname{dist}(v,C)=j\}\right|=2
+ \qquad(1\leq j\leq q).
+\]
+In the same distribution one can associate a labeling \(f\)
+of \(T\) by levels \(0,\ldots,H\) with consecutive levels adjacent
+and a loop at level \(H\) only when \(m\) is odd, such that
+\(C=\{v:f(v)\geq q\}\) and
+\(f(v)=q-\operatorname{dist}(v,C)\) outside \(C\).
+For every cut \(i<H\), the expected number of connected
+components of the induced subgraph on \(\{v:f(v)>i\}\)
+is one.
+\end{lemma}
+
+\begin{proof}
+Take the distribution supplied by the forest criterion.
+With original target labels \(0,\ldots,m\), fold label \(x\)
+to \(\min(x,m-x)\). The folded target has levels \(0,\ldots,H\),
+edges between consecutive levels, and one loop at \(H\) if and
+only if \(m\) is odd. Each folded nonloop edge has two original
+edge preimages. Each level has two original vertex preimages,
+except the top when \(m\) is even, which has just one.
+Thus each expected folded nonloop edge load and every expected
+folded vertex occupancy below \(H\) equals two; the top occupancy
+is two for odd \(m\) and one for even \(m\).
+
+At cut \(i<H\), the induced low forest on levels at most \(i\)
+has expected vertex count \(2(i+1)\) and expected edge count \(2i\).
+By the forest Euler identity its expected component count is two.
+The edges crossing the cut have expected count two.
+Deleting the crossing edges of the source tree leaves one more
+component than crossing edges, and those components are exactly
+the low and high components.
+Thus the expected high component count is one.
+
+For every \(i<q\) the high preimage is in fact nonempty
+and connected almost surely, by induction.
+At \(i=0\), nonemptiness follows since there is no loop at
+level zero and the source has an edge; the expectation-one
+component count then gives connectedness.
+For the inductive step, suppose all labels are at most \(i\).
+Each lower high preimage is connected by induction, so its
+intersection with any fixed diametral path is an interval
+(possibly empty). It follows that the sequence of labels on
+that diametral path is nondecreasing up to a peak and
+nonincreasing afterward: two higher labels cannot enclose
+a lower label, by these interval restrictions.
+Each adjacent step has size one since \(i<H\), so the length
+of such a walk is at most \(2i<D\), a contradiction.
+Hence the high preimage at \(i\) is nonempty, and expectation
+one again gives connectedness.
+
+For \(q>0\), taking the high preimage at \(q-1\) yields a
+nonempty connected core \(C\).
+For an exterior vertex, its unique path to \(C\) cannot include a
+step down in label before reaching \(C\): the higher label before
+that step and the final core vertex would be separated by a
+lower label in a connected high preimage below \(q\).
+Equal adjacent labels are impossible below \(H\).
+The first label in \(C\) along this path is \(q\).
+Thus every step increases by one, and
+\(f(v)=q-\operatorname{dist}(v,C)\) outside it.
+All labels are nonnegative, giving the distance bound.
+When \(q=0\) the entire tree is the core and the shell statements
+are vacuous. Finally, for \(1\leq j\leq q\), the shell of distance
+\(j\) is exactly the preimage of level \(q-j\).
+Its expected size is two.
+\end{proof}
+
+\section{Necessity in the classification}
+
+Suppose our spider \(S\) dominates \(P_{m+1}\) where
+\(m=\sum_i a_i\).
+Write \(c\geq b\) for its largest and second-largest arm lengths,
+counting multiplicity; its diameter is \(D=c+b\).
+Since there is at least one other arm,
+\(q=\lceil D/2\rceil\leq H=\lfloor m/2\rfloor\).
+Indeed if \(D\) is even then \(D\leq m-1\); if \(D\) is odd
+and \(m\) is even then \(D+1\leq m\); if both are odd,
+the other arms have positive even total at least two,
+giving \(D+1\leq m-1\).
+
+Take the random core \(C\) and labeling \(f\) of
+Lemma~\ref{lem:core}. Write \(S_j(C)\) for the distance-\(j\) shell.
+A connected core containing the hub intersects each arm in an
+initial segment, so its shell counts are nonincreasing.
+A core missing the hub lies wholly in one arm;
+if its closest vertex to the hub has distance \(s\geq1\),
+every other arm of length \(L\) has tip distance \(s+L\) from \(C\).
+
+\subsection*{Case I: repeated maximum}
+
+Suppose \(c=b\). Let \(M\) be the number of arms of length \(c\).
+Here \(q=c\), and every core must contain the hub:
+otherwise another longest tip would be at distance \(c+s>q\).
+Write \(t_i\) for the exterior tail length of arm \(i\).
+Then
+\[
+ |S_j(C)|=\#\{i:t_i\geq j\},\qquad 1\leq j\leq q.
+\]
+These counts are nonincreasing and all have mean two.
+Thus no exterior tail can have a length strictly between zero
+and \(q\): each potential drop would be nonnegative with
+expectation zero.
+Only maximal arms can have an exterior tail of length \(q=c\).
+They must then be omitted entirely except for the hub.
+All other arms are contained in the core.
+
+Let \(s\) be the number of omitted maximal arms.
+We have \(0\leq s\leq M\) and \(\E s=2\).
+If \(w=3\), then \(M\geq2=w-1\) already.
+If \(w\geq4\), the sum of the \(w-2\) other arms is at least two,
+so \(q=c<H\) in either parity. Level \(q\) has no loop.
+
+On the event \(s>0\), an omitted arm has its first nonhub
+vertex at level \(q-1\), forcing the hub label to be \(q\).
+The first nonhub vertex in every retained arm lies in \(C\)
+and hence must have label \(q+1\).
+These \(w-s\) vertices lie in distinct high components at cut \(q\),
+since their connecting paths meet the hub at level \(q\).
+
+On the event \(s=0\), the core is the entire tree.
+All labels are at least \(q\), and some exceeds \(q\)
+because the tree has an edge and level \(q\) has no loop.
+There is at least one high component.
+The expectation-one high component identity of
+Lemma~\ref{lem:core}, applied at cut \(q\), yields, with \(P=\Prb(s>0)\),
+\[
+ 1\geq \E[(w-s)\mathbf1_{\{s>0\}}]+\Prb(s=0)
+ =wP-2+1-P.
+\]
+Hence \(P\leq2/(w-1)\).
+But \(2=\E s\leq MP\), so \(P\geq2/M\),
+and therefore \(M\geq w-1\).
+
+\subsection*{Case II: unique maximum}
+
+Suppose \(c>b\).
+Set \(h=q-b\geq1\).
+Any core missing the hub must lie in the unique longest arm:
+if it lay in another arm the longest tip would have distance
+\(c+s>q\).
+Write its interval of depths in the longest arm as \([s,t]\);
+the tip of a second-longest arm has distance \(s+b\) from \(C\),
+so \(1\leq s\leq h\).
+
+For such a core the shell profile consists of:
+\begin{itemize}
+\item one vertex at each distance \(1,\ldots,s\) on the inward
+path toward the hub (the hub occurs at distance \(s\));
+\item one vertex per distance \(s+1,\ldots,s+a_i\) from every
+nonmaximal arm \(a_i\);
+\item one vertex per distance \(1,\ldots,c-t\) on the outward
+tail of the longest arm.
+\end{itemize}
+Its only possible positive jump in shell size is from shell \(s\)
+to shell \(s+1\), when the inward path reaches the other arms.
+In particular every such profile is nonincreasing after shell \(h\).
+Core profiles containing the hub are nonincreasing throughout.
+
+Consequently for every \(j=h+1,\ldots,q-1\) the random drop
+\[
+ |S_j(C)|-|S_{j+1}(C)|
+\]
+is nonnegative. Both shell sizes have mean two, so each such
+drop is zero almost surely.
+
+Every vertex at distance exactly \(q\) from a connected
+\(q\)-dominating core must be a leaf: a nonleaf outside the
+core would have a neighbor one step farther away, since only
+one edge leads toward the connected core in a tree.
+If the core contains the hub, no nonmaximal leaf reaches shell \(q\),
+because \(b<q\).
+If the core misses the hub but \(s<h\), each nonmaximal tip has
+distance at most \(s+b<q\).
+In either situation shell \(q\) contains at most the unique maximal tip,
+contradicting mean size two unless there is positive probability
+of a core missing the hub with \(s=h\).
+
+On that event, any nonmaximal arm of length \(a_i<b\) would contribute
+one vertex to shells \(h+1,\ldots,h+a_i\), and none to the next shell.
+This produces a strict drop at
+\(j=h+a_i\in\{h+1,\ldots,q-1\}\), since all other contributions
+are nonincreasing there.
+The required zero-drop property forbids this positive-probability
+event. Thus no such shorter arm exists: every nonmaximal arm
+has length \(b\), as required.
+
+The two cases establish necessity, completing the proof
+of Theorem~\ref{thm:classification}.
+
+\section{Scope and a shorter-path consequence}
+
+For odd \(m'\leq m\) any of these positive spiders also dominates
+the \(m'\)-edge path: an even-edge source path comparison follows
+by the spectral absolute-power mean, while an odd-edge \(m\)-path
+maps to an odd-edge \(m'\)-path by the monotone sweep with all
+\(m-m'\) spare backtracks on a uniformly selected target edge.
+This is an exact forest LP certificate with uniform edge loads
+\(m/m'\), charge \(-1\) at the two endpoints and zero at the
+interiors, giving occupancy at most \(m/m'\).
+
+Our necessity concerns equality of edge counts in either parity.
+It uses no claim that larger spiders must obey the same
+multiplicity restriction. In particular, the classification
+does not settle a universal linear size threshold for arbitrary
+trees, or even for unequal-arm spiders with more edges than
+the target. No numerical optimization is used in the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{FG}
+M.~A. Fiol and E. Garriga,
+\emph{Number of walks and degree powers in a graph},
+Discrete Math. \textbf{309} (2009), 2613--2614.
+\href{https://doi.org/10.1016/j.disc.2008.03.025}{doi:10.1016/j.disc.2008.03.025};
+\href{https://arxiv.org/abs/1206.0860}{arXiv:1206.0860}.
+
+\bibitem{BCNS}
+N. Behague, G. Crudele, J. A. Noel, and L. M. Simbaqueba,
+\emph{Sidorenko-type inequalities for pairs of trees},
+Random Structures Algorithms (2025).
+\href{https://doi.org/10.1002/rsa.70026}{doi:10.1002/rsa.70026};
+\href{https://arxiv.org/abs/2305.16542}{arXiv:2305.16542}.
+
+\bibitem{KR}
+S. Kopparty and B. Rossman,
+\emph{The homomorphism domination exponent},
+European J. Combin. \textbf{32} (2011), 1097--1114.
+\href{https://doi.org/10.1016/j.ejc.2011.03.009}{doi:10.1016/j.ejc.2011.03.009};
+\href{https://arxiv.org/abs/1004.2485}{arXiv:1004.2485}.
+\end{thebibliography}
+
+\end{document}
