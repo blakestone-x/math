@@ -1,0 +1,13 @@
+# Every finite algebraic tilted jump support is covered
+
+**Corollary.** Under the fixed-law bounded nonempty family, centered critical tilt and other assumptions of the unified third-order speed formula, every finite tilted displacement support consisting of algebraic real numbers belongs to one of the completed arithmetic regimes. The exact physical coefficient is therefore given by the [unified formula](physical-offset.md). This statement applies to the displacements already in physical critical coordinates, not to arbitrary original integer laws whose critical tilt or drift may lie outside the finite-type scope.
+
+Proof. If all support differences are commensurate, the finitely generated difference group is hℤ for some positive algebraic h. The support is in a+hℤ, with a algebraic. Divide by h. If a/h is rational, the support lies in a true origin lattice with a (possibly nontrivial) fixed-time period, covered by [4427](../../audits/4427-all-bounded-integer-exact-speed/theorem.md). If a/h is irrational algebraic, the elementary Liouville lower bound from its nonzero integer minimal polynomial gives ||k a/h||≥c |k|^{-A} for a finite exponent A and all nonzero integers k. This is the finite-type irrational affine regime of [4442](../../audits/4442-finite-type-irrational-affine-exact-speed/theorem.md).
+
+Otherwise there exist nonzero support differences x,y with irrational algebraic ratio α=y/x. By the minimal-polynomial Liouville bound, for all integers m≠0,n, |α−n/m|≥c |m|^{-D} for a finite D, after decreasing c to handle rationals outside a fixed neighborhood. For large |t| choose m,n nearest tx/(2π),ty/(2π), so |m| is comparable to |t|. Then
+|mα−n| ≤ |α|·|m−tx/(2π)|+|n−ty/(2π)|,
+whereas |mα−n|≥c |m|^{1−D}. At least one of these two phase distances is therefore ≥c' |t|^{1−D}. Each support pair defining x or y has positive tilted probability, and
+1−|p̂(t)|²=Σ_{i,j}p_i p_j(1−cos(t(δ_i−δ_j))).
+Using 1−cos(2πs)≥c'' dist(s,ℤ)² gives 1−|p̂(t)|²≥c''' |t|^{2−2D}, hence 1−|p̂(t)|≥(c'''/2)|t|^{2−2D}. No nonzero frequency has modulus exactly one because x/y is irrational; on remaining compact ranges the modulus is strictly below one by continuity. Thus the required polynomial modulus gap holds, and [4446](../../audits/4446-bounded-polynomial-gap-exact-speed/theorem.md) gives the nonaffine continuum constant. All possibilities exhausted.
+
+The same proof covers finite nonalgebraic support if the commensurate normalized affine shift has finite Diophantine type, or two support differences have finite-type irrational ratio. Arbitrary Liouville, infinitely supported and unbounded displacement laws are not settled by this corollary. Algebraic reduction and normalization checked independently internally; external review remains.
