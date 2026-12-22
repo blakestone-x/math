@@ -6,6 +6,12 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**Atom-free strong stationary selection:** [Exact-power killing, minimum-centered stationary convergence and expected W1](../../science/computational-time/manuscripts/General-Rank-BBM-Atomfree-Power-Strong-Stationary-Selection-1952/README.md). Establishes strong selection for D(z)=z^α, 0<α<1, with positive actual tip rate; independent audits. Broader atom-free killing laws remain outside this release.
+
+**Fixed random Cayley sum graphs:** [Rank threshold formula, layered hypercube characterization, triangle-family exact exponents and Poisson constants](../../Random-Cayley-Sum-Graphs/fixed-graph-rank-layered-thresholds-1943/README.md). Known linear-system methodology credited, fixed H only.
+
+**Finite double-stars:** [Sharp one-missing-edge endpoint, dense support line and remaining scalar boundary](../../Random-Completion/double-star-finite-endpoint-boundary-reduction-1943/README.md). Exact finite endpoint for all double-stars, not the entire finite all-p conjecture.
+
 **Strong stationary selection:** [All positive-atom killing laws with positive actual tip, including genuinely pushed fronts](../../science/computational-time/manuscripts/General-Rank-BBM-Strong-Stationary-Selection-1948/README.md). Stationary minimum-centered empirical law converges weakly in probability and in expected Wasserstein-1 to the minimal-speed deterministic wave. No inverse-killing-moment gate. Extends classical hard-cutoff stationary selection; no atom-free or zero-tip stationary-profile claim.
 
 **Exact fixed-population speed for all killing distributions:** [General donor-scaled rank BBM large-population speed](../../science/computational-time/manuscripts/General-Rank-BBM-All-Death-Laws-Exact-Speed-1940/README.md), arbitrary killing D, grid-compatible bounded birth with actual tip limit≥0, exact shooting formula even when no finite left edge or proper wave exists. A robust-tip envelope and a counterexample to speed convergence without tip consistency are included. This substantially generalizes the previous positive-tip/power/atomic theorem.
