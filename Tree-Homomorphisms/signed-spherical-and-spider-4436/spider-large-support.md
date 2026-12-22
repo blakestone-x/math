@@ -1,6 +1,6 @@
 # Exact outgoing signed domination order for spiders with at least three distinct arm lengths
 
-This is an extension of /agent_notes/tree-signed-spider-complete-classification-1052.md and uses the same finite Gram realization lemma and near-orthogonal PSD spectral family. Source and target may have different total edge counts. For any spider S write n_i its multiplicity at positive length ℓ_i. The signed relation is BCNS §8 cross-power comparison on all bounded symmetric real kernels.
+This is an extension of [the complete spider-versus-path classification](../signed-spider-classification-4428/theorem.md) and uses the same finite Gram realization lemma and near-orthogonal PSD spectral family. Source and target may have different total edge counts. For any spider S write n_i its multiplicity at positive length ℓ_i. The signed relation is BCNS §8 cross-power comparison on all bounded symmetric real kernels.
 
 **Theorem.** Suppose source spider S has at least three distinct positive arm lengths. Then S signed-dominates a spider Q if and only if S,Q have proportional multiplicity vectors, and on writing n(S)=k d,n(Q)=l d with d their common primitive nonnegative integer vector (gcd of positive entries 1), either k=l or k is even and k≥l. In particular every collection of nonisomorphic same-edge-count spiders each having at least three distinct lengths is an antichain for signed relation. This is NOT an antichain claim for nonnegative graphon relation.
 
