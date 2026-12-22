@@ -8,6 +8,14 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 **Three random covering problems:** [Werman Problems 9–11: Gumbel laws for independent and dependent spanned flats, and rate sharpness](../../Random-Geometry/Werman-full-spanned-flat-Gumbel-Problems-9-11-2017/README.md). All original dimensions, convex bodies and continuous densities for the limiting law, with exact implicit centering; explicit loglog order for Lipschitz densities. Independent and dependent models have the same law, including the clump regime. Sharpness over the class is proved using the uniform ball. Multiple internal audits; external review pending.
 
+**Generalized Collatz fixed-budget mergers:** [Beale's §12 fixed-budget structural question](../../Number-Theory/Beale-fixed-budget-primitive-merger-classification-2018/README.md). Complete reachable-loop criterion, exact maximal length when finite, eventual polynomial pattern count, and seven minimal budgets certified; not Collatz convergence.
+
+**Complete subdivided-star theorem:** [ZWW finite random completion for all pure subdivided stars](../../Random-Completion/pure-subdivided-stars-full-finite-all-probabilities-2022/README.md). All host graphons and probabilities, strict derivative endpoint, exact equality; still not full finite all-tree conjecture.
+
+**Vanishing-tip rank-BBM stationary exponential tails:** [All expected finite Wasserstein orders](../../science/computational-time/manuscripts/General-Rank-BBM-Zero-Tip-Stationary-Exponential-Tails-2022/README.md) under strict speed–tip gap, support-to-tip and atomic/RV lower edge assumptions.
+
+**Werman Problem 8, random-line case:** [Boundary minima in all convex bodies, exact third logarithmic centering for all uniform convex polytopes](../../Random-Geometry/Werman-random-line-boundary-minimizers-2019/README.md). Higher flat dimension open.
+
 **Arbitrary complete multipartite threshold:** [Complete multipartite random Cayley sum graphs](../../Random-Cayley-Sum-Graphs/growing-all-complete-multipartite-threshold-2014/README.md). Uniform over all part sizes when v=o(log n), including the sharp v/n factor for very unbalanced targets; supersedes equal-part result.
 
 **Exact rational sphere connectivity refinement:** [Five-dimensional rational unit sphere: component equivalence, exact counts and sharp dyadic metric growth](../../Rational-Geometry/rational-sphere-d5-exact-components-metric-2014/README.md). Exact all edge distances in the stated range; extends Yang–Lei–Dai's known connectivity classification.
@@ -122,6 +130,7 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 38. [All-tree degree-local stability and normalized Minkowski obstruction](../../Random-Completion/degree-local-and-Minkowski-obstruction-1530/README.md), independent finite local result, not additive counterexample.
 
 Additional audited results will be added in subsequent batches.
+
 
 
 

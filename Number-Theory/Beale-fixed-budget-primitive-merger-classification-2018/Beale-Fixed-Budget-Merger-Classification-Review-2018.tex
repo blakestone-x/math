@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\title{Exact decisions for primitive matched-count mergers at arbitrary fixed even budget}
+\author{Blake Stone}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the generalized shortcut Collatz map with odd multiplier \(a\ge3\) and additive constant \(b=\pm1\), we characterize when primitive matched-count mergers have unbounded odd-step count at an arbitrary fixed even-step budget. A finite graph of integer carries has only fixed-point cycles; hence the sufficient extension mechanism of Beale is also necessary. The graph computes the exact maximal odd-step count when finite, and its path structure gives an eventual polynomial counting formula for merger patterns. Exact exhaustion also proves that all seven previously constructed sufficient budgets are minimal for unboundedness. These statements concern finite matched-count coalescence and do not establish convergence of Collatz trajectories.
+\end{abstract}
+\section{Definitions and parity encoding}
+Let \(a\ge 3\) be odd and \(b\in\{-1,1\}\). Write
+\[
+T(x)=\begin{cases}x/2&x\text{ even},\\(ax+b)/2&x\text{ odd}.\end{cases}
+\]
+A primitive matched-count merger consists of distinct positive integer starts whose trajectories first agree synchronously after \(t=s+e\) steps, with each trajectory having exactly \(s\) odd and \(e\) even operations. The ordinary even operations exclude the halving built into an odd operation. Beale~\cite{Beale} determines the minimal possible budget \(e=\operatorname{ord}_a(2)\) and supplies a sufficient extension rule at larger fixed budgets. His second question in Section~12 asks for a characterization of unbounded lengths when this budget is increased.
+
+For a length-\(t\) parity word with \(s\) odd operations, let
+\(W=(w_1,\ldots,w_s)\) be the nonincreasing list of the numbers of even operations preceding its successive odd operations in reverse order. Thus \(e\ge w_1\ge\cdots\ge w_s\ge0\); this encoding is bijective at fixed \(s,e\). Put
+\[
+N(W)=\sum_{i=1}^s a^{i-1}2^{s-i+w_i}.
+\]
+The corresponding affine iterate is \((a^sx+bN(W))/2^{s+e}\). A parity word has a unique realizing residue modulo \(2^{s+e}\): the two lifts of a realizing residue at any stage give opposite next parities because the previous affine multiplier has odd numerator. The residue is \(x\equiv-bN(W)a^{-s}\pmod{2^{s+e}}\).
+
+For different equal-count words \(W,V\), the condition \(a^s\mid N(W)-N(V)\) is necessary and sufficient for a merger. Indeed, take a sufficiently large positive \(x\) in the residue of \(W\) and set \(y=x+b(N(W)-N(V))/a^s\); then \(y\) is positive and realizes \(V\), and the final affine values agree. Moreover \(N(W)\ne N(V)\), since otherwise the words have the same realizing residue. These facts are also Beale's Lemmas~3--4. Such a merger is primitive precisely when its final operations differ. The same last operation is injective on its parity branch, so implies an earlier meeting; differing last operations exclude any earlier meeting by determinism. Orient the pair so the final operation of \(W\) is odd; then \(w_1=e>v_1\).
+\section{The finite carry graph}
+Fix \(a,e\) and set \(B=(2^e-1)/(a-2)\). Consider triples \((w,v,c)\) of integers with \(0\le w,v\le e\) and \(|c|\le B\). The initial states are
+\[
+(e,v,(2^e-2^v)/a)\qquad(0\le v<e,\quad a\mid 2^e-2^v).
+\]
+There is a directed edge from \((w,v,c)\) to \((u,z,d)\) exactly when
+\[
+0\le u\le w,\quad 0\le z\le v,\quad ad=2c+2^u-2^z.
+\]
+Write \(G_{a,e}\) for the subgraph reachable from these initial states.
+
+\begin{theorem}
+Oriented primitive merger patterns with \(s\ge1\) odd operations correspond bijectively to walks of \(s\) vertices in \(G_{a,e}\) starting from an initial state. All directed cycles in this graph are self-loops. In particular, unbounded primitive odd-step counts at budget \(e\) occur if and only if \(G_{a,e}\) contains a state satisfying
+\[
+(a-2)c=2^w-2^v.
+\]
+If no such state exists, the maximum primitive odd-step count equals the longest path length measured in vertices (or zero for an empty graph).
+\end{theorem}
+\begin{proof}
+For paired prefixes of the reverse encodings, write \(c_i=(N(W_i)-N(V_i))/a^i\). Appending entry \(u\) to a length-\(i\) word gives numerator \(2N(W_i)+a^i2^u\). Since \(a\) is odd, divisibility of the full difference by \(a^s\) implies divisibility of every prefix difference by \(a^i\). The recurrence for \(c_i\) is precisely the edge relation. All carries lie within \([-B,B]\), by the elementary invariant \(2B+(2^e-1)=aB\). Conversely a walk specifies two nonincreasing lists with distinct final operations and the required full divisibility. Every prefix also gives such a pair, so its carry is nonzero by the unique-residue argument.
+
+Around a directed cycle neither \(w\) nor \(v\) can change, since both are nonincreasing. Hence its carry evolves under the affine map \(c\mapsto (2c+2^w-2^v)/a\), a strict contraction. Its only periodic point is the fixed point, and that yields exactly the asserted self-loop. A reachable loop can be repeated arbitrarily; without one, finite acyclicity forces bounded length. This proves necessity of the fixed-point extension mechanism, complementing the sufficiency in Beale's Theorem~12.
+\end{proof}
+
+\begin{corollary}
+If \(e\ge1\) and the maximal primitive odd-step count is finite, it is at most
+\[
+1+2e+(2e+1)\lfloor\log_a(2(2^e-1))\rfloor.
+\]
+\end{corollary}
+\begin{proof}
+A walk has at most \(2e\) transitions decreasing at least one of \(w,v\), separating at most \(2e+1\) constant-target runs. Along a run define \(Q=(a-2)c-2^w+2^v\). Then \(Q\ne0\), \(|Q|\le2(2^e-1)\), and after \(r\) constant-target transitions \(a^rQ_r=2^rQ_0\). Thus \(a^r\mid Q_0\), bounding \(r\) by the displayed logarithm. The case \(e=0\) has no distinct final operations and no primitive patterns.
+\end{proof}
+Budget unboundedness is upward closed: prepending a common even operation to both words increases every reverse entry by one, doubles all carries, and preserves the loop. It follows that whenever an unbounded budget exists, the least such budget may be found by exact search.
+
+\section{Exact least budgets for seven multipliers}
+Beale's Table~2 gives the following sufficient budgets without claiming minimality. In each case we now establish minimality by exact exhaustion of the finite carry graph at every smaller budget.
+\[
+\begin{array}{c|r|r|r}
+a&\text{least unbounded }e&\text{first loop reached at }s&\text{loop carry}\\\hline
+5&8&6&-1\\
+7&17&7&-3\\
+9&13&5&-1\\
+11&24&9&-7\\
+17&26&9&-1\\
+23&39&11&-3\\
+33&37&10&-1
+\end{array}
+\]
+The accompanying exact checker starts a breadth-first search from the initial states, precomputes all pairs \((u,z)\in[0,e]^2\) grouped by \(2^u-2^z\bmod a\), and visits every pair in the congruence class \(-2c\bmod a\) satisfying \(u\le w,z\le v\). It evaluates \(d=(2c+2^u-2^z)/a\) exactly and deduplicates triples. Termination without a loop certifies boundedness by Theorem~1; hitting one certifies unboundedness. All arithmetic is integer and remains below \(2^{41}\) in these seven computations, including intermediate numerators, so the checker's number representation is exact. The witness paths found agree with Beale's supplied base patterns. No searches of starting integers or assumptions about Collatz convergence enter this exhaustion.
+
+\section{Enumerating primitive patterns}
+The finite graph gives more than existence. Delete its self-loops to obtain a finite DAG. For a path \(P\) starting at an initial state write \(|P|\) for its number of vertices and \(L(P)\) for the number of its vertices with a removed loop.
+\begin{theorem}
+Let \(f_s\) count oriented primitive parity-word pairs at fixed \((a,e)\), not the infinitely many possible starting pairs per pattern. Then
+\[
+\sum_{s\ge1}f_s z^s=\sum_P \frac{z^{|P|}}{(1-z)^{L(P)}}.
+\]
+Consequently \(f_s\) is eventually polynomial in \(s\), of degree \(\max_P L(P)-1\) in the unbounded case, and eventually zero in the bounded case.
+\end{theorem}
+\begin{proof}
+Removing all loop traversals from a walk gives a unique DAG path. Conversely, any number of repetitions of each loop on that path gives exactly one walk. This proves the generating function. For \(L\ge1\), the contribution of a term at \(s\ge |P|\) is \(\binom{s-|P|+L-1}{L-1}\). For \(L=0\) the contribution is a single monomial. Positive coefficients prevent cancellation of the maximal-degree terms.
+\end{proof}
+\section{Scope}
+The result decides unboundedness at each specified fixed budget and any odd multiplier, and gives exact finite maximal counts otherwise. Whether every odd multiplier admits some unbounded budget, and the possible existence of an absolute bound on the maximal odd-step count at the minimum budget for \(a\ge5\), remain separate questions. No claim of Collatz convergence follows. The proofs and exact finite certificate are provided for independent review; current validation is internal, not external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Beale} R. Beale, \emph{Three is a Magic Number: Minimum-budget coalescence in generalised Collatz maps -- the exceptional case of multiplier three}, arXiv:2612.31375v1 (2026), \url{https://arxiv.org/abs/2612.31375}.
+\end{thebibliography}
+\end{document}
+
