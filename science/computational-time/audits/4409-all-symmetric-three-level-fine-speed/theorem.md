@@ -1,0 +1,87 @@
+# Exact fine stationary speed for all bounded nonempty symmetric lazy skip-free families
+
+December 22, 2026. Generalizes the [independently audited independent-singleton-holding theorem](../4406-lazy-aperiodic-exact-speed/theorem.md) to arbitrary simultaneous offspring at −1, 0, +1. The complete generically marked model, including the microscopic coefficient and all selected proof dependencies, passed a separate independent cold audit.
+
+## Theorem and strict scope
+
+Fix β>1, λ∈(0,1). At each parent independently and identically across parents and generations, random counts (B,H,D) of children at integer +1,0,−1 satisfy
+\[
+ 1\le B+H+D\le M<\infty,\quad
+ EB=\lambda/(2\beta),\quad EH=1-\lambda,\quad ED=\lambda\beta/2.
+ \tag{A}
+\]
+No independence within a family, no constraint that a zero child occurs alone, no assumption on sibling covariance or equality of raw additive marks across laws. After each generation retain N rightmost. Physical positions (lnβ)X, physical speed v_N. Let L=log_βN,l=log_βL, κ=π²/2,K=λκ, and
+\[
+ C_*=\frac{\kappa\beta²}{(\beta-1)²},\quad
+ g_*=\frac1{\beta-1}-\frac12-\frac1{\ln\beta}.
+\]
+The unrestricted integer derivative martingale limit for this particular three-level law is \(\mathscr D=\lim_n\sum(-X)\beta^X\). Its microscopic log reward admits
+ \[
+ E\ln(1+s\mathscr D)=s\log_\beta(1/s)+s\gamma(\log_\beta(1/s))
+       +O(s²(1+\log_\beta(1/s))²),\quad s\downarrow0,
+ \]
+with continuous one-periodic γ, and \(\bar\gamma=\int_0^1\gamma\).
+Then
+\[
+ \boxed{v_N=-K/L²+6K l/L³+
+         2K[\bar\gamma-\log_\beta(4C_*)-g_*]/L³+o(L^{-3}).}
+ \tag{G3}
+\]
+This statement is for a fixed β,λ and offspring law; no uniformity at λ→0,1, no crossover for λ_N, and no nonzero ballistic drift or longer jump or nonlattice result. (A) is exactly the zero-velocity boundary family with centered tilted nondegenerate walk, positive tilt logβ, and nonzero mass at 0 for this skip-free support. If θ=lnβ is positive tilt with moment and derivative zero, the two opposite weighted means must be equal and their sum λ∈(0,1), giving (A). Tilted variance physical λ(lnβ)². Mean family size \(1+\lambda(\cosh(\ln\beta)-1)>1\).
+The microscopic coefficient belongs to the actual law (A), not some chosen active law; it need not be invariant under changing zero-child distribution. Only for independent singleton geometric holding of a fixed ±1 active law does exact derivative identity and the universal holding-vs-parity KL shift from [held-speed theorem](../4406-lazy-aperiodic-exact-speed/theorem.md) hold. Do not extend that comparison to arbitrary (A).
+
+## 1. Generic fixed-N reset atom (all-ties claim not valid)
+
+Some family in support contains a bright child since EB>0. Some family is entirely dark since \(E(B+H)=1-\lambda+\lambda/(2\beta)<1\), so \(P(B+H=0)>0\); nonempty implies then D≥1. Some family has total count k≥2 since mean total>1. Fix one such family of each kind, each with positive probability. For fixed N choose one current rightmost parent (any deterministic tie ordering), force that fixed bright-containing family, and force fixed dark-only family on all other parents. Tag its bright children, number b≥1, retained min(b,N) at F+1. All untagged children have position at most F (zero sibling) or F−1. If b≥N already all ties. Otherwise force fixed growth family of total k on all tagged parents, dark-only family on untagged. Inductively after t such steps every tagged descendant has position ≥F+1−t and every untagged has position ≤F−t, so tags outrank all untagged and multiply by k until first count≥N. At that deterministic time ceil(log_k(N/b)), all retained descendants are tagged, and their relative configuration is a deterministic function of b, growth family, N (no prior cloud dependence; tied label identities irrelevant to positions). Thus a common reset atom at fixed block length log N+O(1), probability at least p_min^{N(1+ceil(log_k(N/b)))}>0 uniformly from every integer shape. Uniform block hitting gives finite expected return time and unique stationary communicating recurrent class, all other states hit it a.s.; periodicity of chain is irrelevant for existence/ergodic averages. Front increments are bounded. Rank monotonicity sandwich between all-tied clouds translated to initial minimum and maximum makes asymptotic speed independent of starting shape. Hence stationary mean speed and all stationary telescopes valid.
+
+Important: don't assert generic all-ties reset. Example β=2,λ=4/5, law dark singleton probability4/5 and bright+zero family probability1/5. At N=2 every configuration with gap1 remains gap1 under all choices, all ties inaccessible. The common tagged atom proof works and supplies the needed stationarity.
+
+## 2. Microscopic derivative expansion for the actual law
+
+Upper kill integer H0 (rename barrier distinct from offspring H) martingale \(D_n^{H0}=\sum_{\rm paths<H0}\beta^X(H0-X)\) mean H0 by centered lazy tilt. Parent variance of harmonic family sum ≤\(C\beta^{2x}(H0-x+1)²\), expected integrated visits to x<H0 at most \(2(H0-x)\beta^{-x}/\lambda\) by lazy tilted halfline Green. Hence L² bound H0²+Cβ^{H0}; limit exists. These killed limits increase in barrier. Unrestricted max finite a.s. by global hit probability ≤β^-H0. Killed raw additive survival martingale/supermartingale expectation tends zero by lazy killed survival; full additive martingale tends zero by choosing H0 above common max. Full derivative limit exists and equals killed limit once H0 exceeds global max (minus H0 times vanishing raw mass). Positive probability of positive derivative limit follows by monotonicity and killed mean H0>0. Branch decomposition (raw martingale vanishes) gives zero probability p=E p^{B+H+D}; nonempty and growth positive implies p=0. Tail ≤C/x using upper contact and killed second-moment, choose H0 floor(log_β x).
+
+Let \(\phi(s)=E e^{-s\mathscr D}\), \(p(s)=1-\phi(s)\). Compare full and H0-killed log-Laplace at H0=floor(log_β 1/s): Taylor \(1-e^{-z}=z+O(z²)\), killed mean H0, variance bound and contact yield \(p(s)/s=\log_\beta(1/s)+O(1)\). Fixed point family product inclusion-exclusion yields
+\[
+ p(s)=\frac{\lambda}{2\beta}p(\beta s)+(1-\lambda)p(s)+\frac{\lambda\beta}{2}p(s/\beta)-e(s),
+ \qquad 0\le e(s)\le Cs²(1+\log_\beta(1/s))².
+\]
+The pair bound uses arbitrary joint counts but total ≤M, and child input deficits p at the three scales O(s(1+log(1/s))). Divide by λ and s, subtract affine log_\beta(1/s), giving symmetric second difference along s=β^{-n-u} bounded O_λ((n+1)²β^-n) uniformly u∈[0,1]. Boundedness of remainder forces limiting first difference zero; sum over integers twice to obtain continuous period-one r(u) with uniform error O((n+1)²β^-n). Integral representation \(\ln(1+x)=\int_0^\infty e^{-z}(1-e^{-zx})dz/z\) yields γ(u)=∫e^-z[r(u−log_\beta z)−log_\beta z]dz and stated uniform expansion (split large z if needed, exponential tail). No singleton-hold coupling used.
+
+## 3. Full dependency ledger: all actual lazy transfer assumptions hold
+
+The independent-holding proofs explicitly separate the family distribution from its tilted walk. Here are the replacement checks for every component; all coarse constants law-dependent, fixed.
+
+* **Bounded-width input and raw moments.** Centered bounded tilted λ-lazy walk, all positive exponential and weighted log moments finite, nonempty families, expected count>1: Mallein terminal bounds (arXiv:1605.08292 Lemma4.2/Theorem4.1) and leading speed theorem (arXiv:1503.03762) apply. Bounded-width speed criterion/completion (pinned 4285 proof, as used for current holding theorem) uses only bounded family jumps and moments; yields \(v_N=-K/L²+O(l/L³)\). Raw mark \(Y=\beta B+H+D/\beta\in[\beta^{-1},M\beta]\), EY=1, VarY>0 (bright family has Y≥β). Candidate/selected raw ratios uniformly compact positive because every parent ≥1 child and selected top N dominates chosen one per parent. Thus \(EP2,Er=O(L^{-2})\) via exact stationary raw logs and Jensen curvature. These only need generic reset atom above, not finite shape state.
+* **Strong mass tail, macroscopic profile, reciprocal scale, Haar and local fixed wave** ([stationary profile and wave](../4406-lazy-aperiodic-exact-speed/stationary-profile-and-wave.md) §§2–8): tilted kernel exactly \((1-\lambda)I+\lambda P\), binomial subordination and lazy Green \(2d/\lambda\) unchanged. Strong Y proof thins mass-depth bin, rank labels forest; endpoint second moments use independent subtrees and total bounded M, not independence of sibling displacements. Uniform top amplification uses positive probability ≥2 nonempty descendants, which follows from mean>1; same O(log L) growth and conditional front return. Raw mass contraction and selected-label saturation depend only these kernels and bounds. Ordinary reciprocal Wrel/L² compactness uses same endpoint second moment. Haar phase mod1 from integer fronts and raw log ratio. Mean count obstacle is exactly \(\min(1,(1-\lambda)H_x+\lambda(H_{x-1}/(2\beta)+\beta H_{x+1}/2))\) (here H_x empirical survival tail, unrelated count H), with independent-parent Hoeffding and expected trim formula. Fixed-wave invariant classification, no escape and upper/lower slope comparison therefore identical, including all-site geometric tail factor \(\beta/(\beta-1)\) and Brownian derivative \(\kappa=\pi²/2\) (time λb cancels in small-b limit). Proper fixed-wave point slope \(\kappa \xi\). At minimum m, tilted normalized masses \(E_0=(\beta-1-s)/\beta\), s∈[1−β^-1,β−1), discarded mass below min arises solely from dark children there (0 jumps don't create any below). Mean family surplus \(\lambda(\cosh \ln\beta-1)\), raw centroid and total flux calculations identical linear means. Thus \(C_*,g_*\) as above. Actual concentration and cutoff, integrated-window raw trim UI use only bounded family counts and independent-parent variance; all transfer.
+* **Ordinary quantitative profile and phase** ([quantitative profile](../4406-lazy-aperiodic-exact-speed/quantitative-profile-phase.md)) padded strip Jensen, moment bounds, spectral gap and variance are functions only of tilted kernel, bounded per-parent second moments, bounded-width speed. Rate O(L^-1/2) or refined O(L^-3/5 ln^{3/2} L), phase discrepancy via mod1 Fourier. No assumption on actual family marks beyond moments.
+* **Actual positive uncut sine and broad weighted tail** ([weighted projection and tails](../4406-lazy-aperiodic-exact-speed/log-projection-weighted-tail.md)): use signed jump mark \(Z=\beta B-D/\beta\). Exact fresh sine mark now
+  \(Y\sin_i\cos\theta+Z\cos_i\sin\theta+H\sin_i(1-\cos\theta)\),
+  cosine analog \(Y\cos_i\cos\theta-Z\sin_i\sin\theta+H\cos_i(1-\cos\theta)\).
+  Replace indicator hold by count H throughout; EH=1−λ, \(\rho=1-\lambda+\lambda\cos\theta\) exactly as before. High-sine conditional standard deviation ≥\(s\cos\theta\,sd(Y)-|\sin\theta|sd(Z)-s|1-\cos\theta|sd(H)\ge cs\) for high s≫θ; upper variance bound \(C(s²+\theta²)\) with all counts bounded. Thus every broad/narrow lower and upper mark variance, conditional signed M, compact ratio D, moving trim derivative and Stieltjes bootstrap identical. The old \(\lambda\) dependence is only time drift \(\ln\rho\). Small-horizon inverse-log UI via lazy halfline point/survival estimates and upper killed Green, weighted stopping anchors via centered \(\rho\)-drift and Green, all carry unchanged. Unpadded ordinary sine only small-tail probability, no global inverse moment claimed.
+* **Adaptive terminal packet and strong weighted-gap metric** ([strong terminal/adaptive kernel](../4406-lazy-aperiodic-exact-speed/terminal-strong-adaptive-kernel.md)): all-time \(V_r=\sum_n\beta^r P(M_n\ge r)\). Union error over bounded offspring yields
+  \(V_r\le(1-\lambda)V_r+\lambda(V_{r-1}+V_{r+1})/2\) for r≥2, where the initial n=0 boundary term vanishes; second difference error O(β^-r)/λ, hence convex asymptotic and positive limit D_*, same bounds. Exact-tip occupation factor 1−β^-1. Terminal lower by Mallein applies (all moments, centered nondegenerate tilt); weighted MRCA over distinct children uses only conditional independence of descendant trees, no condition on sibling positions. Strong-gap moment and coupling use upper kill harmonic \(H0-X\), holding does not change harmonic mean. Quantitative all-start adaptive max upper, strip flux λ, narrow/wide rank comparison, tiny/large seam marking all unchanged. Ordinary background fresh deviations only independent-parent bounded marks. Intensity \(c_*=(1-\beta^{-1})K D_* /(2\ln\beta)\); all phase/mass normalization span-one. Old raw entropy telescope uses \(EY=1\) and bounded positive family ratio; conditional Jensen gap bounded by Var(t)/A and yields \((1-\beta^{-1})D_* E H(P)=\ln\beta\) (here H(P) entropy mark, not zero count). Thus \(c_* E H(P)=K/2\).
+* **Harmonic finite part and reference integrals** ([harmonic finite part](../4406-lazy-aperiodic-exact-speed/harmonic-finitepart-reference.md)): replace independent holding derivative identity §1 by generic §2 above. Prior-high contact bound, upper-killed telescope and strong packet truncations identical. Harmonic child weight at δ=0 is β^0(k+g), multiplicity H simply included alongside ±1; at upper hit δ=1 zero harmonic weight. Bounded ratio for k≥2, variance condition \(\mathrm{Var}(kt+t_1-Z)\le C k²A\) and gap variance from \(\sum d²\beta^{-2d}P\le CA\) independent of sibling law. Analytic continuum finite part uses γ of actual law, not original holding active derivative. No λ factor in unselected harmonic sum prefactor (except D_*).
+* **Actual M/D quantitative transfer** ([actual M/D transfer](../4406-lazy-aperiodic-exact-speed/actual-M-D-transfer.md)): regular central lower and J-sensitive terminal maximum use tilted kernels, bounded-family terminal bounds; tiny cap exponential supermartingale uses exact generic \(\E\sum_{\rm child}\beta^{2\delta}= (1-\lambda)+\lambda\cosh(\ln\beta)>1\), so negative g(w) drift and exp overflow identical. Small Wrel recovery by upper-killed one-root first/second moments, top root retains one descendant always plus rank, unaffected. Conditional weighted tails and stopping anchors use only existing estimates. Strong angular linearization sums each child sin θ(k+g−δ) for δ in {−1,0,1}, multiplicity H bounded, and mean exact ρ; old mark expansion with H accounted Oθ². Normalized centered D removes independent other-root variance by conditional Taylor; winner harmonic linearization \(\theta(kt+t_1-Z)\) exact at linear order, with no restriction on joint distribution of raw/signed marks. Signed M Hessian and harmonic D reference conditional variances use bounded mark ratio, EY=1,EZ=0, no conditional covariance identity. Thus actual M/D formulas same with K,c_*,γ.
+* **Actual absolute trim UI and constant** ([absolute trim](../4406-lazy-aperiodic-exact-speed/absolute-trim.md)): old-frame count recursion uses generic expected obstacle above, Hoeffding bounded M. Uniform opposite-end heat bound, stopped Duhamel martingale, near-parent family increment bounded M and summed variance via Green. Discarded count threshold <1/mbar uses only mean family size mbar. Regular/tiny/recovery central lower, inverse-log UI joint weighted distance all generic; negative geometric tail deterministic. Exact moving-center derivative and weak local centroid \(g(f)=1/(\beta-1)-\beta\beta^{-f}/(\beta-1)-f\) as before. Scaled mean trim K/2 and actual L³ E Q=2K g_*.
+
+## 4. Assemble theorem
+
+At fixed α>2 take \(\theta=\pi/(L+\alpha l)\), \(h(W)=\log_\beta(C_*W/(NL²))\). Actual projection ratios compact, stationary shape yields
+ \(v_N=\ln\rho-ED_\alpha+EM_\alpha-EQ_\alpha,\ \rho=1-\lambda+\lambda\cos\theta\).
+The three absolute actual expansions from the ledger:
+\[
+\begin{aligned}
+ L³ EM_\alpha&=2K[l-\log_\beta l-\log_\beta(4(\alpha-2))]
+       -(2c_*/\ln\beta)\mathcal H+o(1),\\
+ L³ ED_\alpha&=2K[(\alpha-2)l-\log_\beta l-\log_\beta(\alpha-2)-\bar\gamma+\log_\beta C_*]
+       -(2c_*/\ln\beta)\mathcal H+o(1),\\
+ L³ EQ_\alpha&=2K g_*+o(1).
+\end{aligned}
+\]
+Here \(\mathcal H=E[t(\ln(t/A))²]<\infty\) by ratio compactness and Var(t|P)≤CA. Cancellation and \(\ln\rho=-K/L²+2K\alpha l/L³+o(L^{-3})\) prove (G3). All bounds uniformly per fixed law, not as model parameters change. This is a derivative-coefficient exact formula for generalized lazy families, not a claim that those coefficients equal those of a chosen independent holding law.
+
+## Optional verified-by-identical-proof comparison
+
+At fixed β,λ, two generic laws with pointwise ordered ordinary three-variable pgfs \(F_1(u,v,z)\le F_2(u,v,z)\) on [0,1]^3 have ordered full derivative Laplace transforms by monotone recursion in upper-killed harmonic Laplace variables (initial identical and boundary 1). Thus γ averages order inversely, and (G3) gives ordered fine speed constants. Strictness if pgf order strict at derivative inputs follows the same down-ray comparison: after dividing holding term with coefficient EH=1−λ, small-s weighted differences satisfy \(g_n\ge(1-O(nβ^{-n}))(g_{n-1}+g_{n+1})/2\); Green product yields positive phase interval. This optional extension is separate and not needed for (G3). Do not claim finite-N ordering.
+
+Primary literature context as in holding proof, no independent priority claim. Fresh independent cold audit passed for the reset atom, generic microscopic coefficient proof and each dependency replacement; previous held components individually audited. No external peer review or priority claim. 
