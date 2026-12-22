@@ -6,6 +6,12 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**New complete disproofs:** [Crossing-free partition connectivity, both four and five parts](../../Crossing-Free-Partitions/k4-k5-complete-counterexamples-1905/README.md). Explicit 16- and 35-point counterexamples, stable under perturbation, with exact certificates and independent cold audits. Also [sharp all-pair minimum in R³](../../Crossing-Free-Partitions/sharp-immovable-pair-minimum-1846/README.md).
+
+**New full empirical scaling theorem:** [General rank-dependent branching Brownian motion](../../science/computational-time/manuscripts/General-Rank-BBM-Hydrodynamic-Limit-1903/README.md). Resolves the general hydrodynamic-limit question under consistent bounded rank grids; arbitrary killing laws and singular contact handled. Does not claim minimum trajectory convergence or general speed. Independent cold audit passed.
+
+**Further results:** [Harmonic rank potentials and tied endpoint speed](../../science/computational-time/manuscripts/Mercer-harmonic-multiple-crossings-1846/README.md); [quantified finite-order random-completion reductions](../../Random-Completion/finite-order-uniform-local-and-conditional-reduction-1834/README.md).
+
 **New complete negative answers:** [Mercer Conjectures 12 and 14](../../science/computational-time/manuscripts/Mercer-conjectures-12-and-14-counterexamples-1834/README.md). Two explicit continuous densities contradict the respective predicted positive limiting speeds; both proofs independently audited. [Uniform negative-speed strengthening](../../science/computational-time/manuscripts/Mercer-uniform-negative-speed-1843/README.md) bounds both counterexamples above by a fixed negative constant for all sufficiently large populations. [Corrected unified speed theorem](../../science/computational-time/manuscripts/Mercer-repaired-unified-speed-1841/README.md) gives the exact logarithmic slowdown under cumulative dominance, including a weaker logarithmic endpoint condition.
 
 1. [Actual hard-selection N-BBM: exact third-order stationary speed](../../science/computational-time/manuscripts/actual-NBBM-exact-third-order-speed-1752/README.md), conditional on our separately internally audited discrete all-moment theorem.
