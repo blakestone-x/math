@@ -6,6 +6,16 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**Smallest graphic counterexample:** [Fractional-plus-one conjecture, exact minimum 11 labels for every graphic regime](../../Matroid-Intersection/minimum-graphic-counterexample-1925/README.md), including parallel edges. [Binary-matroid strict fractional minimum](../../Matroid-Intersection/minimum-binary-strict-fractional-1922/README.md) additionally extends the 11-label minimum to all binary pairs when the fractional cover number is below two.
+
+**Sharp high-dimensional geometry:** [Consolidated point-count theorem](../../Crossing-Free-Partitions/optimal-point-counts-high-dimensions-1927/README.md), exact high-dimensional minima for k=4/5/6, exact no-singleton minimum for all k≥6 in dimensions≥3, and further unrestricted and balanced optima. No minimum ambient dimension claim.
+
+**Further number theory:** [Squared-log-over-loglog lower bound for subpower prime thresholds](../../Number-Theory/Riasat-binomial-small-prime-konyagin-1927/README.md), log G(k,k^ε)≫_ε(log k)^2/loglog k. The stronger log-squared threshold remains open.
+
+**Branching speed:** [Tip-local and cumulative-KPP universality, plus explicit bulk-driven pushed lower bound](../../science/computational-time/manuscripts/General-Rank-BBM-KPP-Speed-Pushed-Obstruction-1930/README.md). Extends the original hypotheses; includes a counterexample to unrestricted tip universality without contradicting the original theorem. No general pushed exact limit.
+
+**Finite tree completion:** [Explicit degree-deficit criterion](../../Random-Completion/finite-exact-degree-deficit-threshold-1927/README.md), finite exact restricted regime, not full finite conjecture.
+
 **Microscopic free-boundary theorem:** [General rank-dependent branching Brownian motion: continuous support edge and uniform convergence of the lowest particle](../../science/computational-time/manuscripts/General-Rank-BBM-Free-Boundary-Minimum-1919/README.md). Covers all positive zero-atom laws and atom-free exact powers, arbitrary weak initial law, no quantitative hydrodynamic convergence rate. Includes sharp logarithmic deterministic support criterion. General stationary speed is not covered.
 
 **Sharp geometry theorem:** [Exact minimum sizes of isolated general-position crossing-free partitions](../../Crossing-Free-Partitions/sharp-small-dimensional-immovable-minima-1918/README.md): 12/20/30 for four/five/six parts in dimensions 5/7/9. Not a minimum dimension nor arbitrary disconnection result.

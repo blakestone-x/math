@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\title{Small prime factors of binomial coefficients up to a squared-log-over-loglog threshold}
+\author{Blake Stone}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G(k,y)$ be the least integer $n\ge 2k$ for which the least prime divisor of $\binom nk$ exceeds $y$. For each fixed $\varepsilon>0$ we prove
+$\log G(k,k^\varepsilon)\gg_\varepsilon (\log k)^2/\log\log k$.
+The argument combines Legendre's formula at prime powers immediately above $k$ with Konyagin's theorem on near-rational values of smooth functions, using the short-interval approach of van Doorn and Tang for a different Erd\H{o}s problem. It improves the previously established superpolynomial range. The stronger squared-log threshold and the separate pointwise Selfridge conjecture are not resolved.
+\end{abstract}
+\section{Statement and prior work}
+For $2k\le n$ write $P(n,k)$ for the least prime factor of $\binom nk$. Riasat \cite{R}, Section 8.1, asks whether, for each fixed $\varepsilon>0$, $\log G(k,k^\varepsilon)/\log k$ tends to infinity; a stronger sufficient estimate posed there is $\gg_\varepsilon(\log k)^2$. Our preceding proof \cite{prior} yields the polynomial-growth assertion and an accompanying extension gives a superpolynomial range. Konyagin \cite{K} proved the squared-log lower bound on the diagonal threshold $y=k$. Van Doorn and Tang \cite{VDT} used his near-rational-point theorem to prove a squared-log-over-loglog bound for a distinct problem involving prime factors in $(k,2k)$. The following adapts their approach to primes much smaller than $k$ via prime powers.
+\begin{theorem}
+For every fixed integer $j\ge1$, put $M=\lceil k^{1/j}\rceil$. There is an absolute constant $c>0$ such that, for all sufficiently large $k$ (depending on $j$), every integer
+\[
+ 2k\le n\le \exp(c(\log M)^2/\log\log M)
+\]
+has a prime divisor $p\le (10k)^{1/j}$ of $\binom nk$. Consequently for every fixed $\varepsilon>0$,
+\[
+ \log G(k,k^\varepsilon)\gg_\varepsilon\frac{(\log k)^2}{\log\log k}.
+\]
+\end{theorem}
+\section{Near-rational point bound}
+We use Konyagin's Theorem 2 \cite{K}, also given in the formalization accompanying \cite{VDT}, as follows. Suppose $r\ge2$, $N>0$, $W\ge1$, $\delta>0$, $\lambda\ge1$, and $f$ is $C^{r+1}$ on $[0,N]$. Suppose
+\[
+ D/2\le |f^{(r)}(u)|\le D,\qquad |f^{(r+1)}(u)|\le D_1
+\]
+on this interval, with $D,D_1>0$. If $S$ is a set of integer arguments in $[0,N]$ such that $f(u)$ is within $\delta$ of a rational number with denominator at most $W$ for every $u\in S$, then
+\begin{align*}
+ |S|\ll N\bigg[ &(D\lambda^rW^2)^{1/(2r-1)}
+ +\left(\frac{\delta W^2}{D\lambda^r}\right)^{1/(r-1)}\\
+ &+\left(\frac{D_1\lambda W^2}{D}\right)^{1/(2r)}\bigg]+2r\lambda .
+\end{align*}
+The implied constant is absolute. The accompanying Lean statement \texttt{konyagin\_thm} at the pinned revision \cite{formal} has these precise parameters, with a global smoothness condition; a smooth positive denominator extending $M+u$ outside the interval supplies this extension. We invoke the published theorem, not a new formalization.
+\section{Proof}
+Take $\beta=1/10$ and $H=M^{1-\beta}$. We can restrict to $n\ge M^{j+2}$: for smaller $n$, $n\le k^{1+3/j}$ for sufficiently large $k$, and the fixed polynomial-range theorem of \cite{prior} applies. Fix $c=10^{-4}$.
+For a prime $p\in(M,M+H)$, $p^j>k$. Legendre's formula shows that if $p\nmid\binom nk$, then the carry term at $p^j$ is zero, so
+\[
+ \{n/p^j\}\ge k/p^j,\qquad
+ \|n/p^j\|\le1-k/p^j
+ \le1-\left(\frac{M-1}{M+H}\right)^j<4jM^{-\beta}
+\]
+for large $M$. Here $\|x\|$ denotes distance to the nearest integer. Let $\delta=4jM^{-\beta}$ and $f(u)=n/(M+u)^j$.
+If none of the primes in $(M,M+H)$ divides $\binom nk$, the number of integers $u\in(0,H)$ with $\|f(u)\|<\delta$ is $\gg H/\log M$ by the Baker--Harman--Pintz short-interval theorem \cite{BHP}; this follows by tiling the interval with their shorter intervals and using their prime-count lower bound.
+
+Write $(j)_r=j(j+1)\cdots(j+r-1)$ and set
+\[
+ D_r=\frac{n(j)_r}{M^{j+r}}.
+\]
+As $n\ge M^{j+2}$, $D_2\ge j(j+1)$. Let $r\ge3$ be the first order for which $D_r\le M^{-\beta/2}$. Such an order exists and satisfies
+\[
+ r\le r_0=\left\lceil\frac{2c\log M}{\log\log M}\right\rceil.
+\]
+Indeed $\log(j)_{r_0}\le r_0\log(j+r_0)=O_j(\log M)$, while
+$\log n-(j+r_0)\log M\le-c(\log M)^2/\log\log M$. For large $M$, this gives the asserted near-rational threshold. For $u\in[0,H]$ we have
+\[
+ |f^{(r)}(u)|=D_r(1+u/M)^{-j-r}\in[D_r/2,D_r],
+ \quad |f^{(r+1)}(u)|\le D_r(j+r)/M,
+\]
+since $(j+r)M^{-\beta}=o(1)$.
+Choose $\lambda=(M^{-\beta/2}/D_r)^{1/r}\ge1$. By minimality of $r$,
+\[
+ \lambda^r<\frac{M}{j+r-1}\le M,\qquad \lambda\le M^{1/3}.
+\]
+Apply Konyagin's estimate with $W=1$, $N=H$. Its three bracketed terms are
+\[
+ M^{-\beta/(2(2r-1))},\qquad
+ (4jM^{-\beta/2})^{1/(r-1)},\qquad
+ ((j+r)\lambda/M)^{1/(2r)}.
+\]
+For fixed $j$ and large $M$, each is at most $\exp(-\beta\log M/(4r))$: the second uses $4j\le M^{\beta/6}$, and the third uses $(j+r)\lambda/M\le M^{-1/2}$. As $r\le3c\log M/\log\log M$ eventually, this is at most $(\log M)^{-\beta/(12c)}=o(1/\log M)$. The additive term $2r\lambda=O(r_0 M^{1/3})$ is $o(H/\log M)$. This contradicts the required $\gg H/\log M$ near-integer arguments.
+Thus a prime in $(M,M+H)$ divides $\binom nk$; this prime is less than $(10k)^{1/j}$ eventually. For fixed $\varepsilon>0$, choose $j>1/\varepsilon$. Since $(10k)^{1/j}\le k^\varepsilon$ for large $k$ and $\log M\sim\log k/j$, the claimed bound on $G$ follows. \qed
+\section{Scope}
+This extends the explicit polynomial-range question of \cite{R} using a published theorem and a prime-power adaptation. It does not resolve the stronger estimate $\log G\gg_\varepsilon(\log k)^2$ or the pointwise Selfridge conjecture. Priority remains provisional; independent internal reconstruction has passed, but there is no external peer review.
+\begin{thebibliography}{9}
+\bibitem{R} S. Riasat, \emph{On the least prime factor of a binomial coefficient}, arXiv:2612.35241v1 (2026), \S8.1. \url{https://arxiv.org/abs/2612.35241}.
+\bibitem{prior} B. Stone, \emph{Small prime factors of binomial coefficients in every polynomial growth regime}, research manuscript (2026). \url{https://github.com/blakestone-x/math/tree/3deec2862c0c59b961c3c9d40a582581655bf0cf/Number-Theory/Riasat-binomial-least-prime-factor-polynomial-regime-1917}.
+\bibitem{K} S. V. Konyagin, \emph{Estimates of the least prime factor of a binomial coefficient}, Mathematika 46 (1999), 41--55, Theorem 2. \url{https://doi.org/10.1112/S0025579300007555}.
+\bibitem{VDT} W. van Doorn and Q. Tang, \emph{Consecutive integers free of certain prime factors}, arXiv:2606.19863v1 (2026), \S4--6. \url{https://arxiv.org/abs/2606.19863}.
+\bibitem{formal} Companion formalization, \texttt{ErdosProblem451.lean}, pinned revision \texttt{92a033fa}, theorem \texttt{konyagin\_thm}. \url{https://github.com/Woett/ChatGPT-s-note-on-Erdos451/blob/92a033fa99f0a53a3c16257c47e3d9e04dfc3f55/ErdosProblem451.lean}.
+\bibitem{BHP} R. C. Baker, G. Harman and J. Pintz, \emph{The difference between consecutive primes, II}, Proc. London Math. Soc. 83 (2001), 532--562. \url{https://doi.org/10.1112/plms/83.3.532}.
+\end{thebibliography}
+\end{document}
