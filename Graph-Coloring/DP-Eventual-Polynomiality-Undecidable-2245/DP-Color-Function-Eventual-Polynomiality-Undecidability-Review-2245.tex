@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Fix}{\operatorname{Fix}}
+\title{Undecidability of eventual polynomiality of the DP color function}
+\author{Blake Stone\\\small Independent research, internal review draft}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that no algorithm can decide whether the DP color function of a given finite graph is eventually polynomial, or whether it eventually equals the ordinary chromatic polynomial. Neither affirmative property is recursively enumerable, even among connected simple graphs of chromatic number exactly three. We give a many-one reduction from Bridson and Wilton's undecidable finite-quotient problem for finitely presented groups. An elementary group construction produces a distinguished involution surviving in a finite quotient exactly when the input group has a nontrivial finite quotient; in the opposite case all finite actions of the new group are trivial. An explicit triangular presentation complex has a unique short essential cycle representing this involution. A new flat-optimality argument, not requiring permutation stability or a finite fundamental group, forces every large minimizing full DP cover to be a genuine finite action. Its leading holonomy contribution separates odd label sizes from multiples of a finite quotient order, contradicting any eventual polynomial. The construction is entirely effective.
+\end{abstract}
+\section{Introduction}
+For a finite simple graph $G$, the DP color function $P_{\rm DP}(G,q)$ is the minimum number of proper correspondence colorings over all $q$-fold covers. Kaul and Mudrock \cite{KM} asked in Question 7 whether for every graph this function is eventually polynomial. Kaul, Mudrock, Sharma and Ullyot \cite{KMSU} restate the question as Question 2 and prove eventual polynomiality for all bipartite graphs. Earlier companion constructions \cite{period} show that nonpolynomiality can occur, with every integer greater than one possible as a least eventual quasiperiod. The concurrent companion proof of eventual chromatic equality undecidability already introduces the stability-free flat-minimum comparison \cite{equality}. Here we extend the construction to prove that recognizing eventual polynomiality itself is algorithmically impossible.
+
+\begin{theorem}\label{main}
+There is no algorithm that, given a connected finite simple graph $G$ with chromatic number exactly three and every edge in a triangle, decides either of the following properties:
+\begin{enumerate}
+\item $P_{\rm DP}(G,q)$ agrees with a polynomial for all sufficiently large integers $q$.
+\item $P_{\rm DP}(G,q)=P(G,q)$ for all sufficiently large integers $q$, where $P(G,q)$ is the chromatic polynomial.
+\end{enumerate}
+Moreover neither set of affirmative instances is recursively enumerable, even under the stated promise on the graph.
+\end{theorem}
+
+In particular the eventual quasipolynomial examples of \cite{period} are not just isolated counterexamples to universal polynomiality: there cannot be a general recognition algorithm. This theorem does not decide whether every DP color function is eventually quasipolynomial.
+
+\section{An involution encoding the finite-quotient problem}
+Bridson and Wilton \cite[Theorem A]{BW} prove that no algorithm can determine whether a group specified by an arbitrary finite presentation has a nontrivial finite quotient. We use this result as prior art and reduce its decision problem to the graph properties in Theorem \ref{main}.
+
+\begin{lemma}\label{group}
+From any finite presentation of a group $\Gamma$ one can effectively produce a finite presentation of a group $\Delta$ with a designated generator $t$ satisfying $t^2=1$, such that
+\begin{enumerate}
+\item if $\Gamma$ has no nontrivial finite quotient, every homomorphism from $\Delta$ to a finite group is trivial;
+\item if $\Gamma$ has a nontrivial finite quotient, $t$ has a nonidentity image in some finite quotient of $\Delta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $\Gamma=\langle g_1,\ldots,g_d\mid R\rangle$. The trivial empty-generator case may be handled by the same presentation convention (empty product below). Take a base copy $\Gamma_0$ and $d$ further copies $\Gamma_i$, with $g_j^{(i)}$ the corresponding generators in copy $i$. Starting with their free product, add a generator $t$ and two relations
+\[
+ t=\prod_{i=1}^d[g_i^{(0)},g_i^{(i)}],\qquad t^2=1,
+ \qquad [b,a]=bab^{-1}a^{-1}.
+\]
+This gives a finite presentation effectively.
+
+If $\Gamma$ has no nontrivial finite quotient, every copy of it maps trivially under any homomorphism to a finite group. The displayed defining relation then also kills $t$. Since these generators generate $\Delta$, the entire map is trivial.
+
+Now suppose some nontrivial finite quotient $Q$ of $\Gamma$ exists. Choose an index $i$ whose generator has nonidentity image, of order $r\ge2$. Use a disjoint union of sufficiently many copies of the regular permutation action of $Q$. Map the base copy $\Gamma_0$ and all copies $\Gamma_j$ with $j\ne i$ identically to this permutation representation. Let $b$ be the resulting permutation of $g_i^{(0)}$, a union of cycles of length $r$. We will choose the image of copy $\Gamma_i$ to be a conjugate of the same representation, with image $a$ of $g_i^{(i)}$ such that $[b,a]$ is a nontrivial involution.
+
+If $r\ge3$, take two distinct $b$-cycles and a transposition $\tau$ swapping one selected point of each. Put $\tau_j=b^j\tau b^{-j}$ (indices modulo $r$); these $r$ transpositions have disjoint supports. Set $a=\tau b\tau$. Then $a=\tau_0\tau_1 b$ and
+\[
+ [b,a]=b a b^{-1}a^{-1}
+      =(\tau_1\tau_2)b\, b^{-1}(\tau_1\tau_0)
+      =\tau_2\tau_0 .
+\]
+It is a nonidentity involution, because $\tau_2$ and $\tau_0$ are distinct disjoint transpositions.
+
+If $r=2$, use enough copies that there are at least four $b$-transpositions. On their eight points relabel so $b=(1\,2)(3\,4)(5\,6)(7\,8)$. Set $a=(2\,3)(4\,5)(6\,7)(8\,1)$ on these eight points and equal to $b$ elsewhere. This has the same cycle type as $b$, so is a conjugate of it. On the eight points $ba$ consists of two four-cycles, hence $[b,a]=(ba)^2$ is a nonidentity involution, and it is identity elsewhere.
+
+Conjugate the entire representation of copy $\Gamma_i$ by a permutation carrying $b$ to $a$. All factors in the defining product for $t$ except $i$ now give identity, and the $i$th gives the desired involution. Assign $t$ this image. Both new relators are satisfied, so we have a homomorphism from $\Delta$ into a finite symmetric group with $t$ nonidentity. Its image is a finite quotient of $\Delta$, proving the lemma.
+\end{proof}
+A useful consequence is that in the second case there exists a finite \emph{action} of $\Delta$ with $t$ fixed-point-free: take the regular action of the finite image group from the proof. The intermediate permutation representation need not itself have $t$ fixed-point-free.
+
+\section{Effective triangular presentation complexes}
+We now construct a connected finite triangular complex $X$ whose fundamental group is the presented group $\Delta$ and whose graph controls short essential cycles. This extends the collar construction of \cite{period}; no group decision problem is required during construction.
+
+\begin{lemma}\label{complex}
+From any finite group presentation containing a designated generator $t$ and relation $t^2=1$ one can effectively construct a connected finite triangular complex $X$ with the following properties. Its graph $G$ is simple and of chromatic number exactly three, with every edge in a triangle; all graph triangles are precisely the triangular faces of $X$. Its fundamental group is the presented group. Every noncontractible graph loop has length at least six. Every noncontractible simple graph cycle of length at most seven represents a conjugate of $t$ or $t^{-1}$. If $t\ne1$ in the presented group, the unique noncontractible simple cycle of length six is the induced generator cycle for $t$.
+\end{lemma}
+\begin{proof}
+Begin with a bouquet of subdivided generator loops with a common base vertex: give the loop for $t$ exactly six unit edges, and give every other generator loop exactly eight unit edges. All internal vertices are private to their generator loops. This skeleton $S$ is simple and bipartite, since all loop lengths are even.
+
+Before attaching disks, adjoin the redundant relator $zz^{-1}$ for each generator $z$, retaining its boundary walk without free reduction. This does not change the group and ensures that every skeleton edge occurs in an attaching boundary. For each nonempty relator word, its boundary walk in $S$ is an oriented concatenation of subdivided generator loops or their reversals, of length $L\ge6$. It may revisit vertices and traverse edges repeatedly, but consecutive boundary vertices are distinct because each skeleton edge is nonloop. Empty relators can be omitted. Attach a disk by this boundary walk. We specify the triangulation before attachment as follows. Index the abstract boundary positions cyclically by $i\pmod L$, writing $v_{0,i}$ for their skeleton images. Insert $H=10$ private inner rings, each a cycle of length $L$, with distinct vertices $v_{j,i}$ for $1\le j\le H$. Join consecutive ring vertices and join $v_{j-1,i}$ to $v_{j,i}$ (radial edges). In each quadrilateral between consecutive angular indices and adjacent levels, place a distinct private center joined to all four corners. Finally place a private apex adjacent to every innermost ring vertex. The annular squares and cap are thereby triangulated. Every disk copy, center, ring and apex is separately labelled, even if two relators have equal boundary walks.
+
+The resulting finite triangular cell complex is precisely the presentation complex with edge subdivisions and the attached disks triangulated; its fundamental group is the presented group by the standard presentation construction (or van Kampen's theorem \cite{Hatcher}). This remains true with repeated boundary occurrences: they describe the attaching map, not identifications of private interior vertices.
+
+Its graph is simple. In the annular layer touching level zero the boundary corner pairs correspond to distinct adjacent skeleton vertices. All other corners are distinct private vertices. Every radial edge to a level-one vertex has precisely its designated boundary occurrence as endpoint, so repeated skeleton boundary occurrences do not duplicate private edges. Skeleton boundary edges are retained only once globally. The graph has no loop or parallel edge. Every skeleton edge is incident to a triangular face by the redundant relators, and every private edge is also incident to a face.
+
+All graph triangles are faces. The skeleton and all grids with centers and apices removed are bipartite: because the boundary walk follows the skeleton's bipartite coloring, extending its alternating colors by radial level parity is consistent even at repeated boundary occurrences. Centers and apices form an independent vertex set. A triangle containing a square center must join two adjacent corners of its square. Opposite corners on different levels are not adjacent: if one is a boundary vertex, the radial edge incident to the private opposite ring vertex is attached to the other, distinct boundary corner; at positive levels only matched indices are radial neighbors. There are no other diagonal edges. Thus every center triangle is one of its four triangular faces. An apex triangle joins consecutive innermost ring vertices, also a face. Distinct faces do not yield the same triangle, since all centers/apices are private and their respective corner edges are distinct. Giving the grid vertices their two bipartite colors and the centers/apices a third color proves three-colorability. The relator $t^2$ ensures faces and hence triangles exist, so $\chi(G)=3$.
+
+We verify short-loop control carefully. The graph with apices removed has a projection to the metric skeleton that sends $v_{j,i}$ to the boundary occurrence's image $v_{0,i}$, each square center to the midpoint of the corresponding boundary edge, and each skeleton vertex to itself. Angular ring edges project to unit boundary edges, radial edges to points, and center edges to half-edges. Hence this projection does not increase length on edge paths. Moreover it is obtained by the deformation retraction of the union of the annular collars onto the skeleton: each collar is the mapping cylinder of its boundary walk, even when that walk repeats vertices, and the collar retractions fix the skeleton. In particular a closed graph path avoiding the apices projects to a homotopic skeleton path.
+
+A noncontractible path meeting an apex must also meet the skeleton, since otherwise it is confined to the private open disk of one relator and contracts. Within a disk, the radial coordinate equal to $j$ on ring $j$, $j-1/2$ on centers between levels $j-1$ and $j$, and $H+1$ at the apex changes by at most one across each edge. It is zero at every boundary occurrence. Such a path therefore has length at least $H+1=11$. Consequently every noncontractible path of length at most seven avoids the apices.
+
+A noncontractible skeleton loop, after reduction and ignoring conjugating paths, represents a nonempty cyclically reduced word in the generator loops. This follows because away from the common base vertex, each skeleton loop is a path of degree-two internal vertices; a nonbacktracking closed path must traverse whole generator loops. A metric path projected through half-edge positions has the same reduced-cycle description after cancellation of backtracking and rotation of its cyclic starting point. Thus the length of its reduced loop is a sum of whole generator lengths, hence at least six. If the length is at most seven, it is a single traversal of the $t$ loop, in either orientation. This proves the systole and short-class assertions after projection.
+
+Finally, if a noncontractible cycle has length six, its projection has length exactly six: otherwise it would reduce to an essential skeleton path shorter than six. Equality of lengths rules out radial and center edges, which strictly lose length; apices were excluded. The remaining unit-projecting graph edges lie in the skeleton or in disjoint individual rings. A full private ring bounds the inside disk and is contractible; any closed path restricted to a ring is null in $X$. Hence the length-six essential cycle lies in the skeleton and must be its unique $t$ loop. That loop is simple and induced: its skeleton vertices are private except the common base, and no added edge joins two nonconsecutive skeleton vertices. If $t$ is nontrivial it is essential by the fundamental-group presentation. This completes the proof.
+\end{proof}
+
+\section{Eventual flat minimality without group stability}
+Here is the key extension of the earlier finite-group flat repair theorem. It applies without assuming a finite fundamental group, permutation stability or an algorithm for its word problem.
+
+\begin{lemma}\label{flat}
+Let $X$ be a connected finite triangular complex with simple one-skeleton $G$, all graph triangles exactly its triangular faces, and with every noncontractible graph loop of length at least five. Then for all sufficiently large $q$, every minimizing full $q$-fold DP cover of $G$ has trivial holonomy around every triangular face.
+\end{lemma}
+\begin{proof}
+Write $n=|V(G)|$ and $e=|E(G)|$. Every partial cover can be completed to a full one, by extending each cross-edge matching between equal-sized fibers to a bijection. Adding conflicts never increases the number of proper colorings, so the minimum may be taken over full covers.
+
+Fix a spanning tree and relabel each vertex fiber to make every tree-edge permutation the identity. The other edges specify a homomorphism $\varphi:F\to S_q$, where $F$ is the free group on cotree edge generators; fix a consistent right-action convention for path products. The oriented facial triangle words $r_j$ present the fundamental group as
+\[
+ F/\langle\!\langle r_j\rangle\!\rangle=\pi_1(X).
+\]
+Call a cover flat when $\varphi(r_j)=1$ for every $j$. Equivalently its permutation representation factors through $\pi_1(X)$. Let $H_0$ be the trivial flat cover (all permutations identity), and for a full cover $H$ define
+\[
+ D=\sum_j d(\varphi(r_j),1),\qquad
+ d(\sigma,\tau)=|\{i:i\cdot\sigma\ne i\cdot\tau\}|.
+\]
+The unnormalized Hamming distance is bi-invariant. Every fixed word in the normal closure of the $r_j$ has defect from identity at most a constant times $D$: choose one finite expression as a product of conjugate relators and inverses, then apply the triangle inequality and conjugation invariance. The constant is independent of $q$ and $H$. No decision procedure for finding those expressions is needed for this existence assertion.
+
+For an edge subset $A\subseteq E(G)$ let $c(A)$ be the number of components of the spanning subgraph $(V,A)$, and $N_H(A)$ the number of label assignments satisfying all matching equations along edges of $A$. Inclusion--exclusion (see also \cite[Lemma 7]{KMSU}) gives
+\begin{equation}\label{ie}
+ P_{\rm DP}(G,H)=\sum_{A\subseteq E(G)}(-1)^{|A|}N_H(A).
+\end{equation}
+Given one root label of a component, its spanning tree determines the others. The assignment satisfies all edges exactly when its root label is fixed under the permutations of its finitely many fundamental closed walks. Thus $N_H(A)\le q^{c(A)}$; the equality holds for every forest and for the trivial cover $H_0$.
+
+For any connected component $W$ of $(V,A)$ consider its closed-walk subgroup image in $\pi_1(X)$ based via a path to the reference point, defined up to conjugacy. If that image is trivial, each of the finitely many chosen fundamental cycle words lies in the facial relators' normal closure after basing. The preceding Hamming bound and union bound therefore show that its number of satisfying root labels differs from $q$ by at most $C_WD$, with $C_W$ depending on this fixed component. If every component's image is trivial, telescoping products gives
+\[
+ |N_H(A)-N_{H_0}(A)|\le C_A D\,q^{c(A)-1}
+\]
+with a constant independent of $H,q$. There are finitely many $A$, so their constants are uniformly bounded.
+
+A cyclic edge subset of rank $n-c(A)=2$ is in a simple graph exactly the edges of one triangle with all other vertices isolated. Its holonomy defect $d_T$ causes a difference $(q-d_T)q^{n-3}-q^{n-2}=-d_Tq^{n-3}$ in the anticoloring counts. Its sign in \eqref{ie} is negative, so its contribution to $P_{\rm DP}(G,H)-P_{\rm DP}(G,H_0)$ is $+d_Tq^{n-3}$. All triangles are exactly the facial ones, so their contributions sum to $Dq^{n-3}$. Forest contributions are unchanged. Every other cyclic edge subset whose components have trivial image has rank at least three and total error bounded by a constant times $Dq^{n-4}$.
+
+If some component has nontrivial subgroup image, it contains a noncontractible simple cycle: closed graph walks are generated by simple cycles up to concatenation, conjugation and backtracking, so if all simple cycles are null then every closed walk is null. Such an essential cycle has at least five vertices by hypothesis. Hence $A$ has rank at least four, and even the crude difference bound $q^{c(A)}\le q^{n-4}$ suffices. Summing over all edge subsets of these types gives
+\[
+ P_{\rm DP}(G,H)-P_{\rm DP}(G,H_0)
+ \ge Dq^{n-3}-K Dq^{n-4}-K' q^{n-4}
+\]
+for constants $K,K'$ depending only on the fixed complex. If $D\ge1$, this is strictly positive for $q>K+K'$. Every nonflat full cover is then beaten by the trivial cover, proving the lemma.
+\end{proof}
+
+Observe that the preceding lemma proves only eventual flat optimality; it does not assert that the trivial flat action minimizes among all flat actions. That distinction is essential below.
+
+\section{The short involution cycle forces nonpolynomiality}
+Fix the triangular complex constructed in Lemma \ref{complex} for a group $\Delta$ with $t^2=1$. From now on suppose $t$ survives in some finite quotient. Thus $t\ne1$ in $\Delta$, and the unique essential six-cycle is the generator cycle for $t$.
+
+For an edge subset $A$ and each connected component $W$ of $(V,A)$, denote its based closed-walk subgroup image in $\Delta$ by $\Delta_W$ (well-defined up to conjugacy). If a flat cover corresponds to an action $\rho$ on $q$ labels, its anticoloring count is
+\begin{equation}\label{fixprod}
+ N_\rho(A)=\prod_W|\{i:i\cdot\rho(g)=i\text{ for every }g\in\Delta_W\}|.
+\end{equation}
+This follows from propagating a root label along a component spanning tree and checking all fundamental cycle transports. A trivial subgroup contributes $q$. Define the polynomial
+\[
+ B(q)=\sum_{\substack{A\subseteq E(G):\\
+                      \Delta_W=1\ \text{for all }W}}(-1)^{|A|}q^{c(A)}.
+\]
+This is a well-defined integer-coefficient polynomial for the fixed group and graph; it is not necessary that its coefficients be computable from the presentation. Terms here use actual triviality in $\Delta$, not triviality in a particular finite action.
+
+\begin{proposition}\label{asym}
+Uniformly over all finite actions $\rho$ of $\Delta$ on $q$ labels, writing $F_\rho=|\Fix\rho(t)|$, there is a constant $K$ depending only on the graph such that
+\[
+ \left|P_{\rm DP}(G,\rho)-B(q)-F_\rho q^{n-6}\right|
+ \le K(F_\rho+1)q^{n-7}.
+\]
+\end{proposition}
+\begin{proof}
+The terms of \eqref{ie} whose every component image is trivial agree exactly with $B(q)$ by \eqref{fixprod}. For a remaining term, some component contains an essential simple cycle, so its rank is at least five. At rank five the component has exactly six vertices and contains the unique essential six-cycle. That cycle is induced, so no extra edges can appear in the component, and no other component can contribute rank. The edge subset is therefore exactly the $t$ cycle and isolated vertices. It has even sign and contributes $F_\rho q^{n-6}$.
+
+For any remaining nontrivial term of rank six, an essential simple cycle in a nontrivial component has at most seven vertices, since the component rank is at most six. Lemma \ref{complex} identifies its holonomy as conjugate to $t$ or $t^{-1}$. The component fixed-label count in \eqref{fixprod} is consequently at most $F_\rho$, because it is fixed by that element and conjugation and inversion preserve the number of fixed labels. With $c(A)=n-6$, the term has magnitude at most $F_\rho q^{n-7}$. For all other terms rank is at least seven, so the crude bound $q^{c(A)}\le q^{n-7}$ suffices. Summing over the finite collection of subsets gives the claimed estimate (for example $K=2^{|E(G)|}$ works).
+\end{proof}
+
+Since $t^2=1$, in every finite action the permutation $\rho(t)$ consists of fixed points and transpositions. In particular $F_\rho\equiv q\pmod2$, so $F_\rho\ge1$ for odd $q$. Lemma \ref{flat} and Proposition \ref{asym} imply, for all sufficiently large odd $q$,
+\[
+ P_{\rm DP}(G,q)-B(q)
+ \ge q^{n-6}\min_{F\ge1}\left[F-\frac{K(F+1)}q\right]
+ \ge \tfrac12 q^{n-6}
+\]
+as soon as $q\ge4K$. The coefficient inside the minimum is increasing in $F$ for these $q$. At arbitrary large $q$, its analogous minimum over $F\ge0$ is at least $-K/q$, yielding the lower bound $-Kq^{n-7}$.
+
+By hypothesis there exists a finite quotient $Q'$ of $\Delta$ with $t$ nonidentity. Write $h=|Q'|$; its regular action, repeated on disjoint orbits, gives a flat cover on every $q$ divisible by $h$ and has $F_\rho=0$. Proposition \ref{asym} then gives an upper bound $B(q)+Kq^{n-7}$ on the minimum. Combining with the previous lower bound, for large multiples of $h$ we have
+\[
+ |P_{\rm DP}(G,q)-B(q)|\le Kq^{n-7}.
+\]
+If $P_{\rm DP}(G,q)$ agreed eventually with a polynomial $p(q)$, then the polynomial $p(q)-B(q)$ would have degree at most $n-7$, because its magnitude has that growth bound along an unbounded arithmetic progression. (Here $n>7$ in the explicit construction.) But along all sufficiently large odd integers it is at least $\tfrac12 q^{n-6}$, impossible. Thus eventual polynomiality fails. Notice that this argument needs neither a complete quasipolynomial formula nor a free action of the entire infinite group.
+
+\section{The reduction and the non-enumerability assertion}
+Given an arbitrary finite presentation of $\Gamma$, construct the presentation of $\Delta$ in Lemma \ref{group} and its graph $G$ in Lemma \ref{complex}. These steps are explicit finite symbolic operations and do not invoke any group word or finite-quotient oracle. The graph is connected, simple and has chromatic number exactly three.
+
+If $\Gamma$ has no nontrivial finite quotient, every finite representation of $\Delta$ is trivial by Lemma \ref{group}. By Lemma \ref{flat}, for sufficiently large $q$ every minimizing full cover is a flat cover, hence has trivial representation in spanning-tree gauge. All its edge matchings are therefore identity in that gauge. Its proper colorings are exactly ordinary proper $q$-colorings of $G$, so $P_{\rm DP}(G,q)=P(G,q)$ eventually.
+
+If $\Gamma$ does have a nontrivial finite quotient, the image of $t$ survives in a finite quotient of $\Delta$. The preceding section then proves that the DP color function is not eventually any polynomial, and in particular cannot eventually equal the chromatic polynomial. Thus both graph-property answers are affirmative if and only if the input group has no nontrivial finite quotient.
+
+The undecidability assertion now follows directly from Bridson and Wilton's theorem. For non-enumerability, finite quotient existence for a finitely presented group is recursively enumerable: enumerate finite multiplication tables satisfying the group axioms, and tuples of candidate generator images, and test all relators and nontriviality of the generated image. This procedure halts affirmatively whenever a nontrivial finite quotient exists. Since the property is undecidable, its complement cannot also be recursively enumerable. If either affirmative graph property in Theorem \ref{main} were recursively enumerable even on the promised graph class, the explicit reduction would make absence of a nontrivial finite quotient recursively enumerable, a contradiction. This proves the full theorem.
+
+\section{Scope and prior work}
+The finite-quotient undecidability theorem is due to Bridson and Wilton \cite{BW}. Standard group presentations, permutation actions, inclusion--exclusion and chromatic polynomial facts are not claimed novel. The new steps are an explicit involution survival construction, effective short-cycle triangular realization, and stable-independent flat-minimum estimate that yield the reduction to DP eventual properties. A targeted literature search on December 22, 2026 for algorithmic recognition, undecidability, eventual polynomiality and eventual equality of DP and chromatic polynomials found the cited DP problems but no matching undecidability theorem. Priority remains provisional pending academic review. The positive bipartite theorem is unaffected since our graphs have triangles. No conclusion is asserted on recognizing eventual quasipolynomiality itself, nor on a uniform threshold for arbitrary graphs.
+\begin{thebibliography}{9}
+\bibitem{KM} H. Kaul and J. A. Mudrock,
+\emph{On the chromatic polynomial and counting DP-colorings},
+Advances in Applied Mathematics 123 (2021), 102131,
+arXiv:1904.07697, Question 7.
+\bibitem{KMSU} H. Kaul, J. A. Mudrock, G. Sharma and A. Ullyot,
+\emph{The DP color function of bipartite graphs},
+arXiv:2608.02335 (2026), Question 2.
+\bibitem{BW} M. R. Bridson and H. Wilton,
+\emph{The triviality problem for profinite completions},
+Inventiones Mathematicae 202 (2015), 839--874,
+doi:10.1007/s00222-015-0578-8, arXiv:1401.2273, Theorem A.
+\bibitem{Hatcher} A. Hatcher, \emph{Algebraic Topology},
+Cambridge University Press (2002).
+\bibitem{equality} B. Stone, \emph{Undecidability of eventual equality between DP color functions and chromatic polynomials}, companion manuscript, December 22, 2026.
+\bibitem{period} B. Stone, \emph{Every positive integer is an eventual quasiperiod of a DP color function}, companion internal manuscript, December 22, 2026.
+\end{thebibliography}
+\end{document}
+
