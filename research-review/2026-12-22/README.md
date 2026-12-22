@@ -6,6 +6,12 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**Microscopic free-boundary theorem:** [General rank-dependent branching Brownian motion: continuous support edge and uniform convergence of the lowest particle](../../science/computational-time/manuscripts/General-Rank-BBM-Free-Boundary-Minimum-1919/README.md). Covers all positive zero-atom laws and atom-free exact powers, arbitrary weak initial law, no quantitative hydrodynamic convergence rate. Includes sharp logarithmic deterministic support criterion. General stationary speed is not covered.
+
+**Sharp geometry theorem:** [Exact minimum sizes of isolated general-position crossing-free partitions](../../Crossing-Free-Partitions/sharp-small-dimensional-immovable-minima-1918/README.md): 12/20/30 for four/five/six parts in dimensions 5/7/9. Not a minimum dimension nor arbitrary disconnection result.
+
+**Quantitative number theory:** [Superpolynomial range and explicit subpower rate for Riasat's question](../../Number-Theory/Riasat-binomial-least-prime-factor-quantified-extension-1918/README.md), F_A(k)≤exp(C_A log k/loglog k) and log G(k,k^ε)≫ log k loglog k. The full Selfridge and stronger log-squared threshold questions remain open.
+
 **Longstanding conjecture refuted:** [Fractional matroid color gap greater than one, even for simple graphic matroids](../../Matroid-Intersection/fractional-plus-one-counterexample-1915/README.md), an 11-element counterexample to Aharoni–Berger–Ziv (2012) Conjectures 3.2 and 3.12 and the 2026 restatement Conjecture 1.16; exact fraction 11/6, integral 3. The ordinary integer version is not refuted.
 
 **Full number-theory answer:** [Riasat's polynomial-regime least-prime-factor question](../../Number-Theory/Riasat-binomial-least-prime-factor-polynomial-regime-1917/README.md); uniform subpower least prime divisor, and many distinct prime divisors of each fixed power scale. The separate Selfridge pointwise conjecture remains open.

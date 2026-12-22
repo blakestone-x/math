@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\title{Least prime factors of binomial coefficients:\\quantified polynomial and superpolynomial growth bounds}
+\author{Blake Stone}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $p(n,k)$ be the least prime divisor of $\binom nk$. We prove that, for every fixed $A>1$, the maximum of $p(n,k)$ over $2k\le n\le k^A$ is at most $\exp(C_A\log k/\log\log k)$ for all large $k$. This answers the question posed in Section 8.1 of Riasat's recent paper. More strongly, for every fixed $\varepsilon>0$, the first $n\ge2k$ with least prime divisor exceeding $k^\varepsilon$ satisfies $\log n\gg_\varepsilon \log k\log\log k$. The proof uses a carry at a prime power, reciprocal-monomial exponential sums with slowly growing differentiation order, and an explicit Vaughan decomposition. All estimates are unconditional.
+\end{abstract}
+
+\section{Statements}
+For $A>1$ and $y\ge2$, Riasat \cite[\S2.2]{riasat} defines
+\[
+F_A(k)=\max_{2k\le n\le k^A}p(n,k),\qquad
+G(k,y)=\min\{n\ge2k:p(n,k)>y\}.
+\]
+The latter is finite: a sufficiently large common multiple of sufficiently high powers of all primes $p\le y$, minus one, has no carry at any relevant digit in subtracting $k$ from it, provided each prime power exceeds $k$. Riasat asks whether $F_A(k)=k^{o(1)}$ for every fixed $A>1$, equivalently $\log G(k,k^\varepsilon)/\log k\to\infty$ for every fixed $\varepsilon>0$ \cite[\S8.1]{riasat}.
+
+\begin{theorem}\label{thm}
+For every fixed $A>1$, there is $C_A>0$ such that
+\[
+ F_A(k)\le \exp\left(C_A\frac{\log k}{\log\log k}\right)
+\]
+for all sufficiently large $k$.
+\end{theorem}
+\begin{theorem}\label{super}
+For every fixed integer $j\ge1$, put $X=k^{1/j}$. For all sufficiently large $k$ and every integer
+\[
+2k\le n\le k\exp\left(10^{-3}\log X\log\log X\right),
+\]
+there exists a prime divisor $p$ of $\binom nk$ with
+\[
+ (10k/9)^{1/j}\le p\le(10k)^{1/j}.
+\]
+Consequently, for each $\varepsilon>0$ there is $c_\varepsilon>0$ with
+$\log G(k,k^\varepsilon)\ge c_\varepsilon\log k\log\log k$ for all sufficiently large $k$.
+\end{theorem}
+
+The first theorem quantifies the requested subpower upper bound; the second quantifies the equivalent growth condition beyond all fixed polynomial ranges. Neither settles the stronger suggested order $(\log k)^2$ for $\log G$, or the separate Selfridge pointwise conjecture discussed in \cite{riasat}.
+
+\section{An exponential sum estimate with growing order}
+Write $e(t)=\exp(2\pi i t)$.
+\begin{lemma}\label{deriv}
+Fix $\delta>0$. Uniformly for integers $1\le j\le\log\log L$, real $C\ne0$ with
+\[
+L^\delta\le F=|C|L^{-j}\le L^{(1/10)\log\log L},
+\]
+and intervals $I\subseteq[L,2L]$, we have, for all sufficiently large $L$,
+\[
+\left|\sum_{t\in I\cap\mathbb Z}e(Ct^{-j})\right|
+ \ll_{\delta} L\exp[-c_\delta(\log L)^{9/10}]
+\]
+for some $c_\delta>0$.
+\end{lemma}
+\begin{proof}
+Set $H=\floor{L^{1/4}}$. After $r$ forward differences with shifts $1\le h_i\le H$, write
+\[
+ g_r(t)=\Delta_{h_r}\cdots\Delta_{h_1}(Ct^{-j}),\qquad
+ F_r=F\prod_{i=1}^r(h_i/L).
+\]
+The correlation intervals remain intervals, with all arguments in $[L,2L]$. The iterated integral formula gives
+\[
+ |g_r''(t)|=|C|(j)_{r+2}
+ \int_{[0,h_1]\times\cdots\times[0,h_r]}
+       (t+u_1+\cdots+u_r)^{-j-r-2}\,du,
+\]
+with constant sign and monotone magnitude. Here $(j)_s=j(j+1)\cdots(j+s-1)$. In particular
+\begin{equation}\label{curv}
+ (j)_{r+2}2^{-j-r-2}F_r L^{-2}
+ \le |g_r''(t)|\le (j)_{r+2}F_rL^{-2}.
+\end{equation}
+Stop differencing each branch when $F_r\le L^{3/2}$. Otherwise
+$L^{1/2}<F_{r+1}\le F_r L^{-3/4}$. Thus every branch stops after at most
+\[
+ R=\left\lceil \tfrac{2}{15}\log\log L\right\rceil+1
+\]
+levels, with $L^{\delta_0}\le F_r\le L^{3/2}$ at termination, where $\delta_0=\min(\delta,1/2)>0$. Throughout, $j+r=O(\log\log L)$, so all factorial and power-of-two factors in \eqref{curv} are $L^{o(1)}$ uniformly: their logarithms are $O(\log\log L\log\log\log L)$.
+
+For a terminal interval, divide into at most $j+r+4$ pieces on which $|g_r''|$ varies by at most a factor two, using monotonicity and its total ratio in \eqref{curv}. Apply the second derivative estimate with fixed comparison ratio two \cite{GK}. Writing $\lambda_{\min}$ and $\lambda_{\max}$ for the extreme bounds in \eqref{curv}, summing the piece estimates gives a normalized bound
+\[
+ L^{-1}\left|\sum e(g_r(t))\right|
+ \ll \sqrt{\lambda_{\max}}+
+ \frac{j+r+4}{L\sqrt{\lambda_{\min}}}.
+\]
+Endpoint terms in the piece lengths are harmless. For all large $L$ this is at most $L^{-c_0}$ with $c_0=\min(1/8,\delta_0/4)>0$. Empty or short intervals satisfy the same bound.
+
+The standard van der Corput differencing inequality on a sequence supported on $O(L)$ integers \cite{GK}, after division by $L$, gives at an internal node a bound
+\[
+ C_0\left(L^{-1/4}+\frac1H\sum_{h=1}^H
+       L^{-1}\left|\sum e(\Delta_h g_r(t))\right|\right)^{1/2},
+\]
+where the inner interval is the intersection with its translate and $C_0$ is absolute. By backward induction any node of remaining depth at most $d$ has normalized bound $B_0L^{-c_0/2^d}$, choosing a fixed $B_0\ge1$ with $C_0\sqrt{1+B_0}\le B_0$. This accommodates different stopping depths. Since
+\[
+ 2^R\le 4(\log L)^{(2/15)\log 2}
+ \quad\text{and}\quad (2/15)\log2<1/10,
+\]
+the root bound is at most $B_0\exp[-(c_0/4)(\log L)^{9/10}]$. This proves the claimed uniform estimate.
+\end{proof}
+
+\section{Primes in reciprocal-monomial phase intervals}
+\begin{lemma}\label{prime}
+Fix $\delta>0$ and a nonzero integer $h$. Suppose $X\to\infty$, $1\le j\le \tfrac14\log\log X$, and
+\[
+ X^\delta\le ZX^{-j}\le X^{10^{-3}\log\log X}.
+\]
+Uniformly for subintervals $J\subseteq[X,2X]$,
+\[
+ \sum_{p\in J}\log p\,e(hZp^{-j})
+ \ll_\delta X(\log X)^{C_1}\exp[-c_\delta(\log X)^{9/10}]
+\]
+for fixed $C_1$ and all sufficiently large $X$ (the threshold may depend on $h$).
+\end{lemma}
+\begin{proof}
+Put $U=V=\floor{X^{1/10}}$. With $\mu$ the M\"obius function and $\Lambda$ the von Mangoldt function, Dirichlet convolution gives the exact Vaughan identity
+\[
+\Lambda=\mu_{\le U}*\log+\Lambda_{\le V}
+-\mu_{\le U}*1*\Lambda_{\le V}
++(\mu_{>U}*1)*\Lambda_{>V}.
+\]
+This follows by splitting $\mu*\log$ and using $\log=1*\Lambda$, $\mu*1=\delta_1$. The term $\Lambda_{\le V}$ vanishes on $J$.
+
+Write $Y=|hZ|X^{-j}$. For large $X$ it lies between $X^{\delta/2}$ and $X^{.002\log\log X}$. All the relevant inner dyadic lengths $K$ below satisfy $cX^{1/10}\le K\le CX$, for fixed positive constants. In particular $\log X\le11\log K$ and $\log\log X\le2\log\log K$ for all sufficiently large $X$, so $j\le\log\log K$. The phase amplitudes below, even after multiplication by $\exp(O(j+\log j))=X^{o(1)}$, satisfy the upper requirement in Lemma~\ref{deriv} with room to spare; the lower requirements are positive fixed powers of $K$.
+
+\paragraph{Type I.}
+The outer variable $m$ is at most $UV\le X^{1/5}$, with coefficients at most $\tau(m)\log X$ in magnitude, where $\tau$ is the divisor-counting function. The inner variable $\ell$ lies in an interval at scale $L\asymp X/m$, divided into a bounded number of dyadic pieces. Its phase is $hZm^{-j}\ell^{-j}$; amplitude at scale $L$ is $Y(X/(mL))^j$, where $X/2\le mL\le2X$. Hence it differs from $Y$ by factors $\exp(O(j))=X^{o(1)}$. Lemma~\ref{deriv} applies and gives normalized saving $\exp[-c(\log X)^{9/10}]$ uniformly over subintervals. Partial summation removes the logarithm on the inner variable when present. Since
+\[
+ \sum_{m\le M}\frac{\tau(m)}m
+ =\sum_{ab\le M}\frac1{ab}\le(1+\log M)^2,
+\]
+the Type I total is bounded by $X$ times the saving times a fixed power of $\log X$.
+
+\paragraph{Type II.}
+Here the outer coefficients $a_m=(\mu_{>U}*1)(m)$ are supported on $m>U$ and satisfy $|a_m|\le\tau(m)$; $b_\ell=\Lambda_{>V}(\ell)$ are supported on $\ell>V$ and satisfy $|b_\ell|\le\log X$. Partition into dyadic ranges $m\asymp M,\ell\asymp L$, with $ML\asymp X$ and both at least $cX^{1/10}$. Cauchy--Schwarz over $m$ bounds the squared bilinear sum by
+\begin{equation}\label{cs}
+ \Big(\sum_{m\asymp M}|a_m|^2\Big)
+ \sum_{\ell_1,\ell_2\asymp L}
+ |b_{\ell_1}b_{\ell_2}|
+ \left|\sum_{m\in I(\ell_1,\ell_2)}
+ e\big(hZ(\ell_1^{-j}-\ell_2^{-j})m^{-j}\big)\right|.
+\end{equation}
+The interval $I$ is the intersection of the dyadic $m$ range and the two product restrictions $m\ell_i\in J$, hence is contiguous.
+
+Fix $d=\min(\delta/4,1/20)$. Near pairs with $|\ell_1-\ell_2|\le LX^{-d}$ number at most $O(L^2X^{-d}+L)=O(L^2X^{-d})$, and have inner bound $O(M)$. For far pairs write $\Delta=|\ell_1-\ell_2|$. The mean value theorem gives
+\[
+ j2^{-j-1}(\Delta/L)L^{-j}
+ \le|\ell_1^{-j}-\ell_2^{-j}|
+ \le j(\Delta/L)L^{-j}.
+\]
+Thus the inner phase amplitude at scale $M$ differs from $Y\Delta/L$ by factors $\exp(O(j+\log j))$ (since $ML$ is between fixed multiples of $X$). It is at least $X^{\delta/2-d-o(1)}$, and at most $X^{.002\log\log X+o(1)}$. On converting to scale $M$, these meet Lemma~\ref{deriv}'s hypotheses. The far inner bound is therefore $O(M\exp[-c(\log X)^{9/10}])$.
+
+We record the elementary average divisor estimate
+\[
+\sum_{m\le M}\tau(m)^2
+ =\sum_{a,b\le M}\left\lfloor \frac{M}{\operatorname{lcm}(a,b)}\right\rfloor
+ \le M\sum_{g,u,v\le M}\frac1{guv}
+ \le M(1+\log M)^3.
+\]
+The inequality uses $a=gu,b=gv$ with $(u,v)=1$, then drops all restrictions. This avoids the pointwise $X^{o(1)}$ divisor bound, which would not suffice for the present subpower saving. Substituting in \eqref{cs}, the squared bound is
+\[
+ \ll X^2(\log X)^5\big(X^{-d}+\exp[-c(\log X)^{9/10}]\big).
+\]
+Taking a square root and summing over $O(\log^2 X)$ dyadic ranges gives the desired bound for $\Lambda$. Proper prime powers contribute $O(X^{1/2}\log^2 X)$, which can be absorbed into the displayed estimate. 
+\end{proof}
+
+For use below set $a_j=(10/9)^{1/j}$ and $b_j=10^{1/j}$. Even as $j$ grows, $b_j-a_j\gg1/j$ by the mean value theorem. For all large $j$, $[a_jX,b_jX]\subseteq[X,2X]$; for bounded $j$ outside this inclusion we partition a fixed compact positive-multiple interval into finitely many dyadic ranges, with the same proof and constants after harmless adjustment of $\delta$ and the upper amplitude allowance. The classical quantitative prime number theorem
+\[
+ \vartheta(x)=x+O(x\exp[-c\sqrt{\log x}])
+\]
+implies zero harmonic weight $\vartheta(b_jX)-\vartheta(a_jX)\gg X/j$. Lemma~\ref{prime} gives $o(X/j)$ for each fixed nonzero harmonic, uniformly under its hypotheses. Hence for any fixed open interval $J_0\subset(0,1)$ there exists a prime in this range with $\{Z/p^j\}\in J_0$. To see this, choose a continuous nonnegative periodic bump supported inside $J_0$ with positive integral. A fixed Fej\'er trigonometric polynomial uniformly approximates it within a small fraction of that integral. Its nonzero harmonic contributions are $o(X/j)$, while its constant term yields a positive fraction of the total prime weight. The approximation error is bounded by the selected small fraction times this actual prime weight. Thus the weighted bump sum is strictly positive. No prime number theorem in intervals of power-short length is invoked here.
+
+\section{A carry and proofs of the theorems}
+Put $X=k^{1/j}$ and $y=n/k\ge2$. Within the allowed prime range $[a_jX,b_jX]$ we have
+\[
+ .1\le k/p^j\le .9.
+\]
+If $\{n/p^j\}\in[.02,.04]$, then
+\[
+ \floor{n/p^j}-\floor{k/p^j}-\floor{(n-k)/p^j}=1.
+\]
+Every Legendre valuation summand is nonnegative, so this suffices for $p\mid\binom nk$.
+
+For $2\le y\le X^{1/10}$, choose $r=\lceil .1y\rceil$. Since $.8y\ge1.6$, the interval $[r+.02,r+.04]$ lies in $[.1y,.9y]$. Inverting $u=n/p^j$ gives an interval of permitted $p$ of length at least
+\[
+ c\frac{X}{jy}\ge c\frac{X^{9/10}}j,
+\]
+by the derivative $|dp/du|=p/(ju)$. For either fixed or slowly growing $j$ below this length exceeds the short-prime-interval threshold $X^{.525}$ by a large factor. The theorem of Baker, Harman and Pintz \cite[Theorem 1]{BHP} provides a prime therein for large $X$, giving the carry.
+
+For $X^{1/10}<y\le \exp(10^{-3}\log X\log\log X)$ take $Z=n$. Then $ZX^{-j}=y$ satisfies the hypotheses of Lemma~\ref{prime}, with $\delta=1/10$. The prime equidistribution consequence yields a prime with fractional part in $(.02,.04)$, again giving the carry. For fixed $j$ this establishes Theorem~\ref{super}; choose $j>1/\varepsilon$ and observe that eventually $(10k)^{1/j}\le k^\varepsilon$. Then
+\[
+ \log G(k,k^\varepsilon)>\log k+10^{-3}\log X\log\log X
+ \ge \frac{10^{-3}}{2j}\log k\log\log k.
+\]
+
+For fixed $A>1$ instead choose
+\[
+ c_A=\frac{10^{-5}}{A+1},\qquad j=\floor{c_A\log\log k}
+\]
+for all sufficiently large $k$. Since $\log\log X=\log\log k-\log j$, we have $j\le2c_A\log\log X$ and
+\[
+ y\le k^{A-1}=X^{j(A-1)}
+ \le X^{.00002\log\log X}.
+\]
+Thus the same two cases above apply uniformly. Their estimates permit the growing $j$, and give a prime $p\le(10k)^{1/j}$ dividing $\binom nk$. As $(10k)^{1/j}\le\exp((4/c_A)\log k/\log\log k)$ eventually, Theorem~\ref{thm} follows.
+
+\section{Scope and prior work}
+The earlier fixed-polynomial result of Konyagin cited in \cite{riasat} gives a prime divisor at most $k$; it does not yield the arbitrarily small power threshold needed here. The present argument works at the carry scale $p^j$ rather than at $p$ alone. It uses only the standard derivative and differencing tests, Vaughan's convolution decomposition (given explicitly), the classical quantitative prime number theorem, and the proved short-interval theorem of Baker, Harman and Pintz. We make no claim of priority beyond targeted literature checks and no assertion concerning the stronger log-squared lower bound or all $n$. 
+
+\begin{thebibliography}{9}
+\bibitem{riasat} S. Riasat, \emph{On the Least Prime Factor of a Binomial Coefficient}, arXiv:2612.35241v1, 21 December 2026, especially Section 8.1, \url{https://arxiv.org/html/2612.35241v1}.
+\bibitem{GK} S. W. Graham and G. Kolesnik, \emph{Van der Corput's Method of Exponential Sums}, Cambridge University Press, 1991.
+\bibitem{BHP} R. C. Baker, G. Harman and J. Pintz, \emph{The Difference Between Consecutive Primes, II}, Proc. London Math. Soc. (3) 83 (2001), 532--562, DOI \href{https://doi.org/10.1112/plms/83.3.532}{10.1112/plms/83.3.532}.
+\end{thebibliography}
+\end{document}
