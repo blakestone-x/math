@@ -6,7 +6,15 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
-**Random toric surfaces: Tien Questions 7.2 and 7.3:** [Exact limiting singularity law and convex-body index balance](../../Algebraic-Geometry/Tien-random-toric-index-law-convex-balance-2028/README.md). Almost-sure total variation geometric-mixture limit in original sup-norm random model; direct deterministic bijection, exact eventual equality under every norm and sharp finite defect bound (with small exceptions).
+**Expanded toric surface solutions:** [Tien Questions 7.1 (elementary-proof part), 7.2 and 7.3: all-norm random index laws and exact deterministic defect classification](../../Algebraic-Geometry/Tien-random-toric-index-law-convex-balance-complete-2033/README.md). Elementary full fixed-window universality, exact geometric mixture, exact finite strip criterion, and eventual equality for all fixed norms. True optimal error order and higher-dimensional analogue remain open.
+
+**Continuous free boundaries and logarithmic rank killing:** [General edge continuity and microscopic-minimum convergence](../../science/computational-time/manuscripts/General-Rank-BBM-Logarithmic-Killing-Edge-2032/README.md), including fixed-pop bottom-grid lower bound with γ>1. No stationary uniqueness claim.
+
+**Werman Problem8 extension:** [Centrally symmetric codimension-two flats and arbitrary ellipsoids](../../Random-Geometry/Werman-centrally-symmetric-codim2-2024/README.md). Boundary minima proved for each precise family; not full nonsymmetric higher-dimensional question.
+
+**Uniform large depth-two tree theorem:** [Equal branches, all graphons/all p for J≥100000](../../Random-Completion/depth-two-equal-branches-uniform-large-2031/README.md). Independent of unbounded second-level size; high-completion additional regime and strict normalized endpoint.
+
+**Random toric surfaces: Tien Questions 7.2 and 7.3:** [Exact limiting singularity law and convex-body index balance](../../Algebraic-Geometry/Tien-random-toric-index-law-convex-balance-2028/README.md). Initial sup-norm law and convex balance; superseded by expanded all-norm solution above.
 
 **Deepest-point location for random-line polytope coverage:** [Joint Gaussian/exponential location law independent of Gumbel depth](../../Random-Geometry/Werman-polytope-joint-deepest-location-2025/README.md), both independent and dependent models.
 
@@ -136,6 +144,7 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 38. [All-tree degree-local stability and normalized Minkowski obstruction](../../Random-Completion/degree-local-and-Minkowski-obstruction-1530/README.md), independent finite local result, not additive counterexample.
 
 Additional audited results will be added in subsequent batches.
+
 
 
 
