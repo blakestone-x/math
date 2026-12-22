@@ -6,7 +6,7 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Priority reading guide
 
-**New high-reach results to review:** [Kurz scoring committee question](../../Scoring-Games/Kurz-Disconnected-Attainable-Parameters-2139/README.md), [arbitrary graphs on rank-one hosts](../../Random-Completion/ZWW-rank-one-all-graphs-2143/README.md), [Both Hamming crossing conjectures](../../Discrete-Geometry/Hamming-Ternary-Unit-Crossing-2133/README.md), [Exact eight-direction tomography minimum n(2,8)=12](../../Discrete-Tomography/Alpers-Gritzmann-Eight-Directions-Minimum-12-2104/README.md) and [sharp simplex partial-cover curve / Euler-constant full density lower](../../Convex-Geometry/Simplex-covering-Euler-constant-sharp-partial-cover-2103/README.md).
+**New high-reach results to review:** [25-year generalized-theta root conjecture](../../Chromatic-Polynomials/Generalized-Theta-Extremal-Root-Conjecture-2158/README.md), [Kurz scoring committee question](../../Scoring-Games/Kurz-Disconnected-Attainable-Parameters-2139/README.md), [arbitrary graphs on rank-one hosts](../../Random-Completion/ZWW-rank-one-all-graphs-2143/README.md), [Both Hamming crossing conjectures](../../Discrete-Geometry/Hamming-Ternary-Unit-Crossing-2133/README.md), [Exact eight-direction tomography minimum n(2,8)=12](../../Discrete-Tomography/Alpers-Gritzmann-Eight-Directions-Minimum-12-2104/README.md) and [sharp simplex partial-cover curve / Euler-constant full density lower](../../Convex-Geometry/Simplex-covering-Euler-constant-sharp-partial-cover-2103/README.md).
 
 These are selected for complete answers to named questions and breadth of independently audited results, not an externally established significance ranking. The detailed release list below preserves the exact scope and earlier steps.
 
@@ -20,6 +20,15 @@ These are selected for complete answers to named questions and breadth of indepe
 8. [Symmetric matrix Mahler closure](../../Convex-Geometry/Matrix-Inertia-Mahler-Unconditional-Block-Composition-2036/README.md) and [nonsymmetric determinant closure](../../Convex-Geometry/Nonsymmetric-Inertia-Mahler-Block-Composition-2042/README.md): substantial verified families, not full conjectures.
 
 ## Highest reach
+
+**BHSW 2001 generalized-theta extremal chromatic-root conjecture:** [Uniform all-k elementary proof](../../Chromatic-Polynomials/Generalized-Theta-Extremal-Root-Conjecture-2158/README.md), original k≤8 credited and related earlier eventual fixed-corank claim noted; exact k≥9 statement, no arbitrary graph claim.
+
+
+**Complementary projective variation:** [Weighted bipartite orthogonality obstruction and independent proof through nine lines](../../Discrete-Geometry/Fejes-Toth-Eight-Lines-Projective-Obstruction-2158/README.md), earlier AIRR N≤9 claim credited. Not first solution claim.
+
+**Matroid rank gains and tensor host class:** [Sharp free-matroid extremum and graphon tensor extensions](../../Random-Completion/Matroid-Rank-and-Tensor-Graphon-2155/README.md). Restricted hosts, not the full conjecture.
+
+**Sato m9, e4:** [Universal full nonic quartic catalecticant rank](../../Discrete-Tomography/Sato-Nonic-Rational-Catalecticant-2154/README.md), exact 297216 residues; tomography n(2,9) remains open.
 
 **Binary hypercube unit-distance crossing number:** [Sharp Θ(4^d√d) order](../../Discrete-Geometry/Binary-Hypercube-Unit-Crossing-2145/README.md), all strict faithful unit-distance drawings, not ordinary unrestricted crossings.
 
