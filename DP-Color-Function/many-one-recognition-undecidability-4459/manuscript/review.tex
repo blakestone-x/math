@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+/usr/share/texmf/fonts/map/dvips/lm/lm.map}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\DP}{P_{\rm DP}}
+\title{Undecidability of ordinary DP--color recognition problems}
+\author{Research review manuscript}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give reductions from Bridson--Wilton's undecidable finite-quotient problem for finitely presented groups to three questions about ordinary minimum DP--color functions of finite connected simple graphs: eventual equality to the chromatic polynomial, eventual polynomiality, and eventual quasipolynomiality. Redundant long relation collars force exact flat minimizing covers on specially constructed graphs even without stability of the fundamental group. A staged irrational optimizer then detects a generator surviving in a finite quotient. This review uses the previously developed collar and two-profile optimizer as proof dependencies. For the latter two problems the reduction distinguishes eventual chromatic equality from failure even of eventual quasipolynomiality.
+\end{abstract}
+\begin{theorem}
+There is no algorithm deciding whether \(\DP(G,q)=P(G,q)\) for all sufficiently large integers \(q\), where \(P\) is the chromatic polynomial and \(\DP\) the ordinary minimum DP--color function. This holds even with the promise of eventual equality or eventual strict inequality.
+\end{theorem}
+\begin{theorem}
+There is no algorithm deciding whether \(\DP(G,q)\) is eventually polynomial, nor whether it is eventually quasipolynomial. Both are undecidable even under the promise of eventual chromatic equality versus failure of eventual quasipolynomiality.
+\end{theorem}
+
+\section{Engineering exact flat minima}
+
+Given a finite presentation of \(\Gamma\), form a connected triangle-free cactus base \(B\) with voltages in \(\Gamma\) and surjective base fundamental group map. Assume all short cycles have length at least four and let \(N_4\) be the number of base squares. The earlier \href{https://github.com/blakestone-x/math/blob/51c1a8d1bb80e45b478c12665374497162e1b9c7/DP-Color-Function/irrational-optimizer-4415/collar-locality.md}{long-collar construction} imposes finitely many base relators and preserves action-dependent normalized log coefficients through any fixed rank cutoff. It applies to any finitely presented \(\Gamma\): only finitely many normal relations and homotopies of projected edges are used. Duplicate every relation disc \(J\) times, with disjoint new interiors; topology unchanged.
+
+Each abstract triangulated disk boundary word is a finite product of conjugates of its triangle relators. Choose these free-group expressions effectively, by finite word enumeration if desired, and let \(C\) bound occurrence multiplicity. For any cover, if a base relator moves \(\delta\) labels, each disk copy has total triangle moved-label defect at least \(\delta/C\), by bi-invariant Hamming metric. Every intended triangle belongs to a distinct collar occurrence or deeper layer, never shared between copies. Choose \(J>C N_4\). Then any nontrivial base relator defect implies total triangular defect \(\Delta_3>N_4\).
+
+All nonnull simple cycles of length at most four lie in \(B\) and are bare squares. A short cap-touching cycle lies wholly in a contractible capped attachment. Otherwise project to the base; nonnullity requires a length-four simple base cycle, all steps nonstationary. At a positive-layer vertex there is at most one distinct nonstationary projected neighbor direction: along the long stationary chain only its endpoints can see a transition, and higher projections preserve this property. Thus no such cycle visits positive layers. A chord would split the cycle into null triangles.
+
+For a full cover \(H\), compare its count with the identity cover. Rank-two cyclic edge subsets are triangles, and their negative inclusion--exclusion signs give difference \(+\Delta_3 q^{n-3}\), \(n=|V(G)|\). Nonnull rank-three edge sets are precisely bare base squares, whose possible improvement is bounded by \(N_4 q^{n-3}\). For each null rank-three component, its fundamental loop words are fixed products of conjugates of triangle relators, hence move \(O_G(\Delta_3)\) labels. Root propagation bounds the anti-color count difference by \(O_G(\Delta_3 q^{c-1})\), with \(c\) components. Higher rank terms have absolute total difference \(O_G(q^{n-4})\). Forest terms agree. In sum,
+\[
+P_H(q)-P(G,q)\ge(\Delta_3-N_4)q^{n-3}
+-O_G((\Delta_3+1)q^{n-4}).
+\]
+For large \(q\), any violated base relation gives strict loss. Thus minimizing covers satisfy all base relators exactly and define a \(\Gamma\)-action on the base. Extend this action to an exact flat cover \(H'\) of \(G\) in a spanning-tree gauge respecting all base matchings. Nonnull square counts unchanged; null rank-three differences again controlled by \(\Delta_3\). Therefore
+\[
+P_{H'}(q)-P_H(q)\le-\Delta_3 q^{n-3}
++O_G((\Delta_3+1)q^{n-4}),
+\]
+strictly improving whenever \(\Delta_3>0\). Consequently every sufficiently-large minimum is flat for this engineered graph, with no group stability assumption.
+
+\section{Reducing eventual chromatic equality}
+
+Input a finite presentation \(\langle x_1,\ldots,x_r\mid R_1,\ldots,R_t\rangle\). Take separate base squares of voltages \(x_i\), joined by neutral paths, and apply the construction above. If \(\Gamma\) has no nontrivial finite quotient, every finite action is trivial, hence all large minima equal \(P(G,q)\). If \(Q\) is a nontrivial finite quotient, its regular action repeated \(\lfloor q/|Q|\rfloor\) times, plus singleton labels, gives a flat cover. Some generator moves every regular label. Its even square lowers the rank-three term by at least \(q^{n-4}(q-|Q|+1)\); all other squares have nonpositive difference, null terms unchanged, higher ranks \(O_G(q^{n-4})\). Thus \(\DP(G,q)<P(G,q)\) for all large \(q\). The graph is effectively constructible without deciding nullity of generators. Eventual equality is equivalent to absence of any nontrivial finite quotient, undecidable by Bridson--Wilton~\cite{BW}. This proves the first theorem.
+
+\section{Reducing eventual polynomiality and quasipolynomiality}
+
+For each generator \(a=x_i\), construct another graph with clique fundamental group \(\Lambda=\Gamma\times\Gamma\). Put \(a=(x_i,1)\), \(b=(1,x_i)\), and \(c=ab\). Its separated base gadgets are:
+\begin{itemize}
+\item an even \(4\)-cycle of voltage \(c\);
+\item a balanced star of odd \(7\)-cycles carrying \(a,b\), sharing a root;
+\item an odd-length \(9\) cubic optimizer on the same marks, with cutoff \(24\).
+\end{itemize}
+Use long generators and neutral bridges to give a surjective base voltage map. Apply the redundant collar construction of Section 1, preserving low-rank action coefficients through rank \(24\). Thus every sufficiently-large minimum is an exact \(\Lambda\)-action.
+
+Suppose a finite quotient \(Q\) of \(\Gamma\) moves \(a\). Two pure actions of \(\Lambda\) of size \(|Q|\) exist: the regular \(Q\)-action on the second factor with the first trivial, and the regular \(Q\)-action on the first factor with the second trivial. They yield \((u_a,u_b,u_c)=(1,0,0)\) and \((0,1,0)\), where \(u_g=\operatorname{Fix}(g)/q\). Along multiples of their common orbit sizes, disjoint unions approach every mass \(r=u_a\in[0,1]\).
+
+Let \(A_j=((q-1)^j-(-1)^j)/q\sim q^{j-1}\), and \(t=1/q\). The first gadget's normalized action factor is \(1+u_c/A_4\). If \(u_c>0\), its log penalty relative to a feasible face action is at least order \(t^4\) since \(u_c\ge1/q\). Later gadgets' nonconstant contributions start at ranks six and eight, respectively. Remainders are uniform over actions (fixed finite graph, all normalized fixed counts bounded). Thus all large minimizers along this progression have \(u_c=0\). The fix sets of \(a,b\) are then disjoint, as their common fixed labels would fix \(ab\). The balanced \(7\)-star has normalized factor \(1-(u_a+u_b)/A_7\). A positive deficit from \(u_a+u_b=1\) is at least \(1/q\), giving log penalty of order \(t^7\), which dominates all rank-eight and higher cubic-gadget variations. Thus every minimum obeys exactly \(u_c=0,\ u_a=r,\ u_b=1-r\), joint fixed count zero. This argument does not require bounded orbit sizes or orbit removal.
+
+On this face the two early gadgets are action-independent. Use the earlier \href{https://github.com/blakestone-x/math/blob/51c1a8d1bb80e45b478c12665374497162e1b9c7/DP-Color-Function/all-nonsolvable-groups-4434/two-profile-faces.md}{two-profile optimizer}, here with no finite-type constraint. For specificity a monochromatic odd \(9\)-cycle star of \(m\) loops has normalized factor \(1+((1-1/A_9)^m-1)u_g\), affine in \(r\). Two separate \(a\)-loops and a double \(b\)-star cancel the rank-eight slope and give cubic coefficient \(2\) at rank \(24\) in the log. Balanced paired marked stars produce quadratic corrections of either sign through the covariance of the indicators of \(a,b\) fixation: these are \(r(1-r)\) or \(-r(1-r)\). A neutral connecting path of length \(d\ge0\) places the first quadratic correction at rank \(16+d\), with log-square beyond rank \(24\). Longer single cycles tune arbitrary linear slopes. Finite integer scaling and cancellation at each rank through \(24\) leaves precisely a positive coefficient \(C(r^3-r)\) as the first variable log term. The detailed exact identities depend only on the two marginal and joint profiles, so apply to arbitrary actions satisfying the face constraints.
+
+The representative action grids are dense along the chosen progression, while every other face action has objective at least the continuous minimum. Uniform higher-rank errors imply optimized coefficient tends to \(-2C/(3\sqrt3)\), plus a rational constant from action-independent terms. Integer interpolation on a common residue progression rules out an eventual quasipolynomial.
+
+If instead \(\Gamma\) has no nontrivial finite quotient, the same holds for \(\Lambda=\Gamma\times\Gamma\), since each factor's restriction in any finite homomorphism is trivial. All sufficiently large minima are flat and identity-gauge, so every constructed graph has eventual chromatic equality. Conversely if \(\Gamma\) has a nontrivial finite quotient, at least one listed generator survives and its graph is not eventually quasipolynomial. Either decision algorithm would resolve the finite-quotient problem by testing finitely many graphs. The single-graph refinement below gives an effective many-one reduction.
+
+\section{One graph and the semidecidability consequences}
+For a presentation on \(x_1,\ldots,x_r\) with \(r>0\), take \(\Lambda\) to be the free product of \(r\) copies of \(\Gamma\times\Gamma\). In copy \(i\) use the mark pair \((x_i,1),(1,x_i)\) and its product. Place all staged gadgets in one base, separated by neutral bridge paths longer than the rank cutoff \(R=24\), and include long generator cycles. Use the same redundant relation collars with duplication exceeding the number \(r\) of base squares. The construction does not require knowledge of which generators survive in finite quotients. An empty generator list may be assigned a single-vertex graph.
+
+A normalized log monomial of rank at most \(R\) has connected support of rank at most \(R\). It cannot span a bridge longer than \(R\); support touching only a partial bridge has a trivial-holonomy tree branch and its mixed log monomial vanishes by the articulation factorization. Thus the action-dependent coefficients add independently over mark gadgets through \(R\), with uniform remainders, also after the collars. A nonsurviving generator's two marks act trivially in every finite action, giving constant rational contributions. For each surviving generator choose any finite quotient witnessing it. On multiples of the common least common multiple of their sizes, the two pure actions within each factor can be mixed on independent rational grids; all such choices combine into one action by the universal property of the free product.
+
+The sum of the surviving even-square penalties forces every surviving product mark to be fixed-point-free, by the rank-three against rank-six gap; the sum of the balanced-star penalties then forces every surviving pair to have exhaustive disjoint fixed sets, by the rank-six against rank-eight gap. Integer fixed counts provide the same uniform penalty of order \(q^{-4}\) or \(q^{-7}\) whenever a constraint fails; nonsurviving factors are constant. The first variable coefficient becomes
+\[
+ \sum_{i\in I}C_i(r_i^3-r_i),\qquad C_i>0,
+\]
+where \(I\) is the set of surviving generators. Independent grids approach the simultaneous minima, yielding coefficient \(-2\sum_{i\in I}C_i/(3\sqrt3)\), irrational if \(I\ne\varnothing\), plus a rational action-independent constant. If \(I=\varnothing\), every finite action of the free product is trivial and flatness forces eventual chromatic equality. Thus the construction is a many-one reduction with the advertised promise.
+
+There is also a semidecidability consequence. Existence of a nontrivial finite quotient is recursively enumerable by enumerating the finite permutation actions of a presentation; by Bridson--Wilton its complement is not recursively enumerable. Accordingly the affirmative graph properties in this reduction are not recursively enumerable, even on the promise class. For every finite graph, the integer DP counts are positive for sufficiently large \(q\) and polynomially bounded. Their generating series has radius one, and the earlier rational-series lemma implies rationality exactly when the counts are eventually quasipolynomial. Otherwise P\'olya--Carlson gives a natural boundary, excluding D-finiteness and algebraicity. Thus rationality, algebraicity, D-finiteness (equivalently P-recursiveness), and analytic continuation across an arc of the unit circle are likewise undecidable and not recursively enumerable. No completeness claim for a level of the arithmetical hierarchy is made.
+
+\section{Exact equality at every color number}
+The reduction also decides exact equality if one assumes a decision algorithm for it. In the generator-square construction above the flatness threshold can be computed from the input presentation: let \(r=N_4\) count all bare base squares, and treat all as potential tests regardless of whether their generator is trivial. Every other rank-three loop is geometrically known to lie in the normal closure of triangle relators. Enumerate a finite product-of-conjugates expression for each such loop (known to exist); the lengths give explicit Hamming error bounds. The rank-four and higher absolute error is bounded by \(2^{|E(G)|}q^{n-4}\). Choose a computable common integer \(K\ge1\) for the two inequalities in Section 1, and \(N>2K(r+1)\), \(N\ge2\). If a base relation is violated then \(\Delta_3\ge r+1\), hence \(\Delta_3-r\ge\Delta_3/(r+1)\) and the identity comparison is strictly positive for \(q\ge N\). After base relations hold, any positive triangle defect likewise incurs strict loss against the flat extension. Thus for every input presentation exact flatness of minima holds for all \(q\ge N\), with computable \(N\).
+
+Glue \(K_N\) at a single vertex of the input graph \(G_\Gamma\), obtaining \(\widetilde G\). For \(q<N\) both ordinary counts are zero (the identity clique alone has no coloring). For \(q\ge N\), a fixed DP coloring of \(G_\Gamma\) extends across the remaining clique vertices in at least \((q-1)\cdots(q-N+1)\) ways by greedy counting, independent of its root label. Equality in this lower bound can be arranged using identity matchings on the clique. Consequently
+\[
+\DP(\widetilde G,q)=(q-1)\cdots(q-N+1)\DP(G_\Gamma,q)
+\]
+and the usual chromatic polynomial has the same factor. The input group has no nontrivial finite quotient exactly when \(\widetilde G\) has equality for every positive \(q\). If a finite quotient exists, strict inequality holds for all sufficiently large \(q\). This effective map proves that the all-\(q\) equality class is co-recursively enumerable (a finite discrepant \(q\) can be searched) but not recursively enumerable. In particular, no computable bound on the first discrepancy in terms of the graph's encoding or number of vertices exists even on the indicated promise class, since evaluating the two computable counts up to such a bound would decide it. The full proof is recorded in \href{https://github.com/blakestone-x/math/blob/3aba54cc51543ac44c87bd0981c693b5a0cf89da/DP-Color-Function/all-q-chromatic-equality-undecidable-4460/theorem.md}{the exact-equality dossier}.
+
+\section*{Scope and literature}
+The original eventual chromatic equality and eventual polynomial questions are stated in~\cite{dp}. We distinguish eventual equality from the particular sufficient spanning-tree labeling condition called DP-good in parts of the literature. The free-product refinement proves many-one undecidability of both eventual polynomiality and eventual quasipolynomiality, with eventual chromatic equality on the affirmative branch. Both reductions concern ordinary minimum DP-coloring functions; no claim about the dual function is needed. The source of group-theoretic undecidability is the prior theorem of Bridson and Wilton, not a new undecidability theorem for finite presentations themselves. The proof was independently reconstructed internally by multiple reviewers. Complete pinned dossiers are \href{https://github.com/blakestone-x/math/blob/1aebc8f05fd4237a4415f5c30a261b126d092720/DP-Color-Function/eventual-chromatic-equality-undecidable-4456/theorem.md}{redundant-disc equality}, \href{https://github.com/blakestone-x/math/blob/fa6651cf0787cfb8adf894b49af805a700d46131/DP-Color-Function/eventual-quasipolynomiality-undecidable-4458/theorem.md}{staged irrational optimization}, and \href{https://github.com/blakestone-x/math/blob/f14f7b24285475437cd15629e502de4ca5d10eb3/DP-Color-Function/many-one-recognition-undecidability-4459/theorem.md}{many-one strengthening}. This is not external peer review; priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{BW} M. R. Bridson and H. Wilton, \emph{The triviality problem for profinite completions}, Inventiones Mathematicae 202 (2015), 839--874, \href{https://arxiv.org/abs/1401.2273}{arXiv:1401.2273}, Theorem A.
+\bibitem{dp} C. Halberg, H. Kaul, A. Liu, J. A. Mudrock, P. Shin and S. Thomason, \emph{On Polynomial Representations of the DP Color Function: Theta Graphs and Their Generalizations}, \href{https://arxiv.org/abs/2012.12897}{arXiv:2012.12897}.
+\end{thebibliography}
+\end{document}
