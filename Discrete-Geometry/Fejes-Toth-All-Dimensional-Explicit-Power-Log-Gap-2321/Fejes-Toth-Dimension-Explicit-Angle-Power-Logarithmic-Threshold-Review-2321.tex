@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\title{A Dimension-Explicit Sub-Two Threshold for the\\ Fejes T\'oth Angle-Power Problem}
+\author{Blake Stone\\\small Independent mathematical research, with AI-assisted proof development}
+\date{22 December 2026 \quad (internal-review version)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a probability measure on real projective space, consider the expected power of the normalized acute angle between two independent lines. Lim and McCann proved that in every fixed dimension the critical exponent for the balanced orthonormal-basis measure is strictly below two, but the stated threshold bound is qualitative. We obtain an explicit threshold for every ambient dimension $d\ge2$: whenever $\alpha\ge2-(2100\log(100d))^{-1}$, the maximum normalized energy is $1-1/d$, with equality precisely for the uniform probability on an orthonormal basis of lines. The proof uses a strengthened scalar comparison, a dimension-polynomial volume-sampling estimate, a uniform localization argument, and a strict cap-collapse inequality. It neither assumes finite support nor proves the original exponent-one conjecture.
+\end{abstract}
+
+\section{Introduction}
+For $x,y\in\RP^{d-1}$ represented by unit vectors, write
+\[
+\theta(x,y)=\arccos|x\cdot y|\in[0,\pi/2],\quad
+f_\alpha(\theta)=(2\theta/\pi)^\alpha,\quad
+B_\alpha(\mu)=\iint f_\alpha(\theta(x,y))\dd\mu(x)\dd\mu(y).
+\]
+The continuous Fejes T\'oth conjecture asserts that an equally weighted orthonormal basis maximizes $B_1$; see \cite{FT,LM}. Lim and McCann \cite[Corollary 3.8 and Appendix A.1]{LM} established a qualitative critical exponent strictly below two, refining the upper bound two established in their appendix by Bilyk, Glazyrin, Matzke, Park and Vlasiuk. Their original critical-exponent question at one remains open in general. The contribution here is an explicit dimension-dependent sub-two bound. A separate targeted search on 22 December 2026 for quantitative, dimension-explicit and logarithmic threshold bounds did not identify an earlier matching rate; priority is provisional pending external literature review. The constant is not optimized. The present research program also has a separate, substantially stronger exponent $7/4$ result specific to $\RP^2$.
+\begin{theorem}\label{thm:main}
+For every integer $d\ge2$, define
+\[
+\alpha_d=2-\frac{1}{2100\log(100d)}.
+\]
+For every $\alpha\ge\alpha_d$ and Borel probability measure $\mu$ on $\RP^{d-1}$,
+\[
+ B_\alpha(\mu)\le 1-\frac1d.
+\]
+Equality holds if and only if $\mu$ is the uniform measure on an orthonormal basis of lines.
+\end{theorem}
+
+\section{A uniform scalar gap}
+It suffices to work at $\alpha=\alpha_d$, because $f_\alpha$ decreases with $\alpha$. Put
+\[
+ t=(100d)^{-20},\quad \delta=t^{3/2}=(100d)^{-30},
+ \quad K(\theta)=\sin^2\theta\cos^2\theta.
+\]
+We have $\alpha\in[3/2,2]$.
+\begin{lemma}\label{lem:scalar}
+For $0\le\theta\le\pi/2$,
+\[
+ f_\alpha(\theta)\le\sin^2\theta-\frac{K(\theta)}{20}+\delta .
+\]
+\end{lemma}
+\begin{proof}
+The function $h(\theta)=\sin\theta-2\theta/\pi-\theta(\pi/2-\theta)/10$ vanishes at the endpoints. Its second derivative $h''=1/5-\sin\theta$ changes sign once from positive to negative, and $h'(0)=1-2/\pi-\pi/20>0$ (use $3<\pi<22/7$). It is increasing on the first interval and nonnegative on the second by concavity. Thus $h\ge0$ and
+\[
+ \sin^2\theta-f_2(\theta)
+ \ge \frac{\theta(\pi/2-\theta)}{10}\sin\theta
+ \ge \frac{\pi/2-\theta}{10}\sin^2\theta.
+\]
+For $\theta\ge t$, set $z=2\theta/\pi$, $z_0=2t/\pi<1/2$, and $L=\log(1/z_0)$. The decreasing function $-\log z/(1-z)$ is at most $2L$ on $[z_0,1)$ (differentiate, or integrate $1/s$). Since $L<21\log(100d)$, we have $\varepsilon=2-\alpha_d<1/(100L)$, hence $u=-\varepsilon\log z\le(1-z)/50$. The inequality $e^u-1\le2u$ on $[0,1/50]$ implies
+\[
+ f_\alpha-f_2=f_2(e^u-1)\le\frac{1-z}{25}\sin^2\theta
+ \le\frac{\pi/2-\theta}{25}\sin^2\theta.
+\]
+Subtracting this from the preceding gap and using $\pi/2-\theta\ge\cos\theta\ge\cos^2\theta$ gives $f_\alpha\le\sin^2\theta-K(\theta)/20$ in this range. At $\theta=\pi/2$ it holds directly. If $\theta<t$, then $f_\alpha\le t^{3/2}=\delta$ and $\sin^2\theta-K(\theta)/20\ge0$.
+\end{proof}
+
+\section{Extracting an approximate orthonormal basis}
+Fix a maximizing probability measure $\mu$; it exists by compactness of $\RP^{d-1}$ and continuity of the energy under weak convergence. Testing the balanced basis gives $B_\alpha(\mu)\ge1-1/d$. Define
+\[
+ M=\int xx^\top\dd\mu(x),\quad
+ A=\|M-I/d\|_F^2,\quad
+ J=\iint K(\theta(x,y))\dd\mu(x)\dd\mu(y).
+\]
+For expressions involving column vectors choose any measurable unit representative of each line; sign changes do not affect the quantities used. By Lemma~\ref{lem:scalar} and $\iint\sin^2\theta=1-\tr M^2$,
+\begin{equation}\label{eq:Aj}
+ A+J/20\le\delta.
+\end{equation}
+In particular the spectrum of $M$ lies in $[1/(2d),2/d]$.
+
+\begin{lemma}[Volume sampling]\label{lem:sample}
+There exists an orthonormal basis $(q_i)_{i=1}^d$ with
+\[
+ D_0:=\int (1-\max_i |x\cdot q_i|^2)\dd\mu(x)\le1000d^2\delta.
+\]
+\end{lemma}
+\begin{proof}
+Sample an ordered $d$-tuple of columns $X_1,\ldots,X_d$ with density proportional to $\det(X)^2$ relative to $\mu^d$, where $X=[X_1,\ldots,X_d]$. Its normalizing constant is $d!\det M$ by whitening, expanding the determinant and using the identity second moment of the whitened independent columns. For any fixed first $k$ columns, the marginal density relative to $\mu^k$ equals
+\begin{equation}\label{eq:marginal}
+ \frac{\det(X_{[k]}^\top M^{-1}X_{[k]})}{(d)_k},
+ \quad X_{[k]}=[X_1,\ldots,X_k],\quad (d)_k=d(d-1)\cdots(d-k+1).
+\end{equation}
+Indeed, whiten all columns by $M^{-1/2}$. If the first $k$ columns are independent, rotate their span onto the first $k$ coordinates; conditional on them the squared determinant factors into their Gram determinant and the squared determinant of the projected remaining columns. These latter columns are independent and have identity second moment in dimension $d-k$, so the expectation of their squared determinant is $(d-k)!$. The dependent case gives zero on both sides. This proves~\eqref{eq:marginal} including $k=d$.
+
+The one-column density is at most two. The two-column density is at most $8\sin^2\theta(X_1,X_2)$: the squared area distortion under $M^{-1/2}$ is at most $(2d)^2$, and $d(d-1)\ge d^2/2$. Define
+\[
+ P=\sum_{i<j}|X_i\cdot X_j|^2,\qquad
+ C=\int\sum_i K(\theta(x,X_i))\dd\mu(x).
+\]
+Then $\E P\le8\binom d2 J\le4d^2J$ and $\E C\le2dJ$, so $\E(P+C)\le5d^2J$. A nonsingular sample exists with $P+C\le5d^2J\le100d^2\delta$ (a random variable strictly larger than this bound almost surely would have strictly larger expectation; singular samples have zero weighted probability).
+
+Fix such a sample and set $G=X^\top X$, $Q=XG^{-1/2}$, with orthonormal columns $q_i$. By diagonalizing $G$,
+\[
+ \sum_i\|X_i-q_i\|^2
+ =\|G^{1/2}-I\|_F^2\le\|G-I\|_F^2=2P.
+\]
+For $a_i=|x\cdot q_i|^2$ we have $\sum_i a_i=1$, and
+$1-\max_i a_i\le1-\sum_i a_i^2=\sum_i K(\theta(x,q_i))$.
+The function $\sqrt K=|\sin(2\theta)|/2$ is 1-Lipschitz. The projective triangle inequality, together with the chord-arc comparison, gives
+\[
+ \sqrt{K(\theta(x,q_i))}
+ \le \sqrt{K(\theta(x,X_i))}+\tfrac\pi2\|q_i-X_i\|.
+\]
+Square using $(u+v)^2\le2u^2+2v^2$, sum and integrate:
+\[
+ D_0\le2C+\pi^2P\le10(P+C)\le1000d^2\delta.
+\]
+\end{proof}
+
+\section{Uniform cap localization}
+Partition $\RP^{d-1}$ measurably by nearest $q_i$ (with ties resolved by index), of masses $m_i$. Pointwise
+\[
+ \big|\mathbf{1}_{\mathrm{class}\ i}(x)-|x\cdot q_i|^2\big|
+ \le 1-\max_j|x\cdot q_j|^2.
+\]
+If $x$ is in class $i$, this is equality; otherwise its $i$-th squared coordinate is bounded by the sum outside the chosen class. Thus
+\begin{equation}\label{eq:mass}
+ |m_i-1/d|\le\sqrt\delta+D_0,\qquad
+ \frac{99}{100d}\le m_i\le\frac{101}{100d}.
+\end{equation}
+Let $\nu=\sum_i m_i\delta_{q_i}$, $\nu_0=d^{-1}\sum_i\delta_{q_i}$.
+The nearest-class transport and the inequality $\theta\le(\pi/2)\sin\theta$ give
+\[
+ W_1(\mu,\nu)\le2\sqrt{D_0}.
+\]
+Transporting surplus mass between basis lines costs
+$W_1(\nu,\nu_0)\le(\pi/4)\sum_i|m_i-1/d|\le d(\sqrt\delta+D_0)$.
+Here $W_1$ is the Wasserstein distance for the projective metric $\theta$.
+Since $f_\alpha$ is 2-Lipschitz, the potential $U_\rho(x)=\int f_\alpha(\theta(x,y))\dd\rho(y)$ satisfies
+\begin{equation}\label{eq:pot}
+ \|U_\mu-U_{\nu_0}\|_\infty
+ \le4\sqrt{D_0}+2d(\sqrt\delta+D_0)\le200d^2\sqrt\delta.
+\end{equation}
+The last inequality uses $\sqrt{D_0}\le32d\sqrt\delta$ and $D_0\le\sqrt\delta$.
+
+First variation along $(1-s)\mu+s\delta_x$ gives $U_\mu(x)\le B_\alpha(\mu)$ for all $x$; integration and continuity then yield equality on $\operatorname{supp}\mu$.
+
+Fix $r=1/100$. Suppose $x$ is at projective angle at least $r$ from every basis vector. Lemma~\ref{lem:scalar} and the same squared-coordinate inequality as in Lemma~\ref{lem:sample} give
+\begin{align*}
+ U_{\nu_0}(x)
+ &\le1-1/d-\frac{1}{20d}\sum_i K(\theta(x,q_i))+\delta\\
+ &\le1-1/d-\frac{\sin^2r}{20d}+\delta\\
+ &\le1-1/d-\frac1{800000d}+\delta ,
+\end{align*}
+where $\sin r\ge r/2$. Since
+$200d^2\sqrt\delta+\delta<1/(1000000d)$,
+\eqref{eq:pot} gives $U_\mu(x)<1-1/d\le B_\alpha(\mu)$.
+Thus the optimizing support is contained in the disjoint radius-$r$ caps about the $q_i$. Each cap belongs to its nearest class.
+
+\section{Strict collapse of the caps}
+Orient each line in cap $i$ toward $q_i$, and let $Z_i$ be a random unit representative of the conditional probability there. Write $u_i=\E Z_i$ and $S_i=\E\|Z_i-Z_i'\|$, where $Z_i'$ is an independent copy. Since $m_i\ge1/(2d)$ and $\|x-q_i\|^2\le2\sin^2\theta(x,q_i)$ for this choice of sign, Jensen's inequality gives
+\[
+ \sum_i\|u_i-q_i\|^2
+ \le\sum_i\E\|Z_i-q_i\|^2
+ \le4dD_0<10^{-4}.
+\]
+For $D=Z_i-Z_i'$ we have $D\cdot(Z_i+Z_i')=0$ and
+$\|(Z_i+Z_i')/2-q_i\|\le r$, hence $|D\cdot q_i|\le r\|D\|$.
+Using the preceding Frobenius estimate and the Euclidean triangle inequality,
+\begin{align*}
+ \sum_{j\ne i}|D\cdot u_j|
+ &\ge\left(\sum_{j\ne i}|D\cdot u_j|^2\right)^{1/2}\\
+ &\ge\big(\sqrt{1-r^2}-1/100\big)\|D\|
+ \ge\tfrac9{10}\|D\|.
+\end{align*}
+For independent samples from different caps, the triangle inequality and Jensen also show
+\[
+ 2\E|Z_i\cdot Z_j|
+ \ge\E|(Z_i-Z_i')\cdot Z_j|
+ \ge\E|D\cdot u_j|.
+\]
+Since $\alpha\ge1$, $1-f_\alpha(\theta)\ge(2/\pi)\arcsin|x\cdot y|\ge(2/\pi)|x\cdot y|$. Define the ordered between-cap loss relative to unit energy by
+$L=\sum_{i\ne j}m_i m_j\E[1-f_\alpha(\theta(Z_i,Z_j))]$.
+Summing,
+\begin{equation}\label{eq:loss}
+ L\ge\frac{9}{10\pi}m_{\min}\sum_i m_i S_i
+ \ge\frac7{25}m_{\min}\sum_i m_i S_i.
+\end{equation}
+Here the last inequality uses $\pi<22/7$.
+
+In contrast, the angle within a cap is at most $2r=1/50$, is the spherical angle of the chosen representatives, and is at most $(\pi/2)\|Z_i-Z_i'\|$. Hence
+\[
+ f_\alpha(\theta)\le(2r)^{1/2}\theta
+ \le\frac{\pi}{2\sqrt{50}}\|Z_i-Z_i'\|
+ \le\frac{23}{100}\|Z_i-Z_i'\|,
+\]
+the last comparison following from $\pi<22/7$ and $121/2450<529/10000$. The within-cap gain
+$I=\sum_i m_i^2\E f_\alpha(\theta(Z_i,Z_i'))$ therefore satisfies
+\begin{equation}\label{eq:gain}
+ I\le\tfrac{23}{100}m_{\max}\sum_i m_i S_i.
+\end{equation}
+By~\eqref{eq:mass},
+\[
+ \tfrac7{25}m_{\min}-\tfrac{23}{100}m_{\max}
+ \ge\frac{28\cdot99-23\cdot101}{10000d}
+ =\frac{449}{10000d}>0.
+\]
+Separate the energy into ordered between-cap and within-cap terms. Equations~\eqref{eq:loss}--\eqref{eq:gain} give
+\[
+ B_\alpha(\mu)=1-\sum_i m_i^2-L+I
+ \le1-\sum_i m_i^2-\frac{449}{10000d}\sum_i m_i S_i
+ \le1-1/d.
+\]
+For the maximizing measure equality is forced. Consequently all $S_i=0$, all $m_i=1/d$, and the conditional laws are point masses (independent copies coincide almost surely). The $d$ atoms must have pairwise energy one, so their directions are mutually orthogonal. Conversely the equally weighted basis attains equality. The pointwise monotonicity in $\alpha$ extends both statements to all $\alpha\ge\alpha_d$. This proves Theorem~\ref{thm:main}.
+
+\section{Constants and scope}
+For clarity, the small-parameter comparisons invoked above follow immediately by substituting $\sqrt\delta=(100d)^{-15}$:
+\[
+\begin{gathered}
+ d\sqrt\delta\le1/2,\qquad
+ 1000d^2\sqrt\delta\le1,\qquad
+ 2d\sqrt\delta\le1/100,\\
+ 10^6d(200d^2\sqrt\delta+\delta)<1,\qquad
+ 4000d^3\delta<10^{-4}.
+\end{gathered}
+\]
+Indeed each is a sum of constants times $d^k/(100d)^l$ with $k\le l$ and hence is bounded by replacing each such expression by $100^{-l}$. All other numeric estimates used elementary inequalities and $3<\pi<22/7$. No computational certification is required.
+
+The theorem gives an explicit logarithmic rate for the dimension-dependent gap below two. It does not provide a dimension-independent gap or prove the exponent-one conjecture. Nor does it settle the discrete equal-mass problem when the number of lines is not divisible by $d$. The method separates the dimension-polynomial extraction of an approximately orthogonal frame from uniform support localization and final strict collapse. Improving the dimension dependence or finding a corresponding collapse mechanism at exponent one are natural further questions.
+
+\begin{thebibliography}{9}
+\bibitem{FT}
+L. Fejes T\'oth,
+\emph{\"Uber eine Punktverteilung auf der Kugel},
+Acta Math. Acad. Sci. Hungar. \textbf{10} (1959), 13--19.
+\href{https://doi.org/10.1007/BF02063286}{doi:10.1007/BF02063286}.
+
+\bibitem{LM}
+T. Lim and R. J. McCann,
+\emph{Maximizing expected powers of the angle between pairs of points in projective space},
+Probab. Theory Relat. Fields \textbf{184} (2022), 1197--1214,
+\href{https://arxiv.org/abs/2007.13052v3}{arXiv:2007.13052v3};
+\href{https://doi.org/10.1007/s00440-022-01108-1}{doi:10.1007/s00440-022-01108-1}.
+Includes an appendix by D. Bilyk, A. Glazyrin, R. Matzke, J. Park and O. Vlasiuk.
+\end{thebibliography}
+\end{document}
+

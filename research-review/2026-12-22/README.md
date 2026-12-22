@@ -21,6 +21,18 @@ These are selected for complete answers to named questions and breadth of indepe
 
 ## Highest reach
 
+**DP generating-function natural boundaries:** [Rational or natural-boundary dichotomy, recognition undecidable](../../Graph-Coloring/DP-Color-Series-Natural-Boundary-2325/README.md), using Pólya–Carlson and the nonquasipolynomial construction.
+
+**Coordinate-two-sparse Fejes Tóth:** [Exact exponent-one optimum for every finite weighted count and every dimension, plus continuum equality](../../Discrete-Geometry/Fejes-Toth-Coordinate-Two-Sparse-Exact-Angle-Bound-2327/README.md), restricted geometric support.
+
+**Zhang–Dong Problem 7:** [Positive shift of hypergraph chromatic polynomials, all coefficients nonnegative](../../Chromatic-Polynomials/Hypergraph-Chromatic-Positive-Shift-Zhang-Dong-2326/README.md).
+
+**Quantitative nonquasipolynomial DP defect:** [Fractional-power lower bound and square-root upper on every large even q](../../Graph-Coloring/DP-Color-Function-Fractional-Power-Correction-2320/README.md), via robust self-similar tiling cluster repair; not sharp exponent.
+
+**Convex hull of connected-tree profile not semialgebraic:** [No nonzero real polynomial contains its relative boundary](../../Graphon-Theory/Connected-Tree-Profile-Convex-Hull-Nonsemialgebraic-2321/README.md), even arbitrary real coefficients.
+
+**Explicit all-dimensional angle-power threshold:** [Orthonormal basis optimality for α≥2−1/(2100 log(100d))](../../Discrete-Geometry/Fejes-Toth-All-Dimensional-Explicit-Power-Log-Gap-2321/README.md), strengthens qualitative threshold below two.
+
 **Connected-tree hom-density linear inequalities undecidable:** [Fixed finite family of connected trees, diameter≤6](../../Graphon-Theory/Connected-Tree-Linear-Inequality-Undecidability-2319/README.md), universal rational linear sign decision undecidable even on finite simple hosts; integrated robust polynomial reduction for diameter≤4 and universal-root amplifier. [Separate fixed single-graphon polynomial feasibility theorem](../../Graphon-Theory/Single-Graphon-Fixed-Tree-Profile-Feasibility-2309/README.md).
 
 **KMSU polynomial threshold question for bipartite DP functions:** [Complete negative answer: superpolynomial stabilization threshold](../../Graph-Coloring/Bipartite-DP-Superpolynomial-Stabilization-Threshold-2311/README.md), exponential-in-square-root lower and exponential upper.

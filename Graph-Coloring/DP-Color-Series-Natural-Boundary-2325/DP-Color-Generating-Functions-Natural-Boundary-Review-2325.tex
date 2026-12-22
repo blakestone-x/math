@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Natural Boundaries and Undecidable Rationality of DP Color Generating Functions}
+\author{Blake Stone\\\small Companion internal research review draft}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+For each finite simple graph \(G\), define the ordinary generating function
+\[
+ F_G(z)=\sum_{q\ge1}P_{\mathrm{DP}}(G,q)z^q.
+\]
+The following is an analytic consequence of the companion DP color-function counterexample and undecidability theorem \cite{Counter,Undec}, using the classical Pólya--Carlson theorem. The analytic theorem itself is prior art; the application to DP color functions is the stated contribution.
+
+\begin{theorem}
+For every finite simple graph \(G\), exactly one of the following alternatives holds:
+\begin{enumerate}
+\item \(P_{\mathrm{DP}}(G,q)\) is eventually quasipolynomial, and \(F_G\) is rational;
+\item \(F_G\) has the unit circle as a natural boundary. In this case \(F_G\) is not D-finite, and in particular is not algebraic.
+\end{enumerate}
+Both alternatives occur. No algorithm decides which alternative holds for an input finite connected simple graph; even under the promise that the DP color function is either eventually equal to the ordinary chromatic polynomial or not eventually quasipolynomial, recognizing the first alternative is not recursively enumerable.
+\end{theorem}
+\begin{lemma}
+An integer sequence with polynomially bounded absolute values has rational ordinary generating function if and only if it is eventually quasipolynomial.
+\end{lemma}
+\begin{proof}
+The reverse implication follows by summing a polynomial sequence along each residue class, whose generating function has denominator a power of \(1-z^d\) for a period \(d\), and adding the finite initial correction.
+
+For the forward implication, let \(a=(a_0,a_1,\ldots)\) be the sequence and let \(T\) denote the left shift on sequences. Rationality gives a constant-coefficient recurrence from some index onward; thus the complex span of all tails \(T^j a\), \(j\ge0\), is finite dimensional (a finite initial transient may be included). Since the Hankel matrix \((a_{i+j})_{i,j\ge0}\) has rational entries, its finite rank over \(\mathbb C\) equals its rank over \(\mathbb Q\): every finite submatrix has the same rank over these fields, and finitely many independent columns are detected by finitely many rows. Consequently \(V=\operatorname{span}_{\mathbb Q}\{T^j a:j\ge0\}\) is finite dimensional, of dimension \(r\), say. If \(r=0\) the claim is immediate.
+
+Choose \(r\) evaluation coordinates giving an injective linear map \(V\to\mathbb Q^r\). These exist by finite dimensionality: all sequence coordinate evaluations separate points, hence span the dual space. The integer-valued sequences \(L=V\cap\mathbb Z^{\mathbb Z_{\ge0}}\) identify with a subgroup of \(\mathbb Z^r\); hence \(L\) is a finitely generated free abelian group. It contains all the tails and spans \(V\), so its rank is \(r\). The shift \(T\) preserves \(L\) and therefore has an integral matrix in a lattice basis. Its eigenvalues are algebraic integers. Moreover for every tail, evaluation coordinates of \(T^k(T^j a)\) grow at most polynomially in \(k\); this extends to a fixed basis of \(V\) by linearity. Thus all entries of the matrix \(T^k\) in fixed coordinates are polynomially bounded, and every eigenvalue has absolute value at most one. Every conjugate of each eigenvalue is another eigenvalue because the characteristic polynomial is integral. By Kronecker's theorem, a nonzero such algebraic integer is a root of unity. (The zero eigenvalue is allowed.)
+
+Jordan normal form now gives, after the nilpotent zero-eigenspace transient, a finite sum of polynomial functions of \(k\) times roots of unity raised to the \(k\)th power. This holds in particular for the coordinate \(a_k\) of \(T^k a\). Taking a common order of all nonzero eigenvalues yields a polynomial on each residue class for all sufficiently large \(k\), as required. Its coefficients are rational if desired, by interpolating from the integer values on sufficiently many integers in that class.
+\end{proof}
+\begin{proof}[Proof of the theorem]
+For \(G\) on \(n\) vertices, each full or partial \(q\)-fold DP cover has at most \(q^n\) proper choices, and for \(q\ge n\), a greedy ordering of its vertices has at least \((q-n+1)^n\) choices in total: each previous neighbor excludes at most one label through the matching constraint. Hence \(P_{\mathrm{DP}}(G,q)\) is an integer sequence bounded above and below by polynomial-order quantities, and its ordinary power series has radius of convergence exactly one. This also holds for the empty graph, whose count is one.
+
+The Pólya--Carlson theorem \cite{Carlson} states that an integer-coefficient power series of radius one is rational or has its circle of convergence as a natural boundary. Combine it with the lemma. A D-finite function is a solution of a nonzero linear ordinary differential equation with polynomial coefficients; it can be analytically continued along paths avoiding the finite set of zeros of the leading coefficient (ordinary-point existence and uniqueness). It therefore cannot have the entire unit circle as a natural boundary. Algebraic functions in characteristic zero are D-finite, for example by differentiating in their finite algebraic extension of \(\mathbb C(z)\) and taking a linear dependence over \(\mathbb C(z)\).
+
+The graph \(K_1\) has \(P_{\mathrm{DP}}(K_1,q)=q\), furnishing the rational alternative. The graph constructed in \cite{Counter} is not eventually quasipolynomial, hence furnishes the natural-boundary alternative. Finally \cite{Undec} effectively maps a finite group presentation to a finite connected simple graph with the following dichotomy: if the presented group has no nontrivial finite quotient, its DP color function is eventually the chromatic polynomial; if it has a nontrivial finite quotient, its DP color function is not eventually quasipolynomial. The former property of group presentations is not recursively enumerable. The just-proved alternatives translate these two cases directly into rational (equivalently algebraic or D-finite) series and natural boundaries. Thus the rational, algebraic, D-finite, and natural-boundary recognition questions are undecidable, and the affirmative rational/algebraic/D-finite class is not recursively enumerable even under the stated promise.
+\end{proof}
+\paragraph{Scope.}
+This is a corollary of the published companion graph construction and classical analytic results, not a new general Pólya--Carlson theorem. It does not assert a natural boundary for the chromatic polynomial, which is a polynomial in its variable; the assertion concerns the ordinary generating series obtained by varying the integer color parameter of a fixed graph.
+
+\begin{thebibliography}{9}
+\bibitem{Carlson} F. Carlson, Über Potenzreihen mit ganzzahligen Koeffizienten, \emph{Math. Z.} \textbf{9} (1921), 1--13. Original paper available in the \href{https://people.math.ethz.ch/~airibar/Polya_Carlson.pdf}{ETH-hosted scan}.
+\bibitem{Counter} B. Stone, The DP color function need not be eventually quasipolynomial, companion research manuscript, December 22, 2026, \href{https://github.com/blakestone-x/math}{repository}.
+\bibitem{Undec} B. Stone, Undecidability of eventual DP quasipolynomiality, companion research manuscript, December 22, 2026, \href{https://github.com/blakestone-x/math}{repository}.
+\end{thebibliography}
+\end{document}
+

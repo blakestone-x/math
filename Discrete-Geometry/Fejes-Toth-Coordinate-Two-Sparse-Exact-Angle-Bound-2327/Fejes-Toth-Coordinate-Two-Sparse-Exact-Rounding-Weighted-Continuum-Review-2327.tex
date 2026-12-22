@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Spar}{\mathcal S}
+\title{Exact Randomized Rounding for the Fejes T\'oth\\Angle Sum on Coordinate Two-Planes}
+\author{Blake Stone\\\small Independent mathematical research, AI-assisted proof development}
+\date{22 December 2026 (internal-review version)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the exact Fejes T\'oth acute-angle sum bound in every ambient dimension for arbitrary configurations of lines each supported on at most two coordinates of a common orthonormal basis. A pairwise randomized rounding to coordinate axes never increases the expected collision deficit, giving the sharp finite weighted and unweighted bounds, including the exact integer remainder for every number of lines. The continuum theorem holds for every Borel probability supported on the union of coordinate two-planes. We classify equality by a matching of active coordinate planes with balanced half-circle masses, and derive exact powered-angle and $p$-frame potential optima. The unrestricted Fejes T\'oth conjecture remains open.
+\end{abstract}
+
+\section{Introduction and results}
+Fejes T\'oth's conjecture \cite{FT} asks for the maximum sum of acute angles between unoriented lines through the origin. The proposed extremum distributes the lines as evenly as possible among the directions of an orthonormal basis. The planar problem is known, with further partial results in higher dimension \cite{FVZ,BM}; the continuous and angle-power formulations were studied by Lim and McCann \cite{LM}. Recent work of Ben-Av et al.\ \cite{BA} treats at most seven lines in ambient dimension three. A recent public abstract of Eriksson \cite{Erik} reports further finite-support results through nine lines and arbitrary masses on at most seven directions.
+
+We investigate a different restriction, allowing unbounded support but requiring each line to have at most two nonzero coordinates in a common orthonormal basis. A targeted literature search on 22 December 2026 using the conjecture, coordinate planes, sparse vectors, two nonzero coordinates and randomized rounding located the preceding planar and general work, but not a matching arbitrary coordinate-two-plane theorem. Priority remains provisional.
+
+Fix an orthonormal basis $(e_i)_{i=1}^d$ of $\mathbb R^d$, $d\ge2$. Define
+\[
+ \Spar=\{x\in\RP^{d-1}:\text{at most two coordinates of }x
+ \text{ in this basis are nonzero}\}.
+\]
+We represent lines by unit vectors and write
+\[
+ \theta(x,y)=\arccos|x\cdot y|,\quad
+ A(x,y)=\tfrac2\pi\arcsin|x\cdot y|=1-\tfrac2\pi\theta(x,y).
+\]
+Call the set of its nonzero coordinate indices the exact support of a line.
+\begin{theorem}[Pairwise rounding]\label{thm:round}
+There exists a jointly measurable randomized assignment $c:\Spar\to\{1,\ldots,d\}$ satisfying
+\[
+ \Pr(c(x)=c(y))\le A(x,y)\quad(x,y\in\Spar).
+\]
+Equality holds unless $x,y$ have distinct exact two-coordinate supports sharing one index; in that remaining case the inequality is strict.
+\end{theorem}
+For positive weights $w=(w_1,\ldots,w_N)$ put $W=\sum_a w_a$ and define
+\[
+ H_d(w)=\min_{b:\{1,\ldots,N\}\to\{1,\ldots,d\}}
+ \sum_{i=1}^d\left(\sum_{a:b(a)=i}w_a\right)^2.
+\]
+\begin{corollary}[Exact finite weighted bound]\label{cor:finite}
+For all $x_1,\ldots,x_N\in\Spar$,
+\[
+ \sum_{a<b}w_aw_b\theta(x_a,x_b)
+ \le \frac\pi4\big(W^2-H_d(w)\big).
+\]
+The value is sharp for every weight vector. In particular for unit weights and $N=qd+r$, $0\le r<d$, the sharp value is
+\[
+ \frac\pi4\big(N^2-(d-r)q^2-r(q+1)^2\big),
+\]
+the exact conjectured value for every $N$.
+\end{corollary}
+\begin{corollary}[Continuum bound]\label{cor:continuous}
+Every Borel probability $\mu$ supported on $\Spar$ satisfies
+\[
+ \iint\theta(x,y)\dd\mu(x)\dd\mu(y)\le\tfrac\pi2(1-1/d).
+\]
+The bound is sharp.
+\end{corollary}
+\section{Pairwise rounding proof}
+\begin{lemma}\label{lem:product}
+For $a,b\in[0,1]$,
+\[
+ \arcsin(ab)\ge\tfrac2\pi\arcsin a\,\arcsin b,
+\]
+strictly for $0<a,b<1$.
+\end{lemma}
+\begin{proof}
+The endpoint cases are immediate. For $0<a,b<1$, write $\arcsin t=\sum_{n\ge0}u_n t^{2n+1}$ with $u_n>0$, convergent also at $t=1$. Normalize the $u_n$ to a probability law on nonnegative integers and let $R$ have that law. For an independent copy $R'$,
+\[
+ 2\operatorname{Cov}(a^{2R+1},b^{2R+1})
+ =\E[(a^{2R+1}-a^{2R'+1})(b^{2R+1}-b^{2R'+1})]>0.
+\]
+Both sequences strictly decrease, and the law has positive mass at $0$ and $1$, giving strictness. Restoring the normalizing factors proves
+$\arcsin(ab)>\arcsin a\arcsin b/\arcsin1$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:round}]
+Assign axis $e_i$ deterministically to color $i$. For each unordered coordinate pair $\{i,j\}$, $i<j$, identify its projective circle with $\mathbb R/\pi\mathbb Z$, placing $e_i$ at zero and $e_j$ at $\pi/2$. For a line $x$ in this circle let $I_x$ be its centered half-circle arc (length $\pi/2$), using a consistent half-open convention. Independently for each pair choose $s_{ij}$ uniformly in $I_{e_i}$. A line $x$ with exact support $\{i,j\}$ receives color $i$ if $s_{ij}\in I_x$, and color $j$ otherwise.
+
+The assignment is jointly measurable since there are finitely many planes and arc predicates are Borel. Let $\lambda_i(x)=\tfrac2\pi\arcsin|x_i|$. Within the plane $\{i,j\}$,
+\[
+ \Pr(c(x)=i)=\frac{|I_x\cap I_{e_i}|}{\pi/2}
+ =1-\frac{2\theta(x,e_i)}{\pi}=\lambda_i(x).
+\]
+The probability of color $j$ is $\lambda_j(x)=1-\lambda_i(x)$; all other probabilities vanish. These agree with the deterministic assignments of the coordinate axes.
+
+If $x,y$ are in the same coordinate plane, disagreement probability is the relative length of $I_{e_i}\cap(I_x\triangle I_y)$. The symmetric difference is invariant up to endpoints under the perpendicular shift by $\pi/2$, which complements both arcs. Its intersection with $I_{e_i}$ has half its full length, and the full length is $2\theta(x,y)$. Thus
+\[
+ \Pr(c(x)\ne c(y))=2\theta(x,y)/\pi,\quad
+ \Pr(c(x)=c(y))=A(x,y).
+\]
+If distinct exact two-coordinate supports intersect in the single index $i$, independence of plane cuts gives collision probability $\lambda_i(x)\lambda_i(y)$, while $|x\cdot y|=|x_i y_i|$. Lemma~\ref{lem:product} proves strict inequality. Disjoint supports do not collide and have $A=0$. If one line is a coordinate axis its collision probability is the corresponding marginal (or zero), exactly $A$; two axes also have equality. These cases exhaust all pairs.
+\end{proof}
+
+\section{Sharp angle bounds and equality}
+For finite weights apply Theorem~\ref{thm:round} to the configuration with the same random choices:
+\[
+ \sum_{a,b}w_aw_b A(x_a,x_b)
+ \ge \E\sum_{i=1}^d\left(\sum_{a:c(x_a)=i}w_a\right)^2
+ \ge H_d(w).
+\]
+The relation between ordered deficits and unordered angle sums gives Corollary~\ref{cor:finite}. Repeated lines pose no problem; they have common color, and $H_d(w)$ minimizes over all labeled assignments. Equality is attained by placing labels on coordinate axes according to a minimizing partition. For unit weights any two groups differing by at least two may be balanced to reduce the sum of squares strictly, giving the stated integer formula.
+
+For measures let $M_i=\mu(c^{-1}(i))$ be the random color masses. By bounded measurable integration,
+\begin{equation}\label{eq:mass}
+ \iint A(x,y)\dd\mu(x)\dd\mu(y)\ge\E\sum_i M_i^2\ge1/d.
+\end{equation}
+The balanced coordinate basis attains the bound.
+
+\subsection{Continuum equality}
+A plane $\{i,j\}$ is called active if the measure of lines with exact support $\{i,j\}$ is positive. Let the graph of active planes have vertex set $\{1,\ldots,d\}$ and edges the active coordinate pairs.
+\begin{theorem}[Continuum equality]\label{thm:equalcont}
+Equality in Corollary~\ref{cor:continuous} holds if and only if the active-plane graph is a matching, each unmatched axis carries mass $1/d$, and each matched plane, including its two coordinate axes, carries total mass $2/d$ with a measure invariant under perpendicular rotation in the projective circle.
+\end{theorem}
+\begin{proof}
+If two active planes share a coordinate, Theorem~\ref{thm:round} is strict on their product of exact-support lines. Its integral is then strictly positive (a positive measurable function on a set of positive product mass), so the first inequality in~\eqref{eq:mass} is strict. Thus equality forces a matching. Group each matched plane with both its coordinate axes, and each unmatched axis as a singleton. Under a matching, all pair gaps vanish almost everywhere and the first inequality in~\eqref{eq:mass} is equality.
+
+The second inequality is equality exactly when $M_i=1/d$ for every $i$ almost surely. Hence every unmatched axis has mass $1/d$. The sum of a matched plane's two color masses is its total mass, which must be $2/d$. Write $\nu$ for its measure including both axes. The color masses are $\nu(I_s)$ and $\nu(\text{circle}\setminus I_s)$: indeed $s\in I_x$ iff $x\in I_s$ except endpoints. Endpoints do not affect this for almost every $s$, since a finite measure has at most countably many atoms. The requirement is equal half-mass for almost every $s$ in the sampling half-circle; complementation under the perpendicular shift extends it to the full circle.
+
+To show equivalence with perpendicular invariance, let $H$ be the indicator of the centered half-circle; $F(s)=\nu(I_s)$ agrees almost everywhere with $\nu*H$. If $F$ is constant almost everywhere, its distributional derivative is
+\[
+ F'=\nu*(\delta_{-\pi/4}-\delta_{\pi/4})=0
+ \quad\text{on }\mathbb R/\pi\mathbb Z.
+\]
+Thus translating $\nu$ by $\pi/2$ leaves it unchanged. Conversely such invariance, with perpendicular half-open arcs complementary, gives equal half masses. This proves the classification.
+\end{proof}
+\subsection{Finite equality}
+\begin{theorem}[Finite equality]\label{thm:equalfinite}
+With unit weights and $N=qd+r$, equality in Corollary~\ref{cor:finite} holds if and only if:
+\begin{enumerate}
+\item the active-plane graph (positive number of lines of exact support) is a matching;
+\item each unmatched coordinate axis contains $q$ or $q+1$ lines;
+\item in every matched plane, including both axes, the two complementary half-circles each contain $q$ or $q+1$ lines for almost every cut center.
+\end{enumerate}
+Counts include multiplicities. With arbitrary finite positive weights, the corresponding necessary and sufficient condition is that the active-plane graph is a matching and almost every resulting assignment achieves the partition value $H_d(w)$.
+\end{theorem}
+\begin{proof}
+A positive strict pair gap excludes intersecting active planes. Under a matching all pair inequalities are equalities. Equality in the remaining expectation holds precisely when the finite assignment is minimizing almost surely. For unit weights the minimizing group loads are $q$ or $q+1$; the number of $q+1$ loads automatically equals $r$. Each matched plane's two loads depend only on its cut, and a perpendicular shift swaps them. Thus this almost-sure condition is exactly conditions 2--3. For general positive weights the same argument gives the partition criterion, which is finite since only finitely many cut intervals between line-induced boundaries occur in each plane.
+\end{proof}
+\section{Powered angles and \texorpdfstring{$p$}{p}-frame potentials}
+When $\alpha\ge1$, the normalized power $f_\alpha(x,y)=(2\theta(x,y)/\pi)^\alpha$ is at most $f_1(x,y)$. Thus the sharp finite weighted ordered maximum is $W^2-H_d(w)$, and the continuum probability maximum is $1-1/d$. The same orthogonal constructions attain equality. For $\alpha>1$, strictness when the normalized angle is in $(0,1)$ forces all distinct positive-weight directions to be mutually orthogonal, with weight-optimal loads in the finite case and $d$ equally weighted directions in the probability case. In the continuum, continuity implies that any distinct nonorthogonal pair in the support would have neighborhoods of positive product measure on which strictness holds. Orthogonal extremal directions need not be the original coordinate axes (e.g.\ two axes rotated in their coordinate plane).
+
+Likewise for $0<p\le1$, convexity of $\arcsin$ below its chord yields
+\[
+ |x\cdot y|^p\ge |x\cdot y|\ge\tfrac2\pi\arcsin|x\cdot y|=A(x,y),
+\]
+strict in the second inequality for $0<|x\cdot y|<1$.
+Hence the exact finite weighted ordered $p$-frame minimum is $H_d(w)$ and continuum minimum is $1/d$. Equality requires mutually orthogonal distinct support directions and the same weight-optimal or balanced loads as above. For unit weights the unordered off-diagonal minimum is $(H_d-N)/2$.
+
+\section{Scope}
+The pairwise rounding addresses the original exponent one in every ambient dimension, but relies on the common coordinate-two-plane structure: different exact two-coordinate supports intersect in at most one coordinate, enabling Lemma~\ref{lem:product}. It does not round arbitrary lines with three or more nonzero coordinates. All values and classifications here are exact, not asymptotic, and no numerical or computer-assisted search is required.
+
+\begin{thebibliography}{9}
+\bibitem{FT}
+L. Fejes T\'oth, \emph{\"Uber eine Punktverteilung auf der Kugel},
+Acta Math. Acad. Sci. Hungar. \textbf{10} (1959), 13--19,
+\href{https://doi.org/10.1007/BF02063286}{doi:10.1007/BF02063286}.
+\bibitem{FVZ}
+F. Fodor, V. V\'igh and T. Zarn\'ocz,
+\emph{On the angle sum of lines},
+Arch. Math. (Basel) \textbf{106} (2016), 91--100.
+\bibitem{BM}
+D. Bilyk and R. W. Matzke,
+\emph{On the Fejes T\'oth problem about the sum of angles between lines},
+Proc. Amer. Math. Soc. \textbf{147} (2019), 51--59,
+\href{https://arxiv.org/abs/1801.07837}{arXiv:1801.07837}.
+\bibitem{LM}
+T. Lim and R. J. McCann,
+\emph{Maximizing expected powers of the angle between pairs of points in projective space},
+Probab. Theory Relat. Fields \textbf{184} (2022), 1197--1214,
+\href{https://arxiv.org/abs/2007.13052v3}{arXiv:2007.13052v3}.
+\bibitem{BA}
+R. Ben-Av, X. Chen, A. Goldberger and K. Okoudjou,
+\emph{Fejes T\'oth's angle-sum conjecture for at most seven lines in $\mathbb R^3$, with an application to $p$-frame potentials},
+\href{https://arxiv.org/abs/2612.31643v1}{arXiv:2612.31643v1}, 2026.
+\bibitem{Erik}
+L. Eriksson,
+\emph{The Fejes T\'oth angle sum through nine lines},
+AIRR Working Paper ARR-2026-6KWSA3PP4Q8SGSWY, version 1, 22 December 2026.
+Public abstract indexed at \href{https://airr.science/subjects/formal-verification-7a7068d8/}{AIRR}; full manuscript not inspected.
+\end{thebibliography}
+\end{document}
+

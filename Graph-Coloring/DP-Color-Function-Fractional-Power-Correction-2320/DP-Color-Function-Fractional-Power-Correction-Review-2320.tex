@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\DP}{P_{\rm DP}}
+\title{A Polynomially Growing Defect for Robust Self-Similar Tilings and DP Color Functions}
+\author{Blake Stone\\\small Internal research review draft}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We strengthen the asymptotic counterexample to eventual quasipolynomiality of the DP color function constructed in the companion manuscript. A finite-window decoding property of the explicit fixed-zoom robust tile set of Durand, Romashchenko and Shen bounds the size of a clean periodic patch in terms of its shortest period. A smallest-square merging argument bounds the repair radius of \(K\) defects by a polynomial in \(K\), rather than exponentially. Together these give a fixed positive-power lower bound for the normalized DP correction, complementing the known square-root upper bound.
+\end{abstract}
+\begin{theorem}\label{main}
+There exist a finite connected simple graph \(G\), every edge of which is in a triangle, an integer-coefficient polynomial \(P_0(q)\), and constants \(c,C,\alpha>0\), such that, with \(n=|V(G)|\), for all sufficiently large positive even \(q\),
+\[
+ c q^\alpha\ \le\ \frac{\DP(G,q)-P_0(q)}{q^{n-7}}\ \le\ C q^{1/2}.
+\]
+In particular the normalized correction is not bounded by any fixed power of \(\log q\). The graph is the construction of \cite{Comp} with the specific robust fixed-zoom tile set of \cite[Theorem 12]{DRS}; no claim of optimality of either exponent is made.
+\end{theorem}
+\section{Finite-window decoding}
+Use the fixed-zoom robust tile set \(\mathcal T\) constructed in \cite[Sections 2 and 10]{DRS}. Let \(N\ge2\) denote its fixed zoom factor. We use a property of the actual construction, not just abstract global self-simulation: in a valid finite square, tile coordinates modulo \(N\) propagate along neighboring tiles; all complete aligned \(N\times N\) blocks decode to tiles of \(\mathcal T\), and adjacent complete blocks decode to matching tiles.
+
+Here is the source justification of that finite-window property. In Section 2.2, pp. 6--7 of the arXiv version, DRS retain the embedded coordinate layer modulo \(N\). Four macrocolors are represented by bits on the block borders; locally prescribed wires carry them to an accepting computation tableau in the central zone, which checks the simulated tile predicate. All these checks take place within the complete block, including reading the macrocolors on its own external tile sides. Matching edges between blocks give identical shared macrocolors. Section 2.3 makes that predicate exactly the same tile predicate, including the fixed program bits, at each higher level. Section 10, pp. 35--36, combines this fixed-point construction with a finite-window robustification, storing \(5\times5\) neighborhoods with overlapping consistency. The authors explicitly use the resulting finite-window block decoding outside the sum of the first \(k\) macro-scale neighborhoods of a hole, with no global extension assumption; the macrotiles are again tiles of the same robustified set. Consequently the finite-window argument uses the coordinates and local accepting tableau of the robustified fixed-point construction. One may discard another fixed number of block layers if using a window encoding of local checks; the constants below then increase by a fixed factor. For the described edge-color construction a complete aligned block suffices.
+
+\begin{lemma}\label{patch}
+A labeling of the plane invariant under a nonzero integer vector \(v\) cannot be valid on a square of side at least \(10\|v\|_\infty\).
+\end{lemma}
+\begin{proof}
+Write \(L\) for the side of the square in sites. On a valid square the coordinate layer equals the position modulo \(N\) up to a single offset, since the square is connected. If \(L>\|v\|_\infty\), it contains two sites separated by \(v\). Their tiles are equal by periodicity, so \(N\) divides both coordinates of \(v\).
+
+Keep only complete aligned blocks, whose grid contains a square of side at least \(L/N-2\). Decode each block by the finite-window property. Whenever two decoded sites differ by \(v/N\) and both are in this decoded square, their original complete blocks are translates by \(v\), have identical tile arrays, and decode equally. Thus the decoded valid square has the same relative periodicity condition, even if there is no global decoded plane labeling.
+
+Repeat while the vector is divisible by \(N\). After \(i\) steps, the side satisfies
+\[
+ L_i\ge L/N^i-2\sum_{j=0}^{i-1}N^{-j}\ge L/N^i-4.
+\]
+The current nonzero integral vector \(v_i=v/N^i\) has \(\|v_i\|_\infty\ge1\) and \(L_i\ge10\|v_i\|_\infty-4>\|v_i\|_\infty\). Thus coordinate equality forces another division at every such step, contrary to finite divisibility of a nonzero integer vector. The proof needs only relative periodicity inside each successive square. If extra fixed boundary layers are discarded in the local-window convention, replace \(10\) by a sufficiently large constant in this argument.
+\end{proof}
+\section{Polynomial-radius repair}
+Fix robustness constants \(c_1<c_2\) for \(\mathcal T\) as in \cite[Theorem 12]{DRS}, using integer-square neighborhoods. A finite transitive \(\mathbb Z^2\)-set is a quotient \(\mathbb Z^2/\Lambda\), with \(\Lambda\) a finite-index subgroup of \(\mathbb Z^2\). Let \(M\) be its order, and let \(\lambda\) be the shortest nonzero lattice-vector length in the maximum norm. A site of a tile labeling is defective if its tile fails to match its east or north neighbor. Removing all defective origins leaves a valid partial tiling.
+
+\begin{lemma}\label{radius}
+There are constants \(B>0\) and an integer \(p\ge1\), independent of the quotient, such that a tile labeling with \(K\ge1\) defective sites has \(\lambda\le BK^p\).
+\end{lemma}
+\begin{proof}
+Use the maximum-norm neighborhood of integer squares; if the robustness neighborhood is expressed in a different standard grid metric, enlarge the bounds below by a fixed factor. Choose an integer \(c\ge 2c_2+4\), and set \(p=c\) and \(B>1+2c_2+4\), enlarged if necessary to dominate these neighborhood diameters. Assume for contradiction \(\lambda>BK^p\).
+
+We maintain finitely many clusters, a partition of the as-yet-unhealed marked holes. Each cluster has a lifted integer square containing representatives of all its assigned quotient holes. If a cluster has mass \(m\) (number of marked holes), maintain the invariant that its square side is at most \(m^p\). Initially use a unit square for each hole. The square locations in the plane are arbitrary lifts; squares of different clusters need not be geometrically disjoint, and assigned holes are disjoint as quotient sites. All squares and their prescribed robustness neighborhoods inject into the quotient by the assumed lower bound on \(\lambda\).
+
+Choose a cluster having the smallest square side \(s\). If some other cluster has a hole with a lift in the \(c_2s\)-neighborhood of this square (including its interior), choose such a hole. Translate the entire other cluster's square by a lattice vector so that its representative of that hole equals the specified lift. Its side \(t\) satisfies \(t\ge s\). The chosen hole belongs to that translated square and is within \(c_2s\) of the smaller square. Therefore the union of both squares is contained in an integer square of side at most \(t+cs\): for example the small square lies in the maximum-norm \((c_2+1)s\)-neighborhood of the chosen hole, and enlarging the translated square by this amount in all directions suffices. Replace the two clusters by their union assigned to the enclosing square.
+
+If the two masses are \(m,m'\), the sorted bounds on \(s,t\) give
+\[
+ t+cs\le \max(m,m')^p+c\min(m,m')^p
+ \le(m+m')^p.
+\]
+Indeed, for \(u\ge w\ge1\), Bernoulli's inequality implies
+\((u+w)^p\ge u^p+p u^{p-1}w\ge u^p+c w^p\).
+This preserves the invariant. Other clusters remain unchanged, even if some of their holes happen to lie geometrically within the new square. The next step explicitly checks for such additional holes.
+
+If there is no other-cluster hole in the prescribed neighborhood, the square contains all of its own assigned holes and no others in the neighborhood. Because that neighborhood is injective, no other lift of an assigned hole appears there. Its \(c_2s\)-neighborhood minus the square carries a valid tiling, since all defective origins are among the marked holes. Invoke robustness, filling the square and possibly changing tiles within its \(c_1s\)-neighborhood while preserving the provided tiling outside that smaller neighborhood. The repaired neighborhood descends to the quotient. Since \(c_2>c_1\) are integers and \(s\ge1\), the unchanged outer margin prevents a newly mismatched adjacent pair across the modified region; every pair meeting a changed site lies inside the repaired neighborhood. Thus the repair introduces no defects and heals all holes of the chosen cluster. Delete it. Other clusters may still contain holes whose assigned tile happened to become valid earlier; they can safely remain marked until repaired. No other-cluster hole is changed by this repair.
+
+Each merge or repair decreases the number of clusters, so after at most \(K\) steps all holes are healed. A completely valid quotient labeling lifts to a valid plane tiling periodic under \(\Lambda\), contradicting aperiodicity. This proves the lemma.
+\end{proof}
+\begin{lemma}\label{defects}
+For the chosen tile set, every tile labeling of a finite \(\mathbb Z^2\)-set of \(M\ge1\) sites with \(K\) defective sites satisfies \(K\ge a M^\alpha\), for constants \(a>0,\alpha=1/(2p+1)>0\).
+\end{lemma}
+\begin{proof}
+First suppose the action is transitive. Every orbit has at least one defect, by aperiodicity. Choose a shortest nonzero lattice vector \(v\), of length \(\lambda\). A square of side \(L=\lceil 10\lambda\rceil\) cannot contain no defects, since lifting such a square would supply the clean periodic patch forbidden by Lemma \ref{patch}. For a fixed defective origin, at most \(L^2\) translations of the square in the quotient contain it; this upper bound holds even if the square does not inject, since the possible translated origins are images of at most \(L^2\) offsets. The union of these forbidden translated origins must exhaust the orbit. Hence
+\[
+ M\le K L^2\le C_0 K\lambda^2\le C_1 K^{2p+1}
+\]
+by Lemma \ref{radius}. Constants can absorb any fixed boundary-layer change in Lemma \ref{patch}. For an arbitrary finite action, decompose into orbits. With \(M_i,K_i\) the individual sizes and defect counts, sum the last inequality and use
+\(\sum_iK_i^{2p+1}\le(\sum_iK_i)^{2p+1}\).
+Rearrange to obtain the result.
+\end{proof}
+\section{Transfer to DP colorings}
+We use the graph and score from the companion manuscript \cite{Comp}; the transfer uses its proved exact estimates, not any additional asymptotics. In that construction the graph is a triangular presentation complex whose eventual minimizing full covers are flat. The flat actions have a central involution \(t\). For sufficiently large even \(q\), every minimizing action has no \(t\)-fixed labels: a fixed label incurs an order-\(q\) normalized penalty, whereas an explicit free action on \(q\) labels has normalized penalty \(O(\sqrt q)\). The \(q/2\) two-point \(t\)-orbits carry a finite \(\mathbb Z^2\)-action generated by the commuting translations. Local Boolean bit predicates encode tile choices and both outgoing matching tests.
+
+Denote by \(D'(\rho)\) the nonnegative integral total score deficit from \cite[Lemma 3 and score decomposition]{Comp}. Each failed local predicate at a \(t\)-pair contributes at least one to the deficit. If a tile code is invalid, replace it by any valid tile type; any defective site in the resulting labeling must already have had a failed predicate, because all successful predicates specify valid codes and both outgoing matches. Thus the number of defective sites of this labeling is at most \(D'(\rho)\). Lemma \ref{defects} yields
+\[
+ D'(\rho)\ge a(q/2)^\alpha.
+\]
+The two-rank inclusion--exclusion estimate of \cite{Comp} gives, for \(t\)-free actions, a graph-dependent constant \(K_0\) such that
+\[
+ \left|\frac{\DP(G,\rho)-P_0(q)}{q^{n-7}}-D'(\rho)\right|\le K_0.
+\]
+Apply this first to a minimizing action to obtain the claimed lower bound after absorbing \(K_0\), then to the explicit square-patch construction of \cite{Comp} with \(D'=O(\sqrt q)\) to obtain the upper bound. This proves Theorem \ref{main}. No matching power, limit constant, or exact asymptotic is claimed.
+
+\section{Scope}
+A search on December 22, 2026 of primary results on robust aperiodic tilings, logarithmic and power-law defect bounds for finite tori, and eventual DP color-function regularity located the DRS robust construction and its applications to sparse random errors, but no matching finite-quotient power-law argument or its DP-color consequence. Priority remains provisional. The quantitative result is a consequence of DRS's explicit fixed-zoom construction and robustness, not a new construction of an aperiodic tile set. The key extra step is merging a smallest cluster with an obstructing cluster, which changes the repair-radius bound from exponential in the number of holes to polynomial.
+
+\begin{thebibliography}{9}
+\bibitem{DRS} B. Durand, A. Romashchenko and A. Shen, Fixed-point tile sets and their applications, \emph{J. Comput. System Sci.} \textbf{78} (2012), 731--764, \href{https://doi.org/10.1016/j.jcss.2011.11.001}{DOI: 10.1016/j.jcss.2011.11.001}; \href{https://arxiv.org/pdf/0910.2415v7}{arXiv:0910.2415v7}, Sections 2.2, 2.3 and 10.
+\bibitem{Comp} B. Stone, The DP color function need not be eventually quasipolynomial, companion internal review manuscript, December 22, 2026, \href{https://github.com/blakestone-x/math}{research repository}.
+\end{thebibliography}
+\end{document}
+

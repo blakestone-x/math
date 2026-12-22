@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\title{A Nonsemialgebraic Convex Hull of a Fixed Connected-Tree Density Profile}
+\author{Blake Stone}
+\date{December 22, 2026 --- candidate for independent review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Using the connected-tree inequality undecidability theorem of the companion manuscript, we prove that the closed convex hull of a fixed finite tree-density profile is not semialgebraic, even allowing arbitrary real coefficients in a proposed description. The trees can all have diameter at most six. The proof uses a general effective-convexity lemma: a computably approximable compact convex body admitting a semialgebraic description over the reals also admits a decision algorithm for universal rational affine inequalities. The subtle point is that the original real coefficients might not be computable; we instead recover a boundary polynomial with computable coefficients from a dense computable sequence of boundary points.
+\end{abstract}
+
+\section{Statement}
+For ordinary graphon homomorphism densities \(t(F,W)\), our companion manuscript \cite{companion} proves that there is a single fixed finite family \(\mathcal S\) of connected trees of diameter at most six for which universal rational linear inequalities in the densities \(t(S,W)\), \(S\in\mathcal S\), are undecidable. From this we derive:
+\begin{theorem}\label{main}
+For some fixed finite family \(\mathcal S\) of connected trees of diameter at most six, the closed convex hull
+\[
+K=\overline{\operatorname{conv}}\{(t(S,W):S\in\mathcal S):W\text{ a graphon}\}
+\]
+is not semialgebraic over \(\R\), with arbitrary real parameters allowed. In fact, its relative boundary is not contained in any nonzero polynomial zero set in its affine span.
+\end{theorem}
+The last condition implies nonsemialgebraicity since a full-dimensional semialgebraic set has boundary contained in a finite union of algebraic hypersurfaces, by considering all nonzero polynomials in a defining Boolean formula. This geometric consequence is distinct from merely showing undecidability of inequalities, because arbitrary real parameters in a semialgebraic description could a priori encode noncomputable information.
+
+\section{An effective convexity lemma}
+Call a compact full-dimensional convex set \(C\subset\R^d\) rational-polytope approximable if there is an algorithm that, given \(n\), supplies a rational polytope \(P_n\subseteq C\) with Hausdorff distance at most \(2^{-n}\) from \(C\). We allow arbitrary finite rational vertex lists for these polytopes, so no efficiency is intended.
+\begin{lemma}\label{general}
+Let \(d\ge1\) and let \(C\subset\R^d\) be a rational-polytope approximable compact full-dimensional convex set. If the boundary \(\partial C\) is contained in the zero set of a nonzero polynomial with arbitrary real coefficients, then the following problem is decidable: given \(a\in\Q^d,b\in\Q\), decide whether \(a\cdot x+b\ge0\) for every \(x\in C\).
+\end{lemma}
+\begin{proof}
+A real number is called computable if an algorithm produces rational approximations to any prescribed positive dyadic error. We first construct a computable dense sequence in \(\partial C\).
+
+Fix a rational simplex contained in \(C\) with nonempty interior, a rational interior point \(p\) of that simplex, and a positive rational \(r\) such that the ball \(p+r B\) is contained in the simplex, where \(B\) is the closed Euclidean unit ball. Such a simplex exists because some \(P_n\) is full-dimensional: otherwise their approximation error tending to zero contradicts the positive inradius of \(C\). These finitely many rational data may be fixed in the decision algorithm. Enlarge each \(P_n\) by taking its convex hull with the simplex, preserving all approximation properties. Then
+\[
+P_n\subseteq C\subseteq P_n+2^{-n}B
+\subseteq p+(1+2^{-n}/r)(P_n-p).
+\tag{1}\label{radial}
+\]
+For the last inclusion, any \(x+2^{-n}u\) with \(x\in P_n\), \(u\in B\), is obtained by dilating about \(p\) the convex combination of \(x\) and \(p+ru\) with weights \(r/(r+2^{-n})\), \(2^{-n}/(r+2^{-n})\).
+
+For a nonzero rational vector \(v\), define
+\[
+\rho(v)=\max\{t\ge0:p+tv\in C\},\qquad
+\rho_n(v)=\max\{t\ge0:p+tv\in P_n\}.
+\]
+The latter is computable by rational linear programming on the finite vertex list. From \eqref{radial},
+\[
+\rho_n(v)\le\rho(v)\le(1+2^{-n}/r)\rho_n(v).
+\]
+The explicit bracket length tends to zero because \(\rho(v)\) is finite; thus \(\rho(v)\), and hence \(p+\rho(v)v\), is computable uniformly for rational \(v\ne0\).
+
+These boundary points are dense. Indeed the Minkowski functional \(\gamma\) of \(C-p\) satisfies \(\gamma(u+w)\le\gamma(u)+\gamma(w)\), by convexity, and \(\gamma(u)\le\|u\|/r\) by the inner ball. Therefore \(|\gamma(u)-\gamma(w)|\le\|u-w\|/r\). On nonzero vectors \(\gamma>0\) by compactness, and \(\rho(v)=1/\gamma(v)\) is continuous. Each ray from \(p\) reaches its boundary once; approximating a direction by rational vectors proves density.
+
+Suppose now \(P_*(x)\) is a nonzero real polynomial vanishing on \(\partial C\), with degree at most some fixed integer \(D\). Enumerate the above computable boundary points \(x_1,x_2,\ldots\) and all monomials of degree at most \(D\), say \(m_1,\ldots,m_N\). In coefficient space the conditions to vanish at all \(x_i\) are
+\[
+\sum_{j=1}^N c_j m_j(x_i)=0,\qquad i\ge1.
+\]
+The system has a nonzero solution given by \(P_*\). Its row space is finite dimensional, so finitely many of the displayed rows form a basis of the entire row space. Fix those rows and a nonzero minor of their matrix of order equal to the rank (if the rank is zero, the following is immediate). Entries of this finite matrix are computable reals. Select a free coefficient and set it to one, the other free coefficients to zero, then solve the invertible minor for the dependent coefficients. Division by a fixed nonzero computable number is computable, by approximating until it is separated from zero. The resulting coefficients are computable, not all zero, and solve the entire row system. Thus a nonzero polynomial \(P\) with computable real coefficients vanishes on the dense sequence, and by continuity on all of \(\partial C\). The finite row basis and minor are only needed to prove existence of an algorithm for this fixed set; no uniform procedure to recover them from arbitrary input sets is asserted.
+
+The real field generated by these finitely many computable coefficients admits effective field operations and exact sign tests. Here is why equality is decidable despite generally undecidable equality of computable reals. If the coefficient tuple is \(c=(c_1,\ldots,c_m)\), the ideal
+\[
+I=\{f\in\Q[X_1,\ldots,X_m]:f(c)=0\}
+\]
+has a finite set of rational polynomial generators, by the Hilbert basis theorem. For this one fixed tuple, hardcode such generators. Gr\"obner-basis ideal membership decides whether any rational polynomial vanishes at \(c\). For a nonzero polynomial value, approximate its computable real value until its sign is determined. Signs and equality of field elements follow by numerator and denominator tests. This gives an actual decision algorithm on rational polynomial expressions in the fixed tuple, although it does not give a uniform algorithm to determine \(I\) from a computable tuple.
+
+Take a sign-invariant cylindrical algebraic decomposition for \(P\) of \(\R^d\) over the field of its coefficients (equivalently its real closure); see \cite{BPR}. Its finitely many cells are connected semialgebraic sets with descriptions over the real closure of that field. Such algebraic coefficient extensions are computable: a real algebraic element over an effectively ordered subfield of \(\R\) can be represented by a polynomial and a root index, and its isolated real root is approximable to arbitrary precision by root isolation and rational bisection (the subfield contains \(\Q\)). Thus the finitely many constants in these cell descriptions are computable reals. Every cell on which \(P\) is nonzero avoids the boundary of \(C\), so by connectedness it lies entirely inside \(\operatorname{int}C\) or entirely outside \(C\). Fix the finite list of such cells lying inside. Since a nonzero polynomial has zero set with empty interior, their union is dense in \(\operatorname{int}C\). Since a closed convex body is the closure of its interior, the closure of that union is \(C\). This describes \(C\) by a first-order formula in ordered real fields with a fixed finite tuple of computable real constants (closure can be expressed by quantifying over arbitrarily small balls).
+
+We can now decide every rational affine inequality on \(C\). Treat the finitely many constants in this last formula as extra free variables. Effective quantifier elimination for real closed fields \cite{BPR} applied to universal nonnegativity of the input rational affine function on the set described produces a Boolean combination of rational polynomial sign conditions in the constant tuple. For this fixed tuple, the same finite ideal-generator and computable-sign argument above decides every such condition exactly. This yields the desired decision algorithm, with only fixed finite data hardcoded.
+\end{proof}
+
+\section{Tree profiles are rational-polytope approximable in their affine span}
+For a fixed finite family \(\mathcal S\), the finite simple graph profiles approximate every graphon profile with explicit uniform error. Sample the host on \(N\) independently uniform labels and independent conditionally generated edges. For any fixed source \(S\) with \(v=|V(S)|\), injective vertex maps give the exact expected homomorphism indicator, while non-injective maps have proportion at most \(\binom v2/N\). The variance of the average of all homomorphism indicators is at most \(v^2/N\), since two maps with disjoint images give independent indicators and the proportion of intersecting pairs is at most \(v^2/N\). Consequently, by Chebyshev's inequality and a union bound, there is a computable \(N=N(\epsilon,\mathcal S)\) such that for every graphon \(W\) some finite simple graph \(G\) of order \(N\) has all profile coordinates within \(\epsilon\) of those of \(W\).
+
+All finite host profiles are rational and are themselves graphon profiles. Hence their affine span is a rational affine space \(A\) equal to the affine span of \(K\) in Theorem \ref{main}: a finite spanning tuple of rational profiles exists, and this affine space is closed and contains the dense finite profiles, hence every graphon profile and its closed convex hull. Fix a rational affine coordinate isomorphism \(\phi:\R^d\to A\), including a rational inverse on \(A\), where \(d=\dim A\). In these coordinates \(C=\phi^{-1}(K)\) is compact convex full-dimensional. Taking the convex hull of all profiles of finite graphs on \(N\) vertices (transformed by \(\phi^{-1}\)) gives an inner rational polytope whose distance from \(C\) is at most a known fixed Lipschitz factor of \(\epsilon\). This follows by approximating each profile in every finite convex combination and then passing to the closure. Thus \(C\) is rational-polytope approximable. The case \(d=0\) would make every linear inequality trivially decidable on the single rational point, contrary to the companion theorem. We can therefore apply Lemma \ref{general}.
+
+If the relative boundary of \(K\) were contained in a nonzero polynomial zero set in its affine span, the same would hold for \(\partial C\) in the rational affine coordinates. Lemma \ref{general} would give an algorithm for all rational affine inequalities on \(C\), and hence for rational linear inequalities on \(K\) by the rational coordinate map. A linear inequality on \(K\) holds exactly when it holds on all graphon profiles, by convexity and continuity of linear functions. This contradicts the companion connected-tree inequality undecidability result. The relative boundary is therefore not contained in any nonzero polynomial zero set. If \(K\) admitted a semialgebraic description over arbitrary real parameters, composing with the affine map would give a full-dimensional semialgebraic description of \(C\). The product of the finitely many nonzero description polynomials would vanish on its boundary, since at a point where none vanish all signs remain constant in a neighborhood. This is impossible. Theorem \ref{main} follows.
+
+\section{Scope}
+This shows that even the closed convexified finite tree profile is not semialgebraic, not merely that the raw profile or an effective rational description fails. The proof is nonuniform in the fixed compact convex set, exactly what is needed to contradict undecidability of the fixed family's inequalities. It does not assert that one can recover a semialgebraic formula, a boundary polynomial, or the algebraic relation ideal uniformly from an arbitrary computable compact set. The result depends on the connected-tree undecidability theorem stated in \cite{companion}. The role of classical real algebraic geometry is standard; see \cite{BPR}. Targeted literature review did not establish an earlier matching bounded-diameter connected-tree convex-hull obstruction; this novelty assessment remains provisional.
+
+\begin{thebibliography}{99}
+\bibitem{companion} B. Stone, Undecidability of linear homomorphism-density inequalities in a fixed family of connected trees, companion candidate manuscript, December 22, 2026.
+\bibitem{BPR} S. Basu, R. Pollack and M.-F. Roy, \emph{Algorithms in Real Algebraic Geometry}, 2nd ed., Springer, 2006. \href{https://doi.org/10.1007/3-540-33099-2}{doi:10.1007/3-540-33099-2}.
+\end{thebibliography}
+\end{document}
