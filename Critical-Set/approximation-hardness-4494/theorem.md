@@ -1,0 +1,3 @@
+# Approximation hardness for minimum reversible f-Critical Set
+
+The two [separately proved](logarithmic.md) and [stronger-assumption](superlogarithmic.md) reductions rule out c log n-approximation for an absolute c>0 unless P=NP, and 2^{(log₂ n)^{1−ε}}-approximation for any fixed ε∈(0,1) unless NP has deterministic quasipolynomial algorithms. Both hold even on connected simple bipartite graphs of diameter at most four. This gives substantial negative answers to the approximation direction in Marcilon–Silva §5; no matching upper approximation factor is claimed. The separate [ETH runtime theorem](../tight-quadratic-parameter-exponent-4493/theorem.md) also now has a diameter-three lower-bound extension. Independently internally audited.

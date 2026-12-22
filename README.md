@@ -16,6 +16,8 @@ The following order ranks mathematical reach and completeness, not recency or th
 
 ### Detailed research ledger (22 December 2026)
 
+**[Reversible critical-set approximation hardness](Critical-Set/approximation-hardness-4494/theorem.md).** No logarithmic-factor approximation for sufficiently small positive constant times log n unless P=NP, and no 2^{(log₂ n)^{1−ε}} approximation under the standard stronger quasipolynomial assumption, even connected bipartite diameter≤4. Separately [ETH lower bound extended to diameter≤3](Critical-Set/tight-quadratic-parameter-exponent-4493/diameter-three-lower-bound.md). Independent internal audits passed.
+
 **[Tight quadratic parameter exponent for reversible critical sets](Critical-Set/tight-quadratic-parameter-exponent-4493/theorem.md).** Deterministic 2^{O(k²)} polynomial-input-time algorithm and no 2^{o(k²)} polynomial-input-time algorithm unless ETH fails, including connected bipartite diameter≤4 lower bound. Resolves the runtime gap explicitly identified in Marcilon–Silva's 2026 paper. Exact capped-cover DP, grouping reduction, independent audit and 3960 direct regression checks.
 
 **[Complete exact unit-quadric graph metric in all signatures over every number field, rank ≥6](Rational-Unit-Sphere-Connectivity/all-number-field-all-signatures-exact-unit-quadric-4492/theorem.md).** Exact components, distances and finite/infinite diameters, all parameters including ±1, with real angular and Lorentzian sheet parity criteria and the rank-six residual representation test. Seven-page review and full independently audited proofs. This extends the original rational Euclidean setting, not an integral-point theorem.
