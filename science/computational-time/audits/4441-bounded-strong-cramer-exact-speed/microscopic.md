@@ -1,0 +1,39 @@
+# Strong nonlattice Cramér bounded walks: microscopic exponential rates without spread-out
+
+Dec22. Exploratory rigorous component, not selected speed theorem. Assume bounded centered nondegenerate physical tilted p with strong nonlattice condition limsup_{|t|→∞}|p̂(t)|<1. This can hold for singular distributions with no AC convolution; do not assume spread-out. We prove exponential derivative/terminal constants and ladder overshoot in Kolmogorov/Wasserstein (NOT TV), and extend strong packet via threshold-continuity coupling. Actual singular heat/seam and local fixedness separate.
+
+## 1. Smoothed continuum inverse, then pointwise squeeze
+
+Since strong nonlattice excludes |p̂(t)|=1 at any nonzero t (would repeat at multiples), for each ε0>0 uniform |p̂(t)|≤ρ<1 outside |t|<ε0. Bounded support gives |p̂(t+iv)−p̂(t)|≤C|v| uniformly real t for |v| small. Ramp R0 compact nonnegative, R0''=p−δ0, Fourier R̂=(1−p̂(ξ))/ξ² removable at0 with mass σ²/2. Near0 double root isolated by centering, variance. Hence zero-free strip |Im ξ|≤η, inverse bound |1/R̂(ξ)|≤C(1+|ξ|²) throughout. Unlike spreadout case, no finite-measure inverse asserted.
+
+Take even nonnegative smooth compactly supported φ on [-1,1], ∫φ=1, φ_ε(x)=ε^-1 φ(x/ε), 0<ε≤1. Define inverse smoothing kernel Ψ_ε by Fourier \hat Ψ= \hat φ(εξ)/R̂(ξ). Analytic strip; along horizontal lines |Im ξ|≤η, integration by parts in smooth compact φ yields rapid decay in ε Reξ, uniformly ε, so ∫|\hat Ψ|≤C ε^-3. Shift contour to ±η (vertical integrals vanish by decay) yields |Ψ_ε(x)|≤C ε^-3 e^-η|x|. Exact R0*Ψ_ε=φ_ε (Fourier uniqueness finite measures). ∫Ψ_ε=1/R̂(0).
+
+Suppose f=o(x), locally bounded Borel, extend zero far left, (P−I)f=e=O(poly(x)e^-η1 x) pointwise right. F=R0*f with F''=e distributionally, sublinearity ⇒ F→F∞ exponentially. Associative convolution with Ψ_ε gives
+ (φ_ε*f)(x)=Ψ_ε*F(x)=F∞/R̂(0)+O(ε^-3 poly(x)e^-η2 x)
+by split shifts |z|≤x/2 and complement. Choose ε=e^-η2 x/6 giving exponential smoothed convergence. If f uniformly Lipschitz on right, recover pointwise error≤Cε. If f≥0 and e^-x f(x) nonincreasing (possibly discontinuous), first bound f uniformly for large x by positivity R0≥c on preceding fixed interval in F(x), since f(y)≥e^{y-x}f(x) for y≤x. Then bracket
+ e^-2ε (φ_ε*f)(x+ε)≤f(x)≤e^{2ε}(φ_ε*f)(x−ε)
+using monotone transformed f, even at atoms. This yields pointwise exponential rate for such f. Polynomially bounded f harmonic far right gives F affine; even φ mean zero, Ψ_ε convolution with affine preserves fixed affine coefficients (first moment depends R̂ and φ derivative0, independent ε). Same smoothed error + monotone bracket with polynomial factor gives affine pointwise asymptote for u=e^xH. No general inversion for arbitrary rough f asserted.
+
+Apply derivative r(x)=e^x p_D(e^-x)−x bounded and exponential forcing from branching product. Uniform Lipschitz: r'(x)+1 =E[(1−e^{-s𝒟})/s−𝒟e^{-s𝒟}], s=e^-x. Set b(y)=1−(1+y)e^-y, b'=y e^-y; tail P(𝒟>y)≤C/y from killed martingale/Green (density-independent). E b(s𝒟)/s =s^-1∫u e^-u P(𝒟>u/s)du≤C ∫e^-u du. Differentiation justified s>0, bounded derivative. Thus r→constant exponentially and γ exact constant. Terminal U_h positive sublinear and e^-h U_h nonincreasing, same branching Poisson forcing; recover exponential U_h→D_*>0 pointwise via squeeze. Exact high terminal atom mass exp-small. Local u harmonic asymptote gate likewise available.
+
+## 2. Strong nonlattice ladder renewal in interval metric
+
+Spatial Wiener–Hopf identity for original centered walk with strict ascending H_+=J and weak descending H_-≤0, both finite a.s.:
+ 1−p̂(t)=(1−E e^{-it H_+})(1−E e^{-it H_-}).
+Primary source Döring–Savov–Trottner–Watson arXiv:2312.13106, introduction pp.1–2 citing standard spatial factorization; directly checked Dec22. Since each factor modulus≤2, strong gap of 1−p̂ yields |1−\hat f_J(it)|≥c outside small neighborhood. Bounded J gives uniform strip extension, simple root at0 derivative EJ=m>0. Nonarithmetic and no other real zeros. Need not require |f̂_J|<1 uniformly; gap in 1−f̂ enough for renewal transform.
+
+Renewal measure U=Σ f_J^{*n} locally finite (positive probability J≥a, binomial bound). Laplace 1/(1−f̂_J(z)) for Re z>0. Convolve U with compact φ_ε above; Laplace multiplier \hat φ_ε(z)/(1−f̂_J(z)), integrable on ±η lines with integral ≤C ε^-1, by smooth Fourier decay and denominator gap. Shift contour across simple pole0 residue1/m. Smoothed density (U*φ_ε)(t)=1/m+O(ε^-1 e^-ηt), uniformly t>0. Inversion valid on +η because U exp-weighted finite, multiplier integrable; vertical sides vanish by smooth φ decay. For any real interval I=[t,t+Δ] bdd Δ, positivity gives compare exact U(I) with smoothed mass on expanded/shrunk intervals by ε (all choices ≥/> endpoints allowed). Thus
+ U(I)=Δ/m+O(ε+(Δ+ε)ε^-1 e^-ηt).
+Choose ε=e^-η t/3, get uniform interval discrepancy exp-small, exact renewal atom at t exp-small. This is Kolmogorov/interval estimate, not density or TV.
+
+Strict overshoot CDF at h:
+ π_h([0,x])=∫ f_J(dj) U({y≤h: h−j<y≤h−j+x}),
+clip y≥0≤h. For h>R, inner interval length min(j,x), endpoints as strict conventions; interval discrepancy uniform since y≥h−R. Hence sup_x|π_h([0,x])−(1/m)∫min(j,x)f_J(dj)|≤Ce^-ηh. Equilibrium CDF =∫_0^x P(J>o)do/m. Non-strict difference renewal atom at h exp-small. Bounded overshoot gives W1 exponential via quantile coupling, no TV claim (may be mutually singular). Thus V(d)=d+c+O(e^-ηd), b(d)=C+O(e^-ηd), exact killed harmonic and V(0+)=EJ, b(0+)=Ee^-J unchanged.
+
+## 3. Strong threshold packet despite only overshoot W1
+
+All-time seam mark counting and omitted sibling coupling use integrated Green, U convergence, no density, unchanged. Earlier spread-out proof compared marked mixtures by TV of π_{h-r}, now use W1 and threshold sensitivity. For q,q'≥1 with δ=q'−q∈[0,1], P_q conditional higher success threshold q' exactly has weight e^-δ U_{q'}/U_q, missing mass ≤C(δ+poly(q)e^-ηq), and higher relative packet obtained by shifting gaps +δ. On norm cutoff B, self matching shift cost≤C δ B. Direct occupation weighted norm tail (before any strong convergence) ≤C(1+q+ln B) B^-η0 by short-time Markov and Mallein delay as earlier. Thus for q,q'≈r large and |q−q'|≤e^-c r, d-Wasserstein(P_q,P_{q'})≤poly(r)e^-c' r (choose B=e^{c r/2}). No assumption of threshold density continuity.
+
+For compare h,h' large common r=min(h,h')/2, couple tilted seam overshoot distributions π_{h-r},π_{h'-r} by W1 exponential; except exponentially small probability overshoot difference≤e^-c r. Then corresponding P_{r-o},P_{r-o'} exponentially close using previous threshold sensitivity. Mark weights U_{r-o}/normalizer differ from constant1 exponentially, so coupling π directly and paying TV exp for weight correction suffices. Omitted siblings and count excess exp as before. Thus threshold packet laws P_h converge exponentially in complete strong matching metric. All subsequent exponential tip overshoot independence, recentering, marked interval intensity D_*, uniform power/log norms, entropy D_*EH=1 transfer; limiting overshoot Exp(1) by U threshold ratios even if finite h tips singular. Harmonic finite part replace V by affine before testing marked interval (individual V,b may jump), continuum reference constants unchanged.
+
+This is a substantive analytic extension to Cramér strongly nonlattice laws, independent internal cold audit passed; no actual selected speed. Real heat and seam need interval/BV rather than TV approximations, local invariant fixedness needs new argument because free adjacent-time TV can fail when convolution measures singular. In particular strong nonlattice does not imply p^{*n} vs p^{*(n+1)} TV convergence. Do not silently reuse that fixedness proof.
