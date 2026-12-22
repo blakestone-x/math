@@ -1,0 +1,683 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Pois}{\operatorname{Pois}}
+\title{A computable source-size threshold for exact random completion of trees}
+\author{Mathematical research manuscript}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an effective refinement of the eventual exact solution of the
+tree random-completion conjecture of Zhao, Wang and Zhou
+(arXiv:2612.25514v1, Conjecture 6.1).
+There exists a computable universal integer \(m_0\) such that for every
+tree with \(m\ge m_0\) edges, every graphon and every completion
+probability \(0<p<1\), the maximum gain equals the constant-graphon
+maximum, with precisely the optimal-degree regular graphons as equality
+cases. The earlier proof established existence but not effectivity of
+this threshold. Here we replace the compactness and slow-diagonal
+arguments by explicit moduli: quantitative conditional compound-Poisson
+stability, aggregate degree-power variance bounds, a fixed-hub
+comparison for completion bounded away from one, and an effective
+absolute high-completion cutoff. No numerical value of \(m_0\) is
+evaluated, and the finitely many source orders below it remain open.
+\end{abstract}
+
+\section{Statement and proof organization}
+For a symmetric measurable \(W:[0,1]^2\to[0,1]\), define
+\[
+ \Phi_{T,p}(W)=t(T,p+(1-p)W)-t(T,W),\quad
+ \Lambda_m(p)=\max_{0\le z\le1}[(p+(1-p)z)^m-z^m].
+\]
+Write \(q=1-p\), \(U=1-W\), \(u(x)=\int U(x,y)\,dy\), \(\delta=\E u\),
+\(D_s=1-su\), \(e_s=\E D_s\), \(X_s=1-sU\), and \(t_s=t(T,X_s)\).
+If \(m\ge2\), the unique scalar optimizing degree is
+\(\rho_m(p)=p q^{1/(m-1)}/(1-q^{m/(m-1)})\).
+A graphon with that constant degree attains equality by leaf integration.
+Let \(N\) count missing marks on the source after independent uniform
+vertex labels and independent conditional edge marks of probabilities \(U\).
+Then \(t_s=\E(1-s)^N\), and
+\[
+ \Phi_{T,p}(W)=\E[p^N\mathbf1_{\{N\ge1\}}].
+\]
+Write \(k\) for the nonleaf core size and \(b_v,l_v\) for the total degree
+and pendant count of its vertices.
+
+\begin{theorem}\label{thm:main}
+There is a computable integer \(m_0\) such that for every \(m\ge m_0\),
+every \(m\)-edge tree \(T\), every graphon \(W\) and every \(p\in(0,1)\),
+\[
+ \Phi_{T,p}(W)\le\Lambda_m(p),
+\]
+with equality if and only if \(W\) is degree-\(\rho_m(p)\) regular.
+\end{theorem}
+Effectivity is meant in the proof-theoretic, algorithmic sense:
+the constants in the finite elementary inequalities below can be
+bounded by rational computations, so a valid (possibly extremely large)
+integer \(m_0\) can be produced. We do not give an evaluated constant.
+The proof is an effective refinement of two companion exact proofs:
+the bounded-\(q\) comparison and the high-completion endpoint. We quote
+their algebraic and structural lemmas, identifying the corresponding
+estimates explicitly, and quantify all their limiting inputs and
+absorptions.
+
+\section{Quantitative missing-count approximation}
+Fix \(q_0>0\) and suppose \(q\ge q_0\). Put
+\[
+ L(q)=\max_{x\ge0}(e^{-qx}-e^{-x}),\qquad
+ \lambda_*=-\log q/(1-q).
+\]
+The scalar optimum satisfies \(\Lambda_m(p)\ge L(q)\) by the scalar
+trial bound (equivalently weighted arithmetic--geometric mean).
+Also \(L(q)/p\ge1/e\). A maximal matching of a tree has at least \(k/4\)
+edges: its endpoint set has size twice the matching size, and every
+nonleaf outside that set has at least two neighbors inside; acyclicity
+bounds their number by the size of the endpoint set.
+Thus if \(\Phi/p\ge1/(2e)\), then \(\delta k\le C(q_0)\).
+Indeed \(p^{j-1}\mathbf1_{j\ge1}\le r^{j-1}\) for \(r=1-q_0/2\), and
+the missing indicators on a matching are independent, giving
+\(\Phi/p\le r^{-1}(1-(1-r)\delta)^{k/4}\).
+
+\subsection{Mean-dense compound-Poisson lemma}
+We use the following quantitative form of the mean-dense count
+decomposition (the companion mean-dense proof, Sections 1--4,
+and uniform relative proof, Section 2):
+if an \(n\)-edge forest has \(n\delta\le C'\), the missing-count law
+is within total variation
+\[
+ C\big[C'/\sqrt{\log n}+(C'+(C')^2)e^{-c\sqrt{\log n}}
+                  +(C')^2 n^{-c'}\big]                 \tag{2.1}
+\]
+of a mixture of compound-Poisson counts, for \(C'\) at most a fixed
+power of \(\log n\). Here \(C,c,c'>0\) can be bounded absolutely.
+For clarity, the parameter choice giving (2.1) is
+\(K=\lfloor\sqrt{\log n}\rfloor\), \(D_j=n^{.1+.15j/K}\).
+Choose an interval \((D,D']\) containing at most \(2n/K\) total source
+degree and set \(\eta=(DD')^{-1/2}\).
+The degree-gap deletion, high-label exclusion, shared exceptional-label
+collision, ordinary-edge deletion, conditional dependency Poisson,
+exceptional Bernoulli Poisson and conditional mean-replacement errors
+are respectively bounded, up to absolute factors, by
+\[\begin{gathered}
+ C'/K+C'/D',\quad C'/(D'\eta),\quad
+ (C')^2D/(n\eta^2),\quad (C')^2D^2/(n\eta),\\
+ C'D\eta,\quad (C')^2/(n\eta^2),\quad (C')^2D^2/(n\eta).
+\end{gathered}\]
+These are the explicit deletion and dependency coupling bounds of the
+mean-dense lemma. Their sum gives (2.1), since \(D'/D=n^{.15/K}\);
+the exceptional-label probability is at most \(C'/(n\eta)\).
+This uses no qualitative diagonal in \(C'\).
+
+A conditional compound-Poisson law has positive-event intensity
+\(\mu\) and multiple-mark intensity \(\theta\) (the latter counts
+Poisson events whose sizes are at least two). Its normalized gain
+is at most
+\[
+ F_q(\mu)-e^{-q\mu}(1-e^{-pq\theta})/p,\qquad
+ F_q(x)=(e^{-qx}-e^{-x})/p .
+\]
+The scalar gap is exactly
+\[
+ F_q(\lambda_*)-F_q(\lambda_*+z)
+ =\frac{e^{-q\lambda_*}}p (p+qe^{-z}-e^{-qz})
+ \ge c(q_0)\min(z^2,1) .                              \tag{2.2}
+\]
+For \(|z|\le1\) this is strong convexity of the exponential; outside
+it follows by the monotonicity of the scalar gap away from its minimum.
+If a mixture has normalized deficit at most \(a\), then
+\[
+ \E\min((\mu-\lambda_*)^2,1)+\E\min(\theta,1)\le C a,
+ \quad \mathbb P(\mu>M_*)\le Ca                      \tag{2.3}
+\]
+for a fixed \(M_*=M_*(q_0)>\sup\lambda_*+1\).
+On \(\mu\le M_*\) the multiple penalty is at least \(c\theta\).
+Dropping the multiple events and coupling Poisson means gives
+\(\TV(N,\Pois(\lambda_*))\le C\sqrt a\) for this mixture.
+All these constants are explicit from (2.2) and the compact interval
+for \(\lambda_*\).
+
+\subsection{Growing and small cores}
+For \(k\ge\sqrt{\log m}\), put \(L_k=(\log k)^{1/8}\). Call a core
+vertex heavy if \(l_h>L_k\max(1,d_C(h))\). Delete the core edges
+incident to heavy vertices, preserving their pendant stars.
+The remaining light forest has at most \((1+2L_k)k\) edges, and its
+mean missing count is \(O(L_k)\).
+Put \(c=1-r\), \(B_h=\E e^{-cl_hu}\), \(A=\prod B_h\).
+Since normalized gain is at most \(r^{-1}A\), near-optimality bounds
+\(A\) below. Weighted deletion of the incident core edges costs
+\(O(1/L_k)\) in normalized gain: for each deleted edge with heavy
+endpoint \(h\), integration against the heavy-star discount is at most
+\((C/l_h)(1-B_h)A/(B_hB_j)\), where \(B_j=1\) if the opposite
+endpoint is light. Use \(d_C(h)/l_h\le1/L_k\) and
+\(A\sum-\log B_h\le1\).
+Conditional on heavy labels, their leaf marks are independent
+Bernoulli variables with sum of means \(\Lambda=\sum l_hu_h\).
+Poisson mismatch on \(\Lambda\le c^{-1}\log L_k\) is
+\(O(\log^2 L_k/L_k)\); on its complement both normalized gains
+are \(O(L_k^{-1})\).
+Apply (2.1) to the independent residual if its size is at least
+\(\sqrt{k}\), else discard it at cost \(O(k^{-1/2})\).
+The result is a conditional compound-Poisson surrogate whose normalized
+deficit is at most
+\[
+ a\le \zeta+C(\log k)^{-1/10},\qquad
+ \Phi/p\ge L(q)/p-\zeta .                             \tag{2.4}
+\]
+By (2.3), \(\Lambda\le M_*\) except on probability \(O(a)\).
+On this event weighted deletion converts to ordinary deletion
+probability by factor \(e^{cM_*}\), and the original heavy Bernoulli
+counts couple to Poisson at cost \(O(M_*^2/L_k)\).
+This proves the same total variation bound for the actual count.
+
+For \(k<\sqrt{\log m}\), choose a pendant-count gap
+\((D,D']\) in the exponent range \([1/4,3/4]\) having no pendant
+count and \(D'/D\ge e^{c\sqrt{\log m}}\), by partition into \(k+1\)
+intervals. Heavy counts exceed \(D'\), light counts are at most \(D\).
+At least one heavy vertex exists. Set \(\eta=(DD')^{-1/2}\),
+\(A_0=\{u\le\eta\}\), \(\alpha=|A_0|\), \(\beta=1-\alpha\).
+Restrict heavy labels to \(A_0\), delete incident core edges and
+change the residual host to have all edges incident to \(A_0\) present.
+The errors in normalized gain are bounded by
+\[
+ a_m=C(q_0)e^{-c(q_0)\sqrt{\log m}}:
+\]
+the omitted heavy-label tuples are discounted by \(e^{-cD'\eta}\);
+deletion costs \(k\eta\), residual host change at most
+\(2(kD+k)\eta\), and heavy Poissonization has exponentially small error.
+The weighted scalar inequality of the universal-set lemma is
+\[
+ \alpha[x^q(p+q\alpha)^n-x\alpha^n]\le L(q)
+ \quad (0\le x,\alpha\le1,\ n\ge0).
+\]
+More precisely its upper bound is \(\alpha L(r_\alpha)\), where
+\(r_\alpha=-\log(p+q\alpha)/(-\log\alpha)\).
+It gives a strict effective measure gap. For \(a=-\log\alpha\),
+\(r_\alpha\) is the average of
+\(s(t)=qe^{-t}/(p+qe^{-t})\) on \([0,a]\). Since
+\(|(\log(s(1-s)))'|\le1\),
+\[
+ r_\alpha-s(a)\le (ae^a/2)r_\alpha(1-r_\alpha).
+\]
+The derivative of \(\log[e^{-a}L(r_\alpha)]\) is at most
+\(-1+e^a/2\le-1/4\) for \(a\le\log(3/2)\), and is strictly
+negative for larger \(a\) by the weighted scalar lemma.
+Hence \(\beta\le C(\zeta+a_m)\). The actual restriction weight
+is \(\alpha^h\), where \(h\) is the number of heavy vertices.
+The stronger bound \(\alpha^{h-1}L(q)\) shows
+\(1-\alpha^h\le C(\zeta+a_m)\), even when \(h\) grows.
+
+The residual need not have small size; we retain it via independent
+flags. Sample labels and missing edges with labels in \(A_0^c\),
+then independently flag each source vertex with probability \(\beta\).
+Conditional on the flags of one bipartite shore, the residual count
+has law \(\sum_i k_i I_i\), where \(k_i\ge1\) and the \(I_i\)
+are independent Bernoulli \(\beta\); let \(n_0\) be their number.
+Together with heavy \(\Pois(\Lambda)\), the conditional normalized
+gain is at most \(Ce^{-c(\Lambda+\beta n_0)}\) and at most
+\(L(q)/(p\alpha)\) by the weighted scalar inequality.
+Thus \(\Lambda+\beta n_0\le M_*\) except with probability
+\(O(\zeta+a_m)\), increasing \(M_*\) by an effective constant.
+Poissonize these flags on this event with error
+\(n_0\beta^2\le M_*\beta\), and restore original heavy count
+and labels with the earlier bounds. Applying (2.3) once more proves
+\[
+ \TV(N,\Pois(\lambda_*))
+ \le C(q_0)\big[\sqrt\zeta+(\log\log m)^{-1/20}\big] .   \tag{2.5}
+\]
+For \(\zeta=0\) this holds at every hypothetical nonoptimal equality
+or violation. The same construction, with a heavy-discount case split
+\(A<L_k^{-1/3}\) vs \(A\ge L_k^{-1/3}\) when not near-optimal,
+gives the quantitative uniform value upper error
+\(C(q_0)(\log\log m)^{-1/24}\) for \(\Phi/p-L(q)/p\).
+We only need (2.5) below.
+
+\section{Quantitative aggregate degree-power variance}
+For a hypothetical nonoptimal equality or violation, set
+\(\sigma_s=\sum_{v\in C}\Var(D_s^{b_v-1})\).
+We show
+\[
+ \sup_{q_0\le s\le1}\sigma_s + k\E u^2
+ \le C(q_0)(\log\log m)^{-1/100000}                 \tag{3.1}
+\]
+for sufficiently large \(m\).
+All moments and products used in the companion proofs are bounded
+below by positive constants from (2.5), matching and pendant-star
+deletion. Median-centered degree-power differences are uniformly
+comparable as \(s\) ranges over \([q_0,1]\); in particular
+\(k\Var u\le C\sigma_s\).
+
+We describe explicitly the quantitative strengthening of the
+mean-dense aggregate-variance lemma. Use the \(D,D',\eta\) split
+of (2.1). Write \(\mu_R,\theta_R\) for its conditional compound-Poisson
+positive and multiple intensities, and suppose that \(\mu_R\) has
+bounded deterministic center \(c_R\) with truncated squared deviation
+at most \(a\), and \(\E\min(\theta_R,1)\le Ca\).
+The high-source weighted row sum is independent over high labels.
+The decomposition \(\mu_R=C_R+\sum d'_v u_v+\text{error}\) has
+error bounded by \(\theta_R\) plus a positive term of mean
+\(O(\epsilon_{\rm host}C')\), where
+\(\epsilon_{\rm host}\le C'/(n\eta)\), as in the mean-dense variance lemma,
+Section 2. Bounded Lipschitz exponentiation and multiplication of the
+independent moments therefore bound their summed exponential-power
+variance by \(C(a+\epsilon_{\rm host}C')\).
+Fractional powers \(s\ge q_0\), ordinary binomial-exponential error,
+exponent shifts and law transfer cost
+\(O(\eta C'+H\delta+H\epsilon_{\rm host})\) for \(H\) high vertices.
+The low ordinary vertices cost \(O(D\eta C')\), exceptional-row
+substitution \(O(n\epsilon_{\rm host}^2)\); low vertices with at least
+two low neighbors are controlled by \(O(a)\) multiple intensity.
+For the remaining special degree-two vertices with one high and one
+low neighbor, let their number be \(r\). For \(\tau>0\), rows
+\(u<\tau\) contribute at most \(r\tau\delta\).
+For exceptional rows \(E_\tau=\{u\ge\tau\}\), the independent
+high-label sums from the mean-dense lemma have mean at least
+\(c\tau^2r|E_\tau|\), second moment at most \(C\tau^{-2}\) times
+the squared mean, and are bounded by \(\theta_R\).
+Paley--Zygmund and (2.3) give
+\(r|E_\tau|\le Ca/\tau^4\), provided \(a\ll\tau^2\).
+Thus the special contribution is at most
+\(C(r\tau\delta+a/\tau^4)\).
+Degree-gap restoration costs \(O(\delta\#\text{deleted edges})\).
+All these terms are the elementary estimates in the mean-dense
+aggregate-variance lemma (Sections 1--3), without a slow limit of
+\(\tau\).
+
+For \(k\ge\sqrt{\log m}\), put \(R=(\log k)^{1/10000}\).
+If \(m/k\le R^{100}\), directly use (2.1) with \(C'\le CR^{100}\)
+and \(a\le CR^{-4900}\). Take \(\tau=R^{-110}\);
+the special contribution and aggregate variance are at most
+\(CR^{-10}\). Median comparison gives
+\(k\E u^2\le C\sigma_s+C/k\).
+Otherwise use an initial heavy threshold \(R^{30}\).
+The heavy leaf sum is at least \(m/2\), and the heavy intensity
+tail \(\mathbb P(\Lambda>M_*)\le CR^{-29}\) follows from the same
+coupling argument as (2.4). For \(\tau=R^{-5}\) and
+\(a_\tau=|\{u\ge\tau\}|\), symmetry gives
+\(\mathbb P(u\ge\tau a_\tau/2)\ge\tau/2\):
+the row mass into this set has mean at least \(\tau a_\tau\)
+and is bounded by \(a_\tau\).
+The heavy weighted independent labels therefore satisfy
+\(\mathbb P(\Lambda\ge\tau^2 a_\tau m/16)\ge\tau/4\).
+The intensity tail forces \(a_\tau\le C/(m\tau^2)\).
+Hence \(k\E u^2\le C(R^{-5}+R^{-90})\).
+
+Now rechoose the smaller heavy threshold \(R\).
+The surrogate deficit is \(a\le C\log^2R/R\).
+Its heavy intensity and residual positive intensity are independent
+nonnegative summands. Each has truncated squared deviation \(O(a)\)
+from a bounded deterministic center: take an independent copy of
+one summand and share the other; use (2.3) and average over the copied
+summand. Thus multiplication of independent exponential moments
+bounds the heavy summed variance by \(O(a+1/R)\), including
+binomial approximation and the exponent replacement \(l_h\) to
+\(b_h-1\). Apply the preceding mean-dense aggregate bound to the
+residual with \(C'\le CR\), \(\tau=R^{-1/10}\), or discard a residual
+of fewer than \(\sqrt{k}\) edges. The special count obeys \(r\le k\),
+so the residual aggregate is \(O(R^{-1/10})\).
+Restore the heavy-light edges by rooting their forest at heavy bases:
+a parent-heavy flag costs \(O(k\E u^2)\); the summed squared
+heavy-child-count increments on \(u\le1/R\) cost \(O(1/R)\)
+since each heavy child has \(l_h>R\) leaves and
+\(\sum\E\min(l_hu,1)\) is bounded; the complementary tail costs
+\(O(R^2 k\E u^2)\). These are the degree-restoration estimates of
+the all-source aggregate lemma, Section 5.
+The total variance is \(O(R^{-1/10})\).
+
+For \(k<\sqrt{\log m}\), the pendant-gap construction above has
+\(\beta\le C e^{-c\sqrt{\log m}}\) and the same bound on the
+compound-Poisson deficit. Independent exponential heavy moments
+give their aggregate variance at this rate; normalized restriction
+cost \(h\beta\) and binomial replacement \(O(1/D')\) are smaller
+than a fixed inverse power of \(\log\log m\).
+Light vertices have \(b_v-1\le D+k\) and \(u\le\eta\) on \(A_0\).
+Thus their summed variance is at most
+\(Ck(D+k)^2\eta^2+Ck\beta\), exponentially small in
+\(\sqrt{\log m}\). The same holds for \(k\E u^2\) and for
+\(k\delta\le k(\eta+\beta)\). If \(k=1\), the star is exact
+directly, or shift the single heavy exponent down by one
+with error \(O(\delta)\).
+Since \(\log k\ge\tfrac12\log\log m\) in the growing-core case,
+these estimates prove (3.1).
+
+\section{Effective bounded-\(q\) exact threshold}
+We quantify the bounded-\(q\) companion comparison, whose structural
+steps are finite cut separation, oriented giant-star expansion and
+strict scalar/covariance margin. Let
+\[
+ S_0=\sup_s\sigma_s,\quad v=k\E u^2,\quad
+ t_0=\TV(N,\Pois(\lambda_*)),\quad
+ \Theta=S_0+v+t_0+1/k
+\]
+in the growing-core case. For small cores use
+\(\Theta=S_0+t_0+k\delta\).
+All constants here depend only on \(q_0\) except those marked with
+a giant cutoff \(\eps\), chosen fixed below.
+
+Mark the core vertices of core degree at least \(\eps k\), at
+most \(2/\eps\), and separate them into one-hub components with at
+most \(2/\eps\) cut edges. Replace cut kernels by
+\(Q_s=D_s\otimes D_s/e_s\), equivalent to artificial pendant
+factors and their denominators. Orient every remaining giant-to-child
+edge away from its giant. In small cores mark no giants.
+The retained exponents \(c_i\) are \(b_i-1\) at oriented children,
+\(b_i\) elsewhere, and \(P_s=e_s^{-r}\prod_i \E D_s^{c_i}\),
+where \(r\) counts original nonoriented core edges.
+
+The oriented scalar margin (companion scalar-product lemma)
+is \(P_q-P_1\le\Lambda_m-c_0\int S_s\,ds\), where \(S_s\)
+is the aggregate variance on retained exponents \(c_i\ge2\).
+Here \(c_0>0\) is uniform in \(\eps\). Its AM--GM spread absorption
+is effective: for the top exponent \(a_*=\max(c_i-1)\), the
+Jensen spread is \(O(S_0\sum\Var_\nu Y_i)\); additional zero
+atoms cost \(k z_{\max}^2\), bounded by
+\[
+ C[1/(\eps^2 k)+v+ku_0^2]\Var D_s^{a_*}\le C_\eps\Theta\Var D_s^{a_*}
+\]
+using the sharper median first-moment estimate in the oriented
+scalar lemma, \(a_*\ge\eps k/2\), and \(ku_0^2\le2v\).
+When no hubs there is only one extra mean atom, costing
+\(O(\delta)\) of the positive margin.
+All moment medians can be bounded below once \(S_0\) is sufficiently
+small, from the pendant product lower bound.
+
+The weighted rooted-message contraction has coefficient
+\(C[\tau+k\mathbb P(u>\tau)]\le C(\tau+v/\tau^2)\).
+Choosing \(\tau=v^{1/3}\) yields \(Cv^{1/3}\).
+Thus finite cut restoration error and its derivative are
+\(C_\eps\sqrt\delta\,\sigma_s\), by the row-zero residual
+\(X_s-Q_s\), its derivative HS bound and two terminal rooted
+messages per nonempty residual cut component.
+For ordinary branch messages the raw spectral telescope gives
+total error/derivative \(C\sqrt{\delta J}\,\sigma_s\) and summed
+squared normalized root error/derivative \(C\delta J\,\sigma_s\),
+where \(J\) is the ordinary core maximum degree.
+The constants are uniform in \(\eps\): all raw hybrid conditional
+messages and derivatives bounded by elementary bounds
+\(e_s^{-k}\le e^{2C}\), \(\sup_j j(1-q_0)^{j-1}\le q_0^{-2}\).
+Here \(\delta J\le C\eps\), or \(\delta J\le k\delta\) with no hubs.
+
+For giant-star nonlinear expansion the same weighted kernel estimate
+gives quadratic and derivative errors
+\(C_\eps\Theta^{1/3}\sigma_s\); the contribution from \(D_s<1/2\)
+is controlled by \(\sup_{b\ge\eps k/2}\operatorname{poly}(b)2^{-b/2}\)
+and the median bound \(\mathbb P(u>1/2)\le C\sigma_s/k\).
+Tilt-derivative error by weighted Cauchy--Schwarz is
+\(C\Theta^{1/6}\sigma_s\).
+For the signed covariance at a hub \(h\), restrict to
+\(A_h=\{u\le C/J_h\}\), \(J_h\ge\eps k/2\).
+The squared norm of \(U\) acting on the centered tilt part from
+the complement is at most
+\((C/J_h)[\tau|\bar A_h|+\mathbb P(u>\tau)]\).
+Now take \(\tau=k^{-1/3}\), use
+\(|\bar A_h|\le C\Var D_s^{b_h-1}\) and
+\(\mathbb P(u>\tau)\le C\sigma_s/(k\tau^2)\).
+The resulting covariance error is \(C_\eps\Theta^{1/6}\sigma_s\);
+the median mean-shift estimate uses
+\(\sqrt{k}\E|u-u_0|\le C_\eps\sqrt{\sigma_s}\sqrt\Theta\).
+The strict contribution of unit oriented children has both
+generic lower bound minus the stated error and sharper bound
+\(c n_h\Var u-C\Var D_s^{b_h-1}\) minus this error,
+with \(c,C\) independent of \(\eps\) (the mixed term is
+absorbed by Young's inequality). These are the two signed
+covariance bounds of the companion comparison, with the
+\(o(\sigma_s)\) terms replaced by the displayed modulus.
+
+Consequently the exact expansion is
+\(t_s=P_s(1+\sum_h L_h^0+E_s)\), with pure linear corrections
+and
+\[
+ |E_s|+|E_s'|\le (C_1\sqrt\eps+C_\eps\Theta^{1/6})\sigma_s .
+\]
+For small cores it is instead \(C\sqrt{k\delta}\,\sigma_s\) with
+no linear corrections. The approximation (2.5) applied to bounded
+tests \((1-s)^N,-N(1-s)^{N-1}\) yields
+\(qP_q/P_1=1+O(p(t_0+S_0))\), uniformly even as \(p\to0\).
+Uniform variance comparability and integration of the scalar and
+signed covariance margins therefore yield
+\[
+ \Phi-\Lambda_m
+ \le[-c_2+C_3\sqrt\eps+C_\eps\Theta^{1/6}]
+         \int_q^1 \sigma_s\,ds                       \tag{4.1}
+\]
+with \(c_2>0\) independent of \(\eps\). Omit the \(\eps\) term in
+small cores.
+Choose rational \(\eps>0\) so \(C_3\sqrt\eps<c_2/4\) and the
+ordinary spectral ratio is \(<1/2\). Then choose rational
+\(\Theta_*>0\) so \(C_\eps\Theta_*^{1/6}<c_2/4\) and the preceding
+finite lower-bound, median and cut-mean conditions hold.
+By (2.5), (3.1), any
+\[
+ m\ge \exp\exp\big((C(q_0)/\Theta_*)^{100000}\big)
+\]
+after enlarging the effective constant for the elementary preliminary
+conditions suffices. The inequality is strict if \(\Var u>0\).
+This proves a computable bounded-\(q\) threshold.
+
+\section{Effective absolute high-completion cutoff}
+It remains to choose an absolute \(q_*>0\) so that the exact inequality
+holds for \emph{every} finite tree when \(0<q\le q_*\).
+We quantify the high-completion companion proof. Set
+\(\ell=\log(1/q)\), and fix core split exponent \(K=12\).
+The universal entropy/forest expansion covers explicitly
+\(q\le1/(2m)\) or \(q\Delta\le1/100\).
+Otherwise \(m>e^\ell/2\), \(q\Delta>1/100\).
+Thus any negative power of \(m\) is exponentially small in \(\ell\).
+
+The matching, star and quadratic host lemmas give
+\[
+ k\delta\le C\ell,\qquad \delta\le Cq\ell,\qquad
+ \delta\le C(\ell/m+q^2\Delta^2\ell^2/m^2).
+\]
+Original summed log moment deficits are \(O(\ell)\), completed
+\(O(q\ell)\). For the symmetric rank-one scalar proxy, put
+\(S=\sum H_{b_i}(1)\), where
+\(H_c(s)=\E(\sqrt{D_s^c/\E D_s^c}-1)^2\).
+Its scalar tangent spread is \(o(S)\) with explicit modulus:
+if \(\Delta\le m^{2/3}\), all normalized degree powers bounded
+and the spread is at most \(C\delta\Delta S\);
+otherwise split top-power Hellinger at
+\(a=(\delta\ell)^{1/2}\). Above \(a\), the crude spread
+\(C\delta\ell\le CaS\); below it the refined Jensen estimate
+gives \(C H_*^2m/\Delta^2+C H_*\sum H_i/b_i\le CaS\).
+Thus the strict symmetric margin is at least \(c q S\)
+with fixed \(c>0\), at an effective \(\ell\) cutoff.
+For \(\Delta\le m^{2/3}\), ordinary relative spectral errors
+are at most \(Cs\sqrt{\delta\Delta}S\) in log density;
+the original density is at most \(Cq\ell\), so the scalar margin
+dominates at an effective cutoff since
+\(\delta\Delta\ell^2\le C\operatorname{poly}(\ell)e^{-c\ell}\).
+
+\subsection{Polylogarithmic cores}
+Take \(k\le\ell^{34}\). For the independent pendant label sum
+\(L=\sum_i l_i u_i\), restrict to \(qm u\le q^{1/4}\).
+The excluded mass is at most \(Cq^{3/4}\ell k\).
+Conditional mean bounds and Jensen imply
+\(A_i=\E(1-u)^{l_i}\ge c e^{-l_i\ell/m}\);
+original core deletion relative error is \(O(k\delta/\sqrt q)\).
+To compare binomial and exponential moments split
+\(l_i\le\ell^{40}\) (total error exponentially small)
+from larger \(l_i\). On \(l_i u\le4\ell\) the relative
+log gap is \(O(\ell^2/l_i)\), and the exponential tail is at
+most \(q^4\). Summed relative error is \(O(\ell^{-4})\)
+plus exponential terms. With \(t_1\le q(\ell+1)\), this gives
+\(\E e^{-L}=t_1+O(q\ell^{-3})\).
+Completed error is bounded by \(q\operatorname{poly}(\ell)q\).
+
+For \(G_q(x)=(1-e^{-qx}+e^{-x})/q\), unique minimizer
+\(\lambda_*=\ell/(1-q)\), the loss bound gives
+\(\E[G_q(L)-G_q(\lambda_*)]\le C\ell^{-3}\).
+Its pointwise gap bounds
+\(c(e^{-(L-\lambda_*)/2}-1)^2\) uniformly for small \(q\):
+on bounded deviations use curvature, on positive deviations the
+monotone gap and bounded squared difference, and on large negative
+deviations use \(e^{-z}-qe^{-qz}\) in the second derivative.
+Thus \(\E e^{-(L-\lambda_*)}=1+O(\ell^{-3/2})\), and
+normalizing the joint exponential tilt has Hellinger deficit
+\(O(\ell^{-3})\). Independence gives the product of single-factor
+Hellinger affinities, hence aggregate exponential Hellinger
+\(O(\ell^{-3})\). Transfer to binomial and total-degree powers
+by the summable relative errors above and degree increments
+\(O(k\delta)\). We obtain \(S\le C\ell^{-3}\) and
+\(P_1/q=1+O(\ell^{-3/2})\).
+The Hellinger rooted induction coefficient is
+\(O(k\delta+S)\), and the relative cut telescope costs
+\(Cs(k\sqrt\delta+S)S\). Both endpoints' absolute density
+errors are at most \(Cq(k\sqrt\delta+S)S\), absorbed by
+the symmetric scalar margin at effective \(\ell\).
+
+\subsection{Arbitrary large cores}
+In the remaining regime \(k>\ell^{34}\), \(\Delta>m^{2/3}\),
+select hubs with original moment deficit \(\gamma_i>\ell^{-3}\)
+or core degree \(\ge J=k/\ell^{12}\).
+There are at most \(C\ell^{12}\) hubs and cuts; all hub degrees
+\(b_h\ge c\ell^{22}\), even after removal of cut artificial
+leaves up to a factor \(1/2\) at an effective cutoff.
+All ordinary branches have \(\gamma_i\le\ell^{-3}\) and
+\(\delta J\le C\ell^{-11}\).
+Use the oriented proxy \(P_s^o\) and exact moment Jensen
+deficit \(M=\sum_{c_i\ge2}J_{c_i}/q\) of the high-fill companion.
+Coarse original low-branch log errors are \(O(\ell^{-2})\);
+high-root lower-factor deficits \(O(\delta(\ell+\ell^{12}))\);
+coarse cut error \(O(\ell^{12}\zeta/\sqrt q)\) with
+\(\zeta=C\delta\ell^4+q^3\).
+Completed ordinary and orientation errors are \(O(q^2\ell)\).
+Therefore
+\(t_1\ge(1-C\ell^{-2})P_1^o\) and
+\((1-t_q)/q\ge-\log P_1^o+M-\operatorname{poly}(\ell)O(q)\).
+Writing \(r=P_1^o/q\), the loss bound yields
+\[
+ (1-C\ell^{-2})r-\log r+M\le1+\operatorname{poly}(\ell)O(q).
+\]
+First \(r\) is in a fixed positive compact interval; convexity on
+that interval gives \(M\le C\ell^{-2}\) and
+\(|r-1|+|t_1/q-1|\le C/\ell\).
+The modified cut forest has the same relative \(O(1/\ell)\)
+approximation. No qualitative concentration limit remains.
+
+The strong Jensen estimates give \(V=\Var u\le CqM\) and
+\[
+ k(\E|u-u_0|)^2\le C(m^{-1/3}+q\ell)M ,
+\]
+using maximal retained exponent \(c_*\ge\Delta-1\), \(qc_*\ge c\).
+The refined scalar spread is \(O((M+m^{-1/3}+q\ell)M)\);
+hence the strict oriented scalar margin is
+\((1-O(\ell^{-2}))qM\).
+The signed pure hub covariance estimates split at
+\(V_1=n_1 V\le K_1\ell M\), where \(n_1\) counts unit oriented
+children and \(K_1\) is a fixed sufficiently large constant.
+In this small-unit regime the summed negative linear terms are
+\(O(M/\sqrt\ell)\); in the large-unit regime the signed unit sum
+is at least \(cV_1\), and retained harm \(O(M/\ell)\).
+Indeed in the restricted hub covariance proof use \(\tau=\ell^{-3}\)
+and \(b_h\ge c\ell^{22}\). Its squared bounded-piece operator
+bound is \(C(\ell/b_h)[\tau H_h+(q+1/b_h)M_h]\);
+Cauchy over child degrees gives \(O(M/\ell)\) (additional
+\(\sqrt\ell\) in the small-unit bound). Mean, outside-low-set and
+positive-tail terms use the displayed median estimate and
+\(ku_0^2\le C\delta\ell\), yielding exponentially small moduli.
+Completed linear terms divided by \(q\) are bounded by
+\(CqV_1+Cq\sqrt\ell M+O(q\sqrt{q\ell V_1M})\).
+
+Relative ordinary branch errors are \(O(\ell^{-11/2}M)\)
+and \(O(q\ell^{-11/2}M)\); pure-to-actual covariance transfer
+is bounded by \(C[(V_1+\ell M)\ell^{-11}M]^{1/2}\).
+At the original high hub, write \(P_h,N_h\) for the sums of
+positive and negative normalized factors, and retain the nonnegative
+surplus \(A_h^+\) above the product lower bound
+\(\prod(1+B_j)\ge1+P_h-N_h-P_hN_h\).
+The summed harm satisfies
+\[
+ \sum_h\E(P_hN_h)\le
+ C\{\ell^2(M+V_1)[\ell\delta(M+V_1)+\ell^{-10}M+
+                         \delta^2\ell^2M]\}^{1/2}.
+\]
+These are the weighted bounded/tail tilt estimates of the
+nonlinear hub lemma; the positive part of each pure child
+power is supported on \(u\le\delta\), which supplies the
+factor \(\delta\) in the second square moment.
+The harm is at most \(C\ell^{-1/2}M\) or
+\(C\ell^{-1/2}V_1\) in the two regimes.
+Completed quadratic remainder is
+\(O(q^2\ell(qM+q^2V_1))\).
+The coarse product is \(1+O(1/\ell)\) with total negative
+deficits exponentially small; thus the sum of absolute hub
+deviations is \(O(1/\ell)\) and log Taylor costs at most
+\(O(1/\ell)\) relative to the favorable surplus and
+unit terms. Put \(A^+=\sum A_h^+\), \(\mathcal A=M+V_1+A^+\);
+\(\mathcal A\) is bounded by a fixed polynomial in \(\ell\).
+
+For relative cut restoration the high-root Hellinger budgets are
+\(C\ell^2\mathcal A\) and \(Cq\mathcal A\).
+At any base port removal of at most \(r=O(\ell^{12})\) artificial
+leaves costs \(Cr^2s^2M\); ordinary propagation has bounded
+spectral cost and one high-side injection. Thus base port
+Hellinger is at most \(C\ell^{24}\mathcal A\), respectively
+\(Cq\ell^{24}\mathcal A\).
+In the component-tree induction, each child square-root factor
+costs \(Cs^2(\zeta/\sqrt q)H_{\rm child}\), using the pair
+moment lower bound \(Z_iZ_j\ge cq\) and coarse port missing means
+\(O(\zeta)\). Telescoping child products gives recurrence
+coefficient \(Cr\zeta/\sqrt q\), exponentially small, and
+normalizing denominators \(\ge1/2\) uniformly; summing over
+the at most \(C\ell^{12}\) components bounds side message
+Hellinger by \(C\ell^{36}\mathcal A\) (completed factor \(q\)).
+The row-zero cut correlation bound
+\(Cs\sqrt{\zeta/\sqrt q}(H_A+H_B)\) then gives log error
+at most \(Cs\operatorname{poly}(\ell)e^{-\ell/4}\mathcal A\).
+Absolute errors at both endpoints are
+\(Cq\operatorname{poly}(\ell)e^{-\ell/4}\mathcal A\), since
+the original density is \(\sim q\) and the completed density
+is bounded. This carries the favorable original surplus through
+all cuts without any hidden relative-error limit.
+
+Combining the scalar, signed, nonlinear and cut margins gives
+\[
+ \Phi-\Lambda_m\le
+ \begin{cases}
+ -q[(1-C/\sqrt\ell)M+(1-C/\sqrt\ell)A^+],& V_1\le K_1\ell M,\\
+ -q[(1-C/\sqrt\ell)M+(c-C/\sqrt\ell)V_1+
+                   (1-C/\sqrt\ell)A^+],&V_1>K_1\ell M .
+ \end{cases}
+\]
+If there are no hubs, ordinary spectral and symmetric scalar
+margins alone suffice. Irregularity gives \(M>0\) by strict
+power Jensen. Thus take \(\ell\) above the maximum of the
+elementary preceding cutoffs and \((2C/\min(c,1))^2\).
+All cutoffs require only comparison of fixed powers of \(\ell\)
+and exponentials with effective elementary constants.
+A rational \(q_*\) below \(e^{-\ell_0}\) is computable and
+settles all \(m\ge2\) at the high-completion endpoint.
+
+\section{Conclusion and limitations}
+Apply Section 4 at rational \(q_0=q_*\) supplied by Section 5.
+This gives a computable integer \(m_0\) for Theorem~\ref{thm:main};
+regular hosts are optimized exactly by the scalar formula.
+The remaining finite source orders are not settled. In particular
+this does not assert a practical enumeration bound or a finite
+graphon certificate. Strictness of the normalized \(p\downarrow0\)
+endpoint for arbitrary fixed trees remains a separate challenge.
+
+\paragraph{Companion proof references.}
+The algebraic and structural inequalities used here are from the
+mean-dense compound-Poisson argument (Sections 1--4), the
+universal-set mixed scalar inequality (Sections 2--3), the
+uniform relative asymptotic proof (Sections 1--4), the
+mean-dense and all-source aggregate variance lemmas, the
+oriented star-core scalar and covariance proof (Sections 1--5),
+the rooted-message weighted contraction and raw spectral
+telescope (Sections 2--4), the integrated bounded-\(q\) exact proof,
+and \emph{The high-completion endpoint of random completion for large trees}
+(Sections 3--8). This manuscript supplies the effective moduli replacing
+their sequential estimates; it is intended to be read with those proofs.
+The primary conjecture is Zhao, Wang and Zhou, \emph{Extremal Gain
+of Graph Copies under Random Completion}, arXiv:2612.25514v1, Conjecture 6.1.
+\end{document}

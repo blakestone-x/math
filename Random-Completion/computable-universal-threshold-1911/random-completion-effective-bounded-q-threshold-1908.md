@@ -1,0 +1,34 @@
+# Effective large-m threshold for exact ZWW when q bounded below
+Dec22. Conditional on the fresh quantitative inputs 1848/1903/1905, all previously sequential o-errors in audited 1751 admit a uniform elementary modulus. This gives a computable threshold for q≥q0>0 (q0 rational), not an efficient numerical threshold and not yet a q-uniform bound. Explicit control is useful for the remaining finite-order reduction.
+
+## 1. Setup and tolerance
+Denote k=nonleaf core size, δ=Eu, σ_s=Σ Var(D_s^{b−1}), S0=max_{q0≤s≤1}σ_s, v=kEu². Suppose a hypothetical nonoptimal equality or violation. Quantitative 1903 supplies TV error t0→0 to optimal Poisson, 1905 supplies S0,v→0 with explicit logarithmic rate. Uniform t1≥c(q0), δ k≤C(q0), all moment/product lower bounds, uniform derivative constants follow exactly 1751/1745. All constants C below can be bounded by elementary arithmetic and exp/log in q0,c,C. For k≥√log m introduce Θ=S0+v+t0+1/k. For k<√log m use δk≤k(η+β)→0 effectively by 1905 §3, and Θ=S0+t0+δk. Uniform estimates also use δ≪1.
+
+For growing k mark hubs at fixed threshold εk, ≤2/ε. Choose ε from the final strict coefficient as in 1751, independent m. For small k case choose NO marked hubs; ordinary spectral parameter √(δk)→0. Cases k=1,2 do not require separate finite theorem (k=1 is exact scalar star). Below use fixed ε and growing k unless noted.
+
+## 2. Scalar margin and finite cuts
+For each retained exponent a≥1 median power ≥c/2 once S0 sufficiently small, all powers and size-biased comparisons uniform. The normalizing Y for top exponent a* and each smaller a_i have E(Y−1)²≤C S0. The Jensen spread inequality in 1722/1745 gives Σ a_i(zmax−z_i)²≤C S0 Σ Varν Y_i. One extra zero atom when no hubs costs zmax²≤Cδ Σ z_i, uniform. If hubs marked, a*≥εk−2/ε−1≥εk/2 and sharper mean bound gives
+ k zmax²≤C [1/(ε² k)+v+ku0²] Var D^{a*}≤C_ε Θ Var D^{a*}.
+Indeed ku0²≤2kEu². Thus both AM−GM losses ≤C_ε Θ times retained positive margin (for small k no hubs use δ+S0). Uniform raw-translate scalar identity yields P_q−P_1≤Λ−c0∫S once C_ε Θ<c0, with c0>0 depending only q0, not ε; precisely 1745 §2 and 1751 §1.
+
+Rooted-message weighted contraction 1747 §2 is quantitative: coefficient η'≤C[τ + kP(u>τ)]≤C[τ+v/τ²]. Take τ=v^{1/3} (zero case constant host), so η'≤C v^{1/3}. If ≤1/2, terminal norm bound H_v≤C Σ_{desc} V holds by induction; cut expansion over ≤2/ε edges of 1747 §3 gives error+derivative ≤C_ε√δ σ_s, with C_ε computably bounded by number of subsets and product of conditional PGF bounds. Cut base means ≥c/2 if (4/ε)δ≤c/2 by union bound. No implicit degree/subsequence limit.
+
+Ordinary raw messages 1747 §4: raw normalization and conditional derivative constants bounded by (1−δ)^−k≤exp(2C), sup N(1−q0)^{N−1}≤q0^−2, and denominator derivative ≤2C. Ordinary spectral argument gives error/derivative ≤C √(δ J_ord) σ_s, summed root normalized error/derivative squared ≤C δ J_ord σ_s, provided 2C√(δ J_ord)<1/2. With marked hubs δ J_ord≤Cε, choose ε accordingly. With small k no marked hubs use δk≤Θ.
+
+## 3. Giant star errors quantitative
+Let f_i centered child messages, derivative also centered, aggregate squared budget Cσ_s, aggregate L1/derivative L1 ≤C. For weighted lemma 1745 §3, any G sum of absolute child/derivative messages gives E G²≤C J_h Σ_i V_i. On u(y)≤τ, weighted kernel quadratic bound ≤Cτ Σ_i V_i, and complementary ≤C kP(u>τ) Σ_i V_i. Thus total weighted quadratic ≤C v^{1/3} Σ_i V_i, summing giants. For D<1/2, P(u>1/2)≤C σ_s/k (median power comparison when k sufficiently large), so constant, exact and linear integrands/derivatives omitted there cost ≤C_ε (1/k) σ_s using sup_{b≥εk/2} poly(b)2^{-b/2}≤C_ε/k; may explicitly bound poly(b) from 1745. Hence star nonlinear remainder and derivative bound C_ε Θ^{1/3} σ_s. Tilt derivative via weighted lemma and score variance C V_h yields C Θ^{1/6} σ_s after summing hubs by Cauchy. Coefficient c_h' factor δ contributes ≤Cδσ_s.
+
+Restricted covariance bound 1745 §4: low A_h={u≤C0/J_h}, J_h≥εk/2. On A_h×A_h Schur norm ≤C/J_h; on B_h×A_h squared norm of U f_h ≤(C/J_h)[τ|B_h|+P(u>τ)]. For τ=k^{−1/3} and u0≪τ, P(u>τ)≤Cσ_s/(k τ²), |B_h|≤C V_h. Thus L² norm on A_h ≤C_ε sqrt(σ_s/k) k^{−1/6}. Median mean shift via top power:
+ sqrt(k)E|u−u0|≤C sqrt(V_*)[sqrt(k)/a*+sqrt(v)+sqrt(k)u0]≤C_ε sqrt(σ_s) Θ^{1/2}.
+Generic derivative sign error (A covariance, B sign tail, mean centering) ≤C_ε Θ^{1/6} σ_s. For strict unit children the 1751 B×B bound n1_h |B_h|δ≤C V_h and A×B mixed Young loss ≤.5 n1_h Var u+C V_h have constants independent ε. A×A and mean errors use displayed modulus. Normalized derivative denominator correction ≤C σ_s^{3/2}/sqrt(k), hence also controlled. Therefore both signed covariance derivative lower bounds from 1751 hold with oσ replaced by C_ε Θ^{1/6} σ_s. Summing ≤2/ε giants retains that form. All linear norms ≤Cσ_s; cross products and derivatives O(S0 σ_s). Actual-to-pure child message transfer costs C√ε σ_s independent ε as before, using ordinary spectral result in §2. Finite-cut and ordinary factor means included.
+
+Consequently exact t_s=P_s(1+Σ L_h^0+E_s), with |E|+|E'|≤[C1√ε + C_ε Θ^{1/6}] σ_s and C1 independent ε. In small k no hubs case simply |E|+|E'|≤C√(δk) σ_s, no marked-hub errors. All constants depend only q0 and ε by explicit estimates.
+
+## 4. Effective close
+Poisson TV t0 gives uniform |t_s−e^{−λ*s}|+|t'_s+λ*e^{−λ*s}|≤C t0 via bounded tests. Proxy derivative approximation follows from §3, hence qP_q/P1=1+O[p(t0+S0)] by integrating log derivative, uniform p including p→0. Variance comparability σ_s≈σ_t as in 1745 means extra correction term O((t0+S0)∫σ). Strict scalar+unit covariance combined margin c2∫σ with c2>0 uniform ε. Thus
+ Ψ−Λ≤[−c2+C3√ε+C_ε Θ^{1/6}]∫σ,
+ with ε term absent small-k, and Θ from §1. Choose rational ε satisfying spectral condition and C3√ε≤c2/4. Compute rational tolerance Θ_* with C_ε Θ_*^{1/6}≤c2/4 and all auxiliary inequalities (median, cut base, scalar spread, giant degree k threshold); all lower/upper constants from finite explicit bounds. For large k, 1903/1905 give Θ≤C(q0)(loglog m)^−1/100000. For small k same or faster. Hence any
+ m≥exp(exp((C(q0)/Θ_*)^{100000}))
+ together with elementary finite preliminary inequalities suffices; one can enlarge C(q0) to enforce them. This is computable from q0 and explicit elementary proof estimates, not an evaluated number. No appeal to compactness or qualitative diagonal. Strict whenever irregular σ>0. Regular host optimized explicitly. q0 may be tiny rational, but fixed.
+
+**Scope/audit:** conditional on 1903 and 1905 independent verification, this is an effective (albeit absurdly large) all-source exact threshold for q bounded below. Does not yet quantify the q→0 endpoint. A complete reduction of finite ZWW would need an effective high-fill absolute threshold q_* then applying this theorem at q0=q_*. The earlier existence theorem itself remains independently audited regardless of quantitative rate.

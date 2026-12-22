@@ -6,6 +6,14 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
+**Longstanding conjecture refuted:** [Fractional matroid color gap greater than one, even for simple graphic matroids](../../Matroid-Intersection/fractional-plus-one-counterexample-1915/README.md), an 11-element counterexample to Aharoni–Berger–Ziv (2012) Conjectures 3.2 and 3.12 and the 2026 restatement Conjecture 1.16; exact fraction 11/6, integral 3. The ordinary integer version is not refuted.
+
+**Full number-theory answer:** [Riasat's polynomial-regime least-prime-factor question](../../Number-Theory/Riasat-binomial-least-prime-factor-polynomial-regime-1917/README.md); uniform subpower least prime divisor, and many distinct prime divisors of each fixed power scale. The separate Selfridge pointwise conjecture remains open.
+
+**Strengthened geometry:** [12- and 20-point crossing-free connectivity disproofs](../../Crossing-Free-Partitions/small-dimensional-counterexamples-1912/README.md) in dimensions five and seven, respectively. All k≥4 by a Vandermonde construction, stable in general position.
+
+**Effective tree threshold:** [Computable universal eventual-size threshold](../../Random-Completion/computable-universal-threshold-1911/README.md). The all-large-tree proof is now effective in principle, not an evaluated bound or full finite result.
+
 **New complete disproofs:** [Crossing-free partition connectivity, both four and five parts](../../Crossing-Free-Partitions/k4-k5-complete-counterexamples-1905/README.md). Explicit 16- and 35-point counterexamples, stable under perturbation, with exact certificates and independent cold audits. Also [sharp all-pair minimum in R³](../../Crossing-Free-Partitions/sharp-immovable-pair-minimum-1846/README.md).
 
 **New full empirical scaling theorem:** [General rank-dependent branching Brownian motion](../../science/computational-time/manuscripts/General-Rank-BBM-Hydrodynamic-Limit-1903/README.md). Resolves the general hydrodynamic-limit question under consistent bounded rank grids; arbitrary killing laws and singular contact handled. Does not claim minimum trajectory convergence or general speed. Independent cold audit passed.
