@@ -16,6 +16,8 @@ The following order ranks mathematical reach and completeness, not recency or th
 
 ### Detailed research ledger (22 December 2026)
 
+**[Tight quadratic parameter exponent for reversible critical sets](Critical-Set/tight-quadratic-parameter-exponent-4493/theorem.md).** Deterministic 2^{O(k²)} polynomial-input-time algorithm and no 2^{o(k²)} polynomial-input-time algorithm unless ETH fails, including connected bipartite diameter≤4 lower bound. Resolves the runtime gap explicitly identified in Marcilon–Silva's 2026 paper. Exact capped-cover DP, grouping reduction, independent audit and 3960 direct regression checks.
+
 **[Complete exact unit-quadric graph metric in all signatures over every number field, rank ≥6](Rational-Unit-Sphere-Connectivity/all-number-field-all-signatures-exact-unit-quadric-4492/theorem.md).** Exact components, distances and finite/infinite diameters, all parameters including ±1, with real angular and Lorentzian sheet parity criteria and the rank-six residual representation test. Seven-page review and full independently audited proofs. This extends the original rational Euclidean setting, not an integral-point theorem.
 
 **[Exact component counts, connectivity and finite verbal width for every number-field quaternion division algebra](Rational-Unit-Sphere-Connectivity/all-number-field-quaternion-exact-components-4491/theorem.md).** Complete effective algorithm for all dyadic ramification, exact local odd-residue and dyadic unit trace formulas, and finite symmetric width for every group word in its verbal subgroup. [Five-page review](Rational-Unit-Sphere-Connectivity/all-number-field-quaternion-exact-components-4491/review.pdf). Internal independent audit passed. No S-arithmetic claim; no closed-form near-central dyadic formula.

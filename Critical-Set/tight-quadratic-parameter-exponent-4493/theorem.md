@@ -1,0 +1,54 @@
+# Optimal quadratic parameter exponent for reversible f-Critical Set, answering Marcilon–Silva's remaining runtime question
+
+Theorem. The reversible f-Critical Set decision problem, parameterized by solution size k, has a deterministic algorithm running in 2^{O(k²)} (|V|+|E|)^{O(1)} time. Unless the Exponential Time Hypothesis (ETH) fails it has no algorithm with running time 2^{o(k²)} (|V|+|E|)^{O(1)}. The lower bound holds on connected bipartite simple graphs of diameter at most four. Thus the quadratic parameter exponent is tight under ETH; this complements the independent no-polynomial-compression theorem batch 4490 unless NP⊆coNP/poly.
+
+Primary target: Marcilon–Silva, DAM388 (2026),222–236, DOI10.1016/j.dam.2026.03.040, arXiv:2511.11546. §4, Theorem18 gives O(n k^{Θ(k³)}), and §5 explicitly notes room for runtime improvement beyond the known single-exponential ETH lower bound. This theorem simultaneously improves upper and strengthens lower to matching quadratic order (not an exact constant in exponent). Their one-step reversible definition: S critical iff every v outside S has at least f(v) neighbors in S, and every v in S has strictly fewer than f(v) neighbors outside S, with all f(v)>0; all-ones absorbing.
+
+## Part I. Upper bound
+
+We adapt only the forced/optional split and core size observation of their Definitions8–9 and Lemma12. The new step is separating the unknown selected optional subset from its optional neighbors, hence independent component choices with ordinary capped-cover dynamic programming, replacing their k-tuples of influence-profile classes.
+
+Handle trivial k=0, k≥n, and f(v)=0 separately (any zero threshold excludes all-ones absorbing). Assume 1≤k<n, positive thresholds capped at d(v)+1 (larger thresholds equivalent). Let A={v:f(v)>k}, C={v:d(v)−k≥f(v)}, B=V\(A∪C). Every critical set of size≤k contains A and avoids C: outside A vertices cannot activate with ≤k seeds; selected C vertices would see ≥f(v) opposite neighbors even allowing k selected neighbors. Reject A∩C≠∅ or |A|>k. Each v∈B has f(v)≤k and d(v)−k<f(v), so d(v)≤2k−1.
+
+Core F=A'∪B'∪C':
+- A'={v∈A:|N(v)\A|≥f(v)};
+- B'={v∈B:|N(v)∩A|<f(v)};
+- C'={v∈C:|N(v)∩A|<f(v)}.
+For a solution A∪R∪X with R⊂B', X⊂D=B\B', |R|+|X|≤k, every core vertex except possibly R needs ≥1 neighbor from R∪X to satisfy its relevant condition with baseline A. Since each optional selected vertex has degree≤2k−1, |F|≤(2k−1)k+|R|≤2k². Reject if larger.
+
+Enumerate R⊂B' with |R|≤k−|A| (at most (2k²+1)^k choices). Put Y=A∪R, budget b=k−|Y|. For each v∈F, define a positive-deficit cap
+ d_v=max(0, r_v−|N(v)∩Y|), where r_v=deg(v)−f(v)+1 if v∈Y, and r_v=f(v) otherwise.
+Core membership is fixed (no vertex of D belongs to F). Thus core satisfied iff for every v∈F, chosen X⊂D supplies |N(v)∩X|≥d_v. If D_0=sum_v d_v>(2k−1)b, reject this R: total incidence contribution from b bounded-degree optional vertices at most (2k−1)b. If b=0 directly test Y. Otherwise D_0≤2k².
+
+Find a red/blue coloring of D that isolates the unknown true X from all its neighbors in G[D] outside X: every x∈X red, every v∈N_{G[D]}(X)\X blue. At most |X|+|N_D(X)\X|≤2k² vertices specified. By the (n,t)-universal set construction of Naor–Schulman–Srinivasan, Splitters and near-optimal derandomization, FOCS1995, §5.2 Theorem6, one can enumerate 2^{t} t^{O(log t)} log n colorings, all assignments on any t vertices represented, in 2^{O(t)} n^{O(1)} time for t=min(|D|,2k²) (empty D just one coloring). This covers assignments on fewer than t vertices by arbitrary extension. Thus iterate all 2^{O(k²)} n^{O(1)} colorings.
+
+For each coloring list all connected components of the red induced graph G[D_red]. Discard any component P of size>b or for which some v∈P fails safety within Y∪P, i.e. |N(v)\(Y∪P)|≥f(v). The other components are items, cost |P|, contribution vector h_P(v)=|N(v)∩P| for v∈F. Different red components are disjoint and have no edges between them. Consequently any selected union of admissible components is safe on all its selected D vertices. Every unselected D vertex already has |N(v)∩A|≥f(v) by definition D, so activates automatically. A\A' already safe, C\C' already activate. Exactly the core conditions remain.
+
+Use a one-pass 0-1 item DP, state capped vector s∈prod_v{0,…,d_v}, value minimum total cost; start s=0 cost0. For each admissible P, either skip or move s'_v=min(d_v,s_v+h_P(v)) and add |P| to cost. Keep minimum, optionally discard value>b. At end accept iff target s=d has cost≤b. State count prod_v(d_v+1)≤2^{sum d_v}≤2^{2k²} (integer d_v≥0). Components and contributions computed polynomially in graph size. Sound: recovered union X meets core and all other safety/activation. Complete: given actual solution A∪R∪X, choose isolating coloring; red components meeting X are exactly components of G[X], no outside red path can enter without an immediate red outside neighbor (excluded). Each such P individually safe within Y∪P because no edges to other selected components, and size≤b. Thus their item selection reaches target vector within budget. Enumerated R included.
+
+Total deterministic time 2^{O(k²)} (n+m)^{O(1)}, because R enumeration 2^{O(k log(k+1))}, color family 2^{O(k²)} poly(n), DP 2^{O(k²)} poly(n+m). A randomized alternative independent unbiased colorings isolates X with probability≥2^{−2k²}; repeat O(2^{2k²}) times for bounded failure rate, but deterministic result above is primary.
+
+## Part II. ETH-tight lower bound
+
+We reduce 3SAT to the reversible problem with k=O(√N), graph size 2^{O(√N)}. Standard ETH implies no subexponential algorithm for sparse bounded-occurrence 3SAT: use Impagliazzo–Paturi–Zane sparsification lemma to reduce to 3CNF with O(N) clauses at 2^{εN} overhead for arbitrary fixed ε>0. Then reduce variable occurrences to at most three with linear blowup: for each variable occurring r≥2 times, create one copy per occurrence, replace literals by copies, add directed cyclic implications (¬x_i∨x_{i+1}) around r copies to force equality. Each copy now occurs once in old clause and twice in implication clauses, and r=1 needs no implications. Clauses may have length2 or3. Number variables M≤O(N), and clauses O(N). Satisfiability preserved. ETH formulated as positive lower exponent on 3SAT, so if every fixed sparse constant allowed 2^{o(N)} algorithm, choosing ε smaller than that exponent is contradiction.
+
+Partition M variables into b=ceil(M/g) groups, g=ceil√M, each at most g variables. Create Set Cover universe U with one element per clause and one private marker per group. For every group j and every assignment a to its variables, create set F_{j,a} containing its private marker and every clause element having at least one literal from that group made true by a. Each set size≤d=3g+1 because variable occurrence cap3. Number of sets ≤b2^g. A cover by ≤b sets must use at least one set per group marker, hence exactly one per group. Their assignments are disjoint and collectively satisfy all clauses iff their chosen sets cover U. Conversely any satisfying assignment supplies one set per group covering U. U nonempty, every set nonempty (marker), every element in some set (each clause contains literal, can satisfy that literal by group choice; trivial empty clause cases reject). This is a reduction of size and construction time 2^{O(√M)} polynomial factors, with cover budget b=O(√M) and maximum set size d=O(√M).
+
+Now encode any such cover instance (all points covered, sets nonempty) as reversible f-Critical Set. Set s=d+1, target K=s+b, L=K+2. Construct left part of simple bipartite graph from U and s new sponsor vertices H. Right part consists of L distinct copies of each set F. Connect each right vertex to every sponsor in H, and to each element in its set F. Graph connected, diameter≤4: at least one sponsor and all right vertices share one; every element incident to at least one right vertex. Define thresholds:
+- sponsor h: f(h)=deg(h)+1 (always forced in S).
+- right set-copy v: f(v)=s.
+- element u∈U: f(u)=1.
+Every threshold is positive and ≤degree+1. Each element degree≥L>K, so it cannot be selected in any critical S of size≤K: safety at threshold1 requires ALL its neighbors selected, exceeding budget. Hence a solution contains all sponsors, no elements, and at most b set copies.
+
+For all such seed choices, every sponsor stays active because threshold exceeds degree; every unselected set copy activates because it has all s sponsors in S; every selected set copy stays active because its only outside neighbors are at most d=s−1 elements (all sponsors selected). Each element (outside) activates iff at least one adjacent set copy selected. Thus ≤K critical set exists iff ≤b original cover exists (duplicate copies can be deduplicated, and conversely choose one copy per desired set). This proves equivalence and respects exact simultaneous first-step reversible rule. This construction differs from kernel reduction 1259: the universe vertices are forbidden, not forced; small number of sponsors controls all set choices, so parameter depends on max set size plus budget rather than universe size. It is essential that s=d+1, not d.
+
+In SAT-derived instance K=d+1+b≤3g+2+b=O(√M)=O(√N). Explicit graph size (vertices, edges, threshold bit lengths) at most 2^{O(√N)} times polynomial N, since O(√N) duplicates and O(√N) sponsor/element neighbors each. If an algorithm ran in 2^{o(K²)} (|V|+|E|)^{O(1)}, its runtime including reduction would be 2^{o(N)} for each fixed sparse constant. By sparsification and bounded-occurrence copy construction this contradicts ETH. No SETH assumption. Hence no 2^{o(k²)} poly(n+m) time, even connected bipartite diameter≤4. With Part I the quadratic exponent is tight.
+
+## Sources and scope
+
+- Marcilon–Silva, DOI10.1016/j.dam.2026.03.040, arXiv2511.11546v4 §4–5 exact target.
+- Naor–Schulman–Srinivasan, Splitters and near-optimal derandomization, FOCS1995, https://users.cms.caltech.edu/~schulman/Papers/splitters.pdf, §5.2 Theorem6 globally explicit (n,t)-universal sets.
+- Impagliazzo–Paturi–Zane, Which problems have strongly exponential complexity?, JCSS63 (2001),512–530, sparsification lemma. Bounded-occurrence reduction given explicitly above.
+- Prior screen Dec22 exact searches “f-Critical Set algorithm k squared 2026 reversible”, “reversible critical set random separation parameterized kernel Marcilon”, “f-critical set polynomial kernel reversible” and Omega repository equivalent produced original publication but no matching new upper/lower. Provisional novelty, no external peer review. Independent cold audit passed.
+
+No claim about linear-time dependence in n, exact constants in exponent, randomized ETH unless randomized formulation specifically assumed, planar inputs, or bounded maximum degree/threshold in lower bound. Upper deterministic, ETH lower for deterministic algorithms.
