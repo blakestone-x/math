@@ -1,0 +1,388 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+/usr/share/texmf/fonts/map/dvips/lm/lm.map}
+\setlength{\emergencystretch}{3em}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{A treewidth threshold for decidability of homomorphism-density inequalities}
+\author{}
+\date{December 22, 2026 --- internal review draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove an exact finite realization theorem for signed forest
+homomorphism-density profiles. Any finite collection of forests with total
+$N$ vertices has its simultaneous densities in an arbitrary bounded
+symmetric real kernel reproduced by a step kernel with at most $N(2N-1)$
+parts. The construction preserves positive semidefiniteness and does not
+increase the operator norm, Hilbert--Schmidt norm or rank. It follows that
+universal polynomial inequalities in signed forest densities are decidable,
+with validity in the complement of the existential theory of the reals.
+Conversely, universal polynomial inequalities in the densities of simple
+even cycles are undecidable. The latter holds for homogeneous polynomials
+on a fixed finite set of cycle lengths, over signed kernels, nonnegative
+graphons or finite simple graphs. After expansion, this gives a fixed
+finite collection of bipartite $2$-regular input graphs, all with the same
+number of edges, whose linear density inequalities have an undecidable
+validity problem. The undecidability reduction constructs an integer
+encoding directly in the multiplicities of a single operator's spectrum,
+with a quantitative rounding guarantee.
+\end{abstract}
+
+\section{Introduction}
+For a finite graph $H$ and bounded symmetric real measurable kernel $U$ on
+$[0,1]^2$, write
+\[
+ t(H,U)=\int_{[0,1]^{V(H)}}\prod_{uv\in E(H)}U(x_u,x_v)\prod_v dx_v.
+\]
+A graphon is a kernel with range in $[0,1]$. A polynomial density
+inequality is a comparison $f(t(H_1,U),\ldots,t(H_s,U))\ge0$, with $f$
+a rational polynomial, required to hold for all kernels in a specified
+class. Products of densities correspond to disjoint unions. A polynomial
+is graph-homogeneous if all its monomials have the same total edge count,
+so its sign is unchanged under positive rescaling of $U$.
+
+Hatami and Norin \cite{HN} proved undecidability of general graphon
+density inequalities. Blekherman, Raymond and Wei \cite{BRW} extended the
+result to arbitrary real kernels, using cycles whose edges are replaced
+with cliques of varying sizes (necklaces). Behague, Crudele, Noel and
+Simbaqueba \cite[\S8]{BCNS} propose studying pairwise domination of trees
+over signed kernels rather than only graphons, and ask whether their
+approach extends. We give a finite exact realization and a decision
+procedure for this signed forest setting, and then show that unrestricted
+polynomial comparisons become undecidable already for even cycles. The
+positive graph characterization of trees in \cite{positive} is a different
+question, concerning the sign of a single density.
+
+\begin{theorem}[Finite signed forest realization]\label{thm:forest}
+Fix a finite family of forests with total $N\ge1$ vertices. For every
+bounded symmetric real kernel $U$ there is a bounded symmetric real step
+kernel $V$ on at most $N(2N-1)$ positive-measure parts such that
+\[
+ t(F,V)=t(F,U)
+ \qquad\text{for every forest $F$ in the family}.
+\]
+The integral operator of $V$ is isometrically equivalent, on its
+finite-dimensional range-bearing subspace, to a compression of that of
+$U$, extended by zero. Consequently its operator norm,
+Hilbert--Schmidt norm and rank do not increase, and positive
+semidefiniteness is preserved.
+\end{theorem}
+
+\begin{theorem}[Undecidability with even cycles]\label{thm:cycles}
+There is no algorithm deciding universal nonnegativity of an input
+rational polynomial in finitely many simple even-cycle densities. This
+remains true for graph-homogeneous polynomials, on a single fixed list of
+cycle lengths and a single fixed total edge degree. The domain of kernels
+may be all bounded symmetric real kernels, all kernels in $[-1,1]$,
+nonnegative graphons, or finite simple host graphs.
+\end{theorem}
+In particular Theorem~\ref{thm:cycles} gives undecidability of universal
+linear density inequalities on one fixed finite family of input graphs,
+all disjoint unions of even cycles with the same total number of edges.
+Combined with Theorem~\ref{thm:forest}, this is a decidability threshold
+at treewidth two for the signed setting. We do not claim that the
+nonnegative forest case alone follows from our realization theorem,
+because entrywise nonnegativity need not be preserved.
+
+\section{Exact finite signed forest profiles}
+\begin{proof}[Proof of Theorem~\ref{thm:forest}]
+Choose a root in each nonempty tree component of the forest family. List
+all distinct rooted descendant subtree types $\tau$ appearing in these
+rootings. Let $n$ be their number, and let $k$ be the number of types
+actually appearing as a child subtree. Put $d=n+k$. We prove the sharper
+bound $d(d+1)/2$. Since some type of largest size cannot be a child type,
+$k\le n-1$ and $d\le2n-1\le2N-1$.
+
+Let $T$ be the self-adjoint integral operator of $U$ on real $L^2[0,1]$.
+For each descendant type $\tau$ write $F_\tau(x)$ for its rooted density
+with root fixed at $x$, and for each child type write $G_\tau=TF_\tau$.
+These are bounded functions, and if $\tau$ has children $c_1,\ldots,c_j$,
+then
+\begin{equation}\label{eq:tree}
+ F_\tau(x)=\prod_{i=1}^j G_{c_i}(x)
+ \quad\text{almost everywhere},
+\end{equation}
+by integrating the distinct branches independently. The leaf function
+is $F_{\rm leaf}=1$. The mean of a root function is its component's
+ordinary homomorphism density.
+
+Make the joint vector $X(x)\in\mathbb R^d$ of all listed functions,
+starting with the constant leaf function. The support $K$ of its
+distribution is compact because all coordinates are bounded. Every
+point of $K$ satisfies all the polynomial identities
+\eqref{eq:tree}, as well as first coordinate one: these are closed
+conditions holding almost surely.
+Let
+\[
+ M=\int X(x)X(x)^\top dx.
+\]
+This lies in the convex hull of $\{zz^\top:z\in K\}$, a compact set of
+matrices in the affine hyperplane with $(1,1)$ entry one. Carath\'eodory's
+theorem thus gives $s\le d(d+1)/2$ vectors $z_i\in K$ and probabilities
+$\pi_i$, with $M=\sum_{i=1}^s\pi_i z_i z_i^\top$. Discard any zero
+weights. Define $F'_\tau,G'_\tau$ on the finite weighted space by the
+corresponding coordinates of the $z_i$. They have precisely the
+original Gram matrix, the constant leaf function one, and all identities
+\eqref{eq:tree} on every atom.
+
+Let $W$ be the original span of the listed functions, and $W'$ the span
+of their weighted finite counterparts. Exact Gram equality gives an
+isometry $Q:W\to W'$ taking each listed function to its counterpart:
+all zero linear combinations have their zero norm preserved.
+The operator $B=P_W T|_W$ is self-adjoint on $W$, and
+$BF_\tau=G_\tau$ for each child type because that output belongs to $W$.
+Transport $B$ via $Q$ to $W'$ and extend by zero on its orthogonal
+complement in the finite weighted space, yielding a self-adjoint
+operator $L$. This retains the exact equations
+$LF'_\tau=G'_\tau$ and the stated operator norm, rank and positivity
+properties of compression. Hilbert--Schmidt norm does not increase
+because the compressed matrix is a submatrix in an orthonormal basis.
+
+In Euclidean coordinates $f\mapsto(\sqrt{\pi_i}f(i))_i$, let $A$ be the
+matrix of $L$. The kernel with entry $A_{ij}/\sqrt{\pi_i\pi_j}$ on
+intervals of lengths $\pi_i,\pi_j$ is bounded and symmetric and has
+exactly this operator on step functions, extended by zero. Induct up
+each rooted tree: the actual rooted densities on these intervals are
+$F'_\tau$, using the leaf, the exact $L$ equations and
+\eqref{eq:tree}. Their means are preserved because the constant one
+belongs to the preserved Gram list. Multiplying component means proves
+all forest identities.
+\end{proof}
+
+The same proof applies to colored forests whose edges take their kernels
+from a fixed finite tuple $(U_c)$. Introduce one $G_{c,\tau}=T_cF_\tau$
+for each actual color-child-type pair and compress each $T_c$ on the same
+space. At most one such pair is introduced per nonroot vertex occurrence,
+so the same $N(2N-1)$ bound applies. Each operator retains its own
+norm, rank and semidefinite upper properties.
+
+\begin{corollary}\label{cor:decide}
+The unrestricted signed forest density profile of a finite family is
+semialgebraic. Universal rational polynomial inequalities on it are
+decidable, and validity belongs to co-$\exists\mathbb R$ (for explicitly
+listed forests and rational arithmetic-circuit input polynomial).
+\end{corollary}
+\begin{proof}
+Pad to $B=N(2N-1)$ atoms using zero weights if necessary. Let
+$\pi_i\ge0$, $\sum_i\pi_i=1$, and arbitrary real symmetric entries $U_{ij}$
+be variables. Every density is the polynomial
+\[
+ \sum_{f:V(F)\to[B]}\prod_{v\in V(F)}\pi_{f(v)}
+                      \prod_{uv\in E(F)}U_{f(u),f(v)}.
+\]
+Thus the profile is a projection of a semialgebraic set, and a strict
+counterexample is an existential real algebraic feasibility problem.
+For a polynomial-size encoding, introduce per-atom rooted message
+variables and impose
+$G_\tau(i)=\sum_j\pi_j U_{ij}F_\tau(j)$ and \eqref{eq:tree},
+then root means, forest products and the input arithmetic circuit.
+This uses polynomially many arithmetic gates and equations, since $B$
+is polynomial in explicit input size. Real quantifier elimination proves
+decidability. Positive semidefinite or operator-norm upper restrictions
+can also be encoded via principal minors of
+$(\sqrt{\pi_i}U_{ij}\sqrt{\pi_j})$, introducing square-root variables;
+Hilbert--Schmidt upper bounds use
+$\sum_{ij}\pi_i\pi_jU_{ij}^2$. Theorem~\ref{thm:forest} preserves
+all these bounds. For homogeneous comparisons only, one may restrict to
+$[-1,1]$ by rescaling any strict counterexample positively.
+\end{proof}
+
+\section{An exact profile obstruction for cycles}
+The fixed family $\{C_4,C_6\}$ admits no analogous uniform exact bound
+on number of atoms. A kernel equal to one on $r$ equal diagonal blocks
+and zero elsewhere has eigenvalues $1/r$ of multiplicity $r$. Thus
+$t(C_4)=r^{-3}$, $t(C_6)=r^{-5}$. For an $s$-part kernel,
+\[
+ \left(\sum_i\lambda_i^4\right)^3\le
+ s\left(\sum_i\lambda_i^6\right)^2
+\]
+by H\"older, so reproducing these densities requires $s\ge r$.
+The unrestricted signed profile of $\{C_4,C_6,C_8\}$ is moreover not
+semialgebraic. On the locus $t(C_6)^2=t(C_4)t(C_8)>0$, Cauchy--Schwarz
+on the squared eigenvalues implies all nonzero squared eigenvalues are
+equal. Consequently $t(C_4)^3/t(C_6)^2$ is a positive integer, the rank.
+All positive integers occur by the same equal-block construction, so
+semialgebraicity would imply that of the positive integers by projection,
+impossible. We now turn this multiplicity phenomenon into undecidability
+for universal \emph{weak} inequalities via a robust encoding.
+
+\section{Robust spectral multiplicity encodings}
+Fix distinct positive rational numbers $c_1,\ldots,c_k$. For a finite
+or summable sequence of nonnegative numbers $x_i$ write
+$X_j=\sum_i x_i^j$ for $j\ge2$. Define
+\[
+ p(x)=\prod_{j=1}^k(x-c_j),\quad
+ L_j(x)=\frac{x^2}{c_j^2}\prod_{l\ne j}\frac{x-c_l}{c_j-c_l},\quad
+ R=\sum_i x_i^2p(x_i)^2,\quad
+ z_j=\sum_i L_j(x_i).
+\]
+These are well-defined, and $R,z_j$ are rational linear combinations
+of moments $X_2,\ldots,X_{2k+2}$. In particular $R\ge0$, and if $R=0$,
+all nonzero $x_i$ belong to the prescribed support and $z_j$ counts
+the multiplicity of $c_j$.
+
+\begin{lemma}[Rounding]\label{lem:round}
+There exist effectively computable positive rational constants $a,C$
+depending only on the support $c_j$ and a nonnegative integer tuple
+$n_j$ for each sequence such that
+\[
+ n_j\le X_2/a^2,\qquad
+ |z_j-n_j|\le C(R+\sqrt{X_2R}).
+\]
+\end{lemma}
+\begin{proof}
+Choose $a<\min_j c_j/2$ rational and disjoint rational-radius open
+intervals $I_j$ around $c_j$ lying above $a$. Define $n_j$ to count
+$x_i$ in $I_j$. The first bound is immediate. There are effective
+uniform constants $C_0$ such that
+\[
+ |L_j(x)|\le C_0 x^2p(x)^2\quad (0\le x<a),\qquad
+ |L_j(x)-1_{x\in I_j}|\le C_0|xp(x)|\quad(x\ge a).
+\]
+For the first, factor $x^2$ and note $p$ has no root there. For the
+second, each numerator on its interval piece vanishes at the relevant
+support roots, cancelling their simple factors in the denominator.
+Away from these roots the ratio is bounded on compact intervals
+(including either side of interval endpoints), and at infinity
+numerator and denominator have degree at most and exactly $k+1$,
+respectively. Thus a finite bound exists; one may compute it by
+enumerating integers $C_0$ and checking finitely many univariate
+semialgebraic inequalities after squaring the absolute-value inequality.
+Sum the first bound to get $C_0R$. There are at most $X_2/a^2$ large
+terms, and Cauchy--Schwarz bounds the sum of their $C_0|x_ip(x_i)|$
+by $C_0\sqrt{X_2R}/a$. This proves the claim.
+\end{proof}
+
+\begin{lemma}[Robust Diophantine test]\label{lem:dio}
+Given an integer polynomial $P$ in $k$ variables, let $D\ge\max(1,\deg P)$
+and $H=1+X_2$. One can effectively choose an integer $\Lambda>0$ such
+that the polynomial
+\[
+ Q=P(z_1,\ldots,z_k)^2+\Lambda H^{2D+2}R-\tfrac14
+\]
+can be negative for a nonnegative summable sequence if and only if
+$P$ has a nonnegative integer zero. Every such zero is witnessed
+exactly by the corresponding multiplicities of the $c_j$.
+\end{lemma}
+\begin{proof}
+The exact zero gives $P(z)=R=0$. Conversely, $Q<0$ implies
+$|P(z)|<1/2$ and $R<1/(4\Lambda H^{2D+2})$. Lemma~\ref{lem:round}
+gives
+\[
+ |z_j-n_j|\le\delta_\Lambda H^{-D},\qquad
+ \delta_\Lambda=C\left(\frac1{4\Lambda}+\frac1{2\sqrt\Lambda}\right).
+\]
+Choose $\Lambda$ so $\delta_\Lambda<1$. Then $z,n$ lie in the box
+$|y_j|\le(a^{-2}+1)H$. On this box the sum of absolute partial
+derivatives of $P$ is at most $K H^{D-1}$, where $K$ is effectively
+bounded from its coefficients (sum the termwise derivative bounds).
+Consequently $|P(z)-P(n)|\le K\delta_\Lambda$. Choose $\Lambda$
+larger so this is $<1/2$. Then the integer $P(n)$ has absolute value
+$<1$, hence is zero.
+\end{proof}
+
+\section{Homogeneous even-cycle undecidability}
+\begin{proof}[Proof of Theorem~\ref{thm:cycles}]
+Take an input integer polynomial $D_0$ for the nonnegative-integer
+version of Hilbert's tenth problem, with $k-2$ variables. That problem
+is undecidable by the Davis--Putnam--Robinson--Matiyasevich theorem
+\cite{Mat}. Choose rational support values
+$c_1=1/2$, $c_2=2$, and $c_j=j$ for $3\le j\le k$, and use
+\[
+ P(y_1,\ldots,y_k)=D_0(y_3,\ldots,y_k)^2+(y_2-1)^2.
+\]
+This has a nonnegative integer zero if and only if $D_0$ does.
+Let $Q$ be the polynomial supplied by Lemma~\ref{lem:dio}.
+
+For a nonzero kernel let $M_j=t(C_{2j},U)=\sum_i\lambda_i^{2j}$,
+the trace identity for even cycles. Its eigenvalues are
+square summable. Put $\theta=M_3/M_2>0$ and normalize
+\[
+ x_i=\lambda_i^2/\theta,\qquad
+ X_j=M_j M_2^j/M_3^j .
+\]
+This yields a nonnegative summable sequence and $X_3=X_2$.
+For an integer solution of $D_0$, set $n_2=1$ and choose
+\[
+ n_1=8\sum_{j=2}^k n_j c_j^2(c_j-1),
+\]
+where $n_3,\ldots,n_k$ are the solution values. This is a positive
+integer and gives exactly $\sum_j n_j c_j^3=\sum_j n_j c_j^2>0$,
+since $c_1^2(c_1-1)=-1/8$. Thus the normalization constraint is
+consistent with all Diophantine solutions.
+
+Choose $L\ge1$ at least the largest weighted monomial degree
+$\sum_j j\alpha_j$ in the moment polynomial $Q$, and define
+\[
+ f(M)=M_3^L Q\big((M_jM_2^j/M_3^j)_{j=2}^{2k+2}\big).
+\]
+After expansion this is a rational polynomial; every term of
+weighted degree $6L$ in edge count, because the monomial above
+becomes $M_3^{L-J}M_2^J\prod_j M_j^{\alpha_j}$ where
+$J=\sum j\alpha_j$. At the zero kernel it is zero; otherwise
+it has the same sign as $Q$.
+
+If $D_0$ has no nonnegative integer zero, then $P$ does not either.
+Lemma~\ref{lem:dio} therefore gives $f\ge0$ on all real symmetric
+bounded kernels. If $D_0$ has a zero, use its balanced multiplicities
+above. On $r=\sum n_j$ equal atoms take a positive diagonal block
+kernel with eigenvalues $\sqrt{c_j}$ repeated $n_j$ times:
+each diagonal block corresponding to $c_j$ has entry
+$r\sqrt{c_j}$ and off-diagonal blocks are zero. Its $\theta=1$,
+and it exactly realizes $R=P(z)=0$, hence $f<0$.
+Scale this kernel positively into $[0,1]$; homogeneity preserves
+the strict violation. It also has a finite simple graph witness
+by graphon sampling and continuity of finitely many homomorphism
+densities. Thus the reduction applies across all stated classes.
+
+For the fixed-family assertion, apply DPRM to one fixed recursively
+enumerable undecidable subset of the nonnegative integers: there is
+a fixed polynomial $D(n,x_1,\ldots,x_s)$ whose nonnegative integer
+solutions characterize membership of input $n$ in that set. Specialize
+$n$. Number of variables, support values, and degrees are now bounded
+uniformly. Use one fixed degree bound $D$ in Lemma~\ref{lem:dio}
+and one fixed denominator-clearing bound $L$ above; only polynomial
+coefficients (including $\Lambda$) depend computably on input $n$.
+Thus a fixed list of even cycles and a single fixed edge degree suffice.
+After converting products to disjoint unions, only finitely many
+2-regular bipartite graphs with $6L$ edges occur. A common positive
+denominator clears rational coefficients if desired. A decision
+algorithm for their linear inequalities would decide the chosen
+undecidable set, impossible.
+\end{proof}
+
+\section{Scope}
+Theorem~\ref{thm:forest} supplies exact signed realizations but not
+preservation of pointwise kernel bounds. The graph-homogeneous
+inequality class avoids this issue by positive scaling. In contrast,
+Theorem~\ref{thm:cycles} concerns general polynomial (equivalently
+linear quantum graph) inequalities, not necessarily comparison of two
+individual graph densities. The known general undecidability theorems
+\cite{HN,BRW} are credited; the restriction to simple even cycles,
+fixed homogeneous degree and the forest/treewidth-two boundary are
+the proposed new contributions.
+
+\begin{thebibliography}{9}
+\bibitem{HN} H. Hatami and S. Norine,
+Undecidability of linear inequalities in graph homomorphism densities,
+J. Amer. Math. Soc. 24 (2011), 547--565.
+\bibitem{BRW} G. Blekherman, A. Raymond and F. Wei,
+Undecidability of polynomial inequalities in weighted graph homomorphism
+densities, Forum Math. Sigma 12 (2024), e40,
+doi:10.1017/fms.2024.19, arXiv:2207.12378.
+\bibitem{BCNS} N. Behague, G. Crudele, J. A. Noel and L. M. Simbaqueba,
+Sidorenko-type inequalities for pairs of trees, Random Structures
+\& Algorithms (2025), doi:10.1002/rsa.70026, arXiv:2305.16542v2.
+\bibitem{Mat} Y. Matiyasevich, Enumerable sets are Diophantine,
+Soviet Math. Dokl. 11 (1970), 354--357.
+\bibitem{positive} O. Antol\'in Camarena, E. Cs\'oka, T. Hubai, G. Lippner
+and L. Lov\'asz, Positive graphs, European J. Combin. 52 (2016),
+290--301.
+\end{thebibliography}
+\end{document}
