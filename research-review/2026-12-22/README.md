@@ -6,10 +6,10 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Highest reach
 
-**New complete negative answers:** [Mercer Conjectures 12 and 14](../../science/computational-time/manuscripts/Mercer-conjectures-12-and-14-counterexamples-1834/README.md). Two explicit continuous densities contradict the respective predicted positive limiting speeds; both proofs independently audited.
+**New complete negative answers:** [Mercer Conjectures 12 and 14](../../science/computational-time/manuscripts/Mercer-conjectures-12-and-14-counterexamples-1834/README.md). Two explicit continuous densities contradict the respective predicted positive limiting speeds; both proofs independently audited. [Corrected unified speed theorem](../../science/computational-time/manuscripts/Mercer-repaired-unified-speed-1841/README.md) gives the exact logarithmic slowdown under cumulative dominance, including a weaker logarithmic endpoint condition.
 
 1. [Actual hard-selection N-BBM: exact third-order stationary speed](../../science/computational-time/manuscripts/actual-NBBM-exact-third-order-speed-1752/README.md), conditional on our separately internally audited discrete all-moment theorem.
-2. [Random completion: exact bound and regular extremizers for all sufficiently large trees, fixed positive retention](../../Random-Completion/all-large-trees-fixed-retention-1752/README.md), no bound uniform as retention tends to zero.
+2. [Random completion: exact bound and regular extremizers for all sufficiently large trees, **every completion probability**](../../Random-Completion/all-large-trees-all-probabilities-1829/README.md). Three cold audits; nonexplicit universal source-size threshold. Complementary [bounded-q proof](../../Random-Completion/all-large-trees-fixed-retention-1752/README.md). Finite smaller trees remain.
 3. [Positive Graph Conjecture through eleven vertices](../../Positive-Graph-Conjecture/through-eleven-vertices-1733/README.md), using the published regularity reduction and exact graph enumeration.
 4. [All crown graphs classified](../../Positive-Graph-Conjecture/crown-graphs-1736/README.md), signed positivity precisely for the first three crowns.
 5. [All joins of cycle unions with independent sets classified](../../Positive-Graph-Conjecture/cycle-union-joins-1742/README.md), positivity exactly when every cycle length occurs evenly.
