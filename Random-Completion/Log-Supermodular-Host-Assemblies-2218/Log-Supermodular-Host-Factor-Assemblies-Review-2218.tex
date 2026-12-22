@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\title{Log-supermodular factor assemblies for exact random-completion gains}
+\author{Blake Stone}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The monotone submodular gain theorem gives an exact random-completion bound whenever edge-subset homomorphism densities are log-supermodular. We prove a closure property of this host class under positive mixtures of independent-coordinate tensor factors: a log-supermodular array of coefficients yields another kernel with log-supermodular densities. The Ahlswede--Daykin four-functions theorem is applied to assignment weights and exact support fibers. This includes arbitrary nested tensor mixtures, soft cluster kernels and multiscale products. We classify equality in terms of the active factors. As base classes, arbitrary cluster kernels work for all uniform source hypergraphs; edge-degree homogeneous kernels work on incidence-acyclic hypergraphs. A rational positive-semidefinite blockwise rank-one counterexample shows that positive semidefiniteness alone does not imply the proposed density criterion. We do not claim an unrestricted finite-tree graphon extremum.
+\end{abstract}
+
+\section{The edge-set criterion and its closure}
+Let $F$ be a finite $r$-uniform hypergraph, $r\ge2$, with $m\ge2$ labelled edge objects, allowing parallel edges but with $r$ distinct vertices in each edge. For a symmetric measurable vertex-label kernel $U:[0,1]^r\to[0,1]$, write
+\[
+ t(H,U)=\E\prod_{e\in H}U((x_v)_{v\in e}),\qquad H\subseteq E(F),
+\]
+with independent uniform vertex labels. We say $U$ satisfies the log-supermodular density criterion for $F$ if
+\begin{equation}\label{lsc}
+ t(A,U)t(B,U)\le t(A\cap B,U)t(A\cup B,U)
+ \quad (A,B\subseteq E(F)).
+\end{equation}
+If its mean $u=\int U>0$, iteration on disjoint singletons gives $t(H,U)\ge u^{|H|}>0$ for every $H$. Thus $-\log t(H,U)$ is a normalized monotone submodular function with uniform singleton $-\log u$.
+
+For completeness, the universal gain theorem of the companion manuscript \cite{universal} bounds $\E x^{f(H)}-x^{f(E)}$ for any such submodular $f$ with positive singleton value, when $H$ retains elements independently with probability $1-p$. Its exact bound is
+\[
+ \Lambda_m(p)=\max_{0\le v\le1}((p+(1-p)v)^m-v^m),
+\]
+with equality only for modular $f$ and $x^{f(\{e\})}=\rho_m(p)$, where
+\[
+ \rho_m(p)=\frac{p(1-p)^{1/(m-1)}}{1-(1-p)^{m/(m-1)}}.
+\]
+The normalized $p\downarrow0$ endpoint is at most $\lambda_m=(1-1/m)^{m-1}$, with equality only for modular $f$ and $x^{f(\{e\})}=(m-1)/m$. Therefore \eqref{lsc} yields
+\begin{equation}\label{eq:gain}
+ t(F,p+(1-p)U)-t(F,U)\le\Lambda_m(p)
+\end{equation}
+and the normalized endpoint bound $\lambda_m$, applying the expansion over $H$ at $x=e^{-1}$. Equality requires $t(H,U)=u^{|H|}$ for every $H$, together with the corresponding scalar optimal density. We call such densities \emph{modular on $F$}. Within \eqref{lsc} it is equivalent to require only $t(F,U)=u^m$: if the latter holds, $f=-\log t$ attains the sum of its singletons at $E(F)$, and subadditivity forces the same on every subset. Mean-zero and mean-one kernels give strict gains at both benchmarks.
+
+\begin{theorem}[Positive factor assembly]\label{assembly}
+Let $K_1,\ldots,K_L$ be symmetric vertex-label kernels of arity $r$ satisfying \eqref{lsc} for $F$. Introduce independent coordinates for every factor and every vertex, so that $K_i$ uses only the $i$-th coordinate. Suppose coefficients $c_T\ge0$ indexed by $T\subseteq[L]$ satisfy
+\[
+ \sum_T c_T\le1,\qquad c_Sc_T\le c_{S\cap T}c_{S\cup T}
+       \quad(S,T\subseteq[L]).
+\]
+The resulting kernel
+\[
+ W=\sum_{T\subseteq[L]}c_T\prod_{i\in T}K_i
+\]
+satisfies the density criterion \eqref{lsc}. Consequently it satisfies \eqref{eq:gain} and the sharp endpoint bound.
+
+Discard terms containing zero-mean factors, and call a remaining factor active if it appears in a positive-coefficient term. If $W$ is not identically zero, its densities are modular on $F$ exactly when every active factor has modular densities on $F$. Hence equality at either gain bound is precisely this factorwise condition together with the corresponding optimal mean
+\[
+ u=\int W=\sum_T c_T\prod_{i\in T}\int K_i .
+\]
+\end{theorem}
+
+\begin{proof}
+For each labelled edge introduce a state in the lattice $\mathcal L=\{\bot\}\cup2^{[L]}$, where $\bot$ is an extra bottom element below every subset. This is a distributive lattice, and differs from an ordinary subset by distinguishing absence $\bot$ from the active empty term $\varnothing$. For a vector of states $\omega=(T_e)_{e\in E(F)}$, put
+\[
+ J(\omega)=\{e:T_e\ne\bot\},\qquad
+ H_i(\omega)=\{e:i\in T_e\},
+\]
+where $\bot$ contains no index. Set $c_\bot=1$ and let the assignment weight be
+\[
+ \Psi(\omega)=\prod_{e\in E(F)}c_{T_e}
+                  \prod_{i=1}^L t(H_i(\omega),K_i).
+\]
+Expansion over the positive coefficients, and independence of the label coordinates for the different factors, give
+\begin{equation}\label{fiber}
+ t(A,W)=\sum_{\omega:J(\omega)=A}\Psi(\omega).
+\end{equation}
+The weight function $\Psi$ is lattice-log-supermodular on the finite distributive product lattice: each unary coefficient function has the lattice inequality (trivial if one state is $\bot$), and each $H_i$ sends meet and join to intersection and union, so \eqref{lsc} supplies the factor inequality. Products preserve it. The support $J$ also sends meet and join to intersection and union.
+
+For two states in the fibers $J=A$ and $J=B$, their meet and join lie respectively in the fibers $J=A\cap B$ and $J=A\cup B$. Equivalently the four functions obtained by restricting $\Psi$ to those four fibers and setting it to zero elsewhere satisfy the hypotheses of the Ahlswede--Daykin four-functions theorem \cite[Theorem 1 and its distributive-lattice corollary]{AD}. Its sum inequality together with \eqref{fiber} proves \eqref{lsc} for $W$. This uses exact support fibers, rather than sums over downward closures of fibers.
+
+For equality, zero-mean factors vanish almost everywhere and their terms can be discarded. This amounts to restricting the coefficient array to the Boolean sublattice not containing those indices; the lattice condition is preserved on that sublattice. For every remaining factor $K_i$, let $u_i=\int K_i>0$. Then
+\[
+ t(H_i,K_i)\ge u_i^{|H_i|}
+\]
+by the preceding singleton argument. The assignment expansion gives $t(F,W)\ge u^m$ termwise. If an active factor $i$ is nonmodular, then $t(F,K_i)>u_i^m$. In a positive-coefficient term $T$ containing $i$, choose that same $T$ on every edge of $F$. Its contribution to $t(F,W)$ is strictly greater than its scalar expansion contribution, because all other selected means are positive. Thus $t(F,W)>u^m$, contradicting modularity. Conversely if every active factor is modular, every term in the expansion for every retained subset has exactly its scalar value and hence $t(H,W)=u^{|H|}$. This proves the criterion and its equality assertion.
+\end{proof}
+
+\paragraph{Examples of the operation.} A single nonzero full-subset coefficient gives a tensor product. Two coefficients indexed by $\varnothing,\{1\}$ give every nonnegative affine softening $a+bK_1$ with $a+b\le1$. Any chain of coefficient supports satisfies the lattice condition automatically (zero outside the chain); thus the theorem covers arbitrary nested tensor mixtures
+\[
+ c_0+c_1K_1+c_2K_1K_2+\cdots+c_LK_1\cdots K_L.
+\]
+For two factors it also gives the non-chain mixture $a+bK_1+cK_2+dK_1K_2$ provided $ad\ge bc$ and all coefficients are nonnegative with sum at most one. Independence of the factor coordinates is essential to this proof.
+
+\section{Base classes and their exact modularity conditions}
+
+\subsection{Rank-one and FKG kernels}
+For a rank-one kernel $K(x_1,\ldots,x_r)=\prod_{j=1}^r a(x_j)$, every retained density is $\prod_v M_{d_H(v)}$ with $M_j=\E a^j$, $M_0=1$. For positive mean, $g(j)=-\log M_j$ is concave as a discrete function of $j$ by moment log-convexity. Hence $f(H)=\sum_v g(d_H(v))$ is submodular, being a sum of concave functions of cardinalities of incident edge sets. The density criterion follows. If $F$ is not a matching, a nonconstant $a$ has $M_j>M_1^j$ for each $j\ge2$ by strict convexity, so $t(F,K)>u^m$. Thus the rank-one densities are modular precisely for matching sources or constant factors, apart from the already discussed zero case.
+
+For symmetric coordinatewise nondecreasing kernels which satisfy the pointwise lattice inequality on $[0,1]^r$, \cite{universal} proves \eqref{lsc} for every uniform source by the Fortuin--Kasteleyn--Ginibre inequality. It also proves that in the nonmatching case modularity requires and is implied by constancy of the kernel, via equality in the shared-coordinate conditional degree variance. This base class includes non-rank-one kernels.
+
+\subsection{Cluster kernels on all uniform hypergraphs}
+Given at most countably many disjoint positive-measure blocks $B_i$, a cluster kernel $U$ of arity $r$ is one if all its labels lie in the same block, and zero otherwise. Any remaining set is a set of zero rows. Put $X(x)=|B_i|$ on $B_i$ and $X=0$ on the remaining set, and define $M_j=\E X^j$, $M_0=1$. If at least one block has positive measure, all $M_j>0$. Connectedness here refers to the incidence graph (its nodes are vertices and labelled edge objects, with links the incidences). Every connected component $C$ of $H$ forces all its vertices into one block, unless it is an isolated vertex. Thus
+\[
+ t(H,U)=\prod_C M_{|V(C)|-1},
+\]
+with isolated vertices giving $M_0=1$. Write $g(j)=-\log M_j$. This function is concave and nondecreasing. Moreover for integers $a,b\ge0$,
+\begin{equation}\label{eq:merge}
+ M_{a+b+1}=\sum_i |B_i|^{a+b+2}\le M_a M_b,
+ \qquad g(a+b+1)\ge g(a)+g(b).
+\end{equation}
+The first equality uses $a+b+1\ge1$, and for an index zero the relevant moment is one, at least the sum of block masses. The inequality follows by retaining the diagonal products in the nonnegative double sum.
+
+Consider the marginal of adding one hyperedge $e$ to $H$. Let $C_1,\ldots,C_k$ be its distinct incident components (including isolates) and put $a_i=|V(C_i)|-1$. On adding $e$ these components merge into one with rank $\sum_i a_i+k-1$, so the marginal of $-\log t(H,U)$ is
+\begin{equation}\label{eq:clusterMarg}
+ g\!\left(\sum_i a_i+k-1\right)-\sum_i g(a_i).
+\end{equation}
+As the conditioning subset $H$ grows without containing $e$, the components incident with $e$ evolve by enlargements and mergers. Enlarging a component increases its $a_i$ and cannot increase \eqref{eq:clusterMarg}, since increments of a concave function decrease with the starting argument. Merging two components of ranks $a,b$ first replaces them by rank $a+b+1$ and then possibly enlarges it. The first step leaves the argument of the first $g$ unchanged, and does not decrease the subtracted sum by \eqref{eq:merge}. The second step is again an enlargement. Indeed any actual merged component contains the disjoint union of the original component vertices, so its rank is at least $a+b+1$. This proves diminishing returns for all edge additions, hence submodularity of the negative log density and the criterion \eqref{lsc}. The identically zero cluster kernel also satisfies the criterion directly.
+
+For the equality condition, a matching has modular densities always. When the source is not a matching, modularity forces the joint density of any two overlapping edges to be the square of the edge mean. If they share $k\ge1$ vertices, this joint density is $\E D_k^2$, where $D_k$ is the conditional mean of the symmetric kernel given the $k$ shared labels. This forces constant $D_k$ and therefore constant $D_1=\E(D_k\mid x_1)$. For a cluster kernel $D_1(x)=X(x)^{r-1}$, so $X$ must be constant positive almost everywhere. Thus all blocks have the same mass and cover almost everything. Let their number be $b\ge1$, giving mass $1/b$. Then
+\[
+ t(F,U)=b^{-\sum_C(|V(C)|-1)},\qquad u=b^{-(r-1)} .
+\]
+For $b=1$ the kernel is constant one. Otherwise modularity of $t(F,U)$ is equivalent to $\sum_C(|V(C)|-1)=(r-1)m$. The incidence graph has $|V(F)|+m$ nodes and $rm$ incidences; its number of connected components equals the number of the components $C$. Thus this rank equality is exactly acyclicity of the incidence graph. We conclude:
+\begin{itemize}
+\item for nonmatching incidence-acyclic $F$, modularity holds precisely for equal blocks covering almost everything;
+\item for incidence-cyclic $F$, modularity holds precisely for the constant-one cluster kernel (among nonzero cluster kernels).
+\end{itemize}
+This includes arbitrary unequal cluster masses for the inequality and gives a direct argument without a graphic-rank surrogate.
+
+\subsection{Degree-homogeneous kernels on incidence forests}
+For a symmetric $r$-kernel $U$ let $D_U(x)=\int U(x,y_2,\ldots,y_r)\,d\mathbf y$. Suppose all the $r$ degree values on a tuple are equal for almost every tuple where $U>0$. For $r=2$ this is precisely edge-degree homogeneity.
+
+Suppose the incidence graph of $F$ is a forest. A nontrivial connected component $C$ of any retained subhypergraph $H$ then has an incidence tree. Root it at a vertex, so every hyperedge connects its parent vertex to $r-1$ child vertices. The rooted-tree integration gives
+\[
+ t(C,U)=\E D_U^{|E(C)|}.
+\]
+In detail, inductively the message from each child subtree is a power of the degree of that child. On a tuple contributing positive kernel weight all these degrees equal the parent degree. Integration across the $r-1$ child labels multiplies the combined message by the parent degree, increasing the exponent by one. Integrating the root proves the formula. Isolated vertices give exponent zero.
+
+If $U$ is nonzero, let $g(j)=-\log \E D_U^j$ with $g(0)=0$. This is concave and nondecreasing. In an incidence forest, adding any not-yet-retained edge always joins $r$ distinct components. If two of its vertices were already connected, adding its incidence node and these two incidences would create a cycle in the original incidence graph. Therefore for any conditioning subset missing this edge, the marginal of the negative log-density equals
+\[
+ g\!\left(1+\sum_{i=1}^{r}a_i\right)-\sum_{i=1}^r g(a_i),
+\]
+where $a_i$ are the edge counts of the involved components. As the conditioning set grows, all these counts can only increase and the $r$ involved components cannot merge while the edge remains absent. Concavity proves diminishing returns, so \eqref{lsc} holds. A zero kernel is trivial. For nonmatching incidence-acyclic $F$, modularity forces constant $D_U$ by the two-overlapping-edges conditional variance argument (here they share exactly one vertex). Conversely constant $D_U$ gives scalar density for all retained components by tree stripping. Matching sources again need no such condition.
+
+All four base-class results may be inserted into Theorem~\ref{assembly}, with the indicated factorwise equality. In particular soft cluster kernels with arbitrary unequal blocks, products of independent cluster and monotone FKG factors, and nested mixtures of such independent-coordinate factors satisfy the sharp completion bound. The kernel may be pointwise nonmonotone; the closure theorem requires only the density criterion.
+
+\section{A positive-semidefinite obstruction}
+Positive semidefiniteness of a graphon does not by itself imply the density criterion, even for trees. To see this with exact rational values, take two equal-measure blocks with zero cross kernel. On the first block use the rank-one factor $a=3/4$ constantly. On the second take a rank-one factor which equals $1/4$ or $1$ on equal-measure subblocks, conditional on that second block. The kernel is positive semidefinite since it is a direct sum of two rank-one positive semidefinite kernels.
+
+Let $F$ be the four-edge double star with centers of degrees two and three. Its two-edge common subpath $H$ consists of the center edge and one leaf at the degree-three center. Adding the remaining leaf at the other center gives $P_4$ (a three-edge path), while adding the remaining leaf at the degree-three center gives $S_3$ (a three-edge star). Adding both gives $F$. Conditional factor moment triples $(M_1,M_2,M_3)$ in the two blocks are $(3/4,9/16,27/64)$ and $(5/8,17/32,65/128)$. A connected source in one block contributes its block mass to the power of its vertex count times the product of its degree moments. This gives
+\[
+ t(H)=\frac{1073}{16384},\quad
+ t(P_4)=\frac{18889}{1048576},\quad
+ t(S_3)=\frac{19789}{1048576},\quad
+ t(F)=\frac{348077}{67108864}.
+\]
+Consequently
+\[
+ t(P_4)t(S_3)-t(H)t(F)
+       =\frac{38475}{137438953472}>0.
+\]
+The inequality \eqref{lsc} fails here. This is an obstruction to the log-supermodular criterion, not a counterexample to the unrestricted random-completion gain bound.
+
+\section{Credit and limitations}
+The four-functions theorem and its distributive-lattice extension are classical \cite{AD}. Our use is to factor assignment expansions and apply that theorem to exact support fibers, with the modularity criterion supplied by the submodular gain theorem \cite{universal}. Closure of log-supermodular functions under products and marginals is not itself a novelty claim. The graphon completion benchmark and general open problem are due to Zhao, Wang and Zhou \cite{ZWW}; the simpler cluster/rank-one tensor class was previously treated by an algebraic rank approach in \cite{matroid}. Targeted prior-art searches dated December 22, 2026 for kernel homomorphism density log-supermodularity under factor mixtures did not identify a matching assembly or gain theorem, but priority remains provisional. No claim is made for all graphons, unrestricted finite trees, or arbitrary higher-order hypergraphons. Proofs are analytic and internally checked, not externally peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{ZWW} X. Zhao, Y. Wang and J. Zhou,
+\emph{Extremal Gain of Graph Copies under Random Completion},
+arXiv:2612.25514v1 (2026), \url{https://arxiv.org/abs/2612.25514}.
+\bibitem{AD} R. Ahlswede and D. E. Daykin,
+\emph{An inequality for the weights of two families of sets, their unions and intersections},
+Z. Wahrscheinlichkeitstheorie verw. Gebiete 43 (1978), 183--185.
+\url{https://doi.org/10.1007/BF00536201}.
+\bibitem{universal} B. Stone,
+\emph{Sharp random-retention gains for monotone submodular functions and a random-completion theorem for FKG kernels},
+companion research manuscript, December 22, 2026.
+\bibitem{matroid} B. Stone,
+\emph{Random subset rank gains and tensor graphon completion: a sharp free-matroid inequality},
+companion research manuscript, December 22, 2026.
+\end{thebibliography}
+\end{document}
+

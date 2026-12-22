@@ -1,0 +1,470 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\title{An Enumerative Analogue of Ohba's Clique-Join Theorem}
+\author{Blake Stone\\\small Independent research, internal review draft}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Allred and Mudrock conjectured that joining a sufficiently
+large clique to any graph makes its list-color function
+identical to its chromatic polynomial. We prove the
+conjecture. More precisely, let $G$ have order $n\ge1$,
+let $k\ge\chi(G)$, and let $r=t+k$. If
+$r\ge4\cdot10^6(n+k)^2 H_{n+k}$, where $H_j=\sum_{i=1}^j1/i$, every $r$-list assignment on $G\vee K_t$
+has at least the ordinary number of proper $r$-colorings,
+with equality if and only if all lists coincide.
+This yields a quadratic-logarithmic sufficient clique size simultaneously
+for every number of colors, with uniqueness of the constant
+list assignment in the positive range. The proof counts every
+early outside-color hit at a base vertex as a distinct spare,
+using a conditional averaging argument and induction.
+\end{abstract}
+
+\section{Introduction and main results}
+For a finite simple graph $G$ and a list assignment $L$, let
+$P(G,L)$ count the proper colorings with each vertex receiving
+a color from its list. The list-color function $P_\ell(G,r)$
+is the minimum of $P(G,L)$ over all assignments of lists of
+size $r$. The chromatic polynomial $P(G,r)$ is the number
+of ordinary proper colorings using $r$ colors when $r$ is
+a positive integer. A graph is \emph{enumeratively
+chromatic-choosable} if $P_\ell(G,r)=P(G,r)$ for every
+positive integer $r$.
+
+The join $G\vee H$ of two disjoint graphs is formed by adding
+all edges between their vertex sets. Ohba's clique-join
+theorem states that joining a sufficiently large clique to
+a graph makes its chromatic and choice numbers equal.
+Allred and Mudrock \cite{AM} conjectured the stronger
+enumerative version (Conjecture 6).
+We prove this version with an explicit pointwise bound.
+
+\begin{theorem}\label{thm:exact}
+Let $G$ be a simple graph on $n\ge1$ vertices, and let
+$k\ge\chi(G)$ be an integer. Put $N=n+k$, and let $r=t+k$
+for an integer $t\ge0$. Write $H_j=\sum_{i=1}^j1/i$. If
+\[
+                         r\ge4\cdot10^6 N^2 H_N,
+\]
+then every $r$-assignment $L$ on $G\vee K_t$ satisfies
+\[
+ P(G\vee K_t,L)\ge P(G\vee K_t,r).
+\]
+Equality holds if and only if all lists in $L$ are identical.
+\end{theorem}
+
+\begin{corollary}\label{cor:all}
+Every finite simple graph $G$ has a positive integer $t$
+such that $G\vee K_t$ is enumeratively chromatic-choosable.
+Moreover, $t=O(n^2\log(n+2))$ suffices, and for such a choice the only
+minimizing assignments at every $r\ge\chi(G\vee K_t)$ are
+the assignments with identical lists.
+\end{corollary}
+
+\section{Random exposure of clique colors}
+Throughout the proof, $U=V(K_t)$ is the added clique,
+$N=n+k$, $r=t+k$, and
+\[
+   P=P(G,k),\qquad
+   F(L)=\frac{P(G\vee K_t,L)}{(r)_t},
+   \qquad (r)_t=r(r-1)\cdots(r-t+1).
+\]
+We work in the regime $k\ge\chi(G)$ so that $P>0$.
+The ordinary count is $(r)_tP$.
+All lists in the proof have size $r$.
+
+\subsection{Exposure rule}
+Order the vertices of $U$ uniformly at random. Start with
+their original lists as \emph{working lists}. Also choose
+any fixed set $Q$ of $r$ colors in one base list, to be
+tracked as a working set. At a step with working size $a$,
+choose a uniform color from the working list of the next
+clique vertex. For each later clique vertex, and for the
+tracked working set, use any fixed bijection from the
+current list to the corresponding working list or set
+which extends the identity on their intersection.
+Such a bijection exists because both sets have the same
+size. Delete the image of the chosen color in every
+one of these sets, reducing their working sizes to $a-1$.
+
+Every later working list or set stays within the actually
+available colors: any chosen color that was present in
+it has been deleted, and the induction starts from the
+original list or set. In particular the actual chosen
+clique colors are all distinct. This process is deliberately
+restricted to some of the possible proper clique colorings.
+
+At each step the deleted member of a later working list
+is uniform on that working list conditional on the entire
+past and the ordering; it is the image under a bijection
+of a uniform choice. Therefore the final tracked set
+$J$ is a uniform $k$-subset of $Q$. Also, for any fixed
+ordering and any color in the original list of a clique
+vertex, its probability of being chosen at that vertex
+is $1/r$. Indeed, if the vertex is reached at working size
+$a$, the color survives with probability $a/r$ and is
+then chosen with conditional probability $1/a$.
+
+Fix an ordering. Any prefix of length $i$ produced by
+the rule has probability $1/(r)_i$. For any prefix-free
+stopping rule, write $E_{\rm ext}$ for the number of all
+actual proper extensions of the stopped prefix to the
+whole graph. Distinct stopped prefixes represent
+disjoint sets of full colorings. Consequently
+\begin{equation}\label{eq:prefix}
+ F(L)\ge
+  \mathbb E\left[\frac{E_{\rm ext}}{(r-i)_{t-i}}\right].
+\end{equation}
+The inequality follows by summing
+$E_{\rm ext}/(r)_t$ over stopped prefixes, and persists
+after averaging over the ordering. When needed the
+exposure can be continued virtually after stopping,
+so that $J$ is defined on every path of the process.
+
+\subsection{Outside-color hits}
+For each base vertex \(v\) define
+\[
+ D_v=\sum_{u\in U}|L(u)\setminus L(v)|,\qquad
+ D=\sum_{v\in V(G)}D_v .
+\]
+For any fixed \(h\le t\), let \(X_v\) count the colors chosen
+in the first \(h\) steps that are absent from the original list
+\(L(v)\). Every specified original color of a clique vertex is
+chosen with probability \(1/r\) conditional on its position.
+The vertex is among the first \(h\) with probability \(h/t\).
+Therefore
+\begin{equation}\label{eq:hitmean}
+                  \E X_v=\frac{h}{t}\frac{D_v}{r}.
+\end{equation}
+Here and below \(\E\) denotes expectation over the exposure
+order and choices. The outside-color hits are genuine distinct
+colors, not fictitious deletions from working lists. For every
+\(h\le r/4\), the same exposure satisfies
+\begin{equation}\label{eq:second}
+ \E X_v^2\le \mu_v+16\mu_v^2,\qquad \mu_v=\E X_v .
+\end{equation}
+Indeed the probability that two specified colors at distinct
+clique vertices are both chosen in the first \(h\) steps is at
+most \((h/t)^2(r-h)^{-2}\): the two vertices are both early
+with probability at most \((h/t)^2\), and conditional on any
+such ordering and histories before each choice, the selected
+color has conditional probability at most \((r-h)^{-1}\).
+Pairs of colors at the same vertex cannot both be chosen.
+Summing the ordered pairs yields
+\(\E X_v(X_v-1)\le (h/t)^2 D_v^2/(r-h)^2\le16\mu_v^2\).
+For \(\mu_v\ge1\), Cauchy--Schwarz applied to the event
+\(X_v\ge\mu_v/2\) then gives
+\begin{equation}\label{eq:paley}
+ \Pr(X_v\ge\mu_v/2)\ge \frac{\mu_v^2}{4\E X_v^2}\ge1/68.
+\end{equation}
+
+\section{Direct induction}
+We prove the lower bound in Theorem \ref{thm:exact} by induction
+on \(n\), for all positive integers \(k\ge\chi(G)\). The case
+\(n=0\) has at least \((r)_t\) proper clique colorings by the
+greedy argument, and is included only for the lower bound in the
+induction. For \(n\ge1\), \(N=n+k\ge2\) and
+\(r\ge4\cdot10^6 N^2 H_N\) imply \(t=r-k\ge r/2\).
+
+\paragraph{Large mismatch: simultaneous deletion.}
+Suppose \(D\ge r^2/16\). Order the \(n\) base vertices so
+\(d_1\ge\cdots\ge d_n\), where \(d_i\) is the corresponding
+\(D_v\). Write \(H_j=\sum_{i=1}^j1/i\).
+Since
+\[
+    D=\sum_{i=1}^n d_i\le H_n\max_{1\le i\le n} i d_i ,
+\]
+there exists \(p\in\{1,\ldots,n\}\) with
+\(pd_p\ge D/H_n\). Set
+\[
+                       h=\lfloor pr/(256N)\rfloor .
+\]
+This integer satisfies \(h\ge pr/(512N)\) under the stated
+threshold, and \(h\le r/256<t\). For each of the first \(p\)
+base vertices, \eqref{eq:hitmean} gives
+\[
+ \mu_v =\E X_v\ge \frac{pd_p}{512Nr}
+      \ge\frac r{8192NH_n}
+      \ge \frac{4\cdot10^6}{8192}N>488N.
+\]
+Hence \eqref{eq:paley} applies, and each of these vertices
+has probability at least \(1/68\) of being \emph{good},
+meaning \(X_v\ge\mu_v/2>244N\). Let \(Z\) be the number of
+good vertices among these \(p\) vertices after the first \(h\)
+clique colors have been exposed. Then \(\E Z\ge p/68\) and
+\(0\le Z\le p\). In particular the event
+\[
+                       A=\{Z\ge p/136\}
+\]
+has probability at least \(1/136\), since
+\(\E Z\le p/136+p\Pr(A)\). No independence of the good
+events is needed.
+
+On a prefix in \(A\), let \(S_0\) be the set of all \(s=Z\)
+good vertices. We have \(s\ge1\) and
+\(h\le pr/(256N)\le sr/N\). Delete \(S_0\) from the base and
+truncate the other actual remaining lists to size \(r-h\).
+The induction hypothesis applies to the reduced base \(G-S_0\)
+and clique of size \(t-h\) with the same \(k\), since
+\[
+ r-h\ge r(1-s/N)
+       \ge4\cdot10^6\,N^2 H_N(1-s/N)
+       \ge4\cdot10^6\,(N-s)^2 H_{N-s}.
+\]
+The residual count without the good vertices is at least
+\((r-h)_{t-h}P(G-S_0,k)\). Reinsert the \(s\) good vertices in
+any fixed order. Even after coloring the remainder of the clique
+and all earlier base vertices, each good \(v\) has at least
+\[
+                  k+X_v-\deg_G(v)>200k
+\]
+available colors, since at most \(t-X_v\) clique colors occur
+in its original list, and at most \(\deg_G(v)\) other colors
+are excluded by base neighbors. Also
+\(P(G-S_0,k)\ge P/k^s\), since each ordinary coloring of
+\(G-S_0\) has at most \(k^s\) extensions.
+Consequently the normalized extension count on every prefix in
+\(A\) is at least \(200^sP\ge200P\). Use zero as a lower bound
+on all other prefixes of length \(h\). The prefix inequality
+\eqref{eq:prefix} now gives
+\[
+                        F(L)\ge200P\Pr(A)
+                             \ge(200/136)P>P.
+\]
+This proves strictness in the large-mismatch case.
+
+\paragraph{Small mismatch and individual coloring losses.}
+We may assume \(D<r^2/16\).
+If \(D=0\), each clique list is contained in each base list;
+since all have equal size and both sides are nonempty,
+all lists coincide and \(F(L)=P\).
+Suppose \(D>0\). Choose a base vertex \(w\) minimizing \(D_w\),
+and track the palette \(Q=L(w)\) in the exposure.
+For every base vertex \(y\) and clique vertex \(u\),
+\[
+ |Q\setminus L(y)|
+ \le |L(w)\setminus L(u)|+|L(u)\setminus L(y)|.
+\]
+The first term equals \(|L(u)\setminus L(w)|\) since
+the two lists have the same size. Summation over \(u\)
+gives
+\[
+ |Q\setminus L(y)|\le (D_w+D_y)/t .
+\]
+Set \(S=\sum_y|Q\setminus L(y)|\). Since \(nD_w\le D\),
+\begin{equation}\label{eq:S}
+                     S\le2D/t\le4D/r.
+\end{equation}
+
+At the end of the exposure, \(J\) is a uniform \(k\)-subset
+of \(Q\) disjoint from all chosen clique colors. Write
+\(V(J)\) for the number of ordinary proper colorings of \(G\)
+on palette \(J\) that respect the original lists, and \(V_v(J)\)
+for the corresponding number on \(G-v\).
+A uniform bijection from \([k]\) to \(J\) relabels every ordinary
+proper coloring, and its choice does not change the total count.
+For each fixed ordinary proper coloring, the color at any
+vertex after relabeling is uniform in \(Q\), averaged over \(J\).
+The union bound on the events that individual vertex colors are
+outside their original lists gives
+\begin{equation}\label{eq:base}
+                    \E V(J)\ge (1-S/r)P.
+\end{equation}
+This estimates the fraction of individual colorings lost, not
+the probability that the entire palette \(J\) is valid everywhere.
+
+\paragraph{Conditional spare gains.}
+For this case set \(h=\lfloor t/2\rfloor\) in the definition
+of \(X_v\). Since \(t\ge r/2\) is large, \(h/t\ge1/3\).
+For any fixed history through one of the first \(h\) choices,
+the final palette \(J\) is a uniform \(k\)-subset of the
+updated working palette. Indeed every subsequent deletion from
+that working set is conditionally uniform, regardless of the
+other working lists or choices. Its updated size is at least
+\(r-h\ge r/2\).
+
+Consequently, conditional on any such history, averaging a
+uniform bijection from \([k]\) to \(J\) and applying the same
+individual-color union bound as in \eqref{eq:base} gives
+\[
+ \E[V_v(J)\mid\text{history}]
+       \ge (1-2S/r)P(G-v,k).
+\]
+Every vertex color of a fixed ordinary proper coloring now has
+a marginal uniform on the updated working palette, whose
+number of colors missing from a given original list is at most
+the number missing from \(Q\). The bound therefore holds
+uniformly in the actual history, and in particular on histories
+in which an outside color at \(v\) has just been chosen.
+There is no assumption of independence between hits and the
+terminal palette. Since \(D<r^2/16\), inequality \eqref{eq:S} gives
+\[
+                      2S/r\le8D/r^2<1/2.
+\]
+Taking expectations for each of the \(h\) indicator events
+of an outside-color hit at \(v\), using the preceding uniform
+conditional bound, and summing, yields
+\begin{equation}\label{eq:conditional}
+           \E[X_v V_v(J)]\ge \frac{P}{2k}\E X_v .
+\end{equation}
+
+For each full exposure outcome, the actual residual list of
+a vertex \(v\) has at least \(k+X_v\) colors: at most \(t-X_v\)
+of the \(t\) distinct clique colors are in its original list.
+It therefore contains at least \(X_v\) distinct spare colors
+outside \(J\). Choose any \(X_v\) such spares. Each coloring
+counted by \(V_v(J)\) extends to a valid proper coloring of
+the remaining graph by using any of these spares at \(v\),
+since the colors at all other base vertices belong to \(J\).
+These \(X_v V_v(J)\) colorings are distinct, and the
+collections obtained for different vertices \(v\) are
+disjoint: exactly one base vertex is colored outside \(J\).
+They are also disjoint from the \(V(J)\) colorings entirely
+on \(J\). Thus the actual extension count at length \(t\)
+is at least
+\[
+                       V(J)+\sum_v X_v V_v(J).
+\]
+Apply \eqref{eq:prefix} at the full length \(t\).
+Combining \eqref{eq:base}, \eqref{eq:conditional}, and
+\eqref{eq:hitmean}, we obtain
+\[
+ \frac{F(L)}P
+ \ge1-\frac Sr+\frac1{2k}\frac ht\frac Dr
+ \ge1-\frac{4D}{r^2}+\frac{D}{6kr}>1.
+\]
+The last inequality holds because \(D>0\) and
+\(r\ge4\cdot10^6 N^2 H_N>24k\).
+This completes the induction and proves Theorem
+\ref{thm:exact}, including its equality characterization.
+
+\section{Simultaneous equality and uniqueness at all positive counts}
+For any fixed graph \(G\), there is an integer \(T\) such that
+\(P_\ell(G,k)=P(G,k)\) whenever \(k\ge T\), a known
+list-color-function threshold result recorded in \cite{AM}.
+We can choose \(T\ge\Delta(G)+1\). The recent linear threshold
+of Zhang and Dong \cite{ZD} gives
+\(T=\lceil23.41\Delta(G)\rceil\) when \(\Delta(G)\ge3\).
+For \(\Delta(G)\le2\), the graph is a union of paths, cycles and
+isolated vertices, which are already enumeratively
+chromatic-choosable by known results \cite{AM}, so \(T=3\)
+suffices.
+
+Fix
+\[
+                      t\ge4\cdot10^6(n+T)^2 H_{n+T}.
+\]
+For \(\chi(G)\le k<T\), Theorem \ref{thm:exact}
+gives equality of the list and ordinary counts at
+\(r=t+k\), with only the constant assignment attaining the
+minimum. For \(k\ge T\), greedily color the clique in at least
+\((r)_t\) ways; the base has residual lists of size at least
+\(k\), and truncating to \(k\) shows that every clique coloring
+has at least \(P_\ell(G,k)=P(G,k)\) extensions.
+Thus equality of the minimum follows for these \(k\) as well.
+
+For completeness, uniqueness in this latter range also follows.
+If two clique lists differ, order those vertices first; the
+second has \(r\) choices for some first choice and at least
+\(r-1\) for every first choice. The number of proper clique
+colorings then strictly exceeds \((r)_t\), after greedily
+coloring the remaining clique, giving a strict inequality in
+the whole join. Otherwise the clique lists are one common
+list \(Q_0\). If a base list differs from \(Q_0\), some
+\(c\in Q_0\) is absent from the base list of a vertex \(v\).
+Choose a proper clique coloring containing \(c\), so that
+\(v\) has at least \(k+1\) available colors. Truncate all
+remaining base lists to size \(k\), obtaining at least
+\(P(G,k)\) valid colorings. Fix an extra color at \(v\)
+outside its truncation; since \(k\ge\Delta(G)+1\), the
+rest of the base is greedily colorable from its truncated
+lists with that prescribed color at \(v\). This provides
+an additional coloring disjoint from the truncated count.
+The chosen clique coloring therefore has strictly more
+than \(P(G,k)\) extensions; all others have at least that
+many, proving strictness if any list differs.
+
+Below the chromatic number of the join both the ordinary
+and minimum list counts vanish, as the common assignment
+witnesses the latter. Hence the join is enumeratively
+chromatic-choosable, proving Corollary \ref{cor:all} and
+Conjecture 6 of \cite{AM}. The sufficient clique size is
+\(O(n^2\log(n+2))\) by the linear threshold and the \(\Delta\le2\)
+case. If \(G\) is empty, the conclusion holds for every
+clique directly; the same greedy pair argument proves
+uniqueness of constant lists above its chromatic number.
+
+\section{Relation to previous methods and scope}
+The random working-list exposure, induction by surplus colors,
+and stopped-prefix comparison are inspired by and adapt the
+correspondence-cover architecture used by Nistal
+\cite{Nistal} in a December 2026 working paper concerning
+critical clique joins. Our argument is specific to ordinary
+lists: distinct actual clique colors make every outside-color
+hit leave genuine slack at a base vertex, and the tracked
+common color set only loses validity through original list
+differences. This avoids matching-collision analysis. Our quadratic-logarithmic bound further
+uses the expected number of spare colorings from every early hit,
+conditional on its actual selection history, and a simultaneous
+deletion of good base vertices when the total mismatch is large.
+It is not a claim of
+novelty for Nistal's exposure and surplus-induction framework.
+The proof above does not use the correspondence-cover
+alignment or contraction-ratio conclusions of \cite{Nistal}.
+Those conclusions concern minimizers over DP (correspondence)
+covers, which need not be list assignments. We make no
+general DP equality claim.
+
+Recent progress towards the named conjecture includes cones
+over theta graphs \cite{Barnes} and weak enumerative results
+for certain complete multipartite graphs \cite{Multipartite}.
+A targeted literature search on December 22, 2026 included
+the exact conjecture and title, AIRR and AIxiv; no matching
+full list theorem was found. This is a provisional novelty
+assessment, not an assertion of external peer review.
+The fixed-$k$ proof is self-contained and probabilistic
+only in the sense of finite uniform averaging; it requires
+no numerical experiment or certificate.
+
+\begin{thebibliography}{9}
+\bibitem{AM}
+S. Allred and J. A. Mudrock,
+Enumerative chromatic choosability,
+\emph{Electronic Journal of Combinatorics}
+\textbf{33}(4) (2026), \#P4.6.
+\href{https://doi.org/10.37236/14176}{doi:10.37236/14176};
+\href{https://arxiv.org/abs/2505.05662}{arXiv:2505.05662}.
+\bibitem{ZD}
+M. Zhang and F. Dong,
+When chromatic polynomials coincide with list-color
+functions: a threshold linear in the maximum degree,
+\href{https://arxiv.org/abs/2609.08540}{arXiv:2609.08540v2}
+(2026).
+\bibitem{Nistal}
+J. Nistal,
+Three scales for critical clique joins,
+\href{https://aixiv.online/pdf/2612.04415}{AIxiv:2612.04415}
+(December 13, 2026).
+\bibitem{Barnes}
+K. Barnes et al.,
+Cones of theta graphs are enumeratively chromatic-choosable,
+\href{https://arxiv.org/abs/2610.15132}{arXiv:2610.15132}
+(2026).
+\bibitem{Multipartite}
+S. Allred et al.,
+Enumerative chromatic choosability of complete multipartite
+graphs with small partite sets,
+\href{https://arxiv.org/abs/2611.28340}{arXiv:2611.28340}
+(2026).
+\end{thebibliography}
+\end{document}
+

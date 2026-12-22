@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\title{Ordered block mixtures preserve log-supermodular edge densities\\and sharp random-completion gains}
+\author{Blake Stone}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Disjoint block mixtures need not preserve log-supermodularity of edge-subset homomorphism densities even when their local kernels are positive semidefinite. We prove a sufficient ordered-block condition for arbitrary finite uniform hypergraph sources: order the block masses and the local edge-addition ratios in the same direction. Merging connected components then improves their conditional block distributions in a precise multiplicative sense. Consequently the sharp scalar random-completion bound and its endpoint follow from the submodular gain theorem. We characterize equality, and give concrete heterogeneous rank-one and softened common-base examples.
+\end{abstract}
+
+\section{Setting}
+Let $F$ be a finite $r$-uniform hypergraph, $r\ge2$, with vertex set $V$ and $m\ge2$ labelled edge objects. Parallel edges are allowed, but each edge contains $r$ distinct vertices. Assign independent uniform labels from $[0,1]$ to vertices. For a symmetric measurable kernel $K:[0,1]^r\to[0,1]$ and $H\subseteq E(F)$ define
+\[
+ t(H,K)=\E\prod_{e\in H}K(X_v:v\in e).
+\]
+Isolates have no effect. Say the edge densities are log-supermodular if
+\[
+ t(A,K)t(B,K)\le t(A\cup B,K)t(A\cap B,K).
+\]
+When $u_K=\int K>0$ this implies $t(H,K)\ge u_K^{|H|}>0$ by induction, using $B$ a singleton disjoint from $A$. Hence ratios
+\[
+ R_{H,e}(K)=t(H\cup\{e\},K)/t(H,K),\qquad e\notin H,
+\]
+are defined; log-supermodularity is equivalent to these ratios being nondecreasing in $H$ (by successively adding one element). Moreover they lie in $(0,1]$, and the ratio for $H=\varnothing$ is $u_K$.
+
+Partition part or all of $[0,1]$ into a finite or countably infinite family of pairwise disjoint measurable blocks $B_b$ of positive masses $w_b$. Each block has a measure-preserving parametrization to a uniform probability space, and supports a symmetric local kernel $K_b$ on its normalized space. Define $U(x_1,\ldots,x_r)=K_b(x_1,\ldots,x_r)$ when all labels lie in the same block $B_b$, and zero otherwise. Here local notation suppresses the normalized coordinates. Discard zero-mean blocks, viewing them as uncovered zero rows. Suppose each retained local kernel has positive mean $u_b$, has log-supermodular edge densities on $F$, and the blocks admit a total order with respect to which $w_b$ and every $R_{H,e}(K_b)$ are nondecreasing.
+
+\begin{theorem}\label{ordered}
+Under these hypotheses the edge densities of $U$ are log-supermodular on $F$.
+\end{theorem}
+\begin{proof}
+First take finitely many positive blocks covering the entire label space. Write $H$ as incidence-connected components, including isolated vertices as singleton components. A component $C$ must use a common block, and its block weight is
+\[
+ h_C(b)=w_b^{|V(C)|}t(E(C),K_b),\qquad
+ \mu_C(b)=h_C(b)/\sum_a h_C(a).
+\]
+The component probabilities multiply because vertex sets are disjoint. Each weight and posterior is positive and nondecreasing in block order: $t(E(C),K_b)$ is a product of successive local ratios, and the denominators are constants in $b$.
+
+Let $\mathcal I(H,e)$ be the old components intersecting edge $e\notin H$. Adding $e$ forces all these components to use the same block and multiplies the conditional density within that block by $R_{H,e}(K_b)$. All other components cancel. Thus
+\begin{equation}\label{ratio}
+ R_{H,e}(U)=\sum_b R_{H,e}(K_b)\prod_{C\in\mathcal I(H,e)}\mu_C(b).
+\end{equation}
+Fix $H\subseteq H'$ not containing $e$. Group the components in $\mathcal I(H,e)$ according to the $H'$-component $D$ containing them; these groups are nonempty and indexed by $\mathcal I(H',e)$. For each such group define
+\[
+ P_D(b)=\prod_{C\in\mathcal I(H,e):\, C\subseteq D}\mu_C(b).
+\]
+The sum $Z_D=\sum_b P_D(b)$ is positive and at most one (each posterior is at most one). Write $\nu_D(b)=P_D(b)/Z_D$.
+
+We assert that $\mu_D$ is obtained from $\nu_D$ by a nondecreasing nonnegative multiplicative tilt. To see this, the old $H$-components contained in $D$ partition its vertices; their unnormalized weights multiply to $w_b^{|V(D)|}$ times the local density of their edge union. Add the remaining edges of $H'$ inside $D$ successively. Each new local factor is a ratio $R_{J,f}(K_b)$ and hence nondecreasing in $b$. Besides these factors, the ratio of $h_D(b)$ to $P_D(b)$ includes the unnormalized weights of the old components inside $D$ not intersecting $e$, each nondecreasing, and positive normalization constants for those intersecting $e$. Thus $\mu_D(b)=\nu_D(b)T_D(b)/\E_{\nu_D}T_D$ with $T_D$ positive and nondecreasing.
+
+For any nonnegative nondecreasing $Q$, the elementary one-dimensional covariance inequality gives
+\[
+ \sum_b\mu_D(b)Q(b)
+ =\frac{\E_{\nu_D}(T_DQ)}{\E_{\nu_D}T_D}
+ \ge \E_{\nu_D}Q\ge \sum_bP_D(b)Q(b).
+\]
+Indeed twice the covariance is the expectation of $(T_D(X)-T_D(Y))(Q(X)-Q(Y))\ge0$ for independent $X,Y$ with law $\nu_D$. In \eqref{ratio}, rewrite the old product as $\prod_D P_D$. Replace one group $P_D$ at a time by $\mu_D$, using as $Q$ the product of all other factors and $R_{H,e}(K_b)$. All are nonnegative nondecreasing. Local log-supermodularity then permits replacing $R_{H,e}(K_b)$ by $R_{H',e}(K_b)$. Consequently $R_{H,e}(U)\le R_{H',e}(U)$, proving the assertion.
+
+For a finite retained collection of positive blocks with uncovered mass, partition the remainder into finitely many blocks of equal mass at most the least retained mass. Put on them identical constant kernels $\varepsilon>0$ at most the minimum retained ratio over the finitely many $(H,e)$, and order them before the retained blocks. The theorem just proved applies; let $\varepsilon\downarrow0$. For countably many active blocks, exhaust them by finite subcollections in the induced order. The resulting uncovered-space kernels converge to $U$ in $L^1$, since the omitted block volumes sum to a tail of $\sum_b w_b^r\le1$. For any $H$, telescoping factors bounded in $[0,1]$ gives
+\[
+ |t(H,U)-t(H,U')|\le |H|\|U-U'\|_1.
+\]
+Thus log-supermodularity passes through both limits. If there are no positive blocks, then $U$ is identically zero, which satisfies the inequality directly.
+\end{proof}
+
+\section{Sharp gain and equality}
+Set $q=1-p$ for $0<p<1$ and
+\[
+ \Lambda_m(p)=\max_{0\le u\le1}\{(p+qu)^m-u^m\},
+ \quad \rho_m(p)=\frac{p q^{1/(m-1)}}{1-q^{m/(m-1)}},
+ \quad \lambda_m=(1-1/m)^{m-1}.
+\]
+We use the sharp equal-singleton submodular power-gain theorem of the companion manuscript \cite{gain}: for normalized monotone submodular $f$ on an $m$-element ground set with common positive singleton value $d$, independent $q$-retention $H$ has
+\[
+ \E x^{f(H)}-x^{f(E)}\le\Lambda_m(p),\qquad
+ \lim_{p\downarrow0}p^{-1}(\E x^{f(H)}-x^{f(E)})\le\lambda_m
+\]
+for $0\le x\le1$, strictly unless $f(H)=d|H|$ for all $H$. Its proof uses the singleton/full-set-preserving normal-polymatroid minorant of Suciu \cite[Lemma 6.8]{suciu} followed by a sharp coverage-power inequality; the gain theorem itself is not a classical FKG consequence. In the modular case the first bound is attained exactly when $x^d=\rho_m(p)$, and the endpoint exactly when $x^d=(m-1)/m$.
+
+For $0<\int U<1$, Theorem \ref{ordered} makes $f(H)=-\log t(H,U)$ a normalized monotone submodular function with common singleton $-\log\int U>0$. Expanding completed edge products gives
+\[
+ t(F,p+qU)=\E_H t(H,U).
+\]
+The theorem with $x=e^{-1}$ supplies
+\begin{equation}\label{gain}
+ t(F,p+qU)-t(F,U)\le\Lambda_m(p),\qquad
+ \lim_{p\downarrow0}\frac{t(F,p+qU)-t(F,U)}p\le\lambda_m.
+\end{equation}
+When $\int U=0$ or $1$, the kernel is respectively zero or one almost everywhere; the same bounds are strict because $m\ge2$, $\Lambda_m(p)>p^m$, and $\lambda_m>0$.
+
+\begin{theorem}\label{eq}
+For a matching source, equality in \eqref{gain} occurs precisely at the optimal mean $\int U=\rho_m(p)$ or $(m-1)/m$, respectively. For a nonmatching source, besides the optimal mean, equality holds precisely under all the following conditions:
+\begin{itemize}
+\item There are finitely many active blocks, say $B$ blocks, all of mass $1/B$, covering the label space up to null sets.
+\item Local means $u_b$ are identical, and every local kernel is modular on $F$, i.e. $t(H,K_b)=u_b^{|H|}$ for all $H\subseteq E(F)$.
+\item Either $B=1$ or the incidence graph of $F$ is a forest.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+For a matching all densities factor. For a nonmatching modular source choose two distinct edge objects sharing $k\ge1$ vertices. Symmetry and conditional independence of remaining labels imply their joint density is $\E D_k^2$, where $D_k$ is the conditional expectation of $U$ given $k$ coordinates; this includes $k=r$ for parallel edges. Modularity implies variance zero, so $D_k$ and by further conditional expectation $D_1$ are constant almost everywhere, equal to $u=\int U>0$.
+
+On block $b$, the global one-coordinate degree is $w_b^{r-1}D_{1,K_b}$. Consequently no zero rows of positive measure are possible; each local kernel has constant one-coordinate degree $u_b$, and $w_b^{r-1}u_b=u$. But $w_b$ and $u_b=R_{\varnothing,e}(K_b)$ are both nondecreasing in the same total order and positive. Their common product forces separately equal masses and equal means, so the positive blocks are finite and cover the space. Write their common local mean as $\delta>0$.
+
+For each nontrivial connected component $C$ of the incidence graph of $F$, with $v_C$ original vertices and $m_C$ edge objects, its density is
+\[
+ B^{-v_C}\sum_b t(E(C),K_b)
+ \ge B^{1-v_C}\delta^{m_C}.
+\]
+Its incidence graph has $v_C+m_C$ nodes and $rm_C$ links, hence $v_C-1\le(r-1)m_C$, with equality precisely for a tree. The product of the displayed lower bounds is at least $(B^{-(r-1)}\delta)^m=u^m$. If $U$ is modular, equality must hold in each positive component estimate and in the final comparison, giving $B=1$ or an incidence forest, and $t(E(C),K_b)=\delta^{m_C}$ for every component and block. Since each local density is log-supermodular, the inequality $t(E(C),K_b)\ge t(H,K_b)t(E(C)\setminus H,K_b)\ge\delta^{m_C}$ shows equality forces modularity on every subset of that component. Products across components establish the stated local modularity. Conversely under the listed conditions, the component factorization gives $t(H,U)=u^{|H|}$ for every subset $H$, so the sharp gain theorem yields the precise scalar equality cases.
+\end{proof}
+
+For incidence forests, any degree-regular symmetric local kernel is modular: remove leaves starting from a rooted incidence-tree representation. A terminal edge has exactly one shared parent vertex and $r-1$ child vertices whose integrations give the constant one-coordinate degree; iterate. This also proves the assertion for all subforests.
+
+\section{Concrete heterogeneous local families}
+\subsection{Ordered rank-one blocks}
+Suppose $K_b(x_1,\ldots,x_r)=\prod_i a_b(x_i)$, measurable $0\le a_b\le1$ with positive mean, and let $M_{b,j}=\int a_b^j$, $M_{b,0}=1$. For all $H$ we have
+\[
+ t(H,K_b)=\prod_{v\in V}M_{b,d_H(v)},\quad
+ R_{H,e}(K_b)=\prod_{v\in e}\frac{M_{b,d_H(v)+1}}{M_{b,d_H(v)}}.
+\]
+Cauchy--Schwarz gives $M_{b,j+1}^2\le M_{b,j}M_{b,j+2}$, so the ratios are nondecreasing in $H$. If the block masses and each moment ratio $M_{b,j+1}/M_{b,j}$ for $0\le j<m$ are nondecreasing in one order, Theorem \ref{ordered} applies. For example take $a_b=s_b$ with probability $\pi_b>0$ and zero otherwise; then the moment ratios are $s_b\pi_b$ for $j=0$ and $s_b$ for $j\ge1$. Increasing masses, scales $s_b>0$ and products $s_b\pi_b$ suffice, permitting unequal $\pi_b$ and genuinely heterogeneous blocks.
+
+For a nonmatching source, local modularity of rank-one factors requires $a_b$ constant almost everywhere: the pair sharing $k\ge1$ vertices gives $(M_{b,2}/M_{b,1}^2)^k=1$ hence zero variance. Thus equality is precisely a uniform cluster kernel on equal blocks of identical local constant value, with the incidence-forest or single-block condition and optimal global mean as before.
+
+\subsection{Ordered softened common-base blocks}
+Let $K$ have positive mean and log-supermodular edge densities on $F$. Take $K_b=\beta+c_bK$, where $\beta>0$, $0\le c_b\le1-\beta$, and $w_b,c_b$ are nondecreasing in one order. Then each $K_b$ has log-supermodular edge densities: weighted summation of log-supermodularity over subsets of active edges preserves it by the Ahlswede--Daykin four-functions theorem \cite{AD}. Explicitly, write $v=c_b/\beta$ and $Z_H(v)=\sum_{S\subseteq H}v^{|S|}t(S,K)$. The functions $f_A(S)=1_{S\subseteq A}v^{|S|}t(S,K)$ on the full Boolean lattice satisfy
+\[
+ f_A(S)f_B(T)\le f_{A\cap B}(S\cap T)f_{A\cup B}(S\cup T),
+\]
+since cardinality is modular and densities log-supermodular. Four-functions gives $Z_AZ_B\le Z_{A\cap B}Z_{A\cup B}$, and $t(H,K_b)=\beta^{|H|} Z_H(v)$. At $v=0$ this is immediate.
+
+For $v>0$, use the probability measure $\mu_v(S)=v^{|S|}t(S,K)/Z_H(v)$ on subsets of $H$. This measure is log-supermodular. For $v'\ge v>0$, its tilt $(v'/v)^{|S|}$ is increasing in $S$, and so is $R_{S,e}(K)$ by local log-supermodularity. By the FKG inequality \cite{FKG}, the expectation $\E_{\mu_v}R_{S,e}(K)$ is nondecreasing in $v$. Direct expansion gives
+\[
+ R_{H,e}(K_b)=\beta(1+v\,\E_{\mu_v}R_{S,e}(K)).
+\]
+This is nondecreasing in $v$, extending to zero by continuity. Thus the complete ordered-block hypotheses hold. This family need not have local rank-one kernels or equal block masses.
+
+\section{Scope and literature}
+The ordered-posterior argument is an additional sufficient host condition for the sharp random-completion problem of Zhao--Wang--Zhou \cite{ZWW}. It does not imply the unrestricted finite-tree conjecture, and arbitrary block mixtures do not in general preserve edge-density log-supermodularity. The stochastic-order covariance step, FKG, four-functions, and the coverage minorant underlying the companion bound are established tools, not claims of novelty. A targeted search on December 22, 2026 for block-diagonal graphons, ordered likelihood ratios and log-supermodular homomorphism densities did not locate the displayed closure theorem; priority remains provisional pending independent literature and peer review.
+
+\begin{thebibliography}{9}
+\bibitem{gain} B. Stone, \emph{Sharp random-retention gains for monotone submodular functions and a random-completion theorem for FKG kernels}, companion internal research manuscript, December 22, 2026.
+\bibitem{suciu} D. Suciu, \emph{Applications of information inequalities to database theory problems}, arXiv:2304.11996, Lemma 6.8 and Appendix E.
+\bibitem{AD} R. Ahlswede and D. E. Daykin, \emph{An inequality for the weights of two families of sets, their unions and intersections}, Z. Wahrscheinlichkeitstheorie verw. Gebiete 43 (1978), 183--185.
+\bibitem{FKG} C. M. Fortuin, P. W. Kasteleyn and J. Ginibre, \emph{Correlation inequalities on some partially ordered sets}, Commun. Math. Phys. 22 (1971), 89--103.
+\bibitem{ZWW} Zhao--Wang--Zhou, arXiv:2612.25514v1 (2026).
+\end{thebibliography}
+\end{document}
+

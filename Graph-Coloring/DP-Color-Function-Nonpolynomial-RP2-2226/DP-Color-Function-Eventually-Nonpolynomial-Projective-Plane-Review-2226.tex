@@ -1,0 +1,515 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\title{The DP Color Function Need Not Be Eventually Polynomial}
+\author{Blake Stone\\\small Independent research, internal review draft}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Kaul and Mudrock asked whether the DP color function of every
+finite graph eventually agrees with a polynomial.
+We answer this question in the negative using a connected
+simple graph on $25$ vertices. The graph is the one-skeleton
+of a triangulation of the real projective plane whose
+shortest noncontractible cycle has length four.
+In every minimizing full correspondence cover with sufficiently
+many colors the triangular holonomies must be trivial.
+This follows by repairing such holonomies in Hamming distance
+and comparing the leading inclusion--exclusion terms.
+The remaining holonomy is an involution. The minimum therefore
+depends on the parity of the number of colors, yielding two
+distinct eventual polynomials. The difference has degree
+$21$ with leading coefficient $3$. The construction and
+qualitative proof are analytic and topological; an accompanying
+exact finite certificate also supplies an explicit sufficient
+threshold.
+\end{abstract}
+
+\section{Introduction}
+The DP color function $P_{\rm DP}(G,q)$, introduced by Kaul
+and Mudrock \cite{KM}, is the minimum number of proper
+correspondence colorings of a graph $G$ over all $q$-fold
+covers. They asked whether it eventually equals a polynomial
+in the positive integer parameter $q$. Their question has
+affirmative answers for several important graph classes.
+Most recently, Kaul, Mudrock, Sharma and Ullyot \cite{KMSU}
+reiterated the general question explicitly (Question 2)
+and proved eventual polynomiality for all bipartite graphs.
+
+\begin{theorem}\label{thm:main}
+There exists a connected simple $25$-vertex graph $G$ and
+two distinct polynomials $B_0,B_1\in\mathbb Z[q]$ such that,
+for every sufficiently large positive integer $q$,
+\[
+ P_{\rm DP}(G,q)=
+ \begin{cases}
+ B_0(q), & q\ \text{even},\\
+ B_1(q), & q\ \text{odd}.
+ \end{cases}
+\]
+In particular the DP color function of $G$ is not eventually
+polynomial.
+\end{theorem}
+
+The obstruction is topological: the fundamental group of the
+real projective plane is cyclic of order two, and a permutation
+of order dividing two can be fixed-point-free exactly on an
+even number of labels. The main task is to force the DP
+minimizer to respect the topology. We give a quantitative
+repair argument for this purpose.
+
+\section{A small projective-plane graph}
+Let $\widetilde X$ be the following triangulation of the surface
+of the cube $[-1,1]^3$. On each face use its integer grid,
+dividing the face into four unit squares. Retain all unit
+grid edges and add the center vertex of each square, adjacent
+to its four corners. The resulting triangles form a
+triangulation of the sphere, invariant under the antipodal
+map $v\mapsto-v$. There are $26$ integer boundary vertices
+and $24$ square centers, hence $50$ vertices, $144$ edges and
+$96$ triangular faces.
+
+Let $X$ be the antipodal quotient of this triangulation,
+a cellulation of the real projective plane. Write $G$ for
+its one-skeleton. We verify that $G$ is simple and that
+its triangles are precisely the faces of $X$.
+
+\begin{lemma}\label{lem:systole}
+In $\widetilde X$, every path from a vertex $v$ to its antipode
+$-v$ has length at least four. The shortest noncontractible
+cycle in $G$ has length exactly four. All graph triangles
+are triangular faces of $X$.
+\end{lemma}
+\begin{proof}
+Embed the graph edges as straight segments of the cube
+surface. Every edge has $\ell_1$ length exactly one, including
+those joining square centers to corners.
+For a path from $v$ to $-v$, choose a coordinate of $v$ with
+modulus one, say the first. The total variation of this
+coordinate along the path is at least two.
+At a point where the first coordinate is zero, some other
+coordinate has modulus one because the path is on the cube
+surface. If the corresponding initial coordinate was $a$
+and the intermediate value is $\epsilon\in\{-1,1\}$, its
+total variation is at least
+\[
+                   |a-\epsilon|+|\epsilon+a|=2.
+\]
+Thus the $\ell_1$ length of the path is at least four.
+
+A quotient loop would imply an antipodal adjacency;
+two different quotient edges connecting the same pair
+of vertices would lift to a path of length at most two
+connecting antipodes. Both are impossible by the bound.
+This establishes simplicity.
+
+Because the sphere is the two-sheeted universal cover of
+the projective plane, a noncontractible closed path lifts
+to one with antipodal endpoints. Hence the previous bound
+rules out noncontractible cycles of length less than four.
+The lattice path
+\[
+ (1,1,0),\ (0,1,0),\ (-1,1,0),\
+ (-1,0,0),\ (-1,-1,0)
+\]
+has length four, antipodal endpoints and no repeated
+quotient vertex except its endpoints. Its quotient is a
+noncontractible four-cycle.
+
+Any graph triangle must lift to a closed triangle by the
+length bound. In the lifted graph the grid vertices form a
+bipartite graph (parity of the coordinate sum), and square
+centers have no mutual edges. Thus a lifted triangle
+has one center and two adjacent corners of its square,
+and is exactly a face. The same is true in the quotient.
+\end{proof}
+
+Consequently $G$ has $25$ vertices and $72$ edges, and its
+$48$ triangles are precisely the faces. We call a cycle
+\emph{essential} if it is noncontractible in $X$.
+An essential four-cycle has no chord: a chord would split
+it into two triangles, each contractible, and their
+concatenation would make the four-cycle contractible.
+Let $M$ be the number of essential four-cycles. By the
+lemma $M>0$. The exact finite certificate in Section
+\ref{sec:cert} establishes $M=3$.
+
+\section{Correspondence covers and a flat repair lemma}
+A full $q$-fold correspondence cover $H$ is represented
+by permutations $\sigma_{uv}$ of the label set $[q]$, one
+for each oriented edge, with
+$\sigma_{vu}=\sigma_{uv}^{-1}$. A coloring chooses one
+label $a_v\in[q]$ at each vertex, and is proper if
+\[
+                     a_v\ne\sigma_{uv}(a_u)
+                 \quad\text{on every edge }uv.
+\]
+Every partial correspondence cover can be completed to a
+full cover by extending each partial matching. Such a
+completion can only decrease the number of colorings.
+Thus the minimum defining $P_{\rm DP}$ can be taken
+over full covers.
+
+Relabel the fibers along a fixed spanning tree $T$ so that
+its edge permutations are identities. This gauge change
+preserves all counts.
+For permutations $\alpha,\beta$ use the unnormalized
+Hamming distance
+\[
+               d(\alpha,\beta)
+                 =|\{a\in[q]:\alpha(a)\ne\beta(a)\}|.
+\]
+It is bi-invariant, in particular invariant under conjugacy,
+and satisfies the triangle inequality.
+
+A full cover is called \emph{flat} if the permutation
+product around every triangle is the identity.
+The triangle product is taken in the order of path
+transport, using inverses on reverse edges.
+Define the total triangular defect
+\[
+                    D=\sum_{C\ \text{triangle}}
+                                d(\sigma_C,1).
+\]
+Changing the initial vertex or orientation of a face does
+not change the corresponding defect. Here and below one
+may use right actions of permutations to agree with
+the order of directed paths.
+
+\begin{lemma}\label{lem:repair}
+There is a constant $C_G$ depending only on $G$ and its
+cellulation $X$ such that any full cover $H$ can be
+replaced by a flat full cover $H'$ in the same spanning-tree
+gauge with
+\[
+    \sum_{e\in E(G)}d(\sigma_e,\sigma'_e)\le C_G D .
+\]
+Furthermore every flat cover is represented in this gauge
+by an involution $\pi$ on $[q]$; each cotree permutation is
+either $\pi$ or the identity, in accordance with the
+image of its spanning-tree loop in $\pi_1(X)$.
+Conversely every involution yields a flat cover.
+\end{lemma}
+\begin{proof}
+Collapse the spanning tree in the graph, which gives a
+free group $F$ on the cotree edges. The face boundary
+words $r_1,\ldots,r_m$ form a cellular presentation
+\[
+     F/\langle\!\langle r_1,\ldots,r_m\rangle\!\rangle
+                    \cong\pi_1(X)\cong\mathbb Z/2\mathbb Z.
+\]
+This is the standard fundamental-group presentation of
+a connected two-dimensional cell complex, using the
+spanning tree; the fundamental group of the real projective
+plane is cyclic of order two \cite[Section~1.2]{Hatcher}.
+A tree path from the base point to a face has identity
+transport in our gauge, so the evaluation of its relator
+has exactly the corresponding triangle defect.
+
+Choose a word $w\in F$ representing the nontrivial element
+of the quotient group. Let $x_i$ denote each cotree generator,
+and write $\epsilon_i\in\{0,1\}$ for its quotient parity.
+The words $w^2$ and $x_i w^{-\epsilon_i}$ belong to the
+normal closure of the relators. Each is therefore a
+finite product of conjugates of $r_j$ and their inverses.
+Choose these expressions once for the fixed graph,
+independently of $q$. Let the corresponding numbers
+of factors be $C_0$ and $C_i$.
+
+Let $\varphi:F\to S_q$ be the permutation evaluation of
+the original cover, and set $\sigma=\varphi(w)$. The
+bi-invariant Hamming distance and the triangle inequality
+give
+\[
+ d(\sigma^2,1)\le C_0D,\qquad
+ d(\varphi(x_i),\sigma^{\epsilon_i})\le C_iD.
+\]
+Replace every cycle of $\sigma$ of length at least three
+by fixed points, preserving its cycles of lengths one
+and two. The result $\pi$ is an involution, and
+\[
+               d(\sigma,\pi)=d(\sigma^2,1)\le C_0D,
+\]
+because both distances count precisely the points in the
+cycles of length at least three.
+
+Now replace every cotree permutation by
+$\pi^{\epsilon_i}$, leaving the tree permutations unchanged.
+This defines a new full cover, factoring through the
+quotient group of order two, so it is flat.
+The distance on each cotree edge is at most
+$(C_i+C_0)D$, which establishes the repair bound.
+
+A flat permutation evaluation kills every relator
+and hence factors through $\pi_1(X)$. The image of the
+nontrivial element is necessarily an involution, and
+every involution gives such a homomorphism. This proves
+both remaining assertions.
+\end{proof}
+
+\section{Flat covers are eventually optimal}
+For $A\subseteq E(G)$ let $c(A)$ denote the number of
+connected components of the spanning subgraph $(V(G),A)$,
+including isolated vertices.
+For a full cover $H$ define $N_H(A)$ to be the number
+of label assignments satisfying the edge-match equations
+on every edge of $A$. Inclusion--exclusion gives
+\begin{equation}\label{eq:IE}
+              P_{\rm DP}(G,H)=
+              \sum_{A\subseteq E(G)}(-1)^{|A|}N_H(A).
+\end{equation}
+This is the usual anticoloring formula (see, for example,
+Lemma 7 of \cite{KMSU}).
+If $A$ is a forest, every component can be colored by
+choosing a root label and propagating it along its tree,
+so $N_H(A)=q^{c(A)}$ independently of $H$.
+For any $A$, specifying a label at one vertex of a
+connected component determines at most one assignment
+in that component satisfying all the match equations.
+
+\begin{lemma}\label{lem:IEbound}
+For two full covers $H,H'$ in the same vertex labels,
+write $d_e=d(\sigma_e,\sigma'_e)$. Then
+\[
+               |N_H(A)-N_{H'}(A)|
+             \le \left(\sum_{e\in A}d_e\right)q^{c(A)-1}.
+\]
+\end{lemma}
+\begin{proof}
+An assignment counted by $H$ but not $H'$ violates the
+match equation of $H'$ on some edge of $A$. At the tail
+of that edge there are at most $d_e$ possible labels
+which witness such a difference. Each gives at most
+one assignment in the corresponding connected component
+under $H$, and there are at most $q$ assignments in each
+other component. Sum over the edges to bound this one-sided
+set difference. Reversing the roles of $H,H'$ proves
+the same bound on the opposite difference. The absolute
+difference of the two counts is bounded by the larger
+of the one-sided bounds.
+\end{proof}
+
+\begin{proposition}\label{prop:optimal}
+For all sufficiently large $q$, every minimizing full
+$q$-fold cover of $G$ is flat.
+\end{proposition}
+\begin{proof}
+Let $H'$ be a flat repair of $H$ from Lemma \ref{lem:repair}.
+Write $n=25$ and $m=72$. Forest terms in \eqref{eq:IE}
+do not change. The rank of a spanning subgraph $A$
+is $n-c(A)$. In a simple graph, a cyclic edge subset
+of rank two consists of exactly a triangle (and isolated
+vertices): its cyclic component must have at least three
+vertices and uses all available rank, so it is a triangle.
+For a triangle $T'$ with defect $d_{T'}$ the old anticoloring
+count is $(q-d_{T'})q^{n-3}$ and the new one is
+$q^{n-2}$. Its sign in \eqref{eq:IE} is negative.
+Thus summing over all triangle terms gives
+\[
+ \sum_{\substack{A\ \mathrm{cyclic}\\ n-c(A)=2}}
+     (-1)^{|A|}\big(N_H(A)-N_{H'}(A)\big)
+                              =Dq^{n-3}.
+\]
+
+Every other cyclic subset has rank at least three.
+By Lemmas \ref{lem:repair}--\ref{lem:IEbound}, the
+absolute change of its term is at most
+$C_G Dq^{n-4}$. There are at most $2^m$ edge subsets,
+so
+\[
+ P_{\rm DP}(G,H)-P_{\rm DP}(G,H')
+     \ge Dq^{n-3}-2^m C_G Dq^{n-4}.
+\]
+If $D>0$ and $q>2^mC_G$, this is strictly positive.
+Such a cover cannot minimize. Therefore every full
+minimizer is flat when $q$ is sufficiently large.
+\end{proof}
+
+\section{The parity-dependent eventual polynomials}
+Fix a flat cover, arising from an involution $\pi$ as
+in Lemma \ref{lem:repair}, and put
+$f=|\{a\in[q]:\pi(a)=a\}|$. Its possible values are
+\[
+                       f\in\{q,q-2,\ldots,q\bmod2\}.
+\]
+For $A\subseteq E(G)$ let $b(A)$ be the number of connected
+components of $(V(G),A)$ containing an essential cycle.
+A component with only contractible cycles has exactly
+$q$ assignments satisfying the match equations: any root
+label propagates consistently through the component
+because all loop transports are identities.
+For a component containing an essential cycle the root
+label must be fixed by $\pi$, and that condition is also
+sufficient because each loop has holonomy either identity
+or $\pi$. There are exactly $f$ possibilities.
+Here it suffices to test simple cycles, since closed walks
+decompose into simple cycles and backtracking, and the
+class in the group of order two is nontrivial only if
+one such cycle is essential.
+
+Thus define the two-variable polynomial
+\[
+ B(q,f)=\sum_{A\subseteq E(G)}(-1)^{|A|}
+                              q^{c(A)-b(A)}f^{b(A)}.
+\]
+For every full flat cover its count is exactly $B(q,f)$.
+
+The smallest rank of an edge subset with $b(A)>0$ is
+three, by Lemma \ref{lem:systole}. Each such rank-three
+subset is precisely an essential four-cycle and isolated
+vertices, because its cyclic component has exactly four
+vertices and essential four-cycles have no chords.
+Its sign is positive and its contribution is $q^{n-4}f$.
+Any other edge subset with $b(A)>0$ has rank at least
+four. For integers $0\le f<q$, its term changes in
+absolute value under $f\mapsto f+1$ by at most
+\[
+ q^{c(A)-b(A)}
+       \big((f+1)^{b(A)}-f^{b(A)}\big)
+            \le b(A) q^{c(A)-1}\le n q^{n-5}.
+\]
+Consequently, uniformly for these $f$,
+\[
+ B(q,f+1)-B(q,f)
+           =M q^{n-4}+O_G(q^{n-5})>0
+\]
+for sufficiently large $q$, since $M>0$.
+In particular, once $q$ is large the minimum flat count
+is attained at $f=0$ if $q$ is even, and $f=1$ if $q$
+is odd. By Proposition \ref{prop:optimal}, these are
+also global minima over full covers, and therefore equal
+the DP color function itself. We have established
+\[
+ P_{\rm DP}(G,q)=
+       \begin{cases} B(q,0),&q\text{ even},\\
+                     B(q,1),&q\text{ odd}
+       \end{cases}
+       \qquad(q\text{ sufficiently large}).
+\]
+The difference of the two polynomials is
+\[
+                  B(q,1)-B(q,0)=M q^{21}+O_G(q^{20}),
+\]
+not identically zero. If a single polynomial eventually
+represented $P_{\rm DP}(G,q)$, it would have to agree
+identically with $B(q,0)$ on the infinitely many even
+arguments, and with $B(q,1)$ on the infinitely many odd
+arguments, an impossibility. This proves
+Theorem \ref{thm:main}.
+
+\section{Exact finite certificate}\label{sec:cert}
+The qualitative theorem above uses only the explicit cube
+construction, standard topology of the projective plane,
+Hamming inequalities, and finite inclusion--exclusion.
+To give a wholly finite verification of the graph data and
+a numerical bound on $C_G$, the companion standard-library
+Python script \texttt{dp-parity-projective-plane-certificate.py}
+performs the following exact computations.
+
+Double the coordinates of all vertices. The quotient
+representative of a lifted vertex $v$ is $\min(v,-v)$ in
+lexicographic order. Sort representatives, edges and
+triangular faces lexicographically; assign edges indices
+$1,\ldots,72$. Each edge has a voltage in $\mathbb Z/2$,
+indicating whether it connects opposite representative sheets.
+The script verifies the counts
+\[
+ \#V=25,\quad \#E=72,\quad \#\text{triangles}=48,\quad
+ \#C_4=87,\quad \#\text{essential }C_4=3.
+\]
+There are three essential cycles with the zero-based vertex
+indices
+\[
+             (1,6,11,22),\quad
+             (5,6,7,24),\quad
+             (21,22,23,24).
+\]
+
+Use a breadth-first spanning tree in the quotient graph
+from vertex $0$, choosing neighbors in increasing order,
+and a breadth-first tree in the dual graph using only
+the cotree edges. The former has $24$ edges and the
+latter $47$, leaving the cotree generator of edge index
+$36$. For each triangular face use the orientation of
+its sorted vertex triple to form a signed cotree word.
+Eliminate the dual tree from its leaves toward its
+root. At each step the leaf-to-parent generator occurs
+once in the leaf's word and once in the active parent
+word. The script checks these occurrences, solves for
+that generator, substitutes the expression in its parent
+word, and freely reduces. The final relator is
+\[
+                              x_{36}^2.
+\]
+This also directly certifies the cyclic order-two
+presentation without relying on the qualitative
+identification of the surface's fundamental group.
+
+For the Hamming constants, start with the bound $D$
+for each facial relator's defect. Solving for a generator
+in a relator of defect at most $cD$ gives a replacement
+word at Hamming distance at most $cD$. Substituting
+it once in the parent increases that parent's bound by
+at most $cD$. The final relator thus has defect at most
+$48D$. Back-substitute the solved expressions into powers
+$x_{36}^{p_i}$. The script verifies the sum of the
+resulting Hamming error coefficients is $462$, and
+$\sum_i|p_i|=25$. Repairing $x_{36}$ to an involution
+takes at most $48D$ edits, and replacing its $p_i$th
+power costs at most $48|p_i|D$. Therefore one may take
+\[
+                       C_G=462+48\cdot25=1662.
+\]
+The script also verifies that $p_i\bmod2$ agrees with
+the edge voltage after gauging to the tree, and every
+triangle relator is satisfied by the involution
+assignments. Together with the preceding estimates this
+gives the explicit (nonoptimized) sufficient threshold
+$q>1662\cdot2^{72}$ for the parity formula, and the
+exact leading difference $3q^{21}$.
+
+\section{Prior work and scope}
+Kaul and Mudrock's original paper \cite{KM} asks whether the
+DP color function is eventually a polynomial; the question
+is restated as Question 2 in the August 2026 preprint
+\cite{KMSU}, which proves the affirmative statement for
+bipartite graphs. The present graph has triangles and is
+not bipartite, so there is no contradiction with that result
+or with the earlier results for theta graphs and graphs
+having a dominating vertex.
+A targeted literature search on December 22, 2026
+including the exact question, projective-plane and
+involution terminology, AIRR and AIxiv, located no matching
+counterexample. This is a provisional novelty assessment,
+not external peer review.
+The general repair idea uses elementary Hamming estimates
+for a fixed finite group presentation; no classification
+of all DP color functions is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{KM}
+H. Kaul and J. A. Mudrock,
+On the chromatic polynomial and counting DP-colorings
+of graphs,
+\emph{Advances in Applied Mathematics} \textbf{123} (2021),
+102131.
+\href{https://arxiv.org/abs/1904.07697}{arXiv:1904.07697}.
+\bibitem{KMSU}
+H. Kaul, J. A. Mudrock, G. Sharma and A. Ullyot,
+The DP color function of bipartite graphs,
+\href{https://arxiv.org/abs/2608.02335}{arXiv:2608.02335}
+(2026).
+\bibitem{Hatcher}
+A. Hatcher, \emph{Algebraic Topology},
+Cambridge University Press, 2002.
+\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Author's edition}.
+\end{thebibliography}
+\end{document}
+

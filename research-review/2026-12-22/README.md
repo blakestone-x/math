@@ -6,7 +6,7 @@ This index gives the scope of completed mathematical manuscripts. Independent in
 
 ## Priority reading guide
 
-**New high-reach results to review:** [MPZ spectrum conjecture and complex dichotomy](../../Chromatic-Polynomials/Chromatic-Evaluation-Spectrum-Dichotomy-2215/README.md), [Universal submodular gain theorem](../../Random-Completion/Universal-Submodular-Gain-FKG-Host-2212/README.md), [Optimal series-parallel zero-free disk](../../Chromatic-Polynomials/Series-Parallel-Optimal-Zero-Free-Disk-2208/README.md), [Every fixed-size polynomial margin cycle](../../Combinatorial-Games/Riis-Polynomial-Margins-All-Fixed-Cycle-Sizes-2206/README.md), [25-year generalized-theta root conjecture](../../Chromatic-Polynomials/Generalized-Theta-Extremal-Root-Conjecture-2158/README.md), [Kurz scoring committee question](../../Scoring-Games/Kurz-Disconnected-Attainable-Parameters-2139/README.md), [arbitrary graphs on rank-one hosts](../../Random-Completion/ZWW-rank-one-all-graphs-2143/README.md), [Both Hamming crossing conjectures](../../Discrete-Geometry/Hamming-Ternary-Unit-Crossing-2133/README.md), [Exact eight-direction tomography minimum n(2,8)=12](../../Discrete-Tomography/Alpers-Gritzmann-Eight-Directions-Minimum-12-2104/README.md) and [sharp simplex partial-cover curve / Euler-constant full density lower](../../Convex-Geometry/Simplex-covering-Euler-constant-sharp-partial-cover-2103/README.md).
+**New high-reach results to review:** [DP color function counterexample](../../Graph-Coloring/DP-Color-Function-Nonpolynomial-RP2-2226/README.md), [Allred–Mudrock clique-join conjecture](../../Graph-Coloring/Allred-Mudrock-Enumerative-Clique-Joins-2221/README.md), [MPZ spectrum conjecture and complex dichotomy](../../Chromatic-Polynomials/Chromatic-Evaluation-Spectrum-Dichotomy-2215/README.md), [Universal submodular gain theorem](../../Random-Completion/Universal-Submodular-Gain-FKG-Host-2212/README.md), [Optimal series-parallel zero-free disk](../../Chromatic-Polynomials/Series-Parallel-Optimal-Zero-Free-Disk-2208/README.md), [Every fixed-size polynomial margin cycle](../../Combinatorial-Games/Riis-Polynomial-Margins-All-Fixed-Cycle-Sizes-2206/README.md), [25-year generalized-theta root conjecture](../../Chromatic-Polynomials/Generalized-Theta-Extremal-Root-Conjecture-2158/README.md), [Kurz scoring committee question](../../Scoring-Games/Kurz-Disconnected-Attainable-Parameters-2139/README.md), [arbitrary graphs on rank-one hosts](../../Random-Completion/ZWW-rank-one-all-graphs-2143/README.md), [Both Hamming crossing conjectures](../../Discrete-Geometry/Hamming-Ternary-Unit-Crossing-2133/README.md), [Exact eight-direction tomography minimum n(2,8)=12](../../Discrete-Tomography/Alpers-Gritzmann-Eight-Directions-Minimum-12-2104/README.md) and [sharp simplex partial-cover curve / Euler-constant full density lower](../../Convex-Geometry/Simplex-covering-Euler-constant-sharp-partial-cover-2103/README.md).
 
 These are selected for complete answers to named questions and breadth of independently audited results, not an externally established significance ranking. The detailed release list below preserves the exact scope and earlier steps.
 
@@ -20,6 +20,16 @@ These are selected for complete answers to named questions and breadth of indepe
 8. [Symmetric matrix Mahler closure](../../Convex-Geometry/Matrix-Inertia-Mahler-Unconditional-Block-Composition-2036/README.md) and [nonsymmetric determinant closure](../../Convex-Geometry/Nonsymmetric-Inertia-Mahler-Block-Composition-2042/README.md): substantial verified families, not full conjectures.
 
 ## Highest reach
+
+**Kaul–Mudrock eventual-polynomial DP color function question:** [Disproved by explicit 25-vertex projective-plane graph](../../Graph-Coloring/DP-Color-Function-Nonpolynomial-RP2-2226/README.md), exact distinct eventual even/odd polynomials; independent topology, permutation repair and finite certificate.
+
+**Allred–Mudrock Conjecture 6:** [Complete enumerative clique-join theorem](../../Graph-Coloring/Allred-Mudrock-Enumerative-Clique-Joins-2221/README.md), all simple graphs, O(n² log n) simultaneous clique bound and unique minimizing lists in positive range.
+
+**Full ordered-block host completion theorem:** [Heterogeneous ordered kernels and equality](../../Random-Completion/Ordered-Block-Log-Supermodular-Completion-2221/README.md); restricted hosts.
+
+**General ferromagnetic Fourier hosts:** [Exact completion with character-flow equality](../../Random-Completion/Ferromagnetic-Fourier-Host-2223/README.md), all finite uniform sources, compact abelian labels.
+
+**Log-supermodular graphon assemblies:** [Factor-mixture closure and all-uniform cluster cases](../../Random-Completion/Log-Supermodular-Host-Assemblies-2218/README.md). PSD counterexample is to the LSM criterion only.
 
 **Generalized theta runner-up:** [Eventually one length-four path, gap asymptotic 1/log k](../../Chromatic-Polynomials/Generalized-Theta-Runner-Up-2217/README.md), distinct from earlier all-graph fixed-corank runner-up.
 
