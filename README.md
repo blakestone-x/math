@@ -996,3 +996,5 @@ The proofs, Lean code and manuscripts here are released under the [Apache Licens
 [Linked triples and stars](Zero-Forcing/linked-triples-and-stars-4339/theorem.md) extend the coefficientwise comparison beyond matching-based residual blocks; see also [separate witness stars](Zero-Forcing/linked-triples-and-stars-4339/stars.md).
 
 - [Exact absolute stationary center-motion finite part (4386)](science/computational-time/audits/4386-absolute-motion-constant/theorem.md) — removes the logloglog divergence of this single term; full speed constant pending.
+
+- [Cyclic-primary arithmetic obstruction (4393)](Independent-Exact-Lattice-Covers/cyclic-primary-obstruction-4393/theorem.md) — all four small Gray–Johnson/Williams unresolved pairs are impossible on any finite cyclic quotient, with quantitative noncyclic p-primary restrictions. Full lattice question remains open.

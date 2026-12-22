@@ -1,0 +1,27 @@
+# Cyclic-primary spectral levels and a stronger arithmetic obstruction for exact lattice covers
+
+Dec22. This clean theorem supersedes the longer cyclic small-pair proofs. Primary general problem: Williams arXiv:2612.19418v1 and Gray–Johnson arXiv:2307.06054v2 Question 11; independent exact r-cover means a binary selected set on Z^m with zero selected neighbors from a selected site and exactly r selected nearest neighbors from every unselected site.
+
+Write r≥1, q=(2m+r)/gcd(2m,r), s=r/gcd(2m,r), so forced density s/q. For prime p|q put e=v_p(q), t=ceil((p−1)r/2).
+
+**Theorem.** Suppose an exact cover factors through a finite abelian quotient Γ of Z^m. If Γ has a cyclic quotient of order p^a and the p-valuation of its kernel order is b, then necessarily
+ \[
+ t\max(0,e-b)\le m.
+ \]
+In particular when the p-primary part of Γ is cyclic (including every cyclic Γ with arbitrary coprime factor), necessarily et≤m. All four unresolved small pairs of Williams violate this stronger cyclic-primary bound: (7,4) gives (p,e,t)=(3,2,4); (10,7) gives (3,3,7); (11,3) gives (5,2,6); (11,10) gives (2,4,5). Thus none factors through ANY finite cyclic quotient. More generally a viable finite abelian quotient has noncyclic p-primary part, and the order of its p-primary component outside its largest cyclic factor has valuation at least e−floor(m/t), respectively 1,2,1,2 for these four pairs. The general nonperiodic question remains open.
+
+## Proof
+
+Let N=p^a be the cyclic quotient, and g_i the images of the m coordinate generators in Z_N (zero allowed here because Γ→Z_N may have a kernel). Sum the original binary selected indicator over fibers of this projection to obtain integer counts F(x) for x∈Z_N. The projected local equation is
+ rF(x)+Σ_i[F(x+g_i)+F(x−g_i)]=r|ker|,
+since it is the sum of original local equations r f + adjacency f =r. Summing on Γ, total selected count is |Γ|s/q, whose p-valuation is a+b−e (as gcd(s,q)=1).
+
+For h=1,...,a, let F_h(x) be the selected count on residues mod p^h, summed further over all congruent x. Call h active if the coefficient F̂_h at a primitive p^h-th root ζ is nonzero. This is independent of choice of primitive root since F_h integer and all primitive roots conjugate.
+
+**Inactive levels give exact p-divisibility.** If h inactive, polynomial Σ_{x=0}^{p^h−1}F_h(x)X^x vanishes at ζ, so divisible over Q by Φ_{p^h}(X)=1+X^{p^{h−1}}+...+X^{(p−1)p^{h−1}}. Its quotient has degree <p^{h−1}, forcing F_h(x),F_h(x+p^{h−1}),...,F_h(x+(p−1)p^{h−1}) all equal for each base residue x. Induct downward on h: leaf counts F_a are integers (divisible by p^0). At an inactive h, summing the p equal child counts to parent F_{h−1} increases their common p-divisibility by one. At an active h, summing the p children preserves the previous divisibility. Thus total selected F_0 divisible by p^{#inactive}. Since v_p(F_0)=a+b−e, it follows that #active≥e−b.
+
+**Active levels consume disjoint generators.** Fourier-transform the projected local equation at a primitive root ζ of order p^h. Its RHS constant has zero coefficient, so if active then
+ r+Σ_i(ζ^{g_i}+ζ^{-g_i})=0.
+Form the nonnegative-coefficient integer polynomial with exponents reduced to [0,p^h), representing this last expression (constant term includes r). Its divisibility by Φ_{p^h} again forces equality of coefficients in each quintuple/general p-tuple of residues modulo p^{h−1}; in particular each nonzero multiple of p^{h−1} has coefficient equal to the constant coefficient, at least r. Altogether at least (p−1)r oriented shifts have exponent a nonzero multiple of p^{h−1}, requiring at least t distinct coordinates with v_p(g_i)=h−1 (where g_i=0 has infinite valuation up to a). This is true for p=2 as well, when opposite shifts coincide and are counted twice. Distinct active levels require disjoint groups of generators because valuations h−1 differ. Hence m≥t·#active≥t max(0,e−b). QED.
+
+This arithmetic proof uses no binary minimal-period lemma, only integrality, and works with arbitrary extra coprime factors and nontrivial p-kernel. It is not a proof of the unrestricted grid nonexistence. Prior-art gate: Williams Thm5 gives p≤1+2m/r for every full-lattice solution, namely t≤m, without this cyclic-primary e-factor. Our earlier prime-power obstruction for full Z^m gives e≤m−t+1 using shift-invariant spectral methods; that remains complementary, genuinely unrestricted. Known Hamming obstructions are cited in the previous small-pair note; no claim of novelty about elementary exponent cases. Independent internal audit passed the projected Fourier equations, inactive-level divisibility induction, active-level generator allocations, and all four parameter calculations. Prior-art gate on 22 December 2026: Williams, [On Two Questions of Gray and Johnson, §4 and Theorem 5](https://arxiv.org/html/2612.19418v1), explicitly lists these four unresolved parameter pairs; [Gray–Johnson v2](https://arxiv.org/abs/2307.06054v2) states the lattice problem. Bespalov–Krotov–Matiushev–Taranenko–Vorob’ev [Hamming perfect 2-colorings](https://arxiv.org/abs/1911.13151) records nonexistence results for elementary-exponent Hamming graphs, in particular the (14,4) case of H(7,3). The result here excludes arbitrary finite cyclic quotients, not just those special tori. No external priority claim.
