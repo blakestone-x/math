@@ -16,6 +16,8 @@ The following order ranks mathematical reach and completeness, not recency or th
 
 ### Detailed research ledger (22 December 2026)
 
+**[Negative answer to the reversible f-Critical Set polynomial kernel question](Critical-Set/reversible-no-polynomial-kernel-4490/theorem.md).** Resolves Marcilon–Silva's explicit §5 question assuming NP is not contained in coNP/poly. No polynomial compression even on connected bipartite graphs of diameter at most four, for solution size plus vertex cover number/treewidth. Exact Set Cover reduction; independent audit and 146 exact regression checks passed.
+
 **Review packages:** [Joint signed/PSD tree/cycle profile](Tree-Homomorphisms/joint-tree-cycle-tropical-LP-4482/review/review.pdf) and [exact checker, 19 rational certificates independently replayed](Tree-Homomorphisms/joint-tree-cycle-tropical-LP-4482/checker/README.md); [ordinary compact HDE algorithms for trees and chordal series-parallel graphs](Tree-Homomorphisms/ordinary-compact-LP-tree-and-chordal-width-two-4483/review/review.pdf); [liminal special graph recognition dichotomy](Graph-Burning/liminal-special-recognition-complexity-dichotomy-4474/review/review.pdf). All compiled and visually reviewed; external referee review pending.
 
 **[Complete answer to BRRW Problem 6 (mixed-cycle inequality)](Tree-Homomorphisms/BRRW-Problem-6-mixed-cycle-inequality-4488/theorem.md).** Proves every instance of the explicit conjecture in arXiv:2506.12151v2, by weighted localization of the Erdős–Simonovits odd-walk inequality and Hölder. Includes the edge coordinate and thus the authors' mixed number profile via Lemma 6.2. Their separate odd-cycle domination exponent Problem 4 remains open. Internal audit passed, no external review yet.
