@@ -1,0 +1,180 @@
+"""Exact finite residual rank-separation certificate for p=q^8.
+Profile superset generation and Laurent residual method adapted from
+S. Riis, appendices/arithmetic/cubic.py (public companion, 2026).
+Theorems justifying rank skips are developed separately; this script tests finite pair signs and rank-induced tournament transitivity.
+Requires Python 3 and NumPy. Do not infer infinite-order claims from this script.
+"""
+from functools import lru_cache
+from math import isqrt
+import sys, time
+assert __debug__
+k=8
+LIMIT=54
+START=45
+BITS=192; D=1<<BITS; E=D*D
+lo,hi=0,E
+while hi-lo>1:
+    v=(lo+hi)//2
+    if v**k+v*E**(k-1)<E**k: lo=v
+    else: hi=v
+assert lo**k+lo*E**(k-1)<E**k<hi**k+hi*E**(k-1)
+Pow={0:D}
+for i in range(1,LIMIT+5):
+    Pow[i]=D*E**i//hi**i
+    Pow[-i]=D*lo**i//E**i
+    assert Pow[i]==D*E**i//lo**i and Pow[-i]==D*hi**i//E**i
+basis=[(1,)+(0,)*(k-1)]
+for _ in range(LIMIT+5):
+    x=basis[-1];basis.append((x[-1],)+x[:-2]+(x[-2]+x[-1],))
+def coord(p):
+    return tuple(sum(basis[w][i] for w,j in p) for i in range(k))
+def contained(pair,block):
+    t,h=pair;d,L=block
+    return t-h<=d-L and k*h-t<=k*L-d
+def generate(limit):
+    out=[set() for _ in range(limit+1)]
+    out[0].add(())
+    for j in range(1,limit+1):
+        out[j].add(tuple((i,i) for i in range(1,j+1)))
+        if k*j<=limit:out[k*j].add(tuple((k*i,i) for i in range(1,j+1)))
+    for ones in range(1,limit//k+1):
+        for zeros in range(1,limit-k*ones+1):
+            out[k*ones+zeros].add(((k*ones+zeros,ones+zeros),))
+    for t in range(limit//2+1):
+        for tail in out[t]:
+            end=tail[-1] if tail else (0,0);h=end[1]
+            if t:
+                for ones in range((limit-2*t)//k+1):
+                    for zeros in range(limit-2*t-k*ones+1):
+                        w=2*t+k*ones+zeros;n=2*h+ones+zeros
+                        if n<w<k*n:out[w].add(tail+((w,n),))
+            for y,u in ((0,0),)+tail:
+                for ones in range(1,(limit-y)//(2*k)+1):
+                    for zeros in range(1,(limit-y)//2-k*ones+1):
+                        d,L=k*ones+zeros,ones+zeros
+                        if d<=t or not contained(end,(d,L)):continue
+                        chain=tail+((y+d,u+L),)
+                        for r in range(2,(limit-y)//d+1):
+                            w=y+r*d;chain+=((w,u+r*L),)
+                            if w>2*d:out[w].add(chain)
+    return out
+def scaled(out,s):
+    if s>=k+1:
+        z=s-k;yield tuple((i,i) for i in range(1,z+1)),False
+    if s>=k+1 and (s-1)%k==0:
+        z=(s-1)//k;yield tuple((k*i,i) for i in range(1,z+1)),False
+    for p in out[s]:
+        n=p[-1][1]
+        if n<s<k*n:yield p,True
+
+# Reduced mean-difference interval check, all scales 150..1399.
+# q root interval from base, E=2^384, D=2^192.
+import numpy as np,time
+from fractions import Fraction as F
+Q=1<<40
+NMAX=1399
+b=F(154,125)
+# floor q^e * D lower and ceil q^e * D upper, exact.
+ql=[D];qh=[D];lop=hip=ep=1
+for e in range(1,NMAX+1):
+ lop*=lo;hip*=hi;ep*=E
+ ql.append(D*lop//ep);qh.append((D*hip+ep-1)//ep)
+# pool all small realizable means, with superset possible.
+TMAX=53
+assert b**(TMAX+1)>40*(NMAX+8)
+out=generate(TMAX); means={}
+for w,rr in enumerate(out):
+ for p in rr:
+  a=coord(p)
+  if a not in means:
+   ml=sum(Pow[t] for t,j in p);mh=ml+len(p)
+   means[a]=(w,ml,mh)
+for e in (1,8):
+ a=tuple(-x for x in basis[e]);means[a]=(0,-Pow[e]-1,-Pow[e])
+coords=list(means); vals=[means[a] for a in coords]; M=len(vals)
+arr=np.array([ml*Q//D for w,ml,mh in vals],dtype=np.int64)
+assert all((mh*Q+D-1)//D-ml*Q//D<=2 for w,ml,mh in vals)
+print("pool",M, "profiles",sum(map(len,out)),flush=True)
+# Enumerate every pair. Each raw value is within two Q units of true QV.
+raw=(arr[:,None]-arr[None,:]).ravel()
+order=np.argsort(raw);vsorted=raw[order];del raw
+# T_h cutoff: stripped high equal leading weights, w ≤ floor log_b 40(|h|+7).
+HMAX=1225
+Ts={}
+for h in range(-HMAX,HMAX+1,7):
+ t=0
+ while b**(t+1)<=40*(abs(h)+8):t+=1
+ assert t<=TMAX
+ Ts[h]=max(30,t)
+visits=0;cut=0;trivial=0;resolved=0;bad=[]
+def ceildiv(a,b):return -((-a)//b)
+def visit(h,delta,d,s0,tl,th,eps):
+ # target tl..th and tolerance eps in D units.
+ global visits,cut,trivial,resolved
+ L=((tl-eps)*Q)//D-3;R=ceildiv((th+eps)*Q,D)+3
+ left=int(np.searchsorted(vsorted,L,side='left'));right=int(np.searchsorted(vsorted,R,side='right'))
+ for jj in range(left,right):
+  visits+=1
+  p=int(order[jj]);i,j=divmod(p,M)
+  wi,mi,Mi=vals[i];wj,mj,Mj=vals[j]
+  if max(wi,wj)>Ts[h]:cut+=1;continue
+  C=tuple(x-y for x,y in zip(coords[i],coords[j]))
+  if C==((h,)+(0,)*(k-1)):
+   # V=h nonzero impossible by negative conjugate bound; h=0,V=0 equal means.
+   trivial+=1;continue
+  if Mi-mj < tl-eps or mi-Mj > th+eps:
+   resolved+=1;continue
+  bad.append((h,delta,d,s0,C,wi,wj))
+  if len(bad)<20:print("UNRESOLVED",bad[-1],flush=True)
+cnt=0
+for h in range(-HMAX,HMAX+1,7):
+ s0=max(150,8*(abs(h)//7+1)+1)
+ if s0>NMAX:continue
+ eps=3*s0*qh[s0//2]+20*s0*s0*qh[s0]
+ visit(h,0,0,s0,h*D,h*D,eps);cnt+=1
+print('uncorrected',cnt,'visits',visits,'bad',len(bad),flush=True)
+# We include all old loose feasible targets (no extra remainder-count restrictions needed).
+targets=0
+for d in range(17,(NMAX-9)//2+1):
+ maxo=(d-1)//8
+ for delta in range(7,7*(maxo-1)+1,7):
+  l=(delta*ql[d]*D)//(D-ql[d]);u=ceildiv(delta*qh[d]*D,D-qh[d])
+  sbase=max(150,2*d+9)
+  hmin=(sbase//d+1)*delta-7*maxo
+  hs=np.arange(max(-HMAX,ceildiv(hmin,7)*7),HMAX+1,7,dtype=np.int64)
+  if len(hs)==0:continue
+  ss=np.maximum(sbase,8*(abs(hs)//7+1)+1)
+  ok=(ss<=NMAX)&(hs>=(ss//d+1)*delta-7*maxo)
+  hs=hs[ok];ss=ss[ok]
+  if len(hs)==0:continue
+  # Vectorize coarse search for most targets. Exact eps in D units.
+  epss=[3*int(t)*qh[int(t)-d]+20*int(t)*int(t)*qh[int(t)] for t in ss]
+  epsq=np.array([ceildiv(e*Q,D) for e in epss],dtype=np.int64)
+  ls=hs*Q-ceildiv(u*Q,D)-epsq-3
+  rs=hs*Q-(l*Q//D)+epsq+3
+  left=np.searchsorted(vsorted,ls,side='left');right=np.searchsorted(vsorted,rs,side='right')
+  targets+=len(hs)
+  for z in np.flatnonzero(left<right):
+   h=int(hs[z]);s0=int(ss[z]);eps=epss[z]
+   visit(h,delta,d,s0,h*D-u,h*D-l,eps)
+ if d%100==0:print('d',d,'targets',targets,'visits',visits,'bad',len(bad),flush=True)
+print('corrected targets',targets,'visits',visits,'weight cuts',cut,'integer exclusions',trivial,'exact interval exclusions',resolved,'bad',len(bad),flush=True)
+# Zero-run versus mixed exclusion by X near target 7(y-1)-2β^8.
+# M_prop < s, so weight≤floor log_b NMAX.
+T2=0
+while b**(T2+1)<=NMAX:T2+=1
+pv=[v for v in vals if v[0]<=T2]   # negatives included harmlessly
+runbad=[]
+for y in range(1,NMAX//8+1):
+ s0=max(150,8*y+1)
+ if s0>NMAX:continue
+ targetlo=7*(y-1)*D-2*(Pow[8]+1);targethi=7*(y-1)*D-2*Pow[8]
+ eps=452*s0*s0*qh[s0]
+ for w,l,u in pv:
+  if l<=targethi+eps and u>=targetlo-eps:
+   runbad.append((y,s0,w,l,u))
+   if len(runbad)<20:print("RUN UNKNOWN",runbad[-1],flush=True)
+print("run targets",NMAX//8,"pool",len(pv),"bad",len(runbad),flush=True)
+assert not bad and not runbad
+print("PASS k8 exact finite residual separation 150..1399")
+
