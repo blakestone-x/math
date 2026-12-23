@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Logarithmic range and filled asymptotic shape of the uniform-relocation monkey walk}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Mailler and Uribe Bravo (2019) ask how many distinct sites the monkey walk visits and what shape the visited set has. We answer this question for the original uniform-relocation simple random walk with geometric run lengths, and more generally for arbitrary positive integer run lengths with a finite exponential moment and a positive probability of an ordinary step in a run. The visited set has an explicit deterministic shape at logarithmic scale, almost surely contains every lattice point of each strictly smaller scaled shape, and eventually contains no points outside each strictly larger shape. In particular its cardinality is asymptotic almost surely to a positive explicit volume times $(\log n)^d$. The proof embeds completed runs into an immortal continuous-time branching random walk with correlated finite offspring clusters. A first-moment exponential estimate gives the outer shape; the inner lattice inclusion follows from a tilted local limit argument and bounded supercritical block offspring laws with uniformly positive survival, amplified by exponentially many independent families rooted at the origin.
+\end{abstract}
+
+\section{Model and result}
+
+Let $(S_j)_{j\ge0}$ denote nearest-neighbor simple symmetric random walk on $\mathbb Z^d$, with $S_0=0$, where $d\ge1$. Let $K$ be a positive integer-valued random variable with $\mathbb P(K\ge2)>0$ and $\mathbb E e^{cK}<\infty$ for some $c>0$. Let $K_0,K_1,\ldots$ be independent copies of $K$. Consider a discrete-time monkey walk $(X_n)_{n\ge0}$ begun at $X_0=0$. The initial run contains $K_0$ positions $X_0,\ldots,X_{K_0-1}$, obtained by $K_0-1$ independent ordinary random-walk steps from zero. At the next discrete time choose uniformly one of the past time indices (counting sites with multiplicity), relocate to its position, then make $K_1-1$ ordinary random-walk steps, all independently of the lengths and earlier fresh steps. Repeat this rule: a run of size $K_i$ consists of the relocation position and $K_i-1$ fresh steps. The past includes every observed position before the relocation, including the immediately preceding one.
+
+For $K$ geometric of parameter $q\in(0,1)$ on $\{1,2,\ldots\}$, this is exactly the original monkey walk of Boyer and Solis-Salas \cite{BSS}: at each positive discrete time, independently choose to relocate with probability $q$, uniformly over the previous positions, and otherwise take an ordinary step from the immediately preceding position. It also matches the uniform memory kernel of Mailler and Uribe Bravo \cite[Section 1.1]{MUB} with positive integer run lengths. We answer their visited-set question following Theorem 4(b) \cite[p.~9 of arXiv v3]{MUB} for this uniform kernel; general fading memory kernels are not covered.
+
+Define $\mathcal R_n=\{X_0,\ldots,X_n\}$ and
+\[
+ \phi(\theta)=\frac1d\sum_{j=1}^d\cosh(\theta_j),
+ \qquad
+ \kappa(\theta)=\mathbb E\left[\sum_{j=0}^{K-1}\phi(\theta)^j\right]
+       \in(0,\infty],\qquad \theta\in\mathbb R^d.
+\]
+Use the extended value $+\infty$ where the expectation diverges. Put $m=\mathbb EK$ and
+\[
+ \mathcal C=\{v\in\mathbb R^d:
+                 \theta\cdot v\le\kappa(\theta)\ 
+                 \hbox{ for every }\theta\in\mathbb R^d
+                  \hbox{ with }\kappa(\theta)<\infty\}.
+\]
+This is a compact convex body with a nonempty interior, containing zero in its interior, as checked below.
+
+\begin{theorem}\label{thm}
+For every $\epsilon\in(0,1)$, almost surely for all sufficiently large integers $n$,
+\[
+ (1-\epsilon)\frac{\log n}{m}\mathcal C\cap\mathbb Z^d
+ \ \subseteq\ \mathcal R_n\ \subseteq\
+ (1+\epsilon)\frac{\log n}{m}\mathcal C\cap\mathbb Z^d .
+\]
+In particular,
+\[
+ \frac{|\mathcal R_n|}{(\log n)^d}\longrightarrow
+ \frac{\operatorname{vol}_d(\mathcal C)}{m^d}
+ \quad\text{almost surely}.
+\]
+Here $\operatorname{vol}_d$ is ordinary Euclidean volume. Equivalently the rescaled visited sets converge in Hausdorff distance to $\mathcal C/m$; the asserted inner lattice inclusion is stronger than this metric convergence.
+\end{theorem}
+
+In the geometric case $\mathbb P(K=k)=q(1-q)^{k-1}$, the formula is especially simple:
+\[
+ \kappa(\theta)=\frac1{1-(1-q)\phi(\theta)}
+ \quad\hbox{if }(1-q)\phi(\theta)<1,
+ \qquad \kappa(\theta)=+\infty\quad\hbox{otherwise}.
+\]
+Since $m=1/q$, the limit shape on the scale $\log n$ is $q\mathcal C$ with this explicit $\kappa$. Its volume is the exact cardinality constant. The result is an almost-sure statement about the entire set visited up to time $n$, not a typical-position central limit theorem.
+
+\section{Embedding into an immortal branching random walk}
+
+For a finite collection of particles on lattice sites, construct the following continuous-time pure-birth process. Every existing particle has its own rate-one independent Poisson clock; it remains present forever. At a ring of a particle at $x$, sample $K$ and an independent fresh nearest-neighbor simple random walk $(S_j)$ from zero, and create $K$ new particles at the locations
+\[
+ x,\quad x+S_1,\quad\ldots,\quad x+S_{K-1}.
+\]
+The whole cluster appears at the ring time. All new particles have independent clocks and all birth-cluster marks are independent at different events. The parent persists even when another particle is created at its current site. Particles, including those at the same location, are counted individually.
+
+Initially place $K_0$ particles with locations the initial run of the monkey walk, so one is at zero. Let $N_k$ be the population size immediately after $k$ further cluster events, where $N_0=K_0$ and $N_k=K_0+\cdots+K_k$. If $\tau_k$ is the time of the $k$th event ($\tau_0=0$), then
+\[
+ \tau_k=\sum_{i=0}^{k-1}\frac{E_i}{N_i}
+\]
+where $E_i$ are iid mean-one exponential variables, independent of the marks and lengths. Indeed the minimum clock from the current $N_i$ particles has rate $N_i$, its owner is uniform over them independently of that minimum, and memorylessness restarts this construction after each event. The new mark is independent. This proves both the asserted clock formula and that the sequence of marked cluster locations in birth-event order has exactly the same law as the completed runs of the uniform-relocation monkey walk. A chosen parent particle represents a uniformly chosen past time index, irrespective of how many other particles happen to stand at the same position.
+
+The strong law gives $N_i/i\to m$ almost surely. Since $N_i\ge i+1$, the centered sum $\sum_{i\ge0}(E_i-1)/N_i$ converges almost surely, by conditioning on the lengths and applying the convergence theorem for independent square-summable variances. Thus the clock has no finite accumulation point and
+\begin{equation}\label{eq:clock}
+ \frac{\tau_k}{\log N_k}\longrightarrow \frac1m .
+\end{equation}
+For this last assertion, $\sum_{i<k}1/N_i\sim(\log k)/m$ by the strong law and harmonic summation, while $\log N_k\sim\log k$. This establishes the process at all finite continuous times. Denote by $\mathcal P(t)$ the set of occupied sites of the particle process at time $t$. It is nondecreasing as a set, and at $\tau_k$ it is exactly, under the above coupling, the visited set through the last position in the $k$th subsequent run of the discrete monkey walk.
+
+\section{First moment and the exact speed body}
+
+For a process begun with one particle at zero, write $A(x)$ for the mean number of new particles placed at offset $x$ at a single cluster event, and $M_t(x)$ for the expected total number of particles at $x$ at continuous time $t$. The parent is not included in the new cluster $A$, but is included among the population counted by $M_t$. The usual first-moment convolution formula is
+\begin{equation}\label{eq:conv}
+ M_t(x)=\sum_{k\ge0}\frac{t^k}{k!}A^{*k}(x).
+\end{equation}
+For completeness this follows by categorizing individuals according to their newborn-parent genealogical depth. The expected distribution of generation one at time $t$ is $tA$, by the parent's rate-one Poisson births. Given the mean birth measure of generation $k$, each such particle born at time $s$ rings independently at rate one and contributes mean measure $A$ at each ring, at every time between $s$ and $t$. Integrating successively over the ordered $k$ birth times gives $t^k A^{*k}/k!$ for each generation. All weights are nonnegative, so summing generations is justified by Tonelli. In particular the expected total population is $e^{mt}<\infty$ for finite $t$. The same argument for any finite deterministic initial collection convolves the formula with its counting measure.
+
+The Laplace sum of $A$ is
+\[
+ \sum_x e^{\theta\cdot x}A(x)
+ =\sum_{j\ge0}\mathbb P(K>j)\mathbb E e^{\theta\cdot S_j}
+ =\sum_{j\ge0}\mathbb P(K>j)\phi(\theta)^j=\kappa(\theta).
+\]
+Therefore for every $\theta$ of finite $\kappa$,
+\begin{equation}\label{eq:mom}
+ \mathbb E\sum_{\text{particles }u\text{ at }t} e^{\theta\cdot u}
+ =e^{t\kappa(\theta)}
+\end{equation}
+from a single particle at zero. We use the same notation $u$ for its spatial location in this sum. In the formula for the process from a finite deterministic initial set with multiplicities the right side is multiplied by the initial Laplace sum.
+
+The function $\kappa$ is finite on a neighborhood of zero because $K$ has a finite positive exponential moment, and $\phi(0)=1$. Also
+\[
+ \kappa(\theta)\ge1+\mathbb P(K\ge2)\phi(\theta)
+\]
+since the offspring cluster always contains a clone at offset zero and, if $K\ge2$, contains the first step. In particular $\kappa(\theta)$ grows at least exponentially in $\|\theta\|$ where it is finite and $\|\theta\|\to\infty$. Positivity and this exponential lower bound give
+$\inf_{\theta\ne0,\ \kappa(\theta)<\infty}\kappa(\theta)/\|\theta\|>0$:
+for $\|\theta\|\le1$ use $\kappa\ge1$, for large norms use $\phi(\theta)\ge d^{-1}\cosh(\|\theta\|/\sqrt d)$, and on remaining norms use $\kappa\ge1$ again. Thus $\mathcal C$ contains a Euclidean ball of positive radius centered at zero. Coordinate directions of sufficiently small magnitude have finite $\kappa$, and their positive and negative constraints bound $\mathcal C$ in a finite box. It is closed and convex by intersection of closed half-spaces. This proves all the asserted body properties.
+
+The outer shape estimate is a direct consequence of \eqref{eq:mom}. Conditional on any fixed initial finite configuration, choose a large box $[-H,H]^d$ that contains $\mathcal C$ and such that, for each coordinate $\theta=\pm b e_i$ of fixed sufficiently small $b>0$, $\theta\cdot v>\kappa(\theta)+1$ whenever its coordinate in the specified direction is greater than $H$. An exponential Markov bound shows that the probability of some particle at time $t$ outside the scaled box is at most a finite initial-configuration constant times $e^{-t}$. For the compact part of the complement of the interior of $(1+\epsilon)\mathcal C$ inside this box, every point $v$ is outside $\mathcal C$ (because $\mathcal C$ contains zero in its interior). Hence some $\theta$ of finite $\kappa$ satisfies $\theta\cdot v>\kappa(\theta)$, with positive margin on a neighborhood of $v$. A finite subcover of this compact region provides finitely many \emph{fixed} such directions and a uniform positive minimum margin, after shrinking the individual margins if necessary. Another union of the exponential Markov bounds then gives probability $O(e^{-c_\epsilon t})$, with constant depending on the initial configuration, for an occupied site outside $(1+\epsilon)t\mathcal C$. Summability at integer $t$ yields the outer inclusion at all large integer times, almost surely conditional on the initial configuration, and hence almost surely unconditionally.
+
+\section{Filling all interior lattice sites}
+
+We give a full lattice inclusion argument, rather than deducing a cardinality conclusion merely from a convex-hull shape theorem.
+
+\subsection{Truncation and supercritical block displacements}
+
+For an integer $J\ge2$, retain only the first $\min(K,J)$ children of each event. This truncated branching process can be coupled as a subset of the full one by ignoring all other children and their descendants. It has offspring intensity $A_J$ and transform
+\[
+ \kappa_J(\theta)=\sum_{j=0}^{J-1}\mathbb P(K>j)\phi(\theta)^j.
+\]
+These analytic functions increase to $\kappa$ pointwise. Each is strictly convex with positive definite Hessian, since the term $\mathbb P(K\ge2)\phi(\theta)$ has positive definite Hessian and the remaining terms are sums of nonnegative exponential functions. Moreover $\kappa_J(\theta)\ge1+\mathbb P(K\ge2)\phi(\theta)$ for all $J\ge2$.
+
+For every $v$ in the interior of $\mathcal C$, there exists $J$ such that
+\begin{equation}\label{eq:strict}
+ \inf_{\theta\in\mathbb R^d}[\kappa_J(\theta)-\theta\cdot v]>0 .
+\end{equation}
+Indeed, if the closed ball of radius $b_v>0$ around $v$ lies in $\mathcal C$, then for every $\theta\ne0$ with finite $\kappa(\theta)$ we have $\kappa(\theta)-\theta\cdot v\ge b_v\|\theta\|>0$. When $\kappa(\theta)$ is infinite the strict inequality is automatic, and at $\theta=0$ it follows from $\kappa(0)=m>0$. The common exponential lower bound on $\kappa_J$ dominates the linear term uniformly outside some compact ball, with strict margin at least one there. At every point of that compact ball, some $J$ satisfies the strict inequality by monotone convergence of $\kappa_J$ to $\kappa$. Continuity then gives an open neighborhood of the point on which the same strict inequality holds. A finite subcover of the ball and the maximum of the corresponding $J$ give strict positivity on the entire compact ball. Its minimum there is positive by continuity. This proves \eqref{eq:strict}. For any finite collection of interior velocities a single sufficiently large $J$ works for all of them.
+
+Fix such a $J$ and a velocity $v$. The function $\kappa_J(\theta)-\theta\cdot v$ is strictly convex and coercive, so it has a unique finite minimizer $\theta_v$ and
+\[
+ \nabla\kappa_J(\theta_v)=v,\qquad
+ \Lambda_v=\kappa_J(\theta_v)-\theta_v\cdot v>0.
+\]
+Let $M^J_t(w)$ be the expected particle count in the truncated process from one particle at zero. Formula \eqref{eq:conv} identifies
+\[
+ e^{\theta_v\cdot w-t\kappa_J(\theta_v)}M^J_t(w)
+\]
+as the mass at $w$ of a compound Poisson variable with rate $t\kappa_J(\theta_v)$ and jump distribution $e^{\theta_v\cdot x}A_J(x)/\kappa_J(\theta_v)$. Indeed its generating convolution terms are exactly the Poisson mixture from \eqref{eq:conv}. At integer $t=L$, this variable is a sum of $L$ independent equal-in-law unit-time compound Poisson variables. Their mean is $v$, their covariance is the positive definite matrix $\nabla^2\kappa_J(\theta_v)$, and they have finite moments of all orders because their jumps have bounded support. Their lattice law has full period and full-dimensional span: the single-jump event has positive probability at each unit vector, and zero is an atom from the no-jump event. The ordinary $d$-dimensional lattice local central limit theorem therefore gives, for any lattice rounding $w_L$ of $Lv$ at bounded distance from it,
+\[
+ e^{\theta_v\cdot w_L-L\kappa_J(\theta_v)}M_L^J(w_L)
+ \sim c_v L^{-d/2}
+\]
+with $c_v>0$. Since the exponential prefactor for $M_L^J$ is $e^{L\Lambda_v+O(1)}$, there are arbitrarily large integer block times $L$ at which the expected offspring count exactly at $w_L$ is greater than one. In fact this holds at every sufficiently large $L$.
+
+\subsection{A finite family of blocks and uniform survival}
+
+Fix $\epsilon\in(0,1)$. There exist finitely many velocities $v_1,\ldots,v_s\in\operatorname{int}\mathcal C$ whose convex hull contains $(1-\epsilon/2)\mathcal C$ with a positive Euclidean margin. To see this, choose a finite sufficiently fine net in $(1-\epsilon/4)\mathcal C$ and take its convex hull. Its support function approximates the support function of $(1-\epsilon/4)\mathcal C$ uniformly by at most the net mesh, since support functionals on unit vectors are $1$-Lipschitz in position. The positive inscribed ball radius of $\mathcal C$ gives a uniform positive difference between the support functions of the two scaled bodies. A sufficiently fine net therefore gives the claimed margin. All its points lie in the interior of $\mathcal C$.
+
+Choose a common $J$ satisfying \eqref{eq:strict} for these velocities and a sufficiently large common integer block time $L$, with rounded vectors $w_i\in\mathbb Z^d$ at bounded distance from $Lv_i$. By the preceding local estimate, $M_L^J(w_i)>1$ for each $i$, and by the positive hull margin, the convex hull of the $w_i/L$ still contains $(1-\epsilon/2)\mathcal C$. For a block of duration $L$ beginning at one particle, keep only its future family members which stand at displacement exactly $w_i$ at the end, and then truncate their count at a large integer $B$. The mean of the truncated count increases to $M_L^J(w_i)$ as $B\to\infty$ since that count is nonnegative and integrable. Choose one $B$ large enough so all these counts have means at least $1+\zeta$ for a fixed $\zeta>0$.
+
+For any deterministic sequence of indices $i_1,\ldots,i_M$ from this finite family, apply the corresponding block offspring rule successively, starting from one selected particle. The selected counts form a Galton--Watson process in a deterministic varying environment: at each block the retained particles provide independent fresh families from that block boundary onward. This remains true when some particles already had a parent-child relationship in the previous process: at a deterministic block boundary, their \emph{future} genealogical families are partitioned by the currently existing particles as disjoint starting roots, using independent Poisson future increments and marks. We exclude all offspring already born before that boundary other than the starting root itself. All selected particles at each block end are at the same desired accumulated displacement.
+
+Let $\mu_j$ and $\sigma_j^2$ be the offspring mean and variance for block $j$, and $P_j=\prod_{h=1}^j\mu_h$, $P_0=1$. The means satisfy $\mu_j\ge1+\zeta$ and the variances are at most $B^2$. With one ancestor, if $Z_j$ is the selected population after $j$ blocks, then $\mathbb EZ_j=P_j$ and conditional variance gives
+\[
+ \frac{\mathbb EZ_M^2}{P_M^2}
+ =1+\sum_{j=1}^M\frac{\sigma_j^2}{\mu_j^2P_{j-1}}
+ \le1+B^2\sum_{j\ge1}(1+\zeta)^{-(j-1)}<\infty .
+\]
+By Cauchy--Schwarz, the probability of at least one surviving selected particle after any number of prescribed blocks is bounded below by a constant $p_*>0$ independent of the number and sequence of indices.
+
+There is also a positive, uniform probability of filling any fixed finite set of lattice offsets in one further unit of time when each offset is considered separately. For a given offset, prescribe a nearest-neighbor path from the seed to that offset. In the truncated process ($J\ge2$), a particle has probability $\mathbb P(K\ge2)/(2d)>0$ that its next birth cluster includes the desired first unit step. By requiring its next exponential clock to ring in a prescribed short subinterval, following that child's future clock for the next step, and so on, one obtains strictly positive probability of completing the prescribed finite path within one unit of time. All existing particles persist, so the target then remains occupied. For the zero offset no birth is needed. Taking the minimum over a finite set of offsets gives a uniform positive bound.
+
+\subsection{Amplification and every inner lattice site}
+
+Choose a small $\eta>0$ so that $(1-\epsilon)/(1-\eta)<1-\epsilon/2$; the strict inequality is possible for $\eta$ close to zero. At time $\eta t$ for a large integer $t$, track a population of origin clones: from the original particle at zero keep exactly one zero-offset new child at each of its rings, then do the same for every kept origin child. This is a rate-one Yule population, even in the truncated process, since there is always one such zero-offset child. Its size $N^0(u)$ from one seed at time $u$ is geometric with parameter $e^{-u}$, as follows for example from the elementary pure-birth forward equations with rates $k$ from size $k$. Therefore
+\[
+ \mathbb P\bigl(N^0(\eta t)<\lfloor e^{\eta t/2}\rfloor\bigr)
+ \le e^{-\eta t/2}.
+\]
+On the complementary event use at least $\lfloor e^{\eta t/2}\rfloor$ of these origin particles as independent roots of future branching families conditional on the history at time $\eta t$; independence is the same disjoint-future-family property as in the block argument. These roots all stand at the origin.
+
+For a specified lattice target $y\in(1-\epsilon)t\mathcal C$, put $M=\lfloor((1-\eta)t-1)/L\rfloor$. For all sufficiently large $t$ the choice of $\eta$ and the block hull property imply
+\[
+ y/(ML)\in(1-\epsilon/2)\mathcal C
+ \ \subseteq\ \operatorname{conv}\{w_i/L:1\le i\le s\}.
+\]
+Choose convex coefficients $\alpha_i\ge0$ summing to one such that $y/M=\sum_i\alpha_i w_i$. Round $M\alpha_i$ to nonnegative integers $m_i$ summing to $M$, with $|m_i-M\alpha_i|\le1$ (take integer floors then distribute the leftover units). A sequence of $M$ prescribed blocks using each index $i$ exactly $m_i$ times reaches displacement $\sum_i m_iw_i$, leaving the lattice residual
+\[
+ e_y=y-\sum_i m_iw_i,\qquad \|e_y\|\le\sum_i\|w_i\|.
+\]
+The residual thus lies in a fixed finite set independent of $y,t$. Use the uniform survival bound for this block sequence and the uniformly positive probability of filling any such residual in one further unit of time. At least that unit of time remains after the blocks, by the choice of $M$. From each origin seed at time $\eta t$, conditional on the history, the probability of occupying the specified target by time $t$ is therefore at least some fixed $p>0$, uniformly over targets and large $t$. We do not require any independence between the efforts to reach different targets. For each target separately, the future families from distinct seeds are independent; its conditional failure probability is at most $(1-p)^{\lfloor e^{\eta t/2}\rfloor}$ on the good origin-population event. Since the number of lattice targets in $(1-\epsilon)t\mathcal C$ is $O(t^d)$ by boundedness of $\mathcal C$, a union bound gives
+\[
+ \mathbb P\bigl((1-\epsilon)t\mathcal C\cap\mathbb Z^d
+                  \not\subseteq\mathcal P(t)\bigr)
+ \le e^{-\eta t/2}+O(t^d)(1-p)^{\lfloor e^{\eta t/2}\rfloor}.
+\]
+The estimate holds for the full process by the truncated subprocess coupling. It is summable over positive integer $t$. The first Borel--Cantelli lemma proves the inner inclusion eventually at all integer times almost surely. The argument starts using the initial origin particle and does not require any assumption about the other finitely many initial particles.
+
+Together with the outer result, and intersecting over a countable sequence of $\epsilon$ tending to zero, we have proved that almost surely every $\epsilon\in(0,1)$ gives eventual inner and outer lattice inclusion for the particle range at integer times. Monotonicity of the occupied set, the inclusion of the origin in the convex body, and the fact that the ratio of consecutive large integers tends to one extend the result to all sufficiently large real times, with any prescribed $\epsilon$ by first using a smaller one at integer times.
+
+\section{Return to discrete time and cardinality}
+
+At time $\tau_k$ the particle population records precisely $N_k$ observed discrete positions of the monkey walk, with indices $0$ through $N_k-1$. For any sufficiently large integer $n$, choose $k$ with $N_k\le n+1<N_{k+1}$. Then pathwise
+\[
+ \mathcal P(\tau_k)=\mathcal R_{N_k-1}\subseteq\mathcal R_n
+ \subseteq\mathcal R_{N_{k+1}-1}=\mathcal P(\tau_{k+1}).
+\]
+The strong law $N_k/k\to m>0$ gives $N_{k+1}/N_k\to1$ and hence $\log N_k/\log n\to1$, and similarly for $k+1$. The clock ratio \eqref{eq:clock} now gives both $\tau_k/\log n$ and $\tau_{k+1}/\log n$ tending to $1/m$. Applying the eventual real-time lattice inclusions to the left and right endpoint and using a smaller error margin there proves both inclusions in Theorem \ref{thm}.
+
+Finally a compact convex body with nonempty interior has boundary of Lebesgue measure zero. Its lattice-count Riemann sums satisfy
+\[
+ \lim_{u\to\infty}u^{-d}|u\mathcal C\cap\mathbb Z^d|
+ =\operatorname{vol}_d(\mathcal C).
+\]
+The two inclusions bound the liminf and limsup of the normalized cardinality by the corresponding volumes with factors $(1-\epsilon)^d$ and $(1+\epsilon)^d$. Letting $\epsilon\downarrow0$ proves the asserted volume constant. For the Hausdorff statement, the outer inclusion bounds the distance to the scaled deterministic body. The inner inclusion approximates every point of a strictly smaller body by lattice points of the included slightly larger inner body, with error at most $O(1/\log n)$ after scaling because of the positive margin between the bodies. Letting the inner dilation approach one gives the converse Hausdorff bound. This completes the proof.
+
+\section*{Scope and credit}
+
+The original uniform-relocation model and its slowly diffusive marginal behavior are due to \cite{BSS}, while the run-based construction and the visited-set question are in \cite{MUB}. The classical branching random walk shape theory of Biggins \cite{Biggins} is an important precursor to the speed-body construction here; the correction notice to that paper \cite{Corr} should also be noted. We give an independent direct first-moment outer bound and a block-based proof of inclusion of every lattice point in the interior scaled body, in order not to conflate a limiting convex hull or Hausdorff approximation with a cardinality asymptotic. The new conclusion is the exact range and filled shape for the uniform-relocation monkey walk under the stated exponential run moment. We do not claim to solve the source's entire range/shape question for every fading-memory kernel or for heavy-tailed run lengths.
+
+\begin{thebibliography}{9}
+\bibitem{BSS} D. Boyer and C. Solis-Salas, Random walks with preferential relocations to places visited in the past and their application to biology, \emph{Physical Review Letters} 112 (2014), 240601, \href{https://doi.org/10.1103/PhysRevLett.112.240601}{doi:10.1103/PhysRevLett.112.240601}.
+\bibitem{MUB} C. Mailler and G. Uribe Bravo, Random walks with preferential relocations and fading memory: a study through random recursive trees, \emph{Journal of Statistical Mechanics: Theory and Experiment} (2019), 093206, \href{https://doi.org/10.1088/1742-5468/ab081f}{doi:10.1088/1742-5468/ab081f}; \href{https://arxiv.org/abs/1810.02735}{arXiv:1810.02735}.
+\bibitem{Biggins} J. D. Biggins, The asymptotic shape of the branching random walk, \emph{Advances in Applied Probability} 10 (1978), 62--84, \href{https://doi.org/10.2307/1426719}{doi:10.2307/1426719}.
+\bibitem{Corr} J. D. Biggins, The asymptotic shape of the branching random walk -- corrigendum, \href{https://doi.org/10.1017/apr.2025.10034}{doi:10.1017/apr.2025.10034}.
+\end{thebibliography}
+\end{document}
