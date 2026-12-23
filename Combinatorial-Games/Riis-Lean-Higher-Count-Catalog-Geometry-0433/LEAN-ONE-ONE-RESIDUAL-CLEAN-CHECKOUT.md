@@ -1,0 +1,7 @@
+# Official clean-checkout verification: actual one-one-head residual comparison at all lengths
+
+[Independent GitHub Actions PASS, run 51255656522](https://github.com/blakestone-x/math/actions/runs/51255656522), job 158325324174, completed 2026-12-23 05:49:25 UTC from exact commit `f552868401c9b4c47215cfccab000425773bb9c3`. All 139 locked source modules compiled from scratch with pinned Lean4.19.0 and Mathlib; 278 LOCKED events were recorded. The [official log excerpt](official-one-one-ci-log-51255656522.txt) records all module compiles, the exact final propositions, and standard axioms [propext, Classical.choice, Quot.sound].
+
+The two actual theorems are `RiisOneOneResidualFullActual.no_bad_one_one` and `RiisOneOneResidualFullActual.full_ordered_residual_pair`. These prove strict W/rank agreement for the stated source-word residual-head configuration when each distinct first unmatched head contains exactly one one, with equal mixed overall count at least four and at least one zero. The precise statements include the common prefix and residual decomposition guards. They do not assert full Q2 or all unrestricted higher-count comparisons.
+
+See [actual theorem packet](../Riis-Lean-One-One-Residual-All-Lengths-0516/README.md) and [locked clean reproduction](../../Verification/Riis-One-One-Residual/README.md). This receipt is placed here to avoid a redundant 139-module rebuild, because documentation changes in the original packet and verification directories also trigger that workflow.
