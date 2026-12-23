@@ -20,6 +20,8 @@ def Good (n : ℕ) (φ : ZMod n →+ ZMod 2) (d : ℕ) : Prop :=
 
 This does **not** cover all targets with two jumps. The size guarantee for the covered subgroup has limiting coefficient $99/256\approx0.38672$. The gain comes from using the two sets in separate projections at [diameter three](README.md).
 
+**LEAN-VERIFIED** [Follow-up on necessary odd sums](../2026-12-23-odd-sums/README.md). A strict improvement above $\sqrt2-1+\varepsilon$ would force a finite witness with a positive proportion of even targets requiring two odd jumps. The [uneven-class experiments](../2026-12-23-odd-sums/notes.md) and [collision theorem](../2026-12-23-odd-sums/columns.md) pursue the next question below.
+
 ## Why it matters and where to look next
 
 The quadratic counting upper coefficient is $1/2$. The existing parity recurrence $x\mapsto2x/(1+x)^2$ cannot cross $\sqrt2-1$ from below. [`ComparisonStrong.lean`](../2026-12-23-parity/lean/ComparisonStrong.lean) proves this for the recurrence alone.

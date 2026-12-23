@@ -10,6 +10,12 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: eight selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [What an improvement on √2 − 1 would require](Discrete-Mathematics/2026-12-23-odd-sums/README.md)
+
+**LEAN-VERIFIED** · The [ordinary diameter-two theorem](Discrete-Mathematics/2026-12-23-odd-sums/lean/Essential.lean) gives a necessary condition for a better all-degree bound. Fix $\varepsilon>0$. If some coefficient strictly above $\sqrt2-1+\varepsilon$ works for all large exact degrees, one can choose an even-order family still above that threshold in which more than $\varepsilon^2(D+1)^2/16$ even targets require two odd jumps. A [collision argument](Discrete-Mathematics/2026-12-23-odd-sums/columns.md) rules out one restricted construction aiming for $4/9$.
+
+23 December 2026 · [Finite criterion](Discrete-Mathematics/2026-12-23-odd-sums/lean/Hunt.lean) · [Proof](Discrete-Mathematics/2026-12-23-odd-sums/proof.md) · [Search notes](Discrete-Mathematics/2026-12-23-odd-sums/notes.md) · [Kernel replay](Discrete-Mathematics/2026-12-23-odd-sums/kernel.txt)
+
 ## [Undirected circulants of diameter three](Discrete-Mathematics/2026-12-23-paired-circulants/README.md)
 
 **LEAN-VERIFIED** · For every $c<99/1024$, all sufficiently large exact degrees $D$ admit an undirected circulant of diameter three with more than $cD^3$ vertices. The [lower coefficient](Discrete-Mathematics/2026-12-23-paired-circulants/lean/Cubic.lean) is $0.0966796875$, about 5.65% above the earlier informal $(\sqrt3-1)/8$. The proof uses two symmetric sets over the same even cyclic group.

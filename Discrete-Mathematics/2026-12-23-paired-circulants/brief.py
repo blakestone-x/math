@@ -170,21 +170,23 @@ para(219, 'The counting upper coefficient is <b>1/2</b>. Iterating the '
      'existing parity formula 2x/(1 + x)² from below cannot cross the '
      'lower coefficient. This obstruction applies to that formula alone.',
      308, x=284, end=549, size=10.85, leading=15.9)
-section(350, 'LEAN-VERIFIED   /   Two bases for the even residues',
-        'Two symmetric sets can each cover the entire even subgroup with two jumps. '
-        'One set consists of even labels and one of odd labels. For each c below 99/256, '
-        'the subgroup can have more than cD² elements for all large budgets D per set. '
-        'This is the ingredient used on page one. The ordinary question needs all residues.',
+section(350, 'LEAN-VERIFIED   /   A necessary contribution from odd jumps',
+        'Fix a positive gap ε. Suppose a coefficient strictly above '
+        '<font name="Math">√2 − 1 + ε</font> works through all large degrees. '
+        'We can then choose circulants of even order above that threshold with '
+        'more than <b>ε²(D + 1)²/16</b> even targets that require two odd jumps. '
+        'We proved an equivalent finite test. Our search found no passing set.',
         456)
 comparison(2, '(c : ℝ) (hc : c < Real.sqrt 2 - 1) :')
 section(584, 'First check for an expert',
-        'Measure which even targets are reached only by two odd jumps. Then count '
-        'how many mixed targets still have a representation. Both counts must use '
-        'the same symmetric sets and the same total jump budget.', 648)
-para(657, '<b>Search limit.</b> The finite tests used equal numbers of labels per class. '
-     'A negative result there leaves open constructions with uneven classes.',
+        'Adjoin zero to the jumps before counting which even targets have no even '
+        'representation. Check how compression improves the coefficient when too '
+        'few targets require odd jumps. That step may change the graph family.', 648)
+para(657, '<b>LEAN-VERIFIED.</b> A proposed family approaching 4/9 fails because two '
+     'pairs must collide. This proof assumes distinct columns for the sums it tests.',
      704, size=10.7, leading=15.6)
-refs([source, ('RootTwo.lean', old), ('Paired lemma', 'lean/Spread.lean'),
-      ('Ordinary problem', 'ordinary.md'), ('Search notes', 'notes.md')])
+follow = ROOT.replace('paired-circulants', 'odd-sums')
+refs([source, ('RootTwo.lean', old), ('Finite test', follow + 'lean/Hunt.lean'),
+      ('Proof', follow + 'proof.md'), ('Collision theorem', follow + 'columns.md')])
 pdf.showPage()
 pdf.save()
