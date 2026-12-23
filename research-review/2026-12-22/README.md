@@ -507,3 +507,8 @@ Additional audited results will be added in subsequent batches.
 
 - [KMMT eventual clique-conducive conjecture disproof for every fixed clique size p≥3](../../Graph-Coloring/DP-Color-Clique-Conducive-Eventual-Conjecture-0119/README.md): also Questions 1.1–1.2, every sufficiently large palette. Internal cold audit passed.
 - [Sharp simplex-monomial degree in the entire subquadratic range](../../Algebraic-Statistics/Simplex-Monomial-Sharp-Degree-Subquadratic-Regime-0117/README.md): exact eventual formula and maximizers for support counts o(r²); not the full quadratic-range problem. Internal cold audit passed.
+
+## December 23 UTC additional verified results
+
+- [Exact eventual covering-family minimum and three-coordinate classification](../../Graph-Coloring/Covering-Families-Exact-Eventual-Rank-0127/README.md). The full Cartesian-product threshold remains open.
+- [Riis first cycling-bias gap closed](../../Combinatorial-Games/Riis-First-Cycling-Bias-Gap-Closed-0131/README.md); exact endpoint open.

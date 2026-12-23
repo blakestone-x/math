@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\title{Exact eventual covering-family sizes via graphic rank, and the three-coordinate threshold}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 2026 --- manuscript for independent review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Recent work of Kaul, Mudrock, Psyhogios, Sharma, Siutkin and Upadhyay introduced covering families of coordinate-wise permutations, in order to bound the DP-chromatic number of Cartesian products with complete bipartite graphs. We determine their exact eventual minimum size: for each fixed $\ell$, this is $\ell$ for all sufficiently large palettes. More generally, for a fixed finite graph $F$, the analogous minimum number of permutation rows needed to convert every labeling into a proper coloring is eventually $1+|V(F)|-c(F)$, where $c(F)$ counts components. We prove this by assigning collisions to a forest for the lower bound, and by excluding all rainbow cycles using a positional-base construction for the upper bound. In the three-coordinate case we obtain the full classification: the minimum is $3$ for every palette $q\ge6$, $4$ for $q=4,5$, and the previously known $6$ for $q=3$. Optimal $\ell$-row families require $q\ge2\ell$ for $\ell\ge3$, and in growing dimensions necessarily $\ell=o(q)$ by the triangle removal lemma. The result improves the coefficient in the cited Cartesian-product threshold theorem from $\ell+1$ to $\ell$ for all sufficiently large chromatic numbers, and from four to three for three-coordinate palettes at least six.
+\end{abstract}
+\section{Context and definitions}
+Let $F$ be a finite simple graph with $n\ge1$ vertices. A row is a family of permutations $(\sigma_v:v\in V(F))$ of the palette $[q]$. Say that it covers a labeling $x:V(F)\to[q]$ if $v\mapsto\sigma_v(x(v))$ is proper for $F$. Let $b_F(q)$ denote the least number of rows covering all labelings; we restrict to $q\ge\chi(F)$ so that it is finite. If $F=K_\ell$, these are precisely the covering families of \cite{KMPSSU}; write $b_\ell(q)=b_{K_\ell}(q)$.
+
+The primary paper \cite{KMPSSU}, arXiv:2609.33966v1, Section 1.4 and Theorem 6, proves that whenever $\chi(G)=\chi_{\rm DP}(G)=k$ and $\ell\ge2$, one has
+\[
+ \chi_{\rm DP}(G\square K_{\ell,t})=k+\ell
+ \quad\text{if}\quad
+ t\ge b_\ell(k+\ell-1)
+ \left(\frac{P(G,k+\ell-1)}{k+\ell-1}\right)^\ell .
+\]
+Their discussion after Theorem 10 gives coefficient $\ell+1$ for all sufficiently large $k$ (with fixed $\ell$). Lemma 15 supplies a four-row family for every three-coordinate palette $q\ge4$. We improve and exactly determine both corresponding covering-family minima in the ranges stated. This does not claim to determine the exact Cartesian-product threshold for arbitrary $G$ (their Question 4), which can in principle be smaller.
+
+A targeted literature search on December 23, 2026 for the exact covering-family minimum, rainbow-cycle constructions, and the cited DP-coloring paper found no matching theorem subsequent to \cite{KMPSSU}. Priority remains provisional pending broader literature review.
+\section{The graphic-rank theorem}
+\begin{theorem}
+Put $r=n-c(F)$. For every $q\ge\chi(F)$, $b_F(q)\ge r+1$. For $n\ge2$ and $q\ge n^r$ we have equality. For $n=1$, equality holds for every positive $q$.
+\end{theorem}
+\begin{proof}
+The acyclic spanning subgraphs of $F$ have maximum edge count $r$: choose a spanning tree in each connected component. Given any family of $h\le r$ rows, choose $h$ distinct edges of a spanning forest, one per row. In the row assigned to edge $uv$, impose the collision equation $\sigma_u(x(u))=\sigma_v(x(v))$. Since the selected edges form a forest, these equations can all be solved: choose an arbitrary label at one root per tree and propagate along the edges by the inverse of the corresponding permutation. Every row fails on the resulting labeling. The case $h=0$ is immediate. Thus $b_F(q)\ge r+1$.
+
+For the upper bound, if $r=0$ then $F$ is edgeless and one row suffices. Otherwise index vertices by distinct integers $i=0,1,\ldots,n-1$, and identify the palette with $\mathbb Z/q\mathbb Z$. Use the identity row indexed by $0$, and rows indexed by $t=1,\ldots,r$, in which the permutation at vertex $i$ is translation by $i n^{t-1}$. These are permutations for every modulus $q$.
+
+If a labeling fails all $r+1$ rows, select one collision edge from each row. Regard the chosen edges as a multigraph on the original vertices, allowing parallel edges colored by their distinct row indices. If there are parallel edges, they form a two-edge cycle. Otherwise, because $r+1$ exceeds the maximum forest size of $F$, the selected edges contain a simple cycle.
+
+Orient the cycle consistently. A selected edge from $i$ to $j$ in row $t\ge1$ gives the congruence
+\[
+ x(j)-x(i)\equiv (i-j)n^{t-1}\pmod q.
+\]
+For row $0$ its right side is zero. Summing these equations gives $0\equiv S \pmod q$, where $S$ is a signed sum of distinct powers $n^{t-1}$ with nonzero coefficients of absolute value at most $n-1$. At least one term is present because there is at most one edge from row $0$. The highest term, with exponent $d$, has absolute value at least $n^d$; the sum of absolute values of all lower terms is at most
+\[
+ (n-1)\sum_{j=0}^{d-1}n^j=n^d-1.
+\]
+Hence $S\ne0$. But its absolute value is at most $n^r-1<q$, contradicting the congruence. This proves the upper bound.
+\end{proof}
+\begin{corollary}
+For every $\ell\ge2$, $b_\ell(q)=\ell$ for every $q\ge\ell^{\ell-1}$. Thus under the hypotheses of \cite[Theorem 6]{KMPSSU}, for $k+\ell-1\ge\ell^{\ell-1}$,
+\[
+ t\ge\ell\left(\frac{P(G,k+\ell-1)}{k+\ell-1}\right)^\ell
+ \implies\chi_{\rm DP}(G\square K_{\ell,t})=k+\ell.
+\]
+The coefficient $\ell$ is best possible within the covering-family method of their theorem.
+\end{corollary}
+\section{Necessary palette size for optimal families}
+\begin{theorem}
+For $\ell\ge3$, if $b_\ell(q)=\ell$ then $q\ge2\ell$. In any sequence of such optimal families with $\ell\to\infty$, necessarily $\ell=o(q)$.
+\end{theorem}
+\begin{proof}
+We first establish a stronger collision criterion. Color the collision matchings in the $\ell$ palette parts by their $\ell$ row indices. There can be no rainbow cycle with distinct coordinate parts, including a two-edge parallel cycle. Indeed, a cycle of length $s$ would prescribe mutually compatible collision labels at its $s$ coordinates (the cycle exists in the graph of labeled vertices). Assign one of the $\ell-s$ remaining rows to an edge between each remaining coordinate and a chosen cycle coordinate, and choose the new coordinate label by inversion of its row permutation. Then all $\ell$ rows fail. In particular, between any two parts the row matchings are pairwise disjoint, and in any three parts all triangles are monochromatic: two edges of the same color force the third of that color, while a rainbow triangle is excluded.
+
+Restrict to three arbitrary parts $X,Y,Z$. For each $x\in X$ let $Y_x,Z_x$ be its neighbor sets (each of size $\ell$). Every $y\in Y_x$ has one neighbor in $Z_x$, its same-color triangle, and all $\ell-1$ other neighbors outside $Z_x$. Consequently $q-\ell\ge\ell-1$. If equality $q=2\ell-1$ held, then in the complement across parts every vertex has $\ell-1$ neighbors in each other part, and for each $x$ its complement-neighbor sets $A_x=Y\setminus Y_x$ and $B_x=Z\setminus Z_x$ are fully joined in the complement. To see this, all of $Y_x\times B_x$ and $A_x\times Z_x$ are edges of the original graph, accounting for every neighbor of each vertex in $A_x$ and $B_x$. Now if $A_x$ and $A_{x'}$ share a vertex, that vertex has complement-neighbor set both $B_x$ and $B_{x'}$, so these are equal; choosing a common vertex there shows $A_x=A_{x'}$. Every vertex in $Y$ has a complement-neighbor in $X$, hence the sets $A_x$ partition $Y$ into blocks of size $\ell-1$. This is impossible since $q=2(\ell-1)+1$ and $\ell-1\ge2$.
+
+Finally the graph on the chosen three parts has exactly $\ell q$ triangles, one monochromatic triangle for each row and palette image, and these triangles are pairwise edge-disjoint. Because $\ell\le q$ by disjointness, the triangle count is $O(q^2)=o((3q)^3)$ as $q\to\infty$. The triangle removal lemma (Ruzsa--Szemer\'edi; see \cite{Fox}) says that $o(q^2)$ edges suffice to destroy all triangles along any such sequence. But their edge-disjointness requires at least $\ell q$ removed edges. Thus $\ell q=o(q^2)$ as claimed.
+\end{proof}
+\section{Exact three-coordinate classification}
+\begin{theorem}
+For $q\ge3$,
+\[
+ b_3(q)=
+ \begin{cases}6&q=3,\\4&q=4,5,\\3&q\ge6.\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+The $q=3$ value is established in \cite{KMPSSU}, and their Lemma 15 gives the required upper bound four for $q=4,5$. We prove the new lower bounds and the upper bound three for every $q\ge6$.
+
+Suppose three rows cover. Model the collision constraints as a three-partite graph on three copies $X,Y,Z$ of the palette. For each row and pair of parts, join the labels whose images under that row coincide. Its three pairwise matchings together consist of $q$ disjoint triangles, each monochromatic in the row color. Matchings of different row colors on any fixed pair of parts must be edge-disjoint: if an edge is shared by two colors, choose the third coordinate to realize a collision with one endpoint in the remaining row. This would fail all three rows. Similarly, a triangle with three different row colors would fail all three. A triangle with two edges of the same color must have its third edge of that color by the defining equality, and the matchings are edge-disjoint. Thus all triangles are monochromatic.
+
+Fix $x\in X$ and let $Y_x,Z_x$ be its neighbor sets in the other parts, each of size three. For each $y\in Y_x$, exactly one of its three neighbors in $Z$ lies in $Z_x$, the unique same-color triangle based on $xy$. The other two must lie outside $Z_x$. This excludes $q=4$. If $q=5$, put $A_x=Y\setminus Y_x$ and $B_x=Z\setminus Z_x$. Both have size two. All edges between $Y_x$ and $B_x$, and between $A_x$ and $Z_x$, are present (the second assertion follows symmetrically). Because every vertex has exactly three neighbors in each other part, no edges join $A_x$ and $B_x$.
+
+Consider the complement across parts only. Every vertex has exactly two neighbors in each other part. The preceding argument says that $A_x$ and $B_x$ are fully joined in this complement for each $x$. For any $y\in A_x$, its two complement-neighbors in $Z$ are therefore exactly $B_x$. If $x'$ is a complement-neighbor of $y$, the same reasoning yields $B_{x'}=B_x$. Taking either $z\in B_x$, its complement-neighbors in $Y$ are exactly $A_x$, and also exactly $A_{x'}$, so $A_{x'}=A_x$. Consequently any two $A_x$ sets that intersect coincide. As every vertex in $Y$ has complement-neighbors in $X$, the sets $A_x$ partition $Y$ into two-element blocks, impossible for $|Y|=5$. Hence at least four rows are needed.
+
+For $q=6$ use palette $\{0,\ldots,5\}$ and the following three rows; the first coordinate permutation is always the identity. Each tuple lists images of $0,\ldots,5$ in order:
+\[
+\begin{array}{c|c|c}
+ &\sigma_2&\sigma_3\\\hline
+0&(0,1,2,3,4,5)&(0,1,2,3,4,5)\\
+1&(1,2,0,4,5,3)&(3,5,4,1,0,2)\\
+2&(4,3,5,0,2,1)&(2,0,1,5,3,4).
+\end{array}
+\]
+The following exhaustive checker is a compact certificate; every permutation is bijective and all 216 tuples are covered:
+\begin{verbatim}
+from itertools import product
+R = [
+  ((0,1,2,3,4,5),(0,1,2,3,4,5)),
+  ((1,2,0,4,5,3),(3,5,4,1,0,2)),
+  ((4,3,5,0,2,1),(2,0,1,5,3,4)),
+]
+assert all(sorted(p)==list(range(6)) for r in R for p in r)
+assert all(any(len({x,A[y],B[z]})==3 for A,B in R)
+           for x,y,z in product(range(6),repeat=3))
+\end{verbatim}
+For every $q\ge7$, identify the palette with $\mathbb Z/q\mathbb Z$ and use the rows of translations $(0,t,2t)$ for $t\in\{0,1,3\}$. If all three rows fail, select one collision each. A repeated pair of coordinates is impossible: the difference of their translations across distinct rows is nonzero and at most six in absolute value. Thus all three pairs are selected, forming a cycle. Its collision equations imply $s+t-2u\equiv0\pmod q$ for distinct $s,t,u\in\{0,1,3\}$. The possible integer values are $1,-5,4$, none divisible by $q\ge7$. This contradiction proves the construction. The general rank lower bound supplies three for $q\ge6$.
+\end{proof}
+As a consequence, the coefficient four in \cite[Theorem 9]{KMPSSU} can be replaced by three whenever $k\ge4$.
+\begin{thebibliography}{9}
+\bibitem{KMPSSU}
+H. Kaul, J. A. Mudrock, E. A. Psyhogios, G. Sharma, I. Siutkin and A. Upadhyay,
+\emph{Covering Families for DP-Coloring of Cartesian Products with Complete Bipartite Graphs}, arXiv:2609.33966v1 (2026),
+\url{https://arxiv.org/abs/2609.33966}.
+\bibitem{Fox}
+J. Fox, \emph{A new proof of the graph removal lemma}, Ann. of Math. 174 (2011), 561--579,
+\url{https://arxiv.org/abs/1006.1300}.
+\end{thebibliography}
+\end{document}
