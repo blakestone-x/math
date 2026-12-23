@@ -1,5 +1,7 @@
 # Matroid base-polytope face-vector nonunimodality: real representability and high connectivity
 
+**Prior-formula attribution:** any connected split independence-polytope face formula used in the companion arguments was already proved by [Zixuan He, *Face and flag enumeration for split matroid independence polytopes*, 8 December 2026, WRS-P004375-v1](https://worldresearchstate.com/research/papers/WRS-P004375/v/1/) ([DOI](https://doi.org/10.5281/zenodo.24958899)), Theorem 2. The earlier manuscript does not answer Question 3.4 on ordinary face-vector unimodality; the results below are separately scoped with priority provisional. See [correction](../../papers/Ferroni-Schroeter-Face-Enumeration/PRIORITY-CORRECTION.md).
+
 Three independently audited companion results strengthen the full negative answer to [Ferroni–Schröter Question 3.4](https://doi.org/10.1017/S0963548325000021).
 
 1. **Arbitrarily high fixed connectivity and arbitrarily many peaks.** For each prescribed finite connectivity and number of peaks, there are matroids with both. [Proof PDF](Highly-Connected-Matroids-Arbitrarily-Many-Face-Vector-Peaks-Review-0215.pdf) · [TeX](Highly-Connected-Matroids-Arbitrarily-Many-Face-Vector-Peaks-Review-0215.tex) · [independent audit](Highly-Connected-Matroids-Arbitrarily-Many-Face-Vector-Peaks-Cold-Audit-0215.md).

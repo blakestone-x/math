@@ -1,5 +1,7 @@
 # Integrated review: matroid base-polytope non-unimodality
 
+**Prior-formula attribution:** [Zixuan He, *Face and flag enumeration for split matroid independence polytopes*, 8 December 2026, WRS-P004375-v1](https://worldresearchstate.com/research/papers/WRS-P004375/v/1/) ([DOI](https://doi.org/10.5281/zenodo.24958899)), Theorem 2, already gives connected split independence-polytope face enumeration. Credit He for that prior formula where used in the profile arguments. The two earlier He face-enumeration manuscripts do not themselves answer Question 3.4 on non-unimodality; the concrete geometric and connectivity results here retain provisional priority. See [exact prior-art correction](../Ferroni-Schroeter-Face-Enumeration/PRIORITY-CORRECTION.md).
+
 This single paper consolidates the strongest results from the Ferroni–Schröter Question 3.4 workstream. It is a human-review draft rather than a submitted or peer-reviewed publication.
 
 ## Results
