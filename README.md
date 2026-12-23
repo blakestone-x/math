@@ -8,7 +8,11 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 - [Detailed audited release index](research-review/2026-12-22/README.md) (scope, audit notes and newest releases).
 - [Immutable snapshot behind this guide](https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/README.md) (source state: 23 December 2026).
 
-**[Start here: nine selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
+**[Start here: ten selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
+
+## [Endpoint moment convergence for unbalanced Pólya urns](Probability/Janson-Unbalanced-Polya-Urn-Finite-Moments-0620/README.md)
+
+**BROAD NAMED-PROBLEM ANSWER — independently internally audited.** For the positive-dominant-left-eigenvector class, including irreducible supercritical urns satisfying the stated assumptions, finite pth replacement moments suffice for balanced-urn spectral rates, endpoint moment convergence and strong large-mode limits. No balance-in-expectation condition. The unrestricted original Problem 1.1 has prior counterexamples; no universal solve or new blanket CLT claimed. [Primary and companion papers](Probability/Janson-Unbalanced-Polya-Urn-Finite-Moments-0620/README.md) · [Audit](Probability/Janson-Unbalanced-Polya-Urn-Finite-Moments-0620/AUDIT.md) · [Prior work](Probability/Janson-Unbalanced-Polya-Urn-Finite-Moments-0620/PRIOR-ART.md).
 
 ## [Visible-layer deletion formula for symmetric edge polytopes and regular matroids](Matroid-Theory/Visible-Layer-Ehrhart-Deletion-Conjecture-0614/README.md)
 
