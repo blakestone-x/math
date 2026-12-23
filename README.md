@@ -24,7 +24,7 @@ The selected manuscripts passed independent *internal* AI-assisted mathematical 
 
 ## Riis research portfolio
 
-[Question-by-question status](Combinatorial-Games/Riis-Research-Status/README.md): complete Q1 and Q2, major progress on Q3–Q6, Q7 still open. The originally reported first gap in Q3 is now closed: all biases through 0.1054198 cycle. The exact right endpoint remains unknown.
+[Question-by-question status](Combinatorial-Games/Riis-Research-Status/README.md): complete Q1 and Q2, all explicit Q4 subquestions addressed (including exact N7=36), major progress on Q3, Q5 and Q6, Q7 still open. The originally reported first gap in Q3 is now closed: all biases through 0.1054198 cycle. The exact right endpoint remains unknown. [Exact N7=36 proof](Combinatorial-Games/Riis-Seven-Profile-Exact-Minimum-36-0141/README.md) is published; all lengths 34 and 35 excluded.
 
 ## Latest complete answer: Riis's one-sixteenth coin
 

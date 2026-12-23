@@ -522,3 +522,5 @@ Additional audited results will be added in subsequent batches.
 
 - [Ferroni–Schröter Problem 3.5 negative](../../Matroid-Theory/Ferroni-Schroeter-No-Bounded-Face-Prefix-0145/README.md), even connected simple graphic with common rank and size.
 - [Subcubic](../../Graph-Coloring/DP-Color-Functions-Subcubic-Arbitrary-Girth-0141/README.md) and [regular](../../Graph-Coloring/DP-Color-Functions-Regular-Arbitrary-Girth-0143/README.md) DP-color-function pathology transfer.
+
+- [Riis Q4 seven-profile common-length minimum exactly 36](../../Combinatorial-Games/Riis-Seven-Profile-Exact-Minimum-36-0141/README.md): author exact full runs and independent mathematical, constant and final-component checks passed; complete second sweep interrupted, no false independent replay claim.

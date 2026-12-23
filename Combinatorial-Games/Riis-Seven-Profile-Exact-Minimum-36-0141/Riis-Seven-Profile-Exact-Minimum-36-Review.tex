@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Thirty-six bits are necessary and sufficient for seven distinct cyclic race profiles}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In independent binary-pattern races at a common Bernoulli bias, Riis explicitly asked whether seven distinct race profiles can form a strict cycle at common length 34 or 35, establishing the bounds \(34\le N_7\le36\). We settle this finite minimum: \(N_7=36\). We extend Riis's exact profile enumeration and interval screening to both lengths, prove that the numerical inequalities used in his certificates remain valid, and exhaust the remaining six interval components. Every cell of every remaining component has largest strongly connected tournament component at most six. This excludes even strict closed walks that repeat profiles and visit at least seven distinct profiles.
+\end{abstract}
+\noindent\textbf{Verification status.} Complete author exact computer-assisted proof replay passed at both lengths, using signed-overflow and shift sanitizers in the first pass. Independent cold mathematical/source audit passed, including exact independent numerical-constant and final survivor-sign replays, and an independent exact first-pass replay at length 34. Additional independent complete sweep/refinement runs were interrupted by executor availability before final refinement; no completed second full replay is claimed. No claim of formal Lean verification or external peer review.
+\section{Statement and source boundary}
+For \(0<p<1\), let \(T_X\) be the first occurrence of a prescribed finite binary word \(X\) in its own iid Bernoulli(\(p\)) stream. Set \(F(X,Y)=\Pr(T_X<T_Y)-\Pr(T_Y<T_X)\); independent streams are used and a strict win means \(F(X,Y)>0\). A profile is the list of pairs \((j,a_j)\) of all nonempty prefix-suffix matches, including the full word, with length \(j\) and one-count \(a_j\). Its waiting-time law depends only on this list, so the race can be considered on profiles. Let \(N_m\) be the least common word length at which a strict cycle visiting \(m\) distinct profiles is possible at any single bias.
+\begin{theorem}
+At common length 34 or 35 there is no strict closed walk visiting seven or more distinct profiles. Consequently
+\[
+ N_7=36.
+\]
+\end{theorem}
+Riis \cite{riis}, Section 14 Question 4, gives \(34\le N_7\le36\) and explicitly asks whether either 34 or 35 suffices. The lower endpoint follows from his companion Appendix N.7, which excludes seven or more profiles through length 33; the upper endpoint follows from his Appendix P theorem and finite sign certificates for the literal 36-bit construction. We retain those results with their original credit. Our independent residual checker also verifies Riis's seven literal words at his exact rational bias \(1176570412860383/3080301331154124\), with all signed margins positive. Our new work is the complete exclusion at the two outstanding lengths. The question of general growth of \(N_m\) is distinct from this exact finite minimum. A targeted search of the source preprint and the author's public version 1.0.0 repository on 23 December 2026 found no subsequent resolution of this finite question; external priority remains provisional.
+
+\section{The necessary incidence condition}
+We import the source's profile enumeration, opponent inequalities and lag sign derivations from the technical companion \cite{comp}, Appendices N and O. For clarity we state each interface and verify the extension of the numerical hypotheses rather than relying on a length-33 checker outside its stated range.
+At fairness, when border-length lists differ, the strict order is decided by the largest differing border length; profiles with identical border-length lists tie there. Two distinct profiles cannot have identically equal analytic scores: if lengths differ this follows at fairness; if lengths agree, differentiating with respect to \(\log(q/p)\) at fairness gives a strict sign from the largest differing one-count. At smaller length \(b-i\) the adverse count difference is at most \(i-1\), and the finite tail of \(\sum_{i\ge1}(i-1)2^{-i}=1\) is strictly less than one. These are the arguments of Appendix N.2, valid at any finite length. Complementing all bits reflects the bias. Thus a hypothesized strict walk can be perturbed to some \(0<p<1/2\) while preserving all its strict edges and avoiding every chord tie, giving a strongly connected tournament on its distinct profiles.
+\begin{lemma}[Riis's spanning triangle component]
+In a finite strongly connected tournament with at least three vertices, some component of the graph of cyclic triangles linked by a shared unordered pair spans all its vertices.
+\end{lemma}
+\begin{proof}
+Choose a component covering the largest vertex set \(V\). If an outside vertex sees one of these triples in both directions, the directed triangle on that vertex and an edge of the triple joins the component, contradiction. Hence every outside vertex sees every triple uniformly, and the shared pairs propagate that direction to all of \(V\). If outside vertices remain, strong connectivity implies an arc from a vertex dominated by \(V\) to one dominating \(V\). With each vertex of \(V\) this arc makes a cyclic triangle, and these triangles share that outside pair. This gives a larger component, contradiction.
+\end{proof}
+A finite collection of strict wins persists on an open interval. Therefore any walk on at least seven profiles has a shared-pair component of at least seven vertices consisting of cyclic triples that all occur at a common bias. We may screen by necessary outer intervals for triples, linking rows that share a pair and overlap in positive length, and discard each connected component spanning fewer than seven profiles. Parallel intervals for a triple remain separate rows. A genuine strict family survives each pass: it occurs on an open neighborhood away from finitely many subdivision endpoints, so all its outer rows intersect in positive length. We do not infer existence from this relaxed incidence condition.
+
+\section{Exact enumeration and first screen}
+For a length-\(n\) word, a longest proper border of length \(b>n/2\) gives a period \(n-b<n/2\). Enumerate every such binary block and retain precisely those with the stated maximal border. If \(b\le n/2\) and \(B\) is a border profile of length \(b\), one-count \(a\), and multiplicity \(m_B\), the number of words of full one-count \(k\) having this border (possibly with larger ones) is \(m_B\binom{n-2b}{k-2a}\). Subtract previously assigned longer-border classes whose profile prefix is \(B\), in descending order of \(b\). The shorter border list is the border list of the largest proper border. Finally subtract all bordered words from \(\binom nk\). This exact inversion, implemented by Riis's \texttt{profiles.py}, checks the full multiplicity per \(k\). At \(n=35\) the largest freely enumerated binary block has 17 bits.
+ 
+Write \(q=1-p\), \(h_{X,j}=p^{-a_j}q^{a_j-j}\) for a border entry (zero when absent), \(u_X\) for the full block probability, \(\mu_X=\sum_jh_{X,j}\), \(D_X=\mu_X+1/2\), and \(J_X=\sum_j(n-j)h_{X,j}\). For a pair let \(\Delta=\mu_X-\mu_Y\), \(J=J_X-J_Y\), \(Y_0=\sum_j(n-j)|h_{X,j}-h_{Y,j}|\). The opponent identity in Appendix N.3 has positive nondecreasing comparison weights in \(j\). Since a pair in a cyclic triangle must reverse order against two different common opponents, the estimates in that appendix give the necessary inequalities
+\begin{equation}
+ |\Delta-J/D_X|<72nR^2Y_0,\qquad
+ |\Delta|\le(R+72nR^2)Y_0,                 \label{N1}
+\end{equation}
+where \(R=q^n\) if compositions differ or a zero run occurs, and \(R=p^kq^{n-k}\) for common one-count \(k\). For common compositions and largest differing border \(b\), putting \(Y_b=\sum_{j<b}(b-j)|h_{X,j}-h_{Y,j}|\), the source's cancellation strengthens the first bound to
+\begin{equation}
+ |\Delta-J/D_X|<40nR^2Y_b.                \label{N2}
+\end{equation}
+If the error sum vanishes, opposite strict signs are impossible. The source also proves that the all-ones word cannot occur in a triangle below fairness, that the all-zero run and distinct mixed counts need \(p\ge3/8\) for a triangle, and that coordinatewise dominance of the descending common-count border lists excludes a reversal. Below \(3/8\) every triangle has a common count at least two. These statements use the positive monotone weights and are not restricted to \(n\le33\).
+ 
+Here are the numerical extensions for (\ref{N1})--(\ref{N2}). In every retained case
+\[
+R\le R_n=\max\{(2/n)^2(1-2/n)^{n-2},(5/8)^n\},
+\]
+using \(p^kq^{n-k}\le p^2q^{n-2}\) for \(k\ge2,\ p\le q\). The exact rational checker establishes \(R_n<0.006,\ nR_n<0.022,\ 1+72nR_n<5\) at \(n=34,35\). The source bounds the normalized overlap factor \(\chi_X=u_X\mu_X\) of a mixed word by \(4/3\), and that of a zero run in the retained range by \(8/3\). The increment prefactor
+\[
+ \frac{6(2+R_n)\chi_X\chi_Y\chi_Z}{(1-2R_n)^4}
+\]
+is less than 32 for three mixed factors and 64 for two mixed factors and one run factor. This verifies the precise numerical hypotheses of Appendix N.3 establishing (\ref{N1}) and (\ref{N2}). All comparisons in the checker are exact fractions.
+ 
+For mixed words of distinct positive counts \(k,k+g\), the source uses the variable \(\xi=\log(q/p)\), the proper code \(s_X=\sum_{j<n}2^j\mathbf1_{h_{X,j}>0}\), and the necessary \(s_X>s_Y,\ p>3/7\). The frozen-weight log-ratio derivative is at most \(-g+0.60\); the proof uses summation over mixed period blocks and is independent of \(n\). In the ordinary mixed screen let \(U=(4/7)^n,\ V=72nU^2\). In place of the source's length-33 numerical constants, use
+\[
+ |\lambda'|\le(n+2)U,\qquad |(72nq^{2n})'|\le2nV,\qquad
+ \lambda=u_X/(\chi_X+u_X/2).
+\]
+The first follows by cancellation in the quotient derivative and \(|\chi_X'|<0.30\), \(|u_X'|\le n u_X\); the second is the logarithmic derivative of a power of \(q\). Exact rational checks establish
+\[
+ 2\{7[(n+2)U+2nV]+(U+V)(7+7g)\}<0.10g
+ \quad(1\le g\le n-2).
+\]
+Thus the two necessary bounding functions of the source screen still have slope greater than \(g\) in \(p\), validating its outward interval at any proposed evaluation point. On the \(S=2^{57}\) grid the source clamps proposals using \(L=\max\{\lceil3S/7\rceil,\lfloor3gS/(6g+1)\rfloor-128\}\). Setting \(C=\lceil(S-L)S/L\rceil\), iteration \(t_0=S,\ t_{i+1}=\lfloor t_iC/S\rfloor+1\) bounds the rounded ratio powers. Each is \(<7S/5\) through all \(g\le n-2\), verified by integers.
+ 
+The near-fair screen of Appendix N.4 applies when \(t=s_X/2^n\le2^{-13}\). The frozen-ratio bound gives \(z=1-2p<2t\). The corrected ranks \(C_i(z)=2^{-n}(\mu_i-J_i/D_i)\) must satisfy
+\[
+ |C_X-C_Y|\le1280n^2t\,2^{-2n}.
+\]
+The factors \((4096/4095)^n\) and \((4097/4096)^n\) are less than two at each new length; hence the original bound on the full/proper masses and \(R\le2^{1-n}\) remains valid. For the Taylor error, on the circle \(|z|=1/64\) put
+\[
+ a=(64/65)^n-2^{-13}(64/63)^n,\qquad
+ b=(1+2^{-13})(64/63)^n.
+\]
+The exact checker gives \(a-2^{-n-1}>1/2\) and \(b+n b\,2^{-n}/(a-2^{-n-1})<5/2\). These are the required denominator separation and analytic bound \(|C_i|<5/2\), establishing the same degree-nine Cauchy error. The source \texttt{prepare.py}, with the length guard extended, checks each individually rounded Taylor derivative envelope and error allowance by exact integer arithmetic. The code's high-resolution grid and outward Horner products therefore remain valid.
+
+For common counts and zero-run pairs use the source's two Descartes polynomial inequalities in \(1/p-2\), cleared by positive factors. The extra \(5p^2\) bound remains valid by \(1+72nR_n<5\). An interval is discarded or cut only using an exact coefficient sign or exact homogeneous evaluation. The signed coefficient capacity remains sufficient: a length-\(j\) entry polynomial has nonnegative coefficient sum at most \(2^n3^j\), giving at most \(2\cdot6^n\sum_{d\ge0}(1+d)3^{-d}=(9/2)6^n\) for two lists weighted by \(1+d,\ d=n-j\). Multiplication by \(2^{26}\) and taking pair sums or differences is below \(2^{126}\) at \(n\le35\). Likewise the extra \(5Y_0\pm(2+t)^2\Delta\) polynomials are bounded by \((69/2)6^n\) in coefficient norm before the common scaling. The first pass additionally traps every signed overflow and invalid shift under the given compiler instrumentation. Arrays were widened from 35 to 36 and 71 to 73 as appropriate; all other integer grids and actual acceptance tests are unchanged. Any floating-point proposal is mathematically harmless because every accepted cut has an integer proof.
+ 
+Every cyclic triple has all three required pair intervals. The source sweep partitions triples by a unique minimum count, unique maximum count when the two smaller counts agree, all-equal minimum profile index, or zero run. Interval joins test the third edge and retain every positive-width intersection. The exact file decoder verifies the profile ordering and rescales the piecewise \(2^{-57}\)/\(2^{-75}\) grid into a common \(2^{-75}\) grid. Thus all genuine triples at either new length are covered by the first pass.
+ 
+\section{Second screen and the six residual components}
+Apply the spanning-component filter at threshold seven. Refine every retained row by the source alternatives: an interval entirely above \(0.49\) with three distinct counts uses chord bounds for \(\Delta-J/D_X\); otherwise use the exact homogeneous polynomial test from (\ref{N1}) or (\ref{N2}) with positive cleared denominators and Descartes cuts. No floating result is accepted without exact signed evaluation. All unclear intervals are retained. This is precisely \texttt{refine.py} with the old-length control and finish calls removed, length bound widened, and the incidence threshold changed to seven.
+
+The chord numerical bounds extend as follows. At \(p\in[0.49,0.5]\) and \(n\le35\), logarithmic differentiation gives \(|h'|\le72h,\ |h''|\le5400h\). The mean bound \(\mu_i\le4\cdot2^n\) yields \(|Y_0'|\le n\cdot8\cdot2^n\cdot72<10^5 2^n\). Since \(\mu_X\ge0.51^{-n}\), \(\mu_Y/\mu_X\le4(1.02)^n<8\). Thus \(|J|/D_X\le9n<500\); product and quotient differentiation gives \(|(J/D_X)''|\le9n(2\cdot5400+4\cdot72^2)<10^7\). Consequently \(|(\Delta-J/D_X)''|<10^8 2^n\), so the source chord radii themselves need no change. Its mass floor allowances of \(10^4\) units in \(Y_0\) and \(10^8\) in the strip radius still dominate \(2n^2\le2450\) entry errors and the ratio-division errors with the same bound 500. The refined rows are outward endpoints on the \(2^{-144}\) grid.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantity & 34 & 35\\
+\midrule
+Profiles & 26,615 & 31,384\\
+Small-code Taylor profiles & 25,366 & 30,100\\
+First-pass outer triples &175,310 &216,339\\
+Rows linked in components of at least seven &31,940&37,837\\
+Refined chord rows &366&292\\
+Refined polynomial rows &594&843\\
+Remaining components of at least seven &2&4\\
+Rows in those components &70&140\\
+Largest component size (profiles)&7&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only two types of seven-profile list remain. Every profile has full entry \((n,k)\), and proper entries either
+\[
+\begin{array}{c|cc}
+ & \text{first four profiles} & \text{last three profiles}\\\hline
+ A & (3,2),(b,16-b),\ b=9,\ldots,12 &
+ (4,1),(b,16-b),\ b=11,\ldots,13\\
+ B & (3,2),(b,18-b),\ b=11,\ldots,14 &
+ (4,1),(b,18-b),\ b=12,\ldots,14
+\end{array}
+\]
+At length 34 both types occur with \(k=14\); at length 35 both occur at \(k=14,15\). Each of these six components has exactly 35 outer triple rows and the supplied certificate records all their indices and dyadic endpoints.
+
+\section{Exact final crossing exclusion}
+Work on the full interval hull of each residual component, even though this can include biases not covered by its individual triangle rows. Appendix O gives the lag system for \(D=F/H\), where \(H=\Pr(T_X=T_Y)>0\). For the signed lag vector \(v\), it has the form \(v=\mathbf1+Mv\), and
+\[
+ D=\mu_Y-\mu_X+\Gamma_X-\Gamma_Y,\qquad
+ \Gamma_X=\sum_{0\le d<n}u_Xh_{X,n-d}\sum_{i=0}^{n-d-2}v_X(i).
+\]
+Each coefficient is a signed monomial. The checkable bound \(\tau\) on the absolute row sums over a hull uses the maximum of each monomial with positive/negative exponents at outward endpoints, and the maximum of the two corresponding period coefficients in each row. If \(\tau<1/2\), then \(\|v\|_\infty\le2\). The source proves the rigorous derivative bound
+\[
+ |(\Gamma_X-\Gamma_Y)'|\le32n^2\tau/l
+\]
+on a hull \([l,r]\). Subtract identical mean terms and enclose each remaining derivative \((jp-a)p^{-a-1}q^{a-j-1}\). If its signed total, enlarged by the last display, avoids zero, the normalized score is strictly monotone. This derivation applies at every length. The source's exact point checker floors probabilities and masses at \(2^{-216}\), checks \(\tau<1/2\), and accepts only a lag vector of norm at most two with change at most two units after an update. The residual/inverse estimate gives total score error at most \([2n+2n^2(8+8n)]2^{-216}\). Every accepted sign lies strictly outside this error. Newton steps can propose crossing locations but cannot certify their order.
+ 
+At each of the six hulls our \texttt{finish7.py} certifies monotonicity and both endpoint signs for all \(\binom72=21\) pairs. Orient each changing pair to be increasing. If its endpoint signs differ, exactly one root lies in the hull. Sort proposed roots, and for every neighboring pair of roots verify an exact rational separator: the earlier increasing score is strictly positive there and the later one strictly negative. The resulting order of distinct roots is rigorous. Thus the tournament in each open cell is exactly the initial endpoint tournament with the respective single edge flips. No uncertainty in score signs or root overlaps is accepted.
+
+For each cell compute transitive reachability using the elementary Warshall union update: initialize each vertex's reachable set by itself and its out-neighbors; for each intermediate vertex, any reachable set containing it acquires its reachable set. Its final strongly connected set is those vertices mutually reachable with it. A closed directed walk visiting seven distinct profiles requires a strongly connected set of at least seven vertices. Every component in both runs has largest strongly connected set exactly six among all its cells. The final checker asserts that no component was inconclusive and the global maximum is below seven, and terminates with an explicit exclusion PASS. In particular all six runs successfully checked all slopes, signs, separators and graph cells with no exceptions. A strict cycle at a chord tie would persist in a nearby open cell, so a tied chord cannot avoid the exclusion. For endpoint cases, the original strict family persists onto an open bias interval away from every finite screen endpoint; the spanning component criterion then applies there. This excludes all strict walks visiting at least seven distinct profiles at 34 and 35. Along with Riis's established \(34\le N_7\le36\), the theorem follows.
+
+\section*{Reproduction and attribution}
+The supplementary files give the exact numerical constants checker, complete author transcript, hashes of the generated profile/Taylor/outer/final tables, six survivor-component interval certificates, and all source files sufficient to reproduce the exact gates. Use Python 3 with \texttt{python-flint==0.9.0}, GNU C++17 with GMP, assertions enabled, and compile:
+\begin{verbatim}
+g++ -O3 -ffp-contract=off -std=c++17 \
+  -fsanitize=signed-integer-overflow,shift \
+  -fno-sanitize-recover=all sweep.cpp -lgmpxx -lgmp -o sweep
+python constants.py
+python source-positive-witness.py
+for n in 34 35; do
+  python prepare.py $n
+  ./sweep $n
+  python refine7.py $n
+  python finish7.py $n
+done
+\end{verbatim}
+The source machinery is S{\o}ren Riis, copyright 2026, from the version 1.0.0 technical companion and public source repository \cite{comp}, with software licensed Apache-2.0 and manuscripts/data CC-BY 4.0. The widening changes in \texttt{sweep.cpp}, length guard in \texttt{prepare.py}, and seven-profile adaptation \texttt{refine7.py} are identified in the release notice. \texttt{profiles.py}, \texttt{links.py}, \texttt{gates.py}, \texttt{polynomial.py}, and \texttt{crossing.py} are Riis's original algorithms. Our new wrapper \texttt{finish7.py} adopts the exact crossing-order idea in his \texttt{orders.py}, adds the mutual reachability criterion for every tournament cell, and checks a positive candidate if present. The complete proof of the minimum relies on exact arithmetic certificates, not numeric sampling of the bias.
+\begin{thebibliography}{9}
+\bibitem{riis} S. Riis, \emph{Which coins admit cyclic races?}, arXiv:2612.33153v1, 20 December 2026. \url{https://arxiv.org/abs/2612.33153}.
+\bibitem{comp} S. Riis, \emph{Which coins admit cyclic races? Technical companion, Lean proofs and computational certificates}, version 1.0.0, Zenodo (2026), DOI \href{https://doi.org/10.5281/zenodo.25448693}{10.5281/zenodo.25448693}; source \url{https://github.com/SR123/which-coins-admit-cyclic-races}. Appendices N, O and P.
+\end{thebibliography}
+\end{document}
+
