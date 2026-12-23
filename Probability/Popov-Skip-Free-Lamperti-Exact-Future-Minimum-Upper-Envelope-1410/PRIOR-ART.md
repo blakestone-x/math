@@ -1,0 +1,7 @@
+# Prior-work assessment
+
+Primary target S. Popov, [Future minima of transient processes: a Lyapunov function approach](https://arxiv.org/abs/2612.36770), arXiv:2612.36770v1, submitted December 22 and listed December 23, 2026. Proposition 6.3 provides the exact diffusion envelopes studied here. Proposition 6.4 gives transience and the lower-envelope integral test but a rougher upper bound for discrete processes with bounded jumps satisfying (D); the source's nonholding nearest-neighbor example is Eq. (22). Corollary 6.7 handles the conditioned planar simple random walk using an earlier coupling; that special case is already known and is not claimed anew.
+
+E. Csáki, A. Földes, P. Révész, [Transient nearest neighbor random walk and Bessel process](https://arxiv.org/abs/0802.0778), J. Theoret. Probab. 22 (2009), 992--1009, develops the classical diffusion skeleton and strong approximation transfer methods. Its Bessel-type polynomial transience regime in Theorems 1.1, 1.3 and 6.1 differs from the critical iterated-logarithm regime addressed here. The present result specifically relies on Popov's new continuous envelope and a monotone skeleton transfer that allows adapted skip-free movement and holds.
+
+Independent direct WRS corpus gate across 12,382 indexed versions and Danny/Luminary/Evidence Press searches, plus conventional primary literature checks, found no matching theorem in this exact scope. No comprehensive guarantee of priority; unpublished or unindexed work may overlap.

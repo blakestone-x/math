@@ -10,6 +10,18 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Bansal–Dürr–Thang–Vásquez local–global scheduling conjecture](Optimization/Bansal-Durr-Thang-Vasquez-Local-Global-Conjecture-Concave-Power-1408/README.md)
+
+Completes the missing longer-job concave-power branch for all 0<beta<1 and proves a stronger contextual two-move rule; earlier cases credited. Not a direct-swap theorem or a complexity classification. Internally audited; priority provisional.
+
+## [Skip-free slightly transient Lamperti walks: sharp future-minimum envelopes](Probability/Popov-Skip-Free-Lamperti-Exact-Future-Minimum-Upper-Envelope-1410/README.md)
+
+Exact constants and tests from the diffusion model transfer to adapted integer skip-free walks (including holding) under original drift hypotheses, with intrinsic and physical clock distinctions. Not arbitrary bounded jumps. Internally audited; priority provisional.
+
+## [Permuton sampling entropy and information dimension](Probability/Permuton-Sampling-Entropy-Information-Dimension-Explicit-Profiles-1404/README.md)
+
+Universal finite grid comparison, dimension rates, explicit singular involution profiles and multidimensional entropy deficit. Kenyon’s exact planar deficit theorem is credited, and no claim to solve the prior log-periodic question. Internally audited; priority provisional.
+
 ## [Random Friend Tree: polynomial degree tails among nonleaves](Probability/Bohman-Dubroff-Warnke-Random-Friend-Tree-Polynomial-Degree-Tail-1401/README.md)
 
 Improves the explicit logarithmic tail to uniform d^-p for every p<0.4336, with sharp fixed-threshold recurrence upper envelope. The exact growth exponent remains open. Internally audited; priority provisional.
