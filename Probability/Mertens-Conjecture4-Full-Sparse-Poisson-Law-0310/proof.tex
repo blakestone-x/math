@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{The exact solvability probability of sparse random stable roommates: resolution of Mertens's Conjecture 4}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Mertens's 2005 Conjecture 4 proposes a positive limiting solvability probability for the stable matching problem with uniformly random preferences on \(G(n,c/n)\), conjecturing a simple exponential function of the mean degree \(c\). We derive the exact limit for every fixed \(c>0\), establishing convergence but disproving the proposed exponential dependence. If \(\lambda>0\) is the unique solution of \(\lambda^2=c(1-e^{-\lambda})\), put \(z=1-\lambda/(e^\lambda-1)\). Then the limit is \(e^z\sqrt{(1-z)/(1+z)}\). More generally, the counts of invariant nontrivial odd cycles converge jointly to independent Poisson variables of means \(z^\ell/\ell\) for odd \(\ell\ge3\), with tight maximum cycle length. The proof uses two-sided deterministic message bounds that apply to every stable permutation, concentration of finite-depth local thresholds on the complement of conditioned cycles and paths, and a first moment excluding long cycles even inside the giant component. In particular the formula is not restricted to subcritical random graphs.
+\end{abstract}
+\noindent\textbf{Status.} Complete analytical proof; independent internal cold mathematical audits passed (23 December 2026). No external peer review or formal verification claimed.
+
+\section{Model and exact result}
+In Mertens's model \cite{mertens}, the acceptability graph is \(G(n,c/n)\) with fixed \(c>0\) (take \(n>c\)), and each vertex independently ranks its graph neighbors in uniform order. A stable matching need not be perfect: an unmatched vertex prefers every acceptable neighbor to being unmatched, and stability means that no pair of adjacent vertices strictly prefer each other to their respective partners, with the stated convention for unmatched vertices.
+
+We use the predecessor-preferred stable-permutation convention: each vertex's preferred cyclic neighbor is its predecessor, and its less preferred cyclic neighbor is its successor. More explicitly, a permutation \(\pi\) of the vertices is stable when every cyclic edge on a nontrivial cycle is acceptable, each vertex weakly prefers its predecessor \(\pi^{-1}(v)\) to its successor \(\pi(v)\), and there is no acceptable pair whose endpoints both strictly prefer each other to their successors. On a transposition these two neighbors coincide. On a singleton the vertex acts unmatched. Mertens \cite[Section 2]{mertens} records Tan's theorem \cite{tan} in the general-graph setting: a stable permutation exists, nontrivial odd cycles and singleton cycles are invariant across all stable permutations, and even cycles can be resolved into alternating transpositions preserving stability. Thus solvability is equivalent to the absence of invariant odd cycles of length at least three; singletons are allowed.
+
+Let \(N_\ell^{(n)}\) count the invariant odd cycles of length \(\ell\), oriented in the stated convention, for odd \(\ell\ge3\). Write \(P_n(c)\) for the probability that a stable matching exists.
+
+\begin{theorem}\label{main}
+Fix \(c>0\). There is a unique positive \(\lambda\) satisfying \(\lambda^2=c(1-e^{-\lambda})\). Define
+\[
+ z=1-\frac{\lambda}{e^\lambda-1}\in(0,1).
+\]
+For every finite set of odd integers \(\ell\ge3\), the corresponding \(N_\ell^{(n)}\) converge jointly in distribution to independent Poisson variables with means \(z^\ell/\ell\). Moreover,
+\[
+ \lim_{L\to\infty}\limsup_{n\to\infty}
+ \Pp\left(\exists\text{ invariant odd cycle of length at least }L\right)=0.
+ \tag{1}
+\]
+Consequently the limit in Mertens's Conjecture 4 exists and is
+\[
+ \boxed{\lim_{n\to\infty}P_n(c)
+ =\exp\left(-\sum_{\substack{\ell\ge3\\\ell\ {\rm odd}}}
+       \frac{z^\ell}{\ell}\right)
+ =e^z\sqrt{\frac{1-z}{1+z}}.}
+ \tag{2}
+\]
+As \(c\downarrow0\) this limit is \(1-c^3/24+O(c^4)\). As \(c\to\infty\) it is asymptotic to \(e\,c^{1/4}e^{-\sqrt c/2}/\sqrt2\). In particular there do not exist positive constants \(\omega_1,\omega_2\) such that the limit is \(\omega_1e^{-\omega_2c}\) for every \(c>0\).
+\end{theorem}
+
+\section{Stable-permutation message bounds}
+For every ordered pair \(u,v\) place an independent continuous uniform score \(s_u(v)\in[0,1]\), independently of all undirected edge indicators. Smaller scores mean better preferences; scores of unacceptable pairs are ignored. The unmatched score is defined to be 1. Ties have probability zero; all deterministic statements below are for strict scores.
+
+Let \(\pi\) be any stable permutation in an acceptability graph \(G\). Define thresholds \(a_u=s_u(\pi^{-1}(u))\), \(b_u=s_u(\pi(u))\) if not singleton, and \(a_u=b_u=1\) if singleton. Thus \(a_u\le b_u\) for every vertex. On a directed acceptable edge \(u\to v\), define messages \(l_{u\to v}=\mathbf1_{\{s_u(v)\le a_u\}}\), \(u_{u\to v}=\mathbf1_{\{s_u(v)\le b_u\}}\). We use the lower-case symbol \(u_{u\to v}\) for the upper message, not a vertex label.
+
+\begin{lemma}\label{identity}
+The minimum of \(s_u(w)\) over neighbors \(w\) sending an upper message \(u_{w\to u}=1\), with empty minimum interpreted as 1, is \(a_u\). The analogous minimum for lower incoming messages \(l_{w\to u}=1\) is \(b_u\).
+
+More generally, let \(H\) be the subgraph of \(G\) induced on any vertex subset and designate some vertices of \(H\) as boundary \(B\). Suppose every \(v\in V(H)\setminus B\) has either a singleton in \(\pi\) or both its cyclic neighbors in \(H\). Then the same minimum identities for such \(v\) hold using only incoming messages along edges of \(H\).
+\end{lemma}
+\begin{proof}
+If \(v\) is not singleton, its predecessor \(w=\pi^{-1}(v)\) sends an upper message, since \(v=\pi(w)\), and this incoming score at \(v\) is exactly \(a_v\). If some \(w\) with a strictly better score at \(v\) sent an upper message, then \(v\) strictly prefers \(w\) to its successor, while \(w\) weakly prefers \(v\) to its successor. If \(w\) strictly prefers \(v\), there is a blocker. If equality holds, strict scores give \(\pi(w)=v\), contrary to \(w\) being better than the predecessor. Thus the upper-message minimum is exactly \(a_v\). Likewise its successor \(w=\pi(v)\) sends a lower message because \(v=\pi^{-1}(w)\), giving score \(b_v\). Any strictly better incoming lower offer would block, since \(w\) weakly prefers \(v\) to its own predecessor, which is weakly preferred to its successor. Equality with that successor would require both predecessor and successor of \(w\) to be \(v\), i.e., a transposition with \(v\); then \(w\) is already the successor of \(v\). This proves the other equality. If \(v\) is singleton, any incoming upper offer would form a blocker unless \(v\) were the sender's successor, impossible; hence both minima are 1.
+
+For \(H\), the attaining cyclic neighbors of any nonboundary vertex remain present by hypothesis. Removing other neighbors cannot lower either minimum. A singleton again has no upper incoming offer. This proves the extended identities including incoming messages from boundary vertices, for which no identity is required.
+\end{proof}
+
+For a message array \(M\) on the directed acceptable edges of \(H\), define the antitone map
+\[
+ (\mathcal F M)_{v\to w}=
+ \mathbf1_{\{\text{no neighbor }x\text{ of }v\text{ in }H
+                 \text{ with }s_v(x)<s_v(w),\ M_{x\to v}=1\}}.
+\]
+The recipient \(w\) need not be explicitly removed, since its score cannot be strictly smaller than itself. Lemma \ref{identity} says that on nonboundary tails, \(\mathcal F l=u\), \(\mathcal F u=l\). To bound both arrays, initialize \(\underline M_0=0,\overline M_0=1\). For integer \(r\ge0\), on nonboundary outgoing directed edges put
+\[
+ \underline M_{r+1}=\mathcal F\overline M_r,\qquad
+ \overline M_{r+1}=\mathcal F\underline M_r.
+\]
+Messages from a boundary vertex are held at zero (lower) and one (upper) at all steps. Antitonicity and induction show that both actual arrays \(l,u\) restricted to \(H\) satisfy
+\[
+ \underline M_r\le l\le u\le\overline M_r
+\]
+for all \(r\), regardless of the choice of stable permutation in \(G\) meeting the nonboundary cyclic-neighbor hypothesis. In addition \(\underline M_r\) is increasing and \(\overline M_r\) decreasing as \(r\) increases. For any nonboundary vertex \(v\), let
+\begin{gather*}
+ t^-_r(v)=\min\big(\{1\}\cup
+ \{s_v(w):w\sim_H v,\ \overline M_r(w\to v)=1\}\big),\\
+ t^+_r(v)=\min\big(\{1\}\cup
+ \{s_v(w):w\sim_H v,\ \underline M_r(w\to v)=1\}\big).
+\end{gather*}
+By the minimum identities,
+\begin{equation}\label{threshold}
+ 0\le t^-_r(v)\le a_v\le b_v\le t^+_r(v)\le1.
+\end{equation}
+These finite-depth thresholds are functions entirely of the graph \(H\) and its internal scores and boundary designation. Every threshold is local, determined by the marked radius-\((r+1)\) neighborhood of its vertex (allow one more boundary radius without affecting any argument). This deterministic statement does not presume convergence of a message-passing algorithm on a cyclic graph.
+
+In the case \(H=G\) with no boundary, \eqref{threshold} applies to every stable permutation of \(H\). It also applies to a stable permutation of \(H\) when considering whether a hypothetical new edge to a deleted vertex would be desired by a vertex of \(H\): its successor threshold lies between these bounds simply by comparing the new independent score to \(b_v\).
+
+\section{Poisson tree recursion}
+Let \(f(a)=\int_0^1 e^{-ca y}\,dy\), defining \(f(0)=1\); equivalently \(f(a)=(1-e^{-ca})/(ca)\) for \(a>0\).
+On a Poisson(\(c\)) Galton--Watson tree with independent directed uniform edge scores, a message sent toward a parent uses only the descendant subtree and the sender's score of its parent. If each child has an incoming message of probability \(a\), the number of incoming offers with score smaller than a given \(y\) is Poisson(\(ca y\)): the incoming subtree messages are independent, and their probabilities are independent of the scores at the parent for those children. Consequently, defining \(A^-_0=0,A^+_0=1\), the lower and upper probabilities of a child-to-parent message after \(r\) iterations obey
+\[
+ A^-_{r+1}=f(A^+_r),\qquad A^+_{r+1}=f(A^-_r).
+\]
+The expectations of the root thresholds \(t^-_r,t^+_r\) on this tree are respectively \(A^-_{r+1}\) and \(A^+_{r+1}\), by integrating the probability that the corresponding minimum is larger than \(y\).
+
+The sequences approach limits \(A^-\le A^+\), since the lower probabilities increase and the uppers decrease, all in \([0,1]\). Both limits are positive since \(f(1)>0\). Continuity and the two recurrences yield
+\[
+ c A^- A^+=1-e^{-c A^+}=1-e^{-c A^-}.
+\]
+Thus \(A^-=A^+=A\), uniquely solving \(A=f(A)\); uniqueness also follows strictly decreasing \(f\) versus increasing identity on \([0,1]\). Put \(\lambda=cA>0\); this is equivalent to \(\lambda^2=c(1-e^{-\lambda})\) and proves uniqueness of its positive solution (any positive solution has \(A=\lambda/c=f(A)\le1\)). For
+\[
+ b(t)=\int_0^1 y e^{-t y}\,dy
+\]
+we have \(c b(\lambda)=[1-(1+\lambda)e^{-\lambda}]/(1-e^{-\lambda})=1-\lambda/(e^\lambda-1)=z<1\).
+
+\section{Concentration of local thresholds in the conditioned complement}
+The following lemma is needed to exclude long cycles, not just to identify finite cycles. For fixed \(K>0\), let \(H\) be a graph on a deterministic set of \(m\) vertices, \(n-K\log n\le m\le n\), with independent edge probability \(p=c/n\) and independent directed uniform scores. Let \(B\) be a deterministic boundary of at most two labeled vertices, and \(W=V(H)\setminus B\). Define \(S^\pm_r(H)=\sum_{w\in W}t^\pm_r(w)\).
+
+\begin{lemma}\label{concentration}
+For any fixed depth \(r\), positive \(\varepsilon\), and \(A_0>0\), uniformly over the indicated \(m,H\)-label set and boundary choice,
+\[
+ \Pp\left(\left|n^{-1}S^\pm_r(H)-A^\pm_{r+1}\right|>\varepsilon\right)
+ =O_{c,K,r,\varepsilon,A_0}(n^{-A_0})
+ \quad(n\to\infty).
+ \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+For the expectation, the finite-depth neighborhood of a uniformly chosen nonboundary vertex converges to the marked Poisson(\(c\)) Galton--Watson tree. This convergence is uniform in the indicated \(m\)'s and boundary labels. One direct argument is to explore to depth \(r+2\), stop after \(T\) visited vertices, and couple the numbers of unseen neighbors to independent Poisson(\(c\)) variables. Before stopping, the probability of collisions, extra edges among explored vertices, or reaching a boundary is \(O_{c,T}(1/n)\); the binomial offspring laws \(\operatorname{Bin}(m-O(T),c/n)\) converge to \(\operatorname{Poi}(c)\) uniformly since \(m/n\to1\). The expected number of vertices within fixed depth is bounded by \(1+c+\cdots+c^{r+2}\) via the simple path first moment, so the truncation probability is \(O_{c,r}(1/T)\). The marks are independent in the coupling. Let \(n\to\infty\), then \(T\to\infty\); the bounded local functional \(t^\pm_r\) has expectation tending to the root-tree expectation \(A^\pm_{r+1}\). Since \(|W|/n\to1\), this proves \(\E S^\pm_r(H)/n\to A^\pm_{r+1}\) uniformly.
+
+For the concentration rate we give an explicit bounded-differences argument. Assign every unordered candidate edge to the block of its smaller labeled endpoint. The block contains the edge indicator and its two directed scores. There are \(m\) independent blocks. Replace every uniform score by its value rounded down to the nearest \(2^{-n}\), and break ties deterministically by neighbor labels. Among at most \(n(n-1)\) independent scores the probability of any same-bin pair is at most \(n^4\,2^{-n}\) by the union bound. On the complement, all strict comparison orders are preserved, so every threshold changes by at most \(2^{-n}\), and the sum changes by at most \(n2^{-n}\). The rounded data now constitute a finite product space.
+
+Let \(D_n=\lceil\log n\rceil\). By a binomial upper-tail bound, the probability that the maximum degree exceeds \(D_n\) is at most \(n(ec/D_n)^{D_n}=n^{-\omega(1)}\). On the subset of the finite product where maximum degree is at most \(D_n\), the rounded threshold sum is Lipschitz in block Hamming distance with constant at most \(L_n=(1+2D_n)^{r+4}\). Indeed, if two such graphs/mark arrays differ on \(d\) blocks, all changed present edges or changed marks of present edges are incident to the \(d\) block vertices. Their other endpoints number at most \(2dD_n\), using the degrees in the two graphs. Changing these local data can affect thresholds only within radius \(r+2\) of the changed endpoints in the union graph of maximum degree at most \(2D_n\). There are at most \(d(1+2D_n)^{r+4}\) such vertices. Each threshold is in \([0,1]\). This is a direct bound for any two good inputs, not merely one-block changes through good inputs.
+
+Extend the threshold sum from the nonempty good subset to the full finite product by the infimal Lipschitz extension
+\[
+ \widetilde S(x)=
+ \max\{0,\min\{n,\min_{y\ {\rm good}}(S(y)+L_n\,d(x,y))\}\}.
+\]
+It equals \(S\) on good inputs and is globally \(L_n\)-Lipschitz in Hamming distance by the triangle inequality. (The clipping preserves the Lipschitz bound.) Thus the ordinary bounded-differences inequality for independent blocks gives
+\[
+ \Pp(|\widetilde S-\E\widetilde S|>\varepsilon n/2)
+ \le 2\exp(-\varepsilon^2 n^2/(2mL_n^2)).
+\]
+This is smaller than every power of \(n^{-1}\), since \(r\) is fixed. The expectation difference between \(\widetilde S\) and the unrounded true \(S^\pm_r(H)\) is \(o(n)\), bounded by \(n\) times the exceptional rounding and degree events plus \(n2^{-n}\). The same events are superpolynomially rare. Combining the bound with the expectation limit proves (3), after decreasing the numerical fraction of \(\varepsilon\) used for deviation if needed.
+\end{proof}
+
+\section{Conditional test of a long oriented path}
+Select any fixed ordered list of distinct vertices \(v_0,v_1,\ldots,v_L\) in the full \(G(n,p)\), \(p=c/n\). Let \(Q\) be the event that these vertices occur consecutively in that order on a nontrivial cycle in some stable permutation (the cycle may be odd or even). This event forces the \(L\) path edges to be present. Condition on their presence, no further edge indicators or scores. Let \(I=\{v_1,\ldots,v_{L-1}\}\), \(H=G[[n]\setminus I]\), and \(B=\{v_0,v_L\}\), \(W=V(H)\setminus B\). All edges of \(H\) are independent of the required path edges: those edges each meet \(I\) when \(L\ge2\). Hence \(H\), with its internal scores, has the law in Lemma \ref{concentration}, and is independent of all scores on the directed path edges and all cross edges between \(I\) and \(W\) and their scores.
+
+If \(Q\) holds, every vertex of \(W\) has both its cyclic neighbors in \(H\) or is singleton. Indeed all internal path vertices have exactly their specified two cyclic neighbors on the path; an outside vertex not an endpoint cannot be one of them. Endpoints are the only possible boundary exceptions. Thus the deterministic lower thresholds on \(H\) in \eqref{threshold} apply to the full stable permutation witnessing \(Q\) at every \(w\in W\). In particular this holds for any witnessing permutation, without selecting one conditional on the random cross-edge data.
+
+For an internal path vertex \(v_i\), the score of its designated successor \(v_{i+1}\) is \(y_i\); the predecessor score must be smaller, giving a conditional rank-order factor \(y_i\). A cross edge \(v_iw\), \(w\in W\), with both scores \(s_{v_i}(w)<y_i\) and \(s_w(v_i)<t^-_r(w)\) would block the full permutation by \eqref{threshold}; note \(w\) is not a cyclic neighbor of \(v_i\). Conditional on \(H\) and the successor scores, those independent edge-and-score events have probabilities \(p y_i t^-_r(w)\). Thus, ignoring additional constraints from chords, endpoint edges, and all other pairs, we have the exact conditional upper bound
+\[
+ \Pp(Q\mid H,\ \text{required path edges})
+ \le
+ \left(\int_0^1 y\prod_{w\in W}(1-py t^-_r(w))\,dy\right)^{L-1}
+ \le b(p S^-_r(H))^{L-1}.
+ \tag{4}
+\]
+The product factorization uses distinct ordered scores along the path, including the two directions of any shared edge, and distinct independent unordered cross edges. The required edge presence contributes \(p^L\) outside this conditional bound. Crucially the threshold computation never uses the cross edges. Removing only internal path vertices rather than conditioning on an entire unknown long cycle is what makes (4) useful for arbitrarily long cycles.
+
+Choose a fixed finite \(r\) sufficiently large and then sufficiently small fixed \(\varepsilon>0\) so that
+\[
+ t_0=c(A^-_{r+1}-\varepsilon)>0,\qquad z_0=c b(t_0)<1.
+\]
+This is possible because \(A^-_{r+1}\to A>0\), \(cb(cA)=z<1\), and \(b\) is continuous. Let \(B_0=b(t_0)>0\). Lemma \ref{concentration}, with \(L=\lceil K\log n\rceil\) and its size-window constant chosen as \(K+2\), gives \(p S^-_r(H)\ge t_0\) except with probability \(O(n^{-A_0})\) for every fixed \(A_0\). Since \(b\) is decreasing, (4) yields
+\[
+ \Pp(Q)\le p^L(B_0^{L-1}+O(n^{-A_0})).
+\]
+There are at most \(n^{L+1}\) ordered paths on distinct vertices. The union bound is therefore at most
+\[
+ n c^L(B_0^{L-1}+O(n^{-A_0}))
+ =B_0^{-1}n z_0^L+O(n^{1-A_0}c^L)=o(1)
+\]
+by taking \(K>2/|\log z_0|\), then \(A_0>2+K|\log c|\). Every stable cycle of length at least \(L+1\) contains such an ordered path. Thus with probability tending to one, no stable permutation has a cycle of length greater than \(L\).
+
+\section{Intermediate-length cycle tail}
+Fix any prescribed oriented simple cycle on \(\ell\) distinct labels, \(3\le\ell\le L\), and condition only on its \(\ell\) required edges being present. Now let \(H\) be the induced graph on the complement of those \(\ell\) vertices, with empty boundary. If the cycle occurs in a stable permutation, the restriction to \(H\) is stable. The deterministic thresholds apply to its outside vertices. The identical conditional rank-and-cross-blocker calculation gives the upper bound \(b(p S^-_r(H))^\ell\) for occurrence of the cycle, conditional on its required edges and \(H\) (ignoring chords). The graph size is in the range of Lemma \ref{concentration}, so uniformly \(3\le\ell\le L\) the unconditional occurrence probability is at most \(p^\ell(B_0^\ell+O(n^{-A_0}))\). The number of oriented cycles of length \(\ell\) is \((n)_\ell/\ell\), including both orientations; this is at most \(n^\ell/\ell\). Consequently for an integer \(J\ge3\) the expected number of stable oriented cycles of lengths \(J,\ldots,L\) is at most
+\[
+ \sum_{\ell=J}^L\frac{z_0^\ell}{\ell}
+ +O\left(n^{-A_0}\sum_{\ell=J}^L c^\ell\right).
+\]
+The error is \(o(1)\) for our chosen \(A_0\); the first term tends to zero uniformly in \(n\) as \(J\to\infty\). Together with the path-tail bound and Markov's inequality this proves (1) (indeed the bound is valid even when asking about occurrence of a long cycle of either parity in any stable permutation).
+
+\section{Fixed collections of cycles: upper and lower bounds}
+Fix a collection of disjoint, oriented, nontrivial odd cycles on a total of \(d\) labeled vertices, where all lengths and \(d\) are fixed as \(n\to\infty\). Condition only on presence of the \(d\) required cycle edges. Let \(H\) be the induced complement graph with no boundary. Conditional on these required edges, all edges and scores of \(H\) are independent of the cycle edges, cycle edge scores, and cross edges and scores from the prescribed cycles to \(H\).
+
+Define conditional one-vertex integrals
+\[
+ B^\pm_r(H)=\int_0^1 y\prod_{w\in V(H)}(1-py t^\pm_r(w))\,dy.
+\]
+If all the prescribed cycles are invariant, every stable permutation contains them simultaneously by Tan's theorem. Its restriction to \(H\) is stable. The calculation for the cycle upper bound in the preceding section, before using the exponential bound, proves
+\[
+ \Pp(\text{all cycles occur}\mid H,\ \text{required edges})\le (B^-_r(H))^d.
+ \tag{5}
+\]
+Conversely, require that there are no nonprescribed edges within the union of the cycle vertices, whose conditional probability is \((1-p)^{\binom d2-d}\), and require every predecessor score smaller than its successor score. Require also that there is no cross edge from a cycle vertex with successor score \(y\) to a vertex \(w\in H\) with the two directed scores both \(<y\) at the cycle vertex and \(<t^+_r(w)\) at \(w\). On these events choose any stable permutation of \(H\), guaranteed to exist. Every successor threshold at \(w\in H\) is \(\le t^+_r(w)\) by \eqref{threshold}; hence there is no cross blocker after adjoining the prescribed cycles. No internal blocker exists among those cycle vertices: only the prescribed cyclic edges are present, and at least one endpoint of each such edge lists the other as successor. All within-\(H\) blockers and cyclic preference conditions are controlled by its chosen stable permutation. Thus adjoining the cycles gives a stable permutation on all vertices. By invariance these odd cycles are fixed in every stable permutation. The sufficient event uses independent cross edges, distinct directed scores on prescribed edges, and independent nonprescribed edges within the cycle union. Its conditional probability gives the lower bound
+\[
+ \Pp(\text{all cycles occur}\mid H,\ \text{required edges})
+ \ge (1-p)^{\binom d2-d}(B^+_r(H))^d.
+ \tag{6}
+\]
+In this formula each vertex supplies one rank-order factor \(y\), since the predecessor score is independent uniform and must be less than the successor score. Although vertices on a cycle share undirected edges, their directed scores are independent.
+
+For fixed \(c,r,d\), since \(p=c/n\) and \(0\le yt^\pm_r(w)\le1\), the logarithm of the product defining \(B^\pm_r\) equals \(-p y S^\pm_r(H)+O_c(1/n)\) uniformly in \(0\le y\le1\), by \(\log(1-u)=-u+O(u^2)\) for \(0\le u\le1/2\). Lemma \ref{concentration} yields \(p S^\pm_r(H)\to c A^\pm_{r+1}\) in probability. Consequently \(B^\pm_r(H)\to b(c A^\pm_{r+1})\) in probability and in every fixed moment, as these integrals are bounded by \(1/2\). Average (5)--(6) and let \(n\to\infty\), then \(r\to\infty\), using \(A^\pm_{r+1}\to A\). Restoring the required-edge probability \(p^d\), we obtain
+\[
+ \Pp(\text{all prescribed odd cycles occur})
+ =p^d\,\big(b(\lambda)^d+o(1)\big).
+ \tag{7}
+\]
+This estimate holds uniformly in the prescribed labels and choices of orientations for a fixed list of lengths (the random model is label-symmetric and directions only specify the scoring inequalities).
+
+\section{Poisson limit and exact solvability probability}
+For a finite set of odd cycle lengths \(\ell\ge3\) and fixed nonnegative integers \(k_\ell\), expand the mixed factorial moment \(\E\prod_\ell (N_\ell^{(n)})_{k_\ell}\) as a sum over ordered tuples of distinct cycles of each length, where \((a)_k=a(a-1)\cdots(a-k+1)\). Distinct invariant odd cycles in the same instance are necessarily vertex-disjoint, since they all occur in each stable permutation. Thus tuples with intersecting cycles contribute zero; two opposite orientations on the same labels cannot coexist. The number of ordered disjoint oriented tuples is exactly \((n)_d/\prod_\ell\ell^{k_\ell}\), with \(d=\sum_\ell\ell k_\ell\): label the \(d\) vertex positions, and divide by the choices of starting point on each oriented cycle. Apply (7) to obtain
+\[
+ \lim_{n\to\infty}\E\prod_\ell (N_\ell^{(n)})_{k_\ell}
+ =\prod_\ell \left(\frac{(c b(\lambda))^\ell}{\ell}\right)^{k_\ell}
+ =\prod_\ell (z^\ell/\ell)^{k_\ell}.
+\]
+These are exactly the mixed factorial moments of independent Poisson variables with the asserted means. For completeness they imply joint convergence: factorial moments give convergence of all mixed ordinary moments by the Stirling identities, the first moments give tightness of a finite vector, and higher even moment bounds imply uniform integrability for each monomial along subsequences. Every subsequential limit thus has the Poisson product moments, which uniquely determine its law since the Poisson product has a finite moment generating function in a neighborhood of zero. This proves the finite-dimensional assertion.
+
+For fixed \(J\), the probability of no nontrivial odd cycles of length \(<J\) converges to
+\[
+\exp(-\sum_{3\le\ell<J,\ell\ {\rm odd}}z^\ell/\ell).
+\]
+Use convergence on the integer lattice or a continuous cutoff isolating the zero vector. By (1), the difference from the probability of no nontrivial odd cycles at all tends to zero as \(J\to\infty\). Tan's theorem now gives (2), using \(\sum_{\ell\ge1,\ell\ {\rm odd}}z^\ell/\ell=\operatorname{arctanh}(z)\).
+
+As \(c\downarrow0\), \(A=f(A)=1+O(c)\), so \(z=c b(cA)=c/2+O(c^2)\). Therefore \(\log P_\infty(c)=-z^3/3+O(z^5)=-c^3/24+O(c^4)\), establishing the small-\(c\) expansion. If \(\omega_1e^{-\omega_2 c}\) agreed with this for every \(c>0\), the limit at zero would give \(\omega_1=1\) and the zero derivative there would give \(\omega_2=0\), inconsistent with \(\omega_2>0\) and \(P_\infty(c)<1\) for \(c>0\). As \(c\to\infty\), the equality \(\lambda^2=c(1-e^{-\lambda})\) forces \(\lambda\to\infty\), \(\lambda/\sqrt c\to1\), and \(\sqrt c-\lambda=c e^{-\lambda}/(\sqrt c+\lambda)=o(1)\). Therefore
+\[
+ 1-z=\frac{\lambda}{e^\lambda-1}\sim\sqrt c\,e^{-\sqrt c}
+\]
+and (2) yields the large-\(c\) expansion in Theorem \ref{main}.
+
+\section*{Scope, history and prior credit}
+Conjecture 4, equation (17) and (18), in Mertens's \cite[printed p.~9, Section 3.3]{mertens} asks convergence in the fixed-average-degree random graph model and proposes an exponential fit with positive constants. We prove convergence and identify the exact non-exponential formula. In particular this is a full answer to the source's fixed-\(c\) question, including all supercritical \(c>1\), not merely the unicyclic-subcritical range. The stable-permutation structure is due to Tan and its general-acceptability use is explicitly recorded by Mertens. The independent Poisson-tree recursion gives the same finite-cycle expression as a direct tree-component computation for \(c<1\); the novel global step is conditioning on complements of prescribed paths and exploiting concentrated local thresholds to exclude long stable cycles even in a giant component. We do not claim uniformity in growing \(c=c(n)\) or a particular finite-\(n\) error rate in the solvability limit. A targeted primary-source literature search on December 23, 2026 for Mertens Conjecture 4, stable roommates on \(G(n,c/n)\), sparse-graph cavity methods, and Poisson odd-cycle obstructions found the original conjecture, related complete-graph results, and algorithmic work but no matching sparse-limit theorem. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{mertens}
+S. Mertens, Random stable matchings,
+\emph{J. Stat. Mech.} (2005), P10008,
+\href{https://doi.org/10.1088/1742-5468/2005/10/P10008}{doi:10.1088/1742-5468/2005/10/P10008};
+\href{https://arxiv.org/abs/cond-mat/0509221}{arXiv:cond-mat/0509221}.
+\bibitem{tan}
+J. J. M. Tan, A necessary and sufficient condition for the existence of a complete stable matching,
+\emph{J. Algorithms} \textbf{12} (1991), 154--178. The general-graph version with singletons and invariance is given in Mertens, Section 2.
+\end{thebibliography}
+\end{document}

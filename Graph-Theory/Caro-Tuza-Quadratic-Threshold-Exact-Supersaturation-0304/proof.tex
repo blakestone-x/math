@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\title{An order-sharp quadratic threshold and exact finite templates for degree-monotone extremal graphs}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the extremal number of graphs with no degree-monotone path on \(r+1\) vertices, and the corresponding repeated-degree supersaturation problem posed by Caro and Tuza. A sampled degree-ordering argument and a signed integer balancing lemma reduce the previously proved \(O(r^4)\) eventual equality threshold to \(O(r^2)\), an asymptotically optimal order of growth. An infinite family extends a recent formalized counterexample and gives exceptional orders of magnitude \(r^2\). For every \(r\ge2\) and \(n\ge\binom{r+1}{2}\), we give exact bounded-size template formulas for the repeated-degree and degree-monotone-path supersaturation profiles among \(r\)-colorable graphs, and hence for the unrestricted degree-monotone extremal number. The template size depends only on \(r\), not on \(n\). Along each residue class, the minimum repeated-degree count at a prescribed excess is eventually a quadratic polynomial; in particular, we compute the leading coefficient at the first positive excess explicitly.
+\end{abstract}
+
+\section{Definitions and scope}
+All graphs are finite and simple. A degree-monotone path means a simple path whose ambient vertex degrees are weakly increasing in one direction. Let \(mp(G)\) be the maximum number of vertices in such a path. Define
+\[
+g(n,r+1)=\max\{|E(G)|:|V(G)|=n,\ mp(G)\le r\}.
+\]
+Let \(R(G)\) be the number of edges whose endpoints have the same ambient degree. For \(s\ge0\), set
+\begin{gather*}
+ AT_r(n,s)=\max\{|E(G)|: |V(G)|=n,\ \chi(G)\le r,\ R(G)\le s\}.
+\end{gather*}
+The benchmark, for \(n\ge r(r+1)/2\), is
+\[
+ Q_r(n)=\min\left\{\sum_{i=1}^r\binom{a_i}{2}:1\le a_1<\cdots<a_r,\ \sum a_i=n\right\},
+ \qquad f(n,r+1)=\binom n2-Q_r(n).
+\]
+We abbreviate \(f(n,r+1)\) to \(f\). Complete multipartite graphs with distinct positive part sizes have \(mp\le r\) and \(R=0\), so \(g\ge f\). Conversely \(mp(G)\le r\) implies \(\chi(G)\le r\): orient edges toward increasing degree, breaking ties with any fixed total vertex order; the resulting directed acyclic graph has no directed path on \(r+1\) vertices. Coloring by the number of vertices in a longest directed path ending at each vertex gives a proper \(r\)-coloring.
+Write \(T_r(n)\) for the balanced Tur\'an edge count.
+
+Caro and Tuza \cite{CT} Proposition 4 give the distinct optimum explicitly: write
+\[
+ n=rt+\binom r2+q,\qquad t\ge1,\quad 0\le q<r.
+\]
+For \(q=0\), take \(t,t+1,\ldots,t+r-1\). For \(q>0\), take \(t,t+1,\ldots,t+r\) with \(t+r-q\) omitted.
+Their Section 6(1) asks about equality \(g=f\) for all admissible orders, or the exceptional orders. The universal equality was already refuted by the TrureTuring project \cite{TT} with a Lean-formalized example at \(r=8,n=49\). We credit that example, and extend its construction rather than claiming the first refutation. Our new upper bound improves the \(O(r^4)\) sufficient threshold of \cite[Corollary 10]{CT}. We do not determine the sharp asymptotic threshold or classify the exceptions in a closed form.
+Section 6(2) of \cite{CT} asks for exact repeated-degree and path supersaturation as a function of the edge excess. Our formulas address both for \(r\)-colorable graphs; the zero-path-count formula consequently addresses unrestricted \(g\). We do not claim an unrestricted path-count supersaturation formula for graphs of chromatic number greater than \(r\).
+
+\section{A quadratic eventual equality threshold}
+\begin{theorem}\label{threshold}
+For every integer \(r\ge2\) and \(n\ge8r(r-1)\),
+\[
+ g(n,r+1)=f(n,r+1).
+\]
+In particular a sufficient threshold is \(O(r^2)\), which has the optimal order of growth in \(r\) by the infinite exceptional family in the next section.
+\end{theorem}
+
+The proof combines a sampled degree ordering and a balancing estimate that can profit from small color classes.
+\begin{lemma}\label{balance}
+Let \(a_1,\ldots,a_r\) be nonnegative integers of sum \(n\ge r(r+1)/2\), and \(T=\lfloor n/r\rfloor>r\). Let \(c_1,\ldots,c_r\) be distinct positive integers with \(c_i\ge a_i\). Designate a collection of indices \(I\) with \(c_i\le B<T-r+1\) for \(i\in I\). Put \(S_L=\sum_{i\in I}(c_i-a_i)\) and \(S_H=\sum_{i\notin I}(c_i-a_i)\). Then
+\[
+ Q_r(n)-\sum_i\binom{a_i}{2}
+ \le (r-1)S_H-(T-r+1-B)S_L.
+\]
+\end{lemma}
+\begin{proof}
+Index coordinates in the increasing order of the \(c_i\)'s (the \(a_i\)'s need not be ordered). Starting from \(b=c\), regard each unit increase from \(a_i\) to \(c_i\) as a marked unit at its upper integer level \(h\), of cost \(h-1\) in the binomial sum. Perform \(S_L+S_H\) unit decreases maintaining the strict positive ordering of \(b\). At each step before termination the current sum exceeds \(n\), so \(b_r\ge T\). The maximal consecutive chain ending at \(b_r\) starts at a level \(y\ge b_r-(r-1)\ge T-r+1>1\). Its bottom coordinate can be decreased by one: if it is not the first coordinate, a gap of at least two below it follows from maximality.
+
+Maintain the invariant that each unmatched marked unit of an index has upper level at most its current coordinate. At each step, if the selected decrement removes an unmatched marked unit, pair the decrement to that unit; otherwise pair it to a maximum-level unmatched marked unit, of level \(h\le b_r\). The invariant is preserved: only an unmatched marked unit at precisely the removed level could violate it, and that is paired first. All marks are paired by the end. For a high mark, the difference between its increment and paired decrement in the binomial sum is at most \(r-1\), since either they are the same marked unit or \(h-y\le r-1\). For a low mark its level satisfies \(h\le B<T-r+1\le y\); it is never paired to its own removal, and its cost difference is at most \(B-(T-r+1)\). The final tuple is positive distinct of sum \(n\), which proves the stated bound.
+\end{proof}
+
+\begin{lemma}\label{ordered}
+Consider \(2p\) distinct vertices in a graph, two in each of \(p\) specified color classes, with all cross pairs between these vertices present. Suppose \(mp(G)\le r\) where \(p\le r\). One can keep at least \(2p-r\) of these classes so that their sampled closed ambient degree intervals are pairwise disjoint.
+\end{lemma}
+\begin{proof}
+Order the \(2p\) vertices by ambient degree, breaking ties to maximize the number \(b\) of classes whose two vertices are nonconsecutive in the resulting order. Keep both vertices of those \(b\) classes and one vertex of every consecutive-pair class. The resulting subsequence is a degree-monotone path on \(p+b\) vertices: the two vertices of any nonconsecutive pair still have a separating vertex, because every consecutive pair originally lying between them retains one of its vertices and all vertices of nonconsecutive pairs are retained. More explicitly a consecutive pair cannot straddle an endpoint of a different class, so if one of its vertices is strictly between the two endpoints then both are. Hence consecutive vertices of the retained sequence have distinct colors and all required edges occur. Since \(mp(G)\le r\), we have \(b\le r-p\).
+
+The degree intervals of any two consecutive-pair classes in this maximizing order are disjoint, including their endpoints. Otherwise, the earlier block's upper endpoint and the later block's lower endpoint have equal degree. Swapping these two vertices preserves the degree order and renders both pairs nonconsecutive, while adjacency status of every other pair remains unchanged. This contradicts the maximizing tie order. Thus the \(p-b\ge2p-r\) consecutive-pair classes have the required property. (If the lower bound is negative it is vacuous.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{threshold}]
+Suppose \(mp(G)\le r\) and \(e(G)>f\). Fix a proper \(r\)-coloring, with sizes \(a_i\) possibly zero, and let \(m\) be the number of missing cross edges. Then
+\[
+ m<Q_r(n)-\sum_i\binom{a_i}{2}.
+\]
+Write \(T=\lfloor n/r\rfloor\ge8(r-1)\), \(A=4(r-1)\), \(B=6(r-1)\). Call a class small if \(a_i<A\); let there be \(k\) small classes and \(r-k\) high classes.
+
+Independently choose two distinct vertices uniformly in ordered positions in each high class. Let \(d\) be the number of missing cross edges among the sampled vertices. Remove at most \(d\) high classes, choosing one endpoint class of each still uncovered missing edge, so that the remaining \(p\ge r-k-d\) classes have all sampled cross edges present. Lemma \ref{ordered} leaves at least \(2p-r\ge r-2k-2d\) high classes with pairwise disjoint sampled degree intervals. Thus at most \(k+2d\) of the high classes fail to be kept (the inequality also holds if the lower bound on the kept number is negative).
+
+For each kept class \(i\), let \(v_i\) be its first sampled representative and put \(c_i=n-\deg_G(v_i)=a_i+\delta(v_i)\), where \(\delta(v)\) is the vertex's missing cross degree. These \(c_i\)'s are positive and pairwise distinct. Assign every discarded high class, one at a time, a distinct positive integer \(c_i\ge a_i\) by taking the smallest unoccupied value at least \(a_i\). At most \(r-1\) integers are occupied, so this incurs at most \(r-1\) increases per discarded high class. Hence
+\[
+ S_H=\sum_{\text{high }i}(c_i-a_i)
+ \le \sum_{\text{all high }i}\delta(v_i)+(r-1)(k+2d).
+\]
+Now assign the \(k\) small classes distinct unused integers from the \(r\) consecutive slots \(B-r+1,\ldots,B\). At most \(r-k\) of these slots are already occupied. Every selected value is at least \(5(r-1)>a_i\), so these are all upward increases. In fact \(a_i\le4(r-1)-1\) for small classes, giving
+\[
+ S_L=\sum_{\text{small }i}(c_i-a_i)\ge kr.
+\]
+All assigned integers are now positive and distinct. Furthermore \(T-r+1-B\ge r-1>0\), so Lemma \ref{balance} yields for every realization of the sample
+\[
+ Q_r(n)-\sum_i\binom{a_i}{2}
+ \le (r-1)\sum_{\text{high }i}\delta(v_i)
+     +(r-1)^2(k+2d) -kr(r-1).
+\]
+The first-representative deficit sum has expectation at most \(2m/A\), since the sum of missing cross degrees over all vertices is \(2m\). Each missing edge has both endpoints sampled with probability at most \(4/A^2\) if its endpoint classes are high, and probability zero otherwise. Thus \(\mathbb E d\le4m/A^2\). Taking expectations of the last inequality,
+\[
+\begin{aligned}
+ Q_r(n)-\sum_i\binom{a_i}{2}
+ &\le \left(\frac{2(r-1)}A+\frac{8(r-1)^2}{A^2}\right)m
+       +k(r-1)^2-kr(r-1)\\
+ &=m-k(r-1)\le m.
+\end{aligned}
+\]
+This contradicts the strict edge surplus. The lower bound is the distinct complete multipartite construction, proving equality.
+\end{proof}
+
+\section{An infinite exceptional family}
+\begin{theorem}
+For each \(r\ge7\), there is a connected graph of order
+\[
+ n_r=\frac{3r^2-11r-6}{2}
+\]
+with \(mp\le r\) and \(e=f(n_r,r+1)+3\). In particular the largest exceptional order is at least \(3r^2/2-O(r)\).
+\end{theorem}
+\begin{proof}
+Let \(t=r-6\) and \(c_i=t+i\) for \(1\le i\le r\). In the complete \(r\)-partite graph choose part sizes \(a_i=c_i\) for \(i\le r-3\) and \(a_i=c_i-1\) for \(i=r-2,r-1,r\). The last three sizes are \(t+r-3,t+r-2,t+r-1\), whose sum is even and whose largest member is at most half the sum. There exists a matching covering all vertices in these three classes: the numbers of edges between class pairs of sizes \(A,B,C\) are \((A+B-C)/2,(A+C-B)/2,(B+C-A)/2\), respectively, which are nonnegative integers and use each class exactly. Delete this matching.
+Every vertex of class \(i\) now has ambient degree \(n_r-c_i\). Degrees are distinct across classes and there are no edges within a class; therefore every degree-monotone path is strictly monotone and has at most \(r\) vertices. An untouched class shows connectedness.
+
+The sum of the part sizes is \(n_r=rt+\binom r2+(r-3)\), which is admissible. The distinct optimum omits \(t+3\) from \(t,\ldots,t+r\), so its squared-size sum is \(\sum_i c_i^2-6t-9\). For our graph the degree sum is \(n_r^2-\sum_i a_i c_i\), where \(\sum_i a_i c_i=\sum_i c_i^2-3(t+r-1)\). Thus the edge gain over \(f\) is
+\[
+ \frac{3(t+r-1)-6t-9}{2}=\frac{3(r-t-4)}2=3.
+\]
+At \(r=8\) this is precisely the order and gain of the prior formalized counterexample \cite{TT}; the construction here demonstrates an infinite family.
+\end{proof}
+
+\section{Exact bounded-size template formulas}
+Set \(B_r=r(r+1)(r+2)/12\) and \(V(a)=\sum_i(a_i-n/r)^2\). The distinct optimal variance \(V_*\) satisfies \(V_*\le B_r\): the consecutive tuple has variance \(r(r^2-1)/12\), and increasing its \(q\) largest sizes by one increases the variance by \(q(r-q)(r+1)/r\le r(r+1)/4\). This follows from \(V(a)=r^{-1}\sum_{i<i'}(a_i-a_{i'})^2\), since only pairs straddling the cut change, and their mean original difference is \(r/2\).
+
+Write \(n=rT+u\) with \(0\le u<r\), and let
+\[
+ L=L_r(u)=\sum_{i=1}^r(a_i^*-T)^2
+\]
+for the distinct optimal sizes \(a_i^*\) described above. This depends only on \(r,u\), not \(T\), within \(n\ge r(r+1)/2\): increasing \(n\) by \(r\) increases \(t,T\) and all sizes by one. In particular \(L-u^2/r=V_*\le B_r\). Let \(J=T_r(n)-f\), also determined solely by \(r,u\).
+
+\begin{theorem}\label{template}
+Fix integers \(r\ge2\), \(n\ge r(r+1)/2\), and \(0\le j\le J\). The following finite family \(\mathcal T_{r,u,j}(T)\) suffices to compute exactly the minimum of \(R(G)\), and the minimum number of degree-monotone paths on \(r+1\) vertices, over all \(r\)-colorable \(n\)-vertex graphs with \(f+j\) edges.
+
+Enumerate integer tuples \(b=(b_1,\ldots,b_r)\) with sum \(u\), in nondecreasing order, \(|b_i|\le\lceil\sqrt{B_r}\rceil+1\), \(T+b_i\ge0\). Retain precisely those for which
+\[
+ m=(L-\sum_i b_i^2)/2-j
+\]
+is a nonnegative integer.
+Enumerate simple graphs \(F\) with \(m\) edges, no isolated vertices, at most \(2m\) labeled vertices, each assigned a color \(i\in\{1,\ldots,r\}\), with edges only between different colors. The empty graph is allowed when \(m=0\). If \(k_i\) counts its color-\(i\) vertices, retain only \(k_i\le T+b_i\).
+
+For a retained template the original graph is the complete \(r\)-partite graph with sizes \(T+b_i\), with the designated edges of \(F\) deleted. Define \(z(v)=b_i+\deg_F(v)\) for each exceptional vertex \(v\) of color \(i\), and histogram
+\[
+ H_{i,z}=(T+b_i-k_i)\mathbf 1_{z=b_i}+\#\{v\in V(F):\ c(v)=i,\ z(v)=z\}.
+\]
+Then the exact repeated-degree minimum is
+\[
+ R_{\min}(r,n,j)=
+ \min_{\mathcal T_{r,u,j}(T)}
+ \left[\sum_{i<i'}\sum_z H_{i,z}H_{i',z}
+  -\sum_{vw\in E(F)}\mathbf1_{z(v)=z(w)}\right].
+\]
+For exact path counting, form vertex types: each exceptional vertex is a type of multiplicity one, and each ordinary color class \(i\) is a type of multiplicity \(T+b_i-k_i\) and offset \(b_i\). Types are compatible if their colors are different and they do not form an exceptional missing edge. Enumerate all length-\((r+1)\) sequences of types with compatible successive pairs and nonincreasing offsets. For a sequence with \(d_\tau\) occurrences of type \(\tau\) of multiplicity \(p_\tau\), its weight is \(\prod_\tau (p_\tau)_{d_\tau}\), where a falling factorial is zero if \(d_\tau>p_\tau\). Give it an additional factor \(1/2\) if the offsets are all equal, and factor \(1\) otherwise. Let \(M_{\min}(r,n,j)\) be the minimum of this weighted sequence sum over the templates. This is the exact minimum number of degree-monotone paths on \(r+1\) vertices, counted without orientation, among the specified \(r\)-colorable graphs.
+
+In particular
+\begin{gather*}
+ AT_r(n,s)=f+\max\{0\le j\le J:R_{\min}(r,n,j)\le s\},
+ \\
+ g(n,r+1)=f+\max\{0\le j\le J:M_{\min}(r,n,j)=0\}.
+\end{gather*}
+All enumerations have size bounded by a function of \(r\) alone. These formulas can be evaluated in time \(F(r)\operatorname{poly}(\log n+\log(s+2))\) for integer \(s\), in a bit model. For any fixed \(r\) they also give an exact finite procedure for all exceptional orders, by Theorem \ref{threshold}.
+\end{theorem}
+\begin{proof}
+Take any \(r\)-coloring of a candidate graph and order its classes by size \(a_i\). The missing cross edges form a graph with \(m\) edges and support on at most \(2m\) vertices. Set \(b_i=a_i-T\). The edge identity gives
+\[
+ V(a)+2m=V_*-2j\le B_r.
+\]
+It follows that \(m\le B_r/2\) and \(|b_i-u/r|\le\sqrt{B_r}\), establishing all asserted bounds. The exact edge equation gives the formula for \(m\). Conversely each retained template yields a graph with the required size, coloring and exact edge count. Thus no candidate is missed, and all templates are valid. This family is nonempty for the stated range: take the balanced complete \(r\)-partite graph and delete arbitrarily \(T_r-f-j\) edges.
+
+In a template the ambient degree of a vertex of offset \(z\) is \(n-T-z\); equal offsets mean equal degrees. All cross pairs except the listed edges of \(F\) occur, proving the repeated-degree count. Type sequences describe exactly the oriented simple degree-monotone paths: distinct labels within each type can be chosen in \((p_\tau)_{d_\tau}\) ways, and all consecutive adjacencies are determined by the compatibility rule. If degrees are not constant, exactly one orientation is nondecreasing in degree; for constant degree both are counted, giving the correction. Minimizing gives the claimed quantities. Since a graph with \(mp\le r\) is \(r\)-colorable, and \(g\ge f\), the last formula is unrestricted.
+
+The tuple entries, missing edges, number of exceptional vertices, and length of type sequences are bounded in terms of \(r\). Thus all combinatorial enumeration sizes are bounded independently of \(n,s\); factorial products have bounded length with integers of bit size \(O_r(\log n)\), giving the bit-time assertion. The maxima are over nonempty sets, as the distinct optimal graph at \(j=0\) has both counts zero.
+\end{proof}
+
+\section{The repeated-degree phase diagram}
+For a tuple \(b\) define \(h(b)=\#\{(i,i'):i<i',\,b_i=b_{i'}\}\).
+\begin{corollary}
+For fixed \(r,u,j\) as above, \(R_{\min}(r,n,j)\), restricted to residue \(u\), is eventually a quadratic polynomial (possibly of smaller degree) in \(T=(n-u)/r\), and
+\[
+ R_{\min}(r,n,j)=\frac{h_r(u,j)}{r^2}n^2+O_r(n),
+\qquad
+ h_r(u,j)=\min_{\substack{\sum b_i=u\\ \sum b_i^2\le L-2j}}h(b),
+\]
+where the integer tuples in the minimum may be restricted to the bounded interval of Theorem \ref{template}.
+\end{corollary}
+\begin{proof}
+For fixed parameters each missing-edge template becomes feasible for all sufficiently large \(T\). Each permissible tuple with \(m\ge0\) has a missing-edge graph for all sufficiently large \(T\), for example a matching of size \(m\) between two classes. (The difference \(L-\sum b_i^2\) is even because both square sums equal \(u\) modulo two.) The repeated-degree formula is a polynomial in \(T\) of degree at most two. Its quadratic coefficient is exactly \(h(b)\), since only ordinary-ordinary pairs from equal-size parts contribute to this degree. A finite list of polynomials has a minimum eventually attained by a lexicographically smallest coefficient tuple in descending power order. This proves the assertion and its asymptotic form.
+\end{proof}
+
+As a consequence, for fixed residue \(u\) and \(s/n^2\to\alpha\) not equal to any of the finitely many numbers \(h/r^2\), \(0\le h\le\binom r2\), the eventual value of \(AT_r(n,s)-f\) equals the largest excess of a complete \(r\)-partite graph whose size tuple has \(h(b)/r^2<\alpha\).
+Indeed a feasible template must have leading coefficient less than \(\alpha\); completing its missing cross edges preserves that leading coefficient and improves its edge count. Conversely every such complete graph meets the constraint for large \(n\).
+At exactly critical values one may use the full polynomial template formula instead.
+
+\begin{corollary}[First positive excess]\label{jump}
+Use the original residue \(q=(n-\binom r2)\bmod r\). When \(J\ge1\), the leading first-excess coefficient is
+\[
+h_r(u,1)=
+\begin{cases}
+1,&q>0,\\
+3,&q=0,\ r=3,\\
+2,&q=0,\ r\ge4.
+\end{cases}
+\]
+For \(q=0,r=2\), \(J=0\) and no positive excess is possible.
+\end{corollary}
+\begin{proof}
+When \(q>0\), the distinct optimum has one gap of size two. Replace the two sizes at the endpoints of that gap by their common midpoint. This creates exactly one tied pair, decreases the squared-size sum by two and increases the edge count by one. No tuple with no ties can beat the distinct benchmark for large \(n\).
+
+For \(q=0\), consider a sorted tuple with exactly one tied pair; compare it to the consecutive benchmark \(t+i\), \(i=0,\ldots,r-1\). Writing \(d_i=a_i-(t+i)\), the integer sequence \(d_i\) is nondecreasing except for one drop of size one. Since \(\sum d_i=0\), no positive \(d_i\) can occur before a negative \(d_i\): that would require a drop of size at least two. Thus \(\sum i d_i\ge0\) (negative terms precede positive terms). The squared-size difference is
+\(2\sum i d_i+\sum d_i^2\ge0\).
+One tie cannot improve the benchmark, and no ties cannot either. For \(r\ge4\), flatten the first four consecutive sizes \(x,x+1,x+2,x+3\) to \(x+1,x+1,x+2,x+2\). This gives exactly two tied pairs and gains two edges; deleting one edge yields the required first excess. For \(r=3\), the only greater tie count is three, realized by the equal-size triple, which gains one edge. For \(r=2,q=0\), the consecutive benchmark is already balanced. These arguments establish the coefficients.
+\end{proof}
+
+\section{Limitations and prior status}
+The threshold order is quadratic and asymptotically sharp by the exceptional family; the leading constant and exact exceptional orders remain undetermined. The finite formulas solve the specified profiles by bounded exhaustive combinatorial optimization, rather than a closed expression in all parameters. In particular, a closed description of all exceptional orders and the unrestricted path-count profile remain open in this manuscript. The TrureTuring counterexample is credited as prior; novelty of the new bounds and formulas is provisional pending external literature review. Targeted checking on 22--23 December 2026 of the source, its cited predecessor, and public proof repositories found no matching threshold or bounded-template profile.
+
+\begin{thebibliography}{9}
+\bibitem{CT} Y. Caro and Z. Tuza, \emph{The Albertson--Tur\'an problem and degree-monotone paths}, 2026, Proposition 4, Lemma 8, Corollary 10 and Section 6, \url{https://arxiv.org/abs/2612.16388v1}.
+\bibitem{TT} TrureTuring, \emph{Caro--Tuza degree-monotone extremal equality refutation}, formalization (December 2026), \url{https://the-omega-institute.github.io/trureturing-mdbook/Problems/caro-degree-monotone-extremal-equality.html}.
+\end{thebibliography}
+\end{document}

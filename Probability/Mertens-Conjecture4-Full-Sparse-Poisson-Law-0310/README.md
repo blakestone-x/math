@@ -1,0 +1,8 @@
+# Mertens Conjecture 4 (2005): exact stable-roommates solvability on sparse random graphs
+**Full fixed-average-degree limit and disproof of the fitted exponential form; independent internal cold audit PASS.** For every fixed c>0, with independent G(n,c/n) acceptability and independent uniform neighbor rankings, the probability of a stable matching permitting unmatched participants tends to
+
+P(c) = exp(z) sqrt((1−z)/(1+z)), where λ²=c(1−exp(−λ)) and z=1−λ/(exp(λ)−1).
+
+More strongly, fixed odd-cycle counts (lengths ℓ≥3) converge jointly to independent Poisson variables of means z^ℓ/ℓ, and long invariant odd cycles have a uniformly vanishing tail. The formula covers every fixed c including the giant-component regime, and has small-c behavior 1−c³/24+O(c⁴), rigorously excluding the conjectured exact exponential. It also gives the large-c asymptotic e c^(1/4) exp(−√c/2)/√2. No growing-c uniformity is claimed.
+
+[Proof PDF](proof.pdf) · [LaTeX](proof.tex) · [Independent primary audit](audit.md) · [Second audit](secondary-audit.md) · [Third audit](third-independent-audit.md) · [original source](https://doi.org/10.1088/1742-5468/2005/10/P10008). The source's fitting and Tan's stable-partition theorem are credited; priority provisional, not external peer review or Lean.
