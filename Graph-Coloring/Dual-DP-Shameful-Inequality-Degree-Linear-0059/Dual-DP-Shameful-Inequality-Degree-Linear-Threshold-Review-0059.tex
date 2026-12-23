@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{A degree-linear sufficient range for the dual DP Shameful inequality}
+\author{Blake Stone\\Research draft for independent review}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the normalized maximum number of correspondence colorings of any finite simple graph is strictly increasing, if the graph has an edge, whenever the palette size is at least sixteen times its maximum degree. More strongly, every full cover in this range can be improved by adding one common, canonically matched sheet. The proof uses a connected-component expansion and elementary tree estimates, with no dependence on graph order. This establishes a degree-sensitive sufficient range of the conjecture of Kaul, Mudrock and Sharma, not the entire conjectured range.
+\end{abstract}
+
+\section{Statement and scope}
+Let $G=(V,E)$ be a finite simple graph with $n$ vertices, $m$ edges and maximum degree $\Delta$. A full $q$-fold correspondence cover $H$ specifies a set of $q$ labels at each vertex and a bijection along each edge; a labeling is proper if no adjacent labels are matched. Write $C(H)$ for the number of proper labelings and $M_G(q)$ for the maximum of $C(H)$ over all full $q$-fold covers. The latter maximum is the dual DP color function $P^*_{DP}(G,q)$.
+
+Kaul, Mudrock and Sharma \cite[Conjecture 9]{KMS} conjecture that $M_G(q+1)/(q+1)^n\ge M_G(q)/q^n$ for every $q\ge n-1$. Their Corollary 11 proves this for complete bipartite graphs; Proposition 7 shows failure for some graphs with $q<n-1$. Watanabe \cite[Corollary 1.2]{W} proves the conjectured range on further bipartite classes. We give a uniform bound in terms of maximum degree, valid without structural restrictions. In particular, it implies the conjectured range for all graphs satisfying $16\Delta\le n-1$. It does not prove the conjecture for the remaining dense graphs.
+
+\begin{theorem}\label{thm}
+Suppose $\Delta\ge1$ and $q\ge16\Delta$ is an integer. Given any full $q$-fold cover $H$ of $G$, let $H^+$ be the full $(q+1)$-fold cover obtained by adding a new label at each vertex and matching the new labels to each other along every edge, leaving every old matching unchanged. Then
+\[
+ \frac{C(H^+)}{(q+1)^n}\ \ge\
+ \exp\left(\frac{m}{16q^2}\right)\frac{C(H)}{q^n}.
+\]
+Consequently the same inequality holds with $C(H^+),C(H)$ replaced by $M_G(q+1),M_G(q)$, respectively. For edgeless graphs the normalized counts are identically one.
+\end{theorem}
+
+The method is related to the connected polymer expansion used by Sokal \cite{Sokal} to bound chromatic roots. The argument here compares different full covers and uses an elementary finite interpolation in their polymer weights, rather than a chromatic-root estimate. A literature search on 23 December 2026 using the primary arXiv papers and targeted searches for the dual DP Shameful inequality and degree thresholds found no matching cover-extension result, but priority remains provisional.
+
+\section{Connected weights}
+For a vertex subset $S$ with $s=|S|\ge2$ let $\mathcal T(S)$ be the set of spanning trees of $G[S]$, and put $\tau(S)=|\mathcal T(S)|$ (zero when disconnected). In independent uniform labels of the cover, an edge is called bad when the chosen labels are matched. Define
+\[
+ w_H(S)=\sum_{\substack{A\subseteq E(G[S])\\(S,A)\text{ connected}}}
+ (-1)^{|A|}\Pr_H(\text{all edges in }A\text{ are bad}).
+\]
+For every $U\subseteq V$ let
+\[
+ Z_U(w)=\sum_{\mathcal S}\prod_{S\in\mathcal S}w(S),
+\]
+where $\mathcal S$ runs over all collections of pairwise disjoint subsets $S\subseteq U$ of size at least two, including the empty collection. Inclusion--exclusion on bad edges, factoring over their connected vertex components, gives the exact identity
+\[
+ Z_U(w_H)=C(H|_U)/q^{|U|}.
+\]
+
+\begin{lemma}\label{weights}
+There are numbers $a_S,b_S$ with $0\le a_S\le q\tau(S)$ and $0\le b_S\le\tau(S)$ such that
+\[
+ w_H(S)=(-1)^{s-1}a_S/q^s,\qquad
+ w_{H^+}(S)=(-1)^{s-1}(a_S+b_S)/(q+1)^s.
+\]
+In particular both weights have absolute value at most $\tau(S)q^{1-s}$, and their difference $\delta_S=w_{H^+}(S)-w_H(S)$ satisfies
+\[
+ |\delta_S|\le s\tau(S)q^{-s}.
+\]
+For an edge $S=\{u,v\}$, $\delta_S=1/[q(q+1)]$, and for a nonedge of size two both weights vanish.
+\end{lemma}
+\begin{proof}
+Fix a strict total edge order of $G[S]$. For every connected spanning edge set, run the increasing-order greedy spanning-tree algorithm. Its resulting tree $T$ classifies the edge set into an interval $[T,T\cup B(T)]$, where $B(T)$ consists of nontree edges whose endpoints are joined in $T$ by a path all of whose edges precede the nontree edge. Indeed, each rejected edge must already have its endpoints joined by earlier selected tree edges. Conversely, adding any subset of $B(T)$ does not alter the greedy tree: at its inspection each added edge is rejected using those earlier tree edges. Thus these intervals partition all connected spanning edge sets.
+
+Fix a label assignment on $S$. Summing the inclusion--exclusion terms of one interval gives $(-1)^{s-1}$ if every tree edge is bad and no edge of $B(T)$ is bad, and zero otherwise. In a full cover all tree constraints determine the assignment from one root label, so there are at most $q$ assignments counted by this interval. Summing over trees establishes the first bound on $a_S$.
+
+After adding the common new sheet, every old assignment counted by a tree interval remains counted. Each tree-consistent assignment is either entirely old or entirely new, because the tree is connected and old and new labels never match across sheets. There is just one all-new assignment; it is counted if $B(T)$ is empty. This proves the two bounds and formulas. The bound for the difference follows from
+\[
+ |(a_S+b_S)/(q+1)^s-a_S/q^s|
+ \le \max\{a_S(q^{-s}-(q+1)^{-s}),b_S(q+1)^{-s}\}
+ \le s\tau(S)q^{-s},
+\]
+using the mean value theorem. A single edge has exactly $q$ matched assignments in the old cover and $q+1$ in the enlarged cover; the last assertion follows.
+\end{proof}
+
+\section{Tree counts and positive interpolation}
+Let $\mathsf{Cat}_j=(j+1)^{-1}\binom{2j}{j}$ be the number of plane rooted tree shapes with $j$ edges. We use $\mathsf{Cat}_1=1$, $\mathsf{Cat}_2=2$ and $\mathsf{Cat}_{j+1}/\mathsf{Cat}_j<4$. The following two bounds count tree subgraphs, not necessarily induced trees:
+\begin{align}
+ \sum_{\substack{S\ni v\\|S|=s}}\tau(S)
+ &\le\mathsf{Cat}_{s-1}\Delta^{s-1},\label{local}\\
+ \sum_{|S|=s}\tau(S)
+ &\le\frac{2m}{s}\mathsf{Cat}_{s-1}\Delta^{s-2}.\label{global}
+\end{align}
+For \eqref{local}, root each tree at $v$, order its children by a fixed vertex order, and embed its plane shape by choosing each child among at most $\Delta$ neighbors of its parent, ignoring distinctness for the upper bound. For \eqref{global}, root at any of the $s$ vertices, choose the oriented edge from root to its first child in at most $2m$ ways, and embed the remaining $s-2$ child edges as above. Every tree contributes $s$ distinct rooted embeddings (one chosen ordering per root), proving the division by $s$.
+
+For $0\le t\le1$ interpolate linearly
+\[
+ w_t(S)=(1-t)w_H(S)+t w_{H^+}(S),\qquad Z_U(t)=Z_U(w_t).
+\]
+Lemma \ref{weights} ensures $|w_t(S)|\le\tau(S)q^{1-s}$. We claim, uniformly over $U,v\in U,t$, that $Z_U(t)>0$ and
+\begin{equation}\label{ratio}
+ \frac56\le \frac{Z_U(t)}{Z_{U-\{v\}}(t)}\le\frac76 .
+\end{equation}
+Induct on $|U|$. The empty partition function is one; for all nonempty $U$ use the exact recurrence
+\[
+ Z_U(t)=Z_{U-\{v\}}(t)
+ +\sum_{\substack{S\subseteq U\\v\in S,\,|S|\ge2}}w_t(S)Z_{U-S}(t).
+\]
+Each ratio $Z_{U-S}/Z_{U-\{v\}}$ is at most $(6/5)^{s-1}$ by repeated deletion and the induction assumption. Using \eqref{local}, the absolute deviation of the ratio from one is at most
+\[
+ \sum_{s\ge2}\mathsf{Cat}_{s-1}
+ \left(\frac{6\Delta}{5q}\right)^{s-1}
+ \le \frac{x}{1-4x}\le\frac3{28}<\frac16,
+ \quad x=\frac{6\Delta}{5q}\le\frac3{40}.
+\]
+Here $\mathsf{Cat}_j\le4^{j-1}$ for $j\ge1$. This proves positivity and \eqref{ratio} for all subsets. Hence for every $S\subseteq V$ with $s$ vertices,
+\begin{equation}\label{generalratio}
+ (6/7)^s\le Z_{V-S}(t)/Z_V(t)\le(6/5)^s.
+\end{equation}
+
+\section{Comparison of consecutive palettes}
+Because this is a finite partition function, differentiation and division by the positive $Z_V(t)$ give
+\begin{equation}\label{derivative}
+ \frac{d}{dt}\log Z_V(t)=
+ \sum_{S\subseteq V,\,|S|\ge2}\delta_S\frac{Z_{V-S}(t)}{Z_V(t)}.
+\end{equation}
+Indeed a collection containing $S$ has exactly the remaining disjoint sets in $V-S$, so the partial derivative with respect to its weight is $Z_{V-S}$. Size-two sets give a positive contribution at least
+\[
+ \frac{m}{q(q+1)}(6/7)^2\ge \frac{m}{q^2}\frac{576}{833},
+\]
+as $q\ge16$. For the other summands, use Lemma \ref{weights}, \eqref{global}, \eqref{generalratio} and $\mathsf{Cat}_{s-1}\le2\cdot4^{s-3}$ for $s\ge3$. Their total absolute value is at most
+\begin{align*}
+ \sum_{s\ge3} s q^{-s}(6/5)^s\frac{2m}{s}
+  \mathsf{Cat}_{s-1}\Delta^{s-2}
+ &\le \frac{4m\Delta}{q^3}(6/5)^3
+ \sum_{j\ge0}\left(\frac{24\Delta}{5q}\right)^j\\
+ &\le \frac{m}{q^2}\frac{108}{175}.
+\end{align*}
+The last inequality uses $\Delta/q\le1/16$ and $24\Delta/(5q)\le3/10$. Since $576/833-108/175>1/16$, \eqref{derivative} is bounded below by $m/(16q^2)$. Integrating over $t\in[0,1]$ and using the connected-weight identities at the endpoints proves Theorem \ref{thm}. Choosing a maximizing cover proves the dual-function statement. All bounds are uniform in the cover and in graph size.
+
+\section{Limitations}
+The theorem proves the desired normalized increase for all palettes beyond a constant multiple of maximum degree, rather than merely an unspecified graph-dependent large palette. It does not establish the coefficient-one threshold $q\ge n-1$ on arbitrary graphs. The elementary estimates deliberately do not optimize the constant sixteen. The construction is stronger than the inequality for maximum counts alone, but for smaller palettes a different extension of the cover may be needed.
+
+\begin{thebibliography}{9}
+\bibitem{KMS} H. Kaul, J. A. Mudrock and G. Sharma, \emph{Shameful inequalities for list and DP coloring of graphs}, arXiv:2412.16790v2, Conjecture 9, \url{https://arxiv.org/abs/2412.16790}.
+\bibitem{W} Y. Watanabe, \emph{Coefficientwise extremality and rigidity for independent sets in bipartite graph covers}, arXiv:2610.14892v1 (2026), Corollary 1.2, \url{https://arxiv.org/abs/2610.14892}.
+\bibitem{Sokal} A. D. Sokal, \emph{Bounds on the complex zeros of (di)chromatic polynomials and Potts-model partition functions}, Combinatorics, Probability and Computing 10 (2001), 41--77, DOI:10.1017/S0963548300004612.
+\end{thebibliography}
+\end{document}

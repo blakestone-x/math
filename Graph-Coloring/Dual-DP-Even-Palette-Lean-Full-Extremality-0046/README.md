@@ -10,3 +10,5 @@ Build: `lean DualDP-EvenPalette-Full-Extremality-Formal-0046.lean`. The correspo
 - [Pinned toolchain](lean-toolchain)
 - [Independent compiler output and axiom report](lean-verification.txt)
 - [Independent formal-scope audit](dual-dp-even-palette-full-extremality-formal-independent-replay-0046.md)
+
+**Subsequent verified advance:** [the concrete palette-local bridge and closed Stirling-number expression are now also machine checked](../Dual-DP-Even-Palette-Lean-Closed-Formula-0054/README.md). This older source remains the prior standalone extremality proof.

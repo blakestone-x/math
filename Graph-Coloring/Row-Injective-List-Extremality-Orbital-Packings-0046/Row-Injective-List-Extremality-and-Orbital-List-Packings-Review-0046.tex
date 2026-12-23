@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Uniform list comparison for bounded-degree row-injective systems and orbital list packings}
+\author{Blake Stone\\Independent research manuscript}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the uniform list-packing comparison to arbitrary bounded-degree constraint graphs on a fixed number of rows, with at most $q$ positions per row and injective assignments within rows. At sufficiently large list size $q$, depending only on the number of rows and constraint degree, constant lists minimize the number of proper assignments. We prove a relative asymptotic estimate using minimum-spanning-forest label alignment and marked edge-set counting. As an application of the generalized theorem, the classical and list versions of orbital unordered packings of any fixed graph agree for every packing size $k\le q$ once $q$ is large enough. In this way the list-packing and unlabeled list-coloring equality phenomena extend to their joint setting.
+\end{abstract}
+\section{A general row-injective result}
+Fix positive integers $n$ and $\Delta$ (the zero-degree case is immediate). For each $q$ let $J$ be a simple graph on $n$ disjoint rows $V_1,\ldots,V_n$ with $|V_i|\le q$, edges only between distinct rows, and maximum degree at most $\Delta$. Assign a $q$-element set of colors $L_i$ to each row. Independently within each row choose a uniformly random injective assignment of labels from its list. Let $p_L$ be the probability that every edge of $J$ has endpoints of different colors; $p_0$ is the corresponding common-list probability. For $e=uv$ with endpoint rows $i,j$ put $t_e=q-|L_i\cap L_j|$, $D=\sum_e t_e$, and $M=|E(J)|\le Cq$, where $C=n\Delta/2$.
+\begin{theorem}\label{general}
+For every $\varepsilon>0$ there exists $Q=Q(n,\Delta,\varepsilon)$ such that for all $q\ge Q$, all the above graphs $J$ and all row lists,
+\[
+\left|p_L-p_0-
+\left[\prod_{e\in E(J)}\left(1-\frac1q+\frac{t_e}{q^2}\right)
+-\left(1-\frac1q\right)^M\right]\right|
+\le\varepsilon\,\frac D{q^2}.\tag{1}
+\]
+In particular, for all sufficiently large $q$ depending only on $n,\Delta$, common lists minimize the proper count, strictly unless all adjacent rows in the row adjacency graph have equal lists.
+\end{theorem}
+This generalizes the marked inclusion--exclusion proof in the companion solution to Kaul--Mudrock Question 3 \cite{Packing}; that proof treats identical position indices on every cross-row edge of a graph packing. Here the position graph need not preserve coordinate indices or be a Cartesian product.
+
+\subsection{Aligned labels and local marks}
+Make a row adjacency graph, with edges whenever at least one position constraint joins those rows. Give its edge $ij$ weight $t_{ij}=q-|L_i\cap L_j|$, and choose a minimum spanning forest. Independently in each tree choose root labels $[q]$, and align labels along every tree edge by giving common colors the same labels and assigning the remaining colors arbitrarily to the remaining indices. For any row adjacency $ij$, each edge on its tree path has weight at most $t_{ij}$ (otherwise replacing a heavier tree edge by $ij$ reduces total tree weight). Let $B_{ij}$ consist of all indices whose actual color differs across at least one edge of this path. Then
+\[
+ |B_{ij}|\le(n-1)t_{ij}.
+\]
+For any index outside $B_{ij}$ its actual color agrees at both endpoint rows, and, by distinctness of labels inside lists, canonical equality and actual-color equality agree for that source label. Thus any disagreement on a position edge $e$ requires that its designated source label belong to a mark set of size at most $(n-1)t_e$. The actual equality relation between two rows is a partial bijection on labels. Couple both models using the same independently uniform injective row label assignments.
+
+For a fixed set $F$ of $r$ distinct position edges, realize the marginal label distribution on its involved positions by independent uniform labels in $[q]$, conditioned on no repeated label among those positions within each row. The conditioning event $I$ has the same probability for both models and $\mathbb P(I)\ge1-n\binom{2r}{2}/q\ge1/2$ for sufficiently large $q$ with $r$ fixed. A collection of partial-bijection constraints on a graph of rank $s$ (vertices minus connected components) has probability at most $q^{-s}$ under independent labels, since one root label per component determines at most one assignment on a spanning tree. If one endpoint of a designated edge $e$ must lie in its disagreement mark set, its component can be rooted there, giving the bound $(n-1)t_e q^{-s-1}$. This remains true for mixtures of canonical and actual constraints.
+
+We will repeatedly use a structural counting bound. If $F$ has $r$ edges and $t$ nontrivial connected components, then for a fixed distinguished edge $e\in F$, the number of possible $F$ is $O_{n,\Delta,r}(q^{t-1})$. Indeed the component containing $e$ is among a bounded number of connected edge sets of size at most $r$ containing $e$, by the bound on degree (grow a connected edge set one edge at a time, at most $2r\Delta$ choices at each step). To specify each other component choose an anchor edge among at most $Cq$ edges and a bounded connected edge set containing it. Sizes, ordering of components, and overcounting only affect constants depending on $r,n,\Delta$. Summing over marked edges weighted by $t_e$ therefore gives
+\begin{equation}\label{markcount}
+ \sum_{F:\ |F|=r,\ t(F)=t}\ \sum_{e\in F}t_e
+ =O_{n,\Delta,r}(Dq^{t-1}).
+\end{equation}
+In all subsequent big-O estimates constants depend only on the displayed fixed parameters.
+
+\subsection{Fixed-order differences}
+For an edge set $F$ write $\delta_F$ for the difference (canonical minus actual) of probabilities that every bad equality in $F$ holds. Its indicator difference can occur only if one model's full event holds and some marked edge has exceptional source label. The marked forest bound and conditioning give
+\[
+ |\delta_F|\le4(n-1)q^{-s(F)-1}\sum_{e\in F}t_e.
+\]
+A nonmatching $F$ has a component on at least three vertices and hence $s(F)\ge t(F)+1$. Summing over nonmatchings of each fixed size by \eqref{markcount} gives $O_{n,\Delta,r}(D/q^3)$.
+
+For a matching $F$ of $r$ edges, under unconditioned independent labels the exact difference is
+\begin{equation}\label{prod}
+ q^{-r}\left[1-\prod_{e\in F}(1-t_e/q)\right].
+\end{equation}
+Let $\xi$ be the unconditioned indicator difference. Conditioning changes its mean by
+\[
+\frac{(1-\mathbb P(I))\mathbb E\xi-\mathbb E[\xi\,\mathbf1_{I^c}]}{\mathbb P(I)}.
+\]
+Here $|\mathbb E\xi|\le2(n-1)q^{-r-1}\sum_{e\in F}t_e$. If $\xi\ne0$ and $I$ fails, one full family of equalities holds, some distinguished edge has a marked source label, and a row collision imposes an identity equality of two positions in the same row. Because $F$ is a matching with cross-row edges only, these two positions are in different components of the equality graph; the added row collision increases rank by exactly one. Summing over the two models, all possible marked edges and at most $n\binom{2r}{2}$ row collisions therefore bounds this term by $O_{n,r}(q^{-r-2}\sum_{e\in F}t_e)$. The denominator correction has the same order. By \eqref{markcount} the total conditioning error over matchings of size $r$ is $O(D/q^3)$. The main product expression \eqref{prod} may be extended from matching edge sets to all edge sets of size $r$, since on each nonmatching it is at most $q^{-r-1}\sum_{e\in F}t_e$, and $t(F)\le r-1$. We have thus shown that for each fixed $r\ge1$,
+\begin{equation}\label{mom}
+ \sum_{|F|=r}\delta_F
+ =\sum_{|F|=r}q^{-r}\left[1-\prod_{e\in F}(1-t_e/q)\right]
+ +O_{n,\Delta,r}(D/q^3).
+\end{equation}
+
+\subsection{Marked tail}
+Let $X,Y$ denote numbers of canonical and actual bad edges in a sampled array, $T$ the size of their union, and $W$ the size of their symmetric difference. Define
+\[
+ e_R(z)=\mathbf1_{\{z=0\}}-\sum_{j=0}^R(-1)^j\binom zj
+\]
+for an integer $R\ge1$. For $z\ge1$ it is $(-1)^{R+1}\binom{z-1}{R}$ and $e_R(0)=0$. Thus
+$|e_R(X)-e_R(Y)|\le W\binom{T-1}{R-1}$, with zero interpretation when $T=0$. This counts choices of a distinguished differing edge and $R-1$ other edges in the union. Expand the latter events by choosing canonical or actual equality, at most $2^R$ choices including the distinguished edge's satisfied model, and require the corresponding local mark. The marked probability bound with conditioning applies. For matching sets the number of choices of the other edges after fixing $e$ is at most $M^{R-1}/(R-1)!$. Thus their contribution is at most
+\[
+ \frac D{q^2}\frac{2^{R+1}(n-1)C^{R-1}}{(R-1)!}.
+\]
+For nonmatchings use \eqref{markcount} and their rank bound to get $O_{n,\Delta,R}(D/q^3)$. These bounds control the difference of the two truncation errors.
+
+The alternating sum from the main terms in \eqref{mom}, extended to all orders, is the product difference in (1). Its absolute tail beyond $R$ is at most
+\[
+ \frac D{q^2}\sum_{r>R}\frac{C^{r-1}}{(r-1)!}
+\]
+by $1-\prod_{e\in F}(1-t_e/q)\le\sum_{e\in F}t_e/q$ and the number of sets containing a fixed edge. For fixed $n,\Delta$, choose $R$ sufficiently large that the two factorial tails together are below $\varepsilon/2$. Then choose $q$ large enough that all fixed-order errors and the $O_{n,\Delta,R}(D/q^3)$ tail error together are at most $\varepsilon D/(2q^2)$. This proves (1). The main product difference is at least $D q^{-2}(1-1/q)^{M-1}\ge e^{-2C}D/q^2$ for $q\ge2$ and $M>0$, by telescoping factors and $\log(1-1/q)\ge-2/q$. Choosing $\varepsilon=e^{-2C}/2$ gives strictness for $D>0$. For $D=0$, aligned lists give exactly identical events, and if $M=0$ all assignments are proper. This proves Theorem~\ref{general}.
+
+\section{Orbital unordered packings}
+Let $G$ be a fixed finite nonempty simple graph and $\Gamma\le\mathrm{Aut}(G)$. Define the orbital list-packing count as the number of equivalence classes of proper unordered size-$k$ packings of a $q$-assignment under automorphisms in $\Gamma$ acting on the vertices. Colors keep their names. Equivalently use ordered arrays, with $\Gamma\times S_k$ acting by vertex permutation and permutation of the $k$ colorings. The orbit relation is restricted to list-valid arrays; they need not form an invariant set.
+\begin{theorem}\label{orb}
+For every fixed $G$ and $\Gamma$, for all sufficiently large $q$ and every $1\le k\le q$, the minimum orbital list-packing count over $q$-assignments equals the classical orbital packing count for common lists.
+\end{theorem}
+\begin{proof}
+Write $n=|V(G)|$. Let $S_L$ be the valid ordered arrays and $S^*$ their saturation under $\Gamma\times S_k$. Its orbit count is the required orbital list-packing count. We compare the Burnside sum of fixed counts on $S^*$ with that on the common-list array set $S_0$. Put $D_o=\max_{v,\sigma\in\Gamma}|L(v)\setminus L(\sigma v)|$.
+
+For the identity term, the companion packing theorem \cite{Packing} (also a direct consequence of Theorem~\ref{general}) gives $|S_L|\ge |S_0|$. If $D_o>0$, choose $v,\sigma$ with a list difference of size $D_o$, taking inverse as needed. In the relabeled list assignment $L^\sigma(u)=L(\sigma^{-1}u)$ force the entry in the first column at $v$ to one of those $D_o$ colors outside its old list. Complete the first column greedily, giving at least $D_o(q-n+1)^{n-1}$ choices. Remove that column's colors from the respective lists. The remaining uniform-size $(q-1)$ lists allow at least the classical number of ordered packings of size $k-1$ by Theorem~\ref{general}, for sufficiently large $q$ uniformly in $k$. This number is at least $c_G ((q-1)_{k-1})^n$ with $c_G>0$ independent of $q,k$. To see the latter claim, the unmarked version of the fixed-order argument above gives for the classical packing probability
+\[
+ p_0(Q,K)=(1-m/Q)^K+o_G(1)
+\]
+uniformly $K\le Q$ and $Q\to\infty$: alternatively use the same-slot moment calculation of \cite{Packing} without discrepancy. For completeness, each fixed $r$ moment is $\binom Kr(m/Q)^r+O_{G,r}(1/Q)$ by counting distinct slots and conditioning on row injectivity; collided slots have rank at least number of slots plus one. An ordinary Bonferroni truncation error is at most the next factorial moment, bounded by $m^{R+1}/(R+1)!+O_{G,R}(1/Q)$, so choose fixed $R$ large then $Q$ large. The main probability is at least $e^{-2m}$ for $Q\ge 2m$, where $m=|E(G)|$. Thus the claimed positive constant exists, including $K=0$ whose probability is one. The resulting ordered arrays all belong to $S^*$ but not to $S_L$, due to the forced mismatch. Consequently, for a constant $c'_G>0$,
+\begin{equation}\label{idgain}
+ |S^*|-|S_0|\ge c'_G\frac{D_o}{q}(q)_k^n .
+\end{equation}
+Indeed $(q-1)_{k-1}=(q)_k/q$, and for large $q$ the greedy factor is at least a constant times $q^{n-1}$. If $D_o=0$, \eqref{idgain} still holds.
+
+Consider a pair $(\sigma,\tau)\in\Gamma\times S_k$ with $\sigma\ne{\rm id}$. For a fixed array, the ordered tuple on one representative vertex of a permutation cycle $C$ of $\sigma$ determines those on every vertex of $C$ by column permutation. Traversing the cycle forces $\tau^{|C|}=1$, since the row tuple is injective; if this fails there are no fixed arrays in either model. When it holds, let $c$ be the number of vertex cycles and $j=n-c\ge1$. The representative row for $C$ must have all entries in $I_C=\bigcap_{v\in C} L(v)$. These intersections have total deficit $\sum_C(q-|I_C|)\le jD_o$, by the same union bound across a cycle as in the orbital single-color proof \cite{Orbital}.
+
+A graph edge with both endpoints in one $\sigma$ cycle imposes inequality between two positions of its representative row; if they are identical, no fixed proper array is possible in either model, and otherwise that inequality is automatic by injectivity. All other edges give cross-row inequality constraints on the $c$ representative rows, after applying the prescribed column permutations. This graph of constraints is simple after merging duplicates and has maximum degree bounded by $n\Delta(G)$, since each position in a representative row corresponds to at most $n$ original positions. Enlarge the row intersections to $q$-element lists arbitrarily. Theorem~\ref{general} for $c\le n$ and maximum degree bounded by $n\Delta(G)$ guarantees a fixed-array count at least the corresponding common-list count, uniformly $k\le q$. Restoring the original intersections removes at most
+\[
+ jD_o\,\frac{k}{q}(q)_k^c
+\]
+arrays, by a union bound over removed colors and row positions (a prescribed color at one position leaves $(q)_k/q$ tuples). Since fixed arrays in $S_L$ also lie in $S^*$, this bounds the fixed-count deficit of this pair.
+
+For $\sigma={\rm id}$ and $\tau\ne{\rm id}$ no fixed arrays exist because every row is injective. For $\sigma\ne{\rm id}$ with $j\ge2$, there are at most $k!\le(q)_k$ possible $\tau$, so dividing the summed deficit by the identity gain \eqref{idgain} gives a bound of order $k/(q)_k$ per such $\sigma$ if $D_o>0$. Uniformly $1\le k\le q$, this is $O(1/q)$: for $k=1$ it is $1/q$, and for $k\ge2$ use $(q)_k\ge q(q-1)$ and $k\le q$. For $j=1$ and $\sigma$ with a fixed vertex, the condition $\tau^{|C|}=1$ forces $\tau={\rm id}$, giving the same bound. In the remaining case $\sigma$ has no fixed vertex and $j=1$, so $n=2$ and $\sigma$ is a transposition. Then $\tau^2=1$. The number $I(k)$ of involutions of $k$ positions satisfies
+\[
+ I(k)/k!=[z^k]e^{z+z^2/2}\le e^4/2^k
+\]
+by positive coefficients evaluated at $z=2$. Therefore $kI(k)/(q)_k\le e^4 k/[2^k\binom qk]=O(1/q)$ uniformly: if $k<q$ use $\binom qk\ge q$, and if $k=q$ use boundedness of $q^2/2^q$.
+
+Thus the total of all nonidentity fixed-count deficits, divided by the identity gain if $D_o>0$, tends uniformly to zero as $q\to\infty$, since $\Gamma$ is fixed. For sufficiently large $q$ the Burnside sum over $S^*$ is at least that over $S_0$. If $D_o=0$, all the deficit bounds are zero and the same conclusion holds directly. Common lists attain equality. This proves the theorem. The argument also shows that a minimizing assignment must be $\Gamma$-invariant (and the strict identity comparison in \cite{Packing} gives necessity of constancy within connected components).
+\end{proof}
+\section{Scope}
+All thresholds here are uniform in the number of positions up to $q$ per row, but depend on the fixed row count and degree. The two main results encompass the ordinary list-packing question and the orbital (vertex-unlabeled) single-color comparison as special cases, without relying on priority for the latter (a potentially overlapping 2026 preprint is noted in the companion \cite{Orbital}). We do not claim these broader orbital-packing questions were explicitly posed in those papers. The proofs are independent developments of the marked relative error and orbit-saturation methods. Targeted literature priority for these general formulations remains provisional.
+\begin{thebibliography}{9}
+\bibitem{Packing} B. Stone, Uniform eventual equality of list-packing and classical packing functions, companion manuscript for review, December 2026.
+\bibitem{Orbital} B. Stone, Quadratic palette thresholds for orbital list color functions, companion manuscript for review, December 2026.
+\end{thebibliography}
+\end{document}
