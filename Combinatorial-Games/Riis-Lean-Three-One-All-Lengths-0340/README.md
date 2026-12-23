@@ -7,3 +7,5 @@
 - [Previously published finite census inputs](../Riis-Lean-Finite-Census-Rank-Foundations-0310/README.md) and [infinite low-count theorem](../Riis-Lean-Three-One-Infinite-Tail-0305/README.md).
 
 Pinned Lean 4.19.0 and Mathlib commit as specified in the build notes. Copy the relevant Lean files and prior dependencies into the same Lean workspace before ordered compilation. Concrete lists are kernel-checked and auxiliary generators are not trusted. Standard axioms only; no sorry, admit, or native_decide.
+
+**Companion:** [Actual all-length two-one theorem](../Riis-Lean-Two-One-All-Lengths-0423/README.md) now compiled. These are complete stated common-composition subcases, not full Q2 formalization.

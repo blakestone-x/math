@@ -1,5 +1,7 @@
 # Structural bounds and sharp quotient-family minima for Sun-type coset trades
 
+**Follow-up:** [Global sharp order 288 for the specified 6/3/2/1 trade in all finite groups](../Sun-Global-Exact-Coset-Trade-Minimum-0430/README.md) supersedes the quotient-family restriction for that pattern, not the unrestricted Sun minimality question.
+
 **Internal mathematical review: PASS** | December 23, 2026 | Four complementary papers
 
 This packet studies the block-size pattern used by Stone's prior disjoint-coset counterexamples, and a more general index bound. It does not claim a new first counterexample or an unrestricted minimum.

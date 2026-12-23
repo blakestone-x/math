@@ -1,5 +1,7 @@
 # Discrete mathematics
 
+**[Sharp 288 order in every finite group for the specified coset-trade pattern](Sun-Global-Exact-Coset-Trade-Minimum-0430/README.md).** This strengthens the structural quotient minima and matches Blake’s 49-coset Lean witness. Independent internal theorem audit, not unrestricted minimum over all Sun counterexamples.
+
 - **[Robust circulants: optimal exponential rate with disjoint paths](Robust-Circulants-Disjoint-Paths-0415/README.md)**. Internal mathematical audit; not yet Lean.
 - **[Sun coset structural obstructions and exact quotient-family minima](Sun-Quotient-Structural-Minima-0403-0424/README.md)**. Exact restricted minima, no unrestricted minimum claim.
 

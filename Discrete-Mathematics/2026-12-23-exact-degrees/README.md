@@ -24,3 +24,5 @@ python3 -B circulants/pilot.py | cmp - circulants/pilot.txt
 The Python checks are supplementary. The [table generator](cosets/lean/generate.py) recreates Groups.lean and Blocks.lean from [the witness](cosets/win). The [brief source](brief.py) documents its font and ReportLab requirements.
 
 **Structural follow-up:** [New exact order-288 minimum for the specified 6/3/2/1 pattern in groups admitting S4 quotient](../Sun-Quotient-Structural-Minima-0403-0424/README.md). This matches the 49-coset witness here but does not establish global smallest counterexample. The original Lean-certified witness is unchanged.
+
+**New global exact-pattern theorem:** [Order 288 is sharp over all finite groups for the 6/3/2/1 coset partition](../Sun-Global-Exact-Coset-Trade-Minimum-0430/README.md), as opposed to the earlier S4 quotient restriction. Other coset size patterns remain open; the original 49 witness is unchanged.

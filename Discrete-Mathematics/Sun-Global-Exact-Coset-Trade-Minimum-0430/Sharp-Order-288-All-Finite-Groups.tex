@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The sharp order of Sun-type $6,3,2,1$ coset partitions in finite groups}
+\author{Blake Stone research program\\Internal review draft}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that $288$ is the least order of any finite group partitionable into left cosets of subgroups of order six, one coset of order three, one of order two and a singleton. Attainment is Stone's explicit Lean-certified $49$-coset counterexample to Sun's conjecture, after adjoining the missing singleton. The solvable lower bound uses an elementary classification of small solvable primitive quotients, together with the independently audited companion obstructions for Sylow towers, near-uniform partitions and groups with quotients $S_4$ or $S_3\times A_4$. The nonsolvable lower bound uses small nonabelian simple sections (via Thompson's minimal-simple classification) and modular representations in characteristic two. It excludes all smaller finite groups for this exact block-size pattern, not merely specified product or quotient families; it does not determine the minimum over other index patterns or arbitrary Sun counterexamples.
+\end{abstract}
+
+\section{Statement and previous work}
+The unrestricted Sun conjecture \cite{sun} was disproved by Xiang in December 2026 \cite{xiang}. Stone then gave explicit smaller counterexamples with $73$ cosets in order $432$ and $49$ cosets in order $288$ \cite{stone73,stone49}. In the latter example all pairwise index gcds are $48$. The witness has $47$ cosets of size six, one size three and one size two, with one uncovered point. Adjoining that singleton gives a partition. The group is
+\[
+G_*=(S_4\times_{C_2}S_3)\times C_2^2,
+\]
+where the fiber product consists of pairs of the same sign. It is solvable, as a subgroup of a direct product of solvable groups, times an abelian group.
+
+We consider precisely this \emph{trade pattern}: a partition of a finite group into an arbitrary number of left cosets of order-six subgroups, exactly one left coset of an order-three subgroup, exactly one left coset of an order-two subgroup and exactly one singleton.
+\begin{theorem}\label{thm:main}
+The least possible order of a finite group admitting the trade pattern is $288$.
+\end{theorem}
+For a group of order $6d$ with this pattern, there are $d-1$ ordinary size-six cosets. Discarding the singleton leaves $d+1$ disjoint cosets, with indices $d$ (repeated $d-1$ times), $2d$ and $3d$, all pairwise gcds equal to $d$. The theorem therefore concerns exactly the pattern used by the two Stone witnesses, and must not be read as saying every solvable-group counterexample requires order $288$.
+
+\section{Companion results used}
+We use the following precise consequences of earlier companion papers. Each has an independently internally audited proof with exact scope.
+\begin{itemize}
+\item \textbf{Sylow tower bound} \cite{tower}: a finite group admitting a subnormal chain with nontrivial successive factor orders powers of distinct primes satisfies $k\le \operatorname{lcm}_{i<j}\gcd(n_i,n_j)$ for any $k\ge2$ disjoint left cosets of subgroup indices $n_i$. Thus a Sylow-tower group cannot admit the trade pattern.
+\item \textbf{Sylow obstruction} \cite{sylow}: if a finite solvable group has a Sylow $p$-subgroup with a unique order-$p$ subgroup, it cannot have a partition into $p$-divisible coset sizes, one $p$-coprime coset size $t\ge2$, and a singleton. In our pattern, for $p=2$ the exceptional size is three; for $p=3$ it is two. Consequently both Sylow $2$ and Sylow $3$ must contain at least two distinct subgroups of their respective prime orders. In particular the group order is divisible by $36$.
+\item \textbf{Quotient obstructions} \cite{quot432,quot288}: if a finite group admitting the trade pattern surjects onto $S_3\times A_4$, its order is at least $432$; if it surjects onto $S_4$, its order is at least $288$. These include arbitrary nonsplit extensions and are sharp in the respective classes. The latter proof uses the complete finite four-layer profile certificate in addition to modular representations and group theory.
+\end{itemize}
+We prove the new structural reduction that makes these consequences sufficient for every solvable group of smaller order.
+
+\section{Solvable primitive quotients and lifting normal Sylows}
+For a maximal subgroup $M<G$, let $\operatorname{core}_G(M)$ be its largest normal subgroup contained in it. We call $G/\operatorname{core}_G(M)$ a primitive quotient. A finite nontrivial solvable primitive quotient has the form
+\[
+V\rtimes K,\qquad V\cong\mathbb F_p^d,
+\]
+where $K$ acts faithfully and irreducibly on $V$. Here is a direct proof. Let $L$ be solvable and have core-free maximal subgroup $K$. Choose a minimal nonidentity normal subgroup $V$, elementary abelian of some prime exponent by solvability. It cannot lie inside $K$, by core-freeness, so $L=VK$. The intersection $V\cap K$ is normalized by $K$ and by the abelian group $V$, hence normal in $L$; it is trivial by minimality (or core-freeness). Thus $L=V\rtimes K$. Every $K$-invariant subgroup of $V$ is normal in $L$, so the action is irreducible. Its kernel in $K$ is the centralizer of $V$ in $K$, which is normalized by $K$ and commutes with $V$, hence normal in $L$. Core-freeness makes that kernel trivial.
+
+Write $\Phi(G)$ for the Frattini subgroup, the intersection of all maximal subgroups. It equals the intersection of their normal cores: $\Phi(G)$ is characteristic and is contained in every maximal subgroup, hence in every core, and the reverse containment follows because each core lies in its respective maximal subgroup. Consequently $G/\Phi(G)$ embeds as a subdirect product of all of its primitive quotients (equivalently those of $G$). If every primitive quotient has a normal Sylow $p$-subgroup, allowing a trivial Sylow subgroup when its order is prime to $p$, then their direct product has a normal Sylow $p$-subgroup. Every subgroup of that direct product has a normal Sylow $p$-subgroup too: its intersection with the normal Sylow subgroup is normal and contains every one of its $p$-subgroups. It follows that $G/\Phi(G)$ has a normal Sylow $p$-subgroup.
+
+Normality of a Sylow subgroup lifts through $\Phi(G)$. Indeed, let $P$ be a Sylow $p$-subgroup of $G$. If $P\Phi(G)/\Phi(G)$ is normal in $G/\Phi(G)$, then $N=P\Phi(G)$ is normal in $G$. The Frattini argument applied to the Sylow $p$-subgroup $P$ of $N$ gives $G=N N_G(P)=\Phi(G)N_G(P)$. A proper normalizer would be contained in a maximal subgroup, which also contains $\Phi(G)$, contradiction. Thus $P\trianglelefteq G$.
+
+\section{Small primitive quotients with just the primes two and three}
+We need the following classification within the size range of interest.
+
+\begin{lemma}\label{lem:primitive}
+Let $L=V\rtimes K$ be a nontrivial solvable primitive group with $|L|<288$ and all prime divisors in $\{2,3\}$. Then one of the following holds:
+\begin{enumerate}
+\item $L$ is $C_2$, $C_3$, $A_4$ or $S_4$;
+\item $V\cong \mathbb F_3^d$ and $K$ is a nontrivial $2$-group; in particular $L$ has normal Sylow $3$-subgroup. For $d=1$ this is $S_3$; for $d\ge2$ its order is at least $36$;
+\item $V\cong\mathbb F_3^2$, $K=\operatorname{SL}_2(\mathbb F_3)$ in its faithful natural action, and $|L|=216$. Its Sylow $2$-subgroups are quaternion of order eight.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First note that if a finite group acts faithfully irreducibly in characteristic $p$, it has no nontrivial normal $p$-subgroup. Such a $p$-subgroup acting on a nonzero finite vector space fixes a nonzero vector (orbit-counting modulo $p$ on the set of vectors, including zero). The fixed space is invariant under the whole group by normality, and irreducibility and faithfulness yield the claim. We use this observation for $K$.
+
+\emph{Case $V=\mathbb F_2^d$.}
+If $d=1$, the linear group is trivial and $L=C_2$. If $d=2$, $K\le\operatorname{GL}_2(\mathbb F_2)\cong S_3$, and irreducibility forces a subgroup containing a three-cycle: otherwise $K$ is a $2$-group, unable to act faithfully irreducibly in dimension two. Thus $K=C_3$ or $S_3$, giving the affine groups $A_4$ or $S_4$ respectively.
+
+For $d=3$, $|K|$ divides $|\operatorname{GL}_3(\mathbb F_2)|=168$ and has only primes two and three, so $|K|\mid24$. If $K$ is nontrivial, solvability and absence of a nontrivial normal two-subgroup force a minimal normal subgroup of order three (there is at most one factor three in its order). Its generator $t$ has a nonzero fixed space: the polynomial $X^3-1$ over $\mathbb F_2$ has the linear factor $X-1$ and the irreducible quadratic $X^2+X+1$ with no repeated factors; odd dimension requires a linear component. The fixed space is invariant under $K$ because $\langle t\rangle$ is normal. This contradicts faithful irreducibility. A trivial $K$ is also impossible in dimension three.
+
+If $d\ge4$, then $|K|<18$ and only primes two and three divide it. The only non-two-group possibilities are orders $3,6,9,12$. For order twelve, if the Sylow three count is four, its eight nonidentity order-three elements leave just four elements including identity; all Sylow two subgroups of order four are contained in those four, hence a unique normal Sylow two subgroup, impossible. Otherwise the Sylow three subgroup $T$ is normal of order three. Its centralizer is normal of index at most two and has order six or twelve. Since it contains $T$ centrally, it is the direct product of $T$ and any Sylow two subgroup in it, by their coprime orders and centrality. That two-subgroup is its unique Sylow two subgroup and hence is a nontrivial normal two-subgroup of $K$, again impossible. For order nine, $K$ is abelian. A faithful irreducible representation of an abelian group over a finite field realizes the group as a subgroup of the multiplicative group of a finite extension field: the commutative algebra generated by the matrices is a field because irreducibility makes every nonzero element invertible on the module, and the irreducible module is one-dimensional over that field. Thus $K$ is cyclic of order nine. Its faithful irreducible degree over $\mathbb F_2$ is the multiplicative order of $2$ modulo $9$, namely six. But then $|V||K|=64\cdot9>288$. In orders three and six, the only possibilities without a nontrivial normal two-subgroup are $C_3$ and $S_3$. For $C_3$ irreducible nontrivial degree is two. For $S_3$, its normal three-cycle subgroup has zero fixed space by faithful irreducibility, so its generator $t$ satisfies $I+t+t^2=0$. Choose an involution $w$ and a nonzero vector $v$ fixed by it (in characteristic two any involution has such a vector). Then the two-dimensional span of $v,tv$ is invariant under $t$ and $w$, since $wtw^{-1}=t^{-1}$ and $t^2v=v+tv$. The two vectors are independent because $t$ has no fixed vector. Irreducibility gives degree two, contradiction to $d\ge4$. This proves the two-characteristic classification.
+
+\emph{Case $V=\mathbb F_3^d$.}
+If $d=1$, the linear group has order two, giving $C_3$ or $S_3$. For $d=2$, $|K|<32$ divides $|\operatorname{GL}_2(\mathbb F_3)|=48$. Those orders divisible by three are $3,6,12,24$. The first two have a nontrivial normal three-subgroup, impossible. In order twelve, again absence of a normal three-subgroup forces four Sylow three subgroups and hence a unique normal Sylow two subgroup $P$ of order four. If $P$ is cyclic, its automorphism group has order two and any order-three subgroup centralizes it. If $P$ is Klein four, its commuting involutions can be simultaneously diagonalized over $\mathbb F_3$; by faithfulness the four sign diagonal matrices are precisely their images, including the central matrix $-I$. Conjugation by an order-three subgroup fixes $-I$, thus acts trivially on $P$ (the only nontrivial order-three permutation of its nonidentity elements cycles all three). In either case $P$ and a Sylow three subgroup centralize each other and their orders multiply to twelve, so the latter is normal, contradiction.
+
+For order twenty-four, $K$ is an index-two subgroup of $\operatorname{GL}_2(\mathbb F_3)$, necessarily $\operatorname{SL}_2(\mathbb F_3)$. To see uniqueness, elementary upper and lower transvections generate $\operatorname{SL}_2(\mathbb F_3)$, and each of these generators is a commutator in $\operatorname{GL}_2(\mathbb F_3)$: conjugating by the diagonal matrix $\operatorname{diag}(-1,1)$ takes a transvection of parameter $a$ to one of parameter $-a$, and their commutator has parameter $-2a=a$. The determinant kills every commutator, so the derived subgroup is exactly $\operatorname{SL}_2(\mathbb F_3)$. Every index-two subgroup contains it and coincides with it. Its Sylow two subgroup is quaternion of order eight: for example the matrices
+\[
+i=\begin{pmatrix}0&1\\2&0\end{pmatrix},\qquad
+j=\begin{pmatrix}1&1\\1&2\end{pmatrix}
+\]
+have determinant one, square $-I$ and anticommute, generating the eight distinct quaternion matrices. This gives case 3. All remaining orders of $K$ are powers of two and give case 2 (the trivial group cannot be irreducible in dimension two).
+
+If $d\ge3$, then $|K|<288/27<11$. Any order divisible by three in this range and supported on two and three is $3,6,9$, each having a nontrivial normal three-subgroup, impossible. Thus $K$ is a two-group and we are again in case 2. Finally for a nontrivial $K$ of order two its matrices over $\mathbb F_3$ are diagonalizable with eigenvalues $\pm1$, so an irreducible action has degree one. Consequently when $d\ge2$ in case 2 one needs $|K|\ge4$ and $|L|=3^d|K|\ge36$. This completes the proof.
+\end{proof}
+
+\section{Elimination of all smaller solvable groups}
+Suppose for contradiction that a finite solvable $G$ of order less than $288$ admits the trade pattern. By the companion Sylow obstruction, $36$ divides $|G|$. The only possibilities are
+\[
+36,\quad72,\quad108,\quad144,\quad180,\quad216,\quad252.
+\]
+
+First consider orders supported on the primes two and three. Every primitive quotient has smaller or equal order and thus satisfies Lemma \ref{lem:primitive}. If $S_4$ occurs as a primitive quotient, the companion quotient obstruction excludes the trade pattern in $G$. The order-$216$ primitive case also cannot occur: if such a group is a quotient of $G$, the inequality $|G|<288$ forces $|G|=216$ and an isomorphism with it. Its Sylow two subgroup is quaternion of order eight, with a unique involution, so the companion Sylow obstruction excludes the pattern.
+
+Suppose now that among the remaining primitive quotients there is both $A_4$ and a group $B=\mathbb F_3^d\rtimes K$ of case 2 with $K$ nontrivial. These two groups have no nontrivial common quotient. Indeed every nontrivial quotient of $A_4$ surjects onto $C_3$, since its proper nontrivial normal subgroup is the Klein four group. But $B$ has no quotient $C_3$: the subgroup $[V,K]$ generated by commutators is a nonzero invariant subspace of $V$ by the nontrivial action, so equals $V$ by irreducibility. Thus any map to the abelian $C_3$ kills $V$ and also kills the $2$-group $K$, so is trivial. It follows by the elementary subdirect-product form of Goursat's lemma that joint maps from $G$ onto $A_4$ and $B$ give a surjection onto $A_4\times B$. (A proper subdirect product would identify nontrivial common quotients of the two factors.) The product order is at most $|G|<288$, so $|B|<24$. Lemma \ref{lem:primitive} implies $B=S_3$ because in degree at least two its order is at least $36$. But then $G$ surjects onto $A_4\times S_3$, excluded by the other companion quotient obstruction.
+
+Thus we cannot have both types. If $A_4$ occurs but no such $B$ occurs, every primitive quotient has normal Sylow two subgroup, including the cyclic possibilities where this subgroup may be trivial. If no $A_4$ occurs, all remaining primitive quotients have normal Sylow three subgroup. In either case the Frattini lifting argument gives a normal Sylow subgroup in $G$. A two-prime group with a normal Sylow subgroup admits a Sylow tower (use the quotient by it and then the subgroup itself), so the chain bound excludes the trade pattern.
+
+It remains to handle $|G|=180$ or $252$, each of the form $36r$ with $r=5$ or $7$. For every primitive quotient $V\rtimes K$ of such a group, if $V=\mathbb F_p^d$ with $p=2$ or $3$, then $d\le2$, and the small linear groups $\operatorname{GL}_1(\mathbb F_p)$ and $\operatorname{GL}_2(\mathbb F_p)$ have orders dividing $48$ (or $6$ in the two-characteristic case), coprime to $r$. Thus that quotient has order prime to $r$. If instead $p=r$, then $d=1$ since $r$ occurs only once in $|G|$, and the quotient has normal Sylow $r$-subgroup $V$ (its complement embeds in $\mathbb F_r^\times$). Therefore every primitive quotient has normal Sylow $r$-subgroup, and the lifting argument gives $R\trianglelefteq G$ for a Sylow $r$-subgroup $R$. The quotient $G/R$ has order $36$ and is solvable. It has a normal Sylow two or three subgroup: the preceding primitive classification argument for two-prime groups applies structurally at order $36$ without using a trade pattern, since the $S_4$ and $A_4\times S_3$ quotient possibilities cannot divide $36$, nor can the order-$216$ exception. Hence $G/R$ has a Sylow tower. Pull it back to $G$, then append the final step from the $r$-group $R$ to identity, giving a Sylow tower in $G$. The chain bound again contradicts the trade pattern.
+
+We have excluded every smaller solvable order.
+
+\section{Nonsolvable groups}
+We now exclude every nonsolvable group of order less than $288$.
+
+\subsection{Possible nonabelian simple sections}
+The only nonabelian finite simple groups of order less than $288$ are $A_5$ (order $60$) and $\operatorname{PSL}_2(7)\cong\operatorname{GL}_3(\mathbb F_2)$ (order $168$). We can obtain the small-order fact from Thompson's classification of minimal simple groups \cite{thompson}, without invoking the full classification of finite simple groups. Indeed, the minimal-simple list is $\operatorname{PSL}_2(2^p)$ for prime $p$, $\operatorname{PSL}_2(3^p)$ for odd prime $p$, $\operatorname{PSL}_2(p)$ for prime $p>3$ with $p^2+1\equiv0\pmod5$, $\operatorname{Sz}(2^p)$ for odd prime $p$, and $\operatorname{PSL}_3(3)$. Its only members below $288$ have the two orders just stated, by their usual order formulas.
+
+To see that the same conclusion applies to all simple groups below this order, take a minimal-order nonsolvable subgroup $J$ of such a group $S$. A quotient of $J$ by a maximal proper normal subgroup is a nonabelian minimal simple group: the kernel is solvable as a proper subgroup, the quotient must be nonsolvable, and proper subgroups of the quotient have solvable preimages. Hence $|J|\ge60$. If $J$ is proper in $S$, its index is less than five, so the nontrivial coset action of the simple group $S$ embeds it into a symmetric group of order at most $24$, a contradiction. Thus $J=S$, itself minimal simple, and the claim follows.
+
+A nonsolvable finite group $G$ has a nonabelian simple composition factor; equivalently it has a normal chief section $N/K$ that is a direct product of isomorphic nonabelian simple groups. Under our order bound this factor is either $A_5$ or $\operatorname{PSL}_2(7)$, and only one copy can occur because $60^2>288$. If the latter occurs then $|G|=168$ and $G\cong\operatorname{PSL}_2(7)$. Otherwise $N/K\cong A_5$ with $60\mid |G|$; the possible group orders below $288$ are $60,120,180,240$.
+
+\subsection{A characteristic-two matrix-sum obstruction}
+For a representation $\rho:G\to\operatorname{GL}(W)$ over a field of characteristic two, write $\Sigma(X)=\sum_{x\in X}\rho(x)$ for any finite subset $X$. Left translating a coset multiplies its matrix sum by an invertible matrix, preserving rank or zero. Normalize the singleton to identity. Whenever the group sum and all ordinary size-six coset sums vanish, a trade partition implies
+\begin{equation}\label{eq:matrix}
+\Sigma(C_2)+\Sigma(C_3)+I_W=0
+\end{equation}
+for its exceptional pair and triple. A pair coset $b\{1,v\}$ has matrix sum $\rho(b)(I+\rho(v))$ where $(I+\rho(v))^2=0$; thus its rank is at most $\lfloor\dim(W)/2\rfloor$. For every subgroup $U$ of order six, its unique order-three subgroup $T$ is normal and an involution $u\in U$ gives $U=T\sqcup uT$, so
+\[
+\Sigma(U)=(I+\rho(u))\Sigma(T).
+\]
+We will use these identities repeatedly.
+
+\subsection{The orders $60,120,240$}
+Here $N/K\cong A_5$ with $K$ and $G/N$ two-groups. Use the standard identification $A_5\cong\operatorname{SL}_2(\mathbb F_4)$ and its faithful natural representation on $\mathbb F_4^2$. Every nontrivial element of order three has eigenvalues $\omega,\omega^2$ for a primitive cube root $\omega\in\mathbb F_4$: its matrix is diagonalizable because three is coprime to the characteristic, and determinant one rules out one trivial eigenvalue unless both are trivial. Hence its order-three norm $I+B+B^2$ is zero.
+
+Pull back this representation to $N$ through $N/K$, then induce it from the normal subgroup $N$ to $G$. Its dimension is $2[G:N]$. The restriction of the induced representation to $N$ is a direct sum of conjugates of the original representation, as follows directly using coset representatives for the induced module. Every order-three element of $G$ lies in $N$ since $G/N$ is a two-group, and remains nonidentity in $N/K$ since $K$ is a two-group. This holds for every conjugate. Therefore all order-three subgroup matrix norms in the induced representation are zero. The group sum is zero by partitioning into cosets of an order-three subgroup, and every ordinary size-six matrix sum and exceptional triple sum are zero. Equation \eqref{eq:matrix} would force the pair sum to have full rank, impossible by its square-zero rank bound.
+
+\subsection{The group of order $168$}
+Use the natural three-dimensional representation of $G=\operatorname{GL}_3(\mathbb F_2)\cong\operatorname{PSL}_2(7)$. Every order-three element $t$ has a one-dimensional fixed space: the polynomial $X^3-1$ has its linear factor and irreducible quadratic factor over $\mathbb F_2$, and nontriviality in dimension three forces one of each. Its norm $I+\rho(t)+\rho(t)^2$ has image in the fixed line and acts as the identity there (three equals one), hence rank one. For an order-six subgroup $U$, the involution $u$ normalizing $T=\langle t\rangle$ preserves that fixed line, on which it must act as the identity, since a one-dimensional space over $\mathbb F_2$ has only the trivial invertible scalar. Thus $(I+\rho(u))\Sigma(T)=0$ and all ordinary matrix sums vanish. The group sum is also zero: its image consists of vectors invariant under every invertible matrix, and no such nonzero vector exists in the natural representation. The exceptional triple has rank one and the pair rank at most one. Their sum cannot equal $-I_W$ of rank three in \eqref{eq:matrix}.
+
+\subsection{Order $180$: the group structure}
+Here a normal section $N/K\cong A_5$ has $|K|\,[G:N]=3$. If $K=1$, then $N\cong A_5$ is normal of index three. The standard automorphism group $\operatorname{Aut}(A_5)\cong S_5$ has inner subgroup $A_5$ of index two. The image of conjugation by $G$ contains this inner subgroup, and its quotient over it has order dividing both two and three, hence is trivial. The conjugation map therefore has image the inner automorphisms, so every element of $G$ can be multiplied by an element of $N$ to centralize $N$. As $N$ is centerless, $G=N\times C_G(N)\cong A_5\times C_3$.
+
+If $[G:N]=1$, write $Z=K$ of order three. The conjugation action on $Z$ factors through $G/Z\cong A_5$ since $Z$ is abelian; the target has order two, hence the action is trivial and $Z$ is central. Let $P$ be the preimage of an order-three subgroup of $A_5$. It has order nine and is a Sylow three subgroup of $G$. It is abelian. The quotient order-three subgroup of $A_5$ has an inverting involution in its normalizer (one can take a double transposition inverting a given three-cycle). Any lift of that involution normalizes $P$ and induces inversion on $P/Z$, while fixing $Z$ pointwise. If $P$ were cyclic of order nine this would be impossible: an automorphism fixing its unique subgroup $Z$ of order three acts on a generator by exponent congruent to $1$ modulo three, hence acts trivially on $P/Z$. Thus $P\cong C_3^2$.
+
+For completeness, use the elementary transfer homomorphism $\mathcal V:G\to P$ since $P$ is abelian. With right coset representatives for $P$ in $G$, write each representative multiplied on the right by $g$ as an element of $P$ times another representative. The product of these elements of $P$ is the transfer; it is a homomorphism by the corresponding permutation of the representatives and commutativity of $P$. For $z\in Z$ central each representative multiplied by $z$ equals $z$ times itself, so
+\[
+\mathcal V(z)=z^{[G:P]}=z^{20}=z^2.
+\]
+Choose a retraction $P\to Z$ (a projection onto the one-dimensional subgroup in $C_3^2$) and compose it with transfer and inversion on $Z$. The resulting homomorphism $G\to Z$ is identity on $Z$. Its kernel is a complement and $Z$ is central, hence $G\cong A_5\times C_3$ here too.
+
+\subsection{Order $180$: representation}
+Write $G=A_5\times C_3$. Over $\mathbb F_4$ use the natural two-dimensional representation of $A_5\cong\operatorname{SL}_2(\mathbb F_4)$, multiplied by the scalar character $C_3\to\mathbb F_4^\times$ that sends a generator to $\omega$. For any ordinary order-six subgroup $U$, let $T=\langle t\rangle$ denote its order-three subgroup and $u$ an involution normalizing it. If $t$ has trivial $A_5$ projection, its other projection is a generator, so its scalar norm $I+\rho(t)+\rho(t)^2$ is zero. Otherwise $t$ projects to a three-cycle in $A_5$. The involution $u$ has nontrivial $A_5$ projection (the other factor has odd order). It must invert $t$ rather than commute: commuting would yield commuting elements of orders two and three in $A_5$, whose product would have order six, impossible by cycle types on five letters. The inversion relation projects to the abelian $C_3$ factor, forcing the $C_3$ projection of $t$ to equal its inverse, hence to be trivial. Therefore its matrix norm is again zero, by the natural representation property from the order-$60,120,240$ cases. All ordinary matrix sums vanish. The group sum vanishes because the scalar character sums to zero on the direct factor $C_3$.
+
+Consider the quotient onto $C_3$, whose three fibers have size $60$, even. Every ordinary size-six coset contributes even cardinality to each fiber (either six in one or two in each), and so does the exceptional pair (both in one fiber). The exceptional triple cannot project bijectively onto the quotient: it would give one point in each of the three fibers and the singleton could cancel parity in only one. Its subgroup thus has trivial $C_3$ image and nontrivial order-three projection to $A_5$. Its matrix norm and coset sum vanish by the natural representation. Equation \eqref{eq:matrix} is again impossible because the pair rank is at most one while the identity has rank two.
+
+These arguments exclude all smaller nonsolvable groups. Together with the solvable proof and Stone's actual order-$288$ partition, Theorem \ref{thm:main} follows.
+
+\section{Scope and dependencies}
+This structural proof uses only elementary primitive quotient theory, elementary small linear groups, and the independently audited companion theorems stated above; it invokes no finite-group database or exhaustive enumeration of isomorphism classes. The companion $S_4$ quotient obstruction includes a reproducible small exact profile checker, whose correctness and exhaustion are separately proved. The new solvable contribution is that all smaller solvable groups reduce to these exact obstructions. The nonsolvable section adds a classification-based reduction and elementary modular-representation cancellations, with explicit transfer argument for the central three-extension. The original 49-coset construction \cite{stone49}, not this lower-bound paper, provides the formally verified explicit witness. The resulting exact minimum covers every finite group for the stated block-size configuration only. Other index patterns, the least possible number of disjoint cosets refuting Sun's conjecture, and the integer version remain open here.
+\begin{thebibliography}{9}
+\bibitem{sun} Z.-W. Sun, \emph{Finite covers of groups by cosets or subgroups}, Conjecture 1.2, \url{https://arxiv.org/abs/math/0501451}.
+\bibitem{xiang} K. Xiang, counterexample to Sun's disjoint-coset conjecture, December 4, 2026, \url{https://doi.org/10.5281/zenodo.24818450}.
+\bibitem{stone73} B. Stone, \emph{A counterexample to Sun's conjecture with 73 disjoint cosets}, December 23, 2026, \url{https://github.com/blakestone-x/math/blob/main/Discrete-Mathematics/2026-12-23-frontiers/cosets/paper.md}.
+\bibitem{stone49} B. Stone, \emph{A packing of 49 left cosets}, December 23, 2026, pinned commit 27e93463b8a36ceebe4816ce9a4e21e3015b98ff, \url{https://github.com/blakestone-x/math/tree/27e93463b8a36ceebe4816ce9a4e21e3015b98ff/Discrete-Mathematics/2026-12-23-exact-degrees/cosets}.
+\bibitem{tower} B. Stone research program, \emph{Disjoint cosets: a subnormal-chain bound and the pairwise-GCD least common multiple in Sylow-tower groups}, companion paper, December 23, 2026.
+\bibitem{sylow} B. Stone research program, \emph{A Sylow obstruction to nearly uniform coset partitions}, companion paper, December 23, 2026.
+\bibitem{quot432} B. Stone research program, \emph{The sharp order of Sun-type coset trades in groups with quotient $S_3\times A_4$}, companion paper, December 23, 2026.
+\bibitem{quot288} B. Stone research program, \emph{Sharp order $288$ for Sun-type coset trades in groups with quotient $S_4$}, companion paper, December 23, 2026.
+\bibitem{thompson} J. G. Thompson, \emph{Nonsolvable finite groups all of whose local subgroups are solvable, I}, Bulletin of the American Mathematical Society 74 (1968), 383--437, Corollary 1 (classification of minimal simple groups).
+\end{thebibliography}
+\end{document}

@@ -46,6 +46,9 @@ Original conjectures, exact scope, all proof PDFs, independent internal audits, 
 
 ## New major named results
 
+- **[Sun exact coset-trade global minimum](Discrete-Mathematics/Sun-Global-Exact-Coset-Trade-Minimum-0430/README.md)**: no group of order <288 admits the exact ordinary size-six plus one each size 3,2,1 partition. Blake's Lean-certified 49-coset witness attains equality. This is global for the exact block pattern, not unrestricted Sun counterexample minimality.
+- **[Riis Lean: full two-one all-length exclusion](Combinatorial-Games/Riis-Lean-Two-One-All-Lengths-0423/README.md)**: actual theorem at p=1/16 compiled with only standard axioms for every equal word length, under exactly two ones in each word. Complements [three-one formalization](Combinatorial-Games/Riis-Lean-Three-One-All-Lengths-0340/README.md); full Q2 higher-count formal coverage remains incomplete.
+
 - **[Janson complete-condensation subsequence for every noncritical tree weight sequence](Probability/Janson-Universal-Complete-Condensation-Subsequence-0414/README.md)**: solves exact simply generated tree regimes of 19.40–19.41, normalized largest degree converges to 1−ν and second largest to zero along some admissible subsequence; not arbitrary preassigned allocation totals.
 
 - **[Robust undirected circulants: disjoint short paths and exact exponential rate](Discrete-Mathematics/Robust-Circulants-Disjoint-Paths-0415/README.md)**: With λ internally vertex-disjoint paths and generator-pair deletion resilience, exact normalized cyclic rate e^(1−β) when log λ/k→β; fixed-k and unrestricted noncyclic optima not claimed.
