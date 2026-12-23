@@ -1,0 +1,12 @@
+# Independent cold audit: PASS (December 23, 2026)
+
+Exact reviewed manuscript: Levin-Peres-2004-Asymmetric-Scenery-Reconstruction-Conjecture-1-Disproof-0333.tex, 14,337 bytes.
+
+Primary arXiv math/0304311v2 p.24 Section 5 Conjecture 1 explicitly replaces symmetry by mean-zero nonsymmetric finite-variance increments and proposes recovery up to shift alone. Theorem 2.3 p.4 uses return-period gcd=1 and finite nonreference support; positive q at every integer satisfies all these conditions, fixed known law and S0=0 are stronger than needed. Coin observations conditionally independent as in Definition 2.2.
+
+Mathematical checks: four distinct nonzero centers a,b,-a,-b exist outside finitely many choices including d=2; choose disjoint small arcs away from central support and a nonempty gap. H imaginary odd and nonzero, satisfies Hermitian symmetry; Fourier coefficients real and odd, rapid decay by integration by parts. Even powers even and odd powers cancel at dℓ due phase e^{-idℓω}=1; disjoint support eliminates mixed terms. Central smooth f*f has nonnegative coefficients, A0>0, real even; positive rapidly decreasing B_j dominates |Hhat_j| and has positive sum. Product gB/C Fourier convolution nonnegative and at least A0 B_j/C, yielding strictly positive q after perturbation, absolute Fourier convergence, sum1 and all moments. Derivatives at zero force every odd moment zero despite asymmetry H≠0. Characteristic function vanishes on a nonempty arc, hence cannot be analytic if any positive exponential moment; no exponential-tail result claimed.
+
+Exact convolution equalities imply equality of every mixed coin-product moment via Markov transition factorization, including t1=0, and finite-dimensional probabilities by the sign-product expansion. Distinct biases at 0 and ±d preclude translation. Thus same observation law cannot reconstruct both distinct translation classes. Laurent constant coefficient rank obstruction correct after index reversal, not used to claim actual impossibility. Targeted independent primary literature searches by paper title, author and asymmetric-reconstruction terminology found no prior matching result; source status remains provisional. No mathematical gap identified. Full stated finite-variance conjecture is disproved, not special exponential-tail version or classification up to reflection.
+Editorial author disclosure and verification status or typesetting only; mathematical content unchanged after audit.
+
+Verification status line accurately refreshed after PASS; mathematics unchanged.

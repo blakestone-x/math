@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The optimal range for two-clique Diplomacy: an answer to the equality question of Ash et al.}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Ash, Ash, McMurry, Schwenk and Tenner proved in 2016 that the
+optimal adjacency-count range for two-clique Diplomacy on
+$K_{8t-1}\sqcup K_{64t^2-32t+4}$ is at least four, and asked
+whether equality always holds. We answer this question affirmatively
+for every positive integer $t$. More generally, for every integer
+$q\ge2$, the optimal range for $K_{q+1}\sqcup K_{q^2}$ is zero
+if a projective plane of order $q$ exists and four otherwise.
+The upper bound four follows by constructing square regular bipartite
+incidence graphs with codegree at most two. We extract a regular
+factor from a prescribed-order subgraph of the classical F\"uredi
+construction using its spectrum and the max-flow cut condition.
+A prime-gap bound deals with all sufficiently large orders, and
+the remaining finite orders follow from the same factor criterion,
+a compressed Singer difference set, and eight explicit cyclic
+certificates. In particular, the result holds irrespective of
+whether either $q$ or $q+1$ is a prime power.
+\end{abstract}
+\section{Schedules and range}
+Let $q\ge2$, $v=q^2+q+1$ and $k=q+1$. The graph consists of
+two cliques of orders $k$ and $v-k=q^2$. A schedule is a Latin
+square of order $v$, with each row assigning all players to the
+positions of this graph. The choice and ordering of positions within
+each clique is immaterial for counting adjacency. Write $m_{ab}$ for
+the number of rows in which distinct players $a,b$ are both assigned
+to the small clique, and $A_{ab}$ for their total adjacency count
+in either clique. Every player is assigned to the small clique
+exactly $k$ times. Consequently
+\begin{equation}\label{eq:range}
+ A_{ab}=v-2k+2m_{ab},\qquad
+ \Delta:=\max_{a\ne b} A_{ab}-\min_{a\ne b} A_{ab}
+ =2(\max m_{ab}-\min m_{ab}).
+\end{equation}
+Counting ordered pairs in the small clique across all rows gives
+the mean of $m_{ab}$ as $k(k-1)/(v-1)=1$.
+The objective $\Delta$ is the range, not the sum of deviations.
+In particular, a nonconstant collection of integer $m_{ab}$ has
+both a count below one and a count above one, so $\Delta\ge4$.
+Theorem 5.1 of \cite{D} excludes the constant case
+when $q=8t-2$ by the Bruck--Ryser obstruction for projective planes;
+Section 6 asks whether its lower bound four is attained throughout
+this family.
+
+\begin{lemma}\label{lem:design}
+There is a schedule with $\Delta=0$ if and only if there is a
+projective plane of order $q$.
+\end{lemma}
+\begin{proof}
+If $\Delta=0$, then $m_{ab}=1$ for all pairs. Regard the $v$ small-clique
+player sets as blocks, each of size $k$. Every point belongs to $k$
+blocks, every two points to exactly one block. No repeated block is
+possible since $k\ge3$. The incidence matrix $M$ has $MM^{\mathsf T}
+=qI+J$ when rows index points. Its equal row and column sums $k$ imply
+$M^{-1}J M=J$; multiplying by $M^{-1}$ and $M$ shows
+$M^{\mathsf T}M=qI+J$. Hence every two blocks meet exactly once. The
+parameters are those of a projective plane of order $q$, with the
+nondegeneracy axiom automatic for $q\ge2$.
+
+Conversely, take the incidence graph of points versus lines of such a
+plane. It is a $k$-regular bipartite graph on two sets of $v$ vertices.
+By Hall's theorem it decomposes into $k$ perfect matchings; its bipartite
+complement decomposes into $v-k$ perfect matchings by the same argument.
+Index rows by lines and use each matching as a distinct position
+column (first the incidence matchings, then the complementary ones).
+The resulting square has every player once in each row and column;
+the first $k$ columns give the lines. Thus $m_{ab}=1$.
+A simultaneous relabeling of the players makes the first row
+$1,\ldots,v$, and then reordering rows makes the first column
+$1,\ldots,v$, without changing any pair counts. This gives the
+reduced Latin-square convention in \cite{D}.
+\end{proof}
+
+\section{A compressed difference set}
+\begin{lemma}\label{lem:singer}
+For every prime power $p\ge3$, put
+$N=p^2+p+1$ and $v=p^2-p+1$. There is a subset $B\subseteq\mathbb Z_v$
+of size $p$ such that every nonzero residue occurs as an ordered
+difference $b-b'$ with $b,b'\in B$ at most twice.
+\end{lemma}
+\begin{proof}
+Singer's perfect difference set theorem \cite{Singer} gives
+$D\subseteq\mathbb Z_N$ of size $p+1$ in which every nonzero
+residue is an ordered difference of distinct marks exactly once.
+Order the marks cyclically, and let $g_0,\ldots,g_p$ be their
+positive cyclic gaps (indices modulo $p+1$). They sum to $N$.
+The average of adjacent sums $g_i+g_{i+1}$ is
+\[
+ \frac{2N}{p+1}=2p+\frac2{p+1}>2p.
+\]
+Some such sum is at least $2p+1$. Delete the mark shared
+by those two gaps. The remaining $p$ marks contain a cyclic gap
+of length at least $2p+1$. Rotate so the first mark following this
+gap is at zero, then take the integer representatives of the marks:
+they all lie in $[0,N-(2p+1)]=[0,v-1]$.
+Call this set of integer representatives $B_0$.
+
+The positive differences of two distinct elements of $B_0$ are
+pairwise distinct, for equal integer differences would also be equal
+nonzero residues modulo $N$, contradicting the original Singer
+property (which is invariant under deleting marks and translation).
+Their negatives are likewise pairwise distinct. The ordered nonzero
+integer differences all belong to $[-v+1,v-1]$.
+For a given residue $r\in\{1,\ldots,v-1\}$, the only two possible
+integers in that interval congruent to $r$ are $r$ and $r-v$.
+Each can occur at most once. Reducing the marks modulo $v$ is
+injective, and proves the lemma.
+\end{proof}
+
+
+\section{The regular incidence graph construction}
+The schedule construction in Lemma \ref{lem:design} applies to
+any $k$-regular bipartite graph with $v$ vertices on each side,
+where players are on the left and rows on the right, irrespective
+of the codegrees. The incidence matchings and complementary
+matchings give the small-clique and large-clique positions.
+The count $m_{ab}$ is the number of common neighbors of two
+distinct left vertices. Thus codegrees at most two suffice to
+achieve $\Delta\le4$. We construct such incidence graphs at all
+the desired orders.
+
+\begin{lemma}\label{lem:ambient}
+Let $p$ be an odd prime and let $N=(p^2-1)/2$. There exists a
+simple $p$-regular bipartite graph on two copies of an $N$-element
+set, with all distinct-vertex codegrees on either shore at most
+two, and for all subsets $X,Y$ of the respective shores
+\[
+ \left|e(X,Y)-\frac{p}{N}|X||Y|\right|
+ \le \sqrt p\,\sqrt{|X||Y|}.
+\]
+For every $v\le N$, it has an induced balanced bipartite subgraph
+on shores of size $v$ with minimum degree at least
+$\lfloor 2v/(p-1)\rfloor-1$.
+\end{lemma}
+\begin{proof}
+Use the classical F\"uredi construction \cite{Furedi} with
+equivalence classes $[u]=\{u,-u\}$ of nonzero vectors in
+$\mathbb F_p^2$. There are $N$ classes. On each of two separate
+copies of the classes put an edge between $[u]$ on the left
+and $[z]$ on the right exactly if $u\cdot z\in\{1,-1\}$.
+This condition is independent of representatives. Since shores
+are separate, equal class indices on opposite shores cause no
+loops or multiple edges. Each of the $p$ solutions to
+$u\cdot z=1$ represents a different neighboring class, so every
+degree is $p$.
+
+For distinct classes $[u],[w]$, if their vectors are linearly
+independent, there are four solutions $z$ to the two conditions
+$u\cdot z,w\cdot z\in\{1,-1\}$, paired into two classes by
+negation. If their vectors are proportional, then the
+proportionality scalar is not $1$ or $-1$, and there is no
+solution. The $p+1$ one-dimensional subspaces (directions) of
+$\mathbb F_p^2$ each contain $s=(p-1)/2$ classes. Hence the
+$0$--$1$ adjacency matrix $M$ between shores has
+\[
+ MM^{\mathsf T}=pI+2(J-\operatorname{diag}(J_s,\ldots,J_s)).
+\]
+The all-ones vector has eigenvalue $p^2$; vectors of sum zero
+within each direction have eigenvalue $p$; vectors constant on
+directions with total sum zero have eigenvalue $p-2s=1$.
+These spaces together span the entire vector space, including
+the possible zero-dimensional within-direction spaces.
+The singular-value bound on the orthogonal complement of the
+all-ones vector is therefore at most $\sqrt p$. Subtract
+the all-ones projections from the subset indicator vectors
+and apply Cauchy--Schwarz to obtain the claimed estimate.
+
+Order the classes by direction, so all classes of a direction
+are consecutive. Retain the first $v$ classes on each shore.
+This includes $\lfloor v/s\rfloor$ full directions.
+For every nonzero $u$, the equation $u\cdot z=1$ has exactly
+one solution in each direction other than the perpendicular
+direction. Consequently every retained vertex has at least
+$\lfloor v/s\rfloor-1$ retained neighbors on the opposite shore.
+\end{proof}
+
+\begin{lemma}\label{lem:factor}
+In the situation of Lemma \ref{lem:ambient}, let $k$ be a positive
+integer, write $\delta=\lfloor2v/(p-1)\rfloor-1$, and put
+$x=kN/(pv)$. Suppose
+\begin{equation}\label{eq:conditions}
+ 0<x<1,\qquad
+ \delta-k\ge\sqrt p,\qquad
+ k(1-x)/\sqrt{x}\ge\sqrt p.
+\end{equation}
+Then the induced subgraph on the two $v$-element shores has
+a spanning $k$-regular subgraph.
+\end{lemma}
+\begin{proof}
+The integral max-flow criterion for the existence of a $k$-factor
+is
+\[
+ e(X,Y)\ge k(a+b-v),\qquad a=|X|,\ b=|Y|,
+\]
+for every subset $X,Y$ on opposite shores. Indeed, use a source
+with capacity $k$ to every left vertex, capacity one across
+each existing graph edge, and capacity $k$ from each right
+vertex to the sink. The cut consisting of the source, $X$,
+and the right complement of $Y$ has capacity
+$k(v-a)+e(X,Y)+k(v-b)$, so the displayed inequality is precisely
+the capacity requirement for a flow of value $kv$.
+Integrality supplies a simple spanning factor.
+
+We need only check $a+b>v$, and by symmetry of the bounds may
+suppose $a\le b$. Write $c=v-b<a$ and $\sigma=\sqrt p$.
+If $a\le xv=kN/p$, then the minimum-degree and mixing bounds give
+\[
+ e(X,Y)\ge \delta a-\frac{p}{N}ac-\sigma\sqrt{ac}
+ \ge a(\delta-\sigma)-\frac{p}{N}ac
+ \ge k(a-c),
+\]
+as required.
+
+Otherwise $a,b>xv$. Write $u=a/v,\ w=b/v$, so $u,w\in[x,1]$.
+We use the elementary inequality
+\begin{equation}\label{eq:calculus}
+ \frac{uw-x(u+w-1)}{\sqrt{uw}}\ge(1-x)\sqrt{x}.
+\end{equation}
+On the side $u=x$, the numerator is $x(1-x)$, and the
+minimum is attained at $w=1$; on $u=1$, the quotient is
+$(1-x)\sqrt w$, minimized at $w=x$. There are analogous
+statements on the two other sides. At an interior stationary
+point, differentiation in each coordinate gives
+$u(w-x)=x(1-w)$ and $w(u-x)=x(1-u)$.
+These imply $u=w=\sqrt x$. The quotient there is
+$2\sqrt x-2x$, which differs from the right-hand side of
+\eqref{eq:calculus} by $\sqrt x(1-\sqrt x)^2\ge0$.
+Compactness now proves \eqref{eq:calculus}.
+Applying mixing and \eqref{eq:calculus},
+\[
+\begin{split}
+ e(X,Y)-k(a+b-v)
+ &\ge \frac{pv^2}{N}(uw-x(u+w-1))-\sigma v\sqrt{uw}\\
+ &\ge v\sqrt{uw}\left(\frac{pv}{N}(1-x)\sqrt{x}-\sigma\right)\\
+ &\quad =v\sqrt{uw}\left(\frac{k(1-x)}{\sqrt x}-\sigma\right)\ge0.
+\end{split}
+\]
+This verifies all cuts and finishes the factor proof.
+\end{proof}
+
+\section{Uniform construction at every order}
+\begin{theorem}\label{thm}
+For each integer $k\ge3$, with $v=k^2-k+1$, a simple
+$k$-regular bipartite graph with $v$ vertices on each shore
+exists such that every pair of distinct vertices on the left
+has at most two common neighbors.
+\end{theorem}
+\begin{proof}
+First suppose $k\ge100$. Nagura's prime interval theorem
+\cite{Nagura} provides an odd prime $p$ in the interval
+$[\sqrt{2v+1},(6/5)\sqrt{2v+1}]$. The left endpoint
+exceeds $25$, and elementary squaring gives $p\le17k/10$:
+indeed $(36/25)(2k^2-2k+3)\le(289/100)k^2$
+for these $k$. Thus $N=(p^2-1)/2\ge v$, and
+\[
+ \delta-k\ge \frac{2v}{p-1}-2-k
+ \ge \frac{20(k-1)}{17}-2-k
+ =\frac{3k-54}{17}>\sqrt{17k/10}\ge\sqrt p.
+\]
+The last strict inequality holds at $k=100$ by squaring
+and for larger $k$ because $(3k-54)/\sqrt k$ is increasing.
+Also
+\[
+ x=\frac{kN}{pv}<\frac{kp}{2v}
+ \le \frac{17k^2}{20v}\le \frac{17k}{20(k-1)}<1.
+\]
+It follows that
+\[
+ \frac{k(1-x)}{\sqrt x}\ge k(1-x)>
+ \frac{3k}{20}-1\ge\sqrt{17k/10}\ge\sqrt p.
+\]
+Here the penultimate inequality again holds at $100$ and
+persists by dividing both sides by $\sqrt{k}$; the preceding
+strict inequality uses $(17/20)k/(k-1)<1$.
+Lemma \ref{lem:factor} therefore gives the required factor,
+and deleting edges cannot increase codegrees.
+
+For $3\le k<100$, take the least odd prime $p$ with
+$p^2\ge2v+1$. For a finite case, the conditions
+\eqref{eq:conditions} can be checked using only integers.
+Set $A=pv$, $C=kN$. They are equivalent to
+\[
+ A>C,\qquad
+ \delta\ge k,\qquad
+ (\delta-k)^2\ge p,\qquad
+ k^2(A-C)^2\ge pAC.
+\]
+Direct substitution gives a positive test for
+$k\in\{20,22\}\cup\{25,26,\ldots,99\}$, 77 parameters.
+For the remaining values
+\[
+ k=3,4,5,7,8,9,11,13,16,17,19,23
+\]
+the number $k$ is a prime power, and Lemma \ref{lem:singer}
+gives a cyclic difference packing $B\subseteq\mathbb Z_v$.
+Its translates give the right vertices' neighborhoods, a
+$k$-regular bipartite incidence graph with codegrees at most two.
+
+The eight remaining parameters have the following explicit
+cyclic difference packings. Each row lists the $k$ members of
+$B$ as representatives in $\{0,\ldots,v-1\}$.
+\begin{center}\small
+\begin{tabular}{r|p{0.81\textwidth}}
+$k$&$B$\\\hline
+6&9, 10, 13, 14, 20, 23\\
+10&5, 10, 41, 42, 56, 71, 80, 82, 89, 90\\
+12&3, 7, 10, 30, 32, 34, 42, 72, 73, 83, 86, 94\\
+14&7, 32, 36, 72, 102, 113, 115, 117, 126, 133, 145, 164, 167, 173\\
+15&7, 22, 31, 36, 50, 52, 77, 82, 89, 92, 99, 146, 194, 198, 202\\
+18&4, 17, 29, 38, 52, 94, 132, 160, 166, 177, 192, 213, 224, 232, 246, 263, 281, 283\\
+21&54, 69, 91, 96, 106, 155, 171, 180, 183, 201, 203, 222, 242, 251, 253, 275, 311, 347, 357, 390, 414\\
+24&25, 38, 67, 74, 80, 133, 134, 148, 167, 249, 274, 275, 279, 283, 295, 305, 355, 366, 372, 393, 404, 407, 429, 452
+\end{tabular}
+\end{center}
+The counts of nonzero residues having respectively zero, one,
+and two ordered representations as differences in these rows
+are
+\[
+\begin{array}{c|rrr}
+k&0&1&2\\\hline
+6&8&14&8\\
+10&20&50&20\\
+12&42&48&42\\
+14&48&86&48\\
+15&60&90&60\\
+18&74&158&74\\
+21&114&192&114\\
+24&152&248&152
+\end{array}
+\]
+Each row sums to $v-1$, so all residues have multiplicity
+at most two. These short exact computations are reproducible
+with the accompanying integer-only checker, or by the following
+pseudocode. For every $k=3,\ldots,99$, compute $v$, find $p$
+by trial division and test the four displayed integer
+inequalities. If they fail, test whether $k$ is a prime power
+by repeated integer multiplication. Otherwise load the
+specified block, initialize counters indexed $0,\ldots,v-1$ to
+zero, and for each ordered pair of different marks increment
+counter $(b-b')\bmod v$; verify every counter is at most two.
+This exhausts the 97 parameters. Again, cyclic development
+gives the required bipartite graph.
+\end{proof}
+
+\begin{theorem}[Full two-clique equality question]
+For every integer $q\ge2$, the least possible adjacency-count range
+of $K_{q+1}\sqcup K_{q^2}$ is
+\[
+ \Delta=
+ \begin{cases}
+ 0,&\text{if a projective plane of order }q\text{ exists},\\
+ 4,&\text{otherwise}.
+ \end{cases}
+\]
+In particular, for every $t\ge1$,
+\[
+ \Delta(K_{8t-1}\sqcup K_{64t^2-32t+4})=4.
+\]
+\end{theorem}
+\begin{proof}
+Use Theorem \ref{thm} with $k=q+1$, then its incidence
+matchings and complementary matchings to construct a reduced
+Latin-square schedule, as in Lemma \ref{lem:design}.
+All $m_{ab}$ belong to $\{0,1,2\}$, so \eqref{eq:range}
+bounds the range by four. Lemma \ref{lem:design} and the
+mean-one calculation preceding it prove the exact dichotomy.
+Theorem 5.1 of \cite{D} excludes projective planes of order
+$q=8t-2$ by Bruck--Ryser, proving the last assertion.
+\end{proof}
+
+\section{Relation to the published question and other work}
+Section 6 of \cite{D} explicitly asks whether the lower
+bound of Theorem 5.1 can always be sharpened to equality.
+The preceding theorem answers that question in full, and
+also covers all other two-clique graphs of the same plane
+parameterization. It does not decide existence of projective
+planes of general order; nor does it settle the separate
+question of whether some other graph requires range at least five.
+
+For $q=6$, an especially small direct certificate is
+$B=\{1,6,15,16,22,33,34\}$ modulo $43$. Its ordered difference
+counts consist of twelve zeros, eighteen ones, and twelve twos.
+Thus the actual two-clique graph has adjacency counts $29,31,33$.
+A prior public model-generated candidate argument \cite{Public}
+purports to disprove the equality question at this order.
+It instead uses the graph $K_7\sqcup36K_1$, with isolated
+vertices in place of the second clique. On that different graph,
+adjacency counts are $m_{ab}$ itself, and the same explicit block
+gives range two. Moreover, the argument assumes that its range
+condition forces only four nonzero deviations in the co-block
+incidence Gram matrix. Even for the correct two-clique graph,
+range four imposes only $m_{ab}\in\{0,1,2\}$, not a bound of
+four on the number of deviations. Therefore that purported
+obstruction is inapplicable to the source problem.
+
+The classical F\"uredi and Singer constructions and the prime
+interval theorem are prior work. Our contribution is the
+prescribed-order regular-factor argument and resulting exact
+Diplomacy classification, with finite certificates completing
+the entire parameter range. Targeted public literature searches
+on December 23, 2026 did not identify an earlier correct
+resolution of the equality question. Priority is provisional,
+and the proof is offered for external review.
+
+\begin{thebibliography}{9}
+\bibitem{D} A. Ash, J. M. Ash, T. L. McMurry, A. J. Schwenk and
+B. E. Tenner, \emph{A balanced Diplomacy tournament},
+J. Combin. Math. Combin. Comput. 96 (2016), 245--264,
+\href{https://condor.depaul.edu/~mash/Diplomacy.pdf}{author PDF}.
+\bibitem{Furedi} Z. F\"uredi, \emph{New asymptotics for bipartite
+Tur\'an numbers}, J. Combin. Theory Ser. A 75 (1996), 141--144,
+\href{https://doi.org/10.1006/jcta.1996.0067}{DOI}.
+\bibitem{Singer} J. Singer, \emph{A theorem in finite projective
+geometry and some applications to number theory}, Trans. Amer. Math.
+Soc. 43 (1938), 377--385,
+\href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{DOI}.
+\bibitem{Nagura} J. Nagura, \emph{On the interval containing at least
+one prime number}, Proc. Japan Acad. 28 (1952), 177--181,
+\href{https://doi.org/10.3792/pja/1195570997}{DOI}.
+\bibitem{Public} ProbXiv, \emph{A balanced Diplomacy tournament},
+second problem page, \url{https://probxiv.com/problems/a-balanced-diplomacy-tournament-2},
+accessed December 23, 2026. (Candidate argument, not used as a theorem.)
+\end{thebibliography}
+\end{document}

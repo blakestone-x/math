@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Non-fringe subtree counts with moving patterns: a counterexample to the Cai--Devroye Gaussian-limit conjecture and an overlap-dependent replacement}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 23, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Cai and Devroye's 2017 paper asks whether a growing non-fringe pattern, whose expected count tends to infinity, has a Gaussian limit after centering by the unconditioned mean times the conditioned tree size and dividing by its square root. We disprove the literal convergence claim, even for a fixed three-point offspring distribution, by alternating two families of spine patterns with limiting normalized variances 3 and 1. More generally, we give a central limit theorem with a bounded, explicitly computable overlap-variance correction for every sequence of first-child-spine patterns under any critical finite-support offspring law. A coupling between conditioned and unconditioned degree words removes size conditioning at the CLT scale; connected cumulants control overlapping word occurrences without requiring the expected count to grow faster than a logarithm. This result does not assert a CLT for all non-fringe shapes.
+\end{abstract}
+\section{Source question and scope}
+For a critical, nondegenerate Galton--Watson plane tree $\mathcal T$ with finite offspring variance, write $\mathcal T_n$ for its conditioning on $n$ vertices (along admissible $n$). A non-fringe copy of a plane tree $T$ at vertex $u$ means the descendant tree at $u$ is obtained from $T$ by grafting arbitrary trees onto its leaves. In particular every internal vertex must have exactly its prescribed number of children. This is the definition in Cai--Devroye \cite{CD}, p.~580; it is not arbitrary deletion of children. Write $\pi(T)$ for its occurrence probability at the root in $\mathcal T$ and $N_T(\mathcal T_n)$ for the number of supporting vertices. Their Theorem~1.6 gives concentration if $|T_n|\to\infty$, $|T_n|=o(n)$ and $n\pi(T_n)\to\infty$. In Section~6, p.~610, they ask whether, with the additional hypothesis that the number of internal vertices tends to infinity,
+\[
+ (N_{T_n}(\mathcal T_n)-n\pi(T_n))/\sqrt{n\pi(T_n)}
+\]
+converges in distribution to a standard normal distribution (the preprint uses the less specific phrase normal distribution). We address exactly this (unadjusted) normalization. Even allowing any limiting normal variance, we give a sequence for which no distributional limit exists.
+
+The authors' Lemma~5.5 already identifies clustering of unary-chain patterns as an obstruction to Poisson limits when the expected count stays bounded. Kortchemski--Vetter \cite{KV}, Theorem~1.2, give a general declumping framework and sharp extrema; their introduction's Further Directions explicitly mentions CLTs when the mean diverges. Neither their bounded-mean Poisson nor divergent-mean LLN assertions supply the following overlap-variance CLT or counterexample. Searches on December 23, 2026 for Cai Devroye non-fringe central limit conjecture, non-fringe subtree counts normal, and equivalent growing-pattern terminology found these references and fixed-shape and fringe-shape results, but no matching published counterexample or theorem. This is a provisional priority assessment, not a claim of exhaustive literature coverage.
+
+\section{The theorem}
+Let $\xi$ have finite support $\mathcal A\subset\mathbb Z_{\ge0}$, mean one, and positive variance, with masses $p_a>0$ for $a\in\mathcal A$. Then $0\in\mathcal A$, and $b:=\max_{a\in\mathcal A}p_a<1$. For a word $w=(w_1,\ldots,w_k)$ over $\mathcal A\setminus\{0\}$, define the first-child spine $T(w)$ with $k$ internal vertices: the $i$th has $w_i$ ordered children, of which only the first is internal (when $i<k$); all other children, including all children of the last vertex, are leaves. The preorder degree sequence begins with $w_1,\ldots,w_k$. All remaining degrees are zero. Therefore
+\[
+ \pi(w):=\pi(T(w))=\prod_{i=1}^k p_{w_i}.
+\]
+For $1\le j<k$ define the overlap coefficient
+\[
+ q_j(w)=\begin{cases}
+ \prod_{i=k-j+1}^k p_{w_i},&w_{j+1}\cdots w_k=w_1\cdots w_{k-j},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Set $v(w)=1+2\sum_{j=1}^{k-1}q_j(w)$; then $1\le v(w)\le(1+b)/(1-b)$.
+
+\begin{theorem}
+For every sequence of such words $w=w(n)$ with $k=k(n)\to\infty$ and $n\pi(w)\to\infty$, along admissible $n$,
+\[
+ \frac{N_{T(w)}(\mathcal T_n)-n\pi(w)}
+ {\sqrt{n\pi(w)v(w)}}\ \Longrightarrow\ \mathcal N(0,1).
+ \tag{1}
+\]
+Thus along any subsequence with $v(w)\to v_*$, the normalization proposed in Cai--Devroye Section~6 converges to $\mathcal N(0,v_*)$. In particular if $v(w)$ has two distinct accumulation points, that proposed convergence fails.
+\end{theorem}
+
+\begin{theorem}
+Fix $p_0=p_2=1/4$, $p_1=1/2$ and $k=\max(1,\lfloor\tfrac14\log_2 n\rfloor)$. For even $n$ take $w=1^k$, for odd $n$ take $w=1^{k-1}2$. Then $k\to\infty$, $|T(w)|=O(\log n)=o(n)$, $n\pi(w)\to\infty$, and
+\[
+ \frac{N_{T(w)}(\mathcal T_n)-n\pi(w)}{\sqrt{n\pi(w)}}\Longrightarrow
+ \begin{cases}
+ \mathcal N(0,3)&\text{along even } n,\\
+ \mathcal N(0,1)&\text{along odd } n.
+ \end{cases}
+\]
+Consequently the proposed limit distribution does not exist.
+\end{theorem}
+All positive $n$ are admissible (a unary chain has positive probability). The even word has $q_j=2^{-j}$ for all $j<k$, hence $v(w)\to3$. The odd word has no proper prefix-suffix match (the final symbol is 2 and every earlier symbol 1), hence $v(w)=1$. Both probabilities lie in $[2^{-k-1},2^{-k}]$; the theorem follows from (1).
+
+\section{Reduction to cyclic word counts}
+Let $X_1,\ldots,X_n$ be independent copies of $\xi$, $S_n=\sum_i X_i$, and let $\widetilde X$ have their conditional joint law given $S_n=n-1$. The classical cycle lemma for increments $X_i-1\ge-1$ with sum $-1$ gives a unique rotation which is a valid tree preorder degree sequence. This rotation has the law of the preorder degree sequence of $\mathcal T_n$: the conditional bridge law is invariant under rotation, and every valid tree sequence corresponds to exactly $n$ rotations counted with multiplicity. In fact no nontrivial periodicity is possible since total increment equals $-1$. This is also the representation used in \cite{CD}, Section~2.
+
+Define the cyclic count $C_w(x)=\sum_{i=1}^n 1_{\{(x_i,\ldots,x_{i+k-1})=w\}}$, reading indices modulo $n$. Since $n\pi\to\infty$, eventually $\pi\ge1/n$, while $\pi\le b^k$, so $k=O(\log n)$ and $k<n$. In a valid tree sequence, any match to the all-positive word $w$ follows the first-child path: a vertex of positive degree is immediately followed in preorder by its first child. The last vertex of a valid tree sequence is a leaf and has degree zero; hence no occurrence wraps across this end. Conversely every occurrence of the spine is such a match, because the other child subtrees may be grafted arbitrarily to its specified leaves. The count is invariant under rotations. Thus
+\[
+ N_{T(w)}(\mathcal T_n)\stackrel d=C_w(\widetilde X).
+ \tag{2}
+\]
+
+\section{Unconditioned local word CLT}
+First consider the linear count $Y=\sum_{i=1}^{m} I_i$, $m=n-k+1$, where $I_i=1_{\{(X_i,\dots,X_{i+k-1})=w\}}$. Its expectation is $m\pi$, and
+\[
+ \operatorname{Cov}(I_i,I_{i+j})=
+ \begin{cases}\pi q_j-\pi^2&1\le j<k,\\0&j\ge k.\end{cases}
+\]
+Indeed the overlapping constraints are either inconsistent or force exactly the initial word and its final $j$ new letters. Consequently
+\[
+ \frac{\operatorname{Var}Y}{n\pi}
+ =\frac mn(1-\pi)+2\sum_{j=1}^{k-1}\frac{m-j}n(q_j-\pi)
+ =v(w)+o(1).
+ \tag{3}
+\]
+The error is bounded by a constant (depending only on the law) times $k/n+k\pi$, since $q_j\le b^j$. Both vanish.
+
+To obtain the CLT even when $n\pi$ diverges arbitrarily slowly, use joint cumulants. Fix integer $r\ge2$. In the expansion
+\[
+ \kappa_r(Y)=\sum_{i_1,\ldots,i_r=1}^m\kappa(I_{i_1},\ldots,I_{i_r}),
+\]
+repetitions are allowed. A summand vanishes if the sorted starts $s_1\le\cdots\le s_r$ have a gap at least $k$, because the associated independent degree intervals split into two independent nonempty groups. Otherwise their union is a consecutive interval of length $k+s_r-s_1$. By the joint-cumulant partition formula, each summand is a linear combination, with coefficients depending only on $r$, of products $\prod_{B\in\mathcal P}E\prod_{a\in B}I_{i_a}$ over set partitions $\mathcal P$. If any block has inconsistent prescribed letters, the product is zero. Otherwise each block probability is the product of masses of its constrained positions. The block containing the earliest start includes the complete first word, contributing $\pi$. Across all block factors at least $s_r-s_1$ further position factors are present, since every position in the union outside that first interval is constrained by at least one block. Even if different blocks prescribe inconsistent letters at a common position, they appear in separate factors and this upper bound is valid. With all masses at most $b$,
+\[
+ |\kappa(I_{i_1},\dots,I_{i_r})|\le K_r\pi b^{s_r-s_1}.
+\]
+Summing over sorted gaps $g_1,\dots,g_{r-1}\ge0$ (overcounting by allowing all gaps) and initial starts gives
+\[
+ |\kappa_r(Y)|\le K'_r n\pi (1-b)^{-(r-1)}.
+ \tag{4}
+\]
+Repeated starts contribute gap zero and are covered. After centering and dividing by $\sqrt{n\pi v(w)}$, the first cumulant is zero, the second tends to 1 by (3), and for every $r\ge3$ the absolute cumulant is $O_r((n\pi)^{1-r/2})\to0$. The moment-cumulant relation then gives convergence of every fixed moment to those of the standard Gaussian; the latter are moment-determinate, and the bounded second moment gives tightness. Hence the normalized linear count converges in distribution to a standard normal.
+
+The adjustment from $Y$ to $C_w(X)$ consists of at most $k-1$ wrap starting positions, each with probability $\pi$ because $k<n$. Its expected magnitude is at most $k\pi=o(1)$. Similarly $n\pi-m\pi\le k\pi=o(1)$. We have therefore proved the desired CLT for the unconditioned cyclic count centered by $n\pi$.
+
+\section{Removing size conditioning at the fluctuation scale}
+For $a\in\mathcal A$, let $D_a=\#\{i:X_i=a\}$ and $\widetilde D_a=\#\{i:\widetilde X_i=a\}$. Both vectors obey
+\[
+ \max_{a\in\mathcal A}|D_a-np_a|=O_{\mathbb P}(\sqrt n),
+ \quad
+ \max_{a\in\mathcal A}|\widetilde D_a-np_a|=O_{\mathbb P}(\sqrt n).
+ \tag{5}
+\]
+For the first use the binomial variance. For the second, split the independent sample into two halves of lengths $\lfloor n/2\rfloor$ and $\lceil n/2\rceil$. For an event $E$ depending only on one half,
+\[
+ P(E\mid S_n=n-1)\le
+ \frac{\sup_s P(S_{\text{other half}}=s)}{P(S_n=n-1)}P(E)\le K P(E).
+\]
+Here the lattice local central limit theorem gives a numerator $O(n^{-1/2})$ and a denominator bounded below by $cn^{-1/2}$ along admissible $n$. Its hypotheses hold since the law has finite positive variance and finite support, and $n-1$ is a feasible central lattice value. Apply binomial Chebyshev to each half and a union bound over the finite alphabet to prove (5).
+
+Couple the degree sequences as follows. Draw the two count vectors with their correct marginal distributions (independent draws suffice). For each symbol $a$, match $\min(D_a,\widetilde D_a)$ identical labels in paired lists of length $n$; pair any leftover labels arbitrarily. Since a symbol cannot be left over in both lists, every unmatched pair differs. Apply a common uniform random permutation to the $n$ pairs. Each marginal sequence, conditional on its counts, is uniform among words of those counts, hence the two sequences have the required unconditional and conditioned laws. The number of changed positions is
+\[
+ L=\frac12\sum_{a\in\mathcal A}|D_a-\widetilde D_a|.
+\]
+Choose
+\[
+ A_n=\min\{n^{1/8},(k\sqrt\pi)^{-1/2}\}\longrightarrow\infty.
+\]
+Indeed $k\sqrt\pi\le k b^{k/2}\to0$. On an event $G$ of probability tending to one both count vectors have deviations at most $A_n\sqrt n$, by (5). Then $L\le |\mathcal A|A_n\sqrt n$, and $k A_n/\sqrt n=o(1)$ since $k=O(\log n)$.
+
+Condition on any pair of count vectors in $G$ and a deterministic pairing of their lists. For a given cyclic window of $k$ distinct positions and a prescribed position $i$ in it, the event that $i$ is changed has probability $L/n$. Conditional further on which mismatched pair is assigned to $i$, the remaining pairs are uniformly permuted. For either marginal list, the conditional probability that all other $k-1$ positions have their prescribed word symbols is at most
+\[
+ \prod_{\ell\ne r}\frac{np_{w_\ell}+A_n\sqrt n}{n-k}
+ \le \frac{\pi}{p_{\min}}\exp\!\left(O(kA_n/\sqrt n+k^2/n)\right)\le K\pi,
+\]
+where $r$ is the index of position $i$ in the window and $p_{\min}=\min_{a\in\mathcal A}p_a>0$. Ignoring the required symbol at $i$ only increases this bound. Therefore for either marginal the probability that a window both matches and contains a change is at most $K k L\pi/n$, by a union bound over positions. Every difference between the two window indicators implies that at least one matches and some position changed. Summing over the $n$ windows yields
+\[
+ E\!\left[|C_w(X)-C_w(\widetilde X)|\,\middle|\,(D,\widetilde D)\right]\le 2Kk L\pi
+ \quad\text{on }G.
+\]
+After division by $\sqrt{n\pi}$ this is at most $C A_n k\sqrt\pi=o(1)$ by the choice of $A_n$. Markov's inequality and $P(G^c)\to0$ give
+\[
+ \frac{C_w(X)-C_w(\widetilde X)}{\sqrt{n\pi}}\xrightarrow{\mathbb P}0.
+\]
+The unconditioned CLT, $v(w)\ge1$, Slutsky's theorem and (2) complete the proof of Theorem~1.
+
+\section{Interpretation}
+Local self-overlaps persist at the variance scale despite exponentially small pattern probability and a valid LLN. The counterexample does not disprove a possible theorem with a genuine pattern-dependent variance normalization for arbitrary growing non-fringe shapes. In fact (1) supplies exactly such a replacement for a broad class of spines. The finite-support restriction is used only for convenient simultaneous count coupling; no claim about arbitrary shapes or infinite variance is made here. No computational evidence or external peer review is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{CD} X. S. Cai and L. Devroye, A study of large fringe and non-fringe subtrees in conditional Galton--Watson trees, ALEA 14 (2017), 579--611, DOI \href{https://doi.org/10.30757/ALEA.v14-29}{10.30757/ALEA.v14-29}, \href{https://alea.math.cnrs.fr/articles/v14/14-29.pdf}{published PDF}.
+\bibitem{KV} I. Kortchemski and L. Vetter, Rare subtree patterns in size-conditioned Bienaym\'e trees: Poisson approximation and declumping, \href{https://arxiv.org/abs/2607.22291v1}{arXiv:2607.22291v1} (2026).
+\end{thebibliography}
+\end{document}

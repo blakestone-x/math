@@ -1,0 +1,3 @@
+# Cyclic Diplomacy: complete balanced schedule existence classification
+
+**Full answer to the 2016 cyclic Diplomacy question; independent internal mathematical and exact computational audit PASS.** Balanced cyclic Latin schedules exist at all n≥3 except n=4. Explicit O(n) cyclic row construction via Walecki cycle modifications handles every even n≥6, with source odd cases credited. Exact n4 obstruction. Every pair meets exactly 2 or 3 times (n3 three); scope is cyclic diplomacy, not the separate two-clique problem. [Proof PDF](proof.pdf) · [LaTeX](proof.tex) · [audit](audit.md) · [checker](checker.js).

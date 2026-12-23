@@ -1,0 +1,3 @@
+# Hoang–Raschel vanishing-drift cone survival conjecture
+
+**Complete answer under the source's sufficiently high uniform polynomial moment premise, for arbitrary proper open convex cones; independent internal mathematical audit PASS.** Changing increment supports and weak convergence are allowed; no differentiability or normal-section assumption is required. Uniform high-moment truncation, strong approximation, early harmonic expectation estimates, and the Brownian cone survival identity establish the conjectured leading constant. Moment order depends on cone spectral parameters; no assertion for arbitrarily low moments. [Proof PDF](proof.pdf) · [LaTeX](proof.tex) · [audit](audit.md) · [source](https://arxiv.org/abs/2612.30979v1).

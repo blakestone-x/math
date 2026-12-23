@@ -1,0 +1,3 @@
+# The random random walk: exact finite law and corrected first passage scaling
+
+**Complete response to Ben-Naim–Krapivsky's 2004 exact distribution question plus first passage theorem; independent internal cold audit PASS.** Exact Stirling-binomial marginals and local large-deviation asymptotics. The first hitting index has logarithm m/v+3 log(m)/(2θv)+O_P(1), not the source's heuristic m²; the mean and every positive fixed-order moment have matching scales. Yule embedding and prior branching-random-walk theorem are credited. Exact generating recursion and fixed absolute-radius exponential moments included. [Proof PDF](proof.pdf) · [LaTeX](proof.tex) · [audit](audit.md).

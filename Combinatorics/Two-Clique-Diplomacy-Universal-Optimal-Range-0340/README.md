@@ -1,0 +1,3 @@
+# Two-clique Diplomacy universal optimal range
+
+**Complete response to Ash et al. Theorem 5.1 equality question; independent internal mathematical audit PASS.** For every q≥2 the optimal range Δ of the two-clique diplomacy graph K_(q+1) ⊔ K_(q²) equals 0 if a projective plane of order q exists, and 4 otherwise. In particular every t in the original equality question attains 4. Uses regular incidence graph factors and explicit exact finite cases. Prior claimed q6 refutation was for a different graph; source Bruck–Ryser lower bound credited. [Proof PDF](proof.pdf) · [LaTeX](proof.tex) · [audit](audit.md) · [checker](checker.js).

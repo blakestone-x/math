@@ -1,0 +1,3 @@
+# Levin–Peres 2004 Conjecture 1: full counterexample to asymmetric scenery reconstruction
+
+**Complete negative answer to the original finite-variance conjecture; independent internal audit PASS.** Constructs an asymmetric full-support irreducible mean-zero random walk with all polynomial moments, for which distinct finitely supported reflected sceneries (not translates) have identical observation laws. Smooth Fourier bump cancellation on a sublattice supplies the exact transition symmetry. Exponential-tail special case not settled. [Proof PDF](proof.pdf) · [LaTeX](proof.tex) · [audit](audit.md) · [original source, §5](https://arxiv.org/abs/math/0304311v2).

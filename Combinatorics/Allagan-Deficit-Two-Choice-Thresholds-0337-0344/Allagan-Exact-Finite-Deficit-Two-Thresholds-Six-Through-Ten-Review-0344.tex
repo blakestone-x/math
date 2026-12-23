@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact deficit-two complete-bipartite choice thresholds for list sizes six through ten}
+\author{Research manuscript for review}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We verify five new exact finite cases of the canonical optimality conjecture of Allagan et al. The proof applies their three-type structural reduction, exhaustively enumerates bounded support profiles with exact integer arithmetic, and supplies rational covering-dual certificates for the six remaining two-center candidates at each size. The computations are reproducible without an optimization solver.
+\end{abstract}
+
+\section{Statement}
+For integer \(L\ge1\), let \(t_2(L)\) be the least \(n\) for which the complete bipartite graph \(K_{L+2,n}\) is not \(L\)-choosable. Put \(q=L-2\). Allagan et al.\ \cite{A} prove the upper bound from the canonical block construction
+\[
+ t_2(L)\le U_2(L)=L^L-2(L-1)^L+q^L+Lq^{L-2}.
+\]
+Their Conjecture 8.1 asserts equality for all \(L\ge6\). The source gives exact thresholds for \(L\le5\) and only upper bounds at \(6,7\). Its restricted searches at \(6,7\) do not establish the unrestricted minimum.
+
+\begin{theorem}
+One has
+\[
+\begin{array}{c|rrrrr}
+ L&6&7&8&9&10\\ \hline
+ t_2(L)&21038&363671&7300478&166750527&4267945182.
+\end{array}
+\]
+All five thresholds equal \(U_2(L)\).
+\end{theorem}
+These are full finite threshold determinations in the listed range, not merely restricted incidence constructions. The finite conjecture for \(L>10\) is not claimed in this manuscript; a separate companion paper proves eventual exact equality without an effective cutoff. Targeted source review on December 23, 2026 found no matching unrestricted computations at these five parameters.
+
+\section{Structural reduction and arithmetic conventions}
+By \cite[Theorems 2.2, 7.3 and 7.6]{A}, any extremal admissible family of \(L+2\) lists of size \(L\) has one nontrivial intersection component of deficit two, and has one of types \(\mathsf C,\mathsf T,\mathsf S\). Every covering number is bounded below by \(L^L W\), where \(W\) is the sum of \(L^{-|Q|}\) over its inclusion-minimal hitting sets \(Q\). For a support description with integer masses, a minimal support cover contributes the product of its color multiplicities times \(L^{-|Q|}\). In type \(\mathsf S\) the small core has at most five lists; by adding isolated lists we may assume exactly five, preserving the total weight, and the source's isolated extension theorem even gives equality of the covering bound. We need only the lower bound.
+
+The supplied finite enumerator uses integer arithmetic throughout. All values evaluated in this proof fit in signed 64-bit integers for \(6\le L\le10\): the largest normalization is \(L^{L+2}\le10^{12}\); each product has nonnegative factors bounded by \(L\), and signed intermediate expressions are bounded by a fixed multiple of that normalization. The certificate verifier uses arbitrary-precision integers and rational arithmetic.
+
+\section{Excluding types \(\mathsf S\) and \(\mathsf T\)}
+For type \(\mathsf S\), the five-list support reduction in \cite[Corollary 7.12]{A} is exact. There are no supports of size above three, no two positive supports cover all five lists, and the complements \(E\) of positive triple supports form an empty graph, a star of size \(1,2,3,4\), or a triangle. Enlarge to all five singletons, pairs not in \(E\), and triple complements of \(E\), allowing zero multiplicities. There are ten nonsingleton supports in every case. For each of the six patterns, enumerate their integer multiplicities by depth-first recursion, from zero up to the minimum residual capacity of all their incident rows; singleton multiplicities are the final row remainders. This is exactly the full feasible domain. Enumerate all subsets of at most five of the fifteen supports, retaining those which cover all five rows and fail to do so upon removing any member; these are precisely the minimal support covers. At each multiplicity vector, sum
+\(\sum_Q L^{L-|Q|}\prod_{i\in Q}z_i\).
+This is \(L^L W\) with the relevant isolated extensions and gives the exact type-\(\mathsf S\) lower bound.
+
+The following minima are the output of the supplied exact enumerator, one column per pattern. Each strictly exceeds \(U_2(L)\).
+\[
+\begin{array}{c|rrrrrr}
+ L&\emptyset&\text{star1}&\text{star2}&\text{star3}&\text{star4}&\triangle\\ \hline
+6&21972&22296&22320&22464&22464&22464\\
+7&388423&389991&393421&400281&400967&393715\\
+8&7872512&7913472&8028160&8077312&8126464&8095744\\
+9&181090161&182520459&184410027&186535791&186535791&186299595\\
+10&4643200000&4728800000&4762000000&4812000000&4840000000&4776400000
+\end{array}
+\]
+
+For type \(\mathsf T\) outside type \(\mathsf S\), deleting the center leaves a genuine triangle of three lists, with no triple-common color, and \(L-2\) pairwise disjoint remaining blocks (possibly isolated in the original family). This is \cite[proof of Theorem 7.11]{A}. Order the three positive triangle pair counts \(X_1\ge X_2\ge X_3\ge1\), where \(X_i\) refers to the pair complementary to vertex \(i\), and put \(U_i=L-X_j-X_k\) for the singleton counts. Enumerate all integer triples with nonnegative \(U_i\), then all marks \(0\le a_i\le U_i,\ 0\le b_i\le X_i\) for colors also in the center, with \(t=\sum_i(a_i+b_i)\le L\). Let \(j_0\) be the number of outside private center colors (outside both old triangle and the leaf blocks); enumerate \(0\le j_0\le L-t\).
+Put \(x_i=X_i-b_i,u_i=U_i-a_i\) and
+\[
+ w_* = U_1U_2U_3+L\sum_i(X_iU_i+X_jX_k).
+\]
+Here \(w_*=L^3w\) is the triangle weight scaled. The loss upon adjoining the partial center has value \(L^{-4}\Lambda\), with
+\[
+ \Lambda=(L-j_0)u_1u_2u_3
+       +L\sum_i x_i u_i(L-j_0-a_j-a_k)
+       +L\sum_i x_jx_k(L-j_0-a_i).
+\]
+This follows from the exact private-list enumeration in our companion triangle lemma (or directly: a residual marked color can extend a triangle cover minimally exactly when it does not cover all private old lists of any of its chosen colors; an outside-only color is always allowed).
+The remaining \(L-t-j_0\) center colors are distributed among the \(L-2\) leaf blocks. To minimize the weight, maximize the product \(\Pi=\prod_h(L-d_h)\) with their incidence counts \(d_h\) of that sum; since
+\((L-d_i+1)(L-d_j-1)-(L-d_i)(L-d_j)=d_i-d_j-1\), balancing the counts maximizes the product. The exact lower bound on this type's scaled weight is therefore
+\[
+ L^{L+2}W \ \ge\ L^{L-1}w_*-\Lambda\Pi_{\rm bal}.
+\]
+The code enumerates all the above integer ranges, optionally including disconnected patterns, which cannot invalidate a lower bound. The minima and comparisons are:
+\[
+\begin{array}{c|rr}
+L&\min L^{L+2}W&L^2U_2(L)\\ \hline
+6&789525&757368\\
+7&18668253&17819879\\
+8&489722816&467230592\\
+9&14268428471&13506792687\\
+10&452382100080&426794518200
+\end{array}
+\]
+All type-\(\mathsf T\) candidates are excluded.
+
+\section{Type \(\mathsf C\): prefilter and rational covering duals}
+This type consists of \(L\) disjoint \(L\)-element blocks and two center lists \(A,D\) of size \(L\). For a block record the triple \((u_i,v_i,g_i)=(|A\cap B_i|,|D\cap B_i|,|A\cap D\cap B_i|)\). The admissible individual ranges are
+\(0\le u_i,v_i\le L,\ \max(0,u_i+v_i-L)\le g_i\le\min(u_i,v_i)\).
+Enumerate multisets of \(L\) such triples (nonzero triples sorted in decreasing lexicographic order with zeros padded), with sums \(a=\sum u_i,b=\sum v_i\le L\) and \(a\le b\) by center exchange. Enumerate also \(j\) outside common colors with \(0\le j\le\min(L-a,L-b)\). These are all incidence profiles up to the indicated block permutations.
+Put
+\[
+\begin{aligned}
+ r_i&=L-u_i-v_i+g_i,\quad P_A=\prod_i(L-u_i),\quad
+ P_D=\prod_i(L-v_i),\quad P_0=\prod_i r_i,\\
+ E&=\sum_i(u_i-g_i)(v_i-g_i)\prod_{k\ne i}r_k,\quad
+ C=L(a+b-L+j)+(L-a-j)(L-b-j).
+\end{aligned}
+\]
+The source's exact weight formula (18), scaled to integers, is
+\[
+ L^{L+2} W=L^{L+2}-LaP_A-LbP_D+CP_0+LE .
+\]
+Keep a profile precisely when this value is at most \(L^2U_2(L)\); others cannot improve the canonical upper bound. For each of the five \(L\)'s the enumeration leaves exactly the same six candidates (modulo the already imposed block order and \(a\le b\)):
+\[
+\begin{array}{c|l}
+\text{profile}&\text{multiset of block triples, writing }uv=(u,v,0)\\ \hline
+1&21,\ 01,\ (11)^{L-2}\\
+2&12,\ 10,\ (11)^{L-2}\\
+3&00,\ (11)^{L-1}\\
+4&(11)^L\\
+5&01,\ (11)^{L-1}\\
+6&10,\ 01,\ (11)^{L-2}.
+\end{array}
+\]
+All have \(j=0\); outside private counts are determined by \(a,b\). The numbers of prefilter incidence profiles, including the discarded ones, are \(13957,56720,218353,802282,2833768\), respectively for \(L=6,\ldots,10\).
+
+\subsection{Rational capacity verification}
+For each remaining profile, size-\(L\) minimal hitting sets are forced, and no such forced set is contained in a larger minimal hitting set. The remaining minimal hitting sets are covered by nonforced members of a completion. Assign a nonnegative rational dual weight \(y_H\) to each such minimal hitting set \(H\), requiring
+\[
+ \sum_{\substack{H\supset C\\ |H|>L}}y_H\le1
+ \quad\text{for every \(L\)-set \(C\).}
+\]
+Then the number of nonforced covering members is at least \(\left\lceil\sum_H y_H\right\rceil\). This is the elementary capacity argument of \cite[Section 5.1]{A}. We supply the full rational dual coefficients, grouped into symmetry orbits, and a solver-free exact verifier.
+
+More explicitly, each block is split into the four color categories of counts \((g_i,u_i-g_i,v_i-g_i,r_i)\), and the outside colors into the three categories of counts \((j,L-a-j,L-b-j)\). A signature is the vector of numbers of selected colors in these categories. The verifier independently enumerates minimal hit signatures, testing the private-list criterion: every selected color must hit a list not hit by another selected color. In a minimal hit, a block contributes one color, or two exclusive-center colors if doubled. At most one block can be doubled because its colors must each have a distinct private center; then no outside colors can occur. Outside choices have at most two colors, each private to a center. This is the full finite domain, including no omitted minimal set. Every selected category occurs at most once in any minimal hit, since two indistinguishable colors could not each be essential. Its actual multiplicity is the product of binomial coefficients for its category counts.
+
+Permute colors within each category and permute blocks of identical triple type. To compute orbit multiplicity, multiply the preceding binomial product by the multinomial count of permutations of differing selected patterns among identical blocks. The verifier sorts category count quadruples among identical blocks for canonical orbit keys. Given each minimal hit signature, remove all possible sets of one or two chosen categories to obtain its \(L\)-subset signatures. Aggregate actual incidences by orbit of the \(L\)-set, multiplying by the rational weight assigned to that hit orbit; then divide by actual \(L\)-set orbit size. The load is constant on each orbit, so this computes exactly its load, not an average approximation. Every \(L\)-set that is not in any positive-weight minimal set has zero load. The verifier checks each such capacity and adds the exact forced count.
+
+The verified lower bounds for the six remaining candidates are:
+\[
+\begin{array}{c|rrrrrr}
+L&1&2&3&4&5&6\\ \hline
+6&21151&21151&21038&21038&21038&21294\\
+7&365197&365197&363671&363671&363671&366796\\
+8&7324815&7324815&7300478&7300478&7300478&7347134\\
+9&167200593&167200593&166750527&166750527&166750527&167574070\\
+10&4277437471&4277437471&4267945182&4267945182&4267945182&4284722398
+\end{array}
+\]
+Every value is at least \(U_2(L)\), as desired. Values in the table are lower bounds for the corresponding profiles; equality of such a lower bound with \(U_2(L)\) does not by itself assert existence of an optimal completion for a noncanonical profile.
+
+\section{Exact reproducibility}
+The accompanying artifacts are:
+\begin{itemize}
+\item \texttt{finite.cpp}, a C++17 exhaustive integer enumerator of the type-\(\mathsf S\), \(\mathsf T\), and \(\mathsf C\) domains described above, with outputs \texttt{finite-6.log}, \(\ldots\), \texttt{finite-10.log}.
+\item \texttt{finite-C-cert-6.json}, \(\ldots\), \texttt{finite-C-cert-10.json}, the nonnegative rational weights of the thirty retained candidates. Each file specifies the original incidence triples, outside common count, forced count and rational weight for every positive-weight hit orbit.
+\item \texttt{verify\_finite.py}, a standalone standard-library Python 3 verifier. It compiles and reruns the enumerator, checks the supplied logs and the exact candidate list, then reconstructs every relevant capacity and rational lower bound from scratch. It can also replay the dual verification alone with the \texttt{--logs-only} option.
+\item The supplied exact dual replay output.
+\end{itemize}
+Run \texttt{python verify\_finite.py 6 7 8 9 10} in the artifact directory (requires Python 3 and a C++17 compiler). The linear-program solver used to discover the rational weights is not needed. The proof rests on exact integer exhaustion and exact rational capacity checks. Together with the source's structural reduction and canonical upper bound, this proves the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{A} J. Allagan, B. Bobga Jr., K. Pereyra, F. F. Ngwane and S. Gao, \emph{Beyond the First Two Choice-Number Thresholds of Complete Bipartite Graphs}, arXiv:2612.00371v1 (2026), \url{https://arxiv.org/abs/2612.00371v1}.
+\end{thebibliography}
+\end{document}
+

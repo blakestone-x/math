@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\title{Poisson approximation for all growing fixed-size fringe families: a resolution of the Cai--Devroye question}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cai and Devroye (2017, Section 6) asked whether their total-variation Poisson approximation for growing families of fixed-size fringe subtrees holds without the condition that the family has vanishing relative probability among trees of that size. We prove that it does, under their original critical finite-variance offspring assumptions. The argument obtains a uniform-scale smoothing property by exposing collars and interior sums of disjoint blocks of the conditioned degree bridge, then combines it with their existing central limit theorem. All families are covered, including the family of all trees of the growing size.
+\end{abstract}
+\noindent\textbf{Status.} Complete proof passed two independent internal cold mathematical audits. External review and priority remain outstanding.
+
+\section{Statement}
+Let $\xi$ be an offspring distribution on the nonnegative integers with mean one and variance $0<\sigma^2<\infty$. Let $\mathcal T$ be its plane Galton--Watson tree, and $\mathcal T_n$ its conditioning on order $n$, along admissible $n$. Write $\mathcal S_k$ for the set of all plane trees of order $k$. For any $A\subseteq\mathcal S_k$ let
+\[
+ p=\pi(A)=\PP(\mathcal T\in A),\qquad
+ N_A(\mathcal T_n)=|\{v:\mathcal T_{n,v}\in A\}|,
+\]
+where $\mathcal T_{n,v}$ is the fringe subtree rooted at $v$.
+\begin{theorem}\label{main}
+If $k=k_n\to\infty$, $k=o(n)$ and $A=A_n\subseteq\mathcal S_k$ is arbitrary, then
+\[
+ \boxed{\TV\left(\mathcal L(N_A(\mathcal T_n)),\operatorname{Poisson}(n\pi(A))\right)\longrightarrow0.}
+\]
+\end{theorem}
+This removes precisely the additional hypothesis $\pi(A_n)/\pi(\mathcal S_{k_n})\to0$ in Cai--Devroye \cite[Theorem 1.4(iv)]{CD}. They explicitly propose removing it in the first question of Section 6. Their parts (i)--(iii) already establish the weak Poisson and normal laws; we use these as prior theorems, and supply the missing total-variation step.
+
+If $p=0$ the count is zero almost surely (all tree words in the family have product probability zero). We may disregard these terms. Put $\lambda=np$. By the cycle lemma and lattice local central limit theorem (LLT), as also recorded in \cite[Lemma 2.4]{CD},
+\[
+ p\le \PP(|\mathcal T|=k)=O(k^{-3/2}),\qquad kp=o(1).
+ \tag{1}
+\]
+For $\lambda$ bounded, any subsequence has a further subsequence on which $\lambda\to\mu\in[0,\infty)$; the prior weak Poisson limits imply total variation convergence on the nonnegative integers (point probabilities and tightness), and $\operatorname{Poisson}(\lambda)\to\operatorname{Poisson}(\mu)$ in total variation. It thus suffices by subsequence selection to prove the theorem when $\lambda\to\infty$. Throughout the rest of the proof impose this condition.
+
+\section{Cyclic degree bridge and nonoverlap}
+Let $X_1,\ldots,X_n$ be i.i.d. copies of $\xi$, $S_n=\sum_i X_i$, and let $\widetilde X$ have their conditional joint law given $S_n=n-1$. By the cycle lemma, cyclic rotation of the bridge to its unique valid tree preorder degree sequence gives $\mathcal T_n$ in distribution. Each tree of order $k$ is encoded by a length-$k$ valid degree word with total $k-1$ and with every proper prefix having cumulative degree-minus-one sum nonnegative. Let $\mathcal W_A$ be the set of these words for trees in $A$, whose unconditioned total word probability is $p$. The cyclic count $N$ of starts whose length-$k$ window belongs to $\mathcal W_A$ is invariant under rotation and equals $N_A(\mathcal T_n)$ in distribution. In a valid preorder sequence a fringe subtree's word ends at the first cumulative degree-minus-one sum of $-1$ from its start, so a matching window cannot improperly wrap past the end of the tree.
+
+Distinct matching windows cannot overlap in a cyclic bridge. Indeed after rotation to a valid tree they correspond to fringe subtrees of the same order, which are either disjoint or have strictly nested vertex sets (the latter impossible at equal order). Also in any linear degree word, two overlapping valid tree words of the same length are impossible: a start internal to the first valid tree word encodes a proper descendant's subtree, whose first sum of $-1$ occurs before $k$ steps. Appending letters cannot alter this first hit. We use this observation even without the whole-word bridge condition.
+
+For a specified individual window and two specified disjoint windows, their bridge probabilities are respectively
+\[
+ p\frac{\PP(S_{n-k}=n-k)}{\PP(S_n=n-1)},\qquad
+ p^2\frac{\PP(S_{n-2k}=n-2k+1)}{\PP(S_n=n-1)}.
+\]
+Both ratios are bounded by a fixed constant for large $n$, using the LLT and $k=o(n)$; the denominator is bounded below by $c n^{-1/2}$ along admissible $n$. This remains true for a periodic offspring lattice: the numerator is either zero or has the uniform LLT upper bound. Hence
+\[
+ \EE N=O(\lambda),\quad
+ \PP(\text{both specified windows match})\le C p^2
+ \tag{2}
+\]
+for all distinct starts, including overlapping ones whose joint probability is zero.
+
+\section{Conditionally independent counts in blocks}
+Partition the $n$ cyclic sites into $B=\lfloor n/(5k)\rfloor$ consecutive full blocks of length $5k$ and a final remainder of fewer than $5k$ sites. Reveal the entire remainder and the first and last $k$ sites of each full block (the collars). Also reveal the sum $R_j$ of the $3k$ unrevealed interior sites in each block $j$. Let $\mathcal F$ denote all this revealed information under the bridge law. Given $\mathcal F$, interiors of distinct full blocks are independent, each distributed as $3k$ independent degrees conditioned on its own sum. This follows directly by conditioning a product measure: the revealed sums already impose the global bridge equation, and no further constraint mixes interiors.
+
+Every window crossing a full-block boundary or the remainder boundary is completely revealed: it has length $k$ and thus lies in the neighboring collars and possibly the revealed remainder, even if the cyclic window crosses several such boundaries. Every other window is contained in a single full block or the remainder. Write
+\[
+ N=N_0+\sum_{j=1}^B Y_j,
+\]
+where the revealed contribution $N_0$ is $\mathcal F$-measurable, and $Y_j$ counts all matching starts whose windows lie wholly inside full block $j$. The $Y_j$ are conditionally independent.
+
+Fix a sufficiently large constant $K$, and call an interior sum typical if $|R_j-3k|\le K\sqrt k$. For any such feasible sum $s$, the conditional marginal probability of a specified window entirely inside the interior is
+\[
+ p\frac{\PP(S_{2k}=s-(k-1))}{\PP(S_{3k}=s)}\ge c_K p.
+ \tag{3}
+\]
+Here the numerator and denominator are on their proper lattice classes: positive $p$ implies $k-1$ is a feasible $k$-sum, and $s$ is a feasible $3k$-sum, so the remaining sum belongs to the $2k$ lattice. It is within $K\sqrt k+1$ of its mean. The lattice LLT gives a uniform positive lower bound times $k^{-1/2}$ on such central lattice masses, and a uniform upper bound for the denominator. (For finite variance and maximal lattice span, all central points in the appropriate lattice have this asymptotic, regardless of gaps in the original support.)
+
+Likewise any two distinct windows inside the interior either overlap and cannot both be valid, or are disjoint with conditional joint probability
+\[
+ p^2\frac{\PP(S_k=s-2(k-1))}{\PP(S_{3k}=s)}\le C_K p^2,
+\]
+by the LLT upper bound for the numerator and the typical-sum lower bound for the denominator. There are $2k+1$ interior starts. If $Z_j$ denotes their matching count, (3) and the second factorial-moment bound give
+\[
+ \PP(Z_j\ge1\mid\mathcal F)\ge \EE(Z_j\mid\mathcal F)-\tfrac12\EE(Z_j(Z_j-1)\mid\mathcal F)
+ \ge c k p
+ \tag{4}
+\]
+for every typical sum, for some fixed $c>0$ and sufficiently large $n$, by $kp=o(1)$.
+
+A positive fixed fraction of the $B$ sums is typical with probability tending to one under the bridge. To justify transfer from independent sums, split the full blocks into two groups of nearly equal cardinality. Under the unconditioned degree law their interior sums are independent of each other, and Chebyshev's inequality gives typical probability at least $1-3\sigma^2/K^2$, say at least $0.9$ by fixed $K$. Since $B\to\infty$, the fraction typical in each group exceeds $0.8$ with probability tending to one under the product law. The event of failure for one group depends only on its interior sites. For any event $E$ depending on a fixed set of $l$ sites with $n-l$ of order $n$,
+\[
+ \PP(E\mid S_n=n-1)\le
+ \frac{\sup_s\PP(S_{n-l}=s)}{\PP(S_n=n-1)}\PP(E)\le C\PP(E)
+\]
+by independence and the LLT. Each group has complement of order $n$, so transfer and a union bound prove the claimed high-probability typical fraction.
+
+Put $a_j=\PP(Y_j=0\mid\mathcal F)$, $b_j=\PP(Y_j=1\mid\mathcal F)$ and $e_j=\PP(Y_j\ge2\mid\mathcal F)$. From (2) and at most $5k$ starts per block,
+\[
+ \EE\sum_j e_j \le C B k^2p^2=O(\lambda kp)=o(\lambda).
+ \tag{5}
+\]
+Also $\EE\sum_j(1-a_j)\le \EE N=O(\lambda)=o(B)$ since $\lambda/B\asymp kp=o(1)$. Markov's inequality implies, with probability tending to one, all of the following: at least $0.8B$ blocks typical; only $o(B)$ blocks have $a_j<1/2$; and $\sum_j e_j=o(\lambda)$. For typical blocks with $a_j\ge1/2$, (4) gives $b_j\ge c kp-e_j$, because $Z_j\le Y_j$. Therefore on an event of probability tending to one,
+\[
+ \sum_{j=1}^B a_j b_j
+ \ \ge\ \tfrac12 \sum_{\substack{j\text{ typical}\\ a_j\ge1/2}} b_j
+ \ \ge\ c'\lambda
+ \tag{6}
+\]
+with fixed $c'>0$, using $Bkp\asymp\lambda$ and (5).
+
+\section{Smoothing at the normal scale}
+We record an elementary smoothing bound for independent integer-valued variables $Y_j$ with masses $a_j,b_j$ at $0,1$. Each can be represented as a mixture of a fair Bernoulli variable with weight $\alpha_j=2\min(a_j,b_j)$ and a residual distribution: subtract $\alpha_j/2$ from each of the two masses, and normalize the remaining masses if their total is positive. Use independent selectors and independent component variables. Given the selectors and all nonselected variables, the sum has distribution of a translated $\operatorname{Binomial}(L,1/2)$, where $L$ is the number of fair-Bernoulli selections. The total variation distance of a unimodal integer distribution from its unit translate equals its largest point mass, by summing telescoping absolute successive differences. Thus for the binomial it is at most $C/\sqrt{L+1}$, using the central binomial coefficient bound. If $\nu=\sum_j\alpha_j$, independence of selectors gives variance of $L$ at most $\nu$; when $\nu\ge1$, Chebyshev bounds $\PP(L<\nu/2)\le4/\nu$. Averaging the translated-binomial bounds gives
+\[
+ \TV\left(\mathcal L\left(\sum_jY_j\right),
+                 \mathcal L\left(1+\sum_jY_j\right)\right)
+ \le \frac{C}{\sqrt{1+\sum_j\min(a_j,b_j)}} .
+ \tag{7}
+\]
+The constant may be enlarged for $\nu<1$.
+
+Apply (7) conditionally on $\mathcal F$, including the revealed translation $N_0$. Since $\min(a,b)\ge ab$ for probabilities in $[0,1]$, (6) yields conditional unit-shift distance at most $C/\sqrt\lambda$ on a good event of probability tending to one. We do not need a rate for this good event.
+
+For fixed $\delta>0$, let $U$ be independent uniform on the integers $0,\ldots,L_n-1$, where $L_n=\max(1,\lfloor\delta\sqrt\lambda\rfloor)$. Repeated unit shifts and convexity of total variation imply, on the good conditional event,
+\[
+ \TV(\mathcal L(N\mid\mathcal F),\mathcal L(N+U\mid\mathcal F))
+ \le C L_n/\sqrt\lambda.
+\]
+On the bad event use the trivial bound one. Average over $\mathcal F$ to obtain
+\[
+ \limsup_n\TV(\mathcal L(N),\mathcal L(N+U))\le C\delta.
+ \tag{8}
+\]
+The bad-event probability is counted once, not multiplied by the number of shifts; this avoids needing a quantitative conditional concentration rate. For $Q_\lambda\sim\operatorname{Poisson}(\lambda)$, unimodality and its maximal point mass $O(\lambda^{-1/2})$ give similarly
+\[
+ \limsup_n\TV(\mathcal L(Q_\lambda),\mathcal L(Q_\lambda+U))\le C\delta.
+ \tag{9}
+\]
+
+By the existing Cai--Devroye \cite[Theorem 1.4(iii)]{CD}, $(N-\lambda)/\sqrt\lambda$ converges in distribution to a standard normal. The same holds for $(Q_\lambda-\lambda)/\sqrt\lambda$. Since the limiting CDF is continuous, the CDF convergence is uniform, so $\varepsilon_n=\sup_j|\PP(N\le j)-\PP(Q_\lambda\le j)|\to0$. Uniform smoothing satisfies for each $j$
+\[
+ |\PP(N+U=j)-\PP(Q_\lambda+U=j)|\le 2\varepsilon_n/L_n.
+\]
+For any fixed $R>0$, summing over $|j-\lambda|\le R\sqrt\lambda$ yields $O(R\varepsilon_n/\delta)\to0$. Outside that interval the sum of the two tails is arbitrarily small as $R\to\infty$, by the two weak limits and $0\le U/\sqrt\lambda\le\delta$. Hence for each fixed $\delta>0$,
+\[
+ \TV(\mathcal L(N+U),\mathcal L(Q_\lambda+U))\to0.
+\]
+By (8)--(9) and the triangle inequality, the limsup unsmoothed distance is at most $C'\delta$ for every $\delta>0$. Letting $\delta\downarrow0$ proves Theorem \ref{main} in the divergent-mean regime and therefore in all regimes.
+
+\section*{Prior work and scope}
+The original bridge model, normal limit and bounded-mean Poisson limits are prior \cite{CD}; our contribution is the conditional independent block smoothing that closes their total-variation question without the relative-rarity restriction. Recent Kortchemski--Vetter \cite{KV} obtain broad Poisson approximations for microscopic marked fringe patterns when the mean remains bounded, and a law of large numbers when the mean diverges. Their conclusions do not supply the divergent-mean total-variation theorem proved here. Berzunza Ojeda, Holmgren and Janson \cite{BOHJ} establish total-variation bounds for specific growing fringe trees and other Poisson/normal limits, including size-specific bounded-mean convergence; they do not establish the arbitrary-family divergent-mean total-variation result. We use no bounded-support or exponential-moment condition. The proof depends on equal-size fringe words and their nonoverlap; it does not claim corresponding Poisson approximation for general non-fringe patterns or fixed-size mixtures of unequal growing orders. Targeted primary-source and citation searches on December 23, 2026 found no matching full result; priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{CD} X. S. Cai and L. Devroye, A study of large fringe and non-fringe subtrees in conditional Galton--Watson trees, ALEA 14 (2017), 579--611, doi:10.30757/ALEA.v14-29, \url{https://alea.impa.br/articles/v14/14-29.pdf}, Theorem 1.4 and Section 6.
+\bibitem{BOHJ} G. Berzunza Ojeda, C. Holmgren and S. Janson, Large fringe trees for random trees with given vertex degrees, \url{https://arxiv.org/abs/2604.06012v2} (2026), Sections 3--6.
+\bibitem{KV} I. Kortchemski and L. Vetter, Rare subtree patterns in size-conditioned Bienaym\'e trees: Poisson approximation and declumping, \url{https://arxiv.org/abs/2607.22291v1} (2026).
+\end{thebibliography}
+\end{document}
+
