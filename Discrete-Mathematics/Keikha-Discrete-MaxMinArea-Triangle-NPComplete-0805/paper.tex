@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\title{Discrete imprecision makes maximum minimum triangle area NP-complete}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Keikha, L\"offler and Mohades proved that maximizing the minimum triangle area of a realization of imprecise planar points is NP-hard for a continuous model of parallel line segments, and conjectured the same for the discrete model. We establish the discrete conjecture for triangles in a stronger restricted form: deciding whether a realization of strictly positive minimum triangle area exists is NP-complete even when each imprecise point is specified by exactly two possible locations, all locations are distinct integer lattice points, and their coordinates have magnitude polynomial in the number of input sets. The reduction is from 3-SAT and uses only prescribed collinear triples, with a deterministic polynomial-time geometric realization. The same reduction yields a fixed positive decision threshold and excludes any finite multiplicative approximation guarantee for the maximization problem unless $\mathrm{P}=\mathrm{NP}$.
+\end{abstract}
+
+\section{Problem and main result}
+An imprecise point in the discrete model is a nonempty finite set $S_i\subseteq\Z^2$ of possible locations. A realization is a choice of one point $p_i\in S_i$ for each $i$. For a realization of $N\ge3$ imprecise points define
+\[
+ \Delta(p_1,\dots,p_N)
+ =\min_{1\le i<j<k\le N}
+ \frac12\left|\det\bigl(p_j-p_i,\ p_k-p_i\bigr)\right|.
+\]
+As in Keikha, L\"offler and Mohades \cite[Section~4]{KLM}, collinear triples of selected points count as zero-area triangles. The objective in their MaxMinArea problem is to maximize this quantity over realizations. Their algorithmic and hardness results concern continuous imprecision modeled as parallel line segments; in Section~8 they explicitly conjecture NP-hardness also for the discrete model, in which each imprecise point is a finite set of locations.
+
+\begin{theorem}\label{thm:main}
+Given $N\ge3$ pairwise disjoint two-element sets $S_i\subset\Z^2$ whose coordinates have magnitude $O(N^6)$, it is NP-complete to decide whether there exists a realization with $\Delta>0$. It is equivalently NP-complete to decide whether there exists a realization with $\Delta\ge1/2$, or with $\Delta>1/4$.
+\end{theorem}
+
+In particular every set has exactly two alternatives, not merely at most two; no singleton sets are required. The polynomial coordinate bound implies strong NP-hardness in the usual sense of bounded numerical magnitudes. The theorem settles the discrete model conjecture for triangles; it concerns arbitrary finite location sets and does not require the segments between their options to be parallel.
+
+\section{Combinatorial encoding}
+We reduce from 3-SAT. Each clause has three literal occurrences. Repeated variables and repeated literals cause no difficulties: every \emph{occurrence} is given its own pair of choices, and tied to the appropriate master variable. We may restrict to inputs with at least one clause; this does not affect NP-hardness.
+
+Let $\Phi$ have $n$ variables and $m$ clauses. For every variable $v$, make a master set
+\[
+ S_v=\{v^0,v^1\},
+\]
+with two distinct locations representing Boolean values $0,1$. For each of the $3m$ literal occurrences $\omega$ of variable $v(\omega)$, make a separate occurrence set
+\[
+ S_\omega=\{\omega^0,\omega^1\},
+\]
+whose values also refer to the Boolean value of the underlying variable, not the truth value of the literal. Let $f(\omega)\in\{0,1\}$ be the unique value that makes this literal false. For a clause with its three distinct occurrences $\omega_1,\omega_2,\omega_3$, prescribe the three points
+\[
+ \omega_1^{f(\omega_1)},\
+ \omega_2^{f(\omega_2)},\
+ \omega_3^{f(\omega_3)}
+\]
+to be collinear. Even if variables repeat within a clause, its three \emph{occurrence locations} are distinct points belonging to different sets.
+
+For every occurrence $\omega$ of $v$ we must forbid the two inconsistent pairs
+\[
+  \{v^0,\omega^1\},\qquad
+  \{v^1,\omega^0\}.
+\]
+For each such pair $\{a,b\}$ introduce a new helper set
+\[
+ H_{a,b}=\{h_{a,b}^{(1)},h_{a,b}^{(2)}\},
+\]
+where both locations lie on the line through $a,b$. They are new distinct points. Consequently, whichever of its two alternatives is selected, the helper creates a collinear triple if both $a$ and $b$ are selected. There are $6m$ helpers (two per occurrence); no point is shared between sets. We require that the entire coordinate pool have no collinear triples except triples on the specified clause lines and helper lines. Each clause line will contain exactly its three false-occurrence points; each helper line will contain exactly its specified two base points and its own two helper options.
+
+The next section shows that these incidence requirements are achievable with polynomially bounded integer coordinates. Assuming this construction for the moment, the equivalence with satisfiability is immediate.
+
+If $\Phi$ is satisfiable, choose the master variable values according to a satisfying assignment, and choose the same value for every occurrence of that variable. Choose either option in each helper set. No helper line can yield a collinear selected triple: the two defining base options are inconsistent, hence cannot both be selected, and only one helper option is selected. No clause line can yield a collinear selected triple, because at least one literal is true and its false option is absent. By the incidence requirements there is no collinear selected triple. Thus $\Delta>0$.
+
+Conversely, suppose a realization has no collinear selected triple. For every occurrence its Boolean choice must agree with its master: otherwise both points of one inconsistent pair are selected, together with one point of its corresponding helper, yielding a collinear triple. These choices therefore define a consistent Boolean assignment. If any clause were false, all three of its false-occurrence options would be selected, yielding its prescribed collinear triple. Hence every clause is satisfied.
+
+\section{Deterministic integer realization}
+The total number of locations in the construction is
+\[
+ T=2n+6m+12m=2n+18m.
+\]
+Set $K=2T^2+2$. We use two elementary geometric selection procedures. In the following, forbidden lines and forbidden points are explicit finite lists and tests of line membership are exact integer determinant tests.
+
+\begin{lemma}[Free selection]\label{lem:free}
+Given at most $T$ previous integer points, one can find an integer point in the grid $\{1,\ldots,K\}^2$ distinct from the previous points and on no line determined by a pair of distinct previous points.
+\end{lemma}
+\begin{proof}
+There are at most $\binom T2$ pair lines. Any line intersects the $K$ by $K$ grid in at most $K$ lattice points: for a nonvertical line there is at most one for each first coordinate, and for a vertical line at most $K$. The total number of excluded grid points is at most $\binom T2K+T<K^2$. Thus a suitable point exists, and scanning the grid and testing every candidate is deterministic polynomial time in $T$.
+\end{proof}
+
+\begin{lemma}[Selection on a line]\label{lem:line}
+Given two distinct integer points $u,v$ specifying a line $\ell$, at most $T$ previous points, and a list of at most $\binom T2+T$ forbidden lines distinct from $\ell$, one can choose a new integer point on $\ell$ distinct from all previous points and off all forbidden lines, with coordinates of magnitude at most
+\[
+ (2K+3)B,\qquad B=\max(\|u\|_\infty,\|v\|_\infty).
+\]
+The choice is deterministic polynomial time in $T$ and the bit lengths of the input coordinates.
+\end{lemma}
+\begin{proof}
+Use the $K$ distinct candidates $u+j(v-u)$ for $j=2,\ldots,K+1$. Each forbidden line distinct from $\ell$ excludes at most one candidate, as does each previous point. Since
+\[
+ \binom T2+2T<K=2T^2+2
+\]
+for $T\ge1$, at least one candidate is available. Each candidate has norm at most $B+2B(K+1)=(2K+3)B$. Scan candidates and test their incidences exactly.
+\end{proof}
+
+We construct the base points (all master and occurrence options) in stages.
+
+\medskip
+\noindent\textbf{Stage 1: clause false points.}
+Process clauses one at a time. For each clause choose the first and second false-occurrence points by Lemma~\ref{lem:free}, each time including all previously chosen base points in the exclusion test. Their joining line $\ell$ contains no other previous point: when the second was chosen, membership in a line determined by the first and any earlier point was forbidden. Choose the third false-occurrence point on $\ell$ by Lemma~\ref{lem:line}, declaring forbidden all previous pair lines other than $\ell$ itself, and excluding all previous point locations. This introduces exactly the intended collinear triple; any new collinear triple must consist of the new point and two earlier points, and the only permitted pair line is $\ell$ with its two intended endpoints. Future free choices and third-point choices will not add unrelated base points to this clause line.
+
+\medskip
+\noindent\textbf{Stage 2: all other base points.}
+Choose the remaining option of each occurrence and both master options of each variable using Lemma~\ref{lem:free}, always including the entire current base pool. Thus after the base construction, the only collinear base triples are the false-occurrence triples of individual clauses. Clause lines are distinct and contain exactly their prescribed three base points. Every master option lies on no collinear triple of base points.
+
+\medskip
+\noindent\textbf{Stage 3: helper lines.}
+Precompute the line through each of the $6m$ inconsistent pairs. Each such line has exactly two base points, namely its defining pair: otherwise it would contain a collinear base triple involving a master option, which Stage~2 excludes. The helper lines are pairwise distinct. In fact if two different inconsistent pairs defined the same line, their union would have at least three distinct base points including a master option, which is impossible. The pairs themselves are different because the occurrence locations are separately named and distinct and the two forbidden combinations for a given occurrence differ. No helper line equals a clause line.
+
+Process the helper lines in any deterministic order. On the line $\ell$ of the current forbidden pair $\{a,b\}$ choose its first and second helper locations sequentially using Lemma~\ref{lem:line} with $u=a,v=b$. At each choice, exclude every previously chosen point, every line determined by any pair of previous points other than $\ell$, and every \emph{other precomputed helper line}. The number of pair lines is at most $\binom T2$ and the number of other helper lines at most $6m\le T$. Therefore Lemma~\ref{lem:line} applies, including for the second helper option. Excluding all other precomputed helper lines ensures that earlier helpers do not lie on any future helper line. Excluding all previously determined pair lines distinct from $\ell$ ensures that no new unintended collinear triple is created.
+
+Inductively, the current helper line contains no earlier helper point other than its own first option when the second is inserted. Hence every helper line in the completed coordinate pool contains exactly the intended base pair and its own two helper options. No additional base triple or helper-containing triple lies on any other line: any such triple would have a last inserted point, and the line through its two earlier points would have been excluded, except when it was precisely that point's designated clause or helper line. This proves the full incidence claim used in Section~2. In particular, although a helper line contains four points, a realization selects at most one of the two helper options, so its collinear selected triples are exactly the ones used in the satisfiability argument.
+
+\medskip
+\noindent\textbf{Coordinate and time bounds.}
+Free choices lie in a grid of coordinate magnitude at most $K$. The endpoints of each clause line are free choices, so any third false-occurrence point has coordinate magnitude at most $(2K+3)K=O(K^2)$ by Lemma~\ref{lem:line}. All base points therefore have magnitude $O(K^2)$. The two endpoints used for every helper line are base points, never another helper point, so helper choices have coordinate magnitude $O(K^3)=O(T^6)$. The number of final sets is $N=n+3m+6m=n+9m=T/2$, giving the claimed $O(N^6)$ bound. Every coordinate has $O(\log N)$ bits. All point and line tests are integer determinant computations on these polynomially bounded coordinates. The grid scans and along-line scans examine polynomially many candidates and tests, so the entire reduction is deterministic polynomial time. The sets are pairwise disjoint because every placement excludes all previous points.
+
+\section{Complexity and consequences}
+Membership in NP follows directly: a certificate specifies one of the two points in every set, and all $\binom N3$ determinants in the definition of $\Delta$ can be tested in polynomial time. By the construction and satisfiability equivalence, deciding whether $\Delta>0$ is NP-hard even with the specified coordinate and cardinality restrictions. This proves NP-completeness. For integer points, every determinant is integral, so each triangle either has area zero or at least $1/2$. Consequently the three decision conditions in Theorem~\ref{thm:main} are equivalent.
+
+The maximization problem on the constructed instances has a gap:
+\[
+ \operatorname{OPT}=0\quad\text{if }\Phi\text{ is unsatisfiable},
+ \qquad
+ \operatorname{OPT}\ge\tfrac12\quad\text{if }\Phi\text{ is satisfiable}.
+\]
+Any polynomial-time algorithm which returns a realization with a finite positive multiplicative approximation guarantee for this nonnegative objective would distinguish these alternatives by testing whether its returned area is positive. Therefore no such guarantee is possible unless $\mathrm{P}=\mathrm{NP}$, even for pairwise disjoint two-point sets with polynomially bounded integer coordinates. Scaling all coordinates by a fixed integer also scales the positive gap quadratically, if a different fixed positive area threshold is desired.
+
+\section{Scope and research status}
+The theorem answers the triangle ($k=3$) case of the discrete finite-location conjecture in \cite{KLM}; it makes no assertion for $k>3$ polygons. It uses arbitrary two-element location sets, which need not be represented by endpoints of parallel segments. It does not assert an analogous extra restriction on relative positions or directions of the two choices. The proof inherits the SAT/collinearity idea from the continuous hardness context of \cite[Section~4.1 of arXiv v2; journal Section~5.1]{KLM}, but uses a separate occurrence consistency construction and explicit deterministic integer incidence control in the discrete model.
+
+This manuscript was developed with substantial AI assistance and is offered for independent mathematical checking. It has not undergone external peer review. A literature check on December 23, 2026, including targeted searches for discrete MaxMinArea, colored general-position transversals, and the direct full-text WRS index (then 12,382 indexed versions and 93,134 pages), found the 2021 conjecture and related uncolored general-position-subset hardness, but no matching prior proof of the precise discrete formulation. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{KLM}
+V.~Keikha, M.~L\"offler, and A.~Mohades,
+\emph{Largest and smallest area triangles on imprecise points},
+Computational Geometry: Theory and Applications \textbf{95} (2021), Article 101742.
+\href{https://arxiv.org/abs/1712.08911}{arXiv:1712.08911}.
+See Sections~4, 5, and 8.
+\end{thebibliography}
+\end{document}
