@@ -1,5 +1,12 @@
 # Audited research releases — 22 December 2026
 
+## Latest practical and structural results (Dec 23 UTC)
+
+- [Riis p=1/16: exact practical cutoff of 56 bits and length 434](../../Combinatorial-Games/Riis-p16-Practical-Cutoff-0112/README.md) — A complete exact certificate reduces unrestricted common-composition comparison at p=1/16 to full reciprocal bit-weight below 56; beyond the cutoff strict mean order holds regardless of residual border structure. Combined with independently proved all-length exclusions through three ones, any equal-length strict triangle must have length below 434 and at least four ones. This is a major effective reduction, not the completed conjecture.
+- [Basis-cover negative correlation for sparse paving matroids and low ranks](../../Matroid-Theory/HMWX-Basis-Cover-Sparse-Paving-0110/README.md) — Answers the Huh–Michałek–Wang–Xiao basis-cover conjecture for every uniform sparse paving matroid (including nonrealizable), and weighted arbitrary matroids of rank at most three and specified symmetric cover families. Supplies a stronger pointwise uniform bound in high rank and an exact weighted boundary reduction. General weighted high-rank sparse paving and unrestricted matroid/augmented Chow conjectures are not claimed.
+- [Quadratic support-sensitive rank bound for diagonal weak SOS](../../Algebraic-Geometry/Diagonal-Weak-SOS-Support-Sensitive-Rank-0113/README.md) — If a negative monomial has M coordinates outside its support, the stated sharp graph-counting estimate yields a quadratic lower bound for nonnegative diagonal products; implies the desired weak-SOS threshold for fixed degree at sufficiently large dimension or sublinear negative support. Full diagonal weak SOS conjecture with arbitrary support and nondiagonal forms remains open.
+
+
 ## Broader audited advances (Dec 23 UTC)
 
 - [Effective eventual mean order for all rational unfair coins](../../Combinatorial-Games/Riis-All-Rational-Global-Effective-Decision-0103/README.md) — For every fixed rational unfair Bernoulli bias there is an effective finite weight cutoff beyond which every comparison of distinct profiles follows strict mean order, even for different lengths and compositions. This proves decidability of existence of any strict cycle or triangle with equal-length/composition restrictions at each rational input. It does not decide the remaining finite p=1/16 question, and the first general cutoff is very large.

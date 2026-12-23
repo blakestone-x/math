@@ -1,0 +1,8 @@
+function C(n,k){if(k<0||k>n)return 0n;k=Math.min(k,n-k);let z=1n;for(let i=1;i<=k;i++)z=z*BigInt(n-k+i)/BigInt(i);return z}
+let comparisons=0;
+for(let d=4;d<=60;d++)for(let q=2;q<=80;q++){let upper=C(q+d,d);for(let k=1;k<d;k++){let z=C(q+k,k),lo=z-z/BigInt(Math.max(q,k)+1);if(lo**BigInt(d)<upper**BigInt(k))throw Error(JSON.stringify({d,q,k,lo:String(lo),upper:String(upper)}));comparisons++}}
+function pop(x){let n=0;for(;x;x&=x-1)n++;return n}
+function allbases(n,r){return Array.from({length:1<<n},(_,i)=>i).filter(i=>pop(i)===r)}
+let seed=194265;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}
+let sampledMats=0,setsChecked=0;for(let d=4;d<=5;d++)for(let q=2;q<=5;q++)for(let z=0;z<50;z++){let n=d+q,all=allbases(n,d),forbid=[];for(let j=0;j<700;j++){let a=all[rnd(all.length)];if(!forbid.includes(a)&&forbid.every(b=>pop(a&b)<=d-2)&&rnd(3)!==0)forbid.push(a)}let bs=all.filter(b=>!forbid.includes(b));if(!bs.length)throw Error("empty");let totals=Array(1<<n).fill(0);for(let b of bs)for(let I=b;;I=(I-1)&b){totals[I]++;if(!I)break}for(let I=0;I<totals.length;I++)if(totals[I]){let k=d-pop(I);if(BigInt(totals[I])**BigInt(d)<BigInt(bs.length)**BigInt(k))throw Error(JSON.stringify({d,q,I,bi:totals[I],b:bs.length,forbid}));setsChecked++}sampledMats++}
+console.log(JSON.stringify({binomialComparisons:comparisons,sampledSparsePavingMatroids:sampledMats,pointwiseSetsChecked:setsChecked}))

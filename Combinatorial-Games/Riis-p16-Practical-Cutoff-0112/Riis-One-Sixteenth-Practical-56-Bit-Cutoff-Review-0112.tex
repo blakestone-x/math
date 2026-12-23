@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A 56-bit cutoff for equal-length independent races at the one-sixteenth coin}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce the previously proved effective but enormous all-residual cutoff at $p=1/16$ to the explicit condition $-\log_2 u\ge56$, where $u$ is the common full-word probability. Every common-composition comparison above this threshold follows strict mean order, and in particular no equal-length strict triangle exists for any $n\ge616$. The proof combines certified logarithmic residue spacing with an exact finite residual border-profile search, based on geometric period descriptors and integer lattice pruning. Together with the earlier three-one exclusion, the bound improves to 434. The remaining finite lengths are not decided here.
+\end{abstract}
+\noindent\textbf{Status.} Author computations and two independent exact replays passed, together with independent mathematical cold review. External referee review is outstanding. The full finite conjecture remains unresolved.
+
+\begin{theorem}\label{main}
+At $p=1/16$, for any common composition of two nonempty words having full probability $u\le2^{-56}$, distinct border profiles are strictly ordered by mean waiting time in independent half-credit races. No strict equal-length triangle occurs at any length $n\ge616$.
+\end{theorem}
+Riis's Section 9 common-composition restriction applies to equal-length triangles at this bias~\cite{riis}. The length conclusion follows from the theorem because each letter contributes more than $1/11$ to $-\log_2 u$: indeed $q^{-11}>2$, or $16^{11}>2\cdot15^{11}$. We use the global cutoff and geometric approximations from our companion manuscript~\cite{global}, which reduce full reciprocal weight $\ge10^{50}$ in natural logarithms, without a bound on residual count. This result contracts and replaces that threshold by using exact computations.
+
+\section{Bit-weight comparison and log-lattice parameters}
+Write $\beta=16/15$, $\ell=\log_2\beta$, $\alpha=4/\ell=\log16/\log\beta$. A border with $z$ zeros and $o$ ones has reciprocal $H=16^o\beta^z$ and bit-weight $w=\log_2 H=4o+\ell z$. The original full bit-weight is $W=\log_2(1/u)$. Let $B$ be a current upper bound on $W$. Canonical top reciprocals for pure zero and one runs are respectively $16H$ and $\beta H$; mixed profiles have canonical top reciprocal $H$. Consequently a log-ratio of canonical top reciprocals, normalized by $\log\beta$, has the form
+\[
+ m\alpha+k,\qquad |m|\le M=\lfloor B/4\rfloor+2,\quad k\in\mathbb Z.
+\]
+For mixed profiles, including a period with counts $z,o\ge1$ and reciprocal bit-weight $\tau=4o+\ell z$ adds to this log-ratio the coefficient
+\[
+ \gamma(z,o)=-\log(1-15^z/16^{z+o})/\log\beta.
+\]
+An absent mixed coefficient has $\gamma=0$. The denominator rigidity lemma in~\cite{global} ensures that the only exact leading-equality cases are either equal mixed top entries and coefficients, or the already handled direct dominance between canonical pure and ignored mixed tops. We strip shared largest entries before comparing, so equal mixed top entries need not be tested.
+
+Our three lattice gates establish positive lower bounds $2^{-E_1},2^{-E_2},2^{-E_3}$ on the absolute normalized log-ratio in the following nonzero cases:
+\begin{itemize}
+\item homogeneous, no mixed period coefficients;
+\item one nonzero mixed coefficient with $\tau\le t_1=E_1+12$;
+\item two mixed coefficients, with one $\tau\le t_1$ and the other $\tau\le t_2=E_2+12$.
+\end{itemize}
+Here $E_2\ge E_1,E_3\ge E_2$. The third case also covers identical coefficient types by the homogeneous bound. Put $U=t_2+E_3+20$.
+
+For residual profiles with maximum bit-weight $w\ge U$ and distinct largest entries, if their two bit-weights differ by at least five, their actual means are separated by at least $H_{\max}/2$ from the universal bound $\mu\le16H$. Otherwise both top weights exceed $w-5$. The geometric approximation of~\cite{global}, normalized in units of $\log\beta>1/16$, bounds the error of ignoring a mixed period of bit-weight $\tau$ by $256\cdot2^{-\tau}$, and including it by $1024\cdot2^{\tau-w_i}$, where $w_i$ is that profile's top bit-weight. The pure canonical approximation has error $\le512\cdot2^{-w_i}$.
+
+If no mixed period has weight at most $t_1$, ignore all, using the first lattice bound. Otherwise include one period of weight $\le t_1$; if the other is pure or has period weight $>t_2$, use the second lattice bound. Otherwise include both and use the third lattice bound. All approximation errors together are at most one eighth of the corresponding lower log-ratio bound: ignoring costs at most $256\cdot2^{-E_i-12}$ per term, and included terms cost at most $1024\cdot2^{t_2-(U-5)}=1024\cdot2^{-E_3-15}$ each. Pure errors are smaller. Canonical-equality dominance cases hold directly against any positive nondecreasing kernel. For remaining distinct profiles the actual mean ratio has absolute logarithm at least $(3/4)2^{-E_3}\log\beta$. Since $1-e^{-x}\ge x/2$ for $0\le x\le1$, their relative mean gap with respect to $H_{\max}$ exceeds $2^{-(E_3+6)}$.
+
+For smaller residual weights $w<U$, rational mean injectivity~\cite{means} gives nonzero mean difference whose denominator divides $15^{z_{\max}}$. The exact inequality $16^{42}>15^{43}$ gives $\log15/\log\beta<42$, so after division by $H_{\max}$ the gap exceeds $2^{-43U}$. A strictly stronger large-weight bound was just shown. Therefore for every non-dominant comparison of distinct residual profiles with weights at most $B$, the relative mean gap exceeds $2^{-43U}$.
+
+For original common-composition words, the positive opponent kernel satisfies $|G_j/G_0-1|\le2nu$ when $nu\le1/1000$, as proved in~\cite{global}. After stripping common largest entries the residual profiles are genuine, and their total absolute differing mass is at most $32H_{\max}$, so replacing the kernel by its constant value changes the normalized race score by at most
+\[
+ 64nuH_{\max}<704 W2^{-W}H_{\max},
+\]
+using $n<11W$. Thus within a current upper bound $B$, it suffices to choose an integer $B'$ with $2^{B'-43U}>704B'$, which strengthens thereafter; all $W\ge B'$ within the bound follow strict mean order (and $nu\le1/1000$ in our ranges). This contracts the upper bound for possible exceptional comparisons.
+
+\section{Exact log-lattice gates}
+Here we give enough detail to reproduce the integer checker. The initial bound $B=2\cdot10^{50}$ follows from~\cite{global}, since $\log2>1/2$. We first use a continued-fraction certificate to contract this enormous value, and then a direct finite inhomogeneous check when its one-count bound becomes modest.
+
+The two logarithms $\log\beta,\log2$ are enclosed by rational sums of $2\sum_{j=0}^{r-1}t^{2j+1}/(2j+1)$, $t=(x-1)/(x+1)$, with upper error $2t^{2r+1}/((2r+1)(1-t^2))$. The checker uses 768-bit dyadic scale throughout and enough terms to give endpoint width at most two units for $\log\beta$. Continued fractions of $\alpha$ are computed by reciprocal interval steps, verifying the endpoints have the same integer part, so every output convergent $P/Q$ is genuine. Taking $Q\ge2M$, for $m,k$ not both zero,
+\[
+ |m\alpha+k|\ge Q^{-1}-M Q^{-2}\ge1/(2Q).
+\]
+Here $mP+kQ\ne0$ because $|m|<Q$ and $P,Q$ coprime; the convergent error is $<1/Q^2$. This gives the first bound.
+
+For any integer period cutoff $t$, enumerate $z,o\ge1$ with $o\le t/4,z\le11t$, retaining precisely $15^z2^t\ge16^{z+o}$. This includes exactly all mixed periods of weight at most $t$. To enclose $\gamma(z,o)$, start with outward dyadic bounds on $\rho=15^z/16^{z+o}$ and use the series $-\log(1-\rho)=\sum_{k\ge1}\rho^k/k$. All products and divisions round outwards by integer floors and ceilings. Since $\rho\le1/16$, after term $k$ the omitted tail is at most $\rho^k/15$; stop once its scaled upper enclosure is at most 15, adding the corresponding ceiling. Divide the log interval by the positive $\log\beta$ enclosure, again outwards. This produces exact dyadic intervals for all coefficients.
+
+For the inhomogeneous form with coefficients, multiply by a convergent denominator $Q$ as above. The difference between $Q(m\alpha+k)$ and the integer $mP+kQ$ is at most $M/Q$. For a one-coefficient bound, calculate the smallest circular distance of the residue intervals $Q\gamma\bmod1$ from zero. For the two-coefficient bound, calculate the minimum interval separation of distinct residues, by sorting their outward intervals and comparing adjacent endpoints and the distance around zero. Including zero as a residue, or bounding by its adjacent distances, gives a valid circular gap. If any interval crosses an integer, reject the attempted denominator and take a further convergent. A certified residue gap $\delta$ with $\delta>2M/Q$ gives the normalized log-ratio bound $\delta/(2Q)$. The checker rounds this lower bound down to a negative integer power of two; identical coefficients are handled by the first homogeneous gate. All choices of denominator and all successful assertions are deterministic.
+
+After contraction to $B=6430$, use a direct check instead of further large denominators. At dyadic scale $2^{60}$, each coefficient and the fractional part of $\alpha$ is represented by an integer within one unit of the exact scaled real value, verified using the enclosing 768-bit intervals. For every integer $|m|\le M$, shift one sorted coefficient list by $m$ times the fractional representative of $\alpha$, modulo the scale. Binary search in the other coefficient list gives the least circular distance to a representative; extend the list at both ends periodically. In the case $m=0$ omit identical coefficient types (the homogeneous case); all other pairs are included. Subtract $M+2$ units from the smallest distance to bound all rounding errors by the triangle inequality. Divide by the dyadic scale and round down to a power of two. Every comparison is exact integer arithmetic.
+
+The resulting contraction table (including final stable iterations) is
+\[
+\begin{array}{r|rrrr|r}
+ B&E_1&E_2&E_3&U&B'\\\hline
+ 2\cdot10^{50}&168&212&241&485&20879\\
+ 20879&16&45&72&149&6430\\
+ 6430&14&45&72&149&6430\\
+ 6430&14&23&32&87&3763\\
+ 3763&13&21&32&85&3677\\
+ 3677&13&21&32&85&3677
+\end{array}
+\]
+The first step includes 42,507 mixed period types in the one-coefficient gate and 66,130 in the two-coefficient gate, with every separation certified by interval arithmetic. Thus any remaining full weight is $<3677$. For all residual top weights $\ge85$ within this range the preceding large-weight bound gives relative gap $>2^{-38}$, apart from the exact dominance cases. We now replace the crude bound for weights below 85 by a finite exact sharper result.
+
+\section{Exact residual-profile gap through 85 bits}
+\begin{lemma}\label{small}
+For genuine distinct-top border profiles at $p=1/16$ with maximum reciprocal bit-weight at most 85, either one of the direct canonical pure dominance cases holds, or their exact mean difference exceeds $2^{-40}H_{\max}$ in absolute value.
+\end{lemma}
+\begin{proof}
+We describe the complete finite coverage and pruning certificate. It enumerates the 10,171 possible nonempty top compositions in the weight bound, by $0\le o\le\lfloor85/4\rfloor$, $0\le z\le11\cdot85$, and exact test $16^{z+o}\le2^{85}15^z$. All reciprocal probabilities and means are integers on the common denominator scale $D_0=15^{11\cdot85}$, since all border zero-counts are at most their top zero-count. Specifically write $h(z,o)=16^{z+o}15^{11\cdot85-z}$ for the scaled reciprocal. Hence all comparisons below, including the bound $2^{-40}$, use only integers.
+
+A state describing unknown smaller borders consists of composition caps $z,o$, length cap $l$, and a list of required border entries, possibly empty. It ranges over the empty profile (when no entry required) and all genuine nonempty border profiles satisfying these caps and containing the required entries. Required counts must be componentwise nondecreasing along their distinct increasing lengths; violating this or any cap makes the state empty. A lower bound on the unknown mean is the sum of scaled reciprocals of its required entries. An upper bound is the maximum over three possibilities:
+\begin{itemize}
+\item a pure zero run of length $\min(z,l)$, whose mean is exactly $16(h(z',0)-D_0)$;
+\item a pure one run of length $\min(o,l)$, with mean exactly $(16/15)(h(0,o')-D_0)$;
+\item a mixed word, whose mean is at most twice its reciprocal, since every proper deleted period suffix contains a one and the sum of such suffix probabilities is at most $\sum_{d\ge1}pq^{d-1}=1$. The maximum reciprocal satisfying the caps is obtained by choosing as many ones as possible subject to at least one zero, then as many zeros as possible. If mixed words are impossible, omit this term.
+\end{itemize}
+The upper bound is thus exact integer computable, and the state is rejected if its lower bound exceeds it.
+
+For a specified nonempty top composition $(z,o)$ and compatible required entries, pure profiles are known exactly. For a mixed top, a finite union of the following descriptors covers every genuine profile. A descriptor records a known scaled mean contribution and a state for the unknown smaller profile.
+\begin{enumerate}
+\item If the largest proper border is disjoint from its other copy (or absent), contribute the full reciprocal $h(z,o)$, leaving a state with caps $\lfloor z/2\rfloor,\lfloor o/2\rfloor,\lfloor(z+o)/2\rfloor$. All still required entries below the top must lie in that state. This includes the empty tail.
+\item Otherwise the least period has counts $(d_z,d_o)$ both positive, with length $d<(z+o)/2$ and componentwise counts at most half the full counts (there are at least two full period blocks). Let $k=\lfloor(z+o)/d\rfloor$, and remainder composition $(r_z,r_o)=(z-kd_z,o-kd_o)$. Require its counts to be nonnegative and componentwise at most the period counts. By Fine--Wilf as in~\cite{global}, all borders of length at least $d$ are the $k$ entries $(z-i d_z,o-i d_o)$, $0\le i<k$. Contribute their exact reciprocal sum. Every required entry at length at least $d$ must match one of them. All lower required entries, and also the nonempty remainder prefix (a border by periodicity), become required in an unknown shorter-profile state with caps $d_z,d_o,d-1$.
+\end{enumerate}
+These descriptors need not all be realizable; the union is a proved superset and extra possibilities can only broaden the search. The unknown state's actual largest entry, when nonempty, is a genuine border profile top. Its weight is at most half the parent top weight in both descriptor cases, so recursive expansion terminates. In particular we never need enumerate individual binary words.
+
+The root search compares descriptors for every pair of distinct top compositions. If their integer weight bands $\lfloor\log_2 H\rfloor$ differ by six or more, the reciprocals differ by a factor at least 32, hence by $\mu\in[H,16H]$ their actual means differ by at least $H_{\max}/2$, and this pair can be skipped. Otherwise process windows of six consecutive bands, each pair at the window's largest top band. Omit only the previously proved canonical pure dominance cases: a pure run versus the mixed top obtained by adding one opposite letter, or the opposite length-one pure runs. Sort all descriptor intervals in the window by their exact lower endpoint. Maintain active intervals in an expiry heap, with an expiry slack equal to the largest tolerance in the window. When processing an interval compare it to active intervals from other top compositions whose upper endpoint can meet its lower endpoint within the pair's own tolerance
+\[
+ T=\left\lceil\frac{\max(h(z_A,o_A),h(z_B,o_B))}{2^{40}}\right\rceil .
+\]
+Earlier ending interval pairs are certainly separated. This covers each initial overlapping descriptor pair without generating all profile pairs.
+
+For recursive comparison, suppose the two known contributions are $P_A,P_B$, and unknown tail means lie in exact intervals $[l_A,u_A],[l_B,u_B]$. Their difference interval is
+\[
+ [P_A-P_B+l_A-u_B,\quad P_A-P_B+u_A-l_B] .
+\]
+If it misses $[-T,T]$ reject. A second, much stronger exact arithmetic pruning uses the zero caps $z_A,z_B$ of the unknown states. Each unknown tail mean is a multiple of $16\cdot15^{11\cdot85-z_i}$ in scaled units, since every nonempty border reciprocal has length at least one and numerator divisible by 16; it holds also for empty profiles. Hence the unknown difference lies in the integer lattice of step $g=16\cdot15^{11\cdot85-\max(z_A,z_B)}$. Reduce the known contribution difference modulo $g$. If its residue $r$ is nonzero, its distance to the lattice is $\min(r,g-r)$. If $r=0$, the distance to the nearest possible \emph{nonzero} total difference is $g$. In either case if the stated nonzero distance exceeds $T$, reject. Exactly zero difference is impossible for the original genuine pair of distinct top entries by rational mean injectivity~\cite{means}, and may be discarded even if spurious descriptor combinations equal zero.
+
+Otherwise expand one unknown state, choosing the wider mean interval. Given the interval needed for its mean from the other state's bounds and tolerance, enumerate possible top compositions within its caps and compatible with all required entries. A nonempty top reciprocal must lie between the needed lower mean bound divided by 16 and the needed upper mean bound. Find this range by binary search in the globally sorted top reciprocal list, using ceilings for the lower endpoint. The empty possibility is also included when permitted. Expand each surviving composition by its exhaustive descriptors above; recurse only when its interval meets the required range. If both unknown tails are empty, the exact known difference is checked, and any genuinely nonzero difference at most $T$ would fail the certificate.
+
+The accompanying standard-library Python checker performs this complete search. In the author replay, there are 9,383 root descriptor interval overlaps, 198,587 exact recursive comparison nodes, and 11,752 modular rejections, with 189,204 recursive branches; there is no nonzero difference within any tolerance and no node reaching a pair of complete tails. Every branch is pruned or has no admissible expansion. The exact final assertions include the stated top count, overlap count, node count, modular pruning count, and zero leaf count. These integer checks establish the lemma without relying on floating point or profile realizability of the surplus candidates.
+\end{proof}
+
+\section{Final cutoff}
+The direct log-lattice contraction gives $B=3677$, $E_3=32$, $U=85$. Thus any distinct residual profiles with maximum weight above 85 have relative mean gap $>2^{-38}$ or canonical pure dominance. By Lemma~\ref{small}, for smaller weights use the lower bound $2^{-40}$ or dominance. Since $704\cdot56<2^{16}$, for $W\ge56$ we have $704W2^{-W}<2^{-40}$ and also $nu<1/1000$, with both inequalities strengthening as $W$ increases. The positive monotone kernel preserves the direct dominance cases, and in every other case its variation is too small to reverse the residual mean order. The original common-composition comparison therefore follows its strict mean order. This covers $56\le W\le3677$, with all larger weights already covered by the repeated global contractions and the original effective theorem. This proves Theorem~\ref{main}.
+\begin{corollary} Combining this theorem with the all-length exclusion for words with at most three ones~\cite{three}, no strict equal-length triangle exists at $p=1/16$ for any $n\ge434$.\end{corollary}
+\begin{proof} Equal-length triangles at this bias have common composition by Riis. The earlier theorem excludes all compositions with at most three ones. With at least four ones and length $n\ge434$, the full probability is at most $(1/16)^4(15/16)^{n-4}\le 2^{-56}$; the last inequality at $n=434$ is the exact integer comparison $16^{434}\ge2^{56}15^{430}$. It persists at all larger lengths. Apply Theorem~\ref{main}. This only shortens the remaining finite range.\end{proof}
+
+\section{Reproduction and limitations}
+The two attached standard-library Python 3 scripts require assertions enabled. The log-lattice script has no arguments and prints the whole contraction. The residual descriptor checker defaults to 85 bits, relative gap exponent 40, and all top-weight bands. Optional arguments allow a smaller bound or a restricted band interval for partial replay. The full author outputs accompany both; performance figures are incidental, with flags and counts exact. Independent cold review is separate from these author runs.
+
+This result establishes a universal bound at the specific rational bias, not merely a local small-letter-count theorem. Nevertheless it leaves a nonempty finite range of common compositions below 56 full bits and, after the earlier low-one-count exclusions, lengths below 434. One must still examine that range or find an equal-length triangle therein before claiming an answer to Riis's Question 2. The source has not been assumed to claim this sharper bound. Priority is provisional.
+
+\begin{thebibliography}{9}
+\bibitem{riis} S. Riis, Which coins admit cyclic races?, arXiv:2612.33153v1, \url{https://arxiv.org/abs/2612.33153}.
+\bibitem{global} B. Stone, An effective global tail exclusion for equal-length races at the one-sixteenth coin, companion research manuscript, December 2026.
+\bibitem{means} B. Stone, Rational bias separates border-profile means, and the two-one exclusion at the one-sixteenth coin, companion research manuscript, December 2026.
+\bibitem{three} B. Stone, The three-one exclusion for independent pattern races at the one-sixteenth coin, companion research manuscript, December 2026 (independent exact full replay).
+\end{thebibliography}
+\end{document}
