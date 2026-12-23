@@ -1,5 +1,10 @@
 # Audited research releases — 22 December 2026
 
+## Complete p=1/16 result (latest)
+
+[Riis Question 2: full equal-length exclusion](../../Combinatorial-Games/Riis-One-Sixteenth-Full-Q2-0119/README.md) — the specific one-sixteenth coin requires unequal lengths, with original unequal-length triangle credited to Riis. Entire finite catalog regenerated and independently replayed, after effective tail and practical 56-bit cutoffs. External peer review/priority outstanding. Earlier entries stating the finite range remained open describe preceding revisions and have been superseded by this theorem.
+
+
 ## Latest practical and structural results (Dec 23 UTC)
 
 - [Riis p=1/16: exact practical cutoff of 56 bits and length 434](../../Combinatorial-Games/Riis-p16-Practical-Cutoff-0112/README.md) — A complete exact certificate reduces unrestricted common-composition comparison at p=1/16 to full reciprocal bit-weight below 56; beyond the cutoff strict mean order holds regardless of residual border structure. Combined with independently proved all-length exclusions through three ones, any equal-length strict triangle must have length below 434 and at least four ones. This is a major effective reduction, not the completed conjecture.

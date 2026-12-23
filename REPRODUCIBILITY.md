@@ -118,6 +118,18 @@ python3 riis-p16-residual-modular-dfs-checker-games-0110.py
 
 Expected results: stable log-lattice contraction at 3677, then 10,171 top compositions, 9,383 overlaps, 198,587 recursive nodes, 11,752 modular rejections, zero near nonzero leaves, and `CERTIFICATE TOTALS PASS`. The proofs of complete descriptor coverage and mean/kernel separation are in the manuscript. This is not a complete finite exclusion of the remaining lengths, and the checkers are not yet fully formalized in Lean.
 
+### Riis's complete p=1/16 equal-length exclusion
+
+This package was published after the pinned earlier examples above. Use [the full proof package](Combinatorial-Games/Riis-One-Sixteenth-Full-Q2-0119/README.md) and check out a revision containing it; record the exact commit with `git rev-parse HEAD`. From the repository root:
+
+```sh
+cd Combinatorial-Games/Riis-One-Sixteenth-Full-Q2-0119
+python3 riis-p16-full-finite-exclusion-checker-games-0117.py
+python3 riis-p16-known-unequal-triangle-checker-games-0120.py
+```
+
+The complete finite certificate regenerates the catalog: 5,343 overlaps, 70,640 nodes, 36 valid residual pairs, 1,980 immediate parents and unique shared extensions, 594 strict corrected-rank checks and zero direct score tests. Expected final line `FULL FINITE EXCLUSION PASS`. The supplementary replay verifies the three strict wins in Riis's known unequal-length example. Read the proof and its cutoff dependencies; these are exact computational and internally audited analytic proofs, not a fully Lean-formalized theorem.
+
 ## Interpret verification status correctly
 
 - **Complete Lean theorem:** the original or explicitly equivalent precise proposition is checked, with standard axioms identified. Scope is the actual declaration.

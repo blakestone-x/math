@@ -14,3 +14,5 @@ A complete exact certificate reduces unrestricted common-composition comparison 
 
 - [Independent log-lattice replay](independent-log-lattice-replay.txt) — exact stable bound 3677 before residual gate.
 - [Independent full DFS replay](independent-modular-dfs-replay.txt) — 10,171 tops, 9,383 overlaps, 198,587 nodes, 11,752 modular prunes and zero near nonzero leaves, PASS.
+
+**Subsequent result (December 23, 2026):** [the remaining finite range has now been completely excluded](../Riis-One-Sixteenth-Full-Q2-0119/README.md), with a full independent exact replay and cold audit. The cutoff here is a supporting dependency of that complete result.
