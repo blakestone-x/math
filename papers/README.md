@@ -4,6 +4,7 @@ A small selection of integrated, independently internally audited manuscripts, a
 
 | Manuscript | Mathematical scope | Verification |
 |---|---|---|
+| **[Polygon order polytopes: complete Ehrhart positivity classification](../Discrete-Geometry/Polygon-Order-Polytope-Ehrhart-Positivity-Classification-0313/README.md)** | Lundström–Saud Maia Leite Q6.5, exact all-n classification with sharp linear and quadratic asymptotics | Independent analytical proof and exact integer-rational audits |
 | **[Mertens sparse random stable roommates](../Probability/Mertens-Conjecture4-Full-Sparse-Poisson-Law-0310/README.md)** | Exact limit for every fixed mean degree c>0, disproves exponential fit; independent Poisson odd-cycle counts and tight maximum | Independent internal mathematical audit |
 | **[Random stable roommates: full multiscale odd-cycle law](../Probability/Mertens-Stable-Roommates-Multiscale-Odd-Cycle-Law-0304/README.md)** | Mertens 2005 Conjecture 2 disproof; ranked lengths, total mass, Gaussian count, microscopic Poisson counts; [dense graph universality](../Probability/Mertens-Conjecture5-Dense-Graph-Universality-0302/README.md) and [positive TV surrogate](../Probability/Mertens-Odd-Cycle-Positive-Total-Variation-Surrogate-0307/README.md) | Independent integrated and companion mathematical audits |
 | [Riis arithmetic classification, Q2 and rational decision](Riis-Arithmetic-Rational-Pattern-Races/README.md) | Two full named questions and general rational algorithm | Independent component and integrated audits; pinned proof and code supplement |

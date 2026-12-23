@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Stable matching probabilities on finite-range grids: a full one-dimensional result and higher-dimensional entropy estimates}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Mertens's 2005 Conjecture 3 predicts a single-base exponential decay for the probability of admitting a stable matching on periodic finite-range grids with independent uniform preferences. A recent public Lean proof treats the range-two one-dimensional case. We prove the conjectured two-sided constant-factor exponential estimate in one dimension for every fixed range \(r\ge2\). In every dimension and range for which the source grid contains local triangles, we establish a well-defined, effectively computable exponential rate and an explicit order-of-surface bound for the logarithmic correction. The geometric step is a uniform-width buffer that completes any collection of compatible open-box preference profiles: unmatched buffer-shell vertices are matched injectively outward, and the remaining interior buffer is filled by a maximal matching. The method counts successful preference profiles, not their possibly multiple matching witnesses. In one dimension the exponential base is further identified as an algebraic number by a finite labeled graph presentation.
+\end{abstract}
+\noindent\textbf{Status.} Complete analytical proof; independent internal cold audit passed. The prior range-two result is explicitly credited. The constant-factor conclusion for higher dimensions remains unresolved here.
+
+\section{Model and statements}
+For fixed integers \(d,r\ge1\) and side length \(m>2r\), let
+\[
+ T_m^d=(\mathbb Z/m\mathbb Z)^d,\qquad
+ \mathcal D=\{-r,\ldots,r\}^d\setminus\{0\}.
+\]
+Vertices \(v,v+\delta\) are adjacent for each \(\delta\in\mathcal D\); the assumption \(m>2r\) ensures the offset labels are distinct. Let \(D=|\mathcal D|=(2r+1)^d-1\), \(A=D!\) be the number of strict preference lists at each vertex. These are exactly the periodic Moore-neighborhood grids with equal side lengths in Mertens \cite[Section 3.2, (10)--(12)]{Mertens}. Each vertex chooses an independent uniform permutation of \(\mathcal D\), with unmatched status below every listed partner. A stable matching may be partial; it is a matching with no acceptable blocking pair of vertices that strictly prefer one another to their assignments (including singletons). Let \(R_m\) be the number of labeled preference profiles on this grid admitting at least one stable matching. Then the source probability at vertex count \(n=m^d\) is
+\[
+ P_{m^d}(d,r)=\frac{R_m}{A^{m^d}}.
+\]
+Every successful preference profile is counted once even if there are multiple stable matchings.
+
+\begin{theorem}\label{main}
+For all fixed \(d,r\ge1\) there is a computable constant \(q=q_{d,r}\in(0,1]\) such that
+\[
+ \log P_{m^d}(d,r)=m^d\log q+O_{d,r}(m^{d-1})\qquad(m\to\infty).
+ \tag{1}
+\]
+If \(d\ge2\) or \(r\ge2\), then \(q<1\). In particular when \(d=1,r\ge2\),
+\[
+ \boxed{P_m(1,r)=\Theta_r(q_{1,r}^{\,m}),\quad 0<q_{1,r}<1.}
+ \tag{2}
+\]
+The one-dimensional base \(q_{1,r}\) is algebraic and \(Aq_{1,r}\) is an algebraic integer.
+\end{theorem}
+Thus (2) answers Mertens's Conjecture 3 in all one-dimensional nontrivial ranges; the \(r=2\) special case is already proved in the public Lean development \cite{omega}, and the new one-dimensional scope consists of all \(r\ge3\). For \(d\ge2\) we obtain the entropy limit and quantified surface-order error, not the stronger claim \(P_{m^d}=\Theta(q^{m^d})\) with bounded multiplicative factors. The source separately treats \(d=r=1\), where the decay is absent.
+
+\section{Open-box profiles}
+On the infinite lattice \(\mathbb Z^d\), give a finite box \(Q\) of vertices a ranking profile (one order of \(\mathcal D\) per vertex). A certificate for that profile assigns every \(v\in Q\) either a nonzero offset \(\delta(v)\in\mathcal D\) or the unmatched symbol 0. In the nonzero case its requested partner is \(v+\delta(v)\), possibly outside \(Q\). The certificate is required to satisfy:
+\begin{enumerate}
+\item If the requested partner lies in \(Q\), that partner requests \(v\) reciprocally.
+\item All requested partner vertices, including targets outside \(Q\), of distinct requesting vertices are distinct.
+\item No pair of adjacent vertices both in \(Q\) forms a blocking pair, using their assigned offsets or unmatched symbols to evaluate their preferences.
+\end{enumerate}
+These are finite conditions on ranks and requested offsets. The third condition is evaluated using the actual offset even if the requested partner is outside \(Q\); a vertex assigned 0 prefers all offset partners. Define \(a_m\) to be the number of distinct preference profiles on \(Q_m=\{1,\ldots,m\}^d\) with at least one such certificate. There are \(1\le a_m\le A^{m^d}\): for the lower bound take a fixed periodic adjacent-pair matching on \(\mathbb Z^d\) and place the matched partner first at every vertex, then restrict to \(Q_m\). Existence of a certificate for a profile is an explicitly finite decision problem, so \(a_m\) is computable by exhaustive enumeration of the \(A^{m^d}\) profiles and their \((D+1)^{m^d}\) possible assignments.
+
+The restriction of a certificate to a subbox is a certificate. In particular requests into the complement retain their signed offsets and distinct targets. On the other hand, every stable matching on the torus \(T_m^d\) lifts to an \(m\)-periodic matching on \(\mathbb Z^d\) with the same offset assignments: a nonzero partner choice has its opposite at the partner residue, and periodic repetition preserves this relation at the actual integer coordinates. Local nonblocking constraints also lift, because each labeled offset corresponds to the identical neighbor on the torus. Restricting this infinite stable matching to \(Q_m\) supplies an open certificate for the successful torus profile. Thus
+\begin{equation}\label{upper}
+ R_m\le a_m\qquad(m>2r).
+\end{equation}
+There is no counting of certificates in \eqref{upper}: each torus preference profile has a canonically corresponding open-box profile.
+
+\section{A uniform geometric completion buffer}
+Fix the integer gap width \(B=4r+2\). In a torus of sufficiently large period, suppose we place disjoint square/cubical core boxes (not necessarily all the same size) such that the expanded boxes obtained by adjoining a \(2r\) layer in each coordinate are disjoint as vertex sets; suppose also that each expanded box has an injective coordinate lift to \(\mathbb Z^d\). Each core box is given an open certificate.
+
+\begin{lemma}\label{bridge}
+The ranking profiles and offset assignments of all cores can be preserved exactly and extended to a stable matching profile on the whole torus.
+\end{lemma}
+\begin{proof}
+Work first with one core box, using its chosen integer coordinate lift. Every core request to an outside vertex points into its outer shell of thickness \(r\) by definition of the Moore neighborhood. Fulfill that request, pairing the requesting core vertex to its requested shell target. The requested shell targets are distinct by the certificate. They do not lie in the expanded neighborhood of another core by the disjointness hypothesis, so these pairs are compatible for all cores.
+
+The only shell vertices still unassigned are free shell vertices not claimed as a pending partner. We pair every such free vertex injectively to a new vertex in the next shell, i.e., outside the entire \(r\)-expanded box but inside the \(2r\)-expanded box. Here is the explicit injection. Write the core as \(\prod_{i=1}^d[\alpha_i,\beta_i]\cap\mathbb Z^d\). For a shell point \(w\), let \(i\) be the first coordinate for which \(w_i\notin[\alpha_i,\beta_i]\). If \(w_i<\alpha_i\), pair \(w\) to \(w-re_i\); if \(w_i>\beta_i\), pair it to \(w+re_i\). The partner differs by an allowed nonzero offset of length \(r\). Since the original point is between distance 1 and \(r\) outside in this coordinate, the image is between distance \(r+1\) and \(2r\) outside there, and remains inside the \(2r\)-expanded box. Thus every image is outside the \(r\)-expanded box and in particular is neither a core vertex nor a pending shell partner. The first outside coordinate and its sign are unchanged under this map, so images of points in distinct sectors (first coordinate and sign) are disjoint. Inside each sector the map is a fixed translation and hence injective. Therefore the requested pairing is a matching. Expanded-box disjointness and coordinate injection make these pairings compatible across all cores and well-defined in the torus.
+
+The remaining unassigned vertices are outside every core and its entire \(r\) shell. On their induced graph choose any maximal matching (a matching to which no extra edge can be added); any leftover vertices after this matching are declared unmatched. This uses no special lattice geometry, and no two such leftover vertices are adjacent by maximality. At every matched noncore vertex set its preference list so that its now-assigned partner is its first choice, and fill the rest arbitrarily. At unmatched noncore vertices choose arbitrary rankings.
+
+We verify stability. Every noncore vertex adjacent to a core belongs to its \(r\) shell and has received a partner, which it ranks first. Thus a core--noncore pair cannot block. Distinct cores have no adjacency because their \(2r\)-expanded boxes are disjoint and separations exceed range \(r\) in the applications below. More directly, an adjacency would put a vertex of one core in the \(r\) expansion of the other, contrary to disjoint \(2r\) expansions. Each core's internal stability holds by its certificate and by preserving every actual partner offset—even those pointing into shells. Among noncore vertices, any edge with at least one matched endpoint cannot block, since that endpoint ranks its partner first. An edge with two unmatched endpoints is impossible by the maximality of their remaining-induced-graph matching. Finally all partner assignments are reciprocal, from the original core matching edges, fulfilled requests, outward shell matching and maximal matching. This proves the extension.
+\end{proof}
+
+The lemma uses no restriction on the number of pending requests except their distinctness, and no global parity assumption; unmatched vertices are allowed exactly as in the source model. Its outward injection eliminates the potential difficulty of filling arbitrary boundary holes in more than one dimension. For intuition, in dimension one each free shell vertex is paired \(r\) additional steps outward, leaving untouched buffer vertices far enough from the core that any maximal matching there is safe.
+
+\section{Exponential growth and surface-order correction}
+First, given integers \(M,m\ge1\), tile the lower part of the cube \(Q_M\) by \(\lfloor M/m\rfloor^d\) disjoint \(m\)-cubes and leave the uncovered vertices individually. Restricting any open certificate shows that there are at most \(a_m\) choices per small cube, and at most \(A\) choices per uncovered vertex. Therefore
+\[
+ a_M\le a_m^{\lfloor M/m\rfloor^d}
+             A^{M^d-m^d\lfloor M/m\rfloor^d}.
+\]
+For fixed \(m\) let \(M\to\infty\); this implies
+\[
+ \limsup_{M\to\infty}\frac{\log a_M}{M^d}\le\frac{\log a_m}{m^d}.
+\]
+The reverse infimum bound for the lower limit holds tautologically. Thus the limit
+\[
+ h=\lim_{M\to\infty}\frac{\log a_M}{M^d}
+ =\inf_{m\ge1}\frac{\log a_m}{m^d}
+ \in[0,\log A]
+ \tag{3}
+\]
+exists.
+
+For the other inequality at each finite \(m\), take a torus of side \(k(m+B)\) and place \(k^d\) cores, each an \(m\)-cube, on a periodic grid with gap \(B\) in each coordinate direction. More precisely the cores have coordinate intervals \([j_i(m+B)+1,j_i(m+B)+m]\) for \(j_i\in\{0,\ldots,k-1\}\), read modulo the torus period. Because \(B>4r\), their \(2r\)-expanded boxes are pairwise disjoint and each expanded box lies within a coordinate chart of side \(m+4r< m+B\). This includes \(k=1\), in which case the expanded box remains injective without any self overlap. Choose any one of the \(a_m\) open preference profiles in each core and choose a certificate for it. Lemma \ref{bridge} yields a successful torus ranking preserving those profiles. Distinct ordered core-profile tuples yield distinct successful torus profiles, regardless of the certificates chosen, since restrictions to the specified cores recover the tuple. Thus
+\[
+ a_m^{k^d}\le R_{k(m+B)}\le a_{k(m+B)}
+\]
+by \eqref{upper}. Let \(k\to\infty\) and use (3):
+\[
+ \frac{\log a_m}{(m+B)^d}\le h\le\frac{\log a_m}{m^d}.
+ \tag{4}
+\]
+The right inequality also follows directly from (3). In particular
+\[
+ e^{h m^d}\le a_m\le e^{h(m+B)^d}
+ \qquad(m\ge1).
+ \tag{5}
+\]
+
+For any sufficiently large side \(m>B\), apply Lemma \ref{bridge} to a single core of side \(m-B\) in the \(m\)-torus (the same construction with \(k=1\)). This gives \(R_m\ge a_{m-B}\), again by injection of profiles. Equations \eqref{upper} and (5) give
+\[
+ h(m-B)^d\le\log R_m\le h(m+B)^d .
+ \tag{6}
+\]
+Since \(h,B,d\) are fixed, \(\log R_m=h m^d+O_{d,r}(m^{d-1})\). Set \(q=\exp(h)/A\), so dividing by \(A^{m^d}\) proves (1). For \(d=1\) the constants in (6) are \(e^{\pm hB}\), independent of \(m\), proving the constant-factor estimate (2). Formula (4) gives effective computability: \(a_m\) is a finite exact integer and the interval bounding \(h\) has length at most
+\[
+ \log A\big(1-(m/(m+B))^d\big)=O_{d,r}(m^{-1}).
+\]
+Thus one can approximate \(h\), and hence \(q\), to any prescribed accuracy by finite enumeration. No efficiency assertion is made about this general enumeration.
+
+\section{Strict exponential decay in the triangle-containing cases}
+Since \(h\ge0\), \(q\ge1/A>0\). Suppose \(r\ge2\) or \(d\ge2\). In the first case choose disjoint triples of consecutive sites along the first coordinate (one triple per three positions, for every fixed other coordinate tuple). In the second case \(d\ge2\) and any \(r\ge1\), use three of the four sites in disjoint \(2\)-by-\(2\) blocks in the first two coordinates, for every fixed other coordinate tuple. Each triple is a triangle in the Moore graph, the triples are vertex-disjoint, and their count is at least a fixed positive fraction of \(m^d\) for all sufficiently large \(m\).
+
+A given triple forms an exclusive cyclic obstruction if each participant ranks the two other triangle participants above all outsiders, in one consistent cyclic orientation (better predecessor, worse successor). There are two orientations, and each specifies the first two ordered partners at each of the three vertices. The probability is exactly
+\[
+ \delta_0=\frac{2}{[D(D-1)]^3}>0,
+\]
+the source's expression (14). Such a triple precludes a stable matching even with unmatched vertices: adjoin its stable odd cycle to a stable permutation of the complement (existence by Tan's theorem, as stated in \cite[Section 2]{Mertens}). No cross blocker is possible because the triangle participants prefer both cyclic neighbors to all outsiders. The odd cycle is then invariant. These events for the chosen triples are independent since the random preference lists belong to disjoint vertex sets. Thus \(P_{m^d}\le (1-\delta_0)^{\kappa m^d}\) for some fixed \(\kappa>0\). Taking \(m^d\)-th roots and using (1) yields \(q\le(1-\delta_0)^\kappa<1\). For \(d=r=1\), the source's exact cycle formula instead gives \(q=1\); we make no false strict-decay claim in that case.
+
+\section{Algebraicity in one dimension}
+We finish with an exact finite representation of the one-dimensional rate. Each site has an augmented symbol consisting of one preference order of the \(2r\) offsets and one assigned offset in \(\{-r,\ldots,-1,0,1,\ldots,r\}\). On a bi-infinite augmented word, the conditions for an actual stable matching are local with interaction distance \(r\): reciprocal assignment for nonzero partners, and absence of any two-site blocking pair at distance at most \(r\). Build the finite overlap graph whose vertices are augmented words of length \(r\) satisfying the conditions checked within those \(r\) sites, and whose directed edges are augmented words of length \(r+1\) satisfying all conditions checked within those sites, from the first \(r\) symbols to the last \(r\) symbols. The within-word reciprocal condition applies whenever an assigned partner location is within that word; an assignment pointing outside remains unrestricted there. The edges are labeled by the preference component of their first symbol. Any bi-infinite walk gives a bi-infinite consistent augmented word, and every actual matching word gives such a walk. All reciprocal conditions and blocker exclusions on \(\mathbb Z\) follow because each pair within range appears together in some checked length-\((r+1)\) interval.
+
+Retain only the strongly connected components of the overlap graph that contain a directed cycle, and only their within-component edges. The length-\(m\) label words of finite walks in this disjoint union are precisely the open profiles counted by \(a_m\). Indeed each finite walk within a strongly connected component can be closed by appending a directed path back to its starting vertex, and then periodically repeated in both directions. This gives a periodic stable matching word; repeat its period if necessary until the period exceeds \(2r\). Its first \(m\) labels form an open profile. Conversely any open profile admits the buffer closure of Lemma \ref{bridge} to a stable ring, then its periodic lift gives a closed walk of length the ring size (and a length-\(m\) segment) within one such component. Thus the two languages agree exactly. This observation avoids any assumption that each ranking profile has a unique witness, or that a nondeterministic walk count equals the number of distinct labels.
+
+Start a deterministic subset presentation of this finite labeled graph with the subset of all its vertices. For each ranking symbol and each current subset, the next subset is the set of possible terminal vertices of edges with that label from the current subset. Keep reachable nonempty subsets, allow any of them as terminal states, and discard transitions to the empty subset. This is a finite deterministic automaton for exactly the language above. Let \(M\) be its nonnegative integer transition matrix, with \(M_{S,T}\) the number of ranking symbols taking subset \(S\) to subset \(T\). Writing \(u\) for the vector concentrated on the initial subset and \(\mathbf1\) for the all-ones terminal vector, the deterministic presentation gives
+\[
+ a_m=u^{\mathsf T}M^m\mathbf1.
+\]
+All states in \(M\) are reachable from the initial state by construction and all are accepted terminal states. Consequently \(\limsup_{m\to\infty}a_m^{1/m}=\rho(M)\): the upper bound follows from the matrix norm spectral-radius formula; for the lower bound use a reachable irreducible component of maximal spectral radius and its Perron--Frobenius eigenvector, following a fixed initial path into that component to bound a row sum below by a constant times \(\rho(M)^m\) for all subsequent lengths. Here the maximal spectral radius is at least one by \(a_m\ge1\) and the finite-state walk count. By (3) in dimension one this limit exists and equals \(e^h\), so \(Aq_{1,r}=\rho(M)\) is a root of the monic characteristic polynomial of an integer matrix. It is an algebraic integer, and the base \(q_{1,r}\) is algebraic.
+
+\section*{Prior art and limitations}
+Mertens \cite[Conjecture 3, Eq.\ (15)]{Mertens} proposes a constant-factor exponential asymptotic on fixed-range periodic grids. The recent public trureturing proof \cite{omega} establishes the exact \(d=1,r=2\) specialization (all labeled sizes \(N\ge7\), singles permitted, profiles counted once) as the Lean theorem \texttt{D5/S3/Combinatorics/Graph/Roommates/GrowthTransfer.result}, using open-word certificates, a six-vertex completion buffer and Fekete's lemma. We explicitly credit that prior specialization and its bounded-defect counting technique. The uniform geometrical outward-shell injection above supplies a single construction for every dimension and range, yields the missing one-dimensional ranges \(r\ge3\), and proves existence and computability of the entropy rate in higher dimensions with controlled surface correction. The algebraic base in one dimension follows by finite-state determinization. We have not formally verified the general theorem in Lean. Nor do we claim an exact value of \(q\) or a constant-factor asymptotic in \(d\ge2\). Targeted primary-source searches on December 23, 2026 found the certified range-two result but no matching all-range one-dimensional or all-dimensional entropy proof. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{Mertens}
+S. Mertens, Random stable matchings, \emph{J. Stat. Mech.} (2005), P10008,
+\href{https://doi.org/10.1088/1742-5468/2005/10/P10008}{doi:10.1088/1742-5468/2005/10/P10008};
+\href{https://arxiv.org/abs/cond-mat/0509221}{arXiv:cond-mat/0509221}.
+\bibitem{omega}
+The Omega Institute, Trureturing, \emph{Mertens range-two cyclic stable partial matchings},
+public research record, November 13, 2026,
+\href{https://the-omega-institute.github.io/trureturing-mdbook/Problems/mertens-2005-range-two-stable-matching.html}{source and exact scope};
+Lean host \texttt{D5/S3/Combinatorics/Graph/Roommates/GrowthTransfer.lean}, public record snapshot \texttt{8772142}.
+\end{thebibliography}
+\end{document}

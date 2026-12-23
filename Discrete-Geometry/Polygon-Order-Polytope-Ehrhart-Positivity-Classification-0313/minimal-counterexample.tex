@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A thirteen-gon counterexample to Ehrhart nonnegativity of polygon order polytopes}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 6.5 of Lundstr\"om and Saud Maia Leite in
+the negative. The order polytope of the face lattice of a polygon with
+thirteen vertices has Ehrhart linear coefficient
+$-298495711/35302608$. It is also the smallest polygon counterexample:
+all coefficients are strictly positive for polygons with three through
+twelve vertices. The proof uses an elementary transfer matrix and
+exact integer finite differences, and requires no geometric numerical
+approximation.
+\end{abstract}
+\section{The question}
+For a finite poset $P$, its order polytope consists of
+$x\in[0,1]^P$ with $x_p\le x_q$ whenever $p\le_P q$.
+For an $n$-gon $P_n$, let $L_n$ denote the Ehrhart polynomial of
+the order polytope of its entire face lattice, including the empty
+and full faces. In \cite[Question 6.5, arXiv v5]{LL}, Lundstr\"om
+and Saud Maia Leite ask whether $L_n$ has nonnegative coefficients
+for every $n\ge3$. The numbering differs in the journal version.
+They establish results for crown order polytopes themselves, but the
+two newly adjoined comparable elements are essential here.
+\begin{theorem}
+For the above convention,
+\[
+ [t]L_{13}(t)=-\frac{298495711}{35302608}<0.
+\]
+Every coefficient of $L_n$ is strictly positive for $3\le n\le12$.
+Consequently Question 6.5 has a negative answer, with smallest
+possible polygon size thirteen.
+\end{theorem}
+\section{An exact finite calculation}
+Let $C_{2n}$ be the crown consisting of $n$ minimal elements $v_i$
+and $n$ maximal elements $e_i$ with
+$v_i,v_{i+1}\le e_i$ (cyclic indices).
+For $m\ge1$ form the $m$ by $m$ matrix $K_m$ having entries
+$(K_m)_{ab}=\min(a,b)$, $1\le a,b\le m$.
+\begin{lemma}
+The number of weakly order-preserving maps from $C_{2n}$ to
+$\{0,\ldots,m-1\}$ is $\operatorname{tr}(K_m^n)$.
+For every nonnegative integer $t$,
+\[
+L_n(t)=\sum_{m=1}^{t+1}(t+2-m)\operatorname{tr}(K_m^n).
+\]
+\end{lemma}
+\begin{proof}
+Fix values $s_i$ of the $v_i$. The permissible values of $e_i$
+number $m-\max(s_i,s_{i+1})$. The count is the cyclic sum
+of the products of those factors. Substitution $a_i=m-s_i$
+converts each factor to $\min(a_i,a_{i+1})$, giving the trace.
+Now an integer point in the $t$-dilate of the order polytope
+assigns weakly order-preserving integer values in $\{0,\ldots,t\}$.
+If the values of the empty and full faces are $u,v$ with
+$0\le u\le v\le t$, the intermediate crown values lie in
+$\{u,\ldots,v\}$, and their shifted count is the preceding trace
+with $m=v-u+1$. There are $t+2-m$ choices of $u,v$ for this $m$.
+\end{proof}
+The full face lattice has $d=2n+2$ elements. Its order polytope
+is a $d$-dimensional lattice polytope: the vertices of any order
+polytope are the zero-one indicators of order filters (equivalently,
+the threshold decomposition of a feasible vector expresses it as
+a convex combination of these indicators), and strict inequalities
+are simultaneously realizable by assigning increasing values along
+a linear extension. Thus Ehrhart's theorem gives polynomial degree
+$d$. Define $y_t$ by the lemma for $0\le t\le d$ and
+\[
+u_j=\sum_{a=0}^j(-1)^{j-a}\binom ja y_a,\qquad
+F_j(t)=\prod_{h=0}^{j-1}(t-h),\quad F_0(t)=1.
+\]
+Newton interpolation gives $L_n(t)=\sum_{j=0}^d u_jF_j(t)/j!$.
+Indeed on each integer $0,\ldots,d$ this is the binomial inversion
+formula, and two degree-at-most-$d$ polynomials agreeing there coincide.
+In particular, for each coefficient $i$ the scaled integer
+\[
+b_i=d![t^i]L_n(t)=
+\sum_{j=0}^d u_j\frac{d!}{j!}[t^i]F_j(t)
+\]
+has the same sign as the true coefficient. The following exact
+table reports the minimum of the $b_i$ over all $0\le i\le d$
+and the linear coefficient, with no floating point arithmetic.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+$n$&$\min_i b_i$ for $n\le12$&$[t]L_n(t)$\\
+\midrule
+3&48&$313/84$\\
+4&1088&$6133/1260$\\
+5&39680&$33557/5544$\\
+6&2122752&$436003/60060$\\
+7&156577792&$1523/180$\\
+8&15230058496&$898843/92820$\\
+9&1888788086784&$7654399/705432$\\
+10&290888851128320&$284483531/23279256$\\
+11&54466478584365056&$385756663/30421755$\\
+12&12185086638082228224&$3458260001/191222460$\\
+13&---&$-298495711/35302608$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, the companion checker computes the traces by
+integer matrix multiplication and implements the displayed finite
+difference and falling-factorial recurrence. To verify the optimized
+matrix multiplication in that checker, for a row vector $r$ write
+$s_i=\sum_{a=i}^m r_a$; the $i$th coordinate of $rK_m$ equals
+$\sum_{h=1}^i s_h$. This uses $\min(a,i)=\sum_{h=1}^i1_{a\ge h}$.
+All operations use arbitrary-precision integers. The finite
+calculation establishes both claims, since the trace formula
+counts every lattice point exactly and the strict signs are
+of the complete interpolated polynomial, not merely values
+at positive arguments.
+\section{Scope and related work}
+This is a counterexample to the polygon face-lattice order-polytope
+question, not to the Ehrhart nonnegativity theorem for crown order
+polytopes without extremal elements. The original article gives
+an order-polynomial recurrence; the trace approach is an independent
+way to evaluate the needed integers. No novelty claim is made
+for transfer matrices or finite differences as general techniques.
+Targeted literature search of the source, journal version and
+exact question terminology on December 23, 2026 found no earlier
+answer to this particular question; priority is provisional.
+\begin{thebibliography}{9}
+\bibitem{LL}
+T. Lundstr\"om and L. Saud Maia Leite,
+\emph{Order polytopes of crown posets},
+European J. Combin. 133 (2026), 104304.
+\href{https://doi.org/10.1016/j.ejc.2025.104304}{doi:10.1016/j.ejc.2025.104304};
+\href{https://arxiv.org/html/2504.05123v5}{arXiv:2504.05123v5}.
+\end{thebibliography}
+\end{document}
