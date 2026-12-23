@@ -10,6 +10,14 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Explicit discrete θ-conformal variational energy](Geometry/Bucking-Discrete-Theta-Conformal-Explicit-Dilogarithmic-Functional-1437/README.md)
+
+Answers Bücking’s explicit-functional question with a dilogarithmic primitive and unique triangle-shape reconstruction on each fixed branch. No cross-branch or degeneracy claim. Internally audited; priority provisional.
+
+## [Probabilistic tree metric dimension: fixed-order, fixed-dimension stochastic maximum](Graph-Theory/Geneson-Lu-Worley-Question8-5-Tree-Fixed-Order-Metric-Dimension-Stochastic-Maximum-1439/README.md)
+
+Sharp stochastic maximum and equality classification for fixed n and ordinary metric dimension d≥2; edge case equivalent. Does not claim the minimum or mixed-metric extremum. Internally audited; priority provisional.
+
 ## [Random-edge contact process: exact annealed exponential thresholds](Probability/Xue-Random-Edge-Contact-Process-Exact-Annealed-Exponential-Threshold-1434/README.md)
 
 Resolves the equality question negatively and gives exact thresholds on the ray/line for bounded iid rates and on trees in the subcritical/critical open-cluster regime; no unrestricted infinite-positive-cluster claim. Internally audited; priority provisional.
