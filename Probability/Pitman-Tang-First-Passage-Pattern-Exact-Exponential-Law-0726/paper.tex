@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{Exact waiting-time asymptotics for first-passage patterns of simple random walks}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve Open Problem 1(2) of Pitman and Tang (2015) concerning the exact asymptotics of the expected waiting time for a length-$n$ simple random-walk segment reaching a prescribed negative target of scale $\sqrt n$ for the first time at its last step. The first occurrence start divided by $n\log n$ converges to an exponential distribution of rate $2\sqrt{2\pi}a e^{-a^2/2}$, where $a>0$ is the absolute value of the scaled target. All positive moments converge. The proof uses an exact first-occurrence counting identity and concentration of a logarithmic overlap sum for the observed first window, via bounded differences. This avoids both a bias from conditioning on the first occurrence and any independence claim about overlapping windows.
+\end{abstract}
+
+\section{Setting and result}
+Let $S$ be the simple symmetric random walk starting at zero, with independent increments uniform in $\{-1,1\}$. Fix positive integers $k=k_n$ with $k_n\equiv n\pmod2$ and
+\[
+ k_n/\sqrt n\longrightarrow a,\qquad 0<a<\infty.
+\]
+Define the length-$n$ first-passage event at start $j$ by
+\[
+ A_j=\{S_{j+i}-S_j>-k \ (0\le i<n),\quad S_{j+n}-S_j=-k\}.
+\]
+These are the patterns of \cite[Section 2.4]{PT} with negative parameter $\lambda=-a$. Let $F_n=\inf\{j\ge0:A_j\}$ be the first start index and $T_n=F_n+n$ the first detection time. Write $\operatorname{Exp}(u)$ for an exponential law of rate $u$ (mean $1/u$).
+\begin{theorem}\label{main}
+Under these assumptions, with $u(a)=2\sqrt{2\pi}\,a e^{-a^2/2}$,
+\[
+ \frac{F_n}{n\log n}\xrightarrow{d}\operatorname{Exp}(u(a)),
+ \qquad
+ \lim_{n\to\infty}\E\left[\left(\frac{F_n}{n\log n}\right)^q\right]
+ =\frac{\Gamma(q+1)}{u(a)^q}\quad(q>0).
+\]
+The same distribution and moment limits hold for $T_n/(n\log n)$. In particular,
+\[
+ \E T_n\sim\frac{e^{a^2/2}}{2\sqrt{2\pi}\,a}\,n\log n.
+\]
+\end{theorem}
+This answers the exact-asymptotics question Open Problem 1(2) in \cite[printed p.\ 65]{PT}, and sharpens the accompanying Peres Conjecture 1 (30) whose order bound is proved separately in \cite{Order}. The theorem concerns a fixed strictly negative scaled target and the simple symmetric walk, not the excursion case $a=0$ or general increments.
+
+\section{Elementary estimates and overlap sums}
+Put $p_i(z)=\Pp(S_i=z)$ and $\tau_b=\inf\{i:S_i=-b\}$ for $b\ge1$. As in \cite{Order}, the ballot identity and the binomial bounds give
+\[
+ \Pp(\tau_b=i)=\frac bi p_i(-b),\qquad
+ p_i(z)\le C i^{-1/2}e^{-c z^2/i}.
+ \tag{1}
+\]
+The local central limit formula is $p_i(z)\sim\sqrt{2/(\pi i)}e^{-z^2/(2i)}$ for admissible parity and $|z|=O(\sqrt i)$, uniformly on each bounded scaled range. In particular, with $p_n^*=\Pp(A_0)$ and
+\[
+ b_a=\sqrt{2/\pi}\,a e^{-a^2/2},
+\qquad np_n^*\longrightarrow b_a . \tag{2}
+\]
+Notice $u(a)=2\pi b_a$.
+
+For $i\ge1$ and integer $z$ define
+\[
+ g_i(z)={\bf1}_{\{z<0\}}\frac{|z|}{i}p_i(z).
+\]
+Then $0\le g_i(z)\le C/i$ by the Gaussian bound (1), since $\sup_{x\ge0}x e^{-c x^2}<\infty$.
+\begin{lemma}\label{lip}
+There is an absolute $C$ such that, for all $i\ge1$ and integers $z\equiv i\pmod 2$,
+\[
+ |g_i(z+2)-g_i(z)|\le C i^{-3/2}.
+ \tag{3}
+\]
+Also under the unconditioned walk,
+\[
+ \E g_i(S_i)\sim\frac1{2\pi i}\qquad(i\to\infty).
+ \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+By symmetry $p_i(-z)=p_i(z)$. It suffices for (3) to compare $j p_i(j)/i$ with $(j-2)p_i(j-2)/i$ for positive $j$, both on the lattice of parity $i$, taking zero at $j=0$ and beyond the support. At the sign boundary $j=1$ or $j=2$ the nonzero term is $O(i^{-3/2})$ directly by (1). If $2<j\le i/2$ the exact binomial ratio is
+\[
+ \frac{p_i(j-2)}{p_i(j)}=\frac{i+j}{i-j+2},
+\]
+so the absolute difference is at most
+\[
+ \frac{2}{i}p_i(j)+\frac{j-2}{i}p_i(j)\frac{2j-2}{i-j+2}
+ \le C i^{-3/2}(1+j^2/i)e^{-c j^2/i}\le C' i^{-3/2}.
+\]
+If $j>i/2$, both nonzero values are bounded by $C i^{-1/2}e^{-c' i}$ for all sufficiently large $i$ by (1); the finitely many smaller $i$ can be absorbed into $C$. This also handles points adjacent to or outside the support. This proves (3).
+
+For (4), sum over positive $j\equiv i\pmod2$ to obtain
+\[
+ \E g_i(S_i)=\sum_{j\ge1}\frac ji p_i(j)^2 .
+\]
+Terms of opposite parity vanish. Put $x=j/\sqrt i$ and apply the local central limit formula on bounded $x$ ranges; the mesh of admissible $x$ is $2/\sqrt i$. The Gaussian upper bound provides an integrable dominating tail $Cx e^{-c x^2}$ for the corresponding Riemann sums, so
+\[
+ i\,\E g_i(S_i)\longrightarrow
+ \frac1\pi\int_0^\infty x e^{-x^2}\,dx=\frac1{2\pi}.
+\]
+This proves (4), including both parity subsequences.
+\end{proof}
+
+\begin{lemma}\label{conc}
+Let $m=\lfloor n/(\log n)^2\rfloor$. Under the unconditioned walk define $\Phi_m=\sum_{i=1}^m g_i(S_i)$. For each $\epsilon>0$, there are $c_\epsilon,C_\epsilon>0$ such that for all sufficiently large $n$,
+\[
+ \Pp\left(\left|\frac{\Phi_m}{\log n}-\frac1{2\pi}\right|>\epsilon\right)
+ \le C_\epsilon n^{-c_\epsilon}.
+ \tag{5}
+\]
+The same bound (with changed constants) holds conditional on $A_0$.
+\end{lemma}
+\begin{proof}
+By (4) and summation, $\E\Phi_m/\log m\to1/(2\pi)$, and $\log m/\log n\to1$. View $\Phi_m$ as a function of the independent increments of $S$ through time $m$. Changing increment $j$ from $+1$ to $-1$ or conversely changes $S_i$ by two for every $i\ge j$, preserving all parities, and does not change earlier partial sums. By (3) the bounded-difference constant for this increment can be taken as
+\[
+ C_j=C\sum_{i=j}^m i^{-3/2}\le C' j^{-1/2}.
+\]
+Thus $\sum_{j=1}^m C_j^2\le C''\log(m+1)\le C'''\log n$. McDiarmid's bounded-differences inequality \cite{McD}, applied with deviation $\epsilon\log n/2$ around the expectation for all sufficiently large $n$, gives (5).
+
+Under a prescribed occurrence $A_0$ the prefix distribution of the first $m$ increments has density relative to the unconditioned walk
+\[
+ {\bf1}_{\{\tau_k>m\}}\frac{\Pp(\tau_{k+S_m}=n-m)}{p_n^*}.
+\]
+On this event the target $k+S_m$ is positive. By (1) the numerator is bounded by $C/(n-m)$ uniformly over positive targets, and (2) bounds the denominator below by $c_a/n$. As $m=o(n)$ the density is bounded uniformly by $C_a$. This transfers the probability bound (5) to the conditional law. No assumption on the distribution of a first-occurring window has been made.
+\end{proof}
+
+\section{Exact conditional counting identity}
+Fix an integer horizon $N\ge0$ and let $Z_N=\sum_{j=0}^N{\bf1}_{A_j}$, so $\E Z_N=(N+1)p_n^*$. On $F_n=f<\infty$ write $W_i=S_{f+i}-S_f$ for $0\le i\le n$ for the observed first window. For $d\ge0$ define
+\[
+ C_d(W)=1+\sum_{i=1}^{\min(d,n-1)}g_i(W_i).
+\]
+We claim the exact identity
+\[
+ (N+1)p_n^*=
+ \E[{\bf1}_{\{F_n\le N\}} C_{N-F_n}(W)]
+      +p_n^*\E[(N-F_n-n+1)_+].
+ \tag{6}
+\]
+The window need only be defined when $F_n<\infty$; the companion order proof \cite{Order} ensures that this holds a.s.
+
+Here is the conditional calculation. For each deterministic $f$, the event $\{F_n=f\}$ and its marked window are measurable with respect to increments up to time $f+n$, since all earlier candidate starts have detection time at most $f+n-1$. Condition on that history and on $\{F_n=f\le N\}$. Future increments are independent of the history, including the absence of earlier occurrences. There are no occurrences at indices below $f$, and the occurrence at $f$ contributes one. For $1\le i<n$, if $W_i\ge0$ a start at $f+i$ is impossible, since at time $f+n$ the original value is $S_f-k\le S_{f+i}-k$ whereas a new occurrence requires a strictly larger value before its endpoint. If $W_i=-b<0$ then $1\le b<k$ because the original window has not yet hit its target at index $i$. During the overlap interval the original path automatically lies strictly above the lower new target $S_f-k-b$, including time $f+n$. After time $f+n$ the independent future must hit $-b$ relative to the original endpoint for the first time in exactly $i$ steps. Its probability is $(b/i)p_i(-b)=g_i(W_i)$ by (1). For start indices at least $f+n$, all increments in that window occur strictly after the conditioned history, so each conditional probability is $p_n^*$. No mutual independence of these future occurrence indicators is needed for their conditional expectation. Counting starts up through $N$ and averaging over $f$ proves (6). The same overlap geometry was observed in \cite[(27)]{PT}; the present argument applies it at the adaptively selected first occurrence with its entire window fixed.
+
+\section{Uniform evaluation at the first occurrence}
+For every realized occurrence window, $C_d(W)\le C\log n$ (for large $n$), uniformly in $d$, by $\sup_z g_i(z)\le C/i$. For $m=\lfloor n/(\log n)^2\rfloor$ and $d\ge m$ we have
+\[
+ 0\le C_d(W)-1-\sum_{i=1}^m g_i(W_i)
+ \le C\sum_{i=m+1}^{n-1}i^{-1}=O(\log\log n).
+ \tag{7}
+\]
+Fix a deterministic scaled time bound $T>0$ and an error tolerance $\epsilon>0$. For each start $j$ call its window exceptional if it is an occurrence and its prefix overlap sum differs from $\log n/(2\pi)$ by more than $\epsilon\log n$. Lemma~\ref{conc} and stationarity bound the probability of an exceptional window at each deterministic $j$ by $p_n^* C_{a,\epsilon}n^{-c_\epsilon}$. A union bound over all $0\le j\le \lfloor Tn\log n\rfloor$ therefore gives probability
+\[
+ O_{a,\epsilon,T}(\log n\,n^{-c_\epsilon})=o(1)
+ \tag{8}
+\]
+that any such window is exceptional. In particular, with probability tending to one, the first occurrence window is nonexceptional whenever its start is within this horizon. This is a probability statement about the first window derived from a union bound, not a direct replacement of its law by a stationary conditional law.
+
+A possible horizon truncation issue remains in (6): when $F_n\le N$ but $N-F_n<m$, not all $m$ terms of (7) are counted. This event implies some occurrence at one of the at most $m+1$ deterministic starts in $[N-m,N]\cap[0,\infty)$, so its probability is at most $(m+1)p_n^*=o(1)$ uniformly in $N$. Together with (7)--(8) and the deterministic $O(\log n)$ bound this gives
+\[
+ \E[{\bf1}_{\{F_n\le N\}} C_{N-F_n}(W)]
+ =\frac{\log n}{2\pi}\Pp(F_n\le N)+o(\log n)
+ \tag{9}
+\]
+uniformly over integers $0\le N\le Tn\log n$. More explicitly, dividing the error by $\log n$, its uniform limsup is at most $\epsilon$ for every fixed $\epsilon>0$: the nonexceptional, nontruncated part has error at most $\epsilon+O(\log\log n/\log n)$, and the remaining probabilities tend to zero uniformly while the normalized integrand is bounded. Letting $\epsilon\downarrow0$ proves (9).
+
+\section{Solving the rescaled counting equation}
+For $n\ge2$ let $G_n(t)=\Pp(F_n/(n\log n)\le t)$ for $t\ge0$. It is useful to note for every nonnegative random variable $X$ the elementary identity $\E[(t-X)_+]=\int_0^t\Pp(X\le s)\,ds$ (the convention at individual atoms does not change the integral). The difference between $(N-F_n-n+1)_+$ and $(N-F_n)_+$ is bounded by $n$, so its contribution to (6), after dividing by $\log n$, is at most $np_n^*/\log n=o(1)$. Since $(N+1)p_n^*/\log n=(np_n^*)N/(n\log n)+o(1)$, substitute (9) in (6) and use (2). With $t=N/(n\log n)$, one obtains
+\[
+ b_a t=\frac1{2\pi}G_n(t)+b_a\int_0^tG_n(s)\,ds+o(1).
+ \tag{10}
+\]
+The error is uniform on $0\le t\le T$ at scaled grid times, since $G_n$ is bounded by one. For arbitrary $t$ in the same interval replace it by its lower scaled grid time: the cdf is unchanged because $F_n$ is integer-valued, and the integral and the left side change by $O(1/(n\log n))$. Hence (10) holds uniformly on every fixed compact nonnegative time interval.
+
+Set $u=2\pi b_a$ and $G(t)=1-e^{-ut}$. This function satisfies the exact equation $G(t)+u\int_0^t G(s)ds=ut$. Subtracting from (10) yields
+\[
+ |G_n(t)-G(t)|\le e_{n,T}+u\int_0^t |G_n(s)-G(s)|\,ds,
+ \qquad 0\le t\le T,
+\]
+where $e_{n,T}\to0$. Gronwall's inequality bounds the right-hand solution by $e_{n,T}e^{uT}$. Thus the cdfs converge uniformly on every compact interval, in particular at every finite nonnegative $t$. This proves the exponential distribution limit with rate $u=2\sqrt{2\pi}\,a e^{-a^2/2}$.
+
+The geometric-block estimate of \cite[Section 3]{Order} gives constants $c,C>0$ (depending on $a$) such that
+\[
+ \Pp(F_n/(n\log n)>t)\le C e^{-ct}\qquad(t\ge0)
+\]
+uniformly for sufficiently large $n$. To recall its reason, the number of occurrences with starts in an interval of $n$ consecutive indices has mean bounded below by a positive constant and second moment $O(\log n)$ via independent increments, the ballot formula and the exact overlap decomposition. Cauchy--Schwarz gives probability at least $c/\log n$ of at least one such occurrence. Inspecting the first $n$ possible starts in successive independent increment blocks of length $2n$ therefore gives a geometric upper waiting tail, which is the displayed bound. Consequently every fixed positive power of $F_n/(n\log n)$ is uniformly integrable. Integration of its converging tail probabilities (or the usual moment convergence theorem under uniform integrability) gives all the moment limits in Theorem~\ref{main}. Since the detection time differs by the deterministic amount $n$, its scaled difference is $1/\log n\to0$, and the same exponential-tail domination holds with an adjusted constant. This proves the distribution and all positive moment statements for $T_n$, including its exact mean asymptotic. \qed
+
+\section{Prior work and scope}
+The original source's overlap geometry is credited, as are the ballot formula, local limit theorem, bounded-differences inequality and Gronwall argument used as inputs. The contribution is the quantitative concentration of the path-dependent overlap sum and the first-occurrence counting equation with uniform bias control; without that control a stationary conditional expectation alone does not establish the expected wait or its law. The result gives the exact first-passage pattern asymptotic constant requested in Open Problem 1(2) of Pitman--Tang and resolves the neighboring named Peres order conjecture as a consequence. No assertion is made for zero targets, general step distributions, or processes counting all overlap occurrences as independent. A targeted primary-literature and archive search through December 23, 2026 located no matching earlier exact-asymptotics result for this pattern; priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{PT} J. Pitman and W. Tang, Patterns in random walks and Brownian motion, in In Memoriam Marc Yor -- S\'eminaire de Probabilit\'es XLVII, Lecture Notes in Mathematics 2137, Springer (2015), 49--88, \href{https://doi.org/10.1007/978-3-319-18585-9_4}{DOI:10.1007/978-3-319-18585-9\_4}, \href{https://www.columbia.edu/~wt2319/Patterns.pdf}{author's PDF}, \href{https://arxiv.org/abs/1411.0041}{arXiv:1411.0041}, p.\ 65, Open Problem 1(2) and Conjecture 1.
+\bibitem{Order} B. Stone (AI-assisted mathematical research), The logarithmic first-passage pattern waiting time conjecture of Peres, companion proof, December 23, 2026, Sections 2--3.
+\bibitem{McD} C. McDiarmid, On the method of bounded differences, in Surveys in Combinatorics 1989, London Mathematical Society Lecture Note Series 141, Cambridge University Press, 148--188 (1989).
+\end{thebibliography}
+\end{document}

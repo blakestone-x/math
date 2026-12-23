@@ -1,0 +1,9 @@
+# Prior-art comparison (December 23, 2026)
+
+Primary source: J. Pitman and W. Tang, *Patterns in Random Walks and Brownian Motion*, Séminaire de Probabilités XLVII (2015), 49–88, DOI 10.1007/978-3-319-18585-9_4, arXiv:1411.0041, author PDF https://www.columbia.edu/~wt2319/Patterns.pdf. Printed pp.55–57 define the admissible parity endpoint, strict first-passage pattern and detection waiting convention; printed p.65 explicitly states Open Problem 1(2) exact asymptotics and Peres Conjecture 1 (30) order n log n. The source's overlap geometry (Eq.27) and classical ballot/local-limit formula, bounded-difference inequality and Gronwall are credited. The first-window concentration and conditional counting argument provide the new exact mean, exponential law and all moments.
+
+The earlier [order proof](https://github.com/blakestone-x/math/tree/cc5a6043e45af034686f079b36829d2b6a7483cb/Probability/Pitman-Tang-Peres-First-Passage-Waiting-Conjecture-0722) is a companion dependency only for the uniform exponential-tail estimate used for moments. The exact distributional proof itself uses the fixed-window ballot formula and conditional concentration, not the order lower bound.
+
+Targeted exact-source and alternate-keyword primary searches for first-passage sliding-window patterns, expected waiting asymptotics, exponential waiting, overlap and Peres found the original paper, different scalar first-hit results, and author thesis, but no matching later proof. In the WRS direct archive, exact source ID zero, title/author queries and full-text waiting-pattern searches returned unrelated problems rather than this model. Targeted post-proof searches for the exact constant and distribution also located no matching result. Priority remains provisional, not an exhaustive claim.
+
+The bridge Open Problem 1(1) is distinct and is not claimed here. No zero-target or different increments claim.
