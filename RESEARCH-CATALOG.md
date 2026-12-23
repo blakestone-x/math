@@ -18,6 +18,10 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Riis combined numerical certificates: actual typed windows 0–13](Combinatorial-Games/Riis-Lean-Actual-Combined-Windows0to13-1552/README.md)
+
+Actual local Lean kernel PASS for each typed CombinedWindow j≤13, including all 95 checks for slab 12–13. Complete 1826-module source-only dependency archive with pinned build and independent source-scope audit; no independent clean replay or public CI yet. Windows 14–40, practical and raw Matveev interfaces remain; not a full Q2 formalization.
+
 ## [Long-range first-passage percolation: critical exponent and logarithmic rate corrections](Probability/Chatterjee-Dey-First-Critical-Boundary-LRFPP-Logarithmic-Rate-Corrections-1550/README.md)
 
 For radial log-corrected critical rates, pure α=d gives an almost surely positive bounded metric with deterministic diameter bound, faster rates give instant occupation, and −1<b<0 gives exact probabilistic logarithmic order; b=−1 bracket only. Infinite balls in the divergent-rate regime credited to Chatterjee–Dey; no claim of sharp constants or of matching b=−1 scaling. Internally independently audited; priority provisional.
