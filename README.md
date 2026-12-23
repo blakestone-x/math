@@ -46,6 +46,10 @@ Original conjectures, exact scope, all proof PDFs, independent internal audits, 
 
 ## New major named results
 
+- **[Critical trees height and width scales](Probability/Critical-Trees-Height-Width-Open-Questions-0418/README.md)**: Addario-Berry–Donderwinkel–Kortchemski 2025 §6 Q1 affirmative and Q4 negative, Q2 positive-scale class partial, Q3 prior credited.
+- **[Critical Cauchy tree exponential dendron scaling](Probability/Kortchemski-Critical-Cauchy-Exponential-Dendron-0419/README.md)**: Explicit 2023 local Cauchy dendron scaling question; empirical profile and pair-distance limit, scope excludes general GH or unbounded moments.
+- **[Riis Lean: higher-count catalog geometry and all-length conditional ranking](Combinatorial-Games/Riis-Lean-Higher-Count-Catalog-Geometry-0433/README.md)**: Actual low-count reduction, parent geometry and listed residual score/rank equivalence all lengths; not exhaustive catalog or full Q2.
+
 - **[Borda star universal-draft maximum](Combinatorial-Games/Borda-Star-Exact-Universal-Draft-0420/README.md)**: Eventual exact 4n−1 for stars, settling star case of Problem 7.2.
 - **[Unbalanced nearly-complete bipartite Borda drafts](Combinatorial-Games/Borda-Unbalanced-Nearly-Complete-Bipartite-Explicit-Maximum-0434/README.md)**: Exact maximum 3a+4b in the explicit sparse-small-shore/dense-neighborhood regime; not arbitrary graphs.
 - **[Janson geometric width, profile, and distance limits](Probability/Janson-Universal-Condensation-Width-Profile-0415/README.md)**: Sharp limsup all width moments and recentered geometric profile conditional on selected complete-condensation subsequences; prior Janson conditional dendron credited.

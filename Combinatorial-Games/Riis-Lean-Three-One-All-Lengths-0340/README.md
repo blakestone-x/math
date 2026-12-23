@@ -9,3 +9,5 @@
 Pinned Lean 4.19.0 and Mathlib commit as specified in the build notes. Copy the relevant Lean files and prior dependencies into the same Lean workspace before ordered compilation. Concrete lists are kernel-checked and auxiliary generators are not trusted. Standard axioms only; no sorry, admit, or native_decide.
 
 **Companion:** [Actual all-length two-one theorem](../Riis-Lean-Two-One-All-Lengths-0423/README.md) now compiled. These are complete stated common-composition subcases, not full Q2 formalization.
+
+**Further Lean bridge:** [Unified low-count triangle reduction and higher-count catalog geometry](../Riis-Lean-Higher-Count-Catalog-Geometry-0433/README.md) establishes actual score/rank equivalences whenever the two residuals are listed. Exhaustive higher-count residual coverage and global tail still required.
