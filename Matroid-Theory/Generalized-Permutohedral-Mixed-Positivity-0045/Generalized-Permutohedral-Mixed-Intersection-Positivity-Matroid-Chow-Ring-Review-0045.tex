@@ -1,0 +1,491 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cl}{\operatorname{cl}}
+\title{An Exact Positivity Criterion for Mixed Generalized-Permutohedral Divisors in Matroid Chow Rings}
+\author{Blake Stone\\Mathematical research manuscript}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the vanishing or strict positivity of arbitrary mixed
+intersections of generalized-permutohedral divisor classes on the
+ordinary Chow ring of a loopless matroid. The answer depends only
+on the affine direction spaces of the underlying submodular base
+polytopes. Each polytope can be replaced, for this question, by
+a zonotope consisting of coordinate-pair segments within its
+inseparable components. The dragon Hall--Rado degree formula
+then gives an explicit pair-selection criterion, equivalent to
+independent transversals in a Dilworth-type matroid. The resulting positivity problem is polynomial-time decidable
+in the exact submodular value-oracle and matroid rank-oracle
+model, despite the harder task of computing the degrees themselves.
+\end{abstract}
+
+\section{Main criterion}
+Let $M$ be a loopless matroid on a nonempty finite set $E$,
+of rank $r\ge1$, with ordinary Chow ring $A^\bullet(M)$.
+For each nonempty proper flat $F$ let $x_F$ be its generator.
+We use the standard relations and degree map
+\[
+ x_Fx_G=0\ (F,G\text{ incomparable}),\qquad
+ \alpha:=\sum_{F\ni i}x_F=\sum_{F\ni j}x_F,\qquad
+ \deg(x_{F_1}\cdots x_{F_{r-1}})=1
+\]
+for complete flags of nonempty proper flats \cite{AHK}.
+For a real submodular function $f:2^E\to\mathbb R$ normalized
+by $f(\varnothing)=0$, define its class
+\[
+ Q_f=\sum_F f(F)x_F-f(E)\alpha .
+\]
+The sum is over nonempty proper flats. Subtracting a modular
+function (a sum of element weights) from $f$ does not change
+$Q_f$. This is the usual submodular-divisor construction
+\cite{Eur}. No monotonicity or integrality of $f$ is required.
+
+The interaction graph of $f$ has vertex set $E$. It has an
+edge between distinct $u,v$ whenever some $S\subseteq
+E\setminus\{u,v\}$ satisfies
+\[
+ f(S\cup\{u\})+f(S\cup\{v\})>
+ f(S)+f(S\cup\{u,v\}).
+\]
+Let $\mathcal P_f$ denote its partition into connected
+components, including singleton components. These components
+are equivalently the indecomposable blocks of $f$ after its
+modular part is disregarded; our proof uses the graph
+definition alone.
+
+\begin{theorem}\label{main}
+Let $0\le m\le r-1$ and let $f_1,\ldots,f_m$
+be normalized submodular functions on $E$. Then
+\[
+ I_M(f_1,\ldots,f_m)
+ =\deg\big(\alpha^{r-1-m}Q_{f_1}\cdots Q_{f_m}\big)\ge0.
+\]
+It is strictly positive if and only if one can choose, for
+each $i$, a two-element set $p_i$ contained in one block of
+$\mathcal P_{f_i}$, such that for every nonempty
+$J\subseteq\{1,\ldots,m\}$,
+\begin{equation}\label{DHR}
+ \rk_M\!\left(\bigcup_{i\in J}p_i\right)\ge |J|+1.
+\end{equation}
+For $m=0$ the condition is vacuous and the degree is one.
+Thus strict positivity depends only on the partitions
+$\mathcal P_{f_i}$.
+\end{theorem}
+
+\begin{corollary}\label{alg}
+If each $f_i$ is the rank function of a matroid $N_i$
+on $E$ (loops in $N_i$ allowed), its partition
+$\mathcal P_{f_i}$ is precisely its matroid-component
+partition. The strict-positivity condition in
+Theorem~\ref{main} is decidable in polynomial time given
+rank oracles for $M,N_1,\ldots,N_m$.
+More generally it is polynomial-time decidable using exact
+value oracles for arbitrary submodular factors $f_i$.
+\end{corollary}
+
+\section{Monotonicity under polytope inclusion}
+The submodular base polytope is
+\[
+ B(f)=\{w\in\mathbb R^E:w(E)=f(E),\ w(S)\le f(S)
+                    \text{ for all }S\subseteq E\},
+ \qquad w(S)=\sum_{e\in S}w_e.
+\]
+For any ordering $e_1,\ldots,e_n$ of $E$, the greedy vector
+$w_{e_j}=f(\{e_1,\ldots,e_j\})-f(\{e_1,\ldots,e_{j-1}\})$
+belongs to $B(f)$ by submodularity (diminishing returns
+bounds the sum on each subset by its telescoping increments).
+It saturates the constraints for all initial segments of
+that ordering. Moreover $B(f)$ is the convex hull of all
+greedy vectors: every linear functional is maximized by
+ordering its weights in nonincreasing order and applying
+summation by parts to the initial-segment constraints.
+The maximizing greedy vector proves equality of support
+functions, hence the convex-hull assertion. In particular
+$\max_{w\in B(f)}w(S)=f(S)$ by ordering $S$ first.
+
+For any $w\in B(f)$ the Chow relations give
+\begin{equation}\label{positive}
+ Q_f=\sum_F(f(F)-w(F))x_F .
+\end{equation}
+The coefficients are nonnegative. Given a chain of flats
+one can choose a greedy ordering respecting every chain
+prefix, hence a vector $w$ saturating all its constraints.
+With this choice multiplication of the chain monomial
+by $Q_f$ produces a nonnegative sum of strictly longer
+chain monomials: existing flat coefficients are zero and
+incomparable terms vanish. Multiplication by $\alpha$ has
+the same property by choosing a representative outside the
+largest current flat. Consequently all top degrees of
+products of these classes starting from any chain monomial
+are nonnegative. For the empty chain and $\alpha^{r-1}$,
+the only complete-flag branch increases rank one at a time,
+each extension being uniquely $\cl(F\cup\{i\})$ for its
+chosen element $i\notin F$. This gives degree one.
+
+If $B(f)\subseteq B(g)$, their total-coordinate sums
+must agree, and $f(S)\le g(S)$ for every $S$ by the
+support-function observation. Thus
+\[
+ Q_g-Q_f=\sum_F(g(F)-f(F))x_F
+\]
+is a nonnegative combination of variables. Multiplying by
+any $r-2$ classes of the same submodular type and/or $\alpha$,
+its degree is nonnegative by the previous paragraph
+(start from the one-flat chain). For $r=1$ no such
+comparisons are needed. Translations of base polytopes
+correspond to modular changes of functions, which leave
+their classes unchanged. Hence inclusion up to translation
+gives monotonicity of every mixed degree in its individual
+submodular factor. This nonnegative-chain argument is
+also a direct proof of the nonnegativity assertion of
+Theorem~\ref{main}.
+
+\section{Reduction to coordinate-pair segments}
+The direction space of the affine hull of $B(f)$ is
+\begin{equation}\label{space}
+ L_f=\operatorname{span}\{\mathbf e_u-\mathbf e_v:
+           \{u,v\}\text{ an interaction edge of }f\},
+\end{equation}
+where $\mathbf e_u$ is the $u$th coordinate vector.
+Indeed adjacent swaps in a greedy ordering change its
+vector by a scalar multiple of $\mathbf e_u-\mathbf e_v$;
+the scalar, up to sign, is the submodular slack of the
+pair at the set preceding them. Every such pair and
+preceding set can occur in an ordering. Any two
+orderings are connected by adjacent swaps and the
+greedy vectors generate the affine hull, proving
+\eqref{space} in both directions. The span is equivalently
+generated by all coordinate differences within each
+block of $\mathcal P_f$ (sum differences along graph
+paths).
+
+Let $Z_f$ be the Minkowski sum of the segments
+$[\mathbf e_u,\mathbf e_v]$ for all pairs within the blocks
+of $\mathcal P_f$. The empty sum is the point zero.
+Its direction space is exactly $L_f$, since the direction
+space of a Minkowski sum is the sum of the direction
+spaces of its summands. After translating $B(f)$ and
+$Z_f$ by relative interior points they are both compact
+convex bodies in $L_f$ containing the origin in their
+relative interiors. There exist positive constants
+$\varepsilon_f,C_f$ such that
+\[
+ \varepsilon_f Z_f^\circ\subseteq B(f)^\circ
+       \subseteq C_f Z_f^\circ,
+\]
+where the superscript denotes the translated bodies, not
+their interiors: each contains and is contained in a
+positive-radius ball in the common direction space.
+For zero-dimensional spaces all three bodies are the
+point zero and any positive constants suffice.
+
+The segment associated with a pair $p=\{u,v\}$ is the
+base polytope of $d_p(S)=\mathbf1_{\{S\cap p\ne\varnothing\}}$.
+The Minkowski sum is the base polytope of the sum of
+these functions, as follows from their greedy support
+maximizers (choose the same maximizing order).
+Its divisor class is therefore the sum of the segment
+classes by linearity. Monotonicity of mixed degrees gives
+\begin{align*}
+ \Big(\prod_i\varepsilon_{f_i}\Big)
+ \deg\big(\alpha^{r-1-m}\prod_i Q_{Z_{f_i}}\big)
+ &\le I_M(f_1,\ldots,f_m)\\
+ &\le
+ \Big(\prod_i C_{f_i}\Big)
+ \deg\big(\alpha^{r-1-m}\prod_i Q_{Z_{f_i}}\big),
+\end{align*}
+where $Q_{Z_{f_i}}$ is the divisor of its summed
+submodular function. Translation invariance justifies
+using the uncentered notation here. In particular the
+central expression is positive exactly when the
+zonotopal mixed degree is positive.
+
+\section{Dragon Hall--Rado criterion}
+For a nonempty subset $S\subseteq E$ define the
+simplicial Chow class
+\[
+ h_S=\alpha-\sum_{F\supseteq S}x_F=h_{\cl_M(S)}.
+\]
+The sum ranges over proper nonempty flats; in particular
+$h_E=\alpha$. For the segment $p=\{u,v\}$,
+\[
+ Q_{d_p}=\sum_{F:F\cap p\ne\varnothing}x_F-\alpha
+        =\alpha-\sum_{F\supseteq p}x_F=h_p
+\]
+by inclusion-exclusion and the two representatives of
+$\alpha$. Hence $Q_{Z_f}$ is the sum of $h_p$ over
+the pairs inside blocks of $\mathcal P_f$.
+
+The dragon Hall--Rado formula of Backman--Eur--Simpson
+\cite[Theorem 5.2.4]{BES} states that for a list of
+$r-1$ nonempty subsets $S_j\subseteq E$, the degree of
+$\prod_j h_{S_j}$ is one if
+$\rk_M(\bigcup_{j\in J}S_j)\ge |J|+1$ for every nonempty
+sublist $J$, and zero otherwise. Expanding our zonotope
+product gives a sum of these zero-or-one degrees with
+lists consisting of the chosen $m$ pairs and $r-1-m$
+copies of $E$ (from $\alpha$). Every sublist containing
+a copy of $E$ automatically meets the inequality,
+since its length is at most $r-1$. The remaining
+constraints are precisely \eqref{DHR}. The sum is
+positive if and only if at least one such pair choice
+exists. This proves Theorem~\ref{main}.
+
+\section{Independent transversal algorithm}
+For each $i$ let its pair list consist of all pairs within
+blocks of $\mathcal P_{f_i}$, and create a tagged ground
+set of pairs $(i,p)$, so even identical pairs from
+different lists are distinct items. For a set $X$ of
+items write $V(X)$ for the union of their two-element
+endpoints. Define
+\[
+ b(X)=\rk_M(V(X))-1\quad(X\ne\varnothing),\qquad
+ b(\varnothing)=0.
+\]
+This is a nonnegative integral monotone function
+because $M$ is loopless. It is intersecting-submodular:
+if $X\cap Y\ne\varnothing$, rank submodularity and
+$V(X\cap Y)\subseteq V(X)\cap V(Y)$ yield
+$b(X)+b(Y)\ge b(X\cup Y)+b(X\cap Y)$.
+An item set is called independent if
+$|Y|\le b(Y)$ for every nonempty subset $Y$ of it.
+This is precisely the dragon Hall--Rado condition.
+
+\begin{lemma}\label{dilworth}
+The independent item sets form a matroid.
+\end{lemma}
+\begin{proof}
+Hereditary independence is immediate. For augmentation
+let $I,J$ be independent with $|I|<|J|$ and suppose
+no $e\in J\setminus I$ augments $I$.
+For each such $e$ there is $S_e\subseteq I$ with
+$b(S_e+e)=|S_e|$: independence of $I$, monotonicity
+and integrality give this equality from the violated
+constraint. The set $S_e$ is nonempty, because otherwise
+$e$ is itself dependent and hence cannot be in $J$.
+Also $b(S_e)=|S_e|$.
+Call a nonempty subset $S\subseteq I$ tight if
+$b(S)=|S|$. Intersecting tight subsets have tight union
+and intersection by intersecting submodularity and
+independence. Thus maximal tight subsets of $I$ are
+pairwise disjoint. In fact they cover $I$, because every
+single item of $I$ has $b(\{e\})=1$: its endpoint rank
+is at most two, and independence requires it to be two.
+Each $S_e$ belongs to one maximal tight block $T_e$.
+Applying intersecting submodularity to $T_e$ and
+$S_e+e$ shows $b(T_e+e)=b(T_e)$.
+Repeatedly applying it to sets sharing the same
+nonempty tight block shows that adjoining all items
+assigned to that block leaves $b$ equal to its size.
+Within each such enlarged block the independent set $J$
+has at most that many items. The enlarged blocks partition
+$I\cup J$, so summing gives $|J|\le|I|$, a contradiction.
+\end{proof}
+
+This is the standard Dilworth-type independence
+construction, here with a direct augmentation proof.
+For a nonempty test set $X$ its independence can be
+checked by polynomially many matroid intersections.
+For each $v\in E$ use Rado's theorem in $M/v$ on
+the family of endpoint pairs of $X$ with $v$ removed.
+An independent transversal exists exactly when for
+each subfamily $Y$ the rank in the contraction of its
+remaining endpoint union is at least $|Y|$.
+Because $M$ is loopless this rank is
+$\rk_M(V(Y)\cup\{v\})-1$. If $X$ is dragon Hall--Rado
+independent these inequalities hold for every $v$.
+Conversely for each nonempty $Y$ choose some $v\in V(Y)$;
+the inequality then implies $\rk_M(V(Y))\ge|Y|+1$.
+Thus checking independent transversals in these contractions
+is equivalent to the required independence test. Such
+a transversal is a matroid-intersection problem on tagged
+choices of one endpoint per item: enforce at most one
+per list using a partition matroid and independence of
+the chosen distinct endpoints using parallel copies in
+the contracted matroid. The standard matroid-intersection
+algorithm takes polynomially many independence-oracle
+calls~\cite{Edmonds}. This gives a polynomial independence
+oracle for Lemma~\ref{dilworth}.
+
+Finally use matroid intersection between this Dilworth-type
+matroid on tagged pairs and the partition matroid allowing
+at most one item with each first tag $i$. A common
+independent set of size $m$ exists exactly when
+Theorem~\ref{main} has a valid pair choice. The number
+of items is at most $m\binom{|E|}{2}$, so this procedure
+is polynomial once the lists are given.
+
+For the rank function of any matroid $N$, two elements
+are in the same nonsingleton component precisely when
+they share a circuit. A circuit through $u,v$ gives
+positive slack for the interaction test at the remaining
+elements of the circuit. Conversely slack is zero for
+elements in distinct components by additivity of rank
+on the component direct sum. Thus the partition here
+is exactly the usual matroid-component partition.
+It is computable from a rank oracle by taking a basis
+and the fundamental circuits of the remaining nonloops
+(loops and coloops are singleton components).
+Indeed the graph joining each nonbasis element to
+members of its fundamental circuit partitions into
+components, since each fundamental circuit is within
+one graph component and the basis elements in each
+component span it; the sum of their ranks equals the
+whole rank, giving a direct-sum separation.
+This proves Corollary~\ref{alg}.
+
+\section{Computing the partition of a submodular value oracle}
+We now show that partitions need not be supplied in advance.
+For a normalized submodular $f$ define
+\[
+ \lambda(S)=f(S)+f(E\setminus S)-f(E)\ge0.
+\]
+This is a symmetric submodular function.
+For disjoint sets $A,B$, their mutual slack
+$f(A)+f(B)-f(A\cup B)$ is nonnegative, and it is monotone
+under enlarging either set while keeping the sets disjoint:
+for example adding $x\notin A\cup B$ to $A$ changes the
+slack by
+\[
+ [f(A+x)-f(A)]-[f(A\cup B+x)-f(A\cup B)]\ge0
+\]
+by diminishing returns. If $\lambda(S)=0$, then all
+mutual slacks for $A\subseteq S$, $B\subseteq E\setminus S$
+are zero. Consequently $f$ is additive across this cut on
+all subsets, and no interaction edge crosses it.
+Conversely suppose no interaction edge crosses the cut.
+For any $x\in S$ and $y$ on the other side, the marginal
+of $x$ is unchanged when $y$ is appended to any set
+avoiding both, by the definition of the interaction graph.
+Telescoping over the elements on the opposite side shows
+that the marginal of any $x\in S$ equals its marginal
+with all opposite-side elements removed. Telescoping
+over $S$ then gives $f(E)=f(S)+f(E\setminus S)$.
+Thus zero cuts are exactly the unions of interaction
+components.
+
+Restrict the function to any current block $C$, initially
+$E$. For that block compute
+$\lambda_C(U)=f(U)+f(C\setminus U)-f(C)$.
+To find a nonempty proper zero cut, for each pair
+distinct $u,v\in C$ minimize $\lambda_C(U)$ subject to
+$u\in U$ and $v\notin U$. Each problem is ordinary
+submodular minimization on $C\setminus\{u,v\}$ after
+substitution. A strongly polynomial exact value-oracle
+algorithm is available, e.g. Iwata~\cite{Iwata}.
+If a zero cut is found split the block and recurse;
+if no such cut exists the block is one interaction
+component. Restriction after a zero cut preserves all
+within-block marginal slacks because the function is
+additive across the cut; thus the partitions obtained
+recursively are exactly those of the original function.
+Singleton blocks require no optimization. There are at
+most $2|E|-1$ blocks in the binary recursion tree, and
+at most $|E|(|E|-1)$ minimizations per block.
+This is polynomial in the exact value-oracle model
+(counting arithmetic operations, exact comparisons,
+and oracle calls). Together with the preceding
+pair-selection algorithm it proves the value-oracle
+claim of Corollary~\ref{alg}. It does not suggest that
+an approximate floating-point oracle can resolve exact
+zero slacks.
+
+\section{Additional explicit rank criterion}
+For a set $X$ of tagged pairs let $\rho(X)$ be its
+rank in the matroid of Lemma~\ref{dilworth}. Then
+\begin{equation}\label{rank}
+ \rho(X)=\min_{\text{partitions }X=X_1\sqcup\cdots\sqcup X_\ell}
+            \sum_{a=1}^{\ell}(\rk_M(V(X_a))-1),
+\end{equation}
+where all parts are nonempty and the empty sum for $X=\varnothing$
+is zero. To prove this, every partition provides an upper
+bound by the independence inequalities. Conversely take a
+maximal independent $I\subseteq X$. Use the maximal tight
+blocks from the augmentation proof, assigning each nonloop
+item of $X\setminus I$ to a block through a witness of
+failed augmentation. Adding assigned items leaves each
+block's $b$ unchanged; loop items can each be their own
+zero-cost part. The resulting partition has cost $|I|$,
+so it attains the bound.
+If two parts of a partition share any endpoint, merging
+them does not increase its cost, because the rank of the
+shared endpoints is at least one. Thus the minimum can
+be taken over partitions in which the endpoint sets are
+pairwise disjoint. Equivalently one groups the connected
+components of the ordinary graph whose edges are the
+pairs in $X$ (with duplicate tags ignored for connectivity).
+Rado's theorem applied to the pair-list matroid consequently
+gives a version of \eqref{DHR} without selected pairs:
+for every subset $J$ of divisor indices, the rank
+$\rho(\bigcup_{i\in J}\{(i,p):p\text{ is allowed}\})$
+computed by \eqref{rank} must be at least $|J|$.
+
+In particular if a single submodular function $f$ is repeated,
+the greatest $j\le r-1$ for which
+$\deg(\alpha^{r-1-j}Q_f^j)>0$ is the rank $\rho$ of
+its allowed pair set. Identical pairs cannot both belong
+to an independent set (their union has rank at most
+two), so the tagged repetition makes no difference.
+For $f=\rk_M$, components of the allowed-pair graph
+are exactly the matroid components of size at least
+two. Distinct such components have additive ranks;
+grouping them can only increase the cost in \eqref{rank}.
+Singleton components have rank one and contribute zero.
+Thus $\rho=r-\#\text{components}(M)$, recovering the
+exact rank-divisor mixed support and positivity of rank
+volume precisely for connected matroids.
+
+\section{Prior work and scope}
+The submodular-divisor construction and its relationship
+with generalized permutohedra are standard; see \cite{Eur}.
+The zero-or-one degree formula for simplicial generators
+is due to Backman--Eur--Simpson \cite{BES}, and neither
+that theorem nor the classical Dilworth/Rado/matroid
+intersection machinery is claimed as new.
+The contribution here is the replacement of arbitrary
+submodular divisor factors, for vanishing and positivity,
+by coordinate-pair zonotopes using two-sided affine-hull
+comparison, and hence the exact mixed-support criterion
+and algorithm. Targeted literature searches on
+23 December 2026 for generalized-permutohedral matroid
+mixed intersections, positivity, numerical dimension and
+Dilworth truncation located the cited constructions and
+the related study of permutohedral divisors in Eur's
+thesis, but no matching statement of this general
+criterion. Priority remains provisional.
+This is a degree-positivity decision procedure, not a
+polynomial-time algorithm to evaluate arbitrary mixed
+degrees. The oracle bounds require exact comparisons.
+
+\begin{thebibliography}{9}
+\bibitem{AHK}
+K. Adiprasito, J. Huh, and E. Katz,
+Hodge theory for combinatorial geometries,
+\emph{Annals of Mathematics} 188 (2018), 381--452.
+\href{https://doi.org/10.4007/annals.2018.188.2.1}
+{doi:10.4007/annals.2018.188.2.1}.
+\bibitem{Eur}
+C. Eur, Divisors on matroids and their volumes,
+\emph{Journal of Combinatorial Theory, Series A} 169 (2020),
+105135. \href{https://arxiv.org/abs/1803.07103}{arXiv:1803.07103}.
+\bibitem{BES}
+S. Backman, C. Eur, and C. Simpson,
+Simplicial generation of Chow rings of matroids,
+\emph{Journal of the European Mathematical Society}.
+\href{https://arxiv.org/abs/1905.07114}{arXiv:1905.07114},
+Theorems 5.2.1 and 5.2.4.
+\bibitem{Edmonds}
+J. Edmonds, Matroid intersection,
+\emph{Annals of Discrete Mathematics} 4 (1979), 39--49.
+\bibitem{Iwata}
+S. Iwata, A fully combinatorial algorithm for submodular function minimization,
+\emph{Journal of Combinatorial Theory, Series B} 84 (2002), 203--212.
+\href{https://doi.org/10.1006/jctb.2001.2072}{doi:10.1006/jctb.2001.2072}.
+\end{thebibliography}
+\end{document}
