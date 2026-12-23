@@ -455,3 +455,6 @@ Additional audited results will be added in subsequent batches.
 
 - [Riis p=1/16 three-one all-length exclusion](../../Combinatorial-Games/Riis-p16-Three-One-0045/README.md) — combined with the two-one theorem, any hypothetical equal-length triangle requires at least four ones in each word; arbitrary larger counts remain unresolved.
 - [Lean 4 full even-palette extremality](../../Graph-Coloring/Dual-DP-Even-Palette-Lean-Full-Extremality-0046/README.md) — complete concrete finite-cover maximum and attainment; no remaining formal gap for this extremality statement. Separate closed expression and optimizer uniqueness not formalized.
+
+- [Riis p=1/16 Diophantine exclusion of every one-residual-border profile triangle](../../Combinatorial-Games/Riis-Rational-One-Residual-Diophantine-0048/README.md) — arbitrary length and counts; every rational bias decidable within this restricted class.
+- [Additional matroid prior-art attribution](../../Matroid-Theory/Generalized-Permutohedral-Mixed-Positivity-0045/PRIOR_ART.md) — Cheng's general positive flag expansion and beta-subset criterion are prior results, not new claims.
