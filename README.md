@@ -10,6 +10,14 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Polynomial-time nucleolus of ordinary permutation games](Optimization/Benedek-EtAl-OpenProblem1-Permutation-Game-Nucleolus-Polynomial-Time-1330/README.md)
+
+Resolves the ordinary part of Benedek et al. Open Problem 1 via directed nonzero-label cycles and compact lexicographic LPs; partitioned games of width greater than one remain outside the result. Internally audited; priority provisional.
+
+## [Two-machine flexible blocking flow-shop hardness](Optimization/Nicosia-EtAl-Two-Machine-Flexible-Blocking-Strong-NPComplete-1320/README.md)
+
+Strong NP-completeness even with positive integral durations, identical eligible-machine durations and a uniform job template; unfixed order and growing flexible-operation count. Internally audited; priority provisional.
+
 ## [Planar multipacking: solution-size fixed-parameter tractability](Graph-Theory/Das-Islam-Lokshtanov-Question1-Multipacking-Sparse-Graph-FPT-1316/README.md)
 
 Uses sparse-graph first-order model checking (credited) to answer the parameterized question, with a diameter/treewidth argument; not a classical P/NP classification. Internally audited; not peer-reviewed.

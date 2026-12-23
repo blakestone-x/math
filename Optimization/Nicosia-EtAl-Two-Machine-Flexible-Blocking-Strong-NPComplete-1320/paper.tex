@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{$\bullet$}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Strong NP-completeness of two-machine blocking flow shops with inter-stage flexibility}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nicosia, Pacifici, Pferschy, Russo Russo and Salvatore (Computers \& Operations Research, 2025) leave open the complexity of two-machine flow shop scheduling with inter-stage flexibility, blocking, and an unfixed job sequence. We prove strong NP-completeness of its makespan decision problem, even when every operation has a positive integral processing time, every flexible operation takes the same time on either machine, and all jobs have an identical machine-eligibility template. The reduction uses Numerical Three-Dimensional Matching. The key is the exact equality case of the two-machine makespan formula: a suitable threshold forces the selected assignment modes to form a closed directed walk of processing-time labels. Fixed jobs enforce the prescribed multiplicities of both remaining numerical matching classes. The construction uses no buffer, preemption, overtaking or extra machines.
+\end{abstract}
+\section{The model and the source question}
+The problem FIXB is defined by Nicosia et al.\ \cite{NPRRS}. We focus on the two-machine case. There is a finite set of distinguishable jobs. Each job consists of an ordered sequence of at least two nonpreemptive operations. Its first operation is required on machine $M_1$ and its last operation on machine $M_2$. Every intermediate operation is flexible, meaning that it can be processed on either of the two machines. A job must perform an initial segment of its operations on $M_1$ and the remaining segment on $M_2$. Thus choosing an assignment mode is exactly choosing a split between two consecutive operations. The job sequence on the two machines is the same, and a job that finishes on $M_1$ must remain there, blocking that machine, until it can move to $M_2$. There is no intermediate buffer. Machines process at most one job at a time.
+
+The model permits different processing times for a flexible operation on its two eligible machines, but the reduction needs only equal times. The inputs in this note use strictly positive integer times and an integer makespan bound $K$. The decision is whether some job permutation and some legal splits admit a schedule completing by $K$.
+
+In the preprint \cite[Section 2, Table 1]{NPRRS}, the row for an arbitrary number of jobs, two machines, unfixed sequence, blocking and flexibility is explicitly open. Their Section 3.2 resolves the \emph{fixed} job sequence case in polynomial time (Theorem 2); their Section 7 again discusses the remaining two-machine unfixed-sequence question. That distinction is essential below. For ease of presentation the source also assumes a common operation count and machine-eligibility template, but explicitly states that its algorithms and models do not require that restriction (after the formal problem statement in Section 2). Our final construction satisfies the common-template restriction as well.
+
+\section{Exact scheduling equality}
+For a specified permutation, let $(a_j,b_j)$ denote the total processing times assigned to $M_1,M_2$ for the job in position $j$, respectively. Let $N$ be the total number of jobs. The following formula is Equation (1) of \cite[Section 3.2]{NPRRS}, restated for any specified order and assignment.
+
+\begin{lemma}
+The minimum makespan for a specified sequence and splits is
+\[
+ C=a_1+\sum_{j=1}^{N-1}\max(b_j,a_{j+1})+b_N.
+\]
+Equivalently, writing $L=\sum_{j=1}^N(a_j+b_j)$,
+\begin{equation}\label{eq:absolute}
+ 2C=L+a_1+b_N+\sum_{j=1}^{N-1}|b_j-a_{j+1}|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $t_j$ be the time at which the job in position $j$ transfers from $M_1$ to $M_2$. Since the first job needs $a_1$ units on $M_1$, $t_1\ge a_1$. For successive jobs, $t_{j+1}\ge t_j+a_{j+1}$ because $M_1$ is occupied by the preceding job until its transfer, and $t_{j+1}\ge t_j+b_j$ because $M_2$ cannot accept the next job before the previous job completes. Finally the makespan is at least $t_N+b_N$. All of these lower bounds can be attained simultaneously: transfer the first job at time $a_1$, start each subsequent job on $M_1$ at its predecessor's transfer, and transfer it when both machines are ready, leaving it blocking $M_1$ in the meantime if necessary. The stated formula follows by induction. Summing $2\max(u,v)=u+v+|u-v|$ proves \eqref{eq:absolute}.
+\end{proof}
+
+In particular, if every $a_j,b_j\ge1$ and $L$ is independent of assignments, then no schedule finishes before $(L+2)/2$, and this bound is attained if and only if
+\begin{equation}\label{eq:euler}
+ a_1=1,\qquad b_N=1,\qquad b_j=a_{j+1}\quad(1\le j<N).
+\end{equation}
+Associate to each job with a selected assignment mode a directed arc $a_j\to b_j$ on the set of positive integral processing-time labels. A permutation satisfying \eqref{eq:euler} is exactly a closed directed walk from label $1$ that uses each distinguishable job-arc once. In particular at every label the total number of selected arcs entering equals the total number leaving. Conversely, a specified collection of arcs that can be arranged into such a walk gives a physical schedule by the preceding lemma. We will explicitly construct the walk in the converse, so no characterization of general Eulerian digraphs is needed.
+
+\section{Reduction from Numerical Three-Dimensional Matching}
+\begin{theorem}
+The makespan decision problem for two-machine FIXB with unfixed job sequence is strongly NP-complete, even when all eligible processing times are positive integers, the processing time of each flexible operation is the same on either machine, and every job has the same ordered machine-eligibility template (one mandatory operation on each machine and a common number of flexible intermediate operations).
+\end{theorem}
+\begin{proof}
+Use Numerical Three-Dimensional Matching (N3DM), the strongly NP-complete problem listed in Garey and Johnson \cite[SP16]{GJ}. An instance consists of three indexed lists of positive integers $(x_i)_{i=1}^n$, $(y_i)_{i=1}^n$, $(z_i)_{i=1}^n$ and a target $B$, with the question whether one can partition all occurrences into $n$ triples, each containing one occurrence of each list, with sum $B$ in every triple. Values may repeat, and indexed occurrences remain distinguishable.
+
+If the total sum is not $nB$, or $n>0$ and any entry is at least $B$, the input is necessarily negative: output a fixed NO-instance containing one nonflexible job requiring two units on each machine and bound $K=1$. If there are no entries, output a fixed YES-instance (one job with both mandatory times $1$, bound $K=2$). Hence assume $n\ge1$, every entry belongs to $\{1,\ldots,B-1\}$ and the sum condition holds.
+
+Define integer labels
+\[
+ h=1,\quad X(x)=2+x,\quad Y(y)=B+2+y.
+\]
+The two ranges of labels are disjoint, have no label $1$, and each map is injective on numerical values. Distinct occurrences of the same value intentionally use the same label. Construct the following $3n$ jobs.
+
+\paragraph{Fixed jobs.}
+For each $x_i$, introduce a nonflexible job with exactly two mandatory operations of lengths $(1,X(x_i))$ on $M_1,M_2$, respectively. For each $y_i$, introduce a nonflexible job with two mandatory operations of lengths $(Y(y_i),1)$. They represent arcs $1\to X(x_i)$ and $Y(y_i)\to1$.
+
+\paragraph{Flexible jobs.}
+For each occurrence $z_i$, let
+\[
+ S_i=\{s:\ s\text{ is a value in the $x$ list and }
+                 B-z_i-s\text{ is a value in the $y$ list}\}.
+\]
+If any $S_i$ is empty, no numerical matching exists, so again output the fixed NO-instance. Otherwise write the \emph{distinct} values of $S_i$ as $s_1<\cdots<s_t$, with $t$ allowed to depend on $i$. Make the job for $z_i$ consist of the following ordered operations:
+\begin{itemize}
+ \item first mandatory operation on $M_1$ of length $X(s_1)$;
+ \item $t-1$ flexible intermediate operations of lengths $s_2-s_1,\ldots,s_t-s_{t-1}$, each having the same duration on both machines;
+ \item last mandatory operation on $M_2$ of length $Y(B-z_i-s_t)$.
+\end{itemize}
+Strict increase ensures that every flexible duration is positive. The mandatory durations are also positive since the relevant values of the $y$ list are positive. When $t=1$ the job simply has two mandatory operations.
+
+By the split rule, exactly the first $j-1$ flexible operations may be assigned to $M_1$ for some $1\le j\le t$, and the others must be assigned to $M_2$. Telescoping the lengths shows that the resulting pair is
+\[
+ (a,b)=\bigl(X(s_j),Y(B-z_i-s_j)\bigr).
+\]
+Indeed the first total is $2+s_j$ and the second is $B+2+B-z_i-s_j$. Thus the allowable pairs are exactly the intended alternatives, and their sum is the fixed number $A_i=2B+4-z_i$. There are no other legal modes since assignments must be nondecreasing in machine index along each job.
+
+\paragraph{Deadline.}
+All jobs have constant total processing time irrespective of chosen splits, and every machine total on a job is at least $1$. Let $L$ be the sum of job totals. It is computable before assigning jobs, and
+\begin{align*}
+ L&=\sum_i(1+X(x_i))+\sum_i(Y(y_i)+1)+\sum_i A_i\\
+  &=n(3B+10)+\sum_i x_i+\sum_i y_i-\sum_i z_i\\
+  &=n(4B+10)-2\sum_i z_i,
+\end{align*}
+where the last line uses $\sum_i(x_i+y_i+z_i)=nB$. In particular $L$ is even. Set the positive integral deadline $K=L/2+1$.
+
+\paragraph{Soundness.}
+Suppose there exists a schedule by $K$. For its assignment modes and permutation, the minimum makespan from the lemma cannot exceed that schedule's makespan. But it is bounded below by $K$, so \eqref{eq:euler} holds. Accordingly the selected directed job-arcs form a closed walk from $1$ using every job once, and all labels are balanced.
+
+At a label $X(x)$ the only incoming arcs are the fixed jobs $1\to X(x)$ associated with occurrences of the value $x$ in the first list. The only outgoing arcs are selected flexible-job arcs having first label $X(x)$. Hence the number of flexible jobs selecting value $x$ is exactly its occurrence multiplicity in the $x$ list. At a label $Y(y)$, the only outgoing arcs are the fixed jobs $Y(y)\to1$ associated with occurrences of $y$ and the only incoming arcs are the selected flexible-job arcs having second label $Y(y)$. Thus the number of times each $y$ value is selected exactly matches its occurrence multiplicity. Since every flexible job corresponds to its own $z_i$, every such selected pair gives a numerical triple $(s_j,B-z_i-s_j,z_i)$. Assign each selected value to a distinct unused occurrence of that value in the corresponding numerical list. The balance counts show this is possible and uses every occurrence. The constructed triples each sum to $B$, establishing a solution of N3DM. This recovery procedure also applies to any valid schedule, not only one produced in the completeness argument.
+
+\paragraph{Completeness.}
+Given a numerical matching, for each triple with indexed occurrences $(x_i,y_j,z_k)$ choose the indicated mode of the job for $z_k$. Its arc is $X(x_i)\to Y(y_j)$. Sequence the three associated jobs (the fixed job for $x_i$, the chosen job for $z_k$, the fixed job for $y_j$) consecutively. They compose the closed directed walk
+\[
+ 1\longrightarrow X(x_i)\longrightarrow Y(y_j)\longrightarrow1.
+\]
+Concatenate these three-job blocks in any order. Each distinguishable job occurs exactly once by the matching, and every intermediate label agrees, including between blocks. The first and last boundary labels are $1$. This is a legal permutation and split selection satisfying \eqref{eq:euler}, and the schedule construction in the lemma gives makespan exactly $K$.
+
+\paragraph{Enforcing a common job template.}
+The construction so far uses different numbers of flexible operations per job. We now turn it into an equivalent instance with exactly $n-1$ flexible operations in every job, without introducing zero durations or machine-dependent flexible times. For the trivial fixed YES/NO instances the template condition already holds. For the nontrivial construction, set $M=n+1$ and first multiply every duration and label by $M$. Each original legitimate mode then gives two labels divisible by $M$, both at least $M$. All job totals are now multiplied by $M$. Let $d$ be the deficit of a job's flexible operation count from $n-1$; for every job $0\le d\le n-1<M$.
+
+For a job of type $1\to X(x_i)$, or a job for $z_i$, insert $d$ flexible unit-time operations immediately before its final mandatory operation, and reduce the duration of that final mandatory operation by $d$. Thus every original split is represented by a split before the newly inserted operations, assigning all of them to $M_2$. The pair of totals for that mode is unchanged. Every additional split, after exactly $j$ of the inserted operations for $1\le j\le d$, increases the first total of the last original mode by $j$ and decreases its second total by $j$. Both new labels are nonmultiples of $M$. The reduced final mandatory time remains at least $M$, since the scaled final mandatory time was at least $3M$ and $d<M$.
+
+For a fixed job of type $Y(y_i)\to1$, insert all $d=n-1$ flexible unit operations immediately after its first mandatory operation, and reduce the duration of that first operation by $d$. Its original mode assigns all inserted operations to $M_1$. Every additional mode assigns some $j$, $1\le j\le d$, of those operations to $M_2$; its two totals differ from the original scaled pair by $(-j,+j)$ and are both nonmultiples of $M$. The first mandatory duration remains at least $M$ since $Y(y_i)>2$ and $d<M$. This verifies positivity and the lower bound $M$ on every machine total for every legal mode, including the dummy modes. Each inserted operation has identical duration on both machines. The job totals remain unchanged after padding, hence their sum is $ML$. Set the new deadline to $MK=M L/2+M$.
+
+In any schedule meeting this new deadline, formula \eqref{eq:absolute} now forces the first and last labels to equal $M$ and every adjacent pair of labels to agree. Starting at $M$, all traversed labels must be multiples of $M$: a dummy arc has both endpoints off this grid, so it cannot be the next arc after a grid label. Thus no dummy mode may occur in the permutation. Dividing all selected pairs of machine totals by $M$ yields an original sequence and modes satisfying \eqref{eq:euler}, and the soundness argument recovers a numerical matching. Conversely, use the original matched three-job blocks and their unchanged scaled legitimate modes, giving makespan $MK$. This proves equivalence of the uniform-template and original constructions, with precisely one mandatory operation on each machine and $n-1$ flexible intermediate operations for every job.
+
+\paragraph{Complexity and strong hardness.}
+There are $3n$ jobs and at most $n-1$ flexible intermediate operations in any job, so the number of explicit operations is $O(n^2)$; lists $S_i$ are formed, deduplicated and sorted by polynomial-time integer arithmetic. Before padding each processing time is at most $2B+2$, and $K=O(nB)$. The final uniform-template construction has $O(n^2)$ operations, times at most $(n+1)(2B+2)$, and deadline $O(n^2B)$. The bit length and construction time are polynomial in the original binary input size. For the strongly NP-hard restriction of N3DM where values and $B$ are polynomially bounded in the number of occurrences, the constructed processing times and bound are also polynomially bounded, hence this proves \emph{strong} NP-hardness (equivalently, the unary-number restriction is NP-hard). Finally the decision problem is in NP: a job permutation and a split index for each job are polynomial-size witnesses, and the exact makespan formula is evaluable with polynomial-time integer arithmetic. This completes the proof.
+\end{proof}
+
+\section{Scope and consequences}
+The proof gives an affirmative hardness answer to the open two-machine/free-sequence FIXB row of \cite{NPRRS}, in the exact nonpreemptive, zero-buffer model. Flexibility can increase complexity from the known polynomial ordinary two-machine blocking flow shop to strong NP-completeness, despite identical durations on the two eligible machines. There is no contradiction to the polynomial fixed-sequence algorithm: the directed closed-walk structure exploits the choice of job permutation. The common machine-eligibility template also satisfies the source's presentation restriction. Its flexible-operation count is allowed to grow with the instance size; no hardness claim is made for a fixed constant number of flexible operations per job, for the other open row with three machines and fixed sequence, or for other flexibility or buffering models. In particular the exact combinatorial statement alone does not provide a new empirical scheduling performance claim.
+
+\begin{thebibliography}{9}
+\bibitem{NPRRS}
+G. Nicosia, A. Pacifici, U. Pferschy, A. Russo Russo and C. Salvatore.
+Flow shop scheduling with inter-stage flexibility and blocking constraints.
+Computers \& Operations Research 184 (2025), 107219.
+\href{https://doi.org/10.1016/j.cor.2025.107219}{doi:10.1016/j.cor.2025.107219};
+\href{https://arxiv.org/abs/2411.18381}{arXiv:2411.18381v1}.
+\bibitem{GJ}
+M. R. Garey and D. S. Johnson.
+Computers and Intractability: A Guide to the Theory of NP-Completeness.
+W. H. Freeman, 1979. Problem SP16.
+\end{thebibliography}
+\end{document}

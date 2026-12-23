@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The nucleolus of a permutation game is computable in deterministic polynomial time}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Benedek, Bir\'o, Cs\'aji, Johnson, Paulusma and Ye (European Journal of Operational Research, 2026, Open Problem 1) ask for the computational complexity of the nucleolus of permutation games and partitioned permutation games. We resolve the ordinary permutation-game part: its exact rational nucleolus is computable in deterministic polynomial time, for arbitrary nonnegative rational arc utilities and no bound on cycle length. The key is that at any core allocation, a minimum-excess coalition avoiding a linear subspace can be replaced by one directed cycle avoiding that subspace. A two-label dynamic program finds a shortest nonzero-label directed cycle under conservative costs. We also construct polynomial-size rational linear programs for every lexicographic stage using layered residue graphs. The algorithm is not a claim for partitioned games of width exceeding one, or for the undirected conservative shortest nonzero-cycle problem.
+\end{abstract}
+
+\section{Problem and context}
+Let $D=(N,E)$ be a directed graph on $n$ players, with nonnegative rational utility $u_{ij}$ on each arc. Add a zero-utility loop at each vertex, representing a player not used for a nontrivial exchange. The value $v(S)$ of a coalition $S\subseteq N$ is the maximum total utility of vertex-disjoint directed cycles supported on $S$, including zero loops to cover any remaining vertices. Equivalently, it is the maximum weight permutation of $S$ using permitted arcs and zero loops. In particular $v(\varnothing)=v(\{i\})=0$. A complete rational utility matrix with zero diagonal is the special case where every off-diagonal arc is permitted; absent arcs of a general graph need not be added as zero arcs.
+
+An imputation is $x\in\mathbb R^N$ with $x(N)=v(N)$ and $x_i\ge0$, where $x(S)=\sum_{i\in S}x_i$. Write $e_x(S)=x(S)-v(S)$ for the excess in the payoff-minus-worth convention. The nucleolus maximizes lexicographically the nondecreasing list of excesses over all coalitions. Its existence and uniqueness are classical \cite{mps}. Including the empty and grand coalitions, both constant, does not alter this order. All data are binary encoded.
+
+Solymosi and coauthors \cite{shtr} established polynomial-time computation of the nucleolus of \emph{cyclic} permutation games, where an optimal full permutation can consist of one cycle. Benedek et al.\ \cite{bbcjpy}, Open Problem 1, explicitly ask the complexity of the nucleolus of permutation games and of their extension to partitioned permutation games. Their Theorem 3 gives nonempty cores and efficient core allocation for both, but core membership is coNP-complete at fixed partition width at least two; width one is ordinary permutation games. We solve the ordinary case. The same question appears in the complete-matrix form on the Reduction Research Q076 card. Our algorithm uses the classical Maschler--Peleg--Shapley lexicographic program framework \cite{mps}. The recent linear-subspace avoidance and nonzero-constraint formulation of Ebert--Ellerbrock \cite{ee} motivates the key separation question; their conservative shortest nonzero-cycle problem is undirected, whereas ours is directed.
+
+\begin{theorem}\label{thm:main}
+For any input permutation game as above, the exact rational nucleolus is computable in deterministic polynomial time in the binary input length. No bound on the lengths of directed cycles or on the magnitudes of the encoded utilities is required. In the algorithm, every lexicographic optimization stage admits an explicitly constructible polynomial-size rational extended linear programming formulation.
+\end{theorem}
+
+\section{The core and directed cycle costs}
+Put $W=v(N)$, computable by a maximum-weight perfect matching between two copies of the vertex set, using arcs as eligible pairs. We assume $n\ge1$; the empty game and $W=0$ are trivial (the latter has only the zero imputation).
+
+The core $P_0$ is the set of efficient allocations with every excess nonnegative. It is nonempty: the assignment linear program has integral optima and its dual has optimum $W$. Let its dual potentials be $\alpha_i,\beta_j$ with $\alpha_i+\beta_j\ge u_{ij}$ for permitted arcs and $\sum_i(\alpha_i+\beta_i)=W$. The vector $x_i=\alpha_i+\beta_i$ is nonnegative by loop constraints. For any permitted coalition permutation $\pi$ on $S$, summing the dual constraints gives $x(S)\ge\sum_{i\in S}u_{i,\pi(i)}$. Thus $x$ is in the core.
+
+Fix a payoff vector $x$ and give each arc the cost
+\[
+ c_x(i,j)=x_i-u_{ij}.
+\]
+For a directed simple cycle $C$, including a loop, this gives $c_x(C)=x(V(C))-u(C)$. For efficient $x$, core membership is equivalent to nonnegativity of all directed simple cycle costs. Necessity follows because a cycle is a feasible coalition permutation on its vertices. Conversely, decompose an optimal permutation of any coalition into vertex-disjoint directed cycles. Its excess is the sum of their costs, hence nonnegative. Costs can have either sign on individual arcs; throughout the core all directed cycle costs are nonnegative (conservative).
+
+In particular core separation is polynomial: check efficiency, and use a negative directed cycle detector for the arc costs (for example Bellman--Ford with an artificial zero-cost source to all vertices). A negative cycle yields the violated coalition inequality $x(V(C))\ge v(V(C))$, where the coalition value is computed by assignment. A compact extended formulation of the same core is
+\begin{equation}\label{eq:core}
+ x(N)=W,\qquad x_i\ge0,\qquad
+ p_j-p_i\le x_i-u_{ij}\quad ((i,j)\in E).
+\end{equation}
+Indeed such difference potentials imply nonnegative directed cycles by summation, and when there are no negative cycles, shortest-path distances from an artificial source satisfy the inequalities. The core is a bounded rational polytope in payoff space, since $0\le x_i\le W$. Potentials in extended formulations need not be unique.
+
+Because the core is nonempty, the nucleolus lies in it: a noncore imputation has a strictly negative excess, whereas a core imputation has none. Therefore we may restrict \emph{all} subsequent lexicographic stages to the core.
+
+\section{Linear-subspace avoidance reduces to directed cycles}
+Let $L\subsetneq\mathbb R^N$ be a linear subspace given by a rational basis. Identify coalitions with their incidence vectors $\mathbf1_S$. On the core consider
+\begin{equation}\label{eq:lsa}
+ \min\{e_x(S): S\subseteq N,\ \mathbf1_S\notin L\}.
+\end{equation}
+A minimum exists because at least one singleton incidence lies outside any proper subspace.
+
+\begin{lemma}\label{lem:cycle}
+For any $x$ in the core, \eqref{eq:lsa} equals
+\[
+ \min\{c_x(C): C\text{ a directed simple cycle},\
+                       \mathbf1_{V(C)}\notin L\}.
+\]
+An optimizing cycle supplies an optimizing coalition by its vertex set.
+\end{lemma}
+\begin{proof}
+Each candidate cycle on $S$ has $e_x(S)\le c_x(C)$. Conversely, take an optimizing coalition outside $L$ and decompose an optimal permutation of it into disjoint cycles $C_1,\ldots,C_h$. Their incidence vectors sum to $\mathbf1_S$. At least one such vector is outside $L$, since $L$ is linear. Their costs are nonnegative and sum to $e_x(S)$, so that cycle has cost at most the coalition excess. The minima are equal. For a minimizing cycle its coalition excess is no greater than the cycle cost, and cannot be below the coalition minimum; it is therefore optimal.
+\end{proof}
+
+Compute a rational basis of $L^\perp$ by Gaussian elimination; scale each vector to an integral vector $a$. A cycle is outside $L$ exactly when for at least one of these vectors,
+\[
+ a(V(C))=\sum_{i\in V(C)}a_i\ne0.
+\]
+Thus minimum excess separation on the core reduces to finitely many directed shortest nonzero-label cycle computations. This uses nonnegativity of \emph{cycle} costs, not nonnegativity of each arc. It also uses disjointness of the players in cycle components, which need not hold when players own multiple vertices.
+
+\section{A directed nonzero-cycle algorithm}
+We prove the needed algorithm in general form. Let a directed graph have rational arc costs $c$, conservative in the sense that every directed simple cycle has nonnegative total cost, and integer arc labels $\ell$. For vertex labels, take $\ell(i,j)=a_i$. The label of a walk is the sum of its arc labels, with multiplicity.
+
+\begin{lemma}\label{lem:dp}
+A minimum-cost directed simple cycle with nonzero total label can be found in deterministic polynomial time, or its nonexistence certified.
+\end{lemma}
+\begin{proof}
+For each root vertex $s$, each length $0\le k\le n$ and each endpoint $v$, retain at most two walks from $s$ to $v$ of exactly $k$ arcs: one cheapest walk, and one cheapest walk among those with a \emph{different} total label from the first. Break cost ties arbitrarily but retain distinct labels whenever two exist. From the unique empty walk at $(s,0,s)$, extend retained walks by a single arc and at each new endpoint keep the two records by the same rule. Keep predecessors to recover walks.
+
+To verify the compression, at any state and for any forbidden label $b$, there is a cheapest walk avoiding $b$ among the retained records, if any avoiding walk exists. At length zero this is immediate. At a subsequent state a true minimum avoiding $b$ ends with some arc of label $\ell$ from another state. Its prefix must avoid $b-\ell$, so by induction an equally good or better retained prefix extends to an avoiding walk. Also the unrestricted minimum is retained: it extends an unrestricted minimum prefix. Among any candidate set the two cheapest distinct-label records retain the unrestricted minimum and a minimum avoiding any one forbidden label. This proves the induction and the correctness of the dynamic rule, including ties.
+
+At all states $(s,k,s)$ for $1\le k\le n$, choose the cheapest retained walk with nonzero label. Minimize over all roots and lengths. Every directed simple cycle appears as an admissible closed walk with at most $n$ arcs. Conversely, any nonzero closed walk decomposes into directed simple cycles by repeatedly cutting a repeated vertex. Costs and labels are additive under this decomposition, at least one cycle has nonzero label, and all cycle costs are nonnegative. Thus some qualifying simple cycle has cost no greater than the walk. Decompose the minimum qualifying walk and return such a component. These two inequalities give the exact minimum, or a negative existence certificate if no qualifying walk was found.
+
+The states and transitions for all starts are polynomially many, with at most two records per state. Every recorded cost and label is a sum of at most $n$ input numbers, so all exact arithmetic has polynomial bit length. The total runtime and recovery are polynomial.
+\end{proof}
+
+Conservativity is essential for the final extraction. This argument is for directed arcs and directed cycle decomposition; it does not solve the undirected conservative problem of \cite{ee}, whose negative edges and backtracking create a different obstruction. Combining Lemmas \ref{lem:cycle} and \ref{lem:dp} provides an exact polynomial separation oracle for each core-restricted linear-subspace avoidance system, with rational basis and payoff inputs.
+
+\section{The lexicographic algorithm and bit complexity}
+We give explicit details of the classical sequential linear programs, so that restricting separation to core payoffs is justified. For a nonempty current payoff polytope $P\subseteq P_0$, let $H(P)$ be the linear span of differences of points of $P$ (its affine direction space). An excess $e_x(S)$ is constant on $P$ exactly when $\mathbf1_S\in H(P)^\perp$. Put $L=H(P)^\perp$. If $H(P)=0$, then $P$ is a singleton and we are done.
+
+Otherwise maximize a new variable $t$ subject to
+\begin{equation}\label{eq:stage}
+ x\in P,\quad 0\le t\le W,\quad
+ x(S)-v(S)\ge t\quad(\mathbf1_S\notin L).
+\end{equation}
+This is feasible at $t=0$ for any $x\in P$. Every coalition excess lies in $[0,W]$ on the core, since values are nonnegative and $0\le x(S)\le W$. Let $t^*$ be the optimum and replace $P$ by the nonempty optimum payoff set with $t=t^*$. It is a rational convex polytope. All constant excess components can be ignored in comparing lexicographic sorted lists on the old $P$: inserting the same fixed multiset into two sorted lists preserves their lexicographic comparison. For the remaining excesses, maximizing their minimum is a necessary condition for lexicographic maximality. Restricting to the optimum set cannot exclude the nucleolus, initially known to be in the core. Inductively it remains in every current $P$.
+
+At a relative-interior point of the new optimum polytope, there is a coalition $\mathbf1_S\notin L$ with excess exactly $t^*$. Indeed if $t^*<W$ and all finitely many inequalities were strict, $t$ could be increased; if $t^*=W$, every nonfixed excess is at most $W$ and thus equals $W$. A linear inequality that is tight at a relative-interior point of a polytope is tight throughout it. This gives an equality that was not constant on the old $P$, so its affine dimension strictly decreases. After at most $n$ stages the unique remaining payoff is therefore the nucleolus.
+
+To compute $H(P)$ with polynomially many linear optimizations, choose a feasible $x_0\in P$. Initialize a direction subspace $D=\{0\}$. For a rational basis of $D^\perp$, maximize and minimize its dot products over $P$. If a dot product differs from its value at $x_0$, adjoin to $D$ the difference of the optimizing point and $x_0$. This strictly increases dimension and stays within $H(P)$. Recompute a basis and repeat. When no direction varies, all differences lie in $D$, so it equals $H(P)$. At most $n$ augmentations and a polynomial number of optimizations suffice.
+
+Separation over the current $P$ tests efficiency and core membership first, then each of the earlier-stage systems using its stored subspace and optimum $t^*$, and finally the current-stage inequalities with \eqref{eq:lsa}. There are at most $n$ earlier stages. For points outside the core one already has a separation certificate and never needs the directed-cycle reduction there. Thus the standard deterministic rational optimization/separation theorem \cite{gls} solves these linear programs.
+
+For completeness, there is no hidden exponential growth of numerical encoding over successive stages. All coalition values are sums of at most $n$ input utilities, so have bit length polynomial in the original input (one common denominator $Q$, the product of input denominators, suffices). The $i$ stages taken so far can be represented simultaneously with variables $x,t_1,\ldots,t_i$, requiring the core, $0\le t_j\le W$, and $e_x(S)\ge t_j$ for every coalition used at stage $j$. The family of these coalitions is fixed once the subspaces of the actual preceding stages have been determined; we use this representation only for the numerical bound. Lexicographic maximization of $(t_1,\ldots,t_i)$ over this compact rational polytope gives precisely the successive optima: each prior feasible $x$ can be extended with later variables zero, so later inequalities do not affect earlier optima. The lexicographically maximal tuple occurs at a vertex. The system has at most $2n$ variables, coefficients $0,\pm1$ (apart from objective choices) and right-hand sides with common denominator $Q$. Cramer's rule and the determinant bound for matrices of size at most $2n$ give bit lengths polynomial in the original input, regardless of the number of inequalities. Therefore each stage optimum $t_j^*$ has polynomial size. Payoff vertices of the optimum polytopes likewise have polynomial encoding by the same bound or by using these rational fixed values. Linear optimization calls for affine directions can return vertices (with further lexicographic coordinate tie-breaking if needed), so their differences, orthogonal bases and all oracle inputs have polynomial size by rational Gaussian elimination. The polynomial separation/optimization algorithms now give deterministic polynomial time overall.
+
+\section{Compact explicit LPs for every stage}
+The foregoing algorithm already proves the complexity claim. We give a second way of implementing every stage by explicit polynomial-size rational linear programs, not needing a separation oracle for the exponentially many excess constraints.
+
+Let $a$ be an integer orthogonal-basis vector for the stage subspace $L$, and $H=n\max_i|a_i|$. The absolute label of any simple directed cycle is at most $H$. Choose
+\[
+ m=2\lceil\log_2(H+1)\rceil+4.
+\]
+Every nonzero integer of absolute value at most $H$ is nonzero modulo some integer $r\in\{2,\ldots,m\}$. To see this, $\operatorname{lcm}(1,\ldots,m)$ is at least $2^m/(m+1)$: every binomial coefficient $\binom mj$ divides this lcm, by Legendre's formula since each floor summand in the prime exponent is at most one and there are at most $\lfloor\log_p m\rfloor$ nonzero summands. At least one binomial coefficient is at least the average $2^m/(m+1)$. For our chosen $m$, this exceeds $H$ (write $b=\lceil\log_2(H+1)\rceil$, then $2^m/(m+1)=2^{2b+4}/(2b+5)>2^b\ge H+1$ for $b\ge0$). A nonzero integer divisible by every modulus would have absolute value at least the lcm, a contradiction.
+
+For each root $s$, integer modulus $2\le r\le m$, and label vector $a$, construct a layered directed acyclic graph of states $(k,v,z)$ for $0\le k\le n$, $v\in N$, $z\in\mathbb Z/r\mathbb Z$. Start at $(0,s,0)$. For each permitted original arc $v\to w$ create transitions
+\[
+ (k,v,z)\longrightarrow(k+1,w,z+a_v\bmod r)
+\]
+with affine cost $x_v-u_{vw}$. Keep only states reachable from the root, computable combinatorially independent of $x$. For every retained state introduce a rational LP variable $d_{k,v,z}$ and require the initial variable zero and
+\begin{align*}
+ d_{k+1,w,z+a_v\bmod r} &\le d_{k,v,z}+x_v-u_{vw}
+                 &&\text{for each retained transition},\\
+ d_{k,s,z}&\ge t &&\text{for every retained } k\ge1,\ z\ne0.
+\end{align*}
+The variables need not be nonnegative. These constraints exist (for a given payoff $x$ and threshold $t$) exactly when every root-to-nonzero-return path has total cost at least $t$: necessity by summing along paths; sufficiency by setting each variable to the finite shortest-path value in its reachable layered DAG.
+
+If all outside-subspace simple cycles have cost at least $t$, each tested nonzero-return closed walk decomposes into simple directed cycles; one has nonzero residue and hence actual label nonzero, so is outside $L$. Other cycles have nonnegative costs on the core. Thus every tested walk has cost at least $t$. Conversely any outside-subspace simple cycle is detected by at least one basis vector and one modulus, and gives a tested path of length at most $n$ with the same cost. Consequently these extended constraints, in combination with the core, project to precisely \eqref{eq:stage}'s new excess constraints by Lemma \ref{lem:cycle}. They impose neither too few nor too many payoff constraints. For fixed earlier thresholds the same construction adds their systems with independent auxiliary variables. Use \eqref{eq:core} for the core.
+
+The basis vectors have polynomial bit length as above; $m$ is polynomial in these lengths. For each modulus the number of states is $O(n^2r)$ per root, and transitions polynomial in the graph size and $r$. Summing over roots, moduli and basis vectors gives polynomial size. Coefficients are rational of polynomial bit length. Earlier-stage thresholds are polynomial-size and there are at most $n$ stages. Thus every payoff optimization and affine hull computation can also be solved by ordinary explicit rational linear programming. This proves the last assertion of Theorem \ref{thm:main}. If a single-output rational LP reduction is required, a polynomial algorithm for the exact rational nucleolus immediately gives such a reduction by computing it and outputting a feasible LP fixing the payoff coordinates to it; the substantive result here is the nontrivial polynomial computation and compact formulations for each stage, not that tautological final packaging.
+
+\section{Scope}
+Theorem \ref{thm:main} answers the ordinary permutation-game part of Open Problem 1 of \cite{bbcjpy} in full, including binary rational utilities. It includes but is not restricted to cyclic optimal assignment instances. It does not claim a result for partitioned permutation games of width greater than one; their prior core membership hardness illustrates why the cycle decomposition of player incidences is no longer automatic. It does not resolve the undirected shortest nonzero-cycle problem or arbitrary $b$-matching nucleolus. The classical lexicographic and subspace-avoidance frameworks are credited; the specialized directed cycle decomposition and algorithms above supply the missing polynomial computations for the stated class. Priority searches are necessarily provisional.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{bbcjpy}
+M. Benedek, P. Bir\'o, G. Cs\'aji, M. Johnson, D. Paulusma, and X. Ye,
+\emph{Computing balanced solutions for large international kidney exchange schemes when cycle length is unbounded},
+European Journal of Operational Research 333 (2026), 567--586.
+\url{https://doi.org/10.1016/j.ejor.2025.12.046}.
+Open Problem 1 and Theorem 3.
+\bibitem{shtr}
+T. Solymosi, T. E. S. Raghavan, and S. H. Tijs,
+\emph{Computing the nucleolus of cyclic permutation games},
+European Journal of Operational Research 162 (2005), 270--280.
+\url{https://doi.org/10.1016/j.ejor.2003.02.003}.
+\bibitem{ee}
+D. Ebert and A. Ellerbrock,
+\emph{Nucleolus computation by non-zero-constrained optimization},
+arXiv:2605.29571v1, 28 May 2026.
+\url{https://arxiv.org/abs/2605.29571v1}.
+\bibitem{mps}
+M. Maschler, B. Peleg and L. S. Shapley,
+\emph{Geometric properties of the kernel, nucleolus, and related solution concepts},
+Mathematics of Operations Research 4 (1979), 303--338.
+\bibitem{gls}
+M. Gr\"otschel, L. Lov\'asz and A. Schrijver,
+\emph{Geometric Algorithms and Combinatorial Optimization},
+Springer, 1988.
+\end{thebibliography}
+\end{document}
