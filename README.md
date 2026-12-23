@@ -24,6 +24,8 @@ The selected manuscripts passed independent *internal* AI-assisted mathematical 
 
 ## New major named results
 
+- **[All-dimensional reverse Littlewood–Offord double-jump](Probability/Hollom-Sorkin-All-Dimensions-Reverse-Littlewood-Offord-0253/README.md)**: full Hollom–Sorkin Question 6.1; sharp polynomial small-ball probability above the parity threshold in every fixed dimension. Independent internal audit passed; deterministic parity theorem credited to Zhao–Li.
+
 - **[Refined maximal-matroid valuation conjecture disproved](Matroid-Theory/Liwski-Mohammadi-Refined-Valuation-Disproof-0242/README.md)**: new ten-point prescribed-triples counterexample to Liwski–Mohammadi Conj6.11, distinct from their earlier original conjecture counterexample. [Unbounded gap even at unique maximal rank two](Matroid-Theory/Liwski-Mohammadi-Refined-Valuation-Unbounded-Gap-0245/README.md) independently audited.
 - [Eventual outcome-period decision](Combinatorial-Games/Subtraction-Games-Eventual-Period-Decision-PSPACE-EXPSPACE-0227/README.md): PSPACE-complete unary and EXPSPACE-complete binary even for a fixed requested period, with prior circular-tape theorem credited.
 - [Exact labelled uniform-matroid adjacency](Matroid-Theory/Ferroni-Fink-Labelled-Uniform-Neighbors-0234/README.md): solves labelled Ferroni–Fink Problem7.5 by complement connectivity. Unlabelled remains open.
