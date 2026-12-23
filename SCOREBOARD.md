@@ -1,5 +1,13 @@
 # Proof fleet scoreboard
 
+## [Discrete mathematics · 23 December 2026](Discrete-Mathematics/2026-12-23/README.md)
+
+| Problem | Result | Status |
+| --- | --- | --- |
+| [Undirected circulants](Discrete-Mathematics/2026-12-23/circulants/README.md) | For any $\varepsilon>0$, exact degree $d$ and diameter 3 admit order at least $(171/2744-\varepsilon)d^3$ for all sufficiently large $d$. | LEAN-VERIFIED · Strict improvement over $255/4096$. Optimal coefficient open. |
+| [Erdős 36](Discrete-Mathematics/2026-12-23/overlap/README.md) | $M(n)$ is $\lceil0.38058n\rceil$ or one larger at 115 orders, including $1\le n\le96$. | LEAN-VERIFIED · Explicit witnesses and a rebuilt published lower bound. |
+| [Kourovka 20.99](Discrete-Mathematics/2026-12-23/cosets/sun.md) | Candidate exclusion of the indices $(6,6,6,6,6,12,18)$ for disjoint left cosets. | PARTIAL · Two enumerations and internal proof review. No Lean proof. |
+
 ## [Time-dependent planar heat transport · 20 December 2026](science/time-dependent-heat/CHECKPOINT-2026-12-20.md)
 
 | Question | Proposed result | Status |

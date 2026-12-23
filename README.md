@@ -8,6 +8,10 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 - [Detailed audited release index](research-review/2026-12-22/README.md) (scope, audit notes and newest releases).
 - [Immutable snapshot behind this guide](https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/README.md) (source state: 23 December 2026).
 
+## [Larger circulants of diameter three](Discrete-Mathematics/2026-12-23/circulants/README.md)
+
+**LEAN-VERIFIED** · An explicit construction improves the asymptotic lower bound for undirected circulants of diameter three from the [December benchmark](https://github.com/cslib-community/cslib-frontier/pull/15698) of $255/4096$ to $171/2744$. The [comparison theorem](Discrete-Mathematics/2026-12-23/circulants/Comparison.lean) proves a strict gain for all $d\ge4.8\cdot10^{27}$. The optimum remains open and priority is provisional. The [23 December checkpoint](Discrete-Mathematics/README.md) also gives two-sided Lean bounds at 115 orders for Erdős 36, a proposed obstruction to a seven-coset packing, and the twelve-problem shortlist.
+
 ## Verification and scope
 
 **Full answer** means the exact named question is addressed under its original hypotheses; **restricted theorem** means a complete proof for a specified family, not the unrestricted conjecture; **partial progress** means a meaningful bound or reduction but unresolved main question. A completed new theorem without a named source question is labeled **theorem**. Independent rediscovery and prior announcements are credited.

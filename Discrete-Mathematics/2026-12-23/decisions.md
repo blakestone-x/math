@@ -1,0 +1,15 @@
+# Decisions and discarded leads
+
+**23 December 2026.** I chose discrete mathematics because a construction can be specified exactly and independently replayed. I checked the repository's research plan, ledger and related verification projects. The starting main revision was cb337e01. I refreshed the branch to preserve concurrent work. I used Lean and Mathlib 4.36.0 to match the verified minimum-overlap definitions.
+
+**Selection.** I selected the three targets with a plausible way to test a strict improvement before starting a long proof. The alternatives face stronger barriers. A few more graceful trees would duplicate large computational checks. For the seven-cycle a better short code may still be weaker than the recursive rate. A sparse ruler needs a cost-controlled infinite construction. Group ring constraints alone may describe no genuine unit. The remaining problems either have large symmetry searches or require controlling unbounded families.
+
+**FAILED** · I dropped Thompson's class-square question after finding [a 2026 answer](https://arxiv.org/abs/2608.17891). I also set aside the directed leading coefficient after [Jia and Shen](https://arxiv.org/abs/2612.35261v1) and duplicate overlap values after finding [Lo](https://github.com/saliou33/erdos36-exact-values). I excluded cases with credible unresolved claims when I could not identify a clearly separate open target.
+
+| Attack | First test | Change of method and stopping point |
+| --- | --- | --- |
+| [Circulants](circulants/notes.md) | Enumerate small signed sums and try to exceed known coefficients. | An early six-direction improvement was superseded by a PR. Enforcing the representation of zero before searching the remaining labels exposed the seven-direction template. Polynomial interpolation supplies explicit carry bounds. Changing the third radix to $q+1$ made a separate direct proof for odd degrees possible. |
+| [Overlap](overlap/band-notes.md) | Try to violate known small lower bounds and then meet the rounded lower bounds. | The first successes were known. Reflection reduced the search space but did not close the gaps. A wider search used balanced swaps, signed correlation counts and a mask certificate for a uniform finite estimate. I then rebuilt the existing lower certificate and used integer rounding to obtain the two possibilities. |
+| [Cosets](cosets/sun_notes.md) | Look for disjoint residue classes violating the bound for small moduli. | Local gcd tests alone gave too many possibilities. Finite trace tests with inversion left four vectors. Autocorrelation parity then linked the surviving slices across several subgroups. |
+
+The main checks use exact arithmetic. Search heuristics are only a way to obtain witnesses. No failed search supplies an impossibility proof. The [circulant audit](circulants/fixed-audit.md), [general estimate audit](circulants/rate-audit.md) and [coset audit](cosets/sun-audit.md) were conducted by separate AI readers. They are internal reviews. The literature checks cover recent AI work but cannot establish priority.
