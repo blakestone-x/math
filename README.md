@@ -14,6 +14,10 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 The selected manuscripts passed independent *internal* AI-assisted mathematical audits as documented in their packages. That is not external peer review, and historical priority is provisional. The **Lean** badge below is reserved for the actual machine-checked statement, not for an associated lemma, numerical checker or entire research program. No full formalization is asserted for the other entries unless explicitly linked.
 
+## Research manuscripts for review
+
+[Read the integrated papers](papers/README.md): two matroid rank-volume conjectures, the exact all-even DP color count with Lean-verified maximizer rigidity, and the mixed-cycle inequality. Independent audit receipts and source links accompany each paper. No external peer review or submission is implied.
+
 ## Latest complete answer: Riis's one-sixteenth coin
 
 The specific rational-bias conjecture in [Riis, Question 2](https://arxiv.org/abs/2612.33153v1) has now been addressed in full: at (p=1/16), a strict unequal-length triangle exists (Riis's original example), but no strict equal-length triangle exists at any word length. The [full proof, exact checker, and two independent replay records](Combinatorial-Games/Riis-One-Sixteenth-Full-Q2-0119/README.md) combine the global finite cutoff with a complete targeted finite exclusion. This is an internally audited result, not yet a Lean-complete or externally peer-reviewed proof.

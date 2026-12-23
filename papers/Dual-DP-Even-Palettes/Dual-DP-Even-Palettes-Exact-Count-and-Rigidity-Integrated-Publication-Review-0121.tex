@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The Dual DP Color Function of Complete Graphs at Even Palettes:\\Exact Count and Unique Maximizers}
+\author{Blake Stone\\Independent research manuscript for review}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 4 of Mudrock and Sharbel affirmatively: for
+every complete graph and every positive even palette size, the
+dual DP color function equals the balanced chromatic polynomial of
+the all-negative signing, given by an explicit Stirling-number sum.
+For complete graphs on at least four vertices we also classify every
+maximizing full cover: up to independent palette relabelings it is
+the common antipodal matching cover. A potential averaged over
+uncolored vertices gives the sharp extension bound, and its equality
+conditions yield the rigidity theorem, including the four-color
+case. The precise finite-cover maximum, formula, and rigidity
+statements have also been machine checked in Lean 4.
+\end{abstract}
+\section{Statement}
+A full $q$-fold DP cover of $K_n$ gives a set of $q$ colors at each vertex and a perfect matching between every pair of vertex palettes. A proper DP coloring chooses one color at each vertex while avoiding all matched pairs. Write $P^*_{\rm DP}(K_n,q)$ for the maximum number of proper colorings over such full covers. Fullness is essential; otherwise deleting all forbidden matches would give the trivial maximum $q^n$.
+
+For even $q=2h\ge 2$, identify a common palette with $\{\pm1,\ldots,\pm h\}$, and on every edge forbid opposite colors. This is a full DP cover, since opposition is a fixed-point-free involution. Its proper colorings are precisely the proper balanced-palette colorings of the all-negative signed complete graph, denoted $B_{K_n}(2h)$.
+
+Mudrock and Sharbel \cite{MS}, Theorem 3, proved equality between these two quantities at $n=4$ (and the small orders $n\le3$ were known). Their Question 4 asks whether equality holds at every even palette for all complete graphs. Their Theorem 6 gives an asymptotic comparison at larger orders. Our result resolves the full all-even-palette question, not merely its eventual form.
+\begin{theorem}\label{main}
+For every integer $n\ge1$ and $h\ge1$,
+\[
+P^*_{\rm DP}(K_n,2h)=B_{K_n}(2h)
+=\sum_{d=0}^{\min(n,h)}2^d(h)_d
+\left\{\begin{matrix}n\\d\end{matrix}\right\}.
+\]
+Here $(h)_d=h(h-1)\cdots(h-d+1)$ and the braces denote a Stirling number of the second kind.
+\end{theorem}
+\begin{theorem}\label{rigidity}
+Let $n\ge4$ and $q=2h\ge2$. Every full $q$-fold DP cover of $K_n$ maximizing the proper coloring count is equivalent under vertexwise palette relabeling to the cover in which every edge matching is the same fixed-point-free involution on a common palette.
+\end{theorem}
+
+
+\section{An extension potential}
+Fix $q=2h$. Define $f_0(d)=1$ for every integer $d\ge0$. Recursively, for $k\ge1$, set
+\[
+f_k(d)=
+\begin{cases}
+d f_{k-1}(d)+(q-2d)f_{k-1}(d+1),&0\le d<h,\\
+h^k,&d\ge h .
+\end{cases}\tag{1}
+\]
+The same recurrence in the first line holds at $d=h$ since its second coefficient vanishes. All $f_k$ are nonnegative. In the antipodal cover, if the already chosen colors are proper and use exactly $d$ distinct labels, no opposite pair occurs, so $d\le h$. The next vertex may use one of the $d$ existing labels, or any of $q-2d$ labels from previously unused opposite pairs. In the latter case the number of distinct labels grows by one. Hence $f_k(d)$ counts exactly the completions of a proper antipodal partial coloring with $k$ vertices remaining and $d$ distinct labels used, whenever such a state is realized. In particular $f_n(0)=B_{K_n}(q)$.
+
+\begin{lemma}\label{mono}
+For each $k$, the function $f_k(d)$ is nonincreasing in $d$. For all integers $d\ge0$ and $k\ge1$,
+\[
+d f_{k-1}(d)+(q-2d)f_{k-1}(d+1)\le f_k(d).\tag{2}
+\]
+\end{lemma}
+\begin{proof}
+The claim is immediate for $k=0$ where applicable. Induct on $k$ and write $g=f_{k-1}$. For $0\le d<h$, use (1) at both $d$ and $d+1$ (including $d+1=h$). Direct subtraction gives
+\[
+\begin{aligned}
+ f_k(d)-f_k(d+1)
+ &=d(g(d)-g(d+1))\\
+ &\quad +(q-2d-2)(g(d+1)-g(d+2))+g(d+1)\ge0 .
+\end{aligned}
+\]
+All coefficients are nonnegative in the indicated range and $g$ is nonnegative and nonincreasing. Beyond $h$ the function is constant. This proves monotonicity. Inequality (2) is equality up to $d=h$; for $d>h$ both values of $g$ equal $h^{k-1}$, and the left side is $(q-d)h^{k-1}\le h^k$.
+\end{proof}
+
+\begin{lemma}[Average extension bound]\label{ext}
+Consider any full $q$-fold cover of a complete graph on $k\ge1$ vertices, together with an arbitrary forbidden subset of size $d_i$ of the palette at vertex $i$ ($0\le d_i\le q$). Let $C$ count the proper colorings avoiding the forbidden subsets. Then
+\[
+C\le \frac1k\sum_{i=1}^k f_k(d_i).
+\]
+\end{lemma}
+\begin{proof}
+This holds for $k=1$ since $C=q-d_1\le f_1(d_1)$ by (1). Induct on $k\ge2$. Fix any vertex $w$ to color first, and let $a$ range over its $q-d_w$ allowed labels. For each other vertex $i$, its matched label with $a$ is additionally forbidden. Write $d_i(a)$ for the updated size. It is either $d_i$ or $d_i+1$. Since the matching is a bijection, among all allowed $a$ at most $d_i$ have their matched label already in the forbidden subset at $i$. Let $g=f_{k-1}$. Monotonicity gives
+\[
+\begin{aligned}
+\sum_{a\text{ allowed at }w}g(d_i(a))
+&=(q-d_w)g(d_i+1)\\
+&\quad +b_{wi}(g(d_i)-g(d_i+1))\\
+&\le d_i g(d_i)+(q-d_w-d_i)g(d_i+1),
+\end{aligned}\tag{3}
+\]
+where $b_{wi}\le d_i$ counts allowed labels whose match is already forbidden. Even if $q-d_w-d_i$ is negative, the inequality is valid: it is obtained by replacing $b_{wi}$ by the upper bound $d_i$ in a nonnegative difference. We defined $g$ also beyond $q$ so the displayed expression remains meaningful at $d_i=q$; no actual out-of-range forbidden size is used.
+
+By (2), the final expression in (3) is at most
+\[
+ f_k(d_i)+(d_i-d_w)g(d_i+1).
+\]
+Condition on each choice of $a$ and apply the induction hypothesis to the remaining complete graph with the updated forbidden subsets. Summing over all allowed choices yields, for each $w$,
+\[
+ C\le\frac1{k-1}\sum_{i\ne w}
+ \bigl[f_k(d_i)+(d_i-d_w)g(d_i+1)\bigr].
+\]
+These inequalities hold for every choice of first vertex, with the same $C$. Average them over $w$. The first terms become $k^{-1}\sum_i f_k(d_i)$. The summed correction is nonpositive, since
+\[
+\begin{aligned}
+\sum_w\sum_{i\ne w}(d_i-d_w)g(d_i+1)
+&=\sum_{i<w}(d_i-d_w)
+\bigl[g(d_i+1)-g(d_w+1)\bigr]\\
+&\le0
+\end{aligned}
+\]
+by the nonincreasing property of $g$. This proves the induction. The displayed final correction sum will be used below to analyze equality.
+\end{proof}
+For an arbitrary proper partial coloring of a complete-graph cover, the remaining vertices indeed have forbidden subsets consisting of the matches to already selected colors. Lemma~\ref{ext} applies to this situation without needing any compatibility assumption on the forbidden subsets.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Lemma~\ref{ext} to an arbitrary full cover of $K_n$ with no forbidden colors initially, so $d_i=0$ for every $i$. It bounds its number of proper colorings by $f_n(0)=B_{K_n}(2h)$. The antipodal full cover attains this bound, proving equality for every even palette. For the explicit expression, partition the vertices according to common labels in a proper antipodal coloring. For $d$ nonempty color classes there are $\left\{\begin{smallmatrix}n\\d\end{smallmatrix}\right\}$ set partitions. Distinct classes must select labels from distinct opposite pairs; assign these pairs in $(h)_d$ ways and signs in $2^d$ ways. Summing gives the stated formula.
+\end{proof}
+\section{Equality in the extension bound}
+The potentials in (1) are positive (by induction, since $q-2d>0$
+for $d<h$). For $k\ge1$ they are strictly decreasing for $0\le d<h$:
+the subtraction in the proof of Lemma~\ref{mono} contains the strictly
+positive term $g(d+1)$, where $g=f_{k-1}$. Moreover, for $d>h$,
+\[
+ d g(d)+(q-2d)g(d+1)=(q-d)h^{k-1}<f_k(d)=h^k.
+\]
+Thus (2) in the extension argument is strict for $d>h$.
+For a forbidden-subset state on $k$ remaining vertices write
+$U=k^{-1}\sum_i f_k(d_i)$ for the upper bound of Lemma~\ref{ext}.
+If $C=U$, every slack in the averaged proof of that lemma must
+vanish. In particular, when at least two vertices remain:
+\begin{itemize}
+\item every allowed first choice at any vertex leads to another state
+attaining its corresponding extension upper bound;
+\item no $d_i>h$ is possible, because the strict version of (2)
+occurs for that $i$ in every choice of $w\ne i$ (and for $k=1$
+the same assertion follows directly from $q-d_1<f_1(d_1)$
+when $d_1>h$);
+\item whenever $d_i<h$, equality in (3) forces $b_{wi}=d_i$
+for each $w\ne i$, since $g(d_i)-g(d_i+1)>0$;
+\item every unordered-pair correction
+$(d_i-d_w)\bigl[g(d_i+1)-g(d_w+1)\bigr]$ must vanish,
+since each is nonpositive and their sum is zero.
+\end{itemize}
+The same conditions hold along every allowed sequence starting
+from a maximizing cover. Indeed the initial state has equality by
+Theorem~\ref{main}, and equality is inherited by every allowed child.
+\section{Triangles and quadrangles}
+Suppose first $q\ge4$, so $h\ge2$. Choose any first vertex $v$ and color $x$ at it. Every remaining vertex has exactly one forbidden label, its match to $x$. Since the resulting state is an equality state and at least two vertices remain, $b_{wi}=1$ for every distinct remaining $w,i$. Thus the unique label at $w$ matching the forbidden label at $i$ is not forbidden at $w$. Equivalently the three edges on vertices $v,w,i$ do not have their holonomy fix $x$. As $v,x$ were arbitrary, every triangle holonomy is a derangement.
+
+Next prescribe any proper two-vertex partial coloring. At every remaining vertex the forbidden size is one or two. We show they are all equal. There are at least two remaining vertices. If $h\ge3$ and both sizes occur, the corresponding unordered-pair correction is strictly negative because $g(2)>g(3)$, contradicting equality. If $h=2$, suppose two remaining vertices $i,j$ have respective forbidden sizes one and two. As long as some other vertex $w$ remains, we may make an allowed choice at $w$ preserving size one at $i$: there is exactly one such choice since $b_{wi}=d_i=1$ is forced by equality. This preserves equality in the new state, so $d_j$ cannot increase beyond $h=2$ and remains two. Iterate until only $i,j$ remain. But for $q=4$ the potential in that two-vertex state is
+\[
+ U=\frac{f_2(1)+f_2(2)}2=\frac{7+4}2,
+\]
+which is not an integer and so cannot equal the integer completion count. This contradiction proves equal forbidden sizes also for four colors.
+
+Fix four distinct vertices $u,v,w,z$ and a label $x$ at $u$. Choose the label $y$ at $v$ whose match at $w$ equals the match of $x$ at $w$. This is a proper choice together with $x$, since if $y$ were the edge match of $x$ on $uv$ then the triangle $uvw$ would fix $x$. At $w$ the two forbidden labels coincide and the forbidden size is one. By the equal-size conclusion it is also one at $z$. Consequently the label at $v$ matching the transported $x$ through $w$ is identical to that obtained through $z$. Since this holds for every $x$, the four-cycle holonomy along $u,w,v,z,u$ is identity. Thus all quadrangles are flat.
+
+\section{Rigidity}
+For $q\ge4$, gauge all edges incident to one vertex $1$ to identity. In any triple of other vertices let $\alpha,\beta,\gamma$ be the matching permutations on their edges in an arbitrary increasing order, oriented forward, using right-action composition. Identity holonomy on the three quadrangles through $1$ gives
+\[
+ \alpha\gamma=1,\qquad \beta\gamma^{-1}=1,\qquad \alpha^{-1}\beta=1 .
+\]
+Therefore $\alpha=\beta=\gamma$ is an involution. It has no fixed points by the triangle conclusion. Since all edges among the other $n-1\ge3$ vertices are connected by successive triangles, the same involution occurs on every edge there. Relabel only vertex $1$ by that involution to transform its identity matchings into the same involution as well. This is an antipodal cover.
+
+Finally if $q=2$, the connected graph has at most two proper DP colorings, since the color at any one vertex forces all choices along a spanning tree. The antipodal cover attains two. In any maximizing cover choose one proper coloring and label its chosen color $+$ at every vertex. Every edge must match the $+$ label to the opposite label, and matching bijectivity then forces the swap on the entire two-element palette. This gives the same rigidity at $q=2$ and proves Theorem~\ref{rigidity}.
+
+\section{Scope and formal verification}
+An arbitrary fixed-point-free involution on a finite set of even
+cardinality is conjugate to the standard antipodal pairing, so
+Theorem~\ref{rigidity} identifies a unique relabeling class.
+For three vertices the derangement condition alone suffices for
+maximality and need not force an involution; the restriction
+$n\ge4$ is meaningful. There is no assertion about odd palettes
+or every finite even palette for arbitrary noncomplete graphs.
+Mudrock--Sharbel established the first few orders and asked the
+all-order even-palette question. Targeted primary-source searches
+on 23 December 2026 located the original question and no matching
+full resolution, but historical priority remains provisional.
+Their earlier results and signed-graph interpretation are credited.
+
+The three central finite combinatorial claims have been formalized in
+Lean 4.19.0 with Mathlib commit
+\texttt{c44e0c8ee63ca166450922a373c7409c5d26b00b}.
+For independent reproduction use the pinned repository commit
+\texttt{5559715bb508d67154c72529663b06545b703236} and the two
+packages described below.
+In the Lean model a complete graph is represented by a list of distinct
+vertices and a full cover by a palette list of length
+$2h$ with matching label functions that are injective on the
+palette, map it to itself, and are mutually inverse across an
+edge (expressed by the symmetric equivalence of their matching
+predicates). Each finite palette of size $2h$ can be relabeled
+by a common set of $2h$ natural labels. The finite count enumerates
+proper choices of a label per vertex with the same forbidden
+pair predicate used in the mathematical statements above.
+The signed-graph interpretation is the direct identification
+with opposite-label colorings.
+
+\begin{itemize}
+\item \texttt{DualDPStirling.antipodal\_closed\_stirling}
+checks the exact count of the explicit antipodal construction.
+\item \texttt{DualDPStirling.finite\_palette\_closed\_stirling\_upper}
+checks the universal upper bound of Theorem~\ref{main}, for
+every nonempty finite complete graph.
+\item \texttt{DualDPRigidity.finite\_palette\_canonical\_rigidity}
+checks Theorem~\ref{rigidity}: from equality of the actual finite
+count with the antipodal count, for $h>0$ and at least four vertices,
+it produces per-vertex bijections from the standard $2h$ labels to
+the cover palette and proves every edge matching sends a relabeled
+label to the relabeled standard opposite label.
+\end{itemize}
+
+The exact source packages and compiler reports are:
+\begin{itemize}
+\item \href{https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/Graph-Coloring/Dual-DP-Even-Palette-Lean-Closed-Formula-0054/README.md}{Maximum and explicit formula package},
+\href{https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/Graph-Coloring/Dual-DP-Even-Palette-Lean-Closed-Formula-0054/DualDP-Exact-Closed-Stirling-Formal-0054.lean}{Lean source},
+\href{https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/Graph-Coloring/Dual-DP-Even-Palette-Lean-Closed-Formula-0054/lean-verification.txt}{compiler and axiom report}.
+\item \href{https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/Graph-Coloring/Dual-DP-Even-Palette-Lean-Canonical-Rigidity-0106/README.md}{Canonical rigidity package},
+\href{https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/Graph-Coloring/Dual-DP-Even-Palette-Lean-Canonical-Rigidity-0106/DualDP-Canonical-Finite-Palette-Rigidity-Formal-0106.lean}{Lean source},
+\href{https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/Graph-Coloring/Dual-DP-Even-Palette-Lean-Canonical-Rigidity-0106/lean-verification.txt}{compiler and axiom report}.
+\end{itemize}
+Both packages provide pinned toolchain and dependency manifests,
+and build scripts. From each package directory with the pinned
+Elan toolchain and Mathlib cache available, run \texttt{bash check.sh}.
+Recorded independent compiler replays passed. The final theorem
+axiom sets contain only \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}; the packaged final proofs contain no placeholders or user-supplied axioms. These formal checks
+attest to the actual propositions in the linked sources, not
+to every claim elsewhere in the repository. The human proof
+and formalization were developed with AI assistance and
+independently internally reviewed; external peer review remains
+outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{MS} J.~A.~Mudrock and G.~Sharbel, On polynomial representations of dual DP color functions, Discussiones Mathematicae Graph Theory 46(1) (2026), 67--90. \href{https://arxiv.org/abs/2407.04807}{arXiv:2407.04807v1}, Theorem 3, Question 4 and Theorem 6.
+\end{thebibliography}
+\end{document}
+
