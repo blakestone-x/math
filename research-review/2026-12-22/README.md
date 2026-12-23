@@ -406,3 +406,13 @@ Additional audited results will be added in subsequent batches.
 
 
 
+
+## Additional independently audited research: complete-graph coloring, geometry, matroid paths, and algebraic degree
+
+- [All even palettes for complete-graph dual DP coloring](../../Graph-Coloring/Dual-DP-Complete-All-Even-Palettes-0025/README.md) — Answers Mudrock–Sharbel Question 4 for every complete graph and every even palette: the exact maximum is the antipodal cover count, given by the Stirling sum. This proof does not claim odd palettes.
+- [Complete-graph dual DP: exact eventual odd polynomial](../../Graph-Coloring/Dual-DP-Complete-Eventual-Odd-0028/README.md) — Exact odd-palette polynomial for all sufficiently large palettes at each fixed order; maximizers have an ordered three-cycle component and transpositions. Does not settle every odd finite palette.
+- [Complete-graph shameful inequality](../../Graph-Coloring/Dual-DP-Shameful-Inequality-Complete-0029/README.md) — Resolves the least-palette question for complete graphs and the complete-graph instance of the cited conjecture, with exact three-color counts. No general-graph conclusion.
+- [Fejes Tóth angle sum: seven lines in four dimensions](../../Discrete-Geometry/Fejes-Toth-Seven-Lines-Rank-Four-0027/README.md) — Proves the exact maximum sum of acute pairwise angles for seven unoriented lines in R⁴ is 9π. The finite graph enumeration is exact and all remaining cases are closed analytically; not the general dimensional conjecture or uniqueness.
+- [Minimal connected matroid: whole rank-path comparison](../../Matroid-Theory/Minimal-Connected-Matroid-Whole-Rank-Path-0028/README.md) — Stochastic domination of the entire prefix-rank path under priority-swap-monotone orders, recovering the uniform G-invariant and subset laws. Classical basis structure is credited.
+- [Orbital list color function: a quadratic threshold](../../Graph-Coloring/Orbital-List-Color-Quadratic-Threshold-0024/README.md) — For palette size q≥2n², an invariant minimizing assignment exists for an arbitrary vertex automorphism subgroup. Independent quantitative proof; possible overlapping prior article is explicitly acknowledged.
+- [Simplex monomial models: cubic range and failure of monotonicity](../../Algebraic-Statistics/Simplex-Monomial-Cubic-Range-Nonmonotone-Degree-0028/README.md) — Solves the global Q7.2 cubic range for r≥6 and 3r≤n≤4r, including support gaps, and establishes a nonmonotone exact maximum degree at r=3 from 12 to 13 states. The broader question remains open.

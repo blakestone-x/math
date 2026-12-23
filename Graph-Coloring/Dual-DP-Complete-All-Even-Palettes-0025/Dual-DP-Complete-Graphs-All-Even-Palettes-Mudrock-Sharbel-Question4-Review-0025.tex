@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The dual DP color function of complete graphs at every even palette}
+\author{Blake Stone\\Independent research manuscript for review}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 4 of Mudrock and Sharbel affirmatively: for every complete graph and every positive even palette size, the dual DP color function equals the balanced chromatic polynomial of its all-negative signing. The proof uses a potential for the number of available extensions of an arbitrary partial coloring, averaged over the uncolored vertices. Its key inequality is a cancellation of pairwise correction terms using monotonicity. In particular the result has no large-palette assumption and gives a stronger conditional extension bound for arbitrary forbidden sets.
+\end{abstract}
+\section{Statement}
+A full $q$-fold DP cover of $K_n$ gives a set of $q$ colors at each vertex and a perfect matching between every pair of vertex palettes. A proper DP coloring chooses one color at each vertex while avoiding all matched pairs. Write $P^*_{\rm DP}(K_n,q)$ for the maximum number of proper colorings over such full covers. Fullness is essential; otherwise deleting all forbidden matches would give the trivial maximum $q^n$.
+
+For even $q=2h\ge 2$, identify a common palette with $\{\pm1,\ldots,\pm h\}$, and on every edge forbid opposite colors. This is a full DP cover, since opposition is a fixed-point-free involution. Its proper colorings are precisely the proper balanced-palette colorings of the all-negative signed complete graph, denoted $B_{K_n}(2h)$.
+
+Mudrock and Sharbel \cite{MS}, Theorem 3, proved equality between these two quantities at $n=4$ (and the small orders $n\le3$ were known). Their Question 4 asks whether equality holds at every even palette for all complete graphs. Their Theorem 6 gives an asymptotic comparison at larger orders. Our result resolves the full all-even-palette question, not merely its eventual form.
+\begin{theorem}\label{main}
+For every integer $n\ge1$ and $h\ge1$,
+\[
+P^*_{\rm DP}(K_n,2h)=B_{K_n}(2h)
+=\sum_{d=0}^{\min(n,h)}2^d(h)_d
+\left\{\begin{matrix}n\\d\end{matrix}\right\}.
+\]
+Here $(h)_d=h(h-1)\cdots(h-d+1)$ and the braces denote a Stirling number of the second kind.
+\end{theorem}
+\section{An extension potential}
+Fix $q=2h$. Define $f_0(d)=1$ for every integer $d\ge0$. Recursively, for $k\ge1$, set
+\[
+f_k(d)=
+\begin{cases}
+d f_{k-1}(d)+(q-2d)f_{k-1}(d+1),&0\le d<h,\\
+h^k,&d\ge h .
+\end{cases}\tag{1}
+\]
+The same recurrence in the first line holds at $d=h$ since its second coefficient vanishes. All $f_k$ are nonnegative. In the antipodal cover, if the already chosen colors are proper and use exactly $d$ distinct labels, no opposite pair occurs, so $d\le h$. The next vertex may use one of the $d$ existing labels, or any of $q-2d$ labels from previously unused opposite pairs. In the latter case the number of distinct labels grows by one. Hence $f_k(d)$ counts exactly the completions of a proper antipodal partial coloring with $k$ vertices remaining and $d$ distinct labels used, whenever such a state is realized. In particular $f_n(0)=B_{K_n}(q)$.
+
+\begin{lemma}\label{mono}
+For each $k$, the function $f_k(d)$ is nonincreasing in $d$. For all integers $d\ge0$ and $k\ge1$,
+\[
+d f_{k-1}(d)+(q-2d)f_{k-1}(d+1)\le f_k(d).\tag{2}
+\]
+\end{lemma}
+\begin{proof}
+The claim is immediate for $k=0$ where applicable. Induct on $k$ and write $g=f_{k-1}$. For $0\le d<h$, use (1) at both $d$ and $d+1$ (including $d+1=h$). Direct subtraction gives
+\[
+\begin{aligned}
+ f_k(d)-f_k(d+1)
+ &=d(g(d)-g(d+1))\\
+ &\quad +(q-2d-2)(g(d+1)-g(d+2))+g(d+1)\ge0 .
+\end{aligned}
+\]
+All coefficients are nonnegative in the indicated range and $g$ is nonnegative and nonincreasing. Beyond $h$ the function is constant. This proves monotonicity. Inequality (2) is equality up to $d=h$; for $d>h$ both values of $g$ equal $h^{k-1}$, and the left side is $(q-d)h^{k-1}\le h^k$.
+\end{proof}
+
+\begin{lemma}[Average extension bound]\label{ext}
+Consider any full $q$-fold cover of a complete graph on $k\ge1$ vertices, together with an arbitrary forbidden subset of size $d_i$ of the palette at vertex $i$ ($0\le d_i\le q$). Let $C$ count the proper colorings avoiding the forbidden subsets. Then
+\[
+C\le \frac1k\sum_{i=1}^k f_k(d_i).
+\]
+\end{lemma}
+\begin{proof}
+This holds for $k=1$ since $C=q-d_1\le f_1(d_1)$ by (1). Induct on $k\ge2$. Fix any vertex $w$ to color first, and let $a$ range over its $q-d_w$ allowed labels. For each other vertex $i$, its matched label with $a$ is additionally forbidden. Write $d_i(a)$ for the updated size. It is either $d_i$ or $d_i+1$. Since the matching is a bijection, among all allowed $a$ at most $d_i$ have their matched label already in the forbidden subset at $i$. Let $g=f_{k-1}$. Monotonicity gives
+\[
+\begin{aligned}
+\sum_{a\text{ allowed at }w}g(d_i(a))
+&=(q-d_w)g(d_i+1)\\
+&\quad +b_{wi}(g(d_i)-g(d_i+1))\\
+&\le d_i g(d_i)+(q-d_w-d_i)g(d_i+1),
+\end{aligned}\tag{3}
+\]
+where $b_{wi}\le d_i$ counts allowed labels whose match is already forbidden. Even if $q-d_w-d_i$ is negative, the inequality is valid: it is obtained by replacing $b_{wi}$ by the upper bound $d_i$ in a nonnegative difference. We defined $g$ also beyond $q$ so the displayed expression remains meaningful at $d_i=q$; no actual out-of-range forbidden size is used.
+
+By (2), the final expression in (3) is at most
+\[
+ f_k(d_i)+(d_i-d_w)g(d_i+1).
+\]
+Condition on each choice of $a$ and apply the induction hypothesis to the remaining complete graph with the updated forbidden subsets. Summing over all allowed choices yields, for each $w$,
+\[
+ C\le\frac1{k-1}\sum_{i\ne w}
+ \bigl[f_k(d_i)+(d_i-d_w)g(d_i+1)\bigr].
+\]
+These inequalities hold for every choice of first vertex, with the same $C$. Average them over $w$. The first terms become $k^{-1}\sum_i f_k(d_i)$. The summed correction is nonpositive, since
+\[
+\begin{aligned}
+\sum_w\sum_{i\ne w}(d_i-d_w)g(d_i+1)
+&=\sum_{i<w}(d_i-d_w)
+\bigl[g(d_i+1)-g(d_w+1)\bigr]\\
+&\le0
+\end{aligned}
+\]
+by the nonincreasing property of $g$. This proves the induction.
+\end{proof}
+For an arbitrary proper partial coloring of a complete-graph cover, the remaining vertices indeed have forbidden subsets consisting of the matches to already selected colors. Lemma~\ref{ext} applies to this situation without needing any compatibility assumption on the forbidden subsets.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Lemma~\ref{ext} to an arbitrary full cover of $K_n$ with no forbidden colors initially, so $d_i=0$ for every $i$. It bounds its number of proper colorings by $f_n(0)=B_{K_n}(2h)$. The antipodal full cover attains this bound, proving equality for every even palette. For the explicit expression, partition the vertices according to common labels in a proper antipodal coloring. For $d$ nonempty color classes there are $\left\{\begin{smallmatrix}n\\d\end{smallmatrix}\right\}$ set partitions. Distinct classes must select labels from distinct opposite pairs; assign these pairs in $(h)_d$ ways and signs in $2^d$ ways. Summing gives the stated formula.
+\end{proof}
+\section{Scope and prior art}
+The definition of the balanced chromatic polynomial and its interpretation as the all-negative signed graph coloring count are classical. Mudrock--Sharbel \cite{MS} established the complete graph result for $n\le4$ and proposed the all-order all-even-palette question. A targeted primary-literature search on 23 December 2026 located the original question and previous cases but no corresponding full solution, so originality is provisional. The present proof is entirely analytic; it uses no computational census or external coloring theorem. It does not claim an exact formula at odd palettes, that all maximizing covers are antipodal, or the same extremality at every even palette for arbitrary noncomplete graphs. Companion work on eventual dual DP quasipolynomiality addresses different questions and is not needed here.
+\begin{thebibliography}{9}
+\bibitem{MS} J.~A.~Mudrock and G.~Sharbel, On polynomial representations of dual DP color functions, Discussiones Mathematicae Graph Theory 46(1) (2026), 67--90. \href{https://arxiv.org/abs/2407.04807}{arXiv:2407.04807v1}, Theorem 3, Question 4 and Theorem 6.
+\end{thebibliography}
+\end{document}
+

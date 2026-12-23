@@ -1,0 +1,269 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,hyperref,microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Lam}{\lambda}
+\newcommand{\arcs}{\arcsin}
+\newcommand{\at}{\arctan}
+\newcommand{\NN}{\mathcal N}
+\title{Seven lines in four dimensions: an exact Fejes T\'oth angle sum by interval rounding}
+\author{Blake Stone\\Independent research manuscript}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the sharp upper bound \(9\pi\) for the sum of the 21 acute pair angles determined by seven lines through the origin in \(\mathbb R^4\). The bound is attained by the multiplicities \(2,2,2,1\) on an orthogonal basis. We use the known lower-excess results, a finite exact classification of eight subcubic nonorthogonality graphs, and a rank-one residual rounding method. Four graph types survive the first geometric obstruction; all four are eliminated by analytic interval inequalities, including a two-coordinate probability coupling. This establishes the unrestricted dimension-four excess-three case, not the general excess-three conjecture or a classification of equality.
+\end{abstract}
+
+\section{Statement and context}
+For unit representatives \(x_i\), write \(g_{ij}=\langle x_i,x_j\rangle\). The acute angle is \(\arccos |g_{ij}|\); the complementary angular deficit is
+\[
+D=\sum_{i<j}\arcs |g_{ij}|.
+\]
+Fejes T\'oth's conjectured optimum in \(d\) dimensions for \(d+k\le 2d\) lines corresponds to \(D\ge k\pi/2\); see Bilyk--Matzke \cite{BM} for the general setting. The excess-one and excess-two cases follow from the earlier Schur-contraction proof \cite{F2}. The three-dimensional six-line case is classical. Ben-Av et al.\ \cite{BA} establish the three-dimensional conjecture through seven lines, and Eriksson's December 22 deposit \cite{Eriksson} claims the three-dimensional range through nine lines. Those are distinct from seven lines in four dimensions. A targeted literature search on December 23 for that higher-dimensional case found no matching proof; external priority remains provisional. The \(p\)-frame lower bound for \(p\le1\), \(d\le N\le2d\), is already due to Glazyrin--Park \cite{GP}, and is not a novelty claim here.
+
+\begin{theorem}
+For any seven lines through the origin in \(\mathbb R^4\),
+\[
+\sum_{1\le i<j\le7}\arccos |\langle x_i,x_j\rangle|\le9\pi .
+\]
+Equality in the value is attained by taking an orthogonal basis with multiplicities \(2,2,2,1\).
+\end{theorem}
+
+\section{Extremal reduction and finite graph classification}
+Suppose \(D<3\pi/2\) is possible. Choose a deficit minimizer, with the fewest distinct directions and then the most perpendicular pairs. The span has rank four: if its rank were at most three, any six-label subset already has deficit at least \(3\pi/2\) by the classical three-dimensional result. Thus dimension four is a minimal failing dimension for excess three.
+
+The lower-excess theorem \cite{F2} and fixed-excess structural reduction \cite{Reduction} imply that the graph \(G\) of \emph{nonperpendicular} pairs is connected, with no cut vertex, and every degree is two or three. The directions are distinct: if their number is \(m<7\), the support has excess at most two, and the repeated-label contribution is at least \((7-m)\pi/2\), yielding \(D\ge3\pi/2\). Each angular row sum is strictly below \(\pi/2\), since deleting its vertex leaves an excess-two problem:
+\[
+R_i=\sum_{j\ne i}\arcs|g_{ij}|<\pi/2.
+\]
+The extremal rotation lemmas \cite{Girth} exclude both adjacent closed-neighborhood domination and nonadjacent identical open neighborhoods. Briefly, in a plane containing two nonorthogonal directions one may rotate the first without losing its old perpendicularities when its orthogonal constraints also annihilate the second; for nonadjacent twins one may rotate the orthonormal pair together. On intervals between new perpendicularities, each angular deficit along the rotation has the form \(\arcs(r|\cos(t-t_0)|)\), \(0\le r\le1\), and is concave. An endpoint therefore produces a new perpendicularity or collision without worsening the minimum. This contradicts the extremal tie-break.
+
+There is no independent four-set in \(G\): its directions would form an orthonormal basis, and each of the other three unit vectors would contribute at least \(\pi/2\) in deficits against that basis. We use here the elementary inequality
+\[
+\arcs a+\arcs b\ge\arcs\sqrt{a^2+b^2},\qquad a,b\ge0,\ a^2+b^2\le1.
+\]
+Indeed, writing the angles as \(A,B\), if \(A+B\le\pi/2\) then \(\sin^2(A+B)-\sin^2A-\sin^2B=2\sin A\sin B\cos(A+B)\ge0\); the other case is immediate.
+
+The accompanying integer-only checker enumerates all 21 possible edges on labels \(0,\ldots,6\), imposing degree bounds, connectivity after each vertex deletion, no nested adjacent closed neighborhoods or identical nonadjacent open neighborhoods, and no independent four-set. Marking the \(7!\) relabelings of every accepted representative leaves exactly the following eight graph types. Here \(ij\) denotes an edge.
+\begin{center}
+\small
+\begin{tabular}{c l l}
+\toprule
+Type & Edges & Disjoint-support obstruction\\
+\midrule
+0 & 05,06,14,16,23,26,35,45 & 34\\
+1 & 05,06,14,16,23,26,34,35,45 & --\\
+2 & 05,06,14,16,23,25,34 & 36\\
+3 & 05,06,14,16,23,25,34,45 & 36\\
+4 & 05,06,14,16,23,25,34,36,45 & --\\
+5 & 05,06,14,16,23,25,26,34,35 & 45\\
+6 & 05,06,14,15,16,23,24,26,34,35 & --\\
+7 & 05,06,13,14,16,23,24,25,36,45 & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+The classification is exhaustive by inclusion/exclusion of all edges; the checker uses no floating-point computation. The accompanying Python standard-library replay confirms all eight types.
+
+For any independent triple \(I\), its vectors are three orthonormal axes \(e_j\), with complement a unit vector \(w\). For a remaining vertex \(i\), the coefficient of \(w\) is nonzero: otherwise its deficit to \(I\) alone is at least \(\pi/2\). Orient each remaining vector so
+\[
+x_i=u_i\bigl(w+\sum_{j\in I}r_{ij}e_j\bigr),\qquad
+u_i=(1+\sum_{j\in I}r_{ij}^2)^{-1/2}>0.
+\]
+Its coordinate support consists exactly of its neighbors in \(I\). Two remaining vertices with disjoint support cannot be perpendicular, since their dot product is \(u_i u_l>0\). In the four obstructed graph types in the table take \(I=\{0,1,2\}\). The indicated nonadjacent pair has disjoint support, contradicting this observation.
+
+The four surviving types have the following coordinate supports; the four remaining vertices will be called the core.
+\begin{center}
+\small
+\begin{tabular}{c c c l c}
+\toprule
+Type & Axes \(I\) & Core order & Supports in core order & Core edges\\
+\midrule
+1 & \(0,1,2\)& \(3,4,5,6\)& \(\{2\},\{1\},\{0\},\{0,1,2\}\)&34,35,45\\
+4 & \(0,1,2\)& \(3,4,5,6\)& \(\{2\},\{1\},\{0,2\},\{0,1\}\)&34,36,45\\
+6 & \(4,5,6\)& \(0,1,2,3\)& \(\{5,6\},\{4,5,6\},\{4,6\},\{4,5\}\)&23\\
+7 & \(0,1,2\)& \(3,4,5,6\)& \(\{1,2\},\{1,2\},\{0,2\},\{0,1\}\)&36,45\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A scalar inequality for three coordinates}
+Set
+\[
+\Lam(t)=\frac2\pi\arcs t\quad (0\le t\le1),\qquad
+f(r)=1-\frac2\pi\at r=\Lam\bigl((1+r^2)^{-1/2}\bigr)\quad(r\ge0).
+\]
+We need the following product inequality, which is the main scalar ingredient.
+
+\begin{lemma}
+For \(m\le3\), \(r_j\ge0\), \(u=(1+\sum_jr_j^2)^{-1/2}\), and \(F=\sum_j\arcs(ur_j)\),
+\[
+\max(0,1-2F/\pi)\le\prod_j f(r_j).
+\]
+\end{lemma}
+\begin{proof}
+We prove \(\min(F,\pi/2)\) separately concave in \(s_j=\at r_j\in[0,\pi/2]\), holding the other ratios finite. Its endpoint at \(s_j=\pi/2\) is \(\pi/2\); at \(s_j=0\) the at most two remaining coordinates give \(F\le\pi/2\) because \(a^2+b^2\le1\) implies \(\arcs a\le\arccos b\). On the open region \(F<\pi/2\) put \(r=r_j\), \(A=1+\sum_{\ell\ne j}r_\ell^2\), \(Q=A+r^2\). Then
+\[
+F=\at(r/\sqrt A)+\sum_{\ell\ne j}\arcs(r_\ell/\sqrt Q),\quad
+F_s=\frac{1+r^2}{Q}
+ \left(\sqrt A-r\sum_{\ell\ne j}\frac{r_\ell}{\sqrt{Q-r_\ell^2}}\right).
+\]
+Differentiating in \(r\), with \(dr/ds>0\), yields \(F_{ss}\le0\) exactly when
+\[
+\frac{2r(A-1)}{Q}
+ \left(\sqrt A-r\sum_{\ell\ne j}\frac{r_\ell}{\sqrt{Q-r_\ell^2}}\right)
+\le (1+r^2)\sum_{\ell\ne j}\frac{r_\ell(A-r_\ell^2)}
+ {(Q-r_\ell^2)^{3/2}}.
+\]
+Write \(\alpha=\at(r/\sqrt A)\), and let \(\beta,\gamma\) be the other two summand angles (zero if absent). Set
+\[
+x=\tan\alpha,\quad t=\tan\beta,\quad v=\tan\gamma,\quad
+U=t+v,\quad L=\sin^2\beta+\sin^2\gamma,\quad V=t^3+v^3.
+\]
+Using \(1+r^2=Q(1-L)\), the preceding condition is
+\[
+(1-L)U-2xL+x^2(2LU-(1-L)V)\ge0.
+\]
+If \(U=0\), then \(F=s\). Otherwise \(V\le UL/(1-L)\), since each of \(t^2,v^2\) is at most \(L/(1-L)\). Also, with \(p=tv\), the hypothesis \(\alpha+\beta+\gamma<\pi/2\) implies \(p<1\) and
+\(0\le x<(1-p)/U\le1/U\).
+The left side is thus bounded below by the decreasing quadratic
+\[
+(1-L)U-2xL+x^2LU\ge (1-L)U-\frac{L(1-p^2)}{U}\ge0.
+\]
+For the last inequality use
+\(L=(t^2+v^2+2p^2)/(1+t^2+v^2+p^2)\);
+multiplying by \(U(1+t^2+v^2+p^2)\) gives \(2p(1-p)(1-p^2)\ge0\).
+
+We have concavity on every component of \(F<\pi/2\). A component with both endpoints at height \(\pi/2\) is impossible by concavity and continuity, including the endpoint \(s=\pi/2\). Thus the cap is concave: it follows the initial concave component and, if necessary, joins the constant segment at slope zero from a nonnegative left slope. Consequently \(q=1-(2/\pi)\min(F,\pi/2)\) is separately convex. It vanishes at each upper endpoint with the other ratios finite. Repeatedly taking the chord from \(s_j=0\) to \(\pi/2\), keeping other ratios finite each time, bounds \(q\) by \(\prod_j(1-2s_j/\pi)\), since its value at the all-zero point is one.
+\end{proof}
+
+We will also use
+\[
+\Lam(ab)\ge\Lam(a)\Lam(b),\quad0\le a,b\le1.
+\]
+To see this, write \(\Lam(t)=\sum_{m\ge0} c_m t^{2m+1}\) with \(c_m\ge0,\sum c_m=1\) by the arcsine series. The covariance of two decreasing sequences under this probability distribution is nonnegative, proving the assertion. In particular, for any subset \(J\) of coordinates,
+\begin{equation}
+\prod_{j\in J}f(|r_j|)
+\le\Lam\left((1+\sum_{j\in J}r_j^2)^{-1/2}\right).
+\label{prod}
+\end{equation}
+This also uses \(\prod_{j\in J}(1+r_j^2)\ge1+\sum_{j\in J}r_j^2\).
+
+\section{Sign intervals and a two-coordinate coupling}
+For a signed ratio \(r\), let \(L(r)\subset[0,1]\) be the interval of length \(f(|r|)\) at the left endpoint if \(r>0\), the right endpoint if \(r<0\), and the entire interval if \(r=0\).
+With independent uniform coordinates \(T_j\), define
+\[
+E_i=\{T_j\in L(r_{ij})\text{ for all }j\in I\},\qquad
+q_i=1-\sum_{j\in I}\Lam(|g_{ij}|).
+\]
+The previous lemma gives \(\Pr(E_i)=\prod_j f(|r_{ij}|)\ge q_i>0\). Pair intersections will be compared with the original angular deficits.
+
+If two core supports are disjoint, independence and \eqref{prod} give
+\(\Pr(E_i\cap E_l)\le\Lam(u_i)\Lam(u_l)\le\Lam(|g_{il}|)\).
+If they share just one axis \(j\), put
+\[
+\phi_i=\at r_{ij},\quad\rho_i=u_i\sqrt{1+r_{ij}^2},\qquad
+g_{il}=\rho_i\rho_l\cos(\phi_i-\phi_l).
+\]
+The length of \(L(r_{ij})\cap L(r_{lj})\) is at most
+\(\Lam(|\cos(\phi_i-\phi_l)|)\): for equal signs use the smaller interval length, and for opposite signs use
+\(\max(0,1-2(|\phi_i|+|\phi_l|)/\pi)\).
+All other-coordinate event factors for vertex \(i\) are at most
+\(\Lam((1+\sum_{b\ne j}r_{ib}^2)^{-1/2})\le\Lam(\rho_i)\) by \eqref{prod}. Their counterparts for \(l\) obey the same bound. Hence
+\begin{equation}
+\Pr(E_i\cap E_l)\le\Lam(|g_{il}|).
+\label{pair}
+\end{equation}
+In particular a perpendicular pair sharing one axis has coefficient product \(-1\) and complementary intervals in that coordinate (up to a measure-zero endpoint). Any coordinate product at most \(-1\) similarly gives disjointness in that coordinate.
+
+\begin{lemma}[Two-axis repair]
+Suppose a perpendicular pair has exactly two shared axes, with both signed coefficient products negative and each of magnitude strictly less than one. Its two event rectangles can be made disjoint by coupling the two uniform coordinates, keeping both marginal distributions and both rectangle probabilities unchanged. Either of the two opposite outside corners may be used for the repair.
+\end{lemma}
+\begin{proof}
+On each axis the intervals are opposite, with positive overlap. Denote the lengths in the first axis by \(p,y\), and those in the second by \(x,q\). The central overlap area is
+\(M=(p+y-1)(x+q-1)\).
+Choose an outside-both corner with side lengths \(1-p,1-q\), taking one complementary interval from each of the two event rectangles. The corner capacity is at least \(M\): this is equivalent to
+\[
+\frac{1-p}{y}+\frac{1-q}{x}\ge1.
+\]
+For any \(a,b>0\) with \(ab<1\), concavity of arctangent gives
+\[
+\frac{1-f(a)}{f(b)}
+=\frac{\at((ab)/b)}{\at(1/b)}\ge ab.
+\]
+The two magnitude products sum to one, so this proves the inequality. It holds for either outside corner by exchanging counterparts.
+
+Remove the uniform product measure \(\mu\) on the central rectangle (mass \(M\)), and remove the uniform product submeasure \(\nu\) of equal mass in the chosen corner (scale density down by \(M/\text{capacity}\)). Replace them by
+\(M^{-1}\mu_1\otimes\nu_2\) and
+\(M^{-1}\nu_1\otimes\mu_2\), where subscripts denote the one-dimensional marginal measures. These replacements lie in the two exclusive event rectangles, respectively. Both marginals and both rectangle probabilities are preserved, and the central overlap is emptied. Boundaries have zero measure because the marginals are uniform. Other axes remain independent of this coupled pair.
+\end{proof}
+If the shared-axis products are not both negative and strictly below one in magnitude, one product is at most \(-1\), since their sum is \(-1\); then no repair is necessary. Under a repair, the two event probabilities remain unchanged even with an additional private axis, and any other event depending on at most one repaired axis retains its probability. We check pair intersections explicitly in the remaining cases.
+
+\section{Elimination of the four graph types}
+\paragraph{Types 1 and 4.}
+Every pair has disjoint support or shares just one coordinate. The independent intervals already give \eqref{pair} for all six pairs.
+
+\paragraph{Type 7.}
+Take axes \((z,x,y)=(0,1,2)\), core \((A,B,C,D)=(3,4,5,6)\). On axes \((x,y,z)\) the ratios are
+\[
+A=(a,b,0),\quad B=(c,d,0),\quad C=(0,-1/b,e),
+\quad D=(-1/c,0,-1/e),
+\]
+with \(b,c,e>0\) by axis sign choices. The single-axis perpendicular pairs \(AC,BD,CD\) account for the reciprocal entries. The remaining perpendicular pair satisfies \(ac+bd=-1\), and the nonperpendicular pairs are \(AD,BC\), each sharing one axis.
+
+If \(AB\) has disjoint intervals in one coordinate, independence suffices. Otherwise \(a,d<0\) and \(|a|c+b|d|=1\). On \(x\), \(A\) uses a right interval and \(B\) a left interval; on \(y\), \(A\) uses a left interval and \(B\) a right interval. Repair the two rectangles using the lower-left outside corner (below the start of \(A_x\) and below the start of \(B_y\)). Both the central rectangle and this corner lie within \(B_x\) in their first coordinate and \(A_y\) in their second. Therefore all removed and added \(A\)-event mass has \(x\in B_x\), and all removed and added \(B\)-event mass has \(y\in A_y\). As \(D_x\) is the complementary interval to \(B_x\) and \(C_y\) complementary to \(A_y\), neither \(AD\) nor \(BC\) intersections change. They retain \eqref{pair}. The other perpendicular pairs stay disjoint by their complementary coordinates, and \(AB\) is disjoint by construction.
+
+\paragraph{Type 6.}
+Take axes \((x,y,z)=(4,5,6)\), core \((A,B,C,D)=(0,1,2,3)\). Ratios are
+\[
+A=(0,a,b),\quad B=(e,f,h),\quad C=(c,0,-1/b),
+\quad D=(d,-1/a,0)
+\]
+with \(a,b,e>0\). Here \(AC,AD\) are perpendicular by the single shared axes; \(C,D\) are the only nonperpendicular core pair. Since \(B\) is perpendicular to every other core vertex,
+\[
+af+bh=-1,\quad ce-h/b=-1,\quad de-f/a=-1.
+\]
+Thus \(h=b(1+ce), f=a(1+de)\), and
+\[
+a^2de+b^2ce=-(1+a^2+b^2).
+\]
+In particular at least one of \(ce,de\) is less than \(-1\). If \(AB\) requires a repair, \(f,h<0\), so both \(ce,de<-1\), disjoining \(BC,BD\) along \(x\). If \(BC\) requires repair, \(-1<ce<0\), \(h>0\), \(de<-1\), and \(af=-1-bh<-1\); hence \(AB\) is disjoint along \(y\) and \(BD\) along \(x\). The \(BD\) case is symmetric. At most one repair is needed.
+
+If none is needed, use independence. If \(AB\) is repaired, on \(y,z\) its first rectangle is lower-left and second upper-right. Choose either outside corner. The \(y,z\) part of \(C\cap D\) requires both coordinates outside the respective \(A\)-intervals, i.e.\ upper-right beyond both \(A\) upper endpoints. All removed and added points have at least one coordinate within its \(A\)-interval, so this intersection is unchanged. The third axis \(x\) remains independent, preserving the entire \(CD\) intersection.
+
+If \(BC\) is repaired, \(B_x,B_z\) are left intervals and \(C_x,C_z\) right intervals. Use the outside corner with \(x\) below the start of \(C_x\) and \(z\) above the end of \(B_z\). The repaired \(C\)-mass added and removed lies within \(B_x\) in its \(x\) coordinate; \(D_x\) is disjoint from \(B_x\) because \(de<-1\). Thus the \(CD\) intersection does not change, with the third axis \(y\) independent. The \(BD\) repair is the same argument with \(y,z\) and \(C,D\) exchanged. In each case non-repaired perpendicular pairs stay disjoint by a coordinate alone. The only nonperpendicular pair retains the independent-measure bound \eqref{pair}, and all event probabilities remain unchanged because other events use at most one repaired coordinate.
+
+\section{Conclusion}
+For each graph we have constructed four events satisfying
+\(\Pr(E_i)\ge q_i\) and
+\(\Pr(E_i\cap E_l)\le\Lam(|g_{il}|)\).
+The pointwise two-term inclusion-exclusion lower bound for a union gives
+\[
+\sum_{i\text{ core}}q_i-\sum_{i<l\text{ core}}\Lam(|g_{il}|)\le 1.
+\]
+The three axes contribute no deficits among themselves. Hence
+\[
+\frac2\pi D
+=4-\sum_{i\text{ core}}q_i+
+ \sum_{i<l\text{ core}}\Lam(|g_{il}|)\ge3,
+\]
+a contradiction. Therefore the sharp sum is \(21\pi/2-3\pi/2=9\pi\), as attained by the stated repeated orthogonal basis.
+
+The argument yields a reusable rank-one residual interval rounding method, including a repair for a split two-axis orthogonality. Together with the earlier fixed-excess reductions, it excludes dimension four as a first counterexample to excess three; the higher-dimensional cases and equality classification remain unresolved here.
+
+\section*{Reproduction}
+Run the accompanying standard-library Python graph-census checker.
+It exhaustively classifies the graphs described in Section 2, checks the eight representatives, excludes four by the rank-one support obstruction, and prints the four surviving axis/core support patterns. All subsequent inequalities and probability couplings are given analytically above and require no numerical optimization. The graph enumeration has been replayed independently in JavaScript and Python.
+
+\begin{thebibliography}{9}
+\bibitem{BM} D. Bilyk and R. W. Matzke, \emph{On the Fejes T\'oth problem about the sum of angles between lines}, Proc. Amer. Math. Soc. 147 (2019); \href{https://arxiv.org/abs/1801.07837}{arXiv:1801.07837}.
+\bibitem{BA} Ben-Av et al., \emph{Fejes T\'oth's angle-sum conjecture for at most seven lines in \(\mathbb R^3\), with an application to \(p\)-frame potentials}, \href{https://arxiv.org/abs/2612.31643}{arXiv:2612.31643v1}.
+\bibitem{Eriksson} L. Eriksson, \emph{The Fejes T\'oth angle sum through nine lines}, AIRR ARR-2026-6KWSA3PP4Q8SGSWY, v1 deposit December 22, 2026 (abstract consulted).
+\bibitem{GP} A. Glazyrin and J. Park, \emph{Repeated minimizers of \(p\)-frame energies}, \href{https://arxiv.org/abs/1901.06096}{arXiv:1901.06096v3}.
+\bibitem{F2} B. Stone, \emph{Fejes T\'oth's angle sum for \(d+1\) and \(d+2\) lines: Schur cycle contraction}, research manuscript, December 22, 2026, batch 2336, \href{https://github.com/blakestone-x/math}{repository}.
+\bibitem{Reduction} B. Stone, \emph{Fixed-excess finite-dimensional reduction for the Fejes T\'oth angle-sum conjecture}, research manuscript, December 22, 2026, batch 2345, same repository.
+\bibitem{Girth} B. Stone, \emph{High-girth nonorthogonality graphs in the excess-three Fejes T\'oth problem}, research manuscript, December 23, 2026, batch 0013, same repository.
+\end{thebibliography}
+\end{document}
+
