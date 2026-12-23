@@ -560,3 +560,10 @@ Additional audited results will be added in subsequent batches.
 - [Integer-representable matroids with Ω(√N) peaks and connectivity](../../Matroid-Theory/Square-Root-Many-Peaks-Integer-Matroids-0227/README.md), simultaneous quantitative strengthening.
 
 - [Subtraction complexity, one-varying-move strengthening](../../Combinatorial-Games/Parfenov-Vyalyi-NAND-One-Varying-Move-Complexity-0221/README.md) (prior circular tape theorem credited).
+
+- [Integrated flagship matroid paper](../../papers/Matroid-Base-Polytope-Face-Vector-Shape/README.md) for human review.
+- [Terekhov Q8.5 sharp upper coefficient and all-sparseness transfer](../../Combinatorics/Terekhov-Weak-Saturation-Additional-Structural-Results-0227/README.md).
+- [Ascoli–He dense rational hypergraph spectrum](../../Combinatorics/Ascoli-He-Hypergraph-Weak-Saturation-Dense-Rational-Spectrum-0212/README.md).
+
+- **[Fixed nonnegative planar subtraction universality](../../Combinatorial-Games/Gurvich-Vyalyi-Conjecture1-Planar-Nonnegative-Universality-0230/README.md)**, Gurvich–Vyalyi Conj1 false, exact co-r.e. equivalence result.
+- [Lean genuine structural coverage and actual rank-gate assembly](../../Combinatorial-Games/Riis-Lean-Structural-Coverage-0227/README.md).

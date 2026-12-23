@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\EXP}{\mathsf{EXP}}
+\title{Computational universality of ordinary nonnegative two-heap subtraction games: the Gurvich--Vyalyi hardness conjecture and the planar equivalence problem}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gurvich and Vyalyi (2021, Conjecture 1) conjectured that every fixed multidimensional subtraction game with nonnegative difference vectors has polynomial-time recognizable losing positions. We disprove this: a single fixed, finite, ordinary normal-play two-heap rule set has an EXPTIME-complete losing-position language. Every move strictly decreases the first heap and decreases the second by zero or one. Moreover, outcome equivalence of two finite two-heap games in this same nonnegative class is co-recursively-enumerable complete, even when the second is obtained from the first by adjoining one fixed move. This answers the two-dimensional computational-universality question of Larsson, Saha and Yokoo in the undecidable-equivalence sense. The construction simulates a fixed radius-one cellular automaton with a single seed using a modular three-sum-unique NOR mask and a spatial shear; all simulated predecessors become nonnegative difference vectors and all boundary inputs are the ordinary absent-option values. A fixed machine enumerates binary words and records their answers permanently at explicit tape sites. A programmable initial pulse row and one isolated test gate yield equivalence undecidability. We also obtain an undecidable ray-existence query in a single fixed ordinary game.
+\end{abstract}
+\noindent\textbf{Status.} Complete symbolic proof passed an independent internal cold mathematical audit; exact author supplementary replay passed. No external peer review, formal verification, or first-priority claim.
+
+\section{The problems and exact scope}
+An ordinary two-heap subtraction game has a finite set \(D\subset\mathbb N_0^2\setminus\{(0,0)\}\) of moves. From position \((x,y)\in\mathbb N_0^2\), a player chooses \(a\in D\) and subtracts it if both resulting coordinates remain nonnegative. The player with no legal move loses. Let \(P_D(x,y)=1\) denote a losing position, and extend the indicator by zero whenever either coordinate is negative. The recurrence is
+\begin{equation}\label{nor}
+ P_D(x,y)=\prod_{(a,b)\in D}(1-P_D(x-a,y-b)).
+\end{equation}
+Negative indices are just absent options. No arbitrary external initial values, modular change of rules or extra boundary winning conditions are permitted. The set \(D\) is invariant throughout the quadrant.
+
+Gurvich and Vyalyi \cite[Section 8, Conjecture 1]{gv} assert polynomial-time recognition of the losing-position language \(\mathcal P(D)\) for every fixed finite difference game with coordinatewise nonnegative moves, with the position in binary. Their hardness construction for the broader class used negative difference-vector coordinates in the modular-to-invariant game step, and their discussion suggests such coordinates may be essential for both computational hardness and undecidable equivalence. Their Conjecture 2 is the \emph{separate} semilinearity assertion; its earlier planar disproof by NHLOCAL, reported and independently formalized in the public repository curated by Cinna Davis \cite{nhlocal}, explicitly makes no complexity lower-bound claim. We credit that prior result and do not claim a first disproof of semilinearity.
+
+Larsson, Saha and Yokoo \cite[Problem 63, arXiv v4]{lsy} ask whether two-dimensional finite subtraction is Turing complete. The accompanying survey \cite{ls} discusses this universality through undecidable outcome-equivalence for the broader subtraction class. Our result establishes both exact simulation and undecidable equivalence in the prescribed ordinary nonnegative plane. We also distinguish the later open complexity goals of Parfenov and Vyalyi \cite[Section 5]{pv}; their NAND recurrence problem admits external boundary conditions in general, and their multidimensional cone-game problem is separate. Related older invariant-game universality \cite{lw} permits mixed-sign differences, and Fink's lattice-game examples \cite{fink} are in a broader framework. These works and Ananthanarayanan's ordinary one-heap modular circuit simulation \cite{circ} are important computational predecessors. The present all-nonnegative two-coordinate simulation is a different implementation, using the companion three-sum mask \cite{ours}. Targeted searches on 23 December 2026 for the two source conjectures, exact planar Turing completeness, fixed nonnegative EXP-hardness and equivalence found no matching earlier resolution; priority remains provisional.
+
+\begin{theorem}\label{hard}
+There exists one fixed finite \(D\subset\mathbb N_{>0}\times\{0,1\}\) for which deciding whether \((x,y)\) is losing, with both coordinates encoded in binary, is \(\EXP\)-complete under polynomial-time many-one reductions. Therefore Gurvich--Vyalyi's Conjecture 1 is false already in dimension two.
+\end{theorem}
+\begin{theorem}\label{equiv}
+The following problem is co-recursively-enumerable complete under computable many-one reductions: given two finite ordinary subtraction sets \(D,D'\subset\mathbb N_{>0}\times\{0,1\}\), do they have exactly the same losing positions on all of \(\mathbb N_0^2\)? This remains true under the promise \(D'=D\cup\{v\}\), where \(v\) is one particular fixed nonnegative vector, independent of the input and not already in \(D\).
+\end{theorem}
+\begin{theorem}\label{ray}
+There is one fixed finite ordinary nonnegative two-heap subtraction set \(D_*\), and fixed constants \(R>0,d_*\ge0\), such that the language
+\[
+ \left\{j\ge1:\ \exists t\ge0,\ P_{D_*}\big(R(j+2t)+d_*,\,t\big)=1\right\}
+\]
+is recursively-enumerable complete. In particular, whether a losing position ever occurs on this prescribed family of rational-slope rays is undecidable even for a single fixed ruleset.
+\end{theorem}
+The last theorem is about an unbounded existential time query, \emph{not} about the outcome of a single specified finite position; every such finite outcome is computable.
+
+\section{A two-coordinate modular NOR lemma}
+Fix any finite number \(g\) of Boolean gate types. Choose the active residues
+\[
+ A=\{0,1,4,4^2,\ldots,4^{g+1}\},\qquad R=4^{g+3}
+\]
+in a horizontal cell of width \(R\). The three clock residues are \(C=\{0,1,4\}\), and the other \(g\) residues are computational slots, assigned in a topological gate order when reading same-cell inputs. Write any position as \((iR+d,t)\), \(i,t\ge0\), \(0\le d<R\). We will need two purely arithmetic mask properties:
+\begin{enumerate}
+ \item Every ordered difference of two distinct elements of \(A\) is nonzero and unique modulo \(R\).
+ \item For every residue \(r\notin A\), there is a clock \(c<r\) with \(c\in C\) and \(r-c\notin A-A\pmod R\).
+\end{enumerate}
+Here is a self-contained proof. Any sum of exactly two or three elements of \(A\) is below \(R\), and its multiset of summands is recovered from the base-four digits and the fixed number of summands (which determines the number of zero summands). Hence equality modulo \(R\) of such sums determines the multiset. If \(a-b=c-d\pmod R\) for nonzero differences, \(a+d=b+c\) forces \(a=c,b=d\). For inactive \(r=2,3\), use a clock with difference two: if \(a-b=2\pmod R\), then \(a+0+0=b+1+1\pmod R\) contradicts uniqueness. All other inactive \(r\) exceed four. If all three clock differences were in \(A-A\), write \(r=c_i+a_i-b_i\pmod R\) for distinct clocks \(c_i\), \(i=1,2,3\). Since \(r\notin A\), \(b_i\) differs from both \(c_i,a_i\). Comparing the first two representations gives \(c_1+a_1+b_2=c_2+a_2+b_1\pmod R\), forcing \(a_2=c_1,a_1=c_2,b_1=b_2=b\) by multiset uniqueness. The third comparison now gives \(c_1+c_2+b_3=c_3+a_3+b\pmod R\), forcing \(b_3=c_3\), a contradiction.
+
+For each inactive residue choose a safe earlier clock and include its forcing vector \((r-c,0)\) in \(D\). These force the inactive slot in every cell and every row. A computational NOR gate at residue \(d\in A\setminus C\) has a finite list of source inputs, each from a slot \(u\in A\) at row lag \(\tau\in\{0,1\}\) and horizontal-cell lag \(\ell\ge0\), interpreted as bit at \((i-\ell,t-\tau,u)\). Require \(u\ne d\) and \(\ell R+d-u>0\) (in particular a zero cell lag requires earlier source slot). For each wire insert the vector
+\begin{equation}\label{wire}
+ (\ell R+d-u,\ \tau).
+\end{equation}
+This is an allowed nonnegative vector with strictly positive first coordinate. The gate list may use multiple lags from one source type; the wire set consists of their distinct vectors. If needed, insert a constant-zero source to make every NOR list nonempty. No wire targets a clock.
+
+\begin{lemma}\label{embed}
+With the ordinary quadrant recurrence \eqref{nor}, every clock equals one, every inactive slot equals zero, and each computational slot equals the NOR of precisely its prescribed inputs, assigning zero to every predecessor with either cell index or row index negative.
+\end{lemma}
+\begin{proof}
+Induct on the first heap coordinate \(x\), simultaneously for every \(t\ge0\). Every move reduces \(x\) strictly. At an inactive slot a forcing vector takes it to an earlier clock in the very same cell and row, by hypothesis 2; this predecessor equals one, so the inactive slot is zero. At an active slot a forcing predecessor is either absent or inactive, by the safe-difference condition. A wire \eqref{wire} can link two active residues \(e,e'\) only when \(e-e'\equiv d-u\pmod R\), whence by hypothesis 1 exactly \(e=d,e'=u\). The actual predecessor coordinates are \(((i-\ell)R+u,t-\tau)\), legal precisely when \(i-\ell\ge0\), \(t-\tau\ge0\), since \(0\le u<R\). Thus no wire can reach an active predecessor from any other active target, and all other predecessors are zero. No wire targets a clock; the induction gives clock values one and the exact intended NOR inputs at all gates. This proves the result for every row including \(t=0\) and every column including \(i=0\).
+\end{proof}
+This argument does not require a cyclic counter in an extra coordinate or a change to a modular ruleset. The residues serve only to \emph{verify} the effects of a single invariant set of ordinary moves.
+
+As usual, a fixed Boolean circuit on finitely many inputs can be built from NOR; NOT is a one-input NOR and OR is NOR followed by NOT. Use the clocks as constants one and their complements as constants zero. Buffer a delayed state input through two distinct one-input NOR gates if needed to remove self-type wires. Choose distinct gate types and put the zero-lag gates in topological order in the cell. Delayed inputs from an output slot later in the current cell are allowed whenever \(\ell\ge1\), so the horizontal component of their wire is still strictly positive. Copy designated output bits into their own final gate slots. Thus fixed-width Boolean state bits and arbitrary fixed local transition functions are supported. Gate and clock numbers, \(R\), forcing taps and wires are finite constants for a fixed circuit.
+
+\section{Embedding a full-line cellular automaton with no external seed}
+Let \(f:\Sigma^3\to\Sigma\) be any fixed radius-one cellular automaton on the integer tape. Assume a blank symbol \(B\) satisfies \(f(B,B,B)=B\), and encode \(\Sigma\) injectively by a fixed number of bits with \(B\) represented by all zeros. We first use the initial configuration with an arbitrary fixed seed at tape site \(j=0\) and blanks elsewhere. The output state at site \(j\), time \(t\), is to be encoded in the horizontal cell
+\begin{equation}\label{shear}
+ i=j+2t,\qquad x=iR+d,\qquad y=t.
+\end{equation}
+For \(t\ge1\), state inputs from original previous-row sites \(j-1,j,j+1\) have horizontal cell indices \(i-3,i-2,i-1\), respectively, and row \(t-1\). All of these are strictly earlier in horizontal cell coordinate, so the wire vectors \eqref{wire} for these state inputs, with \(\ell=3,2,1\), have positive horizontal component and vertical component one. In particular the shear converts \emph{all} required previous-row local directions into allowed moves, even when a gate reads the previous occurrence of a later output slot.
+
+The boundary indicators are also ordinary gates. With \(C\) the clock at residue zero, define
+\[
+ J(t,i)=\operatorname{NOR}(C(t-1,i)),\qquad I(t,i)=\operatorname{NOR}(C(t,i-1)).
+\]
+For \(J\), use an earlier clock in the same horizontal cell at row lag one, so its horizontal difference is the positive target residue minus zero. For \(I\), use row lag zero and horizontal lag one. Lemma \ref{embed} gives \(J=1\) exactly on row \(t=0\), and \(I=1\) exactly in cell-column \(i=0\), including their intersection. The state-output circuit is a fixed Boolean selector: if \(J=1\), output the seed state when \(I=1\) and \(B\) otherwise; if \(J=0\), apply \(f\) to the three buffered earlier-row states. All flags and gates have the required allowed wire directions (same-cell gates topologically ordered).
+
+We verify that these values equal the full-line CA in the claimed region \(i\ge0\), i.e.\ \(j\ge-2t\). At \(t=0\) this follows from the selectors; the initial CA sites \(j<0\), outside the game encoding, are blank. Suppose it holds for time \(t-1\). At time \(t\ge1\), a previous-row tape neighbor is either encoded and read exactly, or its sheared cell coordinate is negative and the game's predecessor is absent, hence its encoded bits are all zero. The latter neighbor has original coordinate strictly less than \(-2(t-1)\). Since a radius-one quiescent CA starting from a single seed has all nonblank sites within \([-(t-1),t-1]\) at time \(t-1\) by induction on the light cone, the absent neighbor is genuinely blank. Even when \(t=1\) this says a missing initial negative site is blank. All three inputs therefore agree with the full-line CA, proving the next row. This verifies both boundaries without any artificial initialization outside the quadrant. The fixed rule set is a subset of \(\mathbb N_{>0}\times\{0,1\}\) for all gates and forcing taps.
+
+The same proof applies to an initial finite word supported in \(j\ge0\): the leftmost possible nonblank position at time \(s\) is at least \(-s\), so omitted sites with \(j<-2s\) are blank. In this case replace the row-zero seed selector by any finite word initializer. We give an explicit scalable input initializer below when needed.
+
+\section{An EXP-complete fixed game}
+Fix an \(\EXP\)-complete binary language \(L\) and a deterministic decider \(M\) with running time at most \(2^{p(m)}\) on words of length \(m\), where \(p\) is a fixed polynomial. Construct a \emph{single fixed} deterministic one-tape machine \(U\), started with one head/left-boundary seed at tape site zero and blanks elsewhere on the nonnegative line. It enumerates all finite binary words in increasing length and then ordinary increasing binary numerical order within each length. For each word it runs \(M\) and stores its answer permanently on a dedicated output track at the next tape site, starting at site one for the empty word. Thus the output location for a word \(x\) of length \(m\) is exactly
+\begin{equation}\label{site}
+ j_x=2^m+\operatorname{val}_{\mathrm{usual}}(x).
+\end{equation}
+Indeed there are \(2^m-1\) shorter words and \(\operatorname{val}_{\mathrm{usual}}(x)\) preceding words of the same length. The output bit is one for acceptance and zero for rejection; initially all output bits are zero.
+
+For detail, \(U\) uses finitely many tape tracks per site for the input-enumeration counter, the simulated work tape(s) of \(M\), auxiliary head/scan markers, and the permanent output bits with a separate next-output marker. A fixed finite control can generate the next word by an ordinary binary increment with a length marker, starting at the empty word. It simulates \(M\) on that word, stores its accept/reject bit, and scans from the left boundary to the next-output marker, writes this one output bit and advances the marker one site to the right; it returns to the work region and clears/reinitializes work tracks for the next simulation. Head movement and work cleanup never modify already-written output bits. Multitape deciders can be simulated on compound-symbol tracks by a single head with polynomial time overhead, retaining these permanent output fields at their actual physical sites. Equivalently choose a single-tape \(M\) from the start. The farthest work site for a length-\(m\) simulation is bounded by its exponential time, input enumeration uses polynomial space, and output marker through length \(m\) is at most \(2^{m+1}\). Scans, cleanup and setup therefore cost at most a polynomial in these bounds per word. There are fewer than \(2^{m+1}\) words through length \(m\), so one fixed polynomial \(Q(m)\) can be chosen such that all their outputs have been written by
+\[
+ T(m)=2^{Q(m)}.
+\]
+Choose \(Q\) to dominate all constant startup and small-length overheads as well. This is only a conservative time bound, not an exact runtime formula. It is sufficient because every written output is permanent. No knowledge of the individual answers is needed to compute \(T(m)\). Later work can traverse those positions but cannot alter their output bits.
+
+A deterministic one-tape machine on the positive tape with a left marker is simulated by a fixed radius-one CA: each symbol contains tape-track contents and either a head state or no head. On a legal one-head configuration the old center head writes its new symbol and stays or departs, and an adjacent source head's old state and symbol determine its moving head message to the neighbor. An ordinary no-head site keeps its old tape symbol (even if it receives a head) unless it is the old head site; conflicting-head configurations can be assigned arbitrary local updates. Choose the machine with a left-boundary marker at site zero, and a permitted initial control state there, never crossing into negative sites. The seed at site zero includes this one head and marker; every other site blank/no head. The blank symbol is quiescent. Include the permanent output bit as one designated bit of the CA state code, with all-zero code for blank. Since actual machine operations never change earlier output bits, the state code at site \(j_x\) and every time at least \(T(m)\) has designated bit exactly \([x\in L]\). This is an \emph{ordinary} single-tape simulation on one infinite blank tape, not a family indexed by \(x\).
+
+Apply the embedding of Section 3 to this one fixed CA with its single seed. Let \(d_*\) be the designated output-bit slot. Then the reduction maps \(x\) to the binary pair
+\[
+ (\,R(j_x+2T(m))+d_*,\ T(m)\,).
+\]
+The constants \(D,R,d_*\) do not depend on \(x\). Both coordinates have polynomial bit length and are computable in polynomial time in \(m\) by fixed integer arithmetic. By the simulation, the position is losing if and only if \(x\in L\). This gives \(\EXP\)-hardness of a single fixed ordinary game using only nonnegative difference vectors.
+
+For membership in \(\EXP\), every predecessor of a position \((x,y)\) lies inside the finite rectangle \([0,x]\times[0,y]\), because all moves are nonnegative. Evaluate that rectangle by \eqref{nor} in increasing first coordinate (every move strictly decreases it); the given \(D\) is fixed. The rectangle has \((x+1)(y+1)\) positions, exponential in the total bit length of \(x,y\). Even using sequential scans of stored entries and ordinary binary arithmetic only raises its polynomial time overhead, preserving exponential time. Thus the game language is \(\EXP\)-complete. Since \(\mathsf P\) is strictly contained in \(\EXP\) by the deterministic time-hierarchy theorem, it has no polynomial-time decision algorithm. This proves Theorem \ref{hard} and contradicts Conjecture 1 in the precise source model, without relying on an assumption such as \(\mathsf P\ne\mathsf{NP}\).
+
+This fixed losing set is also nonsemilinear (a fixed semilinear set has a polynomial-time membership test using its fixed Presburger or integer linear description, as noted by \cite{gv}), but earlier planar nonsemilinearity has its own established priority \cite{nhlocal}.
+
+\section{An arbitrary programmed seed and one-move equivalence}
+Let \(V\) be a fixed universal deterministic one-tape machine with its left boundary at zero. It starts with a finite binary input \(z\) of length \(m\ge1\) encoding a machine/input pair, at sites \(1,\ldots,m\), a head at site one, blank afterward, and halts if and only if that encoded computation halts. Such a fixed universal interpreter is standard; malformed codes may be rejected, and a nonempty self-delimited encoding of any valid pair suffices. Make its halt configuration absorbing, and include a special designated bit in the CA state which is one at a halted-head site and zero otherwise; blank is all zero. Its radius-one CA uses the local one-head simulation just described. To initialize these input digits without externally chosen boundary data, retain the same mask and geometric embedding, with the following variable first-row circuit signals.
+
+At every row, the impulse \(I(t,i)=\operatorname{NOR}(C(t,i-1))\) is one precisely when \(i=0\). The comparison \(i\le m\) is \(\operatorname{NOR}(C(t,i-m-1))\), and \(i=1\) is a delayed copy of \(I(t,i-1)\). A constant-zero gate \(Z\) is the NOR of the same-cell clock. Add one gate
+\[
+ H(t,i)=\operatorname{NOR}\big(Z(t,i), I(t,i-j): 1\le j\le m,\ z_j=1\big).
+\]
+All its input wires from the impulse type have row lag zero and positive horizontal lag \(j\), with a distinct lag for each one digit; the extra \(Z\) input keeps the list nonempty. As in Lemma \ref{embed}, even multiple wires from the same ordered pair cause only the prescribed NOR of their different lagged inputs. The complement of \(H\) is one precisely at the desired input-digit sites. The fixed Boolean initial-state function, selected by row-zero \(J\), now outputs the left marker at \(i=0\), the input digit for \(1\le i\le m\) with the initial head at \(i=1\), and blank beyond. The rest of the circuit is unchanged: later rows read the local update using horizontal lags \(3,2,1\). The number of gate \emph{types} and \(R\) are fixed independent of \(z\), although this particular initializer has a variable list of taps and a variable \(m+1\) comparison lag. The inputs to the ordinary game remain just a finite list of nonnegative moves; the ordinary wall recurrence still starts at all absent options zero. Section 3's leftmost-light-cone proof applies to this finite initial word, so the machine's halting flag is encoded at its designated gate slot \(d_H\) exactly, for all positions in the game encoding. All unencoded left-of-cone states are blank/no halt.
+
+Add one further active gate type \(Y\) at residue \(d_Y>d_H\), with one input from an earlier constant-zero gate \(Z\) in its same cell, so that \(Y\) is constantly one. It is not used as a source by any other gate or as a forcing clock. Make it part of the active mask from the start, retaining distinct ordered differences. Write \(D_z\) for the finite ruleset of the complete construction with this extra gate. Now define
+\[
+ D'_z=D_z\cup\{v\},\qquad v=(d_Y-d_H,0).
+\]
+This is a single fixed vector independent of \(z\), with positive first coordinate. It is not already in \(D_z\): its residue is the unique ordered difference from \(Y\) to the halt-output slot; no such wire existed, and forcing residues avoid active differences. By the exact wire lemma, the newly added vector can connect active slots only from target \(Y\) to predecessor \(d_H\) in that same cell and row. Its effects on inactive slots cannot change their forced zero values, and clocks remain unaffected. Every original gate other than \(Y\) still receives exactly its original prescribed inputs; none reads \(Y\), so their entire values coincide under the two rulesets by the same induction, not merely on a selected ray. In the modified game \(Y=\operatorname{NOR}(Z,\text{halt bit})\) whereas in the original \(Y=1\). Therefore
+\[
+ P_{D_z}=P_{D'_z}\text{ on the full quadrant}
+ \quad\Longleftrightarrow\quad
+ V\text{ never halts on }z.
+\]
+If no halt occurs, every halt bit everywhere is zero and even the extra output gate is unchanged. If a halt occurs, choose its actual CA site and time: it is within the simulated region (indeed to the right of the simulated left boundary), and at the corresponding position gate \(Y\) differs. The two rulesets are computable from \(z\), both finite subsets of \(\mathbb N_{>0}\times\{0,1\}\).
+
+This is a computable many-one reduction from the complement of the halting problem, a co-recursively-enumerable complete language. Conversely a witness to inequivalence is a finite position; enumerate all quadrant positions and compute outcomes for both games through their finite rectangles, stopping at the first mismatch. Thus inequivalence is recursively enumerable, and equivalence is co-recursively-enumerable complete. The fixed-one-added-move subclass has the same lower and upper bounds. This proves Theorem \ref{equiv}. No assertion is made here about exact equality of full Sprague--Grundy values under the two games: the proof concerns their complete losing and winning sets.
+
+\section{A single fixed game with an undecidable ray-existence query}
+For Theorem \ref{ray}, return to a fixed single-seed machine, but instead of the total exp-time decider use a universal dovetailer. It enumerates all finite binary words in the same length/lexicographic order and simulates the fixed universal interpreter on them by dovetailing: at stage \(s\) perform \(s\) simulation steps (or advance saved configurations for one step) for each of the first \(s\) words. Finite lists of configurations are representable by a fixed one-tape machine, with standard computable simulation and no time bound needed. Whenever an input \(z\) is observed to halt, write a permanent one in the output-track site \(j_z=2^{|z|}+\operatorname{val}(z)\). Other sites never acquire ones; a duplicate report of the same halting input merely writes one again. The site address can be computed by the current simulated word, and accessed by scanning from the left delimiter using an auxiliary counter on a separate work track. All operations are computable, preserve previous output bits, and can be implemented by a fixed finite-alphabet single head on the nonnegative line starting from one seed. In each finite stage only finitely many sites are visited. Empty/malformed interpreter codes can have any fixed decidable convention; valid encodings of arbitrary machine/input pairs provide a many-one reduction from halting.
+
+The designated output bit at \(j_z\) becomes one at some finite time if and only if that encoded computation halts. Apply the fixed single-seed CA embedding to this dovetailer as above. The coordinate map \((j,t)\mapsto(R(j+2t)+d_*,t)\) is exact for every \(t\), so existence of a losing position on the indicated ray is equivalent to halting of the binary code associated to \(j\). Every \(j\ge1\) is the address of exactly one finite binary word, by removing the leading one from its binary expansion. Ray-existence is recursively enumerable by enumerating \(t=0,1,\ldots\) and computing each finite position, hence recursively-enumerable complete. This proves Theorem \ref{ray}, and supplies an additional precise computational-universality interpretation for planar games without negative differences.
+
+\section*{Verification and limitations}
+The mask existence and induction are explicit, independent of any finite search. A supplementary exact small-mask checker illustrates the two coordinates, seed at the origin, boundary behavior, CA simulation, programmable pulse initialization and extra-wire isolation. Such finite regression does not substitute for the unbounded Turing-machine simulations or the complexity and computability proofs. All moves in the construction have positive first coordinate and second coordinate zero or one, so ordinary normal-play legal moves are coordinatewise monotone and every play terminates. The complexity of a particular finite starting position is always decidable; the undecidability statements concern outcome equivalence or an existential unbounded time ray. We do not claim a minimal move set for any of these results, or solve the separate three-move regularity or cone-game complexity conjectures. External peer review remains outstanding.
+
+\begin{thebibliography}{10}
+\bibitem{gv} V. Gurvich and M. Vyalyi, \emph{On Computational Hardness of Multidimensional Subtraction Games}, Algorithms 14 (2021), 71. \url{https://doi.org/10.3390/a14030071}. Section 8, Conjectures 1--2.
+\bibitem{lsy} U. Larsson, I. Saha and M. Yokoo, \emph{Subtraction games in more than one dimension}, Theoretical Computer Science 1016 (2024), 114775. \url{https://doi.org/10.1016/j.tcs.2024.114775}, arXiv:2307.12458v4.
+\bibitem{ls} U. Larsson and I. Saha, \emph{A brief conversation about subtraction games}, Games of No Chance 6, survey. \url{https://library.slmath.org/books/Book71/files/GONC6-02.pdf}.
+\bibitem{nhlocal} NHLOCAL, \emph{Larsson--Saha--Yokoo's periodicity and Gurvich--Vyalyi's semilinearity conjectures}, public proof submitted 27 November 2026, recorded audit curated by Cinna Davis: \url{https://itsdavis.com/solved-conjectures/results/planar-subtraction-games/audit/}. Prior semilinearity and ray nonperiodicity result; the audit explicitly distinguishes Conjecture 1 and the Turing-completeness question.
+\bibitem{pv} A. Parfenov and M. Vyalyi, \emph{On the Complexity of Recurrence Evaluation}, arXiv:2606.01175v1, 31 May 2026. \url{https://arxiv.org/abs/2606.01175}.
+\bibitem{lw} U. Larsson and J. W\"astlund, \emph{From heaps of matches to the limits of computability}, Electronic Journal of Combinatorics 20(3) (2013), P41. Broader mixed-sign invariant games.
+\bibitem{fink} A. Fink, \emph{Lattice games without rational strategies}, Journal of Combinatorial Theory, Series A 119 (2012), 450--459.
+\bibitem{circ} A. Ananthanarayanan, \emph{Subtraction games simulate circular tapes}, December 2026, primary proof repository, commit f6ccb565789bf52daa20c95d0e1df3ba408f2995. \url{https://github.com/AniruthAnanth/subtraction-machines}.
+\bibitem{ours} B. Stone, \emph{The complexity of ordinary one-heap subtraction games: fixed-cardinality PSPACE- and EXP-completeness}, companion manuscript, December 2026.
+\end{thebibliography}
+\end{document}
+

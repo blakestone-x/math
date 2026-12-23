@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\wsat}{\operatorname{wsat}}
+\newcommand{\rhosat}{\operatorname{\rho\text{-}sat}}
+\title{Polymatroidal weak-saturation gaps in every sparseness: a general distinguished-face transfer}
+\author{Research manuscript for Blake Stone's review}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A gap between weak saturation and the strongest normalized polymatroidal lower bound in sparseness one can be lifted to a gap of the same relative size in every positive sparseness, with an exact asymptotic formula for weak saturation. Applying the transfer to the seven-edge three-uniform counterexample to Terekhov's Conjecture 9.5 gives, for every $s\ge2$, a fixed $(s+2)$-uniform hypergraph of sparseness $s$ with weak saturation $7\binom{n}{s-1}+O(n^{s-2})$ and polymatroidal lower bound at most $(13/2)\binom{n}{s-1}+O(n^{s-2})$. The asymptotic discrepancy thus occurs at arbitrarily high polynomial orders of growth, not merely when the weak saturation numbers are bounded. The main lower bound uses activation of faces rather than vertices, distinguishing shared and private initial edges.
+\end{abstract}
+
+\section{General transfer}
+Throughout, weak saturation is in the complete uniform host. A hypergraph has sparseness $s$ when $s$ is the smallest size of a vertex subset contained in exactly one edge. We use Terekhov's normalized polymatroid bound $\rhosat(n,H)$ \cite{terekhov}: a weakly $H$-saturated $1$-polymatroid has a nondecreasing submodular rank function $\rho$ on the host edge set, with $\rho(\varnothing)=0$ and $\rho(A)\le |A|$, and satisfies $\rho(F-e)=\rho(F)$ for every copy $F$ of $H$ and $e\in E(F)$. Then $\rhosat$ is the maximum possible full rank.
+\begin{theorem}
+\label{thm:transfer}
+Let $k\ge2$, and let $H$ be a finite $k$-uniform hypergraph of sparseness one, with at least two edges. Suppose
+\[
+ \wsat(m,H)=a
+\]
+for every sufficiently large $m$, and $\rhosat(m,H)\le b$ for every sufficiently large $m$. For each integer $p\ge1$ there is a finite $(p+k)$-uniform hypergraph $J$ of sparseness $p+1$ such that
+\begin{align}
+ \wsat(n,J)&=a\binom np+O_J(n^{p-1}),\\
+ \rhosat(n,J)&\le b\binom np+O_J(n^{p-1}).
+\end{align}
+The hypothesis on $\wsat$ holds for every fixed $H$ of sparseness one by Terekhov's Proposition 2.9 (applied to the singleton family). In particular, any persistent relative polymatroidal gap in sparseness one transfers to each of the higher sparsenesses.
+\end{theorem}
+\begin{proof}
+Put $r=p+k$ and $R=\binom rp$. Let $W$ be a set of $N$ vertices, with a distinguished $p$-set $U$ and a fixed copy of $H$ in $W\setminus U$. Take $N$ sufficiently large that
+\[
+ N-p-1-aR\ge |V(H)|,\qquad
+ \binom{N-p-1}{k}\ge2.
+\]
+Define the $r$-uniform pattern
+\[
+ E(J)=\{e\in\binom Wr: U\nsubseteq e\}
+ \ \cup\ \{U\cup e:e\in E(H)\}.
+\]
+Call $U$ the special face and every other $p$-set of $W$ ordinary. The link at the special face is a copy of $H$, with possible extra isolated vertices. Each ordinary face $v$ has degree at least $\binom{N-p-1}{k}$, by choosing $u\in U\setminus v$ and taking all extensions avoiding $u$. The special face has degree at least two as well. Thus every face of size at most $p$ has degree at least two; choosing a degree-one vertex of $H$ and adjoining it to $U$ gives a face of size $p+1$ of degree one. Hence $s(J)=p+1$.
+
+\paragraph{Two elementary closure facts.}
+Call an edge family $H$-closed if no missing edge can be added by completing a copy of $H$. The least closed family containing a seed is its bootstrap closure. On an arbitrary finite host containing a complete $k$-graph on at least $|V(H)|$ vertices, this closure is complete: for an edge with at least one outside vertex, choose one outside vertex as the image of a degree-one vertex of $H$, map its unique incident edge to the edge being added, and map all other vertices of the copy into unused core vertices. Every other edge of the copy has strictly fewer outside vertices than the new edge, giving induction on outside count. This proof also works when outside vertices occur in several positions of the added edge.
+
+Consequently the closure of any seed of size less than $a$, on \emph{any} finite host, contains no complete $k$-graph on $|V(H)|$ vertices. Indeed, if it did, we could enlarge the host by isolated vertices to an arbitrarily large host, perform the same first additions, and then use the complete-core argument to fill the enlarged host, contradicting the eventual value $a$. No quantitative convergence or characterization of smaller-host weak saturation is needed.
+
+\paragraph{Upper bound for weak saturation.}
+Fix a complete core $C$ of constant size, at least $N$ and sufficiently large for both assumptions of the theorem. Include initially every $r$-edge with at most $p-1$ vertices outside $C$. This costs $O_J(n^{p-1})$ edges. For each $p$-set $v$ outside $C$, include the $a$ edges obtained by adjoining $v$ to a weakly $H$-saturated seed on $C$. For each such $v$, perform the $H$-bootstrap process on its link restricted to $C$. Each addition is legal for $J$: identify the special face with $v$, embed the witnessing copy of $H$ in $C$, and place the spare ordinary labels within $C$. All edges of the $J$ copy not containing $v$ have at most $p-1$ outside vertices and are already present.
+
+At the end, every edge with at most $p$ outside vertices is present. As $J$ has a unique-incidence $(p+1)$-face, every missing edge with at least $p+1$ outside vertices can be adjoined inductively by mapping that distinguished $(p+1)$-face to outside vertices of the missing edge and all unused pattern labels to core vertices. Every other edge in the copy misses at least one of those $p+1$ outside vertices, so has strictly fewer outside vertices. This proves the claimed upper bound.
+
+\paragraph{Lower bound: activation of faces.}
+Fix a minimum weakly $J$-saturated seed $F$ and a completing sequence, choosing one witnessing labeled copy of $J$ for each newly adjoined edge. Each $p$-face of the host is initially inactive. At a step, activate all currently inactive faces that occur as \emph{ordinary} faces of the witnessing copy (the special face is not activated by that occurrence). Faces remain active thereafter. Ignore steps with no newly activated faces; the nonempty sets $A$ of newly activated faces form disjoint activation groups. For a particular group $A$, write $T$ for all faces activated by its step, including $A$. Let a seed edge be eligible for this group if all its $p$-faces lie in $T$ and at least one lies in $A$. Eligibility is disjoint for distinct groups: an eligible edge has a uniquely specified group containing its latest activated $p$-face, and cannot have any never-activated face.
+
+We prove that for every group $A$, the eligible seed edges have cardinality at least $a|A|$. Fix $v\in A$. Earlier in the sequence, any addition of an edge containing $v$ must have used $v$ as its witnessing copy's special face. Otherwise $v$ would already be activated. In that earlier copy, every other $p$-face was activated by that earlier step. In particular every edge of that copy containing $v$ has all other $p$-faces activated earlier than the current group. This applies to the new edge and to every prerequisite edge of the special-face link.
+
+Call an eligible seed edge private for $v$ if its only $p$-face in $A$ is $v$. Consider the family of $k$-sets obtained by deleting $v$ from these private seed edges; regard this as an ordinary $k$-uniform seed on the vertex set of the host with $v$ removed. Every previously adjoined edge containing $v$, after deletion of $v$, lies in its $H$-bootstrap closure. To see this, induct over those earlier additions. Each earlier witness uses $v$ as special face, whose link is $H$ with possible extra isolated labels, so each prerequisite edge in that link either is a seed edge private for $v$ (by the preceding paragraph) or is an earlier addition containing $v$. This proves the closure assertion even when the earlier steps have activated additional faces unrelated to $v$.
+
+Now consider the current witnessing copy of $J$, and let $U'$ be its special face. As $v$ is ordinary, choose $u\in U'\setminus v$. In the copy, among its $N-p-1$ labels outside $v\cup\{u\}$, every $k$-set extends $v$ to an edge of $J$: the resulting edge avoids $u$ and therefore cannot contain $U'$. All $p$-faces of these edges are ordinary faces in this copy and lie in $T$. Except possibly for the current triggering edge, each such edge is already present immediately before the step.
+
+Call one of these already-present edges shared if it contains another face of $A$ besides $v$. Every shared edge is necessarily initial. If it had been adjoined at an earlier step, its witnessing copy would contain both of these then-inactive $p$-faces, and at most one of them could be special. At least one would have been activated earlier, a contradiction. Thus every shared edge is an eligible seed edge.
+
+There are two cases.
+\begin{itemize}
+\item If the number of shared edges is at least $aR$, charge $1/R$ to each of $aR$ of them, for a total charge $a$ associated with $v$.
+\item If there are fewer than $aR$ shared edges, remove one extension label from every shared edge, and remove one extension label from the triggering edge if it belongs to the displayed complete link. At most $aR$ labels are removed. At least $|V(H)|$ extension labels remain. Every $k$-set on them extends $v$ to an already-present edge having no other $p$-face in $A$. If that edge is initial, it is private for $v$; otherwise, the earlier-addition argument shows that it is in the closure of the private seed. We have therefore found a complete $k$-graph on at least $|V(H)|$ vertices in this $H$-closure. By the elementary closure fact, there must be at least $a$ private seed edges for $v$. Charge one unit to each of $a$ of them.
+\end{itemize}
+Private edges are charged by at most the unique face of $A$ they contain, whereas shared edges are charged only in the first case, at rate at most $1/R$ for each of their at most $R$ faces. A private edge cannot be shared for another face of the group. Thus no edge is charged more than one unit and every $v\in A$ generates charge $a$, as required.
+
+It remains to bound the count $M$ of faces never activated. Every $r$-edge containing two of these faces must belong to the seed: any witnessing copy for an earlier addition would activate at least one of them. For each $(p-1)$-set $L$, let $d_L$ count never-activated $p$-faces containing $L$. Distinct faces counted by $\binom{d_L}{2}$ share exactly $L$, and their union has size $p+1$. Hence each such unordered pair belongs to exactly $\binom{n-p-1}{k-1}$ host edges, all initial. Each initial edge is counted by at most $\binom R2$ pairs, so
+\[
+ \binom{n-p-1}{k-1}\sum_{|L|=p-1}\binom{d_L}{2}
+ \le \binom R2 |F|.
+\]
+For $p=1$ the index $L=\varnothing$ is allowed and the same identity applies. As $\sum_Ld_L=pM$, Cauchy--Schwarz gives
+\[
+ \sum_L\binom{d_L}{2}
+ \ge \frac12\left(\frac{p^2M^2}{\binom n{p-1}}-pM\right).
+\]
+The already established upper bound is $|F|=O_J(n^p)$. For all sufficiently large $n$, the two inequalities imply
+\[
+ M^2=O_J(n^{p-1}M+n^{2p-k}).
+\]
+For example, either the first term on the right is at least half of the upper bound for $M^2$, giving $M=O_J(n^{p-1})$, or the second is, giving $M=O_J(n^{p-k/2})$. Since $k\ge2$, in both cases $M=O_J(n^{p-1})$. Summing the disjoint eligibility charges over every activation group yields
+\[
+ |F|\ge a\left(\binom np-M\right)
+       \ge a\binom np-O_J(n^{p-1}).
+\]
+
+\paragraph{Upper bound for the polymatroidal rank.}
+Fix any weakly $J$-saturated normalized polymatroid rank $\rho$ on the complete $r$-uniform host. Use a constant complete-core vertex set $C$ of the size chosen above. Let $B_0$ consist of all edges with at most $p-1$ vertices outside $C$; its rank is at most its cardinality $O_J(n^{p-1})$. In any order, enlarge $B_0$ by adding, for each outside $p$-face $v$, every edge $v\cup e$ with $e\in\binom Ck$. Denote by $B$ the base immediately preceding such a step. On the complete $k$-uniform graph on $C$, define the contraction marginal
+\[
+ \rho_v(D)=\rho(B\cup\{v\cup e:e\in D\})-\rho(B)
+ \qquad(D\subseteq\binom Ck).
+\]
+This is a normalized $1$-polymatroid: monotonicity and submodularity follow from those of $\rho$, and its marginal increment at each edge is at most the singleton rank of $\rho$, hence at most one.
+
+It is weakly $H$-saturated. Indeed, every copy of $H$ on $C$ extends to the link of a copy of $J$ with special face $v$, using enough additional ordinary labels in $C$. Every edge of that copy not containing $v$ already belongs to $B_0\subseteq B$. The weak $J$-saturation rank equality for deleting any special-link edge remains valid after adjoining $B$: the marginal rank of that edge is zero at the smaller prerequisite set, and by submodularity and monotonicity remains zero on the larger set. This is exactly the required rank equality for $\rho_v$. By the hypothesis, the full rank of $\rho_v$ is at most $b$.
+
+Summing each marginal bound over the $\binom{n-|C|}{p}$ outside $p$-faces gives rank at most $b\binom np+O_J(n^{p-1})$ for the edge family with at most $p$ outside vertices. The unique-incidence $(p+1)$-face argument above weakly $J$-saturates the complete host starting from this family. Every such legal addition preserves rank, so the full host has the same bounded rank. Maximizing over $\rho$ proves the final claimed inequality and completes the proof.
+\end{proof}
+
+\section{Application to the persistent gap}
+The preceding companion manuscript \cite{base} proves, by analytical closure arguments and an exact rational certificate checked independently, that the fixed three-uniform hypergraph
+\[
+ H=\{013,015,023,025,035,123,124\}
+\]
+has $s(H)=1$, $\wsat(m,H)=7$ and $\rhosat(m,H)\le13/2$ for all $m\ge6$. Applying Theorem~\ref{thm:transfer} with $k=3$ and $p=s-1$ proves:
+\begin{theorem}
+For every integer $s\ge2$, some fixed $(s+2)$-uniform hypergraph $J_s$ of sparseness $s$ satisfies
+\[
+ \wsat(n,J_s)=7\binom n{s-1}+O_{J_s}(n^{s-2}),
+ \qquad
+ \rhosat(n,J_s)\le\frac{13}{2}\binom n{s-1}
+                   +O_{J_s}(n^{s-2}).
+\]
+In particular,
+\[
+ \liminf_{n\to\infty}
+ \frac{\wsat(n,J_s)}{\rhosat(n,J_s)}
+ \ge\frac{14}{13}>1.
+\]
+\end{theorem}
+The ratio statement follows because the denominator is positive for all large hosts and the leading scale tends to infinity; positivity also follows from Terekhov's general rank-order bound. Thus the asymptotic equality conjectured in \cite[Conjecture 9.5]{terekhov} fails in every sparseness, including the unbounded weak-saturation regimes. The scope is the specified uniformity $r=s+2$ in each regime, not all uniformities at every sparseness.
+
+\section{Literature and verification scope}
+Terekhov's Conjecture 9.5 is explicitly quantified for all $r,s\ge1$. The distinguished-face construction is related to his Proposition 8.4 link-family method and earlier complete-core upper constructions. The activation idea is related to the graph activation partition of Ascoli--He \cite[Section 3]{ascolihe}. Here the distinction between the special face and all ordinary faces, the private/shared charge, and the nonactivated-face estimate establish an exact lower coefficient and permit simultaneous transfer of the polymatroidal upper bound. The base finite rank certificate is reproduced and independently verified in the companion source \cite{base}; this transfer uses no additional computation. Targeted search on December 23, 2026 found no matching general transfer theorem; priority remains provisional. This manuscript does not assert any exact value of the lifted polymatroidal rank or maximal possible relative gap.
+
+\begin{thebibliography}{9}
+\bibitem{terekhov} N. Terekhov, Asymptotically optimal lower bounds on weak saturation numbers for hypergraphs, arXiv:2604.07104v2, July 6, 2026. \url{https://arxiv.org/abs/2604.07104}.
+\bibitem{ascolihe} R. Ascoli and X. He, Rational values of the weak saturation limit, arXiv:2501.15686v3, November 14, 2026. \url{https://arxiv.org/abs/2501.15686}.
+\bibitem{base} Blake Stone research program, A persistent asymptotic gap in the polymatroidal weak-saturation bound: a counterexample to Terekhov's Conjecture 9.5, companion manuscript, December 23, 2026, with exact certificate and independent internal audit.
+\end{thebibliography}
+\end{document}
