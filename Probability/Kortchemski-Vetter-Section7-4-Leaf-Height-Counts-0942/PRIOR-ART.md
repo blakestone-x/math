@@ -1,0 +1,15 @@
+# Prior-art assessment — 23 December 2026
+
+Exact source: Igor Kortchemski and Leonard Vetter, *Rare subtree patterns in size-conditioned Bienaymé trees: Poisson approximation and declumping*, [arXiv:2607.22291v1](https://arxiv.org/abs/2607.22291v1) (24 July 2026). Section 7.4, [printed pp.42–43](https://arxiv.org/pdf/2607.22291#page=42), explicitly proposes the marginal total-variation Poisson law for vertices of large exact leaf-height and the geometric compound Poisson exceedance law when the unary probability is positive. Without unary offspring it proposes both Poisson asymptotics. The authors state they do not pursue these refinements. The present theorem proves both proposals, with joint convergence and the larger-height cutoff.
+
+Direct source methods are credited rather than claimed anew: KV Lemma7.1/Remark7.2 root level asymptotics, Lemma7.3 and Cor3.7 microscopicity, Lemma5.1 boundary witness microscopicity, Lemmas7.4–7.5 pair bound for the boundary witnesses; Theorems1.1–1.4 and Section4 conditioned-walk Poisson/Chen–Stein approach, including sharp maxima. The additional marked-Poisson lemma verifies the same strategy with independent selection at the root and periodic lattice classes, and the new count transfer treats the actual unary components and raw protection nonclustering without unary offspring.
+
+Related primary sources:
+- Devroye–Goh–Zhao, *On the peel number and the leaf-height of Galton–Watson trees*, CPC32(1) (2023), 68–90: prior leading maximum leaf-height scale.
+- Heuberger et al., *The distribution of the maximum protection number in simply generated trees*, [CPC (2024)](https://doi.org/10.1017/S0963548324000099): prior extremal distribution results, not the two growing raw-count laws in §7.4.
+- Devroye–Janson, *Protected nodes and fringe subtrees in some random trees*, ECP19 (2014), 1–10: fixed-level proportions; Janson, *Asymptotic normality of fringe subtrees and additive functionals in conditioned Galton-Watson trees*, RSA48 (2016), 57–101: fixed-function asymptotic normality. Not the present rare growing levels.
+- Maciá–Stufler, [arXiv:2606.15339](https://arxiv.org/abs/2606.15339), *Uniform integrability of the distance to the nearest leaf in random trees*: uniform exponential tails and all moment convergence for root/typical-vertex statistics, not rare global count distributions.
+- Rakotoniaina–Ralaivaosaona [arXiv:2603.08076](https://arxiv.org/abs/2603.08076) proves CLT for fixed general subtree patterns, a separate problem.
+- Arratia–Goldstein–Gordon, Ann. Probab.17 (1989), 9–25: prior general Chen–Stein indicator approximation used here.
+
+Targeted conventional searches of primary author/source terms, growing protection-number counts and exact leaf-height compound-Poisson laws retrieved the original §7.4 proposal and adjacent fixed-level/extremal work, not a matching completed theorem. Site-domain archive queries did not identify a match. Fresh direct World Research State full-text access returned HTTP403 earlier; no claim of renewed exhaustive archive verification. Priority remains provisional.
