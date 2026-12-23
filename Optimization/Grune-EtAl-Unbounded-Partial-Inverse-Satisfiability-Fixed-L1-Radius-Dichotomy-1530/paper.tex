@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Del}{\Delta^{\mathrm P}_2}
+\newcommand{\Sig}{\Sigma^{\mathrm P}_2}
+\setlength{\emergencystretch}{3em}
+\title{The fixed-radius threshold for unbounded $\ell_1$ partial inverse satisfiability}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the unbounded partial inverse problem in Section 9 of Gr\"une, Henke, Johannes, Ley, Merkert, Orlin and Wulf, with nonnegative integral original costs and unrestricted signed modified costs. For the canonical literal-universe SAT follower and every fixed rational $\ell_1$ perturbation radius $t\ge0$, both optimistic and pessimistic decision problems are $\Del$-complete if $t\le1$, and $\Sig$-complete if $t>1$. The small-radius classification uses integrality of cost gaps and a coordinate characterization at the optimistic endpoint $t=1$; the large-radius construction combines replicated independent bad-witness blocks with an explicit high-distance code of the existential assignment. Hardness above one already holds for zero-one original costs, always satisfiable CNFs, no forbidden literals and nonnegative witnessing modified weights. The lower complexity class is not asserted to be unconditionally distinct from the higher one.
+\end{abstract}
+\section{Setting and result}
+Following \cite[Definitions 5, 15, 17 and Section 9]{source}, let $\mathcal S$ be the family of feasible subsets of a finite polynomial-size universe $E$, with membership decidable in polynomial time and original weight vector $d:E\to\mathbb Z_{\ge0}$. For a minimization problem let $d(S)=\sum_{e\in S}d_e$ and similarly define $w(S)$. A set is good if it lies in $\mathcal G=\{S\in\mathcal S:R\subseteq S,\ S\cap F=\varnothing\}$. The modified vector $w$ may be signed and has no coordinatewise bounds; the only restriction is $\|w-d\|_1\le t$. Optimistic success requires some optimum to be good, and pessimistic success requires a nonempty optimum set all of whose elements are good. Empty feasible families are no-instances. The radius will be a fixed rational constant, not an input in the hardness results.
+
+Our SAT follower is the source's literal-universe variant: the ground set contains both literals of each variable of a CNF, and every feasible set consists of exactly the true literals of one satisfying assignment. This is the LOP-complete problem of \cite[Theorem 13]{source}. The source proves bounded-coordinate hardness and membership; a companion \cite{companion} gives the unbounded norm hardness when the radius is supplied in the input, using distributed marker blocks. Here the radius itself is classified in the $\ell_1$ case.
+
+\begin{theorem}\label{thm:main}
+For every fixed rational $t\ge0$, both optimistic and pessimistic unbounded $\ell_1$ partial inverse satisfiability with radius $t$ are
+\[
+ \begin{cases}
+ \Del\text{-complete},&0\le t\le1,\\
+ \Sig\text{-complete},&t>1.
+ \end{cases}
+\]
+The first completeness statements use binary-encoded nonnegative integral original costs; the second hold even with costs in $\{0,1\}$. The reductions are polynomial-time many-one reductions, and use satisfiable CNFs and $F=\varnothing$. In the first range, one required literal suffices. The upper bounds for the first range hold for every LOP follower, not just SAT.
+\end{theorem}
+Here $\Del=\mathrm P^{\mathrm{NP}}$. The two completeness labels are exact classifications, not a proof that these complexity classes differ. The threshold is tied to the integral normalization of the original costs and to the signed, coordinate-unbounded perturbation convention.
+
+\section{Small radii: an exact characterization}
+Suppose $\mathcal S$ is nonempty, write $m=\min_{S\in\mathcal S}d(S)$ and $\mathcal O=\{S\in\mathcal S:d(S)=m\}$.
+For any feasible $S,T$ and any allowed perturbation $u=w-d$,
+\[
+ |u(T)-u(S)|\le\sum_{e\in S\triangle T}|u_e|\le t .
+\]
+Consequently if $S$ is optimal for $w$, comparison with an original optimum gives $d(S)\le m+t$.
+
+\begin{lemma}\label{lem:small}
+At $0\le t<1$, optimistic success is equivalent to $\mathcal G\cap\mathcal O\ne\varnothing$. At $0<t\le1$, pessimistic success is equivalent to the same condition. At $t=0$, pessimistic success is instead equivalent to $\mathcal O\subseteq\mathcal G$.
+
+At $t=1$, optimistic success is equivalent to either $\mathcal G\cap\mathcal O\ne\varnothing$, or the existence of $S\in\mathcal G$ with $d(S)=m+1$ and some coordinate $e\in E$ such that $\mathbf1_{\{e\in S\}}\ne\mathbf1_{\{e\in T\}}$ for every $T\in\mathcal O$.
+\end{lemma}
+\begin{proof}
+The optimistic assertion for $t<1$ follows from integral original costs and the gap bound; the reverse implication uses $w=d$.
+
+For positive radii, if a good original optimum $S$ exists, choose $\epsilon=t/(2\max(1,|E|))>0$ and set $u_e=-\epsilon$ on $S$ and $+\epsilon$ outside. The norm is at most $t$. Every distinct feasible $T$ costs strictly more than $S$ under $w$, since $d(T)\ge d(S)$ and $u(T)-u(S)=\epsilon|S\triangle T|>0$. Thus this $S$ becomes the unique optimum. Conversely if no original optimum is good and $0<t\le1$, any good $S$ has $d(S)\ge m+1$. For any $T\in\mathcal O$ we have $w(T)-w(S)\le m-d(S)+t\le0$. If $S$ is a modified optimum, so is this bad $T$, ruling out pessimistic success. At $t=0$ no cost modification is possible, which gives the separate assertion.
+
+For the optimistic endpoint $t=1$, suppose there is no good original optimum and $S$ is good and optimal under some $w$. Necessarily $d(S)=m+1$. Comparing with every $T\in\mathcal O$ yields
+\[
+ 1\le u(T)-u(S)\le \|u\|_1\le1 .
+\]
+For equality, every nonzero coordinate of $u$ must occur in $S\triangle T$ with the sign that favors $S$. Since this holds for every $T\in\mathcal O$ and $\|u\|_1=1$, choose any nonzero coordinate $e$; it differs between $S$ and every optimum. Conversely, given such $S,e$, change just that coordinate: decrease $d_e$ by $1$ if $e\in S$, and increase it by $1$ otherwise. This has norm one. Relative to each original optimum the change lowers the cost of $S$ by one, so $S$ ties that optimum. Relative to every other feasible $T$, the original cost $d(T)$ is at least $d(S)=m+1$, and the change always favors $S$ or leaves the comparison unchanged. Hence $S$ is a modified optimum and is good.
+\end{proof}
+
+The lemma gives a $\Del$ algorithm. First test feasibility by an NP query. Use binary search with NP queries for the minimum integral cost in $[0,\sum_e d_e]$, whose endpoints have polynomial bit length. Test existence of a good original optimum (or, where required, existence of a bad one). At $t=1$ optimistic, loop over the polynomially many coordinates and the two possible membership values; NP queries check whether an original optimum has each value, and whether a good set of cost $m+1$ has the opposite value from the value common to all original optima. Every query is a polynomial-time-verifiable existential question about a characteristic vector. This establishes both small-radius upper bounds even when costs are large binary integers.
+
+\section{Small-radius hardness: a lexicographic transcript}
+We give the oracle-transcript argument for the $\Del$ lower bound, which is the standard mechanism behind lexicographic optimization hardness. Let $L\in\mathrm P^{\mathrm{NP}}=\mathrm P^{\mathrm{SAT}}$ and fix a deterministic polynomial-time machine deciding $L$ with a SAT oracle. On input $a$, let $s$ be a polynomial upper bound on the number of queries and their lengths and the computation time. Pad with dummy queries on the constant unsatisfiable formula after termination, so that $s$ answer bits are always defined and the final acceptance bit is unchanged by padding.
+
+Build a polynomial-size Boolean circuit which, given a candidate transcript $(b_1,\ldots,b_s)$, simulates the machine with these answers and outputs all the queried formulas (in fixed padded encoding) and the final acceptance bit $c$. Uniform polynomial-time simulation provides the circuit: each query depends only on earlier answers and each simulated computation has polynomial duration. For each query introduce a separate polynomial-length certificate string encoding a truth assignment to that query. A polynomial-time SAT verifier can check a padded formula encoding and a proposed satisfying assignment; malformed formula encodings can be treated as no-instances. Enforce that when $b_i=1$, the certificate verifies the query. No certificate condition is imposed if $b_i=0$. The circuit and certificate implications can be converted to CNF by gate equivalences, so all deterministic wire values, including $c$, are forced given the transcript and certificate inputs. The size of the resulting CNF is polynomial. The all-zero transcript is feasible, ensuring satisfiability.
+
+Among feasible transcripts, the lexicographically greatest one (with $1>0$) is exactly the oracle's true transcript. Inductively, after the correct prefix, the next query is fixed. If satisfiable, its bit can be one with a verifying certificate, and all later bits can be set to zero, still yielding a feasible transcript. If unsatisfiable, setting that bit to one is infeasible. The preceding certificates remain valid because those queries use only earlier bits. Thus lexicographic maximization returns the true bit at every step.
+
+Assign cost zero to every literal except the negative literals of the transcript bits: put $d_{\neg b_i}=2^{s-i+1}$ for $1\le i\le s$. This cost is integral, nonnegative and of polynomial bit length. Minimization chooses exactly the lexicographically greatest feasible transcript, because a higher-ranked bit's weight exceeds the sum of every subsequent bit's weight. Distinct transcript costs differ by at least two. All original optima therefore have the same acceptance bit, true precisely when $a\in L$. Require only $R=\{c\}$ and take $F=\varnothing$.
+
+If $a\in L$, all original optima are good, so $w=d$ suffices for both versions at every radius. Otherwise every good feasible set has a different transcript and costs at least $m+2$ (or there are no good feasible sets). By the $\ell_1$ bound no good set can be optimal at any radius $t\le1$. This is a polynomial-time many-one reduction for each such $t$; it also proves $\Del$-hardness at radius zero for every norm. The small-radius upper bounds complete the first half of Theorem \ref{thm:main}.
+
+\section{Large fixed radii: coded existential choices}
+Fix rational $t>1$. Choose a fixed integer $C>t/(t-1)$, so $1-1/C>1/t$. We use the $\Sig$-complete problem $\exists X\,\forall Y\,\psi(X,Y)$ for DNF $\psi$, as in \cite[Theorem 26]{source}. Set $h=|X|\ge1$ (add a dummy variable if needed), $b=2(|Y|+1)$ and $M=\lceil 2tb\rceil$. Introduce $M$ disjoint blocks $(Y_i,z_i)$ sharing $X$, and impose the CNF
+\[
+ z_i\vee\neg\psi(X,Y_i)\quad(1\le i\le M),\qquad
+ z_i\vee z_j\quad(i<j).
+\]
+As in \cite{companion}, at most one marker is false. Require all positive markers $R=\{z_i:1\le i\le M\}$, and no forbidden literals. Every assignment with all markers true is feasible (subject to the deterministic coding equations below), and bad assignments are exactly those with one false marker and its $Y_i$ witnessing $\neg\psi$.
+
+\subsection{A polynomial-size high-distance encoding}
+Let $q=2^r$ be the smallest power of two at least $\max(2,Ch,t)$ and write $k=\lceil h/r\rceil\le h$. Pack the $h$ existential bits into $k$ field elements of $\mathbb F_q$, padding the final element with zero bits if necessary. Regard them as coefficients of a polynomial $P_X$ of degree at most $k-1$. The codeword consists of the evaluations $P_X(a)$ at all $a\in\mathbb F_q$. Distinct existential assignments correspond to distinct polynomials, whose difference has at most $k-1$ roots. Thus distinct codewords differ in at least $q-k+1$ coordinates, and
+\[
+ t\,\frac{q-k+1}{q}\ >\ t(1-1/C)\ >1 .
+\]
+This is the elementary Reed--Solomon evaluation-code distance bound.
+
+The code is deterministically computable in polynomial time (for fixed $t$), including its full field representation. Indeed $q=O(h+1)$. Enumerate monic binary polynomials of degree $r$ until finding an irreducible one, testing each for factors of degrees at most $\lfloor r/2\rfloor$ by polynomial division; existence follows from the elementary finite-field theorem. This search takes at most $O(q^{3/2}\operatorname{poly}(r))$ bit operations. Work in the quotient field by that polynomial. For each fixed field point $a$, evaluation is a linear map over $\mathbb F_2$ on the coefficient bits, computed by field multiplication of known constants and XOR; build polynomial-size Boolean circuits for its $r$ output bits. For each $a,v\in\mathbb F_q$ introduce a one-hot indicator variable $c_{a,v}$, defined to equal one precisely if $P_X(a)=v$, using an AND of the appropriate positive or negative output bits. Enforce these circuits by gate equivalences in CNF, with all their input bits exactly the original $X$ bits and constants. Every setting of $X$ has a consistent extension, and all code and auxiliary wire values are determined by $X$. For each $a$, precisely one $c_{a,v}$ is true. These code variables and auxiliary gates are disjoint from the $M$ witness blocks.
+
+Give both literals of every nonmarker variable (including all code and wire variables) original cost $1$, and give positive markers cost $1$ and negative markers cost zero. Consequently all good assignments have the same original cost, say $D$, and every bad assignment has original cost $D-1$. The CNF and all costs are polynomial-size; all markers true yields a satisfying assignment for any $X,Y_i$ and the consistent code.
+
+\subsection{True and false quantified cases}
+If $x^*$ is a winning existential assignment, every feasible assignment with $X=x^*$ is good. For each $a$, lower the cost of just the positive literal $c_{a,P_{x^*}(a)}$ by $t/q$. No other cost changes. The resulting costs are nonnegative since $q\ge t$, and exactly $q$ coordinates change, so the $\ell_1$ radius is exactly $t$. An assignment with $X=x^*$ receives the full discount $t$. Any assignment whose $X$ differs receives a discount smaller by at least $t(q-k+1)/q>1$; the maximum savings available from changing markers is precisely one. Therefore all modified optima have $X=x^*$ and are good. This certifies pessimistic success and hence optimistic success.
+
+If the quantified formula is false, let $w$ be any vector of $\ell_1$ distance at most $t$ from $d$, and take any good assignment with some $X=x$. The witness blocks are disjoint in literal coordinates, so one block has perturbation $\ell_1$ sum at most $t/M\le1/(2b)<1$. Choose a counterexample $y$ for this $x$, set $Y_i=y,z_i=0$ in that one block, and leave every other variable unchanged. In particular all coding equations remain true because $X$ is unchanged. This feasible bad assignment costs one less originally, and the perturbation changes this advantage by at most $t/M<1$. Hence it strictly beats the good assignment under $w$. This works for every good assignment and every allowed perturbation, proving no-instance status for both variants.
+
+The applicable upper bound is the companion's $\Sig$ certificate argument for $p=1$ \cite{companion} (optimistic already in \cite[Theorem 20]{source}): existentially guess polynomial-bit rational $w$ and a good optimum, universally test all feasible sets, and for pessimistic require strict inequality against every bad one. The $\ell_1$ linearization and bounded common-margin variable give a rational polytope of polynomial dimension and coefficient bit length, so an extreme witness has polynomial bit length even with exponentially many feasible-set comparisons. This completes Theorem \ref{thm:main}. The above high-radius hardness proof also works for each fixed finite $p\ge1$ at the same fixed $t>1$ by taking $M=\lceil 2tb\rceil^j$ for a fixed integer $j\ge p$: one block has total $p$th-power deviation at most $t^p/M$, its $\ell_1$ deviation is at most $btM^{-1/p}\le1/2$, and the winning $\ell_1$ witness has $\ell_p$ norm at most $t$. No additional upper bounds for these other norms are asserted here.
+
+\section{Scope}
+The fixed-radius distinction refines the companion's input-radius hardness for literal-universe SAT. It exploits integral original costs; with arbitrary rational baseline costs a rescaling changes the effective threshold. The small-radius upper bounds apply to general LOP problems but the lower bounds above are proved for SAT only. No general hardness transfer across all LOP-complete followers, nor unconditional separation of complexity classes, is claimed.
+
+The underlying SAT-oracle transcript construction and Reed--Solomon distance bound are classical tools. The source's bounded-coordinate results and the companion's replicated-marker construction are explicitly credited. A targeted primary literature and public-solution archive gate on December 23, 2026 found no matching fixed-radius threshold; this does not certify precedence or exhaustive coverage.
+
+\begin{thebibliography}{9}
+\bibitem{source}
+C.~Gr\"une, D.~Henke, B.~Johannes, E.~Ley, M.~Merkert, J.~B.~Orlin and L.~Wulf,
+\emph{On the Complexity of Partial Inverse Problems},
+arXiv:2612.35701v1, 2026.
+\url{https://arxiv.org/abs/2612.35701}.
+\bibitem{companion}
+B.~Stone, \emph{Unbounded partial inverse satisfiability: hardness for every fixed norm and a feasibility separation}, companion manuscript, December 23, 2026.
+\end{thebibliography}
+\end{document}

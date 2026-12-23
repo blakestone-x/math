@@ -1,0 +1,5 @@
+# Brownian escape mixtures: Gaussian information and exact residual constant
+
+A vanishing-error refinement of the companion bounded-error quantization formula. For every finite-second-moment survivor speed law the conditioned Brownian escape trajectory's information about speed is equal to ordinary scalar Gaussian-channel mutual information at SNR T plus o(1), including arbitrary mixtures with an atom at zero. The full intrinsic entropy expansion includes exact explicit component constants and all other subleading terms. It gives a closed constant for absolutely continuous speed distributions with finite differential/logarithmic moments, and retains exact Gaussian-channel information for arbitrary singular or mixed laws.
+
+Source question: François-Élie–Mazzolo arXiv:2612.36728v1 §8. This is the bridge-preserving Brownian mixture model only. Two internal independent mathematical audits passed; not human peer-reviewed or Lean verified. The companion 1530 manuscript contains the quantized entropy / information-dimension consequence.

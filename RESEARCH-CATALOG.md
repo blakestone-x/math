@@ -18,6 +18,26 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Fair repetitive interval scheduling: all nontrivial fixed fairness thresholds](Optimization/Heeger-Fair-Repetitive-Parallel-All-Fairness-Thresholds-1522/README.md)
+
+Strong NP-completeness for every fixed M,m at least two and 1≤k<m, even with day-independent lengths 1 or 2; length-preserving padding extends the one-rejection theorem and credits the source’s earlier induction. Internally audited; priority provisional.
+
+## [Partial inverse satisfiability across fixed norms](Optimization/Grune-EtAl-Unbounded-Partial-Inverse-Satisfiability-All-Fixed-Norms-1520/README.md)
+
+Answers the stated unbounded partial-inverse complexity question for literal SAT: Σ2-hard across fixed norms, Σ2-complete for standard p=1,2,∞ variants. Integer baseline, exact radius distinctions, no arbitrary LOP hardness claim. Internally audited; priority provisional.
+
+## [Partial inverse satisfiability: sharp fixed ℓ1 radius dichotomy](Optimization/Grune-EtAl-Unbounded-Partial-Inverse-Satisfiability-Fixed-L1-Radius-Dichotomy-1530/README.md)
+
+Both variants Δ2^P-complete for fixed rational 0≤t≤1 and Σ2-complete for fixed t>1, with integral nominal costs. No unconditional complexity-class separation or general LOP claim. Internally audited; priority provisional.
+
+## [Diffuse Brownian escape speed: quantized entropy expansion](Probability/Francois-Elie-Mazzolo-Diffuse-Brownian-Escape-Speed-Entropy-1530/README.md)
+
+Answers the source subleading entropy question for canonical escape mixtures with arbitrary finite-second-moment speed laws, including atoms and singular laws, by a bounded-error formula using quantized entropy. Classical information dimension credited. Internally audited; priority provisional.
+
+## [Diffuse Brownian escape speed: exact Gaussian-channel information correction](Probability/Francois-Elie-Mazzolo-Brownian-Escape-Gaussian-Information-Exact-Constant-1535/README.md)
+
+Companion improves to o(1) in terms of scalar Gaussian-channel mutual information and explicit residual constants, including the zero-speed atom. Canonical path-law family and finite-second-moment scope only. Internally audited; priority provisional.
+
 ## [Critical low-order branching entropy: exact renewal constant](Probability/Fellin-Klotzer-Sava-Huss-Nonuniform-Shannon-Critical-Low-Order-Renyi-1517/README.md)
 
 Nonuniform Shannon-critical regime, orders 0≤α<1: exact empirical almost-sure limit and explicit renewal-functional constant, with earlier intermediate-subcritical BPRE annealed moments and survival theory credited. Internally audited; priority provisional.

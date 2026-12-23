@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{All nontrivial fairness thresholds on identical parallel machines with processing times one and two}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The two-day one-rejection hardness theorem for fair repetitive interval scheduling on \(M\ge2\) identical machines extends to all nontrivial fairness thresholds. We adapt the day-padding idea of Heeger et al.\ by giving each client its own \(M\) auxiliary copies, preserving every processing time. For every fixed \(M\ge2\), \(m\ge2\) and \(1\le k<m\), feasibility is strongly NP-complete even with day-independent processing times in \(\{1,2\}\). The cases \(k=0\) and \(k=m\), and the restriction to unit processing times, remain polynomial-time solvable.
+\end{abstract}
+
+\paragraph{Model and prior scope.}
+Fair repetitive interval scheduling has \(m\) days and one just-in-time request \((d_{i,j}-p_j,d_{i,j}]\) of each client \(j\) each day \(i\), where \(p_j>0\) is an integral day-independent processing time and the due dates \(d_{i,j}\) are integral. Each day has \(M\) identical machines. A request is either processed throughout its prescribed interval or rejected. Feasibility means at least \(k\) processed requests of each client; daily sets of selected intervals are feasible exactly when every instant belongs to at most \(M\) selected intervals.
+
+Heeger et al.\ \cite{HHIMS}, Corollary 8 and its preceding proof (arXiv full version, printed pp.~6--7), extend their single-machine \(k=1,m=3\) hardness instance to other day/fairness pairs by adding private days and by a dummy-client swap. In a companion \cite{S}, we proved strong NP-completeness for every fixed \(M\ge2,m\ge2,k=m-1\), even with day-independent processing times \(p_j\in\{1,2\}\), answering their Section 6.2 multiple-machine question. In particular, our base case \(m=2,k=1\) is hard for every fixed \(M\ge2\). Here we adapt the source's day-padding idea using separate identical copies of each client's requests. Unlike a single dummy whose interval must span an entire day, these copies preserve the exact processing times of the existing clients. This completes the general threshold classification with lengths one and two. No novelty is claimed for the underlying single-machine day-padding idea.
+
+\begin{lemma}\label{lem:clone}
+For every fixed \(M\ge1\), a day-independent \(k=1\) fair repetitive interval scheduling instance with \(b\) days can be reduced to an equivalent day-independent instance with \(b+1\) days and the same \(M\) and \(k=1\). The set of processing times used is unchanged.
+If the original instance has \(n\) clients, the new instance has \((M+1)n\) clients. The reduction takes polynomial time and preserves polynomially bounded numerical data.
+\end{lemma}
+\begin{proof}
+For each old client \(j\), make \(M\) new clients, called its copies. Each copy requests, on each old day, the very same interval as \(j\) on that day, so its processing time is \(p_j\), independent of the day. Requests of all old clients on the old days are unchanged.
+On the new day reserve a block of length \(p_j\) for each old client \(j\); choose these blocks to be pairwise disjoint, for example consecutively beginning at time zero under the half-open convention. Give client \(j\) and its \(M\) copies that entire block as their new-day request. Thus each group has exactly \(M+1\) mutually overlapping new-day requests and each of its blocks is isolated from the other groups. Every copy's processing time is still \(p_j\). All clients, old and new, have exactly one request on every day.
+
+Any feasible old \(1\)-fair schedule extends as follows: on the old days process the old schedule and reject all copies' requests. On the new day reject the old clients' requests and process all \(M\) copies of every old client, feasible because their private blocks do not overlap across groups. This provides at least one processed request to each old client and each copy.
+
+Conversely, from any feasible new schedule discard excess processed requests so that each client, including each copy, is processed exactly once. This is permitted because the fairness target is one; removal cannot hurt capacity. Fix an old client \(j\) whose sole processed request is on the new day. In \(j\)'s new-day block there are \(M+1\) requests, so at least one copy \(a\) of \(j\) has its request rejected on that day. That copy, by fairness and the thinning just performed, is processed on some old day \(i\). On day \(i\), replace \(a\)'s processed request by \(j\)'s request. Their prescribed intervals are identical by construction, so this does not change any machine occupancy. On the new day replace \(j\)'s processed request by \(a\)'s, again at their identical interval. Both clients still have exactly one processed request, every other client's status is unchanged, and all capacities are unchanged. We have strictly decreased the number of old clients processed on the new day.
+
+Perform this operation for every old client processed on the new day. Copies for distinct old clients are distinct, and the operation never moves a different old client to the new day. Thus eventually all old clients are processed on old days. Restrict the resulting schedule to the old clients and old days, discarding all copies and the new day, to obtain a feasible old schedule. This proves equivalence.
+
+There are \(M\) copies per original client, all with lengths in the original set of processing times. The old-day data are copied verbatim. The new day has total block length \(\sum_j p_j\) and can be described by integer additions of the old processing times. The size and bit lengths of the new data are polynomial in the input length for fixed \(M\). If the old processing times and due dates are polynomially bounded, so are all new ones.
+\end{proof}
+
+\begin{theorem}\label{thm:dichotomy}
+For every fixed integer \(M\ge2\), fixed \(m\ge2\), and fixed \(1\le k<m\), fair repetitive interval scheduling with \(M\) identical machines per day is strongly NP-complete, even with day-independent processing times in \(\{1,2\}\).
+Together with the single-machine classification of \cite{HHIMS}, the cases \(k=0,m\), and the trivial one-day case, this determines polynomial-time solvability versus NP-hardness for all fixed machine/day/fairness choices in the day-independent-processing-time model.
+\end{theorem}
+\begin{proof}
+Start with the strong NP-hardness from \cite{S} at \(M\) machines, two days, fairness \(1\), and day-independent lengths \(p_j\in\{1,2\}\). Use Lemma \ref{lem:clone} exactly \(m-k-1\ge0\) times, obtaining \(m-k+1\ge2\) days and keeping fairness \(1\). The number of clients increases by at most the factor \((M+1)^{m-k-1}\), which is a constant for the fixed parameters in the theorem. All lengths remain one or two, and each added day's horizon is at most twice the number of clients of the instance at that step. Old-day due dates do not grow.
+
+Then append \(k-1\ge0\) days, giving every client a private interval of its own length on each appended day, with all such intervals disjoint within that day. Keep every prior request unchanged and set the fairness target to \(k\).
+
+A feasible earlier \(1\)-fair schedule extends to a \(k\)-fair one by processing all private requests on the \(k-1\) new days. Conversely, a \(k\)-fair schedule must process at least one request of each client on an earlier day, since at most \(k-1\) requests can be processed on the private days. Restricting the schedule to the earlier days therefore gives \(1\)-fairness there. The lemma then recovers feasibility of the hard two-day instance.
+
+All operations preserve the day-independent processing times in \(\{1,2\}\), use polynomially many clients and requests for fixed \(M,m,k\), and use numbers bounded by a polynomial in the size of the original hard input. In particular, the private-day horizons are at most twice the number of final clients. Thus this is strong NP-hardness. Membership in NP follows by specifying the accepted requests and checking per-client counts and the maximum daily overlap, since interval feasibility on identical machines is equivalent to the overlap bound. This proves strong NP-completeness.
+
+For \(M\ge1,k=0\) the empty daily schedules suffice. For \(k=m\) all jobs must be accepted, and the daily overlap bound can be checked by sorting endpoints. For \(m=1\) these are the only permitted thresholds. For \(M=1\), \cite[Theorem 1 and Corollary 8]{HHIMS} give the remaining dichotomy: polynomial at \(k=m-1\), and NP-hard for \(0<k<m-1\) even with day-independent lengths. Finally when every processing time equals one, the standard flow formulation in \cite{S} (extending the single-machine matching algorithm of \cite{HHIMS}) is polynomial for every fairness threshold and any machine count. Each client sends \(k\) units into its possible distinct daily-slot vertices, with request arc capacity one and daily-slot capacity \(M\). Integral due dates make unequal unit slots on one day disjoint. Thus this flow condition is exactly fairness feasibility. The present hardness with both lengths one and two is sharp as a threshold on the allowed maximum processing time in this sense; no claim is made about the uniform length-two restriction.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{HHIMS}
+K. Heeger, D. Hermelin, Y. Itzhaki, H. Molter and D. Shabtay,
+Fair Repetitive Interval Scheduling.
+\emph{Algorithmica} 87 (2025), 1340--1368.
+\href{https://doi.org/10.1007/s00453-025-01322-y}{doi:10.1007/s00453-025-01322-y};
+full version \href{https://arxiv.org/abs/2407.03987}{arXiv:2407.03987v1}, especially the proof preceding Corollary 8.
+
+\bibitem{S}
+B. Stone, \emph{The one-rejection boundary of fair repetitive interval scheduling on parallel machines}.
+Companion manuscript, December 23, 2026.
+\end{thebibliography}
+\end{document}

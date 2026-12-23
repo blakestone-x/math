@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Sig}{\Sigma^{\mathrm P}_2}
+\newcommand{\set}[1]{\{#1\}}
+\setlength{\emergencystretch}{3em}
+\title{Unbounded partial inverse satisfiability: hardness for every fixed norm and a feasibility separation}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gr\"une, Henke, Johannes, Ley, Merkert, Orlin and Wulf leave open the complexity of partial inverse problems without coordinatewise bounds on the modified objective. For the literal-universe satisfiability problem, one of their canonical LOP-complete problems, we show that the unbounded $p$-norm decision problem is $\Sig$-hard for every fixed $1\le p\le\infty$, in both optimistic and pessimistic versions, and $\Sig$-complete for $p=1,2,\infty$. The original cost vector is nonnegative integral, the formulas are always satisfiable, and no forbidden literals are needed. For $p=2,\infty$, hardness holds even at radius one with a single required literal. Without a norm bound either feasibility version, when signed weights are permitted as in the source definition, is exactly the underlying feasible-set extension question for every finite set system. The bounded-radius hardness is not asserted for all LOP-complete problems.
+\end{abstract}
+
+\section{Definitions and statements}
+The source \cite{source}, Definitions 5, 15 and 17 and Section 9, considers a linear-objective problem with a finite ground set $E$, a family $\mathcal S$ of feasible subsets, and a nonnegative integral original cost vector $d$. Its partial inverse problem selects modified weights $w$ and desires a minimum-cost feasible set $S$ with
+\[
+ R\subseteq S,\qquad S\cap F=\varnothing .
+\]
+Although the input costs are nonnegative, the paragraph after Definition 15 explicitly permits signed modified weights. We take unbounded in the sense of Section 9: no individual lower or upper bounds on $w$, not removal of the norm restriction from the optimization decision problem.
+
+Let $\mathcal G=\set{S\in\mathcal S:R\subseteq S,\ S\cap F=\varnothing}$. For a given rational radius $t\ge0$, the optimistic question asks whether some $w$ with $\|w-d\|_p\le t$ has a minimizer in $\mathcal G$. The pessimistic question asks whether some such $w$ has a nonempty set of minimizers and every minimizer belongs to $\mathcal G$. In both versions an instance with $\mathcal S=\varnothing$ is a no-instance. The feasibility versions omit the norm constraint. We treat minimization; analogous feasibility statements for maximization follow by changing the sign of the witness weights.
+
+In the literal-universe satisfiability problem of \cite[Theorem 13 and Definition 24]{source}, the input is a CNF formula and the ground set consists of its two literals for each variable. A feasible set is the set of the true literals under one satisfying assignment, so exactly one literal per variable is present. The original cost vector may be any nonnegative integral vector. The problem is LOP-complete with the source's decision threshold convention, which does not limit the lower-level feasible family.
+
+\begin{proposition}[Unrestricted feasibility]\label{prop:feas}
+For every finite set system, with arbitrary signed real modified weights and without a radius restriction, optimistic and pessimistic partial inverse feasibility are both equivalent to $\mathcal G\ne\varnothing$. Thus on an NP-S instance they are precisely the feasible-set extension problem; this does not assert that extension is hard for every LOP-complete problem.
+\end{proposition}
+\begin{proof}
+If $S\in\mathcal G$, choose $w_e=-1$ for $e\in S$, $w_e=1$ otherwise. For any distinct $T\subseteq E$ we have $w(T)-w(S)=|S\triangle T|>0$. Hence $S$ is the unique optimum. The converse holds by the nonempty-optimum requirement. The optimistic observation also follows by choosing $w=0$ as in \cite[Remark 19]{source}. The signed-weight construction settles the pessimistic version under the same convention as Definitions 15 and 17.
+\end{proof}
+One can alternatively set weights $-1$ on $R$, $+1$ on $F$, and zero elsewhere when $R$ and $F$ are disjoint: precisely the permitted feasible sets attain the absolute lower bound $-|R|$. This argument is not a general statement about the alternative convention $w\ge0$, where a feasible proper subset may prevent a prescribed set from being uniquely exposed.
+
+\begin{theorem}\label{thm:hard}
+For each fixed finite real $p\ge1$, and for $p=\infty$, unbounded $p$-norm partial inverse satisfiability (literal universe) is $\Sig$-hard in both variants. The CNF is always satisfiable, $F=\varnothing$, and both $d$ and the radius $t$ are nonnegative integers of polynomial magnitude. In yes-instances the construction admits nonnegative modified weights. For $p=2,\infty$ the result holds with $t=1$ and $|R|=1$.
+\end{theorem}
+\begin{theorem}\label{thm:complete}
+For $p=1,2,\infty$, both optimistic and pessimistic unbounded partial inverse decision problems are in $\Sig$ for any LOP problem. In particular, unbounded partial inverse satisfiability is $\Sig$-complete for all three norms, in both variants.
+\end{theorem}
+The optimistic upper bound is already \cite[Theorem 20]{source}. We give the strict-optimum certificate argument for the pessimistic variant. For fixed $p$ outside these three cases, Theorem \ref{thm:hard} is only a hardness assertion; no general membership in $\Sig$ is claimed.
+
+\section{Finite norms: distributed marker construction}
+We reduce from the $\Sig$-complete problem $\exists X\,\forall Y\,\psi(X,Y)$ with $\psi$ a DNF, the same source problem as in \cite[Theorem 26]{source}. Put $h=|X|\ge1$; if necessary add an unused existential variable. Put $b=2(|Y|+1)$ and choose a fixed integer $r\ge p$, and
+\[
+ B=2h,\qquad M=(4hb)^r .
+\]
+There are $M$ disjoint copies $Y_i$ of $Y$ with independent marker variables $z_i$, all sharing the original $X$. The CNF $\Phi$ enforces
+\begin{align*}
+ &z_i\vee \neg\psi(X,Y_i) \quad(1\le i\le M),\\
+ &z_i\vee z_j \quad(1\le i<j\le M).
+\end{align*}
+The first line is a collection of clauses, obtained by adding $z_i$ to each clause of the CNF $\neg\psi(X,Y_i)$. The second allows at most one false marker. Thus every assignment to $X$ and all $Y_i$ with all markers true is feasible. Call these assignments good; require $R=\set{z_1,\ldots,z_M}$, and $F=\varnothing$. A bad assignment has exactly one false marker, and its corresponding $Y_i$ witnesses that $\psi(X,Y_i)$ is false.
+
+Give both literals of every nonmarker variable original cost $1$. Give the positive marker literal cost $1$ and the negative marker literal cost $0$. All good assignments then have the same original cost, and every bad assignment costs exactly one less. Set the radius equal to $t=B$. All these quantities and the formula size are polynomial in the input length for fixed $p$: $r$ is a fixed integer, not an input parameter, and the pairwise marker clauses contribute only $O(M^2)$ clauses.
+
+\subsection{True quantified formula}
+Choose an existential assignment $x^*$ for which $\psi(x^*,y)$ holds for every $y$. For each $X$ variable decrease the cost of its literal under $x^*$ by $1$ and increase the cost of the other literal by $1$. Leave all other costs unchanged. The weight vector is nonnegative, and the $\ell_1$ change is $2h=B$, so the $\ell_p$ change is at most $B$. Any feasible assignment with $X=x^*$ is good, because a false marker would require a counterexample $y_i$. Every other existential assignment spends at least $2$ more on the $X$ literals than one agreeing with $x^*$; the maximum possible reduction from markers is $1$. The unchanged $Y_i$ literal costs are constant across assignments. Consequently every minimum-cost assignment has $X=x^*$ and is good. The constructed instance is yes in the pessimistic and therefore the optimistic sense.
+
+\subsection{False quantified formula}
+Fix any allowed $w$, so $\sum_e|w_e-d_e|^p\le B^p$. Fix any good satisfying assignment, with some $X=x$. For each block $i$, its $b$ literal coordinates consist of the variables $Y_i$ and $z_i$. The blocks are disjoint. Some block has total $p$th power deviation at most $B^p/M$. Each coordinate in that block therefore has absolute deviation at most $BM^{-1/p}$, giving an $\ell_1$ deviation of at most
+\[
+ bBM^{-1/p}\ \le\ \frac{2hb}{4hb}=\frac12 .
+\]
+Since the quantified formula is false, there exists $y$ with $\neg\psi(x,y)$. Change just the chosen block to $Y_i=y,z_i=0$, leaving all other blocks and $X$ as before. The resulting assignment is feasible and bad. Its original cost decreases by $1$. The change to the difference between the two assignment costs caused by the perturbation is bounded in absolute value by the sum of absolute perturbations on that block (the coefficients are in $\{-1,0,1\}$), at most $1/2$. Thus the new assignment has strictly smaller modified cost. No good assignment can be optimal, for any allowed $w$. Both variants are no-instances. This proves Theorem \ref{thm:hard} for every fixed finite $p$, including $1$.
+
+\section{One marker and radius one for the infinity and Euclidean norms}
+Use a single $Y$ block with a single marker $z$ and the CNF $z\vee\neg\psi(X,Y)$ as above. A true $z$ always gives a feasible assignment; a false $z$ is feasible if and only if its $X,Y$ falsifies $\psi$. Require $R=\set{z}$.
+
+For each original $X$ variable create $J$ copies, including the original itself, linked by the usual two-clause equality constraints to the original. The logical $X$ in $z\vee\neg\psi$ uses the originals. Every feasible assignment therefore selects the same Boolean value throughout each copy block. Let $u=|Y|$, $K=2u+3$. Put original cost $K$ on positive $z$, zero on negative $z$, and $1$ on every other literal. Set radius $t=1$. Every good original cost exceeds every bad original cost by $K$.
+
+If the quantified formula is false, for any good assignment there is a bad one with the same $X$ values, by choosing a counterexample $Y$. Their copies agree exactly and cancel in the cost difference. Only $z$ and the $u$ universal variables can change. For either norm, any allowed perturbation has each coordinate of magnitude at most $1$. Hence the modified bad assignment still costs at least $K-2(u+1)=1$ less than the good assignment. This rules out both variants.
+
+If the formula is true, choose a winning $x^*$. In the infinity-norm case take $J=K+1$ and modify each copy of the preferred literal by $-1$ and of the opposite literal by $+1$. The norm is one. Any assignment differing from $x^*$ in at least one block pays at least $2J>K$ extra. Since all universal literal costs are unchanged and the possible marker cost saving is $K$, all optimal assignments agree with $x^*$, and hence are good.
+
+In the Euclidean case take
+\[
+ J=2h(K+1)^2,\qquad \delta=\frac1{2h(K+1)} .
+\]
+Change the costs on each copy of the preferred literal by $-\delta$ and of the opposite literal by $+\delta$, leaving every other coordinate unchanged. The squared norm equals $2hJ\delta^2=1$. A different existential assignment pays at least $2J\delta=2(K+1)>K$ more. The same argument applies. All modified witnesses are nonnegative, all sizes are polynomial, and the original cost vector is integral. This proves the radius-one and single-marker claims for both $p=2$ and $p=\infty$.
+
+\section{A polynomial-bit certificate for pessimistic optimization}
+We prove Theorem \ref{thm:complete}. The underlying NP-S property means the universe has polynomial size $N$ and feasible-set membership is decidable in polynomial time from the instance and an $N$-bit set. To establish membership in $\Sig$, we need a polynomial-bit rational witness $w,S$ with $S\in\mathcal G$, within the stated norm ball, such that for all $T\in\mathcal S$
+\[
+ w(T)-w(S)\ge0,\qquad
+ w(T)-w(S)>0\quad\text{if }T\notin\mathcal G.
+\]
+The first condition certifies $S$ optimal, the strict second excludes all bad optima. A polynomial-time universal test over $T$ can check these inequalities. We handle $N=0$ or $t=0$ directly: the weight vector must equal $d$ (there is only one in dimension zero), and only the existential set and universal verification are needed. Assume $N,t>0$.
+
+For $p=1,\infty$ impose the corresponding norm-ball linear inequalities, adding auxiliary variables $a_e\ge |w_e-d_e|$ and $\sum a_e\le t$ for $p=1$. Introduce a margin variable $0\le m\le1$, require the first inequalities above, and impose $w(T)-w(S)\ge m$ for every bad feasible $T$. A strict witness exists precisely when, for some good $S$, this compact rational polytope contains a point with $m>0$. (There are finitely many feasible sets, so the smallest strict gap is positive; if there are no bad sets take $m=1$.) Maximizing $m$ gives a rational extreme point of polynomial bit size: all coefficients have polynomial encoding length, the dimension is polynomial, and a maximal independent subsystem of active equalities determines the vertex. Cramer's rule gives polynomial bit bounds regardless of the number of inequalities. The auxiliary coordinates need not be included in the final certificate.
+
+For $p=2$, fix a good $S$ having a strict feasible witness in the ball. Put
+\[
+ P=\set{w:\ |w_e-d_e|\le t\ (\forall e),\
+                    w(T)-w(S)\ge0\ (\forall T\in\mathcal S)} .
+\]
+This is a nonempty compact rational polytope. Let $w_0$ minimize $\|w-d\|_2^2$ over $P$. The minimizer is unique by strict convexity. It is rational of polynomial bit size by the projection argument used in \cite[Theorem 20]{source}: take a maximal independent subsystem $Aw=b$ of active inequalities at $w_0$. The vector $d-w_0$ belongs to the row span of $A$ by the normal cone of a polyhedron. Thus $w_0$ is determined uniquely by
+\[
+ \begin{pmatrix} I&A^\top\\ A&0\end{pmatrix}
+ \begin{pmatrix}w_0\\ \lambda\end{pmatrix}
+ =
+ \begin{pmatrix}d\\ b\end{pmatrix}.
+\]
+The matrix is invertible because $A$ has independent rows (the Schur complement is $-AA^\top$); the case of no active rows is $w_0=d$. The dimension and coefficient bit sizes are polynomial, so the same determinant bound applies.
+
+If $w_0$ itself satisfies all required strict inequalities, it is the desired witness. Otherwise the presumed strict witness $w^*$ differs from $w_0$, so uniqueness implies
+\[
+ g=t^2-\|w_0-d\|_2^2>0 .
+\]
+This positive rational has polynomial bit length. In $P$, maximize the bounded margin $m$ as above, without the Euclidean-ball constraint: it has a positive optimum, since $w^*\in P$. Its vertex solution $w_1$ is a strict witness in the coordinate box and has polynomial bit length. Let
+\[
+ \lambda=\min\left\{1,\frac{g}{2Nt^2}\right\},\qquad
+ w=(1-\lambda)w_0+\lambda w_1 .
+\]
+These rational numbers have polynomial bit length. All nonstrict inequalities are preserved, and those for bad feasible sets are strict because $\lambda>0$. By convexity of the squared norm and $\|w_1-d\|_2^2\le Nt^2$,
+\[
+ \|w-d\|_2^2\le \|w_0-d\|_2^2+\lambda Nt^2
+ \le \|w_0-d\|_2^2+g/2\le t^2 .
+\]
+This proves a polynomial-bit certificate exists whenever the pessimistic answer is yes. Together with the universal test it gives membership in $\Sig$. The optimistic membership follows from the source or the same argument without strict inequalities. The constructions above then establish completeness for satisfiability. No algorithm for computing the projection or margin over exponentially many rows is required for this complexity-class membership.
+
+\section{Scope and prior work}
+The source \cite{source} proves bounded-coordinate partial inverse feasibility $\Sig$-complete for all LOP-complete problems and derives norm hardness with coordinate bounds. Its Section 9 asks what happens when the coordinate bounds are removed, and explicitly raises the optimistic/pessimistic distinction. Our Proposition \ref{prop:feas} uses the signed-weight convention to close the feasibility distinction. Theorems \ref{thm:hard}--\ref{thm:complete} establish a complexity separation for the canonical literal-universe satisfiability problem, without coordinate bounds. This is not a meta-reduction to every LOP-complete problem: additional ground-set elements under a generic tight embedding could themselves be perturbed and require separate control. In particular, no all-LOP hardness claim is made. We do not assume formulas remain $z$-padded in the multi-marker case; the single-marker case has linked-copy equality clauses.
+
+Earlier unbounded partial inverse studies for specific problems are surveyed in \cite[Section 1.3]{source}; in particular, it credits Gassner for strong NP-hardness in minimum cut under $\ell_1$, and Yang--Zhang for polynomial $\ell_1$ assignment. These do not give the present second-level hardness for weighted literal-universe satisfiability. The $\exists\forall$ reduction source and the optimistic membership technique are credited to the literature in \cite{source}. A targeted literature and public-solution archive search on December 23, 2026 found no directly matching unbounded SAT hardness theorem. This search does not certify priority or exhaustive coverage.
+
+\begin{thebibliography}{9}
+\bibitem{source}
+C.~Gr\"une, D.~Henke, B.~Johannes, E.~Ley, M.~Merkert, J.~B.~Orlin and L.~Wulf,
+\emph{On the Complexity of Partial Inverse Problems},
+arXiv:2612.35701v1, 2026.
+\url{https://arxiv.org/abs/2612.35701}.
+\end{thebibliography}
+\end{document}
