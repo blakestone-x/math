@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Two countries, two weights and exact matching: the fixed-country complexity of fair kidney exchange}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Benedek, Bir\'o, Kern, P\'alv\"olgyi and Paulusma (Mathematical Programming, 2025) ask in their second open problem about the complexity of finding a weakly close maximum-weight matching when both the number of countries and the sparsity of the directed weights are fixed. We give a deterministic polynomial-time oracle reduction to Exact Perfect Matching for every pair of fixed bounds. Conversely, Exact Perfect Matching reduces by a deterministic polynomial-time many-one reduction to the decision version already for two countries, two prescribed distinct positive rational arc weights, equal reciprocal weights, a positive efficient target, and zero tolerance. This yields polynomial-time Turing equivalence with Exact Perfect Matching at the smallest nontrivial pair of parameter bounds, and a randomized polynomial-time decision algorithm for every fixed pair. In particular NP-hardness of a fixed-country, fixed-sparsity decision case under polynomial-time many-one reductions would imply $\mathrm{NP}=\mathrm{RP}$. No unconditional deterministic polynomial-time algorithm for general Exact Perfect Matching is claimed.
+\end{abstract}
+
+\section{Definitions and prior scope}
+We use the directed partitioned matching game of Benedek et al.\ \cite[Section 1.4]{BBKPP}. Its underlying graph is an undirected graph $G=(V,E)$: each edge $uv$ has two reciprocal directed arcs with positive rational weights $w_{uv}$ and $w_{vu}$; arcs without reciprocals cannot participate in two-way exchanges and may be removed. The underlying edge weight is $w_{uv}+w_{vu}$. Vertices are partitioned into $n$ countries $V_1,\ldots,V_n$. For a matching $M$ the utility $u_p(M)$ of country $p$ is the sum of weights of incoming matched arcs at vertices in $V_p$. The weight of $M$ is $\sum_p u_p(M)$, and $v(N)$ is the maximum matching weight of the underlying graph. A target allocation $x=(x_1,\ldots,x_n)$ is rational with $\sum_p x_p=v(N)$. The weakly close problem selects a maximum-weight matching minimizing $\max_p|u_p(M)-x_p|$. The corresponding decision problem asks if that deviation is at most a given nonnegative rational $\Delta$. A strongly close matching instead lexicographically minimizes the vector of deviations in nonincreasing order, among maximum-weight matchings.
+
+Let $d$ bound the number of distinct directed arc weights; we count the actual directed weights, as in the three-weight directed construction of \cite[Theorem 9]{BBKPP}. The upper bound below also applies whenever a fixed bound on these values is provided, whether or not some undirected edge totals coincide. The lower bound uses two equal reciprocal values, hence simultaneously two undirected edge totals.
+
+The source \cite[Section 5, Open Problem 2]{BBKPP} asks if there exist constants $n,d$ for which weakly close selection is NP-hard. Its Theorem 9 already shows an equivalence to Exact Perfect Matching in a particular two-country, three-arc-weight class with asymmetric reciprocal weights. We credit that earlier equivalence. We show that \emph{all} fixed-$n,d$ instances reduce to Exact Perfect Matching, and the reverse reduction already holds for symmetric reciprocal weights with $n=d=2$. Neither theorem presupposes a core target. Throughout, a graph is explicit, not compressed.
+
+The Exact Perfect Matching (EPM) decision problem takes a graph with red/blue edges and an integer $k$, and asks for a perfect matching with exactly $k$ red edges. It belongs to randomized polynomial time with one-sided error (Mulmuley, Vazirani and Vazirani \cite{MVV}). We distinguish deterministic polynomial-time oracle reductions from unconditional deterministic algorithms.
+
+\section{Upper reduction for all fixed bounds}
+\begin{theorem}\label{upper}
+For each pair of fixed integers $n,d$, the weakly close and strongly close maximum-weight matching optimization and witness problems on directed partitioned matching games with at most $n$ countries and at most $d$ distinct directed arc weights are solvable by deterministic polynomial-time algorithms with an EPM decision oracle. The weakly close decision version belongs to $\mathrm{RP}$.
+\end{theorem}
+\begin{proof}
+Let $q=|V|$ and let $a_1,\ldots,a_{d'}$ denote the distinct rational arc weights, with $d'\le d$; write $n'\le n$ for the actual country count. The empty graph and zero-vertex cases can be processed directly. For each matching $M$, put $c_{p,j}(M)$ equal to the number of matched vertices of country $p$ receiving an incoming arc of weight $a_j$. Each of the $n'd'$ counts lies in $\{0,\ldots,q\}$. Then
+\begin{equation}\label{utility}
+ u_p(M)=\sum_{j=1}^{d'}a_jc_{p,j}(M).
+\end{equation}
+The vector of these counts determines every utility and the total matching weight, and there are at most $(q+1)^{n'd'}$ possible count vectors. This is polynomial in the explicit input length for fixed $n,d$.
+
+We show how to decide whether a given vector $c$ is realized by some matching, via one EPM instance. Order the $n'd'$ coordinate positions and give them exponents $0,\ldots,n'd'-1$. For an original edge $uv$, let $\gamma(uv)$ be its contribution vector with one unit for each endpoint's country and incoming arc weight (possibly twice in one coordinate). Let $B=q+1$ be the integer base. Encode a vector $z$ by the integer $\operatorname{code}(z)=\sum_{\nu=0}^{n'd'-1} B^\nu z_\nu$, and assign the original edge the auxiliary integer weight
+\[
+ W_{uv}=\operatorname{code}(\gamma(uv)).
+\]
+The target integer is $T=\operatorname{code}(c)$. Every matching's counts are at most $q<B$, so no carries occur when its edge contributions are added. Therefore $\sum_{uv\in M} W_{uv}=T$ exactly when $c(M)=c$. The auxiliary edge weights and target are polynomially bounded in $q$ for fixed $nd$; in particular each edge weight is at most $2B^{n'd'-1}$ and $T<B^{n'd'}$.
+
+First make the auxiliary weighted matching problem a perfect-matching problem. Add $q$ dummy vertices, join every old vertex to every dummy vertex, and join all pairs of dummy vertices, giving every added edge weight zero. Each matching of the old graph extends to a perfect matching of the enlarged graph: match its uncovered old vertices bijectively to distinct dummies and then pair the remaining dummies among themselves, since their number equals twice the number of edges of the old matching. Conversely, the restriction of a perfect matching to old-old edges is an old matching; all other edges have zero auxiliary weight. The set of attainable total auxiliary weights is therefore preserved.
+
+Next remove auxiliary integer weights by replacing every edge of integer weight $W\ge0$ (with endpoints $u,v$) by its own path
+\[
+ u,z_1,\ldots,z_{2W},v
+\]
+of $2W+1$ edges with private internal vertices. Number these edges from 1 to $2W+1$ along the path. Color exactly $W$ of the $W+1$ odd-numbered edges red, all other edges blue; for $W=0$ the path is just one blue edge. In any perfect matching of the replaced graph there are exactly two possible local modes: all odd-numbered edges, matching both endpoints along this path, or all even-numbered edges, covering the internal vertices alone. Indeed if the first edge is taken, the next cannot be and coverage of each next internal vertex forces the alternating pattern through the last edge. If it is not taken, coverage of the first internal vertex forces the second edge and then the other alternating pattern; the last edge is not taken. With no internal vertices the same conclusion says the edge is selected or not. No half-selected mode can occur. The selected mode contributes exactly $W$ red edges and represents inclusion of the enlarged graph's original edge; the unselected mode contributes zero red edges. Every vertex of the enlarged graph is covered exactly once if and only if the selected paths represent a perfect matching there. This gives both directions of an explicit correspondence preserving the total integer auxiliary weight as the red-edge count.
+
+All dummy additions and path replacements have polynomial size, including the paths since the $W$ are polynomial for fixed $nd$. Thus asking EPM for red count $T$ decides attainability of the count vector and provides a polynomial-time oracle reduction. A witnessing perfect matching in the replacement graph, when it exists, can be recovered using its decision oracle by greedily deleting edges while the answer remains YES until none can be deleted. The remaining edge set is a single witnessing perfect matching: it contains at least one, and every edge outside that witnessing matching would have been deletable (monotonicity ensures a previous failed deletion cannot become possible later). Recover selected paths and discard dummy edges for a witness of the desired original count vector.
+
+Now compute $v(N)$ by an ordinary polynomial-time weighted matching algorithm using the true rational weights. For each enumerated $c$, formula \eqref{utility} computes its utilities and total weight exactly. Retain those with sum $v(N)$ and test attainability by the oracle reduction. Among attainable candidates select one with smallest maximum deviation, or smallest lexicographically sorted deviation vector in the strongly close case, and recover its matching by the preceding self-reduction. At least one optimum count vector is attained by a maximum matching. All comparison and arithmetic operations have polynomial bit complexity, since the counts are bounded integral and the number of rational terms is fixed (the rational weights themselves may have large binary encodings). The use of the auxiliary code avoids any dependence of the replacement path lengths on those rational magnitudes.
+
+For the weakly close decision version, retain only enumerated vectors satisfying the requested deviation bound and maximum weight, and accept if at least one of the corresponding EPM queries accepts. Use independent randomized one-sided-error EPM decision tests \cite{MVV}, amplified to success probability at least $1/2$ on each YES-instance (or stronger if desired). NO-instances cannot be accepted because every query is a valid exact reduction and EPM has no false positives. A YES-instance has at least one genuinely attainable retained vector, whose own query accepts with probability at least $1/2$. This proves $\mathrm{RP}$. For witness or optimization, amplifying the polynomially many oracle queries so that their joint failure probability is arbitrarily small gives randomized polynomial-time correct output with high probability. No zero-error guarantee of optimization is asserted.
+\end{proof}
+
+\section{Lower reduction with symmetric two weights}
+\begin{theorem}\label{lower}
+Fix any two positive rational numbers $\ell<h$. EPM reduces by a deterministic polynomial-time many-one reduction to the zero-deviation weakly close decision problem with exactly two countries, equal reciprocal arc weights in $\{\ell,h\}$, and a positive efficient target allocation. In the nontrivial reduction all maximum-weight matchings are perfect.
+\end{theorem}
+\begin{proof}
+Let $F=(U,E)$ be the input red/blue graph for EPM with $q=|U|$, target $k$, $m=|E|$ and $r$ red edges. If $k<0$, $k>\min\{\lfloor q/2\rfloor,r\}$, or $F$ has no ordinary perfect matching (decidable in polynomial time), the EPM answer is NO. Output a fixed NO-instance described below. If $q=0$ and $k=0$, likewise output a fixed YES-instance. Thus assume $F$ has a perfect matching, $q\ge2$ is even and $0\le k\le\min(q/2,r)$.
+
+Replace each original edge $uv$ by a length-three path $u-x_e-y_e-v$ with two private internal vertices. Order its endpoints arbitrarily. For an original red edge give the first edge $u x_e$ and the middle edge $x_e y_e$ reciprocal arc weight $h$, and the last edge $y_e v$ reciprocal arc weight $\ell$. For an original blue edge give all three path edges reciprocal arc weight $\ell$. As usual the underlying edge weight is twice its reciprocal arc value.
+
+As in the preceding path argument, every perfect matching of this replacement graph uses either its two outer edges on a path (the selected mode, covering both old endpoints) or only the middle edge (the unselected mode, leaving the endpoints to other paths). The selected modes form a perfect matching of $F$ and every perfect matching of $F$ induces a perfect matching of the replacement graph. Each red path contributes exactly one heavy edge in either mode. Further, an arbitrary matching contains at most one heavy edge per red path since its two heavy edges are adjacent; blue paths have no heavy edges. Thus any perfect matching of the replacement graph has $q/2+m$ edges, of which exactly $r$ are heavy. Every nonperfect matching has fewer edges and at most $r$ heavy edges, and hence strictly smaller weight because
+\[
+ w(M)=2\ell\,|M|+2(h-\ell)\,|\{e\in M:e\text{ heavy}\}|
+\]
+with positive coefficients. In particular the optimum is $W^*=2\ell(q/2+m)+2(h-\ell)r$ and all its optimizing matchings are perfect.
+
+Put all old vertices $U$ in country 1 and all internal vertices $x_e,y_e$ in country 2. In every maximum matching every old vertex is matched. A selected blue path contributes $2\ell$ to country 1; a selected red path contributes $h+\ell$. Hence if the corresponding perfect matching of $F$ has $s$ red edges, country 1 obtains exactly $q\ell+(h-\ell)s$. Define target
+\[
+ x_1=q\ell+(h-\ell)k,\qquad x_2=W^*-x_1 .
+\]
+Both coordinates are positive: $x_1\ge q\ell>0$, and $x_2=2m\ell+(h-\ell)(2r-k)\ge2m\ell>0$. Their sum is exactly the optimum regardless of EPM's exact-count answer. Take $\Delta=0$. For a maximum matching, meeting $x_1$ is equivalent to selecting exactly $k$ red paths because $h>\ell$, and meeting $x_2$ is then automatic by efficiency. Conversely any EPM witness gives the corresponding perfect maximum-weight matching attaining both targets. Thus the equivalence is exact, and reading selected paths recovers an original witness.
+
+To ensure that there are exactly two weight values even if $F$ has no red edge, one may always add two disjoint components, each a single edge, one heavy and one light. Place one endpoint of each in each country, and increase both target coordinates by $h+\ell$. Both edges are selected by every maximum matching, independently of the other components, so this uniform padding preserves the equivalence, positivity, efficiency, and the requirement of exactly two countries. For the trivial YES/NO outputs, use just these two added components; each country obtains exactly $h+\ell$. The YES target is $(h+\ell,h+\ell)$ and the NO target is $(h+3\ell/2,h+\ell/2)$; both are positive, sum to the same optimum, and with $\Delta=0$ only the former is attained.
+
+Every path replacement has constant size and weights are the prescribed constants; the construction and target bit lengths are polynomial, and the graph is explicitly listed. This proves the reduction. If $F$ is bipartite the construction is bipartite too (each old edge is replaced by an odd-length path), though general EPM does not require bipartiteness.
+\end{proof}
+
+\begin{corollary}
+The weakly close decision problem with two countries, at most two directed arc weights and equal reciprocal weights is polynomial-time Turing equivalent to EPM; the lower direction is a many-one reduction. For every fixed $n,d$ the decision problem is in $\mathrm{RP}$, so NP-hardness under deterministic polynomial-time many-one reductions for any one of these fixed-bound classes would imply $\mathrm{NP}=\mathrm{RP}$.
+\end{corollary}
+\begin{proof}
+Apply Theorems \ref{upper} and \ref{lower}. The last implication follows from closure of $\mathrm{RP}$ under polynomial-time many-one reductions and $\mathrm{RP}\subseteq\mathrm{NP}$.
+\end{proof}
+
+\section{Scope}
+The upper reduction provides a common complexity bound for every fixed number of countries and every fixed directed-weight sparsity, and the lower reduction sharpens the source's EPM connection from its three-weight asymmetric class to reciprocal symmetric two-weight instances. For these bounds, a deterministic polynomial-time EPM algorithm would yield deterministic polynomial-time weakly and strongly close optimization, and a deterministic polynomial-time algorithm for even the special two-country two-weight decision case would solve EPM. Theorem \ref{upper} does not assert that these problems are fixed-parameter tractable jointly in $n,d$: the enumeration exponent depends on their product. Nor does randomized tractability assert deterministic tractability or an unconditional separation from NP-hardness. This leaves the unconditional answer to the NP-hardness question subject to the corresponding major complexity issue. No core-constrained target, succinct graph input, or clinical-performance statement is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{BBKPP}
+M. Benedek, P. Bir\'o, W. Kern, D. P\'alv\"olgyi and D. Paulusma.
+Partitioned matching games for international kidney exchange.
+Mathematical Programming 214 (2025), 723--758.
+\href{https://doi.org/10.1007/s10107-025-02200-9}{doi:10.1007/s10107-025-02200-9}.
+\bibitem{MVV}
+K. Mulmuley, U. V. Vazirani and V. V. Vazirani.
+Matching is as easy as matrix inversion.
+Combinatorica 7 (1987), 105--113.
+\href{https://doi.org/10.1007/BF02579206}{doi:10.1007/BF02579206}.
+\end{thebibliography}
+\end{document}

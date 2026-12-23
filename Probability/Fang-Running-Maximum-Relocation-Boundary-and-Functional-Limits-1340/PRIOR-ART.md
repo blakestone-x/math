@@ -1,0 +1,7 @@
+# Source and limitations of prior gate
+
+Zheng Fang, [Random walk with relocation around its running maximum](https://arxiv.org/abs/2612.36005v1), submitted Dec 21, 2026 23:30 UTC, appearing on arXiv recent listing Dec 23. Primary Remark 7.2 (printed p.23) leaves α=1 truncated centering and α=2 infinite variance untreated. Theorems 1.3–1.5 treat one-time laws for finite variance and α∈(0,1)∪(1,2), without assumptions on negative inputs; these are prior and retained. The present result closes the stated boundary cases in the positive-mixture regular-variation regime and adds functional and sharp path-tightness conclusions.
+
+Prior simple-step reset-to-maximum: Majumdar–Sabhapandit–Schehr PRE92 052126 (2015), [arXiv:1509.04516](https://arxiv.org/abs/1509.04516); Can–Doan–Nguyen J Stat Phys183 21 (2021), DOI10.1007/s10955-021-02754-w, uses earlier renewal methods and simple-step/fixed or diminishing reset rates (reset only below maximum). These are credited, along with BGT regular variation, Resnick iid stable and extremes, and Whitt functional time-change/topology theory.
+
+Both direct WRS and conventional prior gates: full WRS 12,382-version postings had no intersection 2612+36005 or Zheng+Fang+relocation; relocation+running+maximum only unrelated P000735 phase separation; P003852 sluggish diffusion partial/distributed reset distinct. Indexed source ID/title and conventional searches yielded primary Fang and earlier simple-step reset papers, not matching signed heavy-tail functional results. Source is very recent; these checks do not guarantee priority.

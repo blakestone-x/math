@@ -10,6 +10,14 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Running-maximum relocation random walks: boundary and path limits](Probability/Fang-Running-Maximum-Relocation-Boundary-and-Functional-Limits-1340/README.md)
+
+Answers Fang’s explicit alpha=1 and alpha=2 infinite-variance boundary questions. Joint path convergence and the precise obstruction from large negative steps, plus negative-gap extremal law; stated regular variation/domain of attraction assumptions. Internally audited; priority provisional.
+
+## [Fair matching with fixed countries and directed weight types](Optimization/Benedek-EtAl-Open2-Fixed-Country-Weight-Exact-Matching-Equivalence-1341/README.md)
+
+Deterministic polynomial Turing equivalence to Exact Perfect Matching for the aggregate fixed-parameter family; reverse already for two countries and two symmetric weights. RP decision, not unconditional deterministic P or hardness. Internally audited; priority provisional.
+
 ## [Partitioned-game nucleolus: NP-hard even at fixed width](Optimization/Benedek-EtAl-OpenProblem1-Partitioned-Nucleolus-NPHardness-1338/README.md)
 
 Answers the second part of Benedek et al. Open Problem 1: ordinary games are polynomial-time (companion), while partitioned permutation and matching games are NP-hard at width at most 11. Smaller-width thresholds remain open. Internally audited; priority provisional.
