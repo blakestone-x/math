@@ -1,0 +1,313 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title{Uniform distance-profile convergence to a continuous density for stable conditioned trees}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the principal rooted distance-profile convergence theorem of Berzunza Ojeda and Janson to critical Galton--Watson trees with offspring distribution in the domain of attraction of a spectrally positive stable law of index $1<\alpha<2$. Their Problem 16.4 asks for extensions of the finite-variance results to this regime. If $a_n$ is the stable walk norm, the linearly interpolated ordered-pair distance profile divided by $na_n$, at distance scale $n/a_n$, converges in the uniform topology to an almost surely continuous density of the distance between two mass-sampled vertices of the normalized stable L\'evy tree. Convergence holds jointly with the usual normalized height process, also for periodic offspring laws along their admissible sizes. The key is a localized oscillation principle: breadth-first queue paths converge in Skorohod's $J_1$ topology, so a short interval of large oscillation must contain a macroscopic offspring jump. In the average over roots defining the distance profile, the roots at distances near these finitely many jumps have uniformly small mass. We use the pointed-tree transformation of Bertoin--Miermont, not an invariance assumption for the original tree under re-rooting. The same proof also gives the main profile limit for infinite-variance normal attraction ($\alpha=2$).
+\end{abstract}
+\noindent\textbf{Review status.} Independent claim-first mathematical derivation and adversarial cold audit: PASS. Prior-art gate completed with no matching result located; priority remains provisional. Not externally peer-reviewed or Lean-certified.\par\medskip
+
+\section{Statement and existing inputs}
+Let $p$ be a nondegenerate probability distribution on $\mathbb N_0$ with mean one. Assume that for iid $\xi_j$ of law $p$,
+\[
+ \frac{1}{a_n}\sum_{j=1}^n(\xi_j-1)\ \Rightarrow\ X_1,
+\]
+where $X$ is the spectrally positive stable L\'evy process normalized by $\EE e^{-\lambda X_t}=\exp(t\lambda^\alpha)$ and $1<\alpha<2$. The corresponding norming $a_n$ is regularly varying of index $1/\alpha$, tends to infinity, and is $o(n)$. We also consider separately the normal domain of attraction $\alpha=2$, in the same normalization, including infinite variance. Put $h_n=a_n/n$. Write $T_n$ for the Galton--Watson ordered rooted tree conditioned to have $n$ vertices. Throughout, $n$ tends to infinity through admissible sizes, i.e.\ those of positive conditioning probability.
+
+For a finite tree $T$ define
+\[
+ L_T^{(v)}(k)=\#\{u\in T:\operatorname{dist}_T(v,u)=k\},\qquad
+ \Lambda_T(k)=\sum_{v\in T} L_T^{(v)}(k).
+\]
+These profiles are extended linearly between nonnegative integer arguments and are zero at all integer arguments beyond the diameter (or the corresponding vertex eccentricity). Pairs in $\Lambda_T(k)$ are ordered and include equal vertices at $k=0$. Let $H_n$ be the lexicographical vertex-depth process of $T_n$ (depths indexed from $0$ to $n-1$, extended by $H_n(n)=0$ and linearly interpolated). The normalized stable tree $T_\alpha$ is the real tree coded by the normalized length-one continuous stable height excursion $H$ associated with $X$; its measure $\mu$ is the pushforward of Lebesgue measure on $[0,1]$. Define the random probability measure
+\[
+ \nu_\alpha=\mu\otimes\mu\circ d_{T_\alpha}^{-1}
+\]
+on $[0,\infty)$, meaning the pushforward of the product mass by the distance.
+
+\begin{theorem}\label{thm:main}
+Almost surely $\nu_\alpha$ has a unique continuous density $\Lambda_\alpha\in C_0([0,\infty))$, compactly supported and with $\Lambda_\alpha(0)=0$. Moreover, jointly,
+\[
+ \left(\,(h_n H_n(nt))_{0\le t\le1},\
+   \left(\frac{\Lambda_{T_n}(x/h_n)}{na_n}\right)_{x\ge0}\right)
+ \ \Rightarrow\ (H,\Lambda_\alpha)
+\]
+in $C([0,1])\times C_0([0,\infty))$ with the uniform norms.
+\end{theorem}
+The same assertion holds in the normal domain of attraction ($\alpha=2$), with its possibly infinite-variance stable norm $a_n$ and its matching Brownian height excursion.
+
+For $1<\alpha<2$, this is the principal rooted functional-limit extension of the finite-variance Theorem 1.4 of Berzunza Ojeda and Janson \cite{BOJ}; their Problem 16.4 asks for extensions of their results to the infinite-variance stable-domain case. We do not claim to settle every other regularity, moment, or unrooted-tree statement contemplated in that broad question.
+
+We use the following established results. Duquesne's height-process theorem \cite{Duq}, or Kortchemski's alternative proof \cite{KorContour}, gives $h_n H_n(n\,\cdot)\Rightarrow H$ uniformly. The theorem includes the normal domain of attraction in index two. The usual stable lattice local limit theorem and random-walk invariance principle yield normalized walk and bridge convergence, and the cycle lemma plus the Vervaat transform yield the breadth-first queue limit in $J_1$ (see Kersting \cite{Ker}, Theorem 11 and its proof). We give the short periodic modifications and a uniform queue-moment estimate below, to handle all admissible sizes explicitly. For the mass of the limiting real tree we use Duquesne--Le Gall \cite{DLG}, Theorems 4.2--4.3 and equation (29) (mass equals the integral of level-local-time measures), and Theorem 4.6(i) (mass supported on leaves). These properties transfer from excursion measure to the unit-duration stable tree by stable scaling.
+
+\section{Breadth-first queue bounds with the full arithmetic span}
+
+Let $Y=\xi-1$, $S_m=\sum_{j=1}^mY_j$. Since $p$ is critical and nondegenerate it has $p_0>0$. Let $d$ be the greatest common divisor of its positive support; $Y$ has maximal span $d$ and support in $-1+d\mathbb Z$. The lattice stable local limit theorem gives, with $g$ the strictly positive bounded continuous density of $X_1$,
+\begin{equation}\label{eq:llt}
+ \sup_{k\in -m+d\mathbb Z}
+ \left|\frac{a_m}{d}\PP(S_m=k)-g(k/a_m)\right|\longrightarrow0.
+\end{equation}
+In particular $\sup_k\PP(S_m=k)\le C/a_m$ for all $m\ge1$ (taking any positive $a_m$ for finitely many small values). Admissible $n$ satisfies $n\equiv1\pmod d$, and consistently with the cycle lemma $\PP(|T|=n)=\PP(S_n=-1)/n$ we have
+\begin{equation}\label{eq:lltden}
+ \PP(S_n=-1)\sim d\,g(0)/a_n
+\end{equation}
+along these sizes. All large $n$ of that congruence are admissible.
+
+If the offspring numbers in a rooted ordered tree of size $n$ are taken in breadth-first order, the queue of waiting vertices starts at $Q_0=1$, evolves as $Q_j=Q_{j-1}+\xi_j-1$, and satisfies $Q_j>0$ for $0\le j<n$ and $Q_n=0$. Conversely these conditions on a nonnegative integer offspring word specify a unique rooted plane tree in breadth-first order. The conditional tree law is the iid offspring word conditioned on these queue conditions; equivalently the unique good cyclic rotation (counting positions with multiplicity) of a walk bridge conditioned on $S_n=-1$. This last assertion follows from the cycle lemma: exactly one cyclic starting position is valid, and the bridge law is invariant under cyclic permutation.
+
+\begin{lemma}\label{lem:bfs}
+The breadth-first queue path
+$Q_n^{\rm sc}(t)=Q_{\lfloor nt\rfloor}(T_n)/a_n$ for $0\le t\le1$
+is tight in the Skorohod $J_1$ topology. For $1<\alpha<2$ it converges to the stable normalized excursion and for $\alpha=2$ to a continuous Brownian excursion in the corresponding walk normalization. Also, for all $q>0$,
+\[
+ \sup_{n\ {\rm admissible}}\EE\left(\max_j Q_j(T_n)/a_n\right)^q<\infty.
+\]
+\end{lemma}
+\begin{proof}
+For the weak convergence, write the bridge likelihood up to $m=\lfloor nt\rfloor$, $0<t<1$, relative to the unconditioned walk as
+\[
+ \frac{\PP(S_{n-m}=-1-S_m)}{\PP(S_n=-1)}.
+\]
+For every possible value of $S_m$ the residual endpoint belongs to the correct span class because $n\equiv1\pmod d$ and $S_m\equiv-m\pmod d$. The span factor therefore cancels in \eqref{eq:llt}--\eqref{eq:lltden}. The likelihood is bounded uniformly for each fixed $t<1$, and converges, jointly with the unconditioned scaled path, to the usual stable bridge likelihood
+\[
+ \frac{(1-t)^{-1/\alpha}g(-X_t/(1-t)^{1/\alpha})}{g(0)} .
+\]
+The independent-increment functional limit and continuity at deterministic times justify this convergence on each initial interval $[0,t]$. Exchangeability of the conditioned increments gives the same control near the final endpoint by reversal: the walk increments in reverse order have the same bridge law, and
+\[
+ \sup_{1-\delta\le s\le1}
+ \frac{|S_{\lfloor ns\rfloor}-S_n|}{a_n}
+ \le\max_{0\le j\le\lceil n\delta\rceil}
+             \frac{|\widetilde S_j|}{a_n},
+\]
+where $\widetilde S$ is the reversed walk. Prefix bridge convergence and continuity at zero of the limiting bridge make the right side small in probability as first $n\to\infty$ and then $\delta\downarrow0$. Extend each fixed prefix constantly after time $t$; the original bridge path differs by a uniformly small amount in probability for $t$ close to one, and the limiting bridge has the same endpoint continuity. The converging-together argument therefore proves full bridge convergence in $J_1$. The Vervaat continuity at a bridge with unique continuous minimum (as in \cite{Ker}, Lemma 14 and proof of Theorem 11) gives the queue-excursion conclusion. The vanishing endpoint displacement and initial value $1/a_n$ have no effect. This is the standard bridge proof with the only lattice modification displayed above.
+
+We next give a moment bound directly, so no additional periodic tail theorem is needed. The stable norming and standard domain-of-attraction truncated moment estimates give
+\begin{equation}\label{eq:mgf}
+ \EE e^{-Y/a_m}\le e^{C/m}\qquad(m\ge1).
+\end{equation}
+Indeed $\EE Y=0$ and $Y\ge-1$, and, for $a\ge1$, Taylor's upper bound for $e^{-Y/a}-1+Y/a$ gives
+\[
+ \EE e^{-Y/a}-1\le C\left(a^{-2}\EE[Y^2;|Y|\le a]+
+                          a^{-1}\EE[Y;Y>a]\right).
+\]
+For $\alpha<2$ regular variation of the positive tail implies the two terms at $a=a_m$ are $O(1/m)$. In the normal domain put $V(a)=\EE[Y^2;|Y|\le a]$. The standard normal-attraction criterion gives slowly varying $V$, $a^2\PP(|Y|>a)=o(V(a))$ and $m V(a_m)/a_m^2\to2$. Integrating the positive tail using Potter's bound for $V$ (choose exponent less than one) gives $\EE[Y;Y>a]\le C V(a)/a$; hence the same estimate follows. Increase constants for finitely many small $m$.
+
+The exponential martingale at parameter $1/a_\ell$ shows that for a block of at most $\ell$ independent increments,
+\begin{equation}\label{eq:prefix}
+ \PP(\text{some prefix sum}\le -u)\le \exp(C-u/a_\ell)\quad (u>0).
+\end{equation}
+The same bound holds for suffix sums by reversal, and if some increments are replaced by deterministic zeros. One can now bound the most negative sum on any ordinary interval of a sequence of length at most $n$: pad with zeros to the next power of two $M\le2n$. A nonempty interval is contained in a smallest dyadic block. Unless that block is a singleton, the interval crosses its midpoint, hence is a suffix of the left child and a prefix of the right child; if the sum is at most $-u$, one of these parts has sum at most $-u/2$. Singleton intervals obey the same type of bound. Potter's estimate, for some fixed $0<\kappa<1/\alpha$, gives $a_\ell/a_n\le C(\ell/n)^\kappa$ uniformly for $1\le\ell\le2n$ (extend over finitely many small $\ell$ using regular variation). Applying \eqref{eq:prefix} at every dyadic level and summing over its blocks bounds the probability by
+\[
+ C\sum_{j\ge0}2^j \exp[-c(u/a_n)2^{\kappa j}]
+ \le C' e^{-c'u/a_n}\quad(u\ge a_n).
+\]
+The last estimate follows by extracting half of the first exponential and summing the convergent remaining series. Adjust constants for $0<u<a_n$.
+
+Let $E_u$ be the event that there is a circular interval of distinct positions among the $n$ increments whose sum is at most $-u$. Splitting the circle at the two boundaries of fixed consecutive halves partitions any such interval into at most three ordinary intervals, each in one half. At least one has sum at most $-u/3$. Condition on the increments in that half and use the uniform local limit upper bound for the other half, whose norming is comparable to $a_n$. The preceding dyadic bound yields
+\[
+ \PP(E_u,S_n=-1)\le C a_n^{-1} e^{-c u/a_n}.
+\]
+The event $E_u$ is invariant under cyclic rotation, so this holds for the bridge before the good rotation. On a valid queue word, if $Q_j\ge u$ the suffix has sum $S_n-S_j=-Q_j\le-u$, hence $E_u$ occurs. Divide by \eqref{eq:lltden} to obtain $\PP(\max_j Q_j(T_n)\ge u)\le C e^{-c u/a_n}$ uniformly through large admissible $n$. Finite smaller admissible sizes are harmless. This proves the moment assertion.
+\end{proof}
+
+We also need that the number of vertices with macroscopic offspring increments is tight at any fixed threshold $\eta>0$. Set
+\[
+ \mathcal H_n(\eta)=\{w\in T_n:(d^+(w)-1)/a_n>\eta\},
+ \qquad K_n(\eta)=|\mathcal H_n(\eta)|.
+\]
+The degree multiset is invariant under the good cyclic rotation of the bridge. By the local limit bound and exchangeability,
+\[
+ \EE K_n(\eta)
+ =n\PP(Y_1>\eta a_n\mid S_n=-1)
+ \le C n\PP(Y_1>\eta a_n).
+\]
+Regular variation bounds this uniformly for $\alpha<2$ and fixed $\eta$. In the normal domain it tends to zero. In particular $K_n(\eta)$ is tight. This estimate does not require identifying the limiting locations of large degrees.
+
+\section{Atomless shells uniformly over all vertices}
+
+We first detail the height input in the periodic setting. The auxiliary invariance theorem for the height process of a tree conditioned to have size \emph{at least} $n$ (Duquesne--Le Gall, \cite{Forest}; see Theorem 2 in \cite{KorContour}) is valid without aperiodicity: it uses the forest height invariance and selection of a long excursion, not exact integer conditioning. Kortchemski \cite{KorContour}, p. 3, explicitly notes that his exact-size height/contour theorem extends to the periodic case. For clarity, here are the arithmetic modifications to his Lemmas 1, 3 and 4. With $\phi_m(j)$ the probability that a forest of $j$ trees has size $m$, the cycle lemma gives $\phi_m(j)=(j/m)\PP(S_m=-j)$, zero unless $m\equiv j\pmod d$. In Lemma 3(i), the quantity $m\phi_m(j)/d$ on that congruence is uniformly asymptotic in the absolute-error sense to $(j/a_m)g(-j/a_m)$ for $1\le j\le A a_m$ by \eqref{eq:llt}. In Lemma 3(ii), the tail
+$\phi_m^*(j)=\sum_{\ell\ge m,\ \ell\equiv j\bmod d}\phi_\ell(j)$ has the same uniform integral approximation as in that paper: the factor $d$ in the local probabilities cancels the Riemann sum spacing $d/m$. Explicitly, for $j\le A a_m$ the sum beyond $Rm$ is bounded by $C A R^{-\kappa}$ using the local upper bound and Potter's estimate; on $[m,Rm]$ the regular-variation uniform convergence and continuity of $g$ on the requisite compact argument range give the Riemann sum convergence uniformly in $j/a_m\in[0,A]$ and every residue class. Likewise the tail at $j=1$ satisfies $\phi_m^*(1)\sim\alpha g(0)/a_m$ by summing the local asymptotic over $\ell\equiv1\pmod d$. For admissible $n$, $\phi_n(1)\sim d g(0)/(na_n)$. In the exact-size prefix likelihood used in Lemma 4, the residual tree count $j=S_{\lfloor nt\rfloor}+1$ obeys $j\equiv n-\lfloor nt\rfloor\pmod d$ along every possible prefix. Thus the $d$ factors in $\phi_{n-\lfloor nt\rfloor}(j)/\phi_n(1)$ cancel exactly in the uniform asymptotic, while the two tail probabilities have unchanged integral limits. The limiting likelihood is precisely the same as in \cite{KorContour}, Lemma 4, on each compact range of positive rescaled $j$, so its truncation argument applies unchanged. The final contour reversal and interpolation part of Theorem 3 of \cite{KorContour} is purely geometric and uses only this prefix convergence. This verifies the asserted full-height convergence along the admissible arithmetic subsequence. It also covers the normal domain since all the height and stable local limit inputs in that paper include $\alpha=2$.
+
+We will use an elementary consequence of this height convergence that does not require marked-hub convergence. In the lexicographical enumeration $v_0,\ldots,v_{n-1}$ of a plane tree, for every $i\le j$,
+\[
+ \left|\operatorname{dist}(v_i,v_j)
+       -\left(H_n(i)+H_n(j)-2\min_{i\le k\le j}H_n(k)\right)\right|\le2.
+\]
+The minimum equals the depth of their last common ancestor if that ancestor occurs in the interval, otherwise it is one more than that depth. This gives the stated bound; it also holds for $i=j$. On a Skorohod coupling on which $h_n H_n(n\,\cdot)\to H$ uniformly, it follows that the uniform discrepancy
+\begin{equation}\label{eq:dmetric}
+ \sup_{s,t\in[0,1]}
+ \big|h_n\operatorname{dist}(v_{\lfloor ns\rfloor},v_{\lfloor nt\rfloor})
+                  -d_H(s,t)\big|\longrightarrow0,
+\end{equation}
+where the index at $s=1$ or $t=1$ is truncated at $n-1$. This uses continuity of $H$ to compare grid minima and endpoints, and $h_n\to0$. Every vertex is represented on the grid and every point of the limiting real tree is represented by some time. In particular the diameters scaled by $h_n$ are tight.
+
+\begin{lemma}\label{lem:shell}
+Let $\mu_n$ be uniform probability on the vertices and $d_n=h_n\operatorname{dist}_{T_n}$. Define
+\[
+ S_n(\rho)=\sup_{u\in T_n,\ t\ge0}
+       \mu_n\{v: |d_n(u,v)-t|\le\rho\}.
+\]
+Then for every $\varepsilon>0$,
+\[
+ \lim_{\rho\downarrow0}\limsup_{n\to\infty}
+              \PP(S_n(\rho)>\varepsilon)=0 .
+\]
+\end{lemma}
+\begin{proof}
+For the limiting stable tree, equation (29) and Theorems 4.2--4.3 of \cite{DLG} imply on a single probability-one event that every level set measured from its original root has mass zero: the mass is the integral of measures supported on individual levels against Lebesgue measure in the level. In particular all single vertices have zero mass. The mass is supported on leaves by Theorem 4.6(i). These properties of the excursion-measure tree pass to the unit-duration stable tree by the stable scaling/disintegration.
+
+On that same event, fix \emph{any} point $u$ of the real tree. The geodesic from the original root to $u$ has mass zero, since its interior points are not leaves and each endpoint has mass zero. Its complement is a union of at most countably many open connected components; countability follows from separability and openness, since real trees are locally path connected. Each component attaches onto the geodesic at a single point $w$. For any $v$ in that component,
+\[
+ d(u,v)=d(\text{root},v)+d(u,w)-d(\text{root},w).
+\]
+Thus within the component the sphere of any radius around $u$ lies in a single original-root level set, so has zero mass. Summing over the countably many components gives zero sphere mass about \emph{every} center and at \emph{every} radius; this is a deterministic consequence of the two pathwise properties, not an uncountable intersection of events.
+
+A compact metric probability space with all spheres atomless has
+\[
+ S(\rho):=\sup_{u,\ t\ge0}\mu\{v:|d(u,v)-t|\le\rho\}\downarrow0
+ \qquad(\rho\downarrow0).
+\]
+If this fails, take shrinking radii and centers and target distances whose shell masses stay bounded away from zero. Restrict target distances to at most the diameter plus one and extract convergent subsequences of centers and target distances by compactness. Their shells lie in arbitrarily thin shells about the limiting center and target distance, by the triangle inequality. Continuity from above of the measure then forces a positive atom of that sphere, a contradiction.
+
+On the height coupling \eqref{eq:dmetric}, let $\varepsilon_n\to0$ be the uniform discrepancy there. For each discrete center choose the corresponding grid point of the limit tree; the pushforward of uniform time by $t\mapsto v_{\lfloor nt\rfloor}$ is exactly $\mu_n$. Therefore
+$S_n(\rho)\le S(\rho+\varepsilon_n)$ on this coupling. For fixed $\rho>0$, eventually $\varepsilon_n\le\rho$, so $\limsup_n\PP(S_n(\rho)>\varepsilon)\le\PP(S(2\rho)>\varepsilon)$ by dominated convergence for the exceptional discrepancy. Let $\rho\downarrow0$ to get the result.
+\end{proof}
+
+\section{Short-window oscillations without macroscopic jumps}
+
+The central analytic observation is an elementary consequence of $J_1$ compactness. For a càdlàg path $q$ on $[0,1]$ let
+\[
+ \Omega(q,\delta,\eta)=\sup\bigl\{|q(b)-q(a)|:
+ 0\le a\le b\le1,\ b-a\le\delta,\
+ |\Delta q(s)|\le\eta\ \text{for all }s\in(a,b]\bigr\}.
+\]
+For our discrete step paths it suffices to use their lattice endpoints; the same estimate holds and measurability is immediate. The use of the half-open interval $(a,b]$ is important.
+
+\begin{lemma}\label{lem:j1}
+For a $J_1$-tight sequence of such paths, $q_n$, and fixed $\eta>0$,
+\[
+ \lim_{\delta\downarrow0}\limsup_n
+             \PP(\Omega(q_n,\delta,\eta)>2\eta)=0 .
+\]
+\end{lemma}
+\begin{proof}
+For a deterministic convergent sequence $q_n\to q$ in $J_1$, take homeomorphisms $\lambda_n:[0,1]\to[0,1]$ with uniform convergence to the identity and $\sup_t|q_n(t)-q(\lambda_n(t))|\to0$. If the claimed property fails along some intervals $[a_n,b_n]$ with $b_n-a_n\to0$, extract a subsequence with both endpoints converging to the same $t$. Persistent difference greater than $2\eta$ implies, by the left and right limits of the càdlàg path, that the transformed endpoints straddle $t$, with $\lambda_n(a_n)<t\le\lambda_n(b_n)$ eventually on a further subsequence, and $|\Delta q(t)|\ge2\eta$. At $t=0$ this is impossible by right continuity. At $t=1$ the same argument uses the left limit and allows $\lambda_n(b_n)=1$. The uniform path comparison, including left limits, implies
+\[
+ \left|\Delta q_n(\lambda_n^{-1}(t))-\Delta q(t)\right|\to0,
+\]
+so a jump of magnitude greater than $\eta$ occurs in $(a_n,b_n]$, contradicting its assumed absence. In particular other smaller jumps accumulating near $t$ cannot account for an unaligned macroscopic increment: the uniform time-changed value and left-limit comparison forces this exact discrete jump. This is a deterministic subsequence argument. For the random assertion, failure of the claimed iterated limit would give $\delta_j\downarrow0$ and a subsequence $n_j\to\infty$ with the bad event having probability bounded below. Tightness yields a further convergent subsequence and a Skorohod coupling with almost sure $J_1$ convergence, on which the deterministic argument rules out those bad events eventually. This is a contradiction.
+\end{proof}
+
+For an arbitrary rooted tree $T$ of size $n$, let $Z_T(k)$ be its number of vertices in generation $k$. In breadth-first exploration, let $B_k=\sum_{j<k}Z_T(j)$ be the number processed before generation $k$. Then
+\begin{equation}\label{eq:B}
+ Q_{B_k}=Z_T(k),\qquad
+ B_\ell-B_k\le(\ell-k)\max_j Q_j \quad (\ell\ge k\ge0).
+\end{equation}
+For levels after extinction set $B_k=n$, $Z_T(k)=0$. The queue jumps in the time interval $(B_k/n,B_\ell/n]$ belong exactly to the vertices in generations $k,\ldots,\ell-1$ that are processed there. Consequently a large generation-size variation over a small scaled range can be ruled out by Lemma \ref{lem:j1} whenever there is no vertex with macroscopic offspring increment in that range. This conclusion uses only the breadth-first queue limit, even when the ordinary stable level profile itself has jumps.
+
+\section{Pointed-tree transformation and averaging over roots}
+
+For each vertex $v$ of $T_n$, use the transformation of Bertoin--Miermont \cite{BM} as formulated in \cite{BOJ}, Section 14 and Proposition 14.8. If $v$ is not the root, detach the edge from its parent $p(v)$ to $v$, attach $v$ to the old root, and root the resulting tree $\widehat T_v$ at $p(v)$, with the plane order of that pointed-tree transformation. If $v$ is the root, set $\widehat T_v=T_n$. The source proves preservation of the ordinary pointed Galton--Watson measure, hence for a uniform vertex $V$ of $T_n$, the marginal law of $\widehat T_V$ is exactly the same conditioned law as $T_n$. No invariance under simply changing the root to $V$ is assumed.
+
+The transformation preserves the numerical offspring degree of each actual vertex: when the new and old roots differ, reorienting edges along their connecting path exchanges one old child and one old parent at interior path vertices; the old root loses one child by reorientation and gains the attached $v$; the new root loses $v$ and gains its former parent as a child. All other vertices preserve their numbers of children, including $v$, whose parent changes but whose children do not. If the old root was already $p(v)$, the graph and root are unchanged. Let $T_n[v]$ be the original fringe subtree rooted at $v$, and $R_n(v)=|T_n[v]|$. For $v\ne\text{root}$, outside $T_n[v]$ the distance to $v$ in the original tree equals one plus the depth in $\widehat T_v$, because the outside component has not changed internally. The fringe vertices may contribute differently, but each such contribution is confined to $R_n(v)$ vertices. Hence, with $Z_{\widehat T_v}(-1)=0$, for all $k\ge0$,
+\begin{equation}\label{eq:reroot}
+ |L_{T_n}^{(v)}(k)-Z_{\widehat T_v}(k-1)|\le R_n(v).
+\end{equation}
+For $k=0$ this simply says $1\le R_n(v)$. For a uniform vertex $V$, Janson's fringe convergence theorem \cite{Janson}, Theorem 7.12 in its arXiv numbering, shows $R_n(V)=O_P(1)$, because the fringe tree tends in distribution to the unconditioned critical tree, which is finite almost surely.
+
+For controlling averages of exceptional roots, note a stronger bound than \eqref{eq:reroot}: in the original topology the vertices of $T_n[v]$ in any one fringe generation belong to a single global generation, and the outside contribution is at most the corresponding generation size of $\widehat T_v$. Therefore the scaled maximum sphere size
+\[
+ M_n(v):=\frac1{a_n}\sup_k L_{T_n}^{(v)}(k)
+ \le\frac{W(T_n)+W(\widehat T_v)}{a_n},
+\]
+where $W$ denotes the ordinary largest generation. It also holds for $v$ the root. Both marginal tree laws are ordinary conditioned trees, and $W(T)\le\max_jQ_j(T)$. Lemma \ref{lem:bfs} therefore gives
+\begin{equation}\label{eq:UI}
+ \sup_n\EE\int M_n(v)^2\,d\mu_n(v)<\infty.
+\end{equation}
+
+Fix $\eta>0$, $R>0$, and $\delta>0$. Call a vertex $v$ bad if at least one of the following holds:
+\begin{enumerate}
+\item $v$ is the original root or $R_n(v)>\eta a_n$;
+\item $\max_j Q_j(\widehat T_v)/a_n>R$;
+\item $\Omega(Q^{\rm sc}(\widehat T_v),R(\delta+2h_n),\eta)>2\eta$.
+\end{enumerate}
+Use the lattice-endpoint version of $\Omega$ if desired. Let $B_n$ be the fraction of bad vertices. Preservation of the pointed-tree law, tightness of the fringe size, and Lemmas \ref{lem:bfs} and \ref{lem:j1} give
+\begin{equation}\label{eq:bad}
+ \lim_{\delta\downarrow0}\limsup_n\EE B_n
+ \le \limsup_n\PP(\max_j Q_j(T_n)/a_n>R).
+\end{equation}
+Here $\eta$ is fixed; for the third event use $h_n\to0$ and monotonicity in the time-window parameter. The upper bound tends to zero as $R\to\infty$.
+
+Let $P_n^v(x)=L_{T_n}^{(v)}(x/h_n)/a_n$ be the actual scaled, linearly interpolated sphere profile viewed from vertex $v$. Suppose $v$ is not bad, $x,z\ge0$, $|x-z|\le\delta$, and
+\begin{equation}\label{eq:away}
+ |d_n(v,w)-x|>\delta+2h_n
+       \quad\text{for all }w\in\mathcal H_n(\eta).
+\end{equation}
+We claim
+\begin{equation}\label{eq:goodosc}
+ |P_n^v(x)-P_n^v(z)|\le4\eta+1/a_n.
+\end{equation}
+First consider any integer endpoint of either of the two interpolation intervals in the sphere profile; all of these lattice levels belong to the scaled distance interval $[x-\delta-h_n,x+\delta+h_n]$ and have total spread at most $\delta+2h_n$ (the actual spread uses $z$ on just one side of $x$). For any two such integer levels $k\le\ell$ with $k\ge1$, compare their corresponding transformed generations $k-1$ and $\ell-1$ by \eqref{eq:reroot}. The combined error is bounded by $2\eta a_n$. Their queue-time separation is at most $R(\delta+2h_n)$ by \eqref{eq:B}. Any queue jump of magnitude greater than $\eta$ in that interval, for large $n$ with $1/a_n\le\eta$, belongs to a vertex of outdegree increment greater than $\eta a_n$. No such vertex can be in the fringe $T_n[v]$, whose size is at most $\eta a_n$ since $v$ is good. All outdegrees are preserved by the transform. Thus such a jump would come from a vertex outside the fringe with original distance from $v$ in the integer range $k,\ldots,\ell-1$, contradicting \eqref{eq:away}. The third good-root condition then bounds the queue difference by $2\eta a_n$. For $k=0$ use $Z_{\widehat T_v}(-1)=0$ and compare with generation zero, whose size is one; this incurs at most one extra unit before dividing by $a_n$. Queue comparisons after extinction cause no difficulty by our convention in \eqref{eq:B}. This proves \eqref{eq:goodosc} at all relevant interpolation endpoints, hence for their convex combinations as well. Small initial $n$ are irrelevant in the limit.
+
+The distance profile is the average
+\[
+ f_n(x):=\frac{\Lambda_{T_n}(x/h_n)}{na_n}
+         =\int P_n^v(x)\,d\mu_n(v).
+\]
+At most a fraction $K_n(\eta)S_n(\delta+2h_n)$ of vertices violate \eqref{eq:away}, uniformly over $x$, by summing over macroscopic hubs. For any $x,z$ with $|x-z|\le\delta$, use \eqref{eq:goodosc} for all the other good vertices and the bound $2M_n(v)$ for the exceptional ones. Cauchy--Schwarz gives the uniform estimate
+\begin{equation}\label{eq:modulus}
+ \sup_{|x-z|\le\delta}|f_n(x)-f_n(z)|
+ \le4\eta+1/a_n+2\left(\int M_n(v)^2\,d\mu_n(v)\right)^{1/2}
+       \left(B_n^{1/2}+[K_n(\eta)S_n(\delta+2h_n)]^{1/2}\right).
+\end{equation}
+By \eqref{eq:UI} the square-width term is bounded in probability; for fixed $\eta$, $K_n(\eta)$ is tight; and Lemma \ref{lem:shell} controls $S_n(\delta+2h_n)$ uniformly as first $n\to\infty$ and then $\delta\downarrow0$. Equation \eqref{eq:bad} controls $B_n$ by Markov's inequality upon taking $R$ sufficiently large. More explicitly, for any prescribed increment tolerance and error probability, choose $\eta$ small enough that $4\eta$ is below half the tolerance, then bound the square-width term and $K_n$ in probability, then take $R$ large to make the bad-root fraction smaller than the needed fixed threshold in probability, and finally let $\delta\downarrow0$. Thus
+\[
+ \lim_{\delta\downarrow0}\limsup_n
+   \PP\bigl(\sup_{|x-z|\le\delta}|f_n(x)-f_n(z)|>\varepsilon\bigr)=0
+ \qquad(\varepsilon>0).
+\]
+This proves the required equicontinuity in probability. Notice that only the number, not the joint spatial convergence, of the macroscopic-degree vertices was needed. The argument applies in the normal domain as well; there $K_n(\eta)\to0$ in probability, making the exceptional-shell term unnecessary, and the limiting queue excursion is continuous. All the other bounds above were explicitly proved also in that domain.
+
+\section{Identifying the uniform functional limit}
+
+The supremum of $f_n$ is bounded by $(\int M_n(v)^2\,d\mu_n(v))^{1/2}$, which is tight. Its support is contained in $[0,h_n\operatorname{diam}(T_n)+h_n]$, a bounded-in-probability compact interval by \eqref{eq:dmetric}. Together with the established equicontinuity, the Arzel\`a--Ascoli tightness criterion gives tightness in $C_0([0,\infty))$. Joint tightness with $h_nH_n(n\,\cdot)$ follows from the marginal height convergence.
+
+We finish by identifying any subsequential joint limit $(H,F)$, not just the distribution of a test function of the profile. For $g_0$ any continuous compactly supported function on $[0,\infty)$, linear interpolation gives
+\begin{equation}\label{eq:interpolation}
+ \left|\int_0^\infty g_0(x)f_n(x)\,dx
+ -\frac1{n^2}\sum_{u,v\in T_n}g_0(d_n(u,v))\right|
+ \le \omega_{g_0}(h_n)+\frac{\|g_0\|_\infty}{2n}.
+\end{equation}
+Indeed the hat at each positive lattice distance has mass $h_n$ times its value, and varying $g_0$ over that hat changes its value by at most the modulus $\omega_{g_0}(h_n)$. Since $h_n/(na_n)=1/n^2$, the full interpolant masses sum to one except for the missing negative half of the zero-distance hat, of mass $1/(2n)$. This proves the estimate. Similarly the deterministic lexicographical distance formula used for \eqref{eq:dmetric} shows that the empirical-pair expression on the right is asymptotically equal to the continuous functional of the scaled height path that integrates $g_0(d(s,t))$ over uniform pairs $(s,t)\in[0,1]^2$. This follows by uniform closeness of the grid and linearly interpolated scaled-height pseudo distances (the scaled height processes have uniformly small moduli at grid mesh in probability by their uniform tightness and continuous limit).
+
+Passing jointly to a subsequential limit in \eqref{eq:interpolation} therefore gives
+\[
+ \int_0^\infty g_0(x)F(x)\,dx
+ =\int_0^1\int_0^1 g_0(d_H(s,t))\,ds\,dt
+\]
+almost surely. Take a single countable determining family of compactly supported test functions, then extend to all such functions by approximation on compact sets. The nonnegative continuous function $F$ is a density of the random measure determined by $H$. Since that measure has mass one and compact support, $F$ vanishes outside its support and is integrable with mass one; $F(0)=0$ since $f_n(0)=1/a_n$. Two continuous densities for the same measure must agree everywhere. Thus on the set of height paths admitting such a density, there is at most one possible $F$; this density is a measurable function of $H$ (for example use the pointwise limits of one-sided local interval averages at rational points, then the unique continuous extension, whose Borel sigma-field is generated by those evaluations). The subsequential identity shows that the normalized stable height law is concentrated on that set. All subsequential joint distributions are therefore the same law of $(H,\Lambda_\alpha)$. This establishes Theorem \ref{thm:main}.
+
+\section{Scope and prior work}
+The classical stable tree convergence and mass-local-time descriptions, the breadth-first excursion limit, and the pointed-tree transformation are prior inputs, credited precisely above. Uniform width tail bounds in the stable setting are also known in stronger form (Kortchemski \cite{KorTails}); we provided a short endpoint argument with full lattice span for the moment input required here. The new part of the principal distance-profile extension is the short-window $J_1$ localization to actual macroscopic offspring vertices combined with uniform all-center shell thinness in the metric limit, averaged over roots under the pointed transformation. It gives uniform rather than merely weak-measure convergence; it does not assume the individual rooted stable profiles have continuous limits. The source Problem 16.4 is broader than this theorem; no claim is made here about its other possible moment, higher derivative or unrooted weighted-tree extensions. Targeted literature searches on December 23, 2026, including the original question, stable pair-distance profiles and recent preprints, found the classical height/stable local time results but no matching uniform distance-profile theorem. Independent prior-art and mathematical audits were completed; external review and priority uncertainty remain.
+
+\begin{thebibliography}{9}
+\bibitem{BOJ} G. Berzunza Ojeda and S. Janson, The distance profile of rooted and unrooted simply generated trees, Combinatorics, Probability and Computing 31 (2022), 368--410. DOI 10.1017/S0963548321000304, Theorem 1.4, Proposition 14.8, Problem 16.4.
+\bibitem{Duq} T. Duquesne, A limit theorem for the contour process of conditioned Galton--Watson trees, Ann. Probab. 31 (2003), 996--1027.
+\bibitem{KorContour} I. Kortchemski, A simple proof of Duquesne's theorem on contour processes of conditioned Galton--Watson trees, arXiv:1109.4138, explicit periodic remark, Lemmas 1, 3, 4 and Theorems 2--3.
+\bibitem{Forest} T. Duquesne and J.-F. Le Gall, Random trees, L\'evy processes and spatial branching processes, Ast\'erisque 281 (2002), Section 2.6; arXiv:math/0509558.
+\bibitem{DLG} T. Duquesne and J.-F. Le Gall, Probabilistic and fractal aspects of L\'evy trees, Probab. Theory Relat. Fields 131 (2005), 553--603, arXiv:math/0501079, Theorems 4.2--4.3, 4.6 and equation (29).
+\bibitem{Ker} G. Kersting, On the height profile of a conditioned Galton--Watson tree, arXiv:1101.3656, Theorem 11, Lemma 14.
+\bibitem{KorTails} I. Kortchemski, Sub-exponential tail bounds for conditioned stable Bienaym\'e--Galton--Watson trees, arXiv:1504.04358v2, Theorem 1 and Theorem 17.
+\bibitem{BM} J. Bertoin and G. Miermont, The cut-tree of large Galton--Watson trees and the Brownian CRT, Ann. Appl. Probab. 23 (2013), 1469--1493, Proposition 2.
+\bibitem{Janson} S. Janson, Simply generated trees, conditioned Galton--Watson trees, random allocations and condensation, Probab. Surv. 9 (2012), 103--252, arXiv:1112.0510, Theorem 7.12 (preprint numbering).
+\end{thebibliography}
+\end{document}
+
