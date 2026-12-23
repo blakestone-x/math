@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Effective Non-coverability Beyond the Eleven Forbidden Borderline Spacings}
+\author{Blake Stone \\ Research review draft}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Question 10.1 of Kittipassorn--Phetmak--Sriamorn (arXiv:2611.13535v1) asks for explicit positive intervals of non-coverability beyond their eleven forbidden borderline spacings $2/\sqrt k$ for the triangular lattice covered by interior-disjoint closed unit disks. We prove that the uniform explicit choice $10^{-200}$ works at all eleven spacings. The value is deliberately very conservative; the contribution is an effective quantitative passage from their perfect-limit proof. We combine a Voronoi-cell stability estimate, a finite Dirichlet argument using the non-Eisenstein norm condition, and an exact integer mesh certificate of positive-width fences. This answers the explicit-$\varepsilon_k$ portion of the cited question; it does not determine the optimal neighborhoods or the minimum coverable spacing.
+\end{abstract}
+\section{Statement}
+Use the unit triangular lattice $\mathcal T=\mathbb Z e_1+\mathbb Z e_2$, where $e_1,e_2$ are unit vectors with angle $\pi/3$. Its scaling $\mathcal T_d=d\mathcal T$ is coverable if it is contained in the union of closed unit disks whose distinct centers are pairwise at least two apart. Let $\mathcal N(d)$ be the largest number of points of $\mathcal T_d$ contained in one closed unit disk.
+
+\begin{theorem}\label{main}
+Set
+\[
+ \mathcal K=\{14,20,22,23,24,32,33,34,42,55,85\}.
+\]
+For every $k\in\mathcal K$, every spacing in the closed interval
+\[
+ \left[\frac2{\sqrt k},\ \frac2{\sqrt k}+10^{-200}\right]
+\]
+is non-coverable.
+\end{theorem}
+Kittipassorn--Phetmak--Sriamorn~\cite{KPS}, Theorem B, establish non-coverability at each left endpoint and in Corollary 7.8 show the existence of an unspecified positive interval on its right. Their Theorem A supplies the adjacent non-coverable intervals on the left. Consequently our theorem supplies an explicit common $\varepsilon_k$ for every case in their Corollary 7.8(a), which is an express request in Question 10.1. We use their exact prior computation $\mathcal N(2/\sqrt k)=k$ and their rational fence offsets, strengthening the fence verification to a positive-width claim.
+
+\section{A uniform forbidden strip in normalized coordinates}
+Write lattice coordinates $(a,b)$ relative to $e_1,e_2$, so squared Euclidean length is $a^2+ab+b^2$. For each $k$ use the fence in~\cite[Table 2]{KPS} at offset $s=(t/80)(e_1+e_2)$, namely the union of all $\mathcal T$-translates of the segments $[s,s+e_1]$ and $[s,s+e_2]$. The resulting closed set $\mathcal F_k$ is the boundary network of a tiling by unit lattice parallelograms. The values of $t$ are recorded in the table below.
+
+\begin{lemma}\label{strip}
+For each $k\in\mathcal K$, any point $x$ with $\dist(x,\mathcal F_k)\le 2\cdot10^{-5}$ satisfies
+\[
+ \#(\mathcal T\cap D(x,\sqrt k/2))\le k-1.
+\]
+\end{lemma}
+\begin{proof}
+It suffices to work near one of the two segments at the given offset, because lattice translations preserve counts and exchanging coordinates interchanges the two segments. Use the grid $p_j=s+(j/10000)e_1$, $0\le j\le10000$. Any point in the asserted strip is within $7\cdot10^{-5}$ of one of these grid points (up to translation and the coordinate exchange). Since $\sqrt{k}/2<5$, for every $k\in\mathcal K$ we have
+\[
+ (\sqrt{k}/2+7\cdot10^{-5})^2<k/4+1/1000.
+\]
+We verified with exact integer arithmetic that every grid point has fewer than $k$ lattice points at squared distance at most $k/4+1/1000$. Here is the complete finite test. At the grid point the two coordinate numerators with denominator $10000$ are $(125t+j,125t)$. For each integer lattice point $(a,b)$ in $[-8,8]^2$, compare
+\[
+ (125t+j-10000a)^2+
+ (125t+j-10000a)(125t-10000b)+(125t-10000b)^2
+\]
+with $25000000k+100000$. The tested square contains every possible lattice point in the inflated disk: the radius is below five, and squared norm is at least three quarters of the square of either coordinate difference, bounding both coordinate differences by six; grid-center coordinates lie in $[0,2]$. We take the slightly larger square $[-8,8]^2$ to avoid endpoint issues. The accompanying checker \texttt{kps-effective-fence-mesh-0147.py} exhausts all $110011$ grid centers, giving:
+\[
+\begin{array}{rrr}
+\toprule
+k&t&\text{maximum count on inflated-radius grid}\\
+\midrule
+14&13&13\\20&1&19\\22&7&21\\23&5&22\\24&1&23\\32&7&31\\
+33&1&32\\34&5&33\\42&1&40\\55&11&53\\85&3&83\\
+\bottomrule
+\end{array}
+\]
+Thus the entire closed strip is forbidden to centers of disks containing $k$ points, as required. The finite integer certificate uses no floating-point computations.
+\end{proof}
+
+If $d\ge d_k=2/\sqrt k$, the normalized radius $1/d$ is at most $\sqrt{k}/2$. A physical disk center $c$ with $n_c=k$ points of $\mathcal T_d$ therefore has its normalized center $c/d$ at distance strictly greater than $2\cdot10^{-5}$ from $\mathcal F_k$.
+
+\section{Quantitative Voronoi geometry}
+Let $C$ be a two-separated center set whose Voronoi cells are bounded. For $c\in C$, let $V_c$ be its Voronoi cell. By the cell argument in~\cite[Lemma 7.1]{KPS}, each cell has area at least $2\sqrt3$. We give a stability estimate in a form that will allow long nearly straight chains.
+
+\begin{lemma}\label{cell}
+Suppose $0<\gamma\le 10^{-6}$ and $|V_c|-2\sqrt3\le\gamma$. Then $c$ has six distinct neighbors at distances in $[2,2+200\gamma]$. There cannot be seven distinct centers at distances in that range from $c$. If the six near neighbors are listed in cyclic angular order, each angular gap differs from $\pi/3$ by at most $20(200\gamma)$.
+\end{lemma}
+\begin{proof}
+Translate $c$ to the origin and put $a_0=\pi/3$, $b_0=\sqrt3/\pi$. For each edge $e$ of the cell, let $\varphi_e\in(0,\pi)$ be its angle at the origin and $T_e$ the cell triangle over that edge. The edge is a perpendicular bisector to a distinct neighbor, at distance $h_e\ge1$ from the origin. The inequalities used in~\cite[Lemma 7.1]{KPS} are
+\[
+ |T_e|\ge\max\{(2/3)\sin\varphi_e,\ h_e^2\tan(\varphi_e/2)\},\qquad
+ \sum_e\varphi_e=2\pi .
+ \tag{2}
+\]
+For reference, the first lower bound uses the fact that every cell vertex is at least $2/\sqrt3$ from the origin (it is equidistant from three pairwise two-separated centers). The second follows by writing the triangle area as $h_e^2(\tan b-\tan a)/2$ for signed endpoint angles with $b-a=\varphi_e$, and using $\cos a\cos b\le(1+\cos(b-a))/2$.
+
+Define $g(\varphi)=\max\{(2/3)\sin\varphi,\tan(\varphi/2)\}-b_0\varphi$. We claim
+\[
+ g(\varphi)\ge \frac1{20}\min\{\varphi,|\varphi-a_0|\}\qquad(0<\varphi<\pi).
+ \tag{3}
+\]
+On $[0,a_0]$, $(2/3)\sin\varphi-b_0\varphi$ is concave, is zero at both endpoints and has value $1/3-\sqrt3/6$ at the midpoint. The chord bounds on the two halves give (3), since the resulting slope magnitude $(2-\sqrt3)/\pi$ exceeds $1/20$. For $\varphi\ge a_0$, $\tan(\varphi/2)-b_0\varphi$ is convex with value zero at $a_0$ and derivative $2/3-\sqrt3/\pi>1/20$ there. This gives (3) in the other range.
+
+Now
+\[
+ \sum_e (|T_e|-b_0\varphi_e)=|V_c|-2\sqrt3\le\gamma
+\]
+and each term is nonnegative. Call an edge large if $\varphi_e\ge a_0/2$. By (3), the sum of the angles of the other edges plus the sum of $|\varphi_e-a_0|$ over large edges is at most $20\gamma$. Hence if there are $r$ large edges then $|2\pi-r a_0|\le20\gamma<a_0/2$, forcing $r=6$.
+
+For a large edge, $|\varphi_e-a_0|\le20\gamma$, so $\varphi_e\in[\pi/4,\pi/2]$, $\tan(\varphi_e/2)>1/4$, and the derivative of $\tan(\varphi/2)$ is at most one on this interval. The bound $b_0<1$ and the equality $\tan(a_0/2)=b_0a_0$ give
+\[
+ |b_0\varphi_e-\tan(\varphi_e/2)|\le 40\gamma.
+\]
+Also $|T_e|\le b_0\varphi_e+\gamma$. Therefore by (2),
+\[
+ h_e^2\le \frac{b_0\varphi_e+\gamma}{\tan(\varphi_e/2)}
+ \le 1+164\gamma.
+\]
+The corresponding neighbor has distance $2h_e\le2+164\gamma<2+200\gamma$. Each distinct large edge corresponds to a distinct neighbor, since the perpendicular bisector and its defining center determine each other.
+
+Put $\delta=200\gamma\le1/1000$. For any two neighbors at distances $r,s\in[2,2+\delta]$ from the origin and minor angular separation $\theta$, their mutual separation gives
+\[
+ 4\le (r-s)^2+4rs\sin^2(\theta/2)
+ \le \delta^2+4(2+\delta)^2\sin^2(\theta/2).
+\]
+Thus $\sin(\theta/2)\ge(2-\delta)/(2(2+\delta))\ge1/2-\delta$, where the first inequality also uses $\sqrt{4-\delta^2}\ge2-\delta$. The derivative of $\arcsin$ on $[1/2-\delta,1/2]$ is at most two, so $\theta\ge\pi/3-4\delta$. Seven near neighbors would require seven cyclic gaps each at least $\pi/3-4\delta$, whose sum exceeds $2\pi$, impossible. For exactly six near neighbors all cyclic gaps are at least $\pi/3-4\delta$ and by summation each is at most $\pi/3+20\delta$. This proves the lemma.
+\end{proof}
+
+\section{Existence of a large good patch for a near-borderline covering}
+Assume for contradiction that $\mathcal T_d$ is coverable for some $d\in[d_k,d_k+10^{-200}]$ and $k\in\mathcal K$. Put
+\[
+ \rho=\frac{2}{\sqrt3\,d^2},\quad n_c=|\mathcal T_d\cap D(c,1)|,\quad
+ \gamma=10^{-100},\quad L=10^{26},\quad B=10L=10^{27}.
+\]
+Since $1/5<d<1$, we have $1<\rho<30$. Every point of the plane is within $d/\sqrt3<1$ of a lattice point, and that lattice point has a covering disk center within distance one. Therefore every point is within distance two of some center. In particular all Voronoi cells are bounded and contained in their center's closed radius-two disk. Closed cells have disjoint interiors up to boundaries; the separation ensures local finiteness.
+
+The source's value $\mathcal N(d_k)=k$ and monotonicity of $\mathcal N$ (from scaling) give $n_c\le k$. Define the nonnegative defect
+\[
+ \Delta(c)=\rho(|V_c|-2\sqrt3)+(k-n_c)\ge0.
+\]
+Call a center bad if $n_c<k$ or $|V_c|>2\sqrt3+\gamma$. A bad center has $\Delta(c)\ge\gamma$.
+
+For $R\ge2$, the cells of centers in $D(0,R)$ lie in $D(0,R+2)$; every lattice point in $D(0,R-1)$ belongs to at least one disk with center in $D(0,R)$. The triangular lattice Voronoi cells, each of area $1/\rho$ and radius $d/\sqrt3<1$, show that the latter lattice-point count is at least $\rho\pi(R-2)^2$. Thus
+\[
+ \sum_{c\in C\cap D(0,R)}(\rho|V_c|-n_c)
+ \le \rho\pi((R+2)^2-(R-2)^2)\le1000R.
+\]
+The last inequality follows from $8\rho\pi<8\cdot30\cdot4<1000$. The centers in $D(0,R)$ have disjoint open unit disks contained in $D(0,R+1)$, so there are at most $(R+1)^2$ centers there. Put $h=k-4/d^2$; then $0\le h\le 1000\cdot10^{-200}=10^{-197}$, since $8/d^3<1000$ for $d>1/5$. From the definition of $\Delta$,
+\[
+ \#\{c\in C\cap D(0,R):c\text{ bad}\}
+ \le \frac{1000R+h(R+1)^2}{\gamma}.
+ \tag{4}
+\]
+If every point of the plane were within distance $B$ of a bad center, the radius-$B$ disks around bad centers in $D(0,R)$ would cover $D(0,R-B)$ for all $R>B$. Comparing their areas and using (4) would give
+\[
+ (R-B)^2\le B^2\frac{1000R+h(R+1)^2}{\gamma}.
+\]
+Dividing by $R^2$ and taking $R\to\infty$ would imply $1\le B^2 h/\gamma\le10^{-43}$, impossible. Hence there is a point $y$ with no bad center within $B$. There is a center $c_0$ within two of $y$ by the covering property. All centers within $B$ of $y$ are good: their cells have deficit at most $\gamma$ and their disks contain exactly $k$ lattice points.
+
+\section{A nearly straight chain through the good patch}
+Set $\delta=200\gamma$. Starting at $c_0$, choose any of its six near neighbors $c_1$ from Lemma~\ref{cell}, and write $u_0=(c_1-c_0)/\|c_1-c_0\|$. Inductively, if $c_{j-1},c_j$ have been chosen, the predecessor lies at distance in $[2,2+\delta]$ from $c_j$. The latter has six near neighbors by goodness, and there cannot be a seventh by Lemma~\ref{cell}; thus its predecessor is one of those six. Choose $c_{j+1}$ as the third near neighbor following the predecessor in cyclic order (an approximate opposite neighbor). The angular gap estimate in Lemma~\ref{cell} implies that the forward step changes direction by at most $60\delta$ at each iteration. Every step has length at most $2+\delta<3$, and the first $L$ steps remain within $3L+2<B$ of $y$, so all the centers used are good.
+
+If $1\le j\le L$, the angle between the $j$th forward step and $u_0$ is at most $60\delta(j-1)$ (interpreting angular difference along the chosen sequence). The Euclidean distance between two unit vectors is at most their angular difference. Hence
+\[
+ \|(c_j-c_{j-1})-2u_0\|\le\delta+120\delta(j-1).
+\]
+Summing these bounds gives, for every $0\le m\le L$,
+\[
+ \|c_m-c_0-2mu_0\|\le 200L^2\delta.
+\]
+Normalize centers by $d$, and put $v=\sqrt k\,u_0=2u_0/d_k$ and $x_0=c_0/d$. Since $d,d_k>1/5$, we obtain
+\[
+ \|c_m/d-x_0-mv\|\le 1000 L^2\delta+50L\cdot10^{-200}
+ <10^{-40}.
+ \tag{5}
+\]
+In particular the normalized centers trace a long near-arithmetic progression of step length $\sqrt k$, and every member has distance more than $2\cdot10^{-5}$ from the fence by Lemma~\ref{strip}.
+
+\section{The non-norm arithmetic forces a fence crossing}
+We use a finite version of the irrational-orientation obstruction in~\cite[Section 7]{KPS}. For each $k\in\mathcal K$, some prime $p\equiv2\pmod3$ appears in $k$ to an odd exponent, as listed in that source. Every integer norm $a^2+ab+b^2$ has even valuation at such a prime: if it is divisible by $p$, both $a$ and $b$ must be divisible by $p$, since $r^2+r+1$ has no root modulo $p$ (a nontrivial root would give order three in the multiplicative group; at $p=2$ this is also immediate). Iterating proves the even-valuation property. Consequently $q^2 k$ is not a lattice-vector squared norm for any positive integer $q$.
+
+Put $M=10^6$. Subdivide the torus's coordinate unit square into $M^2$ equal half-open squares. Among the $M^2+1$ multiples $0,v,\ldots,M^2v$ modulo $\mathcal T$, two occupy the same square. Their difference gives $q$ with $1\le q\le M^2$ and $\lambda\in\mathcal T$ such that
+\[
+ u=qv-\lambda,\qquad \|u\|<2/M.
+\]
+The vector $u$ is nonzero by the preceding non-norm condition. Moreover integer norm separation gives
+\[
+ 1\le |\|\lambda\|^2-q^2 k|
+ \le \|u\|(2q\sqrt k+\|u\|)\le 21q\,\|u\|,
+\]
+using $\sqrt k<10$ and $\|u\|<1$. Thus $\|u\|\ge1/(21q)$.
+
+The ray $x_0+t u$ exits the fence-cell parallelogram containing $x_0$ within travel distance two (its diameter is at most two); if $x_0$ was on the fence already, it would contradict Lemma~\ref{strip} directly. Let $t_*\ge0$ be a crossing parameter with $t_*\le2/\|u\|$. Choose a nonnegative integer $t$ within one of $t_*$, for instance its floor. Then
+\[
+ t\le 3/\|u\|\le63q,\qquad
+ \dist(x_0+t u,\mathcal F_k)\le\|u\|<2\cdot10^{-6}.
+\]
+Set $m=tq\le63M^4<10^{26}=L$. By lattice periodicity,
+\[
+ \dist(x_0+m v,\mathcal F_k)
+ =\dist(x_0+t u+t\lambda,\mathcal F_k)
+ =\dist(x_0+t u,\mathcal F_k)<2\cdot10^{-6}.
+\]
+Putting this together with (5), we find
+\[
+ \dist(c_m/d,\mathcal F_k)<2\cdot10^{-6}+10^{-40}<2\cdot10^{-5}.
+\]
+This contradicts the fact that the good center $c_m$ contains $k$ lattice points. Theorem~\ref{main} follows.
+
+\section{Scope and prior work}
+The proof follows the qualitative geometry and arithmetic of Kittipassorn--Phetmak--Sriamorn~\cite{KPS}, who already established all eleven endpoint exclusions, the exact count bound at each endpoint, the regular-hexagon equality case, and the offset fences. The quantitative elements supplied here are a stable six-neighbor criterion, a positive-width exact fence test, an explicit finitely bounded Dirichlet crossing, and a uniform slack/patch calculation. A targeted literature search on 23 December 2026 found the explicit request in their Question 10.1 and no matching uniform quantitative estimate. The constants are deliberately oversized for auditability; we claim no sharpness for $10^{-200}$. Resolving the entire open gap $(2/\sqrt{14},2/\sqrt{13})$ and the value of the first coverable spacing remain open here.
+
+\begin{thebibliography}{9}
+\bibitem{KPS} T. Kittipassorn, N. Phetmak and K. Sriamorn, \emph{Covering the Triangular Lattice with Non-Overlapping Unit Disks}, arXiv:2611.13535v1 (2026), Theorems A, B, Corollary 7.8, Table 2, Section 7 and Question 10.1, \url{https://arxiv.org/abs/2611.13535v1}.
+\end{thebibliography}
+\end{document}

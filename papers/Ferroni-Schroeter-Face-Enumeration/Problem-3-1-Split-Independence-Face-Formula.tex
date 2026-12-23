@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\1}{\mathbf 1}
+\title{An explicit face enumeration formula for split matroid independence polytopes}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ferroni and Schr\"oter ask for a formula for the face vector of the independence polytope of a connected split matroid. We answer their Problem 3.1 by decomposing the face polynomial into the contribution of the base facet and an explicit sum of corrections from individual split inequalities. Below the base facet, two split cuts can never be simultaneously tight or violated. Consequently the pair-intersection corrections necessary for base polytopes disappear from the remaining face count. Our formula consists of binomial sums together with the authors' established base-polytope formula, so the same cyclic-flat and modular-pair data determine the independence-polytope face numbers. Cartesian products extend the result to disconnected split matroids.
+\end{abstract}
+
+\section{Notation and result}
+For a matroid $M$ on $n$ elements, write $I(M)$ for the convex hull of indicators of its independent sets and $P(M)$ for its base polytope. For a polytope $Q$, let $\F_Q(t)=\sum_i f_i(Q)t^i$ count its nonempty faces by dimension. For rank $k>0$, $P(M)$ is the face of $I(M)$ at total coordinate sum $k$ (a facet for connected matroids on at least two elements). Define
+\[
+ B_M(t)=\F_{I(M)}(t)-\F_{P(M)}(t).
+\]
+This enumerates precisely the faces of $I(M)$ not contained in $P(M)$: every face of a face is a face of the whole polytope.
+
+Ferroni and Schr\"oter \cite[Problem 3.1, Section 3.1]{FS} ask for a formula for $\F_{I(M)}$ when $M$ is (connected) split. We will use their established formula for $\F_{P(M)}$ and explicitly calculate $B_M$. The hypergraph characterization of B\'erczi, Kir\'aly, Schwarcz, Yamaguchi and Yokoi \cite[Theorems 6 and 11]{BKSYY} supplies, for every connected nontrivial split matroid, the proper cyclic flats $H_1,\ldots,H_s$ of ranks $r_i$ and sizes $h_i$ such that independent sets are exactly those of size at most $k$ meeting each $H_i$ in at most $r_i$ elements, and
+\begin{equation}\label{eq:split}
+ |H_i\cap H_j|\leq r_i+r_j-k\quad(i\ne j),\qquad
+ |E\setminus H_i|+r_i\geq k .
+\end{equation}
+The uniform case has no such flats.
+
+Set
+\begin{equation}\label{eq:bu}
+ B_{k,n}^{\rm unif}(t)=\sum_{a=0}^{k-1}\binom na (1+t)^{n-a}.
+\end{equation}
+For integers $h,r$ with $0<r<k$ and $r<h<n$, define
+\begin{align}
+ B_{r,k,h,n}(t)=
+ \sum_{a,b,p,q} &\binom ha\binom{h-a}p
+       \binom{n-h}b\binom{n-h-b}q \nonumber\\
+ {}\times\Big[
+ &\1_{\{a+b<k,\ a<r\ \mathrm{or}\ (a+b<k,\ a=r,\ p=0)\}}t^{p+q}
+ \nonumber\\
+ &+\1_{\{a<r<a+p,\ r+b<k\}}t^{p+q-1}
+ \Big].\label{eq:one}
+\end{align}
+The summation ranges over $0\leq a\leq h$, $0\leq p\leq h-a$, $0\leq b\leq n-h$, $0\leq q\leq n-h-b$. An indicator-zero term is omitted, so no negative powers appear.
+
+\begin{theorem}\label{thm:main}
+For a connected split matroid $M$ of rank $0<k<n$ on $n$ elements, with $\lambda_{r,h}$ the number of proper nonempty cyclic flats of rank $r$ and size $h$,
+\begin{equation}\label{eq:main}
+ \boxed{\quad
+ \F_{I(M)}(t)=\F_{P(M)}(t)+B^{\rm unif}_{k,n}(t)
+     +\sum_{r,h}\lambda_{r,h}\left(B_{r,k,h,n}(t)-B^{\rm unif}_{k,n}(t)\right).
+ \quad}
+\end{equation}
+In particular the same matroid data $\lambda_{r,h},\mu_{\alpha,\beta,a,b}$ as in \cite[Theorem 2.5]{FS}, together with $k,n$, determine the entire independence-polytope face polynomial. This supplies an explicit binomial-sum formula for Problem 3.1 of that paper.
+\end{theorem}
+
+\section{The geometry below the base facet}
+We first verify the polytope description
+\begin{equation}\label{eq:description}
+ I(M)=Q_M:=\{x\in[0,1]^E:x(E)\leq k,\quad x(H_i)\leq r_i\ (1\leq i\leq s)\}.
+\end{equation}
+Every independent-set indicator belongs to $Q_M$. Conversely every point of $Q_M$ can be increased coordinatewise to a point of $Q_M$ on $x(E)=k$. To see this, fix $x\in Q_M$ and maximize total sum among the points $y\in Q_M$ with $y\geq x$. If $y(E)<k$, at most one cut inequality can be tight, since for all distinct $i,j$,
+\begin{equation}\label{eq:strict}
+ y(H_i)+y(H_j)
+ \leq y(E)+|H_i\cap H_j|<k+|H_i\cap H_j|\leq r_i+r_j .
+\end{equation}
+If there is no tight cut, an unsaturated coordinate can be increased slightly. If $H_i$ is tight, then some coordinate outside $H_i$ is unsaturated: otherwise $y(E)=r_i+|E\setminus H_i|\geq k$ by \eqref{eq:split}. Increasing such an outside coordinate slightly again stays feasible. Both contradict maximality. Thus the maximum is at total $k$.
+
+The intersection of $Q_M$ with $x(E)=k$ is the base polytope by the split flacet description \cite[proof of Theorem 11]{BKSYY}. Hence a maximizing $y$ is a convex combination of basis indicators. Sample a basis from this combination, then independently retain each selected element $e$ with probability $x_e/y_e$ when $y_e>0$ (and never retain a zero-marginal element). The resulting independent-set indicator has expectation $x$. This proves \eqref{eq:description}.
+
+Equation \eqref{eq:strict}, valid for every cube point with total $<k$, implies a stronger local separation: whenever one cut is tight or violated, every other cut is strictly slack. This is precisely the reason our new contribution has no pair-correction terms.
+
+\section{Counting old and new nonbase faces}
+A coordinate pattern specifies explicitly which coordinates are zero, which are one, and which are strictly between zero and one on a relative interior. For a polytope defined by finitely many affine equalities and inequalities, a realized pattern of tight inequalities specifies exactly one face; conversely, every face has a unique tight pattern on its relative interior. We only consider realized patterns at a point of total $<k$, so the global total inequality is not tight.
+
+For the uniform polytope (the cube truncated by total at most $k$), a coordinate pattern with $a$ fixed ones and $p$ free coordinates is realized at total $<k$ exactly when $a<k$. One can choose all free coordinates positive and sufficiently small. Such a face has dimension $p$. The choices of its fixed ones, then free coordinates, give \eqref{eq:bu}.
+
+Next take one cut $H$ of size $h$ and rank $r$. In a coordinate pattern let $a$ and $b$ be the number of fixed ones inside and outside $H$, and $p,q$ the corresponding numbers of free coordinates. There are precisely the binomial-product number of patterns in \eqref{eq:one}. We count two disjoint types of nonbase faces.
+
+First, an old coordinate pattern survives with unchanged dimension whenever $a+b<k$ and either $a<r$ or $a=r,p=0$. In the first case choose all free coordinates sufficiently small, yielding strict cut slack. In the second case the cut equality is automatic on the entire coordinate pattern because no coordinate of $H$ is free. The face is then still a coordinate-pattern face and has the same dimension $p+q$. Conversely if $a>r$, or if $a=r$ and some coordinate of $H$ is free, no point in the pattern's relative interior satisfies the cut. This proves the first term of \eqref{eq:one}.
+
+Second, a genuinely new face in this coordinate pattern occurs when the cut is tight but not automatic. Its existence at total $<k$ is equivalent to
+\[
+ a<r<a+p,\qquad r+b<k.
+\]
+The inside free coordinates can then be taken strictly between zero and one with sum $r-a$, while the outside free coordinates are chosen sufficiently small. Its dimension is $p+q-1$. Conversely, a nonautomatic tight cut must have a nonempty set of inside free coordinates with precisely such a strictly interior sum, and the total constraint gives $r+b<k$. This proves the second term of \eqref{eq:one}. If a cut is tight only when all such inside coordinates are zero or one, this is another coordinate pattern and is already correctly counted. This completes the exact single-cut enumeration.
+
+\section{Additivity for nonbase faces}
+For the general split system, an old coordinate pattern with total feasible below $k$ is retained exactly when it survives every individual cut. Indeed, if it survives every cut, then for each inequality either its tightness is automatic on the pattern, or the fixed-one sum is strictly below the rank bound. Choosing all free coordinates sufficiently small gives a simultaneous feasible relative-interior point. Conversely surviving all implies surviving each. An old pattern can disappear due to at most one cut: if it fails two cuts individually, every point in its relative interior of total $<k$ violates both, contrary to \eqref{eq:strict}. Thus old-pattern losses add individually.
+
+Every genuinely new face below total $k$ must have exactly one nonautomatic tight cut, by \eqref{eq:strict}; it then appears in the corresponding single-cut enumeration. All additional cut inequalities are strictly slack at every point of that face below total $k$, so its relative-interior dimension and tight pattern are unaltered in the full system. No new face is counted under two cuts. This gives
+\[
+ B_M=B^{\rm unif}_{k,n}+\sum_{i=1}^s
+       \left(B_{r_i,k,h_i,n}-B^{\rm unif}_{k,n}\right).
+\]
+Adding the base-facet contribution and grouping by rank and size proves \eqref{eq:main}.
+\qed
+
+\section{Combining with the existing base-polytope formula}
+
+For completeness, the inputs to the cited explicit base formula can be specified without constructing a face lattice. Let $u_{r,k,h,n}$ and $w_{\alpha,\beta,a,b}$ be the explicit binomial-sum polynomials of \cite[Propositions 2.7--2.8]{FS}. For each unordered modular pair of proper cyclic flats $F,G$, record the ranks above the intersection $\alpha,\beta$ and the sizes of the differences $a,b$ in the ordering convention of that article; let $\mu_{\alpha,\beta,a,b}$ count these pairs. Write
+\[
+ \F_{\Delta_{k,n}}(t)=\binom nk+
+ \sum_{j=1}^{n-1}\binom n{j+1}
+       \left(\sum_{\ell=1}^{j}\binom{n-j-1}{k-\ell}\right)t^j ,
+\]
+the elementary hypersimplex face formula (\cite[Example 2.1]{FS}). The established base formula is
+\[
+ \F_{P(M)}(t)=\F_{\Delta_{k,n}}(t)
+ -\sum_{r,h}\lambda_{r,h}u_{r,k,h,n}(t)
+ -\sum_{\alpha,\beta,a,b}\mu_{\alpha,\beta,a,b}w_{\alpha,\beta,a,b}(t).
+\]
+Therefore the unified independence formula is
+\begin{align*}
+ \F_{I(M)}(t)={}&
+ \F_{\Delta_{k,n}}(t)+B^{\rm unif}_{k,n}(t)\\
+ &-\sum_{r,h}\lambda_{r,h}
+ \left(u_{r,k,h,n}(t)+B^{\rm unif}_{k,n}(t)-B_{r,k,h,n}(t)\right)
+ -\sum_{\alpha,\beta,a,b}\mu_{\alpha,\beta,a,b}w_{\alpha,\beta,a,b}(t).
+\end{align*}
+All terms have explicit binomial-sum evaluations, the first two from the uniform case, the new correction from \eqref{eq:one}, and the base correction polynomials from the cited propositions. No optimization over polytopes or full face-lattice enumeration is required.
+
+The result extends to arbitrary disconnected split matroids by the direct sum decomposition into connected split components. Independence polytopes, just like base polytopes, multiply under direct sums, and face polynomials multiply under Cartesian products. Singleton loops contribute $1$ (a point), singleton coloops contribute $2+t$ (a segment). For a uniform matroid of positive rank, the same uniform counting formula applies, with the base polynomial treated as $t^0$ when $k=n$; at rank zero the whole polytope is a point. Thus the boundary cases are covered.
+
+\section{Small exact example}
+The two connected sparse paving matroids of rank three on six elements in \cite[Example 2.6]{FS} each have two circuit-hyperplanes of size three, rank two. They differ in whether the two hyperplanes are disjoint or meet in a singleton. For both we find from our binomial formulas
+\[
+ \begin{split}
+ B^{\rm unif}_{3,6}&=22+96t+165t^2+140t^3+60t^4+12t^5+t^6,\\
+ B_{2,3,3,6}&=22+96t+166t^2+143t^3+63t^4+13t^5+t^6.
+ \end{split}
+\]
+Thus in both examples $B_M=22+96t+167t^2+146t^3+66t^4+14t^5+t^6$. The base face polynomials are different by $t^2+t^3$, as explained in the source, so their independence-polytope face vectors, from low to high dimension, are respectively
+\[
+ (40,168,269,206,80,15,1),\qquad
+ (40,168,268,205,80,15,1).
+\]
+These values also agree with direct finite enumeration: represent each face as the intersection of those original inequalities tight on its relative interior, keep its independent-set vertices, deduplicate the resulting nonempty vertex subsets, and compute their affine dimensions. The example illustrates that the pair corrections remain necessary on the base facet but not below it.
+
+\section*{References and attribution}
+The independent-set-polytope formula is the contribution of this note. We rely explicitly on the established hypergraph characterization and base-polytope enumeration rather than claiming to reprove them.
+
+\begin{thebibliography}{9}
+\bibitem{FS}
+L.~Ferroni and B.~Schr\"oter,
+\emph{Face enumeration for split matroid polytopes},
+Combinatorics, Probability and Computing \textbf{34} (2025), 528--544,
+\href{https://doi.org/10.1017/S0963548325000021}{doi:10.1017/S0963548325000021};
+preprint \url{https://arxiv.org/abs/2310.05487}.
+\bibitem{BKSYY}
+K.~B\'erczi, T.~Kir\'aly, T.~Schwarcz, Y.~Yamaguchi and Y.~Yokoi,
+\emph{Hypergraph characterization of split matroids},
+Journal of Combinatorial Theory, Series A \textbf{194} (2023), 105697,
+\href{https://doi.org/10.1016/j.jcta.2022.105697}{doi:10.1016/j.jcta.2022.105697};
+preprint \url{https://arxiv.org/abs/2202.04371}.
+\end{thebibliography}
+\end{document}
+

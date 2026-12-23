@@ -524,3 +524,11 @@ Additional audited results will be added in subsequent batches.
 - [Subcubic](../../Graph-Coloring/DP-Color-Functions-Subcubic-Arbitrary-Girth-0141/README.md) and [regular](../../Graph-Coloring/DP-Color-Functions-Regular-Arbitrary-Girth-0143/README.md) DP-color-function pathology transfer.
 
 - [Riis Q4 seven-profile common-length minimum exactly 36](../../Combinatorial-Games/Riis-Seven-Profile-Exact-Minimum-36-0141/README.md): author exact full runs and independent mathematical, constant and final-component checks passed; complete second sweep interrupted, no false independent replay claim.
+
+- [All k≥33 linear-hypergraph transversal bound counterexamples](../../Graph-Coloring/Henning-Yeo-Linear-Hypergraph-Transversal-Uniformity-33-0144/README.md).
+- [Two additional verified Riis Lean parent-stage bridges](../../Combinatorial-Games/Riis-Lean-Parent-Bridges-0147/README.md).
+- [Ferroni–Schröter integrated papers, full Problems 3.1 and 3.5](../../papers/Ferroni-Schroeter-Face-Enumeration/README.md).
+- [Integrated HJY monomial and Schur–Agler gap papers](../../papers/Huang-Ji-Yin-Gap-Spectra/README.md).
+
+- [Honeycomb last undecided borderline resolved](../../Discrete-Geometry/KPS-Honeycomb-Last-Borderline-Spacing-0154/README.md).
+- [KPS Q10.1 eleven explicit forbidden endpoint neighborhoods](../../Discrete-Geometry/KPS-Effective-Eleven-Forbidden-Endpoint-Neighborhoods-0147/README.md).

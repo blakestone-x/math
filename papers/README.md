@@ -5,6 +5,8 @@ A small selection of integrated, independently internally audited manuscripts, a
 | Manuscript | Mathematical scope | Verification |
 |---|---|---|
 | [Riis arithmetic classification, Q2 and rational decision](Riis-Arithmetic-Rational-Pattern-Races/README.md) | Two full named questions and general rational algorithm | Independent component and integrated audits; pinned proof and code supplement |
+| [Ferroni–Schröter face enumeration](Ferroni-Schroeter-Face-Enumeration/README.md) | Complete Problem 3.1 formula and Problem 3.5 counterexamples including rank three | Independent integrated audit and exact seven-case checker |
+| [Huang–Ji–Yin gap spectra](Huang-Ji-Yin-Gap-Spectra/README.md) | Monomial and rational Schur–Agler classes; unrestricted problem open | Independent integration audit |
 | [Two conjectures of Eur](Eur-Rank-Volumes/README.md) | Sharp minimum shifted rank volume and connectivity | Independent integrated mathematical audit |
 | [Exact even-palette dual-DP count and rigidity](Dual-DP-Even-Palettes/README.md) | Mudrock–Sharbel Q4; explicit formula and classification | Independent integrated audit; exact pinned Lean 4 theorem declarations and replay links |
 | [Mixed even–odd cycle inequalities](Mixed-Cycle-Homomorphism-Inequalities/README.md) | BRRW Problem 6 | Independent integrated mathematical audit |

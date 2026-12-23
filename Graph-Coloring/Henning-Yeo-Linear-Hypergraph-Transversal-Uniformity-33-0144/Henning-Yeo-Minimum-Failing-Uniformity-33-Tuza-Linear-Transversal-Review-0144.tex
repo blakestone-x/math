@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The minimum failing uniformity for a linear-hypergraph transversal conjecture is at most 33}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 2026 --- manuscript for independent review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Henning and Yeo asked for the least uniformity $k_{\min}$ for which a linear $k$-uniform hypergraph violates $\tau(H)\le(n+m)/(k+1)$. Their original result gave $5\le k_{\min}\le166$, and their later work reduced the upper bound to 60. We show $k_{\min}\le33$, in fact by connected, 16-regular, 33-uniform linear hypergraphs of arbitrarily large order and any prescribed fixed incidence girth. The proof is a first moment calculation in the regular bipartite incidence configuration model, with a rigorous integer certificate for a strict entropy inequality and a direct short-cycle factorial-moment argument. 
+\end{abstract}
+\section{Statement and context}
+A hypergraph is linear if distinct edges intersect in at most one vertex; it is $k$-uniform if each edge has size $k$, and $d$-regular if every vertex belongs to $d$ edges. A transversal meets every edge and $\tau(H)$ is the minimum size of such a set. In \cite[Problem 1]{HY}, Henning and Yeo asked for the smallest $k_{\min}$ admitting a linear $k$-uniform hypergraph violating
+\[
+ \tau(H)\le\frac{n(H)+m(H)}{k+1}.
+\]
+Their Theorem 8 gave $5\le k_{\min}\le166$, and their 2020 monograph \cite[p.~157, immediately after Observation 10.8]{Book} records the later improvement $k_{\min}\le60$. Their subsequent lower-bound paper \cite{Later} gives general further estimates for the linear Tuza constants. We improve the confirmed upper bound, without claiming the exact value of $k_{\min}$ or settling their specific conjecture at uniformity five. A targeted literature search on December 23, 2026 for this named problem and bounds at uniformity 33 found no matching result; novelty remains provisional pending broader and external review.
+
+\begin{theorem}\label{main}
+For each fixed positive integer $g$, there exist connected, 16-regular, 33-uniform linear hypergraphs $H$ of arbitrarily large order whose incidence graph has girth at least $g$ and
+\[
+ \tau(H)>\frac7{160} n(H)>\frac{n(H)+m(H)}{34}.
+\]
+Consequently $k_{\min}\le33$, and the linear Tuza constant at uniformity 33 is at least $33/1120$.
+\end{theorem}
+The numerical coefficient in the last statement follows from regularity:
+$m(H)=16n(H)/33$, so
+\[
+ \frac{\tau(H)}{n(H)+m(H)} >\frac{7/160}{49/33}=\frac{33}{1120}
+ >\frac1{34}.
+\]
+
+\section{Configuration model and first moment}
+Fix integers $d,k\ge2$, and let $n$ tend to infinity through multiples ensuring $m=dn/k$ is integral. Take $n$ left nodes representing vertices, each with $d$ labeled stubs, and $m$ right nodes representing edges, each with $k$ labeled stubs. Choose a uniformly random bijection of the $dn=km$ left stubs onto the right stubs. This gives a bipartite incidence multigraph; a repeated incidence and intersections of two edge labels at two distinct vertices correspond respectively to a length-two parallel-edge cycle and a length-four cycle. Once these are absent, it defines a linear $k$-uniform $d$-regular simple hypergraph (for $k\ge2$, repeated hyperedges would give a four-cycle).
+
+For a fixed left vertex subset of size $t$, its $dt$ stubs map to a uniform $dt$-subset of the $km$ right stubs. It is a transversal exactly when every right node receives at least one of those stubs. Hence its probability of being a transversal is exactly
+\[
+\frac{[z^{dt}]\big((1+z)^k-1\big)^m}{\binom{dn}{dt}} .
+\]
+Put $\alpha=t/n$ and $h(\alpha)=-\alpha\log\alpha-(1-\alpha)\log(1-\alpha)$. If $X_t$ counts transversals of size $t$, then for every real $x>0$ the nonnegative coefficient bound yields
+\begin{align*}
+\mathbb E X_t
+&\le \frac{\binom nt}{\binom{dn}{dt}}
+  \big((1+x)^k-1\big)^m x^{-dt}\\
+&\le (dn+1)\exp\left(
+n\left((1-d)h(\alpha)+\frac dk\log((1+x)^k-1)-d\alpha\log x\right)
+\right).
+\end{align*}
+Here we used $\binom nt\le e^{nh(\alpha)}$ and
+$\binom{dn}{dt}\ge e^{dn h(\alpha)}/(dn+1)$; the latter follows by taking the modal term of the binomial distribution with parameter $\alpha=dt/(dn)$, whose largest term is at least $1/(dn+1)$ (and $dt$ is a mode).
+
+Specialize to $d=16$, $k=33$, $\alpha=7/160$, $x=1/40$, taking $n$ through multiples of $5280$ so every count is integral. The exponent per vertex is
+\[
+ E=-15h(7/160)+\frac{16}{33}\log\big((41/40)^{33}-1\big)
+        +\frac7{10}\log40 .
+\]
+It is strictly negative. For completeness, an exact certificate, without floating-point arithmetic or unverified numerical precision, follows by exponentiating $5280E$. The assertion $E<0$ is equivalent to
+\[
+7^{3465}\,153^{75735}\,(41^{33}-40^{33})^{2560}\,40^{3696}
+<
+160^{79200}\,40^{84480}.
+\]
+These integers have bit lengths $1029483$ and $1029494$, respectively. They can also be compared directly with the following reproducible certificate in ordinary Python:
+\begin{verbatim}
+A = 41**33 - 40**33
+left = 7**3465 * 153**75735 * A**2560 * 40**3696
+right = 160**79200 * 40**84480
+assert left.bit_length() == 1029483
+assert right.bit_length() == 1029494
+assert left < right
+assert 7*33*34 > 160*(33+16)
+\end{verbatim}
+Thus $\mathbb E X_t\to0$, and by Markov's inequality the probability that there exists a transversal of size $t$ tends to zero. If a smaller transversal exists it extends to one of size $t$ by adjoining arbitrary vertices. Consequently with probability tending to one, the transversal number exceeds $7n/160$ in the configuration.
+
+\section{High girth with positive probability}
+We give the short-cycle argument explicitly to obtain exact regularity and arbitrary fixed girth without deleting edges. Fix an integer $J\ge2$. Let $Y_j$ count cycles of length $2j$ in the incidence multigraph for $1\le j\le J$: for $j=1$ this means an unordered pair of parallel incidence edges, and for $j\ge2$ the cycles have distinct left vertices, distinct right vertices, and distinct stub-pair edges. We count cycles as unoriented, without a chosen starting point. Write $(a)_s=a(a-1)\cdots(a-s+1)$.
+
+For each fixed $j$, the expected count is
+\[
+ \mathbb E Y_j
+ =\frac{(n)_j(m)_j[d(d-1)k(k-1)]^j}{2j(dn)_{2j}}.
+\]
+To see this, choose the $j$ left and $j$ right nodes in cyclic order, choose their two ordered incident stubs at each node, and specify the resulting $2j$ pairs in the random bijection. Such a prescribed matching has probability $1/(dn)_{2j}$. Every unoriented cycle arises $2j$ times from choice of starting left node and orientation; for the parallel case the factor two interchanges the two traversal directions, equivalently the two stub pairs. As $m=dn/k$, the expectation tends to
+\[
+ \lambda_j=\frac{((d-1)(k-1))^j}{2j}.
+\]
+
+For fixed nonnegative integers $s_1,\ldots,s_J$, consider the product factorial moment $\mathbb E\prod_j(Y_j)_{s_j}$, summing over ordered families of distinct cycles of the prescribed lengths. Families with pairwise disjoint node sets have asymptotic contribution $\prod_j\lambda_j^{s_j}$: the same sequential ordered node and stub selections as above use a fixed total number of nodes, so depletion changes their asymptotic counts only by a factor $1+O(1/n)$; the probabilities of the prescribed distinct stub pairs are similarly $(dn)^{-e}(1+O(1/n))$ where $e$ is their fixed total count.
+
+All overlapping families contribute $o(1)$. Indeed, for each of the finitely many combinatorial intersection types with consistent stub pairs, let $v$ be the number of distinct incidence nodes and $e$ the number of distinct paired edges in their union multigraph. The number of labeled choices is $O(n^v)$ (all degrees and cycle lengths fixed), and the joint matching probability is $1/(dn)_e=O(n^{-e})$. Components containing a single cycle have $e=v$ locally; if a component contains at least two distinct overlapping cycles then its cycle-space dimension $e-v+1$ is at least two (distinct unoriented cycle edge sets are distinct nonzero cycle-space vectors, and over $\mathbb F_2$ two distinct nonzero vectors are independent). Thus $e>v$ for the union whenever cycles overlap in a node, so these contributions are $o(1)$. Inconsistent stub-pair specifications have probability zero. This proves the joint factorial moment assertion.
+
+In particular for $Y=\sum_{j=1}^J Y_j$ its $s$th falling factorial moment tends to $\lambda^s$, where $\lambda=\sum_{j=1}^J\lambda_j$, by the multinomial expansion of falling factorials. Bonferroni inequalities for the finite family of potential cycle events bound the probability $Y=0$ between the alternating sums of $\mathbb E(Y)_s/s!$ truncated at successive odd and even orders. Taking $n\to\infty$ then letting the truncation order tend to infinity proves
+\[
+ \Pr(Y=0)\longrightarrow e^{-\lambda}>0 .
+\]
+Choose $J\ge\max(2,\lceil g/2\rceil)$, with $g$ fixed. Then on $Y=0$ the incidence graph is simple, no two lines share two points, and its girth is at least $g$.
+
+\section{Connectedness}
+For the selected $d=16,k=33$, the incidence multigraph is also connected with probability tending to one. Since all left and right vertices have positive degree, any component contains left vertices, and if disconnected at least one component has a set of $s\le n/2$ left vertices. Its right vertex count is necessarily $u=ds/k$ by degree summation, hence this can occur only for integer $u$. Given such left and right vertex sets, the probability that their stubs are matched exclusively to one another is $1/\binom{dn}{ds}$. By a union bound the disconnection probability is at most
+\[
+ \sum_{\substack{1\le s\le n/2\\ ds/k\in\mathbb Z}}
+ \frac{\binom ns\binom m{ds/k}}{\binom{dn}{ds}} .
+\]
+Using $\binom Nr\le(eN/r)^r$ and $\binom Nr\ge(N/r)^r$ (the latter follows directly from the product $\prod_{i=0}^{r-1}(N-i)/(r-i)$), each term is at most
+\[
+ \left[e^{1+d/k}(s/n)^{d-1-d/k}\right]^s .
+\]
+The exponent $d-1-d/k$ is strictly positive and the bracket at $s/n=1/2$ is less than one, as $1+d/k-(d-1-d/k)\log2<0$ for these $d,k$. For $s\le\sqrt n$ the bracket is at most $e^{1+d/k}n^{-(d-1-d/k)/2}=o(1)$ and the corresponding geometric sum tends to zero. For $s>\sqrt n$ the bracket is bounded by a fixed constant less than one and the geometric tail again tends to zero. Thus connectedness holds with probability $1-o(1)$.
+
+The girth event has probability tending to a positive constant and both the transversal lower bound and connectedness hold with probability tending to one. Their intersection therefore has positive probability for all sufficiently large permitted $n$. The resulting incidence graph gives a connected simple linear 16-regular 33-uniform hypergraph satisfying the two strict inequalities of Theorem \ref{main}. No explicit finite smallest example is claimed; this is an asymptotic existence proof with fixed degrees and a uniform positive density margin.
+
+\begin{thebibliography}{9}
+\bibitem{HY} M. A. Henning and A. Yeo, Transversals in uniform linear hypergraphs, \url{https://arxiv.org/abs/1802.01825} (2018), Problem 1 and Theorem 8.
+\bibitem{Book} M. A. Henning and A. Yeo, \emph{Transversals in Linear Uniform Hypergraphs}, Developments in Mathematics 63, Springer, 2020, Chapter 10, p.~157, \url{https://doi.org/10.1007/978-3-030-46559-9_10}.
+\bibitem{Later} M. A. Henning and A. Yeo, Lower bounds on Tuza constants for transversals in linear uniform hypergraphs, Discrete Appl. Math. 304 (2021), 12--22, \url{https://doi.org/10.1016/j.dam.2021.07.004}.
+\end{thebibliography}
+\end{document}

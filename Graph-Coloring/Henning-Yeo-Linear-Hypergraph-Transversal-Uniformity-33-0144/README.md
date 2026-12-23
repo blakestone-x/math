@@ -1,0 +1,9 @@
+# Every uniformity k≥33 violates the Henning–Yeo linear-hypergraph transversal bound
+
+The first theorem improves the previously reported upper bound 60 for the least failing uniformity in [Henning–Yeo Problem 1](https://arxiv.org/abs/1802.01825) to 33. The addendum proves that **every** k≥33 fails, even for connected, regular linear hypergraphs of arbitrarily large order and any prescribed fixed incidence girth. The exact least failing uniformity remains open; no claim about k=5 or k≤32.
+
+- [First proof PDF](Henning-Yeo-Minimum-Failing-Uniformity-33-Tuza-Linear-Transversal-Review-0144.pdf) · [TeX](Henning-Yeo-Minimum-Failing-Uniformity-33-Tuza-Linear-Transversal-Review-0144.tex) · [independent audit](Henning-Yeo-Minimum-Failing-Uniformity-33-Tuza-Linear-Transversal-Cold-Audit-0144.md)
+- [All-k addendum PDF](Henning-Yeo-Linear-Transversal-Conjecture-Every-Uniformity-At-Least-33-Addendum-0148.pdf) · [TeX](Henning-Yeo-Linear-Transversal-Conjecture-Every-Uniformity-At-Least-33-Addendum-0148.tex) · [independent audit](Henning-Yeo-Linear-Transversal-Conjecture-Every-Uniformity-At-Least-33-Cold-Audit-0148.md)
+- [Exact embedded interval-certificate extraction](all-k-entropy-certificate.py) · [additional independent replay](root-exact-replay.txt). Run Python 3 with assertions enabled.
+
+Related prior probabilistic work: [Henning–Yeo, JGT 2024, Theorem 21](https://doi.org/10.1002/jgt.23051) uses unions of independent random partitions and a first moment for asymptotic transversal constants; the explicit threshold and high-girth incidence-conditioning certificate are the contribution here, not the first use of a random construction. Internal proof and exact numerical audits passed; not externally peer reviewed or Lean formalized. Final typeset change to addendum closed a missing display environment without changing mathematics.

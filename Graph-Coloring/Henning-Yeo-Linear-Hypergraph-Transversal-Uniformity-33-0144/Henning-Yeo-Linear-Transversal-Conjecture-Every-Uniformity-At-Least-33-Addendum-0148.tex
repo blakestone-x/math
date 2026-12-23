@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The linear-hypergraph transversal bound fails at every uniformity at least 33}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 2026 --- addendum for independent review}
+\begin{document}
+\maketitle
+\begin{theorem}
+For every integer $k\ge33$ and every fixed positive integer girth lower bound $g$, there are arbitrarily large connected linear $k$-uniform hypergraphs of degree $d=\lfloor k/2\rfloor$, with incidence girth at least $g$, satisfying
+\[
+ \tau(H)>\frac{n(H)+m(H)}{k+1}.
+\]
+\end{theorem}
+\begin{proof}
+We apply the regular incidence-configuration estimate of the companion manuscript \cite{First}. For fixed $k,d$ and target fraction $a$, the first moment for transversals of size $an$ decays exponentially whenever
+\[
+E=(1-d)h(a)+\frac dk\log((1+x)^k-1)-da\log x<0
+\]
+for some $x>0$, where $h(a)=-a\log a-(1-a)\log(1-a)$. Set
+\[
+d=\lfloor k/2\rfloor,\qquad a=\frac{k+d}{k(k+1)},\qquad x=\frac1{k+7}.
+\]
+This $a$ is exactly the normalized conjectured upper bound because $m=dn/k$. We prove $E<0$ for all $k\ge33$. By continuity one may then choose a rational target fraction slightly larger than $a$ and retain strict negativity, taking $n$ in suitable multiples.
+
+For $k\ge100$, write $\lambda=d/k$, so $0.495\le\lambda\le0.5$ and $a=(1+\lambda)/(k+1)$. The inequality $\log(1-a)\le-a$ gives
+\begin{align*}
+E
+&=(d-1)a\log(a(k+7))+(d-1)(1-a)\log(1-a)
+  +a\log(k+7)+\lambda\log((1+x)^k-1)\\
+&\le (d-1)a\bigl(\log(a(k+7))-(1-a)\bigr)
++a\log(k+7)+\lambda\log(e-1).
+\end{align*}
+Here $(1+x)^k<e$ since $kx<1$. We use the following deliberately loose constants:
+\[
+\begin{gathered}
+a(k+7)\le \frac{1.5\cdot107}{101}<1.59,\quad \log(1.59)<0.465,\quad 1-a>0.985,\\
+(d-1)a\ge\frac{(0.495k-1)1.495}{k+1}>0.717,\quad
+a\log(k+7)<0.070,\quad \lambda\log(e-1)<0.271.
+\end{gathered}
+\]
+The rational lower bound for $(d-1)a$ is increasing in $k$ and its value at 100 exceeds $0.717$. The function $\log(k+7)/(k+1)$ is decreasing for $k\ge100$, since the derivative's numerator is $(k+1)/(k+7)-\log(k+7)<0$; using $\log107<4.7$ gives the asserted bound. The last inequality follows from $\log(e-1)<0.542$ and $\lambda\le1/2$. All constants are certified in the code below by exact integer arithmetic and positive Taylor sums. Thus
+\[
+E< -0.717(0.985-0.465)+0.070+0.271<0 .
+\]
+
+For the remaining 67 integers $33\le k\le99$, the following self-contained certificate proves negativity using rational intervals for logarithms. In the function \texttt{unit}, for $1\le p/q\le2$ put $z=(p-q)/(p+q)$, so $0\le z\le1/3$. Then
+\[
+\log(p/q)=2\sum_{j=0}^{19}\frac{z^{2j+1}}{2j+1}
++R,\qquad
+0\le R\le\frac{2(1/3)^{41}}{41(1-1/9)}<10^{-20}.
+\]
+The scale is $S=10^{20}$. Rounding down each of the 20 summands before doubling loses less than $40/S$, and the remainder is less than $1/S$, so \texttt{unit} returns rigorous lower and upper scaled integer bounds. General positive rationals are range-reduced by factors of 2; for negative power of 2 the endpoint signs are reversed. With $A=k+d$, $B=k(k+1)$ and $Z=(k+8)^k-(k+7)^k$, we have exactly
+\[
+ BE=(d-1)A\log(A/B)+(d-1)(B-A)\log((B-A)/B)
+ +d(k+1)\log\!\left(\frac{Z}{(k+7)^k}\right)
+ +dA\log(k+7).
+\]
+Every coefficient is nonnegative, so the upper interval endpoint is a valid strict-negativity test.
+
+\begin{verbatim}
+from fractions import Fraction as F
+from math import factorial
+S = 10**20
+assert 2*9*S < 41*8*3**41
+def unit(p,q):
+    assert q <= p <= 2*q
+    a,b = p-q,p+q
+    s = sum(S*a**(2*j+1)//((2*j+1)*b**(2*j+1))
+            for j in range(20))
+    return 2*s, 2*s+41
+L2 = unit(2,1)
+def ln(p,q):
+    assert p>0 and q>0
+    e=0
+    while p<q:
+        p*=2; e-=1
+    while p>=2*q:
+        q*=2; e+=1
+    lo,hi=unit(p,q)
+    if e>=0:
+        return lo+e*L2[0],hi+e*L2[1]
+    return lo+e*L2[1],hi+e*L2[0]
+for k in range(33,100):
+    d=k//2; A=k+d; B=k*(k+1)
+    Z=(k+8)**k-(k+7)**k
+    upper=(
+      (d-1)*A*ln(A,B)[1]
+      +(d-1)*(B-A)*ln(B-A,B)[1]
+      +d*(k+1)*ln(Z,(k+7)**k)[1]
+      +d*A*ln(k+7,1)[1]
+    )
+    assert upper<0
+
+# Constants for the analytic range k>=100:
+def partial_exp(x,n):
+    return sum(x**j/F(factorial(j)) for j in range(n+1))
+assert partial_exp(F(465,1000),6)>F(159,100)
+assert partial_exp(F(47,10),15)>107
+# e upper bound: after term 1/10!, each subsequent ratio <=1/11.
+assert partial_exp(F(1),10)+F(1,10*factorial(10))<F(2719,1000)
+assert partial_exp(F(542,1000),6)>F(1719,1000)
+assert F(3,2)*F(107,101)<F(159,100)
+assert F(3,2)*F(47,10)/101<F(7,100)
+assert (F(495,1000)*100-1)*F(1495,1000)/101>F(717,1000)
+assert 1-F(3,202)>F(985,1000)
+\end{verbatim}
+
+For each fixed $k\ge33$, $d\ge16$, and rational target slightly above $a$, the proof of \cite{First} now applies. The short incidence cycle factorial moments give a positive limiting probability of no cycles up to any fixed length. Its connectivity union bound applies unchanged: for $s\le n/2$ left vertices an isolated component has right count $ds/k$, and the summands are bounded by
+\[
+[e^{1+d/k}(s/n)^{d-1-d/k}]^s.
+\]
+Here $d\ge16$ and $d/k\le1/2$, so at $s/n\le1/2$ the bracket is bounded away from one, and splitting at $\sqrt n$ proves connectivity with probability $1-o(1)$. The strict transversal lower bound likewise holds with probability $1-o(1)$. Their intersection with the positive-probability high-girth event proves the stated existence of connected regular counterexamples.
+\end{proof}
+This does not determine the exact minimum failing uniformity. It improves the explicit all-large-uniformity range in the original question of Henning and Yeo \cite{HY} and extends the $k=33$ counterexample of \cite{First}. The literature and exact-priority caveats in that manuscript apply.
+
+\begin{thebibliography}{9}
+\bibitem{First} B. Stone, The minimum failing uniformity for a linear-hypergraph transversal conjecture is at most 33, companion manuscript, December 23, 2026 (batch 0144).
+\bibitem{HY} M. A. Henning and A. Yeo, Transversals in uniform linear hypergraphs, \url{https://arxiv.org/abs/1802.01825} (2018), Problem 1.
+\end{thebibliography}
+\end{document}
