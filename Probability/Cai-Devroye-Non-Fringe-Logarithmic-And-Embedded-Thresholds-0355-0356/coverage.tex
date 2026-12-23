@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The logarithmic threshold for simultaneous non-fringe occurrence of all small possible trees}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}\maketitle
+Cai--Devroye \cite{CD}, Section 6 p.~610, ask for sufficient conditions for all possible trees of size at most $k$ to occur as non-fringe subtrees in a conditioned Galton--Watson tree. We establish the sharp first-order logarithmic threshold for this problem. The proof passed an independent internal mathematical audit; no second-order or limiting-window claim is made.
+
+Let $\xi$ be critical with finite positive variance and masses $p_j$, $\mathcal T$ the unconditioned plane tree, $\mathcal T_n$ its conditioning on admissible order $n$. A possible tree has positive unconditioned probability. Let $K_n$ be the largest integer $k$ such that each possible plane tree of size at most $k$ occurs at some vertex of $\mathcal T_n$ as a non-fringe subtree (exact internal child degrees; arbitrary grafting at leaves), as defined in \cite{CD}. Put
+\[
+ \theta=\sup_{\substack{j\ge1\\p_j>0}}\frac{\log(1/p_j)}j\in(0,\infty].
+\]
+\begin{theorem}
+Along admissible $n$,
+\[
+ \frac{K_n}{\log n}\xrightarrow{\mathbb P}\frac1\theta,
+\]
+with $1/\infty=0$. In particular for finite $\theta$, every constant $\epsilon\in(0,1)$ gives all-shape coverage whp through $\lfloor(1-\epsilon)\log n/\theta\rfloor$, and noncoverage whp at $\lceil(1+\epsilon)\log n/\theta\rceil$.
+\end{theorem}
+For example, the critical full binary model $p_0=p_2=1/2$ gives $K_n/\log_2 n\to2$.
+
+\begin{proof}
+A fixed possible tree $T$ with internal vertex set $I$ and internal degrees $d_v\ge1$ occurs as a non-fringe subtree at the unconditioned root with probability
+\[
+ \pi_{\rm nf}(T)=\prod_{v\in I}p_{d_v}.
+\]
+The event only prescribes exactly those independent internal offspring degrees; the leaf vertices support arbitrary independent Galton--Watson descendant trees. Since $\sum_{v\in I}d_v=|T|-1$, if $\theta<\infty$ this probability is at least $\exp[-\theta(|T|-1)]$.
+
+Suppose $\theta<\infty$ and put $k=\lfloor(1-\epsilon)\log n/\theta\rfloor$ for fixed $0<\epsilon<1$. The one-vertex pattern always occurs, and all other possible patterns of size at most $k$ have $\pi_{\rm nf}(T)\ge n^{-(1-\epsilon)}$. We show uniformly that failure of occurrence at every site is exponentially improbable on the scale $n^\epsilon/\operatorname{polylog}n$.
+
+Write $L=(k+1)^4$. Conditional on the skeleton event of a tree $T$ of size at most $k$, its full fringe size is distributed as $|I|+\sum_{a=1}^{\ell}|\mathcal T^{(a)}|$, where $\ell=|T|-|I|$ and $\mathcal T^{(a)}$ are independent copies of $\mathcal T$. The total progeny bound $\mathbb P(|\mathcal T|>s)=O(s^{-1/2})$ follows from the cycle lemma and finite-variance lattice LLT (see \cite[Lemma 2.4]{CD}). With probability at least $1-O(k^{-1/2})$ all $\ell\le k$ grafts have size at most $(k+1)^3$, giving total size at most $L$. Hence for all sufficiently large $n$, the unconditioned probability of a full fringe tree of size at most $L$ supporting $T$ at its root is at least $\pi_{\rm nf}(T)/2$.
+
+Now use the conditioned degree-bridge representation of \cite{CD}. Before conditioning, take $X_1,\dots,X_n$ iid offspring variables; in each of $\lfloor n/L\rfloor$ disjoint sequential length-$L$ blocks, inspect whether the word at its first position begins with a valid tree word of length at most $L$ whose tree supports $T$. This is measurable within the block, since the valid word is determined by first hit of cumulative $(X_i-1)$ at $-1$. Each independent block event has probability at least $\pi_{\rm nf}(T)/2$. Thus the product-law probability of no such event is at most
+\[
+ \exp\!\left[-\tfrac12\lfloor n/L\rfloor\pi_{\rm nf}(T)\right].
+\]
+Conditioning on $\sum_i X_i=n-1$ costs at most a factor $C\sqrt n$ along admissible $n$, by the lattice LLT. Rotate the degree bridge to its unique valid plane-tree preorder sequence by the cycle lemma. Every valid tree word detected before rotation remains a fringe word in this valid rotated sequence: at any start the actual fringe subtree ends at the first hit of $-1$ and, in particular, that first hit precedes or equals the end of the full valid tree word, so a valid detected cyclic word cannot wrap past this end. Rotation preserves the detected word as a cyclic word and its first-hit criterion. Thus absence of $T$ as a non-fringe shape in $\mathcal T_n$ is bounded by the preceding conditional absence probability. There are at most $\sum_{s\le k}4^{s-1}\le4^k$ plane trees of sizes at most $k$ (Catalan enumeration). A union bound gives the failure probability at most
+\[
+ C\sqrt n\,4^k\exp[-c n^\epsilon/(k+1)^4]=o(1).
+\]
+This proves the lower threshold.
+
+For the upper threshold, choose a fixed $j\ge1$ with $p_j>0$ and $\theta_j=\log(1/p_j)/j$ sufficiently close to $\theta$ that $(1+\epsilon/2)\theta_j/\theta>1$. Form the spine of $h=\lfloor(1+\epsilon/2)\log n/(j\theta)\rfloor$ internal vertices of degree $j$, always continuing through the first child and leaving all other children as leaves. All children of the final internal vertex are leaves. This is a possible tree of size $1+jh\le(1+\epsilon)\log n/\theta$ for large $n$, with $\pi_{\rm nf}=p_j^h$. Then $np_j^h\to0$. The single-shape non-fringe vanishing theorem \cite[Theorem 1.6(i)]{CD} applies, since its size tends to infinity and is $o(n)$, so this tree is absent whp. If $\theta=\infty$, for each $\epsilon>0$ choose a fixed $j$ with $\theta_j>4/\epsilon$, and use $h=\lfloor\epsilon\log n/(2j)\rfloor$. The same proof gives a missing possible tree of size below $\epsilon\log n$ whp, hence $K_n/\log n\to0$. This is the claimed logarithmic-scale result, without resolving any smaller-scale cutoff for infinite $\theta$.
+\end{proof}
+
+The argument gives a sufficient condition and matching first-order necessity in the finite-$\theta$ regime; it does not assert finiteness-window fluctuations or a general smaller-than-logarithmic threshold for superexponentially decaying offspring probabilities. Prior results used are the cycle-lemma representation, total progeny bound and single-shape vanishing theorem of Cai--Devroye. Targeted searches on December 23, 2026 for their non-fringe all-small-shape coverage question did not locate this threshold; novelty remains provisional.
+\begin{thebibliography}{9}
+\bibitem{CD} X. S. Cai and L. Devroye, A study of large fringe and non-fringe subtrees in conditional Galton--Watson trees, ALEA 14 (2017), 579--611, \href{https://alea.impa.br/articles/v14/14-29.pdf}{published PDF}.
+\end{thebibliography}
+\end{document}
+

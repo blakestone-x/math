@@ -1,5 +1,7 @@
 # Disjoint cosets and diameter-two circulants
 
+**Follow-up:** [Optimal large-diameter normalized growth rate](../Undirected-Circulants-Optimal-Large-Diameter-Rate-0408/README.md) and [greater diameter-three lower coefficient](../Undirected-Circulants-Cubic-Coupled-Lifts-0401/README.md), independently internally audited; original Lean theorems below unchanged.
+
 23 December 2026 · [Two-page brief](brief.pdf) · [Decisions, failures and replay](decisions.md) · [Previous checkpoint](../2026-12-23/README.md)
 
 ## [Sun’s conjecture fails with 73 cosets](cosets/README.md)

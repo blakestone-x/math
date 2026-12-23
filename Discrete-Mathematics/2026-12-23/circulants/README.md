@@ -1,5 +1,7 @@
 # Larger undirected circulants of diameter three
 
+**Follow-up (independent internal mathematical audit):** [new coupled symmetric lift](../../Undirected-Circulants-Cubic-Coupled-Lifts-0401/README.md) increases the asymptotic lower coefficient to (√3−1)/8. [Full large-diameter normalized limit theorem](../../Undirected-Circulants-Optimal-Large-Diameter-Rate-0408/README.md). The Lean-verified 171/2744 lower bound below remains as stated.
+
 **LEAN-VERIFIED** · 23 December 2026 · [Both parities](Mixed.lean) · [Coefficient and strict comparison](Comparison.lean) · [Proof guide](proof.md) · [Search record](notes.md) · [First construction audit](fixed-audit.md)
 
 For every $\varepsilon>0$, every sufficiently large integer degree $d$ admits an undirected circulant of exact diameter three with at least $(171/2744-\varepsilon)d^3$ vertices. The coefficient rises from the [December benchmark](https://github.com/cslib-community/cslib-frontier/pull/15698) $255/4096$ to $171/2744$, a gain of $87/1404928$ (about 0.0995% relative). The optimum remains open. The explicit estimate is $2744\,CC(d,3)\ge171(d-1.2\cdot10^{24})^3$ for $d\ge3\cdot10^{24}$. Lean proves $255d^3<4096\,CC(d,3)$ for $d\ge4.8\cdot10^{27}$ via an actual graph. This is an asymptotic gain. The estimate is too costly for small degrees.

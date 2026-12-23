@@ -1,0 +1,17 @@
+# Independent cold mathematical audit: deletion-embedded largest complete r-ary subtree, 0355
+
+Reviewed exact 14,105-byte candidate original proof manuscript on December 23, 2026. PASS. This is a symbolic internal proof audit, not external peer review.
+
+## Primary scope
+Cai–Devroye, ALEA 14 (2017), p.610 Section 6 defines embedded by removing subtrees of the fringe rooted at v, then asks for size of maximal complete r-ary embedded subtree. Literal deletion-only interpretation matches. BDR arXiv:2010.08613v1 Figure 1 explicitly collapses vertices into edges and its generalized register recurrence max(K1,Kr+1) is Eq. (35), not (34) in arXiv v1. The manuscript's distinction is correct; correct equation reference before release. BDR Corollary 12's scaling is different because it allows contraction. No novelty claim about that invariant.
+
+## Reconstructed proof
+- Cyclic degree bridge, tree-word stopping and nonoverlap/nesting are standard from source. Conditioned one-/two-word ratios are exact by subtracting sums m−1 or m1+m2−2. Lattice classes match automatically when n admissible and specified tree-word lengths feasible. Uniform LLT ratios 1+o(1) for total word length o(n); global upper including m=n follows denom Ω(n^−1/2).
+- Dwass forest mass L/m·P(S_m=m−L) ≤ C L m^−3/2; tail bound C L/√M by union of large summands and Markov on truncated sum. Skeleton is all degrees before generation h, so event G_h measurable there; frontier forest independent conditional on skeleton. Critical second moments E Z_t²=1+σ²t imply E C²=O(h³), Cauchy–Schwarz marks C and L as drafted.
+- Upper expectation split m≤n/2, large m with C≤n/4, and C>n/4: contributions after n multiplier ≤ Cnp, C√n E[L 1_G], and C n^(3/2)P(C>n/4)=O(h³/√n). Thus supercritical rarity p=O(n^−1−δ) implies no mark.
+- Lower truncated q at M=n^.9 satisfies p−q≤O(h³/M²+√(hp/M))=o(p) when p≥n^−.6. Disjoint pair second moment ≤(1+o(1)) n²q². For nested outer fringe, all dependent internal-prefix vertices number ≤C. The remaining vertices are in the independent grafted forest; existence of its i-th preorder vertex is measurable with respect to the first i−1 degrees (forest has not exhausted L roots), so its fringe mark conditional on existence has probability p. At most M such positions need be inspected when the full outer fringe length ≤M. Dropping the truncation after imposing first M forest positions cannot decrease the bound. Integrating outer mark gives n E[C 1_G]+n M p², two orientations. Relative contribution O(h^1.5/(n p^1.5)+M/n)=o(1) for p≥n^−.6. Variance and Chebyshev valid.
+- Binomial probability upper by second factorial moment E choose(ξ,2) p²=σ² p²/2, lower by choosing fixed feasible degree and first r children. Thus h=O(log log n), p_{j−2}≥C^−1/2 n^−1/2, p_{j+1}≤Cn^−2. Split p_{j−1}≥n^−.6 vs smaller yields precisely pairs {j−1,j} or {j−2,j−1}, since smaller gives p_j≤Cn^−1.2. All thresholds have strict slack. Zero feasible degree trivial.
+- E ξ^r finite gives p_{h+1}/p_h^r→a by domination. u_h=−log p_h recurrence r u_h−log a+o(1), tail of summable increments implies κr^h=u_h−log a/(r−1)+o(1), κ>0 since late u_h exceeds bounded-error geometric tail. Correct multiplicative constant a^−1/(r−1).
+- Size of full r-ary height H exactly (r^(H+1)−1)/(r−1). The theorem establishes two-point concentration, not limiting relative probabilities inside window, correctly stated.
+
+No logical gap found. Scope full literal deletion-only question at the two-point determination level. Prior-art search remains provisional, no external review.

@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title{Two-point concentration for the largest deletion-embedded complete subtree of a conditioned Galton--Watson tree}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any critical offspring distribution of finite positive variance, and any fixed \(r\ge2\), we locate the maximum height of a complete \(r\)-ary subtree obtainable by deleting branches (without contracting edges) from a size-conditioned plane Galton--Watson tree on two explicitly determined consecutive integers, with probability tending to one. This is the deletion-only interpretation of a question in Cai and Devroye (2017, Section 6). A different embedding allowing edge contraction is the \(r\)-ary register function studied by Brandenberger, Devroye and Reddad (2021); our result does not concern that invariant. The theorem also covers offspring laws with infinite \(r\)-th moment. The main estimates use the degree bridge, forest total-progeny bounds, and a split of nested marked vertices into a dependent depth prefix and independent grafted subtrees.
+\end{abstract}
+\noindent\textbf{Status:} complete proof passed independent internal mathematical audit. Scope explicitly fixes the deletion-only definition.
+\section{Statement and distinction of embeddings}
+Let \(\xi\) be a nonnegative integer offspring law of mean one and variance \(0<\sigma^2<\infty\), \(\mathcal T\) its plane Galton--Watson tree and \(\mathcal T_n\) its conditioning on total size \(n\) along admissible orders. Fix an integer \(r\ge2\) with \(\PP(\xi\ge r)>0\); otherwise the largest complete \(r\)-ary subtree has height zero identically. A deletion-embedded complete \(r\)-ary tree of height \(h\) at vertex \(v\) is a selected rooted subtree with root \(v\), each non-leaf having exactly \(r\) selected children, and all leaves at distance \(h\) from \(v\) in the original graph. Any unselected branch can be removed, but edges are never contracted. This is literally attainable by deleting some subtrees of the fringe at \(v\), as phrased by Cai--Devroye \cite[Section 6]{CD}. It is not the topological embedding allowing arbitrarily long paths for edges, considered by Brandenberger--Devroye--Reddad via the recurrence \(K(T)=\max(K_1,K_r+1)\) \cite[Equation (34) in the published version, equation (35) in arXiv v1, Section 7]{BDR}. Subdividing every original edge of a complete binary tree destroys all deletion-embedded height-two binary trees but leaves its register invariant unchanged. Thus these questions must be distinguished even when both are called embedded.
+
+Write \(G_h(T)\) for the event of a deletion-embedded complete \(r\)-ary subtree of height \(h\) at the root of \(T\). Write
+\[
+ p_h=\PP(G_h(\mathcal T)),\quad p_0=1,\qquad
+ p_{h+1}=\EE[\PP(\operatorname{Bin}(\xi,p_h)\ge r\mid \xi)].
+\]
+The recursion follows by independence of child subtrees. Define \(H_n\) to be the largest such height anywhere in \(\mathcal T_n\), and \(j_n=\min\{h:p_h\le1/n\}\).
+\begin{theorem}\label{main}
+For all such distributions, define
+\[
+ b_n=\begin{cases}
+ j_n-1,&p_{j_n-1}\ge n^{-3/5},\\
+ j_n-2,&p_{j_n-1}< n^{-3/5}.
+ \end{cases}
+\]
+Then \(\PP(H_n\in\{b_n,b_n+1\})\to1\). In particular \(\log_r\log n-O(1)\le H_n\le\log_2\log n+O(1)\) with probability tending to one, and the recursion gives a two-point determination even when the \(r\)-th offspring moment is infinite.
+ 
+If in addition \(\EE\xi^r<\infty\), let \(a=\EE\binom{\xi}{r}>0\). There exists \(\kappa>0\) such that
+\[
+ p_h=a^{-1/(r-1)}\exp(-\kappa r^h+o(1)).
+\]
+Consequently \(H_n=\log_r\log n+O_{\PP}(1)\), with the sharper two-point window above. The largest possible size equals \((r^{H_n+1}-1)/(r-1)\); this identifies its two candidate sizes with high probability.
+\end{theorem}
+\section{Degree bridge and forest estimates}
+Let \(X_i\) be independent copies of \(\xi\), \(S_m=\sum_{i=1}^mX_i\), with \(S_0=0\). The cyclic rotation of the degree sequence conditioned on \(S_n=n-1\) to its unique valid tree preorder sequence gives \(\mathcal T_n\) in distribution. Counts of fringe trees of arbitrary shape are unchanged by rotation. A valid tree word of length \(m\le n\) at a cyclic start has conditional probability equal to its unconditioned word probability times
+\[
+ R_n(m)=\frac{\PP(S_{n-m}=n-m)}{\PP(S_n=n-1)}.
+\]
+A matching word cannot wrap improperly in the rotated tree because its first partial sum of degrees minus one equal to \(-1\) is its own endpoint. Two valid fringe words in the rotated tree are disjoint or nested. For two specified disjoint words of lengths \(m_1,m_2\), their conditional probability equals their unconditioned product probability times
+\[
+ \frac{\PP(S_{n-m_1-m_2}=n-m_1-m_2+1)}{\PP(S_n=n-1)}.
+\]
+The lattice local central limit theorem (LLT) implies \(R_n(m)\le A\sqrt{n/(n-m+1)}\) for a fixed constant \(A\), including \(m=n\). It also gives both ratios \(1+o(1)\) uniformly over feasible word lengths \(m_i\le M=o(n)\); numerator arguments differ from their means by at most one and are in the required lattice classes because each word sum is feasible. These standard bridge facts also underlie \cite{CD,KV}.
+
+For independent total progenies \(V_i=|\mathcal T^{(i)}|\), Dwass's forest formula and the uniform LLT upper bound give
+\[
+ \PP(V_1+\cdots+V_L=m)\le A L m^{-3/2},\qquad L\ge1,\ m\ge1.
+\]
+This uses the formula \(L/m\cdot\PP(S_m=m-L)\) when \(m\ge L\), and zero otherwise. In particular \(\PP(V_1>x)\le A'(x+1)^{-1/2}\). For every \(L\ge1\) and \(x\ge1\),
+\[
+ \PP(V_1+\cdots+V_L>x)\le A''L/\sqrt x.
+ \tag{1}
+\]
+Indeed the probability of any \(V_i>x\) is at most \(L\PP(V_1>x)\); conditional restriction to all \(V_i\le x\) is bounded by Markov's inequality on the sum of truncated \(V_i \mathbf 1_{\{V_i\le x\}}\), with expectation at most \(A'''L\sqrt{x}\) by the tail bound.
+
+Let \(Z_t\) be generation sizes in the unconditioned tree, \(C=\sum_{t=0}^{h-1}Z_t\), and \(L=Z_h\). The event \(G_h\) is determined by the degree-revealed depth-\(h\) skeleton before entering the subtrees rooted at generation \(h\). Conditional on that skeleton, the remaining \(L\) subtrees are independent unconditioned Galton--Watson trees, and \(|\mathcal T|=C+\sum_{i=1}^LV_i\). On \(G_h\), \(L\ge1\). For critical finite variance, \(\EE Z_t^2=1+\sigma^2t\) by the offspring sum variance recurrence. Cauchy--Schwarz gives
+\[
+ \EE C^2\le h\sum_{t<h}\EE Z_t^2=O(h^3),\quad
+ \EE[L\mathbf1_{G_h}]\le O(\sqrt{(h+1)p_h}),\quad
+ \EE[C\mathbf1_{G_h}]\le O(\sqrt{h^3p_h}).
+ \tag{2}
+\]
+\section{Upper bound for existence}
+Put \(p=p_h\), and let \(N_h\) count vertices satisfying \(G_h\) in the conditioned tree. The degree bridge gives exactly
+\[
+ \EE N_h/n=\EE[\mathbf1_{G_h}\mathbf1_{\{|\mathcal T|\le n\}} R_n(|\mathcal T|)].
+\]
+For \(|\mathcal T|\le n/2\), the expectation is at most \(A p\). Restrict next to \(C\le n/4\), \(n/2<|\mathcal T|\le n\). Given a revealed skeleton with \(G_h\), the conditional mass at \(m=|\mathcal T|\) is at most \(A L n^{-3/2}\) by the forest local bound, since \(m-C\ge n/4\). Also
+\[
+ \sum_{m>n/2}^n R_n(m)\le A\sum_{j=0}^{\lfloor n/2\rfloor}\sqrt{n/(j+1)}=O(n).
+\]
+After averaging over the skeleton, this contributes at most \(A \EE[L\mathbf1_{G_h}]/\sqrt n\). Finally, on \(C>n/4\), use the bound \(R_n(m)\le A\sqrt n\) and \(\PP(C>n/4)=O(h^3/n^2)\) from (2). Multiplying by \(n\), we obtain
+\[
+ \boxed{\EE N_h\le A\left(np+\sqrt{n(h+1)p}+h^3/\sqrt n\right).}
+ \tag{3}
+\]
+Thus if \(h=O(\log\log n)\) and \(p_h=O(n^{-1-\delta})\) for fixed \(\delta>0\), the probability of a height-\(h\) occurrence tends to zero.
+\section{Lower bound for existence}
+Suppose \(h=O(\log\log n)\), \(h\ge1\), and \(p=p_h\ge n^{-3/5}\). Set \(M=\lfloor n^{9/10}\rfloor\) and \(q=\PP(G_h,\ |\mathcal T|\le M)\). The decomposition and (1)--(2) imply
+\[
+ 0\le p-q
+ \le \PP(C>M/2)+ A\EE[L\mathbf1_{G_h}]/\sqrt M
+ =O(h^3/M^2+\sqrt{(h+1)p/M})=o(p).
+ \tag{4}
+\]
+Let \(W\) be the number of such truncated marked fringe occurrences in the conditioned tree. The bridge LLT gives \(\EE W\sim np\). For the second factorial moment, disjoint pairs contribute at most \((1+o(1))n^2q^2\) by summing over cyclic starts and valid words of lengths at most \(M\), and applying the two-word bridge LLT with uniform ratio. Restriction to disjointness only reduces the sum of product probabilities.
+
+For nested pairs, the outer word has length at most \(M\), and bridge conditioning has bounded ratio \(R_n(m)\). Count all potential inner marked descendant vertices in that outer tree, subject only to appearing in its first \(M\) preorder positions. Conditional on the depth skeleton, there are at most \(C\) vertices in the dependent generations \(<h\). All remaining vertices lie in the independent grafted forest. In that forest, for each \(i\ge1\), existence of its \(i\)-th preorder vertex is determined by degrees strictly before position \(i\). Conditional on existence and those preceding degrees, the fringe subtree starting at that position has the original unconditioned law, so the chance of mark \(G_h\) is \(p\). This follows directly by coding the ordered forest as successive independent tree words in an infinite independent degree sequence and stopping after \(L\) trees. Thus, conditional on the skeleton, the expected number of marked vertices among the first \(M\) preorder positions of the grafted forest is at most \(Mp\); these forest positions include all forest vertices of the first \(M\) positions in the entire tree. No independence of the overlapping marked fringes themselves is required. Integrating against the outer mark, and dropping the outer truncation for this upper bound, shows that the ordered nested contribution in the conditioned tree is at most
+\[
+ 2An\left(\EE[C\mathbf1_{G_h}]+Mp^2\right)
+ = O(n h^{3/2}\sqrt p+nMp^2).
+\]
+The factor two permits either orientation of the pair. Dividing by \(n^2p^2\) bounds this by \(O(h^{3/2}/(np^{3/2})+M/n)=o(1)\) in the assumed range. Hence
+\[
+ \EE[W(W-1)]\le(1+o(1))(np)^2,\qquad
+ \operatorname{Var}W=o((np)^2),
+\]
+since \(np\to\infty\) and \(\EE W\sim np\). Chebyshev implies \(\PP(W=0)\to0\). We have proved existence with high probability whenever \(p_h\ge n^{-3/5}\).
+\section{Two consecutive integers}
+Since the critical nondegenerate tree is finite almost surely, \(p_h\downarrow0\). Positivity for every \(h\) follows from the positive probability of a full \(r\)-ary skeleton (choose some feasible degree \(d\ge r\) at each internal node). The binomial factorial moment bound gives
+\[
+ p_{h+1}\le C_0 p_h^2,\qquad C_0=\EE\binom{\xi}{2}=\sigma^2/2.
+\]
+Conversely, choosing any feasible degree \(d\ge r\) and its first \(r\) children gives \(p_{h+1}\ge \PP(\xi=d)p_h^r\). Iterating both inequalities after a fixed large \(h\) gives constants \(c_1,c_2>0\) with \(p_h\ge e^{-c_1r^h}\) and \(p_h\le e^{-c_2 2^h}\) for large \(h\); for the upper inequality begin where \(C_0p_h<1\). Therefore \(j_n\to\infty\) and
+\[
+ \log_r\log n-O(1)\le j_n\le\log_2\log n+O(1).
+\]
+Because \(p_{j_n-1}>1/n\), the quadratic upper bound gives \(p_{j_n-2}\ge C_0^{-1/2}n^{-1/2}\ge n^{-3/5}\) for large \(n\). Hence height \(j_n-2\) exists with high probability by the lower bound. Also \(p_{j_n+1}\le C_0n^{-2}\), so height \(j_n+1\) is absent with high probability by (3).
+ 
+If \(p_{j_n-1}\ge n^{-3/5}\) then height \(j_n-1\) exists with high probability, giving \(H_n\in\{j_n-1,j_n\}\). Otherwise \(p_{j_n}\le C_0n^{-6/5}\), so (3) excludes height \(j_n\) with high probability and \(H_n\in\{j_n-2,j_n-1\}\). Both conclusions hold with error tending to zero on their respective subsequences; together they prove the first theorem.
+ 
+If \(\EE\xi^r<\infty\), dominated convergence gives \(p_{h+1}/p_h^r\to a=\EE\binom{\xi}{r}>0\): pointwise binomial probability divided by \(p_h^r\) tends to \(\binom{\xi}{r}\) and is bounded above by that factorial moment. Put \(u_h=-\log p_h\). Then \(u_{h+1}=r u_h-\log a+o(1)\). The sequence \(u_h/r^h\) converges to some \(\kappa\) by the summable increments, and \(\kappa>0\) since \(u_h\to\infty\) with bounded additive recursion error (choose a sufficiently late starting value exceeding the geometric error sum). Summing the tail from \(h\) gives \(\kappa r^h=u_h-\log a/(r-1)+o(1)\), as claimed. This reduces the first-order height constant to \(1/\log r\) but retains the exact two-point localization. For \(r=1\) the deletion-embedded maximum is the ordinary tree height (classical \(\sqrt n\) scale), deliberately outside this theorem.
+\section*{Prior art and scope}
+\cite{CD} Section 6 explicitly asks about complete embedded trees using deletion of subtrees. \cite{BDR} studies the register-function embedding; its recursion allows skipping vertices along branches, and the scaling under its stronger moment condition differs from our deletion-only recursion. \cite{KV} treat raw and declumped marks and largest complete non-fringe subtrees but their complete \(r\)-ary patterns require exactly \(r\) children at internal skeleton vertices, unlike the at-least-\(r\)-successful-children criterion here. Primary-source searches on December 23, 2026 did not identify this uniform two-point theorem for deletion-only embedded trees. Priority remains provisional. This work does not assert a limiting distribution inside the two-point window.
+\begin{thebibliography}{9}
+\bibitem{CD} X. S. Cai and L. Devroye, A study of large fringe and non-fringe subtrees in conditional Galton--Watson trees, ALEA 14 (2017), 579--611, \url{https://alea.impa.br/articles/v14/14-29.pdf}, Section 6.
+\bibitem{BDR} A. Brandenberger, L. Devroye and T. Reddad, The Horton--Strahler Number of Conditioned Galton--Watson Trees, Electronic Journal of Probability (2021), \url{https://arxiv.org/abs/2010.08613}, published equation (34) (arXiv v1 equation (35)), Section 7.
+\bibitem{KV} I. Kortchemski and L. Vetter, Rare subtree patterns in size-conditioned Bienaym\'e trees: Poisson approximation and declumping, \url{https://arxiv.org/abs/2607.22291v1}, 2026.
+\end{thebibliography}
+\end{document}
+

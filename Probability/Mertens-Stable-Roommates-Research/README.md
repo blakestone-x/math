@@ -4,6 +4,8 @@ A reading guide to our AI-assisted work on Stephan Mertens's 2005 paper, *Random
 
 The proofs have passed independent **internal mathematical audits**, not external peer review or formal verification unless explicitly stated. Novelty and conclusions remain open to external scrutiny.
 
+**New partial progress on Conjecture 3:** [periodic pressure corrections for dilute grids and all exclusive odd cycles](../Mertens-Grid-Periodic-Pressure-Diluted-and-Exclusive-Cycles-0351/README.md). The full higher-dimensional undiluted case remains open.
+
 ## The five original conjectures
 
 | Original question | Current status and proof |

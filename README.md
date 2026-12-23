@@ -26,6 +26,10 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **LEAN-VERIFIED** · An explicit construction improves the asymptotic lower bound for undirected circulants of diameter three from the [December benchmark](https://github.com/cslib-community/cslib-frontier/pull/15698) of $255/4096$ to $171/2744$. The [comparison theorem](Discrete-Mathematics/2026-12-23/circulants/Comparison.lean) proves a strict gain for all $d\ge4.8\cdot10^{27}$. The optimum remains open and priority is provisional. The [23 December checkpoint](Discrete-Mathematics/README.md) also gives two-sided Lean bounds at 115 orders for Erdős 36, a proposed obstruction to a seven-coset packing, and the twelve-problem shortlist.
 
+## [Optimal large-diameter undirected circulant growth rate](Discrete-Mathematics/Undirected-Circulants-Optimal-Large-Diameter-Rate-0408/README.md)
+
+**Full asymptotic theorem, independently internally audited** · Both normalized rates converge to Euler's number e as diameter grows after the degree limit; the leading order coefficient is within a polynomial factor of the universal counting upper bound. Exact diameter and all sufficiently large degrees. [New fixed-diameter-three lower bound](Discrete-Mathematics/Undirected-Circulants-Cubic-Coupled-Lifts-0401/README.md) is (√3−1)/8 ≈ 0.091506, a 46.84% improvement over the earlier 171/2744 coefficient. Not a fixed-k sharpness or Lean claim.
+
 ## Verification and scope
 
 **Full answer** means the exact named question is addressed under its original hypotheses; **restricted theorem** means a complete proof for a specified family, not the unrestricted conjecture; **partial progress** means a meaningful bound or reduction but unresolved main question. A completed new theorem without a named source question is labeled **theorem**. Independent rediscovery and prior announcements are credited.
@@ -41,6 +45,10 @@ The selected manuscripts passed independent *internal* AI-assisted mathematical 
 Original conjectures, exact scope, all proof PDFs, independent internal audits, and the sparse graphon extensions collected in one reading guide.
 
 ## New major named results
+
+- **[Cai–Devroye: all-shape coverage and deletion-embedded subtree thresholds](Probability/Cai-Devroye-Non-Fringe-Logarithmic-And-Embedded-Thresholds-0355-0356/README.md)**: sharp first-order logarithmic coverage, two-point maximum height for edge-preserving deletion-only complete r-ary trees; **[first three §6 directions](Probability/Cai-Devroye-Fringe-and-Non-Fringe-Limit-Laws-0346-0347/README.md)** in companion packet.
+- **[Zelinka caterpillar subtree-distance radius](Graph-Theory/Zelinka-Caterpillar-Tree-Distance-Radius-0320/README.md)**: sharp exponent 2/3 for gap from n up to logarithmic factor, with printed conjecture scope ambiguity disclosed.
+- **[Mertens grid pressure correction](Probability/Mertens-Grid-Periodic-Pressure-Diluted-and-Exclusive-Cycles-0351/README.md)**: restricted dilute model and undiluted exclusive-cycle avoidance; full undiluted higher-dimensional problem remains open.
 
 - **[Levin–Peres (2004) asymmetric random-walk scenery conjecture: counterexample](Probability/Levin-Peres-Asymmetric-Scenery-Reconstruction-Disproof-0333/README.md)**: Full-support asymmetric mean-zero walk with every finite polynomial moment; distinct reflected sceneries have the same full observation law. Exponential moments remain open. Independent internal mathematical audit; novelty provisional.
 - **[Hoang–Raschel general convex-cone vanishing-drift conjecture](Probability/Hoang-Raschel-Vanishing-Drift-All-Convex-Cones-0338/README.md)**: Complete all-proper-open-convex-cone answer under sufficiently high uniform polynomial moments, with geometry-dependent threshold; not a minimal-moment theorem. Independent internal mathematical audit; novelty provisional.

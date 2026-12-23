@@ -1,5 +1,9 @@
 # Discrete mathematics
 
+## [Optimal large-diameter normalized growth rate](Undirected-Circulants-Optimal-Large-Diameter-Rate-0408/README.md)
+
+Full limiting rate e, with a polynomial factor from the upper coefficient; exact degree and diameter. [New diameter-three lower coefficient](Undirected-Circulants-Cubic-Coupled-Lifts-0401/README.md) (√3−1)/8 gives 46.84% gain over earlier 171/2744. Independently internally audited mathematical proofs, not yet Lean formalized. Fixed-k optimality remains open.
+
 ## [49 disjoint cosets and a circulant bound for every large degree](2026-12-23-exact-degrees/README.md)
 
 | Problem | Result | Status |
