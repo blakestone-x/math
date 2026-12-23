@@ -584,3 +584,6 @@ Additional audited results will be added in subsequent batches.
 - [Actual catalog and sparse separation Lean](../../Combinatorial-Games/Riis-Lean-Actual-Catalog-and-Sparse-Separation-0243/README.md).
 - [Ferroni–Fink sufficient class for Conj4.9](../../Matroid-Theory/Ferroni-Fink-Strictly-Uniformly-Dense-Direct-Sums-0237/README.md), not full direct sum conjecture.
 - [DET Q5 exact odd-even diagonal transfer family](../../Combinatorial-Games/Danai-Ellis-Thanatipanonda-Q5-Odd-Even-Diagonal-Transfer-Family-0241/README.md), not exhaustive classification.
+
+- [Three-dimensional Hollom–Sorkin probabilistic vector balancing](../../Probability/Hollom-Sorkin-Three-Dimensional-Double-Jump-0250/README.md), sharp radius-range theorem.
+- [Lean sparse-tail gates](../../Combinatorial-Games/Riis-Lean-Sparse-Profile-Tail-Gates-0246/README.md) and [low-count structural identities](../../Combinatorial-Games/Riis-Lean-Low-Count-Profile-Structure-0248/README.md).
