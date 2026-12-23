@@ -8,6 +8,14 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 - [Detailed audited release index](research-review/2026-12-22/README.md) (scope, audit notes and newest releases).
 - [Immutable snapshot behind this guide](https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/README.md) (source state: 23 December 2026).
 
+## [49 disjoint cosets and a circulant bound for every large degree](Discrete-Mathematics/2026-12-23-exact-degrees/README.md)
+
+**LEAN-VERIFIED** · [49 pairwise disjoint left cosets](Discrete-Mathematics/2026-12-23-exact-degrees/cosets/README.md) in a group of order 288 give gcd 48 for every pair of indices. The example extends to $48t+1$ cosets for every positive integer $t$. Ke Xiang previously reported a counterexample. Minimality is open here.
+
+**LEAN-VERIFIED** · [Undirected circulants of diameter two](Discrete-Mathematics/2026-12-23-exact-degrees/circulants/README.md) have order above $cd^2$ for each rational $c<65/162$ and every sufficiently large exact degree $d$. A [finite criterion](Discrete-Mathematics/2026-12-23-exact-degrees/circulants/lean/Criterion.lean) characterizes strict gains.
+
+23 December 2026 · [Two-page brief](Discrete-Mathematics/2026-12-23-exact-degrees/brief.pdf) · [Lean replay](Discrete-Mathematics/2026-12-23-exact-degrees/verification.txt) · [Prior work and limitations](Discrete-Mathematics/2026-12-23-exact-degrees/decisions.md)
+
 ## [A 73-coset counterexample and an asymptotic circulant bound](Discrete-Mathematics/2026-12-23-frontiers/README.md)
 
 **LEAN-VERIFIED** · [Sun’s disjoint cosets conjecture](Discrete-Mathematics/2026-12-23-frontiers/cosets/README.md) fails in a metabelian group of order 432. All 73 cosets are disjoint and every pair of indices has gcd 72. The earlier screen missed [Ke Xiang’s report of a 2,161-coset example](https://doi.org/10.5281/zenodo.24818450). The new witness is smaller. Minimality and the integer case are separate questions.

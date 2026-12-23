@@ -1,5 +1,14 @@
 # Proof fleet scoreboard
 
+## [49 disjoint cosets and a circulant bound for every large degree](Discrete-Mathematics/2026-12-23-exact-degrees/README.md)
+
+| Problem | Result | Status |
+| --- | --- | --- |
+| [Sun, Kourovka 20.99](Discrete-Mathematics/2026-12-23-exact-degrees/cosets/README.md) | 49 disjoint cosets in order 288, every pairwise gcd 48. Extension to $48t+1$ cosets. | **LEAN-VERIFIED** |
+| [Diameter-two undirected circulants](Discrete-Mathematics/2026-12-23-exact-degrees/circulants/README.md) | Lower limit at least $65/162$ over all degrees. Finite criterion for a strict gain. | **LEAN-VERIFIED** |
+
+23 December 2026 · [Two-page brief](Discrete-Mathematics/2026-12-23-exact-degrees/brief.pdf) · [Lean replay](Discrete-Mathematics/2026-12-23-exact-degrees/verification.txt) · [Prior work and limitations](Discrete-Mathematics/2026-12-23-exact-degrees/decisions.md)
+
 ## [Disjoint cosets and diameter-two circulants · 23 December 2026](Discrete-Mathematics/2026-12-23-frontiers/README.md)
 
 | Problem | Result | Status |
