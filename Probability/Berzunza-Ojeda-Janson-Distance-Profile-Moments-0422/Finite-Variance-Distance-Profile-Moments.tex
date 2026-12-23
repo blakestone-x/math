@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title{All local distance-profile moments of conditioned critical trees require only finite offspring variance}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Problem 14.4 of Berzunza Ojeda and Janson's paper on distance profiles of simply generated trees. A critical nondegenerate offspring law of finite variance suffices for the full uniform estimate
+$\EE\Lambda_n(i)^r\le C_r i^r n^r e^{-c_r i^2/n}$
+at every positive integer distance $i$ and every real order $r\ge1$. The additional $(r+1)$-st offspring moment in their Theorem 14.1(ii) is unnecessary. The proof counts unions of finitely many length-$i$ paths by contracting their connected components into marked vertices in a smaller tree. A local limit bound for a negatively displaced sum truncates exceptional branching factorial moments at scale $\sqrt n$. The rank of the prescribed path-length equations supplies the remaining savings, through endpoints lying at leaves of the path union. This avoids the higher root-profile moments that are not available under finite variance.
+\end{abstract}
+\noindent\textbf{Review status.} Independent internal AI-assisted mathematical audit: PASS. Not externally peer-reviewed or Lean-certified. Novelty remains provisional.\par\medskip
+
+\section{Statement}
+Let $\xi$ be a nonnegative integer-valued offspring variable with $\EE\xi=1$ and $0<\operatorname{Var}\xi<\infty$, with probabilities $p_k$. Let $\mathcal T_n$ be its Galton--Watson plane tree conditioned to have $n$ vertices, along admissible sizes. Define the distance profile at integer distances by
+\[
+ \Lambda_n(i)=\#\{(u,v)\in\mathcal T_n^2:\operatorname{dist}(u,v)=i\}.
+\]
+The pairs are ordered. We consider $i\ge1$, so their endpoints are distinct.
+
+In \emph{The distance profile of rooted and unrooted simply generated trees}, Berzunza Ojeda and Janson \cite{BOJ} proved Theorem 14.1(ii), the estimate $\EE\Lambda_n(i)^r\le C_r i^r n^r$ for integer $r\ge1$ under a finite $(r+1)$-st offspring moment. Their Problem 14.4 explicitly asks whether this extra moment assumption can be omitted. It can.
+
+\begin{theorem}\label{thm:main}
+Under only the above criticality and finite-variance hypotheses, for each real $r\ge1$ there are $C_r,c_r>0$ such that
+\[
+ \EE\Lambda_n(i)^r\le C_r i^r n^r e^{-c_r i^2/n}
+ \qquad(n,i\ge1,\ n\text{ admissible}).
+\]
+\end{theorem}
+The new content is the small-distance bound up to and including $i$ of order $\sqrt n$. For larger $i$ we will use the source's established Theorem 14.1(i), which assumes only finite offspring variance and supplies $\EE\Lambda_n(i)^r\le C_r n^{3r/2}e^{-c i^2/n}$.
+
+\section{An endpoint-specific local probability bound}
+Let $X=\xi-1$, and let $S_N=\sum_{j=1}^N X_j$ for independent copies, with $S_0=0$. The lattice local limit theorem gives a uniform bound
+$\sup_a\PP(S_N=a)\le C N^{-1/2}$ for $N\ge1$.
+Because $X\ge-1$, $\EE X=0$, $\EE X^2<\infty$, the elementary Taylor bound
+\[
+ \EE e^{-\theta X}\le e^{C\theta^2}\quad(0\le\theta\le1)
+\]
+holds. Markov's inequality with $\theta$ a sufficiently small constant times $u/N$ gives $\PP(S_N\le-u)\le e^{-c u^2/N}$ for $0<u\le N$, and for $u>N$ the event is impossible.
+
+Split $N\ge2$ into two blocks of lengths $\lfloor N/2\rfloor,\lceil N/2\rceil$. If their total is $-u\le0$, one block has sum at most $-u/2$. For each such block, condition on its increments; the other block's exact endpoint probability is at most $C/\sqrt N$ by the local limit bound. Consequently
+\begin{equation}\label{eq:left}
+ \PP(S_N=-u)\le C N^{-1/2}e^{-c u^2/N}\quad(u\ge0).
+\end{equation}
+For $u<0$ retain the uniform local upper bound. All constants here depend only on $p$. Also, by the cycle lemma (Dwass's formula) and the lattice local limit theorem,
+\begin{equation}\label{eq:size}
+ \PP(|\mathcal T|=n)=\frac1n\PP(S_n=-1)\ge c n^{-3/2}
+\end{equation}
+for all sufficiently large admissible sizes. Indeed the steps lie on a maximal lattice, and on admissible sizes the endpoint $-1$ lies on that lattice and is at a fixed offset from the mean. These are standard finite-variance facts. The proof below uses the negatively displaced estimate \eqref{eq:left} rather than a bound on the positive tail of the offspring law.
+
+\section{A contraction estimate for embedded forests}
+A restricted embedded forest here is an ordered list of $c$ vertex-disjoint nonempty rooted plane trees $P_1,\dots,P_c$. Their edges will be embedded as actual parent-child edges of $\mathcal T_n$, respecting the specified order of the children within each $P_j$. The roots may be anywhere in $\mathcal T_n$, and may have ancestor-descendant relations across components, provided the embedded vertex sets are disjoint. No restrictions are imposed on other children of the embedded vertices. In particular the counting below includes embeddings with extra ambient edges between components. We distinguish all vertices by their attachment position in the given list. Let $K$ be the total number of vertices of this abstract forest, and for each such vertex $v$ denote its number of children \emph{in the abstract forest} by $d_v$.
+
+\begin{lemma}\label{lem:contraction}
+Fix a positive integer $r$. Suppose $1\le c\le r$, $K\le n/2$, each $d_v\le2r$, and at most $2r$ vertices have $d_v\ge2$. Set
+\[
+ M=\sum_v(d_v-2)_+ .
+\]
+The expected number of restricted embeddings of the abstract forest in $\mathcal T_n$ is at most $C_r n^{c+M/2}$.
+\end{lemma}
+\begin{proof}
+It suffices to consider sufficiently large admissible $n$, since the remaining finite sizes allow a uniform constant depending on $r,p$ (only finitely many abstract forests with $K\le n/2$).
+
+For an embedding, specify the actual offspring number $k_v\ge d_v$ at each embedded vertex. Among the $k_v$ ordered child slots choose $d_v$ internal slots that realize its ordered forest children; this has $\binom{k_v}{d_v}$ choices. All remaining slots are outgoing external edges. Put
+\[
+ D_j=\sum_{v\in P_j}(k_v-d_v),\qquad D=\sum_{j=1}^c D_j .
+\]
+Contract each embedded $P_j$ to one vertex carrying mark $j$. The resulting rooted plane tree has
+$n'=n-K+c$ vertices, with marked vertices of offspring numbers $D_1,\ldots,D_c$. The outgoing external children of each marked vertex have the order in which they appear in a preorder scan of the original internal plane skeleton, visiting the external child slots in their original order. Specifying the contracted plane tree, all $k_v$, and the chosen internal child slots determines the original tree with its restricted embedding uniquely: expand each marked vertex to its specified skeleton and attach its ordered external children to the remaining slots in that prescribed order. This works also if another marked component lies in an external subtree or is attached by a single edge. Thus these data give an upper bound on all embeddings without independent-component assumptions.
+
+The unconditioned Galton--Watson weight on trees is the product of all $p_k$. For the contracted tree give the $c$ marked vertices fixed degrees $D_j$ and weight one; its other $n'-c=n-K$ vertices retain the ordinary weights $p_k$. The sum of these contracted-tree weights over all ordered plane trees with $c$ distinct labelled marks and the specified marked degrees equals
+\begin{equation}\label{eq:marked}
+ \frac{(n')_c}{n'}\,
+ \PP\left(\sum_{\ell=1}^{n'-c}\xi_\ell=n'-1-D\right),
+\end{equation}
+where $(n')_c=n'(n'-1)\cdots(n'-c+1)$. To verify this identity, assign the $c$ distinct marks into an arbitrary list of $n'$ preorder positions, place the prescribed degree at each mark, and fill the remaining positions with the ordinary offspring degrees, keeping exactly those lists of total degree $n'-1$. There are $(n')_c$ possible marked positions. Exactly one of the $n'$ cyclic starting positions of every such degree list is a valid single-tree preorder word. The weight and the labels rotate with the sequence, so summing over all lists and averaging over starting positions gives the factor $1/n'$. The assertion holds with repeated numeric degrees and does not require the labels to have any particular relative order. Counting all placements certainly upper-bounds any more restrictive contracted encoding.
+
+Set $N=n-K\ge n/2$. The event in \eqref{eq:marked} is $S_N=c-1-D$. By \eqref{eq:left} (and the uniform local bound when positive), for a constant $\gamma>0$,
+\[
+ \PP(S_N=c-1-D)\le C_r n^{-1/2}e^{-\gamma D^2/n}.
+\]
+Indeed if $D\ge2c$ the negative offset is at least $D/2$, and if $D<2c$ the extra exponential factor is bounded below by a positive constant. All impossible endpoints have probability zero. Divide the weighted tree counts by the ordinary tree-size probability \eqref{eq:size}. Since $(n')_c/n'\le n^{c-1}$, after summing over the original $k_v$ and slots the desired expectation is bounded by
+\begin{equation}\label{eq:embed}
+ C_r n^c
+ \sum_{k_v\ge d_v} e^{-\gamma D^2/n}
+       \prod_v \binom{k_v}{d_v}p_{k_v}.
+\end{equation}
+The variables $k_v-d_v$ are nonnegative, so $D^2\ge\sum_{v:d_v\ge3}(k_v-d_v)^2$. Thus the sum factorizes after an upper bound which discards exponential factors at the degrees $0,1,2$. Those factors at $d_v=0$ and $d_v=1$ have exact sums $1$ and $\EE\xi=1$ respectively, so the possibly many degree-one skeleton vertices create no growing constant. At $d_v=2$ the factor is $\EE\binom{\xi}{2}<\infty$. For each $3\le d\le2r$,
+\[
+ \sum_{k\ge d} \binom{k}{d}p_k\,e^{-\gamma(k-d)^2/n}
+ \le C_{r,\gamma}\,n^{(d-2)/2}\EE\xi^2.
+\]
+For example divide $k^d$ by $k^2$, and maximize the remaining polynomial times the displayed Gaussian over $k\ge d$; the shift $d$ is bounded. At most $2r$ vertices have $d_v\ge2$, so the total constant depends only on $p,r$, and the power of $n$ from these factors is $M/2$. Substitution in \eqref{eq:embed} proves the lemma.
+\end{proof}
+
+\section{Geometry and rank of a union of paths}
+Fix an integer $r\ge1$. A summand in $\Lambda_n(i)^r$ is an ordered list of $r$ oriented paths of length $i$ in the ambient tree, each path specified by its ordered endpoints. Let their union (including their vertices and edges) have $c$ connected components. Orient all its edges using the ambient parent-child relations. Each component is a nonempty connected subtree of the ambient tree, hence has a unique topmost vertex, which is its root in this orientation. Give the components distinct labels by the least endpoint label present in each, using the labels $1,\ldots,2r$ of the ordered endpoint occurrences.
+
+Write $V$ for the number of distinct endpoint vertices of the selected paths and $L$ for the number of leaves of the \emph{unrooted} union forest (vertices of degree one in their component). Every such leaf is an endpoint of at least one selected path, since all edges are in these paths. In particular $L\le V\le2r$. Suppress every unmarked undirected degree-two vertex of the union, except if it is the topmost root of its component; retain endpoint vertices, all branching vertices, and all component roots. The result is a rooted plane forest with positive integer edge lengths: the number of original unit edges along each reduced edge. Let $B$ be the number of retained undirected branching vertices of degree at least three that carry no endpoint label, and $H$ the number of retained unmarked topmost roots of undirected degree two. The reduced forest has $V+B+H$ vertices and
+\begin{equation}\label{eq:edges}
+ E=V+B+H-c
+\end{equation}
+edges. There are no unmarked undirected leaves. Any unmarked retained root of degree at least three is already counted by $B$.
+
+There are finitely many possible labelled reduced topologies depending only on $r$. Indeed $c\le r$, $V\le2r$, $H\le c$, and the number of undirected degree-at-least-three vertices of a forest with no isolated components is at most $L-2c\le2r-2c$. The child orders of this finite forest are retained, so there are also only finitely many plane orientations. Multiple endpoint labels at one vertex are allowed (but the endpoints of each individual path are distinct).
+
+Let $L_o$ be the number of rooted leaves of the union, and let $B_o$ be the number of vertices of rooted outdegree at least two. Let $R$ be the number of components whose root is an undirected leaf. Then $L_o=L-R$. Each non-leaf root is itself a rooted branching vertex, so $B_o\ge c-R$. Every unmarked undirected branching vertex and each retained unmarked root of undirected degree two is a rooted branching vertex, hence $B_o\ge B+H$. These counts do not change when edges expand to chains. In particular $B_o\le2r$: the rooted forest identity $\sum_{d_v\ge2}(d_v-1)=L_o-c$ implies $B_o\le L_o-c$. The exponent in Lemma \ref{lem:contraction} therefore satisfies
+\begin{equation}\label{eq:M}
+ M=\sum_{d_v\ge2}(d_v-2)=L_o-c-B_o .
+\end{equation}
+No rooted internal outdegree can exceed $2r$, since every outgoing branch leads to a distinct rooted leaf. Combining these relations gives
+\begin{equation}\label{eq:firstineq}
+ 2c+M=c+L_o-B_o\le L\le2r .
+\end{equation}
+
+A fixed reduced topology with labelled endpoints specifies the unique path in the reduced forest joining each selected ordered pair. Assigning positive integer lengths $\ell_e$ to the $E$ reduced edges must therefore satisfy $r$ linear equations
+\[
+ \sum_{e\in P_j}\ell_e=i\qquad(1\le j\le r).
+\]
+Let $J$ be the rank of their $0$--$1$ coefficient matrix over the reals. Every reduced edge is in at least one path (otherwise we are not considering a union of precisely the specified paths), and each length is at most $i$. Choose $J$ pivot columns; for each assignment of the other $E-J$ length variables the pivots are uniquely determined if there is a solution at all. Thus there are at most $i^{E-J}$ possible length choices.
+
+The rank has a useful lower bound that does not assume that the selected paths are independent. Let $U$ be the number of unrooted leaves carrying exactly one of the $2r$ endpoint labels. At the remaining $L-U$ unrooted leaves there are at least two labels, so $2L-U\le2r$, or $U\ge2L-2r$. The reduced edge incident to a singly labelled leaf is used by exactly one of the selected paths, the one ending at that leaf: a simple path cannot pass through a leaf. At least $U/2$ distinct paths have such a leaf, since a path has at most two endpoints. The corresponding rows of the matrix have distinct exclusive columns, one for each of these rows. Hence they are linearly independent and
+\begin{equation}\label{eq:rank}
+ J\ge U/2\ge L-r.
+\end{equation}
+Finally \eqref{eq:edges}, \eqref{eq:M}, and $B_o\ge B+H$ give
+\begin{align}
+ 2c+M+E-J
+ &=L_o+V+B+H-B_o-J\notag\\
+ &\le L+V-J\le r+V\le3r.
+ \label{eq:secondineq}
+\end{align}
+This is the exact combinatorial compensation for the high branching powers in the contraction estimate.
+
+\section{Proof of Theorem \ref{thm:main}}
+First take integer $r\ge1$. For $1\le i\le\sqrt n$, the original union of $r$ length-$i$ paths has at most $ri$ edges and therefore at most $ri+c\le r\sqrt n+r$ vertices. For all sufficiently large $n$ depending on $r$, its size is at most $n/2$. Its abstract rooted plane forest satisfies all the hypotheses of Lemma \ref{lem:contraction}: the component and branching bounds were proved above, and the outdegree-one chains introduce no new branching vertices. For a fixed reduced topology and choice of lengths, each embedding realizes at most one tuple of the specified endpoint-labelled paths. Conversely every tuple determines such a topology, lengths, and embedding, so summing the embedding bound over all of them gives an upper bound on $\EE\Lambda_n(i)^r$. For any one reduced topology the aggregate upper bound is
+\[
+ C_r n^{c+M/2}i^{E-J}.
+\]
+If $E-J\le r$, then \eqref{eq:firstineq} and $i\ge1$ bound this by $C_r n^r i^r$. If $E-J>r$, use $i\le\sqrt n$ and \eqref{eq:secondineq} to get
+\[
+ n^{c+M/2}i^{E-J}
+ \le n^{c+M/2+(E-J-r)/2}i^r
+ \le n^r i^r .
+\]
+The number of topologies depends only on $r$, so
+$\EE\Lambda_n(i)^r\le C_r n^r i^r$ follows for all $1\le i\le\sqrt n$ and sufficiently large $n$. For the finitely many smaller admissible $n$, the deterministic bound $\Lambda_n(i)\le n^2$ and vanishing for $i\ge n$ suffice by changing the constant. Since $i^2/n\le1$ in this range, insert the desired factor $e^{-c_r i^2/n}$ by another constant change.
+
+For $i>\sqrt n$, use the source Theorem 14.1(i) cited above: its upper bound $C_r n^{3r/2}e^{-ci^2/n}$ is at most $C_r n^r i^r e^{-ci^2/n}$. This establishes the complete estimate for all positive integer $r$. For noninteger $r\ge1$ apply Lyapunov's moment inequality with $s=\lceil r\rceil$:
+\[
+ \EE\Lambda_n(i)^r\le(\EE\Lambda_n(i)^s)^{r/s}
+ \le C_s^{r/s}i^r n^r e^{-(r/s)c_s i^2/n}.
+\]
+The result is precisely the removal of the extra moment assumption in Problem 14.4.
+\section{Prior art and limitations}
+The large-distance estimate, previously established small-distance estimate under higher offspring moments, and conditioned tree formulation are due to Berzunza Ojeda and Janson \cite{BOJ}; the standard cycle lemma, finite-variance local limit theorem, and one-sided exponential bound are also prior methods. The new small-distance argument is the marked contraction followed by linear-rank compensation, so it does not assert any new higher level-profile moments at a single rooted vertex (which can fail). The theorem resolves Problem 14.4, not the separate Fourier smoothness and derivative problems in Section 15. Targeted searches on December 23, 2026 for the exact problem and finite-variance distance-profile moment estimates located the source theorem with its higher-moment assumption and no matching later resolution. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{BOJ} G. Berzunza Ojeda and S. Janson, The distance profile of rooted and unrooted simply generated trees, Combin. Probab. Comput. (2022), DOI 10.1017/S0963548321000304, Theorem 14.1 and Problem 14.4.
+\end{thebibliography}
+\end{document}
+

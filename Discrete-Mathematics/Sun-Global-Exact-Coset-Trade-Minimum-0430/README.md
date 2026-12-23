@@ -1,8 +1,8 @@
-# Global sharp order 288 for the 6/3/2/1 disjoint-coset pattern
+# Order 288 is sharp for the exact 6/3/2/1 coset block pattern (all finite groups)
 
 **Independent internal mathematical audit: PASS.** This proof establishes an exact global minimum for the block-size pattern used by Blake Stone's 49-coset witness.
 
-[Proof PDF](Sharp-Order-288-All-Finite-Groups.pdf) · [LaTeX source](Sharp-Order-288-All-Finite-Groups.tex) · [Independent global cold audit](audit-global.md) · [Solvable-subproof audit](audit-solvable.md)
+[Proof PDF](Sharp-Order-288-for-Exact-6-3-2-1-Block-Pattern.pdf) · [LaTeX source](Sharp-Order-288-for-Exact-6-3-2-1-Block-Pattern.tex) · [Independent global cold audit](audit-global.md) · [Solvable-subproof audit](audit-solvable.md)
 
 ## Exact conclusion
 
@@ -22,3 +22,8 @@ sha256sum -c SHA256SUMS
 
 The TeX source may be compiled twice with pdflatex. The included PDF was rendered from the exact source.
 
+
+The manuscript title and the primary linked filename explicitly name the block pattern. The earlier filenames are retained only as historical links. The 49-coset construction is the previously published witness in this repository, not a result discovered by this minimum-order proof or by its later independent checks.
+
+## Optional computational corroboration
+An [independently authored GAP screen](replay-gap/README.md) provides a reproducible supplementary group-catalogue check; the exact structural proof does not rely on it. The script has not yet been run in our environment because GAP/SmallGrp were unavailable. The separate Claude-assisted review reported a successful catalogue screen, but its transcript/code has not been provided, so we do not claim those counts as independently reproduced here. The optional workflow saves its own transcript when executed.

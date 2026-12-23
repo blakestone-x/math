@@ -13,3 +13,5 @@ Credit: Janson's 2012 weighted allocation theorem and the classical cycle/Dwass 
 
 Compile with pdflatex Forest-Modified-Root-Problems.tex. No computational certificate required.
 
+
+**Further source answers:** [Modified-root width moment bounds](../Berzunza-Ojeda-Janson-Modified-Root-Width-0421/README.md), Problems 9.3 and 9.4, and [finite-variance distance profile moments](../Berzunza-Ojeda-Janson-Distance-Profile-Moments-0422/README.md), Problem 14.4.

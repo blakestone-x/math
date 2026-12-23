@@ -1,0 +1,6 @@
+# Reproduce the actual two-one all-length proof (Lean)
+This project is a clean-checkout build of the actual equal-length strict-triangle exclusion at p=1/16 for exactly two ones per word. It checks **all 92 transitive Riis source modules**, including those distributed across earlier publication folders. The source lock identifies the immutable byte hash and exact repository-relative path of every module, in dependency order. Five source files in supplement/ were absent or different in the earlier public tree; these are the exact compiler-tested versions required by the transitive closure. Earlier historical copies are preserved unchanged.
+
+Use Lean 4.19.0 (commit 6caaee842e94), with Lake. Mathlib is pinned in lakefile.lean and every transitive package is locked in lake-manifest.json. From here, run `bash build.sh`, which obtains the pinned Mathlib cache and recompiles all research modules without prior research .olean files. Alternatively run the GitHub Actions workflow "Riis p16 two-one Lean proof". No credentials are needed. The prepare-only flag verifies the entire source lock without claiming compilation.
+
+The final Lean command prints the actual proposition and demands exactly [propext, Classical.choice, Quot.sound]. No Python theorem oracle or native_decide is used. The proof is for exactly two ones at every length, not the full Q2.

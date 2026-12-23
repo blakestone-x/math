@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title{Sub-Gaussian width bounds for Galton--Watson trees with an exceptional root}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Problems 9.3 and 9.4 in Berzunza Ojeda and Janson's paper on distance profiles of simply generated trees. A critical nonroot offspring law of finite nonzero variance and a special root law of finite mean suffice for a uniform sub-Gaussian upper tail of the conditioned tree's width divided by the square root of its size. In particular, all positive real moments converge to their Brownian-excursion counterparts without requiring even a second moment at the special root. The argument uses cyclic invariance of negative intervals in a breadth-first forest word and an endpoint-sensitive local-limit bound; it avoids estimating a sum of the widths of individual root branches. A complementary lacunary root law of infinite mean, with the ordinary offspring law supported on $\{0,2\}$, can have width divided by $\sqrt n$ tending to infinity along a subsequence. This shows why a universally sufficient hypothesis cannot simply omit finite root mean.
+\end{abstract}
+\noindent\textbf{Review status.} Independent internal AI-assisted mathematical audit: PASS. Not externally peer-reviewed or Lean-certified. Novelty remains provisional.\par\medskip
+\section{The questions and our result}
+Let $p$ and $q$ be offspring probability distributions on the nonnegative integers, with $p$ critical, $0<\sigma^2=\operatorname{Var}_p(\xi)<\infty$, and $q$ the special root law. All offspring numbers are independent, except when conditioning on total order $n$. Let $\mathcal T_n^{p,q}$ be the conditioned modified tree, and let $\operatorname{wid}(\mathcal T)$ be the maximum number of vertices at the same distance from the root. We always take $n$ through admissible total sizes, and assume $q$ assigns positive mass to at least one positive degree. The degenerate law concentrated on root degree zero allows only order one.
+
+The source is Berzunza Ojeda and Janson, \emph{The distance profile of rooted and unrooted simply generated trees}, Combinatorics, Probability and Computing, DOI 10.1017/S0963548321000304 \cite{BOJ}. Theorem 9.2 proves weak convergence, convergence of the first moment, and bounded second moments of the normalized width, assuming $q$ has finite variance. Problem 9.3 asks for all real positive width moments under these assumptions, while Problem 9.4 asks whether finite root variance is really needed. For the ordinary case $p=q$, the optimal-order sub-Gaussian width bound is established by Addario-Berry, Devroye and Janson \cite{ABDJ}; we extend that type of bound to the modified-root model.
+
+\begin{theorem}\label{thm:main}
+If $0<\EE_qD<\infty$, there are constants $C,c>0$, depending on $p,q$ but not $n$ or $x$, such that
+\[
+ \PP\bigl(\operatorname{wid}(\mathcal T_n^{p,q})\ge x\sqrt n\bigr)
+       \le C e^{-cx^2}\qquad(x\ge0)
+\]
+for every admissible $n$. Consequently for every real $r>0$,
+\[
+ n^{-r/2}\EE\operatorname{wid}(\mathcal T_n^{p,q})^r
+   \longrightarrow \EE(\sigma W)^r,\qquad
+ W=\tfrac12\sup_{x\ge0} L_e(x),
+\]
+where $L_e$ is the local-time profile of the standard Brownian excursion with the source paper's normalization. The exponential moments of $n^{-1}\operatorname{wid}(\mathcal T_n^{p,q})^2$ are uniformly bounded for sufficiently small positive exponential parameters.
+\end{theorem}
+
+\section{A negative interval inequality}
+Let $X_i=\xi_i-1$ for iid $\xi_i$ with law $p$. Then $X_i\ge-1$, $\EE X_i=0$, and $\EE X_i^2=\sigma^2$. Define $S_0=0$, $S_j=\sum_{i=1}^jX_i$.
+For $0\le\theta\le1$, Taylor's inequality gives
+\[
+ \EE e^{-\theta X_i}\le 1+C_0\theta^2\le e^{C_0\theta^2}
+\]
+with $C_0\ge1$ depending only on the second moment: for $X_i\ge0$ use the second-order upper bound for $e^{-u}$, and for $-1\le X_i<0$ bound the second derivative of the exponential on the interval $[0,1]$. The linear term has zero mean. The exponential process
+$e^{-\theta S_j}/(\EE e^{-\theta X_i})^j$ is a nonnegative mean-one martingale. Its maximal inequality with $\theta=y/(2C_0\ell)$ therefore yields
+\begin{equation}\label{eq:prefix}
+ \PP\bigl(\min_{0\le j\le\ell}S_j\le-y\bigr)
+ \le e^{-y^2/(4C_0\ell)},\qquad 0<y\le\ell.
+\end{equation}
+For $y>\ell$ the event is empty because each increment is at least $-1$. Thus the same bound holds for all $y>0$. It holds also for reversed increments (suffix sums), or for independent increments distributed as $X_i$ with some steps replaced by deterministic zeros.
+
+\begin{lemma}\label{lem:draw}
+There are $C_1,c_1>0$ depending only on $p$ such that
+\[
+ \PP\left(\max_{0\le i<j\le\ell}(S_i-S_j)\ge y\right)
+ \le C_1 e^{-c_1 y^2/\ell},\qquad y>0,\quad\ell\ge1.
+\]
+\end{lemma}
+\begin{proof}
+Pad the length-$\ell$ sequence by zeros to the next power of two $M$, so $\ell\le M<2\ell$ unless $\ell=1$, in which case $M=1$. Split these $M$ positions into the usual dyadic blocks. Every nonempty ordinary interval of consecutive increments lies in a smallest dyadic block. If this block has length at least two, the interval crosses its midpoint, hence consists of a suffix of the left child and a prefix of the right child. If the interval sum is at most $-y$, one such partial sum is at most $-y/2$. For a singleton block the sole increment itself has sum at most $-y$. Consequently \eqref{eq:prefix} and a union bound over levels of the dyadic partition give, enlarging constants to cover singleton blocks,
+\[
+ \PP\left(\exists\text{ ordinary interval of sum }\le-y\right)
+ \le 2\sum_{j=0}^{\log_2 M}2^j
+            e^{-c_2 y^2 2^j/M}.
+\]
+For $y\ge\sqrt M$ the right side is at most $C_2 e^{-c_2y^2/(2M)}$, since after extracting that factor the remaining series
+$\sum_{j\ge0}2^j e^{-c_2 2^j/2}$ converges. The trivial probability upper bound one covers $0<y<\sqrt M$. Substituting $M\le2\ell$ into the constants proves the assertion.
+\end{proof}
+
+\section{Combining the endpoint constraint with cyclic intervals}
+For a sequence of $N\ge2$ increments define $E_y$ to be the event that some circular interval of distinct positions (possibly the whole circle) has sum at most $-y$. This event is invariant under every cyclic rotation. Divide the positions into two fixed consecutive halves of lengths $\lfloor N/2\rfloor$ and $\lceil N/2\rceil$. A circular interval can be partitioned by the two half-boundaries into at most three ordinary intervals, each lying inside one of these halves. Even if the starting and ending positions lie in the same half, the two pieces in that half are ordinary intervals. If its total sum is at most $-y$, one piece has sum at most $-y/3$. Let $B_j$ be the event that half $j$ contains an ordinary interval with sum at most $-y/3$. Then $E_y\subseteq B_1\cup B_2$.
+
+The ordinary finite-variance lattice local limit theorem gives
+\[
+ \sup_k\PP(S_h=k)\le C_3/\sqrt h\quad(h\ge1).
+\]
+Conditioning on all the increments of one half, the endpoint probability in the other half is bounded by this supremum. Lemma \ref{lem:draw} then gives, uniformly over the endpoint integer $a$,
+\begin{equation}\label{eq:endpoint}
+ \PP(E_y,S_N=a)
+ \le\sum_{j=1}^2\PP(B_j,S_N=a)
+ \le C_4 N^{-1/2}e^{-c_4y^2/N}.
+\end{equation}
+This upper bound does not divide by the possibly very small probability of the endpoint. That feature is essential when mixing over an exceptional root.
+
+\section{Proof of the width theorem}
+Write $N=n-1$, and first consider $n\ge3$. Conditional on the special root having degree $m\ge1$, its children start an ordered forest of $m$ independent ordinary $p$-Galton--Watson trees. In breadth-first order, initially $m$ vertices await processing. The queue has size $Q_j=m+S_j$ after $j$ processed vertices. The forest has exactly $N$ vertices iff $S_N=-m$ and $Q_j>0$ for $0\le j<N$. There are exactly $m$ valid cyclic rotations of any step sequence with increments at least $-1$ and sum $-m$ (the cycle lemma, counting rotations with multiplicities). Each valid sequence specifies a unique ordered forest by breadth-first enumeration; its probability is the iid product of offspring probabilities. Because $E_y$ is cyclically invariant, the probability that this unconditioned forest has $N$ vertices and its word satisfies $E_y$ equals
+\[
+ \frac mN \PP(E_y,S_N=-m).
+\]
+In the valid breadth-first word, the size of each generation of the forest equals the queue length at its generation-start boundary. The modified tree has these same generation sizes at one higher depth, plus its original root alone. Since $m\ge1$, the modified tree width is attained at a forest generation (ties allowed). If some queue has size at least $y$, its remaining suffix of increments has sum
+\[
+ S_N-S_j=-m-S_j=-Q_j\le-y.
+\]
+Thus width at least $y$ implies $E_y$. By \eqref{eq:endpoint}, averaging the unconditioned event over the root law gives
+\begin{align}
+ \PP\bigl(|\mathcal T^{p,q}|=n,\ \operatorname{wid}(\mathcal T^{p,q})\ge y\bigr)
+ &\le \sum_{m\ge1}q_m\frac mN\PP(E_y,S_N=-m)\notag\\
+ &\le C_4 N^{-3/2}\EE_q D\,e^{-c_4 y^2/N}.
+ \label{eq:upper}
+\end{align}
+Impossible values $m>N$ have zero endpoint probability and cause no issue.
+
+It remains to lower-bound the size-conditioning probability uniformly over admissible sizes, including possible arithmetic periods. Since $p$ is a nondegenerate critical law, $p_0>0$. Let $d\ge1$ be the greatest common divisor of the positive support of $p$. The step law is supported on $-1+d\mathbb Z$, with maximal lattice span $d$. Admissibility of $n>1$ implies there is some $m\ge1$ with $q_m>0$ and $m\equiv N\pmod d$. For each residue class represented by a positive supported root degree, choose one fixed such $m_r$. The lattice local limit theorem, with each fixed offset $-m_r$ and $N\equiv m_r\pmod d$, gives
+\[
+ \PP(S_N=-m_r)\sim \frac{d}{\sigma\sqrt{2\pi N}} .
+\]
+There are only finitely many residue classes, so for all sufficiently large admissible $N$ this is bounded below by $c_5 N^{-1/2}$ with $c_5>0$ uniform over the chosen roots. The exact forest size formula supplies
+\begin{equation}\label{eq:denominator}
+ \PP(|\mathcal T^{p,q}|=n)=
+ \sum_{m\ge1}q_m\frac mN\PP(S_N=-m)\ge c_6 N^{-3/2},
+\end{equation}
+where $c_6>0$ uses the minimum of the finitely many positive numbers $q_{m_r}m_r$.
+
+Dividing \eqref{eq:upper} by \eqref{eq:denominator} proves the exponential tail bound with $y=x\sqrt n$, since $N\le n$. Enlarge the constant $C$ for the finitely many small admissible $n$; widths are deterministically at most $n$, so this covers all $x\ge0$. Integrating the bound gives bounded moments of all real positive orders and bounded $\EE\exp(\lambda\operatorname{wid}^2/n)$ for $0<\lambda<c$.
+
+For completeness we recall the weak limit with finite root mean. The same exact size formula and the uniform local limit upper bound prove tightness of the conditioned root degree:
+\[
+ \PP(D_n>K)\le C_7\sum_{m>K}m q_m\longrightarrow0
+\]
+uniformly for large admissible $n$. For every fixed $m$ that can occur, the forest with $m$ ordinary components has largest component of size $N-O_P(1)$ by Lemma 3.1 of \cite{BOJ}. Its assumptions include the present critical finite-variance law and fixed $m$; sizes are taken along admissible subsequences. A finite mixture over $m$ and the tightness just proved show that the largest branch of the modified tree has size $n-O_P(1)$ unconditionally. The ordinary width of that branch differs from the entire tree's width by at most the number of vertices outside it, since the other branch profiles add nonnegative counts to each level. Conditional on the component sizes, the large branch of size $n-\ell$ has the ordinary conditioned tree law (and for bounded $\ell$ it is uniquely largest once $n$ is large). For each fixed admissible shift $\ell$ the known ordinary width convergence \cite{ABDJ,BOJ} gives the limit $\sigma W$ after scaling by $\sqrt{n-\ell}$, equivalently by $\sqrt n$. Tightness of $\ell$ and the finite possible shifts below any fixed bound justify the unconditioned convergence. This also gives the ordinary width limit in arithmetic settings where the fixed size-biased root limit itself may depend on the size residue. Alternatively the conclusion follows directly from the profile theorem 9.1 of \cite{BOJ} with its finite-root-mean assumption wherever stated without such residue qualifications. Uniform integrability from the sub-Gaussian bound converts the weak limit to convergence of every positive real moment, as required in Theorem \ref{thm:main}.
+
+\section{When even finite root mean is dropped}
+\begin{theorem}
+There is a special root law $q$ of infinite mean and a critical ordinary law $p$ supported on $\{0,2\}$ such that
+\[
+ \operatorname{wid}(\mathcal T_{n_j}^{p,q})/\sqrt{n_j}
+ \ \longrightarrow\ \infty
+ \qquad\text{in probability along admissible }n_j\to\infty.
+\]
+\end{theorem}
+\begin{proof}
+Take $p_0=p_2=1/2$, so the increments $X_i$ conditional on a root degree are symmetric $\pm1$. We choose a strictly increasing sequence of large odd integers $m_j$, and let
+\[
+ q_{m_j}=m_j^{-1/4},\qquad q_1=1-\sum_j m_j^{-1/4},
+\]
+other masses zero. Insist recursively on $m_j^{-1/4}\le2^{-j-2}$ and choose $N_j$ odd with
+$|N_j-m_j^2/\log m_j|\le1$. Write $n_j=N_j+1$ and insist $m_{j+1}>n_j$. The latter condition means future support values cannot occur as root degrees at conditioning size $n_j$. Every $n_j$ is admissible: $N_j$ and $m_j$ are odd, $N_j\ge m_j$, so the simple walk endpoint $-m_j$ is possible and the forest formula gives positive probability. Also $q_1\ge3/4$ and the mean of $q$ is infinite, since $m_jq_{m_j}=m_j^{3/4}$.
+
+By the binomial formula and Stirling's asymptotics, uniformly for odd $m,N$ with $m/N\to0$, $m^4/N^3\to0$ and both $N\pm m\to\infty$,
+\[
+ \PP(S_N=-m)
+ \sim \sqrt{\frac{2}{\pi N}}\,\exp\bigl(-m^2/(2N)\bigr).
+\]
+For example, writing $u=m/N$, the Stirling exponent loss equals
+$N((1+u)\log(1+u)+(1-u)\log(1-u))/2
+=N u^2/2+O(Nu^4)$, and the prefactor is asymptotically $\sqrt{2/(\pi N)}$. Our choice of $N_j$ meets these conditions and $m_j^2/N_j=\log m_j+o(1)$. In particular for large $m_j$,
+\[
+ m_j q_{m_j} \PP(S_{N_j}=-m_j)
+ \ge c_8 N_j^{-1/2} m_j^{1/4}.
+\]
+The contribution of all earlier support values, including 1, is at most
+$C_8N_j^{-1/2}(1+\sum_{i<j}m_i^{3/4})$ by the same local limit supremum bound used above. In the recursive choice take $m_j$ so large that $m_j^{1/4}\ge j^2(1+\sum_{i<j}m_i^{3/4})$. This is compatible with all other size requirements. The conditional root-degree probabilities are proportional to
+$m q_m\PP(S_{N_j}=-m)$, since the common factor $1/N_j$ cancels. Hence the root degree equals $m_j$ with probability tending to one. The generation immediately below the root has that many vertices, and $m_j/\sqrt{n_j}\sim\sqrt{\log m_j}\to\infty$. This proves the asserted divergence.
+\end{proof}
+
+\section{Prior art and scope}
+The ordinary sub-Gaussian width theorem and one-sided bounded-increment method are due to Addario-Berry, Devroye and Janson \cite{ABDJ}; the known ordinary width limit and fixed-component forest collapse are also prior inputs. The present contribution is the rotation-invariant negative interval bound with a uniform endpoint constraint and its exact mixing over special root laws, answering the two published modified-root questions. Our finite-mean assumption on $q$ is weaker than either finite variance or any higher moment bound; the infinite-mean example shows it cannot simply be omitted in a universal theorem. Searches on December 23, 2026 for the exact named questions and modified-root width bounds found the original source and the ordinary theorem but no matching published resolution. Novelty remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{BOJ} G. Berzunza Ojeda and S. Janson, The distance profile of rooted and unrooted simply generated trees, Combin. Probab. Comput. (2022), DOI 10.1017/S0963548321000304, especially Problems 9.3 and 9.4.
+\bibitem{ABDJ} L. Addario-Berry, L. Devroye and S. Janson, Sub-Gaussian tail bounds for the width and height of conditioned Galton--Watson trees, Ann. Probab. 41(2) (2013), 1072--1090, \url{https://arxiv.org/abs/1011.4121}.
+\end{thebibliography}
+\end{document}
+

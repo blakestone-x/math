@@ -11,3 +11,5 @@
 **Status.** Complete analytic theorem in stated class, independently internally audited December 23, 2026. External peer review and priority remain outstanding. Targeted prior search found related height asymptotics but no matching inverse characterization. No computational evidence is required.
 
 **Reproduce.** Compile `proof.tex` twice with `pdflatex -interaction=nonstopmode -halt-on-error proof.tex` in a normal LaTeX distribution with amsmath, amssymb, amsthm and geometry.
+
+**Joint companion:** [Exact local-Cauchy joint height-width inverse characterization and normalized product interval](../AHL-Critical-Cauchy-Joint-Height-Width-and-Product-Interval-0446/README.md), strengthening separate inverse height results.

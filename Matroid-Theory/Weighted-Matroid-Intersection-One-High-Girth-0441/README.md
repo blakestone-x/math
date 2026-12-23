@@ -18,3 +18,5 @@ These are **restricted structural results**, not a solution of the unrestricted 
 
 The proof has independent internal mathematical review, not external peer review or Lean formalization. The included PDF was rendered from the source; `sha256sum -c SHA256SUMS` verifies the publication packet.
 
+
+**Stronger integrated companion:** [Thresholded-weight and several high-girth factors](../Weighted-Matroid-High-Girth-Threshold-Integrated-0448/README.md) supersedes several numerical gap bounds and gives a direct polynomial-time LP-relative algorithm. This earlier independent closure proof remains available.

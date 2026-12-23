@@ -20,3 +20,6 @@ Explicit external direct imports (already compiled and published in earlier Riis
 Together with previously checked three-one all-length and the source common-composition/zero-or-one-count proof, this completes formal verification of all low-count cases (≤3 ones). It does not establish the all-higher-count exclusion.
 
 **Further Lean bridge:** [Unified low-count triangle reduction and higher-count catalog geometry](../Riis-Lean-Higher-Count-Catalog-Geometry-0433/README.md) establishes actual score/rank equivalences whenever the two residuals are listed. Exhaustive higher-count residual coverage and global tail still required.
+
+## Clean-checkout reproduction
+The [standalone verification project](../../Verification/Riis-Two-One/README.md) locates the 92-file transitive dependency closure by exact SHA-256 and includes the five exact compiler-tested source versions not previously available at matching bytes. It uses a pinned Lean 4.19.0/Mathlib toolchain and requires no local `/tmp` installation. The prepare-only smoke test checked all 92 source hashes and topological import ordering. The fresh full CI replay is a separate verification step; the earlier actual Lean compilation and standard-axiom receipt remain valid evidence. See [the CI workflow](../../.github/workflows/riis-two-one-lean.yml).

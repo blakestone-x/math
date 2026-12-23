@@ -1,0 +1,31 @@
+name: Sun exact block-pattern GAP replay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Discrete-Mathematics/Sun-Global-Exact-Coset-Trade-Minimum-0430/replay-gap/**'
+      - '.github/workflows/sun-exact-pattern-gap.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GAP and SmallGroups library
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y gap gap-smallgrp
+          gap -q -c 'Print(GAPInfo.Version,"\n"); QUIT_GAP(0);'
+      - name: Independently screen exact block pattern
+        run: |
+          set -euo pipefail
+          gap -q Discrete-Mathematics/Sun-Global-Exact-Coset-Trade-Minimum-0430/replay-gap/sun_trade_screen.g | tee sun-gap-screen.log
+          grep -Fq 'ALL EXCLUDED by the stated exact tests and companion theorems.' sun-gap-screen.log
+      - name: Preserve transcript
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sun-gap-screen
+          path: sun-gap-screen.log

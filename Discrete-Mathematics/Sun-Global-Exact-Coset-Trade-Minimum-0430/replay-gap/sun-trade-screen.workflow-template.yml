@@ -1,0 +1,40 @@
+name: Optional Sun exact-pattern GAP screen
+on:
+  workflow_dispatch:
+    inputs:
+      script_path:
+        description: "Repository-relative path of sun_trade_screen.g"
+        required: true
+        type: string
+jobs:
+  exact-screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GAP and public SmallGroups library
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y gap gap-smallgrp
+          gap -q -c 'Print(GAPInfo.Version,"\n"); QUIT_GAP(0);'
+      - name: Run independent finite screen
+        env:
+          SCRIPT_PATH: ${{ inputs.script_path }}
+        run: |
+          set -euo pipefail
+          script="$(realpath "$SCRIPT_PATH")"
+          case "$script" in
+            "$GITHUB_WORKSPACE"/*) ;;
+            *) echo "Script path must be within repository"; exit 1 ;;
+          esac
+          test -f "$script"
+          gap -q "$script" | tee sun-gap-screen.log
+      - name: Preserve transcript
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sun-gap-screen
+          path: sun-gap-screen.log
+      - name: Require complete exclusion
+        run: grep -Fq 'ALL EXCLUDED by the stated exact tests and companion theorems.' sun-gap-screen.log
+

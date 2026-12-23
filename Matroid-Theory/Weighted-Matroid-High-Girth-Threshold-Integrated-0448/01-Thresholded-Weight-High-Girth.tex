@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{A thresholded-weight bound for weighted matroid intersections with high-girth factors}
+\author{Blake Stone research program\\Internal review draft}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a short anti-blocker and algorithmic argument for the weighted intersection LP when some constraints contain every sufficiently small set. If removing $m$ distinguished matroids leaves an intersection of gap at most $\alpha$, and each removed matroid of rank $r_i$ contains all sets of size at most $r_i-s$, then the original weighted gap is at most $\alpha+\alpha s/((s+1)\alpha-s)$ for $\alpha\ge s$, and at most $s+1$ for $\alpha\le s$. The theorem applies with the recent Cong--Zhao bound and yields the conjectured $k-1$ gap when one distinguished factor has $s\le\lfloor k/2\rfloor-1$, or when at least two have $s\le k-2$. It gives the explicit $8/3$ bound for four matroids including one paving matroid and asymptotic bound $k-m-1/(s+1)+O_{m,s}(1/k)$ for fixed $m,s$. A thresholded-weight call to any LP-relative algorithm for the remaining matroids gives a direct polynomial-time algorithm for these improved factors, without bounded-rank enumeration. This strengthens and partly supersedes two companion closure-based bounds. It is a structured-class theorem, not the unrestricted weighted matroid-intersection conjecture.
+\end{abstract}
+
+\section{Context}
+For matroids $M_1,\ldots,M_k$ on a common finite ground set $E$, the standard LP for maximum nonnegative-weight common independent set has feasible region
+$P=\bigcap_iP(M_i)$, where $P(M_i)$ is the independent-set polytope. The integral feasible region is the convex hull $Q$ of incidence vectors of common independent sets. Aharoni, Berger, Guo and Kotlar \cite{abgk}, Conjectures 2.2 and 10.11, conjecture the weighted gap $P\subseteq(k-1)Q$. Cong and Zhao \cite{cz}, Theorem 1.1, proved the general upper bound $k-1+1/k$. The exact gaps for two and three matroids are $1$ and $2$ respectively (Edmonds \cite{edmonds}, and Linhares, Olver, Swamy and Zenklusen \cite{losz}). We make use of their general LP bounds and algorithms.
+
+Our earlier companion proofs \cite{one,several} use small-set closure deficits to obtain structured improvements. Here a thresholded-weight argument gives stronger constants, avoids the extreme-point/minor reduction for these structured cases, and gives a direct algorithm with polynomial dependence on all inputs in the same oracle model as the underlying algorithm. The separate simple bounded-rank result in \cite{one} remains useful; our new argument does not supersede every result of that paper.
+
+\section{Abstract threshold lemma}
+\begin{theorem}\label{thm:abstract}
+Let $\mathcal F'$ be any nonempty downward-closed family of subsets of a finite ground set $E$, with convex hull of incidence vectors $Q'$. Let $P'$ be a nonnegative relaxation with $P'\subseteq\alpha Q'$ for some $\alpha\ge1$. Suppose an added constraint gives a subfamily $\mathcal F\subseteq\mathcal F'$ containing every member of $\mathcal F'$ of size at most $h$, for an integer $h\ge1$. Let $P\subseteq P'$ have $x(E)\le r$ for all $x\in P$, with $r\ge h$. Assume every element with positive feasible LP coordinate is a feasible singleton in $\mathcal F$. Then, writing $Q$ for the convex hull of $\mathcal F$, and assuming it is downward closed, we have
+\begin{equation}\label{eq:shift}
+P\subseteq \left(\alpha+\frac{r-\alpha}{h}\right)Q.
+\end{equation}
+If in addition $(h/r)P\subseteq P'$ and the cardinality-restricted relaxation satisfies
+\[
+P'\cap\{x:x(E)\le h\}\subseteq
+ \alpha\,\operatorname{conv}\{\mathbf1_I:I\in\mathcal F',\,|I|\le h\},
+\]
+then also
+\begin{equation}\label{eq:truncate}
+P\subseteq\frac{\alpha r}{h}Q.
+\end{equation}
+\end{theorem}
+\begin{proof}
+We may discard any element with zero coordinate throughout $P$, restricting the families and relaxations to the surviving elements. The hypotheses persist: the containment for $P'$ persists on setting the omitted coordinates to zero and restricting the families, since a nonnegative convex combination with those coordinates zero uses only sets avoiding them. Hence all singletons in the working ground set are feasible.
+
+Fix a feasible $x\in P$ and a nonnegative weight $q$ with $q(I)\le1$ for every $I\in\mathcal F$. By standard anti-blocker duality (or separation for a nonnegative downward-closed polytope), it suffices to upper-bound $q\cdot x$. Define
+\[
+w_e=(q_e-1/h)_+ .
+\]
+For any $J\in\mathcal F'$, let $J_+=\{e\in J:w_e>0\}$. If $|J_+|\ge h$, then any $h$ elements of $J_+$ form a set in $\mathcal F'$ by heredity, hence in $\mathcal F$ by the size hypothesis, and have total $q$-weight strictly larger than $h(1/h)=1$. This is impossible. Thus $|J_+|\le h-1$. The set $J_+$ is itself in $\mathcal F$. If nonempty, it follows that
+\[
+w(J)=q(J_+)-|J_+|/h\le1-1/h.
+\]
+The same upper bound holds if $J_+$ is empty (including the case $h=1$). Since $x\in P'\subseteq\alpha Q'$,
+\[
+w\cdot x\le\alpha(1-1/h).
+\]
+Finally $q_e\le w_e+1/h$ and $x(E)\le r$, so
+\[
+q\cdot x\le\alpha(1-1/h)+r/h
+=\alpha+(r-\alpha)/h.
+\]
+This proves \eqref{eq:shift}. For the other bound, $(h/r)x$ belongs to $P'\cap\{x:x(E)\le h\}$ by the scaling hypothesis and $x(E)\le r$. The assumed truncated containment places $(h/r)x$ in $\alpha Q$, which gives \eqref{eq:truncate}.
+\end{proof}
+
+The extra scaling hypothesis holds in the matroid LP because it is convex containing zero; no convexity assumption is used in the thresholded bound itself.
+
+\section{Application to high-girth factors}
+Use the abbreviation $s$-near-uniform for a rank-$r_i$ matroid containing every set of size at most $r_i-s$ as an independent set. In particular $s=1$ includes paving matroids, and $s=0$ is uniform. Suppose we have $k$ matroids and $m\ge1$ distinguished $s$-near-uniform factors, with minimum distinguished rank $r$. Removing the distinguished factors leaves $\ell=k-m$ matroids. For $\ell=0$ interpret their feasible family as the free matroid. Define
+\[
+\alpha_\ell=\begin{cases}
+1,&0\le\ell\le2,\\
+2,&\ell=3,\\
+\ell-1+1/\ell,&\ell\ge4.
+\end{cases}
+\]
+These are valid weighted LP bounds by the results cited above (the free and single matroid cases are immediate). They also apply to the cardinality-truncated intersection, because truncating each remaining matroid to rank $h$ gives exactly the original LP intersected with $x(E)\le h$ and exactly the original common independent sets of size at most $h$. If no remaining matroids exist, use an explicit free matroid for this statement and a uniform matroid after truncation.
+
+\begin{theorem}\label{thm:main}
+For $k\ge2$, $1\le m\le k$, and integer $s\ge0$, the weighted LP gap for an intersection with $m$ distinguished $s$-near-uniform factors is bounded uniformly by
+\[
+\boxed{
+\begin{cases}
+\displaystyle\alpha_\ell+
+ \frac{\alpha_\ell s}{(s+1)\alpha_\ell-s},&\alpha_\ell\ge s,\\[6pt]
+s+1,&\alpha_\ell\le s,
+\end{cases}}
+\qquad \ell=k-m,
+\]
+with agreement at equality. More precisely, if the minimum distinguished rank $r>s$ the gap is at most
+\[
+\min\left\{r,\ \alpha_\ell+\frac{r-\alpha_\ell}{r-s},\
+                         \frac{\alpha_\ell r}{r-s}\right\};
+\]
+for $r\le s$, the rank bound $r$ suffices.
+\end{theorem}
+\begin{proof}
+Delete any common-loop elements from the input (an element that is a loop of at least one of the original matroids). This changes neither weighted optimum, preserves the $s$-near-uniform property under deletion, and leaves every surviving singleton feasible. We work with the original or reduced ranks accordingly; for a fixed given rank bound the arguments below may alternatively keep the original rank and use it as $r$. A trivial total-mass bound is $r$: the fractional objective is at most $r$ times the largest feasible singleton weight. The zero-rank case has no positive optimum. If $r>s$, set $h=r-s$; any common independent set of the remaining factors of size at most $h$ is independent in every distinguished factor. The hypotheses of both abstract bounds hold, with $\alpha=\alpha_\ell$ and $x(E)\le r$. This gives the stated minimum.
+
+For $r>s$ the last two expressions, after subtracting $\alpha=\alpha_\ell$, have minimum
+\[
+g(r)=\frac{\min\{r-\alpha,\alpha s\}}{r-s}.
+\]
+If $\alpha\ge s$, the function $(r-\alpha)/(r-s)$ is nondecreasing in $r$ and $\alpha s/(r-s)$ is nonincreasing. They cross at $r=(s+1)\alpha$, the position of the maximum over real $r>s$ (for $s=0$ the minimum is at most zero and the conclusion holds directly). This gives $\alpha s/((s+1)\alpha-s)$. Ranks $r\le s$ have gap at most $s\le\alpha$. If instead $\alpha\le s$, the threshold expression is decreasing for $r>s$, so at integer $r\ge s+1$ it is at most its value at $s+1$, namely $s+1$. Smaller ranks are also at most $s+1$. The theorem follows.
+\end{proof}
+
+\section{Consequences}
+\begin{corollary}
+For $k\ge4$, the conjectured $k-1$ bound holds if one distinguished matroid is $s$-near-uniform with $1\le s\le\lfloor k/2\rfloor-1$, or at least two are $s$-near-uniform with $1\le s\le k-2$.
+\end{corollary}
+\begin{proof}
+For $m=1$ use the valid (possibly slightly weaker) $\alpha=a_{k-1}=k-2+1/(k-1)$ in the first case. It is at least $s$ in the stated range. Writing $\delta=k-1-\alpha=(k-2)/(k-1)$, the inequality
+$\alpha+\alpha s/((s+1)\alpha-s)\le k-1$ is equivalent to
+\[
+s\le\frac{(k-2)\alpha}{\alpha+k-2},
+\]
+which is at least $(k-2)/2$ because $\alpha\ge k-2$. This covers the range. For $m\ge2$ we have $\alpha_\ell\le k-2$; if $\alpha_\ell\ge s$, the additional fraction in Theorem \ref{thm:main} is at most one (equivalent to $s\le\alpha_\ell$). Otherwise the bound is $s+1$. In either case it is at most $k-1$.
+\end{proof}
+For four matroids with at least one paving factor, use the exact $\alpha_3=2$ and $s=1$. The bound is $2+2/(4-1)=8/3$, improving the closure companion's $27/10$.
+For fixed $m,s$ and large $k$, $\alpha_\ell=k-m-1+O_{m}(1/k)$, so
+\[
+\frac{\alpha_\ell s}{(s+1)\alpha_\ell-s}
+=\frac{s}{s+1}+O_{m,s}(1/k).
+\]
+Consequently
+\[
+\operatorname{gap}\le k-m-\frac1{s+1}+O_{m,s}(1/k).
+\]
+For $m=1$ this recovers the one-factor asymptotic improvement and for $m>1$ improves the previous several-factor bound $k-1-m^2/(m+s)+O_{m,s}(1/k)$, because the new additive improvement over $k-1$ is $m-s/(s+1)$ rather than $m^2/(m+s)$; their difference is $s^2(m-1)/((s+1)(m+s))\ge0$. We do not claim sharpness of either bound.
+
+\section{Direct LP-relative algorithms}
+The thresholded proof also gives a direct polynomial-time algorithm, assuming an LP-relative $\alpha$-approximation algorithm for the remaining matroids. We use Cong--Zhao Corollary 1.2 \cite{cz} for $\ell\ge4$, Linhares et al. \cite{losz} for $\ell=3$, and the ordinary matroid algorithms for smaller $\ell$.
+
+Let $x$ be an optimal original fractional solution for nonnegative rational objective $c$ with value $L=c\cdot x>0$. Remove common loops first. Use the parameters $r$ and $h=r-s\ge2$ above, and put
+\[
+B=\alpha+(r-\alpha)/h,\qquad T=L/B,\qquad \lambda=T/h .
+\]
+Run the remaining-matroid algorithm on shifted weights $(c_e-\lambda)_+$ and discard all zero-residual items from its output $J$. If $|J|\ge h$, any $h$ of its elements constitute a feasible original set of weight strictly greater than $h\lambda=T$. If $|J|<h$, all its elements constitute a feasible original set. Its residual weight is at least
+\[
+\frac{L-\lambda X}{\alpha}
+\ge \frac{L-\lambda r}{\alpha}
+= T(1-1/h),\qquad X=x(E),
+\]
+because $x$ is feasible in the remaining LP and residual weight is at least original weight minus $\lambda X$. This is positive, so $J$ is nonempty and its original weight is at least its residual weight plus $\lambda$, hence at least $T$. This realizes the threshold factor $B$ algorithmically. For $h=1$ or $r\le s$, choose a maximum feasible singleton, attaining the rank bound in ratio.
+
+The other bound in the minimum of Theorem \ref{thm:main} follows by running the $\alpha$-approximation algorithm on the truncated remaining instance of rank cap $h$, since its LP optimum is at least $(h/r)L$, and every returned common independent set satisfies the dropped factors. Choose the better of the available outputs (including the singleton). Each uses at most the original LP optimization and two calls to the remaining-matroid approximation algorithms with rational weights and straightforward oracle truncations. This is weakly polynomial in all input parameters in the same rank/independence-oracle model as the cited algorithms, including $k$ and $m$; in particular no bounded-rank enumeration is needed. The cases of empty remaining family or small $\ell$ use the ordinary free, uniform or matroid algorithms. The zero-optimum case is trivial.
+
+\section{Scope}
+The theorem concerns added high-girth factors and gives an explicit useful abstract weight-threshold argument. It does not prove the conjecture for unrestricted matroids and claims no sharpness of the restricted-class constants. The earlier companion closure proofs are independently valid and include a separate simple-rank result that does not follow automatically from dropping near-uniform factors. The techniques and citations of those papers and Cong--Zhao are explicitly credited.
+
+\begin{thebibliography}{9}
+\bibitem{abgk} R.~Aharoni, E.~Berger, H.~Guo, D.~Kotlar, \emph{Coloring, list coloring, and fractional coloring in intersections of matroids}, Conjectures 2.2 and 10.11, \url{https://arxiv.org/abs/2407.08789}.
+\bibitem{cz} Y.~Cong, Y.~Zhao, \emph{Integrality-Gap Bounds for Weighted Matchoids and Matroid Intersection}, Theorem 1.1 and Corollary 1.2, \url{https://arxiv.org/abs/2609.21477v1}, September 18, 2026.
+\bibitem{edmonds} J.~Edmonds, \emph{Submodular functions, matroids, and certain polyhedra}, in Combinatorial Structures and Their Applications, Gordon and Breach, 1970, pp.~69--87.
+\bibitem{losz} A.~Linhares, N.~Olver, C.~Swamy, R.~Zenklusen, \emph{Approximate Multi-Matroid Intersection via Iterative Refinement}, Mathematical Programming 183 (2020), 397--418, Theorem 1, \url{https://arxiv.org/abs/1811.09027}.
+\bibitem{one} B. Stone research program, \emph{The weighted matroid-intersection gap with one high-girth matroid}, companion paper, December 23, 2026.
+\bibitem{several} B. Stone research program, \emph{Weighted matroid-intersection gaps with several high-girth factors}, companion paper, December 23, 2026.
+\end{thebibliography}
+\end{document}
