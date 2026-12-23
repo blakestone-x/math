@@ -1,0 +1,2 @@
+# Independent clean-checkout verification
+Use the [pinned verification project](../../Verification/Riis-One-One-Residual/README.md) or the GitHub Actions workflow "Riis p16 one-one residual Lean proof". This verifies the actual source-game comparison theorem, not full Q2. The author compiler receipt remains the local PASS; hosted clean CI is pending at publication. The originally hashed source files and README are unchanged.

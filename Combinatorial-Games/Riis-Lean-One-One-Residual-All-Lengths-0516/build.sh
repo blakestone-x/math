@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export LEAN_PATH=.:$(lake env printenv LEAN_PATH)
+for f in RiisOneOneProfileActualFormal RiisOneOneResidualFarFormal RiisOneOneResidualFarActualFormal RiisOneOneResidualNearActualFormal RiisOneOneResidualFiniteBaseFormal RiisOneOneResidualCastFormal RiisOneOneResidualFiniteGroup0 RiisOneOneResidualFiniteGroup1 RiisOneOneResidualFiniteGroup2 RiisOneOneResidualFiniteGroup3 RiisOneOneResidualFiniteGroup4 RiisOneOneResidualFiniteGroup5 RiisOneOneResidualFiniteGroup6 RiisOneOneResidualFiniteGroup7 RiisOneOneResidualFiniteGroup8 RiisOneOneResidualFiniteGroup9 RiisOneOneResidualFiniteGroup10 RiisOneOneResidualFiniteFormal RiisOneOneResidualFullActualFormal; do
+  lean -s 131072 -o "$f.olean" "$f.lean"
+done

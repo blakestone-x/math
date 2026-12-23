@@ -1,0 +1,9 @@
+# Reproduce the complete actual one-one residual theorem
+
+This clean-checkout project compiles the actual source-game theorem `RiisOneOneResidualFullActual.no_bad_one_one`, plus its ordered-pair comparison theorem `RiisOneOneResidualFullActual.full_ordered_residual_pair`. When common-length words at p=1/16 have the same mixed composition with ≥4 ones and a common leading list and parent, and their two distinct first differing residual compositions each contain one one, every strict race win follows corrected-rank order. This covers all lengths and all possible tails of that residual class. It does **not** establish the full Q2 theorem.
+
+All **139 exact transitive Riis source modules** are locked by SHA256 and repository-relative path, in topological order. The 19 new theorem sources live in [Combinatorial-Games/Riis-Lean-One-One-Residual-All-Lengths-0516](../../Combinatorial-Games/Riis-Lean-One-One-Residual-All-Lengths-0516/README.md), not duplicated here. Five older required infrastructure modules absent from the public tree 24cfe7e9037c0fec8d885a274a9775515c37c619 are provided byte-identically in supplement/. All other dependencies match exact public Git blobs; historical sources preserved.
+
+Lean 4.19.0 (commit 6caaee842e94), Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b, all package revisions locked. Run `bash build.sh` or the GitHub Actions workflow "Riis p16 one-one residual Lean proof". Main pushes trigger only when this exact verification project, its workflow or the associated theorem packet is touched. The runner checks all source hashes, compiles from scratch, and prints both actual propositions and exactly the standard axioms [propext, Classical.choice, Quot.sound] for each.
+
+At staging the two propositions have **local Lean compiler PASS**, standard axioms. This hosted clean-checkout workflow is **pending**, not yet asserted successful. The previous verified clean two-one result is a different theorem.
