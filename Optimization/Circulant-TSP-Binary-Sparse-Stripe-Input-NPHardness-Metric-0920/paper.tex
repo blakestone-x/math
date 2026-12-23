@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{NP-Hardness of Symmetric Circulant TSP in the Binary Sparse-Stripe Input Model}
+\author{Blake Stone}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The complexity of symmetric circulant traveling-salesman optimization with an explicit list of all edge-length costs is a longstanding question. We prove NP-hardness for a different, compressed input model: the number of vertices is in binary and the finite-cost stripes are supplied as a list, with every unlisted stripe forbidden. The reduction uses four distinct finite cost levels and orders congruent to two modulo four. It also proves NP-hardness for finite metric costs represented by a common default value and a list of exceptions, and for prescribed-endpoint Hamiltonian path optimization under the sparse model. The proof encodes exact-cardinality subset sum in a Hamiltonian endpoint condition after contracting a diameter matching. Since the number of vertices can be exponentially larger than the reduction input, these results do not imply NP-hardness for the usual explicit all-stripe cost representation. We do not assert membership in NP for the general compressed problem.
+\end{abstract}
+
+\section{Input model and result}
+For $n\ge3$, the complete graph on $\mathbb Z/n\mathbb Z$ has unoriented edge lengths $1,\ldots,\lfloor n/2\rfloor$ given by cyclic distance, and a symmetric circulant cost assigns the same cost to every edge of a fixed length. In the \emph{binary sparse-stripe model}, a decision input is the binary integer $n$, a list of pairs $(j,c_j)$ giving the finite nonnegative integer costs of allowed lengths $j$, and a binary cost threshold $K$. All unlisted lengths are forbidden. The question is whether there exists a Hamiltonian cycle using only allowed edges and of total cost at most $K$. The number of listed stripes may grow with the input.
+
+The ordinary explicit model instead lists a cost for each of the $\lfloor n/2\rfloor$ lengths. Its input size is at least linear in $n$. The sparse model is particularly natural for two-stripe instances, for which Gutekunst, Jin, and Williamson \cite{GJW} prove a polynomial-time algorithm in the binary input size. General circulant TSP complexity is discussed in \cite{GJW,G}. Our result concerns an unbounded number of listed stripes in the sparse input model, not the usual explicit cost vector.
+
+\begin{theorem}\label{T}
+Symmetric circulant TSP in the binary sparse-stripe model is NP-hard under polynomial-time many-one reductions, even when $n\equiv2\pmod 4$ and there are at most four distinct finite cost values.
+\end{theorem}
+
+\begin{theorem}\label{M}
+Suppose instead that input specifies a binary nonnegative integer default cost applying to every unlisted stripe, and a list of exceptional costs. The decision problem is NP-hard even when the resulting finite costs form a metric on the complete graph and assume at most five distinct values. All orders in the reduction again satisfy $n\equiv2\pmod4$.
+\end{theorem}
+The reductions prove NP-hardness, not NP-completeness of the general compressed problem. An actual Hamiltonian cycle may have exponentially many edges in the binary input size. We leave ordinary explicit-vector complexity, and the case of a fixed number of listed stripes, open.
+
+\section{Exact-number coin sums}
+We reduce from the following problem: given positive integer coin values $a_1,\ldots,a_h$ in binary, binary target $A\ge0$, and positive integer $q$ in unary, is
+\[
+ \sum_{i=1}^h z_i=q,\qquad \sum_{i=1}^h z_i a_i=A,\qquad
+ z_i\in\mathbb Z_{\ge0}
+ \tag{1}
+\]
+solvable? Repetition of a coin value is allowed. We record the elementary hardness argument to make all size constraints explicit.
+
+\begin{lemma}
+Problem (1) is NP-hard, even with $h=2q$ and distinct positive coin values.
+\end{lemma}
+\begin{proof}
+Take binary Subset Sum, known NP-hard \cite{Karp}, with positive integer weights $w_0,\ldots,w_{k-1}$, target $T\ge0$, and let $R=k+1$. Put $q=k$ and provide two coins for every index $i$:
+\[
+ R^i,\qquad R^i+R^k w_i .
+\]
+The target is
+\[
+ A=\sum_{i=0}^{k-1}R^i+R^kT.
+\]
+Selecting exactly one coin per index according as the corresponding item is excluded or included gives a solution whenever a subset has sum $T$. Conversely, any selection of $k$ coins has counts at each index at most $k<R$. Reducing its sum modulo $R^k$, there are no carries in the $k$ lower base-$R$ digits, and their required values are all one. Hence exactly one coin has been chosen at each index. The upper component of the equality then says the selected weights sum to $T$.
+All coins are distinct: two different indices have different residues modulo $R^k$, and for the same index the positive weight makes the values different. The constructed binary numbers have polynomial bit length in the original Subset Sum input, and $q$ can be written in unary in polynomial time.
+\end{proof}
+
+\section{A quotient path endpoint constraint}
+We recall the two basic path facts from the circulant edge-length vertex lower-bound construction \cite{Stone}. For an odd integer $m\ge3$, the \emph{unit cycle} on $\mathbb Z/m\mathbb Z$ contains all its edges of length one.
+
+\begin{lemma}[Rotations]\label{R}
+Let $\lambda_1,\ldots,\lambda_q\ge2$ be integers, not necessarily distinct, and put $s=1+\sum_{j=1}^q(\lambda_j-1)$. If $s<m/2$, there is a Hamiltonian path on $\mathbb Z/m\mathbb Z$ from $0$ to $-s$ with these $q$ nonunit edge lengths, and with all remaining $m-1-q$ edge lengths equal to one.
+\end{lemma}
+\begin{proof}
+Start with the path $0,1,\ldots,m-1$. Before step $j$ its endpoint is the ordinary integer
+\[
+ v=m-1-\sum_{i<j}(\lambda_i-1),
+\]
+and its untouched increasing prefix contains $0,\ldots,v-1$ (initially the entire path). Let $x=v-\lambda_j$. By the hypotheses, $x\ge0$ and $x+1\le v-1$. Delete the unit edge $x(x+1)$, add the edge $xv$, and reverse the old suffix after $x$. This leaves a simple spanning path, changes its endpoint to $x+1$, retains the increasing prefix through $x$, and replaces a single unit edge by a nonunit edge of length $\lambda_j<m/2$. At the end the endpoint is $m-s$. The proof works with repeated prescribed lengths because every deleted edge is in the untouched increasing prefix.
+\end{proof}
+
+\begin{lemma}[Alternating trail]\label{A}
+A Hamiltonian path on $\mathbb Z/m\mathbb Z$ from $0$ to $-s$ with $Q$ nonunit edges of allowed distinct types $\ell_1,\ldots,\ell_h$ has integers $c_1,\ldots,c_h,u$ satisfying
+\[
+ -s\equiv\sum_i c_i\ell_i+u\pmod m,\qquad
+ \sum_i|c_i|\le Q,\quad |u|\le Q+1.
+ \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+Compare to the unit Hamiltonian cycle and remove common edges. Color the remaining cycle edges red and remaining path edges blue. There are $Q+1$ red unit edges and $Q$ blue nonunit edges. The red and blue degrees at each vertex agree except at the endpoints of the path, where the red degree exceeds the blue by one. Pair red and blue half-edges within vertices, leaving exactly one unmatched red half-edge at each endpoint. These pairings and the pairings of the two half-edges of every graph edge form an auxiliary graph of degree two except for two nodes of degree one. Its open component yields an alternating trail between the endpoints, each underlying edge of that trail used at most once. Sum its directed cyclic increments oriented from $0$ to $-s$. The red contributions are $\pm1$ and the blue contributions $\pm\ell_i$, giving (2).
+\end{proof}
+
+\begin{lemma}[Exact sum encoded by path endpoint]\label{E}
+Given an instance of (1) with distinct coin values, define
+\[
+ a_{\max}=\max_i a_i,\quad D=2q+2,\quad
+ M=D(q a_{\max}+A)+2q+1,
+\]
+\[
+ \ell_i=M+D a_i,\qquad
+ s=1+q(M-1)+DA,\qquad
+ m=2(s+q\max_i\ell_i+q+2)+1 .
+\]
+There exists a Hamiltonian path on $\mathbb Z/m\mathbb Z$ from $0$ to $-s$ using only lengths $1,\ell_1,\ldots,\ell_h$, with at most $q$ nonunit edges, if and only if (1) has a solution.
+\end{lemma}
+\begin{proof}
+By construction $m$ is odd, $s<m/2$, all $\ell_i$ are distinct and strictly between $1$ and $m/2$, and $q<m-1$.
+If (1) has a solution, take a list of $q$ lengths containing $\ell_i$ with multiplicity $z_i$. Then
+\[
+ 1+\sum_i z_i(\ell_i-1)=1+q(M-1)+DA=s.
+\]
+Lemma~\ref{R} realizes the desired path.
+
+Conversely suppose the path exists. Apply Lemma~\ref{A} with $Q\le q$. The congruence (2) is an integer equality because
+\[
+ s+\left|\sum_i c_i\ell_i+u\right|
+ \le s+q\max_i\ell_i+q+1<m.
+\]
+Substituting the definitions yields
+\[
+ M\left(\sum_i c_i+q\right)
+ +D\left(\sum_i c_i a_i+A\right)=q-1-u .
+\]
+The right side has absolute value at most $2q$. The absolute value of the second term on the left is at most $D(q a_{\max}+A)$. Their difference has absolute value strictly less than $M$. Hence the first term is zero, so $\sum_i c_i=-q$. Combined with $\sum_i|c_i|\le q$, this implies $c_i\le0$ for every $i$. Now $D(\sum_i c_i a_i+A)=q-1-u$ is a multiple of $D>2q$ of absolute size at most $2q$, and therefore is zero. Taking $z_i=-c_i$ gives exactly (1).
+\end{proof}
+
+\begin{corollary}[Prescribed-endpoint path problem]\label{pathhard}
+The minimum-cost Hamiltonian path decision problem with two prescribed distinct endpoints on a symmetric circulant graph is NP-hard in the binary sparse-stripe input model, even with odd order and just two distinct finite cost values $0,1$. It is also NP-hard for metric costs in the sparse-default model.
+\end{corollary}
+\begin{proof}
+Use the lengths and the odd order $m$ of Lemma~\ref{E}, designate endpoints $0$ and $m-s$, set length $1$ to cost zero, lengths $\ell_i$ to cost one, and forbid all others. The path threshold $q$ is met exactly when the instance of (1) is feasible. For the finite metric variant choose $H=q+1$, replace forbidden costs by $H$ and then add $H$ to every off-diagonal edge cost. Every off-diagonal cost is in $[H,2H]$, so the triangle inequality holds. Shift the threshold to $q+(m-1)H$, because a Hamiltonian path has $m-1$ edges. This preserves feasibility and uses a binary default $2H$ plus the same exception list. The binary lengths and thresholds have polynomial bit length. This is the prescribed-endpoint problem, in contrast to the classical polynomial greedy algorithm for minimum-cost paths with free endpoints (see \cite[Proposition 2.4]{G}). Neither conclusion establishes hardness under the explicit all-stripe cost representation.
+\end{proof}
+
+\section{The diameter matching and circulant tour costs}
+Take the parameters of Lemma~\ref{E}, and let $n=2m$. Edges of length $m$ form a perfect matching, the diameter matching, consisting of the two vertices in each class modulo $m$ paired together. A tour contains at most $m$ of these edges. If it contains exactly $m$, contracting the matching yields a Hamiltonian cycle on the $m$ classes. The connectors are the remaining $m$ tour edges. Since $m$ is odd, the internal diameter edges are odd lengths in odd number. A closed walk on $\mathbb Z/(2m)\mathbb Z$ has even total number of odd-length edges by parity, so the number of odd connectors is odd.
+
+For a projected cyclic distance $r\in[1,(m-1)/2]$, let $e(r)$ and $o(r)$ be the even and odd members, respectively, of the pair $\{r,m-r\}$. These are actual lengths at order $2m$, both projecting to $r$. They are injective within each parity, since the pairs for different $r$ are disjoint. Moreover, any projected Hamiltonian cycle with an odd number of odd connector lifts can be lifted to a tour including all $m$ diameter edges. To verify this directly, start at any actual vertex of the first class, cross its diameter edge, and take the prescribed connector with the unique signed increment matching its projected orientation modulo $m$. Repeat through the quotient cycle. The total connector sum is a multiple of $m$ and is odd; the total diameter displacement is $m^2$ modulo $2m$, likewise an odd multiple of $m$. Hence the total is zero modulo $2m$. This construction visits each class once and each of its two vertices once.
+
+Set the finite stripe costs as follows, with positive integers $Y=q+1$ and $X=2q+2$:
+\[
+\begin{array}{c|c}
+\text{actual length} & \text{cost}\\ \hline
+m & 0\\
+e(1)& X\\
+e(\ell_i)\quad(1\le i\le h)& X+1\\
+o(s)& X+Y
+\end{array}
+\]
+All other lengths are forbidden. The four groups are disjoint: $m$ has projection zero and all others nonzero, the odd lift cannot coincide with an even lift, and the even lifts are injective on projected lengths. The decision threshold is
+\[
+ K=mX+Y+q.
+\]
+
+Suppose a Hamiltonian tour has cost at most $K$. If it used fewer than $m$ diameter edges, it would use at least $m+1$ non-diameter edges, each of cost at least $X$, yielding cost $\ge(m+1)X>K$ because $X>Y+q$. Thus all diameters occur. The contracted quotient cycle has an odd number of odd connectors, all of the single type $o(s)$. If it used at least two such connectors, its cost would be at least $mX+2Y>K$, since $Y>q$. It therefore uses exactly one, and at most $q$ of the other connectors have projected nonunit lengths. Remove the unique odd connector and translate and orient the resulting quotient path to have endpoints $0,-s$. Its allowed lengths are precisely $1,\ell_1,\ldots,\ell_h$, and Lemma~\ref{E} gives a solution of (1).
+
+Conversely a solution of (1) yields the quotient path of Lemma~\ref{E}. Close it with a projected edge of length $s$, assigning the even lift to every path edge and the odd lift to the closing edge. The diameter lifting construction gives an actual Hamiltonian cycle of cost exactly $mX+Y+q=K$. Thus this is a many-one reduction from (1). The constructed instance uses $h+3$ allowed lengths, at most four finite cost values, and $n\equiv2\pmod4$. Every number in the construction uses a polynomial number of binary bits in the input to (1); the multiplication by $q$, addition, and maxima are polynomial-time binary arithmetic. The list of stripes has polynomial length. Together with the lemma on coin sums, this proves Theorem~\ref{T}.
+
+\section{Metric default-cost variant}
+Given the instance just constructed, let $H=K+1$, replace each forbidden stripe by cost $H$, then add $H$ to every off-diagonal edge cost. The resulting finite costs all lie in the interval $[H,2H]$ because each originally allowed cost is nonnegative and at most $K$. With zero diagonal, the costs satisfy the triangle inequality: for distinct vertices any sum of two off-diagonal costs is at least $2H$, no smaller than the third, and cases involving a diagonal are immediate. The cost remains symmetric and circulant.
+
+Use decision threshold $K+nH$. Every Hamiltonian tour has exactly $n$ edges, so this subtracts the common shift. Any use of a previously forbidden stripe would contribute the pre-shift cost $H>K$ and thereby violate the threshold. Thus feasibility is unchanged. The sparse-default input sets the default to $2H$ and records exceptions for the originally allowed stripes. It has at most five distinct finite cost values and polynomial binary length. This proves Theorem~\ref{M}.
+
+\section{Scope}
+These results give a complexity obstruction in the compressed input model complementary to the large vertex-count results. They do not follow simply from that large count: enumerative growth by itself is not an NP-hardness reduction. Here an explicit binary arithmetic reduction and the endpoint constraint supply hardness. The sparse model includes a growing list of exception stripes and potentially exponentially many vertices. In particular one cannot expand all its omitted costs into a full $n$-length list within the reduction's polynomial bit budget. We make no claim about NP-hardness of the ordinary explicitly listed symmetric circulant TSP, which remains a separate question. No assertion is made about membership in NP of the general sparse problem, or about a fixed number of listed stripes.
+
+\paragraph{Priority and verification.}
+A targeted literature and archive search on December 23, 2026, found no matching sparse-encoding hardness result. Earlier broad WRS searches returned no relevant matches, but some new narrower requests timed out or returned HTTP 403; full interactive archive coverage was not verified. Priority remains provisional. This is an internally audited research result, not external peer review or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{GJW} S. C. Gutekunst, B. Jin and D. P. Williamson, The Two-Stripe Symmetric Circulant TSP is in P, arXiv:2207.10254v1, 2022. \href{https://arxiv.org/html/2207.10254v1}{Primary source}.
+\bibitem{G} S. C. Gutekunst, Circulant TSP: Vertices of the Edge-Length Polytope and Superpolynomial Lower Bounds, \emph{Discrete Applied Mathematics} 376 (2025), 208--224. DOI 10.1016/j.dam.2025.06.013; arXiv:2506.10758v1.
+\bibitem{Karp} R. M. Karp, Reducibility Among Combinatorial Problems, in \emph{Complexity of Computer Computations}, 85--103, 1972. DOI 10.1007/978-1-4684-2001-2\_9.
+\bibitem{Stone} B. Stone, Superpolynomial Circulant Traveling-Salesman Vertex Counts at Every Even Order, independent companion manuscript, December 23, 2026.
+\end{thebibliography}
+\end{document}

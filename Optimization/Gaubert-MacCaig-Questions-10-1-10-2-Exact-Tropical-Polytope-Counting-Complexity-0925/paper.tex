@@ -1,0 +1,423 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1.1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact Counting and Euclidean Volume of Tropical Polytopes and Polytropes}
+\author{Blake Stone}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gaubert and MacCaig asked whether counting ordinary integer points
+and computing Euclidean volume of tropical polytopes given by
+generators are \(\#\mathrm P\)-hard, and asked the corresponding
+complexities for polytropes. We reduce from classical poset
+counting problems by giving an explicit square binary matrix of
+tropical generators for every Stanley order polytope. Both
+hardness results already hold for this full-dimensional class
+of polytropes. We also show that integer point counting belongs
+to \(\#\mathrm P\), and that an explicitly computable normalization
+of Euclidean volume belongs to \(\#\mathrm P\), for arbitrary
+tropical generator polytopes with rational data. The normalization
+leaves exact rational volume polynomial-time equivalent to a
+\(\#\mathrm P\) function. Thus both questions have exact
+counting-complexity answers.
+\end{abstract}
+
+\section{Model and results}
+We use the min-plus convention in the source \cite{GM}.
+A column of \(A\in\mathbb Q^{(n+1)\times k}\) is a vector
+\(a^j=(a^j_0,\ldots,a^j_n)\); normalize each by subtracting
+\(a^j_0\), so \(a^j_0=0\).
+The tropical projective quotient is represented in the affine
+chart \(x_0=0\) by \(\mathbb R^n\). The tropical convex hull is
+the set of coordinatewise minima
+\[
+ x=\min_{1\le j\le k}(a^j+\alpha_j{\bf1}),
+ \qquad \min_j\alpha_j=0.
+\]
+Here finite \(\alpha_j\) suffice, because the matrix has finite
+entries and any omitted generator can be given a sufficiently
+large coefficient. We denote this hull by \(P(A)\).
+The volume in question is ordinary \(n\)-dimensional
+Lebesgue measure in this chart, with lower-dimensional subsets
+having zero \(n\)-volume; it is not a dequantized tropical
+volume or a multiplicative tropical lattice-point count.
+A polytrope is a tropical polytope that is ordinarily convex
+\cite{JK}.
+
+Gaubert and MacCaig \cite[Questions 10.1--10.2]{GM} ask,
+respectively, whether counting integer points and computing
+Euclidean volume of tropical generator polytopes are
+\(\#\mathrm P\)-hard, and the exact complexity of both problems
+on polytropes. Dimension is variable in these questions.
+Their preceding Section 9 treats fixed dimension separately.
+They already prove \(\#\mathrm P\)-hardness for general
+tropical polytopes specified by tropical inequalities, and
+NP-hardness bounds with generator input. We strengthen the
+latter to counting hardness and restrict to polytropes.
+The geometric ingredients are classical. Joswig and Kulas
+\cite[Eq.~(7), Theorem~7]{JK} already give the shortest-path
+conversion to \(n+1\) tropical generators for polytropes;
+Brandenburg, Elia and Zhang \cite{BEZ} explicitly identify
+order polytopes as polytropes. Our argument is an elementary
+combination of these ideas with established poset counting
+complexity, with an explicit binary generator matrix and
+the counting upper bounds included for clarity.
+
+\begin{theorem}\label{hard}
+Counting \(P(A)\cap\mathbb Z^n\) is \(\#\mathrm P\)-complete
+under polynomial-time counting reductions. Computing exact
+Euclidean \(n\)-volume of \(P(A)\) is \(\#\mathrm P\)-hard.
+Both hardness results hold already for full-dimensional
+polytropes defined by a square \((n+1)\times(n+1)\) matrix
+with entries in \(\{0,1\}\) and first row zero.
+\end{theorem}
+
+\begin{theorem}\label{upper}
+For rational generator input \(A\) with first row zero,
+let \(D\) be the product of the positive denominators of
+its entries in reduced form (or any polynomial-time computed
+positive common denominator).
+Then
+\[
+ F(A)=n!D^n\,\operatorname{Vol}_n(P(A))
+\]
+is an integer-valued \(\#\mathrm P\) function and is
+\(\#\mathrm P\)-complete under polynomial-time counting
+reductions. Exact rational Euclidean volume is polynomial-time
+equivalent to this normalized counting function.
+The same conclusions hold for the restriction to polytropes.
+\end{theorem}
+For a polytrope described by bounded rational
+difference constraints \(x_i-x_j\le b_{ij}\) in the chart
+\(x_0=0\), the corresponding two completeness results also
+hold, with the product of denominators of the constraint
+constants used in the volume normalization.
+No claim about approximability on this restricted class,
+fixed-dimension hardness, or the complexity of deciding
+membership of arbitrary real-data inputs is made.
+
+\section{A binary tropical generator matrix for an order polytope}
+Let \(Q\) be a poset on \([n]\).
+Stanley's order polytope \cite{S} is
+\[
+ O(Q)=\{x\in[0,1]^n:\ x_j\le x_i
+                  \text{ whenever }j\le_Q i\}.
+\]
+It is an ordinary bounded convex polytope.
+For each \(i\in[n]\) define a binary column with zeroth
+coordinate zero and remaining coordinates
+\[
+ a^i_j=\begin{cases}
+ 0,&j\le_Q i,\\
+ 1,&j\not\le_Q i.
+ \end{cases}
+ \quad (1\le j\le n).
+\]
+Include the additional column \(a^*=(0,1,\ldots,1)\).
+All these columns belong to the order polytope
+in the chart: each principal downset has characteristic
+function zero on the downset and one outside, which is
+order-preserving. The column \(a^*\) is constant one.
+The matrix can be constructed from the poset relation
+in polynomial time, including computing transitive closure
+if the poset is given by cover relations.
+
+\begin{lemma}\label{repr}
+The tropical convex hull of \(a^*,a^1,\ldots,a^n\) is
+exactly \(O(Q)\) in the chart \(x_0=0\).
+\end{lemma}
+\begin{proof}
+For a normalized tropical combination the coefficients
+are nonnegative and some coefficient is zero. Each shifted
+column is coordinatewise order-preserving in the poset
+coordinates, so their minimum is order-preserving.
+Each coordinate of the minimum is nonnegative; a column
+with coefficient zero shows that each is at most one.
+This proves inclusion in \(O(Q)\).
+
+Conversely take \(x\in O(Q)\).
+Choose the coefficient of \(a^*\) to be zero and the
+coefficient of \(a^i\) to be \(x_i\).
+For a coordinate \(j\in[n]\), the terms from \(i\) with
+\(j\le_Q i\) are \(x_i\ge x_j\), with equality for \(i=j\).
+All other terms are \(1+x_i\ge1\ge x_j\), and the
+additional column contributes one. Thus the minimum is
+\(x_j\) in every poset coordinate and zero in the zeroth
+coordinate. This proves equality.
+\end{proof}
+The represented polytope is full-dimensional: assign
+each element the rank of that element in any linear
+extension, divided by \(n+1\). All strict order
+inequalities between distinct comparable elements and
+all box inequalities are then strict, leaving a Euclidean
+open neighborhood in \(O(Q)\).
+As the hull is ordinarily convex by its definition and
+tropically convex by Lemma~\ref{repr}, it is a polytrope.
+It is described by \(n+1\) binary tropical generators even
+when it has exponentially many ordinary vertices.
+The list is irredundant, so it is a list of actual tropical
+vertices, not merely a possibly redundant generating family.
+Indeed, a normalized tropical combination of the other
+columns cannot equal \(a^*\): at least one coefficient is
+zero, and that column \(a^j\) has a zero in coordinate \(j\).
+If \(a^i\) were a normalized combination of the other
+columns, its zero coordinate \(i\) would require some
+column \(a^j\) with zero coefficient and \(i\le_Q j\).
+The column \(a^*\) cannot supply that zero. Since \(j\ne i\),
+we have \(i<_Q j\), hence \(a^i_j=1\), whereas the contributing
+column \(a^j\) has entry zero at \(j\). This is a
+contradiction. Thus no column is in the tropical hull of
+the others. By the minimal-generator characterization of
+tropical vertices (as used in \cite[Theorem~7]{JK}), these
+\(n+1\) columns are exactly the tropical vertex list.
+
+
+\section{The two classical counting reductions}
+An ordinary integer point of \(O(Q)\) is a binary
+order-preserving vector. Its zero-coordinate set is an
+order ideal, and conversely every order ideal defines
+one such vector. Order ideals are in bijection with
+antichains (take their maximal elements, or take the
+downward closure of an antichain). Counting antichains
+of a poset is \(\#\mathrm P\)-complete by Provan and Ball
+\cite{PB}. Thus, by Lemma~\ref{repr}, the lattice-point
+count of our binary generator polytrope equals a known
+\(\#\mathrm P\)-complete function, without altering
+the counted solutions.
+
+For volume, partition the unit cube into the \(n!\)
+simplices corresponding to total coordinate orders,
+with disjoint interiors. Each has volume \(1/n!\),
+and its interior belongs to \(O(Q)\) exactly when its
+coordinate order is a linear extension of \(Q\).
+Consequently
+\[
+ n!\operatorname{Vol}_n(O(Q))=e(Q),
+\]
+the number of linear extensions, as proved by Stanley
+\cite[Corollary 4.2]{S}.
+Counting linear extensions is \(\#\mathrm P\)-complete
+by Brightwell and Winkler \cite{BW}. Multiplication
+of the exact rational volume answer by \(n!\) recovers
+that count in polynomial time. Its normalization is
+also directly the count itself, as \(D=1\) in our binary
+generator instances.
+This proves both hardness assertions in
+Theorem~\ref{hard}. The construction uses the established
+order-polytope counting identities, not new identities
+for ordinary poset polytopes. The important point here is
+the polynomial-size binary tropical generator representation.
+
+\section{Counting integer points: the upper bound}
+For an arbitrary rational normalized generator matrix,
+any point in \(P(A)\) has its coordinate \(x_i\) between
+\(\min_j a^j_i\) and \(\max_j a^j_i\).
+Indeed, normalized coefficients are all nonnegative and
+one is zero. Hence all integer points lie in an explicitly
+computable box whose integer endpoints have polynomial
+binary length.
+
+Membership can be decided exactly in polynomial time
+using the following elementary residuation test.
+For \(y_0=0\), set
+\[
+ \beta_j=\max_{0\le i\le n}(y_i-a^j_i).
+\]
+Every term \(a^j+\beta_j{\bf1}\) is coordinatewise at
+least \(y\). If \(y\) is represented by a normalized
+tropical combination with coefficients \(\alpha_j\),
+then each \(\alpha_j\ge\beta_j\), and consequently
+\(\min_j(a^j+\beta_j{\bf1})=y\).
+Conversely if that equality holds, its zeroth coordinate
+ensures \(\min_j\beta_j=0\), giving the required representation.
+All computations are rational comparisons and additions.
+
+A nondeterministic polynomial-time machine guesses an
+integer vector in the coordinate box, using a fixed binary
+width for each offset from the lower bound. It rejects
+out-of-range encodings and accepts precisely when the
+membership test succeeds. Each integer point has exactly
+one accepted encoding, so the number of accepting
+branches equals the desired count. An empty box yields
+zero. Together with the reduction this proves
+Theorem~\ref{hard}.
+
+\section{Counting volume by unit permutation simplices}
+Let \(A'=DA\) have integer entries. Scaling gives
+\(P(A')=DP(A)\), because multiplication by positive
+\(D\) commutes with coordinatewise minima and scales
+the tropical coefficients.
+For an integer point \(z\in\mathbb Z^n\), subdivide
+the cube \(z+[0,1]^n\) into its \(n!\) closed
+permutation simplices, whose interiors have strict
+fractional-coordinate order \(0<f_{\pi(1)}<\cdots<
+f_{\pi(n)}<1\).
+Each simplex has ordinary volume \(1/n!\).
+These cubes and simplices partition Euclidean space up
+to their boundary sets of measure zero.
+
+\begin{lemma}\label{hom}
+For integral \(A'\), membership in \(P(A')\) is constant
+throughout the interior of each unit permutation simplex.
+\end{lemma}
+\begin{proof}
+By the residuation test, membership of a point \(y\)
+is equivalent to the following condition: for every
+coordinate \(i\), there exists at least one generator
+\(j\) for which \(i\) attains the maximum of
+\(y_l-a'^j_l\) over all coordinates \(l\).
+For a fixed generator, pairwise comparisons depend only
+on the signs of
+\[
+ y_i-y_l-(a'^j_i-a'^j_l).
+\]
+Each generator difference is an integer. Set \(z_0=f_0=0\)
+in the fixed chart. For any distinct ordinary coordinates,
+the difference of their fractional parts is strictly
+between \(-1\) and \(1\), nonzero, and its sign determined
+by the permutation. For pairs involving the zeroth
+coordinate the sign is likewise fixed, because all
+ordinary fractional parts lie strictly between zero and
+one. Thus every displayed comparison has constant sign
+on the simplex interior, including the trivial identical
+coordinate comparisons. The membership condition is
+therefore constant there.
+\end{proof}
+
+Restrict the integer bases \(z\) to the box whose lower
+coordinate bounds are \(\min_j a'^j_i\) and whose upper
+base bounds are \(\max_j a'^j_i-1\). This contains every
+unit cube whose interior can meet \(P(A')\).
+All bounds have polynomial bit length (the denominator
+product has bit length at most the total input bit length).
+A nondeterministic machine guesses a base vector \(z\)
+with unique fixed-width binary coordinates and a permutation
+\(\pi\) with a unique list encoding, rejecting invalid
+encodings. It tests membership of the interior point
+with fractional part \(f_{\pi(i)}=i/(n+1)\), using the
+polynomial-time exact test above. By Lemma~\ref{hom},
+its acceptance is equivalent to the full simplex interior
+lying in the hull. Each accepted pair contributes exactly
+\(1/n!\) to the volume, and omitted boundaries contribute
+zero. If no unit cube can meet the hull in its interior,
+the accepted count is zero, correctly giving zero ambient
+volume.
+Thus the number of accepted branches is
+\[
+ n!\operatorname{Vol}_n(P(A'))
+ =n!D^n\operatorname{Vol}_n(P(A)).
+\]
+This is a \(\#\mathrm P\) function, with polynomial
+witness length even when there are exponentially many
+simplices. Lemma~\ref{repr} and the classical linear-extension
+reduction prove its \(\#\mathrm P\)-hardness.
+The integer factor \(n!D^n\) is explicitly computable
+and has polynomial bit length, proving
+Theorem~\ref{upper}. This argument also works for
+lower-dimensional hulls and needs no ordinary convexity
+assumption.
+
+\section{Difference-constraint descriptions}
+For clarity we also give the corresponding result
+for a bounded difference-constraint polytope in the
+fixed chart,
+\[
+ P=\{x:x_i-x_j\le b_{ij}
+          \text{ for specified ordered pairs }(i,j)\},
+ \qquad x_0=0,
+\]
+with finite rational constants.
+Such constraints are ordinary and min-plus convex. With
+bounded, nonempty feasible set, they give the usual bounded
+alcoved description of a polytrope \cite{JK}.
+The order polytope is one such polytope with constants
+only zero and one. Thus the same hardness reductions
+immediately apply in this description.
+
+For the upper bounds, represent each constraint as an
+arc \(j\to i\) with weight \(b_{ij}\).
+A negative directed cycle implies infeasibility; absence
+of negative cycles gives a feasible set from shortest
+path potentials (add an auxiliary zero-weight source
+if needed). In a nonempty bounded instance in the
+chart, every vertex is reachable from the zeroth vertex
+and can reach it: otherwise respectively increasing or
+decreasing the coordinates on the set not reachable
+from it, or not reaching it, is a feasible unbounded
+ray. Summing inequalities along these paths bounds
+every coordinate above and below by polynomial-bit
+shortest-path lengths. Thus the lattice-point machine
+uses that box and direct inequality membership.
+For volume scale by the product of denominators.
+Every comparison \(y_i-y_j\le Db_{ij}\) is
+constant on a unit permutation simplex interior by
+the same integer-wall argument. Count contained
+simplices using the same polynomial-bit guess and
+exact membership test. These arguments establish the
+two completeness results also for bounded rational
+difference-constraint input, with empty instances
+giving zero.
+
+\section{Scope and precedence}
+A targeted literature search on December 23, 2026 did not
+locate an explicit answer to both questions in the stated
+generator-input model. A direct recent WRS full-text search
+was unavailable; indexed Valency and WRS queries did not
+locate an exact match, but complete archive coverage was
+not verified. Priority remains provisional. In particular,
+our hardness deduction should be understood as a concise
+application of established results, not a new poset
+complexity theorem or a novel tropical-geometric construction.
+
+Questions 10.1 and 10.2 of \cite{GM} concern exact
+ordinary lattice counts and Euclidean volume of tropical
+polytopes and polytropes. With standard binary rational
+(or integer) inputs, variable dimension and the specified
+generator or bounded difference-constraint representations,
+the reductions and upper bounds give the corresponding
+\(\#\mathrm P\) classifications. The volume is rational
+valued, so the integer-valued normalization rather than
+the unscaled rational function is called
+\(\#\mathrm P\)-complete. The stronger restriction to
+full-dimensional polytropes with binary square generator
+matrices is already sufficient for both lower bounds.
+This says nothing about approximating these two quantities,
+tropical dequantized volumes, or fixed-dimension algorithms.
+
+\begin{thebibliography}{9}
+\bibitem{GM}
+S. Gaubert and M. MacCaig,
+Approximating the Volume of Tropical Polytopes is Difficult,
+\emph{International Journal of Algebra and Computation}
+29(2) (2019), 357--389.
+\href{https://arxiv.org/abs/1706.06467}{arXiv:1706.06467};
+DOI 10.1142/S0218196719500061.
+\bibitem{S}
+R. P. Stanley, Two Poset Polytopes,
+\emph{Discrete \& Computational Geometry} 1 (1986), 9--23.
+DOI 10.1007/BF02187680.
+\bibitem{PB}
+J. S. Provan and M. O. Ball,
+The Complexity of Counting Cuts and of Computing the
+Probability that a Graph is Connected,
+\emph{SIAM Journal on Computing} 12(4) (1983), 777--788.
+DOI 10.1137/0212053.
+\bibitem{BW}
+G. Brightwell and P. Winkler,
+Counting Linear Extensions, \emph{Order} 8 (1991), 225--242.
+\bibitem{JK}
+M. Joswig and K. Kulas,
+Tropical and Ordinary Convexity Combined,
+\emph{Advances in Geometry} 10(2) (2010), 333--352.
+\href{https://arxiv.org/abs/0801.4835}{arXiv:0801.4835}.
+\bibitem{BEZ}
+M.-C. Brandenburg, S. Elia, and L. Zhang,
+Multivariate volume, Ehrhart, and \(h^*\)-polynomials of polytropes,
+\emph{Journal of Symbolic Computation} (2023).
+DOI 10.1016/j.jsc.2022.04.011.
+\end{thebibliography}
+\end{document}
