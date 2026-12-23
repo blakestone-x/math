@@ -1,3 +1,5 @@
+**Priority correction (December 23, 2026):** Zixuan He's December 13 preprint [A uniform quadratic threshold for zero-sum arithmetic subsequences](https://worldresearchstate.com/research/papers/WRS-P008712/v/1/) (historical DOI 10.5281/zenodo.25145335), Theorem 1, already establishes the same general quadratic-order conjecture. Our construction is an independent alternative proof, using period k+1 and a contiguous negative residue block rather than He's period-k cyclic coset and 2-adic noncancellation method. We do not claim first resolution or sharper constant. The original manuscript and audit receipts remain the mathematical proof record. A Lean formalization of this alternative lower witness is being prepared separately.
+
 # Prior gate: full quadratic order for fixed {-r,s} zero-sum arithmetic progressions
 Date 2026-12-23. Provisional GO, no matching proof found.
 
