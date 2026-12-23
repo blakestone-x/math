@@ -8,6 +8,8 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 - [Detailed audited release index](research-review/2026-12-22/README.md) (scope, audit notes and newest releases).
 - [Immutable snapshot behind this guide](https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/README.md) (source state: 23 December 2026).
 
+**[Start here: eight selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
+
 ## [Sharp asymptotics for robust circulants of diameter two](Discrete-Mathematics/2026-12-23-sharp-robust/README.md)
 
 **LEAN-VERIFIED** · Require $r$ internally disjoint paths of length at most two per pair and diameter at most two after fewer than $j$ jump types fail. Put $M=\max(r,2j)$. The [maximum order](Discrete-Mathematics/2026-12-23-sharp-robust/lean/Optimum.lean) at exact degree $D$ and diameter two is $(1+o(1))D^2/M$ as $M$ and $D/M$ both grow. Either requirement can be switched off.
