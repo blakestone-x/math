@@ -4,25 +4,25 @@
 # Run: gap -q sun_trade_screen.g
 LoadPackage("smallgrp");;
 
-HasSylowTower := function(G)
+SunTradeHasSylowTower := function(G)
   local p,P;
   if Size(G)=1 then return true; fi;
   for p in Set(FactorsInt(Size(G))) do
     P:=SylowSubgroup(G,p);
-    if IsNormal(G,P) and HasSylowTower(FactorGroup(G,P)) then
+    if IsNormal(G,P) and SunTradeHasSylowTower(FactorGroup(G,P)) then
       return true;
     fi;
   od;
   return false;
 end;;
 
-UniquePrimeSubgroup := function(G,p)
+SunTradeUniquePrimeSubgroup := function(G,p)
   local P;
   P:=SylowSubgroup(G,p);
   return Number(Elements(P),a->Order(a)=p)=p-1;
 end;;
 
-PrimeOrderSubgroups := function(G,p)
+SunTradePrimeOrderSubgroups := function(G,p)
   local a,U,S;
   S:=[];
   for a in Elements(G) do
@@ -34,7 +34,7 @@ PrimeOrderSubgroups := function(G,p)
   return S;
 end;;
 
-AllSixSubgroups := function(G,S2,S3)
+SunTradeAllSixSubgroups := function(G,S2,S3)
   local P,T,U,S;
   S:=[];
   for P in S2 do
@@ -47,7 +47,7 @@ AllSixSubgroups := function(G,S2,S3)
 end;;
 
 # All left cosets of all supplied subgroups, as sorted integer labels.
-AllCosetLabels := function(G,els,subs)
+SunTradeAllCosetLabels := function(G,els,subs)
   local U,C,A,out;
   out:=[];
   for U in subs do
@@ -59,14 +59,14 @@ AllCosetLabels := function(G,els,subs)
   return out;
 end;;
 
-Indicator := function(n,A,F)
+SunTradeIndicator := function(n,A,F)
   local v,i;
   v:=List([1..n],i->Zero(F));
   for i in A do v[i]:=One(F); od;
   return v;
 end;;
 
-ReduceVector := function(v,rows,piv)
+SunTradeReduceVector := function(v,rows,piv)
   local i,u;
   u:=ShallowCopy(v);
   for i in [1..Length(rows)] do
@@ -77,11 +77,11 @@ ReduceVector := function(v,rows,piv)
   return u;
 end;;
 
-SpanData := function(n,cosets,F)
+SunTradeSpanData := function(n,cosets,F)
   local rows,piv,C,u,j;
   rows:=[];piv:=[];
   for C in cosets do
-    u:=ReduceVector(Indicator(n,C,F),rows,piv);
+    u:=SunTradeReduceVector(SunTradeIndicator(n,C,F),rows,piv);
     j:=PositionProperty(u,a->not IsZero(a));
     if j<>fail then
       Add(rows,u[j]^-1*u); Add(piv,j);
@@ -90,8 +90,8 @@ SpanData := function(n,cosets,F)
   return rec(rows:=rows,piv:=piv,field:=F);
 end;;
 
-Residual := function(n,A,B)
-  return ReduceVector(Indicator(n,A,B.field),B.rows,B.piv);
+SunTradeResidual := function(n,A,B)
+  return SunTradeReduceVector(SunTradeIndicator(n,A,B.field),B.rows,B.piv);
 end;;
 
 # A necessary condition for an exact trade is that the missing singleton
@@ -99,23 +99,23 @@ end;;
 # minus-triple is in the ordinary six-coset span over BOTH GF(2), GF(3).
 # This relaxation ignores nonnegativity and disjointness of ordinary cosets,
 # so a failure is rigorous, but a surviving pair is not a witness.
-ModularScreen := function(G)
+SunTradeModularScreen := function(G)
   local n,els,id,S2,S3,S6,C2,C3,C6,B2,B3,target2,target3,
         ts,keys,T,A,need,pos;
   n:=Size(G); els:=Elements(G); id:=Position(els,One(G));
-  S2:=PrimeOrderSubgroups(G,2);S3:=PrimeOrderSubgroups(G,3);
+  S2:=SunTradePrimeOrderSubgroups(G,2);S3:=SunTradePrimeOrderSubgroups(G,3);
   # Any order-six group has order-3 and order-2 Sylows generating it.
-  S6:=AllSixSubgroups(G,S2,S3);
-  C2:=Filtered(AllCosetLabels(G,els,S2),A->not id in A);
-  C3:=Filtered(AllCosetLabels(G,els,S3),A->not id in A);
-  C6:=AllCosetLabels(G,els,S6);
-  B2:=SpanData(n,C6,GF(2));B3:=SpanData(n,C6,GF(3));
-  target2:=Residual(n,Difference([1..n],[id]),B2);
-  target3:=Residual(n,Difference([1..n],[id]),B3);
-  ts:=List(C3,T->[[Residual(n,T,B2),Residual(n,T,B3)],T]);
+  S6:=SunTradeAllSixSubgroups(G,S2,S3);
+  C2:=Filtered(SunTradeAllCosetLabels(G,els,S2),A->not id in A);
+  C3:=Filtered(SunTradeAllCosetLabels(G,els,S3),A->not id in A);
+  C6:=SunTradeAllCosetLabels(G,els,S6);
+  B2:=SunTradeSpanData(n,C6,GF(2));B3:=SunTradeSpanData(n,C6,GF(3));
+  target2:=SunTradeResidual(n,Difference([1..n],[id]),B2);
+  target3:=SunTradeResidual(n,Difference([1..n],[id]),B3);
+  ts:=List(C3,T->[[SunTradeResidual(n,T,B2),SunTradeResidual(n,T,B3)],T]);
   Sort(ts);keys:=List(ts,x->x[1]);
   for A in C2 do
-    need:=[target2-Residual(n,A,B2),target3-Residual(n,A,B3)];
+    need:=[target2-SunTradeResidual(n,A,B2),target3-SunTradeResidual(n,A,B3)];
     pos:=PositionSorted(keys,need);
     while pos<=Length(keys) and keys[pos]=need do
       if IsEmpty(Intersection(A,ts[pos][2])) then
@@ -131,7 +131,7 @@ end;;
 # These companion results are exact theorem citations, not computations:
 # an S4 quotient requires order >=288 for this trade pattern;
 # an S3 x A4 quotient requires order >=432.
-CompanionQuotient := function(G)
+SunTradeCompanionQuotient := function(G)
   local N,Q,t;
   for N in NormalSubgroups(G) do
     if Size(G)/Size(N)=24 then
@@ -153,17 +153,17 @@ for n in [6,12..282] do
     # The unique-order-p obstruction was proved for p-solvable groups;
     # we use the sufficient, exactly testable solvable case here.
     if IsSolvableGroup(G) and
-       (UniquePrimeSubgroup(G,2) or UniquePrimeSubgroup(G,3)) then
+       (SunTradeUniquePrimeSubgroup(G,2) or SunTradeUniquePrimeSubgroup(G,3)) then
       counts.sylow:=counts.sylow+1;
-    elif HasSylowTower(G) then
+    elif SunTradeHasSylowTower(G) then
       counts.tower:=counts.tower+1;
     else
-      result:=ModularScreen(G);
+      result:=SunTradeModularScreen(G);
       if result.excluded then
         counts.linear:=counts.linear+1;
         Print("LINEAR ",[n,i]," ranks ",[result.rank2,result.rank3],"\n");
       else
-        quotient:=CompanionQuotient(G);
+        quotient:=SunTradeCompanionQuotient(G);
         if quotient<>fail then
           counts.companion:=counts.companion+1;
           Print("COMPANION ",[n,i]," quotient ",quotient,"\n");
