@@ -10,6 +10,14 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Free-generator branching walks: second-order Rényi entropy](Probability/Fellin-Klotzer-Sava-Huss-Free-Group-Second-Order-Renyi-Entropy-1444/README.md)
+
+All three integer-order phases for arbitrary positive step probabilities with bounded offspring, and all finite real orders at uniform criticality. Quantifies the logarithmic genealogy correction and random constant, contrasting independent walkers. Not arbitrary groups. Internally audited; priority provisional.
+
+## [Uniform-critical branching walks: exact maximal multiplicity](Probability/Fellin-Klotzer-Sava-Huss-Uniform-Critical-Maximal-Multiplicity-Infinite-Renyi-1447/README.md)
+
+At uniform criticality, maximal word occupancy has an almost-sure quadratic scale, versus n/log n for independent walkers, giving exact infinite-order Rényi asymptotics on survival. Scope positive free generators and bounded offspring. Internally audited; priority provisional.
+
 ## [Explicit discrete θ-conformal variational energy](Geometry/Bucking-Discrete-Theta-Conformal-Explicit-Dilogarithmic-Functional-1437/README.md)
 
 Answers Bücking’s explicit-functional question with a dilogarithmic primitive and unique triangle-shape reconstruction on each fixed branch. No cross-branch or degeneracy claim. Internally audited; priority provisional.

@@ -1,0 +1,5 @@
+# Prior-art scope
+
+Source Fellin–Klötzer–Sava-Huss arXiv:2612.37150v1 §6 printed p47 asks second-order comparison including infinite order; first-order source theorems credited. Biskup–Louidor arXiv:2111.09513, AOP2024 Eq1.13 finite-depth square-root local-time Gaussian field and sharper favorite-point limit for root-stopped ordinary continuous-time walk on a regular tree are related and explicitly credited, but different from bounded-offspring positive-word generation counts. Classical critical lattice BRW total-local-time and maximum site occupation results were also screened.
+
+Direct WRS corpus 12,382 versions: branching+maximum+occupancy 26 unrelated, branching+maximal+multiplicity 34 unrelated, branching+occupancy+critical 17 unrelated, branching+random+walk+maximum+occupancy 7 unrelated; source and author absent. Closest P009760 Z reinforced branching localization and P004372 beta splitting heights distinct. Danny direct no hit; Evidence/Luminary/Uyar direct catalog access timed out, indexed targeted no hit, Valency unrelated. Priority provisional, not exhaustive. Companion finite-order result independently audited separately.

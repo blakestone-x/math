@@ -1,0 +1,5 @@
+# Prior-art scope
+
+Source Fellin–Klötzer–Sava-Huss arXiv:2612.37150v1 §6 printed p47 explicitly asks about second-order BRW vs independent entropy asymptotics. Theorems 1.1–1.2 first-order results credited. Earlier Shannon theorem Brieussel–Kaiser–Klötzer–Sava-Huss arXiv:2607.20097v2 credited. The positive free semigroup is embedded in a free group; no assertion of full semigroup generation or use of the source's nondegeneracy-specific lower-order LDP.
+
+Fresh complete WRS corpus screen of 12,382 versions: Fellin absent, exact source 37150 absent, branching+Rényi+entropy only unrelated sparse graph. Danny, Luminary, Evidence Press targeted scans yielded no exact. Conventional search and complementary audit identified earlier first-order theorem and classical occupancy/cascade adjacent work, no matching all-phase second-order result. Priority provisional. The proof relies on classical Galton–Watson martingale/Yaglom theory and explicit new conditional factorial recursions and block estimates for this model.
