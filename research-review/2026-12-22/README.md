@@ -532,3 +532,9 @@ Additional audited results will be added in subsequent batches.
 
 - [Honeycomb last undecided borderline resolved](../../Discrete-Geometry/KPS-Honeycomb-Last-Borderline-Spacing-0154/README.md).
 - [KPS Q10.1 eleven explicit forbidden endpoint neighborhoods](../../Discrete-Geometry/KPS-Effective-Eleven-Forbidden-Endpoint-Neighborhoods-0147/README.md).
+
+- [Binary-polytope nonunimodality](../../Discrete-Geometry/Binary-Polytopes-Nonunimodal-Face-Vectors-0200/README.md), exact explicit counterexample and arbitrary peak count.
+- [Full Terekhov Conj8.2 and Q8.1](../../Combinatorics/Terekhov-Weak-Saturation-Conjecture-8-2-0156/README.md) exact coefficient.
+- [EPT Brownian spans](../../Probability/Brownian-Spans-EPT-0155/README.md), convergence, regular closure, T diffuse and R AC.
+
+- **[Full Ferroni–Schröter Q3.4 negative](../../Matroid-Theory/Nonunimodal-Matroid-Base-Polytope-Face-Vectors-0205/README.md)**: actual connected sparse paving matroid nonunimodality plus arbitrary many peaks via direct sums. Independent exact audit.

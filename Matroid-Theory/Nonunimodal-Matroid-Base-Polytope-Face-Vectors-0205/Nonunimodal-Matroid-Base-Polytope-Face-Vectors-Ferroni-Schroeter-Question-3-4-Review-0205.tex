@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\1}{\mathbf 1}
+\title{Non-unimodal face vectors of matroid base polytopes}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ferroni and Schr\"oter asked whether the face vectors of matroid base polytopes are unimodal, or even log-concave (Question 3.4, 2025). Both assertions are false. We construct explicitly a connected sparse paving matroid of rank $21$ on $46$ elements whose base polytope has strict local maxima at face dimensions $17$ and $19$. Its nonbases are a specified subset of a constant-weight finite-field code of minimum Johnson distance three. We give exact binomial formulas for the affected faces, consistent with the established sparse paving face formula of Ferroni and Schr\"oter, and rigorously verify the numerical counterexample. Furthermore, matroid base polytopes have arbitrarily many peaks in their face vectors: for balanced ranks and suitably many well-separated deleted bases, the face-dimension distribution is asymptotically an equal mixture of two shifted binomial laws with linearly separated means, and Cartesian powers preserve their separated peaks. The counterexample concerns the geometric face vector, not the other matroid sequences called face vectors.
+\end{abstract}
+
+\section{Introduction and statements}
+
+For a matroid $M$ on a finite ground set, $P(M)$ denotes its base polytope, the convex hull of the indicator vectors of its bases. For a nonempty polytope $P$ of dimension $d$, let $f_j(P)$ be the number of nonempty $j$-dimensional faces, with $f_d(P)=1$, and set $\F_P(t)=\sum_{j=0}^d f_j(P)t^j$. A sequence is unimodal if it is first weakly increasing and then weakly decreasing, and log-concave if the square of each interior entry is at least the product of its two neighbors. With no internal zeros, log-concavity implies unimodality.
+
+Ferroni and Schr\"oter \cite[Question 3.4, Section 3.2]{FS} ask whether the geometric face vectors of matroid base polytopes are always unimodal or log-concave. They report computational verification of log-concavity for several families, including sparse paving matroids on ground sets of size at most $40$. The question is distinct from the established log-concavity theorems for numbers of independent sets and characteristic-polynomial coefficients, and from the questions about Whitney numbers of the second kind. We answer both parts negatively within connected sparse paving matroids.
+
+\begin{theorem}\label{thm:example}
+There exists an explicit connected sparse paving matroid of rank $21$ on $46$ elements such that the face vector of its base polytope has strict local maxima at dimensions $17$ and $19$. In particular Question 3.4 of Ferroni--Schr\"oter has a negative answer, both for unimodality and for log-concavity.
+\end{theorem}
+
+\begin{theorem}\label{thm:many}
+For every positive integer $m$, there exists a matroid whose base-polytope face vector has at least $m+1$ peaks. A peak here is a maximal constant block strictly above its two neighboring entries (a missing neighbor at an endpoint is regarded as $-\infty$).
+\end{theorem}
+
+The mechanism is a version of the classical idea of vertex truncation for general polytopes \cite[Section 2.4]{Z}. However, ordinary truncations generally introduce nonbinary vertices. In the present construction each truncation hyperplane passes through neighboring basis indicators, and the remaining vertices still define a matroid. We use minimum Johnson distance three to keep all truncation regions disjoint.
+
+\section{Separated deleted bases give sparse paving matroids}
+Let $n>k>0$, and on the $k$-subsets of $E=[n]$ put
+\[
+ d_J(A,B)=|A\setminus B|=k-|A\cap B|.
+\]
+Take a family $\mathcal C\subseteq \binom{E}{k}$ of size $R$ such that any distinct members have $d_J\geq3$. We assume $k,n-k\geq2$. Let $\mathcal B=\binom Ek\setminus\mathcal C$.
+
+\begin{lemma}\label{lem:matroid}
+The family $\mathcal B$ is the basis set of a rank-$k$ sparse paving matroid $M$. If additionally $k,n-k\geq3$, $M$ is connected.
+\end{lemma}
+\begin{proof}
+The family is nonempty because adjacent $k$-sets cannot both belong to $\mathcal C$. Given $X,Y\in\mathcal B$ and $e\in X\setminus Y$, if $|Y\setminus X|=1$, the associated exchange gives $Y$. Otherwise, the candidate sets $X-e+f$ for $f\in Y\setminus X$ have pairwise Johnson distance one, so at most one belongs to $\mathcal C$. A valid exchange therefore exists. This proves the basis exchange axiom.
+
+Every $(k-1)$-set extends to a surviving basis: all its $k$-set extensions have pairwise Johnson distance one, there are at least two, and at most one is removed. Hence every set of size at most $k-1$ is independent; the matroid is paving. Complementing the bases transfers the construction to rank $n-k$ with exactly the same separation, proving that its dual is paving. Thus $M$ is sparse paving. In fact each removed $k$-set is a circuit-hyperplane: it is a circuit of rank $k-1$, and for any outside element replacing any one of its elements gives a surviving basis (at distance one), so adding any outside element raises its rank.
+
+For connectedness, consider any nonempty proper subset $A$ with complement $B$. Every subset of size at most $k-1$ has its full cardinality as rank; every subset of size at least $k+1$ contains a surviving basis since one can choose two adjacent $k$-subsets of it. A subset of size exactly $k$ has rank at least $k-1$. If one of $A,B$ has size at least $k+1$, it has rank $k$ and the other has positive rank. If both have size at most $k-1$, their rank sum is $n>k$. If one has size $k$ and the other at most $k$, their rank sum is at least $n-2$ in the case both have size $k$, or at least $n-1$ if just one does; these bounds exceed $k$ when $k,n-k\geq3$. Thus no nontrivial partition has rank sum $k$, which proves connectedness.
+\end{proof}
+
+\section{The exact face counts}
+
+Let $\Delta_{k,n}=\{x\in[0,1]^n:x(E)=k\}$ be the hypersimplex. For $A\in\mathcal C$, define $d_A(x)=k-x(A)$. At basis indicators this is the Johnson distance to $A$. Define
+\[
+ Q=\Delta_{k,n}\cap\bigcap_{A\in\mathcal C}\{x:d_A(x)\geq1\}.
+\]
+Since $x(A)+x(B)\leq k+|A\cap B|$, for all distinct $A,B\in\mathcal C$ we have
+\begin{equation}\label{eq:separation}
+ d_A(x)+d_B(x)\geq k-|A\cap B|=d_J(A,B)\geq3 .
+\end{equation}
+In particular no two closed cut regions $d_A\leq1$ can meet in the hypersimplex.
+
+\begin{lemma}\label{lem:geometry}
+The polytope $Q$ is $P(M)$. The face $d_A=1$ is exactly the product of two simplices
+\[
+ \Delta_{k-1,k}\times\Delta_{1,n-k}.
+\]
+If $k,n-k\geq3$, its base polytope has dimension $n-1$.
+\end{lemma}
+\begin{proof}
+In the hypersimplex the equation $d_A=1$ fixes $x(A)=k-1$ and $x(E\setminus A)=1$, giving the product displayed. Its vertices are exactly the indicators at Johnson distance one from $A$; none is removed, and by \eqref{eq:separation} every point of this product satisfies all other cuts strictly. It is therefore the full cut face of $Q$, and its vertices are surviving bases.
+
+Any vertex of $Q$ lying on a cut is a vertex of that cut face, hence binary. Any other vertex has all cut inequalities strict and is an original hypersimplex vertex (otherwise a small line segment in its minimal original face remains feasible). Such a vertex must survive. Conversely all surviving basis indicators belong to $Q$, proving $Q=P(M)$. For $k,n-k\geq3$ the constant point $x_i=k/n$ satisfies all cuts strictly since $d_A=k(n-k)/n\geq3/2>1$ and lies in the relative interior of the hypersimplex. The dimension is therefore $n-1$.
+\end{proof}
+
+Write $b=n-k$. For $j\geq1$ let
+\begin{align}
+ N_j&=\sum_{\substack{p,q\geq1\\p+q=j}}\binom{k}{p+1}\binom{b}{q+1},\label{eq:new}\\
+ L_j&=k\binom b j+b\binom k j-\1_{\{j=1\}}kb,\label{eq:loss}
+\end{align}
+where $\1$ denotes an indicator. The first quantity counts newly exposed $j$-faces per deleted basis and the second counts lost old $j$-faces.
+
+\begin{lemma}\label{lem:formula}
+For $k,b\geq3$ and the separated family above, the exact face numbers are
+\begin{align}
+ f_0(P(M))&=\binom nk-R,\nonumber\\
+ f_j(P(M))&=\binom n{j+1}\sum_{\ell=1}^{j}
+                 \binom{n-j-1}{k-\ell}+R(N_j-L_j)
+                       \qquad(1\leq j\leq n-1).
+ \label{eq:faces}
+\end{align}
+Binomial coefficients with out-of-range lower arguments are zero. The formula for $j=n-1$ gives one.
+\end{lemma}
+\begin{proof}
+We classify faces using active coordinate inequalities and cut inequalities, with the total sum fixed throughout. Each realized full tight pattern on a relative interior determines one face. The minimal original hypersimplex face containing that relative interior is determined by its fixed zero and one coordinates.
+
+A nonvertex face of $\Delta_{k,n}$ that contains the vertex $A\in\mathcal C$ is determined by allowing some $p\geq1$ coordinates of $A$ and $q\geq1$ coordinates of its complement to vary (all other coordinates remain as in $\1_A$). Its residual hypersimplex is $\Delta_{p,p+q}$, dimension $p+q-1$, and the largest possible $d_A$ on it is $\min(p,q)$. If $\min(p,q)=1$, its relative interior has $d_A<1$, so this old face disappears as a face with its original coordinate pattern. If $\min(p,q)\geq2$, the face has points of relative interior with $d_A>1$ and is straddled by the cut. No old face not containing $A$ can have a violating point: the linear function $d_A$ would have to be below one at a vertex, which by integrality means that vertex is $A$.
+
+The old faces lost because $\min(p,q)=1$ are precisely the simplex faces through $A$. Such a simplex face has all distinct vertices at Johnson distance one from each other, so cannot contain a second member of $\mathcal C$. Thus their losses are counted once. For dimension $j\geq1$ their number is $k\binom b j+b\binom k j$, accounting for $p=1,q=j$ and $p=j,q=1$, with the $j=1$ overlap $kb$ subtracted. This is exactly \eqref{eq:loss}.
+
+It remains to check that an old coordinate pattern not lost in this manner is genuinely retained with its old dimension. An original face without removed vertices is contained in $Q$. Otherwise the only cuts that violate points of the face arise from removed vertices of that face, and none removes its entire relative interior unless it is one of the simplex faces just considered. If one cut straddles its relative interior, there is a relative-interior point strictly beyond that cut on the retained side. If several cuts straddle it, their closed regions $d_A\leq1$ in its relative interior are nonempty, relatively closed, and pairwise disjoint by \eqref{eq:separation}. They cannot cover this connected relative interior when there is more than one such region: a finite disjoint closed cover would disconnect it. Thus there is a relative-interior point strictly satisfying all cuts which could violate it. Any cut whose equality is automatic on the original face stays automatic; other cuts which cannot violate the relative interior are strict there (an affine inequality attaining its minimum on the relative interior of a face must be constant on that face). If a cut equality were automatic while another cut could violate, this would contradict \eqref{eq:separation}. Therefore the retained pattern has full old dimension, even if a cut equality happens to be automatic. Distinct retained patterns correspond to distinct faces.
+
+Now consider faces on the facet $d_A=1$, which is a product of simplices by Lemma~\ref{lem:geometry}. A product of a $p$-face of the first simplex and a $q$-face of the second has dimension $p+q$. If one factor is a vertex, the other factor alone varies and the cut equality is automatic on its minimal original coordinate face; thus it is among the old faces already counted. If both factors have positive dimension, the minimal original coordinate face leaves $p+1$ coordinates free inside $A$ (exactly $p$ of those ones in each vertex of the simplex factor) and $q+1$ free outside (exactly one one in each vertex of that factor). Its residual rank and corank are therefore $p+1$ and $q+1$, and its dimension is $p+q+1$. Its intersection with the cut facet is a genuinely new $(p+q)$-face. The other cuts are strictly slack there by \eqref{eq:separation}. Hence every such product face is counted once, giving \eqref{eq:new}, and no additional new faces arise. All surviving vertices are already counted as original vertices.
+
+This gives exactly $R(N_j-L_j)$ as the difference from the uniform $j$-face counts, and $R$ lost vertices. The displayed uniform face-count formula follows by choosing the $j+1$ free coordinates of a nonvertex hypersimplex face, then its residual rank $\ell$ between $1$ and $j$ and its $k-\ell$ outside fixed ones (also \cite[Example 2.1]{FS}). This proves \eqref{eq:faces}.
+\end{proof}
+
+For exact computation, one may rewrite \eqref{eq:new} by Vandermonde's identity as
+\[
+ N_j=\binom n{j+2}-\binom{k}{j+2}-\binom b{j+2}
+      -k\binom b{j+1}-b\binom{k}{j+1}\quad(j\geq1),
+\]
+since $p,q\geq1$ is equivalent to choosing at least two elements from each side in a $(j+2)$-subset. There is no overlap between the two excluded side conditions when $j+2\geq3$.
+
+The prior sparse paving face formula \cite[Corollary 2.10]{FS} covers arbitrary circuit-hyperplane pairs at Johnson distance at least two and includes an extra correction from pairs at distance exactly two. Our family has no such pairs. The formula above is the corresponding isolated-cut specialization, reconstructed here directly to make the counterexample and its asymptotic mechanism transparent. We do not claim that general sparse paving face enumeration is new.
+
+\section{Explicit counterexamples}
+
+Take $n=46$ and $k=21$, and identify $E$ with $\{0,1,\ldots,45\}\subset\mathbb F_{47}$. Color each $21$-subset by its ordered pair of residues
+\[
+ \left(\sum_{x\in A} x,\ \sum_{x\in A}x^2\right)\pmod {47}.
+\]
+Two distinct subsets of the same color cannot have Johnson distance one, because equality of their sums would force their differing elements equal. Nor can they have distance two: if $\{a,b\}$ is replaced by $\{c,d\}$ then $a+b=c+d$ and $a^2+b^2=c^2+d^2$, so $ab=cd$ in the odd-characteristic field. The two unordered pairs are then the roots of the same monic quadratic, making them identical, a contradiction. Thus every color class has minimum Johnson distance at least three.
+
+There are $47^2$ colors, so some has size at least $\binom{46}{21}/47^2$, which is greater than $134,821,592$. Define $\mathcal C$ to be the lexicographically first $R=134,821,592$ subsets in the color class $(0,0)$. This specific class is sufficiently large: exact dynamic programming gives size $3,143,289,651$. Here the recurrence starts at $T_0(0,0,0)=1$ (all other entries zero) and for $x=0,\ldots,45$ sets
+\[
+ T_{x+1}(i,s,q)=T_x(i,s,q)+T_x(i-1,s-x,q-x^2),
+\]
+where residue indices are modulo $47$ and the size index $i$ is an integer. The final number is $T_{46}(21,0,0)$. This recurrence simply counts choices to omit or include the next element; a short exact program is supplied in the accompanying checker. Alternatively, choosing the lexicographically first largest color class gives a deterministic specification with ample size directly by averaging, without relying on this finite computation.
+
+Lemma~\ref{lem:matroid} makes the surviving sets bases of a connected sparse paving matroid. Formula~\eqref{eq:faces} yields
+\[
+\begin{array}{c|r}
+ j& f_j(P(M))\\\hline
+16&1308029923760884612600\\
+17&1312029343842853058650\\
+18&1312029299426582368240\\
+19&1312029339903502573470\\
+20&1296672222651956821020
+\end{array}
+\]
+Thus $f_{16}<f_{17}>f_{18}<f_{19}>f_{20}$, giving two strict maxima and proving Theorem~\ref{thm:example}. The matroid's base polytope has dimension $45$. No floating point arithmetic is used in either the code count or the face counts.
+
+For a numerically less delicate example, one may set $n=47,k=22,R=203,000,000$ with ground set $\mathbb F_{47}$ and the same color $(0,0)$, which has size $6,715,209,375$. The two peaks again occur at $17,19$, with values
+\[
+\begin{array}{c|r}
+16&3846541682753816676300\\
+17&3858228860036525240750\\
+18&3850127891393479900050\\
+19&3857308586939500706090\\
+20&3853390223018676219570
+\end{array}
+\]
+We emphasize that these are explicit sufficient examples, not a claim of minimal dimension among all matroids.
+
+\section{Arbitrarily many peaks}
+
+We next prove Theorem~\ref{thm:many}. Let $n$ tend to infinity through even integers and write $k=b=n/2$. The greedy packing of $k$-sets in Johnson distance gives a family of distance at least three and size at least
+\[
+ \frac{\binom n{k}}{1+k(n-k)+\binom{k}{2}\binom{n-k}{2}}.
+\]
+Indeed each chosen set removes from further selection only the sets at distance at most two, whose number is the denominator. Since $\binom n{n/2}\geq2^n/(n+1)$, this lower bound exceeds
+\[
+ R_n=\lfloor(3/2)^n\rfloor
+\]
+for every sufficiently large even $n$. Select exactly $R_n$ deleted bases from such a code and let $M_n$ be the resulting connected sparse paving matroid. Write $F_n(t)=\F_{P(M_n)}(t)$.
+
+The face polynomial of the uniform hypersimplex is well approximated, coefficientwise in aggregate, by the Laurent polynomial $U_n(t)=t^{-1}(2+t)^n$. To see this, assign each of $n$ coordinates independently one of three labels: fixed zero, fixed one, or free. Every assignment with at least two free coordinates, fewer than $k$ fixed ones, and fewer than $b$ fixed zeros defines a nonvertex hypersimplex face, uniquely; its dimension is the number of free coordinates minus one. The polynomial $U_n$ counts all label assignments by this dimension, including some invalid ones. At a uniformly random labeling, fixed-zero and fixed-one counts each have law $\mathrm{Bin}(n,1/3)$; at balanced rank, the probability either reaches $n/2$ is exponentially small in $n$ by the standard Chernoff or Hoeffding bound. The probability of fewer than two free coordinates is also exponentially small. The $0$th coefficient of the hypersimplex polynomial counts $\binom n{k}$ vertices instead of the $n2^{n-1}$ assignments with one free coordinate, but both quantities are exponentially smaller than $3^n$. In fact the latter bounds the former. Consequently
+\begin{equation}\label{eq:uniform}
+ U_n-\F_{\Delta_{k,n}}\quad\text{has nonnegative coefficients of total mass }
+ O(3^n e^{-\epsilon n})
+\end{equation}
+for some absolute $\epsilon>0$, with the missing Laurent indices understood as zero for the genuine face polynomial.
+
+For one removed basis, let $G_n$ be the correction polynomial in Lemma~\ref{lem:formula}, so $F_n=\F_{\Delta_{k,n}}+R_nG_n$. The new-face part of $G_n$ is
+\[
+ \left(\frac{(1+t)^k-1-kt}{t}\right)
+ \left(\frac{(1+t)^b-1-bt}{t}\right),
+\]
+since only positive-dimensional faces in both simplex factors are genuinely new. Its difference from the Laurent polynomial $V_n=t^{-2}(1+t)^n$ is coefficientwise nonnegative when subtracted in the direction $V_n$ minus new-face part. The total omitted mass is
+\[
+ 2^n-(2^k-1-k)(2^b-1-b)=O(n2^{n/2}).
+\]
+The old-face loss polynomial has nonnegative coefficients and total mass
+\[
+ 1+k(2^b-1)+b(2^k-1)-kb=O(n2^{n/2}),
+\]
+by \eqref{eq:loss} and the lost vertex. Therefore
+\begin{equation}\label{eq:cap}
+ V_n-G_n\quad\text{has nonnegative coefficients of total mass }
+ O(n2^{n/2}).
+\end{equation}
+
+Combining \eqref{eq:uniform} and \eqref{eq:cap}, the nonnegative Laurent polynomial
+\[
+ A_n(t)=t^{-1}(2+t)^n+R_n t^{-2}(1+t)^n
+\]
+dominates $F_n$ coefficientwise, with $A_n(1)-F_n(1)=o(3^n/n)$. (Indeed the displayed error bounds are exponentially small relative to $3^n$ after multiplying the second by $R_n$.) The normalized face-index distribution $\pi_n$ of $P(M_n)$ is therefore within $o(1/n)$ in total variation of the normalized coefficient law $\nu_n$ of $A_n$: the latter is a convex combination of $\pi_n$ and the normalized nonnegative difference, with difference weight $o(1/n)$.
+
+Explicitly, $\nu_n$ is a mixture of $\mathrm{Bin}(n,1/3)-1$ and $\mathrm{Bin}(n,1/2)-2$, with respective weights
+\[
+ a_n=\frac{3^n}{3^n+R_n2^n},\qquad 1-a_n,\qquad a_n\longrightarrow 1/2 .
+\]
+Fix a positive integer $m$. The $m$-fold direct sum of $M_n$ has base polytope the $m$-fold Cartesian product of $P(M_n)$; its nonempty face polynomial is $F_n(t)^m$ and its normalized face-index distribution is $\pi_n^{*m}$. This differs in total variation by $o(1/n)$ from $\nu_n^{*m}$, using the contraction of total variation under convolution and fixed $m$.
+
+The latter distribution is itself a mixture over the number $j\in\{0,\ldots,m\}$ of second components. The mixture weights tend to $\binom mj 2^{-m}>0$, and the conditional distributions are
+\[
+ Z_{n,j}\sim
+ \mathrm{Bin}((m-j)n,1/3)+\mathrm{Bin}(jn,1/2)-m-j
+\]
+with independent binomial variables. Their means and variances are
+\[
+ \mu_{n,j}=\frac{mn}{3}+\frac{jn}{6}-m-j,\qquad
+ \operatorname{Var}(Z_{n,j})\leq mn/4 .
+\]
+Adjacent means differ by $n/6-1$. For large $n$, take the mutually disjoint integer intervals of indices within $n/24$ of these means. They lie inside the actual support $0,\ldots,m(n-1)$.
+
+For each $j$, at least $3/4$ of its component mass lies within $\sqrt{mn}$ of its mean by Chebyshev's inequality. This lies inside the corresponding interval for large $n$. Since this shorter interval has $O_m(\sqrt n)$ integer entries and the mixture weight is bounded below, some interior index has mixture probability at least $c_m/\sqrt n$ with $c_m>0$. The actual face-index probability there differs by $o(1/n)$, so it is at least $c_m/(2\sqrt n)$ for large $n$.
+
+At either endpoint of the larger interval, every component mean is at distance at least $n/24-1$, by separation and rounding. Chebyshev bounds the mixture probability of either endpoint by $O_m(1/n)$, as does the actual distribution after the $o(1/n)$ correction. For large $n$ the two endpoints are thus strictly lower than an interior entry. A maximal block attaining the interval's maximum must be interior and is a peak. Each of the $m+1$ disjoint intervals gives a peak, establishing Theorem~\ref{thm:many}.
+\qed
+
+The construction for a single dip uses a connected sparse paving matroid; the product construction for arbitrarily many peaks uses direct sums and makes no claim of connectedness there.
+
+\begin{thebibliography}{9}
+\bibitem{FS}
+L.~Ferroni and B.~Schr\"oter, \emph{Face enumeration for split matroid polytopes},
+Combinatorics, Probability and Computing \textbf{34} (2025), 528--544,
+\href{https://doi.org/10.1017/S0963548325000021}{doi:10.1017/S0963548325000021},
+preprint \url{https://arxiv.org/abs/2310.05487}.
+Their Question 3.4 and Corollary 2.10 are the source question and prior sparse paving enumeration.
+\bibitem{Z}
+G.~M.~Ziegler, \emph{Convex polytopes: extremal constructions and $f$-vector shapes},
+in \emph{Geometric Combinatorics}, IAS/Park City Math. Ser. \textbf{13}, AMS, 2007, 617--691.
+Preprint \url{https://arxiv.org/abs/math/0411400}. Section 2.4 describes classical vertex-truncation constructions for unrestricted convex polytopes.
+\end{thebibliography}
+\end{document}

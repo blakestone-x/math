@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\wsat}{\operatorname{wsat}}
+\title{A sharp weak-saturation lower bound for arbitrary sparseness: a shadow-concavity proof of Terekhov's Conjecture 8.2}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Conjecture 8.2 of Terekhov, \emph{Asymptotically optimal lower bounds on weak saturation numbers for hypergraphs}, arXiv:2604.07104v2, for every stated parameter. In fact, the same argument proves a lower bound for every integer minimum positive degree, without the binomial-form restriction in the conjecture. We use the continuous Kruskal--Katona shadow bound and a simple concavity observation. Combined with Terekhov's existing upper construction, this determines the sharp asymptotic weak-saturation coefficient throughout the conjectured binomial-degree grid, addressing the corresponding instances of Question 8.1. We also identify the structure of configurations attaining equality in the conjectured bound. The proof is mathematical, not a computational search.
+\end{abstract}
+
+\section{Definitions and main theorem}
+All hypergraphs here are finite and simple. Write $\partial_p H$ for the family of $p$-element subsets contained in at least one edge of an $r$-uniform hypergraph $H$. For $U\in\partial_p H$ let $d_H(U)$ be the number of edges containing $U$, and let $\delta_p(H)=\min_{U\in\partial_p H}d_H(U)$. The sparseness $s(H)$ is the smallest cardinality of a subset contained in exactly one edge. For $2\le s\le r$, put $p=s-1$ and define, following Terekhov \cite[Definition 5.1 and Proposition 5.3]{terekhov},
+\[
+ \gamma_{s,H}
+ =\min_{\substack{\varnothing\ne \mathcal S\subseteq\partial_p H\\
+ |\partial_p H\setminus\mathcal S|\ge\binom rp}}
+ \frac{|\{e\in E(H):\exists U\in\mathcal S,\ U\subseteq e\}|-1}{|\mathcal S|}.
+\]
+The family of sets in this minimum is nonempty: there are at least two distinct edges since $s\ge2$, and their $p$-shadows are not identical for $p\ge1$. This definition is precisely the equivalent shadow expression for Terekhov's quantity.
+
+\begin{theorem}[Continuous-degree extension]
+\label{thm:main}
+Let $r\ge2$, $2\le s\le r$, and $H$ be a nonempty $r$-uniform hypergraph with $s(H)=s$. Put $p=s-1$, $R=\binom rp$, and $\delta=\delta_p(H)\ge2$. Let $x_*>r$ be the unique real number satisfying
+\[
+ \binom{x_*-p}{r-p}=\delta,
+\]
+where real binomial coefficients use the falling-factorial formula. Then
+\[
+ \boxed{\displaystyle\gamma_{s,H}\ge
+ \frac{\delta}{R}-\frac{1}{\binom{x_*}{p}}.}
+\]
+In particular, if $k\ge r+1$ is an integer and $\delta=\binom{k-s+1}{r-s+1}$, this gives exactly Terekhov's Conjecture 8.2.
+\end{theorem}
+
+The continuous equation has a unique solution because $\binom{x-p}{r-p}$ is continuous and strictly increasing on $[r,\infty)$, equals one at $r$, and tends to infinity. The assumption $\delta\ge2$ follows from $s(H)=p+1$: no positive-degree $p$-set has degree one.
+
+\section{A concave shadow profile}
+We use the Lov\'asz continuous form of the Kruskal--Katona theorem \cite[Exercise 13.31(b)]{lovasz}; see also \cite[Theorem 1]{keevash}. Specifically, if a nonempty family $\mathcal E$ of $r$-sets has cardinality $\binom xr$ with real $x\ge r$, the $(r-1)$-shadow has at least $\binom{x}{r-1}$ members. Repeating this bound, using monotonicity of the binomial functions, yields
+\begin{equation}\label{eq:KK}
+ |\partial_p\mathcal E|\ge\binom xp\qquad(1\le p<r).
+\end{equation}
+
+\begin{lemma}
+\label{lem:concave}
+For $1\le p<r$ define $g(e)=\binom{x(e)}p$ on real $e\ge1$, where $x(e)\ge r$ solves $\binom{x(e)}r=e$. Then $g$ is strictly concave.
+\end{lemma}
+\begin{proof}
+Set $P(x)=\binom xp$ and $Q(x)=(p!/r!)\prod_{i=p}^{r-1}(x-i)$, so $\binom xr=P(x)Q(x)$. All factors are positive for $x\ge r$. Differentiation gives
+\[
+ g'(e)=\frac{P'(x)}{P'(x)Q(x)+P(x)Q'(x)}
+ =\frac{1}{Q(x)+\bigl(P(x)/P'(x)\bigr)Q'(x)}.
+\]
+Here $Q$ is strictly increasing, $Q'$ is positive and nondecreasing (the product rule gives $Q''\ge0$), and
+\[
+ \frac{P(x)}{P'(x)}
+ =\left(\sum_{i=0}^{p-1}\frac1{x-i}\right)^{-1}
+\]
+is positive and increasing. The denominator of $g'$ is thus strictly increasing in $x$, hence in $e$. So $g'$ is strictly decreasing.
+\end{proof}
+
+\begin{corollary}[A linear shadow-deficit bound]
+\label{cor:chord}
+Under the parameters of Theorem \ref{thm:main}, let $E_*=\binom{x_*}{r}$ and $T_*=\binom{x_*}{p}$. Let $\mathcal E$ be a nonempty family of $r$-sets with $1\le e=|\mathcal E|\le E_*$. Then
+\[
+ \delta|\partial_p\mathcal E|-Re
+ \ \ge\ \frac{R(\delta-1)}{E_*-1}(E_*-e).
+\]
+The inequality is strict if $1<e<E_*$.
+\end{corollary}
+\begin{proof}
+The identity $\delta T_* = R E_*$ follows by cancelling the falling factorials. In particular $E_*>1$ since $x_*>r$. The function $\delta g(e)-Re$ is strictly concave, equals $R(\delta-1)$ at $e=1$ and zero at $e=E_*$. Its chord lower bound, followed by \eqref{eq:KK}, gives the claim.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}
+In fact, the claimed lower bound holds for the quotient associated with every nonempty collection $\mathcal S\subseteq\partial_p H$, without requiring the complement to be large. Fix such a collection. Denote its size by $t$ and write
+\[
+ \mathcal E=\{f\in E(H):\exists U\in\mathcal S,\ U\subseteq f\},\qquad e=|\mathcal E|,\qquad
+ M=Re-\delta t.
+\]
+Every selected $p$-set belongs to at least $\delta$ edges of $\mathcal E$, because all edges of $H$ containing it are in $\mathcal E$. Counting incidences proves $M\ge0$. Every other member of $\partial_p\mathcal E$ belongs to at least one edge of $\mathcal E$, whence
+\begin{equation}\label{eq:upper}
+ |\partial_p\mathcal E|\le t+M,\qquad
+ \delta|\partial_p\mathcal E|-Re\le(\delta-1)M.
+\end{equation}
+Also $e\ge\delta\ge2$, by taking any selected $p$-set.
+
+Suppose for contradiction that $(e-1)/t<\delta/R-1/T_*$. Using $\delta t=Re-M$ and $R E_*=\delta T_*$, this is equivalent to
+\[
+ e-1<\left(1-\frac1{E_*}\right)\left(e-\frac{M}{R}\right),
+\]
+which rearranges to
+\begin{equation}\label{eq:violation}
+ E_*-e>\frac{M}{R}(E_*-1).
+\end{equation}
+In particular $e<E_*$. For clarity, the same hypothesis and $e\ge\delta t/R$ also yield $0\le M<R$ and $e=\lceil\delta t/R\rceil$; these integer consequences are not needed for the chord argument. Corollary \ref{cor:chord} now gives
+\[
+ \delta|\partial_p\mathcal E|-Re
+ \ge \frac{R(\delta-1)}{E_*-1}(E_*-e)
+ >(\delta-1)M,
+\]
+contradicting \eqref{eq:upper}. Taking the minimum over the admissible $\mathcal S$ proves the theorem. \qed
+
+\section{Equality at the binomial grid}
+\begin{theorem}
+\label{thm:eq}
+Under Theorem \ref{thm:main}, suppose a nonempty $\mathcal S\subseteq\partial_p H$ attains the displayed bound. Then necessarily $x_*=k$ is an integer, $\mathcal E$ is the complete $r$-uniform hypergraph on a $k$-set $W$, and $\mathcal S=\binom Wp$. Conversely, any such configuration in which no edge outside $\binom Wr$ contains a selected $p$-set attains the quotient. It attains $\gamma_{s,H}$ if the complement requirement in its definition holds.
+\end{theorem}
+\begin{proof}
+Equality replaces $>$ by equality in \eqref{eq:violation}. Consequently $e\le E_*$. If $e<E_*$, then $e\ge2$ and strict concavity in Corollary \ref{cor:chord} contradicts \eqref{eq:upper}. Thus $e=E_*$, $M=0$, $t=T_*$ and $|\partial_p\mathcal E|=t$. In particular equality holds in \eqref{eq:KK}. Iterating the one-step Lov\'asz shadow bound, each step must attain equality: otherwise strict monotonicity gives a strict inequality at the final step as well. The equality condition in the one-step theorem (Lov\'asz, also \cite[Theorem 1]{keevash}) says that $x_*$ is an integer and $\mathcal E$ is the complete family on $x_*$ vertices. Since its shadow has cardinality $t$ and contains $\mathcal S$, it equals $\mathcal S$. For the converse, the quotient is
+\[
+ \frac{\binom kr-1}{\binom kp}
+ =\frac{\delta}{R}-\frac1{\binom kp}.
+\]
+The main theorem and the admissibility condition finish the assertion.
+\end{proof}
+
+\section{Sharp weak-saturation consequences}
+Recall that an $r$-uniform hypergraph on $n$ vertices is weakly $H$-saturated if its missing edges can be added one at a time, each addition creating a new copy of $H$. Write $\wsat(n,H)$ for the minimum initial edge count. Terekhov's Theorem 5.2 \cite{terekhov} proves
+\[
+ \wsat(n,H)\ge
+ \gamma_{s,H}\left(\binom np-|\partial_p H|\right)+|E(H)|-1
+ \qquad(n\ge |V(H)|).
+\]
+The bracket is nonnegative. Therefore our theorem immediately gives
+\[
+ \wsat(n,H)\ge
+ \left(\frac{\delta}{R}-\frac1{T_*}\right)
+ \left(\binom np-|\partial_p H|\right)+|E(H)|-1.
+\]
+For integer $k=x_*\ge r+1$, Terekhov's Corollary 7.4 constructs an $H$ with $s(H)=s$ and $\delta_p(H)=\binom{k-p}{r-p}$ satisfying the matching asymptotic upper bound
+\[
+ \wsat(n,H)\le
+ \left(\frac{\delta}{R}-\frac1{\binom kp}\right)\binom np+o(n^p).
+\]
+Consequently the sharp asymptotic coefficient in the normalization $\binom np$ of Question 8.1 is
+\[
+ f_{r,s}\!\left(\binom{k-p}{r-p}\right)=
+ \frac{\binom{k-p}{r-p}}{\binom rp}-\frac1{\binom kp}
+ \qquad(k\ge r+1).
+\]
+Writing $f_{r,s}$ makes explicit the dependence on the fixed uniformity $r$. This resolves every instance proposed in Conjecture 8.2; it does not determine the optimum for the remaining integer degrees in Question 8.1. The continuous extension is a uniform lower bound at those degrees, not a matching-construction claim.
+
+\section{Prior-art scope}
+Terekhov's arXiv:2604.07104v2 (6 July 2026) states Conjecture 8.2 explicitly for all $r,s,k$ as above, and already establishes the case $s=r$ as Theorems 1.8 and 6.7. It also provides the polymatroid weak-saturation implication (Theorem 5.2), the exact combinatorial expression (Proposition 5.3), and the upper examples (Corollary 7.4). All those ingredients are credited, not claimed as new. Our contribution is the strict-concavity chord bound from the classical continuous shadow theorem and its application to all $2\le s\le r$, with the continuous-degree extension and equality description. A targeted search on 23 December 2026 for the exact paper, conjecture number, weak-saturation and shadow-concavity formulations, and public problem-resolution repositories did not locate a matching proof. This is provisional prior-art assessment, not a proof of priority. No external review or formal verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{terekhov} N. Terekhov, Asymptotically optimal lower bounds on weak saturation numbers for hypergraphs, arXiv:2604.07104v2, 6 July 2026. \url{https://arxiv.org/abs/2604.07104}.
+\bibitem{lovasz} L. Lov\'asz, \emph{Combinatorial Problems and Exercises}, North-Holland, 1979, Exercise 13.31(b).
+\bibitem{keevash} P. Keevash, Shadows and intersections: stability and new proofs, \emph{Advances in Mathematics} 218 (2008), 1685--1703. \url{https://arxiv.org/abs/0806.2023}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Non-unimodal face vectors of binary polytopes, with arbitrarily many peaks}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Luis Ferroni asked in 2021 whether a $0/1$-polytope can have a non-unimodal face vector. Ferroni and Schr\"oter noted in 2025 that they were unable to find such examples. We answer the question affirmatively by explicitly constructing a $46$-dimensional binary polytope with strict local maxima at face dimensions $17$ and $20$. Its vertices are all cube vertices except for a specified subset of a binary linear code of minimum distance three. An exact face-count formula follows from the disjointness of its corner cuts; the cuts pass through cube vertices and introduce no nonbinary vertices. In addition, Cartesian powers of this construction, with suitable code subset sizes, yield binary polytopes with arbitrarily many peaks. This does not settle the distinct unimodality question for matroid base polytopes.
+\end{abstract}
+
+\section{Introduction}
+
+For a $d$-dimensional convex polytope $P$, write $f_j(P)$ for its number of $j$-dimensional faces, with $f_d(P)=1$ and the optional convention $f_{-1}(P)=1$. A sequence is unimodal if it is first weakly increasing and then weakly decreasing. General convex polytopes with non-unimodal face vectors are known, including simple and simplicial examples. In 2021 Ferroni asked specifically about the subclass of $0/1$-polytopes, i.e.\ convex hulls of subsets of $\{0,1\}^n$ \cite{MO}. Doolittle's answer proposed a heuristic mixing regions with differently placed peaks, but reported no counterexample. In 2025 Ferroni and Schr\"oter reiterated the absence of known examples in their discussion of the separate matroid-base-polytope question \cite[Section 3.2]{FS}.
+
+Our construction uses the classical idea of truncating cube corners to mix two distinct face-count profiles, as discussed by Ziegler \cite[Section 2.4 and Exercise 2.7]{Z}. The crucial feature here is that each cut is at distance exactly one from a cube vertex, rather than at an interior point of an adjacent edge. Selecting sufficiently separated vertices ensures that all new vertices are binary and all new facets admit an exact count.
+
+\begin{theorem}\label{thm:example}
+There exists a $46$-dimensional $0/1$-polytope whose face vector has strict local maxima at indices $17$ and $20$, hence is not unimodal.
+\end{theorem}
+
+\begin{theorem}\label{thm:many}
+For every positive integer $m$, there is a $0/1$-polytope whose face vector has at least $m+1$ peaks. Here a peak means a maximal constant interval in the sequence that is strictly greater than both adjacent entries; at an endpoint the nonexistent neighboring entry is regarded as $-\infty$.
+\end{theorem}
+Both theorems use the same isolated-corner construction.
+
+\section{Exact corner-cut face counts}
+
+Let $C\subseteq\{0,1\}^n$ be a set of binary vectors with mutual Hamming distance at least three. Put $R=|C|$ and
+\[
+ d_v(x)=\sum_{i:v_i=0}x_i+\sum_{i:v_i=1}(1-x_i)
+ \qquad (v\in\{0,1\}^n,\ x\in[0,1]^n).
+\]
+At binary $x$ this is the ordinary Hamming distance. Set
+\[
+ Q(C)=\{x\in[0,1]^n:d_v(x)\geq1\text{ for all }v\in C\}.
+\]
+
+\begin{lemma}\label{lem:hull}
+For $n\geq3$ one has
+\[
+ Q(C)=\operatorname{conv}\bigl(\{0,1\}^n\setminus C\bigr).
+\]
+In particular $Q(C)$ is a full-dimensional binary polytope.
+\end{lemma}
+\begin{proof}
+The surviving cube vertices all satisfy the inequalities. For distinct $v,w\in C$ and any $x$ in the cube,
+\begin{equation}\label{eq:separation}
+ d_v(x)+d_w(x)\geq d_H(v,w)\geq3.
+\end{equation}
+This holds coordinatewise: each differing coordinate contributes exactly one, and other contributions are nonnegative. Thus no point can simultaneously satisfy $d_v(x)=d_w(x)=1$.
+
+The set $d_v(x)=1$ in the cube is the simplex spanned by the $n$ Hamming neighbors of $v$, as is seen by reflecting each coordinate in which $v_i=1$. Every such neighbor $u$ satisfies $d_H(u,w)\geq2$ for $w\in C\setminus\{v\}$, by the Hamming triangle inequality; none belongs to $C$. By linearity the entire simplex satisfies all other cuts strictly. Thus the face of $Q(C)$ at $d_v=1$ is precisely this simplex, with only surviving binary vertices.
+
+Any vertex of $Q(C)$ on some cut is a vertex of its simplex face and is therefore binary. A vertex on no cut has all cut inequalities strict and must be a cube vertex: otherwise a sufficiently small segment about it in its minimal cube face remains feasible, contradicting extremality. (If $C$ is empty this is immediate.) Consequently all vertices of $Q(C)$ are among the surviving cube vertices. This proves the equality of convex hulls. Finally the cube center has $d_v=n/2>1$ for $n\geq3$, so $Q(C)$ contains an open neighborhood of it and has dimension $n$.
+\end{proof}
+
+\begin{lemma}\label{lem:fvec}
+For $n\geq3$ the face numbers of $Q(C)$ are
+\begin{align}
+ f_0&=2^n-R, \nonumber\\
+ f_1&=n2^{n-1}+R\left(\binom n2-n\right),\label{eq:faces}\\
+ f_j&=2^{n-j}\binom nj+R\binom n{j+1}\qquad(2\leq j\leq n-1),\nonumber\\
+ f_n&=1.\nonumber
+\end{align}
+Equivalently its polynomial of nonempty face dimensions is
+\begin{equation}\label{eq:poly}
+ F_{n,R}(t)=\sum_{j=0}^n f_jt^j
+ =(2+t)^n+
+ R\left(\frac{(1+t)^n-1}{t}-(n+1)-nt\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the explicit cube-coordinate inequalities and the cut inequalities to describe faces by their tight patterns on relative interiors. Faces on no cut have a relative-interior point at which all cuts are strict; the remaining tight inequalities are precisely a cube face's zero and one coordinates. Such a face has the dimension of that cube face, provided a relative-interior point with strict cuts exists.
+
+For a cube $j$-face with $j\geq3$, its center has $d_v\geq j/2>1$ for every $v$. For a square face ($j=2$), at most one vertex of $C$ lies in it, because all distances within a square are at most two. If none lies in the square, its center satisfies all cuts strictly, since each $v\in C$ then disagrees in at least one fixed coordinate. If one removed vertex lies in the square, the center is on just its cut and strictly satisfies the others. Moving slightly away from that vertex within the square gives a relative-interior point where all cuts are strict. Therefore every cube face of dimension at least two survives as a face of the same dimension, with unchanged fixed-coordinate tight pattern. Distinct original faces surviving in this sense produce distinct faces because their relative-interior coordinate patterns differ.
+
+A cube edge not incident to a removed vertex has its center strict for all cuts: its fixed-coordinate pattern disagrees with each removed vertex in at least one coordinate. An edge incident to $v\in C$ retains only its other endpoint, because along that edge $d_v$ increases from zero to one. Thus precisely $nR$ original edges disappear as edges; no edge is incident with two removed vertices, by separation. Likewise precisely the $R$ selected vertices disappear. This accounts for the faces on no cut, except that surviving vertices on a cut will be counted below as vertices rather than by a strict-cut pattern.
+
+All remaining faces are contained in exactly one cut facet, by \eqref{eq:separation}. Each cut facet is the full $(n-1)$-simplex established in Lemma~\ref{lem:hull}. Its $j$-faces for $1\leq j\leq n-1$ are obtained by choosing $j+1$ of its $n$ neighbor vertices. These faces are not among the retained faces previously counted: they lie in a tight cut, while each retained positive-dimensional face has a relative-interior point with all cuts strict. Distinct cut facets cannot share a face, again by \eqref{eq:separation}, so their contributions are exactly $R\binom n{j+1}$. Their vertices were already among the surviving cube vertices and must not be counted twice. Since the cube has $2^{n-j}\binom nj$ $j$-faces, adding the contributions gives \eqref{eq:faces}; summing produces \eqref{eq:poly}.
+\end{proof}
+
+\section{An explicit 46-dimensional example}
+
+Take $n=46$ and $R=136,000,000$. To specify the removed vertices succinctly, use the binary $6\times46$ matrix with columns the distinct nonzero six-bit representations of $1,2,\ldots,46$. Its rank over $\mathbb F_2$ is six, as it contains the six standard basis columns at positions $1,2,4,8,16,32$. Its kernel $K$ has size $2^{40}$. No word of weight one or two belongs to $K$, since all columns are nonzero and distinct. Thus distinct words of $K$ have mutual distance at least three.
+
+For explicitness, order the $40$ nonpivot coordinates increasingly. Give them the binary digits of each integer $a$, $0\leq a<R$, in a fixed least-significant-digit-first convention, and fill the six pivot coordinates uniquely to form a word of $K$. Let $C$ be the $R$ kernel words so specified. This defines the removed vertex set without any randomized choice or unverified search. Since $R<2^{40}$ the definition is valid.
+
+The exact face formula \eqref{eq:faces} gives the following six values:
+\[
+\begin{array}{c|r}
+j&f_j\\ \hline
+16&1302566937084111722496\\
+17&1322737986233072696320\\
+18&1321684507913604116480\\
+19&1320293238833888506880\\
+20&1320681761074407942144\\
+21&1306076561975263583232
+\end{array}
+\]
+In particular $f_{16}<f_{17}>f_{18}$ and $f_{19}<f_{20}>f_{21}$. The full-dimensional binary polytope $Q(C)$ has two strict local maxima and cannot be unimodal. This proves Theorem~\ref{thm:example}.
+The displayed values are exact integers obtained directly from binomial coefficients. We make no assertion that dimension $46$ is minimal among all binary polytopes.
+
+\section{Arbitrarily many peaks}
+
+We now prove Theorem~\ref{thm:many} by analyzing the same construction with a different number of removed vertices. The standard greedy Hamming packing argument gives, for every $n$, a code of distance at least three and size at least
+\[
+ \frac{2^n}{1+n+\binom n2}.
+\]
+Indeed repeatedly select a remaining word and discard every word at distance at most two from it; each step discards at most the denominator. Fix $m\geq1$ and let $n$ tend to infinity. Since $(3/2)^n=o(2^n/(1+n+\binom n2))$, we may select any distance-three code subset of cardinality
+\[
+ R_n=\left\lfloor(3/2)^n\right\rfloor
+\]
+for every sufficiently large $n$. Denote its polytope by $P_n$, and its face polynomial by $F_n=F_{n,R_n}$.
+
+Normalize its face counts to a probability distribution $\pi_n$ on the integers:
+\[
+ \pi_n(j)=\frac{f_j(P_n)}{F_n(1)} \quad(0\leq j\leq n),
+\]
+with zero outside this range. To compare with a simple mixture, use the Laurent polynomial
+\[
+ A_n(t)=(2+t)^n+R_n t^{-1}(1+t)^n.
+\]
+Its coefficients are nonnegative. Its normalized coefficient distribution $\nu_n$ is the mixture
+\[
+ \nu_n=a_n\,\mathcal L(X_n)+(1-a_n)\,\mathcal L(Y_n-1),
+\quad X_n\sim\mathrm{Bin}(n,1/3),\quad Y_n\sim\mathrm{Bin}(n,1/2),
+\quad a_n=\frac{3^n}{3^n+R_n2^n}\longrightarrow\frac12.
+\]
+By \eqref{eq:poly}, the difference $A_n-F_n$ has nonnegative coefficients supported at indices $-1,0,1$ and total coefficient mass $R_n(2n+2)$. Thus their normalized probability distributions have total variation distance at most
+\begin{equation}\label{eq:tv}
+ \frac{R_n(2n+2)}{3^n+R_n2^n}=O(n2^{-n}).
+\end{equation}
+For example, this follows by writing the normalized distribution of $A_n$ as a convex combination of that of $F_n$ and that of the nonnegative difference. In particular the error is $o(1/n)$.
+
+The Cartesian product of $m$ copies of $P_n$ is again a $0/1$-polytope (in dimension $mn$), and its nonempty face polynomial is $F_n(t)^m$, because all nonempty faces of a Cartesian product are exactly Cartesian products of nonempty faces of the factors. Its normalized face-index distribution is the convolution $\pi_n^{*m}$. Convolution with a probability measure is a contraction for total variation, so the error between $\pi_n^{*m}$ and $\nu_n^{*m}$ is at most $m$ times \eqref{eq:tv}.
+
+Conditional on selecting exactly $k$ second-mixture components, $0\leq k\leq m$, the distribution $\nu_n^{*m}$ is a sum of two independent binomial variables, minus $k$:
+\[
+ Z_{n,k}\sim\mathrm{Bin}((m-k)n,1/3)+\mathrm{Bin}(kn,1/2)-k.
+\]
+Its weight is $\binom mk a_n^{m-k}(1-a_n)^k$, which tends to the positive constant $\binom mk2^{-m}$. Its mean and variance obey
+\begin{equation}\label{eq:means}
+ \mu_{n,k}=\frac{mn}{3}+\frac{kn}{6}-k,\qquad
+ \operatorname{Var}(Z_{n,k})\leq mn/4.
+\end{equation}
+The means of adjacent components differ by $n/6-1$. For sufficiently large $n$ the integer windows
+\[
+ W_{n,k}=\{j\in\mathbb Z:|j-\mu_{n,k}|\leq n/24\}
+\]
+are pairwise disjoint and lie in $\{0,\ldots,mn\}$. We prove that each window contains a peak of the normalized actual face vector.
+
+By Chebyshev's inequality the component $Z_{n,k}$ has at least $3/4$ of its mass at distance at most $\sqrt{mn}$ from its mean. This inner window lies inside $W_{n,k}$ for large $n$ and has $O_m(\sqrt n)$ integer points. Since its mixture weight is bounded below by a positive constant depending only on $m$, at least one interior integer of $W_{n,k}$ has mixture probability at least $c_m/\sqrt n$ for some $c_m>0$. By \eqref{eq:tv} and convolution contraction its actual face-index probability is at least $c_m/(2\sqrt n)$ for large $n$.
+
+At either endpoint of $W_{n,k}$, the distance from every component mean is at least $n/24-1$ for all sufficiently large $n$. For the $k$th mean this follows by rounding the endpoints; for the others it follows from the separation $n/6-1$. Another application of Chebyshev to \eqref{eq:means} bounds the mixture probability of each such endpoint by $O_m(1/n)$, and the actual probability differs by $o(1/n)$. Thus for large $n$ the probability at each window's two endpoints is strictly smaller than the probability at some interior point.
+
+It follows that within each window there is a maximal constant block of local maxima (a block attaining the maximum inside the window), which does not touch either endpoint and is strictly greater than its neighbors. As the windows are disjoint, these give at least $m+1$ distinct peaks. Multiplying the normalized probabilities by the total face count preserves all comparisons. This proves Theorem~\ref{thm:many}.
+\qed
+
+\section{Scope and prior work}
+The 2021 public question \cite{MO} is answered by Theorem~\ref{thm:example}; Theorem~\ref{thm:many} gives a stronger failure of unimodality. The construction uses the known general geometric mechanism of truncated-cube face counts; the contribution is the binary realization with pairwise disjoint unit-distance cuts and the explicit face-vector consequences. The broader $0/1$-polytope observation of \cite[Section 3.2]{FS} is addressed, not its narrower Question 3.4 about matroid base polytopes. No claim is made that the polytopes constructed here are matroid base polytopes.
+
+\begin{thebibliography}{9}
+\bibitem{MO}
+L.~Ferroni, \emph{Unimodality of $f$-vectors of $0/1$-polytopes}, MathOverflow question 407548 (2021), including the response of J.~Doolittle,
+\url{https://mathoverflow.net/questions/407548/unimodality-of-f-vectors-of-0-1-polytopes}.
+\bibitem{FS}
+L.~Ferroni and B.~Schr\"oter, \emph{Face enumeration for split matroid polytopes},
+Combinatorics, Probability and Computing \textbf{34} (2025), 528--544,
+\href{https://doi.org/10.1017/S0963548325000021}{doi:10.1017/S0963548325000021}.
+\bibitem{Z}
+G.~M.~Ziegler, \emph{Convex polytopes: extremal constructions and $f$-vector shapes},
+in \emph{Geometric Combinatorics}, IAS/Park City Math. Ser. \textbf{13}, AMS, 2007, 617--691.
+Preprint \url{https://arxiv.org/abs/math/0411400}. The truncated-cube mechanism and the general failure of unimodality are discussed in Section 2.4; Exercise 2.7 concerns the general truncated cube. The earlier observation for general polytopes is not a binary-vertex construction.
+\end{thebibliography}
+\end{document}

@@ -18,6 +18,13 @@ The selected manuscripts passed independent *internal* AI-assisted mathematical 
 
 [Read the integrated papers](papers/README.md): two matroid rank-volume conjectures, the exact all-even DP color count with Lean-verified maximizer rigidity, and the mixed-cycle inequality, the integrated Riis Q1/Q2 and rational-decision theorem with a pinned 200-file supplement, the two Ferroni–Schröter face enumeration answers and the integrated HJY restricted gap spectra. Independent audit receipts and source links accompany each paper. No external peer review or submission is implied.
 
+## New major named results
+
+- **[Matroid base-polytope face vectors are not unimodal or log-concave](Matroid-Theory/Nonunimodal-Matroid-Base-Polytope-Face-Vectors-0205/README.md).** Full negative answer to Ferroni–Schröter Question 3.4 (2025): explicit connected sparse paving matroid with 46 elements, exact strict peaks, and arbitrarily many peaks via direct sums. Internal independent mathematical and exact computational audits passed; external priority provisional.
+- [Nonunimodal face vectors of binary polytopes](Discrete-Geometry/Binary-Polytopes-Nonunimodal-Face-Vectors-0200/README.md): explicit valid 0/1 counterexample, arbitrary many peaks; original 2021 existence question; the separate matroid-base proof above resolves the stronger class.
+- [Two full Terekhov weak-saturation answers](Combinatorics/Terekhov-Weak-Saturation-Conjecture-8-2-0156/README.md): Conjecture 8.2 plus sharp coefficient formula for every parameter in Q8.1.
+- [Brownian spans](Probability/Brownian-Spans-EPT-0155/README.md): the two 2017 convergence conjectures, regular closure, and new rigorous distribution results.
+
 ## New geometric results
 
 [Honeycomb lattice last undecided borderline spacing](Discrete-Geometry/KPS-Honeycomb-Last-Borderline-Spacing-0154/README.md) is now proved non-coverable, completing the source borderline classification. [Explicit triangular-lattice forbidden intervals](Discrete-Geometry/KPS-Effective-Eleven-Forbidden-Endpoint-Neighborhoods-0147/README.md) resolve the explicit-neighborhood portion of KPS Q10.1.
