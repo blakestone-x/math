@@ -12,3 +12,14 @@ Source: J. Pitman and W. Tang, *Patterns in random walks and Brownian motion*, I
 | Open Problem 2(2), p.84, nonsymmetric Dirichlet form | Not resolved in these manuscripts. | Separate remaining question. |
 
 The waiting-time, finite-mean embedding and capacity-comparison questions use distinct techniques and are not repeated counts of the same conjecture. The two waiting-time packets are complementary. The published proofs and exact audit receipts should be reviewed in their full stated scopes.
+
+## The sequel: first bridge-like process and Slepian zero sets
+
+J. Pitman and W. Tang, *The Slepian zero set, and Brownian bridge embedded in Brownian motion by a spacetime shift*, EJP 20 (2015), paper 61, [arXiv:1411.0040](https://arxiv.org/abs/1411.0040). These further results concern this distinct source. They are independently internally audited; there is no external review or global priority certification.
+
+| Source | Result | Proof |
+|---|---|---|
+| Conjecture 3.2, pp.7–8 | The Slepian finite-horizon zero-set law and normally-started Brownian zero-set law are mutually absolutely continuous. No full-path-law or infinite horizon equivalence. | [0751](https://github.com/blakestone-x/math/tree/48d12513bb9b648d5a533e5cc2ef6534c2691fd5/Probability/Pitman-Tang-Slepian-Zero-Set-Global-Absolute-Continuity-0751) |
+| Question 1.2(1),(2), p.2 | Both answers negative: the first bridge-like path is mutually singular to ordinary Brownian bridge, by asymmetric terminal LIL. This does not conflict with the distinct embedding construction. | [0754](https://github.com/blakestone-x/math/tree/45cf5ac32a84929f2cfe13e3b74b8abf5f970b53/Probability/Pitman-Tang-First-Bridge-Like-Terminal-LIL-Singularity-0754) |
+| Explicit semimartingale question, p.2 | Affirmative, every fixed real target level, usually augmented own natural filtration on [0,1], quadratic variation u. | [0758](Pitman-Tang-First-Bridge-Like-Semimartingale-All-Levels-0758/README.md) |
+| Explicit Markov question, p.2 | Negative for every fixed real target level; stronger full path-space TV convergence to signed Bessel/Brownian terminal tangent. | [0802](Pitman-Tang-First-Bridge-Like-Non-Markov-Terminal-Tangent-TV-0802/README.md) |
