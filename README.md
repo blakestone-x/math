@@ -10,6 +10,14 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Tagged branching-walk clusters and real-order Rényi asymptotics](Probability/Fellin-Klotzer-Sava-Huss-Tagged-Cluster-Real-Order-Second-Order-Renyi-1503/README.md)
+
+All finite real Rényi orders above one across phases of the positive free-generator bounded-offspring model, plus all orders at or below one in the strict-small regime. Exact stationary tagged-cluster formulas; excluded Shannon and lower-order regimes not claimed here. Internally audited; priority provisional.
+
+## [Binary chain scheduling compresses to unary](Optimization/Bodlaender-Van-Der-Wegen-Binary-Chain-Scheduling-Unary-Compression-1458/README.md)
+
+Parameter-preserving polynomial binary-to-unary compression for exact and minimum chain delays on interchangeable machines, preserving chain count and thickness and extending the source’s XP classifications to binary instances. No maximum-delay or FPT claim here. Internally audited; priority provisional.
+
 ## [Off-critical branching walks: exact maximal multiplicity](Probability/Fellin-Klotzer-Sava-Huss-Off-Critical-Maximal-Multiplicity-Infinite-Renyi-1450/README.md)
 
 Infinite-order Rényi asymptotics in both strict off-critical regimes for arbitrary positive free generator probabilities and bounded offspring. Prior classical branching and occupancy results credited. Internally audited; priority provisional.

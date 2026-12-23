@@ -1,0 +1,5 @@
+# Prior-art scope
+
+Fellin–Klötzer–Sava-Huss arXiv:2612.37150v1 Section 6 p47 asks second-order comparison; Theorems1.1–1.2 first-order credited, and earlier Shannon first-order Brieussel–Kaiser–Klötzer–Sava-Huss arXiv:2607.20097v2 credited. Standard size-biased GW immigration spine is prior technique. Lalley–Zheng 2011 DOI10.1214/10-AOP551 critical lattice occupancy statistics and size-biased occupancy method are analogous but different; recent finite-horizon occupation factorial variance DOI10.3934/math.20261187 distinct. The new contribution is stationary-symbol tagged cluster law with an almost-sure empirical result and real-order second-order asymptotics in the positive-free-word model.
+
+Direct WRS full corpus intersections branching+random+walk+immigration+entropy zero; branching+cluster+multiplicity+entropy one unrelated; branching+word+immigration+multiplicity zero. Uyar and Trough complete targeted scan no source match; other portal scans partial timeout. Conventional exact queries no matching primary. Priority provisional, not exhaustive.

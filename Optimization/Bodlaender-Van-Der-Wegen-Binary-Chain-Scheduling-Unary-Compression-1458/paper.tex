@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Polynomial time compression for chain scheduling with binary delays}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bodlaender and van der Wegen (IPEC 2020) left XP membership open for most of their chain-scheduling variants with binary delays.
+We give a polynomial-time many-one reduction from binary to unary data for both exact and minimum delays, for every number of identical machines. It preserves the number of explicitly listed jobs, the number of chains, and the thickness of the release--deadline windows. The compressed numerical horizon is cubic in the number of jobs, independently of the magnitudes of the original integers. This gives XP membership in every binary case considered in their paper and transfers the previously known unary parameterized complexity classifications to the corresponding binary cases. The key is a polynomial bound on the slack of a suitable feasible schedule, followed by an order-preserving compression that is an isometry on the short intervals of possible normalized job times. Maximum delays are not considered.
+\end{abstract}
+
+\section{Model and source question}
+
+Bodlaender and van der Wegen \cite{BVW}, Section 2, consider disjoint chains of unit-length jobs on \(m\ge1\) identical machines, with every job listed explicitly. Chain \(C\) has \(h_C\ge1\) jobs, release date \(r_C\), deadline \(d_C\), and nonnegative integer inter-job delays \(\ell_{C,j}\) for \(1\le j<h_C\). All times are integral. Write \(t_{C,j}\) for the start of job \(j\); a job occupies the half-open unit interval \([t_{C,j},t_{C,j}+1)\).
+The release and deadline requirements are
+\[
+ t_{C,1}\ge r_C,\qquad t_{C,h_C}+1\le d_C.
+\]
+The exact-delay variant imposes
+\[
+ t_{C,j+1}=t_{C,j}+1+\ell_{C,j};
+\]
+the minimum-delay variant replaces equality by \(\ge\). Thus the capacity condition is that at most \(m\) jobs start at any integer time. This is equivalent to a machine assignment: each set of jobs with the same start may be assigned distinct machines, independently at each integer time. A chain is not required to remain assigned to one machine.
+
+Write \(N=\sum_C h_C\), \(c\) for the number of chains, and \(\tau\) for the thickness, namely the maximum number of chain windows \([r_C,d_C)\) containing a common instant. We use nonempty chains and the usual valid release--deadline data \(r_C\le d_C\); negative dates, if allowed, can simply be translated. The empty instance is trivially feasible. Empty windows of nonempty chains are infeasible and can also be treated directly; the construction below in fact preserves them.
+
+Theorem 5.2 of \cite{BVW} gives XP membership for the unary-delay variants parameterized by \(c\) or \(\tau\), for one, a fixed constant number, or a variable number of machines. Theorem 5.3 gives binary-delay XP membership for the special case of exact delays, one machine and parameter \(c\). The end of Section 6, printed page 23, asks about the complexity of the remaining binary cases (also announced in the abstract and Section 1.3).
+Lemma 5.1 already compresses the dates to a bound \(cN(D+1)\), where \(D\) is the largest delay, and bounds individual windows by \(N(D+1)\). This is adequate for unary delays, but can still be exponential in the input length for binary delays. It also uses local schedule adjustments in the minimum-delay case. Our aim is to eliminate the dependence on \(D\) altogether, including compressing the delays themselves, while retaining both parameters.
+
+\begin{theorem}\label{thm:main}
+For either exact or minimum delays, there is a polynomial-time reduction from any binary-encoded chain-scheduling instance with \(N\ge1\) jobs to an equivalent instance, of the same variant, in which every release date, deadline and delay is a nonnegative integer at most \(N^3+4N\).
+The chain structure, job count, chain count and thickness are unchanged. The number of machines is unchanged as well. In particular all time data in the output can be written in unary using polynomial space and time.
+\end{theorem}
+
+\section{Polynomially bounded slack}
+
+Define the earliest unconstrained times, or baselines, by
+\[
+ B_{C,1}=r_C,\qquad B_{C,j+1}=B_{C,j}+1+\ell_{C,j}.
+\]
+They disregard capacity but respect all lower bounds on delay. For any feasible schedule, define its slack by \(s_{C,j}=t_{C,j}-B_{C,j}\).
+In the exact variant the slacks of each chain are all equal and nonnegative; in the minimum variant they form a nonnegative nondecreasing sequence. Conversely these respective slack conditions are exactly the release and delay constraints, before imposing deadlines and capacity.
+
+\begin{lemma}\label{lem:normal}
+If an instance of either variant is feasible, it has a feasible schedule in which every slack belongs to
+\(\{0,1,\ldots,K\}\), where \(K=N^2\).
+\end{lemma}
+
+\begin{proof}
+Start from an arbitrary integral feasible schedule. Consider first exact delays. Visit the chains one at a time. If a chain \(C\) already has common slack at most \(K\), keep it unchanged. Otherwise hold all other jobs at their current times and replace the common slack of \(C\) by an integer \(s\in[0,K]\). Any such replacement respects releases, exact delays and deadlines, since it only moves the chain earlier and leaves its slack nonnegative. For each pair of jobs consisting of one job of \(C\) and one outside it, there is at most one forbidden integer value of \(s\) at which they start simultaneously. There are at most \(h_C(N-h_C)\le N^2\) such pairs, but \(K+1\) possible values of \(s\). Choose a value not forbidden by any pair. The shifted jobs do not share slots with each other, since their baseline times are strictly increasing, and now share no slots with outside jobs. Capacity therefore holds even on a single machine. Each replacement preserves feasibility of the entire schedule, and later steps change only the chain then being visited. At the end every chain has slack at most \(K\).
+
+For minimum delays, visit the chains one at a time and the jobs of each chain in their order. When processing a job, temporarily remove it and leave the times of all other jobs unchanged. Its new lower bound \(a\) is its release date if it is the first job, or the already processed predecessor's time plus one plus the required delay otherwise. Reschedule the job at the earliest integer time \(u\ge a\) with fewer than \(m\) other jobs currently starting there. The previous time of the job is admissible: the predecessor has either not changed or has moved earlier, and removal frees its previous slot. Consequently \(u\) is no later than the previous time, so the job's remaining successor and the deadline are not violated. Release, the predecessor constraint and capacity hold by construction.
+
+Every integer time from \(a\) up to, but excluding, \(u\) has at least one other job at it. Since there are only \(N-1\) other jobs, \(u-a\le N-1\). Thus the first slack is at most \(N-1\), and each processed successor increases the slack by at most \(N-1\). By induction the \(j\)-th slack is at most \(j(N-1)\le K\). Later moves of other chains preserve the full schedule and do not change this slack. After the entire process all slacks satisfy the bound.
+\end{proof}
+
+The lemma is an existence argument starting from a feasible schedule. No search for such a schedule is needed to compute our reduction.
+
+\section{Compressing the time axis}
+
+For each job \(j\) of chain \(C\), form the closed real interval
+\[
+ I_{C,j}=[B_{C,j},B_{C,j}+K].
+\]
+These are the full candidate windows from Lemma \ref{lem:normal}, not the release--deadline windows. Some may extend past a deadline; no trimming is necessary. Let \(U\) be the union of all \(N\) candidate windows. Form the sorted list \(x_0<\cdots<x_q\) of distinct endpoints of these windows, together with every release date and deadline. There are at most \(2N+2c\le4N\) distinct points. All are integers, even if negative dates are allowed.
+
+For \(i=0,\ldots,q-1\), set
+\[
+ L_i=
+ \begin{cases}
+ x_{i+1}-x_i,& [x_i,x_{i+1}]\subseteq U,\\
+ 1,&\text{otherwise}.
+ \end{cases}
+\]
+Every elementary open gap is wholly contained in \(U\) or disjoint from \(U\): every endpoint of a candidate window is among the \(x_i\). Thus the sum of lengths kept under the first case is exactly the length of \(U\). This length is at most \(NK=N^3\), including when the windows overlap. The compressed uncovered gaps contribute at most \(4N-1\) more.
+
+Put \(\phi(x_0)=0\), \(\phi(x_{i+1})=\phi(x_i)+L_i\) and interpolate linearly between these endpoints. All endpoint images are integers. The map is continuous and strictly increasing on \([x_0,x_q]\), with
+\[
+ 0\le \phi(x)\le N^3+4N,\qquad
+ \phi(B_{C,j}+s)=\phi(B_{C,j})+s\quad(0\le s\le K).
+ \label{eq:isometry}
+\]
+Indeed every elementary gap inside any candidate window has unit slope under \(\phi\); additional release and deadline endpoints merely subdivide such gaps, without changing their slopes. It follows that normalized integral start times have integral images. It is not necessary for every integer outside the candidate windows to have an integral image.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Keep the jobs, chains and machines, and set
+\[
+ \begin{split}
+ r'_C&=\phi(r_C),\\
+ d'_C&=\phi(d_C),\\
+ \ell'_{C,j}&=\phi(B_{C,j+1})-\phi(B_{C,j})-1.
+ \end{split}
+\]
+Each original consecutive pair of baselines has strictly increasing integer endpoint images; hence \(\ell'_{C,j}\ge0\). All of these integers are bounded by the compressed span. The new baselines \(B'_{C,j}\), obtained by the same recursion from the new dates and delays, equal \(\phi(B_{C,j})\) by induction on \(j\).
+
+A schedule of the original instance having only slack values in \([0,K]\) maps to the new schedule with
+\[
+ t'_{C,j}=B'_{C,j}+s_{C,j}=\phi(t_{C,j}).
+\]
+The exact or minimum delay constraints hold because the slacks are unchanged. The release condition is also unchanged. The deadline condition at integral starts is equivalent to \(t_{C,h_C}<d_C\); since the images are integral and \(\phi\) is strictly increasing, this is equivalent to \(t'_{C,h_C}<d'_C\), hence to \(t'_{C,h_C}+1\le d'_C\). There is no need to preserve the numerical length of intervals outside the candidate windows. Capacity holds because equality of times is preserved in both directions, and integral unit jobs occupying different slots do not overlap. Lemma \ref{lem:normal} supplies a schedule of this form whenever the original instance is feasible.
+
+Conversely, if the new instance is feasible, apply Lemma \ref{lem:normal} to it, which has the same \(N\) and hence the same \(K\). Choose a new schedule with all slacks \(s'_{C,j}\in[0,K]\). Define original times \(t_{C,j}=B_{C,j}+s'_{C,j}\). These are integral, lie in the original candidate windows, and satisfy \(\phi(t_{C,j})=t'_{C,j}\). Exactly the same equivalences of slack conditions, strict deadline inequalities and equality of job times prove original feasibility. In particular a candidate interval extending beyond its deadline causes no spurious solution in either direction.
+
+Finally, the map preserves the thickness. It maps every original half-open chain window \([r_C,d_C)\) onto \([r'_C,d'_C)\), since it is continuous and strictly increasing on the common enclosing interval. The number of windows containing a point is therefore preserved under this bijection of enclosing intervals, whose exterior points belong to no window. This also proves preservation when endpoints touch or coincide, with the half-open convention. Chain count and job count are unchanged.
+
+The baselines and all endpoints are obtained by integer additions of input data and \(K=N^2\); their binary bit lengths are polynomial in the input length. Sorting and deciding which elementary gaps are covered can be done in polynomial time by merging the \(N\) intervals. Cumulative compressed endpoint coordinates are computed by integer additions, without constructing the real interpolation explicitly. At most \(2c+(N-c)\le2N\) time parameters are output, each at most \(N^3+4N\); writing them in unary takes \(O(N^4)\) symbols. If a convention also requires the variable machine count in unary, replace \(m>N\) by \(N\) first, without affecting feasibility or either parameter, since there are only \(N\) jobs. When only time data are converted, \(m\) can be retained exactly. The construction is polynomial in the original input length, independent of the largest numerical lag.
+\end{proof}
+
+\section{Consequences for parameterized complexity}
+
+\begin{corollary}
+All binary-delay variants in \cite{BVW}, for exact and minimum delays, lie in XP for either the number of chains or the thickness, with one, a fixed constant number, or a variable number of machines.
+In fact the binary and unary variants are polynomially many-one equivalent via reductions preserving both parameters.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem \ref{thm:main} and then the unary algorithm from Theorem 5.2 of \cite{BVW}. A polynomial preprocessing and an unchanged parameter preserve XP membership. The reverse reduction merely encodes the unary numbers in binary. Both directions are also fixed-parameter reductions since they run in polynomial time and preserve the selected parameter.
+\end{proof}
+
+In particular, combining these reductions with the unary classifications in Table 1 of \cite{BVW} gives the following for binary delays. The hardness statements and the completeness results in this table are transferred from that paper, not new hardness reductions.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Machines & Parameter & Exact & Minimum\\
+\midrule
+One or fixed constant & thickness & \(W[t]\)-hard for all \(t\) & \(W[1]\)-hard\\
+& chains & \(W[1]\)-complete & \(W[1]\)-hard\\
+Variable & thickness & \(W[t]\)-hard for all \(t\) & \(W[2]\)-hard\\
+& chains & \(W[2]\)-complete & \(W[2]\)-hard\\
+\bottomrule
+\end{tabular}
+\end{center}
+All rows belong to XP. For the rows that were stated only as hardness results, no additional membership in an individual class of the \(W\)-hierarchy is claimed here. For exact delays and parameter \(c\) the completeness classifications follow in both directions from the prior unary ones. The result resolves the binary-versus-unary encoding question for these unit-job chain models, including the XP questions at the end of Section 6. It does not treat maximum delays, arbitrary processing times or a general precedence graph.
+
+\begin{thebibliography}{9}
+\bibitem{BVW}
+H. L. Bodlaender and M. van der Wegen,
+Parameterized Complexity of Scheduling Chains of Jobs with Delays.
+In \emph{15th International Symposium on Parameterized and Exact Computation (IPEC 2020)},
+LIPIcs 180, Article 4.
+\href{https://doi.org/10.4230/LIPIcs.IPEC.2020.4}{doi:10.4230/LIPIcs.IPEC.2020.4}.
+See also \href{https://arxiv.org/abs/2007.09023}{arXiv:2007.09023}, especially Sections 2, 5 and 6.
+\end{thebibliography}
+\end{document}
