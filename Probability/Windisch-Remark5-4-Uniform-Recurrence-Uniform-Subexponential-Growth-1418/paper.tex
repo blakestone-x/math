@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{Uniform recurrence forces uniformly subexponential\\ volume growth: a quantitative answer to Windisch's question}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Windisch (2010, Remark 5.4) asks whether a bounded-degree uniformly recurrent graph can fail a uniform subexponential volume-growth condition needed for his entropy theorem. We show this is impossible, in a stronger all-scale form. For a graph of maximum degree $D$ and worst-case $k$-step return tail $e_k$, the size of every sphere of radius $R$ is at most $D^{k-1}(1+D e_k)^R$. The proof selects a vertex of a breadth-first tree maximizing an exponentially penalized descendant count, which constructs a unit flow with geometrically summable energy. Uniform recurrence then yields uniform subexponential volume growth at all large radii and removes the growth hypothesis from Windisch's range-entropy theorem.
+\end{abstract}
+
+\section{Result}
+Let $G=(V,E)$ be an infinite connected simple undirected graph of maximum degree at most $D<\infty$, where $D\ge2$. All edges have unit conductance. Let $(X_n)$ be simple random walk and let $\Pp_x$ denote its law started at a vertex $x$. Write
+\[
+ T_x^+=\inf\{n\ge1:X_n=x\},\qquad
+ e_k=\sup_{x\in V}\Pp_x(T_x^+>k),\quad k\ge1.
+\]
+Let $S_R(o)=\{v\in V:d(o,v)=R\}$ and $B_R(o)=\{v:d(o,v)\le R\}$, where $d$ is ordinary graph distance. Denote the supremal sphere and ball sizes by $s_R=\sup_o |S_R(o)|$, $v_R=\sup_o|B_R(o)|$. We take $R$ to be a nonnegative integer.
+
+Windisch \cite{W} defines uniform recurrence by $e_k\to0$ in (1.5). His growth condition (1.6) asks, for every $\varepsilon>0$, for infinitely many integer radii $r$ with
+$\sup_o|S_{r+1}(o)|\le e^{\varepsilon r}$.
+Remark 5.4 asks whether a graph can satisfy the first condition without the second. We answer negatively under the standing bounded-degree hypothesis.
+
+\begin{theorem}\label{main}
+For every graph as above, every $R\ge0$, and every integer $k\ge1$,
+\begin{equation}
+ s_R\le D^{k-1}(1+D e_k)^R,\qquad
+ v_R\le (R+1) D^{k-1}(1+D e_k)^R .
+ \label{quant}
+\end{equation}
+In particular if $G$ is uniformly recurrent, then
+\[
+ \lim_{R\to\infty}R^{-1}\log v_R=0 .
+\]
+This implies Windisch's (1.6) with the stronger conclusion that the bound holds for all sufficiently large radii.
+\end{theorem}
+
+\begin{corollary}\label{ent}
+Let $G$ be an infinite connected bounded-degree uniformly recurrent graph. For the range $R_n=\{X_0,\ldots,X_n\}$ of simple random walk on $G$, let $H_o(R_n)$ denote its Shannon entropy under $\Pp_o$. Then
+\[
+ \lim_{n\to\infty}\sup_{o\in V}
+ \frac{H_o(R_n)}{\E_o|R_n|}=0 .
+\]
+Thus the extra growth hypothesis in Windisch's Theorem 1.2 is redundant.
+\end{corollary}
+
+The estimates in \eqref{quant} also hold uniformly over any family of such graphs with the same degree bound, taking each of the three suprema $(s_R,v_R,e_k)$ over all graphs in the family and all their vertices.
+
+\section{Proof}
+We recall the elementary electrical identity in the precise finite-ball form needed. Fix $x$ and $k\ge1$, and denote by $T_{S_k(x)}$ the first visit to the sphere $S_k(x)$. The sphere is nonempty, since $G$ is infinite and locally finite. In the finite subgraph induced by $B_k(x)$ wire the sphere into one sink, and write $C(x,k)$ for the effective conductance from $x$ to the sink. Then
+\begin{equation}
+ C(x,k)=\deg(x)\Pp_x(T_{S_k(x)}<T_x^+).
+ \label{electric}
+\end{equation}
+For completeness, let $h$ be the voltage equal to 1 at $x$, 0 on the sphere and harmonic elsewhere in the ball. From an interior vertex this voltage equals the probability of hitting $x$ before the sphere (the stopped walk hits one of the two almost surely, since the ball is finite and connected). The total current out of $x$ is $\sum_{y\sim x}(1-h(y))$, which is the degree times the stated escape probability, by conditioning on the first neighbor.
+
+Moreover, any unit flow $i$ from $x$ to the sphere using edges of the finite ball satisfies
+\begin{equation}
+ C(x,k)\ge\frac{1}{\mathcal E(i)},\qquad
+ \mathcal E(i)=\sum_{\{v,w\}}i(v,w)^2 .
+ \label{flow}
+\end{equation}
+The orientation in this sum can be arbitrary, as each unoriented edge is counted once. Indeed summation by parts gives $\sum_{\{v,w\}}i(v,w)(h(v)-h(w))=1$ using flow conservation and the boundary values of $h$. Also $\sum_{\{v,w\}}(h(v)-h(w))^2=C(x,k)$ by summation by parts for the voltage. Cauchy--Schwarz gives \eqref{flow}. These are the usual electrical identities (equivalently Thomson's principle; see \cite{LP}).
+
+Fix $o$ and $R\ge1$. Construct a breadth-first tree of $B_R(o)$, assigning each vertex in a nonzero distance layer a parent in the preceding layer. Retain only the paths from $o$ to $S_R(o)$ in this tree. The resulting rooted finite tree has leaves exactly at depth $R$, one per vertex of the sphere. For every tree vertex $v$ define
+\[
+ \ell(v)=d(o,v),\qquad N_v=\#\{\text{descendant leaves of }v\}.
+\]
+If a tree vertex $w$ is a descendant of $v$ at tree distance $j$, then $\ell(w)-\ell(v)=j$. In the original graph, the tree path is of length $j$ and the triangle inequality gives
+$d(v,w)\ge d(o,w)-d(o,v)=j$, so $d(v,w)=j$ exactly.
+
+Let $\alpha>\ln(1+D e_k)$ and choose a tree vertex $v$ maximizing the positive score
+\[
+ F(v)=N_v e^{-\alpha(R-\ell(v))}.
+\]
+For every descendant $w$ at distance $j$ below $v$, maximality implies
+\begin{equation}
+ N_w e^{-\alpha(R-\ell(v)-j)}
+ \le N_v e^{-\alpha(R-\ell(v))},
+ \qquad\text{hence}\qquad
+ \frac{N_w}{N_v}\le e^{-\alpha j}.
+ \label{fraction}
+\end{equation}
+We show that the height remaining below $v$ must be strictly less than $k$. Suppose otherwise. Send a unit of current downward from $v$, dividing it uniformly among its $N_v$ descendant leaves; truncate the flow at tree distance $k$ from $v$. Thus the current on the edge entering a descendant $w$ at depth $j=1,\ldots,k$ below $v$ equals $N_w/N_v$. At each such level the sum of these currents is exactly 1, since each leaf has a unique ancestor at that level. By \eqref{fraction} the sum of their squares is at most $e^{-\alpha j}$. The endpoints at depth $k$ belong to $S_k(v)$ in the original graph by the BFS distance identity; all previous vertices are inside the ball. Extend the truncated flow to all edges of the ball by zero. The resulting unit flow from $v$ to $S_k(v)$ has energy
+\[
+ \mathcal E(i)\le\sum_{j=1}^k e^{-\alpha j}
+       <\frac{1}{e^\alpha-1}.
+\]
+By \eqref{flow} and \eqref{electric},
+\[
+ \Pp_v(T_{S_k(v)}<T_v^+)
+ =\frac{C(v,k)}{\deg(v)}
+ >\frac{e^\alpha-1}{D}>e_k .
+\]
+Yet on the event of reaching $S_k(v)$ before returning to $v$, the walk has not returned to $v$ in its first $k$ steps, since reaching this sphere requires at least $k$ steps. This contradicts the definition of $e_k$.
+
+Thus $R-\ell(v)\le k-1$. Every vertex has at most $D$ children, so $N_v\le D^{R-\ell(v)}$ and
+$F(v)\le D^{k-1}$. Since the root was one of the competitors in the maximization,
+\[
+ |S_R(o)|e^{-\alpha R}=F(o)\le F(v)\le D^{k-1}.
+\]
+Let $\alpha\downarrow\ln(1+D e_k)$. Taking the supremum over $o$ gives the first bound in \eqref{quant}; for $R=0$ it also holds since $|S_0(o)|=1$. Summing over radii $0,\ldots,R$ gives the second bound.
+
+Under uniform recurrence, for each fixed $k$,
+\[
+ 0\le\liminf_{R\to\infty}R^{-1}\log v_R
+ \le\limsup_{R\to\infty}R^{-1}\log v_R
+ \le\log(1+D e_k).
+\]
+Sending $k\to\infty$ proves the all-scale subexponential assertion. In particular, for any $\delta>0$ and all sufficiently large $r$, $v_{r+1}\le e^{(\delta/2)(r+1)}\le e^{\delta r}$. Therefore Windisch's (1.6) follows from uniform recurrence. Applying his Theorem 1.2 directly yields Corollary~\ref{ent}.
+
+\section{Scope}
+The same reasoning with global suprema over graphs establishes the stated family version, since at every step the degree bound and the return-tail bound apply to the chosen graph and vertex. In particular, this is a uniform quantitative implication, not just an assertion about the growth at one root.
+
+There is no converse asserted: many transient graphs have subexponential volume growth. Ordinary recurrence alone also does not suffice, since the argument needs a uniform bound on the return tail at the maximizing vertex, which may move with the radius. The argument answers exactly the uniform-recurrence question left in Windisch's Remark 5.4, and the entropy conclusion is the consequence of his established theorem, not a new entropy-encoding argument.
+
+\begin{thebibliography}{9}
+\bibitem{W} D. Windisch, Entropy of random walk range on uniformly transient and on uniformly recurrent graphs, \emph{Electronic Journal of Probability} 15 (2010), 1143--1160, DOI 10.1214/EJP.v15-787, arXiv:1001.0355v2. See (1.5), (1.6), Theorem 1.2 and Remark 5.4 (p.\ 1159).
+\bibitem{LP} R. Lyons and Y. Peres, \emph{Probability on Trees and Networks}, Cambridge University Press, 2016.
+\end{thebibliography}
+\end{document}

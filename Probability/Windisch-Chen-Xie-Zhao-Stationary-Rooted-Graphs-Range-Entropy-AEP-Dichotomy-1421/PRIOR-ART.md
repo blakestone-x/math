@@ -1,0 +1,9 @@
+# Prior-work assessment
+
+Primary background: D. Windisch, [Entropy of random walk range on uniformly transient and on uniformly recurrent graphs](https://arxiv.org/abs/1001.0355), EJP 15 (2010), 1143--1160, DOI10.1214/EJP.v15-787. Remark 5.5 (printed p.1159) asks for a Shannon-type limit for range surprisal. His Theorem 1.3 and related results already give the transitive recurrence/transience entropy dichotomy.
+
+**Exact prior group result and method**: X.-X. Chen, J.-S. Xie, M.-Z. Zhao, [Average Entropy of the Ranges for Simple Random Walks on Discrete Groups](https://arxiv.org/abs/1612.00917), arXiv:1612.00917v2, Theorem 2.1, Eqs. (2.2)--(2.3), proves both mean and a.s. range/endpoint-marked entropy limits on countable groups with finite step entropy. Their proof Eq. (3.1) uses the same endpoint-marked subadditivity mechanism. This is explicitly credited; no new claim for groups or the Kingman proof idea. Their Theorem 2.3 identifies the group vanishing-rate cases.
+
+The work also credits Benjamini–Curien's stationary rooted graph framework and BKYY's boundary estimate. The distinct scope is the quenched AEP on stationary ergodic bounded-degree rooted graph laws, including general transitive graphs, and the stationary reversible recurrence/transience positivity criterion without uniform escape or recurrence assumptions.
+
+Independent direct WRS author/source searches across 12,382 indexed versions, Danny/Luminary/Evidence Press queries, and targeted conventional searches found no exact theorem for this broader scope. Group overlap is fully credited. Priority remains provisional; unindexed/unpublished prior work may overlap.

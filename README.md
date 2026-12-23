@@ -10,6 +10,18 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Uniformly recurrent graphs have subexponential volume growth](Probability/Windisch-Remark5-4-Uniform-Recurrence-Uniform-Subexponential-Growth-1418/README.md)
+
+Answers Windisch’s 2010 Remark 5.4 in full, with an all-radius uniform quantitative bound; the source’s separate volume-growth assumption is redundant. Internally audited; priority provisional.
+
+## [Range entropy of stationary rooted graphs: asymptotic equipartition and recurrence](Probability/Windisch-Chen-Xie-Zhao-Stationary-Rooted-Graphs-Range-Entropy-AEP-Dichotomy-1421/README.md)
+
+Quenched almost-sure and mean entropy-rate law on bounded-degree stationary ergodic rooted graphs, with a transient/recurrent dichotomy under reversibility. Chen–Xie–Zhao’s prior exact group AEP is credited. Internally audited; priority provisional.
+
+## [Arbitrary copula rank likelihoods and testing exponent](Probability/Sei-Matsumoto-Rank-Divergence-Arbitrary-Copulas-Strong-Stein-1418/README.md)
+
+Extends Sei–Matsumoto’s regular bounded-density rank-divergence theorem to arbitrary copulas in all dimensions, with almost-sure likelihood, extended divergence and a strong Stein converse. Prior regular and planar results credited. Internally audited; priority provisional.
+
 ## [Nonlinear scheduling is NP-hard for every fixed rational concave exponent](Optimization/Bansal-Durr-Nonlinear-Scheduling-All-Fixed-Rational-Concave-Powers-NPHardness-1415/README.md)
 
 For each fixed rational 0<beta<1, single-machine weighted completion-power scheduling with all jobs initially available has NP-hard optimal-permutation computation and threshold decision, using positive integer durations/weights. No strong-hardness, NP-membership or convex-power claim. Companion to the separately resolved local–global conjecture. Internally audited; priority provisional.

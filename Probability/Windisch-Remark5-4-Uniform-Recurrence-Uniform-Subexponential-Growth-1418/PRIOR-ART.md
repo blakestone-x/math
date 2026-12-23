@@ -1,0 +1,7 @@
+# Prior-work assessment
+
+Primary source: D. Windisch, [Entropy of random walk range on uniformly transient and on uniformly recurrent graphs](https://arxiv.org/abs/1001.0355), EJP 15 (2010), 1143--1160, [DOI 10.1214/EJP.v15-787](https://doi.org/10.1214/EJP.v15-787). In Remark 5.4 (published p. 1159; arXiv source p. 16) he asks whether a graph satisfying uniform recurrence (1.5) may not satisfy the uniform subexponential growth condition (1.6), used by Theorem 1.2. This manuscript proves the stronger all-radius implication with a quantitative bound, and applies Windisch's existing theorem for the entropy conclusion.
+
+Classical effective resistance, escape-probability and Thomson flow principles are credited and the finite-ball inequalities used are proved directly.
+
+Independent conventional searches and direct WRS corpus author/source/keyword checks across 12,382 versions, Danny/Luminary/Evidence Press searches found no exact prior theorem; WRS P008650 concerns a distinct endpoint entropy heat-kernel estimate. This does not guarantee priority or exclude unindexed/unpublished work. The separate Windisch Remark 5.5 group entropy limit has prior exact Chen–Xie–Zhao (arXiv:1612.00917v2) and is not claimed here.
