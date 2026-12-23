@@ -515,3 +515,10 @@ Additional audited results will be added in subsequent batches.
 
 - [DP-color-function pathology transfer to arbitrary girth and degeneracy two](../../Graph-Coloring/DP-Color-Functions-Sparse-High-Girth-Pathology-0136/README.md).
 - [Exact lattice-covering difference-polytope extrema](../../Convex-Geometry/Lattice-Covering-Difference-Polytope-0137/README.md): explicitly credited corollary/application of Xue, not a new covering criterion.
+
+- [Explicit orthant SOS certificate for the hypercube inequality](../../Convex-Geometry/Hypercube-Inequality-Explicit-Orthant-SOS-0141/README.md), precisely the source-requested proof form; positivity itself was prior.
+- [Triangular lattice finite obstruction divergence](../../Discrete-Geometry/Triangular-Lattice-Finite-Obstruction-Divergence-KPS-0143/README.md) at all four specified thresholds, KPS Q10.3 alternative.
+- [Riis Lean certificate kernels](../../Combinatorial-Games/Riis-Lean-Certificate-Kernels-0144/README.md) with exact scopes and compiler replay status.
+
+- [Ferroni–Schröter Problem 3.5 negative](../../Matroid-Theory/Ferroni-Schroeter-No-Bounded-Face-Prefix-0145/README.md), even connected simple graphic with common rank and size.
+- [Subcubic](../../Graph-Coloring/DP-Color-Functions-Subcubic-Arbitrary-Girth-0141/README.md) and [regular](../../Graph-Coloring/DP-Color-Functions-Regular-Arbitrary-Girth-0143/README.md) DP-color-function pathology transfer.
