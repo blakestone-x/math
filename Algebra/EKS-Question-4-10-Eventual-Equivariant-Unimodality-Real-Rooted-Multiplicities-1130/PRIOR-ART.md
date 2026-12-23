@@ -1,0 +1,3 @@
+# Targeted prior-art gate
+
+The source is Elia–Kim–Supina Question 4.10, DOI 10.1007/s00026-023-00673-z. Classical Brenti–Welker / Beck–Stapledon non-equivariant Eulerian dilation asymptotics and the related equivariant restricted results are credited in the manuscript. Separate targeted comparison included D'Alì–Higashitani, Gao–Li–Xie, Higashitani FPSAC 2025 equivariant gamma-nonnegativity for restricted order polytopes, and arXiv:2601.17314's matroid inverse Z-polynomial result (not an Ehrhart theorem). No matching general eventual equivariant dilation theorem was identified. The direct archive was previously inaccessible, so novelty remains provisional. See both audits and the full bibliography.
