@@ -46,6 +46,8 @@ The selected manuscripts passed independent *internal* AI-assisted mathematical 
 
 ## Research manuscripts for review
 
+[Conditioned random trees: six-question reader’s guide](papers/BOJ-Six-Questions-Reader-Guide/README.md) — a four-page synthesis with precise statements, pinned proofs, and corrected prior credit.
+
 [Read the integrated papers](papers/README.md): two matroid rank-volume conjectures, the exact all-even DP color count with Lean-verified maximizer rigidity, and the mixed-cycle inequality, the integrated Riis Q1/Q2 and rational-decision theorem with a pinned 200-file supplement, the two Ferroni–Schröter face enumeration answers and the integrated HJY restricted gap spectra. Independent audit receipts and source links accompany each paper. No external peer review or submission is implied.
 
 ## [Mertens stable-roommates research program](Probability/Mertens-Stable-Roommates-Research/README.md)
@@ -76,7 +78,7 @@ Original conjectures, exact scope, all proof PDFs, independent internal audits, 
 - **[Janson condensation under uniform increment bounds](Probability/Janson-Uniform-Increment-Allocation-Paths-0417/README.md)**: Broader allocation paths with uniform positive lower drift and finite upper slope; arbitrary irregular o(n) deviations remain open.
 
 - **[Sun exact coset-trade global minimum](Discrete-Mathematics/Sun-Global-Exact-Coset-Trade-Minimum-0430/README.md)**: no group of order <288 admits the exact ordinary size-six plus one each size 3,2,1 partition. Blake's Lean-certified 49-coset witness attains equality. This is global for the exact block pattern, not unrestricted Sun counterexample minimality.
-- **[Riis Lean: full two-one all-length exclusion](Combinatorial-Games/Riis-Lean-Two-One-All-Lengths-0423/README.md)**: actual theorem at p=1/16 compiled with only standard axioms for every equal word length, under exactly two ones in each word. Complements [three-one formalization](Combinatorial-Games/Riis-Lean-Three-One-All-Lengths-0340/README.md); full Q2 higher-count formal coverage remains incomplete.
+- **[Riis Lean: full two-one all-length exclusion](Combinatorial-Games/Riis-Lean-Two-One-All-Lengths-0423/README.md)**: actual theorem at p=1/16 for every equal word length, under exactly two ones in each word. **[Public clean-checkout Lean verification PASS](Verification/Riis-Two-One/README.md)**: all 92 locked sources compiled with only standard axioms. Complements [three-one formalization](Combinatorial-Games/Riis-Lean-Three-One-All-Lengths-0340/README.md); full Q2 higher-count formal coverage remains incomplete.
 
 - **[Janson complete-condensation subsequence for every noncritical tree weight sequence](Probability/Janson-Universal-Complete-Condensation-Subsequence-0414/README.md)**: solves exact simply generated tree regimes of 19.40–19.41, normalized largest degree converges to 1−ν and second largest to zero along some admissible subsequence; not arbitrary preassigned allocation totals.
 

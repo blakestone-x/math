@@ -1,0 +1,157 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.65in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,hyperref}
+\definecolor{ink}{HTML}{173D58}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\Ee}{\mathbb{E}}
+\newcommand{\prooflinks}[1]{\par\smallskip{\small\textcolor{ink}{#1}}\par}
+\title{\textcolor{ink}{Conditioned random trees: six questions on the role of offspring moments}\\[5pt]
+\large A reader's guide to four exact proof packets}
+\author{Blake Stone research program\\AI-assisted mathematical research}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We collect six selected answers to questions in Berzunza Ojeda and Janson's 2022 paper on simply generated trees and their distance profiles. They concern forests with rapidly growing weights, trees with a different offspring distribution at the root, and higher moments of the number of vertex pairs at a specified distance, as well as the uniform pair-distance profile limit in the stable domain. The results clarify which moment hypotheses are essential and which can be removed. This guide states the exact conclusions and explains their proof mechanisms; complete proofs and separate internal audit records are linked at immutable repository snapshots. It adds no theorem beyond those existing proof packets. The stable-domain result concerns only the principal rooted functional limit in Problem 16.4. The width answers (9.3 and 9.4) are independent rediscoveries of Zixuan He's earlier 3 December 2026 result, which takes priority.
+\end{abstract}
+
+\section*{At a glance}
+\begin{center}
+\small
+\begin{tabular}{@{}p{.12\linewidth}p{.16\linewidth}p{.63\linewidth}@{}}
+\toprule
+\textbf{Question} & \textbf{Answer} & \textbf{Exact result}\\
+\midrule
+3.4 & Yes, stronger & In a fixed-component zero-radius weighted forest, all but one component are isolated vertices with probability tending to one.\\
+4.4 & No & A finite-mean special root can have conditioned degree escaping to infinity when the critical ordinary law has infinite variance, even if the ordinary law has finite $3/2$ moment and the root has all polynomial moments.\\
+9.3 & Yes (prior He) & The rescaled width has all positive moments converging to the Brownian-excursion limit.\\
+9.4 & No (prior He) & Finite special-root mean suffices if the ordinary law is critical with positive finite variance. Without finite root mean there are counterexamples.\\
+14.4 & Yes & Finite ordinary offspring variance alone suffices for every positive integer distance and every real moment order $r\ge1$.\\
+16.4 & Main rooted limit & Stable-domain pair-distance profiles converge in the uniform topology, jointly with height; the limit is a continuous compactly supported random density. Not every part of 16.4 is settled.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The questions are numbered as in the published paper \cite{BOJ}.\par
+\textbf{Verification status.} These four analytical proof packets passed independent internal mathematical audits. They are not externally peer-reviewed or Lean-certified. The linked source posed the six questions. The later prior-art check identified an exact earlier theorem and method for 9.3 and 9.4 by Zixuan He \cite{He}; we make no originality claim for these two answers. For the other three answers and the principal rooted part of 16.4, targeted checks found no earlier matching result, and priority remains provisional. This guide deliberately makes no new claim about Problems 15.12 or 15.18, or an original mixed-moment solution of Problem 1.6; we do not count them as new solutions.
+
+\section{When a forest has one genuinely large component}
+\textbf{Problem 3.4 and the corresponding extension of Lemma 7.3.}
+A simply generated forest of $m$ ordered rooted trees assigns weight $\prod_v w_{\deg^+(v)}$ to each forest and conditions on the total size $n$. Here $w_k\ge0$, $w_0>0$, some $w_k>0$ for $k\ge2$, and the generating series $\sum_k w_k z^k$ has radius of convergence zero. The source asks if, for fixed $m$, all but the largest components have tight sizes in this exceptional case.
+
+\textbf{Result.} For every fixed $m\ge1$, as $n\to\infty$ through admissible sizes, exactly $m-1$ components are singletons with probability tending to one. The forest law is asymptotically equivalent in total variation to an ordinary simply generated tree of size $n-m+1$ placed at a uniformly chosen component position, with isolated vertices everywhere else.
+
+\textbf{Why the proof works.} Let $A(n,s)$ be the sum of products of weights over sequences of $n$ nonnegative integers summing to $s$. The classical cycle lemma counts the ordered forests exactly:
+\[
+ F(n,m)=\frac{m}{n}A(n,n-m).
+\]
+For $m\ge2$, if $C$ counts singleton components, removal of a designated singleton and symmetry give
+\[
+ \Ee C=(m-1)\frac{n}{n-1}
+ \frac{w_0 A(n-1,n-m)}{A(n,n-m)}
+ =(m-1)\frac{n}{n-1}\Pp(Y_1=0),
+\]
+where $Y_1$ is a specified box occupation in the corresponding weighted allocation. Janson's zero-radius allocation limit gives $Y_1\Rightarrow0$. Since $C\le m-1$ for $n>m$, $\Pp(C<m-1)\le m-1-\Ee C\to0$. The case $m=1$ is immediate. Given the singleton event, the remaining component has exactly the claimed tree law.
+
+\textbf{Prior inputs and boundary.} Janson's weighted allocation theorem \cite{Janson}, the classical cycle lemma and the forest partition identity are credited. The number of components is fixed; the proof does not claim the same assertion for $m=m(n)\to\infty$, or any particular structure of the single large component.
+
+\prooflinks{\href{https://github.com/blakestone-x/math/blob/1817823b56bd42497177ac9ed54823ca37b3e98b/Probability/Berzunza-Ojeda-Janson-Forest-Modified-Root-0420/Forest-Modified-Root-Problems.pdf}{Proof PDF} \enspace\textbar\enspace \href{https://github.com/blakestone-x/math/blob/1817823b56bd42497177ac9ed54823ca37b3e98b/Probability/Berzunza-Ojeda-Janson-Forest-Modified-Root-0420/Forest-Modified-Root-Problems.tex}{LaTeX} \enspace\textbar\enspace \href{https://github.com/blakestone-x/math/blob/1817823b56bd42497177ac9ed54823ca37b3e98b/Probability/Berzunza-Ojeda-Janson-Forest-Modified-Root-0420/AUDIT.md}{Internal mathematical audit}}
+
+\section{When changing only the root changes the asymptotic law}
+\textbf{Problem 4.4.} A modified Galton--Watson tree has one offspring distribution $q$ at the root and an ordinary distribution $p$ at every other vertex. It is conditioned to have $n$ vertices. The source asks whether critical finite variance of $p$ can be dropped in its root-degree and largest-branch results, assuming the root has finite mean.
+
+\textbf{Result.} There exist critical $p$ with $\Ee_p X^{3/2}<\infty$ but $\Ee_p X^2=\infty$, and special-root $q$ with $\Ee_q D^s<\infty$ for every $s>0$, for which the modified conditioned root degree goes to infinity in probability along a subsequence of sizes. The proposed fixed size-biased root law and largest-branch tightness extension fail.
+
+\textbf{Why the proof works.} Use a sparse (lacunary) ordinary law with large supported degrees $m_j$ and rarer rescue degrees $z_j$. The conditioning event $\sum_{i=1}^{n_j}X_i=n_j-1$ overwhelmingly contains a rescue atom: without it, the old finite support cannot correct a half-spacing discrepancy except with exponentially small probability. With it, multinomial counts near the lower law's mean give a much larger contribution. The root identity for the ordinary conditioned law $P_n$ is
+\[
+ P_n(D=d)=\frac{d}{n-1}\Ee[N_d\mid S_n=n-1],
+\]
+where $N_d$ counts degree-$d$ occurrences in the ordinary iid sample and $S_n$ is its sum. Choosing $q_{z_j}$ to exceed $p_{z_j}$ by an appropriate large likelihood ratio makes the denominator diverge in the exact reweighting
+\[
+ Q_n(E)=
+ \frac{\Ee_{P_n}[{\bf1}_E q_D/p_D]}{\Ee_{P_n}[q_D/p_D]}.
+\]
+Bounded degrees have bounded likelihood ratios, so their conditioned probability tends to zero. A root of degree $D$ forces a gap of at least $D$ between total size and largest branch. The complete proof controls all the stated moments explicitly.
+
+\textbf{Prior inputs and boundary.} The source's stable-domain positive result of Kortchemski and Marzouk, its existing observations about infinite special-root mean, and the classical cycle/Dwass formulas are not displaced. The full proof reproduces a previously audited companion lacunary ordinary-law construction. This is a counterexample to the unrestricted extension, not a claim that every infinite-variance law fails.
+
+\prooflinks{\href{https://github.com/blakestone-x/math/blob/1817823b56bd42497177ac9ed54823ca37b3e98b/Probability/Berzunza-Ojeda-Janson-Forest-Modified-Root-0420/Forest-Modified-Root-Problems.pdf}{Proof PDF} \enspace\textbar\enspace \href{https://github.com/blakestone-x/math/blob/1817823b56bd42497177ac9ed54823ca37b3e98b/Probability/Berzunza-Ojeda-Janson-Forest-Modified-Root-0420/Forest-Modified-Root-Problems.tex}{LaTeX} \enspace\textbar\enspace \href{https://github.com/blakestone-x/math/blob/1817823b56bd42497177ac9ed54823ca37b3e98b/Probability/Berzunza-Ojeda-Janson-Forest-Modified-Root-0420/AUDIT.md}{Internal mathematical audit}}
+
+\section{Width: finite special-root mean is sufficient}
+\textbf{Problems 9.3 and 9.4 (prior He; independent rediscovery).} The width $W(T)$ is the largest number of vertices in one generation. The source proves partial width moment convergence for finite-variance ordinary and special-root laws, and asks whether all positive moments converge and whether root variance is necessary.
+
+\textbf{Result.} Suppose $\Ee_p X=1$, $0<\sigma^2=\mathrm{Var}_pX<\infty$, and $0<\Ee_q D<\infty$. For constants $C,c>0$ depending only on the laws, every admissible $n$ and $x\ge0$ satisfy
+\[
+ \Pp\!\left(W(\mathcal T_n^{p,q})\ge x\sqrt n\right)\le C e^{-cx^2}.
+\]
+Every positive real moment of the normalized width converges:
+\[
+ \Ee\left(W(\mathcal T_n^{p,q})/\sqrt n\right)^r
+ \longrightarrow \Ee(\sigma W_{\rm e})^r,\qquad r>0,
+\]
+where $W_{\rm e}=\frac12\sup_{u\ge0}L_e(u)$ in the source's standard Brownian-excursion normalization. Small positive square-exponential moments are uniformly bounded. If finite mean of the special root is dropped, even the ordinary critical binary offspring distribution permits a special root law for which the normalized width diverges along a subsequence.
+
+\textbf{Why the proof works.} For ordinary increments $X=\xi-1\ge-1$ of mean zero and finite variance, one-sided martingale and dyadic interval bounds control negative sums. For the circular interval event $E_y$ (some interval sums to at most $-y$), split the sample into two independent halves: at least one half contains a large negative ordinary interval. Conditional on its increments, the other half has endpoint probability at most $C/\sqrt N$ by the lattice local limit theorem. Thus uniformly in $a$,
+\[
+ \Pp(E_y,S_N=a)\le C N^{-1/2}e^{-cy^2/N}.
+\]
+The cycle lemma weights valid forest rotations by $m/N$ when the root has degree $m$ and forest size $N=n-1$. The breadth-first queue reaching width $y$ implies a remaining suffix sums to at most $-y$, so $E_y$ occurs. Summing the unnormalized estimate against $m q_m$ requires only a first moment. A separate $cN^{-3/2}$ lower bound for the conditioning denominator, with arithmetic residue classes handled, gives the tail.
+
+\textbf{Prior inputs and boundary.} The ordinary width tail theorem of Addario-Berry, Devroye and Janson \cite{ABDJ}, the source's width weak limit under finite mean, its fixed-forest collapse and the cycle lemma are credited. The earlier Theorem 1 of He \cite{He}, dated 3 December 2026, proves the same finite-root-mean width and all-moments theorem, with the same forest-queue mechanism, and provides an infinite-mean counterexample. Our proof is an independent reconstruction; no new solution or priority is claimed. See the \href{https://github.com/blakestone-x/math/blob/944734e4661fa49f1c8f982e20d25d9d7dcf9aec/Probability/Berzunza-Ojeda-Janson-Modified-Root-Width-0421/ERRATUM.md}{published priority correction}. No infinite-variance ordinary-law assertion is made.
+
+\prooflinks{\href{https://github.com/blakestone-x/math/blob/1817823b56bd42497177ac9ed54823ca37b3e98b/Probability/Berzunza-Ojeda-Janson-Modified-Root-Width-0421/Modified-Root-Width-SubGaussian.pdf}{Proof PDF} \enspace\textbar\enspace \href{https://github.com/blakestone-x/math/blob/1817823b56bd42497177ac9ed54823ca37b3e98b/Probability/Berzunza-Ojeda-Janson-Modified-Root-Width-0421/Modified-Root-Width-SubGaussian.tex}{LaTeX} \enspace\textbar\enspace \href{https://github.com/blakestone-x/math/blob/1817823b56bd42497177ac9ed54823ca37b3e98b/Probability/Berzunza-Ojeda-Janson-Modified-Root-Width-0421/AUDIT.md}{Internal mathematical audit}}
+
+\section{Distances: the higher offspring moment is unnecessary}
+\textbf{Problem 14.4.} Let $\Lambda_n(i)$ count ordered pairs of vertices at distance exactly $i$ in an ordinary size-conditioned critical Galton--Watson tree. The source establishes a bound of order $i^rn^r$ if the offspring law has a finite $(r+1)$-st moment and asks whether this additional assumption is necessary.
+
+\textbf{Result.} Under only criticality and positive finite ordinary offspring variance, for each real $r\ge1$ some constants $C_r,c_r>0$ satisfy
+\[
+ \boxed{\Ee\Lambda_n(i)^r\le C_r i^rn^r e^{-c_r i^2/n}}
+\]
+for all positive integer distances $i$ and admissible sizes $n$. The source's large-distance estimate (Theorem 14.1(i)) already gives the global tail under finite variance; the removed obstacle is the local moment bound.
+
+\textbf{Why the proof works.} For integer $r$, expand the moment as ordered tuples of $r$ length-$i$ paths. Contract each connected component of the union to a marked vertex. An endpoint-specific finite-variance local bound produces Gaussian damping in the total external offspring counts, controlling otherwise unavailable branching factorial moments. If the union has $c$ connected components and $M=\sum_v(d_v-2)_+$ for rooted skeleton child counts $d_v$, its expected embedded count is at most $C_r n^{c+M/2}$.
+
+Suppress unlabelled degree-two chains. The reduced forest has $E$ positive integer length variables; if the prescribed path-length equations have rank $J$, there are at most $i^{E-J}$ choices. Rooted leaf/branch counts and exclusive edge columns at singly labelled leaves give
+\[
+ 2c+M\le2r,\qquad 2c+M+E-J\le3r.
+\]
+Consequently $C_r n^{c+M/2}i^{E-J}\le C_r n^r i^r$ for $i\le\sqrt n$. The source's global moment bound finishes the large-distance range. Lyapunov's inequality passes from integer to arbitrary real $r\ge1$.
+
+\textbf{Prior inputs and boundary.} The first-moment local bound, source's larger-distance theorem, and classical local-limit and cycle-lemma estimates are credited. The new proof concerns all-pairs distance counts, not the level count at a single root. No additional finite-$n$ increment or continuum derivative conclusion is asserted.
+
+\prooflinks{\href{https://github.com/blakestone-x/math/blob/1817823b56bd42497177ac9ed54823ca37b3e98b/Probability/Berzunza-Ojeda-Janson-Distance-Profile-Moments-0422/Finite-Variance-Distance-Profile-Moments.pdf}{Proof PDF} \enspace\textbar\enspace \href{https://github.com/blakestone-x/math/blob/1817823b56bd42497177ac9ed54823ca37b3e98b/Probability/Berzunza-Ojeda-Janson-Distance-Profile-Moments-0422/Finite-Variance-Distance-Profile-Moments.tex}{LaTeX} \enspace\textbar\enspace \href{https://github.com/blakestone-x/math/blob/1817823b56bd42497177ac9ed54823ca37b3e98b/Probability/Berzunza-Ojeda-Janson-Distance-Profile-Moments-0422/AUDIT.md}{Internal mathematical audit}}
+
+\section{Heavy-tailed trees: a continuous pair-distance profile still emerges}
+\textbf{Problem 16.4 (principal rooted functional-limit extension).}
+The source asks for stable-domain analogues of its finite-variance results. The result here concerns the all-pairs profile of a conditioned rooted tree, not the level profile about any single root.
+
+\textbf{Result.} Let $p$ be a nondegenerate critical offspring law. Assume the sum of $n$ centered iid offspring counts divided by $a_n$ converges to the spectrally positive stable law of index $1<\alpha\le2$, normalized by $\mathbb E e^{-\lambda X_1}=e^{\lambda^\alpha}$. The case $\alpha=2$ includes infinite-variance normal attraction. Write $h_n=a_n/n$, $H_n$ for the lexicographic height process, and $\Lambda_n(k)$ for the number of ordered vertex pairs at distance $k$. Interpolate both profiles linearly, including equal pairs at distance zero. Along every admissible size,
+\[
+ \left(h_nH_n(n\,\cdot),\ 
+ \frac{\Lambda_n(\,\cdot/h_n)}{na_n}\right)
+ \Rightarrow (H,\Lambda_\alpha)
+ \quad\text{in } C([0,1])\times C_0([0,\infty)).
+\]
+The limit $H$ codes the normalized stable L\'evy tree, and $\Lambda_\alpha$ is almost surely a continuous compactly supported density of the distance between two mass-sampled points, \emph{conditional on that random tree}. It vanishes at zero. The two spaces carry the uniform norms; the convergence is in distribution, not an almost-sure coupling.
+
+\textbf{Why the proof works.} Classical stable excursion convergence controls the tree and its breadth-first queue. The queue may have large jumps, so its usual oscillation modulus need not vanish. But in a sufficiently short window, a large oscillation must occur near a macroscopic jump (the localized $J_1$ property). There are only finitely many such jumps at a fixed positive threshold. A separate uniform shell-thinness lemma controls the mass of roots at distances near each jump, using the diffuse distance shells of the limiting measured tree. The pointed-tree transformation transports these estimates to the average over roots defining $\Lambda_n$; it does not assume the original discrete tree is invariant under rerooting. The bad-root contribution vanishes and the remaining roots give equicontinuity of the pair profile. Integrated profiles already converge weakly by measured-tree convergence. Tightness in the uniform topology and uniqueness of the resulting continuous density identify the joint limit.
+
+\textbf{Prior inputs and boundary.} The classical height and excursion limits, stable local time and width estimates, and the Bertoin--Miermont pointed-tree transformation are prior. The manuscript's novelty claim is the uniform pair-profile limit; the independent targeted literature check did not locate a matching theorem, but priority remains provisional. No general stable analogues of all moments, regularity or unrooted-model assertions in Problem 16.4 are claimed.
+
+\prooflinks{\href{https://github.com/blakestone-x/math/blob/291eb26bcd2e743943d4a3b9d590ff0d3ef2793e/Probability/Berzunza-Ojeda-Janson-Stable-Distance-Profile-0453/Stable-Tree-Uniform-Distance-Profile-Convergence.pdf}{Proof PDF} \enspace\textbar\enspace \href{https://github.com/blakestone-x/math/blob/291eb26bcd2e743943d4a3b9d590ff0d3ef2793e/Probability/Berzunza-Ojeda-Janson-Stable-Distance-Profile-0453/Stable-Tree-Uniform-Distance-Profile-Convergence.tex}{LaTeX} \enspace\textbar\enspace \href{https://github.com/blakestone-x/math/blob/291eb26bcd2e743943d4a3b9d590ff0d3ef2793e/Probability/Berzunza-Ojeda-Janson-Stable-Distance-Profile-0453/AUDIT.md}{Internal mathematical audit} \enspace\textbar\enspace \href{https://github.com/blakestone-x/math/blob/291eb26bcd2e743943d4a3b9d590ff0d3ef2793e/Probability/Berzunza-Ojeda-Janson-Stable-Distance-Profile-0453/prior-art.md}{Prior-art gate}}
+
+\section*{Review and reproduction}
+The linked proof packets contain the exact public proofs, TeX sources and independent internal mathematical audits. The proofs are analytical: no numerical fitting, exhaustive search or hidden computational certificate is required. Rebuild the PDFs by running \texttt{pdflatex} twice in each source directory. The mathematical proof, not successful typesetting, is the evidence. This guide is a reading aid, not a substitute for inspecting the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{BOJ} G.~Berzunza Ojeda and S.~Janson, \emph{The distance profile of rooted and unrooted simply generated trees}, Combinatorics, Probability and Computing 31 (2022), 368--410. \href{https://doi.org/10.1017/S0963548321000304}{DOI 10.1017/S0963548321000304}. Problems 3.4, 4.4, 9.3, 9.4, 14.4, 16.4.
+\bibitem{Janson} S.~Janson, \emph{Simply generated trees, conditioned Galton--Watson trees, random allocations and condensation}, Probability Surveys 9 (2012), 103--252. \href{https://arxiv.org/abs/1112.0510}{arXiv:1112.0510}, published Theorem 11.7.
+\bibitem{He} Z.~He, \emph{Sub-Gaussian width with only a finite-mean modified root}, 3 December 2026, \href{https://worldresearchstate.com/research/papers/WRS-P002690/v/1/}{WRS-P002690-v1}, \href{https://doi.org/10.5281/zenodo.24801954}{historical DOI 10.5281/zenodo.24801954}.
+\bibitem{ABDJ} L.~Addario-Berry, L.~Devroye and S.~Janson, \emph{Sub-Gaussian tail bounds for the width and height of conditioned Galton--Watson trees}, Annals of Probability 41 (2013), 1072--1090. \href{https://arxiv.org/abs/1011.4121}{arXiv:1011.4121}.
+\end{thebibliography}
+\end{document}
