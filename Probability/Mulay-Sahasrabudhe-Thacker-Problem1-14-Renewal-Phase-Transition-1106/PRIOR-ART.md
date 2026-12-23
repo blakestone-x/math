@@ -1,0 +1,5 @@
+# Prior comparison
+
+Primary [arXiv:2607.28614v1](https://arxiv.org/abs/2607.28614), printed pp.3–5 Definitions 1.1–1.4 and assumptions (A1)–(A2), p.6 Theorem 1.8 (speed), p.7 Theorem 1.10 (deterministic arithmetic progression), and p.8 Problem 1.14 (random renewal fluctuation question). The new result provides the random renewal fluctuations, including environmental count covariance and physical-time normalization; it credits the source's deterministic and speed theorems. Hall–Heyde martingale convergence and CLT are standard prior tools.
+
+Targeted author, title, source ID and renewal fluctuation searches found no matching later primary theorem. The [Left to Solve entry](https://lefttosolve.com/p/arxiv-2607.28614) marks a prior affine-equilibrium identity as misstated rather than a random-walk fluctuation solution. Site-indexed WRS and Valency search found no matching result; direct WRS fulltext previously unavailable (403), not retried. See AUDIT-1 for the full source and prior check. Provisional priority only.
