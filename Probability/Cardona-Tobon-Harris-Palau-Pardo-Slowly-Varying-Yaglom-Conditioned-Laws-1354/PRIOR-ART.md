@@ -1,0 +1,7 @@
+# Prior-work gate
+
+Primary source: N. Cardona-Tobón, S. C. Harris, S. Palau, J. C. Pardo, [Yaglom's limit for critical Galton–Watson processes in power-law tail varying environments](https://arxiv.org/abs/2612.36033), arXiv:2612.36033v1, submitted December 22, listed December 23, 2026. Discussion following Eq. (10), printed p. 5, leaves general slowly varying functions open. Its Theorem 1 assumes a finite positive limit of each slowly varying factor; it covers more general cumulative means than this extension under those pure-power conditions.
+
+Classical Slack (1968) already covers one-time Yaglom laws for a constant critical environment and arbitrary slowly varying factors. Bansaye–Simatos [EJP 20 (2015), no. 75](https://doi.org/10.1214/EJP.v20-3812), arXiv:1112.2547, develops general population scaling limits with triangular environments, including infinite variance. Sagitov–Zhumayev (2024) covers special theta/power-fractional environments. All are distinct or prior context, not claimed as new.
+
+Separate direct WRS corpus search across 12,382 indexed versions (exact source ID and author intersections), Danny source/term search, and targeted conventional search found no theorem matching the present result. No exhaustive guarantee against unindexed or unpublished work. Priority is provisional. The claims are the scoped survival equivalents, conditioned marginal and multi-time limits in the precise hypotheses of the manuscript, not the entire general slowly varying problem.

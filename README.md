@@ -10,6 +10,18 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Slowly varying branching-process tails: Yaglom and conditioned limits](Probability/Cardona-Tobon-Harris-Palau-Pardo-Slowly-Varying-Yaglom-Conditioned-Laws-1354/README.md)
+
+Extends the pure-power varying-environment theorem to a common arbitrary slowly varying factor under stated normalized-defect and mean-growth hypotheses. Exact survival, Yaglom and conditioned multi-time laws; not unrestricted varying tail factors. Internally audited; priority provisional.
+
+## [Exponentially mixing regenerative multiserver queues](Probability/Foss-Exponentially-Mixing-Regenerative-GG2-Maximal-TV-Separation-1353/README.md)
+
+Maximal total-variation separation already disproved in general by He (credited). A stronger mixing-regularity example in a two-server queue gives TV one at every finite empty-start customer index. Internally audited; priority provisional.
+
+## [Slowly varying branching processes: conditioned functional convergence](Probability/Cardona-Tobon-Harris-Palau-Pardo-Slowly-Varying-Functional-Yaglom-Addendum-1356/README.md)
+
+Companion to the Yaglom theorem: full conditioned Skorokhod J1 convergence on the intrinsic clock under the same hypotheses. Internally audited; priority provisional.
+
 ## [Decreasing-reset random walks: complete subcritical and critical fluctuation laws](Probability/Can-Doan-Nguyen-Decreasing-Resetting-Subcritical-Critical-Limit-Laws-1346/README.md)
 
 Answers the source’s explicitly missing subcritical and critical limit-law and variance regimes, with joint functional laws, normalized variance limits and a critical Beta stick-breaking representation under the original model. Three independent internal audits; priority provisional.

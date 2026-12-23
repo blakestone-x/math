@@ -1,0 +1,5 @@
+# Prior-work assessment
+
+This addendum relies on the [base manuscript](../Cardona-Tobon-Harris-Palau-Pardo-Slowly-Varying-Yaglom-Conditioned-Laws-1354/README.md), which addresses the general slowly varying extension raised by Cardona-Tobón–Harris–Palau–Pardo [arXiv:2612.36033v1](https://arxiv.org/abs/2612.36033), listed December 23, 2026, within the source's explicitly stated common-factor normalized-defect restrictions. Its source and literature assessment credits Slack's constant-environment theorem, Bansaye–Simatos varying-environment scaling limits, and the existing pure-power varying-environment theorem.
+
+The present functional conclusion is under the rare event of survival to terminal time from one ancestor and uses a direct conditioned tightness argument. It does not claim an unconditioned scaling-limit framework more general than Bansaye–Simatos. Independent prior search for the base and further exact conditional functional terms found no matching theorem. The standard Aldous tightness theorem and classical Markov branching law are credited. Priority remains provisional and no human peer review or formal verification is claimed.
