@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{NP-hardness of single-machine scheduling with every fixed rational concave-power completion cost}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that minimizing $\sum_j w_j C_j^\beta$ on a single machine, without release dates or precedences, is NP-hard for every fixed rational $0<\beta<1$. Both finding an optimal permutation and deciding whether the optimum is at most a binary rational threshold are NP-hard under deterministic polynomial-time reductions, even with positive integer processing times and weights. This answers the concave rational-power part of the long-standing complexity question highlighted by Bansal, D\"urr, Thang and V\'asquez (2017). A reduction from Subset Sum uses one forced prefix job and one separator job. The separator has a strictly convex residual cost as a function of the total processing time placed before it. The ordinary-job weights are calibrated so the leading quadrature errors agree at the two sides of the separator; this makes their ordering-dependent residuals smaller than the cost of an incorrect integer subset sum. We do not assert NP membership for the decision language, strong NP-hardness, or the result for irrational or convex powers.
+\end{abstract}
+
+\section{Problem and scope}
+We are given finitely many jobs, all available at time zero on one machine and without precedence constraints. Positive processing times $p_j$ and weights $w_j$ are specified in binary. Jobs are nonpreemptive; because the objective is increasing, an optimal schedule has a no-idle permutation representative. With $C_j$ denoting completion time in that permutation, the objective is
+\[
+ F=\sum_j w_j C_j^\beta.
+\]
+The case $\beta=1$ has the polynomial-time Smith rule. Bansal, D\"urr, Thang and V\'asquez \cite[Section 2]{BDTV} explicitly distinguish the complexity of this objective for $\beta\neq1$ from their local--global order conjecture. Their article supplies dominance rules, not a complexity classification for the nonlinear objective. Prior approximation results include the polynomial-time approximation scheme of Megow and Verschae \cite{MV} for common monotone cost functions and the analysis of the Smith rule by H\"ohn and Jacobs \cite{HJ}. These are not exact optimization algorithms.
+
+We give an exact complexity obstruction for every fixed rational concave exponent. In particular this covers $\beta=1/2$ and all the rational powers strictly between zero and one appearing in the applications discussed by \cite{BDTV}. The construction uses large binary magnitudes, so no strong NP-hardness result follows.
+
+\begin{theorem}\label{main}
+Fix relatively prime positive integers $u<v$ and $\beta=u/v$. For the single-machine problem above:
+\begin{enumerate}
+ \item Computing an optimal permutation is NP-hard under polynomial-time recovery reductions.
+ \item Deciding whether an optimal value is at most a specified binary rational threshold is NP-hard under a polynomial-time many-one reduction.
+\end{enumerate}
+The processing times and weights can be required to be positive integers. Both conclusions hold for each fixed rational $\beta\in(0,1)$; the proof does not treat $\beta$ as part of the input.
+\end{theorem}
+
+\section{Fixed constants and construction}
+Write $f(t)=t^\beta$ for $t\geq0$, and set
+\[
+ \begin{aligned}
+ r&=2^v,\\
+ c&=\beta+(1-\beta)/r-r^{\beta-1},\\
+ d&=\frac{\beta(1-r^{\beta-1})}{2(r^\beta-1)},\\
+ w_0&=\frac{r^\beta-1}{\beta r^{\beta-1}},\\
+ L_W&=1/\beta+r,\qquad L=2(w_0+L_W+3)+L_W+1,\qquad E=d+1 .
+ \end{aligned}
+\]
+These constants are positive rationals depending only on the fixed exponent, because $r^\beta=2^u$. In particular
+\[
+ r^{\beta-1}<(1-\beta)/r+\beta
+\]
+by strict weighted arithmetic-geometric mean applied to $1/r$ and $1$; hence $0<c<1$.
+
+Take an instance of Subset Sum \cite{Karp}: positive binary integers $a_1,\ldots,a_n$, and target integer $T$. We may restrict to $n\geq1$ and $0\leq T\leq S:=\sum_i a_i$; this promise loses no hardness, since a target outside the range has a known negative answer. Let
+\[
+ K=\left\lceil\max\{2,2L/c,64E/c\}\right\rceil S^3,\qquad
+ M=K^v.
+\]
+All these magnitudes have polynomial binary length because the exponent and constants are fixed. In particular
+\begin{equation}\label{Mbound}
+ M\geq 2,\qquad M\geq S,\qquad
+ M\geq (2L/c)S,\qquad M\geq (64E/c) S^3 .
+\end{equation}
+Use $n$ ordinary jobs of durations $p_i=a_i$ with rational weights
+\begin{equation}\label{wi}
+ w_i=p_i+d\,\frac{p_i^2}{M}.
+\end{equation}
+There is also a separator job of duration $Q=(r-1)M$ and rational weight $W$ chosen as follows. Define
+\[
+ W_*(T)
+ =\frac{f(rM+T)-f(M+T)}{f'(rM+T)}
+ =\frac{rM+T}{\beta}
+       \left[1-\left(\frac{M+T}{rM+T}\right)^\beta\right].
+\]
+Choose a positive rational $W$ satisfying
+\begin{equation}\label{weightapprox}
+ |W-W_*(T)|\leq c/16.
+\end{equation}
+There is no issue of arithmetic representability here. Since $0<(M+T)/(rM+T)<1$, a dyadic approximation to its rational power of absolute error at most $c\beta/[16(rM+T)]$ can be found by bisection in $[0,1]$ using exact comparisons $y^v$ with the rational $( (M+T)/(rM+T))^u$. It has polynomial bit length. The displayed formula then constructs $W$ by rational arithmetic. Also $W_*(T)\geq Q$, since
+\[
+ f(rM+T)-f(M+T)=\int_{M+T}^{rM+T}f'(t)\,dt
+ \geq Q f'(rM+T)
+\]
+by concavity, so \eqref{weightapprox} indeed gives $W>0$.
+
+Finally add a forced-prefix job of duration $M$. Write
+\[
+ W_{\rm tot}=W+\sum_{i=1}^n w_i
+\]
+for the total of the other weights, and choose its weight to be
+\begin{equation}\label{prefixweight}
+ W_0=1+\frac{4(r+1)}{\beta} M W_{\rm tot}.
+\end{equation}
+This completes the rational instance. If integer weights are required, multiply all weights by a common positive denominator. We first analyze the unscaled instance; multiplying every weight and the decision threshold by the same integer preserves all comparisons.
+
+\section{The prefix job is forced}
+Every no-idle permutation that puts the prefix job first has its completion time $M$. Every other permutation delays it by at least one unit, since all durations are positive integers. The resulting increase in that job's contribution is at least
+\[
+ W_0(f(M+1)-f(M))
+ \geq W_0 \beta (2M)^{\beta-1}
+ \geq W_0\frac{\beta}{2} M^{\beta-1}.
+\]
+Here the first inequality follows from the mean value theorem and $M+1\leq2M$, and the second from $2^{\beta-1}\geq1/2$.
+
+The completion times of all jobs are at most $rM+S\leq(r+1)M$ in every no-idle permutation. The other jobs' combined cost is therefore nonnegative and at most
+\[
+ W_{\rm tot}(r+1)^\beta M^\beta
+ \leq W_{\rm tot}(r+1)M^\beta.
+\]
+By \eqref{prefixweight}, the increase in the prefix contribution exceeds this entire bound. Thus every permutation not putting the prefix job first is more expensive than every permutation putting it first. In particular all optimal no-idle permutations start with the prefix job. The remaining choices consist of the subset of ordinary jobs before the separator and their orders on its two sides.
+
+\section{The ordinary-job errors cancel at the two reference times}
+For any such permutation, let $x$ be the total duration of the ordinary jobs before the separator. Then $x$ is the sum of a subset of the $a_i$, and the separator runs on $[M+x,rM+x]$. Each ordinary job of duration $p=p_i$ completes at some time $C$ with its entire execution interval $[C-p,C]$ contained either in $[M,M+S]$ or in $[rM,rM+S]$.
+
+The following estimate extracts the common integral contribution to the objective and controls the error uniformly, independently of the ordering of ordinary jobs.
+
+\begin{lemma}\label{quad}
+For an ordinary job of duration $p_i$, define the constant
+\[
+ e_i=p_i^2 M^{\beta-1}(d+\beta/2).
+\]
+Under every permutation starting with the prefix job,
+\[
+ w_i f(C_i)
+ =\int_{C_i-p_i}^{C_i} f(t)\,dt+e_i+\varepsilon_i,
+ \qquad
+ \sum_{i=1}^n|\varepsilon_i|\leq E S^3 M^{\beta-2}.
+\]
+In particular the total absolute error is at most $(c/64)M^{\beta-1}$.
+\end{lemma}
+\begin{proof}
+Let $\delta_i=d p_i^2/M$, so $w_i=p_i+\delta_i$. Taylor's formula inside the execution interval gives
+\[
+ \int_{C_i-p_i}^{C_i}f(t)\,dt
+ =p_i f(C_i)-\frac{p_i^2}{2}f'(C_i)+R_i
+\]
+with
+\[
+ |R_i|\leq\frac{p_i^3}{6}\sup_{t\geq M}|f''(t)|
+ =\frac{\beta(1-\beta)}{6}p_i^3 M^{\beta-2}.
+\]
+This follows by integrating the bound on the second-order Taylor remainder for $f(C_i-s)$ over $s\in[0,p_i]$. Thus the difference between job cost and integral equals
+\[
+ g_i(C_i)-R_i,\qquad
+ g_i(t)=\delta_i f(t)+(p_i^2/2)f'(t).
+\]
+By the definition of $d$,
+\[
+ \begin{aligned}
+ g_i(M)&=p_i^2M^{\beta-1}(d+\beta/2)=e_i,\\
+ g_i(rM)&=p_i^2M^{\beta-1}(d\,r^\beta+(\beta/2)r^{\beta-1})=e_i .
+ \end{aligned}
+\]
+This equality of the leading errors at the two reference times is the key calibration in the reduction. At all $t\geq M$,
+\[
+ |g_i'(t)|
+ \leq p_i^2M^{\beta-2}\left[\beta d+
+                                   \beta(1-\beta)/2\right].
+\]
+Since $C_i$ lies at distance at most $S$ from the corresponding reference time, the mean value theorem bounds $|g_i(C_i)-e_i|$ by the last expression times $S$. Adding the Taylor remainder and summing gives
+\[
+ \begin{aligned}
+ \sum_i|\varepsilon_i|
+ &\leq M^{\beta-2}\left[
+   \bigl(\beta d+\beta(1-\beta)/2\bigr)
+        S\sum_i p_i^2+
+         \frac{\beta(1-\beta)}6\sum_i p_i^3\right]\\
+ &\leq (d+1)S^3 M^{\beta-2}.
+ \end{aligned}
+\]
+The second inequality uses $\sum_i p_i^2\leq S^2$, $\sum_i p_i^3\leq S^3$, and $0<\beta<1$. The last claim follows from \eqref{Mbound}.
+\end{proof}
+
+\section{The separator residual has a strict discrete minimum}
+The union of the ordinary-job execution intervals is the interval $[M,rM+S]$ with the separator interval $[M+x,rM+x]$ removed, up to endpoints of measure zero. Thus after Lemma~\ref{quad} all the significant dependence on the subset before the separator is the scalar function
+\[
+ H(x)=W f(rM+x)-\int_{M+x}^{rM+x}f(t)\,dt ,
+ \qquad 0\leq x\leq S.
+\]
+It is smooth on this interval. By the choice of $W_*(T)$ and \eqref{weightapprox},
+\begin{equation}\label{firstderiv}
+ |H'(T)|=|W-W_*(T)| f'(rM+T)
+ \leq \frac{c}{16}M^{\beta-1}.
+\end{equation}
+
+\begin{lemma}\label{curvature}
+For all $0\leq x\leq S$,
+\[
+ H''(x)\geq \frac{c}{2}M^{\beta-1}.
+\]
+Therefore for every integer $x\in[0,S]$, $x\neq T$,
+\begin{equation}\label{gap}
+ H(x)-H(T)\geq \frac{c}{8}M^{\beta-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $t=x/M$ and $w=W/M$. Direct differentiation gives
+\[
+ \begin{aligned}
+ H''(x)&=M^{\beta-1}\kappa(w,t),\\
+ \kappa(w,t)
+ &=\beta(\beta-1)w(r+t)^{\beta-2}
+    +\beta(1+t)^{\beta-1}-\beta(r+t)^{\beta-1}.
+ \end{aligned}
+\]
+By substitution, $\kappa(w_0,0)=c$ exactly. We bound the variation from this point using the explicit constants from Section~2.
+
+First put
+\[
+ \psi(t)=\frac{r+t}{\beta}
+ \left[1-\left(\frac{1+t}{r+t}\right)^\beta\right],
+ \qquad W_*(T)/M=\psi(T/M),\quad \psi(0)=w_0.
+\]
+For $0\leq t\leq1$, let $\rho=(1+t)/(r+t)$, so $1/r\leq\rho<1$ and $\rho'=(r-1)/(r+t)^2$. Then
+\[
+ \psi'(t)=\frac{1-\rho^\beta}{\beta}
+                      -(r+t)\rho^{\beta-1}\rho',
+\]
+so $|\psi'(t)|\leq 1/\beta+r=L_W$.
+Using $S\geq1$ and \eqref{weightapprox}, it follows that
+\[
+ |w-w_0|\leq (L_W+1)S/M,\qquad
+ 0<w\leq w_0+L_W+1 ,
+\]
+because $S/M\leq1$.
+
+On the rectangle $0\leq t\leq1$, $0\leq w\leq w_0+L_W+1$ one has
+\[
+ |\partial_w\kappa|\leq1,\qquad
+ |\partial_t\kappa|\leq 2(w_0+L_W+1)+2.
+\]
+Indeed $\beta(1-\beta)\leq1$, $2-\beta\leq2$, and every power of $r+t$ or $1+t$ appearing in the differentiated expression has nonpositive exponent and base at least one. Consequently, on the actual interval,
+\[
+ |\kappa(w,x/M)-c|
+ \leq (L_W+1)S/M+[2(w_0+L_W+1)+2]S/M
+ \leq L S/M\leq c/2 .
+\]
+This proves the curvature bound.
+
+By integrating the curvature bound along the interval between $T$ and $x$ (or by Taylor's theorem) and using \eqref{firstderiv}, put $D=|x-T|\geq1$ to obtain
+\[
+ \begin{aligned}
+ H(x)-H(T)
+ &\geq -|H'(T)|D+\frac{c}{4}M^{\beta-1}D^2\\
+ &\geq cM^{\beta-1}(D^2/4-D/16)\\
+ &\geq (c/8)M^{\beta-1}.
+ \end{aligned}
+\]
+This proves \eqref{gap}.
+\end{proof}
+
+\section{Exact hardness and bit complexity}
+Put
+\[
+ \begin{aligned}
+ \mathcal C&=W_0 f(M)+\int_M^{rM+S}f(t)\,dt
+                  +\sum_{i=1}^n e_i+H(T),\\
+ \delta&=(c/64)M^{\beta-1}>0.
+ \end{aligned}
+\]
+Note that $\delta$ is rational because $M=K^v$, so $M^{\beta-1}=K^{u-v}$. For every prefix-first permutation with subset sum $x$ before the separator, Lemma~\ref{quad} shows that its total objective is
+\[
+ F=\mathcal C+H(x)-H(T)+\sum_i\varepsilon_i,
+ \qquad \left|\sum_i\varepsilon_i\right|\leq\delta .
+\]
+If the Subset Sum answer is positive, a permutation with $x=T$ exists and costs at most $\mathcal C+\delta$. If $x\neq T$, Lemma~\ref{curvature} gives a cost of at least $\mathcal C+7\delta$, since the gap in \eqref{gap} is $8\delta$. Therefore every optimal permutation of a positive instance has $x=T$. In a negative Subset Sum instance all prefix-first permutations cost at least $\mathcal C+7\delta$, and non-prefix permutations are worse than every prefix-first permutation by Section~3.
+
+It follows that an optimal-permutation algorithm decides Subset Sum: construct the instance, recover the total processing duration of ordinary jobs preceding the separator in the returned permutation, and test equality with $T$. The reduction and recovery use only polynomially many arithmetic operations on binary integers and rationals of polynomial bit length.
+
+To obtain a decision reduction, we must specify a rational threshold without assuming exact algebraic computation of an expectation or cost. Choose a rational approximation $\widehat{\mathcal C}$ with
+\[
+ |\widehat{\mathcal C}-\mathcal C|\leq\delta,\qquad
+ D_{\rm target}=\widehat{\mathcal C}+4\delta.
+\]
+Then $\mathcal C+3\delta\leq D_{\rm target}\leq\mathcal C+5\delta$. Every positive Subset Sum instance gives optimum at most this threshold; every negative one gives optimum strictly above it.
+
+Here is an explicit polynomial-time method of approximating $\mathcal C$. Use the antiderivative $t f(t)/(\beta+1)$ to expand both integral expressions. The prefix term $W_0 f(M)$, the $e_i$, and $M f(M)$ are exact rationals. The remaining only potentially irrational powers in the formula are
+\[
+ f(rM+S),\qquad f(rM+T),\qquad f(M+T).
+\]
+Their coefficients have sum of absolute values at most $W+3(r+1)M$: the factor on $f(rM+T)$ combines $W$ and an antiderivative term, and each antiderivative coefficient is at most $(r+1)M$ in absolute value. Approximate each power to absolute error at most
+\[
+ \frac{\delta}{1+W+3(r+1)M}.
+\]
+For a positive integer $z$ in this list, bisect in the rational interval $[0,z+1]$, comparing the rational candidate's $v$th power with the integer $z^u$. Since $u,v$ are fixed and the requested precision has reciprocal of polynomial bit length, only polynomially many exact rational comparisons and arithmetic operations are needed. The stated error bound on $\widehat{\mathcal C}$ follows by the triangle inequality.
+
+All other quantities used in the reduction are rational, with numerators and denominators of polynomial bit length by their explicit formulae. To produce positive integer weights, take the product of the denominators of the rational weights (or their least common multiple) and multiply each weight and the threshold by this common positive integer. Its bit length is at most the sum of the polynomial bit lengths of the denominators, hence polynomial. The exact threshold equivalence and optimal-order recovery survive this scaling. This proves Theorem~\ref{main}. An out-of-range target may be mapped to the constructed fixed negative Subset Sum example $a_1=2$, $T=1$; this handles the pre-processing promise uniformly if desired.
+
+\section{The square-root case and remaining questions}
+For $\beta=1/2$, one may take $r=4$, and the constants simplify to
+\[
+ c=1/8,\qquad d=1/8,\qquad w_0=4.
+\]
+Writing $M=K^2$, the ordinary weights are exactly $p_i+p_i^2/(8M)$ and their common reference error is $3p_i^2/(8K)$. The separator weight is chosen near
+\[
+ W_*(T)=2\left[(4M+T)-\sqrt{(4M+T)(M+T)}\right],
+\]
+and its residual is $W\sqrt{4M+x}-(2/3)[(4M+x)^{3/2}-(M+x)^{3/2}]$. This example illustrates the mechanism: ordinary jobs approximate an integral with matched leading errors on either side of a long separator, while the separator residual has a controllable minimum at the prescribed subset sum.
+
+The hardness is a deterministic binary-input result for each fixed rational concave power. It is compatible with pseudo-polynomial algorithms or approximation schemes and does not establish strong NP-hardness. The decision problem for rational powers has algebraic-real comparisons; in particular even sums of square roots can create subtle membership issues. We claim NP-hardness, not NP-completeness or membership in NP for the full threshold language. The present proof also does not address fixed irrational powers or powers $\beta>1$. Those cases remain outside its scope. Thus it addresses the complexity branch of ORd\H{o}s Problem~136 \cite{ORdos} for every fixed rational exponent strictly between zero and one, whereas the local--global conjecture is a logically separate ordering question.
+
+\begin{thebibliography}{9}
+\bibitem{BDTV}
+N. Bansal, C. D\"urr, N. K. Thang, and O. C. V\'asquez,
+The local--global conjecture for scheduling with non-linear cost,
+\emph{Journal of Scheduling} 20 (2017), 239--254.
+DOI \href{https://doi.org/10.1007/s10951-015-0466-5}{10.1007/s10951-015-0466-5};
+\href{https://arxiv.org/abs/1304.6188v5}{arXiv:1304.6188v5}, Section~2.
+
+\bibitem{MV}
+N. Megow and J. Verschae, Dual techniques for scheduling on a machine with varying speed,
+\emph{ICALP} (2013).
+Approximation framework cited in \cite{BDTV}.
+
+\bibitem{HJ}
+W. H\"ohn and T. Jacobs, On the performance of Smith's rule in single-machine scheduling with nonlinear cost,
+\emph{LATIN} (2012).
+Approximation analysis cited in \cite{BDTV}.
+
+\bibitem{Karp}
+R. M. Karp, Reducibility among combinatorial problems,
+in \emph{Complexity of Computer Computations}, 1972, pp.~85--103.
+
+\bibitem{ORdos}
+ORd\H{o}s Problems, Problem 136, Local-global structure for nonlinear single-machine weighted completion time,
+\href{https://ordos-problems.github.io/}{ordos-problems.github.io}, accessed December 23, 2026.
+\end{thebibliography}
+\end{document}

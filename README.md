@@ -10,6 +10,10 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Nonlinear scheduling is NP-hard for every fixed rational concave exponent](Optimization/Bansal-Durr-Nonlinear-Scheduling-All-Fixed-Rational-Concave-Powers-NPHardness-1415/README.md)
+
+For each fixed rational 0<beta<1, single-machine weighted completion-power scheduling with all jobs initially available has NP-hard optimal-permutation computation and threshold decision, using positive integer durations/weights. No strong-hardness, NP-membership or convex-power claim. Companion to the separately resolved local–global conjecture. Internally audited; priority provisional.
+
 ## [Bansal–Dürr–Thang–Vásquez local–global scheduling conjecture](Optimization/Bansal-Durr-Thang-Vasquez-Local-Global-Conjecture-Concave-Power-1408/README.md)
 
 Completes the missing longer-job concave-power branch for all 0<beta<1 and proves a stronger contextual two-move rule; earlier cases credited. Not a direct-swap theorem or a complexity classification. Internally audited; priority provisional.
