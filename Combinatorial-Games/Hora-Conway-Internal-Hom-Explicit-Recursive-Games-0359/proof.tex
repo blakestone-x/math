@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Opt}{\operatorname{Opt}}
+\newcommand{\GameCat}{\mathbf{Game}}
+\title{An explicit internal hom for recursive games and Conway addition}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hora's Question 5.7 asks for the internal hom of his category of recursive games with respect to Conway addition, whose existence he establishes abstractly. We give its states and moves concretely as finite extensional, function-labelled trees with a local coverage condition. The construction works for arbitrary sets of states, is natural in both variables, and gives an explicit finite algorithm and inclusion--exclusion count when both input games are finite and the first is nonempty. The same construction supplies the right adjoints for selective and conjunctive compounds, and for disjunctive addition of short partisan games. We use the source's exact path-lifting notion of a game morphism, not ordinary graph homomorphisms or Joyal strategies.
+\end{abstract}
+\noindent\textbf{Status.} Complete symbolic proof passed independent internal cold mathematical audit. Priority provisional; no external peer review.
+
+\section{Source and definitions}
+In Hora \cite[Definition 2.1, Definition 3.12]{H}, a game \(X\) is a set of states equipped with a finite option set \(\Opt_X(x)\) at each state \(x\), such that there is no infinite chain of moves. A morphism \(f:X\to Y\) is a function satisfying
+\[
+  \Opt_Y(f(x))=f[\Opt_X(x)] \quad(x\in X).
+  \tag{1}
+\]
+This is exactly preservation of moves and path lifting simultaneously. In particular, a morphism preserves terminality. Write \(b_X(x)\) for the maximum length of a path starting at \(x\), called its birthday. This is finite for every \(x\): the finitely branching tree of all move paths from \(x\) would otherwise contain an infinite branch by K\"onig's lemma. Each child has strictly smaller birthday. This argument also applies when \(X\) is an infinite set.
+
+Conway addition is the game \(X+Z\) on \(X\times Z\), with options
+\[
+ \Opt_{X+Z}(x,z)
+ =\{(x',z):x'\in\Opt_X(x)\}
+ \cup\{(x,z'):z'\in\Opt_Z(z)\}.
+ \tag{2}
+\]
+The source proves that this is symmetric monoidal closed (Corollary B.11) by the adjoint functor theorem. Section 5.4.1, Question 5.7, asks to identify its internal hom explicitly. The following construction answers that question in the source's category, not in a different category of games.
+
+\section{The labelled-tree construction}
+Put \(\mathcal L=Y^X\), the set of all functions from \(X\) to \(Y\). An extensional finite labelled tree is a formal pair \(w=(c,S)\), where \(c\in\mathcal L\) and \(S\) is a finite set of extensional finite labelled trees. These objects are constructed inductively as the union of the finite-height levels: \(D_0=\varnothing\), \(D_{i+1}=\mathcal L\times\mathcal P_{\rm fin}(D_i)\), \(D=\bigcup_{i\ge0}D_i\). The levels are increasing; these are ordinary well-founded finite terms with no ordering or multiplicity on the children. Let \(\ell(w)=c\) denote the label and \(\operatorname{ch}(w)=S\) the child set. Having the same label does not identify two terms with different child sets.
+
+Call a term \(w=(c,S)\) admissible if every child is admissible and for every \(x\in X\),
+\[
+ \boxed{\quad
+ \Opt_Y(c(x))=c[\Opt_X(x)]\;\cup\;
+        \{\ell(v)(x):v\in S\}.
+ \quad}
+ \tag{3}
+\]
+This is a finite-height inductive predicate, though the displayed condition is quantified over all of \(X\). Define \(E(X,Y)\) to be the set of all admissible terms, with option set \(\Opt_E(w)=\operatorname{ch}(w)\). By construction this is a game: every option is admissible, each child set is finite, and height decreases strictly along every move.
+
+\begin{theorem}
+For arbitrary games \(X,Y\), the concrete game \(E(X,Y)\) is the internal hom for Conway addition. More precisely, the evaluation
+\[
+ \operatorname{ev}:X+E(X,Y)\longrightarrow Y,\qquad
+ \operatorname{ev}(x,w)=\ell(w)(x)
+ \tag{4}
+\]
+is a game morphism and induces the natural bijection
+\[
+ \GameCat(Z,E(X,Y))\cong\GameCat(X+Z,Y)
+ \tag{5}
+\]
+for every game \(Z\).
+\end{theorem}
+\begin{proof}
+The image under evaluation of the option set in (2) is exactly the right-hand side of (3), so evaluation satisfies (1), including path lifting.
+
+Given a morphism \(F:X+Z\to Y\), define \(c_z(x)=F(x,z)\). Recursing on the finite birthday of \(z\), put
+\[
+ \widehat F(z)=
+  \left(c_z,\{\widehat F(z'):z'\in\Opt_Z(z)\}\right).
+ \tag{6}
+\]
+Every child belongs to the constructed set by induction. The local condition (3) for (6) is exactly equation (1) for \(F\) at \((x,z)\), so \(\widehat F(z)\) is admissible. It is a morphism because its child set is exactly the set of images of the options of \(z\). Its evaluation agrees with \(F\) on every \((x,z)\).
+
+Conversely, let \(G:Z\to E(X,Y)\) be a morphism with \(\operatorname{ev}(x,G(z))=F(x,z)\) for every \(x,z\). Then \(\ell(G(z))=c_z\). By (1), the child set of \(G(z)\) is \(\{G(z'):z'\in\Opt_Z(z)\}\). Induction on birthday now forces \(G(z)=\widehat F(z)\) term by term. Thus evaluation and transposition are inverse bijections.
+
+Their naturality in \(Z\) follows from uniqueness: if \(u:Z'\to Z\) is a morphism then \(\widehat{F\circ(1_X+u)}=\widehat F\circ u\), since both sides have the same evaluation. Naturality in \(X,Y\) is equally explicit. For \(a:X'\to X\) and \(d:Y\to Y'\), send a term \((c,S)\) to
+\[
+ \left(d\circ c\circ a,\{\widetilde v:v\in S\}\right),
+ \tag{7}
+\]
+where \(\widetilde v\) is the recursively transformed child. Applying (1) for \(a,d\) to (3) proves admissibility:
+\[
+ \Opt_{Y'}(d c a(x'))=
+ d c a[\Opt_{X'}(x')]\cup
+ \{d\ell(v)a(x'):v\in S\}.
+\]
+The transformed child set proves (1). These transformations respect identities and compositions by induction, and commute with evaluation in the required variables. Thus (5) is the claimed natural adjunction.
+\end{proof}
+
+\section{Finite computation and exact cardinality}
+The same construction gives a local algorithm that does not require searching over arbitrary test games. Assume first that \(X,Y\) are nonempty finite games. For \(c:X\to Y\), write
+\[
+ r(c)=\min_{x\in X} b_Y(c(x)).
+\]
+If a term labelled \(c\) has a child labelled \(d\), (3) implies \(d(x)\in\Opt_Y(c(x))\) for every \(x\). In particular \(r(d)<r(c)\): choose \(x\) attaining the minimum for \(c\) and use birthday decrease at that \(x\). Every term with label \(c\) therefore has height at most \(r(c)\). In particular there are finitely many admissible terms. They can be computed in increasing order of \(r(c)\).
+
+Here is an exact recurrence for their number with any specified label. Let \(N(c)\) count terms labelled \(c\). First, \(N(c)=0\) unless \(c[\Opt_X(x)]\subseteq\Opt_Y(c(x))\) for every \(x\). For a label satisfying that inclusion, define the finite deficit set
+\[
+ B_c=\{(x,y):x\in X,\ y\in
+       \Opt_Y(c(x))\setminus c[\Opt_X(x)]\}
+\]
+and the finite set of compatible child labels
+\[
+ L_c=\{d:X\to Y:\ \forall x,\ d(x)\in\Opt_Y(c(x))\}.
+\]
+For \(d\in L_c\), put \(C_d=\{(x,d(x)):x\in X\}\cap B_c\). Equation (3) says exactly that the child terms must be chosen among the terms with labels in \(L_c\), collectively covering \(B_c\). By the preceding rank bound their counts are already known. Each extensional term is specified by its label and its subset of these child terms. By inclusion--exclusion over missing deficits,
+\[
+ \boxed{\quad
+ N(c)=\sum_{J\subseteq B_c}(-1)^{|J|}
+      2^{\displaystyle\sum_{\substack{d\in L_c\\ C_d\cap J=\varnothing}}N(d)}
+ \quad}
+ \tag{8}
+\]
+for a label satisfying the initial inclusion. Indeed, to leave every deficit in \(J\) uncovered, the available terms are exactly those whose child label has \(C_d\cap J=\varnothing\); every subset of them is allowed. Distinct admissible child terms with the same label must be counted separately in this exponent, since any nonempty subset of those terms has the same projection to labels but can define different parent terms. Formula (8) counts them without that loss of information. The total cardinality is \(\sum_c N(c)\).
+
+At rank zero, \(L_c=\varnothing\), and the recurrence gives \(N(c)=1\) precisely when \(B_c=\varnothing\) (together with the initial inclusion), that is, precisely when \(c:X\to Y\) is itself a morphism. For any rank, the zero-child terms are exactly such morphisms; a nonzero-rank function that is a morphism can also label other terms. The initial layer of the term construction is thus naturally the ordinary hom-set.
+
+If \(Y\) is empty and \(X\) is nonempty, no labels exist and \(E(X,Y)\) is empty. If \(X\) is empty, the label set contains one function and (3) is vacuous, so \(E(X,Y)\) is the terminal game of ordinary hereditarily finite sets. If \(X\) is the one-state terminal game, the construction reduces to \(Y\) itself up to isomorphism: a label is just a state of \(Y\); induction on its birthday forces each admissible term to have exactly the unique terms for its options as children. In particular none of these boundary cases requires a special change in (3).
+
+\section{Two other compound operations}
+The source's Corollary B.11 also proves existence of right adjoints for selective and conjunctive compounds. The explicit constructions are obtained by replacing (3) as follows:
+\begin{align}
+ \Opt_Y(c(x))&=
+   c[\Opt_X(x)]\cup\{\ell(v)(x):v\in S\}\notag\\[-2pt]
+ &\qquad\cup\{\ell(v)(x'):v\in S,\ x'\in\Opt_X(x)\}
+ &&\text{(selective)}, \tag{9}\\
+ \Opt_Y(c(x))&=
+   \{\ell(v)(x'):v\in S,\ x'\in\Opt_X(x)\}
+ &&\text{(conjunctive)}. \tag{10}
+\end{align}
+The options of a selective compound consist of a move in the first game only, the second only, or both; the options of a conjunctive compound require a move in both. The equalities (9) and (10) are respectively the images under evaluation of exactly those option sets. Equations (4)--(7) and their proofs hence give the adjunction for either operation. The term height need not be bounded in (10) for finite inputs; for example, if \(X\) is the one-state terminal game and \(Y\) has a terminal state, all terms with that constant label satisfy (10). In (9) the pointwise child-option condition remains, so the finite rank algorithm still applies, with compatible labels additionally satisfying the simultaneous-move inclusion and with each deficit coverage set enlarged to record its simultaneous-move images.
+
+\section{Partisan extension}
+For short partisan games, a state has two finite option sets \(\Opt_X^L(x),\Opt_X^R(x)\), each labelled by the moving player, and no infinite chain of moves even allowing both types. Use morphisms satisfying (1) separately for \(L,R\), precisely the morphisms of recursive \(\mathcal P_{\rm fin}\times\mathcal P_{\rm fin}\)-coalgebras suggested in the source, Section 5.2. The same term construction replaces \(w=(c,S)\) by \(w=(c,S_L,S_R)\), both child sets finite, satisfying for \(i=L,R\)
+\[
+ \Opt_Y^i(c(x))=c[\Opt_X^i(x)]\cup
+ \{\ell(v)(x):v\in S_i\}.
+ \tag{11}
+\]
+Its \(i\)-options are \(S_i\). The proof of the adjunction verbatim uses the two sets in (2), (3), and (6) separately. Birthday is computed in the combined move relation and remains finite, so this is again an exact construction. This is a particular concrete extension of the source's framework, not a claim to settle every aspect of its broader Question 5.3 or to identify a compact-closed category of strategic morphisms.
+
+\section*{Prior work and precise scope}
+Hora established abstract closedness in Corollary B.11 and explicitly constructed the cofree game on a set in Appendix B.2 as finite labelled sets; the extensional labels used here are directly inspired by that prior cofree construction. Our contribution is the concrete subgame selected by the local image-equality condition (3), its evaluation and explicit adjunction, the finite deficit-counting formula, and the corresponding other compound and partisan formulas. The source asks for the explicit internal hom in Question 5.7; the construction works for all objects of the stated category, so it answers that question at its categorical meaning. The author's public problem list \cite{HP} still lists Question 5.7, and a targeted literature search on December 23, 2026 found no earlier matching construction for this exact path-lifting category. This is a provisional priority statement, not a claim that internal homs in unrelated categories of games or graphs are new. In particular the nested selective--disjunctive Nim problem and the classification of monoidal structures (Questions 5.5, 5.6, 5.8) are not solved here.
+
+\begin{thebibliography}{9}
+\bibitem{H} R. Hora, \emph{Games as recursive coalgebras: a categorical view on the Nim-sum}, arXiv:2510.22886v3, November 2025, \url{https://arxiv.org/abs/2510.22886v3}, Definitions 2.1, 3.12, Question 5.7 and Appendix B.
+\bibitem{HP} R. Hora, Problems on combinatorial games, author's research problem list, \url{https://sites.google.com/view/ryuya-hora/problems}, accessed December 23, 2026.
+\end{thebibliography}
+\end{document}
+

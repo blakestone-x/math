@@ -1,0 +1,14 @@
+# Independent cold audit: Janson dilute switching and critical maximum classification
+
+December 23, 2026. Exact 10,543-byte dilute-switching-critical-growth.tex. PASS symbolic proof.
+
+- Primary Janson arXiv1112.0510v1 Conjecture18.4 explicitly states ρ>0 and m/n→0 imply Y_(1)=o_P(log n). Finite support generator set with gcd d exists (gcd stabilizes). Residues of generators form subgroup mod a even as nonnegative combinations by cyclic inverses. Each sufficiently large supported k has fixed representation by one residue witness plus copies of a; ℓ−1≥k/a−B, ℓ≤k, eventually ℓ≥2. Fine.
+- Switching: given occupied i value k, at least n−m empties, ordered ℓ−1≤m choices ≥(n−2m)^(ℓ−1). Replace at i and selected boxes by fixed positive supported summands. Positive weight ratio ≤C^k by radius bound w_k≤Φ(r0)r0^−k, finite generator minimum and ℓ≤k. Each target can have ≤m^(ℓ−1) possible tuples (must be positive boxes), tuple identifies unique preimage. Sum with multiplicities and normalize yields pointwise ≤q^−B(C q^(1/a))^k. Union bound/geometric series exact. Threshold t≥a(1+ε)log n/L+a(B+2), L→∞ gives log bound ≤−εlog n−2L +O(log n/L+1)→−∞. Thus o(log n) threshold. m=0 trivial, feasible pairs only.
+- Critical maximum classification: necessity by source proven Y_(1)=o_P(n). Sufficiency choose increasing N_i with decreasing envelope r(N_i) sufficiently smaller than A_i by additional 2^−i, then choose β_i>0 small enough for (log N_{i+1})^−β_i≥1/2. Positive summable mixture F and L both slowly varying by uniform ratio on bounded exponent ranges and monotonic to zero by dominated convergence. Integral identity via Tonelli. L≤F/log x. F(n)/r(n)→∞ on indices r>0. Define p_k=c0 L(k)/k² for k≥3, p1=1−M, p0=M−tail probability; normalizes, critical, p0,p1>0, all n admissible. Finite tail mean by integral test.
+- Verified primary Kortchemski–Richier arXiv1804.10183 Theorem1 (published AAP2019) exact local Cauchy mass p_k∼L(k)/k², norming Δ/|b_n|→1 since a_n=o(|b_n|), with nP(X≥a_n)→1 and |b_n|∼n ℓ*(a_n). Constructed law matches. Sum-integral excess O(L(x)/x)=o(F(x)); finite mean gives nP(X≥n)→0 hence a_n≤n eventually. Thus |b_n|/n∼c0F(a_n)≥(1−o(1))c0F(n) and |b_n|/ω(n)→∞, high-probability lower bound. Exact scope along admissible sizes, all sizes in sufficiency. No new proof of KR condensation.
+- KR after Theorem3 explicitly notes negative answer to Janson Problem19.30 upper rarity case; candidate credits this as prior but may state their explicit observation. The log-tail example matches KR text. Source critical classification phrasing published19.31 author separately verified.
+
+No logical gaps, internal cold mathematics only.
+
+Editorial attribution, date, citation and formatting changes were applied after the exact mathematical review. Mathematical content is unchanged. This audit is not external peer review or formal verification.
+

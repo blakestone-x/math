@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Joint total-variation approximation for the largest boxes, and a zero-density obstruction: Janson Problems 19.10 and 19.9}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an affirmative answer to Problem 19.10 of Janson's 2012 probability survey, including the proposed joint version, throughout all the regimes of its Theorem 19.7. The key is total-variation independence of an entire censored upper sample from a typical sum constraint, not a separate analysis of order statistics. We also give a negative answer to Problem 19.9: even when the target number of balls diverges, an arithmetic obstruction can force a degree which is absent with high probability in the tuned independent sample.
+\end{abstract}
+\noindent\textbf{Review status.} Independent internal AI-assisted mathematical audit: PASS. Not externally peer-reviewed or Lean-certified. Novelty remains provisional.\par\medskip
+
+\section{A general censoring principle}
+
+\begin{theorem}
+Let $X_{1,n},\ldots,X_{n,n}$ be independent with a common nonnegative integer law $P_n$, converging pointwise to $P$ with uniformly integrable squares, and suppose $P$ has positive variance. Suppose $P(0)>0$ and the laws are all supported on the maximal lattice $d\mathbb Z$ of $P$ (in particular they may share exactly its support). Write $\mu_n=E X_{1,n}$ and $S_n=\sum_i X_{i,n}$. Let $s_n\in d\mathbb Z$ with $(s_n-n\mu_n)/\sqrt n\to0$. For any integer $h_n\to\infty$, the total variation distance between the vectors of censored observations
+\[
+ C_n=(X_{i,n}{\bf1}_{\{X_{i,n}\ge h_n\}})_{i=1}^n
+\]
+under the independent law and under the conditional law given $S_n=s_n$ tends to zero.
+\end{theorem}
+
+\begin{proof}
+Divide by $d$ (and divide $s_n$ accordingly), so the common maximal span is one. In particular finitely many positive-mass support points of the limiting law generate this lattice, together with zero. Put $q_n=P_n([h_n,\infty))\to0$ and denote by $L_n$ the law of $X_{i,n}$ given $X_{i,n}<h_n$. Eventually it is defined, and $L_n$ also converges pointwise to $P$ and has uniformly integrable squares. Its mean $a_n$ and variance $v_n$ tend to the limiting mean and positive variance $v$, respectively.
+
+We record the uniform local central limit estimate applicable to both laws: if $M_n/n\to1$ is deterministic, and $U_{1,n},\ldots,U_{M_n,n}$ have the row law $P_n$ or $L_n$, with row mean $b_n$, then
+\[
+ \sup_{k\in\mathbb Z}\left|\sqrt{M_n}\,P\left(\sum_i U_{i,n}=k\right)-
+ \frac{1}{\sqrt{2\pi v}}\exp\left(-\frac{(k-M_n b_n)^2}{2v M_n}\right)\right|\to0. \tag{1}
+\]
+For completeness, the centered characteristic functions $\phi_n(t)$ have uniform expansion $1-v_n't^2/2+o(t^2)$ at zero, where $v_n'\to v$ is the row variance. This follows by bounding the Taylor remainder first on a common bounded range and then on the complement using uniform integrability of the squares of the centered variables. Thus uniformly for small $|t|$, $|\phi_n(t)|\le e^{-c t^2}$ for a fixed $c>0$. On every compact subinterval of $[-\pi,\pi]$ excluding zero the modulus is at most $\rho<1$ eventually: pointwise convergence of probability masses implies total variation convergence (split off a finite set of limiting mass near one), and the limiting maximal span excludes unit modulus elsewhere. Fourier inversion, the substitution $u=\sqrt{M_n}t$, the small-$t$ bound, and dominated convergence on the rescaled small-$t$ region give (1); the intermediate and large-$t$ integrals vanish uniformly in $k$, and the limiting Gaussian transform gives the displayed expression. This proof also works for either law at all integer $M_n$ between $(1-o(1))n$ and $n$, by the sequential characterization of uniform convergence.
+
+Let $H_n=\sum_i{\bf1}_{X_{i,n}\ge h_n}$ and $V_n=\sum_i X_{i,n}{\bf1}_{X_{i,n}\ge h_n}$. Conditional on $C_n$, the remaining $M_n=n-H_n$ entries are independent with law $L_n$ and their target sum is $s_n-V_n$. Since $E H_n=nq_n$, $H_n/n\to0$ in probability. Moreover
+\[
+ V_n+(n-H_n)a_n=na_n+\sum_i (X_{i,n}-a_n){\bf1}_{X_{i,n}\ge h_n}.
+\]
+Its mean is $n\mu_n$ by the total expectation identity. Its variance is at most
+\[
+ n E\left[(X_{1,n}-a_n)^2{\bf1}_{X_{1,n}\ge h_n}\right]=o(n)
+\]
+by uniform integrability and boundedness of $a_n$. Consequently the centered residual target $s_n-V_n-M_n a_n=o_P(\sqrt n)$.
+
+The density of the conditional law of $C_n$ relative to its independent law is exactly
+\[
+ R_n(C_n)=\frac{P(\sum_{i=1}^{M_n}L_{i,n}=s_n-V_n)}{P(S_n=s_n)},
+\]
+where the numerator at $M_n=0$ means the mass of the empty sum. By (1), the denominator is asymptotic to $(2\pi vn)^{-1/2}$, and with probability tending to one the numerator has the same asymptotic, in probability. (For explicit uniformity, restrict to $M_n/n\ge1-\eta_n$ and residual standardized displacement at most $\eta_n$, for a suitable deterministic $\eta_n\downarrow0$.) Hence $R_n\to1$ in probability. As $R_n\ge0$ and $E R_n=1$, the identity $E|R_n-1|=2E[(1-R_n)_+]$ gives $L^1$ convergence by bounded convergence in probability. This is precisely twice the total variation distance.
+\end{proof}
+
+\begin{theorem}
+If in addition $P$ has unbounded support, there exists a deterministic $k_n\to\infty$ for which the joint vector of the $k_n$ largest entries has total variation distance tending to zero under the same two laws.
+\end{theorem}
+\begin{proof}
+Choose $h_n\to\infty$ slowly enough that $nP_n(X\ge h_n)\to\infty$: for each fixed integer threshold $h$, the limiting tail is positive, and a diagonal choice is possible. Take $k_n=\lfloor\sqrt{nq_n}\rfloor$. Since the independent count has binomial law with mean $nq_n$, Chebyshev gives $P(H_n<k_n)\to0$. The first theorem transfers that event to the conditioned law. The ordered largest $k_n$ values on the complementary event are a measurable function of $C_n$ alone, so contraction of TV, plus the two exceptional probabilities, gives the conclusion.
+\end{proof}
+
+\section{Application to Problem 19.10}
+
+Janson, \emph{Simply generated trees, conditioned Galton--Watson trees, random allocations and condensation}, Probability Surveys 9 (2012), 103--252, DOI 10.1214/11-PS188, Theorem 19.7 and the paragraph preceding Problem 19.10, asks for TV convergence of each order statistic and proposes the joint version. We use the published numbering; the author-hosted primary PDF is \url{https://www2.math.uu.se/~svantejs/papers/sj264.pdf}. The finite-variance assumptions are $w_0>0$, unbounded support, $m=\lambda n+o(\sqrt n)$, $0<\lambda\le\nu$, and finite variance at the tilt $\tau$ of mean $\lambda$. The weighted allocation is exactly the independent sample from the normalized weights $P(k)=w_k\tau^k/\Phi(\tau)$ conditioned on sum $m$, since the factor $\tau^m/\Phi(\tau)^n$ is constant on the constraint. We apply the two theorems with fixed $P_n=P$. This directly gives joint TV for a divergent number of top entries and in particular the full requested fixed-order result. When $m=n-1$, the multiset of allocation entries is the outdegree multiset of the simply generated tree by Janson's cyclic lemma. Thus the conclusion transfers without any weighting by tree degree.
+
+Theorem 19.7 also allows $m/n\to\lambda<\nu$ with comparison to the exactly tuned law $P_n(k)= w_k\tau_n^k/\Phi(\tau_n)$, where the tilt $\tau_n$ has mean $m/n$. Because $\lambda>0$ and $\tau$ is interior, the tuned laws converge pointwise to $P$ and have a common finite exponential moment, hence uniformly integrable squares. The two theorems apply directly with $s_n=m$. The same argument applies to the extension in Remark 19.8 for $\lambda=\nu$, finite variance and $m/n\le\nu$, since $\tau_n\le\tau$, the masses are dominated by a constant multiple of $P(k)$, and $\tau_n\to\tau$. The compact subset version $0<c\le m/n\le C<\nu$ follows by subsequences.
+
+It remains to check the additional fixed-comparator regime permitted by Theorem 19.7, namely $\lambda<\nu$ and $m/n=\lambda+o(1/\log n)$. The inverse function theorem applied to the tilt mean, whose derivative in $\log \tau$ is the positive variance, gives $\log(\tau_n/\tau)=o(1/\log n)$. With $B_n=\lceil A\log n\rceil$ for sufficiently large fixed $A$, both $nP(X>B_n)$ and $nP_n(X>B_n)$ tend to zero by their common exponential bound. For $k\le B_n$ in the common support, uniformly
+\[
+ \frac{P_n(k)}{P(k)}=(\tau_n/\tau)^k\frac{\Phi(\tau)}{\Phi(\tau_n)}=1+o(1).
+\]
+Let $\epsilon_n\downarrow0$ bound the absolute discrepancy of the ratio, and choose $\ell_n\to\infty$ slowly enough that $\epsilon_n\ell_n\to0$, with $\ell_n=o(n)$. Let $b_n$ be the largest nonnegative integer satisfying $nP(X\ge b_n)\ge\ell_n$. It exists since $P(X\ge0)=1$; necessarily $b_n\to\infty$, and eventually $b_n\le B_n$, because $nP(X>B_n)\to0$. By maximality $nP(X>b_n)<\ell_n$. Censor both independent samples below or at $b_n$ (mapping those entries to zero). For a single entry the total variation distance between the censored laws is at most $\epsilon_n P(b_n<X\le B_n)+P(X>B_n)+P_n(X>B_n)$. Coupling the $n$ independent entries bounds the joint distance by $o(1)$. Meanwhile under both samples the expected number of entries $\ge b_n$ diverges: for $P_n$ it is at least $(1-\epsilon_n)nP(b_n\le X\le B_n)\ge(1-o(1))\ell_n$. Chebyshev therefore implies that the top $j$ entries, for any fixed $j$, can with probability tending to one be obtained by sorting the strictly upper censored observations and padding with $b_n$ when necessary. (This rule also handles arbitrarily large jumps in the tail.) Their joint TV distance tends to zero. The same proof allows $j$ growing sufficiently slowly. Combine with the tuned-law conditional comparison by the triangle inequality. This exhausts Theorem 19.7, including all its comparison laws; no smoothness of the degree tail is required.
+
+\section{Negative answer to Problem 19.9}
+
+The adjacent published Problem 19.9 asks whether the tuned-law Theorem 19.7 remains valid for $\lambda=0<\nu$. Set $w_{2j}=1$ for every integer $j\ge0$, set $w_3=1$, and set all other odd weights to zero. Thus $\Phi(t)=(1-t^2)^{-1}+t^3$, and $\rho=1$, $\nu=\infty$ by divergence of the tilted mean as $t\uparrow1$. The support is unbounded with span one. Let $m_n$ be the largest odd integer at most $n^{1/4}$; in particular $m_n\to\infty$. For all sufficiently large $n$, allocation weight at $m_n$ is positive: one box can contain 3 and $(m_n-3)/2$ distinct other boxes contain 2. With the tilt $\tau_n$ of mean $m_n/n$, one has $\tau_n\to0$ and
+\[
+ E_{P_n}X = 2\tau_n^2(1+O(\tau_n)),\qquad
+ nP_n(X\ge3)=O(n\tau_n^3)=O(m_n^{3/2}/\sqrt n)\to0.
+\]
+Here the second estimate uses the convergent geometric even tail starting at 4 plus the single 3 atom. Consequently the independent maximum is below 3 with probability tending to one. But every allocation of odd size $m_n$ has an odd number of odd boxes, and the only possible odd entry is 3. Its conditioned maximum is deterministically at least 3. This contradicts Theorem 19.7(ii) with the constant threshold $h(n)=3$, and indeed (v) and (vi) as both distances tend to one. It also illustrates why a nondegenerate common limiting lattice law is necessary for the first theorem. No claim is made about variants excluding arithmetic degeneration.
+
+\section{Prior-art scope}
+The source theorem already proves TV for the maximum alone, and all fixed ranks in Kolmogorov distance. These prior results are not claimed here. Our censoring argument supplies joint TV and a divergent number of ranks. Targeted searches on 23 December 2026 for the published problem identifiers, conditional order-statistic total variation, and largest degrees of simply generated trees returned the source document and related specialized results, including a recent talk about unlabeled trees (a distinct model), but no published matching general solution was located. Novelty remains provisional pending broader bibliographic and independent mathematical review.
+\end{document}

@@ -46,6 +46,13 @@ Original conjectures, exact scope, all proof PDFs, independent internal audits, 
 
 ## New major named results
 
+- **[Janson level-width moments](Probability/Janson-Level-Width-Moment-Conjecture-0400/README.md)**: Integer Conjecture 21.1 and fractional uniform profile for all real r≥1 under minimal moment hypothesis; arbitrary infinite-variance r<1 distinct.
+- **[Janson degree-count problem 21.2](Probability/Janson-Degree-Process-Problem-21-2-0402-0404/README.md)**: Full ℓ¹ Gaussian convergence and moments in finite variance and appropriate stable domains; counterexamples to bounded mean/variance remainders and universal centered CLT.
+- **[Janson allocation extremes and condensation](Probability/Janson-Allocation-Extremes-and-Condensation-0407-0411/README.md)**: Seven named problem directions, joint extreme-rank TV, dilute max, sharper negative comparison and counterexamples; prior critical Cauchy condensation credited.
+- **[Hora explicit Conway internal hom](Combinatorial-Games/Hora-Conway-Internal-Hom-Explicit-Recursive-Games-0359/README.md)**: Full Question 5.7 concrete construction, finite hom enumeration and selective/conjunctive/partisan variants.
+- **[Hora recursive coalgebras in accessible categories](Combinatorial-Games/Hora-Recursive-Coalgebras-Accessible-Categories-Generalization-0405/README.md)**: Full Question 5.9 generalization to accessible endofunctors on locally presentable categories, coreflections and cofree recursive coalgebras.
+- **[Boppana–Lewis limb-vector polytope conjecture](Combinatorial-Games/Boppana-Lewis-Limb-Polytope-Persistent-Lattice-Hole-0327/README.md)**: Negative for every cutoff k≥18, exact persistent lattice hole; original polytope question scoped precisely.
+
 - **[Cai–Devroye: all-shape coverage and deletion-embedded subtree thresholds](Probability/Cai-Devroye-Non-Fringe-Logarithmic-And-Embedded-Thresholds-0355-0356/README.md)**: sharp first-order logarithmic coverage, two-point maximum height for edge-preserving deletion-only complete r-ary trees; **[first three §6 directions](Probability/Cai-Devroye-Fringe-and-Non-Fringe-Limit-Laws-0346-0347/README.md)** in companion packet.
 - **[Zelinka caterpillar subtree-distance radius](Graph-Theory/Zelinka-Caterpillar-Tree-Distance-Radius-0320/README.md)**: sharp exponent 2/3 for gap from n up to logarithmic factor, with printed conjecture scope ambiguity disclosed.
 - **[Mertens grid pressure correction](Probability/Mertens-Grid-Periodic-Pressure-Diluted-and-Exclusive-Cycles-0351/README.md)**: restricted dilute model and undiluted exclusive-cycle avoidance; full undiluted higher-dimensional problem remains open.
