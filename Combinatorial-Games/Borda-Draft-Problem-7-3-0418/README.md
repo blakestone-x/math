@@ -6,3 +6,5 @@
 - [Primary source, Problem 7.3](https://arxiv.org/abs/2612.02800).
 
 Not externally peer-reviewed or Lean-verified; priority remains provisional.
+
+**Companions:** [Exact eventual star maximum 4n−1](../Borda-Star-Exact-Universal-Draft-0420/README.md) and [explicit unbalanced nearly-complete bipartite theorem](../Borda-Unbalanced-Nearly-Complete-Bipartite-Explicit-Maximum-0434/README.md) address the Problem 7.2 regimes.

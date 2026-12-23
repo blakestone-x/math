@@ -46,6 +46,12 @@ Original conjectures, exact scope, all proof PDFs, independent internal audits, 
 
 ## New major named results
 
+- **[Borda star universal-draft maximum](Combinatorial-Games/Borda-Star-Exact-Universal-Draft-0420/README.md)**: Eventual exact 4n−1 for stars, settling star case of Problem 7.2.
+- **[Unbalanced nearly-complete bipartite Borda drafts](Combinatorial-Games/Borda-Unbalanced-Nearly-Complete-Bipartite-Explicit-Maximum-0434/README.md)**: Exact maximum 3a+4b in the explicit sparse-small-shore/dense-neighborhood regime; not arbitrary graphs.
+- **[Janson geometric width, profile, and distance limits](Probability/Janson-Universal-Condensation-Width-Profile-0415/README.md)**: Sharp limsup all width moments and recentered geometric profile conditional on selected complete-condensation subsequences; prior Janson conditional dendron credited.
+- **[Janson condensation for bounded-deviation allocation rays](Probability/Janson-Complete-Condensation-Bounded-Allocation-Rays-0416/README.md)**: Universal complete-condensation subsequence for λ>ν with bounded departure from linear support-lattice total sequence.
+- **[Janson condensation under uniform increment bounds](Probability/Janson-Uniform-Increment-Allocation-Paths-0417/README.md)**: Broader allocation paths with uniform positive lower drift and finite upper slope; arbitrary irregular o(n) deviations remain open.
+
 - **[Sun exact coset-trade global minimum](Discrete-Mathematics/Sun-Global-Exact-Coset-Trade-Minimum-0430/README.md)**: no group of order <288 admits the exact ordinary size-six plus one each size 3,2,1 partition. Blake's Lean-certified 49-coset witness attains equality. This is global for the exact block pattern, not unrestricted Sun counterexample minimality.
 - **[Riis Lean: full two-one all-length exclusion](Combinatorial-Games/Riis-Lean-Two-One-All-Lengths-0423/README.md)**: actual theorem at p=1/16 compiled with only standard axioms for every equal word length, under exactly two ones in each word. Complements [three-one formalization](Combinatorial-Games/Riis-Lean-Three-One-All-Lengths-0340/README.md); full Q2 higher-count formal coverage remains incomplete.
 

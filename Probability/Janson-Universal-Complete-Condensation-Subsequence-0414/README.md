@@ -12,3 +12,5 @@ Primary source: [Janson, Probability Surveys 9 (2012), Problems 19.40 and 19.41]
 
 Reproduce with an ordinary TeX Live installation: `pdflatex universal-complete-condensation-subsequence.tex`.
 
+
+**Further companions:** [Geometric width/profile/distance results](../Janson-Universal-Condensation-Width-Profile-0415/README.md), [bounded-deviation allocations](../Janson-Complete-Condensation-Bounded-Allocation-Rays-0416/README.md), and [uniform-increment paths](../Janson-Uniform-Increment-Allocation-Paths-0417/README.md). The general irregular allocation path case remains open.
