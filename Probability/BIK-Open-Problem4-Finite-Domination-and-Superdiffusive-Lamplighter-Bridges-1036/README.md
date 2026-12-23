@@ -1,0 +1,5 @@
+# Bridges can be farther from the origin and superdiffusive
+
+**Negative answers to both parts of Benjamini–Izkovsky–Kesten (2007), Open Problem 4.** An even four-step bridge on a fixed infinite abelian Cayley graph violates the proposed stochastic domination. For the symmetric switch–walk–switch lamplighter Cayley graph over Z^d, distances throughout any fixed interior fraction of an even-length bridge are order n^{d/(d+2)} with high probability, as is the maximum. When d≥3 this is superdiffusive by a power; even any fixed logarithmic enlargement of sqrt(n) is too small. The same order yields all positive midpoint/maximum moments.
+
+This does not claim a limiting multiplicative constant or process-law scaling. Our separate BIK range theorem answers Open Problems 2 and 3 and is not a prerequisite for these counterexamples. See prior note and dual exact mathematical audits; these are internal AI reviews, not external peer review or Lean verification. Verify sha256sum -c SHA256SUMS; compile twice with pdflatex paper.tex.

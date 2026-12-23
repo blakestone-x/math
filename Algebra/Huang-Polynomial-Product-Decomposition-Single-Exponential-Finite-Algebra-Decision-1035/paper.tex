@@ -1,0 +1,463 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\title{Single-exponential recognition of equal-cardinality product decompositions from polynomial equations}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Huang asked for more efficient algorithms for deciding whether a square
+system of degree at most $d$ is equivalent, under invertible input
+and output linear transformations, to $n$ squarefree univariate
+degree-$d$ polynomials. We give a deterministic decision algorithm
+using $d^{O(n)}$ operations in the coefficient field (for $d\ge2$)
+for geometric decomposability, in every characteristic. The method
+works entirely with finite reduced coordinate algebras of dimension
+at most $(d^n)^4$, avoiding a potentially large common splitting
+field and requiring no nonconstant-derivative hypothesis.
+Over a finite coefficient field it also decides decomposability
+with transformations defined over that field, and constructs the
+transformations using ordinary finite-field polynomial factorization.
+The algorithm is not claimed polynomial in the original input size;
+it improves the generic variable-count exponential approach by
+exploiting the structure of the problem.
+\end{abstract}
+
+\section{The decision problem and scope}
+
+Let $k$ be a field, $\overline k$ an algebraic closure, $n\ge1$ and
+$d\ge2$. Given $n$ polynomials $G_i\in k[x_1,\ldots,x_n]$
+of total degree at most $d$, write $G=(G_1,\ldots,G_n)^{\mathsf T}$.
+We ask whether there exist invertible input and output matrices
+$L,R\in\GL_n(\overline k)$ and monic, degree-$d$, squarefree
+univariate polynomials $f_i\in\overline k[t]$ such that
+\[
+       G(x)=R\big(f_1((Lx)_1),\ldots,f_n((Lx)_n)\big)^{\mathsf T}.
+       \tag{1}
+\]
+Monicity causes no loss because nonzero leading coefficients
+can be absorbed into $R$. We also consider the variant requiring
+$L,R,f_i$ defined over $k$, with $k$ a specified finite field.
+
+Equation (1) is the geometric form of Huang's Eq.~(1.1)
+in \cite{Huang}, p.~1 of the preprint. That source uses linear
+transformations over the algebraic closure in the surrounding
+geometric definitions; the displayed formula itself specifies
+the base field for the matrices. We address both scopes above.
+The source asks for an algorithm more efficient than general
+polynomial-system solving in quadratically many unknowns.
+Huang's later work \cite[Section 5.3.2]{Huang2} uses a
+determinant-of-Jacobian reconstruction method: for a decomposed
+system the determinant factors as a constant times a product of
+univariate derivative polynomials in the hidden linear forms.
+This supplies directions with nonconstant derivative factors,
+but constant derivatives supply none. The subsequent two-variable
+semilocal work \cite{Huang3} addresses a different problem.
+Our method does not use those derivatives and handles all squarefree
+univariate factors, including constant-derivative examples of
+degree a power of the characteristic.
+
+All complexity statements below count exact operations and
+equality tests in $k$, on densely encoded polynomials of degree
+at most $d$. Over arbitrary fields this is an arithmetic model,
+not a uniform bit-complexity assertion. Over finite fields we
+add the usual representation-dependent cost of field arithmetic
+and, for constructing explicit base-field matrices, finite-field
+factorization.
+
+\begin{theorem}\label{main}
+The geometric decision problem (1) admits a deterministic
+algorithm with $d^{O(n)}$ operations in $k$.
+For $k=\mathbb F_q$, deciding (1) with all data over $k$
+uses at most $d^{O(n)}\operatorname{poly}(\log q)$ field
+operations. In the affirmative base-field case the matrices and
+univariate factors can also be recovered with a number of field
+operations polynomial in $d^n$, $n$ and $\log q$, with
+randomized finite-field univariate factorization.
+\end{theorem}
+
+The method uses a geometric rank criterion. Its purely geometric
+form, also useful for arbitrary unequal factor cardinalities, is
+proved independently here for equal sizes to make this note
+self-contained.
+
+\section{A geometric fiber test}
+
+\begin{lemma}\label{fiber}
+Suppose $W\subseteq\overline k^n$ is finite with $|W|=d^n$.
+Call a one-dimensional direction $D$ good if every nonempty
+intersection $W\cap(x+D)$ has exactly $d$ points.
+Then $W$ is a linear image of a Cartesian product of $n$ sets
+of cardinality $d$ if and only if the good directions span
+$\overline k^n$. Under the additional requirement of a base-field
+transformation, the analogous criterion is that the good
+directions admitting representatives in $k^n$ span.
+\end{lemma}
+\begin{proof}
+Necessity follows by considering the input-axis directions of the
+product. Conversely choose $n$ independent good directions,
+with base-field representatives if required, and use them as an
+input basis. It suffices to prove that a nonempty finite subset
+$P$ of a product of $r$ coordinate spaces with at least $d$ points
+on each nonempty coordinate fiber has size at least $d^r$,
+with equality only for a box of side sizes $d$.
+
+This follows by induction on $r$. Projecting away any coordinate
+preserves the nonempty-fiber lower bound for all other coordinates:
+lift a point and vary one of the retained coordinates keeping
+the omitted coordinate fixed. The projection thus has size at
+least $d^{r-1}$ and every one of its points has at least $d$ lifts.
+If equality holds in the total size, equality holds for every
+such projection. For $r\ge2$, each projection is therefore a
+box by induction. Every single-coordinate projection then has
+size $d$ (project away a different coordinate). Their product
+contains $P$ and has the same size, hence equals $P$.
+The case $r=1$ is immediate. Applying this to $r=n$ proves
+the assertion.
+\end{proof}
+
+\section{Constructing the coordinate algebra}
+
+Set $h_i$ to be the degree-$d$ homogeneous part of $G_i$.
+A necessary condition for (1) is that $h_1,\ldots,h_n$
+have no common nonzero geometric zero: in a decomposition they
+are an invertible output transform of the powers of independent
+linear forms.
+
+This condition is tested by homogeneous linear algebra. Put
+$D=n(d-1)+1$. Test whether the degree-$D$ forms
+$x^\alpha h_i$ with $|\alpha|=D-d$ span all degree-$D$
+forms. If they do, there is no nonzero common zero. Conversely,
+in the absence of a nonzero common zero the $n$ homogeneous
+forms are a homogeneous system of parameters in a polynomial
+ring, and hence a regular sequence since the ring is
+Cohen--Macaulay. The Hilbert series of their quotient is
+\[
+ (1+t+\cdots+t^{d-1})^n,
+\]
+whose last nonzero degree is $D-1$. Thus the test is equivalent
+to the condition. If it fails, reject.
+
+The test and all analogous homogeneous linear algebra in
+degrees at most $D$ use matrices with $d^{O(n)}$ rows and
+columns: the number of monomials of degree at most $D$ is
+$\binom{n+D}{n} \le (e(n+D)/n)^n$.
+
+Assume the test passes. Construct the algebra
+\[
+                   A=k[x_1,\ldots,x_n]/(G_1,\ldots,G_n).
+\]
+We give details to justify the required complexity without a
+generic Gr\"obner-basis complexity assumption.
+The degree-leading ideal of $(G_1,\ldots,G_n)$ equals
+$(h_1,\ldots,h_n)$. Indeed, for a nonzero polynomial
+$F=\sum_i a_iG_i$, consider the maximum degree
+$M=\max_i(\deg a_i+d)$. If degree-$M$ cancellation occurs,
+the top-degree vector of the $a_i$ gives a homogeneous syzygy of
+the $h_i$. Since a regular sequence has its first syzygies
+generated by Koszul syzygies, this vector is a combination of
+$h_j e_i-h_i e_j$. Subtract from the coefficient vector the
+corresponding combination of $G_j e_i-G_i e_j$.
+The represented polynomial $F$ is unchanged and the maximum
+degree decreases, since these terms cancel its top coefficient
+vector. Repeat until no top cancellation remains. Thus the
+leading homogeneous component of $F$ lies in $(h_i)$,
+proving one containment; the reverse holds because each $h_i$
+is itself the leading form of $G_i$.
+
+Consequently the associated graded algebra of $A$ has the
+displayed Hilbert series, and
+\[
+                  \dim_k A=N:=d^n.
+\]
+One can choose monomial bases in each graded degree up to $D-1$
+by linear algebra modulo the homogeneous relations. For every
+monomial of degree at most $D$ find its homogeneous expression
+as a combination of these basis monomials and multiples of
+the $h_i$. Replace $h_i$ in each relation by $G_i$, making
+only lower-degree errors. Recursively reducing the lower terms
+gives the expressions modulo $(G_i)$. The associated graded
+identity proves that the chosen monomials are a basis of $A$.
+Multiplying basis monomials by $x_i$ requires degree at most $D$,
+so this computes the $n$ multiplication matrices. Successively
+applying them gives the entire multiplication table in
+polynomially many operations in $N,n,d$, in addition to the
+already bounded homogeneous linear algebra.
+
+It remains necessary that $A$ be geometrically reduced, because
+a squarefree univariate product has this property. This is
+tested by the trace pairing
+\[
+                   (a,b)\longmapsto \Tr(M_{ab}),
+\]
+where $M_{ab}$ is multiplication by $ab$ on $A$.
+After extending scalars to $\overline k$, any nonzero
+nilpotent lies in the radical of this pairing, since every
+multiple of a nilpotent is nilpotent and its multiplication
+matrix has trace zero. Conversely a finite reduced algebra
+over $\overline k$ is a finite product of copies of $\overline k$,
+on which this pairing is the ordinary nondegenerate dot
+product. Scalar extension preserves nonsingularity.
+Thus the pairing is nondegenerate exactly when $A$ is
+geometrically reduced, in every characteristic.
+Reject if it is degenerate. Otherwise $A$ is finite
+\'etale, and $A\otimes_k\overline k$ is the algebra of functions
+on the $N$ distinct geometric zeros $W$ of $G$.
+
+\section{Computing the good direction algebraically}
+
+We explain how to apply Lemma~\ref{fiber} without listing $W$
+or adjoining a common splitting field.
+
+\subsection{Operations on finite \'etale algebras}
+
+A finite \'etale $k$-algebra $T$ is presented by a finite
+basis and its multiplication table. Its ideals, quotients, and
+the identity of any ideal can be computed by linear algebra in
+$\dim_k T$. To find the ideal generated by a list, span all
+their products by the basis elements. This suffices since
+arbitrary products by elements of $T$ preserve that span.
+Every ideal is a direct factor of $T$; its identity is the
+unique element $e$ in the ideal satisfying $ea=a$ on a basis
+of that ideal (with $e=0$ for the zero ideal). These are linear
+equations. The element $e$ is idempotent.
+
+Over $\overline k$, the algebra is a function algebra on a finite
+point set. The quotient by the ideal generated by some functions
+corresponds precisely to their simultaneous zero set, and the
+identity of the ideal is the indicator of its complement.
+To retain the points where a function is nonzero, take the direct
+factor given by the ideal generated by the function; in that
+factor the function is invertible, with inverse found by solving
+a multiplication linear system. All these operations are
+polynomial in the algebra dimension and the number of
+generators. Tensor products and such direct factors remain
+finite \'etale.
+
+\subsection{Direction charts}
+
+In $A\otimes A$ use two sets of coordinate functions $s,t$.
+For each $j=1,\ldots,n$, impose $s_i=t_i$ for $i<j$ and
+retain the direct factor on which $s_j-t_j\ne0$.
+Call the resulting algebra $T_j$ and put in it
+\[
+                   v_i=\frac{s_i-t_i}{s_j-t_j}.
+\]
+Its dimension is at most $N^2$. Its geometric points are
+ordered pairs of distinct points of $W$ with first nonzero
+difference coordinate $j$, and $v$ is the normalized direction.
+Empty charts may be omitted. This lists candidate direction
+lines possibly with repetitions, which will be harmless.
+
+Every good direction occurs in at least one chart because a
+fiber of size $d\ge2$ contains two distinct points. Conversely
+all these candidate directions arise from genuine differences.
+It remains to filter the good ones.
+
+\subsection{Uniform fiber test over the base field}
+
+Fix one chart $T=T_j$ and put
+\[
+                   B=T\otimes A,\qquad C=B\otimes A.
+\]
+Use coordinate functions $x$ from the first extra factor
+and $y$ from the second. On geometric points of $C$ the
+condition $y-x\in Kv$ is exactly the vanishing of all minors
+\[
+                (y_i-x_i)v_\ell-(y_\ell-x_\ell)v_i.
+\]
+In $C$ compute the idempotent $e$ which is the indicator of
+this simultaneous zero set, using the ideal operation above.
+
+As a module over $B$, the algebra $C$ is free with a basis
+from the last $A$ factor and has rank $N$. Compute the
+characteristic polynomial $\chi(T_0)\in B[T_0]$ of
+multiplication by $e$ as a $B$-linear endomorphism, using
+a division-free characteristic polynomial algorithm
+over commutative rings \cite{Berkowitz}.
+At a geometric point of $B$, consisting of a candidate
+direction and a point $x\in W$, the specialized endomorphism
+is multiplication by the indicator of exactly those
+$y\in W$ in the fiber $x+Kv$. Hence if the fiber has size $m$,
+the specialized characteristic polynomial is exactly
+\[
+                     T_0^{N-m}(T_0-1)^m.
+\]
+These polynomials are distinct for distinct integers
+$0\le m\le N$, in every characteristic, because the multiplicities
+at $0$ and $1$ are distinct. Thus testing equality with
+$T_0^{N-d}(T_0-1)^d$ tests precisely $m=d$,
+without attempting to represent the integer $m$ by a single
+field element.
+
+In $B$, let $J$ be the ideal generated by all coefficient
+differences between $\chi(T_0)$ and
+$T_0^{N-d}(T_0-1)^d$. Its identity $b$ is the indicator of
+the bad pairs $(v,x)$, those for which $m\ne d$.
+Expand $b$ in a fixed $k$-basis $a_1,\ldots,a_N$ of $A$:
+\[
+                         b=\sum_{\ell=1}^N b_\ell\otimes a_\ell,
+                         \qquad b_\ell\in T.
+\]
+At a geometric point of $T$ all $b_\ell$ vanish exactly when
+the specialization of $b$ in $A\otimes\overline k$ is zero,
+which says that no $x\in W$ has a bad fiber.
+Therefore the quotient
+\[
+                        T^{\rm good}=T/(b_1,\ldots,b_N)
+\]
+retains exactly the good directions (with their candidate-pair
+labels). This is the desired filter, carried out entirely over
+the input coefficient field.
+
+\subsection{The rank test}
+
+Let $T_j^{\rm good}$ run over the filtered charts.
+Form the $k$-linear map
+\[
+ k^n\longrightarrow \bigoplus_j T_j^{\rm good},
+ \qquad
+ c\longmapsto\left(\sum_{i=1}^n c_i v_i\right)_j .
+\]
+It is injective if and only if its scalar extension to
+$\overline k$ is injective. Since the algebras split into
+copies of $\overline k$, that is exactly the statement that
+no nonzero linear functional vanishes on every good direction:
+the good directions span $\overline k^n$.
+Thus injectivity is the geometric criterion in
+Lemma~\ref{fiber}.
+
+The largest algebra used is $C$ with dimension at most
+$N^4$; all multiplication, ideal, quotient, characteristic
+polynomial and rank computations have cost polynomial in
+that dimension and in $n,d$. Since $N=d^n$, the arithmetic
+complexity is $d^{O(n)}$.
+
+\section{Equivalence to the polynomial decomposition}
+
+We have established a decision algorithm for the geometric
+product structure of the zero set $W$, conditional on passing
+the two necessary pretests in Section 3. These pretests
+necessarily hold for a positive instance of (1).
+We show that accepting the fiber rank test suffices for (1).
+
+Choose a basis of good directions and its coordinate map $L$.
+Then $LW=\prod_i V_i$ with $|V_i|=d$ by Lemma~\ref{fiber}.
+Set $f_i(t)=\prod_{a\in V_i}(t-a)$, monic and squarefree.
+Every polynomial of total degree at most $d$ vanishing on
+this product is a constant-coefficient linear combination
+of the $f_i(y_i)$. To see this, divide by these monic polynomials
+in successive variables. The quotients are constants, since the
+total degree is at most $d$, and the remainder has degree less
+than $d$ in each variable. The remainder still vanishes on
+the product; such a polynomial must be zero, by induction on
+the variables and the univariate root bound.
+
+Applying this to the $G_i(L^{-1}y)$ yields (1) with some
+constant matrix $R$. It is invertible because otherwise the
+degree-$d$ leading vector would be a singular linear
+combination of the coordinate $d$th powers. Over $\overline k$
+any nonzero vector in the kernel of that singular matrix has
+coordinate-wise $d$th roots, producing a nonzero common zero
+of the leading forms, contradicting the first pretest.
+This proves the geometric decision assertion of Theorem~\ref{main}.
+We emphasize that this equivalence is proved here rather than
+assuming a converse criterion about arbitrary degree-$d$
+vanishing-ideal bases.
+
+The construction produces the finite algebras of good directions
+and a rank certificate over $k$. To extract explicit geometric
+coordinates one can enumerate their geometric points in an
+algebraic extension where the algebras split and select a basis.
+No claim is made about the degree of a single common splitting
+field or uniform bit complexity of that geometric extraction.
+
+\section{Base-field transformations over finite fields}
+
+Let $k=\mathbb F_q$. In each good chart retain only the directions
+whose normalized coordinates satisfy $v_i^q-v_i=0$ for every $i$:
+take the quotient by these elements. This is computable by
+repeated squaring in $O(n\log q)$ multiplications per chart,
+and retains exactly the projective directions admitting
+$k$-rational representatives. The rank test is now precisely
+the base-field criterion in Lemma~\ref{fiber}. If it passes,
+one can choose $L$ over $k$.
+
+For explicit reconstruction, the coordinate functions $v_i$ in
+these finite \'etale algebras have all their geometric values
+in $k$. Simultaneously decompose their commuting multiplication
+matrices into common eigenspaces: factor the characteristic
+polynomial of one matrix into linear factors, decompose by
+its eigenspaces, and continue on each surviving space with
+the next matrix. The matrices are semisimple because after
+scalar extension they are diagonal multiplications; the
+eigenvalues are in $k$ by the filter. Each resulting common
+eigenvalue tuple is an actual normalized good direction.
+All factorizations have degree at most $N^2$, and ordinary
+randomized finite-field factorization gives polynomial cost
+in $N$ and $\log q$. Select a basis over $k$ from the listed
+directions by Gaussian elimination.
+
+Given $L$, compute the transformed polynomial vector
+$G(L^{-1}y)$. Its coefficient vectors of the pure powers
+$y_i^d$ form exactly the columns of $R$, since the $f_i$
+can be taken monic. Thus $R$ is determined over $k$ and
+invertible, and $R^{-1}G(L^{-1}y)$ gives the required
+univariate polynomials over $k$. No computation of a
+common splitting field of $W$ is necessary. This proves
+the remaining claims in Theorem~\ref{main}.
+
+When $d=1$, the input polynomials are affine linear, and the
+decomposition exists precisely when their linear coefficient
+matrix is nonsingular. This degenerate case is immediate.
+
+\section*{Limitations and literature status}
+The algorithm addresses square systems and equal cardinality
+$d$ with squarefree factors. It improves the generic exponential
+variable-count approach in \cite{Huang}; it is not a polynomial
+coefficient-input algorithm and does not seek to outperform
+all known algorithms on favorable subclasses.
+In particular the earlier Jacobian approach is credited;
+its factor-extraction mechanism is distinct from this
+finite-algebra fiber criterion, and our cost guarantee is
+different from polynomial-time results for suitable
+nonconstant-derivative instances. No general algorithm for
+higher-dimensional semilocal blocks, arbitrary nonsquare
+systems, or any specific cryptosystem is claimed.
+Targeted searches on December 23, 2026 found the earlier and
+subsequent Huang papers and related polynomial decoupling
+algorithms, but no matching general constant-derivative
+geometric fiber-algebra decision theorem.
+Archive coverage is limited and priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{Huang}
+M.-D. A. Huang, \emph{On product decomposition},
+Inform. Process. Lett. \textbf{181} (2023), 106344.
+\url{https://doi.org/10.1016/j.ipl.2022.106344};
+\url{https://arxiv.org/abs/2201.00653v1}.
+
+\bibitem{Huang2}
+M.-D. A. Huang, \emph{Last fall degree of semilocal polynomial systems},
+SIAM J. Appl. Algebra Geom. \textbf{10} (2026), 79--97.
+\url{https://doi.org/10.1137/21M1466293};
+\url{https://arxiv.org/abs/2311.02804}.
+
+\bibitem{Huang3}
+M.-D. A. Huang, \emph{On semi-local decomposition},
+J. Symbolic Comput. \textbf{133} (2026), 102483.
+\url{https://doi.org/10.1016/j.jsc.2025.102483}.
+
+\bibitem{Berkowitz}
+S.~J. Berkowitz, \emph{On computing the determinant in small
+parallel time using a small number of processors},
+Inform. Process. Lett. \textbf{18} (1984), 147--150.
+\url{https://doi.org/10.1016/0020-0190(84)90018-8}.
+\end{thebibliography}
+\end{document}
