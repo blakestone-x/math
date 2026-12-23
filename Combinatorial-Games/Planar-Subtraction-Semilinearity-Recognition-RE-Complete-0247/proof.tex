@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Semilinearity recognition is undecidable for ordinary nonnegative planar subtraction games}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The problem of deciding whether the set of losing positions of an ordinary finite two-heap subtraction game is semilinear is recursively-enumerable complete, even for a fixed base move set plus one variable horizontal move, with every move strictly decreasing the first heap and decreasing the second by zero or one. An exact ordinary-game embedding of a radius-two cellular automaton combines an input-decoded universal computation, an independent oscillator with growing return times, and an erasure wave moving faster than ordinary computational activity. On halting, the emitted wave leaves a simple expanding interval and the entire losing set is Presburger-definable. On nonhalting, an affine ray records infinitely many isolated pulses with gaps tending to infinity, preventing semilinearity. The positive recognition problem is semidecidable by enumerating candidate Presburger formulas and testing the recurrence identity, as already observed in prior work. We distinguish this decision result from the earlier counterexample to universal semilinearity.
+\end{abstract}
+\noindent\textbf{Status.} Complete analytic proof passed independent internal cold audit; exact supplementary author regression passed. No external review or formal verification.
+
+\section{The result}
+For a finite ordinary nonnegative move set \(D\subset\mathbb N_0^2\setminus\{(0,0)\}\), write \(P_D(x,y)\) for the losing indicator on the nonnegative quadrant with its usual normal-play wall. The independent question here is whether its entire losing set \(\mathcal P(D)\) is semilinear. Universal semilinearity had been conjectured by Gurvich--Vyalyi \cite[Conjecture 2]{gv} and was already refuted by the earlier planar counterexample of NHLOCAL (curated by Cinna Davis \cite{nh}). Our companion work \cite{planar,add} resolves the distinct Conjecture 1 (complexity of recognition at a binary position) and proves undecidable outcome equivalence. These do not themselves classify the problem of deciding semilinearity for a given ruleset. Jin \cite{jin} and the source discussion already give the positive-side semidecision by checking Presburger descriptions; we credit that argument. Searches on 23 December 2026 for the exact planar nonnegative semilinearity-recognition problem located no earlier corresponding undecidability classification. Priority remains provisional.
+
+\begin{theorem}
+There exist a fixed finite \(D_0\subset\mathbb N_{>0}\times\{0,1\}\) and fixed integers \(R>0,\delta\) such that the language
+\[
+ \{P\ge2:\ \mathcal P(D_0\cup\{(PR+\delta,0)\})\text{ is semilinear}\}
+\]
+is recursively-enumerable complete under computable many-one reductions. In particular semilinearity recognition for arbitrary finite nonnegative two-heap moves is undecidable, and is r.e.-complete.
+\end{theorem}
+This does not assert undecidability of the outcome of a specified finite position, nor does it identify semilinearity with the distinct outcome-segmentation notion of Larsson, Saha and Yokoo.
+
+\section{The credited upper bound}
+A subset of the nonnegative integer lattice is semilinear exactly when it is Presburger-definable (Ginsburg--Spanier \cite{gs}). Enumerate all Presburger formulas \(\phi(x,y)\) defining candidate subsets. Given a fixed finite move set \(D\), check the Presburger sentence
+\[
+ \forall x,y\ge0:\quad \phi(x,y)\ \longleftrightarrow\
+ \bigwedge_{(a,b)\in D}\neg\exists u,v\ge0\;\bigl(x=u+a,\ y=v+b,\ \phi(u,v)\bigr).
+\]
+Each formula is checked by decidability of Presburger arithmetic. In the class under consideration moves strictly reduce the first coordinate; for general nonnegative nonzero moves they reduce the sum, so induction gives uniqueness of the losing set satisfying this recurrence. Thus a formula passes if and only if it actually defines the losing set; if semilinear, some formula appears in the enumeration. This is the positive semidecision essentially given by \cite{jin} through the equivalent disjoint coverage identity. The same reasoning applies to arbitrary finite nonnegative move sets with all moves nonzero.
+
+\section{A radius-two ordinary planar embedding}
+The exact companion modular embedding \cite{planar} uses fixed horizontal cell width \(R\), permanent clock slots, forced winning inactive slots and unique ordered differences of active residues. A wire at horizontal-cell lag \(\ell\) and vertical row lag \(\tau\in\{0,1\}\) between distinct source \(u\) and target \(d\) becomes a move \((\ell R+d-u,\tau)\) whenever the first component is positive. The same proof by induction on first heap coordinate applies without change to a fixed radius-two cellular automaton: encode tape site \(j\) and time \(t\) in cell index
+\[
+ i=j+3t,\qquad (x,y)=(Ri+d,t)
+\]
+for each designated bit slot \(d\). A neighbor \(j+h\) in the earlier row, \(h\in\{-2,-1,0,1,2\}\), has cell lag \(3-h\in\{1,\ldots,5\}\) and row lag one. All wire first components are positive. Fixed same-cell circuits use earlier slots; clocks and forced inactive residues use the same safe mask differences. Initialization on row zero uses the earlier-row clock's missing input, and a horizontal impulse \(I(t,i)\) is NOR of a clock in horizontal cell \(i-1\), exactly one for \(i=0\). Blank state is coded by all zeros. A missing negative-cell neighbor in row \(t-1\) has original coordinate less than \(-3(t-1)\), hence blank for a radius-two quiescent automaton whose initial nonblank support lies in \(j\ge0\). This is the exact left-light-cone argument of \cite{planar} with radius two and shear three.
+
+The one-variable-marker initializer of \cite{add} also applies verbatim: one NOR gate negates \(I(t,i-P)\), with its one input move \((PR+\delta,0)\), \(\delta=d-u\) the fixed ordered slot difference. Its complement in the first-row multiplexer places a single input marker at site \(P\). The fixed origin seed is placed by \(I(t,i)\) on row zero. Only this one wire depends on \(P\), the mask and other moves are fixed, and its residue is different from every other wire type and protected against forcing-tap collisions. Thus the entire game is a fixed base plus one variable move, with all moves ordinary nonnegative. The full CA state is represented at the designated slots; all other active slots are fixed Boolean functions of earlier-row state bits, current initialization/clock signals and the same-cell earlier gates. This last fact follows directly from the finite circuit construction, and will be used to prove semilinearity of the whole losing set, not just selected output slots.
+
+\section{A fixed CA with a growing-gap oscillator and erasure}
+Let \(V\) be a fixed universal one-tape interpreter for binary codes \(z\) of machine/input pairs. Given such a nonempty code of length \(m\), set \(P=2^m+\operatorname{val}(z)\). On the computational track, the fixed origin seed starts a head on a blank nonnegative tape with an additional marker at site \(P\). The machine first counts the distance to the marker in binary, discards the leading one to recover exactly \(z\), and runs the universal interpreter. This is the fixed coordinate-decoding procedure of \cite{add}. It produces an absorbing halt-head state if and only if the encoded computation halts. It never enters negative tape sites. Standard one-head radius-one CA simulation gives a finite state alphabet with quiescent blank and an explicit designated halt predicate.
+
+On a disjoint track, starting from its own component of the same origin seed, simulate a fixed oscillator one-tape machine. It maintains a left marker at site zero and a right frontier marker, initially planted at site one. It repeatedly walks to the right frontier, moves that frontier one site farther right (erase the old and write the adjacent new marker), then walks back to site zero, entering a special pulse state there for exactly one update, clears that state and starts the next trip. This is implementable with fixed finite control and one head; all non-marker work sites are blank. On the origin site, designate an output bit one exactly in the pulse state. The pulse times are infinite, and their consecutive gaps tend to infinity: the \(n\)th trip goes from zero to a frontier whose distance increases by exactly one and returns, with a bounded number of additional marker-write/pulse operations. In particular the gap is at least twice the frontier's old distance and therefore diverges; the pulse is one for one update only. The initial seed itself can have pulse bit zero. The radius-one CA for the oscillator has quiescent blank and is independent of the universal computation track. Their product is a fixed radius-one CA with initial composite seed and the one input marker.
+
+Add a fresh erasure symbol \(E\) not in the product alphabet. Define the following fixed radius-two rule:
+\begin{enumerate}
+\item If the center symbol or any of its four distance-at-most-two neighbors is \(E\), write \(E\).
+\item Otherwise, if the center has the universal halt-head predicate, write \(E\).
+\item Otherwise apply the ordinary product radius-one transition to the three center-neighborhood symbols.
+\end{enumerate}
+In the third case there are no \(E\) symbols in the radius-two neighborhood, so the old product rule is defined. Encode the new alphabet injectively with quiescent blank all zero and a designated pulse bit one exactly on the ordinary oscillator pulse states (zero on \(E\)). The rule is fixed independent of \(P\).
+
+If \(V\) never halts on \(z\), rule 2 never applies and no \(E\) can appear: by induction the evolution is just the radius-one product, the oscillator runs unaltered, and at the origin its pulse bit records infinitely many isolated ones with gaps diverging.
+
+If \(V\) halts, it has exactly one head in the halt state. Let the first \(E\) be generated at site \(j_0\) and time \(T_0\). At that step the halted head has been erased. Before this step the universal head was unique and stationary upon halting; thereafter there is no possible remaining ordinary universal head to produce a second independent halt predicate, because a head can only be retained or transferred from an existing head and the halting head was stationary when erased. Thus \(E\) appears precisely on the expanding interval
+\[
+ E_t=\{j:|j-j_0|\le 2(t-T_0)\}\qquad(t\ge T_0),
+\]
+by the distance-two rule. Even without the last uniqueness observation, all triggers descend from the unique erased halt head and no other ordinary head survives. At time \(T_0\) the nonblank support is finite (the finite initial support has finite-speed propagation). Outside \(E_t\), any ordinary nonblank symbol at later times must descend from some ordinary nonblank symbol at \(T_0\) along radius-one dependencies, because the product rule is quiescent and any neighborhood containing \(E\) instead generates \(E\). Hence there is a finite \(B\) so that at time \(t\ge T_0\) every non-erasure nonblank position lies in \([-B-(t-T_0),B+(t-T_0)]\). Since the erasure interval grows at speed two around a fixed center \(j_0\), it covers that entire possible ordinary nonblank interval for all sufficiently large \(t\) (take \(t-T_0\ge B+|j_0|\), for example). Consequently for some finite \(T_1\ge T_0\), at every \(t\ge T_1\) the state is exactly \(E\) on \(E_t\) and blank everywhere else. All computational complexity has collapsed to a piecewise constant linear cone. This argument explains why the faster erasure speed is needed; an equal-speed wave would not automatically catch the outermost active frontier.
+
+\section{Nonhalting prevents semilinearity; halting ensures it}
+Apply the radius-two embedding of Section 3 to this single fixed CA with the variable marker initializer. The produced ruleset has the form \(D(P)\) in the theorem, and is computable from \(P\). Let \(d_*\) be the designated oscillator pulse-bit slot.
+
+If the universal computation never halts, the losing-indicator sequence along the affine ray
+\[
+  (x,y)=(R(3t)+d_*,t),\qquad t=0,1,\ldots
+\]
+contains exactly the oscillator's infinitely many isolated pulses, with unbounded (indeed diverging) gaps. An eventually periodic binary sequence with infinitely many ones has bounded gaps between successive ones, so this ray sequence is not eventually periodic. If the full losing set were semilinear then by Presburger definability its preimage under the displayed affine map would be definable in Presburger arithmetic on one nonnegative integer coordinate, hence ultimately periodic. The contradiction proves nonsemilinearity in the nonhalting case.
+
+If the universal computation halts, use the finite constants \(j_0,T_0,T_1\) of the preceding section. They need not be computable uniformly without knowing halting; existence suffices for semilinearity. For \(t\ge T_1\), on every encoded cell \(i=j+3t\ge0\), every state bit is a fixed Boolean combination of the affine conditions
+\[
+ i-3t-j_0\le 2(t-T_0),\qquad
+ i-3t-j_0\ge -2(t-T_0).
+\]
+Thus all designated state slots are Presburger-definable in that region, after converting from \((i,t,d)\) to actual game coordinate \(x=Ri+d\) using fixed residues and a fixed integer multiple. For every \(t\ge T_1+1\), the intermediate gates likewise are Presburger-definable: each earlier-row state input is the state bit at one fixed horizontal lag and vertical lag one (or zero for an absent cell), and every clock/column-zero/marker/row-zero signal is given by a fixed equality or inequality. Among these gates the same-cell Boolean circuit is finite and acyclic, so substitution of its fixed Boolean functions preserves definability. All clock and inactive slots are constants on their residue classes. Hence the entire late-row losing set, not only the encoded state slots, is Presburger-definable. For the finitely many earlier times \(0\le t\le T_1\), each CA configuration has finite support by the radius-two quiescent rule. All its state slot values beyond a finite horizontal index are blank. The gate circuit uses only finitely many fixed lagged input types (for this fixed \(P\)), and clock and impulse/row flags are eventually constant in the horizontal cell index on each such row. Consequently beyond a finite horizontal index on a given earlier row, every computational slot has a fixed constant value. Thus each of these finitely many rows is a finite union of finite exceptional positions and arithmetic-progression tails on the modular residue classes, hence Presburger-definable. Taking the finite union with the late-row part proves that the full losing set is Presburger-definable, and therefore semilinear.
+
+We have proved \(\mathcal P(D(P))\) semilinear if and only if \(V\) halts on the code \(z\). The computable map \(z\mapsto P=2^{|z|}+\operatorname{val}(z)\) reduces the recursively-enumerable complete halting language to semilinearity recognition in the claimed one-variable family. Together with the exact positive semidecision this proves r.e.-completeness. All moves are fixed nonnegative vectors except the one variable positive horizontal lag; every finite game position still has a terminating move graph.
+
+\begin{thebibliography}{9}
+\bibitem{gv} V. Gurvich and M. Vyalyi, \emph{On Computational Hardness of Multidimensional Subtraction Games}, Algorithms 14 (2021), 71. \url{https://doi.org/10.3390/a14030071}.
+\bibitem{nh} NHLOCAL, \emph{Larsson--Saha--Yokoo's periodicity and Gurvich--Vyalyi's semilinearity conjectures}, prior formal planar example submitted 27 November 2026, audit curated by Cinna Davis. \url{https://itsdavis.com/solved-conjectures/results/planar-subtraction-games/audit/}.
+\bibitem{gs} S. Ginsburg and E. H. Spanier, \emph{Semigroups, Presburger formulas, and languages}, Pacific J. Math. 16 (1966), 285--296.
+\bibitem{jin} J. Jin, \emph{Presburger Definability of Losing Positions in a Family of Two-Heap Subtraction Games}, arXiv:2612.10523v3, December 2026. \url{https://arxiv.org/abs/2612.10523}. Positive candidate-enumeration observation explicitly credited.
+\bibitem{planar} B. Stone, \emph{Computational universality of ordinary nonnegative two-heap subtraction games: the Gurvich--Vyalyi hardness conjecture and the planar equivalence problem}, companion manuscript, December 2026.
+\bibitem{add} B. Stone, \emph{Quantitative planar subtraction-game hardness and undecidable equivalence with a single varying move}, companion manuscript, December 2026.
+\end{thebibliography}
+\end{document}
+

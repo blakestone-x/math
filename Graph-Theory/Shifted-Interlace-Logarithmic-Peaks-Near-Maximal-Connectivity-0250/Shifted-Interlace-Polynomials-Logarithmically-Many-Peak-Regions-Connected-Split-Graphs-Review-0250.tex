@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\nul}{\operatorname{null}}
+\newcommand{\rk}{\operatorname{rank}}
+\begin{document}
+\title{Arbitrarily many separated peak regions in shifted interlace polynomials of connected split graphs}
+\author{Blake Stone\\Research review draft}
+\date{23 December 2026}
+\maketitle
+\begin{abstract}
+Deng and Zhang recently disproved the shifted vertex-nullity interlace-polynomial unimodality conjecture of Arratia, Bollobas and Sorkin. We strengthen the negative phenomenon: for every positive integer $k$, an explicit asymptotic family of connected split graphs has at least $k+1$ coefficient peak regions separated by strict valleys. The proof combines the binary symmetric-matrix realization from Deng--Zhang with independent blocks on a common clique and hierarchically separated central-limit scales. A block has both a tight nullity component and a broad component with positive Gaussian density away from zero. This allows successively larger scales to preserve the smaller peaks while introducing further peaks. A quantitative choice gives $\Omega(\log v)$ separated peak regions and vertex connectivity $\Omega((\log v)^2)$ on an infinite sequence of $v$-vertex connected split graphs. The result is about peak regions, allowing plateaus, not necessarily single-index strict local maxima.
+\end{abstract}
+
+\section{Statement and context}
+Let $A_G$ be the adjacency matrix of a finite simple graph $G$, over the field $\mathbb F_2$. Write
+\[
+ F_G(x)=q_G(1+x)=\sum_{S\subseteq V(G)} x^{\nul(A_G[S])}
+          =\sum_{j\ge0} c_j(G)x^j,
+\]
+where $q_G$ is the vertex-nullity interlace polynomial. A sequence of positions
+\[
+ u_0<v_1<u_1<\cdots<v_k<u_k
+ \quad\text{with}\quad c_{u_{i-1}}>c_{v_i}<c_{u_i}\quad(1\le i\le k)
+\]
+certifies $k+1$ separated peak regions. Indeed, choosing a maximum on each interval between the valley indices (and the two outside intervals) gives distinct peak regions; a maximal constant plateau of peak height is counted as one region.
+
+\begin{theorem}\label{thm}
+For each fixed integer $k\ge1$, there is an explicitly described sequence of finite connected split graphs $G_{k,N}$, $N=1,2,\ldots$, whose shifted vertex-nullity interlace polynomial has at least $k+1$ separated peak regions for all sufficiently large $N$. The same holds for $xq_{G_{k,N}}(1+x)$.
+\end{theorem}
+
+The original unimodality conjecture (Arratia--Bollobas--Sorkin, Conjecture 57) comprised two assertions. As explained by Deng and Zhang \cite{DZ}, the unshifted assertion already failed by Danielsen and Parker, while their December 2026 work refutes the shifted assertion, giving an explicit 2976-vertex connected graph and proving existence of an 84-vertex connected example. Their Section 2 realizes the random matrix law used below for one block. We retain their method and credit their resolution: the contribution here is arbitrary peak-region count, even among connected split graphs, not priority for the original counterexample.
+
+\section{The common-clique construction}
+For positive integer parameters $(m_i,n_i)$, $1\le i\le k$, take disjoint independent sets $A_i,B_i$ of sizes $m_i,n_i$. There are no edges among their combined vertices. The remaining vertices form one clique. This clique contains one vertex $z$ without neighbors in the independent set; for every independent vertex $u$ it contains a singleton-incidence vertex adjacent to precisely $u$ outside the clique. For every pair $(a,b)\in A_i\times B_i$ and every unordered pair $\{b,b'\}\subseteq B_i$, it also contains a pair-incidence vertex adjacent outside the clique exactly to the two listed vertices. No pair-incidence vertex joins different blocks. This specifies every edge, and each independent vertex has a singleton neighbor in the clique. The graph is simple, connected, and split. Its order is
+\[
+ 1+\sum_i \bigl(2(m_i+n_i)+m_in_i+\tbinom{n_i}{2}\bigr).
+\]
+
+Choose $S$ uniformly from all vertex subsets, by independent fair bits. The normalized coefficient $c_j(G)/2^{|V(G)|}$ is the probability that the resulting adjacency nullity is $j$.
+Put $T=S\cap\bigcup_i(A_i\cup B_i)$ and let $l$ be the number of selected clique vertices. The incidence matrix from $T$ to these $l$ vertices is $X$; set $M=XX^\top$ and $p=X\mathbf 1=\operatorname{diag}M$. The clique adjacency is $I+\mathbf1\mathbf1^\top$ in characteristic two. If $y$ and $w$ are the independent-set and clique coordinates of a kernel vector and $t=\mathbf1^\top w$, the clique equations give $w=X^\top y+t\mathbf1$. Substitution in the remaining equations and the definition of $t$ proves the kernel is linearly isomorphic to that of
+\[
+ \begin{pmatrix}1+l&p^\top\\ p&M\end{pmatrix}.
+\]
+This derivation includes $l=0$ (then $t=0$ is forced). Since $p^\top y=y^\top My=0$ for $y\in\ker M$, we have $p\in\operatorname{im}M$. Congruence using any solution of $Mu=p$ eliminates the border except for one scalar. The selection bit of $z$ does not affect $X$ except by adding a zero column, hence does not affect $M$. It makes that scalar independent and fair conditional on all other choices. Therefore
+\[
+ \nul(A_G[S])\ \stackrel{\rm law}=\ \xi+\sum_{i=1}^k X_i,
+ \qquad \xi\sim\operatorname{Bernoulli}(1/2),
+ \tag{1}
+\]
+where the $X_i$ are independent block nullities and $\xi$ is independent of them. To see the block independence, $M$ is block diagonal and each block depends only on independent selection bits specific to that block; the common clique has disappeared from $M$.
+
+\begin{lemma}\label{lem:block}
+For a block with parameters $(m,n)$, let $J\sim\operatorname{Bin}(m,1/4)$ and $B\sim\operatorname{Bin}(n,1/2)$, independently. Conditional on $(J,B)$ choose a uniform $J\times B$ binary matrix $R$ and an independent uniform symmetric $B\times B$ binary matrix $W$. The block nullity in (1) has law
+\[
+ X=J-\rk R+\nul(W|_{\ker R}). \tag{2}
+\]
+Here the last nullity is that of the bilinear form restricted to $\ker R$.
+\end{lemma}
+\begin{proof}
+Conditional on the selected independent vertices, each allowed off-diagonal entry of $M$ is the bit of its pair-incidence vertex. Each diagonal is an independent fair bit conditional on all pairs, because of its singleton-incidence vertex. Within the selected $A$-vertices the off-diagonal entries vanish. The number $J$ of those with diagonal zero has the displayed binomial law, independently of $B$. Eliminate diagonal-one $A$-vertices by symmetric row/column operations. The remaining cross matrix $R$ is uniform given the diagonal pattern; the surviving $B$-block stays uniform symmetric independently of the cross rows, because its original independent uniform symmetric law is merely translated by fixed outer products of the eliminated cross rows. The residual matrix is
+\[
+ \begin{pmatrix}0&R\\R^\top&W\end{pmatrix}.
+\]
+For a kernel vector $(u,y)$, first $y\in\ker R$; then $R^\top u=Wy$ is solvable exactly when $Wy$ annihilates $\ker R$, since $\operatorname{im}R^\top=(\ker R)^\perp$. The admissible $y$ form the radical of the restricted bilinear form and each has a solution space of dimension $J-\rk R$. This proves (2). Conditional on $R$, the restriction is uniform symmetric: every symmetric form on a given subspace extends to the ambient vector space by extending a basis.
+\end{proof}
+
+\section{Two asymptotic scales of one block}
+For an integer $h\ge1$ set
+\[
+ m=80h^2+100h,\qquad n=40h^2,\qquad
+ \sigma=5h,\qquad D=J-B.
+\]
+Its mean and variance are
+\[
+ \mathbb E D=25h,\qquad
+ \operatorname{Var}D=25h^2+\frac{75}{4}h.
+\]
+The central limit theorem for independent bounded summands (or the elementary binomial CLT applied to the two independent binomials) yields
+\[
+ D/\sigma \ \Longrightarrow\ Y=5+Z,\qquad Z\sim N(0,1).
+\]
+Put $\rho=\Pr(Y<0)=\Phi(-5)>0$.
+
+\begin{lemma}\label{lem:limit}
+Along this sequence of parameters:
+\begin{enumerate}
+\item $X/\sigma\Longrightarrow \max(Y,0)$;
+\item $\Pr(D<0)\to\rho$, and the family of subprobability laws of $X$ restricted to $D<0$ is asymptotically tight: for every integer $K\ge1$,
+\[
+ \limsup_{h\to\infty}\Pr(D<0,\ X\ge K)\le2^{1-K};
+\]
+\item deterministically $X\ge D_+$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $j\ge b$, a uniform $j\times b$ matrix fails full column rank with probability at most $(2^b-1)2^{-j}\le2^{b-j}$ by a union bound over nonzero vectors. Transposing gives the analogous full row rank estimate for $b\ge j$. Thus on $D\ge L$ the conditional failure probability is at most $2^{-L}$, and if full column rank holds, (2) gives $X=D$. On $D\le-L$, full row rank gives $X=\nul(S)$ for a uniform symmetric matrix $S$ of order $-D$.
+
+For every dimension $d$, a uniform symmetric matrix $S$ has $\mathbb E(2^{\nul S})<2$ (also true for $d=0$). Indeed for each nonzero vector $v$ the vector $Sv$ is uniform, since an invertible basis change reduces the equations $Sv=0$ to zero first column of an equally uniform symmetric matrix. Therefore the expected kernel size is $1+(2^d-1)2^{-d}$. Markov's inequality proves a uniform bound $\Pr(\nul S\ge K)\le2^{1-K}$. For fixed $L$, the CLT and continuity give $\Pr(|D|\le L)\to0$; let $h\to\infty$ and then $L\to\infty$ in the preceding bounds. This proves the tightness assertion, and also $X/\sigma-D_+/\sigma\to0$ in probability. Finally $J-\rk R\ge\max(J-B,0)$ in (2), so $X\ge D_+$. 
+\end{proof}
+
+\section{Separated scales and proof of Theorem \ref{thm}}
+For each fixed $k$ and integer $N\ge2$ use $h_i=N^i$, $1\le i\le k$, with the parameters of Lemma \ref{lem:limit}. Write $\sigma_i=5h_i$, $D_i=J_i-B_i$, and $L_N=\xi+\sum_iX_i$. For every fixed $0<a<b$, we claim
+\begin{equation}
+ \Pr(a\sigma_i\le L_N\le b\sigma_i)
+ \ \longrightarrow\ \rho^{\,k-i}\Pr(a\le Y\le b).
+ \label{eq:scale}
+\end{equation}
+Indeed, for $j>i$, if $D_j\ge0$ while $L_N\le b\sigma_i$, the deterministic inequality $X_j\ge (D_j)_+$ forces $0\le D_j/\sigma_j\le b\sigma_i/\sigma_j$. The probability tends to zero by the continuous limiting law of $D_j/\sigma_j$. A finite union bound excludes these events. On the event $E_i=\bigcap_{j>i}\{D_j<0\}$, all larger-scale contributions divided by $\sigma_i$ tend to zero in subprobability by Lemma \ref{lem:limit}. Explicitly, for every $\varepsilon>0$, choose fixed $K$ large and use the tightness estimate and a union bound; $(k-i)K/\sigma_i<\varepsilon$ eventually, and then take $K\to\infty$. Smaller-scale contributions divided by $\sigma_i$ tend to zero in probability since $X_j/\sigma_j$ converges in law and $\sigma_j/\sigma_i\to0$ for $j<i$. The border bit is bounded. Independence gives $\Pr(E_i)\to\rho^{k-i}$ and $E_i$ is independent of $X_i$. Apply the usual two-sided $\varepsilon$-interval squeeze to the event $E_i\cap\{a\le L_N/\sigma_i\le b\}$ using $X_i/\sigma_i$, then let $\varepsilon\downarrow0$. Both positive endpoints are continuity points of the law of $\max(Y,0)$, proving \eqref{eq:scale}.
+
+There is also a uniformly positive mass on bounded indices: $\Pr(\bigcap_j\{D_j<0\})\to\rho^k$. Choose a fixed $K$ so large that $k2^{1-K}<\rho^k/4$. The union bound and the tightness in Lemma \ref{lem:limit} show that
+\[
+ \liminf_{N\to\infty}\Pr(L_N\le kK+1)\ge 3\rho^k/4.
+\]
+Hence for sufficiently large $N$ at least one index $u_0$ in $[0,kK+1]$ has normalized coefficient at least $\rho^k/(2(kK+2))$.
+
+For $1\le i\le k$ define disjoint integer intervals
+\[
+ V_i=[\sigma_i,2\sigma_i]\cap\mathbb Z,\qquad
+ U_i=[4\sigma_i,6\sigma_i]\cap\mathbb Z.
+\]
+Eventually they occur in the displayed order following the initial bounded interval, because $\sigma_{i+1}/\sigma_i=N$. Let $\overline v_i$ and $\overline u_i$ be the arithmetic mean of the probabilities $\Pr(L_N=j)$ over their respective intervals. From \eqref{eq:scale},
+\[
+ \sigma_i\overline v_i\longrightarrow \rho^{k-i}\Pr(1\le Y\le2),\quad
+ \sigma_i\overline u_i\longrightarrow\tfrac12\rho^{k-i}\Pr(4\le Y\le6).
+\]
+Let $\varphi$ denote the standard normal density. The first limiting probability is at most $\varphi(3)$ and the second, after division by two, at least $\varphi(1)>\varphi(3)$. Consequently $\overline v_i<\overline u_i$ eventually. For $i>1$, the ratio $\overline v_i/\overline u_{i-1}$ tends to zero since both scaled means have finite positive limits and $\sigma_{i-1}/\sigma_i=1/N$. Also $\overline v_1\to0$, so it is eventually below the initial bounded-index lower bound. Choose $v_i\in V_i$ attaining the minimum normalized coefficient and $u_i\in U_i$ attaining the maximum. The minimum is at most its interval mean and the maximum at least its mean. Thus for all sufficiently large $N$,
+\[
+ u_0<v_1<u_1<\cdots<v_k<u_k,\qquad
+ \Pr(L_N=u_{i-1})>\Pr(L_N=v_i)<\Pr(L_N=u_i).
+\]
+Multiplication by the common factor $2^{|V(G)|}$ preserves all strict inequalities. Multiplication of the polynomial by $x$ shifts the indices without affecting them. This proves the theorem.
+\hfill$\square$
+
+
+\section{A quantitative sequence with logarithmically many peak regions}
+The previous proof permits $k$ to grow if the scales are chosen with a sufficiently large fixed geometric ratio. We record a quantitative strengthening.
+\begin{theorem}\label{thm:quant}
+There is an infinite sequence of connected split graphs on $v$ vertices with $\Omega(\log v)$ separated peak regions and vertex connectivity $\Omega((\log v)^2)$.
+\end{theorem}
+\begin{proof}
+We retain the parameters and notation of Lemmas \ref{lem:block} and \ref{lem:limit}. The Berry--Esseen bound for independent bounded summands gives an absolute $C$ such that, uniformly in real $u$ and integer $h\ge1$,
+\[
+ \big|\Pr(D/(5h)\le u)-\Phi(u-5)\big|\le C/h.
+ \tag{3}
+\]
+Indeed the sum of absolute third centered moments is at most the sum of variances; the standard-deviation normalization therefore has Berry--Esseen error $O(1/h)$. Changing its standard deviation from $\sqrt{25h^2+75h/4}$ to $5h$ introduces an additional $O(1/h)$ uniformly, by the boundedness of $|t|\varphi(t)$. The same bound, enlarging $C$ if needed, holds for a strict inequality by taking the left limit of the continuous normal CDF.
+
+We also have the useful conditional estimate
+\[
+ 0\le\mathbb E[X-D_+\mid J,B]\le2. \tag{4}
+\]
+For a uniform $j\times b$ matrix, the short-side rank defect $V=\min(j,b)-\rk R$ satisfies $\mathbb E 2^V\le2$, by counting kernel vectors of $R$ or $R^\top$. The restricted symmetric nullity has the same exponential-moment bound proved above, conditional on $R$. Jensen's inequality bounds each expected nullity by one; (2) gives (4). In particular $\mathbb E[X\mid D<0]\le2$ whenever that event has positive probability, and $\mathbb E X\le7\sigma$: indeed $\mathbb E D_+\le25h+\sqrt{25h^2+75h/4}\le32h$ and $32h+2\le35h$.
+
+Choose large absolute positive integers $H,R$ in that order or simultaneously below, where $R>1$. For every $k\ge1$ take $h_i=Hk R^{i-1}$, $\sigma_i=5h_i$. We show that all the needed strict inequalities hold with these same constants, independently of $k$. Write $P_i=\Pr(D_i<0)$ and $Q_{j,i}=\Pr(D_j\le2\sigma_i)$ for $j>i$. The normal density is bounded by one. Thus (3) gives
+\[
+ |P_j-\rho|\le C/h_j,\qquad
+ Q_{j,i}\le \rho+C/h_j+2\sigma_i/\sigma_j.
+\]
+Since $\sum_j h_j^{-1}\le2/H$ for $R\ge2$, and $\sum_{j>i}\sigma_i/\sigma_j\le1/(R-1)$, we can choose $H,R$ so large that the sums of the respective relative errors satisfy
+\[
+ \frac{2C}{\rho H}+\frac{2}{\rho(R-1)}\le\frac12.
+\]
+By $\prod(1-e_j)\ge1-\sum e_j$ for $0\le e_j\le1$, and $\prod(1+e_j)\le\exp(\sum e_j)$, this proves simultaneously
+\[
+ \prod_{j>i}P_j\ge\tfrac12 \rho^{k-i},\qquad
+ \prod_{j>i}Q_{j,i}\le2\rho^{k-i},\qquad
+ \prod_{j=1}^k P_j\ge\tfrac12\rho^k.
+ \tag{5}
+\]
+Empty products cause no exception.
+
+As before use $V_i=[\sigma_i,2\sigma_i]\cap\mathbb Z$ and $U_i=[4\sigma_i,6\sigma_i]\cap\mathbb Z$. If $L=\xi+\sum_jX_j$ is in $V_i$, nonnegativity and $X_j\ge(D_j)_+$ force $D_i\le2\sigma_i$ and all $D_j\le2\sigma_i$, $j>i$. Independence, (3), and (5) show
+\[
+ \Pr(L\in V_i)\le0.004\,\rho^{k-i}.
+ \tag{6}
+\]
+Here we choose $H$ large enough that $\Phi(-3)+C/H<0.002$; for example the standard Mills bound $\Phi(-3)\le\varphi(3)/3<0.0015$ suffices.
+
+For the lower bound, let $E_i=\bigcap_{j>i}\{D_j<0\}$. Conditional on $E_i$, the expected sum of all other contributions apart from $X_i$ satisfies
+\[
+ \mathbb E[L-X_i\mid E_i]\le1+7\sigma_i/(R-1)+2k .
+\]
+By Markov's inequality it exceeds $\sigma_i/2$ with conditional probability at most $14/(R-1)+6/(5H)$, which we ensure is at most $1/10$. The variable $X_i$ is independent of both $E_i$ and all the other contributions. By (3), enlarging $H$ if necessary, the event $4.5\sigma_i\le D_i\le5.25\sigma_i$ has probability at least $1/4$: the limiting normal interval has mass at least $0.75\varphi(0.5)>1/4$. By (4), the event $X_i-D_{i,+}>\sigma_i/4$ has probability at most $8/\sigma_i$, which can be made at most $1/50$ by increasing $H$. Hence $\Pr(4.5\sigma_i\le X_i\le5.5\sigma_i)\ge0.23$. On that event, and $L-X_i\le\sigma_i/2$, the sum lies in $U_i$. Independence and (5) give
+\[
+ \Pr(L\in U_i)\ge\tfrac12\rho^{k-i}(0.23)(0.9)>0.1\,\rho^{k-i}.
+ \tag{7}
+\]
+All numerical inequalities are strict with slack; the elementary Gaussian bounds follow directly from the formula for $\varphi$.
+
+Conditional on $\bigcap_j\{D_j<0\}$, the mean of $L$ is at most $2k+1\le3k$. Markov and (5) give $\Pr(L\le6k)\ge\rho^k/4$. Some index in $[0,6k]$ has mass at least $\rho^k/(28k)$. By (6)--(7), the average mass in $V_i$ is at most $0.004\rho^{k-i}/\sigma_i$, and that in $U_i$ is at least $\rho^{k-i}/(30\sigma_i)$ (use $2\sigma_i+1\le3\sigma_i$). Ensure $5H>6$, $R>6$, $0.004/(5H)<\rho/28$, and $0.12<\rho R$. These inequalities are compatible with the previous choices by further increasing $H,R$. They imply that each valley average is below the previous peak average (or the initial bounded-index mass for $i=1$) and its own peak average. The separated-interval argument of Theorem \ref{thm} therefore supplies $k+1$ peak regions for every $k$.
+
+Finally, the graph order formula yields $v\le C_0 (Hk)^4R^{4(k-1)}$ for an absolute $C_0$ once $H,R$ are fixed. It follows that $\log v=O(k)$. Every independent vertex has at least $n_1+1=40(Hk)^2+1$ clique neighbors, with equality for vertices of $A_1$. Removing fewer than this many vertices leaves a nonempty clique and every surviving independent vertex still has a clique neighbor, and hence leaves a connected graph. This proves the claimed vertex-connectivity lower bound; in fact equality holds by deleting the clique neighborhood of an $A_1$ vertex, leaving it isolated with other vertices still present. Both stated orders follow.
+\end{proof}
+\section{Scope and reproducibility}
+The graph family is fully specified by $(k,N)$ and no probabilistic choice of graph is needed. The probability space is simply the uniform random induced vertex subset in a fixed graph. The proof is asymptotic for each fixed $k$ and does not give optimized finite sizes or an explicit threshold $N_0(k)$. It establishes arbitrary separated peak regions, not strict adjacent-index peaks, circle-graph realizability, nor an optimized logarithmic constant or a characterization of the maximum possible peak count. Theorem \ref{thm:quant} gives a logarithmic lower bound on an infinite sequence of graph orders, not every graph order. A primary-literature search on 23 December 2026 for shifted vertex-nullity interlace polynomial together with multiple peaks, multimodality, and connected split graphs found Deng--Zhang's recent two-peak result but no matching arbitrary-peak-region theorem. This search is not an exhaustive novelty guarantee.
+
+\begin{thebibliography}{9}
+\bibitem{DZ} Q.~Deng and C.~Zhang, \emph{A counterexample to the unimodality of the shifted vertex-nullity interlace polynomial}, arXiv:2612.05747v1, 3 December 2026. \url{https://arxiv.org/abs/2612.05747}. In particular, Section~2 and its matrix formula (1).
+\bibitem{ABS} R.~Arratia, B.~Bollobas and G.~B.~Sorkin, \emph{The interlace polynomial of a graph}, Journal of Combinatorial Theory, Series B \textbf{92} (2004), 199--233, Conjecture~57.
+\bibitem{DP} L.~E.~Danielsen and M.~G.~Parker, \emph{Interlace polynomials: Enumeration, unimodality and connections to codes}, Discrete Applied Mathematics \textbf{158} (2010), 636--648.
+\end{thebibliography}
+\end{document}
