@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\DP}{P_{\mathrm{DP}}^*}
+\title{The dual DP color function is always eventually quasipolynomial}
+\author{Blake Stone\\Independent research manuscript for review}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every finite simple graph has an eventual quasipolynomial dual DP color function of period dividing two. On all sufficiently large even palettes, the maximum is exactly the balanced chromatic polynomial of the all-negative signed graph. On odd palettes, a finite-defect induction gives a finite list of polynomial coloring counts from which the eventual maximum is selected. We further give a computable graph characterization of eventual polynomiality by cyclic quotients associated with the 2-connected blocks; the least eventual period is either one or two and decidable from the graph. This answers Mudrock--Sharbel's Question 5 for every complete graph of order at least four, and gives the eventual version of their Question 4 for all finite simple graphs, not just complete graphs. The result contrasts with the companion nonquasipolynomial constructions for the ordinary (minimized) DP color function.
+\end{abstract}
+
+\section{Definitions and prior scope}
+For a graph $G=(V,E)$ on $n$ vertices and $m$ edges, a full $q$-fold DP cover assigns a palette of $q$ labels to every vertex and a permutation matching to every edge. A proper correspondence coloring picks one label per vertex and avoids all matched pairs. The dual DP color function $\DP(G,q)$ is the \emph{maximum over full covers}; this fullness requirement is essential and follows the definition of Mudrock--Sharbel~\cite{MS}. The maximum over partial covers would instead be trivially $q^n$.
+
+For even $q$, there is a special full cover: identify all palettes with $[q]$, pair up the labels using a fixed-point-free involution $\iota$, and on every edge forbid pairs related by $\iota$. In signed-graph language, an all-negative edge forbids opposite signed colors, so this is the all-negative signed graph on its balanced palette with no zero. Let
+\[
+ B_G(q)=\sum_{\substack{A\subseteq E\\(V,A)\ \mathrm{bipartite}}}
+                 (-1)^{|A|}q^{c(A)}
+\]
+where $c(A)$ is the number of components including isolated vertices. This is the balanced chromatic polynomial of the all-negative signed graph (viewed as a polynomial in the even palette variable, and evaluated formally on all integers). Indeed, in the special cover each bipartite component has $q$ assignments satisfying all of its forbidden matches, whereas a nonbipartite component has none. The signed chromatic polynomial interpretation is classical; our claim is its extremality for large even palettes.
+
+Mudrock--Sharbel~\cite[Theorem 3]{MS} determined the dual DP function of $K_4$, proving non-eventual-polynomiality and equality with this signed polynomial at every even palette. Their Question 4 asks equality at \emph{all} even palettes for all complete graphs, and Question 5 asks whether every complete graph on at least four vertices has a non-eventually-polynomial dual function; their Theorem 6 gives partial asymptotic bounds. We resolve Question 5 in full, and establish the stronger-in-graph-scope eventual version of Question 4, without claiming its remaining small even palettes. The universal eventual quasipolynomial statement is a different regularity result, not logically implied by the already-proved nonpolynomial example. Targeted primary literature searches on December 22--23, 2026 found these questions and the known $K_4$ theorem but no matching universal eventual result. Priority remains provisional.
+
+\begin{theorem}\label{main}
+For every finite simple graph $G$, there exists a polynomial $O_G(q)$ with integer coefficients and a threshold $q_0(G)$ such that
+\[
+ \DP(G,q)=
+ \begin{cases}
+ B_G(q)&\text{for every even }q>2^m,\\
+ O_G(q)&\text{for every odd }q\ge q_0(G).
+ \end{cases}
+\]
+In particular the dual DP color function is eventually quasipolynomial of period dividing two.
+\end{theorem}
+
+\section{Defects and inclusion--exclusion}
+For a full cover $H$ of $G$, let $N_H(A)$ count assignments satisfying all forbidden matching equations along edges of $A\subseteq E$. Then the cover's proper coloring count is $\sum_A(-1)^{|A|}N_H(A)$. For a connected nonempty edge-subgraph $W$ (its vertices are the endpoints of its edges), fix a spanning tree. Each root label extends to at most one satisfying assignment along $W$, since the tree matching equations determine every label from the root. Let $f_H(W)$ count these satisfying assignments on $W$ alone, independent of the spanning tree used to calculate it, and define its nonnegative defect by
+\[
+ d_H(W)=
+ \begin{cases}
+ q-f_H(W)& W\text{ bipartite},\\
+ f_H(W)& W\text{ nonbipartite}.
+ \end{cases}
+\]
+For an isolated vertex we use $f_H=q$ and defect zero. For a simple cycle $C$, write $D_H(C)=d_H(C)$. Equivalently $D_H(C)$ counts moved root labels of the cycle holonomy for even length, and fixed root labels for odd length. If $A$ has nontrivial connected components $W_i$ and $s$ isolated vertices, then
+\[
+ N_H(A)=q^s\prod_i f_H(W_i).\tag{1}
+\]
+In particular for the formal reference of $B_G$ the connected factors are $q$ for bipartite components and zero for nonbipartite ones.
+
+Whenever $W$ is bipartite, use any spanning tree; a root label yields a satisfying assignment on $W$ precisely when it is fixed by every fundamental-cycle holonomy. Each fundamental cycle is even, so a union bound gives
+\[
+ d_H(W)\le \sum_{C\ \mathrm{fundamental}}D_H(C).\tag{2}
+\]
+If $W$ is nonbipartite, choose any odd simple cycle $C$ in it. Every satisfying assignment restricts to a satisfying assignment on $C$, and each of the latter extends in at most one way to connected $W$. Thus
+\[
+ d_H(W)\le D_H(C).\tag{3}
+\]
+
+Let $\rho(A)=n-c(A)$ be the rank, and write
+\[
+ R(A,q)=
+ \begin{cases}q^{c(A)}&(V,A)\text{ bipartite},\\0&\text{otherwise},\end{cases}
+ \qquad
+ \Delta_H(A)=(-1)^{|A|}(N_H(A)-R(A,q)).
+\]
+Then $\sum_A\Delta_H(A)$ is the cover count minus $B_G(q)$. A bare-cycle subset $A=E(C)$ has
+\[
+ \Delta_H(A)=-D_H(C)q^{n-|C|}.\tag{4}
+\]
+
+\begin{lemma}[Charging wrong-sign subsets]\label{charge}
+If $\Delta_H(A)>0$ then
+\[
+ \Delta_H(A)\le
+ q^{c(A)-1}\sum_{\substack{C\text{ simple cycle of }G\\|C|\le\rho(A)}}D_H(C).
+ \tag{5}
+\]
+In particular only defects on strictly shorter cycles than the largest possible component size are needed for a positive term.
+\end{lemma}
+\begin{proof}
+Suppose first $(V,A)$ is bipartite. Then $N_H(A)\le q^{c(A)}$, so positive difference requires $|A|$ odd. Telescoping (1) and using (2) bounds the difference by $q^{c(A)-1}$ times the sum of defects on fundamental cycles of chosen component spanning trees. We show these trees can be chosen so that their fundamental cycles have length at most $\rho(A)$. If each nontrivial component has at most $\rho(A)$ vertices this is automatic. Otherwise one component $W$ has exactly $\rho(A)+1$ vertices and all other vertices are isolated. If $W$ is a tree the difference vanishes. If $W$ is a bare cycle it is even and $|A|$ is even, excluded. Every other cyclic connected simple graph has a vertex of degree at least three: a connected graph of maximum degree two is a path or cycle. Extend a three-edge star at such a vertex to a spanning tree. That tree is not a path, so its diameter is at most $|V(W)|-2$; each fundamental cycle has length at most $|V(W)|-1=\rho(A)$. Their sum is bounded by the displayed sum over all simple cycles of the allowed lengths.
+
+Next suppose $(V,A)$ is nonbipartite. Its reference count is zero, so a positive difference requires $|A|$ even. Choose a nonbipartite component and its shortest odd cycle $C$. Its satisfying assignment count is at most $D_H(C)$ by (3); other components have at most $q$ root assignments, giving $\Delta_H(A)\le D_H(C)q^{c(A)-1}$. If the component's size is at most $\rho(A)$ the desired bound follows. Otherwise it has $\rho(A)+1$ vertices and is the only nontrivial component. If its shortest odd cycle uses fewer vertices than the component, again $|C|\le\rho(A)$. If it uses all vertices, any extra edge is a chord of this odd Hamiltonian cycle and creates a strictly shorter odd cycle by splitting it into two cycles of opposite parity. Thus the component must be a bare odd cycle, which has odd $|A|$ and cannot produce a positive term. This completes the proof.
+\end{proof}
+
+Define the nonnegative weighted sum
+\[
+ S_H(q)=\sum_{C\text{ simple cycle}}D_H(C)q^{n-|C|}.
+\]
+Every positive subset contribution in (5) is at most $S_H(q)/q$, since for the charged cycles $q^{c(A)-1}=q^{n-\rho(A)-1}\le q^{n-|C|-1}$. All bare cycles are negative or zero by (4), and every other nonpositive term can be discarded in an upper estimate. Consequently,
+\begin{equation}\label{comparison}
+ \sum_A\Delta_H(A)\le
+       -S_H(q)+2^m S_H(q)/q.
+\end{equation}
+For $q>2^m$, this is strictly negative unless all cycle defects vanish. In the even case the fixed-point-free involution has every defect zero, so attains $B_G(q)$. This proves the even part of Theorem~\ref{main} and also forces zero cycle defects for every maximizing full cover in that range.
+
+\section{Uniformly bounded defects in odd maximizers}
+For two covers of the same graph with disjoint label sets, concatenate their matching permutations block-diagonally. On each connected $W$, the number of satisfying assignments adds: all labels in a connected assignment must belong to the same matching block. Thus every connected-subgraph defect $d_H(W)$ is additive under this operation, both in the bipartite case (since palette sizes add) and nonbipartite case. Appending any number of two-label fixed-point-free involution blocks contributes zero to every defect and increases the palette by arbitrary nonnegative even increments. In particular any defect profile realized by some odd-palette cover is realized by a padded cover on every sufficiently large odd palette, with all its defects fixed.
+
+\begin{lemma}\label{bounded}
+There exists a constant depending only on $G$ which bounds all connected-subgraph defects $d_H(W)$ in every maximizing full cover $H$ at every sufficiently large odd palette $q$.
+\end{lemma}
+\begin{proof}
+We prove inductively that all simple-cycle defects of length at most $L$ in such maximizers are bounded independently of sufficiently large odd $q$, for $L=3,\ldots,n$. If there are no cycles the conclusion is immediate; otherwise start with $L=3$, where the shorter-cycle bound is vacuous. Assume all simple-cycle defects of length less than $L$ are bounded.
+
+For any connected edge-subgraph $W$ on fewer than $L$ vertices, its defect is bounded by those shorter-cycle defects via (2)--(3) (forests have defect zero). The same holds if $W$ has exactly $L$ vertices but is not a bare cycle. Indeed, if bipartite, it is a tree or a connected cyclic graph with a vertex of degree at least three, so the branched spanning-tree argument from Lemma~\ref{charge} uses only cycles of length at most $L-1$. If nonbipartite, it has some odd cycle of length less than $L$: otherwise a shortest odd Hamiltonian cycle must either have a chord, giving a shorter odd cycle, or the graph is a bare odd cycle, excluded. Thus in the stated maximizers the following \emph{short profile} consists of bounded nonnegative integers:
+\[
+ \bigl(d_H(W): W\text{ connected},\
+   |V(W)|<L\text{ or }[|V(W)|=L,\ W\text{ not a bare cycle}]\bigr).
+\]
+Only finitely many such $W$ exist, and only finitely many profiles occur. For each profile occurring among the maximizing odd-palette covers in the induction range, select one finite odd cover which realizes it, at any one such palette. Pad it with two-label blocks as needed on all sufficiently large odd palettes. There are finitely many profiles, thus one common finite lower palette threshold suffices for these padded representatives. Moreover \emph{all} connected-subgraph defects of every such representative are bounded uniformly: they are unchanged by padding and come from a finite set of original covers.
+
+Fix a sufficiently large odd $q$, and let $H$ be a maximizer. Let $\widehat H$ denote the padded representative with the same short profile. For every edge subset $A$ of rank less than $L-1$, all its components have fewer than $L$ vertices, so (1) gives identical counts for $H$ and $\widehat H$. The same is true for any rank-$L-1$ subset not a bare cycle of length $L$: either every nontrivial component has fewer than $L$ vertices, or there is a single nontrivial component on $L$ vertices that is not a bare cycle. In both cases the short profile fixes its count. Isolated vertices have factor $q$ for both. Consequently all these inclusion-exclusion terms cancel in the comparison.
+
+The remaining subset collection consists of bare cycles of lengths at least $L$ and nonbare subsets of rank at least $L$. Set
+\[
+ S_{\ge L}=\sum_{|C|\ge L}D_H(C)q^{n-|C|}.
+\]
+The contribution of $H$'s bare cycles to the remaining difference from reference is exactly $-S_{\ge L}$. For any other remaining subset with positive $\Delta_H(A)$, Lemma~\ref{charge} charges only cycles of length at most $\rho(A)$. The cycles of length at least $L$ contribute at most $S_{\ge L}/q$ to this bound as before. The shorter cycles have bounded defects by induction, and multiply $q^{n-\rho(A)-1}\le q^{n-L-1}$, so together contribute at most a constant times $q^{n-L-1}$. Discarding nonpositive nonbare terms and summing over at most $2^m$ subsets, the total remaining difference from reference for $H$ is at most
+\begin{equation}\label{tail}
+ -(1-2^m/q)S_{\ge L}+O_G(q^{n-L-1}).
+\end{equation}
+The constant here may depend on the previous induction bounds, hence only on $G$. If $L=n$, there are no nonbare subsets of rank at least $L$, so the same expression holds with empty error contribution.
+
+For $\widehat H$, all connected-subgraph defects are bounded. For a bipartite $A$, telescoping (1) gives $|N_{\widehat H}(A)-R(A,q)|=O_G(q^{c(A)-1})$; for a nonbipartite $A$, use one bounded nonbipartite component defect and bound all remaining factors by $q$, giving the identical estimate. All remaining subsets have rank at least $L-1$, so the sum of the absolute remaining differences from reference of $\widehat H$ is $O_G(q^{n-L})$, uniformly over the finite set of representatives.
+
+Since $H$ maximizes the count, its remaining difference from reference cannot be less than that of $\widehat H$, by the cancellation of all other terms. Combining the last estimate with \eqref{tail} yields
+\[
+ -O_G(q^{n-L})\le -(1-2^m/q)S_{\ge L}+O_G(q^{n-L-1}),
+\]
+hence $S_{\ge L}=O_G(q^{n-L})$ for sufficiently large odd $q$. In particular the sum of all $D_H(C)$ for cycles of length exactly $L$ is bounded, since each multiplies $q^{n-L}$ in this nonnegative sum. Each individual defect is therefore bounded. This completes the induction.
+
+Finally every connected-subgraph defect is bounded by (2) or (3) using cycles of length at most $n$. There are finitely many such subgraphs; taking a maximum over their bounds finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, odd part]
+Lemma~\ref{bounded} supplies finitely many possible full connected-subgraph defect profiles in all maximizing covers of sufficiently large odd palette size. For each profile ever occurring in that range choose one finite odd cover realizing it, and pad with two-label blocks; thus all these profiles are simultaneously realizable on every sufficiently large odd palette.
+
+For a fixed profile, formula (1) expresses its intersection count at any edge subset as a product of integer-coefficient polynomial factors: $q-d(W)$ for bipartite components, $d(W)$ for nonbipartite ones, and $q$ for isolated vertices. Inclusion-exclusion gives a fixed integer-coefficient polynomial for the proper count of that profile. The dual DP function is therefore the maximum of a finite collection of such polynomials for every sufficiently large odd integer $q$. Any two polynomials are eventually ordered (or identical), so one polynomial attains this maximum throughout a final range. Denote it by $O_G(q)$. Together with the even result this proves eventual quasipolynomiality of period dividing two.
+\end{proof}
+
+\section{Deciding whether the eventual period is one or two}
+The comparison inequality gives an exact finite graph criterion for the eventual quasiperiod. We derive an effective characterization in terms of blocks and cycle parities. A block here means a maximal 2-connected subgraph, a bridge, or an isolated vertex; every simple cycle lies in a 2-connected block.
+
+For a connected graph $B$, let $\Pi(B)$ be the quotient of its graph fundamental group by the normal closure of the words of all even simple cycles (based at any fixed vertex). The fundamental group of a graph is free on its cotree edges, after choosing a spanning tree. All words and presentations here are computable by finite enumeration. Orientations and conjugation choices do not affect the normal closure or the conditions on fixed points.
+
+\begin{lemma}\label{cyclic}
+If $B$ is bipartite, then $\Pi(B)$ is trivial. If $B$ is 2-connected and nonbipartite, then $\Pi(B)$ is cyclic, generated by the image of an arbitrary initial odd cycle. One can effectively compute an integer $d_B\ge0$ with $\Pi(B)\cong\mathbb Z/d_B\mathbb Z$ (where $d_B=0$ denotes the infinite cyclic group), and a list of integer exponents $a_C$ representing the words of all odd simple cycles as powers of that generator. All $a_C$ are odd and $d_B$ is even.
+\end{lemma}
+\begin{proof}
+In the bipartite case, all fundamental cycles relative to a spanning tree are even, and their words generate the whole free group, hence the quotient is trivial.
+
+For the second case choose an odd cycle as an initial subgraph. Build $B$ by an open ear decomposition starting at this cycle. For completeness, the construction exists because every component outside the current 2-connected subgraph must have neighbors at at least two distinct vertices of it, or their unique common attachment would disconnect $B$ after its deletion. A shortest path through such a component with two distinct attachment endpoints is an ear; adding it preserves 2-connectivity. Once all vertices are included, add any remaining edge as an ear of length one. Thus every intermediate graph remains 2-connected and contains the initial odd cycle.
+
+In a 2-connected nonbipartite graph, for any two distinct vertices $u,v$ there are simple $u$--$v$ paths of both parities. To see this, use two vertex-disjoint paths from $\{u,v\}$ to distinct vertices of an odd cycle, by the vertex version of Menger's theorem, permitting a length-zero path when an endpoint is already on the cycle. No single vertex deletion separates the two sets since the graph is 2-connected, the first set has size two, and the cycle has at least three vertices. Truncate these disjoint paths at their first cycle contacts. Joining them via the two complementary arcs of the odd cycle gives simple paths of opposite parity.
+
+Choose a spanning tree of the initial odd cycle by omitting one edge, so the free group initially has one generator $t$. At every ear, extend the spanning tree by all its edges except one; this adds exactly one free generator. Its endpoints already belong to the old graph, so there exists an old simple path of the same parity as the ear by the preceding observation. This path together with the new ear forms an even simple cycle. Its relator word in cotree generators contains the new generator exactly once, with exponent $1$ or $-1$, and otherwise involves only old generators. Therefore imposing that even-cycle relator expresses the new generator in the old ones. Repeating along the ears expresses every generator as a power of the original $t$ after imposing these selected even-cycle relations. Each selected relation eliminates a new generator rather than adding a relation on old ones; hence all remaining even simple cycle relators become powers $t^{b_C}=1$. The quotient is cyclic of order $d_B=\gcd_C |b_C|$, with the gcd of an empty or all-zero set defined as zero. All substitutions are effective word manipulations on finite lists. The same substitutions give the exponent $a_C$ for every odd simple cycle.
+
+The graph has a parity homomorphism from its fundamental group to $\mathbb Z/2\mathbb Z$, assigning a loop its length modulo two. It kills all even-cycle relators and sends the chosen odd-cycle generator to $1$. Therefore each $b_C$ is even and each $a_C$ is odd, proving the remaining assertions.
+\end{proof}
+
+\begin{lemma}[The cyclic quotient dichotomy]\label{dichotomy}
+For a 2-connected nonbipartite graph $B$, the quotient in Lemma~\ref{cyclic} is either infinite cyclic or cyclic of order two. In the infinite cyclic case every odd simple cycle represents $t$ or $t^{-1}$.
+\end{lemma}
+\begin{proof}
+Use the same open ear decomposition starting at an odd cycle. Initially the assertion holds. If the intermediate group has already become cyclic of order two, elimination of the new ear generator shows the next quotient is a quotient of this group, and parity ensures it is nontrivial, so it remains of order two.
+
+Suppose instead the old quotient is infinite cyclic and all old odd simple cycles have exponent $+1$ or $-1$ (all even cycle exponents are zero by definition). For a fixed new ear between $u,v$, choose a simple old $u$--$v$ path $P$ of the same parity. Impose the even cycle formed by this path and the ear, which eliminates the new free generator. Before imposing any other new even cycle relations, the resulting group is still infinite cyclic. In additive notation assign integer gains to the oriented old edges, with reverse edges having opposite gains, using the old quotient homomorphism (tree edges have gain zero); let $g(Q)$ be the sum along any oriented $u$--$v$ path $Q$. The chosen relation makes the ear's gain equal to $g(P)$, so the exponent on the new simple cycle formed by the ear and $Q$ is $g(P)-g(Q)$ up to reversal. Every new simple cycle contains the entire ear, since its internal vertices have degree two at this stage.
+
+The exchange graph of simple $u$--$v$ paths in the old graph is connected, where an exchange replaces one subpath by an internally disjoint subpath with the same endpoints, yielding a new simple path. Indeed, given current and target paths, follow their common prefix until they diverge, then follow the target until its first subsequent intersection with the remaining current path; replace the intervening current segment. This cannot revisit the common prefix since the target is simple, so yields a simple path and strictly increases their common prefix. Repetition reaches the target. Each nontrivial exchange forms a simple cycle in the old graph; hence it changes the path gain by zero if it preserves path-length parity, or by $+1$ or $-1$ if it flips parity.
+
+If some old path $Q$ of the same parity as $P$ has gain different from $g(P)$, follow any exchange sequence from $P$ to $Q$ and stop at the first same-parity path with different gain. Its preceding path must have opposite parity, since a parity-preserving exchange has zero gain change. That preceding path has gain $g(P)+1$ or $g(P)-1$: it was reached from a same-parity path of gain $g(P)$ by a parity flip, and all intervening opposite-parity exchanges preserve gain. Therefore the first differing same-parity path has gain $g(P)+2$ or $g(P)-2$. The corresponding new even cycle imposes $t^2=1$; parity then forces the resulting group to be exactly cyclic of order two.
+
+Otherwise every same-parity path has gain $g(P)$, so no new even cycle relator changes the infinite cyclic group. For any opposite-parity path $Q$, follow an exchange sequence from $P$ to $Q$. The final transition from the same parity to opposite parity changes gain by $+1$ or $-1$, and all later exchanges preserve gain. Thus $g(Q)-g(P)=\pm1$. Every new odd cycle consequently has exponent $\pm1$ as required. This preserves the induction invariant until the order-two case first occurs, if ever.
+\end{proof}
+
+\begin{theorem}\label{classification}
+The dual DP color function of a finite simple graph is eventually polynomial if and only if every nonbipartite 2-connected block has infinite cyclic quotient after imposing all even simple cycles as relations. In that case its eventual polynomial is $B_G(q)$. Otherwise its least eventual quasiperiod is exactly two. In particular eventual polynomiality of the dual DP color function is decidable.
+\end{theorem}
+\begin{proof}
+By the charging inequality, for every sufficiently large palette the polynomial $B_G(q)$ is attained as the dual DP maximum if and only if some full cover at that palette has zero defect on all cycles. For an even palette this always holds. We characterize existence on odd palettes.
+
+Normalize matching permutations on a spanning tree, so the remaining permutations are a homomorphism from the graph fundamental group to the symmetric group. All even cycles have zero defect precisely when their holonomies are identity, equivalently this homomorphism factors through the quotient by even cycles. On a 2-connected nonbipartite block, Lemma~\ref{dichotomy} gives two possibilities. If the quotient is cyclic of order two, its generator acts by an involution, which on an odd palette has a fixed label. The odd cycle chosen as generator then has a positive defect. If the quotient is infinite cyclic, every odd simple cycle represents the generator or its inverse. One may represent the generator by a fixed-point-free permutation on every odd palette $q\ge3$: use one orbit of length three, and pair the remaining labels. Hence all even holonomies are trivial and every odd cycle holonomy is fixed-point-free.
+
+A bipartite block causes no obstruction because its natural cover has zero defect on every simple cycle; a bridge or isolated vertex causes none either. Every simple cycle lies in exactly one 2-connected block, and a spanning forest of the whole graph can be formed by combining spanning trees of its blocks. Thus actions on the common palette can be chosen independently on cotree edges of different blocks, with all spanning-tree edges identity. Shared cutvertices use the same label set, and no simple cycle involves edges of different blocks. Zero cycle defect holds globally at an odd palette $q\ge3$ exactly when every nonbipartite block has infinite cyclic quotient.
+
+In that case all sufficiently large odd palettes attain $B_G(q)$, as do all sufficiently large even palettes. If some block has order-two quotient, every odd cover has a positive defect, so for every sufficiently large odd palette the dual maximum is strictly below $B_G(q)$. The even subsequence always equals $B_G(q)$, and Theorem~\ref{main} gives a polynomial odd subsequence. An eventual polynomial is forced to equal $B_G$ by the even subsequence, impossible in the latter case. The least eventual period is exactly two there. The graph criterion is effective by Lemma~\ref{cyclic} and finite cycle enumeration.
+\end{proof}
+
+\section{Complete graphs and the named questions}
+\begin{corollary}[Mudrock--Sharbel Question 5]
+For every $n\ge4$, the dual DP color function of $K_n$ is not eventually polynomial. Its eventual quasipolynomial has least period exactly two.
+\end{corollary}
+\begin{proof}
+It suffices to prove that on odd $q$ every full cover of $K_n$ has some positive cycle defect. Otherwise restrict to a $K_4$ on vertices $1,2,3,4$ and relabel palettes so every edge incident to vertex $1$ has the identity matching. Let $\alpha,\beta,\gamma$ denote the oriented permutations on edges $23,24,34$ respectively. The three 4-cycles through vertex $1$ then give the equations
+\[
+ \alpha\gamma=1,\qquad \beta\gamma^{-1}=1,\qquad
+ \alpha^{-1}\beta=1,
+\]
+using a consistent right-action convention (equivalent equations are obtained under the opposite convention). They imply $\alpha=\beta=\gamma=\alpha^{-1}$, so $\alpha$ is an involution. On an odd label set every involution has a fixed point. The triangle $123$, whose holonomy equals $\alpha$ or its inverse, therefore has positive fixed-point defect. This contradicts the assumption that every cycle defect vanishes.
+
+By \eqref{comparison}, for every sufficiently large odd $q$ the maximum is strictly less than the polynomial $B_{K_n}(q)$. By Theorem~\ref{main} it equals this same polynomial on every sufficiently large even $q$. If the dual function were eventually polynomial, that polynomial would agree with $B_{K_n}$ on infinitely many integers and hence identically, impossible on the odd subsequence. The eventual period divides two and cannot be one.
+\end{proof}
+
+Theorem~\ref{main} also supplies eventual equality in the signed comparison of Question 4 for every graph. We leave the all-even-palette question at small $q$ open, as well as explicit formulas or general computable thresholds for the odd polynomial in the true period-two case. No claim that the ordinary minimized DP function is eventually quasipolynomial is made; it has different extremal behavior.
+
+\begin{thebibliography}{9}
+\bibitem{MS} J.~A.~Mudrock and G.~Sharbel, On polynomial representations of dual DP color functions, Discussiones Mathematicae Graph Theory 46(1) (2026), 67--90. \href{https://arxiv.org/abs/2407.04807}{arXiv:2407.04807v1}, Theorem 3, Questions 4--5 and Theorem 6.
+\end{thebibliography}
+\end{document}
+

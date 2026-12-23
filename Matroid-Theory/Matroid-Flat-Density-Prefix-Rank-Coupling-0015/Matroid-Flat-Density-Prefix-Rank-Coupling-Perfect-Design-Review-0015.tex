@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\title{Flat-size comparison and sharp random rank processes for uniformly dense matroids}
+\author{Blake Stone}
+\date{December 22, 2026}
+\maketitle
+\begin{abstract}
+We give a pathwise comparison for the whole random-order prefix-rank process of a matroid from upper bounds on the cardinalities of its flats of every rank. A perfect matroid design with the specified flat sizes attains equality in the comparison. For a uniformly dense matroid on $kr$ elements of rank $r$, the direct sum of $r$ parallel classes of size $k$ is an exact simultaneous minimizer of all prefix-rank paths in stochastic order. This implies sharp fixed-cardinality subset-rank counts, multivariate rank invariants under uniform order, and stochastic inequalities for the maximum weight of a basis under random weight assignment. A contraction-minor decomposition extends the result beyond uniform density. An independent exponential-arrival variant treats weighted flat capacities and nonintegral densities. The conditional rank-increase computation is classical; the contribution is the exact finite-population path coupling and its consequences.
+\end{abstract}
+\section{Flat-size comparison}
+For a finite matroid $M$ on $n$ elements, the flat $\operatorname{cl}(A)$ is the closure of $A$, with $\rk(\operatorname{cl}(A))=\rk(A)$. For a uniformly random permutation $\pi$ of its ground set write $X_t=\rk(\{\pi_1,\ldots,\pi_t\})$, including $X_0=0$. We compare rank paths coordinatewise. Let the full rank be $r$, and choose integers
+\[
+ 0\le u_0<u_1<\cdots<u_r=n
+\]
+when $r>0$, such that every flat of rank $j$ has size at most $u_j$. These assumptions imply $u_j\ge j$, and $u_j\le n-r+j$. Define a time-inhomogeneous pure-birth chain $Y$ starting at $Y_0=0$ and with the transitions at each $t=0,\ldots,n-1$:
+\begin{equation}\label{transition}
+ \Pr(Y_{t+1}=j+1\mid Y_t=j)
+ =\frac{n-u_j}{n-t}\quad\text{when } j<r,\ t\le u_j.
+\end{equation}
+All other mass stays at $j$. When $j=r$ the chain is absorbed. No reachable state has $t>u_j$: initially $0\le u_0$, and if $t=u_j$ the chain advances with probability one and $u_{j+1}\ge u_j+1$. Thus the transition is always well-defined, and $Y_n=r$ because $u_{r-1}<n$. For $r=0$, all ranks are zero and the statements below are trivial.
+
+\begin{theorem}\label{main}
+The complete prefix-rank path $X$ of $M$ stochastically dominates $Y$: there is a coupling with $X_t\ge Y_t$ for all $0\le t\le n$ almost surely. If every flat of rank $j$ has size exactly $u_j$, the two path distributions coincide. Conversely, if any flat has size strictly less than its corresponding bound, the coupling has a strict inequality at some coordinate with positive probability. Thus equality for any strictly increasing functional on comparable distinct paths holds precisely when every flat has its prescribed size.
+\end{theorem}
+\begin{proof}
+Condition on the actual prefix $A$ of size $t$ and rank $j$. The next element is uniform among the $n-t$ outside $A$, and it raises rank precisely when it lies outside $\operatorname{cl}(A)$. Hence the conditional probability of a rank increase is
+\[
+ q(A)=\frac{n-|\operatorname{cl}(A)|}{n-t}\ge\frac{n-u_j}{n-t}.
+\]
+Generate the next element using fresh independent randomness: draw a uniform number on $[0,1]$ and use it to select the rank-increasing class with probability $q(A)$, then choose uniformly within the indicated class. Empty classes are never selected. This is exactly uniform next-element sampling. Use the same uniform number for the transition of $Y$ at its current rank. The uniforms are independent of the joint past, so $Y$ has the stated transition law. If $X_t=Y_t$, the probability threshold for $X$ is at least the threshold for $Y$. If $X_t>Y_t$, the integer ranks differ by at least one, and each increment is either zero or one; order cannot be broken in one step. Induct to obtain the coupling. If all flats have prescribed size, the transitions of $X$ are already exactly \eqref{transition} depending solely on $j,t$, so $X$ and $Y$ have the same law.
+
+For strictness choose a flat $D$ of rank $j$ with $|D|<u_j$. Its basis of size $j$ has positive probability of appearing as the first $j$ elements of a uniform permutation, and then $\operatorname{cl}(A)=D$. If there is already a strict inequality at any previous time with positive probability, we are done. Otherwise $X_j=Y_j$ almost surely and on the indicated event both ranks equal $j$. Since $|D|<u_j$, necessarily $j<r$, and $q(A)$ is strictly larger than the transition probability of $Y$ at this state. The shared fresh uniform variable gives a strict inequality at time $j+1$ with positive probability. This includes $j=0$ by taking the empty prefix. The equality characterization follows since strictly increasing functionals are pointwise ordered in the coupling.
+\end{proof}
+
+Such matroids with every flat size depending only on its rank are commonly called perfect matroid designs. The theorem makes no assertion that an arbitrary sequence of upper bounds is realized by one. If a realizing matroid exists, it is a simultaneous stochastic minimizer; all realizing matroids have the same prefix-rank distribution. In general the explicit chain remains a valid lower comparison.
+
+For example, one can always use $u_j$ equal to the largest size of a rank-$j$ flat in a fixed class of matroids with fixed $n,r$, provided the class is nonempty. This sequence strictly increases below $r$: a flat of rank $j<r$ can be enlarged by adjoining a point outside it, yielding a flat of rank $j+1$ containing at least one new element. For loopless matroids one may also use bounds derived from girth, representation over a finite field, or density.
+
+\section{Uniform density and exact occupancy}
+A matroid of positive rank $r$ is uniformly dense if
+\[
+ |A|\le \frac nr\rk(A)\qquad(A\subseteq E).
+\]
+In particular it is loopless. If $n=kr$ with positive integer $k$, use $u_j=kj$. These sizes are realized by the partition matroid $P=\bigoplus_{i=1}^r U_{1,k}$, because a rank-$j$ flat consists of exactly $j$ whole parallel classes.
+\begin{corollary}\label{uniform}
+For uniformly dense $M$ on $kr$ elements of rank $r$, the full rank path under a uniform permutation dominates the path of $P$. Equality for a strictly increasing comparable-path functional holds precisely for $M\cong P$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{main}. If all flats have sizes $kj$, then rank-one flats have size $k$, and these partition the loopless ground set into $r$ parallel classes. Their simplification has size and rank $r$, so is free. This means exactly that $M$ is $P$.
+\end{proof}
+
+The rank of a uniformly chosen size-$m$ subset of $P$ is the number of nonempty selected parallel classes. Its distribution is
+\[
+ \Pr(\rk_P(S)=j)=\frac{\binom rj[z^m]((1+z)^k-1)^j}{\binom{kr}m}
+\]
+for $0\le m\le kr$, $0\le j\le r$, with the zero-power convention. Thus the cumulative sums of this expression give exact simultaneously sharp upper bounds on $\Pr(\rk_M(S)\le s)$ for every threshold $s$ and cardinality. For independent retention with a common probability $p\in[0,1]$, condition on cardinality; the resulting rank in $P$ is binomial with parameters $r,1-(1-p)^k$. Therefore all homogeneous retention laws, exchangeable laws, and the corresponding univariate rank moments and ordinary Tutte comparisons are included. In particular at the uniform fractional base point $p=1/k$ this yields
+\[
+ \frac{\E\rk_M(S)}{r}\ge 1-(1-1/k)^k,
+\]
+with equality for $P$. This is a comparison at that point, not an assertion about the infimum defining the correlation gap of each uniformly dense matroid.
+
+In the rank-word formulation of the Derksen $\mathcal G$-invariant, uniform random permutations yield its normalized coefficients. Prefix coordinatewise order is exactly the order by cumulative sums of rank increments. Corollary~\ref{uniform} therefore gives every upper-set inequality of that finite poset for the normalized $\mathcal G$-invariant, not coefficientwise order of individual rank words.
+
+There is also a direct consequence for weighted optimization under random assignment. Fix nonnegative weights $w_1\ge\cdots\ge w_n$ and assign them by a uniform random permutation of the labels of elements. The matroid greedy theorem gives the maximum weight of a basis (with any tie convention) as
+\[
+ W_M=\sum_{t=1}^n w_t(X_t-X_{t-1})
+     =\sum_{t=1}^n(w_t-w_{t+1})X_t,\qquad w_{n+1}=0.
+\]
+Every coefficient in the second expression is nonnegative. Therefore $W_M$ itself stochastically dominates the corresponding basis weight in $P$, with the exact finite population comparison, not merely an expectation approximation.
+
+\section{An extension by contraction minors}
+Let $E=E_1\sqcup\cdots\sqcup E_m$ be any ordered partition into nonempty blocks, and let
+\[
+ M_i=(M/(E_1\cup\cdots\cup E_{i-1}))|E_i.
+\]
+Assume each $M_i$ is uniformly dense of positive rank $r_i$ and integer density $k_i=|E_i|/r_i$. Define $P_i=\bigoplus_{j=1}^{r_i}U_{1,k_i}$ on each corresponding block.
+\begin{corollary}
+The full uniform-permutation rank path of $M$ stochastically dominates that of $P_1\oplus\cdots\oplus P_m$. Equality for any strictly increasing comparable-path functional requires $M$ to be a direct sum of the indicated balanced partition matroids on the blocks.
+\end{corollary}
+\begin{proof}
+For every $A\subseteq E$,
+\[
+ \rk_M(A)\ge \sum_{i=1}^m\rk_{M_i}(A\cap E_i).
+\]
+Indeed telescope $\rk_M(A)$ over the intersections of $A$ with successive blocks. Each marginal rank increase with preceding context restricted to $A$ is at least the marginal with the entire preceding blocks by submodularity, and the latter is exactly the rank in $M_i$. The equality of full ranks follows by telescoping on all of $E$.
+
+A uniform permutation can be sampled by first drawing its interleaving of block indices and then independent uniform permutations within each block, conditional on that interleaving. Use the same interleaving for the two paths and apply Corollary~\ref{uniform} independently to the within-block permutations. The pointwise displayed inequality and the blockwise couplings give the asserted order at all prefix times. For strict equality, if the displayed pointwise rank inequality is strict at any subset $A$, that subset has positive probability as a prefix of a uniform permutation, and the coupled path inequality is strict with positive probability. Hence equality requires the rank function to coincide with the direct sum of the $M_i$. Likewise if some $M_i$ is not its corresponding $P_i$, the strict blockwise path comparison at some block prefix gives a global strict path comparison under the common interleaving. This establishes the claimed equality statement.
+\end{proof}
+
+In particular one may take an ordered decomposition into uniformly dense contraction minors, when all its positive densities are integral, such as the principal-minor decomposition of a matroid with that property. Any loop block can be omitted from the rank process and the corresponding labels interleaved identically. No integrality of principal densities is asserted for general matroids.
+
+\section{Weighted exponential arrival and nonintegral density}
+Let every element $e$ have an independent exponential arrival time of nonnegative rate $w_e$ (rate zero means infinite time). At time $t\ge0$ let $S(t)$ be the set of elements that have arrived. Its inclusion probabilities are $1-e^{-t w_e}$, independently across elements. Put $W=\sum_e w_e$. Suppose every rank-$j$ flat has total weight at most $v_j$, where
+\[
+ 0\le v_0\le\cdots\le v_r=W.
+\]
+The same argument extends to a continuous-time pure-birth comparison process with constant transition rates $W-v_j$ from rank $j$ to $j+1$, absorbing whenever this rate is zero.
+\begin{theorem}\label{expo}
+The exponential-arrival rank process stochastically dominates the pure-birth process with rates $W-v_j$, simultaneously for all $t\ge0$.
+\end{theorem}
+\begin{proof}
+After the current closure is known, the waiting time to the next rank increase is exponential with rate equal to the sum of the weights outside that closure. All such elements are unarrived, and their residual independent arrival times have the same distributions by the exponential memoryless property. Arrivals within the closure cannot change the closure or rank. Consequently if the current rank is $j$, the waiting time to increase has rate at least $W-v_j$. To construct the comparison, use a fresh independent uniform variable on $(0,1)$ for each successive rank increase, representing its waiting time at actual rate $\beta>0$ by $-\log U/\beta$ and the model waiting time at rate $\alpha>0$ by $-\log U/\alpha$. When $\alpha=0$ the model waits forever; if $\beta=0$ then also $\alpha=0$. Draw the next outside-closure element proportionally to its rate, independently of that common waiting variable, as in the conditional exponential race. Events inside the closure are irrelevant to future rank increases. This constructs the actual sequence of closure changes and its correct rank law; the model has independent exponential waiting times with the displayed rates. Each actual waiting time until a rank increment is at most the corresponding model waiting time, whenever finite in the model. Sum the waiting times to compare all rank hitting times, which is equivalent to the simultaneous rank comparison.
+\end{proof}
+
+For uniform density with $n/r=d$ not necessarily integral, give each element unit rate. Then we may use $v_j=dj$ and $W=n=dr$. The model has rates $d(r-j)$, precisely those of the number of completed arrivals among $r$ independent exponential clocks of common rate $d$. Thus at common independent retention probability $p$,
+\[
+ \rk_M(S_p)\ \text{stochastically dominates}\
+ \operatorname{Bin}\big(r,1-(1-p)^d\big).
+\]
+For $p<1$ this follows by taking $t=-\log(1-p)$, and for $p=1$ both ranks are full. No integrality of $d$ is needed, but equality may fail to be attainable if $d$ is nonintegral. The same comparison works for any weight system with $w(A)\le d\,\rk(A)$ and total $W=dr$, using the actual inhomogeneous arrival probabilities. Taking all common independent rate-one blocks of a uniformly dense contraction-minor decomposition (even with nonintegral densities) and the same proof of rank superadditivity gives stochastic comparison with the sum of independent binomials $\operatorname{Bin}(r_i,1-(1-p)^{d_i})$.
+
+\section{Prior work}
+Soto's work on the random-assignment matroid secretary problem \cite{Soto} uses exactly the conditional rank-increase probability $(n-|\operatorname{cl}(A)|)/(n-t)$ to establish mean rank bounds for uniformly dense matroids (Lemmata 3.1 and 3.2). In Lemma 3.2 it is weakened to a recurrence with expected increments at least $1-\E X_t/r$, yielding the with-replacement lower bound $r(1-(1-1/r)^m)$. Our finite-population path coupling preserves the full state-dependent denominator and identifies the balanced partition matroid as the sharp benchmark when density is integral. The prior conditional formula and uniformly dense definition are not new. Principal partitions and the associated uniformly dense contraction minors are also established tools; see Soto and the references therein. The present applications concern the joint rank-path order and exact consequences of that order, not a new secretary algorithm or a solution to the cyclic ordering conjecture. The exponential variant is a direct rank-hitting-time comparison based on the standard exponential race. Targeted searches on December 22, 2026 did not locate the same full finite-population and exponential path theorem with the exact equality and rank-profile consequences. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{Soto} J. A. Soto, Matroid secretary problem in the random-assignment model, \emph{SIAM Journal on Computing} 42 (2013), 178--211. \href{https://doi.org/10.1137/110852061}{doi:10.1137/110852061}.
+\bibitem{Derksen} H. Derksen, Symmetric and quasi-symmetric functions associated to polymatroids, \emph{Journal of Algebraic Combinatorics} 30 (2009), 43--86. \href{https://arxiv.org/abs/0801.4393}{arXiv:0801.4393}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\DP}{P_{\mathrm{DP}}}
+\title{Undecidability of equality of the DP color function at every palette}
+\author{Blake Stone\\Independent research manuscript for review}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cui--Wan--Dong (2025), Problem 1, asks for which connected hypergraphs the DP color function equals the chromatic polynomial at every integer palette of size at least two. Even for connected simple graphs of chromatic number exactly eight, membership in this class is undecidable and is not recursively enumerable. Its complement is recursively enumerable, and the first palette witnessing inequality cannot be bounded by any computable function of the graph order. The proof reduces Bridson--Wilton's finite-quotient problem. We give a triangular presentation complex whose short loops admit effectively searchable null-homotopy certificates; this yields a computable palette threshold for the flatness of minimizing covers, uniformly in the input presentation. Finite triangle attachments control palettes down to eight, followed by a fixed clique gluing eliminating the smaller palettes. This differs from the earlier undecidability of eventual equality, which alone does not establish the all-palette statement.
+\end{abstract}
+\section{The decision problem and its scope}
+For a finite simple graph $G$, a perfect $q$-fold correspondence cover has a permutation matching between the palettes $[q]$ along each edge, and its proper colorings choose one label at each vertex without selecting a matched pair. Let $\DP(G,q)$ be the minimum number of such colorings; allowing partial matchings gives the same minimum, since they extend to perfect matchings. The natural cover uses identity permutations and has $P(G,q)$ proper colorings.
+
+\begin{theorem}\label{main}
+There is no algorithm deciding, for a connected finite simple graph $G$ of chromatic number exactly eight, whether $\DP(G,q)=P(G,q)$ for every integer $q\ge2$. The affirmative instances are not recursively enumerable, while the negative instances are recursively enumerable. In particular, there is no computable function of $|V(G)|$ that bounds the smallest palette $q\ge2$ witnessing inequality for all graphs that have such a witness.
+\end{theorem}
+This gives an algorithmic obstruction to the graph subclass of Cui--Wan--Dong~\cite{CWD} Problem 1, which requests a characterization of the all-palette equality class for connected hypergraphs. It does not imply that no useful mathematical sufficient conditions or descriptions exist. The earlier eventual equality undecidability constructions establish a related recognition theorem but do not themselves eliminate possible small-palette discrepancies. Here the threshold for forced flatness must be computable from the input; we explicitly prove that property before padding by a clique. The undecidability source is Bridson--Wilton~\cite[Theorem A]{BW}, not a new group-theoretic result. Targeted literature searches for all-palette DP equality recognition and undecidability on December 22--23, 2026 found standard structural questions, the separate eventual-equality research, and the cited source but no matching all-palette theorem; priority remains provisional.
+
+\section{An effective graph with controlled short loops}
+Let $\Gamma$ be a group specified by an arbitrary finite presentation $\langle g_1,\ldots,g_d\mid R\rangle$. Adjoin a redundant generator $h$ and relator $h=1$ to ensure at least one nonempty relator. We describe a finite triangular complex $X$ with $\pi_1(X)\cong\Gamma$.
+
+Start with a bouquet of generator loops, each subdivided into six unit edges, with a common base vertex and private internal vertices. The resulting skeleton $S$ is simple and bipartite. For each nonempty relator, its cyclic boundary walk in this skeleton has length $L\ge6$, possibly repeating vertices and edges but with distinct consecutive vertices. Attach a disk along this walk using the following explicit collar triangulation. Create ten inner rings of length $L$, each with distinct private vertices; connect corresponding positions of consecutive rings radially, treating the boundary occurrences as ring zero. Insert a private center in each resulting quadrilateral, joining that center to its four corners. Cap the innermost ring with a private apex connected to all its vertices. All disk interiors are disjoint; only the prescribed boundary walk is identified with the skeleton. This is just a triangulation of the attached disk before applying its boundary map, so the resulting presentation complex has fundamental group $\Gamma$.
+
+Write $G_\Gamma$ for its one-skeleton. Its construction is effective, and it is connected, simple, and three-colorable: the skeleton and radial-angular grid are bipartite, and all centers and apices form an independent third class. Every graph triangle is one of the designated triangular faces. Indeed a square's center can only form a triangle with two adjacent corners: its opposite corners lie on different levels and the radial edges connect corresponding positions only, so opposite corners are not adjacent even when boundary occurrences repeat (each interior radial vertex has just its prescribed boundary neighbor). Apex triangles join consecutive innermost ring vertices. No triangles avoid centers and apices by bipartiteness. All triangles are therefore facial. A nonempty attached relator ensures triangles, so $\chi(G_\Gamma)=3$.
+
+The collar without its apex retracts to its boundary map into $S$. Send the ring vertex at angular position $i$ to the boundary occurrence at $i$, and square centers to midpoints of corresponding skeleton edges. Every angular edge maps to a unit skeleton edge, each radial edge to a point, and each center edge to a half-edge. Thus this retraction on the collar does not increase path length. Globally the union of all uncapped collars retracts to $S$ by their mapping-cylinder retractions. A noncontractible loop meeting a private apex must also meet the skeleton (otherwise it remains in that disk interior and is contractible), but the radial coordinate changes by at most one along each edge and requires eleven units to reach the apex from the boundary. In particular any noncontractible graph loop of length at most six avoids apices, and retracts to a skeleton loop no longer than itself. After cancellation of backtracking and cyclic rotation, any nonempty skeleton loop is a concatenation of whole six-edge generator loops. Therefore every graph loop of length at most five is contractible in $X$.
+
+Moreover any noncontractible simple graph cycle of length six is the skeleton loop of a generator. Indeed its projected length must equal six, so it contains no radial edges or center edges that strictly shorten the projection. The remaining unit-projecting edges are skeleton edges or angular edges of individual private rings. A closed path confined to a ring is contractible in its disk; a noncontractible six-cycle must therefore be a skeleton generator. Each such cycle is induced because no added edge joins two nonconsecutive skeleton vertices.
+
+\section{Computable flat-minimality threshold}
+Fix a spanning tree of $G_\Gamma$ and normalize its matching permutations to identity by relabeling vertex palettes. Every full cover is then a homomorphism from the free group on cotree edges to $S_q$. Triangle words $r_j$ in these generators present $\pi_1(X)$; call the cover flat if all $r_j$ have identity images, equivalently if the action factors through $\Gamma$. For a cover write $D=\sum_j d(\varphi(r_j),1)$ where $d$ is the unnormalized Hamming distance on permutations. It is bi-invariant. Thus if a fixed word is a product of $B$ conjugates of triangle words or their inverses, its holonomy differs from identity on at most $BD$ labels.
+
+For each spanning edge subset $A$ in $G_\Gamma$, let $c(A)$ count components, $\rho(A)=n-c(A)$ be its rank, and $N(A)$ count assignments satisfying all matching pairs in $A$. A root label per component determines at most one satisfying assignment, so $0\le N(A)\le q^{c(A)}$. For the natural cover $N_0(A)=q^{c(A)}$; this also holds for arbitrary covers on forests.
+
+We need a uniform, effectively obtainable constant for low ranks, without solving the general word problem. Enumerate the finitely many subsets with rank three or four. For each component choose a spanning tree and one rooted word for every fundamental cycle; basing at the global reference vertex uses the fixed spanning tree. Each fundamental cycle is, up to conjugation, a simple cycle on at most five vertices because the component's rank is at most four. It is contractible in $X$ by the preceding construction. Thus the free-group word is guaranteed to belong to the normal closure of the triangle words in the cotree free group. For each word, enumerate finite products of conjugates of triangle relators and their inverses (the conjugating words are arbitrary finite free words), freely reduce each product, and stop at one equal to the desired word. Dovetailing by the number of factors and total word length is effective. Guaranteed membership ensures termination for every one of this finite list, in every input presentation. Let $B_A$ be the total number of factors found for the fundamental words of all components of $A$, and let $B=\sum_{\rho(A)=3,4} B_A$.
+
+For rank three or four, a union bound on root labels failing any fundamental cycle gives
+\[
+ 0\le N_0(A)-N(A)\le B_A D q^{c(A)-1}.
+\]
+This follows because after tree propagation a root label satisfies the component exactly when it is fixed by every fundamental-cycle holonomy; telescope the component counts. The total absolute difference of these terms is at most $BDq^{n-4}$.
+
+Any cyclic rank-two subset in a simple graph is a triangle, whose inclusion-exclusion sign is negative and whose contribution to the original cover count minus the natural count is its triangle defect times $q^{n-3}$. Summing over all triangles gives exactly $Dq^{n-3}$; other rank-at-most-two subsets are forests. For rank at least five, the absolute difference in counts per subset is at most $q^{n-5}$, and there are at most $2^M$ subsets if $M$ is the number of graph edges. If $D>0$ then $D\ge1$, so the full difference in coloring counts is at least
+\[
+ Dq^{n-3}-BDq^{n-4}-2^MDq^{n-5}.
+\]
+It is strictly positive when $q\ge T:=\max(3,B+2^M+1)$. We may use the last bound also in the absence of higher-rank subsets, whose actual sum is then zero. Crucially, $T$ is \emph{computable from the presentation}, since all word searches above have unconditional termination certificates. Thus every minimizing perfect cover at $q\ge T$ is flat.
+
+\section{Finite quotient encoding}
+If $\Gamma$ has no nontrivial finite quotient, every flat permutation action of $\Gamma$ is trivial. Hence every minimizing perfect cover for $q\ge T$ is natural up to label relabeling and $\DP(G_\Gamma,q)=P(G_\Gamma,q)$ throughout that range.
+
+Conversely suppose that $\Gamma$ has a nontrivial finite quotient $Q$. Some generator has nonidentity image. Take the regular permutation action of $Q$, repeated independently on $q/|Q|$ copies whenever $q$ is a positive multiple of $|Q|$. This gives a flat perfect cover. All holonomies of loops of length at most five are identity. Thus every rank-at-most-four intersection count equals canonical. A cyclic subset of rank five with nontrivial holonomy must have a component containing an essential simple cycle: a nontrivial fundamental closed walk implies some nontrivial simple cycle, by splitting closed walks into based conjugates of simple cycles. That cycle has length at least six and its component at most six vertices. By the short-loop result it is a six-edge generator cycle, which is induced, so the component is exactly that cycle and all other vertices are isolated. For every generator with nonidentity image in $Q$, its regular-action permutation has no fixed labels; this gives a strictly positive deficit of $q^{n-5}$ for the cycle, whose inclusion-exclusion sign is positive. All other rank-five terms have zero or positive deficit by the same classification. Rank-at-least-six terms contribute $O(2^M q^{n-6})$ in absolute value. Consequently for all sufficiently large such multiples $q$ the flat cover has strictly fewer colorings than the natural cover.
+
+\section{Eliminating small palettes while keeping chromatic number fixed}
+A direct one-vertex gluing of $K_T$ would eliminate all palettes below the computable threshold $T$, but leaves chromatic number unbounded. We instead force equality at every palette from eight onward in the negative-quotient branch, using attachments to the original triangles, followed by a fixed $K_8$ gluing.
+
+First the presentation graph $G=G_\Gamma$ is 4-degenerate. Delete centers first, each having degree four. Next delete the innermost ring vertices, each of remaining degree at most four (two angular neighbors, a radial outward neighbor and the apex). Delete the now-isolated apices. Continue deleting ring vertices from inner to outer levels, with remaining degree at most three. The remaining skeleton, a bouquet of subdivided cycles, is 2-degenerate. Consequently after prescribing a proper assignment on any triangle, every perfect $q$-cover with $q\ge8$ extends this assignment to the whole graph: use a 4-degeneracy ordering of the other vertices and color greedily in reverse order, treating the three prescribed vertices as already colored. At most four earlier-colored nonprescribed neighbors and three prescribed neighbors can each forbid one label, leaving at least one choice.
+
+Let $\tau$ denote the number of triangles of $G$. For an integer $L>nT^4\log T+1$ (effectively one may take $L=nT^5+2$), form $G^+$ by attaching $L$ distinct independent new vertices to each of the original triangles, each adjacent exactly to its three corners. In the natural cover each proper coloring of $G$ extends in exactly $(q-3)^{L\tau}$ ways when $q\ge4$. For any cover, each new vertex has at least $q-3$ possible colors after its three neighbors are colored.
+
+Suppose first that $\Gamma$ has no nontrivial finite quotient. At $q\ge \max(T,8)$, every base cover has at least $P(G,q)$ colorings by flat minimality, so every cover of $G^+$ has at least its ordinary chromatic count by the attachment multiplier. For $8\le q<T$, restrict a perfect cover of $G^+$ to the base graph. If that restriction is flat, it is natural up to relabeling, so the same conclusion holds.
+
+If the base restriction is not flat, some original triangle has noncanonical matchings. For one of its attached vertices $z$, use its matching bijections to identify the labels at its three neighbors with labels at $z$. Since the triangle is noncanonical, at least one of its edge permutations is not identity under these identifications. On the endpoints of that edge choose the same label at a position moved by the edge permutation, so these choices form a proper pair and forbid the same label at $z$. Select a label at the third triangle vertex avoiding its two forbidden matches, possible because $q\ge8$. We obtain a proper triangle assignment for which $z$ has at least $q-2$ possible extensions. There are at most $q^3$ triangle assignments. Among the $L$ attached vertices on this triangle, some one assignment has this extra extension property for at least $L/q^3$ of them by pigeonhole. Fix that assignment and extend it to a full base coloring by the rooted degeneracy observation. Counting its extensions independently to all attached vertices gives at least
+\[
+ (q-3)^{L\tau}\left(\frac{q-2}{q-3}\right)^{L/q^3}.
+\]
+Using $\log(1+x)\ge x/(1+x)$ for $x\ge0$, the factor in parentheses raised to its indicated power is at least $\exp(L/[q^3(q-2)])>\exp(n\log T)\ge q^n\ge P(G,q)$ by $q<T$ and our choice of $L$. Thus the cover actually has strictly more colorings than the natural one. This proves $\DP(G^+,q)=P(G^+,q)$ for every $q\ge8$ in the no-finite-quotient branch.
+
+Conversely, if $\Gamma$ has a nontrivial finite quotient, we exhibited flat covers of the base graph with strict deficit on all sufficiently large multiples of the quotient order. Each original triangle in a flat cover admits canonical labeling. For every new vertex adjacent to that triangle, choose its three incident matchings to align with a canonical labeling of the triangle. Each valid triangle assignment then forbids exactly three distinct labels at that vertex, giving exactly $q-3$ extensions, independent of the chosen base coloring. Hence the strict base deficit is multiplied by $(q-3)^{L\tau}$ and remains strict at arbitrarily large $q$.
+
+Finally construct $J_\Gamma$ by identifying one vertex of $G^+$ with one vertex of a disjoint fixed $K_8$. This is connected and simple; $\chi(G^+)=4$ because the base is 3-colorable and each attached vertex can receive a fourth color, and there is a triangle with at least one attachment. Hence $\chi(J_\Gamma)=8$. For $q<8$ both counts on $J_\Gamma$ vanish. For $q\ge8$ the clique-gluing identity is
+\[
+ \DP(J_\Gamma,q)=\DP(G^+,q)(q-1)(q-2)\cdots(q-7).
+\]
+Indeed, given any coloring of the shared vertex in a cover of $G^+$, greedily coloring the remaining clique vertices produces at least the displayed number of extensions, since each previous clique vertex forbids at most one label. Conversely choose a minimizing cover of $G^+$ and attach natural clique matchings using its shared palette; every assignment to the shared vertex then has exactly that many extensions. The ordinary polynomial satisfies the identical product formula.
+
+We have therefore effectively constructed a connected simple graph of chromatic number exactly eight such that
+\[
+ \begin{gathered}
+ \DP(J_\Gamma,q)=P(J_\Gamma,q)\ \text{for all integers }q\ge2\\
+ \Longleftrightarrow\\
+ \Gamma\ \text{has no nontrivial finite quotient}.
+ \end{gathered}
+\]
+The output graph may be extremely large, but all steps terminate effectively, which suffices for undecidability.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Bridson--Wilton~\cite{BW} prove that existence of a nontrivial finite quotient of a finitely presented group is undecidable. The equivalence above implies undecidability of all-palette equality. Existence of a nontrivial finite quotient is recursively enumerable by enumerating finite permutation actions satisfying the relators and testing a nontrivial generator image. Its complement is not recursively enumerable, since otherwise dovetailing both semidecisions would decide the problem. The effective reduction implies that affirmative all-palette equality is not recursively enumerable.
+
+The complementary negative property is recursively enumerable: enumerate integer palettes $q\ge2$, and for each compute the chromatic count and exhaustive minimum over finitely many perfect covers. If any gap occurs the procedure halts. Finally if a computable function bounded the first witnessing palette in terms of graph order, that exhaustive search up to the bound would decide the property. This contradicts undecidability.
+\end{proof}
+
+\section{Limitations}
+The reduction preserves connectedness and simplicity and forces chromatic number exactly eight. The theorem does not assert undecidability for chromatic number three, unlike earlier eventual-equality results. The negative result for all-palette recognition is distinct from proving a characterization false, or claiming that no finite sufficient conditions can help on particular graph classes.
+
+\begin{thebibliography}{9}
+\bibitem{CWD} R.~Cui, L.~Wan, F.-M.~Dong, DP color functions of hypergraphs, \href{https://arxiv.org/abs/2503.14879}{arXiv:2503.14879v1} (2025), Problem 1.
+\bibitem{BW} M.~R.~Bridson, H.~Wilton, The triviality problem for profinite completions, Inventiones Mathematicae 202 (2015), 839--874. \href{https://arxiv.org/abs/1401.2273}{arXiv:1401.2273}, Theorem A.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Mixed-rank DP palette sparsification for uncrowded hypergraphs}
+\author{Blake Stone\\Independent research manuscript for review}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Conjecture 5.2 of Yu and Zhang (November 2026), concerning random palette sparsification for arbitrary correspondence covers of uncrowded uniform hypergraphs near their coloring threshold. More generally, we give a mixed color-degree sparsification criterion for hypergraphs with edge sizes from $k+1$ to $r+1$. A sample of size $m$ suffices with probability at least $1-1/n$ whenever its expected normalized color-degree budget is at most $(1-\eta)\log m$ and $m^{k+1}\log m\ge C\log n$. The proof adapts the ordinary-list pruning method of Dhawan--Methuku--Vo to arbitrary local matchings and distinct size layers. It also improves the logarithmic sample term in the uniform conjecture by a factor $(\log\log n)^{1/(r+1)}$ for large $n$.
+\end{abstract}
+\section{Definitions and prior art}
+A hypergraph is uncrowded if it has no Berge cycles of lengths two, three or four. In particular it is linear: distinct edges share at most one vertex. A $Q$-fold DP cover gives each vertex a list of $Q$ colors and associates with every edge a collection of forbidden color tuples, distinct at every coordinate. A proper DP coloring chooses a color per vertex while avoiding every forbidden tuple. Partial matchings are allowed. If edge sizes range between $k+1$ and $r+1$, define $D_\ell$ to be the maximum, over all vertex-color pairs, of the number of forbidden tuples on edges of size $\ell+1$ prescribing that color at that vertex. Restricting lists means discarding forbidden tuples no longer fully available.
+
+Yu and Zhang~\cite{YZ}, Theorem 1.1 of version 2, provide the following deterministic coloring criterion, which is our only non-elementary input: for fixed $r\ge1$, sufficiently large lists of a common size $s$ in an uncrowded hypergraph of rank at most $r+1$ admit a DP coloring whenever
+\[
+ \sum_{\ell=1}^r \frac{D_\ell}{s^\ell}
+ \le \log s-20\log\log s. \tag{1}
+\]
+They explicitly propose Conjecture 5.2, a uniform DP palette-sparsification extension of recent ordinary-coloring results. In particular, the corresponding ordinary-list uniform statement was already proved by Dhawan--Methuku--Vo~\cite[v5, Theorem 7.1, Lemma 7.2]{DMV}. We credit their method of deleting high-degree colors and controlling the joint upper tails of many sampled colors by sampling-without-replacement moments. The extension here uses the injectivity of arbitrary correspondence tuples in their local coordinates, controls every edge-size layer simultaneously by layer-specific moments, and retains the logarithmic factor in the deviation exponent. The general hypergraph palette results of Casselgren--Eriksson~\cite{CE} and Czumaj et al.~\cite{CPS} concern ordinary coloring rather than the arbitrary matching-cover statement here. Searches on December 22--23, 2026 for the exact named conjecture and related DP hypergraph palette-sparsification results located the November conjecture and these predecessors but no matching solution; priority remains provisional.
+
+\section{A mixed-rank sparsification theorem}
+\begin{theorem}\label{main}
+Fix integers $1\le k\le r$ and a real $\eta\in(0,1)$. There are constants $m_0=m_0(r,\eta)$ and $C=C(r,\eta)$ with the following property. Let $H$ be an $n$-vertex uncrowded hypergraph with $n\ge2$ and all edges of sizes between $k+1$ and $r+1$, endowed with any $Q$-fold correspondence cover. Let $m_0\le m\le Q$ be integers satisfying
+\[
+ \sum_{\ell=k}^r\frac{D_\ell}{Q^\ell}\le(1-\eta)\log m,
+ \qquad m^{k+1}\log m\ge C\log n. \tag{2}
+\]
+Independently sample a uniformly random $m$-element subset $S_v$ of the palette at each vertex $v$. With probability at least $1-1/n$, these sampled lists admit a proper DP coloring. One may take $C=1024r^4/\eta^3$, and in the uniform case $k=r$ one may take $C=1024r/\eta^3$.
+\end{theorem}
+
+\begin{proof}
+Set $\delta=\eta/(16r)$ and $u_\ell=D_\ell/Q^\ell$. For a sampled label $c\in S_v$, let $d_\ell(v,c)$ be its color-degree in the sampled cover. For each layer separately, declare the label $\ell$-bad at $v$ when
+\[
+ \frac{d_\ell(v,c)}{m^\ell}>u_\ell+\frac{\eta}{2r}\log m.
+ \tag{3}
+\]
+We will bound the probability that any layer has too many bad labels. Fix a vertex $v$ and condition on any realization of $S_v$. Fix a layer $\ell$, put $a=\lceil\delta m/r\rceil$, and choose a subset $A\subseteq S_v$ of size $a$.
+
+For each edge $e$ of size $\ell+1$ through $v$ and $c\in A$, there is at most one original forbidden tuple on $e$ assigning $c$ to $v$, by the matching condition. Include an incidence index $j=(e,c)$ if this tuple exists; let $I_j$ be the indicator that all its prescribed labels on $e\setminus\{v\}$ appear in their sampled lists. Its label at $v$ is already sampled.
+
+For every set $J$ of incidence indices,
+\[
+ \mathbb E\left[\prod_{j\in J}I_j\mid S_v\right]\le p^{|J|},
+ \qquad p=(m/Q)^\ell. \tag{4}
+\]
+To see this, write $a_e$ for the number of selected incidences in $J$ on edge $e$. For each fixed $u\in e\setminus\{v\}$, their prescribed labels at $u$ are distinct by the matching condition. The probability that its independent uniform $m$-subset includes all these $a_e$ labels equals
+\[
+ \frac{(m)_{a_e}}{(Q)_{a_e}}
+ =\prod_{i=0}^{a_e-1}\frac{m-i}{Q-i}
+ \le(m/Q)^{a_e}.
+\]
+If more than $m$ labels are required the probability is zero; here $a_e\le a\le m$, so the displayed ratio is well-defined. Distinct edges incident to $v$ have disjoint other-vertex sets by linearity. Therefore these probabilities multiply over all such vertices, giving (4). No independence between distinct labels on a fixed edge is assumed.
+
+Consider $X=\sum_j I_j=\sum_{c\in A}d_\ell(v,c)$. For any $t\ge0$, expand the product of nonnegative factors and use (4):
+\[
+ \begin{aligned}
+ \mathbb E[e^{tX}\mid S_v]
+ &=\mathbb E\left[\prod_j(1+(e^t-1)I_j)\,\middle|\,S_v\right]\\
+ &\le\prod_j(1+p(e^t-1))
+ \le \exp\left((e^t-1)aD_\ell p\right)
+ =\exp\left((e^t-1)a m^\ell u_\ell\right).
+ \end{aligned}
+\]
+In the inequality we used that there are at most $aD_\ell$ incidence indices. If every label in $A$ is $\ell$-bad, then
+\[
+ X>a m^\ell\left(u_\ell+\frac{\eta}{2r}\log m\right).
+\]
+Take $t=\eta/(4r)$ in exponential Markov's inequality. For $0\le t\le1/4$, $e^t-1-t\le t^2$ follows by Taylor's formula with remainder at most $e^{1/4}t^2/2<t^2$. By (2), $u_\ell\le\log m$. Thus
+\[
+ \begin{aligned}
+ \Pr(\text{all of }A\text{ is }\ell\text{-bad}\mid S_v)
+ &\le \exp\left(a m^\ell
+ \left[(e^t-1-t)u_\ell-\frac{\eta t}{2r}\log m\right]\right)\\
+ &\le\exp\left(-\frac{\eta^2}{16r^2}a m^\ell\log m\right).
+ \end{aligned}
+\]
+If some layer at $v$ has at least $a$ bad labels, there is a subset $A$ of size $a$ with this property for that layer. Union over at most $2^m$ such subsets and over at most $r$ layers, and use $a\ge\delta m/r$ and $\ell\ge k$:
+\[
+ \begin{aligned}
+ \Pr(v\text{ has a layer with }\ge a\text{ bad labels}\mid S_v)
+ &\le r\exp\left(m\log2-\frac{\delta\eta^2}{16r^3}m^{k+1}\log m\right)\\
+ &\le \exp\left(-c_1m^{k+1}\log m\right),
+ \end{aligned}
+\]
+where $c_1=\delta\eta^2/(32r^3)=\eta^3/(512r^4)$ and $m$ is sufficiently large in terms of $r,\eta$ (since $k\ge1$). This bound holds for every conditioned $S_v$, hence unconditionally. A union bound over $n$ vertices gives failure probability at most $n e^{-c_1m^{k+1}\log m}\le1/n$ under (2) with $C=2/c_1$.
+
+On the complementary event delete every label bad in any layer. At each vertex the number of deleted labels is at most $r(a-1)<\delta m$, so the integer count of retained labels is at least $\lceil(1-\delta)m\rceil$. Truncate every list to the common size $s=\lceil(1-\delta)m\rceil$. Further deletion cannot increase any degree. Let $D'_\ell$ be the layer maximum after pruning and truncation. By (3) and (2),
+\[
+ \begin{aligned}
+ \sum_{\ell=k}^r\frac{D'_\ell}{s^\ell}
+ &\le(1-\delta)^{-r}
+     \sum_{\ell=k}^r\left(u_\ell+\frac{\eta}{2r}\log m\right)\\
+ &\le(1-\delta)^{-r}(1-\eta/2)\log m
+ \le(1-\eta/4)\log m.
+ \end{aligned}
+\]
+For the last inequality, $(1-\delta)^r\ge1-r\delta=1-\eta/16$ and
+$(1-\eta/4)(1-\eta/16)\ge1-\eta/2$. Since $\log s\ge\log m+\log(1-\delta)$ and $\log\log s\le\log\log m$ for large $m$, we have
+\[
+ (1-\eta/4)\log m\le\log s-20\log\log s
+\]
+for sufficiently large $m$ in terms of $r,\eta$. We can also ensure $s$ exceeds the threshold in (1). The Yu--Zhang criterion (1) colors the pruned cover, using only originally sampled labels.
+
+In the uniform case $k=r$, only one layer is present. In (3) use $u_r+\eta\log m/2$, choose $a=\lceil\delta m\rceil$ and $t=\eta/4$. The same proof then has exponent constant $c_0=\delta\eta^2/32=\eta^3/(512r)$ instead of $c_1$, and the identical post-pruning estimate. This gives the stated improved constant for the uniform case.
+\end{proof}
+
+\begin{corollary}[Yu--Zhang Conjecture 5.2]\label{cor}
+Fix $r\ge1$ and $\varepsilon>0$. There is $A=A(r,\varepsilon)>0$ such that for every $\beta\in(0,1)$ and all sufficiently large $\Delta$ in terms of $r,\varepsilon,\beta$, every $n$-vertex uncrowded $(r+1)$-uniform hypergraph of maximum degree at most $\Delta$, with an arbitrary $Q$-fold DP cover, satisfies the following. If $n\ge2$, $m\le Q$, and
+\[
+ Q\ge(1+\varepsilon)\left(\frac{r\Delta}{\beta\log\Delta}\right)^{1/r},
+ \qquad m\ge\Delta^{\beta/r}+A(\log n)^{1/(r+1)},
+\]
+then independently sampled uniform $m$-element sublists admit a proper DP coloring with probability at least $1-1/n$.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{main} with $k=r$ and $\eta=1-(1+\varepsilon)^{-r}\in(0,1)$. Every color-degree is at most $\Delta$ by the matching property, so
+\[
+ \frac{D_r}{Q^r}\le (1+\varepsilon)^{-r}\frac{\beta\log\Delta}{r}
+ \le(1-\eta)\log m
+\]
+by $m\ge\Delta^{\beta/r}$. This lower bound also ensures $m\ge m_0(r,\eta)$ and $\log m\ge1$ for all sufficiently large $\Delta$ in the allowed parameters. Taking $A^{r+1}\ge1024r/\eta^3$ ensures $m^{r+1}\log m\ge A^{r+1}\log n$, meeting (2). The choice of $A$ is independent of $\beta$.
+\end{proof}
+
+The theorem actually permits smaller logarithmic samples: for arbitrary fixed $k$, sufficiently large $m$ and $n$, it suffices to have
+\[
+ m\ge B\left(\frac{\log n}{\log\log n}\right)^{1/(k+1)}
+\]
+with $B=B(r,\eta)$ sufficiently large. Indeed as $n$ grows this inequality implies $\log m\ge\log\log n/[2(k+1)]$, so $m^{k+1}\log m\ge B^{k+1}\log n/[2(k+1)]$. For bounded $n$, the same requirement in (2) follows by increasing $m_0$. In Corollary~\ref{cor}, $m\ge\Delta^{\beta/r}$ supplies the necessary largeness. Thus the logarithmic term in the named conjecture can be reduced by $(\log\log n)^{1/(r+1)}$ for large $n$, retaining the same ambient palette threshold.
+
+\section{Scope}
+The proof uses (1) from Yu--Zhang as an established deterministic theorem, and credits the earlier ordinary-list pruning argument of Dhawan--Methuku--Vo. The new statements are the correspondence-cover extension, the multi-layer color-degree formulation, and the improved deviation regime. It does not prove the separate Yu--Zhang Conjecture 5.1 on eliminating Berge 4-cycles: linearity suffices for the sampling concentration here, but uncrowdedness is still needed by the coloring criterion (1).
+
+\begin{thebibliography}{9}
+\bibitem{YZ} J.~Yu and J.~Zhang, A polynomial criterion for DP-coloring of uncrowded hypergraphs, \href{https://arxiv.org/abs/2607.05256}{arXiv:2607.05256v2} (November 8, 2026), Theorem 1.1 and Conjecture 5.2.
+\bibitem{DMV} A.~Dhawan, A.~Methuku, M.~C.~Vo, List coloring uncrowded hypergraphs at the shattering threshold, \href{https://arxiv.org/abs/2606.18048v5}{arXiv:2606.18048v5} (November 10, 2026), Section 7, Theorem 7.1 and Lemma 7.2.
+\bibitem{CE} C.~J.~Casselgren, K.~Eriksson, Single conflict coloring and palette sparsification of uniform hypergraphs, \href{https://arxiv.org/abs/2601.06990}{arXiv:2601.06990} (2026).
+\bibitem{CPS} A.~Czumaj, P.~Peng, R.~Shi, C.~Sohler, Palette sparsification for general uniform hypergraphs, \href{https://arxiv.org/abs/2608.19623}{arXiv:2608.19623} (2026).
+\end{thebibliography}
+\end{document}
+
