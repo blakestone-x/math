@@ -1,0 +1,5 @@
+# Prior-art scope
+
+Chen–Xie–Zhao, arXiv:1612.00917v2, Theorems 2.1 and 2.4 establish exact group-walk range and weighted directed trace AEP and trace recurrence dichotomy. The endpoint-marked Kingman device is their prior method, not a new technique. Windisch arXiv:1001.0355v2 treats bounded-degree range entropy; BKYY provides the inner-boundary entropy step. The present theorem addresses stationary ergodic rooted graph laws with only integrable log degree and distinct trace/range reversibility assumptions.
+
+Fresh direct WRS corpus query of 12,382 versions: weighted+trace+entropy+recurrence returned 41 unrelated records; weighted+trace+entropy+rooted returned 25 unrelated records; trace+entropy+stationary+rooted returned 13 unrelated records. No matching general stationary rooted extension identified. Targeted conventional search found the known CXZ group result and adjacent endpoint entropy and recurrence-of-the-trace work, not this theorem. Priority is provisional; the screen is not exhaustive. See the two exact audits for source verification.

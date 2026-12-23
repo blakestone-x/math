@@ -14,6 +14,10 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 Answers Windisch’s 2010 Remark 5.4 in full, with an all-radius uniform quantitative bound; the source’s separate volume-growth assumption is redundant. Internally audited; priority provisional.
 
+## [Stationary random graphs: weighted trace entropy and recurrence](Probability/Chen-Xie-Zhao-Stationary-Random-Graphs-Weighted-Trace-Entropy-Recurrence-1425/README.md)
+
+Extends group weighted-trace asymptotic equipartition and recurrence criterion to locally finite stationary ergodic undirected rooted graphs with integrable logarithmic degree. No reversibility of the rooted law is required for weighted trace; range positivity retains reversibility. Group results credited. Internally audited; priority provisional.
+
 ## [Range entropy of stationary rooted graphs: asymptotic equipartition and recurrence](Probability/Windisch-Chen-Xie-Zhao-Stationary-Rooted-Graphs-Range-Entropy-AEP-Dichotomy-1421/README.md)
 
 Quenched almost-sure and mean entropy-rate law on bounded-degree stationary ergodic rooted graphs, with a transient/recurrent dichotomy under reversibility. Chen–Xie–Zhao’s prior exact group AEP is credited. Internally audited; priority provisional.
