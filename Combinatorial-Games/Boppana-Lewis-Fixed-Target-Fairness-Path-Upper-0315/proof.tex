@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\title{A sign-reversing involution for random tree search: fixed-target fairness and the sharp path upper bound}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Boppana and Lewis (2022) posed a fixed-target first-player fairness conjecture and conjectured that the all-random tree-search game has extremal win probabilities at stars and paths. We prove the fixed-target conjecture in full by a sign-reversing involution on uniform vertex priorities. The surviving priority permutations have a simple unrooted paired-pruning interpretation, giving an exact positive recursion for the aggregate first-player bias. We derive the sharp universal path upper bound, solving the upper half of their Conjecture 5.3, and obtain a weighted edge-product identity for the individual target biases. We also answer their expected-stopping-time extremal question by identifying the mean with a shifted reciprocal-distance index, using the known distance extremality of paths and stars. The odd-order star lower bound and unimodality of the stopping-time distribution remain open here.
+\end{abstract}
+\noindent\textbf{Status.} Complete symbolic proof passed independent internal cold mathematical audit; not external peer review.
+
+\section{Model and statement}
+In the all-random game of Boppana--Lewis \cite[Section 5]{BL}, a target vertex \(r\) of a finite tree \(T\) is hidden from the players; from the current connected subtree containing \(r\), each player guesses a uniformly random vertex, alternating turns. A guess other than \(r\) reduces the available subtree to the component of its deletion containing \(r\). The player who guesses \(r\) wins. (In the fixed-target variant the target is fixed for the probability space, while players still use the stipulated uniform guessing rule.) Write
+\[
+ f_r(T)=2\Pp(\text{first player wins}\mid r)-1,\qquad
+ F(T)=\sum_{r\in V(T)} f_r(T)
+ =|T|(2\mathcal P(T)-1),
+\]
+where \(\mathcal P(T)\) is the first-player win probability for a uniformly random target, and \(F(\emptyset)=0\). Their Section 6.4 conjectures \(f_r(T)\ge0\) for every rooted tree. Their Conjecture 5.3 asks \(\mathcal P(S_n)\le\mathcal P(T)\le\mathcal P(P_n)\), where \(S_n,P_n\) are the \(n\)-vertex star and path. The source computes \(\mathcal P(P_n)=1/2+1/(6n)\) for \(n\ge3\) and \(\mathcal P(S_n)=1/2\) for even \(n\), \(1/2+1/(2n^2)\) for odd \(n\). Thus in our normalization the path value is \(F(P_n)=1/3\) for \(n\ge3\), and the star value is zero for even \(n\), \(1/n\) for odd \(n\).
+
+\begin{theorem}\label{fair}
+For every finite tree and fixed target vertex, \(f_r(T)\ge0\). If \(r\) is a leaf of a tree with at least two vertices, \(f_r(T)=0\).
+\end{theorem}
+\begin{theorem}\label{path}
+For every tree \(T\) on \(n\ge3\) vertices,
+\[
+ \boxed{\frac12\le \mathcal P(T)\le\frac12+\frac{1}{6n}.}
+\]
+The upper bound is attained by the path; this proves the upper half of Conjecture 5.3, and also its lower half for even \(n\). The lower bound \(1/2\) is attained by even stars. No assertion of the conjectured stronger odd-order lower bound is made.
+\end{theorem}
+
+\section{Uniform priorities and the involution}
+Assign to \(V(T)\) a uniform random permutation of distinct priorities. In the current subtree query the vertex with smallest priority, if it is not the target delete it and retain the target component, and continue. This is exactly the all-random game law: initially the minimum vertex is uniform, and conditional on any earlier sequence of choices, the relative order of the surviving subtree's vertices is uniformly random by symmetry (each prior minimum constraint is common to all of them). Thus each next minimum is uniform in that subtree. The number \(K\) of queries made until the target is found has first-player win exactly when \(K\) is odd, so \(f_r(T)=\mathbb E[(-1)^{K-1}]\).
+
+Root the tree at the fixed target \(r\). For any queried nonroot \(u\), deleting \(u\) and retaining the root component removes precisely \(u\) and its descendant subtree in the current rooted tree. For a given priority permutation run the following auxiliary procedure in the current rooted tree, initialized to \(T\).
+\begin{enumerate}
+\item If the current tree consists only of \(r\), stop with no swap.
+\item Otherwise let \(u,v\) be its two earliest vertices by priority.
+\item If \(u,v\) are incomparable in the ancestor order rooted at \(r\), both are nonroot. Both would be queried, in either order, because neither deletion removes the other. Remove both descendant subtrees and repeat.
+\item If \(u,v\) are comparable, stop the auxiliary procedure and define the partner permutation by swapping their priorities, leaving all other priorities unchanged.
+\end{enumerate}
+The swap is an involution on all permutations that encounter a comparable pair. Indeed swapping the two current minima leaves their unordered vertex pair unchanged, and does not change their comparability. At every prior step both of these vertices were still in the retained component, with priorities later than its inspected incomparable pair. Swapping their priorities therefore leaves every prior step, including its retained component, unchanged. The same first comparable pair is found on the second application, so the swap returns the original permutation.
+
+Moreover this involution reverses the parity of the actual game length. If \(u\) is the ancestor of \(v\), and \(u\ne r\), querying \(u\) first removes the whole descendant subtree including \(v\). Querying \(v\) first removes its smaller subtree; \(u\) is then the next queried vertex because its priority is the second smallest in the previous current tree. After querying \(u\), the retained component is exactly the same as after the original single query to \(u\). All remaining priorities agree, so there is exactly one extra query. If the ancestor is \(r\), querying \(r\) first ends the game immediately, whereas querying \(v\) first leaves \(r\) available as the next minimum; again the length differs by one. Prior incomparable-pair deletions consumed exactly two actual queries per step in either permutation. Thus the signs \((-1)^{K-1}\) cancel in pairs under the involution.
+
+The only unpaired priority permutations are those for which the auxiliary process repeatedly removes incomparable pairs until the current tree is the singleton target \(r\). For each, the real number of queries is two per such pair followed by one query to \(r\); its sign is \(+1\). Consequently \(f_r(T)\) equals the probability of this unpaired event, and is nonnegative. If \(r\) is a leaf and \(|T|>1\), the root has exactly one child until it is isolated. To isolate it, that child must at some stage be removed; but in a tree where the root has one child, this child is an ancestor of every other nonroot and comparable with the root as well. Thus the pair containing it cannot be incomparable. The unpaired event is empty and \(f_r(T)=0\). This proves Theorem \ref{fair}.
+
+\section{The unrooted paired-pruning recursion}
+Given two distinct vertices \(u,v\in V(T)\), let \(M_T(u,v)\) be the component of \(T-\{u,v\}\) containing the internal vertices of the \(u\)--\(v\) path if they are nonadjacent, and the empty tree if they are adjacent. If they are nonadjacent the internal path is nonempty and connected, so this component is unique. For a target \(r\), \(u,v\) are incomparable in the tree rooted at \(r\) exactly when \(r\in M_T(u,v)\): the paths from \(r\) to \(u,v\) split before reaching either endpoint precisely when \(r\) belongs to this middle component. In that case removing both rooted descendant subtrees at \(u,v\) leaves exactly \(M_T(u,v)\).
+
+For a fixed priority permutation we may therefore run the unrooted paired-pruning procedure: select the two earliest vertices in the current tree, replace the tree by their middle component, and iterate until the tree is empty or singleton. If the result is a singleton \(r\), it is the unique target for which the permutation is unpaired in the preceding involution. If it is empty, there is no such target. In particular
+\[
+ F(T)=\Pp(\text{the unrooted paired-pruning procedure reaches a singleton}).
+ \tag{1}
+\]
+This gives a probabilistic interpretation of a previously signed sum. For \(n=|T|\ge2\), conditioning on the unordered first pair (uniform among all pairs) and using the uniform residual relative order gives the positive recursion
+\[
+ F(T)=\frac{1}{\binom n2}\sum_{\{u,v\}\subset V(T)}F(M_T(u,v)),
+ \qquad F(\emptyset)=0,\quad F(\text{singleton})=1.
+ \tag{2}
+\]
+The tree of order two necessarily gives zero.
+
+We now prove \(F(T)\le1/3\) when \(n\ge3\), inducting by (2). Let \(q_1\) and \(q_2\) count unordered pairs whose middle component has respectively one or two vertices. There are exactly \(n-1\) pairs with empty middle component (the edges of \(T\)). A middle component that is the singleton \(w\) occurs precisely when \(w\) has degree two and the endpoints \(u,v\) are its two neighbors. Hence \(q_1\) is the number \(s\) of degree-two vertices of \(T\). Each edge connecting two degree-two vertices gives a distinct pair with two-vertex middle component: take the other neighbor of each endpoint as the pair. These other neighbors are distinct because \(T\) is a tree. Thus \(q_2\) is at least the number \(e_{22}\) of edges joining degree-two vertices. The sum of degrees of the \(s\) degree-two vertices is \(2s\), and it counts each internal edge twice and the cross edges once. Therefore the number of edges meeting these vertices is \(2s-e_{22}\le n-1\), giving \(q_2\ge2s-(n-1)\).
+
+For the base \(n=3\), the only tree is the path, with one nonadjacent pair and singleton middle, so \(F=1/3\). For \(n\ge4\), all middle trees have smaller order. By induction those of order at least three have \(F\le1/3\); the smaller values are exact. Hence
+\[
+ F(T)\le
+ \frac{s+\frac13(\binom n2-(n-1)-s-q_2)}{\binom n2}
+ =\frac13+\frac{2s-(n-1)-q_2}{3\binom n2}
+ \le\frac13 .
+\]
+The source path formula gives attainment; alternatively on a path \(q_2=n-3\), all remaining nonempty middles are paths, so every inequality is equality and induction recovers \(F(P_n)=1/3\). Nonnegativity follows also from (1). This proves Theorem \ref{path}.
+
+\section{A weighted edge identity}
+The following second proof framework can be useful for the unresolved lower bound and provides a relation between all individual biases and those of the one-edge components.
+
+For a finite rooted branch \(U\) equipped with independent continuous uniform priorities, let \(g_U(t)\) be the expected product of a factor \(-1\) per vertex whose priority is smaller than \(t\) and every strict ancestor priority within \(U\), with \(0\le t\le1\). (Equivalently these are the records below the external threshold \(t\).) If the children of the branch root have descendant branches \(U_i\), write \(h_U(t)=\prod_i g_{U_i}(t)\), with the empty product interpreted as one. Conditioning upon the priority of the branch root, which exceeds \(t\) with probability \(1-t\) and is below \(t\) with density one, gives
+\[
+ g_U(t)=(1-t)h_U(t)-\int_0^t h_U(s)\,ds,
+ \quad
+ g_U'(t)=-2h_U(t)+(1-t)h_U'(t).
+ \tag{3}
+\]
+Thus these are explicit polynomials. A vertex of the full tree is queried in the priority model precisely when its priority is smaller than every strict ancestor priority when rooted at the target: if an earlier ancestor exists, its deletion discards this vertex before it can be queried; if none exists, no earlier deletion can separate the vertex from the target. The target is always queried. Conditional on its priority \(t\), branch record signs are independent. Therefore
+\[
+ f_r(T)=\int_0^1 h_r(t)\,dt,\qquad
+ h_r(t)=\prod_{u\sim r}g_{U_{u|r}}(t).
+ \tag{4}
+\]
+Here \(U_{u|r}\) is the component of \(T-ur\) containing \(u\), rooted at \(u\). Equation (3) also yields \(g_U(0)=1\), \(g_U(1)=-f_{\mathrm{root}}(U)\).
+
+For an edge \(uv\), abbreviate the two rooted component polynomials by \(g_U,g_V,h_U,h_V\), where \(U\) has root \(u\) and \(V\) root \(v\). Then
+\[
+ h_u=g_V h_U,\qquad h_v=g_U h_V.
+\]
+Differentiate \(g_Ug_V\) using (3):
+\[
+ (g_Ug_V)'=-2(h_u+h_v)+(1-t)(g_Vh_U'+g_Uh_V').
+\]
+Summing this identity over all edges, the first term becomes \(-2\sum_w \deg(w)h_w\). The second becomes \((1-t)\sum_w(\deg(w)-1)h_w'\), since differentiating \(h_w\), which is a product over all its neighboring branches, appears once for each edge incident to \(w\) other than the branch differentiated. For \(n\ge2\), integrate from zero to one, using \(h_w(0)=1\), integration by parts, and \(\sum_w(\deg(w)-1)=n-2\). The resulting identity is
+\[
+ \boxed{\sum_{w\in V(T)}(\deg(w)+1)f_w(T)
+ =1-\sum_{uv\in E(T)}f_u(U_{u|v}) f_v(U_{v|u}).}
+ \tag{5}
+\]
+The formula also holds for \(n=1\) by direct evaluation. By Theorem \ref{fair}, all terms are nonnegative; leaves contribute zero for \(n\ge2\), and every nonleaf has coefficient at least three. Thus (5) supplies another proof of \(F(T)\le1/3\). The odd-order star lower bound would follow from
+\[
+ \sum_{w}(n-\deg(w)-1)f_w(T)
+ \ \ge\ \sum_{uv} f_u(U_{u|v})f_v(U_{v|u})
+ \qquad (n\text{ odd}),
+ \tag{6}
+\]
+but we do not prove (6). A simple induction replacing odd middle values in (2) only by \(1/|M|\), and even values by zero, is insufficient in general: the resulting lower sum \(\sum_{|M|\text{ odd}}1/|M|\) need not reach \((n-1)/2\). This is a concrete remaining barrier rather than a claim of the full Conjecture 5.3.
+
+\section{Expected stopping-time extremality}
+The source's Section 6.3 separately asks whether the expected number of guesses for a uniformly random target is between the path and star values. In the priority model a vertex \(u\) is queried for target \(v\) precisely when its priority is the minimum on their unique connecting path (including both endpoints), an event of probability \(1/(1+d_T(u,v))\). Thus
+\[
+ \mathbb E K=\frac1n\sum_{u,v\in V(T)}\frac1{1+d_T(u,v)}
+ =1+\frac2n\sum_{\{u,v\}\subset V(T)}\frac1{1+d_T(u,v)}.
+ \tag{7}
+\]
+This is a shifted Harary distance index, and its extremality is a direct instance of the established distance-majorization principle for trees \cite{distance}. We include the elementary argument. For any \(k\ge1\), the number of unordered pairs at distance at most \(k\) is minimized by the path. Induct by deleting a leaf \(v\): the distances among the surviving vertices are unchanged, and \(v\) has at least \(\min(k,n-1)\) other vertices at distance at most \(k\) (if its eccentricity is at least \(k\), use a path of length \(k\); otherwise all other vertices qualify). This is exactly the increase in that pair count when extending a path by one leaf. The star maximizes the count for all \(k\), since all trees have \(n-1\) distance-one pairs and in the star all remaining pairs are at distance two. Summation by parts for the strictly decreasing weight \(1/(d+1)\) yields the required path minimum and star maximum of (7). The exact values are
+\begin{gather*}
+ \mathbb E K(P_n)=1+\frac2n\sum_{k=1}^{n-1}\frac{n-k}{k+1}
+ =\frac{2(n+1)}{n}H_n-3,\\
+ \mathbb E K(S_n)=1+\frac2n\left(\frac{n-1}{2}+\frac{(n-1)(n-2)}{6}\right)
+ =\frac{n^2+3n-1}{3n}.
+\end{gather*}
+For \(n=1\) both formulas give one; for \(n\ge4\) the path and star are the unique extrema, because equality in all distance counts forces respectively the minimal number \(n-2\) of distance-two pairs (all degrees at most two) or diameter at most two. Thus the mean question has a complete answer, deduced from prior distance extremality rather than asserted as a new graph-index theorem.
+
+\section*{Prior work and scope}
+The random record interpretation has a classical connection to random cutting down trees (Janson \cite{J}), and the modern record-partition framework appears in \cite{records}. Our contribution is the first-comparable-pair sign cancellation for the fixed-target conjecture, the resulting positive paired-middle recursion and sharp path upper bound, and the weighted edge identity. Targeted search on December 23, 2026 found the source paper and related record and distance-index literature, but no matching fixed-target or Conjecture 5.3 parity resolution. The exact mean extremality follows by application of known distance inequalities. We do not claim the source's path and star calculations, the odd-order star lower bound, or unimodality of the full stopping-time distribution as newly solved.
+
+\begin{thebibliography}{9}
+\bibitem{BL} R. B. Boppana and J. B. Lewis, The tree search game for two players, Australasian Journal of Combinatorics 82(2) (2022), 119--145, \url{https://arxiv.org/abs/2008.11543v2}, Conjecture 5.3 and Sections 6.3--6.4.
+\bibitem{J} S. Janson, Random cutting and records in deterministic and random trees, Random Structures \& Algorithms (2006), DOI \url{https://doi.org/10.1002/rsa.20086}.
+\bibitem{records} A. Lillo and M. Rosas, Record partitions determine rooted forests: a Hopf-algebraic approach, arXiv:2612.18870v1, December 2026, \url{https://arxiv.org/abs/2612.18870v1}.
+\bibitem{distance} S. Wagner, H. Wang et al., Distance-based graph invariants of trees and the Harary index, primary paper, \url{https://math.sun.ac.za/swagner/harary.pdf}.
+\end{thebibliography}
+\end{document}

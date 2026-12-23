@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{The distribution of the number of stable matchings and partitions in sparse random roommates}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed mean degree \(c>0\), we obtain the limiting law of the actual number of stable matchings and stable permutations in \(G(n,c/n)\) with independent uniform preference lists and unmatched vertices allowed. The numbers are governed by two independent Poisson variables, one counting odd stable cycles and the other counting even switching cycles. In particular, conditional on solvability, the number of matchings converges to a power of two with Poisson exponent. The proof extends two-sided local message bounds from the companion resolution of Mertens's fixed-degree solvability conjecture to arbitrary simultaneously realizable or individually realizable cycles and differences of stable permutations.
+\end{abstract}
+\textbf{Status:} complete analytical proof; independent internal cold mathematical audit passed; no external peer review or Lean verification claimed.
+
+\section{Model and result}
+Use the model, predecessor-preferred stable permutation convention, and notation of the companion paper \cite{companion}: each unordered edge independent with probability \(p=c/n\), and each directed score \(s_v(w)\) independent uniform in \([0,1]\), smaller better. An unmatched vertex has score 1. A stable permutation has acceptable cyclic edges, weakly prefers its predecessor to its successor, and has no adjacent pair each strictly preferring the other to its successor. Tan's structural theorem as recorded in Mertens \cite[Section 2]{mertens} gives existence, invariance of odd cycles (including singletons), and stability of both alternating resolutions of each even cycle. The stable matchings correspond precisely to stable permutations having only transpositions and singletons.
+
+Call a directed simple cycle of length \(\ell\ge3\) \emph{possible} if it occurs in some stable permutation of the full instance. Count each cycle modulo rotation but not reversal; both orientations of the same underlying cycle cannot be possible, since the predecessor-preferred inequalities are strict. Let \(C_{\ell,n}\) count possible cycles, \(J_n=\sum_{\ell\ge3,\ \ell\text{ odd}}C_{\ell,n}\), \(K_n=\sum_{\ell\ge4,\ \ell\text{ even}}C_{\ell,n}\). Let \(Z_n\) be the number of stable permutations and \(M_n\) the number of stable matchings of the original instance, counted without any weighting.
+
+\begin{theorem}
+Let \(\lambda>0\) be the unique root of \(\lambda^2=c(1-e^{-\lambda})\), and \(z=1-\lambda/(e^\lambda-1)\). For every finite set of lengths \(\ell\ge3\), the corresponding \(C_{\ell,n}\) converge jointly to independent Poisson variables of means \(z^\ell/\ell\). The maximum possible cycle length is tight. Moreover
+\[
+ \PP(Z_n=3^{K_n},\quad M_n=\mathbf1_{\{J_n=0\}}2^{K_n})\longrightarrow1.
+\]
+Hence jointly in distribution \((Z_n,M_n)\to(3^K,\mathbf1_{\{J=0\}}2^K)\), where \(J,K\) are independent Poisson variables of respective means
+\[
+ \nu=\operatorname{atanh}(z)-z,\qquad
+ \mu=-\tfrac12\log(1-z^2)-\tfrac12z^2.
+\]
+In particular \(\PP(M_n=0)\to1-e^{-\nu}\) and for every \(k\ge0\),
+\[
+ \PP(M_n=2^k)\to e^{-\nu-\mu}\frac{\mu^k}{k!}.
+\]
+The limiting unique-solution probability is \((1-z)e^{z+z^2/2}\); conditional on existence, \(\log_2 M_n\) tends to \(\operatorname{Poi}(\mu)\).
+\end{theorem}
+
+\section{Inputs from the companion theorem}
+We recall only the explicitly used inputs of \cite{companion}, whose stable-permutation message identities, concentration and path-tail estimates apply to both odd and even cycles. On an induced subgraph \(H\) of the instance with a boundary \(B\) of size at most two, initialize directed messages \(\underline M_0=0,\overline M_0=1\). If \(F(M)_{v\to w}\) is the indicator that no neighbor \(x\) with \(s_v(x)<s_v(w)\) sends \(M_{x\to v}=1\), set \(\underline M_{r+1}=F(\overline M_r),\overline M_{r+1}=F(\underline M_r)\), holding boundary messages at their initial values. Let \(t^-_r(w)\) and \(t^+_r(w)\) be the minimum incoming upper and lower message scores at \(w\), respectively, with empty minimum 1. These are local functions of radius at most \(r+2\). If a stable permutation of the full graph has both cyclic neighbors of every nonboundary vertex of \(H\) inside \(H\), or that vertex is a singleton, then its predecessor and successor thresholds at \(w\in H\setminus B\) obey
+\[
+  t^-_r(w)\le a_w\le b_w\le t^+_r(w).
+\tag{1}
+\]
+In particular this applies to every stable permutation of \(H\). For deterministic vertex sets of size \(n-O(\log n)\), independently generated \(H\) with no conditioned internal edges, the threshold sums \(S^\pm=\sum_{w\in H\setminus B}t^\pm_r(w)\) satisfy for any fixed \(r,\epsilon,A_0>0\),
+\[
+ \PP(|S^\pm/n-A^\pm_{r+1}|>\epsilon)=O(n^{-A_0})
+\tag{2}
+\]
+uniformly in such sets and boundaries. Here \(A^-_0=0,A^+_0=1\), \(A^-_{r+1}=f(A^+_r),A^+_{r+1}=f(A^-_r)\), and \(f(a)=\int_0^1 e^{-cay}dy\). Both limits equal \(A=\lambda/c\). With \(b(t)=\int_0^1 y e^{-ty}dy\) we have \(cb(\lambda)=z<1\). Fix \(r,\epsilon\) large and small respectively so that \(B_0=b(c(A^-_{r+1}-\epsilon))\) has \(z_0=cB_0<1\). The companion path and cycle tests show
+\[
+ \lim_{Q\to\infty}\limsup_{n\to\infty}
+ \PP(\text{some possible cycle has length}>Q)=0.
+\tag{3}
+\]
+The message inequalities are deterministic and uniform over all eligible stable permutations, not merely a randomly selected one.
+
+\section{Poisson limit for individually possible cycles}
+Fix vertex-disjoint prescribed oriented cycles \(\Gamma_1,\ldots,\Gamma_k\), lengths at least three, union \(U\) of fixed size \(d\). Let \(H=G-U\), condition on their \(d\) required edges being present, and define
+\[
+ B^\pm_r(H)=\int_0^1 y\prod_{w\in H}(1-py t^\pm_r(w))dy .
+\]
+The event that all prescribed cycles appear jointly in a stable permutation implies individual possibility. A sufficient event is that no nonrequired edge exists within \(U\), every predecessor score is smaller than its successor score, and every cross edge from a cycle vertex with successor score \(y\) fails the simultaneous strict score comparison \(s_v(w)<y,\ s_w(v)<t^+_r(w)\). Append the prescribed cycles to any stable permutation of \(H\). The threshold bound (1) prevents cross blockers; the cyclic edges themselves cannot block because one endpoint lists the other as successor. This gives the conditional lower probability
+\[
+ (1-p)^{\binom d2-d}(B^+_r(H))^d .
+\tag{4}
+\]
+The corresponding upper bound for even cycles needs care: distinct cycles could occur in different stable permutations. For each \(\Gamma_i\) let \(H_i=G-V(\Gamma_i)\), and \(W_i\) be those vertices of common \(H\) at distance at most \(r+2\) from \(U\setminus V(\Gamma_i)\) in \(H_i\). Then \(t^-_r(w;H_i)=t^-_r(w;H)\) outside \(W_i\), by locality. Conditional on the required edges of all cycles, \(\E |W_i|=O_{c,r,d}(1)\): reverse every shortest path to start at its first seed vertex and avoid every other seed until reaching \(w\). Such a path has only unforced edges, and the fixed-depth simple path first moment gives the bound \(d\sum_{j=1}^{r+2}c^j\). The cross edges from \(\Gamma_i\) to \(W_i\) are independent of \(H_i\), even conditional on the required edges, because no prescribed edge joins different cycles. Their union probability is at most \(p|\Gamma_i|\E|W_i|=O(1/n)\).
+
+On the event that none of these exceptional cross edges exists, individual occurrence of each \(\Gamma_i\) forces no cross blockers to \(H\) relative to the common lower thresholds: its witness restricts to a stable permutation on \(H_i\); for \(w\notin W_i\) use (1) on \(H_i\), and for \(w\in W_i\) the cross edge is absent. Its predecessor score must be smaller than its successor score. Hence the conjunction of individual occurrences has conditional-on-required-edges probability at most
+\[
+ \E (B^-_r(H))^d+O(1/n).
+\tag{5}
+\]
+The expectation in (5) is legitimate without conditioning on the exceptional event: just use its complement to deduce the common tests, then bound the probability of those unconditional tests by conditioning on common \(H\). These tests use distinct independent directed cycle scores and independent cross edge/scores. Equations (4)--(5) sandwich the individual-occurrence probability. By (2) and the uniform logarithmic estimate
+\(\sum_w\log(1-py t_r^\pm(w))=-py S^\pm+O_c(1/n)\),
+\(B^\pm_r(H)\to b(cA^\pm_{r+1})\) in probability and all fixed moments (bounded by \(1/2\)). Let \(n\to\infty\) then \(r\to\infty\); restoring required-edge probability gives
+\[
+ \PP(\Gamma_1,\ldots,\Gamma_k\text{ individually possible})
+ =p^d(b(\lambda)^d+o(1)).
+\tag{6}
+\]
+For factorial moments of finite vectors \(C_{\ell,n}\), disjoint tuples count \((n)_d/\prod_\ell\ell^{k_\ell}\). Any intersecting tuple of distinct underlying cycles has a connected union component with at least two different simple cycles, hence excess \(e-v\ge1\) there; other components have \(e-v\ge0\). There are finitely many intersection types at fixed total length, with expected occurrence \(O(n^{v-e})=O(n^{-1})\). Same underlying cycle with opposite orientation is impossible, and repeats within one coordinate are excluded by the factorial convention. Equation (6) gives the limiting mixed factorial moments \(\prod_\ell(z^\ell/\ell)^{k_\ell}\). As in the companion proof, all ordinary moments converge, first moments give tightness, higher moments give uniform integrability for each finite monomial and the product Poisson law is moment determinate. This proves the finite-vector assertion. Equation (3) implies joint convergence of \(J_n,K_n\) to the independent summed Poisson variables stated in the theorem.
+
+\section{Uniform control of differences between stable partitions}
+Call a stable permutation \emph{resolved} if every even nontrivial cycle has length two. Resolving all longer even cycles is always possible by Tan's theorem, and every resolved permutation agrees on all invariant odd cycles and singleton vertices. Thus two resolved permutations differ only by two perfect matchings on the same remaining vertex set. Their symmetric difference is a disjoint union of alternating even cycles of length at least four.
+
+\begin{lemma}
+On each difference cycle, orient every undirected edge from the endpoint at which its matching gives the worse partner to the endpoint at which it gives the better partner. This orientation is well defined, is a directed cycle, and the predecessor at every vertex is the better of its two partners.
+\end{lemma}
+\begin{proof}
+At each vertex there is exactly one preferred partner, since the matchings differ there. No edge of the first matching can be preferred to the second matching's partner by both endpoints, since that would block the second stable permutation. Similarly for edges of the second matching. There are as many preferred-partner incidences as vertices, and exactly that many distinct edges on the difference cycle, each receiving at most one preferred incidence. Every edge therefore has exactly one preferred endpoint. The prescribed direction gives one incoming and one outgoing edge at each vertex, proving the lemma.
+\end{proof}
+
+\begin{lemma}
+The maximum length of a difference cycle between \emph{any} two resolved stable permutations is tight as \(n\to\infty\).
+\end{lemma}
+\begin{proof}
+Fix an ordered path \(v_0,\ldots,v_L\) of distinct vertices, \(L=\lceil D\log n\rceil\), and condition on existence of its edges. Suppose it is a directed subpath in the orientation of some difference cycle, with witness permutations \(\pi,\sigma\). Delete only its internal vertices to form \(H\), designate its two endpoints as boundary \(B\), and let \(W=H\setminus B\). Every vertex of \(W\) has both its cyclic neighbors in \(H\) or is a singleton in \emph{both} witnesses: every internal path vertex belongs to a transposition in each resolved witness and its two partners are precisely its path neighbors. Hence its outside partners cannot lie in \(W\). Apply (1) independently to both witnesses on this same \(H\); the lower threshold is independent of the choice of witnesses. At each internal vertex \(v_i\), its predecessor score is smaller than its successor score \(y_i\) by the preceding lemma. If a cross edge from \(v_i\) to \(w\in W\) has \(s_{v_i}(w)<y_i,\ s_w(v_i)<t^-_r(w)\), it blocks whichever of the two witnesses assigns \(v_i\) its worse partner, by (1). Thus the necessary tests, conditional on \(H\) and path edges, have probability bounded by
+\[
+ \left(\int_0^1 y\prod_{w\in W}(1-pyt^-_r(w))dy\right)^{L-1}
+ \le b(pS^-)^{L-1}.
+\]
+All factors remain independent under the conditioning; the witness choice enters no test. As in the companion long-path estimate, (2) bounds the unconditional probability by \(p^L(B_0^{L-1}+O(n^{-A_0}))\). Summing over at most \(n^{L+1}\) paths gives \(O(nz_0^L+n^{1-A_0}c^L)=o(1)\) by taking \(D>2/|\log z_0|\), \(A_0>2+D|\log c|\). Every difference cycle of length \(>L\) contains such a path.
+
+For an oriented difference cycle of length \(4\le\ell\le L\), condition on its required edges and delete the entire cycle, boundary empty. Again both witnesses restrict to stable permutations on the complement, and all directed comparisons at the cycle vertices and cross blocker exclusions apply in the same way. Its probability is at most \(p^\ell(B_0^\ell+O(n^{-A_0}))\), uniformly. There are \((n)_\ell/\ell\) cycles with the given orientation convention (this upper count treats all orientations as candidates). Summing over \(Q<\ell\le L\) bounds the probability of some such cycle by \(\sum_{\ell>Q}z_0^\ell/\ell+o(1)\). The previous long-path exclusion completes the proof.
+\end{proof}
+
+\section{Counting actual stable permutations}
+For fixed \(Q\), with probability tending to one every simple graph cycle of length between 3 and \(Q\) is chordless, and distinct such cycles have disjoint vertices and no joining edges. Indeed, violation witnesses consist of a short cycle with a chord, two intersecting distinct short cycles, or two disjoint short cycles with a joining edge. Each contains a connected finite subgraph with one more edge than vertices; only finitely many such bounded-size patterns occur and their first moment is \(O(1/n)\).
+
+Let \(G\) be an instance for which these graph properties hold and every possible cycle and every difference cycle of resolved stable permutations has length at most \(Q\). Equations (3) and the difference-cycle lemma imply that these conditions hold with probability approaching one, first \(n\to\infty\), then \(Q\to\infty\). We show the exact counting identity on any such instance.
+
+First each difference cycle of two resolved stable permutations is a possible even cycle. To see this, keep their common transpositions and invariant odd cycles and singletons, and replace each difference cycle by its directed cycle from the first lemma. Each altered vertex prefers its predecessor to successor. On the difference cycle there are no chords; between altered cycles there are no edges. An edge from altered vertex to unchanged vertex that blocks the new permutation would block the resolved witness assigning the altered vertex its worse partner, as the unchanged threshold is identical in both. Edges between unchanged vertices cannot newly block. Thus the constructed permutation is stable. In the opposite direction, any possible even cycle has a witnessing stable permutation; resolving all other even cycles (same choices), then resolving the given cycle in the two possible ways gives two resolved stable permutations differing exactly along it.
+
+Fix a base resolved stable permutation \(\pi_0\). For any possible even cycle \(E\), choose a witness containing \(E\), resolve it and all other even cycles to obtain a resolved permutation \(\rho\). Compare \(\rho\) to \(\pi_0\). Every difference cycle is possible, hence by graph separation is either identical to \(E\) or disjoint from \(E\). (All cycles here are viewed as undirected for separation.) Thus \(\pi_0\) matches the vertices of \(E\) internally according to one of its two alternating resolutions. It follows in particular that neither its vertices nor its edges are used by invariant odd cycles or singletons.
+
+Now independently choose one of three states for every possible even cycle \(E\): its directed stable orientation or either alternating resolution. Realize the choice by replacing \(\pi_0\)'s assignments on \(E\) with the selected state, keeping assignments elsewhere. To verify stability of all these replacements simultaneously, fix \(E\); a witness stable permutation containing the chosen state and resolved on every other possible even cycle is obtained from a witness containing \(E\) by the required resolution operations. Outside \(E\) this witness agrees with some resolved stable permutation. Every difference cycle of that resolved permutation relative to \(\pi_0\) is possible, so agreement holds outside the union of potential even-cycle vertex sets. As no edge joins distinct possible cycles, the assignments at every exterior graph neighbor of \(E\) are the same as in this witness. Internal edges of \(E\) and all edges from \(E\) to its exterior therefore cannot block the replacement; edges with both endpoints outside all \(E\)'s have their original stable thresholds. The assignment is a permutation satisfying cyclic preferences and all stability conditions.
+
+Conversely, resolve any stable permutation to obtain a resolved one. Relative to \(\pi_0\), this changes assignments only on possible even difference cycles. Undoing the resolutions reinserts only possible even cycles. Invariance fixes all odd cycles and singletons, and every possible even cycle is disjoint from every other one; its orientation is unique if it occurs. Hence any stable permutation has exactly one of the three states on each such cycle and is otherwise \(\pi_0\). There are exactly \(3^{K_n}\) stable permutations, and if \(J_n=0\), precisely \(2^{K_n}\) are stable matchings. If \(J_n>0\) none is a matching. This proves the asserted probability-one-in-the-limit counting identity.
+
+The probability formulas now follow by joint convergence on the integer lattice and the probability of exceptional graph structure tending to zero. In particular \(\nu+\mu=\sum_{\ell\ge3}z^\ell/\ell=-\log(1-z)-z-z^2/2\). The law is for the original random instance, not sampled from a size-biased stable-permutation ensemble. We do not assert convergence of expectations or higher moments of unbounded \(M_n,Z_n\); that would require additional tail control not proved here.
+
+\section*{Prior art and scope}
+Mertens's 2005 paper states fixed-average-degree solvability (Conjecture 4); the companion paper solves that question. This work gives the full limiting counting law as a further theorem, not a new proof of an additional named Mertens conjecture. Tan's stable-permutation structure and the companion threshold theory are essential inputs and credited as such. A targeted primary-source search December 23, 2026 for sparse random stable roommates, number of stable matchings, stable partitions, Poisson odd and even cycles and Poisson switching components identified Mertens and complete-graph work but no matching fixed-degree result; priority remains provisional. No uniform growing-degree count law, finite-\(n\) moment law or algorithmic complexity claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{mertens} S. Mertens, Random stable matchings, J. Stat. Mech. (2005), P10008, \href{https://arxiv.org/abs/cond-mat/0509221}{arXiv:cond-mat/0509221}.
+\bibitem{tan} J. J. M. Tan, A necessary and sufficient condition for the existence of a complete stable matching, J. Algorithms 12 (1991), 154--178. General-graph formulation in Mertens, Section 2.
+\bibitem{companion} B. Stone, The exact solvability probability of sparse random stable roommates: resolution of Mertens's Conjecture 4, companion manuscript, December 2026; sections 2--6, deterministic message lemma, concentration lemma and stable path/cycle tails.
+\end{thebibliography}
+\end{document}

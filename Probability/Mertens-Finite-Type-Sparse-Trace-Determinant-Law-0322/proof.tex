@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{Sparse inhomogeneous random stable roommates: a finite-type solvability and counting law}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the exact sparse Erd\H{o}s--R\'enyi stable-roommates theorem to every fixed finite-type stochastic block model with arbitrary symmetric nonnegative edge kernel and positive limiting type proportions. A unique vector of two-sided Poisson-tree message limits determines a matrix with spectral radius strictly less than one. All possible stable cycles have asymptotically independent Poisson counts, whose means are traces of powers of this matrix divided by cycle lengths. This gives explicit determinant formulas for the limiting solvability and uniqueness probabilities, and the full unweighted count law of stable matchings and partitions. A separate uniform local consequence identifies the empirical distribution of predecessor and successor scores and the unmatched fraction of every stable partition. The key is a weighted symmetry argument excluding two-cycles of the multitype antitone message recursion.
+\end{abstract}
+\textbf{Status:} complete proof; independent internal cold mathematical audit passed; no external peer review or formal verification claimed.
+
+\section{Model and theorem}
+Fix \(d\ge1\) types with deterministic vertex counts \(n_i/n\to\pi_i>0\), \(\sum_i\pi_i=1\). Let \(\kappa=(\kappa_{ij})_{i,j\le d}\) be a symmetric matrix of finite nonnegative reals. Distinct vertices of types \(i,j\) are adjacent independently with probability \(\kappa_{ij}/n\) (take \(n>\max\kappa_{ij}\)). Conditional on the graph, each vertex ranks neighbors uniformly independently. Equivalently assign independent uniform directed scores on all potential edges, with smaller preferred and unmatched score 1. Stable permutations, odd invariance including singletons, even alternating resolution, possible cycles, and resolved permutations have exactly the definitions of the homogeneous companion papers \cite{er,count}; their deterministic ingredients use Tan's stable partition theorem as in Mertens \cite[Section 2]{mertens}. Stable matchings permit unmatched vertices.
+
+Write \(C_{ij}=\kappa_{ij}\pi_j\), \(f(s)=\int_0^1 e^{-sy}dy\), \(b(s)=\int_0^1 y e^{-sy}dy\). Both include their values at \(0\). Let \(A\) solve \(A_i=f((CA)_i)\), set \(s=CA\) and \(T=\operatorname{diag}(b(s_i))C\).
+\begin{theorem}
+There is a unique vector \(A\in[0,1]^d\) satisfying these equations, every \(A_i>0\), and \(\rho(T)<1\). For each fixed \(\ell\ge3\), let \(N_{\ell,n}\) count oriented length-\(\ell\) cycles (modulo rotation) occurring in at least one stable permutation. The finite vectors of these counts converge jointly to independent Poisson variables of means
+\[
+ \eta_\ell=\frac{\operatorname{tr}(T^\ell)}{\ell}.
+\]
+The maximum possible cycle length is tight. The sums of odd and even cycle counts \(J_n,K_n\) (odd \(\ell\ge3\), even \(\ell\ge4\)) converge jointly to independent Poisson \(J,K\) with means
+\[
+ \nu=\tfrac12\log\frac{\det(I+T)}{\det(I-T)}-\operatorname{tr}T,\qquad
+ \mu=-\tfrac12\log\det(I-T^2)-\tfrac12\operatorname{tr}(T^2).
+\]
+With probability tending to one, the actual number of stable permutations is \(3^{K_n}\), and of stable matchings is \(\mathbf1_{\{J_n=0\}}2^{K_n}\). Thus the limiting solvability probability is \(e^{-\nu}\), and the limiting unique-matching probability is
+\[
+ \det(I-T)\exp(\operatorname{tr}T+\tfrac12\operatorname{tr}(T^2)).
+\]
+In addition, for each type \(i\), uniformly over all stable permutations, the empirical distribution of predecessor scores and successor scores converges weakly in probability to the same distribution on \([0,1]\), with survival function \(e^{-s_i y}\) for \(0\le y<1\), and its atom of size \(e^{-s_i}\) at 1. The fraction of unmatched (singleton) vertices of type \(i\) converges in probability to \(e^{-s_i}\).
+\end{theorem}
+A diagonal zero row causes no difficulty: that type is isolated, \(s_i=0,A_i=1\). A bipartite kernel with no within-shore edges has zero odd traces and hence solvability probability 1, consistent with Gale--Shapley. Single type recovers the homogeneous companion formulas. The model can also have disconnected type classes and singular or reducible kernels.
+
+\section{Unique message limits and spectral contraction}
+The deterministic lower and upper message bounds and their thresholds \(t^-_r(v),t^+_r(v)\) are exactly those of \cite{er}: start with messages 0 and 1, update alternately using the antitone no-better-incoming-offer rule, and freeze boundary outgoing messages at 0 and 1. For every stable permutation whose nonboundary cyclic neighbors remain in an induced graph \(H\), its thresholds satisfy
+\[
+ t^-_r(v)\le a_v\le b_v\le t^+_r(v).
+\tag{1}
+\]
+The thresholds depend only on marked radius-\((r+2)\) neighborhoods. This lemma is graphwise and does not use homogeneous edge probabilities.
+
+For a type-\(i\) vertex of the multitype Poisson Galton--Watson tree, numbers of type-\(j\) offspring are independent Poisson \(C_{ij}\). Incoming child-to-parent messages have type-dependent probabilities independent of parent scores. Conditional on the recipient-score \(y\), the probability no better incoming offer occurs is \(\exp[-y(Ca)_i]\) for incoming probability vector \(a\). Thus the update \(F(a)_i=f((Ca)_i)\) is antitone, and starting \(L_0=0,U_0=1\), the lower and upper message probabilities satisfy \(L_{r+1}=F(U_r)\), \(U_{r+1}=F(L_r)\). They approach \(0<L\le U\le1\), with \(L=F(U),U=F(L)\) by continuity. The positivity follows from \(f\) positive for finite row sums. Because \(\pi_i C_{ij}=\pi_j C_{ji}\), weighted symmetry gives
+\[
+ \sum_i\pi_i L_i(CU)_i=\sum_i\pi_i U_i(CL)_i.
+\]
+The left sum is \(\sum_i\pi_i(1-e^{-(CU)_i})\) and the right sum is \(\sum_i\pi_i(1-e^{-(CL)_i})\), including zero rows. Since \(CU\ge CL\), equality of weighted sums and positivity of every \(\pi_i\) imply \(CU=CL\); then \(L=U=A\). Every fixed point in the cube is sandwiched between all iterates, proving uniqueness.
+Since \(s b(s)=f(s)-e^{-s}\), with equality at zero too,
+\[
+ (TA)_i=A_i-e^{-s_i}.
+\]
+Thus \(\rho(T)\le\max_i(TA)_i/A_i<1\) by the weighted supremum norm \(\|v\|_A=\max_i|v_i|/A_i\). This is the strict contraction needed for long-cycle exclusion. Also \(T\) is diagonally similar to a real symmetric matrix: its \(ij\)-entry is \(b(s_i)\kappa_{ij}\pi_j\), and conjugation by \(\operatorname{diag}(\sqrt{\pi_i/b(s_i)})\) gives entries \(\sqrt{\pi_i b(s_i)}\kappa_{ij}\sqrt{\pi_j b(s_j)}\). Its eigenvalues are real in \((-1,1)\), so the determinants in the theorem are positive.
+
+\section{Uniform local concentration}
+Let \(H\) be the induced graph on any deterministic complement of at most \(D\log n+2\) vertices, with boundary containing at most two labels, and \(W=V(H)\setminus B\). No conditioned required edge is internal to \(H\). For type \(j\) set
+\(S_{j,r}^\pm=\sum_{w\in W:\operatorname{type}(w)=j}t_r^\pm(w)\).
+For any fixed \(r,D,\epsilon,A_0>0\),
+\[
+ \PP\left(\max_j|S_{j,r}^-/n-\pi_j(L_{r+1})_j|>\epsilon\right)=O(n^{-A_0}),
+\tag{2}
+\]
+and similarly with plus and \(U\). Indeed, the finite marked neighborhood of a uniform type-\(j\) vertex converges to the typed Poisson tree, uniformly over such complements and boundaries. Explore at most \(R\) vertices: collisions and boundary hits have probability \(O_{\kappa,R}(1/n)\), and independent binomial counts of as-yet unseen type-\(h\) neighbors from a type-\(i\) vertex converge to independent \(\operatorname{Poi}(\kappa_{ih}\pi_h)\) since deleted vertices and previously explored labels are \(o(n)\). Truncation probability is \(O_{\kappa,r}(1/R)\) by the simple path first moment, using maximum kernel entry \(\kappa_*\). Let \(n\to\infty\), then \(R\to\infty\). Thus the expected threshold is \(f((CU_r)_j)=(L_{r+1})_j\) for lower and analogously upper.
+
+For the superpolynomial bound, the independent vertex blocks (edge indicators and both marks of each edge assigned to its smaller endpoint) have exactly the same structure as in \cite{er}, Section 4. With probability \(1-n^{-\omega(1)}\) maximum degree is at most \(\lceil\log n\rceil\) since each edge probability is bounded by \(\kappa_*/n\). Round marks to resolution \(2^{-n}\); the probability of any same-bin pair is \(O(n^4 2^{-n})\), otherwise thresholds change by at most \(2^{-n}\). On the good degree set, changing \(k\) blocks changes local thresholds only within radius \(r+2\) of changed edge endpoints, at most \(k(1+2\lceil\log n\rceil)^{r+4}\) vertices in the union of the two bounded-degree graphs. Thus every type sum is Lipschitz with that constant on the finite good subset; infimal extension to all blocks and clipping to \([0,n]\) preserve it. Bounded differences give exponential in \(-n/\operatorname{polylog}n\) concentration; the good-set exceptional probability and expectation discrepancy are superpoly-small and \(o(n)\) respectively. Union over fixed \(d\) gives (2). This proof also applies to bounded local indicator sums before rounding whenever the indicator threshold \(y\) is fixed; rounding introduces an exceptional event \(O(n^2 2^{-n})\) for a score within \(2^{-n}\) of \(y\). For the indicator of an empty minimum, rounding does not change whether the score is 1, almost surely.
+
+\section{Excluding long possible and alternating difference cycles}
+Choose finite \(r\) sufficiently large and \(\epsilon>0\) small such that, putting
+\[
+ s_i^0=\max\{0,\ \sum_j\kappa_{ij}(\pi_j(L_{r+1})_j-\epsilon)\},
+ \quad b_i^0=b(s_i^0),\quad T^0=\operatorname{diag}(b_i^0)C ,
+\]
+we have \(\max_i(T^0 A)_i/A_i<1\); this follows by continuity and the preceding strict bound on \(T\). Replace \(C\) by \(C^{(n)}_{ij}=\kappa_{ij}n_j/n\) in \(T^0\) to form \(T_n^0\). Uniformly for large \(n\), \(\|T_n^0\|_A\le\zeta<1\). All \(b_i^0>0\).
+
+Fix a prescribed oriented path \(v_0,\ldots,v_L\), with types \(i_0,\ldots,i_L\), \(L=\lceil D\log n\rceil\), condition on its required edges (zero-probability paths simply contribute zero). Delete its internal vertices, boundary the endpoints. If it occurs in any stable permutation, every outside nonboundary vertex has its cyclic neighbors in \(H\) or is singleton. Likewise if it is an oriented path of an alternating difference cycle of two resolved permutations: each internal vertex has both of its possible partners on the path, so (1) applies to both witnesses on the same complement. The difference orientation is precisely predecessor-preferred by the deterministic difference lemma of \cite{count}. At an internal vertex of type \(i\) with successor score \(y\), the predecessor score must be smaller (factor \(y\)); a cross edge to outside vertex \(w\) of type \(j\) with both scores \(<y\) and \(<t^-_r(w)\) blocks the witnessing permutation (or the witness with worse partner at that vertex in the alternating case). Conditional on the internal graph these are independent tests, giving the per-vertex upper integral
+\[
+ B_i^-(H)=\int_0^1 y\prod_{w\in W}(1-\kappa_{i,\operatorname{type}(w)} y t^-_r(w)/n)dy
+ \le b\left(\sum_j\kappa_{ij}S^-_{j,r}/n\right).
+\]
+By (2), simultaneously \(B_i^-(H)\le b_i^0\) except with probability \(O(n^{-A_0})\) for arbitrary fixed \(A_0\). Restoring required edges, the path probability is at most
+\[
+ \prod_{h=1}^L\frac{\kappa_{i_{h-1},i_h}}{n}
+ \left(\prod_{h=1}^{L-1} b_{i_h}^0+O(n^{-A_0})\right).
+\tag{3}
+\]
+All factors and the exceptional bound are uniform in prescribed labels and types. Summing the main term by types using at most \(\prod_{h=0}^L n_{i_h}\) distinct-label paths gives at most
+\[
+ n\sum_{i_0,\ldots,i_L}(n_{i_0}/n)
+ \prod_{h=1}^L C^{(n)}_{i_{h-1},i_h}\prod_{h=1}^{L-1} b_{i_h}^0
+ \le \frac{n}{\min_i b_i^0}
+ \sum_{i_0}(n_{i_0}/n)[(T_n^0)^L\mathbf1]_{i_0}
+ =O(n\zeta^L).
+\]
+Here the matrix product places the \(b_i^0\) factor at each tail including the starting vertex; multiplying by \(1/b_{i_0}^0\) restores the desired product exactly. The exceptional term is \(O(n^{1-A_0}\kappa_*^L)\) by counting at most \(n^{L+1}\) paths; if \(\kappa_*=0\) the graph is edgeless and all assertions immediate. Choose \(D>2/|\log\zeta|\), then \(A_0>2+D|\log\kappa_*|\). Hence neither possible cycles nor alternating differences longer than \(L\) occur with high probability.
+
+For an oriented cycle of length \(3\le \ell\le L\) (alternating differences only even \(\ell\ge4\)), delete the entire cycle and use the same conditional tests on the empty-boundary complement. Its main term now has a factor \(b_i^0\) at every vertex. Summing over ordered tuples and dividing by \(\ell\) bounds the expected number of such cycles by \(\operatorname{tr}((T_n^0)^\ell)/\ell+O(n^{-A_0}\kappa_*^\ell)\). The trace is nonnegative and at most \(d\zeta^\ell\): similarity by \(\operatorname{diag}(A_i)\) gives row sums at most \(\zeta\), hence every diagonal entry of the power at most \(\zeta^\ell\). The error sums to \(o(1)\). Letting the lower cutoff tend to infinity proves tight maximum lengths for both kinds of witnesses.
+
+\section{Fixed cycles and Poisson convergence}
+Fix disjoint prescribed oriented cycles of fixed total size \(m\), union \(U\). Required edges have probability \(\prod_{vw\in E_{\rm req}}\kappa_{i(v),i(w)}/n\); assume positive or the term is zero. Conditional on these edges, the complement \(H=G-U\) is independent. Define \(B_i^\pm(H)\) as in the previous section with lower or upper thresholds and empty boundary. As in \cite{count}, requiring all nonprescribed edges in \(U\) absent (conditional probability \(1-O(1/n)\)), all predecessor scores smaller than successors, and no cross blocker relative to upper thresholds, allows appending all prescribed cycles to any stable permutation of \(H\). The conditional lower bound is therefore \((1-O(1/n))\E\prod_{v\in U}B_{i(v)}^+(H)\).
+
+For the upper bound individual even cycles need not yet occur simultaneously. For each prescribed cycle \(\Gamma\), on \(H_\Gamma=G-V(\Gamma)\) consider the vertices of common \(H\) within radius \(r+2\) of \(U\setminus V(\Gamma)\). The expected number of these vertices conditional on required edges is \(O(1)\) by the simple first-seed path argument (all edges after last seed are unforced, probabilities \(\le\kappa_*/n\)). Cross edges from \(\Gamma\) to this set are independent of \(H_\Gamma\) and have total probability \(O(1/n)\). Outside the set the two lower thresholds agree by locality. Hence except on an \(O(1/n)\) event, individual occurrence of every cycle implies all common lower threshold cross tests. Integrating those tests unconditionally given \(H\) yields upper bound \(\E\prod_{v\in U}B_{i(v)}^-(H)+O(1/n)\) on the probability given required edges.
+
+For fixed \(r\), (2) and the logarithmic estimate \(\sum_w\log(1-\kappa_{ij(w)}yt^\pm(w)/n)=-y\sum_j\kappa_{ij}S^\pm_{j,r}/n+O_\kappa(1/n)\) show convergence of each integral to \(b((CL_{r+1})_i)\) or \(b((CU_{r+1})_i)\), with all products bounded. Let \(n\to\infty\) then \(r\to\infty\). Restoring required edges gives probability equal to
+\[
+ \prod_{vw\in E_{\rm req}}\frac{\kappa_{i(v),i(w)}}n
+ \left(\prod_{v\in U}b(s_{i(v)})+o(1)\right)
+\tag{4}
+\]
+uniformly over prescribed labels (finitely many type assignments). In the mixed factorial moment expansion, intersecting tuples with distinct underlying cycles have an excess edge in some connected union component and nonnegative excess in all others; by maximum kernel bound and finitely many patterns their contribution is \(O(1/n)\). Repeated opposite orientations of the same cycle are impossible by strict comparisons. For disjoint tuples, prescribe all ordered type positions and count distinct labels by \(\prod_j(n_j)_{m_j}\), where \(m_j\) is the type-\(j\) multiplicity. Dividing by the cycle length for each starting-point ambiguity is valid in this ordered sum even with repeated types. After normalization \(n^{-m}\), the factor tends to \(\prod_j\pi_j^{m_j}\). Summing (4) over type positions of each cycle therefore gives \(\operatorname{tr}(T^\ell)/\ell\), multiplied over all the cycles. This establishes the product Poisson factorial moments, and moment convergence and determinacy as in \cite{count} give joint finite-vector convergence. Tight lengths prove the independent summed Poisson limits.
+
+For fixed length cutoff \(Q\), all simple cycles of length \(3,\ldots,Q\) are chordless and mutually vertex-disjoint with no joining edges with high probability, by the finite excess-edge graph pattern bound \(O(1/n)\) using \(\kappa_*/n\). By tightness, all possible cycles and alternating difference cycles are contained in these graph cycles with probability tending to one first \(n\to\infty\), then \(Q\to\infty\). The deterministic three-state theorem of \cite{count} applies on this very event: resolved permutations have fixed unmatched and odd vertices, every difference component between two is an oriented possible even cycle, each possible even cycle can independently take its two resolutions or cycle orientation, and no other states exist. The original instance therefore has exactly the stated numbers with high probability. Trace power sums converge absolutely because \(\rho(T)<1\); applying the real eigenvalues in \((-1,1)\) to the elementary log series gives the displayed formulas for \(\nu,\mu\) and \(e^{-\nu-\mu}\). No convergence of unbounded count moments is asserted.
+
+\section{Uniform empirical scores and unmatched vertices}
+For the full graph without boundary, each stable permutation satisfies (1) everywhere. On the Poisson tree, the lower threshold at a type-\(i\) root exceeds \(y\in[0,1)\) with probability \(\exp[-y(CU_r)_i]\), the upper threshold similarly with \(CL_r\). The probability of the empty minimum is respectively \(\exp[-(CU_r)_i]\) and \(\exp[-(CL_r)_i]\). Both assertions follow by Poisson thinning by the incoming message and by independent root scores. Typed local concentration for indicator sums, as proved in Section 3, therefore gives empirical proportions approaching these numbers at fixed depth, uniformly at any fixed \(y\). Inequality (1) bounds both empirical predecessor and successor survival proportions between these two quantities (up to probabilistic \(o(1)\)), simultaneously over every stable permutation. Let \(r\to\infty\) to get \(e^{-ys_i}\); a finite mesh and monotonicity give weak convergence in probability uniform over stable permutations (the limiting distribution is continuous on \([0,1)\), with fixed support \([0,1]\)). For singletons, the thresholds \(a_v,b_v\) equal 1 exactly when singleton, since all actual scores are strictly less than 1 almost surely. Thus the empty-minimum indicators for lower and upper thresholds sandwich singleton indicators. The same concentration and depth limit give \(e^{-s_i}\) for the actual unmatched fraction, even though weak convergence alone would not determine the atom at 1. This proves the final assertion.
+
+\section*{Scope and prior art}
+The homogeneous solvability conjecture is due to Mertens and solved by our companion paper; its deterministic message and counting arguments are expressly used. The new finite-type result establishes a multivariate extension via weighted symmetry and strict matrix contraction and is not claimed as a separate named conjecture. Targeted primary-source searches December 23, 2026 for sparse inhomogeneous random stable roommates, stochastic block models, and Poisson stable cycles identified Mertens's homogeneous random graph work, complete-graph asymptotics and stable-partition algorithms, but no matching finite-type theorem. Priority remains provisional. No arbitrary unbounded kernel, degree-growing regime, moment law of the unbounded counts, algorithmic complexity, or preference dependence beyond independent uniform rankings is claimed.
+\begin{thebibliography}{9}
+\bibitem{mertens} S. Mertens, Random stable matchings, J. Stat. Mech. (2005), P10008, \href{https://arxiv.org/abs/cond-mat/0509221}{arXiv:cond-mat/0509221}.
+\bibitem{er} B. Stone, The exact solvability probability of sparse random stable roommates: resolution of Mertens's Conjecture 4, companion manuscript, December 2026.
+\bibitem{count} B. Stone, The distribution of the number of stable matchings and partitions in sparse random roommates, companion manuscript, December 2026.
+\end{thebibliography}
+\end{document}

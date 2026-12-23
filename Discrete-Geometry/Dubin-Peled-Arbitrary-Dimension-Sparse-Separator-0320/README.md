@@ -1,0 +1,3 @@
+# A higher-dimensional class of the Dubin–Peled rigidity converse
+
+**Restricted general-dimension theorem; independent internal mathematical audit PASS.** The separator-allocation uniqueness theorem extends to missing separator graphs that are forests or forests with just one odd cycle in total. In arbitrary dimension, a recursive sparse-separator class with disjoint stars and at most one triangle admits the full rigidity/weak-saturation converse and the all-subsets closure equality. The unrestricted conjecture for d≥4 remains open. [Proof PDF](proof.pdf) · [LaTeX](proof.tex) · [audit](audit.md) · [complete dimension-three companion](../Dubin-Peled-Kalai-Converse-Dimension-Three-0315/README.md).
