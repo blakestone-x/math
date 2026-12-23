@@ -1,0 +1,15 @@
+function pop(x){let n=0;for(;x;x&=x-1)n++;return n}
+function low(x){return x&-x}
+function uniform(n,r){return Array.from({length:1<<n},(_,x)=>Math.min(pop(x),r))}
+function binary(v){return Array.from({length:1<<v.length},(_,s)=>{let b=[],r=0;for(let i=0;i<v.length;i++)if(s>>i&1){let a=v[i];for(let j of b)a=Math.min(a,a^j);if(a){b.push(a);b.sort((a,b)=>b-a);r++}}return r})}
+function mat(rank,E){let flats=[];for(let s=E;s;s=(s-1)&E)if(s!==E&&Array.from({length:rank.length},(_,i)=>i).filter(x=>pop(x)===1&&(x&E)&&!(x&s)).every(x=>rank[s|x]>rank[s]))flats.push(s);return {rank,E,flats,r:rank[E]}}
+function restrict(m,F){let t=m.rank.map((v,s)=>m.rank[s&F]);return mat(t,F)}
+function contract(m,F){let E=m.E^F,t=m.rank.map((v,s)=>m.rank[(s&E)|F]-m.rank[F]);return mat(t,E)}
+function B(m,S){if(m.r===1)return S.length===0?1:0;if(S.length!==m.r-1)return 0;let out=0,p=low(S[0]);for(let F of m.flats)if((F&S[0])&&!(F&p)){let L=S.slice(1).filter(s=>s&F).map(s=>s&F),U=S.slice(1).filter(s=>!(s&F));if(L.length===m.rank[F]-1)out+=B(restrict(m,F),L)*B(contract(m,F),U)}return out}
+function comp(a,b){return (a&b)===a||(a&b)===b}
+function flagDP(m,S,cur=[]){if(!S.length)return 1;let first=cur.find(f=>f&S[0])||m.E,p=low(first&S[0]);let out=0;for(let f of m.flats)if(!cur.includes(f)&&(f&S[0])&&!(f&p)&&cur.every(g=>comp(f,g)))out+=flagDP(m,S.slice(1),cur.concat(f).sort((a,b)=>pop(a)-pop(b)));return out}
+function signedDegree(m,arr,memo){arr=arr.slice().sort((a,b)=>pop(a)-pop(b)||a-b);let k=arr.join(",");if(memo.has(k))return memo.get(k);for(let i=1;i<arr.length;i++)if((arr[i]&arr[i-1])!==arr[i-1])return 0;let j=arr.findIndex((x,i)=>i>0&&x===arr[i-1]);if(j<0)return 1;let F=arr[j],lo=0,hi=m.E;for(let x of arr){if(x!==F&&(x&F)===x)lo=x;if(x!==F&&(x&F)===F){hi=x;break}}let e=low(F^lo),f=low(hi^F),rest=arr.slice();rest.splice(j,1);let out=0;for(let G of m.flats)if(G!==F&&rest.every(H=>comp(G,H))){let c=Number(!!(G&e))-Number(!!(G&f));if(c)out-=c*signedDegree(m,rest.concat(G),memo)}memo.set(k,out);return out}
+function direct(m,S){let memo=new Map(),out=0;function rec(j,arr){if(j===S.length){out+=signedDegree(m,arr,memo);return}let p=low(S[j]);for(let F of m.flats)if((F&S[j])&&!(F&p)&&arr.every(G=>comp(F,G)))rec(j+1,arr.concat(F))}rec(0,[]);return out}
+let seed=18276381;function rand(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}
+let tables=[uniform(4,2),uniform(5,3),uniform(6,4),binary([1,2,3,4,5,6,7]),binary([1,2,3,4,5,8]),binary([1,1,2,3,4,4]),binary([1,2,3,4,8,12])];
+let count=0,nonzero=0,max=0,examples=[],distinct=0;for(let rank of tables){let m=mat(rank,rank.length-1),seen=new Set;for(let z=0;z<800;z++){let S=Array.from({length:m.r-1},()=>1+rand(m.E));seen.add(S.join(','));let b=B(m,S),q=flagDP(m,S),d=direct(m,S);if(b!==q||b!==d)throw Error(JSON.stringify({S,b,q,d,m}));count++;if(b)nonzero++;max=Math.max(max,b);if(examples.length<8&&b>1)examples.push({n:Math.log2(rank.length),r:m.r,S,b})}distinct+=seen.size}console.log(JSON.stringify({count,distinct,nonzero,max,examples}))

@@ -1,0 +1,419 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cl}{\operatorname{cl}}
+\title{Cancellation-Free Formulas for Mixed Reciprocal Classes
+in Matroid Chow Rings\\A response to Cheng's Question 6.16}
+\author{Blake Stone\\Mathematical research manuscript}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ronnie Cheng asked for a simple formula for mixed intersections
+of reciprocal classes $\beta_S$ in matroid Chow rings, having
+characterized exactly when they are nonzero. We give two exact
+combinatorial answers: an unweighted generalization of
+descending-flag enumeration, and a nonnegative recursion involving
+only restrictions and contractions. A weighted version uses only
+intersection sizes along a maximal flag. The recursion extends to
+arbitrary submodular divisor classes; for mixed hyperplane and
+reciprocal subset classes it specializes to a deterministic
+splitting of the divisor indices at each flat.
+All formulas apply to nonrealizable matroids.
+\end{abstract}
+\section{Setup and the published question}
+Let $M$ be a nonempty finite loopless matroid on $E$, of rank
+$r\ge1$, and set $d=r-1$. Its ordinary real Chow ring has
+generators $x_F$ for nonempty proper flats $F$ and relations
+\[
+ x_Fx_G=0\quad(F,G\text{ incomparable}),\qquad
+ \alpha=\sum_{F\ni i}x_F=\sum_{F\ni j}x_F\quad(i,j\in E).
+\]
+It is zero above degree $d$, and its degree map takes value one
+on each complete-flag product~\cite{AHK}. In rank one the unit
+has degree one. All flat sums below are over nonempty proper flats
+unless indicated otherwise.
+For nonempty $S\subseteq E$ define
+\[
+ \beta_S=\sum_{\substack{F\cap S\ne\varnothing\\i\notin F}}x_F,
+ \qquad
+ \alpha_S=\sum_{\substack{i\in F\\S\not\subseteq F}}x_F
+         =\alpha-\sum_{F\supseteq S}x_F,\qquad i\in S.
+\]
+These expressions are independent of $i$ by the linear relations.
+They are Cheng's reciprocal and hyperplane classes
+\cite[Sections 2.4, 6]{Cheng}; $\alpha_E=\alpha$ and $\beta_E=\beta$.
+Cheng's Theorem 6.13 establishes that the degree of a product
+of $d$ reciprocal subset classes is positive precisely when
+dragon Hall--Rado holds:
+\[
+ \rk_M\left(\bigcup_{j\in J}S_j\right)\ge |J|+1
+ \qquad(\varnothing\ne J\subseteq[d]).
+\]
+This extends the hyperplane-subset criterion of
+Backman--Eur--Simpson~\cite[Theorem 5.2.4]{BES}.
+Immediately after this result Cheng asks in Question 6.16 for
+a simple formula for the nonzero degree
+$\deg(\beta_{S_1}\cdots\beta_{S_d})$.
+We supply an exact positive count and a minor recursion, including
+zero cases. Simplicity is not a formal complexity requirement in
+the question. Our formulas avoid signed Chow self-intersections
+and numerical optimization, but we do not claim a polynomial-time
+algorithm in the size of a rank-oracle input.
+
+\section{A generalized descending-flag count}
+Fix a total order on $E$ and an ordered list of nonempty
+subsets $S_1,\ldots,S_m$ with $0\le m\le d$. Write
+\[
+ B_M(S_1,\ldots,S_m)=
+  \deg(\alpha^{d-m}\beta_{S_1}\cdots\beta_{S_m}).
+\]
+A flag of length $m$ is initial if its flats have ranks
+$1,\ldots,m$; for $m=0$ use the empty flag.
+For an initial flag $\mathcal F=(F_1\subsetneq\cdots\subsetneq F_m)$
+and permutation $\pi$ of $[m]$, set $F_{m+1}=E$ as a
+sentinel (not inserted). At step $t$ let
+\[
+ q_t=\min\{q\in\{\pi_1,\ldots,\pi_{t-1},m+1\}:
+                           S_t\cap F_q\ne\varnothing\},
+ \qquad e_t=\min(S_t\cap F_{q_t}),
+\]
+where the latter minimum uses the fixed element order.
+The minima exist since $S_t$ is nonempty.
+Call $(\mathcal F,\pi)$ admissible if for every $t$
+\begin{equation}\label{valid}
+ S_t\cap F_{\pi_t}\ne\varnothing,\qquad e_t\notin F_{\pi_t}.
+\end{equation}
+These conditions force $\pi_t<q_t$.
+\begin{theorem}[Unweighted flag formula]\label{flag}
+$B_M(S_1,\ldots,S_m)$ equals the number of admissible pairs
+$(\mathcal F,\pi)$ of an initial length-$m$ flag and a
+permutation of $[m]$. In particular for $m=d$ this counts
+complete flags with an admissible insertion order, each
+pair with multiplicity one. The count is independent of
+element order and symmetric in the input subset list.
+\end{theorem}
+\begin{proof}
+At any partially inserted flag, represent the next
+$\beta_{S_t}$ using the least element of $S_t$ in the
+smallest old flat meeting $S_t$, or its least element in
+$E$ if none meets. All old flat coefficients vanish: old
+flats below the first meeting flat miss $S_t$, and those at
+or above it contain the chosen element.
+Multiplication by the partial flag product therefore
+inserts a distinct comparable flat meeting $S_t$ and
+omitting the chosen element, with coefficient one.
+Incomparable terms vanish. This is exactly \eqref{valid}.
+Iterating gives a nonnegative expression indexed by these
+histories of arbitrary length-$m$ flags.
+
+For the remaining $\alpha^{d-m}$ factors, choose the
+representing element outside the largest current flat.
+Each multiplication then appends a strictly larger flat.
+If the largest rank of the length-$m$ chain exceeds $m$,
+there is insufficient rank space for $d-m$ extensions,
+so its contribution vanishes. If the rank equals $m$,
+the flag has ranks $1,\ldots,m$ and each successive extension
+must increase rank by one to reach a full flag. The unique
+such extension containing chosen $e$ is $\cl(F\cup\{e\})$
+for the current largest flat $F$.
+Thus exactly one full-flag branch contributes, each
+factor with coefficient one. Start at $\varnothing$ for
+the empty chain. Taking degrees proves the formula.
+The class product is independent of representatives and
+commutes, proving the invariances.
+\end{proof}
+
+\begin{corollary}[Order-free weighted formula]\label{weighted}
+For each initial flag put $s_t(q)=|S_t\cap F_q|$. Then
+\[
+ B_M(S_1,\ldots,S_m)
+ =\sum_{\mathcal F}\sum_{\pi\in\operatorname{Sym}(m)}
+ \prod_{t=1}^m
+ \mathbf1_{\{\pi_t<q_t,\ s_t(\pi_t)>0\}}
+       \frac{s_t(q_t)-s_t(\pi_t)}{s_t(q_t)}.
+\]
+The denominator is positive by the definition of $q_t$.
+All weights are nonnegative, and only the intersection-size
+profiles on initial flags are needed.
+\end{corollary}
+\begin{proof}
+Instead of a deterministic representative, average the
+representatives of the reciprocal class over the uniform
+choice of its element in $S_t\cap F_{q_t}$. Every such
+choice still has zero coefficients on old flats.
+When the new flat is below $F_{q_t}$ and meets $S_t$,
+the proportion of pivots it omits is exactly the displayed
+fraction. All other coefficients are zero. Linearity
+allows these averages to be used in the iterative expansion
+in Theorem~\ref{flag}. The $\alpha$ padding is unchanged.
+\end{proof}
+For a given flag the inner sum can be computed without
+listing all $m!$ permutations: keep a table indexed by
+inserted rank sets $A\subseteq[m]$, starting with weight
+one on $\varnothing$. At time $t=|A|+1$, append each
+$p\notin A$ with its displayed weight using $q_t$ from $A$;
+accumulate at $A\cup\{p\}$. This uses $O(m2^m)$ transitions
+per flag and returns the value on $[m]$. The unweighted
+formula admits the same dynamic program.
+
+\section{A positive minor recursion for submodular classes}
+For normalized submodular $f:2^E\to\mathbb R$ define
+\[
+ Q_M(f)=\sum_F f(F)x_F-f(E)\alpha,\qquad
+ V_M(f_1,\ldots,f_d)=\deg\prod_{t=1}^d Q_M(f_t).
+\]
+For $F\subseteq E$, the restriction $f|F$ takes
+$U\subseteq F$ to $f(U)$, while the contraction $f/F$
+takes $U\subseteq E\setminus F$ to $f(F\cup U)-f(F)$.
+Both are normalized submodular. We use $V_N()=1$ for
+nonempty loopless rank-one $N$.
+For any ordering $e_1,\ldots,e_n$ of $E$ the greedy
+vector
+\[
+ w_{e_j}=f(\{e_1,\ldots,e_j\})-f(\{e_1,\ldots,e_{j-1}\})
+\]
+has $w(E)=f(E)$ and $w(U)\le f(U)$ for all $U$ by
+diminishing returns. The linear relations give
+\begin{equation}\label{rep}
+ Q_M(f)=\sum_F(f(F)-w(F))x_F,
+ \qquad w(U)=\sum_{e\in U}w_e.
+\end{equation}
+The coefficients are nonnegative. If $F$ is an initial
+segment, its coefficient is zero, and the parts of the
+vector on $F$ and $E\setminus F$ are greedy vectors for
+$f|F$ and $f/F$, respectively.
+
+\begin{lemma}[Factorization across a flat]\label{factor}
+Let $F$ be a proper nonempty flat of rank $a$. In any
+product containing $x_F$ one may replace a factor $Q_M(f)$
+by the sum of the lifted representatives of
+$Q_{M|F}(f|F)$ and $Q_{M/F}(f/F)$.
+In top degree the lower and upper parts factor into
+their two smaller Chow degrees, provided their degrees
+are $a-1$ and $r-a-1$; otherwise the term is zero.
+\end{lemma}
+\begin{proof}
+Map polynomials in the lower-flat variables of $M|F$
+to the same variables in $M$, and upper-flat variables
+$x_H$ of $M/F$ to $x_{F\cup H}$, then multiply the
+product by $x_F$. This gives a linear map of the tensor
+product of these minor Chow rings. Indeed the
+incomparability relations in either interval persist.
+A lower linear relation for two elements of $F$ follows
+from the original relation after multiplication by $x_F$:
+terms incomparable with $F$ vanish and those above or
+equal to $F$ cancel. Similarly an upper linear relation
+for two elements outside $F$ has no terms below or equal
+to $F$. All these identities still hold after multiplying
+by any other lifted monomials, so the map is well-defined.
+In top bidegree its degree is the product of the two
+degree maps, since complete flags of the minor intervals
+together with $F$ form a complete flag of $M$.
+In total degree $r-2$ a nonmatching bidegree exceeds one
+of the minor top degrees, hence vanishes.
+Both minors are nonempty and loopless since $F$ is
+proper, nonempty and flat.
+
+Choose the greedy vector in \eqref{rep} with $F$ first.
+Terms incomparable with $F$ and the term at $F$ vanish
+in multiplication by $x_F$. Below $F$ the remaining
+coefficients are $f(G)-w(G)$; above $F$, writing
+$G=F\cup H$, they are $f(F\cup H)-f(F)-w(H)$.
+These are exactly the two lifted expressions from the
+minor greedy vectors. Replacing each factor in a product
+is valid since each replacement difference is annihilated
+by $x_F$. The established map factors the degrees.
+\end{proof}
+
+\begin{theorem}[General positive recursion]\label{general}
+For $d\ge1$ choose any greedy base vector $w$ for $f_1$.
+Then
+\begin{align}
+ V_M(f_1,\ldots,f_d)
+ &=\sum_F (f_1(F)-w(F))
+     \sum_{\substack{J\subseteq\{2,\ldots,d\}\\
+                       |J|=\rk_M(F)-1}}
+   V_{M|F}\big((f_j|F)_{j\in J}\big)\nonumber\\
+ &\hspace{35mm}\cdot
+   V_{M/F}\big((f_j/F)_{j\notin J,\ j\ge2}\big).
+ \label{genrec}
+\end{align}
+Every term is nonnegative and recursive calls have smaller rank.
+\end{theorem}
+\begin{proof}
+Expand $Q_M(f_1)$ by \eqref{rep}, apply
+Lemma~\ref{factor} to the remaining factors at each $F$,
+and expand the choices of lower and upper parts.
+The degree-balance condition is exactly the displayed
+cardinality of $J$. Induction from rank one proves
+nonnegativity.
+\end{proof}
+
+\section{Specialization to Cheng's reciprocal classes}
+For each flat $F$ define
+$J(F)=\{j\in\{2,\ldots,d\}:S_j\cap F\ne\varnothing\}$.
+\begin{theorem}[Positive reciprocal recursion]\label{beta}
+Choose any $i\in S_1$. Then
+\begin{align}
+ B_M(S_1,\ldots,S_d)
+ =\sum_{\substack{F\cap S_1\ne\varnothing,\ i\notin F\\
+                     |J(F)|=\rk_M(F)-1}}
+ B_{M|F}\big((S_j\cap F)_{j\in J(F)}\big)
+ B_{M/F}\big((S_j)_{j\notin J(F),\ j\ge2}\big).
+ \label{betarec}
+\end{align}
+Each summation is indexed only by flats satisfying local
+rank and incidence tests, one term per such flat.
+There are no signed coefficients, auxiliary Chow
+computations or sums over assignments.
+\end{theorem}
+\begin{proof}
+For $S\ne\varnothing$ let $f_S(U)=\mathbf1_{\{U\cap S\ne
+\varnothing\}}$. This normalized submodular hit function
+satisfies $Q_M(f_S)=\beta_S$, using a greedy vector with
+unit at any chosen $i\in S$. If $F$ meets $S$, then
+$f_S|F$ is the hit function on $S\cap F$ and $f_S/F=0$.
+If $F$ misses $S$, the first restriction is zero and the
+contraction is the hit function on $S$. Since $Q_N(0)=0$,
+only the assignment $J(F)$ in \eqref{genrec} can survive.
+The initial greedy representation with unit at $i$
+has coefficient one precisely on flats meeting $S_1$
+and omitting $i$. This proves \eqref{betarec}.
+\end{proof}
+For mixed $\alpha$ and $\beta$ subset classes the same
+single-term-per-flat recursion applies.
+If the initial factor is $\alpha_{S_1}$, the flat test is
+$i\in F$, $S_1\not\subseteq F$ for any $i\in S_1$.
+For each subsequent factor, assign it to the lower
+minor with subset $S_j\cap F$ if it is a $\beta$ factor
+and $S_j\cap F\ne\varnothing$, or if it is an $\alpha$
+factor and $S_j\subseteq F$. Otherwise assign it to
+the upper minor with subset $S_j\setminus F$.
+Keep the same divisor type and require exactly
+$\rk(F)-1$ lower assignments. These rules follow from
+Theorem~\ref{general} using
+\[
+ g_S(U)=\min(|U\cap S|,|S|-1),\qquad Q_M(g_S)=\alpha_S.
+\]
+Its greedy vector is one on each member of $S$ except
+a selected last member $i$. When $S\not\subseteq F$,
+the restriction is modular (so gives zero class), and
+the contraction is the analogous function on $S\setminus F$.
+When $S\subseteq F$ the restriction is unchanged and
+the contraction is zero. This proves the mixed recursion.
+In the all-hyperplane case the zero-or-one answer is already
+the dragon Hall--Rado formula of Backman--Eur--Simpson.
+
+\section{Special cases and examples}
+\paragraph{Ordinary descending flags.}
+If $S_i=E$ for every $i$, all flag insertions descend:
+the next flat must lie below the smallest old flat.
+The sole possible rank permutation is reverse, and its
+test is precisely
+$\min(F_1)>\cdots>\min(F_m)>\min(E)$.
+Theorem~\ref{flag} therefore recovers the known initial
+descending flag count for coefficients of the reduced
+characteristic polynomial, as in Adiprasito--Huh--Katz
+\cite[Lemmas 9.3--9.4 and Proposition 9.5]{AHK}.
+The formulas here allow arbitrary different subsets.
+
+\paragraph{Nested subsets.}
+If $S_1\subseteq\cdots\subseteq S_m$, the insertion
+order again descends, because the smallest current flat
+from the preceding successful step meets the next larger
+subset. Thus the count simplifies to initial flags
+alone, requiring at every $1\le t\le m$
+\[
+ S_t\cap F_{m+1-t}\ne\varnothing,\qquad
+ \min(S_t\cap F_{m+2-t})\notin F_{m+1-t},
+ \quad F_{m+1}=E .
+\]
+The minima exist whenever previous tests are successful.
+
+\paragraph{Rank-two subsets.}
+Suppose $S$ has rank two, let $L=\cl_M(S)$, and let
+$u$ be the number of rank-one flats met by $S$. A flat
+not containing $L$ can meet at most one of those
+rank-one flats, because two independent elements of
+$S$ span $L$. Choose a pivot in one parallel class.
+The contributing flats in $\beta_S$ are therefore the
+disjoint union, over the other $u-1$ classes, of flats
+containing its representative but not containing $L$.
+Each such sum equals $\alpha_L$. Consequently
+$\beta_S=(u-1)\alpha_L$. If every $S_i$ has rank two,
+the mixed degree is the product of the $(u_i-1)$ if the
+closures satisfy dragon Hall--Rado and zero otherwise.
+A rank-one subset gives zero reciprocal class.
+
+\paragraph{Nonnested example.}
+Take $M=U_{3,4}$ on $\{1,2,3,4\}$,
+$S_1=\{1,2,3\}$ and $S_2=\{2,3,4\}$.
+With pivot $1$, the rank-two flats contributing to
+\eqref{betarec} are $\{2,3\},\{2,4\},\{3,4\}$.
+Each has one lower assignment and its lower rank-two
+degree is one because both its elements belong to
+$S_2$; the upper rank-one degree is one.
+The rank-one candidates meet $S_2$ and fail the required
+zero lower assignments. The total is three.
+
+\section{Prior work and reproducibility}
+Cheng~\cite[Theorem 6.13, Lemma 6.14, Corollary
+6.15]{Cheng} gives the reciprocal support result and
+generic nonnegative flag expansions of nef products.
+We explicitly credit those ideas and the classical ordinary
+descending flags of \cite{AHK}. Our contribution to
+Question 6.16 is the explicit nonnegative integer
+enumeration for arbitrary labeled subset factors, its
+order-free weighted form, and the positive minor
+recursion that determines the actual degree.
+The general submodular recurrence uses the standard
+flat-star factorization, proved here directly from relations.
+Eur's signed monomial degrees \cite[Corollary 3.3]{Eur}
+also allow evaluation, but do not give the positive
+reciprocal count. Targeted literature searches on
+23 December 2026 for mixed reciprocal classes, Cheng
+Question 6.16 and subset-simplex mixed intersections
+found these related results but no matching explicit
+positive mixed-beta count or minor recursion.
+External review and broader priority checking remain
+outstanding. Our response does not claim to resolve
+the numerical Kawamata--Viehweg vanishing conjecture
+in the same paper.
+
+The companion exact checker supplies independent
+comparisons of the minor recursion, positive flag count,
+and direct signed Chow reduction for uniform and binary
+matroids. This is supplementary evidence; the proof
+does not rely on computation.
+
+\begin{thebibliography}{9}
+\bibitem{AHK}
+K. Adiprasito, J. Huh, and E. Katz,
+Hodge theory for combinatorial geometries,
+\emph{Annals of Mathematics} 188 (2018), 381--452.
+\href{https://doi.org/10.4007/annals.2018.188.2.1}
+{doi:10.4007/annals.2018.188.2.1}.
+\bibitem{BES}
+S. Backman, C. Eur, and C. Simpson,
+Simplicial generation of Chow rings of matroids,
+\emph{Journal of the European Mathematical Society}.
+\href{https://arxiv.org/abs/1905.07114}{arXiv:1905.07114}.
+\bibitem{Cheng}
+R. Cheng, On the tangent bundle and the divisor theory
+of a general matroid,
+\emph{International Mathematics Research Notices},
+2026, rnag188.
+\href{https://doi.org/10.1093/imrn/rnag188}{doi:10.1093/imrn/rnag188};
+\href{https://arxiv.org/html/2510.06609v4}
+{arXiv:2510.06609v4}, Question 6.16.
+\bibitem{Eur}
+C. Eur, Divisors on matroids and their volumes,
+\emph{Journal of Combinatorial Theory, Series A} 169 (2020),
+105135. \href{https://arxiv.org/abs/1803.07103}{arXiv:1803.07103}.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,12 @@
 # Audited research releases — 22 December 2026
 
+## Newly audited major results (Dec 23 UTC)
+
+- [Full Huang–Ji–Yin gap spectrum for proper monomial ball maps](../../Algebraic-Geometry/Huang-Ji-Yin-Monomial-Gap-Conjecture-0059/README.md) — Answers the exact monomial specialization of Huang–Ji–Yin Conjecture 1.5, identified as open in D'Angelo 2022 §8. Every predicted gap is excluded, every integer outside the gaps is realized, for every source dimension at least three. Largest forbidden dimension explicitly determined. Prior attainment, sharp degree bound and narrower general rational gaps are credited. General rational and nonmonomial polynomial gap conjectures remain open.
+- [Cheng Question 6.16: cancellation-free formula for mixed beta-divisor intersections](../../Matroid-Theory/Cheng-Mixed-Beta-Intersection-Formula-0057/README.md) — Gives exact generalized descending-flag and order-free weighted formulas, together with a positive minor recursion and extension to mixed alpha/beta and submodular divisor factors. This is a direct numerical formula answering the stated simple-formula question; prior generic positivity and beta support credited. No claim of polynomial-time exact counting or Kawamata–Viehweg conjecture resolution.
+- [Riis p=1/16: global effective finite reduction for all profiles](../../Combinatorial-Games/Riis-p16-Global-Effective-Tail-0101/README.md) — Every distinct common-composition comparison follows mean order once full reciprocal weight S=−log u≥10^50, irrespective of border structure and both letter counts. Every equal-length triangle is thus below the explicit length cutoff 16·10^50. This establishes effective decidability of the remaining rational-bias question by a finite exact search, not a completed finite exclusion; the first bound is enormous.
+
+
 ## Latest high-priority audited results (December 22 evening)
 
 - [Eur's 2020 shifted-rank volume minimum and unique equality case](../../Matroid-Theory/Eur-Shifted-Rank-Volume-Minimum-0036/README.md) and [rank-volume connectivity conjecture](../../Matroid-Theory/Eur-Rank-Volume-Connectivity-0039/README.md), fully proved internally; [sharp coefficientwise girth generalization](../../Matroid-Theory/Matroid-Mixed-Rank-Intersection-Girth-0042/README.md).
@@ -469,3 +476,5 @@ Additional audited results will be added in subsequent batches.
 - Updated four matroid LaTeX/PDF manuscripts with explicit Cheng Lemma 6.14/Corollary 6.15/Thm 6.13 attribution; proof mathematics unchanged.
 
 - [General shameful inequality for q≥16Δ](../../Graph-Coloring/Dual-DP-Shameful-Inequality-Degree-Linear-0059/README.md) — degree-linear sufficient palette threshold and strict arbitrary-cover extension; full target q≥n−1 remains open for general graphs.
+
+- [Watanabe fixed occupations: polynomial palette threshold and odd-flat covers](../../Graph-Coloring/Watanabe-Fixed-Occupation-Polynomial-Threshold-0102/README.md) — Strict flat-cover extremality for covers with trivial induced odd-cycle holonomy at q≥6nΔ. This gives a uniform polynomial palette threshold for Watanabe fixed positive occupation profiles, improving previous exponential thresholds. Does not prove all palettes or arbitrary sheet-profile conjecture.
