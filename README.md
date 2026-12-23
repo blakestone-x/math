@@ -10,6 +10,14 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Branching versus independent Shannon entropy: all free-generator regimes](Probability/Fellin-Klotzer-Sava-Huss-Free-Group-Shannon-All-Regimes-Second-Order-1510/README.md)
+
+In the stated bounded-offspring positive-generator model, exact critical sqrt(n) correction has twice the independent magnitude, and strict-supercritical O(1) random correction converges; strict small formula included. Not a theorem for arbitrary groups. Internally audited; priority provisional.
+
+## [General temporal difference constraints compress to polynomial numeric size](Optimization/Bodlaender-Van-Der-Wegen-General-Temporal-Difference-Constraints-Encoding-Compression-1511/README.md)
+
+Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
+
 ## [The maximally incompatible qubit sextuple is unique up to equivalence](Quantum-Information/Nechita-Laurent-Most-Incompatible-Qubit-Sextuple-Uniqueness-1505/README.md)
 
 Answers Nechita–Laurent’s uniqueness question: every optimal sextuple, including initially unsharp observables, is equivalent to the six tetrahedral edge lines. Uses exact CUT6 facets and a coordinate perturbation, not a new optimal constant, five-setting result, or hardware claim. Internally audited; priority provisional.

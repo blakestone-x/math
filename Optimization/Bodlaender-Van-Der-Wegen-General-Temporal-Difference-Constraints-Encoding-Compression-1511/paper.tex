@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Polynomial encoding compression for unit-job scheduling with temporal difference constraints}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a polynomial-time reduction from binary to unary temporal data for unit-length jobs on identical parallel machines, with individual release dates and deadlines and arbitrary conjunctive integral difference constraints between their starts. The reduction retains the jobs, machines, temporal constraint graph and the intersection pattern of all time windows. Its numerical bound is at most \(N^4+4N\), where \(N\) is the number of explicitly listed jobs. The proof uses the componentwise least temporally feasible vector and reduces consecutive gaps in the ordered schedule slacks through collision-avoiding shifts. As a corollary, chain scheduling with arbitrary lower and upper inter-job delays, including maximum delays alone, is polynomially equivalent in binary and unary and belongs to XP when parameterized by the number of chains or the thickness of their common time windows. The latter addresses the maximum-delay direction proposed by Bodlaender and van der Wegen (IPEC 2020). The general encoding theorem does not assert an XP algorithm for arbitrary temporal constraint graphs.
+\end{abstract}
+
+\section{Scope and setting}
+Bodlaender and van der Wegen \cite{BVW} study unit jobs on identical machines, with precedence constraints forming disjoint chains and every chain having a single release date and deadline. Their Section 6, printed page 23 of the full version, asks about the complexity with binary delays and proposes a variant with maximum delays instead of exact or minimum delays. The companion \cite{C1} reduces binary exact and minimum chain delays to unary in polynomial time preserving the job count, chain count and thickness, answering the binary XP questions in that original model using their Theorem 5.2. The construction below generalizes this approach beyond chains and beyond a single type of delay.
+
+Generalized project scheduling often uses signed temporal difference constraints, including lower and upper time lags; feasibility of the temporal constraints without resource restrictions is classical. We focus on the following special resource model. There are \(N\ge1\) individually specified unit-length jobs \(v\) on \(m\ge1\) identical machines, each with integral release date \(r_v\) and deadline \(d_v\), with \(r_v\le d_v\). All job start times \(t_v\) are integers and must satisfy
+\[
+ r_v\le t_v<d_v .
+\]
+This is equivalent to \(r_v\le t_v\) and \(t_v+1\le d_v\). Given a list of directed edges \(e=(u,v)\), possibly including cycles or parallel edges, each carries an arbitrary signed integer \(w_e\). Their constraints are conjunctive:
+\[
+ t_v-t_u\ge w_e\quad\text{for every edge }e=(u,v).
+ \tag{1}
+\]
+Every integer slot can contain at most \(m\) starts. This capacity condition is equivalent to an assignment on the identical machines because the unit intervals are integral and hence disjoint or identical. There are no machine-specific temporal constraints, setup times, calendar-dependent capacities, larger processing times, or disjunctions of alternative constraint systems. Negative dates may be allowed, and finite windows are required. The empty instance is trivial.
+
+A lower inter-job delay \(L\ge0\) from job \(u\) to job \(v\) corresponds to \(t_v-t_u\ge L+1\). A finite upper delay \(U\ge L\) corresponds to the reverse inequality \(t_u-t_v\ge-(U+1)\); an infinite upper delay means that no reverse inequality is included. Exact delays have \(L=U\), minimum delays have \(U=\infty\), and maximum delays have \(L=0\). The signed formulation permits more general inequalities than this paired precedence format.
+
+\begin{theorem}\label{thm:general}
+There is a polynomial-time many-one reduction for the feasibility problem above from binary-encoded temporal data to temporal data whose absolute values are at most
+\[
+ H=N^4+4N.
+\]
+In the output all release dates and deadlines are nonnegative. The jobs, directed constraint list (including endpoints), and machine count are retained. The window intersection pattern is unchanged, including the maximum number of half-open windows containing a common point. Thus all finite temporal data can be encoded in unary using polynomial space and time.
+When the lower and upper bounds are given in the paired precedence format, and the difference constraints and releases admit a solution before imposing deadlines and capacity, the transformed data can also be written in that format with nonnegative lower delays and consistent upper delays. Exact arcs remain exact and absent upper bounds remain absent.
+\end{theorem}
+
+The assumption in the paired-format clause only excludes cases that the temporal feasibility test already rejects. For the disjoint-chain model with consistent lower and upper delays on each arc, this assumption is automatically satisfied.
+
+\section{A least temporal baseline}
+Temporarily ignore both deadlines and capacity, but retain every release and every constraint (1). Add a distinguished source with time zero and an edge of weight \(r_v\) from that source to each job \(v\). A directed walk of weight \(b\) from the source to \(v\) implies \(t_v\ge b\) in every solution. Every positive-weight directed cycle is reachable from the source, and summing (1) around it proves temporal infeasibility. Conversely, in the absence of any positive-weight directed cycle, the maximum weight \(B_v\) of a walk from the source to \(v\) is finite and attained by a simple path (cycles of nonpositive weight may be removed). It can be computed by ordinary longest-path relaxation in this signed constraint graph, equivalently shortest paths with the negated weights; detecting a positive cycle and computing all distances are polynomial-time operations on binary integers. A maximum path has at most \(N\) edges, so its weight has polynomial binary bit length. The distances satisfy
+\[
+ B_v\ge r_v,\qquad B_v-B_u\ge w_e\quad(e=(u,v)).
+\]
+Indeed appending the relevant edge to a path proves the corresponding lower bound. Thus \(B=(B_v)\) is a solution of the relaxed system, and it is componentwise least by the walk bound. Deadlines need not hold at \(B\); if one already fails there, no later vector dominating \(B\) can satisfy it.
+
+For every finite edge \(e=(u,v)\), define its nonnegative residual
+\[
+ \delta_e=B_v-B_u-w_e\ge0.
+\]
+For an arbitrary schedule write \(t_v=B_v+s_v\). Any feasible schedule has \(s_v\ge0\) for every job, and its temporal constraints (1) reduce to
+\[
+ s_v-s_u\ge-\delta_e .
+ \tag{2}
+\]
+The releases then hold automatically. The nonpositive right sides of (2) are important: shrinking a positive slack difference towards zero never violates that lower bound, and increasing a negative difference towards zero only helps.
+
+\section{Bounded slacks without capacity violations}
+
+\begin{lemma}\label{lem:normal}
+Whenever the complete instance is feasible, there exists a feasible schedule with integral slacks satisfying
+\[
+ 0\le s_v\le K,\qquad K=N^3.
+\]
+\end{lemma}
+\begin{proof}
+Start from a feasible schedule, and order the jobs by nondecreasing slack, resolving ties arbitrarily. Denote the sequence of job slacks in that fixed order by \(s_1,\ldots,s_N\), and set \(s_0=0\). We process its successive gaps from left to right, without changing the ordering of the job labels. Set \(K_0=N^2\). If the current gap \(G=s_i-s_{i-1}\) is at most \(K_0\), do nothing. Otherwise we shift the entire suffix of jobs \(i,i+1,\ldots,N\) earlier by a common integer \(\Delta=G-g\), choosing \(g\in\{0,1,\ldots,K_0\}\). The new gap is \(g\ge0\), so the ordering is preserved. Interior gaps of the suffix do not change; earlier gaps do not change either. We may allow adjacent slack values to become equal.
+
+Every slack remains nonnegative, so all releases hold. Deadlines can only improve. For a temporal edge connecting two jobs both inside the shifted suffix or both outside, the slack difference in (2) is unchanged. If its target is in the suffix and its source is outside, its slack difference was at least \(G\) and after shifting remains nonnegative. Hence it still satisfies (2). If its source is in the suffix and its target is outside, its slack difference increases, so (2) is again preserved. This argument applies to both directed orientations and to every signed edge, including a reverse edge representing an upper delay. The sentinel \(s_0=0\) is not a job; at \(i=1\) no edge crosses the cut.
+
+It remains to choose \(g\) respecting machine capacity. Inside either set, all slot equalities are unchanged. For any pair of jobs separated by the cut, at most one value of the common shift \(\Delta\) makes their starts equal. Equivalently each pair excludes at most one integer \(g\). There are at most \((i-1)(N-i+1)\le N^2\) such pairs, and \(N^2+1\) possible values of \(g\). Choose one avoiding every cross-cut equality. The resulting schedule is therefore feasible: the maximum occupancy of any slot is no greater than the former capacity bound, since within each set it is unchanged and no slot is now shared across the cut. A feasible choice exists even for \(m=1\); avoiding all cross equalities is stronger than necessary for larger \(m\).
+
+Process all \(N\) gaps in the same manner. All intermediate schedules are feasible, label order is retained, and each processed gap remains at most \(K_0\). At the end the largest slack is at most \(NK_0=N^3\). This proves the lemma.
+\end{proof}
+
+This normalization is an existence argument only. Computing the reduction never requires access to an initial feasible capacitated schedule.
+
+\section{A compressed axis and compressed residuals}
+Assume first that the relaxed temporal system has no positive directed cycle, so the baseline is defined. Form the \(N\) intervals
+\[
+ I_v=[B_v,B_v+K]
+\]
+and let \(U=\bigcup_v I_v\). Take the increasing list \(x_0<\cdots<x_q\) of all distinct endpoints of the \(I_v\) together with every \(r_v,d_v\). There are at most \(4N\) endpoints. Replace every elementary gap \([x_i,x_{i+1}]\) covered by \(U\) by a gap of its original length; replace every other elementary gap by a gap of length one. Starting from image zero for \(x_0\), this defines integral images of every endpoint and, by linear interpolation, a strictly increasing continuous map \(\phi\) on \([x_0,x_q]\).
+
+Every candidate interval \(I_v\) is covered throughout and has unit slope under this map. Endpoint coincidences, partial overlaps of candidate intervals and extra release--deadline endpoints inside them cause no problem, since they merely subdivide gaps with the same unit slope. Thus
+\[
+ \phi(B_v+s)=\phi(B_v)+s\qquad(0\le s\le K).
+ \tag{3}
+\]
+The total length of the retained gaps is the length of \(U\), at most \(NK=N^4\). There are fewer than \(4N\) other gaps, so all images lie in \([0,H]\) with \(H=N^4+4N\). All integral candidate starts map to integral starts, even though other integers in compressed gaps need not do so.
+
+Set \(B'_v=\phi(B_v)\), \(r'_v=\phi(r_v)\), \(d'_v=\phi(d_v)\), and replace edge \(e=(u,v)\) by the signed weight
+\[
+ w'_e=B'_v-B'_u-\min(\delta_e,K).
+ \tag{4}
+\]
+This belongs to \([-H,H]\), because it is the difference \(B'_v-(B'_u+\min(\delta_e,K))\) of two points in the compressed interval. It remains integral. All release dates and deadlines are also integral in \([0,H]\).
+
+\begin{lemma}\label{lem:least}
+The compressed vector \(B'\) is the componentwise least solution of the compressed release and difference constraints, ignoring deadlines and capacity.
+\end{lemma}
+\begin{proof}
+It is feasible for those constraints, since \(B'_v\ge r'_v\) and each residual in (4) is nonnegative. For each job \(v\), choose a source-to-\(v\) path of original maximum weight \(B_v\). Every edge on that path must be tight under \(B\), including the source release edge: otherwise summing the feasible baseline inequalities along the path would give a strict inequality contradicting the path weight \(B_v\). A tight release equality \(B_u=r_u\) remains tight after applying \(\phi\), and every tight directed edge has \(\delta_e=0\), so (4) is \(w'_e=B'_v-B'_u\) on that edge. The sum of transformed weights along the same path, including its release edge, telescopes to \(B'_v\). Any solution of the compressed constraints must dominate that path weight for each \(v\). Thus it dominates \(B'\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:general}]
+If the relaxed system instead contains a positive cycle, it is already infeasible. For the general signed model, retain the entire directed constraint list and replace each weight by one. The graph has a cycle (the old positive one in particular), and the new system is also infeasible. Compress the release and deadline endpoints to their increasing integer ranks, preserving their equality and order. All output values satisfy the claimed bound and the window overlap pattern is preserved. One can equivalently reject directly in an algorithm before any resource computations.
+
+In the no-positive-cycle case use the construction (3)--(4). For a feasible original schedule, apply Lemma \ref{lem:normal} and map the starts by
+\[
+ t'_v=B'_v+s_v=\phi(t_v).
+\]
+The release and strict deadline inequalities are preserved by the increasing map; since all starts and endpoint images are integral, \(t'_v<d'_v\) is exactly completion by the transformed deadline. (Candidate intervals may extend beyond a deadline, which does not affect this equivalence.) For any edge its new condition is
+\(s_v-s_u\ge-\min(\delta_e,K)\).
+When both slacks lie in \([0,K]\), this is equivalent to (2). Capacity is equivalent because slot equalities are preserved under \(\phi\) and unit jobs at unequal integral slots do not overlap. Hence the new schedule is feasible.
+
+Conversely, suppose a feasible transformed schedule exists. Lemma \ref{lem:least} identifies its least temporal baseline as \(B'\), so Lemma \ref{lem:normal} applies to the transformed system with that baseline and the same \(K=N^3\). Take such a normalized transformed schedule, with \(t'_v=B'_v+s'_v\), \(0\le s'_v\le K\). Put \(t_v=B_v+s'_v\); by (3) its image under \(\phi\) is \(t'_v\). The original release and deadline inequalities, capacities, and every constraint (2) follow by the same equivalences. This proves the decision equivalence in both directions.
+
+For the paired precedence format, for an original lower bound \(L_{uv}\ge0\) and possible finite upper bound \(U_{uv}\ge L_{uv}\), put \(b=B_v-B_u\), \(b'=B'_v-B'_u\). Then \(b\ge L_{uv}+1\ge1\). The lower residual is \(\delta_\ell=b-(L_{uv}+1)\ge0\) and, if there is a finite upper bound, the reverse residual is \(\delta_u=U_{uv}+1-b\ge0\). Formula (4) gives the new bounds
+\[
+ L'_{uv}=b'-1-\min(\delta_\ell,K),\qquad
+ U'_{uv}=b'-1+\min(\delta_u,K)
+ \tag{5}
+\]
+in the finite upper case, and we retain \(U'_{uv}=\infty\) if no reverse edge is present. To check \(L'_{uv}\ge0\), if \(b\le K\) then (3) for job \(u\) gives \(b'=b\) and the inequality follows immediately. If \(b>K\), then \(B_v>B_u+K\), so \(b'>K\) by strict increase and (3); as \(b'\) is integral, \(b'\ge K+1\), again implying nonnegativity. Also \(L'_{uv}\le U'_{uv}\) when finite, and exact original bounds have both residuals zero, so remain exact. Missing upper bounds remain missing. If the original precedence graph is acyclic, its forward arcs are unchanged. Where the paired temporal system is inconsistent before capacity, the preceding positive-cycle test already decides it negatively; the signed-model compression in that case is not asserted to preserve the paired format.
+
+Finally, in both constructions the intersection pattern of windows is retained: a strictly increasing map on the finite endpoint set preserves all inequalities \(r_v<d_u\), ties included as ties. Equivalently extend the endpoint map continuously and strictly monotonically over the enclosing interval to see that every half-open window maps onto the corresponding half-open window. This gives not only the interval intersection graph but all simultaneous-overlap counts. The number of constraints and jobs and the machine count are not changed.
+
+Longest-path relaxation with polynomial-bit integers, sorting at most \(4N\) points, merging the candidate intervals and computing their compressed coordinates by cumulative addition are polynomial in the input length; no enumeration of original times or feasible schedules is used. With \(M\) finite constraints, the unary output values use \(O((M+N)H)\) symbols. Signed unary data use a sign and the unary magnitude. If the encoding requires the variable machine count to be unary, an initial replacement by \(\min(m,N)\) is harmless since there are only \(N\) jobs; otherwise \(m\) is retained exactly.
+\end{proof}
+
+\section{The chain model: maximum and mixed delays}
+Suppose the constraints form disjoint chains, each chain \(C\) has one common release date \(r_C\), deadline \(d_C\), and each consecutive pair has lower and upper delays \(0\le L_{C,j}\le U_{C,j}\) with an infinite upper bound allowed. If all lower bounds are zero we obtain the pure maximum-delay variant suggested in \cite{BVW}. Let \(c\) be their number and \(\tau\) the maximum number of their chain windows \([r_C,d_C)\) containing a common point. Assign every job of chain \(C\) the release \(r_C\) and deadline \(d_C\) in the general model, which is equivalent since the jobs are strictly ordered. In this case, regardless of deadlines, the baseline is the earliest unconstrained schedule
+\[
+ B_{C,1}=r_C,\qquad B_{C,j+1}=B_{C,j}+L_{C,j}+1.
+\]
+It satisfies the relaxed signed constraints, including all upper bounds because \(U_{C,j}\ge L_{C,j}\), and is clearly componentwise least. Thus this subclass is always in the no-positive-cycle branch of the construction.
+
+The transformed data can be expressed again using single chain dates \(r'_C=\phi(r_C)\), \(d'_C=\phi(d_C)\): all replicated job dates have the same image. Likewise (5) preserves every consecutive arc, finite/infinite upper type and nonnegative lower bounds. Here the lower residuals are zero; the upper residuals for finite upper bounds are exactly \(U_{C,j}-L_{C,j}\). In particular a pure maximum-delay arc has baseline difference one; since \(K\ge1\), (3) makes its compressed baseline difference also one, so its lower bound remains zero. Therefore the pure maximum-delay subclass maps to itself. Exact and pure minimum-delay arcs also remain of their respective types. The number of chains and the thickness of chain windows are unchanged, separately from the general theorem's job-window overlap statement.
+
+\begin{corollary}\label{cor:xp}
+Unit-job chain scheduling with arbitrary mixed lower and upper delay bounds (including pure maximum delays, exact delays and minimum delays) is polynomially equivalent in binary and unary by reductions preserving chain count and thickness. Every such variant belongs to XP for either parameter, whether there is one machine, a fixed constant number or a variable number of machines.
+\end{corollary}
+\begin{proof}
+The preceding construction gives binary-to-unary; writing unary data in binary is the reverse reduction. For XP, after compression all dates and finite delays are bounded by a polynomial in \(N\). Apply the time-sweep dynamic programming idea of \cite[Theorem 5.2]{BVW}, now checking both lower and upper delay bounds. We describe it to include this generality explicitly.
+
+Empty windows with nonempty chains are immediately infeasible. At integer slots \(t=0,\ldots,H-1\), the active chains are those with \(r'_C\le t<d'_C\). Their number is at most \(\tau\). A state before slot \(t\) stores, for each active chain, the number \(j\) of its completed jobs and the last start time if \(j>0\), or a special none symbol otherwise. Initially each chain enters its first slot with state \((0,\text{none})\). At the slot, enumerate subsets of the active chains of size at most \(m\), each selected chain having an unprocessed next job. If it has a previous job with last start \(s\), require \(t-s-1\in[L'_{C,j},U'_{C,j}]\), omitting the right check when the upper bound is infinite. If there is no previous job the release already holds. Advance the selected chain states by one job with new last start \(t\); retain the other states. When a chain's window ends, discard the state unless all its jobs have completed; remove completed expired chains and introduce any newly active chains as above. At the endpoint \(H\) all chains must have finished. There is at most one next job per selected chain in a slot since lower bounds are nonnegative; simultaneous assignment of distinct selected jobs to machines is possible precisely by the subset size condition.
+
+Induction on the slots proves that the DP states are exactly the partial feasible schedules that satisfy constraints among jobs already started and have not missed a deadline. A finite maximum delay might make an incomplete state impossible to extend, but the algorithm can keep it until it fails a later transition or expires; no false acceptance is possible. Thus some state survives the final expiry if and only if the instance is feasible. The number of possibilities per active chain is at most \((N+1)(H+1)\); the number of subset transitions per state is at most \(2^\tau\). State update and active-set operations take polynomial time in the input. The time is at most
+\[
+ H\,[(N+1)(H+1)]^\tau 2^\tau\,\operatorname{poly}(N+\text{input length}),
+\]
+which is XP for \(\tau\), hence also for \(c\ge\tau\). The argument does not require that \(m\) be fixed.
+\end{proof}
+
+For the pure exact and pure minimum variants, the unary classifications cited in \cite{C1} transfer unchanged, as already established there. This corollary adds maximum and mixed two-sided delays, but does not determine their precise classes in the \(W\)-hierarchy or assert fixed-parameter tractability. It also does not give XP for arbitrary constraint graphs in terms of the overlap of individual job windows. For context, the separate coupled-task setting with individual task windows studied by Mallem, Hanen and Munier-Kordon \cite{MHK} has para-NP-completeness results involving window pathwidth and slack; those parameters and the individual-window model are not the chain-window dynamic program above. The general theorem here is a binary-to-unary feasibility reduction, not a contradiction to such hardness results.
+
+\begin{thebibliography}{9}
+\bibitem{BVW}
+H. L. Bodlaender and M. van der Wegen,
+Parameterized Complexity of Scheduling Chains of Jobs with Delays.
+In \emph{IPEC 2020}, LIPIcs 180, Article 4.
+\href{https://doi.org/10.4230/LIPIcs.IPEC.2020.4}{doi:10.4230/LIPIcs.IPEC.2020.4};
+full version \href{https://arxiv.org/abs/2007.09023}{arXiv:2007.09023}, Sections 2, 5, 6.
+\bibitem{C1}
+B. Stone, \emph{Polynomial time compression for chain scheduling with binary delays}.
+Companion manuscript, December 23, 2026.
+\bibitem{MHK}
+M. Mallem, C. Hanen and A. Munier-Kordon,
+Coupled-task scheduling with time windows, bounded pathwidth and bounded slack is para-NP-complete.
+\emph{Theoretical Computer Science} 1069 (2026), Article 115813.
+\href{https://doi.org/10.1016/j.tcs.2026.115813}{doi:10.1016/j.tcs.2026.115813}.
+\end{thebibliography}
+\end{document}
