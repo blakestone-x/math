@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\NOR}{\operatorname{NOR}}
+\newcommand{\PSPACE}{\mathsf{PSPACE}}
+\newcommand{\EXP}{\mathsf{EXP}}
+\title{The complexity of ordinary one-heap subtraction games: fixed-cardinality PSPACE- and EXP-completeness}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Parfenov and Vyalyi (2026, Section 5) ask whether their complexity classifications for general recurrence evaluation extend to NAND recurrences, equivalently to subtraction games. We prove that a single fixed integer \(d\) suffices for \(\PSPACE\)-completeness of ordinary normal-play one-heap subtraction-game outcome evaluation with \(d\) unary-encoded positive moves and a binary-encoded heap, and for \(\EXP\)-completeness when the moves are binary-encoded. The recurrences start at the ordinary wall, with no chosen seed or auxiliary winning conditions. These results also imply the corresponding fixed-arity classifications with explicit or succinct arbitrary recurrence boundary conditions as posed by Parfenov and Vyalyi, and extend by an exact shift to the mis\`ere wall. A modular NOR-circuit embedding isolates gate types using a three-sum-unique residue set. For polynomial-space computations, the input is encoded in the queried time of a synchronously sweeping cellular automaton that enumerates all inputs of the requested length; this avoids encoding exponentially many inputs by polynomially bounded move magnitudes. For exponential-time computations, the input is instead encoded as the location of a single initialized tape marker. All program-dependent gate counts and residue constants are fixed.
+\end{abstract}
+\noindent\textbf{Status.} Complete analytic reduction passed a separate independent internal cold mathematical audit; exact supplementary author replay passed. No external peer review, formal proof certificate, or first-priority claim.
+
+\section{Problem and scope}
+Let \(S\) be a nonempty finite set of positive integers. In the ordinary one-heap subtraction game on a heap of \(n\ge0\) counters, a move subtracts some \(s\in S\) with \(s\le n\). In normal play, a player with no legal move loses. Write \(P_S(n)=1\) for a losing position and \(P_S(n)=0\) otherwise, and put \(P_S(n)=0\) for all \(n<0\). Negative indices simply represent absent options. Then for every \(n\ge0\),
+\begin{equation}\label{nor}
+ P_S(n)=\prod_{s\in S}(1-P_S(n-s))=\NOR(P_S(n-s):s\in S).
+\end{equation}
+In particular, the boundary data are not an additional input. Complementing the values gives the NAND recurrence considered by Parfenov and Vyalyi \cite{pv}.
+
+Their Problems 1 and 2 concern recurrence evaluation for a fixed recurrence function and fixed alphabet, with all offsets unary (respectively binary), the queried index binary, and initial data before the largest offset given explicitly (respectively by a succinct Boolean circuit using a fixed symbol encoding). Their Theorems 1 and 2 establish completeness for suitable recurrence functions but not NAND. Section 5 explicitly identifies the analogous NAND classifications as an open goal. The present result strengthens them in one dimension by establishing hardness even for normal-play boundary conditions. It does not address their separate three-dimensional cone-game problem or their third question concerning multidimensional semilinearity.
+
+We credit recent related results before making a novelty statement. Ananthanarayanan's formalized exponential-period and exponential-preperiod constructions \cite{ananth} and companion circular-tape simulation \cite{circ} demonstrate computational structure in ordinary games. In particular the latter already uses modular NOR gate slots and three permanent clock losses, with one variable move for a circular tape of length \(n\); neither manuscript states the fixed-arity complexity classifications proved below. Our three-sum mask and general multi-delay, finite-interval initialization lemma are a separate implementation of this related simulation principle; the new target is computational completeness, not NOR circuit simulation per se. Also, Srikumar publicly reported a 26-move counter construction in November 2026 \cite{sri}. These precede our independent modular counter investigation, and we do not claim the exponential-period problem as an original result. Multidimensional subtraction games have separate complexity results, including Gurvich and Vyalyi \cite{gv}; the dimension-one requirement matters here. Targeted searches on 23 December 2026 for the authors, exact NAND complexity wording, fixed-cardinality one-heap outcomes, and ordinary subtraction-game computational completeness located no matching one-dimensional complexity classification. The above priority assessment is provisional.
+
+\begin{theorem}\label{main}
+There exists a fixed positive integer \(d\) for which both of the following decision problems are complete under polynomial-time many-one reductions:
+\begin{enumerate}
+ \item Input: an ordinary subtraction set \(S\) with exactly \(d\) distinct positive moves written in unary, and a heap size \(n\) written in binary. Question: \(P_S(n)=1\)? Complexity: \(\PSPACE\)-complete.
+ \item The same problem, with moves written in binary. Complexity: \(\EXP\)-complete.
+\end{enumerate}
+The claims remain true for the ordinary mis\`ere convention. The complementary winning-position questions have the same classifications.
+\end{theorem}
+The integer \(d\) need not be small. Its existence, independent of the input length, is the key assertion; no attempt is made to optimize it. In particular, the fixed-cardinality result is stronger than a reduction with a separate gate type for every input bit.
+
+\section{An exact modular embedding}
+Fix a constant number \(g\) of gate types. Choose \(g+3\) residues
+\[
+ A=\{0,1,4,4^2,\ldots,4^{g+1}\},\qquad R=4^{g+3}.
+\]
+The first three residues \(C=\{0,1,4\}\) are clocks and the other \(g\) residues are gate slots, in the order chosen below. The following two mask properties will be useful:
+\begin{enumerate}
+\item Every ordered nonzero difference of distinct active residues occurs at most once modulo \(R\).
+\item For every inactive residue \(r\in\{0,\ldots,R-1\}\setminus A\), there exists \(c\in C\), \(c<r\), such that \(r-c\notin A-A\pmod R\).
+\end{enumerate}
+To prove the first property, sums of exactly two or exactly three elements of \(A\) have unique multisets of summands, since every base-four digit is at most three, and the number of zero summands is fixed by the number of terms. All three-term sums are smaller than \(R\), so this remains true modulo \(R\). If \(a-b=c-d\) for two ordered nonzero differences, \(a+d=b+c\) forces \(a=c,b=d\).
+
+For the second property, \(r=2,3\) has safe difference \(2\) from the earlier clock \(0,1\), respectively. Indeed \(a-b\equiv2\pmod R\) would imply \(a+0+0\equiv b+1+1\), contradicting uniqueness. All other inactive residues satisfy \(r>4\). Suppose for distinct clocks \(c_i\in C\) we have \(r\equiv c_i+a_i-b_i\) with \(a_i,b_i\in A\). Since \(r\notin A\), neither \(b_i=c_i\) nor \(b_i=a_i\) is possible. Equality for \(i=1,2\) gives
+\[
+ c_1+a_1+b_2\equiv c_2+a_2+b_1.
+\]
+Multiset uniqueness forces \(a_2=c_1,a_1=c_2,b_1=b_2=b\): \(c_1\) cannot equal \(c_2\) or \(b_1\), and \(c_2\) cannot equal \(c_1\) or \(b_2\); cancel the matched terms. Comparing with the third representation gives
+\(c_1+c_2+b_3\equiv c_3+a_3+b\), whence \(b_3=c_3\), a contradiction. Thus some earlier clock provides a safe difference.
+
+For each inactive residue choose a safe earlier clock and insert the positive forcing move \(r-c\). Let \(F\) be the set of these moves (duplicates discarded). It depends only on the fixed mask. In particular \(F\subseteq \{1,\ldots,R-1\}\) and no element has a residue in \(A-A\).
+
+Write a heap index as \(iR+r\), \(i\ge0,\ 0\le r<R\), where \(i\) is called the cell index. A gate at residue \(d\in A\setminus C\) is assigned a finite nonempty list of inputs of the form: slot \(u\in A\), lag \(h\ge0\), interpreted as the bit at cell \(i-h\), slot \(u\). Require \(u\ne d\), and when \(h=0\) require \(u<d\). For this input insert the move
+\begin{equation}\label{wire}
+ hR+d-u>0.
+\end{equation}
+Let \(S\) be the union of the forcing moves and all such wiring moves.
+
+\begin{lemma}\label{embed}
+For every nonnegative cell, the ordinary recurrence \eqref{nor} makes all clock slots equal to one, every inactive slot equal to zero, and every gate slot equal to the NOR of precisely its designated inputs. Every input from a negative cell is zero.
+\end{lemma}
+\begin{proof}
+Induct in increasing actual heap index, starting with zero at negative indices. An inactive slot has the earlier clock \(c\) in its own cell as a legal predecessor under the forcing move \(r-c\), so its value is zero. From an active slot a forcing predecessor is either negative or inactive, since its move residue is outside \(A-A\). For a wire targeting \(d\) from \(u\) and any active predecessor pair \(v,v'\), reaching another active slot by that move requires \(v-v'\equiv d-u\pmod R\). Unique ordered differences force \(v=d,v'=u\), so precisely the intended gate receives the wire. The predecessor index is exactly \((i-h)R+u\). A negative cell means a negative actual index, and all other non-designated predecessors have bit zero. No wire targets a clock, so a clock has no nonzero predecessor and equals one. The gate claim follows from \eqref{nor}.
+\end{proof}
+
+The embedding can implement any fixed finite Boolean circuit with zero-lag gates in topological order and delayed inputs from designated slot types. A delayed input bit, even if it is an earlier occurrence of the output type itself, is first buffered by two distinct NOR gates of fan-in one; hence no self-type wire is needed. The first buffer uses the delayed source and the second is its complement, giving the original bit in the current cell. A separate buffer is used for each input occurrence involving a delay. Topological ordering is possible because only delayed inputs may come from the output types of the current circuit, which are placed last. Any constant zero is a NOR of the current clock; constant one is a clock or the negation of zero. Every Boolean function on a fixed number of bits is representable by a finite fixed acyclic circuit of NOR gates, since NOT and OR, and hence AND, are representable by NOR. Assign distinct gate types to each such gate and, if needed, copy each designated output through two NOR gates so it has its own slot. Duplicate same-cell operands can be removed from a NOR gate.
+
+These choices allow a fixed list of types of ordered wire pairs with no repeated ordered pair; delayed input occurrences have separate buffer targets, and each gate's same-cell inputs are distinct. Therefore all wiring moves are distinct for every admissible choice of their delays: equal moves would imply equal ordered difference modulo \(R\), hence the same pair. No wiring move collides with \(F\). Thus \(d_0=|F|+\text{number of wires}\) is an exact constant, independent of the numerical lag parameters. \(R\), \(F\), gate types and gate order are also fixed; only selected lags change. If every lag is at most \(H\), every move is less than \((H+1)R\). Given the lags, the ruleset can be produced by fixed integer computations; in unary its output length is \(O(H)\) with a fixed (possibly very large) constant, and in binary it is \(O(\log(H+1))\). These complexity claims concern asymptotic input length under a fixed circuit, not a uniform bound over all circuits.
+
+\section{Simulating a finite-interval cellular automaton without a seed}
+We give one common mechanism for both reductions. A radius-one deterministic cellular automaton has a fixed finite state alphabet and updates every tape cell simultaneously as a function of its own state and the states of its two immediate neighbors. We use finite tapes of length \(W\ge3\), indexed \(j=0,\ldots,W-1\), with distinguished persistent symbols or tracks at the endpoints. The rule at the left endpoint ignores the outside left neighbor and the rule at the right endpoint ignores the outside right neighbor; the inner neighbor is still used. Such a rule is a fixed finite table, also defined arbitrarily on invalid states. Encode the state in a fixed number \(b\) of Boolean output slots, one of which may be a designated bit of interest. The initial states will be specified by a fixed Boolean function of an admissible fixed list of coordinate comparisons and equalities (e.g.\ \(j=0,j=W-1,j=u,1\le j\le v\), with parameter values \(u,v<W\)).
+
+For the game circuit, interpret cell index \(i=tW+j\) as tape site \(j\) at CA time \(t\). Let \(C_i\) denote the clock at a fixed active residue. For negative cell indices its value is zero, while \(C_i=1\) for \(i\ge0\) by Lemma \ref{embed}. Compute the one-shot pulse and first-row predicate
+\[
+ I_i=\NOR(C_{i-1}),\qquad J_i=\NOR(C_{i-W}).
+\]
+Thus, for nonnegative \(i\), \(I_i=1\) exactly at \(i=0\), and \(J_i=1\) exactly at \(0\le i<W\). Buffering the delayed bit \(I_{i-u}\) tests \(i=u\); \(\NOR(C_{i-v-1})\) tests \(i\le v\). Combining with \(J_i\) and excluding \(i=0\) where necessary gives all the first-row tests asserted above, including right endpoint \(i=W-1\). Gate lags zero for a comparison against zero can use the earlier pulse directly. All required comparisons involve only a fixed number of fixed templates and lag parameters at most \(W\).
+
+For later rows, read the output states at cells \(i-W-1,i-W,i-W+1\), using positive lags \(W+1,W,W-1\), respectively. At each gate cell compute the state output by the fixed Boolean multiplexer
+\[
+ \text{state}(i)=
+ \begin{cases}
+    \text{specified initial state at }j=i, & J_i=1,\\
+    \text{CA update}(\text{state}(i-W-1),\text{state}(i-W),\text{state}(i-W+1)),&J_i=0.
+ \end{cases}
+\]
+Within the first row unused delayed inputs have no effect. At \(j=0\) a later-row left-neighbor input crosses the row boundary, but the left endpoint state forces it to be ignored by the update. At \(j=W-1\) the right-neighbor input also crosses a row boundary (into an earlier cell of the current row); the right endpoint forces it to be ignored. For interior sites all three inputs are exactly the previous-row local neighborhood. The positivity \(W-1\ge2\) ensures that all such input cells precede the current one, even at the endpoints. Induction on rows, using the exact modular embedding, proves that every state bit in the actual ordinary game equals the corresponding CA bit. If an accepting output bit has slot residue \(d_*\), querying tape position zero at time \(T\) simply queries the heap
+\begin{equation}\label{query}
+ n=(TW)R+d_*.
+\end{equation}
+The game ruleset has fixed cardinality and largest move less than \((W+2)R\).
+
+For completeness, a deterministic Turing-machine computation on a fixed finite interval is a radius-one CA computation. Store at each work site its tape symbol and a head-state component, either empty or one machine state. On a valid configuration with one head, the old center with a head applies the machine transition to its tape symbol; it retains the new head only for a stationary transition. A head moving from the left or right is detected from that neighbor's old state and symbol, and the new center receives its head state without altering the center's old symbol. A site receiving no head retains its symbol unless its own old head writes. The transition cannot move outside the declared work region; a machine can have explicit immutable delimiters or a stationary reject behavior at a wall. Extend the finite update table arbitrarily on conflicting multiple-head inputs. Absorbing accepting and rejecting halts do not move. This describes the full valid-state local rule and its exact one-step timing. We also use this update on one track of a more elaborate CA below.
+
+\section{Binary moves: an EXPTIME computation encoded by one marker}
+Let \(L_{\mathrm{exp}}\subseteq\{0,1\}^*\) be any fixed \(\EXP\)-complete language, and choose a fixed deterministic, one-tape decider for it with exponential time bound. Such a decider exists by the definition of \(\EXP\): ordinary fixed multitape machines can be simulated by one tape with polynomial time overhead, preserving an exponential bound with a polynomial exponent. We may ignore the empty input in the reduction, handling its one fixed answer separately. For an input word \(x\) of length \(m\ge1\), define
+\[
+ P=2^m+\operatorname{val}(x),
+\]
+where \(\operatorname{val}(x)\) is its usual binary numerical value including possible leading zeros, so \(P\in[2^m,2^{m+1}-1]\). Its binary expansion is exactly the leading one followed by \(x\).
+
+Consider a fixed machine that starts at the left end of an initially blank work tape with a marked site at coordinate \(P\), and a right delimiter at coordinate \(W-1>P\). It first recovers the binary representation of the marked site's coordinate and discards its leading one. This preprocessing has a polynomial bound in \(P\) on time and space: for example, scan to the marker, mark a unary tally of \(P\) symbols by the encountered positions (or \(P-1\) interior positions and add one), repeatedly pair active tally marks and remove every second one to divide the count by two, record its parity at each pass in a separate tape zone, and reverse the resulting finite binary digit list. One-tape sweeps between the tally and recorded digits cost at most a polynomial in \(P\); only \(O(\log P)\) passes are needed. A finite control can implement these operations using a fixed tape alphabet and delimiter markers. It then runs the fixed decider on \(x\) and returns its answer to the left endpoint, entering an absorbing halt with a designated output bit there. Cleanup and return use at most a polynomial overhead in used time and space. The output bit is one for acceptance and zero for rejection. Neither the decoding nor deciding algorithms require reading the right delimiter; the ordinary available-workspace guarantee suffices.
+
+There exists a fixed polynomial \(q(m)\) such that all of these operations take fewer than \(T=2^{q(m)}\) steps and use fewer than \(T\) tape sites for every input of length \(m\). Increase \(q\) as needed so \(T>P+2\), including all small positive lengths. Choose \(W=2T+3\). Initialize tape states with the left delimiter/head, right delimiter, blank cells elsewhere, and the single input marker at \(j=P\) (the head starts at the left end and can enter the work region in a fixed initial step). The local CA simulation from the preceding section realizes this fixed machine. Both the input marker and the two end tests form a fixed list of initialization predicates; all lag parameters are at most \(W+1\). Query the left output at CA time \(T\) using \eqref{query}. It equals the decider's answer because the machine has halted by then, and has never contacted the right delimiter. The binary representation of \(P,W,T,n\) and every move has length polynomial in \(m\). Arithmetic on these integers, and writing the constant number of move descriptions, is polynomial-time. Hence this is a many-one reduction from \(L_{\mathrm{exp}}\) to ordinary normal-play outcome evaluation with a fixed number of moves. It does not encode the initial tape as an external string of arbitrary winning conditions.
+
+\section{Unary moves: input encoded in time of a fixed sweeping automaton}
+For unary offsets, encoding input by an integer such as \(P\) would produce an exponentially large unary rule description. We instead construct a fixed CA which, on a tape of polynomial length depending only on \(m\), runs a fixed polynomial-space decider on all \(m\)-bit strings in a precisely timed sequence. The input word is selected by the binary queried index; no exponentially large unary offset is used.
+
+Fix a deterministic decider \(M\) for a \(\PSPACE\)-complete language. Take its input to be read left-to-right in its given order; its alphabet distinguishes blank from digit zero. As usual a fixed one-tape deterministic machine with polynomial space suffices: multiple work tapes and input tape can be represented on a single compound-symbol tape with polynomial space. Choose a polynomial \(U(m)\ge m+2\) bounding the number of work sites visited for all length-\(m\) inputs, and assume that the input starts at the first interior site, the head starts there, and all sites after the input are blank. The left boundary is fixed, and accepting/rejecting halts are absorbing. The number of possible configurations on this bounded region is at most \(q_0 U(m)a_0^{U(m)}\) for fixed finite state count \(q_0\) and tape alphabet size \(a_0\) (enlarge constants if desired for boundary/head convention). Since the deterministic machine halts on every input, it cannot repeat a nonhalting configuration on a run. Consequently there is a polynomial integer \(L(m)\ge1\) such that
+\begin{equation}\label{bound}
+ 2^{L(m)}-1 \ \ge\ q_0U(m)a_0^{U(m)}
+\end{equation}
+for all \(m\ge1\). Choose \(W=\max\{m,L(m),U(m)\}+3\), so all tracks described below fit with both endpoints excluded. For brevity write \(L=L(m)\).
+
+\subsection*{Tracks and initialization}
+Each work site \(j\in\{1,\ldots,W-2\}\) has:
+\begin{itemize}
+\item two fixed zone flags \(\lambda_j=[1\le j\le L]\) and \(\eta_j=[1\le j\le m]\), and a fixed flag \([j=1]\);
+\item two bits \(\ell_j,h_j\), initially zero, used respectively on the low zone and on the high zone;
+\item two configuration tracks \(A_j,B_j\), with alphabet encoding the tape symbol and optional head state of \(M\); both initially blank (the first sweep will initialize \(A\)).
+\end{itemize}
+There is a single separate \emph{sweeping control head}, with one of four phase labels and finitely many Boolean control flags. Initially it is at site zero in phase 1 with flag \(\mathrm{first}=1\). The left endpoint has an output bit, initially zero. Endpoints are permanent boundary states on \(A,B\), do not serve as counter digits, and are traversed by the control head only for reflection. This initial configuration is given by the fixed coordinate predicates \(j=0,j=1,j=W-1,1\le j\le L,1\le j\le m\) and constant states, precisely of the previous section's type.
+
+\subsection*{Exact sweep schedule and local implementability}
+Each phase is one traversal across the tape. Phase 1 moves to the right, phase 2 to the left, phase 3 to the right, phase 4 to the left. A head beginning a phase at an endpoint travels to the opposite endpoint in exactly \(W-1\) CA updates, moving one site at each update. When present at an interior site, it processes that site's track as specified below and moves in the same CA update. At the destination endpoint it stays for exactly one extra update, switches to the following phase, and sets any boundary flags specified below. Thus each of the four traversals including its terminal pause takes exactly \(W\) CA updates, independent of data. Endpoint initial/departure ticks have no interior digit processing. A macrostep is four phases and takes exactly \(K=4W\) updates; at its end the head is again at the left endpoint, in phase 1 for the next macrostep.
+
+Here is the full control algorithm on every valid sweep configuration.
+\begin{enumerate}
+\item In phase 1, for a nonfirst macrostep, the head carries a bit \(c=1\) at departure from the left endpoint. Walking rightward, at every site in the low zone replace the low bit \(b\) by \(b\mathbin{\mathrm{xor}}c\) and the carry by \(bc\), using the old bit and old carry. Outside that zone the carry passes unchanged. At the right endpoint, set a flag \(\mathrm{reset}\) to the final carry. For the first macrostep skip the low-bit changes and set \(\mathrm{reset}=1\) at the right endpoint. Thus \(\mathrm{reset}\) detects precisely a low-counter overflow, except that the first macrostep explicitly requests initialization.
+\item Phase 2 carries \(\mathrm{first},\mathrm{reset}\) back to the left endpoint without track changes. At departure for phase 3 set a high-zone carry \(c=\mathrm{reset}\land\neg\mathrm{first}\).
+\item In phase 3, walking rightward, increment the high-zone bits by that carry in the same little-endian carry rule; above the high zone the carry is ignored. Let the newly computed local high bit be \(h'_j\). If \(\mathrm{reset}=1\), write \(B_j\) to the initial machine configuration on the current high-counter input: symbol \(h'_j\) for \(\eta_j=1\), blank otherwise, with the initial \(M\)-head at \(j=1\). If \(\mathrm{reset}=0\), use the fixed radius-one machine update of the previous section to set
+\[
+ B_j=f_M(A_{j-1},A_j,A_{j+1}).
+\]
+Track \(A\) is not changed during phase 3, so both neighbor states always come from the same old machine configuration. At the right endpoint initialize an acceptance-accumulation flag \(a=0\) for phase 4.
+\item In phase 4, walking leftward, copy \(B_j\) to \(A_j\) and replace \(a\) by its OR with the predicate that \(B_j\) contains the absorbing accepting head state of \(M\). At the left endpoint terminal pause, write \(a\) to the endpoint output bit, clear \(\mathrm{first}\), set phase 1 and carry one for the next macrostep.
+\end{enumerate}
+All flags not explicitly modified are carried unchanged when needed. Carries after their final zones may be discarded as described. Track values outside their zones or outside the prescribed phase are unchanged. The endpoint output need not be updated between macrostep ends.
+
+This is a fixed radius-one CA rule on a finite alphabet, not an additional unbounded computation performed at each local step. To verify locality in detail, a site containing the control head updates its own tracks as above (at most the three \(A\)-track symbols are needed in phase 3). The next site in the direction of travel receives the outgoing finite head state, which is computable from the old state of its adjacent source site alone: in phases 1 and 3 the outgoing carry depends only on that source site's old digit, zone flag and incoming flags; in phase 4 the outgoing acceptance flag depends only on the source's old \(B\). The phase-3 local update of \(B\) using neighbor information does not alter the outgoing control flags. Phase 2 merely transports flags. When the head is at a destination endpoint it stays exactly one update and changes phase in place; its next update leaves the endpoint. The direction/phase and endpoint type determine whether a head is arriving, leaving or paused. Thus every receiver can determine from its radius-one neighborhood whether it obtains the head and with what control state. A site with a departing head clears that head field in the same update. The valid evolution has one head by induction; arbitrarily define the update on invalid configurations with conflicting head messages. Endpoints ignore the exterior neighbor, both for receiving the sweeping head and for the permanent configuration delimiter track. This gives the claimed fixed local transition table for all cases encountered. No control decision changes the travel times or causes an interior pause.
+
+\subsection*{Selecting the desired input by the query}
+Number macrosteps \(r=1,2,\ldots\). At completion of macrostep 1 both counters are zero and \(M\) has been initialized on the all-zero input. In each subsequent macrostep the low \(L\)-bit counter increments modulo \(2^L\); its overflow increments the high \(m\)-bit counter modulo \(2^m\) and initializes \(M\) on the new high-counter value. No other macrostep reinitializes \(M\), and each nonreset macrostep performs exactly one step of \(M\) by the two-track update. Thus induction gives
+\[
+ \text{combined counter after macrostep }r
+ \equiv r-1 \pmod{2^{L+m}},
+ \qquad
+ \text{high}=\left\lfloor\frac{(r-1)\bmod2^{L+m}}{2^L}\right\rfloor.
+\]
+For an input \(x=x_1\cdots x_m\), let \(v=\sum_{j=1}^m x_j2^{j-1}\), the value whose little-endian digits in ascending tape order are exactly the input word. At macrostep
+\[
+ r_x=(v+1)2^L
+\]
+the high bits are \(v\) and the low bits are all ones. Since the last reset (at \(r=v2^L+1\)), exactly \(2^L-1\) genuine machine steps have taken place. By \eqref{bound} the machine is in its absorbing accept or reject state, and the left endpoint output at time \(T_x=4Wr_x\) is one exactly when \(x\) belongs to the chosen language. This includes the first and last \(m\)-bit words; the final high-counter wrap occurs only on the next macrostep, after the last desired query.
+
+The tape size \(W\) and marker parameters \(m,L\) are polynomial in \(m\). The number of CA state bits, the circuit, and the mask and move cardinality are fixed. Hence the unary description of all moves in Section 3 has polynomial length. The integer \(r_x\), \(T_x\) and the queried heap \eqref{query} have polynomial bit length, since \(\log_2(r_x)\le m+L+1\). Computing them and writing the moves takes polynomial time. This proves fixed-cardinality ordinary-game \(\PSPACE\)-hardness without a variable initial condition, and in fact all words of a given length use the same ruleset and only differ in the queried heap.
+
+\section{One fixed cardinality, upper bounds, and source boundary conventions}
+The two reductions may initially use different fixed circuits and therefore different fixed cardinalities. If a single cardinality is desired, take the direct product of their two independent finite-interval CAs on the same tape of width \(W\). A product of fixed radius-one update rules is a fixed radius-one update rule. Use the same common initialization of left/right endpoints and all of the fixed list of zone and marker predicates; the two component output bits have their own fixed gate slots. For the unary reduction choose the exponential component's marker at any harmless admissible fixed coordinate, say \(2\); its state never affects the sweeping component. For the binary reduction set the sweeping component's parameters \(m,L\) to \(1,1\), the exponential component alone being read. The unused component need not successfully simulate its own intended machine for these dummy parameters; its finite total update rule is defined on all states, and cannot influence the queried component. Use this one product circuit throughout, with distinct fixed wire pairs as in Section 2. The resulting move count \(d\) is exactly constant across both reductions; the maximum lag remains \(W+1\). Query the appropriate component's output residue. This proves the simultaneous fixed-\(d\) hardness assertions.
+
+For membership in \(\PSPACE\), let \(N=\max S\). To evaluate \(P_S(n)\), store the preceding \(N\) Boolean values in a cyclic buffer, initially zero for negative indices, and increment a binary heap-index counter. Equation \eqref{nor} computes each next bit using those values and the explicit moves. Stop at the queried \(n\). Space is \(O(N+\log(n+1)+\text{input size})\). If moves are in unary, \(N\) is at most their total representation length, so this is polynomial space, with no time restriction. For membership in \(\EXP\) with binary moves, direct forward evaluation (even storing all entries up to \(n\)) takes \(O((n+1)|S|\operatorname{poly}(\text{input length}))\) bit operations, as each earlier index is available by addressing its stored value. Since \(n\) is binary, this is exponential in input length. If a sequential-tape model is used instead of random access, scanning a stored prefix introduces at most another factor \(n+1\), preserving the exponential bound. This completes the normal-play classifications. Deterministic space and time classes are closed under complement, so asking for a winning instead of losing heap preserves completeness.
+
+For the ordinary mis\`ere variant, let \(s_0=\min S\) and set \(P_S^{\mathrm{mis}}(n)=0\) for every \(0\le n<s_0\), because a player with no legal move wins. For \(n\ge s_0\) at least one move is legal and the same NOR of legal predecessors applies. Induction on \(n\), with absent negative predecessors zero, gives the exact shift
+\[
+ P_S^{\mathrm{mis}}(n)=P_S(n-s_0)\qquad(n\ge s_0).
+\]
+Indeed on the right a predecessor with \(n-s_0-s<0\) is zero, and on the left the corresponding \(n-s<s_0\) is zero whether terminal or absent. The other predecessors match by induction. Querying \(n+s_0\) preserves the representation bounds, and the upper-bound algorithms apply with this shift. Hence Theorem \ref{main} holds also for mis\`ere.
+
+Finally we detail the consequence for the exact recurrence-input questions of \cite{pv}. Complement the outcome bits to turn NOR into fixed-arity NAND. For arbitrary explicit boundary data before the greatest offset \(N\), forward evaluation has the same polynomial-space upper bound; in the unary reduction, the ordinary boundary values are computable and writable in polynomial time since \(N\) is polynomial in input length, with fixed \(d\). Thus the same hardness holds even when those boundary bits are supplied explicitly.
+
+For arbitrary succinct boundary data with binary moves, the source encodes the initial \(N\) alphabet symbols by a Boolean circuit on the binary index. The exponential reduction can supply a polynomial-size such circuit for its own ordinary boundary. Here is the detail, since the boundary has exponentially many positions. The product circuit and mask are fixed. For any boundary index \(0\le n<N<(W+2)R\), divide by the fixed \(R\) to obtain a cell index \(0\le i\le W+1\) and slot residue. Clocks and inactive slots are constants. A first-row \emph{output state} is an explicit fixed Boolean function of comparisons with \(0,1,W-1,m,L,P\) and constants, all computable on a binary \(i\) by polynomial-size Boolean circuits. The same-cell intermediate gates can be evaluated in their fixed topological order: delayed state inputs at \(i-W-1,i-W,i-W+1\) are either negative (zero) or first-row states, and for \(i<W\) the only nonnegative such input is possibly cell zero at \(i=W-1\). Clock and impulse inputs at any prescribed delay are determined by sign or equality of the binary index. This evaluates every intermediate gate type in a first-row cell using only a fixed number of such comparisons and fixed gate logic, even though first-row output selectors ignore previous states. The only later-row cells in the boundary are \(i=W,W+1\); their previous-row state inputs come from cell indices between zero and two, or negative, and their output and intermediate gates are evaluated in the same fixed manner. If \(W=3\), the last such input is still cell two in the first row. The particular delay parameters of this construction have no other delayed computational inputs except copies of output-state bits and the one-shot impulse (the latter itself is directly determined). Therefore the above procedure evaluates every ordinary boundary bit using a uniform polynomial-time Boolean circuit construction (fixed gate logic plus polynomial-size binary arithmetic/comparisons and a finite selector on slot residue). Complement it and append the fixed per-symbol code of \cite[Definition 2]{pv}, obtaining exactly their required succinct boundary representation. Computing it from the binary lag parameters is polynomial-time. Forward recurrence evaluation with a supplied succinct circuit also has the exponential-time upper bound: evaluate the circuit when reading a boundary value, and use the recurrence for all later indices. Thus fixed-arity NAND recurrence evaluation in both of the source's explicit/succinct formulations has the requested completeness classification, not merely a variant with unbounded arity.
+
+\section*{Reproducibility and limits}
+All computations above are exact symbolic Boolean/Turing-machine simulations. The modular mask has a direct finite algebraic existence proof, so a numerical search for a favorable mask is not part of the hardness proof. Nor is a finite simulation asserted to establish complexity completeness. A finite supplementary checker illustrates the sweep timing and the embedded NOR recurrence on small test automata. No claim is made about the minimum cardinality for hardness, about solving a game with one particular entirely fixed move set (whose values are ultimately periodic and can be evaluated in polynomial time in the binary index with that set fixed), or about higher-dimensional questions left open in \cite{pv}. External priority and independent external review remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{pv} A. Parfenov and M. Vyalyi, \emph{On the Complexity of Recurrence Evaluation}, arXiv:2606.01175v1, 31 May 2026. \url{https://arxiv.org/abs/2606.01175}. Problems 1--2, Theorems 1--2, Section 5.
+\bibitem{ananth} A. Ananthanarayanan, \emph{Exponential periods and preperiods in subtraction games}, public primary proof repository, December 2026, commit b607dd53e3c93c8212609d0e62345cd6dd99757b. \url{https://github.com/AniruthAnanth/subtraction-periods}.
+\bibitem{circ} A. Ananthanarayanan, \emph{Subtraction games simulate circular tapes}, public primary proof repository, December 2026, commit f6ccb565789bf52daa20c95d0e1df3ba408f2995. \url{https://github.com/AniruthAnanth/subtraction-machines/blob/f6ccb565789bf52daa20c95d0e1df3ba408f2995/paper/circular-tapes.tex}. Read primary source on 23 December 2026.
+\bibitem{sri} K. Srikumar, public report of a 26-move ordinary subtraction counter, 19 November 2026; reported result, not used as a proof dependency.
+\bibitem{gv} V. Gurvich and M. Vyalyi, \emph{On Computational Hardness of Multidimensional Subtraction Games}, Algorithms 14(3), 71 (2021). \url{https://doi.org/10.3390/a14030071}.
+\end{thebibliography}
+\end{document}
+

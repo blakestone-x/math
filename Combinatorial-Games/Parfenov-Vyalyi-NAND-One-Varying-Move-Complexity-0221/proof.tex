@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PSPACE}{\mathsf{PSPACE}}
+\newcommand{\EXP}{\mathsf{EXP}}
+\title{One varying move suffices for computational completeness in ordinary subtraction games}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+There exists a single fixed finite set \(S_0\) and integers \(w>D>0\) such that evaluating the losing indicator at a binary heap for the ordinary subtraction game \(S_0\cup\{wn-D\}\) is PSPACE-complete when \(n\ge3\) is unary, and EXPTIME-complete when \(n\) is binary. Only one move varies. We use Ananthanarayanan's earlier formalized simulation of a fixed circular-tape machine by a one-variable-move subtraction game as a credited theorem. For unary hardness, a fixed clockwise machine enumerates input words by a high counter and runs a polynomial-space decider for a precisely timed low-counter window; a rotated double-buffer update simulates a Turing-machine step in a fixed number of laps. The queried time selects the desired input. For binary hardness, the input and workspace are encoded in the tape length itself. This strengthens the fixed-arity NAND complexity answer to Parfenov and Vyalyi (2026, Section 5) even with ordinary wall conditions.
+\end{abstract}
+\noindent\textbf{Status.} Complete symbolic proof passed fresh independent internal cold audit and exact independent replay of the supplementary checker. The circular-tape simulation is an existing theorem, not our discovery. External priority and review are outstanding.
+
+\section{Theorem, scope and credited simulation}
+For a finite set \(S\subset\mathbb N_{>0}\), let \(P_S(h)=1\) if heap \(h\ge0\) is losing in the ordinary normal-play subtraction game, and zero otherwise. Parfenov and Vyalyi \cite{pv}, Problems 1--2 and Section 5, ask for fixed-arity NAND recurrence-evaluation complexity bounds with explicit initial data and unary offsets or succinct initial data and binary offsets, and binary query. The companion paper \cite{ours} establishes both for ordinary games, with fixed move cardinality. The following stronger result fixes all but one move.
+
+\begin{theorem}\label{main}
+There exist a fixed finite nonempty set \(S_0\subset\mathbb N_{>0}\) and integers \(w>D>0\), every \(s\in S_0\) smaller than \(w\), such that for \(S(n)=S_0\cup\{wn-D\}\), \(n\ge3\), both languages below are complete under polynomial-time many-one reductions:
+\[
+ \begin{array}{ll}
+ \{(1^n,h_{\rm bin}):P_{S(n)}(h)=1\}&\PSPACE\text{-complete},\\
+ \{(n_{\rm bin},h_{\rm bin}):P_{S(n)}(h)=1\}&\EXP\text{-complete}.
+ \end{array}
+\]
+One may equivalently represent the varying move \(wn-D\) instead of \(n\). The same claims hold for ordinary mis\`ere play and the complementary winning-position question.
+\end{theorem}
+This is a complexity result about varying one move, not about a wholly fixed ruleset. It does not claim a new exponential-period counter, a minimum cardinality for hardness, or a result for the separate multidimensional problems of \cite{pv}. Primary prior exponential-period constructions and the earlier publicly reported 26-move Srikumar counter are credited in \cite{ours}. Ananthanarayanan's separate circular simulation is essential prior art here. Targeted searches on 23 December 2026, including both Ananthanarayanan primary manuscripts, found no corresponding one-varying-move complexity classification; this priority assessment is provisional.
+
+We invoke Theorem 1 of \emph{Subtraction games simulate circular tapes}, Ananthanarayanan \cite{circ}, retrieved at its pinned primary manuscript. Fix \(k\) and a transition function \(F:\{0,1\}^{2k}\to\{0,1\}^{2k}\). The machine has \(k\) control bits, \(k\) bits at each cell of a circular tape of length \(n\ge2\), all initially zero. At each step it reads the current cell and control, writes the new cell and control and moves one cell clockwise. Equivalently its output \(T(t)\in\{0,1\}^{2k}\) is \(F\) applied to the control half of \(T(t-1)\) and the tape half of \(T(t-n)\), with zero input bits for negative times. The theorem gives fixed \(S_0,w,D\) as in Theorem \ref{main} and fixed distinct output offsets \(o_i<w\) such that
+\begin{equation}\label{source}
+ P_{S_0\cup\{wn-D\}}(wt+o_i)=T(t)_i\qquad(t\ge0).
+\end{equation}
+It also gives period preservation, which is not needed. The primary construction uses modular NOR slots and fillers and has a Lean proof. All of \(F,k,S_0,w,D,o_i\) are independent of \(n\). Thus we need only construct fixed clockwise finite-control finite-alphabet circular-tape machines, starting with zero tape and control, with desired answers exposed in control bits at polynomial-time computable queries. Any fixed finite control and tape alphabets can be encoded into \(k\) bits each with padding, assigning the all-zero symbols to the designated initial blank states and extending the transition arbitrarily to unused codes.
+
+\section{A lap that simulates a local step by rotating a buffer}
+Use physical site indices \(j=0,\ldots,n-1\) in clockwise order only as analysis notation. The machine itself recognizes a permanent physical marker at site zero. It creates this marker on the first transition from all-zero control and tape, enters a special initialization control state, and never erases the marker. At the intervening \(n-1\) transitions it visits previously blank sites, initializes them by a fixed rule, and at step \(n\) reads the marker again. Successive marker visits are exactly \(n\) transitions apart. A lap means the marker transition and the following \(n-1\) data-site transitions.
+
+Each site has two fields \(A_j,B_j\) for fixed-alphabet simulated machine configurations. A valid \(A\)-word contains one special \emph{simulated delimiter} and \(n-1\) work sites, one with a Turing head state. The simulated work interval begins immediately clockwise of its delimiter and ends immediately counterclockwise. This delimiter is a field in \(A\), distinct from the fixed physical marker, and can rotate. A fixed deterministic one-tape machine is simulated by a local radius-one rule \(f(a,b,c)\) on cyclic words: the old head site applies its transition to its symbol and retains the head if stationary, otherwise loses it; a no-head work site receives a head from a neighboring source if that source's old symbol and state direct it to move there; otherwise its symbol is unchanged. The delimiter remains fixed within the simulated configuration and ignores incoming heads. An out-of-workspace move can instead reject stationary at the old head site. Boundary-sensing decisions are allowed to depend on the old head's adjacent delimiter, but may be implemented by a stationary control-state change, followed on the next step by an ordinary transition. Thus a moving transition to a work neighbor is determined by its source symbol and state alone; a receiver need not observe the source's other neighbor. This suffices to implement a standard machine with explicit endpoint sensing and reject on attempted overflow. The head can halt in absorbing accept/reject states on work sites. Extend the fixed local rule arbitrarily to invalid triples.
+
+A clockwise head sees no next symbol, but can compute a rotated update. During a lap in which the \(A\)-word is not altered (or is initialized site-by-site), remember the last two resulting \(A\)-symbols in control. At its end these are \(A_{n-2},A_{n-1}\). During the next lap, starting at physical \(j=0\), keep \(A\) unchanged and write
+\begin{equation}\label{rot}
+ B_j=f(A_{j-2},A_{j-1},A_j),
+\end{equation}
+indices modulo \(n\). The two remembered symbols and the current one suffice; shift the pair at each step. This is the new local-rule configuration rotated one site clockwise. In a further lap copy \(B_j\) to \(A_j\) and accumulate in control the OR of the accepting-head predicate of all copied symbols. The simulated delimiter rotates with the word. Since the fixed local rule commutes with cyclic rotation, the update realizes precisely one genuine simulated step up to rotation, and acceptance is unaffected. To rotate a reset configuration without applying a step, replace \(f(a,b,c)\) by projection to \(b\).
+
+All controls in this procedure are finite. A fixed phase label identifies which action to take. At a physical marker transition, finish the preceding lap's flag bookkeeping, switch phase and perform the marker action of the new lap, all in the one transition on that observed tape symbol and control state. Nonmarker visits use that phase's rule; no extra wait is consumed. An accumulated output bit can be written in control on the marker transition before or together with setup of the next phase.
+
+\section{Unary hardness: query time selects the input}
+Let \(M\) be a fixed deterministic decider of a \(\PSPACE\)-complete language. A fixed one-tape machine with fixed alphabet and polynomial work space suffices by standard simulation; allow separate tracks in each symbol. Let \(p(m)\) bound its visited work sites on inputs of length \(m\), including the input and fixed preprocessing space. Modify it to accept a padded binary word in the \(n-1\) work sites whose last one is a terminator: go to the right work boundary, erase trailing zeros while scanning left, erase the last one, return to the first work site and run \(M\) on the preceding bits. If the padded word is all zero reject. This preserves all zeros before the terminator, and uses no extra sites outside the interval. Endpoint sensing is implemented by the stationary local states described above. Accept and reject are absorbing, and out-of-bound movement rejects. For an intended input for which the interval has at least \(p(m)\) sites, this machine halts with the correct answer; other words need not have a valid intended computation.
+
+For \(x=x_1\cdots x_m\), \(m\ge1\), choose a polynomially computable integer \(n\ge\max\{m+3,p(m)+3,3\}\), depending only on \(m\). The padded word with high-counter value
+\[
+ v=2^m+\sum_{j=1}^m x_j2^{j-1}
+\]
+has \(x_j\) at site \(j=1,\ldots,m\) in little-endian clockwise order, terminator at \(m+1\), and trailing zeros. It fits within \(n-1\) bits. The empty-word case can be handled separately by a fixed instance.
+
+Fix an integer \(c\) so large that
+\begin{equation}\label{budget}
+ 2^{c(n-1)}-1\ge qn a^n\quad(n\ge3),
+\end{equation}
+where \(a,q\) are fixed upper bounds on tape alphabet and machine state counts of the modified decider, so \(qn a^n\) overcounts configurations on this bounded interval. Such a \(c\) exists, e.g.\ larger than \(2\lceil\log_2(a+1)\rceil+\lceil\log_2(q+1)\rceil+4\), using \(n\le2(n-1)\) and \(\log_2 n\le n-1\). Every desired computation halts and cannot repeat a nonhalting configuration, so \eqref{budget} bounds its runtime.
+
+Store a high-counter bit and a low-counter \(c\)-bit digit at every physical nonmarker site, both initialized zero, independently of \(A,B\). Thus the low counter has \(J=c(n-1)\) bits and high counter has \(n-1\) bits. A single increment in little-endian order uses finite carry state: replace a digit \(b\) of base \(B\) by \(b+u\bmod B\), new carry \([b+u=B]\) for \(u\in\{0,1\}\), where \(B=2^c\) or \(2\) are fixed. Start with a control flag \(\mathrm{first}=1\). Beginning at the marker transition of step \(n\), repeat macrosteps of exactly four laps:
+\begin{enumerate}
+\item \textbf{Low lap.} At the marker start carry one for nonfirst macrosteps and increment the low counter, or skip increment on the first. At the next marker set \(\mathrm{reset}=\mathrm{first}\) OR the low carry (when nonfirst), so the first macrostep and subsequent low overflows are precisely resets.
+\item \textbf{High/buffer lap.} At its marker start high carry \(\mathrm{reset}\land\neg\mathrm{first}\); if reset, initialize \(A_0\) as the simulated delimiter, else preserve it. Walking through nonmarker sites increment high bits with that carry. If reset, initialize each \(A_j\) as the newly updated high digit, and place the initial simulated head at site one (a one-transition flag at the marker identifies it). Else leave \(A_j\) unchanged. At every transition of the lap remember the last two \emph{resulting} \(A\)-symbols, including its marker action. At the end they are \(A_{n-2},A_{n-1}\) of one fixed word (the reset word if reset).
+\item \textbf{Compute lap.} At the next marker begin \eqref{rot}, using the remembered pair from the preceding lap; write \(B_j=f(A_{j-2},A_{j-1},A_j)\) if nonreset and \(B_j=A_{j-1}\) if reset, at every site, leaving \(A\) unchanged and updating remembered symbols.
+\item \textbf{Commit lap.} At the next marker set acceptance flag to the accepting-head predicate of \(B_0\), copy \(B_0\) to \(A_0\), then copy each \(B_j\) and OR its acceptance predicate at every data-site visit. At the following marker expose the completed acceptance flag as a control output bit, clear \(\mathrm{first}\), and start the next low lap.
+\end{enumerate}
+No phase uses an unbounded digit computation; the low digit's size \(c\) is fixed. Nothing in the rotation changes the physical marker or counter fields. Every phase transition, including the marker action of the new lap, is a finite function of the incoming state and observed symbol. No additional visit or pause is required. Exactly four laps, each of length \(n\), occur per macrostep.
+
+After the first macrostep both counters are zero and the simulated configuration is initialized with a harmless rotation. In each later macrostep the low counter increases modulo \(2^J\), overflow increases high modulo \(2^{n-1}\) and reinitializes the simulated machine, and every nonreset executes exactly one simulated step up to rotation. Therefore after macrostep \(r\ge1\),
+\[
+ \text{high}\cdot 2^J+\text{low}\equiv r-1\pmod{2^{J+n-1}}.
+\]
+Choose \(r_x=(v+1)2^J\). At its end high equals \(v\), low all ones, and precisely \(2^J-1\) genuine simulated steps have elapsed since reset at \(v2^J+1\). The desired machine has halted by \eqref{budget}, and the acceptance flag equals the answer. Because step \(n\) starts the initial low lap and each macrostep is four laps, this flag is exposed on step
+\[
+ t_x=n+4nr_x.
+\]
+Here the source's \(T(t)\) is the word \emph{written at} step \(t\), and the marker transition starting the next macrostep exposes the preceding completed accumulation immediately. Thus there is no off-by-one in the query. The high wrap occurs only after the last high word's own window. Computing \(1^n\) and \(t_x\) in binary takes polynomial time in \(m\), since \(n\) is polynomial in \(m\) and \(r_x\) has \(O(n)\) bits. Equation \eqref{source} yields the answer at heap \(wt_x+o_{\mathrm{unary}}\). This proves hardness with one varying unary move; all actual inputs of a given length even have the same ruleset.
+
+\section{Binary hardness: length itself contains the input}
+Choose a fixed deterministic one-tape decider \(M_{\mathrm{exp}}\) of an \(\EXP\)-complete language with time bound \(2^{p_{\mathrm{exp}}(m)}\) on length-\(m\) inputs. Standard one-tape polynomial time overhead can be absorbed into the exponent. Given \(x\) of length \(m\ge1\), choose a fixed polynomial integer \(Q(m)>m+1\) sufficiently large that \(2^{Q(m)}\) exceeds its workspace requirement with extra room, and set
+\[
+ n=2^{Q(m)}+2^m+\operatorname{val}_{\rm usual}(x).
+\]
+The binary expansion is a leading one, then zeros up to a second one at exponent \(m\), then exactly the \(m\) input digits in usual order. It has polynomial bit length.
+
+A fixed simulated one-tape machine starts blank, with one delimiter and \(n-1\) work sites. It computes the number of work sites plus one in binary: mark one tally bit per site in an auxiliary track, repeatedly pair active tally marks in a left-to-right scan while retaining one per pair and recording each remainder, until no tally remains; this yields the binary representation of \(n-1\), to which add one. A fixed finite control can do the scans using a parity flag, and append the remainder to a separate digit track between scans. Track data coexist at the same sites; the \(n-1\) sites accommodate \(O(\log n)\) recorded bits for \(n\ge3\). Even transferring remainders, reversing digit order and copying the recorded word take polynomial in \(n\) time by repeated bounded scans. This preprocessing stays within the interval by using finitely many tracks per site. The machine discards the leading one, skips zeros up to the next one, discards this one and uses all remaining digits as \(x\) (a digit-list delimiter or used-position track preserves zero digits). It runs \(M_{\mathrm{exp}}\) on those digits; the intended computation fits by the choice of \(Q\). The total time, polynomial in \(n\) for preprocessing plus the exponential decider bound in \(m\), is at most \(T=2^{Q'(m)}\) for a sufficiently large fixed polynomial \(Q'\). Accept and reject are absorbing, and the predicate of accepting head is local.
+
+During the initial clockwise lap create physical marker and simulated delimiter at site zero, initial head at site one using a one-transition flag, and blank work fields elsewhere. At step \(n\), upon the first return to the marker, start a three-lap schedule: a buffer lap preserving \(A\) and remembering the last two symbols; a compute lap using \eqref{rot}; a commit lap copying \(B\) and accumulating acceptance exactly as above. The next marker exposes the accumulator and simultaneously starts a new buffer lap. Thus one simulated step up to rotation occurs per triple of laps, and on marker step
+\[
+ t_{\mathrm{exp}}=n+3nT
+\]
+the exposed bit is one exactly for acceptance of \(x\). The binary tape length, time, extra move and heap \(wt_{\mathrm{exp}}+o_{\mathrm{exp}}\) are polynomial-time computable with polynomial bit length. Equation \eqref{source} proves binary-move \(\EXP\)-hardness.
+
+\section{One common base; upper bounds and boundary input}
+Take the product of these two fixed circular machines with disjoint control and tape fields, sharing length \(n\) and physical visit schedule. Their physical markers can be stored separately, both at site zero. Every product transition reads/writes the current cell and advances one site, starting from the joint all-zero state. When the unary control output is queried, the other component is irrelevant, and vice versa. The credited theorem applied to this one fixed product transition gives the common \(S_0,w,D\) and two fixed output offsets. The unary reduction chooses a polynomial \(n\); the binary reduction chooses its encoded length. Only \(wn-D\) varies.
+
+For upper bounds, the ordinary recurrence is \(P_S(h)=\prod_{s\in S}(1-P_S(h-s))\) for \(h\ge0\), with zeros at negative indices. Store the last \(\max S(n)=wn-D\) bits and binary index when computing through the queried heap. Unary \(n\) gives polynomial space. Binary \(n,h\) gives exponential time by direct prefix evaluation; even sequential scans of the stored prefix add at most another exponential factor. Translation between \(n\) and the extra move is fixed polynomial-time arithmetic in each representation, and validity is decidable in polynomial time. This establishes both completeness assertions. Complementation preserves deterministic time/space classes. The mis\`ere shift \(P_S^{\rm mis}(h+\min S)=P_S(h)\) follows by induction: all smaller heaps are mis\`ere wins, and later values obey the same NOR, using zero for absent or terminal-winning predecessors. Hence shifting the query preserves the reductions and upper bounds.
+
+The arbitrary explicit NAND boundary input of \cite{pv} is obtained by complementing the ordinary losing bits and supplying the first \(\max S(n)\) entries, polynomial-time for unary \(n\). For binary \(n\), the required succinct boundary circuit is also polynomial-size and polynomial-time constructible, using the \emph{construction proof} of \cite{circ}, not only its output identity. Boundary indices \(h<wn-D\) lie in blocks \(t<n\). On those first \(n\) machine steps the tape-input half is always zero, because \(t-n<0\). The finite control evolves from zero under the fixed finite map \(u\mapsto F(u,0)_{\rm control}\). Its value at any binary step \(t\) or \(t-1\) can be computed by repeated squaring of this fixed finite map (or using its fixed eventual period), hence polynomial-size circuitry. The source proof explicitly describes all reserved slot values in each block: three permanent losses, fixed NOR gate expressions in the control/tape input bits, and zero at all unreserved slots. Its gate/slot map is fixed independent of \(n\). A circuit divides the boundary index by fixed \(w\), computes the required control state (zero for the predecessor of step zero) and evaluates the corresponding gate's fixed expression or constant. Complement the result and append the fixed symbol code of \cite[Definition 2]{pv}. This exactly supplies their succinct boundary representation for this stronger one-varying-offset NAND subclass. Forward evaluation with arbitrary explicit/ succinct boundary data has the same respective polynomial-space/exponential-time upper bounds.
+
+\section*{Verification and limitations}
+The proof uses the earlier formalized simulation \cite{circ} and exact symbolic finite-state transductions. A finite supplementary replay illustrates the lap schedule, counters and rotated-buffer updates; no finite experiment is used as a complexity proof. We do not claim independent formalization of these new reductions, minimum base size, or a result for prescribed small move cardinalities.
+
+\begin{thebibliography}{9}
+\bibitem{pv} A. Parfenov and M. Vyalyi, \emph{On the Complexity of Recurrence Evaluation}, arXiv:2606.01175v1, 31 May 2026. \url{https://arxiv.org/abs/2606.01175}. Problems 1--2, Theorems 1--2 and Section 5.
+\bibitem{circ} A. Ananthanarayanan, \emph{Subtraction games simulate circular tapes}, December 2026, Theorem 1, pinned primary manuscript and Lean source, commit f6ccb565789bf52daa20c95d0e1df3ba408f2995. \url{https://github.com/AniruthAnanth/subtraction-machines/blob/f6ccb565789bf52daa20c95d0e1df3ba408f2995/paper/circular-tapes.tex}.
+\bibitem{ours} B. Stone, \emph{The complexity of ordinary one-heap subtraction games: fixed-cardinality PSPACE- and EXP-completeness}, companion manuscript, December 2026.
+\end{thebibliography}
+\end{document}
+

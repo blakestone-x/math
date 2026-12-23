@@ -551,3 +551,12 @@ Additional audited results will be added in subsequent batches.
 - [Ho minus](../../Combinatorial-Games/Ho-Ultimately-Bipartite-Full-Expansion-0204/README.md) and [mirrored plus](../../Combinatorial-Games/Ho-Ultimately-Bipartite-Reflected-Plus-0208/README.md) expansion families, explicit prior refutation credited.
 
 - **[Integer-representable and linearly connected matroid arbitrary-peak results](../../Matroid-Theory/Real-Representable-Linearly-Connected-Nonunimodal-0218-0221/README.md)**: explicit 22×47 matrix witness and simultaneous arbitrary many peaks/proportional connectivity.
+
+- [Sparse paving minimum counterexample sizes](../../Matroid-Theory/Sparse-Paving-Sharp-Minimum-Sizes-Face-Vector-Failures-0224/README.md), log-concavity n44 and unimodality n46 exact.
+- [Fixed-cardinality subtraction-game PSPACE/EXP](../../Combinatorial-Games/Parfenov-Vyalyi-NAND-Ordinary-Subtraction-Complexity-0216/README.md).
+- [Terekhov asymptotic polymatroid gap](../../Combinatorics/Terekhov-Weak-Saturation-Asymptotic-Polymatroid-Gap-0215/README.md).
+- [KPS square first two](../../Discrete-Geometry/KPS-Square-First-Two-Open-Windows-0217/README.md) and [third](../../Discrete-Geometry/KPS-Square-Third-Open-Window-0220/README.md) windows eliminated.
+
+- [Integer-representable matroids with Ω(√N) peaks and connectivity](../../Matroid-Theory/Square-Root-Many-Peaks-Integer-Matroids-0227/README.md), simultaneous quantitative strengthening.
+
+- [Subtraction complexity, one-varying-move strengthening](../../Combinatorial-Games/Parfenov-Vyalyi-NAND-One-Varying-Move-Complexity-0221/README.md) (prior circular tape theorem credited).

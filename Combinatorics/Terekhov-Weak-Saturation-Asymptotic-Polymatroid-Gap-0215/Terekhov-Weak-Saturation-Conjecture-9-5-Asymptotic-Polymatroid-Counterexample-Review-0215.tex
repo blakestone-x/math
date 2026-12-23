@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\wsat}{\operatorname{wsat}}
+\newcommand{\rhosat}{\operatorname{\rho\text{-}sat}}
+\title{A persistent asymptotic gap in the polymatroidal weak-saturation bound: a counterexample to Terekhov's Conjecture 9.5}
+\author{Research manuscript for Blake Stone's review}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove Conjecture 9.5 of Terekhov, arXiv:2604.07104v2, which asserts asymptotic equality between weak saturation and the best normalized polymatroidal lower bound. A fixed seven-edge, six-vertex, three-uniform hypergraph $H$ of sparseness one satisfies $\wsat(n,H)=7$ but $\rhosat(n,H)\le13/2$ for every $n\ge6$. Thus the ratio is bounded below by $14/13>1$ for all host orders in the asserted asymptotic regime. The weak-saturation lower bound follows from a simple closed-star obstruction; the upper construction is a thirteen-step certificate on six vertices. A finite rational rank-inequality certificate establishes the polymatroid bound on six vertices, which transfers to all larger hosts by the unique-vertex property. A companion pure-Python checker verifies every finite identity exactly and independently corroborates the closed-star obstruction by an orbit computation.
+\end{abstract}
+
+\section{The counterexample}
+Use the vertex labels $0,1,2,3,4,5$ and write triples compactly by concatenating their three vertices. Define
+\[
+ H=\{013,015,023,025,035,123,124\}.
+\]
+Vertex $4$ has degree one, so $H$ has sparseness one.
+
+\begin{theorem}
+\label{thm:main}
+For the fixed hypergraph $H$ just defined and every integer $n\ge6$,
+\[
+ \boxed{\qquad \wsat(n,H)=7,\qquad \rhosat(n,H)\le\frac{13}{2}.\qquad}
+\]
+In particular $\wsat(n,H)\ge(14/13)\rhosat(n,H)$ for every such $n$. This disproves Terekhov's Conjecture 9.5.
+\end{theorem}
+
+Here $\wsat(n,H)$ is the smallest size of an initial edge set in the complete $3$-uniform host on $n$ vertices such that all remaining edges can be added one at a time, each creating a copy of $H$. Terekhov \cite[Definitions 3.6, 3.7, 9.2]{terekhov} defines $\rhosat(n,H)$ as the largest full-ground-set rank of a weakly $H$-saturated normalized $1$-polymatroid. Specifically its rank $\rho$ satisfies
+\[
+ 0\le \rho(A)\le |A|,\quad
+ A\subseteq B\Longrightarrow \rho(A)\le\rho(B),\quad
+ \rho(A\cup B)+\rho(A\cap B)\le\rho(A)+\rho(B),
+\]
+and $\rho(C\setminus\{e\})=\rho(C)$ for each copy $C$ of $H$ and each $e\in C$.
+
+We will prove a bound strictly less than seven for every such polymatroid on every sufficiently large host, not only for linear or matroid ranks, and not only for a fixed host order.
+
+\section{An analytical lower bound on weak saturation}
+On any host of order $n\ge6$ containing the six distinguished vertices, set $A=\{0,1,2,3,5\}$. Let $K$ have the following edges:
+\[
+ \{013,015,023,025,035\}
+ \ \cup\ \bigl\{\{1,2,x\}:x\notin\{0,1,2\}\bigr\}.
+\]
+In particular $H\subset K$, every vertex outside $A$ has degree exactly one in $K$, and $K$ is proper because the triple $012$ is absent.
+
+\begin{lemma}
+\label{lem:closed}
+The hypergraph $K$ is closed under the $H$-bootstrap addition rule for every $n\ge6$.
+\end{lemma}
+\begin{proof}
+Suppose adding one missing edge completes a copy of $H$; equivalently, there is an injected copy of $H-e$ in $K$ whose deleted edge would be missing. In $H-e$, all five nonleaf roles $0,1,2,3,5$ have degree at least two, since their degrees in $H$ are all at least three. Thus those roles must map bijectively to $A$; the leaf role $4$ maps outside $A$.
+
+First suppose the deleted edge is the leaf edge $124$. The five edges through role $0$ must all be present in $K[A]$. The degree of vertex $0$ in $K[A]$ is five, whereas that of each other vertex is four: its seven edges are the five cone edges and $123,125$. Therefore role $0$ maps to vertex $0$. The graph of pairs extending $0$ is the complete graph on $\{1,2,3,5\}$ minus the pair $12$. The five cone edges in the pattern are likewise the complete graph of pairs on its four nonapex nonleaf roles minus the pair of roles $1,2$. Consequently the image of that pair is exactly $\{1,2\}$. The deleted leaf edge is therefore in $K$.
+
+Now suppose the deleted edge is one of the six edges not incident to the leaf role. The leaf edge is present and contains the external vertex which is the image of role $4$. Every edge of $K$ meeting a vertex outside $A$ has its other two vertices exactly $1,2$. Thus the image of the pair of roles $1,2$ is again $\{1,2\}$. Role $0$ must map to one of $0,3,5$. If its image is $3$ or $5$, then the five required cone edges include both $135$ and $235$: these use its image, the other of actual $3,5$, and each of actual $1,2$. Both triples are absent in $K$, which is impossible since only one required edge is deleted. If the apex instead maps to $0$, all five cone edges are present in $K$, the core edge of roles $1,2,3$ maps to $123$ or $125$, and the leaf edge maps to an external star edge. Every required edge is already present. In all cases there is no legal addition of a missing edge.
+\end{proof}
+
+The pattern has seven edges. A seed of fewer than six edges cannot make any first addition. If a seed of exactly six edges can make a first addition, the six required existing edges form the injected image of $H-e$ for some edge $e$ of $H$ (there is no room for any other initial edge). After relabeling, that seed is contained in the closed proper hypergraph $K$ of Lemma \ref{lem:closed}. No subsequent legal process can leave $K$. This proves
+\[
+ \wsat(n,H)\ge7\qquad(n\ge6).
+\]
+This lower bound is purely analytical.
+
+\section{A seven-edge seed on six vertices and its extension}
+The following seven-edge seed fills the complete three-uniform host on the six distinguished vertices:
+\[
+ S=\{012,013,014,023,024,034,123\}.
+\]
+For explicit verification, the next table gives, in order, the missing triple to add and the permutation $p(0)p(1)\cdots p(5)$ of the six labels such that the image $p(H)$ has all its edges already present except that added edge:
+\[
+\begin{array}{cc|cc}
+\toprule
+\text{added edge}&\text{permutation}&\text{added edge}&\text{permutation}\\
+\midrule
+125&012354&245&024153\\
+124&012453&345&034152\\
+135&013254&015&102345\\
+134&013452&045&025134\\
+145&014253&025&012435\\
+235&023154&035&012345\\
+234&023451&-&-\\
+\bottomrule
+\end{array}
+\]
+Read the left column pair from top to bottom, followed by the right column pair from top to bottom. This supplies all thirteen missing edges. The companion checker also verifies full closure from the seed.
+
+A complete three-uniform host on any six vertices $Z$ percolates to every larger host for this pattern. Indeed, add missing triples in order of increasing number of vertices outside $Z$. For an edge $f$ with at least one outside vertex, map the unique degree-one vertex $4$ of $H$ to one such vertex of $f$, map its entire edge $124$ bijectively onto $f$, and map the other three pattern vertices into distinct unused vertices of $Z$. This is possible since $|Z|=6$. Every other edge of that copy avoids the image of vertex $4$, so has strictly fewer outside vertices and is already present. Thus the addition is legal. Starting with the seven-edge seed on $Z$ proves $\wsat(n,H)\le7$ for every $n\ge6$, completing the exact weak-saturation claim.
+
+\section{A normalized polymatroid bound on six vertices}
+\label{sec:rank}
+Fix any normalized weakly $H$-saturated rank $\rho$ on the twenty triples of $[6]_0$. Average it over all six-vertex permutations. This retains the axioms and compatibility conditions and preserves the full-ground-set rank. We can therefore assume invariance under relabeling.
+
+For every $H$-bootstrap addition $e$ to a set $S$ using a copy $C$, submodularity and compatibility give $\rho(S+e)-\rho(S)\le\rho(C)-\rho(C-e)=0$; monotonicity gives equality. Consequently $\rho(S)$ is unchanged on its closure and is constant on all isomorphic closures.
+
+Encode triple sets by binary masks, with the triples in lexicographic order and the first bit indexed zero:
+\[
+\begin{array}{c|rrrrrrrrrr}
+i&0&1&2&3&4&5&6&7&8&9\\
+\hline
+e_i&012&013&014&015&023&024&025&034&035&045\\
+i&10&11&12&13&14&15&16&17&18&19\\
+\hline
+e_i&123&124&125&134&135&145&234&235&245&345
+\end{array}
+\]
+Thus $H$ has mask $3418$, and the full ground set has mask $1048575$. Let $R(S)$ be the rank of the mask $S$. For a single-bit mask $b$ disjoint from $S$ and a further disjoint single-bit mask $c$ we have the two valid inequalities
+\[
+\begin{array}{ll}
+ \mathrm{cap}: & R(S+b)-R(S)\le1,\\
+ \mathrm{sub}: &R(S)+R(S+b+c)-R(S+b)-R(S+c)\le0 .
+\end{array}
+\]
+Here addition is ordinary addition of disjoint binary masks. We will use a positive integer combination of twenty-nine such inequalities. The table below lists each inequality, its multiplier $m$, and the canonical closures of its constituent sets. For a cap row the last two entries are the canonical closures of $S+b,S$; for a sub row the four entries are those of $S,S+b+c,S+b,S+c$. The canonical closure is the least integer mask among the $720$ permuted images of the ordinary $H$-closure.
+\[
+\small
+\begin{array}{rcrrr|rrrr}
+\toprule
+m&\text{type}&S&b&c&\multicolumn{4}{c}{\text{canonical closure masks}}\\
+\midrule
+13&\mathrm{cap}&0&1&-&1&0&-&-\\
+6&\mathrm{sub}&0&1&2&0&3&1&1\\
+1&\mathrm{sub}&0&1&524288&0&1536&1&1\\
+1&\mathrm{sub}&1&2&524288&1&1537&3&1536\\
+5&\mathrm{cap}&3&65536&-&1044&3&-&-\\
+1&\mathrm{sub}&7&16&262144&7&1580&23&1572\\
+1&\mathrm{cap}&7&64&-&29&7&-&-\\
+1&\mathrm{sub}&23&32&8192&23&7350&55&1063\\
+1&\mathrm{sub}&28&1&262144&28&1196&29&1192\\
+1&\mathrm{cap}&28&65536&-&1556&28&-&-\\
+1&\mathrm{cap}&54&1&-&55&54&-&-\\
+1&\mathrm{sub}&54&1024&4096&54&7350&1078&1132\\
+1&\mathrm{sub}&1044&512&65536&1044&3400&1556&1188\\
+3&\mathrm{cap}&1044&65536&-&1188&1044&-&-\\
+3&\mathrm{cap}&1044&262144&-&1192&1044&-&-\\
+1&\mathrm{sub}&1063&65536&524288&1063&1048575&3221&11458\\
+1&\mathrm{sub}&1066&128&8192&1066&3225&1193&1196\\
+1&\mathrm{cap}&1066&4096&-&1132&1066&-&-\\
+1&\mathrm{sub}&1078&8192&262144&1078&1048575&3221&3366\\
+2&\mathrm{cap}&1188&1&-&1189&1188&-&-\\
+3&\mathrm{cap}&1189&2&-&7350&1189&-&-\\
+1&\mathrm{sub}&1189&8192&262144&1189&1048575&3221&3225\\
+2&\mathrm{cap}&1192&1&-&1193&1192&-&-\\
+1&\mathrm{cap}&1193&65536&-&3366&1193&-&-\\
+1&\mathrm{cap}&1537&2&-&1539&1537&-&-\\
+1&\mathrm{cap}&1539&2048&-&1580&1539&-&-\\
+1&\mathrm{sub}&1572&8&4096&1572&7350&1580&3400\\
+1&\mathrm{cap}&1580&262144&-&11458&1580&-&-\\
+3&\mathrm{sub}&3221&256&512&3221&1048575&7350&7350\\
+\bottomrule
+\end{array}
+\]
+Every canonical closure in this table is independently checkable by generating all permuted copies of $H$ (there are $360$), testing all their single-edge implications (there are $2340$ distinct antecedent masks), iterating until fixed, and choosing the least permuted mask. The accompanying checker performs precisely these operations on twenty-bit integers.
+
+Multiply each row's inequality by its given $m$, and substitute these closure identities. Every rank variable cancels except $6R(1048575)$ and terms in $R(0)=0$. The right-hand side is the sum of the cap multipliers, namely $39$. Hence
+\[
+ 6R(1048575)\le39,\qquad \rhosat(6,H)\le13/2.
+\]
+All coefficients and closure identities are exact; no assumptions about an optimal rank, its integrality, or its representation enter this upper bound.
+
+\section{Passage to all larger hosts}
+Let $\rho$ be an arbitrary admissible rank on the triples of $K_n^3$, where $n\ge6$. Restrict it to the complete family of triples on any fixed six vertices $Z$. Normalization, monotonicity, submodularity and every compatibility equality for copies on those vertices are inherited. Thus by Section \ref{sec:rank},
+\[
+ \rho\!\left(\binom Z3\right)\le13/2.
+\]
+As shown in Section 3, the complete family $\binom Z3$ percolates to the full host because vertex $4$ of $H$ has degree one. Every legal addition preserves $\rho$ by the compatibility and submodularity argument given above. Hence $\rho(E(K_n^3))=\rho(\binom Z3)\le13/2$. Taking the maximum over all ranks proves Theorem \ref{thm:main}.
+
+In particular the relative inequality does not disappear as the host grows. The rank maximum is positive (the rank function equal to one on nonempty sets and zero on the empty set is compatible with this pattern), so the ratio is well-defined and is at least $14/13$ for every $n\ge6$.
+
+\section{Exact reproduction}
+The companion standard-library Python checker is named
+\begin{verbatim}
+terekhov-weak-saturation-polymatroid-asymptotic-gap-exact-checker-0215.py
+\end{verbatim}
+Run it with \texttt{python -B} from a directory containing that file. It verifies the seven-edge percolator, the twenty-nine rank-inequality rows and their combined coefficients, and independently corroborates Lemma \ref{lem:closed} via a finite orbit reduction. Fix the six core labels of a first witness and group triples by their subset of those six labels, the remaining vertices being outside. There are $42=\sum_{i=0}^3\binom6i$ such types, all realized if $n\ge12$. Every embedding of the pattern is represented by an injection on the chosen core vertices, and an anonymous marker on each other vertex, to be interpreted as distinct outside vertices. There are $13{,}327$ templates. In any invariant state, a type can be added if it occurs exactly once among the seven image-edge types of a template and every other type is present. Necessity follows because two missing edges of the same missing orbit cannot be added in a single step; sufficiency follows by realizing the template and permuting the outside vertices to add every edge of the newly enabled type. Iterating thus gives the exact closure on invariant states: the terminal invariant state admits no additional actual edge, and every orbit addition is realizable by legal edge additions. This yields $26{,}272$ antecedent masks. Starting with each of the seven possible masks of $H-e$, the closure has exactly nine types, the types of $K$, independently confirming the analytic obstruction for all $n\ge12$. The final checker message is \texttt{FULL EXACT ASYMPTOTIC COUNTEREXAMPLE PASS}.
+
+\section{Prior-art scope}
+Nikolai Terekhov, \emph{Asymptotically optimal lower bounds on weak saturation numbers for hypergraphs}, arXiv:2604.07104v2 (6 July 2026), Conjecture 9.5, asserts $\wsat(n,H)=(1+o(1))\rhosat(n,H)$ as $n\to\infty$ for every fixed $H$. The pattern here has fixed uniformity three and fixed sparseness one, and disproves this asserted asymptotic equality. In particular it also answers the separate Question 9.6 about exact equality in the negative. We do not claim the exact value of $\rhosat(n,H)$ for this pattern; its upper bound is sufficient for the contradiction. A targeted search on 23 December 2026 using the paper identifier, conjecture numbering and alternate weak-saturation/polymatroid terminology did not locate a matching public resolution. The prior-art assessment is provisional; no peer review is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{terekhov} N. Terekhov, Asymptotically optimal lower bounds on weak saturation numbers for hypergraphs, arXiv:2604.07104v2, 6 July 2026. \url{https://arxiv.org/abs/2604.07104}.
+\end{thebibliography}
+\end{document}

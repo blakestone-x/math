@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Excluding the first two open square-lattice disk covering windows by exact local obstructions}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The smallest spacing admitting a covering of the square lattice by closed unit disks with pairwise disjoint interiors was shown by Kittipassorn--Phetmak--Sriamorn to lie in $(\sqrt{2\sqrt3/52},2/\sqrt{34}]$. We close its first two remaining open windows, improving the unrestricted lower bound to $\sqrt{2\sqrt3/37}\approx0.305981$. The proof identifies all minimum enclosing disks of sufficiently high-count clusters, bounds the central disk's displacement, and forces more surrounding centers than are permitted by angular packing. The local obstruction consists of eight mutually incompatible points in one window and an exactly certified non-six-colorable graph on $28$ points in the other. No periodicity assumption is made. The last two windows below the known upper bound remain open.
+\end{abstract}
+Let $\mathcal S_d=d\mathbb Z^2$. A covering is a family of closed unit disks covering every point of $\mathcal S_d$, with pairwise disjoint interiors.
+\begin{theorem}
+No covering exists on either interval
+\[
+ \left(\sqrt{2\sqrt3/52},\,2/\sqrt{58}\right],\qquad
+ \left(\sqrt{2\sqrt3/44},\,2/(5\sqrt2)\right].
+\]
+Consequently the unrestricted smallest coverable spacing satisfies
+\[
+ \sqrt{2\sqrt3/37}<d_{\min}^{\mathcal S}\leq2/\sqrt{34}.
+\]
+\end{theorem}
+Kittipassorn--Phetmak--Sriamorn \cite[Theorem A, Table 1, Corollary D]{KPS} exclude the intervening density intervals including their right endpoints, and construct a covering at $2/\sqrt{34}$ in Theorem C. It remains here to exclude the two stated open windows, not merely to exclude selected periodic patterns.
+
+\section{Normalization and local tools}
+Normalize by $1/d$, so target points are $\mathbb Z^2$ and disk radius $R=1/d$. The two intervals correspond to
+\[
+ \begin{array}{lll}
+ \text{I:}&29/2\leq R^2<52/(2\sqrt3)<15.012,&k=51,\\
+ \text{II:}&25/2\leq R^2<44/(2\sqrt3)<12.702,&k=44.
+ \end{array}
+\]
+The planar equal-circle packing density bound used in \cite{KPS} gives center density limsup at most $1/(2\sqrt3 R^2)$. If every disk in a covering contained at most $k-1$ target points, counting target points in a growing disk and their covering centers within an additional radius $R$ gives $2\sqrt3 R^2\leq k-1$. In interval I we have $2\sqrt3 R^2\geq29\sqrt3>50$, and in interval II we have $2\sqrt3 R^2\geq25\sqrt3>43$. Hence a covering must have some disk covering at least $k$ points, called a high-count disk.
+
+\subsection*{Exact high-count circle census}
+For each interval take any $k$ of the target points in a high-count disk and their minimum enclosing disk. Its center is specified by a singleton, by a diameter pair, or by a noncollinear circumcenter triple of these points, since the center lies in the convex hull of boundary supports. After integer translation place that center in $[0,1)^2$. The radius is less than four, so every point of that minimum enclosing disk belongs to $[-5,6]^2\cap\mathbb Z^2$. The supplied Python certificate enumerates all such centers using exact rational coordinates and radii; for each triple the center is given by solving the two linear equations $2\langle c,q-p\rangle=|q|^2-|p|^2$ and its analogue with the third point. Singular triples are skipped. Membership uses integer squared distance after multiplying by the center denominator. Radius-squared upper bounds are the rational numbers $15.012$ and $12.702$, respectively.
+
+For interval I the certificate returns $952$ distinct center/radius records and exactly one record containing at least $51$ points: center $(1/2,1/2)$ with radius squared $29/2$, containing $52$ points. For interval II it returns $608$ records and exactly one containing at least $44$: center $(1/2,1/2)$ with radius squared $25/2$, containing $44$ points. The minimum enclosing disk reduction exhausts all possible high-count disks' chosen subsets, so this census is not based on sampling the actual disk center.
+
+Let $p=(1/2,1/2)$ be the identified reference point and $u$ the displacement of the actual high-count disk center from $p$ after the translation. In interval I the $52$-point cluster has exactly eight points on its boundary, of offsets $(\pm7,\pm3)/2$ and $(\pm3,\pm7)/2$. At least seven belong to the chosen $51$ points. The boundary vectors are in cyclic order on a circle, with every two consecutive angular gaps summing to $90^\circ$ (rotation by $90^\circ$ sends a vector to the one two positions ahead), so omitting at most one leaves no gap larger than $90^\circ$. Their convex hull contains the disk of radius $\sqrt{29}/2$ about the origin. Hence a retained boundary point has projection at least $\sqrt{29}/2$ in the direction opposite $u$. Its coverage implies $29/2+|u|^2+\sqrt{29}|u|\leq15.012$, so $|u|<.096$. In interval II all $44$ points of the cluster are chosen; in particular all four boundary offsets $(\pm5,\pm5)/2$. Their convex hull contains a disk of radius $5/2$, giving $25/2+|u|^2+5|u|\leq12.702$ and $|u|<.041$. The inequalities follow by exact rational bounds on the square roots.
+
+\subsection*{Pair incompatibility and angular separation}
+In the rest of the proof write outer target offsets relative to $p$ as integer pairs $P=(a,b)$ with odd coordinates, representing true positions $P/2$. Every neighboring disk center $w$ covering any selected outer point is separated by at least $2R$ from $p+u$. In interval I this gives $|w-p|\geq2R-|u|>7.51$, and in II it gives $|w-p|>7.03$. We use $S$ for the corresponding rational lower bound.
+
+If two selected outer offsets $P,Q$ are covered by the same disk, the mean of their squared distances from its center yields
+\[
+ |w-p|\leq \sqrt{A}+\sqrt{B},\quad
+ A=\frac{|P+Q|^2}{16},\quad B=M-\frac{|P-Q|^2}{16},
+ \tag{1}
+\]
+where $M$ denotes the corresponding upper bound $15.012$ or $12.702$ on $R^2$. If $B<0$ the two points cannot be covered together. If $B\geq0$, condition $\sqrt A+\sqrt B<S$ also shows incompatibility, and is checked exactly by $S^2-A-B>0$ and $(S^2-A-B)^2>4AB$. We form graphs with an edge for each such incompatibility. Assigning each selected target point one disk that covers it gives a proper coloring of that graph by the distinct assigned disks, because no adjacent pair may share a disk.
+
+We also use the standard polar separation inequality: if two centers have radial lengths $a,b$ from $p$ and smaller angular difference $\theta$, their squared separation is $a^2+b^2-2ab\cos\theta$. For fixed upper and lower radial bounds and fixed cosine lower bound, this expression is separately convex in the two radial lengths. Its maximum over the radial rectangle occurs at a corner and can be verified exactly.
+
+\section{Interval I: a non-six-colorable local obstruction}
+Take all $28$ outer target offsets $P$ with odd integer coordinates and
+\[
+ 15.012<|P|^2/4\leq49/2.
+\]
+The smallest such squared norm is $37/2$, so all these points lie outside the high-count disk (distance from $p$ at least $\sqrt{37/2}>R+.096$). The four points of squared norm $49/2$ are $(\pm7,\pm7)/2$ in true coordinates. Every other selected point has squared norm at most $45/2$. Choose one covering disk per point. Classify distinct chosen centers as \emph{near} if assigned any selected point of squared norm at most $45/2$, and \emph{far} otherwise. There are at most four far centers because there are only four far points and one center is assigned per point. For near and far centers, respectively, (coverage and $\sqrt{15.012}<3.875$) gives
+\[
+ |w-p|<3.875+\sqrt{45/2}<8.619,\qquad
+ |w-p|<3.875+\sqrt{49/2}<8.825.
+\]
+Both kinds have radial length greater than $7.51$.
+
+Any two chosen centers must have an angular gap of at least $51^\circ$ when both are far, $51.7^\circ$ for a mixed pair, and $52.4^\circ$ when both are near. Indeed the respective conservative cosine lower bounds at these angles are $.629$, $.6197$, $.6101$ (the checker verifies them by the alternating Taylor lower bound through degree ten, using $\pi<355/113$). Using these lower bounds and the radial rectangles just specified, the corner maximum of squared separation is respectively less than $57.788$, $57.896$, $57.930$, all strictly less than $58\leq4R^2$. Thus a smaller angular gap is impossible.
+
+Suppose there are at least seven chosen centers and take any seven. At most four are far, so at least three are near. Order the seven around $p$ cyclically. Each successive angular gap is strictly larger than or equal to $51^\circ$ plus $.7^\circ$ for every near endpoint of that pair. (If a gap is larger than $180^\circ$ this lower bound is automatic.) Summing gives at least $7\cdot51^\circ+2\cdot3\cdot.7^\circ=361.2^\circ$, impossible. Hence at most six distinct disks were assigned.
+
+But the exact pair-incompatibility graph on the $28$ points has $286$ edges and is not six-colorable. The supplied certificate exhausts proper colorings up to permutation of colors: choose an uncolored vertex deterministically by the number of distinct colors among colored neighbors and then by degree; try each existing allowable color or a single new color, never using more than six. On each branch discard a color immediately if a colored neighbor already uses it. Trying only the first available new color loses no coloring by symmetry, and every successful branch would give a proper coloring. The search terminates after $17$ nodes with no feasible coloring. This contradicts the at-most-six-center assignment.
+
+Thus a high-count disk cannot occur in a covering in interval I, contradicting the necessary count derived from density.
+
+\section{Interval II: eight mutually incompatible targets}
+Take the eight offsets $P=(\pm7,\pm3),(\pm3,\pm7)$, each of true squared norm $29/2$ and outside the high-count disk because $\sqrt{29/2}>R+.041$. Each distinct assigned center has radial distance greater than $7.03$ and less than $\sqrt{12.702}+\sqrt{29/2}<7.38$ from $p$. At most six such centers can exist: seven would have a pair of radial directions separated by at most $2\pi/7$, whose cosine exceeds $3/5$ (alternating Taylor lower bound at $.9$ suffices). The corner maximum of $a^2+b^2-(6/5)ab$ on $[7.03,7.38]^2$ is strictly less than $50\leq4R^2$, contradiction to separation. (Equivalently, the maximum is $.8(7.38)^2<50$.) But every distinct pair of the eight offsets is incompatible under (1), as verified by exact arithmetic in the script. They require eight different assigned disks. This contradiction excludes a high-count disk in interval II as well.
+
+\section{Conclusion and reproduction}
+We have ruled out both asserted windows for arbitrary coverings. The published density intervals of \cite[Theorem A, Table 1]{KPS} now exclude every spacing at most $\sqrt{2\sqrt3/37}$, and the set of coverable spacings is closed by their Proposition 3.1. Their construction at $2/\sqrt{34}$ proves the upper bound. The windows $(\sqrt{2\sqrt3/37},1/\sqrt{10}]$ and $(\sqrt{2\sqrt3/32},2/\sqrt{34})$ remain unresolved in this work.
+
+Run \texttt{python3 kps-square-first-two-window-certificate-0216.py}. It reproduces the two circle censuses, the exact incompatibility graphs, the exhaustive colorability failure, and the rational angular inequalities. The method is inspired by the exact local obstruction used in our companion honeycomb minimum proof; the published density bounds, endpoint exclusions and upper construction are due to Kittipassorn, Phetmak and Sriamorn. Targeted primary-source search on December 23, 2026 found the two windows explicitly unresolved and no matching local proof. Priority remains provisional pending external review.
+
+\begin{thebibliography}{9}
+\bibitem{KPS} T. Kittipassorn, N. Phetmak and K. Sriamorn, \emph{Covering the square lattice and the honeycomb with non-overlapping unit disks}, arXiv:\href{https://arxiv.org/abs/2611.16894}{2611.16894v1}.
+\end{thebibliography}
+\end{document}
