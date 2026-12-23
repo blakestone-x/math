@@ -502,3 +502,8 @@ Additional audited results will be added in subsequent batches.
 - [Complete canonical even-palette rigidity in Lean 4](../../Graph-Coloring/Dual-DP-Even-Palette-Lean-Canonical-Rigidity-0106/README.md) — all maximizing finite covers classified by actual per-vertex relabeling to the explicit antipodal cover.
 
 - [Sharp degree throughout the separated pre-gap simplex support spectrum](../../Algebraic-Statistics/Simplex-Monomial-Sharp-Degree-Pregap-Spectrum-0110/README.md) — exact formula at every admissible support size below the last monomial gap in every dimension, with maximizing support classification; unrestricted post-gap range remains.
+
+## New audited release (December 22 Chicago / December 23 UTC)
+
+- [KMMT eventual clique-conducive conjecture disproof for every fixed clique size p≥3](../../Graph-Coloring/DP-Color-Clique-Conducive-Eventual-Conjecture-0119/README.md): also Questions 1.1–1.2, every sufficiently large palette. Internal cold audit passed.
+- [Sharp simplex-monomial degree in the entire subquadratic range](../../Algebraic-Statistics/Simplex-Monomial-Sharp-Degree-Subquadratic-Regime-0117/README.md): exact eventual formula and maximizers for support counts o(r²); not the full quadratic-range problem. Internal cold audit passed.
