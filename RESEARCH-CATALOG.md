@@ -18,6 +18,14 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Partition graph maximizers: stabilization and exact critical edge jumps](Combinatorics/Lyudogovskiy-Conjecture6-1-Partition-Graph-Stabilization-Edge-Jumps-1542/README.md)
+
+All four Conjecture 6.1 statements follow from exact interprofile edge enumeration and fixed-profile geometry; He’s prior fixed-fibre theorem is explicitly credited. Novelty limited to cross-profile classification and the full varying-offset conclusion. Internally independently audited; priority provisional.
+
+## [Triangle-free exact-distance square roots: NP-completeness](Graph-Theory/Bai-Cortes-Naserasr-Quiroz-Triangle-Free-Exact-Distance-Square-Roots-NPComplete-1542/README.md)
+
+Answers the 2024 open triangle-free root recognition question by a parity rigidity lemma extending the credited bipartite reduction; NP-complete even with two components, one a nontrivial clique, and every such triangle-free root bipartite and diameter ≤4. Internally independently audited; priority provisional.
+
 ## [Obnoxious facility location: exact all-k efficiency and lexicographic min-cut](Optimization/Li-Plaxton-Sinha-Mechanism2-All-Facilities-Efficiency-MinCut-1534/README.md)
 
 Answers the 2023 all-facilities efficiency conjecture on a path by common-threshold rounding; exact original lexicographic mechanism in one min-cut. Prior weak group strategyproofness and classical closure credited; no egalitarian or stronger strategy claim. Internally independently audited; priority provisional.

@@ -1,0 +1,10 @@
+// Exact checks for every labelled triangle-free graph on 1..6 vertices.
+// All arithmetic is integer. No dependencies.
+function components(A){let n=A.length,ls=[],seen=Array(n).fill(false);for(let s=0;s<n;s++)if(!seen[s]){let q=[s];seen[s]=true;for(let i=0;i<q.length;i++)for(let v=0;v<n;v++)if(A[q[i]][v]&&!seen[v]){seen[v]=true;q.push(v)}ls.push(q)}return ls}
+let total=0,tf=0,rigid=0,diam=0,byN=[];
+for(let n=1;n<=6;n++){let pairs=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)pairs.push([i,j]);let count=0,r=0;for(let mask=0;mask<2**pairs.length;mask++){total++;let A=Array.from({length:n},()=>Array(n).fill(0));pairs.forEach(([i,j],l)=>{if(mask&(1<<l))A[i][j]=A[j][i]=1});let tr=false;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++)if(A[i][j]&&A[j][k]&&A[k][i])tr=true;if(tr)continue;tf++;count++;
+let F=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>Number(i!==j&&!A[i][j]&&A[i].some((b,k)=>b&&A[k][j]))));let fc=components(F),hc=components(A);let fpart=Array(n);fc.forEach((Q,j)=>Q.forEach(v=>fpart[v]=j));
+for(let s=0;s<n;s++){let reached=Array(2*n).fill(false),q=[2*s];reached[2*s]=true;for(let i=0;i<q.length;i++){let v=q[i]>>1,p=q[i]&1;for(let w=0;w<n;w++)if(A[v][w]&&!reached[2*w+1-p]){reached[2*w+1-p]=true;q.push(2*w+1-p)}}for(let v=0;v<n;v++)if(reached[2*v]!=(fpart[v]===fpart[s]))throw Error("parity");}
+if(fc.length===2&&fc.some(Q=>Q.length>=2&&Q.every(u=>Q.every(v=>u===v||F[u][v])))){rigid++;r++;if(hc.length!==1)throw Error("connectivity");for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(A[i][j]&&fpart[i]===fpart[j])throw Error("not bipartite");
+if(fc.some((Q,i)=>Q.length>=2&&Q.every(u=>Q.every(v=>u===v||F[u][v]))&&fc[1-i].some(u=>fc[1-i].every(v=>u===v||F[u][v])))){diam++;for(let s=0;s<n;s++){let d=Array(n).fill(-1),q=[s];d[s]=0;for(let i=0;i<q.length;i++)for(let v=0;v<n;v++)if(A[q[i]][v]&&d[v]<0){d[v]=d[q[i]]+1;q.push(v)}if(d.some(x=>x<0||x>4))throw Error("diameter");}}}
+}byN.push([n,count,r]);}console.log(JSON.stringify({total,tf,rigid,diam,byN}));

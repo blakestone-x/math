@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ed}{^{[\#2]}}
+\title{Recognizing triangle-free exact-distance square roots is NP-complete}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bai, Cort\'es, Naserasr and Quiroz (2024) proved NP-completeness of recognizing bipartite exact-distance square roots, and left the same question for triangle-free roots open. We answer it affirmatively. The key is that a triangle-free exact-distance square detects even-walk connectivity. In particular, if an input graph consists of two connected components, one of which is a clique of order at least two, then every triangle-free exact-distance square root is connected and bipartite. The original clique-edge-cover reduction therefore also proves hardness for triangle-free roots. Hardness holds on this restricted input class, even when the other component has a universal vertex and the sought root is required to have diameter at most four.
+\end{abstract}
+
+\section{Source problem and statement}
+All graphs here are finite, simple and undirected. Following Bai et al.\ \cite{BCNQ}, for a graph \(H\), let \(H\ed\) be its exact-distance square: the graph on the same vertex set whose edges are precisely the unordered pairs at distance exactly two in \(H\). Vertices in different connected components have infinite distance. An exact-distance square root of a graph \(F\) is a graph \(H\) on \(V(F)\) with \(H\ed=F\). This differs from the usual square, which also includes pairs at distance one.
+
+In \cite{BCNQ}, Theorem 1.2 proves that deciding whether \(F\) has a bipartite exact-distance square root is NP-complete. Immediately after that theorem in the introduction, the authors leave open whether the analogous problem for triangle-free roots is NP-complete. Their Theorem 3.3 gives a structural characterization but not the complexity classification. Our result answers the stated question and directly builds on their reduction.
+
+\begin{theorem}\label{thm}
+Deciding whether a graph has a triangle-free exact-distance square root is NP-complete. The problem remains NP-complete for input graphs with exactly two connected components, one a complete graph of order at least two and the other having a universal vertex. On this restricted input class every triangle-free exact-distance square root is connected, bipartite, and has diameter at most four. Thus hardness also holds when these root requirements are imposed.
+\end{theorem}
+
+\section{Parity and connectivity}
+
+\begin{lemma}\label{lem:parity}
+Let \(H\) be triangle-free. For vertices \(u,v\in V(H)\), they belong to the same connected component of \(H\ed\) if and only if there is an even-length walk in \(H\) from \(u\) to \(v\), allowing the length-zero walk.
+Consequently, if \(H\) is connected and nonbipartite, \(H\ed\) is connected. If \(H\) is connected and bipartite with at least one edge, \(H\ed\) has exactly two connected components, namely the two bipartition classes.
+\end{lemma}
+\begin{proof}
+Every edge of \(H\ed\) corresponds to a length-two path in \(H\), so concatenating these paths gives an even walk for any pair connected in \(H\ed\).
+
+Conversely, let \(u=x_0,x_1,\ldots,x_{2s}=v\) be an even walk in \(H\). Consider the sequence \(x_0,x_2,\ldots,x_{2s}\). Each consecutive pair either is the same vertex, or consists of distinct vertices with a common neighbor. In the second case the vertices cannot be adjacent because \(H\) is triangle-free, so their distance is exactly two and they are adjacent in \(H\ed\). After deleting repetitions of consecutive equal vertices this sequence gives a walk in \(H\ed\), proving the converse.
+
+A connected bipartite graph has an even walk exactly between vertices in the same bipartition class, and both classes are nonempty when an edge exists. A connected nonbipartite graph contains an odd cycle. For any \(u,v\), if a walk from \(u\) to \(v\) has odd length, precede it by an odd closed walk based at \(u\), obtained by walking from \(u\) to that odd cycle, traversing it and retracing the connecting walk. The resulting walk has even length. Thus all pairs in a connected nonbipartite graph admit even walks. The first assertion of the lemma now gives the conclusions.
+\end{proof}
+
+\begin{lemma}\label{lem:rig}
+Suppose \(F\) has exactly two connected components and one of them is a complete graph on a set \(Q\) with \(|Q|\ge2\). Every triangle-free exact-distance square root \(H\) of \(F\) is connected and bipartite; its two bipartition classes are exactly the two component vertex sets of \(F\).
+\end{lemma}
+\begin{proof}
+Every component of \(F=H\ed\) lies within a component of \(H\), because its edges correspond to paths in \(H\). In particular, all of \(Q\) belongs to one component of \(H\). No pair of distinct vertices of \(Q\) can be adjacent in \(H\): each such pair is adjacent in \(F\), so has distance exactly two in \(H\). Hence the component of \(H\) containing \(Q\) cannot have vertex set exactly \(Q\), since an edgeless graph on at least two vertices is not connected. It contains some vertex of the other component of \(F\), and thus all vertices of that component by the first observation. This accounts for all vertices, so \(H\) is connected.
+
+If \(H\) were nonbipartite, Lemma~\ref{lem:parity} would make \(F=H\ed\) connected, a contradiction. Thus \(H\) is bipartite and has an edge. The same lemma identifies its bipartition classes with the two components of \(F\).
+\end{proof}
+
+\section{The reduction}
+
+The Edge Clique Cover problem asks whether the edges of a graph \(G\) can be covered by at most \(k\) complete subgraphs of \(G\), and is NP-complete \cite{KSW,Orlin}. We may assume \(G\) connected with an edge and \(k\ge2\) bounded by a polynomial in the input size. Here are details to avoid relying on an implicit connectivity restriction. Delete isolated vertices, which do not affect an edge cover. Cases with no edges, \(k=0\), or \(k\ge |E(G)|\) can be decided directly and mapped to fixed instances of the restricted problem (for example \(K_3\) with bound \(2\) for yes, and a four-vertex path with bound \(2\) for no). In the other cases \(1\le k<|E(G)|\). If there are \(c\ge1\) nontrivial connected components, choose a representative vertex in each and add a new hub adjacent just to these representatives. Each of the \(c\) new edges is a bridge and lies in no triangle, so each needs its own clique and no such clique can cover any original edge. Thus the new connected graph \(G'\) has edge clique cover number exactly that of \(G\) plus \(c\). Set \(k'=k+c\ge2\), which is polynomially bounded. This is a polynomial many-one reduction to the connected restriction, including the originally connected case. The fixed yes/no instances above also meet the restriction.
+
+Given such a connected \((G,k)\), form the input \(F\) exactly as in the proof of \cite[Theorem 1.2]{BCNQ}: add to \(G\) a new universal vertex \(u\), and take the disjoint union of this augmented graph with the clique \(Q=\{c_1,\ldots,c_k\}\). This is a polynomial-size graph with two components, the augmented component having a universal vertex and the clique having order at least two.
+
+Suppose first that \(G\) has an edge clique cover \(C_1,\ldots,C_\ell\) with \(\ell\le k\). Pad the list to length \(k\) by repeating a clique if necessary; since \(G\) has an edge, \(\ell\ge1\). Define a bipartite graph \(H\) with classes \(V(G)\cup\{u\}\) and \(Q\), and with edges \(uc_i\) for every \(i\) and \(vc_i\) for every \(v\in C_i\). As every vertex of \(G\) is incident to some edge, it belongs to some clique \(C_i\), so \(H\) is connected. It is triangle-free because it is bipartite. Two distinct vertices of \(G\) have a common neighbor in \(H\) precisely when they belong to a common cover clique, precisely when they are adjacent in \(G\). Every vertex of \(G\) has a common neighbor with \(u\). All vertices of \(Q\) share neighbor \(u\). Finally no pair on opposite sides can have distance two, since every walk between opposite sides has odd length. These observations show \(H\ed=F\).
+
+Conversely, suppose that \(F\) has a triangle-free exact-distance square root \(H\). Lemma~\ref{lem:rig} makes \(H\) connected and bipartite, with sides exactly \(V(G)\cup\{u\}\) and \(Q\). For each \(c_i\), let \(C_i=N_H(c_i)\cap V(G)\). Distinct vertices of \(C_i\) have distance two in \(H\) (they are in the same bipartition class and have a common neighbor), hence are adjacent in \(F\), and therefore adjacent in \(G\). Thus every \(C_i\) is a clique in \(G\), allowing an empty or singleton set to be discarded for edge covering. For each edge \(vw\) of \(G\), the equality \(H\ed=F\) gives a common neighbor of \(v,w\) in \(H\). It belongs to \(Q\), hence this edge lies in some \(C_i\). The cliques \(C_i\) thus cover all edges of \(G\) using at most \(k\) cliques.
+
+We have proved the exact reduction equivalence to existence of a triangle-free root. Membership in NP follows from guessing \(H\), testing triangles, and checking distance-two adjacency for all vertex pairs, all polynomial-time operations. This proves NP-completeness on the stated restricted class.
+
+To check the diameter assertion, let \(F\) be any input on this restricted class and \(A=V(F)\setminus Q\), with universal vertex \(u\) in \(F[A]\). For any triangle-free root \(H\), Lemma~\ref{lem:rig} gives connected bipartite sides \(A,Q\). All vertices of \(A\setminus\{u\}\) are at distance two from \(u\) in \(H\), and thus every pair within \(A\) is at distance at most four. All distinct vertices within \(Q\) are at distance two. Each vertex of \(A\) has some neighbor in \(Q\), by connectedness, so its distance to every vertex of \(Q\) is at most three. Hence \(\operatorname{diam}(H)\le4\). If an arbitrary instance is additionally required to have such a root, the certificate can check these conditions in polynomial time, and the same reduction proves NP-hardness. This completes Theorem~\ref{thm}.
+
+\section{Scope}
+The Edge Clique Cover reduction to bipartite exact-distance roots is due to Bai et al.\ \cite{BCNQ}; what closes their triangle-free question is the even-walk argument and the resulting structural rigidity on the hard input class. The connected-input preparation for Edge Clique Cover is included explicitly above. We do not claim the source's bipartite hardness result as new, nor NP-completeness of the unrestricted exact-distance root problem (the source proves it in P). No other girth, planarity or exact-distance power claims are made.
+
+A targeted primary-literature and public research-archive check on December 23, 2026, including direct World Research State corpus queries for the source identifier, authors, and triangle-free exact-distance square-root terminology, found no matching prior resolution. This search is necessarily incomplete and priority remains provisional. Independent mathematical audits are not external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BCNQ}
+Y.~Bai, P.~P.~Cort\'es, R.~Naserasr, and D.~A.~Quiroz,
+Characterizing and recognizing exact-distance squares of graphs,
+\emph{Discrete Mathematics} \textbf{347} (2024), 113493.
+\href{https://doi.org/10.1016/j.disc.2023.113493}{doi:10.1016/j.disc.2023.113493}.
+Full version \href{https://arxiv.org/abs/2211.02699}{arXiv:2211.02699},
+especially the introduction after Theorem~1.2 and Section~3.
+\bibitem{KSW}
+L.~T.~Kou, L.~J.~Stockmeyer, and C.~K.~Wong,
+Covering edges by cliques with regard to keyword conflicts and intersection graphs,
+\emph{Communications of the ACM} \textbf{21} (1978), 135--139.
+\bibitem{Orlin}
+J.~Orlin,
+Contentment in graph theory: Covering graphs with cliques,
+\emph{Proceedings of the Koninklijke Nederlandse Akademie van Wetenschappen, Series A}
+\textbf{80} (1977), 406--424.
+\end{thebibliography}
+\end{document}
