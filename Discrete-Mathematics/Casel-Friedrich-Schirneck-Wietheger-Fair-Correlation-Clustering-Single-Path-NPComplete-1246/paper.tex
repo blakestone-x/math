@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Fair Correlation Clustering is NP-complete on a single path with two colors}
+\author{Blake Stone}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Casel, Friedrich, Schirneck and Wietheger (FORC 2023) proved NP-hardness of exact Fair Correlation Clustering on forests of paths with two colors in input ratio $1:c$ and left the case of a single connected path open. We prove NP-completeness in precisely this two-color setting by a polynomial reduction from strongly NP-complete 3-Partition. Each input number is represented by a long monochromatic run bracketed by distinct minority-color vertices. Attaining the minimum possible cut count forces exactly one intermediate segment per run. These segments may be assigned to distant clusters, so instead of assuming local assignments, we account for them with an acyclic directed forest of transfers and recover a 3-partition by conservation of segment lengths. The result concerns unweighted complete correlation clustering whose positive-edge graph is an ordinary path, exact proportional fairness, and an input-dependent color ratio.
+\end{abstract}
+\section{Problem and source}
+Let $P$ be a finite simple path with each vertex colored red or blue. Its edges are positive pairs and every other unordered pair of distinct vertices is negative. A clustering is a partition into nonempty sets, not necessarily connected. Its cost is the number of positive pairs in different clusters plus the number of negative pairs within clusters. Suppose there are $r$ red and $cr$ blue vertices, with $c$ a positive integer. A cluster is fair if its red-to-blue ratio is exactly $1:c$; a clustering is fair if every cluster is fair. The decision problem asks whether there is a fair clustering of cost at most an input integer $D$.
+
+Casel, Friedrich, Schirneck and Wietheger \cite{CFSW} establish hardness on forests of paths but explicitly leave the single-path case with two colors in ratio $1:c$ open (Section~2.4, p.~9:8, and Table~3, p.~9:9). Their single-path hardness theorem with many colors is a different restriction. Their work also supplies algorithms for fixed ratios and constant cluster counts. The subsequent graph-parameter study \cite{BGGHW} addresses structural parameterizations and bounded fairlet size, not unrestricted input ratio on a path.
+
+\begin{theorem}
+Exact Fair Correlation Clustering is NP-complete on a single path with two colors in an input-dependent ratio $1:c$. Consequently finding a minimum-cost exactly fair clustering of such a path is NP-hard.
+\end{theorem}
+
+\section{Reduction to fairlets}
+For a clustering $\mathcal P$, let $\chi(\mathcal P)$ be the number of path edges cut between clusters. On an $N$-vertex path,
+\begin{equation}\label{cost}
+ {\rm cost}(\mathcal P)=\sum_{C\in\mathcal P}\binom{|C|}{2}-(N-1)+2\chi(\mathcal P).
+\end{equation}
+Indeed the internal positive pairs number $N-1-\chi$; subtracting them from all internal pairs counts the negative pairs within clusters, then adding $\chi$ gives the formula. This is the path case of the identity used in \cite[Lemma~3]{CFSW}.
+
+\begin{lemma}\label{fairlet}
+If $c\ge3$, then every minimum-cost fair clustering of a path of global ratio $1:c$ has one red and $c$ blue vertices in each cluster.
+\end{lemma}
+\begin{proof}
+This is the relevant form of \cite[Lemma~4]{CFSW}; we give a direct proof. Put $d=c+1\ge4$. A fair cluster contains $q$ red and $cq$ blue vertices for some integer $q\ge1$. If $q\ge2$, split it arbitrarily into $q$ fair clusters of size $d$ (one red each). The all-internal-pairs term decreases by $\binom{qd}{2}-q\binom d2=\binom q2d^2$. At most $qd-1$ previously uncut edges become cut because the original cluster induces a forest. Thus the cost change is at most
+\[
+             -\binom q2d^2+2(qd-1)<0.
+\]
+For $q=2$, use $d^2-4d+2>0$ for $d\ge4$; for $q\ge3$, use $\binom q2\ge q$ and $d^2>2d$. This contradicts optimality.
+\end{proof}
+We call each cluster of minimum fair size a fairlet. For a fairlet partition the sizes are fixed, so minimizing cost is equivalent to minimizing $\chi$. Equation \eqref{cost} becomes
+\begin{equation}\label{fixed}
+             {\rm cost}(\mathcal P)=(c-2)N/2+1+2\chi(\mathcal P).
+\end{equation}
+
+\section{Single-path construction}
+Reduce from strongly NP-complete 3-Partition \cite{GJ}. The input consists of $t=3m$ positive integers $a_1,\ldots,a_t$ and a positive integer $B$ satisfying
+\[
+       \sum_i a_i=mB,\qquad B/4<a_i<B/2\quad(1\le i\le t).
+\]
+The question is whether the indices can be partitioned into $m$ triples each summing to $B$. Take $m\ge1$, $B\ge3$, scaling all numbers by a constant if necessary. Use the unary-encoded strongly NP-complete restriction, so polynomial size in $mB$ is polynomial input size.
+
+Introduce $m$ consecutive red bin vertices $z_1,\ldots,z_m$. For each $i$ introduce distinct red endpoints $u_i,v_i$ bracketing a run $R_i$ of $2B+a_i$ consecutive blue vertices. Concatenate them into a single path in the order
+\[
+        z_1\cdots z_m\,u_1 R_1 v_1\,u_2 R_2 v_2\cdots u_t R_t v_t .
+\]
+Every named vertex is distinct and red; $R_i$ denotes the entire ordered blue run. Consecutive displayed red vertices are adjacent in the path, including $z_m u_1$ and $v_i u_{i+1}$ for $i<t$. No other positive pairs than path edges occur.
+
+There are $m+2t=7m$ red vertices and $\sum_i(2B+a_i)=7mB$ blue vertices, hence ratio $1:B$ and total $N=7m(B+1)$. Set $c=B$ and define
+\begin{equation}\label{threshold}
+       \chi_*=m+t-1+2t=10m-1,\qquad
+       D=(B-2)N/2+1+2\chi_*.
+\end{equation}
+This is integral since $(B-2)(B+1)$ is even. The graph, color word, and threshold are explicitly of polynomial size in the unary instance.
+
+\section{Cut lower bound and forward implication}
+In a fairlet clustering, label each vertex by the unique red vertex in its cluster. Distinct red vertices have distinct labels; each label occurs on exactly $B$ blue vertices. A path edge is cut exactly when its endpoint labels differ.
+
+The $m-1$ red--red bin edges, the edge $z_m u_1$, and the $t-1$ links between blocks must all be cut. These contribute $m+t-1$ cuts. Decompose each blue run into maximal nonempty contiguous constant-label segments. Each segment has length at most $B$ because its label occurs on exactly $B$ blue vertices in the entire path. Since $|R_i|=2B+a_i>2B$, there are at least three segments and at least two internal cuts before accounting for its two red--blue boundary edges. Thus $\chi\ge\chi_*$.
+
+Equality holds precisely when every run has exactly three nonempty segments and both red--blue boundary edges of every block are uncut. Then the left and right segments have labels $u_i,v_i$, and the middle has a different label from either, since adjacent maximal segments have distinct labels. This argument makes no connectivity assumption on clusters.
+
+If a 3-partition exists, assign the first $B$ blue vertices of $R_i$ to endpoint $u_i$, the last $B$ to endpoint $v_i$, and the middle $a_i$ to bin $z_j$ corresponding to the triple containing $i$. Each bin receives exactly $B$ vertices and each endpoint exactly $B$. This is a fairlet clustering with precisely $\chi_*$ cuts, hence cost $D$ by \eqref{fixed}.
+
+\section{Reverse implication: transfers cannot cycle}
+Suppose a fair clustering of cost at most $D$ exists. Refine it by splitting any larger fair clusters as in Lemma~\ref{fairlet}, which decreases cost, to obtain a fairlet clustering of cost at most $D$. Equation \eqref{fixed} and the cut lower bound force exactly $\chi_*$ cuts. Therefore every run has the three-segment structure above.
+
+For run $i$ let its left, right, and middle segment lengths be $\ell_i,r_i,b_i$. All are positive and at most $B$. Put $\delta_i^-=B-\ell_i$, $\delta_i^+=B-r_i$ and $\delta_i=\delta_i^-+\delta_i^+$. Their lengths sum to $2B+a_i$, so
+\[
+                     b_i=a_i+\delta_i.
+\]
+The entire middle segment of $R_i$ has one label, either a bin vertex or an endpoint $u_h,v_h$ of some block $h$. In contrast to the forward clustering, nonlocal assignments to other endpoints cannot simply be excluded. We account for them exactly.
+
+Form a directed graph on the $t$ item indices and $m$ bin vertices. Every item $i$ has one outgoing edge, to bin $z_j$ if its middle segment is assigned to that bin, or to item $h$ if it is assigned to $u_h$ or $v_h$. Bins have no outgoing edges. No boundary segment has the wrong endpoint label, and all endpoint vertices are distinct. Therefore the deficits of the two endpoint labels of block $h$ are filled exactly by the middle segments assigned to those labels. We obtain the conservation identity
+\begin{equation}\label{transfer}
+               b_h=a_h+\sum_{i:\,i\to h}b_i.
+\end{equation}
+Every edge $i\to h$ thus satisfies $b_h\ge a_h+b_i>b_i$, since $a_h>0$. This excludes directed cycles, including self-loops. In a finite directed graph with one outgoing edge per item and none at bins, every item must now reach a unique bin by its outgoing path.
+
+For an item $h$, its predecessor set consists of all items whose paths reach $h$, including $h$ itself. The predecessor sets of distinct immediate predecessors are disjoint because outgoing paths are unique. Induction in an acyclic order using \eqref{transfer} shows that $b_h$ equals the sum of the original $a_i$ over its predecessor set. A bin vertex has exactly $B$ blue vertices, all belonging to middle segments of its immediate predecessors, since no boundary has a bin label. Hence every bin satisfies
+\[
+        B=\sum_{i:\,i\to z_j} b_i
+          =\sum_{i:\,\text{outgoing path of }i\text{ ends at }z_j}a_i.
+\]
+The index sets on the right partition all original items. As $B/4<a_i<B/2$, fewer than three items cannot sum to $B$ and four or more exceed $B$. Thus the sets are triples, giving a 3-partition.
+
+The reverse implication is constructive: given a feasible clustering at the cost bound, split larger fair clusters, read segment labels, follow the outgoing paths, and output the bin groups. Each step is polynomial, including recovery from arbitrary disconnected fairlets. No restriction that a cluster be contiguous was imposed.
+
+\section{Complexity and scope}
+The path has $7m(B+1)$ vertices, polynomial in the unary strong-hardness input. Membership in NP follows by checking a proposed partition, fairness and the cost on all unordered pairs in polynomial time. The two implications prove NP-completeness. The numeric threshold is polynomial in path size; no binary-weighted or succinct graph encoding is required.
+
+The result complements \cite{CFSW}: its disconnected-path-forest construction already embeds items as monochromatic path components, but connecting them changes the optimum. The long runs and directed conservation identity address precisely this obstruction. The ratio varies with the input, so there is no claim about hardness for fixed ratios, relaxed fairness, weighted objectives or clustering constrained to connected sets.
+
+Targeted primary-literature, indexed archive and live reduction-question searches through 23 December 2026 did not locate a prior resolution of the exact two-color single-path decision problem. The live Reduction Research question Q071 still asks for a polynomial-time flow reduction \cite{RR}; our decision result gives NP-hardness rather than a tractability construction. Full archive coverage is unavailable and research priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{CFSW}
+K. Casel, T. Friedrich, M. Schirneck and S. Wietheger,
+Fair correlation clustering in forests,
+\emph{Proceedings of the 4th Symposium on Foundations of Responsible Computing (FORC 2023)}, LIPIcs 256, 9:1--9:12.
+\href{https://doi.org/10.4230/LIPIcs.FORC.2023.9}{DOI 10.4230/LIPIcs.FORC.2023.9};
+\href{https://arxiv.org/abs/2302.11295}{arXiv:2302.11295}.
+\bibitem{BGGHW}
+J. Blaha, R. Ganian, K. Gillig, J. S. H{\o}jlev and S. Wietheger,
+Fair correlation clustering meets graph parameters,
+\href{https://arxiv.org/abs/2602.15683}{arXiv:2602.15683}, 2026.
+\bibitem{GJ}
+M. R. Garey and D. S. Johnson,
+\emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}, W. H. Freeman, 1979, problem SP15 (3-Partition).
+\bibitem{RR}
+Reduction Research, question Q071,
+\href{https://codingthrust.github.io/problem-reductions/open-questions/fair-correlation-clustering-path-variable-ratio.html}{Exact Fair Correlation Clustering on a Path with Ratio $1:c$ to Integral Minimum-Cost Flow},
+status inspected 23 December 2026.
+\end{thebibliography}
+\end{document}

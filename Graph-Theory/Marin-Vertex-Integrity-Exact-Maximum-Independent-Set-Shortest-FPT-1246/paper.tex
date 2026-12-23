@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact shortest maximum independent-set reconfiguration\\is FPT at vertex integrity}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For graphs of vertex integrity $p$, we give an $f(p)n^{O(1)}$ algorithm computing the exact shortest token-jumping or token-sliding distance between two maximum independent sets, returning infinity if unreachable. The central ingredient is synchronization of identical components: a move maintaining a maximum independent set cannot exchange a token between the separator and a component of a type occurring twice or more. An optimal path can therefore synchronize all copies of each repeated type without increasing length. We also give an exact XP algorithm for arbitrary equal-size independent sets by an endpoint-preserving orbit quotient. This establishes XP membership for the vertex-integrity question in Marin's Appendix B, and FPT for its maximum-set subclass. The unrestricted FPT question remains open.
+\end{abstract}
+\section{Definitions and results}
+Let $G$ be a finite simple graph with $n$ vertices and independence number $\alpha(G)$. A token jump replaces a vertex of an independent set by an unoccupied vertex, preserving independence. A token slide additionally requires the exchanged vertices to be adjacent. Distance is the least number of moves between two given equal-cardinality independent sets $S,T$, or infinity if no sequence exists. Recall
+\[
+ {\rm vi}(G)=\min_{X\subseteq V(G)}
+ \bigl(|X|+\max_{C\text{ component of }G-X}|C|\bigr),
+\]
+where the maximum over no components is zero.
+
+Marin \cite[Appendix B, printed p.~51]{Marin} asks about the parameterized complexity of the unary shortest token-jumping decision problem at vertex integrity and treewidth. The latter question already follows negatively from the polynomial accepting sequences in the earlier treewidth-four construction of Abbas et al.\ \cite[Theorem 1 and Lemmas 18--19]{Abbas}; a bounded-bandwidth strengthening is given separately in \cite{BW}. Here we study vertex integrity.
+\begin{theorem}\label{max}
+Given a graph $G$ and two maximum independent sets $S,T$, the exact shortest reconfiguration distance under either token rule can be computed in $f(p)n^{O(1)}$ time, where $p={\rm vi}(G)$ and $f$ is computable. A shortest sequence, when finite, can be produced within that bound. No distance bound is needed as input.
+\end{theorem}
+In particular the unary shortest decision problem with maximum independent-set endpoints is FPT at vertex integrity. This holds also for a binary-encoded distance bound.
+\begin{theorem}\label{xp}
+For arbitrary equal-size independent sets $S,T$, the exact reconfiguration distance under either rule can be computed in $n^{f(p)}$ time. Hence the unrestricted unary shortest token-jumping problem lies in XP at vertex integrity.
+\end{theorem}
+The second theorem does not give FPT for arbitrary endpoints. We prove it first.
+
+\section{Bounded components and the orbit quotient}
+A suitable set $X$ can be found in FPT time. For a trial $p$ and each $s\in\{0,\ldots,p\}$, seek a deletion set of size at most $s$ leaving all components of size at most $p-s$. If the currently undeleted graph has a component larger than $p-s$, choose a connected vertex subset of size $p-s+1$ by a prefix of a tree traversal. Any feasible deletion set extending the deletions made so far must contain one of these vertices; otherwise that connected set survives in a component too large. Branch on deleting each of them, to depth at most $s$. This succeeds if such a set exists and takes $(p+1)^{O(p+1)}n^{O(1)}$ time over all choices of $s$. Trying increasing $p$ finds the minimum. Fix the set $X$ thus obtained and label its vertices.
+
+For each component $C$ of $G-X$, color its vertices by the subset of $X$ to which they are adjacent, and by two bits recording membership in $S$ and $T$. Group components by isomorphism of these colored graphs, called their types. Fix a labelled representative $H_i$ of each type and an explicit color-preserving isomorphism from it to every copy. Write $m_i$ for the number of copies. Since $|C|,|X|\le p$, the number $h$ of types is bounded by a computable function of $p$: for each $1\le a\le p$, at most $2^{\binom a2+(p+2)a}$ labelled colored graphs have order $a$. Brute-force canonical labelling by all permutations of at most $p$ vertices finds the types and isomorphisms within FPT time.
+
+For an independent set $I$ of the prescribed size $k=|S|=|T|$, record $R=I\cap X$ and integers $b_{i,A}$, the number of copies of type $i$ whose selected subset, in representative coordinates, is the independent subset $A\subseteq V(H_i)$. The data satisfy $\sum_A b_{i,A}=m_i$ for each $i$, $|R|+\sum_{i,A}|A|b_{i,A}=k$, and every subset having positive count must be nonadjacent to $R$. Conversely any such data with $R$ independent and the counts nonnegative integers are realizable. Permutations of the copies of each type, using the fixed isomorphisms and fixing $X$ pointwise, are graph automorphisms fixing both $S$ and $T$. Equality of the recorded data is exactly equality of orbits under this subgroup; no claim about other automorphisms is necessary.
+
+There are at most $2^p(n+1)^{h2^p}$ possible arrays. Enumerate the realizable arrays, choose a realization of each by allocating the prescribed counts to copies, and enumerate all legal moves from that realization, recording the resulting array. This requires only $n^{O(1)}$ additional work per array: each move is a pair of actual vertices, and validity and the resulting array are direct polynomial-time tests. It automatically checks whether two changed components are distinct copies, including when they have the same type, and checks adjacency for token sliding. Since the subgroup acts transitively within each array, every edge between arrays can be lifted from any realization of its starting array. The arrays of $S$ and $T$ are singleton orbits, since the subgroup fixes both endpoints. Hence any path in the orbit graph lifts from $S$ to exactly $T$ without changing its length, while every original path projects to a walk of no greater length (moves within an orbit may be omitted). Breadth-first search computes the exact original distance. This proves Theorem~\ref{xp}; the empty graph is handled separately by distance zero.
+
+\section{Maximum independent sets: exact synchronization}
+Suppose now $k=\alpha(G)$. A maximum independent set $I$ with $R=I\cap X$ necessarily has
+\[
+ |I\cap C|=\alpha(G[C\setminus N_G(R)])
+ \tag{1}
+\]
+for every component $C$ of $G-X$. Indeed replacing its intersection with a larger independent subset of $C\setminus N_G(R)$ would preserve independence everywhere outside $C$ (all external neighbors lie in $X$), contradicting maximum cardinality. Thus every local cardinality is determined by $R$ and the component type, independent of the copy.
+
+Also, for two maximum independent sets differing by one jump, the exchanged vertices are adjacent: otherwise adjoining the new vertex to the old set would give a larger independent set. This fact is already noted by Wrochna \cite[Proposition 5 of arXiv v1]{Wrochna}. So token jumping and sliding are identical throughout our maximum-set problem. In particular no move exchanges vertices of two different components of $G-X$.
+
+Call a type repeated if $m_i\ge2$, and otherwise singleton. No move of a maximum-set path changes $R$ and touches a component of a repeated type. For otherwise it exchanges a vertex of $X$ with a vertex of one copy, changing that copy's cardinality by one. A second copy of the same type is completely unchanged. By (1), their local cardinalities agree before the move and also afterwards, a contradiction. Thus every move either changes the selected pattern within one repeated-type copy keeping $R$ fixed, or uses vertices entirely within $X$ and singleton-type components. These alternatives exhaust moves.
+
+A configuration is \emph{synchronized} if all copies of each repeated type carry exactly the same selected subset in representative coordinates. The endpoints are synchronized by the defining color bits. We show that the optimum distance is attained by a path that, whenever it changes patterns in repeated copies, does so in consecutive batches changing each copy once by the same local replacement. Intermediate configurations of a batch need not themselves be synchronized.
+
+Take any shortest path; for each repeated type choose one copy with the smallest number of local moves along that path. Traverse the original path chronologically, retaining every move on $X$ and singleton-type components. Drop every move on a nonchosen repeated copy. When a chosen repeated copy changes its local subset by a single move, execute that very replacement, in representative coordinates, consecutively on every copy of its type. At the end of processing any prefix of the original path, the core and singleton configurations are exactly those of that prefix, and each repeated type carries the original chosen copy's subset from that prefix. This follows by induction. All these subsets are compatible with the current $R$ since the original configuration was valid. During a batch both the pre- and post-replacement local subsets are compatible with the fixed $R$, and no different components have edges between them. Every batch preserves total cardinality because every constituent move replaces one vertex within a copy. Retained core moves remain legal because the pre- and post-move subsets of the chosen copies are their original pre- and post-move subsets, and no retained move touches them. All moves are slides as well as jumps. The altered path has the correct endpoints because both endpoints have identical colored local subsets over each type. Its length is at most the original length: the number of moves in a repeated type is now $m_i$ times the minimum count among its copies, at most the original sum. This proves synchronization.
+
+\section{The finite weighted graph}
+A synchronized configuration is given by $R\subseteq X$ and one independent subset $A_i$ of each representative $H_i$, including singleton types. Keep only states in which expansion to all copies is independent and
+\[
+ |R|+\sum_i m_i |A_i|=k.
+\]
+There are at most $2^{p+ph}$ candidate states, a function of $p$ alone. Feasibility is tested directly in polynomial time. Connect two such states by an edge of cost $m_i$ if they agree except that the subset $A_i$ of a repeated type changes by a single legal local move. Connect them by an edge of cost one if they agree on all repeated types and their subsets on $X$ and the singleton copies together differ by a single legal actual move. This latter test uses the fixed isomorphism for each singleton and can check adjacency explicitly. Simply enumerate all state pairs and test these conditions.
+
+Every weighted edge expands to a genuine path segment of its cost: a repeated-type edge performs the same local replacement in the copies one after the other, a cost-one edge makes the actual move. Cardinality and independence hold throughout, by the batch argument. Conversely synchronization converts an optimal original path to a path in this weighted graph of no greater cost. Therefore the weighted shortest distance equals the original shortest distance, including infinity. Dijkstra's algorithm on the finite graph is FPT; costs $m_i\le n$ and the number of states is bounded in $p$, so exact integer arithmetic requires at most polynomial time in input size for fixed $p$. A finite shortest weighted path has at most the number of states minus one edges after deleting cycles, and expanding each edge uses at most $n$ moves. Thus the shortest original path has length at most $f(p)n$ and can be explicitly produced within FPT time. This proves Theorem~\ref{max}.
+
+The maximum-endpoint premise is essential to the given synchronization proof: if size is smaller than $\alpha(G)$, local cardinalities can differ among copies and a single move may transfer a token between distinct components. In particular (1) cannot be used without maximum cardinality. The distance algorithm of Theorem~\ref{xp} remains valid there, leaving FPT versus parameterized hardness open.
+
+\section{Prior scope}
+Gima, Ito, Kobayashi and Otachi \cite{Gima} give shortest-sequence meta-algorithms for neighborhood diversity, a different structural parameter. Belmonte et al.\ \cite{Belmonte} give reachability algorithms for modular width, not the exact shortest optimization asserted here. We credit these earlier structural reconfiguration methods, endpoint-preserving type symmetries, and Wrochna's maximum-set jump/slide equivalence. The distinction in Theorem~\ref{max} is weighted synchronization of repeated small components even when their internal graphs are arbitrary and individual vertices have distinct separator neighborhoods. Targeted conventional searches and a direct WRS full-text search (93,134 indexed pages; vertex integrity reconfiguration: zero results, broader maximum independent reconfiguration results unrelated) found no matching shortest theorem through December 23, 2026. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{Marin} M. Marin, Small Independent Sets versus Small Separators: $\alpha$-leaf width, \href{https://arxiv.org/abs/2612.28312v1}{arXiv:2612.28312v1}, Appendix B, p.~51, 17 December 2026.
+\bibitem{Abbas} H. Abbas, H. Hamieh, A. E. Mouawad and A. Slim, Independent set reconfiguration is hard at treewidth four, \href{https://arxiv.org/abs/2611.20205v1}{arXiv:2611.20205v1}, 15 November 2026.
+\bibitem{BW} B. Stone, The unary shortest independent-set reconfiguration problem is NP-complete at bounded bandwidth, companion manuscript, 23 December 2026.
+\bibitem{Wrochna} M. Wrochna, Reconfiguration in bounded bandwidth and tree-depth, J. Comput. Syst. Sci. 93 (2018), 1--10, \href{https://arxiv.org/abs/1405.0847v1}{arXiv:1405.0847v1}.
+\bibitem{Gima} T. Gima, T. Ito, Y. Kobayashi and Y. Otachi, Algorithmic Meta-Theorems for Combinatorial Reconfiguration Revisited, ESA 2022, LIPIcs 244, 61:1--61:15, \href{https://arxiv.org/abs/2207.01024}{arXiv:2207.01024}.
+\bibitem{Belmonte} R. Belmonte, T. Hanaka, M. Lampis, H. Ono and Y. Otachi, Independent Set Reconfiguration Parameterized by Modular-Width, WG 2019.
+\end{thebibliography}
+\end{document}

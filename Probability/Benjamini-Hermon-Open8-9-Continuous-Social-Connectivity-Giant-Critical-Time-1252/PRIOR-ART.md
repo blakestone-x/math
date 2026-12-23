@@ -1,0 +1,7 @@
+# Prior-art and source scope
+
+- Benjamini–Hermon, Rapid social connectivity, EJP 24(2019), paper 32, DOI 10.1214/19-EJP294. Journal p.30, arXiv:1608.07621v5 p.33 Open Problem 8.9 (an older draft numbers it 8.11), explicitly asks the critical continuous-time giant-class emergence time on the complete graph. Density Poisson(1) per site, independent rate-one simple random walks. The source contains related discrete-time observations, not the requested continuous-time threshold.
+- Hermon–Morris–Qin–Sly, arXiv:1610.04293, concerns the social network model on infinite graphs, and related frog-model susceptibility papers address different processes. These are not the finite complete-graph critical time.
+- Targeted conventional searches of exact author/title, both open-problem numbers, source ID, and continuous-time giant problem returned original or neighboring work, no matching exact solution. Indexed World Research State, Valency, LeftToSolve and ReductionResearch searches yielded no exact match, and the live ReductionResearch index contained no exact matching item. Full direct WRS/Valency corpus searches were unavailable; this search does not certify global novelty or priority.
+- Classical Poisson Palm theory and positive compact integral operator theory are prior foundational methods. The interval exploration, critical spectral equation and finite actual-walk sprinkling are the content of this work.
+- Both cold reviews independently checked the exact primary statement and proof. Novelty remains provisional.

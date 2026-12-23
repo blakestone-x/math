@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The unary shortest independent-set reconfiguration problem\\is NP-complete at bounded bandwidth}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Marin records the treewidth question for unary shortest independent-set reconfiguration under token jumping. The earlier treewidth-four reduction of Abbas, Hamieh, Mouawad and Slim already implies NP-hardness for unary lengths, since its yes-instances have explicit polynomial-length sequences. We strengthen the structural restriction from bounded treewidth to bounded bandwidth: we prove that the unary-length decision problem is NP-complete already on graphs of an absolute constant bandwidth, even when both given independent sets are maximum. The same hardness holds for token sliding on the very same instances. The graph encoding is Wrochna's classical bounded-bandwidth reachability reduction. The additional ingredient is a symmetric string-rewriting simulation of a polynomial-time SAT witness checker, in which nondeterministic guessing is separated from deterministic verification. A rejecting-basin argument makes the simulation sound even under arbitrary backwards transitions, while a satisfying assignment has a polynomial-length forward computation. This provides the necessary unary length bound, which does not follow merely from the earlier PSPACE-hardness of unrestricted reachability.
+\end{abstract}
+
+\section{Problem and result}
+Let $G$ be a finite simple undirected graph and $S,T$ independent vertex sets of the same size. A token jump replaces one member of the current set by a vertex outside the set, subject to the result again being independent. A token slide has the additional requirement that the removed and added vertices are adjacent. The corresponding shortest-sequence decision problem takes also a nonnegative integer $\ell$ written in unary and asks whether at most $\ell$ moves transform $S$ to $T$.
+
+Marin \cite[Appendix B, printed pp.~51--52]{Marin} defines this precise unary problem under token jumping as \textsc{Shortest-ISReconf-TJ}. Alongside the new hardness result for bounded $\alpha$-modulator number, the source records questions about its parameterized complexity by treewidth and by vertex integrity. The former already follows negatively from the earlier construction of Abbas, Hamieh, Mouawad and Slim \cite{Abbas}, as explained below. We establish a bounded-bandwidth refinement, with a separate proof.
+
+\begin{theorem}\label{main}
+There is an absolute integer $B$ such that \textsc{Shortest-ISReconf-TJ} is NP-complete on graphs of bandwidth at most $B$, even if both endpoints are promised to be maximum independent sets and an ordering witnessing the bandwidth bound is supplied. The same statement holds for shortest independent-set reconfiguration under token sliding. In particular each unary-length problem is para-NP-hard parameterized by treewidth, pathwidth, or bandwidth alone.
+\end{theorem}
+
+Recall that an ordering of a graph has bandwidth $B$ if the indices of endpoints of every edge differ by at most $B$. Bounded bandwidth implies bounded pathwidth and treewidth. Thus the theorem excludes XP, and hence FPT, for the stated parameters unless $\mathsf P=\mathsf{NP}$. It does not settle the separate vertex-integrity question.
+
+The principal previous result for our reduction is Wrochna's bounded-bandwidth PSPACE-completeness of \emph{unrestricted} maximum independent-set reachability \cite[Proposition 5 of arXiv v1]{Wrochna}. Abbas, Hamieh, Mouawad and Slim \cite[Theorem 1]{Abbas} give a SAT reduction to maximum independent-set reachability under both rules at treewidth four. Importantly, their Lemma 18 explicitly constructs a yes-instance sequence from a satisfying assignment, using only polynomially many clock advances, clause checks, and polynomial-length local gadget preparations. More precisely, their Lemmas 2, 8, 10, 13, 16 and 18 give polynomial move bounds (a coarse polynomial upper bound suffices), and Lemma 19 excludes any sequence in a no-instance. Thus outputting a sufficiently large polynomial unary bound in their reduction proves NP-hardness for the unary problem at treewidth four; that consequence precedes the present work. Their construction can have an unbounded-degree common gate or clock vertex (Section 6.1), and is therefore not a bounded-bandwidth construction. We do not claim the treewidth consequence as new. Banerjee and Hoang \cite{SmallTW} establish the sharp treewidth thresholds for PSPACE-completeness of unrestricted reachability, two for slides and three for jumps. Their PSPACE-hardness and Wrochna's PSPACE-hardness alone do not imply the result for the \emph{unary} shortest problem: the guaranteed accepting computation in a polynomial-space simulation may require exponentially many steps, and writing that bound in unary would not be a polynomial-time reduction. We instead obtain a polynomial-length accepting computation with exact soundness for undirected reconfiguration, using the following construction.
+
+\section{A polynomial witness computation with sound symmetric transitions}
+
+A word of length $m$ over a fixed finite alphabet can be viewed as a configuration of a one-tape machine by marking exactly one of its symbols with the finite control state. Consider a machine of fixed finite alphabet and finite control, with transitions possibly nondeterministic. We interpret each permitted transition also as an undirected edge on configurations when discussing symmetric reachability.
+
+\begin{lemma}\label{machine}
+There is a fixed finite symmetric length-two string rewriting system $\mathcal R$ over an alphabet $\Gamma$, and polynomial-time computable words $s_F,t_F\in\Gamma^*$ of the same length and polynomially bounded integer $P_F$, for which the following hold for every Boolean 3-CNF formula $F$.
+\begin{enumerate}
+\item If $F$ is satisfiable, there is a rewrite path from $s_F$ to $t_F$ of at most $P_F$ steps.
+\item If $F$ is unsatisfiable, there is no rewrite path of any length from $s_F$ to $t_F$.
+\end{enumerate}
+Every rule replaces one contiguous pair of symbols by another pair and is usable in either direction. The system is independent of $F$.
+\end{lemma}
+
+\begin{proof}
+We describe the machine giving the rule system. First encode $F$ on a finite read-only input track of a tape of polynomial length $L=L(|F|)$, padding the rest of that track with a fixed blank. Variables can be renumbered consecutively in preprocessing; their number is at most the input length under such a conventional encoding. At the two ends of the tape use immutable, distinct left and right delimiter symbols. Add one fixed padding cell beyond each delimiter; the machine head will never enter the padding cells. Each tape cell also has writable witness and workspace tracks with fixed finite alphabets. This is just one tape over a product alphabet; the immutable delimiters and input fields are part of its symbols. All transitions preserve those fields. No transition crosses a delimiter or modifies the padding.
+
+The fixed finite set of states is partitioned into guess states $G$ and verification states $V$, with the two halting states (accept and reject) in $V$. In the guess phase the machine sweeps the writable witness track, nondeterministically choosing a bit in each interior cell; it then returns to the left delimiter. Its only directed transitions between these state classes go from a guess state at the left delimiter to a specified verification entry state, at that same delimiter. In particular there are no transitions from verification states back to guess states.
+
+The verification phase is deterministic, including its reset and cleanup operations. From its entry state at the left delimiter it first clears the workspace track, sweeping up to the right delimiter and back. It then performs an ordinary deterministic polynomial-time SAT witness check for the formula on the immutable input track, using the first required number of witness bits in the order of the variables. Malformed witness bits are rejected; bits beyond those required can simply be ignored. The workspace starts blank independently of its contents at entry. The verifier preserves the original input and the witness during its check. On failure it enters a rejecting halt. On success it clears the workspace and witness tracks, returns to the left delimiter and enters the accepting halt. Both halts have no outgoing transition.
+
+These operations are implementable by a fixed finite-control one-tape machine with polynomial time and space bounds: the ordinary deterministic polynomial-time verification of a given assignment can use a writable copy of its data on the workspace, while the original formula and witness remain unchanged on their tracks. The standard one-tape simulation of a polynomial-time deterministic verifier has polynomial overhead. Delimiter-to-delimiter sweeps use $O(L)$ steps; choose $L$ to exceed the fixed polynomial workspace bound and include all witness slots and input symbols. All calculations on such an input, including the accepting cleanup, then have a fixed polynomial step bound $P_F$ for an ordinary forward, accepting guess-and-check computation. These polynomials depend only on the fixed machine, so the reduction can compute a sufficiently large integer bound directly from $|F|$. There is no input-dependent alphabet, finite control, or rewriting rule.
+
+For definiteness, on configurations that are malformed \emph{inside} the verification phase the transition function can be partial, but is still deterministic and has no outgoing transition from either halt. The property crucial for soundness is that every entry from guess into verification is at the left delimiter in the specified reset state. For every possible witness and workspace track content at such an entry, the reset and check proceed on the unchanged formula: arbitrary workspace is cleared and arbitrary witness either represents an assignment (checked) or is rejected. If $F$ is unsatisfiable, all such entries have a deterministic forward orbit ending in a rejecting halt.
+
+The starting configuration is the encoded formula, with blank workspace and witness, initial guess state at the left delimiter. The target configuration has the same immutable tracks and delimiters, blank workspace and witness, and accepting halt state at the left delimiter. These configurations are computable without knowing satisfiability. Given a satisfying assignment, one forward computation guesses its bits and reaches the target within $P_F$ transitions.
+
+We next prove exact soundness under symmetric moves. Work in the finite configuration space of the given tape length and immutable track values, with exactly one head inside the delimiter interval. This space is closed under both forward and reversed permitted transitions, since those local transitions preserve the immutable tracks and number of heads, and neither direction of a permitted move crosses a delimiter. Consider the subset $\mathcal B$ of configurations with verification states whose deterministic forward orbit eventually reaches a rejecting halt. For a directed transition $u\to v$ with both states in $V$, membership in $\mathcal B$ is the same for $u$ and $v$: the partial deterministic successor of $u$ is $v$ and neither halting state has a successor. Consequently the membership indicator is constant along every \emph{undirected} path staying inside $V$. The target accepting halt is not in $\mathcal B$.
+
+Suppose $F$ is unsatisfiable and an undirected path connects the start in $G$ to the target in $V$. It has a last crossing from a guess state to a verification state. Since the machine has no directed transitions from $V$ into $G$, such a crossing must be a prescribed forward entry into verification. As proved above, that entry belongs to $\mathcal B$, regardless of its mutable track contents. The remaining path stays in $V$, so it also remains in $\mathcal B$, a contradiction. This argument is why nondeterministic guessing does not introduce spurious reversibility. It makes no assumption that a general symmetric path follows forward computations, is time-monotone, or avoids malformed backward-reachable workspace configurations.
+
+Finally convert the machine into a symmetric string rewriting system using Wrochna's local machine encoding \cite[proof of Theorem 1 of arXiv v1]{Wrochna}. Write ordinary tape symbols as $a,b,c$, head-state symbols as $(q,a)$. A permitted transition from $(q,a)$ writing $b$, changing to state $p$, and moving right gives the pair rule
+\[
+          (q,a)c\ \longleftrightarrow\ b(p,c)
+\]
+for each admissible ordinary neighbor $c$. A left move gives
+\[
+          c(q,a)\ \longleftrightarrow\ (p,c)b,
+\]
+and a stationary move gives
+\[
+          (q,a)c\ \longleftrightarrow\ (p,b)c.
+\]
+Here the list of rules respects the delimiter and immutable-track guards just specified. Padding guarantees an ordinary neighbor for a stationary transition at the right delimiter. All nondeterministic choices in the guess phase are included. The workspace and witness tracks may be written, but the input field of every updated cell is preserved. The tape symbols include their fixed-field data, so these guards require only finitely many rules; no comparison with a distant cell is used by a single transition.
+
+Starting at either encoded endpoint, every applicable rule, in either direction, still has exactly one marked head in the bounded interval and preserves the immutable fields. Thus all intermediate strings in its rewrite component are valid configurations in the finite space above. Pair rules act on a linear word, not modulo its length, so no wrap-around occurs. Each undirected rewrite is exactly one undirected machine transition, and conversely each permitted machine transition gives a rewrite. The endpoint words $s_F,t_F$ are the two encoded configurations above. This proves both claims with one fixed finite alphabet and rule set.
+\end{proof}
+
+\section{From the machine to bounded-bandwidth graphs}
+We give the length accounting through the two classical Wrochna transformations, so the unary length in Theorem~\ref{main} is part of a genuine polynomial-time reduction.
+
+\paragraph{One-symbol rewrites.}
+Wrochna \cite[Lemma 2 of arXiv v1]{Wrochna} transforms any fixed symmetric length-two system into a fixed system in which every rule changes exactly one of the two symbols. A rule $\{ab,cd\}$ changing both symbols is replaced, with fresh symbols $X,Y$ for this rule, by
+\[
+          ab\longleftrightarrow Xb
+             \longleftrightarrow XY
+             \longleftrightarrow cY
+             \longleftrightarrow cd.
+\]
+All other original rules remain untouched. Each application of the original rule expands to at most four applications, forward or backward. The cited proof also gives soundness for arbitrary interfering rewrites of the augmented system: decode every $XY$ substring as $ab$, then every remaining $X$ as $a$ and every remaining $Y$ as $d$; a single augmented rewrite decodes either to one allowed original rewrite or to equality. The same transformation can be applied finitely many times, once per original rule changing both letters, with fresh symbols each time. The newly added rules change just one letter, so no further expansion of them is needed. This proves exact reachability on words of the old alphabet, and the indicated factor-four forward length bound. In particular Lemma~\ref{machine} now has a satisfying rewrite path of at most $4P_F$, and no path at all for an unsatisfiable input.
+
+\paragraph{Fixed-alphabet admissible words.}
+For a fixed finite alphabet $\Sigma$ and binary relation $\mathcal H\subseteq\Sigma\times\Sigma$, an $\mathcal H$-word is a linear word whose consecutive symbol pairs all lie in $\mathcal H$. Reconfiguration changes one letter while retaining this property.
+
+Apply Wrochna \cite[Theorem 3 of arXiv v1]{Wrochna} to the fixed, one-symbol-change rewrite system above. In that construction ordinary symbols are encoded as adjacent overlapping pairs. Its encoding of $a_1\cdots a_m$ is
+\[
+        \$\, (\square,a_1)(a_1,a_2)\cdots
+             (a_{m-1},a_m)(a_m,\square)\,\# .
+\]
+The alphabet consists of these pair symbols and a special symbol $x_i$ for each fixed symmetric rule $i$, together with the two boundary markers. The allowed adjacency pairs between consecutive ordinary pair symbols enforce equality of their overlapping letter. A rule symbol permits the appropriate left and right letters of whichever side of the rule is currently used; consecutive special symbols are prohibited. The boundary markers require the displayed blank pair on their inner side.
+
+Each rewrite has a sequence of at most three individual letter changes in the encoding: replace its central pair by the rule symbol, change the one neighboring overlapping occurrence of the changed letter, and replace the rule symbol with the new pair. The cited theorem proves the converse for arbitrary admissible-word paths between encoded words, by reading each original letter from an adjacent pair symbol (one always exists) and showing that the decoded changes correspond to legal rewrites. In particular this converse uses only the local symmetric rewrite system, and does not require the original machine to be deterministic. Boundary markers remain fixed in the connected reconfiguration component of a displayed encoding, as in the cited proof.
+
+The resulting fixed alphabet $\Sigma$ and relation $\mathcal H$ are independent of $F$. We have two admissible words of equal length, computable in polynomial time from $s_F,t_F$; a satisfiable formula gives an admissible-word path of length at most $12P_F$, while an unsatisfiable formula admits no such path. There is no need for a quantitative lower bound on arbitrary decoded paths: their mere existence would already contradict Lemma~\ref{machine} in the no-case.
+
+\paragraph{Independent sets.}
+We finally use the graph of Wrochna \cite[Proposition 5 of arXiv v1]{Wrochna}. For an encoded word of length $b$, form cliques $V_1,\ldots,V_b$, each with one vertex for every symbol of the fixed alphabet $\Sigma$. Between two consecutive cliques place an edge from the vertex for $a$ in $V_i$ to the vertex for $c$ in $V_{i+1}$ exactly if $(a,c)\notin\mathcal H$; these are undirected edges specified in left-to-right order. There are no edges between nonconsecutive cliques. The graph is simple and finite.
+
+An independent set of size $b$ must contain one vertex in each clique, and its validity is exactly the condition of being an $\mathcal H$-word. Conversely every admissible word gives such a set. Since the given start and target words are admissible, the maximum independence number of the graph is exactly $b$. A jump from a set of this size cannot switch cliques: all other cliques already contain one token, which is adjacent to any second vertex in that clique. Thus the move must replace the symbol in a single position, and every such valid replacement is a token jump. Further, since that position is a clique, the move is also a token slide. This bijection preserves the \emph{number} of moves exactly in either graph reconfiguration rule.
+
+Order the graph vertices clique by clique, with arbitrary order within each clique. Edges join vertices of the same or consecutive cliques of size $|\Sigma|$, so the bandwidth is at most $2|\Sigma|$, an absolute constant. This ordering is explicit, and a path decomposition given by consecutive pairs of cliques has width at most $2|\Sigma|-1$.
+
+\section{Completion and scope}
+For the formula $F$, output the graph above, the independent sets corresponding to the encoded start and target, and $\ell=12P_F$ in unary. The fixed alphabet and polynomial tape length make the graph polynomial in $|F|$; the bound $P_F$ is polynomial, so its unary representation is polynomial too. If $F$ is satisfiable, the forward verification computation, expanded through the two rewriting encodings, yields a graph reconfiguration path of length at most $\ell$ under either rule. If $F$ is unsatisfiable, any graph path would decode through admissible words and symmetric rewrites to an undirected accepting computation, impossible by Lemma~\ref{machine}. This proves polynomial-time many-one NP-hardness from 3-SAT. The unary decision problem belongs to NP because a list of at most $\ell$ moves is a polynomial-size certificate and every intermediate set and move can be checked directly. This proves Theorem~\ref{main}.
+
+The contribution claimed here is the bounded-bandwidth strengthening for the unary shortest-sequence problem, not the already implied treewidth hardness of \cite{Abbas} and not earlier unrestricted reachability results. Wrochna's transformations themselves are classical and credited; the separated guess-verification construction and polynomial forward witness bound establish the extra length requirement within a fixed-bandwidth class. We do not optimize the absolute bandwidth bound, claim an improvement on the prior treewidth-four unary hardness, or settle the source's vertex-integrity question. Targeted conventional and indexed literature searches, direct World Research State full-text search (exact source identifier and related shortest-reconfiguration terms), and a direct Valency corpus search through 23 December 2026 located no matching result for the unary-length bounded-bandwidth question. This is provisional and not a comprehensive priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{Marin}
+M. Marin,
+Small Independent Sets versus Small Separators: $\alpha$-leaf width,
+\href{https://arxiv.org/abs/2612.28312v1}{arXiv:2612.28312v1}, 17 December 2026, Appendix B, pp.~51--52.
+
+\bibitem{Wrochna}
+M. Wrochna,
+Reconfiguration in bounded bandwidth and tree-depth,
+\emph{Journal of Computer and System Sciences} \textbf{93} (2018), 1--10.
+\href{https://doi.org/10.1016/j.jcss.2017.11.003}{DOI 10.1016/j.jcss.2017.11.003};
+\href{https://arxiv.org/abs/1405.0847v1}{arXiv:1405.0847v1}, especially Theorem 1, Lemma 2, Theorem 3 and Proposition 5 of that version.
+
+\bibitem{Abbas}
+H. Abbas, H. Hamieh, A. E. Mouawad, and A. Slim,
+Independent set reconfiguration is hard at treewidth four,
+\href{https://arxiv.org/abs/2611.20205v1}{arXiv:2611.20205v1}, 15 November 2026, Theorem 1 and Lemmas 2, 8, 10, 13, 16, 18, 19.
+
+\bibitem{SmallTW}
+N. Banerjee and D. A. Hoang,
+Token Sliding and Jumping on Graphs of Small Treewidth: Of Hardness and Tractability,
+\href{https://arxiv.org/abs/2612.35252v1}{arXiv:2612.35252v1}, 21 December 2026.
+
+\bibitem{AHM}
+A. Agrawal, S. Hait and A. E. Mouawad,
+On finding short reconfiguration sequences between independent sets,
+\emph{Journal of Computer and System Sciences} \textbf{147} (2025), 103578.
+\href{https://doi.org/10.1016/j.jcss.2024.103578}{DOI 10.1016/j.jcss.2024.103578}.
+\end{thebibliography}
+\end{document}
