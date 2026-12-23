@@ -8,6 +8,9 @@ These are compact, self-contained manuscripts from the latest audited work, grou
 
 | Program | Exact contribution and scope | Proofs |
 |---|---|---|
+| **Benjamini–Hermon critical time certified numerically** | Exact 0.47<T_c<0.49 via independent rational interval-operator enclosures. | [Proof](Probability/Benjamini-Hermon-Social-Connectivity-Certified-Numerical-Bracket-1300/README.md) |
+| **Rank-two integer factorization** | Exact interval-divisor reduction to positive 3×3; unconditional randomized NP-completeness, conditional deterministic, factoring barrier. | [Proof](Algebra/Gouveia-Wiebe-Rank-Two-Integer-Factorization-Divisor-Hardness-1255/README.md) |
+| **Energy autarky flexibility two** | Strong arbitrary-length no-battery hardness; unit-length unary polynomial, bounded horizon exact DP. | [Proof](Optimization/Bredereck-Fluschnik-Heeger-Energy-Autarky-Flexibility-Two-1256/README.md) |
 | **Benjamini–Hermon giant critical time (Open 8.9)** | Full critical threshold as unique positive operator spectral root, finite-graph giant mass and uniqueness; no closed-form claim. | [Proof](Probability/Benjamini-Hermon-Open8-9-Continuous-Social-Connectivity-Giant-Critical-Time-1252/README.md) |
 | **Fair correlation clustering single path** | NP-complete for variable 1:c ratio, full FORC2023 path question, not fixed c. | [Proof](Discrete-Mathematics/Casel-Friedrich-Schirneck-Wietheger-Fair-Correlation-Clustering-Single-Path-NPComplete-1246/README.md) |
 | **Vertex integrity shortest IS reconfiguration** | Exact arbitrary endpoints XP; maximum independent-set shortest distance FPT. Bounded-bandwidth hardness separately, prior tw4 credited. | [FPT proof](Graph-Theory/Marin-Vertex-Integrity-Exact-Maximum-Independent-Set-Shortest-FPT-1246/README.md) · [Hardness refinement](Graph-Theory/Marin-Shortest-Independent-Set-Reconfiguration-Bounded-Bandwidth-1235/README.md) |

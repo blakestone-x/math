@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Strong hardness and pseudopolynomial tractability in energy-autarkic scheduling with two possible starts}
+\author{Blake Stone}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bredereck, Fluschnik and Heeger (ESA 2026) ask whether the weak-versus-strong hardness boundary in Autarky by Scheduling is substantial and specifically raise the combination of start-time flexibility and the number of distinct energy demands. We answer both questions negatively in general: scheduling is strongly NP-complete without a battery when every job has exactly two consecutive possible starts and each per-time demand is either one or two. The bridge is an exact correspondence with capacitated weighted graph orientation, obtained by separating mandatory interior demand from the two possible endpoints. In contrast, unit-length jobs with two possible starts admit a pseudopolynomial algorithm even with the paper's battery, and are polynomial-time solvable for unary-encoded demands. In particular, the no-battery unit-length strong-hardness question Q070 on Reduction Research has a tractability answer unless $\mathrm P=\mathrm{NP}$. We give constructive algorithms, polynomial bit bounds, and a broader bounded-horizon classification.
+\end{abstract}
+
+\section{Model and questions}
+
+We use the exact discrete-time model of Bredereck, Fluschnik and Heeger~\cite{BFH}, Section~3, printed pp.~4--6 of arXiv:2607.03260v1. Time is $1,\ldots,\tau$, an explicit forecast is $F(t)$, and a nonpreemptive job $j$ has release time $r_j$, deadline $d_j$, positive integer processing length $\ell_j$, and positive rational constant demand $e_j$ per occupied time slot. It starts at an integer $s_j$ with
+\[
+ r_j\le s_j\le d_j-\ell_j+1,
+\]
+and consumes $e_j$ in precisely the slots $s_j,\ldots,s_j+\ell_j-1$. There is no restriction on the number of overlapping jobs other than energy availability. Its flexibility is $\phi_j=d_j-r_j-\ell_j+2$, and its horizon length is $h_j=d_j-r_j+1$.
+
+In the battery-free case, feasibility is exactly
+\[
+ E(t):=\sum_{j:s_j\le t<s_j+\ell_j}e_j\le F(t)
+ \quad(1\le t\le\tau).
+ \tag{1}
+\]
+The source proves weak NP-hardness for flexibility two, notably Theorem~7 for unit-length jobs, two slots, and no battery. Its strong-hardness results (Theorems~9--10) use unbounded flexibility. Section~9 (printed p.~15 of v1) explicitly asks whether the weak-versus-strong distinction is genuine and identifies the combined parameter of flexibility and number of distinct job demands as unresolved.
+
+The following result settles these two points for the general model while distinguishing the unit-length case.
+
+\begin{theorem}
+Autarky by Scheduling is strongly NP-complete without a battery, even when every job has exactly two consecutive admissible start times and every demand belongs to $\{1,2\}$. In particular, it is para-NP-hard when parameterized by maximum flexibility plus the number of distinct job demands.
+\end{theorem}
+
+The result uses nonuniform processing lengths and an explicitly represented, nonnegative integer forecast. The next result gives the contrasting positive classification.
+
+\begin{theorem}
+If maximum horizon length $H=\max_j h_j$ is fixed and the demands are positive integers of total $S=\sum_j e_j$, Autarky by Scheduling can be solved and a feasible schedule recovered in
+\[
+ O\big((n+\tau)(S+1)^H\,\mathrm{poly}(|I|,H,\log(S+1))\big)
+ \tag{2}
+\]
+time, with the battery of~\cite{BFH} allowed, including all its rational efficiencies. The algorithm is polynomial for unary-encoded demands. For rational demands with at most $D$ distinct values, there is instead a bound
+\[
+ (n+1)^{DH}\,\mathrm{poly}(|I|,n,\tau,H),
+ \tag{3}
+\]
+which is polynomial for fixed $D,H$.
+\end{theorem}
+
+In particular, for unit-length jobs with at most two starts the bound is pseudopolynomial, even with arbitrary release-date multiplicity and battery. Without a battery one can use a simpler subset-sum sweep taking $O((n+\tau)(S+1))$ arithmetic operations. Together with the original partition hardness (Theorem~7), this is weak NP-completeness in this integer-demand case, and excludes strong NP-hardness of the unary-demand restriction unless $\mathrm P=\mathrm{NP}$. This resolves the exact unit-length specialization of the strong-hardness query listed as Q070~\cite{Q070}, not by the proposed reduction but by a polynomial algorithm on its unary inputs.
+
+\section{Endpoint orientation correspondence}
+
+A weighted graph-orientation instance consists of vertices $1,\ldots,m$, a finite loopless multiset of undirected edges, a positive weight $w_{uv}$ on each edge (parallel edges are indexed separately), and nonnegative capacities $C(v)$. Each edge must be assigned to exactly one endpoint; the total weight assigned to each vertex $v$ must be at most $C(v)$. This is the feasibility form of Graph Balancing, allowing dedicated loads through the capacities.
+
+\begin{lemma}
+Battery-free Autarky by Scheduling with flexibility at most two is equivalent, by polynomial transformations in both directions preserving witnesses, to weighted graph orientation with vertex capacities on the time slots.
+\end{lemma}
+\begin{proof}
+First take an energy instance. A job with one possible start has fixed demand at every occupied slot; add this to the mandatory demand profile $M(t)$. A job with exactly two starts has $d_j=r_j+\ell_j$, and its starts are $r_j$ and $r_j+1$. In either case it occupies all the interior slots
+\[
+ r_j+1,\ldots,r_j+\ell_j-1.
+\]
+It additionally occupies either $r_j$ (early start) or $r_j+\ell_j$ (late start), but not both. Thus add $e_j$ to $M(t)$ in the displayed interior and create an edge $\{r_j,r_j+\ell_j\}$ of weight $e_j$. Its endpoints are distinct, since $\ell_j\ge1$. If $F(t)-M(t)<0$ at any slot, infeasibility follows immediately. Otherwise set $C(t)=F(t)-M(t)$. For every schedule the endpoint assignments just defined have loads $E(t)-M(t)$; conversely every assignment fixes every flexible job's start. Hence (1) holds if and only if the assignment is feasible.
+
+For the reverse direction place vertex $v$ at time $v$, with $\tau=m$. For each edge indexed as $u<v$ create a job
+\[
+ r=u,\qquad d=v,\qquad \ell=v-u,\qquad e=w_{uv}.
+ \tag{4}
+\]
+It has exactly the two starts $u,u+1$ and covers all intermediate slots strictly between $u$ and $v$ under both choices. Set
+\[
+ F(t)=C(t)+\sum_{uv:u<t<v}w_{uv}.
+ \tag{5}
+\]
+Equations (4)--(5) give the same identity between endpoint loads and excess over the mandatory profile. Choosing the first or second start exactly assigns the edge to its lower or upper endpoint. These operations use an explicit array of length $m$, polynomially many additions and rational numbers with polynomial bit length. A feasible assignment and schedule recover one another directly.
+\end{proof}
+
+The distinction between short and long jobs is now visible: a two-start unit job gives one edge between consecutive times; a two-start job of arbitrary length can represent an edge between any pair of times. Mandatory load on its intervening positions does not obstruct the assignment because it is the same whichever start is chosen.
+
+\section{Strong hardness with two energy values}
+
+For completeness we restate the needed classical Graph Balancing reduction of Ebenlendr, Kr\v{c}\'al and Sgall~\cite{EKS}, SODA 2008 Theorem~4.1, in scaled integer form. This part is known; the contribution is the exact endpoint correspondence and its application to the newer energy problem.
+
+Use satisfiability of CNF formulas whose clauses have at most three literals and each literal occurs at most twice. This restriction is NP-complete: replace each occurrence of an original variable by a new copy, and add a directed cyclic chain of implications on its copies (for two or more copies) enforcing equality, written as clauses of size two. Each new copy occurs in its original clause and in at most one positive and one negative implication literal. Thus every literal occurs at most twice; removing repeated literals and tautological clauses in the original input first is harmless. An empty clause is immediately a no-instance and can be mapped to a fixed infeasible positive-size instance.
+
+Make one vertex for each literal, and one vertex for each clause. Join each variable's two opposite literal vertices by an edge of weight $2$. Join each clause vertex to each of its literals by an edge of weight $1$. Give every literal vertex capacity $2$ and a clause vertex corresponding to a clause of size $k$ capacity $k-1$. These capacities belong to $\{0,1,2\}$, and edge weights belong to $\{1,2\}$.
+
+For a satisfying assignment, assign the weight-two edge of each variable to its false literal. Assign each clause-literal edge of weight one to its literal if the literal is true, and otherwise to the clause vertex. Each false literal receives only its weight-two edge, and each true literal receives at most two unit edges. Each clause vertex receives at most $k-1$ edges, because some literal is true. All capacities hold.
+
+Conversely, any feasible assignment of edges assigns the variable edge to exactly one of its two literals. Declare this literal false. No clause edge can be assigned to such a false literal, since its capacity is already filled by the weight-two edge. Each clause has $k$ incident unit edges and capacity $k-1$, so at least one edge is assigned to a literal vertex. That literal cannot be false and hence the clause is satisfied. This reconstructs an original satisfying assignment.
+
+Apply the reverse transformation of the lemma. The new horizon has as many slots as graph vertices and as many jobs as graph edges. Each processing length is at most $m-1$, each deadline is at most $m$, and each forecast lies between zero and $2+2|E|$. Thus every numerical parameter is polynomially bounded in the original formula size, even if the entire input is written using unary integers. All constructed jobs have exactly two starts and demand one or two. Membership in NP follows by direct verification of (1), proving the first theorem. The restriction also has constant combined parameter $\max \phi_j+\#\{e_j\}\le4$, proving para-NP-hardness as asserted. No approximation-hardness claim about a different objective is needed.
+
+\section{Unit-length sweep without a battery}
+
+Here all $\ell_j=1$ and $\phi_j\le2$. Group fixed-start demand at slot $t$ as $A_t$, and the jobs with two starts $t,t+1$ as a group $G_t$ of total demand $W_t$. We use integer demands here and need only compute achievable subset sums of each group. Set $G_\tau=\varnothing$. Let $R_t$ be the total deferred from the previous group $G_{t-1}$, with $R_1=0$. If a subset of $G_t$ with total $x$ is scheduled early, slot feasibility means
+\[
+ x\le F(t)-A_t-R_t,\qquad R_{t+1}=W_t-x.
+ \tag{6}
+\]
+The sweep chooses the largest achievable $x$ satisfying this inequality. A negative right side or absence of an achievable $x$ rejects. Standard subset-sum tables give a maximizing subset and allow recovery.
+
+For correctness, after each processed slot the sweep minimizes the carry $R_{t+1}$ among feasible partial schedules. This is true before the first slot. If an alternative feasible partial schedule carries at least the sweep's $R_t$, then every early subset feasible for that alternative satisfies the sweep's bound in (6). The maximizing subset therefore leaves carry no larger than the alternative. If the sweep has no valid choice, no alternative has one. Induction proves the invariant, and $G_\tau$ empty means a complete feasible assignment exists precisely when the sweep never rejects. All subset-sum tables can be computed in $O(\sum_t(|G_t|+1)(W_t+1))\subseteq O((n+\tau)(S+1))$ standard arithmetic operations, with polynomial bit cost for capacity comparisons. They can store predecessor choices to recover the schedule. The unary version is polynomial. No restriction on the number of jobs sharing a slot or release date is imposed.
+
+\section{Bounded horizon dynamic program with a battery}
+
+We prove the second theorem using a finite load frontier, so the same method works for fixed maximum $h_j$ rather than just unit lengths.
+
+The source's battery parameters are initial level $b_0$, capacity $b_c$, charging increment cap $b_\ell$, and input/output efficiencies $\lambda_{\mathrm{in}},\lambda_{\mathrm{out}}\in(0,1]$. For current battery $B$ and load $x$ at slot $t$, the next battery is
+\[
+ U_t(B,x)=\min\left\{b_c,\,
+ B+\min\left\{b_\ell,\,
+ \lambda_{\mathrm{in}}\max(0,F(t)-x)
+ +\lambda_{\mathrm{out}}^{-1}\min(0,F(t)-x)
+ \right\}\right\}.
+ \tag{7}
+\]
+A negative resulting battery is infeasible. This is exactly equations (1)--(3) of~\cite{BFH}. In particular $U_t(B,x)$ is nondecreasing in $B$ for every fixed $x$. The battery-free case is the limiting case $b_c=0$ with lossless efficiencies and initial level zero. If an optional final battery requirement $B(\tau+1)\ge b_0$ is added as in the source's optimization formulation, the same dynamic program simply tests that condition at the end.
+
+Process time slots in order, and process every job once at its release slot. At time $t$, the state consists of a vector of $H$ planned loads on slots $t,t+1,\ldots,t+H-1$, recording contributions from jobs already assigned their starts, and the largest achievable battery level before slot $t$ among partial schedules giving this vector. Positions past $\tau$ are zero. Initially the vector is zero and the battery is $b_0$. Unattainable vectors are absent.
+
+Before advancing slot $t$, handle all jobs released at $t$, one at a time. From each existing vector, branch over the job's legal starts $s_j=t,\ldots,d_j-\ell_j+1$. Add $e_j$ to precisely its occupied coordinates $s_j,\ldots,s_j+\ell_j-1$ in this vector. They all lie within the vector because $d_j\le t+H-1$. The battery is unchanged during this within-slot assignment step. Whenever two histories give the same load vector, retain the largest battery and one corresponding predecessor history.
+
+After all jobs with release $t$ are assigned, the first vector coordinate $x$ is exactly the full load at $t$: jobs released later cannot affect it. Apply (7), rejecting the transition if the resulting battery is negative. Shift the vector left, append zero, and retain the largest battery among histories with the same shifted vector. Repeat until slot $\tau$ is processed. A remaining state is feasible (and can be decoded by the recorded predecessors).
+
+To justify the dominance rule, futures depend on past assignments only through current battery and the planned loads at current and later slots. All not-yet-released jobs have unchanged legal starts, independent of the history. If two histories share the load vector but have different batteries, any future series of scheduling choices adds the same loads and applies the same sequence of monotone maps (7); the history with higher battery remains no lower at every later slot and is feasible whenever the smaller history is. Thus retaining the maximum cannot remove a feasible continuation. The algorithm's invariant (largest attainable battery among each vector's feasible partial histories) follows by induction over assignments and slot updates. Each retained state is actually attained by its recorded choices. Hence a surviving final state gives a valid schedule, and the algorithm returns no exactly when no schedule exists.
+
+If demands are integers, every coordinate is an integer between $0$ and $S$, so at most $(S+1)^H$ vectors occur. Each job branches at most $H$ times and each slot update is deterministic. Storing predecessors for all layers gives polynomially many extra factors in time and space for fixed $H$ and unary $S$. This gives (2). When demands are rational and at most $D$ distinct values $e^{(1)},\ldots,e^{(D)}$ occur, each coordinate is a sum $\sum_{a=1}^D k_a e^{(a)}$ with $0\le k_a\le n$ integers. There are at most $(n+1)^D$ different rational values for a coordinate, hence at most $(n+1)^{DH}$ vectors. Exact rational keys can be used; no enumeration of their numeric magnitudes is necessary. This gives (3).
+
+Finally, bit complexity of the battery and comparisons is polynomial: the values in (7) are sums of input rationals and products by fixed input efficiencies or their reciprocals, followed by minima and maxima. Each increment has denominator dividing a common multiple of the input denominators and efficiency numerator/denominator factors of polynomial bit length; no battery multiplication occurs under (7). Equivalently, direct fraction addition for at most $\tau$ updates gives a polynomial bit bound. Vector components are sums of at most $n$ demands, likewise of polynomial bit length. The explicit forecast implies $\tau$ is polynomial in the input length. The algorithms thus give genuine bit-complexity statements, including arbitrary rational battery parameters, not merely unit-cost arithmetic bounds.
+
+\section{Scope}
+
+Together these results establish that the apparent weak/strong distinction is not intrinsic to flexibility two in general: strong hardness persists even with two demand values and no battery. At the same time the unit-length specialization with two starts has a pseudopolynomial algorithm (and the unary case in Q070 is in P). The distinct parameters are processing length or horizon length, not simply the number of start options. The two directions of the graph correspondence are battery-free; the positive focal algorithms handle batteries separately. No claim is made about polynomial bit complexity for arbitrary rational demand magnitudes, an FPT algorithm in horizon and distinct demands (the bound (3) is XP), or the source's separate unbounded-flexibility question with batteries parameterized only by number of jobs.
+
+\begin{thebibliography}{9}
+\bibitem{BFH}
+R.~Bredereck, T.~Fluschnik and K.~Heeger,
+Scheduling Tasks Towards Energy Autarky: Benefits and Computational Costs of Flexibility,
+\emph{34th European Symposium on Algorithms}, LIPIcs 388 (2026), 10:1--10:21, DOI 10.4230/LIPIcs.ESA.2026.10; full preprint arXiv:2607.03260v1.
+\bibitem{EKS}
+T.~Ebenlendr, M.~Kr\v{c}\'al and J.~Sgall,
+Graph balancing: a special case of scheduling unrelated parallel machines,
+\emph{Proc.\ 19th ACM-SIAM Symposium on Discrete Algorithms} (2008), 483--490, Theorem~4.1;
+journal version \emph{Algorithmica} 68 (2014), 62--80, DOI 10.1007/s00453-012-9668-9.
+\bibitem{Q070}
+Reduction Research, question Q070, Two-Slot-Flexible Unit-Job Energy Autarky, exact public question inspected 23 December 2026.
+\end{thebibliography}
+\end{document}

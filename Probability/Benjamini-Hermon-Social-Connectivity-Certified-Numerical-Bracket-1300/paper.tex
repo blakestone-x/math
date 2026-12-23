@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\setlength{\emergencystretch}{3em}
+\title{Certified numerical enclosure of the continuous-time social-connectivity threshold}
+\author{Blake Stone}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The companion theorem answers Benjamini--Hermon's Open Problem 8.9 by a unique positive spectral root $T_c$. Here we simplify its site kernel to a one-dimensional killed immigration--death survival function and construct a rigorous finite interval-grid enclosure of the operator. A reproducible certificate uses only integer arithmetic with outward rounding, and gives $0.47<T_c<0.49$. No Monte Carlo estimates, floating-point spectral computations or unproved quadrature estimates are used.
+\end{abstract}
+
+\section{Setting}
+
+We use the companion threshold theorem \cite{companion} for the Poisson-density-one, rate-one independent simple random walkers on $K_n$ in Benjamini--Hermon \cite{BH}, Open Problem 8.9. At its unique spectral root $r(T_c)=1$, the macroscopic giant starts appearing for $T>T_c$. We recall only its operator definitions.
+
+A walker's Poisson jump process gives visit intervals $i=(a,b)$ in $I_T=\{0\le a<b\le T\}$. The intensity measure of its visits is
+\begin{align*}
+\mu_T(d(a,b))={}&e^{-T}\delta_{(0,T)}
+ +\delta_0(da)e^{-b}\1_{\{0<b<T\}}\,db\\
+ &+e^{-(T-a)}\1_{\{0<a<T\}}\,da\,\delta_T(db)
+ +e^{-(b-a)}\1_{\{0<a<b<T\}}\,da\,db.
+\end{align*}
+The intensity of all other visits conditional on a distinguished visit $(a,b)$ acts on functions by
+\[
+ (W_T f)(a,b)=\int_{I_a} f(u,v)\mu_a(d(u,v))
+   +\int_{I_{T-b}} f(b+u,b+v)\mu_{T-b}(d(u,v)),
+ \tag{1}
+\]
+with zero contribution for a subinterval of length zero. For two inserted intervals $i,j$ let $Q_T(i,j)$ be the probability that they are connected by positive-interior overlaps through a Poisson interval process of intensity $\mu_T$. Write
+\[
+ (S_Tf)(i)=\int Q_T(i,j)f(j)\mu_T(dj).
+\]
+The offspring-mean operator is $K_T=S_TW_T$ on active types $A_T=I_T\setminus\{(0,T)\}$: this is equivalent to the companion's bounded integral kernel by Palm symmetry of $W_T$. The full-span type is inactive, and both the other-visit count from it and the other-visit intensity into it are zero. Its coordinate can harmlessly be kept when forming $S_T,W_T$ and omitted in spectral comparisons with $K_T$.
+
+The prior theorem proves that $r(T)$, the spectral radius of $K_T$ on $L^2(A_T,\mu_T)$, is continuous strictly increasing with unique root $T_c$. It also gives positive left and right eigenfunctions. Thus a strictly positive test function $f$ on the active space with $K_Tf\le c f$ a.e.\ for $c<1$ proves $T<T_c$ by integrating against the positive left eigenfunction. A lower comparison $K_Tf\ge c f$ with $c>1$ proves $T>T_c$. These are the only spectral comparisons needed here.
+
+\section{A one-dimensional site kernel}
+
+Let $Y(t)$ be a stationary immigration--death process with arrival rate $1$ and death rate $k$ in state $k$, so $Y(0)\sim\operatorname{Pois}(1)$. Put
+\[
+ q(t)=\Pp(Y(s)>0\text{ for all }s\in[0,t]).
+\]
+In particular $q(0)=1-e^{-1}$ and $q$ is nonincreasing. For any two intervals we have
+\[
+ Q_T(i,j)=
+ \begin{cases}
+ 1,&\text{if the interiors of }i,j\text{ overlap},\\
+ q(g),&\text{otherwise, with }g\text{ their nonnegative gap length}.
+ \end{cases}
+ \tag{2}
+\]
+To prove this, realize a Poisson interval process by initial Poisson(1) occupants with independent exponential(1) lifetimes, and Poisson arrivals of rate one with independent exponential(1) lifetimes, clipping all lifetimes at $T$. Independent marking and the exponential density give precisely $\mu_T$. The occupancy process is $Y$. Two disjoint inserted intervals with earlier right endpoint $b$ and later left endpoint $c$ are in the same overlap component if and only if the natural interval process covers the entire gap $[b,c]$. Indeed a finite family of intervals has connected overlap component if and only if its union of interiors is an interval; inserting the two endpoints forces coverage of the gap. Fixed $b,c$ do not coincide with natural birth or death times almost surely, and natural birth and death events do not coincide with each other. Thus coverage of the gap is equivalent a.s.\ to $Y(s)>0$ for all $s\in[b,c]$. At gap zero a natural interval straddling the common endpoint is needed, giving $q(0)$. If the inserted intervals themselves overlap then connection is automatic. Stationarity proves (2).
+
+There is also a simple analytic improvement on the original paper's upper bound. Put $c_T=1-e^{-e^{-T}}$. The full-span natural interval event yields $Q_T\ge c_T$, and if $x$ is any point in the interior of a fixed input interval $i$, then $Q_T(i,j)=1$ for all $j$ covering $x$. By the Palm pair identity for one walker's visit list,
+\[
+ \int_{j\text{ covering }x}(W_T1)(j)\mu_T(dj)=T.
+\]
+The unique visit covering $x$ contributes exactly the number of other visits, whose mean is $T$. Also $\int W_T1\,d\mu_T=T^2+2T$. Therefore $K_T1\ge T+c_T(T^2+T)$. At $T=3/5$,
+$e^{-3/5}\ge68/125$ by the third-order Taylor lower bound. The fourth-order lower bound $1-e^{-y}\ge y-y^2/2+y^3/6-y^4/24$ at $y=68/125$ is greater than $5/12$, so $c_{3/5}>5/12$ and this row comparison proves $T_c<3/5$. The sharper numerical enclosure below is separate.
+
+\section{Finite, outward-rounded enclosure}
+
+\begin{theorem}
+The exact threshold satisfies
+\[
+ \boxed{\frac{47}{100}<T_c<\frac{49}{100}.}
+\]
+The accompanying Python certificate gives the exact rational inequalities
+\[
+ r(47/100)\le\frac{74053553}{74366648}<1,\qquad
+ r(49/100)\ge\frac{12240447}{12138050}>1.
+ \tag{3}
+\]
+\end{theorem}
+
+We prove the enclosure and specify how every arithmetic bound used in the certificate is obtained. Let $m=96$, $h=T/m$, and partition each interior endpoint into open bins $(rh,(r+1)h)$, $0\le r<m$. The finitely many internal bin boundaries have zero $\mu_T$-measure. Retain $a=0$ and $b=T$ as separate endpoint atoms. Types of cells are the full-span atom, left and right edge cells, and the interior rectangle cells with bin codes $a$-bin $\le b$-bin (the same-bin cell is a triangle because $a<b$). There are $2m+m(m+1)/2=4848$ active cells. For a cell $C$, denote its four endpoint extrema by $a_C^-,a_C^+,b_C^-,b_C^+$; the extrema are in units of physical time in the proof and integer grid units in the code.
+
+For each cell, bound its intensity mass $\mu_T(C)$ by its geometric measure (atom weight $1$, edge length $h$, rectangle area $h^2$, same-bin triangle area $h^2/2$) times respectively
+\[
+ e^{-(b_C^+-a_C^-)}\quad\hbox{and}\quad
+ e^{-\max(0,b_C^--a_C^+)}.
+ \tag{4}
+\]
+This follows directly from the exponential length density, including atom and edges. For cell pair $C,D$ define gap bounds
+\begin{align*}
+ g^+&=\max(0,a_C^+-b_D^-,a_D^+-b_C^-),\\
+ g^-&=\max(0,a_C^--b_D^+,a_D^--b_C^+).
+\end{align*}
+If $\max(a_C^+,a_D^+)<\min(b_C^-,b_D^-)$, overlap is guaranteed and the lower bound on $Q_T$ is one. Otherwise use lower bound $q(g^+)$. If $\max(a_C^-,a_D^-)<\min(b_C^+,b_D^+)$, overlap is possible and the upper bound is one; otherwise use $q(g^-)$. These bounds are valid for every pair of intervals in the two cells by (2) and monotonicity of $q$. They remain valid for atom and edge cells. Multiplying these pointwise bounds by the mass bounds (4), with outward rounding, gives two matrices $S^-,S^+$ such that for every nonnegative function constant on the cells, with values vector $v$,
+\[
+ S^-v\le S_T v\le S^+v,
+ \tag{5}
+\]
+where the comparison is pointwise against the associated cell-constant bounds. Values on null internal boundaries can be ignored throughout these inequalities; $W_T$ maps such null sets to zero at almost every distinguished interval by its Palm symmetry.
+
+The other-visit matrices are obtained directly from (1). Consider a left prefix whose terminal endpoint $a$ is in bin $r$ (there is no prefix if $a=0$). Every complete visit ending in a bin strictly before $r$ has its original $\mu_T$ intensity, and all complete visits ending in the same bin $r$ have intensity between zero and the full cell mass (4). Complete visits ending after $r$ do not occur. In addition the prefix has one last visit ending exactly at $a$. Its initial-to-terminal atom $(0,a)$ belongs to the left-edge cell with end bin $r$, and has mass $e^{-a}$; use the bounds $e^{-(r+1)h}, e^{-rh}$. Otherwise the last visit has a positive start point $u<a$ and density $e^{-(a-u)}du$ in that start coordinate. For a start bin $\ell<r$, use bounds
+\[
+ h e^{-(r+1-\ell)h},\quad
+ h e^{-\max(0,r-\ell-1)h}.
+\]
+For $\ell=r$, use $0,h$. No other start bin is possible. All contributions are added. Reflection $(a,b)\mapsto(T-b,T-a)$ gives the corresponding bounds on the right suffix in (1), because rate-one Poisson jump processes are invariant under time reflection. Adding the prefix and suffix bounds gives nonnegative matrices $W^-,W^+$ satisfying the analogue of (5). Their full-span row and column are zero.
+
+Since all operators are positive, for nonnegative cell-constant $v$ these inequalities compose:
+\[
+ S^-W^-v\le K_Tv\le S^+W^+v.
+ \tag{6}
+\]
+The lower and upper matrices can be coarse; it is enough that computed strict comparisons with $v$ certify separate spectral signs at the two designated times.
+
+\section{Certified survival function and arithmetic}
+
+We describe the exact computation of bounds on $q(t)$ for each grid gap $t=jh$. Restrict the immigration--death chain to positive states $1,\ldots,L$, killed at $0$ and $L+1$, where $L=16$. It has substochastic uniformized transition matrix $P$ of rate $L+1$, with entries from state $k$ given by $1/(L+1)$ to $k+1$, $k/(L+1)$ to $k-1$ when those states belong to the allowed set, and $(L-k)/(L+1)$ on the diagonal. With $\pi_k=e^{-1}/k!$ the truncated survival probability is
+\[
+ q_L(t)=\sum_{\ell=0}^\infty e^{-x}\frac{x^\ell}{\ell!}
+     \sum_{k=1}^L\pi_k(P^\ell\mathbf1)_k,\qquad x=(L+1)t .
+ \tag{7}
+\]
+This follows by the Poisson uniformization series of its killed generator. Dropping terms beyond $\ell=100$ yields a lower bound. The omitted mass is at most $\Pp(\operatorname{Pois}(x)\ge101)$. The killed upper-barrier error $q(t)-q_L(t)$ is at most the probability that the starting population plus the number of births during $[0,T]$ exceeds $L$. That sum has Poisson($1+T$) law, by independence of future arrivals. Thus the two explicit upper tail errors are bounded using
+\[
+ \Pp(\operatorname{Pois}(z)\ge k)
+ \le\frac{z^k}{k!}\frac1{1-z/(k+1)},\qquad 0\le z<k+1 .
+ \tag{8}
+\]
+This inequality sums a geometric majorant after dropping the common factor $e^{-z}\le1$.
+
+All exponentials of nonnegative rational arguments needed in (4), the prefix bounds, $\pi_k$, and (7) are enclosed by their Taylor polynomials for $e^{-z}$ of degrees 81 (lower) and 80 (upper), using the sign of the Lagrange remainder, not a floating-point exponential. Intersect with $[0,1]$. Fractions are exact rational numbers in Python. The implementation rounds each bound outward to a multiple of $1/B$, where $B=10^8$; e.g.\ a lower value is recorded as the integer $\lfloor Bx\rfloor$ and an upper value as $\lceil Bx\rceil$. In (7), $\pi_k$, Poisson series weights and each iterative vector $P^\ell\mathbf1$ are rounded outward; nonnegative products are summed in exact arbitrary-size Python integers. Divide by the scale with the proper outward rounding and add the upper tail bounds (8). This proves certified bounds for every gap value, not merely a grid approximation to an unknown $q$.
+
+The matrices use the same scale $B$. Products and sums of mass and gap probabilities in (5), and the other-visit contributions in (6), are taken outward at every step. A nonnegative integer test vector is interpreted as its actual values (not as an operator coefficient). For the upper test, the script applies $\lceil W^+v\rceil$ and then $\lceil S^+(\lceil W^+v\rceil)\rceil$ after dividing the integer matrix entries by $B$; lower test uses floors. Thus the upper resulting integer vector $u$ dominates $K_Tv$, or the lower vector is dominated by it, pointwise a.e. The matrix/vector products use NumPy only for signed 64-bit integer arithmetic. Before each product the script checks that the maximum entry times the number of columns, plus $B$, fits, and then that the maximum row sum times the maximum vector entry, plus $B$, fits. All entries and vector values are nonnegative, so every partial sum is also within range. Matrix coefficients themselves are formed from bounded integer products with the scale and row sums. The fractions and their floor/ceiling operations use Python arbitrary-precision integers.
+
+To choose a positive test vector, the script starts from all entries $B$, applies the indicated outward comparison eight times and renormalizes each time by its largest entry, rounding down and replacing zeros by one. This is simply a deterministic heuristic for choosing a vector: \emph{the validity of the certificate does not depend on power iteration convergence or on any numerical eigenvector estimate}. After that, freeze the resulting integer vector and perform the above rigorous upper or lower comparison once more. Omitting the full-span row, compute the maximum (upper) or minimum (lower) of the exact rational ratios $u_i/v_i$. Equation (6) and integration against the positive left eigenfunction of $K_T$ certify (3). The inactive row can harmlessly participate in renormalization because the full-span column of $W^\pm$ is zero.
+
+\section{Reproduction}
+
+Run \texttt{python certify.py} with Python 3 and NumPy installed. The script performs only exact rational and checked signed-64-bit integer arithmetic. The recorded output is
+\begin{verbatim}
+T = 47/100 bins = 96 upper Collatz ratio =
+74053553/74366648
+decimal enclosure 995789 995790 in millionths
+active types = 4848
+T = 49/100 bins = 96 lower Collatz ratio =
+12240447/12138050
+decimal enclosure 1008436 1008437 in millionths
+active types = 4848
+CERTIFIED: 47/100 < T_c < 49/100
+\end{verbatim}
+(Line breaks above are for page width.) The strict comparisons are exact; the printed decimal enclosures are merely optional integer-scaled displays. No claim is made about further digits or the fluctuation window.
+
+\begin{thebibliography}{9}
+\bibitem{BH}
+I. Benjamini and J. Hermon, Rapid social connectivity, \emph{Electronic Journal of Probability} 24 (2019), paper 32, 1--33, DOI 10.1214/19-EJP294, Open Problem 8.9; arXiv:1608.07621v5, p.\ 33.
+\bibitem{companion}
+B. Stone, The critical giant-class time for continuous-time social connectivity on the complete graph, companion manuscript, 23 December 2026.
+\end{thebibliography}
+\end{document}

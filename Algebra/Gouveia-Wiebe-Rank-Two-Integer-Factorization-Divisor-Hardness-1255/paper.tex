@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Nonnegative integer rank two is divisor-hard\\and NP-complete under zero-error randomized reductions}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Gouveia and Wiebe studied the problem of deciding whether a nonnegative integer matrix of ordinary rank two factors through two nonnegative integer generators. They reduced arbitrary dimensions to $3\times3$ matrices and obtained a practical algorithm, without polynomial bit-complexity guarantees. We prove a deterministic polynomial-time many-one reduction from the interval divisor problem to precisely this rank-two decision problem, even for strictly positive $3\times3$ matrices. In particular a deterministic polynomial-time algorithm for rank two would give a deterministic polynomial-time integer factorization algorithm. By the known zero-error randomized NP-hardness of the interval divisor problem, the rank-two decision problem is NP-complete under zero-error randomized reductions of expected polynomial running time. It is NP-complete under deterministic polynomial-time reductions conditional on a standard polylogarithmic prime-gap hypothesis. No unconditional deterministic NP-hardness claim is made.
+\end{abstract}
+
+\section{The decision problems}
+
+For a nonnegative integer matrix $M$, its nonnegative integer rank is the smallest $r$ for which $M=WH$ with $W,H$ nonnegative integer matrices having inner dimension $r$. Gouveia and Wiebe \cite{GW}, Problems 1.2 and 2.2, investigate whether an ordinary rank-two matrix has nonnegative integer rank two. Their polynomial-time dimension reduction and pseudo-polynomial search algorithm leave the complexity measured in binary bit length unresolved. The live Reduction Research question Q025 \cite{RR} likewise asks for a hardness reduction on $3\times3$ rank-two matrices.
+
+We use the decision problem \textsc{Divisor}: given binary integers $N,L,U$ with $1\le L\le U\le N$, determine whether there exists a positive divisor $d$ of $N$ with $L\le d\le U$. Nevo \cite[Appendix A, Proposition A.1]{Nevo} records the known NP-hardness of \textsc{Divisor} under zero-error randomized reductions of expected polynomial running time, and conditional deterministic NP-hardness under a polylogarithmic prime-gap hypothesis. Our new reduction is deterministic and does not rely on any number-theoretic hypothesis.
+
+\section{An exact three-column encoding}
+
+\begin{theorem}\label{main}
+For every legal \textsc{Divisor} input $(N,L,U)$, the nonnegative integer matrix
+\[
+ M(N,L,U)=
+ \begin{pmatrix}
+ 2&2N&2N\\
+ 2U&2N(U+1)&2N(U-L)\\
+ 2U&2N(U-1)&2N(U+L)
+ \end{pmatrix}
+\]
+has ordinary rank two and has nonnegative integer rank two if and only if there exists $d\mid N$ with $L\le d\le U$.
+
+Moreover, all factorizations of inner dimension two, up to interchanging the two generators, are exactly
+\[
+ W_d=\begin{pmatrix}
+ 1&1\\ U-d&U+d\\ U+d&U-d
+ \end{pmatrix},\qquad
+ H_d=\begin{pmatrix}
+ 1&N-N/d&N+LN/d\\
+ 1&N+N/d&N-LN/d
+ \end{pmatrix}
+\]
+for these divisors $d$.
+\end{theorem}
+
+\begin{proof}
+Use the injective linear map
+\[
+ \phi:\mathbb R^2\longrightarrow\mathbb R^3,\qquad
+ \phi(x,y)=(x,Ux+y,Ux-y).
+\]
+Its image intersects the nonnegative orthant in the image of the cone
+\[
+ K=\{(x,y):x\ge0,\ |y|\le Ux\}.
+\]
+It identifies the integer lattice of this two-dimensional image with $\mathbb Z^2$: if $\phi(x,y)$ has integer coordinates, the first coordinate gives $x\in\mathbb Z$ and the second gives $y\in\mathbb Z$. Conversely integer $(x,y)$ has integer image. In particular no unsaturated sublattice is being substituted for the actual ambient integer lattice.
+
+The columns of $M(N,L,U)$ are the images of
+\[
+ a=(2,0),\qquad c_+=(2N,2N),\qquad c_-=(2N,-2LN).
+\]
+These are points of $K$, since $1\le L\le U$. They span $\mathbb R^2$ because $a,c_+$ are independent, so $M$ has ordinary rank two.
+
+Suppose $M=WH$ with nonnegative integer factors of inner dimension two. Both factors have rank two since their product does. The two columns of $W$ span the column space of $M$, hence correspond under $\phi$ to independent lattice points $b_1,b_2\in K$. Every one of $a,c_+,c_-$ is a nonnegative integer linear combination of $b_1,b_2$, with coefficients in the corresponding column of $H$.
+
+A nonzero lattice point of $K$ has positive first coordinate. Its slope is its second coordinate divided by its first. The slopes of $c_+$ and $c_-$ are respectively $1$ and $-L$, so the smaller generator slope is at most $-L<0$ and the larger at least $1>0$: a nonnegative combination cannot have a slope outside the interval between the generator slopes. Relabel the two generators so the former is $b_1$ and the latter $b_2$.
+
+It follows that $a=(2,0)$ uses \emph{both} generators with positive integer coefficients. Writing $b_i=(x_i,y_i)$ and $a=\lambda b_1+\mu b_2$, we obtain
+\[
+ 2=\lambda x_1+\mu x_2,\qquad
+ \lambda,\mu,x_1,x_2\in\mathbb Z_{\ge1}.
+\]
+Thus all four integers equal one. The second coordinate of $a$ then gives $y_1+y_2=0$; the strict slope signs imply
+\[
+ b_1=(1,-d),\qquad b_2=(1,d)
+\]
+for an integer $d>0$. Their membership in $K$ requires $d\le U$, and bracketing the slope $-L$ requires $d\ge L$.
+
+The coefficients of $c_+$ in this ordered generator basis are uniquely $N-N/d,N+N/d$. Integrality requires $d\mid N$. The coefficients of $c_-$ are uniquely $N+LN/d,N-LN/d$; these are already integers once $d\mid N$ and are nonnegative exactly when $d\ge L$ (the first is always positive). Conversely if $d$ is such a divisor, $b_1,b_2\in K$ and all three coefficient columns are nonnegative integers. Taking their images yields the stated $W_d,H_d$ and their product is $M$. This proves the equivalence and exhausts all factorizations up to swapping the two inner coordinates.
+\end{proof}
+
+Every entry of the constructed matrix is at most $4N^2$; all arithmetic in the map is polynomial in the bit length of the input. If $L<U$, then $U\ge2$ and every entry of $M$ is strictly positive. The $L=U$ case can be decided by one integer division and mapped to fixed strictly positive rank-two yes/no matrices, for instance $M(4,1,2)$ and $M(7,2,3)$ respectively, as verified by Theorem~\ref{main}. This proves divisor-hardness even with strictly positive entries. The construction also directly recovers a divisor from every valid factorization, namely $d$ is the absolute difference between the second entries of the two columns of $W$, divided by two.
+
+\section{Complexity consequences}
+
+\begin{theorem}\label{complexity}
+Deciding whether a binary-encoded strictly positive $3\times3$ integer matrix of ordinary rank two has nonnegative integer rank two belongs to NP and is \textsc{Divisor}-hard under deterministic polynomial-time many-one reductions. It is NP-complete under zero-error randomized reductions of expected polynomial running time. If there exist constants $C,c>0$ such that every sufficiently large $x$ admits a prime in $[x,x+C(\log x)^c]$, it is NP-complete under deterministic polynomial-time many-one reductions.
+\end{theorem}
+
+\begin{proof}
+Rank and entry constraints are checked deterministically in polynomial time. On any rank-two yes instance $M=WH$ of inner dimension two, each column of $W$ and each row of $H$ is nonzero, because otherwise the product has rank at most one. For any entry $W_{ij}$, choose a positive $H_{jk}$ in that row. Nonnegativity and integrality give $M_{ik}\ge W_{ij} H_{jk}\ge W_{ij}$. Similarly every $H_{jk}$ is bounded above by some entry of $M$ by choosing a positive $W_{ij}$ in its column. Therefore all factor entries fit in the input's maximum entry bit length, and the factors are a polynomial-size certificate checked by integer multiplication. This establishes NP membership also for arbitrary explicitly listed nonnegative matrices of ordinary rank two.
+
+Theorem~\ref{main} and the positive-entry adjustment prove the deterministic many-one lower bound. For the unconditional randomized statement, compose the known zero-error randomized expected-polynomial-time reduction from NP problems to \textsc{Divisor} with our deterministic reduction. Composing with a deterministic polynomial-time algorithm increases expected running time only polynomially in the following standard sense: the cited randomized reduction constructs inputs of deterministically polynomially bounded bit length (only the prime sampling time is random). Thus our map adds deterministically polynomial time and retains zero error. Under the stated prime-gap hypothesis Nevo's Proposition A.1 gives deterministic polynomial-time NP-hardness of \textsc{Divisor}, and the same composition is deterministic. NP membership completes the assertions.
+\end{proof}
+
+\begin{corollary}
+A deterministic polynomial-time decision algorithm for nonnegative integer rank two of strictly positive $3\times3$ matrices would yield a deterministic polynomial-time algorithm for integer factorization.
+\end{corollary}
+
+\begin{proof}
+For $N\ge4$, query \textsc{Divisor} on $[2,\lfloor\sqrt N\rfloor]$ via Theorem~\ref{main} and its positive-entry adjustment. If the answer is no, $N$ is prime. Otherwise binary-search the smallest $U$ for which $[2,U]$ contains a divisor; at this smallest value $U$ itself is the least prime factor of $N$. Divide it out and repeat, handling $N=1,2,3$ directly. There are at most $\log_2 N$ prime factors counted with multiplicity, each found with $O(\log N)$ decision queries of polynomial bit length. This is a deterministic polynomial-time Turing reduction of integer factorization, without any prime-gap assumption.
+\end{proof}
+
+\section{Scope and prior work}
+
+The geometric reformulation used here is precisely Gouveia--Wiebe's \cite{GW} Problem 2.2, and their arbitrary-dimension reduction and practical algorithm remain prior work. The arithmetic complexity lower bound is the new element: forcing the short central lattice point $(2,0)$ to use both generators collapses all freedom to a symmetric primitive pair $(1,\pm d)$, which can encode both the interval and exact divisibility with two further columns. The argument needs neither a large matrix nor zero entries nor a nonstandard encoding. The known hardness theorem for \textsc{Divisor}, not an invented deterministic SAT reduction, supplies the randomized and conditional complexity conclusions. We credit Nevo's recent application of this arithmetic complexity boundary to flag vector recognition and the sources credited there.
+
+No unconditional deterministic NP-hardness result follows merely from \textsc{Divisor}-hardness. Thus the proof supplies the precise randomized classification and the deterministic complexity barrier; the question of unconditional deterministic NP-completeness versus other complexity classifications is left open. In particular it does not assert the deterministic 3-SAT reduction requested by Q025. Targeted primary-literature and indexed-author/source searches, the public Q025 question and repository source-ID checks found no matching earlier rank-two divisor reduction; archive coverage remains incomplete and priority provisional.
+
+\begin{thebibliography}{9}
+\bibitem{GW} J. Gouveia and A. Wiebe, \emph{Matrices of nonnegative integer rank two}, arXiv:2602.05957v2, February 2026, Problems 1.2, 2.2 and Section 3. \url{https://arxiv.org/abs/2602.05957v2}.
+\bibitem{Nevo} E. Nevo, \emph{Hardness of deciding flag f-vectors of balanced polytopes}, arXiv:2612.21494v1, December 14, 2026, Appendix A, Proposition A.1. \url{https://arxiv.org/abs/2612.21494v1}.
+\bibitem{RR} Reduction Research, Q025, \emph{3-SAT to Nonnegative integer rank two for 3x3 matrices}, public question page, inspected December 23, 2026. \url{https://codingthrust.github.io/problem-reductions/open-questions/nonnegative-integer-rank-two.html}.
+\end{thebibliography}
+\end{document}
