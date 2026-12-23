@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\wsat}{\operatorname{wsat}}
+\newcommand{\rhosat}{\operatorname{\rho\text{-}sat}}
+\title{The polymatroidal lower bound for weak saturation is not always exact: a six-vertex counterexample to Terekhov's Question 9.6}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 9.6 of Terekhov, arXiv:2604.07104v2, in the negative. A particular six-edge, six-vertex, three-uniform hypergraph $H$ satisfies $\wsat(6,H)=7$ while the best weak-saturation lower bound obtainable from a normalized polymatroid is exactly $20/3$. We give a short rank-inequality certificate for the strict upper bound, an exhaustive finite closure proof of the weak saturation number, and an explicit rational rank table proving the matching polymatroid lower bound. The companion pure-Python checker uses only exact integer operations and standard-library enumeration; no numerical linear-programming solver is required to verify the result. The counterexample concerns exact finite equality, not Terekhov's separate asymptotic Conjecture 9.5.
+\end{abstract}
+
+\section{The counterexample and definitions}
+Let $[6]_0=\{0,1,2,3,4,5\}$. A triple is written by concatenating its three vertices. Let
+\[
+ H=\{015,025,034,123,124,125\}.
+\]
+Write $E=\binom{[6]_0}{3}$ for the twenty triples. If $S\subseteq E$, its $H$-closure $\operatorname{cl}(S)$ is the result of repeatedly adding a missing triple that completes a copy of $H$, until none can be added. The monotonicity of the addition rule implies that the terminal closure is independent of addition order: each edge added by one legal sequence must occur in the fixed point of every completed sequence, by induction. The weak saturation number $\wsat(6,H)$ is precisely the smallest $|S|$ with $\operatorname{cl}(S)=E$.
+
+A normalized $1$-polymatroid rank is a function $\rho:2^E\to\mathbb R$ satisfying $0\le\rho(A)\le |A|$, monotonicity, and submodularity
+\[
+ \rho(A\cup B)+\rho(A\cap B)\le\rho(A)+\rho(B).
+\]
+It is weakly $H$-saturated if every labeled copy $C$ of $H$ and $e\in C$ satisfy $\rho(C\setminus\{e\})=\rho(C)$. These are exactly Definitions 3.6 and 3.7 of Terekhov \cite{terekhov}. His Definition 9.2 calls the maximum of $\rho(E)$ over such ranks $\rhosat(6,H)$. By Theorem 3.8 in that paper it is a lower bound on $\wsat(6,H)$.
+
+\begin{theorem}
+For the hypergraph $H$ above,
+\[
+ \boxed{\qquad \wsat(6,H)=7,\qquad
+ \rhosat(6,H)=\frac{20}{3}.\qquad}
+\]
+Consequently the general exact equality asked in Terekhov's Question 9.6 is false.
+\end{theorem}
+
+\section{Encoding and exhaustive weak-saturation certificate}
+Order the triples lexicographically and encode any edge set by the integer whose $i$th binary bit records the presence of the $i$th triple, starting at index zero. Thus
+\[
+\begin{array}{c|rrrrrrrrrr}
+i&0&1&2&3&4&5&6&7&8&9\\
+\hline
+e_i&012&013&014&015&023&024&025&034&035&045\\
+i&10&11&12&13&14&15&16&17&18&19\\
+\hline
+e_i&123&124&125&134&135&145&234&235&245&345
+\end{array}
+\]
+The pattern $H$ is mask $7368$, and the complete hypergraph is mask $1048575=2^{20}-1$. Each copy of $H$ in $E$ is an image of $H$ under a permutation of $[6]_0$, since both have six vertices and $H$ has no isolated vertices.
+
+The companion checker \texttt{terekhov-weak-saturation-polymatroid-gap-exact-checker-0209.py} generates all these images and every implication of the form: all but one edge of a copy present implies the last edge. It then computes closures by a complete iteration of the implications. Specifically, there are $180$ different labeled copies and $1080$ different antecedent masks in this example. The program enumerates all $\binom{20}{6}=38{,}760$ six-edge sets, checks one representative of each exact orbit under the $720$ vertex permutations, and finds $94$ orbits. The maximum size of their closures is $12$, less than $20$. No six-edge set percolates. No smaller set percolates either: if it did, any six-edge enlargement would percolate by monotonicity. In contrast the seven-edge set
+\[
+ \{012,013,014,015,023,024,123\}
+\]
+(mask $1087$) has full closure, as checked by the same implications. This proves $\wsat(6,H)=7$. All loops in the calculation are bounded finite enumerations of exactly specified sets.
+
+\section{A rank-inequality proof that the polymatroid bound is at most $20/3$}
+Let $\rho$ be any weakly $H$-saturated $1$-polymatroid rank. First average its conjugates under all vertex permutations. This preserves all the rank axioms and compatibility equalities, since every permuted copy of $H$ is again a copy, and preserves $\rho(E)$. We may thus assume $\rho$ invariant under the vertex permutations. If $C\setminus\{e\}\subseteq S$, where $C$ is a copy of $H$ and $e\notin S$, submodularity gives
+\[
+ \rho(S\cup\{e\})-\rho(S)
+ \le \rho(C)-\rho(C\setminus\{e\})=0.
+\]
+Monotonicity gives the other inequality. Iteration proves $\rho(S)=\rho(\operatorname{cl}(S))$. Hence two masks with isomorphic closures have identical ranks.
+
+Write $R(m)$ for the rank of the edge set encoded by mask $m$, and $F=R(1048575)$. For a mask $S$ and distinct single-bit masks $b,c$ not contained in $S$, the following inequalities hold:
+\[
+\begin{array}{ll}
+\mathrm{cap}: &R(S+b)-R(S)\le1,\\
+\mathrm{sub}: &R(S)+R(S+b+c)-R(S+b)-R(S+c)\le0.
+\end{array}
+\]
+Here $+$ is ordinary addition of disjoint bitmasks. The first is submodularity with a singleton, using $\rho(\{e\})\le1$, and the second is submodularity of the two one-edge extensions. We have $R(0)=0$.
+
+The following exact table gives the canonical closure masks needed to evaluate fifteen such inequalities; canonical means the numerically least image of the closure under the vertex permutations. For a cap row the last columns give the closures of $S+b,S$; for a sub row they give those of $S,S+b+c,S+b,S+c$. Unused entries are marked by dashes.
+\[
+\begin{array}{crrr|rrrr}
+\toprule
+\text{type}&S&b&c&\multicolumn{4}{c}{\text{canonical closure masks}}\\
+\midrule
+\mathrm{cap}&0&1&-&1&0&-&-\\
+\mathrm{sub}&0&1&2&0&3&1&1\\
+\mathrm{sub}&1&2&32&1&21&3&3\\
+\mathrm{cap}&3&65536&-&1044&3&-&-\\
+\mathrm{cap}&21&2&-&23&21&-&-\\
+\mathrm{cap}&23&262144&-&1580&23&-&-\\
+\mathrm{cap}&1044&512&-&1556&1044&-&-\\
+\mathrm{cap}&1556&2048&-&3348&1556&-&-\\
+\mathrm{cap}&1580&256&-&78740&1580&-&-\\
+\mathrm{sub}&3164&1&256&3164&1048575&78740&3420\\
+\mathrm{cap}&3164&2&-&7388&3164&-&-\\
+\mathrm{cap}&3348&32768&-&241500&3348&-&-\\
+\mathrm{cap}&3356&1&-&1048575&3356&-&-\\
+\mathrm{sub}&3356&32&512&3356&1048575&7388&241500\\
+\mathrm{sub}&3420&1&512&3420&1048575&1048575&241500\\
+\bottomrule
+\end{array}
+\]
+Each entry can be verified by generating the $180$ copies, applying the $1080$ implications until stable, and taking the least permuted mask; the companion checker does so exactly. No hypothetical rank values are used for these identities.
+
+Set $a=R(1)$, $b=R(3)$, and $c=R(21)$. The first three rows show $a\le1$, $b\le2a$, and $c\le2b-a$. The cap chains through masks $23,1580$ and $1044,1556,3348$ give
+\[
+ R(78740)\le c+3,\qquad R(241500)\le b+4.
+\]
+The five remaining relations needed from the table are
+\[
+\begin{aligned}
+ R(3164)+F&\le R(78740)+R(3420),&
+ R(3420)&\le R(241500),\\
+ R(7388)&\le R(3164)+1,&
+ F&\le R(3356)+1,\\
+ R(3356)+F&\le R(7388)+R(241500).
+\end{aligned}
+\]
+The last three imply $2F\le R(3164)+R(241500)+2$. Combining with the first two yields
+\[
+\begin{aligned}
+ 3F
+ &\le R(78740)+2R(241500)+2\\
+ &\le c+2b+13\\
+ &\le4b-a+13\\
+ &\le7a+13\\
+ &\le20.
+\end{aligned}
+\]
+Therefore every admissible polymatroid rank, with no restriction on its representation, has $\rho(E)\le20/3<7$. This already answers Question 9.6 in the negative.
+
+\section{An exact primal certificate for equality at $20/3$}
+For completeness, the accompanying checker includes a table of $217$ canonical closure masks, grouped by the integer values of $12\rho(S)$. These are the exact values specifying an invariant rank function on all edge sets by $\rho(S)=\rho(\text{canonical }\operatorname{cl}(S))$. The table was obtained by symmetry-reduced optimization but is verified without numerical optimization. The checker generates all $2136$ orbits of the $2^{20}$ edge sets by applying the five adjacent vertex transpositions. These generate the full permutation group, and the search begins in increasing order, so every stored representative is the least mask in its orbit. Exactly the $217$ masks in the table are canonical closures. For each of the $2136$ representatives, it checks the integer inequalities
+\[
+\begin{split}
+ 0&\le12\rho(S)\le12|S|,\\
+ 0&\le12\rho(S+b)-12\rho(S)\le12,\\
+ 12\rho(S)+12\rho(S+b+c)&\le12\rho(S+b)+12\rho(S+c)
+\end{split}
+\]
+over every permitted bit and bit pair. By invariance these checks cover all labeled $S$. There are $102{,}928$ local submodularity checks. The monotonicity inequalities give global monotonicity by nesting edges. The local submodularity inequalities imply that the increment of adding any fixed edge is nonincreasing as the preceding set grows (iterate over the other edges one by one), which implies full submodularity by telescoping increments from $A\cap B$ to $A$ and from $B$ to $A\cup B$. The rank is normalized, with $12\rho(0)=0$. Finally, the checker checks the compatibility equality for all $1080$ copy/removed-edge pairs, and finds $12\rho(E)=80$. Thus the rational table is an actual normalized weakly $H$-saturated polymatroid attaining rank $20/3$, proving the exact value.
+
+The certificate is entirely reproducible with Python's standard library: run
+\begin{verbatim}
+python -B terekhov-weak-saturation-polymatroid-gap-exact-checker-0209.py
+\end{verbatim}
+The expected final line is \texttt{FULL EXACT CERTIFICATE PASS}. The proof of strict inequality uses only the shorter dual certificate above and the six-set closure enumeration, and is independent of the primal table.
+
+\section{Scope and references}
+Terekhov's latest located version arXiv:2604.07104v2, dated 6 July 2026, asks in Question 9.6 whether $\wsat(n,H)=\rhosat(n,H)$ always holds, explicitly noting the absence of a counterexample there. The source's Conjecture 9.5 concerns asymptotic equality as $n\to\infty$ for a fixed $H$, and is not answered by a finite counterexample. The six-vertex example establishes exactly the negative answer to Question 9.6 and the precise gap $1/3$ in that instance. A targeted search on 23 December 2026 for the original paper, question number, and polymatroid weak-saturation counterexamples did not locate a matching public result; earlier failures of the linear-algebraic/matroid method do not by themselves give failures of the larger class of polymatroid bounds. Priority remains provisional and external review is not claimed.
+
+\begin{thebibliography}{9}
+\bibitem{terekhov} N. Terekhov, Asymptotically optimal lower bounds on weak saturation numbers for hypergraphs, arXiv:2604.07104v2, 6 July 2026. \url{https://arxiv.org/abs/2604.07104}.
+\end{thebibliography}
+\end{document}

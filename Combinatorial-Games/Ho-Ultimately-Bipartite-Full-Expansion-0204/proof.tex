@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Full expansion classes and unbounded redundancy in ultimately bipartite subtraction games}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ho conjectured that ultimately bipartite subtraction games have non-expandable subtraction sets. A prior formal counterexample family established the adjoinability of \(9\) for \(S=\{3,6k-1,6k+3\}\). We give a two-parameter generalization with a complete nim-sequence and expansion classification. For every odd \(a\ge3\) and \(k\ge1\), the game \(S=\{a,2ka-1,2ka+a\}\) has least eventual period \(2\) and least preperiod \(2ka(a-1)+2\). Its exact expansion set is \(\{(2j+1)a:0\le j\le k\}\cup\{2ka-1\}\), and every subtraction set sharing its entire nim-sequence is a superset of \(S\) inside that set. In particular a three-element subtraction set can have arbitrarily many individually and simultaneously adjoinable moves, with exactly \(2^{k-1}\) equivalent subtraction sets. The proofs use an elementary collection of row formulas and no exhaustive computation.
+\end{abstract}
+\noindent\textbf{Status.} Author's uniform symbolic proof and exact finite regression checker passed. Independent cold mathematical audit passed, reconstructing all symbolic cases and independently replaying 144 parameter sets (516,480 nim-values and 6,939,012 lag comparisons). No claim of original resolution of Ho's conjecture, formal Lean verification of this extension, or external peer review.
+\section{Definitions and prior work}
+A subtraction game is specified by a finite nonempty set \(S\subset\mathbb N_{>0}\). Its Sprague--Grundy sequence is \(G_S(n)=\operatorname{mex}\{G_S(n-s):s\in S,\ s\le n\}\) for \(n\ge0\), where \(\operatorname{mex}\) is the smallest nonnegative integer missing from the option values. An ultimately bipartite sequence eventually alternates between \(0,1\), with least eventual period two. The preperiod is the least index from which some periodicity holds. In the families below it is positive, so the terminology is unaffected by whether purely periodic sequences are separately called bipartite.
+The expansion set is \(S^{\mathrm{ex}}=\{s>0:G_{S\cup\{s\}}=G_S\}\). Ho \cite{ho}, Section 4, Conjecture 1, asserts that an ultimately bipartite subtraction game is non-expandable. His Lemma 5 excludes adjoinable moves greater than the largest original move when the preperiod is positive. His Definition 1 also permits the routine repetitions of moves beyond the preperiod by a period increment, but when all original moves are strictly below the preperiod, non-expandability requires \(S^{\mathrm{ex}}=S\).
+
+The conjecture has an earlier public formal refutation by LuminaBench \cite{lumina}, independently described in a dated report by FL05Abacus and Greco \cite{report}: the family \(\{3,6k-1,6k+3\}\) for \(k\ge2\) has preperiod \(12k+2\), period two, and admits the extra move \(9\). Their Lean file proves this family and the move \(9\); the report also records numerical adjoinability of further multiples \(15,21,\ldots\). We credit that earlier solution and build on it, rather than claiming its counterexample. Our contribution is the full two-parameter generalization, precise characterization of every allowed expansion, and characterization of all subtraction sets with the same full nim-sequence, with an elementary proof. A targeted search of the source, formal proof and recent literature on 23 December 2026 found no matching statement of this complete classification; external priority remains provisional.
+
+\begin{theorem}\label{main}
+For every odd \(a\ge3\) and \(k\ge1\), put \(B=2ka,\ A=B-1,\ M=B+a,\ S=\{a,A,M\}\). Then
+\[
+ \text{preperiod}=(a-1)B+2,\qquad
+ \text{period}=2,\qquad
+ E:=S^{\mathrm{ex}}=\{(2j+1)a:0\le j\le k\}\cup\{A\}.
+\]
+Furthermore, for every finite subtraction set \(T\subset\mathbb N_{>0}\),
+\[
+ G_T=G_S\qquad\Longleftrightarrow\qquad S\subseteq T\subseteq E.
+\]
+Thus \(S\) is the unique inclusion-minimal ruleset realizing this sequence, \(E\) is the unique maximal one, and there are exactly \(2^{k-1}\) distinct equivalent rulesets. Their maximal number of optional moves relative to the three-element generator is \(k-1\), unbounded in this family.
+\end{theorem}
+For \(a=3\) the preperiod and initial pattern specialize to the credited formal family. For \(a=5,k=3\), for example, the three-element set \(\{5,29,35\}\) has preperiod \(122\) and expansion set \(\{5,15,25,29,35\}\); either or both of the missing moves \(15,25\) may be added with no change at any heap size.
+
+\section{A closed nim-sequence formula}
+Write \(n=qB+r\), \(0\le r<B\), and
+\[
+ r=2ab+ea+j,\qquad 0\le b<k,\quad e\in\{0,1\},\quad0\le j<a.
+\]
+Since \(B\) is even and \(a\) is odd, \(n\bmod2=(e+j)\bmod2\). For \(0\le q<a\) put \(m=a-q\). Define \(g(n)\) as follows:
+\begin{equation}\label{formula}
+g(n)=
+\begin{cases}
+ 2,&2\le q<a,\ q\ \mathrm{even},\ b=e=0,\ j=m,\\
+ e+2(q\bmod2),&q<a,\ j<m,\\
+ n\bmod2,&\text{otherwise}.
+\end{cases}
+\end{equation}
+The first branch is a single exception in each positive even row. In all other positions each half-row has a constant prefix of length \(a-q\) and an alternating suffix. We prove \eqref{formula} by checking every mex equation for the ruleset \(S\).
+
+\paragraph{Row zero.} For \(n<B-1\) the only potentially legal move is \(a\); the formula is \(\lfloor n/a\rfloor\bmod2=e\). At \(n=B-1\) the additional move \(A\) leads to \(0\), with value zero, already the value reached by move \(a\). Hence \(g(B-1)=1\) also holds.
+
+\paragraph{Rows \(1\le q<a\).} Put \(t=q\bmod2\) and \(m=a-q\), so \(m\bmod2=1-t\). To make boundary cases explicit, the indices reached by moves \(a,A,M\), in coordinates \((q,b,e,j)\), are listed below.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Move & Condition & New coordinates\\
+\midrule
+\(a\)&\(e=1\)&\((q,b,0,j)\)\\
+&\(e=0,b>0\)&\((q,b-1,1,j)\)\\
+&\(e=b=0\)&\((q-1,k-1,1,j)\)\\
+\(A\)&\(j<a-1\)&\((q-1,b,e,j+1)\)\\
+&\(j=a-1,e=0\)&\((q-1,b,1,0)\)\\
+&\(j=a-1,e=1,b<k-1\)&\((q-1,b+1,0,0)\)\\
+&\(r=B-1\)&\((q,0,0,0)\)\\
+\(M\)&\(e=1\)&\((q-1,b,0,j)\)\\
+&\(e=0,b>0\)&\((q-1,b-1,1,j)\)\\
+&\(e=b=0,q>1\)&\((q-2,k-1,1,j)\)\\
+&\(e=b=0,q=1\)&not legal\\
+\bottomrule
+\end{tabular}
+\end{center}
+All listed legal positions are smaller than \(n\), so checking \eqref{formula} on them proves the recurrence by induction. The previous row's cutoff is \(m+1\) and the twice-previous row's cutoff is \(m+2\).
+
+If \(j<m\), then \(j\le a-2\); the option values and mex are:
+\[
+\begin{array}{ccl|ccc|c}
+t&e&\text{case}&a&A&M&\mathrm{mex}\\\hline
+0&1&\text{all}&0&3&2&1\\
+1&1&\text{all}&2&1&0&3\\
+0&0&b>0&1&2&3&0\\
+1&0&b>0&3&0&1&2\\
+0&0&b=0&3&2&1&0\\
+1&0&b=0,\ q>1&1&0&3&2\\
+1&0&b=0,\ q=1&1&0&-&2
+\end{array}
+\]
+These give the prefix \(e+2t\).
+
+If \(j=m\) and \(q\ge2\), no shift by \(A\) wraps the half-row, because \(m\le a-2\). The boundary table is
+\[
+\begin{array}{ccl|ccc|c}
+t&e&\text{case}&a&A&M&\mathrm{mex}\\\hline
+0&0&b=0&3&0&1&2\\
+0&0&b>0&0&0&3&1\\
+0&1&b=0&2&1&2&0\\
+0&1&b>0&1&1&2&0\\
+1&0&b=0&1&2&3&0\\
+1&0&b>0&1&1&1&0\\
+1&1&\text{all}&0&0&0&1
+\end{array}
+\]
+The first line is precisely the exceptional value \(2\) in \eqref{formula}. The fifth line uses the previous even row's exception in the \(A\)-option. The third line uses the current even row's exception when subtracting \(a\). In all nonexceptional lines the mex is \(n\bmod2\). For \(q=1\), the boundary \(j=m=a-1\) wraps under \(A\). When \(e=0\), the legal options have value \(1\) (with \(M\) absent if \(b=0\)), hence mex zero. When \(e=1\), the \(a\) and \(M\) options are zero; the \(A\) option is zero unless \(r=B-1\), when it is \(2\). In either case the mex is one.
+
+Finally let \(j>m\); this is possible only for \(q\ge2\). Write \(v=(e+j)\bmod2\). The \(a\)-option is \(1-v\): transitions into the same row's opposite half are regular suffix entries, and the first-half wrap into the previous row is also at its suffix because \(j\ge m+1\) (its cutoff). If \(j<a-1\) the \(A\)-option is a regular suffix entry of the previous row at \(j+1\ge m+2\), hence \(1-v\). If \(j=a-1\), then \(v=e\). For \(e=0\) the \(A\)-option is the previous row's next-half \(j=0\) value \(1+2(1-t)\), not zero. For \(e=1\) it is the previous row's next-block \(j=0\) value \(2(1-t)\), or \(2t\) in the last block, not one.
+
+For the \(M\)-option at \(j>m\), if \(e=1\) or \(b>0\) the previous-row residue \(j\ge m+1\) is in its suffix, of opposite parity, except that the previous row's special value can occur when \(e=1,b=0,t=1,j=m+1\). That value is \(2\), which also differs from \(v=0\). If \(e=b=0\), then the option is in row \(q-2\)'s last half. When \(j\ge m+2\) it is regular parity \(1-v\); when \(j=m+1\), it is the prefix value \(1+2t\) whereas \(v=t\). Thus no option equals \(v\) and move \(a\) supplies \(1-v\). For \(v=0\) this gives mex zero, and for \(v=1\) it gives mex one. This covers all rows \(1\le q<a\).
+
+\paragraph{Tail.} Row \(q=a-1\) has \(m=1\) and is even. It is ordinary parity everywhere except its first odd index \(n_*=(a-1)B+1\), which has value \(2\). Thus from \(n_0=n_*+1=(a-1)B+2\) to \(aB-1\), the formula is parity. To get a full tail window of \(M=B+a\) consecutive entries, it remains to verify \(n=aB+r\) for \(0\le r\le a+1\). In these cases the \(a\)-option is opposite parity, either in the last half of the preceding row or earlier in this new row. The \(A\)-option is also opposite parity except at \(r=0\), when it hits \(n_*\) of value \(2\), different from the required zero. For \(M\), if \(r<a\) the predecessor is in row \(a-2\)'s last half, with column \(j=r\) and cutoff \(2\); for \(r=0,1\) it has value \(3\), otherwise opposite parity. If \(r=a,a+1\) the predecessor is row \(a-1\) at offset \(0,1\), respectively, either opposite parity or value \(2\) at the exception. Hence all these mex values are parity. For every \(n\ge n_0+M\), all three predecessor indices are at least \(n_0\). Since all moves are odd, induction gives parity forever.
+
+We conclude \(G_S=g\). The least eventual period is \(2\), since the tail alternates. No periodicity of any positive period can begin at or before \(n_*\): repetition of its value \(2\) would force infinitely many such entries, whereas the tail contains only \(0,1\). Thus the least preperiod is exactly \(n_0=2ka(a-1)+2\).
+
+\section{All expandable moves}
+A positive integer \(s\) can be added to a subtraction set without changing a nim-sequence \(g\) precisely when
+\begin{equation}\label{criterion}
+ g(n+s)\ne g(n)\quad\text{for every }n\ge0 .
+\end{equation}
+Indeed if the new option ever has the current mex value, that value ceases to be the mex. Conversely, if it never does, the old options already attain every smaller nonnegative integer while all options miss the old mex; hence the recurrence is unchanged by induction. Any collection of such moves can be added simultaneously.
+
+We first prove that every odd multiple \(s=(2d+1)a\) with \(0\le d\le k-1\) satisfies \eqref{criterion}. (The remaining multiple \(M=(2k+1)a\) and \(A\) are already legal moves.) For an index \(n=qB+2ab+ea+j\), addition of \(s\) preserves \(j\), flips \(e\), and either preserves \(q\) or increases it by one, because \(s\le B-a<B\). Extend the cutoff convention by taking \(m_q=0\) for \(q\ge a\) (there is then no constant prefix or special value). Thus \(m_q\) decreases by one between rows until reaching zero.
+If both positions are prefix entries, their values have different parity since \(e\) flips. If both are regular suffix entries, their index parities differ because \(s\) is odd. If the first is prefix and the second suffix, the row must increase and \(j=m_q-1\); this is the only column that passes from a prefix to a suffix in one row increment. If \(q\) is odd the prefix value is \(2\) or \(3\), unlike a suffix value. If \(q\) is even, \(m_q\) is odd and \(j\) even, so the first prefix value \(e\) differs from the second suffix value \(1-e\). It is impossible for a first regular suffix to become a later prefix.
+The exceptions do not change these conclusions. If the first position is exceptional it has value \(2\), and the later flipped-half position is a regular suffix (same or smaller cutoff), not another exception. If the later position is exceptional in an even row, the earlier half is \(e=1\); within the same row its value at \(j=m_q\) is zero; one row earlier its value is \(3\) because that earlier row is odd and \(j<m_{q-1}\). Both differ from \(2\). This proves \eqref{criterion} for all the stated odd multiples.
+
+For necessity, let \(s>0\).
+\begin{itemize}
+\item If \(s\) is even, choose any \(n\ge n_0\); parity gives equality.
+\item If \(s>M\) is odd, choose \(n=n_*-M=(a-3)B+B-a+1\). This lies in the last half of the even row \(a-3\) with column \(j=1\) below its cutoff \(3\); hence \(g(n)=1\). Since \(n+s>n_*\) and is odd, \(g(n+s)=1\).
+\item Consider odd \(s<B\) not congruent to \(a\pmod{2a}\), and write \(r=s\bmod 2a\). If \(r<a\), choose \(n=0\); both values are zero in row zero. If \(r>a\) and \(s+(2a-r)<B\), choose \(n=2a-r\); both values are again zero. If \(r>a\) and \(s+(2a-r)=B\), write \(s=B-d\) with odd \(1\le d\le a-2\). The case \(d=1\) is \(s=A\), which is a legal move. Otherwise \(d\ge3\), so \(a\ge5\). Choose \(n=B+a-1\); this is row \(1\)'s first-half suffix value zero. Then \(n+s=2B+a-1-d\) is row \(2\)'s first-half prefix, column \(a-1-d<a-2\), also zero.
+\item The remaining odd moves \(B<s<M\) are \(s=B+d\) with odd \(1\le d\le a-2\). Choosing \(n=a-1-d\) gives zero in row zero and \(n+s=B+a-1\), zero in row \(1\).
+\end{itemize}
+All excluded positive integers therefore violate \eqref{criterion}. The exact expansion set in Theorem \ref{main} follows.
+
+\section{All equivalent rulesets}
+Let \(G_T=g\). For every \(t\in T\), \eqref{criterion} holds because an option cannot have the mex value; consequently \(T\subseteq E\). Three moves are mandatory even if moves from \(E\setminus S\) are available:
+\begin{itemize}
+\item At \(n=a\), the value is \(1\), and the only member of \(E\) at most \(a\) is \(a\). Hence \(a\in T\).
+\item At \(n=B\), the value is \(2\) (row \(1\), first column). Every member of \(E\) at most \(B\) other than \(A\) is an odd multiple of \(a\), whose predecessor of \(B\) is also an odd multiple of \(a\) in row zero, of value \(1\). Only \(A\) leads to value \(0\), at heap \(1\). Thus \(A\in T\).
+\item At \(n_*=(a-1)B+1\) the value is \(2\). Every odd multiple of \(a\) in \(E\) strictly below \(M\) leads to row \(a-2\), second half, column \(1\), whose cutoff is \(2\) and odd-row prefix value \(3\). The \(A\)-option leads to row \(a-2\), first half, column \(2\), i.e. its regular zero suffix. Only \(M\) leads to value \(1\), at \(n_*-M\) as above. Therefore \(M\in T\).
+\end{itemize}
+Thus \(S\subseteq T\subseteq E\). Conversely every such \(T\) preserves all mex values by simultaneous expansion. The cardinality is \(2^{|E|-3}=2^{k-1}\). Since the largest move \(M<n_0\) for all the parameters and there are \(k-1>0\) genuinely new moves when \(k\ge2\), this entire two-parameter family violates Ho's non-expandability condition in the positive-preperiod regime.
+
+\section*{Verification and scope}
+The attached exact integer regression checker independently computes the mex recursion and verifies the formula and expansion set over a wide finite range. The proof above is uniform, not dependent on those experiments. The result gives a complete characterization of this family's expansion and equivalence classes, not a classification of all ultimately bipartite subtraction games. The earlier single-parameter formal counterexample family is credited to LuminaBench; the \(a=3\) cases of the formula and adjoinability of \(9\) are not new. 
+\begin{thebibliography}{9}
+\bibitem{ho} N. B. Ho, \emph{On the expansion of three-element subtraction sets}, Theoretical Computer Science 582 (2015), 35--47. \href{https://doi.org/10.1016/j.tcs.2015.03.025}{doi:10.1016/j.tcs.2015.03.025}. Preprint \url{https://arxiv.org/abs/1202.2986}, Conjecture 1.
+\bibitem{lumina} LuminaBench, \emph{Ho bipartite expansion}, formal proof, commit 3095af08cf2189d8e494784f08906d47693f7c7d. \url{https://github.com/LuminaBench/solved-conjectures/tree/3095af08cf2189d8e494784f08906d47693f7c7d/solves/ho-bipartite-expansion}.
+\bibitem{report} FL05Abacus and B. Greco, \emph{What the Lean says and what the paper says: IIS-C-3684 (Ho Conj. 1, ultimately bipartite subtraction games)}, Is it solved? journal, iis:2612.01352, 12 December 2026. \url{https://isitsolved.com/journal/2612.01352/what-the-lean-says-and-what-the-paper-says-iis-c-3684}.
+\end{thebibliography}
+\end{document}
+

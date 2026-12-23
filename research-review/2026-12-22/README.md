@@ -544,3 +544,10 @@ Additional audited results will be added in subsequent batches.
 
 - [Exact Bravais center minima](../../Discrete-Geometry/KPS-Exact-Bravais-Center-Minimum-0202/README.md) and [two-orbit exclusion](../../Discrete-Geometry/KPS-Two-Orbit-Periodic-Center-Exclusion-0203/README.md), retaining restricted honeycomb results; triangular now unrestricted.
 - [Actual source renewal and opponent-kernel Lean foundations](../../Combinatorial-Games/Riis-Lean-Actual-Kernel-Foundations-0206/README.md).
+
+- **[Full unrestricted honeycomb minimum](../../Discrete-Geometry/KPS-Honeycomb-Full-Minimum-0213/README.md)**, exact 2/9.
+- [Terekhov Q9.6 finite polymatroid gap](../../Combinatorics/Terekhov-Weak-Saturation-Polymatroid-Gap-0209/README.md), exact 7 versus 20/3.
+- [Turvey universal support and small support dimension](../../Probability/Turvey-Ranking-Law-Support-Compression-0216/README.md).
+- [Ho minus](../../Combinatorial-Games/Ho-Ultimately-Bipartite-Full-Expansion-0204/README.md) and [mirrored plus](../../Combinatorial-Games/Ho-Ultimately-Bipartite-Reflected-Plus-0208/README.md) expansion families, explicit prior refutation credited.
+
+- **[Integer-representable and linearly connected matroid arbitrary-peak results](../../Matroid-Theory/Real-Representable-Linearly-Connected-Nonunimodal-0218-0221/README.md)**: explicit 22×47 matrix witness and simultaneous arbitrary many peaks/proportional connectivity.

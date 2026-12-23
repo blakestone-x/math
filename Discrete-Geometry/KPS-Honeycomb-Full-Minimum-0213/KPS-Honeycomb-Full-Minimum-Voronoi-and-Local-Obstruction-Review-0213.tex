@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{The exact smallest coverable spacing of the honeycomb point set}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kittipassorn, Phetmak and Sriamorn proved that the minimum coverable spacing of the honeycomb lies in $(2/(3\sqrt{14}),2/9]$, with only two possible windows of improvement below $2/9$. We close both remaining windows for arbitrary disk center sets and prove that the exact minimum is $2/9$. The first obstruction is analytical: a Voronoi hole forces six nearby target points to be paired by its three nearest packing centers, contradicting a circumcenter identity. The second combines a small exact minimum-enclosing-circle enumeration with a local angular packing and incompatibility obstruction: no disk in a covering can meet the required $56$ target points. All finite checks use rational or integer arithmetic and a standalone standard-library Python script.
+\end{abstract}
+
+Let $\mathcal H_d$ be the honeycomb point set of nearest-neighbor distance $d$, as in Kittipassorn--Phetmak--Sriamorn \cite{KPS}. Covering disks are closed unit disks with pairwise disjoint interiors.
+\begin{theorem}
+The unrestricted smallest coverable spacing of the honeycomb is
+\[
+ d_{\min}^{\mathcal H}=2/9.
+\]
+\end{theorem}
+The upper bound is the construction of \cite[Theorem C]{KPS}; the lower bound is proved here. Their Theorem B and Table 2 leave only
+\[
+ \left(\frac{2}{3\sqrt{14}},\frac1{\sqrt{31}}\right]
+ \quad\text{and}\quad
+ \left(\frac2{\sqrt{87}},\frac1{\sqrt{21}}\right]
+\]
+as possible coverable spacings strictly below $2/9$. We prove noncoverability on both intervals without assuming periodicity, rational center coordinates, or a bound on the number of center classes. The first argument is repeated in full from our previously independently audited first-window manuscript (0209), and the second is new.
+
+\section{The first open window}
+\begin{proposition}
+There is no covering for any $d\leq1/\sqrt{31}$.
+\end{proposition}
+\begin{proof}
+Normalize its triangular period lattice by scaling by $1/(\sqrt3d)$ and rotating. Write
+\[
+ T=\mathbb Z+\mathbb Z e^{\pi i/3},\qquad
+ H=(T+p)\cup(T-p),\qquad p=(1+e^{\pi i/3})/3.
+\]
+The target consists precisely of the barycenters of the elementary unit equilateral triangles of $T$. Disk radius is $R=1/(\sqrt3d)$, so in the proposed range $R\geq\sqrt{31/3}>3.21$. The target is relatively dense: any point in a unit elementary triangle lies within $q=1/\sqrt3$ of its barycenter, by convexity of distance. Hence any covering center set $C$ is uniformly separated by $2R$ and satisfies $\operatorname{dist}(x,C)\leq R+q$ everywhere. All its Voronoi cells are bounded polygons.
+
+Choose a Voronoi vertex $z$, and write $r=\operatorname{dist}(z,C)$. At least three nearest centers lie at distance $r$, and separation gives
+\[
+ r\geq2R/\sqrt3.
+\]
+Also $r\leq R+q$, so $R\leq2+\sqrt3<3.733$. Exactly three centers are nearest, because four points on a circle of radius $r$ would have some chord at most $\sqrt2 r<2R$. Call the three nearest centers $c_1,c_2,c_3$. Their triangle has all angles acute: every angle has sine at least $R/r\geq R/(R+q)>1/\sqrt2$, so every angle is greater than $\pi/4$ and less than $\pi/2$. For each side the perpendicular distance of $z$ to the side is at least
+\[
+ f(R,q):=\frac{2R^2}{R+q}-(R+q)>1.6.
+\]
+Indeed if $\theta=\arcsin(R/r)$ each angle is at most $\pi-2\theta$, hence the distance to its opposite side is at least $2R^2/r-r$, decreasing in $r$. The function $f(R,q)$ increases in $R$ here and decreases in $q$, and $f(3.21,.578)>1.6$ by exact rational arithmetic.
+
+Set $h=r-R$. For every point $x\in H$ we have $|x-z|\geq h$, because coverage yields some center within distance $R$ of $x$. In particular
+\[
+ h\geq R(2/\sqrt3-1)>.496,\qquad h\leq q.
+\]
+The first strict rational bound follows, for instance, from $R>3.21$ and $\sqrt3<1.7321$.
+
+Let $v_1,v_2,v_3\in T$ be the vertices of one elementary triangle containing $z$, and $p'$ its barycenter (which belongs to $H$). Write $z=\sum\lambda_i v_i$ with $\lambda_i\geq0$, $\sum\lambda_i=1$. The identity for a convex combination of points on a circle gives
+\[
+ q^2-|z-p'|^2=\sum_{i<j}\lambda_i\lambda_j<1/3-.496^2<.088.
+\]
+If $\lambda=\max\lambda_i$, this implies $\lambda(1-\lambda)<.088$. Since $\lambda\geq1/3$ and $\lambda(1-\lambda)\geq.09$ on $[1/3,.9]$, we have $\lambda>.9$. Thus $z$ lies within distance $\delta<.1$ of the corresponding vertex $b=v_i\in T$, because the triangle has diameter one. In particular $b$ is strictly inside the acute triangle of nearest covering centers (whose distance from $z$ to each side exceeds $1.6$).
+
+Consider the six honeycomb points surrounding $b$: the barycenters of the six elementary $T$-triangles incident at $b$. They have distance $q$ from $b$ and their directions are equally spaced by $60^\circ$. Every covering center has distance at least $r-\delta>R+.396$ from $b$.
+
+We use an elementary two-point estimate. If two points $y_1,y_2$ on the circle of radius $q$ about $b$ see angle $\beta\in[0,\pi]$ at $b$, and a radius-$R$ disk centered at $c$ contains both, then
+\[
+ |c-b|\leq q\cos(\beta/2)+
+ \sqrt{R^2-q^2\sin^2(\beta/2)}.
+ \tag{1}
+\]
+This follows by writing the midpoint $m=(y_1+y_2)/2$ and taking the mean of squared distances from $c$ to $y_1,y_2$: we obtain $|c-m|^2+|y_1-y_2|^2/4\leq R^2$, and then the triangle inequality gives (1).
+
+A disk cannot contain three of the six surrounding points. Indeed any three contain a pair with smaller central angle at least $120^\circ$ (otherwise all three pairwise angles would be $60^\circ$). By (1), such a center has distance at most $R+q/2<R+.289$ from $b$, contrary to $|c-b|>R+.396$.
+
+On the other hand at most three centers can belong to the closed disk about $b$ of radius $R+q+.1$. If there were four, then some pair of their radial directions would have smaller angle at most $90^\circ$, so that their squared separation is at most $2(R+q+.1)^2<4R^2$; the strict inequality follows from $R>3.21$, $q<.578$. No center equals $b$ by the previous distance lower bound. This violates separation.
+
+All disks meeting any of the six points have centers within $R+q$ of $b$. Covering the six points needs at least three such centers, as each meets at most two. Thus there are exactly three, and each covers two. Also all three nearest centers $c_i$ to $z$ lie within $R+q+\delta<R+q+.1$ of $b$. Since this last disk contains at most three centers in total, the two triples coincide. Each $c_i$ covers a pair of surrounding points with angle at least $60^\circ$, so (1) gives
+\[
+ |c_i-b|\leq M:=\frac12+\sqrt{R^2-1/12}
+ <R+.489.
+\]
+For the strict bound, $\sqrt{R^2-1/12}\leq R-1/(24R)$ by squaring, and $R<3.733$ implies $1/(24R)>.011$.
+
+Because $b$ belongs to the nearest-center triangle, write $b=\sum_i\mu_i c_i$ for nonnegative $\mu_i$ summing to one. Each $|c_i-z|=r$. The convex-combination identity now yields
+\[
+ r^2-\delta^2=\sum_i\mu_i|c_i-b|^2\leq M^2.
+\]
+But $r>R+.496$ and $M<R+.489$, whence
+\[
+ r^2-M^2>(R+.496)^2-(R+.489)^2
+ =.007(2R+.985)>.05>\delta^2,
+\]
+contradiction. This proves the first proposition.
+
+\end{proof}
+
+\section{The final open window}
+\begin{proposition}
+There is no covering for $2/\sqrt{87}<d\leq1/\sqrt{21}$.
+\end{proposition}
+\begin{proof}
+Use the same normalization, so
+\[
+ \sqrt7\leq R=\frac1{\sqrt3d}<\frac{\sqrt{29}}2=:R_*.
+\]
+It is convenient to include equality at the upper radius in all local checks. We will show that no disk in a covering of $H$ can contain at least $56$ target points, and then apply the density obstruction.
+
+\subsection*{Step 1: All high-count disks have centers close to a target point}
+Scale the coordinates in the $1,\zeta$ basis ($\zeta=e^{\pi i/3}$) by $3$; thus a point $(a,b)$ has true position $(a+b\zeta)/3$. Target points are precisely the integer pairs with $a\equiv b\not\equiv0\pmod3$. Write $N(a,b)=a^2+ab+b^2$.
+
+Suppose a disk centered at $c$ contains at least $56$ target points. Choose any $56$ of them and take their unique minimum enclosing disk. Its radius is at most $R_*$, and its center is determined by a singleton, a pair midpoint, or the circumcenter of a noncollinear triple of the chosen points: the center belongs to the convex hull of boundary support points, and planar Carath\'eodory reduces to at most three. Two support points must be diametrically opposite, and three noncollinear equidistant support points determine their circumcircle. Translating by the scaled period lattice $3\mathbb Z^2$ places this minimum enclosing center in $[0,3)^2$. Its radius squared in the scaled coordinates is at most $9R_*^2=261/4$. Coordinate displacement from such a center is at most $\sqrt{4(261/4)/3}=\sqrt{87}<10$. All points in the minimum enclosing disk therefore occur in the finite list
+\[
+ P=\{(a,b)\in[-12,15]^2\cap\mathbb Z^2:a\equiv b\not\equiv0\pmod3\},
+\]
+which has $162$ points.
+
+The accompanying script enumerates all singleton centers, all pair midpoints with squared distance at most $261$, and all triple circumcenters of squared radius at most $261/4$, keeping only centers in $[0,3)^2$. For center coordinates $(x/z,y/z)$ with integer numerator and positive denominator, store squared radius as $r/z^2$ and test membership by $N(x-za,y-zb)\leq r$. For a noncollinear triple $p,q,q'$, solve the two linear equations
+\[
+ 2\langle c,q-p\rangle=N(q)-N(p),\qquad
+ 2\langle c,q'-p\rangle=N(q')-N(p),
+\]
+using the exact scalar product $2\langle(x,y),(u,v)\rangle=(2u+v)x+(u+2v)y$. There are $8463$ eligible pairs and $163964$ eligible triples before restricting the center cell, and $2551$ distinct center/radius records after restriction. The script verifies that exactly two records contain at least $56$ points: centers $(1,1)$ and $(2,2)$ in scaled coordinates, each of squared radius $63$ and each containing $58$ points. In true coordinates these are target points $\pm p$ modulo $T$, with minimum enclosing radius $\sqrt7$. Thus the chosen $56$ points are contained in one such $58$-point cluster. No grid sampling of centers has been used.
+
+By a period translation and, if necessary, central inversion (which exchanges the two target cosets), take this cluster's center to be $p$. Work in scaled coordinates relative to $p$, so target points have integer coordinates $a\equiv b\equiv0$ or $1\pmod3$. Let $u$ be the true displacement of the actual disk center from $p$. Among the cluster's $58$ points are exactly twelve at distance $\sqrt7$ from $p$, with relative scaled coordinate vectors, in cyclic order,
+\[
+ \begin{split}
+ V=\big[&(-6,-3),(-3,-6),(3,-9),(6,-9),(9,-6),(9,-3),\\
+ &(6,3),(3,6),(-3,9),(-6,9),(-9,6),(-9,3)\big].
+ \end{split}
+\]
+Their enumeration and the counts are checked by the script. At least ten belong to the chosen subset of $56$. The cyclic list has the following exact property: the largest squared chord norm $N(v_i-v_{i+k})$ for $k=1,2,3$ is respectively $27,63,144$, as verified directly in the list. Every consecutive angle is less than $60^\circ$ (the chord norm at most $27$ is less than $63$), so after omitting at most two vectors, each gap between retained vectors is strictly less than $180^\circ$. The convex hull of the retained vectors in true coordinates therefore contains the origin and has all sides at distance at least
+\[
+ \sqrt{7-\frac{144}{4\cdot9}}=\sqrt3
+\]
+from it, by the midpoint chord formula. It contains the closed disk of radius $\sqrt3$ about the origin. In any direction there is a retained vector with scalar projection at least $\sqrt3$ in that direction.
+
+Apply this to the direction opposite $u$ (if $u=0$ the conclusion is immediate). Since each retained boundary point belongs to the actual disk, a point with the indicated projection gives
+\[
+ 7+|u|^2+2\sqrt3|u|\leq R^2\leq29/4.
+\]
+It follows that
+\[
+ |u|\leq\sqrt{13}/2-\sqrt3<.071.
+ \tag{2}
+\]
+Thus every disk covering at least $56$ target points has its center within $.071$ of a target point in the specified manner.
+
+\subsection*{Step 2: Six neighboring centers and exact pair incompatibilities}
+Use the high-count disk and the reference point $p$ just obtained. All coordinates in the rest of this local argument are scaled integer offsets relative to $p$; geometric radii and distances are in true coordinates. Consider the following six anchor target points of squared norm $81$,
+\[
+ A=[(9,0),(0,9),(-9,9),(-9,0),(0,-9),(9,-9)],
+\]
+six more target points of squared norm $84$,
+\[
+ B=[(10,-2),(-2,10),(-8,10),(-8,-2),(-2,-8),(10,-8)],
+\]
+and three additional target points
+\[
+ Q_0=(7,4),\quad Q_5=(7,-11),\quad Y=(10,-5)
+\]
+of squared norm $93,93,75$, respectively. All satisfy the relative honeycomb residue condition and all have distance at least $\sqrt{75}/3>2.88$ from $p$. The high-count disk contains none of these points because $R_*+.071<2.765$. They must be covered by other disks.
+
+Let $w$ be the true offset from $p$ of any center covering at least one of these points. Separation from the high-count center $p+u$ and (2) give
+\[
+ |w|\geq2R-|u|>2\sqrt7-.071>5.22,
+\]
+and coverage gives
+\[
+ |w|\leq R_*+\sqrt{93}/3<5.91.
+ \tag{3}
+\]
+There are at most six such neighboring centers. Otherwise, seven centers have two directions at smaller angle at most $2\pi/7$, whose cosine exceeds $3/5$ (e.g. $\pi<22/7$, so the degree-six alternating Taylor lower bound for $\cos(2\pi/7)$ at $0.9$ exceeds $3/5$). The squared distance between these two centers of radial lengths $a,b$ is then bounded by $a^2+b^2-(6/5)ab$. This function is separately convex, so its maximum over $[5.22,5.91]^2$ is at a corner. The three distinct corner values are $21.79872$, $25.15626$ and $27.94248$, all strictly less than $28\leq4R^2$. This contradicts separation.
+
+We now use exact pair incompatibility rather than a numerical angular search. If true target positions represented by scaled integer pairs $P,Q$ are covered by the same disk centered at offset $w$, taking the average of their squared distances to $w$ gives
+\[
+ |w|\leq
+ \sqrt{\frac{N(P+Q)}{36}}+
+ \sqrt{\frac{29}{4}-\frac{N(P-Q)}{36}}.
+ \tag{4}
+\]
+Indeed the midpoint of their true positions is represented by $(P+Q)/6$, and the identity for squared distances to two points gives the squared distance from $w$ to this midpoint at most $R_*^2-N(P-Q)/36$. If the latter is negative then they already cannot share a disk. Otherwise (4) contradicts (3) whenever the right side is less than $S=261/50=5.22$.
+
+The script performs all required comparisons by rational arithmetic, using that for nonnegative $a,b$, $\sqrt a+\sqrt b<S$ if $S^2-a-b>0$ and $(S^2-a-b)^2>4ab$. Its results are the following:
+\begin{enumerate}
+\item All fifteen distinct pairs from the six anchors $A$ are incompatible. They therefore require six different disk centers. By the preceding packing bound, these are exactly all neighboring centers capable of covering any of the fifteen selected points. Index them $0,\ldots,5$ by their anchor.
+\item For each $B_i$, all anchor indices except $i$ are incompatible; thus $B_i$ must be covered by center $i$.
+\item The only possible anchor indices for $Q_0,Q_5,Y$ not excluded by the pair tests are respectively $\{0,1\},\{4,5\},\{0,5\}$. These are necessary allowed lists, not claims of actual feasibility.
+\item The four pairs
+\[
+ (B_1,Q_0),\quad (B_4,Q_5),\quad(Q_0,Y),\quad(Q_5,Y)
+\]
+are incompatible.
+\end{enumerate}
+It follows that $Q_0$ must be covered by center $0$ (center $1$ covers $B_1$), and $Q_5$ by center $5$ (center $4$ covers $B_4$). But $Y$ cannot be covered by either of these centers, and has no other possible index. Contradiction.
+
+This rules out every possible high-count disk in an arbitrary covering, regardless of how all the other disks are arranged. Multiple coverage of points does not alter the argument: the incompatibilities give only one possible index wherever an index is forced, and all indices for $Y$ are impossible.
+
+\subsection*{Step 3: Global density contradiction}
+Every disk in a putative covering would now contain at most $55$ target points. The target has density $4/\sqrt3$ in true normalized coordinates. The classical planar equal-radius disk packing bound (the density bound used in \cite{KPS}) implies that the limsup center density of any such packing in growing balls is at most $1/(2\sqrt3 R^2)$. Every target point in $B(0,s)$ is covered by a center in $B(0,s+R)$. Counting target points with the upper bound of $55$ per center and dividing by $\pi s^2$ as $s\to\infty$ therefore gives
+\[
+ \frac4{\sqrt3}\leq\frac{55}{2\sqrt3 R^2},
+ \qquad\text{i.e.}\qquad 8R^2\leq55.
+\]
+But $R^2\geq7$ requires $8R^2\geq56$, contradiction. This proves the proposition.
+\end{proof}
+
+\section{Completion and reproduction}
+The first proposition excludes the first open window of \cite{KPS}, and the second excludes the final window. The published Theorem B and Table 2 exclude all the remaining spacings below $2/9$ (including the intervening right endpoint $2/\sqrt{87}$). Theorem C of \cite{KPS} supplies a covering at $2/9$. Thus the unrestricted minimum equals $2/9$, proving the theorem.
+
+Run \texttt{python3 kps-honeycomb-full-minimum-last-window-certificate-0213.py}. It uses only Python standard-library integer and rational arithmetic and reproduces the minimum enclosing circle counts, the boundary chord bounds, all anchor compatibility lists, and all four final cross incompatibilities. The finite search is exhaustive by the geometric minimum enclosing circle reduction, not a numerical mesh. No center periodicity or lattice assumption is made at any stage.
+
+\paragraph{Scope and prior work.}
+The result gives the exact mathematical value of the unrestricted honeycomb minimum in Corollary D of \cite{KPS}, and rules out both formerly open windows below its upper bound. It does not classify all larger coverable spacings. The sharp construction is due to Kittipassorn, Phetmak and Sriamorn, as are the adjacent density exclusions. A targeted literature search on December 23, 2026 located the primary papers, their predecessor motif constructions and the explicitly open source minimum, but no matching full lower-bound argument. External priority and correctness remain subject to scrutiny.
+
+\begin{thebibliography}{9}
+\bibitem{KPS} T. Kittipassorn, N. Phetmak and K. Sriamorn, \emph{Covering the square lattice and the honeycomb with non-overlapping unit disks}, arXiv:\href{https://arxiv.org/abs/2611.16894}{2611.16894v1}.
+\end{thebibliography}
+\end{document}

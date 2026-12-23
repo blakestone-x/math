@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A reflected two-parameter family of ultimately bipartite subtraction games: exact nim-values and expansion classes}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every odd \(a\ge3\) and \(k\ge1\), we determine the full Sprague--Grundy sequence, least preperiod and complete expansion class of the subtraction game \(\{a,2ka+1,2ka+a\}\). Its preperiod is \((a-1)(2ka+1)\), its eventual period is two, and its exact expansion set is \(\{(2j+1)a:0\le j\le k\}\cup\{2ka+1\}\). All rulesets with the identical nim-sequence are exactly the \(2^{k-1}\) supersets of the three-element generator within this expansion set. A reflection in the column coordinate transports the nim-sequence of the companion family \(\{a,2ka-1,2ka+a\}\); only one boundary column changes its predecessor transitions. This extends the previously studied \(k=1\) family and gives a second exact family of ultimately bipartite games with arbitrarily many optional moves.
+\end{abstract}
+\noindent\textbf{Status.} Uniform symbolic proof passed a separate internal cold audit; exact independent mex/lag regression completed. This is not an original refutation of Ho's conjecture, a Lean formalization, or an externally peer-reviewed result.
+
+\section{Context and result}
+For a finite subtraction ruleset \(S\subset\mathbb N_{>0}\), the normal-play nim-sequence is \(G_S(n)=\operatorname{mex}\{G_S(n-s):s\in S,\ s\le n\}\). A sequence is ultimately bipartite if it eventually alternates between \(0,1\), with period exactly two. Ho's expansion set \(S^{\mathrm{ex}}\) consists of the positive integers \(s\) for which \(G_{S\cup\{s\}}=G_S\). Ho \cite[Theorem 5]{ho} proved that \(\{a,2a+1,3a\}\) is ultimately bipartite for odd \(a\ge5\), with preperiod \(2a^2-a-1=(a-1)(2a+1)\). Our family extends this case to arbitrary \(k\), gives a compact reflected coordinate formula, and characterizes every equivalent ruleset. Ho's Conjecture 1 on non-expandability was already refuted by LuminaBench's different family \(\{3,6k-1,6k+3\}\), \(k\ge2\), admitting the extra move \(9\) \cite{lumina,report}. We do not claim that earlier counterexample. Our companion paper \cite{minus} generalizes that minus family to all odd \(a\) and establishes its exact expansion class and full nim-sequence. The present theorem treats the new reflected plus family. Targeted searches of the prior sources and literature on 23 December 2026 found no matching full two-parameter plus classification; external priority remains provisional.
+
+\begin{theorem}\label{thm}
+For every odd \(a\ge3\) and every integer \(k\ge1\), put \(B=2ka,\ A=B+1,\ M=B+a,\ S_+=\{a,A,M\}\). Then
+\[
+ \text{least preperiod}=(a-1)(B+1),\quad
+ \text{least period}=2,\quad
+ E_+:=S_+^{\mathrm{ex}}
+ =\{(2j+1)a:0\le j\le k\}\cup\{B+1\}.
+\]
+For every finite subtraction set \(T\subset\mathbb N_{>0}\),
+\[
+ G_T=G_{S_+}\quad\Longleftrightarrow\quad S_+\subseteq T\subseteq E_+.
+\]
+In particular there are exactly \(2^{k-1}\) distinct equivalent rulesets, with unique minimal generator \(S_+\) and unique maximal generator \(E_+\).
+\end{theorem}
+
+\section{A reflected nim-sequence}
+Express \(n=qB+r,\ 0\le r<B\), and \(r=2ab+ea+j\) with \(0\le b<k,\ e\in\{0,1\},0\le j<a\). Because \(B\) is even and \(a\) odd, the parity of \(n\) is \(e+j\) modulo two. Define
+\begin{equation}\label{formula}
+g_+(n)=
+\begin{cases}
+ 2,&2\le q<a,\ q\text{ even},\ b=e=0,\ j=q-1,\\
+ e+2(q\bmod2),&q<a,\ j\ge q,\\
+ n\bmod2,&\text{otherwise}.
+\end{cases}
+\end{equation}
+Thus each of the first \(a\) rows has an alternating prefix of length \(q\) in each half-block and a constant suffix of length \(a-q\), apart from the single exception in each positive even row.
+
+To verify \eqref{formula}, we use the fully proved companion row formula for \(S_-=\{a,B-1,B+a\}\) from \cite{minus}. In the same coordinates, it is
+\[
+ g_-(q,b,e,\ell)=
+ \begin{cases}
+ 2,&2\le q<a,\ q\text{ even},\ b=e=0,\ \ell=a-q,\\
+ e+2(q\bmod2),&q<a,\ \ell<a-q,\\
+ (e+\ell)\bmod2,&\text{otherwise}.
+ \end{cases}
+\]
+Reflection \(\ell=a-1-j\) preserves parity and gives
+\begin{equation}\label{reflect}
+ g_+(q,b,e,j)=g_-(q,b,e,a-1-j).
+\end{equation}
+This is an equality of the proposed coordinate formulas. We next prove that the reflected formula satisfies the plus-game recurrence; reflection is not asserted to be a game isomorphism.
+
+\paragraph{Row zero.}
+In the entire first row \(q=0\), only the subtraction \(a\) can be legal in \(S_+\). Its values are \(g_+(n)=\lfloor n/a\rfloor\bmod 2\), as in \eqref{formula}.
+
+\paragraph{Rows \(1\le q<a\), non-wrap columns.}
+The effect of subtracting \(a\) or \(M=B+a\) preserves the column \(j\), and its changes of row, block and half depend only on \(q,b,e\). In particular a move's legality is preserved under column reflection. For \(j>0\), subtraction of \(A=B+1\) changes the coordinates to \((q-1,b,e,j-1)\); under reflection this corresponds exactly to subtracting \(B-1\) from \((q,b,e,\ell)\) with \(\ell<a-1\), leading to \((q-1,b,e,\ell+1)\). Thus for \(j>0\) the three legal option values of the proposed plus formula are exactly the option values of the proven minus formula at the reflected position. Their mex equals \(g_+(q,b,e,j)\) by \eqref{reflect}.
+
+\paragraph{The wrap column \(j=0\).}
+Here \(\ell=a-1\). The corresponding minus position has nim-value \(e\) for every \(q\ge1\) in the range (the suffix boundary is already reached, and this position is never the minus exception). The \(a\) and \(M\) options still transport under reflection; only the \(A\) option changes. Put \(t=q\bmod2\). We distinguish cases:
+\begin{itemize}
+\item For \(e=0,b>0\), the plus \(A\)-option is \((q-1,b-1,1,a-1)\), reflected to \((q-1,b-1,1,0)\). The minus \(A\)-option is \((q-1,b,1,0)\). Both have the regular prefix value \(1+2(1-t)\).
+\item For \(e=1,b<k-1\), the plus \(A\)-option is \((q-1,b,0,a-1)\), reflected to \((q-1,b,0,0)\). The minus \(A\)-option is \((q-1,b+1,0,0)\). Both have value \(2(1-t)\).
+\item For \(e=1,b=k-1\), the plus \(A\)-option is the same previous-row even-half prefix value \(2(1-t)\), but the minus \(A\)-option is \((q,0,0,0)\) of value \(2t\). These are both different from \(1\). The shared \(a\)-option has value \(0\): in the minus game it is the even half at \(\ell=a-1\), in the suffix and not its special entry. The shared \(M\)-option also avoids \(1\), since the minus mex is \(1\). Thus changing the \(A\)-option leaves mex \(1\).
+\item For \(e=b=0,q\ge2\), the plus \(A\)-option is \((q-2,k-1,1,a-1)\), reflected to \((q-2,k-1,1,0)\) with value \(1+2t\). The minus \(A\)-option is \((q-1,0,1,0)\) with value \(1+2(1-t)\). Both are nonzero. Since the minus mex is zero, replacing one nonzero option by another nonzero option preserves the mex.
+\item For \(e=b=0,q=1\), the plus position is \(n=B\). The \(A\) and \(M\) moves are not legal. The \(a\)-option is \(B-a\) in row zero, an odd-half entry of value one. Therefore the mex is zero, as required.
+\end{itemize}
+Every comparison here is with the proven minus formula, and every used plus option index is smaller than its starting index. Together with row zero, these equalities of mex values verify the recurrence for all \(q<a\).
+
+\paragraph{The alternating tail.}
+At \(q=a-1\), the reflected row formula is parity everywhere except at \(n_*=(a-1)B+a-2\), where \(g_+=2\). Thus \(g_+(n)=n\bmod2\) from \(n_0=n_*+1=(a-1)(B+1)\) to \(aB-1\). To obtain an entire \(M\)-entry tail window, it remains to check \(n=aB+\rho\) for \(0\le\rho\le 2a-2\), because \(n_0+M-1=aB+2a-2\).
+The \(a\)-option has opposite parity: if \(\rho<a\) it enters the last half of row \(a-1\), containing no exception; if \(\rho\ge a\), it enters an earlier index in this new row, already established by induction. For \(A=B+1\), if \(\rho=0\), its predecessor is row \(a-2\)'s last column, with value \(3\), which differs from the required zero. If \(\rho>0\), it is row \(a-1\) at offset \(\rho-1\), regular parity except when \(\rho=a-1\); in that exceptional case the predecessor has value \(2\) and the required value is zero. For \(M=B+a\), if \(\rho<a\), it is in row \(a-2\)'s last half with column \(\rho\), of opposite parity for \(\rho<a-2\) and otherwise of value \(3\). If \(\rho\ge a\) it is row \(a-1\) at offset \(\rho-a\), regular opposite parity except when \(\rho=2a-2\), when its value is \(2\), different from the required zero. Thus no option attains the required parity and move \(a\) attains its complement. The mex is parity throughout the remaining window. Beyond \(n_0+M-1\), all three predecessors are at least \(n_0\); all three moves are odd, so parity follows by induction.
+Hence \(G_{S_+}=g_+\) on all heaps. Its least eventual period is two, and its preperiod is exactly \(n_0\) because any periodicity beginning at or before \(n_*\) would repeat its value \(2\) arbitrarily far into the alternating tail.
+
+\section{Exact expansion set}
+For completeness, a positive integer \(s\) is adjoinable precisely if
+\begin{equation}\label{criterion}
+ g_+(n+s)\ne g_+(n)\quad\text{for every }n\ge0 .
+\end{equation}
+The proof is the mex argument: an added option equal to the current mex changes that mex, and any added option of a different value preserves it because all smaller values were already attained. An arbitrary set of such additions can be made simultaneously.
+
+First let \(s=(2d+1)a\) with \(0\le d\le k-1\). Adding \(s\le B-a\) does not change \(j\), flips the half \(e\), and either preserves \(q\) or increases it by one. Treat \(q\ge a\) as having only regular alternating entries. If both positions are regular constant suffix entries, their values have different parity since \(e\) flips. If both are regular alternating prefix or tail entries, their values differ since \(s\) is odd. A position can go from constant suffix to alternating prefix only when the row increases by one and \(j=q\), the first suffix column of the earlier row. If \(q\) is odd the earlier value is \(2\) or \(3\) and the later one is \(0\) or \(1\). If \(q\) is even, \(j=q\) is even, so the earlier value \(e\) differs from the later value \(1-e\). A regular alternating prefix cannot become a constant suffix as \(q\) increases.
+If the first entry is exceptional of value \(2\), then the later entry is regular alternating, since its half has flipped to one and the alternating-prefix range can only increase. If the later entry is exceptional in positive even row \(q'\), its column is \(j=q'-1\), an odd number, and the earlier half is \(e=1\). In the same row the earlier entry is alternating of value zero. One row earlier the column equals the earlier cutoff, so the earlier odd-row constant suffix value is \(3\). Both differ from \(2\). Thus \eqref{criterion} holds for all these odd multiples. The final multiple \(M=(2k+1)a\) and \(A=B+1\) are original legal moves.
+
+Conversely, exclude every other positive integer \(s\) using explicit equal-value pairs:
+\begin{itemize}
+\item If \(s\) is even, any heap in the alternating tail gives equality.
+\item If \(s>M\) is odd, choose \(n=n_*-M=(a-3)B+B-2\). It lies in row \(a-3\), which is even, in the last half with column \(a-2\ge a-3\), hence constant value \(1\). Its index is even. Since \(n+s>n_*\) is odd, the later tail value is also \(1\).
+\item Suppose \(s<B\) is odd and not congruent to \(a\pmod{2a}\), and write \(r=s\bmod 2a\). For \(r<a\) take \(n=0\); both values are zero in row zero. If \(r>a\) and \(s+2a-r<B\), take \(n=2a-r\); both values are again zero in row zero. Otherwise \(s=B-d\), where \(d=2a-r\) is odd and \(1\le d\le a-2\); take \(n=d\). Its value is zero in row zero, and \(n+s=B\) is the alternating zero at the start of row one.
+\item For odd \(B<s<M\), write \(s=B+d\) with odd \(1\le d\le a-2\). The case \(d=1\) is the legal move \(A\). Otherwise \(d\ge3\) (so \(a\ge5\)); choose \(n=B\), of value zero. Then \(n+s=2B+d\), row two's first-half constant suffix at column \(d\ge3\), also has value zero.
+\end{itemize}
+This establishes the claimed exact set \(E_+\).
+
+\section{The equivalence class of the nim-sequence}
+Every finite ruleset \(T\) with \(G_T=g_+\) must be contained in \(E_+\), because each of its moves separately cannot attain the current mex. Conversely, every superset of \(S_+\) contained in \(E_+\) is allowed by \eqref{criterion}. We prove that the three original moves cannot be omitted:
+\begin{itemize}
+\item At \(n=a\), value \(1\) requires an option, and \(a\) is the only available member of \(E_+\) not exceeding \(a\).
+\item At \(n=B+1\), the value is \(2\) (row one, even half, column one). Every odd multiple of \(a\) in \(E_+\) at most \(B+1\) leads into row zero, to an odd half with column one and value \(1\). Only the move \(A=B+1\) reaches zero. It is mandatory.
+\item At \(n_*=(a-1)B+a-2\), the exceptional value is \(2\). Every odd multiple of \(a\) strictly below \(M\) leads to row \(a-2\), odd half, column \(a-2\), at its odd-row constant suffix and of value \(3\). The \(A\)-option goes to row \(a-2\), even half, column \(a-3\), an alternating zero. Only \(M\) reaches value \(1\), at the predecessor already identified in the expansion exclusion. Thus \(M\) is mandatory.
+\end{itemize}
+Hence all equivalent rulesets satisfy the asserted two-sided inclusion. There are exactly \(k-1\) optional moves relative to the three-element set, and therefore \(2^{k-1}\) equivalent sets. Since \(M<(a-1)(B+1)\) for the parameters of the theorem, all original moves lie below the positive preperiod. For \(k\ge2\) this is a second two-parameter family contradicting non-expandability, rather than the previously known original refutation.
+
+\section*{Reproducibility}
+The supplied exact integer checker computes the mex recursion independently over a broad parameter rectangle and independently checks the expansion and the equivalent rulesets. The analytic proof is unbounded in \(a,k\). The \(k=1\) preperiod formula is Ho's known theorem, and our proof uses the preceding minus-family result \cite{minus}; these dependencies and the earlier original refutation are explicitly credited.
+\begin{thebibliography}{9}
+\bibitem{ho} N. B. Ho, \emph{On the expansion of three-element subtraction sets}, Theoretical Computer Science 582 (2015), 35--47. \href{https://doi.org/10.1016/j.tcs.2015.03.025}{doi:10.1016/j.tcs.2015.03.025}. Preprint \url{https://arxiv.org/abs/1202.2986}, Theorem 5 and Conjecture 1.
+\bibitem{minus} B. Stone, \emph{Full expansion classes and unbounded redundancy in ultimately bipartite subtraction games}, companion manuscript, December 2026.
+\bibitem{lumina} LuminaBench, \emph{Ho bipartite expansion}, formal proof, commit 3095af08cf2189d8e494784f08906d47693f7c7d. \url{https://github.com/LuminaBench/solved-conjectures/tree/3095af08cf2189d8e494784f08906d47693f7c7d/solves/ho-bipartite-expansion}.
+\bibitem{report} FL05Abacus and B. Greco, \emph{What the Lean says and what the paper says: IIS-C-3684 (Ho Conj. 1, ultimately bipartite subtraction games)}, Is it solved? journal, iis:2612.01352, 12 December 2026.
+\end{thebibliography}
+\end{document}
+
