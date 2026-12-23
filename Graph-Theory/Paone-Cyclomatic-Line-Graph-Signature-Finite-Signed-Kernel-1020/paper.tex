@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\sig}{\operatorname{sig}}
+\title{A finite signed kernel for extremal line-graph signature at fixed cyclomatic number}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a finite algorithm for the maximum adjacency signature of the line graph of an arbitrary connected simple graph with prescribed cyclomatic number. This answers the fixed-parameter algorithm question of Paone and Paone (2026, Section 9, item 8). Their exact pendant-tree response recurrence implies, by a new elementary simultaneous induction, that arbitrary pendant forests can be replaced by at most one leaf at each core vertex without decreasing signature. We then compress every degree-two core path to at most one unmarked internal vertex in a signed multigraph, allowing diagonal changes with an explicit signature budget. This yields a finite set of matrices of order at most \(5(c-1)\), for cyclomatic number \(c\ge2\), whose maximum signature gives the exact extremal answer. Every such matrix is realizable by a simple connected graph on at most \(31(c-1)\) vertices. The resulting exact algorithm has \(2^{O(c\log c)}\) bit complexity. The proposed closed formula for the maximum is not claimed proved.
+\end{abstract}
+
+\section{Problem and statements}
+
+For a real symmetric matrix \(A\), write \(s(A)=n_+(A)-n_-(A)\), with zeros counted in neither term. For a finite simple connected graph \(G\), let \(n=|V(G)|\), \(m=|E(G)|\), \(c(G)=m-n+1\), and \(L(G)\) be its line graph. Write \(s(L(G))\) for its adjacency signature. Define
+\[
+ f(c)=\max\{s(L(G)):G\text{ simple and connected},\ c(G)=c\}.
+\]
+Paone and Paone~\cite{PP} establish \( \lfloor(c+1)/2\rfloor\le f(c)\le c\), conjecture equality with the lower bound (Conjecture 5.4), and ask for an exact fixed-parameter algorithm in their Section 9, item 8. Prior unboundedness of the signature is established by Paone~\cite{P} and Francis--Uptain~\cite{FU}, refuting a different conjecture of Akbari et al.~\cite{AE}. Their results do not determine the maximum at fixed \(c\).
+
+\begin{theorem}\label{thm:main}
+For \(c\ge2\), every connected simple graph \(G\) with \(c(G)=c\) admits a connected simple graph \(G'\) such that
+\[
+ c(G')=c,\qquad |V(G')|\le31(c-1),\qquad s(L(G'))\ge s(L(G)).
+\]
+Moreover \(f(c)\) is exactly computable in \(2^{O(c\log c)}\) bit operations using signed multigraph matrices of order at most \(5(c-1)\). For \(c=0,1\) the answers are \(0,1\), respectively, by the prior bounds in \cite{PP}.
+\end{theorem}
+
+\begin{theorem}\label{thm:leaf}
+Let \(G\) be connected and let its nonempty 2-core be \(H\). There is a graph \(H'\) obtained by attaching at most one leaf to each vertex of \(H\), such that \(s(L(H'))\ge s(L(G))\). Therefore the maximum over all pendant-forest attachments of a fixed nonempty core is attained among its \(2^{|V(H)|}\) single-leaf-subset attachments.
+\end{theorem}
+
+The statement of Theorem \ref{thm:leaf} is an extremal replacement, not an assertion that the signature is unchanged by stripping trees. The inequality \(s(L(G))\le \max(0,s(L(H)))\) is false; explicit counterexamples are given in \cite{PP}.
+
+\section{Shifted signless Laplacian and rooted tree reduction}
+Write \(M(G)=Q(G)-2I\), where \(Q(G)\) is the signless Laplacian. The unoriented incidence matrix \(B\) has \(BB^{\mathsf T}=Q(G)\) and \(B^{\mathsf T}B=2I+A(L(G))\). Their nonzero eigenvalues agree including multiplicities. Consequently
+\begin{equation}\label{eq:signature}
+ s(L(G))=s(M(G))-(m-n)=s(M(G))-(c-1).
+\end{equation}
+Indeed only the multiplicities of zero before shifting by \(-2\) can differ, and they differ by \(m-n\). This argument includes bipartite and singular cases.
+
+For a pendant rooted tree \(T\), with root \(r\) at the attachment edge to its parent, put
+\[
+ C_T=Q(T)-2I+e_re_r^{\mathsf T},\qquad
+ \sigma(T)=s(C_T),\qquad \rho(T)=(C_T^{-1})_{rr}.
+\]
+The invertibility and recurrence below are due to Paone and Paone~\cite[Lemma 3.5, Proposition 3.7]{PP}. We reproduce their short derivation to make the new induction self-contained. For one vertex \(C_T=(-1)\), so \((\sigma,\rho)=(-1,-1)\). For a root with \(k\) child rooted subtrees, eliminate their nonsingular blocks by symmetric Schur congruence. The remaining root scalar is
+\[
+ a=k-1-\sum_{i=1}^k\rho_i,\qquad
+ \sigma=\sum_{i=1}^k\sigma_i+\operatorname{sign}(a),\qquad \rho=1/a.
+\]
+Here the root diagonal is \(k-1\), as the parent edge contributes one to its degree. Every \(\rho_i\) has odd numerator and odd denominator when reduced: inductively writing the sum over a product of odd denominators, the numerator of \(a\) is odd since \(k-1-k\equiv1\pmod2\). Thus \(a\ne0\), nonsingularity follows, and the same parity holds for \(1/a\).
+
+\begin{lemma}\label{lem:tree}
+For every rooted tree, \(\sigma\le0\). If \(\sigma=0\), then \(\rho=1\). If \(\sigma=-1\) and \(\rho<0\), then \(\rho=-1\).
+\end{lemma}
+\begin{proof}
+The three assertions hold for a one-vertex tree. Induct jointly on child states. Their signatures sum to a nonpositive integer. If the sum is zero then all child signatures are zero and all child responses are \(1\). Hence \(a=k-1-k=-1\), so the root signature and response are both \(-1\). If the sum is negative, adding \(\operatorname{sign}(a)\le1\) never makes the new signature positive.
+
+A new signature zero is possible only with child sum \(-1\) and \(a>0\), so just one child has signature \(-1\), all others signature zero. Calling its response \(\rho_*\), the equation reduces to \(a=-\rho_*\). Since \(a>0\), the induction hypothesis gives \(\rho_*=-1\), whence \(\rho=1\). Finally a new signature \(-1\) with \(\rho<0\) means \(a<0\) and thus child sum zero. This is the first case and gives \(\rho=-1\). The induction is complete.
+\end{proof}
+
+In particular the first response implication in \cite[Remark 3.9]{PP}, previously checked only for bounded tree orders, holds for every finite rooted tree.
+
+\begin{proof}[Proof of Theorem \ref{thm:leaf}]
+Outside a nonempty 2-core every component is a tree attached by exactly one edge: a cycle outside or two distinct attachments to the connected core would leave a larger subgraph of minimum degree at least two. The core is connected, since deleting leaves from a connected graph preserves connectedness until it stabilizes. Thus the pendant components are precisely the rooted trees just considered. Eliminating a pendant tree contributes \(\sigma\) to \(s(M(G))\) and changes the one core diagonal at the attachment vertex by \(1-\rho\); the parent degree increases by one and Schur subtraction is \(\rho\). This is the exact reduction of \cite[Proposition 3.6]{PP}. The cyclomatic number stays unchanged.
+
+We recall two elementary facts for arbitrary real symmetric matrices, allowing zero eigenvalues: increasing a matrix in positive semidefinite order cannot decrease its signature, by the eigenvalue min--max principle. A rank-one perturbation, of either sign, changes the signature by at most two, since each positive and negative index changes by at most one.
+
+If \(\sigma=0\), Lemma \ref{lem:tree} gives \(\rho=1\), so remove the component at no cost. If \(\sigma=-1\), then \(\rho\ge-1\). Replace the component by one leaf, whose pair is \((-1,-1)\): the signature contribution is unchanged while the core diagonal increment grows from \(1-\rho\) to \(2\). This cannot decrease total signature. If \(\sigma\le-2\), remove the component; this saves at least two in the signature budget, whereas the rank-one change on the core costs at most two. Perform the replacements on the common core matrix with contributions of all other branches included. Finally if a core vertex receives \(j\ge2\) leaves, deleting all its \(j\) leaves saves \(j\) while changing only one diagonal, at a cost at most two. Thus the final core has at most one leaf at each vertex and no smaller signature. Equation \eqref{eq:signature} transfers the comparison to the line graphs.
+\end{proof}
+
+\section{Signed core matrices with marked vertices}
+For a core \(H\) with a set \(R\) of marked vertices (one pendant leaf at each), the reduction just proved gives the objective
+\begin{equation}\label{eq:score}
+ \mathcal S=s\left(Q(H)-2I+2\operatorname{diag}(\mathbf1_R)\right)-|R|-(c-1).
+\end{equation}
+This equals its original attached graph's line-graph signature. For intermediate reductions it is convenient to allow an underlying connected multigraph with loops and with a sign \(\pm1\) on each edge. Degrees count loops twice and disregard signs. Define the symmetric base matrix \(M\) by putting \(\deg(v)-2\) on the diagonal, adding twice the sign for each loop at that vertex, and putting the sum of signs of all edges between distinct vertices in the corresponding two off-diagonal entries. The marked matrix is \(M+2\operatorname{diag}(\mathbf1_R)\). We use the numerical score \eqref{eq:score} also for this signed representation, without identifying this intermediate matrix with an ordinary graph's signless Laplacian.
+
+Suppose now \(c\ge2\). The 2-core contains some vertex of degree at least three, since a connected all-degree-two core is a single cycle. Its branch vertices of degree at least three form the kernel multigraph obtained by contracting all maximal degree-two paths; a path may join a branch vertex to itself, giving a loop, and parallel paths are allowed. Every other vertex lies in the interior of exactly one such path. All intermediate operations preserve the kernel as a multigraph, hence preserve \(c\) and each branch degree. Internal degrees stay two except for the mark increments in the matrix. Initially all signs are positive. A path with two internal vertices remaining has at least three edges and its internal vertices are distinct, even when its endpoints coincide.
+
+\begin{lemma}\label{lem:zeros}
+If a kernel path has an unmarked internal vertex and at least two internal vertices, two consecutive internal vertices can be removed, replacing their three connecting edges by one signed edge, without decreasing the score \(\mathcal S\).
+\end{lemma}
+\begin{proof}
+Choose an adjacent internal pair including an unmarked vertex. Reverse the path if needed so that its first vertex is unmarked. Their induced block in the marked matrix is
+\[
+ C=\begin{pmatrix}0&s\\s&d\end{pmatrix},\qquad
+ C^{-1}=\begin{pmatrix}-d&s\\s&0\end{pmatrix},
+ \quad s\in\{-1,1\},\quad d\in\{0,2\}.
+\]
+Its determinant is \(-1\), so it contributes signature zero by Schur congruence. Let \(u,v\) denote the preceding and following vertices on the path, and \(p,q\in\{-1,1\}\) the edge signs connecting them to the two removed vertices. In the boundary coordinates \(u,v\) the Schur subtraction contributes the matrix
+\[
+ -\begin{pmatrix}p&0\\0&q\end{pmatrix}
+ C^{-1}
+ \begin{pmatrix}p&0\\0&q\end{pmatrix}
+ =\begin{pmatrix}d&-psq\\-psq&0\end{pmatrix}.
+\]
+Thus replace the three edges by a signed edge of sign \(-psq\); if \(d=2\), transfer the removed mark to \(u\). This exactly accounts for the new diagonal term and leaves the total count of marks unchanged. If \(u=v\), identify the boundary coordinates: the off-diagonal contribution becomes twice the signed edge on the diagonal, precisely our loop convention; the transferred mark remains one mark. No other vertex has a connection to either eliminated vertex, as both have degree two. The base degrees of \(u,v\) remain unchanged. All other entries are preserved.
+If the transferred mark arrives at an already marked vertex, temporarily allow two marks (diagonal increment four, mark cost two). Remove both marks, saving two in score and reducing the matrix signature by at most two because the change is rank one. This restores the single-mark convention and cannot decrease score. The same comparison works even if the unaltered part of the matrix is singular.
+\end{proof}
+
+Apply Lemma \ref{lem:zeros} finitely many times, choosing any eligible path. Each step removes two internal vertices; it may transfer a mark to another path endpoint or an internal vertex. Stop when every path has at most one internal unmarked vertex or has only marked internal vertices (possibly none). Only the latter potentially has any internal marks.
+
+\begin{lemma}\label{lem:marked}
+A kernel path with \(l\ge1\) internal vertices, all marked, can be replaced by a single signed edge with no internal vertices, without decreasing \(\mathcal S\).
+\end{lemma}
+\begin{proof}
+Its internal block \(C_l\) has diagonal \(2\) and off-diagonal signs \(\pm1\) along the path. Switching signs at internal vertices (conjugation by a diagonal matrix with entries \(\pm1\)) makes all internal off-diagonals \(+1\). This preserves positive definiteness: for the unsigned block, the quadratic form is
+\[
+ z_1^2+z_l^2+\sum_{j=1}^{l-1}(z_j+z_{j+1})^2>0
+ \quad(z\ne0).
+\]
+For \(l=1\) this means \(2z_1^2>0\). The signature contribution \(l\) exactly cancels the removed mark cost \(l\). The two endpoint response entries are
+\[
+ (C_l^{-1})_{11}=(C_l^{-1})_{ll}=\frac{l}{l+1},\qquad
+ |(C_l^{-1})_{1l}|=\frac1{l+1}.
+\]
+For verification the unsigned tridiagonal determinant \(D_j\) obeys \(D_0=1,D_1=2,D_j=2D_{j-1}-D_{j-2}\), so \(D_j=j+1\). Cofactor expansion gives diagonal cofactors \(D_{l-1}=l\) and absolute off-diagonal cofactor \(1\); this applies also to \(l=1\) when the entries coincide. Sign switches do not affect these magnitudes.
+
+Including the two exterior edge signs, the negative Schur contribution on the two boundary coordinates has the form
+\[
+ W=\frac1{l+1}\begin{pmatrix}-l&\varepsilon\\\varepsilon&-l\end{pmatrix},
+ \qquad \varepsilon\in\{-1,1\}.
+\]
+Replace the entire path by one signed edge of sign \(\varepsilon\), with zero extra diagonal contributions. Its boundary contribution exceeds \(W\) in positive semidefinite order because
+\[
+ \begin{pmatrix}0&\varepsilon\\\varepsilon&0\end{pmatrix}-W
+ =\frac{l}{l+1}\begin{pmatrix}1&\varepsilon\\\varepsilon&1\end{pmatrix}\succeq0.
+\]
+When the two boundary vertices coincide the same comparison holds after identifying the coordinates, by congruence with the one-column vector \((1,1)^{\mathsf T}\). The case \(l=1\) is also valid: the two exterior bonds both meet the same single internal variable and the displayed two-coordinate response is the corresponding outer product before boundary identification. The remaining marked matrix signature cannot decrease under this PSD increase. Its score is no less than the original score, since the eliminated positive block exactly cancels its mark budget.
+\end{proof}
+
+After Lemma \ref{lem:marked} no internal marks remain, and every kernel edge has either zero or one internal unmarked vertex. All marks are on branch vertices.
+
+\section{Finite exact extremal algorithm and realization}
+
+Let \(b\) be the number of branch vertices and \(e\) the number of kernel edges, counting loops and multiplicities. They satisfy
+\[
+ e=b+c-1,\qquad 3b\le2e,\qquad b\le2(c-1),\qquad e\le3(c-1).
+\]
+These inequalities use the min-degree-three kernel and remain valid for loops with degree two. A compressed signed representation has at most \(b+e\le5(c-1)\) vertices. Each branch vertex is marked or not. Each kernel edge has either zero or one internal unmarked vertex; in the latter case switch its sign variable if necessary to make the first edge positive while preserving the total sign product of the two edges. This is diagonal congruence and does not change the matrix signature or mark cost. For a loop choose an arbitrary direction through its two segments; the same internal switch works. Therefore there are four possible decorations for each kernel edge (length one or two, total sign \(\pm1\)).
+
+Every such signed representation is realizable with its exact score by a simple graph. Replace each signed segment, separately, by an ordinary positive-edge path of length five if its sign is \(+1\) and length three if its sign is \(-1\). Introduce private unmarked internal vertices for every segment, including when it is a loop. A length-five loop is an ordinary cycle on five distinct vertices except for the coinciding initial and terminal vertex; a length-three loop is a triangle. Thus the resulting graph is simple even if distinct segments have the same endpoints. It is connected and its cyclomatic number is unchanged. The introduced vertices are unmarked of degree two. For a segment of length three the two internal unmarked vertices eliminate as the \(d=0\) case of Lemma \ref{lem:zeros}, giving a negative edge with signature contribution zero. For a length-five segment eliminate two pairs successively to get a positive signed edge, again with contribution zero. The degree and loop conventions match the Schur boundary contributions even for a coincident endpoint. Attach a leaf at each marked branch vertex. Its signature cost and diagonal alteration are exactly those of \eqref{eq:score}, so this ordinary graph's line-graph signature equals the specified score.
+
+Each kernel edge now has at most two segments of length at most five, hence at most nine internal vertices counting the possible one pre-existing internal vertex. There are at most \(b\) leaves. Thus the realized graph has at most
+\[
+ b+9e+b\le 4(c-1)+27(c-1)=31(c-1)
+\]
+vertices. The previous reductions and this realization prove the first part of Theorem \ref{thm:main}.
+
+For the exact algorithm enumerate all labeled connected multigraphs with \(1\le b\le2(c-1)\), exactly \(e=b+c-1\) edges and minimum degree at least three. One may enumerate a sequence of \(e\) unordered pairs of branch labels, repetitions and equal endpoints allowed, then filter for degree and connectedness; duplicates are harmless. There are \(b(b+1)/2=O(c^2)\) possible pairs, so total sequences over all \(b\) are \(2^{O(c\log c)}\). For each graph enumerate the \(2^b4^e\) choices of branch marks and edge decorations just described. For each candidate form the integer matrix of order at most \(5(c-1)\), with entries bounded in magnitude by \(O(c)\) since all edge signs are \(1\) in absolute value and degrees are at most \(2e\). Compute its inertia exactly and take the maximum score. This finite maximum is at least \(s(L(G))\) for every original graph by Theorems \ref{thm:leaf}, Lemmas \ref{lem:zeros}--\ref{lem:marked}, and compression. It is at most \(f(c)\) because every enumerated candidate is realizable at its own score by an ordinary simple connected graph.
+
+For clarity, exact inertia is polynomial bit complexity in \(c\), even for singular matrices. Use symmetric elimination over the rationals: when a diagonal pivot is nonzero, eliminate its row and column by Schur congruence and record its sign. If all remaining diagonals are zero but a nonzero off-diagonal entry remains, use that \(2\times2\) principal block with determinant strictly negative, recording one positive and one negative; if the remaining matrix vanishes, record its dimension as nullity. At every stage, the eliminated leading block after permutations is nonsingular, and each Schur entry is a bordered-minor determinant divided by the determinant of that block (for an off-diagonal entry use the corresponding bordered nonprincipal minor). Hadamard's inequality bounds the bit lengths of all such integer minors of the initial matrix by \(O(c\log c)\). Reduced rational arithmetic for each Schur step has polynomial bit length and a polynomial number of operations. This justifies the claimed \(2^{O(c\log c)}\) total bit complexity, rather than merely a finite abstract search. The values \(c=0,1\) are supplied by the prior lower and upper bounds \cite[Proposition 5.2 and Theorem 5.3]{PP}. Theorem \ref{thm:main} follows.
+
+\section*{Scope and related work}
+This is a constructive bound on the size of an extremal representative and an exact algorithm for the extremal \emph{value} \(f(c)\) as a function of \(c\). It is not an algorithm for recovering the signature of an individual original graph from its compressed form, because some of the replacements can strictly increase the signature. Nor does it classify all extremizers or establish the conjectured closed formula \(\lfloor(c+1)/2\rfloor\). It solves the finite-state/algorithmic obstacle and supplies the finite verification domain for each prescribed cyclomatic number. The kernel-size inequalities, rooted-tree recurrence, and four-subdivision signature invariance are prior tools; the new ingredients are the simultaneous rooted-tree state induction and score-monotone reductions of arbitrarily marked signed paths. The special rose and generalized-theta formulas in \cite{PT} and the response protection results for certain equality families in \cite{PR} do not give the above general finite algorithm. A targeted literature search found no matching general kernel theorem or bit complexity bound. Direct archive coverage remains incomplete, so external priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{PP} A. Paone and M. Paone, \emph{Line-Graph Signature Beyond the 2-Core: Counterexamples, Pendant Attachments, and Bounds at Fixed Cyclomatic Number}, version 1.3, July 30, 2026. \href{https://doi.org/10.5281/zenodo.21706797}{Zenodo DOI}; \href{https://aletheia-technologies.it/research/line-graph-signature-beyond-the-2-core/reader/}{author text}. Especially Lemma 2.2, Lemma 3.5, Propositions 3.6--3.7, Remark 3.9, Proposition 5.2, Theorem 5.3, Conjecture 5.4, Section 9 items 6 and 8.
+\bibitem{AE} S. Akbari, C. Elphick, H. Kumar, S. Pragada and Q. Tang, \emph{A new conjecture on the inertia of graphs}, Discrete Math. 349 (2026), 114953. \href{https://arxiv.org/abs/2508.01163}{arXiv:2508.01163}.
+\bibitem{FU} L. Francis and T. Uptain, \emph{The signature of connected line graphs is unbounded}, \href{https://arxiv.org/abs/2607.22874}{arXiv:2607.22874}, 2026.
+\bibitem{P} A. Paone, \emph{Unbounded Signature of Line Graphs: Counterexamples and Transfer Principles}, 2026. \href{https://doi.org/10.5281/zenodo.21737348}{Zenodo DOI}.
+\bibitem{PT} A. Paone and M. Paone, \emph{Line-Graph Inertia of Roses and Generalized Theta Graphs}, 2026. \href{https://doi.org/10.5281/zenodo.21744051}{Zenodo DOI}.
+\bibitem{PR} A. Paone and M. Paone, \emph{Response Protection for Line-Graph Equality Families: Transfer under Edge Subdivision and Rooted Attachment}, 2026. \href{https://doi.org/10.5281/zenodo.21793638}{Zenodo DOI}.
+\end{thebibliography}
+\end{document}
