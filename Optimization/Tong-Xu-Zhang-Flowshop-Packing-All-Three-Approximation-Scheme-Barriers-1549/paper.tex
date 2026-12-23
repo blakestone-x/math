@@ -1,0 +1,477 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Approximation-scheme barriers for packing jobs in\\
+two-stage flowshops}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Tong, Xu and Zhang (2022) established a polynomial-time
+approximation scheme for profit-maximizing job selection on
+a fixed number of identical two-stage flowshops under a
+hard makespan limit. They asked whether the scheme could be
+made efficient or fully polynomial, and whether a PTAS is
+possible for an arbitrary number of flowshops.
+We show that for every fixed positive number of flowshops,
+there is no EPTAS unless $\mathsf{FPT}=\mathsf{W[1]}$, and
+no FPTAS unless $\mathsf{P}=\mathsf{NP}$, already for one shop. When the number of flowshops is
+part of the input there is no PTAS unless
+$\mathsf{P}=\mathsf{NP}$. Our common construction uses two
+high-profit guard jobs in each flowshop to reproduce a
+two-dimensional vector packing capacity exactly. The negative
+results concern approximation without relaxing the makespan
+constraint; they do not assert strong NP-hardness for
+a single flowshop.
+\end{abstract}
+
+\section{The source problem}
+Tong, Xu and Zhang \cite{TXZ} study a set of jobs, with each job
+$i$ specified by two nonnegative processing times $(a_i,b_i)$
+and a positive profit $p_i$. There are $m$ identical two-stage
+flowshops, each with its own pair of machines. A selected job
+must undergo its first operation on the first machine of its
+assigned flowshop and subsequently its second operation on
+that flowshop's second machine. The operations are nonpreemptive,
+and the jobs in each flowshop may be sequenced to minimize
+makespan. The objective is to maximize the sum of profits of
+selected jobs, subject to a makespan bound on every flowshop.
+We write the common bound as $T$; the source scales it to $1$,
+as noted in its Section~1 footnote~1. Dividing all processing
+times by $T$ gives that exact convention. Nonnegative processing
+times, including zero, are part of the source model: in
+Section~1 the authors explicitly embed ordinary Knapsack
+by setting every second-stage time to zero.
+
+The source proves a PTAS for every fixed $m$. For a
+$(1-\varepsilon)$-approximation scheme we use the standard
+bit-complexity definitions: a PTAS takes polynomial time for
+each fixed $\varepsilon>0$; an EPTAS takes time
+$f(1/\varepsilon)|I|^c$, where $c$ is independent of
+$\varepsilon$ and $|I|$ is the input bit length; an FPTAS
+takes time polynomial in both $1/\varepsilon$ and $|I|$.
+The returned solution must obey the exact makespan limit.
+The source's Section~6, printed page~11 of arXiv:2201.04196v3,
+asks in its first question about an EPTAS, in its second
+about an FPTAS for a single flowshop, and in its third about
+the approximation status for variable $m$, including the
+possibility of a PTAS.
+
+\begin{theorem}\label{main}
+For the problem of \cite{TXZ}:
+\begin{enumerate}
+\item For every fixed $m\ge1$, an EPTAS would imply
+$\mathsf{FPT}=\mathsf{W[1]}$.
+\item For every fixed $m\ge1$, an FPTAS would imply
+$\mathsf{P}=\mathsf{NP}$. Both fixed-$m$ lower bounds
+hold when all processing times are nonnegative integers
+before common scaling and all profits are polynomially
+bounded positive integers.
+\item When $m$ is part of the input, a PTAS would imply
+$\mathsf{P}=\mathsf{NP}$. This holds for rational processing
+times and profits, even when the only profits other than
+guard profits are sums of the two processing times.
+\end{enumerate}
+\end{theorem}
+
+The last statement rules out a PTAS under the stated
+assumption; we do not use it to assert a formal
+$\mathsf{APX}$-hardness reduction against every
+$\mathsf{APX}$ problem, or rule out an improved constant-factor
+approximation. For fixed $m$ our statements are consistent
+with the existing PTAS and pseudo-polynomial algorithms.
+The classical two-dimensional knapsack lower bounds of
+Kulik--Shachnai \cite{KS}, and the two-dimensional vector
+bin-packing and multiple-knapsack lower bounds of
+Ray \cite{Ray} and Cohen--Kulik--Shachnai \cite{CKS}, are
+the hardness antecedents. Our reduction embeds their
+packing constraints in the actual two-machine flowshop
+model, rather than identifying those models without
+proof.
+
+\section{The guard construction}
+For any sequence $\sigma$ of a given subset of jobs on one
+flowshop, with that order used on both machines and no
+unnecessary idle time, its makespan is
+\[
+ C_{\max}(\sigma)=
+ \max_{1\le h\le|\sigma|}
+ \left\{\sum_{j\le h}a_{\sigma(j)}
+                  +\sum_{j\ge h}b_{\sigma(j)}\right\}.
+ \tag{1}
+\]
+This follows from the usual recurrence for second-machine
+completion times, and is also the formula used in \cite{TXZ}.
+Johnson's rule \cite{Johnson} minimizes makespan by a
+permutation sequence, although for our reduction the
+particular feasible sequence constructed below and the
+two machine-load lower bounds suffice. In particular, we
+do not impose an artificial order on all feasible schedules.
+
+Take a positive rational capacity $C$ and a collection of
+ordinary jobs with nonnegative processing times and positive
+profits. In a single flowshop define two distinguished guard jobs,
+with processing-time vectors
+\[
+                 A=(0,3C),\qquad B=(3C,0).
+\]
+The makespan bound is $4C$.
+
+\begin{lemma}\label{guard}
+A subset of ordinary jobs can be scheduled together with
+one guard of each type on one flowshop within time $4C$
+if and only if
+\[
+                 \sum_i a_i\le C,\qquad \sum_i b_i\le C,
+ \tag{2}
+\]
+where the sums run over the selected ordinary jobs.
+Moreover, no feasible flowshop can contain two guards
+of the same type.
+\end{lemma}
+\begin{proof}
+Each machine is occupied by one guard for $3C$ time, so
+its total processing load is at most $4C$ only if the
+corresponding sum in (2) is at most $C$. Two guards of
+the same type would require a machine alone to process
+$6C>4C$ time, so they cannot coexist on one flowshop.
+
+Conversely, assume (2). Use the sequence with $A$ first,
+then all selected ordinary jobs in any order, then $B$ last.
+Let $A_{\rm tot},B_{\rm tot}$ be the two machine loads
+including the guards. They are at most $4C$. The first
+and last terms in (1) are respectively $B_{\rm tot}$
+and $A_{\rm tot}$. For an intermediate ordinary job $h$,
+its term in (1) equals
+\[
+ B_{\rm tot}-3C+
+    \sum_{i<h,\ i\text{ ordinary}}(a_i-b_i)+a_h
+    \ \le\ B_{\rm tot}-3C+\sum_{i\text{ ordinary}}a_i
+    \ \le\ B_{\rm tot}-2C.
+\]
+This cannot exceed the larger endpoint term. If there
+are no ordinary jobs, only the two endpoint terms exist.
+The sequence therefore has makespan at most $4C$.
+\end{proof}
+
+For $m$ flowshops, add exactly $m$ guards of each type.
+All guards have a common profit $G$. Suppose the total
+ordinary-job profit in any single feasible flowshop
+(with or without guards) is bounded above by $D$, and choose
+$G>D$. This bound may depend on the instance. No feasible
+flowshop contains two guards of one type, by Lemma~\ref{guard}.
+Call a flowshop incomplete if it lacks a guard of either
+type.
+
+\begin{lemma}\label{repair}
+Every feasible solution can be transformed, in polynomial
+time and without decreasing its profit, into one having one
+guard of each type on every flowshop. The optimal flowshop
+profit is consequently
+\[
+      2mG+\mathrm{OPT}_{\rm vector},
+ \tag{3}
+\]
+where $\mathrm{OPT}_{\rm vector}$ is the maximum profit
+of a subset of ordinary jobs packed into $m$ vector bins,
+each with capacity $C$ in both dimensions.
+\end{lemma}
+\begin{proof}
+For each incomplete flowshop, remove all its ordinary jobs
+and insert the missing guard or guards. There are exactly
+as many unused guards of each type as there are flowshops
+missing that type: there are $m$ available guards of that
+type, and at most one in a flowshop. The insertion is thus
+always possible, including a flowshop missing both types.
+The two guards alone fit by Lemma~\ref{guard}. The gain
+from the inserted guards is at least $G>D$ while the loss
+from the removed jobs is at most $D$. Other flowshops
+are unchanged; hence the repair increases profit whenever
+performed. It only requires knowing job assignments and
+which guards are present.
+
+After repair, remove the guards to obtain a feasible
+two-dimensional vector-bin packing by the necessary
+inequalities (2). Conversely, any feasible vector-bin
+packing of ordinary jobs can be augmented by one guard
+of each type in each shop, scheduling each via the sequence
+in Lemma~\ref{guard}. This gives the equality (3).
+\end{proof}
+
+The guards are ordinary optional jobs in the source model,
+not externally mandatory scheduled operations. Their
+profits and the repair argument are what ensure their
+presence in optimal solutions and allow extraction from
+approximate solutions. All transformations below use this
+same construction.
+
+\section{No EPTAS or FPTAS for a single flowshop}
+The \emph{sized subset sum} problem \cite{KS} has input
+a list of positive integers $x_1,\ldots,x_n$, a positive
+target $S$, and a positive integer $k$. It asks whether
+exactly $k$ list entries sum to $S$. It is $\mathsf{W[1]}$-hard
+parameterized by $k$, as used by Kulik--Shachnai
+\cite[Section~2, before Lemma~1]{KS}. Their reduction for
+two-dimensional knapsack also exploits a fixed sum of
+the two weight coordinates. We use the following
+equivalent construction with integer weights.
+
+We may assume $1\le k\le n$; otherwise decide directly.
+Set
+\[
+ d_i=kx_i-S,\qquad
+ M=1+\max_i|d_i|,\qquad C=kM.
+\]
+Create ordinary jobs of unit profit with integer processing
+times
+\[
+                 (a_i,b_i)=(M+d_i,M-d_i).
+ \tag{4}
+\]
+Both coordinates are positive, and $a_i+b_i=2M$.
+For a subset of $r$ entries the maximum of the two
+ordinary machine loads is
+\[
+                 rM+\left|\sum_i d_i\right|.
+\]
+Consequently it fits a vector bin of capacity $C=kM$
+only if $r\le k$. It fits with $r=k$ if and only if
+$\sum_i d_i=0$, equivalently the $k$ chosen integers have
+sum $S$. Thus its optimal vector-bin cardinality $K^*$
+is at most $k$, and $K^*=k$ exactly for yes-instances.
+
+Use one flowshop with the guard construction of the
+preceding section. In any feasible schedule, the two
+total machine loads are individually at most $4C$;
+even ignoring guards, the number of ordinary jobs is
+therefore at most
+\[
+                 \frac{8C}{2M}=4k .
+\]
+Thus Lemma~\ref{repair} applies with $D=4k$ and
+$G=4k+1$. By (3),
+\[
+                    \mathrm{OPT}=2G+K^*\le 2G+k .
+ \tag{5}
+\]
+The instance is polynomially encodable: all quantities
+in (4) and the guards are obtained by polynomial-bit
+integer arithmetic, the number of jobs is $n+2$, and
+the source bound $1$ is obtained by dividing processing
+times by $4C$. Profits are either $1$ or the integer
+$4k+1\le4n+1$.
+
+Take
+\[
+                    \varepsilon=\frac{1}{2(2G+k)}.
+\]
+Any feasible $(1-\varepsilon)$-approximation to (5) has
+integer profit within $1/2$ of the integer optimum,
+so attains the optimum exactly. Equivalently, its
+value is at least $2G+k$ precisely when the subset-sum
+instance is yes. An EPTAS would solve sized subset sum
+in time $f(O(k))|I|^{O(1)}$, where $I$ is the original
+instance, proving $\mathsf{FPT}=\mathsf{W[1]}$.
+
+For an FPTAS the same reduction gives a polynomial-time
+decision algorithm for the ordinary NP-hard sized
+subset sum problem, since $k\le n$ and
+$1/\varepsilon=O(k)$. For completeness, ordinary
+NP-hardness follows from PARTITION: given $n$ positive
+integers of even total $2S_0$, take the $2n$ positive
+integers consisting of the original integers increased
+by one and $n$ extra copies of one. A subset of exactly
+$n$ entries has sum $S_0+n$ if and only if the
+corresponding subset of the original entries sums to
+$S_0$. Pad a chosen original subset with extra ones
+as needed. Odd total is a trivial no-instance.
+Hence an FPTAS would imply $\mathsf{P}=\mathsf{NP}$.
+
+The single-flowshop cases of Theorem~\ref{main}(1)--(2)
+are proved. No bound polynomial in the numerical values
+of processing times is required; the conclusion concerns
+ordinary binary-encoded input size.
+
+For completeness the same lower bounds hold for every
+fixed number $m\ge2$ of flowshops. Keep the above jobs,
+including exactly two guards, and add $m-1$ blocking jobs
+with processing times $(2C,2C)$ and common profit
+\[
+                  H=4mk+2G+1.
+\]
+Each blocker requires its first operation throughout
+$[0,2C]$ and its second throughout $[2C,4C]$: the two
+operations are consecutive in every feasible schedule
+because their sum is the full deadline $4C$. No ordinary
+job of (4) can coexist with a blocker, since its positive
+first operation could only occur after $2C$ and its
+positive second operation must follow it, but the second
+machine is then occupied until the deadline. Neither
+guard can coexist with a blocker, because the guard's
+$3C$ operation on its nonzero machine cannot fit in the
+only remaining $2C$ interval on that machine. Two blockers
+also cannot coexist. Thus each scheduled blocker occupies
+its own shop exclusively.
+
+Any feasible schedule contains at most $4mk$ ordinary
+jobs by the total machine-load bound, and at most the two
+guards, with combined nonblocker profit at most
+$4mk+2G<H$. A solution omitting a blocker therefore
+has profit less than $(m-1)H$, which is attained by
+scheduling all blockers alone. Every optimum contains
+all $m-1$ blockers, leaving exactly one shop for the
+original one-flowshop instance. Its value is consequently
+\[
+             (m-1)H+2G+K^*\le (m-1)H+2G+k=:U.
+\]
+All profits are integral, polynomially bounded in the
+input, and $U=O_m(k)$ for fixed $m$. Precision
+$\varepsilon=1/(2U)$ forces exact optimization, giving the
+same parameterized and ordinary complexity contradictions
+for every fixed $m$. This proves Theorem~\ref{main}(1)--(2).
+
+\section{No PTAS when the number of flowshops is variable}
+Ray \cite{Ray} proves that two-dimensional vector bin
+packing admits no asymptotic PTAS unless
+$\mathsf{P}=\mathsf{NP}$. The input consists of rational
+vectors $(a_i,b_i)\in[0,1]^2$, and the objective is to
+minimize the number of bins in which both coordinate
+sums are at most $1$. We may omit zero vectors and
+reinsert them in any existing bin; an instance with
+only zero vectors can be handled directly.
+
+Cohen--Kulik--Shachnai \cite[Theorem~1, Section~4]{CKS}
+use that hardness to exclude a PTAS for vector multiple
+knapsack with profits $p_i=a_i+b_i$. They try each
+number of bins up to the number of items, and use
+the vector total weight left unpacked by the
+approximation to complete the packing cheaply.
+We transfer their argument to two-stage flowshops
+using Lemmas~\ref{guard} and \ref{repair}.
+
+For an input vector-packing instance with $n$ items
+and a guessed number $m$ of bins, create $m$ flowshops.
+The ordinary jobs have processing times $(a_i,b_i)$
+and profit $p_i=a_i+b_i>0$. Use capacity $C=1$,
+guards $(0,3)$ and $(3,0)$ with one available copy of
+each type per shop, and common makespan bound $4$.
+The bound on total ordinary profit in a feasible
+flowshop is $D=8$, since the two machine loads are
+individually at most $4$ and profit equals their summed
+ordinary loads. Take $G=9$. The guard and repair lemmas
+apply, so a returned flowshop solution can be converted
+to a feasible vector packing of a subset into $m$ bins,
+and its repaired profit is $18m$ plus the subset's
+total vector weight.
+
+Suppose a flowshop PTAS exists, and run it with
+a constant accuracy parameter $\gamma>0$, for each
+$m=1,\ldots,n$ on the corresponding instance, repairing
+each returned solution. Let $R$ be the optimum number
+of bins of the original minimization problem. Since
+each individual item fits, $1\le R\le n$ after
+the trivial case. Let
+\[
+                       W=\sum_{i=1}^n(a_i+b_i).
+\]
+At the iteration $m=R$, every item fits into these $R$
+vector bins by definition, and $W\le2R$. Equation (3)
+gives flowshop optimum $18R+W$. The PTAS output and
+the repaired solution have profit at least
+$(1-\gamma)(18R+W)$. If $W_{\rm keep}$ is the total
+ordinary weight packed after repair, then
+\[
+  18R+W_{\rm keep}\ge(1-\gamma)(18R+W),\qquad
+  W-W_{\rm keep}\le\gamma(18R+W)\le20\gamma R.             \tag{6}
+\]
+The packed ordinary jobs themselves now form a valid
+$R$-bin vector packing.
+
+Pack the remaining jobs by First-Fit into new unit
+two-dimensional vector bins. Let $W_{\rm left}$ be their
+total weight summed over both dimensions. This First-Fit
+packing uses at most $2W_{\rm left}+2$ bins.
+Indeed, any two consecutively opened bins in the final
+packing have combined coordinate sum greater than one
+in at least one dimension: the first item of the later
+bin did not fit in the earlier bin at the time it was
+opened. Subsequent additions only increase loads, so the
+combined sum over both dimensions exceeds one. Pairing
+consecutive bins disjointly proves the stated inequality
+(the zero- or one-bin case satisfies it directly).
+This is the same weight-based residual estimate exploited
+in \cite{CKS}, here applied after the explicit flowshop
+repair.
+
+For any desired constant $\varepsilon>0$, choose
+$\gamma=\min(1/2,\varepsilon/40)$. By (6), the
+iteration with $m=R$ yields a complete vector packing
+using at most
+\[
+              R+2W_{\rm left}+2
+                 \le (1+\varepsilon)R+2
+\]
+bins. Return the smallest packing obtained in all the
+iterations. The number of iterations is polynomial;
+each constructed flowshop instance has polynomial
+rational encoding size, uses only $2m$ additional jobs,
+and can be scaled by $4$ to the source deadline $1$.
+For each fixed $\varepsilon$ the assumed flowshop PTAS
+therefore gives an asymptotic PTAS for vector bin
+packing, contradicting \cite{Ray} unless
+$\mathsf{P}=\mathsf{NP}$. This proves
+Theorem~\ref{main}(3).
+
+\section{Scope}
+The guard jobs provide an exact feasible-subset bridge
+between two-dimensional vector loads and the original
+nonpreemptive two-stage flowshops, including repair of
+approximately optimal schedules that omit some guards.
+The single-flowshop hardness is compatible with the
+known PTAS and weak NP-hardness. The variable-flowshop
+argument rules out a PTAS, but leaves open the best
+constant approximation ratio (see also the subsequent
+improved constant-factor algorithms of Zhao et al.~\cite{Zhao})
+and does not rely on a claimed formal $\mathsf{APX}$-hardness classification.
+No claim is made for approximation with enlarged
+makespan, no-wait, blocking, or other different
+scheduling models.
+
+\begin{thebibliography}{9}
+\bibitem{TXZ}
+W.~Tong, Y.~Xu and H.~Zhang,
+A polynomial-time approximation scheme for parallel two-stage
+flowshops under makespan constraint,
+\emph{Theoretical Computer Science} \textbf{922} (2022), 438--446,
+DOI: 10.1016/j.tcs.2022.04.044;
+arXiv:2201.04196v3, Section~6.
+\bibitem{Johnson}
+S.~M.~Johnson,
+Optimal two- and three-stage production schedules with setup times included,
+\emph{Naval Research Logistics Quarterly} \textbf{1} (1954), 61--68.
+\bibitem{KS}
+A.~Kulik and H.~Shachnai,
+There is no EPTAS for two-dimensional knapsack,
+\emph{Information Processing Letters} \textbf{110} (2010),
+707--710.
+\bibitem{Ray}
+A.~Ray,
+There is no APTAS for 2-dimensional vector bin packing: Revisited,
+\emph{Information Processing Letters} \textbf{183} (2024), article 106430,
+DOI: 10.1016/j.ipl.2023.106430;
+arXiv:2104.13362.
+\bibitem{Zhao}
+K.~Zhao, G.~Wu, G.~Rong, Y.~Sun and F.~Shi,
+Improved approximation algorithms for the multiple two-stage knapsack problem,
+\emph{NCTCS 2025}, Communications in Computer and Information Science
+\textbf{2710}, 3--19, DOI: 10.1007/978-981-95-3643-6\_1.
+\bibitem{CKS}
+T.~Cohen, A.~Kulik and H.~Shachnai,
+Improved approximation for two-dimensional vector multiple knapsack,
+\emph{Proceedings of ISAAC 2023}, LIPIcs \textbf{283}, 20:1--20:17,
+DOI: 10.4230/LIPIcs.ISAAC.2023.20, Theorem~1 and Section~4.
+\end{thebibliography}
+\end{document}

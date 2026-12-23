@@ -18,6 +18,14 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Gelman–Maor metric completion conjecture: one-point boundary](Analysis/Gelman-Maor-Conjecture1-3-Missing-Quadratic-Cubic-Metric-Terms-One-Point-Completion-1553/README.md)
+
+Counterexample to the universal diffeomorphism-group boundary assertion of Conjecture 1.3: real-valued monotone components for n≥4, positive a0,an and a2=a3=0 each have exactly one added point. Earlier thesis anticipated possible collapse, explicitly credited; no claim for a2/a3 positive or higher dimensions. Internally independently audited; priority provisional.
+
+## [Flowshop packing: all three approximation scheme barriers](Optimization/Tong-Xu-Zhang-Flowshop-Packing-All-Three-Approximation-Scheme-Barriers-1549/README.md)
+
+Answers all three source questions negatively under the stated complexity assumptions: no EPTAS even one shop, no FPTAS one shop, no PTAS variable m; fixed-m blocker extension and prior no-FPTAS for m≥2 distinguished. No best approximation constant or formal APX-hardness claim. Internally independently audited; priority provisional.
+
 ## [Riis combined numerical certificates: actual typed windows 0–13](Combinatorial-Games/Riis-Lean-Actual-Combined-Windows0to13-1552/README.md)
 
 Actual local Lean kernel PASS for each typed CombinedWindow j≤13, including all 95 checks for slab 12–13. Complete 1826-module source-only dependency archive with pinned build and independent source-scope audit; no independent clean replay or public CI yet. Windows 14–40, practical and raw Matveev interfaces remain; not a full Q2 formalization.
