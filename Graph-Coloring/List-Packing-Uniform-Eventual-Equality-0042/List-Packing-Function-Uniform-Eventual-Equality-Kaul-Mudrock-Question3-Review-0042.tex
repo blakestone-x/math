@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Uniform eventual equality of list-packing and classical packing functions}
+\author{Blake Stone\\Independent research manuscript}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We affirm Question 3 of Kaul and Mudrock: for every fixed finite graph, the list-packing function agrees with its classical counterpart for every packing size $1\le k\le q$, once the list size $q$ is sufficiently large depending only on the graph. This includes full packings $k=q$, which are not covered by thresholds requiring $q$ to grow at least linearly in $k$ with coefficient greater than one. The proof couples injective row samples through a common core of list colors, and applies marked inclusion--exclusion. Its crucial feature is a tail estimate proportional to the discrepancy of the given lists, rather than an absolute asymptotic error. This gives a uniform relative expansion and strict inequality for nonconstant list assignments on each connected component.
+\end{abstract}
+\section{Statement}
+Let $G=(V,E)$ be a finite nonempty simple graph. A proper $L$-packing of size $k$ is a set of $k$ proper list colorings such that they use distinct colors at each vertex. A $q$-assignment is a list assignment $L$ in which every list has $q$ elements. Let $P^\star_\ell(G,q,k)$ be the minimum number of proper $L$-packings of size $k$ over all $q$-assignments and let $P^\star(G,q,k)$ denote that number for the common list $[q]$. Constant lists give $P^\star_\ell(G,q,k)\le P^\star(G,q,k)$.
+
+Kaul and Mudrock \cite[Question 3]{KM} asked whether the two counts agree for every integer $1\le k\le q$ once $q$ is large enough, depending only on $G$. They proved this for fixed $k$ by reducing ordered packings to list colorings of $G\square K_k$, using the labeled Donner theorem and its quantitative threshold $q\ge nk(k-1)/2+mk-1$ for $n=|V|$ and $m=|E|$. They also proved full-packing equality $k=q$ on trees. Their general question explicitly includes the diagonal $k=q$. More recent maximum-degree-linear list-color thresholds \cite{ZD} give a bound linear in $k$ via the same product, but not the entire range $k\le q$.
+
+\begin{theorem}\label{main}
+For every finite nonempty simple graph $G$ there exists a positive integer $N(G)$ such that for all $q\ge N(G)$ and all $1\le k\le q$,
+\[
+P^\star_\ell(G,q,k)=P^\star(G,q,k).
+\]
+Moreover, for these $q,k$, a $q$-assignment minimizes the packing count if and only if its lists are constant on every connected component (the constants may differ between components).
+\end{theorem}
+We prove a stronger expansion. Assume first that $G$ is connected with $n\ge2$ and $m\ge1$. For a $q$-assignment $L$ put
+\[
+ t_e=q-|L(u)\cap L(v)|\quad(e=uv),\qquad
+ D=\sum_{e\in E}t_e.
+\]
+At each vertex independently choose a uniform ordered injective $k$-tuple from its list. Let $p_L(q,k)$ denote the probability that each of the $k$ coordinate colorings is proper, and let $p_0(q,k)$ be the same probability for common lists. The number of unordered proper packings is $(q)_k^n p_L(q,k)/k!$, where $(q)_k=q(q-1)\cdots(q-k+1)$.
+
+\begin{theorem}\label{exp}
+For every $\varepsilon>0$ there exists $Q=Q(G,\varepsilon)$ so that for every $q\ge Q$, every $1\le k\le q$, and every $q$-assignment $L$,
+\begin{equation}\label{approx}
+\left|p_L(q,k)-p_0(q,k)-
+\left[\left(1-\frac m q+\frac D{q^2}\right)^k-\left(1-\frac m q\right)^k\right]\right|
+\le\varepsilon\,\frac{D k}{q^2}.
+\end{equation}
+In particular the error is uniform even when $D$ is bounded or varies with $q$.
+\end{theorem}
+
+\section{Coupling and elementary probability bounds}
+Choose a root vertex. The common intersection of all lists has size $q-b$, with
+\begin{equation}\label{b}
+0\le b\le\min\{q,(n-1)D\}.
+\end{equation}
+Indeed, between any vertex list and the root list the directed difference has size at most the sum of $t_e$ along a connecting path, hence at most $D$. A union bound over the other $n-1$ vertices gives \eqref{b}. Label every list by $[q]$ so that the common intersection receives the same labels $[q-b]$ at every vertex. Call the other $b$ labels exceptional. We use the same random injective row tuples of \emph{labels} for the constant-list and given-list models. In the former model an edge equality is equality of the labels; in the latter it is a partial bijection between labels at the two endpoints, defined by common actual colors. The latter matching has size $q-t_e$ and agrees with the former on the common core. If equality at an edge-position differs between the two models, both its endpoint labels are exceptional. In particular one specified endpoint is exceptional.
+
+An event position is a pair $(e,i)$ with $e\in E$ and $1\le i\le k$. For each position consider the two bad events (canonical or list equality). The graph on variable positions $(v,i)$ associated with a set of event positions has edges only within each slot $i$. For a set $F$ of distinct event positions, let $s(F)$ be the sum of its edge-graph ranks over the slots, where rank is vertices minus components, including isolates. A rank-$s$ graph of equality constraints along partial bijections on independent uniform $[q]$ variables has probability at most $q^{-s}$: one free label per component determines at most one satisfying assignment along any spanning tree. If one vertex is additionally required to take an exceptional label, the bound becomes
+\begin{equation}\label{mark}
+ (b/q)q^{-s},
+\end{equation}
+because it can be chosen as the root of its component. The same argument applies to a mixture of canonical and list equality constraints, since all are partial bijections.
+
+For $r$ event positions, at most $r$ distinct slots are relevant. Their joint row distribution can be realized by independent uniform labels at all vertices in these slots, conditioned on distinct labels within each row among these slots. The conditioning event $I$ has identical probability in both models: the label sampling is coupled. By a union bound,
+\begin{equation}\label{cond}
+{\mathbb P}(I)\ge1-\frac{n\binom r2}{q}.
+\end{equation}
+For fixed $r$ and sufficiently large $q$ this is at least $1/2$. In particular bounds such as \eqref{mark} can be used for the actual row distribution at the cost of a factor at most two.
+
+All constants in the $O_{G,r}(\cdot)$ estimates below depend only on $G$ and the displayed fixed integer $r$, not on $q,k,b,D$ or the particular lists. Estimates are for sufficiently large $q$ depending on $G,r$; thus the conditioning bound will always apply.
+
+\section{Signed moment differences at fixed order}
+For each set $F$ of $r$ distinct event positions, write $\delta_F$ for the probability all these events occur canonically minus the probability they all occur in the list model (under the common injective sampling). Define
+\[
+ B_r=\sum_{|F|=r}\delta_F .
+\]
+If the two all-events indicators differ, there is at least one position with a different equality outcome. One of the two families of constraints is fully satisfied and at least one specified endpoint is exceptional. Therefore, by a union bound over $r$ choices of mark and two families, using \eqref{mark} and \eqref{cond},
+\begin{equation}\label{general}
+|\delta_F|\le 4r(b/q)q^{-s(F)}.
+\end{equation}
+This also holds when $b=0$.
+
+Suppose first that the $r$ positions use exactly $t<r$ slots. A used slot with one edge has rank one, and a slot with at least two distinct edges of the simple graph has rank at least two. Thus $s(F)\ge t+1$. There are at most $k^t(mr)^r$ possible sets with $t$ slots, since one may choose those slots in at most $k^t$ ways and choose a set of $r$ edge positions within them in at most $(mt)^r$ ways. It follows using $k/q\le1$ and $t\ge1$ that the total contribution of all such sets has absolute value at most
+\begin{equation}\label{coll}
+ O_{G,r}\!\left(\frac b{q^2}\sum_{t=1}^{r-1}(k/q)^t\right)
+ =O_{G,r}(b k/q^3).
+\end{equation}
+There are no such sets at $r=1$.
+
+Now consider $r$ positions all in different slots, with edges $e_1,\ldots,e_r$. In the unconditioned independent model the two all-events probabilities have exact difference
+\begin{equation}\label{prod}
+q^{-r}\left[1-\prod_{j=1}^r(1-t_{e_j}/q)\right],
+\end{equation}
+because the slots are independent. Passing to the conditioned injective model changes this difference by $O_{G,r}(bq^{-r-2})$, as we now verify explicitly. Let $\xi$ be the difference of the two all-events indicators under independent uniform labels at every relevant variable. Then
+\[
+\mathbb E[\xi\mid I]-\mathbb E\xi
+=\frac{(1-\mathbb P(I))\mathbb E\xi-\mathbb E[\xi\,\mathbf1_{I^c}]}{\mathbb P(I)} .
+\]
+By the marked bound without conditioning, $|\mathbb E\xi|\le 2r b q^{-r-1}$, and $1-\mathbb P(I)=O_{G,r}(q^{-1})$. For the second term, if $\xi\ne0$ and $I$ fails, all event constraints hold in at least one model, one of the $r$ event positions has an exceptional endpoint, and there is a row collision of labels at two distinct slots. All original event constraints lie within slots, so the additional row equality joins two previously separate components and increases rank by exactly one. It is an identity bijection, so \eqref{mark} applies also to these augmented constraints. Their probability is at most $b q^{-r-2}$. Summing over at most $2r n\binom r2$ choices of model, mark, and row collision bounds $|\mathbb E[\xi\,\mathbf1_{I^c}]|=O_{G,r}(bq^{-r-2})$. Equation \eqref{cond} now proves the claimed conditioning error. In particular, the extra factor $b/q$ is retained even when the discrepancy of the lists is tiny.
+
+There are $\binom kr$ ways to choose the distinct slots and $m^r$ ways to assign one edge to each. Summing \eqref{prod}, and then the conditioning errors and \eqref{coll}, gives
+\begin{equation}\label{mom}
+ B_r=\binom kr q^{-r}\left[m^r-(m-D/q)^r\right]+O_{G,r}(b k/q^3).
+\end{equation}
+Here we used $k^r q^{-r}\le k/q$ for $r\ge1$, and the binomial coefficient is zero when $k<r$. The bound remains valid in that case.
+
+\section{A marked truncation estimate}
+A naive fixed-order Bonferroni error independent of $D$ would not suffice. We instead control the difference of the two truncation errors. For a sample of the injective tuples let $X,Y$ be the total numbers of bad event positions in the canonical and list models, $T$ the size of their union, and $W$ the size of their symmetric difference. For an integer $R\ge1$ and integer $z\ge0$, put
+\[
+ e_R(z)=\mathbf1_{\{z=0\}}-\sum_{j=0}^R(-1)^j\binom zj.
+\]
+Then $e_R(0)=0$ and, for $z\ge1$, $e_R(z)=(-1)^{R+1}\binom{z-1}{R}$ by the binomial partial-sum identity. Its successive differences in absolute value are bounded by $\binom{T-1}{R-1}$ for $0\le z\le T$. Since $|X-Y|\le W$,
+\begin{equation}\label{lip}
+ |e_R(X)-e_R(Y)|\le W\binom{T-1}{R-1},
+\end{equation}
+with the right side defined as zero if $T=0$.
+
+The right side counts choices of a distinguished differing event position and $R-1$ further distinct event positions in the union. Sum its expectation over these choices. Each union event can be expanded as a choice of canonical or list equality; for a differing marked position its exceptional endpoint is required as well. The union bound over at most $2^R$ choices of models is valid since this expansion only overcounts. Applying \eqref{mark} and \eqref{cond}, the probability of the joint event for any such marked set $F$ is at most $2^{R+1}(b/q)q^{-s(F)}$. If the $R$ positions lie in distinct slots, there are $R\binom kR m^R$ marked sets and $s(F)=R$. Their total is therefore at most
+\[
+2^{R+1}\frac bq q^{-R} R\binom kR m^R
+\le \frac{b k}{q^2}\frac{2(2m)^R}{(R-1)!}.
+\]
+For sets with a collision of slots, the same rank/count calculation as \eqref{coll} bounds their contribution by $O_{G,R}(b k/q^3)$, with the finite factors $R$ and $2^{R+1}$ absorbed in the constant. We have proved
+\begin{equation}\label{tail}
+\mathbb E|e_R(X)-e_R(Y)|
+\le \frac{b k}{q^2}\frac{2(2m)^R}{(R-1)!}+O_{G,R}(b k/q^3).
+\end{equation}
+This requires only $R$ fixed and sufficiently large $q$, not any upper bound on $k$ other than $k\le q$.
+
+Since $\mathbb E\binom Xr-\mathbb E\binom Yr=B_r$, combining \eqref{mom} and \eqref{tail} yields
+\begin{align}
+p_L-p_0
+&=\sum_{r=1}^R (-1)^{r+1}\binom kr q^{-r}
+   \left[m^r-(m-D/q)^r\right]+\mathcal E,\label{approx2}\\
+|\mathcal E|&\le \frac{b k}{q^2}\frac{2(2m)^R}{(R-1)!}
++O_{G,R}(b k/q^3).\notag
+\end{align}
+
+\section{Summing the main series and proving equality}
+The infinite extension of the main sum in \eqref{approx2} (all terms with $r>k$ vanish) is exactly
+\[
+ A(q,k,D)=\left(1-\frac{m-D/q}{q}\right)^k-\left(1-\frac m q\right)^k.
+\]
+For $r\ge1$ we have
+$0\le m^r-(m-D/q)^r\le r m^{r-1}D/q$, since $0\le D/q\le m$. Hence its omitted absolute tail beyond $R$ is at most
+\begin{equation}\label{maintail}
+ \sum_{r>R}\binom kr q^{-r}\frac{r m^{r-1}D}{q}
+ \le\frac{D k}{q^2}\sum_{r>R}\frac{m^{r-1}}{(r-1)!}.
+\end{equation}
+Using $b\le(n-1)D$, equations \eqref{approx2} and \eqref{maintail} give
+\begin{equation}\label{errend}
+|p_L-p_0-A(q,k,D)|
+\le \frac{D k}{q^2}\left[
+\frac{2(n-1)(2m)^R}{(R-1)!}
++\sum_{r>R}\frac{m^{r-1}}{(r-1)!}
++O_{G,R}(q^{-1})\right].
+\end{equation}
+For any $\varepsilon>0$, first choose a fixed $R$ sufficiently large that the first two terms in brackets sum to less than $\varepsilon/2$. Then choose $Q(G,\varepsilon)$ sufficiently large for the last term to have absolute value at most $\varepsilon/2$ and all prior denominator bounds to apply. This proves Theorem~\ref{exp} uniformly over all $1\le k\le q$ and all lists. In particular there is no dependence of $R$ on $q$ or $D$.
+
+For $q\ge2m$ put $x=1-m/q\ge1/2$. The binomial or mean-value inequality gives
+\[
+ A(q,k,D)=(x+D/q^2)^k-x^k
+\ge \frac{D k}{q^2}x^{k-1}
+\ge \frac{D k}{q^2}e^{-2m},
+\]
+where $k\le q$ and $\log(1-m/q)\ge-2m/q$ for $m/q\le1/2$. Take $\varepsilon=e^{-2m}/2$ in Theorem~\ref{exp}. For all $q$ beyond the resulting graph-dependent threshold, this proves
+\[
+ p_L-p_0\ge \frac{e^{-2m}}2\frac{Dk}{q^2}.
+\]
+If $D>0$ then the comparison is strict. If $D=0$, the lists agree across every edge and are therefore constant because $G$ is connected; then the packing counts agree by a common renaming of the colors. This proves Theorem~\ref{main} for connected graphs with an edge. A single isolated vertex has exactly $\binom qk$ packings for every list, so is immediate.
+
+Finally, ordered packing counts factor across connected components, since the ordered $k$-tuples of colorings can be independently chosen on each component and assembled coordinate by coordinate. Dividing the total ordered count by $k!$ gives the unordered count of the nonempty graph, with no ambiguity because proper packings have $k$ distinct colors at each vertex. Taking a uniform threshold over the finitely many components, every factor is minimized by constant lists and is strictly larger if that component contains a list discrepancy. The classical factors are positive for sufficiently large $q$: the Cartesian product $G\square K_k$ is colorable whenever $q\ge\max\{k,\chi(G)\}$, by combining a fixed proper coloring of $G$ with distinct column labels modulo $q$. Thus strictness in one factor forces strictness of the product. This proves the theorem for every finite nonempty graph.
+
+\section{Scope and literature}
+This is an affirmative answer to the full Question 3 in \cite{KM}, including $k=q$ on arbitrary fixed graphs. The proof supplies a finite threshold depending only on $G$ via the stated constants, but makes no claim of sharpness or a small uniform polynomial upper bound in graph order. Its uniform relative error, particularly the marked tail bound, is what permits $k$ to vary with $q$ and allows discrepancies as small as a single missing list color. Earlier list-packing and ordinary list-color thresholds are credited as context; the proof does not assume them. A targeted literature search on December 23, 2026 verified the original question and earlier fixed-$k$ and tree results, and found no matching theorem covering the whole range $k\le q$ for arbitrary $G$. Priority is provisional and external review is pending.
+\begin{thebibliography}{9}
+\bibitem{KM} H. Kaul and J. A. Mudrock, Counting packings of list-colorings of graphs, Enumerative Combinatorics and Applications 5(3) (2025), Article S2R20, \href{https://arxiv.org/abs/2401.11025v3}{arXiv:2401.11025v3}, Question 3 and Theorems 4--5.
+\bibitem{ZD} M. Zhang and F. Dong, When chromatic polynomials coincide with list-color functions: a threshold linear in the maximum degree, \href{https://arxiv.org/abs/2609.08540v2}{arXiv:2609.08540v2}, 2026.
+\end{thebibliography}
+\end{document}

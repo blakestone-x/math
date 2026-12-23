@@ -1,5 +1,17 @@
 # Audited research releases — 22 December 2026
 
+## Latest high-priority audited results (December 22 evening)
+
+- [Eur's 2020 shifted-rank volume minimum and unique equality case](../../Matroid-Theory/Eur-Shifted-Rank-Volume-Minimum-0036/README.md) and [rank-volume connectivity conjecture](../../Matroid-Theory/Eur-Rank-Volume-Connectivity-0039/README.md), fully proved internally; [sharp coefficientwise girth generalization](../../Matroid-Theory/Matroid-Mixed-Rank-Intersection-Girth-0042/README.md).
+- [Riis arithmetic-coin conjecture and uniqueness at the seventh coin](../../Combinatorial-Games/Riis-All-Arithmetic-Coins-Classification-0017/README.md) — complete classification of the stated arithmetic family; p=1/16 is separate and still under investigation.
+- [All-even complete-graph dual DP](../../Graph-Coloring/Dual-DP-Complete-All-Even-Palettes-0025/README.md), [unique maximizer](../../Graph-Coloring/Dual-DP-Complete-All-Even-Rigidity-0035/README.md) and [machine-checked Lean 4 proof core](../../Graph-Coloring/Dual-DP-Even-Palette-Lean-Core-0038/README.md) — formal lemmas only, whole theorem remains to be formalized.
+- [Fejes Tóth seven-line case in four dimensions](../../Discrete-Geometry/Fejes-Toth-Seven-Lines-Rank-Four-0027/README.md) — exact 9π upper bound and sharpness.
+- [Exact sparse support spectrum and global algebraic degree](../../Algebraic-Statistics/Simplex-Monomial-Sparse-Support-Spectrum-0037/README.md) — all fixed density bounds for sufficiently large r.
+
+- [Full Kaul–Mudrock list packing Question 3](../../Graph-Coloring/List-Packing-Uniform-Eventual-Equality-0042/README.md) — uniform over every packing size up to the palette size, with strict minimizer classification.
+
+All listed results are internal research manuscripts, not external peer review or blanket machine verification.
+
 > **Prior-art update (22 December 2026):** Joonkyung Lee and David Conlon announced a proof of the full Positive Graph Conjecture at the [17 November 2026 IBS seminar](https://dimag.ibs.re.kr/event/2026-11-17/); the [host confirms that the talk took place](https://dimag.ibs.re.kr/2026/joonkyung-lee-2026-seminar/). We have not independently reviewed a full public manuscript. The positive-graph contributions below are independent explicit restricted classifications and witnesses, not claims to be first to resolve an open unrestricted conjecture.
 
 This index gives the scope of completed mathematical manuscripts. Independent internal audits are not external peer review. No unrestricted conjecture is claimed beyond the stated scope.
@@ -426,3 +438,11 @@ Additional audited results will be added in subsequent batches.
 - [Riis tournament realizability: exact strict-limit classification through order seven](../../Combinatorial-Games/Riis-One-One-Tournaments-Strict-Limit-Order7-0033/README.md) — Exact classification of the separated strict limiting score model through order seven, with 55/56 six-player and 414/456 seven-player unlabeled tournaments realizable by actual races via that model. Obstructions concern only the strict limit; no complete answer to full unrestricted Q5 is claimed.
 
 - [Machine-checked Lean 4 analytic core for the even-palette dual-DP proof](../../Graph-Coloring/Dual-DP-Even-Palette-Lean-Core-0038/README.md) — eight core lemmas compiled with Lean 4.19.0, no placeholders, full graph theorem not yet formalized.
+
+## Further verified developments: rank volumes and sparse algebraic models
+
+- [Eur rank-volume connectivity conjecture and exact mixed support](../../Matroid-Theory/Eur-Rank-Volume-Connectivity-0039/README.md) — Resolves Eur dissertation Conjecture 7.2.14 for every loopless matroid, including nonrealizable ones. Rank volume is positive iff connected; the exact largest nonzero power of the rank divisor is r−k for rank r and k components.
+- [Sharp mixed rank-intersection extrema at prescribed girth](../../Matroid-Theory/Matroid-Mixed-Rank-Intersection-Girth-0042/README.md) — Generalizes the two Eur results: sharp coefficientwise lower and upper extrema for all simple matroids under prescribed girth, with unique uniform core-plus-coloops minimum and uniform maximum, exact first differing coefficient and explicit gap. Credits previous maximum theorem.
+- [Sparse simplex-monomial support spectrum and sharp tree-degree formula](../../Algebraic-Statistics/Simplex-Monomial-Sparse-Support-Spectrum-0037/README.md) — For r≥4D³ and r≤n≤Dr, exactly classifies admissible support bands and gives sharp global maximum degree as a finite rooted-tree maximum (closed formula in upper bands). This is a uniform fixed-density result toward Q7.2, not unrestricted small r or growing density.
+
+- [Lean 4 abstract extension-model induction](../../Graph-Coloring/Dual-DP-Even-Palette-Lean-Extension-Model-0043/README.md) — verified abstract upper bound, not yet full concrete graph theorem.

@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\Newt}{Newt}
+\DeclareMathOperator{\MV}{MV}
+\DeclareMathOperator{\Vol}{Vol}
+\title{Sparse simplex-monomial models: exact support gaps and sharp algebraic degrees from rooted trees}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the sharp degree problem for simplex-monomial likelihood models posed by Am\'endola, Nguyen and Oldekop, we solve the entire sparse range $r\le n\le Dr$ whenever the simplex dimension $r$ is at least $4D^3$. We prove that the possible numbers $n+1$ of distinct nonconstant monomial coordinates occupy disjoint short intervals, and every interval position occurs. In each permitted position the sharp algebraic image degree is determined by a finite maximum of explicitly computable polynomials indexed by rooted trees on at most $D$ vertices. The computation depends on $D$ and the offset inside its interval rather than the ambient dimension. A closed formula holds throughout the upper portion of each interval. We further reduce the root-tree optimization to trees with the minimum feasible number of leaves. The proof extends sparse-polynomial arguments of D'Angelo, Lebl and Peters, and uses mixed volumes, a multihomogeneous intersection bound and a full-rank domination argument. No exhaustive search in the growing ambient dimension is required.
+\end{abstract}
+
+\section{Setting and result}
+Write $N=r+1$, $s=x_1+\cdots+x_N$, and $\Delta_k=\conv(0,e_1,\ldots,e_k)\subset\mathbb R^k$. A reduced simplex-monomial model in this paper has distinct nonconstant monomials with positive coefficients
+\[
+p(x)=\sum_{i=0}^n c_i x^{a_i},\quad p(x)=1\ \text{on }s=1.
+\]
+Its image is the complex projective closure $Y$ of the map with those individual monomial coordinates. We use the normalized mixed volume, so $\MV_k(K[k])=k!\Vol_k(K)$. Repetition is indicated by brackets. The distinct nonconstant support convention is the reduced convention; splitting a coordinate into proportional copies or introducing a constant coordinate describes a different counting problem.
+
+Am\'endola--Nguyen--Oldekop pose the sharp upper bound on $\deg Y$ in terms of the model dimension and number of states in their Question 7.2 \cite{ANO}. Our theorem answers it in a sparse, arbitrary bounded-density regime. Lebl--Peters \cite[Theorem 1.1]{LP} established the polynomial-degree bound $n\ge rd$, for $N\ge3$ and $d=\deg p$. D'Angelo--Lebl--Peters \cite[Lemma 6 and Section 7]{DLP} developed a structural analysis of sharp polynomials using affine variables and monomial co-occurrence. We adapt that method to non-sharp polynomials with bounded density. Our contribution is the resulting all-model support spectrum and exact sharp algebraic-degree reduction; we do not claim novelty of the affine-variable identity.
+
+For a rooted tree $T$ on $\ell$ vertices, assign its $L=\ell-1$ edges distinct coordinate vectors in $\mathbb R^L$. To each vertex assign the sum of the vectors along its path from the root, and denote the convex hull of those points by $K_T$. Set
+\[
+ c(T)=\sum_{v\in V(T)}\binom{d^+(v)}2,\qquad
+ \mu_j(T)=\MV_L(K_T[j],\Delta_L[L-j])\quad(0\le j\le L),
+\]
+where $d^+$ is the number of children. In the one-vertex case set $c(T)=0$ and $\mu_0(T)=1$.
+
+\begin{theorem}\label{main}
+Let $D\ge1$ and $r\ge4D^3$ be integers. In the range $r\le n\le Dr$, the admissible values of $n$ are exactly the union, intersected with that range, of the disjoint bands
+\[
+ I_\ell(r)=\left[\ell r-\binom{\ell-1}{2},\ \ell r+\ell-1\right]\cap\mathbb Z,
+ \qquad 1\le\ell\le D.
+\]
+For $n\in I_\ell(r)$ in the specified range put $L=\ell-1$ and $b=n-\ell r$. The sharp algebraic image degree is
+\begin{equation}\label{answer}
+ M(r,n)=\max_{\substack{T\text{ rooted tree on }\ell\text{ vertices}\\-b\le c(T)\le L-b}}
+ \sum_{j=0}^{L}\binom rj\mu_j(T).
+\end{equation}
+In particular, if $b\ge0$, then
+\begin{equation}\label{upper}
+ M(r,n)=\binom{r+\ell-1}{\ell-1}.
+\end{equation}
+If $L\ge1$, the maximum in \eqref{answer} can be restricted to trees with exactly
+\[
+ t_0=\min\{1\le t\le L:\binom t2\ge\max(0,-b)\}
+\]
+leaves (vertices with no children). All maximizing models have a quotient support of full rank $\ell-1$ and hence a root-path description with distinct coordinate directions.
+\end{theorem}
+
+For fixed $\ell$ and offset $b$, \eqref{answer} is a finite explicit family of integer-coefficient combinations of binomial polynomials. It is an exact finite algorithm independent of $r$: enumerate rooted trees, filter by the displayed collision count and optionally the leaf count, and compute each mixed volume of the two specified lattice simplices, for example by interpolating the normalized Euclidean volumes of integer Minkowski sums. All coordinates are zero or one; hulls and volumes of rational polytopes can be computed exactly by triangulation and determinants. For sufficiently large $r$ (with $\ell,b$ fixed), a single one of these polynomials gives the maximum, since every difference of candidates is a polynomial. The theorem does not assert that a closed expression without a finite tree maximum is known for every negative offset.
+
+\section{Degree formula}
+We recall the mixed-volume formula and give its proof to fix all conventions.
+\begin{lemma}\label{deg}
+Write $q=(p-1)/(s-1)$, which is a polynomial. Then $\dim Y=r$ and, with $Q=\Newt q$,
+\[
+ \deg Y=\MV_N((Q+\Delta_N)[r],\Delta_N)
+ =\sum_{j=0}^r\binom rj\MV_N(Q[j],\Delta_N[N-j]).
+\]
+\end{lemma}
+\begin{proof}
+Let $A$ be the matrix with columns $a_i$, and $P(x)$ the vector of monomial coordinates. On $s=1$, all partial derivatives $\partial_j p$ agree with a scalar $H(x)$ by tangential differentiation. Thus
+\[
+ AP=xH,\qquad H=\mathbf1^{\mathsf T}AP.
+\]
+On a positive barycentric point $H>0$ since the support is nonconstant. The rational inverse $x=AP/(\mathbf1^{\mathsf T}AP)$ on the complex image gives birationality. Consequently a generic $r$-fold hyperplane section computes the degree by generic torus solutions of $r$ linear combinations of the monomial coordinates together with $s-1=0$; generic sections avoid the proper closed exceptional locus. We may freely add a constant to each of the $r$ equations because $p=1$ on the parameter hyperplane. Bernstein's theorem \cite{B} then gives the mixed volume of the Newton polytope $\conv(\{0,a_0,\ldots,a_n\})$ in $r$ slots and $\Delta_N$ in the last slot. In applying the generic-coefficient theorem to the fixed equation $s-1$, diagonal rescaling of the torus variables takes every generic linear affine equation with all coefficients nonzero to $s-1=0$ and preserves the freely varying monomial supports and nondegeneracy. Thus the good open set meets, and is generic in, the specified final coefficient fiber. Since $p$ has no constant, that convex hull is $\Newt(p-1)$. Newton polytopes of products add, so it equals $Q+\Delta_N$. Multilinearity gives the expansion.
+\end{proof}
+
+\section{Sparse compression}
+\begin{lemma}\label{compression}
+Under the hypotheses of Theorem \ref{main}, $q$ has strictly positive coefficients on its support, its constant term equals one, and its support has at most $D$ elements.
+\end{lemma}
+\begin{proof}
+Put $m=n+1\le DN$ and $d=\deg p\le D$ by the cited polynomial-degree bound. Call a variable nonlinear if some monomial of $p$ has exponent at least two in it. Suppose $x_j$ is nonlinear. A monomial witnessing this uses a set $S$ of at most $D-1$ variables including $j$. For every $t\notin S$, there must be a monomial of $p$ involving both $x_t$ and $x_j$. Otherwise restrict to the simplex face with remaining variables $S\cup\{t\}$, set variables in $S\setminus\{j\}$ to positive constants of sum less than one, and vary $x_j$ and $x_t$ in the open positive interval where their sum is fixed. Since no restricted monomial uses both, the restriction is $U(x_j)+V(x_t)+C$ with nonnegative coefficients in $U,V$. The witnessing term survives and gives $U''(x_j)>0$, while $V''(x_t)\ge0$. The second derivative along the interval is strictly positive, contradicting $p=1$.
+
+The co-occurrence graph of variables has at most $m\binom D2$ edges, since each monomial involves at most $D$ variables. Each nonlinear variable has degree at least $N-D+1$. If there are $k$ nonlinear variables, then
+\[
+ k(N-D+1)\le2m\binom D2\le DN D(D-1).
+\]
+Since $N\ge2D$, this yields $k\le2D^2(D-1)<N/2$. Hence there is an affine variable: write $p=a(x')+x_j b_1(x')$. Setting $x_j=1-\sum_{i\ne j}x_i$ yields
+\[
+ p=1+(s-1)b_1.
+\]
+In particular $q=b_1$ has nonnegative coefficients, and comparison of constant terms gives $q(0)=1$. This is the affine-variable identity used in \cite{DLP}.
+
+A variable appears in $q$ precisely when it is nonlinear in $p$. Indeed, if absent then the formula for $p$ is affine in it; if its maximum exponent in $q$ is $M\ge1$, multiplying a monomial of exponent $M$ by that variable supplies a positive term of exponent $M+1$ in $p$ that cannot be canceled by $-q$. Thus $q$ uses exactly $k$ variables.
+
+Let $\mathcal A$ be its support and $\ell=|\mathcal A|$. Each monomial $x^\alpha$ of $q$ multiplied by any variable absent from $q$ gives a distinct surviving term of $p$. These terms for different absent variables and different $\alpha$ are all distinct, because only one absent variable occurs, to exponent one. Hence
+\[
+ m\ge(N-k)\ell>N\ell/2,
+ \qquad \ell<2D.
+\]
+
+We now sharpen this to $\ell\le D$. Every nonzero $\alpha\in\mathcal A$ has at least one immediate predecessor $\alpha-e_i\in\mathcal A$: otherwise its coefficient in $p=1+(s-1)q$ is strictly negative. As degrees decrease along predecessor steps, choosing one predecessor for every nonzero $\alpha$ gives a rooted tree on $\mathcal A$ with root $0$. The number of active coordinate directions is at most $\ell-1$, and every monomial has total degree at most $\ell-1$ in $q$.
+
+Let $\mathcal C=\bigcup_{\alpha\in\mathcal A}(\alpha+\{e_1,\ldots,e_N\})$. Put $c=N\ell-|\mathcal C|$, the collision excess, and let $z$ count the nonzero points of $\mathcal A$ whose coefficients cancel in $p$. All nonzero points of $\mathcal A$ belong to $\mathcal C$, and $0\notin\mathcal C$. If a point of $\mathcal C$ has multiplicity $t$, its excess $t-1$ is at most $\binom t2$. Any two distinct parents have at most one common child: their difference must be $e_i-e_j$ with a uniquely determined ordered pair $i\ne j$. The root has no partner of the same degree, so
+\[
+ 0\le c\le\binom{\ell-1}2,\qquad 0\le z\le\ell-1,\qquad
+ n=\ell r+\ell-1-c-z.
+\]
+It follows that $n\ge\ell r-\binom{\ell-1}2$. Since $\ell<2D$, the subtracted term is less than $2D^2<r$. If $\ell\ge D+1$, this contradicts $n\le Dr$. Thus $\ell\le D$.
+\end{proof}
+
+\section{Exact support bands}
+The proof above shows that $n$ must lie in the claimed band. Conversely, let $\mathcal A$ be any finite set of nonnegative integer exponent vectors containing $0$, with an immediate predecessor in $\mathcal A$ for each nonzero member. Set $q_0=1$. In increasing total degree, choose each $q_\alpha$ for $\alpha\ne0$ either equal to, or one-half of, the sum of its immediate predecessor coefficients. Then $q$ is positive on exactly $\mathcal A$. The polynomial $p=1+(s-1)q$ has nonnegative coefficients, zero constant term, and normalizes on $s=1$. Its positive monomial support contains exactly $N\ell-c-z$ distinct elements, where $z$ is the number of equal choices. Every integer $0\le z\le L=\ell-1$ can be obtained.
+
+For $L\ge1$, use $\ell$-vertex root trees of the following form: a root with $u$ children, $1\le u\le L$, with the leftover $L-u$ edges extending one of those children into a path. Use distinct coordinate directions for all edges. The only common children of distinct parents arise between siblings of the root, and each such pair has exactly one common child with multiplicity two. Indeed, root-path incidence vectors differ by $e_i-e_j$ only when their paths have a common prefix and exactly one distinct edge each. No third sibling shares that particular common child. Therefore $c=\binom u2$. The successive gaps of these possible $c$ values are at most $L-1$, while $z$ ranges through an interval of length $L$. As $u$ and $z$ vary, all integer offsets $b=L-c-z$ from $-\binom L2$ to $L$ occur. For $L=0$, take $p=s$. The resulting support has no constant terms and has intrinsic dimension $r$ by Lemma \ref{deg}. Finally the bands are disjoint because $r>\binom{\ell}{2}+\ell-1$ for $\ell\le D$.
+
+\section{A mixed-volume bound and full-rank maximizers}
+Let $\mathcal A$ be one of the predecessor-connected supports, with $L$ nonroot members. For $Q=\conv\mathcal A$ write
+\[
+ \nu_j=\MV_N(Q[j],\Delta_N[N-j]).
+\]
+We will use the elementary bound
+\begin{equation}\label{bound}
+ \nu_j\le\binom Lj.
+\end{equation}
+To see it, select a predecessor tree. Introduce $L$ auxiliary variables $y_v=x^{\alpha_v}$ for nonroot vertices, with $y_0=1$. Each tree edge in direction $e_i$ gives the equation $y_v=y_{\mathrm{parent}}x_i$. Generic $j$ equations supported on $\mathcal A$ become arbitrary affine-linear equations in the $y$ variables, and $N-j$ equations supported on $\Delta_N$ are affine-linear in $x$. The original system has $\nu_j$ generic isolated torus roots by Bernstein's theorem. The lifted solutions are uniquely determined by the $x$ solutions and remain isolated. In the product $\mathbb P^N\times\mathbb P^L$, each edge equation homogenizes to bidegree $(1,1)$ (the root variable becomes the homogenizing coordinate), while the two sets of linear equations have respective bidegrees $(0,1)$ and $(1,0)$. The multihomogeneous B\'ezout bound for isolated affine solutions \cite{MS} is the coefficient of $X^NY^L$ in
+\[
+ (X+Y)^L Y^j X^{N-j},
+\]
+namely $\binom Lj$. This includes the zero convention for $j>L$.
+
+If the support uses only $k$ coordinate directions, then $\nu_j=0$ for $j>k$, and for $j\le k$ it equals $\MV_k(Q[j],\Delta_k[k-j])$ in those coordinates. One way to check that normalization is to eliminate the $N-k$ inactive variables in the $N-j$ generic affine-linear equations: invertible row reduction gives $k-j$ freely generic affine-linear equations on the active coordinates. Each generic isolated active torus solution has a unique extension, whose inactive coordinates are nonzero generically by freedom in the eliminated equations. Bernstein's theorem in the two dimensions gives equality. For $j>k$, generic $j$ support equations in $k$ active variables have no simultaneous torus solution, by the incidence dimension bound.
+
+If $k<L$ the degree is at most $\sum_{j=0}^{L-1}\binom rj\binom Lj$. In contrast, for every offset $b$ the witness just constructed uses $L$ distinct coordinates. Its root-path points are a lattice basis, since the $L\times L$ matrix of nonroot path incidence columns in a parent-first ordering is triangular with diagonal one. Its top mixed volume $\nu_L$ equals one. Its degree is therefore at least $\binom rL$.
+
+For $L\ge1$ the ratio of the preceding upper bound for $k<L$ to this lower bound is at most
+\[
+ \sum_{t=1}^{L}
+ \left(\frac{L^2}{r-L+1}\right)^t<1.
+\]
+Here we used $\binom r{L-t}/\binom rL\le(L/(r-L+1))^t$ and $\binom Lt\le L^t$; the strict inequality follows from $r\ge4D^3$ and $L\le D-1$. Thus every maximizer uses all $L$ active directions. Every selected predecessor tree has exactly $L$ edges, each step a coordinate unit vector, and all active coordinates must occur among those edges. All its edges have distinct directions. Hence the support is exactly a root-path support $K_T$.
+
+As in the construction, any pair of distinct parents with a common child must be siblings: after their last common ancestor, their disjoint sets of path edges differ by exactly one distinct edge each. Such a sibling pair has a unique common child; no third parent can have that child. Thus $c=c(T)$. Equation $b=L-c-z$ says precisely that $-b\le c(T)\le L-b$. Conversely every rooted tree satisfying this inequality is realized with the chosen coefficients and distinct coordinate directions. This proves \eqref{answer}, including the assertion about all maximizers.
+
+\section{Upper bands and the leaf-count filter}
+The bound \eqref{bound} gives degree at most $\sum_j\binom rj\binom Lj=\binom{r+L}{L}$. For $0\le b\le L$, a rooted path has $c=0$ and admits the required $z=L-b$. For its distinct-coordinate polytope $K=\conv(0,e_1,e_1+e_2,\ldots,\sum_{i=1}^L e_i)$, we verify $\mu_j=\binom Lj$. The Minkowski sum $\lambda K+\eta\Delta_L$ for $\lambda,\eta>0$ consists of $x\ge0$ whose total deficit from the greatest dominated point of $\lambda K$ is at most $\eta$. This point has coordinates $z_i=\min(\lambda,x_1,\ldots,x_i)$, since $\lambda K$ is the set $\lambda\ge z_1\ge\cdots\ge z_L\ge0$. Partition the orthant by the record-minimum locations of $x_1,\ldots,x_L$ starting at threshold $\lambda$. For a fixed $j$-element record set, the record values occupy an ordered simplex of volume $\lambda^j/j!$, and the other deficits $x_i-z_i$ occupy a nonnegative simplex of volume $\eta^{L-j}/(L-j)!$. The change of variables is triangular with diagonal one. Ties are null boundaries. Consequently
+\[
+ L!\Vol_L(\lambda K+\eta\Delta_L)
+ =\sum_{j=0}^L\binom Lj^2\lambda^j\eta^{L-j}.
+\]
+Comparing mixed-volume coefficients gives $\mu_j=\binom Lj$, proving \eqref{upper}. The one-vertex case gives $M(r,r)=1$.
+
+For a general $\ell$-vertex tree with $L\ge1$, its $K_T$ is a unimodular simplex by the same triangular basis argument. For each nonroot vertex $v$, denote the coordinate attached to its incoming edge by $x_v$. The barycentric coordinates of a point of $K_T$ are
+\[
+ w_v=x_v-\sum_{u\text{ child of }v}x_u\quad(v\ne0),
+ \qquad w_0=1-\sum_{u\text{ child of }0}x_u.
+\]
+Thus the primitive exterior facet normals are $-e_v+\sum_{u\text{ child of }v}e_u$ for nonroot vertices, and $\sum_{u\text{ child of }0}e_u$ for the root. Each facet has normalized lattice area one, since the simplex is a unimodular image of the standard simplex. The mixed-volume formula from differentiating the volume of the Minkowski sum at $K_T$ gives $\mu_{L-1}=\sum_F h_{\Delta_L}(n_F)$, with these primitive normals and normalized facet areas one. The support value on a primitive normal is one if the corresponding vertex has a child, and zero otherwise. Consequently $\mu_{L-1}=\ell-t$, where $t$ is the leaf count.
+
+For a rooted tree with $t$ leaves there are $\ell-t$ internal vertices, and the sum of $d^+(v)-1$ over internal vertices is $t-1$. Therefore
+\[
+ c(T)=\sum_v\binom{d^+(v)}2\le\binom t2;
+\]
+this follows by grouping the nonnegative integers $d^+(v)-1$ into one group, which cannot decrease the sum of their $a(a+1)/2$. Necessarily $t\ge t_0$. The root with $t_0$ children and a single extended path has $t_0$ leaves and $c=\binom{t_0}2$. This lies in $[-b,L-b]$: if $b\ge0$ then $t_0=1$ and $0\le L-b$; if $b<0$ then minimality of $t_0$ implies excess over $-b$ at most $t_0-2\le L$, since all counts and offsets are integers. The minimum is thus feasible.
+
+Finally two trees both have $\mu_L=1$. If their leaf counts differ, the term of index $L-1$ favors the smaller leaf count by at least $\binom r{L-1}$. By \eqref{bound}, the magnitude of all possible lower-index gains is at most $\sum_{j=0}^{L-2}\binom rj\binom Lj$. Its ratio to $\binom r{L-1}$ is at most
+\[
+ L\sum_{t=1}^{L-1}
+ \left(\frac{L^2}{r-L+1}\right)^t<1,
+\]
+because $r-L+1>L^2(L+1)$ in the stated range. (For $L=1$ the sum is empty.) This proves strict preference for the feasible minimum leaf count, completing Theorem \ref{main}.
+
+\section{Scope and prior work}
+The theorem is a partial answer to the global sharp degree question, but is exact at every reduced support size throughout its stated sparse range. The previous polynomial-degree theorem of Lebl--Peters and affine-variable structure of D'Angelo--Lebl--Peters are essential prior results. It remains to obtain comparably sharp formulas outside the hypothesis $r\ge4D^3$, and to derive simplified expressions for the rooted-tree maxima in negative-offset bands. An earlier companion manuscript by the author addresses more tightly the low-density cubic regime and sharp generalized Whitney models. A targeted check of the primary literature on positive simplex-normalized polynomials and simplex-monomial models was made on December 23, 2026; no matching all-model sparse support spectrum or sharp root-tree degree formula was identified. Priority is provisional pending external review.
+
+\begin{thebibliography}{9}
+\bibitem{ANO} C. Am\'endola, V. D. Nguyen and J. Oldekop, \emph{One-dimensional Discrete Models of Maximum Likelihood Degree One}, Advances in Applied Mathematics (2026), arXiv:2507.18686v2, Question 7.2. \url{https://arxiv.org/abs/2507.18686}.
+\bibitem{LP} J. Lebl and H. Peters, \emph{Polynomials constant on a hyperplane and CR maps of spheres}, Illinois Journal of Mathematics 56(1) (2012), 155--175, arXiv:1105.2343, Theorem 1.1. \url{https://arxiv.org/abs/1105.2343}.
+\bibitem{DLP} J. P. D'Angelo, J. Lebl and H. Peters, \emph{Degree estimates for polynomials constant on a hyperplane}, Michigan Math. J. 55(3) (2007), 693--713, arXiv:math/0609713v2, Lemma 6 and Section 7. \url{https://arxiv.org/abs/math/0609713}.
+\bibitem{B} D. N. Bernstein, The number of roots of a system of equations, \emph{Functional Analysis and Its Applications} 9 (1975), 183--185.
+\bibitem{MS} A. P. Morgan and A. J. Sommese, A homotopy for solving general polynomial systems that respects $m$-homogeneous structures, \emph{Applied Mathematics and Computation} 24 (1987), 101--113.
+\end{thebibliography}
+\end{document}
