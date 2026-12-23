@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{The giant component of the La--Kabkab random graph and the Erlang weighted tree}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the giant-component conjecture in Question 3 of Moharrami, Subramanian, Liu and Sundaresan (2023). For the La--Kabkab bilateral-preference random graph, the proportion of vertices in the largest component converges in probability to the survival probability of the Erlang weighted tree, and the second-largest component has sublinear size. The result holds for deterministic potential-degree sequences with empirical distribution converging to a finite-mean law, without a uniform moment condition on the sequences. We expose edge costs in increasing order: a mutually preferred edge formed at an early time is never lost, and vertices with unused preference slots allow independent late sprinkling. A local argument shows that almost every vertex in a large early component is close to such a vertex. We also establish the extinction spectral criterion and uniqueness of the nonzero scalar survival fixed point under a finite first moment, without the exponential-moment assumption previously used for those results. In particular the early-time survival probabilities increase to the full survival probability, as needed in the sprinkling argument.
+\end{abstract}
+
+\section{Statement and model}
+Let $p=(p_k)_{k\ge1}$ be a probability distribution on the positive integers with $\sum k p_k<\infty$. Let $d_i(n)$, $1\le i\le n$, be deterministic integer capacities in $\{1,\ldots,n-1\}$ such that
+\[
+ \frac1n\#\{i:d_i(n)=k\}\longrightarrow p_k\qquad(k\ge1).
+\]
+We require no additional moment bound on these empirical distributions. The complete graph on $n$ vertices has independent exponential edge costs $C_e$ of rate $1/n$. Vertex $i$ prefers the $d_i(n)$ incident edges with smallest costs. Retain an edge exactly when both endpoints prefer it, giving the graph $G_n$. Ties occur with probability zero.
+
+This is the La--Kabkab model \cite{LK} in Section 2.1 of Moharrami, Subramanian, Liu and Sundaresan \cite{MSLS}, with their deterministic empirical-degree assumption. They use $d_i(n)\le n-2$ in that section to define the next-order-statistic threshold; the rank formulation above also permits $n-1$, in accord with their introduction. No result depends on existence of the next order statistic for the exceptional largest capacity.
+
+Let $\mathcal T$ be the Erlang weighted tree (EWT) with potential-degree law $p$, and let
+\[
+ \theta=\Pp(|\mathcal T|=\infty).
+\]
+For definiteness, the EWT's root has capacity $K$ of law $p$ and an independent rate-one Poisson process of potential child edge costs, retaining the first $K$ as candidates. Each candidate child has independent capacity $k$ of law $p$ and its own independent rate-one Poisson process of other incident edge costs. The edge of cost $s$ from its parent is accepted if it lies before the $k$-th point of that child's process. Upon acceptance the child can announce its first $k-1$ other costs as candidates. Repeating this construction, with independent fresh processes at every new vertex, gives the EWT. This is the pruned Poisson weighted infinite tree representation in \cite{MSLS}, Section 2.2. The $K+1$-st Poisson point at the root is Erlang$(K)$ plus one further exponential, and conditional on that point the first $K$ costs are independent uniforms on its interval up to reordering. At a nonroot vertex the $k$-th point is Erlang$(k)$; its first $k-1$ other costs similarly become uniform given it. Thus the construction gives exactly their Section 1 branching description (root has $K$ potential children, nonroot $k-1$).
+
+Write $C_1(G),C_2(G)$ for component sizes in nonincreasing order, inserting zeros if necessary.
+
+\begin{theorem}
+\label{thm:giant}
+Under the assumptions above,
+\[
+ C_1(G_n)/n\xrightarrow{\Pp}\theta,\qquad
+ C_2(G_n)/n\xrightarrow{\Pp}0 .
+\]
+\end{theorem}
+This answers Question 3 of \cite{MSLS}, Section 4 (arXiv v5 p.\ 16), for the finite-mean law assumed in their EWT construction. Their Corollary 2.2 gives the local finite-component mass and the associated upper bound; the lower bound and uniqueness of a macroscopic component require a separate argument. We will prove both convergence assertions in probability.
+
+We also address part of their Question 4 about weakening the exponential-moment condition. Define the Erlang densities $f_k(z)=e^{-z}z^{k-1}/(k-1)!$ on $z>0$, and set
+\[
+ g_2(z)=\sum_{k\ge2}p_k f_{k-1}(z).
+\]
+For $p_1<1$ define the self-adjoint kernel operator on $L^2(g_2(z)\,dz)$ by
+\[
+ (\mathcal L F)(x)=\int_0^\infty \min(x,z)F(z)g_2(z)\,dz.
+\]
+Let $\beta$ be its largest eigenvalue (or zero if $p_1=1$). This is the scalar kernel appearing in Section 5.4 of \cite{MSLS}. Under their exponential-moment assumptions its principal eigenvalue is their $\beta_0$.
+
+\begin{theorem}
+\label{thm:finite}
+For every finite-mean $p$, the operator $\mathcal L$ is compact and $\theta>0$ if and only if $\beta>1$. The nonzero single-slot survival fixed point, when it exists, is unique. If $\theta_t$ is the probability that the EWT root belongs to an infinite component using only edges of cost at most $t$, then $\theta_t\uparrow\theta$ as $t\to\infty$.
+\end{theorem}
+We prove the extinction and fixed-point statements under a first moment, not all the growth-rate and conditional-generation results of \cite{MSLS}. Theorem \ref{thm:finite}'s last assertion is needed because monotone edge exhaustion of an arbitrary infinite tree does not by itself imply exhaustion of its survival probability.
+
+\section{Extinction and time cutoff under finite mean}
+For a potential slot at a parent whose cost threshold is $x>0$, let $h_t(x)$ be the probability that its independent potential child, together with its branch, gives an infinite line of descent through edges of cost at most $t$. Use $t=\infty$ for the full tree, write $h=h_\infty$, and set $U_t(x)=x h_t(x)$. Given the potential child's capacity $k$ and independent threshold $z$ of density $f_k$, the edge from the parent has uniform cost in $[0,x]$ and is eligible when it is less than $z$ and at most $t$. Conditional on acceptance, the child has $k-1$ independent potential slots with threshold $z$; their survival events are independent. Consequently the scalar equation is
+\begin{equation}
+ h_t(x)=\frac1x\int_0^\infty \min(x,z,t)\, A_z(h_t(z))\,dz,\qquad
+ A_z(w)=\sum_{k\ge1}p_k f_k(z)\big[1-(1-w)^{k-1}\big].
+ \label{eq:surv}
+\end{equation}
+For $t=\infty$ this is the survival version, $1-q$, of the source's extinction fixed point in Theorem 5.2 of \cite{MSLS}. For finite $t$, the actual survival function is the largest fixed point between zero and one of the right side: iteration starting at the constant one computes the probabilities of slot success up to increasing generations (with the first iterate requiring an eligible accepted child with a further successful slot under the initial terminal convention). The events decrease to infinite survival, since the offspring numbers are finite; the limit is a fixed point by dominated convergence. Any fixed point or subsolution with values in $[0,1]$ is below all these iterates by monotonicity, and hence below $h_t$.
+
+Root survival, conditional on root capacity $k$ and root threshold $x$ of density $f_{k+1}$, is $1-(1-h_t(x))^k$. In particular $\theta_t>0$ exactly when $h_t$ is not zero almost everywhere.
+
+The useful linearization is
+\[
+ A_z(w)\le \sum_{k\ge2}p_k f_k(z)(k-1)w =z\,g_2(z)w,
+ \qquad 0\le w\le1.
+\]
+Thus $U_\infty\le\mathcal L U_\infty$. Moreover $U_\infty(x)\le\int z\sum_k p_k f_k(z)\,dz=\sum k p_k<\infty$. The measure $g_2(z)\,dz$ has mass $\sum_{k\ge2}p_k\le1$ and first moment $\sum_{k\ge2}(k-1)p_k<\infty$. The kernel $\min(x,z)$ is square integrable for its product measure, since $\min(x,z)^2\le xz$. This proves compactness, self-adjointness and boundedness by the Hilbert--Schmidt criterion. For $p_1<1$, $g_2>0$ on $(0,\infty)$, and the kernel is strictly positive there. By the compact self-adjoint spectral theorem, and replacing a Rayleigh test function by its absolute value, the greatest eigenvalue $\beta=\|\mathcal L\|$ is positive and has a nonnegative eigenfunction $F$; its integral equation makes $F>0$ almost everywhere. More explicitly, the supreme absolute Rayleigh value is attained in the compact case; a nonnegative test has Rayleigh value at least the absolute value of the signed test, and a maximizing test is an eigenfunction. Positivity follows from the kernel and nonzero test.
+
+If $p$ is supported on $\{1,2\}$, the $p_1=1$ case is immediate, and otherwise the square of the Hilbert--Schmidt norm is
+\[
+ p_2^2\int_0^\infty\int_0^\infty e^{-x-z}\min(x,z)^2\,dx\,dz
+ =p_2^2/2<1.
+\]
+In particular $\beta<1$ and $U_\infty\le\mathcal L U_\infty$ implies $U_\infty=0$ in $L^2(g_2 dz)$ (or integrate against $F$). Therefore no survival is possible in these cases.
+
+Suppose now $\theta>0$. Then $h(x)>0$ for all $x>0$ by the strictly positive kernel in \eqref{eq:surv}: the integrand has positive integral if the function is not zero; if $A_z(h(z))$ vanished almost everywhere the equation would give zero everywhere. By the previous paragraph some $p_k>0$ with $k\ge3$. The linearization inequality is then strict for $w>0$, since $1-(1-w)^{k-1}<(k-1)w$ when $k\ge3$. Integrating $U_\infty<\mathcal L U_\infty$ against the positive top eigenfunction, both functions being in $L^2(g_2 dz)$, yields
+\[
+ 0<\langle F,U_\infty\rangle <\beta\langle F,U_\infty\rangle.
+\]
+Thus $\beta>1$.
+
+Conversely, suppose $\beta>1$. Truncate the child capacities to $k\le M$ and both threshold variables to a compact interval $[a,b]$ with $0<a<b<\infty$. Write $g_2^{(M)}=\sum_{2\le k\le M}p_k f_{k-1}$. For any $M$ admitting a positive summand this is positive everywhere. The truncated self-adjoint operator has kernel $\min(x,z)$ on $L^2([a,b],g_2^{(M)}dz)$. Under multiplication by $\sqrt{g_2^{(M)}}$ and extension by zero, its nonzero spectrum is the spectrum on the corresponding supported subspace of the ordinary Lebesgue $L^2$ kernel
+\[
+ {\bf1}_{[a,b]}(x){\bf1}_{[a,b]}(z)\sqrt{g_2^{(M)}(x)g_2^{(M)}(z)}\min(x,z).
+\]
+As $M,b\to\infty$ and $a\downarrow0$, these kernels converge in Hilbert--Schmidt norm to the untruncated conjugate kernel, by domination of their squares by $xz g_2(x)g_2(z)$. Therefore their greatest eigenvalues converge to $\beta$ by the operator norm estimate for Rayleigh suprema. Fix a finite truncation with eigenvalue $\lambda>1$. It has a continuous strictly positive eigenfunction $F_0$ on $[a,b]$, using the integral equation and the continuous positive kernel on that compact set. In particular $F_0(x)/x$ has a finite positive minimum and maximum there.
+
+Define $h_0(x)=\eta F_0(x)/x$ on $[a,b]$ and zero off that interval. For sufficiently small $\eta>0$ this function lies in $[0,1]$. With time cutoff $t=b$, for $x\in[a,b]$ the right side of \eqref{eq:surv} is bounded below by its restriction to $z\in[a,b]$ and $k\le M$. Taylor's formula for the finitely many functions $1-(1-w)^{k-1}$, uniformly for $0\le w\le1$, gives
+\[
+ \frac1x\int_a^b\min(x,z)\sum_{k=1}^M
+ p_k f_k(z)\bigl[1-(1-\eta F_0(z)/z)^{k-1}\bigr]\,dz
+ \ \ge\ \eta\lambda F_0(x)/x-O(\eta^2),
+\]
+where the error is uniform in $x\in[a,b]$. Since $\lambda>1$ and the ratio has a positive minimum, this is at least $h_0(x)$ for all sufficiently small $\eta$. Outside the interval a zero subsolution is automatic. Monotone iteration from one proves $h_b\ge h_0$. In particular $\theta_b>0$ and $\theta>0$.
+
+It remains to show cutoff survival approaches full survival. The functions $h_t$ increase pointwise to some $\bar h\le h$, by coupling on the same marked tree. By monotone or dominated convergence in \eqref{eq:surv}, $\bar h$ solves the full fixed-point equation. If $\theta>0$ then $\beta>1$ and the preceding truncation produces a nonzero $\bar h$. We now prove uniqueness among nonzero fixed points; it suffices to treat two ordered ones $0<h_1\le h_2$, since $h$ is largest.
+
+Both functions are positive on $(0,\infty)$; the integral equation implies continuity there. The nonnegative function $A_z(h_i(z))$ is dominated by $\sum_k p_k f_k(z)$, with finite mass and first moment; its integral is strictly positive. Therefore
+\begin{equation}
+ h_i(0+)=\int A_z(h_i(z))\,dz\in(0,\infty),\qquad
+ \lim_{x\to\infty} xh_i(x)=\int z A_z(h_i(z))\,dz\in(0,\infty).
+ \label{eq:end}
+\end{equation}
+Here and below integrals without limits are over $(0,\infty)$. The ratio $h_1/h_2$ thus has continuous positive endpoint extensions on the compactified interval $[0,\infty]$. Its minimum $s$ is positive. If $s<1$, since some $p_k>0$ with $k\ge3$, the map $A_z(w)$ is strictly concave on $[0,1]$ for every $z>0$ and $A_z(0)=0$. Hence
+\[
+ A_z(h_1(z))\ge A_z(s h_2(z))>s A_z(h_2(z)).
+\]
+Integrating against $\min(x,z)/x$ proves $h_1(x)>s h_2(x)$ at each interior $x$, and integrating against $1$ and $z$ proves the same strict ratio inequalities for the endpoint extensions by \eqref{eq:end}. This contradicts attainment of the minimum. Hence $s=1$ and $h_1=h_2$. Applying this to $\bar h$ and $h$ proves equality; if $\theta=0$ it is automatic. The root formula and bounded convergence then give $\theta_t\uparrow\theta$, establishing Theorem \ref{thm:finite}.
+
+\section{Chronological exposure and empirical convergence}
+For fixed $t>0$, let $A_n(t)$ be the raw arrival graph of all edges with cost at most $t$, and let $G_n(t)$ be the subgraph of $G_n$ consisting of its retained edges of cost at most $t$. An edge of cost at most $t$ is retained exactly if it ranks among the first $d_i$ and $d_j$ arrivals at its two endpoints in $A_n(t)$, because subsequent arrivals have larger cost. Thus $G_n(t)$ is determined entirely by $A_n(t)$, its revealed costs, and the capacities. As $t$ grows it can only acquire edges. Call a vertex active at time $t$ if it has strictly fewer than $d_i(n)$ \emph{raw} arrivals by time $t$. Activity is not defined using retained degree: a vertex may have exhausted its preference slots even if many of its preferred edges were rejected. An active vertex will prefer its first subsequent arrival.
+
+The following fixed-time empirical convergence fact will be useful. In $A_n(t)$ the independent edge indicators have probability $q_n=1-e^{-t/n}$; conditional on presence, the marks are independent with density
+\[
+ \frac{e^{-s/n}}{n(1-e^{-t/n})}{\bf1}_{[0,t]}(s),
+\]
+which converges uniformly to the density of a uniform variable on $[0,t]$. A bounded-radius rooted neighborhood of a uniform vertex in the raw graph, with its capacity marks, converges to the tree of rate-one Poisson arrivals restricted to $[0,t]$ and capacities of law $p$, rooted at the origin. In this limit the number of children at each exposed vertex is Poisson$(t)$ independent of its capacity; the parent is also counted in its raw incident arrivals. Two independent uniform vertices give independent limiting rooted neighborhoods.
+
+For completeness these assertions can be established by exposing the raw graph breadth first to any fixed radius $r$. The expected number of discovered vertices is bounded by $\sum_{j=0}^r (nq_n)^j\le\sum_{j=0}^r t^j$, by a path union bound. Restrict to at most $D$ discovered vertices, then take $D$ large by Markov's inequality (the analogous two-root bound is twice this). Conditional on the past, edges to vertices not yet discovered are independent Bernoulli$(q_n)$, with uniform new labels when conditioned on their count. The number of such vertices is $n-O(D)$, so the successive offspring counts approach independent Poisson$(t)$ variables. The chance of an extra edge joining discovered vertices, or overlap of the two successive explorations, tends to zero for fixed $D$, bounded by a constant times $D^2(q_n+1/n)$ (one can stop as soon as the cap $D$ is exceeded). New labels are sampled without replacement from all but $O(D)$ labels and their capacities converge in law to independent samples of $p$ by the empirical distribution assumption. Revealed edge marks have the independent conditional densities above. Finally let $D$ tend to infinity. This proves the assertions including independence for two roots. The probability that the two initial labels coincide is $1/n$ and has no effect.
+
+A local event determined by the retained graph at radius $r$, raw activities there, and the capacities, is determined by the raw graph with one extra radius, since acceptance uses the complete incident list at each endpoint. Our events below involve finite graph combinatorial tests and comparisons of edge costs, and the limiting probability of a cost tie is zero. Thus the rooted probabilities converge. Together with the two-root result, this gives convergence in probability of the empirical fraction of vertices having each such event, by the second moment calculation for the average of indicators. In particular the events of component size at least a fixed $K$ or less than $K$, with further fixed-radius tests, are local: a search to radius $K$ determines the size alternative.
+
+The retained limiting marked tree at cutoff $t$ is precisely the EWT restricted to its root component of edges of cost at most $t$, with raw activities inherited from the cutoff Poisson arrivals. Indeed the bilateral rule at costs at most $t$ is unaffected by any Poisson points later than $t$, and the full Poisson construction was given in Section 1. This fixed-time empirical convergence does not need the stronger empirical moment bounds sometimes used for global graph convergence.
+
+\section{Active vertices near large early components}
+Assume now $\theta>0$, and choose fixed $t$ such that $\theta_t>0$. In the cutoff limiting tree, almost surely every infinite retained root component contains an active vertex at finite distance from its root. To see this, explore the component revealing the candidates of each accepted parent and their weights, and then the independent capacities and new Poisson processes at the candidate children. Only candidates with cost at most $t$ need to be tried. At any such trial, independently of the preceding information (including the candidate cost $s\le t$), the child has probability at least
+\[
+ \alpha=e^{-t}\sum_{k\ge2}p_k>0
+\]
+of having capacity at least two and having no other Poisson arrivals by time $t$. In that event its return preference is automatic, the edge is retained, and it is active, having exactly one raw arrival by time $t$. This construction may be made with the raw Poisson processes also at unaccepted candidate children; no such process is inspected before the trial, because the outgoing candidates of a parent are determined by the parent's own process. Given that the exploration has reached a trial, the conditional chance of that event is $\alpha$. The probability of reaching $m$ successive candidate trials without this event is at most $(1-\alpha)^m$ by induction using conditional expectation. An infinite component requires arbitrarily many trials. Consequently absence of active vertices on survival has probability zero. The case $\alpha=0$ could only have $p_1=1$, already excluded by positive survival.
+
+For any $\varepsilon>0$, choose a fixed integer radius $R$ large enough that the probability of an infinite component whose root is farther than $R$ from every active vertex is less than $\varepsilon$. On the events where there is such an active vertex within $R$, its ball of radius $R$ in the retained graph is almost surely finite. Choose a fixed integer $B$ sufficiently large that the probability of an infinite component whose root has no active vertex within distance $R$ with retained radius-$R$ ball size at most $B$ is less than $2\varepsilon$. This follows by increasing $B$ on the fixed finite-radius event. Call a vertex good if it has such a nearby active vertex (including itself if applicable).
+
+As $K\to\infty$, the probability of the event that the root component has size at least $K$ but its root is not good decreases to the probability of an infinite root component with root not good. Thus there is $K_0$ so that for any fixed $K\ge K_0$ the former probability is less than $3\varepsilon$. The fixed-time local convergence just proved gives, with probability tending to one, at most $4\varepsilon n$ vertices that are not good in components of $G_n(t)$ of size at least $K$. It also gives, with probability tending to one,
+\begin{equation}
+ W_n:=\sum_{\substack{D\text{ component of }G_n(t)\\ |D|\ge K}} |D|
+ \ \ge\ (\theta_t-\varepsilon)n ,
+ \label{eq:weight}
+\end{equation}
+since the limiting probability of component size at least $K$ is at least $\theta_t$. These constants may be chosen in the order $R,B,K_0$, with $K$ enlarged later.
+
+\section{Independent late-edge sprinkling}
+We prove that for any fixed $\zeta>0$ with $3\zeta<\theta_t$, with probability tending to one the final graph has a component containing at least $W_n-\zeta n$ vertices from the large early components in \eqref{eq:weight}. Apply the preceding construction with $\varepsilon<\zeta/8$. On its high-probability event, any partition of these large early components into two groups of total vertex counts at least $\zeta n$ on each side has at least $\zeta n/2$ good vertices on each side. Assign each good vertex to a nearby active witness in the same component with radius-$R$ ball size at most $B$. Each witness serves at most $B$ vertices, so each side has at least $cn$ distinct active vertices, where $c=\zeta/(2B)>0$. These conclusions hold simultaneously for every partition, because the exceptional-vertex bound was global. The active and good witnesses are measurable with respect to the raw early graph and the capacities.
+
+Condition on the complete early raw exposure, including costs of edges arrived by $t$ and absence of every other edge up to $t$. The unarrived edges have independent residual exponential costs of rate $1/n$, by memorylessness. Let $H_n$ consist of the newly arriving raw edges in $(t,t+\delta]$, with fixed small $\delta>0$. Its edges on the set of unarrived pairs are independent Bernoulli with probability $1-e^{-\delta/n}$; other pairs are absent. An edge of $H_n$ is isolated as an edge if it is the only new arrival at either endpoint. Such an edge joining two active vertices is preferred by both (it is their first new arrival and each has an unused slot), and so retained in $G_n(t+\delta)$ and in $G_n$.
+
+The number of early raw edges is $O(n)$ with probability tending to one, by its binomial mean and variance bound. On this event the pairs between the two active sets of any sizeable partition, excluding arrived pairs, number at least $c^2 n^2/2$ for all large $n$. For fixed small $\delta$, the conditional expected number of new edges between those active sets is therefore at least $c^2\delta n/4$. A binomial Chernoff bound shows that for some $c_2>0$ depending only on $c,\delta$, the conditional probability of fewer than $c^2\delta n/8$ such edges is at most $e^{-c_2 n}$. The number of partitions of large components is at most $2^{n/K}$ because each component has at least $K$ vertices. After choosing $\delta$, enlarge $K\ge K_0$ so that $(\log 2)/K<c_2/2$. The conditional union bound then ensures that all sizeable partitions have at least $c^2\delta n/8$ new active cross edges with probability tending to one.
+
+We must still control isolation; it is not enough to count arbitrary late arrivals. The raw newly arriving graph is stochastically dominated, conditionally on early exposure, by an independent $G(n,\delta/n)$ (extend independent Bernoulli variables to the arrived pairs and increase their probabilities if needed). In this dominating graph the number $J$ of unordered pairs of different edges sharing a vertex has expected value
+\[
+ \E J=n\binom{n-1}{2}(\delta/n)^2\le \delta^2 n/2
+\]
+and variance $O_\delta(n)$. Indeed the sum of single-pair variances is at most its mean; different indicators have zero covariance if their edge sets are disjoint, and the number of ordered distinct pairs sharing one edge is $O(n^4)$ with joint probability $(\delta/n)^3$. This proves the variance bound. For fixed $\delta>0$, with probability tending to one $J\le\delta^2 n$. Every nonisolated new edge belongs to at least one pair of touching new edges; the number of such edges is at most twice the number of touching pairs, and hence at most $2\delta^2 n$ with probability tending to one, uniformly under the early conditioning. Choose $\delta$ small enough that $2\delta^2<c^2\delta/8$. On the simultaneous events, every sizeable partition has an isolated active cross edge, thus no such partition can stay disconnected in the final graph.
+
+To turn this into a component bound, group the large early components according to the final component containing them. If a group has total size at least $\zeta n$ but no more than $W_n-\zeta n$, the group versus its complement is a forbidden sizeable partition. If all groups have size less than $\zeta n$ and $W_n\ge3\zeta n$, greedily accumulate groups until their total size first reaches $\zeta n$: it is less than $2\zeta n$, leaving at least $\zeta n$ on the other side, again impossible. Since $W_n\ge(\theta_t-\varepsilon)n>3\zeta n$ when $\zeta$ is chosen with a strict margin and $\varepsilon$ sufficiently small, some group must have size greater than $W_n-\zeta n$. (One may always reduce $\varepsilon$ to preserve this margin.) It lies in a final component. This proves the desired lower bound. Together with \eqref{eq:weight}, for such fixed $\zeta$ it gives
+\[
+ \Pp(C_1(G_n)/n\ge\theta_t-\varepsilon-\zeta)\longrightarrow1.
+\]
+Let $t$ increase along values with $\theta_t\uparrow\theta$ from Theorem \ref{thm:finite}, and take the constants $\zeta,\varepsilon$ arbitrarily small for each chosen $t$. This proves the lower bound for Theorem \ref{thm:giant}.
+
+\section{The upper bound and second component}
+A component of $G_n(t)$ whose every vertex has already used all its preference slots (at least $d_i$ raw arrivals) is a final component: no future edge incident to any of its vertices can be mutually preferred. Call such a component certified closed. For fixed $t,K$, the event that a vertex belongs to a certified closed component of size less than $K$ is local in the raw arrival graph. So its empirical fraction converges in probability to the corresponding fixed-time probability on the marked Poisson tree.
+
+On the event that the full EWT root component is finite, it has finitely many vertices, each with finite capacity and finite Poisson threshold for exhausting its slots (at nonroot vertices count also the finite-cost parent edge). Consequently for sufficiently large $t$ it coincides with its cutoff root component and every vertex in that component is saturated. Conversely a certified closed finite cutoff component can never acquire edges of higher cost, so it is a full finite component. Increasing $t$ and $K$ thus allows the probability of the certified closed finite event to approach $1-\theta$. More explicitly, every full finite component of size less than $K$ has all its retained edges and all its saturation events completed by some finite random time; bounded convergence gives the desired limit for fixed $K$ and then increasing $K$ captures the full finite-component probability. This reasoning does not assume bounded capacities in the original sequence.
+
+For every $\eta>0$ choose fixed $t,K$ so that this local probability is at least $1-\theta-\eta$. With probability tending to one, the fraction of vertices in final components of size less than $K$ is then at least $1-\theta-2\eta$. Hence the total mass of all final components of size at least $K$ is at most $(\theta+2\eta)n$ with probability tending to one. This gives the upper bound for the largest component (if it is smaller than $K$ its normalized size tends to zero). When $\theta=0$, it proves both conclusions directly. When $\theta>0$, the lower bound already proved gives $C_1(G_n)/n\ge\theta-\eta$ with probability tending to one, while any second component of size at least $K$ must lie in the same total large-component mass budget. Thus $C_2(G_n)/n\le3\eta+K/n$ with probability tending to one. Letting $\eta\downarrow0$ establishes both claims of Theorem \ref{thm:giant}.
+
+\section{Scope and credit}
+The EWT, the bilateral-preference graph, the scalar extinction equation, the kernel $\min(x,z)g_2(z)$, the principal eigenvalue under the exponential-moment assumptions, and the original local weak convergence theorem are the prior contributions of \cite{LK,MSLS}. We prove the conjectured connection to the giant size in the finite-mean model, in probability, including uniqueness on the macroscopic scale. The chronological exposure is important because a standard edge-sprinkling argument on an arbitrary dependent graph would not preserve existing bilateral preferences, whereas new arrivals of higher costs preserve every previous preference. Only isolated late edges between active vertices are charged. Our finite-mean compactness and comparison argument proves extinction, nonzero scalar fixed-point uniqueness and time truncation of survival without a moment generating function; it does not assert all the growth martingale, genealogical type-distribution or Yaglom results of the source under that weaker hypothesis. The case of infinite mean of $p$ is not claimed. The trivial $p_1=1$ case is included in the theorem by the direct extinction argument although the source focuses on $p_1<1$.
+
+\begin{thebibliography}{9}
+\bibitem{LK} R. J. La and M. Kabkab, A new random graph model with self-optimizing nodes: connectivity and diameter, \emph{Internet Mathematics} \textbf{11} (2015), 528--554, doi:\href{https://doi.org/10.1080/15427951.2015.1022626}{10.1080/15427951.2015.1022626}.
+\bibitem{MSLS} M. Moharrami, V. Subramanian, M. Liu and R. Sundaresan, The Erlang weighted tree, a new branching process, \emph{Random Structures \& Algorithms} (2023), doi:\href{https://doi.org/10.1002/rsa.21180}{10.1002/rsa.21180}; \href{https://arxiv.org/abs/2002.03993}{arXiv:2002.03993v5}. Sections 1--2, Section 4 Questions 3--4, Theorem 5.2 and Section 5.4.
+\end{thebibliography}
+\end{document}
