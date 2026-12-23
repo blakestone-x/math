@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{Polynomial exit-time tails in wide wedges for critically drifting random walks}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+MacPhee, Menshikov and Wade obtained positive finite moments of the exit time from narrow wedges under bounded jumps, weak isotropy and a drift of order the inverse distance from the origin, and left the corresponding positive-moment result for wide wedges open. We prove the polynomial upper tail bound for every wedge in their model, including the endpoint corresponding to hitting a thickened half-line. The proof is based on a controlled change of measure on the fixed-step skeleton: the available uniformly positive coordinate jumps permit a mean steering of order the inverse radius at a uniformly bounded likelihood cost over a diffusive-duration block. A polygonal annulus path then produces a uniform chance of hitting the thickened half-line before the radius increases substantially. Shell and time-block iterations give the required polynomial tail. This establishes the intended two-order moment conclusion for wide wedges, without asserting a common exact threshold across disconnected communicating classes.
+\end{abstract}
+
+\section{Setting and statement}
+We use the hypotheses (A1), (A2) and (2.2) of MacPhee, Menshikov and Wade \cite{MMW}. Let $X=(X_n)_{n\ge0}$ be a time-homogeneous Markov chain on an unbounded subset $S$ of $\Z^2$. Its mean drift is $\mu(x)=\E_x(X_1-x)$. Assume:
+\begin{itemize}
+\item[(A1)] There are integers $k,n_0\ge1$ and a constant $\kappa>0$ such that for every $x\in S$ and $v=\pm ke_1,\pm ke_2$, $\Pp_x(X_{n_0}=x+v)\ge\kappa$.
+\item[(A2)] There is a constant $b>0$ such that $\norm{X_1-x}\le b$ almost surely for every $x\in S$.
+\item[(2.2)] $\norm{\mu(x)}=O(\norm{x}^{-1})$ as $\norm{x}\to\infty$ in $S$.
+\end{itemize}
+For $0<\alpha<\pi$, let $W_\alpha=\{x:e_1\cdot x>\norm{x}\cos\alpha\}$. At the endpoint $\alpha=\pi$ the source uses the plane with a thickened half-line removed, namely
+\[
+ H_b=\{(x_1,x_2):x_1\le0,\ |x_2|\le b\},\qquad
+ W_\pi=\R^2\setminus H_b .
+\]
+We use exactly this definition: we do not claim hitting the exact negative horizontal ray, which can be inaccessible in a periodic lattice class. Set $\tau_\alpha=\inf\{n\ge0:X_n\notin W_\alpha\}$.
+
+In the arXiv v2 text of \cite{MMW}, Theorem 2.2 and Lemma 4.1 prove small positive exit-time moments and a polynomial upper tail for $\alpha<\pi/2$. Remark (a) following Theorem 2.2 (p.\ 6) asks for the wider wedges. The remark following its proof (p.\ 23) explicitly notes that the existence-of-moments argument for $\alpha\ge\pi/2$ would require additional exit-location control, and leaves that argument open. Theorem 2.1 of \cite{MMW} proves almost sure exit for all $\alpha\in(0,\pi]$, not a polynomial tail in the wide regime.
+
+\begin{theorem}\label{thm:main}
+Suppose (A1), (A2), (2.2) hold, and fix $0<\alpha\le\pi$ with the definitions above. There is $\gamma>0$, independent of the starting state, such that for each $x\in S\cap W_\alpha$ there is $C_x<\infty$ with
+\[
+ \Pp_x(\tau_\alpha>t)\le C_x t^{-\gamma}\qquad(t\ge1).
+\]
+In particular, for every $q\in(0,\gamma)$ and every $x\in S\cap W_\alpha$, $\E_x\tau_\alpha^q<\infty$.
+\end{theorem}
+
+\begin{corollary}[Two different moment orders]\label{cor:orders}
+Under the hypotheses of Theorem \ref{thm:main}, there are $0<q<p<\infty$ such that $\E_x\tau_\alpha^q<\infty$ for all $x\in S\cap W_\alpha$, whereas $\E_x\tau_\alpha^p=\infty$ for all $x\in S\cap W_\alpha$ of sufficiently large norm.
+\end{corollary}
+The two-order conclusion is the conclusion proved in the proof of Theorem 2.2 in \cite[arXiv v2 p.\ 23]{MMW}. We do not assert one common exact threshold between finite and infinite moments for all starts: the weak isotropy assumption does not imply irreducibility, and distinct communicating classes could have different thresholds. In particular the present result addresses the positive-moment part singled out in the source's wide-wedge remark and the two-order conclusion, rather than the stronger literal common-threshold formulation.
+
+\section{Uniform steering at a large radius}
+The main estimate is the following annulus-scale result. For a radius $r>0$, let $\upsilon_{2r}=\inf\{n\ge0:\norm{X_n}\ge 2r\}$.
+
+\begin{lemma}\label{lem:annulus}
+There are $r_0,C,\delta>0$ such that for every $y\in S\cap W_\alpha$ with $r=\norm y\ge r_0$,
+\[
+ \Pp_y\big(\tau_\alpha\le Cr^2,\ \tau_\alpha<\upsilon_{2r}\big)\ge\delta .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Y_m=X_{mn_0}$ be the skeleton. Its transition probabilities $P_y(z)=\Pp_y(Y_1-y=z)$ are supported on integer vectors $\norm z\le B=bn_0$, and by (A1) $P_y(\pm ke_i)\ge\kappa$ for $i=1,2$. Write
+\[
+ m(y)=\E_y(Y_1-y).
+\]
+If $r/2\le\norm y\le2r$, then during the next $n_0$ ordinary steps every position has norm at least $r/2-B\ge r/4$ for large $r$. Summing the original one-step conditional drifts using (2.2) gives
+\begin{equation}\label{eq:skeleton-drift}
+ \norm{m(y)}\le K/r \qquad (r/2\le\norm y\le2r)
+\end{equation}
+uniformly in $r$ sufficiently large.
+
+\medskip\noindent
+\emph{The deterministic path.}
+We will prescribe a polygonal path that stays in an annulus of radii comparable to $r$ and crosses the negative horizontal ray with a margin. Starting at $y$ of norm $r$, take eight successive straight chords following a circular arc of radius $r$ to the point on that circle in the direction of $(-1,1/4)$. Choose one real representative of the starting angle so that its angular difference from this target angle has absolute value at most $2\pi$, and split the difference into eight equal parts. Each chord subtends an angle at most $\pi/4$; chords of zero length are harmless. Append a radial segment to the point $(-r,r/4)$, and then the vertical segment to $(-r,-r/4)$. This gives $J=10$ linear segments. Every point on the path has norm between $r\cos(\pi/8)>0.9r$ and $r\sqrt{17/16}<1.1r$. Each segment has length at most $2r$. In particular the final segment has first coordinate exactly $-r$ and joins second coordinates $r/4$ and $-r/4$.
+
+Choose a small constant $\eta>0$ to be fixed below. Let $L=\lceil\eta r^2\rceil$ and assign $L$ skeleton steps to each segment, giving a deterministic sequence $(u_m)_{m=0}^{JL}$ of points obtained by equally spaced linear interpolation on each segment, with $u_0=y$. Let $v_m=u_{m+1}-u_m$. Then
+\begin{equation}\label{eq:speed}
+ \norm{v_m}\le 2r/L\le 2/(\eta r).
+\end{equation}
+
+\medskip\noindent
+\emph{A controlled skeleton law.}
+At skeleton step $m$, if the current state $w$ satisfies $r/2\le\norm w\le 2r$, change only the probabilities of the four jumps $\pm ke_i$ by
+\[
+ P^*_{m,w}(ke_i)=P_w(ke_i)+\Delta_i,\qquad
+ P^*_{m,w}(-ke_i)=P_w(-ke_i)-\Delta_i,\qquad
+ \Delta_i=\frac{v_{m,i}-m_i(w)}{2k}.
+\]
+Leave all other probabilities unchanged, and outside the stated annulus use the original transition probabilities. By \eqref{eq:skeleton-drift} and \eqref{eq:speed}, $|\Delta_i|\le K_\eta/r$ with a constant independent of $w,m,r$. Increasing $r_0$ if necessary ensures $|\Delta_i|\le\kappa/2$, so these are valid probability laws with the same support as the originals. The mean under the new law is exactly $v_m$ at states in the annulus.
+
+Write $\Pp^*$ and $\Pp$ for the laws of the first $JL$ skeleton steps, starting at $y$, under the modified and original transition probabilities. Their likelihood ratio is
+\[
+ \Lambda=\frac{d\Pp^*}{d\Pp}
+ =\prod_{m=0}^{JL-1}\frac{P^*_{m,Y_m}(Y_{m+1}-Y_m)}
+                           {P_{Y_m}(Y_{m+1}-Y_m)} .
+\]
+On the original support the factors are well-defined and positive. The one-step squared likelihood conditional expectation is at most
+\[
+ \sum_{z:P_w(z)>0}\frac{P^*_{m,w}(z)^2}{P_w(z)}
+ =1+\sum_{z:P_w(z)>0}\frac{(P^*_{m,w}(z)-P_w(z))^2}{P_w(z)}
+ \le 1+C_\eta/r^2.
+\]
+The equality uses that the perturbations sum to zero, and the inequality uses (A1), since only the four uniformly positive-probability jumps are changed. The same bound holds outside the annulus, where the likelihood factor is one. Iterating conditional expectations under $\Pp$ gives
+\begin{equation}\label{eq:likelihood}
+ \E_{\Pp}\Lambda^2\le (1+C_\eta/r^2)^{JL}
+ \le C'_\eta<\infty
+\end{equation}
+uniformly over sufficiently large $r$ and all starts of norm $r$.
+
+\medskip\noindent
+\emph{Staying close to the path.}
+Fix $\varepsilon=1/32$. Under the modified skeleton law let
+\[
+ \zeta=\inf\{0\le m\le JL:\norm{Y_m-u_m}\ge\varepsilon r\},
+\]
+with $\inf\varnothing=JL+1$. On $\{m<\zeta\}$, $Y_m$ lies in the annulus where the modified mean is $v_m$. Thus $(Y_{m\wedge\zeta}-u_{m\wedge\zeta})_{0\le m\le JL}$ is a vector-valued martingale (only indices at most $JL$ are used). Its increment norm is bounded by $B+1$ for all sufficiently large $r$, by \eqref{eq:speed}. Orthogonality of martingale increments gives
+\[
+ \E_{\Pp^*}\norm{Y_{JL\wedge\zeta}-u_{JL\wedge\zeta}}^2
+ \le (B+1)^2 JL .
+\]
+Consequently the maximal inequality, or just the second moment of this stopped vector, implies
+\[
+ \Pp^*(\zeta\le JL)\le \frac{(B+1)^2 JL}{\varepsilon^2 r^2}.
+\]
+Choose $\eta>0$ sufficiently small and then $r_0$ sufficiently large that this is $\le1/2$. All previous constants involving $\eta$ are now fixed. For the event $E=\{\zeta>JL\}$, which depends on the skeleton alone, Cauchy--Schwarz and \eqref{eq:likelihood} yield
+\[
+ \Pp(E)\ge\frac{\Pp^*(E)^2}{\E_{\Pp}\Lambda^2}
+ \ge \frac{1}{4C'_\eta}.
+\]
+
+\medskip\noindent
+\emph{Ordinary-time crossing of the thick half-line.}
+On $E$, every skeleton point remains within $\varepsilon r$ of the deterministic annulus path. Since between skeleton points there are at most $n_0$ ordinary jumps, every ordinary-time position before time $JLn_0$ has norm at most $1.1r+\varepsilon r+B<2r$ for large $r$. In the final vertical segment, all skeleton first coordinates are within $\varepsilon r$ of $-r$, and ordinary first coordinates differ from the immediately preceding skeleton coordinate by at most $B$. Thus all ordinary first coordinates in this segment are $<-r/2$ for sufficiently large $r$. The starting and final skeleton second coordinates of this segment have opposite signs, since they are within $\varepsilon r$ of $r/4$ and $-r/4$, respectively. At some ordinary time a nonnegative second coordinate is followed by a nonpositive one (or the second coordinate is exactly zero). The ordinary jump bound $b$ implies that at least one endpoint of this crossing has absolute second coordinate at most $b$. This proves that the ordinary path hits $H_b$ during the final segment, with first coordinate $<-r/2$.
+
+For $\alpha=\pi$, this point is outside $W_\pi$ by definition. For each fixed $\alpha<\pi$, it is also outside $W_\alpha$ for large $r$: its angular distance from the negative horizontal ray is at most $\arctan(2b/r)<\pi-\alpha$. Thus on $E$ the exit from $W_\alpha$ occurs before the entire path finishes, and before the radius reaches $2r$. Finally $JLn_0\le Cr^2$ for large $r$. Taking $\delta=(4C'_\eta)^{-1}$ and enlarging $r_0$ to include all the indicated bounds proves the lemma. No modification of the conditional ordinary-time paths between skeleton points is required: the likelihood argument concerns only the skeleton event, and the crossing implication holds for every ordinary realization of that event with the bounded jump property.
+\end{proof}
+
+\section{A bounded-radius uniform chance}
+For a fixed $r_0$ as in Lemma \ref{lem:annulus}, there exist constants $T_0<\infty$ and $\delta_0>0$ such that every state $x\in S\cap W_\alpha$ with $\norm x<r_0$ has $\Pp_x(\tau_\alpha\le T_0)\ge\delta_0$. Here a direct use of (A1) avoids any irreducibility assumption.
+
+Choose a fixed large constant $M$ such that $M>B+1$ and such that a point with first coordinate at most $-M+B$ and absolute second coordinate at most $b$ is outside $W_\alpha$ (for $\alpha=\pi$, only the negative first coordinate matters). From each state of norm less than $r_0$, prescribe a sufficiently large fixed number of skeleton steps of displacement $-ke_1$ to reach a first coordinate at most $-M$. This event has probability at least the corresponding power of $\kappa$. The second coordinate at the end of those steps equals its initial value, which has absolute value $<r_0$. If it is zero, the exit has already occurred. Otherwise prescribe skeleton steps in the appropriate vertical direction, each of displacement $-ke_2$ if the second coordinate is positive, or $ke_2$ if negative, until the skeleton second coordinate has the opposite sign or is zero. This requires at most $\lceil r_0/k\rceil+1$ skeleton steps. Ordinary first coordinates during this vertical part are $\le-M+B<0$. Bounded ordinary jumps ensure the vertical crossing has an endpoint with absolute second coordinate at most $b$, as before. The prescribed finite sequence therefore guarantees an exit by a deterministic uniformly bounded time, with probability at least a fixed positive power of $\kappa$. Earlier exits do not interfere with this conclusion.
+
+It follows from this observation and Lemma \ref{lem:annulus} that there are constants $C_0<\infty$ and $q_0>0$ such that for every sufficiently large deterministic radius $R$,
+\begin{equation}\label{eq:uniformblock}
+ \inf_{\substack{x\in S\cap W_\alpha\\\norm x<R}}
+ \Pp_x\big(\tau_\alpha\le \lceil C_0 R^2\rceil\big)\ge q_0 .
+\end{equation}
+Indeed from a state of radius $r\in[r_0,R)$ Lemma \ref{lem:annulus} gives exit within $Cr^2\le CR^2$ with probability at least $\delta$, while the bounded starting radii have the uniform estimate above. One may take $q_0=\min(\delta,\delta_0)$ and enlarge $C_0$ as needed.
+
+\section{Shell and time-block iteration}
+Fix a starting point $x\in S\cap W_\alpha$. Choose $R_*> \max(r_0,\norm x+1,b)$ and define radii $R_j=4^jR_*$ for integers $j\ge0$. Let
+\[
+ \sigma_j=\inf\{n\ge0:\norm{X_n}\ge R_j\}.
+\]
+At a finite $\sigma_j$, the radius is in $[R_j,R_j+b]$ by (A2). If $\sigma_j<\tau_\alpha$, Lemma \ref{lem:annulus} and the strong Markov property provide a conditional probability at least $\delta$ of exit from the wedge before reaching radius $2(R_j+b)<R_{j+1}$. Thus
+\[
+ \Pp_x(\sigma_{j+1}<\tau_\alpha)\le (1-\delta)\Pp_x(\sigma_j<\tau_\alpha).
+\]
+The inequality follows by conditioning on $\sigma_j$ on the event $\{\sigma_j<\tau_\alpha\}$; to reach the later radius before exiting necessarily requires this event. This proves
+\begin{equation}\label{eq:shell}
+ \Pp_x(\sigma_j<\tau_\alpha)\le (1-\delta)^j
+ =R_*^a R_j^{-a},\qquad a=\frac{-\log(1-\delta)}{\log4}>0.
+\end{equation}
+We may replace $\delta$ by a smaller positive constant if necessary so that it is strictly less than one.
+
+Next, for any large $R$, put $u_R=\lceil C_0R^2\rceil$. At each deterministic time $\ell u_R$, conditional on the chain remaining in the original wedge and below radius $R$ up to that time, the current state is one of those in \eqref{eq:uniformblock}. By the ordinary Markov property, the conditional probability of surviving a further $u_R$ steps in the wedge and below radius $R$ is at most $1-q_0$. By induction in the number of completed blocks,
+\begin{equation}\label{eq:time}
+ \Pp_x\big(\tau_\alpha>t,\ \max_{0\le n\le\lfloor t\rfloor}\norm{X_n}<R\big)
+ \le (1-q_0)^{\lfloor t/u_R\rfloor} .
+\end{equation}
+The integer times in the maximum and the block count are compatible also for real $t$, since $u_R$ is integer.
+
+For large $t$ choose $j$ so that $R_j\le t^{1/4}<4R_j$. On $\{\tau_\alpha>t\}$ either $\sigma_j\le\lfloor t\rfloor$ (so $\sigma_j<\tau_\alpha$), or the maximum in \eqref{eq:time} is less than $R_j$. Combining \eqref{eq:shell} and \eqref{eq:time}, we therefore have
+\[
+ \Pp_x(\tau_\alpha>t)
+ \le R_*^a R_j^{-a}+(1-q_0)^{\lfloor t/u_{R_j}\rfloor}
+ \le C_x t^{-a/4}+C'\exp(-c'\sqrt t)
+\]
+for large $t$. The last bound uses $R_j>t^{1/4}/4$ and $u_{R_j}\le C_0\sqrt t+1$, with the constants independent of $t$. Thus Theorem \ref{thm:main} holds with $\gamma=a/4>0$, independent of the starting state (although $R_*$ and hence $C_x$ may depend on it). Integrating the tail proves the asserted finite moments for all $q<\gamma$.
+
+\section{The two-order conclusion}
+We record an accessibility argument, to make the use of the nonexistence part of the narrow-wedge result valid without imposing irreducibility.
+
+\begin{lemma}\label{lem:access}
+Fix $0<\alpha\le\pi$ and any $0<\beta<\min(\alpha,\pi/2)$. Under (A1), (A2), (2.2), every sufficiently large $x\in S\cap W_\alpha$ can reach, with positive probability before exiting $W_\alpha$, states arbitrarily far along a horizontal ray with bounded second coordinate and positive first coordinate. In particular, it can reach a sufficiently deep state in $W_\beta$ before exit.
+\end{lemma}
+
+\begin{proof}
+Let $K=\R^2\setminus W_\alpha$ and $B=bn_0$. The set $K$ is closed and invariant under translation to the left in the sense $K-ue_1\subset K$ for $u\ge0$. For $\alpha<\pi$ this follows from $K=\{x:x_1\le |x_2|\cot\alpha\}$, and for $\alpha=\pi$ from the definition of $H_b$. Therefore 
+\[
+ \operatorname{dist}(x+ue_1,K)\ge \operatorname{dist}(x,K)\quad (u\ge0).
+\]
+If the initial distance to $K$ exceeds $B$, each prescribed $ke_1$ skeleton step of (A1) has all its ordinary intermediate points still inside $W_\alpha$, since their distance from its starting point is at most $B$. At the skeleton endpoints the distance to $K$ cannot decrease. Prescribing any finite number of such skeleton steps has probability at least the corresponding power of $\kappa$; the endpoints can be taken arbitrarily far along the resulting horizontal ray.
+
+We next handle a starting point within distance $B$ of $K$ but of sufficiently large norm. The elementary geometry needed is as follows. For $\alpha<\pi$, the boundary comprises two rays (forming one line when $\alpha=\pi/2$). A point of bounded distance to the boundary and large radius lies close to one ray, far from the vertex and the other ray. In any fixed-radius neighborhood of that point, the part of the wedge is the open interior half-plane of this boundary line. To verify this, the closest boundary point lies on the ray at distance tending to infinity from the vertex; its distance to the other ray tends to infinity for distinct ray directions. The local wedge side is therefore the half-plane adjoining the chosen ray. When $\alpha=\pi/2$, the wedge is already a half-plane. For $\alpha=\pi$, a large point outside $H_b$ but within distance $B$ of it must lie far to the left and above or below its horizontal strip. Steps with nonnegative projection on the outward-from-strip normal keep it on that side, and increase its distance to the strip by the projection, so long as it remains far to the left. Thus in every case we can work with a fixed inward-into-wedge unit normal $\nu$ to the close boundary. All the arguments below use only a bounded number of ordinary jumps before attaining an interior buffer, so the initial radius can be chosen large enough that this geometry remains valid throughout those jumps.
+
+For the chosen normal, the finite set of possible bounded integer jumps has a positive minimum absolute nonzero projection, say $d_\nu>0$. This set of nonzero projections is nonempty because (A1) permits a net skeleton displacement of strictly positive projection: choose one of $\pm ke_1,\pm ke_2$ with positive projection on $\nu$. There are only finitely many boundary normals under consideration, so all thresholds on the initial radius can be taken uniformly over them.
+
+We claim that from any sufficiently large near-boundary point there is a path of positive probability consisting of at most $n_0-1$ ordinary jumps of zero projection on $\nu$, followed by one jump of strictly positive projection on $\nu$. Suppose there is no such path. Then at each state reachable by a path of zero-projection jumps of length less than $n_0$, no jump of strictly positive projection has positive probability. For such a state $w$, the one-step projection is nonpositive almost surely; hence by (2.2), with all such states within distance $B$ of the initial point of radius $r$,
+\[
+ d_\nu\,\Pp_w\big((X_1-w)\cdot\nu<0\big)
+ \le -\mu(w)\cdot\nu
+ \le C/r .
+\]
+Conditional on the projections of earlier jumps being zero, the probability that the next jump has a negative projection is therefore at most $C/(d_\nu r)$. Taking a union bound up to $n_0$ shows that the chance of a negative first nonzero projection in those $n_0$ jumps is at most $n_0C/(d_\nu r)$. If the terminal net displacement has positive projection, there must have been a nonzero projection, and under the supposed absence of a zero-prefix positive jump its first nonzero projection must have been negative. Thus the chance of a terminal net positive projection is at most $n_0C/(d_\nu r)$. For sufficiently large $r$ this contradicts the lower bound $\kappa$ from (A1). This establishes the claim.
+
+The path in the claim respects the wedge because its projection on the inward normal never decreases; it increases the close boundary distance by at least $d_\nu$ at the final jump. Iterating the claim at most $\lceil B/d_\nu\rceil+1$ times attains distance $>B$ from that boundary. The total number of ordinary jumps is bounded by a constant, so for sufficiently large initial norm the entire path stays in the stated local geometry and all states remain large. For $\alpha<\pi$ the other boundary and vertex remain far away, so at the end the distance to $K$ is $>B$. For $\alpha=\pi$ the point remains on the chosen side of the thick strip far from its endpoint, with distance to $K$ also $>B$. Each of the finitely many prescribed paths has strictly positive probability, hence so does their concatenation. The preceding interior-buffer argument now applies. In particular it can reach a deterministic endpoint deep in $W_\beta$ with arbitrarily large first coordinate relative to its fixed second coordinate. This proves the lemma.
+\end{proof}
+
+This accessibility proof uses the same near-boundary geometry as \cite[Lemma 4.9]{MMW}, but explicitly takes account of possible zero-projection jumps under the weak isotropy condition.
+
+\begin{proof}[Proof of Corollary \ref{cor:orders}]
+Choose any smaller wedge angle $\beta\in(0,\min(\alpha,\pi/2))$. The nonexistence proof in \cite[arXiv v2 p.\ 23]{MMW}, via Lemmas 3.2 and 4.8, gives a finite order $p_0>0$ for which $\E_z\tau_\beta^{p_0}=\infty$ whenever the source's Lyapunov function $g(z)$ is sufficiently large in $W_\beta$. Its Eq.\ (4.26) in Lemma 4.6 gives $g(z)\ge c_\beta\norm z$ in a fixed narrower angular sector about the positive horizontal axis. This uses exactly the hypotheses (A1), (A2), (2.2). Since $W_\beta\subset W_\alpha$ (also for $\alpha=\pi$), these deep narrow-wedge starts have $\E_z\tau_\alpha^{p_0}=\infty$.
+
+For every sufficiently large initial $x\in S\cap W_\alpha$, Lemma \ref{lem:access} supplies a finite path of positive probability inside $W_\alpha$ to a deterministic state $z$ with first coordinate sufficiently large relative to its fixed second coordinate that the narrower angular sector condition and the large $g(z)$ condition hold. The Markov property at the end of this path gives $\E_x\tau_\alpha^{p_0}=\infty$. We may take any $q\in(0,\min(\gamma,p_0))$ and set $p=p_0$; the finite moment conclusion comes from Theorem \ref{thm:main}.
+\end{proof}
+
+\section{Prior scope and limitations}
+The proof is motivated by the original paper's use of skeleton decompositions, transverse fluctuations and bounded-jump control in rectangular regions; its Lemmas 4.3--4.5 and shell estimates are important prior tools. The related angular-asymptotics work \cite{MMWangular} establishes almost sure cone exit in the critical drift regime. The present argument uses a different direct multistep change of measure that controls the location of the walk through an annular crossing, precisely the missing feature mentioned in the wide-wedge remark. Searches of later critical-drift wedge literature and recent public preprint/proof indexes did not locate the same positive-moment bound under the full source assumptions. This comparison remains provisional: in particular the full relevant chapter of the 2017 monograph \cite{MPWbook} was not available in the search considered. No comprehensive priority assertion or sharp exponent is made. The result is specifically for bounded ordinary jumps and the source's weak isotropy, and at $\alpha=\pi$ for the thickened half-line $H_b$, not the exact ray.
+
+\begin{thebibliography}{9}
+\bibitem{MMW}
+I. M. MacPhee, M. V. Menshikov, and A. R. Wade,
+Moments of exit times from wedges for non-homogeneous random walks with asymptotically zero drifts,
+\emph{Journal of Theoretical Probability} 26 (2013), 1--30.
+\href{https://doi.org/10.1007/s10959-012-0411-x}{doi:10.1007/s10959-012-0411-x};
+\href{https://arxiv.org/abs/0806.4561v2}{arXiv:0806.4561v2}.
+\bibitem{MMWangular}
+I. M. MacPhee, M. V. Menshikov, and A. R. Wade,
+Angular asymptotics for multi-dimensional non-homogeneous random walks with asymptotically zero drift,
+\href{https://arxiv.org/abs/0910.1772}{arXiv:0910.1772}.
+\bibitem{MPWbook}
+M. Menshikov, S. Popov, and A. Wade,
+\emph{Non-homogeneous Random Walks: Lyapunov Function Methods for Near-Critical Stochastic Systems},
+Cambridge University Press, 2017.
+\end{thebibliography}
+\end{document}
