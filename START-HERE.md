@@ -8,6 +8,8 @@ These are compact, self-contained manuscripts from the latest audited work, grou
 
 | Program | Exact contribution and scope | Proofs |
 |---|---|---|
+| **Zero-sum APs (2019–21)** | Full quadratic growth for all fixed two-value alphabets satisfying the source assumptions, matching prior upper theorem. | [Proof](Combinatorics/Caro-Hansberg-Montejano-Quadratic-Zero-Sum-AP-Conjecture-1127/README.md) |
+| **Galton–Watson infinite-mean speed (2012)** | Full Open2: aggregate-infinite mean forces speed zero; prior finite-mean theorem gives exact dichotomy. | [Proof](Probability/Gantert-Muller-Popov-Vachkovskaia-Open2-Infinite-Mean-Exact-Zero-Speed-1125/README.md) |
 | **EKS orbit-polytope hypersurfaces and Clarke coefficient inequality** | Q4.7 negative even without odd edges, and full Conj.8.5 via exact mixed-degree parameter criterion. | [Orbit obstruction](Algebra/EKS-Question-4-7-Orbit-Polytope-Nonintegral-Mean-Block-Obstruction-1119/README.md) · [Coefficient theorem](Algebra/Clarke-Conjecture-8-5-Mixed-Degree-Equivariant-Parameters-Coefficient-Inequality-1121/README.md) |
 | **Gantert et al. (2012): weighted Galton–Watson speed** | Full negative answer to Open1; weighted speed near 1 and simple-walk speed near 0 across bounded models. | [Proof](Probability/Gantert-Muller-Popov-Vachkovskaia-Open1-Degree-Conductance-Speedup-1120/README.md) |
 | **Path homology: first torsion obstruction** | Arbitrary prescribed finite abelian obstruction in any first degree n≥4, H₃ UCT counterexample for n4. Prior interval results credited. | [Proof](Topology/Path-Homology-Prescribed-Torsion-First-Coefficient-Obstruction-1118/README.md) |
