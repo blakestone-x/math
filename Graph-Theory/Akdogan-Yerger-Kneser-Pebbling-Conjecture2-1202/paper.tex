@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\title{An explicit upper bound for pebbling odd graphs: Akdogan--Yerger's Conjecture 2}
+\author{Blake Stone}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G_t=K(2t+1,t)$ be the odd graph, $n_t=|V(G_t)|$, and $\pi(G_t)$ its pebbling number. We prove Akdogan and Yerger's Conjecture 2 (arXiv:2612.37687v1), namely $\pi(G_t)\leq (9/200)n_t^{109/100}(\log_2 n_t)^{109/200}$ for all integers $t\geq55$. The proof evaluates the exact generalized tree-strategy certificate of Adauto et al., separates the two parity cases, and bounds the weighted binomial convolution by $(t+1)(9/2)^t$. An exact integer certificate establishes the stated numerical constant for the remaining 545 values of $t$. In particular the exponent can be improved asymptotically to $\log_4(9/2)=1.0849625\ldots$. This does not prove the separate Class~0 or linear-bound conjectures.
+\end{abstract}
+
+\section{Source and scope}
+The vertices of $K(m,t)$ are the $t$-subsets of $\{1,\ldots,m\}$, with two vertices adjacent precisely when disjoint. A pebbling move removes two pebbles from a vertex and sends one pebble to a neighbor. The pebbling number is the least integer $N$ for which every placement of $N$ pebbles can deliver a pebble to every specified root (one root at a time). Placing one pebble on every non-root vertex proves the lower bound $\pi(G)\geq |V(G)|$. The major question whether all connected Kneser graphs are Class~0 remains open.
+
+Adauto, Bardenova, da Cruz, de Figueiredo, Hurlbert and Sasaki \cite{Adauto}, Theorem 10, obtained an upper bound of order $n^{1.25}(\log n)^{0.63}$ on odd graphs by symmetrizing a tree strategy. Akdogan and Yerger \cite{AY}, Section 6, Conjecture 2, propose the explicit improved inequality for all $t\geq55$, based on the exact numerical tree-strategy computation in their Appendix A7. We supply a proof of the conjectured inequality without introducing a new tree strategy. The key improvement is retaining and summing the exact binomial products, rather than bounding each summand by an approximation to the maximum.
+
+\begin{theorem}\label{main}
+For every integer $t\geq55$ and $n=\bin{2t+1}{t}$,
+\[
+ n\leq\pi(K(2t+1,t))\leq
+ \frac{9}{200}n^{109/100}(\log_2 n)^{109/200}.
+\]
+Furthermore, for all $t\geq7$,
+\[
+ \pi(K(2t+1,t))\leq \left(\frac92\right)^t+1.
+\]
+\end{theorem}
+
+\section{Exact tree certificate}
+We reconstruct the combinatorial certificate in \cite[Theorem 10]{Adauto} (as computed in \cite[Appendix A7]{AY}). Fix root $R$ of size $t$, write $U=R^c$ of size $t+1$, and fix a symbol $\ell\in U$. The selected root neighbor is $U\setminus\{\ell\}$. For a vertex $S$, put $j=|R\cap S|$. Its distance to $R$ is
+\[
+ d(R,S)=\min\{2(t-j),\,2j+1\}.
+\]
+Indeed each pair of consecutive disjointness moves can change at most one element of the initial $t$-set, since two $t$-sets both contained in the complement of a third $t$-set overlap in at least $t-1$ elements. This gives the even-length lower bound $2(t-j)$; for odd length $2k+1$, the vertex after $2k$ moves intersects $R$ in at least $t-k$ elements and is disjoint from $S$, whence $j\leq k$, giving the odd-length lower bound. For the matching upper bound, any two $t$-sets differing in at most one element have a common disjoint $t$-set. Replacing the elements of $R$ one at a time proves length $2(t-j)$; first move from $R$ to a $t$-subset of $U$ containing all $t-j$ elements of $S\cap U$, then replace the other $j$ elements one at a time, proving length $2j+1$.
+
+Thus the layer $N_d$ of distance $d$ from $R$, $1\leq d\leq t$, has size
+\[
+ |N_d|=\bin t{\lfloor d/2\rfloor}\bin{t+1}{\lceil d/2\rceil}.
+\]
+For even $d=2k$ retain all vertices in $N_d$ containing $\ell$; for odd $d=2k+1$ retain all in $N_d$ excluding $\ell$. Denote the retained set by $T_d$. In particular $T_1=\{U\setminus\{\ell\}\}$. Every vertex in $T_d$ for $2\leq d\leq t$ has a disjoint parent in $T_{d-1}$: for even $d=2k$, take all $t+1-k$ complementary outside elements (which exclude $\ell$), and choose $k-1$ complementary elements of $R$; for odd $d=2k+1$, take all $t-k$ complementary elements of $R$ and $k$ complementary outside elements including $\ell$. The latter choice is possible for $k\geq1$. These sets have the required distance in the previous layer.
+
+Finally let $T_{t+1}=N_t\setminus T_t$. Every such vertex has a disjoint neighbor in $T_t$: for even $t=2k$ it has $k$ elements in each part and excludes $\ell$, so choose the complementary $k$ root elements and $k$ of the complementary $k+1$ outside elements including $\ell$. For odd $t=2k+1$ it has $k$ root elements and $k+1$ outside elements including $\ell$, so choose $k$ complementary root elements and all complementary $k+1$ outside elements, which exclude $\ell$. Select an arbitrary such parent in each case, including the edge from $T_1$ to $R$. The selected parent edges give a tree, because following parents strictly decreases the index until reaching $R$. Vertices in other unretained layers are not part of the tree.
+
+For all $1\leq d\leq t+1$, including the final displaced layer by the preceding parity argument,
+\begin{equation}\label{layer}
+ |T_d|=\bin t{\lfloor d/2\rfloor}\bin t{\lceil d/2\rceil-1}.
+\end{equation}
+Assign each vertex in $T_d$ weight $w_d=(t+1)2^{t+1-d}$; assign all other vertices, including $R$, weight zero. Each non-root parent has twice its child's weight. If a configuration $C$ cannot deliver to $R$, the total weight is at most the sum of the weights of all tree vertices, by the standard Weight Function Lemma \cite{Adauto}. For completeness, in the tree move a pebble pair toward the root whenever a vertex holds at least two pebbles. A root move is impossible for an unsolvable configuration, and all other such moves preserve weight. Each move reduces total pebble count by one, so the process ends with at most one pebble per non-root tree vertex; the claimed inequality follows.
+
+Average this weight inequality over all permutations of $R$ and $U$ separately. The averaged weight $c_d$ is constant on $N_d$, by transitivity on sets with fixed intersection size. For $1\leq d<t$, using \eqref{layer},
+\[
+ c_d=\frac{|T_d|w_d}{|N_d|}
+   =\left\lceil\frac d2\right\rceil2^{t+1-d}.
+\]
+For $d=t$, both tree layers contribute, and explicit substitution gives
+\[
+ c_t = \frac{|T_t|w_t+|T_{t+1}|w_{t+1}}{|N_t|}
+ =\begin{cases}
+ 3t/2+1,&t\text{ even},\\
+ 3(t+1)/2,&t\text{ odd}.
+ \end{cases}
+\]
+The sequence for $d<t$ is nonincreasing: the transition from odd to even multiplies by $1/2$, and the even-to-odd transition multiplies by $(k+1)/(2k)\leq1$ for $k\geq1$. For even $t=2k\geq8$, $c_{t-1}=4k\geq3k+1=c_t$; for odd $t=2k+1\geq7$, $c_{t-1}=4k\geq3(k+1)=c_t$. Thus $c_t$ is a minimum for $t\geq7$. An unsolvable configuration has $C(R)=0$, so its unweighted total is at most the total original tree weight divided by $c_t$. Define
+\begin{align}
+ S_t&=(t+1)\sum_{d=1}^{t+1}
+       2^{t+1-d}\bin t{\lfloor d/2\rfloor}
+                   \bin t{\lceil d/2\rceil-1},\label{S}\\
+ B_t&=\lfloor S_t/c_t\rfloor+1.\label{B}
+\end{align}
+It follows that $\pi(G_t)\leq B_t$ for all $t\geq7$; the argument works for every root.
+
+\section{Binomial convolution and analytic tail}
+Let $a_k=2^{-k}\bin tk$ for $0\leq k\leq t$, and zero otherwise. In \eqref{S}, after removing $(t+1)2^t$, an odd-indexed summand $d=2k+1$ becomes $a_k^2$ and an even-indexed summand $d=2k$ becomes $a_ka_{k-1}$. All are nonnegative, and
+\[
+ \frac{S_t}{(t+1)2^t}
+ \leq \sum_{k=0}^t a_k^2+\sum_{k=1}^t a_ka_{k-1}
+ \leq\left(\sum_{k=0}^t a_k\right)^2
+ =\left(\frac32\right)^{2t}.
+\]
+Since $c_t\geq t+1$, we get $B_t\leq(9/2)^t+1$. This proves the general bound in Theorem \ref{main}. In particular, $\pi(G_t)=O(n^{\log_4(9/2)}(\log_2 n)^{\log_4(9/2)/2})$ using the lower bound on $n$ below.
+
+For $t\geq1$, $\bin{2t}{t}\geq4^t/(2\sqrt{t})$. The base case is equality; induction uses
+\[
+ \frac{\bin{2(t+1)}{t+1}}{\bin{2t}{t}}
+ =4\frac{2t+1}{2(t+1)}
+ \geq 4\sqrt{\frac{t}{t+1}},
+\]
+which follows by squaring positive sides and expanding. Consequently
+\[
+ n=\frac{2t+1}{t+1}\bin{2t}{t}\geq
+ \frac34\,\frac{4^t}{\sqrt{t}}.
+\]
+Also $\log_2 n\geq t$ for $t\geq2$, since $3\cdot2^t/4\geq\sqrt t$ (square and use induction from $t=2$).
+Therefore
+\begin{equation}\label{lower}
+ \frac9{200}n^{109/100}(\log_2 n)^{109/200}
+ \geq \frac9{200}\left(\frac34\right)^{109/100}
+            4^{109t/100}.
+\end{equation}
+
+For $t\geq600$, the right side of \eqref{lower} is at least $2(9/2)^t$, hence at least $B_t$. To avoid floating point evaluation: raising the desired inequality at $t=600$ to power 200, multiplying by the positive denominators, gives precisely
+\[
+ 9^{200}3^{218}4^{218\cdot600}2^{200\cdot600}
+ \geq400^{200}4^{218}9^{200\cdot600}.
+\]
+The ratio of the left side to right side multiplies at each increment of $t$ by
+$4^{218}2^{200}/9^{200}>1$. Both integer comparisons are verified by the certificate below.
+
+\section{Finite interval: exact integer certificate}
+For every integer $55\leq t<600$, compute the integers $S_t,c_t,B_t,n$ from \eqref{S}, \eqref{B}, and the definition of $n$. Let $h$ be the integer bit length of $n$ minus one, i.e.\ $h=\lfloor\log_2 n\rfloor$. We verify the stronger inequality
+\[
+ 200^{200}B_t^{200}\leq 9^{200}n^{218}h^{109}
+\]
+by integer arithmetic for each of these 545 values. All bases are nonnegative and $n,h$ positive, so taking a $200$th root proves the desired bound using $h\leq\log_2 n$. The following standalone Python 3 code uses exact integers throughout, and covers both the tail comparisons and the finite interval:
+\begin{verbatim}
+from math import comb
+assert 9**200 * 3**218 * 4**(218*600) * 2**(200*600) >= \
+       400**200 * 4**218 * 9**(200*600)
+assert 4**218 * 2**200 > 9**200
+for t in range(55, 600):
+    S = (t+1)*sum(2**(t+1-d)*comb(t,d//2)*
+                  comb(t,(d+1)//2-1)
+                  for d in range(1,t+2))
+    c = 3*t//2+1 if t%2==0 else 3*(t+1)//2
+    B = S//c+1
+    n = comb(2*t+1,t)
+    h = n.bit_length()-1
+    assert 200**200*B**200 <= 9**200*n**218*h**109, t
+print("PASS: tail and all 545 finite inequalities")
+\end{verbatim}
+An independent implementation of these same integer comparisons using JavaScript BigInt and binomial recurrences passed all 545 cases. The result is exact and needs no empirical midpoint assumption or numerical logarithm. This completes the proof.
+
+\section{Limitations and priority}
+Neither the Class~0 conjecture nor the linear-bound problem posed in \cite[Problem 22]{Adauto} follows. The main result concerns the explicit upper-bound conjecture in \cite{AY}, not exact pebbling numbers. We credit the original generalized tree construction and the computational conjecture to the cited authors. The contribution is the rigorous binomial summation and explicit all-$t$ numerical certificate. A provisional literature check on 23 December 2026 included the current arXiv paper, the LATIN 2024 source, and indexed searches of WRS monthly browse archives and Valency with Kneser pebbling and related terms. No matching solution was located in those results; this is not an exhaustive priority guarantee.
+
+\begin{thebibliography}{9}
+\bibitem{Adauto} M.\ Adauto, V.\ Bardenova, M.\ da Cruz,
+C.\ de Figueiredo, G.\ Hurlbert, D.\ Sasaki,
+\emph{Pebbling in Kneser graphs}, LATIN 2024: Theoretical Informatics,
+LNCS 14579, 46--60 (2024).
+\href{https://doi.org/10.1007/978-3-031-55601-2_4}{DOI}.
+\bibitem{AY} S.\ D.\ Akdogan, C.\ Yerger,
+\emph{Advances on Class 0 Pebbling Properties in Kneser Graphs},
+\href{https://arxiv.org/abs/2612.37687v1}{arXiv:2612.37687v1}
+(22 December 2026).
+\end{thebibliography}
+\end{document}

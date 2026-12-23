@@ -1,0 +1,7 @@
+# Literature and source comparison — 23 December 2026
+
+- Akdogan and Yerger, [arXiv:2612.37687v1](https://arxiv.org/abs/2612.37687v1), submitted 22 December 2026, §6 Conjecture 2 (printed page 17), explicit 0.045 n^1.09 (log₂ n)^0.545 upper for all t≥55. Appendix A7 (printed p29 onward) gives numerical strategy evaluator, not an infinite-range proof. They show K(7,3) Class 0 and improve upper bound for K(9,4).
+- Adauto et al., [Pebbling in Kneser Graphs, LATIN 2024](https://doi.org/10.1007/978-3-031-55601-2_4), Theorem 10 and proof [author PDF](https://pesc.coppe.ufrj.br/~celina/ftp/j/978-3-031-55601-2_4.pdf), original generalized tree strategy, weighted layer averaging; exponent upper ≈1.25 using maximal term approximation. Their Problem 22 (linear upper bound) remains distinct.
+- Current arXiv and targeted index search: WRS indexed monthly browse queries for Kneser pebbling, Class 0, odd graph, Akdogan Yerger and Valency indexed query for Kneser pebbling. No exact matching previous solution located. WRS results for other Kneser graph topics (domination, forcing, visibility) are unrelated. Direct comprehensive WRS/Valency corpus coverage was not available; priority is provisional, not archive-complete.
+
+This packet credits the existing strategy and numerical conjecture explicitly. Contribution is precise convolution bound and complete all-integer threshold check. Neither a new strategy nor the full Class 0 conjecture is claimed.

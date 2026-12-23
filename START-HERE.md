@@ -8,6 +8,9 @@ These are compact, self-contained manuscripts from the latest audited work, grou
 
 | Program | Exact contribution and scope | Proofs |
 |---|---|---|
+| **Rectilinear crossing in 3-connected graphs** | Full negative HLS Conj11 via cr(H)≤25cr(G) supergraph theorem, classical fixed-crossing gap carried over. | [Proof](Graph-Theory/Hernandez-Velez-Leanos-Salazar-Conjecture11-Bounded-Crossing-Three-Connected-Supergraphs-1203/README.md) |
+| **Odd-graph pebbling** | Full Akdogan–Yerger Conj2 explicit upper bound for all t≥55, not Class0. | [Proof and checkers](Graph-Theory/Akdogan-Yerger-Kneser-Pebbling-Conjecture2-1202/README.md) |
+| **Infinite-mean Lévy–Lorentz gas** | Counterexample to unrestricted quenched power law, diffusive and ballistic subsequential log exponents, no weaker MSD/t or RV claim. | [Proof](Probability/Zamparo-Infinite-Mean-Levy-Lorentz-Quenched-Power-Law-Counterexample-1205/README.md) |
 | **Erlang weighted tree Yaglom laws** | Finite-mean subcritical and critical marked generation limits and all stated later-survival regimes (Open1); not arbitrary multitype. | [Proof](Probability/Moharrami-Subramanian-Liu-Sundaresan-EWT-Yaglom-Later-Survival-All-Regimes-1200/README.md) |
 | **Invariant lattice triangulations** | Stapledon Q3.22 order-three case and relative extension for cyclic size-2/3 vertex orbits; no higher prime or regularity claim. | [Proof](Algebra/Stapledon-Question-3-22-Order-Three-Invariant-Lattice-Triangulations-Relative-Orbit-Pulling-1156/README.md) |
 | **Erlang weighted tree growth** | Main mean and supercritical growth/type laws extended from exponential moments to finite mean; not Yaglom. | [Proof](Probability/Moharrami-Subramanian-Liu-Sundaresan-EWT-Finite-Mean-Supercritical-Growth-1152/README.md) |
