@@ -1,0 +1,7 @@
+# Prior-art comparison (December 23, 2026)
+
+Sadeh, Rottenstreich and Kaplan, [Optimal Weighted Load Balancing in TCAMs](https://arxiv.org/abs/2112.14732), 2021 preprint / IEEE/ACM Transactions on Networking (2022), DOI 10.1109/TNET.2021.3140124, Supplement XIII.E, printed p. 18, Conjecture 1, asks for a strict dyadic-band guarantee in maximum deviation. The paper already proves the dyadic rounding Lemma 1, scaling Theorem 3, and near-factor-two lower examples; these are credited.
+
+Their later paper [Load Balancing With Minimal Deviation in Switch Memories](https://doi.org/10.1109/TNSM.2023.3285749), IEEE TNSM 20(4), 4283–4296 (2023), proves total-deviation (L1) optimality for arbitrary signed zero-sum potentials (Problem 4, Theorem 1), and exact transaction/rule-count equivalence. It does not prove the conjectured L-infinity dyadic-band guarantee. Its Section V discusses the relationship between objective functions. The present theorem uses these prior results as explicit dependencies.
+
+Targeted searches for the exact conjecture, author names, Niagara, TCAM and source arXiv identifier found no matching resolution; direct WRS full-text queries for source number, author pairs, Niagara+TCAM, and TCAM+Sadeh returned no matching pages. Novelty remains provisional. This is mathematical longest-prefix-match optimization, not tested hardware performance, arbitrary non-dyadic-radius optimality, or relative-error optimality.

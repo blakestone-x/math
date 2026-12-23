@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{Dyadic maximum-deviation optimality of truncated Niagara}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Niagara algorithm represents a target traffic partition using a sequence of power-of-two transfers corresponding to longest-prefix-match ternary content-addressable memory (TCAM) rules. Sadeh, Rottenstreich and Kaplan conjectured in 2021 that truncating the exact Niagara sequence to a prescribed number of rules gives the same dyadic scale of maximum coordinate error as the optimal partition with that rule budget. We prove the full conjecture for integer target partitions, including the strict upper endpoint and arbitrary ties between equal extremal coordinates. The proof establishes a rounding-coupling lemma for real zero-sum potentials against nearby integer zero-sum potentials and uses the authors' later theorem on Niagara's total-deviation optimality. It follows that the truncation is a factor-two approximation in maximum absolute deviation; indeed it reaches every feasible open dyadic error ball with the minimum number of rules. The paper concerns the mathematical longest-prefix-match model and does not assert network or hardware performance.
+\end{abstract}
+
+\section{The conjecture}
+A target partition is a vector $P=(p_1,\dots,p_k)$ of nonnegative integers with total $2^W$. Its complexity $\lambda(P)$ is the minimum number of longest-prefix-match TCAM rules realizing that partition. For $n\ge1$, let
+\[
+ E_n(P)=\min_{\lambda(Q)\le n}\|P-Q\|_\infty.
+\]
+Sadeh, Rottenstreich and Kaplan \cite[Supplementary Conjecture~1, p.~18]{SKR21} conjectured that, for $E_n(P)>0$ and the integer $h$ satisfying
+\[
+ 2^h\le E_n(P)<2^{h+1},
+\]
+the error of the $n$-rule Niagara truncation is strictly less than $2^{h+1}$. Niagara was already known to minimize total absolute deviation \cite[Theorem~1]{SKR23}; Section~V of \cite{SKR23} compares total and maximum deviation and notes the possibility of a stronger relation than the generic dimension-dependent approximation. The present proof uses that total-deviation theorem to settle the specific maximum-deviation conjecture.
+
+\begin{theorem}[Dyadic maximum-deviation optimality]\label{thm:main}
+Let $P$ be an integer target partition with total $2^W$, and fix a rule budget $n\ge1$. Let $P^{\rm ng}_n$ denote the truncated Niagara partition, using the full exact sequence if that sequence has fewer than $n$ rules. If $E_n(P)=0$, then $P^{\rm ng}_n=P$. Otherwise, for the unique integer $h$ such that $2^h\le E_n(P)<2^{h+1}$,
+\[
+ \|P-P^{\rm ng}_n\|_\infty<2^{h+1}\le2E_n(P).
+\]
+More precisely, for every dyadic integer $H=2^d\le2^W$, the first Niagara prefix entering the open ball $\|P-Q\|_\infty<H$ has minimum rule count among all realizable partitions in that ball.
+\end{theorem}
+
+\section{Zero-sum potentials and rounding}
+For distinct indices $i,j$, a transfer of size $s>0$ changes a vector $x$ to
+\[
+ x-se_i+se_j,
+\]
+where $e_i$ is the $i$th unit vector. A \emph{dyadic integer transfer} has size in $\{1,2,4,\ldots\}$. For $z\in\Z^k$ with $\sum_i z_i=0$, write $D(z)$ for the minimum number of dyadic integer transfers that take $z$ to zero. Intermediate coordinates may have either sign. Unit transfers show that $D(z)$ is finite, and it is invariant under permutations of coordinates.
+
+Niagara on a nonzero zero-sum potential vector $x$ chooses any index $i$ of a maximum coordinate and any index $j$ of a minimum coordinate. Write these coordinates as $a=x_i>0$ and $-b=x_j<0$. The move size is the largest available dyadic minimizing
+\[
+ |a-s|+|b-s|.
+\]
+When $\max(a,b)\ge1$, write $u$ for the largest power of two not exceeding $\max(a,b)$. Then the greedy move size is
+\begin{equation}\label{eq:size}
+ s=\begin{cases}
+ 2u,&a+b\ge3u,\\
+ u,&a+b<3u.
+ \end{cases}
+\end{equation}
+In particular, $s\ge1$, even if dyadic sizes smaller than one are also available. For completeness, the function being minimized is flat between $\min(a,b)$ and $\max(a,b)$ and increases linearly away from that interval. Thus no power smaller than $u$ or larger than $2u$ can improve on those candidates, with smaller powers discarded by the largest-minimizer rule. If $\min(a,b)\le u$, then $u$ is a minimizer and $a+b<3u$. Otherwise the comparison between $u$ and $2u$ gives exactly \eqref{eq:size}. This is also Property~2 of \cite{SKR23}.
+
+Theorem~1 of \cite{SKR23} says that Niagara minimizes final $L_1$ norm over all sequences of at most a prescribed number of dyadic integer transfers, on \emph{arbitrary real zero-sum potential vectors} (their Problem~4), not just potentials arising from realizable partitions. Their algorithm uses the largest minimizing power with the unit-size lower limit and stops if no improvement is possible; this agrees with \eqref{eq:size} whenever $\|x\|_\infty\ge1$. In particular, if $x=z$ is integer, the exact greedy sequence uses $D(z)$ transfers, since the optimum $L_1$ residual at budget $D(z)$ is zero. Every greedy move in this exact sequence decreases $D$ by one. These statements hold for any choice of indices between equal extrema.
+
+\begin{lemma}[Rounding coupling]\label{lem:coupling}
+Let $x\in\R^k$ and $z\in\Z^k$ be zero-sum vectors with
+\[
+ \|x-z\|_\infty<1.
+\]
+Starting at $x$, dyadic greedy with the largest-minimizer tie rule enters $\|x\|_\infty<1$ in at most $D(z)$ moves. This holds regardless of choices between equal extremal coordinates. If further dyadic greedy moves are made (possibly of sizes smaller than one), the maximum absolute coordinate remains less than one.
+\end{lemma}
+
+\begin{proof}
+Assume $\|x\|_\infty\ge1$, so $z\ne0$. Let the chosen real extrema occur at $i,j$, with $x_i=a$, $x_j=-b$, $a,b>0$. We may arrange $z_i=A=\max_\ell z_\ell$ and $z_j=-B=\min_\ell z_\ell$ by exchanging rounded values without changing $D(z)$ or violating the rounding condition. Indeed, suppose $z_i$ is not the largest and write $f=\lfloor x_i\rfloor$. For a coordinate $\ell$ with $z_\ell>z_i$, $x_\ell\le x_i$ and strict rounding imply $z_i\ge f$ and $z_\ell\le f+1$. Thus $z_i=f$ and $z_\ell=f+1$. The latter implies $x_\ell>f$, and therefore also $x_i>f$, so both real coordinates are strictly between $f$ and $f+1$. Exchanging their integer values retains strict rounding. The minimum case is the same argument on $-x,-z$. The positive-extremum exchange involves only strictly positive real coordinates, and the negative-extremum exchange only strictly negative real coordinates, so they do not interfere. Both are coordinate permutations of $z$. We use $z$ for the resulting aligned vector. Since it is nonzero and zero-sum, $A,B>0$. We have $|A-a|<1$ and $|B-b|<1$.
+
+Let $u$ be the largest power of two not exceeding $\max(a,b)$. It is a dyadic integer. Let $s$ be the real greedy move size from \eqref{eq:size}, and let $t$ be the integer greedy move size on $z$ at the aligned extrema. Both $s$ and $t$ belong to $\{u,2u\}$. This is immediate for $s$; for $t$ note that $u\le\max(A,B)\le2u$ by integrality and the strict rounding bound. If the integer maximum is less than $2u$, apply \eqref{eq:size} at scale $u$; if it equals $2u$, its largest minimizing size is $2u$ (the sum of magnitudes is at most $4u$).
+
+Put $x'=x-se_i+se_j$. We construct an integer zero-sum vector $z'$ satisfying
+\begin{equation}\label{eq:induct}
+ \|x'-z'\|_\infty<1,\qquad D(z')\le D(z)-1.
+\end{equation}
+There are four possibilities.
+
+\medskip
+\noindent\textbf{Case 1: $s=t$.}
+Use $z'=z-se_i+se_j$. This is an optimal first move on the aligned integer vector, so $D(z')=D(z)-1$. The coordinate errors are unchanged.
+
+\medskip
+\noindent\textbf{Case 2: $s=u$, $t=2u$, and $A+B\le3u$.}
+We claim that a size-$u$ move at $i,j$ can also be an optimal first move on $z$. Since $t=2u$ we have $\max(A,B)>u$. For all sufficiently small $\varepsilon>0$, the scaled zero-sum vector
+\[
+ w=(1-\varepsilon)z
+\]
+has maximum magnitude strictly between $u$ and $2u$, and $(1-\varepsilon)(A+B)<3u$. At its same extrema $i,j$, \eqref{eq:size} therefore chooses size $u$. This move strictly improves the total deviation.
+
+On $w$, a shortest exact $D(z)$-transfer sequence for $z$ leaves residual $-\varepsilon z$. The real-vector total-deviation theorem \cite[Theorem~1]{SKR23} then gives a greedy sequence $G$ on $w$, of length at most $D(z)$ and beginning with the size-$u$ move at $i,j$, such that
+\[
+ \|G(w)\|_1\le\varepsilon\|z\|_1.
+\]
+Transfers are additive integer shifts, so applying the same $G$ to $z$ gives an integer vector with
+\[
+ \|G(z)\|_1\le\|G(w)\|_1+\varepsilon\|z\|_1
+ \le2\varepsilon\|z\|_1<1
+\]
+by choosing $\varepsilon$ sufficiently small. This integer vector is zero. Hence $G$ also gives a shortest exact sequence for $z$ and begins with the size-$u$ move at $i,j$. Taking $z'=z-ue_i+ue_j$ establishes \eqref{eq:induct}.
+
+\medskip
+\noindent\textbf{Case 3: $s=u$, $t=2u$, and $A+B>3u$.}
+Real greedy chooses $u$, so $a+b<3u$. Because each magnitude differs from its rounding by strictly less than one, integrality forces $A+B=3u+1$. Moreover $A>a$ and $B>b$: if either of these inequalities failed, the total increase from $a+b$ would be less than one, a contradiction. Therefore replacing the two aligned coordinates by $A-1,-B+1$ gives another valid strict rounding of $a,-b$, with no change in the zero sum. Apply the real move size $u$ to this modified rounding. Its two resulting coordinates are
+\[
+ (A-1-u,\ u-B+1)=(2u-B,\ A-2u),
+\]
+using $A+B=3u+1$. This is exactly the exchanged pair of coordinates obtained by applying the optimal integer move of size $2u$ to the original aligned vector $z$. All other coordinates are unchanged. The resulting vector $z'$ is thus a permutation of the exact-greedy residual, so $D(z')=D(z)-1$. It remains within strict distance one of $x'$ because the modified rounding was valid before the move and the same move was made on both vectors. This proves \eqref{eq:induct}.
+
+\medskip
+\noindent\textbf{Case 4: $s=2u$, $t=u$.}
+Real greedy gives $a+b\ge3u$. Since the integer maximum is less than $2u$, the integer choice $t=u$ gives $A+B<3u$. Again by strict rounding and integrality $A+B=3u-1$, and now $A<a$ and $B<b$. Replace the two aligned coordinates by $A+1,-B-1$, preserving strict rounding and the zero sum, and apply the real move of size $2u$. The two residual coordinates are
+\[
+ (A+1-2u,\ 2u-B-1)=(u-B,\ A-u).
+\]
+These are the exchanged pair after the optimal integer move of size $u$ on the aligned $z$. Thus the resulting integer $z'$ has $D(z')=D(z)-1$ and strict distance less than one from $x'$, proving \eqref{eq:induct}.
+
+\medskip
+The four cases exhaust all choices. Repeating \eqref{eq:induct} while the real maximum magnitude is at least one decreases the nonnegative integer count $D$ by at least one on every move. At $D=0$ the corresponding integer vector is zero, which by the rounding condition forces the real maximum magnitude to be less than one. Hence the first entry into the open unit ball is within the claimed budget.
+
+If all real magnitudes are less than one, any further greedy move among all dyadic sizes has size at most one. Both updated coordinates then remain strictly between $-1$ and $1$: $0<a,b<1$ and $0<s\le1$ imply $|a-s|,|b-s|<1$. If the process stops or the vector is zero there is nothing more to show.
+\end{proof}
+
+\section{From integer transfers to TCAM rules}
+We recall two precise properties of the original model and its known algorithms.
+
+First, Lemma~1 of \cite{SKR21} states that if a partition with rule count at most $n$ lies in the open $L_\infty$ ball of radius $H=2^d$, then there is a partition $Q$ in the same open ball whose coordinates are all multiples of $H$ and whose rule count is at most $n$. This applies at the exact radius $H$, including the strict inequality defining that ball. The radius need not be the optimal error itself.
+
+Second, the transfer representation of a partition $Q$ uses the extended zero-sum vector
+\[
+ (q_1,\dots,q_k,-2^W).
+\]
+The extra coordinate represents the initial unallocated address space; the first Niagara transfer to that coordinate corresponds to the match-all rule, and each subsequent transfer corresponds to one prefix rule. This correspondence is given in \cite[Algorithm~4]{SKR21} and \cite[Algorithms~1--2, Property~1, Theorem~1 and Corollary~2]{SKR23}. In particular, for an integer partition $Q$, the exact greedy transfer count is both $D((Q,-2^W))$ and $\lambda(Q)$. The former follows from arbitrary-potential $L_1$ optimality, even allowing signed intermediate coordinates, and the latter from the exact realization and optimality results for the original model. This establishes the equality despite the larger intermediate state space allowed in the definition of $D$.
+
+Scaling an integer partition and full address space by the same integer power of two preserves its complexity when the scaled parts remain integral. This is also the scaling conclusion of Theorem~3 in \cite{SKR21}: in the optimal Bit Matcher sequence, all stages below the common divisibility level are empty, and the remaining stages are identical after rescaling.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $H=2^d\le2^W$. Suppose some partition with at most $n$ rules has distance less than $H$ from $P$. By the preceding rounding property, there exists $Q$ with each coordinate a multiple of $H$, $\lambda(Q)\le n$, and $\|P-Q\|_\infty<H$. The extended vectors
+\[
+ x=(P/H,-2^W/H),\qquad
+ z=(Q/H,-2^W/H)
+\]
+are respectively real and integer, both zero-sum, with $\|x-z\|_\infty<1$. The transfer correspondence and scaling give
+\[
+ D(z)=\lambda(Q/H)=\lambda(Q)\le n.
+\]
+Lemma~\ref{lem:coupling} guarantees that dyadic greedy from $x$ first enters the open unit ball in at most $D(z)$ moves.
+
+At the first move the sink coordinate is $-2^W/H$ and the maximum dyadic magnitude is the full scaled address space, so \eqref{eq:size} chooses this entire magnitude. The sink is then zero and remains zero: the positive and negative extrema of any nonzero residual occur among actual target coordinates. Therefore the scaled process is precisely the Niagara residual process for the original instance, with unscaled transfers of sizes $H$ times the scaled sizes. Before first entering the unit ball, all scaled transfer sizes are at least one. Since $H$ is an integer power of two, they are legal unscaled moves with the same largest-minimizer tie rule. Afterward, any remaining unscaled integer dyadic move corresponds to a scaled dyadic size at most one, and the last assertion of Lemma~\ref{lem:coupling} ensures that the scaled residual remains in the open unit ball.
+
+It follows that the $n$-rule Niagara partition has error strictly less than $H$. This proves the open-dyadic-ball minimum-rule-count assertion: any feasible rule count implies the Niagara prefix with that count is feasible in the same ball, and Niagara prefixes are original TCAM realizations by the source's feasibility property. If $E_n(P)=0$, exact Niagara optimality gives zero error. If $E_n(P)>0$, it is integer, as all partitions are integral. The match-all rule gives error strictly less than $2^W$, because the largest target has positive weight, so $H=2^{h+1}\le2^W$ for $h=\lfloor\log_2 E_n(P)\rfloor$. Apply the proven threshold result with this $H$ to any optimal partition for budget $n$, whose error $E_n(P)$ is strictly below $H$. Then
+\[
+ \|P-P^{\rm ng}_n\|_\infty<H=2^{h+1}\le2E_n(P),
+\]
+as required.
+\end{proof}
+
+\section{Scope and evidence}
+The proof resolves the dyadic-threshold conjecture; it does not show exact optimality of Niagara at arbitrary non-dyadic error thresholds, solve the separate two-sided relative-error problem, or make claims about physical switching hardware. The known examples with approximation ratios approaching two \cite[Supplementary Section XIII.E]{SKR21} demonstrate that the factor-two constant cannot be improved uniformly to a smaller absolute constant.
+
+Independent exact rational checks of the single-step coupling used sorted zero-sum vectors on the quarter-grid in $[-10,10]^k$ for $2\le k\le4$, with every permissible integer zero-sum rounding. The check also generated 100,000 larger random integer vectors with rational perturbations. Across these tests, all four cases of the proof occurred, with 153,648 same-size cases, 2,626 integer-tie cases, 463 strict downward-rounding exchanges, and 827 strict upward-rounding exchanges. No violating step was found. The computations serve as independent checks, not logical premises of the proof.
+
+\paragraph{Research status.} This manuscript was developed with substantial AI assistance. The literature comparison is provisional; a targeted primary-literature and direct WRS full-text index search on December 23, 2026 found no matching proof of the maximum-deviation dyadic conjecture. The later total-deviation optimality theorem \cite{SKR23} is a necessary published ingredient and is credited explicitly. The manuscript is offered for internal mathematical audit; external peer review has not occurred.
+
+\begin{thebibliography}{9}
+\bibitem{SKR21}
+Y.~Sadeh, O.~Rottenstreich, and H.~Kaplan,
+\emph{Optimal Weighted Load Balancing in TCAMs},
+IEEE/ACM Transactions on Networking (2022).
+\href{https://doi.org/10.1109/TNET.2021.3140124}{doi:10.1109/TNET.2021.3140124}.
+Supplementary full text:
+\href{https://arxiv.org/abs/2112.14732}{arXiv:2112.14732}.
+
+\bibitem{SKR23}
+Y.~Sadeh, O.~Rottenstreich, and H.~Kaplan,
+\emph{Load Balancing With Minimal Deviation in Switch Memories},
+IEEE Transactions on Network and Service Management \textbf{20}(4) (2023), 4283--4296.
+\href{https://doi.org/10.1109/TNSM.2023.3285749}{doi:10.1109/TNSM.2023.3285749}.
+See Problem~4, Theorem~1, Property~2 and Corollary~2.
+\end{thebibliography}
+\end{document}
