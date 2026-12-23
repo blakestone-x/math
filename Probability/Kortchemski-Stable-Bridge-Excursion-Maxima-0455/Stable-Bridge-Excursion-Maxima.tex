@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=0.95in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathrm d}
+\title{Exact moments and sharp tails for the suprema of the normalized stable bridge and excursion}
+\author{Blake Stone\\\small AI-assisted mathematical research}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give real integral formulas for all higher moments of the maximum of the normalized spectrally positive stable bridge and the maximum of its normalized excursion, along with their first moments. For the bridge maximum we obtain the sharp small-value tail, while for the excursion maximum we obtain both sharp tails and a full generalized asymptotic expansion at infinity. The expansion includes fractional powers arising from the algebraic part of the Mittag--Leffler function. In particular, the upper tail of the excursion maximum is asymptotically \(\alpha^2\) times that of its largest jump. The proof uses one-sided killed resolvents and the integrated diagonal of the killed interval semigroup, a positive-semigroup spectral limit, and a complex saddle-point inversion. The logarithmic upper-tail asymptotic of the excursion maximum is due to Dort, Goldschmidt and Miermont (2024); our statement gives its prefactor and higher terms. These calculations address the remaining five distribution and moment questions in Kortchemski's 2017 paper, Section 5, alongside a separate manuscript on the largest jump.
+\end{abstract}
+\noindent\textbf{Review status.} Independent claim-first reconstruction and adversarial full-proof audit: passed. Targeted prior-art search found no matching final normalized maximum formulas; priority remains provisional. Not externally peer-reviewed or Lean-certified.
+\section{Statements and exact question}
+Fix \(1<\alpha<2\), and let \(X\) be the spectrally positive stable process normalized by \(\E e^{-\lambda X_t}=\exp(t\lambda^\alpha)\). Put
+\[
+ b=\alpha^{-1},\quad c=\Gamma(-\alpha)^{-1},\quad
+ p_\star=p_1(0)=(\alpha\Gamma(1-1/\alpha))^{-1},
+\]
+where \(p_t\) is the unrestricted transition density of \(X\) from zero. Let \(S=\sup_{0\le t\le1}X_t^{\rm br}\) and \(R=\sup_{0\le t\le1}X_t^{\rm exc}\) be the maxima of the normalized bridge from zero to zero and normalized positive excursion, respectively. Write
+\[
+ W(q)=E_{\alpha,\alpha}(q)=\sum_{j\ge0}\frac{q^j}{\Gamma(\alpha(j+1))},\qquad
+ L(q)=\alpha q^{1-b}e^{-q^b}W(q)\quad(q>0).
+\]
+Let \(\rho>0\) be the smallest positive real zero of \(W(-\rho)\). Its existence and simplicity are classical (Bertoin \cite{bertoin}, Lambert \cite[Theorem 2.1]{lambert}).
+For \(u>0\) use \(T_u=(u/\alpha)^{\alpha/(\alpha-1)}\).
+
+The source \cite[\S5, published pp.~36--37]{kort} asks for the small-value tail of \(S\), both tails of \(R\), both tails of the largest jump, and all moments \(p>1\) of each of these three random variables. The upper expansion of \(R\) is also separately requested on \cite[p.~12]{kort}. The exact CDF and upper-tail equivalent of \(S\) are already established by \cite[Theorem 12, Corollary 13]{kort}. Dort, Goldschmidt and Miermont \cite[Corollary 1.6, Eq.~(1.14)]{dgm} establish the logarithmic equivalent \(-\log\PP(R>u)\sim (\alpha-1)T_u\), and their Eqs.~(1.15)--(1.16) give large-argument log-MGF and high-order moment asymptotics. We seek the exact fixed-order moments and sharp tail equivalents and expansion, not the already known log equivalent.
+\begin{theorem}\label{thm}
+For \(p>1\), \(s=(p-1)/\alpha\), the following real integrals converge absolutely:
+\begin{align}
+ \E S^p&=\frac{p}{\alpha p_\star\Gamma(1+s)}
+ \int_0^\infty q^s\left[bq^{b-1}-e^{-q^b}W(q)\right]\D q,\label{momS}\\
+ \E R^p&=-\frac{p(p-1)}{\alpha p_\star\Gamma(s)}
+ \int_0^\infty q^{s-1}\log L(q)\D q. \label{momR}
+\end{align}
+Their means are
+\begin{equation}\label{means}
+ \E R=(1-b)/p_\star=(\alpha-1)\Gamma(1-1/\alpha),\qquad
+ \E S=\tfrac12\E R.
+\end{equation}
+The bridge and excursion small-value tails satisfy
+\begin{align}
+ \PP(S<\epsilon)&\sim\frac{\epsilon^\alpha}{\Gamma(\alpha)},\label{smallS}\\
+ \PP(R<\epsilon)&\sim\frac{\alpha\rho}{p_\star}
+   \epsilon^{-\alpha-1}e^{-\rho\epsilon^{-\alpha}},\label{smallR}
+ \qquad \epsilon\downarrow0 .
+\end{align}
+The excursion upper tail satisfies
+\begin{equation}\label{largeR}
+ \boxed{\displaystyle
+ \PP(R>u)\sim
+ \frac{\alpha c\,u^{-\alpha-1}}{p_\star\sqrt{2\pi(\alpha-1)T_u/\alpha}}
+ \,e^{-(\alpha-1)T_u},\qquad u\to\infty .}
+\end{equation}
+After division by this equivalent, there is a generalized Poincar\'e expansion to arbitrarily high algebraic order, using exponents \(j+\alpha m\), \(j,m\in\mathbb Z_{\ge0}\), with coefficient rule in Section~\ref{secupper}. Coincident exponents are combined. Some coefficients may vanish.
+\end{theorem}
+The upper equivalent is precisely \(\alpha^2\) times the largest-jump equivalent obtained in the companion study. In particular, the power-law prefactor is not the one for the one-sided bridge maximum in \cite[Corollary 13]{kort}.
+
+\section{Known killed resolvents and bridge diagonals}
+We use the spectrally negative dual process \(Y=-X\). Its unrestricted density is \(p_t(-x)\), in particular \(p_t(0)=p_\star t^{-b}\). The \(q\)-scale function \(W_q(x)\), zero for negative \(x\), is defined by
+\(\int_0^\infty e^{-\lambda x}W_q(x)\D x=(\lambda^\alpha-q)^{-1}\)
+for \(\lambda>q^b\). In this stable setting
+\[
+ W_q(x)=x^{\alpha-1}E_{\alpha,\alpha}(q x^\alpha),\quad x\ge0
+\]
+by expanding the transform and inverting term by term. Thus \(W_q(0)=0\), \(W_q(1)=W(q)\).
+We use the classical scale-function resolvents (Bertoin \cite{bertoin}; Kuznetsov--Kyprianou--Rivero \cite[Theorem 2.7(i)--(ii)]{scale}). For \(q>0\), the density of the resolvent killed outside the unit interval is
+\begin{equation}\label{interval}
+ r_q(x,y)=\frac{W_q(x)W_q(1-y)}{W(q)}-W_q(x-y),
+ \quad 0<x,y<1,
+\end{equation}
+and that of the resolvent killed above level one, at \(x=y=0\), is
+\begin{equation}\label{onesided}
+ r_q^{(-\infty,1)}(0,0)=e^{-q^b}W(q).
+\end{equation}
+Chi \cite[Eq.~(4), Theorem 4 and Eq.~(28)]{chi} also studies the killed interval kernel in this same stable model, including its Mittag--Leffler residue representation. We do not claim the killed resolvent or kernel itself as new.
+
+Here we describe why their diagonals apply to the particular zero-endpoint bridge, rather than just almost every endpoint. For either open domain \(D\) and \(x,y\in D\), let \(k_t^D(x,y)\) denote the killed transition density. The canonical version obtained by the strong Markov property at the first exit \(\tau\) is
+\[
+ k_t^D(x,y)=p_t(x-y)-\E_x[1_{\{\tau<t\}}p_{t-\tau}(Y_\tau-y)].
+\]
+The subtracted term is continuous in \(y\) in the interior: on exiting, \(Y_\tau\notin D\), so if \(y\) ranges over a compact interior neighborhood, the argument of \(p_{t-\tau}\) is bounded away from zero. The stable density's standard two-sided asymptotics (as recorded, for instance, in \cite[proof of Corollary 13]{kort}) and scaling imply a uniform bound on this integrand over \(0<t-\tau\le t\), with uniform decay as \(t-\tau\downarrow0\). Dominated convergence applies. Consequently the canonical version is continuous in interior \(y\), nonnegative, and bounded by \(p_t(x-y)\le C t^{-b}\). Its Laplace transform in \(t\) is continuous in \(y\) by the same bound, integrable against \(e^{-qt}\). Hence the continuous resolvent density formulas apply also at \(y=x\).
+
+For the bridge from \(x\) to \(y\) of duration \(t\), the density-times-conditional-probability of avoiding exit on \([0,t']\), \(t'<t\), equals
+\(p_t(x-y)-\E_x[1_{\{\tau\le t'\}}p_{t-\tau}(Y_\tau-y)]\).
+Let \(t'\uparrow t\); the bridge is continuous at the final endpoint, which lies in the interior, so the no-exit event up to the entire duration is obtained, and monotone convergence of the nonnegative subtracted term proves
+\[
+ k_t^D(x,y)=p_t(x-y)\PP^{\rm br,t}_{x,y}(\tau>t).
+\]
+The distinction between killing at a boundary and crossing it causes no discrepancy for interior endpoint bridges: the stable process of unbounded variation is regular for both half-lines, and an earlier boundary hit is immediately followed by passage outside the closed domain, by strong Markov and absolute continuity of bridge prefixes. In any case, when integrating over vertical shifts in an interval, the two exceptional possible endpoint shifts of a fixed path have zero Lebesgue measure.
+
+The Vervaat theorem of Chaumont \cite{chaumont} identifies the normalized excursion with the cyclic shift of the normalized bridge at its minimum. Its maximum \(R\) is therefore distributed as the range of that bridge; the range is unchanged by negating the path. Also the one-sided bridge maximum of \(Y\) is distributed as \(S\), because reversing the bridge increments maps the path to its negative time reversal in law (no endpoint jump). By scaling, the duration-\(t\) maxima and range have laws \(t^b S, t^b R\).
+Define
+\[
+ A(t)=p_t(0)\PP(S<t^{-b}),\qquad
+ B(t)=p_t(0)\E[(1-t^b R)_+].
+\]
+The CDF of \(S\) is continuous on \((0,\infty)\) by the exact formula in \cite[Theorem 12]{kort} (its integral and density are continuous locally in the threshold, dominated near the time endpoints by the stable density tail estimates). Thus the preceding bridge identification for the domain \((-\infty,1)\) identifies \(A(t)\) with its diagonal killed density at zero. On the interval, integrate over starting point \(x\in(0,1)\): for a bridge path of range \(r\) based at zero, the measure of vertical shifts keeping it inside the unit interval is exactly \((1-r)_+\). This proves
+\begin{equation}\label{trace}
+ B(t)=\int_0^1 k_t^{(0,1)}(x,x)\D x.
+\end{equation}
+In particular no assumption that the bridge's extreme values are achieved at particular times enters the calculation.
+Taking Laplace transforms, \eqref{onesided} and \eqref{interval} give
+\begin{align}
+ {\cal L}A(q)&=e^{-q^b}W(q),\label{lapA}\\
+ {\cal L}B(q)&=\frac{\partial_q W(q)}{W(q)}.\label{lapB}
+\end{align}
+For the last identity use \(W_q(0)=0\) and
+\(\partial_q W_q(1)=\int_0^1W_q(x)W_q(1-x)\D x\), which follows directly by differentiating the spatial Laplace transform of \(W_q\). Tonelli is applicable to the nonnegative killed density. These two scalar transforms are the starting point of the moment and tail calculations.
+
+\section{A uniform Mittag--Leffler expansion}\label{secML}
+We record the needed algebraic-exponential expansion in a sector, including remainder control for differentiation. For some \(\eta>0\), depending on the fixed \(\alpha\), and every integer \(N\ge2\),
+\begin{equation}\label{ML}
+ W(q)=\frac{e^{q^b}}{\alpha q^{1-b}}
+  -\sum_{k=2}^N\frac{q^{-k}}{\Gamma(-\alpha(k-1))}
+  +O(|q|^{-N-1}),\quad |\arg q|\le\pi/2+\eta .
+\end{equation}
+Here and below powers use the principal branch. The first terms are the classical Mittag--Leffler asymptotic expansion (cf. \cite[Eq.~(2)]{chi}). The following direct contour argument supplies the uniform sector and the arbitrary-order remainder used below.
+
+From the inverse Laplace transform in the spatial variable \(x=1\),
+\[
+ W(q)=\frac1{2\pi i}\int_{a-i\infty}^{a+i\infty}
+       \frac{e^z}{z^\alpha-q}\D z,\qquad a>|q|^b.
+\]
+Choose \(\theta\) just greater than \(\pi/2\), and \(\eta>0\) sufficiently small that
+\(\pi/2+\eta<\alpha\theta<3\pi/2-\eta\) and \(\theta<\pi\).
+Deform the vertical line to the two rays \(\arg z=\pm\theta\), united around zero in the orientation from the lower ray to the upper ray. In the swept sector the only pole is \(z=q^b\), contributing \(e^{q^b}/(\alpha q^{1-b})\). The other branches of \(z^\alpha=q\) have \(|\arg z|\ge(2\pi-|\arg q|)/\alpha>\theta\). The horizontal connecting segments at imaginary heights tending to infinity have integrals tending to zero since the integrand is bounded there by \(C e^{\Re z}|z|^{-\alpha}\) and \(\Re z\le a\), and the small circle at zero vanishes.
+On the chosen rays,
+\(|z^\alpha-q|\ge C(|z|^\alpha+|q|)\) uniformly in the sector for \(q\), by angular separation. Expanding the denominator to \(N\) terms gives
+\[
+ (z^\alpha-q)^{-1}=-\sum_{k=0}^{N-1}z^{\alpha k}q^{-k-1}
+  +\frac{z^{\alpha N}q^{-N}}{z^\alpha-q}.
+\]
+For the remainder, the integral on the rays is bounded by \(C_N|q|^{-N-1}\), since \(\Re z=|z|\cos\theta<0\). The Hankel formula gives
+\((2\pi i)^{-1}\int e^z z^{\alpha k}\D z =1/\Gamma(-\alpha k)\);
+the \(k=0\) term vanishes as \(1/\Gamma(0)=0\). This proves \eqref{ML}. On a slightly smaller sector containing the closed right half-plane, the derivative of the algebraic remainder is \(O(|q|^{-N-2})\) by Cauchy's estimate on disks of radius proportional to \(|q|\). We apply this estimate to \(W(q)-e^{q^b}/(\alpha q^{1-b})\) before taking any additional exponential factors.
+
+\section{First and higher moments}
+All positive moments of \(S,R\) are finite: the upper tail of \(S\) was found in \cite{kort}, and by Vervaat and bridge reversal \(R\) is in distribution the sum of the two nonnegative one-sided extrema of the same bridge, each having law \(S\).
+By layer integration and scaling,
+\[
+ \E S^p=\frac{p}{\alpha p_\star}\int_0^\infty
+ t^{-s-1}[p_t(0)-A(t)]\D t,\qquad s=(p-1)/\alpha.
+\]
+For \(s>-1\) the factor \(t^{-s-1}\) equals
+\(\Gamma(1+s)^{-1}\int_0^\infty q^s e^{-qt}\D q\).
+Using Tonelli and \({\cal L}p_t(0)=b q^{b-1}\), and \eqref{lapA}, gives \eqref{momS} (also valid at \(p=1\)). The bracket in the real integral is nonnegative because \(p_t(0)\ge A(t)\). Near \(q=0\) it is bounded by \(C q^{b-1}\), and at infinity \eqref{ML} yields exponential decay, confirming absolute convergence.
+
+A similar calculation for \(R\) uses the integrated upper tail
+\[
+ D(t)=p_\star\E[(R-t^{-b})_+]
+     =p_\star\E R-p_t(0)+B(t).
+\]
+This function is bounded, nonnegative, increasing, and has limit zero at zero. Its Laplace transform is
+\[
+ {\cal L}D(q)=\frac{p_\star\E R}{q}-b q^{b-1}+\frac{W'(q)}{W(q)}.
+\]
+From \eqref{ML}, \(W'/W=b q^{b-1}+(b-1)/q+o(1/q)\) as \(q\to+\infty\).
+Since \(q{\cal L}D(q)\to0\) by boundedness and continuity of \(D\) at zero, we get \eqref{means}; the second mean follows from the range identity and reversal. It follows in turn that
+\begin{equation}\label{lapD}
+ {\cal L}D(q)=(\log L(q))'.
+\end{equation}
+By nonnegativity of \(D\), this derivative is nonnegative for positive \(q\), and since \(L(q)\to1\) at infinity, \(\log L(q)\le0\).
+
+For \(p>1\), one has by Tonelli
+\[
+ \int_0^\infty t^{-s-1} D(t)\D t
+ =\frac{\alpha p_\star}{p(p-1)}\E R^p .
+\]
+Indeed for fixed \(R=r>0\), substitute \(v=t^b r\), so the integrand is supported on \(v>1\) and the integral becomes
+\(\alpha p_\star r^p\int_1^\infty v^{-p}(1-1/v)\D v=\alpha p_\star r^p/[p(p-1)]\).
+Using the same Laplace mixture and \eqref{lapD} gives an integral of \(q^s(\log L)'\). Integrating by parts yields \eqref{momR}: as \(q\downarrow0\), \(\log L(q)=(1-b)\log q+O(1)\); as \(q\to\infty\), it decays exponentially by \eqref{ML}; hence the boundary terms vanish and the new integrand is integrable. This also establishes nonnegativity after the minus sign.
+
+\section{Small values of the one-sided bridge maximum}
+The function \(A(t)\) is nonnegative and nonincreasing since each of its two factors is. By \eqref{lapA} and monotone convergence,
+\(\int_0^\infty A(t)\D t=W(0)=1/\Gamma(\alpha)\).
+Let \(J(t)=\int_t^\infty A(v)\D v\). As \(q\downarrow0\),
+\[
+ {\cal L}J(q)=\frac{W(0)-e^{-q^b}W(q)}q
+     \sim W(0)q^{b-1}.
+\]
+Here \(W(q)=W(0)+O(q)\) and \(0<b<1\). Karamata's Laplace Tauberian theorem and the monotone density theorem \cite[Theorems 1.7.1--1.7.2]{bgt} give
+\(J(t)\sim W(0)t^{-b}/\Gamma(1-b)\) and then, since \(A\) is nonincreasing,
+\[
+ A(t)\sim \frac{b W(0)}{\Gamma(1-b)}t^{-b-1}
+ =p_\star W(0)t^{-b-1},\qquad t\to\infty.
+\]
+Dividing by \(p_t(0)=p_\star t^{-b}\) and taking \(t=\epsilon^{-\alpha}\) proves \eqref{smallS}.
+
+\section{Small values of the excursion maximum}
+The killed kernel \(k_t=k_t^{(0,1)}\) is bounded on the unit interval for every \(t>0\). We use the known exponential ergodicity of the killed semigroup: Kolb--Savov \cite[Theorem 2.1, Eq.~(2.6)]{ks} show that
+\begin{equation}\label{ergodicity}
+ \sup_{\|f\|_\infty\le1,\ f\ {\rm continuous}}
+ \sup_{x\in(0,1)}
+ \left| e^{\rho t}\int_0^1 k_t(x,y) f(y)\D y
+       -h(x)\int_0^1\widetilde h(y) f(y)\D y\right|\longrightarrow0,
+\end{equation}
+in fact exponentially, where \(h,\widetilde h\) are positive continuous right and left eigenfunctions of the killed semigroup, normalized by \(\int_0^1 h\widetilde h=1\). Their sufficient hypotheses are satisfied here: the unrestricted stable transitions are absolutely continuous by Fourier inversion, hence doubly Feller in their sense, and \(Y\) is not the negative of a subordinator, is nonlattice, and has nonzero negative jump measure in \((-1,0)\). The parameter \(\rho\) in \eqref{ergodicity} is the smallest positive real root of \(W(-\rho)=0\), by Bertoin \cite[Theorem 2]{bertoin} (see also Lambert \cite[Theorem 2.1]{lambert}); that result also gives simplicity of this real zero.
+
+We justify the needed trace limit directly from this known operator estimate. For fixed \(t\), the supremum bound \eqref{ergodicity} extends with unchanged right-hand error to bounded measurable \(f\): approximate each such \(f\) with continuous functions bounded by \(\|f\|_\infty\) in Lebesgue \(L^1(0,1)\), and use the uniform bound \(k_t(x,y)\le C_t\) and boundedness of \(h,\widetilde h\). By the killed semigroup property at the canonical diagonal,
+\[
+ B(t+1)=\int_0^1 \int_0^1 k_t(x,y)k_1(y,x)\D y\,\D x.
+\]
+For instance this identity follows by conditioning a bridge at time \(t\), or by multiplying the two density kernels and using their continuity in the interior endpoint. Apply the uniform estimate to the bounded functions \(f_x(y)=k_1(y,x)\), whose sup norms are all bounded by the same constant. We obtain
+\[
+ \lim_{t\to\infty}e^{\rho t} B(t+1)
+    =\int_0^1 h(x)\int_0^1\widetilde h(y)k_1(y,x)\D y\,\D x
+    =e^{-\rho}.
+\]
+The final equality uses the left eigenfunction identity tested against \(h\), and the normalization. Thus
+\begin{equation}\label{traceasy}
+ B(t)\sim e^{-\rho t}.
+\end{equation}
+This step uses the principal eigenvalue and spectral gap already known for killed L\'evy processes to get the coefficient one in the integrated bridge trace; it is not a new spectral-gap assertion.
+
+For a duration-\(t\) bridge, the integral of diagonal densities on an interval of length \(a>0\), by scaling and vertical shift integration, equals
+\[
+ G_t(a):=p_t(0)\E[(a-t^b R)_+]=B(t/a^\alpha).
+\]
+This is convex in \(a\). For large \(t\), compare its left and right derivatives at \(a=1\) with finite differences at \(1\pm\delta/t\), where \(\delta>0\) is fixed. By \eqref{traceasy},
+\begin{align*}
+ \frac{G_t(1)-G_t(1-\delta/t)}{\delta/t}
+ &\sim t e^{-\rho t}(1-e^{-\alpha\rho\delta})/\delta ,\\
+ \frac{G_t(1+\delta/t)-G_t(1)}{\delta/t}
+ &\sim t e^{-\rho t}(e^{\alpha\rho\delta}-1)/\delta .
+\end{align*}
+These differences squeeze \(p_t(0)\PP(t^b R<1)\) (and also its non-strict counterpart), by convexity. Let \(t\to\infty\), then \(\delta\downarrow0\). We get
+\(p_t(0)\PP(R<t^{-b})\sim\alpha\rho t e^{-\rho t}\).
+Taking \(t=\epsilon^{-\alpha}\) gives \eqref{smallR}.
+
+\section{Upper expansion of the excursion maximum}\label{secupper}
+Let \(q\) be complex with large positive real part, or more generally \(|\arg q|\le\pi/2\) and large modulus. Put \(c_m=1/\Gamma(-\alpha(m+1))\) for integers \(m\ge0\); in particular \(c_0=c>0\).
+By \eqref{ML} and its differentiated remainder, for each integer \(K\ge0\),
+\[
+ L(q)=1-e^{-q^b}J(q),\qquad
+ J(q)=\alpha\sum_{m=0}^K c_m q^{-1-b-m}+O(|q|^{-2-b-K}).
+\]
+The error is analytic and its derivative is \(O(|q|^{-3-b-K})\) on the right half-plane for sufficiently large \(|q|\) (use the slightly larger sector in Section~\ref{secML}). Since \(\Re q^b\ge C|q|^b\) there,
+\begin{align}
+ H(q):=q\frac{L'(q)}{L(q)}
+ &=\frac{e^{-q^b}(b q^b J(q)-qJ'(q))}
+ {1-e^{-q^b}J(q)}\notag\\
+ &=e^{-q^b}\sum_{m=0}^K c_m
+     \left(q^{-1-m}+\alpha(1+b+m)q^{-1-b-m}\right)\notag\\
+ &\quad+O\!\left(e^{-\Re q^b}|q|^{-2-K}
+      +e^{-2\Re q^b}|q|^{-2-b}\right).\label{H}
+\end{align}
+This expansion is uniform on that half-plane outside a fixed disk.
+
+For real \(t>0\), the integrated upper tail \(D(t)\) is absolutely continuous on bounded intervals, and its derivative exists almost everywhere:
+\[
+ D'(t)=p_\star b t^{-b-1}\PP(R>t^{-b}).
+\]
+Indeed write \(D(t)=p_\star\int_{t^{-b}}^\infty\PP(R>x)\D x\); at every point of continuity of the distribution this gives the formula, and absolute continuity on compact subsets. Also \(D(0+)=0\), and this derivative is nonnegative with finite integral on \((0,\infty)\) because \(D\) increases to \(p_\star\E R\). Its Laplace transform is \(q{\cal L}D(q)=H(q)\) by \eqref{lapD}, first for real \(q>0\), and then for sufficiently large \(\Re q\) by analyticity and the expansion of \(L\) (there are no zeros there). In particular \(H\) is integrable on such vertical lines by \eqref{H}, so Fourier inversion yields a continuous representative of \(D'\) from
+\[
+ g(t)=\frac1{2\pi i}\int_{Q-i\infty}^{Q+i\infty}e^{q t}H(q)\D q .
+\]
+Since \(\PP(R>t^{-b})\) is monotone in \(t\), equality almost everywhere with the continuous function \(g(t)/(p_\star b t^{-b-1})\) ensures equality everywhere and absence of atoms at positive thresholds: at any given \(t\) take sequences outside the null set from both sides and use monotonicity. Hence the stated integral gives \(D'(t)\) and the upper tail for every \(t>0\).
+
+Choose the saddle \(Q=(b/t)^{1/(1-b)}\) and set \(T=Q^b\). As \(t\downarrow0\), \(T\to\infty\). For a fixed real \(\gamma\ge1\) consider
+\[
+ I_\gamma(t)=\frac1{2\pi i}\int_{Q-i\infty}^{Q+i\infty}
+ e^{qt-q^b}q^{-\gamma}\D q .
+\]
+Set \(q=Q(1+iv)\), so \(Qt=bT\); the phase becomes \(-(1-b)T+T\phi(v)\), where
+\[
+ \phi(v)=-(1+iv)^b+1+i b v.
+\]
+The derivative of its real part for \(v>0\) is \(b\Im(1+iv)^{b-1}<0\), the small-\(v\) term is \(-b(1-b)v^2/2\), and its large-\(|v|\) leading real term is \(-\cos(\pi b/2)|v|^b\). These imply
+\(\Re\phi(v)\le-C\min(v^2,|v|^b)\).
+For every integer \(N\ge0\) it follows that
+\begin{equation}\label{saddle}
+ I_\gamma(t)=
+ \frac{Q^{1-\gamma}e^{-(1-b)T}}{\sqrt{2\pi T b(1-b)}}
+ \left[\sum_{j=0}^N C_{\gamma,j}T^{-j}+O(T^{-N-1})\right],
+\end{equation}
+where \(C_{\gamma,0}=1\) and the explicit coefficient rule is as follows.
+Let \(Z\) be a standard normal variable, \(\sigma^2=b(1-b)\), and \(f(z)=-(1+z)^b\). Then
+\begin{equation}\label{coeff}
+ C_{\gamma,j}=\E [w^{2j}]\!
+ \left[(1+iZw/\sigma)^{-\gamma}
+ \exp\left(\sum_{k\ge3}\frac{f^{(k)}(0)i^k Z^k}{k!\sigma^k}w^{k-2}\right)\right].
+\end{equation}
+For completeness, scale the integration variable \(v=z/(\sigma\sqrt T)\). The portion \(|z|>T^\delta\) for \(0<\delta<1/6\) is superpolynomially small relative to the outside factor in \eqref{saddle}, by the preceding real-part bound and the bounded amplitude \(|1+iv|^{-\gamma}\le1\). On the central portion, Taylor-expand the phase beyond quadratic through order \(2N+3\), whose scaled remainder is \(O(T^{-N-1}|z|^{2N+4})\). There the correction beyond the quadratic is \(O(T^{-1/2}|z|^3)=o(1)\). Expand its exponential through order \(2N+1\) in \(T^{-1/2}\) and expand the analytic amplitude through the same order. The remaining error in the Gaussian integrand is bounded by \(C T^{-N-1}(1+|z|^d)e^{-z^2/2}\) for a fixed sufficiently large \(d\), by Taylor's remainder bounds; all odd powers integrate to zero by symmetry. The polynomial Gaussian integrals may be extended to \(\mathbb R\) at superpolynomially small cost. This proves both the expansion and the coefficient rule.
+
+Apply \eqref{saddle} to the finite sum in \eqref{H}, and control its remainder on the entire inversion line. For the first error term in \eqref{H}, \(|q|=Q|1+iv|\), the bound for \(\Re\phi(v)\) shows that after integration the error is
+\[
+ O\!\left(e^{-(1-b)T} T^{-1/2}Q^{-1-K}\right).
+\]
+Indeed \(e^{Qt}|e^{-q^b}|=e^{-(1-b)T}e^{T\Re\phi(v)}\), the factor \(\D q\) contributes \(Q\), and \(\int e^{T\Re\phi(v)}\D v=O(T^{-1/2})\). For the second error term, the additional exponential \(e^{-\Re q^b}\le e^{-T}\) (by the same real-part bound), hence it is exponentially smaller than the first-order term, even with algebraic powers. We conclude at the prescribed saddle
+\[
+ g(t)\sim\frac{c e^{-(1-b)T}}{\sqrt{2\pi T b(1-b)}}.
+\]
+Taking \(t=u^{-\alpha}\) gives \(T=\alpha T_u\). From \(g(t)=p_\star b t^{-b-1}\PP(R>t^{-b})\) we obtain \eqref{largeR}.
+
+More precisely, divide \(g(t)\) by its preceding equivalent. Its generalized expansion is
+\begin{equation}\label{series}
+ \sum_{m,j\ge0}\frac{c_m}{c_0}\,T^{-\alpha m-j}
+ \left[C_{1+m,j}
+       +\frac{\alpha(1+b+m)}{T}C_{1+b+m,j}\right].
+\end{equation}
+Here the expression is formal: to get all exponents below any prescribed order \(D>0\), take finitely many \(m,j\) and include all terms with exponent below \(D\). The remainder is \(O(T^{-D})\) by \eqref{H} and \eqref{saddle} with sufficiently large truncations. All exponent coincidences are combined. The identity \(Q=T^\alpha\) explains the noninteger steps; the term with \(c_1/c_0=\Gamma(-\alpha)/\Gamma(-2\alpha)\) is of relative order \(T^{-\alpha}\) unless its coefficient vanishes (for instance for special parameters at Gamma poles). The same expansion holds for \(\PP(R>u)\) divided by \eqref{largeR}, with \(T=\alpha T_u\). Thus a series restricted to integer powers would generally be incorrect. This completes the proof.
+
+\section{Scope}
+Together with the separate largest-jump calculation, the five formulas here correspond to the remaining items in the explicit eight-quantity list of \cite[\S5, p.~36]{kort}: small bridge maximum, both excursion maximum tails, and all real moments of order greater than one of each maximum (with the means as a bonus). We credit the exact bridge upper-tail equivalent to Kortchemski and the logarithmic excursion-maximum upper tail to Dort--Goldschmidt--Miermont. The underlying one- and two-sided killed resolvents, Mittag--Leffler scale function, and spectral decay of the killed process are established prior work. The first-moment formulas are useful byproducts of this derivation; we make no independent first-priority assertion for them. Our contributions sought are their scalar normalized-bridge/excursion trace consequences, the real fixed-order quadratures, and the sharp normalized maximum tail equivalents and generalized expansion. The observed duality of upper and lower exponential exponents mentioned on \cite[p.~37]{kort} is consistent with the explicit rates here and the known height-process tails; no stronger structural duality between the processes is asserted. Targeted literature and public proof-repository searches on December 23, 2026 did not locate matching final normalized maximum formulas, but priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{kort} I. Kortchemski, Sub-exponential tail bounds for conditioned stable Bienaym\'e--Galton--Watson trees, Probab. Theory Related Fields 168 (2017), 1--40, DOI:10.1007/s00440-016-0704-6, arXiv:1504.04358v2.
+\bibitem{dgm} L. Dort, C. Goldschmidt and G. Miermont, A large deviation principle for the normalized excursion of an \(\alpha\)-stable L\'evy process without negative jumps, ALEA 21 (2024), 1625--1653, DOI:10.30757/ALEA.v21-61.
+\bibitem{bertoin} J. Bertoin, Exponential decay and ergodicity of completely asymmetric L\'evy processes in a finite interval, Ann. Appl. Probab. 7 (1997), 156--169.
+\bibitem{lambert} A. Lambert, Completely asymmetric L\'evy processes confined in a finite interval, Ann. Inst. Henri Poincar\'e 36 (2000), 251--274, Theorem 2.1.
+\bibitem{scale} A. Kuznetsov, A. E. Kyprianou and V. Rivero, The theory of scale functions for spectrally negative L\'evy processes, in L\'evy Matters II, Springer (2013), 97--186; arXiv:1104.1280, Theorem 2.7.
+\bibitem{chi} Z. Chi, Law of two-sided exit by a spectrally positive strictly stable process, Stochastic Process. Appl. 130 (2020), 3967--3989, DOI:10.1016/j.spa.2019.11.006.
+\bibitem{chaumont} L. Chaumont, Excursion normalis\'ee, m\'eandre et pont pour les processus de L\'evy stables, Bull. Sci. Math. 121 (1997), 377--403.
+\bibitem{bgt} N. H. Bingham, C. M. Goldie and J. L. Teugels, Regular Variation, Cambridge University Press (1987), Theorems 1.7.1--1.7.2.
+\bibitem{ks} M. Kolb and M. Savov, Exponential ergodicity of killed L\'evy processes in a finite interval, Electron. Commun. Probab. 19 (2014), no. 31, 1--9, DOI:10.1214/ECP.v19-3006.
+\end{thebibliography}
+\end{document}
+
