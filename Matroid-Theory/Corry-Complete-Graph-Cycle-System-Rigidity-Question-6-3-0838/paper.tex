@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calC}{\mathcal C}
+\title{Cycle-system rigidity of complete graphs:\\
+an affirmative answer to Corry--Dochtermann--McClain--Perkinson--Yi, Question 6.3}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that, for every $n\geq 4$, the graphic matroid of the labeled complete graph $K_n$ has precisely $n$ cycle systems in the sense of Corry, Dochtermann, McClain, Perkinson and Yi: each consists of all triangles through one prescribed vertex. This answers their Question 6.3 affirmatively. The proof uses the unique-matching property of cycle-system incidence on the complement of any spanning tree, a classification of one-hot binary coordinate projections along complete-graph paths, and rigidity of bridges in vertex link graphs. It uses no computer enumeration.
+\end{abstract}
+
+\section{Definitions and statement}
+
+We use the cycle-system notion of \cite[Definitions 3.1, 3.3]{CDMPY}, not a decomposition of edges into cycles. Let $V$ be a labeled $n$-element vertex set and $G=K_V$. Write $Z(G)\subseteq\F^{E(G)}$ for the binary cycle space (the even-degree subgraphs, under symmetric difference), whose dimension is
+\[
+g(G)=|E(G)|-|V|+1=\binom{n-1}{2}.
+\]
+A cycle in the graphic matroid means a union of circuits; its circuits are the simple graph cycles. For a family $\calB$ of cycles and a nonempty subfamily $\mathcal S\subseteq\calB$, set
+\[
+U(\mathcal S)
+=\{e\in E(G):e\text{ belongs to exactly one member of }\mathcal S\}.
+\]
+A cycle system has cardinality $g(G)$ and satisfies that $U(\mathcal S)$ contains a graph circuit for every nonempty $\mathcal S$. The original paper shows that in a connected matroid every member of a cycle system is a circuit \cite[Theorem 3.10]{CDMPY}. In the binary case these circuits form a basis \cite[Proposition 3.15]{CDMPY}. We will also use their contraction result \cite[Proposition 3.6(2)]{CDMPY}: if $e$ is a nonloop, removing $e$ from each member gives a cycle system in the contracted matroid.
+
+\begin{theorem}\label{main}
+For each $n\geq4$, the only cycle systems on $M(K_V)$ are
+\[
+\calC_w=\{\{wx,xy,yw\}: x,y\in V\setminus\{w\},\ x\ne y\},
+\qquad w\in V.
+\]
+These are $n$ distinct families on the labeled ground set. All are in a single orbit under graph automorphisms. For $n=3$ there is just one cycle system, the triangle.
+\end{theorem}
+The cone construction is known \cite[Section 3.1(3)]{CDMPY}; the completeness of this list is the point of Question 6.3. Our theorem proves the precise uniqueness assertion asked there for $n\geq5$.
+
+\section{Triangle bases and a matching property}
+
+\begin{lemma}\label{triangles}
+For $n\geq4$, every member of a cycle system on $M(K_V)$ is a triangle, and every graph edge occurs in at least one member.
+\end{lemma}
+\begin{proof}
+The graphic matroid of the complete graph is connected, so its cycle-system members are circuits by \cite[Theorem 3.10]{CDMPY}. Suppose a member is a simple cycle of length at least four. Choose an edge $e$ joining two nonconsecutive vertices of that cycle. The contracted graph $K_V/e$ is a loopless multigraph whose underlying simple graph is $K_{n-1}$. Its graphic matroid is connected: the underlying graph is biconnected with at least three vertices, and adding parallel edges preserves matroid connectivity. Contraction preserves the cycle-system property by \cite[Proposition 3.6(2)]{CDMPY}. But the chosen cycle, which does not contain $e$, now splits into two nonempty circuits with disjoint edge sets; in particular its unchanged edge set is not a circuit. This contradicts \cite[Theorem 3.10]{CDMPY} for the contracted matroid.
+
+Consequently all members are triangles. They are a binary cycle-space basis: every nonempty subfamily has nonempty unique union, which is contained in its symmetric difference, so no such subfamily has zero sum. The cardinality is the dimension. Every edge belongs to some graph triangle and therefore must appear in at least one basis member, since otherwise every binary sum of basis members would vanish on that edge.
+\end{proof}
+
+For each $B\in\calB$, let $f_B:Z(G)\to\F$ be its binary basis-coordinate functional.
+
+\begin{lemma}\label{boundary}
+Let $D$ be any graph circuit and write $D=\bigtriangleup_{B\in\mathcal S}B$ in the triangle basis. Then every edge of $D$ belongs to exactly one member of $\mathcal S$.
+\end{lemma}
+\begin{proof}
+The unique union $U(\mathcal S)$ is a subset of the symmetric difference $D$. It contains a circuit by hypothesis, and no proper subset of a circuit contains a circuit. Hence $U(\mathcal S)=D$.
+\end{proof}
+
+Fix any spanning tree $Q$ of $G$, and let $F=E(G)\setminus E(Q)$ be its set of complementary edges. Introduce a bipartite incidence graph whose left vertices are the basis triangles $B\in\calB$ and whose right vertices are $e\in F$, with adjacency when $e\in B$. Its two parts both have cardinality $g(G)$.
+
+\begin{lemma}\label{matching}
+The incidence graph has a unique perfect matching. For a complementary edge $e\in F$, let $D_Q(e)$ be its fundamental circuit with respect to $Q$. The unique triangle matched to $e$ is exactly the sole basis triangle containing $e$ whose coordinate in $D_Q(e)$ is one.
+\end{lemma}
+\begin{proof}
+For each nonempty $\mathcal S\subseteq\calB$, the set $U(\mathcal S)$ contains a circuit and hence contains at least one edge outside the tree $Q$. Thus some right vertex has exactly one neighbor in $\mathcal S$. Applied to the entire left set, this gives a degree-one right vertex and its forced matching edge. Delete this vertex and its unique neighbor. The same property holds for each nonempty remaining left subset, because a deleted right vertex has no remaining neighbors. Inducting gives precisely one perfect matching.
+
+Let $A$ be the square binary incidence matrix, with rows indexed by $\calB$ and columns by $F$. Its determinant in $\F$ is one by uniqueness of the perfect matching. If triangle $B$ is matched to $e$, the complementary matrix obtained by removing its row and the column of $e$ likewise has precisely one perfect matching. Its determinant equals one (including the empty determinant). Hence the corresponding cofactor of $A$ is one. The coordinate row vector of $D_Q(e)$ in the basis solves
+\[
+(f_C(D_Q(e)))_{C\in\calB}\,A=\mathbf 1_e,
+\]
+where $\mathbf 1_e$ is the unit vector on the complementary edge $e$. The cofactor formula for $A^{-1}$ gives $f_B(D_Q(e))=1$. Because $B$ contains $e$, Lemma~\ref{boundary} shows that no other basis triangle containing $e$ can have that coordinate one. This proves the claim.
+\end{proof}
+
+\section{Link graphs and pendant bridges}
+
+For a vertex $v\in V$, define its link graph $L_v$ on $V\setminus\{v\}$ by the edges $xy$ for which the triangle $vxy$ belongs to $\calB$. For any edge $xy$ of $G$, write $d_{xy}$ for the number of triangles of $\calB$ containing it. Thus the degree of $x$ in $L_v$ is $d_{vx}$.
+
+\begin{lemma}\label{connected}
+Each link graph $L_v$ is connected.
+\end{lemma}
+\begin{proof}
+Project the binary cycle space of $G$ to the coordinates of the edges incident to $v$, identified with $\F^{V\setminus\{v\}}$. Its image is the entire even-weight subspace: the triangles $vxy$ project to the vectors $\mathbf 1_x+\mathbf 1_y$, which span that subspace. The image is also spanned by the projections of the basis $\calB$, precisely the edge-incidence vectors of $L_v$ (together with zeros). If $L_v$ had two or more components, all vectors in this span would have even parity separately on each component, contradicting the full even-weight image.
+\end{proof}
+
+For a subset $W\subseteq V\setminus\{v\}$ define the star functional
+\[
+s_{v,W}(D)=\sum_{x\in W}\mathbf 1_{\{vx\in D\}}\pmod 2,\qquad D\in Z(G).
+\]
+If $bc$ is a bridge of $L_v$, deletion splits its vertices into two components $P,R$ with $b\in P$, $c\in R$. For $B=vbc$ we have
+\begin{equation}\label{bridgefunctional}
+f_B=s_{v,P}=s_{v,R}.
+\end{equation}
+Indeed the first equality holds on every basis triangle: a triangle not through $v$ has zero image, and a triangle through $v$ has image one exactly when its opposite link edge crosses $(P,R)$, namely $bc$. The second equality follows from the even-degree property at $v$.
+
+\begin{lemma}\label{pendant}
+Every bridge of every $L_v$ is pendant: at least one of its endpoints has degree one in $L_v$.
+\end{lemma}
+\begin{proof}
+Suppose $bc$ is a bridge with the component sets $P,R$ above and with both $|P|,|R|\geq 2$. Choose $y\in P\setminus\{b\}$ and $x\in R\setminus\{c\}$. The four distinct vertices $x,b,y,c$ differ from $v$. In $G$, the four edges
+\[
+vx,\quad xb,\quad vy,\quad yc
+\]
+form a tree on five vertices, with two branches from $v$. Extend this to a spanning tree $Q$ by attaching any remaining vertices to $v$. In particular $vb$ and $vc$ are not in $Q$, and their fundamental circuits are the triangles $vxb$ and $vyc$ respectively. By \eqref{bridgefunctional}, the coordinate $f_B$ of the single basis triangle $B=vbc$ is one on both these circuits, because $b,y\in P$ and $c,x\in R$. Since $B$ contains both $vb$ and $vc$, Lemma~\ref{matching} requires $B$ to be matched to both complementary edges. This is impossible in a matching.
+
+Thus $|P|=1$ or $|R|=1$. The isolated endpoint in the graph after deletion has degree one in the original link, as asserted.
+\end{proof}
+
+\section{One-hot projections on paths}
+
+We next show that any edge appearing many times in the triangle basis imposes strong structure at one endpoint.
+
+\begin{lemma}\label{onehot}
+Suppose $uv$ is an edge with $d=d_{uv}\geq3$. Then at least one of the following holds:
+\begin{itemize}
+\item all edges incident to $u$ in the link $L_v$ are bridges;
+\item all edges incident to $v$ in the link $L_u$ are bridges.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Let $P:Z(G)\to\F^d$ project to the basis-coordinate functionals of precisely the $d$ basis triangles containing $uv$. By Lemma~\ref{boundary}, for every simple $u$--$v$ path not using $uv$, the circuit formed by adjoining $uv$ has projection equal to a unit vector (exactly one coordinate equals one).
+
+Set $W=V\setminus\{u,v\}$. For every $x\in W$ assign the unit vector
+\[
+c_x=P(uvx).
+\]
+All $d$ types of unit vector occur among the $c_x$, since $uvx$ ranges in particular through the $d$ basis triangles containing $uv$.
+
+For distinct $x,y\in W$ put $p_{xy}=p_{yx}=P(uxy)$. In general we can evaluate $P$ on a circuit by summing edge labels: give every edge incident to $u$ label zero, the edge $xv$ label $c_x$ for $x\in W$, and $xy$ label $p_{xy}$. This follows by expressing any binary cycle as the sum of the triangles through $u$ corresponding to its edges not incident to $u$. In particular for a path $u,x_1,\ldots,x_k,v$ with distinct $x_i\in W$, its circuit with $uv$ has projection
+\begin{equation}\label{pathcoords}
+c_{x_k}+\sum_{i=1}^{k-1}p_{x_ix_{i+1}},
+\end{equation}
+and this vector must be a unit vector.
+
+Use $k=2$ in both orders. The vectors $p_{xy}+c_x$ and $p_{xy}+c_y$ must both be units. If $c_x\ne c_y$, it follows that
+\[
+p_{xy}=0\quad\text{or}\quad p_{xy}=c_x+c_y.
+\]
+Indeed if $p_{xy}=c_x+t$ for some unit $t$, then $c_x+c_y+t$ is a unit only if $t=c_x$ or $t=c_y$. If $c_x=c_y=c$, then $p_{xy}=0$ or $p_{xy}=c+b$ for some different unit $b$.
+
+We rule out the latter possibility in the same-type case. Choose $z$ with $c_z$ distinct from $c$ and $b$, possible since $d\geq3$ and every type appears. Using the path $u,x,y,z,v$, the condition that
+\[
+(c+b)+p_{yz}+c_z
+\]
+be a unit forces $p_{yz}=c+c_z$. But the reverse ordering $u,z,y,x,v$ then has projection $(c+c_z)+(c+b)+c=c+c_z+b$, a sum of three distinct units, a contradiction. Thus $p_{xy}=0$ whenever $c_x=c_y$.
+
+Now take three vertices $x,y,z$ of distinct types. If exactly one of $p_{xy}$ and $p_{yz}$ is nonzero, the ordering $x,y,z$ or its reverse has projection the sum of three distinct units. Thus these two labels must be either both zero or both nonzero. Applying the same argument to other orderings gives the same status to all three edges on $x,y,z$.
+
+Every cross-type edge has the same status globally. To see this, choose representative vertices of each type. All edges between these representatives share the status, because any two edges of the complete graph on the types are connected by a sequence of triangles (there are at least three types). For an arbitrary cross-type edge $xy$, choose a representative $z$ of a third type. The triangles on $(x,y,z)$, on $(x,y_0,z)$ and on $(x_0,y_0,z)$, where $x_0,y_0$ represent the types of $x,y$, transfer equality of status to the edge $x_0y_0$. If a vertex already equals its representative, omit the redundant comparison. We conclude that either
+\[
+p_{xy}=0\text{ for all }x,y\in W,\qquad\text{or}\qquad
+p_{xy}=c_x+c_y\text{ for all distinct }x,y\in W.
+\]
+
+In the first case the edge-label representation of $P$ is supported on the star at $v$. In the second case switch the label on every edge $ab$ by adding $q_a+q_b$ where $q_u=q_v=0$ and $q_x=c_x$ for $x\in W$. This changes no cycle sum (each vertex has even degree in a binary cycle) and leaves only the labels on $ux$, $x\in W$, nonzero. Thus in this case $P$ is supported on the star at $u$.
+
+We finish in the first case; the second is obtained by interchanging $u,v$. For each of the $d$ coordinates, the corresponding basis triangle $B=uvx_B$ satisfies
+\[
+f_B=s_{v,W_B},\qquad W_B=\{x\in W:c_x\text{ is the unit associated to }B\}.
+\]
+In $L_v$, the vertex $u$ is outside $W_B$ and the edge $ux_B$ crosses the partition $(W_B,(V\setminus\{v\})\setminus W_B)$. It is the unique edge crossing that partition: any link edge defines a basis triangle through $v$, and the displayed functional must vanish on all such triangles other than $B$. Therefore $ux_B$ is a bridge. As $B$ varies through all basis triangles containing $uv$, these are exactly the link edges incident to $u$. This proves the first alternative. In the second case the switched labels give the same argument at $u$.
+\end{proof}
+
+\begin{proposition}\label{star}
+If an edge $uv$ satisfies $d_{uv}\geq3$, at least one of $L_u,L_v$ is a star centered at the other endpoint.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{onehot}, suppose all edges incident to $u$ in $L_v$ are bridges. Here the degree of $u$ is $d_{uv}\geq3$. Lemma~\ref{pendant} forces each of its neighbors to have degree one. Since $L_v$ is connected by Lemma~\ref{connected}, those neighbors and $u$ exhaust its vertices and the graph is a star. The other case is symmetric.
+\end{proof}
+
+\section{Global classification}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $n=3$ the single circuit is the only possible member. For $n=4$, Lemma~\ref{triangles} reduces any cycle system to three distinct triangles among the four triangles of the complete graph. Such a family consists of the three triangles through the vertex not in the omitted triangle.
+
+Let $n\geq5$ and assume inductively the classification for $n-1$. First some edge has multiplicity at least three. Otherwise every edge appears once or twice by Lemma~\ref{triangles}, so the number of edges appearing exactly once is
+\[
+2\binom n2-3\binom{n-1}{2}=\frac{(n-1)(6-n)}2.
+\]
+For $n=5,6$ this is at most two and cannot contain a circuit; for $n\geq7$ it is negative. Both conclusions are incompatible with the full-family unique union property.
+
+By Proposition~\ref{star}, there exist distinct vertices $v,u$ such that $L_v$ is a star centered at $u$. Precisely the $n-2$ triangles $vux$ ($x\notin\{v,u\}$) are the basis triangles containing $v$. Removing all of these leaves $\binom{n-2}{2}$ triangles in $K_{V\setminus\{v\}}$. Every nonempty subfamily of those triangles retains the same unique-union property in this smaller graph. Therefore they constitute a cycle system and, by the induction hypothesis, are the cone triangles with apex some $w\in V\setminus\{v\}$.
+
+If $w\ne u$, then $d_{uw}=n-2\geq3$: the old cone contributes $n-3$ triangles through $uw$, and the removed family adds $vuw$. But neither $L_u$ nor $L_w$ can be the star required by Proposition~\ref{star}. Specifically, in $L_u$, the graph on the old neighbors $V\setminus\{u,v\}$ is a star centered at $w$, and the new vertex $v$ is adjacent to every old neighbor, as follows from the triangles $vux$. For any $x\notin\{u,v,w\}$ this contains the cycle $w,v,x,w$. In $L_w$, the graph on the old neighbors is a complete graph on $n-2\geq3$ vertices, and $v$ is attached only to $u$. Thus $L_w$ also contains a cycle. The contradiction implies $w=u$.
+
+All triangles of the original cycle system now contain $u$, and the prescribed cardinality forces the full cone family.
+
+Conversely, for any apex $u$, the cone family has the required cardinality and unique-union property \cite[Section 3.1(3)]{CDMPY}. Explicitly, a nonempty subfamily determines a nonempty graph of opposite edges among $V\setminus\{u\}$, all of which occur exactly once. If that graph contains a circuit, it witnesses the property. If it is a forest, a path between two leaves in a nontrivial tree component, together with the two spokes to $u$, is a circuit of unique edges. For $n\geq4$ the $n$ apex families are distinct: given distinct $u,v$, choose a triangle containing $u$ but not $v$, possible as $n\geq4$. Graph automorphisms move any apex to any other apex.
+\end{proof}
+
+\section{Scope and prior work}
+The original source is the five-author paper \cite{CDMPY}, Question 6.3 in Section 6.1. We expressly use its structural circuit and contraction theorems, and its known existence construction for cones. No claim is made here about uniqueness of cycle systems for arbitrary graphic matroids, or classification of generalized cycle or fibre systems. The nearby regularity and book-extremality questions have separate subsequent developments \cite{Relaxed,Windmill}. This result concerns the exact complete-graph classification, not the usual edge-decomposition meaning of cycle systems.
+
+A targeted literature and public-archive search on December 23, 2026, using the source identifier, authors, complete-graph uniqueness, cone-triangle formulation, and alternative cycle-basis terminology did not identify a matching proof of Question 6.3. The priority assessment remains provisional: this is not a claim of exhaustive bibliographic coverage. The main argument is independent of computer search.
+
+\begin{thebibliography}{9}
+\bibitem{CDMPY}
+S. Corry, A. Dochtermann, S. McClain, D. Perkinson and L. Yi,
+\emph{Cycle systems, coparking functions, and h-vectors of matroids},
+arXiv:2509.11460, 2025, especially Definitions 3.1 and 3.3, Proposition 3.6(2), Theorem 3.10 and Question 6.3.
+\url{https://arxiv.org/abs/2509.11460}.
+\bibitem{Relaxed}
+S. Oh, \emph{Relaxed coparking functions and Stanley's conjecture for matroid h-vectors},
+arXiv:2609.17446v2, 2026.
+\url{https://arxiv.org/abs/2609.17446}.
+\bibitem{Windmill}
+TrureTuring, \emph{A windmill refutes book maximality}, public formal proof of the extremality clause of \cite[Conjecture 6.5]{CDMPY}, December 2026.
+\url{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Graph/CycleSystems/CorryConjecture65.html}.
+\end{thebibliography}
+\end{document}
