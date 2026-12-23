@@ -8,6 +8,8 @@ These are compact, self-contained manuscripts from the latest audited work, grou
 
 | Program | Exact contribution and scope | Proofs |
 |---|---|---|
+| **Sun good-shift Problem 5.3 (2019)** | Full coprime classification: only unordered (1,1),(1,2) have uniformly bounded shifts; all others unbounded by explicit CRT. Not literal noncoprime classification. | [Proof](Number-Theory/Alec-Sun-Problem-5-3-Complete-Coprime-Good-Shift-Classification-1232/README.md) |
+| **Convex list point-set embeddability** | Full fixed-embedding c-component FPT, constructive grammar/interval parser; not arbitrary embeddings or nonconvex points. | [Proof](Graph-Theory/Depian-Dorfer-Klemz-Pfretzschner-Schlipf-Convex-List-Point-Set-Embeddability-Component-FPT-1221/README.md) |
 | **Connected decompositions by vertex cover** | Optimal FPT algorithms for bag-/weak-connected treewidth and pathwidth, including actual witnesses, not width-only FPT. | [Proof](Graph-Theory/Chakraborty-Defrain-Foucaud-Mari-Ordyniak-Tale-Connected-Decomposition-Vertex-Cover-FPT-Parikh-1210/README.md) |
 | **Lévy–Lorentz two-level sampling** | Complete finite-mean RV sampling law, independent N environments × M paths; finite-M marked Poisson noise and finite-total Gaussian sampling. | [Proof](Probability/Zamparo-Levy-Lorentz-Complete-Two-Level-Trajectory-Sampling-1217/README.md) |
 | **Lévy–Lorentz environment pools** | Exact threshold and Poisson transition for independent pools of quenched conditional expectations; prior workshop credited. | [Proof](Probability/Zamparo-Levy-Lorentz-Environment-Pool-Quenched-Annealed-Transition-1211/README.md) |

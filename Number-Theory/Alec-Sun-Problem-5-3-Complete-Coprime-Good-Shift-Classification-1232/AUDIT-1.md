@@ -1,0 +1,18 @@
+# Complementary independent exact review — complete normalized Sun classification
+FULL mathematical PASS, exact 9,197-byte TeX SHA-256 `14f8a1703e0f187d7abe3589b81d80a4cff176c09be16f6cff80ff12a83d76ea`. Independent claim-first reconstruction preceded complete source review. This supersedes the partial normalized-family answer, while the earlier offset strategy and coefficient-1 special-family bound remain separately valid.
+
+Primary arXiv:1907.06623v3 printed p.5 explicitly imposes gcd(r,s)=1 throughout the rest of the source in discussing {-r,s}; printed p.17 Section 4 reiterates this and assumes r<s by reversing signs (equal case normalized to 1,1). Definitions 4.1/4.2 and printed p.21 Problem 5.3 match the stated gcd conditions. Original p.19 theorem/remark uses bounded good shifts as one sufficient construction for the quadratic AP threshold, not necessary. The manuscript precisely limits its full classification to source standing coprime normalization and states the literal unnormalized gcd condition is not scaling-invariant; this is essential and correct. Positive examples already Sun's. Separately identified He threshold result credited, not claimed anew; its direct priority gate handled by scout.
+
+Independent mathematics:
+* Symmetry Sα(s,r)=−Sα(r,s) by t→α−t. Admissible k≥R≥2 gives gcd(k,0)>1 at α0.
+* (1,1): S1=±1, all k even, min uniform constant1. (1,2): S1=−1,2 and S2=−2,1,4; α1 exactly k even, α2 exactly k odd. Odd multiples of3 require α2. No missed smaller shift and source prior exactly credited.
+* For all other coprime r<s, α≥1, index t=α−1 is valid and gives w=sα−R. Since 1<R/s<2 this is never zero. At α1 w=−r; α2 w=s−r; α≥3 w≥2s−r>s≥2. Thus only exception α1 if r=1, or α2 if s=r+1, both only (1,2), excluded. At most one exception.
+* Each prime p|w cannot divide s since gcd(s,R)=1. If p|R, then p|α and k by admissibility, works automatically. Otherwise p≤sA+R and divides Q_A; common congruence sk≡−R mod p simultaneously makes every such α satisfy s(k+α)≡0; invert s. No conflict on recurring primes.
+* In the one exceptional shift e, choose q|s (s≥2), use t=e weight se and k≡−e mod q. This q lies in neither R nor Q_A, so no conflict with common rules. CRT modulus exactly RQ_A or RqQ_A gives arbitrarily large positive admissible k with all α≤A bad. Guard if e>A harmless.
+* Choose unique representative k_A∈[M_A,2M_A), including zero residue representative M_A. As A→∞, log M_A=ϑ(sA+R)+O_{r,s}(1) because finitely many fixed prime factors excluded. PNT log k_A~sA, k_A→∞, g>A gives limsup≥1/s then symmetry max(r,s). No hidden finiteness of g assumption; +∞ value permitted. The classification itself uses only elementary CRT and divisibility.
+
+All exact statements and edge cases checked; no repair needed. No claim about common-factor alphabets, every possible offset method, subquadratic thresholds, or novelty of prior threshold theorem. Priority remains provisional, internal audit not external human or Lean proof.
+
+## Final exact revision
+Final 9,701 bytes SHA-256 `33c6559f39e084f6ed9ee9c7b705fd4cd04918910d44c99bf8e3c649d729db9f`. Exact line diff contains solely the new finite-shift proof and He citation correction (Z. He, exact title/link). Finite proof independently checked: choose prime P>k≥R, α=P−k; r k/R is a positive integer strictly less than k, and R invertible mod P. Weight equation mod P is rk+Rt=0, so the unique root t in [0,P−1] is P−rk/R>P−k=α. No admissible index reaches it, hence gcd with P one for every allowed weight. Bertrand for k≥2 permits k<P<2k and thus g<k. This strengthens finiteness without prime-gap assumptions; works for all positive weights with R|k. Main classification/proof unchanged. FULL PASS exact final.
+
