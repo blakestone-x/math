@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\coef}{\preccurlyeq}
+\title{A bounded-free-rank extension of covered forest Stanley--Wilf limits, with effective rate bounds}
+\author{Blake Stone}
+\date{23 December 2026\\Internal research draft; priority provisional}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the common normalized forest and rooted-tree exponential growth theorem to every set of forbidden permutation patterns containing a greatest-first triple and two least-first patterns with increasing and decreasing suffixes of arbitrary respective lengths. The complementary family is included, and all additional forbidden patterns are unrestricted. The root forces one side of its labels to be pathwise monotone and bounds the number of occurrences of the other side along each path by Erd\H{o}s--Szekeres. A rank-coded finite-state integral system handles the otherwise arbitrary orders on the bounded side. More generally, monotone-coloured forests with a bounded free colour admit fixed-weight coefficient growth limits. For finite forbidden sets in these families and in the earlier covered triple-pair family, we also give an effective strict lower-rate certificate; combining it with the prior upper certificates of He yields computability of the common rate.
+\end{abstract}
+
+\section{Statement and prior scope}
+As in Ren \cite{Ren}, let $f_n(S)$ and $t_n(S)$ count respectively unordered rooted forests and rooted trees on $[n]$ classically avoiding $S$: each downward root-to-vertex label sequence avoids every pattern in $S$ as a subsequence up to relative order. Ren's Conjecture~1.1, also the first part of Garg--Peng's Conjecture~7.2 \cite{GP}, asks for existence and equality of
+\[
+ \lim_{n\to\infty}f_n(S)^{1/n}/n,\qquad
+ \lim_{n\to\infty}t_n(S)^{1/n}/n.
+\]
+Ren's Theorem~1.2 proves this for uncovered sets. Our preceding monotone-colour paper \cite{Triple} treats arbitrary sets containing both a least-first and a greatest-first triple, in particular all sets of patterns of length at most three together with Ren's theorem. Here we remove the requirement of a triple on one side in a new infinite family.
+
+For $p,q\ge2$ write
+\[
+ I_p=1\,2\,3\cdots(p+1),\qquad
+ J_q=1\,(q+1)\,q\cdots2.
+\]
+Thus $I_p$ starts with its least entry and has increasing suffix of length $p$; $J_q$ starts with its least entry and has decreasing suffix of length $q$.
+\begin{theorem}\label{main}
+Suppose the forbidden set $S$ contains one of $312,321$, and contains $I_p$ and $J_q$ for some $p,q\ge2$. Then the two normalized exponential growth limits exist and are equal. The same holds for the value-complement of any such set. The additional members of $S$ may have any lengths, and the set need not be finite.
+\end{theorem}
+This includes, for example, $S=\{312,1234,1432\}$. It need not contain a least-first triple, and need not forbid the fully decreasing patterns; thus it is not an uncovered case, not a case of the covered triple-pair theorem itself, and not merely the bounded-height zero-rate case.
+
+\begin{theorem}\label{effective}
+For a finite forbidden pattern set in Theorem~\ref{main}, or in the covered triple-pair family of \cite{Triple}, the common rate is a computable real number: an algorithm produces rational upper and lower bounds of arbitrarily small prescribed width.
+\end{theorem}
+The upper certification is due to He \cite{HeUpper}, Theorem~1. The contribution here consists in the limit-existence and effective lower certificate for the stated covered families, not a new general upper-certificate theorem.
+
+\section{Two coefficient lemmas}
+Write $A\coef B$ for coefficientwise comparison of formal series in the size variable $z$; all comparisons below use nonnegative coefficients.
+
+\begin{lemma}\label{positive}
+Let $G(z)=\exp H(z)$ with nonnegative coefficients of $H$, $H(0)=0$, and suppose $G$ has radius $0<R<\infty$. If $H'\succeq cG$ for $c>0$, then $[z^n]G$ has $n$th-root limit $R^{-1}$. Moreover, for every positive real $s>R$ there is a finite nonnegative polynomial $P(z)$ with positive linear coefficient, $P(0)=0$, $P(s)>1$, and $G\succeq (1-P)^{-1}$. If $H,G,c$ have effectively computable rational coefficients, such a polynomial can be obtained by enumerating an explicit sequence of finite truncations.
+\end{lemma}
+\begin{proof}
+This is the coefficient argument from \cite{Triple}, included to make the extension self-contained. Put
+\[
+ D=H'-cG,\quad C=\exp\int_0^zD(w)\,dw,\quad J=c\int_0^z C(w)\,dw .
+\]
+Every coefficient is nonnegative, $C(0)=1$, $J(0)=0$, $[z]J=c$. From $G'=DG+cG^2$ and $(C/G)'=-cC$ we obtain $G=C/(1-J)$ formally. For $s>R$ choose $w\in(R,s)$. If $C(w)=\infty$ then $C(v)=\infty$ for all $v>w$ and $J(s)=\infty$ by monotone convergence; otherwise $G(w)=\infty$ in the positive geometric identity forces $J(w)\ge1$, giving $J(s)\ge J(w)+c(s-w)>1$. Thus a finite truncation $P$ of $J$ has $P(s)>1$ and the stated properties. There is a unique positive $\rho<s$ such that $P(\rho)=1$.
+
+If $P=\sum_{k=1}^mp_kz^k$, the coefficients $v_n=[z^n](1-P)^{-1}$ are positive since $p_1>0$. Taking $a=\min_{0\le n<m}v_n\rho^n>0$, the recurrence $v_n=\sum_{k=1}^mp_kv_{n-k}$ gives $v_n\rho^n\ge a$ for every $n$ by induction. Hence the coefficientwise bound gives $\liminf([z^n]G)^{1/n}\ge1/\rho>1/s$. Letting $s\downarrow R$ and using Cauchy--Hadamard finishes the proof. Rational truncations are effectively computable by the formulas for $D,C,J$.
+\end{proof}
+
+\begin{lemma}\label{split}
+Let $Q_n$ be polynomials with nonnegative coefficients homogeneous of degree $n$ in a finite vector of nonnegative variables. Fix all variables except two, constrain those two to $(yu,y(1-u))$ with fixed $y\ge0$, and write the resulting polynomial in $u$ as $q_n(u)$. Suppose $q_n(u)^{1/n}\to\lambda(u)$ for every $u\in[0,1]$, and the values are uniformly bounded at the exponential scale, i.e. $\sup_{n\ge1,u}q_n(u)^{1/n}<\infty$. Then
+\[
+ \lim_n\biggl(\int_0^1 q_n(u)\,du\biggr)^{1/n}
+ =
+ \lim_n\bigl(\max_u q_n(u)\bigr)^{1/n}
+ =
+ \sup_u \lambda(u).
+\]
+The same holds for the integral over $s\in[0,y]$ with pair $(s,y-s)$ when $y>0$.
+\end{lemma}
+\begin{proof}
+Write $m_n=\max q_n$ and $K=\sup\lambda$. Each fixed $u$ gives $\liminf m_n^{1/n}\ge\lambda(u)$, hence at least $K$. For any $\epsilon>0$ choose a finite mesh of $[0,1]$ with spacing less than $\epsilon/(1+\epsilon)$. For each $u$ there exists a mesh point $v$ in $[u/(1+\epsilon),(u+\epsilon)/(1+\epsilon)]$, so $u\le(1+\epsilon)v$ and $1-u\le(1+\epsilon)(1-v)$. Since all variables are nonnegative and the polynomial is homogeneous, $q_n(u)\le(1+\epsilon)^n q_n(v)$. Taking the finite maximum and the limsup gives at most $(1+\epsilon)K$, and then $m_n^{1/n}\to K$.
+
+Every monomial in $q_n$ is a nonnegative constant times $u^a(1-u)^b$ with $a+b\le n$. Its integral equals $1/((a+b+1)\binom{a+b}a)$, while at any point its value is at most $1/\binom{a+b}a$ by the binomial probability bound. Summing gives $m_n/(n+1)\le\int q_n\le m_n$. The last statement follows by multiplication by $y$.
+\end{proof}
+
+\section{Rank-coded forests}
+\subsection{Allowed path codes and their finite states}
+Fix finitely many monotone colours $\mathcal A=\{1,\dots,d\}$, each assigned an increasing or decreasing direction, and one distinguished free colour. On a downward path, record every monotone-colour vertex by its colour letter. At the $j$th free-colour vertex record a symbol $F_k$ if exactly $k$ of the previous $j-1$ free labels on that path are smaller than this label. Necessarily $0\le k\le j-1$. The sequence of these insertion ranks uniquely specifies the relative order among the free labels: insert each new occurrence at position $k+1$ in the sorted order of previously inserted labels. Fix a bound $B$ on the number of free-colour vertices on any path. All rank symbols thus belong to the finite set $\{F_0,\ldots,F_{B-1}\}$ (empty if $B=0$). A rank-valid word satisfies these range conditions and uses at most $B$ free symbols.
+
+The paths must have their encoded words in a language $\mathcal L$ of rank-valid words, closed under taking prefixes and under deletion of any monotone-colour letters while keeping every free symbol unchanged. The latter deletion preserves all free-rank data. Such a language may initially have infinitely many defining conditions.
+
+\begin{lemma}\label{automaton}
+The language $\mathcal L$ is regular. There are finitely many states of the form $(r,\mathcal R)$ where $r$ is the number of free symbols already read and $\mathcal R$ is the residual language of all allowed continuations after a prefix. A monotone-colour transition $c$ does not change $r$ and gives residual $\mathcal R_c\subseteq\mathcal R$. A free-rank transition increases $r$ by one.
+\end{lemma}
+\begin{proof}
+There are finitely many possible free-rank skeletons $\sigma$ since each has length at most $B$. For a fixed skeleton $(F_{k_1},\ldots,F_{k_r})$, every word with that skeleton is uniquely specified by its $r+1$ intervening words $(w_0,\ldots,w_r)$ over $\mathcal A$. The set of allowed tuples is downward closed in the componentwise subsequence order. Higman's lemma and the well-quasi-order property of finite products imply that its complement has a finite antichain of minimal tuples; every forbidden tuple contains one of those minimal tuples componentwise. For each fixed skeleton, the tests for containing any specified tuple as subsequences in its respective blocks are finite-state: for each component word track its longest matched prefix while reading that block, and record whether it is fully matched. The skeleton is also checked by a finite-state automaton. Taking Boolean combinations of these finitely many tests and the finite union over skeletons proves regularity. This argument also covers $d=0$, $B=0$, and the empty language.
+
+A regular language has finitely many residual languages. Including the bounded count $r$ still gives a finite state space. For a monotone letter $c$, if $wc v\in\mathcal L$ after prefix $w$, deleting this $c$ preserves membership and yields $wv\in\mathcal L$, proving $\mathcal R_c\subseteq\mathcal R$. Every permitted free symbol consumes one more of the $B$ positions. Only self-loops can therefore occur at fixed $r$ among allowed monotone transitions.
+\end{proof}
+
+\subsection{Forests and exact root recurrences}
+At a state $Q=(r,\mathcal R)$ reached after a valid prefix, use fixed totally ordered label sets for each monotone colour, and $r+1$ totally ordered sets of free labels, one in each of the gaps between the $r$ previously seen free labels (which act as ordered marker positions, not vertices of the new forest). The relative order between distinct free gaps is fixed by their gap order. Each actual root-to-vertex path in the new forest is encoded relative to these markers and subsequently encountered free labels; its word must lie in $\mathcal R$. Within a monotone colour, the labels of the new forest increase or decrease along every path according to that colour's given direction. There are no other numeric order requirements beyond the path code. This count depends only on the cardinalities and ordering of its label sets: the markers' actual values do not matter.
+
+Let $G_Q(z;\mathbf x,\mathbf y)$ and $H_Q(z;\mathbf x,\mathbf y)$ be respectively forest and nonempty rooted-tree EGFs with monotone weights $\mathbf x=(x_c)_{c\in\mathcal A}$ and free-gap weights $\mathbf y=(y_0,\ldots,y_r)$. For a label-count vector $(\mathbf i,\mathbf j)$ the EGF monomial is
+\[
+ z^{|\mathbf i|+|\mathbf j|}
+ \prod_{c\in\mathcal A}\frac{x_c^{i_c}}{i_c!}
+ \prod_{k=0}^r\frac{y_k^{j_k}}{j_k!}
+\]
+times the corresponding count. Coefficients are nonnegative homogeneous polynomials of degree equal to the exponent of $z$. The multivariate labeled exponential formula gives
+\begin{equation}\label{exp}G_Q=\exp H_Q.\end{equation}
+
+Let $Q_a$ be the successor when a single symbol $a$ is allowed by $\mathcal R$. If the root has a monotone colour $c$, it must be the unique extremal label of that colour in its component in the required direction, and removing it gives an arbitrary successor forest on the remaining labels. Its root contribution, as in \cite{Triple}, is
+\[
+ z\int_0^{x_c}G_{Q_c}(z;\mathbf x_{c\to s},\mathbf y)\,ds.
+\]
+If the root instead uses a free label of gap $k$, that root has code $F_k$. Its rank among the component's labels of that gap can be arbitrary; it splits those remaining labels into the smaller ones and larger ones, which become two consecutive new gaps. The ordered marker set is augmented by this root. Conditional on the split, removing that root gives an arbitrary forest accepted by successor state $Q_{F_k}$ on the resulting label sets; adjoining the root at its specified rank in the original ordered set is the inverse. This correspondence uses the fact that all vertices of a rooted tree are descendants of its root. For $a$ smaller and $b$ larger labels in gap $k$, there is exactly one rank $a+1$ and the EGF factor in the successor is $s^a(y_k-s)^b/(a!b!)$. The beta integral over $s\in[0,y_k]$ equals $y_k^{a+b+1}/(a+b+1)!$, precisely the parent EGF denominator including the root. Therefore
+\begin{equation}\label{integral}
+ \begin{split}
+ H_Q(z;\mathbf x,\mathbf y)
+ &=z\sum_{c\in\mathcal A\cap\mathcal R}
+     \int_0^{x_c}G_{Q_c}(z;\mathbf x_{c\to s},\mathbf y)\,ds\\
+ &\quad+z\sum_{\substack{0\le k\le r\\F_k\in\mathcal R}}
+     \int_0^{y_k}G_{Q_{F_k}}(z;\mathbf x,\mathbf y_{k\to(s,y_k-s)})\,ds .
+ \end{split}
+\end{equation}
+Here a symbol in $\mathcal R$ means its one-letter word is present, and $\mathbf y_{k\to(s,y_k-s)}$ replaces one gap by two in that order. These are exact identities of formal series; in particular neither rank selections nor cross-gap label assignments are missing factorials.
+
+\subsection{Common exponential limits}
+\begin{theorem}\label{colored}
+For every such rank-coded language and every residual state $Q$, at each finite nonnegative weight vector $(\mathbf x,\mathbf y)$ the two coefficient growth limits
+\[
+ \lim_n([z^n]G_Q(z;\mathbf x,\mathbf y))^{1/n},
+ \qquad
+ \lim_n([z^n]H_Q(z;\mathbf x,\mathbf y))^{1/n}
+\]
+exist and are equal to some finite $\lambda_Q(\mathbf x,\mathbf y)\ge0$. In particular the special case $B=0$ recovers the monotone-coloured theorem.
+\end{theorem}
+\begin{proof}
+All series have positive radius for fixed finite weights. Uniformly on bounded total weight, their coefficients are bounded by
+$(n+1)^n(\sum_c x_c+\sum_k y_k)^n/n!$, since any forest on the $n$ fixed labels is specified by a parent assignment, and summing the EGF monomials over all label-count vectors gives the multinomial factor.
+
+Induct through free-count layers $r$ from $B$ down to zero; within a layer, induct in the finite residual-state inclusion order from smaller languages up. Induction assertions at previous states apply to all nonnegative weights of their respective dimensions. Fix a state and given weights. A permitted symbol is active when its monotone colour weight or original free-gap weight is positive. If an active monotone letter $c$ is a self-loop, write $G=G_Q,H=H_Q$ at these fixed weights. The corresponding term in \eqref{integral}, or the root count directly, gives $H'\succeq x_c G$, since integrating a coefficient monomial of degree $n$ costs at most a factor $(n+1)$ and adds $x_c$. Repeated self-loops permit arbitrarily long monochromatic words in colour $c$; all correctly oriented monochromatic forests are allowed, numbering $n!$, so $[z^n]G\ge x_c^n$. Its radius is finite and positive, and Lemma~\ref{positive} supplies its coefficient growth limit. Since $H\coef G$ and $[z^{n+1}]H\ge x_c[z^n]G/(n+1)$, the rooted-tree growth limit agrees.
+
+If no active symbol exists, \eqref{integral} gives $H=0,G=1$, with limit zero. Otherwise suppose no active monotone letter is a self-loop. Any active monotone successor is a strictly smaller residual state at the same free count. Each active free successor has larger free count. Thus all their coefficient limits exist for every needed weight vector by induction. For a monotone integral, coefficientwise integration of a homogeneous nonnegative degree-$n$ polynomial between $0$ and $x_c$ bounds its value between $x_c/(n+1)$ and $x_c$ times the same coefficient at the original vector. Consequently its $n$th-root growth equals that of the successor forest at that vector. For a free integral with $y_k>0$ apply Lemma~\ref{split} to the successor forest coefficients; uniform boundedness follows from the parent bound above, since the total weight is unchanged under a split. Its growth equals the supremum of the successor rates over $s\in[0,y_k]$. Zero-weight terms vanish. The finite sum \eqref{integral} and the one-place shift in $z$ therefore give the existing rooted-tree coefficient growth limit
+\begin{equation}\label{max}
+ \max\left\{
+  \max_{c\text{ active}}\lambda_{Q_c}(\mathbf x,\mathbf y),
+  \ \max_{F_k\text{ active}}\sup_{0\le s\le y_k}
+       \lambda_{Q_{F_k}}(\mathbf x,\mathbf y_{k\to(s,y_k-s)})
+ \right\}.
+\end{equation}
+Empty maxima in this nonnegative formula are zero.
+
+Finally $\exp H$ and $H$ have equal radii of convergence (inside the radius of $H$ the exponential series converges, and $H\coef G$ gives the reverse inequality). Hence Cauchy--Hadamard supplies the same upper limsup for the forest coefficients, and $G\succeq H$ gives the lower liminf. This argument also works when the rate is zero and the radius is infinite. It completes the induction, including inactive monotone self-loops and all zero-weight states.
+\end{proof}
+
+\section{Application to covered pattern sets}
+Take the hypotheses of Theorem~\ref{main}; if $1$ is forbidden the result is immediate. In any allowed tree fix its initial root label $r_0$. Label every descendant \emph{low} if below $r_0$, \emph{high} if above. By the greatest-first forbidden triple, the low subsequence along any path is monotone in the direction opposite its two-letter suffix. Every high subsequence avoids an increasing sequence of length $p$ and a decreasing sequence of length $q$: either one would realize $I_p$ or $J_q$ using the initial root. Erd\H{o}s--Szekeres \cite{ES} implies at most $(p-1)(q-1)=B$ high vertices along any path.
+
+Use low as the single monotone colour and high as the bounded free colour. A rank-valid word in this model determines the relative order of the initial root and all vertices on the word: the low order is fixed by its direction, the high order is determined by the free insertion ranks, and every low is below the root and every high above the root. Define $\mathcal L$ to be the valid rank-coded words whose relative order with the initial root avoids $S$. This language is prefix closed and closed under deletion of low letters, because such deletion preserves both high insertion ranks and all remaining relative order comparisons. The inclusion of arbitrary additional (even infinitely many) forbidden patterns presents no problem; Lemma~\ref{automaton} still applies. If different choices of controlling triple impose further restrictions on low paths, these belong to $\mathcal L$ automatically.
+
+Deleting the original root on $[n+1]$ with label $i+1$ gives an exact bijection to the state-$0$ coloured forests on $i$ low labels and $j=n-i$ high labels. There are no initial high markers, hence one high gap. The inverse puts the original root above all component roots with the specified label partition. Every root-to-vertex path has exactly the relative order defined by its code and initial root, proving avoidance in both directions, including forbidden occurrences that omit the initial root.
+
+Let $G_0$ be the forest series for this initial state and keep $T(z)=\sum_{n\ge1}t_n(S)z^n/n!$, $F(z)=\sum_{n\ge0}f_n(S)z^n/n!$. By summing the root labels via the beta integral,
+\[
+ T(z)=z\int_0^1G_0(z;u,1-u)\,du,\qquad F(z)=\exp T(z).
+\]
+Theorem~\ref{colored} gives pointwise coefficient growth at all weights $(u,1-u)$; Lemma~\ref{split} gives its integrated growth, equal to
+\[
+ K=\sup_{0\le u\le1}\lambda_0(u,1-u).
+\]
+The rooted-tree exponential coefficient rate is $K$, and the forest rate agrees by the same positive exponential-series argument as above. Stirling's formula turns both into normalized combinatorial rates $K/e$. Complementing every label reverses the permutation value order and proves the dual family. This establishes Theorem~\ref{main}.
+
+\section{Effective two-sided approximation for finite forbidden sets}
+We describe an exact strict lower-rate semidecision method, and use He's prior general upper certificates \cite{HeUpper} for the complementary bound. The procedure applies to the finite forbidden sets of Theorem~\ref{main} and, with $B=0$ and two monotone colours, the covered triple-pair theorem \cite{Triple}.
+
+For a finite $S$ the rank-word residual automaton is effective. To see this directly for the application with a bounded free colour, take $M$ to be the largest forbidden-pattern length. For any free skeleton of length at most $B$, membership can be tested after truncating each intervening run of low letters to at most $M$ letters. A forbidden witness uses at most $M$ vertices on the entire path, uses a fixed subset of the free vertices and at most $M$ low vertices in any run. Truncating each run retains an order-isomorphic witness by choosing the required number of low vertices in that run; their positions relative to free vertices and monotone relative order among themselves are unchanged. Conversely a witness in the truncated word is a witness in the original. Thus finitely many truncated block-count tuples determine membership and the finite-state machine can be built exactly. For the covered triple-pair case, every colour word determines the relative order and a forbidden witness has at most $M$ vertices, so a finite forbidden-subsequence basis can be computed by testing all words of lengths at most $M$. In either case the state recurrences have effective rational coefficients at rational weights. Alternatively these coefficients can be computed by finite enumeration of labelled parent assignments and checking paths.
+
+For every state the rate function $\lambda_Q$ is nondecreasing in each nonnegative weight and positively homogeneous of degree one under simultaneous scaling, by the corresponding coefficient properties and the established limits. We certify strict inequalities of the form $K>b$ with rational $b>0$, where $K$ is the unnormalized coefficient rate of $T$ above or its covered triple-pair analog.
+
+First note that the supremum defining $K$ can equivalently be taken over rational initial proportions $u\in[0,1]$. Indeed if $\lambda_0(u,1-u)>b$, choose $0<\epsilon<1$ such that $(1-\epsilon)\lambda_0(u,1-u)>b$. There is a rational $u'$ with
+\[
+ (1-\epsilon)u\le u'\le u+\epsilon(1-u).
+\]
+Both coordinates of $(u',1-u')$ dominate $(1-\epsilon)(u,1-u)$. Homogeneity and monotonicity preserve the strict inequality. The same argument applies to a free split $s\in[0,y_k]$ with $y_k>0$ rational: one can replace it by a rational $s'$ with both resulting gap weights dominating their originals times $1-\epsilon$, while the unchanged rational coordinates also satisfy the domination.
+
+If $\lambda_Q>b$ at a rational vector and no active monotone self-loop exists, formula \eqref{max} (or its $B=0$ case) shows that at least one active successor, with an appropriate split if needed, has rate strictly greater than $b$. The preceding rational approximation allows such a choice with rational weights. Following these successors moves strictly in the finite induction order. The path must reach a state with active monotone self-loop, since a state with no active symbol has rate zero. At such a loop with positive rational weight $c=x_a$, the corresponding series satisfy $H'\succeq cG$ and have radius $R<1/b$. Lemma~\ref{positive} gives a finite truncation $P$ of its explicit $J=c\int\exp(\int(H'-cG))$ satisfying $P(1/b)>1$. This is an exact rational inequality. Conversely that inequality certifies that loop-state rate is strictly larger than $b$ by the positive-polynomial recurrence in Lemma~\ref{positive}; going backward along the path and the initial integration via \eqref{max} and Lemma~\ref{split} certifies $K>b$.
+
+Thus a finite lower-rate certificate consists of a rational initial proportion, a finite path through active no-loop states with rational splits where needed, an active self-loop at the end, and a degree of a rational truncation having $P(1/b)>1$. All conditions are effectively checkable from the state automaton and finite coefficients. Dovetailing over rational choices, finite paths, and degrees terminates with a certificate whenever $K>b$; no false certificate is accepted.
+
+For the complementary upper bound we explicitly invoke He's earlier Theorem~1 of \cite{HeUpper}: for a relative-order class of rooted labelled trees closed under taking connected subtrees with inherited root orientation, letting $\lambda=\limsup_n(t_n/n!)^{1/n}$, the finite quantities
+\[
+ W_m(z)=2m\sum_{s=m}^{2m-1}\frac{t_{s+1}}{s!}z^s
+\]
+give upper bounds $U_m$ on $\lambda$, where $U_m$ is the reciprocal of the positive root of $4W_m(z)=1$ (and is zero if $W_m=0$), and $U_m\to\lambda$. Classical path-pattern avoidance satisfies the connected-subtree closure hypothesis: every inherited downward path in such a subtree is a subpath of an original downward path. For finite forbidden sets the finite $t_n$ are exactly computable by enumeration. Each nonzero polynomial's root is positive, unique, and can be bracketed to arbitrary rational accuracy by monotonicity; choosing an outward rational upper estimate of $U_m$ preserves its upper-bound property.
+
+In our families $\lambda=K$ by the existence theorem. Enumerating $m$ and the rational lower certificates together gives arbitrarily close bounds on $K$: if $K>0$, every positive rational $b<K$ eventually receives a lower certificate and the upper bounds converge to $K$; if $K=0$, the trivial lower bound zero and the converging upper bounds suffice. Dovetail these enumerations and stop when the certified interval has prescribed width. Approximating the computable constant $e$ by rigorous rational brackets converts bounds on $K$ to bounds on $L_S=K/e$. This proves Theorem~\ref{effective}. It gives no efficiency bound and no computability assertion for arbitrary infinite/non-effective forbidden bases.
+
+\section{Prior scope and remaining questions}
+Ren's original rooted-augmentation argument is explicitly credited in \cite{Triple} and is the basis of Lemma~\ref{positive}; the new finite rank-coded model, residual ordering, and split integrals extend the covered families rather than replacing that analytic idea. The exact source-ID and keyword gate on 23 December 2026 compared Ren's original source, published paper and the pertinent WRS papers identified by direct full-text search of arXiv:2310.02499. He \cite{HeUpper} establishes convergent upper certificates quite generally, but expressly only limsup certificates in the covered case; his computability theorem for finite uncovered bases uses Ren's known existence and lower certificates. He's earlier two-colour disproof of Ren Conjecture~4.6 for $\{132,312\}$ \cite{HeCounter} is not a claim of new disproof in the present or companion work. The other directly identified papers \cite{HeLog,HeRoot} cover distinct uncovered-set asymptotics or root-rank laws. Targeted searches for a covered-limit theorem using bounded free paths, Erd\H{o}s--Szekeres and rank-coded forest languages found no matching theorem. Priority nevertheless remains provisional.
+
+The growth conjecture for arbitrary covered sets not covered by these hypotheses, the exact value of particular nontrivial rates, and the stronger ratio and asymptotic conjectures remain open here. We claim only exact limit existence and computability in the stated classes, not an efficient computational complexity bound.
+
+\begin{thebibliography}{10}
+\bibitem{Ren}
+M. Ren, Stanley--Wilf limits for patterns in rooted labeled forests, \emph{European J. Combin.} 116 (2024), 103858. \href{https://doi.org/10.1016/j.ejc.2023.103858}{doi:10.1016/j.ejc.2023.103858}; \href{https://arxiv.org/abs/2310.02499}{arXiv:2310.02499}.
+
+\bibitem{GP}
+S. Garg and A. Peng, Classical and consecutive pattern avoidance in rooted forests, \emph{J. Combin. Theory Ser. A} 194 (2023), 105699. \href{https://doi.org/10.1016/j.jcta.2022.105699}{doi:10.1016/j.jcta.2022.105699}; \href{https://arxiv.org/abs/2005.08889}{arXiv:2005.08889}.
+
+\bibitem{Triple}
+B. Stone, Forest Stanley--Wilf limits for covered triple pairs and monotone-coloured subsequence languages, companion research manuscript, 23 December 2026.
+
+\bibitem{ES}
+P. Erd\H{o}s and G. Szekeres, A combinatorial problem in geometry, \emph{Compositio Math.} 2 (1935), 463--470.
+
+\bibitem{HeUpper}
+Z. He, Computable upper certificates for forest Stanley--Wilf limits, World Research State, WRS-P007601-v1, 12 December 2026.
+\href{https://doi.org/10.5281/zenodo.25121235}{doi:10.5281/zenodo.25121235}; \href{https://worldresearchstate.com/research/papers/WRS-P007601/v/1/}{version 1}, Theorems 1--2.
+
+\bibitem{HeCounter}
+Z. He, A two-color radius bound disproves a forest deletion-growth conjecture, World Research State, WRS-P001048-v1, 1 December 2026.
+\href{https://doi.org/10.5281/zenodo.24700514}{doi:10.5281/zenodo.24700514}.
+
+\bibitem{HeLog}
+Z. He, A logarithmic singularity in pattern-avoiding rooted forests, World Research State, WRS-P001753-v1, 3 December 2026.
+\href{https://doi.org/10.5281/zenodo.24767307}{doi:10.5281/zenodo.24767307}.
+
+\bibitem{HeRoot}
+Z. He, Root ranks approach the maximum without tight endpoint mass, World Research State, WRS-P007631-v1, 12 December 2026.
+\href{https://doi.org/10.5281/zenodo.25121594}{doi:10.5281/zenodo.25121594}.
+
+\bibitem{Higman}
+G. Higman, Ordering by divisibility in abstract algebras, \emph{Proc. London Math. Soc.} (3) 2 (1952), 326--336.
+\end{thebibliography}
+\end{document}

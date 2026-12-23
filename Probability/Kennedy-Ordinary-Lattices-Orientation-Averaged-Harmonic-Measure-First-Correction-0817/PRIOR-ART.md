@@ -1,0 +1,7 @@
+# Prior-art and scope
+
+Source: T. Kennedy, [The first order correction to the exit distribution for some random walks](https://arxiv.org/abs/1509.01616v3), J. Stat. Phys. 164 (2016), 174–189, [DOI](https://doi.org/10.1007/s10955-016-1534-8), Conjecture 1, printed p. 3, Eqs. (2)–(3), smooth-test formulation Eq. (5) on printed p. 4. The source’s introduction explicitly notes simulations suggesting equality for the projected outside-vertex convention. Section 2’s heuristic uses inside-neighbor projection and considers square/triangular ordinary walks. The present proof treats the first chord hit and outside-vertex projection, including alternating honeycomb phases.
+
+Jiang–Kennedy [arXiv:1506.04313](https://arxiv.org/abs/1506.04313) and later work on rotationally invariant step distributions treat independently isotropic continuous-state steps, not the global single-rotation lattice walk. Marked renewal theory and harmonic Taylor/half-plane reduction are standard or prior ideas; the uniform angle-neighborhood boundary comparison and regenerative honeycomb treatment supply the rigorous lattice result here.
+
+Targeted conventional searches and a direct search of the World Research State archive (12,382 indexed versions) on December 23, 2026 found no matching full ordinary-lattice theorem. Exact source identifier, author/subject combinations and related orientation/correction terms were checked; nearby results did not give this theorem. Priority remains provisional; these searches are not proof that no earlier work exists.
