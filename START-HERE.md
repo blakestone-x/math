@@ -8,6 +8,10 @@ These are compact, self-contained manuscripts from the latest audited work, grou
 
 | Program | Exact contribution and scope | Proofs |
 |---|---|---|
+| **Connected decompositions by vertex cover** | Optimal FPT algorithms for bag-/weak-connected treewidth and pathwidth, including actual witnesses, not width-only FPT. | [Proof](Graph-Theory/Chakraborty-Defrain-Foucaud-Mari-Ordyniak-Tale-Connected-Decomposition-Vertex-Cover-FPT-Parikh-1210/README.md) |
+| **Lévy–Lorentz environment pools** | Exact threshold and Poisson transition for independent pools of quenched conditional expectations; prior workshop credited. | [Proof](Probability/Zamparo-Levy-Lorentz-Environment-Pool-Quenched-Annealed-Transition-1211/README.md) |
+| **Stapledon Q3.10 exponent dilation** | Negative triangulation assertion even nonregular; full affirmative effectiveness for finite abelian actions, not nonabelian. | [Proof](Algebra/Stapledon-Question-3-10-Exponent-Dilation-Triangulation-Obstruction-and-Full-Abelian-Effectiveness-1210/README.md) |
+| **Riis all-bias normalized waiting means (Lean)** | Exact fixed-count and singleton maxima/equality and global IsLUB, independent clean eleven-module kernel replay; not race Q2. | [Lean package](Probability/Riis-Normalized-Waiting-Mean-All-Bias-Sharp-Extremum-1059/Lean-Formal-Sharp-Waiting-Mean-1207/README.md) |
 | **Rectilinear crossing in 3-connected graphs** | Full negative HLS Conj11 via cr(H)≤25cr(G) supergraph theorem, classical fixed-crossing gap carried over. | [Proof](Graph-Theory/Hernandez-Velez-Leanos-Salazar-Conjecture11-Bounded-Crossing-Three-Connected-Supergraphs-1203/README.md) |
 | **Odd-graph pebbling** | Full Akdogan–Yerger Conj2 explicit upper bound for all t≥55, not Class0. | [Proof and checkers](Graph-Theory/Akdogan-Yerger-Kneser-Pebbling-Conjecture2-1202/README.md) |
 | **Infinite-mean Lévy–Lorentz gas** | Counterexample to unrestricted quenched power law, diffusive and ballistic subsequential log exponents, no weaker MSD/t or RV claim. | [Proof](Probability/Zamparo-Infinite-Mean-Levy-Lorentz-Quenched-Power-Law-Counterexample-1205/README.md) |

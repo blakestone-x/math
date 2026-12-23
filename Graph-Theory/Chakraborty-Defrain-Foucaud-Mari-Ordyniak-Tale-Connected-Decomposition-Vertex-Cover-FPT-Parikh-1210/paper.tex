@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Fixed-parameter algorithms for connected tree and path decompositions\\
+\large The vertex-cover parameter via semilinear languages}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Chakraborty, Defrain, Foucaud, Mari, Ordyniak and Tale ask whether bag-connected and weak-connected treewidth can be computed in fixed-parameter time parameterized by the vertex-cover number of the input graph. We answer both questions affirmatively, and give the same result for the corresponding pathwidth variants. For a fixed vertex cover, the other vertices form an independent set with finitely many neighborhood types. We describe decompositions by a finite context-free grammar that tracks bag types, identity matches between adjacent bags, and uncovered incident edges. The multiplicities of the neighborhood types are the Parikh vector of a derivation. Effective semilinearity and fixed-dimensional integer programming decide whether the required vector is attainable. A second grammar with markers for unexpanded nonterminals permits a constructive self-reduction, yielding optimal decompositions in fixed-parameter time.
+\end{abstract}
+
+\section{Problem and result}
+All graphs are finite and simple. A tree decomposition of a graph \(G\) is a tree \(T\) with a bag \(X_t\subseteq V(G)\) for every node \(t\), such that each vertex occurs in a nonempty connected subtree of \(T\), and each edge has both endpoints together in some bag. Its width is \(\max_t |X_t|-1\). It is bag-connected if \(G[X_t]\) is connected for every \(t\). The weak-connected variant has in addition a collection of sets \(Y_t\subseteq V(G)\) with \(X_t\subseteq Y_t\) and \(G[Y_t]\) connected; its width is \(\max_t |Y_t|-1\). There is no running-intersection condition on the sets \(Y_t\). The corresponding pathwidth variants restrict \(T\) to be a path. These are precisely the formal definitions in \cite[Section 3]{CD+} (arXiv v1 PDF p.~13). We use the width convention \(|Y_t|-1\) of that formal definition, including in the path case.
+
+Write \(\operatorname{vc}(G)\) for the minimum size of a vertex cover. The recent paper \cite{CD+} proves that computing the two connected treewidth variants, and also their pathwidth variants, is \(W[1]\)-hard with respect to a combination of parameters including the optimal width, pathwidth and feedback vertex set number. In its concluding Section 8 (arXiv v1 PDF p.~69), it explicitly asks whether the treewidth versions are fixed-parameter tractable with respect to the vertex-cover number. We prove the following affirmative result.
+
+\begin{theorem}\label{thm:main}
+Bag-connected treewidth, weak-connected treewidth, bag-connected pathwidth, and weak-connected pathwidth can all be computed in time \(f(k)n^{O(1)}\) on an \(n\)-vertex graph with \(k=\operatorname{vc}(G)\), for some computable function \(f\). Optimal decompositions of each kind can also be constructed in such time.
+\end{theorem}
+This is a parameterized result, not an algorithm parameterized solely by the optimal connected width. The two treewidth assertions answer the explicit question of \cite[Section 8]{CD+}; the corresponding pathwidth assertions are additional.
+
+\section{Reduction to finitely many vertex types}
+A vertex cover of minimum size \(k\) can be found in \(2^{O(k)}n^{O(1)}\) time by the elementary branching algorithm: if an edge remains, branch on putting its first or second endpoint in the cover; decrease the remaining budget by one. Try successive budgets until successful. Let \(C\) be the resulting cover, and label its vertices \(1,\ldots,k\). The complement \(I=V(G)\setminus C\) is independent. For each subset \(D\subseteq C\), let \(n_D\) be the number of vertices of \(I\) with neighborhood exactly \(D\). Each vertex of \(I\) has a type \(D\); all vertices of a type are interchangeable.
+
+We can work separately on the connected components. For any of the four variants, the optimum on a nonempty disconnected graph is the maximum of the optima on its components. To see the upper bound, join the decomposition trees of the components by arbitrary edges into a tree, or concatenate their decomposition paths. Each bag and each witness set stays in its own component. For the reverse bound, in any of the four kinds of decomposition a nonempty bag \(X_t\) cannot meet two components, because it is either connected or contained in a connected set \(Y_t\). For a fixed component the union of the occurrence subtrees of its vertices is connected, by the edge-covering condition and the connectedness of the component. Restrict to this subtree (or subpath). Every bag there has vertices of this component only, and every witness set there lies in the same component. The conditions and width are preserved. Isolated vertices have optimum zero. The empty graph can be handled directly under either customary convention for its width, and plays no role below.
+
+We may therefore suppose \(G\) connected with at least two vertices, so \(k\ge1\). In this case no type \(D=\varnothing\) occurs in \(I\). We first bound the width of a feasible decomposition by a function of \(k\).
+
+\begin{lemma}\label{lem:width}
+A connected graph with a vertex cover of size \(k\ge1\) has a bag-connected path decomposition of width at most \(2k-1\).
+\end{lemma}
+\begin{proof}
+Define an auxiliary graph on the vertex cover \(C\), putting an edge between two of its vertices if they are adjacent in \(G\), or if they have a common neighbor outside \(C\). This graph is connected: a path in \(G\) between two cover vertices can be compressed to a walk in this auxiliary graph, since the outside vertices are independent. For every edge of a spanning tree of the auxiliary graph that is not an original edge, choose one outside vertex witnessing the common neighborhood. Let \(K\) consist of \(C\) and all chosen vertices. Then \(G[K]\) is connected and \(|K|\le k+(k-1)=2k-1\). Every other vertex has a neighbor in \(C\). Use as bags \(K\), and \(K\cup\{v\}\) for each vertex \(v\notin K\), in any path order. These bags induce connected subgraphs and have size at most \(2k\). All edges are covered: outside vertices have edges only to \(C\), and every vertex of \(K\) occurs throughout, while each vertex outside \(K\) has its own bag. This is the required decomposition.
+\end{proof}
+
+It suffices to test target widths \(b=0,\ldots,2k-1\). Since all four problems admit the decomposition of Lemma \ref{lem:width}, the first feasible \(b\) is their optimal width. For the rest of the proof fix \(b\) in this range and one of the variants.
+
+\section{A finite grammar for decompositions}
+
+We describe a finite set of possible bag states, depending on \(k,b\), the graph on the named cover vertices, and the truncated counts \(\min(n_D,b+1)\) only. All four of these data have size bounded by a function of \(k\); the possibly large multiplicities \(n_D\) themselves will only be used as a target vector.
+
+A \emph{bag template} consists of a subset \(U\subseteq C\) and an ordered list of at most \(b+1-|U|\) anonymous slots, each labeled by a type \(D\subseteq C\). Slots represent distinct vertices, even when they have the same type. It denotes a bag \(X\) of size at most \(b+1\). Its induced graph can be computed from the template: the named vertices have their original edges, an anonymous slot of type \(D\) has an edge to precisely the named vertices in \(D\cap U\), and no two anonymous slots have an edge.
+
+In the bag-connected variant admit only templates whose induced graph is nonempty and connected. In the weak-connected variant admit a template when there is a connected witness template containing it with total size at most \(b+1\): enumerate any extra named vertices, and any multiset of extra anonymous slots, such that the total count of each type is at most the available \(n_D\). The represented induced graph of this enlarged template must be nonempty and connected. These tests depend only on the truncated counts and on the graph on \(C\), and can be made by a finite enumeration bounded in \(k\). A template's own multiplicity of each type also cannot exceed the available count. The weak test is exact for any actual assignment of distinct graph vertices to the slots of \(X\), because the remaining \(n_D\) vertices of a type are interchangeable, and witness sets may be chosen independently at each bag. Empty \(X\) is allowed in the weak variant if it has a nonempty connected witness; alternatively such bags could be eliminated for the connected graphs at issue.
+
+A \emph{state} consists of an admissible bag template together with the following flags:
+\begin{itemize}
+\item For each anonymous slot of type \(D\), a subset of \(D\), indicating which of its incident edges to cover vertices have been witnessed somewhere in the descendant subtree of this bag, including the bag itself.
+\item A subset \(E'\subseteq E(G[C])\), indicating which edges between named cover vertices have been witnessed somewhere in that descendant subtree.
+\end{itemize}
+The first kind of flag will refer to the identity of the vertex represented by the slot; such identity is defined through adjacent-bag matches below. Flags record witnessed edges exactly, not just a claimed upper bound.
+
+Root the decomposition tree at any node. For the treewidth variants we restrict to ordered rooted trees with at most two children per node. This causes no loss: any node with many children can be replaced by a chain of copies of the same bag and witness, attaching the children's subtrees to the chain so that every node has at most two children; occurrences of every vertex of the copied bag remain connected, and all other vertex occurrences are unchanged. For the pathwidth variants root the path at one endpoint and allow at most one child.
+
+For a parent template and a child template, a \emph{match} is a partial bijection of their anonymous slots preserving types. Matched slots are declared occurrences of the same vertex. Named vertices appearing in both templates are matched automatically by their names. Unmatched child slots represent newly introduced vertices at the child. A named vertex at a child but absent from the parent is likewise introduced there.
+
+Here are the local transition rules from a parent state to a list of zero, one, or two child states, with an independently chosen match for each child (only zero or one child for the path case).
+\begin{enumerate}
+\item Every anonymous slot at a child that is unmatched to the parent must have the full neighborhood \(D\) as its witnessed-edge flag in the child state. Such a vertex does not continue to the parent and must already have had every incident edge witnessed below.
+\item For each anonymous parent slot of type \(D\), its flag is the union of \(D\cap U\), where \(U\) is the named set of the parent's own bag, and the flags of all child slots matched to it. Thus its flag includes precisely the incident edges witnessed by its own bag and the portions of its occurrence subtree going down into matched children.
+\item The parent's cover-edge flag is the union of the cover edges induced by its own named set \(U\) and all child cover-edge flags.
+\end{enumerate}
+When there is no child, the unions over children are empty. These are finite local tests. They enforce no coverage condition prematurely on a vertex that continues to its parent; that coverage is tested when its occurrence subtree ends in the upward direction.
+
+A permissible root state has every anonymous slot's flag equal to its full type, and has cover-edge flag \(E(G[C])\). It remains to impose that the named and anonymous vertex identities correspond exactly to the actual input vertices.
+
+Take a terminal alphabet with one symbol \(a_i\) per named cover vertex \(i\), one symbol \(u_D\) per anonymous type \(D\subseteq C\), and one additional symbol \(v\) counting nodes. Make a context-free grammar with a nonterminal \(A_s\) for each state \(s\), and a start nonterminal \(S\). For each allowed transition from \(s\) to child states \(s_1,\ldots,s_r\) with selected matches, add a production
+\[
+ A_s\ \longrightarrow\ v\, w\, A_{s_1}\cdots A_{s_r}.
+ \tag{1}
+\]
+Here \(w\) is a terminal word consisting of one symbol \(a_i\) for every introduced named vertex at every child, and one symbol \(u_D\) for each unmatched child slot of type \(D\). The order of these symbols is arbitrary but fixed for the production. In particular a leaf production is \(A_s\to v\) when its flags match its own bag. There may be different transitions with the same displayed production; for reconstruction retain their match choices as finite annotations. For each permissible root state \(s\) add the start production
+\[
+ S\ \longrightarrow\ w_s A_s,
+ \tag{2}
+\]
+where \(w_s\) contains one symbol for every named vertex and every anonymous slot in its bag, according to name or type. Thus the grammar counts each introduced identity (at a root or child), and counts each decomposition node through its production (1).
+
+\begin{lemma}\label{lem:grammar}
+A connected graph \(G\) admits a decomposition of the chosen variant of width at most \(b\) if and only if the language of the grammar contains a word with terminal multiplicities
+\[
+ \# a_i=1\quad(i\in C),\qquad
+ \# u_D=n_D\quad(D\subseteq C).
+ \tag{3}
+\]
+No restriction on \(\#v\) is needed for this equivalence.
+\end{lemma}
+\begin{proof}
+First suppose a decomposition exists. Root and binarize it as described above if necessary, preserving bag constraints and width. Order the distinct noncover vertices within each bag arbitrarily. Label the named vertices by their fixed cover names; type the other slots by their neighborhoods. Mark as matched across each parent-child edge exactly the slots corresponding to the same graph vertex. Give every anonymous slot the set of its incident edges to cover vertices witnessed in the descendant subtree, and give each node the set of cover edges witnessed there. If a child slot is unmatched to its parent, its actual vertex cannot appear outside the child subtree, by the running-intersection condition. All its incident edges must therefore have been witnessed in that subtree. The flags thus satisfy all transition rules and the root tests. Each actual vertex occurs on a connected nonempty subtree and has exactly one topmost occurrence in the rooted tree. Hence each is introduced exactly once, giving the multiplicities (3). The corresponding finite productions yield a word.
+
+Conversely suppose we have such a derivation. Its derivation tree of state nonterminals with productions (1), below the unique start production (2), is the tree \(T\) of a putative decomposition, of the correct branching kind. Consider anonymous occurrences at pairs consisting of a node and its slot. Join two occurrences exactly when they are matched across an edge of \(T\). In this occurrence graph, every connected component contains at most one slot at each tree node. Here is a direct verification: a path of matches projects to a walk in the tree \(T\). Any immediate backtrack along an edge corresponds to following a partial bijection and its inverse, so returns to the same slot. Canceling such backtracks reduces any walk between two occurrences at the same node to the empty walk, because \(T\) is a tree. The two occurrences must therefore be identical. A connected component of matches thus projects bijectively to a connected nonempty subtree of \(T\); it has one type throughout and a unique topmost occurrence. Exactly that occurrence is counted in the introduction symbols in (1) or (2). For each type \(D\), (3) gives exactly \(n_D\) components of this occurrence graph, so assign these components bijectively to the distinct input vertices of type \(D\).
+
+For a named vertex \(i\), take all tree nodes whose templates contain \(i\). The number of connected components of this set of nodes equals the number of topmost occurrences counted by (1) and (2), because each such component has exactly one highest node whose parent is not in the component (or is absent). The equality \(\#a_i=1\) proves that the occurrence set is nonempty and connected. This handles named identities without ambiguity.
+
+Replace template slots by the assigned actual vertices. Every resulting bag consists of distinct vertices, every vertex appears in at least one bag, and every vertex's occurrence set is connected by the preceding arguments. For each anonymous vertex, its topmost occurrence either is at the root or is an unmatched child slot; the flag at that occurrence is required to equal its full neighborhood. By induction on the descendant subtree, the flag rules say precisely that each recorded incident edge was witnessed in a bag containing that vertex and its named endpoint. The identity matching ensures that unions use the same actual vertex. All edges incident with anonymous vertices are therefore covered. For named--named edges the root's cover-edge flag requires all of them, and the same induction shows they have been witnessed. There are no edges between anonymous vertices. We have an ordinary tree or path decomposition.
+
+Each bag is admissible, so in the bag-connected case its induced graph is connected, and in the weak case its local witness template can be realized with actual extra vertices: choose the extra named vertices specified by the template and distinct additional vertices of each required outside type, which are available by the per-type count condition. The witness can be selected independently at each node. The induced graph is exactly the tested template graph, and its size is at most \(b+1\). Thus the connectedness and width conditions hold in the chosen variant. This proves the reverse implication.
+\end{proof}
+
+\section{Semilinear membership and fixed-parameter running time}
+
+The grammar (1)--(2) has size bounded by a computable function of \(k\). Indeed there are at most \(2^k\) types, at most \(2k\) anonymous slots per template, finitely many named subsets, finitely many edge flags on at most \(\binom{k}{2}\) cover edges and \(k\) incident edges per slot, and finitely many partial matches among bounded slot lists. Truncated multiplicities take values in \(\{0,\ldots,b+1\}\). No part of the grammar requires listing all \(n\) input vertices of a type.
+
+By the effective form of Parikh's theorem \cite{Parikh,EGKL}, the vectors of terminal multiplicities of a context-free language form an effectively computable semilinear subset of the nonnegative integer lattice. We use the theorem only in this classical form: from the finite grammar compute finitely many bases \(a\) and finite lists of period vectors \(p_1,\ldots,p_\ell\), each in the nonnegative integer lattice, whose linear sets
+\[
+ \left\{a+\sum_{j=1}^{\ell} t_j p_j:\ t_j\in\mathbb Z_{\ge0}\right\}
+ \tag{4}
+\]
+have union equal to its Parikh image. The computation may have a large dependence on \(k\), but is completely independent of the full \(n_D\). For clarity, projecting away the coordinate \(v\) produces another semilinear set by projecting the bases and periods in (4). The target vector in the other coordinates is exactly (3). For each linear set, membership is an integer linear feasibility problem with only \(\ell\) variables, given by nonnegative unknowns \(t_j\) and the coordinate equalities in (4). The number of variables and every coefficient other than the target counts are bounded in terms of \(k\), so fixed-dimensional integer programming \cite{Lenstra} tests it in \(f(k)\) times a fixed polynomial in the bit lengths of the counts. Equivalently, one can precompute a quantifier-free Presburger formula for semilinear membership (linear inequalities and congruences) and evaluate it at the target vector; the formula and constants depend only on \(k\). Either view avoids dynamic programming over all count vectors, which would generally be only XP.
+
+By Lemma \ref{lem:grammar}, this decides feasibility of each width. Computing the type multiplicities from the input graph is polynomial time. The minimum cover can be found by the branching algorithm above; for disconnected graphs the sum of the component input sizes is \(n\) and their cover sizes are at most \(k\). There are at most \(2k\) widths to try on each nontrivial component. Taking a computable maximum over all finite grammar data bounded by \(k\), all preprocessing and integer-feasibility work therefore has time of the form \(f(k)n^{O(1)}\). This establishes the value assertions of Theorem \ref{thm:main}.
+
+\section{Constructing an optimal decomposition}
+
+For completeness we give a constructive version of the decision argument; it does not assume that a semilinear membership certificate directly returns a parse tree of the original grammar.
+
+First note that whenever a feasible decomposition exists, one exists with at most \(2n+1\) nodes of the required branching kind. Root the tree (at one endpoint of a path), and whenever a child's bag is contained in its parent's, contract that tree edge keeping the parent's bag and, in the weak case, its own witness. All graph vertices and edges covered by the removed bag are also covered by the parent. Connectedness of occurrence subtrees is preserved: a vertex formerly in the removed bag also occurs in the contracted parent; vertices absent from the removed bag cannot have had occurrences in two regions separated by that bag. The connectedness tests of the remaining bags or witnesses are unchanged. For a path, this contraction keeps the decomposition a path. After no such edge remains, each nonroot node introduces at least one vertex not occurring at its parent. Each actual vertex has at most one introduction in a rooted tree decomposition, so there are at most \(n+1\) nodes. Binarize a tree decomposition by the copying operation already described; at a node with \(d>2\) children it requires \(d-2\) extra copies, and thus the total number of additional nodes is at most the original number of tree edges. The final number is at most \(2n+1\). For paths no binarization is needed.
+
+Retain the Parikh coordinate \(v\) and test exact node counts \(L=1,\ldots,2n+1\) in turn along with (3). At least one test succeeds at the chosen optimal width. Fix such an \(L\). Choose a start production (2) that can lead to the desired total Parikh vector, by checking the semilinear language of its one state nonterminal after subtracting its start symbols. There are only a bounded number of choices.
+
+It remains to expand pending occurrences of state nonterminals with a prescribed remaining terminal vector. For this we precompute one further small grammar. Introduce a fresh terminal marker \(m_s\) for each state nonterminal \(A_s\), and a fresh start \(U\) with rules
+\[
+ U\longrightarrow \varepsilon,\qquad
+ U\longrightarrow m_s A_s U\quad\text{for each state }s,
+ \tag{5}
+\]
+retaining the original state productions (1). Its language consists of concatenating any finite list of fully expanded state nonterminals, emitting a marker for each initial state (not for its internal descendants). Its Parikh set is also effectively semilinear, with size depending only on the finite state grammar, hence on \(k\). It yields an exact test for whether a given multiset of pending state nonterminals can be fully expanded with a given total residual terminal vector: simply require the marker count \(m_s\) to equal the number of pending occurrences of that state and the original-symbol counts to equal the residual vector. Only unordered totals matter, since expansions of distinct occurrences are independent and can be reordered without changing the Parikh counts.
+
+Maintain the actual partially constructed ordered derivation tree, its pending state leaves, their multiset of states, and all residual terminal counts. Select any pending state leaf. Try every production (1) for that state, subtracting its explicitly emitted terminal counts, removing that pending occurrence and inserting the proposed child-state occurrences. Reject choices with a negative count, and use the semilinear membership test from (5) to check whether the updated pending multiset can realize the updated residual vector. Whenever the original partial derivation was feasible, at least one such production must pass, because a completion's first rule at the chosen occurrence provides an available choice. Retain a passing production together with its transition and match annotations. Repeat.
+
+Every expansion consumes exactly one \(v\) token and never regenerates it except through unexpanded future rules. Consequently the procedure makes at most \(L\le2n+1\) expansions. When the residual \(v\) count is zero, feasibility implies no pending state remains, as every state production consumes one \(v\). Feasibility of the empty pending list then forces all other residual terminal counts to be zero. The result is a complete derivation of the original grammar with the required counts and match data. Each step uses a bounded number of semilinear membership tests at target counts of bit length \(O(\log n)\); the number of marker coordinates is bounded by the number of states, hence by a function of \(k\). The total time remains \(f(k)n^{O(1)}\).
+
+Finally use the constructive direction of Lemma \ref{lem:grammar}: build connected components of the anonymous-slot match graph, assign actual vertices of the correct types bijectively, and choose each weak witness by the local enumeration already performed. This is polynomial time in the size of the explicit derivation and the input, with \(k\)-bounded bag sizes. The output has at most \(2n+1\) nodes per connected component and width equal to the optimum chosen in the previous section. For disconnected graphs, combine the optimal component decompositions as before. This completes Theorem \ref{thm:main}.
+
+\section{Scope and prior literature}
+The definitions, hardness results and optimal-width approximation questions of \cite{CD+} are prior work. The present result addresses their vertex-cover parameter question, not the \(W[1]\)-hard parameter consisting of optimal width, pathwidth and feedback vertex set number; it is compatible with their hardness theorem. The grammar mechanism does not require the introduction/forget normal form to preserve bag connectivity, which is important here because arbitrary intermediate bags need not be connected. It uses the original bags and duplicates only unchanged bags at branching nodes. Parikh semilinearity and fixed-dimensional integer programming are classical results; the contribution is the exact connected-decomposition grammar, its treatment of vertex identities and incident-edge coverage, and its constructive use for all four width notions. We do not claim an efficient dependence on \(k\), a polynomial kernel, or an FPT approximation algorithm for the unrestricted graph problem parameterized solely by its optimal connected width. The source was posted on 18 December 2026. Targeted literature, repository, and indexed archive searches through 23 December 2026 did not locate an exact earlier solution to its stated vertex-cover question. Comprehensive archive coverage was not available, so priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{CD+}
+D. Chakraborty, O. Defrain, F. Foucaud, M. Mari, S. Ordyniak and P. Tale,
+\emph{Connected tree decomposition(s): Parameterized complexity and algorithmic applications},
+\href{https://arxiv.org/abs/2612.31179v1}{arXiv:2612.31179v1}, 18 December 2026, especially Sections 3 and 8 (PDF pp.~13, 69).
+\bibitem{Parikh}
+R. J. Parikh, On context-free languages, \emph{Journal of the ACM} \textbf{13} (1966), 570--581.
+\bibitem{EGKL}
+J. Esparza, P. Ganty, S. Kiefer and M. Luttenberger,
+Parikh's theorem: A simple and direct automaton construction,
+\emph{Information Processing Letters} \textbf{111} (2011), 614--619,
+\href{https://doi.org/10.1016/j.ipl.2011.03.019}{doi:10.1016/j.ipl.2011.03.019}.
+\bibitem{Lenstra}
+H. W. Lenstra, Jr., Integer programming with a fixed number of variables,
+\emph{Mathematics of Operations Research} \textbf{8} (1983), 538--548,
+\href{https://doi.org/10.1287/moor.8.4.538}{doi:10.1287/moor.8.4.538}.
+\end{thebibliography}
+\end{document}

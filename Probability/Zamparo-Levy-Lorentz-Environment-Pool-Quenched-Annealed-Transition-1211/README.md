@@ -1,0 +1,7 @@
+# Lévy–Lorentz gas: transition for a growing environment pool
+
+A mathematical answer to the environment-averaging question in Zamparo's *Large fluctuations and transport properties of the Lévy–Lorentz gas*, AIHP B (2023), arXiv:2010.09083v4 p.8. For iid finite-mean regularly varying gaps and superdiffusive moment orders, the critical number of sampled independent environments is `1/(sqrt(t) P(gap>t))`. At finite nonzero multiples the empirical quenched moment normalized by its annealed expectation has an explicit nondegenerate Poisson-integral law. Below/above the threshold the limit is zero/one. The paper also gives the borderline Gaussian mixture and the ordinary moment-order limits for all pool sizes.
+
+**Scope:** exact conditional particle moments in each independent environment, not a finite number of particle trajectories per environment. The single macroscopic gap mechanism, finite-mean quenched limits and prior annealed moment constants are credited. Zamparo reported preliminary work on this transition in a 2024 workshop; the manuscript cites it and makes no priority claim over unpublished results. See PRIOR-ART.md.
+
+Two independent internal mathematical cold audits passed the final exact source. These are not external peer review. PDF compiled twice, visual QA complete, checksum manifest validates all files. Reproduce with `pdflatex -interaction=nonstopmode -halt-on-error paper.tex` twice.
