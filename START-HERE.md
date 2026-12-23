@@ -8,6 +8,7 @@ These are compact, self-contained manuscripts from the latest audited work, grou
 
 | Program | Exact contribution and scope | Proofs |
 |---|---|---|
+| **FK Ising mesoscopic Fisher crossover** | Explicit expected component density across k=o(n^(2/3)); exact crossover at √n to k^(-3). No conditional-sector claim. | [Proof](Probability/Fang-Zhou-Deng-FK-Ising-Mesoscopic-Fisher-Crossover-1241/README.md) |
 | **FK Ising susceptibility correction** | Exact n^(1/4) log n coefficient instead of predicted sqrt(log n), plus unconditioned mean C2 exact coefficient. | [Proof](Probability/Fang-Zhou-Deng-FK-Ising-Reduced-Susceptibility-and-Second-Cluster-Mean-1236/README.md) |
 | **FK Ising rare percolation sector** | Rigorous n^(-1/12) exponent, explicit sector constant and conditional full ranked law in Ising critical window; no typical C2 novelty. | [Proof](Probability/Fang-Zhou-Deng-FK-Ising-Rare-Percolation-Sector-Exact-Measure-1230/README.md) |
 | **Kabenyuk complete factorization Q7** | Ordinary exact factorization iff complete disjoint factorization for all ordered types with k≥3, supersolvable corollary. | [Proof](Algebra/Kabenyuk-Question-7-Complete-Factorization-General-Disjointification-1238/README.md) |

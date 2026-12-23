@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\title{The mesoscopic cluster-density crossover in the complete-graph FK Ising model}
+\author{Blake Stone}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A numerical prediction of Fang, Zhou and Deng identifies the percolation Fisher exponent $5/2$ for the cluster-size density in the complete-graph FK Ising model. We prove a uniform sequential asymptotic throughout the mesoscopic range $k\to\infty$, $k=o(n^{2/3})$, in the entire Ising critical window. The density crosses from a $k^{-5/2}$ law to $n^{1/4}k^{-3}$ at scale $\sqrt n$, with an explicit quartic-integral crossover function. The result holds both before and after removing a largest cluster. Thus the Fisher exponent $5/2$ is indeed present, but a single constant-amplitude $5/2$ law does not extend to every size much smaller than the macroscopic Ising cluster. The argument uses the conditional Erd\H os--R\'enyi representation, a uniform tree-component approximation from a breadth-first exploration of a uniform labelled tree, and magnetization averaging. 
+\end{abstract}
+
+\section{Source and theorem}
+
+Consider the random-cluster model on $K_n$ with cluster weight $2$ and edge parameter
+\[
+ p=1-\exp(-2\beta_n/n),\qquad
+ \beta_n=1+\theta n^{-1/2}+o(n^{-1/2}),\quad \theta\in\R.
+\]
+The original critical point $p=2/n$ is included with $\theta=0$.
+Let $N_k$ count its clusters of order $k$, and let $N_k^\circ$ count the same after removing one largest cluster. These counts are independent of how ties are broken. The density is the expected count divided by the number of vertices.
+
+Fang, Zhou and Deng \cite{FZD}, Section III D and Fig.\ 8 (arXiv:2008.07256v2, pp.\ 5--6), numerically identify the bulk exponent $5/2$ in the full sector, and Section IV (p.\ 6) asks for rigorous explanations of their observations. In Fig.\ 5 they instead study a conditional Ising sector selected by the largest-cluster threshold. Peng, Fang, Hu and Deng \cite{PFHD}, Section IV B and Fig.\ 3, later also observed the same small-size amplitude and credited the ordinary-percolation prediction to Ben-Naim and Krapivsky \cite{BNK}. We study the \emph{unconditioned} FK distribution, not the conditional distribution in Fig.\ 5. In particular, the already-predicted small-size amplitude is not itself a priority claim; the result supplies a quantitative crossover throughout growing mesoscopic sizes. Write
+\begin{align*}
+ Z_\theta&=\int_\R \exp(\theta w^2/2-w^4/12)\,dw,\\
+ F_\theta(x)&=\frac1{Z_\theta}\int_\R
+ \exp(\theta w^2/2-w^4/12-xw^2/2)\,dw\quad(x\ge0).
+\end{align*}
+\begin{theorem}
+For every sequence of integers $k=k_n\to\infty$ with $k=o(n^{2/3})$,
+\[
+ \frac{\E N_k^\circ}{n}\ \sim\ \frac{\E N_k}{n}\
+ \sim\ \frac{k^{-5/2}}{\sqrt{2\pi}}F_\theta(k/\sqrt n).
+\]
+In particular the first-order constant is $1/\sqrt{2\pi}$ when
+$k=o(\sqrt n)$; if $k/\sqrt n\to x\in(0,\infty)$ it is
+$F_\theta(x)/\sqrt{2\pi}$ in units of $k^{-5/2}$; and if
+$\sqrt n\ll k\ll n^{2/3}$, then
+\[
+ \frac{\E N_k}{n}\sim \frac{\E N_k^\circ}{n}
+ \sim\frac{n^{1/4}}{Z_\theta k^3}.
+\]
+\end{theorem}
+
+The last law is consistent with the logarithmic correction in the reduced susceptibility established in the companion manuscript \cite{chi}: summing $k^2$ times the density over the logarithmically broad interval from $\sqrt n$ to $n^{2/3}$ gives the coefficient $1/(6Z_\theta)$. We do not use that heuristic summation as a proof of the susceptibility, whose companion proof controls all sizes including the end windows.
+
+\section{Connected graphs versus trees}
+
+We first give a uniform finite-graph comparison. Let $G(k,p)$ be the usual independent-edge random graph on $k$ labelled vertices.
+\begin{lemma}
+If $k\to\infty$ and $pk^{3/2}\to0$, then
+\[
+ \Pp(G(k,p)\text{ connected})\sim
+ k^{k-2}p^{k-1}(1-p)^{\binom k2-k+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix root label $1$ and run breadth-first search, processing the queue in arrival order and ordering newly discovered neighbours by their labels. Every connected graph has a unique search tree. For a fixed possible search tree $T$, its edges must be present. Every non-tree edge is either forced absent (it would change the discovery tree if present), or can be present without changing the tree. In particular every optional edge has, at the instant its earlier processed endpoint is processed, its other endpoint already discovered but not processed. Consequently their number is at most $kQ(T)$, where $Q(T)$ is the maximum queue length for the search of $T$. Summing over trees, and comparing with the probability that the graph is exactly that tree, gives the lower bound $1$ and upper bound
+\[
+ \E_{\rm Cayley}\left[(1-p)^{-kQ(T)}\right]
+\]
+for the ratio in the lemma. Here the tree is uniform among the $k^{k-2}$ labelled trees.
+
+We verify the required exponential control without assuming a tree height estimate. If $d_i$ is the number of children of the $i$th processed vertex of a valid tree queue, its admissible word has $\sum_{i=1}^k d_i=k-1$ and
+$1+\sum_{i=1}^j(d_i-1)>0$ for $j<k$. The number of trees realizing a specified word is exactly $(k-1)!/\prod_i d_i!$: choose the labels of the successive sibling groups, then order internally by label. Each such assignment gives precisely one rooted labelled tree. Thus the word distribution agrees with that of independent Poisson(1) variables conditioned on the sum and the queue inequalities.
+
+Conditioning only on the sum gives the multinomial counts of $k-1$ independent uniform draws from $\{1,\ldots,k\}$. Since the sum of $d_i-1$ is $-1$, the cycle lemma selects exactly one admissible cyclic starting point. Cyclic rotation preserves the multinomial weights, and no word has a nontrivial rotational period (such a period would force the sum $-1$ to be divisible by a larger integer). Therefore rotating the multinomial bridge at its admissible start gives the tree word distribution. The maximum queue length is bounded by $2$ plus the range of the original bridge partial sums, allowing for a wrap with total change $-1$. For the multinomial bridge the partial sums are empirical cumulative counts minus $j$, differing by at most one from their centered empirical counts. The classical Dvoretzky--Kiefer--Wolfowitz bound \cite{DKW} thus yields constants $c,C>0$ with
+\[
+ \Pp_{\rm Cayley}\big(Q(T)/\sqrt k>u\big)\le C e^{-cu^2},\qquad u\ge0,
+\]
+uniformly in $k$. Equivalently, the normalized queue lengths have uniformly bounded exponential moments for each fixed positive argument; moreover their exponential moments tend to one uniformly as the positive argument tends to zero, by integration of this tail inequality. Since $-\log(1-p)k\sqrt k=o(1)$, the upper bound tends to $1$, proving the claim.
+\end{proof}
+
+\section{Conditional cluster count}
+
+Use the Edwards--Sokal coupling \cite{ES}. Given the spin magnetization $M$, the FK graph is the independent union of $G(m_+,p)$ and $G(m_-,p)$, where
+\[
+ m_\pm=(n\pm M)/2.
+\]
+In $G(m,p)$ the expected number of tree components of size $k$ divided by $n$ equals
+\[
+ T(m)=\frac1n\binom{m}{k}k^{k-2}p^{k-1}
+ (1-p)^{k(m-k)+\binom{k}{2}-k+1}.
+\]
+The expected total count differs by the connected-to-tree factor of the lemma, which depends only on $k,p$, not $m$. In our range $p k^{3/2}=o(1)$, that factor is $1+o(1)$.
+
+For $|M|\le n/2$, both $m$ lie in $[n/4,3n/4]$. Put $\epsilon=mp-1$, so $1+\epsilon$ stays in a fixed compact subinterval of $(0,\infty)$ for all large $n$. Stirling's estimate and the expansion of the falling factorial give, uniformly on this set,
+\begin{align}
+ T(m)=\frac{k^{-5/2}}{np\sqrt{2\pi}}\exp\bigg[
+ &k(\log(1+\epsilon)-\epsilon)+{\epsilon k^2\over2m}\notag
+ \\ &+O\big(k^{-1}+k/n+k^3/n^2\big)\bigg].
+ \label{expansion}
+\end{align}
+Indeed, $(m)_k=m^k\exp(-k(k-1)/(2m)+O(k^3/m^2))$,
+$k!=\sqrt{2\pi k}(k/e)^k(1+O(1/k))$, and the absent-edge exponent is
+$km-k^2/2-3k/2+1$. Replacing its product with $\log(1-p)$ by
+$-kmp+pk^2/2+O(k/n)$ and combining terms gives \eqref{expansion}.
+
+The error tends to zero. Moreover
+$\log(1+\epsilon)-\epsilon\le-c\epsilon^2$ on the compact range.
+By completing a square the additional term $\epsilon k^2/(2m)$ can be bounded above by $ck\epsilon^2/2+Ck^3/n^2$. Hence, for some fixed constants and all large $n$,
+\[
+ T(m)\le C k^{-5/2}\exp(-c' k\epsilon^2).
+\]
+The two spin classes satisfy $\epsilon_\pm=\pm M/n+O(n^{-1/2})$ uniformly.
+Because $\sqrt{k/n}=o(1)$, the preceding bound implies
+\[
+ T(m_\pm)\le C k^{-5/2}\exp(-c'' kM^2/n^2).
+ \tag{2}
+\]
+On any set $|\sqrt k M/n|\le A$ for fixed $A$, we have
+$\sqrt{k}\epsilon_\pm=\pm\sqrt k M/n+o(1)$ uniformly,
+$k|\epsilon_\pm|^3=o(1)$, and
+$|\epsilon_\pm| k^2/m=O_A(k^{3/2}/n)=o(1)$. Since $np\to2$ this proves the uniform local equivalent
+\[
+ T(m_+)+T(m_-)
+ =\frac{k^{-5/2}}{\sqrt{2\pi}}\,
+    \exp(-kM^2/(2n^2))(1+o(1)).
+ \tag{3}
+\]
+The relative error in (3) is uniform for each such set.
+
+\section{Magnetization averaging}
+
+For completeness, the magnetization law at the stated spin inverse temperature has weights
+\[
+ \Pp(M=m)=\frac{1}{\mathcal Z_n}
+   \binom{n}{(n+m)/2}\exp(\beta_n m^2/(2n)).
+\]
+Here $m\equiv n\pmod2$ and $|m|\le n$.
+The entropy expansion of the binomial coefficient around $m=0$ gives
+\[
+ \Pp(M=m)=\frac{2}{Z_\theta n^{3/4}}
+ e^{\theta w^2/2-w^4/12}(1+o(1)),
+ \qquad w=m/n^{3/4},
+ \tag{4}
+\]
+uniformly for $w$ in each fixed compact set. To see this directly, Stirling gives the central weight prefactor
+$2^n\sqrt{2/(\pi n)}(1-(m/n)^2)^{-1/2}$ and entropy exponent
+$-m^2/(2n)-m^4/(12n^3)+O(m^6/n^5)$ on such compacts. The quadratic term cancels with the Gibbs weight up to $\theta w^2/2+o(1)$, and the lattice spacing of $w$ is $2/n^{3/4}$. The same entropy series has nonnegative coefficients in the even powers of $m/n$ after the leading minus sign, giving a uniform integrable bound $C e^{Cw^2-w^4/12}$ for the relative central weights when $|m|\le n/2$. For $|m|>n/2$, the entropy deficit after adding the quadratic Gibbs factor is at least $c n$, even including endpoints by the binomial entropy upper bound (the $O(\sqrt n)$ temperature correction is harmless). Normalizing by the central sum proves (4), the uniform bound
+\[
+ \Pp(M=m)\le C n^{-3/4}e^{Cw^2-w^4/12}\quad(|m|\le n/2),
+ \qquad
+ \Pp(|M|>n/2)\le C e^{-cn},
+ \tag{5}
+\]
+and convergence of $M/n^{3/4}$ to the density proportional to the quartic integrand.
+
+Let $x_n=k/\sqrt n$. Consider first any subsequence on which $x_n\to x\in[0,\infty)$. The normalized conditional tree count in (3) tends uniformly on compact $w$-sets to $e^{-xw^2/2}$. Indeed $\sqrt k M/n=\sqrt{x_n}w$ is bounded there. The upper bound (2) and tightness from (5) justify averaging. For $|M|>n/2$ the normalized contribution is negligible because a graph has at most $n/k$ components of size $k$, so after multiplying its density by $k^{5/2}$ it is at most $k^{3/2}$ times an exponentially small probability. Therefore
+\[
+ \frac{\E N_k}{n} \sim \frac{k^{-5/2}}{\sqrt{2\pi}}F_\theta(x_n)
+\]
+along that subsequence, by continuity and strict positivity of $F_\theta$.
+
+Now let $x_n\to\infty$. Change coordinates to $v=\sqrt k M/n$; its spacing is $\Delta v=2\sqrt k/n=o(1)$. On $|v|\le A$ the magnetization coordinate in (4) is $w=v/\sqrt{x_n}\to0$, and (3) holds uniformly. Thus the contribution of that set, in units of $k^{-5/2}/\sqrt{2\pi}$, equals
+\[
+ (1+o(1))\frac1{Z_\theta\sqrt{x_n}}
+ \sum_{\substack{v=\sqrt k m/n\\ |v|\le A,\ m\equiv n\ (2)}}
+    \Delta v\,e^{-v^2/2}.
+\]
+On the rest of $|M|\le n/2$, (2), the boundedness of
+$e^{Cw^2-w^4/12}$ in (5), and the connected-to-tree comparison give an upper bound in the same units of
+$C x_n^{-1/2}\sum_{|v|>A}\Delta v\, e^{-cv^2}$.
+The limsup of this divided by $x_n^{-1/2}$ tends to zero as $A\to\infty$. The large magnetizations are exponentially negligible even in these smaller units since $x_n\le \sqrt n$. Letting $A\to\infty$ gives the equivalent $\sqrt{2\pi}/(Z_\theta\sqrt{x_n})$ for the normalized expectation. Direct Gaussian rescaling in $F_\theta(x_n)$ gives the same equivalent, by dominated convergence (the quartic weight without $e^{-v^2/2}$ is globally bounded). This proves the assertion on every subsequence with diverging $x_n$. Since every subsequence has a further subsequence with a limit in the extended interval $[0,\infty]$, the full equivalent follows.
+
+\section{Removal of the largest cluster}
+
+Fix a spin configuration and a specified $k$-set contained in either spin class. Condition that this set is a component. All edges on its complement remain independent with their original conditional laws; the condition concerns only edges within the set and those from the set to its spin class complement. Among the two remaining spin classes at least one has size at least $m_0=\lfloor n/2\rfloor-k$. This bound holds even if the set was taken from the larger class. Its graph stochastically contains $G(m_0,p)$ by restricting to $m_0$ vertices. Now
+\[
+ m_0p=1+O(n^{-1/2}+k/n)
+      =1+o(m_0^{-1/3}),\qquad k=o(m_0^{2/3}).
+\]
+By the critical Erd\H os--R\'enyi component theorem \cite{Aldous}, the largest component of $G(m_0,p)$, divided by $m_0^{2/3}$, converges in law to the positive largest reflected-Brownian excursion length at parameter zero. Consequently
+$\rho_n=\Pp(C_1(G(m_0,p))\le k)\to0$.
+This is a uniform bound, independent of the spin configuration and chosen set, on the conditional probability that the specified component is among the largest components. Summing over all sets and averaging over spins proves
+\[
+ 0\le \E(N_k-N_k^\circ)\le \rho_n \E N_k.
+\]
+This establishes the same equivalent after removal of one largest cluster, including ties, and completes the proof.
+
+\begin{thebibliography}{9}
+\bibitem{FZD}
+S. Fang, Z. Zhou and Y. Deng, Percolation effects in the Fortuin--Kasteleyn Ising model on the complete graph, \emph{Physical Review E} 103 (2021), 012102. DOI 10.1103/PhysRevE.103.012102. arXiv:2008.07256v2.
+\bibitem{PFHD}
+Z. Peng, S. Fang, H. Hu and Y. Deng, arXiv:2501.16930 (2025), Section IV B.
+\bibitem{BNK}
+E. Ben-Naim and P. L. Krapivsky, \emph{Physical Review E} 71 (2005), 026129.
+\bibitem{ES}
+R. G. Edwards and A. D. Sokal, Generalization of the Fortuin--Kasteleyn--Swendsen--Wang representation and Monte Carlo algorithm, \emph{Physical Review D} 38 (1988), 2009--2012.
+\bibitem{Aldous}
+D. Aldous, Brownian excursions, critical random graphs and the multiplicative coalescent, \emph{Annals of Probability} 25 (1997), 812--854.
+\bibitem{DKW}
+A. Dvoretzky, J. Kiefer and J. Wolfowitz, Asymptotic minimax character of the sample distribution function and of the classical multinomial estimator, \emph{Annals of Mathematical Statistics} 27 (1956), 642--669.
+\bibitem{chi}
+B. Stone, The reduced susceptibility of the complete-graph FK Ising model has a logarithmic, not square-root-logarithmic, correction, companion manuscript, 23 December 2026.
+\end{thebibliography}
+\end{document}
