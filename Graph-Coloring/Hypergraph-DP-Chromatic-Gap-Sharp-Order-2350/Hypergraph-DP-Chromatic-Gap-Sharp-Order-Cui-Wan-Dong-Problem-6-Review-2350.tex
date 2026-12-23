@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\DP}{P_{\rm DP}}
+\title{Sharp-Order Bounds for the Hypergraph DP--Chromatic Gap: Cui--Wan--Dong Problem 6}
+\author{Blake Stone\\\small Internal research review draft}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Problem 6 of Cui, Wan and Dong affirmatively and give a sharper bound determined by the rank of the smallest even-edge subset containing a Berge cycle. In particular for a simple (Sperner) hypergraph with \(n\) vertices and minimum edge size \(h\ge2\), its DP color deficit from the chromatic polynomial is \(O(q^{n-\max(3,h)})\). These exponents are sharp for each fixed \(h\), already using two overlapping \(h\)-edges for \(h\ge3\) and a four-cycle for \(h=2\). The proof uses perfect-cover tuple propagation and inclusion--exclusion.
+\end{abstract}
+\section{Definitions and result}
+Use the hypergraph correspondence-coloring definition of Cui, Wan and Dong \cite{CWD}. A \(q\)-fold cover assigns to each edge at most \(q\) forbidden label tuples, with one label in \([q]\) for each vertex of the edge and with any two tuples for that edge differing in every coordinate. A coloring avoids all forbidden tuples. A perfect cover has exactly \(q\) tuples per edge; every cover can be completed to a perfect cover by matching unused labels in each coordinate. Hence perfect covers suffice when minimizing the coloring count to obtain \(\DP(H,q)\). The natural cover, using all constant tuples, counts ordinary proper colorings, namely \(P(H,q)\), so \(\DP(H,q)\le P(H,q)\).
+
+Let \(H=(V,E)\) have \(n\) vertices, \(m=|E|\) distinct edges of size at least two, and for \(F\subseteq E\) let \(c(F)\) be the number of components of \((V,F)\), including isolated vertices. Set \(\rho(F)=n-c(F)\). The incidence graph of \((V,F)\) is the bipartite graph between vertices and chosen hyperedges, with incidence as adjacency. A cycle in this incidence graph is exactly a Berge cycle, including length-two Berge cycles when two edges share at least two distinct vertices.
+
+\begin{theorem}\label{main}
+Define \(\gamma_+\) as the minimum of \(\rho(F)\) over even-cardinality subsets \(F\subseteq E\) whose incidence graph contains a cycle. If no such subset exists, then \(\DP(H,q)=P(H,q)\) for every positive integer \(q\). Otherwise
+\[
+ 0\le P(H,q)-\DP(H,q)
+ \le \sum_{\substack{F\subseteq E,\ |F|\ {\rm even}\\
+                        \mathrm{incidence}(V,F)\text{ has a cycle}}}
+        q^{n-\rho(F)}
+ \le 2^m q^{n-\gamma_+}
+ \qquad(q\ge1).
+\tag{1}
+\]
+In particular, if \(E\ne\varnothing\) and \(h=\min_{e\in E}|e|\), then
+\[
+ P(H,q)-\DP(H,q)=O_H(q^{n-h})
+\]
+for arbitrary such hypergraphs. For simple hypergraphs in the Sperner sense (no edge contains another distinct edge), the stronger bound
+\[
+ P(H,q)-\DP(H,q)=O_H(q^{n-\max(3,h)})
+\tag{2}
+\]
+holds. The exponent in (2) is optimal as a uniform assertion over simple hypergraphs of each fixed minimum edge size \(h\).
+\end{theorem}
+This answers Cui--Wan--Dong \cite[Section 5, Problem 6]{CWD}, which asks for an \(O_H(q^{n-2})\) bound, and does not require their assumption of strict inequality.
+
+\section{Exact inclusion--exclusion and the upper bounds}
+Fix a perfect cover \(\mathcal C\). For \(F\subseteq E\), let \(N_{\mathcal C}(F)\) count all full label assignments which violate the cover constraint on every edge in \(F\): on each such edge they equal one of its forbidden tuples. Then inclusion--exclusion gives the number \(P(H,\mathcal C)\) of proper cover colorings as
+\[
+ P(H,\mathcal C)=\sum_{F\subseteq E}(-1)^{|F|}N_{\mathcal C}(F).
+\]
+In the natural cover, this simultaneous-violation count is \(q^{c(F)}\): every connected component of the selected edges must be monochromatic. In an arbitrary perfect cover, choosing any one root label in a connected component determines at most one tuple on each neighboring edge, because each coordinate label occurs in exactly one forbidden tuple on that edge. Propagating through the connected incidence graph therefore gives at most one possible consistent assignment per choice of root label. Hence \(0\le N_{\mathcal C}(F)\le q^{c(F)}\). If the incidence graph is acyclic, no contradictory constraint can ever be encountered during root-to-edge propagation in its tree components, so \(N_{\mathcal C}(F)=q^{c(F)}\) exactly. This includes isolates and single-edge components.
+
+Subtract the two inclusion--exclusion expansions:
+\[
+ P(H,q)-P(H,\mathcal C)=
+ \sum_{F\subseteq E}(-1)^{|F|}
+       \big(q^{c(F)}-N_{\mathcal C}(F)\big).
+\]
+All bracketed differences are nonnegative, and acyclic incidence subsets give zero. Discarding odd-cardinality terms, which have nonpositive sign, proves the first upper bound in (1) for every perfect cover, hence for the minimizing one. If there is no contributing subset, the deficit is at most zero and is nonnegative by natural-cover comparison, proving equality.
+
+For any subset \(F\) with a Berge cycle, there are at least two distinct edges. Two distinct edges of size at least \(h\) have union-rank at least \(h\): if they intersect, their union has at least \(h+1\) vertices in one connected component, giving rank at least \(h\); if they are disjoint, their two components give rank at least \(2(h-1)\ge h\). Adding further edges cannot decrease rank. This proves \(\gamma_+\ge h\) and the general bound.
+
+For a simple Sperner hypergraph with minimum edge size \(h=2\), consider a cyclic subset of rank two. A cycle forces a connected component involving at least three vertices: a component of order two can contain only its one distinct \(2\)-edge and is incidence-acyclic. Since total rank is two, that component has exactly three vertices and all other vertices are isolated. There are two structural possibilities for its edges. If its triple is an edge, no contained \(2\)-edge is permitted by Sperner simplicity, so the component is a single edge and is acyclic. Otherwise all edges are pairs, and the only cyclic subset on three vertices is the complete triangle, having three edges. Thus any cyclic rank-two subset of a simple hypergraph has odd cardinality, so is excluded from \(\gamma_+\). We obtain \(\gamma_+\ge3\) when \(h=2\), proving (2).
+
+\section{Sharpness}
+For \(h\ge3\), take exactly two distinct \(h\)-edges sharing \(h-1\) vertices. They form a connected simple \(h\)-uniform hypergraph on \(n=h+1\) vertices; isolated vertices can be appended if desired. Their union is one connected component, so their natural-cover simultaneous-violation count is \(q^{n-h}\). In a perfect cover let the first edge have its natural forbidden tuples. For the second edge use all natural tuples except that the coordinate at one shared vertex is permuted by a derangement of \([q]\), available for every \(q\ge2\). As there is at least one other shared vertex, the first edge demands that the two designated shared coordinates be equal while the second demands that they differ. Thus no labeling violates both edges simultaneously, and this joint count is zero. The empty and single-edge inclusion--exclusion terms are fixed across perfect covers. Therefore this cover attains the minimum possible count, and
+\[
+ P(H,q)-\DP(H,q)=q^{n-h}\quad(q\ge2).
+\]
+This proves sharpness for every \(h\ge3\).
+
+For \(h=2\), consider the ordinary four-cycle \(C_4\), with any desired isolated vertices. Every proper subset of its four edges has incidence-acyclic graph, so simultaneous matching counts equal the natural values. The full subset has even cardinality, natural joint count \(q^{n-3}\), and can be made zero by choosing identity edge permutations except a derangement on one edge. The same argument proves exact deficit \(q^{n-3}\) for every \(q\ge2\). Thus the \(h=2\) exponent in (2) is sharp.
+
+\paragraph{Scope and prior literature.}
+The source is \cite{CWD}, Section 5 Problem 6, explicitly asking for a constant bound of order \(q^{n-2}\) when the DP count is less than the chromatic count. The proof uses the standard perfect-cover completion and inclusion--exclusion approach in the DP color-function literature. A targeted primary-literature search on December 22, 2026 located the original question and related strict-inequality and join results, but no matching solution or sharper universal exponent statement. Priority remains provisional. The bound (1) is in terms of the smallest rank of an \emph{even-cardinality edge subset containing a Berge cycle}; it does not assert that the subset consists of a single even Berge cycle, or that the bound is tight for every fixed hypergraph. The exponent in (2) is sharp over each fixed-minimum-edge-size class.
+
+\begin{thebibliography}{9}
+\bibitem{CWD} R. Cui, L. Wan and F. Dong, DP color functions of hypergraphs, \href{https://arxiv.org/pdf/2503.14879v1}{arXiv:2503.14879v1}, Definitions 1 and 4 and Section 5 Problem 6.
+\end{thebibliography}
+\end{document}
+

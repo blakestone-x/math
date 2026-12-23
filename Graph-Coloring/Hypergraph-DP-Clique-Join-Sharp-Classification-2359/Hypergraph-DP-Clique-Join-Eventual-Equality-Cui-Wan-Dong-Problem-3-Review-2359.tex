@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\DP}{P_{\mathrm{DP}}}
+\title{A clique join restores eventual DP--chromatic equality in every simple hypergraph}
+\author{Blake Stone\\Independent research manuscript for review}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Problem 3 of Cui--Wan--Dong (2025, repeated in 2026) affirmatively for all finite simple hypergraphs in their stated Sperner convention: if a hypergraph has $m$ edges, adjoining a clique of $\max(1,m)$ new universal vertices suffices for eventual equality of its DP color function and chromatic polynomial. The clique size $m$ is worst-case sharp for each $m\ge3$ and every fixed uniformity at least three, witnessed by a sunflower. Moreover every minimizing perfect cover is equivalent by vertexwise relabeling to the natural cover at sufficiently large palette sizes. The proof first repairs binary-edge permutations by triangle inclusion-exclusion and then repairs larger hyperedges one at a time by averaging over the excluded clique palette. This removes both uniformity and asymptotic-deficit hypotheses from earlier partial results.
+\end{abstract}
+
+\section{Statement and prior work}
+Throughout, a simple hypergraph is a finite nonempty vertex set $V$ with distinct edges of cardinality at least two, no one edge contained in another. This is the precise definition in Cui--Wan--Dong~\cite{CWD25}, Section 2.1. If $H$ and $K_p$ are disjoint, their join retains all original edges, adds every binary edge between $V(H)$ and the clique, and takes the ordinary complete graph on its $p$ new vertices. This is also the exact join definition in~\cite{CWD26}, Section 1 before Problem 3.
+
+A perfect $q$-cover assigns each vertex its $q$ labels and each edge $e$ a collection of $q$ forbidden label-tuples, with no repeated label at any fixed coordinate. A coloring chooses one label per vertex and avoids all forbidden tuples. The minimum count over covers is $\DP(H,q)$, and it suffices to minimize over perfect covers because any partial matching on an edge extends to a full one. The canonical or natural cover takes the $q$ constant tuples on every edge and gives $P(H,q)$.
+
+\begin{theorem}\label{thm:main}
+Let $H$ be any finite simple hypergraph with $n$ vertices and $m$ edges. For every fixed integer $p\ge\max(1,m)$, there exists $q_*$ such that for all integers $q\ge q_*$,
+\[
+ \DP(K_p\vee H,q)=P(K_p\vee H,q)=(q)_p P(H,q-p).
+\]
+Every perfect $q$-cover attaining this minimum becomes the natural cover after suitable independent relabeling of the vertex palettes. For example, with $M=m+pn+\binom p2$, it is sufficient to take
+\[
+ q_*=\max\{2^{M+1}+1,\ p(p-1)+2,\ p+2\}.
+\]
+\end{theorem}
+
+For ordinary graphs, Mudrock--Thomason~\cite{MT} proved the result with $p=1$; our binary-repair step is an elementary localized version of the graph triangle method. Cui--Wan--Dong~\cite{CWD25} pose the hypergraph problem in Section 5, Problem 3. Their follow-up~\cite{CWD26} repeats the exact question in Section 1, Problem 3; the precise Theorem 14 assumes uniformity \emph{and} the additional deficit condition $P(H,q)-\DP(H,q)=O(q^{n-r-1})$. (Its abstract summarizes the uniform case, but the theorem itself explicitly has this hypothesis.) Their later paper~\cite{CWDjoin}, Section 3, proves equality for all palettes in certain special cases including linear unicyclic uniform bases and studies join thresholds. Neither cited theorem gives the unconditional nonuniform result above. Targeted searches for the hypergraph clique join, Problem 3 and eventual equality on December 22, 2026 found these primary papers and no matching general proof; priority remains provisional.
+
+\section{A uniform binary repair}
+We first record an elementary counting principle. For a subset $A$ of hyperedges in a hypergraph on $N$ vertices, let $c(A)$ count connected components including isolated vertices and let $\rho(A)=N-c(A)$. For any perfect cover, define $T(A)$ as the number of label assignments satisfying all forbidden tuples in $A$ simultaneously. Inclusion-exclusion gives its coloring count as $\sum_A(-1)^{|A|}T(A)$.
+
+If a component contains a vertex whose label is prescribed, propagation through its successive edges determines every other vertex label uniquely if possible. Indeed an edge's matching has at most one tuple containing a given label at a specified vertex. Thus $T(A)\le q^{c(A)}$. If one changes the matching on $e\in A$ by deleting $d$ tuples and inserting $d$ different tuples, any assignment counted differently must use one of those $2d$ tuples. Each such tuple fixes the entire component containing $e$ if it extends at all. Hence
+\[
+ |T_{\mathrm{old}}(A)-T_{\mathrm{new}}(A)|\le2d q^{c(A)-1}.\tag{1}
+\]
+This applies as well when other matchings have already been changed.
+
+Let $J=K_p\vee H$ on $N=n+p$ vertices with $M$ edges. Take an arbitrary perfect cover. Choose a clique vertex $w$ and relabel all palettes so that the binary edges of its universal star are identity matchings. For every remaining binary edge $e=xy$, let $d_e$ be the number of labels whose images under its permutation are not themselves. Put $D=\sum d_e$ over all nonstar binary edges. Let the repaired cover make every such binary matching the identity while keeping all edges of size at least three unchanged.
+
+\begin{lemma}\label{lem:repair}
+If $q>2^{M+1}$ and $D>0$, the original cover has strictly more colorings than its repaired cover.
+\end{lemma}
+\begin{proof}
+All rank-zero and rank-one intersection counts are unchanged, as these are empty or a single binary edge. The only possibilities for a rank-two edge subset are two binary edges forming a path or disjoint pairs, a binary triangle, or a singleton triple edge. This follows by examining component sizes: rank two allows one component of size three or two components of size two. In the size-three component, an edge of size three excludes every other edge in that component by the Sperner assumption. No binary matching change affects a singleton triple; binary forest counts equal $q^{c(A)}$ independent of cover.
+
+For a binary triangle $A$, its consistent labels number at most $q$, and in the repaired cover all are consistent. Its inclusion-exclusion sign is negative, so each triangle contributes nonnegatively to the original coloring count minus the repaired coloring count. Specifically the triangle $wxy$ for each nonstar binary edge $xy$ loses exactly $d_{xy}$ consistent labels in its original cover because the two star permutations are identity. This gives combined difference at least $Dq^{N-3}$ from rank-two terms.
+
+For every $A$ with rank at least three, telescope the binary changes and use (1); the difference is bounded in absolute value by $2Dq^{N-4}$. There are at most $2^M$ such subsets. Consequently the full difference is at least
+\[
+ Dq^{N-3}-2^{M+1}Dq^{N-4}>0,
+\]
+as claimed. If $N<4$ there are no rank-at-least-three subsets and the estimate remains true with the empty sum zero.
+\end{proof}
+
+It follows that any minimizing perfect cover for sufficiently large $q$ must be canonical on all binary edges under our star relabeling. The remainder of the proof concerns a cover of this form.
+
+\section{Repair of higher-cardinality edges}
+The clique now chooses $p$ distinct labels, and its binary edges exclude these labels from every original vertex. Summing over the $(q)_p$ clique colorings is equivalently $(q)_p$ times averaging over a uniform excluded $p$-subset $S$ of $[q]$. Write $Q=[q]\setminus S$, $b=q-p$. The original vertices must choose labels from $Q$ and avoid the restricted base cover. For a fixed original edge $e$ of size $h\ge3$, let $\Delta$ be the number of its nonconstant matching tuples. There are exactly $\Delta$ constant tuples absent from its matching, since the matching has $q$ distinct tuples in total and exactly $q-\Delta$ of them are constant. Common constant tuples remain unchanged when we replace this matching by the natural one.
+
+\begin{lemma}\label{lem:large}
+Assume $q>p$, $b\ge1$, and $p(q-p)/(q-1)>m-1$. If $\Delta>0$, replacing the matching on $e$ by the natural one, while leaving all other original-edge matchings unchanged, strictly decreases the average number of colorings over $S$.
+\end{lemma}
+\begin{proof}
+For a fixed $S$, write $A(S)$ for the number of missing constant tuples whose labels lie in $Q$, and $B(S)$ for the number of nonconstant matching tuples all of whose labels lie in $Q$. A fixed missing constant tuple consistent with $Q$ has $b^{n-h}$ extensions to original vertices. For any other edge $f\ne e$, simplicity gives $f\setminus e\ne\varnothing$. If $f$ intersects $e$, then at most one of its forbidden tuples can agree with the prescribed labels on $e\cap f$; the number of extensions satisfying it is at most $b^{n-h-|f\setminus e|}\le b^{n-h-1}$. If $f$ is disjoint from $e$, at most $b$ forbidden tuples on $f$ use only labels in $Q$, by distinctness at any coordinate. Therefore there are at most $b\cdot b^{n-h-|f|}\le b^{n-h-1}$ extensions satisfying the matching on $f$, since $|f|\ge2$. A union bound gives at least
+\[
+ b^{n-h}-(m-1)b^{n-h-1}
+\]
+extensions avoiding every other original-edge matching. If $n=h$, then $m=1$ by simplicity, and the term multiplied by $m-1$ vanishes. This bound does not depend on whether the other large-edge matchings are already repaired.
+
+Each valid nonconstant tuple has at most $b^{n-h}$ extensions avoiding every other edge. We compare the counts before minus after the change: equivalently count assignments newly forbidden by the missing constant tuples and subtract assignments previously forbidden by the nonconstant tuples, in the common space avoiding all other constraints. All tuples on a fixed edge have disjoint extension sets when distinct, including across old and new matchings. Common tuples cancel. Hence the difference at fixed $S$ is bounded below by
+\[
+ b^{n-h}(A(S)-B(S))-(m-1)b^{n-h-1}A(S).
+\]
+Every missing constant tuple survives the exclusion of $S$ with probability $b/q$. Every nonconstant tuple uses at least two distinct labels and survives with probability at most $b(b-1)/(q(q-1))$. Consequently
+\[
+ \mathbb E A(S)=\Delta b/q,\qquad
+ \mathbb E(A(S)-B(S))\ge \Delta\,\frac{bp}{q(q-1)}.
+\]
+The expected difference is therefore at least
+\[
+ \frac{\Delta b^{n-h}}q\left(\frac{pb}{q-1}-(m-1)\right)>0.
+\]
+Multiplication by $(q)_p>0$ also makes the joined-cover difference strict.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $p\ge\max(1,m)$ and $q>p(p-1)+1$, one has
+\[
+ \frac{p(q-p)}{q-1}=p-\frac{p(p-1)}{q-1}>p-1\ge m-1
+\]
+when $p>1$. For $p=1$, the left side is exactly $1>m-1$ as $m\le1$. Thus the two lemmas apply at the stated threshold. Every minimizing perfect cover has all binary edges canonical after star relabeling by Lemma~\ref{lem:repair}; every remaining edge must be canonical by Lemma~\ref{lem:large}. Therefore the minimum equals the natural-cover count. The displayed factorization is the ordinary counting of clique colors and remaining base colors. For $m=0$ the same proof has no large-edge steps, and the binary repair already suffices.
+\end{proof}
+
+\section{Sharpness of the clique size}
+\begin{theorem}\label{thm:sharp}
+For every $m\ge3$ and every $r\ge3$, some connected simple $r$-uniform hypergraph on $m$ edges requires a clique of size at least $m$ for eventual DP--chromatic equality. Thus the bound in Theorem~\ref{thm:main} is exactly optimal in the worst case, even at each fixed uniformity at least three.
+\end{theorem}
+\begin{proof}
+Let $C=\{x_1,\ldots,x_{r-1}\}$ be a core of $r-1$ vertices, and let the edges be $C\cup\{z_j\}$ for $1\le j\le m$, with distinct private vertices $z_j$. This is a connected simple uniform sunflower. Let $e=C\cup\{z_1\}$ and $l=m-1\ge2$. For any clique size $p\le l$ and any $q\ge p+2$, put $b=q-p\ge2$. Use natural matchings on every edge of the join except $e$. On $e$, choose the $q$ tuples indexed by $i\in[q]$ whose label at $x_1$ is $\sigma(i)$ for a derangement $\sigma$ of $[q]$, with label $i$ at every other coordinate. They form a perfect matching. Since $r-1\ge2$, their core labels are not all equal.
+
+Condition on the $p$ clique labels, which exclude a uniformly chosen $p$-subset $S$ from the base palette. Among assignments avoiding the $l$ other original edges, the number killed by the natural matching on $e$ is exactly $b(b-1)^l$: there are $b$ monochromatic tuples on $e$ and each other leaf $z_j$ avoids the common core color. In the twisted matching, each tuple survives palette exclusion with probability $b(b-1)/(q(q-1))$ since it uses exactly two labels. Every surviving tuple has all $b^l$ choices for the remaining leaves, because the nonconstant core automatically satisfies every other original edge. Thus the average number killed by the twisted matching is
+\[
+ \frac{b(b-1)}{q-1}b^l.
+\]
+The latter is strictly larger than the natural number exactly when
+\[
+ \frac{b^l}{(b-1)^{l-1}}>q-1=b+p-1.
+\]
+Indeed, expanding by the binomial theorem,
+\[
+ \frac{b^l}{(b-1)^{l-1}}
+ =b\left(1+\frac1{b-1}\right)^{l-1}
+ \ge b+\frac{b(l-1)}{b-1}>b+l-1\ge b+p-1.
+\]
+The same underlying space of assignments avoids all other edge matchings, so this strict excess of forbidden assignments gives strictly fewer DP colorings than ordinary proper colorings of the join, after multiplication by $(q)_p$. It holds for every $q\ge p+2$. No clique of size $p\le m-1$ restores eventual equality, while Theorem~\ref{thm:main} proves that $p=m$ does.
+\end{proof}
+
+\section{Exact classification if nested edges are admitted}
+The term simple is sometimes used only to exclude repeated edges. The 2025 source explicitly excludes inclusions, and our affirmative theorem uses that convention. The 2026 follow-up uses the word simple without restating the inclusion prohibition. The following companion result settles either interpretation.
+
+\begin{theorem}
+For a finite hypergraph with distinct edges of size at least two, there exists a fixed positive clique size $p$ restoring eventual DP--chromatic equality if and only if its edge set is Sperner (no distinct edges satisfy $e\subset f$).
+\end{theorem}
+\begin{proof}
+The forward construction for Sperner hypergraphs is Theorem~\ref{thm:main}. Conversely suppose $e\subsetneq f$ are two distinct original edges. Ordinary coloring constraints on $f$ are redundant because any monochromatic $f$ makes $e$ monochromatic. Fix any clique size $p$ and any $q\ge p+n$. Give all edges except $f$ natural matchings. On $f$, choose a perfect matching containing a specified tuple whose labels are all distinct (extend the chosen tuple by independently bijecting the remaining $q-1$ labels at the coordinates of $f$). Since $f$ was redundant in the ordinary problem, the assignments avoiding all edges other than $f$ are exactly the ordinary proper colorings of the join. On the other hand, at least one such assignment extends the chosen tuple: make the entire joined vertex set receive distinct labels, possible because $q\ge p+n$. This assignment is removed by the twisted matching on $f$. The resulting cover therefore has strictly fewer colorings than the ordinary chromatic polynomial, for every $q\ge p+n$. No fixed $p$ restores eventual equality.
+\end{proof}
+For example, the three-vertex base with edges $\{a,b\}\subset\{a,b,c\}$ already suffices to answer the broader question negatively. The precise original Sperner problem is affirmative; the unrestricted distinct-edge variant is classified exactly.
+
+\section{Limitations}
+The bound is worst-case sharp for $m\ge3$ and uniformity at least three. For graphs $p=1$ is known, and some genuinely hypergraphic families also admit $p=1$ or exact equality at all feasible palettes. Determining the least $p$, the least palette threshold, or whether a single universal vertex suffices throughout the Sperner class is separate. No external referee assessment has yet been obtained.
+
+\begin{thebibliography}{9}
+\bibitem{MT} J.~A.~Mudrock, S.~Thomason, Answers to two questions on the DP color function, Electronic Journal of Combinatorics 28(2) (2021), P2.24. \href{https://arxiv.org/abs/2009.08242}{arXiv:2009.08242}.
+\bibitem{CWD25} R.~Cui, L.~Wan, F.~M.~Dong, DP color functions of hypergraphs, Journal of Combinatorial Optimization 51 (2026), 5. \href{https://arxiv.org/abs/2503.14879}{arXiv:2503.14879v1} (2025).
+\bibitem{CWD26} R.~Cui, L.~Wan, F.~M.~Dong, DP color functions versus chromatic polynomials for hypergraphs (I), \href{https://arxiv.org/abs/2602.06747}{arXiv:2602.06747v1} (2026).
+\bibitem{CWDjoin} R.~Cui, L.~Wan, F.~M.~Dong, The DP color function of joins and vertex-gluing of hypergraphs, \href{https://arxiv.org/abs/2610.13458}{arXiv:2610.13458v1} (2026).
+\end{thebibliography}
+\end{document}
+
