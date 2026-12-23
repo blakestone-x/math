@@ -10,6 +10,10 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ten selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Sharp first-passage tail exponents in Lévy random media](Probability/Bianchi-Cristadoro-Pozzoli-Levy-Ladder-Cost-Tail-0628/README.md)
+
+**SHARP ORDER — independently internally audited.** Closes the unequal tail-exponent bounds in Bianchi–Cristadoro–Pozzoli (2025) for infinite-mean gaps and symmetric stable-domain control walks, giving comparable powers for ladder length and continuous first passage when β≠1 and exact logarithmic exponent when β=1, with exact moment thresholds. Extends the directional-cost theorem under stated positivity hypotheses. No precise asymptotic equivalent, quenched result or exact Cauchy log multiplier claimed. [Paper](Probability/Bianchi-Cristadoro-Pozzoli-Levy-Ladder-Cost-Tail-0628/paper.pdf) · [Audit](Probability/Bianchi-Cristadoro-Pozzoli-Levy-Ladder-Cost-Tail-0628/AUDIT.md) · [Prior work](Probability/Bianchi-Cristadoro-Pozzoli-Levy-Ladder-Cost-Tail-0628/PRIOR-ART.md).
+
 ## [Endpoint moment convergence for unbalanced Pólya urns](Probability/Janson-Unbalanced-Polya-Urn-Finite-Moments-0620/README.md)
 
 **BROAD NAMED-PROBLEM ANSWER — independently internally audited.** For the positive-dominant-left-eigenvector class, including irreducible supercritical urns satisfying the stated assumptions, finite pth replacement moments suffice for balanced-urn spectral rates, endpoint moment convergence and strong large-mode limits. No balance-in-expectation condition. The unrestricted original Problem 1.1 has prior counterexamples; no universal solve or new blanket CLT claimed. [Primary and companion papers](Probability/Janson-Unbalanced-Polya-Urn-Finite-Moments-0620/README.md) · [Audit](Probability/Janson-Unbalanced-Polya-Urn-Finite-Moments-0620/AUDIT.md) · [Prior work](Probability/Janson-Unbalanced-Polya-Urn-Finite-Moments-0620/PRIOR-ART.md).
