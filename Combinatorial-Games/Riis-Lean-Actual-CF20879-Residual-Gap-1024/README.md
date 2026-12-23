@@ -1,0 +1,10 @@
+# Actual 20,879-bit residual gap via exact normalized logarithm certificates
+
+Actual local ordinary Lean 4.19.0 kernel compilation, only standard axioms as printed in the final successful logs.
+
+- `RiisCFRealLattice.normalized_of_CF` is a general exact real-logarithmic interpretation of the normalized integer continued-fraction certificate.
+- Concrete `RiisCFRealLattice.normalized_20879 : NormalizedLattice 20879 16 45 72` and `actual_stage20879_gap : ResidualGapBelow ((2:Real)^20879) (dyad (43*149))` use full checked T28/T57 catalogs and the actual-word transfer theorem. Equivalently, for any two nonempty binary words of possibly different lengths, with reciprocal top weights H₁,H₂≤2²⁰⁸⁷⁹, distinct top compositions and no canonical dominance, their actual border-profile mean difference has absolute value at least 2⁻⁶⁴⁰⁷ max(H₁,H₂). Here 43×149=6407. This is a genuine universally quantified real residual gap for one practical scale; the precise canonical relation and mean definitions are in `ResidualGapBelow`.
+
+No all-five practical-scale certificate conjunction, no original finite root windows 0–55, no external Matveev kernel proof, and no full Riis Question 2 formalization is claimed here. Historical failed retries do not constitute proof; exact final PASS logs and source/object hashes distinguish the successful modules. Independent mathematical and source-scope audit PASS is included in `Riis-CF-Real-Lattice-Actual-20879-Independent-Scope-Audit.md`; it independently confirms the precise quantifiers, arithmetic reconstruction, successful source/object hashes and standard-axiom receipt, not a duplicate Lean rebuild. No independent clean-checkout kernel replay or external peer review is claimed.
+
+Reproduction: official Lean 4.19.0 commit 6caaee842e94 and pinned Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b. Run `bash build.sh` from a writable clean checkout to verify manifest, concatenate and verify 2 source archive parts in order, extract exact 166 modules, retrieve pinned Mathlib cache and recompile in dependency order. Local object hashes are author build evidence, not distributed executables.
