@@ -1,5 +1,14 @@
 # Discrete mathematics
 
+## [The √2 − 1 bound for undirected circulants and a uniform disjoint-path theorem](2026-12-23-parity/README.md)
+
+| Question | Verified result | Status |
+| --- | --- | --- |
+| [Diameter-two undirected circulants](2026-12-23-parity/README.md) | Lower limit at least $\sqrt{2}-1$ across all degrees. The same coefficient holds with two internally disjoint two-step paths per pair. | **LEAN-VERIFIED** |
+| [Many paths and jump failures](2026-12-23-parity/robust.md) | For $c<\sqrt{2}-1$ and $D\ge mK(c)$, order above $cD^2/m$, at least $2m$ common neighbors per pair and diameter two after any $m-1$ jump types fail. [Equivalent strict thresholds](2026-12-23-parity/lean/ComparisonStrong.lean). | **LEAN-VERIFIED** |
+
+23 December 2026 · [Two-page brief](2026-12-23-parity/brief.pdf) · [Lean transcript](2026-12-23-parity/verification.txt) · [Search limits and prior work](2026-12-23-parity/notes.md)
+
 **[Sharp 288 order in every finite group for the specified coset-trade pattern](Sun-Global-Exact-Coset-Trade-Minimum-0430/README.md).** This strengthens the structural quotient minima and matches Blake’s 49-coset Lean witness. Independent internal theorem audit, not unrestricted minimum over all Sun counterexamples.
 
 - **[Robust circulants: optimal exponential rate with disjoint paths](Robust-Circulants-Disjoint-Paths-0415/README.md)**. Internal mathematical audit; not yet Lean.

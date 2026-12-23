@@ -8,6 +8,14 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 - [Detailed audited release index](research-review/2026-12-22/README.md) (scope, audit notes and newest releases).
 - [Immutable snapshot behind this guide](https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/README.md) (source state: 23 December 2026).
 
+## [The √2 − 1 bound for undirected circulants and a uniform disjoint-path theorem](Discrete-Mathematics/2026-12-23-parity/README.md)
+
+**LEAN-VERIFIED** · For every real $c<\sqrt{2}-1$, every sufficiently large degree $D$ admits an undirected circulant of diameter exactly two with more than $cD^2$ vertices. Every two vertices can also have **two distinct common neighbors**.
+
+**LEAN-VERIFIED** · [Many paths and jump failures](Discrete-Mathematics/2026-12-23-parity/robust.md). For all positive integers $m$ and $D\ge mK(c)$, the order can exceed $cD^2/m$ with at least $2m$ common neighbors per pair and diameter two after removal of any $m-1$ inverse generator pairs. [Mathlib graph statement](Discrete-Mathematics/2026-12-23-parity/lean/GraphTheorem.lean) · [Threshold equivalence](Discrete-Mathematics/2026-12-23-parity/lean/ComparisonStrong.lean).
+
+23 December 2026 · [Two-page brief](Discrete-Mathematics/2026-12-23-parity/brief.pdf) · [Lean transcript](Discrete-Mathematics/2026-12-23-parity/verification.txt) · [Search limits and prior work](Discrete-Mathematics/2026-12-23-parity/notes.md)
+
 ## [49 disjoint cosets and a circulant bound for every large degree](Discrete-Mathematics/2026-12-23-exact-degrees/README.md)
 
 **LEAN-VERIFIED** · [49 pairwise disjoint left cosets](Discrete-Mathematics/2026-12-23-exact-degrees/cosets/README.md) in a group of order 288 give gcd 48 for every pair of indices. The example extends to $48t+1$ cosets for every positive integer $t$. Ke Xiang previously reported a counterexample. Minimality is open here.
