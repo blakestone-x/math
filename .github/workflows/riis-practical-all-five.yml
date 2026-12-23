@@ -1,0 +1,97 @@
+name: Riis practical gates — clean Lean replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: riis-practical-exact-replay
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      PACKET: Combinatorial-Games/Riis-Lean-Actual-Practical-All-Five-Assembly-1108
+    steps:
+      - name: Checkout dispatched revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install pinned Lean toolchain only
+        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        with:
+          lake-package-directory: Combinatorial-Games/Riis-Lean-Actual-Practical-All-Five-Assembly-1108
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Verify immutable archive locks and replay 517 modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e "$PACKET/.verified"
+          cd "$PACKET"
+          printf '%s  %s\n' '3f50724687df73c1038b1ae54f3c99229c534f0e36a4e77ca9ee3975679fb66b' SHA256SUMS | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.19.0'
+          python3 - <<'PY'
+          import json
+          with open('lake-manifest.json') as f: m=json.load(f)
+          p=[x for x in m['packages'] if x['name']=='mathlib']
+          assert len(p)==1 and p[0]['rev']=='c44e0c8ee63ca166450922a373c7409c5d26b00b'
+          PY
+          bash build.sh "$GITHUB_WORKSPACE" 2>&1 | tee clean-kernel-replay.log
+          (cd .verified/sources; sha256sum -c ../../source-SHA256SUMS)
+          test "$(find .verified/objects -type f -name '*.olean' | wc -l)" = 517
+          python3 - <<'PY'
+          import re,pathlib
+          text=' '.join(pathlib.Path('clean-kernel-replay.log').read_text().split())
+          wanted=['normalized3763','normalized3677','normalized6430','normalized0','actual_gap0','practical_gaps_of_85']
+          for x in wanted:
+              m=re.search(r"'RiisAllPracticalNormalizedAssembly\."+re.escape(x)+r"' depends on axioms: \[([^\]]*)\]",text)
+              assert m and set(v.strip() for v in m.group(1).split(','))=={'propext','Classical.choice','Quot.sound'},x
+          print('All six exact named practical declarations have standard axioms only.')
+          PY
+          {
+            echo '## Clean Lean compile / axiom gate: PASS'
+            echo 'All 517 locked research sources compiled from public checkout.'
+            echo 'All six required final practical declarations have only the three standard axioms.'
+            echo 'This verifies the practical transfer conditional on H85, not full Riis Q2.'
+            echo 'Historical byte-identity artifact packaging is a separate subsequent gate.'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Package exact checked research objects only
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PACKET"
+          mkdir -p .verified/artifact
+          python3 - <<'PY'
+          import hashlib,pathlib,shutil,subprocess
+          p=pathlib.Path('.verified')
+          a=p/'artifact'
+          ref={name:digest for digest,name in (l.split() for l in pathlib.Path('source-object-SHA256SUMS.txt').read_text().splitlines())}
+          got={x.name for x in (p/'objects').glob('*.olean')}
+          assert got=={k for k in ref if k.endswith('.olean')}
+          for name,digest in ref.items():
+              x=p/('objects' if name.endswith('.olean') else 'sources')/name
+              assert hashlib.sha256(x.read_bytes()).hexdigest()==digest, name
+          print('All 517 research sources and 517 newly built object hashes match the published historical lock exactly.')
+          for name in ('source-SHA256SUMS','source-object-SHA256SUMS.txt','build-order.txt','lean-toolchain','lake-manifest.json','clean-kernel-replay.log'):
+              shutil.copyfile(name,a/name)
+          (a/'revision.txt').write_text(subprocess.check_output(['git','rev-parse','HEAD'],text=True))
+          (a/'compiler-version.txt').write_text(subprocess.check_output(['lean','--version'],text=True))
+          PY
+          tar --sort=name --mtime='UTC 1970-01-01' --owner=0 --group=0 --numeric-owner -czf .verified/artifact/research-objects.tar.gz -C .verified/objects .
+          (cd .verified/artifact; sha256sum $(find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort) > SHA256SUMS)
+      - name: Publish immutable checked object artifact only on exact PASS
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: riis-practical-${{ github.sha }}
+          path: Combinatorial-Games/Riis-Lean-Actual-Practical-All-Five-Assembly-1108/.verified/artifact/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+          include-hidden-files: true
