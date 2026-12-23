@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title{Two problems on simply generated forests and modified Galton--Watson roots}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Problems 3.4 and 4.4 from Berzunza Ojeda and Janson's paper on distance profiles of simply generated trees (Combinatorics, Probability and Computing, 2022). The first has a stronger affirmative answer: for every weight sequence of radius zero and every fixed number $m$ of ordered rooted components, a conditioned simply generated forest has exactly $m-1$ singleton trees with probability tending to one. Consequently its law is asymptotically equivalent in total variation to placing one simply generated tree of size $n-m+1$ into one uniformly chosen component and singleton trees elsewhere. The second question has a negative answer: a critical infinite-variance nonroot offspring law, with even a finite $3/2$ moment, and a special root law with all polynomial moments can have a conditioned root degree escaping to infinity along a subsequence. In particular both the expected size-biased root limit and the assertion that one branch contains all but a tight number of vertices fail. The former proof uses a short exact cycle-lemma calculation; the latter develops the residue mechanism of our companion work on fractional moments.
+\end{abstract}
+\noindent\textbf{Review status.} Independent internal AI-assisted mathematical audit: PASS. Not externally peer-reviewed or Lean-certified. Novelty remains provisional.\par\medskip
+\section{The source questions}
+The primary source is G. Berzunza Ojeda and S. Janson, \emph{The distance profile of rooted and unrooted simply generated trees}, Combin. Probab. Comput. (2022), DOI \href{https://doi.org/10.1017/S0963548321000304}{10.1017/S0963548321000304}. In its Section 3.4, Problem 3.4 asks whether Lemma 3.1 remains valid for simply generated forests when the ordinary weight generating series has radius of convergence zero. For a fixed number of trees the conclusion of that lemma is that all but the largest have tight sizes. Section 4, Problem 4.4, asks whether the size-biased root-degree convergence and uniform bound of Lemma 4.2, and consequently Lemma 4.3 concerning the largest root branch, extend without the finite-variance assumption on the critical nonroot law. These two questions are separate. The stable-domain case of the second question is prior work (Kortchemski--Marzouk, as noted by the source).
+
+\section{Problem 3.4: collapse of the small components}
+Fix nonnegative weights $(w_k)_{k\ge0}$ with $w_0>0$, $w_k>0$ for some $k\ge2$, and $\sum_k w_k z^k$ of radius zero. For a forest of $m$ ordered rooted plane trees on $n$ vertices, the weight is the product of $w_d$ over all its outdegrees $d$. Normalize on the forests with positive weight, and consider only admissible total sizes.
+
+\begin{theorem}
+For every fixed $m\ge1$, the simply generated forest with $n$ total vertices has exactly $m-1$ singleton trees with probability tending to one as $n\to\infty$ through admissible sizes. In particular, its distribution has total variation distance tending to zero from the following law: insert an ordinary simply generated tree of size $n-m+1$ in a uniformly selected one of the $m$ positions and singleton trees in all the others.
+\end{theorem}
+\begin{proof}
+Write
+\[
+ A(n,s)=\sum_{\substack{d_i\ge0\\\sum_{i=1}^n d_i=s}}\prod_{i=1}^n w_{d_i}
+\]
+for the allocation partition function, and let $F(n,m)$ be the forest partition function. The cycle lemma on preorder outdegree sequences gives exactly
+\[
+ F(n,m)=\frac{m}{n} A(n,n-m).
+\]
+Indeed a sequence of step sizes $d_i-1$ summing to $-m$ has precisely $m$ cyclic starting positions satisfying the first-passage condition for an ordered forest of $m$ trees, counting positions with multiplicities. The weight is invariant under rotation. Admissibility means $A(n,n-m)>0$. For $m=1$ the result is immediate, so assume $m\ge2$ and $n>m$.
+
+Let $C$ denote the number of singleton components. Exchangeability of the components and removal of one chosen singleton give
+\[
+ \EE C=mw_0\frac{F(n-1,m-1)}{F(n,m)}
+       =(m-1)\frac{n}{n-1}
+         \frac{w_0 A(n-1,n-m)}{A(n,n-m)}.
+\]
+The last quotient is exactly $\PP(Y_1=0)$ in the allocation with $n$ boxes, $n-m$ balls, and weights $w$, denoting the occupation of the first box by $Y_1$. Janson's allocation limit theorem (preprint arXiv:1112.0510, Theorem 10.7; published Theorem 11.7) gives $Y_1\Rightarrow0$ in the zero-radius case, since the density $(n-m)/n$ tends to one and the canonical distribution at radius zero is the point mass at zero. This theorem covers all admissible sequences and imposes no additional regularity on the positive weights. Thus $\EE C\to m-1$. The deterministic bound $C\le m-1$ holds for $n>m$. Consequently
+\[
+ \PP(C<m-1)\le (m-1)-\EE C\to0.
+\]
+On the event $C=m-1$ the remaining component has size $n-m+1$. By symmetry its location is uniform and its conditional tree law has weight exactly proportional to its own outdegree product, because the other components contribute the fixed factor $w_0^{m-1}$. This event is therefore the stated model exactly, and its probability tends to one. In particular the size $n-m+1$ is admissible for all sufficiently large admissible forest sizes. The mixture representation bounds the total variation distance by $\PP(C<m-1)$.
+\end{proof}
+This also resolves the zero-radius extension of Lemma 7.3 mentioned explicitly later in the same source: the smaller of two forest components is a singleton with probability tending to one. No claim about the structure of the unique large component is needed.
+
+\section{Problem 4.4: a critical counterexample with a light special root}
+\begin{theorem}
+There are offspring distributions $p,q$ on the nonnegative integers with $E_pX=1$, $E_pX^{3/2}<\infty$, $E_pX^2=\infty$, $0<E_qX^s<\infty$ for every real $s>0$, such that the conditioned modified Galton--Watson tree (root offspring law $q$, all other vertices offspring law $p$) has root degree $D_{n_j}\to\infty$ in probability along some sequence $n_j\to\infty$. The size-biased root law proportional to $d q_d$ is a proper fixed probability distribution, so the limit in Lemma 4.2 fails. The largest root branch also fails to have size $n-O_P(1)$.
+\end{theorem}
+The ingredient is a critical law for which an exceptionally unlikely offspring value is nevertheless forced by conditioning a sum. For self-containedness we reproduce the lacunary construction used in our companion level-width counterexample.
+\subsection{Construction of the exceptional offspring law}
+Fix $r=1/2$ (the same construction works for every $0<r<1$).
+\[
+ \epsilon=(1-r)/4,\qquad
+ \eta=\frac{\epsilon r}{2(r+1)},\qquad
+ \delta=\epsilon-\eta>0.
+\]
+At stage \(j\), choose a large integer \(m=m_j\) exceeding all earlier \(n_i\) and degrees, and let
+\[
+ n=n_j=\lfloor m^{1+r+\epsilon}\rfloor,\qquad
+ t=t_j=2\lfloor m^\delta/2\rfloor,\qquad
+ a=p_{m_j}=\frac{t+1/2}{n}.
+\]
+Define \(\mu^0=(1-ma)/(1-a)\), which is positive and tends to one because \(ma=O(m^{-r-\eta})\). Define the rescue degree \(z=z_j\) to be a nearest integer to
+\[
+ (t/2+1/2)(m-\mu^0)+\mu^0-1,
+\]
+and put \(b=p_{z_j}=e^{-t}/n\). For large \(m\), \(m<z<n\), \(z\asymp mt\), and \(t\to\infty\). The earlier degrees together with \(0,1,2\) form a fixed finite set at each stage; denote its maximum by \(D_j\).
+ 
+These parameters satisfy, as \(m\to\infty\) with previous stages fixed,
+\begin{align*}
+ ma+zb&\to0,\\
+ m^{r+1}a+z^{r+1}b&\to0,\\
+ m^2a&\to\infty,\\
+ z^{r+1}/n&\to\infty,\\
+ m^2/(nD_j^2t)&\to\infty.
+\end{align*}
+Indeed \(m^{r+1}a\asymp m^{-\eta}\), \(m^2a\asymp m^{1-r-\eta}\), \(z^{r+1}/n\asymp m^{\epsilon r-\eta(r+1)}=m^{\epsilon r/2}\), and the last exponent is \(1-r-\epsilon-\delta>0\). Terms involving \(b=e^{-t}/n\) are exponentially small against polynomial factors.
+ 
+At every stage insist that
+\[
+  ma+zb\le 2^{-j-4},\quad
+  m^{r+1}a+z^{r+1}b\le2^{-j},\quad
+  m^2a\ge j,
+\]
+and additionally \(ma+zb\le2^{-j}\min_{i<j}n_i^{-3}\) when \(j>1\). All are possible by taking \(m_j\) sufficiently large. We impose further stage-wise lower size requirements below, each possible by these same asymptotics. Define \(A=\sum_j(m_jp_{m_j}+z_jp_{z_j})\), \(B=\sum_j(p_{m_j}+p_{z_j})\), and complete the distribution by
+\[
+ p_1=1/2,\qquad p_2=1/4-A/2,\qquad p_0=1/4+A/2-B,
+\]
+with no other atoms. Then \(A\le1/16\), \(B\le A/3\) (all added degrees at least three), so the three base probabilities are positive, sum with the added probabilities to one, and the mean equals one. The imposed power moment bounds give \(\EE\xi^{r+1}<\infty\) and \(\EE\xi^2=\infty\).
+ 
+All later atoms have degree exceeding \(n_j\), and their total mean contribution \(A_{\rm fut}\) satisfies \(A_{\rm fut}\le n_j^{-3}\) by geometric summation of the stage-wise requirements. Their total probability \(B_{\rm fut}\le A_{\rm fut}\). Thus their eventual definition perturbs calculations at stage \(j\) by uniformly negligible amounts. This is the reason for the recursive size choices.
+\subsection{Why conditioning forces a rare degree}
+Let \(X_1,\ldots,X_n\) be iid \(\xi\), \(S_n=\sum_iX_i\). Work at stage \(j\), dropping subscripts. The event \(S_n=n-1\) forbids all later degrees, which exceed \(n\). Call the distribution restricted to the \emph{older} finite degree set (excluding \(m,z\) and all later degrees), normalized to probability, the lower law. Its mean is
+\[
+ \mu=\frac{1-ma-zb-A_{\rm fut}}{1-a-b-B_{\rm fut}}.
+\]
+The lower law is supported on \([0,D_j]\), with all its atom probabilities uniformly bounded below by a positive constant depending only on the earlier stages: their probabilities are fixed for earlier nonbase atoms, and base probabilities have the fixed positive bounds noted above. Also
+\[
+ n|\mu-\mu^0|\le Cn(zb+A_{\rm fut})=o(1).
+ \tag{1}
+\]
+This follows directly by subtracting the displayed fractions; the denominators tend to one and the rescue/future terms are bounded by \(ze^{-t}+n^{-2}\) after multiplication by \(n\).
+
+\paragraph{Without rescue.}
+Suppose exactly \(u\) of the \(X_i\)'s equal \(m\), none equal \(z\) or later degrees. Given their locations, the other \(n-u\) variables are independent with the lower law. Their required sum is \(n-1-um\); its deviation from their mean is
+\[
+ n(1-\mu)-u(m-\mu)-1.
+\]
+For the ideal mean \(\mu^0\), the identity
+\[
+ \frac{n(1-\mu^0)}{m-\mu^0}=na=t+1/2
+\]
+holds algebraically. Thus for every integer \(u\) this deviation has absolute value at least \((m-\mu^0)/2-1-o(1)\ge m/3\) when using the actual mean, by (1). Hoeffding's bounded-variable inequality gives, for any \(u<n\), a conditional probability of matching the target sum at most \(2\exp(-c m^2/(nD_j^2))\) for an absolute \(c>0\). The case \(u=n\) is impossible. Summation over all category patterns (of total probability at most one) gives
+\[
+ \PP(S_n=n-1,\ \text{no rescue atom})\le 2\exp(-c m^2/(nD_j^2)).
+ \tag{2}
+\]
+
+\paragraph{With rescue.}
+Now require exactly \(u=t/2\) atoms of type \(m\), one atom of type \(z\), and otherwise older atoms. The category probability is
+\[
+ \binom{n}{u}(n-u)a^u b(1-a-b-B_{\rm fut})^{n-u-1}.
+\]
+Since \(\binom{n}{u}\ge(n/u)^u\), \((na/u)^u\ge1\), \(n-u\ge n/2\), and \(n(a+b+B_{\rm fut})\le t+2\) for large \(m\), this is at least \((1/2)e^{-3t-4}\) using \(1-x\ge e^{-2x}\) for small \(x\).
+ 
+Given the categories, the \(N=n-u-1\) remaining iid lower-law variables must sum to \(n-1-um-z\). Their target deviation equals
+\[
+ n(1-\mu)-u(m-\mu)-(z-\mu)-1.
+\]
+For \(\mu^0\) this is \((t/2+1/2)(m-\mu^0)+\mu^0-1-z\), of absolute value at most \(1/2\) by the nearest-integer construction. By (1), the actual deviation is at most one in absolute value for large \(m\).
+
+We spell out a uniform polynomial lower bound for this old-sum event. For its finite support with probabilities \((q_d)\), assign counts \(c_d=\lfloor Nq_d\rfloor\) for each \(d\ge2\). Choose the count at \(1\) to make the desired integer sum exactly, and the count at \(0\) to make total count \(N\). Because the target differs from \(N\mu\) by at most one, each chosen count differs from \(Nq_d\) by a bounded amount depending only on the finite old support. The presence of both 0 and 1 with probabilities bounded below guarantees nonnegative counts for all large \(N\). Stirling's bounds on the multinomial mass show this exact count vector has probability at least \(c_j N^{-K_j}\) for some positive constants \(c_j,K_j\) depending only on the fixed support and its uniform probability lower bound: the multinomial entropy loss \(N D((c_d/N)_d\Vert(q_d)_d)\) is \(O_j(N^{-1})\) by the bounded count errors and positive probability lower bounds, while the remaining factorial factors contribute only a fixed power of \(N\). This estimate holds uniformly over the allowed later perturbations of the base probabilities.
+ 
+It follows that
+\[
+ \PP(S_n=n-1)\ge (1/2)e^{-3t-4}\,c_j n^{-K_j}.
+ \tag{3}
+\]
+All constants here depend at most on earlier stages. Hence we may, and do, require \(m_j\) so large that the right-hand side exceeds \(e^{-5t_j}\), and \(c m_j^2/(n_jD_j^2)\ge 10t_j\). These are possible because \(t_j\) grows polynomially with \(m_j\), while \(m_j^2/(n_jD_j^2 t_j)\to\infty\). Combining (2)--(3) proves
+\[
+ \PP(\text{at least one rescue atom}\mid S_{n_j}=n_j-1)\longrightarrow1.
+ \tag{4}
+\]
+Every \(n\ge1\) is admissible since \(p_0,p_1>0\) (a unary chain ending in a leaf has positive probability).
+
+\subsection{Changing the root law}
+The proof above constructs sequences $n_j,z_j,t_j$ and a critical law $p$ such that
+\[
+ p_{z_j}=\frac{e^{-t_j}}{n_j}, \quad
+ \PP(N_{z_j}\ge1\mid S_{n_j}=n_j-1)\to1,
+ \quad t_j\asymp m_j^\delta,\quad z_j\asymp m_j t_j,
+\]
+where $N_d$ counts occurrences of value $d$ among the iid summands. We may impose $t_j\ge j^2+10$ and $m_j\ge2^j$ in the recursive size choices. Define a special root law by
+\[
+ q_{z_j}=\frac{e^{-t_j/2}}{z_j},\qquad
+ q_1=1-\sum_j q_{z_j},
+\]
+and $q_d=0$ elsewhere. This is a probability law with $q_1>0$. It has all positive polynomial moments because $z_j=O(m_j^{1+\delta})$, $t_j\asymp m_j^\delta$, and $m_j\ge2^j$. Its support is contained in the support of $p$. Both ordinary and modified trees can have any positive total size $n\ge2$, using a unary chain terminating in a leaf.
+
+Let $P_n$ be the ordinary conditioned tree law and $Q_n$ the modified conditioned law. The root likelihood ratio $q_d/p_d$ is finite on the support of $P_n$; on zero-probability degrees set the ratio to zero. Since only the root distribution changes, for any event $E$ on size-$n$ trees,
+\[
+ Q_n(E)=\frac{E_{P_n}[{\bf1}_E\,q_D/p_D]}
+                    {E_{P_n}[q_D/p_D]}.
+\]
+Here $D$ is the ordinary root degree. The forest identity gives, for $d\ge1$,
+\[
+ P_n(D=d)=
+ \frac{n}{n-1}d\,p_d\frac{\PP(S_{n-1}=n-1-d)}{\PP(S_n=n-1)}
+ =\frac{d}{n-1}\EE[N_d\mid S_n=n-1].
+\]
+Consequently along $n=n_j$ the denominator of the modified likelihood ratio satisfies
+\[
+ E_{P_n}[q_D/p_D]\ge
+ \frac{q_{z_j}}{p_{z_j}}P_n(D=z_j)
+ \ge (1-o(1))\frac{n_j}{n_j-1}e^{t_j/2}\to\infty.
+\]
+For every fixed $K$, the numerator of $Q_n(D\le K)$ is at most $\max_{d\le K,\ p_d>0} q_d/p_d$, a fixed finite number. Hence $Q_{n_j}(D\le K)\to0$ for every $K$. This proves escape to infinity and contradicts the proposed fixed size-biased limit. If the root has degree $d$, its largest branch omits the root and at least $d-1$ vertices in the other branches, so the largest branch has size at most $n-d$. Thus $n$ minus the largest branch diverges in probability along the same subsequence, refuting the extension of Lemma 4.3 as well. The uniform bound in Lemma 4.2 would imply tightness and also fails.
+
+\section{Prior art and scope}
+The classical cycle lemma, weighted allocation convergence (Janson 2012), and Dwass forest formula are essential prior inputs. The first argument resolves the zero-radius fixed-component question as stated and gives an exact conditional distribution plus total variation limit; it does not claim the same conclusion for an arbitrary growing number of components. The second refutes the unrestricted modified-root extension; it does not contradict the stable-domain theorem credited by the source or the ordinary critical local limit. The lacunary construction is reproduced from our companion fractional-moment counterexample, not claimed as independently new a second time. Targeted searches on December 23, 2026 found the original Problems 3.4 and 4.4 and no matching prior resolutions; priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{BOJ} G. Berzunza Ojeda and S. Janson, The distance profile of rooted and unrooted simply generated trees, Combin. Probab. Comput. (2022), DOI 10.1017/S0963548321000304.
+\bibitem{J12} S. Janson, Simply generated trees, conditioned Galton--Watson trees, random allocations and condensation, Probab. Surv. 9 (2012), 103--252, \url{https://arxiv.org/abs/1112.0510}.
+\end{thebibliography}
+\end{document}
+

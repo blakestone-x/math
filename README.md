@@ -46,6 +46,10 @@ Original conjectures, exact scope, all proof PDFs, independent internal audits, 
 
 ## New major named results
 
+- **[Weighted matroid intersection with a high-girth factor](Matroid-Theory/Weighted-Matroid-Intersection-One-High-Girth-0441/README.md)**: Conjectured weighted gap ≤k−1 for one near-uniform/high-girth factor in the stated rank-deficiency range; sharper paving constants and fixed k deterministic LP-relative algorithms. General conjecture open.
+- **[AHL critical Cauchy height inverse convex characterization](Probability/AHL-Critical-Cauchy-Height-Inverse-Convex-Characterization-0441/README.md)**: Full iff attainability criterion in local Cauchy class, strengthening earlier Q4 counterexample; no arbitrary-law scope claim.
+- **[Berzunza Ojeda–Janson forest and modified root questions](Probability/Berzunza-Ojeda-Janson-Forest-Modified-Root-0420/README.md)**: Full affirmative Problem 3.4 fixed forest singleton result and negative Problem 4.4 modified root escape, at source-defined scopes.
+
 - **[Critical trees height and width scales](Probability/Critical-Trees-Height-Width-Open-Questions-0418/README.md)**: Addario-Berry–Donderwinkel–Kortchemski 2025 §6 Q1 affirmative and Q4 negative, Q2 positive-scale class partial, Q3 prior credited.
 - **[Critical Cauchy tree exponential dendron scaling](Probability/Kortchemski-Critical-Cauchy-Exponential-Dendron-0419/README.md)**: Explicit 2023 local Cauchy dendron scaling question; empirical profile and pair-distance limit, scope excludes general GH or unbounded moments.
 - **[Riis Lean: higher-count catalog geometry and all-length conditional ranking](Combinatorial-Games/Riis-Lean-Higher-Count-Catalog-Geometry-0433/README.md)**: Actual low-count reduction, parent geometry and listed residual score/rank equivalence all lengths; not exhaustive catalog or full Q2.

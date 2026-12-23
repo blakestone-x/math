@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\cl}{\operatorname{cl}}
+\title{The weighted matroid-intersection gap with one high-girth matroid}
+\author{Blake Stone research program\\Internal review draft}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The weighted polyhedral Ryser-type conjecture of Aharoni, Berger, Guo and Kotlar predicts integrality gap at most $k-1$ for the intersection LP of $k$ global matroids. Cong and Zhao recently proved $k-1+1/k$ in general. We establish the conjectured bound where just one matroid, of rank $r$, has every subset of size at most $r-s$ independent, for integer $1\le s\le\lfloor k/2\rfloor-1$; the other matroids are arbitrary. In particular one paving matroid suffices, with a strictly stronger bound and asymptotic upper bound $k-3/2+O(1/k)$. For general fixed $s$ the gap is at most $k-1-1/(s+1)+O_s(1/k)$. For four matroids with one paving factor we obtain the explicit bound $27/10$. The conjectured bound also holds when one matroid is simple of rank at most $k$, and in an additional rank--girth range. The proof refines Cong--Zhao's closure aggregation using the absence of short circuits, combined with truncation. These bounds also give deterministic LP-relative algorithms in polynomial oracle time for each fixed parameter choice. This is a restricted-class result, not a solution for arbitrary $k$ matroids.
+\end{abstract}
+\section{Statements}
+For matroids $M_1,\ldots,M_k$ on a finite common ground set $E$ with rank functions $r_i$, put
+\[
+P=\bigcap_{i=1}^kP(M_i),\qquad
+Q=\operatorname{conv}\{\mathbf1_I:I\text{ independent in every }M_i\}.
+\]
+Here $P(M_i)=\{x\ge0:x(A)\le r_i(A)\ \forall A\subseteq E\}$, with $x(A)=\sum_{e\in A}x_e$. The weighted natural LP gap is the least $\alpha$ with $P\subseteq\alpha Q$, equivalently the worst fractional-to-integral objective ratio for nonnegative weights with positive optimum. Conjectures 2.2 and 10.11 of \cite{abgk} ask for $\alpha\le k-1$; the cases $k=2,3$ are known. Cong and Zhao, Theorem 1.1 \cite{cz}, establish
+\[
+a_k=k-1+1/k,\qquad k\ge2,
+\]
+for arbitrary matroids. Their Section 1 explicitly leaves the stronger $k-1$ gap for global matroid intersections open. We refine their extreme-point and closure framework; targeted searches of the exact weighted conjecture and the paving case on December 23, 2026 found no matching statement, without establishing priority.
+
+Call a matroid of rank $r$ \emph{$s$-near-uniform} here if every subset of size at most $r-s$ is independent (vacuously when $r-s<0$). This is only an abbreviation for the stated property. The case $s=1$ includes all paving matroids. The property is minor-closed: deletion cannot create a dependent set or increase rank; contraction of a nonloop reduces rank by one and any set of size at most $r-1-s$ in the contraction is independent since adjoining the contracted element gives an independent set of size at most $r-s$. Contracting a loop is deletion.
+
+\begin{theorem}\label{thm:general}
+Let $k\ge4$ and $s\ge1$ be integers. Suppose at least one of $k$ intersected matroids is $s$-near-uniform. Define
+\[
+D_{k,s}(r)=
+\begin{cases}
+a_{k-1}r/(r-s),&r>s,\\
++\infty,&r\le s,
+\end{cases}
+\quad
+F_{k,s}(r)=
+\begin{cases}
+(k-2+2/k+A)r/(r+A),&r\ge s+2,\\
++\infty,&r\le s+1,
+\end{cases}
+\]
+where $A=(r-s)/(r-s-1)$ in the finite case. Then the uniform weighted gap is at most
+\[
+U_{k,s}=\sup_{r\in\mathbb Z_{\ge1}}\min\{r,a_k,D_{k,s}(r),F_{k,s}(r)\}.
+\]
+In particular:
+\begin{enumerate}
+\item For $1\le s\le\lfloor k/2\rfloor-1$, the gap is at most $k-1$.
+\item For each fixed $s\ge1$, the gap is at most $k-1-1/(s+1)+O_s(k^{-1})$ as $k\to\infty$.
+\item For $s=1$, every $k\ge4$ has gap at most
+\[
+k-1-\frac{k-3}{k(k-1)},\qquad
+\text{and asymptotically at most } k-\frac32+O(k^{-1}).
+\]
+\item At $k=4,s=1$, the gap is at most $27/10$, using the known exact three-matroid gap.
+\end{enumerate}
+\end{theorem}
+\begin{theorem}\label{thm:simple}
+For $k\ge4$, if one matroid is simple of rank at most $k$, the weighted gap is at most $k-1$.
+\end{theorem}
+\begin{theorem}\label{thm:rankgirth}
+For $k\ge4$, suppose the distinguished matroid has rank $r$ and is $s$-near-uniform with $1\le s\le k-2$. If $r\le k-1$, or if
+\[
+r\ge k,\qquad r\bigl(k+2(r-s)-2\bigr)\le k(k-1)(r-s),
+\]
+then the weighted gap is at most $k-1$.
+\end{theorem}
+The displayed supremum is intentional: contraction in a minimal-obstruction proof may lower the distinguished rank. We do not claim that each $F$ expression separately bounds arbitrary instances of exactly that rank without the strict-witness reduction.
+
+\section{Weighted covers and strict witnesses}
+We recall the required Cong--Zhao framework (Sections 3.1--3.3 of \cite{cz}) and provide the details. Let $\mathcal F$ be the common independent sets. For $x\ge0$, the gauge of $Q$ equals
+\[
+\tau_Q(x)=\min\left\{\sum_{I\in\mathcal F}z_I:z_I\ge0,\
+ \sum_{I\ni e}z_I\ge x_e\ (e\in E)\right\}
+=\max\{q\cdot x:q\ge0,\ q(I)\le1\ (I\in\mathcal F)\}.
+\]
+The first equality follows from downward closedness of $Q$: normalize a fractional cover by its mass to obtain a convex combination dominating the scaled vector, and conversely use a convex combination for any feasible gauge. The second is LP duality. Thus $P\subseteq\alpha Q$ is equivalent to $\tau_Q(x)\le\alpha$ on $P$.
+
+Suppose a minor-closed class has a counterexample to a bound $\alpha\ge1$. Choose one with minimum ground set size, deleting any element that is a loop in at least one matroid (zero coordinate throughout $P$). Among feasible $x,q$ maximize $q\cdot x=\tau>\alpha$ and choose $x$ extreme in $P$ for the maximizing $q$. The optimum exists by compactness since each singleton is common independent after loop deletion, implying $q_e\le1$ and $x_e\le1$.
+
+\begin{lemma}[Strict coordinates, after Cong--Zhao]
+The chosen witness has $q_e>0$ and $0<x_e<1$ for every element.
+\end{lemma}
+\begin{proof}
+If $q_e=0$ or $x_e=0$, restrict to the deletion of $e$; feasibility and objective persist, contradicting minimality. If $x_e=1$, contract $e$ in all matroids. The remaining $x'$ is feasible because for every remaining $A$,
+\[
+x'(A)+1=x(A\cup\{e\})\le r_i(A\cup\{e\})=r_{M_i/e}(A)+1.
+\]
+Put $\beta=\max q'(J)$ over common independent sets of the contracted instance. Adjoining $e$ to any such $J$ gives a common independent set, so $q_e+\beta\le1$. Remaining elements exist (otherwise $\tau=q_e\le1$) and their strictly positive feasible coordinates imply they are all nonloops in every contracted matroid, so $\beta>0$. But
+\[
+q'\cdot x'=\tau-q_e>\alpha-q_e\ge\alpha(1-q_e)\ge\alpha\beta.
+\]
+Thus $q'/\beta$ gives a smaller counterexample, impossible. This contraction step also works without minor-closedness if the contracted instance independently has gap at most $\alpha$.
+\end{proof}
+
+\begin{lemma}[Density, after Cong--Zhao]\label{lem:density}
+For the strict extreme witness, set $X=x(E)>0$, $S=\sum_e x_e^2$. Then $|E|\le kX$ and $S\ge X/k$.
+\end{lemma}
+\begin{proof}
+For each matroid, its tight sets $\{A:x(A)=r_i(A)\}$ are closed under union and intersection by submodularity and feasibility. Take a maximal chain $\varnothing=S_0\subsetneq S_1\subsetneq\cdots\subsetneq S_d$ to the top of this lattice. Every tight set $A$ is a union of chain differences: if it meets $S_j\setminus S_{j-1}$, the tight set $(A\cup S_{j-1})\cap S_j$ strictly contains $S_{j-1}$ and by maximality equals $S_j$. Hence the tight-set vectors span dimension $d$. Each nonempty difference has positive integer mass $x(S_j)-x(S_{j-1})=r_i(S_j)-r_i(S_{j-1})$ by strict positivity. Therefore $d\le x(S_d)\le X$. The tight rank normals from all matroids span $\mathbb R^E$ at a strictly positive extreme point (otherwise a small perturbation along a common null direction with both signs is feasible). This gives $|E|\le kX$. Cauchy--Schwarz gives $S\ge X^2/|E|\ge X/k$.
+\end{proof}
+Take a minimizing cover $z$ for the chosen $x$. Since $q$ is dual optimal by its global choice, complementary slackness and $q_e>0$ yield
+\begin{equation}\label{eq:cover}
+\sum_{I\ni e}z_I=x_e,\quad\sum_Iz_I=\tau,\quad
+ z_I>0\Longrightarrow q(I)=1.
+\end{equation}
+Every supported set is nonempty and inclusionwise maximal common independent, since adjoining any element outside its $k$ matroid closures would increase its $q$-value beyond one. Therefore the closures cover $E$ and count each element of $I$ at least $k$ times. Rank feasibility gives
+\begin{equation}\label{eq:basic}
+X+(k-1)x(I)\le\sum_{i=1}^kx(\cl_{M_i}I)\le k|I|.
+\end{equation}
+
+\section{Refined closure inequality}
+Suppose the distinguished matroid has all subsets of size at most $h$ independent, where $h\ge2$. For $|I|<h$ its closure equals $I$: adjoining any outside element still gives an independent set of size at most $h$. Thus the last upper bound in \eqref{eq:basic} improves to $(k-1)|I|+x(I)$ for these small sets. The remaining supported sets with $|I|\ge h$ are called large.
+
+Aggregate \eqref{eq:basic} with this slack, using \eqref{eq:cover}:
+\[
+\tau X+(k-1)S\le kX-\sum_{\text{small }I}z_I(|I|-x(I)).
+\]
+By exact marginals, the total of the deficits over all supported sets is $X-S$. Define $L=\sum_{\text{large }I}z_I(|I|-x(I))$. Rearranging gives
+\[
+\tau X+(k-2)S\le(k-1)X+L .
+\]
+All supported sets are nonempty, so $\sum_Iz_I(|I|-1)=X-\tau\ge0$. For a large set $|I|\le A(|I|-1)$, $A=h/(h-1)$. Hence
+\[
+L\le \sum_{\text{large }I}z_I|I|\le A(X-\tau).
+\]
+Combining with Lemma \ref{lem:density} yields the refined estimate
+\begin{equation}\label{eq:refined}
+\tau(X+A)\le(k-1+A)X-(k-2)S
+\le (k-2+2/k+A)X .
+\end{equation}
+If the distinguished rank is $r$, then $X\le r$. Since $X/(X+A)$ is increasing, choosing $h=r-s\ge2$ proves $\tau\le F_{k,s}(r)$ in the strict-witness setting.
+
+\section{Truncation and uniform bound}
+The elementary rank bound $\operatorname{gap}\le r$ for any distinguished rank $r$ follows because every feasible point has total mass at most $r$, and all remaining singleton sets after loop deletion are feasible. If the distinguished matroid is $s$-near-uniform and $r>s$, drop it and truncate each other matroid at rank $r-s$ (leave it unchanged if its rank is already smaller). Its truncated independent-set polytope is the original intersected with $x(E)\le r-s$, as the truncated rank function is $\min\{r_i(A),r-s\}$ and nonnegativity gives that description. Consequently $(r-s)x/r$ for each $x\in P$ is feasible in the truncated $(k-1)$-matroid LP. Apply Cong--Zhao's $a_{k-1}$ bound: the resulting common independent sets all have size at most $r-s$, and hence are also independent in the deleted distinguished matroid. This gives the unconditional bound $D_{k,s}(r)$.
+
+The supremum $U_{k,s}$ is finite and at least one (take $r=1$). Suppose there were a counterexample at this value in the minor-closed class. Its strict extreme witness at rank $r$ has $\tau>U_{k,s}$. But simultaneously $\tau\le r$, $\tau\le a_k$ by \cite{cz}, $\tau\le D_{k,s}(r)$ by truncation if applicable, and $\tau\le F_{k,s}(r)$ by \eqref{eq:refined} if applicable. Their minimum is at most $U_{k,s}$, contradiction. This proves the uniform bound.
+
+\section{Exact consequences}
+\subsection{Full conjectured bound when $s\le\lfloor k/2\rfloor-1$}
+Ranks $r\le k-1$ follow from the elementary bound. Let $B=(k-1)^2/(k-2)=k+1/(k-2)$. For $r\ge sB$, the truncation bound is at most $k-1$ by algebra, since $(k-1)-a_{k-1}=(k-2)/(k-1)$. It remains to consider $k\le r\le sB$. Here $s\le k-2$, so $h=r-s\ge2$ and $F_{k,s}$ is finite. After multiplying by positive denominators, $F_{k,s}(r)\le k-1$ is exactly
+\[
+\phi(h)=(h+s)(k+2h-2)-k(k-1)h\le0.
+\]
+This is convex as a function of $h$, so it suffices to consider the endpoints $h=k-s$ and $h=s(B-1)$ when this interval is nonempty. At the first,
+\[
+\phi(k-s)=k[-k^2+4k-2+s(k-3)]\le k(4-k)\le0
+\]
+by $s\le k-2$. At the second endpoint, substitute $h=s(B-1)$ and divide by the positive factor $s$; rearranging gives the sufficient and necessary condition there
+\[
+s\le\frac{k(k-1)(B-1)-B(k-2)}{2B(B-1)}
+=\frac{k}{2}-1+\frac{k-2}{2(k-1)(k^2-3k+3)}.
+\]
+The stated range satisfies this. Convexity completes the argument.
+
+\subsection{Fixed-$s$ asymptotic improvement}
+For $k\ge s+3$ let $R=(s+1)k$ and $A_0=1+1/(k-s-2)$. If $r\le k-2$ use rank. For $k-1\le r\le R$ we have $A\le A_0$, and
+\[
+F_{k,s}(r)\le\frac{(k-2+2/k+A_0)R}{R+A_0},
+\]
+because this function is increasing in $r$ for fixed $A>0$, and increasing in $A$ when $r>k-2+2/k$, true throughout this range. For $r\ge R+1$, the decreasing truncation bound gives $D_{k,s}(r)\le a_{k-1}(R+1)/(R+1-s)$. Thus
+\[
+U_{k,s}\le\max\left\{k-2,\frac{(k-2+2/k+A_0)R}{R+A_0},
+a_{k-1}\frac{R+1}{R+1-s}\right\}.
+\]
+For fixed $s$, $A_0=1+O_s(k^{-1})$, $a_{k-1}=k-2+O(k^{-1})$. Expanding both rational expressions with $R=(s+1)k$ gives $k-1-1/(s+1)+O_s(k^{-1})$ as an upper bound.
+
+\subsection{Paving: uniform strict improvement}
+For $s=1$, put $b=k-1+2/k$. For $r\ge3$,
+\[
+F_{k,1}(r)=\frac{br^2+(1-2b)r}{r^2-r-1}
+=b-\frac{(b-1)r-b}{r^2-r-1}.
+\]
+This is increasing in $r\ge3$: the derivative of the subtracted fraction has numerator $-(b-1)r^2+2br-(2b-1)$, decreasing for $r\ge3$ and at three equal to $10-5b<0$ when $k\ge4$. For $r\le k-2$ use rank. For $k-1\le r\le k$, use $F_{k,1}(r)\le F_{k,1}(k)$; for $r\ge k+1$ use $D_{k,1}(r)\le D_{k,1}(k+1)$. Direct calculation gives
+\[
+D_{k,1}(k+1)=k-1-\frac{k-3}{k(k-1)},\qquad
+D_{k,1}(k+1)-F_{k,1}(k)
+=\frac{k^4-7k^3+14k^2-7k-3}{k(k-1)(k^2-k-1)}>0.
+\]
+At $k=4+t$, the numerator is $t^4+9t^3+26t^2+25t+1$, positive for $t\ge0$. The rank term $k-2$ is smaller, proving the strict bound. Splitting analogously at $2k$ gives the explicit asymptotic estimate
+\[
+F_{k,1}(2k)=k-\frac32+\frac{24k-19}{2(4k^2-2k-1)},\qquad
+D_{k,1}(2k+1)=k-\frac32+\frac{3}{2k(k-1)}.
+\]
+Together with the trivial low-rank bound these imply $k-3/2+O(k^{-1})$.
+
+\paragraph{Four matroids.}
+When $k=4$ we may use the exact three-matroid weighted gap $2$ of Linhares, Olver, Swamy and Zenklusen \cite{losz}, Theorem 1, in place of $a_3=7/3$ in the truncation step. For $s=1$, ranks at most two give gap at most two. Rank three in a strict witness gives $F_{4,1}(3)=27/10$. Ranks at least four have truncation bound $2r/(r-1)\le8/3<27/10$. The same minor-closed strict-witness argument at $27/10$ proves the sharpened bound.
+
+\section{Further rank--girth range}
+For Theorem \ref{thm:rankgirth}, the case $r\le k-1$ is the elementary rank bound. Otherwise choose a minimal counterexample within the minor-closed class of $s$-near-uniform matroids of distinguished rank at most the given $r$. Its strict witness has rank $r'$ in $[k,r]$ (smaller ranks are already excluded). Put $h=r'-s\ge2$. As in the preceding proof, $F_{k,s}(r')\le k-1$ exactly when $\phi(h)\le0$ for the convex quadratic there. At $h=k-s$ its value is nonpositive because $s\le k-2$. At $h=r-s$ its value is nonpositive by the displayed hypothesis of this theorem. Convexity gives nonpositivity throughout, contradicting the bad witness. This proves the stated rank-dependent class bound without assuming minor contractions preserve the original rank.
+
+\section{Simple matroid of rank at most $k$}
+For Theorem \ref{thm:simple}, choose a smallest counterexample at $\alpha=k-1$ with a distinguished simple matroid of rank $r\le k$. Deletion preserves simplicity. If $x_e=1$, contraction may create parallels, but the distinguished rank decreases to at most $k-1$, and the elementary rank bound is sufficient irrespective of simplicity. The strict-witness proof therefore still applies. A simple matroid has every subset of size at most two independent (if its ground set is smaller the rank bound suffices). Apply \eqref{eq:refined} with $h=2$ and $A=2$:
+\[
+\tau\le\frac{(k+2/k)r}{r+2}
+\le\frac{k^2+2}{k+2}\le k-1,
+\]
+where the final inequality is equivalent to $k\ge4$. This contradiction proves the theorem.
+
+\section{Algorithmic consequences for fixed parameters}
+For the range $1\le s\le\lfloor k/2\rfloor-1$, the bound $k-1$ is algorithmically attainable relative to the input LP, in deterministic polynomial oracle time when $k,s$ are fixed and input weights are rational. Compute the distinguished rank $r$. If $r<sB$ from the proof, enumerate all subsets of size at most $r$ and test independence in all $k$ matroids, selecting a maximum-weight common independent set. The rank bound $r<sB=O(k^2)$ for this parameter range makes this enumeration polynomial in $|E|$ for fixed $k$; the theorem provides its LP guarantee. If $r\ge sB$, instead truncate the other $k-1$ matroids as above, run Cong--Zhao's deterministic LP-relative algorithm (Corollary 1.2 of \cite{cz}) on them, and keep the resulting common independent set. Its cardinality is at most $r-s$, so it is independent in the distinguished matroid and its LP-relative factor is at most $D_{k,s}(r)\le k-1$.
+
+For the explicit paving constant $k-1-(k-3)/(k(k-1))$, enumerate when $r\le k$ and truncate otherwise, as in the proof. For the sharper $k=4$ paving constant $27/10$, enumerate when $r\le3$ and apply the deterministic three-matroid LP algorithm of \cite{losz} to the truncated others when $r\ge4$. For the fixed-$s$ asymptotic estimate, enumerate when $r\le(s+1)k$ and truncate otherwise; the previously established uniform numerical bound is the resulting worst factor. The low-rank simple-matroid theorem likewise admits an exact enumeration in $|E|^{O(k)}$ oracle time. These are polynomial-time guarantees for fixed parameters, not a uniform polynomial dependence on $k$.
+
+\section{Scope}
+Only one matroid needs the stated structural property; all others are arbitrary. The paper does not settle the unrestricted Conjecture 10.11, claim that the restricted-class constants are sharp, or claim an improved algorithm whose polynomial exponent is independent of $k$. The strict witness, tight-chain density and complementary-slackness framework are due to Cong and Zhao; our refinement exploits the explicit closure deficit for small common independent sets and combines it with truncation and the indicated arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{abgk} R.~Aharoni, E.~Berger, H.~Guo, D.~Kotlar, \emph{Coloring, list coloring, and fractional coloring in intersections of matroids}, Conjectures 2.2 and 10.11, \url{https://arxiv.org/abs/2407.08789}.
+\bibitem{cz} Y.~Cong, Y.~Zhao, \emph{Integrality-Gap Bounds for Weighted Matchoids and Matroid Intersection}, Theorem 1.1 and Sections 3.1--3.3, \url{https://arxiv.org/abs/2609.21477v1}, September 18, 2026.
+\bibitem{losz} A.~Linhares, N.~Olver, C.~Swamy, R.~Zenklusen, \emph{Approximate Multi-Matroid Intersection via Iterative Refinement}, Mathematical Programming 183 (2020), 397--418, Theorem 1, \url{https://arxiv.org/abs/1811.09027}.
+\end{thebibliography}
+\end{document}

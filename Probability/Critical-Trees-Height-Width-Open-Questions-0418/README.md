@@ -13,3 +13,5 @@ The source is [Addario-Berry, Donderwinkel and Kortchemski (2025), Section 6](ht
 
 Reproduce the typeset manuscript with pdflatex Critical-Tree-Height-Width.tex. No computational certificate is needed; the proof is analytical.
 
+
+**Stronger companion:** [Full inverse convex characterization for local Cauchy height scales](../AHL-Critical-Cauchy-Height-Inverse-Convex-Characterization-0441/README.md). This extends the earlier Q4 counterexample to an exact iff characterization in the specified class.
