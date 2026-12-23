@@ -2,7 +2,7 @@
 
 This supplementary script is designed to enumerate all groups of order divisible by six strictly below 288, using GAP's public SmallGroups library, and attempt to exclude the precise partition used in the order-288 Stone witness: a collection of size-six left cosets, exactly one size-three coset, exactly one size-two coset and exactly one singleton.
 
-**Local replay status: NOT RUN.** GAP and its SmallGrp package were not installed in this research environment. This is independently authored code, not a copy of any third-party computation. No group-count or category-count claims are made from it until a complete actual replay. The already independently audited structural global theorem in the companion manuscript proves the exact minimum without relying on this screen.
+**Official GitHub Actions replay: PASS (23 December 2026).** GAP 4.15.1 and SmallGroups were installed in the hosted runner. All 3,104 enumerated groups were assigned one exact exclusion category: 2,761 Sylow obstructions, 299 tower obstructions, 42 exact linear obstructions, and 2 applications of the previously audited S4 quotient theorem. Zero groups remained unresolved. [Permanent replay receipt](CI-RECEIPT-51250833416.md) · [Timestamped program output](sun-gap-screen-ci-51250833416.log) · [GitHub Actions run](https://github.com/blakestone-x/math/actions/runs/51250833416). The independently authored screen uses the companion analytical theorems in several categories; it is not a theorem-independent brute-force proof. The global structural theorem does not depend on this optional replay.
 
 ## Run
 
