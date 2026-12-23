@@ -1,5 +1,11 @@
 # Discrete mathematics
 
+## [Parity restrictions for ordinary diameter-two circulants](2026-12-23-four-classes/README.md)
+
+**LEAN-VERIFIED** · An undirected circulant of diameter at most two, even order $M$ and degree $D$ satisfies $9M\le(2D+3)^2$ if, after adjoining zero and writing the jumps as $2A$ and $2B+1$, one of $A,B$ lies in a coset of a proper subgroup. The bound also holds when each odd target has a unique mixed representation and $M/2>1$ has at most two distinct prime factors. A [second obstruction](2026-12-23-four-classes/four.md) rules out exact use of all distinct pairs in a four-class construction for $t\ge4$. The ordinary lower coefficient remains $\sqrt2-1$.
+
+23 December 2026 · [Graph theorem](2026-12-23-four-classes/lean/Walk.lean) · [Stability inequality](2026-12-23-four-classes/proof.md) · [Search notes](2026-12-23-four-classes/notes.md) · [Kernel replay](2026-12-23-four-classes/kernel.txt)
+
 ## [Repeated columns in ordinary diameter-two circulants](2026-12-23-repeated-columns/README.md)
 
 **LEAN-VERIFIED** · For the proposed $4/9$ pattern with one even label per nonzero column and odd labels confined to zero, every diameter-two cyclic lift has $M<0.399565D^2$ when $p\ge100000$ and $L\ge10^{14}$. This allows repeated jumps and unequal jump counts per label. The unrestricted lower coefficient remains $\sqrt2-1$.
