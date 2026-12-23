@@ -10,6 +10,18 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Off-critical branching walks: exact maximal multiplicity](Probability/Fellin-Klotzer-Sava-Huss-Off-Critical-Maximal-Multiplicity-Infinite-Renyi-1450/README.md)
+
+Infinite-order Rényi asymptotics in both strict off-critical regimes for arbitrary positive free generator probabilities and bounded offspring. Prior classical branching and occupancy results credited. Internally audited; priority provisional.
+
+## [Nonuniform critical branching walks: exact maximal multiplicity](Probability/Fellin-Klotzer-Sava-Huss-Nonuniform-Critical-Maximal-Multiplicity-Infinite-Renyi-1455/README.md)
+
+The remaining nonuniform critical regime in the stated positive free generator model: exact variational quadratic coefficient and independent occupancy comparison, completing infinite-order asymptotics across all phases of this model. Internally audited; priority provisional.
+
+## [Attacking-cop ratios are dense in [1,2]](Graph-Theory/Brendle-Lacaze-Masmonteil-Ueckerdt-Question7-3-Dense-Attacking-Cop-Ratios-1450/README.md)
+
+Answers Brendle–Lacaze-Masmonteil–Ueckerdt Question 7.3 via guarded vertex amalgamation. Proves density, not exact realization of every rational ratio or the other questions. Internally audited; priority provisional.
+
 ## [Free-generator branching walks: second-order Rényi entropy](Probability/Fellin-Klotzer-Sava-Huss-Free-Group-Second-Order-Renyi-Entropy-1444/README.md)
 
 All three integer-order phases for arbitrary positive step probabilities with bounded offspring, and all finite real orders at uniform criticality. Quantifies the logarithmic genealogy correction and random constant, contrasting independent walkers. Not arbitrary groups. Internally audited; priority provisional.

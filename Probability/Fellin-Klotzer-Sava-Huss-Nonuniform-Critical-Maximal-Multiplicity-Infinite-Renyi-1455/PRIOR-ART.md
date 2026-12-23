@@ -1,0 +1,5 @@
+# Prior-art scope
+
+Original Fellin–Klötzer–Sava-Huss arXiv:2612.37150v1 Section 6 p47 explicitly asks second-order comparisons; first-order theorems credited. Related square-root local-time Gaussian field Biskup–Louidor arXiv:2111.09513 AOP 2024 Eq1.13 and more refined maximum law concern a different walk, explicitly credited. The present variational critical suffix and rare-block theorem concerns bounded-offspring positive free words.
+
+Fresh exact targeted conventional queries maximum occupancy+nonuniform critical+word, maximum multiplicity+critical word probabilities, free group critical nonuniform found unrelated results. Prior direct full WRS corpus 12,382 versions source/author absent, critical occupancy and free semigroup multiplicity intersections no relevant paper. Danny index earlier no hit; Luminary/Evidence/Uyar partial timeout and indexed no match. No matching primary located, provisional and nonexhaustive. Prior gates separately checked for companions 1444, 1447 and 1450; this theorem is the previously omitted nonuniform critical regime.
