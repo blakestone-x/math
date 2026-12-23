@@ -18,6 +18,10 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Quantitative stability of the optimal qubit sextuple](Quantum-Information/Nechita-Laurent-Most-Incompatible-Qubit-Sextuple-Stability-1512/README.md)
+
+Explicit near-optimal geometric and operator-norm proximity to the tetrahedral-edge configuration, including arbitrary initially unsharp observables, with O(sqrt(error)) control in the stated small-gap regime. Mathematical stability only; no hardware-performance claim. Internally audited; priority provisional.
+
 ## [The maximally incompatible qubit sextuple is unique up to equivalence](Quantum-Information/Nechita-Laurent-Most-Incompatible-Qubit-Sextuple-Uniqueness-1505/README.md)
 
 Answers Nechita–Laurent’s uniqueness question: every optimal sextuple, including initially unsharp observables, is equivalent to the six tetrahedral edge lines. Uses exact CUT6 facets and a coordinate perturbation, not a new optimal constant, five-setting result, or hardware claim. Internally audited; priority provisional.
