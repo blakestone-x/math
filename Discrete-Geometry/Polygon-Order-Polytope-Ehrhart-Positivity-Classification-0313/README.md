@@ -1,5 +1,7 @@
 # Complete Ehrhart-positivity classification of polygon face-lattice order polytopes
 
+> **Follow-up:** [Complete sign classification at every coefficient index](../Polygon-Ehrhart-Full-Coefficient-Signs-0401/README.md) proves the full mod-4 and degree-gap rule suggested by Blake Stone from Claude's experiments. Exactly max(0,n−12) coefficients are negative, all others positive. The earlier results below are retained for their original scope and asymptotics.
+
 **Full negative answer to Lundström–Saud Maia Leite Question 6.5, with complete classification. Independent internal audits PASS.** Exactly the polygons with 3–12 sides have strictly positive coefficients. Every n≥13 fails: the linear coefficient is negative for all odd n≥13, and the quadratic coefficient is negative for all even n≥14. The first counterexample has 13 sides, linear coefficient −298495711/35302608. Two exact factorial asymptotics show the scale of the failure. The proof combines an elementary transfer determinant, Bernoulli polynomials and independently reproduced exact arithmetic. It does not give a finite-n sign classification for every higher coefficient. The companion establishes signed factorial asymptotics at every fixed coefficient index and proves that counts of both positive and negative coefficients tend to infinity.
 
 - [Full family classification (PDF)](proof.pdf) · [LaTeX](proof.tex) · [audit](audit-signs.md) · [exact sign checker](checker-signs.js)
