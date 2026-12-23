@@ -1,5 +1,14 @@
 # Proof fleet scoreboard
 
+## [Disjoint cosets and diameter-two circulants · 23 December 2026](Discrete-Mathematics/2026-12-23-frontiers/README.md)
+
+| Problem | Result | Status |
+| --- | --- | --- |
+| [Kourovka 20.99](Discrete-Mathematics/2026-12-23-frontiers/cosets/README.md) | 73 disjoint left cosets in a group of order 432. Every pair of indices has gcd 72. | LEAN-VERIFIED · Smaller than the [prior 2,161-coset report](https://doi.org/10.5281/zenodo.24818450). Minimality unknown. |
+| [Sun through seven](Discrete-Mathematics/2026-12-23-frontiers/cosets/seven_proof.md) | Positive result for $2\le k\le7$, all index patterns. | INFORMAL PROOF · Revised after adversarial review, two enumerations. |
+| [Undirected circulants of diameter two](Discrete-Mathematics/2026-12-23-frontiers/circulants/README.md) | $CC(d,2)>2d^2/5$ for arbitrarily large $d$. | LEAN-VERIFIED · Contradicts the proposed asymptotic value $3/8$. |
+| [All degrees](Discrete-Mathematics/2026-12-23-frontiers/circulants/parity.md) | $\liminf CC(d,2)/d^2\ge\sqrt2-1$. | INFORMAL PROOF · Includes exact odd degrees. |
+
 ## [Discrete mathematics · 23 December 2026](Discrete-Mathematics/2026-12-23/README.md)
 
 | Problem | Result | Status |

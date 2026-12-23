@@ -8,6 +8,12 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 - [Detailed audited release index](research-review/2026-12-22/README.md) (scope, audit notes and newest releases).
 - [Immutable snapshot behind this guide](https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/README.md) (source state: 23 December 2026).
 
+## [A 73-coset counterexample and an asymptotic circulant bound](Discrete-Mathematics/2026-12-23-frontiers/README.md)
+
+**LEAN-VERIFIED** · [Sun’s disjoint cosets conjecture](Discrete-Mathematics/2026-12-23-frontiers/cosets/README.md) fails in a metabelian group of order 432. All 73 cosets are disjoint and every pair of indices has gcd 72. The earlier screen missed [Ke Xiang’s report of a 2,161-coset example](https://doi.org/10.5281/zenodo.24818450). The new witness is smaller. Minimality and the integer case are separate questions.
+
+**LEAN-VERIFIED** · [Undirected circulants of diameter two](Discrete-Mathematics/2026-12-23-frontiers/circulants/README.md) have more than $2d^2/5$ vertices for arbitrarily large degrees $d$ in this construction. This rules out Lewis’s tentative $3/8$ prediction. An [INFORMAL PROOF](Discrete-Mathematics/2026-12-23-frontiers/circulants/parity.md) gives a liminf of at least $\sqrt2-1$ through all degrees. [Two-page brief](Discrete-Mathematics/2026-12-23-frontiers/brief.pdf).
+
 ## [Larger circulants of diameter three](Discrete-Mathematics/2026-12-23/circulants/README.md)
 
 **LEAN-VERIFIED** · An explicit construction improves the asymptotic lower bound for undirected circulants of diameter three from the [December benchmark](https://github.com/cslib-community/cslib-frontier/pull/15698) of $255/4096$ to $171/2744$. The [comparison theorem](Discrete-Mathematics/2026-12-23/circulants/Comparison.lean) proves a strict gain for all $d\ge4.8\cdot10^{27}$. The optimum remains open and priority is provisional. The [23 December checkpoint](Discrete-Mathematics/README.md) also gives two-sided Lean bounds at 115 orders for Erdős 36, a proposed obstruction to a seven-coset packing, and the twelve-problem shortlist.

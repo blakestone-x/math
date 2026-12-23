@@ -1,0 +1,11 @@
+# Independent check of the 73 cosets
+
+**23 December 2026.** I found no gap in the construction. I compared the conclusion with [Sun, Conjecture 1.2, p. 7](https://arxiv.org/pdf/math/0501451#page=7). Sun requires distinct disjoint cosets and allows the same subgroup to occur more than once. This matters here. The 73 cosets use 33 distinct subgroups.
+
+**Coordinates.** I recomputed the group products as affine maps over the fields of orders three and four, with the two cyclic coordinates added separately. In the latter field write $0,1,\omega,\omega^2$ for labels $0,1,2,3$, with $\omega^2+\omega+1=0$. Composition of the maps $x\mapsto\omega^i x+\omega^{-i}h$ sends the labels $(i,h),(j,k)$ to $(i+j,\omega^j h+\omega^{2i} k)$. This confirms the sign in the normalization. The two generated multiplication tables agreed entry by entry.
+
+**Independent coset test.** I read the pair and triple partitions from the manuscript and expanded all the rectangles. For each resulting set $T$ I counted all $g$ in the 432-element group for which $tg\in T$ for every $t\in T$. These $g$ form the right stabilizer $U$, since $Tg\subseteq T$ implies equality by finiteness. In every case $|U|=|T|$, so $tU=T$ for any $t\in T$. This verifies the left coset convention independently of the checker’s translation test.
+
+Exactly 431 points occurred once, with $(0,9)$ missing. Of the 73 stabilizers counted with multiplicity, 71 had order six, one had order three and one had order two. All 2,628 index pairs had gcd 72.
+
+**Lean comparison.** I separately expanded the Lean representatives and subgroup lists. The last three rectangles initially used another valid splitting of $Q$. After correction all 73 sets and all 432 tags agreed with the manuscript. The Lean conclusion uses subgroup indices and disjoint left translates. Its group is defined by tables. The identification with the named permutation groups and the description of the uncovered point are checked separately here. A clean rebuild of all three source files with Lean 4.36.0 reported only `propext`, `Classical.choice` and `Quot.sound` for `Packing.counterexample` and `Packing.sun_false`. This review makes no claim of minimality or priority.

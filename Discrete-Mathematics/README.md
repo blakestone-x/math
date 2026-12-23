@@ -1,5 +1,14 @@
 # Discrete mathematics
 
+## [Disjoint cosets and diameter-two circulants · 23 December 2026](2026-12-23-frontiers/README.md)
+
+| Problem | Result | Status |
+| --- | --- | --- |
+| [Kourovka 20.99](2026-12-23-frontiers/cosets/README.md) | 73 disjoint left cosets in a group of order 432. Every pair of indices has gcd 72. | LEAN-VERIFIED · Smaller than the [prior 2,161-coset report](https://doi.org/10.5281/zenodo.24818450). Minimality unknown. |
+| [Sun through seven](2026-12-23-frontiers/cosets/seven_proof.md) | Positive result for $2\le k\le7$, all index patterns. | INFORMAL PROOF · Revised after adversarial review, two enumerations. |
+| [Undirected circulants of diameter two](2026-12-23-frontiers/circulants/README.md) | $CC(d,2)>2d^2/5$ for arbitrarily large $d$. | LEAN-VERIFIED · Contradicts the proposed asymptotic value $3/8$. |
+| [All degrees](2026-12-23-frontiers/circulants/parity.md) | $\liminf CC(d,2)/d^2\ge\sqrt2-1$. | INFORMAL PROOF · Includes exact odd degrees. |
+
 ## [23 December 2026 · Twelve problems and three attacks](2026-12-23/README.md)
 
 | Problem | Status | First check |
@@ -8,4 +17,4 @@
 | [Minimum overlap](2026-12-23/overlap/README.md) | LEAN-VERIFIED · Two consecutive possibilities for each of 115 values of $M(n)$. | [Two-sided bound](2026-12-23/overlap/TwoSided.lean) |
 | [Disjoint cosets](2026-12-23/cosets/sun.md) | PARTIAL · A proposed obstruction at $(6,6,6,6,6,12,18)$. | [Adversarial review](2026-12-23/cosets/sun-audit.md) |
 
-[Replay and dependencies](2026-12-23/verification.md) · [Search decisions](2026-12-23/decisions.md). All three parent questions remain open in the sources examined.
+[Replay and dependencies](2026-12-23/verification.md) · [Search decisions](2026-12-23/decisions.md). The later checkpoint corrects the status of the general coset conjecture.

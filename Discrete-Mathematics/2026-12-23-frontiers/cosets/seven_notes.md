@@ -1,0 +1,15 @@
+# Research log, 23 December 2026
+
+**INFORMAL PROOF** for seven cosets. [The argument](seven_proof.md) depends on [a finite Python check](seven_check.py) and the theorem on at most four traces of Margolis and Schnabel. Python can check the masks and arithmetic. An expert must check the group actions and the reduction to the finite search by hand. No Lean verification is claimed here.
+
+## Decisions and dead ends
+
+1. **FAILED** to refute the small case by searching normalized index profiles and permissible trace patterns. The local conditions permit too many patterns even for the earlier special tuple. Existence of such a pattern alone says nothing about realizing it in a group.
+2. **FAILED** to exclude all profiles by varying the weights in the strict double-coset inequality. A fractional packing relaxation loses orbit multiplicities. Keep the weights where they suffice and exploit the divisibility of stabilizer orbit sizes elsewhere.
+3. For a pivot with tail $t$, orbits divisible by $t$ lead to integral counts of at most six distinct slots, counted with multiplicity. Factoring the intersection index in an arbitrary order can introduce a prime from the omitted tail. The final argument starts with the owners of the smallest primes, uses both orientations selectively and treats the mixed profile with one base 4 separately. The common-gcd-6 case still has nine possible local vectors.
+4. **FAILED** initial expansion argument. The first independent review caught a reversed inclusion between intersections omitting one versus two subgroups. A group preserving the nonpivot cosets except one more label need not preserve the empty slices. The revised Section 5 chooses one representative per class of width-one pairs. For two different classes the singleton check ensures that removing the second representative leaves exactly the same empty slices at the first. The reviewer rechecked this step. The finite check was rerun and its output matched the saved output byte for byte.
+5. The seven-coset case concerns a bounded range. A [4 December archive](https://doi.org/10.5281/zenodo.24818450) reports a general-group counterexample with 2,161 cosets and group order 12,960. DataCite supplied the abstract. I did not verify its construction or its Lean dependencies. This distinction matters when stating the open question.
+
+## Searches
+
+GitHub, DataCite, arXiv and Crossref queries covered Sun and disjoint cosets, seven, k=7, Kourovka 20.99, MO 316709 and counterexamples. Relevant nearby results include [the December 22 proof through six](https://github.com/zianyan233/sun-disjoint-cosets-k6/blob/84eec6ed2391696d49057358afc625817e523d5f/PROOF.md), [a second report through six](https://doi.org/10.5281/zenodo.24892556), [the five-term example for Ginosar's question](https://arxiv.org/abs/2608.15873) and [a general structural reduction](https://github.com/lefttosolve2/open-math-agents/pull/113027). I found no earlier statement of the seven-coset theorem. Searches of public indexes cannot establish priority.

@@ -1,5 +1,7 @@
 # Three attacks in discrete mathematics · 23 December 2026
 
+> **Correction, 23 December 2026.** This screen missed [Ke Xiang’s 4 December report](https://doi.org/10.5281/zenodo.24818450) of a 2,161-coset counterexample to Sun’s general-group conjecture. The list therefore included a problem with a prior reported resolution. A [follow-up](../2026-12-23-frontiers/cosets/README.md) gives a Lean-verified 73-coset example and a separate informal proof for all $k\le7$. The original single-tuple label below is unchanged.
+
 **[Diameter-three circulants](circulants/README.md) · LEAN-VERIFIED.** Seven labels modulo 171 give a lower coefficient of $171/2744$ for $CC(d,3)/d^3$ as $d$ grows, improving the [December benchmark](https://github.com/cslib-community/cslib-frontier/pull/15698) of $255/4096$ by about 0.0995%. The [formal comparison](circulants/Comparison.lean) proves a strict inequality for **all** $d\ge4.8\cdot10^{27}$. A second construction handles odd degrees directly. Priority is provisional.
 
 **[Erdős 36](overlap/README.md) · LEAN-VERIFIED.** With $a=\lceil0.38058n\rceil$, the minimum overlap satisfies $M(n)\in\{a,a+1\}$ at 115 specified orders, including every $1\le n\le96$. The upper witnesses are paired with a previously published lower bound. The finite table gives no determination of the limiting constant.
