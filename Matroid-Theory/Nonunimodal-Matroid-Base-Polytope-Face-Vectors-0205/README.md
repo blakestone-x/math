@@ -11,3 +11,5 @@ We give an explicit connected rank-21 sparse paving matroid on 46 elements. Its 
 - [Related earlier binary-polytope result](../../Discrete-Geometry/Binary-Polytopes-Nonunimodal-Face-Vectors-0200/README.md).
 
 The audit independently checked the prior formula on 79,060 parameter/index cases and all exact counterexample values, as well as the cap geometry, matroid connectedness and code-count proof. Targeted primary-literature searches found no matching resolution; external priority and peer review remain provisional. This is not a claim about independent-set counts, characteristic polynomials, or Whitney numbers. No Lean or external peer review claimed.
+
+**Stronger companion:** [Connected matroids with arbitrarily many peaks](../Connected-Matroids-Arbitrarily-Many-Face-Vector-Peaks-0209/README.md). Uses 2-sums to preserve connectedness (not sparse paving) and independently audited counting bounds.

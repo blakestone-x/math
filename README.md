@@ -20,7 +20,8 @@ The selected manuscripts passed independent *internal* AI-assisted mathematical 
 
 ## New major named results
 
-- **[Matroid base-polytope face vectors are not unimodal or log-concave](Matroid-Theory/Nonunimodal-Matroid-Base-Polytope-Face-Vectors-0205/README.md).** Full negative answer to Ferroni–Schröter Question 3.4 (2025): explicit connected sparse paving matroid with 46 elements, exact strict peaks, and arbitrarily many peaks via direct sums. Internal independent mathematical and exact computational audits passed; external priority provisional.
+- **[Exact minimum triangular-lattice spacing](Discrete-Geometry/KPS-Unrestricted-Triangular-Lattice-Minimum-0206/README.md)**: full unrestricted answer d_min=1/√13 to KPS, analytical Delaunay/honeycomb rigidity proof, no periodicity assumption. Source upper construction credited; two internal mathematical audits passed.
+- **[Matroid base-polytope face vectors are not unimodal or log-concave](Matroid-Theory/Nonunimodal-Matroid-Base-Polytope-Face-Vectors-0205/README.md).** Full negative answer to Ferroni–Schröter Question 3.4 (2025): explicit connected sparse paving matroid with 46 elements, exact strict peaks, and [arbitrarily many peaks even among connected matroids](Matroid-Theory/Connected-Matroids-Arbitrarily-Many-Face-Vector-Peaks-0209/README.md). Internal independent mathematical and exact computational audits passed; external priority provisional.
 - [Nonunimodal face vectors of binary polytopes](Discrete-Geometry/Binary-Polytopes-Nonunimodal-Face-Vectors-0200/README.md): explicit valid 0/1 counterexample, arbitrary many peaks; original 2021 existence question; the separate matroid-base proof above resolves the stronger class.
 - [Two full Terekhov weak-saturation answers](Combinatorics/Terekhov-Weak-Saturation-Conjecture-8-2-0156/README.md): Conjecture 8.2 plus sharp coefficient formula for every parameter in Q8.1.
 - [Brownian spans](Probability/Brownian-Spans-EPT-0155/README.md): the two 2017 convergence conjectures, regular closure, and new rigorous distribution results.
@@ -31,7 +32,7 @@ The selected manuscripts passed independent *internal* AI-assisted mathematical 
 
 ## New machine-checked Riis proof components
 
-[Lean proof kernels and verification transcripts](Combinatorial-Games/Riis-Lean-Certificate-Kernels-0144/README.md) formalize the actual unequal-length renewal comparison, source p7 cycle signs, border-profile equivalence, p=1/16 mean injectivity, and precise arithmetic and conditional tail gates. [Additional checked parent and real-rank bridges](Combinatorial-Games/Riis-Lean-Parent-Bridges-0147/README.md) cover all 1,980 listed immediate parents and all 594 eligible real rank inequalities. They do not yet constitute a complete end-to-end Lean proof of the full p=1/16 result.
+[Lean proof kernels and verification transcripts](Combinatorial-Games/Riis-Lean-Certificate-Kernels-0144/README.md) formalize the actual unequal-length renewal comparison, source p7 cycle signs, border-profile equivalence, p=1/16 mean injectivity, and precise arithmetic and conditional tail gates. [Additional checked parent and real-rank bridges](Combinatorial-Games/Riis-Lean-Parent-Bridges-0147/README.md) cover all 1,980 listed immediate parents and all 594 eligible real rank inequalities. [Seven actual source renewal and opponent-kernel foundation modules](Combinatorial-Games/Riis-Lean-Actual-Kernel-Foundations-0206/README.md) now also prove the precise source score identity, actual mean identity and renewal bounds from verified laws. These do not yet constitute a complete end-to-end Lean proof of the full p=1/16 result.
 
 ## Riis research portfolio
 

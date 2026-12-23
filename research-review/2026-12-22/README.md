@@ -538,3 +538,9 @@ Additional audited results will be added in subsequent batches.
 - [EPT Brownian spans](../../Probability/Brownian-Spans-EPT-0155/README.md), convergence, regular closure, T diffuse and R AC.
 
 - **[Full Ferroni–Schröter Q3.4 negative](../../Matroid-Theory/Nonunimodal-Matroid-Base-Polytope-Face-Vectors-0205/README.md)**: actual connected sparse paving matroid nonunimodality plus arbitrary many peaks via direct sums. Independent exact audit.
+
+- **[Unrestricted KPS exact triangular minimum spacing](../../Discrete-Geometry/KPS-Unrestricted-Triangular-Lattice-Minimum-0206/README.md)**, exact d_min=1/√13, analytical proof with two internal audits.
+- [Connected matroids with arbitrarily many face-vector peaks](../../Matroid-Theory/Connected-Matroids-Arbitrarily-Many-Face-Vector-Peaks-0209/README.md), strengthens Q3.4 negative.
+
+- [Exact Bravais center minima](../../Discrete-Geometry/KPS-Exact-Bravais-Center-Minimum-0202/README.md) and [two-orbit exclusion](../../Discrete-Geometry/KPS-Two-Orbit-Periodic-Center-Exclusion-0203/README.md), retaining restricted honeycomb results; triangular now unrestricted.
+- [Actual source renewal and opponent-kernel Lean foundations](../../Combinatorial-Games/Riis-Lean-Actual-Kernel-Foundations-0206/README.md).
