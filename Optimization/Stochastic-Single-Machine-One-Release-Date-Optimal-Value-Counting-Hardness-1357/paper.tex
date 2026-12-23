@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OPT}{\operatorname{OPT}}
+\title{Counting hardness of exact stochastic single-machine completion time with one release date}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that computing the exact optimal expected sum of completion times of independent stochastic jobs on a single nonpreemptive machine is \(\#\mathrm P\)-hard under polynomial-time Turing reductions even when all weights equal one, all but one job have release time zero and strictly positive equiprobable two-point integer processing times, and the remaining job has a known deterministic integer processing time. On this restricted family, the optimum policy itself is an elementary fixed list computable by sorting, and the scaled optimal value is \(\#\mathrm P\)-complete. The distinction between computing the policy and evaluating its exact expectation is essential. The proof extends J\"ager's 2021 fixed-list evaluation reduction to the minimum over all nonanticipative policies, and complements recent counting hardness on parallel machines.
+\end{abstract}
+
+\section{Background and scope}
+We consider one machine, nonpreemptive jobs with independent random processing times, deterministic release dates, and positive weights. All distributions and release dates are known in advance. A started job runs to completion, its duration is not known beforehand, and a policy can use only observed information and independent private randomization. The objective is to minimize the expected sum of weighted completion times. All numerical input is encoded in binary; in our reduction every random distribution is explicit and has support size two.
+
+When every job is initially available and there are no precedence constraints, the weighted shortest expected processing time rule is optimal \cite{Rothkopf}. With release dates, even the deterministic problem is already strongly NP-hard with unit weights \cite{Goemans}. Thus ordinary NP-hardness is not evidence that randomness creates additional exact computational difficulty. The release-date and precedence variants and their stochastic complexity are raised in ORd\H{o}s Problem 42 \cite{ORdos}. Moseley, Pruhs, Uetz and Zhou \cite{MPUZ} proved counting hardness for stochastic completion-time optimization on parallel identical machines without release dates, even with independent two-point laws and unit weights, as well as hardness of evaluating a list policy in that setting.
+
+J\"ager, in his 2021 dissertation \cite[Theorem 9.30, printed p.~157]{Jaeger}, already proved NP-hardness of computing the expected makespan of a \emph{given} job-based list with release dates on one machine, by a three-query finite difference of the expected maximum of a random sum and a deterministic release date. Setting only the final job's weight positive transfers his fixed-list evaluation result to expected weighted completion time. The finite-difference mechanism is therefore prior art. Here a dominance argument forces that final-job structure in the \emph{optimal adaptive-policy problem}, while every weight and every duration is positive. We use counting rather than decision subset sum to obtain the exact counting complexity on this class.
+
+\section{Exact optimal value on a restricted class}
+Consider \(n\geq1\) ordinary jobs available at time zero, with independent durations
+\[
+ P_i=1+a_i Z_i,\qquad a_i\in\mathbb Z_{>0},\quad
+ \Pr(Z_i=0)=\Pr(Z_i=1)=1/2,
+\]
+and one special job with deterministic duration \(B>n+\sum_i a_i\) and nonnegative integer release date \(R\). All jobs have weight one. Write
+\[
+ S=\sum_{i=1}^n P_i,\quad
+ \mu_i=\E P_i=1+a_i/2,\quad
+ \mu_{(1)}\leq\cdots\leq\mu_{(n)}.
+\]
+Let \(\OPT(R)\) be the infimum of expected total completion time over all admissible policies which complete the jobs. We may ignore policies of infinite expected cost.
+
+\begin{theorem}\label{t:opt}
+For the class above,
+\[
+ \OPT(R)=\sum_{j=1}^n(n-j+1)\mu_{(j)}+ B+\E\max(R,S).
+\]
+The infimum is attained by running ordinary jobs without idle time in nondecreasing order of their mean durations, followed by the special job at time \(\max(R,S)\).
+\end{theorem}
+
+\begin{proof}
+Fix an admissible original policy, including its independent random seed. For each realization write \(i_1,\ldots,i_n\) for the order in which its ordinary jobs are processed, ignoring the special job. Construct a new policy that processes the ordinary jobs in this same order but without idle time and before the special job. The order is reproducible nonanticipatively: run a virtual copy of the original policy using its own random seed and virtual clock. Advance through virtual idle and through any execution of the deterministic-duration special job; neither exposes unknown ordinary durations. Whenever the virtual policy chooses the next ordinary job, run that job immediately in the real system, observe its duration on completion and then feed that observed duration into the virtual execution. Continue until all ordinary jobs are complete, and run the special job at \(\max(R,S)\). This construction is admissible since ordinary jobs are available at time zero; all virtual information used is either deterministic, independently randomized, or already observed from completed ordinary jobs. Virtual time need not equal physical time; this is not anticipation of any unknown duration.
+
+Compare the two schedules on the same realization and seed. All ordinary completions weakly decrease under compression. If the original special job is last, its completion also weakly decreases. Otherwise suppose it starts at time \(t\ge R\), with \(h\ge1\) ordinary jobs remaining. Every one of those \(h\) ordinary completions decreases by at least \(B\), since the old completion includes that intervening execution and the new one does not. Let \(S_{\rm before}\) and \(S_{\rm after}\) denote the sums of ordinary durations before and after the old special execution. We have \(t\ge S_{\rm before}\) and \(t\ge R\), so
+\[
+ \max(R,S_{\rm before}+S_{\rm after})-t\le S_{\rm after}<B.
+\]
+This bounds the increase in special completion by strictly less than \(B\). Thus the new total completion time is strictly smaller on any realization in which the original special job is not last, and never larger otherwise.
+
+For policies running all ordinary jobs first without idle, the special completion time \(B+\max(R,S)\) is independent of the ordering. For the ordinary jobs, let \(I_j\) be the next job chosen at position \(j\). Its duration is independent of the history upon which \(I_j\) is chosen, conditional on its identity, by independence and nonanticipation. Consequently,
+\[
+ \E\sum_{k=1}^n C_{I_k}
+   =\sum_{j=1}^n(n-j+1)\E P_{I_j}
+   =\E\sum_{j=1}^n(n-j+1)\mu_{I_j}.
+\]
+For every realized permutation, the last summand is at least the same sum with means in nondecreasing order: exchanging two inverted means reduces or preserves the sum (the coefficient of the earlier job is larger). The deterministic sorted list achieves equality. This proves the formula and attainment.
+\end{proof}
+
+\section{Counting complexity}
+Define the scaled integer-valued function \(F=2^n\OPT(R)\) on the preceding restricted inputs. Inputs violating the simple format or inequalities may be assigned value zero; those conditions are decidable in polynomial time.
+
+\begin{theorem}\label{t:hard}
+The function \(F\) is \(\#\mathrm P\)-complete under polynomial-time Turing reductions. In particular, the exact rational optimal expected total completion time in the general release-date model is \(\#\mathrm P\)-hard under such reductions, even on the restricted family above.
+\end{theorem}
+
+\begin{proof}
+For hardness, take an instance of counting subset sum with positive integers \(a_1,\ldots,a_n\) and nonnegative integer target \(T\), counting subsets of the indexed list with sum \(T\). We may assume \(n\ge1\); all other cases are trivial. Use the ordinary jobs above, set \(B=1+n+\sum_i a_i\), and make three instances with release dates \(R-1,R,R+1\), where \(R=n+T\ge1\). Each input has polynomial binary length. For integer \(s\) we have the pointwise identity
+\[
+ \max(R+1,s)-2\max(R,s)+\max(R-1,s)
+ =\mathbf 1_{\{s=R\}}.
+\]
+In the formula of Theorem~\ref{t:opt}, the sorted-mean term and the special duration do not depend on \(R\). Therefore
+\[
+ F(R+1)-2F(R)+F(R-1)
+ =2^n\Pr(S=R)
+ =\#\left\{A\subseteq [n]:\sum_{i\in A}a_i=T\right\}.
+\]
+Counting subset sum is \(\#\mathrm P\)-complete under polynomial-time reductions \cite{Valiant,Papadimitriou}. This is a three-query polynomial-time Turing reduction (not a claim of parsimonious single-instance hardness).
+
+For membership, compute the deterministic optimal permutation by sorting the means. For each bit string \(z\in\{0,1\}^n\), its realized total completion time \(c(z)\) in this list, including the last job, is a nonnegative integer computable in polynomial time. Moreover,
+\[
+ c(z)\le U=(n+1)(R+B+n+\sum_i a_i).
+\]
+The binary length of \(U\) is polynomial in the input length. Guess the \(n\) bits of \(z\) and a binary integer \(u\) in fixed width \(\lceil\log_2(U+1)\rceil\), accepting exactly when \(0\le u<c(z)\). Every integer in that range has exactly one representation of the fixed width (leading zeros are permitted); exactly \(c(z)\) branches accept for each \(z\). The total number of accepting branches is \(\sum_z c(z)=2^n\OPT(R)\) by Theorem~\ref{t:opt}. Thus \(F\in\#\mathrm P\).
+\end{proof}
+
+\begin{corollary}
+On the same restricted family, deciding whether \(\OPT(R)\le K\) for a binary rational threshold \(K\) is \(\#\mathrm P\)-hard under polynomial-time Turing reductions.
+\end{corollary}
+\begin{proof}
+The integer \(F\) lies in \([0,2^n U]\), whose endpoints have polynomial binary length. A threshold oracle permits binary search for \(F\) using thresholds \(k/2^n\) of polynomial encoding length, then Theorem~\ref{t:hard} applies.
+\end{proof}
+
+\section{What is and is not resolved}
+The result supplies a counting-complexity obstruction for exact expected-value optimization on the single-machine release-date branch of ORd\H{o}s Problem 42, strengthening the elementary deterministic NP-hardness obstruction. The hardness arises despite a polynomial-time optimal policy in the constructed family and a single deterministic late job. It is not a hardness theorem for computing a compact description of a policy; the restricted policy can be found by sorting. We do not assert membership of the unrestricted adaptive stochastic problem in \(\#\mathrm P\), many-one PP-completeness of the threshold language, any hardness for exponential-only distributions, or a characterization for precedence constraints or arbitrary release dates. Approximation and sampling methods are not ruled out.
+
+The literature search on December 23, 2026, located the exact earlier fixed-list evaluation proof \cite{Jaeger} and parallel-machine result \cite{MPUZ}. A direct World Research State corpus scan, the Luminary and DannyExperiments resolved-paper indexes, and conventional indexed queries (including Valency and TruReTuring) yielded no matching optimal-value theorem for this restricted one-release family. This does not guarantee priority. The new argument is a combination with classical shortest-mean scheduling, not the invention of the finite-difference identity.
+
+\begin{thebibliography}{9}
+\bibitem{Rothkopf} M. H. Rothkopf, Scheduling with random service times, \emph{Management Science} 12 (1966), 707--713.
+\bibitem{Goemans} M. X. Goemans, M. Queyranne, A. S. Schulz, M. Skutella and Y. Wang, Single machine scheduling with release dates, \emph{SIAM Journal on Discrete Mathematics} 15 (2002), 165--192. \href{https://doi.org/10.1137/S089548019936223X}{DOI}.
+\bibitem{Jaeger} S. J. J\"ager, \emph{Approximation in Deterministic and Stochastic Machine Scheduling}, doctoral dissertation, TU Berlin, 2021, Theorem 9.30. \href{https://d-nb.info/1238142966/34}{Dissertation}.
+\bibitem{MPUZ} B. Moseley, K. Pruhs, M. Uetz and R. Zhou, Minimizing completion times of stochastic jobs on parallel machines is hard, \href{https://arxiv.org/abs/2601.17425}{arXiv:2601.17425}, 2026.
+\bibitem{ORdos} ORd\H{o}s Problems, Problem 42, \href{https://ordos-problems.github.io/problems/stochastic-scheduling-optimal-policy-release-precedence.html}{Optimal policy for stochastic single-machine weighted completion time with release dates or precedence}, accessed December 23, 2026.
+\bibitem{Valiant} L. G. Valiant, The complexity of enumeration and reliability problems, \emph{SIAM Journal on Computing} 8 (1979), 410--421.
+\bibitem{Papadimitriou} C. H. Papadimitriou, \emph{Computational Complexity}, Addison-Wesley, 1994.
+\end{thebibliography}
+\end{document}

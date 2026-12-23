@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\title{Polynomial upper degree tails in the random friend tree}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bohman, Dubroff and Warnke (2026) give an eventually almost-sure logarithmic upper bound for the normalized degree tail of non-leaf vertices of the random friend tree and suggest a polynomial bound. We derive such a polynomial bound from their conditional drift estimate. In fact, almost surely every normalized non-leaf degree moment of order $0<p<0.4336$ is eventually bounded by an explicit deterministic constant, uniformly over all degree thresholds. At each fixed threshold we also obtain an endpoint polynomial upper tail of order $d^{-0.4336}$, with an explicit gamma-function bound. The proof uses a logarithmic moment ratio and the corresponding scalar tail-ratio recursions. This does not identify the conjectured exact non-leaf growth exponent or the limiting degree distribution.
+\end{abstract}
+
+\section{Model and results}
+The random friend tree $T_n$ starts at $n=2$ with a single edge. Given $T_n$, choose a uniform vertex $U_{n+1}$, then a uniform neighbor $V_{n+1}$ of that vertex, then attach a new leaf to $V_{n+1}$. Let $I_n$ be the set of non-leaf vertices, let $X(n)=|I_n|$, and put
+\[
+ X_{\ge d}(n)=\#\{v:\deg_{T_n}(v)\ge d\},\qquad
+ R_p(n)=\frac{1}{X(n)}\sum_{v\in I_n}\deg_{T_n}(v)^p .
+\]
+For $n\ge3$ the denominator is positive. Write $\mathcal F_n$ for the natural filtration. Set
+\[
+ c=0.42+0.08(0.17)=0.4336=\frac{271}{625}.
+\]
+In the just-released paper \cite{BDW}, Lemma 3 gives the eventually almost-sure bound
+$X_{\ge d}(n)/X(n)\le8/\sqrt{\log d}$ for sufficiently large fixed $d$, and its following discussion suggests that a polynomial bound is likely. The original general vanishing-tail question from \cite{AB} is thus already answered by \cite{BDW}; we strengthen the logarithmic bound to a polynomial one.
+
+\begin{theorem}\label{main}
+For the random friend tree, almost surely all the following statements hold.
+\begin{enumerate}
+\item For every $p\in(0,c)$,
+\[
+ \limsup_{n\to\infty} R_p(n)\le\frac{2^p c}{c-p}.
+ \tag{1}
+\]
+In particular for each $p\in(0,c)$ and each $\epsilon>0$, eventually, simultaneously over all integers $d\ge2$,
+\[
+ \frac{X_{\ge d}(n)}{X(n)}
+ \le \left(\frac{2^p c}{c-p}+\epsilon\right)d^{-p}.
+ \tag{2}
+\]
+\item Simultaneously for each fixed integer $d\ge2$,
+\[
+ \limsup_{n\to\infty}\frac{X_{\ge d}(n)}{X(n)}
+ \le B_d:=\frac{\Gamma(d)\Gamma(2+c)}{\Gamma(d+c)}.
+ \tag{3}
+\]
+In particular $B_d\sim\Gamma(2+c)d^{-c}$ as $d\to\infty$.
+\end{enumerate}
+\end{theorem}
+The fixed-threshold endpoint statement (3) does not assert a simultaneous eventual $d^{-c}$ bound when $d$ may grow with $n$. Statement (2) provides that simultaneous assertion with every strictly smaller power. The exponent $c$ comes from the source's proved drift lower bound; optimality is not claimed.
+
+\section{Inputs and elementary estimates}
+Only two results from \cite{BDW} are used. Their Theorem 1 gives $X(n)\ge n^{0.43}$ eventually almost surely. Their Claims 21 and 22 show that the events $\mathcal A_n$ in their Section 5.2 hold eventually almost surely. On $\mathcal A_n$, their equation (59) gives
+\[
+ n\E[X(n+1)-X(n)\mid\mathcal F_n]
+ \ \ge\ 0.42 X(n)+0.08 X_{1,1}(n),
+ \qquad X_{1,1}(n)\ge0.17 X(n).
+\]
+Here $X_{1,1}(n)$ counts non-leaves with exactly one leaf and one non-leaf neighbor. In particular, with
+\[
+ b_n=n\Pp(V_{n+1}\notin I_n\mid\mathcal F_n)
+     =n\E[X(n+1)-X(n)\mid\mathcal F_n],
+\]
+we have $b_n\ge c X(n)$ eventually almost surely. These are consequences of the source's full proofs and are not assumed in an independent model. The source establishes its events with $\Pp(\exists n\ge N:\mathcal A_n^c)\to0$, which is precisely enough for eventual almost-sure validity.
+
+For every vertex $v\in T_n$ put
+\[
+ \lambda_v=n\Pp(V_{n+1}=v\mid\mathcal F_n)
+ =\sum_{u\sim v}\frac{1}{\deg_{T_n}(u)}
+ \le \deg_{T_n}(v).
+ \tag{4}
+\]
+Also $b_n\le X(n)$, because to select a leaf as the target the first selected vertex must lie in $I_n$ for $n\ge3$. If the target lies in $I_n$, that vertex gains one degree and $X$ is unchanged; if it is a leaf, it joins $I_n$ with degree 2, $X$ increases by one, and all previous degrees in $I_n$ are unchanged. The newly added vertex remains a leaf in either case.
+
+We record a pathwise stochastic barrier observation used twice below. Suppose a real adapted sequence $W_n$ has decomposition
+\[
+ W_n=W_3+\sum_{k=3}^{n-1}a_k+M_n,\qquad
+ a_k=\E[W_{k+1}-W_k\mid\mathcal F_k],
+\]
+with a convergent martingale part $M_n$ almost surely. Assume $|W_{n+1}-W_n|\to0$ almost surely, and that for fixed $K$ and $\eta>0$, eventually almost surely
+\[
+ W_n\ge K\quad\Longrightarrow\quad a_n\le-\eta/n .
+ \tag{5}
+\]
+Then $\limsup W_n\le K$ almost surely. Indeed, on the full-probability event where these properties hold, a path cannot remain above $K$ forever, since the negative harmonic drift would drive $W_n$ to minus infinity while the martingale part converges. Thus either it stays below $K$ eventually or it has arbitrarily late upward crossings. At every upward crossing the overshoot tends to zero by the assumption on the increments, and while the path stays above $K$ its further increase is at most the oscillation of the martingale on that late interval, which tends to zero. This proves the observation. All uses of eventual bounds are pathwise; no non-stopping random time is used to define a martingale.
+
+\section{Logarithmic moment ratios}
+Fix $0<p<c<1/2$ and write $S(n)=\sum_{v\in I_n}\deg(v)^p$, $X=X(n)$, $R=R_p(n)=S(n)/X$ and $W_n=\log R_p(n)$. Note $S(n)\ge 2^p X$.
+
+If the target is an inner vertex of degree $d$, let $\Delta=(d+1)^p-d^p$. By concavity $\Delta\le p d^{p-1}$ and
+\[
+ W_{n+1}-W_n=\log(1+\Delta/S(n))\le p d^{p-1}/S(n).
+\]
+Using (4) and summing over inner vertices bounds the total contribution of these events to the conditional drift, multiplied by $n$, by
+\[
+ \sum_{v\in I_n}\lambda_v p\deg(v)^{p-1}/S(n)\le p .
+\]
+If instead the target is a leaf, the exact increment is
+\[
+ W_{n+1}-W_n=\log(1+2^p/S(n))-\log(1+1/X).
+\]
+By $\log(1+u)\le u$ and $\log(1+u)\ge u/(1+u)$ for $u\ge0$, the total drift thus satisfies
+\begin{equation}
+ n a_n\le p+\frac{b_n}{X}
+ \left(\frac{2^p}{R}-\frac{X}{X+1}\right).
+ \label{drift}
+\end{equation}
+
+We next check martingale convergence, rather than merely assuming that the drift bound controls fluctuations. In an inner-target step the absolute increment is at most $p d^{p-1}/S(n)\le C_p/X$. For a leaf-target step its absolute value is at most $2^p/S(n)+1/X\le2/X$. Using (4), $2p-1<0$, and $b_n\le X$, we have
+\begin{align*}
+ n\,\E[(W_{n+1}-W_n)^2\mid\mathcal F_n]
+ &\le \frac{p^2}{S(n)^2}\sum_{v\in I_n}\deg(v)^{2p-1}
+             +\frac{4 b_n}{X^2}\\
+ &\le C_p/X .
+\end{align*}
+Every finite-time increment is bounded, so the centered increments define a square-integrable martingale on each finite horizon. Its predictable quadratic variation is bounded by $C_p\sum_n 1/(nX(n))$, finite almost surely from $X(n)\ge n^{.43}$ eventually. The martingale therefore converges almost surely by the martingale convergence theorem localized on the predictable quadratic variation (the increments are uniformly bounded). Also $|W_{n+1}-W_n|\to0$ almost surely.
+
+Take any deterministic
+\[
+ K>\frac{2^p c}{c-p}.
+\]
+For $R\ge K$ the expression in parentheses on the right side of \eqref{drift} is eventually negative. Since $b_n/X\ge c$ eventually almost surely, that right side is at most
+\[
+ p+c(2^p/K-X/(X+1))\longrightarrow p+c(2^p/K-1)<0
+\]
+as an upper bound on the indicated paths. Thus (5) holds with threshold $\log K$ and some $\eta>0$. The barrier observation implies $\limsup R_p(n)\le K$. Let $K$ decrease to $2^p c/(c-p)$ along a countable sequence to obtain (1) for this $p$. Intersect the probability-one events over rational $p\in(0,c)$; for a real $p$ use rational $q\downarrow p$ and $R_p(n)\le R_q(n)$ since all degrees are at least 2. The upper-bound expression is continuous in $p$, so (1) holds simultaneously for all real $p\in(0,c)$. Finally,
+$X_{\ge d}(n)d^p\le S(n)$ for every integer $d\ge2$, proving the simultaneous eventual inequality (2).
+
+\section{Fixed-threshold endpoint estimate}
+For a fixed $d\ge2$, let $Y_d(n)=X_{\ge d}(n)/X(n)$. In particular $Y_2(n)=1$. For $d\ge3$, the numerator increases by one exactly when the target has degree $d-1$. In this case the denominator is unchanged. A leaf-target step instead leaves the numerator unchanged and increases the denominator by one. All other target choices leave the ratio unchanged. By (4), its conditional drift $a_n^{(d)}$ satisfies
+\begin{align}
+ n a_n^{(d)}
+ &=\frac{1}{X(n)}
+       \sum_{v:\,\deg(v)=d-1}\lambda_v
+       -\frac{b_n Y_d(n)}{X(n)+1}\notag\\
+ &\le (d-1)(Y_{d-1}(n)-Y_d(n))
+       -\frac{b_n}{X(n)+1}Y_d(n).
+ \label{taildrift}
+\end{align}
+The increment in absolute value is at most $1/X(n)$; positive increments have total intensity at most $(d-1)X(n)/n$ and negative increments intensity at most $X(n)/n$. Hence
+\[
+ \E[(Y_d(n+1)-Y_d(n))^2\mid\mathcal F_n]
+ \le \frac{d}{n X(n)}.
+\]
+The martingale part of $Y_d(n)$ again converges almost surely.
+
+Now use induction over $d$ to prove (3). It holds at $d=2$ because $Y_2=1=B_2$. If $\limsup Y_{d-1}\le B_{d-1}$, then for any $\epsilon\in(0,c)$, eventually almost surely
+$Y_{d-1}(n)\le B_{d-1}+\epsilon$ and $b_n/(X(n)+1)\ge c-\epsilon$ (using $X(n)\to\infty$). Therefore \eqref{taildrift} gives
+\[
+ n a_n^{(d)}
+ \le(d-1)(B_{d-1}+\epsilon)-(d-1+c-\epsilon)Y_d(n)
+\]
+eventually. For any threshold strictly larger than
+$(d-1)(B_{d-1}+\epsilon)/(d-1+c-\epsilon)$, the drift above that threshold is bounded above by a strictly negative constant divided by $n$. The barrier observation gives the same upper bound on $\limsup Y_d$. Sending $\epsilon$ to zero along a countable sequence yields
+\[
+ \limsup Y_d\le\frac{d-1}{d-1+c}B_{d-1}=B_d .
+\]
+The equality follows from the recurrence of the gamma function. Countable intersection establishes the fixed-threshold statements simultaneously, and the stated asymptotic follows from the gamma-ratio asymptotic.
+
+Both bounds are consequences of the source's drift estimate, without identifying the exact growth exponent. In particular the conjectured degree law described by Krapivsky and Redner \cite{KR} and discussed in \cite{AB,BDW}, including its suggested exponent near $0.566$, is not established by these upper estimates.
+
+\begin{thebibliography}{9}
+\bibitem{BDW} T. Bohman, Q. Dubroff and L. Warnke, On the random friend tree, arXiv:2612.37642v1 (2026), Theorem 1, Lemma 3, Claims 21--22 and Eq.\ (59).
+\bibitem{AB} L. Addario-Berry, S. Briend, L. Devroye, S. Donderwinkel, C. Kerriou and G. Lugosi, Random friend trees, \emph{Random Structures \& Algorithms} 69 (2026), e70082; arXiv:2403.20185.
+\bibitem{KR} P. L. Krapivsky and S. Redner, Emergent network modularity, \emph{J. Stat. Mech. Theory Exp.} 2017 (2017), 073405.
+\end{thebibliography}
+\end{document}

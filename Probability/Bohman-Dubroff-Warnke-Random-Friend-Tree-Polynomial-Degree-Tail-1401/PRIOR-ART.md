@@ -1,0 +1,7 @@
+# Prior-work assessment
+
+Primary target: T. Bohman, Q. Dubroff, L. Warnke, [On the Random Friend Tree](https://arxiv.org/abs/2612.37642), arXiv:2612.37642v1, December 22, 2026 (listed December 23). Lemma 3 and the immediately following discussion on printed p. 3 establish a logarithmic normalized upper degree tail and anticipate polynomial decay. Their Theorem 4 gives a polynomial degree-count lower bound, not an upper bound. Their Claims 21--22 and Eq. (59), printed pp. 24--26, provide the exact conditional inner-birth drift input used here.
+
+L. Addario-Berry et al., Random friend trees, RSA 69 e70082, [DOI 10.1002/rsa.70082](https://doi.org/10.1002/rsa.70082), arXiv:2403.20185, originally asked for a vanishing upper degree tail. That question is already resolved by the newer source. Krapivsky–Redner, Emergent network modularity, JSTAT 073405 (2017), predicted a sharper empirical exponent near 0.566; neither that exponent nor exact degree distribution is claimed here.
+
+Separate direct WRS corpus search across 12,382 indexed versions, Danny and Luminary live searches, Evidence Press index, targeted conventional and indexed Valency/TruReTuring searches found no exact matching polynomial upper tail theorem. WRS P005689 concerns late-label leaf mass, a different denominator and observable; P007551 concerns mixed attachment with p in (0,1), not this model. Priority remains provisional; unindexed or unpublished work may overlap.

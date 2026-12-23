@@ -10,6 +10,14 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Random Friend Tree: polynomial degree tails among nonleaves](Probability/Bohman-Dubroff-Warnke-Random-Friend-Tree-Polynomial-Degree-Tail-1401/README.md)
+
+Improves the explicit logarithmic tail to uniform d^-p for every p<0.4336, with sharp fixed-threshold recurrence upper envelope. The exact growth exponent remains open. Internally audited; priority provisional.
+
+## [Stochastic single-machine scheduling: exact optimal value is counting-hard](Optimization/Stochastic-Single-Machine-One-Release-Date-Optimal-Value-Counting-Hardness-1357/README.md)
+
+Even positive independent two-point job durations, unit weights and one nonzero release date suffice for #P-hard exact optimal value, and #P-completeness of the scaled value in the constructed restricted family. Optimal policy is easy in that family; no exponential-duration claim. Internally audited; priority provisional.
+
 ## [Slowly varying branching-process tails: Yaglom and conditioned limits](Probability/Cardona-Tobon-Harris-Palau-Pardo-Slowly-Varying-Yaglom-Conditioned-Laws-1354/README.md)
 
 Extends the pure-power varying-environment theorem to a common arbitrary slowly varying factor under stated normalized-defect and mean-growth hypotheses. Exact survival, Yaglom and conditioned multi-time laws; not unrestricted varying tail factors. Internally audited; priority provisional.
