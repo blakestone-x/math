@@ -1,0 +1,5 @@
+# Prior-art and scope
+
+Fellin–Klotzer–Sava-Huss arXiv:2612.37150v1 §6 asks the second-order comparison. Earlier first-order research is cited in the paper. Under uniform letters the word-count process is an intermediately subcritical branching process in random environment. Afanasyev–Böinghoff–Kersting–Vatutin arXiv:1108.2127 Theorems 1.1–1.2 already give the nonlattice annealed survival and low fractional moment asymptotic; Bansaye (arXiv:0804.0853) supplies initial-population survival comparison. The paper credits those results. Its distinct contribution is the almost-sure empirical word-occupancy asymptotic in a single branching walk, an explicit renewal-functional constant including lattice/tie cases, and the independent sampling comparison.
+
+Direct searches of the WRS corpus for the source and relevant entropy/branching expressions, plus targeted conventional searches, found no exact matching empirical theorem. Other research portal coverage was incomplete. This is provisional priority only.

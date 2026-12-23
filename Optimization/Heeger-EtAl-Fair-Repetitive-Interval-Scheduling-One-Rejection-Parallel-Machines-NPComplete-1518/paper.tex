@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The one-rejection boundary of fair repetitive interval scheduling on parallel machines}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Heeger, Hermelin, Itzhaki, Molter and Shabtay ask whether fair repetitive interval scheduling on multiple identical machines is polynomial-time solvable when every client may miss at most one day. We give a negative answer: for every fixed number of machines \(M\ge2\) and days \(m\ge2\), feasibility with fairness requirement \(k=m-1\) is strongly NP-complete, even when each client's processing time is day-independent and belongs to \(\{1,2\}\). In particular, two machines and two days already suffice. Combined with the known single-machine algorithm and the trivial one-day case, this gives the complexity dichotomy at this fairness boundary. All unit-length intervals, by contrast, admit a simple polynomial-time flow formulation.
+\end{abstract}
+
+\section{Setting and the source question}
+In fair repetitive interval scheduling \cite{HHIMS}, each of \(n\) clients submits one job on each of \(m\) days. Client \(j\)'s job on day \(i\) has a prescribed just-in-time processing interval
+\[
+ (d_{i,j}-p_{i,j},d_{i,j}],
+\]
+where \(p_{i,j}>0\) is its processing time and \(d_{i,j}\) its due date, both integers. We use this half-open convention from the source. A request is either processed throughout its prescribed interval on one machine, or rejected. Processing it at another time does not count as completing the request. There are \(M\) identical machines on each day. A schedule is \(k\)-fair if it processes at least \(k\) requests of every client over the \(m\) days.
+
+A selected set of intervals on one day is schedulable on \(M\) identical machines exactly when at most \(M\) selected intervals contain any common time. Necessity follows by capacity. For sufficiency, greedily process the selected intervals in order of starting times, assigning each to a machine whose preceding interval is finished no later than the current starting time. If no such machine is available, the current interval together with \(M\) previously opened intervals would overlap immediately to the right of its starting time, contradicting capacity. Thus a capacity verification suffices, without any restriction linking a client's machine assignments across different days.
+
+Heeger et al.\ \cite{HHIMS}, Section 6.1, explicitly discuss extending their problem to \(M\) identical machines, and Section 6.2 (arXiv:2407.03987v1, printed page 18) asks whether the \(M\)-machine problem is polynomial-time solvable for \(k=m-1\). This is the one-rejection boundary: a client can reject at most one request over all its days. Their single-machine Theorem 9, summarized in Theorem 1, gives polynomial time at this boundary. The proof below shows that the boundary changes sharply with the introduction of a second machine.
+
+\begin{theorem}\label{thm:hard}
+For every fixed pair of integers \(M\ge2\) and \(m\ge2\), the \(M\)-machine fair repetitive interval scheduling problem with \(k=m-1\) is strongly NP-complete, even if \(p_{i,j}=p_j\in\{1,2\}\) for every client and every day. All interval endpoints may be chosen nonnegative integers bounded polynomially in the input size.
+\end{theorem}
+
+\section{Reduction}
+We use the NP-complete problem Monotone \(3\)-SAT-\((2,2)\), established by Darmann and D\"ocker \cite{DD}. Each clause contains exactly three literals on distinct variables and is monotone, and each variable appears twice positively and twice negatively. Our reduction does not otherwise use monotonicity: the two occurrences per sign are used solely to bound all processing times by two, and each occurrence has its own client. Write \(\mathcal X\) for the variables and \(\mathcal C\) for the clauses. The occurrences of sign \(\epsilon\in\{+,-\}\) of a variable \(x\) will be labeled \(1,2\) in any fixed order.
+
+Fix any \(M\ge2\), \(m\ge2\). Designate two days \(A,B\). On each of the other \(m-2\) days give every client a private interval of its own prescribed length, disjoint from every other client's interval on that day. We specify the clients and their requests on \(A,B\) below; their lengths on the other days will match. A \(k=m-1\) fair schedule must process at least one of each client's two requests on \(A,B\), because at most \(m-2\) requests can be processed on the other days. Conversely, any selection processing at least one of each client's requests on \(A,B\) is fair after including all private requests on the remaining days. It therefore suffices to construct the two-day instance with each client required to be processed at least once.
+
+\subsection{Saturation and forced-kept unit clients}
+On each of the two days reserve a single unit interval, called the saturation interval, isolated from every other construction block on that day. Create \(2M\) saturation clients, each having exactly that interval on both days. These clients alone have a total demand for at least \(2M\) processed requests on the two days. At most \(M\) of their requests can be processed on either day. Therefore in every fair schedule exactly \(M\) of these clients are processed on each day and each of them is processed on exactly one of the two days.
+
+This gives a way of requiring an auxiliary client's unit interval on one designated day to be processed. Put its other request, also of unit length, at the saturation interval on the opposite day. The opposite request cannot be processed, since the saturation clients already fill all \(M\) machines there. The auxiliary client's request on the designated day must then be processed by fairness. We refer to it as a filler at its designated unit interval. Arbitrarily many filler clients can be introduced this way; their rejected requests can all coincide at the same saturation interval. They place no additional demand on that day. Both days' saturation requirements are compatible with every filler requirement, by splitting the saturation clients into two groups of size \(M\), one processed on \(A\), the other on \(B\).
+
+\subsection{Variable clients, clause clients and consistency}
+For each variable \(x\), create two central clients \(X_x^+\) and \(X_x^-\), of processing time two on every day. For each literal occurrence create a distinct occurrence client, of unit processing time on every day.
+
+On day \(A\), allocate a separate length-two block for each variable. Both of its central clients have the entire block as their request. On the first unit subinterval of the block place \(M-1\) fillers (their other requests are at the saturation interval on \(B\)). Hence, at the first unit subinterval of this block it is not possible to process both central clients: both together with these forced fillers would require \(M+1\) machines. Processing at most one of the two central clients is sufficient for this block, since its second unit subinterval contains no other clients.
+Consequently the two central clients of a variable cannot both have their requests rejected on \(B\), since both would then have to be processed on \(A\).
+
+Still on day \(A\), allocate a distinct unit block for each clause, disjoint from all variable blocks. The three occurrence clients of that clause request this unit interval, together with \(M-2\) fillers (none if \(M=2\)). Consequently at most two of these three occurrence clients can be processed on this day. At least one must be rejected on \(A\).
+
+On day \(B\), for each variable \(x\) and sign \(\epsilon\) allocate a distinct length-two block, disjoint from all other blocks, for the central client \(X_x^\epsilon\). Its interval is the entire block. Its two associated occurrence clients, coming from the two literal occurrences of the same sign, request the two different unit subintervals of that block, one per occurrence. At each such unit subinterval place \(M-1\) fillers (whose opposite request is at the saturation interval on \(A\)). These intervals enforce consistency: if a sign-central client is processed on \(B\), neither of its occurrence clients can be processed there, because at each relevant unit slot there are already \(M-1\) forced fillers. Equivalently, processing an occurrence client on \(B\) requires rejection of its sign-central client on \(B\). Conversely, if the central client is rejected then either or both associated occurrences can be processed, because their unit subintervals are disjoint.
+
+These are all the requests on the two days: the saturation clients, central clients, occurrence clients and fillers each have exactly one request on each day. All fillers have their designated unit request on the specified construction block and their other unit request at the opposite saturation interval. There are no precedence or machine eligibility constraints.
+
+For complete geometric specificity, let the saturation interval on each day be \((0,1]\). Place the disjoint construction blocks for that day consecutively starting at time \(1\), each of length one or two as specified and using the convention \((b,b+\ell]\) for a block starting at integer \(b\) and of length \(\ell\). The two subintervals of a length-two block are \((b,b+1]\) and \((b+1,b+2]\). Their endpoints meet but the intervals are disjoint. A central length-two interval contains both entire subintervals, while no job in another block intersects either. All described capacities are thus exactly the local capacities of the construction; there are no additional conflicts between blocks. On every extra day arrange the private intervals consecutively in any order, with their client's prescribed length one or two.
+
+\section{Correctness}
+\begin{proof}[Proof of Theorem \ref{thm:hard}]
+Assume first that the formula is satisfiable. On \(A,B\) choose a split of the \(2M\) saturation clients as above and process every filler on its designated day. For each variable, interpret its true sign as \(+\) when the variable is true and as \(-\) when it is false. Process the central client of the true sign on \(A\) and reject it on \(B\); process the central client of the other sign on \(B\) and reject it on \(A\). Then each variable block on \(A\) has at most one central job and \(M-1\) fillers in its first subinterval.
+
+Process each occurrence of a true literal on \(B\) and reject it on \(A\). Process each occurrence of a false literal on \(A\) and reject it on \(B\). Every clause has at least one true literal, so at most two occurrence clients of that clause are processed on \(A\). Along with its \(M-2\) fillers, the local capacity is at most \(M\). On \(B\), the true-sign central job is absent, so its occurrence clients may each be processed on their different unit subintervals along with \(M-1\) fillers. The false-sign central job is present, but both of its occurrence jobs are absent. The consistency capacities therefore hold as well. Saturation capacity holds because no filler is processed at those intervals. Thus every block on both days is feasible and every client is processed on at least one designated day. Scheduling all private extra-day intervals yields \(k=m-1\) fairness.
+
+Conversely, suppose a fair schedule exists. As argued above, every client must be processed on at least one of \(A,B\), and the saturation clients force exactly \(M\) of their own jobs to be processed on either day. Thus every filler is processed on its designated day. In each variable block on \(A\) at most one of its central clients is processed; so the two sign-central clients cannot both be rejected on \(B\). Define a Boolean assignment as follows: if \(X_x^+\) is rejected on \(B\), set \(x\) true; if \(X_x^-\) is rejected on \(B\), set \(x\) false. These rules are consistent because both rejections cannot occur. If neither central client is rejected on \(B\), choose either value of \(x\).
+
+For any clause, day \(A\) has exactly the three occurrence requests and \(M-2\) forced fillers at its clause interval. At least one of its occurrence clients has its request rejected on \(A\). By fairness that client's request must be processed on \(B\). Its consistency subinterval on \(B\) contains \(M-1\) forced fillers and its sign-central client's interval. Capacity forces rejection of that sign-central client on \(B\). By the assignment just defined, this literal is true. Hence every clause contains a true literal, proving satisfiability.
+
+The reduction uses \(2M\) saturation clients, \(2|\mathcal X|\) central clients, \(3|\mathcal C|\) occurrence clients, and
+\[
+ (M-1)|\mathcal X|+(M-2)|\mathcal C|+
+ 3(M-1)|\mathcal C|
+\]
+fillers. For each fixed \(M,m\) this is polynomial in the source formula size. Every client has exactly one request on every day, each central client's processing time is two on every day, and every other client's processing time is one on every day. All intervals have integral endpoints and day lengths bounded linearly by the number of constructed clients and blocks, even on the private days. The reduction is therefore polynomial for unary as well as binary numerical encodings; in particular it is a strong NP-hardness result at each fixed \(M,m\) in the theorem. Membership in NP follows by specifying the processed requests and checking the per-client counts and the daily capacity by a sweep over interval endpoints. The interval coloring argument in Section 1 then certifies a machine assignment. This proves strong NP-completeness.
+\end{proof}
+
+\section{Tractable boundaries}
+The earlier single-machine case \(M=1\) with \(k=m-1\) is polynomial-time solvable \cite[Theorem 9]{HHIMS}. In brief, introduce a Boolean rejection variable for every client and day. For intersecting requests on one day require at least one to be rejected; for two distinct days of one client forbid their joint rejection. These are two-literal clauses, so the instance is feasible exactly when the resulting \(2\)-SAT formula is satisfiable. Also for \(m=1\), the boundary value \(k=m-1=0\) is trivial. Thus Theorem \ref{thm:hard} gives the sharp two-machine, two-day threshold at \(k=m-1\). No new classification is claimed for other values of \(k\).
+
+The restriction to two different lengths is also best possible as a threshold between lengths one and lengths at most two, in the following sense. If all processing times are one, with integral due dates, the problem on any number of identical machines and for any fairness requirement \(0\le k\le m\) reduces to a bipartite capacitated flow problem. Create a vertex for each client, and a vertex for each requested daily slot, treating equal unit intervals on the same day as the same slot. Put capacity \(k\) from the source to each client, capacity one on each of its client-to-slot request edges, and capacity \(M\) from every slot vertex to the sink. Different unit intervals on the same day are disjoint, so selecting jobs is exactly choosing such a flow with integral capacities. A fair schedule can be thinned to exactly \(k\) requests per client, retaining feasibility, and corresponds to an integral flow saturating all source edges. Conversely such a flow selects exactly \(k\) requests per client with daily slot capacity respected, and hence yields a fair schedule. Max-flow tests this in polynomial time, with no expansion through unused time slots, even for binary times. This is the multiple-machine version of the standard unit-processing-time flow approach in \cite{HHIMS}. In contrast, Theorem \ref{thm:hard} uses only lengths one and two, each fixed for its client, to prove strong NP-completeness at the one-rejection boundary.
+
+\begin{thebibliography}{9}
+\bibitem{HHIMS}
+K. Heeger, D. Hermelin, Y. Itzhaki, H. Molter and D. Shabtay,
+Fair Repetitive Interval Scheduling.
+\emph{Algorithmica} 87 (2025), 1340--1368.
+\href{https://doi.org/10.1007/s00453-025-01322-y}{doi:10.1007/s00453-025-01322-y}.
+Full preprint \href{https://arxiv.org/abs/2407.03987}{arXiv:2407.03987v1},
+especially Sections 1.2, 6.1 and 6.2.
+
+\bibitem{DD}
+A. Darmann and J. D\"ocker,
+On simplified NP-complete variants of Monotone 3-Sat.
+\emph{Discrete Applied Mathematics} 292 (2021), 45--58.
+\href{https://doi.org/10.1016/j.dam.2020.12.010}{doi:10.1016/j.dam.2020.12.010}.
+See also the specific earlier preprint \href{https://arxiv.org/abs/1912.08032}{arXiv:1912.08032},
+Monotone 3-Sat-(2,2) is NP-complete.
+\end{thebibliography}
+\end{document}
