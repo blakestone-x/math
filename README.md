@@ -8,6 +8,14 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 - [Detailed audited release index](research-review/2026-12-22/README.md) (scope, audit notes and newest releases).
 - [Immutable snapshot behind this guide](https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/README.md) (source state: 23 December 2026).
 
+## [Sharp asymptotics for robust circulants of diameter two](Discrete-Mathematics/2026-12-23-sharp-robust/README.md)
+
+**LEAN-VERIFIED** · Require $r$ internally disjoint paths of length at most two per pair and diameter at most two after fewer than $j$ jump types fail. Put $M=\max(r,2j)$. The [maximum order](Discrete-Mathematics/2026-12-23-sharp-robust/lean/Optimum.lean) at exact degree $D$ and diameter two is $(1+o(1))D^2/M$ as $M$ and $D/M$ both grow. Either requirement can be switched off.
+
+**LEAN-VERIFIED** · [Simultaneous failures](Discrete-Mathematics/2026-12-23-sharp-robust/mixed.md). For every $m\ge2048$ and $D\ge mK$, a single graph has $mN/D^2>0.415$ and at least $2(m-f)$ common neighbors per pair after any $f<m$ jump types fail. This improves the earlier $\sqrt2-1$ guarantee in that range. The ordinary $m=1$ bound is unchanged.
+
+23 December 2026 · [Two-page brief](Discrete-Mathematics/2026-12-23-sharp-robust/brief.pdf) · [Proof](Discrete-Mathematics/2026-12-23-sharp-robust/proof.md) · [Kernel replay](Discrete-Mathematics/2026-12-23-sharp-robust/kernel.txt) · [Prior work and limitations](Discrete-Mathematics/2026-12-23-sharp-robust/notes.md)
+
 ## [The √2 − 1 bound for undirected circulants and a uniform disjoint-path theorem](Discrete-Mathematics/2026-12-23-parity/README.md)
 
 **LEAN-VERIFIED** · For every real $c<\sqrt{2}-1$, every sufficiently large degree $D$ admits an undirected circulant of diameter exactly two with more than $cD^2$ vertices. Every two vertices can also have **two distinct common neighbors**.

@@ -1,5 +1,14 @@
 # Discrete mathematics
 
+## [Sharp asymptotics for robust circulants of diameter two](2026-12-23-sharp-robust/README.md)
+
+| Question | Verified result | Status |
+| --- | --- | --- |
+| [Maximum order with separate path and jump requirements](2026-12-23-sharp-robust/README.md) | For $r$ paths and fewer than $j$ failed jump types, put $M=\max(r,2j)$. [The maximum](2026-12-23-sharp-robust/lean/Optimum.lean) is $(1+o(1))D^2/M$ for $M,D/M\to\infty$, uniformly through exact degrees. | **LEAN-VERIFIED** |
+| [Simultaneous jump and vertex failures](2026-12-23-sharp-robust/mixed.md) | After $f<m$ failed types, at least $2(m-f)$ common neighbors survive. The normalized order $mN/D^2$ approaches the ceiling $1/2$ for growing $m,D/m$ and [exceeds 0.415](2026-12-23-sharp-robust/lean/FixedMultiplicity.lean) for every $m\ge2048$ and $D\ge mK$. | **LEAN-VERIFIED** |
+
+23 December 2026 · [Two-page brief](2026-12-23-sharp-robust/brief.pdf) · [Proof](2026-12-23-sharp-robust/proof.md) · [Kernel replay](2026-12-23-sharp-robust/kernel.txt) · [Prior work and limitations](2026-12-23-sharp-robust/notes.md)
+
 ## [The √2 − 1 bound for undirected circulants and a uniform disjoint-path theorem](2026-12-23-parity/README.md)
 
 | Question | Verified result | Status |
