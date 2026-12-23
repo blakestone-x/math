@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\DP}{P_{\mathrm{DP}}}
+\title{Every eventual quasiperiod, nonquasipolynomiality and undecidable DP-color-function recognition at arbitrary girth and degeneracy two}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 2026 --- manuscript for independent review}
+\begin{document}
+\maketitle
+\begin{abstract}
+The companion constructions realizing arbitrary exact eventual quasiperiods, a non-eventually-quasipolynomial DP color function, and undecidability of recognizing eventual quasipolynomiality use triangles to encode permutation relations. We show that all these phenomena persist after any sufficiently long odd uniform edge subdivision. Thus for every prescribed girth lower bound, they occur among connected simple $2$-degenerate graphs, in particular triangle-free graphs of chromatic number at most three. Every positive integer is the least eventual quasiperiod of such a graph, with order logarithmic in the period for fixed girth. On this sparse class, recognizing eventual quasipolynomiality, eventual polynomiality, or eventual equality with the chromatic polynomial is undecidable, and each affirmative language is not recursively enumerable. The proof is an exact polynomially weighted inclusion--exclusion transfer through odd-length paths, followed by a length and rank comparison that preserves the optimizing holonomy mechanism.
+\end{abstract}
+\section{Statement and inputs}
+\begin{theorem}\label{main}
+For every fixed positive integer $g$:
+\begin{enumerate}
+\item For each positive integer $p$, there is a connected simple $2$-degenerate graph of girth at least $g$ whose DP color function is eventually quasipolynomial with least eventual period $p$. Its order is $O_g(1+\log p)$.
+\item There is a connected simple $2$-degenerate graph of girth at least $g$ whose DP color function is not eventually quasipolynomial.
+\item On the class of connected simple $2$-degenerate graphs of girth at least $g$, each of the following recognition problems is undecidable, and its affirmative language is not recursively enumerable:
+eventual quasipolynomiality of the DP color function; eventual polynomiality; eventual equality with the ordinary chromatic polynomial.
+\end{enumerate}
+All graphs constructed below have chromatic number at most three.
+\end{theorem}
+We build on the explicit companion graph constructions and mathematical proofs in \cite{Periods,NonQuasi,UndecQuasi}. These are essential inputs rather than new claims of their originality. The present manuscript supplies the sparse transfer, including a new minimization proof valid for the subdivided graph, not merely a transfer of the value of a particular cover. The external inputs to those constructions are the robust aperiodic tile theorem of Durand, Romashchenko and Shen \cite{DRS} and the finite-quotient undecidability theorem of Bridson and Wilton \cite{BW}. The prior positive theorem of Kaul, Mudrock, Sharma and Ullyot \cite{Bip} covers all bipartite graphs; odd subdivisions of our nonbipartite witnesses remain nonbipartite.
+
+A targeted primary-literature search on December 23, 2026 for DP color functions, odd subdivisions, eventual quasipolynomiality, and sparse recognition found no matching result. In particular the prior bipartite theorem does not imply a triangle-free theorem; the two classes differ. Priority is provisional pending broader literature review and external peer review.
+\section{Exact subdivision transfer}
+Let $G$ be a fixed finite connected simple graph, $n=|V(G)|$, $m=|E(G)|$. For odd $L\ge3$, let $G_L$ be obtained by replacing each edge with a path of $L$ edges, all internal vertices private. Then $|V(G_L)|=n+(L-1)m$. Every simple cycle traverses whole subdivided paths and corresponds to a simple cycle in $G$, so the girth is at least $3L$ (forests have infinite girth). The graph is $2$-degenerate: any subgraph containing a new vertex has a vertex of degree at most two, and a subgraph consisting only of old vertices is edgeless. In particular it is $3$-colorable, connected and simple.
+
+For a full $q$-fold correspondence cover, each oriented edge is represented by a permutation of $[q]$ whose matching pairs are the forbidden equalities, with the inverse permutation on the reverse orientation. A partial matching can be completed, which never increases the coloring count; minima may therefore be taken over full covers. On an oriented length-$L$ path let $\sigma$ be the product of its matching permutations in path order. Relabeling internal fibers makes the first $L-1$ matchings identity, and leaves the last permutation $\sigma$. For any fixed endpoint labels the count of extensions is
+\[
+a(q)-\mathbf 1_{\{y=\sigma(x)\}},\qquad
+a(q)=\frac{(q-1)^L+1}{q}.
+\]
+Indeed, the adjacency matrix for a single inequality with identity matching is $J-I$, where $J$ is the all-ones $q\times q$ matrix. Its $L$th power for odd $L$ is $a(q)J-I$, using the eigenvalues $q-1$ on constants and $-1$ on their orthogonal complement (or a direct algebraic calculation with $J^2=qJ$). The final endpoint relabeling gives the asserted condition. As $L$ is odd, $a(q)$ is a monic integer-coefficient polynomial of degree $L-1$, positive for every positive integer $q$, and $a(q)\sim q^{L-1}$.
+
+Thus every full cover of $G_L$ induces a full cover $H$ of the original graph by taking the effective path permutations; conversely every full cover of $G$ is realized by choosing the first $L-1$ path matchings identity independently and the last to be its effective permutation. For $A\subseteq E(G)$ define $c(A)$ as the number of components of the spanning subgraph $(V(G),A)$, and $N_H(A)$ as the number of assignments to the old vertices satisfying every forbidden matching equality along $A$ (no conditions on other edges). Expanding the product of the extension counts gives the exact identity
+\begin{equation}\label{transfer}
+ C_L(H,q)=\sum_{A\subseteq E(G)}(-1)^{|A|}a(q)^{m-|A|}N_H(A),
+ \qquad
+ \DP(G_L,q)=\min_{H\ {\rm full}}C_L(H,q).
+\end{equation}
+All exponents of $a$ are nonnegative. For an identity effective cover, this gives precisely $P(G_L,q)$, the ordinary chromatic polynomial.
+
+\section{Flatness is preserved under minimization}
+Suppose $G$ is the one-skeleton of a triangular presentation complex $X$ whose faces are exactly its graph triangles, and every essential closed graph walk (nontrivial in $\pi_1(X)$) has length at least six. These are properties of all three input constructions. Gauge the effective cover by relabeling the old vertex fibers along a spanning tree, making tree matchings identity. Its cotree edge permutations form an action of the free group generated by these edges. Put
+\[
+D=\sum_T d(\rho(r_T),1),
+\]
+where $r_T$ is the based triangular relator, and $d$ denotes unnormalized Hamming distance on $S_q$. Hamming distance is bi-invariant. We call the cover flat if $D=0$; this is exactly an action of $\pi_1(X)$, and every such action is realizable in the chosen gauge.
+
+Recall two elementary estimates, justified here to account for uniformity in the effective cover. Always $0\le N_H(A)\le q^{c(A)}$: propagate a root label along a spanning tree of each component, and check its fundamental cycle constraints. Forests have equality. If all closed graph walks of each component have trivial image in $\pi_1(X)$, call $A$ trivial-image. For each fixed fundamental loop of such an $A$, its word lies in the normal closure of the triangle relators, hence it can be expressed once as a finite product of their conjugates and inverses. Telescoping these products and using bi-invariance bounds its evaluated Hamming defect by a constant times $D$. In each component a union bound over these finitely many loops bounds the failed root labels; telescoping the component products gives
+\[
+0\le q^{c(A)}-N_H(A)\le K_A Dq^{c(A)-1}.
+\]
+The finitely many constants are independent of the cover and palette.
+
+For a simple graph, the cyclic subsets of rank $n-c(A)=2$ are exactly single triangles and isolates. Their odd signs in \eqref{transfer} give excess over the identity cover precisely $Dq^{n-3}a^{m-3}$ in total. Every other trivial-image cyclic subset has at least four edges and rank at least three, giving total absolute error at most $K Dq^{n-4}a^{m-4}$ for large $q$ (take $a\ge1$). A nontrivial-image subset contains an essential simple cycle: split closed walks at repeated vertices and discard backtracking, with conjugations to common base points; if all simple cycle images were trivial then every loop image would be trivial. Hence such subsets have at least six edges and rank at least five, and their total absolute error is at most $Kq^{n-5}a^{m-6}$. We obtain
+\[
+C_L(H,q)-P(G_L,q)\ge
+Dq^{n-3}a^{m-3}-KDq^{n-4}a^{m-4}-Kq^{n-5}a^{m-6}.
+\]
+For $D\ge1$ this is positive for all sufficiently large $q$, uniformly in the cover. Therefore every minimizing effective full cover is flat eventually. This comparison does not require a finite group, stability of approximate actions, or an algorithm for choosing the normal-closure decompositions.
+
+\section{The nonquasipolynomial transfer}
+We state exactly the properties of the fixed graph from \cite{NonQuasi} (also the nontrivial-quotient branch of the effective construction in \cite{UndecQuasi}) that are used here. Its triangular complex has essential systole at least six, and there is exactly one essential six-cycle, induced, representing an involution $t$. Its essential seven-cycles are either induced designated objective cycles or cycles with class conjugate to $t^{\pm1}$. The designated cycles represent finitely many objective generator symbols $y$, counted with their distinct designated cycles even if two symbols represent the same group element. A designated cycle may represent the identity. For a flat action let $f=|\operatorname{Fix}(\rho(t))|$, and
+\[
+S(\rho)=\sum_y|\operatorname{Fix}(\rho(y))|
+=A_0(q-f)+S_{\rm fix}(\rho)-D'(\rho),
+\quad 0\le S_{\rm fix}(\rho)\le Wf,\quad D'(\rho)\ge0 .
+\]
+Here $A_0,W$ are fixed constants from the finite local tiling score. The companion establishes (using the robust tile theorem) that for every even $q$ there is an action with $f=0$ and $D'=O(\sqrt q)$, whereas among all actions with $f=0$, the minimum of $D'$ tends to infinity with $q$. In the input-presentation construction's nontrivial-quotient branch, the same upper assertion holds on multiples of $2h$ for some fixed $h\ge1$ and the same lower assertion holds on all such actions. These are qualitative divergence and uniform upper bounds, not merely empirical behavior.
+
+In the sum below omit each designated subset (its seven edges and no others), even if it is trivial-image. Define the polynomial
+\[
+B_L(q)=\sum_{\substack{A\ \mathrm{trivial\text{-}image}\\A\ \mathrm{not\ designated}}}
+(-1)^{|A|}a^{m-|A|}q^{c(A)}.
+\]
+For flat covers the contribution of these subsets is exact. The induced six-cycle of $t$ contributes exactly $f q^{n-6}a^{m-6}$. Every designated objective subset contributes $-|\operatorname{Fix}(\rho(y))|q^{n-7}a^{m-7}$ since its seven edges have odd cardinality. Among other nontrivial-image subsets with at most seven edges, there can only be a $t$-cycle with one additional edge, or an essential nondesignated seven-cycle. The latter uses all seven edges, and both kinds have rank six: the six-cycle is induced, so any added edge either attaches an outside vertex or joins two outside vertices, increasing rank. In both cases a component loop is conjugate to $t^{\pm1}$, so its count is at most $f$ and the total absolute error is at most $K f q^{n-7}a^{m-7}$. All subsets with at least eight edges that remain nontrivial-image have rank at least five, giving total absolute error at most $Kq^{n-5}a^{m-8}$. Since $L\ge3$, $q^2/a$ is bounded at large $q$. Consequently, uniformly over flat effective covers,
+\begin{equation}\label{estimate}
+C_L(H_\rho,q)=B_L(q)+f q^{n-6}a^{m-6}
+-S(\rho)q^{n-7}a^{m-7}+E,\quad
+|E|\le K(f+1)q^{n-7}a^{m-7}.
+\end{equation}
+Here and below $n,m$ are fixed original graph parameters.
+
+Put $T_L(q)=q^{n-7}a^{m-7}$, a polynomial of degree
+\[
+d_L=n-7+(L-1)(m-7)=|V(G_L)|-7L,
+\]
+and put $P_0=B_L-A_0qT_L$. Dividing \eqref{estimate} by $T_L$ gives
+\[
+\frac{C_L(H_\rho,q)-P_0(q)}{T_L(q)}
+=fqa+A_0 f+D'(\rho)-S_{\rm fix}(\rho)+E_\rho,\qquad |E_\rho|\le K(f+1).
+\]
+In particular this contrast is at least $f(qa+A_0-W-K)+D'-K$. The $t$-free candidate has contrast $O(\sqrt q)+K$ along the specified even subsequence. When $f>0$, the lower bound is at least $qa-O(1)$, strictly larger at sufficiently large $q$. By eventual flatness all minimizing effective covers on this subsequence have $f=0$. Their normalized contrast is at least $D'-K$, which tends to infinity, and at most $O(\sqrt q)+K$. Therefore
+\begin{equation}\label{intermediate}
+\frac{\DP(G_L,q)-P_0(q)}{T_L(q)}\to+\infty,
+\qquad
+\frac{\DP(G_L,q)-P_0(q)}{qT_L(q)}\to0
+\end{equation}
+along all sufficiently large multiples of $2h$ (take $h=1$ for the fixed witness).
+If the minimum were eventually quasipolynomial with period $b$, on multiples of $2hb$ it would eventually agree with a single polynomial $P$. The first limit forces $\deg(P-P_0)\ge d_L+1$, while the second forces $\deg(P-P_0)\le d_L$, impossible. This proves Theorem \ref{main}(2) and the nontrivial-quotient branch of (3).
+
+\section{The no-finite-quotient branch}
+For completeness, the effective construction of \cite{UndecQuasi} takes an arbitrary finite presentation $\Pi$, forms a marked involution gate and joins it to the fixed local tiling presentation. In the no-nontrivial-finite-quotient branch, the marked involution $t$ and all gate generators are trivial in every finite action. The graph has the preceding triangle and essential-systole properties, with the following additional length controls (proved by the collar projection there): every essential graph cycle of length at most eight is conjugate to $t$ or an objective symbol or their inverses; every essential nine-cycle is either of those types or one of the designated induced nine-cycles for another original generator. Each such other generator except $t$ has its own designated nine-cycle.
+
+For any flat action write $D_y=\sum_y d(\rho(y),1)$ and $D_o=\sum_{u}d(\rho(u),1)$, the second sum over all other original generators except $t$. If both vanish, the action is trivial since these together with $t$ generate the presentation. For every subset, if its fundamental loops are all represented by conjugates of $t$ or objective symbols, or are contractible, the same root-label union bound used earlier gives difference from $q^{c(A)}$ at most $K_A D_y q^{c(A)-1}$. For arbitrary fundamental loops represent each once by a word in the presentation generators, bound its Hamming defect by $K_A(D_y+D_o)$ by telescoping, and obtain the analogous subset bound. Because $t$ is identity, subsets whose simple cycles all have length at most six have precisely $q^{c(A)}$ consistent assignments.
+
+The signed contributions in \eqref{transfer} can now be organized by edge count. All subsets of at most six edges agree with identity. At seven edges, any differing subset must contain an objective seven-cycle and is exactly its edges plus isolated vertices; the odd sign yields total excess $D_y q^{n-7}a^{m-7}$. At eight or nine edges, excluding the directly designated nine-cycles, every fundamental simple cycle is at most nine edges long and is of the short types (a designated nine-cycle would exhaust the subset's edge set). Thus the error is bounded by $K D_y q^{n-6}a^{m-8}$: trivial-image subsets agree exactly and any remaining subset has essential rank at least five. The designated nine-cycles contribute positive excess $D_o q^{n-9}a^{m-9}$. For at least ten edges, use the general word bound and essential rank at least five; the absolute error is at most $K(D_y+D_o)q^{n-6}a^{m-10}$. It follows that
+\begin{align*}
+C_L(H_\rho,q)-P(G_L,q)\ \ge\
+&D_y q^{n-7}a^{m-7}+D_o q^{n-9}a^{m-9}\\
+&-K D_y q^{n-6}a^{m-8}-K(D_y+D_o)q^{n-6}a^{m-10}.
+\end{align*}
+Choose odd $L\ge5$. As $q/a\to0$ and $q^3/a\to0$, both defect coefficients are strictly positive at all sufficiently large $q$ when compared to their respective positive terms. Thus the identity effective cover minimizes, strictly against nontrivial flat actions. Eventual flatness has already excluded all nonflat effective covers, so $\DP(G_L,q)=P(G_L,q)$ eventually in this branch.
+
+Take a fixed odd $L\ge5$ with $3L\ge g$. The map from a finite presentation to the graph of \cite{UndecQuasi} and then to $G_L$ is effective, requiring no test of group-word identities or the existence of finite quotients. The two branches prove that each of eventual quasipolynomiality, eventual polynomiality, and eventual ordinary chromatic equality holds for the output exactly when the input has no nontrivial finite quotient. By \cite[Theorem A]{BW} this property is undecidable. Existence of a nontrivial finite quotient is recursively enumerable by testing finite group tables and generator-image tuples against the finite relator list. If absence were recursively enumerable too, the two searches in parallel would decide it. Thus absence is not recursively enumerable and the effective graph reduction implies that none of the three affirmative recognition languages is recursively enumerable on the promised sparse class. This proves Theorem \ref{main}(3).
+
+\section{Exact eventual quasiperiods}
+Let $p\ge2$ have prime-power factorization $p=\prod_i t_i$, $t_i=p_i^{e_i}$. Use the companion logarithmic-order graph of \cite{Periods}: its triangular complex is the one-point gluing at a vertex $v$ of cyclic-factor presentation complexes, with fundamental group the free product of cyclic groups $C_{t_i}$. Its essential systole is $s=6$, and each factor has a designated essential $s$-cycle representing its element of order $p_i$. Every simple cycle lies entirely in one factor block, and all essential $s$-cycles are induced because a chord would split one into two shorter contractible cycles. The numbers of vertices and edges are $O(1+\log p)$, as the companion uses binary addition-chain presentations of cyclic prime powers with constant-length relators and constant-size collars for each. These structural and size properties do not depend on the palette.
+
+For a flat action, write $B_i$ for the set of nonfree labels in its restriction to factor $i$. Since every nontrivial subgroup of $C_{t_i}$ contains the unique order-$p_i$ subgroup, $B_i$ is exactly the fixed set of the designated order-$p_i$ element, and the fixed set of any nontrivial subgroup of this factor is contained in $B_i$. Let $M$ be the sum of fixed-label counts on all essential $s$-cycles. Then $M\ge\sum_i |B_i|$, and $M=0$ if and only if all factor actions are free. If a nontrivial-image component of an edge subset avoids $v$, it lies in one factor, and its consistent assignment count is at most $|B_i|$ after conjugating to a factor base point. If it contains $v$, its intersections with the blocks are connected (all interblock paths pass through $v$), and the based loop constraints generate the local factor subgroups. Its consistent root-label set is the intersection of these local fixed sets and, since one local subgroup is nontrivial, again has size at most $|B_i|$. Thus for every nontrivial-image subset $N_\rho(A)\le M q^{c(A)-1}$.
+
+Define
+\[
+Q_L(q)=\sum_{A\ \mathrm{trivial\text{-}image}}(-1)^{|A|}a^{m-|A|}q^{c(A)} .
+\]
+Each nontrivial-image subset with exactly $s$ edges is a bare essential $s$-cycle plus isolates, of positive sign, contributing in total $M q^{n-s}a^{m-s}$. All other nontrivial-image subsets have at least $s+1$ edges and rank at least $s-1$, hence their entire absolute contribution is at most $K M q^{n-s}a^{m-s-1}$. Consequently
+\[
+|C_L(H_\rho,q)-Q_L(q)-M q^{n-s}a^{m-s}|\le K M q^{n-s}a^{m-s-1}.
+\]
+At sufficiently large $q$ the excess is strictly positive if $M>0$, and zero if $M=0$. A free factor action exists exactly when $t_i\mid q$, with independent choices across factors since the group is a free product. Thus eventual equality $\DP(G_L,q)=Q_L(q)$ holds exactly for $p\mid q$.
+
+Moreover, for every $q$ there is a candidate action in each factor consisting of as many regular orbits of size $t_i$ as possible and at most $t_i-1$ singleton labels. Its $M$ is bounded by a graph-dependent constant $M_0$. The two-sided estimate implies that every minimizing flat action for sufficiently large $q$ has $M\le3M_0$: its excess is at least half $M q^{n-s}a^{m-s}$, versus at most three halves $M_0 q^{n-s}a^{m-s}$ for the candidate. Hence the union of the nonfree-label sets $U=\bigcup_i B_i$ has bounded size $b\le3M_0$.
+
+As in the underlying companion proof, up to common relabeling, only finitely many patterns of the nonfree labels need to be considered. A pattern records $U=[b]$, each $B_i$, and the actual action of factor $i$ on $B_i$. It is feasible exactly for $q\ge b$ with $q\equiv |B_i|\pmod{t_i}$ for all $i$, by completing each factor independently with regular orbits on its complement. Thus it is eventually feasible on a particular residue class modulo $p$. For fixed pattern, each trivial-image component contributes $q$ assignments, while each nontrivial-image component contributes the cardinality of a local fixed set or intersection of local fixed sets determined by the pattern (the component containing $v$ is based at $v$). Accordingly every $N_\rho(A)$ is polynomial in $q$, and \eqref{transfer} is polynomial in $q$ for the fixed pattern. On each residue class modulo $p$, the minimum of the finite feasible pattern polynomials is eventually one polynomial, since differences of fixed polynomials eventually have constant strict sign or vanish identically. This proves eventual quasipolynomiality with period $p$.
+
+If another eventual period $b$ existed, its polynomial on residue zero would agree with $Q_L$ on infinitely many multiples of $\operatorname{lcm}(b,p)$, so would be identically $Q_L$. If $p\nmid b$, infinitely many multiples of $b$ are not multiples of $p$ and have strict excess, contradiction. Hence every eventual period is a multiple of $p$, and the least period is $p$. With the fixed $L$ above, the graph order is $O_g(1+\log p)$. The trivial period $p=1$ is realized by a tree. This proves Theorem \ref{main}(1).
+
+\section{Scope}
+The result does not claim nonpolynomiality for bipartite graphs, and the oddness of the subdivision length is essential to the sign in the path transfer. It does not imply a uniform onset threshold or an algorithm deciding any of the three properties. Its contribution is that the previous triangle-based pathology and complexity mechanisms persist on a class with arbitrary girth and degeneracy two; no assumption that the minimizer of the original and subdivided graphs has exactly the same cover is used.
+
+\begin{thebibliography}{9}
+\bibitem{Periods} B. Stone, \emph{Logarithmic-order graphs for every eventual DP quasiperiod}, companion manuscript, December 22, 2026 (batch 2244).
+\bibitem{NonQuasi} B. Stone, \emph{The DP color function need not be eventually quasipolynomial}, companion manuscript, December 22, 2026 (batch 2302).
+\bibitem{UndecQuasi} B. Stone, \emph{Undecidability of recognizing eventual DP quasipolynomiality}, companion manuscript, December 22, 2026 (batch 2306).
+\bibitem{Bip} H. Kaul, J. A. Mudrock, G. Sharma and A. Ullyot, \emph{The DP color function of bipartite graphs}, \url{https://arxiv.org/abs/2608.02335} (2026), Question 2.
+\bibitem{DRS} B. Durand, A. Romashchenko and A. Shen, Fixed-point tile sets and their applications, \emph{J. Comput. System Sci.} 78 (2012), 731--764, \url{https://arxiv.org/abs/0910.2415v7}, Proposition 1 and Theorem 12.
+\bibitem{BW} M. R. Bridson and H. Wilton, The triviality problem for profinite completions, \emph{Invent. Math.} 202 (2015), 839--874, \url{https://arxiv.org/abs/1401.2273}, Theorem A.
+\end{thebibliography}
+\end{document}

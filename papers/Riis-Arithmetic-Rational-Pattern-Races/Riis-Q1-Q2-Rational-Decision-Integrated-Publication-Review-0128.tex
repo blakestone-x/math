@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Which Arithmetic and Rational Coins Admit Cyclic Independent Pattern Races?\\Two Questions of Riis and an Effective Decision Theorem}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We address Questions 1 and 2 in Riis's work on independent binary-pattern
+waiting-time races. For the arithmetic biases $p_k$ defined by
+$p_k=(1-p_k)^k$, exactly $k=7$ and $k\ge15$ admit strict cyclic triples.
+At $p_7$ we prove that the two previously exhibited profile triples are
+the only ones, so equal lengths are impossible. We also resolve the
+specific rational bias $p=1/16$: Riis's known unequal-length triangle
+exists, and no equal-length triangle exists at any length. The latter
+exclusion combines a finite cutoff, complete small-composition
+arguments, and a certified exhaustive residual-profile comparison.
+More generally, at every fixed rational unfair bias, comparisons of
+distinct profiles eventually follow mean order if either word is
+sufficiently long. This gives an effective finite algorithm for
+deciding triangle existence at a prescribed rational bias, with or
+without equality constraints on length or letter counts. The proof
+combines exact algebraic and rational profile methods with rigorously
+bounded finite certificates. The original positive examples and
+previous exclusion results of Riis and other cited researchers are
+credited throughout. The companion proof and code volume is part of
+the complete proof package.
+\end{abstract}
+
+\section{Definitions and main statements}
+Different players use independent iid binary streams, each with the
+same probability $p$ of one, $0<p<1$. For a nonempty word $U$, let
+$T_U$ be the waiting time to its first completed occurrence. The
+half-credit race score and its signed version are
+\[
+ W_p(U,V)=\Pr(T_U<T_V)+\tfrac12\Pr(T_U=T_V),
+ \qquad
+ F(U,V)=2W_p(U,V)-1.
+\]
+A strict triangle is an ordered cycle of three words with positive
+signed scores on all three directed edges. The border profile records
+each nonempty prefix that is also a suffix, including the whole word,
+by its length and one-count. The profile determines the waiting-time
+law; two equal profiles tie and therefore cannot be distinct racers
+on a strict triangle. Write $S$ for the set of biases with a strict
+triangle and $\mathcal A$ for those with a strict triangle of three
+equal-length words, as in Riis~\cite{riis}.
+
+Riis's Section 14 asks whether the arithmetic biases admit a strict
+triangle exactly at the stated indices and whether any other profiles
+can cycle at seven (Question 1). His Question 2 asks for an explicit bias
+in $S\setminus\mathcal A$, particularly testing $p=1/16$ and $p_7$.
+The source already proves the positive direction at $p_7$ and at
+all $k\ge15$, the exclusions at $p_1,p_2,p_3,p_5$, and gives explicit
+positive examples at both $p_7$ and $1/16$. The cubic exclusion was
+communicated by Arihant Bansal, as Riis explicitly credits.
+Our contributions are the remaining nine arithmetic exclusions,
+the unrestricted exceptional classification at seven, the complete
+equal-length exclusion at one-sixteenth, and the general effective
+rational-bias theorem. These do not classify all real biases or solve
+the other questions of Section 14.
+
+For $k\in\mathbb Z_{\ge1}$ let $p_k$ be the unique solution of
+$p=(1-p)^k$. 
+\begin{theorem}[Arithmetic classification]\label{arith-class}
+For every positive integer $k$,
+\[
+ p_k\in S\quad\Longleftrightarrow\quad k=7\ \text{or}\ k\ge15.
+\]
+Moreover for each triangle-free arithmetic coin with $k\ge2$, distinct profiles are strictly totally ordered by all pairwise races. At the fair coin $k=1$ the source stochastic order suffices to exclude strict triangles; distinct profiles may tie.
+\end{theorem}
+\begin{theorem}[Unrestricted exceptional coin]\label{arith-seven}
+At $p_7$, precisely two strict triangles of distinct profiles exist up to cyclic rotation. They consist of the profiles of
+\[
+ A_c=1\,0^4\,1\,0^c\,1\,0^4,\qquad
+ B_c=1\,0^{14+c}\,1\,0,\qquad C_c=1\,0^{22+c},
+ \qquad c\in\{1,2\},
+\]
+in the order $A_c\to B_c\to C_c\to A_c$. Every comparison between distinct profiles is strict, and there is no simple cyclic tour through more than three distinct profiles.
+\end{theorem}
+\begin{corollary}\label{arith-bias}
+An explicit unequal-length-only bias is $p_7\in S\setminus\mathcal A$. By complementing all bits, the reflected biases $1-p_k$ obey the corresponding statements.
+\end{corollary}
+The first theorem resolves the equivalence asked in Riis Section 14 Question 1. The second resolves that question's separate uniqueness request at seven, and the corollary answers the request in Question 2 to exhibit any explicit unequal-length-only bias. The remaining candidate $p=1/16$ is settled below. We do not classify all of $S\setminus\mathcal A$. The two $p_7$ examples are Riis's, not new examples discovered here.
+\begin{theorem}[The one-sixteenth coin]\label{p16-main}
+At the Bernoulli bias $p=1/16$, independent binary-pattern races admit a strict triangle, but no strict triangle whose words all have the same length. In the notation of Riis, $1/16\in S\setminus\mathcal A$.
+\end{theorem}
+
+
+For the rational theorem, let $p=a/D$, $1-p=b/D$, with positive coprime
+integers $a,b$, $D=a+b$, and $p\ne1/2$. Write $u_W$ for the full-word
+probability and $\mu_W=\mathbb E T_W$ for the mean waiting time.
+\begin{theorem}\label{rat-main}
+For every rational $p\in(0,1)$ different from $1/2$, an effective constant $S_0(p)$ exists such that if
+\[
+ \max\{-\log u_A,-\log u_B\}\ge S_0(p)
+\]
+and the profiles of $A,B$ are distinct, then $F(A,B)$ has the sign of $\mu_B-\mu_A$. There is no common-length or common-composition assumption.
+\end{theorem}
+\begin{corollary}\label{rat-decidable}
+For every specified rational unfair $p$, existence of a strict triangle is decidable by finite exact computation, both for arbitrary words and with conditions of equal lengths or equal compositions. More precisely, no strict triangle can contain a word of length at least $D(S_0(p)+\log D+1)$.
+\end{corollary}
+
+
+Theorems~\ref{arith-class} and~\ref{arith-seven} with
+Corollary~\ref{arith-bias} answer Question 1 and give the first
+explicit unequal-length-only bias requested by Question 2.
+Theorem~\ref{p16-main} answers its specific rational candidate as well.
+The general rational result, Theorem~\ref{rat-main} and
+Corollary~\ref{rat-decidable}, is an effective decision theorem, not
+a uniform cutoff across different biases.
+
+For readability, the arithmetic case-specific exact proofs are
+supplied in the accompanying supplementary proof volume. Each
+individual case has its complete theorem, analytic infinite-tail
+certificate, finite-profile coverage proof, exact scripts, and
+recorded replay data. In the main text we give the logical assembly
+of those cases, a complete general rational decision argument, and
+the complete residual-profile proof of the last finite one-sixteenth
+range. The four supporting one-sixteenth packets (small-composition
+and cutoff arguments) are likewise in the supplement. The supplement
+is a necessary part of this paper, not merely example data.
+\section{Arithmetic classification: exact case reductions}
+Riis's Theorem 6 \cite{riis} proves that strict triangles occur at $p_7$ and all $p_k$ for $k\ge15$, and strictly orders distinct profiles at $p_2,p_3,p_5$. The fair coin's waiting-time stochastic order excludes strict triangular races. These are prior results, not claims of novelty. The only remaining nontrivial implication is exclusion for $k=4,6,8,9,10,11,12,13,14$; each has its own exact proof packet. The quartic case verifies a previously proposed exclusion in Riis's technical companion, explicitly credited.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+$k$ & strict-order packet & low-scale pool & high rank cutoff\\
+\midrule
+4 & \cite{p4} & through 31 & 32\\
+6 & \cite{p6} & through 44 & 111\\
+8 & \cite{p8} & through 54 & 130\\
+9 & \cite{p9} & through 58 & 160\\
+10 & \cite{p10} & through 64 & 180\\
+11 & \cite{p11} & through 70 & 180\\
+12 & \cite{p12} & through 77 & 160\\
+13 & \cite{p13} & through 83 & 150\\
+14 & \cite{p14} & through 90 & 160\\
+\bottomrule
+\end{tabular}
+\end{center}
+The transition between low pool and high rank cutoff consists of finite separate-scale tournaments. In every packet genuine profiles are covered by explicit period-composition profile generation. Source renewal comparison identities bound interactions between different large scales, and the corrected rank $\mu+J/\mu$ captures comparisons within a large scale once bounded residual differences and algebraic norms separate potential near equalities. Except for the earlier quartic argument, the method explicitly accounts for expanding nonprincipal conjugates. Every finite undecided comparison must be resolved by exact dyadic Laurent residual sign, not floating-point probability sampling. For each purported strict-order packet, complete degree multiset $\{0,\ldots,N-1\}$ of the augmented finite tournament is checked; restriction to genuine profiles remains transitive. The nine cases together with source Theorem 6 and fair order yield both directions of the Theorem~\ref{arith-class}, with all nine companion cases verified in complete exact runs by the authoring research lane and independent internal mathematical and checker-logic audits. The expensive full censuses were not all independently rerun; see the receipts. 
+For Theorem~\ref{arith-seven}, use the unrestricted seventh-power companion proof \cite{p7}. It separates all scales at least 52 from other scales, strictly orders every same-scale group above scale 114 by algebraic rank separation, and checks transitivity at every scale 52 through 114 by exact finite certificates. Its pooled finite tournament through scale 51 has 9440 profile rows, 79919 exact direct signs and 44472161 safe skips, with precisely two strict triangles. Explicit exhaustive enumeration from the backwards edge set records the two profile sets
+\[
+ \{((30,24),),((8,2),(30,18)),((11,5),(30,12))\},
+\quad
+ \{((31,25),),((8,2),(31,19)),((11,5),(31,13))\}
+\]
+in (weight,length) coordinates. Exact directed signs for the explicit source words certify genuine realization. These are the only profile triangles because every true profile lies in the generated superset, and every augmented-tournament triangle is checked. The lengths $(12,18,24)$ and $(13,19,25)$ are distinct, proving the unequal-length corollary. Every vertex of a simple cyclic tour in a tournament belongs to a triangle in its induced finite strong tournament. Hence only the six listed profiles could be involved. Each outside vertex has uniform orientation toward a directed triangle because otherwise it completes a triangle using one of that cycle's edges. Consequently all edges between the two disjoint triangles point uniformly, preventing a cyclic tour through both. This proves the remaining assertion in Theorem~\ref{arith-seven}.
+\input{riis-rational-proof.tex}
+\input{riis-p16-finite-proof.tex}
+\section{Reproduction and verification}
+The immutable companion repository snapshot is commit
+\texttt{892b99e906e9cee88f24f7e66297bc489c41af81}. The accompanying archive contains the
+individual proof sources, PDFs, exact Python scripts, raw or
+summarized replay outputs and independent audit receipts, in
+the original directory structure. It can be generated from the
+public commit as described in the supplementary manifest.
+Each reference to a companion proof below links to its precise
+directory and reproduction instructions. The analytic arguments
+in these packets are required; the computational data alone
+does not establish the infinite-tail or exhaustive-coverage steps.
+
+At $p=1/16$ the complete finite checker regenerates the near-pair
+catalog from scratch. Its recorded output is 5,343 overlaps,
+70,640 recursive nodes, 36 valid residual pairs, 1,980 common-parent
+extensions, and 594 strict corrected-rank inequalities. With
+standard Python 3 and assertions enabled, in the one-sixteenth
+final proof directory run:
+\begin{itemize}
+\item \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-One-Sixteenth-Full-Q2-0119/riis-p16-full-finite-exclusion-checker-games-0117.py}{Full exact finite exclusion checker},
+\href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-One-Sixteenth-Full-Q2-0119/independent-full-finite-exclusion-replay.txt}{independent complete replay};
+\item \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-One-Sixteenth-Full-Q2-0119/riis-p16-independent-parent-extension-checker-games-0120.py}{Independent direct parent/extension checker},
+\href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-One-Sixteenth-Full-Q2-0119/independent-parent-extension-replay.txt}{independent replay};
+\item \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-One-Sixteenth-Full-Q2-0119/riis-p16-known-unequal-triangle-checker-games-0120.py}{Exact check of Riis's original unequal-length example},
+\href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-One-Sixteenth-Full-Q2-0119/independent-source-example-replay.txt}{independent replay}.
+\end{itemize}
+The practical cutoff has separate exact log-lattice contraction
+and modular residual-depth-first-search certificates and
+independent replays. The two-one and three-one packets also
+have complete independent finite replays. For the arithmetic
+cases, all required exact finite authoring-lane runs passed;
+separate internal mathematical and checker-logic reviews and
+specified reducer/constant replays passed. We do not describe
+every expensive arithmetic census as independently rerun from
+scratch. The manifest and case-specific receipts identify which
+steps were actually replayed.
+
+\section{Prior work, current scope and disclosure}
+Riis's work already establishes the positive arithmetic cases
+and the known unequal-length examples at both $p_7$ and $1/16$.
+His Theorem 7 restricts equal-weight profiles with specified
+one-counts and endpoint conditions; our exceptional classification
+removes those restrictions. We credit his renewal identities,
+comparison kernels, common-composition result, the fair-coin
+ordering and previously established transitive arithmetic cases,
+as well as the proposed quartic argument in the source companion.
+The general rational cutoff uses the classical Fine--Wilf
+period theorem and explicit logarithm bounds. The exclusion at
+one-sixteenth is complete and uses both analytic and finite
+certificate steps, not a finite sample. The arithmetic
+classification does not identify all of $S$ at arbitrary real
+bias, and the decision theorem is not evidence that its general
+effective search is practically short. It makes no claim about
+triangle-free isolated irrational biases, all tournaments, or
+other unrelated questions of the source.
+
+Targeted primary-literature checks through December 23, 2026
+found the source's questions and known results but no matching
+complete solution of these remaining cases. This is a bounded
+historical-priority assessment, not a certification of novelty.
+OpenAI generative-language tools materially assisted research,
+proof drafting, exact program development and independent
+internal mathematical and checker-logic review.
+The linked proof and replay records state what was verified;
+external peer review and a complete Lean formalization of the
+new theorems are not asserted.
+
+\begin{thebibliography}{99}
+\bibitem{riis} S. Riis, \emph{Which coins admit cyclic races?},
+arXiv:2612.33153v1, especially Sections 6, 9--11 and 14.
+\url{https://arxiv.org/abs/2612.33153v1}.
+\bibitem{comp} S. Riis, Technical companion and certificates,
+Zenodo 25448693, \url{https://github.com/SR123/which-coins-admit-cyclic-races},
+especially \texttt{paper/details/cubic.tex}.
+\bibitem{FW} N. J. Fine and H. S. Wilf, Uniqueness theorems for periodic functions,
+Proceedings of the American Mathematical Society 16 (1965), 109--114,
+\href{https://doi.org/10.1090/S0002-9939-1965-0174934-9}{doi:10.1090/S0002-9939-1965-0174934-9}.
+\bibitem{BMS} Y. Bugeaud, M. Mignotte and S. Siksek,
+Classical and modular approaches to exponential Diophantine equations I:
+Fibonacci and Lucas perfect powers, Theorem 9.4,
+\url{https://arxiv.org/abs/math/0403046}.
+\bibitem{p4} B. Stone, \emph{Quartic arithmetic coin: strict total order}, supplementary proof and certificate packet (December 2026). \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-Quartic-Arithmetic-Coin-2135/README.md}{Exact proof, source, scripts and verification records}.
+\bibitem{p6} B. Stone, \emph{A strict total order for the sextic arithmetic coin}, supplementary proof and certificate packet (December 2026). \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-Sextic-Arithmetic-Coin-2228/README.md}{Exact proof, source, scripts and verification records}.
+\bibitem{p7} B. Stone, \emph{The only two cyclic profile triples of the seventh arithmetic coin}, supplementary proof and certificate packet (December 2026). \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-Seventh-Arithmetic-Coin-Full-Classification-0003/README.md}{Exact proof, source, scripts and verification records}.
+\bibitem{p8} B. Stone, \emph{An octic arithmetic coin orders independent pattern races}, supplementary proof and certificate packet (December 2026). \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-Octic-Arithmetic-Coin-2255/README.md}{Exact proof, source, scripts and verification records}.
+\bibitem{p9} B. Stone, \emph{A strict total order for the nonic arithmetic coin}, supplementary proof and certificate packet (December 2026). \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-Nonic-Arithmetic-Coin-2325/README.md}{Exact proof, source, scripts and verification records}.
+\bibitem{p10} B. Stone, \emph{A strict total order for the decic arithmetic coin}, supplementary proof and certificate packet (December 2026). \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-Decic-Arithmetic-Coin-2357/README.md}{Exact proof, source, scripts and verification records}.
+\bibitem{p11} B. Stone, \emph{A strict total order for the undecic arithmetic coin}, supplementary proof and certificate packet (December 2026). \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-Undecic-Arithmetic-Coin-0001/README.md}{Exact proof, source, scripts and verification records}.
+\bibitem{p12} B. Stone, \emph{A strict total order for the dodecic arithmetic coin}, supplementary proof and certificate packet (December 2026). \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-Dodecic-Arithmetic-Coin-0004/README.md}{Exact proof, source, scripts and verification records}.
+\bibitem{p13} B. Stone, \emph{A strict total order for the tridecic arithmetic coin}, supplementary proof and certificate packet (December 2026). \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-Tridecic-Arithmetic-Coin-0015/README.md}{Exact proof, source, scripts and verification records}.
+\bibitem{p14} B. Stone, \emph{A strict total order for the fourteenth-power arithmetic coin}, supplementary proof and certificate packet (December 2026). \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-Fourteenth-Power-Arithmetic-Coin-0016/README.md}{Exact proof, source, scripts and verification records}.
+\bibitem{two} B. Stone, \emph{Rational bias separates border-profile means, and the two-one exclusion at the one-sixteenth coin}, supplementary proof and certificate packet (December 2026). \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-Rational-Mean-Injectivity-p16-Two-One-0043/README.md}{Exact proof, source, scripts and verification records}.
+\bibitem{three} B. Stone, \emph{The three-one exclusion for independent races at the one-sixteenth coin}, supplementary proof and certificate packet (December 2026). \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-p16-Three-One-0045/README.md}{Exact proof, source, scripts and verification records}.
+\bibitem{global} B. Stone, \emph{An effective global tail exclusion for equal-length races at the one-sixteenth coin}, supplementary proof and certificate packet (December 2026). \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-p16-Global-Effective-Tail-0101/README.md}{Exact proof, source, scripts and verification records}.
+\bibitem{practical} B. Stone, \emph{A 56-bit cutoff for equal-length independent races at the one-sixteenth coin}, supplementary proof and certificate packet (December 2026). \href{https://github.com/blakestone-x/math/blob/892b99e906e9cee88f24f7e66297bc489c41af81/Combinatorial-Games/Riis-p16-Practical-Cutoff-0112/README.md}{Exact proof, source, scripts and verification records}.
+\end{thebibliography}
+\end{document}

@@ -512,3 +512,6 @@ Additional audited results will be added in subsequent batches.
 
 - [Exact eventual covering-family minimum and three-coordinate classification](../../Graph-Coloring/Covering-Families-Exact-Eventual-Rank-0127/README.md). The full Cartesian-product threshold remains open.
 - [Riis first cycling-bias gap closed](../../Combinatorial-Games/Riis-First-Cycling-Bias-Gap-Closed-0131/README.md); exact endpoint open.
+
+- [DP-color-function pathology transfer to arbitrary girth and degeneracy two](../../Graph-Coloring/DP-Color-Functions-Sparse-High-Girth-Pathology-0136/README.md).
+- [Exact lattice-covering difference-polytope extrema](../../Convex-Geometry/Lattice-Covering-Difference-Polytope-0137/README.md): explicitly credited corollary/application of Xue, not a new covering criterion.

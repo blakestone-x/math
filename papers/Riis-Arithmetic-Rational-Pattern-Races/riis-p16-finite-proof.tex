@@ -1,0 +1,174 @@
+\section{The one-sixteenth bias: finite problem and dependencies}
+Different racers use independent Bernoulli streams with the same bias. For a word $W$, let $T_W$ be its first completion time. A win uses half credit for a tie, so the strict signed score is
+\[
+ F(A,B)=\Pr(T_A<T_B)-\Pr(T_A>T_B).
+\]
+A border profile records every nonempty prefix that is also a suffix, including the whole word, as its counts $(z,o)$ (equivalently length $j=z+o$ and one-count $o$). The reciprocal border probability at this bias is $h(z,o)=16^o(16/15)^z$. Put $\mu=\sum h$ and $J=\sum jh$ over all borders, and define the corrected rank $R=\mu+J/\mu$. The waiting-time distribution is determined by the profile; two identical profiles tie by independence and hence cannot both appear on a strict triangle.
+
+Riis~\cite[Sections 9,14]{riis} shows that every equal-length strict triangle at $p=1/16$ has common composition. His Question 2 asks whether this particular rational bias requires unequal lengths, giving the known strict triangle
+\[
+ \mathtt{0011000}\ \to\ 0^{22}1\,0^{22}\ \to\ 0^5 1\,0^{41}\ \to\ \mathtt{0011000}.
+\]
+We rely on the source for that existence example, not as a new discovery. The source also proves the first possible length of an equal-length triangle is 16.
+
+Lemma~\ref{rat-inject} and the two-one exclusion in the supporting proof~\cite{two} establish that distinct profiles at this rational bias have different exact means and that for each length there is no strict triangle using at most two ones at common composition. The three-one theorem~\cite{three} excludes every length with exactly three ones at common composition. The global tail theorem~\cite{global} and its exact practical contraction~\cite{practical} prove that every common-composition comparison of distinct profiles strictly follows increasing mean order when the common full reciprocal probability has bit-weight at least 56. These are distinct, exact dependencies; none of them separately is claimed to settle the full finite problem.
+
+Consequently it remains to prove the following finite theorem.
+\begin{theorem}\label{p16-finite}
+For every mixed common composition $(Z,O)$ satisfying
+\[
+ O\ge4,\quad Z\ge1,\quad n=Z+O\ge16,\qquad
+ W=4O+Z\log_2(16/15)<56,
+\]
+the distinct profiles at this composition have strict race comparisons in increasing corrected-rank order.
+\end{theorem}
+This range includes only finitely many compositions; $O\le13$ and $n<616$. In fact combining the three-one exclusion with the 56-bit cutoff already excludes every length $n\ge434$, since $16^{434}\ge 2^{56}15^{430}$ (exactly checked), and larger one-counts only decrease the full probability for fixed length. The finite theorem below covers the whole stated bit-weight range instead of depending on the sharpened length limit.
+
+\section{Necessary small-gap conditions for a rank failure}
+Write $u=p^Oq^Z$, with $p=1/16,q=15/16$, and $H=u^{-1}$. For any mixed word a proper border containing a positive number of ones cannot coexist with another border of the same positive one-count: the smaller prefix and suffix would place the identical finite nonempty set of one positions at a nonzero shift within the larger border. The same assertion holds for positive zero-counts. In particular every proper positive-one border of a word with $O$ ones omits a distinct positive count $1,\ldots,O-1$. Its normalized mass $uh_j$ is at most $p^{O-o_j}$. The pure-zero-chain normalized mass is bounded by $p^O/(1-q)=16p^O$. Thus
+\[
+ C=u\mu\le1+\frac1{15}+\frac1{4096}<\frac98.
+\]
+Also $u\le16^{-4}<1/256$, and $nu<16/16^4<1/32$: for fixed $O$ and $n\ge16$, $(n+1)q/n<1$, while increasing $O$ decreases the probability. These bounds apply uniformly to Theorem~\ref{p16-finite}.
+
+We use the exact source score identity and kernel estimates from Riis's companion~\cite[cubic.tex]{comp}, with constants verified as in~\cite{two}. In our range the positive nondecreasing opponent kernel obeys
+\[
+ F=\sum_j(h_{B,j}-h_{A,j})G_j,\qquad
+ \max_j |G_j/G_0-1|\le2nu,\qquad
+ |\mu_A(G_j-G_{j-1})/G_0-1|\le24nu.
+ \tag{P1}
+\]
+For completeness, the source renewal and lower-kernel inequalities imply
+\[
+ x=\Pr(T_A>T_B)\ge\frac{1-u-2nC_AC_Bu}{C_A+C_B},\qquad
+ \mu_A G_0\ge(1-u)x-2nu>\frac13,
+\]
+using $C_A,C_B\le9/8$, $u\le1/256$, $nu\le1/32$. Its increment error
+\[
+ |\mu_A(G_j-G_{j-1})-G_j|\le [2(n-1)+4C_AD_A]u^2,\quad D_A=n-J_A/\mu_A\le n
+\]
+after division by $G_0$ is at most $22nu$. Summing gives maximum variation at most $nu(1+22nu)/(1-nu)<2nu$, and the second increment bound of (P1). These rational constant inequalities are repeated in the checker.
+
+Let the signed profile difference have
+\[
+ V=\mu_B-\mu_A,\qquad S=\sum_j|h_{B,j}-h_{A,j}|,\qquad \Delta K=J_B/\mu_B-J_A/\mu_A.
+\]
+By injectivity, $V\ne0$ for distinct genuine profiles. Equations (P1) give
+\[
+ |F/G_0-V|\le2nuS,\qquad |\Delta K|\le nuS. \tag{P2}
+\]
+The second follows from
+\[
+ \Delta K=\frac{\sum_j(j-K_B)(h_{B,j}-h_{A,j})}{\mu_A},\qquad
+ K_B=J_B/\mu_B\in[1,n],\quad\mu_A\ge1/u.
+\]
+If the actual strict score disagrees with the corrected rank order, including any exact rank or score tie, then necessarily $|V|\le2nuS$: otherwise both sign($F$) and sign($\Delta R$), $\Delta R=V+\Delta K$, agree strictly with sign($V$).
+
+Moreover replacing the kernel by $1+j/\mu_A$ in (P1) costs at most $24n^2u^2 S$. The resulting affine comparison equals
+\[
+ V+(J_B-J_A)/\mu_A=(1+K_B/\mu_A)\Delta R-(K_B/\mu_A)\Delta K.
+\]
+The final term has magnitude at most $n^2u^2S$. Therefore
+\begin{equation}\label{p16-rank}
+ |\Delta R|>25n^2u^2S
+\end{equation}
+is sufficient for strict actual score and rank agreement. Every inequality is strict on the acceptance side; an equality or undecided case is never silently classified.
+
+There is a further direct skip. If all upper suffix sums $\sum_{j\ge t}(h_{B,j}-h_{A,j})$ have the weak sign of $V$, then (P1) and summation by parts imply strict sign agreement for the actual score, since $G_0>0$, $V\ne0$. The first moment difference $\Delta J$ also has that sign. Since $\mu_A\ge1/u>n$, the identity
+\[
+ \Delta R=(1-K_B/\mu_A)V+\Delta J/\mu_A
+\]
+shows strict rank agreement as well. Pure same-letter runs have nested profiles, giving this direct case. A pure run versus a mixed top obtained by adding one opposite letter has its entire pure mean strictly smaller than the mixed top reciprocal at the next larger length, so their suffix sums also have one sign. Opposite pure runs of length one are ordered at that one length. These are exactly the canonical dominance cases used in~\cite{global,practical}.
+
+\section{Reducing all pairs to residual profiles and their common parents}
+Given two distinct full profiles of common composition, repeatedly remove their common largest entries, including the full entry. The two remaining lists are genuine border profiles or empty: the smaller borders of a word are precisely the smaller borders of any retained larger border. Identical lists would have meant identical full profiles; if one residual list is empty, the suffix-sum dominance applies. Otherwise their tops are distinct compositions $U,V$.
+
+Let $C$ be the last removed common entry, i.e. the smallest of that common chain of entries larger than both differing tops. In the two genuine prefix words of composition $C$, the tops $U,V$ are their respective largest proper borders. Every further common entry above $C$ can subsequently be appended to both lists as a larger common top, and at each stage the preceding top is the largest proper border of the new prefix. Thus we can cover all original comparisons by
+\begin{enumerate}
+\item searching distinct-top residual pairs capable of $|V_{\rm mean}|\le2nuS$ in any allowed common full composition, using necessary conditions on their immediate common parent $C$;
+\item enumerating their possible immediate common parents, and then every possible larger shared extension up to the full bit-weight bound.
+\end{enumerate}
+All shared added entries cancel in $V_{\rm mean}$ and in the lengthwise signed difference defining $S$, so these quantities are unchanged throughout an extension. This is the crucial avoidance of enumerating full words or full tournaments.
+
+\subsection{Necessary parent composition constraints}
+For a top composition $U=(z,o)$ of length $m=z+o$ and a proposed immediate parent $C=(Z,O)$ of length $N=Z+O>m$, there are two cases. If $N\ge2m$, disjoint copies of the border require $Z\ge2z,O\ge2o$. Otherwise, the least period of the parent has length $d=N-m<m$, and counts
+\[
+ (d_z,d_o)=(Z-z,O-o).
+\]
+For a mixed parent these are both positive (otherwise the parent is pure by periodicity). Set $k=\lfloor N/d\rfloor$, remainder counts $(r_z,r_o)=(Z-kd_z,O-kd_o)$. They must be nonnegative and componentwise at most the period counts. By Fine--Wilf, exactly the borders of length at least $d$ are the full entry and the successive entries
+\[
+ (Z-id_z,O-id_o),\qquad 1\le i\le k-1 .
+\]
+So the profile of $U$ must start (in decreasing-length order) with these entries, all subsequent entries must have lengths $<d$, and the remainder entry must occur if nonempty. The checker tests all these necessary conditions when actual residual profile lists are available. Pure common parents could only have pure same-letter residuals, which were already disposed of by nested dominance. All conditions here and below are necessary for genuine words; using a superset of profiles or parent possibilities cannot omit a genuine comparison.
+
+\subsection{A computable upper bound on original $nu$}
+For any proposed intermediate composition $C=(Z,O)$, every admissible final composition containing it must have at least $Z$ zeros, $O$ ones, four ones total, one zero, and length at least 16. Define
+\[
+ O_0=\max(O,4),\quad Z_0=\max(Z,1,16-O_0),\quad n_0=O_0+Z_0.
+\]
+This is the minimal possible probability-weight composition among those requirements: replacing excess ones by zeros to reach the same length improves the probability because $p<q$, and then deleting any further surplus zeros down to these lower bounds improves the probability. The same changes do not decrease $nu$, since at fixed length they increase $u$, and the function $nq^n$ decreases for $n\ge16$. (The maxima at 15 and 16 have the same value, and our lengths are at least 16.) If the minimal composition already has bit-weight $\ge56$, no admissible final composition exists. Otherwise
+\[
+ n u\le n_0p^{O_0}q^{Z_0}.
+\]
+The checker defines $b(C)$ as this value rounded upwards to the dyadic grid of scale $2^{160}$, or zero if no admissible final composition exists. It is nonincreasing in the componentwise lower-bound composition $C$: the constraints on possible final compositions are nested, and we have just computed the maximum over all of them, before upward rounding.
+
+Precompute, for every possible top composition, the list of its potential mixed overlap-parent compositions by the count and remainder conditions above, retaining parents with $b(C)>0$. A disjoint parent is bounded by the immediate minimal composition $2U$ (coordinatewise). Thus the maximum possible original $nu$ for a single residual top $U$ is bounded by $b_1(U)$, the maximum of $b(2U)$ and $b(C)$ over this overlap-parent list. For a pair of tops $U,V$, use $b_2(U,V)$ defined as the maximum of:
+\begin{itemize}
+\item $b(2\max(U,V))$, the case when both parents are disjoint, with coordinatewise maximum;
+\item $b(C)$ over overlap parents of $U$ which are either overlap parents of $V$ or satisfy $C\ge2V$ componentwise;
+\item the symmetric list with $U,V$ exchanged.
+\end{itemize}
+These are finite exact integer comparisons of upper bounds on a common $C$. The construction covers all actual parent possibilities and permits spurious ones. In particular if it is zero no such actual pair of residuals can have an admissible final composition.
+
+\section{The complete exact residual catalog}
+The certificate enumerates every possible nonempty top composition of bit-weight at most 56, using $16^{z+o}\le2^{56}15^z$ and $z\le11\cdot56$. All border masses and means are exact integers scaled by $D_0=15^{11\cdot56}$. We reuse the independently checked disjoint/period descriptor search of~\cite{practical}; we describe the refinements and full coverage here.
+
+A descriptor consists of a known prefix of the decreasing-length border-entry list and its sum of scaled reciprocals, plus an unknown shorter-profile state. A state records zero and one caps, length cap, and required entries. It is the superset of genuine profiles satisfying these caps and containing those entries, allowing the empty profile only if no entry is required. Maximal and minimal possible mean bounds are computed exactly: the lower bound is the sum of required reciprocals, and the upper bound is the maximum of the two pure-run means at their caps and twice the largest possible mixed reciprocal at the caps (as proved in~\cite{practical}, using $u\mu\le2$ for mixed words). Required entries must obey the caps, have distinct lengths and nested increasing counts, with strictly increasing values wherever a letter-count is positive. The latter condition was proved above by translated nonempty sets of positions.
+
+For an actual top composition, its complete covering union of descriptors is as follows. A pure run is exact. For a mixed word whose largest proper border is absent or disjoint, the known prefix is the full entry and the unknown state has caps equal to half the full counts and length, rounded down; this is necessary from disjointness. For an overlapping least period $(d_z,d_o)$, enumerate the composition and remainder conditions of the preceding section. The known prefix is the exact chain of $k$ long borders; any required entry of length $\ge d$ must occur in that chain. The unknown shorter profile has length $<d$, counts at most the period counts, and must include the remainder if nonempty. As a useful further necessary restriction, its positive counts must be strictly smaller than those of the smallest known long border $(d_z+r_z,d_o+r_o)$, by the strict count lemma; the implemented shorter caps are
+\[
+ \min(d_z,d_z+r_z-1),\qquad \min(d_o,d_o+r_o-1).
+\]
+All still required shorter entries are kept. These descriptors may include spurious profiles but form a proved superset. Their recursive expansion by possible smaller top compositions terminates, since the short-state composition weight is at most half the current top weight. To corroborate the formula, the checker also enumerates all 32,766 binary words of lengths one through 14, verifies coverage for their 1,592 distinct admissible profiles, and checks the parent relation at every mixed top in this set. This is a sanity check, not the completeness argument for larger lengths.
+
+\paragraph{Root sweep.}
+For each top composition $U$ and descriptor with scaled mean interval $[l,u]$, use the widened interval
+\[
+ [l-\lceil 2b_1(U)u\rceil,\ u+\lceil 2b_1(U)u\rceil].
+\]
+For any actual pair satisfying the necessary condition $|V_{\rm mean}|\le2nuS\le2nu(\mu_U+\mu_V)$, these two widened intervals overlap, since each true mean's radius can be chosen as $2nu$ times itself and $nu\le b_1$ on each side. Thus the exact interval-overlap sweep cannot miss a prospective rank failure.
+
+Group top reciprocals by their integer bit-weight bands. Process windows containing the largest band and the six preceding bands. If two top bands differ by seven or more, their reciprocals differ by at least a factor of 64, so their original residual means differ by at least $3H_{\max}/4$ from $\mu\in[H,16H]$. Yet $2nuS\le64nu H_{\max}\le H_{\max}/64$ because $nu\le16/16^4$ for admissible full compositions. Such a pair cannot be relevant. For every window, sort the exact widened descriptor intervals by their lower endpoints and maintain active intervals with later upper endpoints. Compare only distinct top compositions, taking each pair at its largest top band. Omit the exact pure dominance cases; if both tops are pure same-letter, nested dominance applies for any parent and kernel. Compute $b_2(U,V)$ for every candidate top pair from the necessary common-parent constraints. A zero bound rejects it. For the two ordinary (unwidened) descriptor upper mean bounds $u_A,u_B$, set integer tolerance
+\[
+ T=\left\lceil 2b_2(U,V)(u_A+u_B)\right\rceil .
+\]
+If the ordinary intervals are farther apart than $T$, reject. Otherwise every actual completion of this pair which can be a rank failure has nonzero scaled mean difference at most $T$ in absolute value.
+
+\paragraph{Recursive search and exact pruning.}
+For two known contributions $P_A,P_B$ with unknown tail intervals $[l_A,u_A],[l_B,u_B]$, check if the difference interval
+\[
+ [P_A-P_B+l_A-u_B,\ P_A-P_B+u_A-l_B]
+\]
+meets $[-T,T]$. More powerfully, if $z_A,z_B$ are the zero caps of the two remaining tail states, the unknown difference is an integer multiple of
+\[
+ g=16\cdot15^{11\cdot56-\max(z_A,z_B)}
+\]
+in scaled units, because every reciprocal numerator has a factor 16 and its zero-count is capped. Reduce the known difference modulo $g$. Its minimum distance for a \emph{nonzero} total is the smaller distance to a multiple of $g$ if the residue is nonzero, and $g$ if the residue is zero. When that distance exceeds $T$, reject. A zero total cannot correspond to a genuine pair of distinct residual tops by rational mean injectivity. This safe modular pruning is exact, not a numerical near-zero test.
+
+Otherwise branch on the wider remaining state interval. The needed range for that unknown child's mean is obtained by subtracting the two known contributions and taking the other unknown interval expanded by $T$. Enumerate its possible top compositions by binary search in the global sorted top-reciprocal list: if the required mean is in $[L,U]$, its nonempty reciprocal must be in $[L/16,U]$. Check the caps and inherited requirements and expand that top into the exhaustive covering descriptors, including empty if allowed. Intersect their exact mean intervals with the needed range. Repeat on every surviving branch. All branches shrink the finite profile states. Thus any genuine completion with a prospective rank failure eventually survives to a pair of complete lists.
+
+At a complete pair, discard exact zero differences (impossible genuine), compute the lengthwise signed reciprocal differences and their sum of absolute magnitudes $S$. If all suffix sums have one sign, discard by strict score/rank dominance. Otherwise retain only pairs with $|V_{\rm mean}|\le2 b_2 S$. For each such pair enumerate every possible immediate common parent of the two actual candidate lists, using the necessary profile-level chain and remainder checks and the bound $|V_{\rm mean}|\le2b(C) S$. The parents are enumerated as the union of overlap-parent maps on either side plus all componentwise disjoint parents below the bit cap. For fixed one-count the disjoint enumeration can stop once the $b$ bound fails, since increasing the zero-count weakens it. Exact duplicate list pairs are removed only after the first full evaluation (their tops, bounds and parent possibilities are identical); no approximation depends on the order of traversal.
+
+The finite catalog returns only 36 residual list pairs with a possible immediate common parent. All have one one in each top. The total of their immediate common-parent lists is 1980. Importantly these are \emph{not} assumptions about the remaining possibilities; they are outputs of the complete necessary-condition finite search over arbitrary residual counts and border configurations.
+
+\section{Shared extensions and corrected-rank certificate}
+For each catalog pair and each immediate common parent, prepend that parent entry to both decreasing-length lists. Recursively enumerate every possible larger common parent, by the same exhaustive disjoint-composition enumeration or overlap-parent map, testing the long-chain and remainder conditions on both current lists. They are necessary for a genuine extension. The composition weight strictly increases and remains below the full bound, so the tree is finite. Duplicate pairs of full lists are deduplicated. Since adding a common top changes neither the signed residual difference $V_{\rm mean}$ nor its absolute mass sum $S$, if $|V_{\rm mean}|>2b(C) S$ at a current shared top then no future admissible full composition containing it can fail the corrected rank bound; the entire branch is prunable by (P2). This uses the upper bound on $nu$ for all its supercompositions, not just for this intermediate top.
+
+Whenever the current common top itself satisfies the original finite constraints ($O\ge4,Z\ge1,n\ge16,W<56$), compute its exact $u=15^Z/16^n$. If $|V_{\rm mean}|>2nuS$ then agreement already follows from (P2). In every other case calculate both exact corrected ranks as rational numbers from the scaled mean and weighted moment of the complete lists and test the strict inequality \eqref{p16-rank}. This procedure treats a rank tie as failure of the inequality, rather than resolving ties by a numerical convention. The certificate requires every tested inequality to pass; it does not estimate a race sign from a floating point evaluation. All possible genuine rank failures of Theorem~\ref{p16-finite} would have survived to this stage, by the parent-chain argument and complete residual catalog.
+
+The attached exact checker reports 1980 unique shared extension pairs in total (their larger extensions are either inadmissible or excluded by the bound). Of these, 594 satisfy the necessary full-composition near-mean condition and reach the corrected-rank gate. Every one satisfies the strict inequality \eqref{p16-rank}; no direct race-score evaluations are needed. Thus there are no rank inversions and no rank or score ties in this range. Artificial profiles introduced by necessary-condition superset descriptors need not be realizable: every inequality is valid for every genuine pair and the checker proves it for the whole surviving finite superset. Therefore Theorem~\ref{p16-finite} holds.
+
+\section{Conclusion}
+A strict equal-length triangle at $p=1/16$ must have common composition by the source, length at least 16, and distinct profiles. If it has at most three ones it is excluded by the two- and three-one theorems~\cite{two,three}. If its full bit-weight is at least 56, it is excluded by strict mean order~\cite{practical}. Otherwise it falls under Theorem~\ref{p16-finite}, whose strict corrected rank order also excludes a triangle. These possibilities exhaust all equal-length triangles. The unequal-length triangle already demonstrated in Riis's source therefore shows that $p=1/16$ is a bias requiring unequal lengths, as asked in the first candidate of Question 2. This establishes Theorem~\ref{p16-main}.
+
+
