@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Unconditional Finite Reduction and Exact Decidability\\of the Fixed-Excess Fejes T\'oth Angle-Sum Conjecture}
+\author{Blake Stone\\\small Independent mathematical research, AI-assisted proof development}
+\date{23 December 2026 (internal-review version)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We remove the smaller-excess hypothesis from the conditional finite-dimensional reduction for the Fejes T\'oth angle-sum conjecture and obtain an exact terminating decision procedure at each fixed excess $k=N-d$. The proof lifts a counterexample at lower excess by adjoining doubled orthogonal axes. An algebraic quadrant-counting recurrence then decides strict violation of the prescribed angle bound without trigonometric functions or irrational coefficients. The resulting algorithm is theoretical; it does not settle the conjecture at excess three or assert practical feasibility.
+\end{abstract}
+\section{Unconditional finite cutoff}
+For $N=d+k$ lines represented by unit vectors $x_1,\ldots,x_N\in\mathbb R^d$ define
+\[
+ D=\sum_{i<j}\arcsin|x_i\cdot x_j|.
+\]
+For $d\ge k$ the natural balanced repeated-basis angle-sum conjecture \cite{BM,LM} is equivalent to the assertion
+\[
+ \mathcal F_k:\quad D\ge k\pi/2\qquad\text{for every }d\ge k.
+\]
+The first two excesses were established in the companion result \cite{Excess} (including the trivial rank-one case for two lines). In \cite{Cutoff} we established the conditional finite cutoff: if $\mathcal F_j$ holds for all $1\le j<k$, $k\ge3$, then any failure of $\mathcal F_k$ has a counterexample with $N<4\pi k^2/3$. The special excess-three cutoff is $N\le34$. Here we eliminate the condition for the general finite reduction, and give an exact algorithm. The algebraic decision tool itself is classical real closed field quantifier elimination.
+
+\begin{theorem}\label{thm:uncond}
+For every positive integer $k$, if $\mathcal F_k$ fails, it has a counterexample with $d=N-k\ge k$ and $N<4\pi k^2/3$.
+\end{theorem}
+\begin{proof}
+The claim is vacuous for $k=1,2$ by \cite{Excess}. Use strong induction and suppose it holds at all smaller excesses. If these smaller assertions are all true, apply the conditional cutoff in \cite{Cutoff}.
+
+Otherwise take a false $\mathcal F_j$ with $1\le j<k$. Its induction-bound counterexample has $N_j=d_j+j<4\pi j^2/3$ and $d_j\ge j$. Adjoin $k-j$ new axes, all mutually orthogonal and perpendicular to the original space, with each new axis represented twice. The lifted configuration has
+\[
+ d'=d_j+k-j\ge k,\qquad N'=N_j+2(k-j)=d'+k.
+\]
+All cross-axes deficits involving a new direction and a distinct direction are zero; the two copies of each new axis contribute $\pi/2$. Hence $D'=D+(k-j)\pi/2<k\pi/2$. Its size bound is
+\[
+ N'<4\pi j^2/3+2(k-j)<4\pi k^2/3,
+\]
+where the final gap equals $(k-j)[(4\pi/3)(k+j)-2]>0$. This proves the theorem.
+\end{proof}
+In particular truth at a higher excess implies truth at all lower excesses.
+
+\section{Exact finite-case angle comparison}
+\begin{lemma}\label{lem:finite}
+For fixed positive integers $d,N,k$, the existence of $N$ lines in $\mathbb R^d$ whose unordered arcsine deficit is strictly less than $k\pi/2$ can be decided by a finite system of real polynomial constraints with rational coefficients and Boolean operations.
+\end{lemma}
+\begin{proof}
+Use a real symmetric $N\times N$ Gram matrix $G$ with diagonal one, positive semidefinite and rank at most $d$. These conditions are algebraic: require every principal minor to be nonnegative and every $(d+1)$-row-and-column minor to vanish (the rank condition is vacuous if $d\ge N$). Every such matrix factors as a Gram matrix of unit vectors in dimension at most $d$ and hence in $\mathbb R^d$; conversely every configuration produces one. Coincident lines and lower-dimensional spans are allowed.
+
+Enumerate the $m=\binom N2$ unordered pairs in any fixed order. For pair $r$ corresponding to $ij$, use variables $a_r,b_r\ge0$ with
+\[
+ a_r^2=G_{ij}^2,\qquad a_r^2+b_r^2=1.
+\]
+Thus $a_r=|G_{ij}|$, $b_r=\sqrt{1-a_r^2}$. Mathematically put $\theta_r=\arcsin a_r\in[0,\pi/2]$, but the polynomial system need never evaluate this angle. Define the cumulative coordinates of a complex product using
+\[
+ R_0=1,\ I_0=0,\qquad
+ R_r=b_rR_{r-1}-a_rI_{r-1},\quad
+ I_r=a_rR_{r-1}+b_rI_{r-1}.
+\]
+They satisfy $R_r+iI_r=\exp(iS_r)$ with $S_r=\sum_{t=1}^r\theta_t$, so $R_r^2+I_r^2=1$. The winding count is recovered from the following four half-open quadrant predicates on the unit circle:
+\[
+\begin{array}{c|cc}
+ Q_0&R>0&I\ge0\\
+ Q_1&R\le0&I>0\\
+ Q_2&R<0&I\le0\\
+ Q_3&R\ge0&I<0.
+\end{array}
+\]
+Each endpoint lies in the quadrant beginning at that coordinate axis: for instance $(0,1)$ lies in $Q_1$, not $Q_0$.
+
+Enumerate the finite set of integer paths with $q_0=0$, each $q_r-q_{r-1}\in\{0,1\}$, and require $Q_{q_r\bmod4}(R_r,I_r)$ at every step. The actual path $q_r=\lfloor 2S_r/\pi\rfloor$ satisfies these conditions, because the angle increments are all in $[0,\pi/2]$. This includes both endpoints of that increment interval and any exact crossing of an axis. Conversely the path is unique: given the previous index, the two candidates have distinct residues modulo four, so exactly one matches the unique quadrant of the current point. Therefore any path satisfying the predicates equals the actual winding count. Add the condition $q_m\le k-1$ to the enumeration. This is precisely $S_m<k\pi/2$; an equality at the threshold has index $k$ and is excluded.
+
+The system is a finite disjunction over the paths conjoined with the rational polynomial equalities and inequalities for the Gram matrix and recurrences. There is no unbounded integer variable and no occurrence of $\pi$ in its coefficients. Quantifier elimination over the real closed field decides the resulting existential formula.
+\end{proof}
+
+\section{Decision theorem}
+\begin{theorem}
+For every fixed positive integer $k$, there is an exact terminating algorithm deciding $\mathcal F_k$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:uncond} it suffices to apply Lemma~\ref{lem:finite} for
+\[
+ k\le d\le \left\lfloor\frac{88}{21}k^2\right\rfloor-k,\qquad N=d+k,
+\]
+using $\pi<22/7$. Testing any extra boundary integer causes no issue. If a counterexample is found the answer is false; if none is found the answer is true. The finite number of calls and decidability of each yield termination. At excess three one can use the sharper cutoff $3\le d\le31$ from \cite{Cutoff}.
+\end{proof}
+This is an algorithmic decidability result, not a claim that the remaining finite instances are computationally easy or all resolved. Nor does it give a single finite dimension bound for all excesses simultaneously. A targeted search on 23 December 2026 for Fejes T\'oth angle sum, fixed excess, exact decision, and quantifier elimination located prior analytic/LP approaches but no matching fixed-excess decision theorem; priority remains provisional pending external review.
+
+\begin{thebibliography}{9}
+\bibitem{BM} D. Bilyk and R. W. Matzke, \emph{On the Fejes T\'oth problem about the sum of angles between lines}, Proc. Amer. Math. Soc. \textbf{147} (2019), 51--59, \href{https://arxiv.org/abs/1801.07837}{arXiv:1801.07837}.
+\bibitem{LM} T. Lim and R. J. McCann, \emph{Maximizing expected powers of the angle between pairs of points in projective space}, Probab. Theory Relat. Fields \textbf{184} (2022), 1197--1214, \href{https://arxiv.org/abs/2007.13052v3}{arXiv:2007.13052v3}.
+\bibitem{Excess} B. Stone, \emph{The unrestricted Fejes T\'oth angle-sum conjecture for one and two more lines than dimensions}, companion research manuscript, 22 December 2026.
+\bibitem{Cutoff} B. Stone, \emph{A finite-dimensional reduction for the fixed-excess Fejes T\'oth angle-sum conjecture}, companion research manuscript, 22 December 2026.
+\end{thebibliography}
+\end{document}
+
