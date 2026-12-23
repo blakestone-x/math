@@ -1,0 +1,9 @@
+# Primary-source priority gate — December 23, 2026
+
+- Besau–Hoehner–Kur, [Intrinsic and dual volume deviations of convex bodies and polytopes](https://arxiv.org/pdf/1905.08862), Remark 2.1, p. 4 after Eq. (6), specifically identifies the existence of sharp normalized limits for intermediate intrinsic volumes as open. Their Remark 2.2 already covers the special circumscribed surface-area case. Our contribution concerns only n=3, j=2, inscribed with at most N vertices.
+- Donahue–Hoehner–Li, [The maximum surface area polyhedron with five vertices inscribed in the sphere](https://arxiv.org/pdf/2005.13660v4), Section 2 Eq. (6), records the classical Fejes Tóth–Linhart surface-area upper bound G(N). Its Taylor expansion gives the lower deficit bound and the candidate sharp constant. That inequality is prior.
+- Akopyan–Edelsbrunner–Nikitenko, [The beauty of random polytopes inscribed in the 2-sphere](https://arxiv.org/pdf/2007.07783), Lemma 17 and PDF Eq. (63), explicitly derives the equilateral **virtual** leading normalized area deficit 5√3π/(9N), exactly the same absolute constant after multiplying by 4π. Their virtual total area is algebraically G(N). It does not give a global actual-polytope attainment proof. We credit the predicted constant and local geometric asymptotic.
+- Earlier exact Gruber volume and Glasauer–Gruber mean-width approximations, and Böröczky–Csikós circumscribed surface-area result, do not give this inscribed V₂ limit. Hoehner et al. [arXiv:2510.22771v3](https://arxiv.org/html/2510.22771v3), Cor. 2.8, supplies a lower-limit estimate rather than sharp deterministic attainment. The recent Hoehner random approximation results likewise do not settle it.
+
+The targeted source and archive searches found no matching all-N deterministic sharp attainment proof. Novelty remains provisional; the theorem has undergone independent internal mathematical verification, not external peer review.
+
