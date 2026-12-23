@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Hardness of recognizing chromatic equality for fixed-palette correspondence counting on sparse graphs}
+\author{Blake Stone\\Research draft for independent review}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each fixed integer $q\ge3$, deciding whether $P_{DP}(G,q)=P_G(q)$ is coNP-hard even on connected two-degenerate graphs of arbitrarily large prescribed girth. On these graphs both ordinary and correspondence coloring counts are positive, so the hardness is not the elementary obstruction from graph colorability. The proof transforms a finite presentation into a triangulated bouquet complex and then subdivides every graph edge by a sufficiently long odd path. At the fixed palette, the resulting weak interaction makes minimizing covers satisfy all face relators. Equality with the ordinary chromatic count is then equivalent to an explicit finite-group representation condition: absence of a nontrivial homomorphism into $S_q$ in the unmarked construction, or absence of a detected commutator in the mixed-parity construction. The homology-sphere reduction of Kuperberg and Samperton gives the hardness for $q\ge5$; the recent dihedral epimorphism theorem of Elder, Shen and Wei{\ss} handles $q=3,4$.
+\end{abstract}
+\noindent\textbf{Status.} Independent internal mathematical cold audit passed; external peer review and historical priority review remain pending.
+
+
+\section{Statement}
+Let $P_G(q)$ be the number of ordinary proper $q$-colorings of a finite simple graph, and $P_{DP}(G,q)$ the minimum of the number of proper correspondence colorings over all $q$-fold covers. It suffices to take full covers, because completing partial matchings cannot increase their coloring counts. A full cover has $q$ labels at each vertex and a bijection along every edge, and a coloring avoids all matched endpoint pairs.
+
+\begin{theorem}\label{main}
+Fix integers $q\ge3$ and $g\ge3$. The language of connected simple two-degenerate graphs of girth at least $g$ for which
+\[
+                        P_{DP}(G,q)=P_G(q)
+\]
+is coNP-hard under polynomial-time many-one reductions, even with the promise that the input graph belongs to the stated class. Equivalently, deciding strict inequality is NP-hard on this class.
+\end{theorem}
+
+Two-degeneracy ensures that every partial $q$-fold cover is colorable by greedy deletion when $q\ge3$. In particular both counts are positive on the reduction class. Without this restriction there is a much simpler hardness observation: adjoining a fixed graph that is ordinarily $q$-colorable but has DP-chromatic number larger than $q$ makes the minimum count zero, reducing ordinary colorability to strict inequality. Such a fixed graph is $K_{q,q^q}$: index each right vertex by a tuple of labels on the $q$ left vertices, and choose its $q$ matchings to send those specified labels to all $q$ distinct right labels. Every assignment to the left is blocked at its indexed right vertex, while the base graph is bipartite. Theorem \ref{main} avoids that mechanism.
+
+The classification of graphs whose DP color function agrees with the chromatic polynomial eventually is a problem studied by Dong and Yang \cite{DY} and Kaul and Mudrock \cite{KM}. Our earlier work on undecidability of the eventual property uses group presentations at varying palette size. In contrast the present result concerns each fixed numerical palette and a sparse graph class, with polynomial reductions. The subdivision comparison is related to our companion full-symmetric-holonomy theorem. A targeted primary-literature search on 23 December 2026 did not find a matching fixed-palette hardness result on positive-colorability sparse graphs. No claim is made that the elementary unrestricted hardness observation is new, nor that the decision problem belongs to coNP.
+
+\section{Presentation to graph in polynomial time}
+We prove a general reduction from the following finite problem: given a presentation $\mathcal P$ of $\Gamma$, does there exist a nontrivial homomorphism $\Gamma\to S_q$? Let
+\[
+ \mathcal P=\langle x_1,\ldots,x_d\mid R_1,\ldots,R_b\rangle,
+\]
+with $d\ge1$ (if necessary add a dummy generator with a relator killing it). Discard empty relators. Add the redundant relator $x_i x_i^{-1}$ for each generator to ensure each skeleton edge will belong to a face.
+
+Form a bouquet of $d$ simple four-cycles meeting only at one common root, with private internal vertices, representing the generators. This skeleton is simple and bipartite. Each relator word of length $h$ yields an oriented closed boundary walk around its prescribed generator cycles, of length $4h$; nonconsecutive positions can coincide, but consecutive positions are distinct.
+
+Attach a disk along each such walk, with the following triangulation. If the boundary length is $b_R$, index its cyclic positions by $i$ modulo $b_R$ and write $v_{0,i}$ for the corresponding skeleton vertex. Add four rings of private vertices $v_{j,i}$, $1\le j\le4$, with consecutive angular edges and radial edges $v_{j-1,i}v_{j,i}$. In each square between two adjacent radial levels and consecutive angular indices add a private square center joined to its four corners. Add a private apex adjacent to each vertex of ring four. All resulting faces are triangles and disk interior vertices are private. This finite two-dimensional presentation complex $X$ has fundamental group $\Gamma$ by the cellular presentation construction \cite{Hatcher}. Write $B$ for its one-skeleton.
+
+\begin{lemma}\label{graph}
+The graph $B$ is connected and simple, every graph triangle is a face of $X$, every generator loop is a simple four-cycle, and no essential closed graph walk in $X$ has length less than four. A simple four-cycle representing a nonidentity generator is essential. The graph size is linear in the total relator length plus number of generators.
+\end{lemma}
+\begin{proof}
+The skeleton has no repeated edges. All new edges other than the prescribed shared boundary edges have private interior endpoints, and the four corners of each square are distinct because consecutive boundary positions are distinct and all positive-level vertices are private. Hence no loops or parallel edges arise. Removing centers and apices leaves a bipartite graph, since the boundary alternates in the skeleton coloring and the radial layers alternate that parity. There are no edges between two special vertices (centers or apices). A triangle using a square center must use two adjacent corners: opposite corners at different levels are not adjacent by a radial edge, even at a boundary identification, because consecutive boundary positions are distinct. Such a triangle is a face. A triangle using an apex must use an edge of the innermost cycle, and is likewise a face. Thus every graph triangle is a face, so any three-edge closed walk is contractible; shorter loops are likewise contractible in the simple graph. Every generator is represented by its designated simple four-cycle, and if its class is nonidentity that cycle is essential. The disks add only a constant number of vertices and edges per boundary occurrence (four rings, four square centers per angular position, and one apex). The quotient complex is directly constructed from the relator strings, without a group word-problem calculation. Connectivity is obvious from attaching to the connected skeleton. This proves all assertions.
+\end{proof}
+
+\section{Fixed-palette polynomial comparison}
+Fix $q\ge3$. Label the vertices in each fibre by $[q]$. A full cover $H$ has oriented permutations $\pi_{uv}$, inverse on reversed edges. A spanning-tree relabeling makes tree permutations identities. Such edge labels define a homomorphism from the graph fundamental group to $S_q$. Its images around triangular faces are identities precisely when the homomorphism factors through $\pi_1(X)=\Gamma$. We call these covers triangle-flat, distinguishing this property from global flatness (all closed-walk transports trivial). Conversely every homomorphism $\rho:\Gamma\to S_q$ is represented by a triangle-flat cover, assigning the permutation of the corresponding cotree generator to each cotree edge.
+
+For $t$ a real parameter, define the polynomial
+\[
+ F_H(t)=
+ \sum_{\mathbf x\in[q]^{V(B)}}\prod_{uv\in E(B)}
+ (1-t\,\mathbf1_{\{x_v=\pi_{uv}(x_u)\}})
+ =\sum_{A\subseteq E(B)}(-t)^{|A|}N_H(A),
+\]
+where $N_H(A)$ counts assignments satisfying the matching equations on all edges of $A$. Write $n=|V(B)|$ and $m=|E(B)|$. For a forest $A$ this count is $q^{n-|A|}$, since each component assignment is determined by one root label. For a triangle $C$ it is $q^{n-3}|\operatorname{Fix}\pi_C|$.
+
+If $H$ is not triangle-flat, then its coefficients of degree zero through two agree with those of the global flat cover $H_0$, while its coefficient of degree three exceeds the latter by
+\[
+ q^{n-3}\sum_{C\text{ triangle}}\bigl(q-|\operatorname{Fix}\pi_C|\bigr)>0.
+\]
+Indeed a three-edge cyclic subset is precisely a triangle and its sign is negative. Thus the first difference in the polynomial $F_H-F_{H_0}$ is a positive integer coefficient at degree three.
+
+For a triangle-flat cover, coefficients through degree three agree with $F_{H_0}$. On every four-edge set $A$, its assignment count is at most the flat one $q^{c(A)}$ (one root label determines each component, and the closed walks only impose further conditions). The degree-four sign is positive. If $\rho:\Gamma\to S_q$ is nontrivial, at least one generator $x_i$ has nonidentity image. The corresponding generator four-cycle has count
+\[
+ q^{n-4}|\operatorname{Fix}\rho(x_i)|<q^{n-3},
+\]
+strictly below the flat count on that edge set. Thus $F_H-F_{H_0}$ has negative first difference at degree four for every such nontrivial action. No knowledge of the other four-edge subsets is needed beyond their same-direction inequality. If $\rho$ is trivial, all graph closed walks have identity transport and the cover is globally flat, so the polynomials agree identically.
+
+All first-difference comparisons are uniform for
+\begin{equation}\label{tiny}
+                  0<t<2^{-m-1}q^{-n}.
+\end{equation}
+Indeed all coefficients are integers and the absolute difference of the two edge-set terms for each $A$ is at most $q^n$. If the first differing degree is $j$, the tail after that degree has absolute value at most $2^m q^n t^{j+1}<t^j/2$, while the initial term has absolute value at least $t^j$. This proves
+\begin{equation}\label{equiv}
+ \min_H F_H(t)=F_{H_0}(t)\quad\Longleftrightarrow\quad
+ \operatorname{Hom}(\Gamma,S_q)=\{1\}.
+\end{equation}
+The forward implication uses a nontrivial action to give a strictly smaller count; the reverse uses that every triangle-flat cover is then globally flat, while non-triangle-flat ones are strictly larger.
+
+\section{Odd subdivisions and polynomial output size}
+Replace every edge of $B$ by a path of common odd length $L\ge3$ with private interiors, yielding the connected simple graph $G$. Take $L$ to satisfy
+\[
+                    (q-1)^L+1>2^{m+1}q^{n+1},
+                    \qquad 3L\ge g.
+\]
+For fixed $q\ge3$ and fixed $g$, this can be achieved with $L=O(n+m+g)$ by repeated integer multiplication and comparison, with numbers of polynomial bit length.
+
+A full cover $J$ of $G$ induces a full cover $H$ of $B$ by composing each subdivided-path permutation; conversely every $H$ is realized by putting its edge permutation on one segment of the replacement path and identities on the others. The number of path completions conditional on its endpoint labels equals
+\[
+ a_L-\mathbf1_{\{x_v=\pi_{uv}(x_u)\}},
+ \qquad a_L=\frac{(q-1)^L+1}{q}.
+\]
+To verify this, gauge the path to identity matchings except at its effective endpoint and use the matrix powers of $\mathbf J-I$ on the constant and mean-zero subspaces, which give $W^L=((q-1)^L+1)\mathbf J/q-I$ for odd $L$. Private path interiors make the completions independent conditional on all old vertex labels. Therefore the exact count is $C(J)=a_L^m F_H(1/a_L)$, and the ordinary count is $P_G(q)=a_L^m F_{H_0}(1/a_L)$. Since $t=1/a_L$ satisfies \eqref{tiny}, \eqref{equiv} becomes
+\begin{equation}\label{reduction}
+                     P_{DP}(G,q)=P_G(q)
+       \quad\Longleftrightarrow\quad
+                     \operatorname{Hom}(\Gamma,S_q)=\{1\}.
+\end{equation}
+
+Every nonempty subgraph of $G$ either contains a private path vertex, of degree at most two, or contains only old vertices, which are independent. Thus $G$ is two-degenerate. Every graph cycle in $G$ traverses entire subdivision paths and corresponds to a cycle in the simple graph $B$, hence has at least $3L\ge g$ edges. The graph is connected, and $|V(G)|=n+(L-1)m$ is polynomial in the presentation length (indeed quadratic for fixed $q,g$ under the above linear construction). All output vertices and edges can be listed within polynomial time. This proves a many-one reduction from existence of a nontrivial $S_q$-homomorphism to strict chromatic inequality for the stated sparse graphs.
+
+\section{Applying Kuperberg--Samperton}
+Fix $q\ge5$. The alternating group $A_q$ is finite, nonabelian and simple. Kuperberg and Samperton \cite[Theorem 1.1 and Corollary 1.2]{KS} prove that, given a triangulated homology three-sphere $M$, deciding whether $\pi_1(M)$ has a nontrivial homomorphism to a fixed finite nonabelian simple group is NP-hard under polynomial-time many-one reductions; their stronger statement includes the promise that every nontrivial map is surjective. Apply this with group $A_q$. For this decision problem, their Corollary 1.2 supplies the polynomial-time many-one reduction directly. No identification of quotient-counting with raw homomorphism counts is needed.
+
+The group $\pi_1(M)$ is perfect, since its abelianization is the first integral homology group, zero for a homology sphere. Every homomorphism to $S_q$ has image in $A_q$, because composing with the sign homomorphism to the abelian group of order two must be trivial. Hence
+\[
+ \operatorname{Hom}(\pi_1(M),S_q)=\{1\}
+ \quad\Longleftrightarrow\quad
+ \operatorname{Hom}(\pi_1(M),A_q)=\{1\}.
+\]
+A presentation of $\pi_1(M)$ is computable in polynomial time from the triangulation: choose a spanning tree in its connected one-skeleton, introduce one generator for each remaining oriented edge with its inverse on reversed orientation, and one relator from each triangular face boundary after the tree edges are collapsed; higher-dimensional simplices do not change the fundamental group. The presentation has polynomial length in the triangulation size.
+
+Composing this presentation construction with \eqref{reduction} gives a polynomial many-one reduction from the NP-hard nontrivial-homomorphism problem to strict inequality at the fixed palette $q$, with all graphs in the sparse promised class. Taking complements gives the coNP-hardness of equality. This proves Theorem \ref{main}.
+
+\section{The palettes three and four}
+For $q=3,4$, the preceding unmarked presentation reduction does not itself establish hardness: a perfect group has only trivial maps to these solvable symmetric groups. We instead encode the existence of a nonabelian image in $S_3$, using the theorem of Elder, Shen and Weiß \cite[Theorem A]{ESW}, which states that testing epimorphism from finitely presented groups to a fixed nonnilpotent finite dihedral group is NP-complete. The symmetric group $S_3$ is the dihedral group of order six, which is nonnilpotent.
+
+Given a finite presentation of $\Gamma$ with original generators $x_1,\ldots,x_d$, add a distinct marked generator $t_{ij}$ for each $i<j$, with relator
+\[
+                         t_{ij}=[x_i,x_j]^2 .
+\]
+The resulting presentation defines the same group, as each added generator is explicitly determined by an old word. The size increases by only $O(d^2)$.
+
+Construct a bouquet presentation complex as before, but use four-edge loops for marked generators and five-edge loops for original generators. Attach the relator disks using the same annular triangulation, with six rings instead of four, along the possibly repeated boundary occurrences. Each relator boundary has length at least four after deleting empty relators; add redundant relators for all generators as before. Both the graph and presentation size bounds remain polynomial. This time the skeleton and some rings can be odd, but all graph triangles are still faces. To check this, deleting the centers and apices leaves no triangle: within a single radial level, the angular cycles and the skeleton have lengths at least four; edges between levels are radial. A triangle using two vertices at one level and one at another would require two radial edges and an angular edge, which is impossible since each radial edge preserves its index. At the identified boundary, any two consecutive first-ring vertices have distinct boundary vertices, so they cannot both have radial edges to the same boundary vertex; each first-ring vertex has exactly one boundary neighbor. These are the only possible additional triangles from boundary identifications. A center or apex triangle is a face by the same corner argument as Lemma \ref{graph}.
+
+We need the following short-walk observation. Any closed graph walk of length at most five which visits a cap apex is contained in the corresponding disk and hence contractible. Indeed, leaving that disk would require an apex-to-boundary segment of length at least seven, by the radial levels (assigning $j-1/2$ to centers and seven to the apex). Every other such walk avoids the caps; its path in the annuli deformation-retracts to the skeleton by sending ring vertices to their boundary positions and centers to boundary midpoints. This projection is homotopic to the walk in the complex and sends each edge to a path of length at most one. Tighten the resulting metric skeleton loop by cancelling backtracking, allowing a change of basepoint by conjugation. In the bouquet, any nontrivial cyclically reduced loop is a cyclic concatenation of whole generator loops or their inverses, with their lengths added. Since each generator loop has length at least four and the total length is at most five, there can be only one generator in such a concatenation. This assertion also holds if the basepoint is in the interior of a loop: one may rotate the loop to start at the bouquet root after tightening. Thus every essential walk of length at most four is conjugate to a marked generator or its inverse, and every essential walk of length at most five is conjugate to an original or marked generator or its inverse.
+
+Choose the same fixed-palette parameter $0<t<2^{-m-1}q^{-n}$, now for this enlarged graph $B$. The degree-three comparison again excludes every non-triangle-flat cover. For a triangle-flat action $\rho$, if some $\rho(t_{ij})$ is nonidentity, its marked four-cycle strictly decreases the positive degree-four coefficient of $F_H-F_{H_0}$, while all other four-edge subsets have counts at most the flat count. The coefficients through degree three agree, so this is a strict improvement over $H_0$.
+
+If every marked generator acts trivially, then every closed walk of length at most four has identity transport by the short-walk observation. Therefore all edge subsets of size at most four have the flat count: their closed walks are products of conjugates of simple cycles of lengths at most four, and each component has all root labels admissible. If the action is nevertheless nontrivial, then at least one original generator acts nontrivially. Its original five-cycle yields a count strictly below the flat count. Every five-edge subset has count at most the flat count, and the degree-five sign is negative. Thus the first difference of the polynomials is now strictly \emph{positive} at degree five. If all original and marked generators act trivially, the cover is globally flat. We conclude
+\[
+ \min_H F_H(t)<F_{H_0}(t)
+ \quad\Longleftrightarrow\quad
+ \exists\rho:\Gamma\to S_q,\ \exists i<j:\ \rho([x_i,x_j]^2)\ne1 .
+\]
+Uniformity of this first-coefficient comparison follows from the same integer tail bound. Odd subdivision imports this equivalence into genuine correspondence counting on connected two-degenerate graphs of any fixed prescribed girth, with polynomial output size.
+
+At $q=3$, a commutator lies in $A_3$, so its square is nonidentity exactly when the commutator is nonidentity. Images of the generators commute pairwise exactly when the image group is abelian. The only nonabelian subgroup of $S_3$ is $S_3$ itself. Hence the existence on the right is equivalent to $\Gamma$ surjecting onto $S_3$.
+
+At $q=4$, let $V_4$ be the normal Klein four subgroup of $S_4$ consisting of the identity and the double transpositions. The quotient $S_4/V_4\cong S_3$ is given by the conjugation action on the three nonidentity elements of $V_4$. Any commutator $c$ lies in $A_4$, whose elements are identities, double transpositions, or three-cycles. Consequently $c^2\ne1$ exactly when its image in the quotient $S_3$ is nonidentity. A detected marked generator therefore implies that the composite $\Gamma\to S_4\to S_3$ has noncommuting generator images, hence is surjective. Conversely any epimorphism to $S_3$ embeds into $S_4$ by fixing the fourth label, and at least one commutator square is nontrivial. This proves the same equivalence at four. Applying \cite{ESW} and taking complements proves Theorem \ref{main} for both remaining palettes.
+
+\section{Limitations}
+The theorem is a lower bound on decision complexity, not a membership claim for the comparison problem. It does not imply NP-hardness of the ordinary or DP colorability decision on two-degenerate graphs, where every cover is colorable at these palettes. At $q=2$ the equality question on arbitrary simple graphs is elementary: if the base is nonbipartite, both counts are zero; if it is bipartite and contains a cycle, an inconsistent two-fold cycle matching gives minimum zero while the ordinary count is positive; and on forests both counts agree. Thus the theorem's palette range is exact for the distinction between elementary polynomial-time recognition at two and NP/coNP hardness from three onward (unless $\mathsf P=\mathsf{NP}$).
+
+\begin{thebibliography}{9}
+\bibitem{ESW} M. Elder, J. Shen and A. Wei{\ss}, \emph{Epimorphism testing with dihedral targets}, arXiv:2610.39487v1 (2026), Theorem A, \url{https://arxiv.org/abs/2610.39487}.
+\bibitem{KS} G. Kuperberg and E. Samperton, \emph{Computational complexity and 3-manifolds and zombies}, arXiv:1707.03811v1 (2017), Theorem 1.1 and Corollary 1.2, \url{https://arxiv.org/abs/1707.03811}.
+\bibitem{Hatcher} A. Hatcher, \emph{Algebraic topology}, Cambridge University Press, 2002, Section 1.2.
+\bibitem{KM} H. Kaul and J. A. Mudrock, \emph{On the chromatic polynomial and counting DP-colorings of graphs}, Advances in Applied Mathematics 123 (2021), 102131, \url{https://arxiv.org/abs/1904.07697}.
+\bibitem{DY} F. Dong and Y. Yang, \emph{DP color functions versus chromatic polynomials}, Advances in Applied Mathematics (2022), arXiv:2105.11081, \url{https://arxiv.org/abs/2105.11081}.
+\end{thebibliography}
+\end{document}

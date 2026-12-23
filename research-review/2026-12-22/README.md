@@ -1,5 +1,13 @@
 # Audited research releases — 22 December 2026
 
+## Broader audited advances (Dec 23 UTC)
+
+- [Effective eventual mean order for all rational unfair coins](../../Combinatorial-Games/Riis-All-Rational-Global-Effective-Decision-0103/README.md) — For every fixed rational unfair Bernoulli bias there is an effective finite weight cutoff beyond which every comparison of distinct profiles follows strict mean order, even for different lengths and compositions. This proves decidability of existence of any strict cycle or triangle with equal-length/composition restrictions at each rational input. It does not decide the remaining finite p=1/16 question, and the first general cutoff is very large.
+- [Full symmetric holonomy is necessary for some minimizing DP covers](../../Graph-Coloring/DP-Full-Symmetric-Holonomy-Obstruction-0108/README.md) — For each fixed palette q≥2, there is a connected simple graph for which every minimizing full DP cover has entire symmetric-group holonomy. Every proper subgroup restriction fails on some graph; in particular the affine permutation equality conjecture fails for all prime powers q≥4 (true trivially at q=2,3). Public August 2026 q=4 disproof credited, and independently replayed, so novelty concerns the uniform structural theorem.
+- [Exact Huang–Ji–Yin spectrum for the rational Schur–Agler class](../../Algebraic-Geometry/Huang-Ji-Yin-Schur-Agler-Gap-Spectrum-0105/README.md) — Proves the full exact gap and nongap spectrum in the class of proper rational maps with positive de Branges–Rovnyak kernels. Also an explicit rank bound for polynomial maps with large coordinate torus symmetry and an obstruction to extending the diagonal negative-witness method. General indefinite nonmonomial/rational case not claimed.
+- [Fixed-palette chromatic equality is coNP-hard even on sparse graphs](../../Graph-Coloring/DP-Fixed-Palette-Equality-Hardness-0112/README.md) — For every fixed q≥3 and fixed prescribed girth, recognizing whether DP minimum equals ordinary chromatic count is coNP-hard on connected two-degenerate simple graphs, all covers having positive counts. The proof uses exact finite group representation conditions and polynomial subdivision reduction. q=2 separate dichotomy. No complexity membership claim.
+
+
 ## Newly audited major results (Dec 23 UTC)
 
 - [Full Huang–Ji–Yin gap spectrum for proper monomial ball maps](../../Algebraic-Geometry/Huang-Ji-Yin-Monomial-Gap-Conjecture-0059/README.md) — Answers the exact monomial specialization of Huang–Ji–Yin Conjecture 1.5, identified as open in D'Angelo 2022 §8. Every predicted gap is excluded, every integer outside the gaps is realized, for every source dimension at least three. Largest forbidden dimension explicitly determined. Prior attainment, sharp degree bound and narrower general rational gaps are credited. General rational and nonmonomial polynomial gap conjectures remain open.
@@ -478,3 +486,7 @@ Additional audited results will be added in subsequent batches.
 - [General shameful inequality for q≥16Δ](../../Graph-Coloring/Dual-DP-Shameful-Inequality-Degree-Linear-0059/README.md) — degree-linear sufficient palette threshold and strict arbitrary-cover extension; full target q≥n−1 remains open for general graphs.
 
 - [Watanabe fixed occupations: polynomial palette threshold and odd-flat covers](../../Graph-Coloring/Watanabe-Fixed-Occupation-Polynomial-Threshold-0102/README.md) — Strict flat-cover extremality for covers with trivial induced odd-cycle holonomy at q≥6nΔ. This gives a uniform polynomial palette threshold for Watanabe fixed positive occupation profiles, improving previous exponential thresholds. Does not prove all palettes or arbitrary sheet-profile conjecture.
+
+- [Complete canonical even-palette rigidity in Lean 4](../../Graph-Coloring/Dual-DP-Even-Palette-Lean-Canonical-Rigidity-0106/README.md) — all maximizing finite covers classified by actual per-vertex relabeling to the explicit antipodal cover.
+
+- [Sharp degree throughout the separated pre-gap simplex support spectrum](../../Algebraic-Statistics/Simplex-Monomial-Sharp-Degree-Pregap-Spectrum-0110/README.md) — exact formula at every admissible support size below the last monomial gap in every dimension, with maximizing support classification; unrestricted post-gap range remains.
