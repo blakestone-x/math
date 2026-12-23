@@ -10,6 +10,14 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: eight selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Undirected circulants of diameter three](Discrete-Mathematics/2026-12-23-paired-circulants/README.md)
+
+**LEAN-VERIFIED** · For every $c<99/1024$, all sufficiently large exact degrees $D$ admit an undirected circulant of diameter three with more than $cD^3$ vertices. The [lower coefficient](Discrete-Mathematics/2026-12-23-paired-circulants/lean/Cubic.lean) is $0.0966796875$, about 5.65% above the earlier informal $(\sqrt3-1)/8$. The proof uses two symmetric sets over the same even cyclic group.
+
+**FAILED** · The [ordinary diameter-two search](Discrete-Mathematics/2026-12-23-paired-circulants/ordinary.md) found no improvement on $\sqrt2-1$.
+
+23 December 2026 · [Two-page brief](Discrete-Mathematics/2026-12-23-paired-circulants/brief.pdf) · [Proof](Discrete-Mathematics/2026-12-23-paired-circulants/proof.md) · [Kernel replay](Discrete-Mathematics/2026-12-23-paired-circulants/kernel.txt) · [Prior work and limitations](Discrete-Mathematics/2026-12-23-paired-circulants/notes.md)
+
 ## [Sharp asymptotics for robust circulants of diameter two](Discrete-Mathematics/2026-12-23-sharp-robust/README.md)
 
 **LEAN-VERIFIED** · Require $r$ internally disjoint paths of length at most two per pair and diameter at most two after fewer than $j$ jump types fail. Put $M=\max(r,2j)$. The [maximum order](Discrete-Mathematics/2026-12-23-sharp-robust/lean/Optimum.lean) at exact degree $D$ and diameter two is $(1+o(1))D^2/M$ as $M$ and $D/M$ both grow. Either requirement can be switched off.

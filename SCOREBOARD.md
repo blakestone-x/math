@@ -1,5 +1,13 @@
 # Proof fleet scoreboard
 
+## [Undirected circulants of diameter three](Discrete-Mathematics/2026-12-23-paired-circulants/README.md)
+
+**LEAN-VERIFIED** · For every $c<99/1024$, all sufficiently large exact degrees $D$ admit an undirected circulant of diameter three with more than $cD^3$ vertices. The [lower coefficient](Discrete-Mathematics/2026-12-23-paired-circulants/lean/Cubic.lean) is $0.0966796875$, about 5.65% above the earlier informal $(\sqrt3-1)/8$. The proof uses two symmetric sets over the same even cyclic group.
+
+**FAILED** · The [ordinary diameter-two search](Discrete-Mathematics/2026-12-23-paired-circulants/ordinary.md) found no improvement on $\sqrt2-1$.
+
+23 December 2026 · [Two-page brief](Discrete-Mathematics/2026-12-23-paired-circulants/brief.pdf) · [Proof](Discrete-Mathematics/2026-12-23-paired-circulants/proof.md) · [Kernel replay](Discrete-Mathematics/2026-12-23-paired-circulants/kernel.txt) · [Prior work and limitations](Discrete-Mathematics/2026-12-23-paired-circulants/notes.md)
+
 ## [Sharp asymptotics for robust circulants of diameter two](Discrete-Mathematics/2026-12-23-sharp-robust/README.md)
 
 | Question | Verified result | Status |
