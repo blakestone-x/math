@@ -10,6 +10,10 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [The maximally incompatible qubit sextuple is unique up to equivalence](Quantum-Information/Nechita-Laurent-Most-Incompatible-Qubit-Sextuple-Uniqueness-1505/README.md)
+
+Answers Nechita–Laurent’s uniqueness question: every optimal sextuple, including initially unsharp observables, is equivalent to the six tetrahedral edge lines. Uses exact CUT6 facets and a coordinate perturbation, not a new optimal constant, five-setting result, or hardware claim. Internally audited; priority provisional.
+
 ## [Tagged branching-walk clusters and real-order Rényi asymptotics](Probability/Fellin-Klotzer-Sava-Huss-Tagged-Cluster-Real-Order-Second-Order-Renyi-1503/README.md)
 
 All finite real Rényi orders above one across phases of the positive free-generator bounded-offspring model, plus all orders at or below one in the strict-small regime. Exact stationary tagged-cluster formulas; excluded Shannon and lower-order regimes not claimed here. Internally audited; priority provisional.
