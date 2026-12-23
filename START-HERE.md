@@ -8,6 +8,9 @@ These are compact, self-contained manuscripts from the latest audited work, grou
 
 | Program | Exact contribution and scope | Proofs |
 |---|---|---|
+| **Erlang weighted tree Yaglom laws** | Finite-mean subcritical and critical marked generation limits and all stated later-survival regimes (Open1); not arbitrary multitype. | [Proof](Probability/Moharrami-Subramanian-Liu-Sundaresan-EWT-Yaglom-Later-Survival-All-Regimes-1200/README.md) |
+| **Invariant lattice triangulations** | Stapledon Q3.22 order-three case and relative extension for cyclic size-2/3 vertex orbits; no higher prime or regularity claim. | [Proof](Algebra/Stapledon-Question-3-22-Order-Three-Invariant-Lattice-Triangulations-Relative-Orbit-Pulling-1156/README.md) |
+| **Erlang weighted tree growth** | Main mean and supercritical growth/type laws extended from exponential moments to finite mean; not Yaglom. | [Proof](Probability/Moharrami-Subramanian-Liu-Sundaresan-EWT-Finite-Mean-Supercritical-Growth-1152/README.md) |
 | **Erlang weighted tree giant (2020)** | Full bilateral raw-rank giant fraction equals survival under finite-mean source assumptions, second component sublinear; related eligible-edge model distinct. | [Proof](Probability/Moharrami-Subramanian-Liu-Sundaresan-Giant-Component-Finite-Mean-EWT-1142/README.md) |
 | **All finite group equivariant Ehrhart** | Faithful polynomial-but-noneffective examples for every nontrivial finite group, explicit induced free joins; no minimum dimension claim. | [Proof](Algebra/Equivariant-Ehrhart-Polynomial-Noneffective-Every-Nontrivial-Finite-Group-1140/README.md) |
 | **Prime cyclic equivariant Ehrhart** | Sharp optimal uniform cyclotomic smoothing exponent; stable linear parameters whenever a≤b, resolving Stapledon Q4.33 unique-fixed-point case. | [Proof](Algebra/Prime-Cyclic-Equivariant-Ehrhart-Sharp-Cyclotomic-Smoothing-1134/README.md) |
