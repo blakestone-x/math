@@ -1,0 +1,7 @@
+# Exact physical reconstruction of irreducible quantum Markov chains (including periodic dynamics)
+
+This candidate theorem extends physical Kraus reconstruction to all finite-dimensional irreducible stationary quantum Markov chains, including periodic grading with unequal sector dimensions. Given an upper physical dimension D, the marginal of length 2D²−1 suffices; without D a guarded exact acceptance search terminates. The constructive proof uses the periodic homogeneous word-span lemma, a finite minimal linear realization, explicit direct-sum *-algebra multiplication, and rank-one Choi factorization sector by sector. A graded support intersection gives a finite certificate even when the true dimension is initially unknown.
+
+**Prior attribution:** Zixuan He already solved primitive physical reconstruction on Dec 5, 2026 (WRS-P003577-v1). Girotti–Kiukas–Guţă (2026) already characterized irreducible physical equivalence. The present contribution is the periodic algorithm and acceptance proof, not a first primitive solution or first identifiability theorem. No claim of noise robustness, efficiency, sample complexity, implementation, or uniformly sharper bound.
+
+Files: paper.pdf / paper.tex; two independent exact AI audit receipts and PRIOR-ART.md. Both cold audits passed on source SHA-256 `35a7ef7b4b8a7a0abd6fa8b7cc33ce505f3a80b3426b6e50857c0cf3bfff00ee`. PDF visually checked. Not externally peer-reviewed or Lean-formalized. Priority remains provisional.

@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Common stable matchings under changed preferences: fixed-parameter algorithms and explicit Birkhoff posets}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We find common stable matchings of arbitrarily many strict complete preference profiles on the same balanced population. If $p$ men and $q$ women change their lists across profiles, the running time is $(1+\max(p,q))^{\min(p,q)}$ times a polynomial in the input length. This is fixed-parameter tractable in $p+q$ and polynomial for any constant bound on changes on either side. The algorithm also optimizes additive rational edge weights and enumerates common stable matchings with the same parameter-dependent delay. It computes the Birkhoff posets requested by Gangam--Mai--Raju--Vazirani in their one-changed-worker cases, and more generally recognizes whether a common stable family is a sublattice of the base stable matching lattice and constructs its poset when it is. After guessing only the pairs between changed agents, a suffix-record condition on stable partners lets us express the remaining blocking conditions as implications between rotation variables.
+\end{abstract}
+
+\section{Problem and scope}
+We work with two disjoint sets $U,V$ of equal size $n$, each agent having a strict total preference order on the opposite set. A matching is a bijection and is stable if no pair strictly prefer each other to their assigned partners. Input consists of a base profile $A$ and profiles $A_1,\ldots,A_T$ on the same sets. A common stable matching must be stable in all profiles, including $A$. An agent is changed if its list in at least one profile differs from its list in $A$. Write $S_U,S_V$ for the changed sets, $p=|S_U|$, $q=|S_V|$ and $k=p+q$.
+
+Gangam, Mai, Raju and Vazirani \cite{gmrv,gmrvfull}, give a polynomial-time algorithm in the one-changed-worker case even if arbitrarily many firms change their lists. Theorem 15 of \cite{gmrv} (Theorem 27 of their January 2026 consolidation \cite{gmrvfull}) gives an XP algorithm with running time $O(n^{p+q+2})$ in the two-profile setting. In particular the case of two changed workers and two changed firms is already polynomial in that version; we do not claim that case alone as new. Their discussion in Section 4.1, Corollary 1, and explicit open problem in Remark 16 of \cite{gmrv}, reiterated in Remark 28 of \cite{gmrvfull}, asks for a polynomial-time construction of the Birkhoff representation in the cases $(1,n)$ and $(1,1)$. Their Theorems 7 and 14 in \cite{gmrv} (Theorems 19 and 26 in \cite{gmrvfull}) supply the relevant sublattice results, including the multiple-profile case where changes involve at most the same one worker on the worker side. We use those results as known facts.
+
+Define $b(p,q)=(1+\max\{p,q\})^{\min\{p,q\}}$, with $b(0,0)=1$. Let $L$ denote input length, including weights when supplied. Polynomial factors below have absolute exponents independent of $p,q,T$.
+
+\begin{theorem}\label{thm:main}
+A common stable matching can be found, or nonexistence certified, in time $b(p,q)L^{O(1)}$. The same bound holds for minimizing any additive rational edge cost. All common stable matchings can be enumerated without duplication with delay at most $b(p,q)L^{O(1)}$, including startup and certification of termination. Thus these tasks are fixed-parameter tractable in $k$ and polynomial (respectively polynomial-delay) whenever $\min(p,q)$ is bounded by a constant.
+\end{theorem}
+
+\begin{theorem}\label{thm:poset}
+If the nonempty family of common stable matchings is a sublattice of the stable matching lattice of $A$, its Birkhoff poset and identification of ideals with matchings are computable in time $b(p,q)L^{O(1)}$.
+\end{theorem}
+
+\begin{corollary}\label{cor:source}
+The Birkhoff representations for $(1,n)$ and $(1,1)$ requested by \cite{gmrv} are computable in polynomial time. This also holds for several profiles with at most the same one changed worker globally.
+\end{corollary}
+
+We orient the base stable matching lattice in the direction of rotation elimination, men moving from better to worse partners and women from worse to better partners. The reverse convention simply reverses the poset.
+
+\section{Desire and partner filtering}
+Let $P_A(a)$ denote the set of mates of agent $a$ over all $A$-stable matchings. These sets are computable in polynomial time by the rotation structure recalled below.
+
+\begin{lemma}\label{lem:desire}
+Let $M$ be $A$-stable, $M(a)=x$, and $y\in P_A(a)$. If $a$ prefers $x$ to $y$ in $A$, then $y$ strictly prefers $a$ to $M(y)$ in $A$.
+\end{lemma}
+\begin{proof}
+Take an $A$-stable matching $N$ pairing $a$ with $y$. If $a\in U$, take the lattice operation giving each man his worse and each woman her better partner from $M,N$. It is stable by the usual lattice theorem \cite{gi,gmrv}. It pairs $a$ with $y$ because $a$ prefers $x$ to $y$. If $y$ preferred $M(y)$ to $a=N(y)$, the same operation would assign $y$ to $M(y)$, a contradiction. Moreover $M(y)\ne a$, so the preference is strict. If $a\in V$, use the opposite operation, giving women their worse and men their better partners.
+\end{proof}
+
+Branch on a partial matching $B$ between $S_U$ and $S_V$, imposing that precisely the pairs of the final matching with both endpoints changed are the pairs of $B$. There are at most $b(p,q)$ branches: for each agent of the smaller changed set guess a distinct mate in the larger one or the symbol none. Discard noninjective guesses. Each common matching belongs to one branch.
+
+Initially every agent has permitted mates $P_A(a)$. For changed agents paired in $B$, force the specified mate, rejecting if it is not an $A$-stable partner. For other changed agents require the mate unchanged and apply the following additional necessary test.
+
+\begin{lemma}\label{lem:record}
+Suppose a changed agent $a$ not paired in $B$ is assigned an unchanged stable partner $x$ in a common stable matching. For every unchanged stable partner $y$ of $a$ worse than $x$ in $A$, and every profile $A_i$, agent $a$ prefers $x$ to $y$ in $A_i$.
+\end{lemma}
+\begin{proof}
+Otherwise $a$ strictly prefers $y$ to $x$ in some $A_i$. By Lemma \ref{lem:desire}, $y$ prefers $a$ to its mate in the proposed matching in $A$. The entire preference list of $y$ is unchanged, so this holds also in $A_i$. The pair blocks the matching.
+\end{proof}
+
+Delete every candidate $x$ violating the test, testing against all unchanged members of $P_A(a)$, not just already surviving candidates. Denote the permitted sets by $P_B(a)$. Unchanged agents' sets are unchanged, and changed agents paired in $B$ have singleton sets. Empty sets render the branch infeasible.
+
+The essential consequence is that
+\begin{equation}\label{eq:order}
+\text{all profiles induce the same strict order on }P_B(a)\text{ as }A.
+\end{equation}
+For unchanged agents and singletons this is automatic. Otherwise two surviving partners $x,y$ with $x$ preferred to $y$ in $A$ satisfy the test for $x$. Thus $x$ precedes $y$ in every profile. No common matching in the branch is lost. We next impose all blocking constraints exactly; filtering alone is not asserted sufficient.
+
+\section{Rotation variables and implication formulas}
+Recall the standard rotation-poset representation \cite[Appendix A]{gmrv}, \cite{gi}. The base profile has a worker-optimal stable matching $M_0$. Its rotations form a polynomially computable poset $\mathcal R$ of size $O(n^2)$. Ideals $I$ (downward-closed subsets) are in bijection with $A$-stable matchings, obtained by eliminating rotations of $I$ in any precedence-respecting order from $M_0$. Each rotation specifies old and new pairs. Elimination makes participating men strictly worse and participating women strictly better off. Each agent's successive rotations form a chain: if two rotations involving that agent were incomparable, topological eliminations of the full poset could perform them in either order, contrary to strict monotonicity and their fixed old and new partners.
+
+Write the chain for agent $a$ as $\rho_{a,1},\ldots,\rho_{a,d_a}$ and its successive mates as $z_{a,0},\ldots,z_{a,d_a}$. These are distinct by strict monotonicity. Every mate occurs in an $A$-stable matching by a prefix of a full topological elimination; every $A$-stable matching comes from an ideal. Thus the list is exactly $P_A(a)$. The local sequence in any ideal is a prefix of the full sequence. Introduce Boolean variables $X_\rho$ for eliminated rotations and sentinels $X_{\rho_{a,0}}=1$, $X_{\rho_{a,d_a+1}}=0$. In an ideal,
+\begin{equation}\label{eq:prefix}
+ M(a)=z_{a,j}\ \Longleftrightarrow\
+ X_{\rho_{a,j}}=1,\quad X_{\rho_{a,j+1}}=0.
+\end{equation}
+Ideal constraints are implications $X_\rho\Rightarrow X_\sigma$ for every predecessor $\sigma$ of $\rho$.
+
+For each forbidden position $z_{a,j}\notin P_B(a)$ impose
+\begin{equation}\label{eq:hole}
+ X_{\rho_{a,j}}\Rightarrow X_{\rho_{a,j+1}}.
+\end{equation}
+This excludes exactly the specified mate, including endpoints using the sentinels. Fixed changed--changed pairs are imposed at both endpoints. Since matchings are bijections, the requirements enforce precisely the designated changed--changed pairs.
+
+Fix any required profile $C$ and pair $(u,v)\in U\times V$ (not necessarily an $A$-stable pair). By \eqref{eq:order}, on $u$'s permitted positions in elimination order its desire predicate
+\[
+ D_u^C(v):\quad v\succ_u^C M(u)
+\]
+is nondecreasing: its permitted mates worsen in $A$ and hence in $C$. If constant, encode it by that constant. Otherwise let $j$ be the first permitted position where it is true. Under \eqref{eq:hole} it is exactly the positive literal $X_{\rho_{u,j}}$. There is an earlier permitted false position, so $j\ge1$. A hole in the permitted list does not affect the equivalence.
+
+Similarly $D_v^C(u)$ is nonincreasing along $v$'s permitted positions since its mates improve. If not constant, let $h$ be the last permitted position where it is true. The predicate is exactly $\neg X_{\rho_{v,h+1}}$ under the partner restrictions. There is a later permitted false position, so $h+1\le d_v$. Empty rotation chains yield constant predicates. To exclude a blocking pair impose
+\[
+ \neg D_u^C(v)\lor\neg D_v^C(u).
+\]
+When nonconstant, this is precisely a positive implication
+\[
+ X_{\rho_{u,j}}\Rightarrow X_{\rho_{v,h+1}}.
+\]
+Constants reduce the clause to a unit, tautology, or contradiction. Strict comparisons mean an actual matched pair cannot block.
+
+Do this for all pairs and profiles. The resulting formula $\Phi_B$ consists of positive implications $X\Rightarrow Y$ and units prescribing true or false (or an explicit contradiction). It is polynomial-size and constructible in polynomial time: direct evaluation of records and thresholds takes at most $O((T+1)n^3)$ list comparisons after tabulating ranks.
+
+\begin{lemma}
+Satisfying assignments of $\Phi_B$ are in bijection with common stable matchings in branch $B$.
+\end{lemma}
+\begin{proof}
+For a common stable matching its ideal satisfies precedence, and Lemma \ref{lem:record} and the branch definition give every partner restriction. The thresholds equal actual desires, so all blocking clauses hold. Conversely a satisfying ideal gives an $A$-stable matching with exactly the required changed--changed pairs and every partner permitted by \eqref{eq:hole}. Since desire literals equal actual desires, no pair blocks in any required profile. Uniqueness is the rotation bijection.
+\end{proof}
+
+Model implications by directed edges antecedent to consequent. All vertices reachable from forced true vertices must be true. A solution exists exactly when this reachable set avoids forced false vertices, and then setting exactly this set true satisfies the formula. Simplify sentinel constants to units or tautologies. Polynomial feasibility per branch proves the decision and construction assertion of Theorem \ref{thm:main}.
+
+Each nonempty branch is itself a sublattice of the base stable matching lattice: both unions and intersections preserve positive implications and units. The entire family is a disjoint union of at most $b(p,q)$ sublattices, not necessarily a sublattice itself.
+
+\section{Optimization and enumeration}
+Let $c(u,v)$ be rational costs in binary encoding. For rotation $\rho$, define $\delta_\rho$ as the sum of costs of its new pairs minus the sum of costs of its old pairs. Rotation data specify these independently of elimination sequence. Telescoping along a topological elimination gives
+\[
+ c(M_I)=c(M_0)+\sum_{\rho\in I}\delta_\rho.
+\]
+Minimize this linear functional over each feasible implication formula by a minimum cut. Give arcs $\rho\to t$ capacity $\delta_\rho>0$, and $s\to\rho$ capacity $-\delta_\rho$ when $\delta_\rho<0$. Give implication arcs capacity $K=1+\sum|\delta_\rho|$, and give arcs $s\to\rho$ for forced true and $\rho\to t$ for forced false the same capacity. A source-side vertex is true. A feasible assignment yields cut capacity at most $\sum|\delta_\rho|<K$, so a minimum cut cannot violate any implication or unit. Its capacity equals the sum of selected $\delta_\rho$ plus the constant $\sum_{\delta_\rho<0}(-\delta_\rho)$. A standard polynomial minimum cut finds the branch optimum; scaling by the product of input denominators gives integer capacities of polynomial bit length if needed. Minimize over feasible branches.
+
+For enumeration, process branches in a fixed order. Within a feasible branch, recursively select an unassigned variable, try false and true by adding units, and test feasibility by reachability at each child. Prune infeasible children. Every retained partial assignment has a completion, and every full leaf represents a distinct ideal. Depth-first traversal spends polynomial time before its first leaf, between leaves, and after its last leaf, since the depth is $|\mathcal R|$ and at most one rejected child per visited level can intervene. This also works if no variables exist. Output the matching for each leaf. Between outputs at most $b(p,q)$ branches are encountered, each prepared and tested in polynomial time; this bound includes startup, termination and no outputs. Distinct branches cannot duplicate a matching. This proves Theorem \ref{thm:main}, as $b(p,q)\le(k+1)^k$.
+
+\section{Constructing the Birkhoff poset}
+First let $\mathcal F$ be a nonempty finite family of subsets of $R$, closed under union and intersection. Put $R_-=\bigcap\mathcal F$, $R_+=\bigcup\mathcal F$. Call $r\Rightarrow s$ universal when every member containing $r$ also contains $s$.
+
+\begin{lemma}
+The family $\mathcal F$ consists exactly of the sets $J$ with $R_-\subseteq J\subseteq R_+$ satisfying all universal implications.
+\end{lemma}
+\begin{proof}
+Every member satisfies these constraints. For any constrained $J$ and $r\in J\setminus R_-$, the intersection $F_r$ of all members containing $r$ belongs to $\mathcal F$ and is well-defined since $r\in R_+$. By universality $F_r\subseteq J$, and $F_r$ contains $r$. The union of $R_-$ with these $F_r$ equals $J$ and belongs to $\mathcal F$, also when the union is just $R_-$.
+\end{proof}
+
+Apply this to common stable rotation ideals under the assumed sublattice property. Identify forced coordinates $R_-,R_+$ by testing added units $X_r=0$ and $X_r=1$ across all branches. To test universal implication $r\Rightarrow s$, add units $X_r=1,X_s=0$ and check every branch. It holds universally exactly when no such solution exists. There are polynomially many tests, each taking at most $b(p,q)L^{O(1)}$ time.
+
+Remove forced coordinates from the universal implication graph. Implications involving removed coordinates are satisfied or would force another removed value; only constraints on the remaining coordinates are needed. Contract strongly connected components. Declare $C\le D$ when $D$ reaches $C$, including reflexivity. This is a partial order and choosing true components is equivalent to choosing an ideal. By the lemma, every component ideal plus all forced true rotations corresponds to a common stable matching. This map preserves unions and intersections and is bijective. In a finite ideal lattice the join-irreducibles are exactly the principal ideals: an ideal with more than one maximal element is a union of proper ideals, while an ideal with one maximal element is principal and join-irreducible. Thus these components explicitly give the Birkhoff poset, not merely a feasibility encoding. This proves Theorem \ref{thm:poset}.
+
+For $(1,n)$ and $(1,1)$, \cite[Theorem 7]{gmrv} gives the sublattice property; for multiple profiles with at most the same changed worker, their Theorem 14 gives it. Here $b(p,q)\le n+1$ when $p\le1$, so construction is polynomial. When no worker changes, the single branch is itself a sublattice. An empty family is detected rather than represented as a nonempty ideal lattice. Corollary \ref{cor:source} follows.
+
+\section{Recognizing the sublattice property}
+\begin{theorem}
+In $b(p,q)^2 L^{O(1)}$ time one can determine whether a nonempty common stable family is a sublattice of the base stable matching lattice. If not, the algorithm returns two common stable matchings whose join or meet in the base lattice is not common stable. If it is, its Birkhoff poset can be computed in the same bound.
+\end{theorem}
+\begin{proof}
+Check nonemptiness first. For two branches $B,B'$ take disjoint copies of their formulas, so a joint assignment describes two arbitrary common stable matchings with ideals $I,J$. Their join in elimination order is $I\cup J$, their meet $I\cap J$. The local prefix index of each agent for the join is the maximum of its two indices and for the meet the minimum. This holds for both sexes despite opposite preference directions.
+
+For each ordered pair of branches (including equal branches), each operation (join or meet), each required profile $C$, and each possible blocking pair $(u,v)$, consider four choices of suppliers of the two mates in the result: either $I$ or $J$ for each agent independently. To require that a supplier has local index at least the other's, add implications from the other's copy of each rotation in that agent's chain to the supplier's copy of the same rotation. The chain prefixes ensure these implications hold exactly when the supplier's index is at least the other's. Reverse them to impose at most for meet. Ties mean equal mates and are allowed.
+
+Impose that $u$ desires $v$ and $v$ desires $u$ in $C$ by forcing their already constructed desire predicates in their respective supplier branch copies. These are literals or constants and evaluate actual desires: the supplied partner belongs to its supplier's permitted list. The combined matching need not itself satisfy any branch restrictions. Its partners are determined by the maximum or minimum prefixes, which is all the test needs. All additional constraints remain positive implications or units.
+
+A feasible joint formula gives two common stable matchings and an actual blocker in their join or meet. Conversely if two common stable matchings have a join or meet outside the family, it remains $A$-stable, hence has some blocker in a required profile. The two branches and appropriate suppliers are tested, and their ideals satisfy that joint formula. Thus all closure failures are detected. There are polynomially many tests per branch pair and each is polynomial. If none succeeds, closure holds and the previous theorem applies.
+\end{proof}
+
+\section{Scope}
+The input is strict complete balanced stable marriage exactly as in \cite{gmrv}. Profiles need not have the same stable partners, since the base rotation system includes every candidate matching. Changed agents are counted globally and never treated as unchanged because a selected comparison happens to agree. Theorem 1 supplies polynomial time in the constant-one-side portion of the regime asked about in Remark 17 of \cite{gmrv} and Remark 29 of \cite{gmrvfull}, but we do not assert polynomial time for two unbounded changed sets or that all common stable families are lattices. The source's already established $(2,2)$ decision case is not a new claim. Chen, Skowron and Sorge \cite{css} use rotation-based constraints and costs for robustness to all preference profiles within a bounded adjacent-swap ball. That uncertainty model differs from an arbitrary explicitly supplied collection of profiles. Literature and archive checks cannot establish universal priority; the mathematical statements are independent of novelty claims.
+
+\enlargethispage{3\baselineskip}
+\begin{thebibliography}{9}
+\bibitem{gmrv}
+R. R. Gangam, T. Mai, N. Raju, and V. V. Vazirani,
+\emph{Stable matching: dealing with changes in preferences},
+arXiv:2304.02590v3, 21 December 2025.
+\url{https://arxiv.org/abs/2304.02590v3}.
+Sections 1.1, 4.1, Theorems 7, 14, 15, Remarks 16--17, and Appendix A.
+\bibitem{gmrvfull}
+R. R. Gangam, T. Mai, N. Raju, and V. V. Vazirani,
+\emph{Robust stable matchings: dealing with changes in preferences},
+arXiv:2601.07959v1, 12 January 2026.
+\url{https://arxiv.org/abs/2601.07959v1}.
+Theorems 19, 26, 27 and Remarks 28--29.
+The work \cite{gmrv} also appears in AAMAS 2026, pp.~1592--1600,
+\url{https://doi.org/10.65109/WMAU9924}.
+\bibitem{css}
+J. Chen, P. Skowron, and M. Sorge,
+\emph{Matchings under preferences: strength of stability and trade-offs},
+arXiv:1902.10535, EC 2019.
+\url{https://arxiv.org/abs/1902.10535}.
+\bibitem{gi}
+D. Gusfield and R. W. Irving,
+\emph{The Stable Marriage Problem: Structure and Algorithms},
+MIT Press, 1989.
+\end{thebibliography}
+\end{document}

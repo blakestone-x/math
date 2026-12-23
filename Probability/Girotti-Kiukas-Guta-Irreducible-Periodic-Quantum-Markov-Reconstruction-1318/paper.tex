@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\spanl}{\operatorname{span}}
+\title{Exact physical reconstruction of irreducible quantum Markov chains, including periodic dynamics}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a terminating exact reconstruction procedure for the physical Kraus tuple of an irreducible finite-dimensional quantum Markov chain from its stationary output marginal oracle, without a bond-dimension bound. With a known dimension bound $D$, the marginal of length $2D^2-1$ suffices and the reconstruction uses only its submarginals. The procedure reconstructs a direct sum of matrix algebras by linear realization and extracts the inter-sector Kraus blocks by rank-one Choi factorization. A graded intersection lemma gives an unknown-dimension acceptance certificate. The equivalence class was characterized by Girotti--Kiukas--Gu\c t\u a (2026); He (2026) already established exact physical reconstruction for the primitive case. Our contribution is a constructive procedure covering irreducible periodic dynamics, including unequal sector dimensions.
+\end{abstract}
+
+\section{Setup and statement}
+Let $K_1,\ldots,K_k\in M_d(\C)$ satisfy $\sum_i K_i^*K_i=I$. Write $T_*(X)=\sum_iK_iXK_i^*$ and $T(X)=\sum_iK_i^*XK_i$. Assume irreducibility, equivalently that the fixed space of $T_*$ is one dimensional and its unique stationary density $\rho$ is faithful. For words $w=(w_1,\ldots,w_n)$ put $K_w=K_{w_n}\cdots K_{w_1}$. Define the stationary output density by
+\[
+ (\omega_n)_{w,v}=\Tr(\rho K_v^*K_w).
+\]
+Equivalently its transposed entries $F(w,v)=\Tr(\rho K_w^*K_v)$ form a positive Gram matrix. Oracle access means exact entries, complex arithmetic, equality and order tests on real scalars, and finite-dimensional algebraic operations (including real spectral decomposition). This is not a statistical estimation or numerical stability result.
+
+The physical equivalence is common phase and unitary conjugation of all Kraus operators, allowing identification of the underlying Hilbert spaces. Gu\c t\u a--Kiukas \cite{GK} ask for explicit reconstruction in the primitive case. He \cite{He} already provides an exact primitive reconstruction algorithm. Girotti--Kiukas--Gu\c t\u a \cite{GKG}, Theorem 6, identify the physical equivalence of irreducible chains with equal stationary output; that theorem is used here, not claimed as new. The linear realization step is related to general finitely correlated state and matrix-product operator reconstruction \cite{FGLRW}; the latter does not require a physical Kraus realization. Our constructive extension to periodic chains uses the exact graded span below. The support intersection argument is related to injective matrix product state parent-space arguments \cite{PGVWC}.
+
+\begin{theorem}
+For any irreducible tuple as above, there is a terminating procedure from stationary output marginals which returns its physical equivalence class. If an integer $D\ge d$ is supplied, entries of $\omega_{2D^2-1}$ alone suffice. No upper bound on $d$ is required for the adaptive version: it queries finitely many marginals on each input, with no uniform dimension-free read-length assertion.
+\end{theorem}
+
+\section{Periodic grading}
+By the periodic Perron--Frobenius theorem in \cite[Theorem 5 and Eq.~(25)]{GKG}, the Hilbert space decomposes into nonzero $H_s$, with $s\in\mathbb Z/p\mathbb Z$, such that $K_iH_s\subset H_{s+1}$, $\rho$ is block diagonal, and
+\[
+ T_*^{mp}(X)\longrightarrow\sum_s\Tr(P_sX)\rho_s,\qquad
+ \rho_s=pP_s\rho P_s,
+\]
+where $P_s$ projects to $H_s$, and $\rho_s$ is positive definite on $H_s$ of trace one. These assertions include $p=1$. For $t\in\mathbb Z/p\mathbb Z$ let
+\[
+ \D_t=\bigoplus_s\operatorname{Hom}(H_s,H_{s+t}),\quad
+ B=\D_0,\quad d_s=\dim H_s,\quad r=\dim B=\sum_s d_s^2.
+\]
+The grading is additive under multiplication and reversed under adjoint. Composing the limit with $T_*^t$ shows $T_*^{mp+t}(X)\to\sum_s\Tr(P_sX)\rho_{s+t}$. Under vectorization, its Choi matrix is $\sum_s P_s^{\mathsf T}\otimes \rho_{s+t}$, positive definite on the vector space corresponding to $\D_t$. The Choi matrix of $T_*^n$ is a sum of outer products of vectors of the $K_w$ with $|w|=n$, each in $\D_n$. Convergence in finite-dimensional norm therefore implies that, at all sufficiently large $n$,
+\begin{equation}\label{span}
+ \spanl\{K_w:|w|=n\}=\D_n.
+\end{equation}
+In fact, once equality holds for a length it holds for every subsequent length. For $X\in\D_{n+1}$,
+$X=\sum_i(XK_i^*)K_i$, where $XK_i^*\in\D_n$, and the span of products on the right is the next word span. This proves the persistence claim.
+
+Let the alphabet be the pairs $a=(i,j)$ and let $E_a(X)=K_i^*XK_j$ on $B$. For paired words $u$ define $E_u$ as the composition in reading order, so $E_u(X)=K_{u_1^{(1)}\ldots u_n^{(1)}}^*XK_{u_1^{(2)}\ldots u_n^{(2)}}$. Then $F(u)=\Tr(\rho E_u(I))$ is known. Reachability from $I$ and observability by $X\mapsto\Tr(\rho X)$ are both full on $B$. Indeed choose a sufficiently long length divisible by $p$, so that word products span $B$. Their pair products $K_w^*K_v$ span $B$ because the identical length linear combinations include $I$ and every element of $B$. Similarly $\Tr(\rho K_w^*XK_v)=0$ for all such pairs implies $\Tr(\rho YX)=0$ for all $Y\in B$, hence $X=0$ by faithfulness and taking $Y=X^*$ with cyclic rearrangement if needed.
+
+\section{Finite linear realization}
+Let $H_{u,v}=F(uv)$. By reachability and observability its rank is $r$. The spaces generated by words of lengths at most $l$ starting from $I$ are increasing; if two successive spaces agree, all later agree by invariance under letters. Since dimension starts at one, words of length at most $r-1$ suffice. The same holds for the row observables. Thus a rank-$r$ invertible submatrix $H_0=(F(u_i v_j))_{i,j=1}^r$ can be obtained from lengths at most $D^2-1$. With $H_a=(F(u_i a v_j))$, the matrices
+\[
+ B_a=H_0^{-1}H_a,\quad e=H_0^{-1}(F(u_i))_i,\quad f=(F(v_j))_j
+\]
+give $F(w)=fB_we$. There is an unknown linear isomorphism $J:\C^r\to B$ taking $e$ to $I$, intertwining $B_a$ and $E_a$, and taking $f$ to the faithful stationary functional. This follows by using the columns $E_{v_j}(I)$ as a basis and the rows as dual tests. All required entries use lengths at most $2D^2-1$. Subsequent calculations may evaluate arbitrarily long formal words using these matrices without querying the oracle.
+
+\section{Reconstructing the physical algebra}
+For each $L\ge1$, compute the length-$L$ Gram matrix from $F$. Its rank is the dimension of the span of length-$L$ words because $\rho$ is faithful. This is at most $\dim\D_L=\sum_s d_s d_{s+L}\le r$. The latter inequality is Cauchy--Schwarz; equality holds precisely when $d_s=d_{s+L}$ for each $s$. Search until rank equals $r$; \eqref{span} at multiples of $p$ guarantees termination. At this successful length the word span is full $\D_L$, and all blocks have matching dimensions. Consequently it contains invertible operators on $H$.
+
+Choose $r$ words $u^1,\ldots,u^r$ spanning this space using an invertible Gram minor. For formal combinations $z=\sum_i z_i u^i$, denote by $B_{u,z}$ the corresponding sesquilinear linear combination of the paired-word maps. There exists an invertible $A=\sum_i z_i K_{u^i}$ with real integer $z_i\in\{0,\ldots,D\}$. Indeed its determinant is a nonzero polynomial of degree $d\le D$, and a polynomial having degree at most $D$ in each variable cannot vanish on the whole stated grid (successive one-variable interpolation). In these coordinates $B_{z,z}$ is the map $X\mapsto A^*XA$. It is invertible on $B$ exactly when $A$ is invertible: an invertible graded $A$ has inverse degree $-L$; a singular square block produces a nonzero block matrix killed by this map. Thus test the grid by ordinary matrix rank.
+
+Define endomorphisms $L_i=B_{u^i,z}B_{z,z}^{-1}$. Under $J$ these are
+\[
+ X\mapsto K_{u^i}^*(A^*)^{-1}X.
+\]
+The displayed multipliers form a basis of $B$, since the $K_{u^i}^*$ span $\D_{-L}$ and $(A^*)^{-1}$ is invertible of grade $L$. Hence $x_i=L_i e$ is a basis of the realization space. For $x=\sum_i c_i x_i$ define $x\cdot y=(\sum_i c_iL_i)y$. This is exactly the unknown matrix multiplication. The involution is also recovered: vectors $B_u e$ span the realization, and coordinatewise swapping the pairs in $u$ gives
+\[
+ (J B_u e)^*=J B_{\bar u}e.
+\]
+This identity follows recursively from $(K_i^*XK_j)^*=K_j^*X^*K_i$; extend conjugate-linearly from any reachable basis. We now possess the unital complex $*$-algebra $B$ and the maps $B_a$ explicitly.
+\section{Matrix units and physical Kraus maps}
+For clarity we describe exact finite algorithms for the remaining algebraic operations. The center is the nullspace of commutators with a basis. It is a commutative $*$-algebra isomorphic to $\C^p$. From any real basis of its selfadjoint part select a linear combination with $p$ distinct eigenvalues of left multiplication (count distinct values, not multiplicities). There exists one by choosing different values on the original central summands; equivalently avoidance of finitely many hyperplanes in real coefficients. Enumerating integer combinations with successively larger bounded entries terminates: a nonzero real polynomial cannot vanish on all integer grids. Lagrange interpolation in this central element gives the minimal central projections. Each block $P_sB$ has dimension $d_s^2$ and is a matrix algebra.
+
+In a block, choose a selfadjoint element with $d_s$ distinct eigenvalues of left multiplication by the same finite-grid argument. Its Lagrange projections $e_{aa}$ are minimal. For each $a\ne1$, select a nonzero element $y_a\in e_{aa}Be_{11}$ by testing projected basis elements. Then $y_a^*y_a=\lambda_a e_{11}$ for $\lambda_a>0$. Put $v_a=y_a/\sqrt{\lambda_a}$, $v_1=e_{11}$, and $e_{ab}=v_av_b^*$. These are matrix units and give explicit $*$-isomorphisms onto $M_{d_s}(\C)$, unique up to inner unitary change once a choice is made. All the operations described are on the recovered finite-dimensional coordinate algebra.
+
+The sum of recovered diagonal-letter maps is $T$. Its action on the central projections is $T(P_{s+1})=P_s$ since all Kraus operators shift one sector forward and $\sum K_i^*K_i=I$. Thus the algorithm identifies the cyclic order (up to relabeling). In these matrix units let $A_{i,s}:H_s\to H_{s+1}$ denote the unknown physical blocks. The identified map with input in block $s+1$ and output block $s$ is
+\[
+ X\longmapsto (A_{i,s}^*XA_{j,s})_{i,j=1}^k\in M_k(M_{d_s}).
+\]
+It is a completely positive map with a single rectangular Kraus operator, namely the row concatenation $A_s=[A_{1,s}\ \cdots\ A_{k,s}]$. Its Choi matrix has rank one and is nonzero by trace preservation on $H_s$. An exact rank-one Choi factorization reconstructs $A_s$ up to a unit scalar (e.g.\ choose a positive diagonal pivot and divide that column by its positive square root, with the conjugations dictated by the chosen Choi convention). Partition the result into the $k$ blocks and assemble the full shifting Kraus matrices on $\bigoplus H_s$.
+
+The ambiguity from rank-one factors is an independent phase $\zeta_s$ for each sector. It is contained in the physical equivalence: choose $c$ of modulus one with $c^p=\prod_s\zeta_s$, put $u_0=1$, and recursively choose $u_{s+1}$ so $\zeta_s=c\overline{u_{s+1}}u_s$. Their cyclic consistency is exactly the root equation. Sector conjugation by the diagonal unitary of scalars $u_s$ and the phase $c$ therefore accounts for every $\zeta_s$. Together with the per-sector matrix-unit choices, this proves that the procedure returns a tuple physically equivalent to the input. In particular the total reconstructed physical dimension is $\sum_s d_s$, not $\sqrt r$.
+
+This completes the algorithm when a correct upper bound $D$ is known. It does not rely on knowing the period or the sector sizes in advance.
+
+\section{A finite certificate without a dimension bound}
+The preceding algorithm with an insufficient dimension budget need not give the correct minimal linear realization. We next show that a successful additional support certificate eliminates this possibility.
+
+For a concrete irreducible tuple define a subspace of the physical output tensor space,
+\[
+ G_n=\left\{\sum_{|w|=n}\Tr(XK_w)|w\rangle:X\in M_d(\C)\right\}.
+\]
+This is the range of $\omega_n$: the vectors of coefficients of the linear map $X\mapsto(\Tr(XK_w))_w$ have the same range as the Gram matrix $\omega_n$. Indeed the bilinear trace pairing is nondegenerate and the faithful $\rho$ makes $\omega_n$ the Gram product of a matrix whose rows are word entries after an invertible weighting on the matrix space. Equivalently $\omega_n$ is the complex conjugate of $(F(w,v))_{w,v}$, and the Gram kernel identifies the linear relations among $K_w$. In particular $\dim G_n$ is the word-span dimension. In the definition of $G_n$, $X$ can be restricted to $\D_{-n}$ without changing the image.
+
+\begin{lemma}[Graded intersection]\label{inter}
+Suppose length $l$ has full homogeneous word span $\D_l$. Then for every $n\ge l+1$,
+\[
+ (G_n\otimes\C^k)\cap(\C^k\otimes G_n)=G_{n+1}.
+\]
+\end{lemma}
+\begin{proof}
+The inclusion from right to left follows by splitting off either end letter and absorbing its Kraus factor into the trace variable. Conversely, take a vector in the intersection. For first letter $a$, last letter $b$, and middle word $u$ of length $n-1$, it has coefficient
+\[
+ \Tr(X_bK_uK_a)=\Tr(Y_aK_bK_u).
+\]
+The variables $X_b,Y_a$ lie in $\D_{-n}$ by the trace restriction. Cycling factors gives $\Tr((K_a X_b-Y_a K_b)K_u)=0$. By persistence of \eqref{span}, the $K_u$ span $\D_{n-1}$; the trace pairing between opposite degrees is nondegenerate (take individual matrix units in paired blocks). The two terms in parentheses have degree $1-n$, so $K_a X_b=Y_a K_b$. Multiply by $K_a^*$ on the left and sum in $a$, giving $X_b=XK_b$ with $X=\sum_aK_a^*Y_a$. This recovers the coefficient $\Tr(X K_b K_uK_a)$, so the vector belongs to $G_{n+1}$.
+\end{proof}
+
+If $\sigma$ is a positive operator on a tensor product and its marginal on a subset has range in $G$, its own range lies in $G$ tensored with the other tensor factors. In fact the trace of $\sigma$ times the complementary projection is zero, hence that projection annihilates $\sigma^{1/2}$. Apply this fact to both ends of a stationary output. Suppose an unknown true irreducible tuple has the same stationary marginal as a proposed irreducible tuple at length $l+1$, where $l$ is a full graded length for the proposed tuple. Its length-$n$ output supports are then contained in the proposed $G_n$ for all $n\ge l+1$ by induction and Lemma~\ref{inter}. At sufficiently large multiples of the true period, the true rank is $r'=\sum_s(d'_s)^2$ by \eqref{span}. Since the proposed ranks are at most $r$ at every length, we deduce
+\begin{equation}\label{rbd}
+ r'\le r.
+\end{equation}
+Notice that this is a bound on the true \emph{linear realization dimension}; no bound on the true physical dimension is inferred at this step.
+
+Suppose in addition that the proposed tuple has physical dimension at most $D$, and that its exact marginal of length $2D^2-1$ equals the true one. Both linear realizations have dimension at most $D^2$, by \eqref{rbd} and the preceding reachability calculation. The difference series of their paired-word probabilities has a realization of dimension at most $2D^2$ by direct sum. Its reachable space from its initial vector is spanned by words of length at most $2D^2-1$ (or is zero), by the same increasing-space argument used earlier. Its output functional annihilates all those vectors by marginal agreement and stationarity, so the entire series is zero. All stationary output marginals agree. Theorem 6 of \cite{GKG} now implies physical equivalence of the two irreducible tuples.
+
+\section{Adaptive algorithm and termination}
+An implementable exact acceptance search is as follows. At integer stage $m$ try integers $D$ from 1 to $m$. Read $\omega_{2D^2-1}$, select a maximal rank Hankel minor using words of lengths at most $D^2-1$, and calculate the letter matrices as before. If any prescribed algebraic condition fails, skip this trial. Perform the block search over $1\le L\le m$; search the finite real grids for determinant and spectral separation with size at most $\max(m,D)$. Construct multiplication and involution on the coordinate vector space as above, and test their consistency on a basis (associativity, unit, conjugate-linear involution and $*$ identities). For the matrix-unit algorithm, reject any trial where the proposed center decomposition or block sizes fail, where the matrix-unit identities fail, or where the units do not span the algebra. Reject any resulting proposed dimension greater than $D$, or if the letter maps are not the stated rectangular block maps of rank-one positive Choi matrices, with the diagonal sum normalized. These are finite exact polynomial and spectral tests; any ambiguous rank or eigenvalue condition is resolved by exact arithmetic, not tolerance. Postpone a grid search rather than waiting indefinitely at a bad trial.
+
+For a computed concrete tuple directly check $\sum_i K_i^*K_i=I$, solve the fixed-density equations, and check a one-dimensional fixed space with a faithful stationary state. Recompute its center and periodic data by the same algebraic operations on its own reachable matrix span: iterating all letter maps from $I$ stabilizes in at most $d^2$ dimensions, yielding its block algebra by the proven reachability theorem. Its center under $T$ is cyclic; this gives its period and grades. Search $l\le m$ for a full grade as determined by its own sectors and product rank. Compute its own stationary output marginals at lengths $l+1$ and $2D^2-1$, and compare exactly with the oracle. Accept only on equality of both. The preceding certificate proves every acceptance correct. For a sufficiently large $D\ge d$, the known-bound construction is guaranteed to be valid; all finite searches and grade tests eventually lie within the dovetail budgets, so some stage accepts. This proves the theorem.
+
+The proof uses no efficiency bound on the matrix-unit search or on the adaptive read length. It also does not assume that a finite-instance linear reconstruction obtained with an inadequate budget is positive; the final acceptance requires a concrete normalized irreducible Kraus tuple.
+
+\section{Scope}
+The earlier primitive reconstruction of He \cite{He} uses a finite support and parent-type certificate and gives an adaptive length bound in terms of an injectivity length. We do not claim a first solution of the primitive problem or a uniformly sharper bound. Our matrix-algebra reconstruction covers arbitrary irreducible periodic grading, including distinct sector sizes, and obtains the global physical phase from independent sector phases. The earlier equivalence theorem \cite{GKG} provides uniqueness, not the constructive operations and acceptance proof here. The exact output oracle is essential to the statement. No claims about nonirreducible chains, statistical identification under noise, or computational efficiency follow.
+
+\begin{thebibliography}{9}
+\bibitem{GK} M. Gu\c t\u a and J. Kiukas, Equivalence classes and local asymptotic normality in system identification for quantum Markov chains, \emph{Commun. Math. Phys.} (2015), arXiv:1402.3535.
+\bibitem{GKG} F. Girotti, J. Kiukas and M. Gu\c t\u a, Asymptotic statistical theory of irreducible quantum Markov chains, arXiv:2603.20761 (2026), Theorems 5 and 6.
+\bibitem{He} He, Exact physical Kraus reconstruction from stationary output of primitive quantum Markov chains, WRS-P003577-v1, Dec.\ 5, 2026, doi:10.5281/zenodo.24859228.
+\bibitem{FGLRW} M. Fanizza, N. Galke, J. Lumbreras, C. Rouz\'e and A. Winter, Learning finitely correlated states: stability of the spectral reconstruction, arXiv:2312.07516v4 (2026).
+\bibitem{PGVWC} D. P\'erez-Garc\'ia, F. Verstraete, M. M. Wolf and J. I. Cirac, Matrix product state representations, \emph{Quantum Inf. Comput.} 7 (2007), 401--430.
+\end{thebibliography}
+\end{document}

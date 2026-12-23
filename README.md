@@ -10,6 +10,22 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Planar multipacking: solution-size fixed-parameter tractability](Graph-Theory/Das-Islam-Lokshtanov-Question1-Multipacking-Sparse-Graph-FPT-1316/README.md)
+
+Uses sparse-graph first-order model checking (credited) to answer the parameterized question, with a diameter/treewidth argument; not a classical P/NP classification. Internally audited; not peer-reviewed.
+
+## [Robust stable matching: fixed-parameter algorithms and lattice construction](Graph-Theory/Gangam-Mai-Raju-Vazirani-Robust-Stable-Matching-FPT-Birkhoff-1317/README.md)
+
+Fixed-parameter tractability in number of affected agents, common stable matching lattice construction and weighted optimization; not polynomial in arbitrary unrestricted changes. Internally audited; not peer-reviewed.
+
+## [Periodic irreducible quantum Markov channel reconstruction](Probability/Girotti-Kiukas-Guta-Irreducible-Periodic-Quantum-Markov-Reconstruction-1318/README.md)
+
+Exact physical reconstruction from output marginals for all irreducible periodic models, extending the primitive setting. Credits He’s earlier primitive algorithm and the published irreducible equivalence theorem; novelty provisional. Internally audited; not peer-reviewed.
+
+## [System-only non-Gaussian quantum fluctuations](Probability/Guta-Kiukas-System-Only-Quantum-Fluctuations-1321/README.md)
+
+A system-only counterexample and exact finite-group Gaussianity criterion. Credits He’s earlier disproof of the original conjecture; no priority claim for that disproof. Internally audited; not peer-reviewed.
+
 ## [Energy autarky parameterized by number of jobs](Optimization/Bredereck-Fluschnik-Heeger-Q1-Energy-Autarky-Number-Jobs-W1Hardness-1304/README.md)
 
 **W[1]-HARD ANSWER TO BREDERECK–FLUSCHNIK–HEEGER QUESTION Q1 (ESA2026) — two exact mathematical audits and independent fractional battery replay.** Parameter-preserving reduction from multicolored clique using two mirrored start/end windows and energy resets. Hardness holds separately for lossless batteries with an input charging cap and for full one-slot recharge with an input output efficiency, even with common length and demand among all choice jobs. No claim of hardness when both efficiency and recharge restrictions hold simultaneously or for bounded flexibility. [Proof](Optimization/Bredereck-Fluschnik-Heeger-Q1-Energy-Autarky-Number-Jobs-W1Hardness-1304/paper.pdf) · [Independent checker](Optimization/Bredereck-Fluschnik-Heeger-Q1-Energy-Autarky-Number-Jobs-W1Hardness-1304/independent-replay.py).

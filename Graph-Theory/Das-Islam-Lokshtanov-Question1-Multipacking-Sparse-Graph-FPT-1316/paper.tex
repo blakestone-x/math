@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Multipacking is fixed-parameter tractable on planar and sparse graph classes}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Das, Islam and Lokshtanov (ESA 2026, Question 1) ask whether Multipacking on planar graphs is fixed-parameter tractable in the requested solution size. The answer is yes. In fact, the size-$k$ condition admits a direct first-order sentence, yielding a linear-in-input-size fixed-parameter algorithm on planar graphs and on every effectively bounded-expansion class, and an almost-linear-in-order fixed-parameter algorithm on every effectively nowhere-dense class. We also give an alternative planar algorithm based on a known geodesic multipacking lemma and the diameter--treewidth property. These results use established algorithmic meta-theorems; they address the parameterized clause of Question 1, not its separate classical-complexity clause.
+\end{abstract}
+\section{Problem and first-order formulation}
+All graphs here are finite, simple, undirected and unweighted. For vertices in different connected components put $d_G(u,v)=+\infty$. Write $B_G(v,r)=\{w:d_G(v,w)\le r\}$. A multipacking is a subset $M$ of vertices such that
+\[
+ |M\cap B_G(v,r)|\le r
+ \quad(v\in V(G),\ r\in\mathbb Z_{\ge1}).
+\]
+The decision problem asks whether there exists a multipacking of size at least $k$. This is the formulation of Das, Islam and Lokshtanov \cite{DIL}; their Section 6, Question 1, separately asks about classical complexity and fixed-parameter tractability on planar graphs in the solution size. The latter question is also stated in Islam's thesis \cite{Islam}, p.~54 (PDF page 71), and in its concluding chapter. Their general-graph problem is NP-complete and W[2]-hard in solution size; the restriction to sparse classes is therefore meaningful.
+
+\begin{lemma}
+For each nonnegative integer $k$, a computably constructible first-order sentence $\varphi_k$ in the adjacency language alone holds in a graph $G$ if and only if $G$ has a multipacking of size at least $k$.
+\end{lemma}
+\begin{proof}
+The property is hereditary under taking subsets of a multipacking. Thus we only need a set of exactly $k$ vertices. When $k=0$ the answer is affirmative, and we take the tautology $\forall v\,(v=v)$. For $r\ge1$ define
+\[
+ D_r(v,x):=\exists z_1\cdots\exists z_{r-1}
+ \bigwedge_{j=0}^{r-1}(z_j=z_{j+1}\ \lor\ E(z_j,z_{j+1})),
+ \qquad z_0=v,\quad z_r=x,
+\]
+where the intermediate quantifiers are empty for $r=1$ and each occurrence uses fresh bound variables. This is an abbreviation for a first-order formula. It holds exactly when $d_G(v,x)\le r$: a shortest path can be padded by repeated vertices to $r$ steps, and deleting equality steps from any witness gives a walk of length at most $r$, from which a path of no greater length is obtained.
+
+For $k\ge1$ take the sentence
+\begin{align*}
+ \varphi_k :=\exists x_1\cdots\exists x_k\,\biggl[
+ &\bigwedge_{1\le i<j\le k}x_i\ne x_j\\
+ {}\land{}&
+ \bigwedge_{r=1}^{k-1}
+ \bigwedge_{\substack{I\subseteq\{1,\ldots,k\}\\ |I|=r+1}}
+ \neg\exists v\,\bigwedge_{i\in I}D_r(v,x_i)
+ \biggr].
+\end{align*}
+All indexed conjunctions are finite and expanded in the sentence, with an empty conjunction interpreted as true. The first line asserts that the witnesses form a set $M$ of size $k$. For any $1\le r<k$, a violating ball contains at least $r+1$ distinct members of $M$, which is equivalent to the negated condition being false for one index set $I$ and center $v$. For $r\ge k$ the inequality is automatic from $|M|=k$. This proves the equivalence in both directions, including graphs with several components. The expanded sentence's length is bounded by a computable function of $k$ alone (for example a polynomial in $k$ times $2^k$, up to variable-name encodings).
+\end{proof}
+
+\section{Algorithms on sparse graph classes}
+\begin{theorem}
+For a fixed effectively bounded-expansion class $\mathcal C$, Multipacking parameterized by solution size is decidable on $\mathcal C$ in time $f_{\mathcal C}(k)(n+m)$ for a computable function $f_{\mathcal C}$, where $n$ and $m$ denote numbers of vertices and edges. In particular, the planar problem has a running time of the form $f(k)n$.
+For every fixed effectively nowhere-dense class $\mathcal C$ and fixed $\varepsilon>0$, it is decidable on $\mathcal C$ in time $f_{\mathcal C}(k,\varepsilon)n^{1+\varepsilon}$.
+\end{theorem}
+\begin{proof}
+Construct the preceding sentence and apply the first-order model-checking algorithm of Dvo\v{r}\'ak, Kr\'al' and Thomas \cite[Theorem 1]{DKT} for bounded-expansion classes. The algorithm is obtained constructively from the formula and the computable expansion bounds. Here effective bounded expansion means that the bounds on density of each fixed-depth shallow minor can be chosen computably as a function of depth. For a fixed proper minor-closed class omitting a specified minor this is immediate, since every shallow minor also omits that minor and the fixed excluded-minor edge bound applies. Planar graphs omit $K_5$ as a minor and satisfy $m=O(n)$; the same conclusion holds for each fixed excluded-minor class.
+
+For the second claim use Grohe, Kreutzer and Siebertz \cite[Theorem 1.1 and Remark 3.2]{GKS}. Effective nowhere density is the existence of a computable function $h$ such that $K_{h(r)}$ is excluded as a depth-$r$ minor for every graph in the class. Remark 3.2 explicitly distinguishes their uniform bound for such classes from the nonuniform statement for arbitrary nowhere-dense classes. The uniform algorithm has time $g_{\mathcal C}(|\varphi|,\varepsilon)n^{1+\varepsilon}$ with computable parameter dependence. Substituting $\varphi_k$ and including its construction cost gives the claimed bound. As usual the trivial cases $n=0$ and $k>n$ may be handled before model checking.
+\end{proof}
+
+A witnessing set can also be recovered in fixed-parameter polynomial time. For a fixed class, allow a unary predicate $U$ for admissible chosen vertices, imposing $U(x_i)$ on each witness. Unary predicates do not add any edges to the underlying graph of the structure, so the cited sparse model-checking results for relational structures apply unchanged. Starting with $U=V(G)$ in a YES-instance, remove vertices individually from $U$ whenever the corresponding sentence stays true. At the end, $U$ has size exactly $k$: it still contains a valid $k$-set, and if there were an additional vertex, that vertex could have been removed when considered, since a valid set surviving at the end was also available then. Importantly the graph $G$ is not altered in these queries; deleting vertices of $G$ could change distances. This uses at most $n+1$ queries.
+
+\section{Alternative planar proof by diameter and treewidth}
+For completeness there is a second short proof that does not require general sparse first-order model checking. The following known lemma is due to Beaudou, Brewster and Foucaud \cite[Lemma 2.1]{BBF}; we include its argument.
+
+\begin{lemma}
+If $G$ contains an isometric path $(v_0,\ldots,v_{3(k-1)})$, then $\{v_0,v_3,\ldots,v_{3(k-1)}\}$ is a multipacking of size $k$ for $k\ge1$.
+\end{lemma}
+\begin{proof}
+Any two vertices of the path that are in one ball of radius $r$ have graph distance at most $2r$. The path is isometric, which means that their graph distance is the absolute difference of their indices. Consequently, the indices of the chosen vertices in this ball lie in an interval of length $2r$. The number of multiples of three in such an interval is at most $\lfloor 2r/3\rfloor+1$, which is at most $r$ for every integer $r\ge1$. The inequality also holds when the ball contains none of the chosen vertices.
+\end{proof}
+
+Suppose first $G$ is connected and $k\ge2$. Breadth-first search from one arbitrary vertex $s$ computes its eccentricity $e(s)$ and paths from $s$. If $e(s)\ge3(k-1)$, the first $3(k-1)$ edges of a shortest path to a sufficiently distant vertex form an isometric path. The lemma constructs a witness in linear time. Otherwise the triangle inequality gives
+\[
+ \operatorname{diam}(G)\le2e(s)<6(k-1).
+\]
+Every planar graph of diameter $D$ has treewidth $O(D)$, by the classical diameter--treewidth bound \cite{Eppstein}. Therefore the remaining instance has treewidth $O(k)$. A fixed-parameter treewidth algorithm \cite{Bodlaender} computes a bounded-width decomposition, and Courcelle's theorem \cite{Courcelle} applied to the first-order sentence $\varphi_k$ (also a monadic second-order sentence) decides the instance in fixed-parameter linear time. No assumption on the value of the unknown optimum is made. The case $k=1$ is true exactly for nonempty graphs.
+
+If the input has multiple connected components $G_i$, the maximum multipacking number is the sum of their individual maximum multipacking numbers, because every ball lies in its center's component. Apply the connected algorithm to each component with every target $j=1,\ldots,k$, or until the first failure. This computes each optimum truncated at $k$, and the sum of these truncated optima reaches $k$ exactly when the complete input is a YES-instance. The total time remains $f(k)(n+m)$; witnesses may be recovered by retaining chosen sets from the decision procedure or by the unary-predicate method above.
+
+The same diameter argument works on every graph class with an effective diameter--treewidth bound on connected members, in particular any class excluding a fixed apex graph as a minor \cite{Eppstein}. The first-order proof in Section 2 is broader and does not require such a bound.
+
+\section{Scope}
+The fixed-parameter part of Question 1 of \cite{DIL} is thus affirmative even for graph classes substantially more general than planar graphs. The contribution is the application of established model-checking theorems to the finite list of radius constraints that suffices at a prescribed target size, not a new general model-checking theorem. The known geodesic construction likewise supplies a separate short route. This does not settle classical polynomial-time solvability or NP-hardness for planar Multipacking, fixed-parameter tractability in treewidth alone on arbitrary graphs, general-graph subexponential algorithms, or the approximation questions posed in the same paper.
+\begin{thebibliography}{9}
+\bibitem{DIL} S. Das, S. S. Islam and D. Lokshtanov.
+On the Complexity of Multipacking. ESA 2026, LIPIcs 388, Article 152, 152:1--152:23.
+\href{https://doi.org/10.4230/LIPIcs.ESA.2026.152}{doi:10.4230/LIPIcs.ESA.2026.152}; \href{https://arxiv.org/abs/2602.07982}{arXiv:2602.07982}.
+\bibitem{Islam} S. S. Islam. Multipacking on graphs and Euclidean metric space. Thesis, \href{https://arxiv.org/abs/2602.07927}{arXiv:2602.07927}, 2026.
+\bibitem{DKT} Z. Dvo\v{r}\'ak, D. Kr\'al' and R. Thomas. Testing first-order properties for subclasses of sparse graphs. \href{https://arxiv.org/abs/1109.5036}{arXiv:1109.5036}; J. ACM 60 (2013), Article 36.
+\bibitem{GKS} M. Grohe, S. Kreutzer and S. Siebertz. Deciding first-order properties of nowhere dense graphs. J. ACM 64 (2017), Article 17. \href{https://arxiv.org/abs/1311.3899}{arXiv:1311.3899}.
+\bibitem{BBF} L. Beaudou, R. C. Brewster and F. Foucaud. Broadcast domination and multipacking: bounds and the integrality gap. Australas. J. Combin. 74(1) (2019), 86--97. \href{https://ajc.maths.uq.edu.au/pdf/74/ajc_v74_p086.pdf}{Author article}.
+\bibitem{Eppstein} D. Eppstein. Diameter and treewidth in minor-closed graph families. Algorithmica 27 (2000), 275--291. \href{https://arxiv.org/abs/math/9907126}{arXiv:math/9907126}.
+\bibitem{Bodlaender} H. L. Bodlaender. A linear-time algorithm for finding tree-decompositions of small treewidth. SIAM J. Comput. 25 (1996), 1305--1317. \href{https://doi.org/10.1137/S0097539793251219}{doi:10.1137/S0097539793251219}.
+\bibitem{Courcelle} B. Courcelle. The monadic second-order logic of graphs. I. Recognizable sets of finite graphs. Inform. Comput. 85 (1990), 12--75. \href{https://doi.org/10.1016/0890-5401(90)90043-H}{doi:10.1016/0890-5401(90)90043-H}.
+\end{thebibliography}
+\end{document}
