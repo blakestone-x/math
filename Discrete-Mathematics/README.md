@@ -1,5 +1,11 @@
 # Discrete mathematics
 
+## [Repeated columns in ordinary diameter-two circulants](2026-12-23-repeated-columns/README.md)
+
+**LEAN-VERIFIED** · For the proposed $4/9$ pattern with one even label per nonzero column and odd labels confined to zero, every diameter-two cyclic lift has $M<0.399565D^2$ when $p\ge100000$ and $L\ge10^{14}$. This allows repeated jumps and unequal jump counts per label. The unrestricted lower coefficient remains $\sqrt2-1$.
+
+23 December 2026 · [Theorem](2026-12-23-repeated-columns/lean/Ceiling.lean) · [Proof](2026-12-23-repeated-columns/proof.md) · [Search and limitations](2026-12-23-repeated-columns/notes.md) · [Kernel replay](2026-12-23-repeated-columns/kernel.txt)
+
 ## [What an improvement on √2 − 1 would require](2026-12-23-odd-sums/README.md)
 
 **LEAN-VERIFIED** · The [ordinary diameter-two theorem](2026-12-23-odd-sums/lean/Essential.lean) gives a necessary condition for a better all-degree bound. Fix $\varepsilon>0$. If some coefficient strictly above $\sqrt2-1+\varepsilon$ works for all large exact degrees, one can choose an even-order family still above that threshold in which more than $\varepsilon^2(D+1)^2/16$ even targets require two odd jumps. A [collision argument](2026-12-23-odd-sums/columns.md) rules out one restricted construction aiming for $4/9$.
