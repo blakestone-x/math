@@ -1,5 +1,7 @@
 # A 21-year conjecture in random stable roommates: odd-cycle obstruction size
 
+[All Mertens stable-roommates results, original conjectures, and companion proofs](../Mertens-Stable-Roommates-Research/README.md).
+
 **Full disproof of Mertens's 2005 Conjecture 2, with a limit law and every positive integer moment.** Independent internal cold audit passed; external review and priority remain provisional.
 
 The classical stable-roommates model randomizes everyone's strict preference lists. Unsatisfiable instances have invariant odd cycles; Mertens conjectured their total size has conditional expectation of order √(n/log n). Instead, the proof shows

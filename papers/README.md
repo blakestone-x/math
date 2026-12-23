@@ -4,6 +4,7 @@ A small selection of integrated, independently internally audited manuscripts, a
 
 | Manuscript | Mathematical scope | Verification |
 |---|---|---|
+| **[Complete Mertens stable-roommates research program](../Probability/Mertens-Stable-Roommates-Research/README.md)** | Conjecture 2 and 4 disproofs, Conjecture 5 universality, Conjecture 3 one-dimensional resolution, sparse graphon and count extensions | Independent internal mathematical audits; earlier work credited |
 | **[Three-dimensional rigidity converse to Kalai](../Discrete-Geometry/Dubin-Peled-Kalai-Converse-Dimension-Three-0315/README.md)** | Entire d=3 Dubin–Peled conjecture plus all-subsets closure equality; [restricted general-d class](../Discrete-Geometry/Dubin-Peled-Arbitrary-Dimension-Sparse-Separator-0320/README.md) | Independent complete mathematical audits |
 | **[Sparse stable-roommates count and graphon limit](../Probability/Mertens-Bounded-Sparse-Graphon-Determinant-Law-0326/README.md)** | Exact limiting count law, spectral determinant solvability, every fixed bounded symmetric measurable kernel | Independent mathematical audit with homogeneous and finite-type companions |
 | **[Polygon order polytopes: complete Ehrhart positivity classification](../Discrete-Geometry/Polygon-Order-Polytope-Ehrhart-Positivity-Classification-0313/README.md)** | Lundström–Saud Maia Leite Q6.5, exact all-n classification with sharp linear and quadratic asymptotics | Independent analytical proof and exact integer-rational audits |

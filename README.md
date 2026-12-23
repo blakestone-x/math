@@ -28,6 +28,10 @@ The selected manuscripts passed independent *internal* AI-assisted mathematical 
 
 [Read the integrated papers](papers/README.md): two matroid rank-volume conjectures, the exact all-even DP color count with Lean-verified maximizer rigidity, and the mixed-cycle inequality, the integrated Riis Q1/Q2 and rational-decision theorem with a pinned 200-file supplement, the two Ferroni–Schröter face enumeration answers and the integrated HJY restricted gap spectra. Independent audit receipts and source links accompany each paper. No external peer review or submission is implied.
 
+## [Mertens stable-roommates research program](Probability/Mertens-Stable-Roommates-Research/README.md)
+
+Original conjectures, exact scope, all proof PDFs, independent internal audits, and the sparse graphon extensions collected in one reading guide.
+
 ## New major named results
 
 - **[Complete three-dimensional Dubin–Peled rigidity converse to Kalai](Discrete-Geometry/Dubin-Peled-Kalai-Converse-Dimension-Three-0315/README.md)**: generic rigidity at every real general-position placement is equivalent to K5 weak saturation for minimally 3-rigid graphs; all-subsets rigidity/closure equivalence. [Higher-dimensional sparse separator class](Discrete-Geometry/Dubin-Peled-Arbitrary-Dimension-Sparse-Separator-0320/README.md) proved, unrestricted d≥4 remains open.

@@ -1,4 +1,6 @@
 # Mertens Conjecture 4 (2005): exact stable-roommates solvability on sparse random graphs
+
+[All Mertens stable-roommates results, original conjectures, and companion proofs](../Mertens-Stable-Roommates-Research/README.md).
 **Full fixed-average-degree limit and disproof of the fitted exponential form; independent internal cold audit PASS.** For every fixed c>0, with independent G(n,c/n) acceptability and independent uniform neighbor rankings, the probability of a stable matching permitting unmatched participants tends to
 
 P(c) = exp(z) sqrt((1−z)/(1+z)), where λ²=c(1−exp(−λ)) and z=1−λ/(exp(λ)−1).
