@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{A logarithmic worst-case mixing lower bound for the reflected Burnside sampler on integer partitions}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Diaconis and Howes introduced a reflected Burnside sampler on integer partitions and observed very rapid mixing of several features. The quantitative worst-case total-variation mixing question asks whether $O(\log n)$ steps suffice. We prove a matching necessary lower order: the worst-case total-variation mixing time is at least $c\log n$ for an absolute $c>0$, and its distance tends to one at any $o(\log n)$ time from the one-row starting partition. Our state statistic is the Shannon entropy of the row containing a uniformly sampled box. We prove that its conditional expected increase in a reflected Burnside step is uniformly bounded. The centralizer's arithmetic splitting correction is controlled by a comparison between the entropy of the column height and that of a uniform row inside that column. This is a quantitative whole-state lower bound, not an upper mixing bound or a proof that $O(\log n)$ suffices.
+\end{abstract}
+
+\section{The problem}
+Write $\mathcal P_n$ for the integer partitions of $n$ and $\pi_n$ for the uniform distribution on $\mathcal P_n$. If $\lambda\in\mathcal P_n$ is the cycle type of $\sigma\in S_n$, the lumped Burnside kernel $P$ sends $\lambda$ to the cycle type of a uniform element of the centralizer $C_{S_n}(\sigma)$. We use exactly the one-transition kernel of \cite[Algorithm 2]{DH}, not its square. Let $\lambda^{\mathsf T}$ be the transpose of the Ferrers diagram. The reflected Burnside kernel $Q=\Pi P$ first transposes the current partition and then applies $P$, with the row-vector transition convention and transpose permutation matrix $\Pi$ of \cite[Section 4.3]{DH}. It is ergodic and has stationary distribution $\pi_n$ (as established in that section).
+
+The authors documented empirically logarithmic-looking mixing of several measured features, and asked for a quantitative explanation of the speedup. The exact whole-state question is stated by \cite{AIM}, Problem 535 (Clopen OP-00304): determine the order of
+\[
+ t_{\rm mix}^{(n)}(1/4)=\min\left\{t\ge0:
+ \max_{\lambda\in\mathcal P_n}\|Q^t(\lambda,\cdot)-\pi_n\|_{\rm TV}\le\tfrac14\right\}.
+\]
+In particular, does $O(\log n)$ suffice? The empirical results in \cite{DH} concern specific features, not a mathematical proof of this upper bound. Our theorem gives the matching necessary logarithmic order.
+
+\begin{theorem}\label{main}
+There exists an absolute constant $C>0$ such that, for every fixed $\varepsilon\in(0,1/2)$ and every integer $t\ge0$,
+\[
+ \|Q^t((n),\cdot)-\pi_n\|_{\rm TV}
+ \ \ge\ 1-o(1)-\frac{Ct}{(1/2-\varepsilon)\log n},
+ \qquad n\to\infty ,
+\]
+where the $o(1)$ depends on $\varepsilon$ but not on $t$. In particular
+\[
+ t_{\rm mix}^{(n)}(1/4)=\Omega(\log n),
+ \qquad
+ \|Q^{t_n}((n),\cdot)-\pi_n\|_{\rm TV}\longrightarrow1
+ \quad\hbox{if }t_n=o(\log n).
+\]
+The logarithmic lower bound also holds for every fixed accuracy threshold strictly between zero and one (with a threshold-dependent constant).
+\end{theorem}
+
+This lower order is consistent with the logarithmic empirical scale, and rules out every uniform sublogarithmic whole-state upper bound. It leaves the upper bound open.
+
+\section{Entropy of a uniformly chosen box}
+Use natural logarithms for entropy. For a partition $\lambda=(\lambda_1,\ldots,\lambda_k)$ in nonincreasing order, define
+\[
+ H(\lambda)= -\sum_{j=1}^k\frac{\lambda_j}n\log\frac{\lambda_j}n
+ =\log n-\frac1n\sum_{j=1}^k\lambda_j\log\lambda_j .
+\]
+This is the entropy of the row index $R$ of a uniformly sampled box of $\lambda$, and $H((n))=0$. Let $Y$ be the height of the column containing that same box. The distribution of $Y$ is the size-biased part-size distribution of $\lambda^{\mathsf T}$. More explicitly, if the transpose contains $m_i$ parts of size $i$, then
+\[
+ q_i:=\Pp(Y=i)=i m_i/n,
+ \qquad R\mid(Y=i)\sim {\rm Unif}\{1,\ldots,i\}.
+\]
+The conditional uniform law holds because each column of height $i$ contains precisely one box in every row $1,\ldots,i$.
+
+For $i\ge1$ let $U_i$ be uniform on $\{1,\ldots,i\}$ and put
+\[
+ d(i)=\E\log\gcd(i,U_i).
+\]
+Our key comparison is independent of partitions.
+
+\begin{lemma}\label{comparison}
+For any finitely supported positive integer random variable $Y$, if $R$ is conditionally uniform on $\{1,\ldots,Y\}$, then there is an absolute constant $C_0$ such that
+\[
+ H_{\rm Sh}(Y)+\E d(Y) \le H_{\rm Sh}(R)+C_0 ,
+\]
+where $H_{\rm Sh}$ denotes discrete Shannon entropy.
+\end{lemma}
+\begin{proof}
+First, the arithmetic correction satisfies the absolute mean bound
+\begin{equation}\label{arith}
+ \sum_{i=1}^N e^{d(i)}\le A N\qquad(N\ge1)
+\end{equation}
+for some $A<\infty$. Indeed, using prime powers and the uniform residue law,
+\[
+ d(i)=\sum_{p^a\mid i,\ a\ge1} \frac{\log p}{p^a}
+ \le\sum_{p\mid i}\frac{\log p}{p-1}.
+\]
+Put $b_p=p^{1/(p-1)}-1\ge0$ and expand
+\[
+ e^{d(i)}\le\prod_{p\mid i}(1+b_p)
+ =\sum_{\substack{d\mid i\\ d\ {\rm squarefree}}}\prod_{p\mid d}b_p .
+\]
+Summing over $i\le N$, the contribution of a squarefree divisor $d$ is at most $N d^{-1}\prod_{p\mid d}b_p$. Hence \eqref{arith} holds with
+\[
+ A=\prod_{p}\left(1+\frac{b_p}p\right)<\infty ,
+\]
+where convergence follows from $b_p=O(\log p/p)$ and $\sum_p(\log p)/p^2<\infty$ (bounded by the convergent sum over all integers at least two).
+
+Let $J=\lfloor\log_2Y\rfloor\ge0$. For each $j$ of positive probability, Gibbs' entropy inequality (nonnegativity of relative entropy relative to weights proportional to $e^{d(i)}$ on $2^j\le i<2^{j+1}$) yields
+\[
+ H_{\rm Sh}(Y\mid J=j)+\E[d(Y)\mid J=j]
+ \le \log\sum_{2^j\le i<2^{j+1}}e^{d(i)}
+ \le j\log2+\log(2A).
+\]
+After averaging and applying the entropy chain rule,
+\begin{equation}\label{upper}
+ H_{\rm Sh}(Y)+\E d(Y)
+ \le H_{\rm Sh}(J)+(\log2)\E J+\log(2A).
+\end{equation}
+We next show the right-hand entropy terms are bounded by that of the uniform-row index up to an absolute constant. Let $K=J-\lfloor\log_2R\rfloor\ge0$. If $Y=i$ with $2^j\le i<2^{j+1}$ and $k\ge1$, then
+\[
+ \Pp(K\ge k\mid Y=i)=\Pp(R<2^{j-k+1}\mid Y=i)\le 2^{1-k}.
+\]
+(The event is impossible when $k>j$.) Thus $\E K\le\sum_{k\ge1}2^{1-k}=2$. Nonnegativity of relative entropy relative to the geometric mass $2^{-(k+1)}$ on $k\ge0$ gives $H_{\rm Sh}(K)\le(1+\E K)\log2\le3\log2$. Since $J$ is determined by $R,K$, one has $H_{\rm Sh}(J\mid R)=H_{\rm Sh}(K\mid R)\le H_{\rm Sh}(K)$. Also $H_{\rm Sh}(R\mid Y)=\E\log Y$, and because $J$ is a function of $Y$, $I(R;Y)\ge I(R;J)$. Hence
+\[
+ H_{\rm Sh}(R)
+ = H_{\rm Sh}(R\mid Y)+I(R;Y)
+ \ge \E\log Y + H_{\rm Sh}(J)-H_{\rm Sh}(J\mid R)
+ \ge (\log2)\E J+H_{\rm Sh}(J)-3\log2.
+\]
+Combining with \eqref{upper} proves the lemma with $C_0=\log(2A)+3\log2$.
+\end{proof}
+
+\section{Bounded expected entropy increase}
+We apply the exact centralizer transition from \cite[Lemma 11 and Proposition 12]{DH}. Conditional on input partition $\lambda^{\mathsf T}$ to $P$, for each group of $m_i$ cycles of length $i$, independently draw a uniform permutation of those $m_i$ cycles. For each cycle of length $L$ in this outer permutation, take an independent uniform residue $U_i\in\{1,\ldots,i\}$, and replace the outer cycle by $\gcd(i,U_i)$ cycles of length $iL/\gcd(i,U_i)$. The new partition consists of the union over groups.
+
+For clarity, the size-biased output part can be sampled by choosing a uniform element among the $n$ labelled elements of the original permutation before applying the random centralizer element. Its original group size $i$ has probability $q_i=im_i/n$. Within that group, its original $i$-cycle is uniform among $m_i$ outer labels. The cycle length $L$ containing such a uniform label in the outer uniform permutation is uniform on $\{1,\ldots,m_i\}$: for a fixed label the number of permutations for each given cycle length is $(m_i-1)!$, independent of the length. The independent residue associated with that cycle has the stated uniform law even when the cycle is chosen size-biased, since the residues are drawn independently after the outer permutation. The output length of the cycle containing the labelled element is therefore $iL/G$, $G=\gcd(i,U_i)$, because all resulting $G$ cycles have that same length.
+
+Let $\lambda'$ be the random partition after one reflected step. Taking expectation in the row entropy and using the size-biased argument, we obtain the exact conditional identity
+\begin{align}
+ \E[H(\lambda')\mid\lambda]
+ &=\log n-\sum_{i:m_i>0}q_i
+ \left(\log i+\frac1{m_i}\sum_{\ell=1}^{m_i}\log\ell -d(i)\right)\notag\\
+ &=H_{\rm Sh}(Y)+\sum_{i:m_i>0}q_i
+ \left(\log m_i-\frac{\log(m_i!)}{m_i}+d(i)\right).
+ \label{identity}
+\end{align}
+The first term of the last line is $-\sum_i q_i\log q_i$ and follows from $\log(i m_i)=\log(n q_i)$. For every integer $m\ge1$,
+\[
+ 0\le\log m-\frac{\log(m!)}m\le1,
+\]
+by integrating the increasing function $\log x$ on $[1,m]$. Lemma \ref{comparison} applies because $R\mid(Y=i)$ is uniform on $\{1,\ldots,i\}$ for the original $\lambda$. In particular $H_{\rm Sh}(R)=H(\lambda)$, so \eqref{identity} yields the universal one-step bound
+\begin{equation}\label{drift}
+ \E[H(\lambda')\mid\lambda]\le H(\lambda)+C,\qquad C=1+C_0.
+\end{equation}
+This is conditional on the full state and holds for all $n$; no limiting partition shape or independence between successive steps is required. The transpose is essential to the interpretation of $Y$ and therefore to the proof, and is applied in the orientation $Q=\Pi P$.
+
+\section{Consequence for the full-state mixing time}
+Let $\Lambda_t$ evolve by $Q$ from $\Lambda_0=(n)$. From \eqref{drift} and the tower rule,
+\[
+ \E H(\Lambda_t)\le Ct .
+\]
+For comparison under the stationary uniform partition, write $\lambda_{\max}=\lambda_1$. Since each row length is at most $\lambda_{\max}$,
+\[
+ H(\lambda)\ge\log n-\log\lambda_{\max}.
+\]
+The classical Hardy--Ramanujan asymptotic $p(n)\sim (4n\sqrt3)^{-1}\exp(\pi\sqrt{2n/3})$ for the integer partition count $p(n)$ gives for every fixed $\varepsilon\in(0,1/2)$,
+\[
+ \pi_n\{\lambda_{\max}\ge M_n\}\le
+ \frac{\sum_{j=M_n}^n p(n-j)}{p(n)}
+ \le \frac{n\,p(n-M_n)}{p(n)}\longrightarrow0,\qquad
+ M_n=\lceil n^{1/2+\varepsilon}\rceil .
+\]
+The first bound removes a part of size $j$ (partitions with several such parts can only inflate the sum). Partition counts are nondecreasing, so the second inequality holds. For the limit, $n-M_n\sim n$, and the difference $\sqrt n-\sqrt{n-M_n}=M_n/(\sqrt n+\sqrt{n-M_n})$ grows at least a positive constant times $n^\varepsilon$, which dominates $\log n$. Alternatively the largest-part limit theorem is cited directly in \cite[Theorem 10]{DH}. Taking a slightly smaller exponent in the largest-part bound to ignore integer rounding gives
+\[
+ \pi_n\{H(\lambda)\ge(1/2-\varepsilon)\log n\}\to1.
+\]
+For that event, the chain probability is at most $Ct/[(1/2-\varepsilon)\log n]$ by Markov's inequality and nonnegativity of entropy. The difference of the two event probabilities is bounded above by total variation, proving Theorem \ref{main}. In particular at time $t=t_{\rm mix}^{(n)}(1/4)$ the claimed lower bound forces $Ct\ge(3/4-o(1))(1/2-\varepsilon)\log n$; letting $\varepsilon\downarrow0$ gives $\liminf_{n\to\infty}t_{\rm mix}^{(n)}(1/4)/\log n\ge3/(8C)>0$. For $t=o(\log n)$ the same inequality shows that the distance tends to one.
+
+\section{What remains open}
+The entropy drift identifies a rigorously slow-to-grow statistic from an extreme start. It supplies one side of the asymptotic-order question and is compatible with empirical logarithmic feature mixing. It does not give a contraction of two copies of the chain, nor prove an $O(\log n)$ or even polynomial upper bound improving the universal ones, nor a cutoff profile. The distinction between feature mixing and the whole-partition total-variation distance is essential. We used the precise centralizer wreath-product decomposition and rotation distribution established in \cite{DH} (and their cited prior work), and do not claim those formulas as new.
+
+\begin{thebibliography}{9}
+\bibitem{DH}
+P.~Diaconis and M.~Howes, \emph{Random sampling of contingency tables and partitions: Two practical examples of the Burnside process}, Statistics and Computing \textbf{35} (2025), article 181. \href{https://doi.org/10.1007/s11222-025-10708-5}{doi:10.1007/s11222-025-10708-5};
+\href{https://arxiv.org/abs/2503.02818v2}{arXiv:2503.02818v2}, especially Section 4.3.
+\bibitem{AIM}
+S.~Brunton, M.~J.~Colbrook, M.~V.~de Hoop, G.~Stepaniants, A.~Townsend and R.~Ward,
+\emph{AIM -- Open Applied Problems}, problem 535,
+\href{https://github.com/MColbrook/AIM/blob/a153f469ee0ea64e876b2ad97c79d252c19a3e22/problems/535-reflected-burnside-mixing.md}{Reflected Burnside mixing} (pinned repository revision, October 2026); also \href{https://clopen.solutions/OP-00304/}{Clopen OP-00304}.
+\bibitem{HR}
+G.~H.~Hardy and S.~Ramanujan, \emph{Asymptotic formulae in combinatory analysis}, Proceedings of the London Mathematical Society \textbf{17} (1918), 75--115.
+\end{thebibliography}
+\end{document}

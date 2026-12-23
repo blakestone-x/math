@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Polynomial mixing bounds for the Burnside and reflected Burnside samplers on integer partitions}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove worst-case total-variation mixing of the lumped Burnside kernel and its reflected counterpart in $O_\eta(n^{8+\eta}\log n)$ steps for every fixed $\eta>0$ at fixed accuracy, where $n$ is the integer being partitioned. We compare the squared Burnside kernel to a local split--merge walk through a conditional update of a uniform commuting pair, then transfer the Morris--Sinclair truncated-cube theorem through a binary multiplicity encoding. This is polynomial in $n$, not merely in the number of partitions. The conjectured logarithmic reflected upper bound remains open.
+\end{abstract}
+\section{Statement}
+Let $\mathcal P_n$ be the partitions of $n$, $p(n)=|\mathcal P_n|$, and $\pi$ the uniform law. The kernel $P$, given a type $\lambda$, outputs the type of a uniform element of the centralizer of a representative. This is the one-transition kernel in Diaconis and Howes \cite[Algorithm 2]{DH}. Their reflected chain $Q=\Pi P$ first transposes the Ferrers diagram, then applies $P$, in row-vector convention. Their Section 4.3 asks for a quantitative explanation of the empirically rapid reflected mixing. AIM Problem 535 \cite{AIM} (Clopen OP-00304) asks for the asymptotic worst-case whole-state total-variation mixing order, particularly whether $O(\log n)$ suffices.
+\begin{theorem}\label{main}
+For every $\eta>0$ there is $C_\eta<\infty$ such that for $n\ge2$, $K=P$ or $K=Q$, and $0<\epsilon<1/2$,
+\[
+ t_{\mathrm{mix},K}^{(n)}(\epsilon)\le
+ C_\eta n^{15/2+\eta}\log n\,
+ (\sqrt n+\log(1/\epsilon)).
+\]
+Here the mixing time is the least integer time at which the maximum over starting partitions of total-variation distance to $\pi$ is at most $\epsilon$. At fixed accuracy the bound is $O_\eta(n^{8+\eta}\log n)$.
+\end{theorem}
+The case $n=1$ is trivial. A companion paper gives a logarithmic lower bound for $Q$. These bounds do not determine its exact asymptotic mixing order.
+\section{Commuting-pair comparison}
+Let $(u,v)$ be uniform among ordered commuting pairs in $S_n$. Each conjugacy class of centralizer size $z$ contributes $(n!/z)z=n!$ pairs to either coordinate. Thus both type marginals are uniform. Given either coordinate, the other is uniform in its centralizer; exchangeability proves $P$ symmetric. Define the Dirichlet form
+\[
+ E_K(f)=\frac12\sum_{x,y}\pi(x)K(x,y)(f(x)-f(y))^2.
+\]
+Given permutation $u$, choose $v$ uniformly in its centralizer, then an independent uniformly random unordered distinct label pair $\{a,b\}$. Set $u'=u(a\,b)$ if $v$ fixes both labels individually; otherwise hold. Return the type of $u'$. This defines kernel $M$ on types by simultaneous relabelling invariance. Given $v$, the update is a mixture of involutions of its centralizer and identity. Both $u,u'$ are conditionally uniform, with symmetric joint law, so $M$ is reversible for $\pi$. Subtracting the conditional mean and using $(s-t)^2\le2(s-m)^2+2(t-m)^2$ yields
+\[
+ E_M(f)\le2\mathbb E\operatorname{Var}(f(\operatorname{type}(u))\mid v)
+ =2(\|f\|_\pi^2-\|Pf\|_\pi^2)=2E_{P^2}(f).
+ \tag{1}
+\]
+
+For a local edge splitting part $j\ge2$ into $j-1$ and $1$ (or reversing), we claim
+\[
+ M(\lambda,\mu)\ge\frac1{2\binom n2}. \tag{2}
+\]
+By symmetry consider splitting. If there are $a_j$ cycles of size $j$, the uniform centralizer element permutes these cycles uniformly and chooses uniform independent rotations conditional on the block permutation: each equivariant map is specified by a destination cycle and image of its origin, giving $a_j!j^{a_j}$ possibilities. Choices across lengths are independent. The probability a specified cycle is fixed pointwise is $1/(ja_j)$. There are $ja_j$ distinct unordered adjacent pairs for $j>2$, or $a_j$ for $j=2$. Right multiplication by each corresponding transposition detaches a singleton, leaving a cycle of size $j-1$, by tracing the modified images. When the specified cycle is fixed pointwise the move is accepted. Summing these disjoint pair choices proves (2), with the factor $1/2$ for $j=2$.
+\section{Binary encoding}
+Encode the multiplicity of each part $i=2,\dots,n$ in binary digits $x_{i,k}$ for $0\le k\le\lfloor\log_2(n/i)\rfloor$. The partitions correspond bijectively to vectors
+\[
+ x_{i,k}\in\{0,1\},\qquad \sum_{i,k}i2^kx_{i,k}\le n,
+\]
+with ones determined by the unused mass. The number $d$ of bits obeys $n-1\le d\le2n$ by counting $k=0$ and summing at most $n/2^k$ eligible indices per $k$.
+Let $B$ be the lazy bit-flip walk, holding with probability $1/2$ and otherwise choosing a uniform random bit and flipping it if feasible. Morris and Sinclair \cite[Theorem 5.5]{MS} prove its worst-case fixed-accuracy total-variation mixing time is $O_\eta(d^{9/2+\eta})$ for arbitrary nonnegative weights and a single upper constraint. Thus its spectral gap is at least $c_\eta n^{-9/2-\eta}$. Indeed choose a largest nonconstant eigenvalue $\rho$ and start at a maximum absolute value of its eigenfunction. The time-$t$ expectation has magnitude $\rho^t$ times the maximum absolute value, while its stationary expectation is zero; TV is at least $\rho^t/2$. At mixing threshold $1/4$, $\rho^t\le1/2$, giving $1-\rho\ge c/t$. Laziness ensures nonnegative eigenvalues, and deleting bits to zero connects the state space.
+
+\section{Path comparison}
+For a feasible increasing flip of bit $(i,k)$, the initial partition has at least $i2^k$ ones. Successively create $2^k$ new parts of size $i$, each by merging two ones into a part of size two, then enlarging that part by adding singletons until size $i$. This has length $(i-1)2^k\le n$ and reaches exactly the flipped partition; all intermediate states are partitions of $n$. The number of ones strictly decreases, so no edge repeats. Use the reverse path for the opposite bit flip.
+
+Fix an oriented local merging edge $\nu\to\nu'$ creating part $j\ge2$. Its multiplicity change uniquely identifies $j$. Every traversing increasing bit path has $i\ge j$ and some number $r\in\{0,\dots,2^k-1\}$ of completed new parts of size $i$ before that edge. If $j=2$ there is no residual partially built part; if $j>2$ there is one new part of size $j-1$. Reconstruct the initial partition from $\nu,i,k,r$ by removing $r$ parts of size $i$ and restoring $ir$ ones, and if $j>2$ removing one part of size $j-1$ and restoring $j-1$ ones. Because $j-1<i$ these removals are distinct. All are multiplicity operations, with no choice among equal parts. The bit vector and flipped endpoint now follow uniquely. Some reconstructions may be invalid, but each tuple determines at most one path. No decreasing path traverses the oriented merge. The number of traversing ordered bit flips is therefore bounded by
+\[
+ \sum_{i=j}^n\sum_{k=0}^{\lfloor\log_2(n/i)\rfloor}2^k
+ \le2n\sum_{i=2}^n i^{-1}\le Cn\log n. \tag{3}
+\]
+For reverse orientations the same follows by reversal.
+
+Cauchy--Schwarz along each path of length at most $n$ and (3) give
+\[
+ E_B(f)=\frac1{4d\,p(n)}
+ \sum_{\text{ordered feasible bit flips }(x,y)}(f(x)-f(y))^2
+ \le\frac{Cn^2\log n}{4d\,p(n)}
+ \sum_{\text{ordered local edges }(u,v)}(f(u)-f(v))^2.
+\]
+Here vectors are identified with their partitions. By (2),
+\[
+ E_M(f)\ge\frac1{4\binom n2p(n)}
+ \sum_{\text{ordered local edges }(u,v)}(f(u)-f(v))^2 .
+\]
+Using $d\ge n-1$ and (1) gives $E_B(f)\le Cn^3\log n\,E_{P^2}(f)$. The stationary measures agree exactly under the bijection, hence their variances agree. No factor involving $p(n)$ enters the comparison. The Poincare inequality for $B$ yields
+\[
+ E_{P^2}(f)\ge\delta_n\operatorname{Var}_\pi f,\qquad
+ \delta_n=c_\eta n^{-15/2-\eta}/\log n, \tag{4}
+\]
+where decrease $c_\eta$ if necessary to ensure $0<\delta_n<1$.
+\section{Total-variation bound}
+On mean-zero functions, (4) and symmetry imply $\|Pf\|_\pi^2\le(1-\delta_n)\|f\|_\pi^2$. Transpose $\Pi$ is an isometry preserving this subspace, hence the same operator norm bound holds for $Q=\Pi P$ and its adjoint. No reversibility of $Q$ is asserted. Both preserve $\pi$. A point mass has centered density relative to $\pi$ of squared norm $p(n)-1$. Iterating the corresponding adjoint kernel and using Cauchy--Schwarz gives for $K=P,Q$
+\[
+ \|K^t(\lambda,\cdot)-\pi\|_{\rm TV}
+ \le\tfrac12\sqrt{p(n)-1}(1-\delta_n)^{t/2}
+ \le\tfrac12\sqrt{p(n)}e^{-\delta_nt/2}.
+\]
+The Hardy--Ramanujan asymptotic \cite{HR} implies $\log p(n)=O(\sqrt n)$; solving for $t$ proves Theorem~\ref{main}. \qed
+
+\section{Contribution and limits}
+The knapsack mixing theorem is prior; the transfer to integer partitions via the three comparisons above is the contribution. Targeted literature searches through December 23, 2026 located no matching polynomial mixing theorem for these exact kernels; this is provisional, not exhaustive priority. Related results on set-partition Burnside chains and Sylow double cosets concern different state spaces and kernels. General dual Burnside minimum-transition bounds can be factorial in permutation degree. The present theorem does not prove an $O(\log n)$ reflected upper bound, nor does it establish a speedup from reflection.
+\begin{thebibliography}{9}
+\bibitem{DH} P. Diaconis and M. Howes, \emph{Random sampling of contingency tables and partitions: Two practical examples of the Burnside process}, Statistics and Computing 35, 181 (2025), DOI \href{https://doi.org/10.1007/s11222-025-10708-5}{10.1007/s11222-025-10708-5}, \href{https://arxiv.org/abs/2503.02818}{arXiv:2503.02818v2}, Algorithm 2 and Section 4.3.
+\bibitem{AIM} AIM open problems collection, Problem 535, \href{https://github.com/MColbrook/AIM/blob/a153f469ee0ea64e876b2ad97c79d252c19a3e22/problems/535-reflected-burnside-mixing.md}{pinned statement}; Clopen \href{https://clopen.solutions/OP-00304/}{OP-00304}.
+\bibitem{MS} B. Morris and A. Sinclair, Random walks on truncated cubes and sampling 0--1 knapsack solutions, SIAM Journal on Computing 34 (2004), 195--226, DOI \href{https://doi.org/10.1137/S0097539702411915}{10.1137/S0097539702411915}, Theorem 5.5; \href{https://people.eecs.berkeley.edu/~sinclair/knapsack.pdf}{author's PDF}.
+\bibitem{HR} G. H. Hardy and S. Ramanujan, Asymptotic formulae in combinatory analysis, Proc. London Math. Soc. (2) 17 (1918), 75--115.
+\end{thebibliography}
+\end{document}
