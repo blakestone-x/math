@@ -8,7 +8,11 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 - [Detailed audited release index](research-review/2026-12-22/README.md) (scope, audit notes and newest releases).
 - [Immutable snapshot behind this guide](https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/README.md) (source state: 23 December 2026).
 
-**[Start here: eight selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
+**[Start here: nine selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
+
+## [Visible-layer deletion formula for symmetric edge polytopes and regular matroids](Matroid-Theory/Visible-Layer-Ehrhart-Deletion-Conjecture-0614/README.md)
+
+**NAMED CONJECTURE — internally independently audited.** The edge-deletion Ehrhart polynomial identity of Codenotti–Riccardi–Venturello Conjecture 6.1 holds for every nonbridge edge, with nonnegative palindromic layer numerators; an exterior-factor shift clarifies the source's literal center. The same result extends to all rank-preserving deletions of positive-rank regular matroids. Gamma-positivity and arbitrary shellability are not claimed. [Paper](Matroid-Theory/Visible-Layer-Ehrhart-Deletion-Conjecture-0614/paper.pdf) · [Audit](Matroid-Theory/Visible-Layer-Ehrhart-Deletion-Conjecture-0614/AUDIT.md) · [Prior work](Matroid-Theory/Visible-Layer-Ehrhart-Deletion-Conjecture-0614/PRIOR-ART.md).
 
 ## [Undirected circulants of diameter three](Discrete-Mathematics/2026-12-23-paired-circulants/README.md)
 

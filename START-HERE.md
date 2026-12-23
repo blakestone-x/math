@@ -1,4 +1,4 @@
-# Start here: eight selected research results
+# Start here: nine selected research results
 
 **Blake Stone research repository — 23 December 2026.** Selected entry points for mathematicians, not a comprehensive result count or a submission. The ordering considers mathematical reach, precision of the theorem and the strength of the available verification. The repository is AI-assisted. All mathematical priority claims remain provisional; internally independent derivations and audits are not external peer review. “Lean-checked” refers only to the particular machine-checked proposition. A matching earlier theorem is credited, not counted as our original discovery; see the individual packet corrections and the [full research catalog](README.md).
 
@@ -28,25 +28,31 @@ The ordinary fixed-multiplicity problem and multiplicity proportional to degree 
 
 **Evidence:** contributor's recorded Lean 4.36 compiler transcript (58 local modules, standard axioms only) and kernel replay of 728 declarations, including the exact optimum/upper/lower and mixed theorem. No new independent external replay is claimed here. [Proof guide](https://github.com/blakestone-x/math/blob/1c374fdc3da0935dab942e4d9a7868ac8a6dc965/Discrete-Mathematics/2026-12-23-sharp-robust/README.md) · [formal optimum theorem](https://github.com/blakestone-x/math/blob/1c374fdc3da0935dab942e4d9a7868ac8a6dc965/Discrete-Mathematics/2026-12-23-sharp-robust/lean/Optimum.lean) · [formal upper and tradeoff](https://github.com/blakestone-x/math/blob/1c374fdc3da0935dab942e4d9a7868ac8a6dc965/Discrete-Mathematics/2026-12-23-sharp-robust/lean/SharpTradeoff.lean) · [mixed-failure theorem](https://github.com/blakestone-x/math/blob/1c374fdc3da0935dab942e4d9a7868ac8a6dc965/Discrete-Mathematics/2026-12-23-sharp-robust/mixed.md) · [kernel replay](https://github.com/blakestone-x/math/blob/1c374fdc3da0935dab942e4d9a7868ac8a6dc965/Discrete-Mathematics/2026-12-23-sharp-robust/kernel.txt).
 
-## 5. Eventual tree domination of even-vertex paths, with the correct threshold order
+## 5. The visible-layer deletion identity for symmetric edge polytopes
+
+**Full named answer and a generalization.** The change in the Ehrhart h* polynomial when a nonbridge edge is deleted is the sum of the specified visible-height layer polynomials, as conjectured by [Codenotti–Riccardi–Venturello, Conjecture 6.1](https://arxiv.org/abs/2512.16572v2). Each layer numerator is coefficientwise nonnegative and palindromic; including the exterior factor t restores the full polynomial's center. The same theorem holds for all rank-preserving single-element deletions of positive-rank regular matroids. This does not assert gamma-positivity or shellability of arbitrary triangulations.
+
+**Evidence:** complete self-contained analytical proof, independent claim-first reconstruction and exact cold review of both graphic and totally unimodular scopes, plus 94 exact example checks. Priority provisional, internal AI review only. [Proof and scope](Matroid-Theory/Visible-Layer-Ehrhart-Deletion-Conjecture-0614/README.md) · [PDF](Matroid-Theory/Visible-Layer-Ehrhart-Deletion-Conjecture-0614/paper.pdf) · [audit](Matroid-Theory/Visible-Layer-Ehrhart-Deletion-Conjecture-0614/AUDIT.md).
+
+## 6. Eventual tree domination of even-vertex paths, with the correct threshold order
 
 **Named conjecture plus a sharp order theorem.** For every fixed path with an even number of vertices, every sufficiently large tree dominates it in normalized homomorphism density, as asked by [Behague–Crudele–Noel–Simbaqueba, Conjecture 8.1](https://arxiv.org/abs/2305.16542v2). The worst-case sufficient tree-size threshold is quadratic in the number of target edges; a spider family rules out every subquadratic threshold by a necessary condition on all exact forest LP certificates. Neither the optimal quadratic constant nor all general tree-domination comparisons are claimed.
 
 **Evidence:** internally audited review manuscript with analytical proof, optional exact checks, and linked quadratic upper/lower arguments; no Lean claim. [Original proof packet](https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/Tree-Homomorphisms/large-trees-even-path-domination-4100/README.md) · [quadratic threshold refinement](https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/Tree-Homomorphisms/quadratic-threshold-spectral-refinement-4416/theorem.md).
 
-## 6. Machine-checked extremality and rigidity for even-palette dual-DP coloring
+## 7. Machine-checked extremality and rigidity for even-palette dual-DP coloring
 
 **Named answer and classification, fully formalized at the stated scope.** At every positive even palette size, the all-negative matching cover of a complete graph realizes the exact maximum dual-DP count; for n ≥ 4, every maximizing full cover is equivalent to the canonical opposite-pair construction. This answers [Mudrock–Sharbel Question 4](https://arxiv.org/abs/2407.04807). Finite odd palettes are not covered.
 
 **Evidence:** Lean 4.19 machine-checks the actual finite cover count, attaining construction and canonical optimizer rigidity, with independent successful compilation and only standard axioms recorded. [Formula and formal source](https://github.com/blakestone-x/math/blob/397fe183dde9b86c09c18794be846e63729784e1/Graph-Coloring/Dual-DP-Even-Palette-Lean-Closed-Formula-0054/README.md) · [rigidity and independent verification](https://github.com/blakestone-x/math/blob/5559715bb508d67154c72529663b06545b703236/Graph-Coloring/Dual-DP-Even-Palette-Lean-Canonical-Rigidity-0106/README.md).
 
-## 7. Arithmetic-coin pattern races and effective rational-bias decision
+## 8. Arithmetic-coin pattern races and effective rational-bias decision
 
 **Named answers and a broader decision theorem.** In [Søren Riis, §14 Questions 1–2](https://arxiv.org/abs/2612.33153v1), for the coin pₖ = (1−pₖ)ᵏ, strict triangles occur exactly for k = 7 or k ≥ 15; the two source k = 7 profile triples are exhaustive. At p = 1/16, no strict equal-length triangle exists; Riis's original unequal-length example is credited. Every rational unfair bias also has an effective length cutoff enabling finite triangle-existence decisions. Source positive arithmetic cases, earlier strict-order exclusions and proposed quartic proof are credited. No all-real-bias classification is claimed.
 
 **Evidence:** integrated paper and pinned 200-file proof supplement; exact finite checkers and independent p=1/16 replay. Expensive arithmetic censuses were author-run and independently logic-audited, not all independently rerun. Lean subcases are available; do not infer end-to-end formalization of the full integrated theorem. [Integrated manuscript and supplement](https://github.com/blakestone-x/math/blob/1817823b56bd42497177ac9ed54823ca37b3e98b/papers/Riis-Arithmetic-Rational-Pattern-Races/README.md) · [p=1/16 proof and replay](https://github.com/blakestone-x/math/blob/1817823b56bd42497177ac9ed54823ca37b3e98b/Combinatorial-Games/Riis-One-Sixteenth-Full-Q2-0119/README.md) · [rational decision proof](https://github.com/blakestone-x/math/blob/1817823b56bd42497177ac9ed54823ca37b3e98b/Combinatorial-Games/Riis-All-Rational-Global-Effective-Decision-0103/README.md).
 
-## 8. Eight explicit maximum quantities for normalized stable bridges and excursions
+## 9. Eight explicit maximum quantities for normalized stable bridges and excursions
 
 **Answers to the stated eight quantities.** For every fixed 1 < α < 2, the two manuscripts provide three absolutely convergent real fixed-order moment quadratures, and five sharp tail equivalents for the three normalized length-one stable maxima (largest jump, one-sided bridge supremum and positive excursion supremum). Both jump tails and the upper excursion maximum have all-order asymptotic expansions. Source: [Kortchemski (2017), §5](https://doi.org/10.1007/s00440-016-0704-6). Janson's exact jump CDF, Curien–Kortchemski's first jump moment, Kortchemski's bridge upper tail, Dort–Goldschmidt–Miermont's logarithmic excursion upper tail, and killed-kernel theory are prior inputs. The adjacent broader height-process duality question is not claimed solved.
 
