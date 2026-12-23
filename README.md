@@ -10,6 +10,18 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Partitioned-game nucleolus: NP-hard even at fixed width](Optimization/Benedek-EtAl-OpenProblem1-Partitioned-Nucleolus-NPHardness-1338/README.md)
+
+Answers the second part of Benedek et al. Open Problem 1: ordinary games are polynomial-time (companion), while partitioned permutation and matching games are NP-hard at width at most 11. Smaller-width thresholds remain open. Internally audited; priority provisional.
+
+## [Fair kidney-exchange matching: width two and two weights](Optimization/Benedek-Biro-Kern-Palvolgyi-Paulusma-Open1-WidthTwo-TwoWeight-FairMatching-NPComplete-1334/README.md)
+
+Strong NP-completeness for exact zero deviation, positive efficient targets, every country size two, and planar bipartite subcubic compatibility graph; no core-target promise. Internally audited; priority provisional.
+
+## [Barycentric random walks: counterexample to the transience equivalence](Probability/Comets-Menshikov-Volkov-Wade-Barycentric-Transience-Counterexample-1332/README.md)
+
+Nearest-neighbor walk under the original asymptotic drift assumptions escapes logarithmically while its barycentric displacement remains recurrent. Not a claim for exact global radial symmetry. Internally audited; priority provisional.
+
 ## [Polynomial-time nucleolus of ordinary permutation games](Optimization/Benedek-EtAl-OpenProblem1-Permutation-Game-Nucleolus-Polynomial-Time-1330/README.md)
 
 Resolves the ordinary part of Benedek et al. Open Problem 1 via directed nonzero-label cycles and compact lexicographic LPs; partitioned games of width greater than one remain outside the result. Internally audited; priority provisional.
@@ -241,6 +253,10 @@ A system-only counterexample and exact finite-group Gaussianity criterion. Credi
 ## [Huang product decomposition: exact recognition, uniqueness and coefficient algorithm](Algebra/Huang-Polynomial-Product-Decomposition-Single-Exponential-Finite-Algebra-Decision-1035/README.md)
 
 **SUBSTANTIAL ANSWER TO THE 2023 COEFFICIENT-INPUT QUESTION AND STRUCTURAL CLASSIFICATION — two independent internal audits per paper.** Deterministic d^{O(n)} field-operation decision for equal-size n-variable degree-d squarefree product decomposition in every characteristic via finite étale algebras, including constant derivatives; finite-field base-transform decision and randomized constructive recovery. This is single exponential, not polynomial coefficient-input time. Explicit point-list recognition works in polynomial arithmetic time, with arbitrary factor sizes and exact active-axis uniqueness classification (homothetic additive blocks in equal-size positive-characteristic case); inactive complements may vary, earlier Jacobian work credited. [Coefficient proof](Algebra/Huang-Polynomial-Product-Decomposition-Single-Exponential-Finite-Algebra-Decision-1035/paper.pdf) · [Point-list structure](Algebra/Huang-Finite-Point-Product-Decomposition-Recognition-Exact-Uniqueness-1033/paper.pdf) · [Exact small-field checker](Algebra/Huang-Finite-Point-Product-Decomposition-Recognition-Exact-Uniqueness-1033/verify.py) · [Prior work](Algebra/Huang-Polynomial-Product-Decomposition-Single-Exponential-Finite-Algebra-Decision-1035/prior-art.md).
+
+## [Riis original root windows 0–11](Combinatorial-Games/Riis-Lean-Actual-Root-Windows0-11-Universal-Transfer-1331/README.md)
+
+**ACTUAL LOCAL LEAN KERNEL AND INDEPENDENT SOURCE-SCOPE REVIEW.** All original windowCheck0–11 and dispatcher windowCheck_le11 verified with standard axioms; 429 exact source closure. The sibling packet covers 12–13. Not a separately clean-replayed kernel build, full Q2, or a claim that all required windows are closed.
 
 ## [Riis original root windows 12 and 13](Combinatorial-Games/Riis-Lean-Actual-Root-Windows12-13-Universal-Transfer-1036/README.md)
 

@@ -1,0 +1,7 @@
+import RiisRootStdBridgeCSplitFormal
+import RiisRootStdLowerWindowCheck4
+namespace RiisRootStdActualWindow
+open RiisRootStdWindowLowerData4
+theorem windowCheck4 : RiisRootWindowActual.windowCheck 4=true := RiisRootStdBridge.actual_window_of_std_tagged 4 data tags rows coversData tags_cover rows_decode rows_ordered rows_cap pairSweep
+#print axioms windowCheck4
+end RiisRootStdActualWindow

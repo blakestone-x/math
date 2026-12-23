@@ -1,0 +1,5 @@
+# Logarithmic escape with recurrent barycentric displacement (CMVW)
+
+Exact counterexample to the literal iff conjecture in Comets–Menshikov–Volkov–Wade (2011), §2.4 (arXiv version p.12). The one-dimensional nearest-neighbor jump rule is attractive with the exact prescribed constant radial drift outside a compact interval, but allows a local offset of attraction. Under all original A1/A2 assumptions, almost surely 88 ≤ liminf X_n/log n ≤ limsup X_n/log n ≤ 112, and liminf |X_n−G_n| ≤ 104. Thus the walk escapes whereas its barycentric displacement is recurrent under the source definition. The known forward implication in d=1 is unaffected. No claim under additional global reflection symmetry.
+
+Source, 4-page PDF, prior comparison, and four independent exact audit receipts. Source SHA-256 `69213f3485bd6654e453927616ab56231ed5427c7c2cf8f98f3b4c72055a8820`; PDF SHA-256 `8abbe81575773c80e405ea4f1f0b410fcc8478c1bb2c96b6364c9e65fd4efdbf`. All exact mathematical AI cold reviews passed; PDF visually checked. Not human peer-reviewed or Lean-formalized. Novelty remains provisional.

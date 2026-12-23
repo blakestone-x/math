@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\renewcommand{\labelitemi}{$\bullet$}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Computing the nucleolus of partitioned permutation games is NP-hard}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Benedek et al.\ (European Journal of Operational Research, 2026, Open Problem 1) ask for the complexity of computing the nucleolus of permutation games and partitioned permutation games. We give a hardness answer for the partitioned case, even on symmetric unit-weight bipartite directed graphs with partition width at most eleven. The reduction preserves every coalition value up to a known additive player term and positive scale, so it preserves the entire nucleolus exactly under an affine change of payoffs. It starts from the NP-hardness theorem of K\"onemann--Toth--Zhou for simple bipartite 3-matching games and modifies the known Tutte-gadget reduction for partitioned matching games: both edge-gadget vertices are assigned to one existing endpoint player, rather than a new edge player. The same construction resolves the unrestricted partitioned matching-game nucleolus question stated in Mathematical Programming (2025). The ordinary permutation-game case is treated in a separate companion paper; together the two results answer Open Problem 1's two complexity questions.
+\end{abstract}
+
+\section{Games and prior hardness}
+For a finite player set $N$, a transferable-utility game has a value $v(S)$ for each coalition $S\subseteq N$, with $v(\varnothing)=0$. An imputation is a payoff vector $x$ with $x(N)=v(N)$ and $x_i\ge v(\{i\})$, where $x(S)=\sum_{i\in S}x_i$. The nucleolus is the unique imputation lexicographically maximizing the nondecreasing sorted list of excesses $x(S)-v(S)$, or equivalently minimizing the nonincreasing list with opposite sign. Constant empty and grand coalition excesses do not affect the order.
+
+In a simple $b$-matching game on an undirected graph $G=(N,E)$ with positive integral capacities $b_i$ and nonnegative rational edge weights $w_e$, the value of $S$ is the maximum weight of an edge set of $G[S]$ satisfying degree bound $b_i$ at each vertex. Each edge may be used at most once. K\"onemann--Toth--Zhou \cite[Theorem 1.1]{ktz} prove hardness of deciding equality of a specified allocation with the nucleolus even for unit weights, $b_i=3$ for every vertex, bipartite graphs, and maximum degree seven. In particular a polynomial-time algorithm computing the exact nucleolus for this class would imply $\mathsf P=\mathsf{NP}$, by computing it and comparing with the specified allocation. We use this prior hardness result as a black box; we do not claim a new hardness result for $b$-matching games.
+
+In a partitioned matching game the players index disjoint sets of vertices $(V_i:i\in N)$ of an undirected weighted graph, and $v(S)$ is the maximum matching weight on the union of the vertices owned by $S$. In a partitioned permutation game the graph is directed and a coalition's value is maximum total arc utility of vertex-disjoint directed cycles on its owned vertices. With nonnegative utilities, allowing zero loops at each vertex is equivalent to leaving unused vertices. The width is $\max_i|V_i|$. These conventions agree with Benedek et al.\ \cite{bbkpp,bbcjpy}.
+
+The 2025 paper \cite[Section 5]{bbkpp} lists the complexity of computing the unrestricted partitioned matching-game nucleolus as an open question, as well as the separate bounded-width questions for widths two and three. The 2026 source \cite[Open Problem 1]{bbcjpy} asks the complexity for ordinary permutation games and for partitioned permutation games. Its known core membership hardness for widths at least two is not itself a nucleolus computation hardness result. We prove the following.
+\begin{theorem}\label{thm:main}
+Computing the exact nucleolus of partitioned permutation games is NP-hard under polynomial-time reductions to the computation problem, even when the directed graph is obtained from a simple bipartite graph by replacing each edge with two oppositely oriented unit-weight arcs, and the partition width is at most eleven. Computing the exact nucleolus of unweighted bipartite partitioned matching games of width at most eleven is likewise NP-hard.
+\end{theorem}
+We do not assert membership of an associated decision problem in NP, nor a sharp minimum width for hardness. In particular the cases of widths two and three remain outside this result.
+
+\section{A coalitionwise Tutte reduction}
+We make explicit a general transformation for bipartite simple $b$-matching games. Let $G=(N,E)$ have bipartition $A,B$. For each edge $e=ij$, choose one endpoint $o(e)\in\{i,j\}$ as its owner. Introduce an undirected graph $H$:
+\begin{itemize}
+\item Replace each $i\in N$ by $b_i$ distinguishable copies $i^1,\ldots,i^{b_i}$.
+\item For each $e=ij$, introduce two new vertices $r_{i,e},r_{j,e}$. Join them by a middle edge; join $r_{i,e}$ to every copy of $i$, and $r_{j,e}$ to every copy of $j$. Give each of these edges weight $w_e$.
+\item Retain the original player set $N$. Player $i$ owns its own copies and \emph{both} new vertices for every edge $e$ such that $o(e)=i$. There are no extra players.
+\end{itemize}
+This graph is simple and bipartite: copies belong to the original endpoint's side; $r_{i,e}$ is on the opposite side from $i$, so the two new vertices are on opposite sides. The transformation is polynomial size for the fixed capacities used in the hardness reduction (more generally, polynomial in the expanded number of copies and incident edges). Its partition width is
+\[
+ \max_{i\in N}\bigl(b_i+2|\{e:o(e)=i\}|\bigr).
+\]
+The underlying matching gadget is the standard Tutte construction as used by Benedek et al.\ \cite[Section 2, Theorem 2]{bbkpp}. Their reduction associates a new player with each pair of edge-gadget vertices and establishes results for the core. Our ownership choice differs: it places the pair into one existing player's group, giving the exact coalition identity below on the \emph{same} player set. This is what is needed for the nucleolus.
+
+Let $f(S)$ be the simple $b$-matching value of the original game. Write $g_i=\sum_{e:o(e)=i}w_e$ and $g(S)=\sum_{i\in S}g_i$. Let $\mu(S)$ be the value of the partitioned matching game on $H$ just constructed.
+
+\begin{lemma}\label{lem:worth}
+For every coalition $S\subseteq N$,
+\[
+ \mu(S)=f(S)+g(S).
+\]
+\end{lemma}
+\begin{proof}
+The two gadget vertices of $e$ appear together exactly when its owner belongs to $S$. When they appear, their middle edge is available. When neither appears, no edge of that gadget is available. In particular every edge of $G[S]$ has its gadget present, regardless of owner.
+
+Given any feasible $b$-matching $M$ on $G[S]$, assign distinct copies of each $i\in S$ to the edges of $M$ incident to $i$, possible by the degree bound. For each $e\in M$, use both corresponding outer edges of its gadget to those copies, with total weight $2w_e$. For each present gadget for $e\notin M$, use its middle edge of weight $w_e$. These are disjoint matching edges: different gadgets have distinct new vertices and assigned copies do not collide. Their total weight is $g(S)+w(M)$. This proves $\mu(S)\ge g(S)+f(S)$.
+
+Conversely let $M'$ be any matching in the available graph on players $S$. For every present gadget that uses no outer edge, add its middle edge if not present; both new vertices are free in that case. For a present gadget with exactly one outer edge, replace that outer edge by the middle edge, of equal weight. This frees an endpoint copy and conflicts with no other edge because both gadget vertices are used only by edges of that gadget. Do not change a gadget with two outer edges. Nonnegative weights ensure the resulting matching is no worse (in the unit-weight case every addition improves). These changes can be made simultaneously or successively: they only remove edges incident to copies and add internal gadget edges. Every present gadget now contributes $w_e$ by its middle edge or $2w_e$ by two outer edges. In the latter case the copies of both endpoints must be present, so $e\in E(G[S])$. Collect such $e$ into $M$. Each edge occurs at most once because its gadget is unique, and the degree of $i$ in $M$ is at most $b_i$ because distinct matching edges use distinct copies. Thus $M$ is a feasible simple $b$-matching of $G[S]$. The normalized matching has weight $g(S)+w(M)\le g(S)+f(S)$, bounding the weight of the original $M'$. This proves equality.
+\end{proof}
+
+\section{From partitioned matching to partitioned permutation}
+Replace each undirected edge of $H$ of weight $w$ by both directed arcs of utility $w$. Denote the resulting partitioned permutation game's value by $\nu(S)$; its player partition is unchanged.
+
+\begin{lemma}\label{lem:cycle}
+For every $S\subseteq N$, $\nu(S)=2\mu(S)$.
+\end{lemma}
+\begin{proof}
+Every matching on owned vertices gives disjoint directed 2-cycles on those edges with total utility twice the matching weight, so $\nu(S)\ge2\mu(S)$. Conversely a directed cycle packing uses only cycles of even length, as $H$ is bipartite (ignore zero loops if present). A directed 2-cycle on edge $e$ has utility $2w_e$ and is already represented by the single matching edge $e$. A longer directed simple cycle alternates between the two bipartition sides. Partition its underlying edges into two alternating matchings. Their weights sum to the cycle utility, so one has weight at least half that utility. Choose such a matching independently for every cycle; vertex disjointness of the cycles guarantees their union is a matching. Its weight is at least half the packing utility. Thus $\mu(S)\ge\nu(S)/2$. The argument works on any induced graph of owned vertices, so holds for every coalition. It also applies if the target is encoded as a complete utility matrix with zero entries for absent arcs: delete all zero arcs from a candidate permutation. The remaining positive arcs decompose into vertex-disjoint directed paths and directed cycles; every cycle is even, and the underlying edges of any path also split into two alternating matchings. For each path choose the heavier alternating matching, of weight at least half the path utility. Together with the cycle choices this again bounds the permutation value by twice the original matching value; 2-cycles and zero loops realize the converse. Thus zero completion does not change the target worth in this symmetric bipartite construction.
+\end{proof}
+
+In combination, the transformation yields
+\begin{equation}\label{eq:affine}
+ \nu(S)=2f(S)+2g(S)\qquad(S\subseteq N),
+\end{equation}
+where $g$ is an explicitly known modular (additive) player function. Unit weights in the original graph give unit arc utilities in the permutation graph.
+
+\begin{lemma}\label{lem:affine}
+If two games on the same player set satisfy $v'(S)=\lambda v(S)+a(S)$ for all $S$, where $\lambda>0$ and $a(S)=\sum_{i\in S}a_i$, their nucleoli satisfy $\eta(v')=\lambda\eta(v)+a$.
+\end{lemma}
+\begin{proof}
+The bijection $x\mapsto \lambda x+a$ takes imputations of $v$ to imputations of $v'$ and conversely by efficiency and singleton values. For every coalition the corresponding excess is
+\[
+ (\lambda x+a)(S)-v'(S)=\lambda(x(S)-v(S)).
+\]
+Positive scaling preserves both sorting and lexicographic comparison. Thus the bijection maps the unique maximizing imputation to the unique maximizing imputation.
+\end{proof}
+The imputation spaces here are nonempty; in particular the original bipartite $b$-matching games have nonempty core, and the affine identities preserve feasibility even without using that fact.
+
+\section{Bounded width and computational consequence}
+For any finite graph a balanced orientation with $\operatorname{outdeg}(i)\le\lceil\deg(i)/2\rceil$ can be found in polynomial time. To see this, add a temporary auxiliary vertex joined to every odd-degree vertex; it has even degree by the handshaking lemma and all other degrees become even. Orient an Euler tour in each nontrivial connected component of this augmented graph. Each vertex then has equal in- and out-degree. Remove the auxiliary edges and vertex. At a vertex originally of even degree the out-degree is half its degree, and at one of odd degree it is at most half the augmented degree, namely the ceiling. The temporary vertex is used only for choosing ownership in the original graph and does not become a player or a vertex of $H$.
+
+Use this orientation to assign each edge to its tail. In the K\"onemann--Toth--Zhou hardness class, $b_i=3$ and $\deg(i)\le7$. Therefore $i$ owns at most four full edge gadgets besides its own three copies, giving width at most $3+2\cdot4=11$. Every gadget uses only two new vertices and at most seven edges (middle edge and up to three outer edges at either end). The full output graph and partition have polynomial size, and every arc utility is one. The allocation transformations also have polynomial bit complexity because $g_i$ is an integer at most four on these instances.
+
+An oracle computing the nucleolus of the partitioned matching game yields the original $b$-matching nucleolus by subtracting $g$, by Lemmas \ref{lem:worth} and \ref{lem:affine}; an oracle for the partitioned permutation game yields it by dividing by two and subtracting $g$, by \eqref{eq:affine}. More directly, given a candidate payoff $x$ for the original game, test equality of the oracle's output with $x+g$ or $2x+2g$ respectively. These transformations are polynomial time and preserve exact equality and inequality. Consequently a polynomial-time algorithm for either target nucleolus computation problem on the stated class would decide the source's NP-hard problem in polynomial time. This is a one-query polynomial-time hardness reduction to the exact computation problem. Theorem \ref{thm:main} follows.
+
+\section{Scope of the paired answers}
+The separate companion paper establishes deterministic polynomial-time computation of the exact nucleolus of arbitrary ordinary permutation games using directed conservative cycle algorithms. The present proof establishes NP-hardness for general partitioned permutation games even in the unit, symmetric, bipartite bounded-width subclass. Hence together the results determine polynomial computability versus NP-hardness for the two classes in \cite[Open Problem 1]{bbcjpy}, with full credit to the prior cyclic-case algorithm and $b$-matching hardness theorem. This paper also answers the general partitioned matching-game nucleolus question of \cite[Section 5]{bbkpp}. It does not settle their bounded width-two or width-three questions, nor the tractability of partitioned permutation at these widths. The width eleven bound is sufficient for hardness, not asserted minimal. The reduction and algorithmic implications concern cooperative game computations, not demonstrated clinical outcomes.
+
+\begin{thebibliography}{9}
+\bibitem{bbcjpy}
+M. Benedek, P. Bir\'o, G. Cs\'aji, M. Johnson, D. Paulusma, and X. Ye.
+Computing balanced solutions for large international kidney exchange schemes when cycle length is unbounded.
+European Journal of Operational Research 333 (2026), 567--586.
+\url{https://doi.org/10.1016/j.ejor.2025.12.046}.
+\bibitem{bbkpp}
+M. Benedek, P. Bir\'o, W. Kern, D. P\'alv\"olgyi, and D. Paulusma.
+Partitioned matching games for international kidney exchange.
+Mathematical Programming 214 (2025), 723--758.
+\url{https://doi.org/10.1007/s10107-025-02200-9}.
+\bibitem{ktz}
+J. K\"onemann, J. Toth, and F. Zhou.
+On the complexity of nucleolus computation for bipartite $b$-matching games.
+Theoretical Computer Science 998 (2024), 114476.
+\url{https://doi.org/10.1016/j.tcs.2024.114476};
+arXiv:2105.07161v3, Theorem 1.1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,13 @@
+# NP-hardness of partitioned nucleolus computation
+
+**Result.** Answers the partitioned permutation-game clause of Benedek–Biró–Csáji–Johnson–Paulusma–Ye, EJOR333 (2026), 567–586, Open Problem 1: exact nucleolus computation is NP-hard even for symmetric unit-arc bipartite graphs and partition width at most eleven. The same proof answers the unrestricted partitioned matching-game nucleolus question explicitly listed in Benedek–Biró–Kern–Pálvölgyi–Paulusma, Math. Programming214 (2025), §5.
+
+**Mechanism and credit.** Use the existing Könemann–Toth–Zhou simple bipartite 3-matching nucleolus hardness theorem (TCS998, 2024; unit weights, maximum degree seven). Modify the known Tutte matching gadget of the 2025 source: assign both edge-gadget vertices to an existing endpoint player instead of introducing a new player. For **every coalition** the transformed matching-game worth equals the original plus a known additive player term. Bipartite bidirected cycle packing then doubles the matching worth, even in zero-completed matrices. The exact nucleolus is transported by the same affine transformation. Balanced ownership orientation gives width at most eleven.
+
+**Paired answer.** The separate companion [*The nucleolus of a permutation game is computable in deterministic polynomial time*](https://github.com/blakestone-x/math/blob/bb91804e9e183c7587657801c0b198602bcad6ac/Optimization/Benedek-EtAl-OpenProblem1-Permutation-Game-Nucleolus-Polynomial-Time-1330/README.md) ([relative link](../Benedek-EtAl-OpenProblem1-Permutation-Game-Nucleolus-Polynomial-Time-1330/README.md)) establishes ordinary width-one tractability. Together these answer the two general complexity questions in EJOR2026 Open Problem 1. Width eleven is not claimed sharp; width-two and width-three partitioned cases are not resolved. No NP membership claim for a related decision language; one-call polynomial-time reduction to exact computation. Internal independent mathematical checks, no human-expert acceptance or Lean formalization claimed. Priority remains provisional.
+
+- [Paper PDF](paper.pdf) and [TeX](paper.tex)
+- [Prior-art gate](PRIOR-ART.md)
+- [Independent mathematical audits](AUDIT-1.md) and [second audit](AUDIT-2.md)
+- [Exact finite checker](check.py) and [replay](replay.txt): 140 weighted bipartite graphs, 2,100 coalitionwise worth identity tests against brute source and independent Hungarian computations of matching, sparse permutation and zero-completed permutation. The general reduction and affine nucleolus argument are analytic, not inferred from finite tests.
+- [Checksum manifest](SHA256SUMS)

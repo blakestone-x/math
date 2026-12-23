@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title{Exact fair maximum-weight matching is NP-complete at width two and two weights}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Benedek, Bir\'o, Kern, P\'alv\"olgyi and Paulusma (Mathematical Programming, 2025, Section 5, Open Problem 1) ask whether choosing a weakly close maximum-weight matching for a directed partitioned matching game is NP-hard when both the partition width and the number of distinct weights are fixed. We show NP-completeness already at width two and two arbitrarily prescribed positive rational reciprocal arc weights. The reduction from Positive One-in-Three SAT uses only disjoint even cycles and copies of $K_{3,3}$ with one edge deleted. Thus the undirected compatibility graph is bipartite, planar, and subcubic, all countries can have size exactly two, the target allocation is positive and efficient, and the deviation threshold may be zero. No claim is made about core-restricted targets.
+\end{abstract}
+
+\section{Model and source question}
+Let $G=(V,E)$ be an undirected graph with positive edge weights and a partition $\mathcal V=(V_p:p\in N)$ of its vertices into countries. We use the symmetric special case of the directed model of Benedek et al.\ \cite[Section 1.4]{BBKPP}: every edge $uv$ represents both directed arcs, which have equal positive weight $w_{uv}=w_{vu}$. The weight of the underlying edge is the sum of the two arc weights, and the total weight $w(M)$ of a matching sums its edge weights. The coalition value $v(S)$ is the maximum weight matching value in the induced graph on $\bigcup_{p\in S}V_p$. The country utility $u_p(M)$ of a matching is the sum of the weights of incoming matched arcs at vertices in $V_p$. Thus each matched vertex on an edge with reciprocal arc weight $a$ receives utility $a$, while an unmatched vertex contributes zero. In particular $\sum_{p\in N}u_p(M)=w(M)$.
+
+A target allocation is a rational vector $x=(x_p:p\in N)$ with $\sum_{p\in N}x_p=v(N)$. This efficiency condition is required in our construction. As discussed in \cite[Section 1.4]{BBKPP}, a target may be obtained from an initial allocation plus credits; a core allocation is a possible choice for an initial allocation, not a condition imposed on arbitrary targets in their complexity question. We do not assume or claim that our targets are core allocations.
+
+A weakly close maximum-weight matching minimizes $\max_{p\in N}|u_p(M)-x_p|$ over all maximum-weight matchings $M$. The decision version takes a nonnegative rational bound $\Delta$ and asks whether any maximum-weight matching has this deviation at most $\Delta$. The width $c$ is $\max_p|V_p|$, and $d$-sparsity means that the weights take at most $d$ distinct values. With equal reciprocal arc weights and two values, there are exactly the same two kinds of undirected edge totals, obtained by doubling each value.
+
+Benedek et al.\ prove polynomial solvability for uniform weights (Theorem 4) and for width one (Theorem 5), and hardness for two weights with unbounded width (Theorem 7). Their Section 5, Open Problem 1, asks whether some fixed $c$ and $d$ suffice for hardness. We give the affirmative answer $c=d=2$, so both boundaries are sharp in these parameters.
+
+\section{Reduction}
+\begin{theorem}
+Fix any two positive rational numbers $\ell<h$. It is NP-complete to decide whether a maximum-weight matching achieves an efficient prescribed target allocation exactly, even for symmetric directed compatibility graphs in which all reciprocal arc weights belong to $\{\ell,h\}$, the underlying graph is planar, bipartite and has maximum degree three, and every country has size two. In particular the weakly close optimization problem is NP-hard for $c=d=2$. The numerical parameters can all be fixed constants.
+\end{theorem}
+\begin{proof}
+Hereafter call an edge \emph{heavy} or \emph{light} according as its reciprocal arc weight is $h$ or $\ell$; the undirected weight is $2h$ or $2\ell$ respectively.
+
+Reduce from Positive One-in-Three SAT, the NP-complete satisfiability problem for the relation on three Boolean inputs requiring exactly one true input \cite{Schaefer}. Each clause lists three positive variable occurrences, and all occurrences are distinguishable even if a variable occurs more than once in a clause. Variables having no occurrence can be dropped. If the formula has no clauses, it is satisfiable; output a fixed affirmative instance of one two-vertex country and one light edge, with target $2\ell$. Otherwise construct the following disjoint graph components; the country partition will link certain vertices in different components, but does not introduce graph edges.
+
+\paragraph{Variable components.}
+For a variable with $k\ge1$ occurrences introduce the cycle $C_{4k}$ with vertices $v_0,\ldots,v_{4k-1}$ in cyclic order and edges $v_i v_{i+1\bmod 4k}$. The edge of index $i$ is heavy if $i\equiv0,3\pmod4$ and light if $i\equiv1,2\pmod4$, so the repeating pattern is heavy, light, light, heavy. The cycle is simple even when $k=1$.
+
+There are exactly two perfect matchings, $A$ of the even-indexed edges and $B$ of the odd-indexed edges. Each contains $2k$ edges, exactly $k$ heavy and $k$ light. Indeed the heavy edges form $k$ vertex-disjoint two-edge paths (the pairs centered at $v_{4j}$). An arbitrary matching can therefore contain at most $k$ heavy edges and at most $2k$ edges in total. Its weight is
+\[
+ 2\ell\,|M|+2(h-\ell)\,|\{e\in M:e\text{ heavy}\}|.
+\]
+Since both coefficients are positive, all nonperfect matchings have strictly smaller weight than $A$ and $B$. Thus these are exactly the maximum-weight matchings of the component.
+
+Assign one four-vertex segment to each occurrence, using index $j=0,\ldots,k-1$. The two sensor vertices $v_{4j+1}$ and $v_{4j+3}$ have utilities respectively
+\[
+\begin{array}{c|cc}
+ & A & B\\\hline
+ v_{4j+1}&h&\ell\\
+ v_{4j+3}&\ell&h .
+\end{array}
+\]
+The remaining vertices have fixed utility in both maximum matchings: $v_{4j}$ has $h$ and $v_{4j+2}$ has $\ell$. Interpret $A$ as false and $B$ as true. Thus the first sensor has utility $\ell$ exactly when the variable is true, and the second sensor has utility $h$ exactly when it is true.
+
+\paragraph{Clause components.}
+For each clause introduce two disjoint bipartite graphs on left terminals $t_1,t_2,t_3$ and right slots $s_0,s_1,s_2$, one copy of each, with every edge except $t_1s_1$. In the first copy, edges incident to the special slot $s_0$ are heavy and all other edges are light. In the second copy, edges incident to $s_0$ are light and all other edges are heavy.
+
+Each graph is $K_{3,3}$ with one edge deleted. For any choice of a specified terminal to match to $s_0$, the other two terminals can be matched to $s_1,s_2$: if $t_1$ remains, match it to $s_2$ and the other terminal to $s_1$; otherwise both remaining terminals are adjacent to both slots. Hence every special-slot choice is feasible.
+
+Every perfect matching of the first copy has one heavy edge and two light edges; every perfect matching of the second copy has two heavy and one light. No matching in either component can have more heavy edges than this respective bound, because heavy edges are incident to the respective one or two heavy slots. Therefore, by the positive coefficients in the weight formula, precisely the perfect matchings maximize weight. In any such matching, exactly one of the first-copy terminals has utility $h$, and exactly two of the second-copy terminals have utility $h$. Every right slot has fixed utility independent of the matching.
+
+The underlying clause component is planar: retaining the two complete right vertices $s_0,s_2$ gives a theta graph of three length-two paths between them; place $s_1$ inside the face bounded by the paths through $t_2,t_3$ and attach it to these two terminals. The rest of the graph is a disjoint union of cycles and these components, all bipartite and of maximum degree at most three.
+
+\paragraph{Countries and targets.}
+For each occurrence of a variable in clause position $i$, form one country consisting of its first variable sensor and terminal $t_i$ of the first clause copy. Form a second country consisting of its second variable sensor and terminal $t_i$ of the second clause copy. Each of these two-vertex countries has target $h+\ell$. The remaining vertices (the two fixed-utility vertices per variable occurrence and the six right slots per clause) all have fixed utilities and are even in number. Pair them arbitrarily into two-vertex countries; set the target of each to the sum of the fixed utilities of its two vertices. All targets are positive rational constants in $\{2\ell,h+\ell,2h\}$. Take $\Delta=0$.
+
+\paragraph{Efficiency and maximum weight.}
+The compatibility graph is a disjoint union of components. A matching is maximum weight if and only if its restriction to every component is maximum weight; otherwise replacing a suboptimal restriction improves the total. The preceding analysis shows that these global maximum matchings are perfect and all have the same weight.
+
+To check that the target is an allocation irrespective of satisfiability, sum over all variable sensors, all clause terminals, and all fixed-utility vertices. The two sensors of each occurrence always contribute $h+\ell$ in total in either variable state. In each clause, the first-copy terminals together contribute $h+2\ell$ and the second-copy terminals contribute $2h+\ell$, a combined value of $3(h+\ell)$. With three occurrences per clause, the combined sensor and terminal utility is consequently $6(h+\ell)$ per clause, exactly the sum of its six occurrence-country targets. The fixed-utility countries have targets equal to their contribution by construction. Therefore all targets sum to the total utility of any maximum matching, namely $v(N)$. This argument does not assume the existence of a zero-deviation solution.
+
+\paragraph{Soundness.}
+Suppose a maximum-weight matching meets every country target. It selects either $A$ or $B$ in every variable component, giving a well-defined truth assignment. In the first clause copy, each terminal belongs to a country with the first sensor of its occurrence. Both are matched, with utility in $\{\ell,h\}$. Their sum is $h+\ell$ if and only if they have opposite utilities, since $h>\ell$. Consequently the terminal is heavy (utility $h$) exactly when its variable is true. The first clause copy has exactly one heavy terminal in every maximum matching. Therefore exactly one occurrence in every clause is true, and the source formula is satisfied. Repeated occurrences cause no ambiguity since they have distinct designated sensors but share the variable state. This also describes polynomial recovery of a source witness from any valid target witness.
+
+\paragraph{Completeness.}
+Suppose a truth assignment has exactly one true occurrence per clause. Choose $B$ in the component of each true variable and $A$ in every other variable component. For every clause, choose the perfect matching of its first copy with the true terminal matched to $s_0$; such a perfect matching exists by the clause construction. Its terminal utilities are $h$ for the true occurrence and $\ell$ for the other two, opposite their first sensors. In the second copy, also match the true terminal to $s_0$, now obtaining utility $\ell$ for the true occurrence and $h$ for the other two, opposite their second sensors. Each occurrence-country total is exactly $h+\ell$. All fixed-utility countries meet their targets automatically. The union of these componentwise perfect matchings is maximum-weight and has zero deviation. Thus a valid target witness exists.
+
+\paragraph{Complexity.}
+For a formula with $m$ clauses there are $3m$ occurrences. The variable components contain $12m$ vertices and $12m$ edges; the two clause copies per clause contain $12m$ vertices and $16m$ edges. Hence the construction has $24m$ vertices, $28m$ edges and $12m$ countries, with no implicit encoding. All weights and targets are fixed rational constants depending only on the prescribed pair $\ell,h$. The reduction has polynomial running time and bit length, and there are no size-encoding issues. To verify a YES-certificate, check that the supplied edge set is a matching, compute its weight and all country utilities exactly, and compare its weight against the optimum obtained by a polynomial-time weighted bipartite matching algorithm (or the standard general weighted matching algorithm). All arithmetic has polynomial bit complexity. This proves NP-completeness for the decision version. Since all numerical quantities are constant, hardness is strong in the usual numerical sense.
+\end{proof}
+
+For an interpretation requiring a strictly positive deviation tolerance, the same construction works with any fixed rational $0<\Delta<h-\ell$, since the deviation of an incorrect occurrence-country utility is exactly $h-\ell$ and fixed-utility countries are unaffected. Taking $\Delta=0$ is the sharpest decision version.
+
+\section{Scope}
+The result resolves Section 5, Open Problem 1 of \cite{BBKPP} at $c=d=2$, with two prescribed arbitrarily close distinct positive reciprocal arc weights, not only weights that vary with the input size. It implies hardness of strongly close matching selection too, because a strongly close matching is weakly close and would achieve zero deviation whenever possible. All graph components have elementary maximum matching structure, so the difficulty here is the coupled country-level fairness constraints, not finding a maximum-weight matching by itself. We do not require the target to lie in the core, and do not resolve the separate Open Problem 2 concerning a constant number of countries. This is an exact mathematical complexity result for the specified matching selection model, not evidence about clinical outcomes or performance of an actual kidney exchange system.
+
+\begin{thebibliography}{9}
+\bibitem{BBKPP}
+M. Benedek, P. Bir\'o, W. Kern, D. P\'alv\"olgyi and D. Paulusma.
+Partitioned matching games for international kidney exchange.
+Mathematical Programming 214 (2025), 723--758.
+\href{https://doi.org/10.1007/s10107-025-02200-9}{doi:10.1007/s10107-025-02200-9},
+\href{https://arxiv.org/abs/2301.13181}{arXiv:2301.13181}.
+\bibitem{Schaefer}
+T. J. Schaefer. The complexity of satisfiability problems.
+Proceedings of the 10th Annual ACM Symposium on Theory of Computing (STOC), 1978, 216--226.
+\href{https://doi.org/10.1145/800133.804350}{doi:10.1145/800133.804350}.
+\end{thebibliography}
+\end{document}
