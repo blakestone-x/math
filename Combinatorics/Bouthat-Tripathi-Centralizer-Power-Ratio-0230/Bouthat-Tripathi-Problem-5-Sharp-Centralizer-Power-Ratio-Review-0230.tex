@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The sharp maximal centralizer ratio under arbitrary permutation powers}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Problem 5 of Bouthat and Tripathi (2026) seeks sharp bounds or an exact formula for the centralizer order of powers of permutations. We prove that, for every exponent $m$ and degree $n$, the maximum ratio of the centralizer orders of a permutation's $m$th power and the permutation itself is attained by a permutation whose order divides $m$. Thus the sharp bound is exactly $n!$ divided by the minimum centralizer order among cycle types with all lengths dividing $m$. A finite dynamic program computes this quantity and a maximizing cycle type, for arbitrary $n,m$. This generalizes the exponent-two and exponent-three examples motivating the source question, without assuming a single cycle length is optimal.
+\end{abstract}
+\section{Statement}
+For a partition $\nu\vdash n$ with multiplicities $a_i$, write $z_\nu=\prod_i i^{a_i}a_i!$, the centralizer order of the corresponding permutation. Write $\nu^m$ for the cycle type of its $m$th power. Bouthat and Tripathi \cite[Section 5, Problem 5]{BT} ask for sharp bounds or exact formulas for $z_{\nu^m}$ from cycle counts, and in particular exhibit maxima of $z_{\nu^m}/z_\nu$ for $m=2,3$. We give the sharp bound for arbitrary $m$.
+
+\begin{theorem}\label{thm}
+For all integers $n,m\ge1$, define
+\[
+ D_m(n)=\min_{\substack{c_d\in\mathbb Z_{\ge0}\ (d\mid m)\\ \sum_{d\mid m}d c_d=n}}
+ \prod_{d\mid m} d^{c_d}c_d!.
+\]
+Then
+\[
+ \boxed{\max_{\nu\vdash n}\frac{z_{\nu^m}}{z_\nu}=\frac{n!}{D_m(n)}.}
+\]
+In particular an extremal permutation can always be chosen with order dividing $m$. The minimizing partition is obtainable by the exact recurrence
+\[
+ D^{(0)}(x)=\begin{cases}1&x=0,\\+\infty&x>0,\end{cases}\qquad
+ D^{(j)}(x)=\min_{0\le c\le x/d_j}
+ d_j^c c!\, D^{(j-1)}(x-d_jc),
+\]
+where $d_1,\ldots,d_t$ list the positive divisors of $m$ not exceeding $n$; thus $D_m(n)=D^{(t)}(n)$.
+\end{theorem}
+
+\section{Grouping by powered cycle lengths}
+A cycle of length $i$ becomes $\gcd(i,m)$ cycles of length $i/\gcd(i,m)$ under the $m$th power. For each output cycle length $\ell\ge1$, let
+\[
+ c_{\ell,d}=a_{\ell d}
+ \quad\text{if }d\mid m\text{ and }\gcd(\ell,m/d)=1,
+ \qquad c_{\ell,d}=0\text{ otherwise}.
+\]
+Indeed $\gcd(\ell d,m)=d$ holds exactly under those conditions. Every input cycle length belongs to exactly one such group $\ell$. Set
+\[
+ G_\ell=\sum_{d\mid m}d c_{\ell,d},\qquad C_\ell=\sum_{d\mid m} c_{\ell,d}.
+\]
+The multiplicity of output cycles of length $\ell$ is $G_\ell$, and that group consumes $\ell G_\ell$ labels. In particular the exact formula in the original cycle counts is
+\[
+ z_{\nu^m}=\prod_\ell \ell^{G_\ell}G_\ell!,
+ \qquad
+ \frac{z_{\nu^m}}{z_\nu}
+ =\prod_{\ell:G_\ell>0}
+ \frac{\ell^{G_\ell-C_\ell}G_\ell!}{\prod_{d\mid m}d^{c_{\ell,d}}c_{\ell,d}!}.
+ \tag{1}
+\]
+This regrouping formula follows immediately from the standard cycle-power and centralizer identities; the substantive new conclusion is the exact sharp maximum.
+
+\section{A block replacement inequality}
+Fix one nonempty group and temporarily drop its subscript $\ell$, writing $c_d,G,C$. For an integer $q\ge1$, define
+\[
+ F(q)=\frac{(qG)!}{\prod_{d\mid m}d^{q c_d}(q c_d)!}.
+\]
+This is the size of the conjugacy class on $qG$ labels with $q c_d$ cycles of length $d$. All these lengths divide $m$. We claim
+\begin{equation}\label{eq:block}
+ F(\ell)\ge \ell^{G-C} F(1).
+\end{equation}
+To see this, calculate
+\[
+ \frac{F(q+1)}{F(q)}
+ =\frac{\prod_{i=1}^G(qG+i)}
+ {\prod_{d:c_d>0}\prod_{u=1}^{c_d}d(qc_d+u)}.
+\]
+Partition the index set $\{1,\ldots,G\}$ into consecutive intervals, one of length $d c_d$ for each $d$ with $c_d>0$. If such an interval begins at index $b_d+1$, assign the denominator factors indexed by $u=1,\ldots,c_d$ to the numerator factors at $i=b_d+du$. All those indices lie in their own intervals and are distinct. The assigned numerator factor dominates its denominator factor, since
+\[
+ qG+b_d+du\ \ge\ q d c_d+du=d(q c_d+u).
+\]
+Exactly $C$ factors have been assigned. The remaining $G-C$ factors are at least $qG+1\ge(q+1)/q$ for integers $q,G\ge1$. Therefore $F(q+1)/F(q)\ge((q+1)/q)^{G-C}$. Multiplication for $q=1,\ldots,\ell-1$ proves \eqref{eq:block}.
+
+For the original $\ell$-group, replace its $c_{\ell,d}$ cycles of length $\ell d$ by $\ell c_{\ell,d}$ cycles of length $d$. The replacement uses the same $\ell G_\ell$ labels, and its entire $m$th power is the identity. By \eqref{eq:block}, its conjugacy class size on those labels is at least the corresponding factor of (1).
+
+\section{Global maximization}
+Choose disjoint labeled blocks of sizes $\ell G_\ell$ and make those replacements independently in all blocks. Let $\sigma$ be any permutation whose cycle type consists of all the resulting cycles. Its order divides $m$ and $\sigma^m=1$. Its conjugacy class in $S_n$ contains every permutation obtained by independently choosing a member of each replacement's conjugacy class within its designated block, because each such permutation has the same global cycle counts. These blockwise choices give distinct permutations. Consequently
+\[
+ \frac{n!}{z_{\operatorname{type}(\sigma)}}\ge
+ \prod_{\ell:G_\ell>0} F_\ell(\ell)
+ \ge \frac{z_{\nu^m}}{z_\nu}.
+\]
+The left side is itself the ratio for $\sigma$, since $\sigma^m=1$. Thus every ratio is bounded by a ratio attained by a permutation of order dividing $m$. Minimizing the centralizer product over these types gives $D_m(n)$ and proves the maximum formula. Conversely any minimizing type realizes equality, so the bound is sharp.
+
+The recurrence in the theorem is ordinary minimization over the count of each permitted length in turn; restricting to divisors at most $n$ loses nothing. Its value is finite because the divisor $1$ is permitted. One may identify permitted divisors by testing integers from $1$ to $n$ for divisibility into $m$, and use at most $O(n^2t)$ arithmetic operations, with integers of $O(n\log n)$ bits in each finite state (a centralizer order never exceeds $n!$). Backtracking returns an optimizing tuple. This is a finite exact algorithm in the numerical degree $n$, not a bit-polynomial claim in $\log n$. It avoids enumerating all partitions.
+
+\section*{Scope}
+The theorem gives both the explicit cycle-count product (1) and an exactly attainable uniform upper bound $z_{\nu^m}\le (n!/D_m(n))z_\nu$ for all exponent and degree choices. It resolves the sharp-maximization formulation motivating Bouthat--Tripathi's Problem 5 for arbitrary powers. We do not assert that the optimizing divisor multiplicities always have a simple closed form: composite exponents can use several cycle lengths, and even source prime examples require optimization. The case $m=1$ gives $D_1(n)=n!$, ratio one. All statements are elementary and exact, with no numerical approximation. Targeted search on 23 December 2026 found the source problem and its $m=2,3$ examples but no matching general extremal result. Priority remains provisional.
+\begin{thebibliography}{9}
+\bibitem{BT} L. Bouthat and R. Tripathi, Number of orbits of $k$-subsets of permutations, \emph{Journal of Algebraic Combinatorics} 63 (2026), 42, DOI \href{https://doi.org/10.1007/s10801-026-01541-8}{10.1007/s10801-026-01541-8}; arXiv:\href{https://arxiv.org/abs/2508.07463}{2508.07463v1}.
+\end{thebibliography}
+\end{document}

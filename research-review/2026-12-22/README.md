@@ -567,3 +567,13 @@ Additional audited results will be added in subsequent batches.
 
 - **[Fixed nonnegative planar subtraction universality](../../Combinatorial-Games/Gurvich-Vyalyi-Conjecture1-Planar-Nonnegative-Universality-0230/README.md)**, Gurvich–Vyalyi Conj1 false, exact co-r.e. equivalence result.
 - [Lean genuine structural coverage and actual rank-gate assembly](../../Combinatorial-Games/Riis-Lean-Structural-Coverage-0227/README.md).
+
+- [Fixed requested eventual period complexity](../../Combinatorial-Games/Subtraction-Games-Eventual-Period-Decision-PSPACE-EXPSPACE-0227/README.md).
+- [Bounded finite triangular-lattice obstruction near exact minimum](../../Discrete-Geometry/KPS-Triangular-Minimum-Bounded-Finite-Obstruction-0228/README.md).
+- [Genuine common composition and actual unequal witness Lean](../../Combinatorial-Games/Riis-Lean-Actual-Composition-and-Witness-0235/README.md).
+- [Ordinary graph asymptotic polymatroid gap](../../Combinatorics/Terekhov-Ordinary-Graph-Persistent-Polymatroid-Gap-0233/README.md) and [normalized multigraph rank all multiplicities](../../Combinatorics/Terekhov-Zhukovskii-All-Multiplicities-0237/README.md).
+- [Graph-orbit valuation submodularity counterexample](../../Matroid-Theory/Jackson-Tanigawa-Graph-Orbit-Submodularity-0239/README.md), earlier general disproof credited.
+- [Ferroni–Fink labelled uniform neighbors](../../Matroid-Theory/Ferroni-Fink-Labelled-Uniform-Neighbors-0234/README.md).
+- Bouthat–Tripathi [sharp fixed-k orbit asymptotic](../../Combinatorics/Bouthat-Tripathi-Orbit-Convergence-0229/README.md), [centralizer-power sharp maximum](../../Combinatorics/Bouthat-Tripathi-Centralizer-Power-Ratio-0230/README.md).
+
+- [Liwski–Mohammadi refined Conj6.11 full negative](../../Matroid-Theory/Liwski-Mohammadi-Refined-Valuation-Disproof-0242/README.md), analytical rank-two example and exact independent checks.

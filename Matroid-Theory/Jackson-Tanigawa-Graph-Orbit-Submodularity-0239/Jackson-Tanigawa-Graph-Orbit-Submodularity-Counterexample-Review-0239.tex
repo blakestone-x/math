@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A single graph-isomorphism orbit counterexample to the maximal-matroid submodularity criterion}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Liwski and Mohammadi disproved Jackson and Tanigawa's general submodularity conjecture using an arbitrary family of triples on a seven-element ground set. We provide a counterexample within the more restrictive case of all copies of a \emph{single graph} in a complete host, studied in Jackson--Tanigawa's Section 1.2 and explicitly sought in Terekhov--Zhukovskii's Section 6. Let $E=E(K_7)$ and let $\mathcal X$ be the edge sets of all copies of the disjoint union $C_4\sqcup K_2$. The unique maximal $\mathcal X$-matroid is the uniform matroid of rank four, but $\operatorname{val}_{\mathcal X}(E)=5$. An eight-row integer submodular certificate provides the rank bound, and a direct closed-family argument gives the weak-saturation obstruction.
+\end{abstract}
+
+\section{Statement and context}
+For a family $\mathcal X$ of subsets of a finite ground set $E$, an $\mathcal X$-matroid is a matroid on $E$ in which every $X\in\mathcal X$ is a circuit. An $\mathcal X$-cyclic matroid only requires every $X$ to be cyclic, or equivalently its rank unchanged by removing any one element. The weak order is inclusion of independent sets. A proper $\mathcal X$-sequence $(X_1,\dots,X_t)$ requires $X_i$ not contained in the union of its predecessors for each $i>1$. Jackson and Tanigawa \cite{jt} define
+\[
+ \operatorname{val}_{\mathcal X}(A)=
+ \min_{\text{proper sequences }(X_i)_{i=1}^t}
+ \left(\left|A\cup\bigcup_{i=1}^t X_i\right|-t\right).
+\]
+Their Lemma 1.2 shows that if an $\mathcal X$-matroid exists and $\operatorname{val}_{\mathcal X}$ is submodular, there is a unique maximal $\mathcal X$-matroid whose rank is that valuation. Conjecture 1.3 asks for the converse, including the more general cyclic formulation in its footnote. Liwski and Mohammadi \cite[Example 6.5]{lm} already refuted the unrestricted conjecture with a family of five triples on seven elements. We credit this prior disproof and focus on the symmetric graph case, where Terekhov and Zhukovskii \cite[Section 6]{tz} specifically suggested searching for a graph family admitting a weak-saturation rank gap and a unique maximal cyclic matroid.
+
+\begin{theorem}
+For the ground set $E=E(K_7)$, let $\mathcal X$ consist of the edge sets of all copies of $C_4\sqcup K_2$. Then
+\[
+ \text{the unique maximal $\mathcal X$-cyclic matroid and
+ $\mathcal X$-matroid is }U_{4,21},\qquad
+ \operatorname{val}_{\mathcal X}(E)=5.
+\]
+Consequently $\operatorname{val}_{\mathcal X}$ is not submodular, even though the unique maximality hypothesis holds for an orbit family of a single graph on a complete host.
+\end{theorem}
+
+\section{Weak saturation}
+Write $P=C_4\sqcup K_2$. On $K_7$ any weakly $P$-saturated seed has at least five edges. Indeed, fewer than four cannot even complete a first copy. From exactly four seed edges a first legal addition creates precisely one copy of $P$ and nothing else. Call its four-cycle vertex set $A$ and let $B$ comprise the remaining three vertices. The graph on this host consisting of $C_4$ on $A$ and $K_3$ on $B$, with no cross edges, is $P$-closed. To prove this, suppose a missing edge would complete $P$. If it were the isolated-edge component, a four-cycle already present would have to be disjoint from its endpoints. The only available four-cycle occupies all of $A$, so the endpoints would both belong to $B$, already a clique. If the missing edge were part of the four-cycle, then there would be a length-three path between its endpoints. A cross edge has no path at all between endpoints. A diagonal of the four-cycle joins vertices in the same bipartition class, and has no length-three path in this graph. These are all missing edges. Thus the initial completed copy of $P$ is trapped in a proper closed graph, proving the lower bound.
+
+Conversely the five-edge initial family
+\[
+ S=\{02,03,04,12,13\}
+\]
+on the seven vertices labeled $0,\dots,6$ fills the host. The companion exact checker supplies a direct closure replay; it also checks every four-edge initial family as independent corroboration of the analytical lower bound. For completeness, a valid addition order is
+\[
+45,46,56,14,25,26,35,36,06,16,23,24,34,05,15,01.
+\]
+The checker exhaustively enumerates the copies of $P$ and verifies closure, without numerical optimization. Therefore $\operatorname{wsat}(K_7,P)=5$.
+
+On the full ground set $E$, the valuation equals weak saturation. To see this directly, a proper sequence of length $t$ permits the choice of one edge $e_i\in X_i\setminus\bigcup_{j<i}X_j$ per step. Start from $E\setminus\{e_1,\dots,e_t\}$; in each $X_i$ every other edge is initially available or is among $e_1,\dots,e_{i-1}$, since no later chosen edge lies in $X_i$. Thus the proper sequence produces a weak-saturation process of length $t$. Conversely the witnessing patterns of a weak-saturation process form a proper sequence because the newly introduced edge has not occurred in any previous witnessing pattern. Since $\operatorname{val}_{\mathcal X}(E)=|E|-\max t$, equality follows. In particular $\operatorname{val}_{\mathcal X}(E)=5$.
+
+\section{An eight-inequality rank bound}
+Let $\rho$ be any normalized $1$-polymatroid weakly saturated for $P$, meaning the rank is unchanged when any edge is deleted from any copy of $P$. Every $\mathcal X$-cyclic matroid rank qualifies. Average $\rho$ over all permutations of the seven vertices; this leaves total rank unchanged, preserves the hypotheses, and allows identification of isomorphic edge sets. By submodularity and monotonicity, every legal bootstrap addition has zero marginal rank, so that rank equals the rank of bootstrap closure. We may therefore identify ranks of edge sets with isomorphic closures.
+
+Encode an edge set by its bit mask, with bits indexed from zero by the lexicographically ordered pairs of $\{0,\dots,6\}$. The pattern $P$ has mask $2840$, the seed $S$ has mask $206$, and the complete graph has mask $2097151$. For a mask $A$, let $c(A)$ be the smallest mask of a relabeling of its bootstrap closure under $P$. In a row $(w,A,e,f)$ with $f=0$, take weight $w$ times the cap inequality $\rho(A+e)-\rho(A)\le1$; in a row with $f\ne0$, take weight $w$ times submodularity
+\[
+ \rho(A+e+f)+\rho(A)-\rho(A+e)-\rho(A+f)\le0.
+\]
+The edge bits in each row are distinct from those in $A$, with $e\ne f$ in the latter case. The following eight rows suffice:
+\[
+\begin{array}{r|r|r|r}
+ w&A&e&f\\ \hline
+10&0&1&0\\
+6&0&1&2\\
+2&1&2048&4096\\
+6&3&128&0\\
+3&68&1&2048\\
+1&68&8&65536\\
+2&216&4096&0\\
+2&216&16384&524288
+\end{array}
+\]
+After replacing every rank argument by its canonical closure representative, their weighted sum simplifies to
+\[
+ 4\rho(2097151)-4\rho(0)\le18.
+\]
+For transparent verification, the eight left sides after canonicalization and before multiplying by $w$, writing $r_c=\rho(c)$, are respectively
+\[
+\begin{array}{l}
+r_1-r_0,\\
+r_0-2r_1+r_3,\\
+r_1-2r_{68}+r_{76},\\
+r_{69}-r_3,\\
+r_{68}-2r_{69}+r_{40496},\\
+r_{68}-2r_{76}+r_{40496},\\
+r_{2097151}-r_{216},\\
+r_{216}-2r_{40496}+r_{2097151}.
+\end{array}
+\]
+The exact checker computes the canonical closure identifications and sums the coefficients with integer arithmetic. Thus $\rho(K_7)\le9/2$. Every $\mathcal X$-cyclic matroid has integer rank, so its full rank is at most four.
+
+The uniform rank-four matroid $U_{4,21}$ has every five-element subset as a circuit, so in particular it is an $\mathcal X$-matroid and $\mathcal X$-cyclic. Every matroid of rank at most four is below it in the weak order, because all its independent sets have size at most four. Consequently $U_{4,21}$ is the unique maximal matroid in both posets. Its rank on $E$ is four, whereas $\operatorname{val}_{\mathcal X}(E)=5$. If $\operatorname{val}_{\mathcal X}$ were submodular, Jackson--Tanigawa's Lemma 1.2 would force it to equal the rank function of that unique maximal $\mathcal X$-matroid, a contradiction. This proves the theorem.
+
+\section{Literature scope}
+The unrestricted Conjecture 1.3 is not new to disprove: Liwski--Mohammadi's Example 6.5 in arXiv:2502.00799v1 supplies a prior example with five prescribed triples and the uniform rank-two matroid. The construction here differs by imposing all isomorphic copies of a single graph on a complete graph host, the setting emphasized in Jackson--Tanigawa's Section 1.2 and Terekhov--Zhukovskii's Section 6. The 2026 work of Bulavka and Tancer \cite{bt} disproves other rigidity-specific unique-maximality predictions, not this particular graph-orbit valuation assertion. Targeted searches of the graph, conjecture, and recent literature on December 23, 2026 found no matching graph-orbit example; novelty remains provisional. We do not settle Liwski--Mohammadi's refined recursive valuation conjecture.
+
+\begin{thebibliography}{9}
+\bibitem{jt} B. Jackson and S.-i. Tanigawa, Maximal matroids in weak order posets, J. Combin. Theory Ser. B 165 (2024), 20--46. arXiv:2102.09901v2. \url{https://arxiv.org/abs/2102.09901}.
+\bibitem{lm} E. Liwski and F. Mohammadi, Minimal matroids in dependency posets: algorithms and applications to computing irreducible decompositions of circuit varieties, arXiv:2502.00799v1, Example 6.5. \url{https://arxiv.org/abs/2502.00799}.
+\bibitem{tz} N. Terekhov and M. Zhukovskii, Weak saturation rank: a failure of linear algebraic approach to weak saturation, Combinatorica 45 (2025), 45, arXiv:2405.17857v2, Section 6. \url{https://arxiv.org/abs/2405.17857}.
+\bibitem{bt} D. Bulavka and M. Tancer, Maximal matroids and counterexamples, arXiv:2606.14663v2. \url{https://arxiv.org/abs/2606.14663}.
+\end{thebibliography}
+\end{document}

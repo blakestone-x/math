@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A ten-point counterexample to the refined maximal-matroid valuation conjecture of Liwski and Mohammadi}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Liwski and Mohammadi, after disproving the Jackson--Tanigawa submodularity conjecture, proposed a refined recursive valuation criterion for a unique maximal matroid with prescribed circuits (Conjecture 6.11 of arXiv:2502.00799). We give a counterexample with nine prescribed triples on ten elements. The unique maximal matroid is the uniform rank-two matroid, but the refined valuation has total value three and fails submodularity. In fact none of the proposed refinement rules makes any change to the initial valuation on this example. The proof is entirely elementary and requires no enumeration, numerical optimization, or formalization assumptions.
+\end{abstract}
+
+\section{Statement}
+We use the weak order on matroids: $M\le N$ when every independent set of $M$ is independent in $N$. This is the reverse of the dependency order used in Liwski--Mohammadi \cite{lm}. Given a family $\mathcal X$ of subsets of a finite ground set $E$, an $\mathcal X$-matroid has each $X\in\mathcal X$ as a circuit. A proper $\mathcal X$-sequence $(X_1,\ldots,X_t)$ has $X_i\nsubseteq\bigcup_{j<i}X_j$ at every step. Jackson--Tanigawa \cite{jt} define
+\[
+ \operatorname{val}_{\mathcal X}(A)=
+ \min_{\text{proper sequences }(X_i)_{i=1}^t}
+ \left(\left|A\cup\bigcup_{i=1}^t X_i\right|-t\right),
+\]
+including the empty sequence. Liwski--Mohammadi's Example 6.5 already disproves their original submodularity criterion. Their Definition 6.6 proposes a refinement $v_{\mathcal X}$ by repeatedly lowering values using restricted submodularity, monotonicity, and the unit upper bound on single-element increments. Their Conjecture 6.11 states that, when $\mathcal X$-matroids exist, the resulting function is submodular exactly when there is a unique maximal $\mathcal X$-matroid (unique minimal in their dependency order).
+
+\begin{theorem}
+\label{thm:main}
+There exists a family of nine triples on ten elements for which the unique maximal $\mathcal X$-matroid is $U_{2,10}$, yet
+\[
+ v_{\mathcal X}=\operatorname{val}_{\mathcal X},\qquad
+ v_{\mathcal X}(E)=3
+\]
+and $v_{\mathcal X}$ is not submodular. Hence Liwski--Mohammadi's Conjecture 6.11 is false, already for triples and a rank-two unique maximal matroid.
+\end{theorem}
+
+\section{The prescribed triples and the unique maximal matroid}
+Let
+\[
+ E=\{a,b,c,d,u_1,v_1,u_2,v_2,u_3,v_3\}.
+\]
+Define pairs $(x_i,y_i)$ by
+\[
+ (x_1,y_1)=(a,d),\qquad
+ (x_2,y_2)=(a,c),\qquad
+ (x_3,y_3)=(c,d).
+\]
+Our prescribed family consists of exactly the nine triples
+\[
+ \mathcal X=\{\{x_i,y_i,u_i\},\{x_i,y_i,v_i\},
+                    \{b,u_i,v_i\}:i=1,2,3\}.
+\]
+Write
+\[
+ L_i=\{b,x_i,y_i,u_i,v_i\}.
+\]
+In particular
+\[
+ L_1\cap L_2=\{a,b\},\quad
+ L_2\cap L_3=\{b,c\},\quad
+ L_1\cap L_3=\{b,d\}.
+\]
+None of these three intersection pairs is contained in a prescribed triple.
+
+Let $M$ be any $\mathcal X$-matroid. Since $\{x_i,y_i,u_i\}$ and $\{x_i,y_i,v_i\}$ are circuits, the pair $\{x_i,y_i\}$ is independent and both $u_i,v_i$ lie in its matroid closure. Since $\{b,u_i,v_i\}$ is a circuit, $b$ lies in the closure of $\{u_i,v_i\}$, and therefore lies in the closure of $\{x_i,y_i\}$ as well. Thus $L_i$ has rank two. Put $F_i=\operatorname{cl}_M(L_i)$, a rank-two flat.
+
+If any two of $F_1,F_2,F_3$ are equal, their common flat contains the union of the corresponding $L_i$. This union contains the special pair $\{x_j,y_j\}$ of the remaining $L_j$: the unions of the first two, first and third, and last two lines contain respectively $\{c,d\}$, $\{a,c\}$, and $\{a,d\}$. Those pairs are independent, so the common flat and the remaining rank-two flat must coincide. In that case all of $E$ lies in one rank-two flat.
+
+Otherwise the three rank-two flats are pairwise distinct. Distinct flats of rank two have intersection of rank at most one, since a shared independent pair would span both flats. Each pairwise intersection here contains $b$ together with one of $a,c,d$. All four elements $a,b,c,d$ are nonloops because they belong to prescribed three-element circuits. Therefore the rank-one intersection statements make all of $a,c,d$ parallel to $b$. In particular $\{a,c\}$ is dependent, contrary to its being a proper subset of the prescribed circuit $\{a,c,u_2\}$. This case is impossible.
+
+It follows that every $\mathcal X$-matroid has full rank two. The uniform matroid $U_{2,10}$ is an $\mathcal X$-matroid because every three-element set is a circuit in it. Every rank-two matroid is below this uniform matroid in the weak order. Hence $U_{2,10}$ is the unique maximal $\mathcal X$-matroid, as claimed.
+
+\section{Computing the initial valuation}
+For a family of sets $\mathcal X$, define its bootstrap closure of $S\subseteq E$ by repeatedly adding an element $e$ if $X\setminus\{e\}$ is already present for some $X\in\mathcal X$ containing $e$. Write $\operatorname{cl}_{\mathcal X}(S)$ for the resulting least closed set. We first record the exact relation between this closure and the valuation.
+\begin{lemma}
+\label{lem:seed}
+For every $A\subseteq E$,
+\[
+ \operatorname{val}_{\mathcal X}(A)
+ =\min\{|S|:A\subseteq\operatorname{cl}_{\mathcal X}(S)\}.
+\]
+\end{lemma}
+\begin{proof}
+Given a proper sequence $(X_i)_{i=1}^t$, choose $e_i\in X_i\setminus\bigcup_{j<i}X_j$. Put
+\[
+ S=\left(A\cup\bigcup_{i=1}^t X_i\right)\setminus\{e_1,\ldots,e_t\}.
+\]
+The $e_i$ are distinct and no $e_j$ with $j>i$ belongs to $X_i$, by the choices. Thus adding $e_1,\ldots,e_t$ in order is legal, and $A$ is contained in the closure of $S$. The cardinality of $S$ is the value of the proper sequence at $A$, proving one inequality.
+
+Conversely take any seed $S$ whose closure contains $A$, and a legal completion sequence $(e_i)_{i=1}^t$ of distinct additions sufficient to obtain $A$, with witnessing members $X_i$. The $X_i$ form a proper sequence because $e_i$ belongs to no earlier witness, all of whose elements were present by their earlier steps. Also
+\[
+ A\cup\bigcup_i X_i\subseteq S\cup\{e_1,\ldots,e_t\}.
+\]
+Therefore the valuation at $A$ is at most $|S|+t-t=|S|$. This proves the reverse inequality.
+\end{proof}
+The lemma also shows directly that $\operatorname{val}_{\mathcal X}$ is nondecreasing and satisfies
+\[
+ \operatorname{val}_{\mathcal X}(A\cup\{e\})
+ \le\operatorname{val}_{\mathcal X}(A)+1
+\]
+because one may include $e$ in an optimal seed for $A$.
+
+For our triples, no addition is possible from a seed of at most one element. For a seed of two elements, either it produces no addition or its first witnessing triple lies in a particular $L_i$. In the latter case the seed itself is contained in that $L_i$. Moreover each $L_i$ is closed: any prescribed triple outside $L_i$ belongs to some $L_j$ with $j\ne i$, and cannot have two elements in $L_i$ because $L_i\cap L_j$ is a pair not contained in any prescribed triple. Thus the closure of any two-element seed that grows is confined to one $L_i$. Conversely the two-element seed $\{x_i,y_i\}$ grows to all of $L_i$ by adjoining $u_i,v_i$ and then $b$.
+
+Finally the three-element seed $\{a,c,d\}$ closes to all of $E$: it contains the three special pairs, so it can grow each of the three $L_i$. Lemma~\ref{lem:seed} now gives the complete description
+\[
+ f(A):=\operatorname{val}_{\mathcal X}(A)=
+ \begin{cases}
+ |A|,&|A|\le2,\\
+ 2,&|A|\ge3\text{ and } A\subseteq L_i\text{ for some }i,\\
+ 3,&\text{otherwise}.
+ \end{cases}
+\]
+In particular $f(E)=3$, $f(L_i)=2$, and $f$ is nondecreasing with increments at most one.
+
+\section{The refinement cannot change any value}
+Liwski--Mohammadi's first refinement rule can lower the value of $A\cup B$ when some prescribed triple $X$ contains $A\cap B$ and
+\[
+ f(A\cup B)> f(A)+f(B)-\min\{|A\cap B|,|X|-1\}.
+\]
+Their other two rules only lower values when monotonicity or the cardinality bound for a set difference fails. We show that none of the three rules can apply, so the refined value is already $f$.
+
+As all prescribed sets have size three, the subtraction in the first rule is $\min\{|A\cap B|,2\}$. Consider any $A,B$ for which some prescribed triple contains $A\cap B$. If $f(A)\le1$, then $|A|=f(A)\le1$, so the proposed right-hand side is $f(B)+|A\setminus B|$. By the unit increment bound this is at least $f(A\cup B)$. The same holds symmetrically if $f(B)\le1$.
+
+Otherwise both values are at least two. If either value is three, the right-hand side is at least $3+2-2=3$, which is at least $f(A\cup B)$. If both values are two but $|A\cap B|\le1$, the right-hand side is also at least three. The only remaining possibility is both values two and $|A\cap B|\ge2$. If one of the sets has size two, it is contained in the other, so their union has value two. If both sets have size at least three, the formula for $f$ places them in lines $L_i,L_j$. If $i\ne j$, the intersection lies in one of the three specified intersection pairs of lines, none contained in a prescribed triple. Since $|A\cap B|\ge2$, this contradicts the hypothesis of the first refinement rule. Thus $i=j$, and their union remains contained in one line and has value two. In either case the first rule's right-hand side is two, equal to the value of the union.
+
+This exhausts every pair allowed by the first refinement rule (even if containment of the intersection is interpreted non-strictly). The second and third rules cannot apply by monotonicity and the unit increment bound. Consequently the initial function is a fixed point of Definition 6.6, so $v_{\mathcal X}=f$, independently of every choice that the refinement process might have allowed.
+
+But
+\[
+ v_{\mathcal X}(L_1)+v_{\mathcal X}(L_2)=2+2=4
+ <3+2=v_{\mathcal X}(L_1\cup L_2)+v_{\mathcal X}(L_1\cap L_2).
+\]
+Indeed their union is not contained in one line, while their intersection $\{a,b\}$ has two elements. This is an explicit violation of submodularity, even though the unique maximal $\mathcal X$-matroid is $U_{2,10}$ by Section~2. The proof of Theorem~\ref{thm:main} is complete.
+
+\section*{Literature scope}
+The earlier Jackson--Tanigawa Conjecture 1.3 was already disproved by Liwski--Mohammadi \cite[Example 6.5]{lm}; we credit that counterexample and do not claim novelty for disproving the earlier unrestricted criterion. Our contribution is the explicit negative answer to the \emph{new} Conjecture 6.11 in the same paper. Its refined rule tests only intersections contained in a prescribed circuit, so the intersection pair $\{a,b\}$ witnessing failure here is deliberately outside all prescribed triples. The example uses precisely the triple-family setting that motivates their Section 6. Targeted searches of the conjecture number, paper title, and refined valuation on December 23, 2026 located the conjecture and discussions but no matching proof or counterexample; priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{lm} E. Liwski and F. Mohammadi, Minimal matroids in dependency posets: algorithms and applications to computing irreducible decompositions of circuit varieties, arXiv:2502.00799v1, February 2, 2025, Definition 6.6 and Conjecture 6.11. \url{https://arxiv.org/abs/2502.00799}.
+\bibitem{jt} B. Jackson and S.-i. Tanigawa, Maximal matroids in weak order posets, J. Combin. Theory Ser. B 165 (2024), 20--46. \url{https://arxiv.org/abs/2102.09901}.
+\end{thebibliography}
+\end{document}

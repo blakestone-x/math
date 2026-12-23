@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PSPACE}{\mathsf{PSPACE}}
+\newcommand{\EXPSPACE}{\mathsf{EXPSPACE}}
+\title{Deciding eventual outcome periods of subtraction games is PSPACE- and EXPSPACE-complete}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the complexity of deciding the eventual win/loss period of an ordinary finite one-heap subtraction game. With unary-encoded moves the problem is PSPACE-complete, even for a fixed requested period. With binary-encoded moves it is EXPSPACE-complete, even for a fixed requested period and a fixed base set plus one varying move. These classifications hold for testing whether the least eventual period equals a supplied integer, divides it, or is at most it. The binary reduction produces only two possible least eventual periods, fixed constants \(w,2w\): a fixed circular-tape machine runs an exponential-space decider on input encoded by the tape length, and on halt switches to constant or alternating output. Ananthanarayanan's earlier formally verified period-preserving circular-tape simulation transfers these periods to an ordinary game. The unary reduction initializes arbitrary input through a pulse-reading NOR gate on a fixed modular mask. Thus even deciding between two bounded, fixed periods can be computationally intractable, quite apart from the possible large size of a period.
+\end{abstract}
+\noindent\textbf{Status.} Complete exact analytic proof passed independent internal cold audit; author supplementary replay passed. Prior period-preserving simulation explicitly credited. No claim of external peer review or new formal verification.
+
+\section{Definitions and theorem}
+Let \(S\) be a nonempty finite set of positive integers. Write \(P_S(i)=1\) for a losing heap in ordinary normal play, \(P_S(i)=0\) for a winning heap, with \(P_S(i)=0\) for negative indices. The exact recurrence is
+\[
+ P_S(i)=\prod_{s\in S}(1-P_S(i-s)) \quad(i\ge0).
+\]
+For any \(S\), this binary sequence is ultimately periodic. Let \(\pi(S)\) be its least positive eventual period, i.e.\ the smallest positive \(d\) such that \(P_S(i+d)=P_S(i)\) for all sufficiently large \(i\). These are \emph{outcome} periods, not periods of the full Sprague--Grundy sequence.
+
+\begin{theorem}\label{main}
+The following three questions, with an input finite subtraction set \(S\) and positive binary integer \(p\), have the stated complexity under polynomial-time many-one reductions:
+\[
+ \pi(S)=p,\qquad \pi(S)\mid p,\qquad \pi(S)\le p.
+\]
+\begin{enumerate}
+\item For unary-encoded moves, all three are \(\PSPACE\)-complete. Hardness holds for one fixed requested positive integer \(p\).
+\item For binary-encoded moves, all three are \(\EXPSPACE\)-complete. Hardness holds for a family \(S=S_0\cup\{wn-D\}\), \(n\ge3\), with fixed \(S_0,w,D\), \(0<D<w\), every \(s\in S_0\) less than \(w\), and requested period fixed to \(p=w\). In fact all instances in the reduction have \(\pi(S)\in\{w,2w\}\).
+\end{enumerate}
+The same results hold for the ordinary mis\`ere outcome sequence.
+\end{theorem}
+This separates the issue of computing a period's length from the mere possibility of a large period. The second assertion encodes arbitrary exponential-space computation in one variable move even when the answer is one of two fixed constants.
+
+Prior work on period structure includes Alth\"ofer and B\"ultemann's computations, Flammenkamp's period questions, Zhang's varying-move period study \cite{zhang} and the recent formally checked exponential-period and circular simulation constructions of Ananthanarayanan \cite{circ,period}. Parfenov and Vyalyi \cite{pv} ask for complexity classifications of recurrence \emph{evaluation at a given binary index}; our companion papers \cite{ours,one} establish those fixed-arity classifications and the one-varying-move strengthening. Here the decision concerns the eventual period, which may require observing a trajectory far beyond any supplied binary heap index. We use the earlier formal simulation theorem \cite{circ} for binary hardness and the independent modular embedding of \cite{ours} for unary hardness. Targeted searches on 23 December 2026 for the exact period-decision, PSPACE/EXPSPACE, ordinary outcome and one-varying-move terminology located no matching classification. This priority assessment is provisional. We do not claim corresponding full nim-sequence hardness, or hardness for a wholly fixed ruleset, or an original solution to the previously resolved exponential-period existence problem.
+
+\section{Upper bounds}
+Put \(N=\max S\). For \(t\ge0\), let
+\[
+ X_t=(P_S(t-N),\ldots,P_S(t-1))\in\{0,1\}^N.
+\]
+Initially \(X_0\) is all zero. The recurrence defines a deterministic transition \(X_t\mapsto X_{t+1}\) (shift and append one bit). There are \(2^N\) states, so \(X_{2^N}\) is on the eventual directed cycle. The length of its least positive return equals \(\pi(S)\): a repeated state implies repeated full future output by determinism, while any eventual output period gives a period of the whole \(N\)-bit window at sufficiently large times on this cycle. Hence the least periods coincide.
+
+An algorithm stores the current state, advances \(2^N\) steps using an \(N+1\)-bit counter, stores that cycle state, and iterates until its first positive return, using another \(N+1\)-bit counter. The return count lies in \([1,2^N]\) and gives \(\pi(S)\). Comparing it to \(p\) or testing divisibility uses space polynomial in \(N+\log(p+1)+\text{input size}\), indeed within a constant number of such binary arrays (integer remainder may be computed by the standard long division algorithm). With unary moves, \(N\) is at most the input length. With binary moves, \(N\) is at most exponential in input length, giving the respective \(\PSPACE\) and \(\EXPSPACE\) bounds. The same upper bounds apply when \(p\) is fixed or when the ruleset is given by the one-parameter form in Theorem \ref{main}.
+
+\section{Unary hardness via one input-pulse gate}
+Choose a fixed deterministic one-tape decider \(M\) for a \(\PSPACE\)-complete language, with work space bounded by a fixed polynomial in the input length \(m\). One-tape simulation with polynomial space and a finite alphabet suffices; its initial head is at the first work site, input digits in order there and blank afterward. On an input \(x=x_1\cdots x_m\), choose a polynomially computable width \(W\ge3\) large enough for the work region and two endpoints, and if necessary handle the one empty-word instance separately. A radius-one CA on sites \(j=0,\ldots,W-1\) simulates this machine: the old-head site writes and departs or stays as prescribed, and a no-head site receives a head from an adjacent source moving toward it. The usual fixed delimiter states at sites zero and \(W-1\) ignore their outside neighbor. This is the local rule described in \cite{ours}; the decider halts on all inputs, never runs out of space for the chosen width, and has stationary accepting/rejecting configurations. The decider's state transitions can be extended arbitrarily on invalid local triples.
+
+Enlarge the state alphabet by a new state \(E\) (erasure). If a site has the accept head it changes to \(E\) on the next update. If its own old state or either allowed neighbor's old state is \(E\), it changes to \(E\); once in \(E\) it ignores neighbors and stays there. The two delimiter types disregard the outside neighbor also for the erasure test; they do accept erasure from the inward neighbor. In every other case the usual machine update applies. On acceptance, erasure propagates to all sites in at most \(W\) further steps and the entire word is thereafter uniform \(E\). On rejection no erasure is ever generated and the stationary configuration retains distinct delimiter and work state symbols. The exact row timing of the simulation is immaterial for these two eventual behaviors.
+
+We recall the relevant modular NOR embedding from \cite{ours}. For a constant number \(g\) of gate types it uses the active residues
+\[
+ A=\{0,1,4,4^2,\ldots,4^{g+1}\},\quad R=4^{g+3},
+\]
+with three permanent losing clocks at \(0,1,4\). Every ordered nonzero difference of distinct active residues is unique modulo \(R\), by three-sum uniqueness of the powers-of-four set (base-four digits count summands). Every inactive residue has an earlier clock whose difference to it lies outside \(A-A\); this is proved directly in the companion lemma. Add a fixed set of forcing taps from these clock differences, keeping all inactive slots zero. A wire from active slot \(u\) at cell lag \(\ell\ge0\) to gate slot \(d\ne u\) gives a move \(\ell R+d-u>0\), for lag zero using an earlier gate \(u<d\). Unique ordered differences ensure that from any active target the only active predecessors under such a move are the intended wire endpoints. Induction on actual heap index gives the exact gates as NOR of their inputs, clocks one, other residues zero, and negative-cell inputs zero. This proof applies unchanged if one gate receives multiple lagged wires from the \emph{same} source type: each tap still reaches precisely that ordered pair and contributes exactly its prescribed lag. Distinct lags for that pair give distinct positive moves; all other ordered pairs have different residues, and forcing taps have residues outside \(A-A\).
+
+As in \cite{ours}, view cell index \(i=tW+j\) as CA site \(j\) at time \(t\). The signal \(I_i=\operatorname{NOR}(C_{i-1})\) from clock \(C\) is an impulse exactly at \(i=0\), and \(J_i=\operatorname{NOR}(C_{i-W})\) is the first-row indicator \(i<W\). Later-row state inputs come from the preceding output bits at lags \(W+1,W,W-1\), all positive. For the endpoints any wrap-around input is ignored by the fixed update rule, and once erased those sites are absorbing \(E\), which likewise ignores all neighbors. This remains true when the delimiter symbols have been erased: every already-erased site is absorbing, non-erased endpoints (if any) still ignore their exterior inputs, and interior sites read the actual previous-row neighbors. Thus row induction is valid even during the erasure propagation.
+
+The first-row output state is a fixed Boolean function of the endpoint indicators, first-data-site test, input-zone indicator \(1\le i\le m\), and actual input digit. All but the actual digit are determined by a fixed list of clock comparisons and impulse tests as in \cite{ours}. For the digit, let \(Z\) be a constant zero gate, earlier in the current cell than a new gate \(H\). Define
+\[
+ H_i=\operatorname{NOR}(Z_i,\ I_{i-j}:\ 1\le j\le m,\ x_j=1).
+\]
+The zero input ensures a nonempty NOR list even for the all-zero word. The complement of \(H_i\) is exactly one at the specified one-bit positions, zero everywhere else. This gate uses one fixed wire from \(Z\) and at most \(m\) lagged wires from the impulse type, all on the same ordered pair. Every gate \emph{type} is fixed, so \(R\) and the forcing mask are fixed entirely independently of \(x,m,W\). The number of taps of the designated variable fan-in gate varies, which is allowed in the unary part. All other fixed Boolean circuits and delayed output-state buffers are implemented by NOR as in the companion paper (separate one-input buffer gates avoid self-type wires). The multiplexer selects the initialized row at \(J_i=1\), and the local-rule output from the three previous-row states otherwise. This is the ordinary unseeded recurrence by the modular induction. The move list contains \(O(m+1)\) taps with greatest move \(<(W+2)R\), including \(m\)-bounded pulse lags; its unary description and construction time are polynomial in \(m\). The bit-state alphabet can be encoded injectively, so distinct delimiter and work states differ in at least one designated output slot.
+
+If \(M\) accepts \(x\), all output-state slots subsequently encode the same \(E\)-state in every cell. All pulse, first-row and clock-comparison signals eventually stabilize, and all delayed output-state bits become constant. The remaining gates are a fixed same-cell acyclic circuit of NORs, and therefore eventually each slot has a fixed value independent of cell index. The clock and forced inactive slots are already constant by the embedding. Thus \(R\) is an eventual period of \(P_S\).
+
+In fact for \emph{every} game produced by this mask, any eventual period \(p'>0\) is a multiple of \(R\). Otherwise \(a=p'\bmod R\ne0\). Choose a sufficiently large cell so the two clock residues \(0,1\) have losing bits one and their shifts by \(p'\) have the same bits. Their target residues are \(a\) and \(1+a\pmod R\); both must be active since every inactive slot is zero. The two distinct ordered nonzero differences \(a-0\) and \((1+a)-1\pmod R\) then coincide, contradicting mask uniqueness. This proves that on acceptance the least eventual period is exactly \(R\).
+
+On rejection, the stationary CA row has a delimiter symbol at zero and a distinct work symbol at site one, for every later row. Their different output-state codes show that a shift by one whole modular cell (i.e.\ \(R\) heaps) does not preserve all sufficiently late outcome bits. Since every eventual period is a multiple of \(R\), the least period is at least \(2R\) on rejection. Hence each of the three tests with the fixed \(p=R\) answers yes exactly when \(x\) is accepted. This proves the unary hardness assertions without any assumption on how long the decider runs.
+
+\section{Binary hardness with one varying move and constant period}
+For this stronger result we invoke Ananthanarayanan's earlier formalized Theorem 1 \cite{circ}. A fixed finite-control, finite-alphabet clockwise circular-tape machine of length \(n\ge2\), starting with zero control and tape, has output sequence \(T(t)\) containing the control and tape fields written at step \(t\). Its transition reads the control from \(t-1\) and tape from \(t-n\), with negative-time fields zero. The theorem gives fixed \(S_0,w,D\) as in Theorem \ref{main}, and its parts 3--4 establish exact period transfer: the game's least eventual outcome period equals \(w\) times the machine output's least eventual period. We use that period statement here, not just the output-bit simulation. All tape and control alphabets can be padded into the source's fixed equal bit widths. The source theorem and its one-variable-move property are credited prior work.
+
+Let \(M_{\mathrm{space}}\) be a fixed deterministic one-tape decider of an \(\EXPSPACE\)-complete language, with work space at most \(2^{p(m)}\) on length-\(m\) inputs for a fixed polynomial \(p\). Polynomial-space overhead converting a standard multitape model to one tape is absorbed into the exponent. There is no restriction to a singly exponential computation time. For \(x\) of length \(m\ge1\), choose a fixed polynomial \(Q(m)>m+1\) sufficiently large that \(2^{Q(m)}\) exceeds this workspace bound with room for input and preprocessing. Encode \(x\) by
+\[
+ n=2^{Q(m)}+2^m+\operatorname{val}_{\mathrm{usual}}(x)
+\]
+as in \cite{one}. Its binary expansion consists of the leading one, zeros up to a second one at exponent \(m\), and the \(m\) input digits. It is computable in polynomial time and has polynomial binary length.
+
+Use the fixed clockwise machine and rotating-buffer construction of \cite{one}, with the following two modifications: use this exponential-space decider instead of the exponential-time decider, and expose eventual period rather than an output at a scheduled time. The construction begins with a blank circular tape, creates a physical marker at step zero, initializes a simulated delimiter and a single simulated head at the first work site, and upon the first return to the physical marker starts precisely three laps per simulated step. A fixed local machine on the simulated work interval first measures the interval length plus one in binary by tally pairing/halving, removes the first one and the zeros through the next one from this representation, and reads the remaining input digits. This is the same fixed length-decoding procedure in \cite{one}, with only finitely many per-site tracks and no extra physical tape sites. It runs \(M_{\mathrm{space}}\) on the decoded word, which fits by choice of \(Q\). It halts eventually (possibly after much more than singly exponential time). A rotating-buffer lap realizes the local update \(B_j=f(A_{j-2},A_{j-1},A_j)\) using two neighboring old symbols stored in finite control; the prior buffer lap gathered the last two old \(A\)-symbols; a commit lap copies \(B\) and accumulates the accept/reject predicates over all sites. This is an exact simulated step up to rotation, which preserves halting flags. The physical marker is independent of simulated delimiter rotation. In contrast to the evaluation reduction, no finite bound on the number of laps is imposed, so the full exponential-space computation is executed.
+
+On the marker transition that first finishes a commit lap with a halting flag, enter one of two absorbing control modes:
+\begin{itemize}
+\item For acceptance, the transition sets the control to a fixed accepting-mode state and writes the all-zero tape symbol. On every subsequent step, ignoring the old tape symbol, write the same control state and zero tape symbol. Keep this fixed control mode distinct from the all-zero initialization control.
+\item For rejection, enter a special rejecting-mode control state with a toggle bit. Every subsequent step ignores old tape symbols, writes zero tape symbol and flips this toggle bit, staying in the rejecting mode.
+\end{itemize}
+All these transitions are finite functions of the current control and tape symbols, hence belong to the fixed circular-tape model. They do not require finding the old physical marker again; its tape field may be erased. Because \(T(t)\) records the \emph{written} control and tape fields, after entering accepting mode its whole output word is constant, while in rejecting mode its output alternates between two distinct words. The least eventual machine periods are exactly one and two, respectively. There is no other changing track or control state in either mode.
+
+The exact period transfer of \cite{circ} thus gives
+\[
+ \pi(S_0\cup\{wn-D\})=
+ \begin{cases}
+ w,&M_{\mathrm{space}}\text{ accepts }x,\\
+ 2w,&M_{\mathrm{space}}\text{ rejects }x.
+ \end{cases}
+\]
+The circular machine is fixed independently of \(x\), so its base set and constants are likewise fixed. The input to the period problem is just the binary extra move \(wn-D\), or equivalently the binary length parameter \(n\), and the requested period is the same fixed constant \(w\) in all cases. Computing these data takes polynomial time in \(m\). This proves the binary hardness assertion for all three tests. Empty inputs can be handled separately. None of the exact finite-recurrence upper bounds forbids this reduction: its potentially doubly-exponential run length is allowed when deciding a property of the eventual cycle, unlike a direct evaluation at a binary heap index of polynomial bit length.
+
+The normal-play and mis\`ere outcome sequences for any fixed finite subtraction set satisfy the exact shift \(P_S^{\rm mis}(h+\min S)=P_S(h)\) for \(h\ge0\), by induction on the ordinary NOR recurrence after the initial terminal wins. Shifting a sequence and changing a finite initial part preserve its least eventual period; the three completeness assertions therefore transfer without change.
+
+\section*{Scope and verification}
+This proof is symbolic and unbounded in the input length. It uses the modular simulation and fixed finite-alphabet computational constructions proved in the companion papers, plus the credited prior formal period-preserving theorem. It does not infer a complexity class from empirical large periods. The unary reduction has variable move count but a fixed test period; we do not claim hardness for a fixed base plus one \emph{unary} varying move with a fixed test period. The binary reduction is the stronger fixed-base one-varying-move family. We do not identify the smallest test period for completeness, and the corresponding exact complexity of all three tests for the full Sprague--Grundy sequence is not proved.
+
+\begin{thebibliography}{9}
+\bibitem{pv} A. Parfenov and M. Vyalyi, \emph{On the Complexity of Recurrence Evaluation}, arXiv:2606.01175v1, 31 May 2026. \url{https://arxiv.org/abs/2606.01175}.
+\bibitem{zhang} S. Zhang, \emph{On the linearity of the periods of subtraction games}, Theoretical Computer Science 985 (2024), 114350. \url{https://doi.org/10.1016/j.tcs.2023.114350}.
+\bibitem{circ} A. Ananthanarayanan, \emph{Subtraction games simulate circular tapes}, December 2026, Theorem 1 parts 3--4, pinned primary manuscript and Lean source, commit f6ccb565789bf52daa20c95d0e1df3ba408f2995. \url{https://github.com/AniruthAnanth/subtraction-machines/blob/f6ccb565789bf52daa20c95d0e1df3ba408f2995/paper/circular-tapes.tex}.
+\bibitem{period} A. Ananthanarayanan, \emph{Exponential periods and preperiods in subtraction games}, December 2026, pinned primary proof repository, commit b607dd53e3c93c8212609d0e62345cd6dd99757b. \url{https://github.com/AniruthAnanth/subtraction-periods}.
+\bibitem{ours} B. Stone, \emph{The complexity of ordinary one-heap subtraction games: fixed-cardinality PSPACE- and EXP-completeness}, companion manuscript, December 2026.
+\bibitem{one} B. Stone, \emph{One varying move suffices for computational completeness in ordinary subtraction games}, companion manuscript, December 2026.
+\end{thebibliography}
+\end{document}
+
