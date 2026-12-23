@@ -1,0 +1,7 @@
+# Prior-art and scope record (23 December 2026)
+
+Original source: S. Fang, Z. Zhou and Y. Deng, PRE103 (2021)012102, DOI [10.1103/PhysRevE.103.012102](https://doi.org/10.1103/PhysRevE.103.012102), [arXiv:2008.07256v2](https://arxiv.org/abs/2008.07256v2), pp.1,3 Eq4 and §IV. Source predicts percolation sector n^-1/12 at critical edge probability 2/n and defined cutoff C1≤2n^(2/3); numerical evidence and request rigorous proof. The source's earlier cited Łuczak–Łuczak (2006) results on typical cluster scaling are prior and not claimed here.
+
+Li–Zhou–Fang–Deng, PRE108 (2023)024129 [arXiv:2302.14381](https://arxiv.org/abs/2302.14381), Eq27 p9, derives exponent for loop-sector event conjecturally corresponding to FK rare sector, supports correspondence numerically, not the rigorous FK CDF or excursion measure. Zhu–Xu–Saberi–Deng [arXiv:2606.19030](https://arxiv.org/abs/2606.19030) §III Fig4 p6 empirically scales rare FK CDF by n^1/12, no exact excursion coefficient. Credit both for anticipation/observations. Aldous 1997 Cor2/24 critical ER ℓ² excursion limit and Edwards–Sokal spin coupling indispensable prior. Our contribution is uniform magnetization-tail control and full exact rare-sector measure.
+
+Targeted conventional primary searches and WRS indexed author/source-ID, percolation sector, random-cluster complete graph and Ising-largest-cluster expressions found no exact matching theorem; direct full corpus access unavailable. Priority provisional, not exhaustive. Exact independent internal math audits passed, not external peer review.

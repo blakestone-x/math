@@ -1,0 +1,10 @@
+# Prior art and precise scope (23 December 2026)
+
+Primary question: [M. Kabenyuk, Complete factorizations of finite groups, arXiv:2311.07061v2](https://arxiv.org/pdf/2311.07061v2), printed pp. 1–2 definitions, p. 8 §4 Question 7. Complete means pairwise disjoint subsets with unique *ordered* product. The source's Theorem covers finite nilpotent groups for every admissible tuple of sizes >1 and k≥3; source Corollary 8 covers prescribed subnormal chains, not arbitrary ordinary exact factorizations. Question 7 asks the extension to finite supersolvable groups. Earlier abelian theorem credited: A. Y. M. Chin, K. L. Wang, K. B. Wong, *Complete factorizations of finite abelian groups*, J. Algebra 628 (2023), 509–523, Theorem 2.9.
+
+Ordinary existence prerequisite: [M. Kabenyuk, Factorizations of finite groups, arXiv:2102.08605](https://arxiv.org/pdf/2102.08605), printed pp. 9–10, Lemmas 4.1–4.2. Supersolvable groups have the converse-to-Lagrange property for every subgroup, so nested subgroup orders and left transversals give ordinary multifold-factorizability; the source explicitly credits earlier work. The present theorem makes arbitrary given ordinary factorizations complete when k≥3, n>8, with separate n=8 existence. It does not solve the ordinary factorization existence problem for arbitrary groups.
+
+Checked targeted conventional primary queries for author, title, exact source ID, complete factorizations supersolvable, disjoint logarithmic signatures, translation/gauge and factorization terminology, plus separate indexed WRS monthly browse and Valency searches. Contemporary Kabenyuk and factorization-number discussions concern ordinary factorizability and known obstructions rather than the disjointification result. No exact answering theorem surfaced. Direct comprehensive corpus access was unavailable, so this is provisional priority rather than a proof of absence. Internal repository source-ID and author search found no duplicate.
+
+The theorem passed three independent exact mathematical audits; final source hash is the layout-only refreshed version. No external human acceptance or Lean proof claimed.
+

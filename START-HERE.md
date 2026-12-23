@@ -8,6 +8,9 @@ These are compact, self-contained manuscripts from the latest audited work, grou
 
 | Program | Exact contribution and scope | Proofs |
 |---|---|---|
+| **FK Ising susceptibility correction** | Exact n^(1/4) log n coefficient instead of predicted sqrt(log n), plus unconditioned mean C2 exact coefficient. | [Proof](Probability/Fang-Zhou-Deng-FK-Ising-Reduced-Susceptibility-and-Second-Cluster-Mean-1236/README.md) |
+| **FK Ising rare percolation sector** | Rigorous n^(-1/12) exponent, explicit sector constant and conditional full ranked law in Ising critical window; no typical C2 novelty. | [Proof](Probability/Fang-Zhou-Deng-FK-Ising-Rare-Percolation-Sector-Exact-Measure-1230/README.md) |
+| **Kabenyuk complete factorization Q7** | Ordinary exact factorization iff complete disjoint factorization for all ordered types with k≥3, supersolvable corollary. | [Proof](Algebra/Kabenyuk-Question-7-Complete-Factorization-General-Disjointification-1238/README.md) |
 | **Sun good-shift Problem 5.3 (2019)** | Full coprime classification: only unordered (1,1),(1,2) have uniformly bounded shifts; all others unbounded by explicit CRT. Not literal noncoprime classification. | [Proof](Number-Theory/Alec-Sun-Problem-5-3-Complete-Coprime-Good-Shift-Classification-1232/README.md) |
 | **Convex list point-set embeddability** | Full fixed-embedding c-component FPT, constructive grammar/interval parser; not arbitrary embeddings or nonconvex points. | [Proof](Graph-Theory/Depian-Dorfer-Klemz-Pfretzschner-Schlipf-Convex-List-Point-Set-Embeddability-Component-FPT-1221/README.md) |
 | **Connected decompositions by vertex cover** | Optimal FPT algorithms for bag-/weak-connected treewidth and pathwidth, including actual witnesses, not width-only FPT. | [Proof](Graph-Theory/Chakraborty-Defrain-Foucaud-Mari-Ordyniak-Tale-Connected-Decomposition-Vertex-Cover-FPT-Parikh-1210/README.md) |
