@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Transience of monkey Brownian motion with fading memory}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the open transience question following Theorem 4(b) of Mailler and Uribe Bravo (2019). For monkey Brownian motion in $\mathbb R^d$ with memory kernel $\mu(t)=\gamma\delta t^{\delta-1}\exp(\gamma t^\delta)$, the entire continuous-time path tends to infinity almost surely if $d\delta>2$ in the original range $0<\delta\le1/2$. The conclusion holds with only finite mean positive run lengths, rather than the original eighth-moment hypothesis, and extends to every $\delta>0$ with $d\min(\delta,1)>2$. The same argument gives an explicit almost-sure polynomial lower escape rate and applies to monkey processes based on general L\'evy processes with a polynomial upper bound on their transition densities. The main ingredient is a quenched exponential lower-tail estimate for the ancestral running time using only runs of moderately sized length. Combining this estimate with a bound on the expected volume of a unit-neighborhood sausage yields summability of the probabilities of hitting a bounded set during a whole run, without treating the correlated monkey trajectory as a single independent randomly time-changed process.
+\end{abstract}
+
+\section{Model and statement}
+
+Let $L_1,L_2,\dots$ be iid strictly positive run lengths with
+\[
+ 0<m=\mathbb EL_1<\infty,\qquad T_0=0,\quad T_n=\sum_{i=1}^n L_i .
+\]
+Let $\gamma>0$, $\delta>0$ and define the memory kernel on $(0,\infty)$ by
+\[
+ \mu(t)=\gamma\delta t^{\delta-1}e^{\gamma t^\delta},
+ \qquad M(t)=\int_0^t\mu(u)\,du=e^{\gamma t^\delta}-1.
+\]
+At each relocation time $T_i$, independently of the spatial motions conditional on the run lengths and independently for different relocations, choose a time $R_i\in[0,T_i)$ with density $\mu(t)/M(T_i)$ and relocate to the location of the process at that past time. In each run $[T_i,T_{i+1})$, the process then evolves as an independent copy of a spatial process started from the chosen location; the first run starts at a deterministic $x_0\in\mathbb R^d$. We take the values at relocation times to be the starts of the new runs. When the underlying process is standard Brownian motion, this is the monkey Brownian motion of Mailler and Uribe Bravo \cite{MUB}.
+
+More precisely, for a L\'evy process $Z$ in $\mathbb R^d$ starting at zero, take independent copies $Z_i$ and set
+\[
+ X(T_i+u)=
+ \begin{cases}
+ x_0+Z_1(u),&i=0,\\
+ X(R_i)+Z_{i+1}(u),&i\ge1,
+ \end{cases}\qquad 0\le u<L_{i+1}.
+\]
+The copies $Z_i$ are independent of all run lengths and relocation-time choices. Since $T_n/n\to m>0$ almost surely, the construction defines the process at all finite times. Our transience assertion means the norm of the entire trajectory tends to infinity, not merely that the process escapes along a deterministic sampling sequence.
+
+\begin{theorem}\label{thm:general}
+Suppose the L\'evy process $Z$ has for each $t\ge1$ a density $p_t$ satisfying
+\[
+ \|p_t\|_\infty\le C t^{-\kappa}\qquad(t\ge1)
+\]
+for some $\kappa>0$. Put $\beta=\min(\delta,1)$. If $\kappa\beta>1$, then the monkey process satisfies
+\[
+ \lim_{t\to\infty}\|X(t)\|=\infty\quad\text{almost surely}.
+\]
+In fact
+\[
+ \liminf_{t\to\infty}\frac{\log\|X(t)\|}{\log t}
+ \ \ge\ \frac{\kappa\beta-1}{d}\qquad\text{almost surely}.
+\]
+The conclusions hold conditional on almost every realization of the run lengths.
+\end{theorem}
+
+\begin{corollary}\label{cor:Brownian}
+For standard Brownian motion, if $d\min(\delta,1)>2$, then monkey Brownian motion is transient with finite-mean positive run lengths, and
+\[
+ \liminf_{t\to\infty}\frac{\log\|X(t)\|}{\log t}
+ \ \ge\ \frac{\min(\delta,1)}{2}-\frac1d
+ \qquad\text{almost surely}.
+\]
+In particular this answers the open question after Theorem 4(b) of \cite[p.~9 of arXiv v3]{MUB} for every parameter in their original range $0<\delta\le1/2$, $d\delta>2$, weakening their assumption $\mathbb EL_1^8<\infty$.
+\end{corollary}
+
+\begin{corollary}
+For an isotropic nondegenerate symmetric $\alpha$-stable L\'evy process in $\mathbb R^d$, $0<\alpha\le2$, the same conclusion holds if $d\min(\delta,1)>\alpha$, with lower escape exponent $\min(\delta,1)/\alpha-1/d$.
+\end{corollary}
+The Gaussian density cap proves the Brownian corollary with $\kappa=d/2$. For the stable example, its characteristic function is $\exp(-ct|\xi|^\alpha)$ with $c>0$, whose integral over $\mathbb R^d$ is finite and is a constant times $t^{-d/\alpha}$; Fourier inversion gives the density cap with $\kappa=d/\alpha$. No corresponding recurrence theorem is asserted under the weaker moment assumptions.
+
+\section{Ancestral running time: exact conditional law and a lower-tail estimate}
+
+We use the weighted recursive-tree representation of \cite[Section 2]{MUB}. The independent relocation choices attach run $i+1$ to an earlier run $k$ with probability proportional to the weight
+\[
+ W_k=M(T_k)-M(T_{k-1}),\qquad S_k=\sum_{j=1}^kW_j=M(T_k).
+\]
+Conditional on this parent being $k$, the offset of the relocation inside that run has cumulative distribution
+\[
+ \mathbb P_{\boldsymbol L}(F_k\le u)
+ =\frac{M(T_{k-1}+u)-M(T_{k-1})}{W_k},
+ \qquad 0\le u\le L_k ,
+\]
+where $\mathbb P_{\boldsymbol L}$ denotes conditional probability given all run lengths $\boldsymbol L=(L_i)_{i\ge1}$. We use $F_k$ as a generic variable with that law, not a single actual mark reused for different children. These probabilities and conditional offset laws are exactly those of the source construction.
+
+For a fixed $n\ge1$, trace the ancestors of the parent of run $n+1$ backward through the earlier runs, including the parent itself. Let $\mathcal S_n$ be the sum of the actual relocation offsets along this ancestral path, from the root run to the chosen location at time $T_n$. The initial position $X(T_n)$ conditional on the run lengths, the ancestral parent path and its offsets has the distribution of $x_0+Z(\mathcal S_n)$, since it is a sum of independent stationary L\'evy increments from distinct earlier runs. The new copy $Z_{n+1}$ is independent of all these variables and of the earlier motions. In particular, this conditional one-time law can be used with the whole fresh run. We make no assumption of joint equality in law of all times of the monkey process with a single independent time change of one L\'evy path.
+
+\begin{lemma}\label{lem:ancestor}
+For every fixed $n$, conditional on all lengths, the law of $\mathcal S_n$ is the law of
+\[
+ \sum_{i=1}^n B_iF_i,
+ \qquad
+ \mathbb P_{\boldsymbol L}(B_i=1)=\frac{W_i}{S_i}.
+\]
+Here the $B_i$ are independent Bernoulli variables, the $F_i$ have the within-run offset laws above and are independent of each other and of the $B_i$, all under the conditional law. The representation is asserted for each fixed $n$ separately; no simultaneous coupling over $n$ is required.
+\end{lemma}
+
+\begin{proof}
+The parent of run $n+1$ is a weight-proportionally sampled vertex among the first $n$ runs in the weighted recursive tree. For fixed weights, the included ancestor set of such a sampled vertex has the independent Bernoulli inclusion law with probabilities $W_i/S_i$. Here is an induction. In the $n$-vertex tree, the weight-proportional sample is vertex $n$ with probability $W_n/S_n$. If that occurs, its included ancestor set consists of $n$ and the included ancestor set of its parent, which is a weight-proportional sample from the $(n-1)$-vertex tree independent of the tree's parent choices. If the sampled vertex is not $n$, it is a weight-proportional sample from the earlier tree and its ancestors have not been changed by the addition of $n$. The earlier tree has the same distribution in both cases, since the sampling decision depends only on the deterministic weights. This gives an independent Bernoulli decision for inclusion of $n$ and the induction for the earlier vertices. The base $n=1$ is immediate.
+
+Conditional on the tree parent assignments, the distinct relocation choices along this path supply independent offsets, each with the law specified by its parent run. This is because the original relocation choices are independent conditional on lengths, and conditioning on their parent-run indices leaves the product of their respective within-run conditional laws. As the chosen path has strictly increasing distinct run indices, there is exactly one marked outgoing step in each included run, including the final step into run $n+1$. Thus averaging over the ancestor set gives the claimed independent marked Bernoulli representation.
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+There exist constants $c_0,c_1>0$ such that, for almost every realization of $\boldsymbol L$, for all sufficiently large $n$ (with threshold depending on the realization),
+\[
+ \mathbb P_{\boldsymbol L}(\mathcal S_n<c_0 n^\beta)
+ \le e^{-c_1 n^\beta}.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $\ell>0$ such that $\pi=\mathbb P(\ell\le L_1\le2\ell)>0$; such an $\ell$ exists by partitioning the positive half-line into dyadic intervals. The strong law for lengths and for these good-run indicators gives, on an event of probability one,
+\[
+ T_i/i\to m,\qquad
+ |\{i:\lfloor n/2\rfloor\le i\le n,\ \ell\le L_i\le2\ell\}|
+ \ge\pi n/4
+\]
+for every sufficiently large $n$. On this event, for those indices $i$ and sufficiently large $n$, the endpoints $T_{i-1},T_i$ both lie between fixed positive constants times $n$. The constants may be chosen deterministic (for example by using the eventual bounds $m i/2<T_i<2mi$).
+
+For a good index in this interval, the mean-value theorem on $[T_{i-1},T_i]$ gives
+\[
+ \gamma(T_i^\delta-T_{i-1}^\delta)\ge c n^{\delta-1}
+\]
+with a deterministic $c>0$. Also,
+\[
+ \frac{W_i}{S_i}
+ =\frac{e^{\gamma T_i^\delta}-e^{\gamma T_{i-1}^\delta}}
+ {e^{\gamma T_i^\delta}-1}
+ \ge1-\exp[-\gamma(T_i^\delta-T_{i-1}^\delta)]
+ \ge c' n^{\beta-1}
+\]
+for some $c'>0$. For $\delta<1$ the last step uses $1-e^{-x}\ge c''x$ on a bounded positive interval for the lower bound $x=c n^{\delta-1}$; for $\delta\ge1$ the lower bound is uniformly positive. The kernel $\mu$ is eventually nondecreasing because
+\[
+ \frac{d}{dt}\log\mu(t)=\frac{\delta-1}{t}+\gamma\delta t^{\delta-1}>0
+\]
+for all sufficiently large $t$. The second half of each sufficiently late run therefore accounts for at least half its weight. For a good index this gives $\mathbb P_{\boldsymbol L}(F_i\ge\ell/2)\ge1/2$.
+
+By Lemma \ref{lem:ancestor}, the number of good indices in this interval satisfying $B_i=1$ and $F_i\ge\ell/2$ is a sum of conditionally independent Bernoulli variables, with mean at least $c'\pi n^\beta/8$. A standard multiplicative Chernoff bound for such a sum gives probability at most $\exp(-c_1n^\beta)$ that it is less than half this lower mean bound (for example, use $\mathbb E e^{-sY}\le\exp[-(1-e^{-s})\mathbb EY]$ with a fixed small $s>0$). Each of its successes contributes at least $\ell/2$ to the nonnegative ancestral running time. Taking $c_0>0$ appropriately proves the lemma with deterministic constants and an almost-sure eventual threshold.
+\end{proof}
+
+\section{Whole-run hitting bounds}
+
+For a L\'evy process $Z$ starting at zero, define for $b\ge1$ and $l>0$ the (closed) sausage
+\[
+ \mathcal V_b(l)=
+ \left\{y\in\mathbb R^d:
+       \operatorname{dist}\bigl(y,\overline{\{Z(v):0\le v\le l\}}\bigr)
+       \le b
+ \right\}.
+\]
+Closures ensure measurability and include limiting points of c\`adl\`ag paths. The set is compact for each finite time. Write $\operatorname{vol}$ for Lebesgue measure.
+
+\begin{lemma}\label{lem:sausage}
+For every L\'evy process in $\mathbb R^d$ there is a finite constant $C_Z$ such that
+\[
+ \mathbb E\operatorname{vol}(\mathcal V_b(l))
+ \le C_Z(1+b)^d(1+l),\qquad b\ge1,\quad l>0.
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices first to consider a unit time interval. Starting at time zero, define successive exit times by waiting until the increment from the position at the current starting time has norm greater than one. For detail, let $\tau=\inf\{t\ge0:\|Z(t)\|>1\}$ with the usual infinite convention, and start a new waiting interval with the same rule at every finite stopping time so obtained. The exit waiting times are iid copies of $\tau$ by strong Markov. They are strictly positive almost surely by right continuity, including a possible mass at infinity. Hence $\varphi=\mathbb E e^{-\tau}<1$, with $e^{-\infty}=0$. For the number $N$ of such exits by time $1$, Markov's inequality gives
+\[
+ \mathbb P(N\ge k)\le e(\mathbb E e^{-\tau})^k=e\varphi^k
+ \qquad(k\ge1).
+\]
+Thus $N$ is finite almost surely and has finite mean. Between consecutive exit times the trajectory remains within the closed unit ball about the starting position of that interval, by the defining infimum and right continuity. A jump at an exit time is covered by the new ball centered at the post-exit position. The entire trajectory and its closure over the unit interval therefore lie in the union of at most $N+1$ closed unit balls centered at successive exit positions. Its closed $b$-sausage is contained in the union of the corresponding radius-$(b+1)$ balls, so its expected volume is at most $(1+\mathbb EN)$ times the volume of a radius-$(b+1)$ ball. Finally partition $[0,l]$ into at most $\lceil l\rceil$ intervals of lengths at most one. Each segment after translation to its starting position has the law of the corresponding initial L\'evy segment; its expected sausage volume is bounded by the unit-time estimate. Subadditivity of volume for the union gives the desired bound. This argument uses neither a moment of the spatial increments nor continuity of paths.
+\end{proof}
+
+We now prove Theorem \ref{thm:general}. Fix a length realization in the almost-sure event of Lemma \ref{lem:lower}. Let $b_n\ge1$ be deterministic for each $n$, and let $H_n$ be the event that the trajectory enters the closed ball of radius $b_n$ about zero at some time in $[T_n,T_{n+1})$. Conditional on the ancestry and relocation offsets leading to $T_n$, the earlier increments give the distribution of $X(T_n)$ as $x_0+Z(\mathcal S_n)$, independently of the fresh run increments $Z_{n+1}$. On $\mathcal S_n\ge c_0n^\beta$, for sufficiently large $n$ this distribution has density bounded by $C(c_0 n^\beta)^{-\kappa}$ by the assumed transition density estimate and translation invariance. Conditional also on a fresh run increment path, the possible starting locations whose translated run hits the ball of radius $b_n$ form a subset of the reflection of its closed $b_n$-sausage. Reflection leaves volume unchanged. Integrating the starting density over that set, then taking expectation over the fresh run and the ancestry, gives, by Lemmas \ref{lem:lower} and \ref{lem:sausage},
+\begin{equation}\label{eq:hit}
+ \mathbb P_{\boldsymbol L}(H_n)
+ \le e^{-c_1n^\beta}+
+ C'(1+b_n)^d(1+L_{n+1})n^{-\kappa\beta}
+\end{equation}
+for all sufficiently large $n$. This is a genuine probability bound for a hit over the \emph{entire} run, not a fixed-time observation. Including the endpoint in the sausage only enlarges the event for the estimate; the actual relocation-time value belongs to the next run.
+
+Take any $r$ with $0<r<(\kappa\beta-1)/d$, possible by hypothesis, and set $b_n=n^r$ for $n\ge1$. The second term in \eqref{eq:hit} is summable almost surely over lengths, because
+\[
+ \mathbb E\sum_{n\ge1}(1+L_{n+1})n^{-(\kappa\beta-dr)}
+ =(1+m)\sum_{n\ge1} n^{-(\kappa\beta-dr)}<\infty .
+\]
+The first term is summable deterministically. Consequently, for almost every length realization, $\sum_n\mathbb P_{\boldsymbol L}(H_n)<\infty$. The first Borel--Cantelli lemma under this conditional law yields only finitely many of the whole-run hitting events. In particular almost surely every sufficiently late run stays at distance greater than $n^r$ from zero. Since $T_n/n\to m$ and $T_{n+1}/n\to m$, during run $n+1$ the continuous time $t$ is comparable to $n$ with constants independent of $n$. Therefore
+\[
+ \liminf_{t\to\infty}\frac{\log\|X(t)\|}{\log t}\ge r
+\]
+with conditional probability one for almost every length realization. Taking a countable sequence of such $r$ increasing to $(\kappa\beta-1)/d$ proves the claimed exponent and transience. In particular all sufficiently late continuous times escape every bounded set, not merely all sufficiently late relocation times. No conditional independence of the different spatial runs' hit events, or of the actual ancestral times at different observations, is used in this Borel--Cantelli argument. Theorem \ref{thm:general} follows.
+
+\section*{Scope and prior art}
+
+The question of neighborhood transience of monkey Brownian motion under $d\delta>2$ appears immediately after Theorem 4(b) of Mailler and Uribe Bravo \cite[p.~9]{MUB}; their original admissible $\mu_2$ parameters are $0<\delta\le1/2$ and $\gamma>0$. The weighted recursive-tree description and the independent marked-ancestor law are part of the source method and are credited accordingly. Our new estimate uses only good runs, avoiding high run-length moments, and integrates an entire run's range-neighborhood volume against the independent starting density. The resulting first Borel--Cantelli proof applies to all $\delta>0$ under the stated exponent condition. Later Boci--Mailler work on steep kernels \cite{BM} establishes one-time limit theorems and is distinct from this trajectory escape assertion. Neither the complementary recurrence regime under general finite-mean run lengths nor matching upper escape exponents are claimed. The general L\'evy formulation uses an explicit density assumption and does not purport to classify all L\'evy or Markov monkey processes.
+
+\begin{thebibliography}{9}
+\bibitem{MUB} C. Mailler and G. Uribe Bravo, Random walks with preferential relocations and fading memory: a study through random recursive trees, \emph{Journal of Statistical Mechanics: Theory and Experiment} (2019), 093206, \href{https://doi.org/10.1088/1742-5468/ab081f}{doi:10.1088/1742-5468/ab081f}; \href{https://arxiv.org/abs/1810.02735}{arXiv:1810.02735}.
+\bibitem{BM} E.-S. Boci and C. Mailler, Central limit theorems for the monkey walk with steep memory kernel, \href{https://arxiv.org/abs/2409.02861}{arXiv:2409.02861}, 2024.
+\end{thebibliography}
+\end{document}

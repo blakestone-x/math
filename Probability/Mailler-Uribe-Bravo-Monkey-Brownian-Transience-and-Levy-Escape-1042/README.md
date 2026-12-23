@@ -1,0 +1,5 @@
+# Transience of monkey Brownian motion with fading memory
+
+**Full answer to the continuous-time Brownian transience question following Mailler–Uribe Bravo (2019), Theorem 4(b).** The entire conditioned-relocation path escapes to infinity almost surely above the stated threshold. The proof weakens their eighth moment assumption on run lengths to finite mean, extends the memory parameter from the original range to all positive δ under d min(δ,1)>2, gives a polynomial lower escape exponent, and covers general Lévy processes with an explicit transition density cap.
+
+The proof bounds whole-run hitting probabilities rather than only fixed-time marginal events. No converse recurrence claim under the weaker assumptions, and no matching upper escape exponent. Exact source and PDF, prior-art receipt and two independent exact mathematical audits included; these are internal AI reviews, not external peer review or Lean certification. Compile twice with pdflatex paper.tex; verify sha256sum -c SHA256SUMS.
