@@ -1,0 +1,3 @@
+# All standardized moments through the barely subcritical random graph regime
+
+**Independent internal mathematical audit PASS.** A component-reveal martingale and predictable potential give all centered even moment bounds of sharp variance order. The theorem covers the barely subcritical regime n(1−nt)^3→∞, n²t→∞, and yields convergence of every joint standardized moment to its Gaussian Wick counterpart, strengthening the original CLT. [Proof PDF](proof.pdf) · [LaTeX](proof.tex) · [audit](audit.md). [Primary source](https://doi.org/10.1063/1.2982848). Not the critical window itself or a claim of formal verification. Priority provisional.

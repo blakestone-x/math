@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\title{All centered moments up to the barely subcritical random graph regime}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove sharp-order centered even-moment bounds for every fixed power of component sizes in the Erd\H{o}s--R\'enyi graph uniformly up to the barely subcritical regime. The central tool is a component-reveal martingale together with a deterministic declining-size potential whose predictable compensator controls the conditional moments of its increments. This establishes uniform integrability of all fixed powers of the standardized component power sums throughout the whole regime of Janson--\L uczak's Gaussian limit theorem, not merely at a fixed subcritical parameter as suffices for their Conjecture 5.11. Together with the known covariance asymptotics and the covariance-polynomial identity proved in a companion argument, it implies convergence of all mixed moments to their Gaussian values.
+\end{abstract}
+\noindent\textbf{Status.} Candidate analytical proof, independent cold audit requested. This is not a claim of external peer review or formal verification.
+
+\section{Result}
+Let \(G(n,t)\) mean the graph on \(n\) vertices whose independent edge probability is \(1-e^{-t}\), and \(S_k=\sum_C|C|^k\) over all connected components \(C\), as in \cite{JL}. Write \(\delta=1-nt>0\).
+\begin{theorem}\label{main}
+For every fixed integers \(k\ge2\), \(q\ge2\) even, there are constants \(H,C<\infty\) depending only on \(k,q\), such that if
+\[
+ 0<t<1/n,\qquad n^2t\ge1,\qquad n\delta^3\ge H,
+\]
+then
+\[
+ \boxed{\E|S_k-\E S_k|^q\le C\left(n^2t\,\delta^{-(4k-3)}\right)^{q/2}.}
+ \tag{1}
+\]
+In particular for sequences \(n^2t\to\infty\) and \(n\delta^3\to\infty\), all fixed moments of \((S_k-\E S_k)/\sqrt{\Var S_k}\) are bounded uniformly.
+\end{theorem}
+The regime \(nt\le1/2\) follows from the edge-exposure argument in the companion proof of Conjecture 5.11 \cite{companion}; for completeness we include that argument at the end. The difficult regime \(nt\ge1/2\) is treated first. Constants below may depend on fixed moment orders and \(k\), but not on \(n,t\). Increase \(H\) when necessary.
+
+\section{Component and one-vertex estimates}
+For each integer \(0\le m\le n\), write \(\delta_m=1-mt\) and \(\phi(m)=\E S_k(G(m,t))\), with \(\phi(0)=0\). For \(m\ge1\), let \(A_m\) denote the size of the component of any specified vertex in \(G(m,t)\).
+\begin{lemma}\label{size}
+For every fixed positive integer \(s\),
+\[
+ \E A_m^s\le C_s\delta_m^{-(2s-1)}.
+\]
+Under the assumptions of Theorem \ref{main}, after increasing \(H\), also
+\[
+ \E A_m\ge \tfrac12\delta_m^{-1}\qquad(1\le m\le n).
+\]
+\end{lemma}
+\begin{proof}
+A breadth-first exploration is dominated by the total progeny of a Galton--Watson process with independent \(\operatorname{Poi}(mt)\) offspring: each unrevealed candidate edge is the event that an independent \(\operatorname{Poi}(t)\) variable is positive; pad candidates to \(m\) per vertex and dominate the number of positives by the sum of the Poisson variables. The Borel total progeny moments are polynomials of degree \(2s-1\) in \((1-mt)^{-1}\) by Theorem 7.1 and (7.8) of \cite{JL}, giving the upper bound. This also follows from Theorem 3.4 of \cite{JL} or directly from the Borel mass formula and Stirling.
+
+For \(m<n/2\), \(\delta_m>1/2\) and \(A_m\ge1\). For \(m\ge n/2\), Theorem 3.3 of \cite{JL}, applied at \(m\) vertices and time \(t\), gives
+\[
+ \E A_m=\delta_m^{-1}\big(1+O((m\delta_m^3)^{-1})\big).
+\]
+Here \(m\delta_m^3\ge n\delta^3/2\ge H/2\), yielding the lower bound with fixed sufficiently large \(H\).
+\end{proof}
+
+\begin{lemma}\label{vertex}
+For all \(0\le m<n\), one has
+\[
+ 0\le \phi(m+1)-\phi(m)\le C_k\delta_m^{-(2k-2)}.
+\]
+Consequently for \(0\le a\le m\le n\) integral, \(\phi(m)-\phi(m-a)\le C_k a\delta_m^{-(2k-2)}\).
+\end{lemma}
+\begin{proof}
+Couple by adding one vertex and its independent incident edges to \(G(m,t)\). For its components with sizes \(c_i\), conditional on the old graph let \(J_i\) be the indicator of an edge from the new vertex into component \(i\). These indicators are independent with means \(1-e^{-tc_i}\le t c_i\). The change in the power sum is
+\[
+ (1+\sum_i c_iJ_i)^k-\sum_i c_i^kJ_i.
+\]
+It is nonnegative. Its multinomial expansion cancels every term with a single component raised to the \(k\)-th power. Apart from the constant one, the terms are fixed positive multiples of sums over \(r\) distinct ordered components with product \(c_{i_1}^{e_1}J_{i_1}\cdots c_{i_r}^{e_r}J_{i_r}\), where \(e_j\ge1\), \(\sum e_j\le k\), and either \(r\ge2\) or \(r=1,e_1\le k-1\).
+
+For any exponents \(b_j\ge1\), the expectation of the distinct-component sum of \(\prod c_{i_j}^{b_j}\) is at most \(\prod_j\E S_{b_j}(G(m,t))\). To see this, condition on the specific vertex set of the first component; the complement is an independent-edges graph of the same edge probability on fewer vertices. Complete the argument inductively on \(r\), using monotonicity of each expected power sum under adding vertices. This is the iterated version of Lemma 3.1(i) of \cite{JL}. In particular Lemma \ref{size} gives \(\E S_{e+1}(G(m,t))=m\E A_m^e\le C_e m\delta_m^{-(2e-1)}\). Thus the contribution of each term above is at most
+\[
+ C (mt)^r\delta_m^{-(2\sum e_j-r)}\le C\delta_m^{-(2k-2)}.
+\]
+For \(m=0\) the change equals one; the same bound holds. Summing over the finitely many exponent types proves the first claim; telescoping it and using monotonicity of \(\delta_m\) proves the second.
+\end{proof}
+
+\section{Component-reveal martingale}
+Expose complete components sequentially, always starting at the least-labelled undiscovered vertex. Reveal only edges encountered in the breadth-first exploration, including the boundary edges confirmed absent; no internal edge of the remaining vertex set is examined. Conditional on the exploration history, the unexposed graph on the remaining vertices has its original independent law \(G(m,t)\), with the remaining number \(m\) measurable from that history. More precisely, the conditional law assertion follows by induction: on each specified exploration history, all examined edge values are fixed, and the event describing the history puts no condition on the as-yet unexamined edges. Unrevealed edges inside already discovered components may be ignored since component size is determined.
+
+Pad the exploration by zero steps until \(n\) steps have elapsed. Let \(m_j\) be the number remaining after step \(j\), \(a_j=m_{j-1}-m_j\), and let \(\mathcal F_j\) be its revealed history. Then
+\[
+ M_j=\sum_{i\le j}a_i^k+\phi(m_j)-\phi(n)
+\]
+is the conditional-expectation martingale for \(S_k-\E S_k\). It starts at zero and finishes with the desired centered power sum. Its step difference is
+\[
+ D_j=a_j^k+\phi(m_j)-\phi(m_{j-1}).
+\]
+When \(m=m_{j-1}>0\), the conditional distribution of \(a=a_j\) is \(A_m\), and Lemma \ref{vertex} gives \(|D_j|\le a^k+C_ka\delta_m^{-(2k-2)}\). For integers \(r\ge2\), the inequality \((u+v)^r\le 2^{r-1}(u^r+v^r)\) and Lemma \ref{size} show
+\[
+ b_{r,j}:=\E[|D_j|^r\mid\mathcal F_{j-1}]\le C_{k,r}\delta_m^{-(2kr-1)}. \tag{2}
+\]
+Indeed the first term uses \(s=kr\), and the second exponent is \((2k-2)r+2r-1=2kr-1\). For \(m=0\) the increment is zero.
+
+\section{A potential and its predictable compensator}
+For each \(2\le r\le q\) put \(h_r=2kr-2\) and define the deterministic increasing function
+\[
+ V_r(m)=\int_0^m(1-ut)^{-h_r}\,du.
+\]
+When \(nt\ge1/2\) we have
+\[
+ V_r(n)\le \frac{\delta^{-(h_r-1)}}{t(h_r-1)}
+ \le C_{k,r} n\delta^{-(2kr-3)}. \tag{3}
+\]
+We next show that each conditional moment in (2) is controlled by the corresponding potential decrement. By the upper second moment and lower first moment in Lemma \ref{size},
+\[
+ \E[A_m\mathbf 1_{\{A_m>\delta_m/t\}}]
+ \le (t/\delta_m)\E A_m^2
+ \le C t\delta_m^{-4}
+ \le \tfrac14\delta_m^{-1}
+\]
+when \(H\) is sufficiently large: \(t\delta_m^{-3}\le1/(n\delta^3)\le1/H\). Hence \(\E[A_m\mathbf 1_{\{A_m\le\delta_m/t\}}]\ge \tfrac14\delta_m^{-1}\). If \(0\le a\le\delta_m/t\), the denominator along the interval \([m-a,m]\) is at most \(\delta_m+at\le2\delta_m\). Thus
+\[
+ V_r(m)-V_r(m-a)\ge a(2\delta_m)^{-h_r}.
+\]
+After taking conditional expectation this proves
+\[
+ \E[V_r(m_{j-1})-V_r(m_j)\mid\mathcal F_{j-1}]
+ \ge 2^{-h_r-2}\delta_m^{-(2kr-1)}\quad(m>0).
+\]
+Combining with (2), and treating \(m=0\) by zero, yields
+\[
+ b_{r,j}\le C_{k,r}c_{r,j},\qquad
+ c_{r,j}:=\E[V_r(m_{j-1})-V_r(m_j)\mid\mathcal F_{j-1}]. \tag{4}
+\]
+Each \(c_{r,j}\ge0\) and is \(\mathcal F_{j-1}\)-measurable.
+
+\begin{lemma}\label{comp}
+For every integer \(s\ge1\), \(\E(\sum_{j=1}^n c_{r,j})^s\le s! V_r(n)^s\).
+\end{lemma}
+\begin{proof}
+For each \(i\), telescoping the actual potential decrements and using iterated conditional expectation gives
+\[
+ \E[\sum_{j=i}^n c_{r,j}\mid\mathcal F_{i-1}]=V_r(m_{i-1})\le V_r(n),
+\]
+since \(m_n=0\). Expand the \(s\)-th power of the sum as a sum over all \(s\)-tuples of indices. By symmetry and nonnegativity, this is at most \(s!\) times the sum over \(j_1\le\cdots\le j_s\). For fixed first \(s-1\) indices, their product is \(\mathcal F_{j_{s-1}-1}\)-measurable. Conditional expectation of the remaining sum over \(j_s\ge j_{s-1}\) gives the factor at most \(V_r(n)\). Iterate this reduction \(s\) times. Repeated indices are allowed and present no difficulty.
+\end{proof}
+By Lemma \ref{comp}, monotonicity of \(L^p\) norms, and (4), for every real \(p\ge1\),
+\[
+ \left\|\sum_{j=1}^n b_{r,j}\right\|_p
+ \le C_{k,r,p} V_r(n). \tag{5}
+\]
+
+\section{Gaussian-order centered moments}
+Let \(U=\|M_n\|_q\) and \(M^*=\max_{0\le j\le n}|M_j|\). Since \(q\ge2\), Doob's \(L^q\) inequality gives \(\|M^*\|_q\le qU/(q-1)\). Expanding \((M_{j-1}+D_j)^q\) (with \(q\) even), conditioning, canceling the \(r=1\) term by the martingale difference property, telescoping, and taking absolute upper bounds for the remaining signed terms gives
+\[
+ U^q\le\sum_{r=2}^q {q\choose r}\E\left[(M^*)^{q-r}\sum_j b_{r,j}\right].
+\]
+H\"older's inequality with exponents \(q/(q-r)\) and \(q/r\), followed by (5) and Doob, bounds this by
+\[
+ U^q\le C_{k,q}\sum_{r=2}^q U^{q-r} V_r(n). \tag{6}
+\]
+For \(r=q\) simply use the \(L^1\) bound and interpret the zeroth power as one. Define \(B=(n\delta^{-(4k-3)})^{1/2}\). By (3),
+\[
+ V_r(n)\le C_{k,r} B^r (n\delta^3)^{1-r/2}\le C_{k,r} B^r.
+\]
+The last step holds for \(r\ge2\) and \(H\ge1\). Divide (6) by \(B^q\). If \(U/B\le1\) there is nothing further to show; otherwise the sum is bounded by a constant times \((U/B)^{q-2}\). Hence \(U\le C_{k,q} B\), proving (1) for \(nt\ge1/2\) because \(n\le 2n^2t\).
+
+For \(nt\le1/2\), expose independent edges instead. Set \(p=1-e^{-t}\), \(N=\binom n2\), \(F=S_k\), \(\mathcal G_j\) the first \(j\) edge indicators, and \(\widetilde M_j=\E[F\mid\mathcal G_j]-\E F\). With \(\Delta_j\) the change upon forcing the \(j\)-th edge present versus absent and \(g_j=\E[\Delta_j\mid\mathcal G_{j-1}]\), its difference is \((X_j-p)g_j\). Under \(nt\le1/2\), Lemma \ref{size} applied to component explorations in the graph with that edge omitted gives \(\E|\Delta_j|^q=O(1)\) uniformly: the change is at most the \(k\)-th power of the sum of the two endpoint component sizes. Thus \(\|g_j\|_q=O(1)\) by Jensen, and for \(2\le r\le q\), the \(L^{q/r}\) norm of the conditional \(r\)-th absolute moment of the difference is \(O(p)\), since \(\E|X_j-p|^r\le2p\). Expand the \(q\)-th powers of the martingale, as above, and use \(\|\widetilde M_j\|_q\le \|\widetilde M_N\|_q=:U\). This yields \(U^q\le C Np\sum_{r=2}^q U^{q-r}\). The same argument for \(U\ge1\), and direct estimation otherwise, yields \(U^q\le C((Np)^{q/2}+Np)\le C(n^2t)^{q/2}\) under \(n^2t\ge1\). This proves (1) in all regimes.
+
+\section{Sharp variance scale and moment convergence}
+Theorem 6.1 of \cite{JL} gives, with \(\lambda=nt\), \(\delta=1-\lambda\), and \(x=\delta^{-1}\),
+\[
+ \Var S_k=nP_{k,k}(x)+O(\lambda\delta^{-4k}),
+ \qquad
+ P_{k,k}(x)=p_{2k}(x)-p_{k+1}(x)^2/x.
+\]
+We explain why \(P_{k,k}(x)\asymp\lambda\delta^{-(4k-3)}\) uniformly in \(0<\lambda<1\). By (7.11) of \cite{JL}, \(P_{k,k}(x)=\delta^{-1}\Var((B_\lambda^*)^{k-1})\), where \(B_\lambda^*\) is size-biased Borel. For \(0<\lambda\le1/2\), its probabilities at \(1,2\) are \(\delta e^{-\lambda}\) and \(2\delta\lambda e^{-2\lambda}\). Using \(\Var Y=\frac12\E(Y-Y')^2\) for iid copies shows \(P_{k,k}(x)\ge c_k\lambda\). The polynomial is zero at \(\lambda=0\) (equation (7.11)) and has bounded derivative in \(\lambda\in[0,1/2]\), giving the matching upper bound. In this range \(\delta^{-(4k-3)}\asymp_k1\).
+
+For \(1/2\le\lambda<1\), use the leading term of \(p_j(x)\), namely \((2j-5)!!x^{2j-3}\) from (7.8) of \cite{JL}. The leading coefficient of \(P_{k,k}\) is
+\[
+ (4k-5)!!-((2k-3)!!)^2>0.
+\]
+For example, the ratio \((4k-5)!!/(2k-3)!!\) is the product of the \(k-1\) odd integers \(2k-1,2k+1,\ldots,4k-5\), each exceeding the corresponding factor of \((2k-3)!!\); \(k=2\) is included. Thus \(P_{k,k}(x)/x^{4k-3}\) tends to a positive constant as \(x\to\infty\), and it is positive continuous for \(x\ge2\) by the nondegenerate size-biased Borel law. This gives the matching two-sided bound there. The source covariance error is at most a constant times \((n\delta^3)^{-1}\) relative to \(nP_{k,k}\). Consequently under \(n\delta^3\to\infty\), \(\Var S_k\asymp n^2t\delta^{-(4k-3)}\).
+
+By (1), every fixed even absolute moment of the variance-standardized \(S_k\) is uniformly bounded along the whole source Gaussian regime \(n^2t\to\infty\), \(n\delta^3\to\infty\). All fixed mixed monomials of any finite vector of these standardized variables are therefore uniformly integrable (use H\"older on a sufficiently higher even moment of each factor). Applying the published joint Gaussian theorem (Theorem 5.10 of \cite{JL}) and the covariance-polynomial identity \cite{companion}, any subsequence on which the finite standardized Gaussian covariance matrices converge has convergence of every mixed moment to the corresponding Gaussian mixed moment. This also implies that the difference between each mixed moment and the corresponding Wick polynomial in its finite-\(n\) covariance matrix tends to zero, since correlation matrices are compact and the normalized source covariance errors tend to zero. The companion identity can alternatively be deduced directly from (1) at fixed \(nt\in(0,1/2)\) as in \cite{companion}; no circular dependence is involved.
+
+\section*{Limitations and literature}
+We prove moment control throughout the strict subcritical Gaussian regime, not in the critical window \(n\delta^3=O(1)\). The source component moment and covariance asymptotics, the Borel polynomial identities, and the joint distributional CLT are all credited to Janson--\L uczak. The new contribution is the moment bound with the sharp variance-order scaling, via the potential of the remaining component-exploration process. Targeted primary literature searches on December 23, 2026 for susceptibility, barely subcritical random graphs, centered higher moments, and the uniform-integrability conjecture found the source paper and related limit theorems but no matching all-moment estimate. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{JL} S. Janson and M. J. \L uczak, Susceptibility in subcritical random graphs,
+\emph{Journal of Mathematical Physics} \textbf{49} (2008), 125207,
+\href{https://doi.org/10.1063/1.2982848}{doi:10.1063/1.2982848};
+\href{https://arxiv.org/abs/0806.0252}{arXiv:0806.0252}. Published Section V, Theorems 3.3, 3.4, 5.10, 6.1, 7.1 and equations (7.8), (7.11).
+\bibitem{companion} B. Stone, Covariance polynomials for subcritical random graph susceptibility: a proof of Janson--\L uczak's Conjecture 5.11, companion manuscript, December 2026.
+\end{thebibliography}
+\end{document}

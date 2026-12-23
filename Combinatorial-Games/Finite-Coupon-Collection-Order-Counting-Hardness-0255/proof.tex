@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\per}{\operatorname{per}}
+\title{Counting hardness of finite coupon collection with one extra die}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Brody, Diwan, Hellerstein and Lidbetter asked for the computational hardness of finite coupon collection, in which independently distributed dice are rolled in a fixed order until all colors appear or all dice have been rolled. We prove that exact optimization of the expected stopping time is \(\#P\)-hard under polynomial-time Turing reductions, even when the number of dice exceeds the number of colors by one. Crucially, producing an optimal ordering without reporting its expected cost is already \(\#P\)-hard. The reduction uses one specially constructed pair of dice to compare ratios of permanents; it is exact and robust to arbitrary tie breaking.
+\end{abstract}
+\section{Scope and status}
+This addresses the computational-hardness question for the Finite Coupon Collection problem in Brody--Diwan--Hellerstein--Lidbetter, arXiv:2609.36508v1, Sections 4 and 6. It is not a hardness result for the stop-at-two-colors \(d\)-ary Unanimous Vote problem. The reduction uses varying \(d\), and does not settle fixed-color complexity or approximation hardness. The authors' approximation algorithm is unaffected. Their Section 6 already notes the permanent hardness of evaluating the all-distinct event in a tangential Duplicate Detection question. We credit that observation; the new point is the order-only comparison reduction and the exact finite coupon collection optimum classification, even with one extra die. A targeted December 23 literature search for the exact paper, problem name and permanent reduction found the source's open question and no matching proof; novelty priority remains provisional. The complete proof and exact computational supplement passed an independent internal mathematical audit and exact replay; this is not external peer review.
+\section{Model and a one-extra-die identity}
+An instance consists of \(N\) independent dice, each with a rational distribution on a common \(d\)-element color set. A nonadaptive permutation \(\pi\) specifies the order, and the cost is the expected number of rolls made before all \(d\) colors have appeared or \(N\) rolls have been made. Zero probabilities are allowed by the input convention. The order-hardness result even persists under strictly positive probabilities, as shown below.
+
+For \(N=d+1\), all colors cannot appear before \(d\) rolls. Hence
+\[
+ C(\pi)=N-\Pr(\text{the first }d\text{ outcomes are pairwise distinct}).
+\]
+For any omitted (last) die \(r\), the success probability is the permanent of the \(d\times d\) distribution matrix of the other dice. An optimizer therefore only needs to identify one omitted row with maximum permanent.
+\begin{theorem}
+Exact optimum value, and separately the computational task of outputting any optimal ordering, are both \(\#P\)-hard under polynomial-time Turing reductions, already for \(N=d+1\). On that restricted class both tasks are computable in deterministic polynomial time with a \(\#P\) oracle.
+\end{theorem}
+\begin{proof}
+For the value claim, start with a square \(n\times n\) zero-one matrix \(A\) whose permanent is to be computed. If there is a zero row, the answer is zero immediately. Otherwise let \(r_i\) be row sums and \(P_{ij}=A_{ij}/r_i\). Use \(n\) dice with distributions \(P_i\) on \(n\) colors and append two deterministic dice on a new color \(s\). There are \(d=n+1\) colors and \(N=n+2\) dice. If the first \(d\) include both special dice, their outputs cannot be distinct; otherwise their distinctness probability is \(\per(P)\). Therefore the optimum is \(n+2-\per(A)/\prod_i r_i\). Its exact rational value determines \(\per(A)\).
+
+To prove the stronger output-only claim, suppose an oracle returns any optimal ordering of such instances, without disclosing a cost. We compute \(\per(A)\) recursively. Size zero has permanent one, and size one is immediate. For \(n\geq 2\), use polynomial-time bipartite perfect matching to decide whether \(\per(A)=0\). Otherwise choose a perfect matching \(\sigma\), set \(j=\sigma(1)\), and define
+\[
+ R=\per(A), \qquad S=\per(A_{\widehat1,\widehat j}).
+\]
+Here \(1\leq S\leq R\leq n!\). We will recover the positive rational \(S/R\) by order-only oracle calls. The minor \(A_{\widehat1,\widehat j}\) has a perfect matching by construction.
+
+Normalize rows of \(A\) as above. Enlarge the color alphabet by two fresh colors \(s,t\), so \(d=n+2\). Form the following \(n+1\) core dice:
+\begin{itemize}
+\item The first original die has probabilities \(P_{1k}/2\) on old colors \(k\) and probability \(1/2\) on \(s\).
+\item Each other original die has its old probabilities \(P_{ik}\) and none on \(s,t\).
+\item A deterministic core die always outputs \(t\).
+\end{itemize}
+For a further die that deterministically outputs color \(c\), let \(M_c\) be the permanent of the enlarged matrix of these cores plus that die. Directly expanding along the latter row gives
+\[
+ M_s=\frac{\per(P)}{2},\qquad
+ M_j=\frac{\per(P_{\widehat1,\widehat j})}{2},\qquad M_t=0.
+\]
+In the middle formula the first core must supply \(s\); in the last formula two dice would both output \(t\). Because \(A_{1j}=1\),
+\[
+ \frac{P_{1j}M_j}{M_s}=\frac{S}{R}.
+\]
+Moreover \(M_s\geq L=1/(2\prod_{i=1}^n r_i)>0\), the contribution of the known matching alone.
+Choose \(\epsilon=L/100\). For a query rational \(x\in[0,1]\), add two candidate dice with probabilities
+\[
+\begin{array}{c|ccc}
+ &s&j&t\\ \hline
+ C_0 &1-\epsilon&0&\epsilon\\
+ C_1 &1-\epsilon-\epsilon x&\epsilon P_{1j}&\epsilon(1+x-P_{1j}).
+\end{array}
+\]
+All unlisted probabilities are zero. These rows are nonnegative and sum to one. The total number of dice is \(N=n+3=d+1\).
+
+If both candidates occur among the first \(d\) dice, the success probability is at most \(3\epsilon\): distinctness implies at least one candidate does not output \(s\), an event with probability at most \(\epsilon+\epsilon(1+x)\leq3\epsilon\) by a union bound. If all cores and \(C_0\) instead occur among the first \(d\), the success probability is \((1-\epsilon)M_s\geq (1-\epsilon)L>3\epsilon\). Thus every optimal ordering places exactly one candidate last, never a core, regardless of ties.
+    
+By linearity of the permanent in the remaining row, the success difference from including \(C_1\) rather than \(C_0\) is exactly
+\[
+ \epsilon(P_{1j}M_j-xM_s)=\epsilon M_s(S/R-x).
+\]
+The last die identity hence supplies a comparison of \(x\) with \(S/R\): if it omits \(C_0\), then \(x\leq S/R\); if it omits \(C_1\), then \(x\geq S/R\). Equality may return either and the weak comparison is sufficient.
+
+Perform bisection in the closed interval \([0,1]\), preserving a closed containing interval at each call. Let \(B=n!\). After \(O(\log B)\) calls the interval has width strictly less than \(1/(2B^2)\), so it contains at most one reduced rational with denominator at most \(B\) (distinct such rationals differ by at least \(1/B^2\)). This rational is recoverable in polynomial bit time: the midpoint approximates it with error less than \(1/(4B^2)\), so by the elementary continued-fraction convergent criterion \(|y-a/b|<1/(2b^2)\), it is among the convergents of the midpoint. Test those convergents with denominator at most \(B\) against the closed interval. The endpoint cases 0 and 1 can also be checked directly. This yields \(S/R\) exactly.
+
+Recursively compute \(S\) from the smaller zero-one minor and divide by the recovered ratio to obtain \(R\). The recursion has depth at most \(n\). Each rational parameter, row sum, matching product, bisection midpoint, probability and arithmetic result has polynomial bit length, because \(\log(n!)=O(n\log n)\) and \(\prod_i r_i\leq n^n\). The number of oracle calls is \(O(n^2\log n)\); all remaining computation is polynomial time. The proof does not use any assumption about unique optimal orders or the oracle returning costs. Valiant's theorem on zero-one permanents implies the claimed counting hardness.
+
+Finally, for any \(N=d+1\) instance with rational entries, compute the \(N\) candidate permanents by a \(\#P\) oracle after clearing denominators separately in each row. Row common denominators and the resulting nonnegative integer entries have polynomial bit lengths. A weighted nonnegative integer permanent is a \(\#P\) function: guess a permutation with exactly one accepting encoding per permutation, and for each selected matrix entry \(w\), guess an integer in \([0,w-1]\) using a fixed length large enough, rejecting out-of-range strings. A permutation then contributes exactly the product of its selected weights. Compare the resulting exact rational values, and return the optimum value or an optimal omission and any ordering of all other dice. This gives the stated upper bound under the same oracle model.
+\end{proof}
+\begin{theorem}
+The order-only counting hardness persists if every die has strictly positive probability on every color.
+\end{theorem}
+\begin{proof}
+Modify each constructed query by independently replacing the outcome of each die with a fresh uniform color with probability \(\eta>0\). Thus each entry \(p\) becomes \((1-\eta)p+\eta/d\), strictly positive. For every choice of omitted die couple the original and modified first \(d\) outcomes by the replacement coins. The probability of any difference is at most \(d\eta\), so each success probability changes by at most \(d\eta\). Every pairwise difference changes by at most \(2d\eta\).
+
+Use the same unperturbed parameters \(L,\epsilon\) and a dyadic bisection query \(x=X/D\) with positive integer denominator \(D\). If \(x\neq S/R\), then the nonzero difference between candidate scores has magnitude at least
+\[
+ \epsilon M_s/(DR)\geq \epsilon L/(D n!).
+\]
+Set \(\eta=\epsilon L/(100 d D n!)\). This positive rational has polynomial bit length. It makes the perturbation too small to reverse any strict comparison between the candidates. It also preserves the strict separation between the core omissions and the candidate optimum, since the unperturbed gap is at least \((1-\epsilon)L-3\epsilon\), while \(2d\eta\leq\epsilon L/50\). At equality \(x=S/R\), the two candidate scores may separate, but both resulting weak comparison answers remain correct. The same bisection and reconstruction procedure therefore computes the zero-one permanent with an optimizer for strictly positive instances. The upper bound remains valid.
+\end{proof}
+\section{Consequences and limits}
+The distinction between evaluating a specified order and finding an optimum order is essential. A permanent already occurs in the first task, but the comparison gadget makes the second task itself counting-hard, even with only one nontrivial possible stopping time. In particular, an ordinary deterministic polynomial-time exact optimization algorithm, even one that never reports its expected stopping time, would imply polynomial-time computation of every \(\#P\) function and hence \(P=NP\). This is a polynomial-time Turing reduction to a search task, not an asserted many-one NP-completeness result. No claim is made about optimization with constant \(d\), randomized approximation, or the separate unlimited-rolls adaptivity conjecture.
+\begin{thebibliography}{9}
+\bibitem{BDHL} E. J. R. Brody, H. Diwan, L. Hellerstein and T. Lidbetter, On Extensions of the Unanimous Vote Problem, arXiv:2609.36508v1 (2026), Sections 4 and 6. \url{https://arxiv.org/abs/2609.36508v1}.
+\bibitem{V} L. G. Valiant, The complexity of computing the permanent, Theoretical Computer Science 8 (1979), 189--201. \url{https://doi.org/10.1016/0304-3975(79)90044-6}.
+\end{thebibliography}
+\end{document}

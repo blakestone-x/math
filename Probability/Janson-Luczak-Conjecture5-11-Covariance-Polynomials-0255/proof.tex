@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Covariance polynomials for subcritical random graph susceptibility: a proof of Janson--\L uczak's Conjecture 5.11}
+\author{Blake Stone\\AI-assisted mathematical research}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the subcritical Erd\H{o}s--R\'enyi graph, Janson and \L uczak (2008) obtained a joint central limit theorem for the sums of powers of component sizes and separately computed their asymptotic covariance polynomials. They conjectured equality of the two sets of polynomials. We prove their Conjecture 5.11 using an edge-reveal martingale. In fact, every fixed centered absolute even moment of each component power sum is of Gaussian order when the mean degree is bounded away from one and the expected number of edges tends to infinity. Equality of the covariance polynomials over an interval follows from uniform integrability, and therefore holds identically.
+\end{abstract}
+
+\noindent\textbf{Verification status.} Candidate analytical proof, awaiting fresh independent cold review. No claim of external peer review or formal verification. The source central limit and covariance theorems are credited explicitly.
+
+\section{Problem and result}
+For a graph \(G\) with connected components \(\mathcal C(G)\), write
+\[
+ S_k(G)=\sum_{C\in\mathcal C(G)}|C|^k,\qquad k\ge2.
+\]
+In Janson and \L uczak's edge-time convention, \(G(n,t)\) has independent edge probability \(1-e^{-t}\). Their Theorems 3.4, 5.10 and 6.1 of \cite{JL} give, respectively, the mean polynomials \(p_k\), the joint Gaussian covariance polynomials \(\widehat P_{k,l}\), and the directly computed covariance polynomials
+\[
+ P_{k,l}(x)=p_{k+l}(x)-x^{-1}p_{k+1}(x)p_{l+1}(x).
+\]
+Conjecture 5.11 asks whether \(\widehat P_{k,l}=P_{k,l}\) as polynomials for all \(k,l\ge2\). The authors explicitly note that a uniform bound on the fourth centered moment of order \(O(n^2)\) in the regime \(nt\le1/2\) suffices.
+
+\begin{theorem}\label{complete}
+Janson--\L uczak Conjecture 5.11 holds: for every pair of integers \(k,l\ge2\),
+\[
+ \boxed{\widehat P_{k,l}(x)=p_{k+l}(x)-x^{-1}p_{k+1}(x)p_{l+1}(x).}
+\]
+\end{theorem}
+
+We first prove a stronger moment estimate, including independent nonidentically distributed edge indicators.
+
+\begin{theorem}\label{mom}
+Fix \(0<c<1\) and integers \(k\ge2\), \(m\ge1\). Let \(G\) be a random simple graph on \(n\) labelled vertices with mutually independent edge indicators of probabilities \(p_e\le c/n\). Set \(\Lambda=\sum_e p_e\). Then for a constant depending only on \(c,k,m\),
+\[
+ \E|S_k(G)-\E S_k(G)|^{2m}\le C_{c,k,m}(\Lambda^m+\Lambda).
+\]
+In particular, uniformly for \(nt\le c\) in the source convention, the centered \(2m\)-th moment is \(O_{c,k,m}(n^m)\).
+\end{theorem}
+
+\section{Uniform component moments}
+\begin{lemma}\label{components}
+Fix \(c<1\). For every real \(r>0\) the \(r\)-th moment of the size of the component of any specified vertex is bounded uniformly in \(n\) and in the independent graph with edge probabilities at most \(c/n\). This also holds with any set of specified edges omitted.
+\end{lemma}
+\begin{proof}
+Explore the component breadth-first starting with one active vertex, revealing edges from each explored vertex to the as-yet undiscovered vertices and adding newly discovered vertices to the active queue. At each step the number discovered is conditionally dominated by \(\mathrm{Bin}(n,c/n)\), since the candidate edges are distinct unrevealed indicators with probabilities at most \(c/n\). By padding unused Bernoulli trials and coupling each candidate trial to an independent Bernoulli of parameter \(c/n\), the exploration is dominated up to extinction by a queue with independent increments \(Y_i-1\), where the \(Y_i\) have law \(\mathrm{Bin}(n,c/n)\) and the initial queue length is one. If the component has at least \(s\) vertices, \(s\ge2\), it has not finished after \(s-1\) explorations, so \(\sum_{i=1}^{s-1}Y_i\ge s-1\). Choose \(\theta>0\) sufficiently small that \(\alpha=\theta-c(e^\theta-1)>0\). Then
+\[
+ \Pr(|C(v)|\ge s)\le e^{-\theta(s-1)}(\E e^{\theta Y_1})^{s-1}
+ \le e^{-\alpha(s-1)}.
+\]
+The last inequality uses \((1+\frac cn(e^\theta-1))^n\le\exp(c(e^\theta-1))\). This exponential tail implies every fixed positive moment bound, and the proof also applies when some edges are omitted.
+\end{proof}
+
+\section{Edge-exposure martingale}
+Enumerate the \(N=\binom n2\) possible edges. Let \(X_j\) denote the indicator of the \(j\)-th edge \(e_j\) and \(p_j=\E X_j\). Write \(\mathcal F_j=\sigma(X_1,\ldots,X_j)\). Set \(F=S_k(G)\), \(q=2m\), \(M_j=\E[F\mid\mathcal F_j]-\E F\) and \(D_j=M_j-M_{j-1}\).
+For each \(j\), let \(\Delta_j\) be the difference in \(F\) between forcing \(e_j\) present and absent, with all other edges held fixed. It is a function only of the other independent edge indicators. Independence shows
+\[
+ D_j=(X_j-p_j)g_j,\qquad
+ g_j=\E[\Delta_j\mid\mathcal F_{j-1}].
+\]
+Indeed the two conditional means obtained by forcing \(X_j=1\) and \(X_j=0\) differ by \(g_j\), and their \(p_j\)-weighted average is the preceding conditional mean.
+
+For the endpoints \(u,v\) of \(e_j\), denote their component sizes in the graph with \(e_j\) absent by \(a,b\). If the endpoints already lie in the same component, \(\Delta_j=0\); otherwise \(\Delta_j=(a+b)^k-a^k-b^k\). In either case \(0\le\Delta_j\le(a+b)^k\). By Lemma \ref{components} and \((a+b)^{kq}\le2^{kq-1}(a^{kq}+b^{kq})\),
+\[
+ \sup_j\E|\Delta_j|^q\le K^q_{c,k,q},\qquad
+ \sup_j\|g_j\|_q\le K_{c,k,q}.
+\]
+The second inequality is conditional Jensen. Neither independence of endpoint components nor bounded worst-case component size is required.
+
+For each integer \(2\le r\le q\),
+\[
+ \big|\E[D_j^r\mid\mathcal F_{j-1}]\big|
+ \le \E[|D_j|^r\mid\mathcal F_{j-1}]
+ \le 2p_j|g_j|^r.
+\]
+Here \(\E|X_j-p_j|^r=p_j(1-p_j)^r+(1-p_j)p_j^r\le2p_j\) and \(X_j\) is independent of the past. Taking the \(L^{q/r}\) norm proves
+\[
+ \|\E[D_j^r\mid\mathcal F_{j-1}]\|_{q/r}\le2p_j K_{c,k,q}^r.
+ \tag{1}
+\]
+
+Put \(U=\|M_N\|_q\); \(M_N=F-\E F\). All \(\|M_j\|_q\le U\) by the martingale property and conditional Jensen. Expand the even power of \(M_j=M_{j-1}+D_j\), condition on \(\mathcal F_{j-1}\), and use that the \(r=1\) term vanishes. For \(2\le r<q\), H\"older with conjugate exponents \(q/(q-r)\) and \(q/r\), followed by (1), gives
+\[
+ |\E[M_{j-1}^{q-r}D_j^r]|
+ \le U^{q-r}\,2p_j K_{c,k,q}^r.
+\]
+For \(r=q\) the same bound follows directly from (1), with the zeroth power interpreted as one. Summing over \(j\), telescoping the even powers, and recalling \(M_0=0\), yields
+\[
+ U^q=\E M_N^q\le C_{c,k,q}\Lambda \sum_{r=2}^{q} U^{q-r}.
+ \tag{2}
+\]
+If \(U\ge1\) the sum is at most \((q-1)U^{q-2}\), implying \(U^2\le C'\Lambda\) and \(U^q\le(C'\Lambda)^m\). If \(0\le U<1\), the sum is at most \(q-1\), hence \(U^q\le C'\Lambda\). This proves Theorem \ref{mom}, including the edgeless case \(\Lambda=0\). In the homogeneous graph \(p=1-e^{-t}\le t\le c/n\) gives \(\Lambda\le cn/2\) and the asserted \(O(n^m)\) bound.
+
+\section{Polynomial identification}
+Fix an arbitrary constant \(0<\lambda<1/2\) and let \(t_n=\lambda/n\), \(x=(1-\lambda)^{-1}\). The source Theorem 3.4 gives \(\E S_k(G(n,t_n))=np_k(x)+O_{k,\lambda}(1)\). Let
+\[
+ Z_{k,n}=n^{-1/2}(S_k(G(n,t_n))-\E S_k(G(n,t_n))).
+\]
+The joint central limit theorem in the published Theorem 5.10 of \cite{JL} asserts that any fixed vector of the \(Z_{k,n}\) converges in distribution to the centered Gaussian vector with covariance matrix entries \(\widehat P_{k,l}(x)\); the \(O(1)\) difference from the source's deterministic mean is immaterial at the \(n^{1/2}\) scale. We use its fixed-\(\lambda\) specialization only.
+
+Theorem \ref{mom}, \(m=2\), bounds each \(\E|Z_{k,n}|^4\) uniformly. Consequently \(\E|Z_{k,n}Z_{l,n}|^2\) is uniformly bounded by Cauchy--Schwarz, so the products form a uniformly integrable family. Their convergence in distribution by the continuous mapping theorem now yields
+\[
+ \lim_{n\to\infty}\E[Z_{k,n}Z_{l,n}]=\widehat P_{k,l}(x).
+\]
+On the other hand the source Theorem 6.1, at the same fixed \(\lambda\), gives
+\[
+ \E[Z_{k,n}Z_{l,n}]
+ =n^{-1}\Cov(S_k(G(n,t_n)),S_l(G(n,t_n)))
+ =P_{k,l}(x)+O_{k,l,\lambda}(n^{-1}).
+\]
+Thus \(\widehat P_{k,l}(x)=P_{k,l}(x)\) for every \(x\in(1,2)\). Both expressions are polynomials in \(x\) by the source theorems. Equality on this interval implies the claimed polynomial identity, proving Theorem \ref{complete} for all \(k,l\). In particular this is not a restriction of the identity to fixed subcritical parameters; a polynomial identity is global.
+
+\section*{Scope and prior art}
+The manuscript identifies the Gaussian covariance polynomials already conjectured in \cite{JL}; it does not claim the source's central limit theorem or covariance formulas as new. The extra moment bound is for edge probabilities uniformly bounded by \(c/n\) with fixed \(c<1\), including nonidentically distributed edges. It does not itself establish standardized moment convergence uniformly up to the critical window where \(c\) may approach one. The full named polynomial-identity conjecture follows using only the fixed-parameter interval specified by its authors. A targeted primary literature search on December 23, 2026 for Conjecture 5.11, susceptibility covariance polynomials, and the associated fourth-moment question located the original conjecture and related random-graph limit work but no explicit later resolution. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{JL}
+S. Janson and M. J. \L uczak, Susceptibility in subcritical random graphs,
+\emph{Journal of Mathematical Physics} \textbf{49} (2008), 125207,
+\href{https://doi.org/10.1063/1.2982848}{doi:10.1063/1.2982848};
+\href{https://arxiv.org/abs/0806.0252}{arXiv:0806.0252}.
+See published Conjecture 5.11 (page 125207-14), Theorems 3.4, 5.10, 6.1 and equation (6.1). The published version corrects typographical omissions in the statement of Theorem 5.10 in arXiv v1; its covariance convention is the one used here.
+\end{thebibliography}
+\end{document}

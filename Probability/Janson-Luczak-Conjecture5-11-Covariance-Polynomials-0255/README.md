@@ -1,0 +1,3 @@
+# Janson–Łuczak Conjecture 5.11 (2008): full answer
+
+**Complete analytical proof; independent internal cold audit PASS.** The covariance polynomials obtained via the subcritical susceptibility central limit theorem and by exact asymptotic covariance calculations are identical for every pair of component power sums. A new edge-reveal martingale estimate yields uniform integrability and all centered even moment bounds for nonhomogeneous independent graphs bounded away from criticality. The source CLT and covariance formula are credited. [Proof PDF](proof.pdf) · [LaTeX](proof.tex) · [audit](audit.md). [Original source](https://doi.org/10.1063/1.2982848). Priority provisional; not external peer review or Lean.
