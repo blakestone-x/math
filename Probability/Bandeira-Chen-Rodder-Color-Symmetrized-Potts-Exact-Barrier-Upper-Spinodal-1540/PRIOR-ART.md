@@ -1,0 +1,5 @@
+# Prior art
+
+Primary Bandeira–Chen–Rödder arXiv:2612.35953v1, §4 Theorem 4.4 and §5.3.1: color-orbit-symmetrized gap lower bound order 1/n for fixed β>q; intermediate regime noted as metastable but no exponent or upper endpoint theorem. Earlier ordinary (not globally symmetrized) Potts dynamics critical thresholds and energy landscape: Cuff et al. J Stat Phys149 (2012)432–477, and Lee arXiv:2110.03160 / J Stat Phys187 (2022) paper2. Fixed collision entropy maximum is prior Harremoës–Topsøe 2001 Cor2.2/Theorem2.5(i), exact on closed simplex. These are credited in the proof; novelty is the full color-invariant chain quantitative rate plus missing upper spinodal.
+
+Fresh direct WRS full 12,382 versions searched six author/source/title/quotient-spinodal intersections, all zero. Six public portals (Danny, Evidence Press, Luminary, Uyar, Trough, TruReTuring) direct screens found no relevant result. Conventional targeted searches only primary and related ordinary Potts work. Priority remains provisional.

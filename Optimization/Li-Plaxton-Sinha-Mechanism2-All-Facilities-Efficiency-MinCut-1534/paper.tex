@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\title{A common-threshold rounding proof of the Li--Plaxton--Sinha conjecture and a polynomial-time implementation of their mechanism}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Li, Plaxton and Sinha (2023) conjectured that their weakly
+group-strategyproof mechanism for the obnoxious facility location game
+with dichotomous preferences on a path is efficient for an arbitrary
+number of facilities. They established efficiency for at most three
+facilities, and gave an implementation exponential in the number of
+facilities. We prove the conjecture by rounding all facility positions
+with a common threshold, which simultaneously preserves or improves
+every agent's expected welfare. We also give an exact implementation
+of the original mechanism, including its prescribed tie-break, by
+a single minimum-cut computation in a graph of size linear in the
+explicit aversion profile. Thus the mechanism is efficient and weakly
+group-strategyproof for every number of facilities, and on rational
+input runs in polynomial time.
+\end{abstract}
+
+\section{The source problem and the result}
+We use the model of Li, Plaxton and Sinha \cite{LPS}, Section~2,
+restricted to the unit path. There are $n$ agents at publicly known
+points $x_i\in[0,1]$, and $k$ heterogeneous facilities to be placed
+at points $y_j\in[0,1]$. Agent $i$ reports the set
+$A_i\subseteq\{1,\ldots,k\}$ of facilities they dislike. The
+welfare of agent $i$ for these declared preferences is
+\[
+ w_i(y)=
+ \begin{cases}
+ \min_{j\in A_i}|x_i-y_j|,&A_i\ne\varnothing,\\
+ \max(x_i,1-x_i),&A_i=\varnothing.
+ \end{cases}
+ \qquad
+ W(y)=\sum_{i=1}^n w_i(y).
+\]
+Multiple facilities may occupy the same point. Efficiency means
+maximizing $W$ over all of $[0,1]^k$. The source mechanism is
+\[
+ y^*(x,A)=\operatorname{lexmin}
+ \bigl\{y\in\{0,1\}^k: W(y)=\max_{z\in\{0,1\}^k}W(z)\bigr\}.
+ \tag{1}
+\]
+This is Mechanism~2 of \cite{LPS}, Section~4.1 (printed page~8 of
+the authors' full paper). The source Theorem~3 proves weak group
+strategyproofness (WGSP) for all $k$, while Theorem~4 establishes
+efficiency when $k\le3$ (including the dummy-facility extension
+following that theorem). Their concluding Section~6, printed
+page~32, expressly conjectures efficiency of Mechanism~2 for every
+$k$. The source implementation enumerates $2^k$ endpoint vectors.
+
+\begin{theorem}\label{thm}
+For every $n,k$ and every aversion profile and location profile,
+Mechanism~2 is efficient. Moreover, its exact lexicographic output
+can be computed with one maximum-flow/minimum-cut computation
+in a directed network of $O(n+k)$ vertices and
+$O(n+\sum_i|A_i|)$ arcs. In particular, for rational public
+locations, the original mechanism has a polynomial bit-time
+implementation for arbitrary $k$. It retains the source WGSP
+property.
+\end{theorem}
+
+\section{A simultaneous rounding inequality}
+\begin{lemma}\label{round}
+For every vector $y\in[0,1]^k$, let $U$ be uniform on $[0,1]$
+and set
+\[
+ Y_j=\mathbf 1_{\{U\le y_j\}},\qquad j=1,\ldots,k.
+\]
+Then
+\[
+ \E w_i(Y)\ge w_i(y)\qquad (1\le i\le n).
+ \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+The indifferent case is constant and gives equality. Suppose
+$A_i\ne\varnothing$ and $x=x_i\le 1/2$. Let
+$m=\min_{j\in A_i} y_j$. All disliked facilities round to $1$
+precisely when $U\le m$, which has probability $m$. Otherwise
+at least one disliked facility rounds to $0$, the weakly nearer
+endpoint to agent $i$. Thus
+\[
+ \E w_i(Y)=(1-m)x+m(1-x).
+\]
+The function $t\mapsto |x-t|$ is convex on $[0,1]$, so
+\[
+ (1-m)x+m(1-x)\ \ge\ |x-m|\ \ge\
+ \min_{j\in A_i}|x-y_j|=w_i(y).
+\]
+For $x_i\ge1/2$, reflect the interval, replacing $x_i,y_j,U$
+by $1-x_i,1-y_j,1-U$. The rounded positions reflect too,
+except on a null event. Equivalently, take
+$M=\max_{j\in A_i}y_j$: all disliked facilities round to $0$
+with probability $1-M$, and the expected welfare is
+$(1-M)x_i+M(1-x_i)\ge |x_i-M|\ge w_i(y)$.
+This includes $x_i=1/2$ and endpoint locations.
+\end{proof}
+
+Summing (2) gives $\E W(Y)\ge W(y)$. The random vector $Y$
+takes values only among the finitely many endpoint vectors,
+so some endpoint vector has welfare at least $W(y)$. This
+holds for every continuous placement $y$. Conversely, every
+endpoint placement is an allowed continuous placement. Hence
+\[
+ \max_{y\in[0,1]^k} W(y)
+   =\max_{z\in\{0,1\}^k}W(z).
+ \tag{3}
+\]
+Both maxima exist (the first by continuity and compactness).
+The exact mechanism (1) therefore achieves the left side of (3).
+The common threshold, rather than independent rounding of
+each facility, gives the exact probabilities of the intersections
+of the disliked-facility endpoint events.
+
+\section{A single minimum cut computes the prescribed output}
+The threshold argument establishes efficiency but does not yet
+compute the optimal endpoint allocation. We now express the
+endpoint welfare maximization as a maximum-weight closure problem,
+using the classical minimum-cut reduction \cite{Picard}.
+
+Agents with empty aversion sets contribute a placement-independent
+constant and can be omitted. For the others, define
+\[
+  c_i=\min(x_i,1-x_i),\qquad b_i=|1-2x_i|.
+\]
+If $x_i\le1/2$, their endpoint welfare is $c_i+b_i$ when
+every disliked facility lies at $1$, and is $c_i$ otherwise.
+If $x_i>1/2$, their welfare is $c_i+b_i$ when every disliked
+facility lies at $0$, and $c_i$ otherwise. This remains valid
+when $b_i=0$.
+
+Construct a network with source $s$, sink $t$, and one vertex
+$v_j$ for each facility. Add one auxiliary vertex $a_i$ for each
+agent with a nonempty aversion set. Write
+$B=\sum_{i:A_i\ne\varnothing} b_i$ and take $H=B+1$.
+For every auxiliary vertex add the following arcs:
+\[
+\begin{array}{c|l}
+ x_i\le1/2 & s\to a_i\text{ of capacity }b_i,\
+             a_i\to v_j\text{ of capacity }H\ (j\in A_i)\\
+ x_i>1/2 & a_i\to t\text{ of capacity }b_i,\
+             v_j\to a_i\text{ of capacity }H\ (j\in A_i).
+\end{array}
+\tag{4}
+\]
+Interpret a facility vertex on the source side of a cut as
+placement at $1$, and on the sink side as placement at $0$.
+Call an arc of capacity $H$ a large arc.
+
+For every choice of the facility sides there is a cut crossing
+no large arc, by putting each left-type auxiliary on the sink
+side and each right-type auxiliary on the source side. That cut
+has capacity $B$. Hence no minimum cut crosses a large arc.
+
+For a fixed facility vector $z$, minimize the cost by placing
+the auxiliary vertices without crossing large arcs. A left-type
+auxiliary can lie on the source side exactly when all its
+disliked facilities also lie there; then its finite-capacity arc
+contributes zero. If some disliked facility is on the sink side,
+the auxiliary is forced to the sink side, contributing $b_i$.
+If all disliked facilities are on the source side, the minimum
+possible contribution is zero. The right-type auxiliary is the
+reflected case: it can lie on the sink side exactly when all its
+disliked facilities do, and the minimum contribution is zero
+in that case, $b_i$ otherwise. There are no arcs between
+auxiliaries, so these decisions minimize independently. Thus
+\[
+ \min_{\substack{\text{cuts with facility}\\\text{vector }z}}
+       \operatorname{capacity}
+   =\sum_{i:\,\text{agent }i\text{ loses the bonus at }z} b_i.
+ \tag{5}
+\]
+Indeed the cut crossing no large arc obtained above always
+costs at most $B$, so crossing a large arc cannot give a
+smaller cost even with fixed facility sides. Together with the
+constant base welfare terms, (5) proves that the projections
+of minimum cuts onto the facility vertices are exactly the
+welfare-maximizing endpoint vectors.
+
+It remains to respect the original lexicographic tie rule.
+Compute any maximum flow, and let $S_0$ be the set of vertices
+reachable from $s$ in its residual network using arcs with
+strictly positive residual capacity. There is no residual path
+to $t$. Standard max-flow/min-cut optimality implies that
+$S_0$ is a minimum cut's source side and is contained in the
+source side of \emph{every} minimum cut: across any minimum cut,
+all forward arcs are saturated and all backwards flow is zero,
+so no positive residual arc can go from its source side to the
+other side. In particular every vertex reachable from $s$ lies
+on its source side. Hence the facility vector obtained from
+$S_0$ is coordinatewise no greater than any optimal facility
+vector. It is therefore their lexicographically least member
+under $0<1$ and agrees exactly with (1), including all ties.
+
+The network in (4) has the stated size and can be constructed
+directly from the explicit profile. For rational $x_i$, all
+capacities are nonnegative rationals with polynomial total bit
+length. For example, multiplying by a common denominator
+(the product of the input denominators suffices) gives integer
+capacities of polynomial bit length. A polynomial-time
+maximum-flow algorithm and a residual graph traversal complete
+the implementation; the running time is polynomial in the
+input bit length, not in the capacity magnitudes. With exact
+real arithmetic, strongly polynomial flow algorithms also
+give polynomial arithmetic operation counts. This proves the
+algorithmic assertion of Theorem~\ref{thm}.
+
+\section{Strategyproofness and scope}
+Because the cut algorithm returns exactly the same outcome
+as Mechanism~2 at every report profile, it inherits the WGSP
+property already proved by \cite[Theorem~3]{LPS}. For clarity,
+the underlying argument is simple. On endpoint allocations
+each agent has two possible welfare levels, with publicly
+known difference $b_i$ independent of the reported aversion set;
+an indifferent report gives the top level constantly. If all
+members of a coalition strictly improve from the truthful
+outcome $z$ to the outcome $z'$ after a joint misreport, each
+member has true welfare difference $w_i(z')-w_i(z)=b_i>0$.
+Their reported welfare difference cannot be larger than $b_i$.
+All nonmembers' differences are unchanged. Consequently the
+reported aggregate welfare difference between $z'$ and $z$
+is at most the true difference, which is nonpositive by
+optimality of $z$. If negative, $z'$ cannot be chosen; if zero,
+$z$ also maximizes reported welfare and, whenever $z'\ne z$,
+$z$ precedes it lexicographically by the true tie rule.
+Again $z'$ cannot be chosen. This is exactly the WGSP
+condition prohibiting strict gain for every coalition member,
+not the stronger SGSP condition. The argument only compares
+endpoint vectors, as does the original mechanism.
+
+The new assertions are the arbitrary-$k$ efficiency theorem,
+which answers the explicit source conjecture, and polynomial
+implementation of the original tie-broken mechanism using
+ordinary network flow. The strategyproofness theorem for
+this mechanism and the closure-to-minimum-cut method are
+prior results, as credited above. We do not assert efficiency
+of endpoint rounding for cycles, planar facility spaces,
+separated facilities, general non-dichotomous dislike weights,
+or any stronger strategic property. The source's separate
+open egalitarian approximation question is not addressed.
+
+\begin{thebibliography}{9}
+\bibitem{LPS}
+F.~Li, C.~G.~Plaxton, and V.~B.~Sinha,
+The obnoxious facility location game with dichotomous preferences,
+\emph{Theoretical Computer Science} \textbf{961} (2023), article 113930,
+DOI: 10.1016/j.tcs.2023.113930.
+Full version also at arXiv:2109.05396;
+see Section~2, Mechanism~2 and Theorems~3--4 in Section~4.1,
+and the conjecture in Section~6.
+\bibitem{Picard}
+J.-C.~Picard,
+Maximal closure of a graph and applications to combinatorial problems,
+\emph{Management Science} \textbf{22} (1976), 1268--1272.
+\end{thebibliography}
+\end{document}

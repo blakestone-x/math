@@ -18,6 +18,22 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Obnoxious facility location: exact all-k efficiency and lexicographic min-cut](Optimization/Li-Plaxton-Sinha-Mechanism2-All-Facilities-Efficiency-MinCut-1534/README.md)
+
+Answers the 2023 all-facilities efficiency conjecture on a path by common-threshold rounding; exact original lexicographic mechanism in one min-cut. Prior weak group strategyproofness and classical closure credited; no egalitarian or stronger strategy claim. Internally independently audited; priority provisional.
+
+## [Color-symmetrized mean-field Potts: exact exponential mixing barrier](Probability/Bandeira-Chen-Rodder-Color-Symmetrized-Potts-Exact-Barrier-Upper-Spinodal-1540/README.md)
+
+For fixed q≥3, exact spectral-gap exponential rate between spinodals; inverse-polynomial lower bound elsewhere. Full spin-chain result, not merely count-chain; critical exponent sharpened in companion. Internally independently audited; priority provisional.
+
+## [Color-symmetrized Potts upper spinodal: sharp critical crossover](Probability/Bandeira-Chen-Rodder-Sharp-Upper-Spinodal-Potts-Critical-Window-1546/README.md)
+
+Sharp spectral gap Θ(((β−q)_++n^-1/3)/n) uniformly from the bounded lower critical window to a fixed small interval above the upper spinodal; at β=q, Θ(n^-4/3). No cutoff or limiting constant asserted. Internally independently audited; priority provisional.
+
+## [Partial inverse satisfiability: zero-one nominal cost radius boundary](Optimization/Grune-EtAl-Unbounded-Partial-Inverse-Satisfiability-Zero-One-Radius-Threshold-1537/README.md)
+
+Both literal-SAT variants Θ2^P-complete for fixed rational ℓ1 radius 0≤t≤1 with zero-one nominal costs, Σ2-complete for fixed t>1; no general LOP claim or complexity-class separation asserted. Internally independently audited; priority provisional.
+
 ## [Fair repetitive interval scheduling: all nontrivial fixed fairness thresholds](Optimization/Heeger-Fair-Repetitive-Parallel-All-Fairness-Thresholds-1522/README.md)
 
 Strong NP-completeness for every fixed M,m at least two and 1≤k<m, even with day-independent lengths 1 or 2; length-preserving padding extends the one-rejection theorem and credits the source’s earlier induction. Internally audited; priority provisional.

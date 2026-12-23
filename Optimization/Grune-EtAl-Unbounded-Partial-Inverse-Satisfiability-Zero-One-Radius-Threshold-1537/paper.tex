@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\The}{\Theta^{\mathrm P}_2}
+\newcommand{\Sig}{\Sigma^{\mathrm P}_2}
+\setlength{\emergencystretch}{2em}
+\title{The zero-one cost refinement of the partial inverse SAT radius threshold}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A companion establishes the fixed rational $\ell_1$ radius threshold for unbounded partial inverse satisfiability with integral original costs: $\Delta^{\mathrm P}_2$-complete for $0\le t\le1$ with binary-encoded costs, and $\Sig$-complete for $t>1$ even for zero-one costs. We complete the zero-one restriction by showing that at every fixed $0\le t\le1$, both variants are $\The$-complete. The upper bound holds whenever the sum of the integral original costs is polynomially bounded. The result is a complexity classification, not an unconditional separation of these classes.
+\end{abstract}
+\section{Statement and setting}
+The source \cite[Definitions 5, 15 and 17 and Section 9]{source} asks about partial inverse problems without coordinate bounds on modified weights. Let $\mathcal S$ be a polynomial-size-universe feasible family with polynomial-time membership test, original costs $d:E\to\mathbb Z_{\ge0}$, and prescribed required and forbidden elements $R,F$. A good feasible set $S$ contains $R$ and avoids $F$. Under the source convention modified weights may be signed. Optimistic success means that for some $w$ with $\|w-d\|_1\le t$ there is a good modified optimum; pessimistic success means the modified optimum set is nonempty and all its members are good. An empty feasible family is a no-instance.
+
+For weighted literal-universe SAT, each feasible set is the set of true literals of a satisfying assignment to a CNF. The original cost is the sum of the selected literal costs. A previous companion \cite{radius} classifies this problem at fixed rational $t$ for binary-encoded integer costs, with a stronger zero-one hardness construction above radius one. Here we restrict the original costs to zero or one throughout.
+
+\begin{theorem}\label{thm}
+For every fixed rational radius $t\ge0$, unbounded $\ell_1$ partial inverse satisfiability with $d:E\to\{0,1\}$ is, in both optimistic and pessimistic versions,
+\[
+ \begin{cases}
+ \The\text{-complete},&0\le t\le1,\\
+ \Sig\text{-complete},&t>1.
+ \end{cases}
+\]
+All completeness statements are polynomial-time many-one completeness. In the small-radius case the upper bound applies to any LOP follower with polynomially bounded total original cost; the hardness holds for satisfiable CNFs, one required literal and no forbidden literals.
+\end{theorem}
+We use $\The=\mathrm P^{\mathrm{NP}[O(\log n)]}$, equivalently polynomial time with a polynomial batch of nonadaptive NP queries. No strict inequality between $\The$ and $\Sig$ is asserted.
+
+\section{A batch-query fact}
+For completeness, the two oracle descriptions above agree. A deterministic oracle computation with at most $O(\log n)$ adaptive NP queries has a polynomial-size binary tree of possible answer strings. All queries occurring at nodes can be constructed by simulating the machine under the corresponding hypothetical prefix, so one polynomial nonadaptive batch suffices. Conversely, suppose we have $s$ fixed NP queries and a polynomial-time Boolean decision rule on their answer vector. A subset is certifiable if every query in the subset has a yes-certificate. By NP binary search find the largest cardinality $k$ of a certifiable subset, using $O(\log(s+1))$ queries. This largest subset must be precisely the set of all true yes indices. One additional NP query asks whether there is a certifiable subset of cardinality $k$ on whose characteristic vector the decision rule accepts. Thus the original batch computation can be simulated with logarithmically many adaptive NP queries.
+
+\section{Upper bound for small radii}
+The small-radius characterization in \cite[Section 2]{radius} is recalled here in operational form. If $\mathcal S\ne\varnothing$, write $m=\min_{S\in\mathcal S}d(S)$ and $\mathcal O=\{S\in\mathcal S:d(S)=m\}$. For $t<1$, optimistic success requires and is equivalent to a good original optimum. The same equivalence holds for pessimistic success for $0<t\le1$; at $t=0$ pessimistic success instead requires every original optimum good. At $t=1$, optimistic success is equivalent to existence of a good original optimum, or of a good $S$ of cost $m+1$ with some coordinate $e$ for which $S$'s membership differs from every original optimum's membership.
+
+These facts follow from the integer cost gaps and
+\[
+ |(w-d)(S)-(w-d)(T)|\le t .
+\]
+The only exceptional optimistic case is a cost gap exactly one and norm one: achieving a tie with every original optimum forces every nonzero perturbation coordinate to differ from each original optimum with the sign favorable to $S$; the converse changes one such coordinate by one. For the positive-radius pessimistic case a good original optimum $S$ can be made uniquely optimal by sufficiently small signed rewards inside $S$ and penalties outside it. These arguments are detailed in \cite{radius}.
+
+To implement the characterization, first test $\mathcal S\ne\varnothing$ by an NP query, then binary search the original optimum over $[0,\sum_e d_e]$ in $O(\log n)$ NP queries, using the polynomial total-cost bound. Once $m$ is known, all tests in the characterization can be placed in a single parallel NP batch. They ask for a good or bad set of cost $m$, for each $e$ and $a\in\{0,1\}$ an original optimum with membership $a$ at $e$, and a good set of cost $m+1$ with membership $1-a$ at $e$. The existence of a coordinate having a common membership value $a$ on all original optima is tested by negating the answer to the query for an optimum having value $1-a$ and affirming the query for a good cost-$m+1$ set with that opposite value. All these queries have polynomial-size existential certificates. The final decision is a polynomial-time Boolean combination of their answers. The batch-query fact converts this remaining batch to $O(\log n)$ adaptive queries; together with the initial search this proves $\The$ membership.
+
+\section{Hardness with zero-one costs}
+Let $L$ be an arbitrary language in $\The$. Use its polynomial-time nonadaptive SAT-query algorithm, by the batch-query fact. For an input, let the $s$ fixed queries be CNF formulas $\varphi_i$; any other NP query can first be reduced to SAT via the usual Cook--Levin reduction. The final output is a deterministic polynomial-time Boolean function $f$ of the $s$ answers and the fixed input.
+
+Introduce separate answer variables $b_i$, duplicate variables $b_i'$ and disjoint copies of all the certificate variables of the queries. Enforce $b_i=b_i'$ by two implications and impose $b_i\Rightarrow\varphi_i$ by adding $\neg b_i$ to every clause of the $i$th query on its own copied variables. Thus $b_i=1$ is feasible only if $\varphi_i$ is satisfiable, and setting several answer bits to one is feasible exactly when each corresponding query is satisfiable: witness variables are disjoint. Enforce a polynomial-size deterministic Boolean circuit for $c=f(b_1,\ldots,b_s)$ by gate equivalences in CNF. Consequently each feasible answer vector has a consistent extension with the correct circuit output $c$. In particular the all-zero answer vector is feasible, so the formula is always satisfiable.
+
+Assign original cost one to the negative literals $\neg b_i$ and $\neg b_i'$, and cost zero to all other literals. Every feasible assignment then has cost $2(s-\sum_i b_i)$. Minimizing simultaneously sets every satisfiable query bit to one and every unsatisfiable query bit to zero, since precisely these bits can be independently set to one. All original optima share the unique correct answer vector and the same correct decision bit $c$. Any other feasible answer vector has original cost at least two greater than the optimum. Require only $R=\{c\}$ and take $F=\varnothing$.
+
+If the language accepts the input, every original optimum is good, giving success in both variants at every radius by $w=d$. If it rejects, any good feasible set must have a different transcript and cost gap at least two, or there is no good feasible set. Under an $\ell_1$ perturbation of radius at most one, an original optimum still beats such a good set by at least one. Hence no good set can be a modified optimum. This proves both hardness statements for every fixed radius $0\le t\le1$ using only zero-one baseline costs.
+
+\section{Conclusion and scope}
+The $\Sig$-completeness for $t>1$ even with zero-one costs is exactly the high-distance code and replicated-marker theorem already proved in \cite{radius}; no new high-radius hardness claim is needed. This completes Theorem \ref{thm}. The small-radius classification depends on the polynomial bound on total cost; with general binary-encoded integer costs the earlier classification is $\Delta^{\mathrm P}_2$-complete. The general LOP hardness meta-question is not resolved here. The finite-batch oracle simulation and SAT certificate encoding are classical complexity tools. A targeted current literature and public-solution archive search included the original source and the preceding companions and found no exactly matching zero-one fixed-radius classification; priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{source}
+C.~Gr\"une, D.~Henke, B.~Johannes, E.~Ley, M.~Merkert, J.~B.~Orlin and L.~Wulf,
+\emph{On the Complexity of Partial Inverse Problems},
+arXiv:2612.35701v1, 2026.
+\url{https://arxiv.org/abs/2612.35701}.
+\bibitem{radius}
+B.~Stone, \emph{The fixed-radius threshold for unbounded $\ell_1$ partial inverse satisfiability}, companion manuscript, December 23, 2026.
+\end{thebibliography}
+\end{document}
