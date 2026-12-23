@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\coef}{\preccurlyeq}
+\title{Forest Stanley--Wilf limits for covered triple pairs and monotone-coloured subsequence languages}
+\author{Blake Stone}
+\date{23 December 2026\\Internal research draft; independent review and provisional priority}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The general growth conjecture of Garg--Peng and Ren asks for a common normalized exponential limit for pattern-avoiding unordered rooted labeled forests and rooted trees. We establish it whenever the forbidden set contains a length-three pattern beginning with its least entry and another beginning with its greatest entry, with no restriction on additional forbidden patterns. Together with the known uncovered case, this includes every forbidden set whose patterns have length at most three. Our proof reduces paths to monotone-coloured subsequence languages; finite residual states and positive coefficient recurrences establish growth limits at every nonnegative colour weight vector. As an application, we prove existence of the common rate for $\{132,312\}$ and the strict bound $L_{\{132,312\}}>7/(6e)$. The disproof of Ren's related reduction conjecture using this same pattern set is due to Zixuan He (1 December 2026); our independent argument strengthens his numerical lower bound and establishes actual limit existence.
+\end{abstract}
+
+\section{Source and main results}
+Let $f_n(S)$ and $t_n(S)$ denote respectively the numbers of unordered rooted forests and rooted trees on $[n]$ avoiding $S$ classically: every root-to-vertex path, read downwards, avoids every member of the set $S$ of permutation patterns as a subsequence up to relative order. The source conjectures (Conjecture~7.2, first part, of Garg--Peng \cite{GP}, and Conjecture~1.1 of Ren \cite{Ren}) ask for existence and equality of
+\[
+ \lim_{n\to\infty} f_n(S)^{1/n}/n,\qquad
+ \lim_{n\to\infty} t_n(S)^{1/n}/n.
+\]
+Ren's Theorem~1.2 proves this whenever $S$ is \emph{uncovered}: either no member starts with its least entry or no member starts with its greatest. He also treats some covered sets separately, including the zero-rate case when both an increasing and a decreasing pattern are forbidden (Proposition~3.9).
+
+\begin{theorem}\label{main}
+The two limits exist and are equal for every set $S$ containing a length-three pattern starting with $1$ and a length-three pattern starting with $3$. Additional forbidden patterns may have arbitrary lengths and their set need not be finite.
+\end{theorem}
+\begin{corollary}\label{all3}
+The growth conjecture is true for every forbidden set $S$ of patterns of length at most three.
+\end{corollary}
+
+We prove a general coloured theorem from which Theorem~\ref{main} follows. The adjacent conjecture of Ren (Conjecture~4.6) is a different assertion: for covered $S$, he proposes that $L_S$ equals the maximum $L_{S_\pi}$ over $\pi\in S$, where $S_\pi$ replaces $\pi$ by the standardized word obtained by deleting its first entry. Ren specifically considers the possible failure $S=\{132,312\}$. This is no longer an open disproof target: Zixuan He \cite{HeCounter} established the counterexample on 1 December 2026 by a two-colour radius bound, giving $\limsup f_n(S)^{1/n}/n\ge 50/(47e)$ while leaving actual limit existence and its value undetermined. We explicitly credit this prior result. Theorem~\ref{main} establishes actual limit existence, and our independent comparison improves the bound:
+
+\begin{theorem}\label{rate}
+For $S=\{132,312\}$ the common normalized forest and tree limit $L_S$ satisfies
+\[
+ L_S>\frac{7}{6e}.
+\]
+Each reduced forbidden set in Conjecture~4.6 has rate $1/e$.
+\end{theorem}
+
+\section{Positive series lemmas}
+All series are initially formal power series in a size variable $z$ with real coefficients. Write $A\coef B$ if every coefficient of $A$ is at most the corresponding coefficient of $B$ (and use $\succeq$ in the opposite direction). Products, integrals on nonnegative coordinate intervals, exponentiation, and geometric expansion with nonnegative coefficients preserve the coefficientwise order where applied below.
+
+\begin{lemma}\label{poly}
+Suppose $P(z)=\sum_{k=1}^mp_kz^k$ has nonnegative real coefficients and $p_1>0$, and $P(\rho)=1$ for some $\rho>0$. Then there is $c>0$ such that $[z^n](1-P(z))^{-1}\ge c\rho^{-n}$ for every $n\ge0$.
+\end{lemma}
+\begin{proof}
+Write $v_n=[z^n](1-P)^{-1}$; all are positive since $p_1>0$. With $c=\min_{0\le n<m}v_n\rho^n>0$, the assertion for $n<m$ holds by definition. For $n\ge m$, induction using $v_n=\sum_{k=1}^mp_k v_{n-k}$ proves $v_n\rho^n\ge c\sum_kp_k\rho^k=c$.
+\end{proof}
+
+\begin{lemma}\label{growth}
+Let $G(z)=\exp H(z)$ be a nonnegative formal series with $H(0)=0$ and $H$ coefficientwise nonnegative. Assume that $G$ has radius of convergence $R$ with $0<R<\infty$, and for some $c>0$, $H'(z)\succeq cG(z)$. Then
+\[
+ \lim_{n\to\infty}([z^n]G(z))^{1/n}=R^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+Set $D=H'-cG$, $C=\exp(\int_0^zD(w)\,dw)$, $J=c\int_0^z C(w)\,dw$. All three series have nonnegative coefficients, $C(0)=1$, $J(0)=0$ and $[z]J=c$. Since $G'=DG+cG^2$ and $G(0)=1$, formal differentiation of $C/G$ shows that
+\[
+ G=C/(1-J).
+\]
+For any real $s>R$ choose $w\in(R,s)$. Because this is a positive formal-series identity, evaluation at nonnegative arguments is legitimate with possible infinite values, by monotone convergence of nonnegative terms in the geometric expansion. If $C(w)=\infty$, then $C(v)=\infty$ for all $v\in(w,s)$, so $J(s)=\infty$ by monotone convergence under integration. Otherwise $G(w)=\infty$ forces $J(w)\ge1$, whence $J(s)\ge J(w)+c(s-w)>1$. Thus $J(s)>1$ in either case. Some finite truncation $P$ of $J$ satisfies $P(s)>1$, and its strictly positive linear term ensures a positive root $\rho<s$ of $P(\rho)=1$. As $G\succeq(1-P)^{-1}$, Lemma~\ref{poly} yields $\liminf ([z^n]G)^{1/n}\ge1/\rho>1/s$. Let $s\downarrow R$ and use Cauchy--Hadamard for the matching upper bound on the limsup.
+\end{proof}
+
+
+\section{Monotone-coloured forests}
+Fix a finite alphabet $\mathcal A=\{1,\ldots,d\}$, and for each colour $c$ fix a direction (increasing or decreasing). A multicolour label set has $i_c$ internally totally ordered labels of colour $c$; there is no required order comparison across different colours. Along each downward path of a forest require the subsequence of labels of any one colour to be strictly monotone in that colour's chosen direction. In addition require the colour word of every root-to-vertex path to lie in a fixed language $\mathcal L\subseteq\mathcal A^*$ that is downward closed under taking subsequences (the letters need not be consecutive). This includes the possible language $\varnothing$, in which only the empty forest is allowed.
+
+For $\mathbf i=(i_1,\dots,i_d)$ let $F_{\mathcal L,\mathbf i}$ count permissible unordered rooted forests on fixed internally ordered colour label sets with cardinalities $\mathbf i$, and let $T_{\mathcal L,\mathbf i}$ count permissible nonempty rooted trees. For $\mathbf x=(x_1,\ldots,x_d)\ge0$ set
+\[
+ G_{\mathcal L}(z,\mathbf x)=
+ \sum_{\mathbf i\ge0} F_{\mathcal L,\mathbf i}
+    z^{|\mathbf i|}\prod_{c=1}^d\frac{x_c^{i_c}}{i_c!},
+ \qquad
+ H_{\mathcal L}(z,\mathbf x)=
+ \sum_{|\mathbf i|>0} T_{\mathcal L,\mathbf i}
+    z^{|\mathbf i|}\prod_{c=1}^d\frac{x_c^{i_c}}{i_c!}.
+\]
+Every coefficient in $z$ is a homogeneous polynomial of the same degree in $\mathbf x$, with nonnegative coefficients. The multivariate labeled exponential formula gives
+\begin{equation}\label{exponential}
+ G_{\mathcal L}=\exp H_{\mathcal L}.
+\end{equation}
+There is always one empty forest, so the constant coefficient is one.
+
+For $c\in\mathcal A$ with $c\in\mathcal L$ (as a one-letter word), define the residual language $\mathcal L_c=\{v:cv\in\mathcal L\}$. It is again downward closed. An allowed tree whose root has colour $c$ must use a unique extremal label of that colour among the tree's labels: the least one in the increasing direction or greatest in the decreasing direction. Otherwise the same-colour monotonicity fails along a path from this root to another label of that colour. After removal of the root, every child tree has its colour words in the residual language $\mathcal L_c$, and all within-colour orders remain monotone. Conversely, given any permissible forest in this residual language on label sets of sizes $\mathbf i-\mathbf e_c$, adjoining the specified extremal root above all its component roots gives one permissible tree in $\mathcal L$. Thus the count identity is exact:
+\[
+ T_{\mathcal L,\mathbf i}
+ =
+ \sum_{\substack{c\in\mathcal A,\;c\in\mathcal L\\ i_c>0}}
+       F_{\mathcal L_c,\mathbf i-\mathbf e_c}.
+\]
+With $\mathbf x_{c\to s}$ denoting the vector obtained by replacing $x_c$ by $s$, its generating-function form is
+\begin{equation}\label{state}
+ H_{\mathcal L}(z,\mathbf x)
+ = z\sum_{c\in\mathcal L\cap\mathcal A}
+      \int_0^{x_c}G_{\mathcal L_c}(z,\mathbf x_{c\to s})\,ds.
+\end{equation}
+There are no unseen inter-colour label comparisons in this model.
+
+\begin{lemma}\label{states}
+The residual languages $\mathcal L_w=\{v:wv\in\mathcal L\}$ ($w\in\mathcal A^*$) form a finite collection. Further, for each residual state $\mathcal M$ and any colour $c$, $\mathcal M_c\subseteq\mathcal M$.
+\end{lemma}
+\begin{proof}
+By Higman's lemma \cite{Higman}, subsequence order on words over a finite alphabet is a well-quasi-order. The upward-closed complement of $\mathcal L$ therefore has a finite set of minimal words: strict decrease terminates by length and minimal words form an antichain. Consequently $\mathcal L$ consists of words avoiding finitely many subsequences. A finite deterministic automaton recognises this language by, for each minimal forbidden word, storing the length of its longest prefix already seen as a subsequence of the processed word; a next letter extends that length by one exactly when it is the next required letter. A full forbidden prefix permanently rejects. Thus there are finitely many states and residual languages. If $cv\in\mathcal M$ then $v\in\mathcal M$ by deleting its first letter, proving the inclusion. In particular each strict transition gives a smaller state under set inclusion, and the only possible cycles in the residual-state graph are self-loops.
+\end{proof}
+
+\begin{theorem}\label{colored}
+For every finite alphabet with specified colour directions, every subsequence-downward-closed language $\mathcal L$, and every nonnegative finite colour weight vector $\mathbf x$, both limits
+\[
+ \lim_{n\to\infty}([z^n]G_{\mathcal L}(z,\mathbf x))^{1/n},
+ \qquad
+ \lim_{n\to\infty}([z^n]H_{\mathcal L}(z,\mathbf x))^{1/n}
+\]
+exist, are finite, and are equal. Write their value as $\lambda_{\mathcal L}(\mathbf x)$, allowing zero.
+\end{theorem}
+\begin{proof}
+Fix $\mathbf x$. All the relevant series have positive radius of convergence because a coloured permissible forest on $n$ fixed labels is one of at most $(n+1)^n$ parent assignments, and
+\[
+ \sum_{|\mathbf i|=n}\prod_c x_c^{i_c}/i_c!
+ = (\sum_c x_c)^n/n!.
+\]
+The zero vector poses no difficulty, giving $G=1$ and $H=0$. We now induct on the finite residual-state partial order of Lemma~\ref{states}, for this fixed $\mathbf x$. A colour is called active when $x_c>0$ and its one-letter word is in the current state $\mathcal M$.
+
+Suppose first that some active colour $c$ is a self-loop, $\mathcal M_c=\mathcal M$. The root count recurrence or the corresponding term of \eqref{state} yields, writing $G=G_{\mathcal M}(\cdot,\mathbf x)$ and $H=H_{\mathcal M}(\cdot,\mathbf x)$,
+\[
+ [z^{n+1}]H\ge
+ \sum_{|\mathbf i|=n}F_{\mathcal M,\mathbf i}
+ \frac{x_c}{i_c+1}\prod_{j=1}^d\frac{x_j^{i_j}}{i_j!}
+ \ge\frac{x_c}{n+1}[z^n]G .
+\]
+Hence $H'\succeq x_cG$. The self-loop allows monochromatic trees of arbitrarily large size in colour $c$; all monochromatic forests satisfy the language and have the specified monotone order along paths, so that $[z^n]G\ge x_c^n$ (the number of increasing or decreasing forests on $n$ labels is $n!$). Its radius is therefore finite as well as positive. Lemma~\ref{growth} gives the limit of the forest coefficients, equal to its reciprocal radius. The displayed lower estimate for $[z^{n+1}]H$ and $H\coef G$ then give the same limit for the rooted-tree coefficients. In this case no induction hypothesis on other successors is needed.
+
+If no active colour exists, $H=0$ and $G=1$ and both limits are zero. Otherwise assume no active colour is a self-loop. Every active $c$ has strictly smaller residual state $\mathcal M_c$, so the limits of its forest coefficients at the same vector $\mathbf x$ are known by induction, including cases where those limits are zero. For every nonnegative homogeneous polynomial $Q$ of degree $n$ in the colour weights,
+\[
+ \frac{x_c}{n+1}Q(\mathbf x)
+ \le \int_0^{x_c}Q(\mathbf x_{c\to s})\,ds
+ \le x_c Q(\mathbf x).
+\]
+Indeed each monomial's integral replaces $x_c^a$ by $x_c^{a+1}/(a+1)$ with $0\le a\le n$. Apply this to the coefficients of the child forests in \eqref{state}. Each active contribution has the same $n$th-root limit as the corresponding child state's coefficients, even when that limit is zero. A finite sum of nonnegative sequences with $n$th-root limits has limit equal to their maximum: it lies between the maximum term and the number of terms times the maximum. Therefore
+\[
+ \lim_{n\to\infty}([z^n]H)^{1/n}
+  =\max_{c\text{ active}}\lambda_{\mathcal M_c}(\mathbf x).
+\]
+The shift from $n$ to $n+1$ in \eqref{state} does not affect this statement. Since $G=\exp H$, nonnegativity implies $G\succeq H$, and the two series have the same radius: inside the radius of $H$ the exponential series converges to $\exp H(z)$, while the coefficientwise inequality gives the reverse comparison. Cauchy--Hadamard supplies the matching limsup of $G$, and $G\succeq H$ supplies its liminf. This finishes the induction.
+\end{proof}
+
+\section{Reduction from permutation patterns}
+Suppose $S$ contains a triple starting with its least entry, i.e. one of $123,132$, and one starting with its greatest, i.e. one of $312,321$. If $1$ is forbidden, there are no nonempty forests and the conclusion is immediate; otherwise consider a tree conditional on root label $r$. Label every other vertex \emph{low} if its label is below $r$, and \emph{high} if above $r$. Every path after the root must have monotone subsequences of both colours. Indeed the least-first control triple forbids its two-letter suffix order among any pair of high descendants on that path, so it forces the opposite order for every such pair. The greatest-first triple similarly forces one direction among low descendants. If both control triples of a given type are forbidden, we can still choose either corresponding required direction; the additional restriction (at most one vertex of that colour per path) is encoded by the language below.
+
+Given these two directions, for each colour word $w\in\{L,H\}^*$ there is a unique relative order of the initial root followed by $w$: every low label is smaller than the root, every high label larger, and all labels within a colour occur in their specified monotone order. Let $\mathcal L$ be the words for which this relative order avoids every member of $S$. Deleting letters of $w$ leaves exactly the relative order of the retained letters and initial root, so $\mathcal L$ is downward closed under subsequences. It incorporates all remaining pattern restrictions, whether a forbidden occurrence uses the original root or lies further down a path.
+
+Removal of the original root now gives a bijection between permissible trees with root label $i+1$ on $[n+1]$ and the monotone-coloured forests for $\mathcal L$ on $i$ low and $j=n-i$ high labels. The inverse adjoins that root above all component roots and transfers the two colour label orders to $\{1,\ldots,i\}$ and $\{i+2,\ldots,n+1\}$. Both directions preserve avoidance by construction of $\mathcal L$. This also works for arbitrary infinite $S$; finiteness of the residual languages follows from Lemma~\ref{states}, not from a finite assumption on $S$.
+
+Abbreviate the two-colour series to $G_z(x,y)$ and define the ordinary size EGFs
+\[
+ T(z)=\sum_{n\ge1}t_n(S)z^n/n!,\qquad
+ F(z)=\sum_{n\ge0}f_n(S)z^n/n!.
+\]
+The bijection and beta integral give exactly
+\begin{equation}\label{int}
+ T(z)=z\int_0^1G_z(u,1-u)\,du,\qquad F(z)=\exp T(z).
+\end{equation}
+Indeed each coefficient of $G$ marking $i$ low and $j$ high labels carries $u^i(1-u)^j/(i!j!)$, whose integral is $1/(i+j+1)!$.
+
+For each $u\in[0,1]$, put $q_n(u)=[z^n]G_z(u,1-u)$. Theorem~\ref{colored} supplies its $n$th-root limit $\lambda(u)$. Let $m_n=\max_u q_n(u)$ and $K=\sup_u\lambda(u)$; these are well defined since each coefficient is a polynomial in $u$ and $1-u$, and $K$ is finite by the uniform parent-assignment bound. For every $u$, $\liminf m_n^{1/n}\ge\lambda(u)$, hence it is at least $K$. For $\epsilon>0$, choose a finite mesh of $[0,1]$ with spacing smaller than $\epsilon/(1+\epsilon)$. For every $u$ some mesh point $v$ lies in $[u/(1+\epsilon),(u+\epsilon)/(1+\epsilon)]$, so $u\le(1+\epsilon)v$ and $1-u\le(1+\epsilon)(1-v)$. Nonnegative homogeneity yields $q_n(u)\le(1+\epsilon)^n q_n(v)$. Taking the finite maximum and then the limsup gives $\limsup m_n^{1/n}\le(1+\epsilon)K$. Sending $\epsilon$ to zero proves $m_n^{1/n}\to K$, including the possibility $K=0$.
+
+Each monomial $u^i(1-u)^j$ of degree $i+j=n$ has integral $1/((n+1)\binom ni)$ and value at every $u$ at most $1/\binom ni$ by the binomial probability bound. Summing with the nonnegative coefficients in $q_n$ therefore gives
+\[
+ \frac{m_n}{n+1}\le\int_0^1q_n(u)\,du\le m_n.
+\]
+Thus \eqref{int} gives the $n$th-root coefficient limit $K$ for $T$. As before, $F=\exp T$ has the same radius and $F\succeq T$, so its coefficient growth limit also equals $K$. By Stirling's formula the two normalized limits equal $K/e$. This proves Theorem~\ref{main}.
+
+For Corollary~\ref{all3}, if the forbidden set contains a pattern of length one the limits are both zero. If $12$ or $21$ is forbidden, labels along each descending path must be globally monotone (or the forest is edgeless if both are forbidden). All other nonmonotone patterns are redundant. Either this direction of monotonicity is unbounded, giving exactly $n!$ forests and $(n-1)!$ trees and rate $1/e$, or a forbidden monotone pattern in that direction forces bounded height. Rooted labeled trees with bounded height have an entire EGF, obtained by finitely many iterations of $A\mapsto z\exp A$ starting with the zero series (and all such forests have EGF $\exp A$). Their subset, the avoiding class, consequently has both rates zero. In the remaining case all patterns have length three (or $S$ is empty); if uncovered use Ren's Theorem~1.2 \cite{Ren}, and if covered use Theorem~\ref{main}. The empty case also follows from Cayley's formula.
+
+\section{The specific rate comparison for $\{132,312\}$}
+Here every new entry of a root-to-vertex sequence lies outside the interval spanned by the preceding entries; an interior entry and a preceding smaller and larger entry produce precisely one of $132,312$, according to their order. This is equivalent to each colour subsequence being monotone away from the original root (low decreasing, high increasing), with no further colour-word restriction. In the coloured framework the permissible language is $\{L,H\}^*$. It has a single residual state with both self-loops. Its forest EGF therefore satisfies
+\begin{equation}\label{eq}
+ G_z(x,y)=
+ \exp\left(z\int_0^xG_z(s,y)\,ds+
+           z\int_0^yG_z(x,t)\,dt\right),
+\end{equation}
+with $G_z(x,0)=(1-zx)^{-1}$ and $G_z(0,y)=(1-zy)^{-1}$. The same $\{132,312\}$ and the two-colour radius method occur in the earlier work of He \cite{HeCounter}; the following comparison was derived independently and provides the improved bound together with the common-limit theorem just proved.
+
+\begin{lemma}\label{bound}
+For all $x,y\ge0$ define
+\[
+ B_z(x,y)=\frac{1-zx}{1-z(x+y)},\qquad
+ J_z(x,y)=z\int_0^x B_z(s,y)\,ds .
+\]
+Then
+\begin{equation}\label{h2}
+ \frac{1}{1-z(x+y)}\coef G_z(x,y),\qquad
+ \frac{B_z(x,y)}{1-J_z(x,y)}\coef G_z(x,y).
+\end{equation}
+If $y>0$, the expression for $J_z$ is
+\begin{equation}\label{j}
+ J_z(x,y)=zx+zy\log\left(\frac{1-zy}{1-z(x+y)}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed $y$, write
+\[
+ A(x)=\exp\left(z\int_0^y G_z(x,t)\,dt\right),
+ \qquad G_z(x,y)=A(x)\exp\left(z\int_0^x G_z(s,y)\,ds\right).
+\]
+Formal differentiation in $x$ of $\exp(-z\int_0^x G_z(s,y)\,ds)$ gives exactly $-zA(x)$. Thus
+\begin{equation}\label{exact}
+ G_z(x,y)=\frac{A(x)}{1-z\int_0^x A(s)\,ds}.
+\end{equation}
+Since the coefficients of $G_z$ are nondecreasing in $x\ge0$, we have $A(x)\succeq A(0)=G_z(0,y)=(1-zy)^{-1}$. Substitution into the positive geometric expansion of \eqref{exact} gives the first inequality of \eqref{h2}. Using that inequality inside the integral defining $A$, we obtain
+\[
+ A(x)\succeq\exp\left(z\int_0^y\frac{dt}{1-z(x+t)}\right)
+ =\frac{1-zx}{1-z(x+y)}=B_z(x,y),
+\]
+and another substitution in \eqref{exact} proves the second inequality. Direct integration of $B$ proves \eqref{j}. No convergence of the initial series is used.
+\end{proof}
+
+
+Take $z_0=6/7$ and temporarily $x=y=1/2$. Formula \eqref{j} gives
+\[
+ J_{z_0}(1/2,1/2)=\frac{3}{7}(1+\log4)>1.
+\]
+For the strict last inequality, $\log 2=\int_1^2 t^{-1}dt>2/3$ by strict convexity and Jensen's inequality on the interval of length one. Because $z_0(x+y)<1$, continuity allows us to choose a single $a<1/2$ sufficiently close to $1/2$, with $a>0$, such that $J_{z_0}(a,a)>1$. Its series in $z$ has nonnegative coefficients, with linear coefficient $a>0$. It converges at $z_0$ by \eqref{j}. Consequently there is a finite positive truncation $P$ of this series satisfying $P(z_0)>1$ and $P(0)=0$. This polynomial has a unique positive root $\rho<z_0$ of $P(\rho)=1$.
+
+By Lemma~\ref{bound} and $B_z(a,a)\succeq1$,
+\[
+ G_z(a,a)\succeq (1-J_z(a,a))^{-1}\succeq(1-P(z))^{-1}.
+\]
+By homogeneity with positive coefficients, $G_z(u,1-u)\succeq G_z(a,a)$ for $u\in[a,1-a]$. From \eqref{int} and Lemma~\ref{poly},
+\[
+ F(z)\succeq T(z)\succeq(1-2a)zG_z(a,a)
+ \succeq(1-2a)z(1-P(z))^{-1}.
+\]
+Therefore $f_n(S)/n!$ and $t_n(S)/n!$ are each at least $(1-2a)c\rho^{-(n-1)}$ for every $n\ge1$. Stirling's formula gives both normalized lower exponential limits at least $1/(e\rho)>7/(6e)$. This strengthens the earlier upper-limit counterexample of He \cite{HeCounter}; the common-limit theorem above supplies existence.
+
+
+Finally the reductions of $132$ and $312$ are $21$ and $12$, respectively. Since $312$ contains $21$ and $132$ contains $12$, the reduced sets are equivalent to $\{21\}$ and $\{12\}$, and their forest rates are $1/e$ as above. This completes Theorem~\ref{rate}.
+
+\section{Prior work and limitations}
+Ren \cite{Ren}, Theorem~1.2, Proposition~3.2, and Remark~3.6 establish limit existence for uncovered classes and permit any fixed positive rooted augmentation constant. Lemma~\ref{growth} gives the analogous coefficient argument explicitly for nonnegative weighted coefficients; the new mechanism is the monotone-colour language representation and finite-state induction, rather than the rooted augmentation idea itself. Higman's lemma and the exponential formula are established tools, not new contributions.
+
+The targeted prior search included the original paper and published version, title/author/source-ID and equivalent keyword searches, the exact repository source-ID search, and direct full-text searching of the World Research State archive, all on 23 December 2026. Several earlier related results were found and compared by their actual statements:
+\begin{itemize}
+\item He, 1 December 2026, \cite{HeCounter}, proves the same Conjecture~4.6 counterexample with the same pattern set and the lower limsup bound $50/(47e)$; actual limit existence and exact value were left open. We credit that earlier disproof without any independent novelty claim for it.
+\item He, 3 December 2026, \cite{HeLog}, refutes the sharper asymptotic Conjecture~4.4 through a logarithmic singularity for the uncovered set $\{123,132\}$, rather than proving growth-limit existence for covered sets.
+\item He, 12 December 2026, \cite{HeUpper}, gives convergent computable upper certificates for the limsup of the normalized rooted-tree coefficient growth for arbitrary connected-subtree-closed labelled classes; his theorem expressly limits the covered case to the limsup certificate, and uses Ren's theorem for actual uncovered limits. We do not claim that general upper-certificate method.
+\item He, 12 December 2026, \cite{HeRoot}, treats root-rank endpoint mass for the uncovered set $\{123,132\}$ (Conjecture~4.10), not the covered growth-existence question.
+\end{itemize}
+No matching theorem for the full covered triple-pair class or the general monotone-coloured language theorem was located in that targeted comparison. Priority remains provisional; this is an internal research manuscript, not external peer review. The exact value of the common rate in Theorem~\ref{rate}, arbitrary covered forbidden sets without the stated triple-pair hypothesis, the sharper asymptotic and successive-ratio monotonicity questions, and the general upper/lower algorithm questions are not settled here.
+
+\begin{thebibliography}{9}
+\bibitem{Ren}
+M. Ren, Stanley--Wilf limits for patterns in rooted labeled forests, \emph{European J. Combin.} 116 (2024), 103858. \href{https://doi.org/10.1016/j.ejc.2023.103858}{doi:10.1016/j.ejc.2023.103858}; \href{https://arxiv.org/abs/2310.02499}{arXiv:2310.02499}, especially Theorem~1.2, Remark~3.6 and Conjecture~4.6.
+
+\bibitem{GP}
+S. Garg and A. Peng, Classical and consecutive pattern avoidance in rooted forests, \emph{J. Combin. Theory Ser. A} 194 (2023), 105699. \href{https://arxiv.org/abs/2005.08889}{arXiv:2005.08889}, Conjecture~7.2.
+
+\bibitem{Higman}
+G. Higman, Ordering by divisibility in abstract algebras, \emph{Proc. London Math. Soc.} (3) 2 (1952), 326--336. (Finite-alphabet subsequence well-quasi-order lemma.)
+
+\bibitem{HeCounter}
+Z. He, A two-color radius bound disproves a forest deletion-growth conjecture, World Research State, WRS-P001048-v1, 1 December 2026.
+\href{https://doi.org/10.5281/zenodo.24700514}{doi:10.5281/zenodo.24700514}; \href{https://worldresearchstate.com/research/papers/WRS-P001048/v/1/}{version 1}.
+
+\bibitem{HeLog}
+Z. He, A logarithmic singularity in pattern-avoiding rooted forests, World Research State, WRS-P001753-v1, 3 December 2026.
+\href{https://doi.org/10.5281/zenodo.24767307}{doi:10.5281/zenodo.24767307}; \href{https://worldresearchstate.com/research/papers/WRS-P001753/v/1/}{version 1}.
+
+\bibitem{HeUpper}
+Z. He, World Research State, WRS-P007601-v1, 12 December 2026.
+\href{https://doi.org/10.5281/zenodo.25121235}{doi:10.5281/zenodo.25121235}; \href{https://worldresearchstate.com/research/papers/WRS-P007601/v/1/}{version 1}.
+
+\bibitem{HeRoot}
+Z. He, World Research State, WRS-P007631-v1, 12 December 2026.
+\href{https://doi.org/10.5281/zenodo.25121594}{doi:10.5281/zenodo.25121594}; \href{https://worldresearchstate.com/research/papers/WRS-P007631/v/1/}{version 1}.
+\end{thebibliography}
+\end{document}
