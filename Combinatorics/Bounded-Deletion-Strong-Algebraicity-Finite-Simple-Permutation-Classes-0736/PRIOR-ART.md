@@ -1,0 +1,9 @@
+# Prior-art and scope review (December 23, 2026)
+
+Base-class algebraicity and finite basis follow from Albert–Atkinson (2005), [Simple permutations and pattern restricted permutations](https://doi.org/10.1016/j.disc.2005.06.016), and Brignall–Huczynska–Vatter (2008), [Simple permutations and algebraic generating functions](https://arxiv.org/abs/math/0608391). These concern classes already having finitely many simple permutations. Bounded deletion can introduce infinitely many simple permutations; no such hypothesis is imposed on the extended class here.
+
+Brignall–Vatter, [Labeled well-quasi-order for permutation classes](https://arxiv.org/abs/2103.08243), Theorem 4.5, proves propagation under one-point extension; Corollary 7.6 gives labeled well-quasi-order for classes with finitely many simples. These are cited and used, not claimed as new.
+
+The 2009 Brignall–Ekhad–Smith–Vatter [Almost avoiding permutations](https://arxiv.org/abs/2007.15111) conjecture about the two specific 231 and 321 classes was already proved in Zixuan He's [WRS-P003237-v1](https://worldresearchstate.com/research/papers/WRS-P003237/v/1/) (December 4, 2026). The prior proof uses closely related marked Catalan-tree and RSK techniques. That resolution is explicitly credited; the present theorem proves algebraicity for general finite-simple bases and every subclass, but does not assert the earlier stronger quadratic-field formula.
+
+Targeted primary-literature and public research-archive searches under bounded deletion, one-point extension, strong algebraicity, finite simple permutations, marked substitution profiles and almost avoidance did not locate a matching general algebraicity-closure result. The direct WRS bounded-deletions search identified the specific earlier He result but no general theorem. The conclusion is provisional priority, not exhaustive novelty certification.
