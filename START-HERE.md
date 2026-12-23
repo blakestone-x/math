@@ -8,6 +8,8 @@ These are compact, self-contained manuscripts from the latest audited work, grou
 
 | Program | Exact contribution and scope | Proofs |
 |---|---|---|
+| **Energy autarky by number of jobs** | W[1]-hard n alone; separate lossless capped-charging and full-recharge lossy regimes. | [Proof](Optimization/Bredereck-Fluschnik-Heeger-Q1-Energy-Autarky-Number-Jobs-W1Hardness-1304/README.md) |
+| **Challenge-the-champ unary probabilities** | NP-complete fixed threshold 1/2, binary costs, individual unary fractions; separate common-grid prior credited. | [Proof](Discrete-Mathematics/Chaudhary-Molter-Zehavi-Challenge-the-Champ-Unary-Probabilities-Fixed-Threshold-1306/README.md) |
 | **Benjamini–Hermon critical time certified numerically** | Exact 0.47<T_c<0.49 via independent rational interval-operator enclosures. | [Proof](Probability/Benjamini-Hermon-Social-Connectivity-Certified-Numerical-Bracket-1300/README.md) |
 | **Rank-two integer factorization** | Exact interval-divisor reduction to positive 3×3; unconditional randomized NP-completeness, conditional deterministic, factoring barrier. | [Proof](Algebra/Gouveia-Wiebe-Rank-Two-Integer-Factorization-Divisor-Hardness-1255/README.md) |
 | **Energy autarky flexibility two** | Strong arbitrary-length no-battery hardness; unit-length unary polynomial, bounded horizon exact DP. | [Proof](Optimization/Bredereck-Fluschnik-Heeger-Energy-Autarky-Flexibility-Two-1256/README.md) |

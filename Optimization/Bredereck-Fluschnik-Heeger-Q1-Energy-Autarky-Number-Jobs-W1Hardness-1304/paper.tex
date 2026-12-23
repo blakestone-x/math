@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Energy-autarkic scheduling is W[1]-hard\\parameterized by the number of jobs}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bredereck, Fluschnik and Heeger (ESA 2026) ask whether Autarky by Scheduling is fixed-parameter tractable when parameterized by the number of jobs alone, permitting the battery and unbounded start-time flexibility. We prove W[1]-hardness for this parameter. Each choice of one binary-encoded integer from a list is represented by the start time of a single job of constant per-slot demand. Its end time carries the opposite battery-energy change. We realize arbitrary consecutive increments in a sorted list in two ways: by unequal input/output efficiencies, with unrestricted charging speed ($b_\ell=b_c$), or by a finite charging increment cap with completely lossless efficiencies. Three fixed unit-length jobs and a charging reset enforce a sum equality. Both reductions use nonnegative explicit forecasts, common processing length and demand among the choice jobs, and disjoint start windows for them. This strengthens the paper's earlier Partition reduction, which used a job for every number and two starts. Hardness holds even with a lossless battery, or alternatively with a battery that can fully recharge in one slot.
+\end{abstract}
+
+\section{The question and model}
+We use the precise model of Bredereck, Fluschnik and Heeger~\cite{BFH}, Section 3 and equations (1)--(3). Time is indexed by the finite explicit horizon $1,\ldots,\tau$. Each nonpreemptive job $j$ has release $r_j$, inclusive deadline $d_j$, positive integer length $\ell_j$, and constant positive rational demand $e_j$ per occupied slot. A legal integer start $s_j$ satisfies $r_j\le s_j\le d_j-\ell_j+1$. Its active slots are exactly $s_j,\ldots,s_j+\ell_j-1$. There is no constraint on the number of concurrent jobs beyond energy. With load $E(t)$ from these active jobs and forecast $F(t)$, set $D(t)=F(t)-E(t)$. The effective net energy is
+\[
+ N(t)=\lambda_{\rm in}\max(0,D(t))
+       +\lambda_{\rm out}^{-1}\min(0,D(t)),
+\]
+where $\lambda_{\rm in},\lambda_{\rm out}\in(0,1]$ are rational efficiencies. The battery update in the source is
+\[
+ B(t+1)=\min\{b_c,\, B(t)+\min\{b_\ell,N(t)\}\},
+ \qquad B(1)=b_0.
+ \tag{1}
+\]
+Here $b_c,b_\ell$ are the battery capacity and maximum loading increment respectively. Feasibility means $B(t)\ge0$ for every $t$ including the auxiliary time $\tau+1$.
+
+Let $n$ be the number of jobs. Section 7.1 of \cite{BFH}, Question (Q1) immediately after Observation 11 (printed p.~9 of arXiv:2607.03260v1), explicitly asks whether Autarky by Scheduling (AbS) is FPT in $n$ alone. This is repeated in Section 9 (printed p.~15). Theorem 12 in that source gives FPT for $n$ without a battery; their Theorem 8 gives weak NP-hardness with battery, flexibility two and a job per Partition item. Their earlier W[1]-hardness theorems concern other parameters, not $n$.
+
+\begin{theorem}\label{main}
+Autarky by Scheduling under (1) is W[1]-hard parameterized by the total number $n$ of jobs. Hardness holds under each of the following restrictions separately: (i) $\lambda_{\rm in}=1$ and $b_\ell=b_c$ (the rational output efficiency is an input), and (ii) $\lambda_{\rm in}=\lambda_{\rm out}=1$ (the charging increment cap is an input). In both cases the forecast and all demands, levels and loading caps can be taken nonnegative integers, with demands positive. All jobs except three fixed unit-length jobs may have a single common processing length and a single common demand, with disjoint intervals of admissible start times.
+\end{theorem}
+The two restrictions need not hold simultaneously: we do not show hardness with lossless efficiencies and $b_\ell=b_c$ together. The theorem gives a negative answer to the source's general FPT question, including for lossless batteries, unless $\mathrm{FPT}=\mathrm{W[1]}$. It does not imply hardness at bounded flexibility.
+
+\section{A parameterized list-sum problem}
+We first record a self-contained reduction from the standard W[1]-complete Multicolored Clique problem (parameter number $k$ of colors; see the parameterized complexity framework in \cite{Cygan}).
+
+\begin{lemma}\label{lists}
+Given $p$ explicit nonempty lists of positive binary-encoded integers and a binary target $V$, deciding whether one can choose exactly one value per list with sum $V$ is W[1]-hard parameterized by $p$.
+\end{lemma}
+\begin{proof}
+Let $G$ have $k\ge2$ vertex classes and distinguish vertices of each class by labels in $\{1,\ldots,N\}$, where $N=|V(G)|$. If some class is empty or some pair of distinct classes has no edge between them, output a fixed no-instance. Otherwise introduce one base-$(2N+1)$ digit for every incidence of a color $i$ in an unordered pair $\{i,j\}$ of different colors, so there are $k(k-1)$ digits.
+
+For each color $i$, make a list whose values are indexed by its vertices. A vertex of label $u$ has digit $u$ in every incidence involving color $i$ and zero in all other digits. For every color pair $\{i,j\}$, make an additional list indexed by edges between the two classes. The value for an edge with labels $u$ in class $i$ and $v$ in class $j$ has digit $N-u$ in the incidence of $i$ for that pair, digit $N-v$ in the incidence of $j$, and zero elsewhere. The target has digit $N$ in every position.
+
+When one value is chosen from each list, every digit has exactly two potentially nonzero contributions, each between zero and $N$. Their sum is less than $2N+1$, so there is no carry. Equality to the target is equivalent to equality of the chosen vertex label and the chosen edge's endpoint label at every incidence. This holds exactly when the selected vertices and edges form a multicolored clique. Add one to every list value and add $p=k+\binom k2$ to the target to ensure positivity; this merely shifts all choice sums by the same amount. The list count is $p$, the number of values is at most $N+|E(G)|$, and each encoding has polynomially many bits (there are $O(k^2)$ digits of $O(\log(N+1))$ bits). The reduction is therefore parameterized and even polynomial time. Trivial cases with $k<2$ may be decided directly.
+\end{proof}
+
+\section{Two battery phases encoding list choices}
+We give a deterministic construction from Lemma~\ref{lists}. Sort each list and delete duplicate values. Write the $i$th list as
+\[
+ a_{i,0}<a_{i,1}<\cdots<a_{i,m_i-1}
+ \qquad (1\le i\le p,\ m_i\ge1).
+\]
+Let
+\[
+ M=\sum_i m_i,\quad
+ r_i=1+\sum_{h<i}m_h,\quad L=M+3,\quad \tau=L+M+1.
+\]
+Here $M$ is the total number of candidate values, and $L$ will be a common job length. The $i$th choice job has demand one, release $r_i$, length $L$, and deadline $r_i+m_i+L-2$. Its legal start times are therefore precisely $r_i+j$ for $0\le j<m_i$. Its end-exclusive time is $r_i+L+j$. Its active slots include its start and exclude this end-exclusive time.
+
+Thus the first phase consists of the disjoint start windows
+\[
+ [r_i,r_i+m_i-1]\qquad(i=1,\ldots,p)
+\]
+partitioning $1,\ldots,M$. The second phase consists of the corresponding disjoint end-exclusive windows
+\[
+ [L+r_i,L+r_i+m_i-1]
+\]
+partitioning $L+1,\ldots,L+M$. Every choice job is active at the three intermediate slots $M+1,M+2,M+3$ because its start is at most $M$ and its earliest end-exclusive time is $L+1=M+4$. No choice job remains active at the final slot $\tau=L+M+1$.
+
+Put
+\begin{align*}
+ V'&=V-\sum_i a_{i,0},&
+ A_{\max}&=\sum_i(a_{i,m_i-1}-a_{i,0}),\\
+ R&=\max\bigl(\{2\}\cup
+ \{a_{i,j+1}-a_{i,j}:0\le j<m_i-1,\ 1\le i\le p\}\bigr).
+\end{align*}
+We can decide immediately that the instance is no if $V'<0$ or $V'>A_{\max}$ and output a fixed infeasible one-job instance. Empty input lists can be handled in the same way. We henceforth assume $0\le V'\le A_{\max}$ and all lists nonempty.
+
+For a window position $j<m_i-1$ let $\Delta_{i,j}=a_{i,j+1}-a_{i,j}$, and put $\Delta_{i,m_i-1}=1$. Thus $1\le\Delta_{i,j}\le R$. Define
+\[
+ f_{i,j}=\frac{R-\Delta_{i,j}}{R-1}\in[0,1],
+ \qquad
+ \lambda_{\rm in}=1,\qquad \lambda_{\rm out}=1/R.
+ \tag{2}
+\]
+For first-phase slot $r_i+j$ the forecast is $i-1+f_{i,j}$; exactly the previous $i-1$ choice jobs are certainly active, none of the later choice jobs is active, and job $i$ is active if its selected index is at most $j$. For second-phase slot $L+r_i+j$ set the forecast to $p-i+f_{i,j}$; the later $p-i$ choice jobs are certainly active, the earlier jobs have finished, and job $i$ is active exactly when its selected index exceeds $j$. The fixed additional jobs to be specified below occur outside these windows.
+
+By (1)--(2), at either kind of window slot the effective net energy is
+\[
+ \begin{cases}
+ f_{i,j},&\text{if choice job $i$ is inactive},\\
+ R(f_{i,j}-1),&\text{if choice job $i$ is active}.
+ \end{cases}
+ \tag{3}
+\]
+The inactive increment minus the active increment is exactly
+\[
+ f_{i,j}-R(f_{i,j}-1)=\Delta_{i,j}.
+ \tag{4}
+\]
+In particular all effective increments in the two phases are between $-R$ and $1$.
+
+For a schedule choosing list indices $j_i$, put
+\[
+ X=\sum_i(a_{i,j_i}-a_{i,0}).
+\]
+For the baseline in which every job has its earliest start (all indices zero), define the known rationals
+\[
+ P_0=\sum_{i,j}R(f_{i,j}-1),\qquad
+ Q_0=\sum_{i,j} f_{i,j}.
+\]
+In the first phase the earliest-start job is active throughout its start window. Delaying it to index $j_i$ changes the contribution of exactly the positions $0,\ldots,j_i-1$ from active to inactive. By (4) their increment difference sums to $a_{i,j_i}-a_{i,0}$. Conversely in the second phase the earliest-end job is inactive throughout its end-exclusive window. Delaying the end to index $j_i$ changes exactly the same number of positions from inactive to active, with the opposite effect. Thus the \emph{unclipped} cumulative net energies of the two phases are respectively
+\[
+ P_0+X,\qquad Q_0-X.
+ \tag{5}
+\]
+The next section ensures that the battery does not clip these window increments and uses (5) to test the sum.
+
+\section{Three fixed jobs and a reset enforce equality}
+Choose
+\[
+ A=R(M+p+1),\qquad b_0=4A,\qquad b_c=b_\ell=8A.
+ \tag{6}
+\]
+These are positive integer battery parameters. Since there are $M$ slots per phase and each increment lies in $[-R,1]$, the absolute value of any partial cumulative net energy inside a phase is at most $RM<A$. Also
+\[
+ |P_0|\le RM,\quad |Q_0|\le RM,\quad
+ 0\le V'\le A_{\max}\le R(M-p)\le RM.
+ \tag{7}
+\]
+A phase that starts at battery level $b_0$ therefore stays strictly between $3A$ and $5A$, strictly inside the allowed interval $[0,8A]$. The charging increment cap is at least every nonnegative increment. Hence neither of the two truncations in (1) changes the increments during either phase, once it starts at $b_0$.
+
+We complete the input by adding three jobs with a fixed start, each of unit length and with release equal to deadline. The forecast at the corresponding slots is zero.
+
+\paragraph{First inequality, at slot $M+1$.}
+All choice jobs are active, of total demand $p$. Define
+\[
+ D_1=b_0+P_0+V',\qquad e^{(1)}=D_1/R-p.
+\]
+The fixed job at this slot has demand $e^{(1)}>0$: (6)--(7) imply $D_1>3A>Rp$. With zero forecast, effective net energy is $-R(p+e^{(1)})=-D_1$. By (5) and (6) the battery just before this slot is $b_0+P_0+X$. Therefore its battery after the slot is exactly $X-V'$ (the upper capacity cap cannot bind on a negative increment). Feasibility at this point implies $X\ge V'$.
+
+\paragraph{Reset at slot $M+2$.}
+There is no new job at this slot and all $p$ choice jobs are active. Set the forecast to $p+b_c$. The net and effective net energies are exactly $b_c$. For a schedule that was feasible after the preceding slot, the battery is nonnegative. Formula (1) with $b_\ell=b_c$ gives battery exactly $b_c$ after the reset, independently of the earlier choices. This does not allow an infeasible negative level after slot $M+1$ to pass the decision condition, which is checked at every slot boundary.
+
+\paragraph{Initialize the second phase, at slot $M+3=L$.}
+The second fixed job has demand
+\[
+ e^{(2)}=(b_c-b_0)/R-p>0.
+\]
+Indeed $b_c-b_0=4A>Rp$. All choice jobs are still active and the forecast is zero, so the effective net energy is exactly $-(b_c-b_0)$. This brings the battery from $b_c$ to $b_0$ before slot $L+1$, with no cap or feasibility problem.
+
+\paragraph{Second inequality, at slot $\tau=L+M+1$.}
+No choice job remains active. The third fixed job has demand
+\[
+ D_2/R,\qquad D_2=b_0+Q_0-V'>0.
+\]
+Positivity follows from (6)--(7), since $D_2>2A$. The effective net energy at this zero-forecast slot is $-D_2$. The battery begins this slot at $b_0+Q_0-X$ by (5) and the unclipped second-phase argument. Its level at $\tau+1$ is exactly $V'-X$. Feasibility at the final battery boundary implies $X\le V'$.
+
+Hence every feasible schedule must satisfy $X=V'$, and the selected list values sum to $V$. Conversely, if a list choice sums to $V$, place its job at the specified index, and the three fixed jobs at their only legal times. The window phases stay strictly within capacity and above zero; the first and final drain leave exactly zero; the reset and middle drain are feasible. Thus every battery boundary in (1), including $\tau+1$, is nonnegative. The resulting schedule is feasible. This proves equivalence and constructive recovery.
+
+All time slots are explicitly specified: the two windows cover $1,\ldots,M$ and $L+1,\ldots,L+M$; the three intermediate slots and the last slot are as above. The only non-unit-length jobs are the $p$ choice jobs, each of length $L$. Their demands are equal to one, and their legal start windows are disjoint. The total number of jobs is $p+3$; the horizon $2M+4$ is linear in the number of list entries, not the numeric magnitude of those entries.
+
+\section{Lossless realization using a charging cap}\label{lossless}
+We now prove the second restriction in Theorem~\ref{main}, with $\lambda_{\rm in}=\lambda_{\rm out}=1$. It uses the same list-sum instance and the same sorted lists, indexes $r_i$, $M$, target offset $V'$, differences $\Delta_{i,j}$ and integer $R$ as above. Here all choice jobs have constant demand $R$. Choose
+\[
+ A=R(M+p+1),\quad b_0=4A,\quad b_c=8A,\quad b_\ell=R.
+\]
+Let $J=b_c/R=8(M+p+1)$, an integer, and redefine the common choice-job length and total time horizon by
+\[
+ L=M+J+2,\qquad \tau=L+M+1.
+\]
+The choice job $i$ has release $r_i$ and deadline $r_i+m_i+L-2$, exactly as before with this new $L$. Thus the start and end-exclusive windows remain $[r_i,r_i+m_i-1]$ and $[L+r_i,L+r_i+m_i-1]$ respectively; all $p$ choice jobs are active for each intermediate slot $M+1,\ldots,L$.
+
+For position $j$ of either kind of window now put
+\[
+ f_{i,j}=2R-\Delta_{i,j}\in[R,\,2R-1].
+\]
+The first-phase forecast at $r_i+j$ is $(i-1)R+f_{i,j}$ and the second-phase forecast at $L+r_i+j$ is $(p-i)R+f_{i,j}$. The other active jobs contribute the corresponding fixed baseline exactly as in the first construction. When job $i$ is inactive the net energy is $f_{i,j}\ge R$, so the per-slot charging increment is $R$ by the cap $b_\ell=R$. When it is active the net energy is $f_{i,j}-R=R-\Delta_{i,j}\in[0,R-1]$, so the charging increment is precisely $R-\Delta_{i,j}$. Thus the difference between inactive and active increments is again exactly $\Delta_{i,j}$, now with lossless efficiencies. The two baseline cumulative increments are
+\[
+ P_0=\sum_{i,j}(R-\Delta_{i,j}),\qquad Q_0=MR .
+\]
+Consequently the capped increments summed over the first and second phases are $P_0+X$ and $Q_0-X$ respectively, by the same telescoping proof of (5). Both phases contain $M$ slots, each actual capped increment between zero and $R$. Starting at $b_0$, the battery during each such phase stays in $[4A,5A)$, with no capacity saturation and no negative state. In contrast to the first construction, charging-speed clipping is essential inside these windows and has already been accounted for.
+
+The three fixed unit-length jobs are now placed at slots $M+1$, $L$, and $\tau$, with zero forecast there. The first has demand
+\[
+ e^{(1)}=b_0+P_0+V'-pR>0 .
+\]
+All choice jobs are active at slot $M+1$, so the battery afterwards is $X-V'$. This enforces $X\ge V'$ just as before, since the update (1) does not cap negative increments by the positive charging limit.
+
+The reset consists of $J$ consecutive slots $M+2,\ldots,M+J+1=L-1$. At each of these, set forecast $pR+R$ and add no fixed jobs. All $p$ choice jobs are active, of total demand $pR$, so the net increment is $R$ per slot. Any feasible nonnegative level from the first test is brought to the exact capacity $b_c$ by these $J=b_c/R$ slots; earlier saturation is harmless here. The positivity condition after the first test is necessary independently of the reset.
+
+At slot $L$ use the second fixed job of demand
+\[
+ e^{(2)}=b_c-b_0-pR>0.
+\]
+Again all choice jobs are active, so the total demand is $b_c-b_0$ and the update brings the battery from $b_c$ to $b_0$. This starts the second window phase at the required level. Finally at slot $\tau$ all choice jobs have finished, and the third fixed job has demand
+\[
+ e^{(3)}=b_0+Q_0-V'>0 .
+\]
+As $0\le V'\le A_{\max}\le R(M-p)<A$, and $P_0,Q_0\ge0$, all three displayed fixed demands are strictly positive (in particular $b_0>pR$). After the last drain the battery is exactly $V'-X$, enforcing $X\le V'$. Conversely if the selected values sum to the target, both drain tests leave zero, and the phases, reset, and middle drain are feasible as established. Thus every battery boundary is nonnegative if and only if the list choices sum to $V$.
+
+All forecasts, battery data, demands and efficiencies in this realization are integers (the efficiencies equal one). The number of jobs is still $p+3$ and all choice jobs have a common positive length $L$ and demand $R$. The longer reset increases the explicit time horizon to $2M+J+3$, still $O(M+p)$ independently of the value $R$. All numeric bit lengths are polynomial because $R$ is just the maximum list gap or two. This proves the claimed lossless W[1]-hardness with an input charging increment cap; the first construction gives the alternative $b_\ell=b_c$ restriction.
+
+\section{Encoding and complexity}
+The integer $R$ depends on the gaps of the binary-encoded lists, so its bit length is polynomial in the list input, including for large gaps. Every $f_{i,j}$ has denominator dividing $R-1$; sums $P_0,Q_0$ have the same denominator bound. The three fixed demands have denominators dividing $R(R-1)$. All forecasts are nonnegative, all job demands positive, and the initial and capacity parameters are ordinary nonnegative integers. Multiplying all demands, forecasts, battery levels and caps by the common positive integer $R(R-1)$ preserves (1) and feasibility by homogeneity, leaves the two efficiencies unchanged, and makes all those data integral if desired. Every time index, job length, deadline and number of array entries is polynomially bounded in the list input size, while all numeric bit lengths are polynomial; no long binary-encoded time horizon or succinct forecast is used.
+
+Both constructions following Lemma~\ref{lists} are polynomial time and map a $k$-colored clique instance to an AbS instance with $p+3=k+\binom k2+3$ jobs (or a fixed one-job no-instance in an immediate no-case). Each is a parameterized many-one reduction. Membership of AbS in XP under parameter $n$ follows from enumerating all start combinations, as in Observation 11 of the original paper; our theorem shows that dependence cannot in general be replaced by an FPT time bound unless the usual complexity classes collapse. In particular this result resolves Question (Q1) in the general model, proving Theorem~\ref{main}.
+
+\section{Prior scope}
+The original proof of Theorem 8 of \cite{BFH} (Appendix B.2, printed pp.~23--24) already uses the charge gained by a delayed start and the later consumption of the same job to enforce a Partition equality; we credit that underlying two-sided battery mechanism. It uses one job for each item and only two legal starts. Our additional ingredient is the arbitrary-list encoding: a single common-demand job has many candidate start offsets, with arbitrary binary-encoded successive differences realized by variable forecasts, either through unequal input/output efficiencies in (2)--(4), or through a charging increment cap with lossless efficiencies in Section~\ref{lossless}. The two independent feasibility tests are separated by a full recharge and fixed middle drain, with explicit headroom preventing saturation in either value-encoding phase. This produces hardness with the number of jobs bounded solely in the source clique parameter. In particular, the prior no-battery FPT theorem is not contradicted, and we do not claim hardness under lossless efficiencies and full one-step recharge simultaneously, or under uniform bounded flexibility.
+
+The companion flexibility-two result \cite{companion} concerns a different question, strong hardness even without a battery (unbounded job lengths) and a bounded-horizon pseudo-polynomial algorithm. Neither that result nor the original battery-free hardness parameterizations imply this number-of-jobs theorem. Conventional primary literature searches, the exact source and related phrases in the direct WRS full-text archive (93,134 pages; zero matches for 2607.03260 and for autarky scheduling), and indexed archive searches through 23 December 2026 found no matching result. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{BFH} R. Bredereck, T. Fluschnik and K. Heeger,
+Scheduling Tasks Towards Energy Autarky: Benefits and Computational Costs of Flexibility,
+ESA 2026, LIPIcs 388, 10:1--10:21, \href{https://doi.org/10.4230/LIPIcs.ESA.2026.10}{DOI 10.4230/LIPIcs.ESA.2026.10};
+\href{https://arxiv.org/abs/2607.03260v1}{arXiv:2607.03260v1}, Sections 3, 7.1, 9 and Appendix B.2.
+\bibitem{Cygan}
+M. Cygan, F. Fomin, L. Kowalik, D. Lokshtanov, D. Marx, M. Pilipczuk, M. Pilipczuk and S. Saurabh,
+\emph{Parameterized Algorithms}, Springer, 2015.
+\bibitem{companion}
+B. Stone, Strong hardness and pseudopolynomial tractability in energy-autarkic scheduling with two possible starts, companion manuscript, 23 December 2026.
+\end{thebibliography}
+\end{document}

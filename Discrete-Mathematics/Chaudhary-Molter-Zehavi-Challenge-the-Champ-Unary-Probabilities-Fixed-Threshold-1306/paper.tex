@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Unary-probability challenge-the-champ bribery is NP-complete\\even at threshold one half}
+\author{Blake Stone}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Chaudhary, Molter and Zehavi (IJCAI 2024; JAIR 2025) ask whether Constructive Bribery for Challenge the Champ Tournaments remains NP-hard when probabilities are encoded in unary and bribe values in binary, a question originating in work of Mattei et al.\ (2015). We establish NP-completeness even with a fixed winning-probability threshold $1/2$, every individual probability's numerator and denominator in unary, and at most one positive-cost option per challenger. The construction uses ratios of small primes to encode exact cover and a telescoping sequence of fixed-probability challengers to normalize the success threshold without exponentially large unary data. A certified truncated-logarithm construction gives exact integer costs. We separately verify hardness in the original common-discretization model with arbitrary binary rational threshold, a consequence also obtainable from earlier product-knapsack work. We distinguish these two encoding restrictions and do not claim hardness under their simultaneous combination with a fixed threshold.
+\end{abstract}
+
+\section{Problem and prior scope}
+
+A challenge-the-champ tournament has a designated initial champion $e^*$ and a fixed sequence of challengers. Each challenger meets the current champion once, becoming the next champion if it wins. The final champion wins the tournament. Thus $e^*$ wins if and only if it wins every match against the challengers in order. The exact model in Chaudhary, Molter and Zehavi~\cite[Definition~2 and Section~2]{CMZ} supplies a bribe vector of price--probability pairs for each challenger, where the probability is that the challenger loses to $e^*$. We choose one entry per vector; the entry for no bribe has price zero. The total price must not exceed the budget $B$, and the product of chosen probabilities must be at least the given threshold $t$. The prices and budget are nonnegative integers. All probabilities are rational numbers in $[0,1]$.
+
+The 2025 journal version of~\cite{CMZ}, Section~5, p.~7:16, explicitly asks whether this problem is NP-hard for unary-encoded probabilities and binary bribe values, citing~\cite{MGKM}. It also asks the corresponding product-knapsack question. The latter follows from prior work of Pferschy, Schauer and Thielen~\cite[Theorem~2]{PST}: their reduction from strongly NP-hard Product Partition preserves the input integers as item profits, with binary-encoded logarithmic weights. Thus we do not claim priority for unary-profit product-knapsack hardness. Our main result uses a different normalization to restrict even the probability threshold.
+
+Mattei et al.~\cite[Section~3.1]{MGKM} use a common probability grid of step $1/(k+1)$ with $k$ written in unary. Individual unary rational encoding allows different denominators, and is not equivalent to requiring their least common multiple to be polynomial. Our principal theorem uses individual unary rational numbers and a fixed threshold, and our second theorem below treats the original common-grid model with an unrestricted binary rational threshold. This distinction avoids claiming a common-grid fixed-threshold result.
+
+\begin{theorem}\label{fixed}
+Constructive Bribery for Challenge the Champ Tournaments is NP-complete when each probability is represented by its numerator and positive denominator in unary, prices and budget are binary integers, and the target threshold is fixed at $1/2$. This holds even when every challenger has either a single no-bribe option or exactly two options, the second of which has positive price and probability one.
+\end{theorem}
+
+\section{Prime ratios for exact cover}
+
+We reduce from Exact Cover by 3-Sets (X3C)~\cite{GJ}, with universe $X$ of $n=3q$ elements and a list $S_1,\ldots,S_m$ of three-element subsets. The aim is to choose a sublist whose members cover each element exactly once. If the universe is empty the answer is yes; if an element lies in no set the answer is no, and these elementary inputs can go to fixed yes/no tournament instances. Henceforth $n,m\ge1$ and
+\[
+ d_u=\#\{i:u\in S_i\}\ge1,\qquad
+ K=\sum_{u\in X}(d_u-1)=3m-n\ge0,\qquad J=K+1.
+\]
+
+Choose an integer $P>2J$ and distinct primes $p_u$ in $(P,2P)$, with $P$ polynomially bounded in $n+m$. To do this, start with $P=\max(4,2J+1,n^2)$ and double until the interval contains $n$ primes. The prime number theorem guarantees that for all sufficiently large $P$ the interval has at least $cP/\log P$ primes for some absolute $c>0$. The search therefore uses $P$ at most a polynomial in $n+m$ (enlarging the constant for finite small cases). Sieving the integers through $2P$ determines the primes deterministically in polynomial time. All selected primes are odd.
+
+Set
+\[
+ g_u=\frac{p_u}{p_u-1},\qquad
+ g_i=\prod_{u\in S_i}g_u,\qquad
+ g_*=\prod_{u\in X}g_u .
+\]
+For any sublist indexed by $A\subseteq\{1,\ldots,m\}$ write $g(A)=\prod_{i\in A}g_i$.
+
+\begin{lemma}\label{cover}
+$g(A)=g_*$ if and only if $A$ indexes an exact cover.
+\end{lemma}
+\begin{proof}
+None of the selected primes divides any denominator $p_v-1$. Indeed $p_v-1$ is even and smaller than $2P$; if the odd prime $p_u>P$ divided it, the complementary factor would be even and at least two, giving a number larger than $2P$. The exponent, or $p_u$-adic valuation, of $g(A)$ is therefore exactly the number of selected sets containing $u$, while that of $g_*$ is one. Equality forces each of those numbers to equal one, which is exactly the desired cover. Conversely an exact cover gives equality directly.
+\end{proof}
+
+\section{Certified integer prices}
+
+We now enforce the opposite weak inequality to the probability threshold by means of a budget. All logarithms in this section are natural. Put
+\[
+ R=(2P)^{3m+n},\qquad M=4(m+1)(R+1).
+\]
+If $g(A)>g_*$, their ratio can be written as a quotient of two positive integers, each at most $R$: simply cross-multiply the products in their definitions, without needing cancellation. Consequently
+\[
+ \log(g(A)/g_*)\ge \log(1+1/R)\ge \frac1{R+1}.
+ \tag{1}
+\]
+The last bound follows by integrating $1/x$ on $[1,1+1/R]$.
+
+There is no exact real-arithmetic oracle in the construction. For a selected prime $p$ use the rational partial sum
+\[
+ L_h(p)=\sum_{r=1}^h\frac1{r p^r}.
+\]
+It satisfies
+\[
+ 0\le \log\frac p{p-1}-L_h(p)
+ =\sum_{r>h}\frac1{r p^r}<2^{-h},
+ \tag{2}
+\]
+by the logarithm power series and a geometric majorant using $p\ge3$. Choose a positive integer $h$ so that $(3m+n)2^{-h}<1/M$, for instance by integer doubling. Thus $h=O(\log M+\log(m+n))$. Define
+\[
+ \widetilde\ell_i=\sum_{u\in S_i}L_h(p_u),\qquad
+ \widetilde\ell_*=\sum_{u\in X}L_h(p_u),\qquad
+ w_i=\lfloor M\widetilde\ell_i\rfloor,\qquad
+ B=\lceil M\widetilde\ell_*+1\rceil .
+\]
+All computations here are rational and integer ones. Each partial sum has polynomial bit length: the denominator of the term $1/(r p^r)$ has $O(\log r+r\log p)$ bits, and even taking products of these denominators across all terms and all elements gives polynomial bit length. Thus the exact floors and ceiling use polynomial-time integer arithmetic. All $w_i$ are positive, since each $\widetilde\ell_i\ge1/(2P)$ and $M>2P$. The binary lengths of $R,M,B,w_i$ are polynomial in the X3C input.
+
+Equation (2) implies the inequalities
+\[
+ w_i\le M\log g_i<w_i+2,\qquad
+ M\log g_*\le B<M\log g_*+2 .
+ \tag{3}
+\]
+Consequently if $g(A)=g_*$, the subset has total price at most $B$. If $g(A)>g_*$, equations (1)--(3) instead give
+\[
+ \sum_{i\in A}w_i>
+ M\log g(A)-2m
+ \ge M\log g_*+4(m+1)-2m
+ >B .
+ \tag{4}
+\]
+We conclude that every affordable subset satisfies $g(A)\le g_*$, whereas every exact-cover subset is affordable.
+
+\section{Normalization with fixed-probability challengers}
+
+For each set $S_i$ create a challenger with bribe vector
+\[
+ \bigl((0,g_i^{-1}),(w_i,1)\bigr).
+\]
+These options are increasing in price and probability as required. A chosen bribe multiplies the champion's probability against that player by $g_i$. The initial product of probabilities against all these challengers is
+\[
+ \prod_i g_i^{-1}=\prod_{u\in X}g_u^{-d_u}.
+\]
+The naive threshold for an exact cover is $\prod_u g_u^{1-d_u}$. This product is a short \emph{binary} rational, but its unary numerator and denominator may have exponential length. We remove that obstruction by adding only polynomially many fixed-probability players.
+
+Take a list $u_1,\ldots,u_K$ containing element $u$ exactly $d_u-1$ times. Define $v_j=2J-j+1$ for $j=1,\ldots,J+1$, so $v_1=2J$, $v_{J+1}=J$ and $v_{j+1}=v_j-1$. For $j=1,\ldots,K$ create a further challenger whose sole option is
+\[
+ \left(0,\,g_{u_j}\frac{v_{j+1}}{v_j}\right).
+\]
+This probability is at most one, since
+\[
+ \frac{p_{u_j}}{p_{u_j}-1}\frac{v_j-1}{v_j}\le1
+ \quad\Longleftrightarrow\quad v_j\le p_{u_j},
+\]
+and $v_j\le2J<P<p_{u_j}$. It is positive. Add a last fixed challenger with sole option $(0,v_{J+1}/v_J)$, so altogether there are $J=K+1$ added challengers, including when $K=0$. Their probability product is exactly
+\[
+ \left(\prod_{u\in X}g_u^{d_u-1}\right)
+ \left(\prod_{j=1}^J\frac{v_{j+1}}{v_j}\right)
+ =\frac12\prod_{u\in X}g_u^{d_u-1}.
+ \tag{5}
+\]
+All individual numerator and denominator sizes are polynomial as integers: the first $m$ challenger probabilities have numerators and denominators at most $(2P)^3$; additional challenger probabilities have numerators and denominators at most $4PJ$. All can thus be written in unary in polynomial time, with or without reduction of fractions. None of the fixed challengers introduces a choice or a positive cost. The tournament has $m+J$ challengers and its target is the fixed unary rational number $t=1/2$.
+
+For any sublist $A$ of bribed set challengers, the actual overall probability of $e^*$ winning the tournament is
+\[
+ \left(\prod_i g_i^{-1}\right)g(A)\,
+ \frac12\prod_{u\in X}g_u^{d_u-1}
+ =\frac{g(A)}{2g_*}.
+ \tag{6}
+\]
+This expression is a genuine product of probabilities each at most one. It holds for every fixed challenger order, since $e^*$ wins exactly when every such match is won. The probability target therefore demands $g(A)\ge g_*$. By (4) the budget permits only $g(A)\le g_*$. Combining these facts, a feasible bribery must satisfy equality, which by Lemma~\ref{cover} is an exact cover. Conversely an exact cover attains $1/2$ by (6) and meets the budget by (3).
+
+The resulting instance has polynomial unary probability encoding size and binary cost encoding size. It uses exactly the option types asserted. Membership in NP follows by recording one option per challenger, adding prices and comparing the product of rational probabilities by exact integer multiplication: product numerator and denominator bit lengths are bounded by the sums of input bit lengths. This completes the proof of Theorem~\ref{fixed}. The result is weak NP-completeness in the usual sense since the earlier pseudopolynomial budget algorithm applies; we do not claim hardness with unary costs and budget.
+
+\section{Common probability grid with binary threshold}
+
+For clarity, the original model of~\cite{MGKM} places all match probabilities on a common grid of unary discretization. We give the following separate statement. It is also a direct consequence of earlier positive-profit product-knapsack hardness with unary profits and binary weights: map profit $a_i$ to a probability increase from $1/Q$ to $a_i/Q$ for a common polynomial integer $Q\ge\max_i a_i$, and scale the exact product threshold by $Q^{-m}$. We spell out a self-contained variant using the above exact-cover encoding to avoid any ambiguity about rounding or strict comparison.
+
+\begin{theorem}\label{grid}
+The constructive bribery decision problem in a challenge tournament is NP-complete with a common probability grid of step $1/Q$, $Q$ given in unary, binary prices and budget, and an arbitrary binary rational threshold. This holds for either a weak or strict probability comparison, and the full grid price table may be required explicitly.
+\end{theorem}
+
+\begin{proof}
+Use the same X3C instance, prime values, costs and budget from the previous sections. Set $Q=(2P)^3$ and write
+\[
+ a_i=\prod_{u\in S_i}p_u,\qquad
+ b_i=\prod_{u\in S_i}(p_u-1).
+\]
+Make the $i$th challenger have free probability $b_i/Q$ and paid probability $a_i/Q$ at cost $w_i$. Both probabilities lie on the common grid with polynomial denominator $Q$, and their ratio is exactly $g_i$. The product of match probabilities is
+\[
+ \frac{\prod_i b_i}{Q^m}\,g(A).
+\]
+An exact cover gives numerator
+\[
+ T=\prod_{u\in X}p_u(p_u-1)^{d_u-1},
+\]
+a positive integer at most $Q^m$ because each $d_u\ge1$ and each factor is at most $2P$. For the weak comparison use threshold $T/Q^m$; for the strict comparison use $(2T-1)/(2Q^m)$. The probability has an integer numerator over $Q^m$, so in both cases the threshold test is equivalent to requiring $g(A)\ge g_*$. Equations (3)--(4) and Lemma~\ref{cover} give the equivalence to X3C.
+
+If the original full price table is required, assign price $w_i$ to all grid improvements of the champion's probability above the free value and at most $a_i/Q$, and price $B+1$ for every still larger improvement. Any affordable intermediate improvement is weakly dominated by the intended paid option. If $w_i>B$, neither paid nor intermediate option is affordable. All other pairwise match probabilities may be arbitrary legal grid values with complementary reverse probabilities; set all their positive bribes beyond budget. They do not affect the event that the initial champion wins every match. The full table has polynomial size because $Q$ is polynomial. Both threshold choices are binary rationals of polynomial bit length; no unary encoding for these particular thresholds is asserted. NP membership follows as before.
+\end{proof}
+
+\section{Scope and conclusion}
+
+Theorem~\ref{fixed} answers the unary-probability question of the newer bribe-vector model even with a constant threshold whose encoding is itself unary. The normalization in (5) is the distinguishing ingredient; merely rescaling unary profits by a common denominator would normally produce an exponentially large unary threshold numerator or denominator. Theorem~\ref{grid} addresses the original common-discretization model for its arbitrary rational threshold, consistent with and obtainable from earlier product-knapsack work. We do not claim that the two restrictions (common polynomial grid and fixed threshold) hold simultaneously in our reduction.
+
+Targeted conventional and indexed archive/author/source searches and repository source-ID checks did not locate a matching earlier fixed-threshold individual-unary-probability hardness result. Archive coverage remains incomplete and priority provisional. The related Product Knapsack question Q062 of Reduction Research~\cite{RR} must be distinguished from Theorem~\ref{fixed}; the prior Product Partition reduction is credited above.
+
+\begin{thebibliography}{9}
+\bibitem{CMZ} J. Chaudhary, H. Molter and M. Zehavi, Parameterized Analysis of Bribery in Challenge the Champ Tournaments, \emph{Journal of Artificial Intelligence Research} 83 (2025), Article 7, 18 pp., DOI \href{https://doi.org/10.1613/jair.1.17239}{10.1613/jair.1.17239}; preliminary version IJCAI 2024, pp.~2704--2712, arXiv:2403.17587.
+\bibitem{MGKM} N. Mattei, J. Goldsmith, A. Klapper and M. Mundhenk, On the Complexity of Bribery and Manipulation in Tournaments with Uncertain Information, \emph{Journal of Applied Logic} 13 (2015), 557--581, DOI \href{https://doi.org/10.1016/j.jal.2015.03.004}{10.1016/j.jal.2015.03.004}, Sections~3.1--3.2 and 4.2.1.
+\bibitem{PST} U. Pferschy, J. Schauer and C. Thielen, Approximating the Product Knapsack Problem, \emph{Optimization Letters} (2021), DOI \href{https://doi.org/10.1007/s11590-021-01760-x}{10.1007/s11590-021-01760-x}; arXiv:1901.00695, Theorem~2 (in the preprint).
+\bibitem{GJ} M. R. Garey and D. S. Johnson, \emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}, W. H. Freeman, 1979, Problem SP2 (Exact Cover by 3-Sets).
+\bibitem{RR} Reduction Research, Q062, Product Knapsack with unary profits and binary weights, \url{https://codingthrust.github.io/problem-reductions/open-questions/unary-profit-product-knapsack.html}, status inspected December 23, 2026.
+\end{thebibliography}
+\end{document}
