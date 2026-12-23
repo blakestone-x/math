@@ -5,6 +5,8 @@ A small selection of integrated, independently internally audited manuscripts, a
 | Manuscript | Mathematical scope | Verification |
 |---|---|---|
 | [Riis arithmetic classification, Q2 and rational decision](Riis-Arithmetic-Rational-Pattern-Races/README.md) | Two full named questions and general rational algorithm | Independent component and integrated audits; pinned proof and code supplement |
+| [Persistent polymatroidal weak-saturation gaps](Persistent-Polymatroidal-Weak-Saturation-Gaps/README.md) | Graphs, every sparseness, normalized multigraph multiplicity | Independent integrated proof and exact certificates |
+| [Restricted submodularity and maximal matroids](Restricted-Submodularity-Maximal-Matroids/README.md) | Refined valuation disproof, unbounded rank gap and graph-orbit example | Independent integrated proof and exact certificates |
 | **[Matroid base-polytope non-unimodality: sharp thresholds and quantitative connectivity](Matroid-Base-Polytope-Face-Vector-Shape/README.md)** | Full Q3.4 negative, sharp sparse-paving minima, real representation and simultaneous connectivity/peaks | Independent integrated and component audits, exact certificate replays |
 | [Ferroni–Schröter face enumeration](Ferroni-Schroeter-Face-Enumeration/README.md) | Complete Problem 3.1 formula and Problem 3.5 counterexamples including rank three | Independent integrated audit and exact seven-case checker |
 | [Huang–Ji–Yin gap spectra](Huang-Ji-Yin-Gap-Spectra/README.md) | Monomial and rational Schur–Agler classes; unrestricted problem open | Independent integration audit |

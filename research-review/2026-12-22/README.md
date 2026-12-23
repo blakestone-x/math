@@ -577,3 +577,10 @@ Additional audited results will be added in subsequent batches.
 - Bouthat–Tripathi [sharp fixed-k orbit asymptotic](../../Combinatorics/Bouthat-Tripathi-Orbit-Convergence-0229/README.md), [centralizer-power sharp maximum](../../Combinatorics/Bouthat-Tripathi-Centralizer-Power-Ratio-0230/README.md).
 
 - [Liwski–Mohammadi refined Conj6.11 full negative](../../Matroid-Theory/Liwski-Mohammadi-Refined-Valuation-Disproof-0242/README.md), analytical rank-two example and exact independent checks.
+
+- [Refined valuation unbounded gap](../../Matroid-Theory/Liwski-Mohammadi-Refined-Valuation-Unbounded-Gap-0245/README.md), unique maximal rank two.
+- [Integrated weak saturation gaps](../../papers/Persistent-Polymatroidal-Weak-Saturation-Gaps/README.md) and [restricted maximal-matroid valuations](../../papers/Restricted-Submodularity-Maximal-Matroids/README.md).
+- [Bouthat–Tripathi P6 joint canonical limits](../../Combinatorics/Bouthat-Tripathi-Powered-Random-Partition-Limits-0240/README.md).
+- [Actual catalog and sparse separation Lean](../../Combinatorial-Games/Riis-Lean-Actual-Catalog-and-Sparse-Separation-0243/README.md).
+- [Ferroni–Fink sufficient class for Conj4.9](../../Matroid-Theory/Ferroni-Fink-Strictly-Uniformly-Dense-Direct-Sums-0237/README.md), not full direct sum conjecture.
+- [DET Q5 exact odd-even diagonal transfer family](../../Combinatorial-Games/Danai-Ellis-Thanatipanonda-Q5-Odd-Even-Diagonal-Transfer-Family-0241/README.md), not exhaustive classification.

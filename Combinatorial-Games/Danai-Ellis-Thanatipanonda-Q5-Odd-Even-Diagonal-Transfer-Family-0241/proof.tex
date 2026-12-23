@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact Grundy values and primitive diagonal periods for an odd--even subtraction--transfer family}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Danai, Ellis and Thanatipanonda (2026, Question 5) ask why the four-move game with signed moves \((0,-2),(-1,0),(-3,-2),(-2,2)\) has the observed diagonal periodicity in direction \((5,4)\). We give an exact formula for its full Sprague--Grundy array and extend it to a four-parameter family. For every odd \(a\ge3\), positive even \(\beta<a\) and positive integers \(c,b\), the signed moves \((0,-b),(-c,0),(-ac,-b),(-\beta c,b)\) give a purely diagonal-periodic game, with primitive nonnegative period vector \(((a+\beta)c,2b)\). Every nonnegative translation period is a positive integer multiple of this vector. The proof reduces each position to its boundary representative and verifies the exact mex formula by a uniform finite affine-and-parity partition; it does not extrapolate from tested parameter values.
+\end{abstract}
+\noindent\textbf{Status.} Complete symbolic finite-partition proof and exact checker passed an independent internal cold audit and replay. No external peer review or formal verification.
+
+\section{Problem and result}
+In the two-dimensional vector game notation of \cite{det}, a move adds a signed vector, with the result required to have both coordinates nonnegative. The normal-play Sprague--Grundy value is the mex of the values of all legal options. Question 5 in Section 10 of Danai, Ellis and Thanatipanonda asks why the displayed signed move set \((0,-2),(-1,0),(-3,-2),(-2,2)\) appears periodic in the diagonal direction \((5,4)\), and asks for a class of games mimicking two-move periodicity. The following theorem gives exact global periodicity for their example and a four-parameter class, with a closed-form formula for all nim-values and all nonnegative periods. It does not classify every possible four-move vector game with this property. Their horizontal-period Conjecture 8.3 concerns a different family and is not claimed as solved here. Targeted searches on 23 December 2026 for the source question, exact example and periodicity family located no matching general formula; priority remains provisional.
+
+\begin{theorem}\label{main}
+For odd \(a\ge3\), positive even \(\beta<a\), and positive integers \(c,b\), consider the signed move set
+\[
+ \{(0,-b),\,(-c,0),\,(-ac,-b),\,(-\beta c,b)\}.
+\]
+At a position \((X,Y)\) define \(x=\lfloor X/c\rfloor,\ k=\lfloor Y/b\rfloor,\ p=a+\beta\), and
+\[
+ m=\min\left\{\left\lfloor\frac{x}{p}\right\rfloor,\left\lfloor\frac{k}{2}\right\rfloor\right\},
+ \quad r=x-pm,\quad s=k-2m.
+\]
+Then the full Grundy value is
+\begin{equation}\label{formula}
+ G(X,Y)= (r+s)\bmod2 + 2\mathbf 1_{\{r\ge a,\ s\ge1\}}.
+\end{equation}
+In particular the game is periodic from the quadrant origin in the direction \(((a+\beta)c,2b)\). Every nonzero nonnegative vector \((U,V)\) satisfying \(G(X+U,Y+V)=G(X,Y)\) for all \(X,Y\ge0\) is a positive integer multiple of this vector.
+\end{theorem}
+The source figure is \(a=3,\beta=2,c=1,b=2\), giving period \((5,4)\) and explaining its primitive direction, not just a visually matching finite plot.
+
+\section{Reduction to a canonical boundary}
+All additions to the original coordinates are multiples of \(c,b\), respectively. Legality is exactly that the transformed quotient coordinates remain nonnegative after adding the corresponding quotient move. Consequently the game at any original position is isomorphic, via floors and fixed residues, to the quotient position \((x,k)\) whose moves subtract
+\[
+ {\cal M}=\{(0,1),(1,0),(a,1),(\beta,-1)\}.
+\]
+The lexicographic order with \(x\) first, \(k\) second is well-founded for the legal move graph: every move with positive first component reduces \(x\), and the remaining vertical move reduces \(k\). This permits induction and ensures the Grundy recurrence uniquely determines the values. Write the quotient value as \(g(x,k)\).
+
+Given any position, normalize it by \(m=\min(\lfloor x/p\rfloor,\lfloor k/2\rfloor)\). The residual pair \(r,s\ge0\) satisfies \(r<p\) or \(s<2\). Define \(F(r,s)=(r+s)\bmod2+2[r\ge a,\ s\ge1]\). We claim the true mex recurrence is satisfied by assigning value \(F(r,s)\) to the position.
+
+For a move subtracting \((u,v)\in{\cal M}\), if \(m=0\) the move is legal exactly when \(r\ge u\) and \(s\ge v\). If \(m>0\) all four moves are legal, since \(x\ge p>a\) and \(k\ge2\). For each legal move let
+\begin{equation}\label{d}
+ \delta=\min\left\{\left\lfloor\frac{r-u}{p}\right\rfloor,\left\lfloor\frac{s-v}{2}\right\rfloor\right\}.
+\end{equation}
+Its new normalization index is \(m+\delta\), with residuals
+\[
+ r'=r-u-p\delta,\qquad s'=s-v-2\delta.
+\]
+Since \(0\le u\le a<p,\ -1\le v\le1,\ r,s\ge0\), the two floors are at least \(-1\). Also either \(r<p\) or \(s<2\), so their minimum is at most one. Thus \(\delta\in\{-1,0,1\}\), with \(m+\delta\ge0\) for legal moves, \(r',s'\ge0\), and \(r'<p\) or \(s'<2\). This formula applies including moves into and out of the boundary layer \(m=0\).
+
+\section{An exact uniform mex verification}
+We provide the finite partition certificate in detail so no unbounded parameter range is assumed from finite numerical experiments. The needed information for the value of each option \(F(r',s')\) consists of: legality (when \(m=0\)); \(\delta\) in \eqref{d}; the two conditions \(r'\ge a,\ s'\ge1\); and the parity \(r'+s'\). All inequality tests are constant on the following threshold intervals.
+
+In the \(r\) coordinate include thresholds \(0,p,a\) and, for every move \((u,v)\) and \(\delta=-1,0,1\), the thresholds
+\[
+ u,\quad u+p,\quad u+a+p\delta.
+\]
+In the \(s\) coordinate include \(0,1,2\) and the thresholds
+\[
+ v,\quad v+2,\quad v+1+2\delta
+\]
+over the same list. Discard negative thresholds, sort and deduplicate. Partition each nonnegative axis into half-open integer intervals between consecutive thresholds, plus the last unbounded interval. Legality, the normalization domain \(r<p\) or \(s<2\), and the target value's high-bit test \(r\ge a,\ s\ge1\) are fixed on such intervals. The truncated floors \(\min(1,\lfloor(r-u)/p\rfloor)\) and \(\min(1,\lfloor(s-v)/2\rfloor)\) change only at the specified \(u,u+p\) and \(v,v+2\), respectively. Since their minimum is at most one and at least minus one on the normalization domain, they determine \(\delta\) exactly. The remaining thresholds are precisely the tests \(r'\ge a,\ s'\ge1\) for each \(\delta\).
+
+For each interval \([l,h)\), take \(l\) and \(l+1\) if present (for an unbounded interval both). These represent all parities in the interval. Parity of the option sum is
+\[
+ (r'+s')\bmod2=(r+s-u-v-(p+2)\delta)\bmod2.
+\]
+Therefore, for each pair of intervals and each available parity in each, the complete set of option values is constant, separately for \(m=0\) and \(m>0\). It is enough to check the two parities with these representatives.
+
+For clarity, put \(d_0=a-\beta\), a positive odd integer. The nonnegative \(r\)-thresholds, before sorting and removing duplicates, are
+\[
+ 0,\ 1,\ \beta,\ d_0,\ a,\ a+1,\ p,\ p+1,\ 2a,\ a+2\beta,\ 2a+\beta,\ 2a+\beta+1,\ 2a+2\beta,\ 3a+\beta.
+\]
+The \(s\) thresholds simplify to \(0,1,2,3,4\). There are just two possible orders of the nonnegative horizontal thresholds, according to \(a>2\beta\) or \(a<2\beta\), since equality is impossible by parity.
+
+If \(a>2\beta\), the sorted list is
+\[
+ 0,1,\beta,d_0,a,a+1,p,p+1,a+2\beta,2a,2a+\beta,2a+\beta+1,2a+2\beta,3a+\beta.
+\]
+Its successive gaps are
+\[
+ 1,\ \beta-1,\ a-2\beta,\ \beta,\ 1,\ \beta-1,\ 1,\ \beta-1,\
+ a-2\beta,\ \beta,\ 1,\ \beta-1,\ d_0.
+\]
+All are positive; \(\beta\ge2,d_0\ge3\). For interval parity presence it only matters whether \(\beta-1=1\) or at least three, and whether \(a-2\beta=1\) or at least three. These four regimes are represented by \((a,\beta)=(5,2),(7,2),(9,4),(11,4)\).
+
+If \(a<2\beta\), the sorted list before deduplicating is
+\[
+ 0,1,d_0,\beta,a,a+1,p,p+1,2a,a+2\beta,2a+\beta,2a+\beta+1,2a+2\beta,3a+\beta.
+\]
+Its successive gaps are
+\[
+ 1,\ d_0-1,\ \beta-d_0,\ d_0,\ 1,\ \beta-1,\ 1,\ d_0-1,\
+ \beta-d_0,\ d_0,\ 1,\ \beta-1,\ d_0.
+\]
+Zero gaps occur exactly at \(d_0=1\) (deduplication as required). Every other gap's parity presence depends only on whether \(\beta=2\) or at least four, \(d_0=1\) or at least three, and \(\beta-d_0=1\) or at least three. If \(\beta=2\) necessarily \(d_0=1\); otherwise \(d_0=1\) forces the other gap at least three. The four feasible regimes are represented by \((a,\beta)=(3,2),(5,4),(7,4),(9,6)\).
+
+The order and coincidence of every labeled threshold, and the set of parities realized in every interval, are fixed within one of these eight regimes. Threshold parities are fixed because \(a\) is odd and \(\beta\) is even, and every distinct gap of length at least two realizes both parities. Move parities are likewise fixed. The \(s\)-list never varies. Consequently these eight representative parameter pairs cover every realizable inequality/parity predicate pattern for all permitted parameters. This proves exhaustive symbolic coverage; no parameter-size cutoff is assumed.
+
+Here is the complete table of distinct option-value sets obtained by the finite verification, grouped by target value and normalization type. Each displayed option set has mex equal to the target in its row.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Normalization & Target \(F\)& Option sets\\
+\midrule
+\(m=0\)&0& \(\varnothing,\ \{1\},\ \{1,3\}\)\\
+&1& \(\{0\},\ \{0,2\}\)\\
+&2& \(\{0,1\},\ \{0,1,3\}\)\\
+&3& \(\{0,1,2\}\)\\
+\midrule
+\(m>0\)&0& \(\{1\},\ \{1,2\},\ \{1,3\},\ \{1,2,3\}\)\\
+&1& \(\{0\},\ \{0,2\},\ \{0,3\},\ \{0,2,3\}\)\\
+&2& \(\{0,1\},\ \{0,1,3\}\)\\
+&3& \(\{0,1,2\}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+One way to reproduce the exact table with a few lines of integer pseudocode is the following. The function \(\mathrm{rep}\) implements the interval parity representatives just specified.
+\[
+\begin{array}{l}
+\text{for }(a,\beta)\text{ in the eight representative pairs}:\quad p=a+\beta;\\
+\quad\text{for }r\in\mathrm{rep}(R_a),\ s\in\mathrm{rep}(S_a):\\
+\qquad\text{if }r\ge p\text{ and }s\ge2:\ \text{skip};\\
+\qquad\text{for }e\in\{0,1\}:\quad O=\varnothing;\\
+\qquad\quad\text{for }(u,v)\in{\cal M}:\\
+\qquad\qquad\text{if }e=0\text{ and }(r<u\text{ or }s<v):\ \text{skip move};\\
+\qquad\qquad d=\min((r-u)\mathbin{//}p,(s-v)\mathbin{//}2);\\
+\qquad\qquad O\leftarrow O\cup\{F(r-u-pd,s-v-2d)\};\\
+\qquad\quad\text{check }\operatorname{mex}(O)=F(r,s).
+\end{array}
+\]
+Here \(R_a,S_a\) are the threshold lists, \(//\) is mathematical floor division, and \(e=1\) means the original \(m>0\). The checks count, for each \(e\), respectively 64, 72, 80, 88, 46, 62, 80, 88 representative pairs in the displayed parameter-regime order (1160 total). The complete exact Python checker in the supplement implements precisely this enumeration and gives the full option-set count histogram, with no floating-point computations. Its separate direct Grundy recursion over larger parameters is only a regression test. By the preceding symbolic partition proof the table covers every option set for every position and permitted \(a,\beta\). Therefore the candidate satisfies mex everywhere, and induction on the terminating move graph proves \eqref{formula}.
+
+\section{Why the primitive period vector has this direction}
+Translating original \((X,Y)\) by \((pc,2b)\) increments quotient coordinates by \((p,2)\); the normalization index \(m\) increases by exactly one and \(r,s\) are unchanged. Thus the formula proves the claimed pure period on the entire quadrant.
+
+It remains to show there is no other nonnegative period direction. For any fixed quotient row \(k\), as \(x\to\infty\) the normalization uses \(m=\lfloor k/2\rfloor\), so \(s=k\bmod2\), and \(r\) is eventually at least \(a\). Thus the high-value indicator \([G(X,Y)\ge2]\) for sufficiently large \(X\) equals
+\[
+ [\lfloor Y/b\rfloor\text{ is odd}].
+\]
+This square wave in \(Y\) has least period \(2b\), since its zeros and ones each form a single block of length \(b\) in a cycle of length \(2b\). A nonnegative translation period \((U,V)\) of the full array must preserve these eventual row indicators, hence \(V=2bh\) for an integer \(h\ge0\).
+
+Consider the original row \(Y=b\), or quotient row \(k=1\), where the last low-value site (\(G<2\)) is \(X=ca-1\). In row \(Y=b+2bh\), quotient row \(k=2h+1\), formula \eqref{formula} shows that the last low-value site is \(X=c(hp+a)-1\): for all quotient \(x\ge hp\) the normalization has \(m=h,\ r=x-hp,\ s=1\), which is low exactly until \(r=a\), and all smaller \(x\) precede this last low site. If \((U,V)\) preserves every value, the low sites in the first row coincide with the translated-back low sites of the second row for all \(X\ge0\). Their two last low sites must correspond, forcing
+\[
+ ca-1=c(hp+a)-1-U,\qquad U=c hp.
+\]
+Thus all nonnegative period vectors are multiples of \((pc,2b)\), and the zero vector is the only one with \(h=0\). This proves the primitive direction assertion for the scaled family, in particular the source's \((5,4)\). It also gives a structural explanation: the high indicator switches across odd/even vertical quotient rows and its last low location advances by exactly \(p\) horizontal quotient cells when the vertical quotient grows by two.
+
+\section*{Verification limits}
+The proof settles the specific period-direction example and exhibits an infinite class for Question 5, with the stronger exact full-nim-value and primitive-translation descriptions. It does not assert this is the entire class of vector games mimicking two-move periodicity, nor does it settle the source's general horizontal-period conjecture. The finite partition certificate reduces both shape parameters to eight affine threshold-gap and parity regimes. The supplementary exact recursion independently checks a finite sloping rectangle of ordinary legal positions, but only the symbolic partition proof is used for the unbounded theorem.
+
+\begin{thebibliography}{9}
+\bibitem{det} A. Danai, P. Ellis and T. A. Thanatipanonda, \emph{Two Dimensional Subtraction -- Transfer Games}, arXiv:2602.14325v2, February 2026, Section 10, Question 5 and Figure 15. \url{https://arxiv.org/abs/2602.14325}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,7 @@
+# Integrated cold audit — Bouthat–Tripathi Problem 6 (0240)
+
+PASS, final 28,298-byte TeX. I read the prior 28,069-byte integrated TeX and independently audited both proof inputs (0232 Ewens/uniform and 0236 Plancherel); receipts are preserved separately. The integrated text retains all rigorous source statements, bounds and convergence quantifiers, and cites BOO Remark2.11 on orthogonal projection.
+
+I requested two precise clarifications: (i) fixed-size de-Poissonization of the residue-specific threshold count itself via one-box Lipschitz bound 1, not only powered profile (Lipschitz m); (ii) independence of residue marks across distinct indices for each modulus, with compatibility and not independence across moduli. Both are now included verbatim. An exact string comparison applying only those two replacements to the prior read text equals the complete final TeX, confirming no other changes. All mathematics and attribution PASS.
+
+The fixed-size Plancherel arithmetic law and deterministic joint powered height profiles are proved; the Ewens common arithmetic fragmentation limit and independent micro count process are proved; the uniform partition conditioned geometric model gives explicit deterministic powered profiles. This answers leading asymptotic joint shapes for the three named canonical measures, including Plancherel specifically posed in Bouthat–Tripathi Problem 6. No arbitrary-measure, finite-size or fluctuation claim. No external actions.
