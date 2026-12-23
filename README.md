@@ -10,9 +10,9 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ten selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
-## [Sharp first-passage tail exponents in Lévy random media](Probability/Bianchi-Cristadoro-Pozzoli-Levy-Ladder-Cost-Tail-0628/README.md)
+## [Exact first-passage tail equivalents in Lévy random media](Probability/Bianchi-Cristadoro-Pozzoli-Levy-Ladder-Cost-Regular-Variation-0635/README.md)
 
-**SHARP ORDER — independently internally audited.** Closes the unequal tail-exponent bounds in Bianchi–Cristadoro–Pozzoli (2025) for infinite-mean gaps and symmetric stable-domain control walks, giving comparable powers for ladder length and continuous first passage when β≠1 and exact logarithmic exponent when β=1, with exact moment thresholds. Extends the directional-cost theorem under stated positivity hypotheses. No precise asymptotic equivalent, quenched result or exact Cauchy log multiplier claimed. [Paper](Probability/Bianchi-Cristadoro-Pozzoli-Levy-Ladder-Cost-Tail-0628/paper.pdf) · [Audit](Probability/Bianchi-Cristadoro-Pozzoli-Levy-Ladder-Cost-Tail-0628/AUDIT.md) · [Prior work](Probability/Bianchi-Cristadoro-Pozzoli-Levy-Ladder-Cost-Tail-0628/PRIOR-ART.md).
+**EXACT ASYMPTOTIC EQUIVALENTS — independently internally audited.** Strengthens the audited sharp-order result closing Bianchi–Cristadoro–Pozzoli's published exponent gaps. Both physical first-passage and ladder-length tails are regularly varying with finite positive constants for β≠1 (including finite variance); the constants agree for β>1. The Cauchy case β=1 retains an unresolved logarithmic multiplier. Normal stable-domain and independent heavy-tailed gap assumptions; annealed only. [Equivalent proof](Probability/Bianchi-Cristadoro-Pozzoli-Levy-Ladder-Cost-Regular-Variation-0635/paper.pdf) · [Sharp-order companion](Probability/Bianchi-Cristadoro-Pozzoli-Levy-Ladder-Cost-Tail-0628/paper.pdf) · [Audit](Probability/Bianchi-Cristadoro-Pozzoli-Levy-Ladder-Cost-Regular-Variation-0635/AUDIT.md) · [Prior work](Probability/Bianchi-Cristadoro-Pozzoli-Levy-Ladder-Cost-Regular-Variation-0635/PRIOR-ART.md).
 
 ## [Endpoint moment convergence for unbalanced Pólya urns](Probability/Janson-Unbalanced-Polya-Urn-Finite-Moments-0620/README.md)
 
