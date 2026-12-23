@@ -10,6 +10,14 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Random-edge contact process: exact annealed exponential thresholds](Probability/Xue-Random-Edge-Contact-Process-Exact-Annealed-Exponential-Threshold-1434/README.md)
+
+Resolves the equality question negatively and gives exact thresholds on the ray/line for bounded iid rates and on trees in the subcritical/critical open-cluster regime; no unrestricted infinite-positive-cluster claim. Internally audited; priority provisional.
+
+## [Grid probabilistic metric dimensions: all three exact formulae](Graph-Theory/Geneson-Lu-Worley-Question8-3-Probabilistic-Metric-Grid-Exact-and-Aspect-Ratio-1436/README.md)
+
+Answers Geneson–Lu–Worley Question 8.3 via exact resolving-set characterization and counting, with rectangle aspect-ratio limit laws and all finite moments. The cycle minimizer conjecture is not solved. Internally audited; priority provisional.
+
 ## [Uniformly recurrent graphs have subexponential volume growth](Probability/Windisch-Remark5-4-Uniform-Recurrence-Uniform-Subexponential-Growth-1418/README.md)
 
 Answers Windisch’s 2010 Remark 5.4 in full, with an all-radius uniform quantitative bound; the source’s separate volume-growth assumption is redundant. Internally audited; priority provisional.
@@ -141,6 +149,10 @@ A system-only counterexample and exact finite-group Gaussianity criterion. Credi
 ## [Independent-set shortest reconfiguration: vertex integrity and bounded bandwidth](Graph-Theory/Marin-Vertex-Integrity-Exact-Maximum-Independent-Set-Shortest-FPT-1246/README.md)
 
 **EXACT FPT DISTANCE FOR MAXIMUM INDEPENDENT SETS BY VERTEX INTEGRITY; GENERAL EQUAL-SIZE ENDPOINTS IN XP — dual mathematical audits.** Weighted synchronization of repeated component types preserves optimum token-jumping/sliding distance; arbitrary endpoint orbit counting proves exact XP membership, not unrestricted FPT. [Proof](Graph-Theory/Marin-Vertex-Integrity-Exact-Maximum-Independent-Set-Shortest-FPT-1246/paper.pdf) · [Prior work](Graph-Theory/Marin-Vertex-Integrity-Exact-Maximum-Independent-Set-Shortest-FPT-1246/prior-gate.md). A [separate bounded-bandwidth hardness refinement](Graph-Theory/Marin-Shortest-Independent-Set-Reconfiguration-Bounded-Bandwidth-1235/README.md) proves NP-completeness for unary-length shortest reconfiguration even between maximum independent sets on bounded-bandwidth graphs. Earlier Abbas et al. treewidth-four polynomial-witness hardness is credited; not a first treewidth answer. [Proof](Graph-Theory/Marin-Shortest-Independent-Set-Reconfiguration-Bounded-Bandwidth-1235/paper.pdf).
+
+## [Riis: exact all-length source reduction with explicit certificates](Combinatorial-Games/Riis-Lean-Actual-Adaptive-Q2-Conditional-Reduction-1432/README.md)
+
+**CONDITIONAL ACTUAL ORIGINAL-WORD LEAN THEOREM; INDEPENDENT SOURCE-SCOPE AUDIT.** The original race triangle is excluded at every length if all combined windows through 40, the stated practical-certificate implication and explicit raw Matveev bounds hold. Original lengths 0–15 are unconditionally kernel-checked. All 540 source/object hashes matched audit; no independent fresh full rebuild, remaining hypotheses undischarged, no claim of full Q2 resolution.
 
 ## [Riis: unconditional actual-word medium-scale separation](Combinatorial-Games/Riis-Lean-Actual-Adaptive-Medium-Scale-Gap40-85-1400/README.md)
 
