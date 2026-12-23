@@ -1,5 +1,8 @@
 # Discrete mathematics
 
+- **[Robust circulants: optimal exponential rate with disjoint paths](Robust-Circulants-Disjoint-Paths-0415/README.md)**. Internal mathematical audit; not yet Lean.
+- **[Sun coset structural obstructions and exact quotient-family minima](Sun-Quotient-Structural-Minima-0403-0424/README.md)**. Exact restricted minima, no unrestricted minimum claim.
+
 ## [Optimal large-diameter normalized growth rate](Undirected-Circulants-Optimal-Large-Diameter-Rate-0408/README.md)
 
 Full limiting rate e, with a polynomial factor from the upper coefficient; exact degree and diameter. [New diameter-three lower coefficient](Undirected-Circulants-Cubic-Coupled-Lifts-0401/README.md) (√3−1)/8 gives 46.84% gain over earlier 171/2744. Independently internally audited mathematical proofs, not yet Lean formalized. Fixed-k optimality remains open.

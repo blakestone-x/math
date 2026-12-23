@@ -9,3 +9,5 @@ Thus even the lower coefficient is only a polynomial factor O(k log k) below the
 The finite random signed-cover construction is followed by a cyclic Vandermonde lift, crediting Jia–Shen's congruence-box lemma. The earlier Bevan–Erskine–Lewis (2017) normalized lower bound 1.20431 and the contemporaneous Jia–Shen sharp directed result (whose symmetrization gives the undirected lower rate e/2) are explicitly compared. The exact limiting e answer is undirected and cyclic. Priority remains provisional.
 
 Files: complete TeX, offline compiled PDF, and independent internal mathematical audit. Not external peer review and not formal verification.
+
+**Robust companion:** [Exact exponential growth with multiple internally vertex-disjoint short paths](../Robust-Circulants-Disjoint-Paths-0415/README.md), an independent internally audited theorem.

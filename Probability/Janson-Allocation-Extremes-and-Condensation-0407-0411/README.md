@@ -23,3 +23,7 @@ The critical Cauchy condensation theorem used in Problem 19.31 is due to I. Kort
 
 All proofs here are analytic, with explicit probability and asymptotic estimates. No numerical search, formal axioms, or external software dependency is used in the mathematical arguments. Each TeX file is standalone; run `pdflatex manuscript.tex` in an ordinary TeX Live installation (amsmath, amssymb, amsthm, url packages). The accompanying audit files describe the independent symbolic review. Editorial title, authorship, date, and citation updates were applied after review without changing the audited arguments.
 
+
+**Complement:** [Same-law two-sided maximum counterexamples and fractional profile theorems](../Janson-Fractional-Moments-Lacunary-Complement-0405-0409/README.md), with earlier Cauchy condensation credited.
+
+**Further resolution:** [Universal complete-condensation subsequence](../Janson-Universal-Complete-Condensation-Subsequence-0414/README.md) resolves exact simply generated tree cases of 19.40–19.41 (not arbitrary prescribed allocation total sequences), consistent with the irregular all-order counterexamples above.

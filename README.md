@@ -46,6 +46,14 @@ Original conjectures, exact scope, all proof PDFs, independent internal audits, 
 
 ## New major named results
 
+- **[Janson complete-condensation subsequence for every noncritical tree weight sequence](Probability/Janson-Universal-Complete-Condensation-Subsequence-0414/README.md)**: solves exact simply generated tree regimes of 19.40–19.41, normalized largest degree converges to 1−ν and second largest to zero along some admissible subsequence; not arbitrary preassigned allocation totals.
+
+- **[Robust undirected circulants: disjoint short paths and exact exponential rate](Discrete-Mathematics/Robust-Circulants-Disjoint-Paths-0415/README.md)**: With λ internally vertex-disjoint paths and generator-pair deletion resilience, exact normalized cyclic rate e^(1−β) when log λ/k→β; fixed-k and unrestricted noncyclic optima not claimed.
+- **[Sun disjoint cosets: structural bounds and sharp quotient-family minima](Discrete-Mathematics/Sun-Quotient-Structural-Minima-0403-0424/README.md)**: Sylow-tower gcd-lcm bound, near-uniform obstruction and exact order 288 for groups admitting S4 quotient with specific 6/3/2/1 block pattern (49-coset witness credited to Blake). Separate quotient S3×A4 sharp 432, not global minimality.
+- **[Janson complementary fractional moments and lacunary maxima](Probability/Janson-Fractional-Moments-Lacunary-Complement-0405-0409/README.md)**: Full negative arbitrary-law fractional r<1 extension, positive stable domain, both maximum comparison failures in one law; prior Cauchy condensation credited.
+- **[Borda arbitrary drafts beat the round constant](Combinatorial-Games/Borda-Draft-Problem-7-3-0418/README.md)**: Full negative answer to Problem 7.3 for nontrivial bipartite graphs, not exact unrestricted optimum.
+- **[Hora continuum strict monoidal lifts](Combinatorial-Games/Hora-Continuum-Strict-Monoidal-Lifts-0417/README.md)**: Exact cardinality continuum resolves the finite versus infinite direction of Q5.5; full classification not claimed.
+
 - **[Janson level-width moments](Probability/Janson-Level-Width-Moment-Conjecture-0400/README.md)**: Integer Conjecture 21.1 and fractional uniform profile for all real r≥1 under minimal moment hypothesis; arbitrary infinite-variance r<1 distinct.
 - **[Janson degree-count problem 21.2](Probability/Janson-Degree-Process-Problem-21-2-0402-0404/README.md)**: Full ℓ¹ Gaussian convergence and moments in finite variance and appropriate stable domains; counterexamples to bounded mean/variance remainders and universal centered CLT.
 - **[Janson allocation extremes and condensation](Probability/Janson-Allocation-Extremes-and-Condensation-0407-0411/README.md)**: Seven named problem directions, joint extreme-rank TV, dilute max, sharper negative comparison and counterexamples; prior critical Cauchy condensation credited.

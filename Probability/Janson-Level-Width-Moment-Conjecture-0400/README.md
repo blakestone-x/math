@@ -5,3 +5,5 @@
 [PDF](proof.pdf) · [LaTeX](proof.tex) · [Independent audit](proof-audit.md) · [Janson original survey](https://arxiv.org/abs/1112.0510) · [ADBJ original paper](https://arxiv.org/abs/1011.4121).
 
 No external peer review or Lean formalization claimed; priority provisional.
+
+**Companion:** [Fractional counterexamples and stable-domain positive extensions](../Janson-Fractional-Moments-Lacunary-Complement-0405-0409/README.md), including the negative unrestricted r<1 result.
