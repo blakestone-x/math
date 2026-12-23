@@ -54,8 +54,9 @@ Original conjectures, exact scope, all proof PDFs, independent internal audits, 
 
 ## New major named results
 
+- **[Weighted matroid intersection: one high-girth factor](Matroid-Theory/Weighted-Matroid-Parallel-Conflict-High-Girth-0450/README.md)**: For k≥4, the conjectured weighted LP gap ≤k−1 holds whenever one rank-r factor is independent on every subset of size ≤r−s with 1≤s≤k−2; four factors including one paving have gap ≤5/2. Restricted class, general conjecture open. Independent mathematical and claim-only adversarial audits PASS.
 - **[Weighted matroid intersection: thresholded-weight and several high-girth factors](Matroid-Theory/Weighted-Matroid-High-Girth-Threshold-Integrated-0448/README.md)**: Stronger direct anti-blocker bound and polynomial-time LP-relative algorithm for structured factors; multiple-factor theorem and earlier independent closure proof. General conjecture remains open.
-- **[BOJ modified-root width moments](Probability/Berzunza-Ojeda-Janson-Modified-Root-Width-0421/README.md)**: Full Problems9.3/9.4: finite special-root mean and finite ordinary variance suffice for all width moments and sub-Gaussian tail; infinite-mean counterexample.
+- **[BOJ modified-root width moments — independent rediscovery](Probability/Berzunza-Ojeda-Janson-Modified-Root-Width-0421/README.md)**: Problems 9.3/9.4 were already answered by [Zixuan He (December 3, 2026)](https://worldresearchstate.com/research/papers/WRS-P002690/v/1/) with the same finite-mean, sub-Gaussian width theorem and infinite-mean counterexample. Our internally audited manuscript is an independent rediscovery, not a new solution.
 - **[BOJ finite-variance distance profile moment bounds](Probability/Berzunza-Ojeda-Janson-Distance-Profile-Moments-0422/README.md)**: Full Problem14.4: higher offspring moment assumption removed by path-union contraction and rank bound.
 - **[Critical Cauchy joint height-width and product interval](Probability/AHL-Critical-Cauchy-Joint-Height-Width-and-Product-Interval-0446/README.md)**: Exact realizability of joint height/width scales and all subsequential normalized product intervals [a,b] in [0,1], local Cauchy scope.
 

@@ -1,0 +1,10 @@
+# Independent prior-art gate — 23 December 2026
+
+No matching external result was found in this targeted search. Priority and novelty remain provisional; this is a structured-class theorem, not a solution of the unrestricted conjecture.
+
+- R. Aharoni, E. Berger, H. Guo and D. Kotlar, *Coloring, list coloring, and fractional coloring in intersections of matroids*, Combinatorica 45, article 46 (2025), [DOI](https://doi.org/10.1007/s00493-025-00178-8), [preprint](https://arxiv.org/abs/2407.08789). Conjecture 10.11 states the weighted polyhedral problem; see also Conjecture 2.2.
+- Y. Cong and Y. Zhao, *Integrality-Gap Bounds for Weighted Matchoids and Matroid Intersection*, [arXiv:2609.21477v1](https://arxiv.org/html/2609.21477v1), 18 September 2026. Theorem 1.1 gives the general natural-LP weighted gap bound k−1+1/k; Corollary 1.2 gives a deterministic weighted oracle approximation attaining that factor. Their introduction retains the general k−1 bound as open. Their §1 records the known exact three-matroid gap 2 (Linhares–Olver–Swamy–Zenklusen), unweighted k−1 (Lau–Ravi–Singh), and weighted partition-matroid k−1 (Füredi–Kahn–Seymour). These are not claimed as new here; closure aggregation and fractional local ratio are methodological antecedents.
+
+Targeted title, author, arXiv and publisher searches used weighted LP gap, high-girth, paving, simple and near-uniform matroid intersection, and threshold variants. The [World Research State index](https://worldresearchstate.com/research/) also was searched directly (12,195 indexed works at the time; 16 matches for matroid intersection, none matching the structured weighted gap). No matching residual threshold theorem or complete deficiency range 1≤s≤k−2 was located. For k=4 with one paving factor, the present 5/2 bound improves the general 13/4. No numerical bound here is claimed sharp.
+
+The separate [claim-only adversarial audit](claim-only-adversarial-audit.md) reconstructs the proof and clarifies the indispensable threshold guard. Neither review nor literature search constitutes external peer review.

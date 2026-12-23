@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A parallel-conflict refinement of the weighted matroid-intersection gap}
+\author{Blake Stone research program\\Internal review draft}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We strengthen a companion thresholded-weight theorem for weighted $k$-matroid intersection. The key new observation is that an element can conflict in pairs with at most one member of a common independent set per remaining matroid, because pair conflicts are parallelism. This gives an improved threshold inequality, polynomial-time LP-relative rounding, and the conjectured $k-1$ gap whenever just one distinguished rank-$r$ matroid contains all subsets of size at most $r-s$ as independent with $1\le s\le k-2$. For four matroids including one paving matroid the bound improves to $5/2$. For fixed $m,s$ distinguished factors the asymptotic upper bound improves to $k-m-2/(s+2)+O_{m,s}(1/k)$. The unrestricted weighted matroid-intersection conjecture remains outside this result.
+\end{abstract}
+
+\section{Refined threshold lemma}
+Consider $k$ matroids on a finite common ground set $E$. Suppose we drop $m$ distinguished factors, leaving $\ell=k-m$ matroids and family $\mathcal F'$ of their common independent sets. Interpret $\ell=0$ as the free matroid. Suppose the weighted natural LP for $\mathcal F'$ has integrality gap at most $\alpha\ge1$. Let $\mathcal F$ denote the original common independent sets, and assume every $J\in\mathcal F'$ of size at most $h$ belongs to $\mathcal F$, with integers $h\ge2$, $h\ge\ell$. Let $r$ be an upper bound on total mass $x(E)$ for original LP vectors $x$.
+
+\begin{theorem}\label{thm:refine}
+Under these conditions the weighted original LP gap is at most
+\[
+\boxed{\alpha+\frac{(r-2\alpha)_+}{h}.}
+\]
+If the remaining LP has a deterministic LP-relative $\alpha$-approximation algorithm, the same factor is attainable by a deterministic algorithm in polynomial oracle time and rational encoding length, with no bounded-rank enumeration.
+\end{theorem}
+\begin{proof}
+Discard any elements that are loops in at least one original matroid; this preserves both optima and the hypotheses. Thus every remaining singleton is feasible, and every remaining matroid is loopless. To prove containment of the original LP in the stated multiple of the common independent-set polytope, it suffices by anti-blocker separation to take $q\ge0$ with $q(I)\le1$ for every $I\in\mathcal F$ and bound $q\cdot x$ for every original LP-feasible $x$. Put $p=\max_e q_e\le1$ and
+\[
+\lambda=\min\{1/h,\,1-p\},\qquad w_e=(q_e-\lambda)_+.
+\]
+An empty ground set is trivial. Fix any $J\in\mathcal F'$ and put $J_+=\{e\in J:w_e>0\}$. We show $J_+\in\mathcal F$.
+If $\lambda=1/h$, a set of $h$ positive entries in $J$ would be feasible in $\mathcal F$ by hypothesis, yet have $q$-weight strictly greater than one. Thus $|J_+|<h$. If $\lambda=1-p<1/h$, choose an element $e$ with $q_e=p$. For every $f\ne e$ in $J_+$, the pair $\{e,f\}$ has $q$-weight greater than one. It cannot be in $\mathcal F'$, because every remaining-independent pair is in $\mathcal F$ ($h\ge2$). Thus $f$ is parallel to $e$ in at least one remaining matroid: the two are nonloops and a dependent distinct pair has rank one. An independent set $J$ contains at most one member of the parallel class of $e$ in each remaining matroid. If $e\notin J$, this gives at most $\ell\le h$ positive entries (when $\ell=0$ no such entries exist). If $e\in J$, no other element in $J$ can have positive shifted weight by the pair observation, so $|J_+|\le1\le h$. This proves feasibility of $J_+$ in every case.
+
+In addition $p\le1-\lambda$ by definition. If $J_+$ is a singleton, $w(J)\le p-\lambda\le1-2\lambda$. If it has at least two elements, $w(J)=q(J_+)-\lambda |J_+|\le1-2\lambda$ by feasibility. The empty case also has this bound since $0\le\lambda\le1/h\le1/2$. Therefore
+\[
+w\cdot x\le\alpha(1-2\lambda),\qquad
+q\cdot x\le w\cdot x+\lambda x(E)
+\le\alpha+\lambda(r-2\alpha)
+\le\alpha+(r-2\alpha)_+/h .
+\]
+
+For the algorithm, let $c\ge0$ be the rational input objective, $x$ an optimal original LP vector and $L=c\cdot x>0$ (the zero case is trivial). Put $B=\alpha+(r-2\alpha)_+/h$, $T_0=L/B$. Choose a positive rational target $T<T_0$ such that every feasible integral weight exceeding or equaling $T$ is at least $T_0$: if $D$ is a common denominator of the input weights, take the midpoint of $T_0$ and $(\lceil DT_0\rceil-1)/D$, the largest grid value strictly below $T_0$. This has polynomial encoding length since the product of input denominators does. If any feasible singleton has weight at least $T$, return it. Otherwise let $p=\max_e c_e/T<1$, $\lambda=\min\{1/h,1-p\}$ and run the remaining-matroid algorithm on residual weights $w'_e=(c_e-T\lambda)_+$, discarding zero-weight entries from its output $J$.
+
+If $\lambda=1/h$ and $|J|\ge h$, any $h$ of its elements form an original-feasible set of weight greater than $T$. If $\lambda=1-p<1/h$ and $|J|>h$, then there is a remaining-independent pair consisting of a maximizing element $e$ of $c_e/T$ and some $f\in J\setminus\{e\}$. Otherwise all those elements would be parallel to $e$ in some remaining matroid, and by the preceding counting argument $J$ would have size at most $\ell$ (or one if it includes $e$), at most $h$. We can find the pair by testing each candidate in the remaining matroids. It is original-feasible, and $c_f>T\lambda$ gives $c_e+c_f>T$. In all other cases $|J|\le h$ and therefore $J$ is original-feasible.
+
+The residual guarantee gives
+\[
+w'(J)\ge (L-T\lambda x(E))/\alpha
+>(TB-T\lambda r)/\alpha
+\ge T(1-2\lambda).
+\]
+For the last inequality use $B-\alpha=(r-2\alpha)_+/h\ge \lambda(r-2\alpha)$. The residual weight of a singleton can be at most $T(p-\lambda)\le T(1-2\lambda)$; the empty set has residual zero and $1-2\lambda\ge0$. Thus in the remaining case $J$ has at least two elements, and $c(J)=w'(J)+T\lambda |J|>T$. Every output of weight at least $T$ meets the target $T_0$ by the rational grid choice. This uses the original LP, one call to the remaining LP-relative algorithm and elementary oracle tests, as claimed.
+\end{proof}
+
+\section{High-girth consequences}
+Call a rank-$r_i$ matroid $s$-near-uniform if every subset of size at most $r_i-s$ is independent, as in the companion papers \cite{one,threshold}. Suppose $m$ distinguished matroids are $s$-near-uniform and let $r=\min_i r_i$ over them and $h=r-s$. This fits Theorem \ref{thm:refine} when $h\ge\max\{2,\ell\}$. For the remaining $\ell=k-m$ matroids use the known bound
+\[
+\alpha=\alpha_\ell=
+\begin{cases}
+1,&0\le\ell\le2,\\
+2,&\ell=3,\\
+\ell-1+1/\ell,&\ell\ge4.
+\end{cases}
+\]
+The older threshold theorem \cite{threshold} bounds the gap by $\alpha+(r-\alpha)/h$ for any $h\ge1$. Scaling and truncating remaining matroids at $h$ also gives $\alpha r/h$ for $r>s$; the same LP-relative algorithms attain it. The rank bound $r$ always holds. In the new high-$h$ range the first two bounds give
+\begin{equation}\label{eq:new}
+\operatorname{gap}\le\alpha+\frac{\min\{\alpha s,(r-2\alpha)_+\}}{r-s}.
+\end{equation}
+When $2\alpha\ge s$ and $s\ge1$, the positive-part fraction $(r-2\alpha)_+/(r-s)$ is nondecreasing on $r>s$, whereas $\alpha s/(r-s)$ is decreasing. They cross at $r=(s+2)\alpha$, so a uniform high-$h$ bound is
+\begin{equation}\label{eq:uniform}
+\alpha+\frac{\alpha s}{(s+2)\alpha-s}.
+\end{equation}
+The zero-deficiency case $s=0$ simply uses truncation.
+
+\begin{theorem}\label{thm:one}
+For every $k\ge4$, the weighted $k$-matroid intersection gap is at most $k-1$ whenever one matroid is $s$-near-uniform with $1\le s\le k-2$.
+\end{theorem}
+\begin{proof}
+Take $m=1$, $\ell=k-1$. When $k=4$, the previous (unrefined) uniform bound of \cite{threshold} with $\alpha_3=2$ gives $\alpha+\alpha s/((s+1)\alpha-s)\le3$ for $s\le2$. Thus suppose $k\ge5$, and use $\alpha=k-2+1/(k-1)\ge s$. In the high-$h$ region $h\ge k-1$ we have $2\alpha\ge s$. The inequality that \eqref{eq:uniform} is at most $k-1$ simplifies to
+\[
+s\le\frac{2(k-2)\alpha}{\alpha+k-2},
+\]
+which holds since the right side is at least $k-2$.
+
+Ranks $r\le k-1$ are covered by rank. For the rest with $h<k-1$, we use the audited closure-witness argument in \cite{one}. Recall its precise facts: in a smallest counterexample in this minor-closed class to the desired gap, the positive extreme and dual-optimal witness at distinguished rank $r$ has
+\[
+\tau\le\frac{(k-2+2/k+A)r}{r+A},\qquad A=h/(h-1)
+\]
+when $h=r-s\ge2$. This condition holds because $r\ge k$ and $s\le k-2$. The displayed bound is at most $k-1$ exactly when
+\[
+\phi(h)=(h+s)(k+2h-2)-k(k-1)h\le0.
+\]
+It suffices to check the endpoints of $k-s\le h\le k-1$ by convexity (including the upper endpoint only strengthens the argument). At $h=k-s$ the value is $k[-k^2+4k-2+s(k-3)]\le k(4-k)\le0$. At $h=k-1$ it is largest for $s=k-2$, where nonpositivity is equivalent to
+\[
+k(k-1)^2-(2k-3)(3k-4)=k^3-8k^2+18k-12>0 .
+\]
+For $k=5+t$ the right side is $t^3+7t^2+13t+3$. Thus the low-$h$ witness also contradicts $\tau>k-1$. This covers every rank and establishes the bound.
+\end{proof}
+
+\begin{theorem}
+For four matroids including one paving matroid the gap is at most $5/2$, attainable by a polynomial-time LP-relative algorithm. For fixed $m,s\ge1$ and $k\to\infty$, the gap with $m$ distinguished $s$-near-uniform factors is at most
+\[
+k-m-\frac{2}{s+2}+O_{m,s}(k^{-1}).
+\]
+\end{theorem}
+\begin{proof}
+For $k=4,m=s=1$ we have $\ell=3,\alpha=2$. Ranks at most two follow from rank; rank three uses the old threshold bound $2+(3-2)/(3-1)=5/2$. Ranks at least four have $h=r-1\ge3=\ell$, so \eqref{eq:uniform} gives $2+2/(3\cdot2-1)=12/5$. Each bound is algorithmic by the preceding theorem and the threshold/truncation algorithms in \cite{threshold}, giving the $5/2$ guarantee.
+
+For fixed $m,s$ and large $k$, $\ell=k-m$, $\alpha=\ell-1+1/\ell\ge s$. If $r\le s$ use rank. If $1\le h<\ell$, then $r\le s+\ell-1$ and the older threshold bound (which increases with $r$ since $\alpha\ge s$) gives
+\[
+\alpha+\frac{r-\alpha}{r-s}
+\le \alpha+\frac{s+\ell-1-\alpha}{\ell-1}
+=\alpha+O_s(k^{-1}).
+\]
+The remaining region $h\ge\ell$ has $h\ge2$ for large $k$ and bound \eqref{eq:uniform}. As $\alpha=k-m-1+O_m(k^{-1})$, it is
+\[
+\alpha+\frac{s}{s+2}+O_{m,s}(k^{-1})
+=k-m-\frac{2}{s+2}+O_{m,s}(k^{-1}).
+\]
+This dominates the low-$h$ upper bound asymptotically. No matching lower bound is claimed.
+\end{proof}
+
+\section{Scope}
+We prove substantial structured cases of the weighted natural-LP conjecture, but do not settle it for arbitrary global matroids. The new parallel-conflict inequality strengthens the companion threshold theorem in the indicated high-cardinality regime; the separate closure-witness proof handles the remaining ranks in Theorem \ref{thm:one}. We make no claim of sharpness for the new numerical upper bounds. The LP-relative algorithms in Theorem \ref{thm:refine} and the companion arguments use the cited remaining-matroid algorithms and rational weights.
+
+\begin{thebibliography}{9}
+\bibitem{abgk} R.~Aharoni, E.~Berger, H.~Guo, D.~Kotlar, \emph{Coloring, list coloring, and fractional coloring in intersections of matroids}, Conjectures 2.2 and 10.11, \url{https://arxiv.org/abs/2407.08789}.
+\bibitem{cz} Y.~Cong, Y.~Zhao, \emph{Integrality-Gap Bounds for Weighted Matchoids and Matroid Intersection}, Theorem 1.1 and Corollary 1.2, \url{https://arxiv.org/abs/2609.21477v1}.
+\bibitem{one} B. Stone research program, \emph{The weighted matroid-intersection gap with one high-girth matroid}, companion paper, December 23, 2026.
+\bibitem{threshold} B. Stone research program, \emph{A thresholded-weight bound for weighted matroid intersections with high-girth factors}, companion paper, December 23, 2026.
+\end{thebibliography}
+\end{document}
