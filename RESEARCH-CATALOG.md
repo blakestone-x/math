@@ -18,6 +18,10 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Long-range first-passage percolation: critical exponent and logarithmic rate corrections](Probability/Chatterjee-Dey-First-Critical-Boundary-LRFPP-Logarithmic-Rate-Corrections-1550/README.md)
+
+For radial log-corrected critical rates, pure α=d gives an almost surely positive bounded metric with deterministic diameter bound, faster rates give instant occupation, and −1<b<0 gives exact probabilistic logarithmic order; b=−1 bracket only. Infinite balls in the divergent-rate regime credited to Chatterjee–Dey; no claim of sharp constants or of matching b=−1 scaling. Internally independently audited; priority provisional.
+
 ## [Partition graph maximizers: stabilization and exact critical edge jumps](Combinatorics/Lyudogovskiy-Conjecture6-1-Partition-Graph-Stabilization-Edge-Jumps-1542/README.md)
 
 All four Conjecture 6.1 statements follow from exact interprofile edge enumeration and fixed-profile geometry; He’s prior fixed-fibre theorem is explicitly credited. Novelty limited to cross-profile classification and the full varying-offset conclusion. Internally independently audited; priority provisional.
