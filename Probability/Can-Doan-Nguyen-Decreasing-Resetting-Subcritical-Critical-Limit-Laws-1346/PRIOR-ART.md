@@ -1,0 +1,7 @@
+# Prior-work assessment
+
+Primary target: V. H. Can, T. D. Doan and N. A. Nguyen, *Random walks with a reset to the maximum*, Journal of Statistical Physics 183, Article 21 (2021), DOI [10.1007/s10955-021-02754-w](https://doi.org/10.1007/s10955-021-02754-w). [Author-hosted preprint](https://math.ac.vn/uploads/files/IMH20210205.pdf), Remark 1.5(ii), printed p. 5, identifies missing limit laws for diminishing reset exponents at most 1; §4.2, printed p. 30, asks for asymptotic linear variance constants. The source's earlier law of large numbers/mean results and supercritical regime are credited, not claimed anew. The earlier physics prediction of the critical law is discussed by the source in Remark 3.10.
+
+Independent targeted conventional searches, direct WRS corpus source/author/DOI searches, and supplemental Danny source/term searches found no exact prior theorem matching these joint functional limits and variance constants. The WRS archive was directly checked across its indexed versions by a separate prior reviewer. Nearby WRS-P004029 concerns restart-to-zero occupation under a different reset-age model; WRS-P001266 concerns resetting of a many-particle group, not the present running-maximum walk. These are distinct, not competing solutions to the same question.
+
+No comprehensive search guarantees novelty, and unpublished or unindexed work may overlap. This assessment supports provisional scope only, not a claim of priority. 

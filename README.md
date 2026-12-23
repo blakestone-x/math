@@ -10,6 +10,10 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Decreasing-reset random walks: complete subcritical and critical fluctuation laws](Probability/Can-Doan-Nguyen-Decreasing-Resetting-Subcritical-Critical-Limit-Laws-1346/README.md)
+
+Answers the source’s explicitly missing subcritical and critical limit-law and variance regimes, with joint functional laws, normalized variance limits and a critical Beta stick-breaking representation under the original model. Three independent internal audits; priority provisional.
+
 ## [Running-maximum relocation random walks: boundary and path limits](Probability/Fang-Running-Maximum-Relocation-Boundary-and-Functional-Limits-1340/README.md)
 
 Answers Fang’s explicit alpha=1 and alpha=2 infinite-variance boundary questions. Joint path convergence and the precise obstruction from large negative steps, plus negative-gap extremal law; stated regular variation/domain of attraction assumptions. Internally audited; priority provisional.
