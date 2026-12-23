@@ -24,6 +24,10 @@ The selected manuscripts passed independent *internal* AI-assisted mathematical 
 
 ## New major named results
 
+- **[Stable roommates: full joint multiscale law](Probability/Mertens-Stable-Roommates-Multiscale-Odd-Cycle-Law-0304/README.md)**: integrated Mertens Conj2 disproof, ranked Poisson–Dirichlet cycle sizes, Gaussian total count and independent Poisson microscopic counts. [Positive finite-size total-variation surrogate for the entire labeled obstruction](Probability/Mertens-Odd-Cycle-Positive-Total-Variation-Surrogate-0307/README.md).
+- **[Mertens 2005 Conjecture 5: density universality with corrected constant](Probability/Mertens-Conjecture5-Dense-Graph-Universality-0302/README.md)**: the entire labeled odd-cycle obstruction has the same law up to superpolynomial total-variation error for np≥4(log n)^4, and all fixed positive densities have the corrected complete-graph asymptotic.
+- [Permutation-order collision probabilities: full profinite limit law and sharp extreme tail](Probability/Beker-Permutation-Order-Collision-Profinite-Limit-0301/README.md): new arithmetic distribution, all joint moment limits and convergent mean formula; Beker's prior theorem credited.
+
 - **[Janson–Łuczak (2008) Conjecture 5.11](Probability/Janson-Luczak-Conjecture5-11-Covariance-Polynomials-0255/README.md)**: all susceptibility covariance polynomials coincide; [sharp uniform all-moment convergence through the barely subcritical regime](Probability/Janson-Luczak-Barely-Subcritical-All-Moments-0258/README.md) proved as a stronger independent theorem.
 - **[Finite coupon collection order-only optimizer is #P-hard](Combinatorial-Games/Finite-Coupon-Collection-Order-Counting-Hardness-0255/README.md)**: exact value and optimal ordering both counting-hard even with one extra die and strictly positive probabilities.
 

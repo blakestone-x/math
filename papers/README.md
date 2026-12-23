@@ -4,6 +4,7 @@ A small selection of integrated, independently internally audited manuscripts, a
 
 | Manuscript | Mathematical scope | Verification |
 |---|---|---|
+| **[Random stable roommates: full multiscale odd-cycle law](../Probability/Mertens-Stable-Roommates-Multiscale-Odd-Cycle-Law-0304/README.md)** | Mertens 2005 Conjecture 2 disproof; ranked lengths, total mass, Gaussian count, microscopic Poisson counts; [dense graph universality](../Probability/Mertens-Conjecture5-Dense-Graph-Universality-0302/README.md) and [positive TV surrogate](../Probability/Mertens-Odd-Cycle-Positive-Total-Variation-Surrogate-0307/README.md) | Independent integrated and companion mathematical audits |
 | [Riis arithmetic classification, Q2 and rational decision](Riis-Arithmetic-Rational-Pattern-Races/README.md) | Two full named questions and general rational algorithm | Independent component and integrated audits; pinned proof and code supplement |
 | [Persistent polymatroidal weak-saturation gaps](Persistent-Polymatroidal-Weak-Saturation-Gaps/README.md) | Graphs, every sparseness, normalized multigraph multiplicity | Independent integrated proof and exact certificates |
 | [Restricted submodularity and maximal matroids](Restricted-Submodularity-Maximal-Matroids/README.md) | Refined valuation disproof, unbounded rank gap and graph-orbit example | Independent integrated proof and exact certificates |
