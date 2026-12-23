@@ -1,0 +1,231 @@
+"""Exact finite rank census for p=q^10.
+Profile superset generation and Laurent residual method adapted from
+S. Riis, appendices/arithmetic/cubic.py (public companion, 2026).
+Theorems justifying rank skips are developed separately; this script tests finite pair signs and rank-induced tournament transitivity.
+Python stdlib only. Do not infer infinite-order claims from this script.
+"""
+from functools import lru_cache
+from math import isqrt
+import sys, time
+assert __debug__
+k=10
+LIMIT=int(sys.argv[1]) if len(sys.argv)>1 else 179
+START=int(sys.argv[2]) if len(sys.argv)>2 else 165
+assert 11<=START<=LIMIT<=179
+BITS=192; D=1<<BITS; E=D*D
+lo,hi=0,E
+while hi-lo>1:
+    v=(lo+hi)//2
+    if v**k+v*E**(k-1)<E**k: lo=v
+    else: hi=v
+assert lo**k+lo*E**(k-1)<E**k<hi**k+hi*E**(k-1)
+Pow={0:D}
+for i in range(1,LIMIT+5):
+    Pow[i]=D*E**i//hi**i
+    Pow[-i]=D*lo**i//E**i
+    assert Pow[i]==D*E**i//lo**i and Pow[-i]==D*hi**i//E**i
+basis=[(1,)+(0,)*(k-1)]
+for _ in range(LIMIT+5):
+    x=basis[-1];basis.append((x[-1],)+x[:-2]+(x[-2]+x[-1],))
+def coord(p):
+    return tuple(sum(basis[w][i] for w,j in p) for i in range(k))
+def contained(pair,block):
+    t,h=pair;d,L=block
+    return t-h<=d-L and k*h-t<=k*L-d
+def generate(limit):
+    out=[set() for _ in range(limit+1)]
+    out[0].add(())
+    for j in range(1,limit+1):
+        out[j].add(tuple((i,i) for i in range(1,j+1)))
+        if k*j<=limit:out[k*j].add(tuple((k*i,i) for i in range(1,j+1)))
+    for ones in range(1,limit//k+1):
+        for zeros in range(1,limit-k*ones+1):
+            out[k*ones+zeros].add(((k*ones+zeros,ones+zeros),))
+    for t in range(limit//2+1):
+        for tail in out[t]:
+            end=tail[-1] if tail else (0,0);h=end[1]
+            if t:
+                for ones in range((limit-2*t)//k+1):
+                    for zeros in range(limit-2*t-k*ones+1):
+                        w=2*t+k*ones+zeros;n=2*h+ones+zeros
+                        if n<w<k*n:out[w].add(tail+((w,n),))
+            for y,u in ((0,0),)+tail:
+                for ones in range(1,(limit-y)//(2*k)+1):
+                    for zeros in range(1,(limit-y)//2-k*ones+1):
+                        d,L=k*ones+zeros,ones+zeros
+                        if d<=t or not contained(end,(d,L)):continue
+                        chain=tail+((y+d,u+L),)
+                        for r in range(2,(limit-y)//d+1):
+                            w=y+r*d;chain+=((w,u+r*L),)
+                            if w>2*d:out[w].add(chain)
+    return out
+def scale_profiles(low,w):
+    """Exact same superset as generate, but on one high scale."""
+    out=set()
+    # pure runs are included by scaled(), but preserve exact generator equivalence.
+    out.add(tuple((i,i) for i in range(1,w+1)))
+    if w%k==0:out.add(tuple((k*i,i) for i in range(1,w//k+1)))
+    for ones in range(1,(w-1)//k+1):
+        out.add(((w,w-(k-1)*ones),))
+    # Precompute compatible possible period-block weight d and repetition count r for every remainder y.
+    opts={}
+    for y in range(w):
+        seq=[]
+        W=w-y
+        for d in range(k+1,(w-1)//2+1):
+            if W%d:continue
+            r=W//d
+            if r<2:continue
+            for ones in range(1,(d-1)//k+1):
+                L=d-(k-1)*ones
+                seq.append((d,L,r))
+        opts[y]=seq
+    for t in range(w//2+1):
+        for tail in low[t]:
+            end=tail[-1] if tail else (0,0);h=end[1]
+            if t:
+                left=w-2*t
+                for ones in range(left//k+1):
+                    zeros=left-k*ones
+                    n=2*h+ones+zeros
+                    if n<w<k*n:out.add(tail+((w,n),))
+            for y,u in ((0,0),)+tail:
+                for d,L,r in opts[y]:
+                    if d<=t or not contained(end,(d,L)):continue
+                    chain=tail+tuple((y+j*d,u+j*L) for j in range(1,r+1))
+                    out.add(chain)
+    return out
+
+def scaled(out,s):
+    if s>=k+1:
+        z=s-k;yield tuple((i,i) for i in range(1,z+1)),False
+    if s>=k+1 and (s-1)%k==0:
+        z=(s-1)//k;yield tuple((k*i,i) for i in range(1,z+1)),False
+    for p in out[s]:
+        n=p[-1][1]
+        if n<s<k*n:yield p,True
+class Entry:
+    __slots__='p','ml','mh','rl','rh','cl','ch','n','s','mixed','exact'
+    def __init__(self,p,s,mixed):
+        self.p=p;w,self.n=p[-1];self.s=s;self.mixed=mixed;self.exact=coord(p)
+        self.ml=sum(Pow[w] for w,j in p);self.mh=self.ml+len(p)
+        J=sum(j*Pow[w] for w,j in p)
+        self.rl=self.ml+D*J//self.mh
+        self.rh=self.mh+D*(J+sum(j for w,j in p))//self.ml+1
+        self.cl=D*self.ml//(Pow[w]+1);self.ch=D*self.mh//Pow[w]+1
+@lru_cache(maxsize=200000)
+def prefix_stats(p):
+ if not p:return 0,0,0,(0,)*len(basis[0])
+ lo,J,Je,x=prefix_stats(p[:-1]);w,j=p[-1]
+ return lo+Pow[w],J+j*Pow[w],Je+j,tuple(a+b for a,b in zip(x,basis[w]))
+class EntryFast:
+ __slots__=Entry.__slots__
+ def __init__(self,p,s,mixed):
+  self.p=p;w,self.n=p[-1];self.s=s;self.mixed=mixed
+  lo,J,Je,x=prefix_stats(p[:-1])
+  self.exact=tuple(a+b for a,b in zip(x,basis[w]))
+  self.ml=lo+Pow[w];self.mh=self.ml+len(p)
+  J+=self.n*Pow[w];Je+=self.n
+  self.rl=self.ml+D*J//self.mh
+  self.rh=self.mh+D*(J+Je)//self.ml+1
+  self.cl=D*self.ml//(Pow[w]+1);self.ch=D*self.mh//Pow[w]+1
+
+@lru_cache(maxsize=10000)
+def polynomial(p):
+    w,m=p[-1];f=[0]*(m+1)
+    for t,j in p:
+        f[m-j]+=Pow[t-w];f[m-j+1]-=Pow[t-w]
+    f[m]+=Pow[-w];assert f[0]==D
+    return tuple(f)
+def propose(P,Q):
+    # Riis's dyadic approximate polynomial Bezout recursion, only used as proposal.
+    m,n=len(P)-1,len(Q)-1;assert m<=n
+    p=list(P)+[0]*(n-m);q=list(Q);steps=[]
+    for i in range(n,0,-1):
+        a,b=q[0],p[i];h=D*D-a*b;assert h
+        q=[((D*q[j]-a*p[j])*D)//h for j in range(1,i+1)]
+        p=[D]+[p[j]-((b*q[j-1])>>BITS) for j in range(1,i)]
+        steps.append((a,b,h))
+    r,t=[D],[]
+    for a,b,h in reversed(steps):
+        zt=[0]+t
+        r=[(D*(x*D-b*y))//h for x,y in zip(r+[0],zt)]
+        t=[y-((a*x)>>BITS) for x,y in zip(r,zt)]
+    for _ in range(n-m):
+        c=r[0]
+        r=[x-((c*y)>>BITS) for x,y in zip(r[1:],P[1:])]+r[m+1:]
+        t=[x+((c*y)>>BITS) for x,y in zip(t[1:]+[0],Q[1:])]
+    return r,t
+def certified(A,B):
+    # Exact residual: uv z^m/(P Q) is the difference-wait Laurent series.
+    # True inverse factor uv/(P Q) has nonnegative coefficients sum 1.
+    if A[-1][1]>B[-1][1]:
+        f,e=certified(B,A);return -f,e
+    m,n=A[-1][1],B[-1][1]
+    P,Q=polynomial(A),polynomial(B)[::-1]
+    u,v=Pow[-A[-1][0]],Pow[-B[-1][0]]
+    R,T=propose(P,Q)
+    assert len(R)==m and len(T)==n
+    err=[0]*(m+n);err[m]=D*D
+    for poly,coef in ((P,T),(Q,R)):
+        for i,x in enumerate(poly):
+            if x:
+                for j,y in enumerate(coef):err[i+j]-=x*y
+    norm=sum(map(abs,err))+(2*len(A)+1)*sum(map(abs,T))+(2*len(B)+1)*sum(map(abs,R))
+    s,t=sum(R),sum(T);f=(u*t-v*s)*D+u*v*R[0]
+    e=(norm+abs(s)+abs(t)+2*abs(R[0]))*D
+    return f,e
+def checkgroup(out,g):
+    s=g[-1];rows=sorted((EntryFast(p,z,mix) for z in g for p,mix in scaled(out,z)),key=lambda x:x.rl)
+    N=len(rows);degrees=list(range(N-1,-1,-1));tests=skips=equal=0;swaps=[]
+    if len(g)==1 and s>=65:
+        Tb=550*s*s*D*D//Pow[s]+1
+        Tm=20*s*s*D*D//Pow[s]+1
+        for i,a in enumerate(rows):
+            for j in range(i+1,N):
+                b=rows[j]
+                if b.rl-a.rh>Tb:
+                    skips+=N-j;break
+                T=Tm if a.mixed and b.mixed else Tb
+                if b.rl-a.rh>T:skips+=1;continue
+                if a.exact==b.exact and a.rh<b.rl:
+                    # equal means order follows rank (proved for sufficiently large s)
+                    equal+=1;continue
+                f,e=certified(a.p,b.p)
+                if not abs(f)>e:
+                    print("UNDECIDED",s,a.p,b.p, f,e,flush=True);return False
+                tests+=1
+                if f<0:
+                    degrees[i]-=1;degrees[j]+=1;swaps.append((i,j,a.p,b.p))
+    else:
+        for i,a in enumerate(rows):
+            for j in range(i+1,N):
+                b=rows[j]
+                # mean-gap sufficient condition from source Eq (3)
+                if (b.ml-a.mh)*D*D > max(a.ch,b.ch)*D*D+2*a.ch*b.ch*(a.n+b.n)*D:
+                    skips+=1;continue
+                f,e=certified(a.p,b.p)
+                if not abs(f)>e:
+                    print("UNDECIDED",s,a.p,b.p,f,e,flush=True);return False
+                tests+=1
+                if f<0:
+                    degrees[i]-=1;degrees[j]+=1;swaps.append((i,j,a.p,b.p))
+    ok=sorted(degrees)==list(range(N))
+    print("scale",s,"rows",N,"direct",tests,"equal",equal,"skips",skips,"inversions",len(swaps),"transitive",ok,flush=True)
+    if not ok:
+        print("first inversions",swaps[:20],flush=True);return False
+    if swaps: print("first swaps",swaps[:3],flush=True)
+    assert tests+equal+skips==N*(N-1)//2
+    return True
+if __name__=='__main__':
+    out=generate(LIMIT//2 if START>=65 else LIMIT);print("low profiles generated",sum(map(len,out)),flush=True)
+    if START<=64:
+        assert checkgroup(out,list(range(11,min(65,LIMIT+1))))
+    for s in range(max(65,START),LIMIT+1):
+        if s>=len(out):
+            out.extend([set() for _ in range(s-len(out)+1)])
+        if s>LIMIT//2:
+            out[s]=scale_profiles(out,s)
+        assert checkgroup(out,[s]);
+        if s>LIMIT//2:out[s]=set()
+
