@@ -26,6 +26,30 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** An exact stationary joint-law and flow-tilting argument extends the source Theorem 24 critical bottleneck to a fixed punctured temperature window, refuting the literal rapid-mixing conjecture in §1.5 for their three-spin model. The source's critical bottleneck, equations 25–26 and Lemma 23 are explicitly prior. No other sampler, quantum hardware, or general physical claims. No external review or definitive priority claim.
 
+## [Orientation-dependent upper embeddings: symmetric configurations](Combinatorics/Erskine-Griggs-Siran-Orientation-Dependent-Upper-Embeddings-20261224/README.md)
+
+**Internally audited:** Negative answer to exact 2019 Question 2, with a symmetric 29₃ example and infinite 29+6t family. Independent auditors reproduce the 243 rotation checks and full 174-dart face witness. No claim of minimal order. 2025 Ellingham–Ellis-Monaghan work and source appendix are distinguished. No external review or definitive priority claim.
+
+## [Exact high-dimensional MST n-distance simplex coefficient](Geometry/Kiss-Marichal-MST-Simplex-Coefficient-20261224/README.md)
+
+**Internally audited:** For q≥n−1 the sharp coefficient is √(2/[n(n−1)]), with regular simplex and centroid equality; strict lower-dimension bound, general metric limit, and planar limit nK→2/√3. Credit KM source Proposition 4.4 for Euclidean 2/n bound, and Kallman (1973), DOI 10.1002/sapm1973522141, for the planar one-Steiner-point ratio (also credited by Chung–Gilbert and Graham–Hwang 1976). The new planar n-coefficient limit is a consequence, not novelty of the one-point ratio. He WRS-P003542 distinct threshold result and classical Steiner results credited. No external review or definitive priority claim.
+
+## [Trace-class UDSP: sharp dimension-independent modulus](Analysis/Peralta-Saavedra-Trace-Class-Sharp-UDSP-20261224/README.md)
+
+**Internally audited:** Problem 10.11 answered by sharp common modulus 2−√(4−ε²) across real and complex Hilbert spaces; exact for complex all dimensions and sharp for real common class via 2×2. Infinite-dimensional construction uses isometry/coisometry polar extension, not an unjustified unitary completion. Separate stronger real individual-dimension result remains a companion. No external review or definitive priority claim.
+
+## [Complex matrix operator-norm UDSP: exact sharp modulus](Analysis/Peralta-Saavedra-Matrix-Operator-Norm-Sharp-UDSP-20261224/README.md)
+
+**Internally audited:** Problem 10.1 answered for all complex square matrix algebras, without normality: same scalar sharp modulus 2−√(4−ε²) via polar two-unitary average and exact plane rotation. Source Remark 9.15 normal scalar case credited. No external review or definitive priority claim.
+
+## [Brownian adapted avoidance: sharp random variation cost](Probability/Leobacher-Steinicke-Sharp-Adapted-Random-Variation-Cost-20261224/README.md)
+
+**Internally audited:** All almost-sure adapted avoiders have random variation cost stochastically dominating (|N(0,T)|−|a|)₊; finite-jump strategies approximate the distribution and every prescribed cost-tail threshold is attained exactly. Infimal expectation and all positive moments; expectation nonattainment for càdlàg strategies only. Related Karatzas–Shreve 1984 BV follower prior DOI 10.1017/S0001867800022072 credited; exact avoidance scope distinct. No external review or definitive priority claim.
+
+## [Von Neumann predual and real trace-class sharp UDSP](Analysis/Peralta-Saavedra-Von-Neumann-Predual-Real-Sharp-UDSP-20261224/README.md)
+
+**Internally audited:** Using the pinned sharp trace-class theorem, ℓ1-sum closure proves the same sharp scalar modulus for complex von Neumann preduals and C*-duals with nonempty extreme points, with diffuse cases vacuous. Every real trace-class dimension≥2 is individually sharp; dim 1 modulus ε. Source Remark 4.14 pure normal state prior, Akemann–Weaver minimal projection and type-I classification credited. No general JBW* result. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.

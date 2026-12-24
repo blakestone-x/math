@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\setlength{\emergencystretch}{4em}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Orientation-dependent upper embeddings of symmetric configurations}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erskine, Griggs and \v{S}ir\'an asked whether a symmetric configuration of block size three which admits an upper embedding in one orientation necessarily admits an upper embedding in every orientation (Discrete Mathematics 343 (2020), 111774, Question~2).
+We give a negative answer by constructing an explicit symmetric configuration $29_3$ with one feasible and one infeasible orientation. The obstruction occurs in a five-point cubic bipartite multigraph and survives replacement of four point vertices by three-port fragments of the Heawood graph. The replacement both enforces simplicity and girth at least six and preserves the required obstruction by a parity argument on facial permutations. The finite core is a transparent exhaustive calculation of only $3^5$ permutations on 15 symbols; the exact calculation is included. The construction extends to an infinite family of configurations $(29+6t)_3$, $t\ge0$.
+\end{abstract}
+
+\section{Question and rotations}
+A symmetric configuration $v_3$ consists of $v$ points and $v$ triples, each point contained in three triples and each pair of points in at most one triple. Its Levi graph is a connected simple cubic bipartite graph with parts of size $v$ and girth at least six. Conversely every such graph defines a configuration. The associated graph on the points has an edge between each pair in a triple; the triples specify a triangle decomposition. An upper embedding has these triangles as faces in an orientable surface and precisely one additional face.
+
+The source \cite{egs}, arXiv:1904.02919v2, Section~6, Question~2, asks whether upper embeddability for one choice of orientations of all triples implies upper embeddability for every such choice. Their Theorem~3.2 proves the property for odd $v$ between 7 and 19, and their Theorem~2.2 constructs configurations of every odd size at least 21 that fail in all orientations. Our counterexample differs by having both a feasible and an infeasible orientation. We do not claim the minimum size.
+
+We use the standard rotation-system correspondence for Levi graphs, as in \cite{egs}: an orientable one-face embedding of the Levi graph gives an upper embedding of the configuration. More precisely, a prescribed orientation of a triple specifies the rotation at the corresponding block vertex, with a consistent convention for surface orientation. To see the correspondence, replace the degree-three block vertex and its three incident edges within a neighborhood of the embedded star by the triangle through the three incident point vertices, bounding a new disk. This adds exactly the triangular face and preserves the other faces. Conversely replace each specified triangular disk by a star. A chosen orientation of the disk specifies one of the two cyclic rotations of the star. Taking the opposite convention globally merely reverses all prescribed rotations and does not change the distinction between existence and nonexistence.
+
+For a graph, let a dart be a vertex-edge incidence, considered directed outward from the vertex. Let $\tau$ exchange the two darts of each edge, and let $\rho$ cyclically permute the darts at each vertex according to its rotation. The cycles of $F=\rho\tau$ are the facial walks of the resulting orientable cellular embedding (construct the oriented ribbon surface and cap each boundary circle by a disk). At a cubic vertex with ports numbered $0,1,2$, its rotation is the local permutation $j\mapsto j+s\bmod3$ with $s=1$ or $2$.
+
+\section{A finite obstruction}
+We first use a cubic bipartite \emph{multigraph}; it is only an intermediate device. Its five point vertices and five block vertices have labels $0,\ldots,4$ on each side. Number the three darts at vertex $i$ by $3i,3i+1,3i+2$, separately on each side. The bijection $e$ matching point darts to block darts is the following list in order of point-dart index:
+\[
+ e=(11,4,1,\ 6,10,3,\ 13,5,9,\ 14,12,8,\ 2,7,0).
+ \tag{1}
+\]
+For a shift vector $s\in\{0,1,2\}^5$ define
+\[
+ R_s(i)=3\lfloor i/3\rfloor+((i\bmod3)+s_{\lfloor i/3\rfloor})\bmod3.
+\]
+Here the outer addition is to the final residue, not reduced modulo 3. Let $a$ be the vector of point shifts and $b$ that of block shifts. Consider the permutation
+\[
+ P(a,b)=R_a e^{-1}R_b e
+ \tag{2}
+\]
+on the 15 point darts. When all shifts are nonzero it is the first return of the facial permutation to the point darts, since the graph is bipartite. Later zero point shifts will be allowed as boundary transits, not as rotations at cubic vertices.
+
+\begin{lemma}\label{base}
+For $b^+=(1,1,1,1,1)$ the shift vector $a^+=(1,1,1,1,2)$ gives a 15-cycle. For $b^-=(1,2,1,1,1)$ there is no $a\in\{0,1,2\}^5$ giving a 15-cycle.
+\end{lemma}
+\begin{proof}
+For the good vectors, the cycle beginning at 0 is
+\[
+(0,6,10,7,3,12,13,9,11,4,1,8,5,2,14).
+\]
+For the bad vector, the list for $e^{-1}R_{b^-}e$ is
+\[
+ (8,5,12,13,0,7,9,1,4,10,6,3,14,11,2).
+\]
+Iterating (2) for the $243$ distinct choices of $a$ gives exactly the following cycle-count table:
+\[
+\begin{array}{c|rrr}
+\hbox{number of cycles}&1&3&5\\\hline
+b^+,\ a\in\{0,1,2\}^5&32&186&25\\
+b^-,\ a\in\{0,1,2\}^5&0&206&37
+\end{array}
+\]
+For completeness the entire integer-only calculation, including its exhaustive loop and checks, is supplied in Appendix~\ref{app}. Each iteration constructs the explicit permutation and counts its orbits by visiting every symbol. Thus this finite lemma requires no graph-isomorphism search or assumption about intermediate rotations.
+\end{proof}
+
+\section{A three-port replacement}
+Let $H$ be the Heawood graph with point vertices $p_0,\ldots,p_6$ and block vertices $B_0,\ldots,B_6$, where $B_i$ is incident to $p_i,p_{i+1},p_{i+3}$ (indices modulo 7). Its seven triples are the Fano plane, because the six ordered nonzero differences of $\{0,1,3\}$ are all distinct modulo 7. In particular there is no 4-cycle. Remove $B_0$ while retaining a dangling incidence, called a port, at each of $p_0,p_1,p_3$. Call the resulting three-port fragment $J$. It has seven point vertices, six block vertices, 18 internal edges and 39 darts, three being ports. It is connected: any two points not both in $B_0$ share a remaining block, and two points in $B_0$ can be joined via a point outside $B_0$. Its distinct ports are at pairwise internal distance at least four; a shorter path would have length two (bipartiteness) and with the deleted block would give a 4-cycle.
+
+For rotations of all vertices of $J$, define the permutation $\tau_J$ on its darts to exchange internal edge ends and fix the three port darts. Define $\rho_J$ by the local rotations and set $F_J=\rho_J\tau_J$. Its first-return permutation to the three ports is obtained by following $F_J$ from each port until the next port is reached. This is a permutation on the ports, because $F_J$ is a permutation of a finite set. A cycle of $F_J$ not meeting a port is called an internal cycle.
+
+\begin{lemma}\label{par}
+If $J$ has no internal facial cycle, its first-return permutation on the three ports is even. Moreover, rotations exist with no internal cycle realizing either of the two cyclic shifts of the ports numbered in order $p_0,p_1,p_3$.
+\end{lemma}
+\begin{proof}
+Each local 3-cycle is even and $\tau_J$ is a product of 18 transpositions and three fixed points, hence $F_J$ is even. For a permutation on 39 symbols of even sign the number of cycles is odd. If there are no internal cycles, intersecting its cycles with the port set gives exactly the cycles of the first-return permutation. Thus the latter has one or three cycles; it is an even permutation on three symbols.
+
+For the constructive assertion number vertices of $J$ in the order
+\[
+ p_0,\ldots,p_6,B_1,\ldots,B_6,
+\]
+and at each point order its three incidences by the neighboring block index (including the deleted $B_0$); at each block order by point index. Number the darts consecutively starting at 0 in these orders. The port darts are $0,3,9$. The list of $\tau_J$, in order of dart index, is
+\[
+\begin{split}
+(&0,30,36,3,21,33,22,24,37,9,25,27,23,28,31,\\
+ &26,32,34,29,35,38,4,6,12,7,10,15,11,13,18,1,14,16,5,17,19,2,8,20).
+\end{split}
+\]
+Take all the local shifts equal to 1. The paths from port to port are
+\[
+\begin{split}
+&0,1,31,12,21,5,34,15,24,8,38,18,27,9;\\
+&3,4,22,7,25,11,28,14,32,17,35,20,36,0;\\
+&9,10,26,16,30,2,37,6,23,13,29,19,33,3.
+\end{split}
+\]
+The first-return permutation is $(2,0,1)$ in list notation of images of port indices $0,1,2$. Each dart occurs exactly once in the displayed path lists after omitting each terminal port, so there is no internal cycle. Taking instead shift 2 at point $p_0$ only, leaving all other shifts equal to 1, gives the paths
+\[
+\begin{split}
+&0,2,37,6,23,13,29,19,33,3;\\
+&3,4,22,7,25,11,28,14,32,17,35,20,36,1,31,12,21,5,34,15,24,8,38,18,27,9;\\
+&9,10,26,16,30,0.
+\end{split}
+\]
+Again they partition the darts after omission of terminal ports, now giving first-return permutation $(1,2,0)$. Both are cyclic shifts, as required.
+\end{proof}
+
+The first-return description is independent of how the ports are attached outside $J$. More explicitly, after attachment, the facial permutation on an outgoing external dart entering $J$ first applies the local rotation at its entry port. It then follows the path specified by $F_J$ up to the next port and exits $J$ along the corresponding external edge. Every internal cycle of $F_J$ remains a facial cycle after attachment, since it uses no port. If there are no internal cycles, suppressing the interior paths gives exactly the facial first-return transitions on the exterior. This follows directly from the definition $F=\rho\tau$: at a port, crossing the exterior edge replaces the step where $\tau_J$ fixes the port; subsequent interior steps are unchanged. This observation is why the identity is permitted as an effective point transition in Lemma~\ref{base}.
+
+\section{The counterexample}
+\begin{theorem}
+For every integer $t\ge0$, there is a symmetric configuration $(29+6t)_3$ that admits an upper embedding in one orientation but not in another. In particular, Question~2 of \cite{egs} has a negative answer.
+\end{theorem}
+\begin{proof}
+Start from the multigraph (1), retain point vertex 0, and replace point vertices $1,2,3,4$ each by a fresh copy of $J$. For each original point dart $3i+j$ with $i\ge1$, attach the corresponding exterior block dart $e(3i+j)$ to port $p_0,p_1,p_3$ in copy $i$ according as $j=0,1,2$. Retain the three edges from point vertex 0 with their original port order.
+
+The resulting graph $G$ has $1+4\cdot7=29$ point vertices and $5+4\cdot6=29$ block vertices. It is cubic and bipartite. The original multigraph is connected, as can be checked from (1); replacing vertices by connected fragments keeps it connected. The retained point has three distinct block neighbors, and each port of any fragment has exactly one exterior edge. Thus $G$ is simple. A cycle entirely inside a fragment has length at least six. A cycle using a fragment and exterior edges must pass between distinct ports of that fragment (each has just one exterior edge), using an internal path of length at least four plus two exterior edges. A cycle using only the retained point and the original block vertices is impossible since these edges form a star. Hence there is no cycle of length less than six. This proves that $G$ is the Levi graph of a symmetric $29_3$ configuration.
+
+Specify the rotations at the five original block vertices by $b^+$ from Lemma~\ref{base}. At retained point 0 use shift 1. In copies 1,2,3 of $J$ choose the second set of rotations in Lemma~\ref{par}, which realizes shift 1; in copy 4 choose its first set, realizing shift 2. These choices also specify rotations at all the internal block vertices and therefore one orientation of every triple. The exterior first-return permutation is $P(a^+,b^+)$, a 15-cycle. No fragment has an internal facial cycle. Every facial cycle therefore corresponds to a cycle of this exterior first return, and $G$ has exactly one face. By the Levi correspondence, the configuration is upper embeddable in this orientation.
+
+For the infeasible orientation, specify the original block shifts as $b^-$ and choose, for example, all the internal block shifts as 1. Suppose an upper embedding existed; then the Levi graph would have a one-face rotation system respecting these block rotations. None of the fragments could contain an internal facial cycle, since exterior darts are present and must belong to the unique face. Lemma~\ref{par} forces the effective port permutations to be the identity or one of the two 3-cycles. Thus the effective point transitions form a vector $a\in\{0,1,2\}^5$, including an ordinary nonzero shift at retained point 0. The exterior first-return permutation must be a 15-cycle, contrary to Lemma~\ref{base}. In fact the argument is independent of the choices of orientations at the internal block vertices. It proves nonexistence for every extension of the bad five-block orientation.
+
+For the infinite family, enlarge one of the four fragments by replacing any degree-three point vertex inside it whose three incident edges are internal by a fresh copy of $J$, preserving their local ordering at the ports. Such vertices exist initially (the four points not in the port set). Every step adds six point vertices and six block vertices, 18 internal edges and 36 darts. The expanded fragment stays connected, simple and bipartite, and retains girth at least six: any cycle entering a new copy must internally traverse between distinct ports at distance at least four plus two attaching edges. The distance between the original exposed ports is still at least four, since any path using a new copy projects, by replacing its traversals by the old point vertex, to a walk of no greater length in the preceding fragment. At each replacement the parity argument in Lemma~\ref{par} still holds for the whole fragment because its number of darts remains odd and the number of internal edge exchanges remains even. Moreover the good choice of rotations extends by using the cyclic shift on the new ports matching the previous point rotation; it adds no internal cycles and does not change the preceding first-return permutation. The original bad exterior five-block obstruction therefore still applies, while the good embedding survives. Further internal degree-three point vertices exist at every step (the new fragment contains seven point vertices and no new exposed ports of the whole fragment). Induction yields the stated family.
+\end{proof}
+
+\section{Scope and prior work}
+The original paper \cite{egs} established universal upper embeddability for sizes up to 19 and configurations with no feasible orientation at sizes at least 21. We use its Levi correspondence and its Fano/Heawood approach (their Theorem~2.1 uses a different edge-deletion stitching construction). Our result specifically distinguishes two orientations of the same configuration, and uses vertex replacement and even boundary permutations rather than the source's cotree obstruction. A later survey and extension \cite{ee}, Theorem~5.3, restates the two earlier all-orientation/no-orientation results; that theorem does not distinguish orientations for one fixed configuration. Its Appendix discusses boundary transits in a related setting, which we credit. No answer to Question~1 (minimality/uniqueness of the 21-point no-orientation example) is claimed, nor a complete characterization of which configurations have this orientation dependence.
+
+The conventional literature search on December 24, 2026 for the exact authors, title, question and the phrases orientation dependence, upper embedding in one/every orientation, and symmetric configurations retrieved the primary source and the adjacent 2025 paper, but no same counterexample. Direct World Research State catalogue (12,195 works) exact arXiv:1904.02919 returned zero, Erskine returned seven unrelated Euler trail/circulant papers, and upper embeddable two unrelated works. AI Proof Watch direct arXiv identifier and upper embeddable returned zero, Erskine one unrelated $CD(k,q)$ contribution; symmetric configurations and upper embedding gave unrelated design, packing and metric embedding hits. Novelty remains provisional. The finite checks and mathematical proof are provided for independent review; no Lean or external expert verification is claimed.
+
+\appendix
+\section{Exact finite permutation certificate}\label{app}
+The following self-contained Python 3 code computes Lemma~\ref{base}. It only uses finite integer permutations. The number of enumerated vectors is exactly $3^5$ for each tested block orientation. No floating point or randomized computation is used.
+\begin{verbatim}
+from itertools import product
+from collections import Counter
+
+e = (11,4,1,6,10,3,13,5,9,14,12,8,2,7,0)
+assert sorted(e) == list(range(15))
+inv = tuple(e.index(j) for j in range(15))
+def R(i,s):
+    return 3*(i//3) + (i%3+s[i//3])%3
+def P(a,b):
+    return tuple(R(inv[R(e[i],b)],a) for i in range(15))
+def cycles(f):
+    seen=set()
+    count=0
+    for i in range(len(f)):
+        if i not in seen:
+            count+=1
+            j=i
+            while j not in seen:
+                seen.add(j)
+                j=f[j]
+    return count
+good=(1,1,1,1,1)
+bad=(1,2,1,1,1)
+assert cycles(P((1,1,1,1,2),good))==1
+for b,expected in [(good,{1:32,3:186,5:25}),
+                   (bad,{3:206,5:37})]:
+    h=Counter()
+    for a in product(range(3),repeat=5):
+        f=P(a,b)
+        assert sorted(f)==list(range(15))
+        h[cycles(f)]+=1
+    assert sum(h.values())==243 and h==expected
+print("Exact base obstruction PASS")
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{egs} G. Erskine, T. Griggs and J. \v{S}ir\'an,
+On the upper embedding of symmetric configurations with block size 3,
+\emph{Discrete Mathematics} 343 (2020), 111774.
+\href{https://doi.org/10.1016/j.disc.2019.111774}{doi:10.1016/j.disc.2019.111774};
+\href{https://arxiv.org/abs/1904.02919}{arXiv:1904.02919v2}.
+\bibitem{ee} M. N. Ellingham and J. A. Ellis-Monaghan,
+Bi-eulerian embeddings of graphs and digraphs,
+\emph{European Journal of Combinatorics} 129 (2025),104133.
+\href{https://doi.org/10.1016/j.ejc.2025.104133}{doi:10.1016/j.ejc.2025.104133};
+\href{https://arxiv.org/abs/2404.00325}{arXiv:2404.00325}.
+\end{thebibliography}
+\end{document}
