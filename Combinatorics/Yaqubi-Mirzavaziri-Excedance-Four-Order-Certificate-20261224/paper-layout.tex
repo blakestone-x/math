@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\setlength{\emergencystretch}{4em}
+\usepackage{amsmath,amssymb,amsthm,hyperref,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\cyc}{cyc}
+\DeclareMathOperator{\fix}{fix}
+\DeclareMathOperator{\exc}{exc}
+\title{Four deterministic witness orders for excedance order dependence in non-block graphs}
+\author{AI-assisted research review packet}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Yaqubi and Mirzavaziri asked whether their order-independence characterization for graph-supported permutations extends to exceptional real roots of Eulerian polynomials other than $-1$. Tianyu He has already answered this real-domain question, with a reported formally verified argument using a family of exponentially many orders; the original averaging argument together with the real-rootedness of Eulerian polynomials covers nonreal complex parameters as well. We give a direct graph-distance certificate: for every non-block graph we construct four orders, independent of the evaluation parameter, whose alternating polynomial difference has an explicitly nonzero leading coefficient at every complex $t\notin\{0,1,-1\}$. The distinct proposed contribution is this four-order polynomial-time witness construction, not a new order-independence classification.
+\end{abstract}
+
+\section{Notation and priority}
+For a finite simple graph $G=(V,E)$ let $\mathfrak S(G)$ be the permutations of $V$ such that either $\sigma(v)=v$ or $\{v,\sigma(v)\}\in E$ for each $v$. For a linear order $<$ define
+\[
+ \mathcal E_{G,<}(x,y,t)=\sum_{\sigma\in\mathfrak S(G)}
+ x^{\cyc(\sigma)}y^{\fix(\sigma)}t^{\exc_<(\sigma)},
+\]
+where cycles include fixed points and $\exc_<(\sigma)=|\{v:v<\sigma(v)\}|$.
+
+Yaqubi--Mirzavaziri \cite{YM}, Proposition 3.2, show that this polynomial is order-independent whenever every block of $G$ is complete. Their Proposition 8.2 proves the converse for $\mathcal E_{G,<}(x,1,t_0)$ at real $t_0\ne0,1$ outside the roots of Eulerian polynomials; Question 8.3 asks about their negative roots other than $-1$. Tianyu He \cite{He}, in a December 24 preprint with reported complete Lean formalization, answers the real question affirmatively for all $t_0\notin\{0,1,-1\}$. We explicitly credit this exact prior resolution. Moreover, the coefficient identity in the original Proposition 8.2 proof is polynomial in the parameter and holds over the complex numbers. By the classical real-rootedness of Eulerian polynomials \cite{Frob}, all nonreal complex parameters avoid its vanishing-factor exception. Combining this observation with He's real-domain theorem gives the same complete complex classification as a prior corollary. The distinctive contribution here is a four-order witness uniform over complex parameters, with no averaging, no cycle-isolation inversion, and a polynomial-time construction. We do not claim a new classification or first resolution of Question 8.3.
+
+\section{A four-order certificate}
+\begin{theorem}\label{thm}
+If $G$ has some noncomplete block, then there are four linear orders
+$<_1,<_2,<_3,<_4$ of $V$, an integer $k\ge4$ and a positive integer $N$, all independent of $t$, for which
+\[
+ [x^{n-k+1}]
+ \big(\mathcal E_{G,<_1}(x,1,t)-\mathcal E_{G,<_2}(x,1,t)
+ -\mathcal E_{G,<_3}(x,1,t)+\mathcal E_{G,<_4}(x,1,t)\big)
+ =N(t-1)^2(t^e+t^{m-e}),
+\]
+where $n=|V|$, $m=k-2$ and $e=\lfloor m/2\rfloor$.
+All coefficients of higher powers of $x$ in this difference vanish identically. The orders, $k$ and $N$ can be computed in time polynomial in the graph input size.
+\end{theorem}
+
+\begin{proof}
+We use Yaqubi--Mirzavaziri's four-order identity \cite[Lemma 4.1]{YM}. Choose an induced path $a-b-c$ lying on a cycle of $G$. Such a path exists in any noncomplete block: take two nonadjacent vertices with a common neighbor in that block and use the fact that deleting the middle vertex does not disconnect it. Equivalently one may search all triples $a,b,c$ with $ab,bc\in E$, $ac\notin E$, and $a,c$ connected in $G-b$.
+
+Let $d=\operatorname{dist}_{G-b}(c,a)\ge2$. The shortest cycle containing the two-edge path has length $k=d+2$, because deleting that path's two edges from such a simple cycle leaves a path in $G-b$ from $c$ to $a$, and conversely any shortest path from $c$ to $a$ in $G-b$ together with $a-b-c$ forms a simple cycle. Thus $m=d$.
+
+Every shortest $c$--$a$ path in $G-b$ has its $j$th internal vertex in the distance layer
+\[
+ L_j=\{v\in V\setminus\{a,b,c\}:
+  \operatorname{dist}_{G-b}(c,v)=j\},
+ \qquad 1\le j\le d-1.
+\]
+Indeed any shorter route to that vertex would contradict the shortest path length. Each such path visits exactly one vertex in each successive layer. All these layers are nonempty because a shortest path exists.
+
+Set $\ell=d-1$ and $r=\lfloor d/2\rfloor-1$. Then $0\le r\le \ell-1$. Assign the $\ell$ successive distance layers respective ranks given by the permutation
+\[
+ (1,2,\ldots,r,\ \ell,\ell-1,\ldots,r+1).
+\]
+If $r=0$ the initial segment is empty. This rank sequence has exactly $r$ ascents: those within its initial increasing segment and the step into the largest rank, or none when $r=0$.
+
+Form four orders by putting $a,b,c$ first, as a consecutive triple, in arrangements $abc,bac,cab,cba$ respectively; follow the triple by the layers in increasing assigned rank, each with an arbitrary fixed internal ordering. Put all remaining vertices last in a fixed arbitrary order. Let $T$ be the set of supported permutations containing the consecutive arcs $a\to b\to c$ or $c\to b\to a$. For $\sigma\in T$ let $g(\sigma)$ count all ascending arcs except these two. The four-order identity gives the difference in the theorem as
+\begin{equation}\label{identity}
+ (t-1)^2\sum_{\sigma\in T}x^{\cyc(\sigma)}t^{g(\sigma)}.
+\end{equation}
+For completeness, changing only the two comparisons $a$ vs.\ $b$ and $b$ vs.\ $c$ makes the alternating sum of their two local factors the product of the two differences. This product is zero unless the permutation includes one of the two directed paths through $b$, in which case both differences have the same sign and product $(t-1)^2$. All other comparisons along allowed arcs remain unchanged, as $ac\notin E$ and the triple is consecutive.
+
+Every permutation in $T$ contains a cycle of length at least $k$ through the triple. It has at most $n-k+1$ cycles, with equality exactly when this cycle has length $k$ and all vertices outside it are fixed. This proves the assertion about coefficients of larger degree. Permutations contributing to the stated coefficient consist of the two orientations of cycles obtained from shortest $c$--$a$ paths in $G-b$.
+
+Orient such a cycle through $a\to b\to c$. The first arc of the return path from $c$ to its first internal vertex ascends, because the triple is lowest; the final arc returning from its last internal vertex to $a$ descends. The intervening comparisons follow the rank sequence of the layers, independent of the particular chosen vertices on the path. Consequently $g(\sigma)=1+r=e$. Reversing the cycle changes the status of each of the $d$ return arcs, giving $g(\sigma^{-1})=d-e$. If $N$ is the number of shortest undirected-graph paths from $c$ to $a$ in $G-b$ (with endpoints distinguished), then $N>0$ and distinct paths yield distinct directed cycles. Reversal cannot fix a directed cycle of length $k\ge4$. Thus the coefficient of $x^{n-k+1}$ in \eqref{identity} is the claimed expression.
+
+To compute the data, one may inspect at most $n^3$ triples and use breadth-first search in $G-b$ to test reachability and compute distances. Shortest paths are precisely the directed paths in the layer graph with edges from distance $j$ to $j+1$. Count these via addition along increasing layers, starting at $c$. The path count has at most $O(n\log n)$ bits, as at most $n!$ distinct simple paths exist. Layer sorting and construction of the four orders are plainly polynomial in the original input size. The displayed coefficient is therefore an efficiently computable certificate; no claim is made that the entire polynomial can be evaluated in polynomial time.
+\end{proof}
+
+\section{Independent certificate-based recovery of the prior classification}
+\begin{theorem}
+For every finite simple $G$ and any complex $t_0\notin\{0,1,-1\}$, the polynomial $\mathcal E_{G,<}(x,1,t_0)$ is independent of the order $<$ if and only if each block of $G$ is complete.
+The statement also holds with the complex numbers replaced by any field of characteristic zero.
+\end{theorem}
+\begin{proof}
+For complete blocks apply the order-independence of the integral polynomial proved in \cite[Proposition 3.2]{YM}; specialization to the field preserves it. Otherwise apply Theorem~\ref{thm}. If $m$ is even then $t^e+t^{m-e}=2t^e$. If $m$ is odd then $t^e+t^{m-e}=t^e(1+t)$. Characteristic zero guarantees $N$ and $2$ are nonzero. The coefficient therefore cannot vanish when $t_0\notin\{0,1,-1\}$, whereas equality of the four specialized polynomials would force their alternating sum to be zero. Thus they cannot all be equal.
+\end{proof}
+
+The original source already handles the excluded values: $t=0$ yields only the identity permutation, and $t=1$ forgets the order by definition. At $t=-1$, Yaqubi--Mirzavaziri Theorem 7.3 characterizes order-independence by blocks each complete or an odd cycle. Together with the theorem above, the order-independence classification holds for every complex parameter. As explained in Section 1, this classification also follows from the original averaging argument and He's real-domain solution, using the classical real-rootedness of Eulerian polynomials. The new feature in the present certificate proof is that the same four explicitly constructed orders work for every allowed $t$; their individual pair exhibiting a difference may depend on $t$.
+
+\section{Literature and validation}
+Primary source arXiv:2612.39302v1, submitted 23 December 2026, confirms Question 8.3. Direct World Research State search on 24 December returned 0 results for the exact source identifier, 5 unrelated works for Yaqubi, and 12 unrelated works for excedances. AI Proof Watch returned one unrelated fixed-parking-content problem and its corresponding contribution. Conventional exact-title search located Tianyu He's exact real solution \cite{He}, dated 24 December 2026; it is fully credited above. The published abstract and first page state the real result with a deterministic alternating sum over exponentially many orderings, not the four-order graph-distance certificate given here. The earlier real-rootedness theorem and the original averaging identity also settle the nonreal parameters. We have not replayed He's Lean proof or excluded unpublished equivalent four-order constructions. Priority for the distinct four-order algorithm and explicit leading-coefficient certificate is provisional. No external peer review, Lean certification, or assertion of a new classification is made.
+
+\begin{thebibliography}{9}
+\bibitem{YM}
+D. Yaqubi and M. Mirzavaziri, \emph{Excedances of graph-supported permutations and the order of the vertices}, arXiv:2612.39302v1, 23 December 2026.
+\url{https://arxiv.org/html/2612.39302v1}.
+Proposition 3.2, Lemmas 4.1--4.2, Theorem 7.3, Proposition 8.2, Question 8.3.
+\bibitem{He}
+Tianyu He, \emph{Order-Independence of the Eulerian--Stirling Polynomial at All Non-Trivial Real Parameters}, Hexagon preprint 2612.07173v1, 24 December 2026.
+\url{https://hexagonmath.org/2612.07173v1}.
+Reported Lean 4 formalization: \url{https://github.com/tia0x546961/eulerian-stirling-lean4}.
+\bibitem{Frob}
+G. Frobenius,
+\emph{\"Uber die Bernoullischen Zahlen und die Eulerschen Polynome},
+Sitzungsberichte der Preussischen Akademie der Wissenschaften, Berlin (1910), 809--847.
+\end{thebibliography}
+\end{document}

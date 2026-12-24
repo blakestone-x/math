@@ -50,6 +50,22 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Using the pinned sharp trace-class theorem, ℓ1-sum closure proves the same sharp scalar modulus for complex von Neumann preduals and C*-duals with nonempty extreme points, with diffuse cases vacuous. Every real trace-class dimension≥2 is individually sharp; dim 1 modulus ε. Source Remark 4.14 pure normal state prior, Akemann–Weaver minimal projection and type-I classification credited. No general JBW* result. No external review or definitive priority claim.
 
+## [Sharp UDSP for every complex C*-algebra and TRO](Analysis/Peralta-Saavedra-Complex-TRO-CStar-Sharp-UDSP-20261224/README.md)
+
+**Internally audited:** Exact optimal modulus 2−√(4−ε²), independent of dimension and valid for all complex ternary rings of operators with extreme points and all complex C*-algebras with extreme points. Solves Problem 10.1 and a substantial subclass of Problem 10.2, not arbitrary JB*-triples. Uses pure-state norm attainment, linking-algebra corner, isometric column and exact Kadison-transitivity lift; classical Kadison transitivity and extreme corners credited. No external review or definitive priority claim.
+
+## [Ellis–Filmus–Friedgut quasi-stability: two literal counterexamples](Combinatorics/Ellis-Filmus-Friedgut-Quasi-Stability-Counterexamples-20261224/README.md)
+
+**Internally audited:** 2015 Conjectures 24 and 25 as written fail. Dense exact-cardinality witness gives Ω(1/n) disagreement versus O(1/n²) predicted; sparse example refutes uniform rounding constant. Independently checked boundary counts n=3–8. Corrected statements are credited corollaries of Filmus 2021 Theorem 1.1, not a new FKN theorem. No external review or definitive priority claim.
+
+## [Eulerian–Stirling order dependence: four-order certificate](Combinatorics/Yaqubi-Mirzavaziri-Excedance-Four-Order-Certificate-20261224/README.md)
+
+**Internally audited:** Four deterministic parameter-uniform orders and a polynomial-time leading-coefficient certificate. Original YM averaging and Frobenius real-rootedness already establish nonreal cases; Tianyu He Hexagon 2612.07173v1 establishes real classification. Full complex classification is therefore prior corollary, not claimed novel. Prior correction exact source independently checked and proof unchanged. No external review or definitive priority claim.
+
+## [Tropical polytopes: exact counting and normalized volume complexity](Algorithms/Gaubert-MacCaig-Tropical-Polytope-Exact-Counting-Complexity-20261224/README.md)
+
+**Internally audited:** Addresses exact Questions 10.1 and 10.2 in Gaubert–MacCaig: V-described integer tropical polytopes and polytropes, lattice count and normalized d! volume #P-complete; rational scaling and H-polytrope bounds. Hardness explicitly credited as consequence of classical order polytope counting and known tropical inclusion. Distinct polynomial-bit alcove witness for #P membership; priority provisional. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.

@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\setlength{\emergencystretch}{4em}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact counting complexity of tropical polytopes and polytropes}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Gaubert and MacCaig's Questions 10.1 and 10.2 ask about exact lattice-point counting and exact Euclidean volume for generator-described tropical polytopes, and their restriction to polytropes. We give an explicit comparison with classical counting problems, proving both $\#\mathrm P$-hardness statements already on full-dimensional $0/1$ polytropes in dimension $d$ with $d+1$ tropical generators. The hardness is a direct consequence of classical order-polytope theory and the known inclusion of order polytopes among polytropes; we credit these prior ingredients rather than claiming a new counting-hardness mechanism. We also show that ordinary lattice-point count and factorial-normalized Euclidean volume on integer tropical generator lists are $\#\mathrm P$ functions, by giving a polynomial-time verifier for each integral affine alcove in the latter case. This yields exact $\#\mathrm P$-completeness classifications (under polynomial-time Turing reductions), including for the usual integer difference-inequality representation of polytropes. Rational generator lists admit an explicit polynomial-bit scaling for volume. The result uses the ordinary lattice and Euclidean volume in the source, not intrinsic tropical volume or tropical lattice counts.
+\end{abstract}
+
+\section{Source and conventions}
+Gaubert and MacCaig \cite{GM}, arXiv:1706.06467v1, Questions 10.1 and 10.2, explicitly ask the following. The first question asks if counting integer points and calculating Euclidean volume are $\#\mathrm P$-hard for tropical polytopes described by a list of vertices; the second asks the complexity of the analogous computations for a polytrope. The paper proves NP-hardness and approximation hardness for the generator representation, and $\#\mathrm P$-hardness for a general tropical inequality representation. We preserve these distinctions. A polytrope is both classically and tropically convex. Brandenburg--Elia--Zhang \cite{BEZ} explicitly list order polytopes as polytropes; earlier Lam--Postnikov \cite{LP} include them among type-A alcoved polytopes. The hardness below is a natural consequence of these established facts and classical poset counting. The point of the direct proof is to specify the compact binary tropical generators and account for the exact complexity class of normalized volume as well as hardness.
+
+Use the min-plus convention of the source: tropical convex hull of columns $A^1,\ldots,A^m\in\mathbb R^{d+1}$ is the set of coordinatewise minima $\min_j(A^j+\lambda_j\mathbf 1)$ modulo adding a common scalar. In the projective chart with coordinate 0 equal to zero, normalize each column by $A^j_0=0$ and identify $x=(0,x_1,\ldots,x_d)$ with the point in $\mathbb R^d$. Every point in the hull has such a representation with $\min_j\lambda_j=0$. The input lists generators in ordinary binary integer or rational encoding, with $m$ and $d$ allowed to vary. We consider the usual lattice $\mathbb Z^d$ and usual $d$-dimensional Lebesgue measure in this chart, including zero measure for lower-dimensional sets. $\#\mathrm P$ is the class of integer-valued functions counting polynomial-length binary witnesses satisfying a polynomial-time predicate. Completeness means polynomial-time Turing reduction, which suffices for the classical linear extension counting hardness used below.
+
+\section{Polynomial tropical representation of order polytopes}
+Let $Q$ be any nonempty finite poset on $[d]$. Its classical order polytope is
+\[
+ O(Q)=\{x\in[0,1]^d:\ x_i\le x_j\text{ if }i\le_Q j\}.
+\]
+For $j\in[d]$, let $g^j_i=0$ if $i\le_Q j$, and $g^j_i=1$ otherwise. Let $g^0$ be the all-one vector. Adjoin a zero coordinate 0 to each of these $d+1$ vectors, and use the resulting binary columns as the tropical generating list.
+
+\begin{lemma}\label{rep}
+The min-plus tropical convex hull of this list in the normalized chart is exactly $O(Q)$, a full-dimensional polytrope. Its binary list can be constructed in polynomial time.
+\end{lemma}
+\begin{proof}
+Each $g^j$ lies in $O(Q)$: its zero entries form the principal down-set of $j$, and its one entries form the complement, an up-set. The all-one vector also lies in $O(Q)$. If $\min_j\lambda_j=0$, all $\lambda_j\ge0$, so each ordinary coordinate of the tropical combination is nonnegative and at most one, using a generator with coefficient zero for the latter bound. Every shifted generator satisfies the order inequalities and coordinatewise minimum preserves them. Thus the hull is contained in $O(Q)$.
+
+Conversely take $x\in O(Q)$ and set $\lambda_0=0$, $\lambda_j=x_j$ for $j\ge1$. For every ordinary coordinate $i$, one has $g^j_i+\lambda_j\ge x_i$: if $i\le_Q j$, use $x_j\ge x_i$; otherwise use $1+x_j\ge1\ge x_i$. Equality occurs for $j=i$, since the poset relation is reflexive. The all-one column also has value at least $x_i$. Therefore the coordinatewise minimum is exactly $(0,x)$.
+
+The classical definition is an intersection of halfspaces, so the set is classically convex and therefore a polytrope. Choose any linear extension and assign coordinates $1/(d+1),2/(d+1),\ldots,d/(d+1)$ in its order; every strict comparable pair satisfies its inequality strictly, and all coordinates are strictly inside $(0,1)$. A neighborhood of this point proves full dimension. Transitive closure of a poset relation and construction of the matrix take polynomial time.
+\end{proof}
+
+\section{Exact reductions from poset counting}
+\begin{theorem}\label{hard}
+Both exact lattice-point counting and exact Euclidean volume are $\#\mathrm P$-hard for full-dimensional polytropes specified by $d+1$ binary tropical generators in dimension $d$. Consequently all four hardness questions in \cite[Questions 10.1--10.2]{GM} have affirmative answers. Hardness also holds when this subclass is represented by ordinary integer difference inequalities.
+\end{theorem}
+\begin{proof}
+Every lattice point of $O(Q)$ has entries zero or one, and its one entries form an up-set. Equivalently its zero entries form a down-set. Finite down-sets correspond bijectively to the antichains of a poset by taking their maximal elements (the empty down-set gives the empty antichain). Counting antichains is $\#\mathrm P$-complete \cite{PB}. Hence the lattice count of the binary generator list of Lemma \ref{rep} equals a $\#\mathrm P$-complete count; this transformation preserves the answer exactly.
+
+Write $e(Q)$ for the number of linear extensions. For each permutation $\pi$ of $[d]$, the region
+\[
+0<x_{\pi(1)}<x_{\pi(2)}<\cdots <x_{\pi(d)}<1
+\]
+is an open simplex of volume $1/d!$, by permuting coordinates of the unit cube, and the distinct regions partition it except for a measure-zero set. Such a simplex lies in $O(Q)$ exactly when $\pi$ is a linear extension. Consequently
+\[
+d!\operatorname{vol}_d O(Q)=e(Q).
+\]
+This is Stanley's classical order-polytope volume identity \cite{Stanley}. Counting linear extensions is $\#\mathrm P$-complete \cite{BW}; in particular evaluating volume exactly would give $e(Q)$ by multiplying the rational answer by $d!$ in polynomial bit complexity. The generator matrix in Lemma \ref{rep} is polynomial-size, so both reductions have the stated scope.
+
+For an ordinary difference-inequality description, the same $O(Q)$ is already specified by $0\le x_i\le1$ and $x_i-x_j\le0$ when $i\le_Q j$. In the normalized chart the box inequalities also have the difference form against coordinate 0. Thus the two reductions use a polynomial-size description of this type as well. The proof does not assert any new hardness for arbitrary tropical inequality inputs beyond that already established in \cite{GM}.
+\end{proof}
+
+\section{Lattice count and volume in \texorpdfstring{$\#\mathrm P$}{\#P}}
+We give an explicit witness formulation for the counting-class upper bound. For a generator list $A$ normalized as above, a proposed point $x=(0,x_1,\ldots,x_d)$ belongs to its hull exactly when, defining
+\[
+ \lambda_j(x)=\max_{0\le i\le d}(x_i-A^j_i),
+\]
+one has
+\[
+ \min_j(A^j_i+\lambda_j(x))=x_i\quad(0\le i\le d).
+ \tag{1}\label{membership}
+\]
+Indeed every representing coefficient must be at least the stated maximum, and these least possible coefficients already make each coordinate at least $x_i$. If a representation exists, lowering to the least coefficients leaves the coordinatewise minimum simultaneously equal to $x$; conversely equality supplies a representation. This is the standard tropical residuation or type test, consistent with \cite[Proposition 2.1]{GM} and Develin--Sturmfels \cite{DS}. Computing it uses polynomially many exact rational comparisons and additions. All hull points lie in the box
+\[
+L_i:=\min_j A_i^j\ \le x_i\le\ \max_j A_i^j=:U_i
+\quad(1\le i\le d)
+\]
+because all normalized tropical coefficients are nonnegative and some are zero.
+
+\begin{theorem}\label{membershipthm}
+For integer generator lists $A$, the two functions
+\[
+ I(A)=|\operatorname{tconv}(A)\cap\mathbb Z^d|,
+ \qquad
+ V(A)=d!\operatorname{vol}_d(\operatorname{tconv}(A))
+\]
+belong to $\#\mathrm P$. Consequently both are $\#\mathrm P$-complete, even when input is promised to be a full-dimensional polytrope specified by exactly $d+1$ binary generators. The same statements hold for polytropes given by bounded integer ordinary difference inequalities.
+\end{theorem}
+\begin{proof}
+For lattice count, the coordinate bounds have polynomial binary length. Guess each integer coordinate once by an offset from $L_i$ in a fixed-length binary field long enough to cover $0,\ldots,U_i-L_i$; reject offsets out of range and reject unless \eqref{membership} holds. There is exactly one accepted witness per lattice point. In the rational-generator case the identical construction uses ceilings of lower and floors of upper bounds and rational arithmetic.
+
+For volume, partition $\mathbb R^d$ into the open alcoves
+\[
+ {\cal A}(k,\pi)=
+ \{x:\ x_i=k_i+t_i,\quad
+      0<t_{\pi(1)}<t_{\pi(2)}<\cdots<t_{\pi(d)}<1\},
+\]
+where $k\in\mathbb Z^d$ and $\pi$ is a permutation. Their complements consist of the integer coordinate and integer difference hyperplanes; this countable union has Lebesgue measure zero. Distinct alcoves are disjoint, and each has volume $1/d!$. This is the ordinary affine arrangement triangulation used in type-A alcoved-polytope theory \cite{LP}.
+
+For integral $A$, each comparison between $x_i-A^j_i$ and $x_\ell-A^j_\ell$ has constant result throughout an open alcove, also for coordinate 0 fixed at zero: differences are comparisons against integers, and an open alcove avoids all such equalities for distinct coordinates. The maximizers defining $\lambda_j(x)$ are therefore constant throughout an alcove. Whether each coordinate $i$ attains $\lambda_j(x)=x_i-A_i^j$ for at least one $j$ is constant too. Since each $A_i^j+\lambda_j(x)\ge x_i$, this exactly decides \eqref{membership}. Thus each entire open alcove is contained in the hull or disjoint from it. The same conclusion follows from the integer difference hyperplanes defining the ordinary cells in \cite[Proposition 2.1]{GM}.
+
+An alcove contained in the hull must have $L_i\le k_i<U_i$ for all $i$. Guess $k_i$ in these ranges using fixed-length canonical offsets, and guess the permutation using $d$ fixed-width fields, rejecting invalid or repeated indices. The guessed alcove is tested by the single rational point $x_{\pi(r)}=k_{\pi(r)}+r/(d+1)$ for $r=1,\ldots,d$. Its binary encoding length is polynomial. Accept if \eqref{membership} holds. Exactly one accepted witness corresponds to each open alcove in the hull, so the number of witnesses is exactly $d!$ times its volume. If a coordinate range is degenerate, there are no accepted alcove witnesses, correctly giving volume zero. Hulls of smaller affine dimension likewise have zero accepted alcoves. The witness may encode exponentially many different alcoves across all branches, but its individual length and membership test are polynomial in the input size.
+
+For bounded polytropes given by finitely many ordinary difference constraints $x_i-x_j\le c_{ij}$ with all $c_{ij}$ integral (including coordinate 0), one tests these inequalities in place of \eqref{membership}. A feasibility test for the difference system is polynomial by negative-cycle detection; for an infeasible system both counts are zero. For a nonempty bounded system, the directed inequality graph with arc $j\to i$ of weight $c_{ij}$ has paths from coordinate 0 to every vertex and back, else some subset could be translated without bound in the relevant direction. More explicitly, if a nonempty set is unreachable from 0, no arcs from its complement enter it, so all its coordinates can be increased unboundedly preserving constraints; if 0 is unreachable from a set of vertices, no arcs leave it to the complement, so its coordinates can be decreased without bound. Hence shortest simple path lengths yield polynomial-bit coordinate upper and lower bounds (at most $d$ edge weights per path when no negative cycle exists). On these bounds the same integer-point witnesses apply. Membership in the difference system is also constant throughout each open alcove. Thus the normalized volume is again exactly the number of accepted alcove witnesses. The hardness for restricted binary order polytropes was proved above, and the promised subclass has the same witness construction. This proves completeness under the stated reductions.
+\end{proof}
+
+For rational generator lists, let $D$ be the least common multiple of the positive denominators of all normalized coordinates (or their product), of polynomial bit length. Scaling the chart by $D$ commutes with tropical convex hull since $D>0$, so $D A$ is integral and
+\[
+ (d! D^d)\operatorname{vol}_d(\operatorname{tconv}(A)) =
+ V(D A)\in\#\mathrm P
+\]
+as an integer-valued function of the input rational list. Here the notation on the right means the computable function from Theorem \ref{membershipthm} composed with the polynomial-time scaling. Thus exact rational Euclidean volume lies in polynomial-time function computation with a $\#\mathrm P$ oracle and is $\#\mathrm P$-hard via the integer subclass. We do not literally call an unnormalized rational-valued volume function a $\#\mathrm P$ function.
+
+\section{Scope and prior art}
+Questions 10.1--10.2 are answered under the usual variable-dimension binary/rational input representations and ordinary Euclidean volume specified in the source. Neither a first proof of the known hardness of poset counting, nor a new theory of alcove triangulation, nor hardness for tropical intrinsic volume is claimed. The compact binary tropical generator construction and explicit membership verifier give a self-contained, precise complexity comparison. The hardness conclusion for order polytropes follows from existing facts in \cite{Stanley,PB,BW,LP,BEZ}, as explicitly acknowledged; no priority claim is made for that implication. The upper-bound proof uses the standard tropical-cell and alcove structure \cite{DS,LP,GM}. It does not imply that approximating the volume of a classically convex polytrope is hard: the exact and approximate questions differ, and the source's approximation barriers for unrestricted tropical polytopes do not transfer by this exact reduction.
+
+December 24, 2026 primary literature screen: direct WRS catalogue of 12,195 records gave no record for exact arXiv 1706.06467 or relevant title/author combinations; general order-polytope records were unrelated Ehrhart results. AI Proof Watch sitemap searches for polytrope, tropical-polytope, Gaubert and MacCaig revealed no exact topic. Ordinary searches for Questions 10.1 and 10.2, tropical polytopes and polytropes together with $\#\mathrm P$-completeness, volume, linear extensions and integer point counting returned the source, Lam--Postnikov and Brandenburg--Elia--Zhang. The latter's arXiv:2006.01920v2 introduction directly identifies order polytopes as polytropes and discusses exact classical volume hardness; we credit this. No published explicit normalized-volume counting-class classification was located; that scope remains priority-provisional and could follow implicitly from existing alcove theory. No external peer review or Lean verification is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{GM} S. Gaubert and M. MacCaig, \emph{Approximating the volume of tropical polytopes is difficult}, Int. J. Algebra Comput. 29 (2019), arXiv:1706.06467, \url{https://arxiv.org/abs/1706.06467}.
+\bibitem{BEZ} M.-C. Brandenburg, S. Elia and L. Zhang, \emph{Multivariate volume, Ehrhart, and $h^*$-polynomials of polytropes}, J. Symbolic Comput. 114 (2023),209--230, arXiv:2006.01920, DOI 10.1016/j.jsc.2022.04.011.
+\bibitem{LP} T. Lam and A. Postnikov, \emph{Alcoved polytopes I}, Discrete Comput. Geom. 38 (2007), arXiv:math/0501246, DOI 10.1007/s00454-006-1294-3.
+\bibitem{Stanley} R. P. Stanley, \emph{Two poset polytopes}, Discrete Comput. Geom. 1 (1986),9--23, DOI 10.1007/BF02187680.
+\bibitem{PB} J. S. Provan and M. O. Ball, \emph{The complexity of counting cuts and of computing the probability that a graph is connected}, SIAM J. Comput. 12 (1983),777--788, DOI 10.1137/0212053.
+\bibitem{BW} G. Brightwell and P. Winkler, \emph{Counting linear extensions}, Order 8 (1991),225--242, DOI 10.1007/BF00383444.
+\bibitem{DS} M. Develin and B. Sturmfels, \emph{Tropical convexity}, Documenta Math. 9 (2004),1--27, arXiv:math/0308254, DOI 10.4171/dm/154.
+\end{thebibliography}
+\end{document}
