@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\setlength{\emergencystretch}{4em}
+\usepackage{amsmath,amsthm,amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The continuity claim in the Poisson online spanning-tree problem}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove the continuity claim made by Aldous, Angel and Berestycki in Section 2.3 of their 2008 draft on online random-weight spanning trees. Partition states on the same number of vertices whose masses in each fixed finite component size have the same limits have asymptotically equal optimal costs. The proof matches small components, constructs a common hub using a short initial time interval, and attaches the unmatched components to it in parallel. This is a stability theorem toward the conjectured infinite-simplex limit equation, not a proof of existence or evaluation of the optimal asymptotic cost.
+\end{abstract}
+\section{Model and claim}
+We work in the Poisson model of Aldous--Angel--Berestycki \cite{AAB}: each unordered pair has its own rate-one Poisson offers on time interval $[0,1]$ and weight interval $[0,\infty)$. Offers are irrevocably accepted or rejected online, and the resulting forest must become a spanning tree almost surely. For a feasible initial forest partition $\Pi$ of $n$ labelled vertices, let $F_n(\Pi)$ be the infimum expected \emph{additional} cost of building a spanning tree, over time length one. It depends only on the partition's multiset of sizes. Its size state is $y_i=i N_i/n$, where $N_i$ counts components of size $i$.
+
+Section 2.3 of \cite{AAB} explicitly leaves the following continuity claim unproved, calling it a first step toward the limit PDE.
+
+\begin{theorem}
+Suppose $\Pi_n,\Pi'_n$ are partitions of $n$ vertices, with size states $(y_{n,i})_{i\ge1}$ and $(y'_{n,i})_{i\ge1}$, and for each fixed $i\ge1$ both sequences $y_{n,i}$ and $y'_{n,i}$ converge to the same limit. Then
+\[
+ F_n(\Pi_n)-F_n(\Pi'_n)\longrightarrow0.
+ \tag{1}
+\]
+\end{theorem}
+The proof in fact only uses $y_{n,i}-y'_{n,i}\to0$ for every fixed $i$.
+
+\section{Basic facts}
+The Poisson scaling gives optimal cost $F_n(\Pi)/T$ over any future interval of length $T>0$ (rescale time by $T$ and weight by $1/T$ in the unit-intensity process). If $\Pi^*$ is a coarsening of $\Pi$, then $F_n(\Pi^*)\le F_n(\Pi)$. To justify this monotonicity for arbitrary policies, start a virtual copy of the algorithm for $\Pi$ on the same future offers, and in the physical coarser initial partition accept only those virtually accepted edges joining two distinct physical components. By induction the physical partition coarsens the virtual one after each acceptance, hence is eventually connected; cost is no greater and no physical cycle is created. An infimum over policies gives the stated inequality. Relabellings of vertices preserve the law and optimal costs.
+
+We use two bounds. First, the draft \cite[proof of Corollary 4]{AAB} gives the partition bound
+\[
+ 0\le F_n(\Pi)\le\frac4n(m-1)\le4
+ \tag{2}
+\]
+where $m$ is the number of components. For clarity the potential $4(m-1)/n$ satisfies their supersolution criterion: its decrease is $4/n$ under any merge, and $\sum_{i<j}x_ix_j\ge n(m-1)/2$ since component sizes sum to $n$ and are positive integers. Indeed the sum of squares is at most $(n-m+1)^2+(m-1)$ by transferring excess size to the largest component. Their Theorem 3(c) yields (2) from any starting partition (the same threshold argument applies). No stronger companion bound is needed here.
+
+Second, given a family of $b\ge1$ eligible edges whose future offers have total density $b$ per unit time per unit weight, over a time interval of length $T$ one can select exactly one of these edges almost surely online at expected cost $2/(bT)$. This is the continuous version of \cite[Proposition 6]{AAB}. Directly: accept the first eligible offer of weight at most $2/[b(T-s)]$ at elapsed time $s<T$. Before acceptance the hazard is $2/(T-s)$, with probability of no acceptance by $s$ equal to $((T-s)/T)^2$. This tends to zero at the endpoint. The unconditional rate of expected weight paid at time $s$ is
+\[
+ ((T-s)/T)^2\frac b2\left(\frac{2}{b(T-s)}\right)^2
+ =\frac{2}{bT^2},
+\]
+whose integral is $2/(bT)$. This works independently of prior history when the eligible edge set is fixed at the start of the subinterval.
+
+\section{Matching partitions}
+Let $N_{n,i},N'_{n,i}$ be the component counts. For every fixed integer $K$,
+\[
+ \frac1n\sum_{i=1}^K |N_{n,i}-N'_{n,i}|
+ =\sum_{i=1}^K \frac{|y_{n,i}-y'_{n,i}|}{i}\longrightarrow0.
+\]
+Choose integers $K_n\to\infty$ slowly enough that this sum through $K_n$ still tends to zero (a standard diagonal choice: choose a threshold index for each fixed $K$ at which all subsequent sums are at most $1/K$, and keep $K_n$ fixed between successive increasing thresholds). Match $\min(N_{n,i},N'_{n,i})$ components of size $i$ for $i\le K_n$. Relabel the vertices in $\Pi'_n$ so each matched component has exactly the same vertex set in both partitions. Let $U_n$ be the union of these matched vertex sets, $R=|U_n|$, and $V_n$ the common residual vertex set. Every component is either a matched component inside $U_n$ or an unmatched component inside $V_n$. The number of unmatched components in either partition is at most
+\[
+ L_n=\sum_{i\le K_n}|N_{n,i}-N'_{n,i}|+\left\lfloor\frac{n}{K_n+1}\right\rfloor=o(n).
+ \tag{3}
+\]
+If needed enlarge $L_n$ to at least one; its ratio to $n$ still tends to zero. The number of matched components is at most $R$. Thus if $R/n\to0$, both partitions have $o(n)$ components, and (2) proves (1) along this subsequence.
+
+It remains to consider any subsequence on which $R\ge\alpha n$ for a fixed $\alpha>0$. We construct a cheap random common coarsening within initial time length $\delta$, for arbitrary fixed $\delta\in(0,1)$. In what follows $n$ is sufficiently large along this subsequence. Put $k=\lceil\sqrt{n(L_n+1)}\rceil$, so $k/n\to0$ and $L_n/k\to0$, and in particular $k<R/2$.
+
+\section{Building a common hub and merging the residual}
+Start with an arbitrary matched component in $U_n$ as the hub. If its size is already at least $k$, leave it unchanged during the first half of the initial interval. Otherwise use up to $k$ consecutive disjoint subintervals of lengths
+\[
+ T_j=\frac{\delta}{2}\frac{j^{-1/2}}{\sum_{h=1}^{k}h^{-1/2}},
+ \qquad j=1,\ldots,k,
+\]
+whose sum is $\delta/2$. At the start of subinterval $j$, if the hub has size below $k$, use the single-selection rule of Section 2 to accept exactly one edge from the current hub to any vertex of $U_n$ outside the hub, and thereby merge the entire encountered matched component. Do not accept any other edges during that subinterval. If the hub already has size at least $k$, simply idle. The hub's vertex set evolves by the same rule on the matched components in either initial partition; no unmatched vertex is examined or merged at this stage. The induction on active stages gives hub size $x\ge j$ at the beginning of active subinterval $j$, since each previous active interval adds at least one vertex. Also $x<k$ there. Therefore the eligible edge density $b=x(R-x)$ is at least $j(R-k)$. The conditional cost of an active selection is at most $2/[j(R-k)T_j]$. Summing and using $\sum_{j=1}^{k}j^{-1/2}\le2\sqrt k$ gives expected total hub-building cost at most
+\[
+ \frac{4}{\delta(R-k)}
+       \left(\sum_{j=1}^{k}j^{-1/2}\right)^2
+ \le\frac{16k}{\delta(R-k)}.
+ \tag{4}
+\]
+In at most $k$ active stages the hub has size at least $k$ almost surely, hence by time $\delta/2$. Write $H$ for its attained vertex set. The other matched components remain separate and unchanged. The choice of $H$ is online, based only on offers within $U_n$; all subsequent offers are independent future Poisson processes.
+
+Now fix the vertex set $H$ and use the remaining initial interval of length $\delta/2$ to attach every unmatched component to this hub. For each unmatched component $A$ of size $a$, use independently the single-selection rule on the offers for edges from $A$ to the fixed set $H$. These families of edges are disjoint for different $A$, so selecting one edge per family simultaneously is a valid online procedure (one can simply run each rule in parallel with the same deterministic terminal time). Attaching any one component does not interfere with another: each is initially disjoint, and exactly one connecting edge is accepted for that component, with no other merges except these. Each completes within the interval almost surely; its expected cost conditional on $H$ is $4/(\delta |H|a)$. The total residual attachment cost is at most
+\[
+ \frac{4}{\delta |H|}\sum_{\text{unmatched }A}\frac1{|A|}
+ \le\frac{4L_n}{\delta k}.
+ \tag{5}
+\]
+The resulting partition $Q$ consists of the single enlarged hub $H\cup V_n$ and the identical untouched matched components. In particular $Q$ is a common coarsening of $\Pi_n$ and $\Pi'_n$, regardless of the random choices of $H$ or accepted attachment endpoints. No agreement on the actual forest edges is required. All actions starting from either partition are legal merges which keep the structure a forest. The expected cost of this entire initial procedure, from either partition, is at most
+\[
+ \eta_n=\frac{16k}{\delta(R-k)}+\frac{4L_n}{\delta k}=o(1)
+ \tag{6}
+\]
+by $R\ge\alpha n$, $k/n\to0$, and $L_n/k\to0$. The procedure ends by the same deterministic time $\delta$, even if all merges finish earlier.
+
+\section{Comparison and conclusion}
+Starting from $\Pi_n$, perform this initial procedure, then apply over remaining time $1-\delta$ an optimal or arbitrarily close-to-optimal policy for the realized partition $Q$. There are finitely many possible partitions for fixed $n$, so one can choose a fixed near-optimal policy for each and then let the approximation error tend to zero. Independent future offers justify the scaling bound conditional on $Q$. Pointwise $F_n(Q)\le F_n(\Pi'_n)$ by coarsening monotonicity. Hence
+\[
+ F_n(\Pi_n)\le\eta_n+\frac{F_n(\Pi'_n)}{1-\delta}.
+\]
+The same construction with the roles interchanged gives the reverse comparison. The bound (2) therefore yields
+\[
+ \limsup_{n\to\infty}|F_n(\Pi_n)-F_n(\Pi'_n)|
+ \le \frac{4\delta}{1-\delta}
+\]
+along every subsequence with $R\ge\alpha n$. Since $\delta>0$ is arbitrary, the difference tends to zero there. Every subsequence has a further subsequence on which either $R/n\to0$ or $R/n$ is bounded below by a positive constant, by compactness of $[0,1]$. We already treated the first case. This proves (1) without requiring a limit of the individual optimal costs.
+
+\section{Scope and source}
+Aldous--Angel--Berestycki \cite[Section 2.3, p.7 of PDF]{AAB} propose the limiting PDE and explicitly state the claim that if $y_n,z_n$ belong to the finite size-state simplex $D_n$ with identical coordinate limits, then $F_n(z_n)-F_n(y_n)\to0$. They note an initial simple coupling idea failed. This manuscript proves exactly that claim, indeed assuming only coordinate differences tend to zero. The Poisson scaling, component-state value function, partition upper bound and single-selection rule are their prior tools. The new part is the common coarse partition construction with a cheap growing hub and parallel attachments. We do not claim the existence, uniqueness or identification of the limiting PDE or the full limiting optimal cost, nor a result for the one-offer model. The separate two-sided bound manuscript brackets the optimal cost but does not settle its limit. Indexed exact-title/claim, coupling, IsItSolved, WRS and Shoal searches on December 24, 2026 did not locate a matching solution; priority remains provisional, no formal or external review claimed.
+
+\begin{thebibliography}{9}
+\bibitem{AAB} D. Aldous, O. Angel and N. Berestycki, Online random weight minimal spanning trees and a stochastic coalescent, draft June 16, 2008, Section 2.3, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/Beres2008.pdf}.
+\end{thebibliography}
+\end{document}

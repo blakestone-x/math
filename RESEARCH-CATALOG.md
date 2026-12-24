@@ -318,6 +318,18 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Improves the 2008 Poisson online-MST bounds from approximately 1.368≤liminf and limsup≤4 to 16/9≤liminf≤limsup≤4(log 2)²≈1.921812, with explicit finite-n inequalities. Original reciprocal component-size suggestion credited; new nonlinear potential and rigorous subsolution. One-offer model and existence/identification of full optimum limit not established in this packet. No external review or definitive priority claim.
 
+## [Online spanning-tree value: exact partition-continuity claim](Probability/Aldous-Angel-Berestycki-Online-MST-Poisson-Partition-Continuity-20261224/README.md)
+
+**Internally audited:** Answers AAB 2008 §2.3 same-n continuity claim via a shared matched-component hub and low-cost common coarsening. Fixed component-count coordinates tending together imply values approach each other. Does not alone imply convergence across n. No external review or definitive priority claim.
+
+## [Order-continuous norms on unital JB-algebras: exact finite-rank characterization](Analysis/Cevik-Q73-Unital-JB-Order-Continuous-Norm-Finite-Rank-20261224/README.md)
+
+**Internally audited:** Full affirmative answer to Çevik Problem 7.3's JB-algebra clause: order continuity for nets iff finite rank, equivalently finite direct sums of finite-dimensional JB algebras and spin factors. Standard finite-rank classification and closed projections credited; general order-unit spaces remain open. No external review or definitive priority claim.
+
+## [Explicit stationary drift-jump law and spatial non-Markov property](Probability/Aldous-Drift-Jump-Stationary-Skew-Tableau-Law-20261224/README.md)
+
+**Internally audited:** Answers the Aldous active 2018-listed question analytically/computationally: all-k skew-tableau joint density and Laplace description with certified truncation, and rigorous disproof of spatial Markov property suggested in 1993 §4.2. Prior Gamma representation and k=2 law credited; no elementary closed-form claim. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.

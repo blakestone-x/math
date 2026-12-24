@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\title{Explicit stationary laws for Aldous's drift--jump particle process}
+\author{Research candidate for independent audit}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit nonnegative skew-tableau series for every finite-dimensional stationary density of the one-dimensional drift--jump process on David Aldous's open-problem list (posted 2018). We give a certified superexponentially small truncation error in total variation, an exact joint gap Laplace transform, and a proof that the spatial sequence of stationary particle positions is not Markov, answering a separate remark in the original unpublished 1993 Aldous--Diaconis notes. The underlying Poisson arrival-time representation and the two-particle series are established in those notes and are not claimed here as new.
+\end{abstract}
+
+\section{Problem and established representation}
+The process in \cite{OP} has positions $0<X_1(t)<\cdots<X_k(t)$, deterministic drift $\dot X_i=X_i$, and a unit-intensity space-time Poisson process: an event at position $x$ moves the closest particle strictly to its right to $x$, if such a particle exists. The finite systems are consistent as $k$ varies. Aldous asks for a fairly explicit description of the unique stationary distribution. The original notes \cite[Section 4.1, equations (41)--(42)]{AD} already obtain the representation
+\[
+(X_1,\ldots,X_k)\overset d=(T_{B_1},\ldots,T_{B_k}),
+\tag{1}
+\]
+where $T_j$ are the successive arrival epochs of an independent rate-one Poisson process, and $B_i$ are the limiting top-card labels for pile $i$ in patience sorting. In particular the first index is $B_1=1$.
+
+For clarity, an equivalent fully specified realization of $B_i$ uses an iid sequence $U_1,U_2,\ldots$ of continuous uniform random variables on $(0,1)$ and
+\[
+B_i=\min\{j:\operatorname{LIS}(U_1,\ldots,U_j)\geq i\}.
+\tag{2}
+\]
+Indeed the relative order of card labels $1,\ldots,j$ in a uniformly shuffled deck is obtained by assigning iid continuous reveal times $U_1,\ldots,U_j$. The number of piles whose top label is at most $j$ equals the LIS of these reveal times in label order: an increasing subsequence of the cards in reveal order is exactly a list of increasing labels with increasing reveal times. Hence the first label threshold at which pile $i$ appears is (2). This interpretation is consistent as the deck grows. Each $B_i$ is finite almost surely; disjoint blocks of $i$ uniforms have probability $1/i!$ each to be increasing.
+
+One can also see stationarity in (1) directly by starting the Hammersley graphical construction with all pile tops at infinity at physical time zero, using a rate-one Poisson process on the positive $(s,x)$ quadrant. The first $k$ pile tops at each physical time $\tau>0$ are finite almost surely, since on $(0,\tau]\times(0,\infty)$ the Poisson arrival labels in increasing $x$ order eventually contain an increasing $k$-tuple of normalized times. A point at time $s$ updates precisely the nearest pile to its right. Transform time by $t=\log\tau$ and space by $y=\tau x$. The Jacobian is one, so the points in $(t,y)$ are again unit-intensity Poisson; pile tops between jumps have $\dot y=y$. At fixed $\tau$, rescale the prior Poisson strip to $(0,1]\times(0,\infty)$ by $(s,x)\mapsto(s/\tau,\tau x)$. This area-preserving map gives exactly (1)--(2), with rate-one Poisson $y$ labels and iid independent normalized $s$ marks. Thus its law is independent of transformed time, and is invariant for the stated process. Uniqueness follows also from the established almost-sure finite-time coupling of finite systems in \cite[Lemma 33]{AD}, so the formulas below describe the stationary law in the source's sense.
+
+\section{Explicit density and computable error}
+For a partition $\lambda$, let $f^\lambda$ be the number of its standard Young tableaux (given by the hook-length formula). For nested Young diagrams $\alpha\subseteq\beta$ let $f^{\beta/\alpha}$ be the number of standard tableaux of their skew difference, with $f^{\alpha/\alpha}=1$. Let $|\lambda|$ denote size and let $\lambda_1$ denote first row length, with $\varnothing_1=0$.
+
+\begin{theorem}
+For $0<x_1<\cdots<x_k$ the stationary joint density is
+\[
+p_k(x_1,\ldots,x_k)=
+e^{-x_k}\sum
+\frac{f^{\alpha_k}}{|\alpha_k|!}
+\prod_{i=1}^k
+\frac{(x_i-x_{i-1})^{\ell_i}}{\ell_i!}
+ f^{\beta_i/\alpha_{i-1}},
+\tag{3}
+\]
+where $x_0=0$, $\alpha_0=\varnothing$, and the sum runs over chains of partitions $\alpha_{i-1}\subseteq\beta_i\subset\alpha_i$ for $1\leq i\leq k$ satisfying
+\[
+(\beta_i)_1=i-1,\qquad
+\alpha_i=\beta_i+\{(1,i)\},\qquad
+\ell_i=|\beta_i|-|\alpha_{i-1}|.
+\]
+The added box is at row one, column $i$. The density is zero off the ordered cone. The skew factors can be computed directly by
+\[
+\frac{f^{\beta/\alpha}}{(|\beta|-|\alpha|)!}
+=\det_{1\leq a,b\leq h}
+\left[\frac{1}{(\beta_a-\alpha_b-a+b)!}\right],
+\tag{4}
+\]
+using $1/m!=0$ for negative integers and padding by zero rows to a common height $h$.
+
+The truncation of (3) to $|\alpha_k|\leq N$ is a finite, nonnegative subdensity. For $k\geq2$ the omitted total mass is at most
+\[
+\min\left(1,\frac{(k-1)^{2N}}{N!}\right).
+\tag{5}
+\]
+For $k=1$ the density is $e^{-x_1}$ on $(0,\infty)$ and no truncation is needed when $N\geq1$.
+\end{theorem}
+\begin{proof}
+Apply the Robinson--Schensted correspondence to the order type of the first $j$ uniforms. The shape evolves by adding exactly one box per observation, with first row length the LIS. Its shape chain is the Plancherel growth chain with transition probability from $\lambda\vdash m$ to a partition $\nu$ formed by adding one box
+\[
+K(\lambda,\nu)=\frac{f^\nu}{(m+1)f^\lambda}.
+\tag{6}
+\]
+Here is a derivation to make the use of (6) precise. The relative order of $j$ uniforms is a uniform permutation. Under Robinson--Schensted, each pair $(P,Q)$ of standard tableaux of common shape has probability $1/j!$. The growth history is the recording tableau $Q$. Every specified growth path through size $m$ ending at $\lambda$ has probability $f^\lambda/m!$ (sum over all possible insertion tableaux), and a path extended by the specified box to $\nu$ has probability $f^\nu/(m+1)!$. Their ratio is (6). This proves the transition probability even conditional on the complete preceding shape history.
+
+Superpose the independent rate-one arrival times in (1); this is a continuous-time shape chain with jump kernel (6). If $\alpha$ has size $a$ and $\beta$ has size $b$, then in elapsed time $s>0$ the transition probability between these two shapes is zero unless $\alpha\subseteq\beta$, and otherwise equals
+\[
+e^{-s}\frac{s^{b-a}}{(b-a)!}\,\frac{a! f^\beta}{b!f^\alpha}\,f^{\beta/\alpha}.
+\tag{7}
+\]
+The first factor is the Poisson probability of $b-a$ arrivals. The second and third are the sum over exactly $f^{\beta/\alpha}$ possible one-box paths, each having the same telescoping product of (6). Every path has nondecreasing first row length. Consequently when $(\alpha_{i-1})_1=(\beta_i)_1=i-1$, any path appearing in (7) stays at first row length $i-1$. The times $X_i$ are precisely the instants when that first row length increases from $i-1$ to $i$; the crossing jump from $\beta_i$ to $\alpha_i$ has instantaneous rate
+\[
+\frac{f^{\alpha_i}}{(|\beta_i|+1) f^{\beta_i}}.
+\]
+The joint density obtained by conditioning on the pre- and post-jump shapes is the product over $i$ of (7) for elapsed time $x_i-x_{i-1}$ times this crossing rate. The factorial and straight-tableau ratios telescope, yielding (3). This argument also proves that all terms are nonnegative and that their integral sums to one, since all $B_i$ are finite. Formula (4) is the classical skew standard-tableau determinant (the Aitken formula); it follows as well from the reflection principle for the lattice walks of successive row additions. One may alternatively compute the skew counts by finite recurrence without using the determinant.
+
+At the $k$th crossing the total number of boxes is exactly $B_k$, so truncation omits precisely the mass $P(B_k>N)$. By (2) this is the probability that a uniform permutation of length $N$ has LIS length less than $k$. Both its insertion and recording tableaux under Robinson--Schensted have width at most $k-1$. Each such standard tableau is uniquely determined by the word of column numbers containing its entries $1,\ldots,N$ (entries in each column must increase downward). Thus all such pairs inject into pairs of words on an alphabet of $k-1$ letters and number at most $(k-1)^{2N}$. Divide by $N!$ to obtain (5). This bound tends to zero superexponentially for each fixed $k$, and also bounds the total error in integration against any test function valued in $[0,1]$.
+\end{proof}
+
+For example, $p_k$ can be evaluated by enumerating partitions of sizes at most $N$ of width at most $k$, computing hook and skew counts, and performing a finite nonnegative sum over nested chains. Thus (3)--(5) give a deterministic algorithm for the full stationary distribution in every dimension, with a priori error in probability mass independent of simulation. No expectation or unknown limiting distribution enters the coefficients.
+
+The same construction gives an exact multivariate Laplace transform of the stationary gaps. Put $D_i=B_i-B_{i-1}$, $G_i=X_i-X_{i-1}$, $B_0=X_0=0$. Conditional on the indices, $G_i$ are independent rate-one Gamma random variables with integer shapes $D_i$. For any $s_i\geq0$,
+\[
+E\exp\left(-\sum_i s_iG_i\right)
+=\sum_{d_1,\ldots,d_k\geq1} P(D=d)\prod_i(1+s_i)^{-d_i}.
+\tag{8}
+\]
+The joint index probabilities are obtained from precisely the same chain sum in (3), restricting it to $\ell_i=d_i-1$ and replacing the monomial factors by $1$:
+\[
+P(D=d)=\sum_{\ell_i=d_i-1}
+\frac{f^{\alpha_k}}{|\alpha_k|!}\prod_i f^{\beta_i/\alpha_{i-1}}.
+\tag{9}
+\]
+This follows either directly by telescoping discrete transition probabilities or by integrating (3) in independent positive gap coordinates against the Gamma densities. Equation (5) bounds the truncation error of (8) uniformly for all nonnegative $s_i$. For $k=2$ equations (3) and (9) agree with the prior calculation \cite[Section 4.2, equations (45)--(48)]{AD}; they are not claimed as new in that case.
+
+\section{The stationary spatial sequence is not Markov}
+The original notes \cite[Section 4.2, following equation (48)]{AD} suggest that the spatial sequence $X_1,X_2,\ldots$ of stationary particle locations appears not to be Markov. We now establish this assertion exactly.
+
+\begin{theorem}
+The sequence of stationary particle locations indexed by $i$ fails the Markov property already at the triple $(X_1,X_2,X_3)$.
+\end{theorem}
+\begin{proof}
+Since $D_1=1$, the first Poisson waiting time $G_1=X_1$ is exponential and independent of $(G_2,G_3)$ by (1). The joint distribution of $(G_2,G_3)$ has a density strictly positive on the full positive quadrant: there is positive probability the first three uniforms are increasing, in which case $(D_2,D_3)=(1,1)$ and the two remaining waiting times are independent rate-one exponentials. In particular the joint density of $(X_1,G_2)$ is positive throughout the positive quadrant.
+
+If the spatial sequence were Markov, then for every bounded measurable function $h$ of $G_3=X_3-X_2$, its conditional expectation given $X_1,X_2$ would be a function $b(X_2)$ of $X_2$ alone (the conditional distribution of $X_3$ given $X_2$ determines this function). On the other hand independence of $X_1$ from $(G_2,G_3)$ gives this conditional expectation as $a(G_2)$ for a measurable $a$. Therefore $a(y)=b(x+y)$ for Lebesgue-almost every $x,y>0$, by the strictly positive joint density of $(X_1,G_2)$. By Fubini, for almost every fixed $y>0$, $b(s)$ is equal to the constant $a(y)$ for almost every $s>y$. Any two such half-lines have nonempty intersection, forcing $a$ to be constant almost everywhere. Since this holds for all bounded $h$, it would follow that $G_2$ and $G_3$ are independent.
+
+However, the index gaps $D_2,D_3$ are dependent. Conditional on $D_2=1$, equivalently $B_2=2$, the first two uniforms are increasing. The chance that the third is greater than both is $1/3$, which is exactly
+\[
+P(D_3=1\mid D_2=1)=1/3.
+\]
+Conditional on $D_2=2$, the first two uniforms are decreasing and an increasing pair first appears at time three. The possible relative orders of the first three uniforms are exactly $213$ and $312$, with equal conditional probabilities. In the former case the minimal final rank of an increasing pair is three, so the fourth uniform must have the highest of the four ranks for an increasing triple to appear, probability $1/4$. In the latter case the minimal final rank of an increasing pair is two, so a new fourth uniform of rank three or four suffices, probability $1/2$. The insertion rank is uniform and independent of the preceding order type. Thus
+\[
+P(D_3=1\mid D_2=2)=\tfrac12(\tfrac14+\tfrac12)=3/8.
+\]
+Both conditioning events have positive probability. This proves dependence of the two integer gaps.
+
+Finally, independence of $G_2,G_3$ would, by (8), imply
+\[
+E[z^{D_2}w^{D_3}]=E[z^{D_2}]E[w^{D_3}]\qquad(0<z,w<1)
+\]
+on setting $z=(1+s_2)^{-1}$ and $w=(1+s_3)^{-1}$. Uniqueness of power-series coefficients in the open bidisc implies independence of $D_2,D_3$, contradiction. Hence the spatial sequence is not Markov.
+\end{proof}
+
+\section{Prior and limitations}
+Aldous's active list as checked December 24, 2026 still lists the drift--jump stationary-law question; the author notes the list may not capture all recently posted solutions. The 1993 Aldous--Diaconis notes already give the Poisson/patience representation (42), finite-time coupling, and two-particle density (45)--(48). We explicitly credit these; the contribution is the all-dimensional evaluated skew-tableau density and certified truncation, plus exact proof of their suggested failure of spatial Markov structure. Plancherel growth and the tableau counting identities are standard tools. Searches using the exact title and process, Hammersley stationarity and World Research State did not locate a matching all-$k$ density or spatial Markov disproof; priority remains provisional. The formula is an explicit convergent series with deterministic error, not a claim of a single elementary closed form for every dimension.
+
+\begin{thebibliography}{9}
+\bibitem{OP} D. Aldous, A one-dimensional drift--jump particle process, open research problem posted February 2018, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/left_Hamm.html}.
+\bibitem{AD} D. Aldous and P. Diaconis, Patience sorting, longest increasing subsequences and a continuous space analog of the simple asymmetric exclusion process, unpublished notes July 8, 1993, Sections 4.1--4.2, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/patience.pdf}.
+\end{thebibliography}
+\end{document}
