@@ -1,0 +1,6 @@
+# FWY full DLR v3 exact independent delta audit
+24 Dec 2026. Source v3 `Fan-Wee-Yang-Spatial-Partial-Planted-Matching-Full-DLR-Uniqueness-v3-Review-20261224.tex` 17,311 characters SHA-256 36520fb94581499a92dcb710f9f15501ab00dc39e97b3c5939cadf3259f4ba38. Compared every line to exact v1, 16,127 characters SHA f4aef5276e3d4b0dac33f0dd30a1962648ee0ede3ac4d96b16fda5485226e669, previously mathematically PASS in my independent cold audit.
+
+**PASS.** The only deltas are replacement of a single paragraph of Prior and scope, and added BLS bibliography entry. All equations, theorem statements, hypotheses, quantitative estimates and all proof sections are byte-identical.
+
+Added BLS Thm6 bounded-degree cylinder reconstruction and OWR2010 locally finite exponential-growth announcement accurately distinguish this infinite-combinatorial-degree weighted-tail setting. Explicit source correction of U_n=log(p_n/sqrtΛ), exp U_n→sqrtΛ, q/Λ edge activity correctly uses original FWY finite-model Hamiltonian, and records alternative literal q exp(-2sqrtΛ) if source's omitted logarithm were taken literally. Both multipliers satisfy deterministic theorem bounds. This is the same issue I independently checked in the earlier FWY v2 locality mathematical audit. No impact on DLR proof. Existing source and novelty gate remain provisional.

@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A near-linear sparse Theta-spanner algorithm with optimal unit-cube weight in fixed dimension}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+T\'oth (European Journal of Combinatorics 118 (2024), 103927, Section 7) asks whether his SparseYao algorithm or an adaptation to Theta-graphs can be implemented in near-linear time for fixed stretch and dimension. We answer the adaptation question affirmatively. Our deterministic sparse Theta algorithm constructs a Euclidean graph $(1+\varepsilon)$-spanner for $n$ points in $[0,1]^d$ with weight $O_d(n^{1-1/d}\varepsilon^{-(d^2-1)/d})$ in $O_{d,\varepsilon}(n(1+\log n)^{2d})$ real-RAM operations, and uses only input vertices. The weight order matches the original optimal worst-case bound. The geometric changes are to use projection minima in fixed polyhedral cones and to delete representatives in aligned rectangular boxes. A supporting-direction deficit argument gives stretch; a packing of empty truncated-cone cores gives the weight bound. All geometric queries then reduce to fixed-dimensional orthogonal range queries. We do not claim a near-linear implementation of the original exact SparseYao output.
+\end{abstract}
+
+\section{Problem and statement}
+A geometric graph on $S\subset\mathbb R^d$ is a Euclidean $(1+\varepsilon)$-spanner if all pairs of points have graph path length at most $(1+\varepsilon)$ times their Euclidean distance, with Euclidean edge weights. The weight is the sum of edge lengths. We consider distinct points and fixed $d\ge2$. 
+\begin{theorem}
+For $0<\varepsilon\le1$, there is a deterministic algorithm on the real RAM producing a Euclidean $(1+\varepsilon)$-spanner on $S\subset[0,1]^d$, $|S|=n\ge2$, whose weight is at most
+\[
+ C_d n^{1-1/d}\varepsilon^{-(d^2-1)/d}.
+\]
+For each fixed $d,\varepsilon$ its running time is $O_{d,\varepsilon}(n(1+\log n)^{2d})$ and its space is $O_{d,\varepsilon}(n(1+\log n)^{2d})$. No dependence on coordinate spread occurs in the operation count. The construction extends to arbitrary finite point sets for the stretch and time guarantees, with the weight scaling by the side length of any containing cube.
+\end{theorem}
+
+T\'oth's \cite[Theorem 1 and Section 5]{Toth} discovers the optimal worst-case unit-cube weight order via SparseYao. Section 7 explicitly asks for near-linear implementation of SparseYao or a Theta-graph adaptation when stretch and dimension are fixed. The original uses Euclidean cone nearest neighbors above a radial threshold and a rotating capsule deletion region. We retain the two-scale cone framework, but use projection minima and axis-aligned deletions so that every required range has a fixed finite set of normal directions. The source's geometric charging and Theta-graph framework are credited. The algorithm and proof below address the adaptation option, not identical output to the original algorithm.
+
+\section{Fixed cones and algorithm}
+We can replace $\varepsilon$ by $\min(\varepsilon,1/16)$, so assume $\varepsilon\le1/16$. Let $\delta=\sqrt\varepsilon$ and set
+\[
+ \alpha=\frac{\delta}{1000\sqrt d},\qquad
+ \beta=\frac{\varepsilon}{10000\sqrt d}.
+\]
+For a unit axis $e$ fix an orthonormal frame $(e,e_2,\ldots,e_d)$ and write vectors as $(x,y)$ in it, where $y\in\mathbb R^{d-1}$. Define the closed box cone of parameter $h>0$ by
+\[
+ C(e,h)=\{(x,y):x\ge0,\ |y_i|\le hx\ (1\le i\le d-1)\}.
+\]
+A nonzero vector in this cone has $x>0$. Its Euclidean transverse slope is at most $\sqrt{d-1}h$, so its angle from $e$ is at most $\sqrt d h$. Conversely a sufficiently close direction, for example within angle $h/2$, lies in this cone regardless of the transverse frame.
+
+Choose a finite cover of the unit sphere by coarse cones $C_e=C(e,\alpha)$ with $O_d(\delta^{-(d-1)})$ axes $e$. Such axes may be obtained from an angular net of radius $\alpha/2$ on the sphere. For each coarse axis choose a local cover of all directions within angle $\delta/800$ of $e$ by fine cones $C_f=C(f,\beta)$ with at most $O_d((\delta/\varepsilon)^{d-1})$ axes. For instance take a maximal $\beta/2$-separated net of that spherical cap. The asserted net counts follow from disjoint small angular balls and the standard local sphere area bounds comparable to the $(d-1)$-st power of radius (or a bounded coordinate chart covering). The frames can be arbitrary. Cone boundary overlaps are allowed. For fixed $d,\varepsilon$ all this is fixed preprocessing, independent of the data.
+
+For a coarse axis $e$ and $p\in S$, let $q_e(p)$ be a point in $p+C_e$, excluding $p$, minimising $L_e(p)=e\cdot(q_e(p)-p)>0$. Omit the point from this coarse list if the cone has no other point. All ties may be broken deterministically.
+
+Order the list for $e$ into length buckets: sort the positive values $L_e(p)$, let the least remaining value $T$ start a bucket $[T,2T)$, and continue until all values are assigned. Consecutive bucket starts differ by at least a factor two. Within each bucket sort in decreasing $e\cdot p$, breaking ties arbitrarily. Use increasing bucket order.
+
+Process the active list, taking its first point $p$ and writing $L=L_e(p)$, $q_0=q_e(p)$. Add edge $pq_0$. For every fine cone in the local cover for $e$, find a point $q$ minimising $f\cdot(q-p)$ among
+\begin{equation}
+ q-p\in C_f,\qquad f\cdot(q-p)\ge L/4.
+ \tag{1}
+\end{equation}
+If one exists and its minimum projection is at most $2L$, add edge $pq$. Delete from the active list every point $a$ with
+\begin{equation}
+ 0\le e\cdot(p-a)\le\delta L/100,\qquad
+ |(p-a)_i|\le \varepsilon L/(10000\sqrt d) \quad (2\le i\le d).
+ \tag{2}
+\end{equation}
+In particular delete $p$. Repeat until there are no active points, and do this independently for every coarse direction. Return the union of all edges, ignoring duplicates. These deletions affect only the relevant coarse list, not the terminal set used for queries.
+
+\section{Stretch}
+We prove the stretch by induction on distinct Euclidean pair distances. For a pair $a,b\in S$, choose a coarse cone containing $b-a$; thus its list contains $a$. Let $p$ be the representative that deleted $a$ (possibly $p=a$), with $L=L_e(p)$ and $w=p-a$. Put $v=b-a=(x,y)$ in the coarse frame. Because that representative was selected no later than $a$ in the active ordering, the bucket rule implies
+\[
+ 0<L\le 2L_e(a)\le2x.
+\tag{3}
+\]
+The factor two is valid whether they share a bucket or are in different buckets: earlier buckets have all values smaller than any later one. From (2),
+\[
+ 0\le w_x\le\delta L/100,\quad |w_\perp|\le\varepsilon L/10000.
+\]
+The vector $b-p=v-w$ has axis coordinate at least $(1-\delta/50)x\ge .995x$ and transverse norm at most $(\delta/1000)x+(\varepsilon/5000)x\le .00105\delta x$. Consequently for $t=|b-p|$ and $u=(b-p)/t$,
+\begin{equation}
+ t\ge .4975L,\qquad \angle(u,e)<\delta/900 .
+ \tag{4}
+\end{equation}
+In particular $t>0$, and the direction belongs to at least one of the prescribed local fine cones. Also
+\begin{equation}
+ \begin{split}
+ A:=|w|-u\cdot w
+ &\le w_x(1-u\cdot e)+2|w_\perp|\\
+ &\le\frac{\delta L}{100}\frac{\delta^2}{2\cdot900^2}
+       +\frac{2\varepsilon L}{10000}
+ <\frac{\varepsilon L}{4000}.
+ \end{split}
+\tag{5}
+\end{equation}
+Here we used $w_x\ge0$ and $|w|\le w_x+|w_\perp|$. 
+
+We choose an actual edge $pq$ of length $l$, set $g=q-p$ and $z=b-q=tu-g$, and bound the two other nonnegative deficits
+\[
+ B=l-u\cdot g,\qquad C=|z|-u\cdot z.
+\]
+\paragraph{Far case: $t\ge2L$.}
+Choose the base edge $q=q_0$. Its length satisfies $L\le l\le \sqrt{1+\delta^2/10^6}L<1.001L$, and its angle $\theta$ from $u$ is less than $\delta/900+\delta/1000<\delta/400$. Thus
+\[
+ B\le l\theta^2/2\le\varepsilon l/(320000),\quad
+ u\cdot z=t-u\cdot g\ge t-l\ge .99l.
+\]
+Since $|z_\perp|\le l\theta$,
+\[
+ C=\sqrt{(u\cdot z)^2+|z_\perp|^2}-u\cdot z
+ \le |z_\perp|^2/(u\cdot z)\le\varepsilon l/100000 .
+\]
+Combining with (5) and $L\le l$ gives $A+B+C<\varepsilon l/2$.
+
+\paragraph{Near case: $t<2L$.}
+Choose a local fine cone containing $b-p$, with axis $f$. The direction of $u$ and every nonzero edge direction in this cone are within $\varepsilon/10000$ of $f$. The target $b$ is admissible in (1) since $f\cdot(b-p)\ge t\cos(\varepsilon/10000)>L/4$. Therefore its projection-minimal point $q$ exists; its projection is at most $f\cdot(b-p)\le t<2L$, so it was added to the graph. Its length obeys $l\ge L/4$ and its angle $\theta$ from $u$ is at most $\varepsilon/5000$. This projection minimisation allows a slight Euclidean overshoot, which must be accounted for: writing $h=\varepsilon/10000$,
+\[
+ l\cos h\le f\cdot g\le t,\quad
+ (u\cdot z)_-=(u\cdot g-t)_+\le(l-t)_+
+ \le l(1-\cos h)\le lh^2/2 .
+\]
+For any real $r$ and perpendicular vector $s$,
+$\sqrt{r^2+|s|^2}-r\le |s|+2r_-$. Consequently
+\[
+ B\le l\theta^2/2,\qquad
+ C\le l\theta+lh^2.
+\]
+These give $B+C<\varepsilon l/2000$ under $\varepsilon\le1/16$. Equation (5) and $L\le4l$ give $A<\varepsilon l/1000$. Again $A+B+C<\varepsilon l/2$.
+
+\paragraph{Concatenation and strict induction.}
+Both cases give $l\ge L/4$, $B+C<\varepsilon l/2$, and
+\[
+ |z|=t-l+B+C<t-(1-\varepsilon/2)l.
+\]
+Also $|b-a|\ge u\cdot(b-a)=t+u\cdot w\ge t-|w_\perp|\ge t-\varepsilon L/10000$, since $u\cdot e>0$. Thus $|z|<|b-a|$; moreover
+$|w|\le\delta L/100+\varepsilon L/10000<L/100$
+while $|b-a|\ge x\ge L/2$ by (3). Both subpairs are strictly shorter (zero subpairs use the trivial path). Apply induction for $a,p$ and $q,b$ and concatenate with $pq$. The weighted length is bounded using $w+g+z=b-a$:
+\[
+\begin{split}
+ (1+\varepsilon)(|w|+|z|)+l
+ &= (1+\varepsilon)u\cdot(b-a)
+   +(1+\varepsilon)(A+B+C)-\varepsilon l\\
+ &\le (1+\varepsilon)|b-a|.
+\end{split}
+\]
+The last inequality follows since $(1+\varepsilon)/2<1$. Finite induction proves the spanner property without any assumption of Euclidean nearest-neighbor queries or no overshoot.
+
+\section{Weight}
+Each representative of projection $L$ creates one base edge of length at most $1.001L$ and at most $O_d((\delta/\varepsilon)^{d-1})$ fine edges, each of length at most $2L/\cos(\varepsilon/10000)<3L$. Thus its contribution is $O_d(\delta^{-(d-1)}L)$.
+
+Fix a coarse axis $e$, and let $P_e$ be all selected representatives. The truncated coarse region
+\[
+ R_p=\{p+(x,y):0<x<L_e(p),\ |y_i|\le\alpha x\}
+\]
+contains no point of $S$ by exact projected minimisation. Its smaller closed core is
+\[
+ Q_p=\{p+(x,y):L_e(p)/2\le x\le5L_e(p)/8,\ |y_i|\le \alpha L_e(p)/8\}.
+\]
+Its volume is $(L_e(p)/8)(\alpha L_e(p)/4)^{d-1}$, comparable up to constants depending on $d$ to $\delta^{d-1}L_e(p)^d$. All these cores lie in a fixed bounded cube of volume $O_d(1)$, because $p\in[0,1]^d$ and $L_e(p)\le\sqrt d$.
+
+\begin{lemma}
+Cores from buckets whose indices differ by at least three are disjoint. Within one bucket the maximum number of cores containing any point is $O_d(\delta^{-(d-1)})$.
+\end{lemma}
+\begin{proof}
+If $Q_p$ with projection $L$ and $Q_{p'}$ with projection $l\le L/4$ meet, write the difference of their apices as the difference of their two core vectors. Its $x$-coordinate lies between $L/2-5l/8\ge11L/32$ and $5L/8-l/2<L$; each transverse coordinate has magnitude at most $\alpha(L+l)/8\le5\alpha L/32$. Thus $p'$ lies in $R_p$, a contradiction. Buckets three apart have a ratio at least four between the larger and smaller projection, so the first assertion follows.
+
+For the second, fix $g$ and bucket $[T,2T)$. Apices of cores in that bucket containing $g$ have $x$-coordinates in an interval of length at most $3T/4$ and transverse coordinates within $\alpha T/4$ of the corresponding coordinates of $g$. For any two such apices $p,p'$, with $x(p)>x(p')$, emptiness of $R_{p'}$ implies
+\[
+ |y(p)-y(p')|_\infty>\alpha(x(p)-x(p')),
+\]
+since $0<x(p)-x(p')<T\le L_e(p')$. If their transverse separation is at most $\varepsilon T/(200000\sqrt d)$, this forces $x(p)-x(p')<\delta T/200$. The equal-$x$ case has zero longitudinal separation. Within the bucket the apex with larger $x$ is selected earlier (arbitrary order for equal $x$), and the other lies in its deletion box (2), since its projection is at least $T$. This contradicts selection of both. Hence the transverse coordinates of all such apices are pairwise separated in maximum norm by more than $\varepsilon T/(200000\sqrt d)$. Packing small disjoint cubes around them in the transverse box of side $\alpha T/2$ gives a count $O_d((\alpha/\varepsilon)^{d-1})=O_d(\delta^{-(d-1)})$.
+\end{proof}
+For each of the three residue classes of bucket indices modulo three, cores for distinct buckets are pairwise disjoint. Thus overall pointwise overlap is still $O_d(\delta^{-(d-1)})$. Integrating core indicators and using their volumes yields
+\[
+ \sum_{p\in P_e}\delta^{d-1}L_e(p)^d\le C_d\delta^{-(d-1)},
+ \qquad
+ \sum_{p\in P_e}L_e(p)\le C_d n^{1-1/d}\delta^{-2(d-1)/d}
+\]
+by H\"older's inequality and $|P_e|\le n$. Multiply this by the representative's fine-edge factor $O_d(\delta^{-(d-1)})$ and by the number $O_d(\delta^{-(d-1)})$ of coarse directions. The total weight is at most
+\[
+ C_d n^{1-1/d}\delta^{-2(d-1)-2(d-1)/d}
+ = C_dn^{1-1/d}\varepsilon^{-(d^2-1)/d}.
+\]
+Duplicate edges only decrease the weight. For $\varepsilon>1/16$ using the algorithm at $1/16$ preserves the asserted bound with a larger dimensional constant. Scaling the cube scales all lengths.
+
+\section{Near-linear implementation}
+The model is a fixed-dimensional real RAM with exact arithmetic and comparisons and access to the fixed cone parameters and frames. No floor or logarithm operation on input lengths is needed, as the bucket ordering uses sorting and doubling comparisons. Each cone has fixed axes. In its frame, the membership constraints for $q-p$ are simply
+\[
+ q_i-hq_x\le p_i-hp_x,\qquad
+ -q_i-hq_x\le-p_i-hp_x\quad(i=2,\ldots,d),
+\]
+along with a threshold $q_x>p_x$ for a coarse query or $q_x\ge p_x+L/4$ for a fine query. The transformed coordinates of the sites are the $2(d-1)$ linear forms on the left and their axial projection. These are orthogonal dominance ranges in dimension $m=2d-1$ (some bounds may be one-sided). An exact range minimum of $q_x$ returns the required projection-minimal point.
+
+For clarity, one can build ordinary layered balanced range trees: the first coordinate tree decomposes a query interval into $O(1+\log n)$ canonical nodes, each with an associated tree on the second coordinate, and so forth. At the last level store the minimum objective and a tie-broken witness for each node. The product decomposition uses $O((1+\log n)^m)$ nodes per query, each representing a subset wholly in the range; minimum over their stored witnesses is the desired minimum. Such trees can be built within $O(n(1+\log n)^m)$ time and space by recursively sorting associated subsets, a bound also valid for ties with inclusive/exclusive interval comparisons. This classical orthogonal range searching construction is explained here to fix the complexity; see \cite{Range} for background. There are only a fixed number (depending on $d,\varepsilon$) of cone orientations, so preprocessing and all $O_{d,\varepsilon}(n)$ range minima take $O_{d,\varepsilon}(n(1+\log n)^{2d-1})$ time. 
+
+For each coarse list, build an additional dynamic orthogonal range tree in the ordinary $d$ frame coordinates on its list points, with active counts and an active witness at canonical nodes. A deletion box (2) is an axis-aligned rectangle in exactly those coordinates. Repeatedly retrieve any active point in that box and delete it, updating its copies and stored witnesses in $O((1+\log n)^d)$ operations. (A point belongs to at most $O((1+\log n)^d)$ stored node subsets, by one root-to-leaf path at each associated level.) An unsuccessful query costs the same order. Each deletion removes a point permanently from this coarse list, so the total number of successful queries is at most $n$, and there is one final unsuccessful query per representative, also at most $n$. The sorted list can be scanned with a pointer ignoring deleted entries, using flags. This is near-linear time total; sorting and producing the $O_{d,\varepsilon}(n)$ edges do not dominate. Exact real comparisons of transformed coordinates, inclusive boundaries and ties are all permitted in the model, and the stricter geometric inequalities above ensure all boundary cases remain valid. Combining all operations gives the stated slightly looser $O_{d,\varepsilon}(n(1+\log n)^{2d})$ time and space. No approximate Euclidean radial range-minimum oracle is used.
+
+\section{Prior work and scope}
+The original T\'oth \cite[Section 7]{Toth} explicitly asks for near-linear implementation either of SparseYao or a Theta-graph adaptation for fixed $\varepsilon,d$. His original optimal weight bound and framework are credited, as are the classical range-searching data structures and Theta-graphs. The present construction gives the requested alternative with the same optimal worst-case order of weight and a polylogarithmic overhead in point count. It does not improve the $\varepsilon$ exponent, resolve the greedy instance-approximation question, or promise identical edges to SparseYao. Indexed source-title, SparseYao near-linear Theta adaptation, and WRS searches on December 24, 2026 did not locate this exact algorithm or an answer to the specific implementation question. Priority remains provisional pending wider search and external verification.
+
+\begin{thebibliography}{9}
+\bibitem{Toth} C. D. T\'oth, Minimum Weight Euclidean $(1+\varepsilon)$-Spanners, European J. Combin. 118 (2024), 103927, \url{https://doi.org/10.1016/j.ejc.2024.103927}, arXiv:2206.14911v3, \url{https://arxiv.org/html/2206.14911v3}.
+\bibitem{Range} P. K. Agarwal, Range searching, in Handbook of Discrete and Computational Geometry, third edition, CRC Press, 2017, Chapter 40.
+\end{thebibliography}
+\end{document}

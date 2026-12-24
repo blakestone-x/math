@@ -390,6 +390,22 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Near-linear sparse Theta-spanner algorithm with optimal unit-cube weight](Geometry/Toth-Near-Linear-Sparse-Theta-Optimal-Weight-Spanner-Algorithm-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Candidate affirmative answer to Tóth 2024 §7 adaptation option: deterministic O_{d,ε}(n(1+log n)^{2d}) real-RAM graph construction, stretch 1+ε, optimal worst-case unit-cube weight order. Fixed polyhedral range minima and support-direction deficit, no radial nearest neighbor. Not identical SparseYao output or greedy approximation.
+
+[Manuscript PDF](Geometry/Toth-Near-Linear-Sparse-Theta-Optimal-Weight-Spanner-Algorithm-20261224/paper.pdf) · [Audit 1](Geometry/Toth-Near-Linear-Sparse-Theta-Optimal-Weight-Spanner-Algorithm-20261224/AUDIT-1.md) · [Audit 2](Geometry/Toth-Near-Linear-Sparse-Theta-Optimal-Weight-Spanner-Algorithm-20261224/AUDIT-2.md)
+
+## [All-dimensional spatial partial planted matching: Gibbs uniqueness and exterior mixing](Probability/Fan-Wee-Yang-Spatial-Partial-Planted-Matching-DLR-Uniqueness-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Deterministic logarithmic cell occupancy and exponentially decreasing matching activities imply unique finite-edge DLR Gibbs measure, joint local total variation, averaged exterior mixing. Bordenave–Lelarge–Salez bounded-degree uniqueness prior credited; explicit long-edge infinite-degree extension. Source monomer notation fixed. No exact/perfect matching or adversarial arbitrary forced boundary claim.
+
+[Manuscript PDF](Probability/Fan-Wee-Yang-Spatial-Partial-Planted-Matching-DLR-Uniqueness-20261224/paper.pdf) · [Audit 1](Probability/Fan-Wee-Yang-Spatial-Partial-Planted-Matching-DLR-Uniqueness-20261224/AUDIT-1.md) · [Audit 2](Probability/Fan-Wee-Yang-Spatial-Partial-Planted-Matching-DLR-Uniqueness-20261224/AUDIT-2.md)
+
 ## [Tóth's Steiner integer-lattice spanner question in all dimensions](Geometry/Toth-Steiner-Integer-Lattice-All-Dimensions-Optimal-Weight-20261224/README.md)
 
 **Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
