@@ -1,0 +1,344 @@
+\documentclass[11pt]{article}
+\setlength{\emergencystretch}{4em}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp asymptotic maximal variance for probabilistic metric dimension}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Geneson--Lu--Worley ask which graphs maximize and minimize the variance
+of the repeated-sampling resolving time, and suggest that complete
+graphs and stars maximize it for vertex resolution. We disprove this
+suggestion for every sufficiently large order and determine the sharp
+asymptotic maximal variance separately for vertex, edge and mixed
+resolution: it is $(\pi^2/6+o(1))n^2$ in all three cases.
+The universal upper bound follows from entropy tensorization and a
+quantile comparison with the full coupon collector. Binary codeword
+graphs attain the bound asymptotically for vertex and edge resolution.
+For mixed resolution complete graphs suffice. Exact finite-order
+maximizers and the variance minima are not determined.
+\end{abstract}
+
+\section{Statement}
+Let $G$ be a finite graph on $n$ vertices. At each draw, choose a
+vertex independently and uniformly, with repetition allowed.
+For $*$ equal to vertex, edge or mixed, write $M^*$ for the number
+of draws before the collected vertex set resolves all pairs of
+vertices, all pairs of edges, or all pairs of objects of either
+type respectively. The distance from a vertex to an edge is the
+minimum of its distances to the endpoints. For a disconnected graph
+one may use infinite distances between components as in
+\cite{GLW}; the upper bound only requires that resolution be an
+increasing set property and that the full vertex set resolves.
+Put $H_m=\sum_{i=1}^m1/i$ and $H_m^{(2)}=\sum_{i=1}^m1/i^2$.
+
+\begin{theorem}
+For every graph and each of the three notions,
+\[
+ \operatorname{Var}(M^*)+\mathbb E M^*
+ \le n^2 H_n^{(2)}.
+\]
+If $\mathcal G_n$ denotes connected graphs on $n$ vertices, then
+for each notion separately,
+\[
+ \lim_{n\to\infty}\ \max_{G\in\mathcal G_n}
+     \frac{\operatorname{Var}(M^*(G))}{n^2}
+ =\frac{\pi^2}{6}.
+\]
+For vertex resolution the complete graph and star have variance
+divided by $n^2$ tending to $\pi^2/6-1$. Consequently neither
+is a variance maximizer for all sufficiently large $n$.
+\end{theorem}
+
+This answers the asymptotic maximization part of Question 8.6 in
+Geneson--Lu--Worley \cite{GLW} and disproves the suggested
+finite-order standard maximizers. The question also asks for
+exact maximizing graphs and minimum variance; those parts remain
+open here.
+
+\section{Universal upper bound by entropy}
+Poissonize the draws: take a rate-one Poisson process with
+independent uniform vertex marks. The first arrivals of the $n$
+vertices are independent exponential random variables of mean $n$.
+If $S$ is the elapsed time when resolution first occurs and $M$
+the original draw-count stopping time, then the independent
+unit-rate interarrival times are independent of $M$; hence
+\begin{equation}
+ \operatorname{Var}(S)=\operatorname{Var}(M)+\mathbb E M,
+ \qquad \mathbb E S=\mathbb E M.                              \tag{1}
+\end{equation}
+All moments in (1) are finite since the full coupon collector
+dominates $M$. If the empty set resolves, $M=0$ and the claimed
+bound is immediate. Otherwise let $F(t)=\Pr(S/n\le t)$ for $t>0$.
+
+At scaled time $t$ the unseen indicators form an independent
+Bernoulli product law with parameter $p=e^{-t}$. Let $g$ be the
+Boolean indicator that the complement of the unseen set resolves.
+It is decreasing in unseen coordinates. Thus $F(t)=\mathbb E_p g$.
+It is smooth and strictly increasing from zero to one: a
+nonconstant decreasing Boolean function has a pivotal configuration,
+and every fixed configuration of all other coordinates has positive
+probability for $0<p<1$.
+
+For clarity we recall the entropy tensorization used below and give
+a short proof in this setting. For a nonnegative random variable $g$,
+write $\mathrm{Ent}(g)=\mathbb E(g\log g)-(\mathbb E g)\log\mathbb E g$,
+using $0\log0=0$, and let $\mathrm{Ent}_i$ denote conditional entropy
+in coordinate $i$ with all other coordinates held fixed. Under the
+product law $P$, the Boolean case with $\mathbb E_P g=F>0$ obeys
+\[
+ \mathrm{Ent}(g)=F D(Q\Vert P)
+ \le \sum_i\mathbb E_P\mathrm{Ent}_i(g),                    \tag{2}
+\]
+where $Q=P(\,\cdot\mid g=1)$ and $D$ is relative entropy.
+Indeed the relative entropy chain rule and product structure give
+\[
+ D(Q\Vert P)=\sum_i\mathbb E_Q
+   D(Q(X_i\mid X_{<i})\Vert P_i).
+\]
+The conditional law given the prefix is a mixture of conditional
+laws given all other coordinates. Convexity of relative entropy
+under this mixture bounds each term by
+$\mathbb E_QD(Q(X_i\mid X_{-i})\Vert P_i)$.
+Multiplying by $F$ gives (2): for each fixed other-coordinate
+configuration with conditional event probability $c>0$,
+its contribution to the term is the product-law weight times
+$c\log(1/c)$, the conditional entropy of the event indicator.
+Configurations with $c=0$ contribute zero.
+
+Write $I_i(p)$ for the probability, over all other coordinates,
+that changing unseen coordinate $i$ changes $g$. At a pivotal
+configuration, $g=1$ exactly when coordinate $i$ is zero, so
+$\mathrm{Ent}_i(g)=-(1-p)\log(1-p)$; otherwise it is zero.
+Equation (2) therefore gives
+\[
+ F\log(1/F)\le -(1-p)\log(1-p)\sum_i I_i(p).
+\]
+Differentiation of the product Bernoulli polynomial (the
+Margulis--Russo identity in this decreasing orientation) yields
+$F'(t)=p\sum_i I_i(p)$. Indeed the derivative of $\mathbb E_p g$
+with respect to one Bernoulli parameter is the expected difference
+of its two conditional values, equal to minus its pivotal probability;
+summing parameter derivatives and using $p'(t)=-p$ gives the identity.
+Consequently
+\begin{equation}
+ F'(t)\ge h(p)F(t)\log(1/F(t)),
+ \qquad h(p)=\frac{p}{-(1-p)\log(1-p)}.                     \tag{3}
+\end{equation}
+The function $h$ is increasing on $(0,1)$: with
+$\ell=-\log(1-p)>0$ it equals $(e^\ell-1)/\ell$, the average
+of the increasing function $e^x$ on $[0,\ell]$.
+
+Since the full seen set resolves,
+$F(t)\ge (1-p)^n$. Let $Q(u)$ be its quantile at $0<u<1$.
+At $t=Q(u)$ one has $p\ge p_0=1-u^{1/n}$, so (3) gives
+\[
+ F'(Q(u))\ge h(p_0)u\log(1/u)
+    =n(1-u^{1/n})u^{1-1/n}.
+\]
+The right-hand side is exactly the derivative at quantile $u$
+of $F_{\rm full}(t)=(1-e^{-t})^n$, the distribution of the
+scaled full-coupon time. If $Q_{\rm full}$ is its quantile, the
+inverse function theorem gives
+$0<Q'(u)\le Q_{\rm full}'(u)$.
+Integration implies for every $0<u<v<1$,
+\[
+ 0\le Q(v)-Q(u)\le Q_{\rm full}(v)-Q_{\rm full}(u).
+\]
+Let $U,V$ be independent uniform random variables on $(0,1)$.
+The identity $\operatorname{Var}(X)=
+\frac12\mathbb E[(X-X')^2]$ for independent copies now proves
+\[
+ \operatorname{Var}(S/n)
+ \le \operatorname{Var}(Q_{\rm full}(U))
+ =\sum_{j=1}^n j^{-2}.
+\]
+The last equality is the familiar exponential-spacing computation:
+the ordered $n$ independent mean-one exponentials have independent
+successive spacings with rates $n,n-1,\ldots,1$, by memorylessness.
+Combining this with (1) proves the theorem's universal bound,
+for any increasing landmark collection property.
+
+\section{Codeword selection at every large order}
+For each sufficiently large $n$ put $k=\lceil\log_2 n\rceil$.
+We need $N=n-k$ distinct $k$-bit words for vertex resolution or
+$N=n-k-1$ for edge resolution. In either case there exists a set
+$W$ of exactly $N$ words containing the all-ones word, and for
+every coordinate $j$ containing at least $2^{k-6}$ disjoint pairs
+of words differing only in that coordinate.
+
+To see this, select each word of $\{0,1\}^k$ independently with
+probability $1/4$. The selected count has mean $2^{k-2}$ and
+variance at most its mean. Since $N\ge2^{k-1}-k-1$,
+Chebyshev's inequality gives that the count is at most $N-1$
+with probability tending to one. For each fixed coordinate $j$,
+there are $2^{k-1}$ disjoint pairs differing only in $j$.
+The number fully selected is binomial with parameter $1/16$,
+mean $2^{k-5}$ and variance at most the mean.
+Chebyshev bounds the probability of fewer than $2^{k-6}$ such
+pairs by $O(2^{-k})$. A union bound over $k$ coordinates tends
+to zero. Select a simultaneous success, add the all-ones word
+if necessary, and pad to $N$ with additional distinct words,
+which is possible because $N\le2^k$. Adding words preserves
+every pair already obtained.
+
+\section{Vertex-resolution lower bound}
+Construct a graph with ordinary vertices indexed by $W$ and $k$
+special vertices $s_1,\ldots,s_k$. Ordinary vertices form a
+clique. Specials are independent, and $s_j$ is adjacent to the
+ordinary word $u$ exactly when bit $j$ of $u$ is one.
+The all-ones word ensures all specials have neighbors, so the
+graph is connected.
+
+Sampling every special resolves: any two distinct ordinary
+words differ in some bit $j$, and their distances to $s_j$ are
+one and two respectively (the latter via the ordinary clique).
+Sampled specials distinguish themselves from any other vertex.
+Thus if $S_v$ is elapsed Poissonized vertex-resolution time,
+\[
+ S_v\le C_k,
+\]
+where $C_k$ is elapsed time to collect all $k$ specials.
+Conversely, if $s_j$ is unseen and two ordinary words differing
+only at bit $j$ are both unseen, no sampled vertex resolves
+that pair: every sampled ordinary vertex has distance one to
+both, and every other special sees identical bits.
+If each bit retains at least one untouched pair, resolution
+cannot occur before $C_k$.
+
+At scaled time $t_0=3\log k$, independent vertex first
+arrivals divided by $n$ are mean-one exponentials. A particular
+disjoint pair of ordinary vertices remains untouched with
+probability $e^{-2t_0}=k^{-6}$. Consequently the probability
+of the bad event $\mathcal B$ that some bit has no untouched
+pair at that time is at most
+\[
+ \Pr(\mathcal B)\le k\exp(-2^{k-6} k^{-6}).
+\]
+If $\mathcal B$ does not occur, each bit has an untouched pair
+at all earlier times. Thus $S_v=C_k$ whenever
+$C_k/n\le t_0$ and $\mathcal B$ fails.
+Put $Z=C_k/n$, the maximum of $k$ independent mean-one
+exponentials. Since $0\le C_k-S_v\le C_k$,
+\[
+ \mathbb E[(C_k-S_v)^2/n^2]
+ \le t_0^2\Pr(\mathcal B)
+      +\mathbb E[Z^2\mathbf1_{\{Z>t_0\}}].
+\]
+The tail bound $\Pr(Z>t)\le k e^{-t}$ and integration give
+\[
+ \mathbb E[Z^2\mathbf1_{\{Z>t_0\}}]
+ \le k e^{-t_0}(t_0^2+2t_0+2)
+ =O(k^{-2}\log^2 k).
+\]
+Both terms tend to zero. Hence the scaled $L^2$ distance
+between $S_v$ and $C_k$ vanishes. Since
+$\operatorname{Var}(Z)=H_k^{(2)}\to\pi^2/6$, the inequality
+$|\operatorname{sd}(S_v/n)-\operatorname{sd}(Z)|
+\le\|(S_v-C_k)/n\|_2$ proves
+$\operatorname{Var}(S_v)/n^2\to\pi^2/6$.
+Finally (1) gives $\mathbb E M_v=\mathbb E S_v\le nH_k=o(n^2)$,
+so the same variance limit holds for the discrete draw count.
+
+\section{Edge-resolution lower bound}
+Now use $N=n-k-1$ ordinary vertices and $k+1$ special
+vertices $s_0,s_1,\ldots,s_k$. Ordinary vertices are independent,
+specials are independent, and the edges join $s_0$ to every
+ordinary word and $s_j$ ($j\ge1$) to precisely the words whose
+bit $j$ is one. This bipartite graph is connected. All distinct
+specials have distance two because the all-ones word is adjacent
+to every special.
+
+Sampling every special resolves every edge: an edge $(u,s_j)$
+has its unique zero at $s_j$, and its distance to any other
+special $s_l$ is one when $u$ is adjacent to $s_l$ and two
+otherwise. Thus all bits of $u$ are recovered (bit $j$ is
+already known to be one if $j\ge1$), and its special endpoint
+is identified. In particular elapsed edge-resolution time
+$S_e\le C_{k+1}$, coupon time of all specials.
+
+For $j\ge1$, suppose $s_j$ is unseen and ordinary words
+$u,v$ differing only in bit $j$ are both unseen.
+The distinct edges $(u,s_0)$ and $(v,s_0)$ are not distinguished:
+every sampled ordinary landmark other than $u,v$ sees distance
+one to both via $s_0$; $s_0$ sees zero to both; and other
+specials see the same bit and hence the same distance.
+Let $C_k$ be the coupon time of the nonuniversal specials
+$s_1,\ldots,s_k$. On the good untouched-pair event of the
+preceding section and $C_k/n\le t_0$, it follows that
+$S_e\ge C_k$. The same calculation therefore bounds
+$\mathbb E[((C_k-S_e)_+/n)^2]$ by a quantity tending to zero,
+where $x_+=\max(x,0)$.
+
+For the upper error,
+$(S_e-C_k)_+\le C_{k+1}-C_k$. The independent universal special
+is last among $k+1$ scaled exponential first arrivals with
+probability $1/(k+1)$; if last, its residual waiting time
+beyond $C_k/n$ is mean-one exponential by memorylessness.
+Thus
+\[
+ \mathbb E[(C_{k+1}-C_k)^2/n^2]=\frac2{k+1}\to0.
+\]
+Combining the two errors proves scaled $L^2$ convergence of
+$S_e-C_k$ to zero, and the same variance argument applies:
+$\operatorname{Var}(S_e)/n^2\to\pi^2/6$.
+Since $\mathbb E M_e=\mathbb E S_e\le nH_{k+1}=o(n^2)$,
+de-Poissonization again preserves this variance limit.
+
+\section{Mixed resolution and the proposed standard maximizers}
+In $K_n$, if $v$ is an unobserved vertex, choose $w\ne v$.
+The vertex $w$ and edge $vw$ are not distinguished by any
+vertex other than $v$: the landmark $w$ sees zero to both,
+and every other landmark different from $v,w$ sees one
+to both. Thus mixed resolution requires every vertex.
+The full coupon collector has
+\[
+ \operatorname{Var}(M_m(K_n))/n^2
+ =H_n^{(2)}-H_n/n\longrightarrow\pi^2/6
+\]
+by the elementary coupon variance formula, also recorded in
+the source. The universal upper bound and the three lower
+constructions now prove the sharp asymptotic maximum in each
+notion, over connected graphs of every sufficiently large order.
+
+The source \cite[Question 8.6]{GLW} states that the standard
+variance for $K_n$ and the star $K_{1,n-1}$ is
+\[
+ \sum_{i=1}^{n-2}\frac{ni}{(n-i)^2}
+ =n^2\sum_{j=2}^{n-1}j^{-2}
+      -n\sum_{j=2}^{n-1}j^{-1}.
+\]
+Dividing by $n^2$ gives limit $\pi^2/6-1$.
+Our connected vertex-resolution examples attain the strictly
+larger limiting constant $\pi^2/6$ for all sufficiently large
+orders, disproving the suggested maximizers.
+
+\section{Scope and attribution}
+Geneson--Lu--Worley \cite{GLW}, Section 3 and Question 8.6,
+supply the definitions, coupon-collector framework and proposed
+extremal question. Entropy tensorization, the Margulis--Russo
+identity and exponential spacings are standard mathematical
+tools; (2)--(3) reconstruct their application. The candidate
+contributions are the quantile-dispersion comparison for the
+Poissonized resolving time and the codeword constructions that
+attain the sharp asymptotic bound in the vertex and edge cases.
+No exact finite-order maximizing graph or variance-minimum
+classification is claimed. Conventional exact-source, keyword
+and WRS/APW domain-restricted searches on 24 December 2026 found
+the source, earlier Worley thesis and question registry but
+no matching asymptotic resolution. Full direct WRS indexing
+was unavailable, so priority remains provisional. No Lean
+verification or external peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{GLW} J.~Geneson, H.~Lu and K.~Worley,
+\emph{Probabilistic metric dimension of graphs},
+arXiv:2612.35538v1, December 2026, especially Section 3
+and Question 8.6.
+\url{https://arxiv.org/html/2612.35538v1}.
+\end{thebibliography}
+\end{document}

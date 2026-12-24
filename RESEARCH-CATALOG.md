@@ -174,6 +174,14 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Extends Shiu–Ling fixed-overlap Abelian Theorem3 to all infinite compact metrizable groups and arbitrary varying overlap: exact representation-type endpoint, uniform sharp small-entropy coefficient, exact constraints even at arbitrarily tiny η. Classical Peter–Weyl and vector-measure ingredients plus source Abelian results credited; no low-Sobolev sharp coefficient or finite-group constrained optimum claim. No external review or definitive priority claim.
 
+## [Density-one moduli for cyclotomic coprime exponent sums](Number-Theory/Sinyavsky-Arkatov-Heorhalina-Cumulant-Density-One-Zeta-Conjecture-20261224/README.md)
+
+**Internally audited:** Density-one uniform-in-triples resolution of SAH Conj8.1; cumulant divisibility and exact unresolved residue lifting count. Billey–Swanson cyclotomic cumulant identity and source prior cases credited. Remaining moduli containing only primes 1 mod3 and at most one 3 are not fully resolved. No external review or definitive priority claim.
+
+## [Sharp maximal asymptotic variance of probabilistic resolving times](Graph-Theory/Geneson-Lu-Worley-Q86-Maximal-Variance-Asymptotic-20261224/README.md)
+
+**Internally audited:** Universal Var(M)+EM≤n²H_n^(2), asymptotically sharp max/n²→π²/6 in all three notions for all n. Proposed complete/star standard maximizers disproved for sufficiently large n. Entropy tensorization and codeword witnesses; no exact finite-order maxima or minima. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.
