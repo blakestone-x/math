@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A polynomial-delay enumeration kernel for Matching Cut parameterized by distance to cluster}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a polynomial-delay enumeration kernel with $O((k+1)^3)$ vertices for enumerating all matching cuts of a graph of vertex-deletion distance $k$ to a cluster graph. This answers the open problem posed by Gomes--Juliano--Martins--dos Santos (IPEC 2024; arXiv:2407.02898v1), also explicitly listed as open by Komusiewicz--Majumdar (arXiv:2308.01286v6, Section 6). The core retains at most four witness clusters per pair of modulator vertices, then compresses large retained cliques to linearly many vertices. The crucial property is that each omitted cluster has a completion using no crossing edge incident with the modulator. Consequently all feasible local choices can be enumerated with polynomial delay, rather than solving a constrained packing problem. We handle disconnected inputs, empty edge cuts, and lifting without repeated edge sets. This result concerns all matching cuts, not arbitrary multicuts or maximal/minimal matching cuts.
+\end{abstract}
+
+\section{Problem, context and scope}
+All graphs are finite, simple and undirected. A cut is a partition of the vertex set into two nonempty parts; its edge set consists of edges with endpoints in opposite parts. A \emph{matching cut} is an edge set of such a cut that is a matching. Thus we enumerate edge sets, not vertex bipartitions; a disconnected graph with at least two vertices can have the empty edge set as a solution. Denote the set of solutions by $\mathcal{M}(G)$. Equivalently color vertices with two colors, each vertex having at most one neighbor of the other color, and require both colors to occur. The edge-set convention matters on disconnected graphs.
+
+A cluster graph is a disjoint union of cliques. Let $\mathrm{dc}(G)$ be the minimum cardinality of a vertex set $U$ for which $G-U$ is a cluster graph. The decision problem Matching Cut has a quadratic-vertex kernel for this parameter, due to Komusiewicz, Kratsch and Le \cite{kkl}; that kernel is not asserted to preserve all solutions. Golovach, Komusiewicz, Kratsch and Le \cite{gkkl} introduced refined enumeration kernels and established several polynomial-delay kernels for matching-cut enumeration under other structural parameters.
+
+Gomes, Juliano, Martins and dos Santos \cite{gjms}, arXiv:2407.02898v1 (IPEC 2024), study Matching Multicut and its enumeration. Their abstract highlights as a main open problem the existence of a polynomial-size enumeration kernel for Enum Matching Cut under the vertex-deletion distance to cluster parameter, distinguishing this from the negative result for the more general Matching Multicut. The more recent Komusiewicz--Majumdar paper \cite{km}, arXiv:2308.01286v6, Section 6, explicitly lists cluster vertex deletion among unresolved parameterizations, even for degree one. We answer that question affirmatively for all matching cuts. No claim is made for matching multicuts with a variable required number of parts, for higher cut-degree bounds, for minimum or maximum cardinality variants, or for inclusion-minimal/maximal cuts.
+
+We use the polynomial-delay enumeration kernel (PDE kernel) of \cite{gkkl,gjms}: a polynomial-time algorithm outputs an instance of the same problem whose size is bounded polynomially in the original parameter; for every solution of the reduced instance there is a lifting algorithm enumerating a nonempty set of original solutions with delay polynomial in the original and reduced input lengths, including preprocessing and termination. These nonempty sets partition all original solutions. The lifting algorithm may read the original instance. In particular, total running time exponential in the parameter is not allowed as part of a single lifting delay.
+
+Prior-art screen December 24, 2026: standard exact-title, author variants, source ID, matching cut/cluster deletion/enum kernel search found \cite{gjms,km,kkl,gkkl} and related general-degree work, not an exact successor. A separate direct search of the public World Research State index (12,195 records) found zero matches for source ID 2407.02898, IPEC.2024.25, author pair Gomes--Juliano, matching cut combined with cluster or enumeration kernel in either order. The live AIProofWatch opportunities index (6,150 lines) had no match for exact arXiv ID, matching cut or Juliano; focused indexed searches returned unrelated works. This is provisional priority screening, not a definitive novelty assertion.
+
+\begin{theorem}\label{main}
+Enum Matching Cut admits a polynomial-delay enumeration kernel with
+\[
+ O((k+1)^3)\ \text{vertices and}\ O((k+1)^6)\ \text{edges},
+ \qquad k=\mathrm{dc}(G).
+\]
+The reduction is polynomial-time, and the lifting delay is polynomial in input size with a parameter-independent exponent. The output graph is an induced subgraph of the input, with at most one additional isolated vertex, except in the constant-size cases when the input is a cluster graph. Its cluster deletion distance is bounded by $3k$.
+\end{theorem}
+
+\section{Modulator and witness clusters}
+A cluster graph is exactly an induced-$P_3$-free graph: if a connected component is not a clique, a shortest path between nonadjacent vertices contains an induced $P_3$. Repeatedly find an induced $P_3$ disjoint from all previously chosen vertices until none exists. Their union $U$ is a cluster deletion set and $t=|U|\leq 3k$ because any valid modulator must meet every one of these vertex-disjoint paths. The computation is polynomial, using for example exhaustive triple search at each iteration. Alternatively the following construction works with any supplied cluster deletion set $U$. Fix a deterministic ordering of all vertices and clusters.
+
+First consider $t>0$; the case $t=0$ is handled at the end. Let $\mathcal{C}$ be the components of $G-U$, each a clique. For $C\in\mathcal{C}$ put $N_U(C)=N_G(C)\cap U$. For distinct $u,v\in U$, say that $C$ is a \emph{witness} for $\{u,v\}$ if either
+\begin{itemize}
+\item $|C|\geq3$ and $u,v\in N_U(C)$, or
+\item $|C|\leq2$ and $u,v$ have a common neighbor in $C$.
+\end{itemize}
+
+\begin{lemma}\label{pair}
+In any two-coloring with at most one opposite-color neighbor at each vertex, if $u,v$ have opposite colors then at most two clusters can be witnesses for $\{u,v\}$.
+\end{lemma}
+\begin{proof}
+A clique of size at least three must be monochromatic: splitting it makes some vertex adjacent to at least two vertices of the other color. In a witness of the first kind, if $u,v$ have opposite colors, at least one edge from the witness to $\{u,v\}$ crosses. In the second kind, the common neighbor has one of the two colors and so an edge to the opposite-colored modulator vertex crosses. Distinct clusters give distinct crossing edges incident with $u$ or $v$. At most two of those edges can exist, since each of $u,v$ has capacity one. This proof does not require both colors to occur globally.
+\end{proof}
+
+For each unordered pair $\{u,v\}\subseteq U$ mark the first three witness clusters, or all if fewer exist. Independently, for each such pair, if there is any cluster $C$ with $u,v\in N_U(C)$, mark the first one. The second marking is for connectivity, and includes cases where the cluster is not a witness. A cluster marked several times is retained only once. At most $4\binom{t}{2}$ clusters are marked. All unmarked clusters are omitted from the core.
+
+We now compress marked clusters. Keep a marked clique of size at most two in full. For each marked clique $C$ of size at least three, and for each $u\in U$, retain the first $\min(2,|N_G(u)\cap C|)$ neighbors in $C$. Take their union, and add arbitrary vertices of $C$ in the fixed ordering if necessary to reach three vertices. Denote the retained clique by $C'$. Then $3\leq |C'|\leq 2t+3$, and
+\begin{equation}\label{cap}
+\min(2,|N_G(u)\cap C'|)=\min(2,|N_G(u)\cap C|).
+\end{equation}
+Let $H$ be the induced graph on $U$ together with the retained vertices of all marked clusters. In particular
+\begin{equation}\label{size}
+ |V(H)|\leq t+4\binom t2(2t+3).
+\end{equation}
+The choice of $H$ requires only polynomial work; there are polynomially many pairs and clusters to scan.
+
+\begin{lemma}\label{core}
+Any coloring of $H$ with at most one opposite-color neighbor at each vertex extends uniquely across the removed vertices of marked clusters, respecting this property and with no additional crossing edges. Conversely a valid coloring of $G$ restricts to one of $H$.
+\end{lemma}
+\begin{proof}
+Each retained large clique has at least three vertices, so is monochromatic in any valid coloring of $H$. Color every removed vertex of that original clique with the same color. If $u$ has at least two neighbors in the original clique, by \eqref{cap} it has at least two in the retained clique, and must have the same color as the clique. If $u$ has exactly one neighbor there, it was retained. If it has no neighbor, there is nothing to check. Thus no dropped marked-clique vertex is incident to a newly crossing edge into $U$. All internal clique edges are monochromatic, and there are no edges between different clusters. Hence the crossing-edge set and all existing capacities are unchanged. This also proves uniqueness of the coloring of removed vertices because every original large clique is monochromatic in a valid coloring. Restriction is immediate, since deleting vertices cannot increase the number of opposite-colored neighbors.
+\end{proof}
+
+\begin{lemma}\label{conn}
+For $u,v\in U$, they are connected in $H$ if and only if they are connected in $G$. Every component of $H$ contains a vertex of $U$.
+\end{lemma}
+\begin{proof}
+One direction holds because $H$ is an induced subgraph. For the other, take a path in $G$ between $u$ and $v$ and list its consecutive visits to $U$. Between two such visits, either the path is an edge within $U$, retained in $H$, or its internal vertices lie in one component $C$ of $G-U$, and the corresponding pair of visited vertices has neighbors in $C$. By the second marking rule some cluster with both these neighbors was marked (not necessarily $C$ itself). Its retained clique has a neighbor of each of the two vertices by \eqref{cap}, or is kept in full for a small clique. It gives a path between them in $H$. Concatenating gives the desired connection. Every marked cluster has a neighbor in $U$ by the marking rules; its retained clique is connected and retains at least one such neighbor. Thus each component of $H$ meets $U$.
+\end{proof}
+
+\section{Zero-capacity default completions}
+Fix a valid two-coloring of $H$, allowing monochromatic colorings as temporary objects. Extend it uniquely to removed vertices of marked clusters by Lemma \ref{core}. We show every omitted cluster can be colored without consuming any crossing-edge capacity at vertices of $U$.
+
+\begin{lemma}\label{default}
+If $C$ is an unmarked cluster of size at least three, $N_U(C)$ is monochromatic (or empty). If $C$ is an unmarked cluster of size at most two, for each $x\in C$, $N_G(x)\cap U$ is monochromatic (or empty).
+\end{lemma}
+\begin{proof}
+For the first assertion, any two distinct members $u,v$ of $N_U(C)$ have $C$ as a witness. Since $C$ is unmarked, there are three distinct other witness clusters which were marked for this pair. Each retained large witness clique is still monochromatic, with at least one neighbor of both $u$ and $v$ by \eqref{cap}. Each retained small witness is unaltered. Thus in $H$ they are still three distinct witnesses for the pair, and Lemma \ref{pair} implies $u,v$ have the same color. Apply this to every pair. The argument for an endpoint in a small unmarked cluster is identical, using that endpoint as the common neighbor witnessing each pair.
+\end{proof}
+
+If $|C|\geq3$, color all of $C$ by the common color of its modulator neighbors if they exist, and by a fixed arbitrary color if not. If $|C|\leq2$, color each vertex with the color of its modulator neighbors whenever it has such neighbors, otherwise arbitrarily. All edges from $C$ to $U$ are then noncrossing. In the small case the only possible crossing edge is the internal edge of a two-vertex clique, which by itself is a matching. The coloring therefore always meets the cut-degree restriction and consumes no capacity at $U$. Call this a default completion.
+
+This is the main difference from solving a packing problem with a minimum number of selected sets. The unrestricted enumeration of matching cuts only needs to enumerate all compatible local completions, and an arbitrary feasible prefix of these choices extends by default completions in every remaining cluster. No search for a particular number of disjoint nonempty sets is necessary.
+
+\section{Canonical colorings and the empty kernel projection}
+An edge set of a valid cut determines its coloring up to independent color reversal on each connected component: fix the smallest vertex of the component to color zero and propagate along edges, keeping the color along noncrossing edges and reversing it along crossing edges. Any consistent cut gives a unique such canonical coloring. This argument also applies to an empty edge set even if a monochromatic coloring does not itself use both colors.
+
+For any edge set that is a matching cut of $H$, use its canonical coloring on each component of $H$. Lemma \ref{conn} ensures that any matching cut of $G$ restricting to this edge set on $H$ can be colored compatibly: reverse colors on whole components of $G$ as needed. Each component of $G$ meeting $U$ contains exactly one component of $H$, so the reversals do not conflict. Any omitted cluster touching $U$ lies in a component of $G$ that meets $U$, and all its modulator neighbors lie in that same component. A cluster with no modulator neighbors is an entire component of $G$; give its smallest vertex color zero to obtain the same canonical convention there. Color reversal never changes an edge cut.
+
+For a nonempty matching-cut edge set of $G$, restricting to $H$ may yield the empty set, which is a valid solution of $H$ only if $H$ is disconnected. We must give a reduced-instance representative for the empty projection exactly when at least one original solution has that projection. Define the following polynomial-time test $B$:
+\begin{itemize}
+\item If $G$ is disconnected, set $B$ true: the original empty-cut solution projects to the empty set. Here $t>0$, so a disconnected $G$ has at least two vertices.
+\item If $G$ is connected, color all of $U$ and all marked cliques with color zero. For every unmarked cluster, test its possible local colorings (two monochromatic choices if large, at most four if small), testing the cut-degree condition on all edges within it and between it and $U$. Set $B$ true if and only if at least one such locally valid choice has at least one crossing edge.
+\end{itemize}
+In the connected case, $H$ is connected by Lemma \ref{conn}, so any original matching cut projecting to the empty edge set on $H$ has all of $H$ monochromatic. Its removed marked-clique vertices are also monochromatic by Lemma \ref{core}. Thus all crossing edges belong to at least one unmarked cluster or its edges to $U$, and a valid local nonempty choice is necessary. It is sufficient too: give every other unmarked cluster color zero everywhere, producing no other crossing edges. The resulting nonempty cut edge set automatically has both colors. Thus $B$ is exact in both cases.
+
+The reduced instance $G'$ is defined from $H$ as follows:
+\[
+G'=
+\begin{cases}
+ H+\text{one isolated vertex},&H\text{ connected and }B\text{ true},\\
+ H,&\text{otherwise}.
+\end{cases}
+\]
+Adding an isolated vertex creates no new nonempty cut edge sets. It creates an empty-cut solution when the prior graph was connected (and nonempty, as $t>0$), precisely as needed. If $H$ is disconnected then $G$ is disconnected by Lemma \ref{conn}, so $B$ is true and the empty edge cut already a solution of $H$. The encoding of $G'$ may renumber its vertices in the deterministic order; the lifting algorithm can recover the renumbering from the original graph by deterministic recomputation. No large side table is part of the kernel. Deleting $U$ from $G'$ leaves a cluster graph including the possible isolated additional vertex, and \eqref{size} yields the desired bounds.
+
+\section{Lifting each reduced matching cut}
+Let $M'\in\mathcal{M}(G')$ be a reduced-instance edge set. All its edges belong to $H$. Recover the canonical coloring of $H$ from $M'$ by propagation; if $M'$ is empty then every component is colored zero. For removed marked-clique vertices use the unique color from Lemma \ref{core}. This introduces no additional crossing edges. For each $u\in U$, record whether it is already saturated, meaning incident with a crossing edge of $M'$.
+
+For each unmarked cluster $C$, form a list of local options as follows.
+\begin{itemize}
+\item Enumerate the two monochromatic assignments for $|C|\geq3$, or all assignments for $|C|\leq2$. If $N_U(C)$ is empty, keep only assignments with smallest vertex color zero.
+\item For each assignment, compute the edges crossing within $C$ or between $C$ and $U$. Discard it unless this edge set is a matching.
+\item Store its crossing-edge set and the subset of $U$ incident with those edges.
+\end{itemize}
+These computations are polynomial because there are at most four options per cluster, and no unmarked clique may have additional possible color patterns. Distinct retained color assignments within $C$ yield distinct local edge sets. Indeed, if $N_U(C)$ is nonempty, the connected graph on $C\cup N_U(C)$ with the clique and all its incident edges to $U$ has a fixed coloring on its modulator vertices, so the local crossing-edge set uniquely determines the rest. If $N_U(C)$ is empty, the smallest-vertex convention removes the only ambiguity of the connected clique. The default-completion lemma gives an option with empty incident subset of $U$ for each cluster, including when the convention applies.
+
+Process unmarked clusters in the fixed order using depth-first search. Maintain the used (saturated) vertices of $U$, starting from those of $M'$. At a cluster, branch over its stored options whose incident subset of $U$ is disjoint from the used set; update the set by union. On backtracking undo that update. At a leaf output the union of $M'$ and the local crossing-edge sets, except that, when $G$ is connected, discard the union if it is empty.
+
+We prove the lifting properties.
+\begin{enumerate}
+\item \textbf{Soundness.} Each output has a valid coloring (all assignments together, and the prescribed colors on the core and removed marked vertices). Every vertex of $U$ is incident with at most one crossing edge by the used-set test. All other vertices have crossing edges only within the processed clique or between it and $U$ and meet the cut-degree bound because the local option is a matching. Any nonempty edge set requires both colors; for disconnected $G$ an empty edge set can always be represented by giving different colors to two components. The only invalid leaf, a connected graph with empty edge set, is explicitly excluded.
+\item \textbf{Exhaustiveness.} For every original matching cut $M$, its restriction $M\cap E(H)$ has a proper coloring of $H$ if nonempty. If it is empty, test $B$ is true by necessity proved above, so the empty edge set is a solution of $G'$ as well. In either case canonical component reversals make $M$ compatible with the fixed core coloring. Its colors on removed marked vertices are forced by Lemma \ref{core}; any unmarked cluster with no modulator neighbors can also be independently reversed to the canonical convention. Each local crossing-edge option of $M$ is therefore present, and its incident subset cannot clash with any previously used modulator vertex since $M$ is a matching. Thus $M$ appears in the lifting tree for reduced solution $M'=M\cap E(H)$.
+\item \textbf{Disjointness and no duplicates.} Different reduced edge sets have different restrictions to $H$ and hence cannot lift to the same edge set. Within one lifting tree, the local-option edge sets are distinct for each cluster as proved above, and are supported on disjoint edge domains (no edges join different clusters). Different branches therefore have different output edge sets.
+\item \textbf{Nonempty fibers.} Any nonempty $M'$ can be extended by all default options; the resulting edge set is nonempty. If $M'$ is empty, then by construction $B$ is true. In disconnected $G$, any default completion gives a valid matching-cut edge set (including the empty one); in connected $G$ the local nonempty option certified by $B$, with all other omitted clusters colored zero as in the test, yields a valid nonempty output. Thus every reduced solution has at least one output.
+\item \textbf{Polynomial delay.} Every feasible partial branch extends through all remaining clusters by taking a zero-$U$-capacity default option at each. Hence there are no barren subtrees before the final exclusion of the single all-empty edge-set leaf for connected $G$; this is at most one leaf over the entire tree (uniqueness of the local edge sets). Tree depth is at most the number of input clusters, and degree at most four. Preprocessing the lists and core colors is polynomial. Between visits of successive leaves, depth-first search moves at most twice the depth up/down, checking at most four options per level, all in polynomial time per level; skipping at most one invalid leaf changes this bound by at most a constant factor. The same bound applies to finding the first leaf and terminating after the final output. Copying a full output edge set takes polynomial time (in fact it is a matching). Thus delay, including preprocessing and termination, is polynomial in input length with parameter-independent degree. Space is polynomial as well.
+\end{enumerate}
+This gives exactly the required partition of $\mathcal M(G)$ into nonempty polynomial-delay fibers. Note that the reduced graph itself may be computationally hard to exhaust in polynomial time, which is permitted in the PDE-kernel definition; no exponential-time subroutine is hidden in lifting one reduced solution.
+
+Finally if $t=0$, $G$ is a cluster graph. If $G$ is connected and consists of exactly a two-vertex clique, return that graph itself; its single cut edge is the unique matching cut. If $G$ is connected and is a singleton or clique of at least three vertices, or $G$ has no vertices, return the fixed no-instance $K_3$. Otherwise $G$ has at least two nonempty clique components. Its matching cuts are exactly arbitrary subsets of the edges of its two-vertex components, including the empty subset: larger cliques cannot split and distinct components have no edges between them. Return two isolated vertices as reduced instance, whose unique matching cut edge set is empty, and lift it by enumerating all these subsets, with polynomial delay. Every returned graph is itself a cluster graph. This completes the proof of Theorem \ref{main}.
+
+\section{Independent checks and limitations}
+The accompanying deterministic JavaScript sanity checker directly enumerates edge-cut sets from all bipartitions of the original graph, and independently compares with the marked-core/lifting mechanism. It exhausts all simple labeled graphs on zero through five vertices and every valid supplied cluster deletion set, and tests another 600 generated cluster-modulator instances of six through twelve vertices. Across 25,587 valid instances, 65,948 original edge-cut solutions and 47,223 nonempty fibers were verified; 5,903 connected instances used the extra isolated marker, and 36,919 lifting-stage optional-cluster lists were inspected. All checks passed, including no missing solutions, no duplicate edge sets, no empty fiber and existence of a zero-$U$-capacity default in each local list. These finite checks are not a substitute for the general proof.
+
+The theorem is an enumeration kernel, not a claim of polynomial total-time or polynomial global delay for all matching cuts without parameter dependence. Its construction need not preserve inclusion-wise minimal or maximal solutions and does not impose a minimum cardinality on the edge set. The zero-capacity default completion depends on two colors and the matching-degree condition. For arbitrary multicuts with a prescribed number of parts, the corresponding default may not satisfy that number of parts; the known kernel lower bound in \cite{gjms} is not contradicted. No formal verification or independent external peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{gjms} G. C. M. Gomes, E. Juliano, G. Martins, V. F. dos Santos. Matching (Multi)Cut: Algorithms, Complexity, and Enumeration. IPEC 2024, LIPIcs 321, 25:1--25:15, DOI \href{https://doi.org/10.4230/LIPIcs.IPEC.2024.25}{10.4230/LIPIcs.IPEC.2024.25}; extended version \url{https://arxiv.org/abs/2407.02898v1}, abstract, Section 1.1, Section 5.3.
+\bibitem{kkl} C. Komusiewicz, D. Kratsch, V. B. Le. Matching Cut: Kernelization, Single-Exponential Time FPT, and Exact Exponential Algorithms. Discrete Applied Mathematics 283 (2020), 44--58. DOI \href{https://doi.org/10.1016/j.dam.2019.12.010}{10.1016/j.dam.2019.12.010}.
+\bibitem{gkkl} P. A. Golovach, C. Komusiewicz, D. Kratsch, V. B. Le. Refined notions of parameterized enumeration kernels with applications to matching cut enumeration. Journal of Computer and System Sciences 123 (2022), 76--102. DOI \href{https://doi.org/10.1016/j.jcss.2021.07.005}{10.1016/j.jcss.2021.07.005}; \url{https://arxiv.org/abs/2101.03800}.
+\bibitem{km} C. Komusiewicz, D. Majumdar. Enumeration Kernels of Polynomial Size for Cuts of Bounded Degree. \url{https://arxiv.org/abs/2308.01286v6}, Section 6.
+\end{thebibliography}
+\end{document}

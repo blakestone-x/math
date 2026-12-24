@@ -1,0 +1,6 @@
+# Exact revised-source delta audit — PASS
+New 16383B SHA256 3a170a8161eb6eea5aee3d57e32f7c14f27ffbbed0946aa466b3d624750f15c5 independently verified. Inverting only three text edits exactly reconstructs original 15980B SHA256 56a6bdc41299bc0173f18033e629af3ca5bf3906da7cc2747be822a5cc614719 audited before:
+(1) Added Regan–Slivken arXiv1812.05997v4 (2019) common-intensity α∈(0,1] descendant-tree moments prior. Direct primary PDF confirms Poisson intensity α and downward map only (section on point process configurations → trees); recurrence/branching not considered beyond citation to Benjamini–Schramm title. Appropriate credit.
+(2) Abstract model now explicitly assumes ancestral marks AND inserted plants are jointly independent of base Poisson layers, allows random planted locations/layers and conditions on them. This removes any possibility that marginal independence might fail under joint conditioning, exactly the hypothesis the ancestor proof needs. No other theorem change; original source uniform model, He Ewens and Mallows couplings satisfy.
+(3) Nonuniform abstract-limit section mirrors same joint independence wording.
+Proof body byte-for-byte unchanged, as exact inversion SHA confirms. Original PASS remains valid for new exact source with clarified assumption. Priority provisional; no Lean/human audit claim.

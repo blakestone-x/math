@@ -18,6 +18,18 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Rational coordinate-shadow realization: strict and zero cases, projective boundary](Geometry/Huang-Huh-Michalek-Wang-Wang-Rational-Projection-Realization-20261224/README.md)
+
+General rational replacement for incomparable coordinate projections of smooth convex bodies; exact all strict/zero-entry rational 4D tuples, integer-multiple realization every feasible tuple. Unscaled all-positive degenerate case remains open; real and mixed results credited. Internally independently audited; priority provisional.
+
+## [Limiting fixed-point forest: recurrence, one end, branching number one](Probability/Johnson-Schilling-Slivken-Fixed-Point-Forest-Recurrence-20261224/README.md)
+
+Answers 2017 Q6.4: null recurrence, one end, br=1, via mass transport and Poisson scan; broader common diffuse intensity and finitely many jointly independent plants/marks. Prior depth, descendant-tree and local-law results credited. Internally independently audited; priority provisional.
+
+## [Matching Cut: polynomial-delay enumeration kernel by distance to cluster](Graph-Theory/Gomes-Juliano-Martins-dos-Santos-Enum-Matching-Cut-Cluster-Kernel-20261224/README.md)
+
+Answers named 2024/updated 2026 open cluster-deletion-parameter question, cubic vertex kernel and exact polynomial-delay edge-set lifting with nonempty fibers, including empty cuts. Prior decision/other-parameter kernels credited. No arbitrary multicut/min/max/FPE claim. Internally independently audited; priority provisional.
+
 ## [Largest gaps in choice interval splitting: sharp max constant and power-tail scales](Probability/Maillard-Paquette-Choices-Intervals-Extreme-Gap-Scales-20261224/README.md)
 
 Exact a.s. max-k coefficient 1/k in nL/log n, min-k tightness/tail/moment/exponent and derivative-free power-tail extension; original one-sided min upper exponent and empirical convergence credited. No min limiting distribution. Internally independently audited; priority provisional.
