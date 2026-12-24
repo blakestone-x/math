@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\title{Stationary joint determinants and infinite particle-index memory for the left Hammersley drift--jump process}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give an explicit determinantal series for every stationary finite-dimensional density of the left Hammersley drift--jump process, with a Poisson-tail error bound and polynomial truncation complexity for fixed particle count. This makes the stationary-law question posed by Aldous in 2018 explicit beyond the earlier gamma-mixture representation. We also prove that the stationary locations, as a sequence indexed by particle number, are not Markov of any finite order, strengthening the suspicion in the 1993 Aldous--Diaconis notes. A coupling yields exponential time convergence in total variation from any positive deterministic initial configuration.
+\end{abstract}
+\section{Source and results}
+For fixed $k\ge1$, ordered particles $0<X_1(t)<\cdots<X_k(t)$ move at deterministic velocity $dX_i/dt=X_i$ between events of a unit-intensity space--time Poisson process on $(0,\infty)\times\mathbb R$. An event $(y,t)$ moves the closest particle strictly to the right of $y$ to position $y$, if any such particle exists. The finite-prefix processes are consistent. This is Aldous's left drift--jump process \cite{OP}, whose stated question (February 2018) asks for a fairly explicit description of its unique stationary distribution. The unfinished 1993 Aldous--Diaconis notes \cite[Section 4.1, equations (41)--(42)]{AD} already represent the stationary vector by Poisson arrival times indexed by pile-creation indices. Their Section 4.2 gives the two-particle density, and the remark following equation (48) suspects the particle-index sequence is not Markov. We credit those results. Our contributions are the explicit all-$k$ density formula, its computational error bound, infinite-order index-memory obstruction, and quantitative time coupling.
+
+For partitions $\alpha\subseteq\beta$ of length at most $q$, pad them with zeros to length $q$ and define
+\[
+ \mathcal D_q(\beta,\alpha;t)=
+ \det_{1\le i,j\le q}
+ \left[\frac{t^{\beta_i-\alpha_j-i+j}}{(\beta_i-\alpha_j-i+j)!}\right],
+\tag{1}
+\]
+with entries of negative factorial argument set to zero and $0^0=1$. Increasing $q$ beyond both lengths leaves the determinant unchanged: the new lower-left block is zero and lower-right block upper triangular with diagonal one. Denote partition conjugation by $\mu'$ and the number of standard tableaux of shape $\lambda$ by $f^\lambda$.
+
+\begin{theorem}
+For every $k\ge2$ and $0<x_1<\cdots<x_k$, put $g_i=x_{i+1}-x_i$. The stationary joint density is
+\[
+ p_k(x_1,\ldots,x_k)=e^{-x_k}
+ \sum_{\substack{\varnothing=\mu^{(0)}\subseteq\cdots\subseteq\mu^{(k-1)}\\
+                  \mu^{(i)}_1\le i}}
+ \mathcal D_k((k,\mu^{(k-1)})',\varnothing;1)
+ \prod_{i=1}^{k-1}
+ \mathcal D_{k-1}((\mu^{(i)})',(\mu^{(i-1)})';g_i).
+\tag{2}
+\]
+All terms are nonnegative. Restricting the sum to $|\mu^{(k-1)}|\le M$ leaves absolute error at most
+\[
+ e^{-x_1}\mathbb P(\operatorname{Pois}(x_k-x_1)>M).
+\tag{3}
+\]
+For fixed $k$, the truncated sum has at most $(M+1)^{k(k-1)/2}$ terms, each a product of determinants of dimension at most $k$. For $k=1$ the density is $e^{-x_1}$.
+\end{theorem}
+\begin{theorem}
+The stationary infinite particle-location sequence $(X_i)_{i\ge1}$ and its successive gap sequence are not Markov of any finite order in $i$, even allowing nonhomogeneous transitions. In stochastic time, from any fixed positive deterministic initial configuration of the first $k$ particles, total variation distance to stationarity is at most $(k^2t+k)e^{-t}$ for all sufficiently large $t$ (the threshold may depend on that configuration).
+\end{theorem}
+
+\section{Stationary strip representation}
+Run the Poisson events from the infinite past. At time $t$ send event $(s,y)$, $s\le t$, to
+\[
+ u=e^{s-t}\in(0,1],\qquad x=e^{t-s}y>0.
+\]
+The absolute volume Jacobian is one ($ds=du/u$, and $dy=u\,dx$ at fixed $u$). Hence the mapped events form a homogeneous Poisson process on $(0,1]\times(0,\infty)$ with law independent of $t$. On every finite height window there are finitely many events. Define $X_i(t)$ as the least height at which there is an increasing chain of $i$ points in the strip, equivalently the minimum ending height of a length-$i$ increasing subsequence when points are sorted in temporal order $u$. These values are strictly increasing and locally finite a.s.; finiteness follows from the diagonal-rectangle bound proved later.
+
+The patience-insertion rule updates such minima by replacing the smallest minimum strictly above the height of a new point with that height, or appending it when needed. When passing from time $t$ to a later time before any new event, the old heights all grow by the deterministic exponential factor; the ordering in temporal coordinate is unchanged. Upon arrival insert the new point using the same rule. Thus the infinite-past construction implements precisely the stated drift--jump dynamics and is stationary; all arguments can be applied within each finite-height Poisson window.
+
+Order the points by height and denote their arrival heights by $\Gamma_1<\Gamma_2<\cdots$. The temporal marks $U_1,U_2,\ldots$ are independent uniforms on $(0,1)$, independent of the rate-one Poisson height arrivals. A spatial-temporal increasing subsequence of length $i$ among the first $b$ height marks exists exactly when $(U_1,\ldots,U_b)$ has an increasing subsequence of length $i$. Let $B_i$ be the first prefix length whose longest increasing subsequence (LIS) has length at least $i$. Since an insertion increases LIS length by at most one, $B_1=1$ and the $B_i$ strictly increase. Thus
+\[
+ (X_1,\ldots,X_k)\stackrel d=(\Gamma_{B_1},\ldots,\Gamma_{B_k}),
+\tag{4}
+\]
+with indices independent of arrivals. This is precisely the prior representation \cite[Eq. (42)]{AD}; the following evaluates its coefficients instead of leaving the joint index law unspecified.
+
+\section{Determinantal evaluation}
+The classical Aitken--Feit skew-tableau determinant is
+\[
+ f^{\beta/\alpha}=(|\beta|-|\alpha|)!
+ \det_{i,j}\left[\frac1{(\beta_i-\alpha_j-i+j)!}\right].
+\tag{5}
+\]
+For a short derivation, a saturated chain of partition additions corresponds to a coordinate walk from $(\alpha_i-i)_i$ to $(\beta_i-i)_i$ using positive coordinate unit steps and remaining in the strictly decreasing integer chamber. Unrestricted walks from a permuted initial vector are counted by multinomial numbers. In the alternating sum over initial permutations, pair walks having a collision by switching the two colliding coordinate histories up to the first collision (choose a deterministic coordinate pair if needed). This is a sign-reversing involution preserving the terminal condition. A nonidentity permuted start cannot reach the decreasing chamber without collision. Hence the surviving signed multinomial expression is (5), counting precisely the required chains. Since every nonzero determinant term has total exponent $|\beta|-|\alpha|$,
+\[
+ \mathcal D_q(\beta,\alpha;t)
+ =\frac{t^{|\beta|-|\alpha|}}{(|\beta|-|\alpha|)!} f^{\beta/\alpha}.
+\tag{6}
+\]
+
+Fix integers $1=b_1<b_2<\cdots<b_k=m$. The ranks of $U_1,\ldots,U_m$ form a uniform permutation. The classical Robinson--Schensted correspondence sends it bijectively to a pair of standard tableaux (insertion and recording) of common shape $\lambda\vdash m$. The first row length at each insertion time is LIS length of that prefix; thus $B_i$ is the recording label in the $i$th top-row cell.
+
+At time $m$ the top row length is exactly $k$, with recording labels $b_1,\ldots,b_k$. Let $\mu^{(i)}$ be the partition of rows below the top row just before the creation of its $(i+1)$st box, $i=1,\ldots,k-1$, and set $\mu^{(0)}=\varnothing$. At that time $\mu^{(i)}_1\le i$ and $|\mu^{(i)}|=b_{i+1}-1-i$. In the interval after first-row creation $i$ and before creation $i+1$, a saturated lower partition chain grows from $\mu^{(i-1)}$ to $\mu^{(i)}$. Every such chain preserves the width constraint, because the final width is at most $i$; precisely $f^{\mu^{(i)}/\mu^{(i-1)}}$ chains are possible. Conversely each choice of these chains produces a unique valid recording tableau with those top-row labels. The terminal shape is $(k,\mu^{(k-1)})$. Each such recording tableau permits $f^{(k,\mu^{(k-1)})}$ insertion tableaux. Hence
+\[
+ \mathbb P(B_i=b_i\ \forall i)=
+ \sum_{\substack{\varnothing=\mu^{(0)}\subseteq\cdots\subseteq\mu^{(k-1)}\\
+ \mu^{(i)}_1\le i,\ |\mu^{(i)}|=b_{i+1}-1-i}}
+ \frac{f^{(k,\mu^{(k-1)})}}{m!}\prod_{i=1}^{k-1}f^{\mu^{(i)}/\mu^{(i-1)}}.
+\tag{7}
+\]
+This eliminates the unknown probabilities in the prior mixture by explicit finite tableau counts.
+
+Conditionally on the indices, $X_1$ and the spacings $X_{i+1}-X_i$ are independent gamma variables of rate one and shapes $1$ and $b_{i+1}-b_i$. Thus
+\[
+ p_k(x)=e^{-x_k}\sum_{1=b_1<\cdots<b_k}
+ \mathbb P(B_i=b_i\ \forall i)\prod_{i=1}^{k-1}
+ \frac{g_i^{b_{i+1}-b_i-1}}{(b_{i+1}-b_i-1)!}.
+\tag{8}
+\]
+Substitute (7), transpose the skew shapes (preserving tableau counts), and use (6) to cancel the spacing factorial factors. The terminal shape conjugate has length $k$, so its count divided by $m!$ equals $\mathcal D_k((k,\mu^{(k-1)})',\varnothing;1)$. Every allowed nested chain of lower partitions has exactly one index sequence determined by its sizes. This proves (2).
+
+For tail error set $j_i=b_{i+1}-b_i-1\ge0$. Omission of the chains with $|\mu^{(k-1)}|>M$ means $\sum_i j_i>M$. Every probability coefficient in (8) is at most one. The omitted sum is bounded by
+\[
+ e^{-x_k}\sum_{\sum j_i>M}\prod_i g_i^{j_i}/j_i!
+ =e^{-x_k}\sum_{j>M}(x_k-x_1)^j/j!,
+\]
+which is (3), uniformly small on compact ranges of $x_k$. A transposed shape $(\mu^{(i)})'$ has at most $i$ entries each at most $M$, so the product count over $i$ is at most the stated polynomial for fixed $k$.
+
+For $k=2$ the formula reduces to the known expression
+\[
+ p_2(x_1,x_2)=e^{-x_2}\sum_{m\ge0}\frac{(x_2-x_1)^m}{(m+2)(m!)^2}
+\]
+from \cite[Section 4.2]{AD}. For an explicit higher example, at $k=3$ take $\mu^{(1)}=(1^m)$ and $\mu^{(2)}=(2^a,1^b)$ with $0\le m\le a+b$. Write $g=x_2-x_1$, $h=x_3-x_2$, $\phi_j(h)=h^j/j!$ for $j\ge0$ and zero otherwise. Then
+\[
+ \begin{aligned}
+ p_3(x_1,x_2,x_3)
+ &=e^{-x_3}\sum_{\substack{a,b\ge0\\0\le m\le a+b}}
+ \frac{(b+1)(a+b+2)(a+1)}{(a+b+3)!(a+2)!}\frac{g^m}{m!}\\
+ &\qquad\cdot
+ \big[\phi_{a+b-m}(h)\phi_a(h)
+ -\phi_{a+b+1}(h)\phi_{a-m-1}(h)\big].
+ \end{aligned}
+\tag{9}
+\]
+Here the terminal conjugate partition $(a+b+1,a+1,1)$ has ordinary count divided by factorial equal to the displayed Vandermonde ratio; its shifted row lengths are $(a+b+3,a+2,1)$. This is a concrete convergent three-particle formula with certified tail error, not a differential equation for an unknown density.
+
+\section{Infinite order of particle-index memory}
+Write $D_i=B_i-B_{i-1}$ and $G_i=X_i-X_{i-1}$ for $i\ge2$. By (4), $X_1=\Gamma_1$ is independent of the entire family $G_2,G_3,\ldots$, and conditionally on the $D_i$ these gaps are independent $\operatorname{Gamma}(D_i,1)$ variables.
+
+First the discrete gaps have no finite-order Markov property. For $k\ge3$ compare the positive-probability histories
+\[
+ A:\ B_i=i,\ i=1,\ldots,k;\qquad
+ C:\ B_1=1,\ B_i=i+1,\ i=2,\ldots,k.
+\]
+Under $A$ the first $k$ marks are strictly increasing, so the probability the next mark produces a further top-row box is $1/(k+1)$ by the uniform next relative rank. Under $C$, exactly $U_2<U_3<\cdots<U_{k+1}$ and $U_1>U_2$: the initial two marks must be decreasing and the third must exceed the second; when each subsequent mark immediately creates a new longest subsequence length, it must exceed the common endpoint of the current maximum-length subsequences, which is the preceding mark (the maximum length increased at that mark, so every subsequence attaining it must use that mark). Conversely these inequalities give the history by induction. Among the first $k+1$ ranks, $U_1$ is uniformly one of ranks $2,\ldots,k+1$, and the other $k$ marks are increasing. The LIS endpoint $U_{k+1}$ has rank $k+1$ except when $U_1$ has rank $k+1$, when its rank is $k$. Thus its chance of being exceeded by the next mark is respectively $1/(k+2)$ and $2/(k+2)$, so
+\[
+ \mathbb P(D_{k+1}=1\mid A)=1/(k+1),\qquad
+ \mathbb P(D_{k+1}=1\mid C)=(k+1)/(k(k+2)).
+\tag{10}
+\]
+Their positive difference is $1/[k(k+1)(k+2)]$. For any fixed finite $m$ choose $k>m+1$; both histories share their last $m$ gaps, all one, but have different next-gap distributions.
+
+Suppose now that the continuous gaps had Markov order $m\ge0$. For $k>m+1$, let $A_g=(G_2,\ldots,G_{k-m})$, $Y=(G_{k-m+1},\ldots,G_k)$, $Z=G_{k+1}$. Densities of every finite block are gamma-mixture series; after multiplication by the exponential of the sum of the variables these series are dominated absolutely on every bounded complex polydisc by the exponential series, since the discrete probability coefficients are at most one. Thus the densities are continuous up to zero in any variables. Every such density is strictly positive on the positive quadrant because the event of all corresponding shapes equal to one has positive probability. Conditional independence would give
+\[
+ p(A_g,Y,Z)p(Y)=p(A_g,Y)p(Y,Z)
+\tag{11}
+\]
+almost everywhere, hence everywhere on the positive quadrant by continuity. Evaluate at $Y=0$ by continuity (for $m=0$ omit conditioning). A rate-one gamma density of integer shape has value one at zero for shape one and zero otherwise, and $p(Y=0)>0$. Thus (11) forces the earlier and next continuous gap variables to be independent conditionally on the discrete shapes of the block $Y$ all equaling one. But independence of independently gamma-marked positive integer shapes implies independence of those discrete shape vectors, by their joint Laplace transform: $\mathbb E\exp(-\sum t_i G_i)=\mathbb E\prod (1+t_i)^{-D_i}$ is their probability generating function at arguments in $(0,1)$. Factorisation implies equality of every coefficient by power-series uniqueness. This contradicts (10). The continuous gaps therefore have no finite Markov order.
+
+Finally assume the location sequence itself were Markov of order $m\ge1$. Set $k>m+1$, earlier block $A_g=(G_2,\ldots,G_{k-m+1})$ and recent block $Y=(G_{k-m+2},\ldots,G_k)$ of $m-1$ gaps. For any rational $t>0$, the conditional expectation of $e^{-tG_{k+1}}$ given all previous locations depends only on $(A_g,Y)$ because $X_1$ is independent of all gaps. By the asserted Markov property it also equals a measurable function $H(X_1+\sum A_g,Y)$ of the last $m$ locations (baseline and recent gaps). Since $(A_g,Y)$ has a strictly positive density everywhere on its positive quadrant and $X_1$ an independent strictly positive density on $(0,\infty)$, for almost every fixed $Y=y$ and earlier history $a$ in a full-measure set the conditional expectation is the same as $H(s,y)$ for almost every $s>\sum a$. Any two such histories have overlapping half-lines of baseline values, whose full-measure equality sets overlap. The conditional expectation must therefore have the same value for both histories, and be a function only of $Y$ (one may measurably take its conditional expectation given $Y$). Doing this simultaneously for a countable dense set of positive Laplace parameters and using uniqueness of Laplace transforms shows that the next-gap law depends only on the last $m-1$ gaps. This contradicts the infinite-order gap result. Hence the stationary location process is not Markov of any finite order in index.
+
+\section{Quantitative convergence in stochastic time}
+Take the $k$ diagonal rectangles $((i-1)/k,i/k)\times((i-1)x/k,ix/k)$, $1\le i\le k$, in the Poisson strip. If all are occupied there is an increasing chain of length $k$. Each has Poisson mean $x/k^2$, so
+\[
+ \mathbb P_\pi(X_k>x)\le k e^{-x/k^2}.
+\tag{12}
+\]
+Couple the stationary process using events from the infinite past with a process started at time zero at fixed $0<z_1<\cdots<z_k$ using all the same events after time zero. For a final height cutoff $x<e^t z_1$, none of the initial positions remain relevant to the particles below final height $x$: initial coordinates scaled to the final time exceed $x$, and any event whose mapped final height is above $x$ cannot move a particle below $x$. The finitely many events whose final heights are below $x$ therefore execute the same patience insertion rule on that window starting with no relevant initial particles. In the stationary construction the events from before time zero correspond to $u\le e^{-t}$, and their count below $x$ is Poisson with mean $x e^{-t}$. If there are none, both configurations below $x$ agree. If also the stationary $k$th particle lies below $x$, the complete first-$k$ configurations agree. Thus
+\[
+ d_{\rm TV}(\mathcal L(X^z(t)),\pi_k)
+ \le x e^{-t}+k e^{-x/k^2}
+ \quad(x<e^t z_1).
+\]
+Take $x=k^2t$ for sufficiently large $t$, to obtain the stated bound. This also proves uniqueness by integrating the pointwise coupling convergence over any positive initial law and using the bounded total variation estimate.
+
+\section{Prior and scope}
+The source \cite{OP} asks for a fairly explicit stationary distribution and points to \cite{AD}, where the gamma-mixture representation (42) and $k=2$ density (46)--(48) already appear. We fully credit these. We do not claim the Poissonised Plancherel or skew-tableau determinants themselves as new; the added result is the evaluated all-$k$ stationary determinant series with certified truncation and polynomial fixed-$k$ computation, the stronger-than-non-Markov infinite-order result, and quantitative coupling. Indexed searches on December 24, 2026 for left Hammersley drift--jump stationary joint law, Plancherel growth, and solution registries did not identify these formulations; related Schur process multi-time tools may give alternative formulas and novelty remains provisional. No claim is made about the unrelated stationary whole-line Hammersley process.
+
+\begin{thebibliography}{9}
+\bibitem{OP} D. Aldous, A one-dimensional drift-jump particle process, open research problem (February 2018), \url{https://www.stat.berkeley.edu/~aldous/Research/OP/left_Hamm.html}.
+\bibitem{AD} D. Aldous and P. Diaconis, Patience Sorting, Longest Increasing Subsequences and a Continuous Space Analog of the Simple Asymmetric Exclusion Process, unfinished notes, July 8, 1993, Sections 4.1--4.2, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/patience.pdf}.
+\end{thebibliography}
+\end{document}

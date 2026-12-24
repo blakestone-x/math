@@ -1,0 +1,320 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Joint degree fluctuation limits for the root-doubling random recursive tree: a non-Gaussian covariance mixture}
+\author{Blake Stone (AI-assisted research candidate)}
+\date{December 24, 2026}
+\setlength{\emergencystretch}{4em}\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-0.15in}\setlength{\evensidemargin}{-0.15in}
+\begin{document}\maketitle
+\begin{abstract}
+We answer the degree fluctuation question in Remark 3.2 of Bj\"ornberg--Mailler, Stochastic Processes and their Applications 192 (2026), 104790, for every finite set of outdegrees at the original discrete event index. The centered degree proportions at inverse-square-root population scale have a joint Gaussian covariance mixture, not the ordinary Gaussian random recursive tree limit. The mixing covariance is explicit in a stationary alternating renewal environment, sampled at an inverse exponentially weighted occupation level. This inverse sampling is essential: deterministic continuous time is not the original event index. The proof uses the exact independent size schedule, a conditional linear martingale recursion, renewal convergence with summable size-rounding errors, and a uniform old-increment estimate. A recent separate public proof of the weak size-ratio limit by DannyExperiments is credited; the degree law requires the joint environment at the inverse level, not just its scalar marginal.
+\end{abstract}
+
+\section{The source question and statement}
+In the original root-doubling random recursive tree \cite{BM}, start with one root. At each step select a uniform vertex. If it is not the root, add a child to it; if it is the root, make two copies of the entire tree and attach both to a new root. Write $M_n=|\tau_n|-1=B_n$ for the nonroot population after $n$ steps. Write $U_i(n)$ for the number of all vertices with exactly $i$ children. The source Theorem 1.3 proves $U_i(n)/(M_n+1)\to 2^{-i-1}$ almost surely; its Remark 3.2 explicitly leaves a central limit theorem for the degree proportions open.
+
+For a fixed positive integer $m$, set $v=(v_i)_{0\le i<m}$ with $v_i=2^{-i-1}$, let $e_i$ be the standard basis of $\mathbb R^m$ for $0\le i<m$, and set $e_i=0$ for $i\ge m$. Write $S$ for the nilpotent shift $Se_i=e_{i+1}$ and $A=S-\mathrm{Id}$. Define the deterministic positive-definite matrix
+\[
+ \Gamma=\operatorname{Cov}(e_0-e_K+e_{K+1}),
+ \qquad P(K=i)=2^{-i-1}\ (i\ge0).
+\tag{1}
+\]
+Only $m+1$ distinct values of the displayed vector occur, including the value $e_0$ for $K\ge m$; their affine span is all of $\mathbb R^m$.
+
+Let $I:\mathbb R\to\{0,1\}$ be the indicator of the on state in a stationary two-sided alternating renewal process with independent rate-one exponential on lengths and deterministic off lengths $c=\log2$. Use the usual stationary version (the cycle containing the origin has its length-biased law, and the origin is uniform in that cycle). Define
+\[
+ F(x)=\int_{-\infty}^x \mathrm e^u I(u)\,du.
+\]
+Almost surely there is a unique $X$ with $F(X)=1$; this is proved below. Put
+\[
+ B_X(r)=\int_{X-r}^X I(u)\,du\quad(r\ge0)
+\]
+and define the random matrix
+\begin{equation}
+ \Sigma(I,X)=
+ \int_0^\infty
+ \mathrm e^{r-2 B_X(r)}
+ \mathrm e^{A B_X(r)}\Gamma\,
+ \mathrm e^{A^\mathsf{T} B_X(r)}
+ I(X-r)\,dr .
+\tag{2}
+\end{equation}
+This integral is finite and positive definite almost surely, as proved below.
+
+\begin{theorem}\label{main}
+For every fixed $m\ge1$, at the original discrete event index $n$,
+\begin{equation}
+ \left(\frac{M_n}{n},\
+ \sqrt{M_n+1}\left(\frac{(U_i(n))_{i<m}}{M_n+1}-v\right)\right)
+ \ \Longrightarrow\
+ \left(\mathrm e^X,\ \Sigma(I,X)^{1/2}G\right),
+\tag{3}
+\end{equation}
+where $G$ is a standard $m$-dimensional Gaussian independent of $I$. In particular the leaf coordinate is a nonconstant centered Gaussian variance mixture and is not Gaussian. Equivalently one may normalize the centered counts by $\sqrt n$; their joint limit is then $\mathrm e^{X/2}\Sigma(I,X)^{1/2}G$. The source's additional coordinate for the proportion of degrees at least $m$ follows by subtracting the first $m$ coordinates from one.
+\end{theorem}
+
+\section{The exact size schedule in logarithmic size coordinates}
+After the first step the root has exactly two children, and this remains true throughout. For $n\ge1$ the size chain has the exact transitions
+\[
+ M\longmapsto M+1\text{ with probability }M/(M+1),
+ \qquad
+ M\longmapsto 2M+2\text{ with probability }1/(M+1).
+\tag{4}
+\]
+It can be sampled using root-selection coins, separately from the independent uniform choices of nonroot parents at the ordinary birth steps. Consequently, conditional on the entire size schedule, the nonroot parent at every ordinary step remains uniform over the then-existing nonroot vertices. This conditioning introduces no dependence of future size choices on the degree randomness.
+
+Suppose that the state immediately after a doubling is $L$. The pre-size $R\ge L$ at the next doubling has the exact tail
+\[
+ P(R\ge a\mid L)=\prod_{j=L}^{a-1}\frac j{j+1}=\frac La
+ \quad(a=L,L+1,\ldots).
+\]
+Thus we may construct successive pre-sizes as $R=\lfloor L\mathrm e^E\rfloor$ with independent rate-one exponential $E$, and the next post-size is $2R+2$. The initial post-size is $L_1=2$. Use $L_k,R_k,E_k$ for the successive values. We have $L_k\ge2^k$. The logarithmic size axis from $\log2$ is partitioned into adjacent on intervals $[\log L_k,\log R_k)$ and off intervals $[\log R_k,\log L_{k+1})$. On intervals are ordinary growth through every successive integer, off intervals are sizes jumped over by doubling. Denote their indicator by $I_0$, setting it zero on $(-\infty,\log2)$. Endpoints are irrelevant to integrals.
+
+The ideal alternating renewal has the same independent $E_k$ as on lengths and constant $c=\log2$ off lengths, starting at $\log2$. The actual on length is $E_k+O(1/L_k)$ and actual off length is $c+O(1/L_k)$: indeed $\lfloor L\mathrm e^E\rfloor/(L\mathrm e^E)\in[1-1/L,1]$, and $\log(2R+2)-\log R=c+\log(1+1/R)$. Every off length is at least $c>0$. The total absolute error in all interval lengths is bounded by an absolute deterministic constant, and the tail from cycle $k$ by $C2^{-k}$. In particular actual boundaries and ideal boundaries with corresponding indices have displacements uniformly bounded by this constant.
+
+\begin{lemma}\label{renewal}
+As $n\to\infty$, the shifted log-size environments $I_n(u)=I_0(\log n+u)$ converge in distribution locally in $L^1(\mathbb R)$ to the stationary two-sided process $I$. Jointly with this convergence,
+\[
+ x_n=\log(M_n/n)\Longrightarrow X,\qquad F(X)=1.
+\tag{5}
+\]
+\end{lemma}
+\begin{proof}
+Fix a cycle index $K$ and condition on its actual start, determined by the preceding exponential variables. From that start construct an ideal renewal using the future independent $E_k$ and off lengths exactly $c$. All corresponding future interval boundaries differ from the actual ones by at most $C2^{-K}$. On a window of fixed bounded length there are a bounded number of boundaries, because each complete cycle includes an off interval of length at least $c$; the same bound holds after slightly enlarging the window. Thus after the start of cycle $K$ the $L^1$ difference on any such window is bounded by a window-dependent multiple of $2^{-K}$.
+
+For the ideal alternating process, the cycle lengths $E+c$ are nonarithmetic with finite mean $1+c$. The renewal theorem gives convergence of its law in any fixed finite window after a deterministic shift tending to infinity to the stationary alternating process. One description is to apply the key renewal theorem to the age and length of the cycle containing the left endpoint of the window; their limiting joint law is size-biased cycle length and uniform age. The succeeding cycles have independent original exponential marks, independent of this age and length. A bounded window involves only finitely many cycles with deterministic bound from $c$, giving convergence of the indicator in $L^1$ on the window. This is the standard regenerative renewal convergence, see \cite{Asmussen}. Conditional on the finite random start of cycle $K$, the same convergence holds because the future variables are independent. Then $K\to\infty$ and the deterministic error bound just proved establish the first assertion, in the topology of $L^1$ on every compact interval.
+
+Put $F_n(x)=\int_{-\infty}^x \mathrm e^u I_n(u)\,du$. Local $L^1$ convergence implies joint local uniform convergence in distribution of $F_n$ to $F$, since the entire omitted tail to the left of $-A$ has mass at most $\mathrm e^{-A}$ for both functions.
+
+Let $D_n$ count doublings through step $n$. Exactly $n-D_n$ ordinary birth steps have occurred, and each ordinary size interval $[\log M,\log(M+1))$ contributes
+$\int_{\log M}^{\log(M+1)}\mathrm e^u du=1$.
+Hence
+\begin{equation}
+ F_n(x_n)=(n-D_n)/n.
+\tag{6}
+\end{equation}
+Since $M_n\ge n$ and the doubling probability at step $j+1$ is at most $1/(j+1)$, $ED_n=O(\log n)$ and $D_n/n\to0$ in probability. In particular $x_n\ge0$. The sequence $x_n$ is tight: if $x_n>A$ then $F_n(A)\le1$, whereas $F_n(A)\Rightarrow F(A)$ and $F(A)\to\infty$ almost surely as $A\to\infty$. The latter follows, for example, from arbitrarily far positive on intervals of length at least one, which occur infinitely often by independence of the future cycles.
+
+The continuous nondecreasing function $F$ tends to zero at $-\infty$ and infinity at $+\infty$. Its only nontrivial flat intervals are off intervals (or their endpoints). Almost surely 1 is not an off-plateau value. To see this, write $I_h(u)=I(u+h)$; stationarity gives the same law, and $F_h(x)=\mathrm e^{-h} F(x+h)$. For any realization, the set of plateau values is countable, so the set of $h$ for which $\mathrm e^{-h}$ times a plateau value equals 1 is Lebesgue-null. Integrate in $h$ over a nonzero bounded interval and use stationarity and Fubini to conclude that the probability of a plateau at 1 is zero. Thus $F(X)=1$ has an almost surely unique solution, strictly interior to some on interval. In particular $X$ is finite.
+
+Local uniform convergence, tightness and (6) now imply joint convergence of $(I_n,F_n,x_n)$ to $(I,F,X)$: any subsequence has a further distributionally convergent subsequence in the product of the local $L^1$, local uniform and real topologies, and every such limit must satisfy $F(x)=1$ by continuity of evaluation on bounded windows. Uniqueness fixes its last coordinate. This proves (5).
+\end{proof}
+
+The weak scalar ratio result implied by (5) agrees with the separate public result of DannyExperiments \cite{Danny}. Indeed for fixed positive $y$, $P(\mathrm e^X\le y)=P(F(\log y)\ge1)$; by stationarity $F(\log y)$ has law $y\int_0^\infty \mathrm e^{-u}I(-u)\,du$. Our proof retains the full centered environment jointly with its inverse, which is needed below.
+
+\section{A uniform backward-occupation bound}
+We need to suppress martingale contributions from the remote past of a log-size window, not merely prove finite-window convergence. Choose any $p$ satisfying
+\[
+ 1/2<p<1/(1+c).
+\]
+Such a choice is possible since $c<1$. For $r\ge0$ such that $x_n-r+\log n\ge\log2$, put
+\[
+ B_n(r)=\int_{x_n-r}^{x_n} I_n(u)\,du .
+\]
+
+\begin{lemma}\label{uniform}
+For each fixed $A_0<\infty$ there are constants $C_0,C_1,c_1>0$ such that for every $R\ge1$ the probability of an event on which $0\le x_n\le A_0$ and
+\[
+ B_n(r)\ge pr-C_0 \qquad
+ (R\le r\le\log(M_n/2))
+\tag{7}
+\]
+fails, while $0\le x_n\le A_0$, is at most $C_1\mathrm e^{-c_1R}$, uniformly in $n$. Constants may depend on $A_0,p$.
+\end{lemma}
+\begin{proof}
+Choose $\alpha$ with $1/(1+c)<\alpha<(1-p)/c$. Compare actual intervals with the ideal renewal starting at $\log2$; every boundary displacement is at most a deterministic constant $C$. For an actual window of backward duration $r$ ending at $\log M_n=\log n+x_n$, $0\le x_n\le A_0$, any off interval intersecting it has its corresponding ideal off interval intersecting
+\[
+ [\log n-\lceil r\rceil-C,\ \log n+A_0+C].
+\]
+Its total length contribution is bounded by $c$ times the number of these ideal off intervals plus a deterministic constant for the sum of all off-length errors. It suffices to bound renewal counts in the displayed deterministic window for every integer $\lceil r\rceil\ge R$.
+
+For an interval of length $w+A_0+2C$ with arbitrary deterministic left endpoint, the probability of at least $\lceil\alpha w\rceil+3$ ideal off intervals intersecting it is bounded by
+\[
+ P\left(\sum_{i=1}^{\lceil\alpha w\rceil}(E_i+c)\le w+A_0+2C\right).
+\]
+Indeed at most one off interval can have begun before the interval, and after the first off start inside, successive gaps between off starts are independent $E+c$ variables by the renewal property; the first start inside is a stopping renewal index. The bound also holds if the interval begins before the initial renewal time. Chernoff's inequality bounds the last probability by
+\[
+ \exp(\theta(w+A_0+2C))
+ \left(\frac{\mathrm e^{-\theta c}}{1+\theta}\right)^{\lceil\alpha w\rceil}.
+\]
+For sufficiently small fixed $\theta>0$ the exponential rate in $w$ is negative, since $\alpha(1+c)>1$. Sum this geometric bound for all integers $w\ge R$. Outside an event of probability at most $C_1\mathrm e^{-c_1R}$, every relevant number of off intervals is at most $\alpha\lceil r\rceil+4$. Their actual occupied length is at most $\alpha c\, r+O_{A_0,p}(1)\le (1-p)r+O_{A_0,p}(1)$, proving (7).
+\end{proof}
+
+The usual stationary renewal strong law gives $B_X(r)/r\to1/(1+c)$ almost surely as $r\to\infty$, including its backward direction (a finite random shift $X$ does not change the limit). Since $A=S-\mathrm{Id}$ and $S^m=0$,
+$\|\mathrm e^{A b}\|\le C_m(1+b^{m-1})\mathrm e^{-b}$ for $b\ge0$.
+It follows that the integral (2) converges: its norm integrand is bounded by
+$C_m(1+r^{2m-2})\exp(r-4B_X(r))$, exponentially decaying for almost every environment at large $r$. It is positive definite since $I=1$ in an interval containing $X$ and $\Gamma$ is positive definite.
+
+\section{Linear conditional degree recursion}
+Write $\widetilde U(n)=(\widetilde U_i(n))_{i<m}$ for the nonroot degree counts. For $n\ge1$ the root has degree two, so the full vector differs from this one by the fixed vector $e_2$. Let
+\[
+ Z_n=\widetilde U(n)-M_n v .
+\]
+At an ordinary birth from size $M_n$, if the selected ordinary parent has degree $K_n$, the increment of $\widetilde U$ is $Y_n=e_0-e_{K_n}+e_{K_n+1}$. Conditional on the current degree counts and entire size schedule,
+\[
+ E[Y_n]=e_0+(S-\mathrm{Id})\widetilde U(n)/M_n .
+\]
+Here and below such expected quantities condition also on all parent choices so far. Since $e_0+Av=v$, it follows that
+\[
+ Z_{n+1}=(\mathrm{Id}+A/M_n)Z_n+\xi_{n+1}
+ \quad\text{at an ordinary birth},
+\tag{8}
+\]
+where $\xi_{n+1}=Y_n-E[Y_n]$ is a bounded martingale difference under the enlarged filtration knowing the size schedule. On a doubling, the two old root copies have degree two and all old ordinary vertices are doubled, so
+\[
+ Z_{n+1}=2Z_n+q,\qquad q=2(e_2-v).
+\tag{9}
+\]
+The martingale innovation is zero there. The conditional covariance of $\xi$ at ordinary steps is the continuous function $\Gamma(\widetilde U(n)/M_n)$ of the first $m$ degree frequencies, with the remaining probability assigned to $K_n\ge m$. Source Theorem 1.3, and the bounded difference of root counts, imply
+\[
+ \Gamma(\widetilde U(n)/M_n)\to\Gamma
+ \quad\text{almost surely}.
+\tag{10}
+\]
+
+For $1\le j\le n$ write $P_{n,j}$ for the product of deterministic-given-size-schedule transition matrices in (8)--(9) from step $j+1$ through $n$ (empty product at $j=n$). Thus an innovation at step $j$ is multiplied by $P_{n,j}$. All factors commute. Let
+\[
+ r_{n,j}=\log(M_n/M_j),\qquad b_{n,j}=\int_{\log M_j}^{\log M_n} I_0(u)\,du=B_n(r_{n,j}).
+\]
+The off lengths in this window are a union of complete off intervals, each at least $c$, so if $d_{n,j}$ is its number of doublings,
+\[
+ d_{n,j}c\le r_{n,j}-b_{n,j}.
+\tag{11}
+\]
+At ordinary size $M\ge2$, factorize
+$\mathrm{Id}+A/M=(1-1/M)(\mathrm{Id}+S/(M-1))$.
+The ordinary sizes are distinct integers, and
+\[
+ b_{n,j}=\sum_{\rm ordinary}\log(1+1/M),\quad
+ \sum_{\rm ordinary}1/M\ge b_{n,j},\quad
+ \sum_{\rm ordinary}1/(M-1)\le b_{n,j}+C
+\]
+with an absolute constant $C$, since the termwise differences in the last inequality are $O(M^{-2})$ and the sizes distinct. Products of the positive powers of nilpotent $S$ have coefficients bounded by the corresponding elementary symmetric sums, in turn at most the powers of their total divided by factorials. The scalar factors multiply to at most $\exp(-b_{n,j})$. Combining with (11) gives a uniform bound
+\begin{equation}
+ \|P_{n,j}\|\le C_m(1+r_{n,j}^{m-1})
+       \exp(r_{n,j}-2b_{n,j}) .
+\tag{12}
+\end{equation}
+For each fixed $R$, uniformly in the indices with $r_{n,j}\le R$ we also have the sharper matrix approximation
+\begin{equation}
+ P_{n,j}
+ =\exp(r_{n,j}-b_{n,j})\mathrm e^{A b_{n,j}}+o(1)
+ \quad(n\to\infty).
+\tag{13}
+\end{equation}
+In fact all sizes in such a window are at least $M_ne^{-R}\ge ne^{-R}$, and the total difference between the ordinary $\sum1/M$ and the log-length $b_{n,j}$, as well as the error in $\sum\log(\mathrm{Id}+A/M)$ compared to $A\sum1/M$, is $O_R(n^{-1})$ by the series expansion and summability of the distinct-size squared reciprocals. The number of off intervals in a fixed window is at most $1+R/c$, and the total off-length error from replacing each $\log(2+2/M)$ by $c$ is $O_R(n^{-1})$. Therefore (13) follows uniformly, since the bounded matrix exponentials commute and have bounded arguments. These estimates are deterministic in the size schedule.
+
+Iteration of (8)--(9) now gives
+\[
+ \frac{Z_n}{\sqrt{M_n}}=
+ \frac{P_{n,1}Z_1+\sum_{j\le n:\,\text{doubling}}P_{n,j}q}{\sqrt{M_n}}
+ +\sum_{j\le n:\,\text{ordinary}} M_n^{-1/2}P_{n,j}\xi_j ,
+\tag{14}
+\]
+where the sums involve steps after step 1, already absorbed in $Z_1$.
+
+\section{Old-increment control and local conditional covariance}
+We claim the first term of (14) tends to zero in probability, and the martingale sum can be cut to any sufficiently long final log-size window, with remote contributions negligible in probability as the window grows. To verify this, fix $A_0$ and restrict to $x_n\le A_0$ and the good schedule event (7). Since $p>1/2$, for $r\ge R$ equations (7),(12) give
+\[
+ \|P_{n,j}\|\le C_{A_0,m}(1+r^{m-1})
+        \exp(-(2p-1)r),\qquad r=r_{n,j}\ge R.
+\tag{15}
+\]
+Inside the last $R$ units of log size, (12) bounds the matrices by a fixed $R$-dependent constant, without using the good event. Doubling endpoints have log-size gaps at least $c$, so the sum of the old doubling matrix norms in (15) is bounded by a constant (summable exponential times polynomial), and the recent doubling matrix norms are bounded by an $R$-dependent constant. The initial term has bounded coefficient on the same event: use (15) if old and the recent bound otherwise. Division by $\sqrt{M_n}\ge\sqrt n$ shows that the first term of (14) vanishes on these good events. By tightness of $x_n$ and Lemma \ref{uniform}, their probabilities can be made arbitrarily close to one; the first assertion follows.
+
+For the old ordinary martingale terms conditional orthogonality holds with the entire schedule fixed, so their conditional second moment is at most
+\[
+ \frac{C_m}{M_n}\sum_{\rm ordinary:\,r_{n,j}>R}\|P_{n,j}\|^2.
+\]
+There are at most $M_n$ ordinary steps. On the good event this bound tends to zero uniformly in $n$ as $R\to\infty$ by (15). This gives the claimed old-increment control by conditional Chebyshev, tightness of $x_n$ and the exponential bound from Lemma \ref{uniform}.
+
+For fixed window width $R$, define the schedule-measurable covariance approximation
+\[
+ \Sigma_n^R=\frac1{M_n}
+ \sum_{\rm ordinary:\,r_{n,j}\le R}P_{n,j}\Gamma P_{n,j}^{\mathsf T}.
+\tag{16}
+\]
+Each ordinary step $j$ from $M_{j-1}$ to $M_j=M_{j-1}+1$ corresponds in shifted log size to the interval
+$[\log(M_{j-1}/n),\log(M_j/n)]$, of exponentially weighted length exactly $1/n$. The normalizing factor in (16) is $\mathrm e^{-x_n}/n$. Replace each matrix factor in (16) by (13). The approximation is uniform; the number of terms divided by $M_n$ is at most one. Within each on interval corresponding to a recent step, the log-size coordinate changes by at most $O_R(n^{-1})$ and the occupation integral is 1-Lipschitz in its endpoints. Thus the resulting Riemann sum differs by $o(1)$ from
+\[
+ \int_0^R \mathrm e^{r-2B_n(r)}
+ \mathrm e^{A B_n(r)}\Gamma\mathrm e^{A^{\mathsf T} B_n(r)}
+ I_n(x_n-r)\,dr .
+\tag{17}
+\]
+For clarity, before changing variables $u=x_n-r$, the density factor is
+$\mathrm e^{u-x_n}\exp(2(x_n-u-B_n(x_n-u)))$, which equals
+$\exp(r-2B_n(r))$. The one ordinary interval straddling the cutoff, if any, contributes $o(1)$; a cutoff in an off interval does not create an omitted ordinary contribution. This proves the Riemann approximation exactly for the normalization used.
+
+By Lemma \ref{renewal}, the shifted indicators converge in law locally in $L^1$ jointly with $x_n$, and $B_n(r)=\int_{x_n-r}^{x_n}I_n$ consequently converges uniformly on $[0,R]$ in the corresponding distributional joint sense. One can check continuity under deterministic convergent inputs by bounding the integral difference by the local $L^1$ norm and the change of endpoints. Translation is continuous in local $L^1$, so $I_n(x_n-\cdot)\to I(X-\cdot)$ on $[0,R]$ under that same continuous mapping. The bounded finite-window integrals in (17) therefore give jointly
+\[
+ (x_n,\Sigma_n^R)\Longrightarrow (X,\Sigma^R(I,X)),
+\tag{18}
+\]
+where $\Sigma^R$ is (2) integrated only over $[0,R]$.
+
+\section{Conditional characteristic functions}
+Let $W_n^R$ be the martingale sum in (14) restricted to $r_{n,j}\le R$. We verify the covariance mixture limit for this truncated sum directly, avoiding an unjustified claim of an ordinary martingale CLT with deterministic variance. Fix a test vector $\theta\in\mathbb R^m$. With the entire size schedule in the initial $\sigma$-field, the coefficient matrices at every step are predictable and deterministic given that schedule. A recent-step scalar increment
+$T_{n,j}=\theta^{\mathsf T}M_n^{-1/2}P_{n,j}\xi_j$ has conditional mean zero and magnitude at most $C_{R,\theta}/\sqrt n$ by (12), while all excluded increments are set to zero. The sum of squared coefficient norms is uniformly bounded by $C_R$. Its conditional variance at each recent ordinary step is
+\[
+ a_{n,j}=\frac1{M_n}\theta^{\mathsf T}P_{n,j}
+  \Gamma(\widetilde U(j-1)/M_{j-1})P_{n,j}^{\mathsf T}\theta.
+\]
+Replace it by the size-schedule-measurable number
+$c_{n,j}=M_n^{-1}\theta^{\mathsf T}P_{n,j}\Gamma P_{n,j}^{\mathsf T}\theta$.
+The sum $\sum_j |a_{n,j}-c_{n,j}|$ tends to zero almost surely by (10): recent sizes are at least $ne^{-R}$ after their ordinary step, so their preceding step indices tend to infinity on every sample path. The coefficient square sum is bounded, and the covariance matrices are bounded, so convergence also holds in $L^1$.
+
+Taylor expansion gives
+\[
+ \left|E[\mathrm e^{\mathrm i T_{n,j}}\mid\mathcal F_{j-1}^{+}]
+       -\exp(-c_{n,j}/2)\right|
+ \le \tfrac12|a_{n,j}-c_{n,j}|
+       +C E[|T_{n,j}|^3\mid\mathcal F_{j-1}^{+}]
+       +C c_{n,j}^2 ,
+\]
+where $\mathcal F_{j-1}^{+}$ includes the whole size schedule. Summed expectations of the last two terms tend to zero, since the maximum increment and maximum $c_{n,j}$ vanish while sums of conditional second moments and $c_{n,j}$ are bounded. For any complex size-schedule-measurable multiplier $g_n$ with $|g_n|\le1$, iteratively telescope conditional characteristic functions, replacing the last remaining random factor by $\exp(-c_{n,j}/2)$ at each step, these replacement factors being known at time zero. All other factors have magnitude at most one. The preceding summed error bound gives
+\[
+ E[g_n\exp(\mathrm i\theta^{\mathsf T} W_n^R)]
+ -E[g_n\exp(-\tfrac12\theta^{\mathsf T}\Sigma_n^R\theta)]
+ \longrightarrow0.
+\tag{19}
+\]
+Take $g_n=\exp(\mathrm i h x_n)$ for arbitrary real $h$ and use (18). This identifies the joint limit of $(x_n,W_n^R)$ as $(X,(\Sigma^R)^{1/2}G)$ with an independent standard Gaussian $G$, by the characteristic-function criterion.
+
+As $R\to\infty$, the earlier integrability proof gives $\Sigma^R\to\Sigma$ almost surely. The old-increment and bias bounds following (14) show that
+$Z_n/\sqrt{M_n}-W_n^R$ is negligible in probability in the successive limits $n\to\infty$, $R\to\infty$. The converging-together argument applied to joint characteristic functions thus yields
+\[
+ (x_n,Z_n/\sqrt{M_n})\Longrightarrow (X,\Sigma^{1/2}G).
+\]
+The root count and the change from $M_n$ to $M_n+1$ have bounded effects on the unnormalized centered vector, hence negligible after division by $\sqrt{M_n}$; the scale ratio tends to one. Applying the continuous map $x\mapsto\mathrm e^x$ proves (3).
+
+\section{The leaf limit is genuinely non-Gaussian}
+The first row of $\mathrm e^{A b}$ is $\mathrm e^{-b}e_0^\mathsf T$ and $\Gamma_{00}=1/4$, since a leaf parent gives increment zero in the leaf count and a non-leaf parent gives increment one, each with limiting probability $1/2$. Thus for a general real observation position $x$ in the stationary environment, the first-coordinate conditional variance functional is
+\[
+ V_I(x)=\frac14\int_0^\infty
+       \exp(r-4B_x(r)) I(x-r)\,dr,\qquad
+ B_x(r)=\int_{x-r}^x I(u)\,du.
+\]
+It is finite almost surely for every $x$ by backward occupation law and finite shifts. Also $V_I(x)>1/12$: $r\ge B_x(r)$, and integrating
+$\exp(-3B_x(r))I(x-r)$ by the substitution $b=B_x(r)$ gives $1/3$ because $B_x(r)\to\infty$. The inequality is strict since an off interval of positive length occurs in the past, and thereafter there is a positive amount of on time at which $r>B_x(r)$.
+
+Within an on interval, extending $x$ by $h>0$ while remaining in the interval gives the exact evolution
+\[
+ V_I(x+h)=\frac1{12}+ \mathrm e^{-3h}\left(V_I(x)-\frac1{12}\right),
+\tag{20}
+\]
+by splitting the integral into past and new portions. Thus it is continuous and strictly decreasing on every such interval. For an off interval the evolution is multiplication by $\mathrm e^h$, so a full off interval doubles this variance.
+
+Suppose for contradiction that $V_I(X)$ were constant almost surely. For $y>0$ let $X_y$ be the inverse level $F(X_y)=y$ whenever unique, which is almost sure for every fixed $y$ by the same stationarity/plateau argument as before. Stationarity under the shift $h=\log y$, and the identity $F_h(x)=\mathrm e^{-h}F(x+h)$, imply that $V_I(X_y)$ has the same law as $V_I(X)$, since $X_y-h$ is the inverse level 1 in the shifted environment and the variance functional is translation covariant. It would therefore equal the same constant almost surely simultaneously for all positive rational $y$. On any on interval the continuous function $F$ is strictly increasing since $F'(x)=\mathrm e^x>0$ there, so the inverse locations of rational levels are dense in that interval. Continuity and (20) contradict constancy. Hence $V_I(X)$ is nonconstant. The centered leaf limit has characteristic function $E[\mathrm e^{-t^2 V_I(X)/2}]$; uniqueness of Laplace transforms on $[0,\infty)$ shows that this is not the characteristic function of a centered ordinary Gaussian, because that would force $V_I(X)$ deterministic. The result is instead the stated nontrivial covariance mixture.
+
+\section{Prior and scope}
+The original question is Remark 3.2 of \cite{BM} (arXiv v3 section 3), where random step sizes prevent a direct stochastic approximation CLT. The ordinary RRT Gaussian degree limit of Mahmoud--Smythe is prior, explicitly cited in \cite{BM}. Our law is for the original \emph{root-only} doubling tree and original integer event index, with random population normalization and an equivalent statement for deterministic $\sqrt n$ fluctuation normalization. The renewal inversion for the marginal size ratio $B_n/n$ is a separate recent public contribution \cite{Danny}, whose conclusion agrees with our Lemma \ref{renewal}; we claim no priority for that marginal result. We use the full environment jointly at its inverse level and a matrix covariance recursion to derive the joint degree fluctuations. Standard renewal and martingale arguments are credited and the main conditional characteristic calculation is supplied explicitly. The full covariance moments are not asserted uniformly of all orders, and no quantitative convergence rate, infinite-dimensional CLT, second-order height correction or theorem for the all-node subtree-doubling model is claimed.
+
+Indexed searches on December 24, 2026 for the exact model, degree-distribution CLT, Remark 3.2 and WRS-indexed variants located the original question and related stochastic-approximation discussions, but not a matching degree limit. The public DannyExperiments result concerns the weak size limit alone. Priority for the degree fluctuation theorem remains provisional pending comprehensive literature and independent external review.
+\begin{thebibliography}{9}
+\bibitem{BM} J. E. Bj\"ornberg and C. Mailler, A random recursive tree model with doubling events, Stochastic Process. Appl. 192 (2026), 104790, \url{https://arxiv.org/html/2501.18466v3}, \url{https://doi.org/10.1016/j.spa.2025.104790}.
+\bibitem{Danny} DannyExperiments, The weak limit of the size of a root-doubling recursive tree, public research repository, \url{https://github.com/DannyExperiments/root-doubling-weak-limit}.
+\bibitem{Asmussen} S. Asmussen, Applied Probability and Queues, 2nd edition, Springer, 2003, regenerative processes and renewal theorems.
+\end{thebibliography}
+\end{document}

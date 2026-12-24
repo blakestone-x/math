@@ -390,6 +390,46 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Universal spectral profile law for Haar-conjugated reciprocal spanning trees](Probability/Vecer-Haar-Reciprocal-MST-Universal-Spectral-Profile-and-Lyapunov-Laws-20261224/README.md)
+
+**Status:** Candidate theorem, two internal mathematical reviews passed; external review and research priority unconfirmed.
+
+All deterministic nonconstant spectra: normalized reciprocal MST weight follows a spectral-mass profile constant, subsequential E[(dust+Σa_i Exp_i)^-1/2] between 1 and √π, with diffuse Lyapunov spectra iff unit constant and all finite moments plus a.s. under Lyapunov. Rank-one sharp limits. Vecer's prior original Chambrion–Mendico conjectures explicitly credited; no first claim or physical control guarantee.
+
+[Manuscript PDF](Probability/Vecer-Haar-Reciprocal-MST-Universal-Spectral-Profile-and-Lyapunov-Laws-20261224/paper.pdf) · [Audit 1](Probability/Vecer-Haar-Reciprocal-MST-Universal-Spectral-Profile-and-Lyapunov-Laws-20261224/AUDIT-1.md) · [Audit 2](Probability/Vecer-Haar-Reciprocal-MST-Universal-Spectral-Profile-and-Lyapunov-Laws-20261224/AUDIT-2.md)
+
+## [Explicit left-Hammersley stationary law and infinite particle-index memory](Probability/Aldous-Left-Hammersley-Explicit-Stationary-Determinants-Infinite-Memory-20261224/README.md)
+
+**Status:** Candidate theorem, two internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Aldous 2018 drift-jump stationary-law question: bounded-width determinant series for every finite block and certified Poisson truncation; discrete and continuous gaps and locations are not Markov of any finite order. Aldous–Diaconis 1993 gamma mixture, k=2 and qualitative coupling prior credited; explicit quantitative TV. v2 prose clarification only.
+
+[Manuscript PDF](Probability/Aldous-Left-Hammersley-Explicit-Stationary-Determinants-Infinite-Memory-20261224/paper.pdf) · [Audit 1](Probability/Aldous-Left-Hammersley-Explicit-Stationary-Determinants-Infinite-Memory-20261224/AUDIT-1.md) · [Audit 2](Probability/Aldous-Left-Hammersley-Explicit-Stationary-Determinants-Infinite-Memory-20261224/AUDIT-2.md)
+
+## [Second-order moment and variance gap in degree-biased random tree cutting](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Second-Order-Moments-Variance-Gap-20261224/README.md)
+
+**Status:** Candidate theorem, two internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full all fixed-r relative second-order factorial and raw moment expansions. Actual and renewal variance asymptotic 8n²/log⁵n, barrier 4n²/log⁵n despite common stable weak limit; mean difference 4n/log³n. First-order source credited, exact generating function and convolution proof. Not author-issued correction.
+
+[Manuscript PDF](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Second-Order-Moments-Variance-Gap-20261224/paper.pdf) · [Audit 1](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Second-Order-Moments-Variance-Gap-20261224/AUDIT-1.md) · [Audit 2](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Second-Order-Moments-Variance-Gap-20261224/AUDIT-2.md)
+
+## [Sharp early-deletion rare tails from one macroscopic cut](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Rare-Early-Deletion-20261224/README.md)
+
+**Status:** Candidate theorem, two internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Fixed t∈(0,1), at m=2n/log²n, log n times probability of early actual deletion or renewal ≤tm tends to 2t/(1−t); barrier limit adds 2log(1−t). One large proposal, explicit rare-error control. No uniform near t=1 or integration claim. Companion to stable and moment papers.
+
+[Manuscript PDF](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Rare-Early-Deletion-20261224/paper.pdf) · [Audit 1](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Rare-Early-Deletion-20261224/AUDIT-1.md) · [Audit 2](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Rare-Early-Deletion-20261224/AUDIT-2.md)
+
+## [Joint degree fluctuation law for root-doubling recursive trees at event index](Probability/Bjornberg-Mailler-Root-Doubling-Discrete-Event-Degree-Covariance-Mixture-20261224/README.md)
+
+**Status:** Candidate theorem, two internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate answer to Björnberg–Mailler Remark 3.2 at actual discrete event index: joint finite degree proportions and size asymptotics with Gaussian covariance mixture from stationary log-size renewal environment; leaf is genuinely non-Gaussian. Ordinary RRT CLT and scalar size prior credited.
+
+[Manuscript PDF](Probability/Bjornberg-Mailler-Root-Doubling-Discrete-Event-Degree-Covariance-Mixture-20261224/paper.pdf) · [Audit 1](Probability/Bjornberg-Mailler-Root-Doubling-Discrete-Event-Degree-Covariance-Mixture-20261224/AUDIT-1.md) · [Audit 2](Probability/Bjornberg-Mailler-Root-Doubling-Discrete-Event-Degree-Covariance-Mixture-20261224/AUDIT-2.md)
+
 ## [Exact height of root-doubling recursive trees](Probability/Bjornberg-Mailler-Root-Doubling-Recursive-Tree-Exact-Height-20261224/README.md)
 
 **Status:** Candidate theorem, two internal mathematical reviews passed; external review and research priority unconfirmed.
