@@ -390,6 +390,38 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Sharp spanner exponents in all strictly convex ℓp norms, 1<p<∞](Geometry/Toth-Lp-Norm-Density-and-Steiner-Lattice-Sharp-Spanner-Orders-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Extends the sharp finite-size Euclidean cube Steiner worst/random average and random graph weights to all finite p>1 and fixed dimensions; matching Steiner lattice order. Novel anisotropic angular power-mesh and relay integration handle 1<p<2. Tóth §7 explicitly asks norm extensions; excludes endpoint norms, arbitrary Minkowski norms and non-Euclidean graph worst.
+
+[Manuscript PDF](Geometry/Toth-Lp-Norm-Density-and-Steiner-Lattice-Sharp-Spanner-Orders-20261224/paper.pdf) · [Audit 1](Geometry/Toth-Lp-Norm-Density-and-Steiner-Lattice-Sharp-Spanner-Orders-20261224/AUDIT-1.md) · [Audit 2](Geometry/Toth-Lp-Norm-Density-and-Steiner-Lattice-Sharp-Spanner-Orders-20261224/AUDIT-2.md)
+
+## [Sharp Hausdorff dimension for polynomial-mass distance laws](Probability/Thale-Tuchel-Distance-Laws-Hausdorff-Dimension-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Partial answer to Thäle–Tuchel Section 6(v): annular lower mass yields a compact/proper realization of dimension ≤max(1,s), attained in one realization. Matching cumulative upper under nonpure-atomic condition yields exact minimum s≥1; superpolynomial near-zero decay obstructs finite dimension. Not full arbitrary finite-dimensional classification.
+
+[Manuscript PDF](Probability/Thale-Tuchel-Distance-Laws-Hausdorff-Dimension-20261224/paper.pdf) · [Audit 1](Probability/Thale-Tuchel-Distance-Laws-Hausdorff-Dimension-20261224/AUDIT-1.md) · [Audit 2](Probability/Thale-Tuchel-Distance-Laws-Hausdorff-Dimension-20261224/AUDIT-2.md)
+
+## [Thermodynamic limits of average graph and Steiner spanner weights](Geometry/Aldous-Lando-All-Dimensional-Average-Spanner-Thermodynamic-Limit-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Existence of normalized expected optimum at every fixed stretch and dimension, each graph/Steiner limit equals its own Poisson-volume limit, not necessarily each other. Exact-stretch hub patching and insertion-only de-Poissonization without monotonicity. Aldous–Lando planar Steiner limit prior. No worst-case limit or infinite-plane stationary interpretation.
+
+[Manuscript PDF](Geometry/Aldous-Lando-All-Dimensional-Average-Spanner-Thermodynamic-Limit-20261224/paper.pdf) · [Audit 1](Geometry/Aldous-Lando-All-Dimensional-Average-Spanner-Thermodynamic-Limit-20261224/AUDIT-1.md) · [Audit 2](Geometry/Aldous-Lando-All-Dimensional-Average-Spanner-Thermodynamic-Limit-20261224/AUDIT-2.md)
+
+## [Degree-biased random recursive tree cutting: corrected stable centering and actual cut count](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Cuts-Corrected-Stable-Limit-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Candidate correction to Eslava–López–Ortiz arXiv2408.05168v2 Theorem 1.6: missing log log n and additive constant in second-order centering; displayed original normalized barrier count diverges in probability. Coupling transfers the corrected stable limit to actual K_n and first-order moments. First-order source assertions retained. Independent PGF constant reconstruction.
+
+[Manuscript PDF](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Cuts-Corrected-Stable-Limit-20261224/paper.pdf) · [Audit 1](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Cuts-Corrected-Stable-Limit-20261224/AUDIT-1.md) · [Audit 2](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Cuts-Corrected-Stable-Limit-20261224/AUDIT-2.md)
+
 ## [Near-linear sparse Theta-spanner algorithm with optimal unit-cube weight](Geometry/Toth-Near-Linear-Sparse-Theta-Optimal-Weight-Spanner-Algorithm-20261224/README.md)
 
 **Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.

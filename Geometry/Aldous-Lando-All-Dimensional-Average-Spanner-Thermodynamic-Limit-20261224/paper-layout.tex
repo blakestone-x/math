@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\title{Thermodynamic limits for average minimum-weight graph and Steiner spanners in every dimension}
+\author{Blake Stone (AI-assisted research candidate)}
+\date{24 December 2026}
+\setlength{\emergencystretch}{4em}
+\begin{document}\maketitle
+\begin{abstract}
+For every fixed Euclidean dimension $d\ge2$ and stretch $s>1$, the expected minimum weight per unit volume of a graph-only or Steiner spanner of $n$ independent uniform terminals in a cube of volume $n$ has a finite limit as $n\to\infty$. The same limit is obtained for independent Poisson terminals of intensity one. The proof uses local optimal spanners at exactly the prescribed stretch, a sparse global graph of coarse-cell terminal representatives, and direct connections for short cross-cell pairs. It also gives a one-sided Poissonization argument for the graph-only optimum, which is not monotone under terminal insertion. The result makes the matching all-dimensional average-case near-unit-stretch orders in the companion papers actual limiting-function orders.
+\end{abstract}
+\section{Setting and statement}
+Fix $d\ge2$ and $\epsilon>0$. Let $C_\epsilon^G(P;Q)$ and $C_\epsilon^S(P;Q)$ denote the infimum total Euclidean network length on a finite terminal set $P$ in a cube $Q$, subject to stretch at most $1+\epsilon$. In the graph-only case vertices are precisely terminals and graph crossings are not junctions; in the Steiner case finitely many additional segment junctions are permitted. For Steiner networks one may restrict to the cube by nonexpansive coordinate projection without increasing cost or path lengths. Set cost zero for at most one distinct terminal. Costs are measurable: in the graph case minimize over finitely many edge subsets for each cardinality. In the Steiner case enumerate the finite combinatorial network types and junction count; restrict vertices to the compact cube, and list a finite choice of simple path for each terminal pair. The length bound and path inequalities are continuous closed constraints on each such finite-dimensional compact parameter space. Thus feasibility at bounded length has closed projection for each type, and the infimum has Borel strict sublevel sets by countable unions over rational length bounds and types. Degenerate edges can be omitted. Treating geometric intersections as extra junctions can be encoded in such finite types; allowing unencoded intersections only improves routes and geometric-union cost never exceeds counted segment cost.
+
+For $\mathsf M=G,S$, define
+\[
+ A_n^{\mathsf M}=\frac1nE C_\epsilon^{\mathsf M}(P_n;[0,n^{1/d}]^d),
+\]
+with $n$ iid uniform terminals. Let $\bar A^{\mathsf M}(L)=L^{-d} E C_\epsilon^{\mathsf M}(\mathcal P_L;[0,L]^d)$ for a homogeneous rate-one Poisson point process in that cube.
+\begin{theorem}
+For every $d\ge2$, $\epsilon>0$ and $\mathsf M=G,S$, the two limits
+\[
+ \lim_{n\to\infty}A_n^{\mathsf M}
+ =\lim_{L\to\infty}\bar A^{\mathsf M}(L)
+\]
+exist, are finite, and are equal.
+\end{theorem}
+The planar Steiner limit is prior from Aldous--Lando \cite{AL}. We prove the corresponding result in all dimensions and both model variants by the same patching method, which maintains exact stretch $1+\epsilon$. In particular, combining with the companion finite-size sharp average graph and Steiner estimates gives order $\epsilon^{-(d^2-1)/(2d)}$ for the actual average limits as $\epsilon\downarrow0$. We do not prove existence of the arbitrary-configuration higher-dimensional worst-case limit in this paper.
+
+We use the prior worst-case unit-cube graph-spanner bound of T\'oth \cite[Theorem 1]{Toth}: for each fixed positive $\rho$ and $d$, every configuration of $k\ge2$ terminals in a cube of side $B$ admits a graph $(1+\rho)$-spanner of weight at most $C_{d,\rho} B k^{(d-1)/d}$. This includes arbitrarily small fixed $\rho$; larger stretches may simply use a smaller fixed one. All constants below may depend on fixed $d,\epsilon$.
+
+\section{A hub patching observation at exact stretch}
+Partition a cube into disjoint half-open local cells of side at most $L$, intersected with the boundary as necessary; assign terminal boundary ties deterministically. Each local cell is subdivided by a regular grid into at most $(1+L/H)^d$ subcells of diameter at most $\sqrt d H$, where $L\ge H>0$. Choose one terminal hub per nonempty subcell. Inside each local cell include any graph or Steiner spanner on all its terminals of stretch at most $1+\epsilon$. Almost optimizers suffice throughout, so taking the infimum causes no selection issue. Additionally join all hubs by a graph spanner of stretch $1+\epsilon/2$, and include direct edges for every cross-local-cell pair of distance at most $D_0$, where $D_0=C_{d,\epsilon}H$ is chosen large enough below.
+
+For any two terminals $p,q$ with hubs $h_p,h_q$, a hub route has length at most
+\[
+ (1+\epsilon)(|p-h_p|+|q-h_q|)+(1+\epsilon/2)|h_p-h_q|
+ \le (1+\epsilon/2)|p-q|+(2+3\epsilon/2)2\sqrt d H.
+\]
+The local hub links use the already present local spanners. Thus if $|p-q|\ge D_0=4(2+3\epsilon/2)\sqrt d H/\epsilon$, this route has stretch at most $1+\epsilon$; identical hubs give an even shorter valid concatenation. Pairs in the same local cell use its local spanner, and short cross-local-cell pairs have a direct edge. Hence the whole network is a valid spanner at the exact prescribed stretch. No approximation margin relative to the local spanner accuracy was needed. Geometric-union length in the Steiner setting is bounded by the sum of all added network lengths.
+
+For a large global cube of side $B$ and $B\ge L\ge H$, the number of local cells is at most $(1+B/L)^d$, so the total number of hubs is $O_d((B/H)^d)$. By the prior T\'oth bound, their graph's weight divided by the global volume $B^d$ is at most
+\[
+ C_{d,\epsilon}H^{1-d}.
+\tag{1}
+\]
+When there are fewer than two hubs no hub edges are needed.
+
+\section{Patching binomial samples from local Poisson cost}
+Consider the global cube of side $B_n=n^{1/d}$ with $n$ independent uniform terminals. Fix $L\ge H$ and tile by local cubes of side $L$ plus boundary cells of side at most $L$. The number of boundary cells is $O_d((B_n/L+1)^{d-1})$ and the number of full interior cubes divided by $n$ tends to $1/L^d$. For each full local cube the terminal count has binomial law $\operatorname{Bin}(n,L^d/n)$, converging to Poisson$(L^d)$, and conditional on that count its positions are iid uniform within the cube. The expected local optimum consequently converges to $L^d\bar A^{\mathsf M}(L)$: the complete graph upper bounds any optimum by $C_d L K^2$ for a local count $K$, and for fixed $L$ the binomial fourth moments are uniformly bounded, giving uniform integrability. The boundary cells each have expected count-square bounded uniformly (for fixed $L$), hence their aggregate expected cost divided by $n$ tends to zero by the complete graph bound and their number. Thus summed local optimal cost per volume tends to $\bar A^{\mathsf M}(L)$.
+
+A short pair crossing local cells must have its first endpoint within distance $D_0$ of one of the internal grid hyperplanes (apart from null boundary ties). The volume of this union of bands is at most $C_d D_0 n/L$ (use at most $B_n/L$ internal cuts per coordinate, each thickened by $2D_0$). Conditional on that endpoint, the second lies within distance $D_0$ and its edge length integrates to at most $C_d D_0^{d+1}$ in Lebesgue measure. Consequently the expected total length of these direct cross edges divided by $n$ is bounded by
+\[
+ \frac{\binom n2}{n^3}\ C_d(D_0 n/L)D_0^{d+1}
+ \le C_d D_0^{d+2}/L .
+\tag{2}
+\]
+This bound uses all short crossing pairs and no independence between their events beyond the iid two-point marginal needed for expectation.
+
+Combining the valid patching construction, (1)--(2) and the local cost limit gives for every fixed $L\ge H>0$,
+\[
+ \limsup_{n\to\infty}A_n^{\mathsf M}
+ \le \bar A^{\mathsf M}(L)+C_{d,\epsilon}H^{1-d}
+       +C_{d,\epsilon} H^{d+2}/L .
+\tag{3}
+\]
+
+\section{Insertion augmentation without monotonicity}
+For graph-only spanners, adding terminals may permit shortcuts, and deleting a terminal can invalidate paths. We do not assume monotonicity of optimal weight in the terminal set. We use only a one-sided insertion construction.
+
+In a cube of side $L\ge H$ let $m$ old terminals and $k$ extra terminals be independent uniform points. Begin with an optimal or arbitrarily near-optimal graph or Steiner spanner on the old terminals at the target stretch. Partition the cube into subcells of diameter at most $\sqrt d H$ and choose a hub in each nonempty subcell, choosing an old terminal there whenever possible. Join every new terminal to its subcell's chosen hub by a single segment of length at most $\sqrt d H$. Include a graph $(1+\epsilon/2)$-spanner on all hubs; the cost per volume is bounded by (1) with just one local partition. Old-to-hub links are present in the old spanner because the chosen hub in an old terminal's subcell is old; new-to-hub links are included directly. For pairs involving new points at distance at least $D_0$, the exact-stretch argument of Section 2 applies. Add direct edges for all pairs of distance at most $D_0$ involving at least one new point. Old-old pairs remain covered by the old spanner. This network is valid at exactly stretch $1+\epsilon$.
+
+Conditional on cardinalities $m,k$, expected total length of the short-pair edges is at most
+\[
+ C_d\,k(m+k)D_0^{d+1}/L^d,
+\]
+since there are at most $k(m+k)$ eligible pairs, and for each independent uniform pair the expected length restricted to distance $D_0$ is at most $L^{-d}\int_{|x|\le D_0}|x|dx$. The new hub attachment edges cost at most $k\sqrt d H$. Thus the expected augmented cost divided by $L^d$ is at most the old normalized expected cost plus
+\[
+ C_d k H/L^d+C_{d,\epsilon}H^{1-d}
+ +C_d k(m+k)D_0^{d+1}/L^{2d}.
+\tag{4}
+\]
+This is independent of the particular old optimal network and holds in both models; the graph-only variant introduces no new nonterminal vertices. The same bounds hold conditional on the old and new counts of Poissonized samples when positions are conditionally iid.
+
+\section{Existence of the binomial limit}
+Let $a=\liminf_{m\to\infty} A_m^{\mathsf M}$, which is finite by the prior worst-case graph bound (also an upper bound for Steiner). Choose $m_j\to\infty$ with $A_{m_j}^{\mathsf M}\to a$ and take $L_j^d=m_j+m_j^{3/4}$. For a Poisson count $K$ of mean $L_j^d$, Chernoff gives $P(K<m_j)\le e^{-c m_j^{1/2}}$. On $K\ge m_j$ take the first $m_j$ terminals in an independent random ordering as the old sample, and apply the insertion construction for $k=K-m_j$. Conditional on this count, the positions are iid uniform in the larger cube. The old normalized expected optimum equals
+\[
+ A_{m_j}^{\mathsf M}(m_j/L_j^d)^{(d-1)/d}
+ \le A_{m_j}^{\mathsf M}
+\tag{5}
+\]
+by Euclidean similarity. Also, using the mean and variance of $K$,
+\[
+ E(K-m_j)_+=O(m_j^{3/4}),\qquad
+ E[(K-m_j)_+K]\le
+ \sqrt{E(K-m_j)^2\,E K^2}=O(m_j^{7/4}).
+\]
+For fixed $H$, both count-dependent terms of (4) therefore vanish as $j\to\infty$. On the rare event $K<m_j$, use the complete graph upper bound $C_dL_j m_j^2$, whose expected contribution per volume tends to zero by the exponential probability bound. Applying (4),(5) yields
+\[
+ \limsup_j\bar A^{\mathsf M}(L_j)
+ \le a+C_{d,\epsilon}H^{1-d}.
+\tag{6}
+\]
+First apply (3) for each fixed $L_j$ and $H$; then send $j\to\infty$ and use (6). This gives
+$\limsup_n A_n^{\mathsf M}\le a+C'_{d,\epsilon}H^{1-d}$.
+Finally $d\ge2$ and $H\to\infty$ make the error zero, proving the binomial limit.
+
+\section{Equality of the Poisson limit}
+Write $a$ for the established binomial limit. For any $L\to\infty$, take $m=\lfloor L^d-L^{3d/4}\rfloor$ in the preceding insertion construction. This is positive eventually, $m/L^d\to1$, $P(K<m)\le e^{-c L^{d/2}}$, and the same moment estimates and similarity factor give
+\[
+ \limsup_{L\to\infty}\bar A^{\mathsf M}(L)\le a+C_{d,\epsilon}H^{1-d}.
+\]
+Let $H\to\infty$. Conversely (3) holds for each fixed $L$; now use its left side equal to $a$, take the liminf in $L\to\infty$ at any fixed $H$, and obtain
+$a\le\liminf_{L\to\infty}\bar A^{\mathsf M}(L)+C_{d,\epsilon}H^{1-d}$.
+Sending $H\to\infty$ proves equality and existence of the Poisson limit. This completes the theorem.
+
+\section{Prior and scope}
+Aldous--Lando \cite{AL} establish planar Steiner volume limits and discuss the near-unit-stretch exponents. Their original planar average setting is credited, and the present contribution is a single exact-stretch patching proof covering both terminal graph and Steiner networks in every fixed Euclidean dimension. T\'oth's worst-case graph-spanner weight bound is a prior ingredient, not reproved. The method's key steps are the sparse global hub layer, short cross-cell direct edges, and an insertion-only comparison for random counts that avoids using false monotonicity of the graph optimum. We do not assert the worst-case higher-dimensional limit existence, or any new near-unit-stretch power bounds beyond the separate companion theorems. Priority for this common graph/Steiner all-$d$ limit proof is provisional pending targeted literature and external review.
+
+\begin{thebibliography}{9}
+\bibitem{AL} D. Aldous and T. Lando, The stretch-length tradeoff in geometric networks: average case and worst case study, Math. Proc. Cambridge Philos. Soc. 159 (2015), 125--151, \url{https://doi.org/10.1017/S0305004115000250}.
+\bibitem{Toth} C. D. T\'oth, Minimum weight Euclidean $(1+\epsilon)$-spanners, European J. Combin. 118 (2024), 103927, \url{https://doi.org/10.1016/j.ejc.2024.103927}, \url{https://arxiv.org/abs/2206.14911}.
+\end{thebibliography}
+\end{document}
