@@ -330,6 +330,10 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Answers the Aldous active 2018-listed question analytically/computationally: all-k skew-tableau joint density and Laplace description with certified truncation, and rigorous disproof of spatial Markov property suggested in 1993 §4.2. Prior Gamma representation and k=2 law credited; no elementary closed-form claim. No external review or definitive priority claim.
 
+## [Original one-offer online MST: improved two-sided asymptotic bounds](Probability/Aldous-Angel-Berestycki-Online-MST-Original-Random-Order-Two-Sided-Bounds-20261224/README.md)
+
+**Internally audited:** Transfers the sharp improved interval 16/9≤liminf≤limsup≤4(log 2)² to the original uniform random-edge-order online complete-graph model, not merely repeated Poisson offers. Adaptive discrepancy, concealed-label backup, and full-history safety ensure valid completion. Does not establish exact limit value or existence in this packet. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.

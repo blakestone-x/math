@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\setlength{\emergencystretch}{4em}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Two-sided bounds for online spanning trees in the original random-order model}
+\author{Research candidate for independent audit}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We transfer the two-sided asymptotic constants $16/9$ and $4(\log2)^2$ to the original online minimum spanning-tree model of Aldous, Angel and Berestycki, in which each edge of the complete graph is offered exactly once in uniformly random order with independent uniform weight. The lower bound uses a direct subsolution and uniform random-matrix discrepancy estimates over all adaptive forest partitions. The upper bound uses a time-compressed reciprocal-size threshold policy, followed by a low-cost completion stage that conceals labels of expensive rejected offers. Neither proof assumes equivalence of the original and Poisson models. The existence and identification of the optimal limiting constant remain open.
+\end{abstract}
+
+\section{Model and statement}
+In the original combinatorial model of \cite{AAB,OP}, the $M=\binom n2$ edges of the complete graph on $n$ vertices are offered in a uniformly random order, with independent weights uniform on $[0,1]$. Upon each offer, the online algorithm must immediately accept or reject it, and its accepted edges at the end must constitute a spanning tree almost surely. Let $c_n$ be the infimum of the expected total weight. We use the equivalent random-clock construction: assign independent uniform arrival times $T_e\in[0,1]$ to all edges, independently of all weights. Sorting them gives the uniform edge order. Arrival times are ancillary independent information in this ordered representation; an algorithm can simulate the order statistics independently of the actual edge order and weights and reveal them one by one. Thus the policy constructed below is implementable in the original model. For the lower bound, every original online algorithm can be embedded in this random-clock experiment, ignoring the arrival times.
+
+\begin{theorem}
+In the original one-offer uniformly random order model,
+\[
+\frac{16}{9}\ \leq\ \liminf_{n\to\infty}c_n
+\ \leq\ \limsup_{n\to\infty}c_n
+\ \leq\ 4(\log2)^2.
+\]
+\end{theorem}
+
+We credit the original source for the model, the continuous-time control perspective and the suggestions leading to reciprocal-size potentials. The companion Poisson-model argument gives the same two constants but is not used as a black-box equivalence here.
+
+\section{Uniform discrepancy over adaptive partitions}
+Let $s$ denote physical time and $t=1-s$ the remaining time. In the filtration revealing actual times, weights, and labels of all past offers, an unseen edge has conditional arrival intensity $1/t$ and, on arrival, an independent uniform weight. At each fixed $s<1$ the unseen-edge graph is marginally an independent Bernoulli($t$) graph, although its relation to the adaptive partition is not independent. We will use deterministic inequalities valid simultaneously for every partition, not condition on an independent partition.
+
+Write $R_t$ for its symmetric adjacency matrix with zero diagonal, $E_t=R_t-t(J-I)$ where $J$ is the all-ones matrix, and
+\[
+D_t=\max_{v}|\deg_{R_t}(v)-t(n-1)|,\qquad
+Z_t=D_t+\|E_t\|_{\rm op}.
+\]
+Uniformly over $t\in(0,1)$,
+\[
+E Z_t\leq C\sqrt{n\log(n+1)}.
+\tag{1}
+\]
+Indeed each degree is a sum of $n-1$ independent Bernoulli variables and a union bound with the scalar Bernstein inequality gives the stated expected maximum bound. For the norm, write $E_t$ as a sum over unordered pairs of independent centered symmetric matrices
+$(\mathbf1_{\{T_{uv}>s\}}-t)(e_ue_v^{\mathsf T}+e_ve_u^{\mathsf T})$.
+Each has norm at most one and the sum of their variance matrices is $t(1-t)(n-1)I$. The matrix Bernstein inequality (e.g. \cite{Tropp}, self-adjoint bounded-summand matrix Bernstein) gives tail at most $2n\exp[-z^2/(2(n+z/3))]$, uniformly in $t$. Integrating the tail gives (1). Uniform pointwise expected bounds are sufficient below; no uniform-in-time almost-sure event is required.
+
+For an arbitrary forest partition $\Pi$ with $m$ components of sizes $x_1,\ldots,x_m$, let $x_v$ be the size of the component of vertex $v$, let $a_v=1/x_v$, and put
+\[
+S=\sum_{i=1}^m\frac1{x_i}=\sum_v a_v^2,\qquad m=\sum_v a_v,\qquad m^2\leq nS.
+\]
+For $x,y\geq1$ define
+\[
+d(x,y)=\frac1x+\frac1y-\frac1{x+y}>0,\qquad
+d(x,y)^2=\frac1{x^2}+\frac1{y^2}+\frac1{(x+y)^2}.
+\tag{2}
+\]
+For a symmetric function $h(x,y)$ define its crossing discrepancy by
+\[
+\mathcal D(h)=
+\sum_{\substack{u<v\\u,v\ {\rm in\ distinct\ components}}}
+(E_t)_{uv}h(x_u,x_v).
+\]
+Then for every partition,
+\[
+|\mathcal D(1)|\leq nZ_t,\qquad
+|\mathcal D(d)|\leq 3mZ_t,\qquad
+|\mathcal D(d^2)|\leq 3SZ_t.
+\tag{3}
+\]
+Here is a proof including the crossing restriction. For $h=1$, the all-edge sum is $\frac12\mathbf1^{\mathsf T}E_t\mathbf1$ and the internal-edge sum is $\frac12\sum_i \mathbf1_{C_i}^{\mathsf T}E_t\mathbf1_{C_i}$, each bounded in absolute value by $n\|E_t\|_{\rm op}/2$. For $h=a_u+a_v$, the unrestricted sum equals $\sum_v a_v\sum_u(E_t)_{uv}$, bounded by $mD_t$. The internal sum is $\sum_i x_i^{-1}\mathbf1_{C_i}^{\mathsf T}E_t\mathbf1_{C_i}$, bounded by $m\|E_t\|_{\rm op}$. With squares $a_u^2+a_v^2$ the same argument gives $S(D_t+\|E_t\|_{\rm op})$. Finally, for $j=1,2$ the kernel
+\[
+K^{(j)}_{uv}=(x_u+x_v)^{-j}
+=\frac1{\Gamma(j)}\int_0^\infty r^{j-1}e^{-rx_u}e^{-rx_v}\,dr
+\]
+is positive semidefinite. The unrestricted discrepancy is $\frac12{\rm tr}(E_tK^{(j)})$, bounded by $\|E_t\|_{\rm op}{\rm tr}(K^{(j)})/2$. For the internal discrepancy use its block-diagonal restriction, which is still positive semidefinite with the same trace, so the crossing discrepancy is bounded by $\|E_t\|_{\rm op}{\rm tr}(K^{(j)})$. These traces are $m/2$ for $j=1$ and $S/4$ for $j=2$. Combine with (2) to obtain (3). All arguments are deterministic, hence valid for any state of any online algorithm.
+
+For use below, the complete-graph sums over crossing pairs of components are
+\begin{align}
+A&:=\sum_{i<j}x_ix_jd(x_i,x_j)^2
+=nS-m+\sum_{i<j}\frac{x_ix_j}{(x_i+x_j)^2},\tag{4}\\
+B&:=\sum_{i<j}x_ix_jd(x_i,x_j)
+=\sum_{i<j}\left(x_i+x_j-\frac{x_ix_j}{x_i+x_j}\right)
+\geq \frac34n(m-1).\tag{5}
+\end{align}
+In particular
+\[
+nS-m+\frac{S^2-S}{8}\ \leq\ A\ \leq\ \frac98 nS-m.
+\tag{6}
+\]
+For the first inequality, $x+y\leq2xy$ for $x,y\geq1$, so the last sum in (4) is at least $\sum_{i<j}1/(4x_ix_j)=(S^2-\sum_i1/x_i^2)/8\geq(S^2-S)/8$. For the other inequality every term in that sum is at most $1/4$, giving $m(m-1)/8\leq nS/8$. Formula (5) uses $xy/(x+y)\leq(x+y)/4$.
+
+\section{Lower bound for every strategy}
+Let $g=16/9$ and $G(\Pi)=g(S-1/n)/n$. It is nonnegative and vanishes at the connected partition. Its decrement on merging two components is $g d(x,y)/n$. By (6), for $m\geq2$,
+\[
+\frac12\sum_{i<j}x_ix_j(G(\Pi)-G(\Pi^{ij}))^2
+\leq \frac{g}{n}S-\frac{g^2m}{2n^2}\leq G(\Pi),
+\tag{7}
+\]
+since $g^2m/2\geq g$. At $m=1$ both sides vanish. Apply (3) to the quadratic decrement to deduce
+\[
+\left|\sum_{\substack{e\ {\rm unseen}\\e\ {\rm crossing}}}\Delta G_e^2
+-t\sum_{i<j}x_ix_j(\Delta G_{ij})^2\right|
+\leq C Z_t/n,
+\tag{8}
+\]
+using $S\leq n$. This holds even if the partition is completely history-dependent.
+
+Fix $\varepsilon>0$ and consider any valid strategy with accumulated weight $C_s$ and partition $\Pi_s$ of accepted edges. Cyclic-edge acceptance can only increase weight and does not alter the partition. For a crossing offer at weight $w$, accepting changes
+\[
+C_s+\frac{G(\Pi_s)}{t+\varepsilon}
+\]
+by $w-\Delta G/(t+\varepsilon)$. Whatever nonanticipating, possibly randomized acceptance rule is used, its contribution to conditional expected drift is bounded below by accepting all weights with negative increment and no others. Extending the integral from $[0,1]$ to all nonnegative weights can only lower this minimum. Thus
+\[
+\frac d{ds}E\left[C_s+\frac{G(\Pi_s)}{t+\varepsilon}\right]
+\geq E\left[\frac{G(\Pi_s)}{(t+\varepsilon)^2}
+-\frac{\sum_{\rm unseen,crossing}\Delta G_e^2}{2t(t+\varepsilon)^2}\right].
+\tag{9}
+\]
+The formula holds on compact time subintervals via conditional intensities and bounded integrands; the integrated inequality extends to the endpoint as below.
+
+For $t\geq\delta>0$, combine (7)--(8) with (1), obtaining total negative error integrated over this interval at most $C\sqrt{\log(n+1)/n}/(\delta\varepsilon^2)$. For $t<\delta$, $\Delta G\leq C/n$, the total number of unseen edges has expectation $Mt$, and $G\geq0$. Therefore the integrated negative contribution on this interval is at most $C\delta/\varepsilon^2$. The constants are independent of the strategy. At time one the connected partition is obtained almost surely, so $G(\Pi_1)=0$. Moreover $G/(t+\varepsilon)$ is uniformly bounded for fixed $\varepsilon$ and the accepted cost is bounded by $M$ (indeed by $n-1$ for a spanning-tree algorithm). Dominated convergence gives the endpoint inequality
+\[
+E C_1\geq \frac{G(\Pi_0)}{1+\varepsilon}
+-\frac{C}{\delta\varepsilon^2}\sqrt{\frac{\log(n+1)}n}
+-\frac{C\delta}{\varepsilon^2}.
+\]
+The singleton partition has $G(\Pi_0)=g(1-1/n^2)$. First let $n\to\infty$, then $\delta\downarrow0$, then $\varepsilon\downarrow0$. This proves $\liminf c_n\geq16/9$.
+
+\section{Upper bound: early adaptive threshold phase}
+Let
+\[
+f(u)=16\,\operatorname{arsinh}^2\sqrt{u/8},\quad 0\leq u\leq1,\qquad
+F(\Pi)=f(S/n)-f(1/n^2)+\frac{14(m-1)}{n^2}.
+\tag{10}
+\]
+Writing $z=\sqrt{u/8}$,
+$f'(u)=2\operatorname{arsinh}(z)/(z\sqrt{1+z^2})$ by continuity also at zero. The ratio $\operatorname{arsinh}(z)/z$ is decreasing as an average of the decreasing function $(1+r^2)^{-1/2}$, so $f'$ is decreasing. The inequalities $z/\sqrt{1+z^2}\leq\operatorname{arsinh}(z)\leq z$ imply
+\[
+16/9\leq f'(u)\leq2,\qquad
+f(u)=\tfrac12 f'(u)^2(u+u^2/8).
+\tag{11}
+\]
+The potential is nonnegative, strictly decreases on merging, and vanishes at completion. For a crossing pair define
+\[
+L_{ij}=\frac{f'(S/n)}n d(x_i,x_j)+\frac{14}{n^2}>0.
+\tag{12}
+\]
+Concavity gives the decrement $\Delta F_{ij}\geq L_{ij}$. By (5)--(6) and (11),
+\begin{align*}
+\frac12\sum_{i<j}x_ix_j L_{ij}^2
+&\geq f(S/n)-\frac{f'(S/n)^2}{2n^2}(m+S/8)
++\frac{14f'(S/n)}{n^3}B\\
+&\geq f(S/n)-\frac{(9/2)(m-1)}{n^2}
++\frac{14(4/3)(m-1)}{n^2}
+\geq F(\Pi),
+\end{align*}
+for $m\geq2$: use $S\leq m$, $m\leq2(m-1)$, $f'\leq2$, and $3f'/4\geq4/3$, so the positive net coefficient is at least $56/3-9/2>14$. At $m=1$ we use zero threshold and the inequality is trivial. Thus
+\[
+\frac12\sum_{i<j}x_ix_j L_{ij}^2\geq F(\Pi).
+\tag{13}
+\]
+Expanding (12), the discrepancy of its squared crossing coefficient is bounded by (3):
+\[
+\left|\sum_{\rm unseen,crossing}L_e^2-t\sum_{i<j}x_ix_jL_{ij}^2\right|
+\leq C Z_t/n,
+\tag{14}
+\]
+uniformly over all partitions, with an absolute constant (the coefficient 14 is fixed).
+
+Fix $\eta\in(0,1/4)$, put $H=1-2\eta$ and $\delta_n=n^{-1/4}$. For $n$ sufficiently large, on the early interval $0\leq s\leq s_*=H-\delta_n$, accept a crossing offer exactly when its weight is at most $L_{ij}/(H-s)$; reject internal offers. The threshold is at most $C/(n\delta_n)<1$, uniformly over states and times, by (2), (11) and (12). In the complete label filtration, as in (9), the expected drift of $C_s+F(\Pi_s)/(H-s)$ is bounded above by
+\[
+E\left[\frac{F(\Pi_s)}{(H-s)^2}
+-\frac{\sum_{\rm unseen,crossing}L_e^2}{2t(H-s)^2}\right].
+\]
+Indeed the accepted jump changes the latter process by $w-\Delta F/(H-s)$ and its integral over the allowed threshold is at most $-L_e^2/[2(H-s)^2]$. Physical $t=1-s\geq2\eta$. Use (13)--(14) and (1), and integrate over $s\leq s_*$. The resulting upper error is at most
+\[
+\frac{C}{\eta}\sqrt{\frac{\log(n+1)}n}
+\int_0^{s_*}(H-s)^{-2}\,ds
+=O_\eta\left(\frac{\sqrt{\log(n+1)/n}}{\delta_n}\right)=o(1).
+\]
+Consequently
+\[
+E\left[C_{s_*}+\frac{F(\Pi_{s_*})}{\delta_n}\right]
+\leq \frac{F(\Pi_0)}H+o(1).
+\tag{15}
+\]
+In particular $E F(\Pi_{s_*})=O_\eta(\delta_n)$ and the expected early cost is bounded by $F(\Pi_0)/H+o(1)$. By $F\geq(16/9)(S/n-1/n^2)$ and $m^2\leq nS$, Jensen's inequality gives
+\[
+E[m(\Pi_{s_*})/n]\leq \sqrt{E[S/n]}=O_\eta(\sqrt{\delta_n})+O(1/n)=o(1).
+\tag{16}
+\]
+
+\section{Low-cost and high-probability completion phase}
+We first describe a virtual algorithm which may fail on an event of sufficiently small probability, then wrap it to ensure almost-sure completion.
+
+\paragraph{Concealed edge labels.}
+Implement the early policy by inspecting the label of an offered edge only if its weight is at most its deterministic global cap $C/(n\delta_n)$. This loses no information needed for its decision: above that cap the answer is reject for every label. It implements exactly the policy just analyzed. In the later phase we likewise inspect a label only if its weight is below a common threshold. All weights and arrival times are read, but expensive leaves' labels are deliberately ignored. Conditional on this reduced history, any future position in the random edge permutation has its label uniform over all still uninspected labels, including labels that may have appeared at earlier ignored positions. This follows inductively from the uniform permutation: times, weights and independent policy randomness are independent of the entire label order; each decision whether to inspect a label is determined before seeing that label, based only on the reduced history. Conditioning on exposed labels leaves a uniform bijection of remaining labels to uninspected positions. The same argument applies conditional on the ordered future times, since those are independent of labels.
+
+\paragraph{Backup schedule.}
+Let $R_0$ be the number of offers still to come at $s_*$. It is binomial with parameters $M$ and $2\eta+\delta_n$, hence $P(R_0<\eta M)$ is exponentially small in $n^2$ for fixed $\eta$. If fewer than $\eta M$ offers remain, abort the virtual algorithm. Otherwise let $R$ be the number of offers remaining just before the next one (including that offer), and write $b=m-1$ for the number of merges still required. Choose an absolute $K>30$, and set the common weight threshold
+\[
+\theta_R=\frac{KM}{nR},\qquad R>R_*:=\lceil M n^{-1/3}\rceil .
+\]
+If the offered weight is above $\theta_R$, ignore its label and reject. Otherwise inspect its label and accept if crossing. Stop successfully at $b=0$; abort if $R=R_*$ and $b>0$. Also abort if the maximum degree in the graph of inspected labels exceeds $n/10$. For large $n$ all backup thresholds are at most $K n^{-2/3}<1$. The entire virtual algorithm (including early phase) thus inspects only labels whose weights are below a deterministic cap $p_n=C_K n^{-2/3}$. The count of such edges incident to a given vertex is binomial with mean $O(n^{1/3})$. A union bound and a binomial Chernoff bound give
+\[
+P(\text{some vertex ever has inspected degree}>n/10)
+\leq n\,P(\operatorname{Bin}(n-1,p_n)>n/10)=o(n^{-a})
+\tag{17}
+\]
+for every fixed $a$. This bound does not assume independence of the inspected-label decisions.
+
+Consider a nonaborted reduced-history state with $b>0$. At least $nb/5$ crossing labels remain uninspected. To see this, if some component has size $g\geq n/2$, the cross edges from it to the outside vertices include at least $(g-n/10)(n-g)\geq nb(2/5)$ uninspected edges, since $n-g\geq b$. If no component has size at least $n/2$, the number of cross edges is at least $n^2/4$ by $\sum_i x_i^2\leq n^2/2$, and at most $n^2/20$ edges in the entire graph have inspected labels. Hence at least $n^2/5\geq nb/5$ crossing labels are uninspected. The uniform conditional next-label law gives conditional probability at least $nb/(5M)$ that the next offered label crosses. The next weight is independently uniform, so the probability of a crossing below threshold (and hence either a merge or an accounting abort) is at least
+\[
+\frac{nb}{5M}\theta_R=\frac{Kb}{5R}.
+\tag{18}
+\]
+
+\paragraph{Decay and cost.}
+Write $\widetilde b_R=b_R$ until any virtual abort (or success), and zero thereafter. An inspection abort can only decrease this accounting variable further, so (18) yields
+\[
+E[\widetilde b_{R-1}\mid\mathcal H_R]\leq (1-c/R)\widetilde b_R,\qquad c=K/5>6,
+\tag{19}
+\]
+for $R_*< R\leq R_0$ and large $n$. Here $\mathcal H_R$ is the reduced history before the offer, and one may condition also on the starting backup history with $R_0=r_0\geq\eta M$. Iterating,
+\[
+E[\widetilde b_R\mid\mathcal H_{r_0}]
+\leq \widetilde b_{r_0}\prod_{j=R+1}^{r_0}(1-c/j)
+\leq 2^c\widetilde b_{r_0}(R/r_0)^c.
+\tag{20}
+\]
+The last inequality follows from $\sum_{j=R+1}^{r_0}1/j\geq\log((r_0+1)/(R+1))$. At the cutoff count the uncompleted state before aborting; the same estimate applies to this state. Using $\widetilde b_{r_0}\leq n$, the probability of this particular failure without prior abort is at most
+\[
+O_\eta(n(R_*/M)^c)=O_\eta(n^{1-c/3})=o(1/n).
+\]
+Together with (17) and the exponentially rare insufficient-$R_0$ event, the virtual failure probability is $o(1/n)$.
+
+At a backup acceptance the weight is at most $\theta_R$, and the variable $\widetilde b$ decreases by one (or possibly more if an abort occurs). Thus the cumulative backup payment is at most
+\[
+\frac{KM}{n}\sum_{R=R_*+1}^{r_0}
+\frac{\widetilde b_R-\widetilde b_{R-1}}R .
+\]
+By summation by parts, dropping the nonpositive terminal term and using (20), its conditional expectation is at most
+\begin{align*}
+\frac{KM}{n}\left(\frac{\widetilde b_{r_0}}{r_0}
++\sum_{R=R_*+1}^{r_0-1}2^c \widetilde b_{r_0}
+(R/r_0)^c(1/R-1/(R+1))\right)
+&\leq C_K \frac M{n r_0}\widetilde b_{r_0}\\
+&\leq C_{K,\eta}\widetilde b_{r_0}/n .
+\end{align*}
+The sum estimate uses $c>1$ and $\sum_{R=1}^{r_0}R^{c-2}=O_c(r_0^{c-1})$. Taking expectations and applying (16), the expected backup cost is $o(1)$.
+
+\paragraph{Safety wrapper and conclusion.}
+The virtual algorithm is not guaranteed to complete on every sample. The actual online algorithm keeps the full past label history for a safety check, but internally simulates the virtual policy with its reduced information. When the virtual policy would reject an offered crossing edge, check whether rejection would make the graph formed by already accepted edges and all still unoffered edges disconnected. If so, accept this edge and switch permanently to the greedy algorithm that accepts every subsequently offered crossing edge. If the virtual algorithm stops without completion, regard its remaining decisions as rejections and use the same safety check.
+
+This rule ensures completion: the graph of accepted plus unoffered edges starts connected, and each actual decision preserves its connectivity. Indeed accepting retains the offered edge, and rejecting is allowed only if connectivity remains. Once greedy mode starts, accepting crossing edges and rejecting internal ones preserves it. At the end this graph is the accepted forest, which is therefore connected. The actual algorithm follows the virtual algorithm up to a first safety trigger. On any realization where the virtual algorithm ultimately completes, no safety trigger could occur: a rejection destroying connectivity of accepted plus all future offers would make eventual completion impossible for that virtual realization. Hence the trigger occurs only on virtual failure, whose probability is $o(1/n)$. This argument analyzes the virtual process without conditioning on a trigger or its absence, so the reduced-history symmetry used in (18) is not contaminated by the safety check.
+
+Every accepted weight is at most one and the actual forest has at most $n-1$ accepted edges, so replacing virtual failure behavior by the wrapper changes the upper bound for expected cost by at most $n\,o(1/n)=o(1)$. The early and backup estimates then give
+\[
+c_n\leq F(\Pi_0)/H+o(1).
+\]
+Since $F(\Pi_0)=f(1)-f(1/n^2)+14(n-1)/n^2\to f(1)$ and
+$\operatorname{arsinh}(1/\sqrt8)=\log\sqrt2$, we have $f(1)=4(\log2)^2$. Letting $n\to\infty$ and then $\eta\downarrow0$ yields the asserted upper bound.
+
+\section{Prior and scope}
+Aldous, Angel and Berestycki's original 2008 draft \cite{AAB} gives a lower bound $1.368\ldots$ for both models and an upper bound four for the Poisson model. It gives a sketch of a one-sided transfer (Section 4), explicitly flagging technical issues with conditioning on unavailable rejected edges. The present direct discrepancy proof and concealed-label completion construction avoid relying on that sketch. The safety idea and threshold-style backup are also present in outline in their Lemmas 16--18; they are credited as motivation. The present contribution is the quantitative two-sided constants for the original model with full adaptive control of discrepancies and a direct error estimate for the backup, not invention of the online tree or concealment concept. Model equivalence, optimal limiting value, and limit existence are not claimed. Targeted prior searches on December 24 for the exact problem, constants, and WRS found the original source and the October 2026 Shoal project which lists the older $1.368/4$ constants. Indexed isitsolved searches found no match; direct query inaccessible, so comprehensive priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{OP} D. Aldous, The online MST of the randomly-weighted complete graph, open research problem, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/online_zeta3.html}.
+\bibitem{AAB} D. Aldous, O. Angel and N. Berestycki, Online random weight minimal spanning trees and a stochastic coalescent, draft June 16, 2008, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/Beres2008.pdf}.
+\bibitem{Tropp} J. A. Tropp, User-friendly tail bounds for sums of random matrices, Found. Comput. Math. 12 (2012), 389--434 (matrix Bernstein inequality), \url{https://arxiv.org/abs/1004.4389}.
+\end{thebibliography}
+\end{document}
