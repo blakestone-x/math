@@ -18,6 +18,22 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Cardoso adverse graphs: polynomial multiplicative relaxation gap](Graph-Theory/Cardoso-Adverse-Graphs-Polynomial-Multiplicative-Gap-20261224/README.md)
+
+Connected vertex-transitive adverse graphs with relaxation-to-independence ratio polynomial in graph order; Clebsch family exact 6/5. Nistal’s earlier counterexample credited, not a first disproof. Internally independently audited; priority provisional.
+
+## [Separated Sierpiński samples: exact periodic zero-dimensional persistence laws](Topology/Adams-EtAl-Separated-Sierpinski-Periodic-H0-Persistence-Phase-Laws-20261224/README.md)
+
+Proves Adams et al.’s experimental phase-limit assertion: Poisson-series law, distinct phases modulo powers of three and almost-sure uniform CDF convergence, with general equal-ratio gap-condition scheme. No higher persistence or AC claim. Internally independently audited; priority provisional.
+
+## [Ejsmont zero-sum contrast Conjecture 5 and faithful-tracial obstruction](Probability/Ejsmont-Zero-Sum-Conjecture5-Classification-and-Faithful-Tracial-Free-Obstruction-20261224/README.md)
+
+Refutes Conjecture 5 and classifies Gaussian covariance structure for two nonsingleton blocks; singleton examples and faithful tracial free obstruction with nondegenerate offsets. Earlier 2016/2023 classical and 2018 vacuum free results explicitly credited. Internally independently audited; priority provisional.
+
+## [Weighted equal-length parallel-machine throughput: early-job FPT](Optimization/Heeger-Molter-Equal-Length-Throughput-Early-Jobs-FPT-20261224/README.md)
+
+Answers the 2025 weighted early-job parameter question by deterministic color coding and exact DP, with an unknown optimal cardinality bound. Tardy-job and processing-time parameter questions not claimed. Internally independently audited; priority provisional.
+
 ## [Continuous scheduling: exact hardness transfers for rational powers](Optimization/Stone-SK-MV-DJV-Continuous-Scheduling-Hardness-Transfer-20261224/README.md)
 
 Credited corollary of the Bansal–Dürr concave-power hardness theorem: all fixed positive rational resource powers and all fixed rational continuous speed laws α>1, weighted completion with an energy budget or plus energy, with exact binary rational decision thresholds. Prior allocation/reversal identities and approximation schemes credited; no independent new hardness mechanism or strong-hardness/NP-membership claim. Internally independently audited; priority provisional.

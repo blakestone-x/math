@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Fixed-parameter tractability of weighted equal-length parallel-machine throughput by the number of early jobs}
+\author{Blake Stone}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Heeger and Molter (STACS 2025, Section 6) ask whether weighted throughput scheduling of equal-processing-time jobs on identical parallel machines with release dates is fixed-parameter tractable by the number of early jobs. We give a deterministic fixed-parameter algorithm without bounding the number of machines, processing time, or weights. It computes maximum total early weight subject to an at-most-$k$ or exactly-$k$ early-job cardinality constraint by combining color coding, a subset dynamic program on finitely many one-machine completion times, and partitioning colors among machines. It also computes an unconstrained weighted optimum in fixed-parameter time in the minimum number $k^*$ of early jobs among weighted optima, without needing $k^*$ as input. For this second result, the maximum feasible number of positive-weight early jobs is at most $3k^*$: each unselected job in a maximum-cardinality schedule must overlap an optimal schedule's early job on the same machine, and each equal-length interval overlaps at most two disjoint equal-length intervals. This answers the early-job direction of the source question; the tardy-job and processing-time parameters are not resolved here.
+\end{abstract}
+\section{Problem and parameter scope}
+There are $n$ jobs on $m\geq1$ identical parallel machines. Job $j$ has a nonnegative integer release date $r_j$, due date $d_j$, and weight $w_j$; the common processing time $p$ is a nonnegative integer. All data are binary encoded. A job is early when its completion time is at most its due date. It is processed nonpreemptively on one machine over a half-open interval $[t,t+p)$ with $t\geq r_j$ and no two jobs on the same machine overlap. The objective $P|r_j,p_j=p|\sum_j w_j U_j$ is equivalent to maximizing total weight of early jobs, since $U_j=0$ for early jobs and $U_j=1$ for tardy jobs. Once the early jobs have been scheduled, all others can be processed sequentially later than all due dates and release dates, without altering the early portion. A schedule of only the selected early jobs thus suffices.
+
+Heeger and Molter \cite[Section 6, p.~15]{HM} explicitly leave the early-job and tardy-job parameterizations open after showing W[2]-hardness by machine count and several other parameterized algorithmic results. Their source treats the weighted problem. We answer the early-job direction both for constrained selection and for the parameter measured by an optimal unconstrained schedule, rather than assuming the two interpretations are equivalent. Write $N$ for the bit length of the input. We use FPT in $k$ to mean deterministic time $f(k)N^{O(1)}$ with exponent independent of $k$.
+
+\begin{theorem}\label{capped}
+Given $k\geq0$, the maximum total weight of a feasible early set of cardinality at most $k$ (or exactly $k$, returning infeasibility if necessary) can be computed, and an attaining schedule returned, in deterministic FPT time in $k$. No bound on $m,p,r_j,d_j,w_j$ is required.
+\end{theorem}
+\begin{theorem}\label{uncapped}
+For unconstrained weighted throughput optimization, let $k^*$ be the smallest number of early jobs in a maximum-weight feasible schedule. An algorithm given only the scheduling instance, not $k^*$, returns an optimal schedule in deterministic FPT time in $k^*$. In particular this is FPT in the largest feasible cardinality of an early-job set and in the unweighted optimum number of early jobs.
+\end{theorem}
+Theorem \ref{capped} also gives the threshold decision versions with a given total early weight target and exactly-$k$ or at-most-$k$ early-job cardinality constraint. For the unweighted decision of whether at least $k$ jobs can be early, it suffices to decide whether exactly $k$ can be early, since any feasible selection can be thinned. Theorem \ref{uncapped} handles weighted optimization without an externally supplied cardinality bound. No claim is made about the number of tardy jobs or about $p$ alone.
+
+The $p=0$ case is immediate: a zero-length job is early if $r_j\leq d_j$, and occupies no positive time. Select the heaviest individually feasible jobs subject to the cardinality requirement, or all feasible positive-weight jobs for unconstrained optimization. We henceforth take $p>0$. For at most $k$ we may reduce $k$ to $\min(k,n)$; exactly $k>n$ is infeasible. For $k=0$ use the empty selection.
+
+\section{A deterministic color family}
+We use the color-coding principle \cite{AYZ}: if a selected set of at most $k$ jobs receives distinct colors in $[k]=\{1,\ldots,k\}$, job uniqueness can be enforced by remembering colors rather than identities. For completeness a simple deterministic family suffices; no special splitter construction is needed.
+\begin{lemma}\label{hash}
+For $1\leq k\leq n$ a family of functions $h:[n]\to[k]$ can be enumerated in $f(k)n^{O(1)}$ time such that every subset of size at most $k$ is injectively colored by some family member.
+\end{lemma}
+\begin{proof}
+For $k=1$ use the constant function. For $k\geq2$, give jobs distinct binary strings of length $b=\lceil\log_2(n+1)\rceil$ and put $q=\binom{k}{2}$. Enumerate all subsets $L$ of at most $q$ bit positions. For fixed $L$, job $j$ has a restricted bit signature $\tau_L(j)\in\{0,1\}^{|L|}$. Enumerate every choice of $k$ distinct signatures from this alphabet, if there are that many; color those signatures $1,\ldots,k$ in lexicographic order and every other signature by color 1. This supplies explicit coloring functions on the jobs.
+
+Given a $k$-set of distinct jobs, choose for each pair one differing bit position. Their union is a set $L$ of size at most $q$ whose restricted signatures on these jobs are all distinct. Their set of $k$ signatures is among the enumerated choices, which gives an injective coloring on the selected jobs. A smaller selected set extends to a $k$-set because $k\leq n$.
+
+The number of bit-position sets is bounded by $(q+1)b^q$, and for each set there are at most $2^{qk}$ choices of signatures. Since $b\leq c(1+\log n)$ for an absolute constant $c$ and $(1+\log n)^q\leq c_q n$ for a constant depending only on $q$ (maximize $(1+x)^qe^{-x}$ for $x\geq0$), the family and its values on the $n$ jobs can be enumerated in deterministic $f(k)n^{O(1)}$ time.
+\end{proof}
+More efficient deterministic perfect-hash families from the color-coding literature could replace this construction. Only injectivity on all candidate subsets under some enumerated coloring is needed.
+
+\section{Weighted colorful single-machine dynamic programming}
+Fix a coloring $h$ from Lemma \ref{hash}. Call a schedule colorful if every color is used by at most one selected job globally. In a colorful early schedule there are at most $k$ selected jobs. First optimize over every subset of colors on one machine.
+
+We may restrict candidate completion times to
+\begin{equation}\label{times}
+ \mathcal T=\{0\}\cup\{r_j+\ell p: j\in[n],\ 1\leq \ell\leq k\}.
+\end{equation}
+This follows from the familiar left-shift normal form (compare \cite[Lemma 2]{HM}, relevant starting times for uniform processing). For a fixed sequence of selected jobs on a machine, initialize $t_0=0$ and run each successive job $j$ as soon as both the machine and job are available:
+\[
+ t_{i+1}=\max(t_i,r_j)+p.
+\]
+By induction this never completes a job later than in a feasible schedule of the same sequence, so every due date previously respected remains respected. A first job completes at $r_j+p$; each subsequent completion is either the new release date plus $p$ or the previous completion plus $p$. Since there are at most $k$ jobs on a machine, all these completions belong to \eqref{times}. They have polynomial bit length, and $|\mathcal T|\leq nk+1$ independently of magnitudes of times.
+
+For a color subset $A\subseteq[k]$ and $t\in\mathcal T$, define $D[A,t]$ as the maximum weight of any left-shifted one-machine early-job sequence containing exactly one job of each color in $A$, no other selected jobs, and completing at $t$. Use $-\infty$ for an impossible state. Initialize $D[\varnothing,0]=0$ and the other empty-subset states to $-\infty$. Process subsets in increasing cardinality. For every finite state $(A,t)$ and job $j$ with $c=h(j)\notin A$, compute $u=\max(t,r_j)+p$. If $u\leq d_j$, update
+\begin{equation}\label{transition}
+ D[A\cup\{c\},u]\leftarrow
+ \max\{D[A\cup\{c\},u],D[A,t]+w_j\}.
+\end{equation}
+Only states with $|A|<k$ are extended. All reachable $u$ belong to $\mathcal T$ by the sequence argument; an implementation may explicitly check membership without losing reachable valid extensions.
+
+By induction every finite value is attainable by a left-shifted feasible sequence with exactly the stated colors. The new job cannot already belong to the prefix since its color has not been used. Conversely any such sequence arises from its last job and preceding sequence via \eqref{transition}. Retaining the heaviest prefix at a fixed completion time and color set cannot lose a future option: jobs of unused colors are distinct from every job of any represented prefix, and future timing feasibility depends only on the previous completion time. Thus the maximum is exact. Define
+\[
+ W[A]=\max_{t\in\mathcal T}D[A,t].
+\]
+This is precisely the maximum weight for selecting exactly the colors in $A$ on one machine, or $-\infty$ if impossible. In particular $W[\varnothing]=0$. Saving predecessors gives an attaining sequence.
+
+There are at most $2^k(nk+1)$ states, each examining at most $n$ jobs. Times can be sorted and indexed by binary search in polynomial bit time. Weights and their sums have polynomial bit length. The resulting table is computed in $f(k)N^{O(1)}$ time.
+
+\section{Partitioning colors across machines}
+Let $M=\min\{m,k\}$, since a colorful early schedule uses at most $k$ nonempty machines. As machines are identical, using the first $M$ suffices. For $0\leq\ell\leq M$ let $F_\ell[A]$ be the maximum weight of a colorful schedule with exactly one job of each color in $A$, assigning them to at most $\ell$ machines. Initialize $F_0[\varnothing]=0$, $F_0[A]=-\infty$ for nonempty $A$, and use
+\begin{equation}\label{partition}
+ F_{\ell+1}[A]=\max_{B\subseteq A}
+ \bigl(F_\ell[A\setminus B]+W[B]\bigr).
+\end{equation}
+Allow $B=\varnothing$ for an unused machine. The recurrence is exact: a particular machine's color set $B$ is disjoint from all earlier machines' color sets, so their choices can be optimized independently. Combined schedules cannot reuse a physical job because each job has a unique color and each color belongs to at most one machine. Conversely splitting a feasible schedule into machines gives exactly such disjoint sets, and their individual optimal tabulated weights upper bound its weight, attained by the recurrence. This uses no bound on $m$ beyond truncation $M\leq k$. There are at most $M3^k$ subset transitions and reconstruction is immediate from saved maximizing sets.
+
+For the fixed coloring the maximum feasible weight with at most $k$ early jobs is $\max_{A\subseteq[k]}F_M[A]$; for exactly $k$ it is $F_M[[k]]$ (possibly $-\infty$). Every considered schedule is feasible in the original instance. By Lemma \ref{hash}, an optimal selected subset for either cardinality requirement is colorful under at least one enumerated coloring. Left-shifting such an optimum on each machine is legitimate and preserves weight. Taking the largest answer over the family therefore gives the exact optimum. Together with the time bounds this proves Theorem \ref{capped}. The early schedule can be extended to a full one by appending unselected jobs late on a machine; all data describe $n$ explicit jobs, so output size is polynomial.
+
+\section{Removing the unknown optimal-cardinality parameter}
+We now prove Theorem \ref{uncapped} for the actual weighted optimization problem without assuming that the input supplies a bound on the cardinality of a weighted optimum. An at-most-$k$ optimization algorithm alone might not yield a stopping rule when this parameter is unknown.
+
+Delete zero-weight jobs temporarily. They are unnecessary to achieve maximum weight and can always be appended late. This preserves optimum weight and the minimum cardinality of an optimal early set: removing an early zero-weight job preserves feasibility of the remaining early jobs and weight; any positive-job schedule can extend to all jobs with zero-weight jobs late. If no positive-weight jobs remain, all jobs can be appended late and the optimum weight is zero. Otherwise all remaining weights are strictly positive.
+
+Let $S$ be the early set of a weighted optimum of minimum cardinality $k^*$. Fix its early-job schedule, discarding tardy jobs for now. Let $T$ be any early-job set of maximum cardinality $K$ in the positive-weight instance, with a fixed feasible schedule (not necessarily maximizing weight). Label the machines consistently between the two schedules.
+\begin{lemma}\label{factor}
+For $p>0$, $K\leq3k^*$.
+\end{lemma}
+\begin{proof}
+Consider $j\in T\setminus S$ with its machine and time interval from the schedule of $T$. It must overlap an early-job interval in the schedule of $S$ on the same machine. If not, insert $j$ in its unchanged $T$ interval into the schedule of $S$, which does not affect any selected job of $S$ and respects $j$'s own release and due date. All other jobs can still be appended tardy, and $w_j>0$ would improve the objective, contradicting optimality of $S$.
+
+Charge each $j\in T\setminus S$ to one such overlapping $S$ job. On a fixed machine all $T$ intervals have length $p$ and are disjoint half-open intervals. A length-$p$ interval $[a,a+p)$ overlaps at most two of them: otherwise three distinct intervals with starts $b_1<b_2<b_3$ would satisfy $b_3\geq b_1+2p$, while overlap implies $b_1>a-p$ and $b_3<a+p$. This is a contradiction. Endpoint contacts do not count as overlaps. Thus every $S$ job receives at most two charges, giving $|T\setminus S|\leq2|S|$. Adding $|T\cap S|\leq |S|$ proves the claim.
+\end{proof}
+This employs only equal processing lengths, positive weights, and the possibility of inserting an additional job whenever its original interval is free. It requires neither a bounded machine count nor any restrictions on release dates, due dates, or weight sizes.
+
+Find $K$ algorithmically by incrementing $k$ starting at 1, calling Theorem \ref{capped} with exactly $k$ chosen early jobs required and unit test weights, until the first infeasible test (or stop if all positive jobs can be chosen). Feasibility is hereditary under thinning a selected set. Thus if not all positive jobs are schedulable early, the first infeasible test has cardinality $K+1$; this also handles $K=0$. The number and the maximum cardinality of tests are bounded by $K+1\leq3k^*+1$. Their total time is therefore FPT in $k^*$ (replace a running-time parameter function by its monotone upper bound if necessary). Now apply Theorem \ref{capped} with the actual weights and the known cap $K$. It computes an unconstrained optimum since every feasible positive-weight early set has size at most $K$. Append all remaining jobs, including original zero-weight jobs, late after the relevant dates and early schedule. The resulting algorithm proves the theorem without ever requiring $k^*$ as input. If a minimum-cardinality optimum is desired, among capped table optima of maximum weight choose the one of least realized cardinality. For color subsets this cardinality is the subset size, so ties can be compared directly.
+\section{Auxiliary unweighted extension}
+The unweighted at-least-$k$ feasibility decision also admits a simpler extension to arbitrary positive processing times $p_j$ (binary encoded) on identical parallel machines. For a fixed coloring, maintain for each color subset $A$ the earliest possible completion $e[A]$ of a feasible single-machine sequence with exactly those colors, or $+\infty$ if impossible. Put $e[\varnothing]=0$. From a finite $e[A]$ and job $j$ of unused color, update
+\[
+ e[A\cup\{h(j)\}]\leftarrow
+ \min\bigl(e[A\cup\{h(j)\}],\ \max(e[A],r_j)+p_j\bigr)
+\]
+provided the displayed candidate is at most $d_j$. This is exact by induction: for a prefix only its earliest possible completion matters for extending with unused colors, and any previously selected job has a different color from the next job. No time-state discretization is required. Use disjoint color partitions among $M=\min(m,k)$ machines, the Boolean version of \eqref{partition}. Enumerating the same color family decides existence of at least $k$ early jobs in deterministic FPT time (thin any larger selection to $k$). This is merely an auxiliary consequence of color coding, needed neither for the weighted result nor as a separate novelty claim. Retaining just an earliest completion does not account for weight tradeoffs; no weighted arbitrary-processing-time theorem is asserted.
+\section{Prior attribution and limitations}
+We credit Heeger--Molter's 2025 open question \cite{HM}, the prior relevant-time lemma for uniform processing and earlier scheduling algorithms cited there, and color coding \cite{AYZ}. Our result answers the early-job direction of Section 6, not the central open problem about common processing time alone, nor the sibling tardy-job parameterization. It does not conflict with W[2]-hardness under the machine-count parameter, since $k^*$ can grow independently of the machine count. Earlier work treated FPT in the number of early jobs without release dates and with a fixed number of machines \cite{Bar}; that does not address the full present model with arbitrary release dates and input machine count. The weighted capped result and the unbounded-parameter stopping rule are proved explicitly above. The source and priority screening is provisional rather than exhaustive priority certification.
+\begin{thebibliography}{9}
+\bibitem{HM} K. Heeger and H. Molter, Minimizing the Number of Tardy Jobs with Uniform Processing Times on Parallel Machines, \emph{STACS 2025}, LIPIcs 327, article 47, \href{https://doi.org/10.4230/LIPIcs.STACS.2025.47}{doi:10.4230/LIPIcs.STACS.2025.47}, Section 6, p.~15 and Lemma 2.
+\bibitem{AYZ} N. Alon, R. Yuster, and U. Zwick, Color-coding, \emph{Journal of the ACM} 42(4) (1995), 844--856, \href{https://doi.org/10.1145/210332.210337}{doi:10.1145/210332.210337}.
+\bibitem{Bar} F. Della Croce, V. T'Kindt, and O. Ploton, Parallel machine scheduling with minimum number of tardy jobs: Approximation and exponential algorithms, \emph{Applied Mathematics and Computation} 397 (2021), 125888, \href{https://doi.org/10.1016/j.amc.2020.125888}{doi:10.1016/j.amc.2020.125888}, Section 5 (fixed-machine, no-release-date setting).
+\end{thebibliography}
+\end{document}
