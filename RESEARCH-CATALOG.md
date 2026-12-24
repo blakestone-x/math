@@ -114,6 +114,18 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Negative answers to Peralta–Saavedra Problems 10.4 and 10.7: nonseparable real Banach space with sharp UDSP δ=ε and exactly two extremes, but C(K,Y) and Lp([0,1],Y) fail ordinary DSP for every 1<p≤∞. BLP 1965/Greim 1982 nonpointwise extreme constructions and source Lem9.12 credited. No p=1 or converse claim. No external review or definitive priority claim.
 
+## [Gnedin’s all-degree benchmark prior splitting classification](Probability/Gnedin-Benchmark-Predictor-Splitting-All-Degrees-20261224/README.md)
+
+**Internally audited:** Full signed classification of Gnedin v3 Remark7.14, extending Theorem7.13 checked through degree 8: affine family or exceptional signed cubic, with all rank-prior sizes and splitting odds/predictors. Prior reduction and exceptional cubic credited; direct WRS query unavailable, priority provisional. No external review or definitive priority claim.
+
+## [Atomless L∞ double-sphere converse counterexample](Analysis/Peralta-Saavedra-Atomless-Linfty-DSP-Converse-Counterexample-20261224/README.md)
+
+**Internally audited:** Problem10.8 negative: separable real c0-renorming fails DSP while L∞(μ,X) has DSP for every complete σ-finite non-null atomless μ; exact separable-space criterion via approximate-antipode separation. Source prior Prop3.25/Cor3.26 and Johnson Cor4 credited; no complex counterexample or sharp claim. No external review or definitive priority claim.
+
+## [Dirichlet polynomial splitting on arbitrary simplices](Probability/Gnedin-Dirichlet-Polynomial-Simplex-Splitting-20261224/README.md)
+
+**Internally audited:** For finite-dimensional Dirichlet-polynomial tilts nonzero at all simplex vertices, splitting one coordinate predictor is equivalent to splitting all predictors/all pairwise odds; positive tilts affine, signed exceptional bipartition cubics. Distinct multivariate companion, no single pair-odds or boundary-vanishing claim; priority provisional. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.
