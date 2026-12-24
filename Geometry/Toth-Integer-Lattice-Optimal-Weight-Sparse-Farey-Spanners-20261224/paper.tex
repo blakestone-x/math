@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Optimal weight of Euclidean spanners on the square integer lattice}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We close the gap in T\'oth's Theorem 2 (Minimum Weight Euclidean $(1+\varepsilon)$-Spanners, European Journal of Combinatorics 118 (2024), 103927), proving an upper bound $O(\varepsilon^{-3/4}n^2)$ on the minimum weight of a $(1+\varepsilon)$-spanner on the $n$-by-$n$ integer lattice. This matches T\'oth's prior lower bound in its range. The construction uses a sparse adaptive augmentation of a Farey fan: neighboring unimodular cones admit integer routes, consecutive short generator steps control angular error, and long omitted Farey intervals can be traversed with a single auxiliary base direction whose directional error is bounded by a derivative integral. We also give the exact finite-size order $\Theta(n^2\min\{n^3,\varepsilon^{-3/4}\})$ for all $n\ge2$ and $0<\varepsilon\le\varepsilon_0$.
+\end{abstract}
+\section{Source and result}
+Write $S_n=\{0,\ldots,n-1\}^2$. A Euclidean spanner is a graph on precisely these lattice vertices, with each edge of length equal to Euclidean distance between its endpoints. Its weight is the sum of edge lengths; its stretch is the maximum ratio of shortest graph-path length to Euclidean distance for distinct vertices. Write $W(n,\varepsilon)$ for the smallest weight of a spanner of stretch at most $1+\varepsilon$.
+
+\begin{theorem}
+For all integers $n\ge 2$ and all $0<\varepsilon\le 1$,
+\[
+ W(n,\varepsilon)=\Theta\left(n^2\min\{n^3,\varepsilon^{-3/4}\}\right)
+\tag{1}
+\]
+with absolute constants. In particular, for $n\ge C\varepsilon^{-1/4}$ the weight is $\Theta(\varepsilon^{-3/4}n^2)$.
+\end{theorem}
+
+T\'oth \cite[Theorem 2, Section 6]{Toth} obtains the upper bound $O(\varepsilon^{-1}\log(\varepsilon^{-1})n^2)$ using the SparseYao algorithm and Farey-sequence estimates and explicitly states that closing the gap to the lower bound $\Omega(\varepsilon^{-3/4}n^2)$ remains open. The lower bound is proved there in Lemma 5 for $n\ge2\varepsilon^{-1/4}$. Our matching upper bound is uniform over all $n$, and the finite-size interpolation accounts also for $n$ smaller than that regime. We credit the prior Farey tools and the empty-slab lower criterion in \cite{Toth}; the new part is the sparse generator construction and its matching total weight. The separate general worst-case unit-square point-set problem was already solved by \cite[Theorem 1]{Toth} and is not claimed here.
+
+\section{A finite set of lattice generators}
+We construct a finite set $\mathcal G$ of vectors in the first octant $\{(x,y):0\le y\le x\}$ such that every nonzero integer vector $v$ in that octant is a sum of elements of $\mathcal G$ with total Euclidean length at most $(1+\varepsilon)|v|$, and
+\[
+ \sum_{g\in\mathcal G}|g|\le C\varepsilon^{-3/4}.
+\tag{2}
+\]
+Extending by the eight octant symmetries gives the desired graph: for every lattice vertex $p$ include the edge from $p$ to $p+g$ whenever $g$ is a generator in any octant and both endpoints belong to $S_n$. Since the decomposition in the first octant uses only nonnegative coordinate increments, the intermediate vertices lie in the coordinate rectangle between its two endpoints, hence remain in $S_n$ after rotating or reflecting to any other octant as well. The global weight is at most $8n^2\sum_{g\in\mathcal G}|g|$, so (2) suffices.
+
+Set the integer
+\[
+ N=\lceil10\varepsilon^{-1/4}\rceil.
+\]
+The base fan consists of the primitive integer vectors $(q,p)$ for all reduced fractions $p/q\in[0,1]$ with $1\le q\le N$, in increasing slope order (the Farey sequence of order $N$). Include them all in $\mathcal G$. Their sum of lengths is at most
+\[
+ \sum_{q=1}^N(q+1)\sqrt2\,q=O(N^3).
+\]
+For each neighboring pair of Farey fractions their corresponding primitive vectors $a,b$ form an integer unimodular basis (determinant $\pm1$), and their first coordinates sum to more than $N$. These classical Farey neighbor properties are recalled in \cite[Section 6.1]{Toth}. For each such pair, choose $a$ to be the one with smaller first coordinate (break ties arbitrarily), and $b$ the other, regardless of slope order. Set $A=|a|$, $B_0=(a/A)\cdot b$ and for a nonnegative integer $j$ let
+\[
+ g_j=b+j a,\qquad B_j=B_0+jA.
+\]
+Both base vectors have nonnegative coordinates in the first octant. In particular $B_0\ge |b|/\sqrt2\ge N/(2\sqrt2)$, and $1\le A\le\sqrt2 N$. The absolute transverse component of every $g_j$ relative to the direction $a$ is $1/A$, by unimodularity. Thus
+\[
+ |g_j|=\sqrt{B_j^2+A^{-2}},\qquad
+ B_j\le |g_j|\le 2B_j.
+\tag{3}
+\]
+The latter inequality follows from $B_j\ge N/(2\sqrt2)>1$, $A\ge1$.
+
+Set $H=N^2/A$ and let $J=\max\{0,\lceil(H-B_0)/A\rceil\}$. Then $B_J\ge H$ and, if $J>0$, $B_J<H+A$. If $J=0$, no augmentation is needed for this cone. Otherwise start at $j=0$ and recursively move to
+\[
+ j'=\min\{J,\ j+\max(1,\lfloor c_0\varepsilon A B_j^3\rfloor)\},
+ \qquad c_0=1/100.
+\tag{4}
+\]
+Include $g_{j'}$ for each selected index. The process reaches $J$ after finitely many strictly increasing integer steps. The initial generator $g_0=b$ belongs to the base fan; we allow overcounting it in cost estimates.
+
+\section{Stretch in each unimodular cone}
+We use the elementary angle fact: if a collection of vectors lies in an angular sector of width $\theta<\pi$, their sum has projection on the midpoint direction at least the sum of their lengths times $\cos(\theta/2)$. Consequently the route obtained by adding them has ratio at most $\sec(\theta/2)$ to the norm of their sum. In particular if $\theta\in[0,\pi/4]$ and $\sin^2\theta\le \varepsilon/2$, then $\sec(\theta/2)\le1+\varepsilon$. For example
+\[
+ \cos^2(\theta/2)=(1+\sqrt{1-\sin^2\theta})/2
+ \ge1-\sin^2\theta/2
+\]
+and thus $\cos(\theta/2)\ge1-\sin^2\theta/2$, whose reciprocal is at most $1+\varepsilon$ under the displayed assumption and $\varepsilon\le1$.
+
+Let $v$ be a nonzero integer vector in the closed cone spanned by one adjacent base pair $a,b$. As $a,b$ form a unimodular basis and $v$ lies in their nonnegative real cone, the unique coefficients in $v=ka+lb$ are nonnegative integers. If $l=0$, repeat $a$ exactly $k$ times, attaining the Euclidean length. Suppose $l>0$ and put $x=k/l\ge0$. We show there is a decomposition into the selected generators.
+
+If $x\ge J$, represent
+\[
+ v=l g_J+(k-lJ)a.
+\]
+Both coefficients are nonnegative integers. Since $A|g_J|\ge A B_J\ge N^2$ and $|\det(a,g_J)|=1$, the angle between $a$ and $g_J$ has sine at most $N^{-2}$, whose square is at most $\varepsilon/2$ by the definition of $N$. The angle fact proves the desired stretch. This case also covers an unaugmented cone $J=0$.
+
+Otherwise $x<J$, and there are successive selected indices $j<j'$ with $j\le x<j'$. If $j'=j+1$, put $k'=k-lj\in\{0,\ldots,l-1\}$. Then
+\[
+ v=(l-k')g_j+k'g_{j+1}.
+\]
+The determinants of these consecutive integer vectors have absolute value one; their lengths are both at least $|b|\ge N/2$ because $a,b$ are acute. Their angle sine is therefore at most $4/N^2$, with square at most $\varepsilon/2$. All vectors remain in the first octant, so the angle fact applies and establishes the stretch, including $x=j$.
+
+In the final case $j'-j\ge2$, use
+\[
+ v=l g_j+(k-lj)a.
+\]
+This is again an exact nonnegative integer decomposition. To bound its length write, for real $t\ge0$,
+\[
+ f(t)=|b+t a|=\sqrt{(B_0+tA)^2+A^{-2}}.
+\]
+By differentiation and rationalisation, for $t\ge j$,
+\[
+ 0\le A-f'(t)
+ =A\left(1-\frac{B_0+tA}{\sqrt{(B_0+tA)^2+A^{-2}}}\right)
+ \le\frac{1}{2A(B_0+tA)^2}
+ \le\frac{1}{2A B_j^2}.
+\]
+Here $1-(1+u)^{-1/2}\le u/2$ for $u\ge0$. Formula (4) with step at least two implies $j'-j\le c_0\varepsilon A B_j^3$ even if the last step was capped. The route's length divided by $l$ exceeds the length $f(x)$ of the normalised displacement by at most
+\[
+ f(j)+(x-j)A-f(x)
+ =\int_j^x(A-f'(t))\,dt
+ \le\frac{j'-j}{2AB_j^2}
+ \le\frac{c_0}{2}\varepsilon B_j
+ \le\varepsilon f(x).
+\]
+Thus the total route length is at most $(1+\varepsilon)|v|$. This argument does not require unselected intermediate primitive vectors, and is the reason a sparse rather than a full mediant chain is sufficient.
+
+All nonzero integer vectors in the first octant lie in at least one neighboring base cone (or on its boundary), so this proves the required routing property. Repeated additions are allowed in the graph; since all generated increments are nonnegative in the first octant, their partial sums never pass the final coordinate rectangle. Therefore the route exists inside every finite square $S_n$, even if some generators are longer than its side (no used generator can exceed the relevant displacement coordinatewise).
+
+\section{Weight of the sparse augmentation}
+Fix a base cone with smaller-denominator vector $a$, length $A$. We count the selected integer indices $j$ by dyadic bins for $B_j$. We may omit cones with $J=0$ from the extra cost. If $J>0$, then
+\[
+ B_0\le B_j\le B_J<H+A\le 3H=3N^2/A,
+\]
+using $A^2\le2N^2$. Also $B_j>1$. For an arbitrary real $T>0$, consider the dyadic bin $[T,2T)$ where $T$ runs through integer powers of two. The selected projections in that bin form a consecutive subsequence of the increasing list. Apart from the very last selected projection of the full list (which can only shorten one step), every consecutive step originating in this bin satisfies
+\[
+ B_{j'}-B_j
+ = A\max(1,\lfloor c_0\varepsilon A B_j^3\rfloor)
+ \ge A\max(1,c_0\varepsilon A T^3/2).
+\]
+The elementary inequality $\max(1,\lfloor u\rfloor)\ge\max(1,u/2)$ holds for all $u\ge0$. Consequently, the number of selected projections in the bin is at most
+\[
+ 2+\frac{T}{A\max(1,c_0\varepsilon A T^3/2)}.
+\]
+The extra additive one beyond ordinary spacing accounts for a potentially capped final index. By (3), the sum of lengths of the generators in this bin is therefore bounded by an absolute constant times
+\[
+ T+\min\left\{\frac{T^2}{A},\frac{1}{\varepsilon A^2 T}\right\}.
+\]
+Every occupied bin has $T\le B_J\le3N^2/A$, so the sum of its first terms over dyadic bins is $O(N^2/A)$. To sum the second terms, allow all dyadic $T$ from zero to infinity and split at $T_*=(\varepsilon A)^{-1/3}$. Below $T_*$ sum the geometric series $T^2/A$; above it sum the geometric series $1/(\varepsilon A^2T)$. Both are of order $\varepsilon^{-2/3}A^{-5/3}$. Thus the weight of all selected generators in this cone is at most
+\[
+ C_1\left(\frac{N^2}{A}+\varepsilon^{-2/3}A^{-5/3}\right).
+\tag{5}
+\]
+Each primitive base vector of denominator $q$ can be chosen as $a$ for at most its two incident cones; there are at most $q+1$ such vectors, and $A\ge q$. Summing (5) over the cones, including the base fan, yields
+\[
+ \begin{aligned}
+ \sum_{g\in\mathcal G}|g|
+ &\le C_2N^3+
+ C_3\sum_{q=1}^N(q+1)
+      \left(\frac{N^2}{q}+\varepsilon^{-2/3}q^{-5/3}\right)\\
+ &\le C_4\left(N^3+\varepsilon^{-2/3}N^{1/3}\right)
+ =O(\varepsilon^{-3/4}),
+ \end{aligned}
+\]
+using $\sum_{q\le N}q^{-2/3}=O(N^{1/3})$, $N=\lceil10\varepsilon^{-1/4}\rceil$. Duplicate generators can be merged and only decrease the weight. This proves (2) and the $O(\varepsilon^{-3/4}n^2)$ upper bound. The complete graph also has stretch one and weight $O(n^5)$ (at most $n^4/2$ edges each of length at most $\sqrt2 n$). Choosing the better graph gives the upper bound in (1).
+
+\section{Lower bound, including the finite-size crossover}
+We recapitulate the elementary empty-slab criterion behind T\'oth's prior Lemma 5 to treat all $n\ge2$ uniformly. If $v$ is a primitive nonzero integer vector of length $D$ and endpoints $p,p+v$ are lattice points, every off-line lattice point has perpendicular distance to their line at least $1/D$: its determinant with $v$ based at $p$ is a nonzero integer. The ellipse of points $z$ with $|z-p|+|z-(p+v)|\le(1+\varepsilon)D$ has semiminor axis $D\sqrt{2\varepsilon+\varepsilon^2}/2$. If $D^2\le \frac14\varepsilon^{-1/2}$ this axis is $<1/D$ for $0<\varepsilon\le1$. On their line, primitivity means there are no lattice points in the open segment and any other lattice point outside the segment is at least one spacing $D$ beyond an endpoint, yielding total distance at least $3D>(1+\varepsilon)D$. Thus the ellipse contains no other lattice vertex. Every graph path with an intermediate vertex has length exceeding the permitted bound, so the edge of displacement $v$ is mandatory.
+
+Put $K=\lfloor \min(n/4,\varepsilon^{-1/4}/4)\rfloor$. For $K\ge2$ consider integer vectors $(a,b)\in\{1,\ldots,K\}^2$. They have $D^2\le2K^2\le\varepsilon^{-1/2}/8$, so all primitive among them are mandatory whenever endpoints lie in $S_n$. At least $K^2(1-\sum_{d=2}^{\infty}d^{-2})\ge K^2/4$ of these vectors are primitive: the count divisible by some $d\ge2$ in both coordinates is at most $\sum_{d=2}^K\lfloor K/d\rfloor^2$, and $\sum_{d=2}^\infty d^{-2}\le1/4+\int_2^\infty t^{-2}dt=3/4$. At most $K^2/16$ vectors have both coordinates $\le K/4$, so at least $3K^2/16$ primitive vectors have length $\ge K/4$. Each contributes at least $(n-K)^2\ge9n^2/16$ distinct increasing-coordinate translates to the finite square. There is no double-counting across displacements with positive coordinates since every such unordered edge has exactly one increasing-coordinate orientation. Hence the mandatory total weight is $\Omega(n^2K^3)$, which is $\Omega(n^2\min\{n^3,\varepsilon^{-3/4}\})$ because $K\ge2$ implies $\lfloor\min(n,\varepsilon^{-1/4})/4\rfloor\ge\min(n,\varepsilon^{-1/4})/8$. If $K<2$, the quantity $\min(n,\varepsilon^{-1/4})$ is bounded by $8$, and every connected graph on $n^2$ lattice points has at least $n^2-1$ edges each of unit length or more. This supplies the same order up to an absolute constant for $n\ge2$. The lower proof only extends the finite-size range of the prior mandatory-edge argument; we do not claim novelty on the asymptotic lower exponent.
+
+\section{Prior work}
+The explicit open gap is stated immediately after Theorem 2 of \cite{Toth} (arXiv:2206.14911v3, lines 78--87); its Theorem 33 proves the previous $O(\varepsilon^{-1}\log(\varepsilon^{-1})n^2)$ upper. The Farey-sequence facts and earlier uses in analysing Yao/SparseYao graphs are credited to \cite[Section 6]{Toth}. Our upper construction differs by the adaptive mediant-index skips (4), exact integer decomposition and derivative deficit estimate, rather than a cone-nearest-neighbor algorithm. Indexed searches on December 24, 2026 of the original title, lattice spanner gap, matching exponent, Farey spanner terms, and World Research State domain did not identify a matching upper theorem. Direct World Research State coverage was not verified, and priority remains provisional. The statement concerns graph spanners on finite square sections without Steiner points; no higher-dimensional extension is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{Toth} C. D. T\'oth, Minimum Weight Euclidean $(1+\varepsilon)$-Spanners, European J. Combinatorics 118 (2024), 103927, \url{https://doi.org/10.1016/j.ejc.2024.103927}, arXiv:2206.14911v3, \url{https://arxiv.org/html/2206.14911v3}.
+\end{thebibliography}
+\end{document}

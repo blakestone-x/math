@@ -390,6 +390,30 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Tóth's integer lattice spanner weight gap: sharp finite-size order](Geometry/Toth-Integer-Lattice-Optimal-Weight-Sparse-Farey-Spanners-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Complete candidate answer to Tóth 2024 Theorem 2 explicit open gap: W(n,ε)=Θ(n² min(n³,ε^-3/4)) for all n≥2, 0<ε≤1. New adaptive Farey skip routing matches Tóth prior lower. Analytic proof plus exact regression; no greedy or higher-dimensional lattice claim.
+
+[Manuscript PDF](Geometry/Toth-Integer-Lattice-Optimal-Weight-Sparse-Farey-Spanners-20261224/paper.pdf) · [Audit 1](Geometry/Toth-Integer-Lattice-Optimal-Weight-Sparse-Farey-Spanners-20261224/AUDIT-1.md) · [Audit 2](Geometry/Toth-Integer-Lattice-Optimal-Weight-Sparse-Farey-Spanners-20261224/AUDIT-2.md)
+
+## [Tóth's unit-cube Steiner spanner problem in every dimension](Geometry/Toth-All-Dimensional-Minimum-Weight-Steiner-Spanners-Unit-Cube-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Complete ambient total-weight candidate for every fixed d≥2: worst and expected optimum Θ_d(min(n², ε^{-(d²−1)/(2d)} n^{(d−1)/d})); addresses Tóth 2024 §7 and Aldous–Lando planar Steiner exponent questions. Bhore et al directional transform and Tóth no-Steiner worst bound credited. v3 typo-only delta, no mathematical change.
+
+[Manuscript PDF](Geometry/Toth-All-Dimensional-Minimum-Weight-Steiner-Spanners-Unit-Cube-20261224/paper.pdf) · [Audit 1](Geometry/Toth-All-Dimensional-Minimum-Weight-Steiner-Spanners-Unit-Cube-20261224/AUDIT-1.md) · [Audit 2](Geometry/Toth-All-Dimensional-Minimum-Weight-Steiner-Spanners-Unit-Cube-20261224/AUDIT-2.md)
+
+## [Aldous–Lando's random graph-spanner weight exponent in every dimension](Geometry/Aldous-Lando-All-Dimensional-Graph-Average-Sharp-Weight-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+For n independent uniform cube points, expected optimal total graph-spanner weight matches Steiner order, including sharp finite-size crossover. Completes three of four exponent orders when combined with Steiner and prior Tóth graph worst exponent double. Not graph-only worst novelty, not universality of constants.
+
+[Manuscript PDF](Geometry/Aldous-Lando-All-Dimensional-Graph-Average-Sharp-Weight-20261224/paper.pdf) · [Audit 1](Geometry/Aldous-Lando-All-Dimensional-Graph-Average-Sharp-Weight-20261224/AUDIT-1.md) · [Audit 2](Geometry/Aldous-Lando-All-Dimensional-Graph-Average-Sharp-Weight-20261224/AUDIT-2.md)
+
 ## [Aldous Bayesian graph Laplacian: exact relative spectral concentration and observation-time criteria](Probability/Aldous-Bayesian-Laplacian-Spectral-Gap-Uniform-Observation-Time-20261224/README.md)
 
 **Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.

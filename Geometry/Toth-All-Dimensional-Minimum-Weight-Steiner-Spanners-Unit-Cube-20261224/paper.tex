@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\title{Minimum-weight Steiner spanners in the unit cube: sharp bounds in every Euclidean dimension}
+\author{Blake Stone (AI-assisted research; candidate for independent checking)}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For $n\ge2$ terminals in the Euclidean unit cube in fixed dimension $d\ge2$, we prove that the worst-case minimum weight of a Steiner $(1+\epsilon)$-spanner is of order $\min\{n^2,\epsilon^{-(d^2-1)/(2d)}n^{(d-1)/d}\}$, and the same holds for the independent-uniform average case. This answers the Steiner unit-cube question explicitly left for future work by T\'oth (2024), and extends the planar $3/4$ density exponent of the Aldous--Lando companion. The proof combines angular packings of occupied thin corridors with regular-simplex oblique coordinate bases and sparse multiscale grids. The finite-size estimate is uniform in $n$ and small $\epsilon$. Unlike spanner lightness, the normalization is by ambient cube volume rather than the actual MST length of a given point set.
+\end{abstract}
+\section{Setting and theorem}
+Fix an integer $d\ge2$. Let $Q_{n,d}=[0,n^{1/d}]^d$ and let $z$ consist of $n$ terminal locations in that cube. A Steiner network is a connected finite union of straight segments containing the terminals, with extra junctions allowed. Its length is its one-dimensional geometric length (the sum of segment lengths after removing duplicates and subdividing at intersections), and its stretch is the maximum over distinct terminal locations of shortest-network-path length divided by Euclidean distance. Write $\psi_{n,d}(z,s)$ for the infimum admissible length divided by $n$ among networks of stretch at most $s$. Let
+\[
+ A_{n,d}(s)=E\psi_{n,d}(Z,s),\qquad
+ W_{n,d}(s)=\sup_z\psi_{n,d}(z,s),
+\]
+where $Z$ comprises $n$ iid uniforms in $Q_{n,d}$ and the supremum is over arbitrary $n$-terminal configurations. These definitions extend Aldous--Lando's area-$n$ plane setting \cite{AL}. The plane existence of limits is their result; for dimensions $d\ge3$ we do not require or assert existence of the corresponding limits, and use liminf and limsup explicitly.
+
+\begin{theorem}
+For each $d\ge2$ there are $0<c_d<C_d<\infty$ and $\epsilon_d>0$ such that, for every integer $n\ge2$ and $0<\epsilon<\epsilon_d$,
+\[
+ c_d\min\{n^{1+1/d},\epsilon^{-\alpha_d}\}
+ \le A_{n,d}(1+\epsilon)\le W_{n,d}(1+\epsilon)
+ \le C_d\min\{n^{1+1/d},\epsilon^{-\alpha_d}\},
+ \quad \alpha_d=\frac{d^2-1}{2d}.
+ \tag{0}
+\]
+In the unit cube, rescaling lengths by $n^{-1/d}$ and multiplying out the normalization by $n$, this says that both the independent-uniform expected minimum weight and the worst-case minimum weight are
+\[
+ \Theta_d\!\left(\min\{n^2,\epsilon^{-\alpha_d}n^{(d-1)/d}\}\right).
+\]
+Thus the source small-stretch density conclusion holds for all subsequential lower and upper limits as $n\to\infty$ first and $\epsilon\downarrow0$ thereafter. No existence of higher-dimensional volume limits is needed.
+\end{theorem}
+
+All constants denoted by a subscript $d$ may change from line to line and depend only on dimension. Coincident terminal locations may be merged for the route constraint, while keeping the original ambient cube and length normalization $n$.
+
+\section{Angular packing lower bound}
+Let $\eta=\sqrt\epsilon$, $r=\min\{\eta^{-(d-1)/d},b_d n^{1/d}\}$ and $w=\eta r$, where $b_d>0$ is a sufficiently small dimension-dependent constant chosen below. Write $\rho=rw^{d-1}=\eta^{d-1}r^d\le1$. Choose an unoriented unit direction $e$, with one representative orientation, and any orthonormal frame of its orthogonal complement. In those coordinates define an open corridor
+\[
+ R=(-5r,5r)\times(-10w,10w)^{d-1}
+\]
+and two endpoint subboxes
+\[
+ R_- =(-2r,-r)\times(-w/(4\sqrt{d-1}),w/(4\sqrt{d-1}))^{d-1},
+\quad
+ R_+ =(r,2r)\times(-w/(4\sqrt{d-1}),w/(4\sqrt{d-1}))^{d-1}.
+\]
+The corridor has volume $V_d\rho$, where $V_d=10\cdot20^{d-1}$, and each endpoint subbox has volume $v_d\rho$ where $v_d=(2\sqrt{d-1})^{-(d-1)}>0$. If both contain terminals $p,q$, the distance $D=|q-p|$ is between $2r$ and $5r$, and its unit chord direction $v=(q-p)/D$ makes angle at most $\eta/4$ with $e$, since their transverse difference has Euclidean norm at most $w/2$.
+
+Any path of length $L\le(1+\epsilon)D$ from $p$ to $q$ lies within the prolate ellipsoid with foci $p,q$ and major diameter $(1+\epsilon)D$: each path point has sum of distances to endpoints at most $L$. Relative to the midpoint $m$ and decomposition along $v$ and $v^\perp$, a point of this ellipsoid has longitudinal coefficient of absolute value at most $(1+\epsilon)D/2\le3r$, and orthogonal component of norm at most $D\sqrt{2\epsilon+\epsilon^2}/2\le5w$ for sufficiently small $\epsilon$. The midpoint has longitudinal $e$ coordinate at most $r/2$ in absolute value, and transverse norm at most $w/4$. Therefore the path has $e$ coordinate of absolute value at most $r/2+3r+5w<5r$ for small $\eta$, and transverse norm at most $w/4+3r(\eta/4)+5w<10w$. Its entire trajectory lies strictly in $R$.
+
+For the oriented unit tangent $\tau$ along the arclength parametrization of a simple shortest path,
+\[
+ \int(1-\langle\tau,v\rangle)\,d\ell=L-D\le\epsilon D.
+\]
+An angle from $v$ larger than $4\eta$ costs at least $32\epsilon/\pi^2$ per unit length by $1-\cos a\ge2a^2/\pi^2$ on $[0,\pi]$. Such directions account for at most $\pi^2 D/32<D/2$ length. At least $D/2\ge r$ of the route has tangent within $5\eta$ of $e$, and hence its unoriented segment directions are within $5\eta$ of the line of $e$. A shortest path can be chosen simple after subdividing network segments at intersection points or intervals; it does not reuse geometric length. Thus each occupied corridor forces at least $r$ length inside it in this narrow direction cap.
+
+We use the elementary packing and covering fact for unoriented directions, i.e. the real projective sphere $\mathbb S^{d-1}/\{\pm1\}$ with the acute line-angle metric. The normalized surface measure of a metric ball of radius $a$ is between constants depending on $d$ times $a^{d-1}$ for $a$ sufficiently small, by spherical coordinates (equivalently two opposite spherical caps). A maximal $a$-separated set has disjoint radius-$a/2$ balls and covering radius $a$, so its cardinality is both $O_d(a^{1-d})$ and $\Omega_d(a^{1-d})$. Choose a maximal $12\eta$-separated set of directions. There are at least $c_d\eta^{-(d-1)}$ of them and their radius-$5\eta$ caps are pairwise disjoint.
+
+For each direction tile by translates of its orthonormal corridor boxes, counting only those with closure in $Q_{n,d}$. The corridor diameter is at most $D_dr$ for a constant depending only on dimension since $w\le r$. Choose $b_d$ so that $D_db_d\le1/4$. The cube shrunken by a boundary margin of one box diameter then has side at least $n^{1/d}/2$ and is covered by fully contained tiles. Thus the number of these tiles is at least $n/(2^d V_d\rho)$. Their interiors are disjoint. Set $v=v_d\rho$; then $0<v\le1/2$. For any fixed fully contained tile, the iid probability that precisely one terminal lies in each of the two endpoint subboxes and every other terminal lies outside them is
+\[
+ n(n-1)(v/n)^2(1-2v/n)^{n-2}\ge c v^2\quad(n\ge2).
+\]
+Indeed $(n-1)/n\ge1/2$ and, since $2v\le1$, $(1-2v/n)^{n-2}\ge(1-1/n)^n\ge1/4$ for $n\ge2$. The latter elementary bound follows for example by monotonicity of $(1-1/n)^n$ for real $n\ge2$, since the derivative of its log is $\log(1-1/n)+1/(n-1)\ge0$. This is a lower bound for the probability that both boxes are occupied. Every admissible network has length at least $r$ times the total number of occupied corridors over the selected direction tilings: within one family the charges use disjoint interiors, and across families they use disjoint direction caps. The direction of every nonzero road segment is unique modulo sign and intersections carry no length after subdivision. Independence between boxes or families is not needed. Taking expectation and dividing by $n$, the lower bound is
+\[
+ A_{n,d}(1+\epsilon)\ge
+ c_d\,\eta^{-(d-1)}\,\frac{1}{\rho}\,r\,\rho^2
+ =c_dr^{d+1}
+ \ge c'_d\min\{n^{1+1/d},\epsilon^{-(d^2-1)/(2d)}\}.
+\]
+Here the first constant absorbs $v_d$ and the tile count constant, and the last absorbs $b_d^{d+1}$. This holds also in the regime of extremely small $\epsilon$ for fixed $n$, where the best possible upper order is the complete graph weight.
+
+\section{Regular-simplex oblique coordinates}
+Put $\delta=\sqrt\epsilon/2$. For an oriented unit vector $e$, choose $d$ unit vectors $v_1,\ldots,v_d$ in $e^\perp$ forming a regular simplex, so
+\[
+ \sum_{j=1}^d v_j=0,\qquad
+ \sum_{j=1}^d v_jv_j^{\mathsf T}=\frac{d}{d-1}P_{e^\perp}.
+\]
+For existence, take the normalized vectors $E_j-d^{-1}(1,\ldots,1)$ in the sum-zero hyperplane of $\mathbb R^d$ and apply an orthogonal isometry to $e^\perp$. Let $F:\mathbb R^d\to\mathbb R^d$ have columns $b_j=\cos\delta\, e+\sin\delta\,v_j$, all unit vectors. Then
+\[
+ FF^{\mathsf T}=d\cos^2\delta\,ee^{\mathsf T}
+       +\frac{d}{d-1}\sin^2\delta\,P_{e^\perp},
+\quad
+ |\det F|=\sqrt d\,\cos\delta
+ \Big(\frac d{d-1}\Big)^{(d-1)/2}\sin^{d-1}\delta
+ \asymp_d\delta^{d-1}.
+ \tag{1}
+\]
+In particular the map is invertible, and an axis grid edge of parameter length $h$ maps to a physical edge of exactly that length.
+
+Let $q-p=xe+y$ with $y\perp e$, $D=|q-p|$, and oriented angle $\phi\le \delta/(4(d-1))$ from $e$. Its parameter coordinate increments are
+\[
+ u_j=\frac{x}{d\cos\delta}+
+         \frac{d-1}{d\sin\delta}\langle v_j,y\rangle .
+ \tag{2}
+\]
+Indeed summing the corresponding $u_jb_j$ gives $xe+y$ by the displayed simplex identities. Since $x/\cos\delta\ge D$, $\|y\|\le D\delta/(4(d-1))$, and $\sin\delta\ge\delta/2$ for $\delta\le1/2$, every $u_j$ is between $D/(2d)$ and $2D/d$ (using $1/\cos\delta<3/2$). Therefore they are positive and their ratio is at most four. Any coordinatewise nondecreasing path from $F^{-1}p$ to $F^{-1}q$ using axis edges has physical length
+\[
+ \sum_j u_j=\frac{x}{\cos\delta}\le(1+\epsilon)D.
+ \tag{3}
+\]
+Here $\cos\delta\ge1-\epsilon/8$, and $(1-\epsilon/8)^{-1}\le1+\epsilon$ for $\epsilon\le1$.
+
+Choose a set of unoriented lines covering all line directions with radius $\delta/(4(d-1))$; the spherical packing argument above gives a set of cardinality at most $C_d\delta^{-(d-1)}$. For each choose one orientation and its associated map $F$. For every pair of terminals there is one such map for which, after possibly interchanging the two terminals, (2)--(3) apply.
+
+\section{Sparse multiscale grid construction in one coordinate system}
+Fix one map $F$ and let $a=\delta^{-(d-1)/d}$. At each mesh $h=a/2^k$ in the parameter plane $\mathbb R^d$, use the standard cubic lattice grid. For every terminal include two monotone axis paths of length at most $dh$ each, connecting the terminal to its grid corners obtained by simultaneously rounding all coordinates up and all down. These connectors are available even if some terminal coordinates equal grid levels. At base mesh $h=a$, include all edges of every grid cell whose physical image intersects the enlarged original cube
+\[
+ Q'=[-K_d n^{1/d},(K_d+1)n^{1/d}]^d,\qquad K_d=2\sqrt d+1.
+\]
+Each physical grid cell is a parallelepiped of volume $|\det F|a^d$, diameter at most $da$, and at most $d2^{d-1}$ edges of length $a$. Distinct cell interiors are disjoint. The union of included physical cells lies inside the cube obtained by adding a margin $da$ around $Q'$. Therefore by (1) their total edge length is bounded by
+\[
+ C_d\frac{(n^{1/d}+a)^d}{\delta^{d-1}a^{d-1}}.
+ \tag{4}
+\]
+This physical-cell volume calculation is crucial: one does not bound the number of cells by an excessively large axis-aligned enclosure in oblique coordinates.
+
+At each finer dyadic mesh include only edges of cells whose closed parameter cells intersect an $\ell^\infty$ box of radius $18h$ about at least one terminal. Such a region meets at most $38^d$ closed cells for each terminal (interval length $36h$ in each coordinate). Thus these grid edges cost $O_d(nh)$ per scale, with the same order for all terminal rounding connectors. The finite number of scales is chosen so that the final mesh is at most the smallest positive terminal separation divided by $4d$ (when only one distinct location exists all route constraints are trivial). The total length of all fine grids and all rounding connectors including base is $O_d(na)$ by geometric summation. This bound is independent of how tiny the separation is; all grids are finite because all base and local regions are bounded and there are finitely many terminals and scales.
+
+Take a terminal pair satisfying (2) in this direction, and orient it so its increments are all positive. If $\min_j u_j\ge2a$, use the base mesh. Otherwise choose the largest dyadic fine mesh $h\le\min_j u_j/2$, which exists by the cutoff and $u_j\ge D/(2d)$. Rounding the smaller terminal up and the larger down gives ordered grid corners in every coordinate, since the difference in that coordinate is at least $2h$. Follow the first terminal's up-rounding connector, any coordinate-increasing lattice path between the corners, and the reversed down-rounding connector to the second terminal. The path is contained in the closed parameter rectangle determined by the two terminals.
+
+At the base scale this rectangle maps inside $Q'$: any of its points has physical distance at most $\sum_j u_j\le(1+\epsilon)D\le2\sqrt d\,n^{1/d}$ from the smaller terminal. Hence every lattice edge on the path belongs to the included base cells. At a finer scale, largest-mesh selection implies $\min_j u_j<4h$, so $\max_j u_j<16h$. Thus every lattice edge of the rectangle lies within parameter distance $16h$ of the smaller terminal and is among the selected local-cell edges. Both rounding connectors are present. This rigorously supplies a monotone route of physical length bounded by (3), with no separation or placement assumption about the terminals.
+
+Taking the union over all chosen direction systems gives a finite network containing a route for every terminal pair. Its length is no greater than the sum of the individual length bounds. Any components not containing a terminal can be discarded because all terminals have pairwise routes. If desired, roads outside $Q_{n,d}$ can be projected into that cube by Euclidean nearest-point (coordinate clipping) projection, which is piecewise linear on each segment, fixes terminals and is nonexpansive, hence increases neither total length nor path lengths. Intersections may be subdivided into junctions without increasing length. No assertion of a bound on the number of junctions independent of the terminal spread is needed.
+
+If $n^{1/d}\ge a$, formula (4) is at most $C_dn/(\delta^{d-1}a^{d-1})$. Combining with the fine-scale bound, multiplying by the number of directions and dividing by $n$ gives, uniformly over configurations,
+\[
+ W_{n,d}(1+\epsilon)
+ \le C_d\delta^{-(d-1)}
+       \left(a+\frac1{\delta^{d-1}a^{d-1}}\right)
+ = C_d\epsilon^{-(d^2-1)/(2d)}
+\]
+because $a^d=\delta^{-(d-1)}$. Independently, the complete graph on the distinct terminal locations has stretch one and total length at most $\frac12 n(n-1)\sqrt d\,n^{1/d}$, so its normalized length is at most $C_dn^{1+1/d}$ for every $n$. If $n^{1/d}<a$, this latter bound is at most $C_da^{d+1}=C'_d\epsilon^{-\alpha_d}$. In both regimes, taking the better available bound proves the upper minimum in (0). Together with the lower estimate and the elementary average--worst comparison this proves the theorem.
+
+\section{Prior art and scope}
+The companion planar manuscript answers the original two-dimensional Steiner-network exponent question of Aldous--Lando \cite{AL}; their Corollary 6.5 already proved the planar average upper bound $O(\epsilon^{-3/4})$. The more recent T\'oth \cite[Theorem 1]{Toth} proves that for ordinary graph spanners without Steiner points the tight worst-case unit-cube weight has exponent $(d^2-1)/d$ in its asymptotic range. The concluding discussion of that paper (arXiv p.25, printed p.24 in zero-based PDF indexing) explicitly leaves the minimum weight of a Steiner $(1+\epsilon)$-spanner in the $d$-dimensional unit cube as future work, separately from the lattice-only question. Theorem (0) answers the former, with exactly half the non-Steiner exponent in the ambient-density regime; we do not claim a new graph-spanner result or resolve the graph-only average case or the Steiner lattice-only question.
+
+Classical directional spanners and grid methods, the direction/ellipsoid charging tools of Bhore--T\'oth \cite{BT}, and Le--Solomon's Steiner-spanner work \cite{LS} are relevant priors. Bhore et al.\ \cite[Section 3, Lemmas 12--13]{Noncross} explicitly use planar oblique linear transformations sending two nearby directional unit vectors to the orthogonal axes, direction families spaced by order $\sqrt\epsilon$, and refined balanced-box-decomposition networks for near-optimal \emph{edge count}. We credit that established transform technique; the present proof instead balances physical cell volume and terminal-local dyadic grid lengths to bound total geometric weight, then uses the regular-simplex basis in higher dimensions. The contemporary 2026 discussion \cite{Noncross} notes the lightness lower $\Omega(\epsilon^{-d/2})$ and upper $\widetilde O(\epsilon^{-(d+1)/2})$ for $d\ge3$ (the planar lightness is $\Theta(\epsilon^{-1})$). This does not contradict the present smaller exponent because lightness divides by MST length of the particular configuration, which can be arbitrarily small in a volume-$n$ cube; our bound is on total length per ambient volume. We make no claim that our network is a better general lightness-ratio spanner or that its edge count is optimal.
+
+Searches on December 24, 2026 for higher-dimensional density-normalized stretch--length tradeoffs, Aldous--Lando extensions, recent Euclidean Steiner-spanner lightness and the T\'oth exact unit-cube question found the above related work, not the matching ambient-volume Steiner exponent. Priority remains provisional and requires broader checking. The finite-size strengthening of the density theorem was suggested by an independent internal audit; the present source gives its all-size form directly. No formal or external peer verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{Toth} C. D. T\'oth, Minimum weight Euclidean $(1+\epsilon)$-spanners, European Journal of Combinatorics 118 (2024), 103927. DOI \url{https://doi.org/10.1016/j.ejc.2024.103927}; \url{https://arxiv.org/abs/2206.14911}.
+\bibitem{AL} D. Aldous and T. Lando, The stretch-length tradeoff in geometric networks: average case and worst case study, Math. Proc. Cambridge Philos. Soc. 159 (2015), 125--151. DOI \url{https://doi.org/10.1017/S0305004115000250}.
+\bibitem{BT} S. Bhore and C. D. T\'oth, On Euclidean Steiner $(1+\epsilon)$-spanners, STACS 2021, DOI \url{https://doi.org/10.4230/LIPIcs.STACS.2021.13}; Euclidean Steiner spanners: light and sparse, SIAM J. Discrete Math. (2022), DOI \url{https://doi.org/10.1137/22M1502707}.
+\bibitem{LS} H. Le and S. Solomon, Light Euclidean spanners with Steiner points, ESA 2020, \url{https://arxiv.org/abs/2007.11636}.
+\bibitem{Noncross} Euclidean noncrossing Steiner spanners of nearly optimal sparsity, SoCG 2026, \url{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2026.15}; \url{https://arxiv.org/abs/2602.17801}.
+\end{thebibliography}
+\end{document}
