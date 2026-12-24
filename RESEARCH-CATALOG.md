@@ -94,6 +94,26 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Finite branch-label entropy gives exact catropy H(B|Y)=∫log|f′| without smoothness, universal lower and infinite integral divergence. Related FSS24 inaccessible thesis and full-height curtains prior explicitly disclosed; not full Maga Q1.8 or BFW general problem. No external review or definitive priority claim.
 
+## [Order-four polystochastic permanents: full binary conjecture and even fractional maximum](Combinatorics/Taranenko-Order4-Polystochastic-Even-Maximum-20261224/README.md)
+
+**Internally audited:** 2018 Conjecture 2 for all binary Latin hypercubes answered; exact even-dimensional fractional maximum (24^d+15·8^d)/1536. Odd fractional exact maximum remains open, with asymptotic bounds. Prior Taranenko 2018 Theorems 6,10 known group counts and semilinear maxima explicitly credited. No external review or definitive priority claim.
+
+## [All real and complex JBW*-preduals: a common double-sphere modulus](Analysis/Peralta-Saavedra-All-JBWStar-Predual-Common-UDSP-20261224/README.md)
+
+**Internally audited:** Universal common positive existential UDSP modulus for real/complex preduals with extreme points, using uniform normal-state repair, L-embedding and extreme survival in ultraproducts. Beyond earlier sharp trace-class/von Neumann results. Not sharp numerical or new named source question beyond broad companion. No external review or definitive priority claim.
+
+## [First occupied g-column and nearly-neighborly crossings](Geometry/Streltsova-Wagner-First-Occupied-G-Column-Nearly-Neighborly-Crossings-20261224/README.md)
+
+**Internally audited:** All-rank first occupied small g-column equals sum of ordinary chamber g-vectors; GLBT gives nonnegativity, so moment curve is maximal among (floor(d/2)−1)-neighborly convex inputs in all dimensions. Streltsova thesis column-zero and rank3/4 positivity credited. No unrestricted higher-d or later columns claim; direct novelty catalogue query incomplete. No external review or definitive priority claim.
+
+## [Finite-alphabet super-lumping: spectrum and exact size-independent absolute gap](Probability/Lin-Finite-Alphabet-Super-Lumping-Spectrum-20261224/README.md)
+
+**Internally audited:** Complete degree-block spectra for all finite alphabets, symmetric count chain and second-moment spectral dominance; exact largest nonconstant absolute eigenvalue for n≥2. Zhou1998 Theorem1, Ogura–Martin Proposition3.3 and Lemma3.4(3) classical full/symmetric moment identities explicitly credited. Distinct stochastic quotient application; no full reversibility classification. No external review or definitive priority claim.
+
+## [Double-sphere inheritance fails for continuous and Bochner functions](Analysis/Peralta-Saavedra-Continuous-Bochner-DSP-Transfer-Counterexamples-20261224/README.md)
+
+**Internally audited:** Negative answers to Peralta–Saavedra Problems 10.4 and 10.7: nonseparable real Banach space with sharp UDSP δ=ε and exactly two extremes, but C(K,Y) and Lp([0,1],Y) fail ordinary DSP for every 1<p≤∞. BLP 1965/Greim 1982 nonpointwise extreme constructions and source Lem9.12 credited. No p=1 or converse claim. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.
