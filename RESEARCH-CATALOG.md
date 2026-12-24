@@ -18,6 +18,14 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Long-range first-passage percolation: linear-growth integral criteria and critical upper bound](Probability/Chatterjee-Dey-Linear-Growth-Integral-Conjectures-Upper-Critical-Boundary-1558/README.md)
+
+Both separately conjectured Chatterjee–Dey radial integral implications, generalized to comparable power-tail multipliers; critical logarithmic upper bound, no matching lower or equivalence in d≥2. He’s exact one-dimensional pure-power result explicitly credited. Internally independently audited; priority provisional.
+
+## [Universal Exact Matching: all-brick attainable spectra and NP-completeness](Graph-Theory/Gajjala-Ray-Thilikos-Universal-Exact-Matching-Independent-Set-Classification-1555/README.md)
+
+Answers the universal red-count edge-colouring question: attainable count spectrum on every brick, exact two-anchor binary colourings, and hardness on arbitrarily dense simple bricks. Classical affine-hull and Bérczi–Csaplár–Yamaguchi’s recent real-weight characterization credited. Internally independently audited; priority provisional.
+
 ## [Gelman–Maor metric completion conjecture: one-point boundary](Analysis/Gelman-Maor-Conjecture1-3-Missing-Quadratic-Cubic-Metric-Terms-One-Point-Completion-1553/README.md)
 
 Counterexample to the universal diffeomorphism-group boundary assertion of Conjecture 1.3: real-valued monotone components for n≥4, positive a0,an and a2=a3=0 each have exactly one added point. Earlier thesis anticipated possible collapse, explicitly credited; no claim for a2/a3 positive or higher dimensions. Internally independently audited; priority provisional.
