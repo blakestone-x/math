@@ -18,6 +18,18 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Unmodified Ewens mesoscopic eigenvalue counts: Diophantine correction and counterexample](Probability/Bahier-Unmodified-Mesoscopic-Diophantine-Correction-20261224/README.md)
+
+Candidate correction to 2019 variance clause and deterministic log-scale CLT, and 2020 published mean/variance formulas: missing one-sided wrap harmonic term, explicit monotone Liouville widths and true-scale CLT. The original actual-variance CLT remains true. Modified Haar ensemble unaffected; not externally accepted erratum. Internally independently audited; priority provisional.
+
+## [Modified Ewens permutation eigenvalues: multimesoscopic arc covariance kernel](Probability/Bahier-Modified-Permutation-Multimesoscopic-Arc-CLT-20261224/README.md)
+
+Answers 2019 Remark for Haar-modified model: arbitrary moving-arc joint CLT iff explicit covariance converges, all Gaussian subsequential limits, nested fixed-start counterexample. Prior fixed-arc and single-arc laws credited. Internally independently audited; priority provisional.
+
+## [Two-machine unit scheduling: few OR successors W[1]-hard with ETH-tight dependence](Optimization/Busing-Draeger-Mathwieser-Few-OR-Successors-Hardness-20261224/README.md)
+
+Answers IPEC 2025 OR-successor parameter question for makespan and completion sum; deterministic XP makespan and ETH n^{o(q)} exclusion. Separate binary-AND variant, source devices and classical set-union identity credited; other AND parameter remains open. Internally independently audited; priority provisional.
+
 ## [Shared-phase characteristic-polynomial CLT: joint Gaussian limits and rational resonances](Probability/Dang-Zeindler-Shared-Phase-Characteristic-Polynomial-CLT-20261224/README.md)
 
 Answers 2014 same-phase matrix question, exact fixed rational correlation 1/q², irrational zero, moving-point crossover; prior marked-cycle CLT/Feller and Bahier fixed-arc/single shrinking count results credited. No principal-log, non-Haar, or all-scale multi-arc claim. Internally independently audited; priority provisional.

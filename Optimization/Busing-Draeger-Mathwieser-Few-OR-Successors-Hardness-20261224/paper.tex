@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Few OR-successors do not make two-machine unit scheduling fixed-parameter tractable}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+B\"using, Draeger and Mathwieser (IPEC 2025, Section 6) ask whether restricting the number of disjunctively constrained successors makes the mixed conjunctive/disjunctive unit-job scheduling problem on two identical machines tractable. We prove $\mathrm{W[1]}$-hardness for this parameter, already for acyclic constraints with a single chain gating a shallow vertex--edge--selector construction. The result applies to makespan and unweighted sum of completion times; the weighted problem inherits hardness with every weight equal to one. A second reduction uses exactly $k$ OR-successors from an input clique parameter $k$, giving an ETH-tight linear parameter in the XP exponent for makespan. The makespan decision problem lies in XP by witness enumeration and the classical two-processor unit-precedence algorithm. The other question concerning the total number of predecessors of AND-jobs is not settled here.
+\end{abstract}
+
+\section{Source and problem}
+C. B\"using, M. Draeger and C. Mathwieser, \emph{Parameterized Complexity of Scheduling Unit-Time Jobs with Generalized Precedence Constraints}, IPEC 2025, LIPIcs 358, 7:1--7:16, DOI \href{https://doi.org/10.4230/LIPIcs.IPEC.2025.7}{10.4230/LIPIcs.IPEC.2025.7}, arXiv:2511.12395v1, consider nonpreemptive unit-length jobs on identical parallel machines. A job's positive Boolean formula over other jobs requires the formula to hold when exactly the jobs completed before its start are true. For \emph{and+or}-constraints, every constrained job has either a conjunction of predecessor variables (AND-job) or a disjunction (OR-job). Unconstrained jobs have the constant-true formula. For one-variable formulas the two types agree; for counting genuinely disjunctive successors, a singleton formula may always be written as a singleton conjunction, which we do. This is a partition of the successor set as in the source.
+
+Their Theorem 8 proves fixed-parameter tractability for makespan and sum of completion times parameterized by the total number of successors. Their Theorem 13 proves NP-hardness on two machines, even with one AND-successor, using an auxiliary chain to leave a single free machine before a gate. Their Section 6 (printed page 7:14) then explicitly asks whether restricting only predecessors of AND-jobs or only the number of OR-successors on two machines leads to tractability or retains hardness. We answer the second question in the parameterized sense.
+
+Write $P2\mid\mathrm{and+or\text{-}prec},p_j=1\mid C_{\max}$ for makespan minimization and $q$ for the number of OR-successors, i.e., jobs whose precedence formula is a disjunction of at least two variables (or more generally the number of jobs designated OR when singleton formulas are assigned to AND). The question is whether an exact algorithm of time $f(q)|I|^{O(1)}$ exists, where $|I|$ is the input size.
+
+\section{Hardness theorem}
+\begin{theorem}
+The decision versions of
+\[
+P2\mid\mathrm{and+or\text{-}prec},p_j=1\mid C_{\max},
+\qquad
+P2\mid\mathrm{and+or\text{-}prec},p_j=1\mid\sum_j C_j
+\]
+are $\mathrm{W[1]}$-hard when parameterized by the number of OR-successors. This holds even when the union of all precedence arcs is a directed acyclic graph; feasibility without an objective bound is guaranteed. Moreover, all OR-successors are at a single selector level, and outside the auxiliary chain and its single gate, every AND-successor has exactly two predecessors. The same hardness holds for weighted completion times with all weights equal to one.
+\end{theorem}
+
+\begin{proof}
+We reduce from Multicolored Clique, which is $\mathrm{W[1]}$-hard parameterized by the number $k$ of color classes. A standard direct reduction from Clique is to make $k$ copies of the vertex set in $k$ distinct colors and connect copies in distinct colors exactly when the originals are distinct adjacent vertices; a multicolored $k$-clique is equivalent to a clique of size $k$. Thus no hardness beyond classical parameterized Clique is being assumed.
+
+Let $V_1,\ldots,V_k$ be the nonempty color classes of the input graph $F$ with $k\ge2$, and assume there is at least one edge between every pair of classes. If this is not the case the input is immediately a no-instance, and a fixed feasible two-job AND chain with makespan bound one, or completion-sum bound two, is a suitable constant-size no-instance. Trivial $k<2$ cases can likewise be decided directly and mapped to fixed yes/no instances. Discard all within-color edges. Define $q=\binom{k}{2}$ and $B=k+2q=k^2$.
+
+Create the following nonchain unit jobs:
+\begin{itemize}
+\item A free vertex job $X_v$ for every $v\in V(F)$.
+\item Two distinct copies $Y_{uv}^{(1)},Y_{uv}^{(2)}$ of an edge job for every edge $uv$ with endpoints of distinct colors. Both copies have the AND formula $x_{X_u}\land x_{X_v}$. Duplicate copies ensure that the OR formulas below have at least two distinct predecessor variables even when a color pair has only one edge; they otherwise have no mathematical effect.
+\item For each pair of distinct colors $i<j$, a selector job $Z_{ij}$ with the OR formula
+\[
+ \bigvee_{\substack{u\in V_i,\ v\in V_j\\uv\in E(F),\ \ell\in\{1,2\}}}
+ x_{Y_{uv}^{(\ell)}}.
+\]
+These are precisely the $q$ genuinely disjunctive jobs.
+\item One additional free padding job.
+\end{itemize}
+Let $L$ be their total number. Since there are at least $k$ vertex jobs, at least $2q$ edge jobs, $q$ selectors, and one pad, $L>B$. All these jobs are feasible in a topological order without other constraints.
+
+Add $L$ unit blocking jobs $b_1,\ldots,b_L$. Job $b_1$ is free. For each $t\ge2,t\ne B+1$, job $b_t$ requires $x_{b_{t-1}}$ as a one-variable AND formula. At the gate $b_{B+1}$ require
+\[
+x_{b_B}\land\bigwedge_{1\le i<j\le k} x_{Z_{ij}}.
+\]
+This is well defined because $L>B$. All blocking jobs are free or AND-constrained, regardless of the number of variables. The precedence union is acyclic: vertex jobs precede edge jobs, edge jobs precede selectors, and the only arcs from nonchain jobs to the chain are from selectors into the gate. The blocking chain has no outgoing arc to nonchain jobs. Thus the constructed instance is feasible, has exactly $2L$ jobs and exactly $q$ OR-successors, and its description is polynomial size. Set the makespan bound to $L$.
+
+Suppose first that $F$ has a multicolored clique $v_1,\ldots,v_k$. Schedule the blocking chain $b_t$ in consecutive unit slots $[t-1,t]$ on the first machine. On the second machine use the first $B$ slots to execute, in order, the $k$ vertex jobs $X_{v_i}$, one edge copy $Y_{v_iv_j}^{(1)}$ per color pair, and all $q$ selector jobs. This is exactly $k+q+q=B$ jobs and every formula is satisfied. In particular all selectors are finished by time $B$, so the blocking gate may execute in slot $B+1$. Execute the remaining nonchain jobs on the second machine in any topological order; for example all unchosen vertex jobs and the free pad first, then all remaining edge jobs. All $q$ selectors already ran. There are exactly $L-B$ remaining nonchain jobs, filling the second machine through time $L$. The resulting makespan is $L$.
+
+Conversely suppose there is a schedule of makespan at most $L$. The blocking jobs are a chain of $L$ unit jobs that must run sequentially. Their completion times are necessarily $1,2,\ldots,L$, even if the chain switches machines, since any initial delay, idle gap or later start would make its final completion exceed $L$. In $[0,B]$ they occupy $B$ units of total processing capacity $2B$, leaving only $B$ units for all other processing there. Each nonchain job finished by time $B$ uses one of these units. Consequently at most $B$ nonchain jobs can have finished by then, independent of whether start times are integral.
+
+The gate's predecessors force all $q$ selectors $Z_{ij}$ to finish by time $B$. Each selector must have at least one earlier edge job copy from its own color pair. Thus at least $q$ distinct edge jobs and $q$ distinct selector jobs finish by time $B$. For each color $i$ there is some pair $\{i,j\}$ with $j\ne i$, so one such completed edge job has a vertex predecessor of color $i$; hence at least $k$ distinct vertex jobs finish by time $B$. The three job types are disjoint, and their total minimum count is exactly $k+2q=B$. Equality is forced in each category. In particular exactly one vertex job from each color finishes by time $B$; call these $X_{v_i}$. For every pair $i<j$, the completed earlier edge job copy enabling $Z_{ij}$ requires its two endpoints' vertex jobs to have finished still earlier. The only possible endpoints of colors $i,j$ are $v_i,v_j$. That edge job exists only if $v_iv_j\in E(F)$. Therefore the $v_i$ form a multicolored clique.
+
+This is a parameterized many-one reduction with output parameter $q=\binom{k}{2}$ (or a fixed constant in the trivial cases), so it proves $\mathrm{W[1]}$-hardness for makespan.
+
+For sum of completion times, keep the same constructed instance and use bound $L(L+1)$. On two machines, the $r$-th completion time in nondecreasing order is at least $\lceil r/2\rceil$ for every $1\le r\le2L$, because each machine can complete at most $\lfloor t\rfloor$ unit-length jobs by each time $t$. Hence
+\[
+ \sum_j C_j\ \ge\ \sum_{r=1}^{2L}\left\lceil\frac r2\right\rceil
+ \ =\ L(L+1).
+\]
+Equality holds if and only if every ordered completion time attains its lower bound, which implies makespan $L$. A clique yields the fully occupied two-machine schedule above, with this exact sum. Conversely a schedule attaining or improving the displayed bound has makespan $L$ and implies a clique by the preceding argument. Thus the same reduction proves hardness for unweighted sum, and setting all weights to one proves the weighted case. Positive integer time and bound encodings are polynomial. The theorem follows.
+\end{proof}
+
+\section{Linear-parameter reduction using equal-size predecessor sets}
+We sharpen the exponent lower bound, allowing wider conjunctive formulas outside the blocking chain. The following construction also gives an alternative $\mathrm{W[1]}$-hardness proof.
+
+\begin{theorem}
+From an instance of Multicolored Clique with $k\ge2$ nonempty color classes, one can construct a feasible instance of the two-machine mixed AND/OR unit-job problem with exactly $q=k$ genuinely disjunctive successors, acyclic precedence union, and polynomial size, whose makespan attains the all-capacity bound, or whose unweighted completion sum attains its all-capacity bound, if and only if the input has a multicolored clique.
+\end{theorem}
+\begin{proof}
+Let $F$ be the colored graph after discarding within-color edges. Choose $D\ge\max\{k,\Delta(F)\}$, for example that maximum. For every remaining edge $uv$ introduce a distinct free item job $X_{uv}$. For each vertex $v$, introduce a set $P_v$ of $D-\deg_F(v)$ free private item jobs, all distinct from one another and from every edge item. Define
+\[
+ S_v=P_v\ \cup\ \{X_{uv}: uv\in E(F)\}.
+\]
+Thus $|S_v|=D$ for every $v$. Every job in the union belongs to at most two sets; for distinct $v,w$, their intersection is the singleton $\{X_{vw}\}$ if $vw\in E(F)$ and is empty otherwise. Hence, for any $k$ distinct vertices $v_1,\ldots,v_k$,
+\[
+ \left|\bigcup_{i=1}^k S_{v_i}\right|
+ =kD-|E(F[\{v_1,\ldots,v_k\}])|
+ \ \ge\ kD-\binom{k}{2}.
+ \tag{1}
+\]
+Equality in (1) is equivalent to these vertices forming a clique. This follows directly by inclusion-exclusion, since there are no triple intersections.
+
+For each vertex $v$, introduce two distinct candidate jobs $Y_v^{(1)},Y_v^{(2)}$, each with the AND formula requiring all jobs in $S_v$. For each color class $V_i$ introduce one selector $Z_i$ whose OR formula is the disjunction of all candidate jobs for vertices in $V_i$, including both copies. Nonempty classes ensure that each selector is truly disjunctive. All other jobs thus far, namely free items and candidate jobs, are free or AND-constrained. Add one free pad; let $L$ be the total number of these nonchain jobs. Set
+\[
+ B=kD-\binom{k}{2}+2k.
+\]
+For any choice of one vertex per class, the total free items are at least the union in (1), candidate jobs number at least $2k$, selectors number $k$, and the pad is one more, so $L\ge B+k+1>B$. Add the same $L$-job sequential blocking chain as in the previous proof, with its single gate at $b_{B+1}$ requiring $b_B$ and all $k$ selectors $Z_i$. The output has exactly $2L$ jobs, exactly $q=k$ OR-successors, and polynomial description ($D\le n$ for $n=|V(F)|$, with nonempty classes).
+
+If there is a multicolored clique $v_1,\ldots,v_k$, schedule all items in the union in (1), then one chosen candidate per color, then all $k$ selectors, in the first $B$ unit slots on one machine, while the other executes the blocking chain. Equality in (1) gives exactly $B$ nonchain jobs in this prefix. Execute all remaining free item jobs and pad, then all remaining candidate jobs, in the remaining $L-B$ slots. This is feasible and has makespan $L$ and completion sum $L(L+1)$.
+
+Conversely, a schedule of makespan at most $L$ forces every chain job to execute in its consecutive time slot, so the gate requires all $k$ selectors to finish by time $B$. Select one earlier executed candidate per selector; these represent one vertex $v_i$ in each distinct color class. All items in $\bigcup_i S_{v_i}$ finished earlier still. The completed selectors, chosen candidates, and their prerequisite items are disjoint job categories, so their total number, at most $B$ by remaining processing capacity, is
+\[
+ 2k+\left|\bigcup_i S_{v_i}\right|\le B.
+\]
+Combining (1) with the definition of $B$ forces equality and yields a clique. Extra completed candidate or item jobs cannot weaken this lower bound. As before, with $2L$ jobs the completion-sum bound $L(L+1)$ forces makespan $L$. Acyclicity, feasibility, and parameter preservation follow as in the previous construction.
+\end{proof}
+
+The earlier construction has binary AND constraints outside the blocking chain and gate, whereas this one has the stronger linear relation $q=k$ but uses width $D$ conjunctions. Neither statement implies the other restriction for free.
+
+\section{The makespan XP upper bound and the ETH-tight exponent}
+For completeness, makespan with $q$ OR-successors is in XP. Given any feasible schedule, select one earlier predecessor for each OR-successor. Conversely if all OR formulas are replaced by their selected single predecessor then every schedule satisfying the resulting ordinary AND precedence constraints satisfies the original formulas. Enumerate the at most $|J|^q$ choices, reject any ordinary directed precedence graph containing a directed cycle, and solve each remaining ordinary two-machine unit-job minimum makespan instance by the classical Coffman--Graham polynomial-time algorithm. Take the best answer. This proves an XP upper bound and does not require the entire union of optional arcs in a general input to be acyclic. No FPT upper bound or $\mathrm{W[1]}$ membership is claimed.
+
+The output instance has $O(n^2+k^2)$ jobs when the colored graph has $n$ vertices, and its explicit formula representation has polynomial length. The standard Exponential Time Hypothesis (ETH) lower bound for Multicolored Clique (via the ordinary Clique lower bound of Chen, Huang, Kanj and Xia, JCSS 72 (2006), 1346--1367, DOI \href{https://doi.org/10.1016/j.jcss.2006.04.007}{10.1016/j.jcss.2006.04.007}) excludes time $f(k)n^{o(k)}$. The first construction excludes time $g(q)|I|^{o(\sqrt q)}$ under the binary-conjunction restriction outside the chain and gate. The second construction excludes time $g(q)|I|^{o(q)}$ for the unrestricted makespan and sum decision problems unless ETH fails, because $q=k$ and the explicit formula size is $n^{O(1)}$ (nonempty color classes ensure $k\le n$). The second lower bound matches the makespan XP enumeration in the exponent order, without claiming exact constant-factor exponent tightness.
+
+\section{Prior work, scope and verification status}
+Credit for the blocking-chain device belongs to the source's Theorem 13, which uses the chain and a gate to reduce Vertex Cover with one AND-successor. The new use is to reverse the complexity bottleneck: two-AND-predecessor edge jobs, one OR selector per color pair, and exact early capacity $k+2\binom{k}{2}$. The source's Theorem 9 has a distinct DNF-successor reduction from Independent Set on a variable number of machines. It explicitly uses overlaps of predecessor sets and packed early capacity, and is credited for that underlying approach as well. The equal-size predecessor-set construction here encodes compatibility by pairwise intersection size exactly one, with no triple intersections, and separates each wide AND from the genuine OR selector at its next level. Theorem 9 does not establish hardness for few simple OR-successors on two machines. We do not claim a new underlying technique beyond this explicit combination, nor any hardness for bounded total predecessors of AND-jobs.
+
+For the XP bound see E. G. Coffman and R. L. Graham, \emph{Optimal scheduling for two-processor systems}, Acta Informatica 1 (1972), 200--213, DOI \href{https://doi.org/10.1007/BF00288685}{10.1007/BF00288685}. For the original source see B\"using et al. above. C. Mathwieser's subsequent dissertation \emph{Precedence Constraints in Combinatorial Optimization}, RWTH Aachen, 2026, \url{https://publications.rwth-aachen.de/record/1028642}, separately reiterates the open restriction on AND predecessors; we deliberately do not claim that question is settled.
+
+Conventional searches on December 24, 2026 for the authors, source title, OR-successors, scheduling, and parameterized hardness retrieved the original paper and thesis but no exact post-source resolution. Direct searches in the 12,195-work WRS library for \texttt{Mathwieser}, \texttt{B\"using}, \texttt{Busing}, and \texttt{2511.12395} each returned zero. The broad query \texttt{or-successors} retrieved 45 unrelated lexical matches. Indexed exact-source/author searches in AIProofWatch, Aixiv and Hexagon archives found no target. Those last searches are not an exhaustive direct catalogue check, and literature priority remains provisional. The theorem requires independent mathematical and priority review; no external acceptance or publication priority is claimed.
+\end{document}
