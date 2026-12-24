@@ -18,6 +18,10 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Continuous scheduling: exact hardness transfers for rational powers](Optimization/Stone-SK-MV-DJV-Continuous-Scheduling-Hardness-Transfer-20261224/README.md)
+
+Credited corollary of the Bansal–Dürr concave-power hardness theorem: all fixed positive rational resource powers and all fixed rational continuous speed laws α>1, weighted completion with an energy budget or plus energy, with exact binary rational decision thresholds. Prior allocation/reversal identities and approximation schemes credited; no independent new hardness mechanism or strong-hardness/NP-membership claim. Internally independently audited; priority provisional.
+
 ## [Long-range first-passage percolation: linear-growth integral criteria and critical upper bound](Probability/Chatterjee-Dey-Linear-Growth-Integral-Conjectures-Upper-Critical-Boundary-1558/README.md)
 
 Both separately conjectured Chatterjee–Dey radial integral implications, generalized to comparable power-tail multipliers; critical logarithmic upper bound, no matching lower or equivalence in d≥2. He’s exact one-dimensional pure-power result explicitly credited. Internally independently audited; priority provisional.

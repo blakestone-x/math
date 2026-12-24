@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact hardness transfers to continuous single-machine resource allocation and speed scaling}
+\author{Blake Stone}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The NP-hardness theorem for every fixed rational concave power of completion time in \cite{Stone} supplies the missing hardness input to several classical continuous single-machine scheduling equivalences. We make these transfers with binary rational thresholds and positive integer job data. For each fixed rational $k>0$, the Shabtay--Kaspi convex resource model $p_j=(h_j/u_j)^k$ under a continuous budget is NP-hard. For each fixed rational $\alpha>1$, speed scaling with power $s^\alpha$ is NP-hard for either weighted completion time subject to an energy budget, or weighted completion time plus energy, even when all jobs are released at zero and there is no precedence constraint. The ordering and continuous allocation identities are prior results of Shabtay--Kaspi, Megow--Verschae, and D\"urr--Je\.z--V\'asquez. This note is a corollary of \cite{Stone}, not an independent hardness mechanism, and does not claim strong hardness, NP membership, or hardness for arbitrary real exponents.
+\end{abstract}
+
+\section{Scope and positive result}
+All jobs are available at time zero, have positive integer workload and weight, and there are no precedences. The single machine may choose arbitrary positive continuous allocations or speeds, with no prescribed finite upper speed. We consider exact minimum values over real allocations and real speeds. The decision question is whether the optimum is no larger than a given positive binary rational. Idle time need not be used. We use the following notation: $q_j$ is the weight of a job, $x_j$ is its duration, $C_j$ its completion time, and $V_j=V_j(\pi)=\sum_{i:\pi(i)\geq\pi(j)}q_i$ the suffix weight of job $j$ in order $\pi$. Here $\pi(j)$ denotes rank. By summing in the opposite order, 
+\begin{equation}\label{weighted}
+ F=\sum_j q_j C_j=\sum_j V_j x_j .
+\end{equation}
+If preemption is permitted in the all-release-zero setting, an optimal nonpreemptive representative still exists. Indeed, take any schedule of finite completion times and finite resource/energy cost. Use the original completion order and execute each job contiguously for its original total active time, without idle time. Each new completion time is no larger than the old one, since the active durations of all jobs completing by that point were executed before that point in the original schedule. In the speed model, replacing the original speed profile for each job by its constant average over its active duration does not increase energy, by convexity of $s^\alpha$. In the controllable processing time model the allocation and hence total active duration of each job are unchanged.
+
+\begin{theorem}\label{main}
+For each fixed positive rational $k$, the following optimization and decision problems are NP-hard: choose an order and allocations $u_j>0$ with $\sum_j u_j\leq 1$, where job $j$ has duration $(h_j/u_j)^k$, in order to minimize weighted completion time. All $h_j,q_j$ can be positive integers.
+
+For each fixed rational $\alpha>1$, the following optimization and decision problems are NP-hard: choose an order and continuous job speeds $s_j>0$, where job $j$ has workload $h_j$, duration $x_j=h_j/s_j$, and energy $x_js_j^\alpha$, in order to
+\begin{enumerate}
+\item minimize weighted completion time subject to total energy at most $1$;
+\item minimize weighted completion time plus total energy.
+\end{enumerate}
+The $h_j,q_j$ can again be positive integers. In all cases the decision hardness is under deterministic polynomial-time many-one reductions on binary inputs. Computing an optimal permutation (even without its real-valued allocation vector) is NP-hard.
+\end{theorem}
+Theorem \ref{main} treats the rational-power case of the exact complexity issues in \cite{SK,MV,DJV}; its proof is a direct transfer, with explicit rounding and threshold separation, of \cite{Stone}. The approximation schemes in \cite{MV} are entirely compatible with these hardness conclusions.
+
+\section{The gap available in the concave-power problem}
+We use \cite[Theorem 1 and Section 5]{Stone}, including its explicit reduction rather than only the NP-hardness statement. For any fixed rational $0<\beta<1$, its construction maps a Subset Sum input to positive integer processing times $p_j$, weights $a_j$ and a positive rational threshold $D$ for the objective
+\[
+ G(\sigma)=\sum_j a_j C_j(\sigma)^\beta.
+\]
+Here $\sigma$ is a no-idle permutation with processing times $p_j$. In addition it computes a positive binary rational $\eta$ of polynomial bit length satisfying:
+\begin{equation}\label{gap}
+ \text{yes: }\min_\sigma G(\sigma)\leq D-2\eta,\qquad
+ \text{no: }\min_\sigma G(\sigma)\geq D+2\eta .
+\end{equation}
+To see this directly, in the notation of \cite{Stone} the unscaled yes bound is $\mathcal C+\delta$, the no bound is $\mathcal C+7\delta$, and the rational threshold is between $\mathcal C+3\delta$ and $\mathcal C+5\delta$. Multiply the unscaled $\delta$ by the common denominator used to make weights integral to obtain $\eta$. The rational $\delta=(c/64)K^{u-v}$ when $\beta=u/v$ is explicitly computable. The unscaled reference $\mathcal C$ is positive, as its integral term together with the subtraction in $H(T)$ is the integral outside the interval $[M+T,rM+T]$ inside $[M,rM+S]$, with all other contributions nonnegative and the forced prefix strictly positive. Thus $D>3\eta$. All binary lengths are polynomial. One may restrict to $0\leq T\leq\sum_i a_i$ in the underlying Subset Sum input since out-of-range inputs are decided directly and can instead be mapped to a fixed negative example.
+
+For $\sigma$ the reverse of $\pi$ and the target weights chosen as $q_j=p_j$, the suffix weight $V_j(\pi)$ equals the completion time of job $j$ in the source permutation $\sigma$. With
+\[
+ P=\sum_j p_j
+\]
+we have $1\leq V_j\leq P$. Hence for any positive coefficients $b_j$,
+\begin{equation}\label{reverse}
+ B(\pi):=\sum_j b_j V_j^\beta=\sum_j b_j C_j(\sigma)^\beta .
+\end{equation}
+
+\section{Continuously controllable processing times}
+Fix rational $k>0$ and put $\beta=1/(k+1)$, $\gamma=k/(k+1)$. For fixed $\pi$ the resource objective is
+\[
+ \sum_j V_j h_j^k u_j^{-k}.
+\]
+With positive workload, all suffix weights positive, and a positive resource budget $U$, the minimum is attained at allocations $u_j>0$ with $\sum_j u_j=U$. The objective is strictly convex on the positive simplex and diverges on its boundary. Calculating the derivatives or using H\"older's inequality gives the familiar Shabtay--Kaspi allocation:
+\[
+ B(\pi)=\sum_j h_j^\gamma V_j^\beta,\qquad
+ u_j=U h_j^\gamma V_j^\beta/B(\pi),\qquad
+ F_{\min}(\pi)=B(\pi)^{k+1}/U^k.
+\]
+These formulas are the prior sequencing objective, not our new result; see \cite{SK,SS}. The exponent $\beta$ is fixed rational in $(0,1)$, so the gap \eqref{gap} is available.
+
+Simply setting $h_j=a_j^{1/\gamma}$ would generally not produce rational inputs. Instead choose a positive integer
+\[
+ L=\max\{1,\lceil 2nP/\eta\rceil\},\qquad
+ h_j=\left\lceil (L a_j)^{1/\gamma}\right\rceil .
+\]
+As $1/\gamma$ is a fixed positive rational, this ceiling is computed exactly by integer comparisons and binary search (if $1/\gamma=A/B$ in lowest terms, find the smallest positive integer $h$ with $h^B\geq (L a_j)^A$). A crude search bound $(L a_j)^A+1$ suffices. All magnitudes have polynomial bit lengths. The increasing concave map $t\mapsto t^\gamma$ has derivative at most $1$ on $[1,\infty)$, and therefore
+\[
+ 0\leq h_j^\gamma-L a_j\leq 1.
+\]
+With $q_j=p_j$, \eqref{reverse} and the definition of $L$ now give, uniformly for every permutation,
+\[
+ 0\leq B(\pi)-L G(\sigma)\leq \sum_j V_j^\beta
+ \leq nP\leq L\eta/2 .
+\]
+Consequently a yes instance has $\min B\leq L(D-3\eta/2)$, while a no instance has $\min B\geq L(D+2\eta)$. With $U=1$ choose a binary rational threshold strictly between $(L(D-\eta))^{k+1}$ and $(L(D+\eta))^{k+1}$. These endpoints are positive because $D>3\eta$; Section \ref{threshold} justifies polynomial-time construction of this threshold. Since $B\mapsto B^{k+1}$ increases strictly, this solves the promised yes/no distinction using the resource decision oracle.
+
+If an optimal order for the rounded instance is returned, in the yes case its original reversed-order score is at most $D-3\eta/2$ by the lower error bound $L G\leq B$, while in the no case every order has score at least $D+2\eta$. Approximating that score within $\eta/2$ via fixed-rational-power bisection, as in \cite{Stone}, distinguishes the cases. Thus optimal order recovery is also NP-hard.
+
+\section{Continuous speed scaling under an energy budget}
+Fix rational $\alpha>1$, put $r=1/(\alpha-1)$ and $\beta=(\alpha-1)/\alpha=1/(r+1)$. The energy assigned to a positive-duration job is
+\[
+ E_j=x_js_j^\alpha=h_j^\alpha x_j^{1-\alpha}, \qquad
+ x_j=(h_j^\alpha/E_j)^r .
+\]
+For fixed $\pi$ and energy budget $E>0$, substitute in \eqref{weighted}. The objective is strictly convex in positive $E_j$, diverges at any zero allocation, and decreases strictly as any allocation increases; hence $\sum_j E_j=E$ at the minimizer. As derived by Megow and Verschae \cite[Section 4, Theorems 19--20, equation (5)]{MV},
+\[
+ B(\pi)=\sum_j h_j V_j^\beta,\qquad
+ E_j=E h_j V_j^\beta/B(\pi),\qquad
+ F_{\min}(\pi)=E^{-r}B(\pi)^{r+1}.
+\]
+Now take $h_j=a_j$, $q_j=p_j$ from \eqref{gap}, exactly, with energy budget $E=1$. Reversing orders yields $B(\pi)=G(\sigma)$ by \eqref{reverse}. There is no workload-rounding error. Choose the rational decision threshold strictly between $(D-\eta)^{r+1}$ and $(D+\eta)^{r+1}$ using Section \ref{threshold}. The yes and no bounds \eqref{gap} are then separated by monotonicity. Reversing an optimal order and approximating its source score within $\eta/2$ also decides Subset Sum. In particular this proves NP-hardness for the exact continuous-speed setting of the open complexity question in \cite[p.~3]{MV}, not the earlier hardness result for two discrete speed states.
+
+\section{Weighted completion time plus energy}
+For the second speed model use the same $\alpha,\beta$ and the same integer target data. For a fixed order $\pi$, equations \eqref{weighted} and the energy formula give
+\[
+ A(\pi,x)=\sum_j\bigl(V_j x_j+h_j^\alpha x_j^{1-\alpha}\bigr).
+\]
+Each summand has a unique minimum on $(0,\infty)$ because it diverges at both endpoints and is strictly convex. Differentiation yields
+\[
+ x_j=h_j\left(\frac{\alpha-1}{V_j}\right)^{1/\alpha},\qquad
+ A_{\min}(\pi)=K_\alpha \sum_j h_j V_j^\beta,\quad
+ K_\alpha=\alpha(\alpha-1)^{-(\alpha-1)/\alpha}>0.
+\]
+This is the known equivalence of D\"urr--Je\.z--V\'asquez \cite[Section 3, equations (2)--(5)]{DJV}. The negative sign in the exponent of $\alpha-1$ follows from the displayed stationarity equations and the last displayed algebra of their proof; the theorem statement in the public arXiv version has the sign reversed. The constant sign correction does not alter the ordering equivalence. Taking $h_j=a_j,q_j=p_j$ makes this minimum $K_\alpha G(\sigma)$ for the reversed order. Choose a rational threshold strictly between $K_\alpha(D-\eta)$ and $K_\alpha(D+\eta)$; Section \ref{threshold} establishes polynomial bit length and computation. Monotonicity and \eqref{gap} complete the reduction. As before, optimal permutation recovery yields an optimal source order; its score is computable to the needed accuracy in polynomial time. This answers the exact centralized optimization complexity question raised in \cite[Section 2]{DJV}, not its separate mechanism-design questions. Their motivating power range $2\leq\alpha\leq 3$ is covered for rational $\alpha$; the analytic formulas also apply to our stated wider $\alpha>1$.
+
+\section{Rational threshold construction}\label{threshold}
+In the preceding reductions it remains to justify binary rational thresholds for fixed positive rational exponents, rather than silently allow arbitrary exact algebraic constants or a unit-cost real oracle. In every case the thresholds are chosen between $g(s)$ and $g(t)$ where $0<s<t$ are positive binary rationals of polynomial bit length and $g(x)=K x^e$ with fixed positive rational $e$ and fixed positive algebraic constant $K$ ($K=1$ in the first two cases). The interval endpoints $s,t$ above are rational; their difference is an explicitly computable positive rational. If all input rational bit lengths are at most $B$, taking a larger polynomial $B$ if needed gives $2^{-B}\leq s<t\leq 2^B$ and $t-s\geq 2^{-B}$. For $x\in[s,t]$, $g'(x)=K e x^{e-1}$ is bounded below by $2^{-O(B)}$ since $e,K$ are fixed positive constants. Thus $g(t)-g(s)\geq 2^{-O(B)}$. The same bounds give magnitudes $g(s),g(t)\leq 2^{O(B)}$.
+
+For $e=m/l$ with fixed positive integers $m,l$, bisection computes an enclosing rational interval for $x^e$ to any specified binary precision by exact comparisons of a rational candidate's $l$-th power with $x^m$. For $K_\alpha$ with $\alpha$ fixed rational, its defining formula above involves only fixed rational powers of positive rational constants and is computed the same way. Multiplication of positive rational interval endpoints yields enclosing intervals for $g(s),g(t)$. Refine until these intervals are disjoint and return any rational strictly between them. The gap and magnitude bounds prove that the number of bisection operations and all rational bit lengths are polynomial. This proves the claimed bit-model many-one reductions and avoids any requirement to represent an optimal allocation in finite rational coordinates. The existence of actual real optimal allocations follows from the formulas; for these separated yes instances, strict feasibility below the decision threshold can also be witnessed by rational allocations or positive rational durations arbitrarily close to the real minimizer, using the strict gap and continuity (for a fixed resource budget normalize positive rational allocations to have exact sum; for energy choose rational durations slightly larger than the minimizer, so energy is no larger than its budget). The complexity statement concerns the exact real-allocation model and does not assert finite rational certificates of polynomial bit length, NP membership, strong NP-hardness, or hardness for irrational exponents.
+
+\section{Prior work and limitations}
+Shabtay--Kaspi \cite{SK} treated the convex limited-resource sequencing problem in 2004, including the continuous optimal-allocation formula; the 2007 survey \cite{SS} records the exact complexity question. Megow--Verschae obtained the prior equivalence and a PTAS for the energy-budget problem \cite{MV}; its continuous exact complexity was stated as open, in contrast to their discrete-speed hardness. D\"urr--Je\.z--V\'asquez derived the analogous equivalence for additive energy and weighted completion cost \cite{DJV}, which leaves the exact centralized ordering question open. The 2026 Heeger--Hermelin--Shabtay preprint \cite{HHS} was withdrawn in favor of the existing Megow--Verschae approximation result. We cite it only as historical context, not as a novel problem resolution. The more recent hardness results of Antoniadis et al.\ \cite{AGHV} address preemptive models allowing general release times, and follow different constructions; they do not supply the all-release-zero monomial-power reductions given here. Thus this note's contribution is a careful consequence of the existing sequencing equivalences and the rational-power hardness theorem \cite{Stone}, with integer target data and rational decision thresholds. We do not count the previously known equivalences as new discoveries, nor claim any of these conclusions in a broader speed model, with restricted speeds, or for arbitrary release-time instances beyond the subclass reduction. The source-status and novelty checks are provisional rather than priority certification.
+
+\begin{thebibliography}{9}
+\bibitem{Stone} B. Stone, \emph{NP-hardness of single-machine scheduling with every fixed rational concave-power completion cost}, December 23, 2026. Immutable proof source: \href{https://github.com/blakestone-x/math/blob/06fdeb5429ef00f8a96e927dc14f52c9a7a71c45/Optimization/Bansal-Durr-Nonlinear-Scheduling-All-Fixed-Rational-Concave-Powers-NPHardness-1415/paper.tex}{public research repository, proof source}, Theorem 1 and Section 5.
+\bibitem{SK} D. Shabtay and M. Kaspi, Minimizing the total weighted flow time in a single machine with controllable processing times, \emph{Computers \& Operations Research} 31 (2004), 2279--2289, \href{https://doi.org/10.1016/S0305-0548(03)00187-4}{doi:10.1016/S0305-0548(03)00187-4}.
+\bibitem{SS} D. Shabtay and G. Steiner, A survey of scheduling with controllable processing times, \emph{Discrete Applied Mathematics} 155 (2007), 1643--1666, \href{https://doi.org/10.1016/j.dam.2007.02.003}{doi:10.1016/j.dam.2007.02.003}.
+\bibitem{MV} N. Megow and J. Verschae, Dual techniques for scheduling on a machine with varying speed, \emph{SIAM Journal on Discrete Mathematics} (2018), \href{https://doi.org/10.1137/16M105589X}{doi:10.1137/16M105589X}; \href{https://arxiv.org/abs/1211.6216v3}{arXiv:1211.6216v3}, p.~3 and Section 4.
+\bibitem{DJV} C. D\"urr, \L. Je\.z, and O. C. V\'asquez, Scheduling under dynamic speed-scaling for minimizing weighted completion time and energy consumption, \emph{Discrete Applied Mathematics} 196 (2015), \href{https://arxiv.org/abs/1805.11297}{arXiv:1805.11297}, Sections 2--3.
+\bibitem{HHS} K. Heeger, D. Hermelin, and D. Shabtay, Approximate total weighted completion time with convex controllable processing times, withdrawn, \href{https://arxiv.org/abs/2607.22133v2}{arXiv:2607.22133v2} (November 6, 2026).
+\bibitem{AGHV} A. Antoniadis, D. Graafsma, R. Hoeksma, and M. Vlasiou, Refining the complexity landscape of speed scaling: hardness and algorithms, STACS 2026, \href{https://doi.org/10.4230/LIPIcs.STACS.2026.7}{doi:10.4230/LIPIcs.STACS.2026.7}, \href{https://arxiv.org/abs/2512.17663v3}{arXiv:2512.17663v3}.
+\end{thebibliography}
+\end{document}
