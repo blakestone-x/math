@@ -390,6 +390,62 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Critical exponential tilt: Poisson-pinned stable regenerative bridges](Probability/Torri-Critical-Exponential-Tilt-Poisson-Pinned-Stable-Regenerative-Bridges-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Critical effective penalty for exact exponential tilt of polynomial renewal 1<ρ<2; threshold cost 2−ρ selects finitely many Poisson anchors, quenched total variation comparison to pinned homogeneous renewal bridges, stable regenerative bridge limit; dense high-scale and negative-penalty regimes. Genuine non-point-mass limit at this different effective critical penalty. Nonnegative β explicit.
+
+[Manuscript PDF](Probability/Torri-Critical-Exponential-Tilt-Poisson-Pinned-Stable-Regenerative-Bridges-20261224/paper.pdf) · [Audit 1](Probability/Torri-Critical-Exponential-Tilt-Poisson-Pinned-Stable-Regenerative-Bridges-20261224/AUDIT-1.md) · [Audit 2](Probability/Torri-Critical-Exponential-Tilt-Poisson-Pinned-Stable-Regenerative-Bridges-20261224/AUDIT-2.md)
+
+## [Percolation concentration under macroscopic expansion and bounded average degree](Probability/BBLR-Ren-Sun-Bounded-Average-Degree-Macroscopic-Expander-Exponential-Threshold-Tails-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+All connected bounded-average-degree weak expanders with fixed macroscopic expansion: two-sided exponential fixed-offset tails without bounded maximum degree or local weak convergence; all-scale edge expansion quantitative inverse-polylog width and vertex expansion stronger stretched-log width. Ren–Sun and ABS path mechanisms credited. Extension, not duplicate original question.
+
+[Manuscript PDF](Probability/BBLR-Ren-Sun-Bounded-Average-Degree-Macroscopic-Expander-Exponential-Threshold-Tails-20261224/paper.pdf) · [Audit 1](Probability/BBLR-Ren-Sun-Bounded-Average-Degree-Macroscopic-Expander-Exponential-Threshold-Tails-20261224/AUDIT-1.md) · [Audit 2](Probability/BBLR-Ren-Sun-Bounded-Average-Degree-Macroscopic-Expander-Exponential-Threshold-Tails-20261224/AUDIT-2.md)
+
+## [Sharp uniform macroscopic gaps for critical renewal bridges at and beyond index one](Probability/Torri-Critical-Index-One-Uniform-Reward-Sharp-Macroscopic-Gap-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+For gap mass Q(n)~L(n)n^-ρ with ρ≥2, exact first-order supremum over arbitrary nonnegative site rewards, achieved asymptotically by zero field: N²Q(N)/E[min(X,N)] times integral from δ to 1 of (1−t)t^-ρ. Completes the critical exact exponential-tilt polynomial-prefactor regime. No finite-N monotonicity or signed rewards.
+
+[Manuscript PDF](Probability/Torri-Critical-Index-One-Uniform-Reward-Sharp-Macroscopic-Gap-20261224/paper.pdf) · [Audit 1](Probability/Torri-Critical-Index-One-Uniform-Reward-Sharp-Macroscopic-Gap-20261224/AUDIT-1.md) · [Audit 2](Probability/Torri-Critical-Index-One-Uniform-Reward-Sharp-Macroscopic-Gap-20261224/AUDIT-2.md)
+
+## [Projection affine Minkowski measure: first variation, local inverse and uniqueness](Geometry/Cai-Leng-Wu-Xi-Projection-Affine-Minkowski-Variation-Local-Inverse-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate answer to CLWX 2025 Open Problem 1 measure construction; explicit spherical projection measure, uniqueness up to translation for m≥2 as consequence of prior affine Minkowski inequality, all admissible m=1 range, and local inverse for arbitrary nearby positive centered densities at ellipsoids. Wulff derivative obstruction for general polytopes. Zhao–Cheung prior scalar derivative, inequality and exchange method explicitly credited.
+
+[Manuscript PDF](Geometry/Cai-Leng-Wu-Xi-Projection-Affine-Minkowski-Variation-Local-Inverse-20261224/paper.pdf) · [Audit 1](Geometry/Cai-Leng-Wu-Xi-Projection-Affine-Minkowski-Variation-Local-Inverse-20261224/AUDIT-1.md) · [Audit 2](Geometry/Cai-Leng-Wu-Xi-Projection-Affine-Minkowski-Variation-Local-Inverse-20261224/AUDIT-2.md)
+
+## [Projection affine Minkowski problem: smooth positive obstruction and exact variational range](Geometry/Cai-Leng-Wu-Xi-Projection-Affine-Minkowski-Smooth-Positive-Nonexistence-Full-Variational-Range-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+For every intermediate dimension 2≤m<n, smooth even strictly positive centered data can be unattainable, with open nonexistence; complete variational range criterion for finite positive centered spanning measures via unique constrained optimizer and exact scalar total-mass equality. Relative weak closure on spanning cone. Not an elementary unconstrained inequality characterization; scalar affine inequality prior credited.
+
+[Manuscript PDF](Geometry/Cai-Leng-Wu-Xi-Projection-Affine-Minkowski-Smooth-Positive-Nonexistence-Full-Variational-Range-20261224/paper.pdf) · [Audit 1](Geometry/Cai-Leng-Wu-Xi-Projection-Affine-Minkowski-Smooth-Positive-Nonexistence-Full-Variational-Range-20261224/AUDIT-1.md) · [Audit 2](Geometry/Cai-Leng-Wu-Xi-Projection-Affine-Minkowski-Smooth-Positive-Nonexistence-Full-Variational-Range-20261224/AUDIT-2.md)
+
+## [Cubic expander counterexample to Benjamini–Boucheron–Lugosi–Rossignol Conjecture 1.2](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Conjecture12-Cubic-Expander-Counterexample-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full disproof of the 2012 common-onset conjecture, including arbitrary size-dependent percolation threshold, even for 3-regular uniform edge-expanders (least possible fixed regular degree). Constructed via distinct local giant-onset regimes with vanishing high-onset block fractions and a diagonal graph sequence. Prior Pittel and Friedman/Puder random-regular theorems credited; no claim for convergent single local-limit class.
+
+[Manuscript PDF](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Conjecture12-Cubic-Expander-Counterexample-20261224/paper.pdf) · [Audit 1](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Conjecture12-Cubic-Expander-Counterexample-20261224/AUDIT-1.md) · [Audit 2](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Conjecture12-Cubic-Expander-Counterexample-20261224/AUDIT-2.md)
+
+## [Critical randomized root-copy tree: joint degree fluctuation and half-normal logarithmic law](Probability/Bjornberg-Mailler-Random-Copy-Critical-Joint-Degree-Half-Normal-Fluctuations-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+New randomized integer replication model with E log K=3: log fluctuation scale half-normal, normalized full finite degree vector joint with Brownian minimum/drawup and independent Gaussian; conditional schedule variance normalization and exact nilpotent matrix products. This extends the original model, not an additional Björnberg–Mailler original open-problem resolution.
+
+[Manuscript PDF](Probability/Bjornberg-Mailler-Random-Copy-Critical-Joint-Degree-Half-Normal-Fluctuations-20261224/paper.pdf) · [Audit 1](Probability/Bjornberg-Mailler-Random-Copy-Critical-Joint-Degree-Half-Normal-Fluctuations-20261224/AUDIT-1.md) · [Audit 2](Probability/Bjornberg-Mailler-Random-Copy-Critical-Joint-Degree-Half-Normal-Fluctuations-20261224/AUDIT-2.md)
+
 ## [Unconditional next terms for the mean longest increasing subsequence and discrete derivative](Probability/Longest-Increasing-Subsequence-Unconditional-MO197894-Mean-Second-Correction-20261224/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.

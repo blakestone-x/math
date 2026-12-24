@@ -1,0 +1,2 @@
+# Explicit scope delta — PASS
+Two cold reviews checked v1 SHA-256 d11f0d4f135bed2342b70173fb09122253c4a2e3d15eba82c33ad454f73a695c under the intended nonnegative inverse-temperature convention. The byte-level diff to v2 SHA-256 ac538cb423c4098b988c08a489ea9cf3072554aaeecd2d78175eacb9d9d7fbf6 shows only a single sentence in the model explicitly requiring beta_N >= 0. This matches the proof and reviewer scope. No other statements or arguments changed.
