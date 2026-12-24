@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The logarithmic scale of terminal root erasure in degree-biased recursive-tree cutting}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\setlength{\emergencystretch}{4em}
+\begin{document}\maketitle
+\begin{abstract}
+For the degree-biased cutting process of Eslava, L\'opez and Ortiz, let $M_n$ be the mass immediately before a cut that removes the root itself, and put $M_n=1$ if the root is isolated instead. We prove that $\log M_n/\log n$ converges to the distribution with cdf $a^2$ on $[0,1]$. In particular, the root itself is removed with probability tending to one; the remaining mass at that final cut typically has a random power-law scale. This resolves the terminal-cut part of the source's question on asymptotic removed-subtree sizes, not the joint size process of all cuts. The proof uses the exact splitting law, a log-log potential, and summable dyadic occupation bounds.
+\end{abstract}
+\section{Model and result}
+We use exactly the degree-biased random recursive tree process in \cite[Definitions 1.1 and 1.4]{ELO}: select an edge uniformly, remove its parent and all descendants, retain the component containing the original root unless the parent was the root (in which case all remaining vertices are removed). Stop on the empty tree or a singleton. Proposition 1.2 states that the retained tree relabeled in increasing order is a random recursive tree conditional on its mass. In combination with Proposition 1.3 this gives the Markov mass transition law
+\[
+ {\mathbb P}(m\to m-k)=\frac{m}{m-1}p_k,\quad 2\le k<m,
+ \qquad {\mathbb P}(m\to0)=h_m=\frac{H_{m-1}}{m-1},
+ \qquad p_k=\frac{H_{k-1}}{k(k+1)} .
+\]
+Here $H_j=\sum_{i=1}^j1/i$. At positive mass $m=1$ there are no further cuts. The source distinguishes the atom removing the root from nonroot cuts leaving a singleton.
+\begin{theorem}
+Starting at mass $n\to\infty$, define $M_n$ to be the mass immediately before a root-erasing cut, or $1$ if no such cut occurs. Then for every $0<a<1$,
+\[
+ {\mathbb P}(M_n\le n^a)\longrightarrow a^2.
+\]
+Equivalently $\log M_n/\log n\Rightarrow U$ with $U\sim{\rm Beta}(2,1)$. Moreover the probability that the root is removed rather than isolated tends to one, and $M_n/n\to0$ in probability.
+\end{theorem}
+The terminal mass conditional on actual root erasure has the same limiting distribution because the excluded event has vanishing probability. The mass removed in that root-erasing cut is exactly $M_n$.
+\section{Nonkilling chain and elementary estimates}
+The probability law $(p_k)_{k\ge2}$ sums to one and has tail
+\[
+ t_m=\sum_{k\ge m}p_k=\frac{H_{m-1}+1}{m}\quad(m\ge2).
+\]
+Indeed $1/[k(k+1)]=1/k-1/(k+1)$ and summation by parts reduces the tail to $H_{m-1}/m+\sum_{k\ge m}1/[k(k+1)]$. For $m\ge3$, the conditional decrement given nonroot erasure has law
+\[
+ {\mathbb P}(D_m=k)=\frac{p_k}{1-t_m},\quad 2\le k<m .
+\]
+This follows from $1-h_m=m(1-t_m)/(m-1)$. Define the auxiliary chain $Y_0=n$ and $Y_{i+1}=Y_i-D_{Y_i}$ whenever $Y_i\ge3$; stop at states at most two. Every step decreases the state by at least two. Generate the actual mass process by walking along this chain and, independently given the chain, testing at each visited mass $m$ whether instant erasure occurs, with probability $h_m$. At mass two, if reached, the actual process necessarily erases the root; mass one is absorbing. We only use the chain until a threshold growing to infinity.
+
+For all large $m$,
+\begin{align}
+ E[D_m\mathbf1_{D_m\le m/2}]&=\tfrac12(\log m)^2+O(\log m), \tag{1}\\
+ E[D_m^2\mathbf1_{D_m\le m/2}]&=O(m\log m), \tag{2}\\
+ {\mathbb P}(D_m=k)&\le C\log m/m^2 \quad(m/2<k<m). \tag{3}
+\end{align}
+For (1), $kp_k=H_{k-1}/(k+1)=(\log k+O(1))/k+O(\log k/k^2)$ and integral comparison gives the main term. The factor $1/(1-t_m)=1+O(\log m/m)$ changes it by $o(1)$. For (2), $k^2p_k\le C\log k$, and (3) follows from the mass function. Also $h_m=\log m/m+O(1/m)$.
+\begin{lemma}
+The expected number of auxiliary-chain visits in $[b,2b)$ is at most $Cb/(\log b)^2$ for sufficiently large $b$, uniformly over the initial mass.
+\end{lemma}
+\begin{proof}
+At each visit with $b\le m<2b$, the conditional expected decrement is at least the contribution of $2\le k\le \lfloor b/2\rfloor$, which is at least $c(\log b)^2$ by the summation in (1). Visits form one contiguous block if nonempty, and the sum of their decrements is at most $2b$ pathwise, including the final one. Taking expectations proves the assertion; all sums are finite for fixed starting mass.
+\end{proof}
+\section{Log-log drift and variance}
+Set $f(m)=\log\log(m\vee3)$ and $\Delta_m=f(m)-f(m-D_m)\ge0$. We claim
+\[
+ E\Delta_m=\frac{h_m}{2}+O(1/m),
+ \qquad E\Delta_m^2\le\frac{C}{m\log m}. \tag{4}
+\]
+For $D_m\le m/2$, the smooth function $\log\log x$ has derivative $1/(x\log x)$ and absolute second derivative at most $C/(m^2\log m)$ on $[m/2,m]$. Taylor expansion and (1),(2) give
+\[
+ E[\Delta_m\mathbf1_{D_m\le m/2}]
+ =\frac{E[D_m\mathbf1_{D_m\le m/2}]}{m\log m}
+ +O\left(\frac{E[D_m^2\mathbf1_{D_m\le m/2}]}{m^2\log m}\right)
+ =\frac{\log m}{2m}+O(1/m).
+\]
+The derivative bound gives a second moment contribution at most $C/(m\log m)$. For $D_m>m/2$, put $j=m-D_m<m/2$. For $q=1,2$,
+\[
+ \sum_{1\le j<m/2}(f(m)-f(j))^q
+ \le C_q\frac{m}{(\log m)^q}. \tag{5}
+\]
+For $j\le\sqrt m$, use $O((1+\log\log m)^q)$; their total is absorbed in the right side. For $j>\sqrt m$, put $u=\log(m/j)/\log m<1/2$ and use $-\log(1-u)\le2u$. The decreasing-function integral comparison gives
+\[
+ \sum_{j=1}^m\log^q(m/j)\le\int_0^m\log^q(m/x)\,dx=mq!.
+\]
+This proves (5). By (3), the tail contributes at most $C/m$ to first moment and $C/(m\log m)$ to second moment. This gives (4).
+\section{Accumulated hazard}
+Fix $0<a<1$, write $L=\log n$ and set $r_n=\lfloor n^a\rfloor$. For sufficiently large $n$ let $\sigma=\min\{i:Y_i\le r_n\}$. The auxiliary chain decreases and $r_n\ge3$, so this stopping time is finite. Partition the states above $r_n$ into dyadic intervals $[2^jr_n,2^{j+1}r_n)$, $0\le j\le C L$, with the last possibly only partially visited. In this partition $b=2^jr_n\ge r_n$ has $\log b\ge (a/2)L$ eventually. The occupation lemma shows
+\[
+ E\sum_{i<\sigma}\frac1{Y_i}\le \sum_b\frac{C}{(\log b)^2}=O_a(1/L),
+ \quad
+ E\sum_{i<\sigma}\frac1{Y_i\log Y_i}\le \sum_b\frac{C}{(\log b)^3}=O_a(1/L^2). \tag{6}
+\]
+For the stopped chain, the conditional mean of the next potential decrement is $d(Y_i)=E\Delta_{Y_i}$. The centered increments are martingale differences, stopped predictably by $\mathbf1_{i<\sigma}$. Orthogonality together with (4),(6) gives
+\[
+ E\left(\sum_{i<\sigma}(f(Y_i)-f(Y_{i+1})-d(Y_i))\right)^2
+ \le C E\sum_{i<\sigma}\frac1{Y_i\log Y_i}=O_a(1/L^2).
+\]
+The left side means expectation of the square of the random sum. The total drift difference from $\frac12\sum_{i<\sigma}h_{Y_i}$ tends to zero in $L^1$ by (4),(6). Hence
+\[
+ f(n)-f(Y_\sigma)=\tfrac12\sum_{i<\sigma}h_{Y_i}+o_{\mathbb P}(1). \tag{7}
+\]
+Prevent a large overshoot by fixing $0<\delta<a$ and $u_n=\lfloor n^{a-\delta}\rfloor$. For a visited $m>r_n$ and large $n$, $u_n<m/2$. The chance the next state lies in $[1,u_n]$ is at most $C u_n\log m/m^2$ by (3). Union bound by the expected count of such jumps, using the occupation lemma, yields
+\[
+ {\mathbb P}(Y_\sigma\le u_n)
+ \le\sum_b \frac{Cb}{(\log b)^2}\frac{Cu_n\log b}{b^2}
+ \le \frac{C u_n}{r_n\log r_n}=O_a(n^{-\delta}/L).
+\]
+Since $Y_\sigma\le r_n$, we conclude $\log(Y_\sigma\vee3)/L\to a$ in probability. Hence $f(n)-f(Y_\sigma)\to-\log a$. By (7),
+\[
+ \sum_{i<\sigma}h_{Y_i}\ \longrightarrow\ -2\log a
+ \quad\text{in probability}. \tag{8}
+\]
+Also $\max_{m>r_n}h_m=O(\log r_n/r_n)\to0$. Multiplying this maximum by the tight sum (8) shows $\sum_{i<\sigma}h_{Y_i}^2\to0$ in probability. Uniform Taylor control of $\log(1-x)$ for $0\le x\le1/2$ then proves
+\[
+ \prod_{i<\sigma}(1-h_{Y_i})\longrightarrow a^2
+ \quad\text{in probability}. \tag{9}
+\]
+Since the products lie in $[0,1]$, their expectations also converge to $a^2$.
+\section{Transfer to actual erasure}
+The auxiliary-chain representation is exact: at each mass $m>r_n$ the actual transition either erases root with probability $h_m$ or takes the conditional nonkilling decrement $D_m$. Independent hazard tests on the auxiliary chain have exactly these probabilities. If the root is erased before reaching $r_n$, terminal mass $M_n>r_n$. If the chain reaches positive mass at most $r_n$ without root erasure, all later masses decrease; hence $M_n\le r_n$, including the singleton alternative. Therefore
+\[
+ {\mathbb P}(M_n\le n^a)={\mathbb P}(M_n\le r_n)
+ =E\prod_{i<\sigma}(1-h_{Y_i})\longrightarrow a^2.
+\]
+This proves the beta limit, since scaled logarithm always lies in $[0,1]$ and the candidate cdf is continuous including its endpoints. Isolation implies $M_n=1$, so its limiting upper probability is at most $a^2$ for every $a>0$ and is zero. Finally for fixed $a<1$ and $\varepsilon>0$, eventually $n^a<\varepsilon n$; thus $\limsup {\mathbb P}(M_n>\varepsilon n)\le1-a^2$. Let $a\uparrow1$ to obtain $M_n/n\to0$ in probability.
+\section{Scope and priority}
+The latest arXiv version of Eslava, L\'opez and Ortiz \cite{ELO}, paragraph following Theorem 1.6, explicitly asks for better asymptotic understanding of removed subtree sizes, in addition to tighter deletion-time results. Their Proposition 1.3 gives the first-cut law and Remark 3.3 identifies the anomalous root-erasure atom. Our theorem determines the terminal root-erasing mass distribution for the full actual process and the asymptotic probability of root erasure. It does not determine size distributions at every step or a limit coalescent, and the source's broader removed-size question remains open in those respects. It is a separate refinement from the stable cut-count result and does not require it. Searches by source title, root deletion mass and logarithmic size, including WRS-indexed and isitsolved-indexed searches on December 24, 2026, did not identify an exact prior theorem; priority is provisional and requires external verification.
+\begin{thebibliography}{9}
+\bibitem{ELO} L. Eslava, M. L\'opez and M. Ortiz, A degree-biased cutting process for random recursive trees, arXiv:2408.05168v2 (2025), especially Definitions 1.1,1.4, Propositions 1.2,1.3 and Remark 3.3. \url{https://arxiv.org/abs/2408.05168v2}.
+\end{thebibliography}
+\end{document}

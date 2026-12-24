@@ -390,6 +390,30 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Exact height of root-doubling recursive trees](Probability/Bjornberg-Mailler-Root-Doubling-Recursive-Tree-Exact-Height-20261224/README.md)
+
+**Status:** Candidate theorem, two internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate complete answer to Björnberg–Mailler's explicit height comparison (after Prop. 1.5): a.s. H_n/log n→(1+a)/(1+log 2)<e, where a>e solves a log a−a=log 2. Conditional labeled particle BRW and block BPRE; source time change and classical speed theory credited.
+
+[Manuscript PDF](Probability/Bjornberg-Mailler-Root-Doubling-Recursive-Tree-Exact-Height-20261224/paper.pdf) · [Audit 1](Probability/Bjornberg-Mailler-Root-Doubling-Recursive-Tree-Exact-Height-20261224/AUDIT-1.md) · [Audit 2](Probability/Bjornberg-Mailler-Root-Doubling-Recursive-Tree-Exact-Height-20261224/AUDIT-2.md)
+
+## [Logarithmic terminal root-erasure mass in degree-biased recursive tree cutting](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Terminal-Root-Erasure-Log-Mass-20261224/README.md)
+
+**Status:** Candidate theorem, two internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Terminal mass log M_n/log n converges to Beta(2,1), root erase probability tends to one, terminal fraction vanishes. Exact stopped log-log drift/hazard. Addresses terminal removed-subtree size, not every individual step.
+
+[Manuscript PDF](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Terminal-Root-Erasure-Log-Mass-20261224/paper.pdf) · [Audit 1](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Terminal-Root-Erasure-Log-Mass-20261224/AUDIT-1.md) · [Audit 2](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Terminal-Root-Erasure-Log-Mass-20261224/AUDIT-2.md)
+
+## [Marked subtree Poisson point process jointly with corrected stable deletion count](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Joint-Marked-Poisson-Stable-20261224/README.md)
+
+**Status:** Candidate theorem, two internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Macroscopic subtree masses c_n∼2n/log n, scaled index m_n∼2n/log²n, limit PPP dt x^-2 dx and dependent stable count functional, ranked extremes and deterministic depletion. Exact count companion required. One fresh cold audit and separate independent reconstruction by another worker who co-derived the concept; no independent count-mark claim or all microscopic subtree-size characterization.
+
+[Manuscript PDF](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Joint-Marked-Poisson-Stable-20261224/paper.pdf) · [Audit 1](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Joint-Marked-Poisson-Stable-20261224/AUDIT-1.md) · [Audit 2](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Joint-Marked-Poisson-Stable-20261224/AUDIT-2.md)
+
 ## [Linear sparse fixed-accuracy oracle algorithm for all-dimensional partial planted matching](Probability/Fan-Wee-Yang-All-Dimensional-Partial-Matching-Linear-Sparse-Algorithm-20261224/README.md)
 
 **Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.

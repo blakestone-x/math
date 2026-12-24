@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact almost-sure height of the root-doubling random recursive tree}
+\author{Blake Stone (AI-assisted research candidate)}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We answer the open height comparison immediately following Proposition 1.5 in Bj\"ornberg--Mailler, \emph{A random recursive tree model with doubling events}, Stochastic Processes and their Applications 192 (2026), 104790. If $H_n$ is their root-doubling tree height after $n$ steps, then almost surely
+\[
+ \frac{H_n}{\log n}\longrightarrow
+ \frac{1+a_*}{1+\log 2},
+ \qquad a_*\log a_*-a_*=\log2,\quad a_*>\mathrm e .
+\]
+This constant is strictly smaller than the ordinary random recursive tree constant $\mathrm e$. The key observation is that, although global copying destroys the unconditional branching property of the geometric tree, its nonroot vertices can be treated as particles with independent future families conditional on the common Poisson doubling clock. Subtracting the common depth shift, this is a time-random-environment branching random walk with immigration. We give a self-contained conditional first-moment upper bound and an embedded supercritical branching-process lower bound. The classical theory of branching random walks in temporal random environments is credited; the new application is the particle representation for this particular dependent tree and the resulting explicit height formula.
+\end{abstract}
+
+\section{The question and result}
+Use the exact model of Bj\"ornberg and Mailler \cite{BM}. Start at the one-vertex rooted tree. At every discrete step pick a vertex uniformly. If it is not the root, give it one new child. If it is the root, make two identical copies of the entire existing tree and attach both to a new root. Let $H_n$ denote the maximal graph distance from the root after $n$ steps; all logarithms here are natural.
+
+The source Proposition 1.5 establishes almost surely
+\[
+ H_n\ge \frac{1+\mathrm e}{1+\log 2}\log n+o(\log n)
+\]
+and the following paragraph asks whether this height is asymptotically greater or smaller than the ordinary random recursive tree height, whose coefficient is $\mathrm e$ by Pittel. The source notes that its bound alone does not decide the comparison.
+
+\begin{theorem}\label{main}
+Let $a_*>\mathrm e$ be the unique solution of
+\begin{equation}
+ a_*\log a_*-a_*=\log2.
+\tag{1}
+\end{equation}
+The exact almost-sure limit of the original root-doubling model is
+\begin{equation}
+ \lim_{n\to\infty}\frac{H_n}{\log n}
+ =\frac{1+a_*}{1+\log2}<\mathrm e.
+\tag{2}
+\end{equation}
+This is also the limit if $\log n$ in the denominator is replaced by the logarithm of its random number of vertices.
+\end{theorem}
+
+Indeed the function $a\mapsto a\log a-a$ is strictly increasing for $a>1$, equals zero at $\mathrm e$, and tends to infinity, so (1) defines a unique such root. Its variational expression is
+\begin{equation}
+ a_*=\inf_{\theta>0}\frac{\mathrm e^\theta+\log2}{\theta}.
+\tag{3}
+\end{equation}
+The numerator derivative condition for a critical point reads
+$\mathrm e^\theta(\theta-1)=\log2$, which has a unique solution $\theta>1$, and the objective diverges at both endpoints. At the solution its value is $\mathrm e^\theta$, giving (1). This is the classical type of branching-random-walk speed expression.
+
+\section{The conditional particle description}
+Use the source continuous-time embedding \cite[Section 4.3]{BM}: every current vertex has a rate-one independent clock. A nonroot clock gives a birth as above; the root clock gives global doubling. The doubling times $T_1<T_2<\cdots$ form a rate-one Poisson process, which can equivalently be sampled first independently of all ordinary birth-clock randomness. At a doubling, every old vertex becomes two vertices in the copied trees, and the new root has its own independent rate-one clock. We can use independent fresh ordinary birth clocks on every copied vertex after each doubling, by the exponential memoryless property. There is no simultaneous ordinary birth at a doubling time almost surely.
+
+Write $D(t)$ for the number of doublings up to $t$ and $\mathcal H(t)$ for the height of the full continuous-time tree. For a nonroot vertex $v$ at time $t$ use shifted depth
+\[
+ X_v(t)=\operatorname{depth}_t(v)-D(t).
+\]
+Between doublings each nonroot particle persists and creates one extra particle at its own shifted depth plus one, at rate one. At a doubling each existing nonroot particle is replaced by two particles at identical shifted depth: their geometric depth and $D$ both increase by one. The two copies of the previously active root become new ordinary particles with shifted depth $-D(t-)$, and a new root is placed above them. Thus the ordinary-particle process has two immigrants at each doubling and otherwise the described rules. The root itself is not an ordinary particle and its shifted depth is $-D(t)$.
+
+The family property needed here is a property of \emph{particle reproduction}, not of disjoint geometric subtrees. At any start time, label every chosen ordinary vertex separately, even if one is a geometric ancestor of another. Other existing vertices may be ignored. Assign each ordinary new child its current parent's label, and retain the label on every copy at a doubling. Starting vertices' future families are disjoint in vertex identity. An existing geometric descendant retains its own start label, rather than being counted again in the family of an ancestor. The birth rates of all tracked particles depend on neither their labels nor their geometric neighbors. Conditional on the entire doubling schedule, their future ordinary clock randomness is independent across these families. Consequently, conditional on that schedule, each family started from one particle evolves independently as a persistent pure-birth branching random walk with displacement $+1$ at birth and simultaneous deterministic binary copying at doubling times with displacement $0$. Immigration can be ignored for lower bounds.
+
+This is consistent with the source observation that unconditional tree branching fails: geometric subtrees cannot be taken as independent replicas of the original model. The present representation conditions on the temporal environment and tracks particle ancestry instead.
+
+\section{Single-family conditional first and second moments}
+Start one ordinary particle at shifted depth $x$, and run it for duration $u$ with $m$ scheduled doublings. Let $F_u(z)$ be the sum of $z^{X_v-x}$ over its labelled family at the end, $z>0$. All displacements relative to $x$ are nonnegative. Between doublings, the conditional expected profile solves the scalar equation with derivative $z E[F_u(z)]$: each particle of coordinate difference $j$ contributes new weight $z^{j+1}$ at rate one, independently. At a doubling the entire profile is multiplied by two. Therefore
+\begin{equation}
+ E[F_u(z)\mid\text{schedule}]=2^m\exp(uz).
+\tag{4}
+\end{equation}
+For each integer $j\ge0$ the conditional expected number of family particles of displacement exactly $j$ is
+\begin{equation}
+ 2^m\frac{u^j}{j!}.
+\tag{5}
+\end{equation}
+This also follows directly by the triangular recursion that level $j$ receives births at the number of level $j-1$ particles, with initial level zero count one, and every level doubled at each scheduled time.
+
+Write $Z(u)=F_u(1)$ for family size, and $f(u)=E[Z(u)\mid\text{schedule}]=2^{m(u)}\mathrm e^u$ where $m(u)$ counts the scheduled doublings elapsed so far. Between doublings pure birth has rate $Z$, so the second moment has derivative $2E[Z^2]+E[Z]$. At doubling the second moment is multiplied by four. Thus the normalized conditional second moment $E[Z^2]/f^2$ is unchanged at doublings, starts one, and between them has derivative $1/f(u)\le \mathrm e^{-u}$. It follows that
+\begin{equation}
+ E[Z(u)^2\mid\text{schedule}]\le 2\,4^{m(u)}\mathrm e^{2u}.
+\tag{6}
+\end{equation}
+These moment identities may be justified first on each finite interval between consecutive doubling times by the ordinary Yule process, whose moments are finite, and then concatenated over the finitely many scheduled events in any finite interval.
+
+\section{Almost-sure upper bound}
+Fix $\theta>0$, and condition on the complete doubling schedule. Let
+$Q_\theta(t)=\sum_{v\ne\text{root}}\exp(\theta X_v(t))$.
+The only ordinary particles descend, in particle genealogy, from the two immigrants created at some doubling $T_j$, each with initial coordinate $-(j-1)$. Future copying count up to $t$ for such an immigrant is $D(t)-j$. By (4),
+\[
+ \begin{aligned}
+ E[Q_\theta(t)\mid\text{schedule}]
+ &=\sum_{j=1}^{D(t)}
+    2\,\mathrm e^{-\theta(j-1)}2^{D(t)-j}
+       \exp(\mathrm e^\theta(t-T_j))\\
+ &\le C_\theta \,2^{D(t)}\exp(\mathrm e^\theta t),
+ \end{aligned}
+\tag{7}
+\]
+where the geometric sum $C_\theta=\sum_{j\ge1}2^{1-j}\mathrm e^{-\theta(j-1)}$ is finite. The root coordinate is nonpositive. Hence for any $b>0$,
+\[
+ P(\mathcal H(t)-D(t)\ge bt\mid\text{schedule})
+ \le C_\theta
+ \exp\{(\mathrm e^\theta-\theta b)t+D(t)\log2\}
+ \quad(t>0).
+\]
+Almost every schedule satisfies $D(t)/t\to1$. If $b>a_*$, choose $\theta$ with $\mathrm e^\theta+\log2-\theta b<0$ using (3). At integer times the conditional bound is summable, for almost every schedule, and conditional Borel--Cantelli gives the eventual upper bound. The process $\mathcal H(t)-D(t)$ is nondecreasing: ordinary births cannot decrease height, and a doubling increases full height by exactly one while increasing $D$ by one. Thus the integer-time upper bound implies the same continuous-time limsup. Take a countable sequence $b\downarrow a_*$ to get
+\begin{equation}
+ \limsup_{t\to\infty}(\mathcal H(t)-D(t))/t\le a_*
+ \quad\text{almost surely}.
+\tag{8}
+\end{equation}
+
+\section{Almost-sure lower bound via a block process}
+Choose any $b\in(\mathrm e,a_*)$. For an integer $M\ge1$ let $J=\lceil bM\rceil$. Divide future doubling epochs into consecutive blocks of exactly $M$ doublings, starting immediately after some doubling. Block durations $U_1,U_2,\ldots$ are independent Gamma$(M,1)$ variables, along with the within-block schedules. Given a starting ordinary particle, keep at a block endpoint just the descendants in its particle family that have relative displacement at least $J$ over that block. Iterate this selection from every retained particle, treating them as separate starting particle families again. Conditional on the successive block schedules, offspring counts from distinct retained particles are independent and identically distributed within each generation, by the particle description. Thus the selected counts form a branching process in independent temporal environments. The total number of doublings in each block is $M$.
+
+Write $m_i$ for the conditional mean number of retained descendants from a single starting particle in block $i$, and $v_i$ for its conditional offspring variance. As (5) shows,
+\[
+ m_i=2^M\sum_{j\ge J}\frac{U_i^j}{j!},
+ \qquad
+ 2^M U_i^J/J!\le m_i\le2^M\mathrm e^{U_i}.
+\tag{9}
+\]
+In particular $m_i>0$, and $\log m_i$ is integrable because $E|\log U_i|<\infty$ and $EU_i=M$. Its expectation satisfies
+\[
+ E\log m_i\ge M\log2+J E\log U_i-\log(J!).
+\]
+For Gamma$(M,1)$, $E\log U_i=\psi(M)=\log M+O(M^{-1})$; this is the standard gamma-integral identity obtained by differentiating the gamma integral and the harmonic-number recurrence. Stirling's formula with $J/M\to b$ gives
+\[
+ \frac1M E\log m_i\ge \log2+b-b\log b+o(1)>0
+\]
+for all sufficiently large $M$, since $b<a_*$. Fix such an $M$.
+
+We verify survival without invoking a general branching-process-in-random-environment theorem. The retained offspring are at most the entire family count, so (6),(9) imply
+\begin{equation}
+ v_i/m_i^2
+ \le 2\,\mathrm e^{2U_i}(J!)^2 U_i^{-2J}.
+\tag{10}
+\end{equation}
+For these fixed integers $J,M$ this has integrable positive logarithm, since $EU_i$ and $E|\log U_i|$ are finite. Define the quenched mean products $A_r=\prod_{i=1}^r m_i$, $A_0=1$, and let $Z_r$ be the retained population at generation $r$ from a single ordinary ancestor. Conditioning on the environment and then the previous population yields
+\[
+ E[Z_r\mid\text{environment}]=A_r,\qquad
+ \frac{E[Z_r^2\mid\text{environment}]}{A_r^2}
+ =1+\sum_{i=1}^r\frac{v_i}{m_i^2 A_{i-1}}.
+\tag{11}
+\]
+The identity follows from $E[Z_i^2\mid Z_{i-1},\text{environment}]
+=m_i^2 Z_{i-1}^2+v_i Z_{i-1}$ and iteration.
+
+For almost every environment the strong law gives $\log A_r/r\to E\log m_1>0$. Also the integrability of $\log^+(v_i/m_i^2)$ from (10) implies, by tail summation and Borel--Cantelli, $\log^+(v_i/m_i^2)=o(i)$ almost surely (zero variance causes no problem). Thus the sum in (11) is bounded in $r$ almost surely. Cauchy--Schwarz gives the strictly positive bound
+\[
+ P(Z_r>0\mid\text{environment})
+ \ge \frac{(E[Z_r\mid\text{environment}])^2}
+          {E[Z_r^2\mid\text{environment}]}
+ \ge p_0(\text{environment})>0
+\]
+uniformly in $r$. Since the positive-population events decrease with $r$ (extinction is absorbing), the quenched infinite survival probability $p(\text{environment})$ is positive for almost every environment.
+
+We next upgrade from positive survival probability to an almost-sure lower bound for the entire tree. Immediately after its $\ell$-th doubling there are at least $2^\ell$ ordinary particles: at the first doubling there are two, and each later doubling at least doubles their count. Start a prospective block process from every such ordinary particle, all with the same future block schedule, assigning distinct labels at this start time. Conditional on that future schedule and the past up to $T_\ell$, their future families are independent as described earlier, each with survival probability $p$ of the future environment. Thus
+\[
+ P(\text{no such process survives from epoch }\ell)
+ \le E[(1-p)^{2^\ell}]\longrightarrow0.
+\]
+The future schedule after $T_\ell$ has the same law for every $\ell$ by the independent exponential gaps, so the law of $p$ is fixed here; $p>0$ almost surely and dominated convergence applies. The event that no process survives starting from \emph{any} positive integer epoch is a subset of the event that none survives at epoch $\ell$, for every $\ell$. Its probability is therefore zero. We have obtained almost surely some finite start epoch and a surviving selected population forever. We do not need independence between different start epochs.
+
+Every particle in that surviving population at the $r$-th block endpoint has shifted depth at least its initial ancestor depth plus $rJ$, by construction. The strong law for exponential gaps gives $T_{\ell+rM}/r\to M$ simultaneously for every fixed $\ell$ (countably many), and the same holds for the almost surely finite randomly selected start epoch. Therefore
+\[
+ \liminf_{r\to\infty}
+ \frac{\mathcal H(T_{\ell+rM})-D(T_{\ell+rM})}{T_{\ell+rM}}
+ \ge J/M\ge b .
+\]
+The ratio of consecutive endpoint times tends to one, so monotonicity of $\mathcal H-D$ extends this to all continuous times. Taking a countable sequence of $b\uparrow a_*$ and intersecting the probability-one events proves
+\begin{equation}
+ \liminf_{t\to\infty}(\mathcal H(t)-D(t))/t\ge a_*
+ \quad\text{almost surely}.
+\tag{12}
+\end{equation}
+
+\section{Returning to the original discrete model}
+Together (8),(12) and $D(t)/t\to1$ give
+$\mathcal H(t)/t\to1+a_*$ almost surely. In the source embedding, if $t_n$ is the time of the $n$-th clock ring, then the embedded tree sequence is the original discrete model and source Remark 4.5 explicitly establishes
+\[
+ t_n/\log n\longrightarrow 1/(1+\log2)\quad\text{almost surely}.
+\]
+We use this known fact, not only the weaker liminf in their (4.20). Consequently $\mathcal H(t_n)/\log n\to(1+a_*)/(1+\log2)$ almost surely. Also source Proposition 1.1(d) and (4.19) give the equivalence of $\log n$ and the logarithm of the number of vertices in the embedded tree, so the alternative normalization in Theorem \ref{main} follows.
+
+Finally by choosing $\theta=1$ in (3), $a_*\le\mathrm e+\log2$. Hence
+\[
+ \frac{1+a_*}{1+\log2}
+ \le1+\frac{\mathrm e}{1+\log2}<\mathrm e.
+\]
+The strict inequality follows from $(\mathrm e-1)\log2>1$; for example $\mathrm e>8/3$ by its series and $\log2>2/3$ by integrating the strictly convex function $1/x$ on $[1,2]$ and Jensen's inequality. Thus the root-doubling random recursive tree is asymptotically strictly \emph{shorter} in height than an ordinary random recursive tree, answering the source question.
+
+\section{Prior and scope}
+The underlying ideas of branching-process and branching-random-walk speed in a temporal random environment are well established. In particular Huang and Liu \cite{HL} prove laws of large numbers for extreme particles in a general stationary ergodic environment, and Mallein and Mi{\l}o\'s \cite{MM} study logarithmic corrections under stronger hypotheses. At consecutive doubling epochs our single ordinary family is an instance of that framework, with conditional Laplace transform $2\exp(\mathrm e^\theta U)$ for one exponential inter-doubling gap $U$. The mean logarithmic transform is $\log2+\mathrm e^\theta$. We therefore give no novelty claim for the general speed formula or the branching-process survival method; the proof above is a self-contained specialization with a rigorous tree-particle correspondence and treatment of ongoing root immigration. Bj\"ornberg--Mailler's embedding, Poisson clock and discrete-time comparison are credited.
+
+Indexed searches on December 24, 2026 for the exact root-doubling model, height comparison, extreme depth and WRS-indexed versions found the original source and general temporal-environment branching-walk papers, but no matching source-specific height theorem. We also found DannyExperiments/Resolved-Open-Problems' result for the size-ratio weak limit of this model (source Remark 1.2), which does not address height and is separate. Priority for the specific application remains provisional. We do not address the source's different model where every selected vertex's subtree doubles, degree-distribution CLT Remark 3.2, or second-order height corrections.
+\begin{thebibliography}{9}
+\bibitem{BM} J. E. Bj\"ornberg and C. Mailler, A random recursive tree model with doubling events, Stochastic Process. Appl. 192 (2026), 104790, \url{https://doi.org/10.1016/j.spa.2025.104790}, \url{https://arxiv.org/html/2501.18466v3}.
+\bibitem{HL} C. Huang and Q. Liu, Branching random walk with a random environment in time, arXiv:1407.7623, \url{https://arxiv.org/abs/1407.7623}.
+\bibitem{MM} B. Mallein and P. Mi{\l}o\'s, Maximal displacement of a supercritical branching random walk in a time-inhomogeneous random environment, Stochastic Process. Appl. 129 (2019), 3239--3260, \url{https://doi.org/10.1016/j.spa.2018.09.008}.
+\end{thebibliography}
+\end{document}

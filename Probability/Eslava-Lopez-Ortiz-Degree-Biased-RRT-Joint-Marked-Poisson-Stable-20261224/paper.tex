@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\title{Poisson limits for the removed subtrees of degree-biased random recursive tree cutting, jointly with the stable deletion count}
+\author{Blake Stone (AI-assisted research candidate)}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Eslava--L\'opez--Ortiz (arXiv:2408.05168v2) explicitly ask for the asymptotic sizes of subtrees removed by their degree-biased cutting process. We establish a joint marked Poisson limit for all macroscopic removed subtrees with their normalized cut indices, at size scale $2n/\log n$ and time scale $2n/\log^2n$. The inverse sizes of the successive largest losses converge to the arrival times of a unit-rate Poisson process, with independent uniform cut locations. The properly centered fluctuation of the total number of cuts converges jointly to a compensated functional of this same point process, not to an unrelated stable variable. We also prove a deterministic mass-depletion profile and a law of large numbers for the empirical distribution of cut sizes. The argument extends the renewal coupling of our companion deletion-count theorem, with explicit control of the random stopping horizon and of the final residual mass.
+\end{abstract}
+
+\section{Model and results}
+Let $K_n$ be the number of cuts needed to erase a uniform random recursive tree on $n$ vertices in the degree-biased procedure of \cite{ELO}: choose an edge uniformly and remove the whole subtree rooted at its parent, continuing until at most one vertex is left. Write $D_{n,1},\ldots,D_{n,K_n}$ for the sizes removed in their actual chronological order. Zero removed-size conventions after the last cut are only used for sums.
+
+Our companion \cite{Comp} gives the precise deletion-count limit and an unrestricted-renewal coupling. We recall notation and all needed quantitative consequences. Let $\zeta_1,\zeta_2,\ldots$ be iid with
+\[
+ p_j=P(\zeta_1=j)=\frac{H_{j-1}}{j(j+1)}\quad(j\ge2),\qquad
+ S_m=\sum_{j=1}^m\zeta_j,\quad
+ \tau_n=\inf\{m:S_m\ge n\}.
+\]
+Here $H_j$ is the harmonic number. Write $L=\log n$ and define
+\[
+ A_n=\frac{4n}{L^3},\qquad
+ b_n=\frac{2n}{L^2}+A_n(\log L-\log2-\gamma_E),\qquad
+ B_n=b_n+A_n(\gamma_E-1),
+\]
+where $\gamma_E$ is Euler's constant. Put $m_n=\lfloor b_n\rfloor$ for all sufficiently large $n$, and $c_n=m_n\log m_n\sim 2n/L$. Let $\mu(t)=E[\zeta_1 1_{\{\zeta_1\le t\}}]$. From \cite{Comp} (or its elementary harmonic identities),
+\begin{equation}
+ P(\zeta_1\ge j)=\frac{H_{j-1}+1}{j},\quad
+ \mu(t)=\tfrac12\log^2t+\gamma_E\log t+O(1),\quad
+ E[\zeta_1^2 1_{\{\zeta_1\le t\}}]\le Ct\log(2+t).
+ \tag{1}
+\end{equation}
+The expansion of $m_n$ gives
+\begin{equation}
+ m_n\mu(c_n)-n=o(c_n),\qquad
+ \frac{A_n\mu(c_n)}{c_n}\longrightarrow1,\qquad
+ \frac{A_n}{m_n}\longrightarrow0.
+ \tag{2}
+\end{equation}
+For example $\log c_n=L-\log L+\log2+O(\log L/L)$, so multiplication of (1) by $b_n$ cancels the order $n\log L/L$ and $n/L$ terms. 
+
+Let $\mathcal N$ be a Poisson random measure on $[0,1]\times(0,\infty)$ of intensity $dt\,x^{-2}dx$. Its compensated variable is
+\begin{equation}
+ Z=\lim_{\rho\downarrow0}
+ \left(\int_{[0,1]\times(\rho,\infty)}x\,\mathcal N(dt,dx)
+                -\log(1/\rho)\right).
+ \tag{3}
+\end{equation}
+The small-jump compensated part converges in $L^2$ (variance of the part below $\rho$ is $\rho$); the part above 1 is a finite sum almost surely, although it has infinite expectation. Thus the limit is well-defined in probability and may also be chosen almost surely along a decreasing deterministic sequence. Its characteristic function is
+\[
+ E e^{itZ}=\exp\left\{-\tfrac\pi2|t|+
+ it(1-\gamma_E-\log|t|)\right\}.
+\]
+Set $X=1-\gamma_E-Z$, whose characteristic function is $\exp\{-\tfrac\pi2|t|+it\log|t|\}$.
+
+\begin{theorem}
+In the vague point-process topology on $[0,\infty)\times(0,\infty)$ and the usual topology on the real component,
+\[
+ \left(
+ \sum_{j=1}^{K_n}\delta_{(j/m_n,D_{n,j}/c_n)},\
+ \frac{K_n-B_n}{A_n}
+ \right)\Longrightarrow(\mathcal N,X).
+ \tag{4}
+\]
+Here $\mathcal N$ has no atoms outside $[0,1]\times(0,\infty)$. The same result holds for the accepted jumps of the companion barrier process, and its count $J_n$, with the same limiting pair under the coupling.
+
+In particular if $D_{n,(r)}$ denotes the $r$-th largest removed size, padding with zero if fewer than $r$ cuts occur, then for every fixed $r$,
+\[
+ (D_{n,(j)}/c_n)_{1\le j\le r}
+ \Longrightarrow (1/\Gamma_j)_{1\le j\le r},
+\]
+where $\Gamma_j$ is the $j$-th arrival time of a unit-rate Poisson process. Their normalized chronological cut positions converge jointly to iid uniform variables on $[0,1]$, independent of these ordered sizes (but not asserted independent of $X$). In particular
+$P(D_{n,(1)}/c_n\le x)\to e^{-1/x}$ for $x>0$.
+
+Moreover
+\begin{equation}
+ \sup_{0\le t\le1}
+ \left|\frac1n\sum_{j=1}^{\min(\lfloor t m_n\rfloor,K_n)}D_{n,j}-t\right|
+ \xrightarrow{P}0,
+ \tag{5}
+\end{equation}
+and the empirical probability measure
+$K_n^{-1}\sum_{j=1}^{K_n}\delta_{D_{n,j}}$ converges in total variation in probability to the distribution $(p_j)_{j\ge2}$.
+\end{theorem}
+
+The theorem addresses the removed-subtree-size clause in \cite[Section 1.2]{ELO}, expressly left for further work, extending the companion theorem on deletion times. In particular, it gives the sizes of the largest removed subtrees and their cut order, not a claim about every individual microscopic step as a process limit or the entire coalescent genealogy.
+
+\section{Joint iid sum and point process}
+For brevity put $m=m_n$, $c=c_n$. By (1), $mP(\zeta_1/c>x)\to1/x$ for every $x>0$. Hence $m\,\mathcal L(\zeta_1/c)$ converges vaguely on $(0,\infty)$ to $x^{-2}dx$. Consider the deterministic-length sample point process
+\[
+ \mathcal N_n^*=\sum_{j=1}^m\delta_{(j/m,\zeta_j/c)},\qquad
+ Z_n^*=\frac{S_m-m\mu(c)}{c}.
+\]
+We claim joint convergence $(\mathcal N_n^*,Z_n^*)\Longrightarrow(\mathcal N,Z)$. For a continuous compactly supported nonnegative test $f$ on $[0,1]\times(0,\infty)$ and real $t$, the joint Laplace--Fourier functional is
+\[
+ e^{-itm\mu(c)/c}\prod_{j=1}^m
+ E\exp\{it\zeta_j/c-f(j/m,\zeta_j/c)\}.
+\]
+For $g_t(x)=e^{itx}-1-itx1_{\{x\le1\}}$, the same truncated-second-moment and vague-tail argument as in \cite{Comp} gives
+\[
+ m Eg_t(\zeta_1/c)\to \int_0^\infty g_t(x)x^{-2}dx.
+\]
+At zero use $g_t(x)=O_t(x^2)$ and (1), at infinity boundedness and $mP(\zeta/c>M)\to1/M$, and at 1 the limiting law has no atom. The contribution containing $f$ is
+\[
+ \frac1m\sum_{j=1}^m\int
+ e^{itx}(e^{-f(j/m,x)}-1)\,m\,\mathcal L(\zeta_1/c)(dx).
+\]
+This tends to the corresponding integral over $ds\,x^{-2}dx$ for $s\in[0,1]$: the integrands have a common compact $x$-support away from zero and are uniformly continuous in $s$, so approximate $s$ by a finite mesh, apply vague convergence at each mesh point, and then let the mesh size decrease to zero. The ordinary one-factor excess before centering is uniformly $O_t(\log m/m)$, from (1) and the centered convergence of $mEg_t$; the factor due to $f$ is $O(1/m)$ uniformly. Thus the sum of squared factor excesses is $o(1)$, validating the logarithmic expansion. The limiting joint functional is
+\begin{equation}
+ \exp\left\{\int_0^1\int_0^\infty
+ \bigl(e^{itx-f(s,x)}-1-itx1_{\{x\le1\}}\bigr)x^{-2}\,dx\,ds\right\}.
+ \tag{6}
+\end{equation}
+This is exactly the joint functional of $\mathcal N$ and the compensated variable (3), by the Poisson Laplace functional at a positive small-jump cutoff and passage to the limit. Point-process tightness on compact subsets follows by bounded expected counts, and real tightness follows from the one-dimensional characteristic convergence (or the same compensated estimate). The mixed Laplace and Fourier functionals determine the joint law, proving the claim. The characteristic exponent of $Z$ is the integral at $f=0$, evaluated in \cite{Comp} by integration by parts.
+
+\section{Joint inverse approximation}
+The usual one-dimensional inversion of a stable sum does not by itself prove joint convergence with the marks. We establish a stronger comparison:
+\begin{equation}
+ \frac{\tau_n-m}{A_n}+\frac{S_m-n}{c}
+ \xrightarrow{P}0.
+ \tag{7}
+\end{equation}
+Fix any finite $M>0$. For real $x\in[-M,M]$ let
+\[
+ F_n(x)=\frac{S_{m+\lfloor A_nx\rfloor}-S_m}{c}.
+\]
+Indices are nonnegative for large $n$. At each fixed $x$, the increment block has length at most $MA_n+1=o(m)$. The chance that any summand in the block exceeds $c$ is $O(A_nP(\zeta>c))=O(A_n/m)=o(1)$. The truncated sum has variance bounded by $C(MA_n+1)c\log(2+c)$, which after division by $c^2$ is $O(A_n/m)+o(1)\to0$, since $c=m\log m$ and $\log c\asymp\log m$. Its mean after division by $c$ tends to $x$ by (2), with the sign reversed for the negative-direction block as required by the definition of $F_n$. Chebyshev and the truncation bound thus show $F_n(x)\to x$ in probability. Since $F_n$ is nondecreasing, grid approximation and the continuity of the identity function improve this to
+\[
+ \sup_{|x|\le M}|F_n(x)-x|\xrightarrow{P}0.
+ \tag{8}
+\]
+By (2) and the iid limit above, $Y_n=(S_m-n)/c$ is tight and converges jointly with $\mathcal N_n^*$ to $Z$. On the high-probability event $|Y_n|\le M-1$ and the sup error in (8) less than $\epsilon/2$ for some $0<\epsilon<1$, evaluate $F_n$ at the random arguments $-Y_n-\epsilon$ and $-Y_n+\epsilon$. The corresponding sums are strictly below and above $n$, respectively. By monotonicity of sums the passage index lies between those indices, so
+\[
+ \left|(\tau_n-m)/A_n+Y_n\right|\le\epsilon+1/A_n.
+\]
+First let $n\to\infty$, then take large $M$ and small $\epsilon$ to obtain (7). Since $(m-B_n)/A_n\to1-\gamma_E$, we get
+\begin{equation}
+ \left(\mathcal N_n^*,(\tau_n-B_n)/A_n\right)
+ \Longrightarrow(\mathcal N,1-\gamma_E-Z).
+ \tag{9}
+\end{equation}
+This step explains precisely why the stable count depends on the same Poisson marks.
+
+\section{Random cut horizon and actual subtree marks}
+We use the coupling of \cite{Comp}, whose properties we state precisely. Let $h_n=\lfloor n/L^2\rfloor$, and let $T_n$ be the first renewal step for which $n-S_{T_n}\le h_n$. Before this cutoff use the same iid $\zeta$ proposals in all models. The exact source transition \cite[Proposition 1.3]{ELO} is generated by accepting a proposal below the remaining mass, and, otherwise, randomising between root erasure and an independent conditional proposal. The barrier accepts whenever the proposal does not exceed the remaining mass. The companion's dyadic occupation bound gives probability $1-o(1)$ that every proposal up to this cutoff is strictly below its pre-jump residual. On this event actual cuts and barrier accepted jumps up to $T_n$ agree exactly with $\zeta_1,\ldots,\zeta_{T_n}$, and all residuals equal a positive mass at most $h_n$. In particular every later removed size is at most $h_n$. Uniform expected subsequent count of each model is $O(n/L^4)$ (including the renewal). Consequently
+\begin{equation}
+ |K_n-\tau_n|+|J_n-\tau_n|=o_P(A_n),\qquad
+ |\tau_n-T_n|=o_P(A_n),\qquad T_n/m\to1\text{ in probability}.
+ \tag{10}
+\end{equation}
+The final conclusion also follows from (7) and $A_n/m\to0$.
+
+Fix a size threshold $a>0$. Since $h_n/c\to0$, on the good coupling event no actual cut or barrier jump after the cutoff has scaled size $\ge a$, for all large $n$. We must still compare the common iid prefix with the deterministic sample length $m$. Given any $\epsilon>0$, with probability tending to one $|T_n-m|\le\epsilon m$. On this event a large iid mark in the symmetric difference of those prefixes would occur in the deterministic index interval
+$[\max(1,\lfloor(1-\epsilon)m\rfloor),\lceil(1+\epsilon)m\rceil]$. Its probability is at most
+\[
+ (2\epsilon m+3)\,P(\zeta_1/c\ge a)\ \longrightarrow\ 2\epsilon/a.
+\]
+No independence between $T_n$ and the marks is needed. Letting $\epsilon\downarrow0$, the actual and deterministic point measures thus agree on all marks of size $\ge a$ with probability tending to one; the same holds for the barrier. This reasoning covers arbitrary upper sizes and times, not just a fixed compact rectangle. With the deterministic index normalization $j/m$, matched atoms have identical time coordinates. Vague comparison on compact tests away from zero and (9),(10) prove (4).
+
+For the extreme order statistics it is useful additionally to rule out escape to infinity. This follows from the same prefix comparison, or the bound
+\[
+ \limsup_n P\bigl(\max_{j\le m}\zeta_j/c>M\bigr)\le1/M
+\]
+and the vanishing probability of additional marks above any fixed threshold. The Poisson process has almost surely distinct positive sizes, no time atoms at the endpoints, finitely many above any positive threshold and infinitely many in total. Thus ordering the first fixed number of largest atoms, including their time marks, is continuous in the relevant point-process limit after truncation away from zero and infinity. The transformation $x\mapsto1/x$ sends intensity $x^{-2}dx$ to Lebesgue measure on $(0,\infty)$; Poisson marking by the product intensity gives independent uniform times for the ordered atoms, independent of the sizes. This proves all extreme-size assertions.
+
+\section{Depletion and empirical law}
+For $t\in(0,1)$ fixed, the first $\lfloor tm\rfloor$ iid increments satisfy
+$S_{\lfloor tm\rfloor}/n\to t$ in probability. To see this directly, truncate at $n$. The probability of any removed tail term is bounded by $mP(\zeta>n)=O(1/L)\to0$ by (1). The truncated mean satisfies $\mu(n)\sim L^2/2$; the variance of the sum, divided by $n^2$, is at most $C m n L/n^2=O(1/L)\to0$. Thus Chebyshev proves the assertion. At fixed $t<1$ the actual process agrees with the iid prefix of that length with probability tending to one, by $T_n/m\to1$ and the good coupling event. At $t=1$ use monotonicity: for any $t'<1$, the actual cumulative removed mass at $t=1$ is at least that at $t'$, and is at most $n$ deterministically. Hence the normalized cumulative removed mass converges to 1 there. At $t=0$ it is zero. A finite grid followed by monotonic interpolation now yields the uniform statement (5).
+
+For the empirical size law, the deterministic iid $m$-sample empirical measure converges in total variation in probability to $(p_j)$: for any finite set of sizes all relative frequencies converge by the usual variance bound, and outside that set the total mass is small with high probability by the law of large numbers for its indicator. On the good coupling event the actual chronological list and deterministic iid list share the first $\min(T_n,m)$ entries. Their unmatched counts, divided by $m$, tend to zero in probability by (10), together with $\tau_n/m\to1$. Normalizing by their own sample lengths, the total variation difference is at most the sum of their unmatched proportions plus the relative normalization discrepancy; all tend to zero. This proves the claimed empirical limit. In particular, the macroscopic point process and the empirical law refer to different scales, and neither alone substitutes for the joint theorem (4).
+
+\section{Prior and scope}
+The exact degree-biased transition and splitting property are from Eslava--L\'opez--Ortiz \cite{ELO}; Section 1.2 leaves asymptotics of the removed subtree sizes for further work. The unrestricted and barrier renewal comparison follows the classical strategy of Iksanov--M\"ohle \cite{IM}, and the companion \cite{Comp} establishes the exact fluctuation-scale coupling for the degree-biased chain and corrects the count centering. The Poisson point-process and compensated stable-law convergence for iid heavy-tailed samples are classical; the contribution here is their transfer to the actual removed subtrees jointly with the inverse count, including the random horizon and residual-mass controls. The recent work on $k$-cut fluctuations by Eslava--Ortiz--Wang \cite{Kcut} concerns the different multiple-cut procedure, not this degree-biased cutting chain. Source-title and WRS-indexed searches on December 24, 2026 did not locate the same degree-biased joint marked result. Priority is provisional pending further literature and independent review. The companion count theorem is an explicit dependency, not an independent re-proof here.
+
+\begin{thebibliography}{9}
+\bibitem{ELO} L. Eslava, S. I. L\'opez and M. L. Ortiz, A degree-biased cutting process for random recursive trees, arXiv:2408.05168v2 (21 November 2025), \url{https://arxiv.org/html/2408.05168v2}.
+\bibitem{Comp} B. Stone, Sharp deletion-time asymptotics for degree-biased cutting of random recursive trees and the corrected stable centering, companion AI-assisted research manuscript, 24 December 2026.
+\bibitem{IM} A. Iksanov and M. M\"ohle, On the number of jumps of random walks with a barrier, Adv. Appl. Probab. 40 (2008), 206--228, \url{https://doi.org/10.1239/aap/1208358893}.
+\bibitem{Kcut} L. Eslava, M. L. Ortiz and M. Wang, Fluctuations in the $k$-cut numbers of random recursive trees, arXiv:2611.32740v1 (25 November 2026), \url{https://arxiv.org/abs/2611.32740}.
+\end{thebibliography}
+\end{document}
