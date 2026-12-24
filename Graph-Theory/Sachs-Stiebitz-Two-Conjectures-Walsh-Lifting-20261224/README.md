@@ -1,11 +1,12 @@
-# Counterexamples to both Sachs–Stiebitz 1982 conjectures on simple eigenvalues
+# Sachs–Stiebitz 1982 conjectures: independently rediscovered counterexamples and lifting theorem
 
-**Status:** internally independently audited full negative answers to both original conjectures, with a general lifting theorem. Priority remains provisional; no external peer review or Lean verification is claimed.
+**Priority correction (24 December 2026): Zixuan He previously proved these results.** See [PRIORITY-CORRECTION.md](PRIORITY-CORRECTION.md) and [He, WRS-P005020-v1 (December 10, 2026)](https://worldresearchstate.com/research/papers/WRS-P005020/v/1/). He also gives a stronger base example with multiplicity six; ours uses seven. No first-disproof or novel-lifting claim is made.
 
-Sachs and Stiebitz (1982), pp. 84 and 90, conjectured two related thresholds for attaining the largest possible number of simple adjacency eigenvalues in vertex-transitive graphs. A weighted 16-vertex Cayley graph with maximum multiplicity seven and distinct Walsh spectrum violates the proposed threshold of eight. A connected simple 112-vertex Cayley graph obtained by an exact lifting construction has sixteen simple eigenvalues, violating the original simple-graph necessity threshold. The lift yields infinitely many exceptions and a precise reduction to bounded Walsh weights, while proving the original sufficiency direction. It does not determine the optimal minimum multiplicity or order.
+Our internally audited independent proof uses a 16-vertex weighted Cayley graph, a connected simple 112-vertex Cayley graph with sixteen simple eigenvalues, a parity-controlled lifting construction, and infinitely many exceptions to the proposed thresholds. These are already covered by He’s work. The exact optimum multiplicity and asymptotic minimum-order question are separate.
 
-- [Manuscript (PDF)](paper.pdf) · [Exact LaTeX source](paper.tex)
-- [Independent cold audit 1](AUDIT-1.md) · [Independent cold audit 2](AUDIT-2.md)
-- [Prior-art gate and explicit source scope](PRIOR-ART.md)
+- [Corrected manuscript PDF](paper.pdf) · [Corrected LaTeX source](paper-priority-corrected.tex) · [Original frozen LaTeX](paper.tex)
+- [Independent mathematical audit 1](AUDIT-1.md) · [Independent mathematical audit 2](AUDIT-2.md)
+- [Superseded initial prior-art gate](PRIOR-ART.md) · [Priority correction](PRIORITY-CORRECTION.md)
+- [Finite checker](checker.py), replay with `python checker.py`; integrity `sha256sum -c SHA256SUMS`.
 
-The original quotient direction is credited to Sachs–Stiebitz Theorem 20. The exact computation and independently reconstructed spectral proof are recorded in the manuscript and audits. Run `sha256sum -c SHA256SUMS` for packet integrity.
+The proof itself was independently audited but not externally peer reviewed or Lean-verified. The priority correction supersedes any earlier novelty language in the unmodified proof or initial audit notes.

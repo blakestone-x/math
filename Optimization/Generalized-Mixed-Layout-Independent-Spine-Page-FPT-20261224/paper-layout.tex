@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Fixed-parameter extension of mixed linear layouts with independent partial spine and page specifications}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer a parameterized version of the generalized linear-layout extension question posed by Depian--Fink--Ganian--N\"ollenburg in their stack and queue extension papers. The spine order may be prescribed on an arbitrary vertex subset and the page assignment on an independently chosen edge subset, including arbitrarily many edges incident with vertices not yet placed on the spine. The completed layout may have both stack and queue pages. We prove fixed-parameter tractability, including construction, in the number of vertices without a prescribed order, the number of edges without a prescribed page, and the total page count. The proof combines a finite gap-constraint reduction with a sparse first-order encoding for monotone comparisons and laminar signature equalities. In particular it generalizes ordinary stack layout extension and handles substantially more general input specifications than a laid-out subgraph. The ordinary queue extension result is prior work.
+\end{abstract}
+
+\section{Specification and result}
+Let \(G=(V,E)\) be a finite simple undirected graph. In a mixed \((s,q)\)-layout, the vertices have a total order and each edge belongs to one of \(s\) labelled stack pages or \(q\) labelled queue pages. Two independent edges cross if their endpoints alternate, and nest if the endpoints of one are strictly between the endpoints of the other. Edges sharing an endpoint do not cross or nest by these definitions. Same-stack crossings and same-queue nestings are forbidden.
+
+The input consists of a subset \(W\subseteq V\) with a prescribed total order and a subset \(F\subseteq E\) with a prescribed page assignment. Importantly, edges in \(F\) can have endpoints outside \(W\); neither set is required to arise from the other. Empty pages are permitted. The task is to decide whether some mixed layout extends both prescriptions. Set \(p=|V\setminus W|\), \(e=|E\setminus F|\), and \(r=s+q\). This independent-prescription model is explicitly raised in Depian--Fink--Ganian--N\"ollenburg \cite[Section 9, p.~30]{Stack} and \cite[Section 7, p.~20]{Queue}. We address its parameterized complexity for the stated combined parameter, not the full classical complexity landscape or arbitrary partial orders.
+\begin{theorem}\label{th:main}
+There is an algorithm deciding feasibility of this generalized mixed extension problem and constructing a layout whenever feasible, in time \(f(p+e+s+q)|I|^{O(1)}\) for a computable function \(f\) and input \(I\).
+\end{theorem}
+For comparison, ordinary extension specifies a layout of a subgraph \(H\), so that \(W=V(H)\) and \(F=E(H)\), and asks for extension in the parameter \(|V\setminus W|+|E\setminus F|+s+q\). Ordinary queue extension with this combined parameter is already solved in \cite{Queue}. Our direct proof of ordinary stack extension in \cite{SLE} is a special case of the present treatment. The main difference is that even with \(p,e\) small, the current model may specify arbitrarily many pages of edges incident to an unplaced vertex; a permutation guess involving their old endpoints is no longer parameter-bounded. We eliminate those guesses.
+
+\section{Gap variables and sparse constraint types}
+If \(r=0\), feasibility is equivalent to \(E=\varnothing\). If \(p=0\), simply enumerate the \(r^e\) assignments and check the completed layout. If \(W=\varnothing\), enumerate all orders; the number of vertices is \(p\) and, by simplicity, the number of edges is bounded by \(\binom p2\). Thus assume \(r,p,n=|W|\ge1\).
+
+Label \(W\) in its prescribed order as \(v_1,\dots,v_n\). Guess all \(e\) missing page assignments and a permutation of the \(p\) unplaced vertices, denoted \(x_1,\dots,x_p\) in that order. There are at most \(r^e p!\) branches, and all edges now have fixed pages. For \(x_i\), introduce the gap variable \(g_i\in D=\{0,\dots,n\}\), where it lies after exactly \(g_i\) old vertices. Impose \(g_i\le g_{i+1}\) for \(i<p\), permitting equality and using the guessed permutation to order ties. The exact comparison with old vertex \(v_a\) is \(x_i<v_a\) iff \(g_i<a\), and \(v_a<x_i\) iff \(g_i\ge a\).
+
+We will reduce feasibility in a branch to the following three constraint types:
+\begin{itemize}
+\item arbitrary unary domains \(U_i\subseteq D\);
+\item comparisons \(A(g_i)\le B(g_j)\) or \(A(g_i)<B(g_j)\), where \(A,B:D\to\{0,\dots,n+1\}\) are each monotone (nondecreasing or nonincreasing, independently);
+\item equalities of signatures of two gaps in a laminar family of intervals, one family per old stack page.
+\end{itemize}
+The number of comparison and signature-equality constraints will be bounded by a computable function of \(p,r\), regardless of the number of edges that were already prescribed but meet unplaced vertices. Unary constraints can be intersected. We first prove that such systems are FPT, then derive the precise constraints from edge pairs.
+
+\section{A sparse incidence lemma}
+\begin{lemma}\label{lem:lam}
+Let \(\mathcal J\) be a laminar family of intervals in a finite ordered domain \(D\). Group elements of \(D\) by equality of the set of member intervals containing them. The resulting partition is noncrossing, and its element--class incidence graph has a one-stack layout preserving the element order.
+\end{lemma}
+\begin{proof}
+The intervals containing any given element form a chain. Its nonempty signature is determined by the unique minimal member \(J\) of that chain, whose class is \(J\) minus all properly contained member intervals. Ignore empty classes. The empty-signature class, when nonempty, lies outside every interval. Two classes corresponding to disjoint minimal intervals are separated; if their minimal intervals are nested \(I\subsetneq J\), the \(I\)-class lies within \(I\) and the \(J\)-class lies wholly outside \(I\). Thus no alternating \(a<b<a'<b'\) with \(a,a'\) in one class and \(b,b'\) in another exists.
+
+Insert a class node immediately before the first element in each class, and join it to each class member. Distinct class hulls are either disjoint, or one hull lies between two consecutive elements of the other class. Indeed overlapping nonnested hulls give alternating extremes, and an outer-class element between the two ends of a nested hull would likewise alternate with an exterior outer element. Consequently the incidence stars of disjoint hulls have disjoint edge spans; in the nested case every outer-star edge is disjoint from or encloses the inner star's span. Edges in the same star share an endpoint. Thus incidence edges do not cross. This argument also covers singleton classes.
+\end{proof}
+
+For each laminar family construct a class node for every distinct realized signature, with relation \(R(g,c)\) expressing membership. Multiple families use separate labelled relations and disjoint class nodes. They admit a common gap order by inserting all class nodes before their first member, with arbitrary ties between families. Edges for any one family are placed on their own stack, so other families' nodes do not change its layout. A signature equality becomes the first-order constraint \(\exists c\, [R(g_i,c)\land R(g_j,c)]\).
+
+\begin{lemma}\label{lem:csp}
+Given \(p\) variables over \(D=\{0,\dots,n\}\), unary domains, \(m\) monotone comparisons of the above kinds, and any \(b\) signature-equality constraints using \(a\) laminar interval families, satisfaction and witness construction are fixed-parameter tractable in \(p+m+a+b\). Running time is \(f(p+m+a+b)|I|^{O(1)}\) for explicitly specified families, domains and maps.
+\end{lemma}
+\begin{proof}
+Use the incidence graph of Lemma \ref{lem:lam} for signature equalities. For a comparison \(A(g_i)\le B(g_j)\) let \(L=\lceil\log_2(n+2)\rceil\), sufficient to represent all values \(0,\dots,n+1\). Guess equality or the highest bit \(t\) where the two values differ; for a strict comparison omit equality. In a bit branch require by unary predicates that bit \(t\) of \(A(g_i)\) be zero and that of \(B(g_j)\) be one. Additionally require equality of their high prefixes \(\lfloor A(g_i)/2^{t+1}\rfloor=\lfloor B(g_j)/2^{t+1}\rfloor\). These tests characterize the required comparison exactly with the specified differing bit. In an equality branch require equality of the full values instead. Thus it suffices to encode equality of the output values of two monotone maps, possibly transformed by taking a high prefix (preserving orientation).
+
+For one such equality, call its transformed maps \(A',B'\). Each fiber of a monotone map on a line is an interval, possibly empty, and fiber orders follow or reverse numerical output order. There are two cases. If the maps have the same orientation, use one shared class-node set indexed by all values realized by either map. Place these nodes together in a block before all gaps, in the reverse order to the fibers: decreasing numerical order for nondecreasing maps, increasing for nonincreasing maps. Add separate incidence relations for each role, with each gap connected to its own value node under that role. Allocate one separate stack per role. Within each role, distinct source fibers appear in the opposite order to their nodes; independent edges in different stars are nested (the two endpoint blocks are separate), and edges in one star share a node. Thus each role has a valid stack layout. Equality is equivalent to existence of a common class node in both incidence relations. For a constant map either orientation may be used; any missing fiber is simply edgeless.
+
+If the maps have opposite orientations, use two blocks of value nodes, one per role, each containing a node for every value realized by either map. Again place the blocks before all gaps, each internally ordered opposite to its role's fiber order. Role incidence edges are noncrossing on their respective pages for the same reason. Join the two copies of each value by a separate matching relation; this matching is noncrossing on a third page since the two node blocks have opposite numerical orders. Equality now means there exist two corresponding value nodes linked by the matching, with the two prescribed gap-role incidences. Nodes unused by a role do not produce false witnesses. In both cases, all value nodes and incidence relations are local to this comparison, so different comparison blocks can be concatenated before the gap nodes without affecting their valid layouts. The laminar class nodes can still be inserted immediately before their first gap as above. All stack pages allocated to distinct comparisons or signature families are distinct.
+
+This produces a finite relational structure with a universe of gaps, class nodes and comparison value nodes. Unary predicates identify gaps, unary domains and bit tests. Binary relations are solely incidence or matching relations. The Gaifman graph, connecting any two distinct elements appearing in one tuple, has an explicit stack layout with at most \(a+3m\) pages. It has \(O((1+a+m)(n+2))\) vertices and tuples; there are at most \(n+1\) realized classes per laminar family and at most \(n+2\) realized values per comparison. Construction by direct signatures and explicit map tables is polynomial in input times a parameter function.
+
+The sentence existentially selects the \(p\) gap variables, requires each to be a gap in its allowed domain, and imposes every prescribed signature equality and selected comparison branch through the unary, incidence and matching tests just described. Fresh class-node variables are used for each occurrence. The formula length and number of quantified variables \(d_0\) depend only on \(p+m+a+b\), not on the numeric gap size.
+
+Ne\v{s}et\v{r}il--Ossona de Mendez--Wood \cite[Theorem 8.4]{NOMW} prove that graphs of bounded stack number have bounded expansion. This is effective as the parameter varies: for stack number at most \(k\ge3\) their explicit shallow-topological density bound at depth \(t\) is \(4k(5k-5)^{2t+1}/(5k-6)\), and Theorem 3.1 of the same paper supplies a computable bound on ordinary shallow-minor density. Take \(k=\max(3,a+3m)\). The relational model-checking theorem of Dvo\v{r}\'ak--Kr\'al'--Thomas \cite[Theorem 3]{DKT} then decides the sentence in linear time for the fixed parameter bounds. To see explicitly that the parameter dependence is computable, effective low-treedepth coloring (the constructive bounded-expansion method in \cite[Section 2, Theorem 11]{DKT}) yields a bounded number of colors for order \(d_0\). Enumerate all sets of at most \(d_0\) colors. Each corresponding induced graph has bounded treedepth, hence bounded treewidth, so the existential first-order formula can be checked on the induced relational structure by bounded-treewidth dynamic programming, with effective dependence on the formula and width. The sentence is existential positive, so any witness in an induced substructure remains one in the whole structure, and every witness lies in an induced substructure using at most \(d_0\) colors. This also gives uniform computation as stack count and formula length vary.
+
+There are at most \((L+1)^m\) comparison branches. For fixed \(m\) this is at most \(h(m)(n+2)\) with computable \(h\): set \(u=\log(n+2)\), then \(L+1\le C(1+u)\), where \(C\) is absolute, and \(\sup_{u\ge0}(1+u)^m e^{-u}\) is finite by elementary calculus (for \(m\ge1\) its value is \(m^m e^{1-m}\); for \(m=0\) it is one). Thus the branching adds only a polynomial factor independent of the parameter. For witness construction restrict each gap variable in turn to a trial singleton, retaining successful restrictions; at most \(p(n+1)\) additional checks suffice. These unary restrictions do not change the Gaifman graph. This proves the lemma.
+\end{proof}
+
+\section{Exact constraints from edge pairs}
+Fix a page and a pair of independent edges assigned to it. Edges sharing an endpoint are always ignored, including if the shared endpoint is new. The number of new endpoints classifies each edge into type 0, 1 or 2. We now enumerate every possible pair of types. All checks are on the full set of edges with fixed pages after guessing, not merely on those originally assigned.
+
+\subsection{Pairs involving type 0}
+Type 0--0 pairs can be checked directly using the old order, discarding any invalid branch. Type 0--1 pairs depend only on the gap of the new endpoint. Check each gap by comparing all four endpoints, and intersect the unary domain of that variable.
+
+For type 0--2 pairs, fix a both-new edge \(x_ix_j\) with \(i<j\). If the page is a stack, an old edge \(v_av_b\) (\(a<b\)) corresponds to interval \([a,b-1]\) of gaps. With both new endpoints distinct from the old endpoints, crossing occurs exactly when precisely one of \(g_i,g_j\) lies in this interval (the new endpoints alternate with the old endpoints). The intervals of all type 0 edges on one stack are laminar: an overlap without containment gives \(a<c<b<d\) after relabelling, hence a forbidden crossing of independent old edges; common left or right endpoints give containment, and adjacent edges sharing an endpoint have disjoint gap intervals. Thus absence of every such crossing is exactly equality of the two gap signatures for this family. Use one family per stack.
+
+For a queue page, the old edge \(v_av_b\) strictly encloses \(x_ix_j\) iff \(a\le g_i\) and \(g_j<b\). The new edge strictly encloses the old edge iff \(g_i<a\) and \(b\le g_j\). Therefore compatibility with all type 0 edges on that page is exactly
+\[
+\begin{aligned}
+ &L(g_i)\le g_j<U(g_i),\\
+ L(g)&=\max(\{b:(a,b)\text{ is a type 0 edge},\ a\le g\}\cup\{0\}),\\
+ U(g)&=\min(\{b:(a,b)\text{ is a type 0 edge},\ a>g\}\cup\{n+1\}).
+\end{aligned}
+\]
+Both maps are nondecreasing: the maximum is over an expanding set and the minimum over a shrinking set. The defaults ensure that when no relevant constraint is present it is vacuous. In particular \(g_i=g_j\) is handled correctly, including when two new vertices in one gap are both strictly within an old edge. This contributes two comparisons per type 2 queue edge, not per type 0 edge.
+
+\subsection{Pairs of type 1}
+Write the independent edges as \(x_i v_a,x_j v_b\) with \(i<j\), so \(a\ne b\). If \(a<b\), crossing occurs exactly when \(g_j<a\) or \(g_i\ge b\), and nesting is impossible. To see the first claim, the six possible merges of \(x_i<x_j\) and \(v_a<v_b\) give a crossing precisely when both new vertices are before both listed old vertices, or both are after; the other four merges give disjoint edges. Equivalently the two endpoints of the first labelled edge precede the corresponding endpoints of the second, so a strict nesting cannot occur. A stack therefore imposes two unary constraints \(g_j\ge a,\ g_i<b\), and a queue imposes none.
+
+If \(a>b\), put \(P=(g_i\ge b)\) and \(Q=(g_j\ge a)\). The four truth possibilities give:
+\[
+\begin{array}{c|c|c}
+P&Q&\text{relation}\\\hline
+0&0&\text{nesting}\\
+0&1&\text{crossing}\\
+1&0&\text{crossing}\\
+1&1&\text{nesting}
+\end{array}
+\]
+For example, the off-diagonal cases give \(x_i<v_b<v_a<x_j\) or \(v_b<x_i<x_j<v_a\); either order alternates the two edge labels. In the first diagonal case both \(v_b,x_j\) are strictly between \(x_i,v_a\); in the last both \(v_a,x_i\) are strictly between \(v_b,x_j\). These arguments use strict comparisons of distinct vertices, valid even when \(g_i=g_j\).
+
+Thus on a stack we need \(P=Q\), and on a queue \(P\ne Q\). Aggregate all pairs with \(a>b\) for this fixed \(i<j\) across every stack page on which the two relevant edges occur together, into one list \(\mathcal S_{ij}\) of ordered index pairs \((a,b)\). Similarly let \(\mathcal Q_{ij}\) aggregate the queue-page pairs. A pair of edges on different pages gives no constraint, and pairs sharing the old endpoint have already been excluded. All stack requirements are equivalent to
+\[
+ \max(\{a:(a,b)\in\mathcal S_{ij},\,b\le g_i\}\cup\{0\})
+ \ \le g_j<
+ \min(\{a:(a,b)\in\mathcal S_{ij},\,b>g_i\}\cup\{n+1\}).
+\]
+The left and right maps are both nondecreasing. All queue requirements are equivalent to
+\[
+ \max(\{a:(a,b)\in\mathcal Q_{ij},\,b>g_i\}\cup\{0\})
+ \ \le g_j<
+ \min(\{a:(a,b)\in\mathcal Q_{ij},\,b\le g_i\}\cup\{n+1\}).
+\]
+These maps are both nonincreasing. Each formula has two monotone comparisons, with the same sentinel convention as above. Consequently every type 1--1 constraint is accounted for with at most four comparisons per pair of new vertices, plus the unary restrictions, no matter how many type 1 edges are present.
+
+\subsection{Type 1--2 pairs}
+Take a both-new edge \(x_ix_j\) (\(i<j\)) and a one-new edge \(x_kv_a\), with \(k\ne i,j\). Set \(T=(g_i<a\le g_j)\), meaning \(v_a\) lies strictly between \(x_i,x_j\).
+\[
+\begin{array}{c|c|c}
+\text{relative order}&\text{crossing occurs iff}&\text{nesting occurs iff}\\\hline
+k<i&T&g_j<a\\
+i<k<j&\neg T&T\\
+k>j&T&g_i\ge a
+\end{array}
+\]
+To verify, if \(x_k\) is left of both new endpoints, its edge crosses when its old endpoint is inside the both-new interval; it encloses that interval when the old endpoint is beyond \(x_j\), and otherwise is disjoint. The right-of-both case is its reflection. If \(x_k\) is inside, its edge nests when the old endpoint lies inside as well, and crosses when the endpoint lies outside. This exhausts the options, since the old vertex differs from all new vertices.
+
+All requirements in the table are either unary restrictions or prohibitions of \(T\): for stacks, when \(i<k<j\) require \(T\), which means the two unary restrictions \(g_i<a\) and \(g_j\ge a\); otherwise forbid \(T\). For queues, when \(k<i\) require \(g_j\ge a\) and when \(k>j\) require \(g_i<a\); in the middle case forbid \(T\). For fixed \(i<j\), aggregate every prohibition of \(T\) from this type into one set \(A_{ij}\) of threshold indices \(a\). Since \(g_i\le g_j\), the requirement that none of these satisfy \(g_i<a\le g_j\) is equivalent to
+\[
+ g_j< \min(\{a\in A_{ij}:a>g_i\}\cup\{n+1\}).
+\]
+The minimum is a nondecreasing map. This is just one comparison per pair \(i<j\), plus unary constraints, even for arbitrarily many type 1 edges.
+
+\subsection{Pairs of type 2 and final count}
+An independent type 2--2 pair has all endpoint comparisons fixed by the guessed permutation. Check directly and discard invalid branches. The preceding sections handle every remaining independent same-page pair, including all edges that were originally assigned or given pages by the guess. They produce at most \(s\) laminar families, at most \(\binom p2\) signature equalities and at most \(2\binom p2\) comparisons from type 0--2 queue edges (each both-new edge has only one page). Add at most \(4\binom p2\) comparisons from type 1--1 pairs, \(\binom p2\) from type 1--2 pairs and \(p-1\) from gap order. In total the parameter dependence is at most \(s+O(p^2)\). All unary sets and maps can be computed explicitly by polynomial enumeration of edge pairs and domain values, even in the generalized model where the originally assigned edges incident with unplaced vertices are not bounded in number.
+
+\section{Correctness and complexity}
+Given a feasible extension, take its assignments on the unassigned edges and its permutation of unplaced vertices. The corresponding branch passes every direct edge-pair check. Its actual gap numbers satisfy all unary, laminar-signature and monotone-comparison constraints because each was deduced as an equivalent condition for a family of independent same-page edge pairs. Thus Lemma \ref{lem:csp} accepts the branch.
+
+Conversely, from an accepted branch reconstruct gap variables, insert each new vertex in the associated gap and break ties in the guessed order. Consecutive-gap comparisons ensure exactly that guessed order, while the old vertex order is unchanged. Each unary and aggregate comparison condition imposes all original constituent edge-pair restrictions by the equivalences above. The signature constraints impose all stack type 0--2 restrictions. The directly checked pairs remain valid in the completed order. Thus no independent pair crosses on a stack or nests on a queue, and the prescribed page assignments are retained. The result is a valid extension.
+
+There are at most \(r^e p!\) finite branches, each with polynomial construction time and a system satisfying the hypotheses and parameter bounds of Lemma \ref{lem:csp}. Its FPT running time and witness reconstruction therefore prove Theorem \ref{th:main}. Lists of admissible pages for each of the at most \(e\) unassigned edges are also permitted, by restricting the corresponding guesses.
+
+\section{Prior work and limitations}
+The ordinary stack and queue extension problems are due to Depian--Fink--Ganian--N\"ollenburg \cite{Stack,Queue}; both source papers identify independent partial spine/page specifications as a generalization for future study. Their ordinary queue extension FPT theorem and its two-SAT technique are prior, and the queue-only generalized special case may admit a simpler extension of that technique. We do not claim novelty for ordinary queue extension. The present theorem's mechanism is a sparse constraint formulation for combined stack and queue pages under independent prescriptions, with no bound on the already-assigned edges meeting unplaced vertices. It uses established bounded-expansion and first-order model checking \cite{NOMW,DKT}. The simpler ordinary stack extension result \cite{SLE} uses only the laminar-signature and identity-gap comparison components, rather than the full type-pair aggregation. Independent research-priority checks for generalized extension are separate from proof validity. The theorem does not decide extension with an arbitrary partial order on all vertices when only a few comparisons are unspecified, does not resolve the parameterization solely by the number of unplaced high-degree vertices, and does not assert a polynomial-time algorithm with the combined parameter unbounded.
+
+\begin{thebibliography}{9}
+\bibitem{Stack} T. Depian, S. D. Fink, R. Ganian, M. N\"ollenburg, \emph{The Parameterized Complexity of Extending Stack Layouts}, arXiv:2409.02833v2, \url{https://arxiv.org/abs/2409.02833}; DOI \url{https://doi.org/10.7155/jgaa.v29i3.3221}.
+\bibitem{Queue} T. Depian, S. D. Fink, R. Ganian, M. N\"ollenburg, \emph{The Peculiarities of Extending Queue Layouts}, WG 2025, \url{https://arxiv.org/abs/2506.05156}.
+\bibitem{SLE} B. Stone, \emph{Stack layout extension is fixed-parameter tractable in the extension size and number of pages}, companion candidate, 24 December 2026. All mathematical ingredients needed here are also proved above.
+\bibitem{NOMW} J. Ne\v{s}et\v{r}il, P. Ossona de Mendez, D. R. Wood, \emph{Characterisations and Examples of Graph Classes with Bounded Expansion}, European Journal of Combinatorics 33 (2012), 350--373, \url{https://arxiv.org/abs/0902.3265}.
+\bibitem{DKT} Z. Dvo\v{r}\'ak, D. Kr\'al', R. Thomas, \emph{Testing First-Order Properties for Subclasses of Sparse Graphs}, \url{https://arxiv.org/abs/1109.5036}.
+\end{thebibliography}
+\end{document}

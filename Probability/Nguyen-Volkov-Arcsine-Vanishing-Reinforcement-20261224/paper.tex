@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\title{Arcsine universality for nondecreasing reinforcement, including vanishing weights}
+\author{Blake Stone}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Nguyen--Volkov's history-dependent interval walk, the arcsine limit holds for every nonconstant, nondecreasing, nonnegative Lipschitz reinforcement on the closed unit interval, including functions that vanish on a nontrivial interval. The proof extends their direction-run method for the special reinforcement $h(x)=x$, using bounded conditional run moments and martingale laws of large numbers to establish eventual linear growth of the total urn. A frozen-kernel Poisson argument then identifies the deterministic limiting urn proportion.
+\end{abstract}
+
+\section{Statement}
+In the urn-driven walk of Nguyen and Volkov \cite{NV}, recursion (12), initialize $Z_0\in(0,1)$ and $L_0,R_0>0$. With $S_n=L_n+R_n$ and $p_n=L_n/S_n$, use independent direction and location uniforms $D_{n+1},U_{n+1}$ at the next step. If $D_{n+1}<p_n$, move left, replacing $(Z_n,L_n,R_n)$ by
+\[
+ (U_{n+1} Z_n,L_n+h(Z_n),R_n).
+\]
+Otherwise move right, replacing the triple by
+\[
+ (Z_n+(1-Z_n)U_{n+1},L_n,R_n+h(1-Z_n)).
+\]
+The source already proves the arcsine limit for $h(x)=x$ (Theorem 4.4). Its Section 4 conjectures, under unspecified regularity, an almost-sure Bernoulli or weak full-support alternative for $Z_n$. Our theorem gives the weak full-support branch for the entire nonconstant nondecreasing Lipschitz class, without requiring strictly positive reinforcement.
+
+\begin{theorem}
+Suppose $h:[0,1]\to[0,\infty)$ is Lipschitz, nondecreasing and nonconstant. Then
+\[
+ p_n\longrightarrow \tfrac12\quad\text{almost surely},\qquad
+ Z_n\Rightarrow\operatorname{Beta}(1/2,1/2).
+\]
+Furthermore, $S_n/n$ has an almost-sure strictly positive deterministic lower bound in the sense that $\liminf_{n\to\infty}S_n/n\ge c_h>0$ for some deterministic constant $c_h$.
+\end{theorem}
+The assumptions allow $h$ to vanish on an arbitrarily long proper initial interval. For constant reinforcement the urn process is the source's classical Polya case and the theorem does not assert convergence to $1/2$.
+
+\section{Direction runs and a linear total}
+Write $H=\sup h$, $K=\operatorname{Lip}(h)>0$, and let $\mathcal F_n$ be the full history through step $n$. We always have $S_n\le S_0+Hn$, so both directions occur infinitely often almost surely by conditional Borel--Cantelli, since their conditional probabilities are bounded below respectively by $L_0/(S_0+Hn)$ and $R_0/(S_0+Hn)$.
+
+If $h(0)>0$, then $S_n\ge S_0+nh(0)$ directly, and this section's work is unnecessary. Assume $h(0)=0$. Thus $h(z)\le Kz$, while $\mu=\int_0^1 h(v)\,dv>0$ because $h$ is nonconstant and continuous. We use the direction-run argument of \cite[Lemma 4.1]{NV}, with conditional moments rather than an assertion of independence between actual stopped run increments.
+
+Use the pre-location filtration
+\[
+ \mathcal G_j=\sigma(D_1,\ldots,D_j,U_1,\ldots,U_{j-1}),\qquad j\ge1.
+\]
+The direction of step $j$ is $\mathcal G_j$-measurable. More precisely it depends only on $D_1,\ldots,D_j,U_1,\ldots,U_{j-2}$, with the obvious omission for $j=1$, since the urn weights at time $j-1$ were updated using positions only through $j-2$.
+
+After excluding any initial right run, let $\tau_i$ be the successive starting steps of left runs and $\eta_i$ the starting steps of the right runs immediately following them. Almost surely these are finite $\mathcal G$-stopping times with
+$\tau_i<\eta_i<\tau_{i+1}$. Write $A_i=L_{\eta_i-1}-L_{\tau_i-1}$ for the increase during left run $i$, and $C_i=R_{\eta_i}-R_{\eta_i-1}$ for the increase at the first right step after it. Both are measurable with respect to $\mathcal G_{\eta_i}$ and therefore to $\mathcal G_{\tau_{i+1}}$.
+
+For any finite $\mathcal G$-stopping time $\tau$, the future position uniforms $U_\tau,U_{\tau+1},\ldots$ form an iid uniform sequence independent of $\mathcal G_\tau$. This follows by partitioning on $\tau=t$ and applying independence of the future position uniforms from $\mathcal G_t$. Within a left run starting at $\tau_i$, the positions before successive steps are at most the successive products of these uniforms (the initial position is at most one), so pointwise
+\[
+ A_i\le K\sum_{j=0}^{\infty}\prod_{l=0}^{j-1}U_{\tau_i+l}.
+ \tag{1}
+\]
+The empty product is one. The infinite sum has mean $2$ conditional on $\mathcal G_{\tau_i}$, and its conditional $L^2$ norm is at most $\sum_{j\ge0}3^{-j/2}$ by the $L^2$ triangle inequality and monotone convergence. Consequently
+\[
+ \mathbb E[A_i\mid\mathcal G_{\tau_i}]\le2K,\qquad
+ \mathbb E[A_i^2\mid\mathcal G_{\tau_i}]\le C K^2.        \tag{2}
+\]
+The bound does not require the perpetuity tails used for different runs to be independent.
+
+On the first right step, $Z_{\eta_i-1}=U_{\eta_i-1}Z_{\eta_i-2}
+\le U_{\eta_i-1}$, hence by monotonicity
+\[
+ C_i=h(1-Z_{\eta_i-1})\ge h(1-U_{\eta_i-1}).              \tag{3}
+\]
+We check the needed conditional uniformity of the last position uniform explicitly. For any event $E\in\mathcal G_{\tau_i}$ and integers $t<m$, the event
+\[
+ E\cap\{\tau_i=t,\eta_i=m\}
+\]
+is measurable with respect to
+$\sigma(D_1,\ldots,D_m,U_1,\ldots,U_{m-2})$. Indeed the part $E\cap\{\tau_i=t\}$ is in $\mathcal G_t$, which is contained in this sigma field; and the direction choices determining the left-run end at $m$ use no location uniform beyond $U_{m-2}$. Thus this event is independent of $U_{m-1}$. Summing over $t<m$ proves that $U_{\eta_i-1}$ is uniform conditional on $\mathcal G_{\tau_i}$. Equation (3) gives
+\[
+ \mathbb E[C_i\mid\mathcal G_{\tau_i}]\ge\mu,\qquad
+ 0\le C_i\le H.                                          \tag{4}
+\]
+This is the same last-uniform independence mechanism as the source's $h(x)=x$ case.
+
+With filtration $\mathcal G_{\tau_{i+1}}$, the differences
+$A_i-\mathbb E[A_i\mid\mathcal G_{\tau_i}]$ and
+$C_i-\mathbb E[C_i\mid\mathcal G_{\tau_i}]$
+are square-integrable martingale differences of uniformly bounded second moments. Their averages tend to zero a.s., by convergence of the martingale series with terms divided by $i$ and Kronecker's lemma. Hence
+\[
+ \limsup_{j\to\infty}\frac1j\sum_{i=1}^j A_i\le2K,\qquad
+ \liminf_{j\to\infty}\frac1j\sum_{i=1}^j C_i\ge\mu.        \tag{5}
+\]
+This gives an upper bound for $L$ through the end of left run $j$, and a lower bound for $R$ from the first step of right run $j$, up to a finite initial offset. Reflect the argument, exchanging $L$ and $R$ and replacing $Z$ by $1-Z$ (and position uniforms by their complements). We obtain the upper bound $2K$ on average complete right-run increases and lower bound $\mu$ on average first left-step increases after right runs.
+
+For precision, the two sequences of complete alternating runs are offset by at most one index. At every time between the start of left run $j$ and the start of left run $j+1$, each urn includes the switch increments of at least the first $j-2$ complete runs of its type and is bounded above by the total increase through at most the first $j+1$ complete runs of its type, plus its fixed finite initial value. Monotonicity of $L,R$ and (5), and its reflected version, therefore imply that for all sufficiently large random $j$, throughout this interval both urns lie between $\mu (j-2)/2$ and $(2K+1)(j+2)$, enlarging the upper threshold to absorb initial values. Since $j\to\infty$ with time, there is a deterministic $\delta>0$ such that
+\[
+ p_n\in[\delta,1-\delta]\quad\text{eventually a.s.}        \tag{6}
+\]
+For example any sufficiently small $\delta$ depending only on $K,\mu$ works, by the two-sided ratio bounds. These bounds concern direction-run counts, not physical step counts.
+
+Now pick $x_0\in(0,1)$ with $h(x_0)>0$. From the next right step,
+\[
+ \mathbb P(Z_{n+1}\ge x_0\mid\mathcal F_n)
+ \ge (1-p_n)(1-x_0).
+\]
+Indeed the right uniform move lies at least $x_0$ with probability at least $1-x_0$ for every starting position. From (6) and the martingale strong law for bounded martingale differences, the empirical frequency of $Z_n\ge x_0$ has liminf at least $\delta(1-x_0)$ a.s. Also
+\[
+ \mathbb E[\Delta S_n\mid\mathcal F_n]
+ \ge p_n h(Z_n)\ge\delta h(x_0)\mathbf1_{\{Z_n\ge x_0\}}
+\]
+eventually almost surely. Applying the same bounded martingale strong law to the total increments yields
+\[
+ \liminf_{n\to\infty} S_n/n\ge
+ \delta^2(1-x_0)h(x_0)>0\quad\text{a.s.}                 \tag{7}
+\]
+This argument remains valid if $h(1/2)=0$, unlike a one-step lower bound based only on the current position.
+
+\section{Frozen kernels and log odds}
+We give the required details, so this proof does not rely on an unproved averaging assertion. Set $g(z)=h(z)-h(1-z)$, nondecreasing and nonconstant with $g(1)=-g(0)>0$. Let $P_p=pA+(1-p)B$ be the frozen-position kernel, with $A:z\mapsto Uz$, $B:z\mapsto z+(1-z)U$. Synchronous coupling gives mean contraction $1/2$ in position distance. At unequal parameters the common-threshold coupling has expected distance at most $\tfrac12|z-z'|+|p-q|$.
+The invariant law $\nu_p$ is $\operatorname{Beta}(1-p,p)$ on $0<p<1$ and $\delta_1,\delta_0$ at $p=0,1$. The Beta law is the frozen-law result from \cite{NV}; directly, its density $f(y)\propto y^{-p}(1-y)^{p-1}$ equals
+$p\int_y^1 f(z)/z\,dz+(1-p)\int_0^y f(z)/(1-z)\,dz$:
+the two sides have the same derivative and each integrates to one. Contraction gives uniqueness and
+\[
+ |P_p^k g(z)-\nu_p(g)|\le2^{-k}\operatorname{Lip}(g),\qquad
+ W_1(\nu_p,\nu_q)\le2|p-q|.
+\]
+Put $\bar g(p)=\nu_p(g)$ and $u_p(z)=\sum_{k\ge0}[P_p^k g(z)-\bar g(p)]$. Absolute uniform convergence shows boundedness in $p,z$ and $u_p-P_pu_p=g-\bar g(p)$. Furthermore, with $K_g=\operatorname{Lip}(g)$,
+\[
+ \sup_z|u_p(z)-u_q(z)|\le8K_g|p-q|.                     \tag{8}
+\]
+To see this, $\operatorname{Lip}(P_p^k g-P_q^k g)
+\le k2^{-(k-1)} K_g|p-q|$ by telescoping the kernel powers and using
+$\operatorname{Lip}((A-B)f)\le\operatorname{Lip}(f)$. Center the difference at $\nu_p$ and replace $\nu_p(P_q^k g)$ by $\nu_q(P_q^k g)$, incurring at most $2^{1-k}K_g|p-q|$. The resulting bound $(2k+2)2^{-k}K_g|p-q|$ sums to (8), including the $k=0$ term.
+
+Let $\ell_n=\log(L_n/R_n)$. From $0\le x-\log(1+x)\le x^2/2$,
+\[
+ \mathbb E_n\Delta\ell_n=g(Z_n)/S_n+e_n,\qquad
+ |e_n|\le\tfrac12\mathbb E_n[(\Delta L_n/L_n)^2+(\Delta R_n/R_n)^2].
+\]
+For $L\ge L_0$ and $0\le d\le H$ a direct integration gives
+$(d/L)^2\le H(1+H/L_0)\int_L^{L+d}s^{-2}\,ds$.
+Thus the sum of these squared terms for each urn has a finite deterministic bound, and the corresponding conditional expectations are summable a.s.\ by finite total expectation. Since only one urn increases in a step, the squared log-odds increments are bounded by the same squared terms. The martingale of centered log-odds increments therefore converges a.s.\ and in $L^2$.
+
+By (7) or the initial positive-floor case, $a_n=1/S_n$ satisfies $\sum a_n^2<\infty$ a.s. Also $\sum a_n=\infty$ from the deterministic upper bound on $S_n$. Use the Poisson equation:
+\[
+ a_n(g(Z_n)-\bar g(p_n))=
+ a_n[u_{p_n}(Z_n)-u_{p_n}(Z_{n+1})]
+ +a_n[u_{p_n}(Z_{n+1})-P_{p_n}u_{p_n}(Z_n)].
+\]
+The second term is a martingale difference with conditional squared expectation $O(a_n^2)$. Its series converges a.s. by the martingale convergence criterion with finite sum of predictable second moments (localize by stopping before the predictable sum exceeds each integer bound and take the union). The first term telescopes up to summable errors: put $T_n(z)=a_n u_{p_n}(z)$ and write the sum through $N-1$ as
+\[
+ T_0(Z_0)-T_{N-1}(Z_N)+
+ \sum_{n=1}^{N-1}[T_n(Z_n)-T_{n-1}(Z_n)].
+\]
+The last boundary goes to zero, and $\sup_z|T_n(z)-T_{n-1}(z)|=O(S_{n-1}^{-2})$ by (8), $|\Delta S_n|\le H$ and $|\Delta p_n|\le H/S_n$. Therefore
+\[
+ \ell_N=\ell_0+\sum_{n=0}^{N-1} a_n\bar g(p_n)+E_N,\qquad
+ E_N\text{ converges a.s.}                              \tag{9}
+\]
+No deterministic positive lower bound on $S_n/n$ at all early times is needed.
+
+\section{Attraction to the center and weak convergence}
+For $0<p<q<1$, the likelihood ratio of the density of $\nu_q$ to that of $\nu_p$ is a constant times $[(1-z)/z]^{q-p}$. It is strictly decreasing and crosses one exactly once. Integration against nonconstant continuous nondecreasing $g$ gives $\nu_q(g)<\nu_p(g)$: subtract the value of $g$ at the crossing. The signs of the two factors are opposite everywhere and strictly opposite on a set of positive Lebesgue measure because $g$ is nonconstant. Antisymmetry of $g$ and symmetry of $\nu_{1/2}$ give $\bar g(1/2)=0$; the endpoint signs are also strict. Thus the continuous function
+\[
+ b(\ell)=\bar g\bigl(e^\ell/(1+e^\ell)\bigr)
+\]
+has sign opposite to $\ell$ when $\ell\ne0$, and on each halfline separated from zero it is uniformly bounded away from zero by monotonicity.
+
+For completeness, equation (9) implies $\ell_n\to0$ by a deterministic trapping argument on the probability-one event where $E_n$ converges and the step constraints hold. Fix $\epsilon>0$ and choose $N$ so that for all $n,m\ge N$, $a_n\|b\|_\infty<\epsilon/8$ and $|E_n-E_m|<\epsilon/8$. The increments of $\ell$ have size less than $\epsilon/4$. If the sequence never enters $[-\epsilon/2,\epsilon/2]$ after $N$, it stays on one side; its accumulated drift then has unbounded magnitude directed toward zero because $\sum a_n$ diverges, contradicting the assumed side. After entry, suppose it later reaches $\ell_m\ge\epsilon$. Let $i<m$ be the last index since entry with $\ell_i\le\epsilon/2$. Then $\ell_{i+1}<3\epsilon/4$ and for $i+1\le n<m$ the drift is nonpositive. Equation (9) gives $\ell_m<3\epsilon/4+\epsilon/8<\epsilon$, contradiction. The lower escape is excluded by the symmetric argument. Hence $\ell_n\to0$, i.e.\ $p_n\to1/2$ a.s.
+
+For fixed $m$, freeze the direction probability of the last $m$ steps at $p_{n-m}$ and couple the position processes via the same fresh uniforms. The conditional frozen endpoint law lies within $2^{-m}$ of $\nu_{p_{n-m}}$ in $W_1$. The one-step mean distance inequality and
+$|p_{n-m+i}-p_{n-m}|\le mH/S_{n-m}$ bound the extra conditional distance by $\min(1,2mH/S_{n-m})$.
+This tends to zero a.s.\ as $n\to\infty$ for fixed $m$, by (7) or the positive-floor case, and is bounded by one. Averaging, using bounded convergence and $p_{n-m}\to1/2$, and then letting $m\to\infty$, proves $Z_n\Rightarrow\nu_{1/2}$. This completes the theorem.
+
+\section{Limitations}
+The run-switch decomposition and last-uniform argument are explicitly credited to Nguyen--Volkov's special $h=x$ analysis. The contribution is extending the arcsine theorem to every nonconstant nondecreasing Lipschitz reinforcement, including long flat zero intervals, through conditional moment estimates and uniform averaging. We do not assert the same limit for nonmonotone schedules, nor convergence rates. For bounded reinforcement, paths still do not converge almost surely: for every $\epsilon\in(0,1)$ the conditional probabilities of $Z_{n+1}\le\epsilon$ and $Z_{n+1}\ge1-\epsilon$ are respectively at least $\epsilon L_0/(S_0+nH)$ and $\epsilon R_0/(S_0+nH)$, so conditional Borel--Cantelli and a countable intersection give excursions to both endpoints almost surely.
+
+\begin{thebibliography}{9}
+\bibitem{NV} T.-M. Nguyen and S. Volkov, On a class of random walks in simplexes,
+\emph{J. Appl. Probab.} \textbf{57} (2020), 409--428.
+\href{https://doi.org/10.1017/jpr.2020.19}{DOI 10.1017/jpr.2020.19};
+\href{https://arxiv.org/abs/1709.00174v3}{arXiv:1709.00174v3}.
+\end{thebibliography}
+\end{document}

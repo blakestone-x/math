@@ -18,9 +18,25 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
-## [Two Sachs–Stiebitz 1982 conjectures: counterexamples and exact Walsh-spectrum lifting](Graph-Theory/Sachs-Stiebitz-Two-Conjectures-Walsh-Lifting-20261224/README.md)
+## [Mixed layout extension with independent spine and page prescriptions: constructive FPT](Optimization/Generalized-Mixed-Layout-Independent-Spine-Page-FPT-20261224/README.md)
 
-Both original necessity conjectures fail: a 16-vertex weighted example with maximum edge multiplicity seven and a connected simple 112-vertex Cayley graph with sixteen simple adjacency eigenvalues. General lift, infinite exceptions, sufficiency and known quotient converse. Minimum possible multiplicity not determined. Internally independently audited; priority provisional.
+Answers generalized independently specified stack/queue page and spine order models with arbitrary assigned incident edges, in the combined count of unplaced vertices, unassigned edges and pages. Ordinary queue extension prior credited. Internally independently audited; priority provisional.
+
+## [Connected k-blocks: minimum degree and edge-neighborhood spread](Graph-Theory/Connected-k-Blocks-Minimum-Degree-Neighborhood-Spread-20261224/README.md)
+
+Minimum degree 2k−3 forces a connected k-block; sharp threshold k on triangle-free and edge-codegree-one graphs for k≥3 without connectivity assumptions. Full unrestricted average-degree and general sharp minimum-degree thresholds remain open. Internally independently audited; priority provisional.
+
+## [Grundy total domination: exact local bound and matching-order regular bipartite examples](Graph-Theory/Bresar-Henning-Rall-Grundy-Total-Domination-Sharp-Degree-Order-20261224/README.md)
+
+Exact C4-free local degree formula; matching-order N log(d)/d connected regular bipartite examples of arbitrary girth. Earlier ordinary zero-forcing asymptotic and original Q1 refutation credited. Internally independently audited; priority provisional.
+
+## [Nguyen–Volkov urn walk: arcsine universality even for vanishing reinforcement](Probability/Nguyen-Volkov-Arcsine-Vanishing-Reinforcement-20261224/README.md)
+
+All nonconstant nondecreasing nonnegative Lipschitz h, including h zero on a proper interval: p tends almost surely to 1/2, arcsine weak limit, positive linear urn growth. Original h=x result credited; not arbitrary nonmonotone reinforcement. Internally independently audited; priority provisional.
+
+## [Sachs–Stiebitz 1982 conjectures: independently rediscovered counterexamples and lifting](Graph-Theory/Sachs-Stiebitz-Two-Conjectures-Walsh-Lifting-20261224/README.md)
+
+Both disproofs and parity lift were already proved by Zixuan He WRS-P005020-v1 (December 10, 2026), including stronger base multiplicity six. This independently reconstructed 112-vertex example and exact audits are retained, not claimed original. See packet priority correction. Internal mathematical audits only.
 
 ## [Stack Layout Extension: FPT in extension size and page count](Optimization/Depian-Fink-Ganian-Nollenburg-Stack-Layout-Extension-FPT-20261224/README.md)
 

@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{An exact local degree bound and matching-order high-girth bipartite constructions for Grundy total domination}
+\author{Blake Stone (AI-assisted research)}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an explicit local degree lower bound for the Grundy total domination number of any graph without 4-cycles or isolated vertices: each vertex contributes the probability that it is earliest in at least one neighboring open neighborhood under a single random order. For $d$-regular graphs this probability is exactly $1-\prod_{j=1}^d j/(j+1/(d-1))$, asymptotic to $\log d/d$. For every sufficiently large degree $d$ and each prescribed girth, we construct arbitrarily large connected simple $d$-regular bipartite graphs with Grundy total domination number $O(N\log d/d)$, where $N$ is the graph order. The construction uses random matchings, a forbidden empty rectangle bound, and controlled edge switches preserving regularity and connectivity. We explicitly credit earlier asymptotic ordinary zero-forcing bounds and the prior negative answer to Bre\v{s}ar--Henning--Rall Question 1. The contribution candidate is the exact local formula, its triangle-permitting range, and the matching-order regular bipartite construction at arbitrary girth, not a claim of first resolution of that question.
+\end{abstract}
+
+\section{Setting and earlier work}
+For a finite simple graph $G$ with no isolated vertices, a total dominating sequence is an ordered list of distinct vertices such that every term has an open neighbor not adjacent to any earlier term, and the union of the terms' open neighborhoods is $V(G)$. Its greatest possible length is denoted $\gamma_{\rm gr}^t(G)$. A legal sequence means one satisfying the freshness condition, without requiring the final union to be all of $V(G)$. Any legal sequence can be extended to total domination: if a vertex is not yet covered, choose a neighbor, which cannot already have been selected. Therefore maximum legal length equals maximum total dominating length.
+
+Bre\v{s}ar, Henning and Rall~\cite[Section 9, Question 1]{bhr} ask whether a universal positive linear lower bound holds for bipartite graphs with no 4-cycles and minimum degree at least two. The negative answer via affine-line incidence graphs is already recorded by TruReTuring~\cite{tru}, with an upper bound $O(N/\sqrt d)$ at regular degree $d$, and related earlier incidence estimates credited there. We seek the smallest possible order of the parameter for fixed regular degree $d$ as $d$ grows, not a first disproof.
+
+The asymptotic lower order $N\log d/d$ also follows for regular graphs of girth at least five from Gentner--Rautenbach's ordinary zero-forcing estimate~\cite{gr}, together with the standard comparison $Z_-(G)\le Z(G)$ and Lin's identity $\gamma_{\rm gr}^t(G)=N-Z_-(G)$~\cite[Theorem 2.2]{lin}. Gentner--Rautenbach's Theorem 6 directly gives the ordinary zero-forcing local random-order bound by inclusion--exclusion on closed neighborhoods; our exact formula is its open-neighborhood analogue, rather than a new random-order mechanism. Kalinowski, Kam\v{c}ev and Sudakov~\cite{kks} use empty-rectangle obstructions for ordinary zero forcing and observe the corresponding order for random regular graphs. These establish closely related earlier mechanisms. Below we give a direct, exact neighborhood-degree formula for open sequences (allowing triangles) and a self-contained regular bipartite construction at any prescribed girth.
+
+\section{An exact local expectation}
+Write $d(u)=|N(u)|$. All logarithms below are natural.
+\begin{theorem}\label{lower}
+If $G$ has no 4-cycle and no isolated vertices, then
+\[
+ \gamma_{\rm gr}^t(G)\ge
+ \sum_{u\in V(G)}\int_0^1
+ \left[1-\prod_{v\in N(u)}
+       \big(1-(1-x)^{d(v)-1}\big)\right]\,dx. \tag{1}
+\]
+In particular, for minimum degree $\delta\ge1$ and maximum degree $\Delta\ge2$,
+\[
+ \gamma_{\rm gr}^t(G)\ge N\left[
+ 1-\prod_{j=1}^{\delta}\frac{j}{j+1/(\Delta-1)}\right].
+ \tag{2}
+\]
+For $d$-regular $G$ with $d\ge2$ the right side is
+\[
+ N q_d,\qquad q_d=1-\prod_{j=1}^d\frac{j}{j+1/(d-1)}
+   \sim \frac{\log d}{d}.
+ \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+Assign each vertex an independent uniform random priority in $[0,1]$; ties have probability zero. For each vertex $v$ mark its earliest open neighbor, which exists. Retain each marked vertex exactly once and list the retained vertices in increasing priority. If $u$ is retained, it was the earliest neighbor of some $v$: this $v$ is a fresh witness for $u$ in the retained sequence. Also each $v$ has its marked neighbor retained, so this is a total dominating sequence.
+
+Condition on the priority $x$ of a particular vertex $u$. For $v\in N(u)$ the event that $u$ is its marked neighbor is the event that every vertex of $N(v)\setminus\{u\}$ has priority greater than $x$. It has conditional probability $(1-x)^{d(v)-1}$. The sets $N(v)\setminus\{u\}$ are pairwise disjoint as $v$ ranges over distinct neighbors of $u$: any common vertex $w\ne u$ would give the 4-cycle $u,v,w,v',u$ on four distinct vertices, since the graph has no loops. Triangles do not affect this conclusion. The events are therefore conditionally independent. The conditional probability of retaining $u$ is precisely the integrand in (1). By summing expectations, the right side of (1) is the exact expected length of the retained sequence; a maximum is at least the expectation.
+
+Each factor in (1) is bounded above by $1-(1-x)^{\Delta-1}$, and there are at least $\delta$ factors, giving the uniform bound
+\[
+ \int_0^1\big[1-(1-(1-x)^{\Delta-1})^\delta\big]\,dx.
+\]
+Put $a=1/(\Delta-1)>0$. The subtracted integral, using $t=(1-x)^{\Delta-1}$, is
+\[
+ a\int_0^1(1-t)^\delta t^{a-1}\,dt
+ =\frac{\delta!}{(a+1)\cdots(a+\delta)}.
+\]
+The equality follows by repeated integration by parts (or the beta integral). This proves (2) and the exact regular expression (3). As $d\to\infty$, with $a=1/(d-1)$,
+\[
+ -\log(1-q_d)=\sum_{j=1}^d\log(1+a/j)
+ =aH_d+O(a^2),
+\]
+where $H_d=\sum_{j=1}^d1/j=\log d+O(1)$ and $\sum_{j\ge1}j^{-2}<\infty$. Hence $q_d\sim\log d/d$. The case $\Delta=1$ consists of isolated edges, and every vertex can be retained, giving $\gamma_{\rm gr}^t(G)=N$.
+\end{proof}
+
+\section{Empty rectangles and bipartite sequences}
+For a bipartite graph with parts $L,R$, say that a $t$-rectangle is empty if there are $t$ vertices on each side with no edge between the two sets.
+\begin{lemma}\label{rect}
+If a bipartite graph has no empty $t$-rectangle, then every legal open-neighborhood sequence has length less than $4t$.
+\end{lemma}
+\begin{proof}
+Suppose a legal sequence selects at least $2t$ vertices from $L$. Let $A$ be the first $t$ selected from this side. For each of the next $t$ selected from this side choose a fresh witness in $R$. These witnesses are distinct, since every earlier chosen vertex covers its fresh witnesses forever. Every such witness is nonadjacent to every vertex of $A$. Thus the $t$ witnesses form an empty rectangle with $A$. Therefore fewer than $2t$ vertices are selected from $L$, and the same reasoning applies to $R$. This yields the claim.
+\end{proof}
+The prefix--suffix rectangle observation is also used for this problem in~\cite{tru}; analogous techniques for ordinary zero forcing are in~\cite{kks}.
+
+\section{Random matching construction}
+\begin{theorem}\label{upper}
+For every sufficiently large integer $d$ and every fixed integer $g\ge4$, there exist connected simple bipartite $d$-regular graphs $G$ of arbitrarily large order $N$ and girth greater than $g$ such that
+\[
+ \gamma_{\rm gr}^t(G)\le 4 N\frac{\log d}{d}+O_{d,g}(1). \tag{4}
+\]
+In particular, the asymptotically sharp order in the degree, up to absolute constant factors, of the minimum normalized Grundy total domination among $d$-regular bipartite graphs without 4-cycles is $\log d/d$; the matching order remains attainable with arbitrarily large prescribed girth.
+\end{theorem}
+\begin{proof}
+Fix $d,g$ in this order; let $n$ tend to infinity. Start with a bipartite multigraph on two parts of size $n$ by taking the union of $d$ independent uniformly random perfect matchings. Edges carry their matching labels, so parallel edges are allowed at this stage. Degrees counted with multiplicity are exactly $d$.
+
+Let $t=\lceil2n\log d/d\rceil$, and restrict to sufficiently large $d$ so that $2\log d/d<1$. For any fixed $A\subset L,B\subset R$ of size $t$, a single matching avoids all $A$--$B$ edges with probability at most $(1-t/n)^t\le e^{-t^2/n}$. This follows by revealing the distinct matched partners of $A$ one by one: if none lies in $B$, each next avoidance probability is at most $1-t/n$ (and may be zero). Independence of the $d$ matchings and a union bound give
+\[
+ \mathbb P(\exists\text{ empty }t\text{-rectangle})
+ \le \binom nt^2 e^{-dt^2/n}
+ \le \exp\left[t\left(2\log(en/t)-dt/n\right)\right].
+\]
+For sufficiently large fixed $d$, the term in parentheses is at most $2\log(ed/(2\log d))-2\log d<0$, so the probability tends to zero.
+
+The random multigraph is also connected with probability tending to one. A disconnected component has equal sizes of its two parts, by regularity and $d>0$; some component has side size $1\le s\le n/2$. For fixed sets of size $s$ on the two sides, each matching maps the first set precisely to the second with probability $1/\binom ns$. A union bound for disconnectedness is
+\[
+ \sum_{s=1}^{\lfloor n/2\rfloor}\binom ns^{2-d}.
+\]
+For $d\ge3$ this is at most $1/n+(n/2)/\binom n2=O(1/n)$, by monotonicity of the binomial coefficients up to $n/2$.
+
+Finally, the expected number of short cycles is bounded in $n$. Include as a cycle of length two any pair of parallel edge copies. For each possible even length $\ell=2r$ with $2\le\ell\le g$, enumerate an ordered sequence of its vertices and edge matching labels. There are at most $n^\ell d^\ell$ such choices: for $\ell\ge4$ choose a starting left vertex and alternately vertices in both parts, all distinct except for closing the cycle, and for $\ell=2$ choose one on each side and two distinct labels. A consistent choice prescribes $k_c$ distinct matched pairs in each matching label $c$, with $\sum k_c=\ell$. If inconsistent its probability is zero. Otherwise its probability is
+$\prod_c(n)_{k_c}^{-1}\le(n-\ell)^{-\ell}$, where $(n)_h$ is the falling factorial. Thus for $n\ge2g$ the expectation of the number of cycles of length at most $g$ is bounded by $C(d,g)=\sum_{\ell=2,\ \ell\ {\rm even}}^g(2d)^\ell$, since ordered choices overcount cycles. Markov's inequality gives probability at least $3/4$ of at most $M=\lceil4C(d,g)\rceil$ short cycles. Intersect with the two events above (each having probability tending to one). For all sufficiently large $n$, a multigraph exists satisfying all three conditions: connected, no empty $t$-rectangle, at most $M$ short cycles.
+
+We now remove short cycles by the controlled switching lemma below, preserving degree, bipartition and connectivity. At most $M$ switches are needed, deleting at most $2M$ edge copies and adding the same number (possibly some added edges are later deleted). The resulting graph is simple since it has no 2-cycles, and has girth greater than $g$.
+
+Set $s=t+2M$; for large $n$, $s\le n$. If the resulting graph had an empty $s$-rectangle, the original rectangle on those same vertices contained at most $2M$ edge copies (every original copy in it had to be deleted). Removing from its left side all the endpoints of those copies removes at most $2M$ vertices. There remain at least $t$ left vertices and $s\ge t$ right vertices making an original empty $t$-rectangle, contradiction. Thus the resulting graph has no empty $s$-rectangle, so by Lemma~\ref{rect},
+\[
+ \gamma_{\rm gr}^t(G)<4s
+ =4\lceil2n\log d/d\rceil+8M
+ \le 4 N\log d/d+4+8M,\qquad N=2n.
+\]
+This proves (4). Taking $n$ sufficiently large for each fixed $d,g$ makes the additive term negligible, and Theorem~\ref{lower} supplies the matching order lower bound. We may, for instance, choose any growing prescribed girth $g(d)$ and then choose $n$ sufficiently large depending on both $d$ and $g(d)$. No bound on how small the resulting graph order can be is claimed.
+\end{proof}
+
+\begin{lemma}[Controlled switching]\label{switch}
+Fix integers $d\ge3$, $g\ge4$, and $M\ge0$. Every sufficiently large connected bipartite $d$-regular multigraph having at most $M$ cycles of length at most $g$ (including parallel-edge 2-cycles) can be made simple and of girth greater than $g$ by at most $M$ two-edge switches preserving bipartition, regularity and connectivity.
+\end{lemma}
+\begin{proof}
+If a short cycle remains, choose an edge copy $uv$ on it, with $u$ left and $v$ right. Choose an edge copy $xy$ ($x$ left, $y$ right) not on any short cycle, such that both $x,y$ have distance greater than $g$ from both $u,v$ in the current multigraph (distances ignore multiplicities). Such an edge exists for sufficiently large order: at most $gM$ edge copies lie on short cycles, and the number of edge copies incident to vertices within distance $g$ of either $u,v$ is at most $2d\sum_{j=0}^g d^j$. Both bounds are independent of graph order. Remove the copies $uv,xy$ and add $uy,xv$. This preserves all degrees and bipartition.
+
+No new cycle of length at most $g$ is created. If a cycle uses exactly one added edge, the rest is an old path between its endpoints, of length exceeding $g$ by the distance condition. If a cycle uses both added edges, deleting the two edges leaves two old paths (with their respective endpoints), pairing either $u$ with $x$ and $v$ with $y$, or $u$ with $v$ and $x$ with $y$. In the first pairing some path spans distance greater than $g$. In the second, the old $x$--$y$ path avoids the removed copy $xy$, so its length is at least $g$: a shorter path would have given an old cycle of length at most $g$ containing $xy$, including the parallel-edge possibility. The endpoints are all distinct by the distance condition, so the two-edge path-pair case also covers all cycles with both added edges. Thus the switch creates no short cycle and destroys the selected one.
+
+Connectivity is preserved as well. Removal of $uv$ alone leaves the graph connected since it belongs to a cycle. The selected short cycle's remaining $u$--$v$ path survives removal of $xy$, because $xy$ is at distance greater than $g$ from its endpoints and the whole cycle has length at most $g$. The graph after both removals therefore has at most two components and $u,v$ are in the same component. If there are two components, $x,y$ are in different ones (the removal of $xy$ split that connected graph). At least one of the new edges $uy,xv$ joins the two components. In all cases the switched graph is connected.
+
+Repeat until no short cycles remain. Each switch strictly decreases the number and this count was at most $M$ initially, so the process terminates in at most $M$ switches. The existence condition for the distant clean edge remains valid at every stage since the degrees and cycle-count upper bound persist.
+\end{proof}
+
+\section{Scope and references}
+The exact expression (1), including irregular degrees and allowance of triangles, is the direct local conclusion. The order statement (4) concerns extremal existence over connected regular bipartite graphs and arbitrary prescribed girth, not every random model or every high-girth graph. No leading constant optimality for the extremal parameter is asserted. In view of the established lower order for ordinary zero forcing \cite{gr}, empty-rectangle estimates for zero forcing \cite{kks}, and previous incidence disproof \cite{tru}, novelty is limited to the explicitly stated quantitative open-sequence refinement and bipartite construction. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{bhr} B. Bre\v{s}ar, M. A. Henning, D. F. Rall, Total dominating sequences in graphs, Discrete Mathematics 339 (2016), 1665--1676. DOI:10.1016/j.disc.2016.01.017. \url{https://arxiv.org/abs/1601.07525}. Section 9, Question 1.
+\bibitem{gr} M. Gentner, D. Rautenbach, Some bounds on the zero forcing number of a graph, \url{https://arxiv.org/abs/1608.00747}.
+\bibitem{lin} C.-H. Lin, Zero forcing number, Grundy domination number, and their variants, Theorem 2.2. \url{https://www-math.nsysu.edu.tw/~chlin/Publications/Articles/ZGrundy.pdf}.
+\bibitem{kks} T. Kalinowski, N. Kam\v{c}ev, B. Sudakov, The zero forcing number of graphs, SIAM J. Discrete Math. 33 (2019), 95--115. DOI:10.1137/17M1133051. \url{https://people.math.ethz.ch/~sudakovb/zero-forcing-sets.pdf}.
+\bibitem{tru} TruReTuring, Bre\v{s}ar--Henning--Rall's uniform lower-bound question, December 2026, public research record. \url{https://www.trureturing.org/research/bresar-henning-rall-2016-grundy-total-domination/}.
+\end{thebibliography}
+\end{document}
