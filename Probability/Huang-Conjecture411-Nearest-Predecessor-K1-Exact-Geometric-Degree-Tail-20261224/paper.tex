@@ -1,0 +1,150 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\title{Exact geometric degree tails for the nearest-predecessor tree}
+\author{Blake Stone (AI-assisted research candidate)}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove the $K=1$ case of Huang's explicit Conjecture 4.11 on limiting degrees of nearest-predecessor random graphs. With left-first distance ties, the excess degree has point probabilities $B(1+\sqrt2)^{-m}$ asymptotically, with $B>0$ and an exponentially smaller remainder. The proof reduces the exact degree generating function to two pantograph equations, then analyzes their delay differential transforms and simple pole. The general fixed-$K$ conjecture remains open.
+\end{abstract}
+\section{Model and statement}
+In Huang \cite[Definition 1.7 and Conjecture 4.11]{Huang}, vertices of $\mathbb Z$ have independent uniform insertion times $T_i\in(0,1)$. Each attaches to its $K$ nearest predecessors (smaller insertion times), ordering equal distances left first. Conjecture 4.11 asks whether the degree $D^{(K)}$ of vertex zero satisfies $P(D^{(K)}=K+m)\sim B_K\rho_K^m$ with $B_K>0$, $0<\rho_K<1$, for every fixed $K$. We establish the full asymptotic for $K=1$.
+\begin{theorem}
+There exist $B>0$ and $r>1+\sqrt2$ such that
+\[
+ P(D^{(1)}=1+m)=B(1+\sqrt2)^{-m}+O(r^{-m}),\qquad m\to\infty.
+\]
+In particular $\rho_1=\sqrt2-1$. 
+\end{theorem}
+We characterize $B$ through an explicit generating function residue; we do not claim a closed elementary value.
+
+\section{Exact one-sided nearest-distance chain}
+Conditional on $T_0=t$, on each side the nearest earlier vertex distance $R$ has $P(R=j)=t(1-t)^{j-1}$ for $j\ge1$, independently on the two sides. Inside these nearest vertices all times exceed $t$. The next vertex inserted on that side within the current nearest distance $R$ is at a uniformly chosen distance $j\in\{1,\dots,R-1\}$, and becomes the new nearest predecessor for future vertices. Conditional on this choice the future relative insertion order of distances $<j$ is still uniform, by the independent continuous times conditioned on the preceding first insertion. Stop at $R=1$. Vertices further away can never select zero: there is an earlier vertex strictly between them and zero. 
+For a new vertex at distance $j$ on the positive side, it selects zero exactly when no other predecessor outranks zero in the distance order, that is, when the old nearest distance $R\ge2j$. Indeed all other closer or left-priority competitors are in $\{1,\dots,2j-1\}$ except $j$ itself; the tie at $2j$ is to its right. On the negative side the tie at distance $2j$ from zero outranks zero, so the condition is $R>2j$. These choices involve only the corresponding side. Vertex zero itself has exactly one outgoing edge to an earlier vertex, and all other edges are exactly the later selections just described.
+
+Write $F_R^+(z),F_R^-(z)$ for the probability generating functions of the number of later neighbors on a side starting from $R$ with the indicated inclusive or strict rule. Then $F_1^\pm=1$ and, for $R\ge2$,
+\[
+ (R-1)F_R^+=(\sum_{j<R} F_j^+)+(z-1)\sum_{2j\le R}F_j^+,
+\quad
+ (R-1)F_R^-=(\sum_{j<R} F_j^-)+(z-1)\sum_{2j<R}F_j^- .
+\]
+Subtract at successive sizes to obtain, for $R\ge1$,
+\[
+ R(F_{R+1}^+-F_R^+)=(z-1)\mathbf1_{R\ {\rm odd}}F_{(R+1)/2}^+,\quad
+ R(F_{R+1}^--F_R^-)=(z-1)\mathbf1_{R\ {\rm even}}F_{R/2}^- .
+\tag{1}
+\]
+Terms with false indicators are interpreted as zero, even if the index is not integral. For real $v\ge1$, (1) gives nondecreasing $F_R^\pm(v)$ and $F_{R+1}^\pm(v)\le(1+(v-1)/R)F_R^\pm(v)$, so $F_R^\pm(v)\le C_v R^{v-1}$. Nonnegative PGF coefficients imply this also bounds $|F_R^\pm(z)|$ for $|z|\le v$.
+
+Set $f_\pm(x,z)=\sum_{R\ge1}F_R^\pm(z)x^{R-1}$, $g_\pm(x,z)=(1-x)f_\pm(x,z)$ for $0\le x<1$. The polynomial bound makes these entire in $z$ for fixed $x$, locally uniformly on compact $x$ ranges away from one. Multiplying (1) by $x^{R-1}$ and summing gives
+\[
+ \frac{\partial g_+}{\partial x}(x,z)=(z-1)\frac{g_+(x^2,z)}{1-x^2},
+ \quad
+ \frac{\partial g_-}{\partial x}(x,z)=(z-1)x\frac{g_-(x^2,z)}{1-x^2},
+ \qquad g_\pm(0,z)=1.
+\tag{2}
+\]
+These are the conditional one-sided PGFs with $x=1-t$. Thus the excess-degree PGF is
+\[
+ P(z)=E z^{D^{(1)}-1}=\int_0^1g_+(x,z)g_-(x,z)\,dx,\quad |z|\le1.
+\tag{3}
+\]
+As a check, differentiate at $z=1$: from (2), the derivatives of $g_+,g_-$ sum to $-\log(1-x)$, giving mean excess degree one by integrating. This also agrees with each vertex having one outgoing edge.
+
+\section{Delay transform}
+Use $x=e^{-e^{-s}}$, $s\in\mathbb R$, $h=\log2$, and write $H_\pm(s,z)=g_\pm(e^{-e^{-s}},z)$. Equations (2) become
+\[
+ H_\pm'(s,z)=(z-1)a_\pm(s)H_\pm(s-h,z),\quad
+ a_+(s)=\frac{e^{-s}}{2\sinh(e^{-s})},\quad
+ a_-(s)=a_+(s)e^{-e^{-s}} .
+\tag{4}
+\]
+Both $H$ tend to one at $s\to-\infty$. The two coefficients are positive and $a_\pm(s)=1/2+O(e^{-s})$, $a_\pm'(s)=O(e^{-s})$ on $s\ge0$. Fix a disk $|z|\le v$ with $v>1+\sqrt2$ but $v<5/2$ (it can be shrunk later). The earlier $R^{v-1}$ estimate yields $|H_\pm(s,z)|\le C_v e^{(v-1)s}$ on $s\ge0$: use the power-sum bound $\sum n^{v-1}x^{n-1}\le C_v(1-x)^{-v}$ by integral comparison, and $1-e^{-e^{-s}}\asymp e^{-s}$. Also $H_\pm$ and their derivatives are bounded uniformly on $[-h,0]$ by (2), and $H_\pm'$ has the same exponential-order bound on $s\ge0$ by (4).
+
+For either sign put $q=z-1$, and consider
+\[
+ H'(s)=\tfrac q2 H(s-h)+E(s,z),\qquad
+ E(s,z)=q(a_\pm(s)-1/2)H_\pm(s-h,z).
+\]
+Then $E$ and its $s$ derivative have uniform bound $C_v e^{(v-2)s}$. For complex $w$ with $\Re w>v-1$, its Laplace transform on $[0,\infty)$ satisfies
+\[
+ \widehat H(w,z)=\frac{N_\pm(w,z)}{D(w,z)},\qquad
+ D(w,z)=w-\tfrac q2e^{-hw},\quad
+ N_\pm(w,z)=H_\pm(0,z)+\tfrac q2 e^{-hw}
+       \int_{-h}^0e^{-wu}H_\pm(u,z)du
+       +\int_0^\infty e^{-ws}E(s,z)ds.
+\tag{5}
+\]
+Integrating the delayed term by separating its negative-time history proves the formula. The numerator is analytic in $z$ on the open disk and $w$ on $\Re w>v-2$ by the uniform bound and dominated holomorphic integration. On any fixed vertical strip $v-2<c\le\Re w\le b$, integration by parts in the finite history integral and in the infinite $E$ integral (using the derivative bound) gives $N_\pm(w,z)=H_\pm(0,z)+O(|w|^{-1})$ uniformly as $|\Im w|\to\infty$. Then
+\[
+ \widehat H(w,z)-\frac{H_\pm(0,z)}{w+1}=O(|w|^{-2})
+\tag{6}
+\]
+there uniformly, away from finite denominator zeros. The artificial pole at $-1$ is outside every strip we use.
+
+\section{Characteristic roots and analytic continuation}
+Let $z_*=1+\sqrt2$. At $z=z_*$ there is a root $w=1/2$, simple because $D_w=1+hw$ at a root. We show there are no others with real part at least $1/2$ for any $|z|\le z_*$, except this pair. Indeed any such root satisfies
+\[
+ 1=\int_0^1 u^w z^{\mathbf1_{u\le1/2}}\,du,
+\]
+by integrating, since $w=(z-1)2^{-w-1}$. Taking absolute values and writing $a=\Re w\ge1/2$ gives
+\[
+ 1\le\frac{1+(|z|-1)2^{-a-1}}{a+1}
+ \le\frac{1+(z_*-1)2^{-a-1}}{a+1}\le1.
+\]
+The last ratio strictly decreases for $a\ge1/2$ and equals one at $a=1/2$. Equality forces $a=1/2$, $|z|=z_*$, and phase constant almost everywhere in $u$. Already on $(1/2,1)$ this requires $\Im w=0$, then on $(0,1/2)$ it requires $z$ positive. Thus the only pair is as stated.
+
+For $z$ in a small closed complex neighborhood of $z_*$, the analytic implicit function theorem supplies a unique simple root $\lambda(z)$ near $1/2$, with
+\[
+ \lambda=(z-1)2^{-\lambda-1},\quad
+ \lambda(z_*)=1/2,\qquad
+ \lambda'(z_*)=\frac{2^{-3/2}}{1+h/2}>0.
+\tag{7}
+\]
+Every root with $\Re w\ge c$ for any fixed $c$ is bounded uniformly over compact $z$ ranges because $|w|=|z-1|e^{-h\Re w}/2$. Thus compactness plus the preceding exclusion gives a uniform gap below $1/2$ for all other roots, both near $z_*$ and on the compact disk $|z|\le z_*$ outside any fixed neighborhood of $z_*$. More explicitly take a small disk around $(z_*,1/2)$ with unique simple root there, and compactness of roots with $\Re w\ge.45$ yields a strict upper real-part bound $<1/2$ on the complement of that pair-neighborhood. Shrink the $z$ neighborhood so the implicit root remains above any chosen sufficiently close lower line; outside that neighborhood, compactness on $|z|\le z_*$ gives a new strict gap. One may choose separate lines $c_{\rm near}<1/2$ for the near-root region, and $c_{\rm far}<1/2$ for the far region, both strictly greater than $v-2$ after shrinking $v>z_*$ sufficiently close to $z_*$. On the near region the single root $\lambda(z)$ lies above its line and all other roots below; on the far region all roots below its line. The domains can be chosen open, overlap, and cover $|z|\le v'$ for some $v'>z_*$, with the near domain a disk about $z_*$; shrinking $v'$ is allowed. This follows from the same compactness of bounded roots and continuity for the enlarged $z$ disk. Also shrink the near domain so $\Re\lambda+c_{\rm near}<1$, and $2\Re\lambda<2$. These inequalities have strict slack at its center.
+
+For completeness (5),(6) give on the near domain, uniformly on compact subsets,
+\[
+ H_\pm(s,z)=C_\pm(z)e^{\lambda(z)s}+O(e^{c_{\rm near}s}),\quad
+ C_\pm(z)=N_\pm(\lambda(z),z)/(1+h\lambda(z)),\qquad s\ge0,
+\tag{8}
+\]
+while on the far domain $H_\pm(s,z)=O(e^{c_{\rm far}s})$. To justify the inversion, first invert $\widehat H-H_\pm(0,z)/(w+1)$ on $\Re w=b>v-1$ by the usual Laplace inversion for continuous exponential-order functions (the subtracted transform is absolutely integrable in the vertical variable by (6)). Move the contour to the relevant line $c>v-2$ in (5). The horizontal rectangle sides vanish by (6) uniformly for bounded vertical real parts as heights tend to infinity. The near region has just the indicated simple residue and the far region none. The integral on the new line is bounded by $C e^{cs}$ since (6) makes its absolute integral finite uniformly on compact $z$ subsets separated from denominator zeros. Restore the term $H_\pm(0,z)e^{-s}$, absorbed by the remainder. This proves (8) and the far bound; the argument uses only holomorphic integration and residue theorem, not an assumption of real root dominance for complex $z$.
+
+At $z_*$ both $C_\pm$ are strictly positive. Write $\lambda=1/2$, $q=z_*-1>0$. The positive functions $H_\pm(s,z_*)$ solve (4), and for large $s$, $qa_\pm(s)\ge(q/2)(1-Ce^{-s})$. The function $L(s)=e^{\lambda s}(1+D_0e^{-s})$ for a sufficiently large constant $D_0$ is a positive subsolution for large $s$, since
+\[
+ L'(s)=e^{\lambda s}[\lambda-D_0(1-\lambda)e^{-s}]
+ \le \lambda e^{\lambda s}(1-Ce^{-s})
+ \le qa_\pm(s)L(s-h).
+\]
+Here $D_0(1-\lambda)\ge\lambda C$ and $(q/2)e^{-\lambda h}=\lambda$. Scale $L$ by a sufficiently small positive constant so it is below $H$ throughout a fixed initial history interval of length $h$ at a large starting time. Positivity of the delay coefficient and integration over successive length-$h$ intervals preserve comparison. Thus $\liminf e^{-\lambda s}H_\pm(s,z_*)>0$, proving the claim by (8).
+
+\section{Degree probability asymptotics}
+Changing variables in (3) gives
+\[
+ P(z)=\int_{-\infty}^\infty H_+(s,z)H_-(s,z)e^{-s}e^{-e^{-s}}ds.
+\tag{9}
+\]
+The integral over $s\le0$ is entire in $z$, since $x\le e^{-1}$ gives locally uniform bounds for the generating functions, and the variable-change density is integrable. On the far domain of the preceding section use $2c_{\rm far}<1$ and its exponential bounds to obtain a holomorphic function by (9), agreeing with the original PGF wherever $|z|<1$ (indeed for every $|z|<z_*$ there, the integral exists and its nonnegative original coefficient expansion evaluated at positive $|z|$ is finite by the far bound or the near-root bound). The latter finiteness can also be obtained first along all positive $z<z_*$: the characteristic exclusion with equality analysis gives every root real part strictly below $1/2$, so the same contour shift gives convergence. Then for complex $|z|<z_*$ absolute summation by this positive PGF justifies (9) as its analytic function. 
+
+On the near domain use (8) to subtract the leading exponential, writing for the $s\ge0$ part
+\[
+ P(z)=\frac{C_+(z)C_-(z)}{1-2\lambda(z)}+G(z),
+\tag{10}
+\]
+where $G$ includes the $s\le0$ part and is holomorphic throughout the near disk. Indeed the product minus $C_+C_-e^{2\lambda s}$ is bounded by $C(e^{(\Re\lambda+c_{\rm near})s}+e^{2c_{\rm near}s})$, whose product with $e^{-s}$ is integrable by construction. The extra factor $e^{-e^{-s}}-1=O(e^{-s})$ in the leading term also gives an integrable remainder since $2\Re\lambda<2$. Thus dominated holomorphic integration proves (10), first in $\Re\lambda<1/2$ where the original integral converges. On the near disk excluding the pole this gives the meromorphic extension. The extensions agree on overlaps by analytic continuation: the near/far overlap excludes the root $z_*$, and one can choose it as an annulus intersected with the enlarged disk, a connected region meeting $|z|<z_*$. Alternatively every overlap point has the far contour bound, so necessarily $\Re\lambda<c_{\rm far}<1/2$ if the nonzero leading term is present, and (10) agrees with its convergent integral; zeros of $C_+C_-$ are isolated by positivity at $z_*$ and equality extends through them. Hence these local continuations produce a meromorphic function on a disk of radius strictly exceeding $z_*$, with sole pole there.
+
+By (7),(8),(10) the pole is simple and has the expansion
+\[
+ P(z)=\frac{B}{1-z/z_*}+\text{holomorphic function near }z_*,
+ \qquad B=\frac{C_+(z_*)C_-(z_*)}{2z_*\lambda'(z_*)}>0.
+\]
+Subtract this pole from the extension; it is holomorphic on a disk of radius $>z_*$. Cauchy's coefficient formula on any strictly smaller fixed circle of radius $r>z_*$ bounds its coefficients by $O(r^{-m})$. Since (3) is the original excess-degree PGF, its coefficients have exactly the claimed asymptotic. 
+
+\section{Prior and scope}
+Huang \cite{Huang} derives exact geometric degrees for the different two-sided nearest-predecessor model (Theorem 3.1) and asks Conjecture 4.11 for the $K$-nearest model studied here. Our one-sided nearest-distance recursion incorporates the exact left-first tie order of Definition 1.7 and applies to $K=1$ only. The conditional degree generating functions (2) and residue formula are explicit even without elementary evaluation of $B$. Pantograph and delay equations, Laplace inversion, and coefficient extraction are classical techniques. Indexed searches December 24, 2026 for arXiv2611.29929 Conjecture 4.11 and the nearest-predecessor degree-tail formulation, including WRS and LeftToSolve domain searches, found the source and no matching resolution; novelty remains provisional. We claim neither the general $K\ge2$ case nor a maximum-degree asymptotic for these $K$-nearest graphs, which would require additional dependence control.
+\begin{thebibliography}{9}
+\bibitem{Huang} Xiaoyao Huang, Local Limits and Structures of Nearest-Predecessor Random Graphs, arXiv:2611.29929v1, November 23, 2026, \url{https://arxiv.org/abs/2611.29929}.
+\end{thebibliography}
+\end{document}

@@ -390,6 +390,38 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Stable-domain random-walk convex hull recurrence: repaired Karai question](Probability/Karai-MO457939-Simultaneous-Stable-Random-Walk-Hull-Small-Ball-Recurrence-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate positive recurrence theorem for all centered finite-covariance lattice walks (including singular) and full-dimensional common scalar stable domain α>1: d independent walk positions have convex hull hitting every open ball at infinitely many simultaneous times. Prior Correia counterexample to unrestricted finite first moment (and closed-ball scaling) explicitly credited; accepted LTS 1D crossing statement distinct. Genuine repaired subclass, not original unrestricted solve.
+
+[Manuscript PDF](Probability/Karai-MO457939-Simultaneous-Stable-Random-Walk-Hull-Small-Ball-Recurrence-20261224/paper.pdf) · [Audit 1](Probability/Karai-MO457939-Simultaneous-Stable-Random-Walk-Hull-Small-Ball-Recurrence-20261224/AUDIT-1.md) · [Audit 2](Probability/Karai-MO457939-Simultaneous-Stable-Random-Walk-Hull-Small-Ball-Recurrence-20261224/AUDIT-2.md)
+
+## [Exact geometric degree tail in Huang's nearest-predecessor tree (K=1)](Probability/Huang-Conjecture411-Nearest-Predecessor-K1-Exact-Geometric-Degree-Tail-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate complete K=1 case of Huang 2026 Conjecture 4.11, exact positive geometric prefactor, decay sqrt(2)−1 and exponentially smaller error, with tie-specific pantograph/Laplace equations. Independent recurrence test of 92,468 orderings. All-K conjecture remains open.
+
+[Manuscript PDF](Probability/Huang-Conjecture411-Nearest-Predecessor-K1-Exact-Geometric-Degree-Tail-20261224/paper.pdf) · [Audit 1](Probability/Huang-Conjecture411-Nearest-Predecessor-K1-Exact-Geometric-Degree-Tail-20261224/AUDIT-1.md) · [Audit 2](Probability/Huang-Conjecture411-Nearest-Predecessor-K1-Exact-Geometric-Degree-Tail-20261224/AUDIT-2.md)
+
+## [Finite nearest-predecessor tree: exact maximum-degree constant almost surely](Probability/Huang-Nearest-Predecessor-K1-Finite-Maximum-Degree-Exact-Constant-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+D*_n/log n→1/log(1+sqrt(2)) in probability and almost surely under natural iid-time coupling. Exact K1 degree-tail companion dependency; finite boundary record error, independent block tilt and summable bounds. Huang two-sided result and block method and continuum Lichev–Mitsche logarithmic order explicitly credited. No K≥2 or centered maximum claim.
+
+[Manuscript PDF](Probability/Huang-Nearest-Predecessor-K1-Finite-Maximum-Degree-Exact-Constant-20261224/paper.pdf) · [Audit 1](Probability/Huang-Nearest-Predecessor-K1-Finite-Maximum-Degree-Exact-Constant-20261224/AUDIT-1.md) · [Audit 2](Probability/Huang-Nearest-Predecessor-K1-Finite-Maximum-Degree-Exact-Constant-20261224/AUDIT-2.md)
+
+## [Polynomial isoperimetry fails to ensure a sharp giant-component threshold](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Polynomial-Isoperimetry-Coarse-Giant-Threshold-Counterexample-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full negative answer to BBLR 2012 introductory question: for every exponent α<1 (including arbitrarily close to 1) and target fraction c>1/2, bounded-degree graphs satisfy uniform |∂S|≥b|S|^α but giant event has persistent fixed-width coarse transition. Removing shortcut yields multiple linear giants whp under same weaker expansion. ABS earlier nonexpander cycles distinct. No regular/transitive scope claim.
+
+[Manuscript PDF](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Polynomial-Isoperimetry-Coarse-Giant-Threshold-Counterexample-20261224/paper.pdf) · [Audit 1](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Polynomial-Isoperimetry-Coarse-Giant-Threshold-Counterexample-20261224/AUDIT-1.md) · [Audit 2](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Polynomial-Isoperimetry-Coarse-Giant-Threshold-Counterexample-20261224/AUDIT-2.md)
+
 ## [Exact corrected common-onset criterion for expander percolation](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Local-Limit-Critical-Continuity-Corrected-Onset-20261224/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.

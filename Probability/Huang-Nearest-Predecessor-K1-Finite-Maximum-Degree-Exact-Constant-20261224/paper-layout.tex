@@ -1,0 +1,89 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\title{Maximum degree of the finite nearest-predecessor tree}
+\author{Blake Stone (AI-assisted research candidate)}
+\date{December 24, 2026}
+\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-0.15in}\setlength{\evensidemargin}{-0.15in}\setlength{\emergencystretch}{2em}
+\begin{document}\sloppy\maketitle
+Let $G_n^{(1)}$ be Huang's nearest-predecessor graph on $[n]$ with uniform insertion permutation, each vertex attaching to its single nearest earlier vertex if any, with equal distances resolved left first. The companion \cite{Tail} proves the $K=1$ case of Huang's limiting degree-tail conjecture. We use its analytic generating functions to determine the finite maximum degree, not just the limiting single-vertex decay.
+\begin{theorem}
+Writing $D_n^*=\max_{1\le v\le n}\deg_{G_n^{(1)}}(v)$, 
+\[
+ D_n^*/\log n\ \longrightarrow\ \frac1{\log(1+\sqrt2)}
+\quad\text{in probability and almost surely under the natural iid-time coupling}.
+\]
+This concerns the one-nearest model, distinct from Huang's two-sided graph maximum-degree theorem with coefficient $1/\log(3/2)$.
+\end{theorem}
+
+\section{Inputs from the limiting-degree proof}
+Put $z_*=1+\sqrt2$. The limiting incoming-neighbor count has PGF $P(z)$ finite for all real $1\le z<z_*$. In that proof, $F_R^+(z)$ and $F_R^-(z)$ are the side-specific exact incoming count PGFs for a nearest existing predecessor at integer distance $R$: successive arrivals in smaller distances move $R$ to a uniform $j\in[1,R-1]$, earning one incoming neighbor exactly when $2j\le R$ for positive side, $2j<R$ negative side. The functions $F_R^\pm$ are nondecreasing in $R$ for fixed real $z\ge1$ by the exact difference recurrences of \cite{Tail}. Its conditional PGFs are $g_\pm(x,z)=(1-x)\sum_{R\ge1}F_R^\pm(z)x^{R-1}$; it is proved there that for real $z$ in a neighborhood of $z_*$,
+\[
+ g_\pm(x,z)\sim C_\pm(z)(1-x)^{-\lambda(z)}\quad(x\uparrow1),
+\qquad \lambda=(z-1)2^{-\lambda-1},\quad \lambda(z_*)=1/2,
+\]
+where $\lambda$ and $C_\pm$ are analytic locally and $C_\pm(z_*)>0$. Shrinking the real neighborhood gives $C_\pm(z),\lambda(z)>0$ throughout. Indeed its delay equation asymptotic uses variable $s=-\log(-\log x)$, and $-\log x\sim1-x$.
+
+Apply the power-series Hardy--Littlewood--Karamata Tauberian theorem \cite{BGT} to the nonnegative coefficients of $g_\pm/(1-x)$, obtaining cumulative sums $\sum_{j\le R}F_j^\pm(z)\sim C_\pm(z)R^{\lambda(z)+1}/\Gamma(\lambda(z)+2)$. The coefficient sequences are nondecreasing, so monotone density (or the difference quotient between $R$ and $(1+\epsilon)R$ and between $(1-\epsilon)R$ and $R$, followed by $\epsilon\downarrow0$) gives
+\[
+ F_R^\pm(z)\sim \frac{C_\pm(z)}{\Gamma(1+\lambda(z))}R^{\lambda(z)} .
+\tag{1}
+\]
+This is pointwise for fixed real $z$ in that neighborhood, which is enough for all exponential tilts below.
+
+\section{Uniform upper bound despite finite boundaries}
+Generate the permutation by iid continuous uniform times in $[n]$, and extend them independently to all integer sites. Fix a vertex $v$, condition on its time $t$, and consider one side of length $b$ within $[n]$. If there is an earlier same-side point within $b$, its nearest distance $R$ makes the entire incoming count on that side follow exactly $F_R^\pm$ as in the infinite model, regardless of sites beyond the endpoint: any later point farther than $R$ already has a closer earlier point between itself and $v$. If there is none, then for $b\ge1$ the first inserted point on that side is uniform $j\in[1,b]$ and certainly attaches to $v$ (predecessors on the other side of $v$ are farther than $v$). Subsequent incoming count has PGF $F_j^\pm$. Hence the finite-side PGF conditional on no earlier point is $z\,b^{-1}\sum_{j=1}^b F_j^\pm(z)\le z F_{b+1}^\pm(z)$ for $z\ge1$. The corresponding infinite conditional nearest distance is at least $b+1$ and its PGF is at least $F_{b+1}^\pm(z)$. If $b=0$, the finite side contributes one to the PGF (zero neighbors), which is also bounded by $z$ times the infinite PGF. Thus conditional on $t$, each finite side PGF is at most $z$ times the corresponding infinite side PGF. The two finite-side incoming counts are conditionally independent because selection of $v$ by a point on one side depends only on times between it and twice its distance on that same side (including the tie competitor if appropriate), and on $t$; farther opposite-side points cannot outrank $v$. The infinite side PGFs are independent conditional on $t$ likewise. The outgoing count of $v$ is at most one, so integrating over $t$ yields the uniform bound
+\[
+ E z^{\deg(v)}\le z^3 P(z),\qquad 1<z<z_*.
+\]
+For any $a>1/\log z_*$ choose fixed $z<z_*$ sufficiently close to $z_*$ so $a\log z>1$. Union and exponential Markov give $P(D_n^*\ge a\log n)\le z^3 P(z)n^{1-a\log z}\to0$.
+
+\section{Independent block lower bound}
+Let $S_R$ be the sum of two independent incoming counts with PGFs $F_R^+$ and $F_R^-$. For $z$ near $z_*$, (1) gives
+\[
+ \log E z^{S_R}/\log R\longrightarrow 2\lambda(z).
+\]
+At the fixed tilt $z_*$ define $dQ_R/dP=z_*^{S_R}/E z_*^{S_R}$. Its limiting log-moment slope at zero is
+\[
+ \nu_*=2z_*\lambda'(z_*)=
+ \frac{1+\sqrt2}{\sqrt2(1+(\log2)/2)}.
+\]
+Indeed $\log E_{Q_R}e^{t S_R}/\log R\to2(\lambda(z_*e^t)-\lambda(z_*))$ for all fixed small real $t$, differentiable at zero with derivative $\nu_*$. For any $\eta>0$ choose fixed small positive and negative $t$ and apply Chernoff; differentiability yields $Q_R(|S_R/\log R-\nu_*|>\eta)\to0$. Thus no differentiation of finite PGFs or uniform asymptotics is needed. Also $E z_*^{S_R}\sim c R$ for $c>0$ by (1). 
+
+Fix any $0<a<1/\log z_*$. Choose $a<\beta<\beta'<1/\log z_*$ and $\delta=\beta/\nu_*$. We have $\delta<1$: explicitly $\nu_*\log z_*>1$, since $1+1/\sqrt2>17/10$, $\log2<7/10$ (the first four terms of $e^{7/10}$ already exceed two), and $\log(1+\sqrt2)=\int_0^1 (1+x^2)^{-1/2}dx>5/6$ by the tangent-line lower bound $(1+y)^{-1/2}\ge1-y/2$; hence $\nu_*\log z_*>(34/27)(5/6)>1$. Let $b=\lfloor n^\delta\rfloor$ and $R=\lfloor b/4\rfloor$. Partition $[n]$ into disjoint complete blocks of length $b$, leaving a remainder. In each block consider its earliest vertex $v$ in the insertion permutation. Its position is uniform within the block, independently of the remaining relative permutation; probability bounded below by $1/4$ for large $b$ that it lies in the middle third. Conditional on this event and its position, the relative insertion orders on the first $R-1$ sites to either side are independent uniform permutations, all their insertion times later than $v$. Indeed conditional on the earliest index in the block, the permutation of other indices is uniform, and restrictions to these disjoint sets have independent uniform relative orders.
+
+For each such side introduce a hypothetical predecessor earlier than $v$ at distance $R$, and retain only the simulated descendants from the corresponding exact nearest-distance chain among sites of distance $<R$. Every simulated incoming edge belongs to the actual full nearest-predecessor graph: if the current simulated nearest distance is $s\le R$ and an arriving point has distance $j$ satisfying the appropriate rule $2j\le s$ or $2j<s$, all positions that could outrank $v$ are at distances from $v$ less than $2j$ on that side (and for the negative tie, possibly distance $2j$). They are strictly less than $s\le R$ under the respective rule, so are inside the simulated region. None arrived earlier by the definition of the chain. Opposite-side vertices and outside the simulated region cannot outrank $v$. The positive tie $2j=s$ is safe since zero is favored on that tie. Thus even arbitrary predecessor times outside the block cannot erase a simulated qualifying edge. This also covers a hypothetical predecessor whose actual time is later: adding it can only exclude simulated qualifying edges, not create a false one. Therefore the block's earliest central vertex has at least the simulated incoming degree $S_R$, regardless of its outgoing edge.
+
+Each block's central-earliest event and simulated counts depend only on insertion order restricted to that block. These relative orders are independent over disjoint blocks by iid times. Since $\log R/\log n\to\delta$, the tilted concentration gives
+\[
+ Q_R(a\log n\le S_R\le\beta'\log n)\to1 .
+\]
+Undo the tilt to get for large $n$
+\[
+ P(S_R\ge a\log n)\ge
+ E z_*^{S_R}\ z_*^{-\beta'\log n}\,
+ Q_R(a\log n\le S_R\le\beta'\log n)
+ \ge c' n^{\delta-\beta'\log z_*}.
+\]
+There are at least $c''n^{1-\delta}$ complete blocks, each with independent success probability at least a constant times the last lower bound, including the central-earliest event. Their expected success count is at least a constant times $n^{1-\beta'\log z_*}\to\infty$. Independence gives probability of no success tending to zero by the product bound. Thus $P(D_n^*\ge a\log n)\to1$ for all $a$ below the target constant, completing the proof.
+
+
+\section{Almost sure strengthening under the iid-time coupling}
+Now use a single iid family on $\mathbb Z$ for every finite graph, by restriction to $[n]$. The block lower bound above has failure probability at most $\exp(-c n^{1-\beta'\log z_*})$ for all sufficiently large $n$ (the exponent is positive), hence summable along all integers. Borel--Cantelli gives the lower bound almost surely for each rational $a$ below the claimed limit. We prove the upper bound uniformly between dyadic sizes, without supposing finite edges are monotone in $n$.
+
+A later vertex at side-distance $j$ from $v$ that selects $v$ in a finite side of length $b$ but not in the infinite graph must have a missing competitor beyond the finite side that outranks $v$. For the positive side this requires $2j-1>b$, and for the negative side $2j>b$; in either case $j>b/2$. It also must have strictly smaller insertion time than every other site with side-distance $1,\dots,j-1$, since each of those outranks $v$ and an earlier one would block the edge even in the finite graph. Thus every extra incoming edge corresponds to a lower-record minimum in the outer half of that side. Let $N_{\mathrm{rec}}(v,b,\pm)$ count these records among $j>b/2$ in the sequence of iid side times in increasing distance. Record indicators are independent Bernoulli$(1/j)$: the relative rank of each new coordinate among the prefix is independent uniform on its index range, as follows from the bijection between permutations and successive relative ranks. Their sum of means over the outer half is at most two (also for $b=0,1$). By the factorial-moment Markov bound, for integer $k\ge1$,
+\[
+ P(N_{\mathrm{rec}}\ge k)\le E{N_{\mathrm{rec}}\choose k}\le 2^k/k!.
+\]
+For every fixed $\epsilon>0$, take $k=\lceil\epsilon\log N\rceil$, $N=2^j$ dyadic. Union over $v\in[2N]$, $b=0,\dots,2N$ and both signs leaves a probability $O(N^2)2^k/k!$ summable in dyadic $j$ by the factorial bound. Hence almost surely all finite side-record errors for $N\le n\le2N$ are at most $\epsilon\log N+1$ eventually. A finite outgoing edge count is never greater than its infinite counterpart (which is one). Therefore the maximum finite degree in this dyadic range is at most the maximum infinite degree over $[2N]$ plus $2\epsilon\log N+2$ on that eventual event.
+
+For any fixed $a>1/\log z_*$, pick $z<z_*$ with $a\log z>1$ as before. By stationarity of the infinite degree law and the same PGF Markov bound, the probability that any infinite degree over $[2N]$ exceeds $a\log N$ is at most $2 zP(z)N^{1-a\log z}$, summable in dyadic sizes. Thus almost surely the finite maximum for every $N\le n\le2N$ is at most $(a+2\epsilon)\log N+2$ eventually. Let rational $a$ decrease to the target and rational $\epsilon\downarrow0$, using $\log n\ge\log N$. Together with the lower bound this proves almost sure convergence in the natural coupling.
+\section{Prior and scope}
+Huang \cite{Huang} proves the maximum-degree constant for a different graph attaching to nearest predecessor on each side, not the one-nearest tree. Our proof uses the $K=1$ degree-tail companion \cite{Tail}; the new finite-boundary domination and independent-block lower argument show that this exact limiting decay constant controls finite maximum despite edge dependence. The independent-block lower bound and tilt technique also explicitly build on Huang's Section 3.2 for the two-sided case. Lichev--Mitsche \cite{LM} Theorems 1.5--1.6 prove exponential degree tail bounds and logarithmic-order maximum degree for the online nearest-neighbor tree from iid uniform continuum locations on a torus, a different spatial sampling model. Classical Tauberian results, independent relative record ranks, and exponential tilting are credited. Indexed searches December 24, 2026 for one-nearest predecessor maximum-degree and Huang arXiv:2611.29929 found its two-sided theorem and no matching one-nearest constant. Complete priority remains provisional. No centered maximum limit or $K\ge2$ maximum law claimed.
+\begin{thebibliography}{9}
+\bibitem{Huang} X. Huang, Local Limits and Structures of Nearest-Predecessor Random Graphs, arXiv:2611.29929v1, November 23, 2026.
+\bibitem{Tail} B. Stone, Exact geometric degree tails for the nearest-predecessor tree, companion candidate, December 24, 2026.
+\bibitem{LM} L. Lichev and D. Mitsche, New results for the random nearest neighbor tree, arXiv:2108.13014v3 (2023).
+\bibitem{BGT} N. H. Bingham, C. M. Goldie, J. L. Teugels, Regular Variation, Cambridge University Press, 1987, Section 1.7.
+\end{thebibliography}
+\end{document}
