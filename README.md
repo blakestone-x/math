@@ -12,6 +12,8 @@ Independent AI-assisted mathematical research, with public proof manuscripts, ex
 
 ## Browse research
 
+- [Can reflected power reveal a black hole’s horizon area?](science/black-hole-optics/2026-12-24-power/README.md) · A proposed measurement with one massive scalar field, a counterexample with intervening matter, and six reproducible checks.
+
 - **[Ranked reading guide](START-HERE.md)** — 13 selected results, source questions, scope and verification evidence.
 - **[Full research catalog](RESEARCH-CATALOG.md)** — complete detailed index and proof links; updated as research is released.
 - **[Chronological release index](RELEASE-INDEX.md)** — recent proof packets and previous selected table, preserved.

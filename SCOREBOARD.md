@@ -1,5 +1,9 @@
 # Proof fleet scoreboard
 
+## [Horizon area from reflected power · 24 December 2026](science/black-hole-optics/2026-12-24-power/README.md)
+
+**Candidate proofs · numerical and symbolic checks only.** The proposed recovery uses two high-angular-degree power thresholds for one massive scalar field when the dominant photon orbit lies in a Schwarzschild vacuum connected to the horizon. With prescribed matter inside that orbit, the proposed counterexamples allow arbitrary finite area ratios while scalar reflection differences decay faster than every inverse power of degree uniformly in frequency. [Assumptions](science/black-hole-optics/2026-12-24-power/one-field.md) · [Obstruction](science/black-hole-optics/2026-12-24-power/hidden-power.md) · [Six checks](science/black-hole-optics/2026-12-24-power/run.txt). No formal verification or experimental claim.
+
 ## [Parity restrictions for ordinary diameter-two circulants](Discrete-Mathematics/2026-12-23-four-classes/README.md)
 
 **LEAN-VERIFIED** · An undirected circulant of diameter at most two, even order $M$ and degree $D$ satisfies $9M\le(2D+3)^2$ if, after adjoining zero and writing the jumps as $2A$ and $2B+1$, one of $A,B$ lies in a coset of a proper subgroup. The bound also holds when each odd target has a unique mixed representation and $M/2>1$ has at most two distinct prime factors. A [second obstruction](Discrete-Mathematics/2026-12-23-four-classes/four.md) rules out exact use of all distinct pairs in a four-class construction for $t\ge4$. The ordinary lower coefficient remains $\sqrt2-1$.

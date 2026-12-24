@@ -7,6 +7,10 @@ Can a distant observer recover a horizon's area by sending every possible classi
 
 The explicit pair on pages 4–5 has a millionfold horizon area ratio. Maxwell's equations agree exactly in the identified coordinates. In the same pair, the ratio of transmitted fractions for a massless minimally coupled scalar monopole tends to one million as frequency approaches zero. Both fractions tend to zero. For the prescribed stress tensor, the larger horizon radius is already less than 10⁻³⁸ times the outer plateau radius.
 
+## Follow-up · 24 December 2026
+
+[What half the returned power can tell us about a horizon](2026-12-24-power/README.md) asks whether a massive scalar probe can measure area without knowing when the signal will return. The proposed recovery requires a vacuum connection between the dominant photon orbit and the horizon. A [counterexample](2026-12-24-power/hidden-power.md) shows why a single photon sphere alone is insufficient. [Run the checks](2026-12-24-power/replay_power.py) · [Recorded results](2026-12-24-power/run.txt).
+
 ## Read by question
 
 | Question | Where to look |
