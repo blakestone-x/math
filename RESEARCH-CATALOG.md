@@ -18,6 +18,14 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Two Sachs–Stiebitz 1982 conjectures: counterexamples and exact Walsh-spectrum lifting](Graph-Theory/Sachs-Stiebitz-Two-Conjectures-Walsh-Lifting-20261224/README.md)
+
+Both original necessity conjectures fail: a 16-vertex weighted example with maximum edge multiplicity seven and a connected simple 112-vertex Cayley graph with sixteen simple adjacency eigenvalues. General lift, infinite exceptions, sufficiency and known quotient converse. Minimum possible multiplicity not determined. Internally independently audited; priority provisional.
+
+## [Stack Layout Extension: FPT in extension size and page count](Optimization/Depian-Fink-Ganian-Nollenburg-Stack-Layout-Extension-FPT-20261224/README.md)
+
+Answers the 2024 named extension-size-plus-pages question affirmatively for unrestricted missing edges, with a constructive sparse FO incidence reduction. No claim for extension size alone. Internally independently audited; priority provisional.
+
 ## [Mixed stack–queue layouts: FPT by vertex integrity and labelled patterns](Graph-Theory/Mixed-Layouts-Vertex-Integrity-Labelled-Pattern-Ramsey-20261224/README.md)
 
 Mixed layout recognition by vertex integrity and number of pages, plus allowed lists and bounded labelled induced patterns. Earlier vertex-cover theorem, anticipated Ramsey adaptation and unlabelled prior credited; FPT-time reduction, not polynomial kernelization. Internally independently audited; priority provisional.
