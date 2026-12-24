@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A universal stopping rule for spectral estimation in imperfectly observed networks}
+\author{Blake Stone (AI-assisted research candidate)}
+\date{24 December 2026}
+\setlength{\emergencystretch}{4em}
+\begin{document}\maketitle
+\begin{abstract}
+We answer Aldous's explicit stopping-rule question for networks observed through independent Poisson edge counts. A universal stopping rule, based only on the spectral gap of the accumulated count Laplacian, estimates the true Laplacian in relative quadratic-form order (hence its gap and every nonzero eigenvalue) with arbitrarily high confidence, uniformly over all finite connected weighted networks. The stopping time is of order the inverse true gap times a logarithmic dimension/confidence factor. We use relative matrix concentration at two deterministic comparison times and monotonicity of the count Laplacian, avoiding optional concentration or an infinite union over possible observation times.
+\end{abstract}
+\section{Problems and model}
+Let $n\ge2$, $H=\mathbf1^\perp\subset\mathbb R^n$, and let $w_e\ge0$ be fixed finite unknown weights on unordered pairs $e=\{i,j\}$. Assume the positive-weight support is connected. Put $b_e=e_i-e_j$ (using standard basis) and denote the positive Laplacian and gap by
+\[
+ L=\sum_e w_e b_e b_e^\top,\qquad \lambda=\lambda_{\min}(L|_H)>0.
+\]
+The observations are independent Poisson processes $N_e(t)$ of rate $w_e$, and the cumulative count Laplacian is $M_t=\sum_e N_e(t)b_e b_e^\top$. We use $\lambda_t^M=\lambda_{\min}(M_t|_H)$, including value zero for disconnected observations. The frequentist estimator at time $t>0$ is $\widehat L_t=M_t/t$.
+
+Aldous \cite[slide 19]{Slides} explicitly asks for a stopping rule $T$ making the observed spectral gap divided by the true gap close to one with high probability irrespective of unknown weights. Aldous--Li \cite[Section 1 and Section 4.1]{AL} discuss the broader program of universal stopping rules and connectivity on partially observed networks; their medium-time giant-component problem is separate and not claimed here. The Bayesian posterior concentration question is treated in a separate companion, not in this paper.
+
+For self-adjoint matrices on $H$, write $\preceq$ for quadratic-form order. All inverses below are restricted to $H$.
+
+\section{Frequentist concentration}
+We use the standard matrix Laplace-transform inequality (Lieb's theorem in the form of \cite[Theorem 3.6]{Tropp}): for a finite family of independent self-adjoint matrices $Y_e$ with finite exponential moments,
+\[
+ \Pr\left\{\lambda_{\max}\left(\sum_e Y_e\right)\ge x\right\}
+ \le (n-1)\exp\left(-\theta x+
+ \lambda_{\max}\left(\sum_e \log E e^{\theta Y_e}\right)\right),\qquad\theta>0 .
+\tag{1}
+\]
+The analogous bound for the negative sum follows by replacing each $Y_e$ by $-Y_e$.
+
+Let $B_e=L^{-1/2}b_eb_e^\top L^{-1/2}$, and $R=\max_e\|B_e\|$. We have $\sum_e w_eB_e=I_H$ and $R\le2/\lambda$ since $\|b_e\|^2=2$. Zero-weight pairs may be included and do not contribute to the count concentration. For $Y_e=(N_e(t)-tw_e)B_e$ the scalar Poisson moment-generating formula and rank-one spectral calculus give
+\[
+ \log E e^{\theta Y_e}=tw_e(e^{\theta B_e}-I_H-\theta B_e).
+\]
+For either sign of $\theta$ and $|\theta|R<1$, the exponential power series shows $e^z-1-z\le z^2/[2(1-|z|)]$ for $|z|<1$. Applying to eigenvalues and using $B_e^2\preceq R B_e$,
+\[
+ \sum_e \log E e^{\theta Y_e}
+ \preceq\frac{t\theta^2R}{2(1-|\theta|R)}I_H.
+\]
+Apply (1) to both signs with $x=t\epsilon$, $\theta=\epsilon/[R(1+\epsilon)]$ for $\epsilon>0$. Direct substitution gives
+\[
+ \Pr\{\|L^{-1/2}(\widehat L_t-L)L^{-1/2}\|>\epsilon\}
+ \le2(n-1)\exp\left(-\frac{t\epsilon^2}{2R(1+\epsilon)}\right)
+ \le2(n-1)\exp\left(-\frac{t\lambda\epsilon^2}{4(1+\epsilon)}\right).
+\tag{2}
+\]
+No boundedness assumptions on individual Poisson counts are needed, since their exact exponential moments were used. In particular every nonzero eigenvalue of $\widehat L_t$ approximates the corresponding true eigenvalue multiplicatively on the displayed event's complement by the min-max principle.
+
+\section{A universal stopping rule}
+For a target count-gap $m>0$, define the observable stopping time
+\[
+ T_m=\inf\{t\ge0:\lambda_t^M\ge m\}.
+\tag{3}
+\]
+The count matrices increase in quadratic-form order. For a connected true network, the strong law for finitely many Poisson processes gives $\widehat L_t\to L$ almost surely, so $T_m<\infty$ almost surely and $T_m>0$. Simultaneous arrivals have probability zero; each jump has operator norm two, hence $m\le\lambda_{T_m}^M\le m+2$. No such overshoot bound is needed for the stronger matrix assertion next.
+
+\begin{theorem}\label{stop}
+For $0<\eta<1$ and $0<\delta<1$, let
+\[
+ m\ge 2560\,\eta^{-2}\log\frac{4(n-1)}{\delta}.
+\]
+Then the rule (3) and estimator $\widehat L_{T_m}=M_{T_m}/T_m$ satisfy, uniformly in every connected choice of the unknown nonnegative edge weights,
+\[
+ \Pr\{(1-\eta)L\preceq\widehat L_{T_m}\preceq(1+\eta)L\}\ge1-\delta.
+\tag{4}
+\]
+They simultaneously satisfy, with at least the same probability,
+\[
+ (1-\eta/8)\frac m\lambda\le T_m\le(1+\eta/8)\frac m\lambda.
+\tag{5}
+\]
+In particular the spectral-gap ratio belongs to $[1-\eta,1+\eta]$ on the good event, answering Aldous's explicit stopping-rule problem.
+\end{theorem}
+\begin{proof}
+Put $\epsilon=\eta/8$ and $t_\pm=(1\pm\epsilon)m/\lambda$. These times use the unknown gap only in the proof; the algorithm itself (3) does not. At both deterministic times apply (2) with tolerance $\epsilon/2$. Since $\epsilon<1/2$, $t_\pm\lambda\ge m/2$ and $1+\epsilon/2\le5/4$, a union bound gives simultaneous relative matrix estimates with failure probability at most
+\[
+ 4(n-1)\exp(-m\epsilon^2/40)
+ \le\delta.
+\]
+On the good event $\lambda^M_{t_-}\le(1+\epsilon/2)t_-\lambda<m$, whereas $\lambda^M_{t_+}\ge(1-\epsilon/2)t_+\lambda>m$ because $\epsilon<1$. Monotonicity implies (5). Sandwiching $M_{T_m}$ between $M_{t_-}$ and $M_{t_+}$ gives
+\[
+ \frac{(1-\epsilon/2)(1-\epsilon)}{1+\epsilon}L
+ \preceq \widehat L_{T_m}\preceq
+ \frac{(1+\epsilon/2)(1+\epsilon)}{1-\epsilon}L.
+\]
+For $0<\epsilon\le1/8$ these scalar factors lie in $[1-8\epsilon,1+8\epsilon]$: multiply each inequality by its positive denominator and expand. This proves (4) on exactly the same event.
+\end{proof}
+This argument avoids applying a concentration inequality directly at a random stopping time, and incurs no union over an infinite sequence of observation times. It also supplies a uniform upper-tail bound for delay: if $t\lambda\ge2m$, then $\{T_m>t\}$ implies $\lambda_t^M<m\le t\lambda/2$, so (2) gives
+\[
+ \Pr(T_m>t)\le2(n-1)e^{-t\lambda/24}.
+\]
+Consequently $ET_m\le[2m+24\log(2(n-1))+24]/\lambda$, by splitting the tail integral at $[2m+24\log(2(n-1))]/\lambda$. We do not claim the numerical constants or the observation time are minimax optimal. The full quadratic-form conclusion gives simultaneous relative guarantees for all connectivity eigenvalues; inverse quadratic forms on $H$ obey reciprocal bounds as well.
+
+\section{Prior art and scope}
+The Laplace-transform matrix inequality is standard, and the normalization by effective resistances is a standard idea in spectral sparsification; we claim neither as new. Aldous's 2015 slide 19 specifically asks for a universal unknown-gap stopping rule. The explicit cumulative-gap threshold and deterministic time sandwich for the stopped matrix answer that formulation, with simultaneous quadratic-form accuracy. Aldous--Li Section 4.1 studies a different connectivity proxy based on multicommodity flows, and their stronger medium-time restricted giant-component inference problem is not addressed here. We do not claim minimax-optimal observation complexity. Searches on December 24, 2026 for the exact source question, spectral gap estimation stopping rule for Poisson network counts, and WRS located the source papers/slides and related concentration literature but no equivalent exact result for this question. Comprehensive priority remains provisional and independent review required.
+\begin{thebibliography}{9}
+\bibitem{Slides} D. Aldous, Some conceptual issues regarding networks, 2015 slides, pp. 19--20, \url{https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/7/1272/files/2020/01/2015_Presentation_Aldous.pdf}.
+\bibitem{AL} D. Aldous and X. Li, A framework for imperfectly observed networks, J. Stat. Phys. (2018), \url{https://doi.org/10.1007/s10955-017-1838-3}.
+\bibitem{Tropp} J. A. Tropp, User-friendly tail bounds for sums of random matrices, Found. Comput. Math. 12 (2012), 389--434, Theorem 3.6, \url{https://arxiv.org/abs/1004.4389}.
+\end{thebibliography}
+\end{document}

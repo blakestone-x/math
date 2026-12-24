@@ -390,6 +390,30 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Aldous Bayesian graph Laplacian: exact relative spectral concentration and observation-time criteria](Probability/Aldous-Bayesian-Laplacian-Spectral-Gap-Uniform-Observation-Time-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Uniform quantitative gap and whole-Laplacian concentration; exact relative-consistency observation-time scales, not arbitrary absolute accuracy. Distinguishes gamma all-pairs and support prior, explicit sharp unit-star behavior; source normalization caveat.
+
+[Manuscript PDF](Probability/Aldous-Bayesian-Laplacian-Spectral-Gap-Uniform-Observation-Time-20261224/paper.pdf) · [Audit 1](Probability/Aldous-Bayesian-Laplacian-Spectral-Gap-Uniform-Observation-Time-20261224/AUDIT-1.md) · [Audit 2](Probability/Aldous-Bayesian-Laplacian-Spectral-Gap-Uniform-Observation-Time-20261224/AUDIT-2.md)
+
+## [Universal frequentist stopping rule for spectral-gap estimation](Probability/Aldous-Universal-Frequentist-Spectral-Gap-Stopping-Rule-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Answers Aldous 2015 slide 19; simultaneous relative Laplacian accuracy and expected stopping-time order, using observable graph counts. Distinct from flow proxy, not every-instance optimal.
+
+[Manuscript PDF](Probability/Aldous-Universal-Frequentist-Spectral-Gap-Stopping-Rule-20261224/paper.pdf) · [Audit 1](Probability/Aldous-Universal-Frequentist-Spectral-Gap-Stopping-Rule-20261224/AUDIT-1.md) · [Audit 2](Probability/Aldous-Universal-Frequentist-Spectral-Gap-Stopping-Rule-20261224/AUDIT-2.md)
+
+## [Matching minimax observation-time lower bound for frequentist spectral-gap estimation](Probability/Aldous-Frequentist-Spectral-Gap-Minimax-Observation-Time-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Weak-leaf star family gives order η^-2(log n + log(1/δ))/λ for any universal relative estimator, matching universal frequentist upper on worst-case instances; not instance-optimality.
+
+[Manuscript PDF](Probability/Aldous-Frequentist-Spectral-Gap-Minimax-Observation-Time-20261224/paper.pdf) · [Audit 1](Probability/Aldous-Frequentist-Spectral-Gap-Minimax-Observation-Time-20261224/AUDIT-1.md) · [Audit 2](Probability/Aldous-Frequentist-Spectral-Gap-Minimax-Observation-Time-20261224/AUDIT-2.md)
+
 ## [Complete classification of two-point distance laws on measured metric spaces](Probability/Thale-Tuchel-Aldous-Blanc-Curien-Full-Distance-Law-Classification-20261224/README.md)
 
 **Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.

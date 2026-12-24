@@ -1,0 +1,269 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Uniform relative spectral concentration and the exact observation-time criterion for Bayesian graph Laplacians}
+\author{Blake Stone (AI-assisted research; candidate for independent checking)}
+\date{24 December 2026}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer both fixed-time questions in Aldous's open problem on the spectral gap of a Bayesian graph Laplacian. For independent posterior draws on all pairs, an arbitrary underlying finite weighted graph with gap $\lambda$ and $n$ vertices, independent Poisson observations and a gamma posterior draw have mean Laplacian $(tL+\alpha n I_{\mathbf1^\perp})/(t+b)$. Relative spectral approximation of this entire matrix holds with failure probability at most $2(n-1)\exp[-c\epsilon^2(\alpha n+t\lambda)]$, regardless of maximum edge weight, minimum degree or sparsity. Consequently the random spectral gap concentrates near its expectation and has deterministic equivalent $(t\lambda+\alpha n)/(t+b)$. This yields a necessary and sufficient asymptotic observation-time condition for the gap to approximate $\lambda$. We distinguish the flat prior and the exponential prior at time zero because the source's displayed density is not normalized. For the natural compound-Poisson marked coupling we also obtain an explicit time-uniform bound after any positive observation time. If the support is instead known and posterior draws are made only on positive-rate edges, we obtain a leverage-sensitive criterion, counterexamples to universal concentration, and a sharp logarithmic observation scale for the unit star. A bias-corrected all-pairs gap estimator also has an explicit improved sufficient observation scale.
+\end{abstract}
+
+\section{Source model and normalization}
+Aldous's open problem \cite{OP} considers a finite weighted undirected graph with true edge rates $a_{ij}\ge0$, independent interaction counts $N_{ij}(t)$ which are Poisson of mean $ta_{ij}$, and independent posterior edge draws conditional on the counts. It asks (i) whether the spectral gap is concentrated near its expectation under weak assumptions and for large graphs, and (ii) how long observation must continue to approximate the true gap. This is the Bayesian variant of the imperfectly observed network setting of Aldous and Li \cite{AL}, and the problem is explicitly noted as open by Eriksson \cite[Section 7, v1]{Eriksson}.
+
+There is a normalization issue in the source which must be made explicit. For $t>0$, writing $p(k;st)=e^{-st}(st)^k/k!$, the displayed expression $t^{-1}p(k;st)$ integrates to $t^{-2}$ over $s\ge0$ and hence is not a probability density. Its normalized version is $t p(k;st)$, the gamma law with shape $k+1$ and rate $t$, precisely the flat-prior posterior. The source additionally specifies independent exponential(1) edge weights at $t=0$, which instead correspond to the proper exponential(1) prior and gamma posterior of rate $t+1$. A flat prior cannot itself have that time-zero distribution. We answer both natural normalized interpretations; no conclusion is asserted for the literal unnormalized density.
+
+More generally, fix prior shape $\alpha>0$ and rate $b\ge0$ and set
+\[
+ X_e(t)\mid N_e(t)\sim\operatorname{Gamma}(N_e(t)+\alpha,\ {\rm rate}\ t+b)
+ \tag{1}
+\]
+independently across every unordered pair $e=\{i,j\}$, including pairs with true rate zero. This is the posterior under prior density proportional to $w^{\alpha-1}e^{-bw}$; it is proper for $b>0$, and (1) is proper for $t+b>0$. The normalized flat-prior case is $\alpha=1,b=0,t>0$; exponential(1) prior is $\alpha=1,b=1,t\ge0$. For all fixed-time claims we need only the stated marginals, not any choice of inter-time dependence.
+
+Use the standard positive Laplacian, the negative of the sign convention in \cite{OP}. Let $\mathbf1$ be the all-ones vector, $H=\mathbf1^\perp$ and $I_H$ the identity on $H$. Put $v_e=e_i-e_j$ and
+\[
+ L=\sum_e a_e v_ev_e^\top,\quad
+ \widehat L(t)=\sum_e X_e(t)v_ev_e^\top,\quad
+ \lambda=\lambda_{\min}(L|_H),\quad
+ g_t=\lambda_{\min}(\widehat L(t)|_H).
+\]
+Assume $n\ge2$ and the true graph is connected, so $\lambda>0$. All relative spectral bounds below remain valid for $\lambda=0$, but comparison relative to the true gap then is not defined.
+
+\begin{theorem}
+Write $d=n-1$, $G_t=\alpha n+t\lambda$, and
+\[
+ M_t=E[\widehat L(t)|_H]
+       =\frac{tL|_H+\alpha n I_H}{t+b},\qquad
+ m_t=\frac{G_t}{t+b} .
+ \tag{2}
+\]
+For $0<\epsilon\le1$ and every $t+b>0$,
+\[
+ \Pr\big((1-\epsilon)M_t\preceq \widehat L(t)|_H
+                   \preceq(1+\epsilon)M_t\big)
+      \ge 1-2d\exp(-\epsilon^2G_t/16).
+ \tag{3}
+\]
+In addition, with $\ell=\log(2d)+1$,
+\[
+ 0\le 1-\frac{E g_t}{m_t}
+       \le 4\sqrt{\ell/G_t}+8\ell/G_t,\qquad
+ \frac{E|g_t-m_t|}{m_t}
+       \le4\sqrt{\ell/G_t}+8\ell/G_t .
+ \tag{4}
+\]
+The full result holds without any further hypothesis on the underlying edge rates or their inhomogeneity. Conditional on the observed Poisson counts, the analogous (3)--(4) also hold about the conditional mean matrix and its gap, with $G_t$ replaced by $\alpha n+\lambda_{\min}(L_N(t)|_H)$, where $L_N(t)=\sum_e N_e(t)v_ev_e^\top$.
+\end{theorem}
+
+The conditional result concerns posterior sampling variation given data, not the error from the unknown true graph. The unconditional result controls both observation and posterior randomness.
+
+\section{Scalar cumulant and relative matrix proof}
+Write $R=t+b>0$. Conditional gamma mgf and the independent count law give, for $s<R$,
+\[
+ E e^{s X_e}
+    =(1-s/R)^{-\alpha}
+       \exp\{ta_e[(1-s/R)^{-1}-1]\}.
+\]
+In particular $\mu_e=EX_e=(ta_e+\alpha)/R$. The complete graph Laplacian equals $nI_H$ on $H$, proving (2). For $|u|<1$ use power series to obtain
+\[
+ -\log(1-u)-u\le \frac{u^2}{2(1-|u|)},\qquad
+ (1-u)^{-1}-1-u=\frac{u^2}{1-u}
+                      \le\frac{u^2}{1-|u|}.
+\]
+These bounds also hold for negative $u$; the absolute-value series bounds the first expression and the second is exactly as displayed. Thus for $|s|<R$,
+\[
+ \log E e^{s(X_e-\mu_e)}
+ \le(ta_e+\alpha/2)\frac{s^2}{R^2(1-|s|/R)}.
+ \tag{5}
+\]
+
+All matrices in the rest of the proof act on $H$. Whiten each edge by the deterministic mean matrix $M=M_t$:
+\[
+ P_e=M^{-1/2}v_ev_e^\top M^{-1/2},\qquad
+ r_e=\|P_e\|=v_e^\top M^{-1}v_e,\qquad
+ r_*=\max_e r_e\le2/m_t .
+ \tag{6}
+\]
+Positivity of $M$ comes from the term $\alpha nI_H/R$, and $v_e$ has squared norm two, so the last inequality is immediate. Each $P_e$ is rank one with positive eigenvalue $r_e$. Moreover $\sum_e\mu_e P_e=I_H$. The whitened centered error is
+\[
+ Z=M^{-1/2}(\widehat L|_H-M)M^{-1/2}
+               =\sum_e Y_e,\qquad Y_e=(X_e-\mu_e)P_e.
+\]
+Its summands are independent self-adjoint matrices (unconditional independence follows from the independent counts and conditionally independent separate gamma variables). Since $P_e/r_e$ is an orthogonal projection, spectral calculus gives the exact matrix cumulant identity
+\[
+ \log E e^{\theta Y_e}
+       =\frac{P_e}{r_e}\log E e^{\theta r_e(X_e-\mu_e)}.
+\]
+For $|\theta|<R/r_*$, insert (5) to obtain the positive-semidefinite upper bound
+\[
+ \log E e^{\theta Y_e}
+       \preceq\frac{\theta^2 r_*}{R^2(1-|\theta|r_*/R)}
+                    (ta_e+\alpha/2)P_e .
+\]
+Summing the exact independent matrix cumulants (not assuming the matrices commute),
+\[
+ \sum_e\log E e^{\theta Y_e}
+       \preceq \frac{\theta^2 k}{1-|\theta|k}I_H,
+ \qquad k=r_*/R\le2/G_t ,
+ \tag{7}
+\]
+using $\sum_e(ta_e+\alpha/2)P_e\preceq R I_H$. Tropp's independent-matrix master tail bound \cite[Theorem 3.6]{Tropp} gives
+\[
+ \Pr(\lambda_{\max}(Z)\ge u)
+   \le d\exp\{-\theta u+\theta^2 k/(1-\theta k)\}
+ \quad (0<\theta<1/k).
+\]
+The same holds for $-Z$ by applying (7) with negative parameter. This standard cumulant upper bound is valid for summands with a finite mgf on the stated parameter interval; no bounded-edge hypothesis is invoked. For $0<u\le2$, choose $\theta=u/(4k)$, so the denominator is at least $1/2$ and the exponent at most $-u^2/(8k)$. For $u\ge2$ choose $\theta=1/(2k)$, giving exponent at most $-u/(4k)$. Therefore
+\[
+ \Pr(\|Z\|\ge u)\le
+ \begin{cases}
+ 2d\exp(-u^2/(8k)),&0<u\le2,\\
+ 2d\exp(-u/(4k)),&u\ge2.
+ \end{cases}
+ \tag{8}
+\]
+With (6)--(7) this proves (3) (in fact the first estimate holds for $u$ up to two). The whitening equivalence with relative matrix order follows by multiplying $-uI_H\preceq Z\preceq uI_H$ on both sides by $M^{1/2}$.
+
+For the expectation integrate the tail as follows. With $x>0$ define $v(x)=\sqrt{8kx}+4kx$, an increasing function. If $v(x)\le2$, its square divided by $8k$ is at least $x$; if $v(x)\ge2$, it divided by $4k$ is at least $x$. Thus (8) gives $\Pr(\|Z\|\ge v(x))\le2d e^{-x}$. Let $E$ be a mean-one exponential random variable and $l_0=\log(2d)>0$. Tail comparison shows $\|Z\|$ is stochastically dominated by $v(l_0+E)$: below $v(l_0)$ the latter tail is one and above it the bound just obtained applies. Hence Jensen for the square root gives
+\[
+ E\|Z\|\le\sqrt{8k(l_0+1)}+4k(l_0+1)
+           \le 4\sqrt{\ell/G_t}+8\ell/G_t .
+ \tag{9}
+\]
+By the Rayleigh-quotient characterization and the relative matrix sandwich,
+$|g_t-m_t|\le m_t\|Z\|$ even when $\|Z\|>1$ (the lower bound can then be negative and remains valid). The minimum eigenvalue is concave on real symmetric matrices, alternatively test $\widehat L$ with a fixed mean-minimizing unit vector, giving $E g_t\le m_t$. Equations (9) and this deterministic estimate prove (4).
+
+Conditional on counts, replace $\mu_e$ by $(N_e+\alpha)/R$. The scalar centered cumulant is now simply $(N_e+\alpha)[-\log(1-s/R)-s/R]$, bounded by $(N_e+\alpha)s^2/[2R^2(1-|s|/R)]$. The same whitening argument, using $\sum_e(N_e+\alpha)P_e=RI_H$ for the conditional mean, gives (7) with an even smaller variance coefficient (discard the factor $1/2$ to retain the same bound). The conditional minimum expected gap is $(\lambda_{\min}(L_N|_H)+\alpha n)/R$ regardless of disconnectedness of the count graph. Thus (3)--(4) apply conditionally for every count configuration, proving the last assertion.
+
+\section{Concentration about expectation and observation times}
+For any sequence of connected weighted graphs with $n\to\infty$, any deterministic times $t=t_n$ with $t_n+b>0$, and fixed $\alpha>0$, we have $G_t\ge\alpha n$. Equations (3)--(4) imply
+\[
+ \frac{g_t}{m_t}\longrightarrow1
+ \quad\text{in probability and in }L^1,\qquad
+ \frac{E g_t}{m_t}\longrightarrow1,
+ \tag{10}
+\]
+uniformly in the underlying rates and times in the following sense: for each fixed deviation the probability and relative mean-error estimates tend to zero with bounds depending only on $n$ and $\alpha$. In particular $g_t/Eg_t\to1$ in $L^1$ and probability (the denominator is positive). This answers clause (i), and in fact controls all Laplacian quadratic forms. More generally the same asymptotic conclusions hold if $\alpha$ varies provided $G_t/\log(2n)\to\infty$. For a finite graph the explicit inequalities (3)--(4) apply directly.
+
+For clause (ii), the ratio of the deterministic mean gap to the true gap is exactly
+\[
+ \frac{m_t}{\lambda}=1+\frac{\alpha n-b\lambda}{(t+b)\lambda}.
+ \tag{11}
+\]
+Consequently for the above sequences with $n\to\infty$ and fixed prior parameters, the necessary and sufficient condition for $g_t/\lambda\to1$ in probability is
+\[
+ \frac{\alpha n-b\lambda}{(t+b)\lambda}\longrightarrow0 .
+ \tag{12}
+\]
+Indeed (10) says $g_t/m_t\to1$, and multiplication by the deterministic ratio (11) proves sufficiency. Conversely if $g_t/\lambda\to1$, the quotient of these two random ratios equals the deterministic $m_t/\lambda$ and tends to one in probability, hence as deterministic numbers. The same condition characterizes convergence in relative $L^1$: sufficiency follows by (4) along bounded deterministic ratios; necessity by probability convergence. It also characterizes $Eg_t/\lambda\to1$ since $Eg_t/m_t\to1$. If $m_t/\lambda\to\infty$, then $g_t/\lambda\to\infty$ in probability. Thus a large pseudocount contribution cannot be hidden by fluctuation.
+
+For the intended normalized flat prior ($\alpha=1,b=0$), (12) is exactly
+\[
+ t\lambda/n\longrightarrow\infty .
+\]
+For the exponential(1) prior ($\alpha=b=1$) it is $(n-\lambda)/[(t+1)\lambda]\to0$. In particular in the sparse/scaled regime $\lambda=o(n)$, both require asymptotically $t\lambda/n\to\infty$. This is a sharp bias threshold, not just a sufficient observation bound. The general form covers cases when the prior mean gap is already the true gap (e.g. $\lambda=n,b=1$) and when the prior biases downward as well as upward. No relative claim is needed for a disconnected true graph; (2)--(4) still describe its positive posterior gap and its bias.
+
+For an explicit finite-graph accuracy guarantee, for $0<\rho\le1$ suppose
+\[
+ \frac{|\alpha n-b\lambda|}{(t+b)\lambda}\le\rho/2 .
+\]
+Apply (3) with $\epsilon=\rho/4$. On its event,
+$|g_t/\lambda-1|\le \rho/2+(\rho/4)(1+\rho/2)<\rho$.
+The failure probability is at most $2(n-1)\exp[-\rho^2G_t/256]$. This displays the separate deterministic bias and statistical concentration requirements, without any maximum-degree term.
+
+\section{A natural trajectory coupling and uniform accuracy after time $T$}
+The fixed-time problem conditions posterior independence across edges but does not prescribe a joint coupling of the random posterior draws across times. Thus arbitrary pathwise claims about the unspecified real-valued process are not determined by its marginal formula. We add a result for an explicit natural coupling rather than silently assuming one: for each edge take an independent gamma$(\alpha,1)$ seed $E_{e,0}$, iid exponential(1) increments $E_{e,k}$ for $k\ge1$, independent of the independent rate-$a_e$ Poisson processes $N_e(t)$. Define
+\[
+ X_e(t)=\frac{E_{e,0}+\sum_{k=1}^{N_e(t)}E_{e,k}}{t+b}.
+ \tag{13}
+\]
+This has exactly the marginal law (1), including gamma at time zero for $b>0$. Summation of finitely many gamma variables of the same rate adds shape; the seed is independent of the marks. It also yields $X_e(t)\to a_e$ almost surely as $t\to\infty$ by the strong laws for Poisson counts and iid exponentials (if $a_e=0$ the numerator is constant). Since each fixed graph has finitely many pairs, $\widehat L(t)\to L$ almost surely and hence $g_t\to\lambda$. Its additional path regularity is the monotonicity in matrix order of the numerator
+\[
+ A_t=(t+b)\widehat L(t)|_H,\qquad S_t=E A_t=tL|_H+\alpha n I_H .
+\]
+Both are nondecreasing in time.
+
+Fix $T>0$ and $0<\epsilon\le1$, and put $\eta=\delta=\epsilon/4$. On the geometric grid $t_j=T(1+\eta)^j$, $j=0,1,\ldots$, the pointwise bound (3) says the event
+$(1-\delta)S_{t_j}\preceq A_{t_j}\preceq(1+\delta)S_{t_j}$
+fails with probability at most $2d e^{-\delta^2(\alpha n+t_j\lambda)/16}$. A countable union bound, using $(1+\eta)^j\ge1+j\eta$, gives probability at most
+\[
+ \frac{2d\,\exp[-\delta^2(\alpha n+T\lambda)/16]}
+      {1-\exp[-\delta^2 \eta T\lambda/16]}
+ \tag{14}
+\]
+of any grid failure. This denominator is positive for a connected graph and fixed $T>0$. No assumption of independence between times is made.
+
+On the complementary event and for $t_j\le t\le t_{j+1}$, matrix monotonicity and $S_{t_{j+1}}\preceq(1+\eta)S_{t_j}$ imply
+\[
+ \frac{1-\delta}{1+\eta}S_t\preceq A_t
+                         \preceq(1+\delta)(1+\eta)S_t .
+\]
+For our $\eta=\delta=\epsilon/4$ these factors lie inside $[1-\epsilon,1+\epsilon]$. Divide by $t+b$ to conclude that the relative spectral approximation (3) holds \emph{simultaneously} for every $t\ge T$ under the coupling (13), with failure bound (14). The event is measurable, for the marked paths have right continuity and deterministic means are continuous, or equivalently it follows directly from the countable grid event; no pathwise continuity assumption on arbitrary posterior samplings is needed. In the typical regime $T\lambda$ of order $n$ or larger the right side is exponentially small in $n$ for fixed $\alpha,\epsilon$. Combined with the decreasing-in-$t$ relative absolute bias $|\alpha n-b\lambda|/[(t+b)\lambda]$, this gives a simultaneous-after-$T$ estimation guarantee for the true gap whenever the displayed finite-time bias requirement is met at $T$.
+
+\section{Alternative interpretation: known positive support only}
+If the source's word edges means only the known positive-rate support $E$ receives posterior weights, all other pairs are deterministically absent. This is a distinct interpretation, for which the complete-graph pseudocount floor need not hold. We address it separately rather than asserting all-pairs concentration for that model. Let $E$ be connected, $L_E=\sum_{e\in E}v_ev_e^\top$ its unweighted Laplacian, and $a_{\min}=\min_{e\in E}a_e>0$. The same cumulant proof with sums only over $E$ gives
+\[
+ S_t=tL|_H+\alpha L_E|_H,\quad M_t=S_t/(t+b),\quad
+ k_t=\max_{e\in E}v_e^\top S_t^{-1}v_e,
+\]
+because $r_e/(t+b)=v_e^\top S_t^{-1}v_e$ and $\sum_{e\in E}\mu_eP_e=I_H$ still holds. Thus (8)--(9) hold with exact parameter $k_t$:
+\[
+ \Pr(\|M_t^{-1/2}(\widehat L|_H-M_t)M_t^{-1/2}\|\ge u)
+ \le2d\exp(-u^2/(8k_t)),\qquad 0<u\le2,
+\]
+and the mean norm is at most $\sqrt{8k_t\ell}+4k_t\ell$. Here
+\[
+ k_t\le \min\left\{\frac{2}{t\lambda+\alpha\lambda_{\min}(L_E|_H)},
+                    \frac{1}{ta_{\min}+\alpha}\right\}.
+\]
+The first bound follows from the minimum eigenvalue of a sum; the second from $(ta_e+\alpha)v_ev_e^\top\preceq S_t$, since whitening this inequality bounds its rank-one eigenvalue by one. The same argument conditional on counts gives a posterior version with $L_N$ in place of $tL$ in $S_t$. If $k_t\log(2n)\to0$, the gap concentrates relatively about the mean-matrix gap and its expectation, and consistency is equivalent to that deterministic gap divided by $\lambda$ tending to one. For example $t\to\infty$ and $ta_{\min}\to\infty$ suffice for bias control, since with $a_{\max}=\max_{e\in E}a_e$ we have
+\[
+ (t+\alpha/a_{\max})L\preceq tL+\alpha L_E
+                         \preceq (t+\alpha/a_{\min})L .
+\]
+These are sufficient conditions, not asserted necessary for all support graphs.
+
+\paragraph{Unconditional uniform concentration fails for known support.}
+Take a star with one weak leaf edge of true rate 1 and $n-2$ other edges of true rate $(\log n)^2$; fix $t=b=\alpha=1$. Write $W_e$ for posterior weights. For any weighted star on $n\ge3$ vertices, writing $W_{\min}=\min_eW_e$, the gap satisfies
+\[
+ W_{\min}\le g\le\frac{n}{n-1}W_{\min}.
+ \tag{15}
+\]
+The lower bound follows from $L_W\succeq W_{\min}L_{\rm unit}$ and the unit star gap 1. For the upper bound use the centered indicator of a minimum-weight leaf, whose energy is $W_{\min}$ and squared norm $(n-1)/n$. The weak edge weight has a fixed nondegenerate distribution, gamma$(N+1,2)$ conditional on $N\sim{\rm Pois}(1)$, with mean 1. Each strong edge of rate $B_n=(\log n)^2$ has Laplace transform
+\[
+ E e^{-sW_e}=(1+s/2)^{-1}
+              \exp\{B_n[(1+s/2)^{-1}-1]\},\quad s>0.
+\]
+For each fixed $M>0$, Markov at fixed $s>0$ bounds $\Pr(W_e\le M)$ by $C_M e^{-c_s B_n}$. A union bound gives that the minimum of the strong edges tends to infinity in probability. The weak weight has a fixed tight distribution, so the overall minimum equals the weak edge with probability tending to one. Equation (15) yields convergence in distribution of $g$ to this nondegenerate weak-edge law. Also $0\le g\le(n/(n-1))W_{\rm weak}$, and this dominating family is uniformly integrable because its law is bounded by twice a fixed integrable law. Hence $Eg\to1$. This is an absolute and relative nonconcentration example despite a connected support. It does not contradict the all-pairs theorem, which gives random positive pseudocount weights to absent pairs.
+
+\paragraph{Sharp known-support unit-star observation scale.}
+On a unit-rate star with only its edges assigned posterior draws, $\alpha=b=1$ gives $M_t=L_{\rm unit}$, with deterministic mean-matrix gap 1 and no bias. The leverage bound $k_t\le1/(1+t)$ proves $g_t\to1$ in probability if $t/\log n\to\infty$. Conversely, if the ratio does not diverge, take a subsequence with $t\le C\log n$ for a finite $C>0$. Choose $0<\delta<1/4$ with $C I(1-2\delta)<1/2$, where $I(x)=x\log x-x+1$ is the Poisson rate function. For sufficiently large $t$, $k=\lfloor(1-2\delta)t\rfloor$ satisfies
+\[
+ \Pr(N(t)=k)\ge c_\delta t^{-1/2}e^{-t I(1-2\delta)}
+\]
+by the factorial formula and Stirling bounds (the $O(1)$ exponent error from the floor is absorbed into $c_\delta>0$). Conditional on this count the posterior mean $(k+1)/(t+1)$ is at most $1-3\delta/2$ for sufficiently large $t$. Markov gives $\Pr(W\le1-\delta\mid N=k)\ge\delta/2$. Therefore $n\Pr(W\le1-\delta)\to\infty$ along the admissible large times, since $t\le C\log n$ and the selected exponent is less than $1/2$. For bounded times, the event $N=0$ and weight $\le1-\delta$ has probability uniformly bounded below, so the same divergence follows (combine the large-time and bounded-range bounds). Independence of the $n-1$ leaf weights implies their minimum is at most $1-\delta$ with probability tending to one along the selected subsequence. Equation (15) then excludes convergence to gap 1. This proves the sharp support-only star criterion $t/\log n\to\infty$, in contrast with the all-pairs unit star criterion $t/n\to\infty$ from (12). These examples distinguish the two support interpretations in both source clauses.
+
+\section{Bias-corrected estimation in the all-pairs model}
+The scalar estimator $\widetilde g_t=((t+b)g_t-\alpha n)/t$ ($t>0$) removes the deterministic pseudocount bias at the mean-matrix level. On (3),
+\[
+ \frac{|\widetilde g_t-\lambda|}{\lambda}
+ \le\epsilon\,\frac{\alpha n+t\lambda}{t\lambda}.
+\]
+If $(t\lambda)^2/[(\alpha n+t\lambda)\log(2n)]\to\infty$ with fixed $\alpha$, the estimator is relatively consistent in $L^1$ and probability by (4): multiply its right side by $(\alpha n+t\lambda)/(t\lambda)$ to bound expected relative error, and both terms tend to zero under the displayed condition. For fixed $\alpha$ a convenient sufficient scale is $t\lambda\gg\sqrt{n\log n}+\log n$, earlier than the raw-gap bias threshold $t\lambda\gg n$ in the sparse regime. No sharpness claim for this corrected estimator is made; finite-sample values can be negative.
+
+\section{Prior art and scope}
+The classical independent-matrix cumulant method \cite{Tropp}, spectral whitening/effective-resistance techniques, and concentration of independent-edge Laplacians (for example Oliveira \cite{Oliveira}, Le--Levina--Vershynin \cite{LLV}) are not claimed new. The source-specific ingredients here are the exact compound-Poisson gamma cumulant, a prior-induced spectral floor $\alpha n$ in the mean numerator which removes all degree hypotheses, the exact bias-equivalence time criterion, conditional posterior version, and the marked-time coupling/interpolation. The empirical network setting of \cite{AL}, and Eriksson's related edge-exchangeable connectivity problem \cite{Eriksson}, are distinct from the fixed-vertex independent posterior weights considered here. Eriksson's January 2025 version specifically cites the Bayesian Laplacian question as open. Searches on December 24, 2026 for the exact problem title, Aldous and Li, gamma/Poisson spectral posterior, and World Research State did not locate an equivalent full fixed-time solution. Priority remains provisional. The two explicit fixed-time clauses are answered for the all-pairs model with both normalized rates. If the source assigns posterior weights only to a known positive-rate support, the leverage condition, nonconcentration counterexample and exact unit-star observation threshold give the distinct answer for that reading; no universal graph-by-graph necessary-and-sufficient support-only observation time is claimed. The star examples were also independently developed in the research program and have been consolidated here. Trajectory conclusions are restricted to (13) in the all-pairs model; arbitrary posterior time-coupling laws cannot be deduced from one-time distributions.
+
+\begin{thebibliography}{9}
+\bibitem{OP} D. Aldous, Spectral gap of Bayesian graph Laplacian, open research problem, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/gap_ion.html}.
+\bibitem{AL} D. Aldous and X. Li, A framework for imperfectly observed networks, J. Stat. Phys., \url{https://doi.org/10.1007/s10955-017-1838-3}, author PDF \url{https://www.stat.berkeley.edu/~aldous/Papers/aldous_li.pdf}.
+\bibitem{Eriksson} E. Eriksson, Edge exchangeable graphs: connectedness, Gaussianity and completeness, arXiv:2501.09511v1, Section 7, \url{https://arxiv.org/html/2501.09511v1}.
+\bibitem{Tropp} J. A. Tropp, User-friendly tail bounds for sums of random matrices, Found. Comput. Math. 12 (2012), 389--434; Theorem 3.6 in arXiv:1004.4389v7, \url{https://arxiv.org/abs/1004.4389}.
+\bibitem{Oliveira} R. I. Oliveira, Concentration of the adjacency matrix and of the Laplacian in random graphs with independent edges, arXiv:0911.0600, \url{https://arxiv.org/abs/0911.0600}.
+\bibitem{LLV} C. M. Le, E. Levina, R. Vershynin, Concentration and regularization of random graphs, Random Structures Algorithms 51 (2017), 538--561, \url{https://doi.org/10.1002/rsa.20713}.
+\end{thebibliography}
+\end{document}

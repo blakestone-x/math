@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\title{Order-optimal observation time for universal spectral-gap estimation}
+\author{Blake Stone (AI-assisted research candidate)}
+\date{24 December 2026}
+\setlength{\emergencystretch}{4em}
+\begin{document}\maketitle
+\begin{abstract}
+We establish a worst-case lower bound matching the observation-time order of the cumulative spectral-gap stopping rule in the companion paper. Any uniformly valid sequential estimator of the gap from labeled independent Poisson edge counts must, even under the unit-rate star, take expected observation time $\Omega(\eta^{-2}\log(n/\delta))$ for relative accuracy $\eta$ and error probability $\delta$. The proof combines a mixture of single weak-leaf alternatives with a stopped-likelihood information inequality. Together with the companion upper bound this gives an order-optimal universal rule on this worst-case family, not an instance-optimal characterization for every weighted graph.
+\end{abstract}
+\section{Model and result}
+Let the true graph on $n$ labeled vertices be connected, with fixed finite nonnegative rates $w_e$ on pairs. The observed edge processes $N_e(t)$ are independent Poisson processes with these rates. The true positive Laplacian is $L=\sum_e w_e(e_i-e_j)(e_i-e_j)^\top$, and its gap is $\lambda=\lambda_{\min}(L|_{\mathbf1^\perp})>0$. An estimator consists of a stopping time $T$ and a statistic $\widehat\lambda$ measurable with respect to all observations up to $T$ (independent randomization is allowed). Suppose $T<\infty$ almost surely for every true graph and the estimator satisfies
+\[
+ \Pr_w(|\widehat\lambda/\lambda-1|>\eta)\le\delta
+\]
+for every connected graph on $n$ vertices. This is the universal estimation formulation of Aldous \cite{Slides} and Aldous--Li \cite{AL}. The companion \cite{Stop} constructs such a rule with expected time at most $C\eta^{-2}\log(n/\delta)/\lambda$ for a universal constant $C$.
+
+\begin{theorem}
+There are absolute constants $c>0,n_0$ such that, whenever $0<\eta\le1/8$, $0<\delta\le1/4$, and $n\ge n_0$, every estimator as above satisfies
+\[
+ E_0 T\ge c\eta^{-2}\big(\log n+\log(1/\delta)\big),
+\tag{1}
+\]
+where $E_0$ denotes the unit-rate star on $n$ vertices (center fixed, all $n-1$ hub-leaf rates one, other rates zero). Multiplying every star rate, and also the alternative rates below, by an arbitrary common $\lambda_0>0$ gives the lower bound divided by $\lambda_0$ on that star. The unit star has gap one, so these bounds match the dependence on $\lambda$, $n$, $\eta$, and $\delta$ of the companion upper bound on this family.
+\end{theorem}
+\section{Separated alternatives and fixed-time mixture}
+A unit star has gap one for $n\ge3$. Let $P_0$ denote its observation law and $P_i$ the law of the star with one leaf edge $i$ weakened from rate one to rate $1-4\eta>0$, all other rates unchanged. The altered star has gap at most $1-4\eta(n-2)/(n-1)\le1-2\eta$ for every $n\ge3$: use the zero-sum test vector with center zero, weak leaf one, and each other leaf $-1/(n-2)$. Its squared norm is $1+1/(n-2)$ and energy is $(1-4\eta)+1/(n-2)$. The two intervals of relative-$\eta$ accuracy are disjoint, since
+\[
+ (1+\eta)(1-2\eta)=1-\eta-2\eta^2<1-\eta.
+\]
+Let $m=n-1$. At deterministic time $t$, the full path likelihood ratio $dP_i/dP_0$ for the observed history is
+\[
+ R_i(t)=e^{4\eta t}(1-4\eta)^{N_i(t)} .
+\tag{2}
+\]
+The count is sufficient for the rate of a homogeneous Poisson process up to deterministic time (conditional on it the arrival times have the common uniform order-statistic law). Equivalently (2) follows directly from the Poisson path likelihood. All other edges and independent randomization have identical law. Under $P_0$, $ER_i=1$ and $ER_i^2=e^{16\eta^2 t}$ by the Poisson generating function. For distinct $i,j$, independence gives $ER_iR_j=1$. Consequently the uniform alternative mixture $Q=m^{-1}\sum_i P_i$ satisfies
+\[
+ \chi^2(Q|_{\mathcal F_t}\Vert P_0|_{\mathcal F_t})
+ =\frac{e^{16\eta^2t}-1}{m},\qquad
+ \|Q|_{\mathcal F_t}-P_0|_{\mathcal F_t}\|_{\rm TV}
+ \le\frac12\sqrt{\frac{e^{16\eta^2t}-1}{m}}.
+\tag{3}
+\]
+The total variation convention here is the supremum over events, and the last inequality follows from Cauchy--Schwarz on the density difference.
+
+Take $t=(32\eta^2)^{-1}\log(m+1)$. The right side of (3) tends to zero as $m\to\infty$, uniformly in $\eta$; for sufficiently large absolute $n_0$ it is at most $1/4$. At time $t$ consider the following test of $P_0$ versus $Q$: declare $P_0$ exactly if $T\le t$ and $\widehat\lambda\ge1-\eta$, and declare $Q$ otherwise. This is $\mathcal F_t$-measurable by the stopping-time and statistic assumptions. Its type-I error is at most $\delta+P_0(T>t)$ because under $P_0$ the gap equals one. Its type-II error under each $P_i$ is at most $\delta$, since declaring $P_0$ would violate the relative accuracy band of that graph. Thus type-II error under $Q$ is at most $\delta$. Any test has sum of errors at least one minus total variation, so
+\[
+ P_0(T>t)\ge 1-2\delta-\|Q-P_0\|_{\rm TV,\mathcal F_t}
+ \ge1/4
+\]
+using $\delta\le1/4$. It follows $E_0T\ge t/4=\eta^{-2}\log n/128$. This lower bound is under the null unit star, not just an unspecified hard member of the alternatives, and applies to arbitrary adaptive stopping.
+
+\section{Confidence-dependent lower bound}
+The same separated bands yield a binary test of $P_0$ versus one fixed $P_i$ using the entire stopped experiment: declare $P_0$ if $\widehat\lambda\ge1-\eta$. Its error probability under each law is at most $\delta$. If $E_0T=\infty$ the lower bound is automatic, so assume finite. The likelihood ratio (2) extends to $\mathcal F_T$ because $T$ is almost surely finite under both laws: on each event $\{T\le k\}$ the usual bounded-stopping likelihood identity follows from the exponential Poisson likelihood martingale and optional sampling; taking $k\to\infty$ gives the stated stopped likelihood. More explicitly, for any $\mathcal F_T$ event $A$, apply the deterministic-time likelihood at $k$ to $A\cap\{T\le k\}$, then condition at $T\wedge k$ and pass by monotone convergence for the nonnegative likelihood. Its inverse is obtained analogously, since both rates are positive and both stopping times finite. Therefore the stopped relative entropy is
+\[
+ D(P_0|_{\mathcal F_T}\Vert P_i|_{\mathcal F_T})
+ = E_0[-\log R_i(T)]
+ = [-\log(1-4\eta)-4\eta] E_0T .
+\tag{4}
+\]
+The last equality uses the Poisson compensator $E_0N_i(T)=E_0T$, obtained by optional sampling at $T\wedge k$ and then monotone convergence for both increasing processes. Integrability of the log likelihood follows from finite $E_0T$ and this identity; independent auxiliary randomization does not alter it.
+
+By data processing onto the binary test, the left side of (4) is at least
+\[
+ (1-2\delta)\log\frac{1-\delta}{\delta}.
+\]
+Indeed if the probabilities of declaring $P_0$ are $p\ge1-\delta$ under $P_0$ and $q\le\delta$ under $P_i$, then Bernoulli relative entropy is increasing in $p$ and decreasing in $q$ on $p>q$, and its minimum on these ranges occurs at $p=1-\delta,q=\delta$. For $\delta\le1/4$ the displayed quantity is at least $\frac14\log(1/\delta)$, since $1-2\delta\ge1/2$ and $\log((1-\delta)/\delta)\ge\frac12\log(1/\delta)$ (use $1-\delta\ge\sqrt\delta$). On the other hand the series inequality $-\log(1-x)-x\le x^2/[2(1-x)]$ at $x=4\eta\le1/2$ makes the KL rate at most $16\eta^2$. This proves
+\[
+ E_0T\ge\eta^{-2}\log(1/\delta)/64.
+\]
+Taking the maximum with the preceding dimension-dependent bound proves (1), e.g. $c=1/256$. For a common rate multiplier $\lambda_0$, all gap values scale by $\lambda_0$, and the observation process is the original one run at $\lambda_0 t$. The likelihood exponents and compensator rate are multiplied by $\lambda_0$, so both lower bounds divide by $\lambda_0$.
+
+\section{Scope and prior}
+The information tools (Poisson likelihood, mixture chi-square, total variation testing and relative entropy data processing) are classical, and are not claimed new. The source-specific insight is that a single inaccurate weak-leaf rate changes the spectral gap by a fixed relative amount, making a sparse mixture of alternatives force a logarithmic dimension factor even for the highly connected-looking star, while the stopped likelihood forces the confidence term. The companion spectral stopping rule has the matching expected-time dependence under the same model. The lower bound holds for all $n$ above an absolute constant independently of $\eta$, and is a worst-case requirement witnessed under a star; some other individual graphs admit faster estimation. No minimax constant is claimed. A targeted literature search on Dec 24, 2026 for Aldous's spectral-gap stopping-rule question, Poisson imperfectly observed network spectral gap and sequential lower bounds located the source question and related inference work but no equivalent lower bound for this precise model. Comprehensive priority remains provisional and independent review required.
+\begin{thebibliography}{9}
+\bibitem{Slides} D. Aldous, Some conceptual issues regarding networks, 2015 slides pp. 19--20, \url{https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/7/1272/files/2020/01/2015_Presentation_Aldous.pdf}.
+\bibitem{AL} D. Aldous and X. Li, A framework for imperfectly observed networks, J. Stat. Phys. (2018), \url{https://doi.org/10.1007/s10955-017-1838-3}.
+\bibitem{Stop} B. Stone (AI-assisted research), A universal stopping rule for spectral estimation in imperfectly observed networks, companion candidate, Dec 24, 2026.
+\end{thebibliography}
+\end{document}
