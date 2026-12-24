@@ -274,6 +274,18 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Complete candidate answer to Hoang–Raschel Conjecture (3) under its stated sufficiently-high-moment requirement (explicit q>2(p+2)). All proper open convex cones, limiting killed irreducibility, stated drift/covariance expansions, law convergence without rate or differentiability. Also exact finite-time endpoint crossover. Dyadic harmonic stability and additive apex kernel remove previous support/TV/angle restrictions. This supersedes the earlier support-restricted companions as the strongest result. No external review or definitive priority claim.
 
+## [Exact cycle-comb local multiset dimensions and tree-petal corrections](Graph-Theory/Alfarisi-Farhan-Cycle-Comb-Local-Multiset-Corrections-20261224/README.md)
+
+**Internally audited:** Full corrected cycle-by-cycle comb classification and mixed odd-cycle petal trees, including infinite values for triangle/pentagon backbone with triangle petals. Corrects 2023 Theorem 4 and 2026 survey Theorem 5.17; 2025 tree results and prior cycle formulas explicitly credited. Independent proof and exhaustive finite checks. No external review or definitive priority claim.
+
+## [Lorentzian hypermetric ratios: equal-height proof and spread estimate](Algebra/Tang-Wang-Lorentzian-Hypermetric-Equal-Height-Spread-20261224/README.md)
+
+**Internally audited:** Sharp unit-weight bound 2^s for all s under an equal normalized negative-diagonal anchor condition, and quantitative spread bound for general heights. Underlying Euclidean reduction, Gaussian identity and matching sharp lower example Eq. (4.4) are Tang–Wang prior; proposed heterogeneous conjecture remains open. No external review or definitive priority claim.
+
+## [Every three-dimensional affine flex is Minkowski: sharp dimension four](Geometry/Himmelmann-Schulze-Winter-Q41-Three-Dimensional-Affine-Flex-Classification-20261224/README.md)
+
+**Internally audited:** Full 3D affirmative Minkowski decomposition classification for affinely flexible polytopes, including rank-two indefinite quadratic forms via rectangular facet partitions. Combined with the audited 4D indecomposable witness, proves minimum dimension four for HSW Question 4.1 in their d≥3 scope. Prior zonotope characterization credited; not a general non-affine flex theorem. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.
