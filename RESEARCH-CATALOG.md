@@ -390,6 +390,30 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Complete classification of two-point distance laws on measured metric spaces](Probability/Thale-Tuchel-Aldous-Blanc-Curien-Full-Distance-Law-Classification-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Answers Thäle–Tuchel Section 6(i), completing the mixed two-point Aldous–Blanc–Curien distribution realization problem: feasible iff purely atomic with 0 in support OR positive support accumulates at 0. Bounded support in the accumulation case has compact realization; unbounded proper realization. Gross discrete and earlier atomless cases credited. Not a Hilbert-space or higher-point law characterization.
+
+[Manuscript PDF](Probability/Thale-Tuchel-Aldous-Blanc-Curien-Full-Distance-Law-Classification-20261224/paper.pdf) · [Audit 1](Probability/Thale-Tuchel-Aldous-Blanc-Curien-Full-Distance-Law-Classification-20261224/AUDIT-1.md) · [Audit 2](Probability/Thale-Tuchel-Aldous-Blanc-Curien-Full-Distance-Law-Classification-20261224/AUDIT-2.md)
+
+## [Complete rearrangement classification of deterministic aggregation-tree compactness](Probability/Amini-Devroye-Griffiths-Olver-Complete-Aggregation-Rearrangement-Classification-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Answers ADGO 2017 rearrangement question exactly: some compact order iff null multiset; every deterministic order compact a.s. iff null and decreasing harmonic sum finite; divergent harmonic sum admits both compact and unbounded orders. Uniform height bound when summable; classical decreasing and ratio-bounded criterion, CH ancestry and compactness credited. Does not decide each fixed ordering in mixed regime.
+
+[Manuscript PDF](Probability/Amini-Devroye-Griffiths-Olver-Complete-Aggregation-Rearrangement-Classification-20261224/paper.pdf) · [Audit 1](Probability/Amini-Devroye-Griffiths-Olver-Complete-Aggregation-Rearrangement-Classification-20261224/AUDIT-1.md) · [Audit 2](Probability/Amini-Devroye-Griffiths-Olver-Complete-Aggregation-Rearrangement-Classification-20261224/AUDIT-2.md)
+
+## [Exact integrated Kendall-tail criterion for partial records](Probability/Dombry-Zott-Partial-Records-Integrated-Kendall-Tail-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Answers Dombry–Zott 2018 Remark 1 extension question via signed integrated-tail iff criterion for arbitrary nonempty coordinate subsets; explicit absolutely continuous 3D counterexample to raw unsmoothed alternating-tail analogue. Hashorva 2002 ordinary complete-record criterion and Dombry–Zott inclusion-exclusion prior credited. No max-domain assumption.
+
+[Manuscript PDF](Probability/Dombry-Zott-Partial-Records-Integrated-Kendall-Tail-20261224/paper.pdf) · [Audit 1](Probability/Dombry-Zott-Partial-Records-Integrated-Kendall-Tail-20261224/AUDIT-1.md) · [Audit 2](Probability/Dombry-Zott-Partial-Records-Integrated-Kendall-Tail-20261224/AUDIT-2.md)
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.

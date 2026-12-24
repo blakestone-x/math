@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\setlength{\emergencystretch}{4em}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Complete rearrangement classification for compact deterministic aggregation trees}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Amini--Devroye--Griffiths--Olver determine compactness of decreasing deterministic stick sequences and ask whether their harmonic criterion on the decreasing rearrangement applies to arbitrary orderings. We prove that it is sufficient for every ordering but not necessary. More strongly, vanishing lengths characterize existence of a compact ordering, and harmonic summability of the decreasing rearrangement characterizes compactness in every ordering. The proof uses a maximal large-stick ancestry estimate and a deterministic padding construction.
+\end{abstract}
+\section{Statement}
+Successively attach a segment of each prescribed positive finite length at a point sampled uniformly from the length of the existing tree, starting with the first segment rooted at one endpoint. Attachments are independent uniform chronological length marks. Take the completion as a real tree. Height is the supremal distance from the root. An ordering means a bijective enumeration of all occurrences of a countably infinite multiset, preserving multiplicities.
+
+Call the multiset null if for every $x>0$ there are finitely many occurrences of length $\ge x$. A null infinite positive multiset has a decreasing rearrangement $a_1^*\ge a_2^*\ge\cdots\downarrow0$. Define $H_*=\sum_{i\ge1}a_i^*/i$.
+\begin{theorem}
+For every countably infinite multiset of positive finite lengths:
+\begin{enumerate}
+\item If it is not null, no ordering gives a compact aggregation tree (noncompactness is deterministic).
+\item If it is null and $H_*<\infty$, every deterministic ordering gives a compact aggregation tree almost surely. Its expected height is at most $(3e-1)H_*$, uniformly over the ordering.
+\item If it is null and $H_*=\infty$, some deterministic ordering gives a compact aggregation tree almost surely, while the decreasing ordering gives an unbounded tree almost surely.
+\end{enumerate}
+Thus existence of a compact ordering is equivalent to nullness; compactness almost surely in every deterministic ordering is equivalent to nullness and $H_*<\infty$. The quantifier over orderings means each fixed deterministic enumeration has probability one of compactness, not a simultaneous event across different experiments.
+\end{theorem}
+
+Amini--Devroye--Griffiths--Olver \cite[Theorem 1.11 and subsequent paragraph, p.7 of author PDF]{ADGO} prove that for decreasing lengths height is finite a.s. exactly when $\sum_i a_i/i<\infty$, and ask if the same criterion applied to the decreasing rearrangement remains valid for a general sequence. Our theorem answers that rearrangement question: sufficient, not necessary, and gives the exact all-order and some-order classifications. It does not classify each individual ordering in the mixed regime, so the unrestricted fixed-order Problem 1.10 and Curien--Haas Open Question 2.12 retain a separate scope. Curien--Haas \cite[Proposition 2.11]{CH} prove that boundedness and compactness agree almost surely for bounded deterministic lengths; we use this prior fact.
+
+\section{A uniform ancestry count bound}
+Fix an ordering $(a_i)$ of a null multiset. Let $A_i=\sum_{r\le i}a_r$, $M=a_1^*<\infty$, and $N(x)=\#\{i:a_i\ge x\}$ for $0<x\le M$.
+\begin{lemma}
+For the endpoint of stick $j$, the indicators of traversing earlier sticks $i<j$ on its ancestral path have independent Bernoulli laws with probabilities $a_i/A_i$.
+\end{lemma}
+\begin{proof}
+The attachment of stick $j$ is a uniform chronological length label in $[0,A_{j-1}]$ independent of earlier attachment marks. For a uniform label on the first $i$ sticks, its chance of lying in stick $i$ is $a_i/A_i$. If it lies in that stick, following its ancestry back to the attachment uses the independent uniform attachment mark of stick $i$ on $[0,A_{i-1}]$. If not, conditioning on that event leaves a uniform chronological label on $[0,A_{i-1}]$. In both cases the continuing label is uniform there and independent of earlier attachment marks, also conditionally on the revealed indicator with its deterministic success probability. Descending induction establishes independence. Null-probability attachment-at-endpoint coincidences do not affect path counts. This is the length-label formulation underlying the typical height representation in \cite[Section 2.2]{CH}.
+\end{proof}
+
+Let $K(x)$ be the maximum number of sticks of length at least $x$ on a root path to any finite-tree point. The maximum is attained at an endpoint of a stick of length at least $x$: if a path uses such sticks, its last large stick can instead be extended to its distal endpoint, preserving earlier used sticks. For $a_j\ge x$ let $K_j(x)$ be its count. By the lemma,
+\[
+ E e^{K_j(x)}
+ =e\prod_{\substack{i<j\\a_i\ge x}}[1+(e-1)a_i/A_i]
+ \le e^{1+(e-1)P_x},\qquad
+ P_x=\sum_{i:a_i\ge x}a_i/A_i.
+\]
+The different endpoints need not be independent. Since $e^{K(x)}\le\sum_{j:a_j\ge x}e^{K_j(x)}$, Jensen gives
+\[
+ E K(x)\le1+\log N(x)+(e-1)P_x.
+\tag{1}
+\]
+List the $N=N(x)$ large lengths in order as $b_1,\ldots,b_N$, and put $B_r=\sum_{i\le r}b_i$. At their corresponding indices, $A_i\ge B_r$. Thus
+\[
+ P_x\le\sum_{r=1}^N b_r/B_r\le1+\int_{B_1}^{B_N}\frac{du}{u}
+ \le1+\log(N(x)M/x).
+\tag{2}
+\]
+For $r\ge2$ each quotient is at most the integral on $[B_{r-1},B_r]$.
+
+Every finite-tree root path has length at most the sum of the original lengths of the sticks it traverses. By layer cake, the completed tree height $\mathcal H$ satisfies
+$\mathcal H\le\int_0^M K(x)dx$; completion preserves the supremum over the dense finite-tree union. The integrand is measurable as the supremum of countably many finite endpoint-path step functions. Tonelli and (1)--(2) give
+\[
+ E\mathcal H\le eM+e\int_0^M\log N(x)dx+(e-1)\int_0^M\log(M/x)dx.
+\]
+The last integral equals $M$, and
+$H_*=\int_0^M \sum_{i=1}^{N(x)}1/i\,dx\ge\int_0^M\log N(x)dx$.
+Since $H_*\ge M$, $E\mathcal H\le(3e-1)H_*$. Thus finite $H_*$ gives a.s. boundedness of every deterministic ordering, and \cite[Proposition 2.11]{CH} yields a.s. compactness. This proves part 2.
+
+\section{Finite padding estimate independent of number of sticks}
+\begin{lemma}
+Given a finite initial tree of length $A>0$, append finitely many deterministic sticks of maximum length at most $\tau$, bringing total length to $B>A$. For $r>0$ the Hausdorff distance increment satisfies
+\[
+ P(d_H>r)\le\frac{2B^2}{Ar}\exp[-r/(4\tau)]
+\tag{3}
+\]
+conditionally on the initial tree, uniformly in its shape and the number of sticks.
+\end{lemma}
+\begin{proof}
+For a uniform length point on the enlarged tree, its distance $D$ from the initial tree is at most $\sum_i b_i I_i$ over the added lengths $b_i$, with independent indicators of probabilities $b_i/A_i$ by the same backward-label lemma for a uniform sampled point, including the last stick. Here $A_i$ denotes actual total length at its addition. With $\theta=1/(2\tau)$ and $e^{\theta b_i}-1\le2\theta b_i$,
+\[
+ E e^{\theta D}\le\exp(2\theta\sum_i b_i^2/A_i)
+ \le\exp(2\theta\tau\log(B/A))=B/A.
+\]
+The inequality uses $\sum b_i/A_i\le\int_A^B du/u$. Thus $P(D>r/2)\le(B/A)e^{-r/(4\tau)}$. If maximum distance from the initial tree exceeds $r$, a path portion of length at least $r/2$ lies at distance $>r/2$ from it, so the random fraction of all length at such distance is at least $r/(2B)$. Fubini and Markov give (3). The estimate depends on total length, not the number of tiny padding sticks.
+\end{proof}
+
+\section{A compact ordering of every null multiset}
+If total length is finite, every order is compact deterministically: any added tail lies within the sum of its lengths of the preceding finite tree, tending to zero. Otherwise assume the null multiset has infinite total length.
+
+Start with one arbitrary stick and append all remaining lengths $>1$ in any fixed order (finitely many). At stages $k=0,1,\dots$ let $r_k=2^{-k}$. Consider all unused lengths in the current band $(r_k/2,r_k]$, finitely many, say $N_k$. Skip empty bands. For each nonempty band let $A$ be the existing total length and choose deterministic target
+\[
+ B\ge\max\{A,2^{k+1}N_k^2r_k\}.
+\]
+If $A<B$, choose $\tau>0$ with $\tau<r_k/2$, $\tau\le1$ so small that
+\[
+ \frac{2(B+1)^2}{A r_k}\exp[-r_k/(4\tau)]\le2^{-k-1}.
+\]
+This is possible for fixed $A,B,r_k$. Pad using unused lengths at most $\tau$ until total length first reaches $B$. This uses finitely many sticks, because the unused lengths below any positive threshold have infinite total mass: removing finitely many consumed lengths and the finitely many exceeding the threshold removes only finite mass. For definiteness take them in increasing indices of a fixed reference enumeration. Stop on first crossing $B$, so actual padded length belongs to $[B,B+\tau]$. Padding does not affect the current band. By (3), its Hausdorff increment exceeds $r_k$ with conditional probability at most $2^{-k-1}$. When $A=B$, skip padding.
+
+Append all $N_k$ current band sticks in a deterministic order. Their total length is at most $N_k r_k$. Each attachment has conditional probability at most $N_k r_k/B$ of landing on an earlier stick of this same band. Thus by a union bound the chance of any within-band attachment is at most $N_k^2r_k/B\le2^{-k-1}$. On the complementary event they all attach directly to the padded core, so Hausdorff increment during the band is at most $r_k$.
+
+These are deterministic enumeration choices: the thresholds, targets and selected sticks depend on lengths alone, not attachment positions. Each stage is finite. Every original occurrence is eventually appended: after the initial lengths $>1$, every remaining one lies in a unique band and is used in its band unless already used as padding. The two kinds of failure probabilities are summable. Borel--Cantelli implies all sufficiently late stages have total Hausdorff increment at most $2r_k$ almost surely. Since these are summable, their nested union is totally bounded: approximate by a late finite tree and a finite net therein. Completion gives compactness. This constructs a compact deterministic ordering of any null multiset.
+
+\section{Necessity and scope}
+For a non-null multiset, infinitely many lengths are at least some $x>0$. Their distal endpoints are mutually separated by at least $x$ in any ordering: reaching an earlier point from a later distal endpoint requires traversing that later stick. Thus no order is compact, proving part 1.
+
+If the multiset is null and $H_*=\infty$, decreasing rearrangement is a legitimate enumeration, since only finitely many lengths lie above any positive threshold. Its height is infinite a.s. by \cite[Theorem 1.11]{ADGO}, while the compact ordering above proves the contrasting existence. This proves part 3. It completely classifies universal and existential compactness over enumerations, answering the source rearrangement criterion question. It does not classify which individual mixed-regime orderings are compact.
+
+The published decreasing criterion is fully credited. The all-order proof uses the typical uniform-point ancestry representation in Curien--Haas, and bounds maximum large-stick counts over all endpoints. The compact-order construction uses padding, independently discovered in special explicit counterexamples and then generalized to arbitrary null multisets in this research program. Indexed searches on December 24, 2026 for deterministic aggregation rearrangement compactness and the exact source question did not locate a matching classification; comprehensive priority and external review remain pending.
+
+\begin{thebibliography}{9}
+\bibitem{ADGO} O. Amini, L. Devroye, S. Griffiths, N. Olver, Explosion and linear transit times in infinite trees, Probab. Theory Relat. Fields 167 (2017), 325--347, Theorem 1.11 and subsequent rearrangement question, \url{https://doi.org/10.1007/s00440-015-0683-z}; author PDF \url{https://luc.devroye.org/Amini+Devroye+Griffiths+Olver-ExplosionInfiniteTrees-2015.pdf}.
+\bibitem{CH} N. Curien and B. Haas, Random trees constructed by aggregation, Annales de l'Institut Fourier 67(5) (2017), 1963--2001, \url{https://doi.org/10.5802/aif.3126}.
+\end{thebibliography}
+\end{document}
