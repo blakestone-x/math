@@ -1,0 +1,2 @@
+# Prior-only final version
+Both reviewers audited v1 SHA-256 8f67468b826a967a318d2e70c128afd6ce5ba95ff2d071dca44844e452bc09aa, first reviewer also exact v2 SHA-256 ba4b571e06172b3cb60d439c2989f004d4667dc321f56a628856f7101347c85a. Both found AS 2008 matching lower Remark 3.2 in addition to upper Remark 3.1. Final exact diff only abstract, introductory and closing prior language; proofs unchanged. No novelty claim for order itself, only constant and limit laws. Root inspected exact diff.

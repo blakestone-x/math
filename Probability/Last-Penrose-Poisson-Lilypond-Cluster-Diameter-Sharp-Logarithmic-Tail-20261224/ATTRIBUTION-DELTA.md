@@ -1,0 +1,2 @@
+# Attribution-only final version
+Both cold reviews audited v1 SHA-256 aedb7f3e493af827fd4ed19c0b0a9a703ce0df465627772f6f89606832204ad6. Final v2 SHA-256 5a1c5b17a1539c6bdb24db1dda3f035c747af0ae4e5fb111e08ebb83b08d8ea7 adds explicit credit to Daley–Mallows–Shepp exact d=1 block laws (Theorems 8,11,13) and Heveling–Last finite uniqueness. Byte diff checked, mathematical arguments unchanged. New candidate scope d≥2 only, no leading rate constant.

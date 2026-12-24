@@ -13,6 +13,13 @@ A short, ranked reading guide for outside readers (snapshot 24 December 2026). T
 
 Further companions: [Torri critical exponential-tilt stable bridge phase](Probability/Torri-Critical-Exponential-Tilt-Poisson-Pinned-Stable-Regenerative-Bridges-20261224/README.md), [sharp critical index-one gap asymptotic, completing all polynomial-prefactor exponents](Probability/Torri-Critical-Index-One-Uniform-Reward-Sharp-Macroscopic-Gap-20261224/README.md), [critical random-copy root tree joint-degree fluctuations](Probability/Bjornberg-Mailler-Random-Copy-Critical-Joint-Degree-Half-Normal-Fluctuations-20261224/README.md).
 
+**Further stochastic-geometry flagship candidates (internal audits passed):**
+
+- [Graph-only root finding in all fixed dimensions](Probability/Brandenberger-Marcussen-Mossel-Sudan-Graph-Only-Root-Finding-All-Dimensions-20261224/README.md): graph adjacency suffices for fixed confidence sets, with polynomial confidence-size bounds in the stated asymptotic regime.
+- [Unconditional small-cell law](Probability/Shi-Xia-Poisson-Voronoi-Unconditional-Lower-Tail-Density-Simplex-Law-20261224/README.md) and [Chenavier’s 2013 minimum cell conjecture](Probability/Chenavier-2013-Minimum-Voronoi-Volume-Exact-Weibull-Marked-Simplex-Poisson-Process-20261224/README.md): candidate answers in every fixed dimension; exact Weibull law and marked simplex Poisson process, with planar earlier findings credited.
+- [Aligned-cube Daley lilypond question](Probability/Daley-2003-Aligned-Cube-Lilypond-High-Dimensional-PWIT-Universal-Law-20261224/README.md) and [sharp fixed-dimensional cluster diameter tail](Probability/Last-Penrose-Poisson-Lilypond-Cluster-Diameter-Sharp-Logarithmic-Tail-20261224/README.md), distinguishing the known one-dimensional theory.
+- [High-dimensional Voronoi Gaussian volume fluctuations and exact variance constant](Probability/Irlbeck-Kabluchko-Muller-High-Dimensional-Poisson-Voronoi-Volume-Gaussian-Exact-Variance-Joint-Ranks-20261224/README.md): known variance order credited, exact constant and fluctuation laws prospective.
+
 **Further flagship candidates for independent review:**
 
 - **Cartesian-power Cheeger spectral asymptotics:** sharp leading constant for every bounded Lipschitz domain, all fixed p>1 (product block norm) and fixed r>1; ordinary Euclidean unit cube h ~ 2π√N with a quantitative bound. Finite-dimensional cube optimization remains open. [Proof and audits](Geometry/Cheeger-Cartesian-Powers-Sharp-Dirichlet-Spectral-Asymptotics-All-p-20261224/README.md).

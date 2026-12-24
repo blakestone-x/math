@@ -10,6 +10,54 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Graph-only root finding for online nearest-neighbor trees in every fixed dimension](Probability/Brandenberger-Marcussen-Mossel-Sudan-Graph-Only-Root-Finding-All-Dimensions-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate affirmative answer to BMMS §6 and LM §8 graph-only root-finding question: unlabelled adjacency Jordan centrality produces fixed-size confidence set all d and almost surely eventually tight root rank; polynomial confidence size under stated asymptotic scope. Annular defence repaired after adversarial review, prior BBCS and LM path mechanism credited. No optimal confidence-size or growing-index claim.
+
+[Manuscript PDF](Probability/Brandenberger-Marcussen-Mossel-Sudan-Graph-Only-Root-Finding-All-Dimensions-20261224/paper.pdf) · [Audit 1](Probability/Brandenberger-Marcussen-Mossel-Sudan-Graph-Only-Root-Finding-All-Dimensions-20261224/AUDIT-1.md) · [Audit 2](Probability/Brandenberger-Marcussen-Mossel-Sudan-Graph-Only-Root-Finding-All-Dimensions-20261224/AUDIT-2.md)
+
+## [Unconditional lower-tail density and small-simplex law for Poisson–Voronoi cells](Probability/Shi-Xia-Poisson-Voronoi-Unconditional-Lower-Tail-Density-Simplex-Law-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+All fixed d: exact lower CDF J_d y^(d+1), density (d+1)J_d y^d, rescaled simplex shape law in TV, explicit cofactor angular integral and critical negative moment. Removes dependence on stronger Shi–Xia Remark3.17/Prop3.15 assumptions via John-axis domination and weighted higher-facet estimate. Chenavier planar three-facet probability prior credited. Does not prove their separate stronger condition (39).
+
+[Manuscript PDF](Probability/Shi-Xia-Poisson-Voronoi-Unconditional-Lower-Tail-Density-Simplex-Law-20261224/paper.pdf) · [Audit 1](Probability/Shi-Xia-Poisson-Voronoi-Unconditional-Lower-Tail-Density-Simplex-Law-20261224/AUDIT-1.md) · [Audit 2](Probability/Shi-Xia-Poisson-Voronoi-Unconditional-Lower-Tail-Density-Simplex-Law-20261224/AUDIT-2.md)
+
+## [Chenavier’s 2013 minimum Voronoi volume conjecture: exact Weibull and marked simplex Poisson process](Probability/Chenavier-2013-Minimum-Voronoi-Volume-Exact-Weibull-Marked-Simplex-Poisson-Process-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate resolves both historical assertions, minimum rescaled volume Weibull and simplex minimizer, generalized all fixed dimensions and marked Poisson limit. Exact planar J2=8π²/45, I3=16π²/15. Prior Chenavier planar triangular small-cell asymptotic credited; dependency on dual-audited Shi–Xia typical cell theorem. Separate stronger thesis Questions1/2 not claimed.
+
+[Manuscript PDF](Probability/Chenavier-2013-Minimum-Voronoi-Volume-Exact-Weibull-Marked-Simplex-Poisson-Process-20261224/paper.pdf) · [Audit 1](Probability/Chenavier-2013-Minimum-Voronoi-Volume-Exact-Weibull-Marked-Simplex-Poisson-Process-20261224/AUDIT-1.md) · [Audit 2](Probability/Chenavier-2013-Minimum-Voronoi-Volume-Exact-Weibull-Marked-Simplex-Poisson-Process-20261224/AUDIT-2.md)
+
+## [Daley’s 2003 aligned-cube lilypond question: universal high-dimensional law](Probability/Daley-2003-Aligned-Cube-Lilypond-High-Dimensional-PWIT-Universal-Law-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate affirmative answer to second historical grain-shape question: aligned cubes and affine common parallelepipeds converge to same standardized grain law and all positive moments as balls, with same C2^-d occupancy constant. Explicit cube metric descending-path PWIT coupling, HMP architecture and Last–Ebert existence credited. No fixed-d or perturbed lattice claim.
+
+[Manuscript PDF](Probability/Daley-2003-Aligned-Cube-Lilypond-High-Dimensional-PWIT-Universal-Law-20261224/paper.pdf) · [Audit 1](Probability/Daley-2003-Aligned-Cube-Lilypond-High-Dimensional-PWIT-Universal-Law-20261224/AUDIT-1.md) · [Audit 2](Probability/Daley-2003-Aligned-Cube-Lilypond-High-Dimensional-PWIT-Universal-Law-20261224/AUDIT-2.md)
+
+## [Sharp logarithmic cluster-diameter tail in Poisson lilypond](Probability/Last-Penrose-Poisson-Lilypond-Cluster-Diameter-Sharp-Logarithmic-Tail-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full fixed d≥2 diameter-tail order answering Last–Penrose 2013 open tail question: −log P(D≥r)=Θ(r(log r)^((d−1)/d)), upper void-weighted valley Mecke and robust forced-chain matching lower. d=1 exact earlier Daley–Mallows–Shepp prior credited, not new. Volume upper consequence only; no cardinality or all-volume sharp order.
+
+[Manuscript PDF](Probability/Last-Penrose-Poisson-Lilypond-Cluster-Diameter-Sharp-Logarithmic-Tail-20261224/paper.pdf) · [Audit 1](Probability/Last-Penrose-Poisson-Lilypond-Cluster-Diameter-Sharp-Logarithmic-Tail-20261224/AUDIT-1.md) · [Audit 2](Probability/Last-Penrose-Poisson-Lilypond-Cluster-Diameter-Sharp-Logarithmic-Tail-20261224/AUDIT-2.md)
+
+## [High-dimensional Poisson–Voronoi volume: Gaussian fluctuations and exact variance constant](Probability/Irlbeck-Kabluchko-Muller-High-Dimensional-Poisson-Voronoi-Volume-Gaussian-Exact-Variance-Joint-Ranks-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate exact variance equivalent (3√(6π)/16)d^-1/2(4/(3√3))^d, Gaussian limit and joint rank-one Gaussian fixed kth-nearest and radial partial volumes. Alishahi–Sharifitabar 2008 matching variance order already known (Remarks3.1/3.2); exact constant and fluctuation laws prospective contribution, Yao LLNs credited. IKM §4 broader related questions, not all solved.
+
+[Manuscript PDF](Probability/Irlbeck-Kabluchko-Muller-High-Dimensional-Poisson-Voronoi-Volume-Gaussian-Exact-Variance-Joint-Ranks-20261224/paper.pdf) · [Audit 1](Probability/Irlbeck-Kabluchko-Muller-High-Dimensional-Poisson-Voronoi-Volume-Gaussian-Exact-Variance-Joint-Ranks-20261224/AUDIT-1.md) · [Audit 2](Probability/Irlbeck-Kabluchko-Muller-High-Dimensional-Poisson-Voronoi-Volume-Gaussian-Exact-Variance-Joint-Ranks-20261224/AUDIT-2.md)
+
 ## [Branching versus independent Shannon entropy: all free-generator regimes](Probability/Fellin-Klotzer-Sava-Huss-Free-Group-Shannon-All-Regimes-Second-Order-1510/README.md)
 
 In the stated bounded-offspring positive-generator model, exact critical sqrt(n) correction has twice the independent magnitude, and strict-supercritical O(1) random correction converges; strict small formula included. Not a theorem for arbitrary groups. Internally audited; priority provisional.
