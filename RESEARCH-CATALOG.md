@@ -450,7 +450,7 @@ New randomized integer replication model with E log K=3: log fluctuation scale h
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
 
-Candidate complete mathematical answer to MathOverflow 197894 and all four conjuncts of the stronger current Left to Solve mathematical target. Unconditional +1/2 and (m₂/60)n^-1/6 corrections, n^5/6 increment correction μ/6. Bornemann's conditional deterministic expansion and unconditional Poissonized coefficient, MMS concavity and BDJ moment limits explicitly credited; no priority for known constants, no Lean formalization or registry submission.
+Candidate answer to the open-ended MathOverflow 197894 inquiry and all four conjuncts of the stronger current Left to Solve mathematical target, whose mapping to the source is under statement review #273180. Unconditional +1/2 and (m₂/60)n^-1/6 corrections, n^5/6 increment correction μ/6. Bornemann's conditional deterministic expansion and unconditional Poissonized coefficient, MMS concavity and BDJ moment limits explicitly credited; established signed-secant implication PR188737 (UlteriorAI, crediting strickvl); new substance is the unconditional H2 mean expansion, no priority for known constants, no Lean formalization or registry submission.
 
 [Manuscript PDF](Probability/Longest-Increasing-Subsequence-Unconditional-MO197894-Mean-Second-Correction-20261224/paper.pdf) · [Audit 1](Probability/Longest-Increasing-Subsequence-Unconditional-MO197894-Mean-Second-Correction-20261224/AUDIT-1.md) · [Audit 2](Probability/Longest-Increasing-Subsequence-Unconditional-MO197894-Mean-Second-Correction-20261224/AUDIT-2.md)
 
