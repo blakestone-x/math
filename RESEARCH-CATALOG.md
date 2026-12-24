@@ -366,6 +366,22 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Improves upper bound to 1.9137392745 using occupation drift to extract strict slack from the nonlinear supersolution, yielding explicit rational improvement η. Transfers via audited two-model equality. Exact constant remains unknown. No external review or definitive priority claim.
 
+## [Online MST universality for all near-zero power laws](Probability/Aldous-Angel-Berestycki-Power-Law-Online-MST-Universality-20261224/README.md)
+
+**Internally audited:** Extends common-limit existence/equality to arbitrary iid edge distributions with F(w)~βw^p, p>0 and finite mean, with normalization n^(1/p−1), constant β^(−1/p) C_(1/p), finite variational approximation, exponential lower tails and optimal L1 concentration. Infinite-mean one-offer costs impossible finitely in expectation. Prior 2014 exponential formulation and near-zero quantile coupling credited. No exact numeric C_p claim. No external review or definitive priority claim.
+
+## [Exact compactness threshold for monotone-intensity Poisson aggregation trees](Probability/Donderwinkel-Van-Haastert-Poisson-Aggregation-Exact-Compactness-20261224/README.md)
+
+**Internally audited:** Almost-sure compactness iff ∫ dt/(t f(t)) finite, for locally integrable eventually positive eventually nondecreasing Poisson intensity. Divergence gives unbounded height. Prior Donderwinkel–van Haastert log-power/slowly varying special cases, 2025 Haastert thesis, Curien–Haas and Amini–Devroye–Griffiths–Olver deterministic decreasing-stick criterion credited; not general quenched arbitrary deterministic stick lengths. No external review or definitive priority claim.
+
+## [Universal Matkowski fixed-point property for separable C* and von Neumann algebras](Analysis/Cevik-Matkowski-Separable-Cstar-Von-Neumann-Classification-20261224/README.md)
+
+**Internally audited:** Complete finite-dimensional iff characterization for separable unital C*-algebras and all unital von Neumann algebras, in their selfadjoint ordered space. Monotone harmonic control avoids invalid noncommuting decreasing iterates; pure-state peak and prior structural ingredients credited. Arbitrary nonseparable C* and unrestricted pre-Riesz remain open. No external review or definitive priority claim.
+
+## [Disproof of the variance half of the 1999 central-pile conjecture](Probability/Aldous-Diaconis-Conjecture11-Central-Pile-Variance-Disproof-20261224/README.md)
+
+**Internally audited:** For i~θ√n, 0<θ<2, Var S_n(i)≥c_θ√n via exact four-card endpoint-preserving switches and conditional fair bits. Thus the separate o(√n) variance assertion in Aldous–Diaconis Conjecture 11 is false, while the separately audited mean assertion is true. Together decide both original assertions. No exact variance constant or CLT claim. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.

@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\setlength{\emergencystretch}{4em}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Power-law universality of the online random spanning-tree constant, with the sharp finite-mean boundary}
+\author{Blake Stone (AI-assisted research; candidate for independent checking)}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $q>0$, the optimal expected online spanning-tree cost with iid edge weights $U^q$ ($U$ uniform on $[0,1]$), multiplied by $n^{q-1}$, converges to a finite strictly positive constant $C_q$. The same constant arises from Poisson time-quantile offers with cost equal to the $q$th power of the quantile mark. More generally, for every iid nonnegative edge-weight distribution with finite mean and $F(x)\sim \beta x^p$ as $x\downarrow0$, the original one-offer optimal expected cost multiplied by $n^{1/p-1}$ converges to $\beta^{-1/p}C_{1/p}$. This includes exponential edge lengths in Aldous's 2014 formulation of the online $\zeta(3)$ problem. Uniform exponential lower tails and $L^1$ concentration for expected-asymptotically-optimal policies also hold at the indicated scale. If the weight mean is infinite, every almost-sure spanning-tree policy has infinite expected cost for every finite $n\ge2$. The mathematical mechanisms extend the companion results for $q=1$ by a new power-sensitive completion estimate, an appropriately strengthened safety correction, and a quantile comparison valid even for unbounded and discontinuous weight laws.
+\end{abstract}
+
+\section{Statement and sources}
+The graph is complete on $n$ labelled vertices. In the one-offer model $O$, edges arrive once in a uniformly random permutation, weights independent of this permutation and iid across edges. All decisions are irrevocable and nonanticipating, with independent randomization allowed. The policy must produce a spanning tree almost surely. In the power-Poisson model $P_q$, each unordered edge has an independent Poisson process of intensity $ds\,dz$ on $[0,1]\times[0,\infty)$ and paid cost $z^q$. Write $C_{n,q}^{P}$ for the infimum expected normalized cost $n^{q-1}$ times total paid cost in $P_q$, and $C_{n,q}^{O}$ for the corresponding one-offer optimum with weight $U^q$. The models with $q=1$ are exactly the two models of \cite{AAB}. The companion papers \cite{Both,Concentration} establish their common limiting optimum and uniform realized-cost lower tail, respectively. We reuse their finite partition truncation, fluid comparison, and safety framework, citing the precise arguments and indicating the required modifications rather than treating nonlinear costs as a trivial rescaling.
+
+\begin{theorem}
+For every real $q>0$ there is a finite strictly positive constant $C_q$ with
+\[
+ \lim_n C_{n,q}^O=\lim_n C_{n,q}^P=C_q.
+ \tag{1}
+\]
+Let $F$ be any cumulative distribution function of a nonnegative real random variable $W$ with
+\[
+ F(x)\sim\beta x^p\quad(x\downarrow0),\qquad
+ p>0,\quad \beta>0,\quad EW<\infty.
+ \tag{2}
+\]
+Write $q=1/p$. In the original model with iid weights of law $F$ the optimal expected total cost, multiplied by $n^{q-1}$, tends to $\beta^{-q}C_q$. For either pure power model, or the one-offer model (2), every fixed lower-tail deviation $\epsilon>0$ below its respective normalized limit has probability at most $A_\epsilon e^{-\gamma_\epsilon n}$ uniformly over all almost-sure spanning-tree policies for sufficiently large $n$. Every sequence whose expected normalized cost tends to that limit has normalized cost converging to it in $L^1$ and in probability.
+
+If instead $EW=\infty$, every almost-sure spanning-tree policy in the one-offer model has infinite expected cost for every finite $n\ge2$, whether or not condition (2) near zero holds.
+\end{theorem}
+
+For the corresponding Poisson process with original cost mark $w$ and intensity $ds\,d(\beta w^p)$, the quantile coordinate $z=\beta w^p$ shows that its normalized limit is also $\beta^{-q}C_q$ (all paid costs differ from $P_q$ by that constant factor). No exact numerical value or infinite-dimensional PDE uniqueness assertion is made.
+
+Aldous's April 3, 2014 talk \cite[Section 3, slides 15--19]{Talk} states the online $\zeta(3)$ problem with iid exponential edge lengths of mean $n$, normalized by $1/n$, rather than the uniform weights of the 2008 draft. Taking exponential mean $1$ in (2) with $p=\beta=1$, then multiplying each length by $n$, proves existence of the limiting optimum for that exact exponential formulation. The all-$p$ theorem is a further generalization, not a question explicitly posed in that source.
+
+\section{A uniform power-Poisson hard completion bound}
+We give a replacement for the original linear-cost partition bound, since time scaling of a $q$th-power cost is different. Start with any forest on the $n$ vertices, having $b_0+1$ components, with horizon $T>0$. At elapsed time $s<T$ write $t=T-s$, $b(s)=m(s)-1$. Accept each currently crossing offer with quantile mark $z\le A/(nt)$, where $A>2q$ is fixed. Stop when connected. At each partition the number of crossing pairs is at least $nb/2$ (maximize the sum of squared component sizes at $(n-b,1,\ldots,1)$). Thus on every fixed subinterval $s\le T-\eta$, the merge intensity is at least $c b(s)/(T-s)$ with $c=A/2>q$. There are at most $n-1$ accepted jumps, and on every such compact subinterval the total intensity is bounded. The usual compensated count equation and differential inequality give
+\[
+ E b(s)\le b_0 (1-s/T)^c.
+ \tag{3}
+\]
+The nonincreasing integer process has a limit as $s\uparrow T$, which is zero almost surely by (3) and bounded convergence. Hence the policy completes within the horizon almost surely.
+
+Each paid normalized cost is at most $A^q/[n(T-s)^q]$ times the corresponding unit drop of $b$. Integration by parts against the decreasing function $Eb(s)$ on $[0,T-\eta]$ yields
+\[
+\begin{aligned}
+ E[\text{normalized cost through }T-\eta]
+ &\le \frac{A^q}{n}\left[T^{-q}b_0-\eta^{-q}Eb(T-\eta)
+          +q\int_0^{T-\eta}(T-s)^{-q-1}Eb(s)\,ds\right]\\
+ &\le \frac{A^q b_0}{nT^q}\left(1+\frac{q}{c-q}\right).
+\end{aligned}
+\]
+The last term dropped is nonpositive and (3) bounds the integral. Nonnegative monotone convergence as $\eta\downarrow0$ proves the completion bound
+\[
+ E[\text{normalized additional cost}]
+       \le \Gamma_q b_0/(nT^q),\qquad
+ \Gamma_q=A^q(1+q/(c-q)).
+ \tag{4}
+\]
+In particular the unit-horizon Poisson optimum is at most $\Gamma_q$ uniformly in $n$.
+
+\section{Power-cost soft problems and fluid limits}
+We now use quantile coordinates $z$, uniform on $[0,1]$ in model $O$ (with paid cost $z^q$), and Poisson with Lebesgue mark intensity in model $P_q$. For horizon $T\le1$ and penalty $a>0$, let $J_{n,q}^X(T,a)$ be the infimum expected normalized paid cost plus $a(m_T-1)/n$, with no hard completion requirement and accepting only crossing edges. Idle cost gives $J_{n,q}^X\le a$. Impose accepted-quantile cap $B/n$ and virtual giant cap $K$ as in \cite[Section 2]{Both}: amalgamate all components of size greater than $K$ into one virtual giant, free of charge. Denote the successive values by $J_{n,q}^{X,B}$ and $J_{n,q,K}^{X,B}$.
+
+The same pathwise comparison gives
+\[
+ 0\le J_{n,q}^{X,B}-J_{n,q}^{X}\le a^2/B^q,\qquad
+ 0\le J_{n,q}^{X,B}-J_{n,q,K}^{X,B}\le a/(K+1).
+ \tag{5}
+\]
+For the first, omit each accepted mark larger than $B/n$ in a simulation of the uncapped forest: physical acceptances remain legal and each omission adds exactly one terminal component. The normalized cost of each omitted mark exceeds $B^q/n$, bounding the added penalty by $a/B^q$ times the virtual cost. Take the infimum and use the idle upper bound. For the second, a coarser giant-relaxed forest simulates the full forest by skipping any edge already internal; conversely copying the reduced acceptances to a physical forest preserves exact small components and leaves actual components inside the giant of size greater than $K$. There are at most $n/(K+1)$ such actual components, and costs are identical in that direction. This is independent of the paid cost function.
+
+Fix $T<1$, $B,K,a$ and sufficiently large $n$ that $B/n\le1$. Let $Y_i=N_i/n$ be the small-component counts, $g=1-\sum_i iY_i$ the giant mass fraction, $D_K=\{y_i\ge0,\sum_i i y_i\le1\}$ the simplex. Merge types $r$ are small $ij$ ($i\le j$), and giant-small $gi$, with increments $\ell_r/n$ given by removing the two smalls and adding their merged component if still small, or removing a small absorbed into the giant. The limiting rate coefficients on $D_K$ are
+\[
+ \lambda_{ij}=ij y_i y_j\ (i<j),\quad
+ \lambda_{ii}=i^2 y_i^2/2,\quad
+ \lambda_{gi}=i g y_i.
+\]
+The exact per-$n^2$ eligible-pair count is $\lambda_r^{(n)}$, with diagonal correction $-i^2y_i/(2n)$ and no other change. Let $\widehat\lambda_r$ be the original unseen-pair count divided by $(1-s)n^2$ at elapsed time $s$, or the full eligible count divided by $n^2$ in the Poisson model. These depend only on the partition and arrival mechanism, not cost exponent.
+
+According to the companion's independently stated discrepancy argument \cite[Section 3]{Both}, each fixed-time centered unseen adjacency has expected operator norm $O(\sqrt{n\log(n+1)})$ by matrix Bernstein. For every partition, the discrepancy of each type count is at most $n$ times that norm: use bilinear forms between the two vertex-class indicators, or subtract individual component quadratic forms in the equal-size case. Dividing by $(1-s)n^2$ and integrating to $T<1$ gives
+\[
+ E\int_0^T|\widehat\lambda_r-\lambda_r(Y(s-))|\,ds=o(1)
+ \tag{6}
+\]
+uniformly over arbitrary adapted policies. The coefficients are also bounded by a fixed constant depending on $T$. The scalar acceptance intensities and state martingale in \cite{Both} likewise remain unchanged. For precision, given arbitrary predictable acceptance probabilities conditional on edge and mark, average these functions over eligible edges of a type on $[0,B/n]$, and write $u_r/n$ for the averaged integral ($u_r=0$ when no eligible pairs). Then $0\le u_r\le B$, actual type acceptance intensity is $n\widehat\lambda_r u_r$ and
+\[
+ Y(s)=y^0+\int_0^s\sum_r\ell_r\widehat\lambda_r(v)u_r(v)\,dv
+               +\mathcal M_n(s),\qquad y^0=(1,0,\ldots,0).
+\]
+The state compensated martingale has $E\sup_{s\le T}\|\mathcal M_n(s)\|=O(n^{-1/2})$ since accepted intensity is $O(n)$ and jump bound $O(1/n)$.
+
+Here the change in the objective is essential. The normalized paid cost at mark $z$ is $n^{q-1}z^q$. Among averaged probabilities with integral $u_r/n$, the integral against $z^q$ is minimized by the indicator of $[0,u_r/n]$, because $z^q$ is increasing for every $q>0$: multiply the difference of functions by $z^q-(u_r/n)^q$ and integrate. Thus the normalized running-cost compensator rate is at least
+\[
+ \sum_r \widehat\lambda_r\,\frac{u_r^{q+1}}{q+1}.
+ \tag{7}
+\]
+Indeed per-edge integration contributes $n^{q-1}(u_r/n)^{q+1}/(q+1)$ and the total rate factor is $n^2\widehat\lambda_r$. Equality is attained by deterministic time-dependent type thresholds $u_r(s)/n$.
+
+Define the finite-dimensional control infimum
+\[
+ j_{q,K,B}(T,a)=
+ \inf_u\left[\int_0^T\sum_r
+       \lambda_r(x(s))\frac{u_r(s)^{q+1}}{q+1}\,ds
+             +a\sum_i x_i(T)\right],
+ \quad
+ \dot x=\sum_r\ell_r\lambda_r(x)u_r,\quad x(0)=y^0
+ \tag{8}
+\]
+over bounded measurable controls $[0,B]$. The ODE stays in $D_K$, since coordinate losses vanish at zero and total weighted small mass is nonincreasing, and is uniquely soluble by the fixed-polynomial Lipschitz argument of \cite{Both}. For arbitrary adapted stochastic controls, solve this deterministic ODE pathwise on the realized control path only as a comparison. Gronwall and (6) give $E\sup_{s\le T}\|Y(s)-x(s)\|=o(1)$ uniformly. The running cost lower compensator (7) changes by $o(1)$ in expectation when replacing the actual coefficients by $\lambda_r(x)$, using bounded controls and state Lipschitzness; the virtual penalty differs from $a\sum_iY_i$ by at most $a/n$. Thus the expected objective is at least (8) minus $o(1)$, because every realized control has deterministic objective at least its infimum. Conversely implementing any fixed deterministic control gives equality in (7) and converges to its deterministic objective. Taking near-minimizers proves
+\[
+ \lim_n J_{n,q,K}^{X,B}(T,a)=j_{q,K,B}(T,a)
+\]
+for both models. Together with (5), common fixed-$T,a$ penalized limits $j_q(T,a)$ exist, with
+\[
+ |j_q(T,a)-j_{q,K,B}(T,a)|\le a^2/B^q+a/(K+1).
+ \tag{9}
+\]
+All parameter choices here are fixed before letting $n$ tend to infinity.
+
+Horizon one requires no original-clock estimates near the endpoint. Idle after $T$ gives $J(1,a)\le J(T,a)$; truncate at $B/n$ in a horizon-one policy and stop at $T$. The terminal penalty can increase by at most $a/n$ times all small-mark offers after $T$, which have expected count at most $(1-T)\binom n2B/n$ in either model. Hence
+\[
+ 0\le J_{n,q}^X(T,a)-J_{n,q}^X(1,a)
+       \le a^2/B^q+aB(1-T)/2.
+ \tag{10}
+\]
+First take $B$ large, then $T\uparrow1$, proving common horizon-one limits and $j_q(T,a)\ge j_q(1,a)$.
+
+\section{Poisson limit and lower comparison}
+Set $T=1-\delta$, $a=\Gamma_q/\delta^q$. The completion bound (4) and the quantile time scaling of Poisson intensity give
+\[
+ T^q J_{n,q}^P(T,a)\le C_{n,q}^P\le J_{n,q}^P(T,a)
+                \le\Gamma_q/T^q .
+\]
+Indeed the middle inequality follows by completing the penalized forest over time $\delta$, and the first by fitting a hard-complete policy into time $T$. Under time compression $s\mapsto Ts$ and mark scaling $z\mapsto z/T$ the intensity is unchanged while the paid cost is multiplied by $T^{-q}$. The oscillation of the Poisson optimum in $n$ is therefore at most $\Gamma_q(T^{-q}-1)$ for every $\delta$, so it tends to a finite limit $C_q$ as $\delta\downarrow0$. The same scaling gives exactly
+\[
+ J_{n,q}^P(T,a)=T^{-q}J_{n,q}^P(1,aT^q).
+\]
+With the displayed hard-completion comparison, $j_q(1,\Gamma_q(T/\delta)^q)\ge T^q C_q$. Since a complete policy has zero penalty and the limiting penalized values are nondecreasing in $a$, passing $\delta\downarrow0$ gives
+\[
+ \sup_{a>0}j_q(1,a)=C_q.
+ \tag{11}
+\]
+Every original-model complete policy has objective at least its horizon-one penalized infimum. Common horizon-one limits and (11) imply $\liminf_n C_{n,q}^O\ge C_q$.
+
+The limit is strictly positive. In either model the expected number of all offers with mark at most $1/(2n)$ is at most $n/4$, and the count is Poisson or binomial. A Chernoff bound shows that with probability tending to one it is less than $n/2$. Any completed tree must then contain at least $n/2-1$ edges with mark at least $1/(2n)$, of normalized total cost at least $(1/2-1/n)2^{-q}$. Thus $C_q\ge 2^{-q-1}>0$.
+
+\section{Power-sensitive one-offer backup and upper comparison}
+For a deterministic control prefix through $T=1-\delta$ with fixed cap $B/n$, run its reduced forest virtually but copy all paid acceptances into the original physical forest, without free identifications. The physical partition refines the virtual one, every virtual small is an exact actual component, and each actual component within the giant has size greater than $K$. The expected normalized prefix paid cost plus $a(m_0-1)/n$ is therefore at most $j_{q,K,B}(T,a)+a/(K+1)+o(1)$ for a near-minimizing control (with arbitrarily small choice error).
+
+The prefix inspects labels only at quantile marks $\le B/n$. We reuse and adapt the concealed-label and safety construction of \cite[Section 6]{Both}, originally motivated by \cite[Lemmas 16--18, Section 4]{AAB}. For completeness the following power-specific bound is proved in detail. Let $M=\binom n2$, $R_0$ the number of remaining offers at the prefix end, and $b_0=m_0-1$. Conditional on the reduced history of inspected labels, clocks, weights and independent randomness, the next uninspected label is uniform among labels not inspected, including labels of previously ignored positions. This follows because the permutation is uniform and independent of ordered marks, and inspection at any position is decided before observing its label. The next mark is independently uniform. The safety wrapper keeps the full label history separately and does not contaminate this virtual procedure.
+
+Abort virtually if $R_0<\delta M/2$ (probability exponentially small in $n^2$). Put $R_*=\lceil Mn^{-1/3}\rceil$, choose a fixed $K_0>0$ so that $c=K_0/5>\max(q,3(q+1))$, and at a step with $R>R_*$ remaining offers inspect only marks at most
+\[
+ \theta_R=K_0M/(nR).
+\]
+Accept every inspected crossing edge, stop on connectivity, and abort if still disconnected at cutoff $R_*$. Abort also if the graph of inspected labels ever has maximum degree exceeding $n/10$ (check initially and after each inspection). Every inspected mark throughout both prefix and backup is at most $p_n=\max(B/n,K_0n^{-2/3})=O(n^{-2/3})$. The entire random graph of such low-weight labels has maximum degree greater than $n/10$ with superpolynomially small probability by the binomial Chernoff and union bounds.
+
+At an active nonaborted state with $b>0$ merges remaining there are at least $nb/5$ uninspected crossing labels. If the largest component has size at least $n/2$, every outside vertex has at least $n/2-n/10$ uninspected edges into it, and there are at least $b$ outside vertices. Otherwise total crossing pairs are at least $n^2/4$, and at most $n^2/20$ pairs have been inspected. This proves the stated lower bound. The concealed-label law then gives probability at least $cb/R$ of merging at the current step. Define $\widetilde b_R=b_R$ while active, zero after success or inspection abort, retaining its value at $R_*$ prior to final cutoff abort. The conditional one-step inequality $E[\widetilde b_{R-1}\mid\mathcal H_R]\le(1-c/R)\widetilde b_R$ follows, and induction conditional on any start history with $R_0=r_0\ge\delta M/2$ gives
+\[
+ E[\widetilde b_R\mid\mathcal H_{r_0}]\le
+                  2^c b_0(R/r_0)^c .
+ \tag{12}
+\]
+Here use the product bound $\prod_{j=R+1}^{r_0}(1-c/j)
+ \le((R+1)/(r_0+1))^c\le2^c(R/r_0)^c$, with positive factors for large $n$. The cutoff failure probability is $O_\delta(n^{1-c/3})=o(n^{-q})$ since $b_0\le n$ and $c>3(q+1)$. Other abort probabilities are superpolynomially small, so total virtual failure probability is $o(n^{-q})$.
+
+Each normalized paid cost is at most $n^{q-1}\theta_R^q = K_0^q M^q/(nR^q)$ times the step's drop of $\widetilde b$. A drop at abort can only increase this upper bound. By summation by parts and (12), conditional expected normalized additional cost is at most
+\[
+ \frac{K_0^qM^q}{n}
+ \left[\frac{b_0}{r_0^q}
+       +2^c b_0 r_0^{-c}\sum_{R=R_*+1}^{r_0-1}
+                         R^c(R^{-q}-(R+1)^{-q})\right]
+ \le D_q\,\frac{b_0}{n\delta^q},
+ \tag{13}
+\]
+where $D_q$ is finite and depends only on $q$ and the chosen $K_0$. The omitted final term is nonpositive. For the estimate use $R^{-q}-(R+1)^{-q}\le qR^{-q-1}$ and $\sum_{R\le r_0}R^{c-q-1}=O_{c,q}(r_0^{c-q})$ as $c>q$. The bound holds conditional on the start reduced history whenever not aborted; otherwise backup pays nothing. Averaging gives the same penalty-form upper bound in expectation.
+
+For almost-sure completion use a safety wrapper: if a virtual crossing-edge rejection would disconnect the graph consisting of already accepted edges plus all still unoffered edges, override it and thereafter greedily accept all crossing edges, treating future decisions after any virtual abort as rejections for the safety test. Initially the union graph is connected and it remains connected, so the actual accepted forest necessarily completes. The first override can occur only on a path where the unwrapped virtual procedure fails, because on any completed virtual path the already accepted plus future-unoffered graph never becomes disconnected. This includes the prefix. The actual pure-power total normalized cost is at most $n^q$ on every path. Therefore the expected increase from the wrapper is at most $n^q o(n^{-q})=o(1)$. The virtual reduced-information law was not conditioned on whether the trigger occurs.
+
+Set $a=D_q/\delta^q$. Using (13) with the controlled prefix, then the wrapper,
+\[
+ \limsup_n C_{n,q}^O\le j_{q,K,B}(T,a)+a/(K+1).
+\]
+For fixed $\delta$ send $K,B$ to infinity using (9); the result is at most $j_q(T,a)\le C_q/T^q$, by fitting a complete Poisson policy into $T$ with zero penalty. Sending $\delta\downarrow0$ gives $\limsup_n C_{n,q}^O\le C_q$, proving (1).
+
+This proof also gives a useful constructive characterization. For $\delta\in(0,1)$, $T=1-\delta$ and $a=\Gamma_q/\delta^q$,
+\[
+ |C_q-j_{q,K,B}(T,a)|
+ \le \Gamma_q(T^{-q}-1)+a^2/B^q+a/(K+1).
+ \tag{14}
+\]
+The control infimum can be approximated by bounded piecewise constant controls and finite control meshes: the vector field is linear in controls and coefficients Lipschitz in state, so averaging over time steps changes the path by $O(h)$ (freeze each step's coefficients), and convexity of $u^{q+1}$ makes frozen running cost nonincreasing under averaging. Unfreezing costs $O(h)$, and refining a finite control-value mesh approximates the resulting finite optimization. This is a finite-dimensional variational characterization, not a numerical computation of $C_q$.
+
+\section{Uniform exponential lower tails in the power models}
+For fixed $K,B,T,a$, the companion's high-probability fluid comparison \cite[Section 3]{Concentration} extends verbatim except for the paid-cost integrand. We record the exact changes and gate. At deterministic grid times the matrix Bernstein bound with threshold $\rho n$ is exponentially small in $n$; simultaneously for every partition the discrepancy of each unseen type count is bounded by $\rho n^2$. For a fixed partition the unseen count is decreasing in time while its expectation changes by at most $h n^2$ per grid interval, giving uniform discrepancy $(\rho+h)n^2$ across time and all partitions. Divide by $(1-T)n^2$ to bound actual rate coefficients. This proof is independent of $q$ and valid for adaptive partitions.
+
+State martingale jumps are $O(1/n)$, normalized paid-cost martingale jumps now at most $B^q/n$, and accepted rates uniformly $O(n)$. The exponential compensated-count supermartingale formula used in \cite{Concentration} gives exponentially small probability for any fixed supremum deviation of these martingales: with bound $b/n$ on absolute jump and $\Lambda n$ on total rate, choose exponential parameter $\alpha n$ and subtract compensator bounded by $\Lambda nT(e^{\alpha b}-1-\alpha b)$; for small fixed $\alpha$ a positive deviation $r$ has probability at most $e^{-\alpha r n/2}$ after stopping at the crossing, and repeat for the negative side. The fixed $b=\max(2,B^q)$ suffices. The running-cost lower compensator is now (7), and $u^{q+1}/(q+1)$ is bounded for $u\in[0,B]$; the comparison is Lipschitz in state as before. With pathwise Gronwall and the virtual terminal correction at most $a/n$, the proof gives for any fixed $\eta>0$ the capped reduced objective $Q$ bound
+\[
+ \Pr(Q<j_{q,K,B}(T,a)-\eta)\le A e^{-\gamma n}
+ \tag{15}
+\]
+uniformly over all adapted capped reduced policies. This provides the requisite probability strengthening of the expected fluid result, with no claim about conditional independence of an adaptive partition.
+
+For any complete pure-power policy with normalized total cost $Z$, simulate its prefix through $T$ omitting accepted marks above $B/n$ and then canonicalize the large components. Let $D$ count its omitted expensive accepted marks over the whole experiment and $L$ its accepted small marks after $T$. The physical cheap prefix has exactly $1+D+L$ components; the reduced objective is no larger than its own paid normalized cost plus this terminal penalty. If $B^q\ge a$, the expensive omitted normalized cost is at least $aD/n$. Consequently pathwise
+\[
+ Q\le Z+aL/n.
+ \tag{16}
+\]
+Only prefix decisions are simulated; $D,L$ are just accounting variables in the inequality. The late offered low-mark count dominates $L$, with binomial or Poisson mean at most $(1-T)Bn/2$.
+
+Fix $\epsilon>0$, choose $a$ so $j_q(1,a)>C_q-\epsilon/8$ using (11), then $B^q\ge a$ and $K$ large so $a^2/B^q+a/(K+1)<\epsilon/8$, and $T<1$ so close to one that $(1-T)B/2<\epsilon/(16a)$. By (9) and (10), $j_{q,K,B}(T,a)>C_q-\epsilon/4$. The exponential Markov inequality at parameter $\log2$ on the late offer count bounds $P(aL/n>\epsilon/4)$ by $\exp[-(4\log2-1)\epsilon n/(16a)]$. If $Z\le C_q-\epsilon$ and this event does not occur, (16) implies $Q<j_{q,K,B}(T,a)-\epsilon/2$. Now (15) proves the desired universal exponential lower tail for the pure power models.
+
+\section{Universality of the distribution, including discontinuities and unbounded support}
+Let $F$ satisfy (2), put $d=\beta^{-q}$, and let $Q_F(u)=\inf\{w:F(w)\ge u\}$ for $0<u<1$ be its generalized quantile. From (2), for every $d_-<d<d_+$ with $d_->0$, all sufficiently small $u>0$ satisfy
+\[
+ d_-u^q\le Q_F(u)\le d_+u^q.
+ \tag{17}
+\]
+For example, bounds $(1-\xi)\beta w^p\le F(w)\le(1+\xi)\beta w^p$ at small positive $w$ bracket the quantile between constant multiples of $u^{1/p}$; send $\xi$ small. The generalized inverse formula is valid for atoms as well: an observed weight $W$ can be replaced by the randomized quantile
+\[
+ U=F(W-)+V(F(W)-F(W-))
+\]
+using an independent uniform $V$, so $U$ is uniform and $W=Q_F(U)$ almost surely. This identity follows by splitting each atom into its probability interval and using the usual inverse-CDF law on its complement; equivalently sample $U$ uniform first and condition on its quantile, which gives the displayed uniform randomization on each atom and the unique cumulative value on the non-atomic part. Use independent variables for each edge. Thus a $W$-policy can be simulated from uniform arrival marks, and conversely a policy using $U$ can be implemented as each $W$ is offered, with no extra information about future arrivals.
+
+For any complete $F$-policy with normalized cost $Z_F=n^{q-1}\sum W_e$, fix $B,K,T,a$ as in the preceding lower-tail proof for the pure power model. For all sufficiently large $n$, (17) holds for $u\le B/n$; by monotonicity it also gives $Q_F(u)\ge Q_F(B/n)\ge d_-(B/n)^q$ for $u>B/n$. Simulate the $F$-policy on quantile marks, form its capped cheap prefix and reduced giant process, now charging the artificial normalized pure-power costs $n^{q-1}u^q$. Within cap the actual paid costs divided by $d_-$ dominate the artificial ones, and all expensive accepted actual costs divided by $d_-$ are at least $B^q/n\ge a/n$. Hence (16) is replaced by the exact pathwise inequality
+\[
+ Q\le Z_F/d_-+aL/n.
+\]
+The stochastic control lemma (15) applies to the artificial adapted capped policy and late counts depend only on iid uniform quantile marks. For each fixed $\epsilon>0$, choose $d_-<d$ close enough that $(d C_q-\epsilon)/d_-<C_q$ whenever the left side is nonnegative (if negative the lower-tail event is empty). The preceding lower-tail argument with this fixed positive deviation therefore proves
+\[
+ \sup_{\pi}\Pr(Z_F^{\pi}\le d C_q-\epsilon)\le
+                 A_\epsilon e^{-\gamma_\epsilon n}.
+ \tag{18}
+\]
+In particular liminf of optimal expected normalized costs is at least $dC_q$ by nonnegativity (bound the expectation below by $(dC_q-\epsilon)$ times the complement probability, then send $\epsilon\downarrow0$). This lower proof does not use a finite mean.
+
+For the upper bound, the pure-power controlled prefix and concealed-label backup from Section 5 are implemented on quantiles, with paid costs now $Q_F(u)$. In the unwrapped procedure every accepted quantile is at most $p_n=\max(B/n,K_0n^{-2/3})\to0$. Thus for all sufficiently large $n$ their actual costs are at most $d_+$ times the pure-power costs by (17). Trigger probability of the safety wrapper remains $o(n^{-q})$, as the virtual decisions depend only on quantiles and labels in exactly the same way as before. Since $F$ need not have bounded support, we must not bound total triggered cost by a deterministic maximum.
+
+Instead consider the sigma-field revealing all clocks, labels, independent policy randomness (if used), and, for every uniform quantile, the indicator of whether it is $\le p_n$ and its value if so. In the construction take the deterministic-control prefix and backup as described; neither their decisions nor any safety test or post-trigger greedy crossing-edge decision uses the actual quantile value above $p_n$. Thus the trigger indicator and the set of actual accepted labels are measurable with respect to this sigma-field. Conditional on it, every high quantile still has independent uniform law on $(p_n,1)$, so its conditional expected cost is at most $EW/(1-p_n)$. Every low quantile cost is deterministically at most $Q_F(p_n)$, which tends to zero by (17). Conditional expected normalized total cost on a trigger path is therefore at most
+\[
+ n^q\max\{Q_F(p_n),EW/(1-p_n)\}=O_F(n^q).
+\]
+Here at most $n-1$ actual edges are ever accepted. The expected contribution of trigger paths is consequently $o(1)$, by the strengthened cutoff exponent in Section 5 and finite $EW$. On nontrigger paths the actual accepted weights are the virtual accepted ones, all at most $p_n$ in quantile, so the comparison by $d_+$ applies. Section 5 bounds unconditional expected unwrapped pure-power normalized cost by $j_{q,K,B}(T,a)+a/(K+1)+o(1)$ for $a=D_q/\delta^q$ (plus arbitrarily small control choice error). Thus the limsup of optimal expected normalized $F$-cost is at most $d_+[j_{q,K,B}(T,a)+a/(K+1)]$. Send $K,B$ to infinity for fixed $T$, then $T\uparrow1$, then $d_+\downarrow d$. This gives upper bound $dC_q$, completing universality.
+
+For any sequence with expected normalized cost tending to its respective finite limit $L_*=C_q$ or $dC_q$, the uniform lower tail and nonnegativity imply $E[(L_*-Z)_+]\to0$ (bound by $\epsilon+L_*\Pr(Z\le L_*-\epsilon)$). The identity
+\[
+ E|Z-L_*|=EZ-L_*+2E[(L_*-Z)_+]
+\]
+gives convergence in $L^1$, hence in probability.
+
+\section{The finite-mean boundary}
+Suppose $EW=\infty$ in the one-offer problem for any fixed $n\ge2$. Arrival weights in permutation order are iid of law $F$, independent of the label order. If an almost-sure spanning-tree policy had finite expected total paid cost, it would in particular almost surely select at least one item by the final offer $M=\binom n2$. On the event that none has been selected before offer $M$, the final one must be accepted almost surely conditional on the past. Its weight is independent of the past (even conditional on its label), and has infinite expectation. A positive probability of reaching this event would therefore force infinite expected total cost. Thus a finite-expectation policy must select at least one by offer $M-1$ almost surely. Apply the same argument to offer $M-1$: if none was selected earlier with positive probability, it must accept that offer on that event, again forcing infinite mean. Inducting backwards reaches offer one, which would have to be accepted almost surely with infinite mean. This contradiction proves necessity. Conversely if $EW<\infty$, for every finite $n$ greedy acceptance of every crossing edge completes and its total expected cost is at most $M EW<\infty$. The boundary is sharp for finite-horizon almost-sure selection, not a claim about offline optimization or about arbitrary Poisson cost tails.
+
+\section{Prior art and limitations}
+Near-zero CDF comparisons are classical in offline random optimization; for example \cite{SSP} explicitly discusses quantile coupling and its limitations for successive shortest paths. We do not claim the quantile technique itself is new. The source \cite{AAB} gives the uniform/linear Poisson models, original one-sided comparison sketch and concealed-label motivation; the 2014 exponential formulation is \cite{Talk}. Remy--Souza--Steger \cite{RSS} study expected approximation against adversarial orders, under uniform weights. The companion papers \cite{Both,Concentration} supply the linear-cost limit and high-probability framework. The new work here is the power-dependent finishing bound (4), power-sensitive safety estimate (12)--(13), nonlinear fluid cost (7), and the uniform quantile universality comparison with controlled rare failures for unbounded finite-mean laws. The necessity of finite mean is elementary and is included as a precise boundary, not claimed as a deep novelty.
+
+Searches on December 24, 2026 for exact online random spanning-tree cost, power-law/Weibull edge weights, density-zero universality, source authors, and WRS domain found neither an all-power limit theorem nor the stated all-law online universality with unbounded-tail control. Priority remains provisional. This paper addresses the exact uniform and exponential source problems only at the level of limit existence and variational characterization, not evaluation of the constant or infinite-dimensional PDE uniqueness; the all-power and general-law assertions go beyond their stated models.
+
+\begin{thebibliography}{9}
+\bibitem{AAB} D. Aldous, O. Angel and N. Berestycki, Online random weight minimal spanning trees and a stochastic coalescent, draft June 16, 2008, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/Beres2008.pdf}.
+\bibitem{Talk} D. Aldous, Discrete random structures whose limits are described by a PDE: 3 open problems, talk April 3, 2014, Section 3, \url{https://www.stat.berkeley.edu/~aldous/Talks/pde_talk.pdf}.
+\bibitem{Both} B. Stone (AI-assisted research), Existence and equality of the two online random spanning-tree limits, companion candidate December 24, 2026.
+\bibitem{Concentration} B. Stone (AI-assisted research), Universal exponential lower tails and concentration for optimal online random spanning trees, companion candidate December 24, 2026.
+\bibitem{RSS} J. Remy, A. Souza and A. Steger, On an online spanning tree problem in randomly weighted graphs, Combin. Probab. Comput. 16 (2007), 127--144.
+\bibitem{SSP} Successive shortest paths in complete graphs with random edge weights, Random Structures \& Algorithms, \url{https://doi.org/10.1002/rsa.20962}.
+\end{thebibliography}
+\end{document}

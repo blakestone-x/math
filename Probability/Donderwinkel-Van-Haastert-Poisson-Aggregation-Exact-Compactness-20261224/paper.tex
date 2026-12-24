@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{An exact integral compactness criterion for monotone-intensity Poisson aggregation trees}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For continuous Poisson aggregation trees with any nondecreasing, locally integrable intensity positive eventually, we prove that almost-sure compactness is equivalent to convergence of the integral of $1/(tf(t))$ at infinity. This extends the logarithmic-power compactness theorem and removes the slow-variation restriction of the noncompactness result in Donderwinkel--van Haastert (2026). The divergent case in fact has unbounded height almost surely. The criterion is for Poisson-generated sticks; it does not resolve the unrestricted deterministic-stick quenched question of Curien--Haas.
+\end{abstract}
+
+\section{Model and result}
+Let $f:[0,\infty)\to[0,\infty)$ be nondecreasing, locally integrable, and strictly positive for all sufficiently large arguments. A Poisson point process with intensity $f(t)dt$ has successive points $0=C_0<C_1<C_2<\cdots$ almost surely. Write $c_i=C_i-C_{i-1}$. Start with a segment of length $c_1$; at step $i\ge2$, glue one endpoint of a segment of length $c_i$ at a length-uniform point in the union of the existing segments, independently of all other choices conditional on lengths. Denote the completed real tree by $\mathcal T$. Label points by their length coordinate $\rho(s)$, using chronological concatenation of segments, and let $\mathcal T(a)$ be the subtree of labels in $[0,a]$. Endpoint convention at cut times is harmless: either endpoint convention gives the same closure containing both adjacent segment limits. This is exactly the continuous model of Donderwinkel--van Haastert \cite{DVH}.
+
+\begin{theorem}
+Exactly one of the following holds:
+\begin{itemize}
+\item If $\int_{t_0}^\infty dt/(t f(t))<\infty$ for some sufficiently large $t_0$, then $\mathcal T$ is compact almost surely.
+\item If this integral diverges, then $\mathcal T$ is unbounded almost surely, and hence noncompact.
+\end{itemize}
+\end{theorem}
+
+In particular, this resolves the compactness threshold throughout the class of eventually monotone, positive, locally integrable Poisson intensities, without slow variation or regular logarithmic behavior. For example the intensity $f(t)\asymp\log t\,(\log\log t)^\alpha$ for large $t$ (chosen nondecreasing) gives compactness precisely when $\alpha>1$. The same criterion resolves any number of iterated logarithm factors by the integral test.
+
+The source \cite[Theorems 1.2--1.5, Section 4.3]{DVH} establishes logarithmic-power compactness for exponent $>1$, and noncompactness for slowly varying increasing $f$ if $\sum_i1/(i f(i))=\infty$. It gives additional gap-based noncompactness conditions. We extend its ancestral estimate and replace its scale selection with a condensation criterion; the divergent direction instead uses a pathwise block estimate and the earlier deterministic height obstruction of Curien--Haas.
+
+\section{Ancestral distance estimate}
+\begin{lemma}
+For $1\le a<b$ with $\lambda=f(a)>0$, any deterministic $s\in[a,b]$ and $c>0$ satisfy
+\[
+ \mathbb P(d(\mathcal T(a),\rho(s))>c)
+ \le3(b/a)e^{-\lambda c/8}.
+\tag{1}
+\]
+Consequently
+\[
+ \mathbb P(d_H(\mathcal T(a),\mathcal T(b))>c)
+ \le6(b/a)(b/c)e^{-\lambda c/16}.
+\tag{2}
+\]
+\end{lemma}
+\begin{proof}
+Explore the ancestral line backwards, starting at $s_1=s$. At current label $s_i>a$, let $p_i$ be the nearest Poisson cut below it, truncated at $a$. Write $d_i=s_i-p_i$ for the distance along this stick before reaching its attachment or $\mathcal T(a)$. If $p_i=a$ stop. Otherwise the attachment label is uniform in $[0,p_i]$, so write $s_{i+1}=\max(a,U_i p_i)$ where $U_i$ are fresh independent uniform random variables. Stop when reaching $a$ and pad subsequent $d_i$ with zero. Let $N$ be the number of traversed pieces (zero if $s=a$); the ancestral distance is $\sum_{i=1}^N d_i$.
+
+The backwards exploration only reveals Poisson points above the next attachment label. Formally one may scan the deterministic intensity process in reverse on $[a,b]$: the first preceding point is a stopping time for this descending scan, and the Poisson independent-increment property (equivalently the homogeneous process after integrated-intensity time change and its strong Markov property) leaves the region below that point unrevealed. The new attachment mark is independent uniform; conditional on this label, the Poisson process below it is still of the original intensity. Inducting gives, conditional on all prior exploration and the current label,
+\[
+ \mathbb P(d_i>v\mid\text{past},s_i)
+ \le \mathbf1_{\{s_i-v>a\}}\exp\left(-\int_{s_i-v}^{s_i}f(t)\,dt\right)
+ \le e^{-\lambda v}.
+\]
+This is the argument of \cite[Lemmas 3.12, 4.6]{DVH}, using only monotonicity of $f$. It gives
+$E[e^{(\lambda/2)\sum_{i=1}^j d_i}]\le2^j$ for every integer $j\ge0$ by iterated conditioning. Also $N>j$ implies $s_{j+1}>a$ and hence $b\prod_{i=1}^j U_i>a$. Markov's inequality gives $\mathbb P(N>j)\le (b/a)2^{-j}$ (unused uniforms can be sampled independently). Therefore
+\[
+\mathbb P(d(\mathcal T(a),\rho(s))>c)
+\le e^{-\lambda c/2}2^j+(b/a)2^{-j}.
+\]
+Set $j=\lfloor\lambda c/4\rfloor$. The first term is at most $e^{-\lambda c/4}$ since $\log2<1$, and the second at most $2(b/a)e^{-\lambda c/8}$ since $\log2>1/2$. This proves (1), allowing also $j=0$.
+
+The trees at finite $a,b$ are finite unions of segments, since the intensity is locally integrable, hence compact. If their nested Hausdorff distance exceeds $c$, the last $c/2$ of a path from a point of $\mathcal T(b)$ at distance $>c$ to $\mathcal T(a)$ lies at distance $>c/2$ from $\mathcal T(a)$. This path portion has length at least $c/2$, represented by labels in $[a,b]$ except possibly finitely many attachment endpoints of zero length. Thus the set of labels in $[a,b]$ at distance $>c/2$ from $\mathcal T(a)$ has Lebesgue measure at least $c/2$. Fubini and Markov, followed by (1) with $c/2$, establish (2).
+\end{proof}
+
+\section{Integral convergence implies compactness}
+Set $a_k=\exp(2^k)$, $b_k=a_{k+1}=a_k^2$, and for sufficiently large integer $k$ define
+\[
+ \epsilon_k=\max\{b_k^{-1},100\log(a_k)/f(a_k)\}.
+\]
+By the change of variables $u=\log t$ the convergence hypothesis is $\int^\infty du/f(e^u)<\infty$. Since $u\mapsto1/f(e^u)$ is nonincreasing eventually, condensation gives
+\[
+ \sum_k 2^k/f(e^{2^k})<\infty.
+\]
+Indeed the integral on $[2^{k-1},2^k]$ is at least $2^{k-1}/f(e^{2^k})$. Also $\sum b_k^{-1}<\infty$, so $\sum\epsilon_k<\infty$.
+
+By (2), $\epsilon_k\ge b_k^{-1}$ and $\epsilon_k f(a_k)\ge100\log a_k$, the failure probability satisfies
+\[
+ \mathbb P(d_H(\mathcal T(a_k),\mathcal T(a_{k+1}))>\epsilon_k)
+ \le 6a_k\cdot a_k^4\cdot a_k^{-100/16}
+ =6a_k^{-5/4}.
+\]
+These are summable. Borel--Cantelli implies that almost surely all sufficiently late consecutive Hausdorff distances are bounded by the summable $\epsilon_k$. Thus the nested compact trees are Hausdorff Cauchy in the completed metric tree. In particular their union is totally bounded: given $\delta>0$, choose a sufficiently late finite tree so that all subsequent trees lie within $\delta/2$ of it and then take a finite $\delta/2$-net of that tree. Their union contains every stick and is dense in $\mathcal T$. Its completion is totally bounded and complete, hence compact. This proves the first direction.
+
+\section{Integral divergence implies unboundedness}
+For dyadic $t_k=2^k$, let $N_k$ count Poisson points in $[t_k,2t_k]$. The mean of $N_k$ is at most $t_k f(2t_k)$, by monotonicity. Since $f$ is eventually bounded below by a fixed positive constant, the Poisson Chernoff bound (or domination by a Poisson variable of that upper mean) gives
+\[
+ \mathbb P(N_k>2t_k f(2t_k))
+ \le \exp[-(2\log2-1)t_k f(2t_k)].
+\]
+These probabilities are summable, so almost surely $N_k\le2t_k f(2t_k)$ for all sufficiently large $k$.
+
+If the realized sequence of stick lengths is unbounded, then the resulting tree is deterministically unbounded, since any stick embeds isometrically. Otherwise denote its finite maximum by $M$ (depending on the realization). Complete sticks whose entire chronological interval lies in $[t_k,2t_k]$ cover total length at least $t_k-2M$ for all large $k$: only the two boundary-crossing sticks can be lost. The number of complete sticks is at most $N_k$ because each ends at a Poisson point in that interval. Each has right endpoint $C_i\le2t_k$. Cauchy--Schwarz applied to these complete sticks yields, for all sufficiently large $k$,
+\[
+ \sum_{[C_{i-1},C_i]\subseteq[t_k,2t_k]}\frac{c_i^2}{C_i}
+ \ge \frac{(t_k-2M)^2}{2t_k N_k}
+ \ge\frac1{16 f(2t_k)}.
+\]
+The last inequality uses $t_k\ge4M$ and the eventual concentration bound; the set of complete sticks is nonempty then. Endpoint overlaps carry no duplicate positive-length stick. Since $f$ is nondecreasing, the divergent integral $\int^\infty dt/(t f(t))$ implies $\sum_k1/f(2^{k+1})=\infty$ by the dyadic integral comparison (shifted lower and upper test sums have the same convergence). Summing disjoint complete-stick contributions proves
+\[
+ \sum_{i\ge1} c_i^2/C_i=\infty
+\]
+for almost every realized bounded length sequence.
+
+Now condition on this realized deterministic sequence. Curien--Haas \cite[Proposition 2.2 and Section 2.4]{CH} show that for bounded stick lengths $a_i$ their aggregation tree has unbounded height almost surely if $\sum a_i^2/A_i=\infty$, with $A_i=\sum_{j\le i}a_j$. Indeed the height of a uniformly sampled point in the first $n$ sticks then tends to infinity in probability (their Section 2.3); a tree with finite random height could not have this behavior, since on the event its height does not exceed $h$ no sampled point ever exceeds $h$. Their result applies conditionally here, because attachment choices are exactly length-uniform independent choices given the lengths, and $A_i=C_i$. Integrating the conditional probability proves that $\mathcal T$ is unbounded almost surely in the divergent case, completing the theorem.
+
+\section{Prior work and scope}
+The source \cite{DVH} identifies the quenched deterministic compactness question of Curien--Haas as motivation; its Poisson intensity results cover logarithmic powers and a necessary condition under slow variation. We credit their backward ancestry and Hausdorff estimate techniques; the new contributions are condensation scale selection proving sufficiency for every monotone positive intensity with the convergent integral, and the dyadic complete-gap argument removing the regularity restriction in necessity. Curien--Haas's deterministic bounded-length obstruction is prior, not claimed here. This criterion is not an answer to the unrestricted deterministic-length question, nor to arbitrary nonmonotone intensities. It also does not claim the discrete GHP limit for arbitrary $f$ (a separate problem). Indexed searches on December 24, 2026 using exact source title/authors, monotone-intensity aggregation compactness integral, and WRS did not locate a matching exact criterion; comprehensive priority and external review remain pending.
+
+\begin{thebibliography}{9}
+\bibitem{DVH} S. Donderwinkel and J. van Haastert, Convergence and compactness of discrete aggregation trees, arXiv:2609.13066v1 (11 September 2026), \url{https://arxiv.org/html/2609.13066v1}.
+\bibitem{CH} N. Curien and B. Haas, Random trees constructed by aggregation, Annales de l'Institut Fourier 67(5) (2017), 1963--2001, \url{https://doi.org/10.5802/aif.3126}.
+\end{thebibliography}
+\end{document}
