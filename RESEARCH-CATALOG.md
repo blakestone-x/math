@@ -248,7 +248,19 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 ## [Unique metric reconstruction of convex polytopes from a ridge reference](Geometry/Winter-Ridge-Origin-Unique-Polytope-Reconstruction-20261224/README.md)
 
-**Internally audited:** Full affirmative candidate answer to Winter Question 5.13 for equal metric data: a reference point in the relative interior of a face of codimension at most two in either realization suffices for labeled congruence, including arbitrary origin in the other. Codimension three is sharp by source Example 4.12; no unequal-data monotonicity or graph-only claim. No external review or definitive priority claim.
+**Internally audited:** Full affirmative candidate answer to Winter Question 5.13 for combinatorially equivalent polytopes (matching face lattice) with equal metric data: a reference point in the relative interior of a face of codimension at most two in either realization suffices for labeled congruence, including arbitrary origin in the other. Codimension three is sharp by source Example 4.12; no unequal-data monotonicity or graph-only claim. No external review or definitive priority claim.
+
+## [Vanishing-drift survival under changing support and exponential moments](Probability/Hoang-Raschel-Changing-Support-Exponential-Moments-Vanishing-Drift-20261224/README.md)
+
+**Internally audited:** Exact Hoang–Raschel survival coefficient and finite-time crossover for normal convex cones with uniform exponential moment, TV O(t) and covariance O(t) perturbations and limiting killed irreducibility. Support may change and jumps may be unbounded. Strong approximation and weighted coupling replace fixed-support likelihood. Full polynomial-moment conjecture not claimed. No external review or definitive priority claim.
+
+## [Coupled CRT capacity and exact three-prime harmonic packing](Number-Theory/Schnabel-Coupled-GCD-Capacity-Three-Prime-Harmonic-Packing-20261224/README.md)
+
+**Internally audited:** Exact realizability criterion for squarefree pqr modulus multiplicities, and coupled capacity generalization to linear support hypergraphs; explicit infinite family passes all individual gcd multicolor tests yet cannot pack. Korec's 1985 irreducible classification credited; novelty of full realizability criterion provisional because older primary unavailable. No external review or definitive priority claim.
+
+## [Vanishing-drift survival with polynomial moments and power-rate perturbation](Probability/Hoang-Raschel-Changing-Support-Polynomial-Moments-Vanishing-Drift-20261224/README.md)
+
+**Internally audited:** Extends exact coefficient and crossover to changing/unbounded increments under normal cone hypotheses, TV O(t^η), covariance O(t), and uniform q-th moment for q>2(p+1)(p+2)/η (p is cone exponent). Uses finite-moment strong approximation. Not the full no-TV-rate conjecture. No external review or definitive priority claim.
 
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
