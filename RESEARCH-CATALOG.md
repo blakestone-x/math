@@ -346,6 +346,26 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Improves the audited lower endpoint to 1+√3/2≈1.866025 in BOTH models, using a two-variable component-count and reciprocal-size approximate subsolution. Together with earlier upper 4(log 2)²≈1.921812 and common-limit theorem, confines the common constant to this interval. Exact value not identified. No external review or definitive priority claim.
 
+## [Strictly increasing stationary gaps in Aldous–Diaconis drift-jump process](Probability/Aldous-Diaconis-Stationary-Gap-Strict-Monotonicity-20261224/README.md)
+
+**Internally audited:** Answers the old Eq24/Eq44 mean-gap monotonicity questions with strict stochastic ordering of shifted blocks and c(i)~i/2. Uses monotone site mass transfers, stationary coupling and LIS inversion UI. Prior finite-time coupling and LIS laws credited; no independence at finite i claim. No external review or definitive priority claim.
+
+## [Local central-pile expected shape in patience sorting](Probability/Aldous-Diaconis-Conjecture11-Central-Pile-Expectation-20261224/README.md)
+
+**Internally audited:** Resolves the expectation assertion of Aldous–Diaconis 1999 Conjecture 11: for i/√n→θ∈(0,2), E S_n(i)/√n→θ log(2/θ). Depends on separately audited stationary-gap asymptotic, together with the classical occupation identity and concentration. The separate variance o(√n) assertion remains open. No external review or definitive priority claim.
+
+## [Deterministic particle-label local exponential limits](Probability/Aldous-Diaconis-Fixed-Particle-Local-Exponential-Gap-Law-20261224/README.md)
+
+**Internally audited:** Fixed-label stationary gap blocks normalized by i/2 converge jointly to iid unit exponentials, with second moments and discrete LIS waiting-time companion. Uses shift stochastic order and spatial-score averaging of prior AD95 deterministic spatial local Poisson theorem, distinctly not a first spatial Poisson result. No external review or definitive priority claim.
+
+## [Sharp exponential-order lower tails and optimal-cost concentration](Probability/Aldous-Angel-Berestycki-Online-MST-Sharp-Lower-Tail-Concentration-20261224/README.md)
+
+**Internally audited:** Both online MST models: for every admissible policy, probability below the common limit minus ε decays exponentially; near-optimal expected-cost policies converge in L1. For each fixed 0<z<C, supremum lower-tail probability is exp(−Θ_z(n)), exact cheap-tree lower event and offline analogue credited. Not the sharp coefficient or individual accepted-edge distribution. No external review or definitive priority claim.
+
+## [Rigorous occupation-slack upper bound for common online MST limit](Probability/Aldous-Angel-Berestycki-Online-MST-Occupation-Slack-Upper-1913740-20261224/README.md)
+
+**Internally audited:** Improves upper bound to 1.9137392745 using occupation drift to extract strict slack from the nonlinear supersolution, yielding explicit rational improvement η. Transfers via audited two-model equality. Exact constant remains unknown. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.

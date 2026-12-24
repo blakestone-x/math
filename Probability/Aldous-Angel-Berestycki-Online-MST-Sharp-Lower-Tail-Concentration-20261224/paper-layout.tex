@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\setlength{\emergencystretch}{4em}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Universal exponential lower tails and concentration for optimal online random spanning trees}
+\author{Blake Stone (AI-assisted research; candidate for independent checking)}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider either of the Aldous--Angel--Berestycki online spanning-tree models: independent uniform edge weights offered once in uniformly random order, or independent rate-one Poisson time-weight offers for each edge. Let $c_\infty$ be their common limiting optimal expected cost, established in the companion paper. We prove a stronger realized-cost assertion: for every fixed $\epsilon>0$, the probability that any nonanticipating spanning-tree policy achieves cost at most $c_\infty-\epsilon$ is at most $C_\epsilon e^{-\gamma_\epsilon n}$, uniformly over policies. Consequently every expected-asymptotically-optimal sequence of policies has total cost converging to $c_\infty$ in $L^1$ and in probability. We neither determine the exact constant nor claim a full limiting law of individual edge weights.
+\end{abstract}
+
+\section{Models, dependency and result}
+In the one-offer model $O$, each edge of the complete graph on $n$ vertices has an independent uniform weight on $[0,1]$, and the edges arrive once in a uniformly random order. Equivalently they have iid uniform arrival clocks, independent of their weights. In the Poisson model $P$, each edge has independent Poisson points of intensity $ds\,dw$ on time $[0,1]$ and weight $[0,\infty)$. All admitted policies are nonanticipating, may use independent randomization, and produce a spanning tree almost surely. Write $Z_n^\pi$ for the total cost of policy $\pi$ in either model.
+
+The exact models, expectation-limit conjecture and discussion of random optimal total cost appear in \cite[Sections 1--2]{AAB}. We rely on the common-limit theorem of the companion \cite{Both}, which proves that the infima of expected costs over complete policies tend to a finite constant $c_\infty$ in both models. That theorem also establishes the deterministic control approximation and penalty limits restated below. This dependency must pass independent mathematical review before the present result can be accepted.
+
+\begin{theorem}
+For each $\epsilon>0$ there exist constants $A_\epsilon,\gamma_\epsilon>0$ and $n_\epsilon$ such that, for both models and all $n\ge n_\epsilon$,
+\[
+ \sup_{\pi}\Pr(Z_n^\pi\le c_\infty-\epsilon)
+       \le A_\epsilon e^{-\gamma_\epsilon n},
+ \tag{1}
+\]
+where the supremum is over all nonanticipating almost-sure spanning-tree policies. In particular if $\pi_n$ is any sequence with $E Z_n^{\pi_n}\to c_\infty$, then
+\[
+ E|Z_n^{\pi_n}-c_\infty|\longrightarrow0 .
+ \tag{2}
+\]
+\end{theorem}
+
+The estimate is uniform for every fixed lower-tail deviation, not an assertion of uniform upper-tail behavior for arbitrary deliberately wasteful policies. It is stronger than convergence of the optimal expected cost. It does not state a rate for the upper tail of expected-asymptotically-optimal policies.
+
+\section{Restated deterministic approximation}
+For $T<1$, penalty $a>0$ and unit-horizon policies stopped at $T$, let $J_n^X(T,a)$ be the infimum expected paid cost plus $a(m_T-1)/n$ in model $X=P,O$, with no hard spanning-tree requirement at $T$; $m_T$ is the number of actual components. According to \cite{Both}, both models have the same limit $j(T,a)$ for each fixed $T,a$, also at $T=1$, with
+\[
+ j(T,a)\ge j(1,a),\qquad
+ \sup_{a>0}j(1,a)=c_\infty.
+ \tag{3}
+\]
+The first inequality also follows simply by idling after $T$. The other identity was proved in \cite{Both} by Poisson time scaling and final completion using the original partition bound.
+
+Fix a weight cap $B/n$ and a component cap $K$, where $B>0$ and $K$ is a positive integer, held fixed as $n$ grows. In the reduced forest join all components of size greater than $K$ into one virtual giant at zero cost, possibly absent. Permit only accepted weights at most $B/n$. The reduced penalty counts the giant as one when present. Its fixed-parameter deterministic control value $j_{K,B}(T,a)$ satisfies, by the companion's pathwise uniform truncations and fluid limit,
+\[
+ |j_{K,B}(T,a)-j(T,a)|\le a^2/B+a/(K+1).
+ \tag{4}
+\]
+For clarity, write $y_i=N_i/n$ for the number of small components of size $i$ divided by $n$, $g=1-\sum_i i y_i$, and let
+\[
+ D_K=\{y_i\ge0,\ \sum_i i y_i\le1\},\quad y^0=(1,0,\ldots,0).
+\]
+The merge types $r$ are small $ij$ ($1\le i\le j\le K$) and giant-small $gi$. Write $\ell_{ij}=-e_i-e_j+\mathbf1_{i+j\le K}e_{i+j}$ (omitting the last term outside the coordinate range), $\ell_{gi}=-e_i$. Let $\lambda_{ij}=ij y_i y_j$ for $i<j$, $\lambda_{ii}=i^2 y_i^2/2$, $\lambda_{gi}=i g y_i$. The true finite pair counts divided by $n^2$ are $\lambda_r^{(n)}$, differing only by $-i^2 y_i/(2n)$ for type $ii$. The polynomials $\lambda_r$ are bounded, nonnegative and Lipschitz on $D_K$. For measurable controls $u_r:[0,T]\to[0,B]$, the companion's control value is the infimum of
+\[
+ \mathcal J(u)=\int_0^T\frac12\sum_r\lambda_r(z(s))u_r(s)^2\,ds
+                    +a\sum_i z_i(T),
+ \qquad
+ \dot z=\sum_r\ell_r\lambda_r(z)u_r,\quad z(0)=y^0 .
+ \tag{5}
+\]
+The ODE is uniquely solvable in $D_K$ for each bounded measurable control by the invariant simplex and Lipschitz argument in \cite{Both}; in particular every such control satisfies $\mathcal J(u)\ge j_{K,B}(T,a)$.
+
+\section{Exponentially likely lower bound for the capped soft objective}
+We extend the companion's expected fluid comparison to a uniform probability statement. All constants in this section may depend on fixed $K,B,T,a$ and a fixed positive tolerance, but never on a policy or on $n$.
+
+\begin{lemma}
+For any $\eta>0$, every adapted capped reduced policy with paid cost $C_T$ and virtual component count $m_T$ satisfies
+\[
+ \Pr\left(C_T+a(m_T-1)/n<j_{K,B}(T,a)-\eta\right)
+ \le A e^{-\gamma n}
+ \tag{6}
+\]
+for all sufficiently large $n$, with positive constants uniform over policies in either model.
+\end{lemma}
+
+\begin{proof}
+First handle the original-model rate discrepancy uniformly in time and state. At deterministic time $s<1$, the adjacency matrix $R_s$ of still unoffered edges is marginally symmetric Bernoulli($1-s$) off the diagonal. Its centered matrix $E_s=R_s-(1-s)(\mathbf J-I)$ is a sum of independent, mean-zero self-adjoint matrices each with norm at most one and variance sum at most $nI$. Matrix Bernstein \cite{Tropp}, applied to both signs, gives
+\[
+ \Pr(\|E_s\|_{\rm op}\ge \rho n)
+ \le 2n\exp\{-\rho^2 n/[2(1+\rho/3)]\}
+ \tag{7}
+\]
+for every fixed $\rho>0$. For any fixed partition of the vertices and any merge type, let $M_r(s,\Pi)$ count its eligible pairs which remain unoffered. As in \cite{Both}, the discrepancy from $(1-s)n^2\lambda_r^{(n)}(y(\Pi))$ is at most $n\|E_s\|_{\rm op}$: use the bilinear form between distinct vertex classes, or for the identical-size class subtract its individual component quadratic forms from the whole class quadratic form and divide by two. This is simultaneous for every partition, not a conditional independence assertion.
+
+Fix a deterministic grid covering $[0,T]$ with maximum mesh $h>0$, both $\rho$ and $h$ fixed independently of $n$. By (7) and a finite union bound, except on an event of probability at most $A_\rho e^{-\gamma_\rho n}$, the discrepancy at every grid point and for every partition is at most $\rho n^2$ (absorb the polynomial factor $n$ into the exponential for large $n$). For a fixed partition, the count $M_r(s,\Pi)$ is nonincreasing in $s$, while its comparison value $(1-s)n^2\lambda_r^{(n)}$ changes by at most $h n^2$ on a grid interval. The endpoint bounds therefore imply, on the same event,
+\[
+ |M_r(s,\Pi)-(1-s)n^2\lambda_r^{(n)}(y(\Pi))|
+       \le(\rho+h)n^2
+\]
+for every $s\le T$ and every partition. This inference applies to each partition separately, so it also holds at the adaptively chosen pre-jump partition, including left limits of the count. The grid endpoints are deterministic times; offers have no atoms there almost surely. Thus defining the actual rate coefficient at the pre-jump partition by $\widehat\lambda_r=M_r/((1-s)n^2)$ in the original model and $\widehat\lambda_r=\lambda_r^{(n)}$ in the Poisson model, one has with exponentially high probability
+\[
+ \sup_{s\le T,r}|\widehat\lambda_r(s)-\lambda_r(Y(s-))|
+       \le(\rho+h)/(1-T)+O_K(1/n).
+ \tag{8}
+\]
+In both models the coefficients are deterministically bounded by a constant depending on $T$.
+
+For any adapted capped policy, use the companion's effective control: conditional acceptance probability $p_e(s,w)$ for eligible edge $e$ at mark $w\in[0,B/n]$, averaged over the eligible edges of each type, has integral $u_r(s)/n$ with $0\le u_r\le B$. If there are no eligible edges set $u_r=0$. Since the per-edge arrival rate density is uniform in the allowed weight mark (and respectively proportional to $1/(1-s)$ or $1$ in the two models), accepted type intensity equals $n\widehat\lambda_r u_r$. Paid-cost compensator density is at least $\frac12\sum_r\widehat\lambda_r u_r^2$: among functions $p\in[0,1]$ of fixed integral in the allowed mark interval, the lowest initial weight interval minimizes $\int wp(w)\,dw$. These identities and inequality hold for arbitrary adapted label-dependent policies, as proved in \cite{Both}. Consequently
+\[
+ Y(s)=y^0+\int_0^s\sum_r\ell_r\widehat\lambda_r(v)u_r(v)dv+
+           \mathcal M(s),\qquad
+ C_T\ge\int_0^T\frac12\sum_r\widehat\lambda_r(s)u_r(s)^2ds
+                +\mathcal L(T).
+ \tag{9}
+\]
+Here $\mathcal M$ is the vector compensated state-jump martingale and $\mathcal L$ is the scalar compensated paid-cost martingale (actual paid cost minus its compensator).
+
+We now give a uniform exponential martingale bound. Each scalar coordinate jump integrand of $\mathcal M$, and that of $\mathcal L$, has absolute value at most $b/n$ for a fixed $b=\max(2,B)$, and the total accepted intensity is at most $\Lambda n$ for a fixed $\Lambda$. For such a compensated counting-process integral $M$ with jump integrand $f$, the nonnegative exponential process
+\[
+ \exp\left(\vartheta M_s-\int_0^s\int
+                  (e^{\vartheta f}-1-\vartheta f)\,d\nu\right)
+\]
+is a supermartingale starting at one, where $\nu$ is the predictable accepted-mark compensator. This standard formula follows by the jump product rule: subtracting the displayed integrated drift cancels the predictable drift of the exponential, giving a local martingale; localize and apply Fatou for the nonnegative process. It applies here since accepted intensity and jump integrands are bounded. Take $\vartheta=\alpha n$ for fixed $\alpha>0$. The nonnegative compensator term up to $T$ is deterministically at most
+\[
+ \Lambda n T(e^{\alpha b}-1-\alpha b).
+\]
+This bound holds for either sign of the jump integrand by the power series or the inequality for the two signs. For a fixed $r_0>0$, stop the exponential at the first time $M_s\ge r_0$ before $T$, using the nonnegative supermartingale maximal inequality (or optional stopping). Choose $\alpha$ sufficiently small that $\Lambda T(e^{\alpha b}-1-\alpha b)\le\alpha r_0/2$, possible since the left side is $O(\alpha^2)$. The crossing probability is at most $\exp(-\alpha r_0 n/2)$. Repeat with the negative sign and take a finite union over state coordinates and the cost martingale. It follows that with exponentially high probability
+\[
+ \sup_{s\le T}\|\mathcal M(s)\|_\infty\le r_0,\qquad
+ |\mathcal L(T)|\le r_0.
+ \tag{10}
+\]
+No independence of the controlled jump process from its controls was used.
+
+For each realized bounded control path in (9), solve the deterministic comparison ODE in (5) on that path. This is only a comparison, not an anticipatory implementation. On (8) and (10), Gronwall's inequality and fixed-polynomial Lipschitz bounds give
+\[
+ \sup_{s\le T}\|Y(s)-z(s)\|_\infty
+       \le C[\rho+h+r_0+1/n].
+\]
+The same coefficient differences in (9) and uniform control bounds imply that the lower running-cost integral differs from the integral in (5) by at most $C'[\rho+h+r_0+1/n]$. The terminal penalty is exactly $a\sum_iY_i(T)$ if the giant exists, and otherwise differs by $-a/n$. Hence on the same event,
+\[
+ C_T+a(m_T-1)/n
+       \ge \mathcal J(u)-C''[\rho+h+r_0+1/n]
+       \ge j_{K,B}(T,a)-C''[\rho+h+r_0+1/n].
+\]
+The constants are uniform over policies. Choose $\rho,h,r_0$ small enough depending on $\eta$, then $n$ large. The exceptional event from (8) and (10) is exponentially small with fixed positive exponent. This proves (6).
+\end{proof}
+
+\section{Pathwise comparison to any full policy}
+Fix $\epsilon>0$. If $c_\infty-\epsilon<0$ the probability in (1) is zero. Otherwise apply (3) to choose $a>0$ with $j(1,a)>c_\infty-\epsilon/8$. Fix $B\ge a$ sufficiently large and $K$ sufficiently large that $a^2/B+a/(K+1)<\epsilon/8$. Choose fixed $T<1$ so close to one that $(1-T)B/2<\epsilon/(16a)$. By (3) and (4),
+\[
+ j_{K,B}(T,a)>c_\infty-\epsilon/4.
+ \tag{11}
+\]
+
+For an arbitrary complete policy $\pi$, simulate it virtually, and physically accept precisely its accepted edges of weight at most $B/n$ and time at most $T$. These acceptances remain legal because the physical forest is a subforest of the full one. Let $D$ count its accepted edges of weight above $B/n$ over the whole experiment, and $L$ its accepted edges of weight at most $B/n$ after time $T$. Since the full accepted tree has exactly $n-1$ edges, the physical forest has terminal component count $m=1+D+L$. Let $Z_{\rm pref}$ be its paid cost. Because each omitted expensive edge costs at least $B/n\ge a/n$,
+\[
+ Z_{\rm pref}+a(m-1)/n
+      \le Z_n^\pi+aL/n .
+ \tag{12}
+\]
+Now implement the same capped prefix in the reduced giant process, copying its physical acceptances unless already internal to the virtual partition, and amalgamating virtual large components for free. The reduced partition coarsens the physical one, so its paid cost and its component count cannot exceed the physical quantities. Thus the capped reduced soft objective $Q$ satisfies pathwise
+\[
+ Q\le Z_n^\pi+aL/n .
+ \tag{13}
+\]
+This reduced policy is adapted: it only simulates $\pi$ up to time $T$, and observes weights even above the cap. Future variables $D,L$ merely appear in the pathwise inequality, not in policy decisions. In the Poisson model the same simulation allows the full past offer history under the locally finite marked point-process formulation of adapted policies.
+
+The number $L$ is bounded by the number of all offered marks with time greater than $T$ and weight at most $B/n$. For sufficiently large $n$, this is binomial with parameters $\binom n2,(1-T)B/n$ in the original model and Poisson with mean $\binom n2(1-T)B/n$ in the Poisson model. The common mean is less than $\epsilon n/(16a)$ by the choice of $T$. The standard binomial or Poisson exponential Markov bound at positive argument $\log 2$ yields
+\[
+ \Pr(aL/n>\epsilon/4)\le
+ \exp[-(\log2)\epsilon n/(4a)+\epsilon n/(16a)]
+ \le e^{-\gamma_0 n}
+ \tag{14}
+\]
+for $\gamma_0=(4\log2-1)\epsilon/(16a)>0$. The bound is uniform in the policy; it concerns the unconditional offered-mark count.
+
+If $Z_n^\pi\le c_\infty-\epsilon$ and the exceptional event in (14) does not occur, then (13) gives $Q\le c_\infty-3\epsilon/4$. By (11) this is strictly less than $j_{K,B}(T,a)-\epsilon/2$. Apply (6) with $\eta=\epsilon/2$ and add (14). This proves the uniform exponential bound (1).
+
+Finally $Z_n^{\pi_n}\ge0$ for all policies. From (1), for every fixed $\epsilon>0$,
+\[
+ E[(c_\infty-Z_n^{\pi_n})_+]
+ \le \epsilon+c_\infty\Pr(Z_n^{\pi_n}\le c_\infty-\epsilon).
+\]
+Taking the upper limit and then $\epsilon\downarrow0$ gives zero. For expected-asymptotically-optimal policies, the identity
+\[
+ E|Z_n^{\pi_n}-c_\infty|
+   = E Z_n^{\pi_n}-c_\infty+
+               2E[(c_\infty-Z_n^{\pi_n})_+]
+\]
+therefore proves (2), and $L^1$ convergence implies convergence in probability.
+
+\section{Sharp exponential order of the best attainable lower tail}
+The upper bound (1) is of the correct exponential order when taking the supremum over all complete online policies, not necessarily for an expectation-optimal policy. Specifically:
+
+\begin{theorem}
+For either model and any fixed $0<z<c_\infty$, there exist constants $b_z,B_z>0$ such that for all sufficiently large $n$,
+\[
+ e^{-B_z n}\le\sup_{\pi}\Pr(Z_n^\pi\le z)\le e^{-b_z n}.
+\]
+\end{theorem}
+\begin{proof}
+The upper bound is (1) with $\epsilon=c_\infty-z$, absorbing its fixed multiplicative constant by decreasing the positive exponential coefficient.
+
+For the lower bound take a prefix horizon $T=1/2$ and accept greedily every offered crossing edge of weight at most $z/n$ during this prefix, initially accepting no other edges. In the Poisson model complete by any valid hard-completion policy over the remaining time if necessary. In the original model add the connectivity safety wrapper: if rejecting a crossing offer would disconnect the graph of already accepted plus all still unoffered edges, accept it and switch to greedy acceptance of all crossing edges; after the prefix, greedily accept every crossing edge. This policy is nonanticipating and always completes, because the union of accepted edges and unoffered edges remains connected throughout, and accepted edges form a forest.
+
+Define the prefix cheap graph on all vertices by including a pair if offered at least once during the prefix with weight at most $z/n$. Its edges are independent with probability $p_n=Tz/n$ in model $O$ for sufficiently large $n$ and $p_n=1-e^{-Tz/n}$ in model $P$. In both cases $p_n\sim Tz/n$. On the event that this simple graph is exactly a spanning tree, the prefix greedy rule accepts all of its tree edges (in model $P$ repeat offers of the same edge are already internal after its acceptance). In the original model no safety override occurs on this event: the union of accepted cheap tree edges and future cheap tree edges is a connected spanning subgraph throughout the prefix, and rejecting a crossing edge outside the cheap tree cannot destroy that connectivity. Hence the policy finishes in the prefix and pays at most $(n-1)z/n<z$ in both models.
+
+By Cayley's formula and disjointness of the events identifying the exact tree, this spanning-tree event has probability
+\[
+ n^{n-2}p_n^{n-1}(1-p_n)^{\binom n2-n+1}.
+\]
+For a fixed $z>0$, the logarithm of this quantity equals
+\[
+ -\log n+(n-1)\log(np_n)+
+      \big(\tbinom n2-n+1\big)\log(1-p_n)=-O_z(n),
+\]
+because $np_n\to Tz>0$, and $p_n=O_z(1/n)$. Therefore it is at least $e^{-B_z n}$ for some positive $B_z$ and large $n$. This produces the claimed lower bound on the supremum.
+\end{proof}
+This argument uses a simple rare cheap-tree event. Flaxman \cite{Flaxman} proved the analogous sharp logarithmic lower-tail scale for the \emph{offline} minimum spanning tree; the statement here concerns the online-policy supremum with irrevocable decisions, and is distinct. No claim concerning a sharp large-deviation coefficient or the lower tail of the particular expected-optimal policy is made.
+
+\section{Prior art and scope}
+The original \cite{AAB} focuses on optimal expected cost; its remarks after Theorem 3 additionally introduce the random total cost and conjecture a limiting distribution of the weight of a random accepted edge after scaling. We do not answer the latter edge-distribution question. The older random-weight online spanning-tree bounds of Remy, Souza and Steger \cite{RSS} address expected approximation under fair adaptive adversarial order, not this common mean-field limit or a universal realized-cost lower-tail bound. The deterministic control machinery and common limit are credited to the companion \cite{Both}. The additional ingredients here are uniform exponential control of its rate discrepancy by time-grid interpolation, exponential rather than $L^2$ martingale estimates, and the pathwise comparison of expensive omissions and late small edges to every complete policy. Indexed searches on December 24, 2026 for exact online spanning-tree optimal cost concentration, lower tails, source authors and WRS domain found no equivalent assertion; priority remains provisional. No claim of an exact numerical value, classical infinite-dimensional PDE uniqueness, limiting individual edge law, or external peer review is made.
+
+\begin{thebibliography}{9}
+\bibitem{AAB} D. Aldous, O. Angel and N. Berestycki, Online random weight minimal spanning trees and a stochastic coalescent, draft June 16, 2008, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/Beres2008.pdf}.
+\bibitem{Both} B. Stone (AI-assisted research), Existence and equality of the two online random spanning-tree limits, companion candidate dated December 24, 2026 (independent mathematical review required).
+\bibitem{Tropp} J. A. Tropp, User-friendly tail bounds for sums of random matrices, Found. Comput. Math. 12 (2012), 389--434, \url{https://arxiv.org/abs/1004.4389}.
+\bibitem{RSS} J. Remy, A. Souza and A. Steger, On an online spanning tree problem in randomly weighted graphs, Combin. Probab. Comput. 16 (2007), 127--144.
+\bibitem{Flaxman} A. D. Flaxman, The lower tail of the random minimum spanning tree, Electron. J. Combin. 14 (2007), \#N3. \url{https://doi.org/10.37236/1004}.
+\end{thebibliography}
+\end{document}

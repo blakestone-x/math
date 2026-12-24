@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\title{The local mean profile of central patience-sorting piles: the expectation in Aldous--Diaconis Conjecture 11}
+\author{Blake Stone (AI-assisted research; candidate for independent checking)}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For ordinary greedy patience sorting of a uniformly random permutation of size $n$, let $S_n(i)$ count the cards in pile $i$. For every sequence $i/\sqrt n\to\theta\in(0,2)$ we establish $E S_n(i)/\sqrt n\to\theta\log(2/\theta)$. This is the expectation assertion in Aldous--Diaconis (1999), Conjecture 11; the separate variance assertion is not addressed. The proof combines their exact expectation identity with the increasing stationary mean-gap constants from the companion paper and classical exponential concentration for longest increasing subsequences.
+\end{abstract}
+
+\section{Statement, dependency and source}
+Use the ordinary greedy placement into the first pile whose top card exceeds the arriving card. A uniformly random permutation is equivalently obtained by ranking independent continuous uniform random variables. Write $L_q$ for the longest increasing subsequence length among the first $q$ independent uniforms, with $L_0=0$. Write $S_n(i)=0$ when pile $i$ does not exist. The classical law of large numbers is $L_q/\sqrt q\to2$ in probability; see \cite{AD99} and the references therein.
+
+\begin{theorem}
+Let positive integers $i=i(n)$ satisfy $i/\sqrt n\to\theta$ with $0<\theta<2$. Then
+\[
+ \lim_{n\to\infty}\frac{E S_n(i)}{\sqrt n}
+   = \theta\log(2/\theta).
+\]
+\end{theorem}
+
+This theorem establishes precisely the first assertion of Conjecture 11 in \cite[Section 5.3, p. 427]{AD99}. The second assertion, $\operatorname{Var}S_n(i)=o(\sqrt n)$, is not proved here. In particular this paper does not resolve Conjecture 11 as a whole. The source's Theorem 12 supplies an integrated profile already, and deriving an individual pile expectation requires an additional local argument.
+
+There is one essential companion dependency: the theorem of \cite{Gap} establishes the stationary mean-gap asymptotic
+\[
+ c(i):=\sum_{q=0}^{\infty}\Pr(L_q=i-1)\sim i/2.
+ \tag{1}
+\]
+For independent verification of the current paper, the companion theorem must also pass mathematical review. Here is the mechanism in brief. With $B_j=\min\{q:L_q=j\}$, the sum equals $E(B_i-B_{i-1})$, taking $B_0=0$, because $L_q$ is nondecreasing with increments at most one. The classical stationary drift--jump representation (Aldous--Diaconis unpublished notes, equation (42)) identifies these expectations with stationary interparticle gap means. The companion paper couples adjacent shifted gap blocks by shared relative-location Poisson clocks: at site $j$ a mark $u$ maps $g_j$ to $\min(g_j,u)$ and transfers $(g_j-u)_+$ to site $j+1$. This update and exponential drift are coordinatewise monotone; the shifted block additionally receives mass transfers from the deleted first site. The classical finite-time coupling of configurations gives convergence to stationarity and proves that $c(i)$ is nondecreasing (the companion strengthens this to strict inequality). The LLN yields $B_m/m^2\to1/4$ in probability. Independent blocks of $\lceil m^2\rceil$ uniforms contain an increasing subsequence of length $m$ with probability at least $1/2$ for all sufficiently large $m$, giving a geometric upper bound on $B_m/\lceil m^2\rceil$ and hence uniform integrability. Consequently $\sum_{i\le m}c(i)=EB_m\sim m^2/4$. The monotone difference-quotient squeeze at $(1\pm\epsilon)m$ yields (1). The companion provides all stationary representation, tightness, and strictness details; no unproved gap regularity is assumed beyond that specific theorem.
+
+\section{Exponential localization of occupancy}
+We first establish the required two-sided concentration in a form convenient for summing over all lengths. Talagrand's convex-distance inequality gives, for an independent-coordinate random vector and a measurable event $A$,
+\[
+ \Pr(A)\Pr(d_T(X,A)\ge t)\le e^{-t^2/4},
+ \tag{2}
+\]
+with convex distance defined by the supremum over nonnegative unit Euclidean weights of the least weighted disagreement distance to $A$. Talagrand already explicitly treats the LIS in \cite[Section 7.1, especially Theorem 7.1.2]{Tal}; we give the short application for precision.
+
+For integers $0\le a<b\le q$, any input with $L_q\ge b$ has a witness of $b$ increasing coordinates. Any input with $L_q\le a$ must disagree in at least $b-a$ of these coordinates, since retaining more than $a$ witness coordinates retains an increasing subsequence. Choose weights $1/\sqrt b$ on the witness and zero elsewhere in the definition of convex distance, and use (2). This proves
+\[
+ \Pr(L_q\le a)\Pr(L_q\ge b)
+ \le \exp(-(b-a)^2/(4b)).
+ \tag{3}
+\]
+The bound is trivial when the first event has probability zero. An integer median $M_q$ of $L_q$ satisfies both $\Pr(L_q\le M_q)\ge1/2$ and $\Pr(L_q\ge M_q)\ge1/2$. The LLN implies $M_q/\sqrt q\to2$: for any fixed positive relative deviation, each exterior probability eventually is less than $1/2$. Thus (3) implies the bounds
+\[
+ \Pr(L_q\ge b)\le2e^{-(b-M_q)^2/(4b)}\quad(b>M_q),
+ \qquad
+ \Pr(L_q\le a)\le2e^{-(M_q-a)^2/(4M_q)}\quad(a<M_q).
+ \tag{4}
+\]
+Again events with impossible thresholds are interpreted as zero.
+
+Fix $0<\epsilon<1$ and let $m=i-1$ (the finitely many cases $m=0$ do not affect the limit). Introduce
+\[
+ q_-=\left\lfloor (1-\epsilon)m^2/4\right\rfloor,\qquad
+ q_+=\left\lceil (1+\epsilon)m^2/4\right\rceil,\qquad
+ p_q=\Pr(L_q=m).
+\]
+For sufficiently large $m$, $q_->0$ and $M_{q_-}\le(1-\delta)m$ for some $\delta>0$ depending only on $\epsilon$. By coupling $L_q$ on one iid infinite sequence and using monotonicity in $q$, for every $q<q_-$,
+\[
+ p_q\le\Pr(L_{q_-}\ge m)\le2e^{-\delta^2m/4}.
+\]
+The lower tail sum is therefore $O_\epsilon(m^2e^{-\delta^2m/4})$.
+
+For all $q\ge q_+$, $m\le2\sqrt q/\sqrt{1+\epsilon}$. Choose $\eta>0$ so that $2-\eta>2/\sqrt{1+\epsilon}$. The median asymptotic gives $(2-\eta)\sqrt q\le M_q\le3\sqrt q$ for every such $q$ once $m$ is sufficiently large. Setting $d=2-\eta-2/\sqrt{1+\epsilon}>0$, (4) now yields
+\[
+ p_q\le\Pr(L_q\le m)\le2e^{-d^2\sqrt q/12}.
+\]
+Summing the decreasing function $e^{-h\sqrt q}$ from $q_+$ to infinity, comparison with the integral and the substitution $x=y^2$ bound this sum by $O_\epsilon((1+m)e^{-h'_\epsilon m})$ for some $h'_\epsilon>0$. Combining the two bounds and reducing the exponent if necessary,
+\[
+ \sum_{q<q_-\ \text{or}\ q>q_+}p_q
+       = O_\epsilon(m^2e^{-c_\epsilon m})
+ \tag{5}
+\]
+for a positive constant $c_\epsilon$. This is a true infinite-tail estimate, not only localization at sample size $n$. Together with (1) it implies
+\[
+ \sum_{q=q_-}^{q_+}p_q = c(i)+O_\epsilon(m^2e^{-c_\epsilon m})
+                     \sim i/2.
+ \tag{6}
+\]
+
+\section{The weighted identity and local profile}
+Aldous--Diaconis \cite[Proposition 9, p. 427]{AD99} proved the exact identity
+\[
+ E S_n(i)=\sum_{k=1}^n\Pr(L_{k-1}=i-1)
+                   \sum_{j=k}^n\frac1j
+          =\sum_{q=0}^{n-1}p_q (H_n-H_q),
+ \tag{7}
+\]
+where $H_q$ is the $q$th harmonic number and $H_0=0$. This identity is not new. It isolates a local LIS occupancy rather than differentiating an integrated asymptotic without justification.
+
+Choose $\epsilon$ small enough that $(1+\epsilon)\theta^2/4<1$. Then for all sufficiently large $n$ the entire window $[q_-,q_+]$ lies in $[0,n-1]$, and $q_-$ is at least a positive multiple of $n$. The harmonic weight on the complement is at most $H_n\le1+\log n$. By (5) the corresponding terms in (7) total at most
+\[
+ O_\epsilon((1+\log n)m^2e^{-c_\epsilon m})=o(\sqrt n),
+\]
+where $m/\sqrt n\to\theta>0$. On the window, the harmonic weight is decreasing in $q$, and the integral comparison for harmonic sums gives uniformly
+\[
+ H_n-H_q=\log(n/q)+O(1/q).
+\]
+The weights at the two endpoints therefore converge to
+\[
+ H_n-H_{q_-}\longrightarrow \log(4/\theta^2)-\log(1-\epsilon),
+ \qquad
+ H_n-H_{q_+}\longrightarrow \log(4/\theta^2)-\log(1+\epsilon).
+\]
+Every $p_q$ is nonnegative. Using (6) and (7), the lower and upper limits of $E S_n(i)/\sqrt n$ lie between
+\[
+ \frac{\theta}{2}\big[\log(4/\theta^2)-\log(1+\epsilon)\big]
+ \quad\text{and}\quad
+ \frac{\theta}{2}\big[\log(4/\theta^2)-\log(1-\epsilon)\big].
+\]
+These bounds hold for every sufficiently small fixed positive $\epsilon$. Letting $\epsilon\downarrow0$ gives the asserted $\theta\log(2/\theta)$.
+
+\section{Prior art and remaining question}
+The LLN, Talagrand localization, exact identity (7), and integrated profile are classical. The local expectation result is obtained from the newly established monotonicity of stationary gap means and its consequence (1), combined with the classical estimates. In particular we do not claim the integrated profile: it is \cite[Theorem 12]{AD99}, generalized by Bachmat \cite[Corollary 5.2, example]{Bachmat} through the Lorentzian geometry of peeling layers.
+
+Searches on December 24, 2026 included the exact Conjecture 11 identification, central patience-sorting pile expectations, local versus integrated pile-size asymptotics, and the World Research State domain. No exact proof of the individual-pile mean limit was identified. Priority remains provisional pending broader literature checking and independent mathematical verification of both manuscripts. The variance assertion in Conjecture 11, and convergence in probability or $L^1$ of the scaled individual pile size itself, are not consequences claimed here. The spatial endpoints $\theta=0,2$ are outside the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{AD99} D. Aldous and P. Diaconis, Longest increasing subsequences: from patience sorting to the Baik--Deift--Johansson theorem, Bull. Amer. Math. Soc. 36 (1999), 413--432, Proposition 9, Conjecture 11, Theorem 12. \url{https://www.stat.berkeley.edu/~aldous/Papers/me86.pdf}.
+\bibitem{Gap} B. Stone (AI-assisted research), Strictly increasing stationary gaps in the Aldous--Diaconis drift--jump process, companion candidate dated December 24, 2026 (independent mathematical review required).
+\bibitem{Tal} M. Talagrand, Concentration of measure and isoperimetric inequalities in product spaces, Publ. Math. IHES 81 (1995), 73--205, Sections 4.1 and 7.1. DOI \url{https://doi.org/10.1007/BF02699376}.
+\bibitem{Bachmat} E. Bachmat, Analysis of disk scheduling, increasing subsequences and space-time geometry, Algorithmica, preprint \url{https://arxiv.org/abs/math/0601025}; see Corollary 5.2 and the unit-square example in \url{https://www.cs.bgu.ac.il/~ebachmat/algorithmica20feb.pdf}.
+\end{thebibliography}
+\end{document}
