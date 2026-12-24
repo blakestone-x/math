@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Recognizing single-peaked profiles on graphs with bounded feedback edge number is in XP}
+\author{Blake Stone\\AI-assisted research manuscript}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Escoffier, Spanjaard and Tydrichov\'a (2024) ask whether recognition of a strict preference profile on a connected graph with $m-1+k$ edges is in XP with parameter $k$, extending tree and pseudotree recognition. We answer their XP question affirmatively, with a deterministic $m^{O(k+1)}\operatorname{poly}(r)$-time algorithm for $m$ alternatives and $r$ rankings. The algorithm first uses a guarded leaf-removal transformation on vertices incident to at most two nonbridge edges. At most two exceptional vertices can lose their nonbridge degree at each cycle-rank decrease, leaving at most $2k$ possible leaves. A second stage guesses a bounded skeleton with monotone path subdivisions relative to a single ranking, and constructs all subdivision paths simultaneously by dynamic programming, testing local constraints for every ranking. The stronger fixed-parameter tractability question is not settled.
+\end{abstract}
+
+\section{Problem}
+Let $V$ be a set of $m$ alternatives and let $\mathcal P=(R_1,\ldots,R_r)$ be a list of strict total orders on $V$. A simple undirected graph $G$ on $V$ is \emph{compatible} with $\mathcal P$ if each nonempty initial segment (prefix) of each order induces a connected subgraph. This is single-peakedness on a graph in the sense of Escoffier, Spanjaard and Tydrichov\'a \cite{EST}. Equivalently, each vertex that is not first in an order has an adjacent vertex preceding it in that order. Indeed, this is precisely the condition that adding successive vertices of the order maintains connectivity.
+
+We ask whether some compatible connected graph has at most $m-1+k$ edges, for a given nonnegative integer $k$. The feedback edge number (cycle rank) of a connected graph is $h(G)=|E(G)|-|V(G)|+1$. Thus the task is to construct a compatible graph with $h(G)\le k$, or report that no such graph exists. The at-most and exact-$m-1+k$ formulations are equivalent when $m-1+k\le\binom m2$, since arbitrary additional edges preserve compatibility; the exact version is otherwise trivially impossible. The instances $m=1$ or $r=0$ (the latter with nonempty $V$) are trivial, so assume $m\ge2$ and $r\ge1$.
+
+\begin{theorem}\label{main}
+There is a deterministic algorithm that finds a compatible connected graph of feedback edge number at most $k$, or correctly reports nonexistence, in time
+\[
+      m^{O(k+1)}\operatorname{poly}(r).
+\]
+Consequently the problem parameterized by $k$ belongs to XP.
+\end{theorem}
+The source \cite[Section 4, pp.\ 11,14 of the arXiv version]{EST} asks explicitly for XP or even FPT. The theorem answers the XP question for all $k$ and does not claim FPT. The source's tree and pseudotree algorithms are prior. Tydrichov\'a's 2023 dissertation \cite[Section 3.5]{Thesis} repeats this XP question and notes leaf identification without preserving the edge budget. The edge-budget-preserving guard below is essential to our extension. The more general subset interconnection design problem \cite{SID}, in which arbitrary hyperedges rather than prefixes of total orders must be connected, is a related but different problem. No result for arbitrary hyperedges is asserted.
+
+\section{Guarded leaf removal}
+For a restricted profile on a current set $W$ of at least two vertices and $v\in W$, let $A(v)$ be the intersection over its rankings of the following sets: if $v$ is first, take the singleton containing the second vertex; otherwise take all vertices preceding $v$. Then
+\begin{equation}\label{eq:dom}
+u\in A(v)\quad\Longleftrightarrow\quad
+\text{each prefix of size at least two containing }v\text{ contains }u.
+\end{equation}
+Indeed the smallest such prefix in a given order either comprises the first two vertices or ends at $v$. This is the possible-leaf-neighbour set used in \cite[Sections 3--4]{EST}.
+
+A necessary condition for $v$ to be a leaf of a compatible graph is that its unique neighbour belongs to $A(v)$. Conversely, if $u\in A(v)$ and a graph on $W\setminus\{v\}$ is compatible with the restricted rankings, adding $v$ with just the edge $uv$ gives a compatible graph on $W$. To see this consider a prefix of the initial rankings: if it contains $v$ and another vertex, it contains $u$, and deleting $v$ is a prefix of the restricted ranking, connected by hypothesis. Prefixes not containing $v$, and singleton prefixes, require no change. Adding a leaf preserves cycle rank.
+
+For a connected simple graph $G$, let $d_\circ(v)$ count the edges incident to $v$ that are not bridges. An edge is a nonbridge if and only if it belongs to a cycle. A vertex has $d_\circ(v)=0$ or $d_\circ(v)\ge2$.
+
+\begin{lemma}\label{reduce}
+Let $G$ be a compatible connected simple graph on $W$, $|W|\ge2$, and suppose $u\in A(v)$ in the current profile. If $d_\circ(v)\le2$, then there is a compatible connected simple graph $G'$ on $W\setminus\{v\}$ with $h(G')\le h(G)$. Moreover, if $h(G')=h(G)$, every surviving vertex $x$ with $d_\circ^G(x)\ge3$ still has $d_\circ^{G'}(x)\ge3$. If the rank drops, it drops by exactly one and at most two surviving vertices can lose their nonbridge degree.
+\end{lemma}
+
+\begin{proof}
+Write $\mathcal C$ for the components of $G-v$. A component $C$ incident with just one neighbour $w$ of $v$ is attached by the bridge $vw$; conversely such an incident bridge leads to a component with exactly one neighbour of $v$. A component incident with at least two neighbours of $v$ attaches by nonbridge edges: paths in $C$ joining these neighbours give a cycle through each corresponding edge. Since $d_\circ(v)\le2$, there is at most one component $C_0$ with more than one neighbour of $v$, and if it exists it contains exactly two such neighbours $a,b$, distinct in our simple graph.
+
+First suppose $u$ belongs to a singly attached component $C_u$, with neighbour $w$. Keep all edges of $G-v$ and replace every former edge $vx$ with $x\ne w$ by $ux$. These new edges do not duplicate existing edges, since $x$ lies in a component other than $C_u$. Exactly one net edge is lost and cycle rank is unchanged. The resulting graph $G'$ is connected since every component outside $C_u$ now attaches to $u$.
+
+To verify compatibility consider a nonempty prefix $P$ of the restricted order. It equals $Q\setminus\{v\}$ for some prefix $Q$ of the original order (for example stop at its last member of $P$). If $v\notin Q$, the original connected induced subgraph is unchanged by deletion of $v$. If $v\in Q$ and $P\ne\emptyset$, then $u\in Q$ by \eqref{eq:dom}. Because $G[Q]$ is connected, its subgraph on $Q\cap C_u$ is connected: any paths between two such vertices may be taken simple, and a simple path cannot enter and leave a singly attached component via the same bridge. The unique attachment vertex $w$ belongs to $Q$ whenever the old graph of the prefix includes any other component (indeed, whenever $v,u\in Q$). Every component of $G[Q\cap C]$ for $C\ne C_u$ has a neighbour $x$ of $v$ in it; otherwise it could not connect to $v$ within $Q$. It is now connected directly to $u$ by the edge $ux$. Hence $G'[P]$ is connected. Cycles of the new graph are exactly cycles wholly within components of $G-v$ and those formerly running through $v$ in a multiply attached component, with $v$ replaced by $u$ in the latter cycles. Edges into the other singly attached components remain bridges. The cycle-incidence status of edges at each surviving vertex, except possibly $u$, is therefore unchanged in the natural replacement; at $u$ it can only increase. This proves the last property in this case.
+
+Second suppose $u\in C_0$, which exists and has neighbours $a,b$. Keep $G-v$, add the edge $ab$ if it is absent, and attach each singly attached component (its unique neighbour $x$ of $v$) by $ux$. The resulting graph is simple, connected, and loses one net edge if $ab$ was absent, or two if it was present. Thus its rank does not increase. For compatibility use the same prefix $Q$ as above. When $v\notin Q$, connectivity is retained. When $v\in Q$ and $P\ne\emptyset$, we have $u\in Q\cap C_0$. Every component of $G[Q\cap C_0]$ contains at least one of $a,b$: otherwise there is no path from it to $v$ in $G[Q]$. Thus there are at most two such components, and when there are two, both $a,b$ occur in $Q$ and the edge $ab$ joins them. All other nonempty restricted components of $Q$ are connected to $u$ by rerouted edges, as in the first case. This verifies the prefix constraints.
+
+If $ab$ was absent, replacing the two-edge path $a,v,b$ by $ab$ is ordinary degree-two suppression in the nonbridge part of $G$ (the other attachments were bridges). All cycles in $C_0$ and those using $a,v,b$ correspond bijectively to cycles in the new nonbridge part: a cycle using the new edge $ab$ expands to that path, and cycles not using it were already present. All other components attach by bridges as before. In particular no surviving nonbridge degree decreases. If $ab$ was present, the rank decreases by one. Every surviving nonbridge edge other than $ab$ still belongs to a cycle: choose an original cycle containing that edge. If the cycle avoids $v$ it survives; if it contains $v$, it uses the path $a,v,b$ and cannot be the triangle $a,v,b,a$, since the chosen surviving edge is not $ab$. Replacing the two-edge path by the already existing edge $ab$ gives a simple cycle still containing the chosen edge. Thus only $a,b$ can have their nonbridge degrees reduced: they lose their edges to $v$ and may lose the nonbridge status of $ab$. All other surviving vertices retain at least their old nonbridge degrees. This proves the additional assertion for a rank drop. These two cases exhaust the possibilities for $u$.
+\end{proof}
+
+\section{Bounded marking search}
+We maintain a current restricted profile on $W$ and a set $B\subseteq W$ of marked vertices, initially empty. Marks prevent future deletion but impose no constraints on the graph sought. Use a fixed deterministic rule to choose an unmarked $v$ with $A(v)\ne\emptyset$, when one exists. At this step branch:
+\begin{enumerate}
+\item choose an arbitrary deterministic $u\in A(v)$, delete $v$ from the rankings, and record the edge $uv$ for eventual reconstruction;
+\item mark $v$ without deleting it.
+\end{enumerate}
+Do not allow more than $b=2k$ marks in a branch. If only one vertex remains, accept that trivial graph; otherwise, when no further unmarked candidate with $A(v)\ne\emptyset$ exists, call the bounded-leaf procedure of the next section on the current profile with leaf bound $b$. Reject any branch that exceeds the mark bound or whose terminal call fails. A successful reduced graph is extended in reverse deletion order by the recorded leaf edges; the remarks preceding Lemma~\ref{reduce} prove its compatibility and preservation of rank. Marks require no reconstruction.
+
+\begin{lemma}\label{branch}
+If the starting profile admits a compatible connected graph of feedback edge number at most $k$, at least one branch reaches its terminal call with a compatible connected graph of rank at most $k$ having at most $b$ leaves.
+\end{lemma}
+\begin{proof}
+Track a witness $G$ along the search, choosing the deletion branch whenever $d_\circ^G(v)\le2$ and updating the witness by Lemma~\ref{reduce}. Otherwise choose the mark branch, retaining the witness. Rank never increases. The number of marks made over the full path is bounded as follows.
+
+At a fixed witness rank $h$, the subgraph consisting of all nonbridge edges and their endpoints is a disjoint union of connected components, each of minimum degree at least two. Write $c$ for its number of components, and $e_\circ,n_\circ$ for its edges and vertices. Its cycle rank $e_\circ-n_\circ+c$ is exactly $h$: all bridge edges are absent from every cycle, and repeatedly removing bridges from the original graph preserves the dimension $|E|-|V|+\#\text{components}$, while discarding isolated vertices also preserves it. Therefore
+\[
+    \sum_{x:d_\circ(x)>0}(d_\circ(x)-2)=2(h-c)\le2h.
+\]
+There are at most $2h$ vertices of nonbridge degree at least three. At the marking time each newly marked vertex has nonbridge degree at least three. Marks are never deleted. At any stage of rank $h$, at most $2h$ marked vertices still have that degree. A marked vertex that now has nonbridge degree below three must previously have passed from degree at least three to degree below three. Lemma~\ref{reduce} shows that such a transition can occur only at a rank drop; furthermore at most two surviving vertices can lose nonbridge degree at any one drop, and each drop is by exactly one. From initial rank at most $k$ to current rank $h$ there are at most $k-h$ drops. Even if some vertices regain high degree later, the number of marked vertices currently below degree three is bounded by the accumulated number of high-to-low transitions, at most $2(k-h)$. Hence at every stage the total number of marks is at most
+\[
+        2h+2(k-h)=2k=b.
+\]
+The tracked branch is never pruned by the mark cap.
+
+If the terminal profile has at least two vertices, every leaf $v$ in its tracked witness has $A(v)\ne\emptyset$ by the necessary leaf condition. Since no unmarked candidate with this property exists at termination, every leaf belongs to $B$. There are at most $b$ leaves, as claimed. A one-vertex terminal graph is accepted directly.
+\end{proof}
+
+Each decision either deletes or marks a previously unmarked vertex, thus the search depth is at most $m$. With deterministic choice of $v,u$, a search path is coded by its sequence of deletion/mark decisions. There are at most $\sum_{i=0}^{b}\binom{m}{i}$ bit strings of length $m$ with at most $b$ marks; shorter paths may be padded with deletions. Distinct terminal paths are prefix-free, so this bound applies to terminals. The total explored nodes, including pruned children, is at most a factor $O(m)$ times this bound. Therefore the search and polynomial-time computations of $A(v)$ cost $m^{O(b+1)}\operatorname{poly}(r)$ apart from terminal calls.
+
+\section{Bounded-leaf recognition by monotone path packing}
+We now give a constructive algorithm for an arbitrary nonempty strict profile on $s\ge2$ vertices that seeks a compatible connected graph with rank at most $k$ and at most $b$ leaves. It runs in time $s^{O(b+k+1)}\operatorname{poly}(r)$.
+
+\subsection{A bounded special set}
+Suppose a witness $H$ exists, with $L\le b$ leaves and rank $h\le k$. Let $D$ be the vertices having degree other than two. The degree sum identity gives
+\[
+ \sum_{\deg(x)\ge3}(\deg(x)-2)=2h-2+L,
+\]
+so $|D|\le 2L+2h$ and $\sum_{x\in D}\deg(x)\le 4L+6h$ (these deliberately loose bounds cover trees and paths as well).
+
+Choose the first ranking and write its order as $<$, with best vertex smallest. Orient every edge of $H$ from its earlier endpoint to its later endpoint in this order. Every vertex except the first has indegree at least one: this follows from compatibility. The first has indegree zero. As the graph has $s-1+h$ edges,
+\[
+ \sum_{x\ne\text{first}}(\operatorname{indeg}(x)-1)=h.
+\]
+There are at most $h$ vertices of indegree at least two. Include in $S$ every vertex of $D$, the first vertex, and all degree-two vertices of indegree two. Then
+\[
+     |S|\le 2b+3k+1,\qquad
+     \sum_{x\in S}\deg(x)\le4b+8k+2.
+\]
+Every vertex outside $S$ has degree two, one earlier and one later neighbour in the distinguished ranking. The graph is therefore a union of monotone paths whose endpoints are in $S$ and internal vertices outside $S$. Indeed, following the unique outgoing edge at internal vertices increases the rank and must terminate at $S$, and the analogous backwards walk decreases rank and also terminates at $S$. Each maximal path is strictly increasing, cannot return to the same endpoint, and has internal vertices disjoint from every other maximal path. Edges directly joining specials are paths of length one. There are at most $2b+4k+1$ paths, by the degree sum bound on $S$.
+
+\subsection{Guessing the skeleton and its boundary data}
+Enumerate every nonempty $S$ of size at most $2b+3k+1$ containing the first vertex. For each $S$, enumerate a list of at most $2b+4k+1$ directed abstract edges between distinct vertices of $S$, always from earlier to later, allowing repeated endpoint pairs. Each listed edge represents one monotone path. We only retain connected undirected skeletons. (An isolated vertex is allowed only when the entire graph consists of one vertex, which was already handled.) For each path, guess either that it is a direct edge, or its first and last internal vertices from $W\setminus S$, in their required rank interval. These internal guesses can coincide for a single path if its internal sequence has length one. No internal vertex may be guessed for two different paths. Distinct direct edges with the same endpoints are prohibited, ensuring simple-graph output. Reject lists having more than $b$ special vertices of skeleton degree one. The total number of guesses is $s^{O(b+k+1)}$ up to a computable factor depending only on $b+k$; if desired these bounds may be capped by natural maxima for graphs on $s$ vertices.
+
+The guessed boundary data determine exactly the neighbours of each special vertex. Verify that each special not first in any given ranking has at least one of these neighbours earlier in that ranking. This is the local compatibility requirement at specials. The number of edges in any completed graph is
+\[
+       (s-|S|)+p,
+\]
+where $p$ is the number of listed paths, since a path with $q$ internal vertices has $q+1$ edges. Reject if $p-|S|+1>k$. With connected skeleton, the completed graph will be connected and have this rank. All leaves will be specials, so the previous leaf count test is sufficient.
+
+\subsection{Simultaneous path subdivision}
+Process the vertices of $W\setminus S$ in increasing order of the distinguished ranking. Assign each to exactly one of the listed nondirect paths. For every such path from special $a$ to special $c$, the assignments must be strictly between $a,c$ in rank, and the guessed first and last internal vertices must be honoured. This can be tested incrementally: keep the first guess as a forced initial assignment, prohibit placing vertices before that first guess or after the last guess, and insist the guessed boundary vertices are assigned to their specified path. At completion verify all boundary guesses were used. For each active path maintain its most recently appended vertex and its predecessor, allowing an empty state (the start is $a$). When processing a new vertex $z$ and tentatively appending it to a path, check that the previous internal vertex $y$ satisfies every ranking in which it is not first: at least one of its predecessor in the path and $z$ must precede $y$ in that ranking. These are precisely its two eventual graph neighbours. No check at the special $a$ is needed since its neighbours were already verified. Update the two stored vertices. At the end append each terminal special $c$ and perform the same check on the last internal vertex of its path; direct edges need no subdivision checks. Empty nondirect paths are prohibited.
+
+There are at most $(s+1)^{2p}$ state tuples up to a constant factor per path for empty states and boundary progress. At each step there are at most $p$ choices of path, and each local check reads the $r$ ranking positions (precomputed). Thus a standard Boolean reachability dynamic program over these tuples and the $s$ stages takes $s^{O(p+1)}\operatorname{poly}(r)$ time. Storing predecessor decisions reconstructs a complete assignment if one exists.
+
+The tests are sound: every regular vertex has degree two with its verified local constraints, every special has its verified neighbours, paths are vertex-disjoint internally and all vertices are used, and the edge count, connectedness and leaf conditions hold. They are complete: the true witness supplies a set $S$, skeleton and boundary data among the enumerated guesses, and its monotone path membership decisions are accepted at every stage. This establishes the claimed bounded-leaf recognition bound.
+
+\section{Conclusion of the algorithm}
+Apply the bounded-leaf procedure with $b=2k$ at all terminal branches. Lemma~\ref{branch} ensures that whenever a full witness exists, a terminal subproblem has a bounded-leaf witness. Conversely, successful terminal reconstruction gives a compatible graph of the permitted rank for the original profile. The running time bounds multiply to $m^{O(k+1)}\operatorname{poly}(r)$, proving Theorem~\ref{main}. Computable factors solely in $k$ can be absorbed into this XP expression: assume $k\le\binom m2-m+1$ (otherwise a complete graph is an immediate witness), and cap enumeration counts by the number of possible actual candidates or paths. Equivalently, an explicit bound $f(k)m^{O(k+1)}\operatorname{poly}(r)$ already suffices for XP, with no need for the absorption.
+
+The two essential ingredients are the new nonbridge-degree guard with rank-drop amortized marking, and the distinguished-ranking monotone decomposition, which permits polynomial-time dynamic programming when the number of leaves and independent cycles is bounded. We do not claim that the proof supplies an FPT algorithm or a solution for arbitrary hypergraph supports.
+
+\begin{thebibliography}{9}
+\bibitem{EST} B. Escoffier, O. Spanjaard, and M. Tydrichov\'a, \emph{Recognizing single-peaked preferences on an arbitrary graph: Complexity and algorithms}, Discrete Applied Mathematics 348 (2024), 301--319. \url{https://doi.org/10.1016/j.dam.2024.02.009}. Preprint \url{https://arxiv.org/abs/2004.13602}, Section 4.
+\bibitem{Thesis} M. Tydrichov\'a, dissertation (2023), Chapter 3, Section 3.5, \url{https://magdalena.tydrichova.pages.centralesupelec.fr/website/these_magdalena_tydrichova.pdf}.
+\bibitem{SID} J. Chen, C. Komusiewicz, R. Niedermeier, M. Sorge, O. Such\'y, and M. Weller, \emph{Polynomial-time data reduction for the subset interconnection design problem}, SIAM Journal on Discrete Mathematics 29 (2015), 1--25. \url{https://doi.org/10.1137/140955057}.
+\end{thebibliography}
+\end{document}

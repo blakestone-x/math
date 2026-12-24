@@ -1,0 +1,6 @@
+# Primary source and attribution
+
+- Escoffier, Spanjaard and Tydrichová, *Recognizing single-peaked preferences on an arbitrary graph*, arXiv:2004.13602 / Discrete Applied Mathematics 348 (2024), Section 4 (arXiv pp.11,14), explicitly asks whether recognition parameterized by k, edges beyond a spanning tree, is in XP or FPT. Tree/pseudotree recognition is prior, not claimed.
+- Tydrichová's 2023 dissertation §3.5 repeats the question. Chen et al. (SIDMA 2015), general Subset Interconnection Design: known parameter combinations and open feedback-edge-only issue credited; arbitrary hyperedge supports are not claimed by the strict-ranking result.
+- Herrendorf–Komusiewicz–Morawietz–Sommer arXiv:2402.15494v1, §4/conclusion p31, asks the general unweighted clique-host Connectivity NWS question at constant feedback-edge parameter; its host-restricted/weighted para-NP-hardness and Stars NWS results are distinct. The present result applies to strict-ranking prefixes, not arbitrary hyperedge input.
+- Direct current WRS archive screening of 12,195 entries for source ID, author, single-peaked, cyclomatic/feedback edge and subset induced connectivity found only unrelated WRS-P010450, source 2611.02325. Conventional primary searches found no matching strict-profile XP algorithm. Priority provisional, not exhaustive.

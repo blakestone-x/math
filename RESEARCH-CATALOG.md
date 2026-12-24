@@ -18,6 +18,14 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Single-peaked preference recognition on bounded-feedback-edge graphs is in XP](Optimization/Escoffier-Spanjaard-Tydrichova-Feedback-Edge-XP-20261224/README.md)
+
+Answers the 2024 XP question with constructive m^{O(k+1)} poly(r) algorithm via guarded leaf suppression, 2k marks and monotone skeleton DP. FPT and general hypergraph recognition remain open. Internally independently audited; priority provisional.
+
+## [Compactly perturbed convolution: norm attainment beyond Hilbert input](Analysis/Kalachev-Sadov-All-Exponent-Compact-Convolution-Norm-Attainment-20261224/README.md)
+
+All interior pairs 1<p<s<∞: arbitrarily small rank-one Gaussian norm-preserving nonattainment, strict norm increase ensures attainment and compact maximizing sequences; abstract two-sided local convergence criterion. Earlier Hilbert and dual-norming group arguments explicitly credited. Internally independently audited; priority provisional.
+
 ## [Promised Dicke perfect-matching universality: node-induced recognition](Graph-Theory/Gajjala-Ray-Thilikos-Dicke-Promised-Node-Induced-Recognition-20261224/README.md)
 
 Exact structural polynomial-time recognition for node-induced promised graphs, including at most one brick. Binary or bichromatic dichotomy, factor-criticality and directed connectivity; classical/recent antecedents credited. Multibrick unrestricted promise remains open. Internally independently audited; priority provisional.
