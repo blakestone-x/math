@@ -390,6 +390,38 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Exact corrected common-onset criterion for expander percolation](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Local-Limit-Critical-Continuity-Corrected-Onset-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+After the cubic counterexample, candidate necessary-and-sufficient replacement: common onset exists iff the percolation critical parameter is continuous on the compact set of subsequential local weak limit laws. Uniform exponential fixed-offset errors and onset uniqueness. BNP, Sarkar extremality and single-limit onset, ABS2 locality prior explicitly credited; discontinuity is across distinct ergodic limit laws.
+
+[Manuscript PDF](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Local-Limit-Critical-Continuity-Corrected-Onset-20261224/paper.pdf) · [Audit 1](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Local-Limit-Critical-Continuity-Corrected-Onset-20261224/AUDIT-1.md) · [Audit 2](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Local-Limit-Critical-Continuity-Corrected-Onset-20261224/AUDIT-2.md)
+
+## [Joint nondegenerate Gaussian fluctuations for high-inverse-temperature pinning](Probability/Torri-Heavy-Tailed-Pinning-Joint-Contact-Energy-Defect-Nondegenerate-CLT-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Continuum optimizer: joint central limit theorem for contact number and energy defect, with explicit absolutely summable stationary covariance and strict positive definiteness. Proof uses all local moments, stretched-exponential stabilization, independent blocks, finite-boundary comparison and masked marks. Relies on separately audited finite optimizer and high inverse temperature density companions. No finite polymer limit exchange.
+
+[Manuscript PDF](Probability/Torri-Heavy-Tailed-Pinning-Joint-Contact-Energy-Defect-Nondegenerate-CLT-20261224/paper.pdf) · [Audit 1](Probability/Torri-Heavy-Tailed-Pinning-Joint-Contact-Energy-Defect-Nondegenerate-CLT-20261224/AUDIT-1.md) · [Audit 2](Probability/Torri-Heavy-Tailed-Pinning-Joint-Contact-Energy-Defect-Nondegenerate-CLT-20261224/AUDIT-2.md)
+
+## [Local solvability of projection affine Minkowski problem at every positive-curvature body](Geometry/Cai-Leng-Wu-Xi-Projection-Affine-Minkowski-Arbitrary-Positive-Curvature-Local-Inverse-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Extends prior packet's near-ellipsoid inverse to every C²,α positive-curvature support, with unique solution modulo translations, C¹ local inverse and all higher fixed Hölder orders. Strict Hessian via classical Hilbert–Brunn–Minkowski spectral equality and Fredholm centered range. Scalar inequality prior Zhao–Cheung credited. Does not contradict nonexistence for curvature-degenerate data; no global arbitrary positive-data existence.
+
+[Manuscript PDF](Geometry/Cai-Leng-Wu-Xi-Projection-Affine-Minkowski-Arbitrary-Positive-Curvature-Local-Inverse-20261224/paper.pdf) · [Audit 1](Geometry/Cai-Leng-Wu-Xi-Projection-Affine-Minkowski-Arbitrary-Positive-Curvature-Local-Inverse-20261224/AUDIT-1.md) · [Audit 2](Geometry/Cai-Leng-Wu-Xi-Projection-Affine-Minkowski-Arbitrary-Positive-Curvature-Local-Inverse-20261224/AUDIT-2.md)
+
+## [Perimeter-minimal planar Skorokhod embedding: stability, instability and certified rational approximation](Probability/Boudabra-PSEP-Perimeter-Stability-Instability-Certified-Finite-Rational-Approximation-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate answers Boudabra's stability and rigorous numerical approximation questions: weak lower semicontinuity, strong H¹ derivative and disk convergence for minimizing sequences, sufficient law-continuity criteria, universal failure of upper semicontinuity even through smooth finite-cost compactly supported densities, and certified finite rational polynomial enumeration with relaxed Wasserstein constraints. Prior asieke accepted formal central implication and Binder–Rojas–Yampolsky Brownian stability credited and distinguished. No exact finite-stage law, rate or finite decision of infinite optimum.
+
+[Manuscript PDF](Probability/Boudabra-PSEP-Perimeter-Stability-Instability-Certified-Finite-Rational-Approximation-20261224/paper.pdf) · [Audit 1](Probability/Boudabra-PSEP-Perimeter-Stability-Instability-Certified-Finite-Rational-Approximation-20261224/AUDIT-1.md) · [Audit 2](Probability/Boudabra-PSEP-Perimeter-Stability-Instability-Certified-Finite-Rational-Approximation-20261224/AUDIT-2.md)
+
 ## [Critical exponential tilt: Poisson-pinned stable regenerative bridges](Probability/Torri-Critical-Exponential-Tilt-Poisson-Pinned-Stable-Regenerative-Bridges-20261224/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
