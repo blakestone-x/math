@@ -18,6 +18,14 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Finite Voronoi decompositions: maximal-cell dichotomy and hyperbolic survival](Graph-Theory/Finucane-Voronoi-Maximal-Cells-Hyperbolic-Survival-20261224/README.md)
+
+Answers 2013 Q7, nonlinear growth iff unbounded simultaneous infinite weak cells, including arbitrarily separated sites; hyperbolic survival infinity precisely infinite boundary, elementary case two. Broader Q3 divergence-rate and arbitrary disjoint tie-breaking not claimed. Internally independently audited; priority provisional.
+
+## [AE-regular interval matrices: co-existential-real completeness](Optimization/Hladik-AE-Regularity-Exact-Real-Complexity-20261224/README.md)
+
+Exact real-complexity classification in disjoint independent universal/existential interval-entry model, even one rectangular universal block and fixed existential intervals. Classical all-mask criterion and source Conjs1–2 credited, not first solutions. Internally independently audited; priority provisional.
+
 ## [Frozen-boundary heat diffusion: both 2015 conjectures and hydrodynamic limit](Probability/Florescu-Ganguly-Peres-Spencer-Frozen-Diffusion-Hydrodynamic-Limit-20261224/README.md)
 
 Unconditional Gaussian-plus-two-atoms profile and moving cutoff for original deterministic model; simultaneous empirical particle/time limit, without rate relation. Original conditional profile credited; only stated one-dimensional discrete model. Internally independently audited; priority provisional.

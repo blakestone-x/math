@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ER}{\exists\mathbb R}
+\title{An exact rectangle criterion and real-complexity classification for AE regularity of interval matrices}
+\author{Blake Stone (AI-assisted research candidate)}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hlad\'ik (2017/2018) asks for characterizations of strongly singular and AE-regular interval matrices and records a co-NP-hardness lower bound for the latter. We give an exact rank criterion for arbitrary disjoint universal/existential entry masks and prove that deciding AE regularity of rational interval matrices is co-\(\ER\)-complete, even when the existential entries form the complement of one rectangular universal block and all have interval \([-1,1]\). The rank criterion follows from a vector-space transversal argument (equivalently the classical maximum-rank completion theorem), so the two original conjectures and the polynomial algorithm in the purely existential case are credited consequences of classical completion theory, not first discoveries. The new candidate contribution is the exact real-complexity classification for mixed quantification, including an explicit bounded interval rank gadget.
+\end{abstract}
+
+\section{Setting and classical rank criterion}
+Every entry of an \(n\times n\) matrix has its own nonempty closed real interval, and every position is assigned either universal or existential quantification. All entries are independent choices; we make no assertion for correlated choices or symmetric shared variables. This is the disjoint split used by Hlad\'ik \cite[Definition 1, Sections 2--4]{h}. The matrix is AE regular if for every realization of all universal entries there exists a realization of all existential entries for which the determinant is nonzero. Let \(F\) be the set of existential positions whose intervals have positive width. Treat all other positions, including singleton existential intervals, as specified temporarily when a universal realization is fixed. A rectangle \(I\times J\) is called fixed if it does not meet \(F\). Empty sets are permitted.
+
+\begin{lemma}[Classical completion criterion, in the needed form]\label{lem}
+Given specified real entries outside \(F\), and independent nondegenerate intervals at positions in \(F\), there exists a nonsingular completion within those intervals if and only if
+\[
+ \operatorname{rank} A[I,J]\ \geq\ |I|+|J|-n
+ \qquad\text{for every fixed rectangle }I\times J. \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+Necessity follows since adding a row or a column increases rank by at most one. For a self-contained sufficiency argument, let \(S_j\) be the allowed vectors for column \(j\), and let \(W_j=\operatorname{span}S_j\). We use the vector-space transversal criterion: independent representatives \(w_j\in W_j\) exist if and only if
+\(\dim\sum_{j\in J}W_j\ge |J|\) for all \(J\).
+Necessity is immediate. For sufficiency, induct on the number of subspaces. If a nonempty proper subset \(J\) is tight, apply induction inside \(J\); its chosen vectors span \(\sum_{j\in J}W_j\). Quotient by this span. The remaining subspaces meet the same dimension criterion because the original condition on \(J\cup T\) gives dimension at least \(|J|+|T|\). Apply induction in the quotient and concatenate the representatives. If no nonempty proper subset is tight, choose a nonzero vector in any one subspace and quotient by its span. Every nonempty subset of remaining subspaces was proper and had dimension at least its cardinality plus one; thus the criterion survives quotienting. Again apply induction. The zero-subspace base case (no indices) is vacuous; the one-index case is immediate.
+
+For a column set \(J\), let \(U\) be the rows containing at least one free position in these columns, and put \(I=[n]\setminus U\). The sum of the column spans contains each coordinate unit vector at rows in \(U\), because two allowed columns differing only in that coordinate have a nonzero difference. On projecting onto the \(I\) coordinates, the allowed columns are exactly the prescribed column vectors of \(A[I,J]\). Consequently
+\[
+ \dim\sum_{j\in J}W_j=|U|+\operatorname{rank} A[I,J].
+\]
+Condition (1) implies the transversal criterion for every \(J\). Independent \(w_j\in W_j\) can each be written as a finite linear combination of actual allowed columns. Multilinearity of the determinant in these combinations shows that at least one tuple of actual allowed columns has nonzero determinant. Their entries can be chosen independently, so this is an allowed completion.
+\end{proof}
+
+The underlying maximum-rank completion theorem is classical (Cohen--Johnson--Rodman--Woerdeman \cite{cjrw}, Geelen \cite{geelen}); the preceding short argument also works directly for any independent non-singleton sets of allowed real entries and singleton specified entries. Rubei \cite[Section 1, Theorem 16]{rubei} explicitly studies the connection with strongly singular interval and subset matrices. We credit this mathematics rather than claiming novelty for the purely existential consequence.
+
+\begin{theorem}[All-mask criterion]\label{crit}
+A disjointly quantified interval matrix is AE regular if and only if every fixed rectangle \(I\times J\) has rank at least \(|I|+|J|-n\) for every realization of its interval entries.
+\end{theorem}
+\begin{proof}
+Apply Lemma \ref{lem} for each universal realization. The condition that a rectangle avoids \(F\) depends only on the input mask, and a realization on such a rectangle extends to the full universal mask by independence and nonemptiness of the remaining intervals. Singleton existential entries are already fixed. Universal quantification therefore distributes over all these rectangle conditions, in either direction.
+\end{proof}
+
+\begin{corollary}[Source conjectures and purely existential algorithm]
+Hlad\'ik's Conjectures 1 and 2 are true as stated. For rational endpoints the purely existential strong singularity problem is decidable in deterministic polynomial time.
+\end{corollary}
+\begin{proof}
+For Conjecture 1 all nondegenerate intervals are existential. Failure of (1) says there is a degenerate-entry rectangle of size \(k\times l\) with rank strictly below \(k+l-n\). If deficiency \(k+l-n-\operatorname{rank}\) exceeds one, remove rows successively (each removal changes deficiency by zero or minus one) until the deficiency first reaches one; this happens before or when there are no rows, at which time deficiency is nonpositive. This yields precisely the rank equality stated in the conjecture. Conversely the equality violates (1).
+
+For Conjecture 2 write the matrix as \(\begin{pmatrix}B^\forall&D^\exists\\C^\forall&E^\forall\end{pmatrix}\), with every entry of \(D^\exists\) of positive width. The two full-rank conditions are necessary since the left columns and bottom rows are fixed entirely. Conversely, each fixed rectangle is contained either in the left-column strip or the bottom-row strip. In a given realization, full column rank of the left strip means any subset \(J\) of its columns is independent across all \(n\) rows. Retaining just \(I\) reduces rank by at most \(n-|I|\), giving (1). Full row rank of the bottom strip gives the identical argument with rows and columns exchanged. Theorem \ref{crit} proves sufficiency uniformly.
+
+For the purely existential polynomial algorithm, in each column create the rational lower-endpoint column and one additional column for every positive-width entry, obtained by changing only that entry to its upper endpoint. These at most \(n+1\) vectors span its entire allowed column space. On the union of the labelled candidate columns, use linear independence over \(\mathbb Q\) as one matroid and at most one vector of each column label as the other (a partition matroid). The maximum common independent set is computable by deterministic matroid intersection using exact rational rank tests \cite{geelen,edmonds}. It has size \(n\) exactly when a nonsingular allowed completion exists, by the same multilinearity argument (or by the fact that these candidate vectors span the columns). The algorithm uses polynomially many candidate columns, polynomially bounded rational input bit lengths and polynomial-time rank tests. This is an application of classical rank completion algorithms, not a novel general matroid intersection theorem.
+\end{proof}
+
+\section{Collapse to the universal theory of the reals}
+All input endpoints henceforth are rationals encoded in binary; matrices are explicitly given. Write \(\ER\) for polynomial-time many-one reductions to the existential first-order theory of the real field, and co-\(\ER\) for the complementary class.
+
+\begin{theorem}\label{upper}
+AE regularity belongs to co-\(\ER\).
+\end{theorem}
+\begin{proof}
+By Theorem \ref{crit}, non-AE-regularity is existence of a fixed rectangle with an allowed realization of rank less than \(|I|+|J|-n\). Here is a polynomial-size existential real formula. Choose real selector variables \(s_i,t_j\), each satisfying \(z(z-1)=0\); select a row when \(s_i=1\), a column when \(t_j=1\). Impose \(s_it_j=0\) for every entry of \(F\). Choose matrix entries \(a_{ij}\) independently in their input intervals (free entries will be discarded). For each integer \(d\in\{0,\dots,n-1\}\), make one disjunct imposing
+\[
+ \sum_i s_i+\sum_jt_j\ge n+d+1,\qquad
+ s_i a_{ij}t_j=(XY)_{ij}\quad(1\le i,j\le n)
+\]
+with existential \(X\in\R^{n\times d},Y\in\R^{d\times n}\). At \(d=0\) the product means zero. The masked matrix has the same rank as the selected rectangle, and a real matrix factors through dimension \(d\) exactly when its rank is at most \(d\). Thus a disjunct holds exactly when a deficiency witness of rank at most \(d\) exists; a deficient rectangle provides a witness with \(d\) equal to its rank. There are only \(n\) disjuncts, each of polynomial size; all arithmetic equations and interval inequalities have degree bounded and rational coefficients. Existential quantifiers can be pulled outside the finite disjunction using separate auxiliary variables if needed. This is an \(\ER\) description of non-AE-regularity.
+\end{proof}
+
+\section{Bounded interval minimum rank is \(\ER\)-hard}
+A useful intermediate reduction avoids unbounded variables or strict inequalities. Use the \(\ER\)-complete problem ETR-INV of Abrahamsen--Adamaszek--Miltzow \cite[Section 3, Definition 5 in arXiv version]{aam}: variables \(x_1,\dots,x_v\in[1/2,2]\), with equations of types \(x_i=1\), \(x_i+x_j=x_l\), \(x_ix_j=1\), where indices may repeat. We may assume \(v\ge1\) (adding an unused variable does not change satisfiability).
+Let \(k=2v+1\), and label \(k\) coordinates by \(t,p_1,\dots,p_v,q_1,\dots,q_v\). Construct a rectangular interval matrix
+\[
+ H=\begin{pmatrix}I_k&V\\U&Z\end{pmatrix}. \tag{2}
+\]
+Here \(U,V\) are interval matrices with entries specified below. All unspecified coordinates in each named row of \(U\) or column of \(V\) are fixed zero. An entry designated variable is its own independent interval \([1/2,2]\). Independence is important: repeating a variable symbol in the discussion does not identify two different interval positions. Required equalities will be enforced by fixed entries of \(Z\).
+
+\paragraph{Reference row and copy columns.}
+The row \(R\) of \(U\) has coordinate \(t=1\), variable at each \(p_i\), and zeros at all \(q_i\). Denote its \(p_i\)-entry by \(x_i\). For every \(j\), include a column \(T_j\) of \(V\) with variable \(\tau_j\) at \(t\), and values \(-1\) at \(p_j,q_j\). Set
+\(Z[R,T_j]=0\).
+In any realization with \(Z=UV\), this enforces \(\tau_j=x_j\). These are the only designated \(Z[R,T_j]\) constraints.
+
+\paragraph{Constants and sums.}
+For each equation \(x_i=1\), include a fresh column \(L=e_{p_i}\) of \(V\), and set \(Z[R,L]=1\). For each addition \(x_i+x_j=x_l\), include a fresh column \(L=e_{p_i}+e_{p_j}-e_{p_l}\), setting \(Z[R,L]=0\). Repeated indices simply add integer coefficients, with absolute values at most two. These constraints encode exactly the corresponding linear equations.
+
+\paragraph{Inversion.}
+For each equation \(x_i x_j=1\), introduce a fresh row \(S\) of \(U\) and a fresh column \(C\) of \(V\). Row \(S\) has value one at \(t\), one at \(p_i\), and a variable \(s\) at \(q_j\). Column \(C\) has a variable \(y\) at \(p_i\), value \(-1\) at \(q_j\), and zeros elsewhere. Prescribe
+\[
+ Z[S,T_j]=-\mathbf1_{i=j},\qquad Z[S,C]=0,\qquad Z[R,C]=1.
+\]
+Indeed \(S\cdot T_j=\tau_j-s-\mathbf1_{i=j}\), so the first constraint makes \(s=\tau_j=x_j\). The second is \(y-s=0\), and the third is \(x_i y=1\). This works unchanged for \(i=j\). Different equations have separate rows and columns, so none of the prescribed entries conflict.
+
+All remaining entries of \(Z\) are intervals \([-6,6]\). This is large enough for every dot product: either row is \(R\) (entries of absolute value at most two, zero at \(q\)-positions), or some \(S\) (three entries of absolute value at most two). Each \(T_j\) has at most three entries of absolute values at most \(2,1,1\); row \(R\) has value one at \(t\), so \(|R\cdot T_j|\le4\). Row \(S\) has value one at \(t\) and every other coefficient lies in \([-2,2]\), so \(|S\cdot T_j|\le6\). For a linear column \(L\) the sum of absolute coefficients is at most three, hence the product has absolute value at most six. For an inversion column \(C\) the sum of absolute coefficients is at most three, hence the same bound holds. These are all types of columns.
+
+\begin{lemma}\label{hardmin}
+It is \(\ER\)-hard to decide whether a rational rectangular interval matrix contains a matrix of rank at most a given integer \(k\), even when both dimensions exceed \(k\) and all entries are singleton intervals over a fixed finite set of integers, or \([1/2,2]\), or \([-6,6]\).
+\end{lemma}
+\begin{proof}
+Use (2). Its dimensions are \(p=k+\#\{\text{rows of }U\}\) and \(q=k+\#\{\text{columns of }V\}\), each strictly greater than \(k\) because \(R\) and the \(T_j\) exist. The block identity gives
+\[
+ \operatorname{rank}H=k+\operatorname{rank}(Z-UV)
+\]
+by elementary invertible block elimination. Thus rank at most \(k\) is equivalent to \(Z=UV\). If such a realization exists, the prescribed entries of \(Z\) enforce every ETR-INV equation on the variables at the reference row, which are in the correct interval. Conversely a satisfying assignment determines the reference and all copies \(s,\tau,y\) in the permitted intervals; define \(Z=UV\). All prescribed entries then take their required values, and all other entries belong to \([-6,6]\) by the preceding bounds. Therefore \(H\) has rank \(k\). The construction has polynomial size, and the integer singleton entries are among \(\{-2,-1,0,1,2\}\). This is a polynomial-time many-one reduction.
+\end{proof}
+
+The general minimum-rank completion problem has classical hardness and universality results. Here the explicit construction is used only for the bounded independent-interval version needed below; no priority claim is made for unrestricted low-rank matrix completion hardness.
+
+\section{Matching lower bound for mixed AE regularity}
+\begin{theorem}\label{hardae}
+Deciding non-AE-regularity is \(\ER\)-complete, and AE regularity is co-\(\ER\)-complete, even when all universally quantified entries occupy a single rectangular block and every other position is existential with interval \([-1,1]\). In the hardness reduction, all rational endpoints lie in a fixed finite set independent of input size.
+\end{theorem}
+\begin{proof}
+Membership is Theorem \ref{upper}. For hardness take the interval matrix \(H\) of Lemma \ref{hardmin}, of dimensions \(p,q>k\). Set \(n=p+q-k-1\), which satisfies \(n\ge p,q\). Form an \(n\times n\) interval matrix with \(H\) as its upper-left \(p\times q\) block, every position of this block universally quantified, and each remaining position existential with interval \([-1,1]\). The construction is polynomial. If a realization \(H_0\) has rank at most \(k\), the fixed rectangle \(H_0\) violates (1), because its required rank is \(p+q-n=k+1\); hence the matrix is not AE regular.
+
+Conversely fix any realization \(H_0\) of rank at least \(k+1\). A nonempty fixed rectangle with nonempty row and column sets lies entirely within the \(p\times q\) block: every entry outside that block is existential and nondegenerate. If it has \(r\) rows and \(c\) columns, its rank is at least
+\[
+ \operatorname{rank}H_0-(p-r)-(q-c)
+ \ \ge k+1-p-q+r+c=r+c-n,
+\]
+as deleting a row or column decreases rank by at most one. Rectangles with an empty row or column set satisfy (1) trivially. Therefore every fixed rectangle satisfies (1), and the chosen universal realization admits a nonsingular completion inside the existential intervals. If no realization of \(H\) has rank at most \(k\), this holds for every universal realization. We have proved non-AE-regularity if and only if Lemma \ref{hardmin}'s minimum-rank instance is yes. Together with membership, the stated completeness follows.
+\end{proof}
+
+\section{Scope and verification}
+The source paper states a co-NP-hardness lower bound for general AE regularity and leaves general characterization difficult. Theorems \ref{crit}, \ref{upper}, and \ref{hardae} provide an all-mask criterion and an exact complexity class. This does not claim a polynomial-time decision procedure in the mixed case, nor a separation of \(\ER\) from NP (not known). The all-existential maximum-rank theory, two conjecture corollaries, and polynomial algorithm are consequences of classical completion theory. The candidate contribution is the co-\(\ER\)-classification, with a construction that uses only independent bounded intervals and the original disjoint quantifier model.
+
+Current prior searching and external peer review remain distinct from the mathematical arguments. No Lean verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{h} M. Hlad\'ik, AE regularity of interval matrices, Electronic Journal of Linear Algebra 33 (2018), 137--146, DOI \url{https://doi.org/10.13001/1081-3810.3705}. ArXiv \url{https://arxiv.org/abs/1707.02102}, Definition 1, Conjectures 1 and 2 and Questions in Section 2.
+\bibitem{cjrw} N. Cohen, C. R. Johnson, L. Rodman, H. J. Woerdeman, Ranks of completions of partial matrices, Operator Theory: Advances and Applications 40 (1989), 165--185.
+\bibitem{geelen} J. F. Geelen, Maximum rank matrix completion, Linear Algebra and its Applications 288 (1999), 211--217, \url{https://doi.org/10.1016/S0024-3795(98)10210-0}.
+\bibitem{edmonds} J. Edmonds, Matroid intersection, Annals of Discrete Mathematics 4 (1979), 39--49.
+\bibitem{rubei} E. Rubei, Generalization of real interval matrices to other fields, Electronic Journal of Linear Algebra 35 (2019), 285--296, \url{https://emis.de/ft/34645}.
+\bibitem{aam} M. Abrahamsen, A. Adamaszek, T. Miltzow, The art gallery problem is \(\ER\)-complete, Journal of the ACM 69(1) (2022), Article 4, DOI \url{https://doi.org/10.1145/3486220}, arXiv \url{https://arxiv.org/abs/1704.06969}.
+\end{thebibliography}
+\end{document}
