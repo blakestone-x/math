@@ -182,6 +182,14 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Universal Var(M)+EM≤n²H_n^(2), asymptotically sharp max/n²→π²/6 in all three notions for all n. Proposed complete/star standard maximizers disproved for sufficiently large n. Entropy tensorization and codeword witnesses; no exact finite-order maxima or minima. No external review or definitive priority claim.
 
+## [Deterministic coherent systems: exact exponential variance envelope](Probability/Beska-Rychlik-Deterministic-Reliability-Dispersive-Envelope-20261224/README.md)
+
+**Internally audited:** For all n deterministic coherent systems with iid Exp components, series≤disp T≤disp parallel; exact minimum and maximum variance, uniqueness. Resolves 2012 Metrika Example2 gap for n≥6 (primary p886 independently checked). Excludes randomized mixed systems; DFR transport extension with prior uncertainty. No external review or definitive priority claim.
+
+## [Sharp random resolving thresholds for all fixed connected Cartesian bases](Graph-Theory/Cartesian-Powers-General-Base-Sharp-Random-Resolving-Threshold-20261224/README.md)
+
+**Internally audited:** For every fixed finite connected nontrivial base graph F, all three random global resolving times are asymptotic to (2 ln M)d/ln d in probability and L1, where M is the number of distinct vertex distance-difference patterns including zero. General balanced lattice, joint local CLT/second-moment method. Subsumes Hamming and hypercube family; Erdős–Rényi 1963 binary upper and Jiang–Polyanskii deterministic Cartesian theory credited. No deterministic optimal metric dimension claim. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.

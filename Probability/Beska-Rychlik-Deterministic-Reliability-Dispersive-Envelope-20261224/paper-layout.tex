@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\setlength{\emergencystretch}{4em}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp dispersive bounds for deterministic reliability systems with exponential lifetimes}
+\author{Blake Stone}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish a universal dispersive-order comparison between the lifetimes of the series system, any deterministic coherent system, and the parallel system on the same number of independent exponential components. In particular the parallel system uniquely maximizes lifetime variance, resolving the case of arbitrary size left undecided in Example 2 of Be\'ska, Jasi\'nski, Rychlik and Spryszy\'nski (2012). The upper bound follows from entropy tensorization for a monotone Boolean function and an inverse-distribution derivative comparison. The result extends by an increasing convex time change to independent identically distributed component lifetimes with decreasing failure rate. We distinguish deterministic systems from externally randomized mixtures, for which the asserted upper bound is false.
+\end{abstract}
+
+\section{Statement and historical scope}
+A deterministic failure rule is an increasing Boolean function $g:\{0,1\}^n\to\{0,1\}$ with $g(0)=0$, $g(1)=1$, where $1$ means failed and output $1$ means system failure. We do not require every component to be relevant; in particular all coherent systems in the usual stronger sense are included. For component lifetimes $X_1,\ldots,X_n$, the system lifetime is
+\[
+T=\inf\{t:g(\mathbf1_{\{X_i\le t\}}:i\in[n])=1\}.
+\]
+The series and parallel lifetimes are $L=\min_i X_i$ and $U=\max_i X_i$ respectively. For continuous distributions with quantiles $Q_A,Q_B$, write $A\le_{\mathrm{disp}} B$ if $Q_A(v)-Q_A(u)\le Q_B(v)-Q_B(u)$ for all $0<u<v<1$.
+
+\begin{theorem}
+For $X_i$ independent exponential variables of common rate $\lambda>0$, any deterministic failure rule satisfies
+\[
+L\le_{\mathrm{disp}} T\le_{\mathrm{disp}} U.
+\]
+The first inequality is strict on every nontrivial quantile interval unless $g$ is the series rule; the second is strict on every such interval unless $g$ is the parallel rule. In particular
+\[
+\frac1{\lambda^2n^2}\le \operatorname{Var}T\le
+\frac1{\lambda^2}\sum_{j=1}^n j^{-2},
+\]
+with exactly the stated equality cases (for $n=1$, both rules coincide).
+\end{theorem}
+
+\section{Entropy estimate}
+By rescaling it is enough to take $\lambda=1$. At time $t>0$ write $p=e^{-t}$ and $q=1-p$; independent failure indicators have Bernoulli parameter $q$. Let $F(t)=\Pr(T\le t)=\mathbb E g$. Define $I_i(q)$ as the probability over all other coordinates that $g(x_{-i},1)=1$ and $g(x_{-i},0)=0$. Differentiating the product expectation in each bias coordinate, then varying all simultaneous biases, gives
+\[
+F'(t)=p\sum_i I_i(q).
+\]
+For $0<q<1$, $0<F<1$, and $F'>0$: because $g(0)=0$ and $g(1)=1$, some edge of the Boolean cube is pivotal and all assignments have positive probability.
+
+We prove
+\begin{equation}
+-F\log F\le -q\log q\sum_i I_i(q).
+\end{equation}
+For completeness, all logarithms are natural and $0\log0=0$. Let $P$ be the independent product law and $Q=P(\cdot\mid g=1)$. For finite distributions the relative entropy is $D(Q\Vert P)=\sum_xQ(x)\log(Q(x)/P(x))=-\log F$. Its chain rule gives
+\[
+D(Q\Vert P)=\sum_i\mathbb E_Q D(Q(X_i\mid X_{<i})\Vert P_i).
+\]
+Convexity of relative entropy in its first argument (immediate from convexity of $x\log x$) and averaging the omitted coordinates conditional on $X_{<i}$ imply
+\[
+D(Q\Vert P)\le \sum_i\mathbb E_Q D(Q(X_i\mid X_{-i})\Vert P_i).
+\]
+Where both coordinate choices satisfy $g=1$, the conditional distribution is $P_i$; where neither does, the conditioning context has zero $Q$-mass. On a pivotal context only $X_i=1$ is allowed, contributing $\log(1/q)$ and having $Q$-probability $q I_i(q)/F$. Substitution and multiplication by $F$ prove the estimate.
+
+\section{Quantile comparison}
+The preceding entropy inequality gives
+\[
+F'(t)\ge \frac{p}{-q\log q}F(t)\log(1/F(t)).
+\]
+The function $h(p)=p/[-(1-p)\log(1-p)]$ is strictly increasing: on writing $a=-\log(1-p)$, it equals $(e^a-1)/a=\int_0^1 e^{sa}\,ds$.
+
+Fix $0<u<1$ and evaluate at $t=Q_T(u)$. As $g(1)=1$, one has $F(t)\ge q^n$ and hence $p\ge 1-u^{1/n}$. If $g$ is not the parallel rule, some proper subset is already a failure set; its exact assignment has positive probability, so this inequality is strict. We obtain
+\[
+F'(Q_T(u))\ge n(1-u^{1/n})u^{1-1/n}.
+\]
+The parallel lifetime CDF is $(1-e^{-t})^n$, whose derivative at its $u$-quantile is exactly the right side. The inverse function derivative then yields $Q_T'(u)\le Q_U'(u)$, strictly except for the parallel rule. Integration over any $[u,v]\subset(0,1)$ proves the upper dispersive bound.
+
+For the lower bound, on a pivotal context the choice $X_i=0$ in the failure-indicator notation leaves the system working. Thus $p I_i(q)\le1-F$ for every $i$, giving $F'(t)\le n(1-F(t))$. This is exactly the density at quantile $u$ for the first of $n$ independent exponentials. If the rule is not series, some nonempty proper failure subset does not yet cause system failure, and on that exact assignment at least one coordinate is already failed. That assignment contributes strictly to $1-F$ but not to $pI_i$ for that coordinate. Hence $F'(t)<n(1-F(t))$ for all finite positive $t$, unless series. Inverting and integrating proves the lower bound and its strictness.
+
+For any square-integrable distribution $A$,
+\[
+\operatorname{Var}A=\frac12\int_0^1\int_0^1
+[Q_A(u)-Q_A(v)]^2\,du\,dv.
+\]
+Since $0\le T\le U$, these moments exist. Strict interval comparisons give strict variances. The series lifetime is exponential of rate $n$. The parallel lifetime has the distribution of a sum of independent exponentials of rates $n,n-1,\ldots,1$, by exponential memorylessness at successive component deaths. This proves the variance formula.
+
+\section{Time changes and limits}
+\begin{theorem}
+If $X_i=\psi(E_i)$, where the $E_i$ are independent standard exponential variables and $\psi:(0,\infty)\to\mathbb R$ is continuous, strictly increasing and convex, then $L\le_{\mathrm{disp}}T\le_{\mathrm{disp}}U$, with the same strict quantile equality cases. If the component second moment is finite, the variance comparisons and uniqueness follow.
+\end{theorem}
+\begin{proof}
+Because a deterministic monotone Boolean rule is a lattice polynomial in the component lifetimes (minimum of the maxima over its inclusion-minimal failure sets), every increasing time change commutes with the rule. Also $L\le T\le U$ pointwise, so their original quantiles are ordered. For $a\le b$ and $0\le d\le e$, monotonicity and convexity give $\psi(a+d)-\psi(a)\le\psi(b+e)-\psi(b)$, strictly if $d<e$. Apply this to both exponential dispersive comparisons. If the second component moment is finite, so is that of any order statistic and any system lying between the extremes. The variance formula above applies.
+\end{proof}
+In particular a continuous component distribution with strictly increasing cumulative hazard $H(x)=-\log(1-G(x))$ mapping its support onto $(0,\infty)$ and decreasing failure rate has concave $H$; its inverse $\psi=H^{-1}$ is increasing convex. This gives the customary decreasing-failure-rate extension, not an increasing-failure-rate claim.
+
+One must not allow an independent random choice of system structure before operation. Example 2 of \cite{beska} establishes that suitable mixtures of series and parallel systems have maximal variance growing on the order of $(\log n)^2$; these are outside our deterministic class. This restriction is also essential in entropy tensorization over the component coordinates alone.
+
+\section{Prior-work status (December 24, 2026)}
+The primary source \cite{beska}, Example 2, pp.\ 885--886, gives the deterministic maxima for sizes through 5 and explicitly stops short of asserting the parallel maximum for every size at least 6. Its random mixed-system optimization is not contradicted by our theorem. The earlier general variance bounds of Jasi\'nski, Navarro and Rychlik \cite{jasinski} and Rychlik's signature chapter \cite{rychlik} are relevant context. The paper of Toomaj and Doostparast \cite{toomaj} concerns sufficient signature-based dispersive comparison conditions for mixed systems with decreasing-failure-rate components; its full text was not accessible in this search, so potential overlap with the present DFR corollary is unresolved and no first-priority claim is made for that corollary. Since arbitrary mixed systems need not obey our upper bound, such an extension cannot hold for all signatures.
+
+Targeted title/author/citation and key-phrase searches for the deterministic exponential maximum, dispersive envelope, and World Research State results did not identify an exact subsequent resolution. This is not exhaustive priority clearance. The entropy lemma is a standard product entropy-tensorization mechanism spelled out here; originality is claimed only provisionally for the application and resulting deterministic dispersive comparison, not the general entropy principle. No peer review or formal verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{beska} M. Be\'ska, K. Jasi\'nski, T. Rychlik and M. Spryszy\'nski,
+Mixed systems with minimal and maximal lifetime variances,
+\emph{Metrika} \textbf{75} (2012), 877--894.
+\href{https://doi.org/10.1007/s00184-011-0357-5}{doi:10.1007/s00184-011-0357-5}.
+\bibitem{jasinski} K. Jasi\'nski, J. Navarro and T. Rychlik,
+Bounds on variances of lifetimes of coherent and mixed systems,
+\emph{Journal of Applied Probability} \textbf{46} (2009), 894--908.
+\bibitem{rychlik} T. Rychlik, Applications of Samaniego signatures to bounds on variances of coherent and mixed systems, in \emph{Recent Advances in System Reliability}, Springer (2012), Chapter 5.
+\bibitem{toomaj} A. Toomaj and M. Doostparast,
+Comparisons of mixed systems with decreasing failure rate component lifetimes using dispersive order,
+\emph{Applied Stochastic Models in Business and Industry} \textbf{31} (2015), 801--808.
+\href{https://doi.org/10.1002/asmb.2102}{doi:10.1002/asmb.2102}.
+\end{thebibliography}
+\end{document}
