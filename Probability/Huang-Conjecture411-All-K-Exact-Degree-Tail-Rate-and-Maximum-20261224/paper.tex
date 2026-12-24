@@ -1,0 +1,152 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\title{Exact exponential degree-tail rate and maximum degree for every fixed nearest-predecessor parameter}
+\author{Blake Stone (AI-assisted research candidate)}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For Huang's $K$-nearest-predecessor graphs on the integer line, every fixed $K\ge1$ has an explicit exponential degree-tail rate $z_K^{-1}$ where $z_K=1+2^{1/(2K)}/K$. We also determine the exact finite maximum-degree constant $1/\log z_K$ with almost sure convergence under the natural insertion-time coupling. The proof uses a rank-$K$ nearest-distance update chain and uniform comparison with the product of single-distance weighted chains; collision exclusions produce a multiplicatively bounded correction. This fixes the only possible geometric ratio in Huang's Conjecture 4.11 for every $K$. The stronger point-probability prefactor conjecture for $K\ge2$ remains open.
+\end{abstract}
+\section{Models and statement}
+Let $T_i$, $i\in\mathbb Z$, be iid uniform on $(0,1)$, and attach each vertex to the $K$ nearest earlier vertices, breaking ties left first. The degree of zero in the limit is $D^{(K)}$; the finite graph on $[n]$ uses the same family restricted there and attaches to all available predecessors if fewer than $K$ exist. Write $D_{n,K}^*$ for its maximum degree. This is precisely Huang \cite[Definitions 1.6--1.7]{Huang}. His Conjecture 4.11 asks whether $P(D^{(K)}=K+m)\sim B_K\rho_K^m$ for positive $B_K$ and $0<\rho_K<1$.
+
+\begin{theorem}
+For every fixed integer $K\ge1$, put
+\[
+ z_K=1+2^{1/(2K)}/K .
+\]
+The PGF of $D^{(K)}-K$ has radius of convergence exactly $z_K$, diverges at the positive endpoint, and
+\[
+ \lim_{m\to\infty}\frac1m\log P(D^{(K)}-K\ge m)=-\log z_K.
+\]
+In particular $\limsup_m P(D^{(K)}=K+m)^{1/m}=z_K^{-1}$; if Huang's geometric point-probability conjecture holds then its ratio is necessarily $z_K^{-1}$. Moreover
+\[
+ \frac{D_{n,K}^*}{\log n}\longrightarrow \frac1{\log z_K}
+ \quad\text{almost surely under the common iid-time coupling, hence in probability}.
+\]
+\end{theorem}
+The $K=1$ point-coefficient conjecture itself is handled by \cite{Tail}, with the corresponding finite maximum also in its companion \cite{Max}. Here the new result is the general fixed-$K$ exponential rate and finite maximum theorem, not a full proof of geometric point coefficients for $K\ge2$.
+
+\section{Exact nearest-distance transition}
+On one side of zero, conditional on $T_0=t$, maintain the $K$ smallest positive distances of earlier vertices. These initially are the first $K$ successes of independent Bernoulli$(t)$ trials along the side. Call their set $S=\{r_1<\cdots<r_K\}$ and $R=r_K$. A new point at side-distance $j$ is a later neighbor of zero if zero precedes it and fewer than $K$ earlier other sites outrank zero in the distance ordering from $j$. On the positive side the competitors are coordinates $1,\dots,2j-1$ excluding $j$, because the tie at $2j$ loses to zero; on the negative side the tie at distance $2j$ from zero outranks zero and is also included. Thus the new point selects zero precisely when $2j\le R$ (positive) or $2j<R$ (negative). Only arrivals $j<R$ can succeed. They also update the earlier-distance set by removing $R$ and inserting $j$. Points beyond $R$ never affect this process or succeed, since $K$ earlier competitors of distances at most $R$ already outrank zero for such points.
+
+Conditional on current earlier set and all preceding relevant update choices, the next arrival among still missing indices $j<R$, $j\notin S$, is uniform on those $R-K$ indices: the initial future times in missing sites are independent uniforms above $t$, and conditional on each minimum time and its location, relative ordering of the remaining relevant indices stays uniform. Equivalently one may reveal just the nested uniform permutations. The process stops at $R=K$ (no missing index). Write $F_K^\pm(S,z)$ for the generating function of the future count in this chain. Then
+\[
+ F_K^\pm(S,z)=\frac1{R-K}\sum_{\substack{1\le j<R\\j\notin S}}
+ w_\pm(R,j;z)F_K^\pm(S\setminus\{R\}\cup\{j\},z)
+\tag{1}
+\]
+for $R>K$, with $w_+=z$ when $2j\le R$ and one otherwise, $w_-=z$ when $2j<R$ and one otherwise. Base value one at $S=\{1,\dots,K\}$. Conditional on $t$, side processes are independent and zero has exactly $K$ outgoing edges. The full excess degree is the sum of the two one-sided incoming counts.
+
+\section{Single-distance input}
+Let $f_r^\pm(z)$ be the one-distance PGF of \cite{Tail}, so
+\[
+ f_R^\pm(z)=\frac1{R-1}\sum_{j<R}w_\pm(R,j;z)f_j^\pm(z),\quad R>1,\quad f_1^\pm=1.
+\tag{2}
+\]
+For every fixed real $z>1$ in a neighborhood of $z_K$,
+\[
+ f_r^\pm(z)\asymp r^{\lambda(z)},\qquad
+ \lambda=(z-1)2^{-\lambda-1},\quad\lambda>0.
+\tag{3}
+\]
+Here and below comparability constants may depend on $K,z$ and the sign, but not on radii. We justify using the companion's analytic argument even when $z_K\ne z_1$. Its pantograph transform $H(s,z)$ solves a delay equation with delay $\log2$ and coefficient $(z-1)(1/2+O(e^{-s}))$, and Laplace denominator $w-(z-1)e^{-w\log2}/2$. For real $z>1$ the positive root $\lambda$ is unique and every other root with real part at least $\lambda$ is excluded by the same integral triangle argument: the integral of $u^w z^{\mathbf1_{u\le1/2}}$ equals one at a root, its absolute bound at real part $a\ge\lambda$ is at most one with equality only at $a=\lambda,\Im w=0$. Compactness gives strict spectral gap. For $K=1$ the companion proves the desired asymptotic near $z_1$. For $K\ge2$ we have $z_K<2$, so choose $v$ with $z<v<2$ uniformly near $z_K$ and contour real part $c\in(0,\lambda)$ above all other roots. The companion's transform numerator is analytic for $\Re w>v-2<0$ and its contour bounds apply without changes. The positive delay subsolution there works since $0<\lambda<1$ locally. Hence $H(s,z)\sim C_\pm(z)e^{\lambda s}$ with $C_\pm(z)>0$. Returning to power series gives $\sum_r f_r^\pm(z)x^{r-1}\sim C_\pm(z)(1-x)^{-\lambda-1}$. Hardy--Littlewood--Karamata and the monotone coefficient property from the exact difference recurrences of \cite{Tail} yield $f_r^\pm(z)\sim C_\pm(z)r^\lambda/\Gamma(1+\lambda)$, proving (3). Only comparability, not exact prefactors, is used below. Equation (7) of \cite{Tail} for $\lambda'$ extends by implicit differentiation:
+\[
+ \lambda'(z)=\frac{\lambda(z)}{(z-1)(1+(\log2)\lambda(z))}.
+\tag{4}
+\]
+
+\section{Uniform product comparison with collision corrections}
+Fix such a real $z>1$ and one sign, suppressing it in notation. For a state $S$ define $P(S)=\prod_{r\in S}f_r(z)>0$ and $G(S)=F_K(S,z)/P(S)$. The tilted single-distance transition
+\[
+ p_z(R,j)=\frac{w(R,j;z)f_j(z)}{(R-1)f_R(z)},\quad 1\le j<R
+\]
+is a probability by (2). From (3), uniformly over $j<R$ and large $R$, $p_z(R,j)\le C/R$, and for $R/4\le j\le R/3$ it is at least $c/R$ for some $c>0$. To see the latter, $f_j/f_R$ is bounded below by a positive constant since the radii ratio lies in $[1/4,1/3]$, and weights between one and $z$ are bounded. 
+
+Divide (1) by $P(S)$:
+\[
+ G(S)=m(S)\sum_{\substack{j<R\\j\notin S}}\widetilde p(S,j)
+            G(S\setminus\{R\}\cup\{j\}),
+\quad
+ m(S)=\frac{R-1}{R-K}(1-e(S)),\quad
+ e(S)=\sum_{j\in S\setminus\{R\}}p_z(R,j),
+\tag{5}
+\]
+where $\widetilde p(S,j)=p_z(R,j)/(1-e(S))$ on allowed indices. Thus $\widetilde p$ is an actual probability transition, and $|\log m(S)|\le C_K/R$ for all sufficiently large $R$, because $e(S)\le C(K-1)/R$. This comparison does not assume independence of the $K$ distances; it accounts for all forbidden collisions and the exact smaller denominator $R-K$.
+
+Choose a sufficiently large fixed integer $M>K$. Run the chain with transitions $\widetilde p$ until the maximum radius is $\le M$; it stops since the maximum strictly decreases at every update. We show uniformly over all starts that for each fixed $A>0$,
+\[
+ E\exp\left(A\sum_{\text{updates before stop}}\frac1R\right)\le \exp(C_A/M)
+\tag{6}
+\]
+upon choosing $M$ sufficiently large (depending on $A,K,z$). The expectation here is under the normalized chain in (5). Partition radii above $M$ into dyadic bands $(2^lM,2^{l+1}M]$, $l\ge0$. On every update within a band there is a uniform positive conditional probability $c_*$ that $j$ belongs to $[R/4,R/3]$: at least a constant multiple of $R$ such integers are available after excluding the $K-1$ collisions, each has probability at least $c/R$ under $p_z$, and normalization only increases that probability. Such an update inserts below the lower band boundary and removes one particle above it. Since at most $K$ particles are there and no update increases their number, the band is left no later than the $K$th such success. Conditional on entry history, its update count $N_l$ is stochastically bounded by the number of Bernoulli$(c_*)$ trials to $K$ successes; couple each step's success event with an independent uniform threshold $c_*$, or inductively dominate the waiting times by geometric$(c_*)$ variables. This negative binomial has an exponential moment, and for small $u\ge0$ its mgf is at most $\exp(Cu)$ by its explicit geometric mgf or differentiability near zero. As each term $1/R$ within band is at most $(2^lM)^{-1}$, the conditional moment for that band's contribution in (6) is at most $\exp(CA/(2^l M))$. Bands are visited in decreasing order, sometimes skipped, and the same conditional bound holds at every entry. Backward induction over the finite number of bands of a starting state gives product upper bound $\exp(CA\sum_{l\ge0}(2^lM)^{-1})$, proving (6). The same domination gives $E\sum1/R\le C/M$ uniformly.
+
+Iterating (5) to the stopping state expresses $G(S)$ as expectation of the terminal $G$ times the product of $m$ factors. The finitely many terminal states with max $\le M$ have strictly positive finite $G$, so uniformly bounded above and below by constants. Equations (5)--(6) give a uniform upper bound on the product expectation and a uniform positive lower bound: by Jensen, $E\exp(-A\sum1/R)\ge\exp(-A E\sum1/R)\ge\exp(-C_A/M)$. Consequently
+\[
+ F_K^\pm(S,z)\asymp\prod_{r\in S} f_r^\pm(z)
+ \asymp\prod_{r\in S}r^{\lambda(z)}
+\tag{7}
+\]
+for all distinct initial distance sets of size $K$. For states already below $M$ this follows directly by enlarging constants. The constants need not be uniform as $z$ varies; pointwise real $z$ in the neighborhood suffices.
+
+\section{Conditional PGF and exact exponential rate}
+Let $A_K(t,z)$ denote the conditional excess-degree PGF given $T_0=t$. Initially the ordered side distances are partial sums of $K$ iid Geom$(t)$ variables (support positive integers). The scaled distances $t r_i$ converge jointly as $t\downarrow0$ to positive exponential partial sums, with all moments bounded uniformly: for Geom$(t)$, $P(t G>x)\le C e^{-x}$ and a finite sum has a uniform exponential moment at a sufficiently small parameter. Thus for each fixed $\lambda>0$,
+\[
+ E\prod_{i=1}^K r_i^\lambda\asymp t^{-K\lambda}.
+\]
+Upper bound follows by $r_K^{K\lambda}$ and uniform moments; lower by an event $1\le t r_1\le t r_K\le C$ of probability bounded away from zero by the continuous limit. On $t$ away from zero these PGFs are uniformly finite by the same exponential tail. Combining (7) on both conditionally independent sides gives
+\[
+ A_K(t,z)\asymp t^{-2K\lambda(z)}\quad(t\downarrow0)
+\tag{8}
+\]
+for real $z$ close to $z_K$. The unconditional PGF integrates this over uniform $t$. By definition $\lambda(z_K)=1/(2K)$ and $\lambda'(z_K)>0$. Hence it is finite at all sufficiently close $z<z_K$, diverges when $z\ge z_K$ close (including equality), and by monotonicity the radius is exactly $z_K$. Cauchy--Hadamard gives the limsup assertion for point probabilities.
+
+For the full tail lower bound, define $\nu_K=2Kz_K\lambda'(z_K)>0$. Conditional on $t$, tilt the law of the incoming count $N_K=D^{(K)}-K$ by $z_K^{N_K}/A_K(t,z_K)$. For fixed sufficiently small real $u$, equation (8) gives its tilted log moment divided by $\log(1/t)$ tending to $2K[\lambda(z_Ke^u)-\lambda(z_K)]$, differentiable at zero with derivative $\nu_K$. Chernoff at fixed positive and negative small $u$ therefore shows that $N_K/\log(1/t)\to\nu_K$ in probability under this tilt as $t\downarrow0$. The convergence applies uniformly for all sufficiently small $t$ by the definition of a one-parameter limit and constants in (8).
+
+Choose any $1<\beta<\beta'$. For $t\in[e^{-\beta m/\nu_K},2e^{-\beta m/\nu_K}]$, the tilted probability of $m\le N_K\le\beta' m$ tends to one uniformly. Undo the tilt on that event, use $A_K(t,z_K)\ge c t^{-1}$, and integrate over this $t$ interval:
+\[
+ P(N_K\ge m)\ge c' z_K^{-\beta'm}\int_{e^{-\beta m/\nu_K}}^{2e^{-\beta m/\nu_K}}\frac{dt}{t}
+ = c'\log2\,z_K^{-\beta'm}
+\]
+for large $m$. Let $\beta'\downarrow1$. The upper bound from any fixed $1<z<z_K$ is $P(N_K\ge m)\le E z^{N_K} z^{-m}$; let $z\uparrow z_K$. This proves the exact logarithmic tail rate.
+
+\section{Finite maximum: pointwise boundary domination}
+Use common iid times on all of $\mathbb Z$. For fixed finite vertex $v$ and one side within $[n]$ of length $b$, compare the later incoming selections to those of $v$ in the infinite graph with all same times. A finite selection may be absent in the infinite graph because of extra outside predecessors, but only if there are fewer than $K$ earlier vertices in that finite side at the moment of selection. To verify this, if there are at least $K$, their $K$th nearest distance is $R\le b$ and the same \(K\) smallest distances apply in the infinite side. The criterion $2j\le R$ or $2j<R$ established above is identical; in particular every possibly competing farther site at distance up to $2j$ from $v$ lies inside the side except a harmless positive-side tie. Thus any discrepancy can only occur before $K$ earlier vertices have arrived in that finite side. There are at most $K$ such arrivals after $T_v$, since each increments the earlier-inside count by one. This yields the pointwise bound, for every $n,v$ and realization,
+\[
+ \deg_{G_n^{(K)}}(v)\le \deg_{G_\infty^{(K)}}(v)+2K,
+\tag{9}
+\]
+because the finite outgoing count is at most the infinite count $K$. No monotonicity of finite graph edges in $n$ is assumed.
+
+Fix $a>1/\log z_K$ and choose $z<z_K$ so close that $a\log z>1$. The infinite vertex law is stationary and has finite PGF there. For dyadic $N$, exponential Markov and union over $v\le2N$ show that probability of any infinite degree exceeding $a\log N$ is at most $C_z N^{1-a\log z}$, summable in the dyadic index. By (9) and Borel--Cantelli, for all $N\le n\le2N$ the finite maximum is at most $a\log N+2K$ eventually almost surely. Rational $a\downarrow1/\log z_K$ proves the desired almost sure upper bound.
+
+\section{Finite maximum: independent block lower bound}
+First verify $\nu_K\log z_K>1$ for every $K$. At $\lambda=1/(2K)$, (4) gives
+\[
+ \nu_K=\frac{z_K}{(z_K-1)(1+(\log2)/(2K))}.
+\]
+For $K=1$ this product exceeds one by $1+1/\sqrt2>17/10$, $\log2<7/10$, and $\log(1+\sqrt2)=\int_0^1(1+x^2)^{-1/2}dx>5/6$ by the tangent line lower bound. For $K\ge2$, write $x=(\log2)/(2K)$, $y=z_K-1=e^x/K$. Then
+\[
+ \nu_K\log z_K=\frac{(1+y)\log(1+y)}{y(1+x)}
+ \ge \frac{1+y/(2(1+y))}{1+x},
+\]
+since $(1+y)\log(1+y)-y=\int_0^y\log(1+s)ds\ge y^2/[2(1+y)]$. The last ratio exceeds one because $e^x/(1+e^x/K)>\log2$: for $K\ge3$ its left side is at least $K/(K+1)\ge3/4>7/10>\log2$, and for $K=2$ use $2^{1/4}>7/6$ (raise to power four), giving left side $>14/19>7/10$. 
+
+Fix $0<a<1/\log z_K$, choose $a<\beta<\beta'<1/\log z_K$, and set $\delta=\beta/\nu_K\in(0,1)$. Divide $[n]$ into complete disjoint blocks of length $b=\lfloor n^\delta\rfloor$, ignoring the remainder. Each block's earliest vertex is uniform within it and lies in its middle third with probability at least $1/4$ for large $n$. Conditional on that position and earliest status, the relative future insertion permutations on the two sides of the block are independent and uniform, since all other block indices have uniform relative permutation. Put $R=\lfloor b/4\rfloor$, and for simulation on each side mark the last $K$ distances in $\{1,\dots,R\}$ as hypothetical predecessors earlier than the root and ignore their later real arrival times. All other sites of distance $<R$ arrive in the true relative order. Simulate (1) starting with the state $S_R=\{R-K+1,\dots,R\}$ on each side. Its incoming count sum $J_R$ has PGF $F_K^+(S_R,z)F_K^-(S_R,z)$ by the independent orders.
+
+Every simulated selected incoming edge is present in the actual full graph irrespective of the outside times: a qualifying child at distance $j$ has $2j\le s$ or $2j<s$ for current simulated maximum predecessor radius $s\le R$. All possible outranking competitors are within distance $R$ on that same side. At the child's insertion, the simulation's earlier set includes every real earlier vertex in the relevant closer interval (the hypothetical predecessors might additionally be earlier in the simulation); sites on the opposite side of the root cannot outrank the root. Thus if fewer than $K$ simulated earlier competitors outrank the root, fewer than $K$ actual competitors do. This also explains why making the sentinel positions earlier can only remove successes relative to the actual graph. The block's central earliest vertex therefore has at least $J_R$ incoming neighbors.
+
+By (7), for all fixed real $z$ near $z_K$, $E z^{J_R}\asymp R^{2K\lambda(z)}$; in particular $E z_K^{J_R}\asymp R$. Under the tilt by $z_K^{J_R}$, the same Chernoff reasoning as after (8) gives $J_R/\log R\to\nu_K$ in probability. Since $\log R\sim\delta\log n$, the tilted event $a\log n\le J_R\le\beta'\log n$ has probability tending to one. Undoing this tilt shows $P(J_R\ge a\log n)\ge c n^{\delta-\beta'\log z_K}$ for large $n$. The central-earliest position event costs only a constant factor and the conditional simulated law is the same at every such position. All block tests depend only on their respective relative insertion orders, independent across disjoint blocks under iid times. There are of order $n^{1-\delta}$ blocks, so their total success probability sum is at least a positive constant times $n^{1-\beta'\log z_K}$, which diverges as a positive power. The probability of no successful block is at most $\exp(-c' n^{1-\beta'\log z_K})$, summable over all positive integers $n$. Borel--Cantelli now proves eventual finite maximum at least $a\log n$ a.s.; rational $a\uparrow1/\log z_K$ completes the theorem. This also provides a simpler finite-boundary argument for the $K=1$ maximum companion.
+
+\section{Scope, structural obstacle and prior}
+The normalized chain (5) is an exact collision-aware reduction to single-distance tilted probabilities. Its high-radius correction has uniformly bounded exponential cost by (6). It is not legitimate to declare the chains independent at collisions: even a finite multiplicative boundary correction can change the leading coefficient. In particular comparability (7)--(8) proves the exact radius and full logarithmic tail exponent, but not an analytic simple pole or point-probability asymptotic for $K\ge2$. That unresolved question is the remaining portion of Conjecture 4.11. The maximum theorem does not require that harder coefficient asymptotic.
+
+Huang \cite{Huang}, Definition 1.7 and Conjecture 4.11, is the exact open-problem source; his Section 3.2 block and tilt approach is prior for a different two-sided graph. Lichev--Mitsche \cite{LM} prove exponential rate bounds and logarithmic-order maximum in a continuum iid-location online nearest-neighbor tree, not the present fixed integer sites. The single-distance pantograph analysis and exact $K=1$ point coefficients are from \cite{Tail}, and $K=1$ maximum in \cite{Max}. Indexed searches December 24, 2026 for arXiv2611.29929 Conjecture 4.11, its degree tail and maximum, WRS/LTS domain searches, found the original article but no matching all-$K$ rate or maximum constant; complete novelty remains provisional. This is an internal proof candidate, not external priority certification.
+\begin{thebibliography}{9}
+\bibitem{Huang} Xiaoyao Huang, Local Limits and Structures of Nearest-Predecessor Random Graphs, arXiv:2611.29929v1 (2026).
+\bibitem{Tail} B. Stone (AI-assisted research), Exact geometric degree tails for the nearest-predecessor tree, companion candidate, December 24, 2026.
+\bibitem{Max} B. Stone (AI-assisted research), Maximum degree of the finite nearest-predecessor tree, companion candidate, December 24, 2026.
+\bibitem{LM} L. Lichev and D. Mitsche, New results for the random nearest neighbor tree, arXiv:2108.13014v3 (2023).
+\end{thebibliography}
+\end{document}

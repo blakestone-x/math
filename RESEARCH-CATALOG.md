@@ -390,6 +390,22 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Huang Conjecture 4.11: exact geometric degree point probabilities for all fixed K](Probability/Huang-Conjecture411-All-K-Full-Geometric-Point-Probability-Resolution-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full mathematical resolution of Huang 2026 Conjecture 4.11: for every fixed K, degree K+m probability B_K z_K^{-m}+O(r_K^{-m}) with z_K=1+2^{1/(2K)}/K, positive explicit cutoff-residue coefficient B_K and r_K>z_K. Exact collision correction, stopped single-distance kernel, analytic uniform cutoff convergence and unique simple pole. Two independent internal mathematical audits and non-formal numerical consistency checks; no definite novelty, external verification or Lean claim.
+
+[Manuscript PDF](Probability/Huang-Conjecture411-All-K-Full-Geometric-Point-Probability-Resolution-20261224/paper.pdf) · [Audit 1](Probability/Huang-Conjecture411-All-K-Full-Geometric-Point-Probability-Resolution-20261224/AUDIT-1.md) · [Audit 2](Probability/Huang-Conjecture411-All-K-Full-Geometric-Point-Probability-Resolution-20261224/AUDIT-2.md)
+
+## [All-K nearest-predecessor degree-tail logarithmic rate and maximum-degree constant](Probability/Huang-Conjecture411-All-K-Exact-Degree-Tail-Rate-and-Maximum-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Audited prerequisite to full point-probability theorem, all fixed K. Exact exponential degree-tail logarithmic rate, and finite max degree log constant 1/log z_K under the stated natural coupling. K1 previously separate proof; this prerequisite and full theorem are one program, not duplicate conjecture resolutions.
+
+[Manuscript PDF](Probability/Huang-Conjecture411-All-K-Exact-Degree-Tail-Rate-and-Maximum-20261224/paper.pdf) · [Audit 1](Probability/Huang-Conjecture411-All-K-Exact-Degree-Tail-Rate-and-Maximum-20261224/AUDIT-1.md) · [Audit 2](Probability/Huang-Conjecture411-All-K-Exact-Degree-Tail-Rate-and-Maximum-20261224/AUDIT-2.md)
+
 ## [Sharp codimension recurrence phase diagram for simultaneous stable random-walk hulls](Probability/Karai-Simultaneous-Stable-Random-Walk-Hull-Sharp-Codimension-Recurrence-20261224/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
@@ -442,7 +458,7 @@ Candidate positive recurrence theorem for all centered finite-covariance lattice
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
 
-Candidate complete K=1 case of Huang 2026 Conjecture 4.11, exact positive geometric prefactor, decay sqrt(2)−1 and exponentially smaller error, with tie-specific pantograph/Laplace equations. Independent recurrence test of 92,468 orderings. All-K conjecture remains open.
+Candidate complete K=1 case of Huang 2026 Conjecture 4.11, exact positive geometric prefactor, decay sqrt(2)−1 and exponentially smaller error, with tie-specific pantograph/Laplace equations. Independent recurrence test of 92,468 orderings. All-K was open at publication of this K=1 packet; see current full candidate above.
 
 [Manuscript PDF](Probability/Huang-Conjecture411-Nearest-Predecessor-K1-Exact-Geometric-Degree-Tail-20261224/paper.pdf) · [Audit 1](Probability/Huang-Conjecture411-Nearest-Predecessor-K1-Exact-Geometric-Degree-Tail-20261224/AUDIT-1.md) · [Audit 2](Probability/Huang-Conjecture411-Nearest-Predecessor-K1-Exact-Geometric-Degree-Tail-20261224/AUDIT-2.md)
 
