@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb,url}
+\newtheorem{theorem}{Theorem}
+\title{Improved two-sided asymptotic bounds for the Poisson online spanning-tree problem}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+In the Poisson online minimum spanning-tree model of Aldous, Angel and Berestycki (2008 draft), the optimal expected cost on $n\ge2$ vertices is bounded below by $\frac{16}{9}(1-n^{-2})$ and above by $f(1)-f(n^{-2})+9(n-1)/n^2$, where $f(s)=16\operatorname{arsinh}^2\sqrt{s/8}$. Consequently its lower and upper asymptotic limits lie between $16/9$ and $4\log^2 2$, approximately $1.77778$ and $1.92181$. This substantially improves the original bounds $1.368\ldots$ and $4$, and brackets the numerical estimate $1.9$. We use the reciprocal-component-size potential suggested in that draft, with a nonlinear improvement and exact finite-size corrections. The result is for the Poisson model; existence and exact value of the asymptotic optimum and equivalence with the one-offer model remain open.
+\end{abstract}
+
+\section{Model and statement}
+Aldous's open research problem \cite{OP} asks for the limiting optimal mean cost of constructing a spanning tree online on a randomly weighted complete graph. Aldous, Angel and Berestycki \cite{AAB} discuss a one-offer model and a Poisson model. In the latter, to each unordered vertex pair attach an independent rate-one Poisson point process on $[0,1]\times[0,\infty)$. Each point offers the corresponding edge at its weight and time, and acceptance is irrevocable. This is equivalent by Poisson thinning to the marked Poisson process in their draft, and multiple offers per edge are possible. We require the algorithm to produce a tree almost surely by time one. Let $c_n$ be the infimum of expected total weight of valid online algorithms in this model.
+
+\begin{theorem}
+For every $n\ge2$, define $f(s)=16\operatorname{arsinh}^2\sqrt{s/8}$ for $s\ge0$. Then
+\[
+ \frac{16}{9}(1-n^{-2})\ \le\ c_n\
+ \le\ f(1)-f(n^{-2})+\frac{9(n-1)}{n^2}.
+ \tag{1}
+\]
+In particular,
+\[
+ \frac{16}{9}\le\liminf_{n\to\infty}c_n
+ \le\limsup_{n\to\infty}c_n\le4(\log 2)^2.
+ \tag{2}
+\]
+\end{theorem}
+The original draft \cite[Theorems 1--2, Corollary 4]{AAB} gives $\limsup c_n\le4$ and $\liminf c_n\ge1.368\ldots$ (the lower bound there also applies to the one-offer model). It describes numerical estimates near $1.9$. Its Theorem 3(c) and Corollary 5 provide a partition-potential method and explicitly suggest a reciprocal-size potential, which we credit.
+
+\section{Partition identities}
+The current forest has components of positive integer sizes $x_1,\ldots,x_m$, where $\sum_i x_i=n$. Set
+\[
+ S=\sum_i\frac1{x_i},\qquad M=\frac Sn.
+\]
+The one-component state has $M=n^{-2}$, and the singleton state has $M=1$. Merging components $x,y$ decreases $S$ by
+\[
+ d(x,y)=\frac1x+\frac1y-\frac1{x+y}>0.
+\]
+In particular,
+\[
+ xy\,d(x,y)^2=\frac xy+\frac yx+\frac{xy}{(x+y)^2}.
+\]
+For $A=\sum_{i<j}x_ix_jd(x_i,x_j)^2$ and $B=\sum_{i<j}x_ix_jd(x_i,x_j)$, we obtain
+\[
+ A=nS-m+\sum_{i<j}\frac{x_ix_j}{(x_i+x_j)^2},\qquad
+ B=\sum_{i<j}\left(x_i+x_j-\frac{x_ix_j}{x_i+x_j}\right)
+ \ge\frac34 n(m-1).
+ \tag{3}
+\]
+For all $x,y\ge1$, $2xy\ge x+y$ and hence
+\[
+ \frac{xy}{(x+y)^2}\ge\frac1{4xy}.
+\]
+Using $\sum_i x_i^{-2}\le m$, this gives
+\[
+ A\ge nS+\frac{S^2}{8}-\frac98m.
+ \tag{4}
+\]
+On the other hand $xy/(x+y)^2\le1/4$, and Cauchy--Schwarz gives $m^2\le nS$. Therefore
+\[
+ A\le nS-m+\frac{m(m-1)}8
+ \le\frac98nS-m.
+ \tag{5}
+\]
+
+\section{Verification principles}
+For a nonnegative partition potential $H$ that vanishes at the terminal state and decreases strictly under every merge, write $\Delta H_{ij}=H(\Pi)-H(\Pi_{ij})>0$; $\Pi_{ij}$ denotes merging the two parts. The supersolution inequality
+\[
+ H(\Pi)\le\frac12\sum_{i<j}x_ix_j(\Delta H_{ij})^2
+ \tag{6}
+\]
+implies $c_n\le H(\Pi_0)$ for singleton $\Pi_0$. This is precisely the criterion in \cite[Theorem 3(c)]{AAB}. We give a direct verification, also to establish the reverse inequality for subsolutions independently of optimal-control regularity.
+
+At physical time $s<1$, set $t=1-s$. Reject internal edges; accept a connecting edge from components $i,j$ when its weight is at most $\Delta H_{ij}/t$. Recompute after every acceptance. If $C_s$ is cost paid and $\Pi_s$ the forest partition, the continuous drift of $C_s+H(\Pi_s)/t$ equals $H(\Pi_s)/t^2$. The conditional drift due to accepted offers from component pair $i,j$ is
+\[
+ x_ix_j\int_0^{\Delta H_{ij}/t}(w-\Delta H_{ij}/t)\,dw
+ =-\frac{x_ix_j(\Delta H_{ij})^2}{2t^2}.
+\]
+By (6) the sum of these drifts is nonpositive. On every truncated interval $s\le1-\epsilon$, the thresholds are bounded over the finite partition space and eligible offers have finite intensity; the compensated Poisson expectation formula applies and shows
+$E[C_s+H(\Pi_s)/t]\le H(\Pi_0)$. At a fixed unfinished state, the total acceptance hazard at time $s$ until the next merge is $\sum_{i<j}x_ix_j\Delta H_{ij}/(1-s)$, whose integrated hazard to time one is infinite. By independent future offers after each merge, there is almost surely another merge before time one. Induction over at most $n-1$ merges completes the tree almost surely. Monotone convergence in the nonnegative accumulated costs gives the upper bound.
+
+Conversely, if $H$ satisfies the reversed inequality in (6), then $c_n\ge H(\Pi_0)$. Fix $\epsilon>0$ and consider an arbitrary valid online algorithm; if its expected cost is infinite there is nothing to show. Write $t_\epsilon=1-s+\epsilon$. For the process $C_s+H(\Pi_s)/t_\epsilon$, continuous drift is $H(\Pi_s)/t_\epsilon^2$. Each accepted connecting offer changes it by $w-\Delta H_{ij}/t_\epsilon$. Whatever the online rule (possibly randomized), its expected drift from these offers is bounded below by the integral of all negative possible jumps, namely $-x_ix_j(\Delta H_{ij})^2/(2t_\epsilon^2)$. Rejecting a negative jump can only increase the drift, and accepting a nonnegative jump cannot decrease it. Valid trees cannot contain cycle-creating acceptances. The drift comparison is valid through time one: the potential is bounded for fixed $\epsilon$, negative jumps occur in a bounded weight range, and all positive paid costs are integrable by hypothesis (one may truncate the compensator of positive jumps and pass by monotone convergence). Thus the expected process is nondecreasing, starting at $H(\Pi_0)/(1+\epsilon)$. At time one the partition is terminal almost surely, so its value is total paid cost. Let $\epsilon\downarrow0$, then take the infimum over valid algorithms. This proves the subsolution claim.
+
+\section{Lower bound}
+Take the strictly merge-decreasing nonnegative potential
+\[
+ G(\Pi)=\frac{16}{9n}\left(S-\frac1n\right).
+\]
+Its difference is $16d(x_i,x_j)/(9n)$. By (5), for $m\ge2$,
+\[
+ \frac12\sum_{i<j}x_ix_j(\Delta G_{ij})^2
+ =\frac{128}{81n^2}A
+ \le\frac{16}{9n}S-\frac{128m}{81n^2}
+ \le G(\Pi),
+\]
+since $128m/81\ge16/9$ for $m\ge2$. At $m=1$ both sides are zero. The subsolution argument gives
+$c_n\ge G(\Pi_0)=\frac{16}{9}(1-n^{-2})$.
+
+\section{Upper bound}
+Consider
+\[
+ f(s)=16\operatorname{arsinh}^2\sqrt{s/8}.
+\]
+For $s>0$ write $z=\sqrt{s/8}$. Then
+\[
+ f'(s)=\frac{2\operatorname{arsinh}z}{z\sqrt{1+z^2}},
+ \qquad
+ \frac12 f'(s)^2\left(s+\frac{s^2}{8}\right)=f(s).
+ \tag{7}
+\]
+The derivative extends continuously with value $2$ at zero. Since $\operatorname{arsinh}z/z$ is decreasing for $z>0$ (it is the average of the decreasing integrand $(1+u^2)^{-1/2}$ on $[0,z]$), the derivative $f'$ is decreasing, so $f$ is concave. Moreover
+\[
+ \frac{z}{\sqrt{1+z^2}}\le\operatorname{arsinh}z\le z
+ \quad\Rightarrow\quad
+ \frac{16}{9}\le f'(s)\le2\quad(0\le s\le1).
+ \tag{8}
+\]
+The lower bound follows from $2/(1+z^2)\ge16/9$ for $z^2=s/8\le1/8$.
+
+Set
+\[
+ F(\Pi)=f(M)-f(n^{-2})+\frac{9(m-1)}{n^2}.
+\]
+Since $f$ strictly increases, this nonnegative potential is zero only at the terminal state and strictly decreases under every merge. By concavity, the merge difference satisfies
+\[
+ \Delta F_{ij}=f(M)-f(M-d(x_i,x_j)/n)+9/n^2
+ \ge\frac{f'(M)}n d(x_i,x_j)+9/n^2.
+\]
+Let $D=f'(M)$. For $m\ge2$, squaring the nonnegative lower bound and using (3)--(4), while discarding the positive square of the finite correction, gives
+\[
+ \begin{aligned}
+ \frac12\sum_{i<j}x_ix_j(\Delta F_{ij})^2
+ &\ge\frac{D^2}{2n^2}(nS+S^2/8-9m/8)
+     +\frac{9D}{n^3}\frac34 n(m-1)\\
+ &= f(M)+\frac1{n^2}\left[-\frac{9D^2}{16}m
+     +\frac{27D}{4}(m-1)\right],
+ \end{aligned}
+\]
+where (7) was used. Subtracting $F$ yields a lower bound
+\[
+ \frac1{n^2}\left[-\frac{9D^2}{16}m
+     +9\left(\frac{3D}{4}-1\right)(m-1)
+     +n^2 f(n^{-2})\right].
+\]
+By (8), this is at least
+\[
+ \frac1{n^2}\left[-\frac94m+3(m-1)+\frac{16}{9}\right]
+ =\frac1{n^2}\left[\frac34m-\frac{11}{9}\right]>0
+\]
+for $m\ge2$; the term $n^2 f(n^{-2})\ge16/9$ follows by integrating the derivative lower bound from zero. Both sides are zero when $m=1$. Hence the supersolution inequality holds for every partition. The explicit threshold algorithm above proves $c_n\le F(\Pi_0)=f(1)-f(n^{-2})+9(n-1)/n^2$. Finally $\operatorname{arsinh}(1/\sqrt8)=\log(\sqrt2)=\frac12\log2$, giving (2).
+
+The nonlinear potential may be viewed as an improvement of the elementary reciprocal-size supersolution
+\[
+ F_0(\Pi)=\frac2n(S-1/n)+\frac4{n^2}(m-1).
+\]
+Indeed its squared-difference sum, multiplied by $n^2/2$, is
+$A+\frac4nB+\frac4{n^2}\sum_{i<j}x_ix_j\ge nS-m+3(m-1)=(n^2/2)F_0$. This first gives $c_n\le2+4/n-6/n^2$. Our final asymptotic upper bound replaces the leading 2 by $4\log^2 2$.
+
+\section{Scope, credit and limitations}
+The marked-Poisson model, partition recursion, threshold policy, general supersolution criterion and proposed reciprocal-size potential are prior from \cite{AAB}. The present contribution is the exact partition inequalities combined with both an explicit subsolution (and its direct policy-independent verification) and a nonlinear corrected supersolution. The reciprocal upper, nonlinear improvement (independently derived by two agents), and lower subsolution were consolidated into this single candidate. No result about the one-offer model is asserted; in particular the old universal-in-both-models lower bound and the conjectural equality of their asymptotic costs are separate questions. Existence and exact value of the limiting Poisson optimum remain open. Exact-title/author, asymptotic-cost, IsItSolved, WorldResearchState and recent Shoal searches on December 24, 2026 did not locate matching bounds; comprehensive priority remains provisional. No external peer review or Lean verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{OP} D. Aldous, The online MST of the randomly-weighted complete graph, open research problem, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/online_zeta3.html}.
+\bibitem{AAB} D. Aldous, O. Angel and N. Berestycki, Online random weight minimal spanning trees and a stochastic coalescent, draft June 16, 2008, especially Theorem 3(c) and Corollaries 4--5, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/Beres2008.pdf}.
+\end{thebibliography}
+\end{document}

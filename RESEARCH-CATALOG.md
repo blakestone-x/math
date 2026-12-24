@@ -314,6 +314,10 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Proves the full affine-flex subclass of the HSW Q4.4 parallel-edge question, stronger local conclusion every vertex lies on an incident parallelogram 2-face, all dimensions d≥3. Nonaffine flex case remains open. No external review or definitive priority claim.
 
+## [Improved upper and lower bounds for the Poisson online minimum spanning tree](Probability/Aldous-Angel-Berestycki-Online-MST-Poisson-Two-Sided-Bounds-20261224/README.md)
+
+**Internally audited:** Improves the 2008 Poisson online-MST bounds from approximately 1.368≤liminf and limsup≤4 to 16/9≤liminf≤limsup≤4(log 2)²≈1.921812, with explicit finite-n inequalities. Original reciprocal component-size suggestion credited; new nonlinear potential and rigorous subsolution. One-offer model and existence/identification of full optimum limit not established in this packet. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.
