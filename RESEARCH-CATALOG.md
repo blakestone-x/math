@@ -390,6 +390,30 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Exponential concentration at the percolation threshold on bounded-degree expanders](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Expander-Percolation-Exponential-Tails-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full answer to the explicit 2012 BBLR final open question: for every fixed median offset, both adverse event probabilities decay exponentially in graph order. Uniform sharper width O(exp(−κ√log n)) also for near-endpoint variable targets; away from trivial endpoints lower bounds give matching exponential order. Classical ABS sprinkling and Shang variable-target prior credited; no exact rate function.
+
+[Manuscript PDF](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Expander-Percolation-Exponential-Tails-20261224/paper.pdf) · [Audit 1](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Expander-Percolation-Exponential-Tails-20261224/AUDIT-1.md) · [Audit 2](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Expander-Percolation-Exponential-Tails-20261224/AUDIT-2.md)
+
+## [Polynomial and superexponential renewal pinning: Torri’s remaining two conjectures](Probability/Torri-Polynomial-and-Exponential-Pinning-Remaining-Section7-Conjectures-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate answers both other Section 7 questions: exact quantile-corrected logarithmic critical scale for polynomial tails with random finite threshold set (Poisson count), contradicting conjectured non-point-mass limit; all gamma>1 densely fill interval, while gamma=1 exponential×polynomial law refutes broad conjecture, pure geometric case affirmative. Fixed positive penalty and nonnegative alpha<1 disorder. No full classification of exponential prefactors.
+
+[Manuscript PDF](Probability/Torri-Polynomial-and-Exponential-Pinning-Remaining-Section7-Conjectures-20261224/paper.pdf) · [Audit 1](Probability/Torri-Polynomial-and-Exponential-Pinning-Remaining-Section7-Conjectures-20261224/AUDIT-1.md) · [Audit 2](Probability/Torri-Polynomial-and-Exponential-Pinning-Remaining-Section7-Conjectures-20261224/AUDIT-2.md)
+
+## [Degree fluctuations in multiple-copy root growth: phase transition at 21 copies](Probability/Bjornberg-Mailler-Multiple-Copy-Root-Growth-Degree-Fluctuation-Phase-Diagram-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Extension of the fixed-copy recursive-tree model: Gaussian covariance mixture for integer copy factors 2–20 with sharp inverse-moment and tail exponents; for factors ≥21, nondegenerate supercritical martingale scaling. Exact event-count normalization clarified as centered counts divided by square root of n in the Gaussian regime. No equality case at integer factor, no claim for randomized critical copy factors.
+
+[Manuscript PDF](Probability/Bjornberg-Mailler-Multiple-Copy-Root-Growth-Degree-Fluctuation-Phase-Diagram-20261224/paper.pdf) · [Audit 1](Probability/Bjornberg-Mailler-Multiple-Copy-Root-Growth-Degree-Fluctuation-Phase-Diagram-20261224/AUDIT-1.md) · [Audit 2](Probability/Bjornberg-Mailler-Multiple-Copy-Root-Growth-Degree-Fluctuation-Phase-Diagram-20261224/AUDIT-2.md)
+
 ## [Sharp temporal total-variation convergence for the left Hammersley process](Probability/Aldous-Left-Hammersley-Sharp-Temporal-Total-Variation-20261224/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
