@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Finite induced obstructions for bounded proper thinness of cographs:\\ a well-quasi-order consequence}
+\author{Blake Stone}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Rivero, Brandwein, and Bonomo-Braberman ask in Open Problem 7.2 of
+arXiv:2611.23576v1 whether the minimal induced obstructions for
+proper thinness at most a fixed integer $k\geq3$ in trivially perfect
+graphs form a finite family, and whether that family can be described
+explicitly. The finiteness part is affirmative, by the classical
+well-quasi-order theorem for cographs of Damaschke. In fact the
+corollary applies to every fixed bound on any hereditary subclass of
+cographs. It also gives, nonuniformly in the fixed bound, the
+existence of a linear-time recognition algorithm via cotree dynamic
+programming, answering the existence part of the fixed-$k$ alternative
+in Open Problem 7.1. This note does not compute an obstruction list,
+a bound on obstruction size, or a uniform algorithm with $k$ as input.
+The mathematical mechanism is classical and is credited in full.
+\end{abstract}
+
+\section{Definitions and source scope}
+All graphs are finite, simple, and undirected. Write $H\preccurlyeq G$
+if $H$ is isomorphic to the induced subgraph of $G$ on some vertex
+subset. A cograph is a $P_4$-free graph. Trivially perfect graphs are
+the $(P_4,C_4)$-free graphs, hence form a hereditary subclass of
+cographs. The empty graph is permitted, with proper thinness zero.
+
+A proper $k$-thin representation of $G$ is a linear ordering $<$ of
+$V(G)$ and a partition into at most $k$ classes such that, whenever
+$x<y<z$ and $xz$ is an edge, both of the following implications hold:
+if $x,y$ have the same class then $yz$ is an edge, and if $y,z$ have
+the same class then $xy$ is an edge. The proper thinness
+$\operatorname{pthin}(G)$ is the smallest possible number of classes.
+This is the strongly consistent representation of the source
+\cite[Definition 2.3]{RBB}.
+
+The source \cite[Section 7, p.\ 36]{RBB} asks in Open Problem 7.2
+whether the minimal forbidden induced subgraphs for trivially perfect
+graphs of proper thinness at most a fixed $k\geq3$ are finite and, if
+so, for an explicit description. Open Problem 7.1 separately asks
+for a polynomial-time algorithm computing the parameter on trivially
+perfect graphs, or for polynomial-time recognition at any fixed
+$k\geq3$. Open Problem 7.3 asks for polynomial-time computation of
+the parameter on cographs. These are different demands. Here we
+settle the finiteness question and the nonuniform fixed-$k$ existence
+consequence, not the other demands.
+
+\section{Finite obstructions}
+\begin{lemma}
+If $H\preccurlyeq G$ then
+$\operatorname{pthin}(H)\leq\operatorname{pthin}(G)$.
+\end{lemma}
+\begin{proof}
+Take an induced copy of $H$ in $G$, restrict a strongly consistent
+ordering to its vertices, restrict each class to that vertex set and
+discard empty classes. A triple in the restricted ordering is a
+triple in the original ordering, and the adjacencies and nonadjacencies
+of its vertices are unchanged under induced restriction. Both defining
+implications therefore still hold. The number of nonempty classes
+does not increase.
+\end{proof}
+This heredity is also recorded in \cite[Theorem 2.6]{RBB}.
+
+\begin{theorem}
+Let $\mathcal C$ be any hereditary subclass of cographs and let
+$k\geq0$ be fixed. There is a finite set $\mathcal F_{\mathcal C,k}$
+of pairwise nonisomorphic graphs in $\mathcal C$, each of proper
+thinness greater than $k$, such that for all $G\in\mathcal C$,
+\[
+ \operatorname{pthin}(G)\leq k
+ \quad\Longleftrightarrow\quad
+ \forall H\in\mathcal F_{\mathcal C,k},\ H\npreccurlyeq G.
+\]
+The set is exactly the family of induced-subgraph-minimal members
+of $\mathcal C$ whose proper thinness exceeds $k$.
+\end{theorem}
+\begin{proof}
+Use Damaschke's theorem \cite{Damaschke}, which states that the
+class of cographs is well-quasi-ordered by induced-subgraph
+containment. In particular it has no infinite induced-subgraph
+antichain. The same is true of any subclass $\mathcal C$, since an
+antichain in that subclass would be an antichain of cographs.
+
+Define $\mathcal F_{\mathcal C,k}$ up to isomorphism as in the
+statement. If two distinct members of this family were comparable,
+one would be isomorphic to a proper induced subgraph of the other
+with proper thinness exceeding $k$, contradicting minimality.
+Thus the family is an antichain, and the classical theorem makes
+it finite.
+
+If $G\in\mathcal C$ has proper thinness exceeding $k$, choose among
+its induced subgraphs with this property one with the minimum number
+of vertices. The choice exists because $G$ itself is one candidate
+and all its induced subgraphs are finite. It lies in $\mathcal C$
+by heredity, and is minimal. Thus it is isomorphic to a member of
+$\mathcal F_{\mathcal C,k}$. Conversely, if $G$ contains a member of
+$\mathcal F_{\mathcal C,k}$ as an induced subgraph, the lemma implies
+that its own proper thinness exceeds $k$. This proves the equivalence.
+\end{proof}
+
+With $\mathcal C$ equal to the trivially perfect graphs this
+answers the finiteness clause of Open Problem 7.2 of \cite{RBB}
+affirmatively for every fixed $k$. With $\mathcal C$ equal to all
+cographs it yields the stronger class statement. If one interprets
+the source's minimal forbidden graphs as unrestricted graphs rather
+than relative to trivially perfect inputs, the full hereditary class
+of trivially perfect graphs of proper thinness at most $k$ is also
+defined in the universe of all graphs by the finite forbidden list
+$\{P_4,C_4\}\cup\mathcal F_{\mathcal C,k}$. Its minimal list is a
+subfamily of this finite list after removing any nonminimal members.
+No infinite obstruction antichain can occur in either interpretation.
+
+\section{Nonuniform linear-time recognition}
+The source already notes that finiteness implies polynomial-time
+recognition for fixed $k$. Here is the elementary stronger
+linear-time existence statement on cographs. This is an algorithm
+given the finite list, not an effective method of computing the list.
+
+Every nonempty cograph has a cotree: its leaves represent vertices,
+and each internal node is a disjoint union or complete join of
+its child graphs. Corneil, Perl, and Stewart \cite{CPS} give
+linear-time cotree recognition and construction. Binarizing each
+multiway operation preserves the graph because both operations are
+associative, and yields a binary tree with $O(n)$ nodes for a
+cograph on $n$ vertices.
+
+Fix one obstruction graph $H$, with vertex set $W$ and $h=|W|$.
+At every cotree node $t$ compute, for each subset $S\subseteq W$,
+a Boolean $D_t(S)$ indicating whether $H[S]$ occurs as an induced
+subgraph of the represented graph. At a leaf, the value is true
+exactly when $|S|\leq1$. Let an internal node $t$ have children
+$a,b$ and operation label $\epsilon\in\{0,1\}$ for disjoint union
+and complete join, respectively. Then
+\[
+ D_t(S)=\bigvee_{A\subseteq S}\left(
+ D_a(A)\land D_b(S\setminus A)\land
+ \bigwedge_{\substack{x\in A\\ y\in S\setminus A}}
+ [\mathbf 1_{xy\in E(H)}=\epsilon]\right).
+\]
+Indeed, an induced embedding at $t$ partitions its image between
+the two children; the cross-pair condition is forced by the cotree
+operation. Conversely, two induced embeddings in disjoint child
+vertex sets give an induced embedding of the whole pattern whenever
+their cross adjacencies agree with that operation. The assertion
+follows by induction on the cotree. At the root the queried value is
+$D_{\rm root}(W)$. Including empty sets handles embeddings wholly
+within one child.
+
+There are $\sum_{S\subseteq W}2^{|S|}=3^h$ pairs $(S,A)$ in the
+transition. Direct cross testing costs at most $O(h^2)$ per pair,
+giving $O(3^hh^2n)$ time for $H$ when the cotree is supplied.
+Alternatively, one may precompute the cross tests once. Running
+this algorithm for each obstruction in the finite list gives
+a constant multiple of $n$ depending only on that list, after
+$O(n+m)$ cotree construction from an adjacency-list input with
+$m$ edges. For trivially perfect recognition on arbitrary inputs,
+also reject $C_4$ using the same fixed-pattern algorithm; rejecting
+noncographs is already part of cotree recognition. The empty graph
+is handled separately. Therefore, for every fixed $k$, there exists
+a linear-time decision algorithm for $\operatorname{pthin}(G)\leq k$
+on promised cographs or promised trivially perfect graphs (and
+including class recognition when that is part of the input task).
+
+This is a nonuniform statement in $k$: by the finiteness theorem,
+one can hard-code the obstruction family for each fixed $k$, but the
+proof neither computes that family nor guarantees that these
+individual algorithms can be generated effectively as a function
+of $k$. Enumerating minimal obstructions by increasing order is
+possible, because each finite graph's proper thinness is computable
+by exhaustive search over orderings and partitions; this alone
+provides no stopping bound for that enumeration. The explicit
+description in Open Problem 7.2 and the uniform optimization
+problems 7.1 and 7.3 remain open in this note.
+
+\section*{Attribution and priority limits}
+This note is entirely a consequence of the classical 1990
+well-quasi-order theorem and elementary induced-subgraph and
+cotree arguments. It makes no new claim about the well-quasi-order
+of cographs. The direct primary source and prior theorem were
+checked on December 24, 2026. Targeted searches using the source
+identifier, author names, proper thinness, and obstruction terminology
+found the original November 2026 question but no exact follow-up
+answer. The live World Research State index (12,195 papers,
+12,384 versions) returned zero for the arXiv identifier, proper
+thinness, and Brandwein; its other keyword results did not concern
+this question. An unindexed answer may exist. The correct
+description is a fully credited qualitative corollary responding to
+the source question, with no independent research-priority claim
+over Damaschke or previously known equivalent consequences.
+
+\begin{thebibliography}{9}
+\bibitem{RBB}
+B.~Rivero, E.~Brandwein, and F.~Bonomo-Braberman,
+Proper thinness at most 2: threshold and trivially perfect graphs,
+arXiv:2611.23576v1, November 17, 2026.
+\url{https://arxiv.org/abs/2611.23576}.
+\bibitem{Damaschke}
+P.~Damaschke, Induced subgraphs and well-quasi-ordering,
+\emph{Journal of Graph Theory} \textbf{14}(4) (1990), 427--435.
+DOI \url{https://doi.org/10.1002/jgt.3190140406}.
+\bibitem{CPS}
+D.~G.~Corneil, Y.~Perl, and L.~K.~Stewart,
+A linear recognition algorithm for cographs,
+\emph{SIAM Journal on Computing} \textbf{14}(4) (1985), 926--934.
+DOI \url{https://doi.org/10.1137/0214065}.
+\end{thebibliography}
+\end{document}

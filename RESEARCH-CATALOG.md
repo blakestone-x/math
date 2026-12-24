@@ -18,6 +18,22 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Mixed stack–queue layouts: FPT by vertex integrity and labelled patterns](Graph-Theory/Mixed-Layouts-Vertex-Integrity-Labelled-Pattern-Ramsey-20261224/README.md)
+
+Mixed layout recognition by vertex integrity and number of pages, plus allowed lists and bounded labelled induced patterns. Earlier vertex-cover theorem, anticipated Ramsey adaptation and unlabelled prior credited; FPT-time reduction, not polynomial kernelization. Internally independently audited; priority provisional.
+
+## [Butterfly-free self-2-distance graphs: connected infinite counterexamples](Graph-Theory/Azimi-Farrokhi-Butterfly-Free-Self2Distance-Connected-20261224/README.md)
+
+Refutes the published 2017 connected Conjecture 1 by an infinite butterfly-free subcubic noncycle family, plus homogeneous cycle-fiber classification. Original substitution and related prior credited. Internally independently audited; priority provisional.
+
+## [Proper thinness: finite cograph obstructions as a WQO corollary](Graph-Theory/Rivero-Brandwein-Bonomo-Braberman-Proper-Thinness-WQO-Corollary-20261224/README.md)
+
+Credited classical Damaschke consequence answers finiteness clause of Open 7.2 and fixed-k nonuniform existence in 7.1. Explicit list and uniform/variable-k remain open; no new WQO theorem. Internally independently audited; priority provisional.
+
+## [Nguyen–Volkov urn walk: Beta-mixture and monotone reinforcement phase](Probability/Nguyen-Volkov-Urn-Walk-Beta-Mixture-Monotone-Phase-20261224/README.md)
+
+Positive Lipschitz general mixture; increasing arcsine and decreasing weak Bernoulli with a.s. oscillations, correcting literal dichotomy under stated conditions. Prior h=x and frozen Beta credited; unspecified regularity caveat. Internally independently audited; priority provisional.
+
 ## [Degree-free thick-pattern characterization of bounded mixed page number](Graph-Theory/Haun-Merker-Pupyrev-Thick-Patterns-Degree-Free-20261224/README.md)
 
 Answers Haun–Merker–Pupyrev Open Problem 3: arbitrary ordered graphs excluding the two k-thick patterns have O(k^8 log k) mixed page number, independent of maximum degree. Tardos separated 2-interval theorem and source hierarchy credited; no exact fixed-page obstruction or free-order claim. Internally independently audited; priority provisional.

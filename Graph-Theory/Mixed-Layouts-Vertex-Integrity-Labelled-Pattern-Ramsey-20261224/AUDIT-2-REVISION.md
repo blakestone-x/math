@@ -1,0 +1,3 @@
+# Revised exact receipt: Mixed layout vertex-integrity
+
+24 December 2026. Source /agent_notes/Mixed-Layouts-Vertex-Integrity-Labelled-Pattern-Ramsey-Review-20261224.tex, exact 20742 bytes, SHA-256 040f01d002111455360e5f8121b77a2f166213e935e4a0e0f8ae66a1668e8d3e, independently checked from saved bytes. FULL PASS: original audit applies intact to mathematical argument; revised wording explicitly limits reduction to FPT-time induced-instance bounded order and disclaims polynomial-time kernelization. This corrects the only terminology concern, not theorem substance. No formal verification or external acceptance claimed. Prior scope unchanged. See original Independent-Cold-Audit note for complete argument audit.
