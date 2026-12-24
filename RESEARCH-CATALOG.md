@@ -66,6 +66,10 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Addresses exact Questions 10.1 and 10.2 in Gaubert–MacCaig: V-described integer tropical polytopes and polytropes, lattice count and normalized d! volume #P-complete; rational scaling and H-polytrope bounds. Hardness explicitly credited as consequence of classical order polytope counting and known tropical inclusion. Distinct polynomial-bit alcove witness for #P membership; priority provisional. No external review or definitive priority claim.
 
+## [Universal double-sphere property for all real and complex JB*-triples](Analysis/Peralta-Saavedra-All-JBStar-Triples-UDSP-20261224/README.md)
+
+**Internally audited complete candidate:** Both clauses of Problem 10.2: common positive uniform double-sphere modulus across all real and complex JB*-triples with complete tripotents, exact closed-ball quantifier. Uniform almost-antipode repair and ultraproduct proof. Three independent deep mathematical audits of corrected source; nonsharp/existential, not externally verified. Classical SSD and Möbius results credited.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.

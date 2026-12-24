@@ -1,0 +1,9 @@
+# Exact scope-corrected delta audit — FULL PASS
+
+Revised source the frozen manuscript source, exact 17,072 bytes, SHA-256 5533dd0918e18df36e536dd7d9b263e29ef604fffc975c2086da04b074dbd42a independently recomputed. Full diff against old exact 16,455-byte SHA b2d0d27cbce66eb720903edf82531c21c906a89f45ac4c185e9cd9cb58b11635 inspected. Original third independent cold reconstruction the frozen manuscript source (8,760 bytes) established repair mechanism but held original bytes due literal source ball quantifier and citation scope. All issues are now closed.
+
+Theorem2 explicitly a∈B_E, contradiction sequence a_n∈B_{E_n}, introduction notes exact source Definition 9.1. In ultraproduct ||a||≤1. If strictly <1, choose b=−e and distance bounded by 1+||a||<2; if equal1 use known ordinary DSP. This closes all interior-ball cases, including zero and arbitrary norm close to one. Remaining transfer unchanged, so full Problem10.2 is now resolved within manuscript's mathematical framework.
+
+Citation for Möbius formula now M. Mackey and P. Mellon, A Schwarz lemma and composition operators, author PDF p4, verified directly at https://researchrepository.ucd.ie/rest/bitstreams/17260/retrieve for arbitrary complex Banach JB* triples; manuscript correctly distinguishes later finite-dimensional source. Becerra–Rodríguez Lemma2.2 vs Proposition2.2 corrected; Prop2.3 and Cor2.4 support uniform derivative. Sinclair 1971 norm-radius theorem attributed. The substantial repair mechanics and all norm estimates otherwise unchanged except citation insertion.
+
+No further mathematical gap detected. Final independent mathematical PASS on exact revised bytes, both clauses of Problem10.2 as stated including closed ball a. Existential common modulus, not sharp or explicit. Includes real, complex and exceptional triples. Priority provisional, no Lean/external review claim.
