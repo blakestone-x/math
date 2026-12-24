@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{4em}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{An XP algorithm for finite two-visit scheduling with few duplicate deadlines}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give a deterministic XP algorithm for Position Matching and finite 2-Visits parameterized by the total number of duplicate deadline copies. The method applies to a more general ordered inequality three-set matching problem: if $A$ is a set of $n$ distinct integers, $D$ is a multiset of $n$ integers, and the cumulative imbalance $\max_x(|A\cap(-\infty,x]|-|D\cap(-\infty,x]|)$ is $B$, feasibility of matching triples $(a,d,t)$ with $a\le d$ and $a+d\ge t$ can be decided in time $n^{O(B+1)}$ polynomial in the bit length. We also count the exact number of matchings. This uses a bounded frontier of open deadline reservations and the fact that unintroduced positions cannot produce a capacity below twice their value. It makes progress on the duplicate-parameter question posed by Kanellopoulos et al. (ICALP 2026); fixed-parameter tractability is not established.
+\end{abstract}
+\section{Source, scope and literature}
+Kanellopoulos, Mitropoulos, Pergaminelis and Tolias \cite{kmp}, \emph{Hardness, Tractability and Density Thresholds of Finite Pinwheel Scheduling Variants}, ICALP 2026, Section 8, raise the question of parameterizing 2-Visits by the number of duplicates. Their Theorem 31 proves strong NP-completeness when maximum multiplicity is two, and Corollary 37 gives randomized XP for the different parameter number of distinct deadlines via Exact Matching. Their question of deterministic XP or FPT for that latter parameter remains open; we do not resolve it here. Our parameter is specifically $b=n-|\operatorname{supp}D|$, the total excess multiplicity beyond one copy of every distinct deadline. Counting instead all entries of repeated values gives a parameter between $b$ and $2b$, but counting only the number of distinct values which repeat is not equivalent. Our result establishes deterministic XP for total duplicate copies, not FPT.
+ 
+We use the credited reduction of Kanellopoulos et al. \cite{kppmp} (SODA 2026), restated as Lemma 10 and Corollary 11 of \cite{kmp}, from 2-Visits to Position Matching. The (1 or 2)-Visits reduction is Theorem 56 of \cite{kmp}. Their Lemma 17 also decomposes Position Matching into cluster instances of the discretized sequence. Their algorithms for distinct deadlines and at most two distinct deadlines are not new claims. We do not claim to solve general exact matching derandomization, the finite 2-Visits density threshold, or the 3-Visits hardness conjecture.
+ 
+Prior-art screen December 24, 2026: conventional exact paper title, author, 2-Visits, duplicate parameter, deterministic XP and finite pinwheel searches identified the above papers and the distinct dual Finite Pinwheel Covering (ISAAC 2026, DOI 10.4230/LIPIcs.ISAAC.2026.45), but no exact successor. Direct live WRS catalogue (12,195 works, 12,384 versions) gave zero for Kanellopoulos Pergaminelis, Kanellopoulos, and source identifier 2604.16030; finite pinwheel gave one distinct covering result (WRS-P003452-v1), and 2-Visits gave broad unrelated visits-indexed matches. Site-limited AIProofWatch searches found no exact successor. Direct AIProofWatch archive search was submitted but the settled result could not be read owing to a browser protocol timeout. This is provisional, not an absolute priority guarantee.
+\section{Generalized numerical matching}
+Let $A$ be a set of $n$ distinct integers, $D$ a multiset of $n$ integers, and $T$ a multiset of $n$ indexed target copies, not necessarily positive. We seek triples partitioning the three collections, each satisfying
+\[
+ a\le d,\qquad a+d\ge t .
+\]
+Here equal values in $D$ are treated as indistinguishable, and indexed copies in $T$ are distinct. One may count labeled copies of $D$ instead by multiplying by the product of their multiplicity factorials. The decision problem is unaffected.
+ 
+For any integer $x$, put
+\[
+ h(x)=|A\cap(-\infty,x]|-\#\{d\in D:d\le x\},\qquad B=\max_x h(x).
+\]
+Multiset cardinalities count repetitions. If some $h(x)<0$, no solution exists because all deadlines at most $x$ must be paired to positions at most $x$. In that case return zero. Otherwise $B\ge0$.
+\begin{theorem}
+With the above definitions, feasibility, a witnessing matching, and the exact number of matchings can be computed deterministically in time $(n+1)^{O(B+1)}\operatorname{poly}(L)$, where $L$ is the binary encoding length. The algorithm is not pseudopolynomial in the integer magnitudes.
+\end{theorem}
+\section{Proof}
+A primary assignment assigns a deadline value $d(a)$ to each $a\in A$ respecting $d(a)\ge a$ and all multiplicities. Its capacities are $c(a)=a+d(a)$. For fixed primary assignment, sort capacities in increasing order, breaking ties by $a$ (distinct). For a capacity $c$ at rank $j$, the number of as-yet unused feasible target copies is
+\[
+ N_T(c)-(j-1),\qquad N_T(c)=\#\{t\in T:t\le c\},
+\]
+because all previously chosen targets were at most their own capacity, hence at most $c$. Thus the number of complete target matchings equals the product of these factors, interpreted as zero if any factor is nonpositive. The formula shows that counting, not just existence, can be carried out once the ordered capacities are known.
+
+The main difficulty is that primary assignments determine capacities not necessarily sorted in primary-position order. We use a second, faster threshold: once processing position $x$, any unintroduced primary position $a>x$ has capacity at least $2a>2x$, independently of its future deadline.
+
+Sort the distinct event coordinates from $A\cup\operatorname{supp}D$ as $x_1<\cdots<x_m$, and put $x_{m+1}=+\infty$. The empty $n=0$ case has one empty matching, and below $n\ge1$. At stage $i$ introduce the unique position $x_i$ if $x_i\in A$, and meet the exact deadline multiplicity at $x_i$. A reservation is a pair $(a,d)$ specifying a primary assignment as soon as $a$ is introduced. At the end of the stage maintain only the reservations with $a\le x_i<d$ (open reservations). All closed reservations have already met their deadline demands. Every partial assignment respecting past demands has exactly $h(x_i)$ open reservations: exactly $|A\cap(-\infty,x_i]|$ pairs have been introduced, and the number closed equals the cumulative number of deadline copies at most $x_i$. Thus the state consists of at most $B$ explicit open pairs. Their list is canonically stored ordered by $a$.
+
+The state also carries a scalar count of partial matching constructions. At end of stage $i$, all generated capacities less than $2x_{i+1}$ have been processed in sorted order for target matching; those with larger capacity are intentionally deferred. The identities of assigned targets need not be stored because every such target was at most its capacity and is necessarily eligible for every later capacity; the multiplicative count for subsequent capacities depends only on the number already processed.
+
+Initialize with empty open list and count one before the first stage. Process event $x=x_i$ given its next event $y=x_{i+1}$. Write $g_0=|\{a\in A:a<x\}|$, and let $E$ be the incoming open list (empty initially). All reservations previously closed have endpoints at most the preceding event, so their capacities are strictly less than $2x$. Among the $g_0$ generated reservations, the only capacities still unprocessed at the beginning of this stage are exactly those in $E$ with sum at least $2x$. Consequently the number already processed is
+\[
+ k_0=g_0-\#\{(a,d)\in E:a+d\ge2x\}.
+\]
+If $x\notin A$, do not introduce a new pair. Otherwise branch over each distinct deadline value $d\ge x$ and add the single reservation $(x,d)$ to $E$. Call the resulting temporary list $E'$. A deadline value is a branch once irrespective of its multiplicity, under our indistinguishable-$D$ convention. Require that the number of pairs in $E'$ with deadline endpoint exactly $x$ equals the multiplicity of $x$ in $D$ (zero if not present). Optionally reject if any future endpoint is already overreserved. There can be no future reservation for deadline $x$, because its primary position would exceed $x$. Previous deadline demands have already been checked.
+
+Now list, in nondecreasing order with ties broken by $a$, all capacity sums $c=a+d$ of $E'$ in the half-open interval $[2x,2y)$, or $[2x,+\infty)$ at the last stage. These are precisely all new capacities that must be processed at this stage. Closed previous reservations have capacity below the interval. Future introduced primary positions are at least $y$, so have capacity at least $2y$. Every current pair whose deadline endpoint is exactly $x$ may be removed after processing this capacity list, not before: its capacity is at most $2x$, and a newly introduced self-pair $(x,x)$ has capacity exactly $2x$.
+
+For the sorted capacity list $c_1,\ldots,c_q$, multiply the count by
+\[
+ W=\prod_{j=1}^{q}\big(N_T(c_j)-k_0-(j-1)\big),
+\]
+discarding if any factor is nonpositive. Drop all reservations with deadline endpoint $x$ and use the remaining open list as outgoing state. Its size is $h(x)\le B$ by the demand check. When multiple transitions reach the same list, sum their counts. For decision keep Boolean reachability instead; retain a backpointer to one positive transition to recover a primary assignment, then match targets greedily in sorted capacity order.
+
+To justify the scalar counting multiplication, consider any particular partial history represented by a given incoming state. Its already processed capacities all lie strictly below $2x$ by the preceding stage. Their number $k_0$ is a function solely of the state and the event coordinate, as shown. Every previously assigned target is eligible for any capacity now processed. Each of the indicated factors therefore counts precisely the possibilities irrespective of which prior targets were assigned. Hence the product is independent of the hidden past target identities, and multiplying the total incoming count is valid. Processing disjoint successive half-open intervals treats every capacity exactly once. Each complete primary assignment follows exactly one sequence of branch choices; for that sequence, the target multiplicative counts count each target assignment once. This proves the counting recurrence by induction and the decision version with it.
+
+At the final stage all deadline demands have been met and the terminal open list must be empty. Every capacity has been processed, so all target copies have been assigned. No false-positive path survives either a deadline demand violation or a nonpositive target factor. Conversely any complete feasible matching gives its primary branch sequence and positive factors; all its open lists satisfy the bound. Thus the terminal count is exactly the number of requested matchings.
+
+For complexity, each state contains at most $B$ pairs from $A\times\operatorname{supp}D$, of which there are at most $n^2$. The number of states is bounded by $\sum_{j=0}^{B}\binom{n^2}{j}\le(B+1)(n+1)^{2B}$. There are at most $2n$ event stages and at most $n$ branches per state. Each temporary list has at most $B+1$ pairs; operations on lists use polynomial time. Sorting the input and computing $N_T(c)$ uses comparisons on binary integers, and capacity doubling and addition require only polynomial bit complexity. The count is at most $(n!)^2$ (one permutation of indexed deadlines and one of indexed targets per primary positions), giving polynomial bit length. There is no iteration over the integer gaps between events. This establishes the claimed running time.
+\section{Application to Position Matching}
+By Definition 8 of \cite{kmp}, for sorted positive deadlines $d_1\le\ldots\le d_n$, the discretized sequence $A=\{a_1,\ldots,a_n\}$ satisfies
+\[
+ a_n=d_n,\qquad a_i=\min\{d_i,a_{i+1}-1\}.
+\]
+It is strictly increasing and $a_i\le d_i$ for all $i$. The target $T$ is a simple set in Position Matching (Definition 9 of \cite{kmp}). All assumptions of our more general matching theorem hold, allowing even the signed discretized positions in that abstract matching problem.
+\begin{lemma}
+Every distinct deadline value of $D$ is in $A$. Consequently $0\le h(x)\le b=n-|\operatorname{supp}D|$ for all integer $x$.
+\end{lemma}
+\begin{proof}
+Fix any deadline value $u$ and an index $j$ with $d_j=u$. Then $a_j\le u$ and $a_n=d_n\ge u$. If none of $a_j,\ldots,a_n$ equals $u$, some consecutive terms satisfy $a_i<u<a_{i+1}$ with $i\ge j$. The gap is at least two, so the discretization recurrence implies $a_i=d_i$; but $d_i\ge d_j=u$, a contradiction. Thus $\operatorname{supp}D\subseteq A$. Since $A$ and $D$ each have $n$ terms, there are exactly $b$ elements of $A\setminus\operatorname{supp}D$ and exactly $b$ extra deadline copies. The cumulative difference $h(x)$ equals the number of these new elements at most $x$ minus the extra deadline copies at most $x$, hence is at most $b$. It is nonnegative because $a_i\le d_i$ for every index.
+\end{proof}
+\begin{corollary}
+Position Matching and 2-Visits admit deterministic XP algorithms parameterized by total duplicate deadline copies $b$, in time $(n+1)^{O(b+1)}\operatorname{poly}(L)$. The 2-Visits result also holds parameterized by the largest total duplicate count within any discretized-sequence cluster, using the credited cluster self-reduction.
+\end{corollary}
+For Position Matching, the lemma gives $B\le b$ and the matching theorem applies directly. Clusters use their own discretized subsequences by \cite[Observation 16, Lemma 17]{kmp}, so each corresponding Position Matching instance obeys its own bound; taking the maximum suffices.
+ 
+For 2-Visits, apply the credited discretized primary-position reduction \cite[Lemma 10, Corollary 11]{kmp}. The definition of 2-Visits requires a schedule of length $2n$, each task occurring exactly twice and initial and inter-visit gaps at most its deadline. We may drop deadlines larger than the current horizon and append both visits afterwards, as in \cite[Remark 4]{kmp}; repeat until all remaining deadlines fit their current horizon. Reinsert removed tasks in reverse elimination order, so each restored schedule ends no later than the horizon when the task was removed; both appended visits then satisfy its deadline. Removal does not increase total duplicate count. If a discretized primary position is nonpositive there can be no feasible placement of the first visits (the sorted sequence gives latest possible distinct primary positions), and return no. Otherwise $A\subseteq[2n]$ and remaining positions are $T=[2n]\setminus A$. Any matching triples place their two visits at $a$ and $t$; if $t<a$, then $t\le a\le d$ and the gap is at most $a\le d$; if $t>a$, $a\le d$ and $t-a\le d$. Conversely the credited reduction ensures some matching exists if a schedule exists. Distinct primary and target positions ensure no collision. This proves constructive decision. The count from our theorem concerns Position Matching triples, not necessarily all actual 2-Visits schedules, since the reduction chooses a normal form and a schedule can have alternative designation of primary visits.
+
+The same decision conclusion transfers to (1 or 2)-Visits by \cite[Lemma 54, Lemma 55, Theorem 56]{kmp}: discretize the deadlines of tasks requiring two visits only, place each single visit in its canonical latest feasible position outside that sequence in increasing deadline order, and match the remaining targets. The relevant $b$ is total duplicate count among deadlines of twice-visited tasks, not all tasks. The credited reduction handles impossible singleton placements. The original schedule count is again not claimed.
+\section{Sanity checks and limits}
+A deterministic JavaScript implementation of the event DP was compared against exhaustive primary assignments and exact sorted target-matching products on 14,000 small integer instances: 10,000 general instances with up to eight positions (including signed inputs) and 4,000 discretized Position Matching instances with up to nine positions. All exact counts agreed, including 4,657 feasible instances. The analytic proof, not the finite check, establishes the result.
+
+The state list records each of at most $B$ reservation pairs, so the exponent depends on the parameter. We have not compressed the reservation identities to a parameter-only state space, and make no FPT claim. This is partial progress on the duplicate-parameter question of \cite{kmp}, interpreted as total duplicate excess. The distinct-deadline parameter, 3-Visits, and density threshold remain open within this work. No historical priority or external review claim is made.
+\begin{thebibliography}{9}
+\bibitem{kmp} S. Kanellopoulos, G. Mitropoulos, C. Pergaminelis, T. Tolias, Hardness, Tractability and Density Thresholds of Finite Pinwheel Scheduling Variants, ICALP 2026, DOI \href{https://doi.org/10.4230/LIPIcs.ICALP.2026.122}{10.4230/LIPIcs.ICALP.2026.122}; \url{https://arxiv.org/abs/2604.16030}.
+\bibitem{kppmp} S. Kanellopoulos, C. Pergaminelis, M. Kokkou, E. Markou, A. Pagourtzis, Finite Pinwheel Scheduling: the k-Visits Problem, SODA 2026; \url{https://arxiv.org/abs/2507.11681}.
+\end{thebibliography}
+\end{document}

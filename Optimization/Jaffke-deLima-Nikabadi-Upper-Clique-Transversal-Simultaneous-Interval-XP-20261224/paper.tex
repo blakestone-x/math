@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Upper clique transversals on simultaneous interval graphs and bounded-leaf host trees}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We answer the XP part of Open Question 2 of Jaffke, de Lima, and Nikabadi (MFCS 2026): given a simultaneous interval representation with $d$ labels, a largest inclusion-minimal clique transversal can be found in time $n^{O(2^d)}$ times a parameter-dependent factor. We also optimize arbitrary rational vertex weights and count every inclusion-minimal clique transversal within the same parameterized complexity. The key is a two-per-type active-set bound in every minimal solution, permitting tracking of private maximal cliques in a sweep. More generally, for a simultaneous subtree representation on a supplied finite host tree with $\ell$ leaves, we give an XP algorithm parameterized by $d+\ell$. We do not resolve the W[1]-hardness versus FPT part of the original question.
+\end{abstract}
+\section{Source, scope and prior art}
+Jaffke, de Lima, and Nikabadi \cite{jln}, MFCS 2026, Section 5 Open Question 2, ask whether Upper Clique Transversal parameterized by simultaneous interval number is in XP and W[1]-hard, given a representation. They anticipate an XP extension of their interval-graph algorithm. Our private-clique-state method explicitly proves the XP direction; it neither proves hardness for this parameter nor implies the existence of an FPT algorithm. Their polynomial algorithms for interval graphs and rooted directed path graphs are credited and not claimed as new.
+
+The simultaneous interval representation is Definition 2.2 of Beisegel, Chiarelli, K\"ohler, Milani\v{c}, Mur\v{s}i\v{c}, and Scheffler \cite{bckmms}, arXiv:2404.10670, SWAT 2024. Each vertex has an open interval and a label subset of $[d]$; adjacency means intersecting intervals and intersecting labels. Their Lemma 5.1 and Theorem 5.2 already establish maximal-clique enumeration using the same-label saturation property. We use bounded active selected vertices and their private-witness information for the optimization and counting algorithms. Milani\v{c} and Uno \cite{mu}, arXiv:2309.14103v4, establish hardness and algorithms for numerous graph classes; Gollin et al. \cite{ghkmu}, arXiv:2610.04917v2, prove W[1]-hardness for the solution-size parameter, not the simultaneous interval number.
+
+Prior-art screen December 24, 2026: conventional exact-title, author, parameter, leafage, weighted and counting searches and site-limited AIProofWatch searches found the above papers but no exact successor. The direct live World Research State catalogue (12,195 works, 12,384 versions) returned zero for \emph{Jaffke Nikabadi}, two unrelated indexed-text works for \emph{upper clique transversal}, and broad unrelated hits for \emph{simultaneous interval number}. Source DOI search was attempted but its final result was not recorded. The live AIProofWatch archive (6,106 entries) was opened and the exact problem filter submitted, but the final filtered count was not retrieved after a browser protocol timeout. No exhaustive coverage or historical priority claim is made.
+\section{Representations and theorem}
+All graphs are finite simple undirected graphs. A clique is a nonempty set of pairwise adjacent vertices. Write $\mathcal K(G)$ for the inclusion-maximal cliques. A clique transversal is a set $S$ meeting every member of $\mathcal K(G)$. Such a transversal is inclusion-minimal if and only if for every $v\in S$ there exists a private maximal clique $Q\in\mathcal K(G)$ with $Q\cap S=\{v\}$: deleting $v$ violates the hitting condition exactly when it has such a private clique.
+
+We generalize the simultaneous interval model. Let $H$ be a supplied finite tree with $h$ vertices and $\ell$ leaves, counting a singleton tree as having one leaf. Each vertex $v$ of $G$ is equipped with a nonempty connected vertex set $R(v)\subseteq V(H)$ and a subset $L(v)\subseteq[d]$. Distinct vertices are adjacent if and only if
+\[
+ R(u)\cap R(v)\ne\varnothing,\qquad L(u)\cap L(v)\ne\varnothing .
+\]
+This is a simultaneous chordal representation on a common explicit host tree in the language of \cite[Definition 2.2]{bckmms}. The exact label subset is called the type. Let $A_x=\{v:x\in R(v)\}$ be the active bag at host node $x$.
+\begin{theorem}
+Given a $d$-label simultaneous subtree representation on a host tree with $\ell$ leaves, the following tasks can be solved in time
+\[
+ f(d,\ell)(n+h+M)^{O(1+\ell 2^d)},
+\]
+where $n=|V(G)|$, $M$ is the encoding length of the supplied representation and optional rational weights, and $f$ is computable:
+\begin{enumerate}
+\item Find an inclusion-minimal clique transversal of maximum arbitrary rational vertex weight, including signed weights.
+\item Count all inclusion-minimal clique transversals, or count them separately by cardinality.
+\end{enumerate}
+In particular, given a simultaneous interval representation with $d$ labels, all these tasks lie in XP with running time $f(d)(n+M)^{O(2^d)}$. The upper clique transversal number is obtained by assigning all weights one.
+\end{theorem}
+The algorithm uses the supplied label bound, not a procedure finding an optimum representation. Exact real endpoint comparisons suffice for the interval version; rationally encoded endpoints give ordinary bit complexity. Isolated vertices are forced into every clique transversal because their singleton is maximal. Delete all of them initially, add their weights to the final value, and shift the cardinality count accordingly. If no vertices remain, the empty set is the unique minimal transversal of the residual graph. In the residual graph every label subset is nonempty, as assumed below.
+\section{Enumeration and local witness saturation}
+\begin{lemma}
+Every maximal clique has a common active host node. If a maximal clique $Q$ is active at $x$ and contains a vertex of type $A$, it contains every active vertex of type $A$ at $x$.
+\end{lemma}
+\begin{proof}
+Connected vertex sets in a tree have the Helly property. Root the tree, let the top of a subtree be its unique nearest vertex to the root, and select a member of a pairwise-intersecting family whose top is deepest. For any other subtree, the path from that other subtree's top to an intersection node contains the selected top. Thus all contain this top. A clique supplies pairwise intersecting subtrees, hence has a common node $x$. An active vertex with the exact type of some $v\in Q$ is adjacent to every other vertex of $Q$, since the label type is nonempty and intersects all other types in $Q$. Maximality forces it to belong to $Q$.
+\end{proof}
+At most $t=2^d-1$ nonempty types exist. At each node $x$ enumerate all nonempty subfamilies of the types present at $A_x$ whose members are pairwise intersecting. Their unions of active vertices are cliques. Test maximality against all graph vertices, discard nonmaximal candidates and deduplicate the survivors, retaining exactly one witnessing node $x(Q)$ for each $Q$. The lemma proves completeness. The cost is at most $h2^t$ candidates, each with polynomial work in the input and parameter-dependent label comparisons. The representation can itself be used to compute the adjacency graph. The path version of this enumeration is already the saturation approach of \cite[Lemma 5.1, Theorem 5.2]{bckmms}; the explicit global maximality test and deduplication remove any ambiguity. A clique maximal inside one active bag need not be globally maximal.
+\section{Bounding the selected active set}
+\begin{lemma}
+Let $S$ be an inclusion-minimal clique transversal. Fix $x\in V(H)$ and a nonempty type $A$. At most $\ell$ members of $S\cap A_x$ have type $A$. Consequently $|S\cap A_x|\le b=\ell(2^d-1)$.
+\end{lemma}
+\begin{proof}
+Let $U$ consist of all selected members of this exact type active at $x$. Assume $U$ is nonempty. For each host leaf $p$, consider the path from $x$ to $p$. Each $R(u)$ with $u\in U$ intersects that path in an initial segment starting from $x$, since $R(u)$ is connected and contains $x$. Choose a member $u_p\in U$ with longest such segment. Every host vertex $y$ lies on a path from $x$ to some leaf (the singleton case is immediate). Therefore
+\[
+ \bigcup_{u\in U} R(u)=\bigcup_{p\ {\rm leaf}} R(u_p).
+\]
+Indeed, if $y\in R(u)$, along a path containing $x,y,p$ the selected longest segment contains $y$ as well.
+If $|U|>\ell$, a selected $v\in U$ is not among the representatives. Its entire subtree lies in their union. For any maximal clique $Q$ containing $v$, choose its common host node $y$. Then $y\in R(v)$ and some chosen representative $u_p\ne v$ is also active there and has the same exact type. By the preceding lemma $u_p\in Q$. Since both $u_p$ and $v$ belong to $S$, $Q$ is not private for $v$. This contradicts inclusion-minimality. Sum over types.
+\end{proof}
+For interval representations, at most two selected intervals of each exact type contain a sweep point: one can retain the farthest-reaching interval on each side. No bound on unselected active vertices is needed.
+\section{Exact private-witness dynamic programming}
+Root $H$ at $r$. Let $D_x$ denote the descendants including $x$, and $V_x=\{v:R(v)\cap D_x\ne\varnothing\}$. A partial selection at $x$ is a subset of $V_x$. Store a state $(P,F)$ with $P\subseteq A_x$, $|P|\le b$ (indeed at most $\ell$ of each exact type) and $F\subseteq P$. It records:
+\begin{itemize}
+\item The selected vertices in $A_x$ are exactly $P$.
+\item All maximal cliques assigned to nodes in $D_x$ are hit.
+\item Every selected vertex in $V_x\setminus A_x$ has a private maximal clique assigned in $D_x$.
+\item $F$ is exactly the members of $P$ having a private maximal clique assigned in $D_x$.
+\end{itemize}
+A vertex of $V_x\setminus A_x$ has its entire representing subtree within the strict descendants of $x$, by connectedness. Hence all its possible private-witness nodes lie in $D_x$. A maximal clique assigned at $y$ consists entirely of vertices active at $y$, so the selection in $A_y$ decides its hitting and private-witness status completely.
+
+For optimization store the best total weight charged to selected vertices whose subtree top is in $D_x$; the top of a connected subtree is its unique node nearest the root. For counting, store the number of partial selections irrespective of weight. For counts by cardinality store instead a generating polynomial, using the same charging convention.
+
+At node $x$ enumerate only $P\subseteq A_x$ obeying the bound, by selecting at most $b$ vertex IDs. Inspect every maximal clique $Q$ assigned to $x$: reject $P$ if $P\cap Q=\varnothing$. Otherwise initialize
+\[
+ F=\{v\in P:\exists Q\text{ assigned to }x,\quad P\cap Q=\{v\}\}.
+\]
+Initialize weight $\sum_{v\in P:\mathrm{top}(v)=x}w(v)$ and count one; the polynomial initialization is the monomial whose degree is the number of such vertices.
+Process children individually. Combine a current parent state $(P,F)$ with child $y$'s state $(P_y,F_y)$ exactly when
+\[
+ P\cap A_y=P_y\cap A_x,\qquad P_y\setminus A_x\subseteq F_y .
+\]
+The first condition enforces identical selection on both endpoints of the separator edge; the second certifies private cliques for selected vertices leaving the active interface toward the parent. Retain $P$, replace $F$ with $F\cup(F_y\cap A_x)$, and add charged weights or multiply counts (polynomials). If distinct transitions yield the same state, take the maximum for weight or sum counts (polynomials). Processing children sequentially avoids dependence on their number in an exponent.
+
+After all children the table at $x$ is complete. At the root accept exactly $F=P$, taking maximum or sum respectively. Keep maximizing backpointers for constructive optimization.
+
+To prove exactness, a graph vertex occurring in several child regions, or a child region and outside it, must have a connected subtree crossing the relevant separating host edge. It is therefore active at both endpoints. These are the only possible overlaps, and compatible child selections glue uniquely. A selected vertex leaving the child interface must have a private witness inside its subtree region and the second condition guarantees it. Private cliques assigned at different nodes are detected using local selections, and their Boolean flag propagation is exactly set union. Every partial selection induces a unique flag set and unique restrictions to each child; it is not counted once per possible witness choice. Each vertex has a unique top, so weights and cardinalities are charged exactly once.
+
+An induction on the rooted host proves the four invariants for all stored partial selections respecting the local active bounds at processed nodes. For completeness every global minimal clique transversal restricts to such a run, by the lemma; its assigned maximal cliques are hit and private witnesses certify every selected vertex before it ceases to be active. For soundness any accepting run glues to a global selected set hitting every maximal clique at its designated node, with each selected vertex certified by root acceptance or a forget test. Thus the result is inclusion-minimal. The optimum and counts are exact.
+
+The number of states per node is at most
+\[
+ \sum_{j=0}^{b}\binom nj 2^j
+ \le (b+1)(2n+1)^b
+\]
+(with $\binom nj=0$ for $j>n$). Enumerate explicitly, pair child/parent states, test consistency, cliques and flags in polynomial work per state or pair. Across all children the bound is polynomial in host size times $n^{O(b)}$ and a parameter factor, including clique enumeration. Counts are bounded by $2^n$ because they count partial vertex subsets. Cardinality polynomials have at most $n+1$ coefficients each of $O(n)$ bits. Rational weight sums and comparisons have polynomial bit complexity in input size. This proves the running time.
+\section{Specialization to simultaneous intervals}
+Sort distinct endpoints of supplied open intervals and take a sample point in each open gap between consecutive endpoints (also exterior gaps if unbounded intervals are allowed). Each nonempty interval contains consecutive nonempty sample-gap indices. Two open intervals intersect if and only if they contain a common gap: a nonempty intersection of open intervals is open and contains a gap since no interval endpoints occur inside gaps. Thus replacing intervals by their sample-gap indices is an equivalent simultaneous subtree representation on a path of at most $2n+1$ nodes and at most two leaves. Empty intervals, if allowed, are isolated and already handled. Coincident endpoints do not introduce spurious touching adjacencies. The theorem then gives $b\le2(2^d-1)$ and the stated XP optimization/counting algorithms, answering the algorithmic part of Open Question 2.
+
+The path recurrence is a sweep: remove leaving selected intervals only if privately witnessed, introduce entering intervals with choose/skip decisions, process each assigned maximal clique at its designated gap and mark its unique selected vertex if there is one. At coincident endpoints, leaving precedes entering and cliques assigned to a gap are processed after both. This is equivalent to the host-tree recurrence.
+\section{Reproducibility and limitations}
+Finite sanity checks (not proofs) compared clique enumeration, signed weighted optimum and count from the path sweep against exhaustive graph subsets in 16,824 instances (13,824 exhaustive ordered triple instances with endpoints in $\{0,1,2,3\}$ and label subsets of $[2]$, and 3,000 generated instances with up to ten graph vertices). All values agreed; 41,793 minimal transversals counted across those instances. Separate tree DP and brute-force implementations compared the same quantities on 3,000 generated connected-subtree instances with up to eight host vertices and ten graph vertices, counting 10,694 minimal transversals in total; all values agreed. The proof, not these finite checks, establishes the theorem.
+
+We make no claim to solve the W[1]-hardness versus FPT part for the simultaneous interval number, no claim for unrestricted chordal graphs (known NP-hard), and no representation-recognition claim. The bounded-host-leaf extension is a structural generalization, not an asserted resolution of another named open conjecture. This candidate awaits independent mathematical review.
+\begin{thebibliography}{9}
+\bibitem{jln} L. Jaffke, P. de Lima, A. Nikabadi, Upper Clique Transversal on Interval Graphs and Beyond, MFCS 2026, DOI \href{https://doi.org/10.4230/LIPIcs.MFCS.2026.99}{10.4230/LIPIcs.MFCS.2026.99}, Open Question 2.
+\bibitem{bckmms} J. Beisegel, N. Chiarelli, E. K\"ohler, M. Milani\v{c}, P. Mur\v{s}i\v{c}, R. Scheffler, The Simultaneous Interval Number: A New Width Parameter that Measures the Similarity to Interval Graphs, SWAT 2024, DOI \href{https://doi.org/10.4230/LIPIcs.SWAT.2024.7}{10.4230/LIPIcs.SWAT.2024.7}; \url{https://arxiv.org/abs/2404.10670}.
+\bibitem{mu} M. Milani\v{c}, Y. Uno, The Upper Clique Transversal Problem: Hardness and Algorithms, \url{https://arxiv.org/abs/2309.14103v4}.
+\bibitem{ghkmu} J. P. Gollin, T. Hanaka, E. K\"ohler, M. Milani\v{c}, Y. Uno, W[1]-Hardness of Upper Clique Transversal, \url{https://arxiv.org/abs/2610.04917v2}.
+\end{thebibliography}
+\end{document}

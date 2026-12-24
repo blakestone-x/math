@@ -18,6 +18,30 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Largest gaps in choice interval splitting: sharp max constant and power-tail scales](Probability/Maillard-Paquette-Choices-Intervals-Extreme-Gap-Scales-20261224/README.md)
+
+Exact a.s. max-k coefficient 1/k in nL/log n, min-k tightness/tail/moment/exponent and derivative-free power-tail extension; original one-sided min upper exponent and empirical convergence credited. No min limiting distribution. Internally independently audited; priority provisional.
+
+## [Antlion random walk: residence-time CLT and near-unit-memory crossover](Probability/Narimatsu-Yamagami-Antlion-Residence-Limits-20261224/README.md)
+
+Fixed-memory LLN/CLT for nondegenerate biases, near-one fair variance (1−α)σ²→log(2)/2, and local-to-unity OU occupation; prior He stationary Gaussian discrepancy credited. No all-parameter exact finite-time law. Internally independently audited; priority provisional.
+
+## [Secluded forbidden-subgraph deletion: connected-family dichotomy](Optimization/Van-Bevern-Secluded-F-Free-Deletion-Connected-Dichotomy-20261224/README.md)
+
+Complete dichotomy for connected forbidden families and NP-completeness for all families with max degree at least two in each member, plus leaf-amplification cases. Arbitrary disconnected matching/isolated patterns remain open. Internally independently audited; priority provisional.
+
+## [Upper clique transversals: XP for simultaneous interval and bounded-leaf tree models](Optimization/Jaffke-deLima-Nikabadi-Upper-Clique-Transversal-Simultaneous-Interval-XP-20261224/README.md)
+
+XP branch of 2026 Q2 with signed weights and exact counting, supplied subtree host with bounded leaves. Prior clique enumeration credited. W[1]-hardness versus FPT not answered. Internally independently audited; priority provisional.
+
+## [Cayley permutations: joint Rayleigh, PD, Poisson and image Gaussian laws](Probability/Cerbai-Claesson-Cayley-Permutation-Joint-Birthday-Limit-20261224/README.md)
+
+Recurrent count, ranked cycles, fixed counts and cycle-count CLT jointly with independent image Gaussian; prior conditional birthday equality, familiar marginal and exact counts credited. No weak-component mass law. Internally independently audited; priority provisional.
+
+## [Finite two-visit scheduling: deterministic XP for total duplicate copies](Optimization/Kanellopoulos-Mitropoulos-Pergaminelis-Tolias-Two-Visits-Duplicate-XP-20261224/README.md)
+
+Generalized prefix-imbalance numerical matching decision/count, XP for total duplicate excess and per-cluster bound. Prior reductions credited; not FPT or distinct-deadline parameter, no schedule count. Internally independently audited; priority provisional.
+
 ## [Finite Voronoi decompositions: maximal-cell dichotomy and hyperbolic survival](Graph-Theory/Finucane-Voronoi-Maximal-Cells-Hyperbolic-Survival-20261224/README.md)
 
 Answers 2013 Q7, nonlinear growth iff unbounded simultaneous infinite weak cells, including arbitrarily separated sites; hyperbolic survival infinity precisely infinite boundary, elementary case two. Broader Q3 divergence-rate and arbitrary disjoint tie-breaking not claimed. Internally independently audited; priority provisional.

@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\setlength{\emergencystretch}{4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A dichotomy for secluded deletion with connected forbidden induced subgraphs}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Van Bevern--Fluschnik--Mertzios--Molter--Sorge--Such\'y asked which forbidden induced-subgraph families make Secluded \(\mathcal F\)-Free Vertex Deletion NP-hard rather than polynomial-time solvable. We give a complete dichotomy for every fixed finite family of connected forbidden graphs: the problem is polynomial-time solvable if the family is empty or contains a one-vertex graph or an edge, and is NP-complete otherwise. More generally, NP-completeness holds for every nonempty fixed finite family in which each member has maximum degree at least two, even when its members are disconnected. The proof uses a private-leaf amplification of hereditary node deletion and, when a forbidden star forest exists, a reduction from Independent Set based on replicated center groups and disjoint-copy padding. The amplification lemma yields additional disconnected families with NP-complete secluded deletion. We do not claim a complete dichotomy for arbitrary disconnected forbidden families containing a matching and isolated vertices.
+\end{abstract}
+
+\section{Problem and main result}
+For a finite simple graph \(G\) write \(N_G[S]=S\cup\{v:\exists u\in S,\,uv\in E(G)\}\) for the closed neighbourhood. For a fixed finite family \(\mathcal F\) of nonempty finite simple graphs, a graph is \(\mathcal F\)-free if it contains no induced subgraph isomorphic to a member of \(\mathcal F\). Secluded \(\mathcal F\)-Free Vertex Deletion asks, on input \(G\) and a nonnegative integer \(k\), whether there is \(S\subseteq V(G)\) such that \(G-S\) is \(\mathcal F\)-free and \(|N_G[S]|\le k\). (If the empty graph is permitted as a forbidden graph, the problem containing it is trivially always negative.)
+
+Van Bevern et al.~\cite[Section 5.1, Theorem 5.1]{B} prove NP-completeness when every member of \(\mathcal F\) has minimum degree at least two, by adding many private degree-one neighbours to the vertices of an ordinary forbidden-subgraph deletion instance. They also give FPT and kernelization results for the parameter \(k\), and remark that secluded vertex cover is easy despite ordinary vertex cover being hard. Their Section 8 asks for the precise classification of forbidden families giving NP-hardness versus polynomial-time solvability. This paper concerns the classical decision problem with \(k\) unrestricted, not an improvement of their parameterized algorithms.
+
+A star forest means a disjoint union of stars \(K_{1,a}\) with \(a\ge0\); here \(K_{1,0}=K_1\) and \(K_{1,1}=K_2\). Thus a graph has maximum degree at most one exactly when it is a star forest consisting of edges and isolated vertices.
+\begin{theorem}\label{th:general}
+Let \(\mathcal F\) be a fixed nonempty finite family of nonempty graphs, each having maximum degree at least two. Then Secluded \(\mathcal F\)-Free Vertex Deletion is NP-complete.
+\end{theorem}
+\begin{theorem}\label{th:connected}
+Let \(\mathcal F\) be a fixed finite family of connected nonempty graphs. If \(\mathcal F\) is empty or contains \(K_1\) or \(K_2\), then Secluded \(\mathcal F\)-Free Vertex Deletion is polynomial-time solvable. In every other case it is NP-complete.
+\end{theorem}
+Theorem \ref{th:general} strictly extends the earlier minimum-degree condition; it allows degree-one and degree-zero vertices in forbidden graphs, provided each forbidden graph has some vertex of degree at least two. Theorem \ref{th:connected} settles the classification for connected forbidden families: every connected graph of order at least three has a vertex of degree at least two. We also treat a further sufficient hardness condition without the maximum-degree assumption.
+
+\section{Far vertices and easy cases}
+For a deletion set \(S\), call the vertices in \(U=V(G)\setminus N_G[S]\) far vertices. Since \(G\) is undirected, \(N_G[U]\cap S=\varnothing\); hence if \(G-S\) is \(\mathcal F\)-free then so is \(G[N_G[U]]\) by heredity. Conversely, if a set \(U\) has \(G[N_G[U]]\) \(\mathcal F\)-free, set \(S=V(G)\setminus N_G[U]\). Then \(G-S=G[N_G[U]]\), and every member of \(U\) is outside \(N_G[S]\). Consequently
+\[
+ \max_{\substack{S\subseteq V(G)\\G-S\text{ is }\mathcal F\text{-free}}}
+ |V(G)\setminus N_G[S]|
+ =
+ \max_{\substack{U\subseteq V(G)\\G[N_G[U]]\text{ is }\mathcal F\text{-free}}}|U|.
+ \tag{1}
+\]
+We will freely state target instances as demanding at least \(T\) far vertices; this means \(k=|V(G)|-T\). All thresholds in our reductions lie in the allowed range.
+
+If \(\mathcal F\) is empty, take \(S=\varnothing\). If \(K_1\in\mathcal F\), the only admissible residual graph is empty, so \(S=V(G)\). If \(K_2\in\mathcal F\), every residual graph is independent; no far vertex can be nonisolated in the original graph, because a far vertex and any of its neighbours would both lie outside \(S\), giving a residual edge. Let \(i(G)\) be the number of originally isolated vertices. For connected \(\mathcal F\) without \(K_1\), deleting exactly the nonisolated vertices leaves an independent graph, hence is optimal with cost \(|V(G)|-i(G)\). In fact the same case is polynomial even for arbitrary disconnected families containing \(K_2\): let \(a\) be the least order of an edgeless graph in \(\mathcal F\), if one exists. Then one may retain at most \(a-1\) originally isolated vertices; all other forbidden graphs have an edge and cannot occur in an independent residual graph. Thus the maximum number of far vertices is \(\min(i(G),a-1)\) when such \(a\) exists, and \(i(G)\) otherwise, attained by deleting all other vertices. These arguments include graphs with isolated vertices rather than requiring an assumption of positive degree.
+
+For fixed finite \(\mathcal F\), the problem is in NP: the deletion set certificate allows one to compute its closed neighbourhood and test all vertex subsets of each fixed forbidden order for an induced copy. It remains to prove hardness.
+
+\section{Private-leaf amplification and hereditary deletion}
+For a positive integer \(m\) and a graph \(H\), let \(P_m(H)\) be the graph obtained by adding \(m\) private pendant leaves adjacent only to each original vertex of \(H\). The original vertices will be called centers. Let \(h=\max_{F\in\mathcal F}|V(F)|\), for a nonempty family.
+\begin{lemma}\label{lem:expand}
+For every \(m\ge h\), \(P_m(H)\) is \(\mathcal F\)-free if and only if \(P_h(H)\) is \(\mathcal F\)-free.
+\end{lemma}
+\begin{proof}
+One direction follows by deleting excess leaves. Conversely, any induced forbidden copy in \(P_m(H)\) uses at most \(h\) vertices, hence at most \(h\) private leaves at each center. Move its leaves injectively to the first \(h\) leaves at their respective centers, leaving the selected centers unchanged. Private leaves have identical adjacency inside their own bundle and no other adjacency except to their center, so this preserves the induced subgraph, including when a leaf is selected without its center. Thus an induced forbidden copy in \(P_m(H)\) also occurs in \(P_h(H)\).
+\end{proof}
+
+Define the graph property
+\[
+ \Pi(H)\quad\Longleftrightarrow\quad P_h(H)\text{ is }\mathcal F\text{-free}.
+ \tag{2}
+\]
+It is hereditary on induced subgraphs because \(P_h(H[X])\) is an induced subgraph of \(P_h(H)\) for every vertex subset \(X\). It is polynomial-time recognizable because \(h\) and \(\mathcal F\) are fixed. It fails on infinitely many graphs: if \(F\in\mathcal F\), every graph \(H\) containing an induced copy of \(F\) already has that copy on the centers of \(P_h(H)\), and there are graphs of arbitrarily large order containing it. The issue is whether infinitely many graphs satisfy \(\Pi\).
+
+\begin{lemma}[Amplification]\label{lem:amp}
+If the property \(\Pi\) in (2) holds for infinitely many graphs, then Secluded \(\mathcal F\)-Free Vertex Deletion is NP-complete.
+\end{lemma}
+\begin{proof}
+The Lewis--Yannakakis node-deletion theorem \cite{LY} states NP-completeness of ordinary vertex deletion to a nontrivial hereditary graph property, where nontrivial means infinitely many graphs satisfy and infinitely many fail the property. We just checked these conditions as well as polynomial-time recognizability. Equivalently, determining whether an \(n\)-vertex graph \(H\) contains an induced subgraph on at least \(t\) vertices satisfying \(\Pi\) is NP-complete (complement the deletion-size bound). Assume \(1\le t\le n\), since other size bounds are trivial.
+
+Set \(M=nh+1\), which is at least \(h\), and construct \(G=P_M(H)\). Demand at least \(Mt\) far vertices in \(G\); this corresponds to the nonnegative bound \(k=(M+1)n-Mt\). The graph size is polynomial.
+
+If \(H[X]\) satisfies \(\Pi\) and \(|X|\ge t\), retain in \(G-S\) exactly the centers of \(X\) and every one of their private leaves. The residual graph is \(P_M(H[X])\), which is \(\mathcal F\)-free by Lemma \ref{lem:expand}. Each retained leaf is far because its unique neighbour is retained. There are at least \(Mt\) such leaves.
+
+Conversely, suppose \(S\) gives an \(\mathcal F\)-free residual with at least \(Mt\) far vertices. Call an original center heavy if at least \(h\) of its private leaves are far. A heavy center and those \(h\) leaves all lie outside \(S\), because a far leaf cannot be adjacent to a vertex of \(S\). Let \(X\) be the set of heavy centers. If \(|X|\le t-1\), the total number of far vertices is at most
+\[
+ (t-1)M+n(h-1)+n < Mt,
+\]
+where the first term bounds far leaves at heavy centers, the second the far leaves at other centers, and the last counts every original center even if far. The strict inequality uses \(M=nh+1\). Hence \(|X|\ge t\). Retain each heavy center and exactly \(h\) of its far leaves: the resulting induced subgraph of \(G-S\) is exactly \(P_h(H[X])\), so it is \(\mathcal F\)-free. Therefore \(H[X]\) satisfies \(\Pi\), proving the reduction.
+\end{proof}
+
+If no member of \(\mathcal F\) is a star forest, \(\Pi\) holds for all edgeless graphs, because the private-leaf expansion of an edgeless graph is a disjoint union of stars and any induced subgraph of this expansion is a star forest. Thus Lemma \ref{lem:amp} proves NP-completeness whenever there is no forbidden star forest, including disconnected forbidden graphs.
+
+More generally the amplification criterion is checkable on finite graphs. Write \(I_h\) for the independent graph of order \(h\), and \(K_h\) for the clique of order \(h\).
+\begin{theorem}\label{th:meta}
+For any fixed nonempty finite family \(\mathcal F\) of nonempty graphs, if either \(P_h(I_h)\) or \(P_h(K_h)\) is \(\mathcal F\)-free, the secluded deletion problem is NP-complete.
+\end{theorem}
+\begin{proof}
+A forbidden copy appearing in a private-leaf expansion uses at most \(h\) bundles: each selected vertex is either a center or leaf from one such bundle. Consequently any forbidden copy in \(P_h(I_n)\) or \(P_h(K_n)\) for \(n\ge h\) also occurs in the analogous expansion on \(h\) centers (discard unused bundles and, if necessary, add unused centers). Conversely for \(n<h\) the smaller expansion is induced in the larger. Thus the hypothesis implies every independent graph respectively every clique satisfies \(\Pi\), making it nontrivial. Apply Lemma \ref{lem:amp}.
+\end{proof}
+Conversely the hypothesis of Theorem \ref{th:meta} is necessary for this particular amplification criterion: if \(\Pi\) fails both on \(I_h\) and \(K_h\), then by heredity and Ramsey's theorem it fails on every graph of sufficiently large order. This is a characterization of when the private-leaf amplification applies, not a claim that the secluded problem becomes easy if it fails. For example, the theorem also yields hardness for the single forbidden graph \(2K_2\), because no clique with private leaves has an induced pair of disjoint edges. Every edge of such an expansion meets a center, and any two distinct centers are adjacent.
+
+\section{A reduction for forbidden star forests}
+We now address the remaining case needed for Theorem \ref{th:general}. Suppose every member of \(\mathcal F\) has maximum degree at least two, and some member is a star forest. Among forbidden star forests choose \(F^\star\) with smallest maximum degree \(r\); thus \(r\ge2\). Let \(c\ge1\) be the number of its connected components. Each component of \(F^\star\) is an induced subgraph of \(K_{1,r}\), including a component consisting of a single vertex. By minimality of \(r\), every graph that is a disjoint union of stars of maximum degree at most \(r-1\) is \(\mathcal F\)-free: any induced subgraph of such a graph is again such a star forest, and no member of \(\mathcal F\) is one.
+
+We reduce from Independent Set on an arbitrary graph \(H\) of order \(n\), with target independent-set size \(t\), \(1\le t\le n\), a classical NP-complete problem \cite{GJ}. Define
+\[
+ M=2n(r-1)+1,\qquad L=1+2cn(r+1).
+\]
+Construct a graph \(Q(H)\) as follows. Replace each original vertex \(v\) of \(H\) by an independent set \(C_v\) of \(M\) centers. For different original vertices \(v,w\), join every center in \(C_v\) to every center in \(C_w\) if \(vw\in E(H)\), and put no edges between those groups otherwise. Attach \(r\) private leaves to every center, each adjacent only to its own center. These are all the vertices and edges. The graph has \(nM(r+1)\) vertices.
+
+Let \(G\) be the disjoint union of \(L\) copies of \(Q(H)\). Demand at least
+\[
+ T=LtM(r-1)
+\]
+far vertices in an \(\mathcal F\)-free residual graph. Its corresponding secluded bound \(k=LnM(r+1)-T\) is nonnegative. As \(\mathcal F\), \(r\), and \(c\) are fixed, the construction has polynomial size and is computable in polynomial time.
+
+\subsection{Completeness}
+If \(H\) has an independent set \(X\) of size \(t\), in each copy of \(Q(H)\) retain all \(M\) centers for each \(v\in X\) and exactly \(r-1\) of the \(r\) private leaves at each retained center. Delete every other vertex. Since \(X\) is independent, no two retained centers are adjacent. Thus the residual graph is a disjoint union of \(LtM\) copies of \(K_{1,r-1}\) and is \(\mathcal F\)-free by minimality of \(r\). The \(T\) retained leaves are all far, since each has its only neighbour retained. This is a yes-instance.
+
+\subsection{Soundness within a star-free copy}
+For a fixed feasible deletion set \(S\), call a copy of \(Q(H)\) good if its residual graph has no induced \(K_{1,r}\), and bad otherwise. Consider a good copy. Every center is in \(N_G[S]\): this is immediate if it belongs to \(S\); otherwise at least one of its \(r\) private leaves must belong to \(S\), since retaining the center and all its private leaves would induce \(K_{1,r}\). Thus all far vertices in this copy are leaves. A leaf is far only if both itself and its center lie outside \(S\), and any retained center has at most \(r-1\) retained leaves. Consequently each center contributes at most \(r-1\) far leaves.
+
+Call an original group \(C_v\) heavy if at least \(r\) of its centers are retained. Two groups adjacent in the source \(H\) cannot both be heavy in a good copy. In fact take any retained center of the first group and \(r\) retained centers of the second group. The latter are mutually independent and all adjacent to the first center, forming an induced \(K_{1,r}\), contrary to goodness. Thus the heavy groups correspond to an independent set of \(H\). A light group has at most \(r-1\) retained centers, hence contributes at most \((r-1)^2\) far leaves; a heavy group contributes at most \(M(r-1)\).
+
+If \(H\) has no independent set of size \(t\), there are at most \(t-1\) heavy groups in every good copy. The total far count in any good copy is therefore at most
+\[
+ (t-1)M(r-1)+n(r-1)^2
+ < \left(t-\tfrac12\right)M(r-1),
+ \tag{3}
+\]
+where the strict inequality follows from the choice \(M>2n(r-1)\). In a bad copy we use only the trivial bound of all \(nM(r+1)\) vertices as far, with no assumptions on its residual structure.
+
+\subsection{Disjoint-copy padding}
+There are at most \(c-1\) bad copies for an \(\mathcal F\)-free residual graph. Otherwise choose \(c\) different bad copies, each containing an induced \(K_{1,r}\). In each copy select from that star an induced copy of one of the \(c\) components of \(F^\star\). As the host copies are pairwise disconnected, their union is an induced copy of \(F^\star\), contradicting \(\mathcal F\)-freeness. This reasoning permits repeated isomorphic components, edges, and isolated vertices of \(F^\star\).
+
+If the Independent Set instance is negative, (3) and the bound on bad copies give a total far count strictly less than
+\[
+ L\left(t-\tfrac12\right)M(r-1)+(c-1)nM(r+1).
+\]
+Indeed one may overestimate by counting the good-copy bound on all \(L\) copies and then adding the full bad-copy bound for each possible bad copy; at least one good copy exists because \(L>c-1\). The choice of \(L\) gives
+\[
+ (c-1)nM(r+1)< \tfrac12 L M(r-1),
+\]
+since \(r-1\ge1\) and \(L>2cn(r+1)\). Thus the displayed upper bound is strictly less than \(LtM(r-1)=T\). This contradicts feasibility of the secluded bound. Therefore every yes-instance constructed in the reduction implies an independent set of size at least \(t\) in \(H\).
+
+This proves NP-hardness in the star-forest case even when \(F^\star\) is disconnected, without assuming that the individual star \(K_{1,r}\) is itself forbidden.
+
+\section{Conclusions and limitations}
+If every forbidden graph has maximum degree at least two, either no forbidden star forest exists, covered by Lemma \ref{lem:amp}, or one exists, covered by the preceding reduction. NP-membership gives Theorem \ref{th:general}. For connected forbidden families, all graphs other than \(K_1,K_2\) have maximum degree at least two, so the polynomial cases and Theorem \ref{th:general} give the dichotomy of Theorem \ref{th:connected}.
+
+The leaf-amplification proof is based on the same private-leaf idea that appears in \cite[Theorem 5.1]{B}, with the induced hereditary property (2) handling leaves and arbitrary forbidden families for which it is nontrivial. The ordinary node-deletion hardness theorem is classical \cite{LY}. The replicated center and disjoint-copy star forcing covers forbidden star forests that are not handled by unrestricted private-leaf expansion. Theorem \ref{th:meta} gives additional NP-complete cases when \(\mathcal F\) contains disconnected graphs of maximum degree one.
+
+For the remaining general classification, if \(\mathcal F\) contains a graph of maximum degree one (or zero) but neither \(K_1\) nor \(K_2\), and the amplification hypothesis fails, the present paper gives no full classification. For instance the mixed family \(\{2K_2,K_3\}\) fails the private-leaf amplification because edgeless centers with leaves can induce \(2K_2\) and clique centers induce \(K_3\). No claim of tractability or hardness for that example follows from our theorems. The result is a complete answer for connected forbidden families and a broader sufficient hardness result for disconnected families, not a complete answer for all families in \cite[Section 8]{B}. Research priority is separate from proof validity and requires independent checking.
+
+\begin{thebibliography}{9}
+\bibitem{B}
+R. van Bevern, T. Fluschnik, G. B. Mertzios, H. Molter, M. Sorge, O. Such\'y,
+The parameterized complexity of finding secluded solutions to some classical optimization problems on graphs,
+Discrete Optimization 30 (2018), 20--50.
+\url{https://doi.org/10.1016/j.disopt.2018.05.002};
+\url{https://arxiv.org/abs/1606.09000}.
+Theorem 5.1 and Section 8.
+
+\bibitem{LY}
+J. M. Lewis, M. Yannakakis,
+The node-deletion problem for hereditary properties is NP-complete,
+Journal of Computer and System Sciences 20 (1980), 219--230.
+\url{https://doi.org/10.1016/0022-0000(80)90060-4}.
+
+\bibitem{GJ}
+M. R. Garey, D. S. Johnson,
+Computers and Intractability: A Guide to the Theory of NP-Completeness,
+W. H. Freeman, 1979.
+\end{thebibliography}
+\end{document}
