@@ -390,6 +390,30 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Daley's 2003 lilypond question: high-dimensional standardized grain law](Probability/Daley-2003-Poisson-Lilypond-High-Dimension-Exact-Standardized-Grain-Limit-20261224/README.md)
+
+**Status:** Candidate theorem. Independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full affirmative answer to Daley 2003 spherical Poisson lilypond large-dimensional mean-standardized typical grain law. Scaled volume converges in distribution and every positive moment, survival exp(−xF(x)) at x², F′=exp(−xF), exact volume fraction constant E V (exploratory numerical 1.98091); PWIT geometry coupling prior HMP explicit. No fixed dimension-two or aligned cubes claim.
+
+[Manuscript PDF](Probability/Daley-2003-Poisson-Lilypond-High-Dimension-Exact-Standardized-Grain-Limit-20261224/paper.pdf) · [Audit 1](Probability/Daley-2003-Poisson-Lilypond-High-Dimension-Exact-Standardized-Grain-Limit-20261224/AUDIT-1.md) · [Audit 2](Probability/Daley-2003-Poisson-Lilypond-High-Dimension-Exact-Standardized-Grain-Limit-20261224/AUDIT-2.md)
+
+## [Layered anisotropic walk recurrence with arbitrary vertical resistances and horizontal axes](Probability/Csaki-Foldes-General-Anisotropic-Walk-Recurrence-Arbitrary-Resistance-Layers-20261224/README.md)
+
+**Status:** Candidate general extension; original planar theorem and technique prior (independent rediscovery). Independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+General deterministic recurrence criterion for Z^k×Z with arbitrary positive vertical resistance and independently varying nonnegative conductance on each axis; exact layer-cake resistance-distance integral. The original planar unit-vertical Csáki–Földes Q1 and Fourier/first-crossing proof were already proved by Zixuan He Dec3 DOI10.5281/zenodo.24800606: independent rediscovery only, not a new planar result. General extension provisional since prior full text inaccessible.
+
+[Manuscript PDF](Probability/Csaki-Foldes-General-Anisotropic-Walk-Recurrence-Arbitrary-Resistance-Layers-20261224/paper.pdf) · [Audit 1](Probability/Csaki-Foldes-General-Anisotropic-Walk-Recurrence-Arbitrary-Resistance-Layers-20261224/AUDIT-1.md) · [Audit 2](Probability/Csaki-Foldes-General-Anisotropic-Walk-Recurrence-Arbitrary-Resistance-Layers-20261224/AUDIT-2.md)
+
+## [Exact iid layered-walk recurrence criterion via the truncated mean](Probability/Deuschel-Fukushima-IID-Layered-Conductance-Exact-Truncated-Mean-Recurrence-20261224/README.md)
+
+**Status:** Candidate theorem. Independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+For every iid finite nonnegative horizontal conductance law with unit vertical edges, a.s. recurrence iff ∫dx/(x√E[min(a,x)]) diverges. Critical infinite-mean tail index 1 fully distinguished, including log/loglog thresholds. Known finite-mean and power α<1 prior credited; underlying deterministic criterion and Fourier method already He Dec3, prospective iid extension only, full prior text inaccessible.
+
+[Manuscript PDF](Probability/Deuschel-Fukushima-IID-Layered-Conductance-Exact-Truncated-Mean-Recurrence-20261224/paper.pdf) · [Audit 1](Probability/Deuschel-Fukushima-IID-Layered-Conductance-Exact-Truncated-Mean-Recurrence-20261224/AUDIT-1.md) · [Audit 2](Probability/Deuschel-Fukushima-IID-Layered-Conductance-Exact-Truncated-Mean-Recurrence-20261224/AUDIT-2.md)
+
 ## [Huang Conjecture 4.11: exact geometric degree point probabilities for all fixed K](Probability/Huang-Conjecture411-All-K-Full-Geometric-Point-Probability-Resolution-20261224/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
