@@ -206,6 +206,22 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Partial answer to Eide–Prałat §5 / Farhan survey Problem4: infinite w.h.p. for 1/3<x<1/2 and stated d conditions. Uniform cut concentration and adaptive resolving-set pigeonhole; not x=1/2 or full 1/8<x≤1/2. Source prior Lemma4.1 fixed i3 additional log n/i−3loglog n→∞ automatic. No external review or definitive priority claim.
 
+## [Graphon chip-firing synchronization for unbounded configurations](Graph-Theory/Kiss-Levine-Tothmeresz-Graphon-Chip-Firing-Unbounded-Synchronization-20261224/README.md)
+
+**Internally audited:** Full intended synchronization of liminf and limsup of normalized odometers on every connected graphon, strengthened to centered a.e. and weighted L1 convergence. Literal [0,1] source range false with multiple firings; correct common rates lie [max(0,H−1),H]. Does not prove all graphons have activity. No external review or definitive priority claim.
+
+## [Finite reconstruction of pointed convex polytopes from metric graph data](Geometry/Winter-Finite-Pointed-Polytope-Reconstruction-20261224/README.md)
+
+**Internally audited:** Full affirmative candidate answer to Winter Question 5.12: finitely many realizations given graph, edge lengths and distances from arbitrary origin, every dimension. Signed angular closure and square-root singularity separation give finite 2-face shapes; Cauchy rigidity finishes. Does not claim uniqueness or Question 5.13. No external review or definitive priority claim.
+
+## [Robust subgaussian hyperplane slicing of Hamming balls](Geometry/Tseng-Volberg-Robust-Subgaussian-Hamming-Ball-Slicing-20261224/README.md)
+
+**Internally audited:** Generalizes the obstruction to independent subgaussian rows with rank and net controls, arbitrary thresholds and adversarial L1 perturbations at most one, simultaneously. Exact scope and constants in Theorem 1; source hyperplane-slicing and Lovett–Meka credited. No external review or definitive priority claim.
+
+## [Vanishing-drift survival in convex cones: exact coefficient and crossover](Probability/Hoang-Raschel-Fixed-Finite-Support-Vanishing-Drift-20261224/README.md)
+
+**Internally audited:** Proves the Hoang–Raschel conjectured coefficient in every dimension d≥2 for common fixed finite support with strictly positive probabilities and the stated smooth perturbation, plus the full finite t⁻² crossover law. No varying-support or unbounded-jump conjecture claim. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.
