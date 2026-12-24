@@ -1,0 +1,9 @@
+// Reproduce with Node.js (all polynomial coefficients exact big integers).
+const choose=(n,k)=>{if(k<0||k>n)return 0n;let x=1n;for(let i=1;i<=k;i++)x=x*BigInt(n-i+1)/BigInt(i);return x};
+const coeff=(a,b)=>{let A={},I={},H={},M=Array(a*b+1).fill(0n),V=M.slice();const key=(r,s)=>r+","+s;for(let r=1;r<=a;r++)for(let s=1;s<=b;s++){let p=Array(r*s+1).fill(0n);for(let i=0;i<=r;i++)for(let j=0;j<=s;j++)for(let k=0;k<=i*j;k++)p[k]+=((r+s-i-j)%2?-1n:1n)*choose(r,i)*choose(s,j)*choose(i*j,k);A[key(r,s)]=p;let q=p.slice();for(let i=1;i<r;i++)for(let j=1;j<s;j++)for(let h=0;h<I[key(i,j)].length;h++)for(let k=0;k<A[key(r-i,s-j)].length;k++)q[h+k]-=I[key(i,j)][h]*A[key(r-i,s-j)][k];I[key(r,s)]=q;let H=q.map((x,k)=>2n*x-p[k]);let br=choose(a-2,r-2),bs=choose(b-2,s-2);let w=r===1?(s===1?0n:2n*bs):s===1?2n*br:br*choose(b,s)+bs*choose(a,r)-br*bs;for(let k=0;k<H.length;k++){V[k]+=w*H[k];M[k]+=br*bs*H[k]}}return [V,V,M]};
+const brute=(a,b)=>{let n=a*b,V=[];for(let x=0;x<a;x++)for(let y=0;y<b;y++)V.push([x,y]);let vs=V.map(v=>V.map(w=>Math.abs(v[0]-w[0])+Math.abs(v[1]-w[1]))),es=[];for(let i=0;i<n;i++)for(let j=0;j<i;j++)if(vs[i][j]===1)es.push(vs[i].map((x,k)=>Math.min(x,vs[j][k])));let pop=new Uint8Array(1<<n);for(let m=1;m<1<<n;m++)pop[m]=pop[m>>1]+(m&1);return [vs,es,vs.concat(es)].map(objs=>{let f=new Uint8Array(1<<n);for(let i=0;i<objs.length;i++)for(let j=0;j<i;j++){let m=0;for(let k=0;k<n;k++)if(objs[i][k]===objs[j][k])m|=1<<k;f[m]=1}for(let m=(1<<n)-1;m>=0;m--)if(f[m])for(let bits=m;bits;bits&=bits-1)f[m^(bits&-bits)]=1;let R=Array(n+1).fill(0n);for(let m=0;m<1<<n;m++)if(!f[m])R[pop[m]]++;return R})};
+for (let a=2;a<=4;a++) for(let b=a;b<=5;b++) {
+ const x=coeff(a,b), y=brute(a,b);
+ if (!x.every((p,i)=>p.every((q,k)=>q===y[i][k]))) throw Error("mismatch "+a+"x"+b);
+ console.log(a+"x"+b+" PASS standard/edge/mixed",x.map(p=>p.map(String).join(",")).join(" | "));
+}

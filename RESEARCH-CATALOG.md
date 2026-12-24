@@ -146,6 +146,22 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Full negative answer to PS Problem10.10 via real c0-sum of polygonal blocks with top-two norm; exact antipodal distance transfer and finite-dimensional polyhedrality. Source Prop2.20/9.7 and Example9.18 credited. No full real classification or universal modulus claim. No external review or definitive priority claim.
 
+## [Planar directional convexity without semialgebraicity](Geometry/Meroni-Monin-Moor-Arbitrary-Closed-Directional-Hulls-20261224/README.md)
+
+**Internally audited:** All closed spanning planar cones: finite directional hull reduction, exact Carathéodory numbers 3/5, compact two-step boundary lamination, connected one-step. Extends Meroni–Monin–Moor source and resolves planar scope of Meroni public Open Problem35; not higher-dimensional classification, source five-point witness credited. No external review or definitive priority claim.
+
+## [Exact resolving polynomials and probabilistic metric dimensions of rectangular grids](Graph-Theory/Geneson-Lu-Worley-Q83-Grid-Resolving-Polynomials-20261224/README.md)
+
+**Internally audited:** Full GLW Q8.3 and Geneson2025 all-set question: exact coefficients of vertex, edge and mixed resolving subsets, with vertex and edge subsets coincident. Prior Huang Dec2026 minimal sets, Andersen/Adar and diagonal-pair reductions explicitly credited. All nine grids through4×5 checker and independent direct signatures. No claim novelty of minimal-only prior. No external review or definitive priority claim.
+
+## [Uniform grid resolving-time asymptotics](Graph-Theory/Geneson-Lu-Worley-Grid-Uniform-Coupon-Time-Asymptotics-20261224/README.md)
+
+**Internally audited:** All rectangle dimensions a,b≥2: absolute L1 error ≤200 relative to independent boundary coupon min/max stopping times. Exact aspect-ratio mean formulas and limit laws; square standard=edge 11m/12+O(1), mixed 25m/12+O(1). Prior Huang minimal and earlier grid counting credited. Distinct quantitative asymptotic companion. No external review or definitive priority claim.
+
+## [Non-Abelian reverse entropy and sharp finite-group cascade constants](Probability/Shiu-Ling-Nonabelian-Reverse-Entropy-Finite-Cascade-Constants-20261224/README.md)
+
+**Internally audited:** Matrix spectral overlap extension on compact groups, sharp m-step small-entropy constant 2^(m−1)/(N−1)^(m−1) on finite exceptional groups, exact zero on other groups. DS1986 Haar-square-root classification and source Abelian Thm2 varying-overlap prior fully credited; novel matrix and entropy constants only, no low-Sobolev claim. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.

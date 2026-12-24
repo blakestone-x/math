@@ -1,0 +1,5 @@
+# Exact v3 delta audit, 24 December 2026
+
+PASS, exact 15,900 ASCII byte source the frozen manuscript source, independently computed SHA256 d58abd2a2054f88b14b69fd794497793202666cadd97139a61e0921a29d3459f. Compared every line to exact v2 15,703 bytes SHA e7b7754002fc0b8b3cb966dbb850679af2e86ccd5d77074859b57a65d3740e72, covered by prior full mathematical PASS receipt the frozen manuscript source
+
+Only four local replacements: max to sup in hull definition; explicit extended-real supremum and compact/spanning maximum convention; enlargement by two independent allowed lines in connected-input proof; final application of Lemma 4.1 now explicitly spanning finite F. All are the harmless convention corrections recommended. Adding the fixed independent D lines preserves H_F(B)=H_D(B) via monotonicity; this does not change the bounded-cardinality finite-gap theorem because used only in separate connected-input argument. The sup convention agrees exactly with the original on finite inputs and all spanning compact inputs. No remaining changes or introduced proof gaps. v3 PASS and prior full source/priority caveats remain.

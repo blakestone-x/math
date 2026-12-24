@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathcal R}
+\title{Exact resolving polynomials of rectangular grids}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give closed formulas for all three probabilistic metric dimensions
+of the Cartesian grid \(P_a\square P_b\), resolving Question 8.3 of
+Geneson--Lu--Worley and the grid-counting part of Geneson (2025),\nSection 3.8(1). The underlying result is an exact formula for
+each complete resolving polynomial, by decomposing landmark subsets
+into ordered occupied-row and occupied-column matrices. Standard and
+edge resolving subsets coincide on every genuine rectangular grid.
+\end{abstract}
+
+\section{Statement}
+Let \(a,b\ge2\), let \(n=ab\), and write \(G=P_a\square P_b\)
+with vertex coordinates \((x,y)\in [a]\times[b]\). A resolving subset
+of vertices distinguishes all vertices (standard), all edges (edge),
+or both together (mixed), by their distance from at least one
+landmark in the subset. Distance to an edge is the minimum of the
+distances to its two endpoints. For each notion \(*\), write
+\(\R_*(z)=\sum_{k=0}^n R_k^*z^k\), where \(R_k^*\) counts resolving
+\(k\)-subsets. A binomial coefficient is zero outside its usual
+integer range, and define \(B_a(r)=\binom{a-2}{r-2}\) and similarly
+\(B_b(s)\).
+
+For positive integers \(r,s\) define
+\[
+A_{rs}(z)=\sum_{i=0}^r\sum_{j=0}^s(-1)^{r+s-i-j}
+  \binom ri\binom sj(1+z)^{ij},\quad
+A(u,v;z)=\sum_{r,s\ge1}A_{rs}(z)u^rv^s.
+\]
+Define \(H_{rs}(z)\) by
+\[
+\sum_{r,s\ge1}H_{rs}(z)u^rv^s
+=\frac{2A(u,v;z)}{1+A(u,v;z)}-A(u,v;z).
+\]
+This is a well-defined formal series in \(u,v\) with polynomial
+coefficients in \(z\); each requested coefficient uses finitely many
+terms. Equivalently, each \(H_{rs}\) is the explicit finite sum
+\[
+ A_{rs}+2\sum_{h=2}^{\min(r,s)}(-1)^{h-1}
+ \sum_{\substack{r_1+\cdots+r_h=r,\ s_1+\cdots+s_h=s\\
+                  r_i,s_i\ge1}}
+ \prod_{i=1}^h A_{r_i s_i}.
+\]
+
+\begin{theorem}\label{main}
+For all \(a,b\ge2\), the complete resolving polynomials are
+\begin{align*}
+\R_m(z)&=\sum_{r=2}^a\sum_{s=2}^b B_a(r)B_b(s)H_{rs}(z),\\
+\R_v(z)&=\R_e(z)\\
+&=\sum_{r=2}^a\sum_{s=2}^b
+\left[B_a(r)\binom bs+\binom ar B_b(s)-B_a(r)B_b(s)\right]H_{rs}(z)\\
+&\quad+2\sum_{s=2}^b B_b(s)H_{1s}(z)
++2\sum_{r=2}^a B_a(r)H_{r1}(z).
+\end{align*}
+Moreover the actual standard and edge resolving subsets coincide.
+With the probabilities defined by repeated uniform draws,
+\[
+\operatorname{pdim}_*(G)=
+\sum_{k=0}^{n-1}\frac{n}{n-k}
+\left(1-\frac{[z^k]\R_*(z)}{\binom nk}\right).
+\]
+Thus these are closed finite formulas for the requested three
+expectations. They also give the complete profiles from which the
+source's variance and sampling-without-replacement expressions follow.
+\end{theorem}
+When one grid dimension equals one and the other is at least two,
+the graph is a path and the source's path formulas apply (including
+the trivial single-edge case directly from the definition). We treat
+the two-dimensional case, which is the new content.
+
+\section{Equalizers in the grid}
+For two distinct objects \(p,q\), their equalizer is the set of
+vertices having equal distance to them. A landmark subset fails to
+resolve precisely when it is contained in an equalizer for some
+object pair of the relevant notion.
+
+For each cut between consecutive rows and each cut between consecutive
+columns, define the two opposite-quadrant pairs: the union of
+northwest and southeast blocks, and the union of northeast and
+southwest blocks. (The row/column labels may be reversed without
+affecting either family.) We call either union a checker set.
+
+\begin{lemma}\label{equalizer}
+A standard or edge landmark set fails to resolve if and only if it is
+contained in a checker set or a single interior row or interior column.
+A mixed landmark set fails to resolve if and only if it is contained
+in a checker set or avoids an entire boundary row or boundary column.
+\end{lemma}
+\begin{proof}
+Represent a vertex object by its integer coordinates \(p=(p_1,p_2)\)
+and offset \(\eta_p=0\). Represent an edge object by its center,
+having one half-integer coordinate, and offset \(\eta_p=1/2\).
+Its distance from any vertex \(w\) is
+\( |w_1-p_1|+|w_2-p_2|-\eta_p\).
+In particular the equalizer is the set of integer grid points
+satisfying
+\[
+f(x)=c-g(y),\qquad
+f(x)=|x-p_1|-|x-q_1|,\quad
+g(y)=|y-p_2|-|y-q_2|,\quad c=\eta_p-\eta_q .
+\]
+
+If both center coordinate differences are nonzero, \(f\) and \(g\)
+are monotone, with ranges between opposite endpoint values
+\(\pm D_1,\pm D_2\), where \(D_i=|p_i-q_i|\). Those extreme values
+are attained at the grid's boundary coordinates, since centers
+lie within the rectangle. The open intervals
+\((-D_1,D_1)\) and \((c-D_2,c+D_2)\) overlap: for two same-offset
+objects \(c=0\); for different offsets \(|c|=1/2\) and both
+\(D_i>0\), each being at least \(1/2\), so their sum exceeds
+\(|c|\). Choose a real number in their intersection avoiding the
+finite values of \(f(x)\) and \(c-g(y)\) at grid coordinates.
+Each of the two functions then has a nontrivial initial or terminal
+coordinate interval below that value, with the complementary
+interval above it. Equality forces the two functions on the same
+side of the chosen threshold. Its equalizer is consequently contained
+in one of the checker sets for these two cuts.
+
+If exactly one center coordinate differs, reduce to the equation
+\(f(x)=c\) in that coordinate (or transpose the grid). For same-offset
+objects \(c=0\) is a strict interior value of the range; the solution
+is the midpoint of the two centers, a single interior grid coordinate
+if it is integral, or empty otherwise. For different offsets,
+\(D_1\ge1/2=|c|\). If strict, the solution is again at most one
+grid coordinate, hence avoids at least one boundary row. If equality,
+the level occurs on an initial or terminal plateau, a proper
+half-plane of grid rows since the opposite extreme is attained
+at the opposite boundary. This too avoids an entire boundary row.
+This proves equalizer containment in the claimed families. A mixed
+same-offset equalizer contained in an interior line also avoids
+a boundary row or column.
+
+Conversely every listed set is itself an equalizer for a suitable
+pair, or is contained in one. For each adjacent unit square, the
+two vertex pairs on opposite diagonals realize the two checker sets:
+distance differences are sums of two signed unit steps, which
+vanish in opposite quadrants. For edge resolution, the two incident
+edges at a corner of that unit square realize a checker set: each
+reduces distance from the corner by one on its own side of its
+corresponding cut. Choosing another corner realizes the other checker
+orientation. Every single interior row is the vertex equalizer for
+two vertices in the immediately preceding and following rows at
+the same column; for edges, use parallel horizontal edges in those
+rows with identical column endpoints. These exist since \(b\ge2\);
+the transposed argument realizes interior columns. Finally the whole
+rectangle except its first row is the mixed equalizer between a
+vertex in row two and the incident edge to row one at the same
+column, since the edge is closer only on row one. Reflection and
+transposition give all four boundary-complement sets. The stated
+characterization follows.
+\end{proof}
+
+\section{Occupied-coordinate matrices}
+Fix a nonempty landmark subset \(S\). Let \(r,s\) be the number of
+occupied rows and columns. Remove empty rows and columns while
+retaining their linear order, obtaining an \(r\)-by-\(s\) binary
+matrix with no empty row or column; the number of its ones is
+\(|S|\). Its weights therefore use ordinary generating variable \(z\).
+Inclusion-exclusion over the empty rows and columns gives its total
+counting polynomial \(A_{rs}\).
+
+A landmark set spans an axis if both boundary lines perpendicular
+to that axis are occupied. Cuts in the original coordinates induce
+partitions of the occupied points into the initial and terminal
+portions. A cut induces a trivial partition (one side empty) if and
+only if it is outside the range of occupied coordinates. Such a cut
+exists if and only if that axis is not spanned. A checker set can
+contain \(S\) via trivial cuts precisely when both axes fail to span.
+A checker set with one trivial and one nontrivial partition cannot
+contain \(S\), as containment requires the induced initial row set
+to equal either the initial or terminal column set.
+
+Every nontrivial cut of the compressed coordinate matrix comes
+from an original-coordinate cut and conversely. Thus the remaining
+checker containment is precisely a proper diagonal or antidiagonal
+split of the compressed matrix into two blocks. Call a diagonal split
+a cut after row \(i\), column \(j\), \(0<i<r,0<j<s\), such that all ones
+lie in the upper-left and lower-right blocks. An antidiagonal split
+uses the other two blocks. Because all rows and columns are occupied,
+the sets of marked entries in the initial and final portions of
+each nontrivial cut are nonempty.
+
+\begin{lemma}\label{matrices}
+The polynomial counting compressed occupied matrices without a proper
+diagonal or antidiagonal split is \(H_{rs}\).
+\end{lemma}
+\begin{proof}
+For a diagonal split, the marked entries in the initial row portion
+and initial column portion are the same subset. As the row cut
+increases, these entry sets strictly increase, because each row
+has a one; the same holds for columns. Consequently all diagonal
+splits are strictly ordered in both coordinates. Cutting at every
+such split yields a unique ordered block-diagonal sequence of
+nonempty occupied matrices having no further diagonal split.
+Conversely juxtaposing any such sequence on the diagonal gives
+exactly those cuts between blocks, since any extra cut would split
+one block. Writing \(I(u,v;z)\) for the generating series for occupied
+matrices indecomposable in the diagonal direction gives
+\(A=I+I^2+I^3+\cdots=I/(1-I)\). Thus \(I=A/(1+A)\).
+
+Reversing the column order gives the same polynomial for the
+antidiagonal direction. No occupied matrix can admit both types
+of proper split: the marked entries \(U,U'\) in the initial row
+portions of two such splits are nested, nonempty and proper;
+one equals an initial column portion \(V\), and the other is the
+complement of an initial column portion \(V'\). The two initial
+column sets are nested. If \(V\subseteq V'\), then \(V\) and
+\((V')^c\) are disjoint and nonempty, so cannot be nested; if
+\(V'\subseteq V\), their union is the full marked set and neither
+is full, so again they cannot be nested. This contradiction proves
+disjointness of the two decomposable families. Subtracting both
+from \(A\) gives \(H=2I-A\), as asserted.
+\end{proof}
+
+\section{Counting coordinate choices}
+For mixed resolution, Lemma \ref{equalizer} requires that all four
+boundary lines be hit and that no checker set contain \(S\).
+Both axes must span, so \(r,s\ge2\), and the exact count of coordinate
+choices is \(B_a(r)B_b(s)\). Only the compressed matrices counted by
+Lemma \ref{matrices} are allowed. This proves the mixed formula.
+
+For standard and edge resolution, Lemma \ref{equalizer} gives identical
+conditions. When \(r,s\ge2\), neither single-line obstruction occurs.
+At least one axis must span, and the forbidden nontrivial checker
+cuts are exactly the two compressed split types. Inclusion-exclusion
+on which axis spans gives the coefficient
+\(B_a(r)\binom bs+\binom ar B_b(s)-B_a(r)B_b(s)\).
+When \(r=1,s\ge2\), the sole row must be a boundary row
+(two choices) to avoid an interior single line, and the column axis
+must span, giving \(2B_b(s)\) choices. When \(s=1,r\ge2\) transpose
+this argument. If \(r=s=1\), neither axis spans because \(a,b\ge2\),
+so the set fails. The empty set fails as well. Counting the
+admissible compressed matrices by \(H_{rs}\) proves the formulas for
+standard and edge. The expectation formula is the source's
+Theorem 3.1, with \(N_k^*=\binom nk-R_k^*\), completing the proof.
+
+\section{Exact checks, attribution, and scope}
+An integer-coefficient evaluation of the formula was compared to
+direct complete enumeration of all vertex subsets via their object-pair
+equalizers in the nine grids
+\(2\times2,2\times3,2\times4,2\times5,3\times3,3\times4,3\times5,
+4\times4,4\times5\). Every coefficient for each of the three notions
+agreed, including all \(2^{20}\) subsets at the largest size.
+The proof is independent of those finite checks.
+For example the three polynomials on the \(2\times3\) grid are
+\[
+\R_v=\R_e=4z^2+16z^3+15z^4+6z^5+z^6,\quad
+\R_m=6z^3+13z^4+6z^5+z^6.
+\]
+The source's general coupon-collector formula, definitions, and
+identification of grids as an open direction are credited.
+Geneson \cite{Geneson2025}, Section 3.8(1), explicitly asked already
+in November 2025 for the number of all resolving subsets of each
+cardinality in grids; Geneson--Lu--Worley \cite{GLW}, Section 4,
+recall this question. Worley's earlier thesis is credited by
+\cite{GLW}, Section 8, for the probabilistic grid direction.
+
+There is substantial earlier structural work on vertex resolving
+sets in rectangular grids. Andersen--Grigorious--Miller \cite{AGM}
+classified inclusion-minimal triples and proved the maximum
+inclusion-minimal cardinality \(2\min(a,b)-2\).
+Adar--Epstein \cite{AE} gave an algorithm for weighted metric
+dimension and established zigzag structure for larger inclusion-minimal
+sets. Huang \cite{Huang}, first posted 27 September 2026 and revised
+1 December 2026, completely characterized and enumerated
+inclusion-minimal vertex resolving sets by cardinality for
+\(a,b\ge3\). Her Theorem 3.4 reduces the remaining distance tests
+to diagonal-pair tests once suitable opposite-side landmarks
+are fixed, and her proof makes especially relevant prior use of
+rectangular geometric constraints. Those results imply an implicit
+all-subset characterization as the supersets of an inclusion-minimal
+set. They do not directly count all such supersets without overlaps,
+nor count general edge and mixed resolving subsets. We therefore
+do not claim the earlier minimal-set or diagonal-pair geometry as new.
+Our additional contribution is the uniform all-object equalizer
+reduction, identification of standard and edge resolving subsets,
+and the closed all-subset polynomial enumeration using ordered
+occupied-coordinate matrices. No unrestricted extremal conjecture
+or asymptotic classification beyond grids is claimed.
+Conventional exact-source and keyword searches on 24 December 2026,
+including domain-restricted WRS and APW searches, and comparison
+with the related prior results above, found no matching closed
+all-subset formula. Direct full archive indexing is unresolved,
+so priority remains provisional. No Lean or external peer-review claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{GLW} J. Geneson, H. Lu, and K. Worley,
+\emph{Probabilistic metric dimension of graphs},
+arXiv:2612.35538v1 (December 2026), especially Theorem 3.1
+and Question 8.3. \url{https://arxiv.org/html/2612.35538v1}.
+\bibitem{Geneson2025} J. Geneson,
+\emph{Prompt-to-Problems in Graph Theory: Generating Novel Open Problems on Metric Dimension},
+November 2025, Section 3.8(1).
+\url{https://doi.org/10.13140/RG.2.2.18774.92486}.
+\bibitem{AGM} P. J. Andersen, C. Grigorious, and M. Miller,
+\emph{Minimum weight resolving sets of grid graphs},
+Discrete Math. Algorithms Appl. 8 (2016), 1--22.
+\bibitem{AE} R. Adar and L. Epstein,
+\emph{An algorithm for the weighted metric dimension of two-dimensional grids},
+arXiv:1602.05899, 2016.
+\url{https://arxiv.org/abs/1602.05899}.
+\bibitem{Huang} C. Huang,
+\emph{Minimal Resolving Sets in Rectangular Grid Graphs:
+A Complete Characterization and Enumeration},
+arXiv:2609.35896v2, 1 December 2026.
+\url{https://arxiv.org/html/2609.35896v2}.
+\end{thebibliography}
+\end{document}
