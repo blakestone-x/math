@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{A simultaneous heavy-traffic reflected diffusion for cyclic limited-service polling with positive switch times}
+\author{Independent research manuscript}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a candidate rigorous stationary heavy-traffic limit for the simultaneous saturation regime of cyclic capped-service polling with independent Poisson arrivals, independent service times and positive mean total switch time. The limit is an explicitly parameterized orthant semimartingale reflecting Brownian motion, in arbitrary fixed dimension. We prove stationary tightness, convergence at both cycle starts and arbitrary real times, convergence of scaled first moments, and an explicit weighted stationary mean. This addresses the Poisson-input positive-switch regime of Problem 2 of Boon and Winands (Queueing Systems 100, 281--283, 2022); general renewal input is not claimed. The solution is subject to independent proof and priority review.
+\end{abstract}
+
+\section{Model and result}
+Let $J\ge2$ be fixed. The server cyclically visits queues $1,\ldots,J$, serving at most $k_i\ge1$ jobs per visit to queue $i$, ending a visit earlier if the queue empties. A switch from $i$ to $i+1$ (indices modulo $J$) consumes an independent nonnegative random time $S_i$; switches occur even at empty queues. All service times at queue $i$ have a strictly positive iid law $B_i$ with mean $b_i>0$; all switch times of each type are iid, and all primitive service and switch variables and Poisson streams are mutually independent. Service requirements need not be revealed in advance and are not used to decide whether to begin a job. Assume finite second moments and $s=\sum_i \E S_i>0$. Put
+\[
+T=s+\sum_i k_i b_i,\quad
+v=\sum_i\operatorname{Var}(S_i)+\sum_i k_i\operatorname{Var}(B_i),\quad
+\lambda_i^*=k_i/T,\quad \lambda_i^\epsilon=(1-\epsilon)\lambda_i^*.
+\]
+Thus $\rho^*=\sum_i b_i\lambda_i^*=1-s/T<1$ and the standard limited-service utilization $\sum_i b_i\lambda_i^\epsilon+\lambda_i^\epsilon s/k_i$ is $1-\epsilon$ for every queue.
+
+\begin{theorem}
+For $0<\epsilon<1$, the embedded cycle-start chain has a unique stationary distribution; the stationary real-time process exists. Under either stationary distribution, $\epsilon Q^\epsilon$ converges in law and in first moments as $\epsilon\downarrow0$ to the unique invariant law of the orthant reflected Brownian motion with drift $-k$, covariance
+\[
+\Sigma=\operatorname{diag}(k)+v\lambda^*(\lambda^*)^\top ,
+\]
+and reflection columns of $R=I-\lambda^* b^\top$. Cycle-start paths, scaled in space by $\epsilon$ and in cycle count by $\epsilon^{-2}$, converge on compact time intervals to this stationary reflected diffusion. If $Z$ has its invariant law, then
+\[
+\E b^\top Z =
+\frac{(1-\rho^*)\sum_i b_i}{2}
++\frac{\sum_i k_i b_i^2}{2T}+\frac{\rho^*v}{2T}.
+\]
+\end{theorem}
+
+For two queues the theorem specifies a computable joint transform through the general two-dimensional reflected Brownian motion transform of Franceschi--Raschel \cite{FR}. No novelty is asserted for that transform. The parameters here arise from the polling system. In particular the covariance includes the randomness of saturated cycle lengths, and the reflection coupling comes from the arrivals that would have occurred during skipped service opportunities.
+
+\section{Independent cycle bundles and stability}
+For each cycle independently sample all switch durations and $k_i$ potential service durations for each class. For every such slot, conditional on its duration, sample independent class arrival counts with Poisson means equal to the arrival rate times duration; if desired, sample the corresponding independent uniform ordered arrival positions. Scan the slots in cyclic order. At a service slot, the decision whether it is used depends only on the current queue and previous slots, not on its own marks. A skipped slot occupies no real time and adds no arrivals. The remaining service slots of that visit are skipped. Switch slots are always used. Independence and the Poisson independent-increment property (equivalently, the strong Markov property at successive slot starts) give exactly the specified polling law. The sum of all potential durations, $T_j$, is iid over cycles, mean $T$, variance $v$. Actual durations are at most $T_j$ and at least that cycle's switch sum. The latter sums have positive mean, so infinite cycle accumulation cannot occur. Full count vector $A_j$ conditional on $T_j$ consists of independent Poisson variables of parameters $\lambda_i^\epsilon T_j$. All full bundles are independent of the pre-cycle history.
+
+For comparison, a padded queue system uses every potential duration and receives its arrivals even when no service is possible; it serves one job whenever its designated slot begins nonempty. Starting from coordinatewise ordered states, couple actual and padded systems using the same slot bundles. If actual serves, padded has a job and both decrement the same coordinate; if actual skips, that coordinate is zero, and padded's possible decrement leaves it nonnegative. Other coordinates remain ordered and arrivals preserve the ordering. Thus actual remains dominated. At the end of the padded cycle, its class-$i$ queue is at most $(Q_i-k_i)^++A_{j,i}$, since the first $\min(Q_i,k_i)$ initially present jobs have been removed by the designated slots (or the same number of jobs removed under any service discipline). Consequently the actual chain is dominated by
+\[
+Y_{i,j+1}=(Y_{i,j}-k_i)^++A_{j,i}.
+\]
+The recursion for $X_{i,j}=(Y_{i,j}-k_i)^+$ is the scalar Lindley recursion
+\[
+X_{i,j+1}=(X_{i,j}+D_{i,j})^+,\qquad D_{i,j}=A_{j,i}-k_i .
+\]
+The iid increments have mean $-\epsilon k_i$, and uniformly bounded second moments. A joint stationary vector $X$ exists by using the same infinite past of the full vector bundles for the usual coordinatewise random-walk supremum formula; each supremum is finite almost surely by the strong law. Moreover
+\[
+\E X_i\le\frac{\E D_{i,j}^2}{2\epsilon k_i}.
+\]
+Indeed, start from zero and apply $(x+d)_+^2\le x^2+2xd+d^2$ to obtain the bound for Cesaro averages of the means; the marginal distribution is nondecreasing in time from zero by monotone coupling and converges to the supremum law, so monotone convergence yields the displayed bound. Then $Y_{i,j+1}=X_{i,j}+A_{j,i}$ defines the stationary auxiliary chain, with $\E Y_i=O(\epsilon^{-1})$.
+
+The actual chain from zero is dominated by this stationary auxiliary chain. Cesaro occupation measures are tight by that bound on the countable state space. Any subsequential limit is invariant (tightness permits convergence in total variation on the countable space; the Cesaro defect tends to zero). From every finite state zero can be reached with positive probability by taking sufficiently many consecutive cycles with no arrivals in any potential slot: all durations are finite almost surely and conditional zero-arrival probability is positive. Therefore there is precisely one closed positive-recurrent class, containing zero, and its invariant probability is unique. The domination passes to the stationary law along Cesaro subsequences. In particular each stationary $\E Q_i$ is finite and the scaled stationary queues are tight. Real-time stationarity follows from regeneration at empty cycle-start states: expected return cycle count is finite, and the expected total duration up to a return is at most $T$ times the expected cycle count, by predictability of whether a cycle is started and independence of its full bundle. The expected duration is strictly positive since switch times have positive total mean. This also justifies the stationary cycle occupation formula used below.
+
+\section{Reflection decomposition}
+Write $M_{i,j}$ for the number of skipped service slots of queue $i$ in cycle $j$, and $M_i(n)=\sum_{j<n}M_{i,j}$. Denote a potential service slot's class-count vector by $A^{\mathrm{slot}}$. The actual net change over a cycle is exactly
+\[
+Q_{j+1}-Q_j=A_j-k+
+ \sum_{i,\ell\text{ skipped}}(e_i-A^{\mathrm{slot}}_{j,i,\ell}).
+\]
+The skipped indicator is predictable before that slot's marks are revealed. Conditional expected slot counts are $\lambda^\epsilon b_i$, where $\lambda^\epsilon$ is a column vector. With $R^\epsilon=I-\lambda^\epsilon b^\top$ this gives
+\[
+Q_n=Q_0+\sum_{j<n}(A_j-k)+R^\epsilon M(n)+E_n.
+\]
+Here $E_n$ is the cycle-end subsequence of a martingale indexed by the finite deterministic number of potential slots per cycle, summing centered skipped counts with a minus sign. Its conditional second moment increments are bounded by a constant times the skipped indicator, uniformly in $\epsilon$. All coordinates of the initial stationary queue are integrable. Taking expectations in the exact balance gives
+\[
+\E M_{\cdot,j}=\epsilon(R^\epsilon)^{-1}k,\qquad
+(R^\epsilon)^{-1}=I+\frac{\lambda^\epsilon b^\top}{1-b^\top\lambda^\epsilon}.
+\]
+Since $1-b^\top\lambda^\epsilon\ge1-\rho^*>0$, all expected skipped counts are $O(\epsilon)$. Doob's inequality now gives, for any finite $H$,
+\[
+\E\sup_{n\le H/\epsilon^2}\|\epsilon E_n\|^2=O_H(\epsilon).
+\]
+
+Set $n_\epsilon(t)=\lfloor t/\epsilon^2\rfloor$. In stationary initialization the driving path
+\[
+\psi^\epsilon(t)=\epsilon Q_0+\epsilon\sum_{j<n_\epsilon(t)}(A_j-k)+\epsilon E_{n_\epsilon(t)}
+\]
+converges along any subsequence on which $\epsilon Q_0$ converges to the law of $Z_0$ to $Z_0+B(t)-kt$, with $B$ Brownian of covariance $\Sigma$ independent of $Z_0$. To see this, the full counts have mean $(1-\epsilon)k$ and covariance
+$\operatorname{diag}((1-\epsilon)k)+v\lambda^\epsilon(\lambda^\epsilon)^\top$. Their squares are uniformly integrable by domination using Poisson counts at the maximal rate $\lambda^*$ on the same full durations. Hence the iid triangular-array functional central limit theorem applies; its Lindeberg condition is precisely the uniform second-moment tail bound at threshold proportional to $1/\epsilon$. The deterministic drift converges uniformly and the martingale residual tends to zero in probability uniformly on compact intervals. Full future bundles are independent of the starting state. All stated path convergence uses the usual Skorokhod topology; continuous limiting paths permit uniform convergence on compact intervals under a representation.
+
+If queue $i$ has any skipped slot in cycle $j$, its cycle-end population is at most $A_{j,i}$: it was empty at the skipped slot, and subsequent additions are a subset of the full cycle's arrivals. For each $H$,
+\[
+\epsilon\max_{j\le H/\epsilon^2}A_{j,i}\longrightarrow0
+\quad\text{in probability}.
+\]
+Indeed, $\epsilon^{-2}\Pr(A_{j,i}>\eta/\epsilon)\to0$ follows from uniform integrability of squared counts; a union bound gives the assertion. Define the step process $Z^\epsilon(t)=\epsilon Q_{n_\epsilon(t)}$, $U^\epsilon(t)=\epsilon M(n_\epsilon(t))$. At every grid time where $U_i^\epsilon$ jumps, replace the value of $Z_i^\epsilon$ by zero until the next grid time, leaving all other step values unchanged, and call the result $\widetilde Z^\epsilon$. Then $\|\widetilde Z^\epsilon-Z^\epsilon\|_{[0,H]}\to0$ in probability and
+\[
+\widetilde Z^\epsilon=\widetilde\psi^\epsilon+R^\epsilon U^\epsilon,\qquad
+\widetilde\psi^\epsilon=\psi^\epsilon+\widetilde Z^\epsilon-Z^\epsilon.
+\]
+The regulators are nondecreasing, start at zero, and increase only at times where the corresponding right-hand reflected coordinate is zero. Thus this is an exact orthant Skorokhod problem for the step driver, with right-continuous complementarity.
+
+Normalize columns by $D^\epsilon=\operatorname{diag}(R^\epsilon_{ii})$ and let $L^\epsilon=D^\epsilon U^\epsilon$. The normalized reflection matrix is $R^\epsilon(D^\epsilon)^{-1}=I-P^\epsilon$, where $P^\epsilon\ge0$ has zero diagonal. All diagonal entries of $D^\epsilon$ are positive. Since the normalized matrix at $\epsilon=0$ has nonnegative inverse, the positive vector $w=(I-P^0)^{-1}\mathbf1$ satisfies $P^0w=w-\mathbf1<w$. For small $\epsilon$, the weighted supremum operator norm of $P^\epsilon$ is uniformly below one. The regulator equations on a compact interval are the fixed point
+\[
+L_i(t)=\sup_{0\le u\le t}[-\psi_i(u)+(P L(u))_i]^+ .
+\]
+This follows from the scalar one-sided reflection formula and complementarity applied to input $\psi_i-(P L)_i$. It is a contraction on bounded càdlàg paths with the weighted supremum norm, ensuring uniqueness and uniform Lipschitz dependence on the input; the same estimate also yields continuous dependence on $P$ as the matrices converge (the limiting regulator is bounded on each compact interval). Thus any subsequential limit of the stationary paths is the continuous reflected Brownian motion with input $Z_0+B-kt$ and matrix $R$, and is stationary in its one-time marginals.
+
+\section{Stationary uniqueness and a weighted mean}
+The limiting covariance is positive definite, and the normalized reflection matrix is a nonsingular M-matrix. One may use the classical sufficient fluid stability criterion for SRBM \cite{DW}: all deterministic fluid paths with the given drift and reflection must reach zero in a time linear in the initial norm. Here this is particularly transparent. For nonnegative initial $q$, the $i$th coordinate is the one-dimensional reflected path with input $q_i-k_i t-(P L)_i(t)$. If $a$ is a nonnegative nondecreasing function starting at zero, then
+\[
+\Gamma_+(f-a)(t)
+=\max\{f(t)-a(t),\sup_{u\le t}[f(t)-f(u)-a(t)+a(u)]\}
+\le \Gamma_+(f)(t).
+\]
+Hence the deterministic coordinate is at most $(q_i-k_i t)^+$. All coordinates are zero by time $\max_i q_i/k_i$, and remain zero. The SRBM is positive recurrent with unique invariant law. This proves identification along all subsequences, not just a chosen starting-state limit.
+
+The same comparison with Brownian input implies domination of each stationary coordinate by the invariant scalar reflected Brownian motion with drift $-k_i$ and variance $\Sigma_{ii}$: start the comparison scalar path from the same stationary initial coordinate, take $t\to\infty$, and use its convergence to an exponential random variable of mean $\Sigma_{ii}/(2k_i)$. Thus all coordinate moments of the stationary $Z$ are finite. Let
+\[
+C=\operatorname{diag}(b_i/\lambda_i^*)R^{-1}
+ =\operatorname{diag}(b_i/\lambda_i^*)+\frac{bb^\top}{1-\rho^*}.
+\]
+This is symmetric positive definite and $CR=\operatorname{diag}(b_i/\lambda_i^*)$. In It\^o's formula for $z^\top C z$ the finite variation reflection integral is zero: at any increase of regulator $i$, $z_i=0$ and $z^\top CR e_i=(b_i/\lambda_i^*)z_i$. The stochastic integral has mean zero by stationarity and the second moment bound just proved. Stationarity gives
+\[
+2(Ck)^\top \E Z=\operatorname{tr}(C\Sigma).
+\]
+Because $k=T\lambda^*$,
+\[
+Ck=\frac{Tb}{1-\rho^*},\quad
+\operatorname{tr}(C\Sigma)
+=T\sum_i b_i+\frac{\sum_i k_i b_i^2}{1-\rho^*}
++\frac{v\rho^*}{1-\rho^*}.
+\]
+This is the weighted mean identity in the theorem.
+
+For $J=2$, the joint stationary Laplace transform is specified by the general integral formula of Franceschi and Raschel \cite[Theorem 1]{FR}, with drift, covariance and reflection as above. Their stability conditions are satisfied: positive reflection diagonal, positive determinant $1-\rho^*$, and $R^{-1}(-k)<0$ coordinatewise. The normalization of reflection columns does not alter the law of the reflected paths. Equivalently the basic adjoint relation for $\theta\le0$ takes the form
+\[
+-\left(\tfrac12\theta^\top\Sigma\theta-k^\top\theta\right)\phi(\theta)
+=\sum_i (\theta^\top R e_i)\phi_i(\theta),
+\]
+where $\phi(\theta)=\E e^{\theta^\top Z}$ and $\phi_i$ is the stationary regulator measure transform on face $i$, of total mass $(R^{-1}k)_i$. Finite regulator means follow directly from the first moment balance and invertibility of $R$; alternatively bounds on the regulator via the Lipschitz map yield integrability.
+
+\section{Convergence of first moments}
+The scalar stationary auxiliary queues satisfy the scaled first moment convergence needed to transfer uniform integrability. Fix $i$ and abbreviate $D_{i,j}=D_j$. Tightness of $\epsilon X_i$ follows from the earlier bound. The iid triangular-array functional CLT applied to the $D_j$ gives drift $-k_i$ and variance $\Sigma_{ii}$, as in the vector argument above. The scalar reflection formula applied to the stationary Lindley recursion identifies every subsequential limit of $\epsilon X_i$ as the unique invariant scalar reflected Brownian law (future increments independent of the initial scalar queue). This exponential law has mean $\Sigma_{ii}/(2k_i)$. The stationary quadratic bound implies
+\[
+\limsup_{\epsilon\downarrow0}\E(\epsilon X_i)
+\le\lim_{\epsilon\downarrow0}\frac{\E D_j^2}{2k_i}
+=\frac{\Sigma_{ii}}{2k_i}.
+\]
+The reverse liminf follows from weak convergence and Fatou, so the means converge and these nonnegative scaled variables are uniformly integrable along every sequence $\epsilon\to0$. Since $\epsilon A_{j,i}\to0$ in $L^1$, the same holds for $\epsilon Y_i$ via $Y_{i,j+1}=X_{i,j}+A_{j,i}$. Stochastic domination implies uniform integrability for each actual scaled stationary cycle-start queue, giving convergence of all first moments.
+
+\section{Real-time stationary observations}
+Let $T_j^{\mathrm{act}}$ be actual duration. Predictability of skipped slots gives
+\[
+\E T_j^{\mathrm{act}}=T-\sum_i b_i\E M_{i,j}=T+O(\epsilon).
+\]
+For any bounded Lipschitz $f$ the regenerative occupation formula yields
+\[
+\E_{\rm time}f(\epsilon Q)=
+\frac{\E_{\rm cycle}\int_0^{T_j^{\mathrm{act}}} f(\epsilon Q(t))\,dt}
+{\E_{\rm cycle}T_j^{\mathrm{act}}}.
+\]
+During a cycle all changes in the queue vector, in $\ell^1$, are bounded by $\sum_i(A_{j,i}+k_i)$, counting a job in service either convention consistently; the two conventions differ by at most one at every time. Thus the numerator differs from $\E_{\rm cycle}[T_j^{\mathrm{act}}f(\epsilon Q_j)]$ by at most
+\[
+\E\left[T_j \min\left\{2\|f\|_\infty,\operatorname{Lip}(f)\epsilon\sum_i(A_{j,i}+k_i)\right\}\right]=o(1).
+\]
+This follows by finite mean of $T_j$ and coupling to full counts at the maximal rates, or directly from the finite second moment and Poisson conditional means. Replacing $T_j^{\mathrm{act}}$ by $T_j$ contributes $O(\epsilon)\|f\|_\infty$, and $T_j$ is independent of the starting queue. This proves real-time weak convergence to the same law.
+
+For first moments, during any cycle $Q_i(t)\le Q_{j,i}+A_{j,i}$ (adding one if a service-count convention requires it). For any $u,w\ge0$, $(u+w)\mathbf1_{\{u+w>r\}}\le 2u\mathbf1_{\{u>r/2\}}+2w\mathbf1_{\{w>r/2\}}$. Apply this bound to $\epsilon Q_{j,i}$ and $\epsilon A_{j,i}$ and multiply by $T_j$ before averaging. The first term tends to zero uniformly along $\epsilon\to0$ as $r\to\infty$, by independence of $T_j$ and $Q_j$ and embedded uniform integrability. The second is bounded by $2\epsilon \E[T_j A_{j,i}]=2\epsilon\lambda_i^\epsilon\E T_j^2\to0$. The occupation formula and denominator tending to $T>0$ therefore give real-time uniform integrability and convergence of scaled first moments. This finishes the proof.
+
+\section{Scope, example and literature}
+The exactly equal utilization trajectory corresponds to the simultaneous-criticality question of Boon and Winands \cite{BWopen}. In their earlier paper \cite{BW2014} a single queue approaches its stability boundary while the other remains stable. The proof above instead gives an interacting reflected diffusion for all queues on the heavy-traffic scale. The finite second moment hypothesis and Poisson arrivals are explicit; the general renewal-input problem, different asymptotic trajectories, infinite variance, and alternate idling policies at empty systems are not addressed here. A separate companion manuscript treats zero switch time for two queues, where the matrix in this note would become singular and cannot be used unmodified. No claim is made that the two papers solve general renewal-input simultaneous-criticality.
+
+For example, with two queues, unit cap, unit deterministic service and unit deterministic switch durations, $T=4$, $\rho^*=1/2$, $v=0$. Then $\Sigma=I$, $R=I-(1/4)\mathbf1\mathbf1^\top$, and the limiting scaled stationary total queue population has mean $3/4$. This is a direct application of the theorem, not a simulation.
+
+Literature search conducted December 24, 2026: searched the exact 2022 source DOI, authors and limited-service polling simultaneous critically loaded, switch times, multiple queues, Brownian diffusion, heavy traffic; searched direct World Research State metadata and AI Proof Watch for the source and close terminology, finding no exact match. Relevant prior work includes the single-critical-queue theorem in \cite{BW2014}, the explicit source open question \cite{BWopen}, general reflected-Brownian stability and transform methods \cite{DW,FR}, and classical one-dimensional heavy-traffic queueing. This is a provisional search, not proof of priority. A novelty claim requires separate specialist search and independent audit. No Lean formalization or external peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{BWopen} M. A. A. Boon and E. M. M. Winands, Queueing Systems \textbf{100} (2022), 281--283, Problem 2, DOI \href{https://doi.org/10.1007/s11134-022-09770-x}{10.1007/s11134-022-09770-x}.
+\bibitem{BW2014} M. A. A. Boon and E. M. M. Winands, Heavy-traffic analysis of $k$-limited polling systems, \href{https://arxiv.org/abs/1408.0149}{arXiv:1408.0149}.
+\bibitem{DW} P. Dupuis and R. J. Williams, Lyapunov functions for semimartingale reflecting Brownian motions, Annals of Probability \textbf{22} (1994), 680--702.
+\bibitem{FR} S. Franceschi and K. Raschel, Integral expression for the stationary distribution of reflected Brownian motion in a wedge, Bernoulli \textbf{25} (2019), \href{https://doi.org/10.3150/19-BEJ1107}{10.3150/19-BEJ1107}; \href{https://arxiv.org/abs/1703.09433}{arXiv:1703.09433v3}.
+\end{thebibliography}
+\end{document}

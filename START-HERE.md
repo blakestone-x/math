@@ -10,6 +10,8 @@ A short, ranked reading guide for outside readers (snapshot 24 December 2026). T
 
 **Frozen-boundary heat diffusion (2015).** Both conjectures of Florescu–Ganguly–Peres–Spencer receive unconditional proofs in the original deterministic model, with an additional simultaneous particle-count/diffusive-time limit for random particles. [Paper and audits](Probability/Florescu-Ganguly-Peres-Spencer-Frozen-Diffusion-Hydrodynamic-Limit-20261224/README.md). Original conjectured/conditional profile credited; priority provisional.
 
+**Critical ideals (2017 and 2014).** A common residue-field rank argument underpins five carefully scoped conjecture answers: bounded twin diversity, two counterexamples, finite blow-up and induced-chain descriptions, and a finite obstruction bound. [Paper and audits](Graph-Theory/Alfaro-Corrales-Valencia-Critical-Ideals-Twin-Diversity-Conjectures-20261224/README.md). Original rank/critical-ideal mechanisms credited; no C2.18 or general signed-graph result.
+
 ## Complete named questions (within the stated scope)
 
 **1. Petaluma random knots — all finite-type invariants (2016 Conjecture 5)** — Complete for the stated Petaluma model. Joint limits, all mixed moments and exact-order nondegeneracy; selected additive families have joint densities. No grid/random-jump or positive-everywhere density claim. [Proof and audit](https://github.com/blakestone-x/math/blob/06fdeb5429ef00f8a96e927dc14f52c9a7a71c45/Topology/Even-Zohar-Hass-Linial-Nowik-Petaluma-Conjecture5-All-Finite-Type-Limits-1040/README.md) · [Companion](https://github.com/blakestone-x/math/blob/06fdeb5429ef00f8a96e927dc14f52c9a7a71c45/Topology/Petaluma-Exact-Degree-Nondegenerate-Limits-Joint-Additive-Densities-1045/README.md).

@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The simultaneously critical two-queue limited polling system with zero switch-over times}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We determine the joint stationary heavy-traffic limit of the two-queue $k$-limited polling model with zero switch-over times, independent Poisson arrivals, arbitrary fixed service limits, and class-specific service laws of finite second moment. Both queues approach saturation with equal arrivals per service-limit unit. The limit is an explicit two-dimensional reflected diffusion: the total workload is a one-dimensional reflected Brownian motion, and an orthogonal queue-composition coordinate solves an extended Skorokhod problem in a moving interval determined by the workload. A bounded cyclic-slot accounting identity transfers the prelimit polling dynamics to that map. We prove steady-state interchange and provide a constructive description of the stationary law, including an exponential error bound for approximating it by the diffusion started empty. This answers the zero-switch-over, Poisson-input subproblem of Boon and Winands (2022), Problem 2; positive switch-over times are not covered.
+\end{abstract}
+
+\section{Source, earlier methods and scope}
+M. A. A. Boon and E. M. M. Winands, \emph{Heavy-traffic analysis of $k$-limited polling systems}, Probab. Engrg. Inform. Sci. 28(4) (2014), DOI 10.1017/S0269964814000096, arXiv:1408.0149v1, study alternating two-queue polling with zero switch-over times, Poisson arrivals and exponential service durations. They explicitly leave the simultaneous critical case, with equal arrival-to-service-limit ratios, open in Section 3 and Section 4. Their subsequent \emph{Open problems for critically loaded $k$-limited polling systems}, Queueing Systems 100 (2022), 281--283, DOI 10.1007/s11134-022-09770-x, states Problem 2 on p.283: find the heavy-traffic queue length laws when both queues saturate simultaneously, including general interarrival and service laws and possible nonzero switch-over times. Their first simulated example has zero switch-over time and deterministic equal service times. Their second example with positive switch-over times behaves differently. We cover the first case and, more generally, all class-specific strictly positive service laws with finite second moment and Poisson arrivals when switch-over times are zero. We do not address positive switch-over times, nor claim a solution to their Problem 1.
+
+There are important related diffusion methods. Generalized processor sharing (GPS) is a distinct service mechanism with continuous service allocation; its heavy-traffic limits via extended Skorokhod maps were developed by K. Ramanan and M. I. Reiman, \emph{Fluid and heavy traffic diffusion limits for a generalized processor sharing model}, Ann. Appl. Probab. 13 (2003), 100--146. We explicitly credit that diffusion framework. The pathwise moving-boundary reflection map used below is from K. Burdzy, W. Kang and K. Ramanan, \emph{The Skorokhod problem in a time-dependent interval}, Stochastic Processes Appl. 119 (2009), 428--452, DOI 10.1016/j.spa.2008.03.001, arXiv:0712.2863, Theorem 2.6. The new step is a bounded-error sample-path identity for finite service-limit polling (which serves whole jobs sequentially), together with the stationary and queue-length transfer. Classical $M/G/1$ workload formulas and functional central limit theory are used, not claimed as new. Earlier exhaustive polling Bessel diffusion limits with switch-over times concern a different regime and discipline. The randomly alternating service and limited processor sharing models are also distinct from finite deterministic cyclic service limits.
+
+On December 24, 2026, conventional searches for the original 2014 and 2022 source identifiers, author names, simultaneous critical polling, zero switch-over times, weighted round robin, GPS diffusion, and reflected Brownian limits located the 2022 open-problem paper, its one-critical-queue predecessors, the GPS and moving-interval methods just credited, and numerical finite-state analysis of polling; no matching stationary zero-switch-over theorem was found. A direct WRS public index scan (12,195 records) by exact identifiers, authors and $k$-limited polling terms returned no matching record, and exact 2022 DOI search in AI Proof Watch returned zero results. These searches are provisional and do not establish priority over unindexed or unpublished work.
+
+\section{Model and limit}
+Fix integers $k_1,k_2\ge1$. Put $K=k_1+k_2$, $\beta_i=k_i/K$, and assume the class-$i$ service time $S_i$ is strictly positive almost surely with mean $b_i>0$ and second moment $v_i<\infty$. All service times are iid within class, independent across jobs and from arrivals. The server visits queues cyclically without switch-over time. Each visit serves jobs FCFS, up to $k_i$ or until the queue becomes empty, whichever happens first. When both queues empty, the server waits for the first arrival and starts a fresh visit of that class, as in the 2014 source. Service durations are not used to select service order.
+
+Set $\bar b=\beta_1b_1+\beta_2b_2$. For $0<\varepsilon<1$, let the independent Poisson arrival processes $A_i^\varepsilon$ have rates
+\[
+ \lambda_i^\varepsilon=(1-\varepsilon)\beta_i/\bar b,\qquad
+ \lambda_i^*=\beta_i/\bar b.
+\]
+Thus $\lambda_1^\varepsilon/k_1=\lambda_2^\varepsilon/k_2$ at every load and the total load is $1-\varepsilon$. Use the stationary version of this queue, and let $Q_i^\varepsilon(t)$ be its number of class-$i$ jobs, including any currently in service, and $W^\varepsilon(t)$ be its total residual workload. Existence of the stationary version follows by empty-system regeneration, since total workload is that of a stable $M/G/1$ queue under every work-conserving nonanticipating policy; the expected busy-idle cycle is finite. A zero switch-over time makes the present policy work-conserving.
+
+Define
+\[
+ \sigma_W^2=\lambda_1^*v_1+\lambda_2^*v_2,\quad
+ \sigma_H^2=\frac{\beta_1\beta_2}{\bar b},\quad
+ \sigma_{WH}=\frac{\beta_1\beta_2(b_1-b_2)}{\bar b}.
+\]
+Let $(B_W,B_H)$ be a centered two-dimensional Brownian motion with covariance per unit time
+$\begin{pmatrix}\sigma_W^2&\sigma_{WH}\\\sigma_{WH}&\sigma_H^2\end{pmatrix}$.
+This is a valid covariance matrix, as it is a sum of arrival-class covariance matrices. Let $w\ge0$ and $x\in[-\beta_1 w/b_2,\beta_2 w/b_1]$. Define
+\[
+ V(t)=\Gamma_{[0,\infty)}(w+B_W(t)-t),\qquad
+ Z(t)=\overline\Gamma_{\ell,r}(x+B_H)(t),\quad
+ \ell(t)=-\beta_1 V(t)/b_2,\quad r(t)=\beta_2 V(t)/b_1.
+ \tag{1}
+\]
+Here the first map is the ordinary one-dimensional reflection on the nonnegative half line. The second is the extended Skorokhod map in a varying interval, including times when its boundaries meet. Its explicit formula is $\overline\Gamma_{\ell,r}(\psi)=\psi-\Xi$, with
+\[
+ \Xi(t)=\max\left\{
+ [\psi(0)-r(0)]^+\wedge\inf_{0\le u\le t}(\psi(u)-\ell(u)),
+ \ \sup_{0\le s\le t}\left[
+ (\psi(s)-r(s))\wedge\inf_{s\le u\le t}(\psi(u)-\ell(u))
+ \right]\right\}
+ \tag{2}
+\]
+by Burdzy--Kang--Ramanan, Theorem 2.6 (their equations (2.6)--(2.7)). This theorem also gives uniqueness and continuity in the uniform-on-compact topology of all three inputs. We use the extended, not necessarily bounded-variation, solution for the continuous limit when $V=0$.
+
+\begin{theorem}\label{main}
+The diffusion $(V,Z)$ in (1) has a unique invariant probability distribution $\pi$. At stationarity the scaled polling queue lengths converge jointly:
+\[
+ \varepsilon(Q_1^\varepsilon(0),Q_2^\varepsilon(0))
+ \ \Longrightarrow\
+ \left(\frac{\beta_1 V+b_2 Z}{\bar b},
+       \frac{\beta_2 V-b_1 Z}{\bar b}\right),
+ \qquad (V,Z)\sim\pi.
+ \tag{3}
+\]
+Moreover the stationary scaled paths, with time accelerated by $\varepsilon^{-2}$, converge on every fixed finite time interval in distribution to the stationary diffusion under the same linear transformation, in the Skorokhod topology.
+
+The marginal $V$ under $\pi$ is exponential with mean $\sigma_W^2/2$. The joint law $\pi$ can equivalently be obtained by starting (1) at $(0,0)$ and sending $t\to\infty$. Its total variation distance from the law at time $t>0$ from this empty initial condition is at most
+\[
+ \exp(-t/\sigma_W^2)+\exp(-t/(8\sigma_W^2)).
+ \tag{4}
+\]
+Thus the joint law is specified by an explicit Brownian path functional and can be approximated with quantitative convergence in the time horizon. The service limits affect it through $\beta_1,\beta_2$; multiplying both limits by the same fixed positive integer gives the same limiting law.
+\end{theorem}
+
+\section{Exact cyclic-slot identity}
+Fix a prelimit realization and suppress $\varepsilon$. Regard the polling order as the repeated infinite word consisting of $k_1$ tokens of type 1 followed by $k_2$ tokens of type 2. A token is consumed either when a service of its type begins, or when skipped because that queue is empty. More precisely, if a queue empties before the service limit, the remaining tokens in its current block are skipped at the completion time when it emptied. If the next queue is empty and the system is not empty, its whole block is skipped and the server goes to the nonempty queue. When the system becomes entirely empty, finish the current block by skipping its unused tokens, if any, and leave the pointer at the beginning of the next block. On the next arrival, skip an entire block if necessary to reach the arrived class; this skipped class is empty. This implements a fresh visit of the arrived class as required. At time zero, the pointer is chosen just after the token for any currently ongoing service; if idle, it can be at the beginning of a block. Every skipped token is recorded at a time when its class has zero jobs, with the post-event convention. Independent Poisson arrivals are almost surely not simultaneous with service completions, and strictly positive service durations preclude multiple successive completions at a single instant. There are only finitely many arrival and completion events on each bounded interval, since the initial job count is finite and no job departs twice.
+
+Let $J_i(t)$ count class-$i$ service starts strictly after time zero and up to $t$, and $M_i(t)$ count corresponding skipped tokens on this interval. Both are nondecreasing integer-valued right-continuous step functions. At most $K$ tokens are skipped per service decision or empty transition, and any skipped class is empty at that time. Let $J=J_1+J_2$ and $M=M_1+M_2$. The periodic-word prefix count has deterministic bounded discrepancy from the class proportions:
+\[
+ J_1(t)+M_1(t)=\beta_1(J(t)+M(t))+e_1(t),\qquad |e_1(t)|\le K,\quad e_1(0)=0 .
+ \tag{5}
+\]
+Indeed every complete period contributes exact proportions, and an incomplete period starting from any fixed initial phase has length less than $K$. Write $D_i(t)$ for departures after time zero. Since at most one service is in progress, $D_i-J_i$ is a bounded endpoint correction (the indicator of a class-$i$ service in progress at time zero minus that at $t$). In particular $|D_i-J_i|\le1$.
+
+Let
+\[
+ X(t)=\beta_2 Q_1(t)-\beta_1 Q_2(t),\qquad
+ H(t)=\beta_2 A_1(t)-\beta_1 A_2(t),\qquad
+ U(t)=b_1Q_1(t)+b_2Q_2(t).
+\]
+The queue balance $Q_i(t)=Q_i(0)+A_i(t)-D_i(t)$ and (5) give
+\[
+ X(t)=X(0)+H(t)+E(t)+\beta_2 M_1(t)-\beta_1 M_2(t)
+ \tag{6}
+\]
+where $E=-e_1-\beta_2(D_1-J_1)+\beta_1(D_2-J_2)$ is right-continuous, $E(0)=0$, and $|E|\le K+2$. For instance the service composition $J_1-\beta_1J$ equals $-\beta_2M_1+\beta_1M_2+e_1$, giving exactly the signs in (6).
+
+Nonnegative queue lengths imply the moving interval constraint
+\[
+ -\beta_1U(t)/b_2\le X(t)\le\beta_2U(t)/b_1 .
+\]
+At an increase of $M_1$, $Q_1=0$ and hence the lower bound is attained; at an increase of $M_2$, $Q_2=0$ and the upper bound is attained. If both bounds coincide, the queue is empty and both reflection directions are allowed. Therefore (6) satisfies the classical complementarity conditions for reflection in this interval on every bounded time horizon (the two regulators have finite variation there). In particular it satisfies the extended problem of Burdzy--Kang--Ramanan Definition 2.2, Theorem 2.6, even when the interval shrinks to a point. We have the exact prelimit representation
+\[
+ X=\overline\Gamma_{-\beta_1U/b_2,\ \beta_2U/b_1}
+       (X(0)+H+E).
+ \tag{7}
+\]
+This representation does not approximate the alternating limited discipline by a fixed continuously shared service mechanism: only its bounded fluctuation $E$ is later negligible.
+\section{Stationary count--workload equivalence}
+We prove the uniform-on-compact relation
+\[
+ \sup_{0\le s\le T}\left|
+ \varepsilon U^\varepsilon(s/\varepsilon^2)
+ -\varepsilon W^\varepsilon(s/\varepsilon^2)\right|
+ \ \xrightarrow{\Pr}\ 0
+ \quad\text{for each fixed }T<\infty.
+ \tag{8}
+\]
+In particular, this is an actual queue-length statement, not solely a workload statement.
+
+Let $L_i^\varepsilon(t)$ be the number of waiting class-$i$ jobs whose service has not started. The nonanticipating FCFS policy never examines these jobs' service durations. One can generate the system with their service-time marks revealed only when they begin service. In a stationary version, sample the observable state (queue counts, service phase and residual time of any in-service job), and attach independently sampled iid class-specific marks to the waiting lists. The observable dynamics have exactly the original transition law: the unseen marks are independent of the history until their service starts. Attaching the marks in this order and independently marking all future arrivals gives the same marked stationary process as choosing the service requirements upon arrival. One justification is empty-system regeneration: at deterministic times starting from an empty state, the unrevealed marks are fresh iid conditionally on the observed history, so the same conditional law holds under the invariant law obtained by time averaging this regenerative process. Thus, conditional on the waiting-list counts, the waiting marks have means $b_i$ and are mutually independent with their original laws.
+
+For the stationary workload, the Pollaczek--Khinchin mean formula applied to the work-conserving single-server queue yields
+\[
+ \mathbf E W^\varepsilon(0)
+ =\frac{\lambda_1^\varepsilon v_1+\lambda_2^\varepsilon v_2}{2\varepsilon}.
+ \tag{9}
+\]
+Here the superposition of the two independent Poisson processes is Poisson with an iid service-size mixture determined by their fixed rate proportions. This formula also follows from the stationary workload balance for the quadratic test function. Since waiting workload is part of the total workload and the preceding conditional means hold,
+\[
+ b_i\mathbf E L_i^\varepsilon(0)\le \mathbf E W^\varepsilon(0).
+\]
+Therefore the family $\varepsilon Q_i^\varepsilon(0)$ is tight. The residual length $R^\varepsilon(0)$ of the job in service, zero when idle, has uniformly bounded expectation: the time integral of residual service during an entire class-$i$ service of length $s$ equals $s^2/2$. Regeneration and the conservation of arrivals and departures in stationarity give $\mathbf E R^\varepsilon(0)=\sum_i\lambda_i^\varepsilon v_i/2$. Equivalently this is the usual stationary residual-service reward identity in a work-conserving server. The formula does not depend on the order of service. Consequently $\varepsilon R^\varepsilon(0)\to0$ in probability.
+
+The residual workload obeys the exact reflection equation
+\[
+ W^\varepsilon(t)=
+ \Gamma_{[0,\infty)}\left(
+ W^\varepsilon(0)+\sum_{i=1}^2
+ \sum_{j=1}^{A_i^\varepsilon(t)} S_{i,j}^{\mathrm{new}}-t
+ \right)(t),
+ \tag{10}
+\]
+where the new arrival marks are independent of the initial state. By the compound Poisson functional central limit theorem, the centered arrival-work input scaled in space by $\varepsilon$ and in time by $\varepsilon^{-2}$ is tight and converges to a Brownian motion. The mean net input in this scaling has drift $-1$. The initial workload is tight after scaling by (9), and the one-boundary reflection map is continuous. Hence the scaled workload supremum on each fixed $[0,T]$ is tight.
+ 
+We now control every waiting-list sum along that horizon. For each class, enumerate in FCFS order its initial waiting jobs and then all new arrivals up to time $T/\varepsilon^2$. Regard their marks as the prefix of an infinite iid service sequence; conditional on the initial waiting count, these marks have the original iid law, independent of the future arrival clocks. At every time the not-yet-started waiting jobs of this class form a contiguous block of this enumeration: all jobs already started have been removed from its front in FCFS order. The initial job currently in service, if any, is not in the enumeration, as it is handled by its residual service. With probability tending arbitrarily close to one as a deterministic constant $D$ grows, the full enumeration up to time $T/\varepsilon^2$ uses at most $\lceil D/\varepsilon^2\rceil$ indices. This follows from the tight initial scaled job counts and the Poisson bound on future arrival counts.
+
+Let $S_{i,j}$ be the enumerated service sequence and $P_{i,m}=\sum_{j=1}^m(S_{i,j}-b_i)$ with $P_{i,0}=0$. For every fixed $C,D>0$,
+\[
+ \varepsilon
+ \max_{\substack{0\le l\le m\le\lceil D/\varepsilon^2\rceil\\
+                   m-l\le\lceil C/\varepsilon\rceil}}
+ |P_{i,m}-P_{i,l}|\ \xrightarrow{\Pr}\ 0 .
+ \tag{11}
+\]
+Indeed the rescaled partial-sum process
+$\varepsilon P_{i,\lfloor t/\varepsilon^2\rfloor}$ converges by the iid finite-variance functional central limit theorem to a continuous Brownian motion (possibly with zero variance). Its modulus of continuity on time windows of length $C\varepsilon+\varepsilon^2$ tends to zero in probability. This proves (11), without any higher moment assumption.
+
+To see that the maximum waiting count itself is $O_{\Pr}(1/\varepsilon)$, restrict to a high-probability event on which the scaled workload supremum is at most a fixed $D_1$ and the enumeration length is at most $D/\varepsilon^2$. If at some time the class-$i$ waiting list contains at least $\lceil C/\varepsilon\rceil$ jobs, its first $\lceil C/\varepsilon\rceil$ marks are one of the blocks in (11). Their sum multiplied by $\varepsilon$ is at least $b_i C-o_{\Pr}(1)$, uniformly among all such blocks. It is also at most the scaled workload. Taking $C>D_1/b_i+1$ shows the event of such a long list has arbitrarily small probability for small $\varepsilon$. This proves the required maximal-count tightness. Applying (11) again with a sufficiently large fixed $C$ then shows, uniformly on the horizon, that the actual scaled total waiting work of class $i$ differs from $b_i\varepsilon L_i^\varepsilon$ by $o_{\Pr}(1)$.
+
+The residual in-service duration at any time in the horizon is bounded by the maximum of the initial residual and the service marks assigned to the enumerated jobs. For fixed $D,\eta>0$, the probability that one of the first $\lceil D/\varepsilon^2\rceil$ marks of either class exceeds $\eta/\varepsilon$ tends to zero, by the union bound and $t^2\Pr(S_i>t)\to0$ (a consequence of finite second moment). Together with the initial residual estimate and the enumeration bound, this makes the uniformly scaled residual $o_{\Pr}(1)$. Finally $|Q_i-L_i|\le1$. Combining the class estimates proves (8) on the entire scaled horizon.
+
+\section{Joint diffusion limit}
+By (9), the initial scaled workload is tight, and the initial scaled $X$ is tight by the queue-count estimates. Along any sequence $\varepsilon\downarrow0$, pass to a subsequence such that
+\[
+ (\varepsilon W^\varepsilon(0),\varepsilon X^\varepsilon(0))
+ \Longrightarrow (w,x).
+\]
+By (8) at time zero, $(w,x)$ lies almost surely in the feasible state set of (1). Future marked Poisson arrivals are independent of the initial state. The two drivers of (10) and of (7), before reflection, respectively have jumps $(S_{1,j}^{\mathrm{new}},\beta_2)$ at a class-1 arrival and $(S_{2,j}^{\mathrm{new}},-\beta_1)$ at a class-2 arrival. The first coordinate also has deterministic service drift $-t$. Consequently the joint compound Poisson functional CLT shows, in space/time scaling $(\varepsilon,\varepsilon^{-2})$, that their increments converge jointly to $(B_W(t)-t,B_H(t))$, independently of the limiting initial state. The mean of the second driver is zero because $\beta_2\lambda_1^\varepsilon-\beta_1\lambda_2^\varepsilon=0$. The Brownian variances and covariance are exactly those stated above: the per-unit-time second-jump moments of the two arrival streams, with rates tending to $\lambda_i^*$, give the covariance matrix. The first mean net drift is $-\varepsilon$ before scaling, hence $-1$ after it.
+
+The one-dimensional reflection map in (10) gives convergence of the scaled workload path to $V$. By (8), the scaled $U$ path has the same limit jointly with the drivers. The scaled bounded phase correction in (7) tends to zero uniformly. The moving-interval map is continuous on uniform-on-compact convergent paths by its explicit formula (2); the continuous Brownian and reflected workload limits allow application of this continuity also to Skorokhod convergence. Thus the scaled $X$ path converges jointly to $Z$ in (1). Solving the two linear equations $U=b_1Q_1+b_2Q_2$ and $X=\beta_2Q_1-\beta_1Q_2$ gives
+\[
+ Q_1=\frac{\beta_1U+b_2X}{\bar b},\qquad
+ Q_2=\frac{\beta_2U-b_1X}{\bar b}.
+\]
+This proves the path limit along every subsequence for which the initial pair converges, including its claimed queue-length transformation.
+
+\section{Stationary interchange and quantitative construction}
+The prelimit processes are stationary. Their path limits have continuous paths, so evaluation at any finite collection of deterministic times is continuous in the Skorokhod topology at these limits. Hence the preceding subsequential limit is stationary. In particular its initial law is an invariant probability for (1). This proves existence of at least one such invariant probability, using only tightness, not an interchange-of-limits assertion.
+
+For uniqueness, take any two feasible initial states and drive their copies of (1) by the same Brownian motions. The ordinary reflection of the workload maintains order in its initial value. At the first time the unrestricted path $B_W(t)-t$ reaches minus the larger initial workload, both reflected workloads are zero simultaneously (the running minimum at that first hitting time equals the negative of that larger value). This time is almost surely finite, since Brownian motion with drift $-1$ tends to minus infinity. Both moving intervals have then collapsed to $[0,0]$, so both composition coordinates are zero. For the future, workload and composition remain identical: the one-dimensional and extended reflection maps are pathwise unique and may be restarted from their current state with the subsequent driver increments. This restart property follows directly by restricting the defining extended problem to the subsequent interval and subtracting the past regulator value. Thus the two paths coalesce almost surely, and the same holds for arbitrary random feasible initial states independent of the shared Brownian future. The coupling inequality proves that there cannot be two different invariant distributions. Every initial subsequence has a further subsequence whose limit is invariant and hence must equal the unique $\pi$. This proves full stationary convergence and the full stationary path limit claimed in Theorem \ref{main}.
+
+The marginal workload under $\pi$ is the unique stationary law of reflected Brownian motion with drift $-1$ and diffusion variance $\sigma_W^2>0$. Its density on $[0,\infty)$ is $(2/\sigma_W^2)e^{-2v/\sigma_W^2}$, by the standard one-dimensional reflected diffusion invariant density (or the supremum law of Brownian motion with negative drift). Couple the empty-start copy with one starting from $\pi$, using the same Brownian future independent of the invariant initial state. Their coalescence occurs no later than the time $\tau$ at which $V(0)+B_W(t)-t$ first reaches zero. If $V(0)\le t/2$ and $B_W(t)\le t/2$, continuity implies that $\tau\le t$. Therefore
+\[
+ \Pr(\tau>t)\le \Pr(V(0)>t/2)+\Pr(B_W(t)>t/2)
+ \le e^{-t/\sigma_W^2}+e^{-t/(8\sigma_W^2)}.
+\]
+The Gaussian term uses the elementary exponential tail bound for variance $\sigma_W^2 t$. The total variation distance at time $t$ is bounded above by this failure-to-coalesce probability. This proves (4). Together with explicit path formula (2), it specifies $\pi$ constructively without a separate unknown boundary-value problem.
+
+For the symmetric deterministic example in Boon--Winands (2022), $k_1=k_2=1$, $b_1=b_2=2$, $v_1=v_2=4$, so $\sigma_W^2=2$, $\sigma_H^2=1/8$, $\sigma_{WH}=0$. In that case $V$ has mean one and the limiting scaled total queue length is $V/2$, exponential of rate two, matching the source's first simulated marginal. The joint composition is given by (1) with boundaries $\pm V/4$ and an independent Brownian driver of variance $1/8$ per time. In general the workload and composition drivers need not be independent when the class means differ.
+
+\section{Limitations}
+We determine the limiting law by a unique explicitly specified reflected diffusion and a quantitative stationary construction; no elementary density for its two-dimensional invariant law is asserted. Our result is restricted to the simultaneous-critical ray with equal arrival/service-limit ratios, zero switch-over times, Poisson arrivals, fixed positive integer service limits, and strictly positive finite-second-moment class service distributions. The method uses the absence of switch-over time to make total workload obey (10), so positive and random switch-over times in the full 2022 open problem are not solved. General non-Poisson renewal inputs are not claimed. Earlier GPS diffusion and moving-interval reflection theorems are essential credited ingredients. Independent mathematical and source audits are required; no external review or first-priority claim is made.
+\end{document}

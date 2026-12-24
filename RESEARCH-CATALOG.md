@@ -18,6 +18,22 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Critical ideals: bounded twin diversity and five conjecture answers](Graph-Theory/Alfaro-Corrales-Valencia-Critical-Ideals-Twin-Diversity-Conjectures-20261224/README.md)
+
+Residue-field rank forces ≤2^k+k twin classes; C2.12 and C2.21 false all PID, C2.13 connected interpretation and C2.14 positive, finite obstructions older C5.5; log sharp order and tensor witnesses. Not C2.18 or all signed graphs. Internally independently audited; priority provisional.
+
+## [Simultaneous critical limited-service polling: zero-switch Poisson input](Probability/Boon-Winands-Simultaneously-Critical-Zero-Switch-Polling-20261224/README.md)
+
+Two-queue zero-switch Poisson fixed-ray heavy traffic, Brownian workload/extended Skorokhod split stationary law and TV approximation. General renewal not claimed; positive switch separate companion. Internally independently audited; priority provisional.
+
+## [Simultaneous critical limited-service polling: positive-switch Poisson input](Probability/Boon-Winands-Simultaneously-Critical-Positive-Switch-Polling-20261224/README.md)
+
+Stationary SRBM for arbitrary fixed J, strictly positive finite-second-moment service and positive mean finite-second-moment switches, Poisson input; convergence of first moments and weighted mean formula. Complements zero-switch two-queue case of Problem2; general renewal open. Internally independently audited; priority provisional.
+
+## [Janson–Łuczak susceptibility: covariance-polynomial identity and mixed moments](Probability/Janson-Luczak-Susceptibility-Covariance-Polynomial-Conjecture-20261224/README.md)
+
+Resolves journal Conj5.11 via all fixed even centered martingale moments for independent subcritical component-additive graph statistics; fixed-density Gaussian mixed moments. Original covariance/CLT and predicted fourth moment sufficiency credited. No near-critical moment claim. Internally independently audited; priority provisional.
+
 ## [Bahier correction companion: exact one-sided exponential-type characterization](Probability/Bahier-One-Sided-Exponential-Type-Classification-20261224/README.md)
 
 Sharp additive wrap asymptotic in minimal denominator, liminf1/limsup1+β₊ and every-width original formula iff finite one-sided exponential type. Classical CF/exponential type credited; actual-variance CLT unaffected. Internally independently audited; priority provisional.
