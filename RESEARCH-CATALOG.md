@@ -262,6 +262,18 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Extends exact coefficient and crossover to changing/unbounded increments under normal cone hypotheses, TV O(t^η), covariance O(t), and uniform q-th moment for q>2(p+1)(p+2)/η (p is cone exponent). Uses finite-moment strong approximation. Not the full no-TV-rate conjecture. No external review or definitive priority claim.
 
+## [A non-Minkowski affine flex of a convex four-polytope](Geometry/Himmelmann-Schulze-Winter-Q41-Indecomposable-Affine-Flex-20261224/README.md)
+
+**Internally audited:** Affirmative answer to intended nontrivial Question 4.1: explicit 12-vertex lattice polytope, non-isometric length-preserving affine motion and no nontrivial Minkowski decomposition. Exact integer facet enumeration and independent direct rank-28 multiplier certificate. No minimal dimension or non-dissectability claim in this packet. No external review or definitive priority claim.
+
+## [Negative third rank differences infinitely often in a differential poset](Combinatorics/Stanley-Zanello-Q15ii-Negative-Third-Rank-Differences-20261224/README.md)
+
+**Internally audited:** Full negative answer to Stanley–Zanello 2012 Question 15(ii) by one infinite 1-differential poset, Δ³p_n=−p_(n−7)<0 at every n=7+6j. Classical Wagner crown trade credited; simultaneous periodic use yields the infinite counterexample. Newly published Dec23 theorem on orders at most r is not contradicted. Exact checker plus independent sparse Gram replay. No external review or definitive priority claim.
+
+## [Exact vanishing-drift survival asymptotic in every proper convex cone](Probability/Hoang-Raschel-All-Convex-Cones-No-Rate-Vanishing-Drift-20261224/README.md)
+
+**Internally audited:** Complete candidate answer to Hoang–Raschel Conjecture (3) under its stated sufficiently-high-moment requirement (explicit q>2(p+2)). All proper open convex cones, limiting killed irreducibility, stated drift/covariance expansions, law convergence without rate or differentiability. Also exact finite-time endpoint crossover. Dyadic harmonic stability and additive apex kernel remove previous support/TV/angle restrictions. This supersedes the earlier support-restricted companions as the strongest result. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.
