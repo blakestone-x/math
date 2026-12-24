@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\setlength{\emergencystretch}{4em}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Sampling entropy of arbitrary permutons is controlled by information dimension}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give a uniform finite-sample comparison between Shannon entropy of the permutation sampled from an arbitrary permuton and the quantization entropy of the underlying measure at mesh size one over the sample size. In particular its lower and upper sampling-entropy rates on the $n\log n$ scale are exactly the corresponding R\'enyi information dimensions minus one, without any absolute continuity, regularity, or nondegenerate-fibre assumptions. A stronger finite consequence characterizes bounded entropy per sample by bounded grid conditional entropy. We give explicit singular measure-preserving bijective graph permutons attaining every possible limiting coefficient in $[0,1]$ and prescribed intermediate rates between linear and $n\log n$. The entropy comparison extends to joint rank patterns in arbitrary fixed dimension. These results concern the growth-scale questions in Maga and the recent Li--Maga work, not all of their separate questions about existence and value of linear catropy.
+\end{abstract}
+
+\section{The comparison}
+A copula measure $\mu$ on $[0,1]^d$, $d\ge2$, is a probability with every one-dimensional marginal uniform; for $d=2$ this is a permuton. We use natural logarithms. Write $Z=(X^{(1)},\ldots,X^{(d)})\sim\mu$,
+\[
+ Q_m(Z)=(\lfloor mX^{(1)}\rfloor,\ldots,\lfloor mX^{(d)}\rfloor),
+ \qquad G_m(\mu)=H(Q_m(Z)).
+\]
+The rare event $X^{(j)}=1$ has probability zero, so the coordinates of $Q_m$ lie in $\{0,\ldots,m-1\}$. From an independent $n$-sample, sort labels by the first coordinate, and record the ranks in each of the remaining $d-1$ coordinates, in that order. The resulting joint pattern $P_n$ is a tuple of $d-1$ permutations on $n$ points. Define $h_n=H(P_n)$, which is Maga's sampling entropy for $d=2$.
+
+\begin{theorem}
+For every such $\mu$, every $n\ge1$, and every $m\ge1$,
+\[
+ -d\log\binom{n+m-1}{m-1}
+ \ \le\ 
+ h_n+\log(n!)-nG_m(\mu)
+ \ \le\ \frac{d}{m}\binom n2\log2.
+ \tag{1}
+\]
+In particular at $m=n$,
+\[
+ nG_n(\mu)-\log(n!)-2dn\log2
+ \ \le\ h_n\
+ \le nG_n(\mu)-\log(n!)+\frac{d(n-1)}2\log2.
+ \tag{2}
+\]
+The constants are independent of the measure. The same conclusions hold for any copula in dimension $d$ even when it is not supported by a graph.
+\end{theorem}
+\begin{proof}
+Let $L_j$ be the list of sample labels in increasing order of coordinate $j$. There are no ties in actual coordinates almost surely. The full tuple $R=(L_1,\ldots,L_d)$ carries exactly the same information as $(L_1,P_n)$: each coordinate's rank tuple is the relative order with respect to the first, so either datum reconstructs the other. Exchangeability of the labelled sample under all relabelings implies that for every fixed pattern value of positive probability, the conditional distribution of $L_1$ is uniform on the $n!$ lists. Indeed relabeling changes $L_1$ transitively without changing the relative pattern. Hence
+\[
+ H(R)=\log(n!)+h_n.
+\]
+Let $D=(Q_m(Z_1),\ldots,Q_m(Z_n))$ be the list of labelled quantized samples. Its entropy equals $nG_m(\mu)$ by independence. For each coordinate $j$, let $C_{j,a}$ count the samples in grid interval $a=0,\ldots,m-1$; write $C=(C_{j,a})_{j,a}$. Each occupancy row sums to $n$. Given $R$ and $C$, the labelled grid data $D$ can be recovered: in the $j$th sorted list, the first $C_{j,0}$ labels belong to interval zero, the next $C_{j,1}$ to interval one, and so on.
+The number of weak compositions of $n$ into $m$ parts is $\binom{n+m-1}{m-1}$. Thus
+\[
+ H(D)\le H(R)+H(C)\le H(R)+d\log\binom{n+m-1}{m-1}.
+\]
+For the reverse direction, conditioned on $D$, each coordinate-order list can vary only by permuting its labels within individual grid intervals. Consequently the support size of $R$ conditioned on any fixed $D$ is at most $\prod_{j,a} C_{j,a}!$. No claim of independence of these tie orders is needed. Therefore
+\[
+ H(R)\le H(D)+H(R\mid D)
+ \le H(D)+\sum_{j,a}\mathbb E\log(C_{j,a}!).
+\]
+For nonnegative integer $r$, $\log(r!)\le\binom r2\log2$, since $i\le2^{i-1}$ for integer $i\ge1$. A pair of different sample labels falls in the same interval of any coordinate with probability $1/m$ by its uniform marginal and their independence. Hence $\sum_a \mathbb E\binom{C_{j,a}}2=\binom n2/m$. These give (1), and (2) follows from $m=n$ and $\binom{2n-1}{n-1}\le2^{2n}$. The argument includes $n=1$.
+\end{proof}
+
+\section{Consequences for growth and information dimension}
+Define the lower and upper R\'enyi information dimensions in the usual Shannon-quantization sense by
+\[
+ \underline D(\mu)=\liminf_{m\to\infty}\frac{G_m(\mu)}{\log m},
+ \qquad
+ \overline D(\mu)=\limsup_{m\to\infty}\frac{G_m(\mu)}{\log m}.
+\]
+These use the original Shannon-entropy-based information dimension, rather than a claim about every order of R\'enyi entropy; see Wu and Verd\'u \cite{WV}, Definition 1.
+\begin{corollary}
+For every copula measure,
+\[
+ \liminf_{n\to\infty}\frac{h_n}{n\log n}=\underline D(\mu)-1,
+ \qquad
+ \limsup_{n\to\infty}\frac{h_n}{n\log n}=\overline D(\mu)-1.
+ \tag{3}
+\]
+In particular the normalized rank-pattern entropy on the $n\log n$ scale has a limit exactly when the information dimension exists, and the limit equals that dimension minus one.
+\end{corollary}
+\begin{proof}
+By (2) and $\log(n!)=n\log n+O(n)$,
+\[
+ h_n=n(G_n(\mu)-\log n)+O_d(n).
+ \tag{4}
+\]
+Divide by $n\log n$ and take limits. Since $H(\lfloor nX^{(1)}\rfloor)=\log n$, all the information dimensions lie between $1$ and $d$.
+\end{proof}
+
+\begin{corollary}
+There is a finite bound $\sup_n h_n/n<\infty$ if and only if the conditional grid entropies
+\[
+ \sup_m H\bigl(\lfloor mX^{(2)}\rfloor,\ldots,\lfloor mX^{(d)}\rfloor\mid\lfloor mX^{(1)}\rfloor\bigr)<\infty.
+ \tag{5}
+\]
+Moreover $h_n/n\to+\infty$ exactly when these conditional grid entropies tend to $+\infty$.
+\end{corollary}
+\begin{proof}
+The conditional grid entropy at mesh $1/n$ equals $G_n-\log n$ by the entropy chain rule and uniform first marginal; (4) bounds its difference from $h_n/n$ by an absolute constant depending only on $d$.
+\end{proof}
+This is a criterion for bounded growth, not for convergence of a bounded sequence $h_n/n$. For example, if a permuton is supported by the graph of a globally $L$-Lipschitz function, the image of each grid interval intersects at most $\lceil L\rceil+2$ vertical grid intervals, so (5) holds. The same criterion applies to any support intersecting at most a fixed number of vertical cells per horizontal cell at every mesh. For a non-graph example, a fixed finite union of uniformly Lipschitz graphs also has bounded linear entropy by this cell bound. More generally an average, with respect to the first marginal, of the logarithm of the number of intersecting vertical cells suffices. Actual existence of a finite catropy requires other information, as indicated by known oscillatory examples.
+
+\section{Explicit singular bijections with prescribed growth}
+Let $U=\sum_{i\ge1}2^{-i}B_i$ with independent fair bits $B_i$. For a permutation $\sigma$ of the positive integers, define a measurable map, modulo null sets, by
+\[
+ f_\sigma(U)=\sum_{i\ge1}2^{-i}B_{\sigma(i)}.
+\]
+Binary expansion is unique off the dyadic rationals and their permuted analogues, all null here. Bit permutation and its inverse preserve the product fair-bit law; therefore $f_\sigma$ is a measure-preserving bijection modulo null sets. Its graph permuton $\mu_\sigma$ has both marginals uniform and both disintegrations Dirac almost everywhere, and is singular with respect to planar Lebesgue measure by Fubini (each vertical graph fibre is a singleton).
+Put
+\[
+ b_k=|\sigma([k])\setminus[k]|.
+\]
+At dyadic resolution $m=2^k$, the quantization pair records exactly the labelled bits with indices in $[k]\cup\sigma([k])$, with possible repeats. Those independent fair bits can all be reconstructed from the pair, so
+\[
+ G_{2^k}(\mu_\sigma)=(k+b_k)\log2.
+ \tag{6}
+\]
+At intermediate resolutions $2^k\le n<2^{k+1}$, either grid interval of one resolution intersects at most three intervals of the other except at null endpoints. Consequently $|G_n-G_{2^k}|\le2\log3$ by applying the conditional support bound in both directions. Combining this with $\log n-k\log2\in[0,\log2)$ and (4) gives the uniform estimate
+\[
+ \frac{h_n(\mu_\sigma)}n=b_{\lfloor\log_2 n\rfloor}\log2+O(1).
+ \tag{7}
+\]
+The constant is independent of $\sigma$ and $n$.
+
+\begin{theorem}
+Every $\alpha\in[0,1]$ occurs as a limit $h_n/(n\log n)$ for a singular permuton given by a measure-preserving bijective graph. In addition for every $\gamma\in(0,1)$ there is such a graph permuton with
+\[
+ h_n\sim(\log2)^{1-\gamma}n(\log n)^\gamma .
+ \tag{8}
+\]
+More generally, if a nonnegative sequence $v_k$ with $v_0=0$ obeys $0\le v_k\le k$, $|v_{k+1}-v_k|\le1$ and $k-v_k\to\infty$, then there is a bit-permutation graph permuton for which
+\[
+ \frac{h_n}n=v_{\lfloor\log_2n\rfloor}\log2+O(1).
+ \tag{9}
+\]
+\end{theorem}
+\begin{proof}
+For the general statement, put $a_k=\lfloor(k+v_k)/2\rfloor$ and $c_k=k-a_k$. Since $0\le1+(v_{k+1}-v_k)\le2$, the increments of $a_k$ lie in $\{0,1\}$. Choose a partition of the positive integers into $A,B$ by placing $k$ in $A$ if $a_k-a_{k-1}=1$, otherwise in $B$. Thus $a_k=|A\cap[k]|$ and $c_k=|B\cap[k]|$. Both sets are infinite: $a_k\ge (k/2)-1$ and $c_k\ge(k-v_k)/2\to\infty$. List them in increasing order and define $\sigma$ to exchange the $i$th member of $A$ and the $i$th member of $B$ for each $i$. This is an involution. Exactly $\min(a_k,c_k)$ pairs are wholly within $[k]$, and all other labels of $[k]$ each have their partner outside. Hence
+\[
+ b_k=|a_k-c_k|=|2\lfloor(k+v_k)/2\rfloor-k|=v_k+O(1).
+\]
+The absolute difference from $v_k$ is at most two, also when the integer difference is negative for small $v_k$. Equation (7) proves (9).
+For $\alpha<1$ take $v_k=\alpha k$, satisfying all hypotheses; for $\alpha=1$ take $v_k=k-\sqrt{k}$ for $k\ge0$, whose increments lie in $[0,1]$ and whose deficit grows without bound. Then $v_k/k\to\alpha$, so (9) gives the desired limit. For (8), use $v_k=k^\gamma$ (including $v_0=0$); the increments are in $[0,1]$, $k-v_k\to\infty$, and replacing $\lfloor\log_2n\rfloor$ by $\log_2n$ introduces only bounded error in (9).
+\end{proof}
+These explicit examples show that even when both conditional fibres are almost surely singletons, sampling entropy can be as large as the full $n\log n$ scale to leading order, or can occupy a continuum of intermediate scales while the information dimension is exactly one. This is about singular graph measures; it does not assert their supports have any particular Hausdorff or box dimension beyond what follows from their construction. We do not assert that the lower/upper information dimensions identify the linear catropy.
+
+\section{Prior literature and scope}
+Maga \cite{Maga} studies the sampling entropy for smooth measure-preserving graphs, absolutely continuous permutons, and self-similar random graphs. In particular Theorem 1.4 uses genericity to show that normalization by $n$ and $n\log n$ need not converge for function permutons. The questions in his Section 1.2 concern the relationships among different entropy notions and the limitations of the regular-function formulas. Li and Maga \cite{LM} Theorems 1.2--1.3 give lower bounds for non-monotone and non-bijective permutons, and the first theorem identifies monotonicity for R\'enyi orders, independently of Schubr. We credit all these results. The present theorem gives an exact large-scale dimension formula, a uniform finite comparison and explicit singular examples. Neither monotonicity nor the logarithmic lower bound for all non-monotone permutons is claimed anew. The Borga--F\'eray--Winkler survey \cite{BFW}, Section 8.3 Problem 8, asks more generally for natural hypotheses for finite catropy and formulas; (5) characterizes finite upper growth, not the existence of finite catropy, and does not fully resolve that problem.
+
+Prior search on December 24, 2026: direct World Research State catalogue (12,195 records) exact arXiv 2503.18518 returns He WRS-P005428-v1 (December 10, 2026), dealing with deterministic fibres and equal-cell log-periodicity, with a different $n$ normalization; same catalogue queries for entropy and author found He WRS-P002338-v1 on geometric-grid catropy, WRS-P002161-v1 on uniform permuton limits, and WRS-P005993-v1 on full-height curtains. Their public texts do not state the all-copula quantization comparison or the information-dimension identity. Exact arXiv 2612.37519 and the phrase permuton information dimension had no entries. AI Proof Watch (6,106 contributions) exact arXiv identifiers, sampling entropy, and permuton information dimension returned no match; author Maga returned an unrelated planar measure approximation contribution. Conventional searches for permuton rank-pattern sampling entropy, information dimension, quantization, and digit-permutation constructions identified Maga, Li--Maga, and information-dimension literature but no matching general comparison. This is a provisional priority screen, not proof of novelty; the underlying information theory is classical. No external peer review or formal verification is claimed here.
+
+\begin{thebibliography}{9}
+\bibitem{Maga} B. Maga, On the sampling entropy of permutons, Random Structures \& Algorithms 68 (2026), e70086, \href{https://arxiv.org/abs/2503.18518}{arXiv:2503.18518}, DOI 10.1002/rsa.70086.
+\bibitem{LM} B. Li and B. Maga, Lower bounds on the growth of the sampling entropy of a permuton, \href{https://arxiv.org/abs/2612.37519}{arXiv:2612.37519}, December 22, 2026.
+\bibitem{BFW} J. Borga, V. F\'eray and P. Winkler, Permutons, \href{https://arxiv.org/abs/2611.12104}{arXiv:2611.12104}, 2026, Section 8.3.
+\bibitem{WV} Y. Wu and S. Verd\'u, R\'enyi information dimension: Fundamental limits of almost lossless analog compression, IEEE Transactions on Information Theory 56 (2010), 3721--3748, \href{https://www.stat.yale.edu/~yw562/reprints/renyidim.pdf}{primary text}.
+\bibitem{He1} Z. He, Permuton sampling entropy: explicit deterministic fibres with a linear limit and an equal-cell counterexample, \href{https://worldresearchstate.com/research/papers/WRS-P005428/v/1/}{WRS-P005428-v1}, December 10, 2026, DOI 10.5281/zenodo.25031941.
+\bibitem{He2} Z. He, Catropy and saturation in geometric-grid permutons, \href{https://worldresearchstate.com/research/papers/WRS-P002338/v/1/}{WRS-P002338-v1}, December 3, 2026.
+\bibitem{He3} Z. He, Sampling entropy of infinite full-height curtains, \href{https://worldresearchstate.com/research/papers/WRS-P005993/v/1/}{WRS-P005993-v1}, December 10, 2026.
+\end{thebibliography}
+\end{document}

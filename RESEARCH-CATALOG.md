@@ -70,6 +70,30 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited complete candidate:** Both clauses of Problem 10.2: common positive uniform double-sphere modulus across all real and complex JB*-triples with complete tripotents, exact closed-ball quantifier. Uniform almost-antipode repair and ultraproduct proof. Three independent deep mathematical audits of corrected source; nonsharp/existential, not externally verified. Classical SSD and Möbius results credited.
 
+## [Unitary tripotents and unital JB*-algebras: uniform double-sphere bound](Analysis/Peralta-Saavedra-Unital-JBStar-Common-UDSP-20261224/README.md)
+
+**Internally audited:** Nonsharp ε⁴/6400 modulus at unitary tripotents, including finite-dimensional unital complex JB*-algebras, Albert included. No arbitrary complete nonunitary quantitative claim. No external review or definitive priority claim.
+
+## [Permuton sampling entropy and information dimension](Probability/Permuton-Sampling-Entropy-Information-Dimension-20261224/README.md)
+
+**Internally audited:** Universal finite entropy comparison for all d-copulas and grid sizes; exact information dimension coefficient and controlled lower/upper limits. Singular bijections realize every leading coefficient and intermediate rates. Maga v1 genericity Thm1.4 credit corrected. No full finite catropy claim. No external review or definitive priority claim.
+
+## [Cycle graph Lie algebra granularity: exact weight-fiber homology](Algebra/Hanlon-Moon-Park-Cycle-Lie-Algebra-Granularity-20261224/README.md)
+
+**Internally audited:** Hanlon–Moon–Park Conj6.3 complex scope answered: two-vertex cancellation, exact basic weight rank/degree, nonbasic via source path theorem, independently checked signs F3/F5 and prior Kozlov credited. No external review or definitive priority claim.
+
+## [Affine quermassintegral first-variation measure: range and uniqueness](Geometry/Cai-Leng-Wu-Xi-Affine-Quermassintegral-Measure-20261224/README.md)
+
+**Internally audited:** Spherical measure representation, non-atomicity/null-set limitation, uniqueness for j≥2, exact j=1 range. Prior scalar variation and Zhao 2023 Grassmannian measures distinguished. No unrestricted intermediate range existence. No external review or definitive priority claim.
+
+## [Five-dimensional hypergraph crossings: credited rank-four result and exact deficit identity](Geometry/Anshu-Gangopadhyay-Dimension5-Maximum-Crossings-Prior-Corrected-20261224/README.md)
+
+**Internally audited:** Full arbitrary general-position d5 max 45 binom(n,10) is direct application of Streltsova Dec15 thesis Theorems 6.2/6.4, not novel g positivity; distinct exact diagonal deficit identity and elementary convex proof, conditional higher dimension. Original §6 Conj1 convex scope; no priority claim. No external review or definitive priority claim.
+
+## [Catropy of countably monotone measure-preserving maps](Probability/Maga-Countably-Monotone-Permuton-Catropy-20261224/README.md)
+
+**Internally audited:** Finite branch-label entropy gives exact catropy H(B|Y)=∫log|f′| without smoothness, universal lower and infinite integral divergence. Related FSS24 inaccessible thesis and full-height curtains prior explicitly disclosed; not full Maga Q1.8 or BFW general problem. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.
