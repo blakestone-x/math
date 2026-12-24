@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\setlength{\emergencystretch}{4em}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Infinite multiset metric dimension in the diameter-three random graph regime}
+\author{Blake Stone}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Eide and Pra{\l}at's paper on the multiset metric dimension of binomial random graphs asks whether it is finite with high probability for average degree $d=n^x$ with $1/8<x\le1/2$. We prove that it is instead infinite with high probability throughout $1/3<x<1/2$, and more generally when $d=o(\sqrt n)$ and $d^3/n-2\log n\to+\infty$. The proof introduces a uniform cut concentration estimate for distance-ball matrices. For every possible landmark set, most vertices have their first and second distance-ball counts in windows of widths $O(\sqrt d)$ and $O(d^{3/2})$ around common centers. In diameter three these counts, together with landmark membership, determine the entire multiset signature; there are insufficient distinct signatures. The rest of the finiteness question, including the exponent-$1/2$ boundary, remains open.
+\end{abstract}
+\section{Statement and context}
+For a simple graph on $[n]$ and landmark set $R$, the multiset signature of $v$ records the number of landmarks at each graph distance from $v$. The multiset metric dimension is infinite when no $R\subseteq[n]$ distinguishes every pair of distinct vertices. This is the definition used by Eide--Pra{\l}at \cite{EP}. Their Theorem 1.4 proves finiteness with high probability for $d=\Theta(n^x)$, $0<x\le1/8$, and impossibility for $x>1/2$; Section 5 asks what happens between these values. We answer a substantial subinterval of their finiteness question in the negative.
+\begin{theorem}
+Let $G\sim G(n,p)$, $d=(n-1)p$, and suppose
+\[
+d=o(\sqrt n), \qquad d^3/n-2\log n\longrightarrow+\infty.
+\]
+Then with high probability no landmark set is multiset resolving. In particular this holds whenever $d=\Theta(n^x)$ for fixed $1/3<x<1/2$.
+\end{theorem}
+\section{A uniform distance-ball cut bound}
+Let $N_i(v)$ denote the vertices at distance at most $i$ from $v$, including $v$. For $U,R\subseteq[n]$ set
+\[
+f_i(G;U,R)=\sum_{v\in U}|N_i(v)\cap R|.
+\]
+For $i\ge1$ write $a_i=\Pr_{G(n,p)}(d_G(1,2)\le i)$ where disconnected vertices have infinite distance. Exchangeability gives
+\[
+\mathbb E f_i(G;U,R)=|U||R|a_i+(1-a_i)|U\cap R|.
+\]
+\begin{lemma}
+Fix a positive integer $k$, and suppose $d=\omega(\log n)$ and $d=o(n)$. With high probability, simultaneously for all $1\le i\le k$ and $U,R\subseteq[n]$,
+\[
+|f_i(G;U,R)-\mathbb E f_i(G;U,R)|
+\le C_k n d^{i-1/2},
+\]
+where the expectation is for fixed sets under the binomial model and $C_k$ does not depend on $n,U,R$.
+\end{lemma}
+\begin{proof}
+Set $D=\lceil 2d\rceil$. Let $\mathcal G_D$ be the graphs of maximum degree at most $D$. Chernoff and union bounds give $\Pr(G\notin\mathcal G_D)\le n e^{-d/3}$, since all vertex degrees are binomial with mean $d$ (equality at the boundary can only improve the bound).
+
+On $\mathcal G_D$, $f_i$ is Lipschitz with respect to edge-Hamming distance, with constant $L_i=2i^2D^{i-1}$. Indeed suppose two good graphs differ by adding one edge $xy$; any ordered pair whose distance-at-most-$i$ indicator changes admits in the larger graph a simple path of length $\ell\le i$ using the added edge, because a path avoiding it would exist in the smaller graph. For each $\ell$, orientation of the edge (two choices) and position $1,\ldots,\ell$, there are at most $D^{\ell-1}$ ordered paths (choose remaining steps successively out from the two ends). The number of changed ordered pairs is at most $\sum_{\ell=1}^i2\ell D^{\ell-1}\le 2i^2D^{i-1}$. This bounds the change of $f_i$ as well, irrespective of $U,R$. For arbitrary two good graphs remove their differing edges from the first until their intersection is reached, then add the missing edges of the second. Every intermediate graph is a subgraph of the first or second and hence good. Telescoping proves the Lipschitz assertion.
+
+Extend $f_i$ to all graphs with the same Lipschitz constant: the function $\min_{H\in\mathcal G_D}(f_i(H;U,R)+L_i\,d_{\rm Ham}(G,H))$ is such an extension by the triangle inequality and agrees on good graphs. Clip its values to $[0,n^2]$ (the range of the original function), preserving the Lipschitz bound; call the result $\widetilde f_i$. Since the functions agree on good graphs,
+\[
+|\mathbb E\widetilde f_i-\mathbb Ef_i|\le n^3e^{-d/3}=o(1).
+\]
+
+We recall the relevant bounded-increment martingale estimate: if the differences of a martingale are bounded in absolute value by $L$ and the sum of their conditional variances is at most $V$, then
+\[
+\Pr(|M_{\rm final}-M_0|>t)\le
+2\exp\{-t^2/[2(V+Lt/3)]\}.
+\]
+This is the standard martingale Bernstein/Freedman bound. It follows by applying
+$e^y\le1+y+y^2/[2(1-|y|/3)]$ for $|y|<3$ to a centered conditional increment, multiplying the resulting conditional mgf bounds, and choosing $\lambda=t/(V+Lt/3)$ (or its limiting value if $V=0$); the negative tail follows by sign reversal. The elementary inequality follows termwise from $1/j!\le[2\cdot3^{j-2}]^{-1}$ for $j\ge2$.
+
+Apply the estimate to the Doob martingale exposing the $\binom n2$ independent Bernoulli-$p$ edges of $G$ for $\widetilde f_i$. With previous edges fixed, the two conditional expectations for the next edge differ by at most $L_i$, by coupling all future edges identically and the global Lipschitz bound. Its centered increment is $(B-p)$ times this difference, $B$ the next Bernoulli variable. Thus the absolute increment is at most $L_i$ and its conditional variance at most $pL_i^2$. In total $V\le (nd/2)L_i^2$. Taking $t=4nL_i\sqrt d$, the exponent is at least
+\[
+\frac{16n^2L_i^2d}{ndL_i^2+(8/3)nL_i^2\sqrt d}
+=\frac{16n}{1+8/(3\sqrt d)}\ge 8n
+\]
+for sufficiently large $n$. This probability is at most $2e^{-8n}$ for each fixed $i,U,R$. Union over at most $k4^n$ triples gives probability $o(1)$ of any failed extension bound. Also $G$ is good with probability $1-o(1)$, on which original and extension agree for every triple. The expectation discrepancy is $o(1)$ and $L_i\sqrt d=O_k(d^{i-1/2})$. Combining proves the lemma.
+\end{proof}
+\section{Counting signatures}
+Under the theorem hypotheses $d=\omega(\log n)$ and $d=o(n)$. The standard diameter result \cite[Corollary 10.12]{bollobas}, also Eide--Pra{\l}at Lemma 4.1, asserts diameter exactly $i$ with high probability if $d=\omega(\log n)$ and $d^{i-1}/n-2\log n\to-\infty$ while $d^i/n-2\log n\to+\infty$. Taking $i=3$ meets these hypotheses. Work on the event that the graph has diameter three and both distance cut estimates hold for $i=1,2$.
+
+Fix any $R$. For each vertex set $\mu_i(v)=|R|a_i+(1-a_i)\mathbf1_{\{v\in R\}}$. The cut estimate gives
+\[
+\left|\sum_{v\in U}(|N_i(v)\cap R|-\mu_i(v))\right|
+\le C_2 nd^{i-1/2}
+\]
+for every $U$. It follows that fewer than $n/8$ vertices have the centered count above $9C_2 d^{i-1/2}$, since otherwise choosing $U$ as precisely these vertices gives a contradiction. The same applies below its negative. Thus at least $n/2$ vertices simultaneously have centered deviations of absolute size at most $9C_2d^{i-1/2}$ for $i=1,2$.
+
+The center $\mu_i(v)$ differs from $|R|a_i$ by at most one. Hence for these typical vertices the integer $|N_1(v)\cap R|$ has $O(\sqrt d)$ possible values and $|N_2(v)\cap R|$ has $O(d^{3/2})$ possible values, for constants independent of $R$. In a diameter-three graph, multiset signature is completely determined by the three integers
+\[
+\mathbf1_{\{v\in R\}},\qquad |N_1(v)\cap R|,\qquad |N_2(v)\cap R|,
+\]
+since the total landmark count is fixed. The number of signatures among typical vertices is therefore $O(d^2)=o(n)$, less than $n/2$ for sufficiently large $n$. Two typical vertices must share a signature. Because our event is simultaneous over all $R$, no choice of landmark set avoids this conclusion.
+\section{Prior-work boundary}
+Eide--Pra{\l}at \cite{EP}, arXiv:2507.11686v2, Section 5 expressly asks finiteness for degree exponent $1/8<x\le1/2$; their published citation is \emph{Discrete Applied Mathematics} 397 (2027), 6--15. They use typical distance ball sizes and Markov counting to give a lower bound on finite multiset metric dimension. Our cut concentration bound is stronger in that it centers landmark counts simultaneously for every possible choice of landmarks. Standard McShane extension, bounded-increment martingale concentration, and diameter results are used as tools, not claimed new. The complementary interval $1/8<x\le1/3$ and the case $x=1/2$ with $d=\Theta(\sqrt n)$ are not settled by this proof. No exact subsequent result was located in targeted title/author, random graph multiset metric dimension and World Research State searches on December 24, 2026; priority remains provisional.
+\begin{thebibliography}{9}
+\bibitem{EP} A. Eide and P. Pra{\l}at, Multiset Metric Dimension of Binomial Random Graphs, arXiv:2507.11686v2 (September 2026); \emph{Discrete Applied Mathematics} \textbf{397} (2027), 6--15. \url{https://arxiv.org/abs/2507.11686}.
+\bibitem{bollobas} B. Bollob\'as, \emph{Random Graphs}, 2nd ed., Cambridge University Press (2001), Corollary 10.12.
+\end{thebibliography}
+\paragraph{Source clarification.} Eide--Prałat Lemma 4.1 also assumes $\log n/i-3\log\log n\to\infty$, automatic for the fixed $i=3$ used here. Farhan et al., arXiv:2607.10311v1, Section 7.1 Problem 4 lists the same unresolved range. The proof answers only the stated subinterval.
+\end{document}

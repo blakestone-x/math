@@ -190,6 +190,22 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** For every fixed finite connected nontrivial base graph F, all three random global resolving times are asymptotic to (2 ln M)d/ln d in probability and L1, where M is the number of distinct vertex distance-difference patterns including zero. General balanced lattice, joint local CLT/second-moment method. Subsumes Hamming and hypercube family; Erdős–Rényi 1963 binary upper and Jiang–Polyanskii deterministic Cartesian theory credited. No deterministic optimal metric dimension claim. No external review or definitive priority claim.
 
+## [Absolute trace identities and Gorenstein smoothability: radical threshold](Algebra/Berele-Catoiu-Absolute-Trace-Smoothability-Radical-Threshold-20261224/README.md)
+
+**Internally audited:** Negative answers to Berele–Catoiu 2024 Question5 / AIMP Questions11–12 for every k≥14; exact radical equality iff k≤13 in characteristic zero. Actual ideal-generation questions k3–13 remain open. Hankel Frobenius quotient, nonsmoothable length14 algebra, explicit polynomial separator via multiplication reconstruction/Jacobian. Classical CJN/BJ/Jelisiejew and related Veronese prior credited. No external review or definitive priority claim.
+
+## [Fitness landscapes: corner-cut Haldane compatibility and staircase peak families](Geometry/Crona-Krug-Srivastava-Corner-Cut-Staircase-Peak-Families-20261224/README.md)
+
+**Internally audited:** Answers CKS two questions: all corner-cut triangulations compatible with Haldane peak graphs; staircase maximum equals forbidden one-sided-difference family extremal number, hence Θ(2^n/n^{3/2}). Oros 2022 necessity prior and Leader–Long 2014 extremal bound credited; no exact asymptotic factor or numerical n claim. No external review or definitive priority claim.
+
+## [Perfectly prescribed joint density laws with convolution mixing](Probability/Shiu-Ling-Prescribed-Joint-Density-Law-Convolution-Mixing-20261224/README.md)
+
+**Internally audited:** On every infinite compact Hausdorff group, exact arbitrary countable joint law of symmetric measurable densities with nonnegative mean-one marginals preserved while pairwise convolutions tend to Haar in L1 and KL when finite entropy. Uniform finite-alphabet arbitrary words length≥2. Source prior δ<log2 continuous credited; no arbitrary unbounded continuous law claim. No external review or definitive priority claim.
+
+## [Diameter-three random graphs have infinite multiset metric dimension in a new range](Graph-Theory/Eide-Pralat-Multiset-Metric-Infinite-Diameter3-20261224/README.md)
+
+**Internally audited:** Partial answer to Eide–Prałat §5 / Farhan survey Problem4: infinite w.h.p. for 1/3<x<1/2 and stated d conditions. Uniform cut concentration and adaptive resolving-set pigeonhole; not x=1/2 or full 1/8<x≤1/2. Source prior Lemma4.1 fixed i3 additional log n/i−3loglog n→∞ automatic. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.
