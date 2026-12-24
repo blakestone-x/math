@@ -390,6 +390,38 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Tóth's Steiner integer-lattice spanner question in all dimensions](Geometry/Toth-Steiner-Integer-Lattice-All-Dimensions-Optimal-Weight-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Candidate complete answer to Tóth 2024 §7 lattice Steiner problem: Θ_d(n^d min(n^{d+1}, ε^{-(d²−1)/(2d)})) for n per side, fixed d≥2. Lower via many primitive directions with transverse separation and disjoint angular corridor charges; upper from the geometric grid construction. Ordinary graph higher dimensions remain open.
+
+[Manuscript PDF](Geometry/Toth-Steiner-Integer-Lattice-All-Dimensions-Optimal-Weight-20261224/paper.pdf) · [Audit 1](Geometry/Toth-Steiner-Integer-Lattice-All-Dimensions-Optimal-Weight-20261224/AUDIT-1.md) · [Audit 2](Geometry/Toth-Steiner-Integer-Lattice-All-Dimensions-Optimal-Weight-20261224/AUDIT-2.md)
+
+## [All-dimensional partial planted matching: posterior locality and empirical limits](Probability/Fan-Wee-Yang-All-Dimensional-Partial-Planted-Matching-Locality-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Answers both source higher-dimensional partial matching locality and empirical limit questions, using weighted deletion recursion, long-range truncation, Poisson Palm coupling and summable concentration. No claim for perfect matching or arbitrary DLR uniqueness.
+
+[Manuscript PDF](Probability/Fan-Wee-Yang-All-Dimensional-Partial-Planted-Matching-Locality-20261224/paper.pdf) · [Audit 1](Probability/Fan-Wee-Yang-All-Dimensional-Partial-Planted-Matching-Locality-20261224/AUDIT-1.md) · [Audit 2](Probability/Fan-Wee-Yang-All-Dimensional-Partial-Planted-Matching-Locality-20261224/AUDIT-2.md)
+
+## [Exact ultrametric realization of two-point distance laws](Probability/Gross-Exact-Ultrametric-Distance-Law-Classification-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Companion to full arbitrary metric classification; countable atom-indexed product realization, including accumulating positive atoms, exact zero mass and compactness conditions. Gross prior ordinary discrete theorem and Thäle–Tuchel countability credited.
+
+[Manuscript PDF](Probability/Gross-Exact-Ultrametric-Distance-Law-Classification-20261224/paper.pdf) · [Audit 1](Probability/Gross-Exact-Ultrametric-Distance-Law-Classification-20261224/AUDIT-1.md) · [Audit 2](Probability/Gross-Exact-Ultrametric-Distance-Law-Classification-20261224/AUDIT-2.md)
+
+## [Exact critical window for the bias-corrected Bayesian star Laplacian](Probability/Aldous-Bayesian-Laplacian-Corrected-Star-Critical-Window-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Sharp corrected star threshold t/√(n log n)→∞, explicit critical profile 1−√(2α)/c at t∼c√(n log n). Ding–Jiang random-Laplacian extreme theorem prior, not arbitrary estimator optimality.
+
+[Manuscript PDF](Probability/Aldous-Bayesian-Laplacian-Corrected-Star-Critical-Window-20261224/paper.pdf) · [Audit 1](Probability/Aldous-Bayesian-Laplacian-Corrected-Star-Critical-Window-20261224/AUDIT-1.md) · [Audit 2](Probability/Aldous-Bayesian-Laplacian-Corrected-Star-Critical-Window-20261224/AUDIT-2.md)
+
 ## [Tóth's integer lattice spanner weight gap: sharp finite-size order](Geometry/Toth-Integer-Lattice-Optimal-Weight-Sparse-Farey-Spanners-20261224/README.md)
 
 **Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.

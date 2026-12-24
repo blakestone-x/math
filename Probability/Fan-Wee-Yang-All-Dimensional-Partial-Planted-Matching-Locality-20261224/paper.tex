@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Spatial decay of partial planted-matching posteriors and their empirical marginal limit in every dimension}
+\author{Blake Stone (AI-assisted research; candidate for independent checking)}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We extend the partial-matching results of Fan--Wee--Yang (2026) from dimension one to every fixed Euclidean dimension in their critical geometric-noise model. The posterior marginals are approximable in averaged total variation by a fixed-radius rescaled neighborhood, almost surely in the iterated limit of sample size and radius. The limiting marginal exists almost surely in total variation on the Palm coupled Poisson process, and the empirical average of every bounded permutation-invariant uniformly TV-continuous matching cost converges almost surely to its limiting expectation. The method uses weighted monomer--dimer deletion recursion, spatial cutoffs, and local Poisson occupancy estimates rather than one-dimensional interface chains. We do not address the exact-matching model or claim uniqueness among arbitrary infinite-volume Gibbs boundary conditions.
+\end{abstract}
+\section{Source model and assertions}
+Fix a dimension $d\ge1$, observation probability $p\in(0,1)$, and continuous probability density $\Lambda$ on $Q=[0,1]^d$ satisfying $0<\Lambda_{\min}\le\Lambda\le\Lambda_{\max}<\infty$. Let $V$ be an even measurable finite potential on $\mathbb R^d$ with $q(z)=e^{-V(z)}$ normalized to a probability density. Assume the dimension-$d$ analogue of the source Assumption 2.3: for $V_{\min}\in\mathbb R$ and constants $c,C,\gamma>0$,
+\[
+ c|z|^{1+\gamma}\le V(z)-V_{\min}\le C(1+|z|^C).
+ \tag{1}
+\]
+We only require the displayed bounds, not regularity of $V$ in addition to measurability.
+
+Use exactly the Poissonized partial model of \cite[(2),(7),(8)]{FWY}. The latent pair count has Poisson mean $((1-p)^2\mathcal Z_n)^{-1}$ and independent pairs have density
+\[
+ p_n(x,y)=\mathcal Z_n^{-1}\sqrt{\Lambda(x)\Lambda(y)}
+ q(n^{1/d}(y-x)),\quad x,y\in Q.
+\]
+Each endpoint is independently observed with probability $p$, and observed point sets are unordered; the true partial matching $\pi^*$ matches the two observed endpoints of each underlying pair. Write $N_X,N_Y$ for the observed counts, $p_n(x)$ for the marginal density, and $U_n(x)=\log(p_n(x)/\sqrt{\Lambda(x)})$. By their Proposition 2.2 the posterior is proportional to
+\[
+ \prod_{(x,y)\in\pi}q(n^{1/d}(y-x))
+ \prod_{\text{unmatched observed }z}e^{U_n(z)} .
+\]
+Dividing by the product of all monomer weights gives a weighted matching law with activity
+\[
+ \lambda_{xy}=q(n^{1/d}(y-x))e^{-U_n(x)-U_n(y)}.
+ \tag{2}
+\]
+Let $P_i$ be the marginal probability vector of the match of $X_i$, including the unmatched symbol $\varnothing$. For integer $R>0$, let $\widehat P_i^R$ be the same marginal computed in the induced subgraph of observed vertices within Euclidean distance $R n^{-1/d}$ of $X_i$, extended by zero for omitted target vertices. This is the ball-window version of source Algorithm 1.
+
+The limit rooted process is the following dimension-$d$ version of their Definition 2.5: choose $x\sim\Lambda$, take a Palm observed $X$ process $\{0\}$ plus PPP of intensity $\Lambda(x)p/(1-p)^2$ on $\mathbb R^d$. Independently for each $X$ point including $0$, with probability $p$ attach a true observed $Y=X+\varepsilon$, $\varepsilon$ independent with density $q$. Add independent unmatched $Y$ PPP of intensity $\Lambda(x)p/(1-p)$. Denote the true root partner by $J^*$, possibly $\varnothing$. On this observed point environment, put limiting matching weights $\lambda_{uv}=q(v-u)/\Lambda(x)$; let $Q_R$ be the root marginal from finite ball free-window matching, padded by zeros elsewhere.
+
+The limiting activity just specified is forced by the finite Hamiltonian: $U_n(x)\to\log\sqrt{\Lambda(x)}$ and the monomer weight tends to $\sqrt{\Lambda(x)}$. In the prose preceding source Proposition 2.8 the preprint prints $U(x)=\sqrt{\Lambda(x)}$ inside an exponential monomer expression. We use the limit dictated by its finite formula (8), equivalently the positive monomer \emph{weight} $\sqrt{\Lambda(x)}$; this is a notational correction of that printed logarithm, not a change of the finite model.
+
+\begin{theorem}\label{main}
+For every $d$ and model above, almost surely,
+\[
+ \lim_{R\to\infty}\limsup_{n\to\infty}
+ \frac1{N_X}\sum_{i=1}^{N_X}
+ \operatorname{TV}(P_i,\widehat P_i^R)=0.
+ \tag{3}
+\]
+In the Palm limiting environment $Q_R$ converges almost surely in TV to a probability vector $Q_\infty$, independent of the finite-window exhaustion containing growing balls. For every bounded permutation-invariant matching cost $f$ with a uniform modulus of TV-continuity in its probability-vector argument (as in source Definition 2.6), almost surely
+\[
+ \lim_{n\to\infty}\frac1{N_X}\sum_{i=1}^{N_X}
+      f(P_i,\pi^*(i))
+   =E f(Q_\infty,J^*).
+ \tag{4}
+\]
+The almost sure assertions hold for any coupling of the model across $n$, for each fixed $f$ in (4).
+\end{theorem}
+The source \cite[Section 1.1, Theorem 2.4, Proposition 2.8, Theorem 2.7]{FWY} establishes corresponding assertions in dimension $d=1$ and expressly leaves their higher-dimensional extension open. We prove the partial model statements in every dimension; exact matching remains outside scope. The statement (3) is an iterated-limit a.s. local-average guarantee, not a worst-root guarantee or a prescribed failure exponent.
+
+\section{Weighted matching deletion recursion}
+In any finite weighted graph $G$, let $Z(G)=\sum_M\prod_{e\in M}\lambda_e$ over all matchings (empty matching included), with nonnegative finite edge weights. Let
+$m_v(G)=Z(G-v)/Z(G)$ be the probability vertex $v$ is unmatched. Separating matchings by the edge at $v$ gives
+\[
+ m_v(G)=\frac1{1+\sum_{u\sim v}\lambda_{vu}m_u(G-v)},\qquad
+ P_v(vu)=\lambda_{vu}m_v(G)m_u(G-v).
+ \tag{5}
+\]
+These are classical monomer--dimer relations; see e.g.\ \cite{MD}. In particular $0<m_v\le1$, $m_v\ge(1+D_v)^{-1}$ and $P_v(vu)\le\lambda_{vu}$, where $D_v=\sum_u\lambda_{vu}$.
+
+Consider two finite induced subgraphs of a common weighted spatial graph, both containing every vertex in a ball of radius $R$ about a root. Suppose the activity sum incident to each vertex of this ball is at most $D$, and at most $b$ comes from edges of Euclidean length exceeding $\ell$. These bounds may be taken in the common ambient graph. Compare $\log m_v$ messages using (5), restricting the list of neighbors to those at distance at most $\ell$. Dropping the longer terms changes the logarithm of the denominator by at most $b$, because the denominator has constant term one. For common shorter neighbors, their log messages are in $[-\log(1+D),0]$ whenever the neighbor is in the ball. The map
+\[
+ (z_u)_u\longmapsto -\log(1+\sum_u\lambda_{vu}e^{z_u})
+\]
+on this nonpositive orthant has sum of absolute partial derivatives at most $\vartheta=D/(1+D)<1$; the mean value bound in sup norm therefore contracts by $\vartheta$.
+
+Unroll the recursion along common self-avoiding paths of short edges, removing the vertices already visited in each child graph as in (5). All sibling comparisons involve exactly the same removal set and same short neighbors as long as the full $\ell$-neighborhood is inside the radius-$R$ ball. Deletion can only decrease degree and tail weights, so the same $D,b$ bounds apply at every such node. For a start at the root or a vertex within $\ell$ of it (also after deletion of the root if needed), take $k=\lfloor R/(2\ell)\rfloor-1$ steps, which for large $R/\ell$ keeps all tested short neighbors inside the ball. At the terminal depth the log-discrepancy is at most $\log(1+D)$, even if the graphs outside the ball are entirely different. Backwards induction yields the common bound
+\[
+ E(D,b,k)=\vartheta^k\log(1+D)+2b/(1-\vartheta)
+ \tag{6}
+\]
+for the root log message and for each short neighbor's log message in the root-deleted graph. This proof does not require bounded unweighted degree of the ambient graph and does not treat the recursively visited vertices as independent.
+
+The unmatched probabilities in the two graphs consequently differ multiplicatively by factors bounded by $e^{E(D,b,k)}$, and the short-edge match probabilities by factors $e^{2E(D,b,k)}$, using (5). Zero activities have identical zero probabilities. The sums of long-edge probabilities of each graph are at most $b$, including matches present only in the larger graph. Padding missing target coordinates with zero therefore gives the bound
+\[
+ \operatorname{TV}(P^{(1)}_v,P^{(2)}_v)
+ \le \min\{1,e^{2E(D,b,k)}-1+2b\}.
+ \tag{7}
+\]
+For example the absolute total short-probability discrepancy is at most $(e^{2E}-1)$ times the probability mass of the second law on these coordinates, at most one. Including the unmatched symbol in this same bound is valid, and the tail total discrepancy adds at most $2b$. This establishes (7), with a harmless overestimate of the factor $1/2$ in TV.
+
+\section{Poisson regularity and the deterministic degree envelope}
+All spatial coordinates in the next estimates are rescaled by $n^{1/d}$, so the observation cube has volume $n$. First, $n\mathcal Z_n\to1$ by the substitution $y=x+n^{-1/d}z$ and dominated convergence using $\Lambda$ bounds and $\int q=1$. For interior $x$, uniformly on bounded offsets $w$,
+\[
+ p_n(x+n^{-1/d}w)\to\Lambda(x),\qquad
+ U_n(x+n^{-1/d}w)\to\tfrac12\log\Lambda(x).
+ \tag{8}
+\]
+Indeed write
+\[
+ p_n(t)=\frac{\sqrt{\Lambda(t)}}{n\mathcal Z_n}
+  \int_{\{z:t+n^{-1/d}z\in Q\}}\sqrt{\Lambda(t+n^{-1/d}z)}q(z)\,dz.
+\]
+Uniform continuity of $\Lambda$ on $Q$, full inclusion of bounded offset sets for $t$ near the fixed interior $x$, and uniformly small $q$-tails prove (8). Also $p_n(t)$ is uniformly bounded above and below by positive constants for all $t\in Q$ and large $n$: the upper bound follows directly; for the lower bound the integration domain contains a fixed orthant cube of side $1/2$ directed from $t$ into the rescaled observation cube. In each coordinate there is such a half-unit interval for $n\ge1$. The minimum of $q$ on the fixed surrounding cube is bounded below by (1). Thus $U_n$ is uniformly bounded. In scaled coordinates (2) gives
+\[
+ 0\le\lambda_{uv}\le C e^{-c|u-v|}.
+ \tag{9}
+\]
+A stronger superexponential bound follows from (1), but this is sufficient.
+
+The underlying marked latent-pair process in scaled coordinates is a PPP on the product of scaled cubes, with unmarked intensity density
+\[
+ \frac{\sqrt{\Lambda(a/n^{1/d})\Lambda(b/n^{1/d})}}
+ {(1-p)^2(n\mathcal Z_n)^2}\,q(b-a).
+ \tag{10}
+\]
+Independent Bernoulli observation marks are attached. In particular each of the two observed coordinate projections separately is a PPP of intensity at most $C$ per unit volume, by integrating $q$. Their union need not be Poisson or independent. The analogous intensity statement holds in the limiting homogeneous Palm environment after ignoring the at most two additional endpoints of the root pair.
+
+Let $\mathcal C_j=j+[0,1)^d$ for $j\in\mathbb Z^d$, and $N_j$ be their combined observed $X,Y$ counts (points of different colors count separately). Fix large integer $R$, and write $j(v)$ for the cell containing $v$. Set $L_n=\lceil(\log(n+2))^2\rceil$. Say an observed root $v$ is $R$-good in the finite environment if
+\[
+ N_j\le K\log(2+R+|j-j(v)|_\infty)
+ \quad\text{for all } |j-j(v)|_\infty\le L_n.
+ \tag{11}
+\]
+The constant $K$ can be chosen independently of $R,n$. Also impose the global event $G_n$ that every occupied cell has $N_j\le K_0\log(n+2)$. There are $O_d(n)$ cells intersecting the observation cube, so uniform Poisson tails and a union bound imply $\Pr(G_n^c)$ is summable in $n$ by choosing $K_0$ large. This also holds for a truncation of the latent process.
+
+Under the Palm law at any observed $X$ root position, the remaining pair process retains intensity (10) and at most two observed points are added from the root pair. For a combined cell count, a union bound over its two Poisson counts, plus those two added points, gives
+\[
+ \Pr(N_j>K\log u)\le C_M u^{-(M+d+2)} \qquad (u\ge2)
+ \tag{12}
+\]
+uniformly under that Palm law, for any fixed $M>0$ by increasing $K$. This is a direct Chernoff bound for a Poisson with uniformly bounded mean (the two counts need not be independent). Summing (12) over all lattice displacements gives a Palm probability of failure of (11) at most $C_M R^{-M}$, uniformly in the root position and $n$.
+
+On (11) and $G_n$, uniformly for all vertices $u$ within distance $R$ of this root, the full weighted degree and long-edge weight satisfy, for $\ell=\sqrt R$ and $n$ sufficiently large for fixed $R$,
+\[
+ D_u\le C\log(2+R)+o_n(1),\qquad
+ \sum_{v:|u-v|>\ell}\lambda_{uv}
+ \le C\log(2+R)e^{-c'\sqrt R}+o_n(1).
+ \tag{13}
+\]
+To see this, for cells in (11) use
+$\log(2+R+|j-j(v_{\rm root})|_\infty)
+ \le C\log(2+R)+\log(2+|j-j(u)|_\infty)$
+and the exponential edge bound (9), with distance from $u$ to a cell at least $(|j-j(u)|_\infty-1)_+$. For the long-edge sum, any such cell contributing an endpoint at distance $>\ell$ must have $|j-j(u)|_\infty\ge\ell/\sqrt d-1$; the polynomial multiplicity of lattice shells and logarithmic factors can be absorbed into a smaller exponential constant. Cells not covered by (11) lie at scaled distance at least $L_n-R-O_d(1)$ from $u$, and their counts are at most $K_0\log(n+2)$ on $G_n$; summing their exponential tails gives an $o_n(1)$ uniform over roots for fixed $R$. These estimates are valid for all subgraphs obtained by deletions.
+
+In the infinite Palm environment use the same condition (11) with all lattice cells, no cutoff. Its failure probability is at most $C_M R^{-M}$ by the same summation. Almost surely it holds for every sufficiently large integer $R$ by Borel--Cantelli with $M>2$, and (13) then holds with no $o_n(1)$ term. All degree sums are finite there. With $\ell=\sqrt R$, $k\asymp\sqrt R$ in (6), and $D=O(\log R)$, the right side of (7) tends to zero as $R\to\infty$, since
+$\vartheta^k\le\exp(-k/(1+D))$ and $1/(1-\vartheta)=1+D$. Thus on a good finite root the TV discrepancy between full and local law is at most $e_R+o_n(1)$ for a deterministic $e_R\to0$ (for each fixed $R$ the expression is continuous in the positive degree and tail bounds). On the infinite almost sure good event, the same bound compares root marginals in any two finite induced subgraphs containing the radius-$R$ ball. These marginals as zero-padded probability vectors are consequently Cauchy in $\ell^1$, a complete space, with nonnegative limit of sum one. This proves the assertion about $Q_\infty$ and exhaustion independence; it does not make an unrestricted DLR uniqueness assertion.
+
+\section{Almost sure empirical concentration of local scores}
+We supply the finite-to-infinite empirical argument rather than assuming independence of different rooted configurations. The following concentration device applies both to the good-root failure indicator from (11) and to any bounded score of the radius-$R$ local observed configuration, with root true-partner information if needed.
+
+Truncate the latent marked PPP (10) by deleting every entire pair with scaled displacement exceeding $L_n$. The probability that any pair is removed is at most
+$Cn\int_{|z|>L_n}q(z)dz$, summable in $n$ by (1). Thus almost surely the original and truncated samples coincide for all large $n$. The global count bound $G_n$ holds eventually almost surely by the same argument. For a sum of bounded scores over $X$ roots in each unit cell, cap that cell contribution by using only the first $\lceil K_0\log(n+2)\rceil$ roots in lexicographic coordinate order in the truncated process. Each capped cell contribution has absolute value at most $C_f\log(n+2)$. The cap changes no value on $G_n$. The expectation discrepancy of each entire sum divided by $n$ between original and capped-truncated versions tends to zero: both are bounded in absolute value by a constant times the original $N_X$, whose second moment is $O(n^2)$, and modifications occur on the union of the above events of probability tending to zero. Cauchy--Schwarz gives the claim. The expectation statement is unchanged if scores are signed.
+
+For fixed $R$, a local score of a root in cell $j$ uses observations in a neighborhood of radius at most $R+O_d(1)$ about that cell, and the failure indicator in (11) uses radius at most $L_n+O_d(1)$ in sup norm. After truncating latent pair displacements at $L_n$, all these observations are determined by the independent marked PPP restricted to pairs whose first endpoint lies within sup-norm distance $2L_n+R+O_d(1)$ from the root cell. True partner information of a root is a mark of a latent pair with first endpoint in the cell; in the truncated process its displacement is at most $L_n$. Specifically for computing a local cost $f$ one need only know the true partner label if inside the window, and if outside, use any distinct zero-probability dummy label; permutation invariance makes this exactly the cost for the zero-padded local probability vector at the actual true label. The unmatched symbol is included separately.
+
+Color the lattice cells by their integer coordinates modulo an integer $m_n$ larger than $4L_n+2R+O_d(1)$, so that first-endpoint regions for distinct same-color cells are disjoint. There are $H_n=m_n^d=O_R((\log(n+2))^{2d})$ colors, and at most $C_dn$ cells in total for $n$ large. Within a color the capped scores are independent, as the marked PPP on disjoint first-endpoint regions is independent even when arbitrary second endpoints are retained. Hoeffding's inequality for each color, followed by a union bound at deviation threshold $\varepsilon n/H_n$, bounds the probability that the total centered score divided by $n$ deviates by more than fixed $\varepsilon>0$ by
+\[
+ 2H_n\exp\{-c_f\varepsilon^2 n/(H_n^2(\log(n+2))^2)\}.
+\]
+We used the rough upper bound $C_dn$ on the number of terms even within a color. This is summable in $n$, since $H_n$ is polylogarithmic. Borel--Cantelli for rational $\varepsilon>0$, and the original-versus-modified comparison, show that each such normalized empirical score differs from its expectation by $o(1)$ almost surely. The argument requires no independence across $n$.
+
+The observed root count is Poisson with mean $p((1-p)^2\mathcal Z_n)^{-1}$, so Chernoff and $n\mathcal Z_n\to1$ give
+\[
+ N_X/n\to\mu_X=p/(1-p)^2>0\quad\text{almost surely}.
+ \tag{14}
+\]
+This also handles the almost surely finitely many samples with no observed root. By the PPP Campbell--Palm formula, the expected number of $R$-bad observed $X$ roots divided by $E N_X$ is at most $C_M R^{-M}$ using (12); the Palm root distribution is the normalized observed-point intensity and gives an independent background plus its own pair as described above. Combining this expectation with the local score concentration and (14) gives almost surely for each fixed integer $R$,
+\[
+ \limsup_{n\to\infty}\frac{\#\{X_i:\ X_i\text{ is }R\text{-bad}\}}{N_X}
+ \le C_M R^{-M}.
+\]
+Intersect the probability-one events over all integer $R\ge1$. On good roots use (7),(13), on bad roots the TV bound one, and use the eventual global event $G_n$. This proves (3). The same proof for arbitrary radii in the iterated limit works by bounding the comparison to any window containing a ball of integer radius $\lfloor R\rfloor$ with the common induced-subgraph argument; integer radii suffice for the stated algorithm.
+
+\section{Palm marginal law and empirical matching costs}
+For a fixed integer $R$, we now identify the limit of expected radius-$R$ local scores. By the same Campbell--Palm formula, conditional on a root at unscaled position $x$ in the interior of $Q$, the remaining process is an independent PPP with intensity (10) translated in both coordinates by $n^{1/d}x$. The root's true partner is observed with independent probability $p$, and conditional displacement density converges in TV to $q$: from the model,
+\[
+ \frac{n^{-1}p_n(x,x+n^{-1/d}z)}{p_n(x)}
+ \longrightarrow q(z)
+\]
+pointwise on fixed $z$, with the uniform integrable domination $Cq(z)$ proved by the marginal lower bound. The background pair intensity, viewed in relative coordinates $(a,b)$, converges pointwise to $(1-p)^{-2}\Lambda(x)q(b-a)$. On the union region $\{|a|\le R\text{ or }|b|\le R\}$ the intensities are dominated by $Cq(b-a)$ with finite integral; dominated convergence gives convergence in total variation of the finite intensity measures on this region. Independent Bernoulli observation marks preserve this convergence. The corresponding finite Poisson processes can be coupled to be identical with probability tending to one, by splitting into the common intensity minimum and independent excess processes whose total intensities vanish. The same coupling is available for the root partner displacement and marks. Thus the entire finite-window point pattern and true-partner relation, including the distinction of an outside true partner, can be compared in total variation to their Palm limits. The limiting process decomposes into observed $X$ PPP of rate $\Lambda(x)p/(1-p)^2$, each marked as also observing the partner $Y$ with probability $p$ and independent displacement $q$, and independent $Y$-only PPP of rate $\Lambda(x)p/(1-p)$ by Poisson thinning and projection. This is exactly the description preceding the theorem. A root partner outside the window is represented by a zero-padded target coordinate.
+
+On the coupling event of identical relative observed point positions, the finite edge activities converge to $q(b-a)/\Lambda(x)$ by (8), uniformly for the monomer factors across the finite window. No continuity of $V$ is needed, since the relative positions can be identical. For any fixed finite point pattern, its finite matching partition function and all marginal numerators are finite polynomials in the nonnegative edge weights, with partition function at least one. Hence its marginal vector is continuous in activities and converges in TV when the activities converge. More formally the limiting finite pattern has a fixed distribution independent of $n$; on common-pattern couplings the deterministic activity errors from (8) are uniform on bounded offsets, and one may bound the change in matching probability for patterns with bounded vertex count uniformly, then let this count bound grow using the finite Poisson tail. This justifies convergence in probability of local probability-vector difference under the coupling. The bounded uniform TV-continuity of $f$ and permutation invariance now imply convergence of expected local costs conditional on each interior $x$. The Palm root location density equals $p_n(x)$; it converges to $\Lambda(x)$ and is uniformly bounded. Boundary has zero Lebesgue measure, so dominated convergence concludes
+\[
+ \frac1{E N_X}E\sum_i f(\widehat P_i^R,\pi^*(i))
+ \longrightarrow E f(Q_R,J^*).
+ \tag{15}
+\]
+Here $Q_R$ denotes the finite ball law in the limiting Palm process, extended by zero to all its $Y$ points and the unmatched label.
+
+Apply the almost sure local score concentration of the preceding section and (14) to obtain, for each fixed integer $R$, the convergence of the empirical average of the local cost to the expectation in (15). Intersect the resulting events over integer $R$ for the fixed $f$. By the uniform TV modulus, (3) permits replacing the local cost by the full one in the double limit: if $t>0$, the error in an averaged cost is at most $\sup_{u\le t}\iota(u)$ plus $2\|f\|_\infty$ times the fraction of roots whose TV error exceeds $t$, which is at most their average TV error divided by $t$. Send $R\to\infty$ first and $t\downarrow0$ next. Finally $Q_R\to Q_\infty$ almost surely in TV and the cost is bounded and uniformly TV-continuous, so $E f(Q_R,J^*)\to E f(Q_\infty,J^*)$. This proves (4) by a triangle inequality. No global ordering of the points is used and the local algorithm uses a fixed rescaled physical neighborhood for a given accuracy, not a number of neighboring observations growing with $n$ (its point count is tight).
+
+\section{Prior and limitations}
+The one-dimensional partial theorem and finite model formulas of Fan--Wee--Yang \cite{FWY} are explicitly credited. Their Section 1.1 raises both the higher-dimensional local marginal approximation and infinite-volume empirical law questions. We answer both for their partial matching model and dimension-$d$ analogue of Assumption 2.3. Classical monomer--dimer deletion ratios and message contraction under bounded degree are established tools \cite{MD}; the present proof uses weighted-degree envelopes growing logarithmically with spatial radius and uniform long-edge decay to apply these tools to the complete spatial bipartite graph of the planted model, without an upper bound on its combinatorial degree. The almost sure empirical argument is made directly with the actual Poissonized pair model and latent displacement truncation.
+We do not treat the exact-matching model, where the positive monomer term grounding the contraction is absent, or claim uniqueness for arbitrary Gibbs specifications of the infinite complete graph. We establish the unique free-window marginal limit that is the source Proposition 2.8 notion and the two stated partial matching questions. No exact computational runtime bound or every-root concentration is claimed. Targeted searches on December 24, 2026 for the source title, higher-dimensional partial posterior limits, WRS and isitsolved, and monomer--dimer spatial correlation decay found the original source and classical finite/bounded-degree correlation decay, not the stated all-dimensional partial result. Priority is provisional pending broader literature checking and independent mathematical audit.
+
+\begin{thebibliography}{9}
+\bibitem{FWY} Z. Fan, T. L. H. Wee and K. Y. Yang, Bayesian inference of planted matchings: local posterior approximation and infinite-volume limit, arXiv:2603.08542v1, March 2026. \url{https://arxiv.org/html/2603.08542v1}.
+\bibitem{MD} A. Bayati, D. Gamarnik, D. Katz, C. Nair and P. Tetali, Simple deterministic approximation algorithms for counting matchings, STOC 2007, and the subsequent bounded-degree monomer--dimer algorithm literature. The elementary identity (5) is proved in the text.
+\end{thebibliography}
+\end{document}

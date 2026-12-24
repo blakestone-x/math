@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Optimal weight of Steiner spanners on finite integer lattices in every fixed dimension}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\setlength{\emergencystretch}{4em}
+\begin{document}\maketitle
+\begin{abstract}
+We resolve the integer-lattice Steiner-spanner question posed in Section 7 of T\'oth (European Journal of Combinatorics 118 (2024), 103927). For every fixed dimension $d\ge2$, the minimum weight of a Euclidean Steiner $(1+\varepsilon)$-spanner of an $n\times\cdots\times n$ integer grid is
+$\Theta_d(n^d\min\{n^{d+1},\varepsilon^{-(d^2-1)/(2d)}\})$.
+The new lower bound finds a positive proportion of primitive lattice directions whose parallel lattice lines have well-separated orthogonal projections, by an elementary congruence count. A direction-resolved path charging argument then prevents Steiner sharing from reducing the order. The upper bound follows from the companion all-dimensional oblique-grid construction, including finite-size boundary terms.
+\end{abstract}
+\section{Source and statement}
+For $d\ge2$, let $S_{n,d}=\{0,\ldots,n-1\}^d$, $n\ge2$. A Steiner network is a finite union of Euclidean straight segments connecting these terminals, with other junctions (including intersections) permitted. Its weight is the total geometric one-dimensional length, and its stretch is the maximum ratio between shortest network path length and Euclidean distance over distinct terminal pairs. Write $W_S(n,d,\varepsilon)$ for the infimum weight at stretch at most $1+\varepsilon$.
+
+\begin{theorem}
+For each fixed integer $d\ge2$ there are positive constants depending only on $d$ such that for all $n\ge2$ and $0<\varepsilon\le1$,
+\[
+ W_S(n,d,\varepsilon)=
+ \Theta_d\left(n^d\min\{n^{d+1},\varepsilon^{-(d^2-1)/(2d)}\}\right).
+\tag{1}
+\]
+Thus in the large-grid range $n\ge C_d\varepsilon^{-(d-1)/(2d)}$, the normalised weight per lattice point has exact small-stretch exponent $(d^2-1)/(2d)$.
+\end{theorem}
+T\'oth \cite[Section 7]{Toth} explicitly leaves the minimum weight of Euclidean Steiner spanners on an $n\times\cdots\times n$ integer lattice in arbitrary dimension to future work. The previous results in his paper concern graph networks without Steiner points, where an empty ellipse can force a direct terminal edge, but that argument is not a Steiner lower bound because a road may be shared and routed via auxiliary points. We establish a distinct sharing-resistant lower bound. For the two-dimensional graph-only model the companion sparse-Farey construction separately closes T\'oth's Theorem 2 gap. The present result concerns Steiner networks in all fixed dimensions; no new high-dimensional graph-only exponent is claimed.
+
+\section{Many primitive directions with separated lattice projections}
+For an integer vector $v$ with all coordinates positive, call it primitive if its coordinate gcd is one. Let $P_v$ denote orthogonal projection onto $v^\perp$. We first establish the following elementary geometric number theory statement.
+
+\begin{lemma}
+For every positive integer $K$ and fixed $d\ge2$, there are at least $K^d/16$ primitive distinct vectors $v=(q,v_2,\ldots,v_d)\in\{1,\ldots,K\}^d$ with $q\ge K/8$ such that
+\[
+ |P_v w|>c_0 K^{-1/(d-1)}
+ \quad\text{for every }w\in\mathbb Z^d\setminus\mathbb R v,
+\tag{2}
+\]
+where $c_0=1/1000$ suffices for all $d\ge2$.
+\end{lemma}
+\begin{proof}
+By a union bound over all common divisors $j\ge2$, the number of primitive vectors in $\{1,\ldots,K\}^d$ is at least
+\[
+ K^d\left(1-\sum_{j=2}^{\infty}j^{-d}\right)\ge K^d/4,
+\]
+since $\sum_{j\ge2}j^{-2}\le 1/4+\int_2^\infty x^{-2}dx=3/4$. At most $K^d/8$ integer vectors in this box have $q<K/8$, so at least $K^d/8$ primitive ones obey $q\ge K/8$.
+
+Call a vector in this restricted box bad if there exists some $w\in\mathbb Z^d$ not parallel to it with $|P_v w|\le c_0 K^{-1/(d-1)}$. Subtract from $w$ a suitable integer multiple of $v$ so its first coordinate $q'$ satisfies $0\le q'<q$. This does not change its projection or nonparallel status. Write $w=t v+z$, where $z=P_v w$ and $t\in\mathbb R$. For every $i=2,\ldots,d$ the determinant-like integers satisfy
+\[
+ |q w_i-q' v_i|=|q z_i-z_1 v_i|
+ \le2c_0 K^{(d-2)/(d-1)}=:M.
+\tag{3}
+\]
+At least one of them is nonzero because $q>0$ and otherwise $w=(q'/q)v$.
+
+Fix $q,q'$ with $K/8\le q\le K$ and $0\le q'<q$. Let $g=\gcd(q,q')$ (including $g=q$ if $q'=0$). Every integer on the left of (3) is divisible by $g$, so a nonparallel admissible pair implies $g\le M$. If $M<1$ it is already impossible. Otherwise, for fixed $q,q'$ with $g\le M$, each coordinate $v_i$ must have residue $q'v_i$ modulo $q$ among the residue classes of integers in $[-M,M]$ divisible by $g$. There are at most $2\lfloor M/g\rfloor+1$ such residues, and each has at most $g$ inverse residue classes for $v_i$ modulo $q$. Thus at most $2M+g\le3M$ residue classes of $v_i$ are possible. Since $q\ge K/8$, each can occur at most nine times in the interval $1,\ldots,K$. For each such $v_i$ there is at most one $w_i$ with (3), since $2M<q$ (use $2M\le4c_0 K< K/8\le q$). Hence the number of possible $(v_2,\ldots,v_d,w_2,\ldots,w_d)$ for this $q,q'$ is at most $(27M)^{d-1}$. We have counted all bad witnesses without requiring $v$ primitive. Summing over at most $K^2$ possible $(q,q')$ shows the number of bad $v$ is at most the number of their reduced witnesses, no greater than
+\[
+ K^2(27M)^{d-1}=(54c_0)^{d-1}K^d<K^d/16.
+\]
+The last strict inequality holds for $c_0=1/1000$ and every $d\ge2$. Removing these bad vectors leaves at least $K^d/16$ of the required primitive vectors, proving the lemma.
+\end{proof}
+
+Two useful consequences hold for the good vectors produced by the lemma. First, for a fixed good primitive $v$ the distinct parallel affine lines $p+\mathbb R v$, $p\in\mathbb Z^d$, have perpendicular separation exceeding $c_0 K^{-1/(d-1)}$ by applying (2) to the difference of their starting points. Second, two distinct good primitive vectors cannot be positively parallel: a positive rational multiple of a primitive integer vector which is another primitive integer vector equals it. Applying (2) to the other good vector $v'$ yields
+\[
+ \sin\angle(v,v')=\frac{|P_v v'|}{|v'|}
+ >\frac{c_0}{\sqrt d}K^{-d/(d-1)}.
+\tag{4}
+\]
+Since all coordinates are positive, their unoriented angle is their usual acute angle. This conclusion separates a positive proportion of all short primitive lattice directions at precisely the scale needed for the sharing-resistant lower bound.
+
+\section{Directional lower bound in a finite lattice cube}
+Put $r=\varepsilon^{-(d-1)/(2d)}$ and let
+\[
+ \kappa_d=\left(\frac{c_0}{100\sqrt d}\right)^{(d-1)/d},\qquad
+ K=\left\lfloor\min\{n/4,\kappa_d r\}\right\rfloor.
+\tag{5}
+\]
+For now suppose $K\ge1$. Select the good vectors from the lemma. For each such $v$ write $D=|v|\in[K/8,\sqrt d K]$. Consider all initial vertices
+\[
+ \mathcal P_v=\{p\in S_{n,d}:p+v\in S_{n,d}\}.
+\]
+The number of these is $\prod_{i=1}^d(n-v_i)\ge(n-K)^d\ge(3n/4)^d$. Partition them into the affine parallel lines $p+\mathbb R v$. Along any such line all lattice points form an arithmetic sequence with vector increment $v$, because it is primitive. More explicitly, if $\alpha v\in\mathbb Z^d$ then $\alpha$ is an integer by Bezout's integer identity for the coordinates of $v$. Fix an arbitrary integer origin on each nonempty line; divide the starting points on that line into the three residue classes of their integer coordinate modulo three. Retain the largest class on each line, so at least a third of all initial vertices are retained and their spacing along each line is at least $3D$. For each retained $p$ demand the path from $p$ to $p+v$.
+
+The ellipsoid
+\[
+ E_{p,v}=\{x:|x-p|+|x-(p+v)|\le(1+\varepsilon)D\}
+\]
+contains every admissible route for that pair. Its longitudinal extent along the $v$-line has length $(1+\varepsilon)D\le2D$ and its perpendicular radius is $D\sqrt{2\varepsilon+\varepsilon^2}/2\le D\sqrt{3\varepsilon}/2$. For distinct retained starts on the same $v$-line their centers differ by at least $3D$ longitudinally; the ellipsoids are therefore disjoint. For starts on distinct parallel lines their common transverse separation exceeds $c_0 K^{-1/(d-1)}$ by (2). The sum of the two perpendicular radii is bounded by
+\[
+ \sqrt{3d}\,K\sqrt\varepsilon
+ \le\sqrt{3d}\,\kappa_d^{d/(d-1)}K^{-1/(d-1)}
+ < c_0 K^{-1/(d-1)}.
+\]
+Here $K\le\kappa_d\varepsilon^{-(d-1)/(2d)}$ implies
+$\sqrt\varepsilon K^{d/(d-1)}\le\kappa_d^{d/(d-1)}$; the last strict inequality follows from (5). Thus all demanded ellipsoids for this fixed direction are pairwise disjoint.
+
+Let a simple shortest route for one demanded pair have length $L\le(1+\varepsilon)D$ and oriented unit tangent $\tau$ almost everywhere with respect to arclength. Its displacement identity is
+\[
+ \int(1-\tau\cdot v/D)\,d\ell=L-D\le\varepsilon D.
+\]
+On the portion where the angle from $v$ exceeds $4\sqrt\varepsilon$, the integrand exceeds $32\varepsilon/\pi^2$ by $1-\cos t\ge 2t^2/\pi^2$ for $t\in[0,\pi]$ (for $4\sqrt\varepsilon\ge\pi$ that portion is empty). Consequently at least $D/2$ of the route length is in road directions at unoriented angle at most $4\sqrt\varepsilon$ from $v$. This charge is a lower bound for geometric road length in that ellipsoid and angular band: subdivide the finite network at junctions and collinear overlaps, so its road segments have distinct relative interiors; a simple shortest path traverses no segment twice, and isolated vertices have zero length. Subdivision applies in all dimensions because intersections of finitely many straight segments are isolated points or collinear segment overlaps.
+
+Different demanded pairs for the same direction have disjoint ellipsoids, so their corresponding length charges cannot overlap. Across distinct good directions, (4) and (5) imply their angular separation is strictly greater than $100\sqrt\varepsilon$:
+\[
+ \angle(v,v')\ge\sin\angle(v,v')>
+ \frac{c_0}{\sqrt d}K^{-d/(d-1)}\ge 100\sqrt\varepsilon.
+\]
+(If the assumptions forced this beyond $\pi/2$, there simply could not be two distinct good directions; under $K\ge1$ the parameter choice is sufficiently small.) Thus the angular bands of radius $4\sqrt\varepsilon$ about distinct good directions are disjoint in the projective sphere modulo orientation. Every geometric segment has a unique unoriented direction, so no positive segment length is double counted across directions even where their demanded ellipsoids overlap.
+
+Combining the direction count, length bound, and retained-pair count, any admissible network has length at least
+\[
+ \frac{(3n/4)^d}{3}
+ \cdot\frac{K^d}{16}\cdot\frac{K}{16}
+ \ge c_d n^dK^{d+1}.
+\tag{6}
+\]
+In (5), whenever $K\ge1$ we have
+$K\ge\frac12\min(n/4,\kappa_d r)\ge c'_d\min(n,r)$.
+Hence (6) gives the lower bound in (1). If $K=0$, then $\min(n,r)$ is bounded above by a constant depending only on $d$: either $n<4$ or $r<1/\kappa_d$. Any network connecting $S_{n,d}$ has length at least $n^d/4$, by charging the portion of a path from each terminal to some other terminal which lies inside its own open ball of radius $1/4$; these balls are disjoint and each such path exits its ball. This proves the same lower bound up to a dimensional constant also for $K=0$ and completes the uniform finite-size argument.
+
+\section{Upper bound}
+The companion multidimensional Steiner density construction uses $O_d(\delta^{-(d-1)})$ directions with $\delta=\sqrt\varepsilon/2$, a base oblique grid of mesh $a=\delta^{-(d-1)/d}$, and dyadically finer local grid patches around terminals. For a finite cube of side $n$ containing $n^d$ terminals its bound before letting the cube grow is
+\[
+ C_d\delta^{-(d-1)}\left[
+ n^d a+\frac{(n+a)^d}{\delta^{d-1}a^{d-1}}\right].
+\tag{7}
+\]
+We recall the essential construction for clarity and finite-size independence. For each direction $e$ take $d$ unit axes $\cos\delta\,e+\sin\delta\,u_i$ with $u_i$ the regular simplex in $e^\perp$. Their determinant has order $\delta^{d-1}$, and for any displacement in a cone of aperture $c_d\delta$ all axis coefficients are positive and comparable to the displacement length. A coordinate-monotone route has physical length equal to the axial projection divided by $\cos\delta$, hence at most $(1+\varepsilon)$ times the displacement. Include the base grid cells meeting an expanded physical cube of side $O_d(n+a)$, counting at most volume divided by $\delta^{d-1}a^d$ cells. At finer meshes $h=a2^{-k}$ retain only $O_d(1)$ cells near each terminal and provide monotone connections to its upper and lower grid corners at each scale. For a pair of terminals use the largest mesh for which all positive coordinate increments are at least $2h$, then route via those ordered grid corners; at the base mesh the expanded cube contains the rectangle, and if finer the increments are $O_d(h)$ so all necessary cells are in the endpoint's local patch. The mesh sum is $O(a)$ and a finite cutoff below the minimum separation suffices. The base and local costs give the bracket in (7), and a spherical direction net gives the prefactor. This is the same oblique-axis route and cost argument as in the accompanying all-dimensional network theorem; it uses no lattice-specific assumption.
+
+For $n\ge r$, the base mesh $a=2^{(d-1)/d}r\le2n$ and both terms in (7) give weight $O_d(n^d\varepsilon^{-(d^2-1)/(2d)})$. For $n<r$, the complete graph on $n^d$ terminals has stretch one and geometric weight at most $C_d n^{2d+1}$, and can be viewed as a Steiner network by permitting additional intersections. This supplies the minimum in (1) and proves the theorem.
+
+\section{Prior work and scope}
+T\'oth's Section 7 in \cite{Toth} directly identifies the Steiner integer-lattice problem in dimension $d$ as future work. His earlier Lemma 5 pertains to non-Steiner mandatory edges in dimension two and is not a Steiner-sharing lower bound. The present elementary projection count and multimodel angular charging jointly provide a Steiner lower theorem in every fixed dimension. T\'oth's sharp worst graph unit-cube exponent and prior MST-relative Steiner spanner theory are not claimed as new. Indexed searches on December 24, 2026 using the original title, Steiner lattice question, and recent spanner literature did not identify this exact Steiner lattice asymptotic. Priority remains provisional pending broader search and external verification.
+
+\begin{thebibliography}{9}
+\bibitem{Toth} C. D. T\'oth, Minimum Weight Euclidean $(1+\varepsilon)$-Spanners, European J. Combinatorics 118 (2024), 103927, \url{https://doi.org/10.1016/j.ejc.2024.103927}, arXiv:2206.14911v3, \url{https://arxiv.org/html/2206.14911v3}.
+\end{thebibliography}
+\end{document}
