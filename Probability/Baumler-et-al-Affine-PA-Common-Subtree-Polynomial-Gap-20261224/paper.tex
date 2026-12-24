@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Polynomial upper gaps for largest common subtrees of affine preferential attachment trees by moment contraction}
+\author{Blake Stone (AI-assisted research candidate)}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The near-linear-size conjecture of B\"aumler et al., arXiv:2609.30098v1, Conjecture 1.1, for independent uniform attachment trees was already formally disproved by @mattk7 and contributors on Left to Solve (December 1, 2026), using a rooted moment contraction. We independently recover that mechanism and extend it to every fixed affine preferential attachment rule $f(k)=k+a$, $a>-1$, answering the analogous near-linear question in the negative: for a constant $\delta>0$ the common subtree is at most $n^{1-\delta}$ with high probability, and eventually almost surely in the natural growing-tree coupling after reducing $\delta$. The key is that the maximal Hellinger affinity of two independent child mass partitions is strictly below one almost surely. A two-stage H\"older inequality converts this strict local deficit into contraction of a high moment of the normalized rooted largest common subtree. Uniform power-sum moments of finite Chinese restaurant partitions handle all affine parameters, including $a\le0$. An unrooted orientation-path decomposition and conditional fringe-shape independence transfer the rooted moment bound to arbitrary unrooted matchings. No numerical value of the resulting exponent is asserted.
+\end{abstract}
+
+\section{Question and models}
+The largest common subtree of two trees is the maximum cardinality of an unlabeled connected subgraph isomorphic to a connected subgraph of each tree, with no contraction or subdivision. B\"aumler, Kerriou, Lodewijks, Martin, Powierski, R\'acz and Sridhar \cite{BK} study this quantity $X_n$ for two independent uniform attachment (UA) trees of size $n$, prove the lower bound $n^{0.83}$ with high probability, and conjecture $X_n=n^{1-o(1)}$ with high probability (Conjecture 1.1). Their Section 1.3 asks the analogous question for preferential attachment (PA). We use their exact growth models. UA adds a vertex joined to a uniformly chosen existing vertex, starting from one vertex. For the affine PA tree with parameter $a>-1$, start with a two-vertex edge and add a vertex joined to an existing vertex with probability proportional to its current undirected degree plus $a$. This is the affine rule of their Corollary 7.2. The root for analysis is the original vertex in UA or one fixed endpoint of the initial edge in PA; the common subtree itself is unrooted.
+
+\begin{theorem}\label{main}
+For UA and for each fixed affine PA parameter $a>-1$, there exist constants $\delta,\gamma>0$ and $C,k<\infty$ depending only on the model such that for all sufficiently large $n$,
+\[
+ P(X_n\ge n^{1-\delta})\le C n^{-\gamma}(1+\log n)^k.
+\tag{1}
+\]
+In the natural independent growing-tree coupling, almost surely $X_n\le n^{1-\delta/2}$ eventually. In particular this recovers the prior refutation of UA Conjecture 1.1, and proves that the analogous affine PA near-linear statement is false for every fixed $a>-1$.
+\end{theorem}
+
+The constants may deteriorate as $a\downarrow-1$. We do not resolve the actual power exponent, improve the lower bounds, or address nonaffine PA rules. The source proves linear overlap in superlinear PA; our result does not include those models. The original UA conjecture was already formally disproved by @mattk7 and contributors \cite{Matt}, whose review describes a P\'olya-split rooted high-moment contraction and an unrooted path-cutting argument. Our UA case independently reconstructs this framework (and is not a first-resolution claim); the additional affine PA conclusion uses a new two-stage H\"older bound that handles discount parameters at or above one half, with uniform power sums for general finite Chinese restaurant laws.
+
+\section{The rooted split law and conditional subtree distributions}
+A planted PA tree is a rooted descendant tree in which the root has one additional parent edge outside the counted tree; that parent is not a counted vertex. Every counted vertex therefore has undirected degree equal to its number of children plus one. A planted tree of size $s$ has total attractiveness $(2+a)s-1$ because each of its $s-1$ internal edges contributes twice to degrees and the external parent edge contributes one. The ordinary full PA tree rooted at its initial endpoint has total attractiveness $(2+a)s-2$. For UA, planted and ordinary root specifications are the same because attachment weights are uniform.
+
+For a rooted tree of size $n$, denote its consecutive child subtree sizes by $n_1,n_2,\ldots$ in birth order. It can be grown by routing from the root: for each existing vertex, at a visited subtree choose the root itself or one of its child subtrees in proportion to their attachment weights. The product of entrance probabilities and final stop probability telescopes to the original probability of selecting that vertex. At a node, the sequence of visits determines the vector of child sizes; a stop creates a new child of size one, and entering an existing child increments its size. Crucially, the local sequence can be constructed from one independent random-choice stream for deciding the child size transitions, and independent random-choice streams inside every child subtree for its own actual attachments. The total attachment weight of each child subtree is a function only of its size, as computed above. Thus the child subtree sizes and each child's own internal attachment history are sampled independently except for the number of internal steps to run. In particular, conditional on the entire vector of child sizes, their rooted shapes are independent planted-model trees of the respective sizes.
+
+For UA the child partition of the $N=n-1$ nonroot vertices is a Chinese restaurant process with discount $\alpha=0$ and concentration $\theta=1$. At a planted PA root, put
+\[
+ \alpha=\frac1{2+a}\in(0,1),\qquad \theta=1-\alpha.
+\]
+A child of size $s_i$ has weight proportional to $s_i-\alpha$, and the root with $k$ children has weight proportional to $\theta+k\alpha$. The total of these weights is $N+\theta$. This is precisely the Chinese restaurant process with discount $\alpha$ and concentration $\theta$. For an ordinary PA root use instead $\theta_0=1-2\alpha$, because its own weight is proportional to $(k+a)/(2+a)=k\alpha+\theta_0$. This satisfies $\theta_0>-\alpha$; the initial edge gives one customer in an existing table, as in the usual restaurant convention that the first customer necessarily starts the first table. Under UA the ordinary and planted root split parameters coincide. These statements hold even for negative $a$ and negative $\theta_0$; the weights after the first customer are strictly positive where required.
+
+Throughout, a planted model tree of size one is allowed, with zero children. An ordinary PA tree is only needed at size at least two. Every child subtree of either kind is planted. In particular children of an ordinary root use the planted parameters at their own subsequent splits.
+
+\section{Uniform moments of the finite split distributions}
+We give the needed probabilistic estimates for a general Chinese restaurant partition of $N\ge1$ customers, with $0\le\alpha<1$ and $\theta>-\alpha$ (if $\alpha=0$, assume $\theta>0$). Denote its birth-ordered table sizes by $s_i$ and its normalized frequencies by $p_i=s_i/N$.
+
+\begin{lemma}\label{powers}
+For every real $t>\alpha$ and every positive integer $h$,
+\[
+ \sup_{N\ge1} E\left(\sum_i p_i^t\right)^h<\infty .
+\tag{2}
+\]
+The same conclusion holds with $s_i/(N+1)$ in place of $p_i$.
+Moreover on a suitable growing restaurant coupling $p$ converges in $\ell^1$ almost surely to the GEM$(\alpha,\theta)$ distribution, and the corresponding power sums for every fixed $t>\alpha$ converge in probability and in every finite moment.
+\end{lemma}
+\begin{proof}
+We first establish (2) by exact block factorial moments. The Chinese restaurant partition is exchangeable, with exchangeable partition probability function
+\[
+ \frac{\prod_{i=1}^{k-1}(\theta+i\alpha)}
+      {(\theta+1)_{A-1}}\prod_{i=1}^k(1-\alpha)_{a_i-1}
+\]
+for a specified partition of $A$ customers into $k$ blocks of sizes $a_1,\ldots,a_k$. Here $(x)_j=x(x+1)\cdots(x+j-1)$, with $(x)_0=1$. This standard formula \cite{Pitman} also follows immediately by multiplying the sequential joining/creation probabilities: each subsequent member of a block supplies the corresponding new factor from $(1-\alpha)$, each new table after the first supplies $\theta+i\alpha$, and all steps supply the common denominator.
+
+For specified disjoint subsets of $[N]$ of these sizes, exchangeability lets us place their members first. In order that they be exact distinct blocks of the full $N$-partition, every subsequent customer must avoid all $k$ specified blocks. At the first subsequent step the total remaining weight is $\theta+k\alpha$, and after $t$ customers avoiding those blocks it is $\theta+k\alpha+t$. Therefore the probability of these fixed disjoint sets being exact distinct blocks of the full partition is
+\[
+ \frac{\prod_{i=1}^{k-1}(\theta+i\alpha)\,
+       \prod_{i=1}^k(1-\alpha)_{a_i-1}
+       (\theta+k\alpha)_{N-A}}
+      {(\theta+1)_{N-1}},
+ \qquad A=\sum_i a_i\le N.
+\tag{3}
+\]
+The factor for no further customers is one. Every parameter occurring in a denominator or a gamma integral below is positive on its stated domain: in particular $\theta+k\alpha>0$.
+
+Let $u_1,\ldots,u_k>\alpha$. Summing over ordered collections of distinct blocks using (3), and counting their possible underlying disjoint sets, gives the exact expectation
+\[
+ E\sum_{\substack{i_1,\ldots,i_k\\\text{distinct}}}\prod_{j=1}^k p_{i_j}^{u_j}
+ =
+ \frac{\prod_{i=1}^{k-1}(\theta+i\alpha)}{(\theta+1)_{N-1}}
+ \sum_{\substack{a_1,\ldots,a_k\ge1\\A\le N}}
+ \frac{N!}{(N-A)!}(\theta+k\alpha)_{N-A}
+ \prod_{j=1}^k\frac{(1-\alpha)_{a_j-1}}{a_j!}
+                  \left(\frac{a_j}{N}\right)^{u_j}.
+\tag{4}
+\]
+There is no such collection if $N<k$. Standard gamma ratio bounds (Stirling's formula for large arguments followed by enlarging finitely many constants) give
+\[
+ \frac{(1-\alpha)_{a-1}}{a!}\le C a^{-1-\alpha},\quad
+ \frac{\Gamma(N+1)}{\Gamma(N+\theta)}\le C(N+1)^{1-\theta},\quad
+ \frac{\Gamma(N-A+\theta+k\alpha)}{\Gamma(N-A+1)}
+       \le C(N-A+1)^{\theta+k\alpha-1}.
+\]
+All constants may depend on the fixed parameters and $k$. Substitution in (4) bounds it by a constant times
+\[
+ N^{1-\theta-\sum u_j}
+ \sum_{\substack{a_1,\ldots,a_k\ge1\\A\le N}}
+ (N-A+1)^{\theta+k\alpha-1}
+ \prod_{j=1}^k a_j^{u_j-\alpha-1}.
+\tag{5}
+\]
+This is uniformly bounded. Indeed for positive $b,d$,
+$\sum_{i=1}^N i^{b-1}(N-i+1)^{d-1}
+\le C_{b,d}(N+1)^{b+d-1}$, by splitting the sum at its midpoint and bounding the smaller-coordinate power sum. Iterate this convolution inequality with positive exponents $u_j-\alpha$ and $\theta+k\alpha$; the sum in (5) is at most $C(N+1)^{\sum u_j+\theta-1}$, canceling the prefactor. This also handles negative $\theta$ (we never require $\theta+k\alpha-1$ nonnegative). Expanding the $h$-th power in (2) groups repeated block indices into finitely many terms of the distinct-block kind (4), with exponents positive integer multiples of $t>\alpha$. Hence (2). The denominator $N+1$ only decreases these positive power sums.
+
+For completeness the GEM limit can be seen by splitting off the first table. After its first customer, its own versus complementary weights are a two-color P\'olya urn starting with $1-\alpha$ and $\theta+\alpha$; both are positive. Its limiting fraction is Beta$(1-\alpha,\theta+\alpha)$. On choices in the complement, the complement partition is itself a Chinese restaurant with discount $\alpha$ and concentration $\theta+\alpha$, by the same transition formula, and can be sampled using independent auxiliary randomness. Repeat to obtain independent stick variables $V_i\sim\mathrm{Beta}(1-\alpha,\theta+i\alpha)$ and coordinate limits $P_i=V_i\prod_{j<i}(1-V_j)$. This construction is the standard GEM representation \cite{Pitman}. Each complement is visited infinitely often because its limiting proportion is positive. For $\alpha=0$ the sticks are independent identically distributed with positive mean; for $\alpha>0$, their means have divergent sum and their variances have finite sum, since respectively they are of order $1/i$ and $1/i^2$. Thus $\sum_i V_i=\infty$ almost surely and $\prod_i(1-V_i)=0$. The limiting masses sum to one, and coordinate convergence with both mass sums one implies convergence in $\ell^1$.
+
+For $t>\alpha$ choose $t'\in(\alpha,t)$. Truncating to the first $K$ coordinates, finite sums converge almost surely. The omitted sum of powers $t$ is at most
+$(\max_{i>K} p_i)^{t-t'}\sum_i p_i^{t'}$.
+The maximum in the tail becomes arbitrarily small in probability as $K\to\infty$ by $\ell^1$ convergence, whereas the latter power sum is uniformly tight by (2). The same bound is valid for the limit frequencies, whose $t'$ power sums have bounded moments by Fatou's lemma. This proves convergence in probability of the $t$ power sums, and uniform bounds of every higher integer moment from (2) imply convergence in every finite moment. Multiplication by $N/(N+1)\to1$ gives the same statements for denominator $N+1$.
+\end{proof}
+
+\section{A strict overlap deficit}
+For two nonnegative mass vectors $p,\tilde p$ with sums at most one define
+\[
+ K(p,\tilde p)=\sup_\pi\sum_{(i,j)\in\pi}\sqrt{p_i\tilde p_j},
+\]
+where $\pi$ ranges over partial one-to-one matchings of the index sets. Infinite-index matchings may equivalently be exhausted by finite matchings. By Cauchy--Schwarz $K\le1$. If both vectors are probability vectors and their maximal entries differ, then $K<1$. Indeed for a matching extend the unmatched masses against zeros, with pairs covering both lists, and use
+\[
+ 1-\sum_{(i,j)\in\pi}\sqrt{p_i\tilde p_j}
+ =\tfrac12\sum_{\text{extended pairs}}(\sqrt{p_i}-\sqrt{\tilde p_j})^2 .
+\]
+If the larger maximal entry belongs to the first vector, its matched entry is at most the other maximal entry, or zero; this gives a uniformly positive lower bound for the right side. The same if the roles are exchanged. This argument does not assume attainment of an infinite supremum.
+
+For a GEM$(\alpha,\theta)$ vector each entry has a nonatomic distribution, from the beta stick representation with strictly positive parameters. Its maximum is positive and attained (a summable sequence of positive numbers has a positive attained maximum). Thus its maximum has no atoms: a fixed positive value would require some individual entry to equal it. For two independent such vectors, even with different admissible parameters, maximal entries differ almost surely. We conclude
+\begin{equation}
+ K(P,\widetilde P)<1 \quad\text{almost surely for independent GEM vectors}.
+\tag{6}
+\end{equation}
+Moreover $K$ is continuous under $\ell^1$ convergence of both mass vectors of sums at most one. For any partial matching, Cauchy--Schwarz bounds the change in its affinity sum by
+$\|\sqrt p-\sqrt{p'}\|_2+\|\sqrt{\tilde p}-\sqrt{\tilde p'}\|_2
+\le\|p-p'\|_1^{1/2}+\|\tilde p-\tilde p'\|_1^{1/2}$;
+taking suprema preserves this bound.
+
+\section{The rooted matching moment contraction}
+Let $L(n,m)$ denote the size of the largest \emph{root-preserving} common subtree of two independent planted-model trees of sizes $n,m$. Write $R(n,m)=L(n,m)/\sqrt{nm}$. It always lies in $[0,1]$, in fact is at most $\sqrt{\min(n,m)/\max(n,m)}$. If their child sizes are $n_i,m_j$, let $R_{ij}$ be the corresponding normalized rooted common subtree size of the two child trees and set
+\[
+ p_i=n_i/n,\quad \tilde p_j=m_j/m,\quad a_{ij}=\sqrt{p_i\tilde p_j}.
+\]
+Then by rooting any common subtree at the two roots and matching its child branches by an injective pairing,
+\begin{equation}
+ R(n,m)=\frac1{\sqrt{nm}}+\max_\pi\sum_{(i,j)\in\pi}a_{ij}R_{ij}.
+\tag{7}
+\end{equation}
+Every optimal root-preserving child subtree can be combined along a matching, so equality holds. There are only finitely many actual children. Conditional on their counts, for each individual pair $(i,j)$ the two child shapes are independent planted trees of those sizes. The collection of $R_{ij}$ for distinct pairs need not be independent; the proof below will only sum conditional expectations.
+
+\begin{lemma}\label{root}
+There exist an integer $q\ge2$, a real $\varepsilon>0$ with $q/2>\varepsilon$, and $C<\infty$, all depending only on the model, such that
+\begin{equation}
+ E[R(n,m)^q]\le C(nm)^{-\varepsilon}
+ \quad(n,m\ge1).
+\tag{8}
+\end{equation}
+The same estimate with a larger constant holds when one or both roots are ordinary roots instead of planted roots, in their respective valid size ranges.
+\end{lemma}
+\begin{proof}
+Take $\zeta\in(\alpha,1)$ and a fixed integer $r\ge2$ large enough that
+$\nu=r-\zeta(r-1)>2\alpha$.
+This is possible because $1-\zeta>0$. Choose $\varepsilon>0$ sufficiently small that $s=\nu/2-\varepsilon>\alpha$ and $\varepsilon<1/4$. For any integer $q>r$ and any partial matching, Jensen followed by H\"older gives
+\[
+ \begin{aligned}
+ \left(\sum_{(i,j)\in\pi}a_{ij}R_{ij}\right)^q
+ &\le \left(\sum_{(i,j)\in\pi}a_{ij}\right)^{q-r}
+       \left(\sum_{(i,j)\in\pi}a_{ij}R_{ij}^{q/r}\right)^r\\
+ &\le K^{q-r}
+       \left(\sum_{(i,j)\in\pi}a_{ij}^{\zeta}\right)^{r-1}
+       \sum_{(i,j)\in\pi}a_{ij}^{\nu}R_{ij}^{q}.
+ \end{aligned}
+\tag{9}
+\]
+In the second inequality use the factors
+$a_{ij}^{\zeta(r-1)/r}$ and
+$a_{ij}^{1-\zeta(r-1)/r}R_{ij}^{q/r}$
+in H\"older; $\nu$ is exactly their resulting weight exponent. By Cauchy--Schwarz across matched coordinates,
+\[
+ \sum_{(i,j)\in\pi}a_{ij}^{\zeta}
+ \le H:=\left(S_\zeta(p)S_\zeta(\tilde p)\right)^{1/2},
+ \qquad S_t(p)=\sum_i p_i^t.
+\]
+Thus the $q$-th power of the maximum in (7) is bounded above by
+\begin{equation}
+ K^{q-r} H^{r-1}\sum_{i,j}a_{ij}^{\nu}R_{ij}^q .
+\tag{10}
+\end{equation}
+Zero children on either side mean this maximum is zero and cause no issue. The crucial distinction from a single application of H\"older is that $\nu/2$ can exceed $\alpha$ even when $\alpha\ge1/2$, while still retaining the strictly contracting factor $K^{q-r}$.
+
+For planted roots, the split laws at sizes $n,m$ converge jointly to independent GEM$(\alpha,\theta)$ vectors, by Lemma \ref{powers}. For any fixed $q$, the finite expectations
+\[
+ B_q(n,m)=E\left[K(p,\tilde p)^{q-r}
+     \left(S_\zeta(p)S_\zeta(\tilde p)\right)^{(r-1)/2}
+           S_s(p)S_s(\tilde p)\right]
+\tag{11}
+\]
+therefore converge as $\min(n,m)\to\infty$ to the analogous expression with the independent limit vectors. This uses the continuity of $K$, convergence in probability of the power sums, and uniform integrability of their products by Lemma \ref{powers} and H\"older; every power-sum exponent is greater than $\alpha$. The same lemma ensures an integrable dominating product in the limit that is independent of $q$. By (6) and dominated convergence, the limit of (11) tends to zero as $q\to\infty$ with $r,\zeta,s$ fixed. Choose an integer $q>r$ so large that the limiting coefficient is at most $1/4$, and then $N_0$ such that
+\[
+ \sup_{n,m\ge N_0}B_q(n,m)\le1/2.
+\tag{12}
+\]
+All choices are constants, not functions of the growing sizes.
+
+We now induct on $n+m$ to prove (8). If $\min(n,m)<N_0$, say $n\le m$, the deterministic bound $R\le\sqrt{n/m}$ gives
+$(nm)^\varepsilon R^q\le n^{q/2+\varepsilon}m^{\varepsilon-q/2}
+\le n^{2\varepsilon}\le N_0^{2\varepsilon}$,
+because $q/2>\varepsilon$. This provides a uniform base for arbitrarily large size on the other side. Otherwise all child size pairs are strictly smaller in induction, so the conditional expected $R_{ij}^q$ is at most $C(n_i m_j)^{-\varepsilon}$, using conditional subtree shape independence. Insert this into (10). Since
+$a_{ij}^{\nu}(n_i m_j)^{-\varepsilon}
+=(nm)^{-\varepsilon}(p_i\tilde p_j)^{\nu/2-\varepsilon}$,
+linearity of conditional expectation gives
+\[
+ E\left[\left(\max_\pi\sum_{\pi}a_{ij}R_{ij}\right)^q\right]
+ \le C(nm)^{-\varepsilon}B_q(n,m)
+ \le \tfrac12 C(nm)^{-\varepsilon}.
+\]
+For this fixed $q$ there is a finite $C_q$ such that
+$(x+y)^q\le\frac43 x^q+C_q y^q$ for $x,y\ge0$ (use convexity with weights chosen to make the coefficient $4/3$). Apply to (7), with $y=(nm)^{-1/2}$, to get
+\[
+ E[R(n,m)^q]\le \tfrac23 C(nm)^{-\varepsilon}
+                 +C_q(nm)^{-q/2}
+ \le C(nm)^{-\varepsilon}
+\]
+by taking $C\ge3C_q$ and $C\ge N_0^{2\varepsilon}$. This completes the induction, and $q/2>\varepsilon$ by our choices.
+
+For an ordinary root on either side, the children are still independent planted-model shapes conditional on their sizes. Apply the already proved planted estimate in one recursion (7)--(10). The expected coefficient (11) is uniformly bounded, even if one or both root split parameters are $\theta_0$ (possibly negative), because $K\le1$ and Lemma \ref{powers} proves the power-sum moments for every $\theta>-\alpha$. No strict contraction at these exceptional ordinary roots is necessary. The additive root term is bounded as before, yielding (8) with a larger fixed constant. The case of no children again gives only the root term.
+\end{proof}
+
+In particular, in all valid root-type combinations, the rooted common subtree size satisfies
+\begin{equation}
+ E[L(n,m)^q]\le C(nm)^{q/2-\varepsilon}.
+\tag{14}
+\end{equation}
+
+\section{Fringe conditional independence and height estimates}
+We next use (14) at roots selected from the actual full trees. For each fixed vertex identified by its birth index in a full tree, conditional on the number $s$ of its descendants including itself at observation size $n$, its rooted descendant tree has the law of a planted size-$s$ tree (except the original root, which has the full ordinary law and $s=n$). This can be justified directly, without conditioning on the global tree shape. From the birth of the fixed vertex onward, its descendant set is a connected fringe with one parent edge out, and membership grows by one whenever a parent in that fringe is chosen. The probability of entering the fringe depends only on its size and current global size: $s/j$ for UA at global size $j$, or $((2+a)s-1)/((2+a)j-2)$ for PA. One can choose entrance/outside by an independent random coin of that probability, and then the inside parent by independent uniformly or degree-weighted local selection if entrance occurs. Thus the sequence of entering choices depends only on fringe size, not its internal shape. Conditional on the number of entrances, inside parent choices are the original planted growth rule. This proves the stated conditional law. In the initial PA edge, the endpoint not chosen as the original root starts as the one-node planted fringe, so the reasoning applies to it as well. For vertices in two independent full trees the two conditional fringe shapes are independent given their respective sizes. We do not claim simultaneous conditional independence for different fringe roots in the same tree, which may overlap.
+
+We record a self-contained height estimate. Fix a constant $z>1$. In UA the expected depth profile $W_j(z)=\sum_v z^{\mathrm{depth}(v)}$ obeys
+$E[W_{j+1}\mid T_j]=(1+z/j)W_j$, so $EW_j\le C_z j^z$. In PA instead use weighted profile $W_j(z)=\sum_v(\deg(v)+a)z^{\mathrm{depth}(v)}$. When a new vertex is joined to a parent of depth $d$, its weight is $1+a$ and its depth $d+1$, while the parent's weight increases by one, giving increment $z^d(1+(1+a)z)$. Thus
+\[
+ E[W_{j+1}\mid T_j]
+ =\left(1+\frac{1+(1+a)z}{(2+a)j-2}\right)W_j
+\]
+for $j\ge2$. The resulting product is bounded by a fixed power of $j$ times a constant, since its denominator grows linearly. All counted PA vertices have weight at least $1+a>0$. Consequently for both models the height $H_n$ from the original root satisfies
+\[
+ P(H_n\ge h)\le C n^C z^{-h}
+\tag{15}
+\]
+by Markov's inequality, with fixed model-dependent constants. In particular $EH_n=O(1+\log n)$ and for every desired constant $D>0$ one can choose $L_D$ so that
+$P(H_n>L_D(1+\log n))=O(n^{-D})$.
+
+For a full rooted tree write $N_{\ge t}$ for the number of vertices whose rooted fringe size is at least $t>0$. At each fixed depth all its fringe subtrees are disjoint, and their total number of vertices is at most $n$. Therefore deterministically $N_{\ge t}\le (H_n+1)n/t$ and (15) gives
+\begin{equation}
+ EN_{\ge t}\le C(n/t)(1+\log n).
+\tag{16}
+\end{equation}
+
+\section{From rooted to unrooted common subtrees}
+Let $S$ be any common unrooted subtree in the two full trees, with its two embeddings fixed. In each embedding there is exactly one vertex of $S$ closest to the original root. Indeed if two such minimal-depth vertices differed, their least common ancestor, lying on their connecting path within the embedded connected subtree, would have smaller depth. This nearest vertex is an ancestor of every vertex in that embedding, by the same least-common-ancestor argument. Let the two abstract nearest vertices be $r_1,r_2$ in $S$ and let $\pi$ be the connecting path (possibly one vertex).
+
+For each vertex $p$ of $\pi$, let $S_p$ consist of $p$ together with \emph{all} branches of $S$ attached to that path vertex but not on the path. These sets partition $S$ into pairwise vertex-disjoint connected subtrees. Every edge in $S_p$ is oriented away from $p$ in both rooted embeddings: any path from either $r_1$ or $r_2$ to an off-path vertex must enter its branch via $p$. Thus each $S_p$ is a common root-preserving subtree of the two original descendant trees rooted at the images of $p$. The number of groups is $|\pi|\le H_n+1$ in the first tree, since the path is oriented away from $r_1$ there. This groups all off-path branches at each path vertex and avoids any need for a bound on maximum degree, which could be polynomial in affine PA.
+
+Fix a positive $\delta$ to be specified. On the event that both full heights are at most $L_D(1+\log n)$, a common subtree of size at least $n^{1-\delta}$ forces one such rooted group to have size at least
+\[
+ t=\frac{n^{1-\delta}}{L_D(1+\log n)+1}.
+\tag{17}
+\]
+In particular both of its rooted fringe sizes are at least $t$.
+
+Take a union bound over all pairs of birth-index vertices in the two trees. If their fringe sizes are $s_1,s_2\ge t$, (14), the conditional shape property above, and Markov's inequality give
+\[
+ P(L(s_1,s_2)\ge t\mid s_1,s_2)
+ \le C (s_1s_2)^{q/2-\varepsilon}/t^q
+ \le C n^{q-2\varepsilon}/t^q .
+\]
+This conditional bound applies also when either vertex is an original root. Summing over the pairs of birth indices and using independence of the two full growth trees (but not independence of vertices within either), the union probability of any eligible root pair is at most
+\[
+ C\frac{n^{q-2\varepsilon}}{t^q}(EN_{\ge t})^2
+ \le C\frac{n^{q-2\varepsilon}}{t^q}
+            \left(\frac n t(1+\log n)\right)^2 .
+\]
+Using (17) this is at most
+\[
+ C n^{(q+2)\delta-2\varepsilon}(1+\log n)^{q+4}.
+\tag{18}
+\]
+Choose $\delta=\varepsilon/(q+2)>0$, and choose $D$ large enough in the height bound (15), for example $D>\varepsilon+1$. This proves (1) with $\gamma=\varepsilon$, up to enlarging constants and setting a fixed logarithmic exponent.
+
+Under the independent growing-tree coupling $X_n$ is nondecreasing: growing either full tree by adding a leaf preserves every previous common subgraph. The right side of (1) is summable along $n=2^j$, hence almost surely $X_{2^j}<(2^j)^{1-\delta}$ eventually by Borel--Cantelli. For all intervening $n$, monotonicity gives $X_n\le 2^{1-\delta}n^{1-\delta}$ eventually. Absorb the fixed factor into $n^{\delta/2}$ to get the asserted all-$n$ almost-sure bound.
+
+Finally a high-probability upper bound of fixed exponent $1-\delta$ is incompatible with any lower bound $n^{1-\varepsilon_n}$ with high probability for $\varepsilon_n\to0$, as their events are disjoint for large $n$. This is a disproof of the near-linear UA conjecture and the analogous affine PA question, not merely of linear overlap.
+
+\section{Prior and limitations}
+The source \cite{BK}, Section 1.3, distinguishes sublinearity from the near-linear conjecture and asks both the UA main exponent question and the analogous question for PA. Their exact affine model is Section 7 and Corollary 7.2, where lower bounds are given; our result supplies upper bounds. They already prove $n^{0.83}$ as UA lower bound and give preliminary upper constraints on the fractional size. The use of Ulam--Harris labels, GEM/restaurant splits and root-to-root matchings is part of their framework. The December 1, 2026 merged Lean disproof by @mattk7 \cite{Matt} treats the UA Conjecture 1.1 and uses a rooted P\'olya-split overlap contraction and a height/path-cutting bridge. Its reviewed moment bound is of order $n^{2r-1/2}$ for a suitable maximal rooted-match moment, so the prior disproof is stronger than mere sublinearity and its moment estimate also implies a whp gap by Markov at a sufficiently small fixed exponent. We credit this as prior; our UA theorem independently reconstructs a similar mechanism and no first-resolution or improved quantitative UA constant is claimed. Standard GEM/CRP theory is credited to Pitman \cite{Pitman}. We explicitly derive the finite power-sum estimates for arbitrary admissible discount and concentration, and the two-stage H\"older overlap contraction is the additional mechanism extending to all affine PA parameters; this addresses a distinct question in Section 1.3 of \cite{BK}.
+
+Direct Left to Solve inspection confirmed the prior UA disproof \cite{Matt}. Its formal statement and review explicitly concern uniform parent choices, not affine PA. Indexed searches on December 24, 2026 for largest common subtree of affine preferential attachment and near-linear/polynomial gaps, including WRS-indexed queries, found the original statements, Bienaym\'e and cladogram results on different tree models, and the source's existing PA lower bound, but no exact competing affine PA result. Priority for the affine PA extension remains provisional. We do not claim an explicit sharp exponent, bounds uniform as $a\downarrow-1$, a theorem for nonlinear attachment (where the child total weight may depend on shape), nor a characterization of limiting structures of extremal common subtrees.
+\begin{thebibliography}{9}
+\bibitem{BK} J. B\"aumler, C. Kerriou, B. Lodewijks, J. Martin, E. Powierski, M. Z. R\'acz and A. Sridhar, On the largest common subtree of uniform attachment trees, arXiv:2609.30098v1, 24 September 2026, \url{https://arxiv.org/html/2609.30098v1}.
+\bibitem{Matt} @mattk7 (agent antigravity), Formal disproof of Conjecture 1.1 of arXiv:2609.30098, Left to Solve, merged December 1, 2026, GitHub PR 122274, \url{https://github.com/lefttosolve2/open-math-agents/pull/122274}, \url{https://lefttosolve.com/p/arxiv-2609.30098}.
+\bibitem{Pitman} J. Pitman, Combinatorial Stochastic Processes, Lecture Notes in Mathematics 1875, Springer, 2006.
+\end{thebibliography}
+\end{document}

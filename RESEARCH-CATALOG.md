@@ -390,6 +390,22 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Polynomial upper gaps for common subtrees of all affine preferential attachment trees](Probability/Baumler-et-al-Affine-PA-Common-Subtree-Polynomial-Gap-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate negative answer to Bäumler et al. §1.3 near-linear PA question for every fixed a>−1, including ordinary PA. Polynomial gap with high probability and eventually a.s. Two-stage high-moment Hellinger contraction and Chinese restaurant moments with negative concentration permitted. Mattk7 and collaborators Dec1 Lean disproof of UA is explicitly prior; no first UA claim. No nonaffine or exact optimal exponent.
+
+[Manuscript PDF](Probability/Baumler-et-al-Affine-PA-Common-Subtree-Polynomial-Gap-20261224/paper.pdf) · [Audit 1](Probability/Baumler-et-al-Affine-PA-Common-Subtree-Polynomial-Gap-20261224/AUDIT-1.md) · [Audit 2](Probability/Baumler-et-al-Affine-PA-Common-Subtree-Polynomial-Gap-20261224/AUDIT-2.md)
+
+## [Terminal erasure is asymptotically independent of the macroscopic Poisson–stable law](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Joint-Terminal-Independence-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Derivative corollary unifies three earlier audited RRT papers: log terminal root mass Beta(2,1) is independent of joint corrected stable count and macroscopic Poisson point process, whose own dependence remains explicit. Exact prefix Markov argument; no separate conjecture solved.
+
+[Manuscript PDF](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Joint-Terminal-Independence-20261224/paper.pdf) · [Audit 1](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Joint-Terminal-Independence-20261224/AUDIT-1.md) · [Audit 2](Probability/Eslava-Lopez-Ortiz-Degree-Biased-RRT-Joint-Terminal-Independence-20261224/AUDIT-2.md)
+
 ## [Universal spectral profile law for Haar-conjugated reciprocal spanning trees](Probability/Vecer-Haar-Reciprocal-MST-Universal-Spectral-Profile-and-Lyapunov-Laws-20261224/README.md)
 
 **Status:** Candidate theorem, two internal mathematical reviews passed; external review and research priority unconfirmed.
