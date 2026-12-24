@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The full limiting ratio spectrum for cops and attacking robbers}
+\author{Blake Stone --- independent, AI-assisted research}
+\date{24 December 2026 --- candidate pending independent verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite nonempty connected graph $G$, let $c(G)$ denote its ordinary cop number and $cc(G)$ its attacking cop number, with the game rules of Brendle, Lacaze-Masmonteil and Ueckerdt (arXiv:2612.35905v1). We show that the closure of the ratios $cc(G)/c(G)$ is $[1,2]$, answering their Question 7.3 affirmatively. The argument identifies a useful interpolation operation: one-point sums preserve each maximal pursuit parameter up to an absolute additive error, even though the attacking cop number is not an arbitrary retract-monotone invariant by a naive projection argument. Combining graphs with ratio two from their Theorem 3.8 and equal-number graphs obtained by their strong-product theorem yields all intermediate ratios, within $7/k$ using $O(k^4)$ vertices. The construction does not settle their Questions 7.1 or 7.2.
+\end{abstract}
+\section{Setting and precise target}
+All graphs are finite, simple, undirected, nonempty and connected; staying at the current vertex is permitted. In either pursuit game the cops place themselves first, the robber then chooses a vertex, and the cops move first. The cops may share vertices. The robber wins by avoiding capture forever. In the ordinary game, entering a vertex occupied by a cop loses immediately. In the attacking version, a robber moving to an occupied neighboring vertex may eliminate one cop; if another cop also occupies that vertex, the robber is captured. On a cop turn a live cop can capture the robber by moving onto the robber's vertex. This is the convention in \cite{BLU}, in which a cop already adjacent to the robber at the beginning of a cop turn can capture it. Whenever a capture move is available we may require the actual cops to perform it instead of continuing a simulation.
+ 
+The universal comparison is
+\[
+1\le \frac{cc(G)}{c(G)}\le 2
+\]
+by Observation 1.1 of \cite{BLU}. The latter inequality is also immediate by pairing each ordinary cop with an identical backup. The question on p.~29 of \cite{BLU}, Question 7.3, asks whether the set of these ratios over connected graphs has closure $[1,2]$.
+ 
+\section{One-point sums}
+Let $X_1,\ldots,X_t$ be connected graphs, each with a specified vertex. Their one-point sum $W$ is formed from disjoint copies by identifying the specified vertices into a single vertex $v$, keeping all original adjacencies and adding no edges. Thus $X_i$ is an induced subgraph of $W$ and a move from $X_i\setminus\{v\}$ to another piece has to pass through $v$. This allows singleton pieces and $t=1$.
+\begin{lemma}\label{lem:ordinary}
+Writing $a=\max_i c(X_i)$, one has
+\[
+a\le c(W)\le a+1.
+\]
+\end{lemma}
+\begin{proof}
+Fix $i$. Collapsing every vertex outside $X_i$ to $v$ while fixing $X_i$ gives a map $p_i:V(W)\to V(X_i)$. It sends each legal move (an edge or a stay) to a legal move: edges not in $X_i$ collapse to $v$, and edges in $X_i$ remain unchanged. If $m$ cops win on $W$, then $m$ cops on $X_i$ can simulate their positions under this projection against the same robber, considered as a robber in $W$ who never leaves $X_i$. Each simulated move is legal and an eventual actual capture projects to a capture (any premature projected capture already suffices). Thus $c(X_i)\le c(W)$.
+
+For the upper bound, place $a+1$ cops at $v$. Keep one permanent guard there. A robber that chooses $v$ has already lost; any other robber must remain in its initial piece, or be caught crossing $v$. In that piece the $a$ mobile cops follow paths to a winning starting configuration of $c(X_i)$ cops; the others are unnecessary. No ordinary cop can be attacked. If an early capture occurs we are done. Otherwise, after finitely many turns the mobile cops reach the winning configuration, from which the winning strategy applies to the robber's current vertex. If that configuration is completed at the end of a cop turn, the robber's intervening move merely selects its starting vertex for the subsequent strategy. 
+\end{proof}
+\begin{lemma}\label{lem:attacking}
+Writing $b=\max_i cc(X_i)$, one has
+\[
+b-2\le cc(W)\le b+3.
+\]
+The constants are independent of the number and size of the pieces.
+\end{lemma}
+\begin{proof}
+For the lower bound, let $m=cc(W)$ and fix an index $i$. We construct a winning strategy for $m+2$ cops on $X_i$, using a winning strategy of $m$ virtual cops on $W$ and the projection $p_i$ defined in the proof of Lemma~\ref{lem:ordinary}. Give each virtual cop its own corresponding real cop, placed at the projection of its virtual starting vertex; add two further real cops that remain at $v$. 
+
+If the robber starts at $v$, then it is caught on the first cop turn (or at once under the usual convention). If the robber ever moves onto $v$ later, it can eliminate at most one of the two permanent guards and cannot escape the remaining guard. So it suffices to simulate histories in which the real robber remains in $X_i\setminus\{v\}$. The virtual robber is placed at the same actual vertices of $X_i\setminus\{v\}$ in $W$, and each real move is copied to the virtual game. The real cops corresponding to live virtual cops occupy their projections and can follow the projected virtual moves, which are legal by Lemma~\ref{lem:ordinary}. Cops with projections outside $X_i\setminus\{v\}$ occupy $v$ in the real game. 
+
+An attack in the real nontrivial history is therefore at some vertex $x\in X_i\setminus\{v\}$. Exactly the virtual cops actually at $x$ have projection $x$. Thus, if this is a noncapturing attack, the attacked real cop corresponds to a live virtual cop at the same vertex. Remove this virtual cop also. If there are multiple real cops at the vertex and the attack already results in capture, the real game is won and no further simulation is needed. No guard is attacked on the retained histories. Inductively all uncaptured real histories have valid matching virtual histories with precisely the corresponding live cops. The virtual winning strategy must capture the virtual robber in finite time, and that capture happens at a vertex of $X_i\setminus\{v\}$ so the corresponding real cop captures there as well. This proves $cc(X_i)\le m+2$. 
+
+For the upper bound, place $b+3$ cops at $v$. Leave two permanent guards there. An attack on the guard vertex cannot avoid capture, because one guard remains. Hence every noncaptured history remains in one piece. The remaining $b+1$ cops start together at $v$, and can execute entirely within the chosen piece an attacking-cop spreading strategy with at most $cc(X_i)+1$ cops. The existence of this strategy is Lemma 4.6 in \cite{BLU}; it guarantees a winning strategy from any specified common starting vertex and imposes no other constraint. Unused cops may stay at the guard vertex. A history that ever crosses into another piece loses at $v$, and in all remaining histories the mobile cops are playing the game on that piece exactly, hence win. This proves the upper bound.
+\end{proof}
+
+The source's Lemma 6.6 proves an exact lower bound for its rooted-product construction. We credit that related projection idea, but our argument only needs, and independently establishes, the uniform two-cop error for one-point sums. It explicitly handles attacks on projected cops, which an ordinary-retraction argument alone need not handle.
+
+\section{Interpolation of the full interval}
+The source supplies two key building blocks, neither of which is claimed here as a new result.
+
+First, by Theorem 3.8 of \cite{BLU}, for each positive integer $k$ there is a connected graph $A_k$ of order $O(k^4)$ satisfying
+\[
+c(A_k)=k,\qquad cc(A_k)=2k.
+\]
+
+Second, for each integer $m\ge 2$, let $D_m=A_{m-1}\boxtimes C_4$ be the strong graph product. It is connected and has $4|V(A_{m-1})|=O(m^4)$ vertices. The source's Theorem 4.3 (credited there to Nowakowski--Winkler, Neufeld--Nowakowski and Sullivan et al.) gives
+\[
+c(D_m)=c(A_{m-1})+c(C_4)-1=m.
+\]
+Here $c(C_4)=2$: one cop cannot catch a robber who keeps at the opposite vertex, while two cops starting appropriately capture. The spreading attacking cop number of $C_4$ is exactly two: both cops can start at any vertex; if the robber is adjacent they capture on their first turn, and if opposite they move together to a common adjacent vertex, from which every subsequent robber move leaves it immediately capturable (moving onto the pair is already a loss). Thus the universal inequality and Theorem 4.13 of \cite{BLU}, applied to $H=C_4$, imply
+\[
+m=c(D_m)\le cc(D_m)\le c(A_{m-1})+cc_{\rm spread}(C_4)-1=m.
+\]
+Consequently $cc(D_m)=c(D_m)=m$. The paper explicitly uses this product trick, so it is a credited ingredient, not a novel construction.
+
+\begin{theorem}\label{thm:main}
+For every real $r\in[1,2]$ and every integer $k\ge2$, there exists a connected graph $W_k$ with $O(k^4)$ vertices such that
+\[
+\left|\frac{cc(W_k)}{c(W_k)}-r\right|\le\frac7k
+\quad\text{and}\quad c(W_k)\ge k .
+\]
+In particular, the answer to Question 7.3 of \cite{BLU} is affirmative.
+\end{theorem}
+\begin{proof}
+Put $m=\lceil 2k/r\rceil$. Because $1\le r\le2$ and $k\ge2$, this is an integer with $k\le m\le2k$. Form the one-point sum
+\[
+W_k=A_k\vee D_m
+\]
+at arbitrary vertices of the two pieces. It is a connected simple graph of order
+$|V(A_k)|+|V(D_m)|-1=O(k^4)$, using $m\le2k$. Since $m\ge k$ and $m\le2k$, the maxima in the two gluing lemmas are respectively $m$ and $2k$. Therefore, writing $C=c(W_k)$ and $Q=cc(W_k)$,
+\[
+m\le C\le m+1,\qquad 2k-2\le Q\le2k+3.
+\]
+It follows by the triangle inequality that
+\begin{align*}
+\left|\frac{Q}{C}-\frac{2k}{m}\right|
+&\le \frac{|Q-2k|}{C}+
+       \frac{2k|C-m|}{Cm}\\
+&\le \frac3m+\frac{2k}{m^2}\\
+&\le\frac5k.
+\end{align*}
+The ceiling property gives $0\le m-2k/r<1$. Hence
+\[
+0\le r-\frac{2k}{m}
+=\frac{r(m-2k/r)}{m}
+\le\frac{2}{k}.
+\]
+The claimed bound follows. Sending $k$ to infinity shows that every $r\in[1,2]$ belongs to the closure. The reverse inclusion follows from Observation 1.1 and the fact that $[1,2]$ is closed.
+\end{proof}
+
+\begin{corollary}
+For every $\varepsilon\in(0,1]$ and every real $r\in[1,2]$ there exists a connected graph on $O(\varepsilon^{-4})$ vertices whose ratio differs from $r$ by at most $\varepsilon$.
+\end{corollary}
+\begin{proof}
+Choose $k=\lceil 7/\varepsilon\rceil$ in Theorem~\ref{thm:main}. The construction has a uniform order constant because the bound from the cited Theorem 3.8 is uniform in $k$ and $m-1\le2k-1$.
+\end{proof}
+
+\section{Novelty, limitations, and reproducibility}
+The target is the exact topological closure question, not a conjecture that every admissible integer pair $(c,cc)$ is realized exactly. The construction does not show that the graphs are triangle-free (Question 7.1), do not prove minimum-order bounds in Question 7.2, and gives no exact finite parameter pair outside its displayed additive windows.
+
+As of 24 December 2026, the primary source itself poses Question 7.3 and supplies the endpoint families as well as the strong-product comparison. The novelty candidate is their interpolation by a guarded cut vertex, not either endpoint or the known strong-product theorem. Targeted searches using the authors' names, title, arXiv identifier, ratio/closure, one-point sum, wedge, and attacking cop number found the source and related but not answering references. The direct World Research State catalogue (12,195 records when checked, through 22 December) returned no entries for Brendle, Lacaze-Masmonteil, arXiv:2612.35905, or Attacking Robber. Its two Ueckerdt results concern plane redrawing and surrounding cop numbers, the latter WRS-P011516-v1 explicitly referring to the different source arXiv:2302.10577. Targeted indexed searches for AIProvedWhat, World Research State and the original title/identifier did not identify an exact earlier solution. Brendle's 2025 thesis was located and checked for the closure terminology without a match. These searches do not exclude unindexed, unpublished, private, or differently phrased results; priority remains provisional. No external endorsement or formalization is claimed. The entire new argument is deterministic and symbolic, so no numerical computation or software certificate is needed. Independent reviewers should verify the original game rules, the cited ingredient numbers, and especially the attack simulation with guard cops.
+
+\begin{thebibliography}{9}
+\bibitem{BLU}
+F. Brendle, A. Lacaze-Masmonteil and T. Ueckerdt,
+\emph{The game of Cops and Attacking Robbers: when the cops need backup},
+arXiv:2612.35905v1, 21 December 2026.
+\url{https://arxiv.org/abs/2612.35905}.
+\bibitem{BFP}
+A. Bonato, S. Finbow, P. Gordinowicz, A. Haidar,
+W. B. Kinnersley, D. Mitsche, P. Pralat and L. Stacho,
+The robber strikes back.
+In \emph{Computational Intelligence, Cyber Security and Computational Models}, ICC3 (2013), 3--12.
+\end{thebibliography}
+\end{document}

@@ -18,6 +18,22 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Bahier correction companion: exact one-sided exponential-type characterization](Probability/Bahier-One-Sided-Exponential-Type-Classification-20261224/README.md)
+
+Sharp additive wrap asymptotic in minimal denominator, liminf1/limsup1+β₊ and every-width original formula iff finite one-sided exponential type. Classical CF/exponential type credited; actual-variance CLT unaffected. Internally independently audited; priority provisional.
+
+## [Cayley random maps: effective-size coupling and rare-conditioned joint limits](Probability/Cerbai-Claesson-Cayley-Effective-Size-Basin-Coupling-20261224/README.md)
+
+TV coupling of sampled forward orbits and effective size, ranked basins PD(0,1/2), joint image Gaussian and rare connectivity analysis. Arney–Bender close fixed-image-size/marginal laws, Hansen–Jaworski and classical mapping credited; novelty limited to growing-sample coupling and joint Cayley tilt. Internally independently audited; priority provisional.
+
+## [Fault-Tolerant Path on DAGs: W[1]-hardness and tight ETH exponent order](Optimization/Bentert-Fomin-Golovach-Morelle-Fault-Tolerant-Path-DAG-20261224/README.md)
+
+Answers named DAG parameter-redundancy question, unweighted DAG included, ETH excludes f(k)|I|^{o(k)} matching known XP exponent order. Prior flow and XP credited; arbitrary cyclic fixed k unresolved. Internally independently audited; priority provisional.
+
+## [Attacking cops: closure of attacking-to-ordinary cop ratios is [1,2]](Graph-Theory/Brendle-Lacaze-Masmonteil-Ueckerdt-Attacking-Cop-Ratio-Closure-20261224/README.md)
+
+Answers source Q7.3 with quantitative guarded one-point join interpolation; endpoints/families and spread strategy prior credited. Q7.1/7.2 and exact ratios not claimed. Internally independently audited; priority provisional.
+
 ## [Unmodified Ewens mesoscopic eigenvalue counts: Diophantine correction and counterexample](Probability/Bahier-Unmodified-Mesoscopic-Diophantine-Correction-20261224/README.md)
 
 Candidate correction to 2019 variance clause and deterministic log-scale CLT, and 2020 published mean/variance formulas: missing one-sided wrap harmonic term, explicit monotone Liouville widths and true-scale CLT. The original actual-variance CLT remains true. Modified Haar ensemble unaffected; not externally accepted erratum. Internally independently audited; priority provisional.
