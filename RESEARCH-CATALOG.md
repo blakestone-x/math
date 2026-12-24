@@ -298,6 +298,22 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** For convergent marginal leader and anti-leader probabilities a,b in (0,1), the sharp liminf/limsup range for joint extremes is [ab, ab(2−a−b)/(1−ab)], and every value is attainable by an explicit 2D law. Handles ties and boundary cases. Prior continuous one-sided Kendall-tail and regular graph-law lower bound credited. No external review or definitive priority claim.
 
+## [Full net completion characterization for Archimedean ordered spaces](Analysis/Cevik-Net-Completions-CIP-Full-Characterization-20261224/README.md)
+
+**Internally audited:** Complete answer to Çevik net-completion Problem 7.1: countable interpolation property (CIP) necessary without lattice hypotheses; combines with prior SOC/SDP and sufficiency to characterize universal net completability. Classical two-level tree mechanism and sequential theorem credited. No external review or definitive priority claim.
+
+## [Universal Matkowski fixed points: countably complete lattice classification](Analysis/Cevik-Matkowski-Countably-Complete-Vector-Lattice-Classification-20261224/README.md)
+
+**Internally audited:** Complete characterization for Dedekind σ-complete Archimedean vector lattices: universal property iff every principal ideal is finite-dimensional, equivalently algebraic direct sum of atomic real copies. General unrestricted pre-Riesz problem remains open; source c0 counterexample credited. No external review or definitive priority claim.
+
+## [Universal Matkowski fixed points: all Archimedean strong-unit lattices](Analysis/Cevik-Matkowski-Order-Unit-Lattice-Classification-20261224/README.md)
+
+**Internally audited:** Complete equivalence for Archimedean vector lattices with strong order unit, without uniform completeness: universal property iff order-unit norm is sequentially order-continuous. Classic C(K) almost-P/order-unit equivalence credited; original unrestricted pre-Riesz question remains open. No external review or definitive priority claim.
+
+## [Every vertex of an affine-flexible polytope belongs to a parallelogram](Geometry/Himmelmann-Schulze-Winter-Q44-Affine-Flex-Parallelogram-Every-Vertex-20261224/README.md)
+
+**Internally audited:** Proves the full affine-flex subclass of the HSW Q4.4 parallel-edge question, stronger local conclusion every vertex lies on an incident parallelogram 2-face, all dimensions d≥3. Nonaffine flex case remains open. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.
