@@ -1,0 +1,2 @@
+# Attribution-only final delta audit
+The previously audited UTF-8 source (SHA-256 05ffcb025a61899a53b305b09d3921df18bb14400525e1db8bdeae94437c2771) was changed only at four literal references from Section 6 to Section 7. The original arXiv manuscript, p. 23, labels the final conjectures Section 7. Byte-for-byte comparison after these four replacements passed. No mathematical statements, proofs, or dependencies changed. Final SHA-256 ded36f7a0841870b66d8c2b38d5560891dfa9c36352e70e0675d7918d4fe2994.

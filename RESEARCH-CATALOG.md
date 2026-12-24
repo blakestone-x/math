@@ -390,6 +390,62 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Sharp temporal total-variation convergence for the left Hammersley process](Probability/Aldous-Left-Hammersley-Sharp-Temporal-Total-Variation-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Exact dilation approximation with superexponentially small cutoff error, asymptotic TV constant C_k and sharp e^-t rate, computable via gamma derivative and truncation. Earlier qualitative coupling and gamma law explicitly prior. Companion to exact all-k stationary determinant theorem.
+
+[Manuscript PDF](Probability/Aldous-Left-Hammersley-Sharp-Temporal-Total-Variation-20261224/paper.pdf) · [Audit 1](Probability/Aldous-Left-Hammersley-Sharp-Temporal-Total-Variation-20261224/AUDIT-1.md) · [Audit 2](Probability/Aldous-Left-Hammersley-Sharp-Temporal-Total-Variation-20261224/AUDIT-2.md)
+
+## [Sharp moment threshold and logarithmic tails of the recursive-tree degree covariance mixture](Probability/Bjornberg-Mailler-Degree-Covariance-Mixture-Sharp-Moment-Tail-Threshold-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+For every nonzero Gaussian projection, fixed absolute moment finite iff q<2κ where κ≈3.53767 solves 2^κ=1+3κ; exact logarithmic tail exponent −2κ, not exact regular variation or finite-n moment convergence. Both population and deterministic count normalization. Dependency: audited degree covariance mixture; second reviewer authored base but independently audited threshold.
+
+[Manuscript PDF](Probability/Bjornberg-Mailler-Degree-Covariance-Mixture-Sharp-Moment-Tail-Threshold-20261224/paper.pdf) · [Audit 1](Probability/Bjornberg-Mailler-Degree-Covariance-Mixture-Sharp-Moment-Tail-Threshold-20261224/AUDIT-1.md) · [Audit 2](Probability/Bjornberg-Mailler-Degree-Covariance-Mixture-Sharp-Moment-Tail-Threshold-20261224/AUDIT-2.md)
+
+## [Maximum-height Gaussian fluctuations for root-doubling recursive trees](Probability/Bjornberg-Mailler-Root-Doubling-Maximum-Height-Gaussian-Fluctuations-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Exact nondegenerate Gaussian fluctuation limit at discrete event index for maximum height and its joint dependence on doubling count; sharper almost-sure log-size clock and random-time transfer. Mallein–Miłos temporal BRW prior credited; correlation claim concerns limiting joint distribution, not finite-n Pearson convergence. No actual maximum-height loglog correction claimed.
+
+[Manuscript PDF](Probability/Bjornberg-Mailler-Root-Doubling-Maximum-Height-Gaussian-Fluctuations-20261224/paper.pdf) · [Audit 1](Probability/Bjornberg-Mailler-Root-Doubling-Maximum-Height-Gaussian-Fluctuations-20261224/AUDIT-1.md) · [Audit 2](Probability/Bjornberg-Mailler-Root-Doubling-Maximum-Height-Gaussian-Fluctuations-20261224/AUDIT-2.md)
+
+## [Finite optimizers for Torri's heavy-tailed pinning variational problem](Probability/Torri-Heavy-Tailed-Pinning-Finite-Optimizer-Conjecture-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate complete affirmative answer to Torri 2016 §7: almost surely every optimizer at every finite inverse temperature selects finitely many points, all disorder/entropy exponents in (0,1). Stronger common finite atom pool for bounded temperature and all disorder subcollections; exact finite-prefix stabilization and finite breakpoints, no algorithmic certificate of cutoff. Source original continuum model/uniqueness credited.
+
+[Manuscript PDF](Probability/Torri-Heavy-Tailed-Pinning-Finite-Optimizer-Conjecture-20261224/paper.pdf) · [Audit 1](Probability/Torri-Heavy-Tailed-Pinning-Finite-Optimizer-Conjecture-20261224/AUDIT-1.md) · [Audit 2](Probability/Torri-Heavy-Tailed-Pinning-Finite-Optimizer-Conjecture-20261224/AUDIT-2.md)
+
+## [Rightmost patience-pile joint limits and a proposed correction to Aldous–Diaconis Theorem 13](Probability/Aldous-Diaconis-Rightmost-Piles-Joint-Law-Corrected-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate complete deterministic and Poissonized fixed-k joint total-variation convergence with explicit finite reverse sampler. First marginal 1+R(Pois(ξ1ξ2)), not original R(1+Pois(ξ1ξ2)); limiting one-card probability ≈0.596347, strict analytic distinction. MMS discrete edge limits and Cator–Groeneboom finite-volume reversal credited; proposed correction not author-confirmed.
+
+[Manuscript PDF](Probability/Aldous-Diaconis-Rightmost-Piles-Joint-Law-Corrected-20261224/paper.pdf) · [Audit 1](Probability/Aldous-Diaconis-Rightmost-Piles-Joint-Law-Corrected-20261224/AUDIT-1.md) · [Audit 2](Probability/Aldous-Diaconis-Rightmost-Piles-Joint-Law-Corrected-20261224/AUDIT-2.md)
+
+## [Exact thin-tube Cheeger theorem and non-overlap counterexamples in dimensions at least three](Geometry/Krejcirik-Leonardi-Vlachopulos-Riemannian-Thin-Tubes-Self-Cheeger-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate positive theorem for sufficiently thin metric tubes around compact smooth boundaryless embedded submanifolds in smooth Riemannian ambient, all codimensions: unique self-Cheeger optimizer, exact V'/V. Euclidean nonoverlap does not suffice in d≥3, smooth counterexamples answer KLV 2019 question negatively; d≤2 curve cases prior. Minlend perturbed geodesic balls credited, not exact arbitrary larger radius formula. v4 prior citation delta only.
+
+[Manuscript PDF](Geometry/Krejcirik-Leonardi-Vlachopulos-Riemannian-Thin-Tubes-Self-Cheeger-20261224/paper.pdf) · [Audit 1](Geometry/Krejcirik-Leonardi-Vlachopulos-Riemannian-Thin-Tubes-Self-Cheeger-20261224/AUDIT-1.md) · [Audit 2](Geometry/Krejcirik-Leonardi-Vlachopulos-Riemannian-Thin-Tubes-Self-Cheeger-20261224/AUDIT-2.md)
+
+## [Positive-drift Gaussian longest increasing subsequences: computable coefficient and nondegenerate CLT](Probability/Mendonca-Positive-Drift-Gaussian-LIS-Limit-CLT-Computable-Coefficient-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate answers fixed-drift coefficient and Gaussian fluctuations in Mendonça §VI.2/VII via stationary cut blocks and local reward approximation; strict record gain and small-drift logarithmic exponent one. Peres points of increase and ABP zero-drift bound credited. Singular ratio a(μ)/μ remains open, no elementary coefficient or exact slow factor claimed.
+
+[Manuscript PDF](Probability/Mendonca-Positive-Drift-Gaussian-LIS-Limit-CLT-Computable-Coefficient-20261224/paper.pdf) · [Audit 1](Probability/Mendonca-Positive-Drift-Gaussian-LIS-Limit-CLT-Computable-Coefficient-20261224/AUDIT-1.md) · [Audit 2](Probability/Mendonca-Positive-Drift-Gaussian-LIS-Limit-CLT-Computable-Coefficient-20261224/AUDIT-2.md)
+
 ## [Polynomial upper gaps for common subtrees of all affine preferential attachment trees](Probability/Baumler-et-al-Affine-PA-Common-Subtree-Polynomial-Gap-20261224/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.

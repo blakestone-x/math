@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Joint limit laws for the rightmost patience piles and a correction to the classical one-pile formula}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Aldous and Diaconis (Bull. Amer. Math. Soc. 36 (1999), Section 5.4) state a distributional limit for the rightmost pile size in patience sorting at a Poissonized sample size, but leave convergence at the deterministic sample size unresolved. Their 1993 notes additionally suggest a limit process of all rightmost pile sizes. We prove joint convergence for every fixed number of rightmost piles, at deterministic and Poissonized sample sizes, by combining the discrete-event edge Poisson limits of Marciniak--Ma\'slanka--\'Sniady (2023) with a finite-window localization argument for the trajectories of the newest piles. A finite-volume stationary reversal then gives an explicit joint sampler for the consistent limits. Its first coordinate is $1+R(\mathcal P(\xi_1\xi_2))$, not the formula $R(1+\mathcal P(\xi_1\xi_2))$ stated in 1999; the difference concerns the initial record at pile creation. We derive the corrected formula directly, without using the claimed Poissonized limit as a premise. Our proof does not assume monotonicity of the rightmost pile size or interpolate directly on the random sample-size scale.
+\end{abstract}
+
+\section{Statement and prior}
+Apply the greedy patience sorting rule to $n$ independent uniform $(0,1)$ marks in their sampled order: a mark replaces the leftmost pile top above it, or creates a new rightmost pile if none is above it. Each pile retains all cards ever assigned to that pile. Relative order of the marks is a uniform permutation. Let $L_n$ be the number of piles, equivalently the longest increasing subsequence length, and let $R_n^{(i)}$ be the size of the $i$th-from-rightmost pile at step $n$, set to zero if fewer than $i$ piles exist. Write $R_n=R_n^{(1)}$.
+
+Aldous--Diaconis \cite[Theorem 13 and discussion following it, Section 5.4, pp.~428--429]{AD99} state for an independent Poisson variable $N(t)$ of mean $t$ that $R_{N(t)}$ converges in law, and explicitly leave existence of the un-Poissonized limit unresolved. Their proposed Poissonized limit is the number of records in a random permutation of size $1+\mathcal P(\xi_1\xi_2)$, where $\xi_1,\xi_2$ are independent unit exponentials and, given them, $\mathcal P$ is a Poisson variable with their product as mean. The same question and proposed law appear in their 1993 notes \cite[Section 2.4, Theorem 17]{AD93}, where they also suggest a limit process for the sequence of $i$th-from-rightmost pile sizes, for arbitrary fixed $i$. Their record variable is defined in \cite[Section 5.1, p.~426]{AD99} as the ordinary number of lower records of a uniformly random permutation; this has the same distribution as the number of upper records by reversing all ranks. We use that convention throughout, setting $R(0)=0$.
+
+\begin{theorem}
+For every fixed integer $k\ge1$, the vector $(R_n^{(i)})_{1\le i\le k}$ converges in distribution, in fact in total variation on $\mathbb N_0^k$, at deterministic integer $n\to\infty$. The limiting law is supported on $\mathbb N^k$. These limits are consistent and define an infinite sequence of positive integer pile sizes; the same joint limits hold at independent Poissonized sample sizes tending to infinity. An exact sampler of the limiting $k$-vector is:
+\begin{enumerate}
+\item Generate independent unit exponentials $E_1,\ldots,E_k$ and $T_1',\ldots,T_k'$. Place ordered tagged particles at $-E_1,-(E_1+E_2),\ldots,-(E_1+\cdots+E_k)$, indexed by their initial rank from the right. Start each counter at one.
+\item Set $G_k=E_1+\cdots+E_k$ and $T_j=T_1'+\cdots+T_j'$. Generate an independent unit-intensity Poisson point process in $[-G_k,0]\times[0,T_k]$. At each such mark in chronological order move the nearest surviving tagged particle strictly to its left to the mark's position, increasing that particle's counter by one; if no tagged particle is to its left, ignore the mark.
+\item At each time $T_j$, remove the rightmost surviving tagged particle and record its counter. The ordered removed counters, for $j=1,\ldots,k$, have the limiting joint law.
+\end{enumerate}
+In particular the first marginal is
+\[
+ R_n^{(1)}\ \Longrightarrow\ 1+R(\mathcal P(\xi_1\xi_2)),
+ \tag{A}
+\]
+where $R(m)$ is the ordinary number of records in an independent uniform permutation of size $m$, with $R(0)=0$. This differs from $R(1+\mathcal P(\xi_1\xi_2))$ in the 1999 statement.
+\end{theorem}
+
+We use two specific results of Marciniak--Ma\'slanka--\'Sniady \cite{MMS}, which concern the exact deterministic sample size. First, their Corollary 1.4 at $w=1$ and one row gives convergence of the rescaled pile-top point process
+\[
+ \{\sqrt n (x-1):x\text{ a pile top after }n\text{ marks}\}
+\]
+to a unit-intensity Poisson process on the negative half-line. Second, their Theorem 1.1 for the longest row of the recording tableau gives convergence of the number of newly created piles in any terminal window of $\lfloor a\sqrt n\rfloor$ steps to a Poisson variable of mean $a$, for every fixed $a>0$. These two conclusions are not assumed independent, nor are we claiming either of them as new. In RSK terminology the first-row insertion entries are exactly the current patience pile tops, while growth in the first row occurs exactly at creation of a new pile. We prove a trajectory localization that is not merely a one-time application of either theorem.
+
+\section{A deterministic localization lemma}
+Fix an integer $k\ge1$. Work in a finite spatial interval $[-b,0]$ and finite time interval $[0,a]$. Start with a finite simple configuration of particles in that interval, with no marks coinciding with any particle or other mark's spatial coordinate. At each interior mark $y\in[-b,0]$, move the first particle to its right to $y$, or create a new rightmost particle there if no such particle exists. Additionally permit arbitrary sink events, each removing the leftmost particle if one exists (an empty-system sink is ignored). Compare this dynamics with the no-sink process from the same initial configuration using exactly the same interior marks. Let $K$ be the number of successful sinks in the full time interval, and let $J$ be the longest strictly increasing subsequence length of the interior marks in chronological order. Let $H_0(x)$ be the initial number of particles in $[-b,x]$.
+
+\begin{lemma}
+If
+\[
+ H_0(-b/2)>K+J,\qquad H_0(0)-H_0(-b/2)>J+k,
+ \tag{1}
+\]
+then the two particle systems have identical configurations in $(-b/2,0]$ throughout the time interval, including immediately before and after each event. Both have at least $k+1$ particles in that right half throughout. Moreover every new-pile creation and every replacement of any of the last $k$ piles in either system occurs at an interior mark in the right half, and these events, including the replaced pile's rank from the right, occur identically in the two systems.
+\end{lemma}
+\begin{proof}
+Define the height of the sink process at position $x$ and current time as its number of particles in $[-b,x]$ plus the number $S$ of successful sinks so far. Define the no-sink height as its ordinary number of particles in $[-b,x]$. Heights start at the same nondecreasing integer-valued function $H_0$.
+
+For an interior mark $y$, a height $H$ changes to $\max(H(x),H(y^-)+1)$ at every $x\ge y$ and stays unchanged at $x<y$. Indeed moving the first particle above $y$ raises the height by one between the new and old positions, and leaves it unchanged beyond the old position; creation is the same formula if there is no such old position. A successful sink increases the baseline $S$ by one, and changes the sink height everywhere to $\max(H(x),S)$ with the updated $S$: it removes the first particle and hence offsets the baseline increase precisely from that particle onwards. These formulas also show directly that the sink height is everywhere at least the no-sink height.
+
+The max-plus formulas can be unrolled along the finite chronological list of events. Contributions to a height are either an initial height followed by a chain of temporally later interior marks with strictly increasing spatial coordinates up to $x$, or a sink baseline followed by such a chain. In fact an interior increment uses the left-limit value $H(y^-)$, so its predecessor mark must lie strictly to its left; retaining a previous height contributes no new increment. This description follows by induction on events, starting with the initial contributions $H_0(z)$ for $z\le x$; sink events add only a baseline constant at all positions. All chains have length at most $J$. In the no-sink process, the initial-type contributions are exactly those in the actual process that start from the initial height. All sink-type contributions are at most $K+J$, so uniformly through time,
+\[
+ H_{\rm no}(x)\le H_{\rm sink}(x)\le
+ \max(H_{\rm no}(x),K+J).
+\tag{2}
+\]
+Likewise $H_{\rm no}(x)\le H_0(x)+J$, and $H_{\rm no}(x)\ge H_0(x)$ since interior heights never decrease.
+
+When $x\ge-b/2$, condition (1) ensures $H_{\rm no}(x)\ge H_0(-b/2)>K+J$, and hence equality of heights by (2). Height increments in space are the particle positions (the sink baseline is independent of $x$), proving equality of configurations in the right half. The number in that half is at least $H_0(0)-H_0(-b/2)-J\ge k+1$ by the no-sink bounds and (1). A mark at or to the left of $-b/2$ cannot create a new pile or change any of the last $k$ piles when there are at least $k+1$ particles strictly to its right: it must select a particle no farther right than the $(k+1)$st from the right. A sink cannot remove any of the last $k$ particles under this condition either. All events affecting the last $k$ piles therefore occur at marks in the right half, where the systems have the same ordered positions before the event. The update, its classification as replacement or creation, and its rank from the right consequently agree. This proves the lemma.
+\end{proof}
+
+\section{Finite terminal windows}
+Keep $k$ fixed. Fix $a>0$ and let $m_n=n-\lfloor a\sqrt n\rfloor$. Only sufficiently large $n$ are used so $m_n\ge1$. Starting at step $m_n$, observe the last $\lfloor a\sqrt n\rfloor$ marks in time coordinates $(j-m_n)/\sqrt n\in(0,a]$ and spatial coordinates $\sqrt n(\xi_j-1)\in[-\sqrt n,0]$. Fix $b>0$; subsequently $n\to\infty$ first, then $b\to\infty$ with $a$ fixed. For $n>b^2$, retain only the slice $[-b,0]$ of the true initial pile tops and interior marks. An original mark left of the slice either leaves the slice unchanged, or moves its leftmost particle outside the slice. These latter events are exactly sinks. A successful sink cannot create a new particle in the slice. Every original new-pile birth lies inside the slice if the slice is nonempty at that time.
+
+Let $N_0,N_1,Z$ denote, respectively, the numbers of true pile tops in $[-b,0]$ at the beginning and end of this window, and the total number of true new-pile births anywhere during the window. The number $K$ of successful sinks satisfies the deterministic inequality
+\[
+ K\le N_0+Z-N_1,
+\tag{3}
+\]
+because an interior birth adds one, interior replacements preserve the number of slice particles, and sinks remove one. The only way for the true slice to gain one particle is an interior birth, a subset of the original new-pile births (when no slice particle is above an interior mark, no particle outside the slice can be above it). Thus (3) holds even if the slice has been empty.
+
+By \cite[Corollary 1.4]{MMS}, for fixed $b$ we have $N_0,N_1\Rightarrow\mathrm{Pois}(b)$ individually. The first convergence uses $m_n$ in place of $n$, but $\sqrt{n/m_n}\to1$ and limiting Poisson points have no atoms at the endpoints. The initial counts in each half of the slice likewise converge to Poisson variables of mean $b/2$. By \cite[Theorem 1.1]{MMS}, $Z\Rightarrow\mathrm{Pois}(a)$. These statements immediately imply that in the successive limits $n\to\infty$ then $b\to\infty$,
+\begin{equation}
+ \begin{split}
+ K/b&\longrightarrow0\quad\text{in probability},\\
+ N_{0,\rm left}/b,\ N_{0,\rm right}/b&\longrightarrow1/2\quad\text{in probability}.
+ \end{split}
+\tag{4}
+\end{equation}
+Here and below successive convergence in probability means the limsup of the exceptional probabilities as $n\to\infty$, followed by $b\to\infty$, is zero. For the first assertion use (3) and $N_0/b,N_1/b\to1$, $Z/b\to0$; only marginal tightness/concentration and a union bound are needed. No independence between beginning and end configurations is assumed.
+
+Let $J$ be the longest increasing chain of retained marks. Its size is also $o(b)$ in the same successive limits. One elementary proof, valid directly for the finite discrete input, counts increasing chains of length $r$: each choice of $r$ among the last $\lfloor a\sqrt n\rfloor$ indices has chance $(b/\sqrt n)^r/r!$ of all marks lying in the slice and being strictly increasing. Thus
+\[
+ P(J\ge r)\le {\,\lfloor a\sqrt n\rfloor\choose r}
+                  \frac{(b/\sqrt n)^r}{r!}
+ \le \frac{(ab)^r}{(r!)^2}.
+\]
+For fixed $\eta>0$, take $r=\lceil\eta b\rceil$, and use $r!\ge(r/e)^r$; the bound tends to zero as $b\to\infty$, uniformly in sufficiently large $n$. Combining this with (4) shows that (1) holds with probability tending to one in the successive limits.
+
+In particular the lemma applies to the true sliced process (with the actual sinks) and the no-sink simulation from the truncated initial configuration: their entire last-$k$-pile event histories in the window agree on this high-probability event. The true slice has at least $k+1$ particles in its right half throughout, so every true last-$k$ update and true new-pile creation is indeed classified by the sliced system just as in the original full interval. A true mark left of $-b$ cannot affect the last $k$ piles when at least $k+1$ particles are inside the slice, and every true mark in the slice is analyzed by the same rule as in the original process.
+
+\section{Convergence of the terminal functional}
+For the fixed window length $a$, define a variable $Q_n^a$ as follows. If there were fewer than $k$ new-pile creations during the window, set $Q_n^a$ to the all-zero vector (a sentinel). Otherwise retain the last $k$ creation events, ordered from the most recent backward. For each retained creation, start its counter at one and increment it on every subsequent replacement of that same pile. A creation inserts a new pile of rank one from the right and increases all older ranks by one; a replacement leaves ranks unchanged. Each retained pile is necessarily among the last $k$ from its birth until the window ends, because at most $k-1$ newer piles are born. Thus its counter can be reconstructed solely from the last-$k$ event history and the birth ranks. At the window end these counters, ordered from the right, are exactly $(R_n^{(i)})_{1\le i\le k}$, since every retained pile's entire history has occurred in the window. Define $Q_n^{a,b}$ by the identical convention on the no-sink truncated simulation. The preceding lemma proves
+\begin{equation}
+ \lim_{b\to\infty}\limsup_{n\to\infty}P(Q_n^a\ne Q_n^{a,b})=0 .
+\tag{5}
+\end{equation}
+
+For fixed $a,b$, the distribution of $Q_n^{a,b}$ converges as $n\to\infty$. To justify this, the initial truncated pile-top process converges to a unit-intensity Poisson process on $[-b,0]$ by \cite[Corollary 1.4]{MMS}. The future interior-mark process converges independently to unit-intensity Poisson points on $[-b,0]\times[0,a]$. This follows directly from the independent uniform input: each future time index is retained with probability $b/\sqrt n$, with conditional spatial coordinate uniform on $[-b,0]$. For disjoint time and spatial rectangles the joint Laplace transform is a product over time indices with factors $1+O(n^{-1/2})$; taking logarithms and Riemann sums gives the independent Poisson counts with the corresponding rectangle areas. The same calculation with continuous nonnegative test functions gives the point-process convergence, or equivalently one may use the usual law of rare events on a deterministic time grid. Independence from the initial configuration holds for every $n$ because future iid marks are independent of all previous marks. Therefore it also holds in the joint limit.
+
+The two limiting configurations in the compact spatial slice and time rectangle are almost surely finite, with no spatial coincidences between any particles and marks, no equal mark times, and no points at fixed slice endpoints or the window's time endpoints. Under convergence of finite simple point configurations with these properties, locally the counts and orders of all points stabilize (use disjoint small neighborhoods around all points). The truncated algorithm uses only strict spatial comparisons and chronological order, and the sentinel vector and its counters use only creation/replacement classifications and ranks. Consequently this integer-vector-valued functional is continuous at every such limiting configuration. This proves the asserted distributional convergence of $Q_n^{a,b}$, including the case where the initial slice is empty. For fixed $a,b$ the sequence is tight, as it is bounded by the number of retained marks.
+
+For clarity, (5) then implies convergence of $Q_n^a$ without presupposing a limiting process on the infinite half-line. Write $\mu_{a,b}$ for the distributional limit of $Q_n^{a,b}$. On the countable discrete set $\mathbb N_0^k$, weak convergence of probability measures implies total-variation convergence: point probabilities converge, and choose a finite set with limiting mass arbitrarily close to one to control the complementary tail. Thus for any $b,b'$,
+\[
+ \|\mu_{a,b}-\mu_{a,b'}\|_{\rm TV}
+ \le\limsup_{n\to\infty}
+ [P(Q_n^a\ne Q_n^{a,b})+P(Q_n^a\ne Q_n^{a,b'})].
+\]
+By (5) the laws $\mu_{a,b}$ are Cauchy in total variation as $b\to\infty$, and hence have a probability-law limit $\mu_a$ on $\mathbb N_0^k$ (identify them with unit-norm nonnegative $\ell^1$ vectors). The same approximation proves $\mathcal L(Q_n^a)\to\mu_a$ in total variation for fixed $a$.
+
+Finally $Q_n^a$ and the true vector $(R_n^{(i)})_{i\le k}$ can differ only when $Z<k$. By the discrete-event Poisson limit in \cite[Theorem 1.1]{MMS},
+\[
+ P(Z<k)\longrightarrow e^{-a}\sum_{j=0}^{k-1}\frac{a^j}{j!}\longrightarrow0
+ \quad(a\to\infty).
+\]
+The laws $\mu_a$ are therefore Cauchy in total variation as $a\to\infty$: for two $a,a'$ use the true joint vector in the triangle inequality and take $n\to\infty$. They converge to a probability law $\mu^{(k)}$, with the true joint vector converging to it in total variation by the same approximation. The chance of any zero coordinate tends to zero since $Z\ge k$ implies all $k$ piles exist and their probability of nonexistence is bounded by the preceding Poisson tail for every $a$. The limiting laws for different $k$ are consistent under coordinate projection since the finite-$n$ vectors are. The standard countable product extension theorem defines the resulting infinite sequence with positive integer coordinates.
+
+If $N(t)$ is an independent Poisson variable with mean $t$, then $N(t)\to\infty$ in probability, so deterministic-index convergence implies convergence of the Poissonized joint vector to $\mu^{(k)}$ (set all sizes at sample size zero to zero). This follows by averaging the deterministic-index laws and bounding finitely many small-index terms by $P(N(t)<n_0)\to0$. This proves joint convergence at both indices independently of the proposed one-dimensional formula in \cite{AD99}.
+
+\section{Stationary finite-volume reversal and explicit joint law}
+We derive the announced law by an elementary finite-volume balance argument. This finite-volume Hammersley source/sink stationarity and reversal are classical: Cator--Groeneboom \cite[Section 3, particularly their finite-configuration generator and Burke theorem]{CG} give the corresponding reversal with general intensity. We supply an elementary balance proof to specify precisely the unit boundary rates and successful-sink conventions needed here; stationarity and reversal themselves are not claimed as new.
+
+Fix $b>0$. On $[-b,0]$ use the forward interior-mark dynamics of the localization lemma, with marks a unit-rate space--time Poisson process, and add independent rate-one left-sink events. A sink removes the leftmost particle if there is one, and otherwise does nothing. The state is a finite simple ordered configuration. Let $\nu_b$ be the unit-intensity Poisson point-process law on $[-b,0]$. Its density on the chamber $-b<x_1<\cdots<x_m<0$ with respect to ordered $m$-dimensional Lebesgue measure is exactly $e^{-b}$, for every $m\ge0$ (the empty chamber has mass $e^{-b}$). There is no additional factorial because these are ordered coordinates.
+
+Consider a reverse kernel with interior marks of rate one, moving the nearest particle strictly to the \emph{left} of a mark to that mark; if no particle is to the left, the mark creates a new leftmost particle. Its independent rate-one sink events remove the rightmost particle, or do nothing at emptiness. We now check the finite-volume adjoint identity of the forward and reverse transition rates with respect to $\nu_b$.
+
+For a forward interior replacement, an old coordinate $x_i$ is changed to $y\in(x_{i-1},x_i)$, with $x_0=-b$ and rate $dy$. In the new configuration a reverse mark at the old $x_i$ moves the particle from $y$ back to $x_i$: $y$ is the nearest particle to its left since the next old coordinate is above $x_i$. Swapping the old and new coordinate variables interchanges $dx_i\,dy$ with $dy\,dx_i$ under the common density $e^{-b}$, so their state--transition measures agree. For a forward right birth at $y>x_m$ (or any $y$ at emptiness), the transition measure is $e^{-b}dx_1\cdots dx_m\,dy$. This equals the measure of the reverse rightmost removal at rate one from the ordered configuration $(x_1,\ldots,x_m,y)$, whose stationary density is $e^{-b}$. Likewise forward leftmost removal at rate one is the reverse left birth with intensity $dy$ for $y<x_1$, including the empty chamber. These transformations cover all nontrivial transitions, with boundary coincidences a zero-measure set. At emptiness the sink is a self-loop in both kernels. Both processes can be constructed with a total event clock of rate $b+1$, with mark type independently chosen: interior events at rate $b$ with uniform position, and sinks at rate one. Consequently the off-diagonal balance identities and identical self-loop give the adjoint identity also for their stochastic single-event transition kernels.
+
+In particular the forward and reverse kernels both preserve $\nu_b$: integrate either side of the adjoint identity over one state variable and use total outgoing mass one for the other kernel. The number of events in every finite time interval is finite almost surely. The adjoint identity for successive transitions, together with reversal invariance of the homogeneous Poisson event clock, establishes the following path reversal: the forward process over $[0,a]$ started from $\nu_b$, when read from time $a$ back to zero, has the law of the reverse process started from $\nu_b$, with the independent rate-one sink and unit-rate interior clocks described above. One can retain the jump types in this identity because the three transition classes above match separately; empty self-loops also match. There is no infinite-volume stationarity assumption in this argument.
+
+We next relate this finite stationary trajectory to the limiting terminal-window law $\mu_a$ from the previous section. On the same initial $\nu_b$ configuration and interior marks, compare the finite stationary forward process to its no-sink version. The latter is exactly the limiting fixed-$(a,b)$ simulation with law $\mu_{a,b}$. For the stationary process, let its terminal functional be the vector of sizes (birth plus replacements) of the final last $k$ particles if they all were created during the window, and the all-zero sentinel otherwise. Each particle retains its identity under replacements and disappears if removed by a sink. This function is well defined even when the finite system is empty, by using the sentinel.
+
+The number $K$ of successful sinks here is at most an independent $\mathrm{Pois}(a)$ variable, and the initial half-slice counts are both $\mathrm{Pois}(b/2)$. The longest increasing chain of interior marks has the same bound $P(J\ge r)\le (ab)^r/(r!)^2$: for a Poisson rectangle of mean $ab$, the expected number of chronologically ordered $r$-subsets is $(ab)^r/r!$, each has spatial increasing probability $1/r!$. Thus (1) holds with probability tending to one as $b\to\infty$ for fixed $a,k$. On that event every last-$k$ creation and replacement agrees in both systems by the localization lemma. A successful left sink cannot remove any of the last $k$, since there are always at least $k+1$ particles in the right half. Consequently their terminal functionals agree: if at least $k$ births occurred, the last $k$ births are precisely the final last $k$ particles in both systems, with identical counters; if fewer births occurred, at least one final last-$k$ particle predates the window, and both functions are sentinel. The total-variation distance between the stationary forward terminal functional and $\mu_{a,b}$ therefore tends to zero as $b\to\infty$. The latter law tends to $\mu_a$ by the previous argument.
+
+Read the stationary trajectory backward. If there are at least $k$ particles at its time-zero reversed state (the forward terminal state), tag the last $k$ initial particles by their ranks from the right. Each reverse replacement preserves identity and order; a left birth creates a particle strictly to their left. No left-born particle or existing untagged particle can cross a tagged particle, since a reverse jump changes the nearest-left particle at a mark to a position strictly below its right neighbor, if there is one. The rightmost sink therefore removes these initial tagged particles in their initial order at the first $k$ sink times, all of which are successful because at least $k$ initial particles exist. A reverse removal of one of these tagged particles is exactly its forward creation. Before this removal, every reverse jump of that particle corresponds to one forward replacement of its pile, and its forward size is one plus the total of these replacements from its creation to the terminal state. If the first $k$ reverse sink times occur within the window, all final last-$k$ particles were created within it and these counters are exactly the stationary terminal functional.
+
+One may couple the initial $\nu_b$ configuration by restricting a unit Poisson process on the negative half-line to $[-b,0]$. Its first $k$ positions measured from the boundary are the negative partial sums of iid $\mathrm{Exp}(1)$ increments $E_1,\ldots,E_k$ whenever $G_k=E_1+\cdots+E_k<b$. The first $k$ reverse sink times are independent partial sums of iid $\mathrm{Exp}(1)$ times $T'_1,\ldots,T'_k$, independent also of the mark process and the initial configuration. A tracked particle moves only right, so every mark affecting any tracked particle is in the spatial interval $[-G_k,0]$. Furthermore any mark within this interval either moves the nearest tracked particle on its left, if such a tracked particle exists, or acts only on untagged particles or creates a leftmost particle if no such tracked particle exists. This is because every untagged particle remains strictly to the left of every surviving tagged particle. Thus the counters and their removal times up to the first $k$ sinks are determined exactly by the restricted mark process in the rectangle $[-G_k,0]\times[0,T_k]$ and the $k$ tags, as in the theorem's sampler. Conditioned on the independent $G_k,T_k$, this rectangle contains an ordinary unit-intensity Poisson process. Simultaneous clock events or coincident spatial coordinates have probability zero.
+
+For fixed $a$, on the event $G_k<b$ and $T_k\le a$ the reversed stationary finite-volume functional equals the sampler's counters. On $G_k<b$ and $T_k>a$, at least one tagged particle has no reverse removal before backward time $a$, so it predates the forward window and the functional is sentinel; this follows also by the path reversal matching the creation/removal types. The remaining event $G_k\ge b$ has probability tending to zero as $b\to\infty$. Letting $b\to\infty$ shows that $\mu_a$ is the law of the sampler with sentinel used when $T_k>a$. Letting $a\to\infty$ gives its full law because the sum $T_k$ of finitely many exponential times is finite almost surely. Since $\mu_a\to\mu^{(k)}$, the sampler is the exact deterministic- and Poisson-index limit.
+
+\section{The first marginal and the 1999 formula}
+For $k=1$, the initial distance from the right boundary is a unit exponential $\xi_1=E_1$, and the first sink time is an independent unit exponential $\xi_2=T'_1$. A tagged particle moves right precisely when a mark is strictly above its current position. All marks that could ever do so lie in the rectangle $[-\xi_1,0]\times[0,\xi_2]$. The number $M$ of these marks is $\mathrm{Pois}(\xi_1\xi_2)$ conditional on $\xi_1,\xi_2$; their spatial coordinates, read in temporal order, are iid uniform over that interval conditional on $M$. A jump is made exactly at an upper record among these $M$ spatial coordinates: the initial tagged position is the left edge, and after each jump the current coordinate is their running maximum. Thus the number of reverse jumps is $R(M)$, where $R(0)=0$. The forward size includes its creation, giving exactly $1+R(M)$ and proving (A).
+
+This is not the same distribution as $R(1+M)$ stated by Aldous--Diaconis \cite[Theorem 13]{AD99}. For instance, our limiting probability of size one is
+\[
+ P(1+R(M)=1)=P(M=0)=E e^{-\xi_1\xi_2}
+ =\int_0^\infty\frac{e^{-x}}{1+x}\,dx
+ \simeq0.59634736.
+\]
+In contrast, for an ordinary uniform permutation of size $m+1$ the probability of exactly one record is $1/(m+1)$, because the first entry must be the global record. The stated 1999 law consequently has size-one probability
+\[
+ E\frac1{1+M}>P(M=0)
+\]
+strictly, since $P(M\ge1)>0$. The strict inequality provides an analytic separation of the two laws without needing decimal evaluation or simulation. The source's numerical table gives a size-one probability near $0.744$; our result predicts a different limit. This is a mathematical correction to the stated formula under its ordinary record-count and rightmost-pile conventions. It has not been confirmed by the source authors.
+
+As a non-rigorous reproducibility check, 2,000 pseudo-random Fisher--Yates permutations of size 10,000, generated with a seeded 32-bit xorshift generator and rejection sampling of bounded draws, gave rightmost-size counts $(1183,555,177,62,18,5)$ for sizes $1$ through $6$ and zero for larger sizes. This agrees qualitatively with the corrected formula and is not used in its proof.
+
+\section{Novelty and scope}
+The proposed Poissonized formula and the distributional question are explicitly due to Aldous--Diaconis. The 2023 results of Marciniak--Ma\'slanka--\'Sniady provide the exact discrete-index marginal limits of local pile tops and pile births, and are credited in full. We do not claim those local limits, the Hammersley source/sink stationarity and finite-volume reversal of Cator--Groeneboom \cite[Section 3]{CG}, or standard stationary reversal techniques as new. Our candidate contribution is the trajectory localization with sinks, the resulting deterministic- and Poisson-index joint limit and the explicit reverse sampler, including the 1999 paper's rightmost-pile question, the 1993 notes' suggested sequence limit and the corrected one-coordinate formula. In particular, the proof needs neither a local-process stationarity assumption nor independence of the end configuration and birth count. This is distinct from the central-pile mean and variance conjecture elsewhere in \cite{AD99}. The sampler is an explicit simultaneous law for every finite vector; no additional closed-form joint mass formula, convergence rates, or finite-size moment convergence are asserted.
+
+Indexed searches on December 24, 2026 for the rightmost patience pile limit and de-Poissonization, including targeted WRS/LeftToSolve terms, did not locate the same correction or joint theorem. Direct LeftToSolve API searches returned an inaccessible response in the available search interface, while its public GitHub repository and the author's research repository returned zero code matches for the exact phrase query 'rightmost pile' and no relevant commit. Thus priority remains provisional pending a successful direct registry gate and external review.
+
+\begin{thebibliography}{9}
+\bibitem{AD99} D. Aldous and P. Diaconis, Longest increasing subsequences: from patience sorting to the Baik--Deift--Johansson theorem, Bull. Amer. Math. Soc. 36 (1999), 413--432, \url{https://doi.org/10.1090/S0273-0979-99-00796-X}.
+\bibitem{AD93} D. Aldous and P. Diaconis, Patience Sorting, Longest Increasing Subsequences and a Continuous Space Analog of the Simple Asymmetric Exclusion Process, unfinished notes, July 8, 1993, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/patience.pdf}.
+\bibitem{MMS} M. Marciniak, \L. Ma\'slanka and P. \'Sniady, Poisson limit theorems for the Robinson--Schensted correspondence and for the multi-line Hammersley process, Adv. Appl. Math. 145 (2023), 102478; \url{https://doi.org/10.1016/j.aam.2022.102478}; \url{https://arxiv.org/abs/2005.13824v3}.
+\bibitem{CG} E. Cator and P. Groeneboom, Hammersley's process with sources and sinks, Ann. Probab. 33 (2005), 879--903; \url{https://doi.org/10.1214/009117905000000053}; \url{https://arxiv.org/abs/math/0506590}.
+\end{thebibliography}
+\end{document}

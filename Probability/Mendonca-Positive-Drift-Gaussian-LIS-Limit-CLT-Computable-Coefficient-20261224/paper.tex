@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Limit laws and a computable coefficient for the longest increasing subsequence of a positive-drift Gaussian walk}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For iid Gaussian increments of unit variance and fixed positive drift $\mu$, we prove the law of large numbers and a nondegenerate central limit theorem for the longest increasing subsequence $L_n$ of the first $n$ walk positions. This rigorously establishes the positive-drift limit laws observed numerically by Mendon\c ca (arXiv:2605.29185v2). The exact linear coefficient is an expectation of a stationary local reward between consecutive global cut points; we give a finite Gaussian integral approximation with stretched-exponentially small error for each fixed drift. A stationary covariance series gives the variance, and an exchangeable block-permutation argument proves it is strictly positive. We further show that the small-drift coefficient obeys $a(\mu)=\mu^{1+o(1)}$, using the zero-drift bound of Angel--Balka--Peres and Gaussian change of measure. In particular a smaller fixed fractional power of $\mu$ cannot describe the small-drift coefficient or fluctuation excess. We do not determine the remaining slowly varying factor or decide whether $a(\mu)/\mu$ diverges.
+\end{abstract}
+
+\section{Statement and context}
+Take iid $\xi_i\sim{\cal N}(\mu,1)$ with $\mu>0$, let $S_i=\sum_{j=1}^i\xi_j$ and $S_0=0$, and define $L_n$ as the maximum length of a strictly increasing subsequence of $(S_1,\ldots,S_n)$. This is exactly the walk LIS in \cite{M}, equations (1)--(3), with its parameter $p=\Phi(\mu)>1/2$. The source numerically finds linear mean growth and asymptotically Gaussian-looking fluctuations for fixed positive drift and asks for the coefficient $a(p)$; it also leaves the precise small-drift scale open (Sections VI.2 and VII). Throughout our paper write $a(\mu)$ for that same coefficient as a function of drift.
+
+\begin{theorem}
+For each $\mu>0$ there are constants $a=a(\mu)>0$ and $\sigma^2=\sigma^2(\mu)>0$ such that
+\[
+ L_n/n\to a \quad\text{almost surely and in every finite positive moment},
+ \qquad E L_n=an+O(1),
+ \qquad \frac{L_n-an}{\sqrt n}\Longrightarrow{\cal N}(0,\sigma^2),
+ \qquad \operatorname{Var}(L_n)/n\to\sigma^2 .
+\]
+The coefficient is given by the stationary expectation (4) below, with a finite Gaussian integral approximation of error at most $C_\mu e^{-c_\mu\sqrt R}$ at radius $R$. The variance is given by an absolutely convergent covariance series. Furthermore, writing $\lambda(\mu)$ for the known record coefficient,
+\[
+ \lambda(\mu)<a(\mu)\le\Phi(\mu),\qquad
+ a(\mu)=\mu^{1+o(1)}\quad(\mu\downarrow0).
+\]
+Here the last assertion means $\log a(\mu)/\log\mu\to1$. We do not claim $a(\mu)\asymp\mu$, nor disprove a diverging slowly varying factor in $a(\mu)/\mu$.
+\end{theorem}
+
+\section{Global cuts and their tail bounds}
+Extend the increments to a two-sided iid sequence indexed by all integers and define positions on the two-sided walk by $S_i-S_{i-1}=\xi_i$, $S_0=0$. All positions are pairwise distinct almost surely by continuity and countability. With positive drift the forward half-walk tends to $+\infty$ and the backward half to $-\infty$ almost surely. Call an integer $i$ a global cut (the two-sided analogue of the classical point of increase of Peres \cite{Peres}) if
+\begin{equation}
+ S_j<S_i\ \ (j<i),\qquad S_j>S_i\ \ (j>i).
+\tag{1}
+\end{equation}
+This is a shift-equivariant condition on the increments (translation of all positions has no effect). For each fixed $i$ its two half-conditions are independent, each with probability
+$q=P(\sum_{j=1}^k\xi_j>0\text{ for all }k\ge1)>0$.
+For example, for any $A>0$ the probability a fresh walk ever drops to or below $-A$ is at most
+\[
+ \sum_{k\ge1}P(S_k\le-A)\le
+ e^{-\mu A}\sum_{k\ge1}e^{-\mu^2k/2},
+\]
+by the exponential Markov bound at parameter $\mu$. Choose $A$ so large that this is at most $1/2$, and demand that the first increment exceed $A$; independence gives $q\ge P(\xi_1>A)/2>0$. Thus every index is a global cut with probability $q^2$.
+
+For integer $R\ge1$ define a local cut by imposing (1) only for $1\le|j-i|\le R$. This is a function of increments with indices $i-R+1,\ldots,i+R$ and contains every global cut. The chance of a local cut that is not global is bounded by
+\begin{equation}
+ P(\text{local but not global at }i)\le
+ 2\sum_{k>R}P(S_k\le0)\le C_\mu e^{-c_\mu R}.
+\tag{2}
+\end{equation}
+For the first inequality use that failure at some omitted past/future position has the Gaussian partial-sum law; the second is the same exponential Markov bound.
+
+In an interval of $N$ consecutive integers choose local-cut test centers whose windows of radius $R=\lfloor\sqrt N/4\rfloor$ are disjoint, with at least $c\sqrt N$ centers for large $N$. They are independent tests and each has probability at least $q^2$. If no true cut is in the interval, either none of these tests is positive or at least one positive test is false. Independence for the first event and (2) plus union bound for the second give
+\begin{equation}
+ P(\text{no global cut in an interval of }N\text{ integers})
+ \le C_\mu e^{-c_\mu\sqrt N}.
+\tag{3}
+\end{equation}
+The constants can be made effective from the Gaussian tail bound and the displayed positive lower bound for $q$. In particular all indices almost surely have a previous and a next cut at finite distance, and the distances (at any fixed time) have all finite positive moments. That there are infinitely many cuts in both directions follows by applying the same bound to intervals extending in each direction, simultaneously for countably many indices.
+
+\section{Stationary rewards and exact coefficient}
+For integers $a\le b$ write $L[a,b]$ for the LIS length of the positions with indices from $a$ through $b$, and define it to be zero for an empty interval. For a global cut at $i$, every position with index at most $i$ is strictly lower than every later position. Therefore $L[a,b]=L[a,i]+L[i+1,b]$ whenever $a\le i<b$: the upper inequality holds by splitting any increasing subsequence into its two pieces, and the lower by concatenating maximal pieces, whose values are correctly ordered. We use blocks that exclude their starting cut and include the ending cut, so there is no shared endpoint.
+
+Define a stationary reward $Y_i$ by setting $Y_i=0$ if $i$ is not a global cut. If $i$ is a cut, let $j<i$ be its immediately preceding global cut and set $Y_i=L[j+1,i]$. This is finite by (3), and satisfies $0\le Y_i\le i-j$. In particular $Y_i$ has all moments finite, by (3) for the interval preceding $i$. Its law is stationary and the process is ergodic because it is a shift-equivariant measurable function of two-sided iid increments. Put
+\begin{equation}
+ a(\mu)=E Y_0.
+\tag{4}
+\end{equation}
+This is the promised coefficient representation.
+
+Let $A_i=i-\max\{j\le i:j\text{ is a cut}\}$ be the backward age. By (3) its tails are stretched exponential uniformly in $i$ in stationarity. Additivity across cuts gives
+\begin{equation}
+ \left|L_n-\sum_{i=1}^n Y_i\right|\le A_0+A_n.
+\tag{5}
+\end{equation}
+To see this, if there is at least one cut in $[1,n]$, the sum is the LIS of all complete reward blocks ending there, starting just after the previous cut at or before zero, and ending at the last cut at or before $n$. Relative to $[1,n]$, the possible extra prefix has $A_0$ vertices and the omitted suffix has $A_n$ vertices. Adding or removing a vertex changes LIS by at most one; thus (5). If there is no cut there, the sum is zero and $A_n\ge n$, proving the same bound. In particular (5) has uniformly bounded second and first moments. Almost surely $A_n/n\to0$ by the tail bound and Borel--Cantelli. Birkhoff's ergodic theorem for $Y_i$ gives $L_n/n\to a$ almost surely and $E L_n=an+O(1)$. Since $0\le L_n/n\le1$, convergence holds in every finite positive moment. Also $a\ge q^2>0$, because each cut's reward is at least one.
+
+For a finite integral approximation of (4), use radius-$R$ local cuts at every index from $i-R$ through $i$. If $i$ fails its local test or there is no preceding positive test in that window, set $Y_i^{(R)}=0$. Otherwise let $j$ be the last preceding local cut in that window and set $Y_i^{(R)}=L[j+1,i]$. This variable uses only increments from $i-2R+1$ to $i+R$, and $0\le Y_i^{(R)}\le R$. It agrees with the global reward if every local-cut indicator in the window is correct and, whenever $i$ is a true cut, there is a previous true cut within the window. The exceptional probability is at most
+\[
+ (R+1)C_\mu e^{-c_\mu R}+C_\mu e^{-c_\mu\sqrt R}
+ \le C'_\mu e^{-c'_\mu\sqrt R}
+\]
+by (2),(3). On this exception bound the squared error by $2R^2+2Y_i^2$, use Cauchy--Schwarz for the latter times the exception indicator, and use the finite fourth moment of $Y_i$. Absorbing powers and changing constants proves
+\begin{equation}
+ \|Y_i-Y_i^{(R)}\|_2\le C_\mu e^{-c_\mu\sqrt R}
+ \quad\text{uniformly in }i,R.
+\tag{6}
+\end{equation}
+In particular
+\[
+ |a(\mu)-E Y_0^{(R)}|\le C_\mu e^{-c_\mu\sqrt R}.
+\]
+The expectation on the right is a finite integral over $3R$ independent Gaussian variables: all local-cut tests and subsequence comparisons are finitely many linear inequalities in these increments, and the resulting reward takes finitely many integer values. This integral can be approximated to arbitrary accuracy, for example by enumerating its finite comparison cells and integrating the joint Gaussian density (their boundaries have probability zero). A finite-integral truncation with the displayed controlled error is thus an exact computable approximation scheme for the coefficient, rather than a numerical fitting ansatz. This is not a simple elementary expression for $a(\mu)$.
+\section{A central limit theorem}
+The approximation (6) gives an absolutely summable covariance series. For $k$ large choose $R=\lfloor k/4\rfloor$. The increments used in $Y_0^{(R)}$ and $Y_k^{(R)}$ are disjoint, so these variables are independent. By (6), uniform $L^2$ bounds on all variables, and Cauchy--Schwarz applied to covariance differences,
+\[
+ |\operatorname{Cov}(Y_0,Y_k)|\le C_\mu e^{-c_\mu\sqrt k}.
+\]
+Consequently
+\begin{equation}
+ \sigma^2=\operatorname{Var}(Y_0)+2\sum_{k\ge1}\operatorname{Cov}(Y_0,Y_k)
+\tag{7}
+\end{equation}
+is finite and nonnegative, and the stationary variance identity gives
+$\operatorname{Var}(\sum_{i=1}^nY_i)/n\to\sigma^2$ by dominated convergence. We show below that $\sigma^2>0$.
+
+For completeness a finite-dependence approximation proves the CLT without requiring an abstract mixing theorem. Put $R_n=\lceil(1+\log n)^4\rceil$, define $Z_{n,i}=Y_i^{(R_n)}-E Y_i^{(R_n)}$. By (6) and Minkowski's inequality,
+\[
+ \left\|\sum_{i=1}^n(Y_i-a-Z_{n,i})\right\|_2
+ \le 2n C_\mu e^{-c_\mu\sqrt{R_n}}=o(\sqrt n).
+\]
+Thus the variance of the sum of $Z_{n,i}$ divided by $n$ also tends to $\sigma^2$. These stationary variables in each row are $3R_n$-dependent: groups with index distance greater than $3R_n$ depend on disjoint sets of increments and are independent. Their variances are bounded uniformly in $n,i$ by (6). Split the indices into big blocks of length $b_n=\lfloor n^{1/4}\rfloor$ separated by gaps of length $3R_n+1$, with leftover indices assigned to gaps. For large $n$ the gaps are shorter than the big blocks. Sums over distinct big blocks are independent and centered. For any collection of $s$ omitted indices, the variance of their sum is at most $C_\mu s(6R_n+1)$, since each index can have nonzero covariance with at most that many others, with bounded covariance by Cauchy--Schwarz. The number of omitted indices is $O(n R_n/b_n+b_n+R_n)$. Their summed variance is $o(n)$, as $R_n^2/b_n\to0$ and $b_n R_n/n\to0$. Hence the sum of independent big-block variances divided by $n$ tends to $\sigma^2$.
+
+Each big-block centered sum is deterministically at most $2b_n R_n=o(\sqrt n)$ in absolute value, because local rewards lie in $[0,R_n]$. If $\sigma^2>0$, the Lindeberg triangular-array criterion is immediate and the centered independent block sum divided by $\sqrt n$ converges to the specified Gaussian. If $\sigma^2=0$ its normalized variance tends to zero instead. The omitted indices and approximation change the sum by $o_P(\sqrt n)$ (indeed in $L^2$ after division). By (5), the same limiting law holds for $(L_n-an)/\sqrt n$, and variance divided by $n$ has the same limit, since a bounded $L^2$ error changes variance by $O(\sqrt n)+O(1)$ when the other variance is $O(n)$.
+
+\section{Strict positivity of the variance}
+We use a local exchangeable-permutation construction with a masking argument to ensure the random gains survive the unrestricted optimization of the LIS.
+
+Partition the increments in $[1,n]$ into disjoint seven-increment blocks (ignore last incomplete block). A block starting at index $j$ has increment indices $j+1,\ldots,j+7$ and position endpoints $S_j,S_{j+7}$. Consider seven disjoint intervals of radius $10^{-4}$ centered at
+\[
+ 3,\quad 2.8,\quad -1.6,\quad -0.8,\quad 0.75,\quad 3.1,\quad0.82.
+\]
+A block is a candidate if its seven increments have exactly one value from each interval and their order is one of these two prescribed arrangements of interval centers:
+\[
+ \begin{array}{ll}
+ \text{A:}&(3,\ 2.8,\ -1.6,\ -0.8,\ 0.75,\ 3.1,\ 0.82),\\
+ \text{B:}&(2.8,\ 3.1,\ -0.8,\ 0.82,\ -1.6,\ 0.75,\ 3).
+ \end{array}
+\]
+For the centers the nonstarting prefix positions relative to the start are
+\[
+ \begin{array}{ll}
+ \text{A:}&(3,\ 5.8,\ 4.2,\ 3.4,\ 4.15,\ 7.25,\ 8.07),\\
+ \text{B:}&(2.8,\ 5.9,\ 5.1,\ 5.92,\ 4.32,\ 5.07,\ 8.07).
+ \end{array}
+\]
+All interior entries are strictly between common start zero and common endpoint $8.07$. They remain so for all allowed perturbations. Their strict relative orders remain unchanged, since center prefix differences are at least $0.02$ within each list, whereas perturbing any prefix changes it by at most $7\cdot10^{-4}$. The first list has LIS length five: indices $1,4,5,6,7$ give an increasing subsequence, and the four entries at indices $2,3,4,5$ have LIS at most two. The second list has LIS length four: indices $1,3,4,7$ form an increasing subsequence, while the five entries at indices $2,\ldots,6$ have LIS at most two (the possible increasing pairs admit no increasing triple by inspection). These lengths are unchanged by perturbations. The block sum is the same function of the seven chosen values in both orders.
+
+Reveal the full increments in noncandidate blocks (including the last incomplete block), and for each candidate block reveal its seven unordered values and the information that its arrangement is one of the two orders. Conditional on this information, the two orders are independent fair bits across candidates. Indeed the seven values in distinct intervals can be parameterized by their interval-labeled vector. Their joint density in order A or B is the same product of seven Gaussian densities since the increments are iid; changing their order permutes coordinates with Jacobian one. Conditioning on candidates and their unordered values leaves equal probabilities of the two orders, and independence across blocks follows by factorization of the original product density. The mask information fixes every block endpoint.
+
+Call a candidate isolated if both endpoint indices are cuts for the finite path on indices $0,\ldots,n$, with strict inequalities (1) restricted to that range. The property depends only on the revealed mask: the trajectory inside any candidate block, for either permitted order, stays strictly between its fixed endpoints. Thus the min and max of its positions including endpoints are unchanged by order, and comparisons of an endpoint of the selected block with all positions in another block are determined by the latter's extrema, not its hidden permutation. For its own interior the cut conditions at the two endpoints are automatic. For adjacent candidate blocks sharing the tested endpoint, the strict interior-between-endpoints property directly guarantees the needed comparisons on that side, with the shared endpoint itself excluded. Noncandidate data are fixed. Hence the set of isolated candidates is mask-measurable and invariant under simultaneous changes of all hidden bits, not merely the bit of one block.
+
+Now additionally reveal bits of candidates that are not isolated; conditional on enlarged information, the remaining isolated bits are still independent and fair as their selection was mask-measurable. Their endpoints are finite cuts in every completion. By additivity across cuts an isolated block contributes exactly $L[j+1,j+7]$ to $L_n$, counted separately from the remaining path. Consecutive isolated blocks share a cut endpoint but our convention excludes the starting index so their contributions are disjoint. Each contributes five or four according to its bit, regardless of every other hidden bit. All other indices give a fixed LIS part after the extra information. Thus the conditional variance of $L_n$ is the number of isolated candidates divided by four.
+
+Each complete block at any location has a fixed positive probability $d_\mu>0$ of lying in one of the two orders. Conditional on that event, the exterior requirement is that earlier positions be below its start and later positions above its endpoint; the first is vacuous for a block starting at zero, the second vacuous for one ending at $n$. The two finite persistence events in the disjoint earlier and later increments each have probability at least $q$ and are independent of the block and of each other (reverse the earlier increment order). Together with the interior restriction they ensure both endpoints are cuts. Thus each block has isolation probability at least $d_\mu q^2$. The law of total variance gives
+\[
+ \operatorname{Var}(L_n)\ge \tfrac14 E(\text{number of isolated candidate blocks})
+ \ge \frac{d_\mu q^2}{4}\lfloor n/7\rfloor.
+\]
+Combined with the variance limit this proves $\sigma^2>0$ and the nondegenerate CLT.
+\section{Record comparison and the drift scale}
+The Gaussian record coefficient is $\lambda(\mu)$ as in \cite[(23),(26), Appendix A]{M}; the source derives $\lambda(\mu)\sim\sqrt2\,\mu$ as $\mu\downarrow0$ from the classical ladder-height formula. In particular $a\ge\lambda$ by taking all upper records as a valid increasing subsequence and using their mean rate. Strict inequality for every positive drift follows using the same block pattern A above. On an isolated order-A block the starting value exceeds all earlier positions, so the count of new records inside the block is exactly its local record count, namely four (indices $1,2,6,7$). Its LIS length is five. Replacing the record subsequence there by its LIS is feasible while retaining all records outside, since the two endpoints separate the path values. Isolated order-A blocks are disjoint with the same isolation probability lower bound (using the positive probability of A only); their gains add. Thus $E L_n-E R_n\ge c_\mu n-O(1)$ where $R_n$ counts strict upper records at indices $1,\ldots,n$ against the past starting at $S_0=0$ (excluding index zero). This has the same limiting mean density as the convention that starts its record comparison at index one: the two conventions agree after the first positive position, whose waiting time has an exponential tail by $P(S_1\le0,\ldots,S_k\le0)\le P(S_k\le0)\le e^{-\mu^2k/2}$. Hence either convention changes the mean count by at most a constant depending on $\mu$, and $a>\lambda$. This does not give a drift-uniform lower bound for the excess.
+
+For the upper bound, partition any sequence with distinct consecutive values into its maximal consecutive strictly decreasing runs, separated by increasing steps. An increasing subsequence uses at most one vertex from each run. There are exactly one plus the number of increasing steps between positions $1,\ldots,n$ such runs. Hence $L_n\le1+\sum_{i=2}^n{\bf1}_{\xi_i>0}$ and $a(\mu)\le\Phi(\mu)$. Together with the known record limit this also gives $a(\mu)\to1$ as $\mu\to\infty$.
+
+For each fixed drift the expectation of the LIS is subadditive in the number of positions: any increasing subsequence on concatenated blocks has length at most the sum of separate optimal lengths, and position differences in a shifted block have the same distribution as the original walk up to an additive shift irrelevant to LIS. Thus Fekete's lemma and the proved expectation limit give
+\[
+ a(\mu)=\inf_{m\ge1}\frac{E_\mu L_m}{m}.
+\tag{9}
+\]
+Take $m=\lfloor\mu^{-2}\rfloor$ for $0<\mu<1/2$. For the law of the first $m$ Gaussian increments the density of drift-$\mu$ relative to drift zero is
+$D=\exp(\mu S_m-\frac12m\mu^2)$, where $S_m$ in the density formula is sampled under zero drift. Its $s$-th moment under that law is $\exp((s^2-s)m\mu^2/2)$, uniformly bounded when $s>1$ is fixed. The zero-drift theorem of Angel--Balka--Peres \cite{ABP} gives $E_0 L_m\le m^{1/2+o(1)}$ for weakly increasing subsequences of finite-variance mean-zero real random walks; Gaussian walks have no ties almost surely, so the bound applies. For any fixed conjugate exponents $r,s>1$, using $L_m\le m$,
+\[
+ E_\mu L_m=E_0[D L_m]
+ \le (E_0D^s)^{1/s}(E_0 L_m^r)^{1/r}
+ \le C_s(m^{r-1}E_0 L_m)^{1/r}
+ \le C_s m^{1-1/(2r)+o(1)} .
+\]
+Combining with (9) yields $a(\mu)\le C_s\mu^{1/r-o(1)}$. Since $r>1$ can be chosen arbitrarily close to one, for every $\eta>0$ we have $a(\mu)=O_\eta(\mu^{1-\eta})$ as $\mu\downarrow0$. The lower bound $a(\mu)\ge\lambda(\mu)\sim\sqrt2\,\mu$ proves
+\[
+ \lim_{\mu\downarrow0}\frac{\log a(\mu)}{\log\mu}=1.
+\]
+In particular, because $0<a(\mu)-\lambda(\mu)\le a(\mu)$, the excess cannot have asymptotic order any fixed power $\mu^\beta$ with $\beta<1$, including $\mu^{1/2}$ or $\mu^{1/2}\log(1/\mu)$, even allowing a fixed logarithmic factor multiplying a power $\beta<1$. This does not decide whether $a(\mu)/\mu$ tends to a finite constant or diverges subpolynomially; the source's weaker singular-growth prediction remains unresolved.
+
+\section{Prior and limitations}
+The source \cite{M} (latest arXiv version 2, June 8, 2026) describes numerical linearity, Gaussian-looking fluctuations at positive drift and a small-drift effective exponent; Section VII asks for a derivation of the coefficient and identifies the singular small-drift behavior as outstanding. Our stationary global-cut reward formula, controlled approximation and nondegenerate CLT concern the exact strictly increasing Gaussian LIS. We credit classical ergodic/CLT tools and Peres' prior study of global points of increase for symmetric or centered finite random walks \cite{Peres}; the specific positive-drift additive reward and fluctuation argument are our application. The small-drift logarithmic exponent uses the rigorous ABP zero-drift upper bound, not an unproved square-root-logarithmic asymptotic for continuous walks, and the record slope computed in the source. Searches by source title, author, Gaussian positive-drift LIS coefficient and CLT, including WRS-indexed results and direct Left to Solve URL (not accessible), on December 24, 2026 did not identify the same fixed-drift result. Priority is provisional. We make no claim of a simple closed-form coefficient, exact small-drift slowly varying factor, an LIS-record-overlap limit, or a heavy-tailed counterpart.
+\begin{thebibliography}{9}
+\bibitem{M} J. R. G. Mendon\c ca, Records, drift, and the longest increasing subsequence of biased Gaussian random walks, arXiv:2605.29185v2 (8 June 2026), \url{https://arxiv.org/html/2605.29185v2}.
+\bibitem{ABP} O. Angel, R. Balka and Y. Peres, Increasing subsequences of random walks, Math. Proc. Cambridge Philos. Soc. 163(1) (2017), 173--185, \url{https://arxiv.org/abs/1407.2860v3}.
+\bibitem{Peres} Y. Peres, Points of increase for random walks, Israel J. Math. 95 (1996), 341--347, \url{https://www.math.stonybrook.edu/~bishop/classes/math331.F18/Projects/PointsOfIncrease.pdf}.
+\end{thebibliography}
+\end{document}
