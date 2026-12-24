@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Exactly when the mobile Cartesian span of a graph is one}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We answer the Cartesian clause of Problem 7.4 in Taranenko's \emph{Mobile spans of graphs} (2026). For every connected finite simple graph with at least two vertices, the mobile Cartesian span equals one if and only if its complement is disconnected. Equivalently, the graph is a nontrivial join. The proof identifies the unordered safe-state graph at separation two with the classical Gallai graph of the complement and invokes modular decomposition. In particular, the question can be decided in linear time from an adjacency-list representation without constructing the quadratic state space. We also characterize the mobile direct span-one graphs among graphs with disconnected complement and among bipartite graphs; the unrestricted direct clause remains open here.
+\end{abstract}
+
+\section{Problem and notation}
+A. Taranenko, \emph{Mobile spans of graphs}, arXiv:2612.33132v1, December 20, 2026, \url{https://arxiv.org/abs/2612.33132}, introduces the maximum safety distance of two players who together must visit every vertex of a connected finite simple graph $G$. Under lazy rules exactly one player moves to an adjacent vertex at each step. Under active rules both players move along edges at each step. The corresponding maximum integer distances are denoted $\operatorname{Mob}\sigma_V^\square(G)$ and $\operatorname{Mob}\sigma_V^\times(G)$.
+
+The first clause of Problem 7.4, page 21, asks for the connected graphs with $\operatorname{Mob}\sigma_V^\square(G)=1$; the second asks the corresponding question for active rules. Source Corollary 4.2(iii) says both spans are positive when $|V(G)|\ge2$ and zero for the one-vertex graph. Source Corollary 3.3 supplies the connected covering-component criterion in the ordered product state graph; its two projections need only cover the graph jointly, not individually. We use that criterion or equivalently the following elementary unordered version.
+
+\begin{lemma}
+For either rule and any integer $D\ge1$, consider the graph on unordered pairs $\{x,y\}$ satisfying $d_G(x,y)\ge D$. Two states are joined when a legal move can send one to the other. The corresponding mobile span is at least $D$ if and only if a connected component of this graph has union of its states equal to $V(G)$.
+\end{lemma}
+\begin{proof}
+Any legal pair of walks gives a walk of unordered states; its visited vertices belong to their union. Conversely, a finite connected component has a walk visiting every state, by depth-first traversal of a spanning tree. Assign the two labels to the initial pair. Every transition admits a bijection from the current distinct positions to the next distinct positions realizing the prescribed rule; choose it, and assign the new labels accordingly. Inductively the unordered walk lifts to legal labelled walks, and the union of vertices visited is unchanged. Individual surjectivity is not required.
+\end{proof}
+
+\section{Complement and the Gallai graph}
+Let $H=\overline G$. At distance two, the unordered safe states are exactly the edges of $H$. Two distinct edges $ab,ac$ are connected by a lazy transition precisely when $bc\in E(G)$, that is, when $bc\notin E(H)$. Thus the unordered safe-state graph at distance two is exactly the Gallai graph $\Gamma(H)$, whose vertices are edges of $H$ and whose adjacency means that the edges form an induced path of length two. The Gallai graph is also the unoriented $P_3$-implication graph in the classical modular-decomposition literature.
+
+For a set $C$ of edges let $V(C)$ denote the union of their endpoints. A set of vertices $S$ of $H$ is a module when every vertex outside $S$ is adjacent either to all of $S$ or to none of $S$. A prime graph has no proper modules of size at least two.
+
+\begin{lemma}\label{support}
+For any connected component $C$ of $\Gamma(H)$, its endpoint support $V(C)$ is a module of $H$.
+\end{lemma}
+\begin{proof}
+The edges in $C$ form a connected edge-subgraph of $H$, since consecutive vertices in any walk in $\Gamma(H)$ are incident edges. Suppose $z\notin V(C)$. If $xy\in C$ and $z$ is adjacent to exactly one of $x,y$, say $x$, then $zx$ and $xy$ form an induced three-vertex path. Thus $zx$ belongs to $C$, contradicting $z\notin V(C)$. Consequently the adjacency indicator to $z$ agrees at the two endpoints of every edge in $C$. By connectedness of the edge-subgraph it is constant over $V(C)$, proving the claim.
+\end{proof}
+
+We use one standard case of Gallai's modular decomposition theorem: if a finite graph $H$ and its complement are both connected, and $|V(H)|\ge2$, then its maximal proper strong modules form a partition $\mathcal M$ whose quotient $Q$ is prime and has at least two vertices. The quotient has one vertex for each part; between distinct parts, either all possible edges or no edges exist, as given by the quotient adjacency. Since $H$ and $\overline H$ are connected, the quotient and its complement are connected as well: a disconnected quotient, or disconnected complement quotient, would give the same disconnection of $H$ or $\overline H$ respectively. We credit Gallai's theorem, not a new modular-decomposition result.
+
+\begin{theorem}\label{gallai}
+If a finite simple graph $H$ and its complement are both connected and have at least two vertices, then some component of $\Gamma(H)$ has endpoint support all of $V(H)$.
+\end{theorem}
+\begin{proof}
+Take the prime quotient $Q$ just described. It has an edge, since it is connected and has at least two vertices. Choose any nonempty component $C$ of $\Gamma(Q)$. By Lemma~\ref{support}, its endpoint support is a module containing at least two vertices, so primality gives $V(C)=V(Q)$.
+
+Fix an edge $e$ of $C$ and choose arbitrary representatives of its endpoint modules in $H$. This gives a lifted edge $e_0$ of $H$. Any walk of edges in $C$ lifts to a walk in $\Gamma(H)$ from $e_0$: two consecutive quotient edges are $ab,ac$ with $bc$ a quotient nonedge. Retain the current representative of the shared module $a$ and choose any representative of the newly entered module $c$. All cross-module adjacencies or nonadjacencies are determined by $Q$, so these lifted edges form an induced three-vertex path of $H$ and a valid step of $\Gamma(H)$.
+
+It remains to show that a single lifted component covers every vertex of each module, not just one representative. Fix a quotient vertex $v$. Because $\overline Q$ is connected and has at least two vertices, there is a quotient vertex $w$ nonadjacent to $v$ in $Q$. The support $V(C)$ contains $w$, so some edge of $C$ contains $w$; it cannot contain $v$. On the other hand $C$ has an edge containing $v$, because $V(C)=V(Q)$. In $C$ walk from $e$ to an edge avoiding $v$, and then to an edge containing $v$. In the second portion there is a first transition entering $v$ from an edge avoiding $v$. Lift the entire walk starting at the fixed edge $e_0$. At that first entering transition the newly chosen representative of module $v$ may be any desired vertex $x$ in that module. The lifted state containing $x$ therefore lies in the same component of $\Gamma(H)$ as $e_0$. This works for every $x$ in every module, proving the claim.
+\end{proof}
+
+\section{Answer to the Cartesian clause}
+\begin{theorem}
+Let $G$ be a connected finite simple graph with $|V(G)|\ge2$. Then
+\[
+\boxed{\operatorname{Mob}\sigma_V^\square(G)=1
+\quad\Longleftrightarrow\quad \overline G\text{ is disconnected}.}
+\]
+In particular the span-one graphs are exactly the nontrivial joins of two nonempty graphs. The one-vertex graph has span zero.
+\end{theorem}
+\begin{proof}
+Set $H=\overline G$. If $H$ is disconnected then each safe pair at distance at least two is an edge of a single connected component of $H$. Every lazy transition retains one endpoint; hence the two consecutive edges are in the same component of $H$. No such walk can visit vertices of two different connected components of $H$. It follows that the mobile Cartesian span is less than two, and the source positivity result forces it to equal one.
+
+If $H$ is connected, then by hypothesis $\overline H=G$ is connected. Theorem~\ref{gallai} supplies a component of $\Gamma(H)$ with support $V(H)=V(G)$. Its finite state walk lifts to a full covering lazy walk in $G$ at distance at least two by the first lemma. The mobile Cartesian span is at least two. This proves both directions.
+
+Finally $H$ disconnected means its vertices partition into two nonempty sets with no cross edges in $H$, or all cross edges in $G$, exactly a nontrivial join. Conversely any nontrivial join has disconnected complement.
+\end{proof}
+This generalizes source Proposition 4.8 for complete multipartite graphs and incorporates the $C_4$ example in Problem 7.4. It also shows why merely testing whether $G$ has a universal vertex (the source's characterization of mobile strong span one) is insufficient under lazy rules.
+
+\section{Recognition and a covering-walk certificate}
+Testing complement connectivity need not explicitly construct the complement. Start a breadth-first exploration, keeping an unvisited doubly linked list and marking the adjacency-list neighbours in $G$ of the currently explored vertex $u$. Scan the unvisited list, remove and enqueue every vertex not so marked, and keep the marked ones. Each successful scan-removal is charged to a vertex removed once; each unsuccessful scan is charged to an edge of $G$ incident with the current $u$ and a vertex then unvisited. Every $u$ is explored only once, so at most $2|E(G)|$ unsuccessful scans occur. Marking/unmarking costs $O(\deg_G(u))$, and maintaining the list costs constant time per scan. The algorithm decides the theorem in $O(n+m)$ time and $O(n+m)$ space for adjacency lists, including reading the graph.
+
+If a certificate of separation two is desired when the complement is connected, the proof alternatively constructs $\Gamma(H)$ directly, with at most $\binom n2$ states and $O(n^3)$ candidate incident-edge comparisons. Find a component whose endpoint union is all vertices, then traverse a spanning tree of this component. The resulting walk has length at most $2(|E(H)|-1)$ (in the nonempty case) and lifts to two players' walks without loss of safety distance. Its certificate can be verified directly using the adjacency matrix of $G$.
+
+\section{Two direct-rule classes}
+The active-rule half of Problem 7.4 differs substantially from the lazy-rule half: both players move and their unordered edge-state transitions do not coincide with the Gallai graph. We record two complete class results but do not claim the full second clause.
+
+\begin{corollary}
+Let $G$ be connected, $n\ge2$, with disconnected complement. Then
+\[
+\operatorname{Mob}\sigma_V^\times(G)=1
+\quad\Longleftrightarrow\quad
+G\text{ has a universal vertex}.
+\]
+In particular the two mobile spans both equal one precisely for connected graphs of radius one.
+\end{corollary}
+\begin{proof}
+A universal vertex has distance at most one from every possible other player and must be visited; positivity then gives span one under active rules. Conversely, if $G$ has no universal vertex, $H=\overline G$ has no isolated vertex and has at least two connected components. Every vertex of $H$ belongs to an edge. Given any two safe states (edges) of distinct components of $H$, all cross adjacencies between their endpoints hold in $G$. Thus both players can move simultaneously from one pair to the other. Given two states within the same component, use a safe state in another component as intermediary. The resulting active unordered state graph is connected and its endpoint union is all vertices. The first lemma gives active mobile span at least two.
+\end{proof}
+For the last assertion, the main theorem forces a disconnected complement if both spans equal one, and the displayed characterization then applies. A universal vertex is equivalent to radius one for connected graphs of order at least two.
+
+\begin{corollary}
+For every connected bipartite graph $G$ with $n\ge2$,
+\[
+\operatorname{Mob}\sigma_V^\times(G)=1
+\quad\Longleftrightarrow\quad
+G\text{ is a star}.
+\]
+\end{corollary}
+\begin{proof}
+A connected bipartite graph with a universal vertex is a star, and the universal-vertex argument applies. Suppose $G$ is not a star. It has two disjoint edges: if every pair of edges intersected, then two distinct edges $ab,ac$ would force all edges to contain $a$, since the only edge meeting both while avoiding $a$ is $bc$, forbidden by bipartiteness. If the graph has only one edge it is a star. Connectedness would therefore force a star, contradiction.
+
+Extend the forest of two disjoint edges to a spanning tree $T$ of $G$. Choose the unique path connecting the two edge-subtrees of $T$; it contains an edge outside the two disjoint edges. Removing such an edge partitions the tree into connected subtrees $T_1,T_2$, each with at least one edge. Assign one player to each subtree, initially choosing an endpoint of one of its edges so that both players start in the same part of the bipartition of $G$. These choices are possible because each subtree has an edge. In the first phase the first player makes a closed walk of even length in $T_1$ visiting every vertex there, and the second oscillates on its chosen edge for the same number of steps. Both end at their initial positions. In the second phase the second player makes an analogous closed covering walk in $T_2$ and the first oscillates. At each time both players move, remain in their disjoint subtrees, and are in the same part of the bipartition because every step flips the part of each. They are always distinct and nonadjacent in $G$, so the distance is at least two. The walk covers $V(G)$, proving the strict lower bound.
+\end{proof}
+The direct clause for connected graphs with connected complement and without bipartiteness is not settled here. For example the source's triangular net has active mobile span one but is not bipartite and has no universal vertex.
+
+\section{Prior work and verification status}
+The use of induced three-vertex paths for implication classes and the prime modular quotient is classical. In particular see T. Gallai, \emph{Transitiv orientierbare Graphen}, Acta Mathematica Academiae Scientiarum Hungaricae 18 (1967), 25--66, doi:\href{https://doi.org/10.1007/BF02020961}{10.1007/BF02020961}; and R. M. McConnell and J. P. Spinrad, \emph{Modular decomposition and transitive orientation}, Discrete Mathematics 201 (1999), 189--241, doi:\href{https://doi.org/10.1016/S0012-365X(98)00319-7}{10.1016/S0012-365X(98)00319-7}. The structural theorem about Gallai edge classes is an explicit application of this classical machinery, not a claim of new decomposition theory. The contribution is its exact correspondence to the unordered lazy mobile span and the resulting characterization and recognition.
+
+On December 24, 2026, a conventional search using full source title, author, Cartesian mobile span, complement and Gallai graph terminology found the original December 20 preprint and classical modular decomposition, but no exact answer to Problem 7.4. A direct search of the WRS full paper index (12,195 works, latest December 22) for \texttt{Taranenko} returned one unrelated work on multidimensional permutations (WRS-P011936-v1); \texttt{mobile span} returned one unrelated work on mobile general position in unicyclic graphs (WRS-P011155-v1); \texttt{2612.33132} returned none. AIProofWatch exact-site search revealed no matching result. The latter is indexed search, not a complete direct catalogue audit. Priority remains provisional and no claim of first resolution or external peer review is made.
+
+As a separate sanity check, the unordered Cartesian distance-two state criterion was compared with complement connectivity over every connected labelled graph on orders two through six inclusive: 1, 4, 38, 728, and 26704 graphs respectively, total 27475. There were zero discrepancies. The general proof above does not depend on this finite computation.
+
+\end{document}

@@ -18,6 +18,18 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Shared-phase characteristic-polynomial CLT: joint Gaussian limits and rational resonances](Probability/Dang-Zeindler-Shared-Phase-Characteristic-Polynomial-CLT-20261224/README.md)
+
+Answers 2014 same-phase matrix question, exact fixed rational correlation 1/q², irrational zero, moving-point crossover; prior marked-cycle CLT/Feller and Bahier fixed-arc/single shrinking count results credited. No principal-log, non-Haar, or all-scale multi-arc claim. Internally independently audited; priority provisional.
+
+## [Bounded VC-dimension twin-width: improved metric exponent and sharp dimension-one bound](Graph-Theory/Biedl-LaGrange-Spirkl-VC-Twin-Width-Metric-Ordering-20261224/README.md)
+
+General upper exponent 1−1/(2k), MST metric bridge, incidence lower Ω(n^(1−1/k)), VC≤1 sharp tww≤1. Prior sublinear bound, metric ordering and DH/AT characterization credited; no matching k≥2 exponents. Internally independently audited; priority provisional.
+
+## [Mobile Cartesian span one: exact complement connectivity classification](Graph-Theory/Taranenko-Mobile-Cartesian-Span-One-20261224/README.md)
+
+Full Cartesian clause of 2026 Q7.4: connected graph ≥2 vertices has span one iff complement disconnected; linear recognition, constructive coverage. Direct restricted to joins and bipartite graphs; unrestricted direct remains open. Internally independently audited; priority provisional.
+
 ## [Rational coordinate-shadow realization: strict and zero cases, projective boundary](Geometry/Huang-Huh-Michalek-Wang-Wang-Rational-Projection-Realization-20261224/README.md)
 
 General rational replacement for incomparable coordinate projections of smooth convex bodies; exact all strict/zero-entry rational 4D tuples, integer-multiple realization every feasible tuple. Unscaled all-positive degenerate case remains open; real and mixed results credited. Internally independently audited; priority provisional.

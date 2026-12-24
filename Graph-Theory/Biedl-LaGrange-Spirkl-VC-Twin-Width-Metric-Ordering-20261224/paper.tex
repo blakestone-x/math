@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{An improved twin-width exponent for bounded VC-dimension via neighborhood-metric orderings}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed integer $k\ge2$ we improve the general upper bound for the twin-width of an $n$-vertex graph of open-neighborhood VC-dimension at most $k$ to $O_k(n^{1-1/(2k)})$. Biedl--LaGrange--Spirkl's preceding bound has exponent $1-1/(2k+1)$ in its introductory statement. A general metric-to-contraction theorem bounds twin-width by $O(1+\sqrt W)$, where $W$ is the minimum spanning tree weight of the neighborhood Hamming pseudometric. Using classical finite-projective-geometry incidence graphs, we also obtain an extremal lower bound $\Omega_k(n^{1-1/k})$. For VC-dimension at most one we prove twin-width at most one, which is sharp. We do not claim matching exponents for $k\ge2$ or an improvement of the separate interval-graph upper bound.
+\end{abstract}
+\section{Scope and prior results}
+All graphs are finite, simple, and undirected. The neighborhood $N(v)$ is open, excluding $v$ itself. A set $S$ is shattered if the restrictions $N(v)\cap S$, over all vertices $v$, give every subset of $S$. Write $\operatorname{vc}(G)$ for the maximum cardinality of a shattered set.
+
+Twin-width is the minimum maximum red degree over contraction sequences. In the equivalent partition description, each contraction merges two distinct parts of the current vertex partition, beginning with singleton parts and ending with one part. Two different parts are joined red precisely if the bipartite adjacency between them in the original graph is neither complete nor empty. Their red degree is the number of other parts with this mixed adjacency. This description follows inductively from the usual contraction rule.
+
+Biedl--LaGrange--Spirkl \cite{bls} prove the sublinear twin-width dichotomy for hereditary classes according to bounded VC-dimension, and bound the twin-width of graphs of VC-dimension $k$ by a sublinear power. Their introductory statement is $O(n^{1-1/(2k+1)})$, with Theorem 4.2 stated for each fixed $\delta<1/(2k+1)$ as $O(n^{1-\delta})$. We improve the exponent, not claim their dichotomy. Their separate interval-graph bounds are $O(\sqrt n)$ and $\Omega(n^{1/4})$; neither is improved for interval graphs by our general result.
+
+Our neighborhood-metric ordering itself is classical: Cardinal--McCarty--Yuditsky \cite[Lemmas 2.5--2.6]{cmy} use the same Hamming-weighted minimum spanning tree and doubled-tree shortcut ordering for small total contiguity and biclique decompositions, tracing tree-based methods to Welzl \cite{welzl}. We combine this with the contraction tool of \cite[Theorem 3.1]{bls} and Haussler's packing bound \cite{hau}. Our projective-space examples use classical point--hyperplane incidence counts; our contribution is their twin-width lower benchmark with exact open-neighborhood VC-dimension, not a new incidence construction. For the low-dimensional case we use the classical forbidden-subgraph characterization of distance-hereditary graphs \cite{bm} and the twin-width result of Ahn et al. \cite[Lemma 34 and Theorem 36]{ahn}.
+
+Priority screen December 24, 2026: conventional searches using source ID 2606.21640, authors, twin-width, VC-dimension, interval graphs, Hamming spanning tree and projective incidence identified the cited related literature but no equivalent quantitative twin-width result. Direct World Research State archive (12,195 papers, 12,384 versions, latest December 22) searches gave zero exact source and author-combination matches, two unrelated twin-width indexed works concerning graph powers and cograph spectra, nine unrelated VC-dimension matches, and 23 unrelated neighborhood-metric matches. Direct AIProofWatch searches (6,106 curated contributions on December 24) gave zero for twin-width, exact source ID and author combination. These checks are provisional and not an exhaustive priority guarantee.
+
+\section{A general metric-to-contraction theorem}
+Let $G$ have $n\ge1$ vertices, and put
+\[
+ d(u,v)=|N(u)\mathbin{\triangle}N(v)|.
+\]
+This is a pseudometric; different vertices may have distance zero. Let $W(G)$ be the weight of a minimum spanning tree of the complete weighted graph on $V(G)$ with edge weights $d$.
+
+\begin{theorem}\label{metric}
+For every such graph,
+\[
+ \operatorname{tww}(G)\le 1+R+\frac{2W(G)}{R}
+ \qquad(R\ge1).
+\]
+In particular $\operatorname{tww}(G)=O(1+\sqrt{W(G)})$. Given an adjacency matrix, a deterministically constructed contraction sequence with this bound is obtainable in polynomial time.
+\end{theorem}
+\begin{proof}
+Double the edges of a minimum spanning tree and traverse it by depth-first search. Keep the first occurrence of each vertex, thus obtaining an ordering $v_1,\ldots,v_n$. By the triangle inequality, shortcutting the traversal does not increase its length, so
+\[
+  \sum_{i=1}^{n-1}d(v_i,v_{i+1})\le 2W(G).
+\]
+This is the prior neighborhood ordering construction of \cite[Lemma 2.6]{cmy}.
+
+Partition the ordering greedily into nonempty consecutive blocks: start with the next unused vertex, and extend the block while the sum of lengths of all its internal consecutive edges is at most $R$. If including the next edge would make that sum exceed $R$, cut that edge and start a new block with the next vertex. For every nonfinal block, its internal edges together with the cut edge immediately following it have total length strictly greater than $R$. These edge collections for different blocks are disjoint. Consequently the number $t$ of blocks satisfies $t\le 1+2W(G)/R$, including zero-weight and long-edge cases.
+
+For a block $X$, let $Y(X)$ be the set of vertices of $G$ with at least one neighbor and one nonneighbor in $X$. Here a vertex may be counted as its own nonneighbor, consistent with the open-neighborhood convention. If $w\in Y(X)$, its adjacency indicator along the vertices of $X$ changes between some consecutive pair of those vertices. Since adjacency is symmetric, this means $w\in N(v_i)\triangle N(v_{i+1})$ for an internal edge of the block. Hence
+\[
+ |Y(X)|\le \sum_{v_i,v_{i+1}\in X}d(v_i,v_{i+1})\le R.
+\]
+By the contraction tool \cite[Theorem 3.1]{bls}, with the last exceptional part empty, the twin-width is at most $t+R$.
+
+For clarity, this special case can also be seen directly. Contract each block to a single part in block order, merging one new singleton at a time into the growing part of the current block. A red edge between a partially or fully contracted block and a remaining singleton can occur only when that singleton is in $Y(X)$, so there are at most $R$ such incidences for any growing or completed block. A completed block has at most $t$ red incidences to other contracted blocks or the current growing block. Each uncontracted singleton has red incidences only to the already growing or completed parts, at most $t$. Thus all red degrees during this stage are at most $t+R$. Afterwards at most $t$ parts remain, which can be merged arbitrarily. This proves the bound. Computing pairwise Hamming distances, a minimum spanning tree, the ordered blocks, and the indicated merges takes polynomial time (the naive adjacency-matrix implementation for distances takes $O(n^3)$ operations). Choosing $R=\max\{1,\sqrt{2W(G)}\}$ gives the asymptotic assertion.
+\end{proof}
+
+\section{Bounded VC-dimension}
+\begin{theorem}\label{upper}
+For every fixed integer $k\ge2$ and every $n$-vertex graph $G$ with $\operatorname{vc}(G)\le k$,
+\[
+ \operatorname{tww}(G)=O_k(n^{1-1/(2k)}).
+\]
+The graph's VC-dimension need not be supplied to the polynomial-time construction.
+\end{theorem}
+\begin{proof}
+We bound $W(G)$. For a real scale $s\in[1,n]$, let $c(s)$ denote the number of components of the spanning graph containing every edge of pseudometric weight strictly less than $s$. One representative vertex from each component has neighborhood Hamming distance at least $s$ from every other representative. The neighborhood family has VC-dimension at most $k$, so by Haussler's packing lemma \cite{hau}, or \cite[Lemma 2.2]{bls}, for a constant $C_k$ depending only on $k$,
+\[
+ c(s)\le \min\{n,C_k(n/s)^k\}.
+\]
+To apply the integer-weight packing statement, replace $s$ by $\lceil s\rceil\le n$; the estimate remains valid. Vertices with identical neighborhoods are in the same component.
+
+Kruskal's construction of the minimum spanning tree implies that its edges of weight below $s$ form a spanning forest of precisely these components. There are $n-c(s)$ such edges, and hence exactly $c(s)-1$ edges of weight at least $s$. Since every edge weight is at most $n$, the layer-cake formula for finite sums gives
+\[
+ W(G)=\int_0^n \#\{e\text{ in the tree}:d(e)\ge s\}\,ds.
+\]
+Set $s_0=n^{1-1/k}$ (which is in $[1,n]$). For $k>1$ we obtain
+\begin{align*}
+ W(G)
+ &\le n s_0+C_k n^k\int_{s_0}^{n}s^{-k}\,ds\\
+ &\le n s_0+\frac{C_k}{k-1}n^k s_0^{1-k}\\
+ &=O_k(n^{2-1/k}).
+\end{align*}
+Apply Theorem \ref{metric}. The construction chooses its scale from the actual computed tree weight, not from a VC-dimension computation. The upper exponent $1-1/(2k)$ is strictly smaller than $1-1/(2k+1)$ for each $k\ge2$.
+\end{proof}
+
+\section{The exact small-dimension bound}
+\begin{theorem}\label{vc1}
+If $\operatorname{vc}(G)\le1$ then $\operatorname{tww}(G)\le1$, with equality attainable. If $\operatorname{vc}(G)=0$ then $G$ is edgeless.
+\end{theorem}
+\begin{proof}
+An edge $uv$ would shatter $\{u\}$, witnessed by $u$ and $v$. Thus VC-dimension zero forces an edgeless graph.
+
+We show that every graph with VC-dimension at most one is both distance-hereditary and asteroidal triple-free (AT-free). The VC condition is hereditary: if a pair is shattered in an induced subgraph, the same vertices and their witnesses shatter it in the original graph.
+
+For distance-hereditariness use the forbidden induced subgraphs of Bandelt--Mulder \cite{bm}: holes of length at least five, house, gem, and domino. A hole $C_m$, labeled cyclically $0,1,\ldots,m-1$ with $m\ge5$, shatters $\{0,2\}$; witnesses for neither, only $0$, only $2$, both are respectively $0,m-1,3,1$. A house (square $0,1,2,3$ with roof $4$ adjacent to $1,2$) shatters $\{0,4\}$ with witnesses $0,3,2,1$. A gem (path $0,1,2,3$ with universal vertex $4$) shatters $\{0,1\}$ with witnesses $3,1,0,4$. A domino (square $0,1,2,3$ with second square $2,4,5,3$ sharing the edge $23$) shatters $\{0,5\}$ with witnesses $0,1,4,3$. The forbidden characterization gives distance-hereditariness.
+
+To prove AT-freeness, suppose that $u,v,w$ form an asteroidal triple, meaning they are pairwise nonadjacent and each pair is joined by a path avoiding the closed neighborhood of the third. In particular they belong to a common connected component. For any two of these vertices, say $u,v$, neither $N(u)\subseteq N(v)$ nor $N(v)\subseteq N(u)$ is possible: a path from one to the third avoiding the other's closed neighborhood would have no permitted first edge. If $N(u)$ and $N(v)$ also intersect, then $\{u,v\}$ is shattered (neither witnessed by $u$, both by a common neighbor, and the two exclusive cases by the strict noncontainments). Hence $N(u),N(v),N(w)$ are pairwise disjoint.
+
+Every induced $P_5$, labeled in path order $0,\ldots,4$, shatters $\{1,3\}$ by witnesses $1,0,4,2$. Thus $G$ is $P_5$-free and every pair of vertices in a connected component has distance at most three, since a shortest path is induced. The three asteroidal vertices have pairwise distance at least three from independence and their disjoint neighborhoods, therefore exactly three. There is consequently an edge between each pair of their open neighborhoods.
+
+Next, each $N(u)$ is independent. Indeed, if two of its members $a,a'$ were adjacent, the pair $\{a,a'\}$ would have all four traces: the endpoints witness the two singletons, $u$ witnesses both, and $w$ witnesses neither because $N(u)\cap N(w)=\varnothing$. This contradicts the VC condition. For two different vertices $a,a'\in N(u)$, they are nonadjacent and have a common neighbor $u$. Their neighborhoods must be nested, since otherwise the two exclusive witnesses together with the common neighbor and $a$ would shatter $\{a,a'\}$. Therefore there is some $a\in N(u)$ whose neighborhood contains that of every member of $N(u)$. Similarly select maximal representatives $b\in N(v)$ and $c\in N(w)$.
+
+An edge between $N(u)$ and $N(v)$ gives an edge $ab$ by these containments: first replace its endpoint in $N(u)$ by $a$, then its other endpoint by $b$. Likewise $ac$ and $bc$ are edges. The pair $\{a,b\}$ is now shattered, with singletons witnessed by its endpoints, both by $c$, and neither by $w$ (again disjoint neighborhoods). This final contradiction proves AT-freeness.
+
+By Ahn et al. \cite[Lemma 34 and Theorem 36]{ahn}, an AT-free distance-hereditary graph has twin-width at most one. The path $P_4$ has open-neighborhood VC-dimension one (directly, no pair of vertices has all four traces), and twin-width one: it is not a cograph, while merging at one end gives a one-contraction sequence. Thus the bound is sharp.
+\end{proof}
+
+\section{Projective-incidence lower benchmarks}
+\begin{theorem}\label{lower}
+For each fixed integer $k\ge2$ there are $n$-vertex graphs of open-neighborhood VC-dimension exactly $k$ and twin-width $\Omega_k(n^{1-1/k})$ for all sufficiently large $n$.
+\end{theorem}
+\begin{proof}
+Let $q$ be a prime power, and let $G$ be the bipartite incidence graph between the points and hyperplanes of the $k$-dimensional projective space over $\mathbb F_q$. In elementary linear-algebra terms, the points are one-dimensional subspaces of $\mathbb F_q^{k+1}$, and the hyperplanes are kernels of nonzero linear functionals up to nonzero scalar equivalence; adjacency means containment. Put
+\[
+  p=1+q+\cdots+q^k,\qquad d=1+q+\cdots+q^{k-1}.
+\]
+There are $p$ vertices on each side. Each nonzero vector is contained in its own one-dimensional subspace, with $q-1$ nonzero representatives per subspace; this gives $p=(q^{k+1}-1)/(q-1)$. The dual vector-space argument gives the same number of hyperplanes. A point belongs to exactly $d$ hyperplanes, as the functionals vanishing on it form a $k$-dimensional subspace of the dual. Each hyperplane contains exactly $d$ points. Two distinct points impose two independent linear constraints and have $1+q+\cdots+q^{k-2}$ common incident hyperplanes. Dually, two distinct hyperplanes have the same number of common incident points.
+
+Any shattered set of size at least two must lie in one side of the incidence graph, since no vertex is adjacent to two specified vertices from different sides. On the point side one can shatter the $k$ projective points represented by the first $k$ coordinate vectors: for any prescribed subset choose a linear functional zero on those coordinate vectors and one on the others, using the extra coordinate to ensure that the functional is nonzero. Conversely if $k+1$ points were shattered, some hyperplane would contain all of them, so their chosen vectors would be linearly dependent. At least one of these vectors is a linear combination of the others. No hyperplane can contain all the other vectors without containing this one, contradicting a required trace. The dual argument proves the same upper limit for the hyperplane side. Hence $\operatorname{vc}(G)=k$.
+
+In the first contraction of any sequence, two singleton vertices are merged; the red degree of their union equals the size of their symmetric neighborhood difference outside the two vertices themselves. Two points (or two hyperplanes) have symmetric difference $2(d-(d-q^{k-1}))=2q^{k-1}$. Their neighborhoods do not contain each other, because they lie in the same bipartition side and are nonadjacent. For two opposite-side vertices the neighborhoods are disjoint, each of size $d$, so the same outside-pair difference is $2d$ or $2d-2$ according to their nonadjacency or adjacency. Since $k\ge2$ we have $d\ge q^{k-1}+1$, so this is also at least $2q^{k-1}$. Every first contraction therefore produces red degree at least $2q^{k-1}$.
+
+The graph has $2p=\Theta_k(q^k)$ vertices and hence the claimed lower bound along prime power sizes. For arbitrary sufficiently large $n$, choose the largest power of two $q$ with $2p\le n$; consecutive such sizes have ratio bounded by a constant depending only on $k$. Add isolated vertices to reach order $n$. Twin-width is monotone under induced subgraphs: restrict any contraction sequence to the desired vertex subset, discarding empty parts and ineffective contractions, and every remaining red adjacency was red before restriction. Thus the lower bound survives padding. The original shattered $k$-set survives, while any shattered set containing a new isolate would be impossible and the empty trace on a nonempty single-side set was already witnessed on that same side. Mixed-side sets of size at least two remain unshatterable. So VC-dimension is still exactly $k$. This completes the proof.
+\end{proof}
+
+\section{Limitations}
+The two exponents in Theorems \ref{upper} and \ref{lower} do not agree for $k\ge2$. Obtaining the sharp extremal rate, and the separate interval-graph extremal rate, remain open in this manuscript. The low-dimension result and the metric general theorem are independently meaningful consequences but do not establish a bounded-twin-width theorem for VC-dimension two. Our contribution uses the explicitly credited contraction, packing, ordering, finite-geometry and distance-hereditary tools; literature priority and external referee acceptance remain provisional. No Lean kernel verification is asserted.
+\begin{thebibliography}{9}
+\bibitem{bls} T. Biedl, T. LaGrange, S. Spirkl,
+The Twin-Width of Graphs of Bounded VC-Dimension, arXiv:2606.21640v1, June 2026.
+\url{https://arxiv.org/abs/2606.21640}.
+\bibitem{cmy} J. Cardinal, R. McCarty, Y. Yuditsky,
+Biclique decompositions from Welzl orders, arXiv:2606.09785v2.
+\url{https://arxiv.org/abs/2606.09785}.
+\bibitem{welzl} E. Welzl, Partition trees for triangle counting and other range searching problems,
+Proc.\ 4th ACM Symposium on Computational Geometry, 1988, 23--33.
+\bibitem{hau} D. Haussler, Sphere packing numbers for subsets of the Boolean $n$-cube with bounded Vapnik--Chervonenkis dimension,
+J.\ Combin.\ Theory Ser.\ A 69 (1995), 217--232.
+\url{https://doi.org/10.1016/0097-3165(95)90052-7}.
+\bibitem{bm} H.-J. Bandelt, H. M. Mulder, Distance-hereditary graphs,
+J.\ Combin.\ Theory Ser.\ B 41 (1986), 182--208.
+\url{https://doi.org/10.1016/0095-8956(86)90043-2}.
+\bibitem{ahn} J. Ahn, H. Jacob, N. K\"ohler, C. Paul, A. Reinald, S. Wiederrecht,
+Twin-width one, STACS 2025, arXiv:2501.00991.
+\url{https://arxiv.org/abs/2501.00991}.
+\end{thebibliography}
+\end{document}
