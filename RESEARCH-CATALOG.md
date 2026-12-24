@@ -390,6 +390,38 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Unconditional next terms for the mean longest increasing subsequence and discrete derivative](Probability/Longest-Increasing-Subsequence-Unconditional-MO197894-Mean-Second-Correction-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate complete mathematical answer to MathOverflow 197894 and all four conjuncts of the stronger current Left to Solve mathematical target. Unconditional +1/2 and (m₂/60)n^-1/6 corrections, n^5/6 increment correction μ/6. Bornemann's conditional deterministic expansion and unconditional Poissonized coefficient, MMS concavity and BDJ moment limits explicitly credited; no priority for known constants, no Lean formalization or registry submission.
+
+[Manuscript PDF](Probability/Longest-Increasing-Subsequence-Unconditional-MO197894-Mean-Second-Correction-20261224/paper.pdf) · [Audit 1](Probability/Longest-Increasing-Subsequence-Unconditional-MO197894-Mean-Second-Correction-20261224/AUDIT-1.md) · [Audit 2](Probability/Longest-Increasing-Subsequence-Unconditional-MO197894-Mean-Second-Correction-20261224/AUDIT-2.md)
+
+## [High-inverse-temperature contact count and energy-defect laws for heavy-tailed pinning](Probability/Torri-Heavy-Tailed-Pinning-High-Beta-Contact-Density-Energy-Defect-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Continuum high inverse temperature optimizer: exact scaling exponents and positive finite ergodic constants for contact density and energy defect, convergence in probability and L1 from forced anchors and loss transport. No claim about exchanging limits with finite discrete polymer.
+
+[Manuscript PDF](Probability/Torri-Heavy-Tailed-Pinning-High-Beta-Contact-Density-Energy-Defect-20261224/paper.pdf) · [Audit 1](Probability/Torri-Heavy-Tailed-Pinning-High-Beta-Contact-Density-Energy-Defect-20261224/AUDIT-1.md) · [Audit 2](Probability/Torri-Heavy-Tailed-Pinning-High-Beta-Contact-Density-Energy-Defect-20261224/AUDIT-2.md)
+
+## [Real orthogonal Haar reciprocal minimum spanning trees: full spectral classification](Probability/Vecer-Orthogonal-Haar-Reciprocal-MST-Spectral-Classification-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Real orthogonal analogue of the reciprocal MST theorem: chi-square mixtures and sharp divergence at rank one, Lyapunov constant 1/√2 with all fixed positive moments, and rank-one logarithmic scaling coefficient 1/√π with infinite moments q≥1. No novel claim for earlier complex unitary problem.
+
+[Manuscript PDF](Probability/Vecer-Orthogonal-Haar-Reciprocal-MST-Spectral-Classification-20261224/paper.pdf) · [Audit 1](Probability/Vecer-Orthogonal-Haar-Reciprocal-MST-Spectral-Classification-20261224/AUDIT-1.md) · [Audit 2](Probability/Vecer-Orthogonal-Haar-Reciprocal-MST-Spectral-Classification-20261224/AUDIT-2.md)
+
+## [Sharp high-positive-drift Gaussian LIS excess via inversion patterns](Probability/Mendonca-Gaussian-LIS-High-Drift-Sharp-Excess-Inversion-Identity-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Companion to fixed-drift limit theorem; exact leading rare-inversion excess and record improvement with Gaussian bivariate constants; independent exhaustive check 409,113 permutations up to n=9 supports audited structural identity. Not a resolution of singular low-drift ratio.
+
+[Manuscript PDF](Probability/Mendonca-Gaussian-LIS-High-Drift-Sharp-Excess-Inversion-Identity-20261224/paper.pdf) · [Audit 1](Probability/Mendonca-Gaussian-LIS-High-Drift-Sharp-Excess-Inversion-Identity-20261224/AUDIT-1.md) · [Audit 2](Probability/Mendonca-Gaussian-LIS-High-Drift-Sharp-Excess-Inversion-Identity-20261224/AUDIT-2.md)
+
 ## [Exponential concentration at the percolation threshold on bounded-degree expanders](Probability/Benjamini-Boucheron-Lugosi-Rossignol-Expander-Percolation-Exponential-Tails-20261224/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.

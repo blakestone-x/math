@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Unconditional next-order terms and discrete derivative of the mean longest increasing subsequence length}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-0.15in}\setlength{\evensidemargin}{-0.15in}
+\setlength{\emergencystretch}{2em}
+\begin{document}\maketitle
+\begin{abstract}
+For the longest increasing subsequence length of a uniform random permutation of size $n$, we prove unconditionally
+\[
+ E L_n=2\sqrt n+\mu_{\rm TW}n^{1/6}+\tfrac12+
+ \frac{m_{2,\rm TW}}{60}n^{-1/6}+o(n^{-1/6}),
+\]
+and $n^{5/6}(E L_{n+1}-E L_n-n^{-1/2})\to\mu_{\rm TW}/6$. The two coefficients beyond the classical Baik--Deift--Johansson terms are in Bornemann's conditional full expansion (2024). We remove the hypotheses through a midpoint-projected comparison of the discrete Bessel and Airy factors, a trace-damped determinant estimate permitting summation of the unconditional Poissonized first correction, and the known discrete concavity of the mean for de-Poissonization and the increment. These conclusions address MathOverflow 197894 and mathematically imply the stronger current formal target attached to that question, without claiming a Lean formalization or further terms.
+\end{abstract}
+\section{Statement and scope}
+Let $L_n$ be the longest increasing subsequence length of a uniformly random permutation in $S_n$, and set $L_0=0$. Write $F_2$ for the GUE Tracy--Widom distribution, and $\mu_{\rm TW}$ and $m_{2,\rm TW}$ for its mean and second raw moment. The leading two terms
+\[
+ E L_n=2\sqrt n+\mu_{\rm TW}n^{1/6}+o(n^{1/6})
+\]
+are classical \cite{BDJ}. The finer expectation question is asked in \cite{MO}. Bornemann \cite[Theorem 7.1]{Born} obtains the constant term $1/2$ and further coefficients subject to tameness, uniform-tail and uniform-strip hypotheses. Our contribution is an unconditional theorem with both next-order terms and the derivative limit; no priority for the predicted constants is claimed.
+
+\begin{theorem}
+As $n\to\infty$ through positive integers,
+\begin{align*}
+ E L_n&=2\sqrt n+\mu_{\rm TW}n^{1/6}+\tfrac12+
+                 \frac{m_{2,\rm TW}}{60}n^{-1/6}+o(n^{-1/6}),\\
+ n^{5/6}\left(E L_{n+1}-E L_n-n^{-1/2}\right)&\longrightarrow
+                 \mu_{\rm TW}/6.
+\end{align*}
+The mean expansion also holds for $L_{N(r)}$ with $n$ replaced by $r\to\infty$, where $N(r)$ is independent Poisson of mean $r$.
+\end{theorem}
+
+The proof uses the classical Johansson/Borodin--Okounkov--Olshanski discrete Bessel kernel identity for Poissonized Plancherel measure \cite{Joh,BOO}; the Airy Fredholm representation of $F_2$ \cite{TW}; Bornemann's unconditional Poissonized first correction \cite[Theorem 4.1]{Born}; and the monotonicity and first-order asymptotics of the one-step Plancherel growth probability, as stated by Marciniak--Ma\'slanka--\'Sniady \cite[Lemma 2.4 and Proposition 2.8]{MMS}. Their asymptotic proposition credits Okounkov. We do not assume the analytic continuation or uniform-tail hypotheses of \cite{Born}.
+
+\section{Classical factor identities and a trace-norm estimate}
+Let $T=\sqrt r$ and $h=T^{-1/3}=r^{-1/6}$. For an integer $\ell$ put $t=h(\ell-2T)$. The classical Poissonized Plancherel identity gives
+\[
+ P(L_{N(r)}\le\ell)=\det(I-B_{\ell,r}),
+\quad
+ B_{\ell,r}(i,j)=\sum_{q\ge1}J_{i+q}(2T)J_{j+q}(2T),
+ \quad i,j=\ell,\ell+1,\dots ,
+ \tag{1}
+\]
+where $J_m$ is the Bessel function of the first kind. We use $\ell\ge0$ for the distribution; the half-lattice kernel is also defined for any integer $\ell$. The indexing is important: the Plancherel point configuration has positions $\lambda_i-i$, so absence of any point at or above $\ell$ means $\lambda_1=L_{N(r)}\le\ell$. Formula (1) is Johansson's discrete Bessel kernel \cite[Theorem 1.3]{Joh}; the summation form follows from the Bessel recurrence by telescoping, and is also the usual factorization of the kernel.
+
+In the real-line soft-edge scaling,
+\[
+ F_2(t)=\det(I-A_t A_t^*),\qquad
+ A_t(x,y)=\operatorname{Ai}(t+x+y),\qquad x,y\in[0,\infty).
+ \tag{2}
+\]
+The factor $A_t$ is Hilbert--Schmidt and has operator norm at most one. Indeed it is a restriction of the Airy transform on $L^2(\mathbb R)$, with a shift; the full transform is unitary by the Fourier multiplier $e^{i\xi^3/3}$ and reflection. Similarly the lattice factor with entries $J_{\ell+i+j+1}(2T)$ for $i,j\in\mathbb N_0$ has norm at most one, as a restriction of the unitary convolution on $\ell^2(\mathbb Z)$ with Bessel coefficients (its Fourier multiplier is $e^{2Ti\sin\theta}$), composed with reflection and index translations. Thus the kernels in (1),(2) are positive trace-class contractions. The Hilbert--Schmidt property of the factors also follows from the explicit bounds below.
+
+We recall a useful elementary inequality for positive trace-class contractions $K,L$ on a common Hilbert space:
+\begin{equation}
+ |\det(I-K)-\det(I-L)|\le\|K-L\|_1.
+ \tag{3}
+\end{equation}
+We will also need its trace-damped form
+\begin{equation}
+ |\det(I-K)-\det(I-L)|\le \|K-L\|_1\exp(1-\min(\operatorname{Tr}K,\operatorname{Tr}L)+\|K-L\|_1).
+ \tag{3a}
+\end{equation}
+To see both, order their nonnegative eigenvalues with multiplicity and pad by zeros if necessary. For finite products of factors in $[0,1]$, telescoping bounds the difference of products by the sum of absolute differences of factors. Apply this to the eigenvalue factors and pass to the convergent infinite products. The standard eigenvalue variation inequality for self-adjoint trace-class operators (finite-dimensional Mirsky inequality followed by finite-rank approximation) bounds the sum of absolute eigenvalue differences by the trace norm. Alternatively, both determinant products and the inequality follow by finite-dimensional compression and trace-norm convergence. For (3a), in each telescoping summand every remaining factor is at most $1-\min(\lambda_j,\mu_j)\le e^{-\min(\lambda_j,\mu_j)}$. The total exponent excluding the single telescoped index is at least $\min(\operatorname{Tr}K,\operatorname{Tr}L)-\sum_j|\lambda_j-\mu_j|-1$, since the omitted minimum is at most one. The same eigenvalue variation inequality now proves (3a). The bounds apply for infinite sequences by taking the limit of the finite products, including eigenvalue one. For Hilbert--Schmidt operators $U,V$ we will also use
+\[
+ \|UU^*-VV^*\|_1\le(\|U\|_2+\|V\|_2)\|U-V\|_2
+\tag{4}
+\]
+by factoring the difference and applying the Schatten Cauchy--Schwarz inequality. Nonzero eigenvalues of $UU^*$ and $U^*U$ coincide, so either factorization gives the same determinant.
+
+\section{A uniform Bessel-to-Airy factor estimate}
+\begin{lemma}
+There exists an absolute constant $C$ such that for $T$ sufficiently large, $h=T^{-1/3}$, and every integer $m$, writing $v=h(m-2T)$,
+\[
+ \left|h^{-1}J_m(2T)-\operatorname{Ai}(v)\right|
+ \le C h^2 e^{-v}.
+ \tag{5}
+\]
+Also $|\operatorname{Ai}^{(j)}(v)|\le C_j e^{-v}$ for real $v$ and each fixed $j\ge0$.
+\end{lemma}
+\begin{proof}
+Use the Bessel coefficient formula and the vertical Airy integral:
+\[
+ J_m(2T)=\frac1{2\pi i}\oint_{|z|=e^h} z^{-m-1}e^{T(z-z^{-1})}\,dz,
+ \qquad
+ \operatorname{Ai}(v)=\frac1{2\pi i}\int_{1-i\infty}^{1+i\infty}e^{w^3/3-vw}\,dw .
+\]
+The change $z=e^{hw}$ along one turn of the Bessel contour, $w=1+iu$ with $|u|\le\pi/h$, gives
+\[
+ h^{-1}J_m(2T)=\frac1{2\pi}\int_{-\pi/h}^{\pi/h}
+ e^{2T(\sinh(hw)-hw)-vw}\,du .
+\]
+Since $Th^3=1$, Taylor expansion with bounded $|hw|\le\pi+1$ yields
+\[
+ |2T(\sinh(hw)-hw)-w^3/3|\le C h^2|w|^5 .
+\]
+On the integration range,
+\[
+ \Re[2T(\sinh(hw)-hw)]
+ =2T(\sinh h-h)-2T\sinh h\, (1-\cos(hu))
+ \le C-c u^2.
+\]
+Here $1-\cos \theta\ge 2\theta^2/\pi^2$ for $|\theta|\le\pi$, and $T h^2\sinh h\ge Th^3=1$. Also $\Re(w^3/3)=1/3-u^2$. Since $v$ is real, $\Re(-vw)=-v$. The identity
+$e^a-e^b=(a-b)\int_0^1 e^{(1-s)b+sa}ds$ bounds the difference of the two integrands by $C h^2(1+|u|^5)e^{-v-cu^2}$. Its integral over the finite Bessel range is $O(h^2 e^{-v})$ uniformly in $v$. The omitted Airy integral over $|u|>\pi/h$ is bounded by $C e^{-v} e^{-c/h^2}$ and is smaller. This establishes (5) with no restriction on the real scaled argument $v$. Repeated differentiation of the Airy integral is allowed by Gaussian domination on the vertical line and introduces the factor $(-w)^j$; its integral gives the asserted $C_j e^{-v}$ bound.
+\end{proof}
+Although this estimate is coarse in the far left, its exponential dependence on $-v$ is sufficient on the logarithmic-size window used below. The turning-point asymptotic itself is classical; the simple quantitative form is proved explicitly to show the needed uniformity.
+
+\section{Midpoint-projected comparison of the kernels}
+Identify the half-lattice factors with operators on $L^2([0,\infty))$ by embedding the standard basis into the normalized indicators of half-open intervals $[ih,(i+1)h)$, $i\in\mathbb N_0$. Let $P$ be the orthogonal projection onto this piecewise constant subspace. Define an operator $\widehat A_{t,h}$ with kernel constant on the cell with indices $(i,j)$, equal there to
+\[
+ h^{-1}J_{\ell+i+j+1}(2T).
+\]
+On normalized cell indicators its matrix entries are exactly $J_{\ell+i+j+1}(2T)$, and it vanishes on the orthogonal complement. Thus $\det(I-\widehat A_{t,h}\widehat A_{t,h}^*)$ equals the determinant in (1). Let $A=A_t$ as in (2).
+
+By Lemma 1 the kernel of $\widehat A_{t,h}$ on the cell $(i,j)$ differs from the midpoint value
+\[
+ \operatorname{Ai}(t+(i+\tfrac12)h+(j+\tfrac12)h)
+\]
+by at most $C h^2\exp(-t-(i+j+1)h)$; the midpoint sum equals $h(\ell+i+j+1-2T)$, exactly the scaled Bessel order. The kernel of $PAP$ is the cell average of $\operatorname{Ai}(t+x+y)$. Taylor's formula about the midpoint gives the same $O(h^2\exp(-t-(i+j+1)h))$ bound for its difference from the midpoint value: the linear terms integrate to zero in both cell coordinates, and the second derivatives are bounded by Lemma 1 with a constant factor $e^h$. Squaring, multiplying by cell area $h^2$ and summing the geometric series over $i,j\ge0$ gives
+\begin{equation}
+ \|\widehat A_{t,h}-PAP\|_2\le C h^2 e^{-t}.
+ \tag{6}
+\end{equation}
+The same exponential bounds, by direct integration or summation, give
+\[
+ \|\widehat A_{t,h}\|_2+\|A\|_2\le C e^{-t}.
+ \tag{7}
+\]
+For the projection-only loss, using the bound on the first derivative from Lemma 1, variation within an $x$-cell of width $h$ of the kernel of $A_t$ is at most $C h e^{-t-x-y}$ with a constant factor $e^h$. Its difference from the average in that cell has this bound; hence
+\[
+ \|(I-P)A\|_2\le C h e^{-t},\qquad
+ \|A(I-P)\|_2\le C h e^{-t}.
+ \tag{8}
+\]
+Here the second assertion follows by symmetry or averaging in the other coordinate.
+
+The point of projection is that its effect on the determinant is \emph{quadratic}, not merely the first-order kernel difference. Compare $A^*A$ to $A^*PA$, which are positive contractions and have trace-norm difference
+\[
+ \|A^*(I-P)A\|_1=\|(I-P)A\|_2^2.
+\]
+By (3) and (8), their determinants differ by at most $C h^2e^{-2t}$. Next compare $(PA)(PA)^*$ to $(PAP)(PAP)^*$. Their positive difference has trace norm $\|PA(I-P)\|_2^2\le \|A(I-P)\|_2^2$, so again the determinant loss is at most $C h^2 e^{-2t}$. Switching between the two factor orders is allowed by the singular-value identity following (4). Finally compare the determinants for $PAP$ and $\widehat A_{t,h}$ using (3), (4), (6), (7). All relevant kernels are positive contractions since the original factors and their orthogonal compressions have norm at most one. Combining these three comparisons gives the uniformly valid estimate
+\begin{equation}
+ \left|P(L_{N(r)}\le\ell)-F_2(h(\ell-2T))\right|
+ \le C h^2 e^{-2t},
+ \qquad t=h(\ell-2T),\quad \ell\ge0.
+ \tag{9}
+\end{equation}
+No factors exponential in the trace norms occur in (9), precisely because the operators are positive contractions. We will use (3a) to strengthen this estimate on the left of the edge after establishing a lower bound on the Airy trace.
+
+\section{Tail control and summation}
+From (7), for $t\ge0$ we have
+\begin{equation}
+ 1-P(L_{N(r)}\le\ell)\le \operatorname{Tr} B_{\ell,r}\le C e^{-2t},
+ \qquad 1-F_2(t)\le C e^{-2t}.
+ \tag{10}
+\end{equation}
+Indeed for eigenvalues in $[0,1]$, $1-\prod_i(1-\lambda_i)\le\sum_i\lambda_i$.
+
+For the left tail we use a lower bound for the Airy trace. Writing out its integral,
+\[
+ \operatorname{Tr}(A_t A_t^*)=\int_0^\infty u\,\operatorname{Ai}(t+u)^2\,du .
+\tag{11}
+\]
+There exist $c_0,v_0>0$ such that this is at least $c_0|t|^{3/2}$ for $t<-v_0$. To check it, write $t=-v$ and restrict the integral to $u\in[v/2,3v/4]$. The negative Airy argument is $-(v-u)=-s$ with $s\in[v/4,v/2]$. The classical Airy oscillatory asymptotic \cite[DLMF 9.7.9]{DLMF} is
+\[
+ \operatorname{Ai}(-s)=\pi^{-1/2}s^{-1/4}
+ \left(\sin(2s^{3/2}/3+\pi/4)+O(s^{-3/2})\right).
+\]
+Over $[v/4,v/2]$, the integral of the squared sine is bounded below by a positive constant times $v$ for large $v$: using $\sin^2\theta=(1-\cos2\theta)/2$, the cosine integral is $O(v^{-1/2})$ by one integration by parts since the phase derivative $2\sqrt{s}$ is bounded below by $c\sqrt v$ and its reciprocal has derivative of integral order $O(v^{-1/2})$. The error in the squared Airy factor is of smaller order uniformly. Multiplying by $u\ge v/2$ and $s^{-1/2}\ge c v^{-1/2}$ proves (11)'s lower bound.
+
+For a positive contraction kernel its determinant is at most $e^{-\operatorname{Tr} K}$ (with the inequality also valid if an eigenvalue equals one). Thus $F_2(t)\le e^{-c_0|t|^{3/2}}$ for $t$ sufficiently negative. We need the same type of control at one suitably chosen negative discrete cutoff, rather than a full uniform-tail estimate. Put
+\[
+ V=C_0(\log r)^{2/3},\qquad \ell_-=\lfloor2T-V/h\rfloor,\qquad
+ t_-=h(\ell_- -2T).
+\]
+For sufficiently large $r$, $\ell_->0$ and $-V-h<t_-\le-V$. By (6)--(8), the trace of the lattice kernel differs from the Airy trace at $t_-$ by $O(h^2 e^{-2t_-})=o(1)$. Explicitly the factor difference in (6),(7) bounds the trace difference between $\widehat A\widehat A^*$ and $(PAP)(PAP)^*$; the two projection losses are precisely the squared Hilbert--Schmidt complement norms in (8). Therefore the lattice trace at $\ell_-$ is at least $c_0 |t_-|^{3/2}-o(1)$. The determinant bound gives
+\[
+ P(L_{N(r)}\le\ell_-)\le r^{-A}
+\]
+for any preset $A>0$ by choosing the fixed $C_0$ sufficiently large and then $r$ sufficiently large. The same holds for $F_2(t_-)$. For the lattice distribution the sum of all CDF values over $0\le\ell\le\ell_-$ is at most $(\ell_-+1)r^{-A}=o(h)$ when $A>1$. For the Airy rounded distribution, summing $F_2(t_\ell)$ over all $\ell\le \ell_-$, including negative integers, is likewise $o(h)$ if $C_0$ is chosen sufficiently large: compare the monotone exponential bound to $h^{-1}\int_{V-O(h)}^\infty e^{-c_0 u^{3/2}}du$ plus the endpoint. Increasing $C_0$ if necessary makes this vanish. For negative $\ell$, the lattice CDF is identically zero.
+
+For the right cutoff use $W=C_1\log r$ and $\ell_+=\lceil2T+W/h\rceil$. Bound (10) and a geometric series give
+\[
+ \sum_{\ell\ge\ell_+}\big(1-P(L_{N(r)}\le\ell)+1-F_2(t_\ell)\big)
+ \le C h^{-1}e^{-2 W}=o(1)
+\]
+for sufficiently large fixed $C_1$; choose it so the right-hand side is even $o(h)$. Between the cutoffs, $h^2e^{-2t}$ tends uniformly to zero because $t\ge-V-O(h)$. Recall the three comparisons used to derive (9): the positive kernels $A^*A$ and $A^*PA$; the positive kernels $(PA)(PA)^*$ and $(PAP)(PAP)^*$; and the positive kernels $(PAP)(PAP)^*$ and $\widehat A\widehat A^*$. Their trace differences are $O(h^2 e^{-2t})$ by (6)--(8), and the nonzero spectrum is preserved whenever the factor order is switched. It follows that each of these traces is at least $\operatorname{Tr}(A^*A)-O(h^2e^{-2t})$. On the negative portion with $|t|$ sufficiently large, (11) and the uniform $o(1)$ trace error bound give a lower bound $c|t|^{3/2}$ for each trace, for an absolute $c>0$. Apply (3a) rather than (3) in the three comparisons, with the same trace-norm differences as before. After adjusting constants to include bounded negative $t$, this yields the strengthened bound
+\begin{equation}
+ \left|P(L_{N(r)}\le\ell)-F_2(t)\right|
+ \le C h^2
+ \begin{cases}
+ e^{-2t-c|t|^{3/2}},&-V-O(h)\le t<0,\\
+ e^{-2t},&0\le t\le W+O(h),
+ \end{cases}
+ \tag{12}
+\end{equation}
+uniformly in integer $\ell$ between the cutoffs. The positive portion uses (9). This is the trace damping that makes the first Poissonized correction summable. We have not claimed a full uniform expansion beyond this integrable error bound for the leading approximation.
+
+\section{Integrating the unconditional Poissonized correction}
+Bornemann \cite[Theorem 4.1, equations (54a) and (56)]{Born} proves \emph{unconditionally} on every fixed compact interval of $t$ that
+\begin{equation}
+ P(L_{N(r)}\le\ell)=F_2(t)+h^2 G(t)+O(h^4),
+ \quad
+ G(t)=-\frac{t^2}{60}F_2'(t)-\frac1{10}F_2''(t),
+ \quad t=h(\ell-2T).
+ \tag{13}
+\end{equation}
+Here $h^2=r^{-1/3}$, and the continuous parameter in that theorem is exactly $(\ell-2\sqrt r)/r^{1/6}$, with no floor in its definition when $\ell$ is the integer cutoff. Its hypotheses on $t$ are met on every fixed compact interval as $r\to\infty$. This Poissonized result is prior; the analytic de-Poissonization and moment hypotheses in the later sections of \cite{Born} are not used.
+
+Divide (12) by $h^2$. The resulting majorant is integrable on the whole real line, since the negative-side exponent $-2t-c|t|^{3/2}$ tends to minus infinity faster than linearly, while $e^{-2t}$ handles the positive side. It is also eventually monotone on each tail and continuous after a harmless modification near zero. This implies convergence of the corresponding lattice Riemann sums after tail truncation, uniformly in the lattice shift: on a compact interval this is the usual uniform small-mesh Riemann estimate, and on the tails a monotone majorant is bounded by its integral plus one endpoint term. By (13), on every fixed compact $t$ interval the normalized CDF error converges uniformly to $G(t)$. Combining compact convergence, the integrable majorant (12), and the off-cutoff error totals $o(h)$ already proved, we get
+\begin{equation}
+ \frac1h\sum_{\ell\in\mathbb Z}
+ [P(L_{N(r)}\le\ell)-F_2(t_\ell)]
+ = h\sum_{\ell\in\mathbb Z}
+ \frac{P(L_{N(r)}\le\ell)-F_2(t_\ell)}{h^2}
+ \longrightarrow\int_{\mathbb R}G(t)\,dt
+ =-\frac{m_{2,\rm TW}}{60}.
+ \tag{14}
+\end{equation}
+For the last identity the second raw moment of the Tracy--Widom law is finite and $\int F_2''=0$. For completeness, the necessary derivative decay is explained below.
+
+\section{Rounding to the second-order scale}
+Let $W_2$ have CDF $F_2$, and put $Y_r=\lceil2T+h^{-1}W_2\rceil$, whose CDF on the integers is exactly $F_2(t_\ell)$. The signed tail-sum identity for integrable integer-valued variables gives
+\[
+ E L_{N(r)}-E Y_r
+ =-\sum_{\ell\in\mathbb Z}[P(L_{N(r)}\le\ell)-F_2(t_\ell)]
+ =\frac{m_{2,\rm TW}}{60}h+o(h)
+ \tag{15}
+\]
+by (14). The variables are integrable by the preceding tail bounds and $L_{N(r)}\le N(r)$.
+
+We need a rounding error accurate to $o(h)$, rather than just the limit of the average rounding loss. Let $f=F_2'$ be the Tracy--Widom density. We recall why $f,f'$ vanish at both infinities and $f''\in L^1(\mathbb R)$. The classical Painlev\'e II representation of Tracy--Widom \cite{TW} is
+\[
+\begin{gathered} F_2(t)=\exp\!\left(-\int_t^\infty (x-t)q(x)^2dx\right),\qquad q\prime\prime=tq+2q^3,\\ q(t)\sim\operatorname{Ai}(t)\ (t\to+\infty),\quad q(t)\sim\sqrt{-t/2}\ (t\to-\infty).\end{gathered}
+\]
+Here $q$ is the Hastings--McLeod solution used in that representation. Put $Q(t)=\int_t^\infty q(x)^2dx$. Differentiating gives $F_2'=QF_2$, $F_2''=(Q^2-q^2)F_2$, and $F_2'''=(Q^3-3Qq^2-2q q')F_2$. The displayed asymptotics imply polynomial bounds for $q,Q$ on the negative half-line and exponential decay on the positive half-line. The derivative $q'$ also has a polynomial bound on the negative half-line and exponential decay on the positive half-line: use the differential equation for $q''$ and Taylor's integral formula over an interval of length one, bounding $q'(t)$ by $|q(t+1)|+|q(t)|+\sup_{[t,t+1]}|q''|$. On the negative half-line the integral defining $F_2$ is bounded below by $c|t|^3$ for large $|t|$, using $q(x)^2\asymp|x|$ on a fixed proportional subinterval of $[t,0]$. Thus all three displayed derivatives are integrable and decay at both infinities. On the positive half-line use the exponential decay of $q,q'$ and $Q$ and $F_2\le1$. Smoothness on compact intervals follows from the representation. In particular $\int F_2''=0$ and the claimed regularity of $f$ is verified.
+
+Let $\rho(u)=\lceil u\rceil-u-1/2$, a bounded period-one function of mean zero (its values at integers are immaterial). It has a bounded continuous periodic primitive $P_1$ of mean zero, obtained by taking an integral from zero and subtracting its period average; $P_1$ in turn has a bounded periodic primitive $P_2$. The derivatives here may be taken almost everywhere. Integration by parts twice, justified first on finite intervals by absolute continuity of the primitives and then by the derivative decay just established, gives for every real $a$
+\[
+ \left|\int_{\mathbb R}\rho(a+x/h) f(x)\,dx\right|
+   =h^2\left|\int_{\mathbb R}P_2(a+x/h) f''(x)\,dx\right|
+   \le h^2\|P_2\|_\infty\|f''\|_1.
+\]
+This estimate is uniform in $a$. Taking $a=2T$ yields
+\[
+ E Y_r=2T+h^{-1}E W_2+\tfrac12+O(h^2).
+\]
+Equation (15) now gives the full stated Poissonized expansion, since $O(h^2)=o(h)$.
+
+\section{Deterministic-index terms and the derivative limit}
+Let $a_j=E L_j$ and $p_j=a_{j+1}-a_j$. Couple the permutations by the rank orders of successive iid continuous marks, so $0\le p_j\le1$. Proposition 2.8 of \cite{MMS} (credited there to Okounkov) states that the probability of adding a box to the first row at Plancherel step $j+1$ is asymptotic to $1/\sqrt{j+1}$. This is exactly the probability the longest subsequence length increases by one. Consequently
+\begin{equation}
+ p_j\sim(j+1)^{-1/2}.
+ \tag{16}
+\end{equation}
+The same probability sequence is weakly decreasing by \cite[Lemma 2.4, with $K=0$]{MMS}, by the lazy jeu-de-taquin trajectory of Romik--\'Sniady. This is an existing discrete concavity theorem:
+\begin{equation}
+ p_j\quad\text{is nonincreasing in }j.
+ \tag{17}
+\end{equation}
+
+First we obtain the constant-term expansion at deterministic index, using (16) alone. For $|m-n|\le n^{3/5}$, all increments between $m$ and $n$ differ from $1/\sqrt n$ by $o(n^{-1/2})$ uniformly by (16) and the index ratios tending uniformly to one. Thus for some $\varepsilon_n\to0$,
+\[
+ \left|a_m-a_n-\frac{m-n}{\sqrt n}\right|
+ \le\varepsilon_n\frac{|m-n|}{\sqrt n}
+ \qquad(|m-n|\le n^{3/5}).
+\]
+For $N(n)\sim\mathrm{Pois}(n)$, $E(N(n)-n)=0$ and $E|N(n)-n|\le\sqrt n$. The error in expectation on the central event is at most $\varepsilon_n$. On its complement use $|a_m-a_n|\le |m-n|$ and Cauchy--Schwarz; the contribution is bounded by
+\[
+ (1+n^{-1/2})\sqrt{n P(|N(n)-n|>n^{3/5})}=o(n^{-D})
+\]
+for every fixed $D>0$ by the Poisson Chernoff inequality. Therefore $E L_{N(n)}-a_n=o(1)$. Substituting the Poissonized expansion already proved gives
+\begin{equation}
+ a_n=2\sqrt n+\mu_{\rm TW}n^{1/6}+\tfrac12+o(1).
+ \tag{18}
+\end{equation}
+
+Now improve de-Poissonization to the scale $n^{-1/6}$ using concavity (17). For every large integer $j$, set $w=\lfloor j^{3/4}\rfloor$. The forward and backward secants bound $p_j$:
+\[
+ \frac{a_{j+w}-a_j}{w}\le p_j\le\frac{a_j-a_{j-w}}{w}.
+ \tag{19}
+\]
+By (18) each secant equals $j^{-1/2}+O(j^{-3/4})$. Indeed Taylor's formula applied to $2\sqrt x$ gives error $O(w j^{-3/2})=O(j^{-3/4})$ after division by $w$, the $x^{1/6}$ term contributes $O(j^{-5/6})$, the constant cancels, and the $o(1)$ remainders divided by $w$ are $o(j^{-3/4})$. Thus
+\begin{equation}
+ p_j=j^{-1/2}+O(j^{-3/4}) .
+ \tag{20}
+\end{equation}
+For $|m-n|\le n^{3/5}$, each increment in the sum now differs from $n^{-1/2}$ by $O(n^{-3/4})$, since $|j^{-1/2}-n^{-1/2}|\le C n^{3/5-3/2}=O(n^{-9/10})$. Repeating the centered-expectation argument with $N(n)$ gives
+\[
+ |E L_{N(n)}-a_n|\le Cn^{-3/4}E|N(n)-n|+o(n^{-D})
+ =O(n^{-1/4})=o(n^{-1/6}).
+\]
+The deterministic-index expansion in the theorem follows from the Poissonized one.
+
+Finally use (19) with $w=\lfloor\eta n^{2/3}\rfloor$ and $j=n$, for an arbitrary fixed $\eta>0$. The full deterministic expectation expansion makes both secants precise at order $n^{-5/6}$. The $2\sqrt n$ term has a forward secant
+\[
+ n^{-1/2}-\frac{w}{4 n^{3/2}}+O(w^2n^{-5/2})
+ =n^{-1/2}-\frac{\eta}{4}n^{-5/6}+o(n^{-5/6}),
+\]
+and the sign of the second term is positive for the backward secant. The term $\mu_{\rm TW}n^{1/6}$ contributes $\mu_{\rm TW}n^{-5/6}/6+o(n^{-5/6})$ to each by Taylor's formula. The constant cancels, and the $n^{-1/6}$ term has secant $O(n^{-7/6})$. The expectation's remainder $o(n^{-1/6})$ divided by $w$ is $o(n^{-5/6})$ for each fixed $\eta$, because the three indices $n,n-w,n+w$ have ratios tending to one. Thus (19) gives
+\[
+ \frac{\mu_{\rm TW}}6-\frac{\eta}4
+ \le\liminf_{n\to\infty} n^{5/6}(p_n-n^{-1/2})
+ \le\limsup_{n\to\infty} n^{5/6}(p_n-n^{-1/2})
+ \le\frac{\mu_{\rm TW}}6+\frac{\eta}4.
+\]
+Letting $\eta\downarrow0$ proves the second assertion of the theorem.
+
+\section{Comparison to the formal target}
+The 2026-12-24 direct LeftToSolve detail for \texttt{mo-197894} has the following mathematical target: existence of first and second raw moments $m_1,m_2$ of the limiting centered-scaled LIS law, the limit
+\[
+ n^{1/6}(E L_n-2\sqrt n-m_1 n^{1/6}-1/2)\to m_2/60,
+\]
+and the discrete incremental limit
+$n^{5/6}(E L_{n+1}-E L_n-n^{-1/2})\to m_1/6$.
+The exact Lean definitions in \texttt{statements/mo-197894.lean} (blob SHA \texttt{ff91670d97be47ccc64db0801a18c55d2b2ff9cd}) use permutations of $\mathrm{Fin}\,n$, uniform averaging by $n!$, a strictly monotone subsequence definition, and scaling $n^{1/6}$. These coincide with the ordinary LIS conventions above for $n\ge1$; the $n=0$ division convention is immaterial to the limits. The first two moments are the classical BDJ moment-convergence theorem \cite[Theorem 1.2]{BDJ}, with $m_1=\mu_{\rm TW}$, $m_2=m_{2,\rm TW}$. Our theorem proves the remaining two mathematical limits. This is a mathematical resolution of that exact target, not an assertion that a Lean proof file has been built or accepted.
+
+\section{Prior and limits}
+Both coefficients $1/2$ and $m_{2,\rm TW}/60$ are explicitly present in Bornemann \cite[Theorem 7.1]{Born}; the contribution is proving them without the tameness, uniform-tail and uniform-strip hypotheses for the fixed-size mean, and obtaining the discrete derivative, by the uniform elementary contour estimate, midpoint projection, trace-damped determinant comparison and concavity-based de-Poissonization of expectation alone. The Bessel/Airy determinant identities, Tracy--Widom moments, Airy asymptotics, Poissonized first correction, and Plancherel incremental law and concavity are prior and fully credited. No result is claimed for terms smaller than $n^{-1/6}$, nor for a corresponding variance expansion.
+
+The MathOverflow question \cite{MO} includes a recent answer describing the conditional status of Bornemann's expansion. Our direct LeftToSolve registry detail for \texttt{mo-197894} on December 24, 2026 returned no accepted solution. The prior reduction PR188787 lists a concavity step already solved by PR218239 (lastguru-net, December 7), which independently formalizes the classical concavity result of MMS Lemma 2.4; we credit that prior and use the published lemma directly. The other two listed reduction steps were not accepted. Indexed searches located Bornemann's conditional theorem and related numerical/unconditional Poissonized distribution results, not the same unconditional fixed-size expansion and derivative theorem. Priority remains provisional pending further review and comprehensive registry checks.
+\begin{thebibliography}{9}
+\bibitem{BDJ} J. Baik, P. Deift and K. Johansson, On the distribution of the length of the longest increasing subsequence of random permutations, J. Amer. Math. Soc. 12 (1999), 1119--1178, \url{https://arxiv.org/abs/math/9810105}.
+\bibitem{Born} F. Bornemann, Asymptotic expansions relating to the distribution of the length of longest increasing subsequences, Forum Math. Sigma 12 (2024), e36, \url{https://arxiv.org/abs/2301.02022}; \url{https://doi.org/10.1017/fms.2024.13}.
+\bibitem{Joh} K. Johansson, Discrete orthogonal polynomial ensembles and the Plancherel measure, Ann. of Math. 153 (2001), 259--296, \url{https://arxiv.org/abs/math/9906120}.
+\bibitem{BOO} A. Borodin, A. Okounkov and G. Olshanski, Asymptotics of Plancherel measures for symmetric groups, J. Amer. Math. Soc. 13 (2000), 481--515.
+\bibitem{TW} C. A. Tracy and H. Widom, Level-spacing distributions and the Airy kernel, Commun. Math. Phys. 159 (1994), 151--174.
+\bibitem{MMS} M. Marciniak, \L. Ma\'slanka and P. \'Sniady, Poisson limit theorems for the Robinson--Schensted correspondence and for the multi-line Hammersley process, Adv. Appl. Math. 145 (2023), 102478, \url{https://arxiv.org/abs/2005.13824v3}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, Chapter 9, Section 9.7, \url{https://dlmf.nist.gov/9.7}.
+\bibitem{MO} Exact growth rate of Longest Increasing Subsequence expectation, MathOverflow Question 197894, \url{https://mathoverflow.net/questions/197894/exact-growth-rate-of-longest-increasing-subsequence-expectation}.
+\end{thebibliography}
+\end{document}

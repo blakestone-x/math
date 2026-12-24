@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp high-drift asymptotics for the Gaussian random-walk LIS coefficient and its record excess}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For the strictly increasing subsequence problem on a Gaussian walk with increments $\mathcal N(\mu,1)$, let $a(\mu)$ be its linear length coefficient, $\lambda(\mu)$ the upper-record coefficient and $p=\Phi(\mu)$. We prove the exact high-drift asymptotics
+\[
+ p-a(\mu)\sim\frac{9}{8\pi\sqrt3}\mu^{-2}e^{-4\mu^2/3},
+ \qquad
+ a(\mu)-\lambda(\mu)\sim\tfrac12\Phi(-\sqrt2\,\mu)
+ \quad(\mu\to\infty).
+\]
+The mechanism is a deterministic inversion decomposition: aside from inversions of index gap at least three, the only obstruction to selecting one point per consecutive decreasing run is a pair of overlapping index-gap-two inversions. Their explicit bivariate normal probability gives the first equivalent, and Spitzer's record formula gives the second. This answers the high-drift behavior of the excess in Mendon\c ca's positive-drift LIS study, not the unresolved small-drift slowly varying factor.
+\end{abstract}
+\section{Statement}
+Use the notation of Mendon\c ca \cite{M} (latest v2): walk positions $S_1,\ldots,S_n$ with iid increments of law $\mathcal N(\mu,1)$, $\mu>0$, strictly increasing subsequence length $L_n$, mean rate $a(\mu)=\lim_{n\to\infty}E_\mu L_n/n$, and known Gaussian record coefficient $\lambda(\mu)$. The existence of the mean rate follows directly from subadditivity: splitting a subsequence at a block boundary cannot exceed the sum of block optimum lengths, and the walk increment law is shift stationary up to additive translation, irrelevant to LIS. Hence Fekete's lemma gives the limit (the companion \cite{Comp} gives full limit laws and a computable representation).
+\begin{theorem}
+Let $p=\Phi(\mu)$, where $\Phi$ is the standard normal cdf. As $\mu\to\infty$,
+\[
+ p-a(\mu)\sim\frac{9}{8\pi\sqrt3}\mu^{-2}e^{-4\mu^2/3},
+ \qquad
+ a(\mu)-\lambda(\mu)\sim\tfrac12\Phi(-\sqrt2\,\mu).
+\]
+\end{theorem}
+In particular the crude bound $a\le p$ becomes asymptotically sharp, while the difference from the record coefficient decays at a larger exponential scale.
+
+\section{Deterministic inversion identity up to long inversions}
+Let $x_1,\ldots,x_n$ be distinct real numbers. An inversion is a pair $i<j$ with $x_i>x_j$. Write $N$ for the number of inversions with $j-i=1$ (negative adjacent steps), $J$ for the number with $j-i\ge3$ (long inversions), and $O$ for the number of indices $i$ for which both $(i,i+2)$ and $(i+1,i+3)$ are inversions (an overlap). All indices of any specified event lie in $[1,n]$. Denote by $L$ the strict LIS length. Consecutive decreasing runs partition the indices into $n-N$ runs, and any increasing subsequence uses at most one vertex of each, so the deficit $n-N-L$ is nonnegative.
+\begin{lemma}
+For any such sequence,
+\[
+ |n-N-L-O|\le36J.
+\tag{1}
+\]
+\end{lemma}
+\begin{proof}
+First suppose $J=0$. The inversion graph has one vertex per index and one edge per inversion; an independent set is exactly a strictly increasing subsequence listed in increasing index order. Since there are no long edges, all graph edges have index gap one or two.
+
+For an overlap at $i$, the two gap-two inversions and the absence of a gap-three inversion give
+\[
+ x_{i+2}<x_i<x_{i+3}<x_{i+1}.
+\]
+Its four vertices have one negative adjacent step, namely $(i+1,i+2)$, two gap-two inversions, and no other inversion; their LIS length is exactly two. Moreover they form an isolated inversion-graph component. Indeed an edge of gap at most two crossing their left boundary must be $(i-2,i)$, $(i-1,i)$ or $(i-1,i+1)$. Either of the first two combines with $x_i>x_{i+2}$ to give a long inversion; the third combines with $x_{i+1}>x_{i+3}$ to give a long inversion. On the right boundary the possible edges are $(i+2,i+4)$, $(i+3,i+4)$ and $(i+3,i+5)$, each giving a long inversion by chaining with one of the two given gap-two inversions. Indices outside $[1,n]$ are omitted. This proves isolation. In this component there is precisely one overlap, and its extra deficit relative to one-per-run is $4-1-2=1$. Distinct overlap components are disjoint: an isolated component cannot be intersected by edges of a different overlap, and the only overlap wholly within its four indices is the one already counted.
+
+Remove those isolated components from consideration. A remaining gap-two inversion $(i,i+2)$ has at least one adjacent inversion among $(i,i+1),(i+1,i+2)$. If both are present, the triple is entirely decreasing and its LIS length is one, so its deletion count equals its two adjacent inversions. If only one is present, the inversion graph on the triple is a two-edge path; its LIS length is two, so its deletion count equals its one adjacent inversion. This triple too is isolated among the remaining components. Any adjacent inversion crossing its left or right boundary combines with $(i,i+2)$ into a long inversion. A gap-two inversion starting at $i-2$ or $i+2$ combines with $(i,i+2)$ into a long inversion; one starting at $i-1$ or $i+1$ creates an overlap, and would place the given triple in an already removed overlap component. There are no other possible crossing edges of gap at most two. Thus remaining triples are disjoint isolated components of zero extra deficit.
+
+After accounting for all gap-two edges, any remaining adjacent inversion is isolated: two consecutive such edges would force a gap-two inversion. Such an edge costs one deletion, as does one-per-run, and single vertices cost none. The maximum independent set size of a graph is additive over its connected components, so the total extra deficit equals the overlap count exactly when $J=0$.
+
+For arbitrary $J$, remove the endpoints of every long inversion together with the immediate indices before and after each endpoint when they exist. Write $R$ for the total number of distinct removed vertices. Then $R\le6J$. The remaining positions form contiguous intervals of original indices. Between any two such intervals there are at least three removed indices: each interior removed component contains an endpoint together with both its immediate neighbors (components meeting the boundary do not separate two intervals). Thus a pair in different retained intervals has original gap at least three. Such a pair cannot be an inversion, because both endpoints of every long inversion were removed. Within each retained interval no long inversions remain either. Consequently the LIS of all retained positions is the sum of their separate LIS lengths, and the no-long-inversion identity applies to each unchanged contiguous interval.
+
+Let $N_s$ be the number of original adjacent inversions wholly in retained intervals, and $O_s$ the number of original overlaps wholly in retained intervals. A lost adjacent inversion must touch a removed vertex, so $0\le N-N_s\le2R$. A lost overlap window of four consecutive positions must touch a removed vertex, so $0\le O-O_s\le4R$. The retained LIS length is $L_s=(n-R)-N_s-O_s$. Removing $R$ vertices changes LIS by at most $R$, hence $L_s\le L\le L_s+R$. It follows that
+\[
+ O-6R\le N_s-N+O_s\le n-N-L
+ \le R+N_s-N+O_s\le O+R .
+\]
+Using $R\le6J$ proves (1).
+\end{proof}
+\section{Applying the identity to the Gaussian walk}
+Walk positions are distinct almost surely. The count of adjacent inversions has expectation $(n-1)(1-p)$, since the sample is $S_1,\ldots,S_n$ (the first increment only translates all sampled positions). A fraction of one missing adjacent step disappears in the limit. For $k\ge3$, each pair separated by index gap $k$ is inverted with probability
+$q_k=P(\xi_1+\cdots+\xi_k<0)=\Phi(-\mu\sqrt k)$.
+For an overlap the two gap-two differences share one increment, so define
+\[
+ q_*={\mathbb P}(\xi_1+\xi_2<0,\ \xi_2+\xi_3<0).
+\]
+Then $E O=(n-3)q_*$ for $n\ge4$ and $E J=\sum_{k=3}^{n-1}(n-k)q_k$.
+Taking expectations in (1), dividing by $n$, and letting $n\to\infty$ yields
+\begin{equation}
+ |p-a(\mu)-q_*|\le36\sum_{k\ge3}\Phi(-\mu\sqrt k).
+\tag{2}
+\end{equation}
+All terms are nonnegative and the sum finite for every fixed $\mu>0$. No stochastic independence is assumed between overlapping windows.
+
+The pair of sums $(U,V)=(\xi_1+\xi_2,\xi_2+\xi_3)$ has bivariate normal law with mean $(2\mu,2\mu)$ and covariance matrix
+\[
+ \begin{pmatrix}2&1\\1&2\end{pmatrix}.
+\]
+Writing $U=-x,V=-y$ in the negative quadrant and expanding its density gives exactly
+\[
+ q_*=\frac{e^{-4\mu^2/3}}{2\pi\sqrt3}
+ \int_0^\infty\!\int_0^\infty
+ \exp\left(-\frac{2\mu}{3}(x+y)
+           -\frac{x^2-xy+y^2}{3}\right)\,dx\,dy.
+\]
+Rescale $x=X/\mu,y=Y/\mu$. The quadratic term is nonnegative, so dominated convergence with integrable bound $\exp(-2(X+Y)/3)$ yields
+\[
+ q_*\sim\frac{e^{-4\mu^2/3}}{2\pi\sqrt3\,\mu^2}
+             \left(\int_0^\infty e^{-2X/3}\,dX\right)^2
+ =\frac{9}{8\pi\sqrt3}\mu^{-2}e^{-4\mu^2/3}.
+\tag{3}
+\]
+On the other hand the usual Gaussian tail bound gives
+\[
+ \sum_{k\ge3}\Phi(-\mu\sqrt k)
+ \le \sum_{k\ge3}e^{-\mu^2 k/2}
+ = O(e^{-3\mu^2/2})=o(q_*)
+ \qquad(\mu\to\infty).
+\]
+Combining (2),(3) proves the first equivalent.
+
+\section{Record excess}
+The known record coefficient \cite[(23), Appendix A]{M} is
+\[
+ \lambda(\mu)=\exp\left(-\sum_{k=1}^\infty \frac1k\Phi(-\mu\sqrt k)\right).
+\]
+For large $\mu$, $q_1=\Phi(-\mu)$ and $q_2=\Phi(-\sqrt2\mu)$, and the sum in this exponent is $q_1+q_2/2+o(q_2)$ by the same tail estimate. Mills' asymptotic $\Phi(-x)\sim e^{-x^2/2}/(\sqrt{2\pi}x)$ shows $q_1^2=o(q_2)$. Expanding the exponential therefore gives
+\[
+ p-\lambda(\mu)=(1-q_1)-\lambda(\mu)\sim q_2/2.
+\]
+The first equivalent shows $p-a(\mu)=o(q_2)$, because its exponential exponent is $4/3$ rather than $1$. Thus subtracting $p-a(\mu)$ from $p-\lambda(\mu)$ gives the second equivalent.
+
+\section{Scope and prior}
+Mendon\c ca \cite{M}, Sections V.2 and VII, numerically observes the large-drift decay of the fluctuation excess and approach to $p$, but gives no sharp expression for the gap $p-a(\mu)$ or the excess. Their known record formula and its large-drift leading term are prior. The deterministic inversion decomposition (1) and two sharp equivalents are the contributions here; they use only existence of the linear rate, not the companion CLT. Searches by source title and author and for high-drift Gaussian random-walk LIS and explicit fluctuation excess asymptotics, including WRS-indexed and direct Left to Solve title lookup (direct URL inaccessible), on December 24, 2026 did not identify these equivalents. Priority remains provisional. The low-drift singular behavior of the excess is not addressed by this paper.
+\begin{thebibliography}{9}
+\bibitem{M} J. R. G. Mendon\c ca, Records, drift, and the longest increasing subsequence of biased Gaussian random walks, arXiv:2605.29185v2, 8 June 2026, \url{https://arxiv.org/html/2605.29185v2}.
+\bibitem{Comp} B. Stone, Limit laws and a computable coefficient for the longest increasing subsequence of a positive-drift Gaussian walk, companion manuscript, 24 December 2026.
+\end{thebibliography}
+\end{document}
