@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\wt}{wt}
+\title{Exponential Code Swendsen--Wang mixing times persist away from first-order phase coexistence}
+\author{Research review packet (AI-assisted)}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hangleiter, Ju and Vazirani conjecture rapid mixing of Code Swendsen--Wang dynamics except at first-order phase-transition points. Their complete three-spin Curie--Weiss parity-check model has an exponential bottleneck at coexistence. We prove that this bottleneck survives throughout a fixed open interval of scaled inverse temperatures surrounding coexistence, including temperatures at which the limiting pressure is analytic and there is a unique equilibrium magnetization. The mechanism compares the stationary two-spin/retained-check law, truncating the exponentially small probability of retaining too many checks. More generally, an exponential stationary cut bottleneck persists under a small relative temperature change whenever the total check energy scale is at most linear in the number of bits. The critical bottleneck and coexistence analysis are credited to the source paper. This is a candidate negative answer to its rapid-mixing conjecture, not a lower bound for every Gibbs sampling algorithm.
+\end{abstract}
+
+\section{Source and scope}
+Hangleiter--Ju--Vazirani (HJV) \cite{HJV}, version 4, section 1.5, conjecture rapid mixing outside first-order phase-transition points, and explicitly ask about all other temperatures in the $p$-spin models. Their section 3.4, Theorem 24, proves exponential mixing time at the critical temperature in the complete three-spin model. We keep their model and exact scaling, in particular inverse temperature $\beta=c/n^2$ with $c$ independent of $n$. We distinguish a thermodynamic first-order transition, where two equilibrium free-energy maxima tie, from metastability of a nonequilibrium local maximum or a spinodal endpoint.
+
+We do not address HJV's separate questions about regular matroids, lattice gauge theories, all $p$-spin models, or other quantum or classical Gibbs samplers. The lower bound concerns their classical Code Swendsen--Wang chain, already an example of the class of ferromagnetic code Hamiltonians in their conjecture.
+
+\section{A general temperature-robust cut comparison}
+For each $n$ let $E_n$ be a finite family of binary homogeneous parity checks on $n$ bits. Repeated checks are allowed, indexed separately. Let $M_n=|E_n|$, and suppose numbers $b_n\ge1$ and a constant $L>0$ satisfy $M_n/b_n\le Ln$.
+For $x\in\{0,1\}^n$ write $E_n(x)$ for its satisfied checks and $s(x)=|E_n(x)|$. For $c>0$ the Gibbs law at inverse temperature $c/b_n$ is
+\[
+ \pi_c(x)=\frac{\exp(2cs(x)/b_n)}{Z_c},\qquad
+ Z_c=\sum_x\exp(2cs(x)/b_n).
+\]
+This differs from weighting by $\exp(-2c(M_n-s(x))/b_n)$ only by normalization. In a Code Swendsen--Wang update, retain each check of $E_n(x)$ independently with probability $p_c=1-e^{-2c/b_n}$ to obtain $S$, then choose $y$ uniformly from the simultaneous solution space $V(S)$ of retained checks. Homogeneous checks guarantee that $V(S)$ contains zero. The empty set of retained checks occurs with positive probability from every state, so the chain is irreducible and aperiodic.
+
+Write $Q_c(A,B)=\sum_{x\in A,y\in B}\pi_c(x)P_c(x,y)$ for stationary flow, and $\Phi_c(W)=Q_c(W,W^c)/\pi_c(W)$ for nonempty sets of stationary mass at most $1/2$.
+
+\begin{theorem}[Robustness of exponential bottlenecks]\label{thm:robust}
+Fix $c_*>0$. Suppose there are cuts $U_n$ and $\kappa>0$ such that, for all sufficiently large $n$,
+\[
+ Q_{c_*}(U_n,U_n^c)
+ \le e^{-\kappa n}\min\{\pi_{c_*}(U_n),\pi_{c_*}(U_n^c)\},
+ \qquad 0<\pi_{c_*}(U_n)<1.
+\]
+Then there are constants $\epsilon,\eta>0$ such that uniformly for
+$|c-c_*|\le\epsilon$ the mixing time at total variation threshold $1/4$ satisfies
+\[
+ t_{\rm mix,c}(1/4)\ge e^{\eta n}
+\]
+for all sufficiently large $n$.
+\end{theorem}
+\begin{proof}
+Restrict $c$ to $J=[c_*/2,2c_*]$. When $X\sim\pi_c$ and $(S,Y)$ come from one update, their joint probability is
+\begin{equation}\label{joint}
+ \mu_c(x,S,y)=\frac{w_c^{|S|}}{Z_c|V(S)|}
+ {\bf1}_{\{x,y\in V(S)\}},\qquad w_c=e^{2c/b_n}-1.
+\end{equation}
+In fact the conditional retained-set probability for $S\subset E_n(x)$ is
+\[
+ p_c^{|S|}(1-p_c)^{s(x)-|S|}
+ =e^{-2cs(x)/b_n}w_c^{|S|}.
+\]
+The factor depending on $s(x)$ cancels the Gibbs weight. Formula \eqref{joint} proves reversibility by symmetry, and its $(X,Y)$ marginal is stationary one-step flow.
+
+Put $\delta=|c-c_*|$. Since $0\le s(x)\le M_n$ and $M_n/b_n\le Ln$,
+\[
+ e^{-2L\delta n}\le Z_c/Z_{c_*}\le e^{2L\delta n}.
+\]
+Consequently
+\begin{equation}\label{mass}
+ \pi_c(x)\ge e^{-4L\delta n}\pi_{c_*}(x)
+\end{equation}
+for every $x$. For $c\in J$,
+\[
+ \frac{d}{dc}\log w_c
+ =\frac{2/b_n}{1-e^{-2c/b_n}}
+ \le \frac1c+\frac2{b_n}\le 2/c_*+2=:D.
+\]
+Here $e^t-1\ge t$ for $t>0$. Thus \eqref{joint} gives
+\begin{equation}\label{tilt}
+ \mu_c(x,S,y)\le e^{(2L+DK)\delta n}\mu_{c_*}(x,S,y)
+ \quad\text{whenever } |S|\le Kn.
+\end{equation}
+
+Given any $x$, $|S|$ has a binomial distribution with mean
+$s(x)p_c\le M_n(2c/b_n)\le4Lc_*n$. The exponential Markov inequality gives
+\[
+ \Pr_c(|S|>Kn\mid X=x)\le
+ \exp\big((4Lc_*(e-1)-K)n\big).
+\]
+Choose $K>4Lc_*(e-1)+\kappa+1$. This bound is uniform over $x,c$ and is at most $e^{-(\kappa+1)n}$. Let $W$ be the smaller of $U_n,U_n^c$ under $\pi_c$. Splitting stationary flow from $W$ by retained-set count and applying \eqref{tilt} yields
+\[
+ Q_c(W,W^c)\le e^{(2L+DK)\delta n}
+ Q_{c_*}(W,W^c)+\pi_c(W)e^{-(\kappa+1)n}.
+\]
+By critical reversibility, the cut assumption and \eqref{mass},
+\[
+ \Phi_c(W)\le \exp((6L+DK)\delta n-\kappa n)
+ +e^{-(\kappa+1)n}.
+\]
+Select $\epsilon>0$ no larger than $c_*/2$ and $\kappa/(2(6L+DK))$. Then $\Phi_c(W)\le2e^{-\kappa n/2}$. The standard bottleneck lower bound \cite[Theorem 7.3]{LPW} gives $t_{\rm mix,c}(1/4)\ge1/(4\Phi_c(W))$, implying the claim with $\eta=\kappa/4$ for sufficiently large $n$.
+\end{proof}
+The cut may have exponentially small stationary mass at neighboring temperatures. The multiplicative mass comparison is essential. We do not compare untruncated likelihood ratios because the number of checks may substantially exceed $n$; we compare retained sets of order $n$ and bound the remaining probability conditional on every starting state.
+
+\section{The exact three-spin model}
+HJV's $E_n$ consists of one check for every triple of distinct bits, so $b_n=n^2$ and $M_n=\binom n3\le n^3/6$, giving $L=1/6$. Their equation (12) is
+\[
+ H(x)=2\binom{\wt(x)}3+
+       2\,\wt(x)\binom{n-\wt(x)}2.
+\]
+For $a=\wt(x)/n$ uniformly over the cube,
+\[
+ n^{-3}H(x)=u(a)+O(n^{-1}),\qquad u(a)=a^3/3+a(1-a)^2.
+\]
+The free-energy variational function is
+\[
+ f_c(a)=-a\log a-(1-a)\log(1-a)-cu(a),\qquad a\in[0,1],
+\]
+with continuous entropy at endpoints. The limiting pressure per bit is
+\[
+ \lim_{n\to\infty}\frac1n\log\sum_x e^{-cH(x)/n^2}
+ =\max_{0\le a\le1}f_c(a).
+\]
+Indeed the logarithm of the binomial coefficient is $nS(a)+O(\log(n+1))$ uniformly, where $S$ is binary entropy; the energy approximation is uniform, and the number of weights is $n+1$.
+
+HJV Lemma 22 establishes a $c_*\in(4.0324,4.0326)$ at which exactly two global maxima occur, at $a_0\in[0.025,0.026]$ and $a_1=1/2$. Their Lemma 23 and proof of Theorem 24 provide, for a sufficiently small fixed phase-neighborhood radius $\rho>0$, a cut $B_n=\{x:|\wt(x)/n-1/2|<\rho\}$ with
+\[
+ Q_{c_*}(B_n,B_n^c)\le e^{-\gamma n},\quad
+ \min\{\pi_{c_*}(B_n),\pi_{c_*}(B_n^c)\}\ge C/n
+\]
+for constants $\gamma,C>0$ and all sufficiently large $n$. The source obtains this via the many isolated vertices in the retained-check graph from the disordered phase and via reversibility for the exponentially small intermediate stationary sector. We import this exact cut estimate rather than claim it as original. Its polynomial phase masses, or any subexponential lower bound for them, suffice for Theorem~\ref{thm:robust}: for sufficiently large $n$ the ratio is at most $e^{-\gamma n/2}$. Thus the exponential bottleneck persists on a fixed neighborhood.
+
+To see that the neighboring slow temperatures are genuinely outside coexistence, we verify local uniqueness and analyticity of the global equilibrium maximum.
+
+\begin{lemma}\label{lemma:unique}
+There is $\epsilon_0>0$ such that in $(c_*-\epsilon_0,c_*+\epsilon_0)$ the only first-order thermodynamic transition point of the three-spin model is $c_*$. On both punctured sides the limiting pressure is analytic and its variational maximizer is unique.
+\end{lemma}
+\begin{proof}
+The derivatives for $a\in(0,1)$ are
+\[
+ f_c'(a)=\log((1-a)/a)-c(2a-1)^2,\qquad
+ f_c''(a)=-\frac1{a(1-a)}-4c(2a-1).
+\]
+At $1/2$ the second derivative is exactly $-4$. At $a_0\in[.025,.026]$ it is bounded above by $-1/.026+4(4.0326)<-22$, so both critical global maxima are nondegenerate. Choose disjoint closed neighborhoods around these points inside $(0,1)$ on which $f''_{c_*}<0$. This negativity is uniform on the neighborhoods and persists for nearby $c$. The critical global maximizers are exactly these two points, so continuity on the compact complement of the interiors gives a strictly positive gap between the maximum and all values on the complement. Uniform convergence $f_c\to f_{c_*}$ implies that all nearby global maximizers belong to these two interiors.
+
+The analytic implicit function theorem gives stationary analytic branches $a_-(c)$ near $a_0$ and $a_+(c)=1/2$ near $1/2$. Strict concavity within each neighborhood ensures uniqueness of its stationary point. Every global maximum is one of these branches. Define
+\[
+ D_0(c)=f_c(a_-(c))-f_c(1/2).
+\]
+Stationarity gives
+\[
+ D_0'(c)=u(1/2)-u(a_-(c))>0
+\]
+because $u'(a)=(2a-1)^2$, so $u$ is strictly increasing and $a_-(c)<1/2$ for all $c$ sufficiently close to $c_*$. With $D_0(c_*)=0$, the sign is negative below $c_*$ and positive above. Below $c_*$ the global maximizer is thus exactly $1/2$, above it exactly the ordered analytic branch $a_-(c)$. The pressure is analytic on each side. At $c_*$ its one-sided derivatives differ since $u(1/2)\ne u(a_0)$, verifying the single first-order transition in this neighborhood.
+\end{proof}
+
+\begin{theorem}[Negative answer to the literal HJV rapid-mixing conjecture]
+For the exact HJV three-spin Curie--Weiss model there exist constants $\epsilon_1,\eta>0$ such that at every fixed scaled inverse temperature
+\[
+ c\in(c_*-\epsilon_1,c_*+\epsilon_1)\setminus\{c_*\}
+\]
+the limiting equilibrium pressure is analytic at $c$ and the equilibrium magnetization is unique, yet Code Swendsen--Wang mixing at inverse temperature $c/n^2$ requires at least $\exp(\eta n)$ steps for all sufficiently large $n$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm:robust} to the HJV critical cut and shrink its neighborhood using Lemma~\ref{lemma:unique}.
+\end{proof}
+The model has $O(n^3)$ listed checks, so an exponential lower bound in $n$ is superpolynomial in the input size as well. The lower bound is worst-case over initial configurations, matching HJV's mixing criterion. We do not infer that typical equilibrium samples or specifically chosen initializations need exponential time.
+
+\section{Prior-work and validation record}
+The critical bottleneck and coexistence statement are HJV Theorem 24 and Lemmas 22--23. Their random-cluster representation underlies formula \eqref{joint}. Classical mean-field Potts Swendsen--Wang metastability over an open parameter window is already known, e.g.\ Gheissari--Lubetzky--Peres \cite{GLP}. The distinction is the exact homogeneous binary three-spin Code Swendsen--Wang model and its separate conjecture in HJV version 4. No novelty is claimed for likelihood-ratio comparison as a generic technique.
+
+Literature check, 24 December 2026: conventional indexed title, author, and three-spin metastability searches disclosed HJV version 4 retaining the conjecture. World Research State direct index (12,195 papers at access) returned two works for the keyword Swendsen, on dynamical endpoints for Potts and Chayes--Machta dynamics, and one unrelated Gaussian ground-path work for Hangleiter. AI Proof Watch direct search returned zero results for Swendsen. This is not exhaustive priority certification. Verify later corrections, authors' unpublished results, and equivalent formulations before external priority claims. This packet has no external peer review or formal proof certification; independent mathematical audits are required before publication.
+
+\begin{thebibliography}{9}
+\bibitem{HJV}
+D. Hangleiter, N. Ju, U. Vazirani,
+\emph{Code Swendsen--Wang Dynamics},
+arXiv:2510.08446v4, 5 October 2026.
+\url{https://arxiv.org/html/2510.08446v4}.
+Sections 1.5 and 3.4, Lemmas 22--23, Theorem 24.
+\bibitem{GLP}
+R. Gheissari, E. Lubetzky and Y. Peres,
+\emph{Exponentially Slow Mixing in the Mean-Field Swendsen--Wang Dynamics},
+SODA 2018, pp.\ 1981--1988,
+\url{https://doi.org/10.1137/1.9781611975031.129}.
+\bibitem{LPW}
+D. A. Levin, Y. Peres and E. L. Wilmer,
+\emph{Markov Chains and Mixing Times}, AMS, 2009, Chapter 7.
+\end{thebibliography}
+\end{document}

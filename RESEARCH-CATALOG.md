@@ -18,6 +18,18 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Exact adapted Brownian avoidance: optimal probability under a hard variation budget](Probability/Leobacher-Steinicke-Exact-Adapted-Brownian-Avoidance-20261224/README.md)
+
+**Internally audited:** The Dec 24 Leobacher–Steinicke arXiv:2612.38984v1 §1.1 adapted-process question is answered. With initial distance |a|, budget δ and horizon T, optimal success is 2Φ((|a|+δ)/√T)−1; a constant path achieves it. The Tanaka martingale reduction covers adapted regulated BV processes with the stated conventions. Karatzas–Shreve (1984), DOI 10.1017/S0001867800022072, is related prior work on bounded-variation followers and local-time/convex costs, not the specific hard-budget formula. No drift/random-clock claim. No external review or definitive priority claim.
+
+## [Code Swendsen–Wang: exponential bottleneck away from coexistence](Algorithms/Hangleiter-Ju-Vazirani-Code-Swendsen-Wang-Transition-Window-20261224/README.md)
+
+**Internally audited:** An exact stationary joint-law and flow-tilting argument extends the source Theorem 24 critical bottleneck to a fixed punctured temperature window, refuting the literal rapid-mixing conjecture in §1.5 for their three-spin model. The source's critical bottleneck, equations 25–26 and Lemma 23 are explicitly prior. No other sampler, quantum hardware, or general physical claims. No external review or definitive priority claim.
+
+## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
+
+**Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.
+
 ## [Reversible f-Critical Set: optimal quadratic runtime exponent](Graph-Theory/Marcilon-daCostaSilva-Critical-Set-Optimal-Quadratic-Exponent-20261224/README.md)
 
 Deterministic 2^{O(k²)}poly and matching ETH no 2^{o(k²)}poly, strict threshold connected bipartite diam4 lower. He prior kernel/support gadget credited, no kernel novelty. Exact one-step-critical scope. Internally independently audited; priority provisional.

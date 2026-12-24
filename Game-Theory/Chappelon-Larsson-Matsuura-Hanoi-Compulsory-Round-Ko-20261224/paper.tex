@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{An exact outcome classification for the compulsory round-ko Tower of Hanoi}
+\author{Blake Stone}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Chappelon, Larsson and Matsuura asked for the general outcome of their three-peg two-player Tower of Hanoi variant combining an extended ko-rule and compulsory moves, under normal ending condition EC5. We give a ranked finite certificate for the first four nontrivial disk counts and prove a uniform reduction of every larger game to a five-disk game and a closed draw region. Under optimal play Bao (the second player) wins for two, three and four disks; from five disks onwards both players can prevent a loss, and hence the initial game is drawn. The same construction classifies every reachable position, not merely the starting tower. The proof is computer-assisted only through an exhaustive certificate of at most 972 states; the extension to arbitrarily many disks is symbolic.
+\end{abstract}
+\section{Source problem and scope}
+The source is J. Chappelon, U. Larsson and A. Matsuura, \emph{Two-player Tower of Hanoi}, \href{https://arxiv.org/abs/1503.03345}{arXiv:1503.03345v3}, section 7.2, p. 15. The authors combine their extended ko rule (no repetition within a consecutive same-disk round) with compulsory placement onto the immediate next-size disk whenever such placement is legal. The rules specify normal play with EC5, where a completed tower on any peg is terminal once the smallest disk has moved at least once (p. 3). They give a win for Bao for two and three disks, note that their three-disk strategy does not immediately extend to four, and explicitly leave general play unresolved. We address that specific three-peg, two-player normal-play problem. We make no claim regarding scoring variants, other ending conditions, other numbers of pegs, disjunctive sums or more players.
+The initial tower is nonterminal; any subsequent complete tower is terminal, because the first move from the initial tower must be by the smallest disk. Play continues forever when no player achieves a terminal win; such play is a draw.
+\begin{theorem}
+For the source rules with $n\geq2$ disks, optimal play from the initial tower has the following outcome:
+\[
+\begin{cases}
+\text{Bao wins},&2\le n\le4,\\
+\text{draw},&n\ge5.
+\end{cases}
+\]
+Furthermore, every reachable position has the following exact classification for $n\ge5$: a position in which the disks ranked fifth-smallest and larger (that is, disks with indices $4,\ldots,n-1$ in zero-based size order) occupy more than one peg is drawn. If these disks all occupy one peg, compress them to a single largest disk and use the corresponding five-disk outcome certificate.
+\end{theorem}
+\section{Finite-state model}
+Index disks $0,\ldots,n-1$ from smallest to largest, and name the pegs $0,1,2$. A physical placement $a\in\{0,1,2\}^n$ determines all three ordered stacks uniquely. A state is $(a,d,M)$, with last-moved disk $d$ and set $M$ of its visited pegs during the current round. Include three exceptional initial states, one on each peg, with $d=-1$, $M=\varnothing$. For all other states require
+\[
+0\leq d<n,\qquad a_d\in M,\qquad |M|\ge2,\qquad
+a_i\notin M\quad(0\leq i<d).
+\]
+These conditions allow some histories that might not be reachable; this harmless enlargement contains every reachable history and is transition-closed. Indeed all smaller disks remain stationary during a round of disk $d$, and no visited peg may contain any of them. The initial states are the only states with no previous move.
+A noninitial state with all disk positions equal is terminal. It has $d=0$ by the displayed conditions. A nonterminal legal move takes the top disk $j$ of a peg $p$ to a different peg $q$ whose top is larger, or which is empty. If $j=d$, additionally $q\notin M$; if $j\ne d$, a new round begins. The new mask is $M\cup\{q\}$ in the first case and $\{p,q\}$ in the second. The new last disk is $j$. Among the legal moves retain only those onto disk $j+1$ if at least one exists (with $j+1<n$); otherwise retain all legal moves. The construction of the mask and legality conditions visibly preserve the state constraints, since every smaller disk stays off both departure and arrival pegs.
+\begin{lemma}
+Every nonterminal state has an available move.
+\end{lemma}
+\begin{proof}
+Disk $0$ can physically move to either other peg. If its round has not visited all pegs, a legal move of disk $0$ remains; if the last disk is not $0$, disk $0$ can start a new round. The sole remaining case has last disk $0$ with all pegs visited. If both other pegs were empty, all disks would be on the current peg and play terminal. Otherwise take the smaller top disk among the other two pegs (ignoring an empty peg) and move it to the other of those two pegs. This is legal, starts a different round, and never moves onto a smaller disk. Compulsory priority selects a nonempty subset whenever the legal move set is nonempty.
+\end{proof}
+\section{Finite certificate}
+In a finite directed game, mark terminal positions $L$ at rank zero. At each synchronous iteration, mark previously unmarked positions $W$ if they have a previously marked $L$ successor, and mark them $L$ if all successors are previously marked $W$. Give the new marks their iteration rank. The process stops after at most the number of states many nonempty iterations. An unmarked position is $D$. These markings have the following certificate conditions:
+\begin{itemize}
+\item Each $W$ has an $L$ successor of smaller rank.
+\item Each $L$ has only $W$ successors of smaller rank (vacuous at terminal positions).
+\item Each $D$ has no $L$ successor and has at least one $D$ successor.
+\end{itemize}
+Thus a winning strategy from $W$ reaches a terminal position in finitely many steps, because ranks strictly decrease on both players' moves when the winner follows a rank-decreasing strategy. At $D$, the player to move can keep play in $D$; if the opponent chooses a $W$ successor, the player to move then has a winning strategy. Consequently each player can avoid losing from a $D$ state. These local conditions suffice to verify the classification, independently of how labels were found.
+For $n=2,3,4,5$ enumerate the above finite state universe and all successor lists by the stated rule. Synchronous ranks and independently replayed local certificate checks give:
+\[
+\begin{array}{c|r|r|r|r|c|r}
+n & \text{states}&W&L&D&\text{start (rank)}&\text{max rank}\\\hline
+2&36&18&18&0&L\ (4)&4\\
+3&108&60&48&0&L\ (10)&10\\
+4&324&180&144&0&L\ (20)&20\\
+5&972&210&159&603&D&17
+\end{array}
+\]
+More importantly, the five-disk certificate verifies:
+\[
+\boxed{\text{Every marked } W\text{ or }L\text{ state has }0\leq d\leq3.}
+\tag{*}
+\]
+This finite calculation is fully reproducible by the accompanying Python 3 script \texttt{certificate.py} (standard library only; run without the \texttt{-O} option). It enumerates the placement tuples and valid masks, produces the ranks, and verifies all local conditions against a second move generator that directly checks smaller-disk positions rather than computing peg tops. It checks transition closure, exact terminal recognition, the displayed counts, start labels, largest ranks and property (*). No sampling, floating point arithmetic, numerical tolerance, or unbounded search is used. The enumeration over a fixed five disks is independent of the target disk count.
+\section{Uniform lifting beyond five disks}
+Fix $n\ge5$. Call a state aligned when
+\[
+a_4=a_5=\cdots=a_{n-1}
+\]
+and split otherwise. Assign every split state label $D$. For an aligned state, delete disks $5,\ldots,n-1$ and inherit the label and rank of the resulting five-disk position. If the state is noninitial, the last disk cannot be larger than disk $4$: disk $4$ would be a smaller disk on its peg, violating the state condition. Therefore the last-disk index and round mask remain valid on compression. The initial states compress to initial states. All terminal states are aligned and compress to terminal states, and conversely.
+\begin{lemma}
+Every successor of a split state has label $D$ under this assignment.
+\end{lemma}
+\begin{proof}
+A move of disk $j<4$ cannot change whether disks $4,\ldots,n-1$ occupy several pegs, so the successor is split. A move of disk $j\ge4$ might create an aligned successor. If $j>4$ and that successor were aligned, its last disk would be covered by disk $4$, violating the transition-closed state constraints. Hence in the aligned case $j=4$ and the successor projects to a five-disk state with last disk $4$. Its label is $D$ by (*). The move existence lemma ensures each split state has at least one successor.
+\end{proof}
+\begin{lemma}
+In an aligned nonterminal state the available moves correspond bijectively to those of its five-disk compression. A move of disk $j<4$ leaves alignment unchanged and compresses to its corresponding successor. A move of disk $4$ gives a successor with the same label $D$ as the corresponding five-disk successor.
+\end{lemma}
+\begin{proof}
+Disks $5,\ldots,n-1$ are covered by disk $4$ and cannot move. For the first five disks, every top disk and empty peg agrees with the compressed position, except that for $n>5$ the peg carrying disk $4$ contains larger disks below it; those larger disks are not exposed before the move. Accordingly normal placement legality agrees and the extended ko condition is identical. The compulsory criterion also agrees: for $j<4$ its immediate next-size disk remains one of the first five, and for $j=4$ the next disk, if present, is below it on its departure peg and hence cannot be on a different destination peg. Thus the legal lists and their selected compulsory subsets are in bijective correspondence. When $j<4$, the relevant stacks stay aligned and the updated last disk and mask compress exactly. When $j=4$ moves and $n>5$, the stacks split and the successor is labelled $D$; the compressed move has last disk $4$ and hence also gives $D$ by (*). When $n=5$ compression is the identity.
+\end{proof}
+For every aligned $W$ state the finite certificate supplies an $L$ successor of smaller rank. Such a move cannot be by disk $4$ because that would give label $D$, so the lifted successor is aligned and has the required smaller rank. For every aligned $L$ state, all successors in the five-disk certificate are $W$ of smaller rank; again none can use disk $4$, and the lifted successors are precisely these $W$ states. Terminal $L$ states have no moves. For every aligned $D$ state, the successor-label correspondence gives no $L$ successor and at least one $D$ successor. The split states satisfy this same draw condition by the preceding lemma. The local certificate conditions therefore hold for every state and every $n\ge5$, using only the fixed five-disk rank table. The initial aligned state inherits $D$. The theorem follows.
+\section{Context, practical scope and priority}
+The source paper already establishes Bao's wins for two and three disks; those small outcomes are reproduced here solely for completeness. The new candidate contribution is the four-disk outcome and the uniform reduction of all larger positions to five disks plus an invariant draw region. This is a complete answer to the stated three-peg normal-play open question, rather than a finite range of outcomes. The general rank-certificate argument is the standard finite directed win/lose/draw attractor method, not a proposed new theory of loopy games. The specific state decomposition and finite property (*) are the research contribution.
+Conventional searches for the exact source identifier, its author trio, two-player Tower of Hanoi, compulsory moves and extended/round ko did not locate a later resolution. An independent search on December 24, 2026 of the direct public World Research State index (12,195 entries) and direct AI Proof Watch catalog found no matching work by exact source identifier, author trio or Tower of Hanoi round-ko terms. This is provisional evidence, not a guarantee of priority over inaccessible or unpublished work. The finite certificate is computer-assisted, not a Lean formalization. External expert review remains outstanding.
+\end{document}
