@@ -18,6 +18,14 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Promised Dicke perfect-matching universality: node-induced recognition](Graph-Theory/Gajjala-Ray-Thilikos-Dicke-Promised-Node-Induced-Recognition-20261224/README.md)
+
+Exact structural polynomial-time recognition for node-induced promised graphs, including at most one brick. Binary or bichromatic dichotomy, factor-criticality and directed connectivity; classical/recent antecedents credited. Multibrick unrestricted promise remains open. Internally independently audited; priority provisional.
+
+## [Bounded-span resource templates: exact FPT scheduling with binary multiplicities](Optimization/Mnich-vanBevern-NoWait-Bounded-Span-Template-Scheduling-20261224/README.md)
+
+Exact deterministic FPT via reservation automaton and connected Euler-count ILP for bounded-span templates, binary multiplicities and calendars. Earlier positive-operation permutation-flowshop case credited; not ordinary flowshop or unrestricted jobshop. Internally independently audited; priority provisional.
+
 ## [Cardoso adverse graphs: polynomial multiplicative relaxation gap](Graph-Theory/Cardoso-Adverse-Graphs-Polynomial-Multiplicative-Gap-20261224/README.md)
 
 Connected vertex-transitive adverse graphs with relaxation-to-independence ratio polynomial in graph order; Clebsch family exact 6/5. Nistal’s earlier counterexample credited, not a first disproof. Internally independently audited; priority provisional.

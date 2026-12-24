@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Dicke universal perfect-matching colourability under the constant-weight promise: the node-induced case}
+\author{Blake Stone\\AI-assisted research manuscript}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gajjala, Ray and Thilikos ask for the complexity of universal Dicke perfect-matching colourability restricted to half-edge-coloured graphs satisfying their constant-red-count promise. We give an exact structural and polynomial-time answer when the total red count of an edge is node-induced, which includes all matching-covered graphs whose tight-cut decomposition has at most one brick. A residual-potential symmetry forces a sharp dichotomy: the edge weights must arise from binary vertex potentials, or all edges must be bichromatic. In the binary case the criterion consists of a complete family of oppositely oriented cross edges, a normal cross-neighbour degree condition, and factor-criticality with a specified deletion parameter on one shore. In the bichromatic case it consists of a directed vertex-connectivity condition. The recent polynomial recognition theorem for variable-parameter factor-criticality then gives a polynomial algorithm. In particular, no simple graph in this class realizes a nontrivial Dicke colour family. The unrestricted promised problem on graphs with more than one brick remains unresolved here.
+\end{abstract}
+
+\section{Problem and statement}
+Let \(G=(V,E)\) be a finite loopless multigraph of even order \(n\ge2\), with a perfect matching. Each edge \(e=uv\) carries a half-edge colour \(\ell(e,u),\ell(e,v)\in\{0,1\}\), where 1 means red. For a perfect matching \(M\), let \(R(M)\) be its set of red vertices, namely those incident with a red half-edge of their matched edge. Following Gajjala--Ray--Thilikos \cite[Section 4.2, Definition 4.5]{GRT}, define
+\[
+ \text{EXISTS-PMVC}:\quad |R(M)|=k\text{ for every perfect matching }M,
+\]
+and
+\[
+ \text{FORALL-PMVC}:\quad
+ \text{for every }S\subseteq V,\ |S|=k,\text{ some perfect matching satisfies }R(M)=S .
+\]
+The first name follows the source; we use it only as the stated constant-count promise. The source proves that FORALL-PMVC is coNP-complete without this promise, and asks in Section 5 for the complexity under the promise, as well as structure. Here we solve a structurally broad restricted case.
+
+The total red weight of an edge is \(w(uv)=\ell(e,u)+\ell(e,v)\), where parallel edges are separately weighted. Say that \(w\) is \emph{node-induced} if some real numbers \(p_v\) satisfy
+\[
+     w(e)=p_u+p_v \qquad(e=uv\in E).
+\]
+If \(w\) is node-induced, its constant total on perfect matchings is \(\sum_v p_v\). Thus it suffices to know this condition and equality to the prescribed \(k\), in addition to existence of a perfect matching. The condition and a rational solution \(p\) can be found by exact rational linear algebra in polynomial time, even with parallel edges.
+
+We say that a directed graph \(D\) on \(2m\) vertices is \(m\)-strongly-connected here to mean that deletion of any set of fewer than \(m\) vertices leaves a strongly connected directed graph. Multiple arcs are irrelevant. We use the definition of \(q\)-factor-critical from \cite{LNY}: every deletion of exactly \(q\) vertices leaves a perfect matching; the empty matching on the empty graph is permitted.
+
+\begin{theorem}\label{main}
+Suppose EXISTS-PMVC holds, \(w\) is node-induced, and \(0<k<n\). FORALL-PMVC holds if and only if at least one of the following conditions holds.
+\begin{enumerate}
+ \item Every edge is bichromatic, \(k=n/2=m\), and the digraph on \(V\) with arc \(u\to v\) exactly when a half-edge-coloured edge has red at \(u\) and blue at \(v\) is \(m\)-strongly-connected.
+ \item Possibly after interchanging the names of the two colours, so that \(k\le n/2\), there is a binary potential \(p\in\{0,1\}^V\) inducing \(w\). Let \(P=\{v:p_v=1\}\), \(Z=V\setminus P\), so \(|P|=k\le |Z|\). Then all three of the following hold:
+ \begin{itemize}
+  \item for every \(u\in P,v\in Z\) there is an edge blue at \(u\) and red at \(v\) (the adverse orientation);
+  \item every \(u\in P\) has at least \(k\) distinct neighbours \(v\in Z\) via edges red at \(u\) and blue at \(v\) (the normal orientation);
+  \item the underlying simple graph of \(G[Z]\) is \(k\)-factor-critical.
+ \end{itemize}
+\end{enumerate}
+The characterizations allow both cases to overlap. In particular, for a graph with node-induced total red weights the promised FORALL-PMVC problem is polynomial-time decidable. The same holds for inputs with \(k=0\) or \(k=n\).
+\end{theorem}
+
+When \(0<k<n\), the bipartite cross edges in case 2 may carry parallel edges bearing opposite orientations; only their existence is used. All edges within \(P\) are necessarily red at both ends and all within \(Z\) blue at both ends.
+
+\begin{corollary}\label{brick}
+In the constant-count promise of \cite[Section 5]{GRT}, FORALL-PMVC has a polynomial-time algorithm for connected matching-covered multigraphs whose tight-cut decomposition has at most one brick, including bipartite matching-covered graphs and all bricks.
+\end{corollary}
+
+\begin{corollary}\label{simple}
+A simple loopless graph having a perfect matching and node-induced total red weights cannot satisfy both Dicke conditions for \(0<k<n\).
+\end{corollary}
+
+\section{Residual-potential rigidity}
+\begin{lemma}\label{rigidity}
+If both Dicke conditions hold for \(0<k<n\) and \(w\) is node-induced, then either every edge is bichromatic or a binary potential induces \(w\). More precisely, for any inducing real potential \(p\), all its values belong to \(\{a,1-a\}\) for some real \(a\).
+\end{lemma}
+\begin{proof}
+For each target colouring \(c:V\to\{0,1\}\) with exactly \(k\) ones, FORALL-PMVC supplies a perfect matching whose half-edge colours induce \(c\). Each matched edge \(uv\) has
+\[
+ (p_u-c(u))+(p_v-c(v))=w(uv)-\bigl(c(u)+c(v)\bigr)=0.
+\]
+Thus the multiset of residual values \(d_v=p_v-c(v)\) is symmetric under negation. To express this algebraically, let \((e_x)_{x>0}\) be formal independent basis vectors, and set
+\[
+ F(0)=0,\qquad F(t)=e_t\ (t>0),\qquad F(t)=-e_{-t}\ (t<0).
+\]
+All sums considered are finite. Symmetry implies \(\sum_v F(p_v-c(v))=0\) for every such \(c\).
+
+For any two distinct vertices \(u,v\), since \(0<k<n\), there are two such colourings that agree elsewhere and have respectively \(c(u)=1,c(v)=0\) and \(c(u)=0,c(v)=1\). Subtract their two zero sums. It follows that \(D(p_v):=F(p_v-1)-F(p_v)\) is the same vector for every \(v\).
+
+The function \(D\) is injective modulo the involution \(t\leftrightarrow 1-t\). Indeed, \(D(0)=D(1)=-e_1\). When \(0<t<1\),
+\[
+ D(t)=-e_{1-t}-e_t,
+\]
+where the two equal labels at \(t=1/2\) have coefficient \(-2\). Equality of such vectors recovers the unordered pair \(\{t,1-t\}\). When \(t>1\), \(D(t)=e_{t-1}-e_t\), and when \(t<0\), \(D(t)=e_{-t}-e_{1-t}\); equality in these two ranges recovers the same parameter up to \(t\leftrightarrow1-t\). These vectors have one positive coefficient and cannot equal any vector from \([0,1]\). This proves the precise restriction \(p_v\in\{a,1-a\}\).
+
+If \(a=1/2\) then \(p\equiv1/2\) and every edge has red weight one. Otherwise, if every edge joins two distinct potential values, again every edge has red weight one. If some edge joins two vertices of the same potential value, either \(2a\) or \(2(1-a)\) is an integer in \(\{0,1,2\}\). Since \(a\ne1/2\), this forces \(\{a,1-a\}=\{0,1\}\). This concludes the proof, including disconnected graphs.
+\end{proof}
+
+\section{Bichromatic case}
+Suppose every edge has weight one. This makes every matched edge bichromatic and necessarily \(k=n/2=m\) by the promise. Write \(D\) for the digraph of red-to-blue arcs in Theorem~\ref{main}. For a prescribed red set \(S\) of size \(m\), a compatible perfect matching is exactly a perfect matching in the bipartite graph of arcs from \(S\) to \(V\setminus S\) (ignore directions when computing a matching between those shores).
+
+By Hall's theorem, such a matching fails for some \(S\) if and only if there are nonempty disjoint sets \(A,B\) with no arcs from \(A\) to \(B\), each of size at most \(m\), and \(|A|+|B|>m\). In one direction a deficient \(A\subseteq S\) has fewer than \(|A|\) out-neighbours in \(V\setminus S\); take \(B\) to be the non-neighbours in that complement, so \(|B|>m-|A|\). In the other direction, take any \(m\)-vertex set \(S\) containing \(A\) and disjoint from \(B\), possible because both sets have size at most \(m\); then Hall fails on \(A\).
+
+The size restriction on each of \(A,B\) can be removed: if disjoint nonempty sets with no arcs \(A\to B\) have sum larger than \(m\), trim each to size at most \(m\), never to size zero. Their trimmed sum still exceeds \(m\): this is clear if neither set is trimmed, and if one is trimmed it still has size \(m\) plus at least one vertex of the other. The existence of such untrimmed sets is equivalent to failure of \(m\)-strong-connectivity. Indeed, \(W=V\setminus(A\cup B)\) has \(|W|<m\), and \(D-W\) has no directed path from \(A\) to \(B\). Conversely a non-strongly-connected residual graph obtained by deleting fewer than \(m\) vertices has at least two strongly connected components. A sink component gives a nonempty \(A\) with no arc to the nonempty remainder \(B\). The full criterion follows.
+
+The directed connectivity test is polynomial by ordinary vertex splitting and max flow. For clarity, for each ordered distinct pair \(u,v\) with no direct arc \(u\to v\), find a minimum internal vertex separator between them by splitting each other vertex with a unit-capacity arc and giving the original arcs and terminal copies capacity \(n+1\); an integral min cut of value below \(m\) deletes fewer than \(m\) internal vertices and eliminates all \(u\)-to-\(v\) paths. If some deletion destroys strong connectivity, at least one remaining such ordered pair with no path exists (and therefore no direct arc). If no pair with min-cut below \(m\) exists, the stated connectivity property holds. The case of every ordered pair having an arc is already strongly connected after all allowed deletions. This gives the desired decision algorithm without assuming any special connectivity algorithm.
+
+\section{Binary-potential case}
+Suppose \(p_v\in\{0,1\}\) and set \(P=\{v:p_v=1\}, Z=V\setminus P\). Every matching has total red count \(\sum_vp_v=|P|\), so \(|P|=k\). We may globally complement both colours: this replaces \(w\) by \(2-w\), changes the inducing potential to \(1-p\), and changes \(k\) to \(n-k\). Thus assume \(k\le |Z|\).
+
+A target red set \(S\) with \(|S|=k\) is specified by a choice \(B=P\setminus S\) of blue vertices in \(P\), and a choice \(A=Z\cap S\) of red vertices in \(Z\), with \(|A|=|B|=t\), \(0\le t\le k\). Call these vertices incorrect and every other vertex correct. For a compatible matching, residual potentials \(p-c\) are 1 on \(B\), \(-1\) on \(A\), and zero elsewhere. Each edge joins residues whose sum is zero; hence the incorrect vertices must be paired between \(B\) and \(A\) by adverse edges. Correct vertices are matched only to correct vertices. This observation remains valid with any parallel edges.
+
+\paragraph{Necessity.}
+For \(t=1\), choose any single \(u\in P\) and \(v\in Z\) as the incorrect vertices. They must be paired together in a compatible perfect matching. Every such cross pair must therefore have an adverse edge.
+
+For \(t=k\), choose \(B=P\) and any \(k\)-subset \(A\subseteq Z\). All correct vertices lie in \(Z\setminus A\), so this induced graph must have a perfect matching. Edges within \(Z\) have weight zero; since both endpoint colours are binary they are blue-blue. Thus this necessity is exactly \(k\)-factor-criticality of the underlying simple graph of \(G[Z]\), as stated.
+
+For \(t=k-1\), choose \(B=P\setminus\{u\}\) for any \(u\in P\), and any \(A\subseteq Z\) of size \(k-1\). Among correct vertices, \(u\) is the only one in \(P\) and must be matched by a normal edge to some \(v\in Z\setminus A\). It follows that \(u\) has at least \(k\) distinct normal neighbours in \(Z\): otherwise a choice of \(A\) containing all of them, padded to size \(k-1\), contradicts compatibility.
+
+\paragraph{Sufficiency.}
+Conversely assume the three necessary conditions. Given any \(A,B\) as above, match the \(t\) incorrect vertices on each side bijectively via adverse edges, possible by completeness. It remains to match all correct vertices. Put \(r=k-t=|P\setminus B|\). Every correct vertex in \(P\) has at least \(k-t=r\) distinct normal neighbours among \(Z\setminus A\), since removing \(A\) deletes at most \(t\) neighbours. Thus for any nonempty subset \(Q\subseteq P\setminus B\), its normal neighbourhood has size at least \(r\ge |Q|\). Hall's theorem gives a matching of all \(r\) correct vertices of \(P\) into \(r\) distinct vertices of \(Z\setminus A\) (trivial if \(r=0\)). Let \(T\) be its set of matched vertices in \(Z\); exactly \(k=t+r\) distinct vertices of \(Z\) lie in \(A\cup T\). By \(k\)-factor-criticality, \(G[Z]-(A\cup T)\) has a perfect matching of its remaining blue-blue vertices. Combining the three disjoint matchings gives a perfect matching of \(G\) compatible with \(S\). This proves equivalence.
+
+\section{Algorithm and consequences}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Lemma~\ref{rigidity} gives the only two possible cases, and the preceding sections establish their exact conditions. For \(k=0\) or \(k=n\), the constant-count promise and the existence of a perfect matching imply FORALL-PMVC, which has only one target set. If existence of a perfect matching is not separately promised, first test it and reject if none exists. This avoids vacuity in EXISTS-PMVC.
+
+For \(0<k<n\), if every edge is bichromatic, use the first criterion. Otherwise compute any inducing real potential by rational linear equations. Their coefficients are integers of size bounded independently of the number of vertices, so one can find a rational solution of polynomial bit length by standard exact rational linear algebra. Since any solution in a positive FORALL instance is binary in this non-bichromatic case by Lemma~\ref{rigidity}, a computed nonbinary solution permits rejection. The remaining binary solution gives \(P,Z\), optionally after the complement step. The adverse-completeness and degree tests just inspect the half-edge-coloured input. For the last test use Lu--Nan--Yuan \cite[Theorem 1]{LNY}, which recognizes \(k\)-factor-criticality of a simple graph with \(k\) part of the input in deterministic \(O(n^7)\) time, explicitly allowing \(k=|Z|\) and the perfect matching on the empty graph. Edges internal to \(Z\) are all blue-blue, so forgetting parallel copies is harmless. The structural criterion above is independent of this algorithm; the claimed polynomial runtime uses that recently published preprint theorem as an antecedent. Input edge scanning and linear algebra cost polynomial in the explicit number of multiedges. No new algorithm for \(k\)-factor-criticality is asserted here.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{brick}]
+Bérczi--Csaplár--Yamaguchi \cite[Theorem 1.6(i)]{BCY} prove that on matching-covered graphs whose tight-cut decomposition has at most one brick, all real constant-perfect-matching edge weights are node-induced. Their proof is via matching-incidence dimension. The same argument applies to half-edge-coloured multigraphs even if the cited graph convention is simple: parallel edges in a matching-covered multigraph have the same total red weight under the promise, since any perfect matching containing one remains perfect after replacing it by another. The underlying simple graph is connected and matching-covered, and has the same perfect-matching vertex sets and the same tight cuts (their crossing cardinalities are unaffected by replacing a parallel copy). Its tight-cut factors are obtained by the same successive contractions and simplifications; parallel-edge collapse preserves bipartiteness of each factor. Consequently the number of brick factors is unchanged. Apply the cited theorem to the underlying simple graph, transfer the inducing potential back to the multigraph, and apply Theorem~\ref{main}. This is a corollary of their node-induced theorem, not a new matching-polytope rank or decomposition result.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{simple}]
+In the binary-potential case with \(1\le k\le n/2\), both \(P,Z\) are nonempty. Adverse completeness requires one adverse edge for every cross pair, but every \(u\in P\) has at least \(k>0\) normal neighbours. A normal and an adverse edge on the same pair are distinct half-edge-coloured edges. Hence a parallel pair is necessary. In the bichromatic case \(n=2m\) and the \(m\)-strong-connectivity condition implies both outdegree and indegree at least \(m\) at every vertex: if either distinct-neighbour degree were smaller, delete its fewer-than-\(m\) neighbours and leave that vertex without the corresponding incoming or outgoing arcs while at least one other vertex remains. A simple bichromatic graph on \(2m\) vertices provides at most one directed arc per pair, so the sum of incoming and outgoing distinct-neighbour counts is at most \(2m-1\), a contradiction. Both cases therefore require parallel edges.
+\end{proof}
+
+\paragraph{Scope and priority.}
+The question posed in \cite[Section 5]{GRT} is the full complexity of FORALL-PMVC subject to EXISTS-PMVC. We give a full structure and polynomial answer for all node-induced total red weights; in particular this covers the broad matching-covered class with at most one brick via \cite{BCY}. We do not solve the full unrestricted promised problem, or assert that all Dicke graphs have node-induced weights. The separate hardness result of \cite{GRT} without the promise is fully credited. Their no-simple-graph theorem for W-states, corresponding to \(k=1\), is prior; our nontrivial-\(k\) no-simple conclusion is restricted to the node-induced class. The proof explicitly credits the prior node-induced representation and the new polynomial \(k\)-factor-criticality theorem. Targeted primary and public-archive searches are provisional, not an exhaustive priority claim. The manuscript is a candidate pending independent review.
+
+\begin{thebibliography}{9}
+\bibitem{GRT}
+R. Gajjala, S. Ray, and D. M. Thilikos,
+\emph{W-state graphs: Structure and Algorithms}, arXiv:2605.04855v1 (2026),
+Sections 4.2 and 5, \url{https://arxiv.org/abs/2605.04855}.
+\bibitem{BCY}
+K. B\'erczi, V. Csapl\'ar, and Y. Yamaguchi,
+\emph{A Hierarchy of Edge-Weight Symmetries in Perfect Matchings},
+arXiv:2604.20009v1 (2026), Theorem 1.6,
+\url{https://arxiv.org/abs/2604.20009}.
+\bibitem{LNY}
+H. Lu, Y. Nan, and F. Yuan,
+\emph{Recognizing \(k\)-factor-critical graphs in polynomial time},
+arXiv:2612.38865v1 (23 December 2026), Theorem 1,
+\url{https://arxiv.org/abs/2612.38865}.
+\end{thebibliography}
+\end{document}
