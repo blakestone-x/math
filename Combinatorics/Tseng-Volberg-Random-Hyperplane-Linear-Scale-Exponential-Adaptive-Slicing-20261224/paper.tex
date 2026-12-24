@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A linear-scale obstruction to Boolean edge slicing by random hyperplanes with adaptive thresholds}
+\author{}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For random Gaussian hyperplane normals, and for normals drawn uniformly from the sphere, we prove that at most $cn$ such hyperplanes cannot slice all edges of the Boolean $n$-cube, simultaneously for all adaptive thresholds, with probability at least $1-\exp(-c'n)$ for absolute positive constants $c,c'$. In fact there is a vertex all of whose incident edges are unsliced. This improves the $n/\log n$ scale in the recent random-linear theorem of Tseng and Volberg and preserves exponential failure probability. We combine their zonotope covering argument with a uniform order-one linear discrepancy bound for Gaussian matrices, proved by adapting the thresholds of partial coloring to the ordered row norms on every active subset.
+\end{abstract}
+\section{Statement}
+A Boolean edge is a pair $x,x^{(i)}$ of vertices in $\{-1,1\}^n$ differing only in coordinate $i$. A hyperplane $\langle b,x\rangle=t$ strictly slices an edge when the two endpoints lie on opposite strict sides. We give an obstruction in which no edge incident to one vertex even intersects a hyperplane.
+
+Tseng and Volberg \cite[Theorems 1.2--1.3]{TV} prove a simultaneous adaptive-threshold obstruction for $m\leq cn/\log n$ with probability at least $1-e^{-c'n}$ for Gaussian normals or independent uniform sphere normals. Their zonotope argument in Section 7 finds a continuous point whose value in every linear form differs from the threshold by at least a constant times $\sqrt{n/m}$. Their subsequent independent-coordinate sampling and union bound incur the logarithmic restriction. We replace this step by discrepancy rounding while preserving the exponential probability estimate.
+
+\begin{theorem}\label{main}
+There are absolute constants $c,c'>0$ such that for sufficiently large $n$ and $1\leq m\leq cn$ the following holds. Draw $b_1,\ldots,b_m$ independently from $N(0,I_n/n)$. With probability at least $1-\exp(-c'n)$, simultaneously for every $t\in\mathbb R^m$ there exists $x\in\{-1,1\}^n$ such that
+\[
+ \langle b_j,x\rangle-t_j,\quad
+ \langle b_j,x^{(i)}\rangle-t_j
+\]
+have the same strict sign for all $1\leq i\leq n$ and $1\leq j\leq m$. The same conclusion holds for independent uniform unit-sphere normals.
+\end{theorem}
+This obtains a linear-scale lower bound in these random models, not the deterministic worst-case conjecture. Deterministic near-linear lower bounds of Xie \cite{Xie} and Wang--Zhang \cite{WZ} are distinct.
+
+\section{Uniform rounding from ranked row norms}
+Let $B$ be an $n$ by $m$ matrix with columns $b_j$, with $1\leq m\leq n$. For $S\subseteq[n]$ nonempty with $s=|S|$, arrange the squared restricted column norms $\|(b_j)_S\|_2^2$ in nonincreasing order $u_1(S)\geq\cdots\geq u_m(S)$. The transpose has these as row norms.
+
+\begin{lemma}\label{detround}
+Suppose that for some $K>0$ and all nonempty $S\subseteq[n]$ and all $1\leq r\leq m$ one has
+\[
+ u_r(S)\leq K\left(\frac{|S|}{n}+\frac1r\right).
+ \tag{1}
+\]
+There is a constant $D(K)$ depending only on $K$ such that every $P\in[-1,1]^n$ can be rounded to $x\in\{-1,1\}^n$ with
+\[
+ \max_j|\langle b_j,x-P\rangle|\leq D(K).
+ \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+We use an exact existence consequence of Lovett--Meka \cite[Theorem 4]{LM}: given $s$ active variables, vectors $v_j\in\mathbb R^s$, a starting point $P_0\in[-1,1]^s$, and numbers $d_j\geq0$ with $\sum_j e^{-d_j^2/16}\leq s/16$, there is a point $P_1\in[-1,1]^s$ with at least $s/2$ coordinates equal to $\pm1$ and
+\[
+ |\langle v_j,P_1-P_0\rangle|\leq d_j\|v_j\|_2.
+\]
+Indeed, their theorem guarantees at least $s/2$ coordinates within any positive approximation error of endpoints with the same discrepancy bound; let the error tend to zero and take a convergent subsequence in the compact cube, retaining a fixed subset of saturated coordinate indices. This proves exact existence. We need no bound on running time.
+
+At a rounding step let $S$ be the indices not yet saturated at $\pm1$, and $s=|S|>0$. Choose the common absolute error budget $H_s$ by
+\[
+ H_s^2=32K\left(\frac{s}{n}\log\frac{32n}{s}+\frac{32}{s}\right).
+ \tag{3}
+\]
+For each nonzero restricted column use $v_j=(b_j)_S$ and threshold $d_j=H_s/\|v_j\|_2$. Omit zero restricted columns from the list, since their discrepancy is zero. If all are zero, saturate all remaining variables arbitrarily. Otherwise the entropy condition follows from (1): for each rank $r$ with $u_r(S)>0$,
+\[
+ \exp\left(-\frac{H_s^2}{16u_r(S)}\right)
+ \leq \exp\left(-\frac{H_s^2 n}{32Ks}\right)
+      +\exp\left(-\frac{H_s^2r}{32K}\right).
+\]
+Indeed, for positive $a,b$, $a+b\leq2\max(a,b)$, so the exponential bounded using the reciprocal of $16K(a+b)$ is no larger than the larger of the two exponentials using reciprocal $32Ka$ and $32Kb$; their sum is an upper bound. Here $a=s/n$ and $b=1/r$. Summing over ranks, padding with zero contributions for zero restricted columns, and using $m\leq n$, gives
+\[
+\begin{split}
+ \sum_{j:\|v_j\|_2>0}e^{-d_j^2/16}
+ &\leq n\exp\left(-\frac{H_s^2n}{32Ks}\right)
+     +\sum_{r\geq1}\exp\left(-\frac{H_s^2r}{32K}\right)\\
+ &\leq \frac{s}{32}+\frac1{\exp(32/s)-1}\leq\frac{s}{16}.
+\end{split}
+\]
+Thus partial coloring on the active coordinates, keeping all saturated coordinates fixed, incurs an absolute error at most $H_s$ in every row and reduces the number of active variables by at least half.
+
+Let $s_0,\ldots,s_\ell$ be the nonzero active sizes encountered, including the final step. Then $s_k/n\leq2^{-k}$, and $s_k\geq2^{\ell-k}s_\ell\geq2^{\ell-k}$. For $0<u\leq1$, put
+\[
+ M=\sup_{r\geq0}e^{-r/4}\sqrt{\log32+r}<\infty,
+ \qquad
+ \sqrt{u\log(32/u)}\leq M u^{1/4}.
+\]
+Using the elementary square-root inequality in (3), the total absolute discrepancy over all steps is bounded by
+\[
+\begin{split}
+ \sum_{k=0}^{\ell} H_{s_k}
+ &\leq \sqrt{32K}\left(
+ \sum_{k=0}^{\ell}\sqrt{\frac{s_k}{n}\log\frac{32n}{s_k}}
+       +\sqrt{32}\sum_{k=0}^{\ell}s_k^{-1/2}\right)\\
+ &\leq \sqrt{32K}\left(
+ \frac{M}{1-2^{-1/4}}+\frac{\sqrt{32}}{1-2^{-1/2}}\right)
+ =:D(K).
+\end{split}
+\]
+The reverse geometric sum for the second term is essential: a rapidly shrinking active set does not accumulate the small-set error budget many times. The process terminates at a cube vertex and proves (2). This is a deterministic statement valid simultaneously for every starting point.
+\end{proof}
+
+\begin{theorem}[Exponential-probability bounded linear discrepancy]\label{disc}
+Let $1\leq m\leq n$, and let $B$ have independent $N(0,1/n)$ entries. With probability at least $1-e^{-2n}$, for every $P\in[-1,1]^n$ there is $x\in\{-1,1\}^n$ with $\|B^{\mathsf T}(x-P)\|_\infty\leq D(16)$.
+\end{theorem}
+\begin{proof}
+For any two fixed nonempty index sets $S\subseteq[n]$, $J\subseteq[m]$ with $s=|S|$, $r=|J|$,
+\[
+ X_{S,J}=n\sum_{j\in J}\|(b_j)_S\|_2^2
+\]
+has chi-square law with $rs$ degrees of freedom, by independence of the matrix entries. Its moment-generating function at $1/4$ is $2^{rs/2}$. Markov's inequality gives
+\[
+ \mathbb P\bigl(X_{S,J}>16(rs+n)\bigr)
+ \leq e^{-4(rs+n)}2^{rs/2}\leq e^{-4n}.
+\]
+The total number of pairs of nonempty index sets is less than $2^{n+m}\leq4^n$. Hence with failure probability at most $4^ne^{-4n}<e^{-2n}$,
+\[
+ \sum_{j\in J}\|(b_j)_S\|_2^2\leq16(rs/n+1)
+ \quad\text{for every such }S,J.
+ \tag{4}
+\]
+For each $S$ take $J$ consisting of its $r$ largest row norms. Dividing by $r$ bounds the $r$th-largest squared norm by $16(s/n+1/r)$, which is (1) with $K=16$. Apply Lemma \ref{detround}. Denote the event (4) by $\mathcal G_1$. The choice $r=s=1$ also bounds every individual matrix coefficient in magnitude by $\sqrt{16(1+1/n)}\leq\sqrt{32}$.
+\end{proof}
+
+The use of partial coloring with restricted row norms to bound discrepancy for Gaussian matrices is classical; see \cite[Section 3, Theorem 2]{CV}. Their bound uses a polynomial failure probability and assumes at least twice as many rows as columns in their parameter convention; padding rows gives order-one discrepancy in our normalization but does not by itself yield the displayed exponential probability. Our sufficient condition (1) permits occasional exceptionally large individual rows on small subsets, by assigning them smaller relative thresholds and exploiting the entire sorted sequence. We use this to obtain the probability needed for the slicing theorem.
+
+\section{Zonotope covering}
+We also use the zonotope event of Tseng--Volberg \cite[Section 7]{TV}: for absolute $c_0,c_1>0$ and $m\leq c_0 n$,
+\[
+ \mathcal G_2=\{\inf_{\|w\|_2=1}\|Bw\|_1\geq\sqrt n/8\}
+\]
+has probability at least $1-e^{-c_1 n}$ for sufficiently large $n$. For completeness, for fixed unit $w\in\mathbb R^m$, $Bw$ has law $N(0,I_n/n)$. Its $\ell_1$ norm has mean $\sqrt{2n/\pi}$ and is a 1-Lipschitz function of a standard Gaussian vector, so
+$\mathbb P(\|Bw\|_1<\sqrt n/4)\leq e^{-c_2 n}$.
+For fixed unit $w$ the chi-square variable $n\|Bw\|_2^2$ and exponential Markov at parameter $1/4$ give
+\[
+ \mathbb P(\|Bw\|_2>2)\leq e^{-(1-(\log2)/2)n}.
+\]
+A $1/2$-net of at most $5^m$ unit vectors gives $\|B\|_{\rm op}\leq4$ outside a set of exponentially small probability when $m\leq c_0 n$ for sufficiently small absolute $c_0$: the norm bound 2 on the net implies operator norm at most 4. A separate $1/40$-net of size at most $81^m$ gives the $\ell_1$ lower bound $\sqrt n/4$ on that net outside a set of probability $81^m e^{-c_2 n}$. When both hold, approximating any unit vector by the finer net incurs loss in $\ell_1$ at most $\sqrt n\|B\|_{\rm op}/40\leq\sqrt n/10$. The result is larger than $\sqrt n/8$. Choose $c_0$ sufficiently small to absorb both net sizes.
+
+On $\mathcal G_2$ the compact convex zonotope $B^{\mathsf T}[-1,1]^n$ contains the closed Euclidean ball of radius $\sqrt n/8$: its support function is $\|Bw\|_1$ in direction $w$, which dominates the support function of that ball. This is the credited source covering principle.
+\section{Proof of the main theorem}
+Fix normals on $\mathcal G_1\cap\mathcal G_2$ and arbitrary thresholds $t\in\mathbb R^m$. Put $R=\frac18\sqrt{n/m}$ and $y_j=R\operatorname{sgn}(-t_j)$, with $\operatorname{sgn}(0)=1$. The Euclidean length of $y$ is $\sqrt n/8$, so choose $P\in[-1,1]^n$ with $B^{\mathsf T}P=y$. Thus
+\[
+ |\langle b_j,P\rangle-t_j|=R+|t_j|\geq R.
+\]
+By Lemma \ref{detround} there is a Boolean vertex $x$ such that $|\langle b_j,x-P\rangle|\leq D(16)$ for all $j$. Therefore
+\[
+ |\langle b_j,x\rangle-t_j|\geq R-D(16),\qquad
+ |\langle b_j,x^{(i)}-x\rangle|\leq2\sqrt{32}.
+\]
+Choose $c\leq\min(c_0,1)$ sufficiently small that
+\[
+ 1/(8\sqrt{c})>D(16)+2\sqrt{32}+1.
+\]
+When $m\leq c n$, all adjacent endpoint values then have the same strict sign as the value at $x$, for every form. The hyperplanes do not meet any edge incident to $x$, because the forms are affine along such edges. Both good events were fixed before $t$ was chosen, and the arguments hold for every threshold vector. By a union bound their total failure probability is at most
+$e^{-c_1 n}+e^{-2n}\leq e^{-c'n}$ for adjusted $c'>0$ and sufficiently large $n$.
+
+For sphere normals let $u_j=b_j/\|b_j\|_2$; they are independent uniform directions and all denominators are nonzero almost surely. For any thresholds $s_j$ in this normalized model, multiplication by $\|b_j\|_2$ yields Gaussian-model thresholds $t_j=\|b_j\|_2s_j$, preserving strict signs. The Gaussian event therefore implies the sphere conclusion with at least the same probability (as in \cite[proof of Theorem 1.3]{TV}).
+\section{Scope and prior work}
+The random-linear lower bound scale improves from $\Omega(n/\log n)$ to $\Omega(n)$, preserving exponential failure probability. The result also gives an incident star with strict separation rather than merely one unsliced edge. We assert neither a random-model upper bound nor a worst-case deterministic linear bound. We do not address the quadratic model: linear discrepancy does not automatically control the quadratic term.
+
+The Gaussian zonotope estimate and normalization are credited to Tseng--Volberg, and the classical rounding methods to Lovett--Meka and the prior Gaussian discrepancy literature. Conventional and domain-restricted searches on December 24, 2026 for the exact source identifier, random hyperplane slicing, and its combination with linear discrepancy did not locate this adaptive-threshold linear-scale theorem. Direct full AI-archive filtering was unavailable, so priority is provisional; external acceptance is not claimed.
+\begin{thebibliography}{9}
+\bibitem{TV} C.-K. Tseng and A. Volberg, \emph{Slicing Boolean Edges by Random Hyperplanes and Random Degree-Two Hypersurfaces}, arXiv:2612.37914v1, December 2026, \url{https://arxiv.org/abs/2612.37914}.
+\bibitem{LM} S. Lovett and R. Meka, \emph{Constructive discrepancy minimization by walking on the edges}, SIAM J. Comput. 44 (2015), arXiv:1203.5747, \url{https://arxiv.org/abs/1203.5747}.
+\bibitem{CV} K. Chandrasekaran and S. Vempala, \emph{Integer feasibility of random polytopes}, arXiv:1111.4649v3, \url{https://arxiv.org/abs/1111.4649}.
+\bibitem{Xie} X. Xie, \emph{Slicing the hypercube requires $n^{1-o(1)}$ hyperplanes}, arXiv:2612.14138v2, \url{https://arxiv.org/abs/2612.14138}.
+\bibitem{WZ} Y. Wang and Z. Zhang, \emph{Hypercube edge slicing: an $n^{1-o(1)}$ lower bound}, arXiv:2612.20555v1, \url{https://arxiv.org/abs/2612.20555}.
+\end{thebibliography}
+\end{document}

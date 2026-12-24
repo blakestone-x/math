@@ -162,6 +162,18 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Matrix spectral overlap extension on compact groups, sharp m-step small-entropy constant 2^(m−1)/(N−1)^(m−1) on finite exceptional groups, exact zero on other groups. DS1986 Haar-square-root classification and source Abelian Thm2 varying-overlap prior fully credited; novel matrix and entropy constants only, no low-Sobolev claim. No external review or definitive priority claim.
 
+## [Sharp random resolving threshold in hypercubes](Graph-Theory/Hypercube-Sharp-Random-Resolving-Threshold-20261224/README.md)
+
+**Internally audited:** All vertex, edge and mixed random resolving times concentrate with L1 limit (2 ln3)d/ln d; new global random lower via ternary witnesses and bivariate local central limit theorem. Classical Erdős–Rényi 1963 vertex upper and deterministic/fixed-target distinction credited; Lev–Yuster/GLW prior correctly scoped. No deterministic optimum claim. No external review or definitive priority claim.
+
+## [Random hyperplanes: linear-scale slicing obstruction with exponential probability](Combinatorics/Tseng-Volberg-Random-Hyperplane-Linear-Scale-Exponential-Adaptive-Slicing-20261224/README.md)
+
+**Internally audited:** Improves Tseng–Volberg random adaptive threshold obstruction from n/log n to c n, preserving exponential success, Gaussian and sphere normals. Entire star of n edges unsliced for any threshold vector. Source prior zonotope and Lovett–Meka discrepancy theorem, CV polynomial-rate background explicitly credited; no quadratic/deterministic claim. No external review or definitive priority claim.
+
+## [Sharp reverse entropy with varying overlap on all infinite compact groups](Probability/Shiu-Ling-All-Infinite-Compact-Groups-Uniform-Sharp-Spectral-Overlap-20261224/README.md)
+
+**Internally audited:** Extends Shiu–Ling fixed-overlap Abelian Theorem3 to all infinite compact metrizable groups and arbitrary varying overlap: exact representation-type endpoint, uniform sharp small-entropy coefficient, exact constraints even at arbitrarily tiny η. Classical Peter–Weyl and vector-measure ingredients plus source Abelian results credited; no low-Sobolev sharp coefficient or finite-group constrained optimum claim. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.

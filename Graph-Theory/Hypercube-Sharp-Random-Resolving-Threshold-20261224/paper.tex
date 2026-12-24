@@ -1,0 +1,361 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\supp}{supp}
+\title{The sharp random resolving threshold on hypercubes}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the \(d\)-dimensional hypercube, successive independent uniform
+landmarks resolve all vertices, all edges, or all vertices and edges
+jointly at the same asymptotic time
+\(2(\log 3)d/\log d\), both in probability and in mean.
+The classical 1963 vertex upper threshold of Erd\H{o}s--R\'enyi
+is credited. The matching random lower threshold follows by counting
+ternary kernel vectors of support close to \(2d/3\), with a
+two-dimensional local limit estimate and a second moment argument.
+The simultaneous edge and mixed versions follow from the same
+mechanism. These random-all-object results differ from the optimal
+deterministic metric dimension and from identifying one random target.
+\end{abstract}
+
+\section{Statement and previous work}
+Write \(Q_d\) for the graph on \(\{-1,1\}^d\) with adjacency
+at Hamming distance one. Independently sample uniform vertices
+with replacement. Let \(M_v,M_e,M_m\) denote the first number of
+samples whose distances distinguish all vertices, all edges, or
+both together, respectively. Distances to edges are minimum
+endpoint distances. These are the stopping times in the definition
+of probabilistic metric dimensions by Geneson--Lu--Worley \cite{GLW}.
+All logarithms in the analysis are natural.
+
+\begin{theorem}\label{main}
+As \(d\to\infty\), for each \(*\in\{v,e,m\}\),
+\[
+ \frac{\log d}{d}M_*\longrightarrow 2\log 3
+\]
+in probability and in \(L^1\). In particular
+\[
+ \operatorname{pdim}_*(Q_d)\sim\frac{2(\log 3)d}{\log d}.
+\]
+Equivalently, the sharp threshold is
+\((\log_2 9)d/\log_2 d\) for random landmarks resolving
+every object of the required type.
+\end{theorem}
+
+Erd\H{o}s--R\'enyi \cite{ER}, Section 3, already prove the
+upper high-probability threshold \((\log_2 9+o(1))d/\log_2 d\)
+for their \(B\)-matrices, exactly the vertex landmark model of
+this theorem (their equation (3.5) and Theorem 2).
+Their Section 4 lower bound \(2d/(\log_2 d+O(\log\log d))\)
+applies to arbitrary deterministic resolving sets; later
+optimal deterministic constructions are not at issue here.
+Their Section 5 considers identifying a single randomly selected
+hidden vertex with high probability, which is a different
+criterion from simultaneously resolving every vertex.
+The present contribution is the matching high-probability
+\emph{failure} threshold for random landmarks, and its
+edge/mixed extension and stopping-time consequences.
+We include an elementary proof of the common upper bound,
+extending their union-bound method.
+
+\section{Encoding objects and the upper bound}
+A graph vertex is encoded by a vector \(v\in\{-1,1\}^d\);
+an edge by the vector \(v\in\{-1,0,1\}^d\) with its free coordinate
+zero and its other coordinates fixed. Let \(z(v)\) be its number
+of zero coordinates (zero or one). For a landmark \(s\),
+its distance to object \(v\) is
+\[
+ D(s,v)=\frac{d-z(v)-\langle s,v\rangle}{2}.
+\]
+For two distinct objects \(v,w\), equality of distances is
+thus the equation
+\[
+ \langle s,v-w\rangle=z(w)-z(v).
+\]
+A difference vector has \(r\) coordinates equal to \(2\) or \(-2\),
+and at most two coordinates equal to \(1\) or \(-1\), everything
+else zero. It is nonzero. Conditional on all but one nonzero
+coordinate, at most one of the two signs can solve the equation,
+so its single-landmark probability is at most \(1/2\).
+Conditional on the at most two small coefficients, the sum of
+the \(r\) large coefficients is a signed simple random walk,
+whose largest point mass is \(O(1/\sqrt r)\) for \(r\ge1\)
+by Stirling's formula. Hence the equation probability is
+\[
+ q\le \min\{1/2,C/\sqrt r\}\qquad (r\ge1),
+\]
+and \(q\le1/2\) for \(r=0\) as well. Absolute constants \(C\)
+may change in the proof.
+
+The number of distinct equations under consideration with a given
+\(r\) is at most \(C d^2\binom dr2^r\): choose the large
+coefficients and signs, then at most two other coordinates
+and their signs, then the right side in \(\{-1,0,1\}\).
+Take \(r_0=\lfloor d/(\log d)^2\rfloor\).
+The sum of this count for \(0\le r\le r_0\) is
+\(\exp(O(d\log\log d/(\log d)^2))=\exp(o(d/\log d))\),
+using standard binomial coefficient bounds.
+The sum over all \(r\) is at most \(C d^2 3^d\).
+At \(k_+=\lceil(2\log3+\varepsilon)d/\log d\rceil\) independent
+landmarks, the union bound for any unresolved object pair gives
+\[
+ \mathbb P(M_m>k_+)\le
+ \exp(o(d/\log d))2^{-k_+}
+ + C d^2 3^d (C/\sqrt{r_0})^{k_+}=o(1).
+\]
+The second term has logarithm at most
+\(-\varepsilon d/2+O(d\log\log d/\log d)\).
+In fact the right-hand side bounds the sum of all equation
+probabilities raised to power \(k_+\). At every additional
+landmark each summand decreases by a factor at most \(1/2\).
+Consequently \(\sum_{j\ge k_+}\mathbb P(M_m>j)=o(1)\).
+This gives the required upper threshold and expectation bound
+for all three notions.
+
+\section{Ternary vectors and the lower bound}
+Fix \(0<\varepsilon<2\log3\), set
+\[
+ h=2\lfloor d/3\rfloor,\qquad
+ k=\left\lfloor\frac{(2\log3-\varepsilon)d}{\log d}\right\rfloor,
+ \quad
+ \mathcal V=\{v\in\{-1,0,1\}^d:|\supp v|=h\}.
+\]
+Here \(h\) is even, \(h/d\to2/3\), and \(h<d\).
+The cardinality \(N=\binom dh2^h\) satisfies
+\(\log N=d\log3+O(\log d)\) by Stirling's formula.
+For \(v\in\mathcal V\), the probability of \(\langle s,v\rangle=0\)
+is
+\[
+ p=p_h=2^{-h}\binom{h}{h/2}
+       =\sqrt{\frac2{\pi h}}(1+O(1/h)).
+\]
+Let \(Z\) count vectors in \(\mathcal V\) orthogonal to all \(k\)
+landmarks. Then \(\mathbb EZ=N p^k>0\).
+For any such \(v\), choose two distinct graph vertices whose
+difference is \(2v\), giving an unresolved vertex pair.
+Moreover, since some coordinate lies outside its support,
+choose two parallel edges having that coordinate free and
+difference \(2v\) in the remaining coordinates. Their encoded
+distances coincide at all landmarks. Thus \(Z>0\) implies
+\(M_v,M_e,M_m>k\). It remains to prove that \(Z>0\) with
+probability tending to one.
+
+For fixed \(v,w\in\mathcal V\), define the following counts:
+\(A\) counts their common nonzero coordinates with the same sign,
+\(B\) counts those with opposite signs, and \(C\) counts nonzero
+coordinates of \(v\) alone. Since the two supports have equal
+size, the count of nonzero coordinates of \(w\) alone is also \(C\).
+Then \(A+B+C=h\). Put \(D=A-B\) and \(\rho=D/h\).
+For a single landmark the two inner products have the law
+\[
+ (U+V+W,\ U-V+W'),
+\]
+where the four independent variables are simple signed random
+walks of lengths \(A,B,C,C\), respectively.
+Write \(q(v,w)\) for the probability that both inner products
+are zero. We will use the following estimate.
+
+\begin{lemma}\label{local}
+For every fixed \(\gamma>0\), uniformly over \(v,w\) with
+\(C\ge\gamma d\),
+\[
+ \frac{q(v,w)}{p_h^2}
+   = \frac{1+O_\gamma(1/d)}{\sqrt{1-\rho^2}} .
+\]
+\end{lemma}
+\begin{proof}
+The characteristic function of the pair is
+\[
+ (\cos(u+v'))^A(\cos(u-v'))^B(\cos u)^C(\cos v')^C,
+\]
+where \(u,v'\) are Fourier variables.
+Because \(h=A+B+C\) is even, this integrand has period \(\pi\)
+in each variable separately. Fourier inversion therefore gives
+\(q\) as \(1/\pi^2\) times its integral over
+\([-\pi/2,\pi/2]^2\).
+
+Fix a small positive constant \(\delta_0<\pi/8\).
+Outside the square \(|u|,|v'|\le\delta_0\), at least one
+of the last two factors has magnitude at most
+\((\cos\delta_0)^C\), and all others have magnitude at most one.
+The resulting integral is exponentially small in \(d\).
+Inside this square each cosine is positive and
+\[
+ \log\cos x=-x^2/2-R(x),\qquad 0\le R(x)\le K x^4
+ \quad (|x|\le 2\delta_0),
+\]
+using Taylor's theorem and \(\tan x\ge x\) for \(x\ge0\).
+The integrand is thus
+\[
+ \exp\{-P(u,v')/2-R_*(u,v')\},\qquad
+ P=h(u^2+(v')^2)+2Duv',\quad
+ 0\le R_*\le K'd(u^2+(v')^2)^2.
+\]
+The matrix of the quadratic form has smallest eigenvalue
+\(h-|D|\ge C\ge\gamma d\), and largest at most \(2h\).
+Replacing the integrand by \(e^{-P/2}\) incurs absolute
+integral error at most
+\[
+ K'd\int_{\mathbb R^2} (u^2+(v')^2)^2
+                e^{-\gamma d(u^2+(v')^2)/2}\,du\,dv'
+ = O_\gamma(d^{-2}),
+\]
+since \(0\le1-e^{-R_*}\le R_*\).
+Extending the Gaussian integral to all of \(\mathbb R^2\)
+adds only an exponentially small error.
+Its value is \(2\pi/\sqrt{h^2-D^2}\), of order \(1/d\).
+Therefore
+\(q=2(\pi\sqrt{h^2-D^2})^{-1}(1+O_\gamma(1/d))\).
+Dividing by \(p_h^2=2(\pi h)^{-1}(1+O(1/d))\)
+proves the claim.
+\end{proof}
+
+\section{Second moment}
+Fix \(v\in\mathcal V\) and let \(w\) be uniform in \(\mathcal V\).
+By sign changes and permutations of coordinates, the average
+over \(w\) is independent of the chosen \(v\). Independence of
+the landmarks gives the normalized second moment exactly as
+\[
+ \frac{\mathbb E Z^2}{(\mathbb E Z)^2}
+  =\mathbb E_w\left[\left(\frac{q(v,w)}{p_h^2}\right)^k\right].
+\]
+We show that it tends to one by bounding three ranges.
+
+\paragraph{Nearly parallel pairs.}
+Choose a small constant \(0<\delta<1/20\), to be specified.
+Call \(w\) near if its Hamming distance from \(v\) or \(-v\)
+is at most \(\delta d\).
+The number of such \(w\) is at most
+\(2\sum_{j\le\delta d}\binom dj2^j\).
+For the binary entropy \(H(t)=-t\log t-(1-t)\log(1-t)\),
+this is at most
+\(\exp(d[H(\delta)+\delta\log2]+O(\log d))\)
+when \(\delta<1/2\).
+Since \(q\le p_h\), the near range contributes at most
+\begin{align*}
+&\exp\{-d\log3+d[H(\delta)+\delta\log2]+O(\log d)\}
+      p_h^{-k}\\
+&\qquad =
+ \exp\{[-\varepsilon/2+H(\delta)+\delta\log2]d+o(d)\}.
+\end{align*}
+Choose \(\delta\) sufficiently small that
+\(H(\delta)+\delta\log2<\varepsilon/4\).
+This contribution then tends to zero.
+
+\paragraph{Non-near atypical pairs.}
+If \(w\) is not near, at least two of the four group counts
+\(A,B,C,C\) are at least \(\delta d/3\), for all sufficiently
+large \(d\). Indeed, since \(A+B+C=h\sim2d/3\), the largest
+count is larger than this threshold. If the second-largest
+were less than the threshold, the largest could not be one
+of the two equal \(C\)'s. If it were \(A\), then
+\(d_H(v,w)=B+2C<\delta d\); if it were \(B\),
+\(d_H(-v,w)=A+2C<\delta d\). Both contradict non-nearness.
+The four step directions \((1,1),(1,-1),(1,0),(0,1)\) are
+pairwise linearly independent. Condition on the other two
+groups of signs: the two required inner products determine
+the sums in the two large groups uniquely, if possible.
+Each such random walk sum has largest point probability
+\(O_\delta(d^{-1/2})\), so
+\(q\le O_\delta(d^{-1})\). Thus \(q/p_h^2=O_\delta(1)\).
+
+Fix \(\gamma=1/20\), for instance.
+The probability of \(C<\gamma d\) under uniform \(w\) is
+exponentially small. To verify this, first sample \(w\)
+with independent uniform ternary entries and then condition
+on its support size \(h\). Before conditioning, \(C\) is
+binomial \(\operatorname{Bin}(h,1/3)\) since \(v\)'s support
+is fixed. Its mean is asymptotic to \(2d/9\); the probability
+of \(C<\gamma d\) is exponentially small by a binomial
+Chernoff bound. The conditioning event has probability
+\(N/3^d=\exp(O(\log d))\) and its reciprocal is only polynomial
+in \(d\). This proves the exponential bound after conditioning.
+The range of non-near \(w\) with \(C<\gamma d\) consequently
+contributes at most
+\(\exp(-c_\gamma d+O_\delta(k))=o(1)\).
+
+\paragraph{Typical pairs.}
+For the remaining \(w\) with \(C\ge\gamma d\), Lemma
+\ref{local} applies. The lower bound \(h-|D|\ge C\) keeps
+\(|\rho|\) uniformly below one, so there is a constant
+\(K_\gamma\) such that
+\[
+ (q/p_h^2)^k
+ \le \exp(O_\gamma(k/d))\exp(K_\gamma k D^2/h^2).
+\]
+Given the support of \(w\), its nonzero signs are independent
+unbiased signs. Therefore \(D\) is a sum of at most \(h\)
+independent signed unit variables and
+\(\Pr(|D|\ge t)\le 2 e^{-t^2/(2h)}\), by the usual exponential
+moment argument. This bound holds unconditionally as well.
+For \(\theta=K_\gamma k/h^2=o(1/h)\),
+\[
+ \mathbb E_w[e^{\theta D^2}]
+ =1+\int_0^\infty\theta e^{\theta u}
+                    \Pr(D^2>u)\,du
+ \le 1+\frac{2\theta}{(2h)^{-1}-\theta}
+ =1+O_\gamma(k/h)=1+o(1).
+\]
+Thus even integrating the displayed typical-pair bound over
+all \(w\) gives at most \(1+o(1)\).
+
+The three ranges cover the sample space (overlap can simply
+be counted in the upper bounds). We have proved
+\(\mathbb E Z^2/(\mathbb E Z)^2\le1+o(1)\).
+The ratio is at least one by Cauchy--Schwarz, and Chebyshev's
+inequality gives \(\Pr(Z=0)\le
+\operatorname{Var}Z/(\mathbb EZ)^2=o(1)\).
+This proves the desired lower threshold simultaneously for all
+three resolving notions.
+
+\section{Stopping times and scope}
+Because the lower threshold holds for every fixed
+\(\varepsilon>0\) and the upper threshold does also, the
+normalized stopping times converge in probability to
+\(2\log3\). Their mean lower bound is obtained from
+\(k\Pr(M_*>k)\), and the tail-sum upper bound in Section 2
+gives \(\mathbb EM_*\le k_++o(1)\). The normalized means
+therefore converge to \(2\log3\) as well. For nonnegative
+random variables convergence in probability to a nonnegative
+constant together with convergence of means implies convergence
+in \(L^1\): write \(|X-c|=X+c-2\min(X,c)\) and use bounded
+convergence in probability for the last term.
+This completes Theorem \ref{main}.
+
+The distance-vector representation is classical, including
+the original Erd\H{o}s--R\'enyi formulation. The current
+second-moment argument establishes failure of \emph{global}
+resolution below the classical random upper threshold;
+it does not lower-bound the best deterministic selection.
+Lev--Yuster \cite{LY} also give a closely related union-bound
+random construction of dissociated Boolean columns, which is
+an existence argument and not the present matching random lower
+bound. The edge equalizer encodings are also discussed in
+Geneson--Lu--Worley, Proposition 8.2; their focus there is
+a finite profile comparison with cycles rather than the random
+resolving-time threshold on hypercubes.
+Conventional exact-title and keyword searches on 24 December
+2026 identified these prior upper bounds but no matching random
+lower threshold. Full research-archive indexing is unresolved,
+so novelty remains provisional. No Lean or external mathematical
+review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{ER} P. Erd\H{o}s and A. R\'enyi,
+\emph{On two problems of information theory},
+Publ. Math. Inst. Hung. Acad. Sci. 8 (1963), 229--243.
+\url{https://static.renyi.hu/renyi_cikkek/1963_on_two_problems_of_information_theory.pdf}.
+\bibitem{LY} V. F. Lev and R. Yuster,
+\emph{On the size of dissociated bases},
+Electron. J. Combin. 18 (2011), P117.
+\url{https://arxiv.org/abs/1005.0155}.
+\bibitem{GLW} J. Geneson, H. Lu, and K. Worley,
+\emph{Probabilistic metric dimension of graphs},
+arXiv:2612.35538v1, December 2026.
+\url{https://arxiv.org/html/2612.35538v1}.
+\end{thebibliography}
+\end{document}
