@@ -390,6 +390,46 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Sharp codimension recurrence phase diagram for simultaneous stable random-walk hulls](Probability/Karai-Simultaneous-Stable-Random-Walk-Hull-Sharp-Codimension-Recurrence-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+For rank r and m≤r walks with scalar stable norming a_n, exact recurrence iff sum a_n^{−(r−m+1)} diverges, complementary eventual avoidance of bounded sets if converges. All α≥1 critical boundaries, transient α<1 via upper, finite covariance exact m≥max(1,r−1) under stated hypotheses; m>r containment guard. Corrected earlier unrestricted finite-mean question, prior Correia disproof credited. No operator norming claim.
+
+[Manuscript PDF](Probability/Karai-Simultaneous-Stable-Random-Walk-Hull-Sharp-Codimension-Recurrence-20261224/paper.pdf) · [Audit 1](Probability/Karai-Simultaneous-Stable-Random-Walk-Hull-Sharp-Codimension-Recurrence-20261224/AUDIT-1.md) · [Audit 2](Probability/Karai-Simultaneous-Stable-Random-Walk-Hull-Sharp-Codimension-Recurrence-20261224/AUDIT-2.md)
+
+## [Smooth positive homogeneous coalescence need not be Feller: Aldous Open Problem 13](Probability/Aldous-Open-Problem13-Strictly-Positive-Smooth-Coalescence-Feller-Counterexample-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate complete negative answer to Aldous 1999 Open Problem 13: every prescribed real homogeneity degree admits a smooth strictly positive symmetric coagulation kernel with no Feller extension to mass-one l1 simplex, despite well-defined finite laws. Finite states differing only by vanishing tail have separated fixed-time laws via controlled cascade. Prior restricted positive existence credited; no claim for bounded kernels or all processes.
+
+[Manuscript PDF](Probability/Aldous-Open-Problem13-Strictly-Positive-Smooth-Coalescence-Feller-Counterexample-20261224/paper.pdf) · [Audit 1](Probability/Aldous-Open-Problem13-Strictly-Positive-Smooth-Coalescence-Feller-Counterexample-20261224/AUDIT-1.md) · [Audit 2](Probability/Aldous-Open-Problem13-Strictly-Positive-Smooth-Coalescence-Feller-Counterexample-20261224/AUDIT-2.md)
+
+## [Payne spectral ratio: sharp rectangular boxes and planar thin degeneration](Geometry/Acampora-Cristoforoni-Nitsch-Trombetti-Payne-Sharp-Boxes-Thin-Planar-Dichotomy-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+All rectangular boxes in all dimensions have sharp strip supremum with quantitative aspect-ratio deficit; exact upper bound for all thin planar convex sequences and compactness dichotomy if planar supremum exceeds strip. Exact infinite strip constant already proved by Acampora et al arXiv2607.15981, credited; general unrestricted convex problem remains open.
+
+[Manuscript PDF](Geometry/Acampora-Cristoforoni-Nitsch-Trombetti-Payne-Sharp-Boxes-Thin-Planar-Dichotomy-20261224/paper.pdf) · [Audit 1](Geometry/Acampora-Cristoforoni-Nitsch-Trombetti-Payne-Sharp-Boxes-Thin-Planar-Dichotomy-20261224/AUDIT-1.md) · [Audit 2](Geometry/Acampora-Cristoforoni-Nitsch-Trombetti-Payne-Sharp-Boxes-Thin-Planar-Dichotomy-20261224/AUDIT-2.md)
+
+## [High-dimensional online nearest-predecessor graphs: full all-fixed-K marked degree law](Probability/Lichev-Mitsche-High-Dimensional-All-K-Nearest-Predecessor-Full-Marked-Degree-Limit-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate proof of LM leaf-limit prediction and extension: each fixed K, conditional Poisson(K log(1/t)) incoming law, marked process and mixed geometric degree limit, all moments and TV, finite fixed-d empirical histogram and iterated n then d limit. Static Newman–Rinott/Yao–Simons Poisson reverse-rank laws and Casse K1 second factorial moment prior explicitly credited. No simultaneous n,d or all graph local limit claim.
+
+[Manuscript PDF](Probability/Lichev-Mitsche-High-Dimensional-All-K-Nearest-Predecessor-Full-Marked-Degree-Limit-20261224/paper.pdf) · [Audit 1](Probability/Lichev-Mitsche-High-Dimensional-All-K-Nearest-Predecessor-Full-Marked-Degree-Limit-20261224/AUDIT-1.md) · [Audit 2](Probability/Lichev-Mitsche-High-Dimensional-All-K-Nearest-Predecessor-Full-Marked-Degree-Limit-20261224/AUDIT-2.md)
+
+## [Simultaneous random-walk hull recurrence under general operator-power scaling](Probability/Karai-MO457939-Full-Matrix-Operator-Power-Hull-Recurrence-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Centered integrable lattice increments with joint positive-density-at-zero full matrix limit and specified RV/M1/M2 norming conditions; all nondiagonal operator powers with positive real exponent spectrum, fixed invertible pre/post transforms, no coordinate independence. Matching uniform slab bounds and anisotropic oblique coset geometry prove infinitely many simultaneous hull small-ball hits. Repaired subclass, not unrestricted finite-first-moment conjecture.
+
+[Manuscript PDF](Probability/Karai-MO457939-Full-Matrix-Operator-Power-Hull-Recurrence-20261224/paper.pdf) · [Audit 1](Probability/Karai-MO457939-Full-Matrix-Operator-Power-Hull-Recurrence-20261224/AUDIT-1.md) · [Audit 2](Probability/Karai-MO457939-Full-Matrix-Operator-Power-Hull-Recurrence-20261224/AUDIT-2.md)
+
 ## [Stable-domain random-walk convex hull recurrence: repaired Karai question](Probability/Karai-MO457939-Simultaneous-Stable-Random-Walk-Hull-Small-Ball-Recurrence-20261224/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
